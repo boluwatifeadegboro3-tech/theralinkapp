@@ -102,7 +102,7 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
       };
     }
 
-    // Onboarding tracking is handled exclusively by JourneyPill — no duplicate card here.
+    // Onboarding tracking is handled exclusively by JourneyPill. no duplicate card here.
 
     // Tag-driven from last 48h
     const checkIns = dash?.checkIns ?? [];
@@ -173,7 +173,7 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
       };
     }
 
-    // Steady state — daily rotation between grounding skill and journal
+    // Steady state. daily rotation between grounding skill and journal
     const todayKey = new Date().toISOString().slice(0, 10);
     const seedSrc = `${user?.id ?? 'anon'}-${todayKey}`;
     let seed = 0;

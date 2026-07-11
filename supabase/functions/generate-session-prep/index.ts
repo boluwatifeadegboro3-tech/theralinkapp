@@ -102,7 +102,7 @@ Deno.serve(async (req) => {
 
     const isExternalClient = !!relationship.external_client_id;
 
-    // Fetch client data in parallel — skip user-specific tables for external clients
+    // Fetch client data in parallel. skip user-specific tables for external clients
     let profile: any = null;
     let checkIns: any[] = [];
     let assignments: any[] = [];

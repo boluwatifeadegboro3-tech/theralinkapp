@@ -58,7 +58,7 @@ export function SavedPathCard() {
         <span className="uppercase tracking-wide">Your saved path</span>
       </div>
       <p className="font-display italic text-foreground leading-snug mb-1">
-        Pick up where you left off — "{row.topLabel}"
+        Pick up where you left off. "{row.topLabel}"
       </p>
       <p className="text-xs text-muted-foreground mb-3">
         {row.completed} of {row.total} steps done so far.

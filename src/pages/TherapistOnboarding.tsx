@@ -38,10 +38,10 @@ const AVAILABILITY_SLOTS = ['Weekday mornings', 'Weekday afternoons', 'Weekday e
 const ROLE_KEY = 'theralink_role_intent';
 
 const MILESTONES = [
-  { n: 1, label: 'Professional profile', icon: Stethoscope, why: 'So your future clients see the real practitioner behind the profile — not a form entry.' },
+  { n: 1, label: 'Professional profile', icon: Stethoscope, why: 'So your future clients see the real practitioner behind the profile. not a form entry.' },
   { n: 2, label: 'Credential verification', icon: ShieldCheck, why: 'Every therapist on TheraLink is verified. This step protects clients and protects your reputation.' },
   { n: 3, label: 'Practice profile', icon: Globe, why: 'This is how new clients discover you in Find a Therapist. Warm, specific, and honest works best.' },
-  { n: 4, label: 'Review & submit', icon: Check, why: "Final look — you're joining a small, quality-led network of clinicians." },
+  { n: 4, label: 'Review & submit', icon: Check, why: "Final look. you're joining a small, quality-led network of clinicians." },
 ];
 
 /**
@@ -60,7 +60,7 @@ export default function TherapistOnboarding() {
   const [done, setDone] = useState(false);
   const [photoUploading, setPhotoUploading] = useState(false);
 
-  // Step 1 — Professional profile
+  // Step 1. Professional profile
   const [title, setTitle] = useState('');
   const [name, setName] = useState('');
   const [modality, setModality] = useState('');
@@ -70,7 +70,7 @@ export default function TherapistOnboarding() {
   const [challengeOther, setChallengeOther] = useState('');
   const [referral, setReferral] = useState('');
 
-  // Step 2 — Credentials
+  // Step 2. Credentials
   const [accreditationBody, setAccreditationBody] = useState('');
   const [accreditationNumber, setAccreditationNumber] = useState('');
   const [showAccreditation, setShowAccreditation] = useState(true);
@@ -78,7 +78,7 @@ export default function TherapistOnboarding() {
   const [qualifications, setQualifications] = useState<string[]>([]);
   const [qualificationInput, setQualificationInput] = useState('');
 
-  // Step 3 — Practice profile
+  // Step 3. Practice profile
   const [displayName, setDisplayName] = useState('');
   const [pronouns, setPronouns] = useState('');
   const [publicModality, setPublicModality] = useState('');
@@ -95,7 +95,7 @@ export default function TherapistOnboarding() {
   const [availability, setAvailability] = useState<string[]>([]);
   const [acceptingClients, setAcceptingClients] = useState(true);
 
-  // Strict auth gate — the TherapistRouteGate should have routed us here,
+  // Strict auth gate. the TherapistRouteGate should have routed us here,
   // but we still guard against direct URL access.
   useEffect(() => {
     if (authLoading) return;
@@ -256,7 +256,7 @@ export default function TherapistOnboarding() {
         discoverable_show_accreditation: showAccreditation,
         public_qualifications: qualifications,
         public_years_experience: Number.isFinite(yrs) && yrs >= 0 ? yrs : null,
-        // Practice profile — make discoverable in Find a Therapist.
+        // Practice profile. make discoverable in Find a Therapist.
         discoverable: true,
         discoverable_status: 'approved',
         discoverable_submitted_at: new Date().toISOString(),
@@ -279,7 +279,7 @@ export default function TherapistOnboarding() {
       const { error } = await supabase.from('profiles').update(update as any).eq('id', user.id);
       if (error) throw error;
       await refreshProfile();
-      // Confetti intentionally omitted — celebrations wait for approval.
+      // Confetti intentionally omitted. celebrations wait for approval.
       setDone(true);
     } catch (e: any) {
       toast({ title: 'Could not save', description: e.message ?? 'Please try again.', variant: 'destructive' });
@@ -425,7 +425,7 @@ export default function TherapistOnboarding() {
                     <Label className="text-sm">Show accreditation on my public profile</Label>
                     <Switch checked={showAccreditation} onCheckedChange={setShowAccreditation} />
                   </div>
-                  <Field label="Qualifications" hint="Optional but recommended — clients trust listed credentials.">
+                  <Field label="Qualifications" hint="Optional but recommended. clients trust listed credentials.">
                     {qualifications.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mb-2">
                         {qualifications.map((q) => (
@@ -607,14 +607,14 @@ export default function TherapistOnboarding() {
                         ? <img src={photoUrl} alt="" className="w-16 h-16 rounded-full object-cover" />
                         : <div className="w-16 h-16 rounded-full bg-muted" />}
                       <div className="min-w-0 flex-1">
-                        <p className="font-medium text-foreground truncate">{displayName || '—'}</p>
+                        <p className="font-medium text-foreground truncate">{displayName || '.'}</p>
                         <p className="text-xs text-muted-foreground truncate">{publicModality}</p>
                         <p className="text-xs text-muted-foreground truncate">{publicRegion}</p>
                       </div>
                       <button type="button" onClick={() => setStep(3)} className="text-xs text-primary hover:underline">Edit</button>
                     </div>
                     <ReviewRow title="About" onEdit={() => setStep(3)}>
-                      <p className="text-sm text-foreground">{publicBio || '—'}</p>
+                      <p className="text-sm text-foreground">{publicBio || '.'}</p>
                     </ReviewRow>
                     <ReviewRow title="Credentials" onEdit={() => setStep(2)}>
                       <p className="text-sm text-foreground">

@@ -26,7 +26,7 @@ export function FinalCtaDark() {
           className="text-[16px] md:text-[17px] leading-[1.7] max-w-[520px] mx-auto mb-10"
           style={{ color: 'rgba(247,244,239,0.55)' }}
         >
-          Run your practice. Clear the admin desk. Support your clients between sessions — all in one place.
+          Run your practice. Clear the admin desk. Support your clients between sessions. all in one place.
         </p>
         <Button
           asChild

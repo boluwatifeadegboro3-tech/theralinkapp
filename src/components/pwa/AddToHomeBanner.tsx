@@ -164,7 +164,7 @@ export function AddToHomeBanner() {
             </p>
           ) : (
             <p className="mt-1 text-xs leading-relaxed" style={{ color: '#4a7c6a' }}>
-              Faster access — feels like a real app.
+              Faster access. feels like a real app.
             </p>
           )}
           {!iosHint && deferred && (

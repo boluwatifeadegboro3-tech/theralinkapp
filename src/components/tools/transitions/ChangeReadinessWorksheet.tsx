@@ -27,7 +27,7 @@ interface StageConfig {
 const STAGES: Record<Stage, StageConfig> = {
   'pre-contemplation': {
     label: 'Pre-contemplation',
-    description: "Not yet thinking about changing — or feeling like change isn't possible.",
+    description: "Not yet thinking about changing. or feeling like change isn't possible.",
     color: 'bg-cream-deep text-slate-700 border-slate-200',
     prompts: [
       "What concerns, if any, do you have about the current situation?",
@@ -37,7 +37,7 @@ const STAGES: Record<Stage, StageConfig> = {
   },
   contemplation: {
     label: 'Contemplation',
-    description: "Aware change may be needed — but ambivalent or not yet committed.",
+    description: "Aware change may be needed. but ambivalent or not yet committed.",
     color: 'bg-yellow-50 text-yellow-700 border-yellow-200',
     prompts: [
       "What are the pros and cons of making this change?",
@@ -47,7 +47,7 @@ const STAGES: Record<Stage, StageConfig> = {
   },
   preparation: {
     label: 'Preparation',
-    description: "Planning to make the change — building readiness and resources.",
+    description: "Planning to make the change. building readiness and resources.",
     color: 'bg-blue-50 text-blue-700 border-blue-200',
     prompts: [
       "What is one concrete first step you can take in the next week?",
@@ -57,7 +57,7 @@ const STAGES: Record<Stage, StageConfig> = {
   },
   action: {
     label: 'Action',
-    description: "Actively making changes — requires energy and commitment.",
+    description: "Actively making changes. requires energy and commitment.",
     color: 'bg-green-50 text-green-700 border-green-200',
     prompts: [
       "What has gone well since you began making changes?",
@@ -67,7 +67,7 @@ const STAGES: Record<Stage, StageConfig> = {
   },
   maintenance: {
     label: 'Maintenance',
-    description: "Sustaining the change — focus on preventing relapse to old patterns.",
+    description: "Sustaining the change. focus on preventing relapse to old patterns.",
     color: 'bg-purple-50 text-purple-700 border-purple-200',
     prompts: [
       "What strategies are helping you maintain this change?",
@@ -190,7 +190,7 @@ export function ChangeReadinessWorksheet() {
           )}
         </div>
         <p className="text-sm text-muted-foreground mt-1">
-          Based on the Stages of Change model — meet yourself exactly where you are.
+          Based on the Stages of Change model. meet yourself exactly where you are.
         </p>
       </CardHeader>
       <CardContent className="space-y-5">
@@ -251,7 +251,7 @@ export function ChangeReadinessWorksheet() {
           </div>
         </div>
 
-        {/* Step 3 — prompts specific to stage */}
+        {/* Step 3. prompts specific to stage */}
         {stageConfig && (
           <div className="space-y-3">
             <label className="text-sm font-semibold">3. Reflect on your stage</label>

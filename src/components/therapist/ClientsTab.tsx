@@ -216,7 +216,7 @@ export function ClientsTab({
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold text-destructive">Crisis Alerts</p>
               <p className="text-xs text-destructive/70">
-                {riskFlagClients.length} client{riskFlagClients.length > 1 ? 's' : ''} with active risk flags — review and follow up
+                {riskFlagClients.length} client{riskFlagClients.length > 1 ? 's' : ''} with active risk flags. review and follow up
               </p>
             </div>
             <Badge variant="destructive" className="text-xs shrink-0">{riskFlagClients.length}</Badge>

@@ -169,7 +169,7 @@ Respond with ONLY valid JSON in this exact format:
           { step: 3, title: "Breathe once more", instruction: "One more slow breath before you move on." }
         ],
         technique: null,
-        encouragement: "You interrupted the spiral. That's not nothing—that's everything. Take your time."
+        encouragement: "You interrupted the spiral. That's not nothing.that's everything. Take your time."
       }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -214,7 +214,7 @@ Respond with ONLY valid JSON in this exact format:
           { step: 3, title: "One more breath", instruction: "Take one more slow breath before moving on." }
         ],
         technique: null,
-        encouragement: "You interrupted the spiral. That's not nothing—that's everything."
+        encouragement: "You interrupted the spiral. That's not nothing.that's everything."
       }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });

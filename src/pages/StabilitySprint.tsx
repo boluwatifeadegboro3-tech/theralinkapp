@@ -114,7 +114,7 @@ export default function StabilitySprint() {
     );
   }
 
-  // In progress — show current day
+  // In progress. show current day
   const alreadyCompletedToday = completedDayNumbers.has(currentDay);
   const waitingForCooldown = alreadyCompletedToday || (!canUnlockNextDay && completedDayNumbers.has(currentDay - 1));
 

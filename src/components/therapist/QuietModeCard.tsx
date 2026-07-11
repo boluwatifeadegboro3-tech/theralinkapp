@@ -155,7 +155,7 @@ export function QuietModeCard() {
 
         {config.availability_windows.length === 0 ? (
           <p className="text-[11px] text-muted-foreground italic">
-            No windows set — when notifications are off, all signals stay quiet until you open Theralink.
+            No windows set. when notifications are off, all signals stay quiet until you open Theralink.
           </p>
         ) : (
           <div className="space-y-2">

@@ -338,7 +338,7 @@ export default function TherapistClient() {
     
     setLoading(true);
 
-    // Verify therapist-client relationship — check both client_user_id and external_client_id
+    // Verify therapist-client relationship. check both client_user_id and external_client_id
     let relationship = null;
     let isExternal = false;
 
@@ -393,13 +393,13 @@ export default function TherapistClient() {
       console.error('Error fetching client profile:', profileError);
     }
 
-    // External clients don't have platform data — skip clinical fetches
+    // External clients don't have platform data. skip clinical fetches
     if (isExternal) {
       setLoading(false);
       return;
     }
 
-    // Fetch check ins (last 30 days) — PRIVACY: only entries the client
+    // Fetch check ins (last 30 days). PRIVACY: only entries the client
     // explicitly shared with their therapist. Private entries are never fetched.
     const thirtyDaysAgo = subDays(new Date(), 30);
     const { data: checkInData } = await supabase
@@ -663,7 +663,7 @@ export default function TherapistClient() {
           </Card>
         )}
 
-        {/* Quick Stats — only for internal clients */}
+        {/* Quick Stats. only for internal clients */}
         {!client.is_external && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             <Card>

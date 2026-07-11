@@ -92,7 +92,7 @@ export function DailyFocusCard() {
         </span>
       </div>
 
-      {/* Layer 1 — anchor (always present) */}
+      {/* Layer 1. anchor (always present) */}
       <p
         style={{
           fontSize: 17,
@@ -106,7 +106,7 @@ export function DailyFocusCard() {
         {focus.anchor}
       </p>
 
-      {/* Layer 2 — adaptive extension (shown when we have signal) */}
+      {/* Layer 2. adaptive extension (shown when we have signal) */}
       {hasExtension && (
         <p
           style={{
@@ -173,7 +173,7 @@ export function DailyFocusCard() {
             textUnderlineOffset: 3,
           }}
         >
-          Personalised once you set focus areas — tap to tailor this.
+          Personalised once you set focus areas. tap to tailor this.
         </button>
       )}
     </div>

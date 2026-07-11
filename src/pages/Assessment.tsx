@@ -26,49 +26,49 @@ const ASSESSMENT_TILES = [
     icon: Heart,
     iconColor: 'text-rose-500',
     badge: 'Depression',
-    description: 'Patient Health Questionnaire-9 — Gold-standard depression screening',
+    description: 'Patient Health Questionnaire-9. Gold-standard depression screening',
   },
   {
     type: 'gad7' as AssessmentType,
     icon: Brain,
     iconColor: 'text-blue-500',
     badge: 'Anxiety',
-    description: 'Generalized Anxiety Disorder-7 — Validated anxiety severity measure',
+    description: 'Generalized Anxiety Disorder-7. Validated anxiety severity measure',
   },
   {
     type: 'who5' as AssessmentType,
     icon: Smile,
     iconColor: 'text-emerald-500',
     badge: 'Wellbeing',
-    description: 'WHO Wellbeing Index — Positive psychological wellbeing',
+    description: 'WHO Wellbeing Index. Positive psychological wellbeing',
   },
   {
     type: 'dass21' as AssessmentType,
     icon: Activity,
     iconColor: 'text-violet-500',
     badge: 'Depression · Anxiety · Stress',
-    description: 'DASS-21 — Three validated subscales in one comprehensive assessment',
+    description: 'DASS-21. Three validated subscales in one comprehensive assessment',
   },
   {
     type: 'core10' as AssessmentType,
     icon: BarChart2,
     iconColor: 'text-amber-500',
     badge: 'Psychological distress',
-    description: 'CORE-10 — BACP-aligned distress measure widely used in UK therapy',
+    description: 'CORE-10. BACP-aligned distress measure widely used in UK therapy',
   },
   {
     type: 'ors' as AssessmentType,
     icon: Gauge,
     iconColor: 'text-teal-500',
     badge: 'Session outcome',
-    description: 'ORS — Quick 4-item outcome measure for the start of each session',
+    description: 'ORS. Quick 4-item outcome measure for the start of each session',
   },
   {
     type: 'srs' as AssessmentType,
     icon: MessageCircle,
     iconColor: 'text-cyan-500',
     badge: 'Therapeutic alliance',
-    description: 'SRS — Quick 4-item alliance measure for the end of each session',
+    description: 'SRS. Quick 4-item alliance measure for the end of each session',
   },
 ];
 
@@ -284,7 +284,8 @@ export default function Assessment() {
               <CardContent className="space-y-6">
                 <div className="bg-muted/50 p-4 rounded-xl space-y-2 text-sm">
                   <p>
-                    <strong>{info.questions.length} questions</strong> — each scored 0–{info.responseOptions[info.responseOptions.length - 1].value}, max {info.maxScore}.
+                    {/* no-dashes-allow (numeric range 0–max) */}
+                    <strong>{info.questions.length} questions</strong>. each scored 0–{info.responseOptions[info.responseOptions.length - 1].value}, max {info.maxScore}.
                     {info.isInverted && ' Higher scores indicate better wellbeing.'}
                     {info.isDASS21 && ' Three subscales: Depression, Anxiety, and Stress.'}
                     {info.isCORE10 && ' Mean score of ≤1.0 is within healthy range.'}

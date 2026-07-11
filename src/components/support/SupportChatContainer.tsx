@@ -50,6 +50,7 @@ export function SupportChatContainer() {
     loadConversation,
     deleteConversation,
     primeFromCheckIn,
+    primeFromContext,
   } = useSupportChat();
 
   const { incrementUsage } = useAIChatUsage();
@@ -68,17 +69,29 @@ export function SupportChatContainer() {
   useEffect(() => {
     let cancelled = false;
     const context = searchParams.get('context') || '';
-    if (!context.startsWith('checkin:')) return;
-    const checkInId = context.replace('checkin:', '').trim();
-    if (!checkInId) return;
-    void primeFromCheckIn(checkInId).then((done) => {
-      if (!done || cancelled) return;
-      const next = new URLSearchParams(searchParams);
-      next.delete('context');
-      setSearchParams(next, { replace: true });
-    });
+    const from = searchParams.get('from') || '';
+    const ref = searchParams.get('ref');
+
+    if (context.startsWith('checkin:')) {
+      const checkInId = context.replace('checkin:', '').trim();
+      if (!checkInId) return;
+      void primeFromCheckIn(checkInId).then((done) => {
+        if (!done || cancelled) return;
+        const next = new URLSearchParams(searchParams);
+        next.delete('context');
+        setSearchParams(next, { replace: true });
+      });
+    } else if (from) {
+      void primeFromContext(from, ref).then((done) => {
+        if (!done || cancelled) return;
+        const next = new URLSearchParams(searchParams);
+        next.delete('from');
+        next.delete('ref');
+        setSearchParams(next, { replace: true });
+      });
+    }
     return () => { cancelled = true; };
-  }, [searchParams, setSearchParams, primeFromCheckIn]);
+  }, [searchParams, setSearchParams, primeFromCheckIn, primeFromContext]);
 
   useLayoutEffect(() => {
     if (scrollModeRef.current === 'top' && scrollRef.current) {
@@ -175,7 +188,7 @@ export function SupportChatContainer() {
             </div>
             <DialogTitle className="text-center">Your safety matters most</DialogTitle>
             <DialogDescription className="text-center">
-              It sounds like you may be going through something serious. Thera isn't equipped for crisis support — please reach out for immediate professional help.
+              It sounds like you may be going through something serious. Thera isn't equipped for crisis support. please reach out for immediate professional help.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3 pt-2">
@@ -200,7 +213,7 @@ export function SupportChatContainer() {
         </DialogContent>
       </Dialog>
 
-      {/* Conversation history overlay — full-screen on mobile, side sheet on desktop */}
+      {/* Conversation history overlay. full-screen on mobile, side sheet on desktop */}
       <Sheet open={historyOpen} onOpenChange={setHistoryOpen}>
         <SheetContent
           side="left"

@@ -422,7 +422,7 @@ export default function CheckInFlow() {
       return 'You arrived with weight today. Naming it is already a small act of care. Let this evening be a little softer.';
     }
     if (allMoods.includes('lighter') || allMoods.includes('grateful')) {
-      return "Something shifted today — that's worth noticing. Try to stay with the lightness for a moment longer.";
+      return "Something shifted today. that's worth noticing. Try to stay with the lightness for a moment longer.";
     }
     return 'Thank you for showing up to this. Even a small check in counts. Your day has been seen.';
   };
@@ -542,7 +542,7 @@ export default function CheckInFlow() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Skip link — hidden on Step 2 (required) and Step 5 (landing). */}
+          {/* Skip link. hidden on Step 2 (required) and Step 5 (landing). */}
           {stepIdx !== 1 && stepIdx !== 4 && (
             <div className="text-center mt-10">
               <button
@@ -698,13 +698,23 @@ function TextWithVoice({
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           rows={rows}
+          ref={(el) => {
+            if (!el) return;
+            el.style.height = 'auto';
+            el.style.height = `${Math.max(el.scrollHeight, rows * 24 + 24)}px`;
+          }}
+          onInput={(e) => {
+            const el = e.currentTarget;
+            el.style.height = 'auto';
+            el.style.height = `${el.scrollHeight}px`;
+          }}
           onKeyDown={(e) => {
             if (onSubmit && e.key === 'Enter' && !e.shiftKey) {
               e.preventDefault();
               onSubmit();
             }
           }}
-          className="w-full px-4 py-3 pr-12 rounded-2xl border focus:outline-none focus:ring-2 transition-shadow"
+          className="w-full px-4 py-3 pr-12 rounded-2xl border focus:outline-none focus:ring-2 transition-shadow resize-none overflow-hidden"
           style={{
             background: '#ffffff',
             borderColor: `${SAGE}55`,

@@ -76,7 +76,7 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
     key: 'slow_spiral',
     title: 'Slowing the spiral',
     themeTemplates: [
-      "Today's focus: slowing the spiral — one small thing at a time.",
+      "Today's focus: slowing the spiral. one small thing at a time.",
       'Your last check in landed heavy. Today is about steadying the next hour, not the whole day.',
     ],
     variants: {
@@ -85,8 +85,8 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
         v('safe_arrival',    '🫶', 'Land safely first',  2, "Hand on chest, three slow breaths, then a one-tap check in.", C('quick'), 'check-in'),
       ],
       midday: [
-        v('ground_54321',    '🌿', 'Ground yourself',     3, "Five senses, slow breath — anchor back into the room.", J('/moments/ground'), 'skill'),
-        v('cold_reset',      '🧊', 'Cold-water reset',    2, "Cold splash or cold drink — fastest way to drop your stress floor.", J('/tools/cold-reset'), 'tool'),
+        v('ground_54321',    '🌿', 'Ground yourself',     3, "Five senses, slow breath. anchor back into the room.", J('/moments/ground'), 'skill'),
+        v('cold_reset',      '🧊', 'Cold-water reset',    2, "Cold splash or cold drink. fastest way to drop your stress floor.", J('/tools/cold-reset'), 'tool'),
         v('tipp_round',      '🫁', 'One round of TIPP',   3, "Temperature, intense exercise, paced breathing.", J('/tools/tipp'), 'tool'),
       ],
       evening: [
@@ -124,7 +124,7 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
     key: 'overthinking',
     title: 'Quieting the overthinking',
     themeTemplates: [
-      "Today's focus: quieting the loop — get it out of your head and onto the page.",
+      "Today's focus: quieting the loop. get it out of your head and onto the page.",
       "Your mind's been working overtime. Today is about emptying the tabs.",
     ],
     variants: {
@@ -147,13 +147,13 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
     key: 'confidence',
     title: 'Building confidence',
     themeTemplates: [
-      "Today's focus: building confidence — starting from what's already true.",
+      "Today's focus: building confidence. starting from what's already true.",
       "Confidence isn't a feeling, it's a record. Today we add to it.",
     ],
     variants: {
       morning: [
         v('confidence_pulse','💪', 'Confidence check in', 2, "Where's your confidence today, honestly?", C('quick'), 'check-in'),
-        v('strength_spot',   '✨', 'Strength spotting',   3, "Name one strength you used yesterday — even quietly.", W('strength-spotting'), 'journal'),
+        v('strength_spot',   '✨', 'Strength spotting',   3, "Name one strength you used yesterday. even quietly.", W('strength-spotting'), 'journal'),
       ],
       midday: [
         v('small_wins',      '🏅', 'Small-win inventory', 4, "List 3 wins from this week. Tiny ones count most.", W('small-wins'), 'journal'),
@@ -171,7 +171,7 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
     title: 'Reconnection',
     themeTemplates: [
       "Today's focus: reconnection.",
-      "You mentioned feeling lonely recently — today is about closing that gap a little.",
+      "You mentioned feeling lonely recently. today is about closing that gap a little.",
     ],
     variants: {
       morning: [
@@ -202,7 +202,7 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
         v('body_anger',      '🔥', 'Where does it live?', 3, "Scan: jaw, shoulders, chest, gut. Where is the heat sitting?", J('/moments/ground'), 'skill'),
       ],
       midday: [
-        v('vent_safely',     '💢', 'Vent safely',         5, "No rules, no edits — write it out so it stops looping.", J('/moments/anger'), 'skill'),
+        v('vent_safely',     '💢', 'Vent safely',         5, "No rules, no edits. write it out so it stops looping.", J('/moments/anger'), 'skill'),
         v('cold_anger',      '🧊', 'Cool the system',     2, "Cold water on the face or wrists for 30 seconds.", J('/tools/cold-reset'), 'tool'),
       ],
       evening: [
@@ -216,20 +216,20 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
     key: 'stress_recovery',
     title: 'Recovering from stress',
     themeTemplates: [
-      "Today's focus: recovery — the storm's passing, the body still catches up.",
+      "Today's focus: recovery. the storm's passing, the body still catches up.",
       "You've been through a lot this week. Today is repair, not push.",
     ],
     variants: {
       morning: [
         v('recovery_ground', '🌿', 'Slow grounding',      3, "Long exhales, soft eyes. Start in the body.", J('/moments/ground'), 'skill'),
-        v('body_weather',    '☁️', 'Body weather report', 2, "Just notice — tight, warm, heavy, light?", C('body'), 'check-in'),
+        v('body_weather',    '☁️', 'Body weather report', 2, "Just notice. tight, warm, heavy, light?", C('body'), 'check-in'),
       ],
       midday: [
         v('trigger_map',     '🗺️', 'Map your stress triggers', 5, "What set the alarm off this week? Pattern it.", W('trigger-map'), 'journal'),
         v('what_helped',     '💧', 'What helped most?',   3, "Note 2 things that actually softened the week.", W('what-helped'), 'journal'),
       ],
       evening: [
-        v('nervous_reset',   '🫁', 'Nervous system reset', 4, "TIPP or paced breath — tell the body the threat is past.", J('/tools/tipp'), 'tool'),
+        v('nervous_reset',   '🫁', 'Nervous system reset', 4, "TIPP or paced breath. tell the body the threat is past.", J('/tools/tipp'), 'tool'),
         v('soft_close',      '🕯️', 'A soft close',        3, "Recovery is its own work. Mark the end gently.", R(), 'ritual'),
       ],
     },
@@ -285,12 +285,12 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
     key: 'sleep',
     title: 'Resetting your sleep',
     themeTemplates: [
-      "Today's focus: resetting your sleep — small levers, not a perfect night.",
+      "Today's focus: resetting your sleep. small levers, not a perfect night.",
       "Sleep's been off lately. Today we work backwards from bedtime.",
     ],
     variants: {
       morning: [
-        v('energy_pulse',    '🔋', 'Energy check in',     2, "Honest read of the tank — pace from there.", C('quick'), 'check-in'),
+        v('energy_pulse',    '🔋', 'Energy check in',     2, "Honest read of the tank. pace from there.", C('quick'), 'check-in'),
         v('light_walk',      '☀️', 'Light in your eyes',  3, "Ten minutes of outdoor light resets the day's clock.", W('light-walk'), 'journal'),
       ],
       midday: [
@@ -308,12 +308,12 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
     key: 'body_awareness',
     title: 'Coming back into your body',
     themeTemplates: [
-      "Today's focus: coming back into your body — slowly, no demands.",
+      "Today's focus: coming back into your body. slowly, no demands.",
       "You've been far from your body lately. Today's a soft return.",
     ],
     variants: {
       morning: [
-        v('body_scan',       '🫀', 'Slow body scan',      3, "Top to toe, no fixing — just notice.", J('/moments/ground'), 'skill'),
+        v('body_scan',       '🫀', 'Slow body scan',      3, "Top to toe, no fixing. just notice.", J('/moments/ground'), 'skill'),
         v('body_weather',    '☁️', 'Body weather report', 2, "Warm, tight, heavy, light? Where?", C('body'), 'check-in'),
       ],
       midday: [
@@ -331,12 +331,12 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
     key: 'sitting_with_it',
     title: 'Sitting with it gently',
     themeTemplates: [
-      "Today's focus: sitting with it gently — no fixing required.",
+      "Today's focus: sitting with it gently. no fixing required.",
       'Your last few check ins have been heavy. Today we go slow, with room to feel.',
     ],
     variants: {
       morning: [
-        v('weight_pulse',    '🌧️', 'Check in with yourself', 2, "No agenda — just notice where the weight is sitting today.", C('quick'), 'check-in'),
+        v('weight_pulse',    '🌧️', 'Check in with yourself', 2, "No agenda. just notice where the weight is sitting today.", C('quick'), 'check-in'),
         v('soft_arrival',    '🫧', 'Soft arrival',        2, "Hand on heart, three breaths, no demands.", C('quick'), 'check-in'),
       ],
       midday: [
@@ -354,7 +354,7 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
     key: 'maintain',
     title: 'Maintaining steadiness',
     themeTemplates: [
-      "A quiet, steady day — today's about keeping the thread going.",
+      "A quiet, steady day. today's about keeping the thread going.",
       "You've been on a steady run. Today's focus is maintaining that.",
     ],
     variants: {
@@ -362,26 +362,26 @@ export const JOURNEYS: Record<JourneyKey, Journey> = {
         v('quick_pulse',     '☀️', 'Quick check in',      2, "A 30-second pulse keeps your awareness sharp.", C('quick'), 'check-in'),
         v('intention',       '🌅', 'Mood pulse + intention', 2, "Set one word for the day before it sets one for you.", C('intention'), 'check-in'),
         v('body_weather',    '☁️', 'Body weather report', 2, "Notice the body before the to-do list.", C('body'), 'check-in'),
-        v('morning_breath',  '🫁', '60-second box breath', 1, "Four in, four hold, four out — settle the system.", J('/tools/tipp'), 'tool'),
+        v('morning_breath',  '🫁', '60-second box breath', 1, "Four in, four hold, four out. settle the system.", J('/tools/tipp'), 'tool'),
         v('light_walk',      '☀️', 'Ten minutes of light', 10, "Outdoor light early sets the day's clock.", J('/moments/ground'), 'skill'),
-        v('gentle_stretch',  '🧘', '2-minute body unlock', 2, "Loosen jaw, neck, shoulders — wake the body gently.", J('/moments/ground'), 'skill'),
+        v('gentle_stretch',  '🧘', '2-minute body unlock', 2, "Loosen jaw, neck, shoulders. wake the body gently.", J('/moments/ground'), 'skill'),
       ],
       midday: [
-        v('gratitude',       '🌻', 'Three things, small', 3, "Three small things — coffee, light, a song.", W('gratitude'), 'journal'),
+        v('gratitude',       '🌻', 'Three things, small', 3, "Three small things. coffee, light, a song.", W('gratitude'), 'journal'),
         v('one_win',         '🏆', 'One small win',       2, "One thing that went okay today.", W('one-win'), 'journal'),
         v('savor',           '🍃', 'Savouring moment',    3, "Recall a tiny good moment in detail.", W('savor'), 'journal'),
         v('strength_spot',   '✨', 'Strength spotting',   3, "Catch yourself doing something well.", W('strength-spotting'), 'journal'),
         v('micro_walk',      '🚶', '5-minute walk',       5, "Step outside, notice five things on the way back.", J('/moments/ground'), 'skill'),
         v('song_lift',       '🎵', 'One song that lifts you', 4, "Press play on a track that reliably shifts your state.", J('/tools/song-lift'), 'tool'),
-        v('thera_check',     '💬', '2 minutes with Thera', 3, "A short check in chat — let someone hear how today's going.", J('/thera'), 'companion'),
-        v('photo_capture',   '📷', 'Snap one small good thing', 2, "Capture something small that's working — proof for later.", W('photo-capture'), 'journal'),
+        v('thera_check',     '💬', '2 minutes with Thera', 3, "A short check in chat. let someone hear how today's going.", J('/thera'), 'companion'),
+        v('photo_capture',   '📷', 'Snap one small good thing', 2, "Capture something small that's working. proof for later.", W('photo-capture'), 'journal'),
       ],
       evening: [
         v('evening_ritual',  '🌙', 'Evening reflection',  3, "A short wind-down to close the loop on the day.", R(), 'ritual'),
         v('takeaway',        '🪶', "What I'm taking with me", 3, "One thing from today worth keeping.", W('takeaway'), 'journal'),
         v('wins_of_day',     '🏅', 'Wins of the day',     3, "Two or three wins, however small.", W('wins-of-day'), 'journal'),
-        v('body_scan',       '🫀', 'Slow body scan',      4, "Top to toe, no fixing — just notice where today landed.", J('/moments/ground'), 'skill'),
-        v('shutdown_breath', '🌬️', '4-7-8 wind-down breath', 3, "Four in, seven hold, eight out — tells the body it's safe to rest.", J('/tools/tipp'), 'tool'),
+        v('body_scan',       '🫀', 'Slow body scan',      4, "Top to toe, no fixing. just notice where today landed.", J('/moments/ground'), 'skill'),
+        v('shutdown_breath', '🌬️', '4-7-8 wind-down breath', 3, "Four in, seven hold, eight out. tells the body it's safe to rest.", J('/tools/tipp'), 'tool'),
         v('tomorrow_one',    '📌', 'One thing for tomorrow', 2, "Set the next move so you don't have to decide twice.", W('tomorrow-one'), 'journal'),
       ],
     },

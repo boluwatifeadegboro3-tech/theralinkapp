@@ -8,7 +8,7 @@ import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function Overwhelmed() {
-  usePageMeta({ title: 'Put some things down — Theralink', description: '' });
+  usePageMeta({ title: 'Put some things down. Theralink', description: '' });
   const navigate = useNavigate();
   const { user } = useAuth();
   const [items, setItems] = useState<string[]>(['']);
@@ -28,7 +28,7 @@ export default function Overwhelmed() {
       await supabase.from('captured_moments').insert({
         user_id: user.id,
         kind: 'overwhelm_list',
-        text: filtered.join('\n— '),
+        text: filtered.join('\n. '),
         source: 'moment_overwhelmed',
       });
     } catch {

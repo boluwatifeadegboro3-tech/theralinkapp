@@ -129,7 +129,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
         </div>
       </ScrollArea>
 
-      {/* Client-side crisis warning — persistent, not dismissible */}
+      {/* Client-side crisis warning. persistent, not dismissible */}
       {isClient && !messagingBlocked && (
         <div className="border-t border-destructive/30 bg-destructive/5 px-4 py-2.5 text-[12px] leading-snug text-destructive">
           <div className="flex gap-2">
@@ -144,7 +144,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
         </div>
       )}
 
-      {/* Input area — disabled when messaging is off */}
+      {/* Input area. disabled when messaging is off */}
       <div className="border-t p-4">
         {messagingBlocked ? (
           <div className="rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">

@@ -7,15 +7,15 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 type Mode = 'menu' | 'move' | 'write' | 'underneath';
 
 const MOVE_PROMPTS = [
-  'fists tight — squeeze',
-  'release — exhale hard',
+  'fists tight. squeeze',
+  'release. exhale hard',
   'shake your hands out',
   'press feet into the floor',
   'one big breath',
 ];
 
 export default function Anger() {
-  usePageMeta({ title: 'Anger is information — Theralink', description: '' });
+  usePageMeta({ title: 'Anger is information. Theralink', description: '' });
   const navigate = useNavigate();
   const [mode, setMode] = useState<Mode>('menu');
   const [seconds, setSeconds] = useState(90);
@@ -141,7 +141,7 @@ export default function Anger() {
           <div className="mt-8 flex items-center justify-center gap-3">
             <button
               type="button"
-              onClick={() => navigate('/thera')}
+              onClick={() => navigate('/thera?from=moment_anger')}
               className="px-4 py-2.5 rounded-full text-[12px]"
               style={{
                 background: 'rgba(247,244,239,0.15)',
@@ -254,7 +254,7 @@ export default function Anger() {
             className="text-[20px] italic mb-3"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: '#f7f4ef' }}
           >
-            Under the heat — what else is there?
+            Under the heat. what else is there?
           </p>
           <div className="space-y-2">
             {['hurt', 'fear', 'helplessness', 'grief', 'shame', 'unmet need'].map((w) => (

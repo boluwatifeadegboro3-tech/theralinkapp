@@ -322,7 +322,7 @@ export function ThoughtChallenger() {
                 <p className="font-medium mb-1">How it works</p>
                 <p className="text-muted-foreground">
                   When anxious thoughts feel overwhelming, this tool guides you through 
-                  examining them objectively—finding evidence for and against—to develop 
+                  examining them objectively.finding evidence for and against.to develop 
                   a more balanced perspective.
                 </p>
               </div>

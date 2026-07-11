@@ -19,7 +19,7 @@ interface MomentChromeProps {
  * Shared frame for every Moment screen.
  * - top-left × close → /dashboard
  * - top-centre "MOMENT" caps label
- * - bottom soft "In crisis — get help now" link → /get-help
+ * - bottom soft "In crisis. get help now" link → /get-help
  *
  * Each Moment owns its own background, palette and tool. The chrome stays
  * intentionally minimal so it never competes with the moment itself.
@@ -77,7 +77,7 @@ export function MomentChrome({
           className="pointer-events-auto inline-block text-[11px] tracking-wide underline-offset-4 hover:underline transition-opacity"
           style={{ color: crisisTone, letterSpacing: '0.5px' }}
         >
-          In crisis — get help now
+          In crisis. get help now
         </Link>
       </div>
     </div>

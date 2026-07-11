@@ -65,7 +65,7 @@ export default function Trust() {
               <p className="text-sm text-muted-foreground">Last reviewed: {LAST_REVIEWED}</p>
               <p className="text-muted-foreground leading-relaxed">
                 Clients share highly sensitive material in therapy. Therapists carry the duty to keep
-                that material safe. Theralink is the tooling that sits between sessions — so we hold
+                that material safe. Theralink is the tooling that sits between sessions. so we hold
                 ourselves to the same standard. This page is a plain-English summary of how we do that.
               </p>
             </div>
@@ -121,7 +121,7 @@ export default function Trust() {
                   catch unauthorised access immediately.</li>
                 <li><strong className="text-foreground">Per-entry sharing:</strong> Reflections,
                   journal entries and check ins are private by default. Clients explicitly opt in
-                  to share specific entries with their therapist — there is no all-or-nothing
+                  to share specific entries with their therapist. there is no all-or-nothing
                   switch.</li>
                 <li><strong className="text-foreground">Inactive-account retention:</strong>
                   Accounts that are inactive for 24 months are soft-deleted, with a 30-day grace
@@ -152,7 +152,7 @@ export default function Trust() {
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>Access a copy of your data.</li>
                 <li>Correct anything that is wrong.</li>
-                <li>Delete your account — this cascades to remove your check ins, reflections,
+                <li>Delete your account. this cascades to remove your check ins, reflections,
                   messages, assignments and audit history across the platform.</li>
                 <li>Restrict or object to processing.</li>
                 <li>Port your data to another service.</li>

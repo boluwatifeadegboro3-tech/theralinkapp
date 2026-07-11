@@ -75,7 +75,7 @@ export function useTodaysFocus(): { focus: TodaysFocus | null; loading: boolean 
       };
     }
 
-    // Steady state — rotate across grounding skill, journal, and ritual.
+    // Steady state. rotate across grounding skill, journal, and ritual.
     const todayKey = new Date().toISOString().slice(0, 10);
     const seedSrc = `${user?.id ?? 'anon'}-${todayKey}`;
     let seed = 0;

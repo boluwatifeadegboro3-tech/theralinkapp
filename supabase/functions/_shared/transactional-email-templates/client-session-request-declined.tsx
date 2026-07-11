@@ -14,7 +14,7 @@ const Email = ({ requesterName = 'there', therapistName = 'The therapist', note 
         <Text style={text}>Hi {requesterName}, thanks for reaching out through {SITE}.</Text>
         <Text style={text}>Unfortunately, {therapistName} isn't taking new clients right now.</Text>
         {note && <Text style={text}>{note}</Text>}
-        <Text style={text}>You may want to try one of the UK directories at <a href="https://theralinkapp.me/find-support" style={{ color: '#2d4a3a' }}>theralinkapp.me/find-support</a> — they list far more therapists than we currently do.</Text>
+        <Text style={text}>You may want to try one of the UK directories at <a href="https://theralinkapp.me/find-support" style={{ color: '#2d4a3a' }}>theralinkapp.me/find-support</a>. they list far more therapists than we currently do.</Text>
         <Hr style={hr} />
         <Text style={footer}>Wishing you well. {SITE}.</Text>
       </Container>
@@ -25,7 +25,7 @@ const Email = ({ requesterName = 'there', therapistName = 'The therapist', note 
 export const template = {
   component: Email,
   subject: 'Update on your session request',
-  displayName: 'Client — session request declined',
+  displayName: 'Client. session request declined',
   previewData: { requesterName: 'Alex', therapistName: 'Dr. Sarah Johnson', note: '' },
 } satisfies TemplateEntry
 

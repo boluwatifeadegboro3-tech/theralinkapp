@@ -84,7 +84,7 @@ export function exportClientProgressPDF({
   doc.text('THERALINK', margin, 12);
   doc.setFontSize(10);
   doc.setFont('helvetica', 'normal');
-  doc.text(`Monthly Progress Report — ${periodLabel}`, margin, 21);
+  doc.text(`Monthly Progress Report. ${periodLabel}`, margin, 21);
   doc.setTextColor(0, 0, 0);
   y = 40;
 
@@ -226,7 +226,7 @@ export function exportClientProgressPDF({
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(150, 150, 150);
     doc.text(
-      `THERALINK — Confidential Progress Report — ${clientName} — ${periodLabel} — Page ${i} of ${totalPages}`,
+      `THERALINK. Confidential Progress Report. ${clientName}. ${periodLabel}. Page ${i} of ${totalPages}`,
       pageW / 2,
       pageH - 8,
       { align: 'center' }

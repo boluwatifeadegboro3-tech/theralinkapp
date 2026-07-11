@@ -107,7 +107,7 @@ export default function SupportPath() {
   // Auto-advance acknowledgement step
   useEffect(() => {
     if (step !== 0 || loading) return;
-    if (plan) return; // resumed — skip acknowledge
+    if (plan) return; // resumed. skip acknowledge
     const t = window.setTimeout(() => setStep(1), 1800);
     return () => window.clearTimeout(t);
   }, [step, loading]);
@@ -566,7 +566,7 @@ function StepPath({
       <p className="font-display italic text-foreground/80 leading-relaxed mb-2">{plan.acknowledgement}</p>
       <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">Your path for the next few minutes</h1>
       <p className="text-sm text-muted-foreground mb-6">
-        You chose <span className="text-foreground">"{topLabel}"</span>. We'll go one step at a time — pause whenever you need.
+        You chose <span className="text-foreground">"{topLabel}"</span>. We'll go one step at a time. pause whenever you need.
       </p>
 
       <PathCard
@@ -591,7 +591,7 @@ function StepPath({
         </span>
       </div>
 
-      {/* Escalation block — replaces the next step after 3 unresolved attempts */}
+      {/* Escalation block. replaces the next step after 3 unresolved attempts */}
       {escalated ? (
         <div className="rounded-2xl border border-destructive/40 bg-destructive/[0.04] p-5 mb-3">
           <p className="font-display italic text-foreground/90 leading-relaxed mb-2">

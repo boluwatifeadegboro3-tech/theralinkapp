@@ -293,7 +293,7 @@ export const ClientCard = memo(function ClientCard({
                 {t('clients.prep')}
               </Button>
 
-            {/* Quick Note button — hidden on mobile, shown sm+ */}
+            {/* Quick Note button. hidden on mobile, shown sm+ */}
               <Popover open={quickNoteOpen} onOpenChange={setQuickNoteOpen}>
                 <PopoverTrigger asChild>
                   <Button

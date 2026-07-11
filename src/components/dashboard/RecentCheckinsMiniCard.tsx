@@ -31,7 +31,7 @@ function shortLabel(c: CheckIn): string {
     const t = c.reflection_text.trim();
     return t.length > 32 ? t.slice(0, 32) + '…' : t;
   }
-  return '—';
+  return '.';
 }
 
 interface Props { checkIns: CheckIn[] }

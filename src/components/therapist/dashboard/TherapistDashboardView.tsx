@@ -66,7 +66,7 @@ export function TherapistDashboardView({
       const sevenAgo = subDays(new Date(), 7);
       const fourteenAgo = subDays(new Date(), 14);
 
-      // We need feeling_tags + recent mood — fetch via parallel RPC calls (one per client, capped).
+      // We need feeling_tags + recent mood. fetch via parallel RPC calls (one per client, capped).
       const results = await Promise.all(
         internalIds.slice(0, 30).map((cid) =>
           supabase.rpc('get_client_checkins_for_therapist', {
@@ -211,7 +211,7 @@ export function TherapistDashboardView({
         />
         <StatCard
           label={t('dashboard.stats.avgClientMood')}
-          value={moodAvg.current != null ? moodAvg.current : '—'}
+          value={moodAvg.current != null ? moodAvg.current : '.'}
           sub={moodDeltaText}
           icon={Heart}
           warn={moodDeltaWarn}
@@ -221,7 +221,7 @@ export function TherapistDashboardView({
 
       {/* Two-column body */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6">
-        {/* Left — clients list */}
+        {/* Left. clients list */}
         <section className="lg:col-span-7 space-y-3">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-foreground">{t('dashboard.allClients')}</h2>
@@ -261,7 +261,7 @@ export function TherapistDashboardView({
           )}
         </section>
 
-        {/* Right — three stacked cards */}
+        {/* Right. three stacked cards */}
         <aside className="lg:col-span-5 space-y-4">
           <TodaysSessionsCard clients={activeClients} onSelectClient={onSelectClient} />
           <RecentCheckInsPanel

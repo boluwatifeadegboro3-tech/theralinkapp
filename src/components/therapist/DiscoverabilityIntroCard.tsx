@@ -83,7 +83,7 @@ export function DiscoverabilityIntroCard() {
             </h3>
             <p className="text-sm text-muted-foreground mt-1">
               Your public listing is off, so you won't appear when people search the
-              Find a Therapist directory. Turn it on to be discoverable — you stay in
+              Find a Therapist directory. Turn it on to be discoverable. you stay in
               full control of what's shown.
             </p>
             <div className="flex flex-wrap gap-2 mt-3">

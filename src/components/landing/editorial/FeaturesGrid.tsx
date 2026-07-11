@@ -2,7 +2,7 @@ const FEATURES = [
   {
     icon: '📅',
     title: 'Bookings, appointments, and client management',
-    body: 'All in one place — your calendar, your caseload, the whole picture.',
+    body: 'All in one place. your calendar, your caseload, the whole picture.',
   },
   {
     icon: '✍️',
@@ -27,7 +27,7 @@ const FEATURES = [
   {
     icon: '🩺',
     title: 'Clinical responsibility stays with you',
-    body: 'Always. Theralink supports your work — never replaces it.',
+    body: 'Always. Theralink supports your work. never replaces it.',
   },
 ];
 
@@ -56,7 +56,7 @@ export function FeaturesGrid() {
           className="text-[17px] leading-[1.75] font-light max-w-[680px] mb-14"
           style={{ color: 'var(--ll-ink-light)' }}
         >
-          Theralink brings the whole thing together — and gives you the layer between sessions
+          Theralink brings the whole thing together. and gives you the layer between sessions
           you've never had.
         </p>
 
@@ -97,7 +97,7 @@ export function FeaturesGrid() {
             className="font-display italic text-[18px] md:text-[20px] leading-[1.55]"
             style={{ color: 'var(--ll-ink)' }}
           >
-            “Theralink doesn't assess, diagnose, or intervene. It supports your work — never replaces it.”
+            “Theralink doesn't assess, diagnose, or intervene. It supports your work. never replaces it.”
           </p>
         </div>
       </div>

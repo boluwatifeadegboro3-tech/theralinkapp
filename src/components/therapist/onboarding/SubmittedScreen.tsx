@@ -33,13 +33,13 @@ export function TherapistSubmittedScreen({ email }: { email?: string | null }) {
               {email ? <>Signed in as <span className="font-mono">{email}</span></> : 'Your submission is safely on file.'}
             </Row>
             <Row icon={<Clock className="h-4 w-4 text-muted-foreground" />} title="Typical review time">
-              2–3 business days. We prioritise care over speed — some applications take a little longer.
+              2–3 business days. We prioritise care over speed. some applications take a little longer.
             </Row>
             <Row icon={<ShieldCheck className="h-4 w-4 text-muted-foreground" />} title="What happens next">
               A clinical reviewer verifies your credentials, then your Therapist Console unlocks automatically at next sign-in.
             </Row>
             <Row icon={<Mail className="h-4 w-4 text-muted-foreground" />} title="How we'll reach you">
-              You'll receive an email decision. If we need anything else, we'll write to you directly — please don't message support to check status.
+              You'll receive an email decision. If we need anything else, we'll write to you directly. please don't message support to check status.
             </Row>
           </div>
 

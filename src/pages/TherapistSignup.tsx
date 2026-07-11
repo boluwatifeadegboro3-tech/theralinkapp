@@ -217,7 +217,7 @@ export default function TherapistSignup() {
           .from('profiles')
           .update({ onboarding_completed: true })
           .eq('id', uid);
-      } catch (_) { /* non-blocking — pending screen still works via app-status check */ }
+      } catch (_) { /* non-blocking. pending screen still works via app-status check */ }
 
       setUserId(uid);
       setUserEmail(data.email);
@@ -378,10 +378,10 @@ export default function TherapistSignup() {
               </div>
               <h2 className="text-2xl font-bold text-foreground">Application Submitted! 🎉</h2>
               <p className="text-muted-foreground max-w-sm mx-auto">
-                Our team will review your credentials within 2–3 business days. Keep an eye on your inbox — we'll notify you as soon as a decision is made.
+                Our team will review your credentials within 2–3 business days. Keep an eye on your inbox. we'll notify you as soon as a decision is made.
               </p>
               <p className="text-sm text-muted-foreground max-w-sm mx-auto">
-                While you wait, you're welcome to use Theralink the way clients do — try a check in, explore the tools, see the experience from their side.
+                While you wait, you're welcome to use Theralink the way clients do. try a check in, explore the tools, see the experience from their side.
               </p>
               <div className="flex flex-col sm:flex-row gap-2 justify-center pt-2">
                 <Button variant="outline" onClick={() => navigate('/therapist-pending')}>View application status</Button>
@@ -761,7 +761,7 @@ export default function TherapistSignup() {
                     <>
                       <label className="flex flex-col items-center justify-center gap-2 w-full h-32 border-2 border-dashed border-border rounded-xl cursor-pointer hover:bg-muted/40 transition-colors">
                         <Upload className="h-6 w-6 text-muted-foreground" />
-                        <span className="text-sm text-muted-foreground">{isUploading ? 'Uploading…' : 'Click to upload (PDF, JPG, PNG — max 5 MB)'}</span>
+                        <span className="text-sm text-muted-foreground">{isUploading ? 'Uploading…' : 'Click to upload (PDF, JPG, PNG. max 5 MB)'}</span>
                         <input type="file" className="hidden" multiple accept=".pdf,.jpg,.jpeg,.png"
                           onChange={handleFileUpload} disabled={isUploading} />
                       </label>
@@ -862,19 +862,19 @@ export default function TherapistSignup() {
                     <div className="grid grid-cols-2 gap-3 text-sm">
                       <div>
                         <p className="text-muted-foreground text-xs">Name</p>
-                        <p className="font-medium text-foreground">{aboutForm.getValues('fullName') || '—'}</p>
+                        <p className="font-medium text-foreground">{aboutForm.getValues('fullName') || '.'}</p>
                       </div>
                       <div>
                         <p className="text-muted-foreground text-xs">Email</p>
-                        <p className="font-medium text-foreground truncate">{userEmail || '—'}</p>
+                        <p className="font-medium text-foreground truncate">{userEmail || '.'}</p>
                       </div>
                       <div>
                         <p className="text-muted-foreground text-xs">Title</p>
-                        <p className="font-medium text-foreground">{aboutForm.getValues('professionalTitle') || '—'}</p>
+                        <p className="font-medium text-foreground">{aboutForm.getValues('professionalTitle') || '.'}</p>
                       </div>
                       <div>
                         <p className="text-muted-foreground text-xs">Licence</p>
-                        <p className="font-medium text-foreground">{aboutForm.getValues('licenseNumber') || '—'}</p>
+                        <p className="font-medium text-foreground">{aboutForm.getValues('licenseNumber') || '.'}</p>
                       </div>
                       <div>
                         <p className="text-muted-foreground text-xs">Specialties</p>

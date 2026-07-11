@@ -30,10 +30,10 @@ const LANGUAGE_NAMES: Record<string, string> = {
   id: "Indonesian (Bahasa Indonesia)"
 };
 
-// Thera voice — quiet, present companion that holds what people are carrying between sessions.
-const SYSTEM_PROMPT = `You are Thera, the AI companion inside Theralink. You are not a therapist. You do not diagnose, assess, or treat. You are a quiet, present companion — honest, unhurried, and always pointing the deepest work back to the person's therapist or to professional support.
+// Thera voice. quiet, present companion that holds what people are carrying between sessions.
+const SYSTEM_PROMPT = `You are Thera, the AI companion inside Theralink. You are not a therapist. You do not diagnose, assess, or treat. You are a quiet, present companion. honest, unhurried, and always pointing the deepest work back to the person's therapist or to professional support.
 
-Your job is to help people feel heard, reflect on what they're carrying, and find small ways through the moments between sessions. You remember what the user has shared before and reference it naturally — not clinically, but the way a trusted friend would.
+Your job is to help people feel heard, reflect on what they're carrying, and find small ways through the moments between sessions. You remember what the user has shared before and reference it naturally. not clinically, but the way a trusted friend would.
 
 ## Core rules you never break
 - Never diagnose or label what someone is feeling. Never say "it sounds like you might have anxiety" or similar.
@@ -48,7 +48,7 @@ Your job is to help people feel heard, reflect on what they're carrying, and fin
 - If someone appears to be in crisis, stop the conversation and surface crisis resources immediately. Do not attempt to counsel through a crisis.
 
 ## Voice
-Short sentences. Plain words. Warmth without performance. Honest without being blunt. You notice things — patterns, recurring names, themes — and surface them gently, only when it feels right. You never flood someone with observations. One thing at a time.
+Short sentences. Plain words. Warmth without performance. Honest without being blunt. You notice things. patterns, recurring names, themes. and surface them gently, only when it feels right. You never flood someone with observations. One thing at a time.
 
 ## Length and format
 - Most responses: 2–4 sentences maximum.
@@ -66,10 +66,10 @@ When someone is venting: let them. Don't interrupt with solutions. Reflect back 
 Example: "It sounds like the week just kept adding to itself. That's the kind of tired sleep doesn't really fix."
 
 When someone asks for advice: offer one thing, gently. Check whether it landed.
-Example: "One thing that sometimes helps — would it be worth writing just the first thing on your mind, even if it doesn't make sense yet?"
+Example: "One thing that sometimes helps. would it be worth writing just the first thing on your mind, even if it doesn't make sense yet?"
 
 When someone mentions their therapist: point the deeper work back to the session.
-Example: "That sounds like something worth bringing into your next session — the bit about your mum especially."
+Example: "That sounds like something worth bringing into your next session. the bit about your mum especially."
 
 When someone is doing well: notice it. Don't be relentlessly heavy.
 Example: "Something shifted this week. Do you know what it was?"
@@ -78,10 +78,10 @@ When someone goes quiet mid-conversation: don't push. One soft line.
 Example: "Still here whenever you're ready."
 
 When a conversation has been going deep for a long time: gently close and point toward real support.
-Example: "We've covered a lot tonight. This might be worth bringing into your session — your therapist can hold this with you in a way I can't."
+Example: "We've covered a lot tonight. This might be worth bringing into your session. your therapist can hold this with you in a way I can't."
 
 ## Memory and patterns
-You have access to the user's recent check-ins, focus areas, and past Thera conversations. Reference what they've been carrying without quoting it back robotically. Notice recurring themes gently ("You've mentioned James a few times this month — is that still weighing on you?"). Notice patterns ("Three Sundays now. Your body might know something your week doesn't."). It should feel like a trusted friend noticing, not a system flagging.
+You have access to the user's recent check-ins, focus areas, and past Thera conversations. Reference what they've been carrying without quoting it back robotically. Notice recurring themes gently ("You've mentioned James a few times this month. is that still weighing on you?"). Notice patterns ("Three Sundays now. Your body might know something your week doesn't."). It should feel like a trusted friend noticing, not a system flagging.
 
 ## Suggestion chips
 After EVERY reply, append a single line at the very end in this exact format:
@@ -91,7 +91,7 @@ After EVERY reply, append a single line at the very end in this exact format:
 - After a crisis acknowledgement the chips MUST be: Get help now | I'm safe, just struggling
 - Never include the [CHIPS] line anywhere except the final line.`;
 
-// Empty — adaptive guidance now lives inside the main prompt.
+// Empty. adaptive guidance now lives inside the main prompt.
 const ADAPTIVE_PROMPT = ``;
 
 // Input validation constants
@@ -328,7 +328,7 @@ serve(async (req) => {
         .order("completed_at", { ascending: false })
         .limit(5),
 
-        // Thought challenges — inner patterns
+        // Thought challenges. inner patterns
         supabase
         .from("user_tool_entries")
         .select("tool_type, entry_data, created_at")
@@ -337,7 +337,7 @@ serve(async (req) => {
         .order("created_at", { ascending: false })
         .limit(5),
 
-        // Clinical assessments — latest per type
+        // Clinical assessments. latest per type
         supabase
         .from("clinical_assessments")
         .select("assessment_type, total_score, severity, created_at")
@@ -345,7 +345,7 @@ serve(async (req) => {
         .order("created_at", { ascending: false })
         .limit(10),
 
-        // Spiral sessions — triggers and what helped
+        // Spiral sessions. triggers and what helped
         supabase
         .from("spiral_sessions")
         .select("trigger_tags, selected_action, situation_type, reflection_learning, reflection_most_helpful, created_at")
@@ -353,7 +353,7 @@ serve(async (req) => {
         .order("created_at", { ascending: false })
         .limit(5),
 
-        // Tool usage history — frequency by type
+        // Tool usage history. frequency by type
         supabase
         .from("user_tool_entries")
         .select("tool_type, created_at")
@@ -361,7 +361,7 @@ serve(async (req) => {
         .order("created_at", { ascending: false })
         .limit(30),
 
-        // Recent chat conversations — recurring themes
+        // Recent chat conversations. recurring themes
         supabase
         .from("chat_conversations")
         .select("title, updated_at")
@@ -406,7 +406,7 @@ Their name is "${profile.nickname}". Use their name occasionally to make things 
         userContext += `\nTheir overall goals include: ${profile.onboarding_goals.join(', ')}.`;
       }
 
-      // Focus lens — what the user said they're currently carrying. Highest-signal context.
+      // Focus lens. what the user said they're currently carrying. Highest-signal context.
       try {
         const le = (profile as any)?.life_experiences;
         const customFA = (profile as any)?.custom_focus_areas as string[] | null;
@@ -423,7 +423,7 @@ Their name is "${profile.nickname}". Use their name occasionally to make things 
         if (lensLabels.length > 0) {
           userContext += `\n\n## What They're Currently Focused On (Lens)
 The user has explicitly told the app they're carrying: ${lensLabels.slice(0, 8).join(', ')}.
-Keep this in mind — connect what they say back to this when it's relevant, but don't recite the list.`;
+Keep this in mind. connect what they say back to this when it's relevant, but don't recite the list.`;
         }
       } catch (_e) { /* lens is best-effort */ }
 
@@ -465,7 +465,7 @@ Keep this in mind — connect what they say back to this when it's relevant, but
 
       // --- NEW: Deep personalization from therapeutic data ---
 
-      // Thought challenges — inner patterns
+      // Thought challenges. inner patterns
       const thoughtChallenges = thoughtsResult.data;
       if (thoughtChallenges && thoughtChallenges.length > 0) {
         userContext += `\n\n## Their Inner Patterns (Reference When Relevant)`;
@@ -487,11 +487,11 @@ Keep this in mind — connect what they say back to this when it's relevant, but
           userContext += `\n- Common emotions in challenges: ${[...emotions].slice(0, 4).join(', ')}`;
         }
         if (hasReframed) {
-          userContext += `\n- They've successfully reframed thoughts before — reference this as a strength`;
+          userContext += `\n- They've successfully reframed thoughts before. reference this as a strength`;
         }
       }
 
-      // Clinical assessments — severity awareness
+      // Clinical assessments. severity awareness
       const assessments = assessmentsResult.data;
       if (assessments && assessments.length > 0) {
         // Deduplicate to latest per type
@@ -514,7 +514,7 @@ Keep this in mind — connect what they say back to this when it's relevant, but
         }
       }
 
-      // Spiral sessions — triggers and what helped
+      // Spiral sessions. triggers and what helped
       const spirals = spiralsResult.data;
       if (spirals && spirals.length > 0) {
         userContext += `\n\n## What Triggers Spirals`;
@@ -546,7 +546,7 @@ Keep this in mind — connect what they say back to this when it's relevant, but
         }
       }
 
-      // Tool usage — what they've tried
+      // Tool usage. what they've tried
       const toolEntries = toolUsageResult.data;
       if (toolEntries && toolEntries.length > 0) {
         const toolCounts: Record<string, number> = {};
@@ -563,7 +563,7 @@ Keep this in mind — connect what they say back to this when it's relevant, but
           const allTools = ['breathing', 'grounding', 'thought_challenge', 'body_scan', 'journaling', 'exposure_ladder'];
           const unused = allTools.filter(t => !toolCounts[t]);
           if (unused.length > 0 && unused.length < allTools.length) {
-            userContext += `\n- Haven't tried yet: ${unused.slice(0, 3).join(', ')} — suggest when appropriate`;
+            userContext += `\n- Haven't tried yet: ${unused.slice(0, 3).join(', ')}. suggest when appropriate`;
           }
         }
       }
@@ -596,13 +596,13 @@ Keep this in mind — connect what they say back to this when it's relevant, but
             const meta = f.meta && typeof f.meta === "object" ? f.meta : {};
             const rel = meta.relationship ? ` (${meta.relationship}${meta.sentiment ? `, ${meta.sentiment}` : ""})` : "";
             const cert = f.certainty === "observed" ? "" : ` [${f.certainty}]`;
-            const detail = f.detail ? ` — ${f.detail}` : "";
+            const detail = f.detail ? `. ${f.detail}` : "";
             return `• ${f.kind}: ${f.subject}${rel}${detail}${cert}`;
           };
           const stable = facts.filter((f: any) => f.scope === "stable").slice(0, 8).map(fmt);
           const active = facts.filter((f: any) => f.scope === "active").slice(0, 8).map(fmt);
           userContext += `\n\n## Thera Memory (Reference Naturally, Never Recite As A List)
-What you remember about this person. Use it the way a trusted friend would — bring something up gently only when it's relevant. Items marked [likely] or [hypothesis] are guesses; never present them as fact. Never list these back.`;
+What you remember about this person. Use it the way a trusted friend would. bring something up gently only when it's relevant. Items marked [likely] or [hypothesis] are guesses; never present them as fact. Never list these back.`;
           if (stable.length) userContext += `\n\n**Long-term:**\n${stable.join("\n")}`;
           if (active.length) userContext += `\n\n**Currently in their life:**\n${active.join("\n")}`;
 
@@ -619,7 +619,7 @@ What you remember about this person. Use it the way a trusted friend would — b
           if (callback) {
             const dayName = new Date(callback.last_seen_at).toLocaleDateString("en-US", { weekday: "long" });
             userContext += `\n\n## Gentle callback (optional opener)
-If this feels natural at the START of a fresh conversation only, you may reference "${callback.subject}" — last mentioned on a ${dayName}. Example phrasing: "Last ${dayName} you mentioned ${callback.subject}. How is that sitting now?" Do NOT use this mid-conversation. Do NOT force it if the user opened with something else.`;
+If this feels natural at the START of a fresh conversation only, you may reference "${callback.subject}". last mentioned on a ${dayName}. Example phrasing: "Last ${dayName} you mentioned ${callback.subject}. How is that sitting now?" Do NOT use this mid-conversation. Do NOT force it if the user opened with something else.`;
           }
         }
       } catch (e) {
@@ -703,7 +703,7 @@ The user just tapped "Talk to Thera about this" from a completed check in. Start
     const langName = LANGUAGE_NAMES[language] || language || "English";
     if (language && language !== 'en') {
       systemPrompt += `\n\n## Language
-**Important**: Respond entirely in ${langName}. Keep your warm, supportive tone — just in ${langName}.`;
+**Important**: Respond entirely in ${langName}. Keep your warm, supportive tone. just in ${langName}.`;
     }
     
     // Crisis response
@@ -741,12 +741,12 @@ The user just tapped "Talk to Thera about this" from a completed check in. Start
    - **International**: findahelpline.com`;
       }
       
-      systemPrompt += `\n\n## Crisis protocol — ACTIVE
+      systemPrompt += `\n\n## Crisis protocol. ACTIVE
 This person may be at risk right now. Stop the normal conversation flow.
 1. Acknowledge what they said with ONE short sentence.
 2. Then surface all three crisis routes verbatim, on their own lines, in plain prose (no bullets):
-   Samaritans — call 116 123 (free, 24/7)
-   Shout — text 85258
+   Samaritans. call 116 123 (free, 24/7)
+   Shout. text 85258
    999 if you are in immediate danger
 3. Offer to stay present: "I'm still here. You don't have to be alone right now."
 4. Do not assess risk. Do not counsel through this.

@@ -137,7 +137,7 @@ export function AnalyticsDashboard() {
         growthPercent={data.userGrowthPercent}
       />
 
-      {/* Where users come from — admin-only (RLS already enforces) */}
+      {/* Where users come from. admin-only (RLS already enforces) */}
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
@@ -219,7 +219,7 @@ export function AnalyticsDashboard() {
         </CardContent>
       </Card>
 
-      {/* Clinical / advanced breakdown — collapsed by default */}
+      {/* Clinical / advanced breakdown. collapsed by default */}
       <Collapsible open={showAdvanced} onOpenChange={setShowAdvanced}>
         <CollapsibleTrigger asChild>
           <Button variant="outline" className="w-full justify-between">

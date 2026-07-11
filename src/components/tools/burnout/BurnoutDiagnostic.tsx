@@ -143,14 +143,14 @@ export function BurnoutDiagnostic() {
       recs.push('Improve sleep hygiene: same bedtime, no screens 1hr before');
       recs.push('Add one enjoyable activity that isn\'t productive');
     } else if (type === 'meaning_erosion') {
-      recs.push('Reconnect with your original motivation—journal about why you started');
+      recs.push('Reconnect with your original motivation.journal about why you started');
       recs.push('Find one small way to add creativity or autonomy to your routine');
       recs.push('Schedule time with people who energize you');
     }
 
     if (totalScore > 70) {
       recs.push('Consider speaking with a mental health professional');
-      recs.push('This is a signal to make significant changes—don\'t push through alone');
+      recs.push('This is a signal to make significant changes.don\'t push through alone');
     }
 
     return recs;

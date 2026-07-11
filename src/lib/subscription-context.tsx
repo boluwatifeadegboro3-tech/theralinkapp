@@ -175,7 +175,7 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
       });
     } catch (err) {
       // Edge runtime can return transient 503s (SUPABASE_EDGE_RUNTIME_SERVICE_DEGRADED).
-      // Silently fall back to free tier — clients are free anyway, so this is non-blocking.
+      // Silently fall back to free tier. clients are free anyway, so this is non-blocking.
       const msg = err instanceof Error ? err.message : String(err);
       if (!/non-2xx|503|degraded/i.test(msg)) {
         console.warn('Subscription check failed, defaulting to free tier:', msg);
@@ -267,7 +267,7 @@ export function SubscriptionProvider({ children }: { children: ReactNode }) {
     return () => clearInterval(interval);
   }, [user, checkSubscription]);
 
-  // All client users are now free — isPremium is always true
+  // All client users are now free. isPremium is always true
   const isPremiumFinal = true;
 
   return (

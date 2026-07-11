@@ -116,7 +116,7 @@ serve(async (req) => {
     const vapidPrivateKey = Deno.env.get("VAPID_PRIVATE_KEY")!;
     const vapidSubject = Deno.env.get("VAPID_SUBJECT") || "mailto:support@theralinkapp.lovable.app";
 
-    // Service-role / cron only — this function bypasses RLS to deliver pushes.
+    // Service-role / cron only. this function bypasses RLS to deliver pushes.
     const authHeader = req.headers.get("Authorization") || "";
     const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7) : "";
     if (!token || (token !== supabaseKey && (!cronSecret || token !== cronSecret))) {

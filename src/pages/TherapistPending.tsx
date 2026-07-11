@@ -117,7 +117,7 @@ export default function TherapistPending() {
               <div className="rounded-lg bg-muted/40 border border-border p-4">
                 <p className="text-sm text-foreground font-medium mb-1">Want to use the app while you wait?</p>
                 <p className="text-xs text-muted-foreground">
-                  Try Theralink the way clients do — check ins, Moments, the AI companion. It's the fastest way to understand the experience your clients will have.
+                  Try Theralink the way clients do. check ins, Moments, the AI companion. It's the fastest way to understand the experience your clients will have.
                 </p>
               </div>
 

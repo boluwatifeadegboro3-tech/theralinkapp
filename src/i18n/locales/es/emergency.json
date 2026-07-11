@@ -99,7 +99,7 @@
   "calmNow.unableToProcess": "Unable to process your request. Please try again.",
   "cognitive.placeholder": "Work stress, a conversation, uncertainty about...",
   "cognitive.charsLeft": "{{count}} characters left",
-  "analysis.connectionIssues": "Connection issues — responses may be limited",
+  "analysis.connectionIssues": "Connection issues. responses may be limited",
   "situational.describePlaceholder": "Describe what's happening...",
   "situational.describeOwn": "Describe your situation in your own words",
   "tagExit.describeTrigger": "Or describe what triggered this..."

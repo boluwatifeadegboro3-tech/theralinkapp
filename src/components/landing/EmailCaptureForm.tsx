@@ -98,7 +98,7 @@ export function EmailCaptureForm({
     }
   };
 
-  // Success state — variant-aware styling
+  // Success state. variant-aware styling
   if (status === 'success') {
     if (variant === 'editorial-dark') {
       return (
@@ -149,7 +149,7 @@ export function EmailCaptureForm({
     );
   }
 
-  // Editorial variants — pill input + dark/cream button
+  // Editorial variants. pill input + dark/cream button
   if (variant === 'editorial' || variant === 'editorial-dark') {
     const isDark = variant === 'editorial-dark';
     return (

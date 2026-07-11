@@ -20,7 +20,7 @@ const TherapistStuckCheckinEmail = ({ therapistFirstName }: Props) => (
           {therapistFirstName ? `Hi ${therapistFirstName},` : 'Hi there,'}
         </Heading>
         <Text style={text}>
-          You signed up a week ago but haven&apos;t added a client yet — totally normal,
+          You signed up a week ago but haven&apos;t added a client yet. totally normal,
           and not the kind of thing I&apos;d hassle you about. I just wanted to ask one
           honest question: <strong>what got in the way?</strong>
         </Text>
@@ -29,10 +29,10 @@ const TherapistStuckCheckinEmail = ({ therapistFirstName }: Props) => (
           reply personally and your answer genuinely shapes what we build next.
         </Text>
         <Text style={text}>
-          Quiet Mode is now live too — if &quot;another tool buzzing at me&quot; is the
+          Quiet Mode is now live too. if &quot;another tool buzzing at me&quot; is the
           blocker, you can mute everything except safety flags from your settings.
         </Text>
-        <Text style={footer}>— The {SITE_NAME} team</Text>
+        <Text style={footer}>. The {SITE_NAME} team</Text>
       </Container>
     </Body>
   </Html>
@@ -41,7 +41,7 @@ const TherapistStuckCheckinEmail = ({ therapistFirstName }: Props) => (
 export const template = {
   component: TherapistStuckCheckinEmail,
   subject: 'What got in the way?',
-  displayName: 'Therapist — 7d stuck check-in',
+  displayName: 'Therapist. 7d stuck check-in',
   previewData: { therapistFirstName: 'Sam' },
 } satisfies TemplateEntry
 

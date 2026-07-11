@@ -40,7 +40,7 @@ export function CustomSituationAI({ customSituation, onContinue, onTalkToThera }
       } catch (err) {
         console.error('Custom situation AI failed:', err);
         setError(true);
-        setAnalysis("I can see you're going through something difficult. Here's what might help right now:\n\n1. **Ground yourself** — Place both feet flat on the floor, take three slow breaths\n2. **Name what you feel** — Say it out loud: \"I'm feeling...\"\n3. **One small action** — Drink water, step outside, or text someone you trust\n\nYou don't have to figure it all out right now.");
+        setAnalysis("I can see you're going through something difficult. Here's what might help right now:\n\n1. **Ground yourself**. Place both feet flat on the floor, take three slow breaths\n2. **Name what you feel**. Say it out loud: \"I'm feeling...\"\n3. **One small action**. Drink water, step outside, or text someone you trust\n\nYou don't have to figure it all out right now.");
       } finally {
         setLoading(false);
       }

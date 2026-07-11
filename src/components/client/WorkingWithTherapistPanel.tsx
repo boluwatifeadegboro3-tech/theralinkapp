@@ -44,7 +44,7 @@ export function WorkingWithTherapistPanel({ therapistName, boundaries, compact =
               <span className="text-foreground">
                 <span className="font-medium">Reviews: </span>
                 <span className="text-muted-foreground">
-                  {reviewCadenceLabel(boundaries?.review_cadence)} — {reviewCadenceClientCopy(boundaries?.review_cadence)}
+                  {reviewCadenceLabel(boundaries?.review_cadence)}. {reviewCadenceClientCopy(boundaries?.review_cadence)}
                 </span>
               </span>
             </li>

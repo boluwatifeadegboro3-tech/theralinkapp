@@ -9,7 +9,7 @@ import { DEMO_OUTCOMES } from '@/data/demoTherapistClient';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function TherapistWelcome() {
-  usePageMeta({ title: 'Welcome to TheraLink — Therapist', description: 'See what TheraLink helps you do.' });
+  usePageMeta({ title: 'Welcome to TheraLink. Therapist', description: 'See what TheraLink helps you do.' });
   const navigate = useNavigate();
   const { user } = useAuth();
 
@@ -45,7 +45,7 @@ export default function TherapistWelcome() {
           </em>
         </h1>
         <p className="mt-3 text-muted-foreground max-w-lg">
-          That's the gap TheraLink closes — the 6 days and 23 hours between
+          That's the gap TheraLink closes. the 6 days and 23 hours between
           appointments.
         </p>
 

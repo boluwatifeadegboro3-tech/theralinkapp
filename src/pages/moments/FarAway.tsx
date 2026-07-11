@@ -5,7 +5,7 @@ import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function FarAway() {
-  usePageMeta({ title: 'Find your way back, slowly — Theralink', description: '' });
+  usePageMeta({ title: 'Find your way back, slowly. Theralink', description: '' });
   const navigate = useNavigate();
   const [where, setWhere] = useState('');
   const [truth, setTruth] = useState('');
@@ -168,7 +168,7 @@ export default function FarAway() {
         </button>
         <button
           type="button"
-          onClick={() => navigate('/thera')}
+          onClick={() => navigate('/thera?from=moment_faraway')}
           className="px-4 py-2.5 rounded-full text-[12px]"
           style={{
             background: 'rgba(255,255,255,0.15)',

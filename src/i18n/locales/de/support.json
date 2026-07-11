@@ -5,7 +5,7 @@
   },
   "chat": {
     "placeholder": "Nachricht an Thera senden...",
-    "limitReachedPlaceholder": "Tageslimit erreicht – für weitere Nutzung upgraden",
+    "limitReachedPlaceholder": "Tageslimit erreicht, für weitere Nutzung upgraden",
     "send": "Senden",
     "typing": "Thera tippt...",
     "newConversation": "Neue Unterhaltung",

@@ -47,7 +47,7 @@ export function WeeklyRecapCard() {
         <div className="rounded-lg bg-card/50 border border-card-border p-3">
           <div className="text-xs text-muted-foreground">Avg mood</div>
           <div className="font-display text-xl text-foreground flex items-center gap-1">
-            {p.mood_avg ? p.mood_avg.toFixed(1) : '—'}
+            {p.mood_avg ? p.mood_avg.toFixed(1) : '.'}
             <TrendIcon className="h-4 w-4 text-primary" />
           </div>
         </div>

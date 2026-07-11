@@ -32,7 +32,7 @@ async function generateUnsubscribeToken(userId: string): Promise<string> {
   return btoa(`${userId}|${timestamp}|${hmacHex}`);
 }
 
-// 14 distinct daily reminders — rotated by day-of-year so content varies every day
+// 14 distinct daily reminders. rotated by day-of-year so content varies every day
 const DAILY_VARIANTS: Array<{
   subject: (name: string) => string;
   eyebrow: string;
@@ -46,7 +46,7 @@ const DAILY_VARIANTS: Array<{
     subject: (n) => `${n}, a small moment for you today 🌿`,
     eyebrow: "TODAY'S INVITATION",
     heading: (n) => `Hey ${n}, how are you really doing?`,
-    body: "Not the polite version. The honest one. Take 60 seconds to check in with yourself — no one's watching, no judgement.",
+    body: "Not the polite version. The honest one. Take 60 seconds to check in with yourself. no one's watching, no judgement.",
     highlight: { title: "A 60-second check-in", lines: ["🌡️ Log your mood", "💭 Notice what you're feeling", "🌱 See your week unfold"] },
     cta: "Check in now",
     closing: "Small moments compound. You've got this.",
@@ -54,7 +54,7 @@ const DAILY_VARIANTS: Array<{
   {
     subject: (n) => `${n}, your mind deserves a pause 💜`,
     eyebrow: "REMINDER",
-    heading: (n) => `${n}, when did you last breathe — really breathe?`,
+    heading: (n) => `${n}, when did you last breathe. really breathe?`,
     body: "Between meetings, messages and to-dos, your nervous system rarely gets a break. Two minutes of grounding can shift your whole day.",
     highlight: { title: "Quick reset tools", lines: ["🌬️ Box breathing (2 min)", "🧊 5-4-3-2-1 grounding", "🚶 Sensory walk"] },
     cta: "Try a tool",
@@ -63,7 +63,7 @@ const DAILY_VARIANTS: Array<{
   {
     subject: () => `Tiny progress is still progress 🌱`,
     eyebrow: "TODAY",
-    heading: (n) => `Hi ${n} — one small step today?`,
+    heading: (n) => `Hi ${n}. one small step today?`,
     body: "Healing isn't linear and it isn't loud. Often it looks like a single check-in, a moment of honesty, or asking for help.",
     highlight: { title: "What feels doable today?", lines: ["✍️ Write one sentence in your journal", "📚 Read one lesson", "💬 Talk to Thera AI for 5 minutes"] },
     cta: "Open Theralink",
@@ -90,7 +90,7 @@ const DAILY_VARIANTS: Array<{
   {
     subject: (n) => `${n}, you're allowed to rest 🛌`,
     eyebrow: "PERMISSION SLIP",
-    heading: () => `Rest isn't a reward you earn — it's a need you meet.`,
+    heading: () => `Rest isn't a reward you earn. it's a need you meet.`,
     body: "If today is heavy, you don't have to push through. Lower the bar. Do the minimum. Survival is enough.",
     highlight: { title: "Low-energy options", lines: ["🌙 Body scan (3 min)", "🎧 Calming audio", "❤️ Self-compassion practice"] },
     cta: "Find something gentle",
@@ -100,16 +100,16 @@ const DAILY_VARIANTS: Array<{
     subject: () => `Your weekly wellness moment 🌸`,
     eyebrow: "REFLECTION",
     heading: (n) => `${n}, what went well this week?`,
-    body: "Our brains are wired to notice what's wrong. Spend a minute on what went right — even something small. It rewires the lens.",
+    body: "Our brains are wired to notice what's wrong. Spend a minute on what went right. even something small. It rewires the lens.",
     highlight: { title: "Three good things", lines: ["✨ One small win", "🤝 One kind moment", "🌟 One thing you're proud of"] },
     cta: "Capture them now",
     closing: "Joy is allowed, even on hard days.",
   },
   {
-    subject: (n) => `Hey ${n} — let's talk about it 💬`,
+    subject: (n) => `Hey ${n}. let's talk about it 💬`,
     eyebrow: "THERA AI",
     heading: () => `Some thoughts are too tangled to face alone.`,
-    body: "Thera is here whenever you need to think out loud. No appointments, no waiting, no judgement — just a quiet place to process.",
+    body: "Thera is here whenever you need to think out loud. No appointments, no waiting, no judgement. just a quiet place to process.",
     highlight: { title: "What you can talk through", lines: ["💭 A spiral you can't shake", "🧩 A decision you're stuck on", "💔 Something that hurt today"] },
     cta: "Open Thera chat",
     closing: "You don't have to carry it by yourself.",
@@ -127,7 +127,7 @@ const DAILY_VARIANTS: Array<{
     subject: (n) => `${n}, a kind reminder 💜`,
     eyebrow: "TRUTH",
     heading: () => `You're doing better than you think.`,
-    body: "If you're reading this, you're still showing up — for your wellbeing, for the version of you that's growing. That counts.",
+    body: "If you're reading this, you're still showing up. for your wellbeing, for the version of you that's growing. That counts.",
     highlight: { title: "Notice the evidence", lines: ["🪴 You opened this email", "🌱 You're thinking about your wellbeing", "💪 You're trying"] },
     cta: "See how far you've come",
     closing: "Progress is quieter than we expect.",
@@ -154,7 +154,7 @@ const DAILY_VARIANTS: Array<{
     subject: () => `Connection matters 🤝`,
     eyebrow: "TOGETHER",
     heading: (n) => `${n}, who's in your corner today?`,
-    body: "We heal in connection. If you're feeling alone, even reaching out to one person — or one moderator-led circle — can shift everything.",
+    body: "We heal in connection. If you're feeling alone, even reaching out to one person. or one moderator-led circle. can shift everything.",
     highlight: { title: "Find your people", lines: ["👥 Join a peer circle", "🧑‍⚕️ Browse therapists", "💬 Message someone you trust"] },
     cta: "Explore community",
     closing: "You are not as alone as you feel.",
@@ -237,7 +237,7 @@ serve(async (req) => {
     const variant = DAILY_VARIANTS[dayOfYear % DAILY_VARIANTS.length];
     const today = now.toISOString().split("T")[0];
 
-    console.log(`Daily reminder — variant index ${dayOfYear % DAILY_VARIANTS.length}, eyebrow="${variant.eyebrow}"`);
+    console.log(`Daily reminder. variant index ${dayOfYear % DAILY_VARIANTS.length}, eyebrow="${variant.eyebrow}"`);
 
     // Get IDs of users who are clients only (have 'user' role, NOT therapist/admin/moderator)
     const { data: clientRoles, error: rolesError } = await supabase

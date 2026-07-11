@@ -8,7 +8,7 @@ interface TherapistEmptyStateProps {
 
 /**
  * Replaces the entire dashboard body when a therapist has zero clients
- * (active OR pending). One step, one button — no wall of features.
+ * (active OR pending). One step, one button. no wall of features.
  */
 export function TherapistEmptyState({
   onAddFirstClient,

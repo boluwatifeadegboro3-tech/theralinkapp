@@ -66,7 +66,7 @@
     "continue": "Weiter",
     "skip": "Überspringen",
     "stepOf": "{{current}} von {{total}}",
-    "professionalPath": "🌿 Sie sind auf dem professionellen Weg — wir richten Sie als Therapeut ein",
+    "professionalPath": "🌿 Sie sind auf dem professionellen Weg. wir richten Sie als Therapeut ein",
     "alreadyHaveAccount": "Bereits ein Konto? Anmelden",
     "charCount": "{{current}}/{{max}}"
   },
@@ -178,7 +178,7 @@
     },
     "progress": {
       "title": "Progress & Insights",
-      "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections — your private wellness progress over time."
+      "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
     }
   },
   "questionnaireQuestions": {
@@ -208,7 +208,7 @@
       "self_guided": "Self-guided tools & exercises",
       "peer_support": "Peer support & group circles",
       "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "Not sure yet — I'm exploring"
+      "not_sure": "Not sure yet. I'm exploring"
     },
     "therapistGoals": {
       "question": "What are you hoping Theralink helps with?",
@@ -228,8 +228,8 @@
     },
     "context": {
       "question": "Anything you'd like us to know before you start?",
-      "placeholder": "Optional — share anything that would help us personalise your experience.",
-      "therapistPlaceholder": "Optional — tell us about your practice, client base, or goals."
+      "placeholder": "Optional. share anything that would help us personalise your experience.",
+      "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
     }
   },
   "myTherapist": {

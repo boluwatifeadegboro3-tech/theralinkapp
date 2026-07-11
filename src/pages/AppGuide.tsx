@@ -34,7 +34,7 @@ const allFeatures = [
   {
     icon: Brain,
     title: 'Skill Library',
-    description: 'Evidence-based grounding, breathing, and cognitive reframing exercises — anytime.',
+    description: 'Evidence-based grounding, breathing, and cognitive reframing exercises. anytime.',
     link: '/skill-library',
     color: 'text-orange-500',
     bg: 'bg-orange-500/10',
@@ -79,7 +79,7 @@ const allFeatures = [
   {
     icon: TrendingUp,
     title: 'My Progress',
-    description: 'Visualise your emotional journey — streaks, mood trends, and milestones.',
+    description: 'Visualise your emotional journey. streaks, mood trends, and milestones.',
     link: '/activity',
     color: 'text-green-500',
     bg: 'bg-green-500/10',
@@ -298,10 +298,10 @@ export default function AppGuide() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-sm text-muted-foreground">
-              <p>• <strong>Consistency over intensity</strong> — A 2-minute daily check in is more valuable than an hour once a month.</p>
-              <p>• <strong>Start small</strong> — Pick one track or one skill and give it a proper try before exploring others.</p>
-              <p>• <strong>Be honest</strong> — Your check ins are private. The more authentic your data, the better insights you'll receive.</p>
-              <p>• <strong>Ask for help</strong> — Use the emergency calm tools whenever you need them. There's no threshold for "bad enough."</p>
+              <p>• <strong>Consistency over intensity</strong>. A 2-minute daily check in is more valuable than an hour once a month.</p>
+              <p>• <strong>Start small</strong>. Pick one track or one skill and give it a proper try before exploring others.</p>
+              <p>• <strong>Be honest</strong>. Your check ins are private. The more authentic your data, the better insights you'll receive.</p>
+              <p>• <strong>Ask for help</strong>. Use the emergency calm tools whenever you need them. There's no threshold for "bad enough."</p>
             </CardContent>
           </Card>
         </section>

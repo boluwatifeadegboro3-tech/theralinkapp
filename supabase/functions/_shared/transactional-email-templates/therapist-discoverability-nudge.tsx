@@ -32,7 +32,7 @@ const TherapistDiscoverabilityNudgeEmail = ({ therapistFirstName }: Props) => (
         <Text style={text}>
           You can switch it back off any time from Settings.
         </Text>
-        <Text style={footer}>— The {SITE_NAME} team</Text>
+        <Text style={footer}>. The {SITE_NAME} team</Text>
       </Container>
     </Body>
   </Html>
@@ -41,7 +41,7 @@ const TherapistDiscoverabilityNudgeEmail = ({ therapistFirstName }: Props) => (
 export const template = {
   component: TherapistDiscoverabilityNudgeEmail,
   subject: "Clients can't find you yet on Theralink",
-  displayName: 'Therapist — discoverability nudge',
+  displayName: 'Therapist. discoverability nudge',
   previewData: { therapistFirstName: 'Sam' },
 } satisfies TemplateEntry
 

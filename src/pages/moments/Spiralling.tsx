@@ -13,7 +13,7 @@ const PHASES = [
 const CYCLE_SECS = PHASES.reduce((s, p) => s + p.secs, 0); // 19s
 
 export default function Spiralling() {
-  usePageMeta({ title: 'A moment to slow down — Theralink', description: '' });
+  usePageMeta({ title: 'A moment to slow down. Theralink', description: '' });
   const navigate = useNavigate();
   const [phaseIdx, setPhaseIdx] = useState(0);
   const [count, setCount] = useState<number>(PHASES[0].secs);
@@ -22,7 +22,7 @@ export default function Spiralling() {
   const [done, setDone] = useState(false);
 
   // Drive everything from a single animation frame loop anchored to performance.now().
-  // setInterval/setTimeout drift on iOS Safari (especially when backgrounded) — rAF
+  // setInterval/setTimeout drift on iOS Safari (especially when backgrounded). rAF
   // recovers because we recompute phase from elapsed time on every tick.
   const startRef = useRef<number>(performance.now());
   const targetRef = useRef(target);
@@ -144,7 +144,7 @@ export default function Spiralling() {
             className="text-center text-[12px] mt-2 mb-6"
             style={{ color: 'rgba(247,244,239,0.55)', letterSpacing: '1px' }}
           >
-            round {round} of {target} — tap circle for more
+            round {round} of {target}. tap circle for more
           </p>
 
           <div className="flex items-center justify-center gap-3 pb-2">
@@ -162,7 +162,7 @@ export default function Spiralling() {
             </button>
             <button
               type="button"
-              onClick={() => navigate('/thera')}
+              onClick={() => navigate('/thera?from=moment_spiralling')}
               className="px-5 py-2.5 rounded-full text-[13px]"
               style={{
                 background: 'rgba(216,226,220,0.1)',

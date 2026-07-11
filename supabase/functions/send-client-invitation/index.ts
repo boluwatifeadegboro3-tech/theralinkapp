@@ -141,7 +141,7 @@ Deno.serve(async (req) => {
       })
     }
 
-    // Send the email (best-effort — invitation stays in DB either way).
+    // Send the email (best-effort. invitation stays in DB either way).
     const { error: emailErr } = await admin.functions.invoke('send-transactional-email', {
       body: {
         templateName: 'therapist-client-invite',

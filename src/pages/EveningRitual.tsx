@@ -12,7 +12,7 @@ const STEPS = [
     id: 'arrived',
     eyebrow: 'Step 1 of 3 · about a minute',
     title: 'What landed today?',
-    helper: 'One thing — small or big — that you\'re carrying out of today.',
+    helper: 'One thing. small or big. that you\'re carrying out of today.',
     placeholder: 'A meeting that drained me. A laugh I needed. Something a friend said…',
   },
   {
@@ -41,7 +41,7 @@ export default function EveningRitual() {
 
   const update = (v: string) => {
     const next = [...answers];
-    next[step] = v.slice(0, 400);
+    next[step] = v.slice(0, 5000);
     setAnswers(next);
   };
 
@@ -52,7 +52,7 @@ export default function EveningRitual() {
     }
     if (!user) return;
     setSaving(true);
-    const composed = STEPS.map((s, i) => `${s.title}\n${answers[i] || '—'}`).join('\n\n');
+    const composed = STEPS.map((s, i) => `${s.title}\n${answers[i] || '.'}`).join('\n\n');
     const { error } = await (supabase as any).from('check_ins').insert({
       user_id: user.id,
       mode: 'guided',

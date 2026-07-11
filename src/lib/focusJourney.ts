@@ -92,7 +92,7 @@ const ITEM_JOURNEY: Record<string, FocusJourney> = {
     'naming what you feel',
     'not knowing what you are feeling',
     { route: '/moments/ground', label: 'Try a grounding skill', description: 'Come back to the body first.' },
-    { route: '/journal?compose=1', label: 'Write whatever comes — even if it makes no sense', description: 'The words come after.' },
+    { route: '/journal?compose=1', label: 'Write whatever comes. even if it makes no sense', description: 'The words come after.' },
     { route: '/circles', label: 'Find a Circle for low mood', description: 'You do not have to have the words.' },
   ),
   emotionally_exhausted: J(
@@ -782,13 +782,13 @@ const DEFAULT_JOURNEY: FocusJourney = {
 export function resolveFocusJourney(activeIds: string[]): FocusJourney {
   if (!activeIds.length) return DEFAULT_JOURNEY;
 
-  // 1. Item-level — first ticked id with a mapping wins.
+  // 1. Item-level. first ticked id with a mapping wins.
   for (const id of activeIds) {
     const j = ITEM_JOURNEY[id];
     if (j) return j;
   }
 
-  // 2. Group-level fallback — pick the group with the most picks.
+  // 2. Group-level fallback. pick the group with the most picks.
   const groups = derivedGroupsFromIds(activeIds);
   if (!groups.length) return DEFAULT_JOURNEY;
   const counts = new Map<LifeExperienceGroup, number>();

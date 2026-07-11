@@ -7,7 +7,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
  * The user is allowed to sit and do nothing.
  */
 export default function Grief() {
-  usePageMeta({ title: 'Grief comes in waves — Theralink', description: '' });
+  usePageMeta({ title: 'Grief comes in waves. Theralink', description: '' });
   const navigate = useNavigate();
 
   return (
@@ -125,7 +125,7 @@ export default function Grief() {
       <div className="mt-8">
         <button
           type="button"
-          onClick={() => navigate('/thera')}
+          onClick={() => navigate('/thera?from=moment_grief')}
           className="w-full px-5 py-3.5 rounded-full text-[14px] font-medium"
           style={{ background: '#4a7c6a', color: '#f7f4ef' }}
         >

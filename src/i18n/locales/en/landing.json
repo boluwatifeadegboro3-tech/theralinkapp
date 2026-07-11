@@ -5,7 +5,7 @@
     "toggleTherapist": "I'm a therapist",
     "toggleClient": "I'm a client",
     "headline": "The operating system for modern mental healthcare",
-    "subheadline": "Reduce admin, manage your caseload, support clients between sessions, and grow your practice — all in one platform.",
+    "subheadline": "Reduce admin, manage your caseload, support clients between sessions, and grow your practice. all in one platform.",
     "cta": "Start using Theralink",
     "loginCta": "Sign in",
     "trustLine": "Built with therapist feedback."
@@ -100,7 +100,8 @@
     ]
   },
   "socialProof": {
-    "title": "Early therapist feedback"
+    "counter": "Join {{count}}+ therapists exploring Theralink",
+    "quotesHeading": "What early testers are saying"
   },
   "finalCta": {
     "title": "Make therapy more effective between sessions.",
@@ -117,13 +118,9 @@
   "emailCapture": {
     "placeholder": "Your email address",
     "button": "Get early access",
-    "success": "You're on the list — we'll be in touch.",
-    "duplicate": "You're already on the list — thanks!",
+    "success": "You're on the list. we'll be in touch.",
+    "duplicate": "You're already on the list. thanks!",
     "error": "Something went wrong. Please try again."
-  },
-  "socialProof": {
-    "counter": "Join {{count}}+ therapists exploring Theralink",
-    "quotesHeading": "What early testers are saying"
   },
   "faq": {
     "heading": "Frequently asked questions",
@@ -138,15 +135,15 @@
     },
     "q3": {
       "question": "How do I invite my clients?",
-      "answer": "From your therapist console you send a personal email invite. Your client signs up in under a minute and joins your caseload — completely free for them."
+      "answer": "From your therapist console you send a personal email invite. Your client signs up in under a minute and joins your caseload. completely free for them."
     },
     "q4": {
       "question": "Is it really free for my clients?",
-      "answer": "Yes. Theralink uses a therapist-pays model — your clients never pay a penny. See <pricing>therapist pricing</pricing>."
+      "answer": "Yes. Theralink uses a therapist-pays model. your clients never pay a penny. See <pricing>therapist pricing</pricing>."
     },
     "q5": {
       "question": "What happens to client data if I cancel?",
-      "answer": "Your clients keep their personal account and history. You lose access to the therapist dashboard. Data retention follows our DPA — clients can export or delete their data at any time."
+      "answer": "Your clients keep their personal account and history. You lose access to the therapist dashboard. Data retention follows our DPA. clients can export or delete their data at any time."
     },
     "q6": {
       "question": "Is Theralink a crisis service?",
@@ -160,23 +157,32 @@
     "headlineA": "You don't have to",
     "headlineEm": "wait",
     "headlineB": "until next week",
-    "sub": "Theralink is a gentle space to check in, reflect and feel supported between sessions — whether or not you have a therapist right now.",
+    "sub": "Theralink is a gentle space to check in, reflect and feel supported between sessions. whether or not you have a therapist right now.",
     "cta": "Get started →"
   },
   "whatItIs": {
     "eyebrow": "What Theralink is",
     "headline": "A quiet space between sessions.",
-    "body1": "Theralink is a small, calm space to check in with yourself — when something's heavy, when you've noticed a shift, or just when you need a moment to land.",
-    "body2": "It isn't a crisis service, and it isn't a replacement for therapy. It's the bit in between — the Thursday night, the long weekend, the gap before your next appointment.",
-    "body3": "It works whether or not you have a therapist on Theralink. If you do, what you write can give them gentle context. If you don't, it's simply yours — a private place to put things down."
+    "body1": "Theralink is a small, calm space to check in with yourself. when something's heavy, when you've noticed a shift, or just when you need a moment to land.",
+    "body2": "It isn't a crisis service, and it isn't a replacement for therapy. It's the bit in between. the Thursday night, the long weekend, the gap before your next appointment.",
+    "body3": "It works whether or not you have a therapist on Theralink. If you do, what you write can give them gentle context. If you don't, it's simply yours. a private place to put things down."
   },
   "howItWorksClient": {
     "eyebrow": "How it works",
     "headline": "Small steps, on the days you need them.",
     "steps": {
-      "1": { "title": "Check in when you need to", "body": "Two-minute mood and feeling check ins, whenever something comes up." },
-      "2": { "title": "Reflect in your own words", "body": "A private space to put down what's hard, what's helped, what you noticed." },
-      "3": { "title": "Carry it into your next session", "body": "If you have a therapist on Theralink, what you share gives them gentle context. If not, it's still yours to keep." }
+      "1": {
+        "title": "Check in when you need to",
+        "body": "Two-minute mood and feeling check ins, whenever something comes up."
+      },
+      "2": {
+        "title": "Reflect in your own words",
+        "body": "A private space to put down what's hard, what's helped, what you noticed."
+      },
+      "3": {
+        "title": "Carry it into your next session",
+        "body": "If you have a therapist on Theralink, what you share gives them gentle context. If not, it's still yours to keep."
+      }
     }
   },
   "privacy": {
@@ -185,8 +191,8 @@
     "headlineB": "stays yours.",
     "items": {
       "1": "Encrypted and stored in the UK.",
-      "2": "You choose what — if anything — to share with a therapist.",
-      "3": "Delete anything, anytime — including your whole account."
+      "2": "You choose what. if anything. to share with a therapist.",
+      "3": "Delete anything, anytime. including your whole account."
     }
   },
   "feelingsPreview": {
@@ -196,13 +202,13 @@
     "reflection": "Today felt like too much. I just need somewhere to put it down before I sleep."
   },
   "quoteBandClient": {
-    "text": "“Somewhere to put it down — even when no one's there to listen yet.”",
+    "text": "“Somewhere to put it down. even when no one's there to listen yet.”",
     "attr": "What clients tell us"
   },
   "finalCtaClient": {
     "headlineA": "You don't have to",
     "headlineB": "hold it all on your own.",
-    "sub": "Start your private space — it takes under two minutes.",
+    "sub": "Start your private space. it takes under two minutes.",
     "cta": "Get started →",
     "trustLine": "Free for clients · No credit card · UK-based"
   }

@@ -89,7 +89,7 @@ export function TodaysFocusPanel({ clients, onSelectClient }: TodaysFocusPanelPr
       )}
 
       {riskClients.length === 0 && needsResponse.length === 0 && missedCheckIns.length === 0 && (
-        <p className="text-xs text-muted-foreground py-4 text-center">All clear — nothing urgent today ✓</p>
+        <p className="text-xs text-muted-foreground py-4 text-center">All clear. nothing urgent today ✓</p>
       )}
     </div>
   );

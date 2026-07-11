@@ -22,7 +22,7 @@ export function MemoryJournalPrompts({ onPick }: { onPick: (prompt: string) => v
       let line = '';
       switch (f.kind) {
         case 'person':  line = `What's the latest with ${f.subject}?`; break;
-        case 'event':   line = `Reflecting on ${f.subject} — what's stayed with you?`; break;
+        case 'event':   line = `Reflecting on ${f.subject}. what's stayed with you?`; break;
         case 'worry':   line = `Is ${f.subject} still on your mind today?`; break;
         case 'win':     line = `${f.subject} mattered. What did it teach you?`; break;
         case 'trigger': line = `${f.subject} has come up before. How did it feel today?`; break;

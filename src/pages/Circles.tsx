@@ -539,7 +539,7 @@ export default function Circles() {
             </p>
           </div>
 
-          {/* My Circles — active membership shown prominently at top */}
+          {/* My Circles. active membership shown prominently at top */}
           <MyCirclesSection
             memberships={memberships}
             circles={circles}

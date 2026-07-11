@@ -150,7 +150,7 @@ export function TodaysPlanCard() {
             color: MUTED, fontSize: 12, cursor: 'pointer', padding: 4,
           }}
         >
-          I'm okay — show today's focus
+          I'm okay. show today's focus
         </button>
       </CardShell>
     );

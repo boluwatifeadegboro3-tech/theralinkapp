@@ -41,7 +41,7 @@ const sections: {
           heading: 'In a mental health emergency or crisis situation:',
           bullets: [
             'Call emergency services (e.g., 999 in the UK, 911 in the US).',
-            'Contact a crisis line such as Samaritans (116 123 – UK) or a local equivalent.',
+            'Contact a crisis line such as Samaritans (116 123 , UK) or a local equivalent.',
             'Visit your nearest A&E / emergency department.',
           ],
         },
@@ -231,7 +231,7 @@ export default function Terms() {
 
         <div className="grid grid-cols-1 md:grid-cols-[220px_1fr] gap-8 items-start">
 
-          {/* Table of contents — sticky sidebar on desktop */}
+          {/* Table of contents. sticky sidebar on desktop */}
           <aside className="hidden md:block sticky top-20">
             <div className="border border-border rounded-xl p-4 bg-card">
               <p className="text-xs font-semibold text-muted-foreground uppercase tracking-widest mb-3">Contents</p>

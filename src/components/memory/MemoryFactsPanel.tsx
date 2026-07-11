@@ -60,7 +60,7 @@ export function MemoryFactsPanel() {
       <section className="rounded-2xl p-5" style={{ background: '#fff', border: '1px solid #ece9e0' }}>
         <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: ACCENT }}>What Thera remembers</p>
         <p className="text-[13px] mt-2" style={{ color: INK_SOFT }}>
-          Nothing yet. As you journal and reflect, Thera will quietly note the people, events and patterns that matter — and show them here so you can edit or forget anything.
+          Nothing yet. As you journal and reflect, Thera will quietly note the people, events and patterns that matter. and show them here so you can edit or forget anything.
         </p>
       </section>
     );

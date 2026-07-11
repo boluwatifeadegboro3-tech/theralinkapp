@@ -81,6 +81,7 @@ function parseSessionPrep(rawInput: string): PrepSection[] {
     if (headingMatch) {
       if (current) structuredSections.push(current);
       current = {
+        // no-dashes-allow (regex character class, not user copy)
         heading: headingMatch[1].replace(/^[#\d\.\)\*\-–\s]+/, '').replace(/:$/, '').trim(),
         lines: []
       };
@@ -206,7 +207,7 @@ export function SessionPrepTab({
             {/* Session Snapshot Strip */}
             {selectedClientId && !isExternalClient && (
               <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Session Snapshot — Last 7 Days</p>
+                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Session Snapshot. Last 7 Days</p>
                 <SessionSnapshotStrip clientId={selectedClientId} />
               </div>
             )}
@@ -260,7 +261,7 @@ export function SessionPrepTab({
               {/* Header strip with client name + meta + action buttons */}
               <div className="rounded-lg border border-border/60 bg-card px-3 py-2.5 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className="font-semibold text-sm">{t('sessionPrep.summaryTitle')} — {clientName}</h4>
+                  <h4 className="font-semibold text-sm">{t('sessionPrep.summaryTitle')}. {clientName}</h4>
                   <Badge variant="secondary" className="text-[10px]">AI</Badge>
                   {generatedAt && (
                     <Badge variant="outline" className="text-[10px] gap-1 text-muted-foreground">

@@ -169,7 +169,7 @@ export function useTheralinkNotices(): {
 
     // ── PROBLEM patterns ─────────────────────────────────────────────
 
-    // Recurring theme/tag — ≥5 separate entries, span ≥7 days, with a
+    // Recurring theme/tag. ≥5 separate entries, span ≥7 days, with a
     // meaningful signal (rising frequency this week vs last).
     const tagAppearances = new Map<string, string[]>(); // tag → ordered created_at ISOs
     for (const c of checkIns) {
@@ -215,7 +215,7 @@ export function useTheralinkNotices(): {
       });
     }
 
-    // Heavier-feeling week — avg mood last 7 vs prior 7 dropped ≥1, with ≥5 check ins in last 7.
+    // Heavier-feeling week. avg mood last 7 vs prior 7 dropped ≥1, with ≥5 check ins in last 7.
     const aMood = avgMood(last7);
     const pMood = avgMood(prior7);
     if (last7.length >= 5 && prior7.length >= 3 && aMood != null && pMood != null && pMood - aMood >= 1) {
@@ -231,7 +231,7 @@ export function useTheralinkNotices(): {
       }
     }
 
-    // Night-shift — more check ins after 9pm in last 7 vs prior 7, ≥30% rise, ≥5 entries.
+    // Night-shift. more check ins after 9pm in last 7 vs prior 7, ≥30% rise, ≥5 entries.
     const nightCount = (rows: any[]) =>
       rows.filter((c) => {
         const h = new Date(c.created_at).getHours();
@@ -254,7 +254,7 @@ export function useTheralinkNotices(): {
 
     // ── POSITIVE patterns ────────────────────────────────────────────
 
-    // Calmer after journaling — mood on days with a reflection > non-reflection days, by ≥1, over 14d, with ≥5 reflections.
+    // Calmer after journaling. mood on days with a reflection > non-reflection days, by ≥1, over 14d, with ≥5 reflections.
     const journalDays = last14.filter((c) => typeof c.reflection === 'string' && c.reflection.trim().length > 0);
     const nonJournalDays = last14.filter((c) => !(typeof c.reflection === 'string' && c.reflection.trim().length > 0));
     const aJ = avgMood(journalDays);
@@ -272,7 +272,7 @@ export function useTheralinkNotices(): {
       }
     }
 
-    // Consistency uptick — ≥5 distinct check in days this week vs ≤2 last week.
+    // Consistency uptick. ≥5 distinct check in days this week vs ≤2 last week.
     const distinct = (rows: any[]) => new Set(rows.map((c) => c.created_at.slice(0, 10))).size;
     if (distinct(last7) >= 5 && distinct(prior7) <= 2) {
       const key = 'consistency-uptick';
@@ -287,7 +287,7 @@ export function useTheralinkNotices(): {
       }
     }
 
-    // Lighter language — dominant tag last 7 sits in the "lighter" family while prior 7 sat in the "heavy" family.
+    // Lighter language. dominant tag last 7 sits in the "lighter" family while prior 7 sat in the "heavy" family.
     const HEAVY = new Set(['overwhelm','overwhelmed','anxious','anxiety','panic','stressed','stress','sad','low','exhausted','tired','hopeless','numb','angry','irritated']);
     const LIGHT = new Set(['calm','okay','steady','grateful','content','hopeful','relieved','focused','rested','present','grounded']);
     const dominantFamily = (rows: any[]): 'heavy' | 'light' | null => {
@@ -313,7 +313,7 @@ export function useTheralinkNotices(): {
       }
     }
 
-    // Theme fading — a tag that had ≥5 mentions in prior 14d drops ≥50% in current 7d.
+    // Theme fading. a tag that had ≥5 mentions in prior 14d drops ≥50% in current 7d.
     for (const [tag, times] of tagAppearances) {
       const prior14Count = times.filter((iso) => {
         const d = daysAgo(iso);

@@ -165,7 +165,7 @@ export function PreSessionDigest({ clientId, hasNextSession }: PreSessionDigestP
           Before your session Digest
         </CardTitle>
         <p className="text-xs text-muted-foreground">
-          {headerLabel} — {summary.days} {summary.days === 1 ? 'day' : 'days'}, {rows.length} check-{rows.length === 1 ? 'in' : 'ins'}
+          {headerLabel}. {summary.days} {summary.days === 1 ? 'day' : 'days'}, {rows.length} check-{rows.length === 1 ? 'in' : 'ins'}
         </p>
       </CardHeader>
       <CardContent className="px-4 pb-4 space-y-3">
@@ -208,7 +208,7 @@ export function PreSessionDigest({ clientId, hasNextSession }: PreSessionDigestP
             {summary.notable.map(r => (
               <div key={r.id} className="text-xs text-foreground/85 italic leading-snug">
                 "{(r.reflection_text || '').slice(0, 140)}{(r.reflection_text || '').length > 140 ? '…' : ''}"
-                <span className="not-italic text-[10px] text-muted-foreground ml-1">— {format(new Date(r.created_at), 'MMM d')}</span>
+                <span className="not-italic text-[10px] text-muted-foreground ml-1">. {format(new Date(r.created_at), 'MMM d')}</span>
               </div>
             ))}
           </div>

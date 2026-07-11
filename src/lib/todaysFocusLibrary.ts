@@ -58,7 +58,7 @@ export const FOCUS_LIBRARY: DailyFocus[] = [
 
   // Anxiety Management
   { id: 'am-1', category: 'anxiety_management', title: 'Evidence vs Fear',
-    prompt: 'When a worry shows up today, ask: "What evidence supports this thought — and what evidence doesn\'t?"',
+    prompt: 'When a worry shows up today, ask: "What evidence supports this thought. and what evidence doesn\'t?"',
     ctaLabel: 'Reflect on this', ctaRoute: J },
   { id: 'am-2', category: 'anxiety_management', title: 'Worst, Best, Likely',
     prompt: "Name the worst case, the best case, and the most likely case. Sit with the likely one.",
@@ -101,7 +101,7 @@ export const FOCUS_LIBRARY: DailyFocus[] = [
     prompt: 'Say one thing to yourself today that you would say to someone you love.',
     ctaLabel: 'Reflect on this', ctaRoute: J },
   { id: 'se-2', category: 'self_esteem', title: 'Evidence of Capability',
-    prompt: 'Name one hard thing you\'ve already handled. You did that — you can do more.',
+    prompt: 'Name one hard thing you\'ve already handled. You did that. you can do more.',
     ctaLabel: 'Reflect on this', ctaRoute: J },
   { id: 'se-3', category: 'self_esteem', title: 'Not Your Inner Critic',
     prompt: 'The harsh voice in your head is not a fact. Whose voice does it sound like?',
@@ -154,7 +154,7 @@ export const FOCUS_LIBRARY: DailyFocus[] = [
 
   // Gratitude
   { id: 'gr-1', category: 'gratitude', title: 'Something Quiet',
-    prompt: 'Name one small thing that worked today — not impressive, just real.',
+    prompt: 'Name one small thing that worked today. not impressive, just real.',
     ctaLabel: 'Write it down', ctaRoute: J },
   { id: 'gr-2', category: 'gratitude', title: 'A Person',
     prompt: "Who's someone, near or far, you're a little glad exists? Why?",
@@ -185,7 +185,7 @@ export const FOCUS_LIBRARY: DailyFocus[] = [
     prompt: 'There is no schedule for healing. You\'re where you are, and that\'s allowed.',
     ctaLabel: 'Reflect on this', ctaRoute: J },
   { id: 'sc-4', category: 'self_compassion', title: 'Tend, Don\'t Fix',
-    prompt: "You don't need to fix yourself today. Just tend to yourself — like you would a tired friend.",
+    prompt: "You don't need to fix yourself today. Just tend to yourself. like you would a tired friend.",
     ctaLabel: 'Reflect on this', ctaRoute: J },
 ];
 
@@ -193,7 +193,7 @@ export function focusesByCategory(cat: FocusCategory): DailyFocus[] {
   return FOCUS_LIBRARY.filter(f => f.category === cat);
 }
 
-// Orientation pool — gentle, focus-area-agnostic prompts shown to people
+// Orientation pool. gentle, focus-area-agnostic prompts shown to people
 // who haven't told us yet what they're carrying. Time-of-day aware so the
 // suggestion still feels right when nothing else is known.
 export const ORIENTATION_FOCUSES: DailyFocus[] = [
@@ -201,7 +201,7 @@ export const ORIENTATION_FOCUSES: DailyFocus[] = [
     id: 'orient-morning',
     category: 'self_compassion',
     title: 'A soft start',
-    prompt: 'A two-minute check in is the gentlest place to begin. Just notice how today is landing — no judgement, no plan.',
+    prompt: 'A two-minute check in is the gentlest place to begin. Just notice how today is landing. no judgement, no plan.',
     ctaLabel: 'Start a check in',
     ctaRoute: '/check-in',
   },
@@ -209,7 +209,7 @@ export const ORIENTATION_FOCUSES: DailyFocus[] = [
     id: 'orient-midday',
     category: 'mindfulness',
     title: 'One honest line',
-    prompt: 'What is one true thing about how today is going so far? It can be small — boring even. Just true.',
+    prompt: 'What is one true thing about how today is going so far? It can be small. boring even. Just true.',
     ctaLabel: 'Write a line',
     ctaRoute: '/journal/new',
   },

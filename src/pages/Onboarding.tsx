@@ -149,7 +149,7 @@ export default function Onboarding() {
       }
 
 
-      // Best-effort invite token application — non-blocking.
+      // Best-effort invite token application. non-blocking.
       // Accepts a full /join/<token> URL or just the raw token.
       if (hasTherapist === 'yes' && inviteCode.trim().length > 0) {
         const raw = inviteCode.trim();
@@ -371,7 +371,7 @@ export default function Onboarding() {
                 <h2 className="font-display font-light text-2xl text-foreground leading-tight">
                   How are you <em className="text-gold not-italic italic">feeling today?</em>
                 </h2>
-                <p className="text-xs text-muted-foreground">A quick read — this becomes your first check in.</p>
+                <p className="text-xs text-muted-foreground">A quick read. this becomes your first check in.</p>
 
                 <div className="grid grid-cols-3 gap-2">
                   {[
@@ -399,7 +399,7 @@ export default function Onboarding() {
                 <div className="space-y-2 pt-2">
                   <div className="flex items-center justify-between text-xs text-muted-foreground">
                     <span>Or pick a number</span>
-                    <span className="text-foreground font-medium">{moodTouched ? moodToday : '—'} / 10</span>
+                    <span className="text-foreground font-medium">{moodTouched ? moodToday : '.'} / 10</span>
                   </div>
                   <input
                     type="range"

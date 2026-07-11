@@ -145,7 +145,7 @@ export function ChatMessage({ message, analysis, onChipClick }: ChatMessageProps
             </div>
           )}
 
-          {/* Conversation analysis card — only on last AI message */}
+          {/* Conversation analysis card. only on last AI message */}
           {!isUser && analysis && (
             <ConversationInsightCard analysis={analysis} />
           )}

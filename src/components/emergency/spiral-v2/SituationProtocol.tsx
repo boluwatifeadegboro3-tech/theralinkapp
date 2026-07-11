@@ -59,7 +59,7 @@ export function SituationProtocol({ situationType, onComplete }: SituationProtoc
 
       {/* Protocol name */}
       <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">
-        {protocol.name} — Stage {stageIndex + 1}/{protocol.stages.length}
+        {protocol.name}. Stage {stageIndex + 1}/{protocol.stages.length}
       </p>
 
       {/* Stage content */}

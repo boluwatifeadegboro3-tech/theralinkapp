@@ -42,7 +42,7 @@ const WeeklyRecapEmail = ({
           {nickname ? `${nickname}, here's your week.` : "Here's your week."}
         </Heading>
         <Text style={text}>
-          A quiet look at the last seven days. Nothing to do — just something to notice.
+          A quiet look at the last seven days. Nothing to do. just something to notice.
         </Text>
 
         <Section style={statsRow}>
@@ -52,7 +52,7 @@ const WeeklyRecapEmail = ({
           </div>
           <div style={statCard}>
             <div style={statLabel}>Avg mood</div>
-            <div style={statValue}>{moodAvg ? moodAvg.toFixed(1) : '—'}</div>
+            <div style={statValue}>{moodAvg ? moodAvg.toFixed(1) : '.'}</div>
           </div>
           <div style={statCard}>
             <div style={statLabel}>Skills</div>

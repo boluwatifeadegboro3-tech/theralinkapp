@@ -319,7 +319,7 @@ export function TherapistDiscoveryPanel({
             className="text-[15px] italic leading-relaxed"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: inkSoft }}
           >
-            No therapists match that just yet — our network is growing. You can also explore the
+            No therapists match that just yet. our network is growing. You can also explore the
             official UK directories below.
           </p>
         </div>
