@@ -34,6 +34,9 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+
 interface NotificationRequest {
   type: "assignment_created" | "session_approved" | "session_rejected";
   therapistId?: string;
@@ -358,8 +361,8 @@ const handler = async (req: Request): Promise<Response> => {
         .single();
 
       if (circleData) {
-        circleName = circleData.title;
-        circleTopic = circleData.topic;
+        circleName = escapeHtml(circleData.title || "");
+        circleTopic = circleData.topic ? escapeHtml(circleData.topic) : undefined;
       }
     }
 
@@ -377,7 +380,7 @@ const handler = async (req: Request): Promise<Response> => {
       }
 
       therapistEmail = profileData.email;
-      therapistName = profileData.nickname || "Therapist";
+      therapistName = escapeHtml(profileData.nickname || "Therapist");
       logStep("Found therapist", { email: therapistEmail, name: therapistName });
     }
 
@@ -394,8 +397,8 @@ const handler = async (req: Request): Promise<Response> => {
         throw new Error("Circle not found");
       }
 
-      circleName = circleData.title;
-      circleTopic = circleData.topic;
+      circleName = escapeHtml(circleData.title || "");
+      circleTopic = circleData.topic ? escapeHtml(circleData.topic) : undefined;
       circleDay = getDayName(circleData.day_of_week);
       circleTime = formatTime(circleData.start_time);
     }

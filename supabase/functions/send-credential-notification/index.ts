@@ -233,13 +233,13 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     const therapistEmail = profileData.email;
-    const therapistName = profileData.nickname || "Therapist";
+    const therapistName = escapeHtml(profileData.nickname || "Therapist");
     logStep("Found therapist", { email: therapistEmail, name: therapistName });
 
-    // Get email template
+    // Get email template (rejectionReason is also user/admin-supplied text)
     const template = getEmailTemplate(type, {
       therapistName,
-      rejectionReason,
+      rejectionReason: rejectionReason ? escapeHtml(rejectionReason) : undefined,
     });
 
     logStep("Sending email", { to: therapistEmail, subject: template.subject });
