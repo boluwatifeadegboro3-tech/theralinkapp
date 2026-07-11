@@ -56,9 +56,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .eq('user_id', userId)
       .single();
     
-    if (roleData) {
-      setUserRole(roleData.role);
-    }
+    setUserRole(roleData?.role ?? 'client');
 
     // Load language preference from user_preferences
     const { data: prefsData } = await supabase
