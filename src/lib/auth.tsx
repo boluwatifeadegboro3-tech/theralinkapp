@@ -260,7 +260,7 @@ export function resolvePostAuthRoute({
 
   // Strict application-status gating for therapist route.
   if (therapistApplicationStatus === 'approved') {
-    if (!profile.onboarding_completed) return '/therapist-intake';
+    if (!profile.onboarding_completed) return '/therapist/onboarding';
     return '/therapist';
   }
   if (therapistApplicationStatus === 'pending') return '/therapist-pending';

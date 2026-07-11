@@ -19,7 +19,7 @@ import { SplashScreen } from '@/components/SplashScreen';
  *   - status = approved &&
  *     onboarding_completed → renders {children}
  *   - status = approved &&
- *     !onboarding_completed→ /therapist-intake
+ *     !onboarding_completed→ /therapist/onboarding
  *
  * This is the single source of truth — child routes should NOT re-check
  * application status or navigate on mount. That eliminates the client-dashboard
@@ -59,7 +59,7 @@ export function TherapistRouteGate({ children }: { children: ReactNode }) {
       }
       if (status === 'approved') {
         if (!profile.onboarding_completed) {
-          navigate('/therapist-intake', { replace: true });
+          navigate('/therapist/onboarding', { replace: true });
           return;
         }
         setResolved(true);

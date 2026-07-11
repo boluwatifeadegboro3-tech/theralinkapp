@@ -65,7 +65,7 @@ export default function Onboarding() {
     if (!user) { navigate('/auth'); return; }
     const stored = (profile as any)?.intent_role || localStorage.getItem(ROLE_KEY);
     if (!stored) { navigate('/role-select', { replace: true }); return; }
-    if (stored === 'therapist') { navigate('/therapist-intake', { replace: true }); return; }
+    if (stored === 'therapist') { navigate('/therapist/onboarding', { replace: true }); return; }
     if (profile?.onboarding_completed) navigate('/dashboard', { replace: true });
   }, [user, profile, authLoading, navigate]);
 

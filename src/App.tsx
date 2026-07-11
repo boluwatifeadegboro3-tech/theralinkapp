@@ -17,7 +17,7 @@ const Landing = lazy(() => import("./pages/Landing"));
 const Auth = lazy(() => import("./pages/Auth"));
 const Onboarding = lazy(() => import("./pages/Onboarding"));
 const RoleSelect = lazy(() => import("./pages/RoleSelect"));
-const TherapistIntake = lazy(() => import("./pages/TherapistIntake"));
+const TherapistOnboarding = lazy(() => import("./pages/TherapistOnboarding"));
 const PreAuthQuestionnaire = lazy(() => import("./pages/PreAuthQuestionnaire"));
 
 // Core authenticated pages
@@ -217,7 +217,8 @@ const router = createBrowserRouter(
         { path: "/auth", element: <Auth /> },
         { path: "/onboarding", element: <Onboarding /> },
         { path: "/role-select", element: <RoleSelect /> },
-        { path: "/therapist-intake", element: <TherapistIntake /> },
+        { path: "/therapist/onboarding", element: <TherapistOnboarding /> },
+        { path: "/therapist-intake", element: <Navigate to="/therapist/onboarding" replace /> },
         { path: "/questionnaire", element: <PreAuthQuestionnaire /> },
         { path: "/dashboard", element: <Dashboard /> },
         { path: "/check-in", element: <CheckIn /> },

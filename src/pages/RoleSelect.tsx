@@ -20,7 +20,7 @@ export default function RoleSelect() {
     if (authLoading) return;
     if (!user) { navigate('/auth'); return; }
     const stored = (profile as any)?.intent_role || localStorage.getItem(ROLE_KEY);
-    if (stored === 'therapist') navigate('/therapist-intake', { replace: true });
+    if (stored === 'therapist') navigate('/therapist/onboarding', { replace: true });
     else if (stored === 'client' && !profile?.onboarding_completed) navigate('/onboarding', { replace: true });
     else if (profile?.onboarding_completed) navigate('/dashboard', { replace: true });
   }, [user, profile, authLoading, navigate]);
@@ -32,7 +32,7 @@ export default function RoleSelect() {
       localStorage.setItem(ROLE_KEY, role);
       await supabase.from('profiles').update({ intent_role: role } as any).eq('id', user.id);
       await refreshProfile();
-      navigate(role === 'therapist' ? '/therapist-intake' : '/onboarding', { replace: true });
+      navigate(role === 'therapist' ? '/therapist/onboarding' : '/onboarding', { replace: true });
     } finally {
       setSaving(null);
     }
