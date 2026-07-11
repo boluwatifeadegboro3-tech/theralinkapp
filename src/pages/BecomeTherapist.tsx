@@ -36,7 +36,7 @@ export default function BecomeTherapist() {
   }, [user, authLoading]);
 
   const handleStartApplication = () => {
-    navigate('/therapist-signup');
+    navigate('/therapist/onboarding');
   };
 
   const benefits = [
@@ -202,7 +202,7 @@ export default function BecomeTherapist() {
                                   .eq('user_id', user!.id);
                                 if (error) throw error;
                                 setExistingApplication(null);
-                                navigate('/therapist-signup');
+                                navigate('/therapist/onboarding');
                                 toast({
                                   title: 'Reapply from the start',
                                   description: 'Your new application will begin fresh.',
