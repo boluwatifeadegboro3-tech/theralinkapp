@@ -49,7 +49,7 @@ export function PendingInvitationCard({ invitation, onChanged }: Props) {
       const token = sessionData?.session?.access_token;
       const { error } = await supabase.functions.invoke('send-client-invitation', {
         body: {
-          invitedEmail: invitation.invited_email,
+          email: invitation.invited_email,
           message: invitation.message ?? undefined,
           resendInvitationId: invitation.id,
         },
