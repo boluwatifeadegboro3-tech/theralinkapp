@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { ClientCard } from './ClientCard';
 import { RiskFlagClientCard } from './RiskFlagClientCard';
 import { PendingClientCard } from './PendingClientCard';
+import { PendingInvitationCard, type PendingInvitationRow } from './PendingInvitationCard';
 import { ClientTriageList } from './ClientTriageList';
 import { ClientDetailPanel } from './ClientDetailPanel';
 import type { Client, Assignment } from './types';
@@ -17,6 +18,7 @@ type MoodFilter = 'all' | 'risk' | 'up' | 'down' | 'stable';
 interface ClientsTabProps {
   activeClients: Client[];
   pendingClients: Client[];
+  pendingInvitations?: PendingInvitationRow[];
   therapistId: string;
   onInviteClick: () => void;
   onChat: (client: { therapistClientId: string; name: string }) => void;
@@ -40,6 +42,7 @@ interface ClientsTabProps {
 export function ClientsTab({
   activeClients,
   pendingClients,
+  pendingInvitations = [],
   therapistId,
   onInviteClick,
   onChat,
@@ -120,7 +123,7 @@ export function ClientsTab({
     );
   }
 
-  if (activeClients.length === 0 && pendingClients.length === 0) {
+  if (activeClients.length === 0 && pendingClients.length === 0 && pendingInvitations.length === 0) {
     return (
       <Card>
         <CardContent className="p-8 text-center">
@@ -263,7 +266,21 @@ export function ClientsTab({
         </div>
       )}
 
-      {/* Pending invitations */}
+      {/* Pending invitations (client_invitations) */}
+      {pendingInvitations.length > 0 && (
+        <div>
+          <h3 className="text-sm font-medium text-muted-foreground mb-2">
+            Awaiting response ({pendingInvitations.length})
+          </h3>
+          <div className="grid gap-2">
+            {pendingInvitations.map((inv) => (
+              <PendingInvitationCard key={inv.id} invitation={inv} onChanged={onRefresh} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Legacy pending client links */}
       {pendingClients.length > 0 && (
         <div>
           <h3 className="text-sm font-medium text-muted-foreground mb-2">

@@ -55,6 +55,14 @@ export default function Therapist() {
 
   const [activeView, setActiveView] = useState<TherapistView>('dashboard');
   const [clients, setClients] = useState<Client[]>([]);
+  const [pendingInvitations, setPendingInvitations] = useState<Array<{
+    id: string;
+    invited_email: string;
+    status: string;
+    expires_at: string;
+    created_at: string;
+    message: string | null;
+  }>>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [tracks, setTracks] = useState<Track[]>([]);
   const [skills, setSkills] = useState<Skill[]>([]);
@@ -314,6 +322,15 @@ export default function Therapist() {
       setClients(enrichedClients);
     }
 
+    // Pending client_invitations for this therapist
+    const { data: invitesData } = await supabase
+      .from('client_invitations')
+      .select('id, invited_email, status, expires_at, created_at, message')
+      .eq('therapist_user_id', user.id)
+      .eq('status', 'pending')
+      .order('created_at', { ascending: false });
+    setPendingInvitations(invitesData ?? []);
+
     const { data: assignmentsData } = await supabase
       .from('therapist_assignments')
       .select('*')
@@ -371,6 +388,7 @@ export default function Therapist() {
     if (!user || (userRole !== 'therapist' && userRole !== 'admin')) return;
     const tables = [
       'therapist_clients',
+      'client_invitations',
       'session_requests',
       'therapist_assignments',
       'therapist_session_notes',
@@ -415,10 +433,15 @@ export default function Therapist() {
             title: 'Already in your list',
             description: `${payload.name} is already connected to you.`,
           });
+        } else if ((data as any).alreadyInvited) {
+          toast({
+            title: 'Invitation already pending',
+            description: `${payload.name} has an open invitation from you — they can accept it any time.`,
+          });
         } else {
           toast({
             title: 'Invitation sent',
-            description: `${payload.name} will see a request to connect in their Theralink app.`,
+            description: `${payload.name} will see the invitation in their Theralink app${(data as any).emailSent ? ' and inbox' : ''}.`,
           });
         }
       } else if ((data as any)?.mode === 'external') {
@@ -636,6 +659,7 @@ export default function Therapist() {
             <ClientsTab
               activeClients={activeClients}
               pendingClients={clients.filter(c => c.status === 'pending')}
+              pendingInvitations={pendingInvitations}
               therapistId={user!.id}
               onInviteClick={() => setInviteOpen(true)}
               onChat={(info) => handleOpenChat(info)}
