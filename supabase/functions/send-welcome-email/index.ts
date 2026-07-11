@@ -48,7 +48,7 @@ serve(async (req) => {
       });
     }
 
-    // SECURITY: Never trust caller-supplied recipient — fetch the authenticated
+    // SECURITY: Never trust caller-supplied recipient. fetch the authenticated
     // user's verified email + nickname from the database via service role.
     const adminClient = createClient(
       Deno.env.get('SUPABASE_URL')!,
@@ -132,4 +132,35 @@ serve(async (req) => {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${RESEND_API_KEY}`
+        'Authorization': `Bearer ${RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: 'Theralink <info@theralinkapp.me>',
+        to: [email],
+        subject: 'Welcome to Theralink 🌿',
+        html: htmlContent,
+      }),
+    });
+
+    if (!res.ok) {
+      const error = await res.text();
+      console.error('Resend error:', error);
+      return new Response(JSON.stringify({ error: 'Failed to send email' }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    return new Response(JSON.stringify({ success: true }), {
+      status: 200,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
+  } catch (err) {
+    console.error('send-welcome-email error:', err);
+    return new Response(JSON.stringify({ error: 'Internal server error' }), {
+      status: 500,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
+  }
+});
