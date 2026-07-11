@@ -299,6 +299,7 @@ const router = createBrowserRouter(
         { path: "/tools/tipp", element: <TIPP /> },
         { path: "/notifications", element: <Notifications /> },
         { path: "/reflect", element: <Reflect /> },
+        { path: "/integrations/:provider/callback", element: <OAuthCallback /> },
         { path: "*", element: <NotFound /> },
       ],
     },
