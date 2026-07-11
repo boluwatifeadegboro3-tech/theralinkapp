@@ -297,19 +297,21 @@ export default function Profile() {
 
 
           <div className="space-y-4">
-            {/* Focus Areas. opens dedicated grouped page */}
-            <button
-              type="button"
-              onClick={() => window.location.assign('/profile/focus-areas')}
-              className="w-full text-left rounded-xl border border-border bg-card p-4 hover:border-primary/50 transition-colors"
-            >
-              <div className="font-display italic text-lg text-foreground">Focus Areas</div>
-              <div className="text-sm text-muted-foreground mt-1">
-                {currentGoals && currentGoals.length > 0
-                  ? `${currentGoals.length} selected. Tap to update.`
-                  : "Tell Theralink what you're carrying right now."}
-              </div>
-            </button>
+            {/* Focus Areas. Profile only — this is identity, not a preference. */}
+            {!isSettingsPage && (
+              <button
+                type="button"
+                onClick={() => window.location.assign('/profile/focus-areas')}
+                className="w-full text-left rounded-xl border border-border bg-card p-4 hover:border-primary/50 transition-colors"
+              >
+                <div className="font-display italic text-lg text-foreground">Focus Areas</div>
+                <div className="text-sm text-muted-foreground mt-1">
+                  {currentGoals && currentGoals.length > 0
+                    ? `${currentGoals.length} selected. Tap to update.`
+                    : "Tell Theralink what you're carrying right now."}
+                </div>
+              </button>
+            )}
 
             {/* Profile. always visible */}
             <ProfileSection
@@ -535,8 +537,8 @@ export default function Profile() {
             {loading ? t('settings:saving') : t('settings:save')}
           </Button>
 
-          {/* Achievements Section */}
-          <AchievementsList showAll={true} />
+          {/* Achievements Section — Profile only (progress belongs with identity). */}
+          {!isSettingsPage && <AchievementsList showAll={true} />}
 
           {/* Danger Zone */}
           {isSettingsPage && <DangerZone userId={user.id} />}
