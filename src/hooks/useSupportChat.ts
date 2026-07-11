@@ -669,5 +669,6 @@ export function useSupportChat() {
     deleteConversation,
     fetchConversations,
     primeFromCheckIn,
+    primeFromContext,
   };
 }
