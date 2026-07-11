@@ -40,7 +40,7 @@ export function EngagementMetrics({
   const trendColor = checkInGrowthPercent > 0 ? 'text-success' : checkInGrowthPercent < 0 ? 'text-destructive' : 'text-muted-foreground';
 
   const trendWord = checkInGrowthPercent > 0 ? 'up' : checkInGrowthPercent < 0 ? 'down' : 'flat';
-  const insight = `${dailyActiveUsers} ${dailyActiveUsers === 1 ? 'person' : 'people'} used TheraLink today, ${weeklyActiveUsers} this week. Check-ins are ${trendWord} ${Math.abs(checkInGrowthPercent).toFixed(0)}% vs last week.`;
+  const insight = `${dailyActiveUsers} ${dailyActiveUsers === 1 ? 'person' : 'people'} used Theralink today, ${weeklyActiveUsers} this week. Check-ins are ${trendWord} ${Math.abs(checkInGrowthPercent).toFixed(0)}% vs last week.`;
 
   return (
     <Card>

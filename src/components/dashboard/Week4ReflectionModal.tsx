@@ -62,7 +62,7 @@ export function Week4ReflectionModal() {
           <>
             <DialogHeader>
               <DialogTitle className="font-display text-2xl leading-tight">
-                How's TheraLink fitting into your life?
+                How's Theralink fitting into your life?
               </DialogTitle>
               <DialogDescription className="text-sm text-muted-foreground pt-2">
                 Is it helping? Are there moments where you're using it instead of reaching out to someone real?
@@ -105,7 +105,7 @@ export function Week4ReflectionModal() {
                 Reaching out matters.
               </DialogTitle>
               <DialogDescription className="text-sm text-muted-foreground pt-2">
-                TheraLink works best alongside real human support. not as a replacement.
+                Theralink works best alongside real human support. not as a replacement.
                 Here are two gentle next steps, whenever you're ready.
               </DialogDescription>
             </DialogHeader>

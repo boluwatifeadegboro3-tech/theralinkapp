@@ -30,7 +30,7 @@ export function DisclaimerBanner() {
       <div className="container mx-auto flex items-start gap-2">
         <Info className="h-4 w-4 text-accent-foreground shrink-0 mt-0.5" />
         <p className="text-xs text-accent-foreground flex-1">
-          THERALINK provides structured self-help tools and moderated peer support. It is not a medical service, not therapy, and does not provide diagnosis or treatment. If you are in danger or considering self-harm, contact your local emergency number or a crisis service immediately.
+          Theralink provides structured self-help tools and moderated peer support. It is not a medical service, not therapy, and does not provide diagnosis or treatment. If you are in danger or considering self-harm, contact your local emergency number or a crisis service immediately.
         </p>
         <Button
           variant="ghost"

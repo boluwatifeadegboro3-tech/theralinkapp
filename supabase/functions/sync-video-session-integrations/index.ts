@@ -63,7 +63,7 @@ Deno.serve(async (req) => {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            topic: 'TheraLink Session',
+            topic: 'Theralink Session',
             type: 2,
             start_time: toISOUTC(start),
             duration: session.duration_minutes || 60,
@@ -104,8 +104,8 @@ Deno.serve(async (req) => {
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            summary: 'TheraLink Session',
-            description: session.notes || 'Video session scheduled via TheraLink',
+            summary: 'Theralink Session',
+            description: session.notes || 'Video session scheduled via Theralink',
             start: { dateTime: toISOUTC(start), timeZone: 'UTC' },
             end: { dateTime: toISOUTC(end), timeZone: 'UTC' },
             reminders: { useDefault: true },

@@ -308,7 +308,7 @@ export default function Founder() {
   }, []);
 
   useEffect(() => {
-    document.title = "Founder · TheraLink";
+    document.title = "Founder · Theralink";
     let meta = document.querySelector('meta[name="robots"]');
     if (!meta) {
       meta = document.createElement("meta");
@@ -354,7 +354,7 @@ export default function Founder() {
         {/* ============ Top bar ============ */}
         <div className="flex items-baseline justify-between gap-6 mb-6">
           <h1 className="font-serif text-3xl" style={{ color: forest, fontFamily: "'Cormorant Garamond', Georgia, serif" }}>
-            TheraLink · Founder
+            Theralink · Founder
           </h1>
           <div className="flex items-center gap-3 text-xs" style={{ color: taupe }}>
             {data?.generated_at && <span>Updated {fmtRelativeExact(data.generated_at)}</span>}

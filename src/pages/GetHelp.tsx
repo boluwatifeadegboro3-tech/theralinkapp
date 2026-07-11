@@ -78,7 +78,7 @@ export default function GetHelp() {
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
           <Link to={user ? '/dashboard' : '/'} className="flex items-center gap-2">
             <TheralinkLogo size="lg" />
-            <span className="text-xl font-bold text-foreground">THERALINK</span>
+            <span className="text-xl font-bold text-foreground">Theralink</span>
           </Link>
           <SmartBackButton label={user ? t('common:nav.dashboard') : t('common:nav.home')} fallback={user ? '/dashboard' : '/'} />
 
@@ -96,7 +96,7 @@ export default function GetHelp() {
               <div>
                 <h1 className="text-xl font-bold text-destructive mb-2">{t('help:header.title')}</h1>
                 <p className="text-foreground">
-                  {t('help:crisis.emergencyNotice', 'If you feel unsafe, are thinking about self-harm, or might hurt someone else, contact your local emergency number immediately. THERALINK cannot provide emergency services.')}
+                  {t('help:crisis.emergencyNotice', 'If you feel unsafe, are thinking about self-harm, or might hurt someone else, contact your local emergency number immediately. Theralink cannot provide emergency services.')}
                 </p>
               </div>
             </div>

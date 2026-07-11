@@ -40,7 +40,7 @@
   },
   "appearance": {
     "title": "外观",
-    "description": "自定义 THERALINK 的显示方式",
+    "description": "自定义 Theralink 的显示方式",
     "theme": "主题",
     "themeLight": "浅色",
     "themeDark": "深色",

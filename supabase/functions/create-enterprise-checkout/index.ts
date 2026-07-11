@@ -102,7 +102,7 @@ serve(async (req) => {
         price_data: {
           currency: 'gbp',
           product_data: {
-            name: `THERALINK Enterprise - ${seatCountNum} Seats`,
+            name: `Theralink Enterprise - ${seatCountNum} Seats`,
             description: `Monthly subscription for ${seatCountNum} team members`,
           },
           unit_amount: customPricePence,

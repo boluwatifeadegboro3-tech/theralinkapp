@@ -36,7 +36,7 @@ export function Day14RecheckModal() {
             What's shifted in the last two weeks?
           </DialogTitle>
           <DialogDescription className="text-sm leading-relaxed">
-            Your focus areas shape the support you see across TheraLink. A 30-second re-tune
+            Your focus areas shape the support you see across Theralink. A 30-second re-tune
             keeps it relevant.
           </DialogDescription>
         </DialogHeader>

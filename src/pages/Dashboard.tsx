@@ -171,7 +171,7 @@ export default function Dashboard() {
   ) {
     return (
       <div className="route-frame flex min-h-screen items-center justify-center bg-background px-6">
-        <div className="text-center text-sm text-muted-foreground">Opening your TheraLink space...</div>
+        <div className="text-center text-sm text-muted-foreground">Opening your Theralink space...</div>
       </div>
     );
   }

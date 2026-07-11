@@ -78,7 +78,7 @@ export function exportWorkspacePDF({
   doc.setFontSize(18);
   doc.setFont('helvetica', 'bold');
   doc.setTextColor(255, 255, 255);
-  doc.text('THERALINK', margin, 12);
+  doc.text('Theralink', margin, 12);
   doc.setFontSize(10);
   doc.setFont('helvetica', 'normal');
   doc.text('Clinical Session Summary. CONFIDENTIAL', margin, 20);
@@ -151,7 +151,7 @@ export function exportWorkspacePDF({
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(150, 150, 150);
     doc.text(
-      `THERALINK. Confidential Clinical Record. Page ${i} of ${totalPages}`,
+      `Theralink. Confidential Clinical Record. Page ${i} of ${totalPages}`,
       pageW / 2,
       doc.internal.pageSize.getHeight() - 8,
       { align: 'center' }

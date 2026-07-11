@@ -54,7 +54,7 @@ export function AppearanceSettings({ theme, onThemeChange }: AppearanceSettingsP
             Theme
           </CardTitle>
           <CardDescription>
-            Choose how THERALINK looks on your device.
+            Choose how Theralink looks on your device.
           </CardDescription>
         </CardHeader>
         <CardContent>

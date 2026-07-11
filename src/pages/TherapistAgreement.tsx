@@ -35,7 +35,7 @@ function generatePDF() {
 
   doc.setFillColor(100, 80, 200); doc.rect(0, 0, pageW, 28, 'F');
   doc.setFontSize(18); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
-  doc.text('THERALINK', margin, 12);
+  doc.text('Theralink', margin, 12);
   doc.setFontSize(10); doc.setFont('helvetica', 'normal');
   doc.text('Therapist Agreement', margin, 20);
   doc.setTextColor(0, 0, 0); y = 36;

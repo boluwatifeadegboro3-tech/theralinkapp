@@ -10,7 +10,7 @@ describe('CirclesHeader', () => {
         <CirclesHeader />
       </BrowserRouter>
     );
-    expect(screen.getByText('THERALINK')).toBeInTheDocument();
+    expect(screen.getByText('Theralink')).toBeInTheDocument();
     expect(screen.getByText('Dashboard')).toBeInTheDocument();
   });
 });

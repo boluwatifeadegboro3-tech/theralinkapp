@@ -108,7 +108,7 @@ export function DemographicInsightsTab() {
       </div>
 
       <p className="font-serif italic text-foreground/80 text-base">
-        A snapshot of who's using TheraLink and how they're feeling, grouped by age, location, and what they're working on.
+        A snapshot of who's using Theralink and how they're feeling, grouped by age, location, and what they're working on.
       </p>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -168,7 +168,7 @@ export function DemographicInsightsTab() {
 
           <div>
             <h3 className="text-sm font-semibold text-foreground mb-1">Who has signed up overall</h3>
-            <p className="font-serif italic text-foreground/80 text-sm mb-3">The makeup of every person who's joined TheraLink since launch. useful for understanding who the product reaches.</p>
+            <p className="font-serif italic text-foreground/80 text-sm mb-3">The makeup of every person who's joined Theralink since launch. useful for understanding who the product reaches.</p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <BreakdownCard title="By age" buckets={data.onboarding_demographics.by_age_range} />
               <BreakdownCard title="By location" buckets={data.onboarding_demographics.by_region} />

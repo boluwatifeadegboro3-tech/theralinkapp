@@ -39,7 +39,7 @@ const ROLE_KEY = 'theralink_role_intent';
 
 const MILESTONES = [
   { n: 1, label: 'Professional profile', icon: Stethoscope, why: 'So your future clients see the real practitioner behind the profile. not a form entry.' },
-  { n: 2, label: 'Credential verification', icon: ShieldCheck, why: 'Every therapist on TheraLink is verified. This step protects clients and protects your reputation.' },
+  { n: 2, label: 'Credential verification', icon: ShieldCheck, why: 'Every therapist on Theralink is verified. This step protects clients and protects your reputation.' },
   { n: 3, label: 'Practice profile', icon: Globe, why: 'This is how new clients discover you in Find a Therapist. Warm, specific, and honest works best.' },
   { n: 4, label: 'Review & submit', icon: Check, why: "Final look. you're joining a small, quality-led network of clinicians." },
 ];
@@ -50,7 +50,7 @@ const MILESTONES = [
  * therapist is fully approved (SubmittedScreen is calm, not confetti).
  */
 export default function TherapistOnboarding() {
-  usePageMeta({ title: 'Join TheraLink · Therapist onboarding', description: 'Complete your TheraLink therapist profile.' });
+  usePageMeta({ title: 'Join Theralink · Therapist onboarding', description: 'Complete your Theralink therapist profile.' });
   const { user, profile, loading: authLoading, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -434,7 +434,7 @@ export default function TherapistOnboarding() {
                       <Input className="mt-2" value={challengeOther} onChange={(e) => setChallengeOther(e.target.value)} placeholder="Tell us more" maxLength={80} />
                     )}
                   </Field>
-                  <Field label="How did you hear about TheraLink? *">
+                  <Field label="How did you hear about Theralink? *">
                     <div className="grid grid-cols-1 gap-2">
                       {REFERRAL_SOURCES.map((r) => (
                         <ChoiceButton key={r} active={referral === r} onClick={() => setReferral(r)}>{r}</ChoiceButton>

@@ -32,7 +32,7 @@ interface Row {
  * are shown as read-only history.
  */
 export default function Invitations() {
-  usePageMeta({ title: 'My invitations · TheraLink', description: 'Therapist invitations sent to you.' });
+  usePageMeta({ title: 'My invitations · Theralink', description: 'Therapist invitations sent to you.' });
   const { user } = useAuth();
   const navigate = useNavigate();
   const [rows, setRows] = useState<Row[]>([]);

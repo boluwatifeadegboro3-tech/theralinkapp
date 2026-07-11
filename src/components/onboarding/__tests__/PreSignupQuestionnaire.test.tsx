@@ -178,7 +178,7 @@ describe("PreSignupQuestionnaire", () => {
     );
 
     expect(
-      screen.getByText(/THERALINK isn't designed for crisis support/)
+      screen.getByText(/Theralink isn't designed for crisis support/)
     ).toBeInTheDocument();
   });
 

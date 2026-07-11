@@ -131,7 +131,7 @@ export function InstallPrompt() {
             <Smartphone className="h-5 w-5 text-primary" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="font-semibold text-sm text-foreground mb-0.5">Add THERALINK to your phone</p>
+            <p className="font-semibold text-sm text-foreground mb-0.5">Add Theralink to your phone</p>
             <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
               Install the app on your home screen for quick access. works offline too.
             </p>

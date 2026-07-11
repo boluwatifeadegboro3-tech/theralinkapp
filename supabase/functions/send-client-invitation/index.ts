@@ -136,7 +136,7 @@ Deno.serve(async (req) => {
         user_id: invitedUserId,
         type: 'therapist_invitation',
         title: 'New therapist invitation',
-        message: `${therapistName} has invited you to connect on TheraLink.`,
+        message: `${therapistName} has invited you to connect on Theralink.`,
         link: `/invite/${inserted.token}`,
       })
     }
