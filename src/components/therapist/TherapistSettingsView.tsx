@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Settings, User, Clock, MessageCircle, Lock } from 'lucide-react';
+import { Settings, User, MessageCircle, Lock } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
