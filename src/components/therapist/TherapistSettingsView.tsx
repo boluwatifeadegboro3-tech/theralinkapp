@@ -93,19 +93,8 @@ export function TherapistSettingsView() {
         <p className="text-sm text-muted-foreground mt-1">Manage your profile, availability, and notification preferences.</p>
       </div>
 
-      {/* Availability */}
-      <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
-        <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-          <Clock className="h-4 w-4 text-primary" /> Availability
-        </h3>
-        <div className="flex items-center justify-between">
-          <div>
-            <Label className="text-sm">Accepting new clients</Label>
-            <p className="text-xs text-muted-foreground">When off, you won't appear in the therapist directory.</p>
-          </div>
-          <Switch checked={available} onCheckedChange={handleToggleAvailability} />
-        </div>
-      </div>
+      {/* Availability is managed via the Discoverability section below */}
+
 
       {/* Between-session messaging */}
       <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
