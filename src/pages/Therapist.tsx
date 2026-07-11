@@ -654,6 +654,7 @@ export default function Therapist() {
             <ClientsTab
               activeClients={activeClients}
               pendingClients={clients.filter(c => c.status === 'pending')}
+              pendingInvitations={pendingInvitations}
               therapistId={user!.id}
               onInviteClick={() => setInviteOpen(true)}
               onChat={(info) => handleOpenChat(info)}
