@@ -54,6 +54,17 @@ Deno.serve(async (req) => {
 
     const admin = createClient(supabaseUrl, serviceKey)
 
+    // Authorization: caller must be an approved therapist or admin.
+    // The service-role client below bypasses RLS, so we must enforce the
+    // therapist-only rule that RLS would normally apply here in code.
+    const [{ data: therapistRole }, { data: adminRole }, { data: verifiedProfile }] = await Promise.all([
+      admin.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'therapist').maybeSingle(),
+      admin.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'admin').maybeSingle(),
+      admin.from('profiles').select('therapist_verified').eq('id', user.id).maybeSingle(),
+    ])
+    const isTherapist = !!therapistRole || !!adminRole || (verifiedProfile as any)?.therapist_verified === true
+    if (!isTherapist) return json({ error: 'forbidden' }, 403)
+
     // Therapist display name for the email
     const { data: therapist } = await admin
       .from('profiles')

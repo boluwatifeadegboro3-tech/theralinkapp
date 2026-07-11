@@ -1,6 +1,9 @@
 // Edge function: transcribe-checkin-audio
 // Receives a base64 audio blob from the client and forwards it to Lovable AI
 // (OpenAI-compatible /v1/audio/transcriptions) for speech-to-text.
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -23,6 +26,41 @@ Deno.serve(async (req) => {
   }
 
   try {
+    // Require a verified Supabase JWT — this endpoint calls a paid AI gateway.
+    const authHeader = req.headers.get("Authorization") || "";
+    if (!authHeader.startsWith("Bearer ")) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const token = authHeader.slice(7);
+    const authClient = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_ANON_KEY")!,
+      { auth: { persistSession: false } },
+    );
+    const { data: claimsData, error: claimsError } = await authClient.auth.getClaims(token);
+    const userId = claimsData?.claims?.sub as string | undefined;
+    if (claimsError || !userId) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Per-user + per-IP rate limits to prevent AI-credit abuse.
+    const ipPrefix = ipPrefixFromRequest(req);
+    const rlUser = await checkRateLimit(`transcribe-checkin-audio:user:${userId}`, 30, 3600);
+    const rlIp = await checkRateLimit(`transcribe-checkin-audio:ip:${ipPrefix}`, 60, 3600);
+    if (!rlUser.allowed || !rlIp.allowed) {
+      const retryAfter = Math.max(rlUser.retryAfter, rlIp.retryAfter);
+      return new Response(JSON.stringify({ error: "Too many requests" }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(retryAfter) },
+      });
+    }
+
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
       return new Response(JSON.stringify({ error: "missing_api_key" }), {
@@ -83,7 +121,7 @@ Deno.serve(async (req) => {
     });
   } catch (e) {
     console.error("transcribe-checkin-audio error", e);
-    return new Response(JSON.stringify({ error: e instanceof Error ? e.message : String(e) }), {
+    return new Response(JSON.stringify({ error: "internal_error" }), {
       status: 500,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
