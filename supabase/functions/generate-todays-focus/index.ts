@@ -505,6 +505,46 @@ OUTPUT. STRICT JSON ONLY, no prose, no markdown:
         ...customAreas.map((s) => `custom: ${String(s)}`),
       ].slice(0, 12);
 
+      // ── CROSS-DAY CONTINUITY GRAPH ──────────────────────────────────
+      // Small privacy-preserving snapshot: yesterday's steps + which slots
+      // the user actually completed, plus the last 3 days of focus themes.
+      const yesterday = recentFocuses[0] ?? null;
+      const yesterdayIncomplete = yesterday
+        ? SLOT_KEYS.filter((k) => !yesterday.completed_slots.includes(k))
+        : [];
+      const yesterdayTonight = yesterday && Array.isArray((history?.[0] as any)?.steps)
+        ? (history![0] as any).steps.find((s: any) => s?.when === "Tonight")
+        : null;
+
+      // Last journal snippet (title + first 120 chars) — no bodies indexed.
+      const { data: lastJournal } = await admin
+        .from("journal_entries" as any)
+        .select("title,body,created_at")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      const carryContext = {
+        yesterday_theme: yesterday?.theme ?? null,
+        yesterday_completed_slots: yesterday?.completed_slots ?? [],
+        yesterday_incomplete_slots: yesterdayIncomplete,
+        yesterday_tonight_instruction: yesterdayTonight?.instruction ?? null,
+        last_3_days_themes: recentFocuses.slice(0, 3).map((r) => r.theme).filter(Boolean),
+        completions_today: mergedCompletions,
+        last_journal: lastJournal ? {
+          when: (lastJournal as any).created_at,
+          title: String((lastJournal as any).title ?? "").slice(0, 80),
+          snippet: String((lastJournal as any).body ?? "").slice(0, 120),
+        } : null,
+      };
+
+      const alreadyDone = mergedCompletions.map((c) => ({
+        slot: c.slot,
+        tool_used: c.tool_used,
+        note: c.note ?? null,
+      }));
+
       const ctx = {
         today,
         nickname: profile?.nickname ?? null,
@@ -531,9 +571,12 @@ OUTPUT. STRICT JSON ONLY, no prose, no markdown:
           feeling_tags: recentCheckin.feeling_tags ?? [],
         } : null,
         recent_focuses: recentFocuses.slice(0, 3),
+        cross_day_context: carryContext,
+        already_done_today: alreadyDone,
         memory_facts: memoryFacts.slice(0, 20),
         intelligence_profile: intelligence ?? null,
       };
+
 
 
       const callModel = async (extraInstruction = "") => {
