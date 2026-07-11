@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { ClientCard } from './ClientCard';
 import { RiskFlagClientCard } from './RiskFlagClientCard';
 import { PendingClientCard } from './PendingClientCard';
+import { PendingInvitationCard, type PendingInvitationRow } from './PendingInvitationCard';
 import { ClientTriageList } from './ClientTriageList';
 import { ClientDetailPanel } from './ClientDetailPanel';
 import type { Client, Assignment } from './types';
