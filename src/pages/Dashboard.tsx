@@ -147,15 +147,20 @@ export default function Dashboard() {
   const intentIsTherapist = ((profile as any)?.intent_role || '').toLowerCase() === 'therapist';
   const onboardingIncomplete = profile && !profile.onboarding_completed;
 
-  // Therapists should never see the client dashboard — redirect handled in effect above.
-  // Block render until: auth resolved, profile loaded, role resolved (not null),
-  // and user is confirmed to be a client with completed onboarding.
+  // Therapist preview mode: allow therapists to view the client dashboard when
+  // they explicitly opened it via the "Client dashboard" link in TherapistLayout.
+  const therapistPreviewingClient = (() => {
+    if (typeof window === 'undefined') return false;
+    if (new URLSearchParams(window.location.search).get('as') === 'client') return true;
+    try { return sessionStorage.getItem('therapist_preview_client') === '1'; } catch { return false; }
+  })();
+
   if (
     authLoading ||
     !profile ||
     userRole === null ||
-    isTherapistRole ||
-    intentIsTherapist ||
+    (isTherapistRole && !therapistPreviewingClient) ||
+    (intentIsTherapist && !therapistPreviewingClient) ||
     onboardingIncomplete
   ) {
     return <div className="route-frame" style={{ backgroundColor: '#f7f4ef' }} aria-hidden="true" />;
