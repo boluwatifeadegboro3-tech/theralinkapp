@@ -7,6 +7,8 @@ export interface VideoSession {
   id: string;
   therapist_client_id: string;
   room_name: string;
+  join_url: string | null;
+  calendar_event_id: string | null;
   scheduled_for: string;
   duration_minutes: number;
   status: 'scheduled' | 'active' | 'completed' | 'cancelled';
