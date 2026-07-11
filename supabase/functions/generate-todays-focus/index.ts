@@ -268,13 +268,53 @@ Deno.serve(async (req) => {
     // preserved when preserve_header is true (the card header doesn't flicker).
     const checkinChanged = recentCheckinAt > 0 && recentCheckinAt > cachedAt;
 
+    // ── Merge completions (existing row + incoming from client) ────────
+    const existingCompletionsRaw = Array.isArray((existing as any)?.completions)
+      ? ((existing as any).completions as any[])
+      : [];
+    const completionsMap = new Map<SlotKey, Completion>();
+    for (const c of existingCompletionsRaw) {
+      if (c && SLOT_KEYS.includes(c.slot)) {
+        completionsMap.set(c.slot, {
+          slot: c.slot,
+          tool_used: String(c.tool_used ?? "unknown").slice(0, 40),
+          completed_at: String(c.completed_at ?? new Date().toISOString()),
+          note: typeof c.note === "string" ? c.note.slice(0, 200) : undefined,
+        });
+      }
+    }
+    for (const c of incomingCompletions) completionsMap.set(c.slot, c);
+    const mergedCompletions: Completion[] = SLOT_KEYS
+      .map((k) => completionsMap.get(k))
+      .filter((c): c is Completion => !!c);
+    const hasNewCompletions = incomingCompletions.length > 0;
+    const allSlotsDone = mergedCompletions.length === 3;
+
     // Per-calendar-day cache. Regenerate when forced, when focus areas changed
     // after caching, or when a new check-in landed since we last generated.
-    if (existing && existing.steps && !force && !focusAreasChangedToday && !checkinChanged) {
+    // Also regenerate when the client just marked a slot complete (so the
+    // remaining slots can adapt) — unless every slot is already done.
+    const shouldRegenerate =
+      force || focusAreasChangedToday || checkinChanged || (hasNewCompletions && !allSlotsDone);
+
+    if (existing && existing.steps && !shouldRegenerate) {
+      // Nothing to regenerate. Still persist merged completions if they changed.
+      if (hasNewCompletions) {
+        const { data: updated } = await admin
+          .from("daily_focus")
+          .update({ completions: mergedCompletions as any })
+          .eq("id", (existing as any).id)
+          .select("*")
+          .single();
+        return new Response(JSON.stringify({ focus: updated ?? existing }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
       return new Response(JSON.stringify({ focus: existing }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+
 
     // Last 7 days of focuses for anti-repetition.
     const { data: history } = await admin
