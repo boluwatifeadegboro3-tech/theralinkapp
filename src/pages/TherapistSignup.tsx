@@ -339,19 +339,25 @@ export default function TherapistSignup() {
 
       // Send therapist welcome email
       try {
-        await supabase.functions.invoke('send-welcome-email', {
+        const { error: welcomeEmailError } = await supabase.functions.invoke('send-welcome-email', {
           body: { userId, email: userEmail, role: 'therapist' },
         });
-      } catch (_) { /* non-blocking */ }
+        if (welcomeEmailError) console.warn('Therapist welcome email failed:', welcomeEmailError.message);
+      } catch (emailError) {
+        console.warn('Therapist welcome email failed:', emailError);
+      }
 
       // Notify admins of new application
       try {
         if (inserted?.id) {
-          await supabase.functions.invoke('notify-admins-therapist-application', {
+          const { error: notifyError } = await supabase.functions.invoke('notify-admins-therapist-application', {
             body: { applicationId: inserted.id },
           });
+          if (notifyError) console.warn('Admin therapist application notification failed:', notifyError.message);
         }
-      } catch (_) { /* non-blocking */ }
+      } catch (notifyError) {
+        console.warn('Admin therapist application notification failed:', notifyError);
+      }
 
       setSubmitted(true);
     } catch (err: any) {
@@ -409,7 +415,14 @@ export default function TherapistSignup() {
               </p>
               <div className="flex flex-col sm:flex-row gap-2 justify-center pt-2">
                 <Button variant="outline" onClick={() => navigate('/therapist-pending')}>View application status</Button>
-                <Button onClick={() => navigate('/dashboard')}>Explore TheraLink while you wait</Button>
+                <Button
+                  onClick={() => {
+                    try { sessionStorage.setItem('therapist_preview_client', '1'); } catch {}
+                    navigate('/dashboard?as=client');
+                  }}
+                >
+                  Explore TheraLink while you wait
+                </Button>
               </div>
             </CardContent>
           </Card>

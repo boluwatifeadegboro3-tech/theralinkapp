@@ -140,6 +140,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         emailRedirectTo: redirectUrl
       }
     });
+
+    if (!error && data?.user?.id) {
+      supabase.functions.invoke('send-welcome-email', {
+        body: { userId: data.user.id, role: 'client' },
+      }).then(({ error: welcomeError }) => {
+        if (welcomeError) console.warn('Welcome email failed:', welcomeError.message);
+      }).catch((welcomeError) => {
+        console.warn('Welcome email failed:', welcomeError);
+      });
+    }
     
     return { error, data };
   };
