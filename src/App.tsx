@@ -273,6 +273,8 @@ const router = createBrowserRouter(
         { path: "/journal/new", element: <JournalNewEntry /> },
         { path: "/contact", element: <Contact /> },
         { path: "/join/:token", element: <JoinTherapist /> },
+        { path: "/invite/:token", element: <Invitation /> },
+        { path: "/invitations", element: <Invitations /> },
         { path: "/dpa", element: <DataProcessingAgreement /> },
         { path: "/safeguarding", element: <SafeguardingPolicy /> },
         { path: "/therapist-agreement", element: <TherapistAgreement /> },
