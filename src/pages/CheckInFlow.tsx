@@ -698,13 +698,23 @@ function TextWithVoice({
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
           rows={rows}
+          ref={(el) => {
+            if (!el) return;
+            el.style.height = 'auto';
+            el.style.height = `${Math.max(el.scrollHeight, rows * 24 + 24)}px`;
+          }}
+          onInput={(e) => {
+            const el = e.currentTarget;
+            el.style.height = 'auto';
+            el.style.height = `${el.scrollHeight}px`;
+          }}
           onKeyDown={(e) => {
             if (onSubmit && e.key === 'Enter' && !e.shiftKey) {
               e.preventDefault();
               onSubmit();
             }
           }}
-          className="w-full px-4 py-3 pr-12 rounded-2xl border focus:outline-none focus:ring-2 transition-shadow"
+          className="w-full px-4 py-3 pr-12 rounded-2xl border focus:outline-none focus:ring-2 transition-shadow resize-none overflow-hidden"
           style={{
             background: '#ffffff',
             borderColor: `${SAGE}55`,
