@@ -31,6 +31,9 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+
 interface NotificationRequest {
   type: "credential_approved" | "credential_rejected";
   therapistId: string;
@@ -230,13 +233,13 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     const therapistEmail = profileData.email;
-    const therapistName = profileData.nickname || "Therapist";
+    const therapistName = escapeHtml(profileData.nickname || "Therapist");
     logStep("Found therapist", { email: therapistEmail, name: therapistName });
 
-    // Get email template
+    // Get email template (rejectionReason is also user/admin-supplied text)
     const template = getEmailTemplate(type, {
       therapistName,
-      rejectionReason,
+      rejectionReason: rejectionReason ? escapeHtml(rejectionReason) : undefined,
     });
 
     logStep("Sending email", { to: therapistEmail, subject: template.subject });

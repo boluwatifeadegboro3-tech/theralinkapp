@@ -170,13 +170,17 @@ const DAILY_VARIANTS: Array<{
   },
 ];
 
+const escapeHtml = (s: string) =>
+  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]!));
+
 function buildEmailHtml(opts: {
   name: string;
   variant: typeof DAILY_VARIANTS[number];
   unsubscribeUrl: string;
 }): string {
   const { name, variant, unsubscribeUrl } = opts;
-  const heading = variant.heading(name);
+  const safeName = escapeHtml(name);
+  const heading = escapeHtml(variant.heading(safeName));
   const lines = variant.highlight.lines.map(
     (l) => `<tr><td style="padding-bottom:8px;"><p style="margin:0;font-size:14px;color:#4a4a6a;line-height:1.6;">${l}</p></td></tr>`,
   ).join("");

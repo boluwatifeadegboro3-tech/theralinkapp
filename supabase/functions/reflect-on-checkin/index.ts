@@ -1,6 +1,9 @@
 // Edge function: reflect-on-checkin
 // Takes the user's just-completed check-in answers and returns a short
 // 2-3 sentence Cormorant-style reflection that mirrors what they said.
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -14,6 +17,22 @@ interface Body {
   one_sentence?: string;
   time_band?: string;
   life_context?: string[];
+}
+
+const cap = (s: unknown, n: number) => (typeof s === "string" ? s.slice(0, n) : "");
+const capArr = (a: unknown, itemMax: number, listMax: number) =>
+  Array.isArray(a) ? a.slice(0, listMax).map((x) => cap(x, itemMax)).filter(Boolean) : [];
+
+function sanitize(body: any): Body {
+  return {
+    opening_question: cap(body?.opening_question, 300),
+    opening_answer: cap(body?.opening_answer, 1000),
+    mood_words: capArr(body?.mood_words, 40, 20),
+    body_zones: capArr(body?.body_zones, 40, 20),
+    one_sentence: cap(body?.one_sentence, 500),
+    time_band: cap(body?.time_band, 40),
+    life_context: capArr(body?.life_context, 60, 20),
+  };
 }
 
 function fallback(b: Body): string {
@@ -34,7 +53,43 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
   try {
-    const body = (await req.json()) as Body;
+    // Require a verified Supabase JWT — this function calls the paid AI gateway.
+    const authHeader = req.headers.get("Authorization") || "";
+    if (!authHeader.startsWith("Bearer ")) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+    const token = authHeader.slice(7);
+    const authClient = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_ANON_KEY")!,
+      { auth: { persistSession: false } },
+    );
+    const { data: claimsData, error: claimsError } = await authClient.auth.getClaims(token);
+    const userId = claimsData?.claims?.sub as string | undefined;
+    if (claimsError || !userId) {
+      return new Response(JSON.stringify({ error: "Unauthorized" }), {
+        status: 401,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Per-user + per-IP rate limits to protect AI credits.
+    const ipPrefix = ipPrefixFromRequest(req);
+    const rlUser = await checkRateLimit(`reflect-on-checkin:user:${userId}`, 30, 3600);
+    const rlIp = await checkRateLimit(`reflect-on-checkin:ip:${ipPrefix}`, 60, 3600);
+    if (!rlUser.allowed || !rlIp.allowed) {
+      const retryAfter = Math.max(rlUser.retryAfter, rlIp.retryAfter);
+      return new Response(JSON.stringify({ error: "Too many requests" }), {
+        status: 429,
+        headers: { ...corsHeaders, "Content-Type": "application/json", "Retry-After": String(retryAfter) },
+      });
+    }
+
+    const raw = await req.json().catch(() => ({}));
+    const body = sanitize(raw);
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
 
     if (!LOVABLE_API_KEY) {
@@ -87,10 +142,10 @@ Write the reflection now. JSON only.`;
       });
     }
 
-    const json = await resp.json();
-    const raw = json?.choices?.[0]?.message?.content;
+    const jsonResp = await resp.json();
+    const content = jsonResp?.choices?.[0]?.message?.content;
     let parsed: any = null;
-    try { parsed = typeof raw === "string" ? JSON.parse(raw) : raw; } catch { /* ignore */ }
+    try { parsed = typeof content === "string" ? JSON.parse(content) : content; } catch { /* ignore */ }
     const text = typeof parsed?.reflection === "string" ? parsed.reflection.trim() : "";
     return new Response(JSON.stringify({ reflection: text || fallback(body) }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
