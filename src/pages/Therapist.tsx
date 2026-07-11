@@ -433,10 +433,15 @@ export default function Therapist() {
             title: 'Already in your list',
             description: `${payload.name} is already connected to you.`,
           });
+        } else if ((data as any).alreadyInvited) {
+          toast({
+            title: 'Invitation already pending',
+            description: `${payload.name} has an open invitation from you — they can accept it any time.`,
+          });
         } else {
           toast({
             title: 'Invitation sent',
-            description: `${payload.name} will see a request to connect in their Theralink app.`,
+            description: `${payload.name} will see the invitation in their Theralink app${(data as any).emailSent ? ' and inbox' : ''}.`,
           });
         }
       } else if ((data as any)?.mode === 'external') {
