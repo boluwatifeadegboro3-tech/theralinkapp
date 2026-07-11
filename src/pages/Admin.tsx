@@ -374,7 +374,7 @@ export default function Admin() {
             <TabsContent value="analytics"><AnalyticsDashboard /></TabsContent>
             <TabsContent value="funnel"><FunnelAnalyticsDashboard /></TabsContent>
             <TabsContent value="insights"><DemographicInsightsTab /></TabsContent>
-            <TabsContent value="verification"><VerificationRequestsTab /></TabsContent>
+            
             <TabsContent value="users" className="space-y-4">
               <UsersTab
                 profiles={profiles}
