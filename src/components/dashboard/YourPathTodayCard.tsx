@@ -414,6 +414,11 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 {focus.opening_line}
               </p>
             )}
+            {focus?.carry_context?.continuity_note && (
+              <p className="text-[12px] mt-1 leading-snug italic" style={{ color: SAGE }}>
+                {focus.carry_context.continuity_note}
+              </p>
+            )}
           </div>
         </div>
       </div>
