@@ -113,9 +113,8 @@ Deno.serve(async (req) => {
         'send-client-invitation',
         {
           body: {
-            invitedEmail: email,
+            email,
             message: note ?? undefined,
-            clientName: name,
           },
           headers: { Authorization: auth },
         },
