@@ -9,6 +9,7 @@ import {
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useNotifications, type NotificationRow } from '@/hooks/useNotifications';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { useAuth } from '@/lib/auth';
 
 const KIND_ICONS: Record<string, React.ElementType> = {
   session_request: Calendar,
