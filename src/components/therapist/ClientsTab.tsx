@@ -266,7 +266,21 @@ export function ClientsTab({
         </div>
       )}
 
-      {/* Pending invitations */}
+      {/* Pending invitations (client_invitations) */}
+      {pendingInvitations.length > 0 && (
+        <div>
+          <h3 className="text-sm font-medium text-muted-foreground mb-2">
+            Awaiting response ({pendingInvitations.length})
+          </h3>
+          <div className="grid gap-2">
+            {pendingInvitations.map((inv) => (
+              <PendingInvitationCard key={inv.id} invitation={inv} onChanged={onRefresh} />
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Legacy pending client links */}
       {pendingClients.length > 0 && (
         <div>
           <h3 className="text-sm font-medium text-muted-foreground mb-2">
