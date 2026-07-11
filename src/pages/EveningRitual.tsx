@@ -41,7 +41,7 @@ export default function EveningRitual() {
 
   const update = (v: string) => {
     const next = [...answers];
-    next[step] = v.slice(0, 400);
+    next[step] = v.slice(0, 5000);
     setAnswers(next);
   };
 
