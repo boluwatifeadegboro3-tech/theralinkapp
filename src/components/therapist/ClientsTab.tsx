@@ -123,7 +123,7 @@ export function ClientsTab({
     );
   }
 
-  if (activeClients.length === 0 && pendingClients.length === 0) {
+  if (activeClients.length === 0 && pendingClients.length === 0 && pendingInvitations.length === 0) {
     return (
       <Card>
         <CardContent className="p-8 text-center">
