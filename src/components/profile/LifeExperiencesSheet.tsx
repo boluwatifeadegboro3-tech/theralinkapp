@@ -37,13 +37,20 @@ export function LifeExperiencesSheet({ open, onOpenChange }: Props) {
         life_experiences_prompted_at: new Date().toISOString(),
       })
       .eq('id', user.id);
-    setSaving(false);
     if (error) {
+      setSaving(false);
       toast({ title: "Couldn't save", description: error.message, variant: 'destructive' });
       return;
     }
     await refreshProfile();
-    toast({ title: 'Saved', description: 'Theralink will use this to shape your check ins, tools, and circles.' });
+    // Regenerate Today's Focus so the dashboard reflects the latest emotional context.
+    try {
+      await supabase.functions.invoke('generate-todays-focus', { body: { force: true } });
+    } catch (err) {
+      console.warn('Focus regeneration failed after carrying update', err);
+    }
+    setSaving(false);
+    toast({ title: 'Saved', description: "We're refreshing today's focus to match what you're carrying." });
     onOpenChange(false);
   };
 
