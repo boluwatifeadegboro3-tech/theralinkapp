@@ -124,7 +124,10 @@ export default function TherapistPending() {
               <div className="flex flex-col sm:flex-row gap-2">
                 <Button
                   className="flex-1"
-                  onClick={() => navigate('/dashboard')}
+                  onClick={() => {
+                    try { sessionStorage.setItem('therapist_preview_client', '1'); } catch {}
+                    navigate('/dashboard?as=client');
+                  }}
                 >
                   Explore TheraLink while you wait
                 </Button>
