@@ -81,6 +81,7 @@ function parseSessionPrep(rawInput: string): PrepSection[] {
     if (headingMatch) {
       if (current) structuredSections.push(current);
       current = {
+        // no-dashes-allow (regex character class, not user copy)
         heading: headingMatch[1].replace(/^[#\d\.\)\*\-–\s]+/, '').replace(/:$/, '').trim(),
         lines: []
       };
