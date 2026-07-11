@@ -1026,7 +1026,9 @@ export type Database = {
       daily_focus: {
         Row: {
           anchor: string | null
+          carry_context: Json
           category: string
+          completions: Json
           created_at: string
           cta_label: string
           cta_route: string
@@ -1044,7 +1046,9 @@ export type Database = {
         }
         Insert: {
           anchor?: string | null
+          carry_context?: Json
           category: string
+          completions?: Json
           created_at?: string
           cta_label: string
           cta_route: string
@@ -1062,7 +1066,9 @@ export type Database = {
         }
         Update: {
           anchor?: string | null
+          carry_context?: Json
           category?: string
+          completions?: Json
           created_at?: string
           cta_label?: string
           cta_route?: string

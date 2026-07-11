@@ -1,53 +1,71 @@
-Large scope, so grouped into phases. Everything is client-side + one edge function; no schema changes required except a small `daily_focus.source_context` column so downstream screens know why the plan was generated.
+## Phase 3 — Sequential slot regeneration
 
-## Phase 1 — "What I'm Carrying" input feels like journaling
-Files: `LifeExperiencesSheet.tsx`, `UpdateExperiencesPrompt.tsx`, any "Something else" textarea in `CheckInFlow.tsx` / `EveningRitual.tsx`.
-- Remove `maxLength` from the "Something else" and free-form carrying textareas. Keep a soft technical cap at 5000 chars (silent, no counter).
-- Swap `<Textarea rows=…>` for an auto-growing textarea (measure scrollHeight on input, min 3 rows, no max).
-- Wire drafts through the existing `useDraftAutosave` hook, keyed by field id, debounced 400ms to localStorage; restore on remount.
-- Drop any visible "x/120 characters" counter.
+**Goal:** When a user completes one focus step (Right now / Later today / Tonight), the *remaining* steps re-shape based on what they just did, without touching the completed step or the header.
 
-## Phase 2 — Update carrying → regenerate Today's Focus live
-Files: `useTodaysFocus.ts`, `useTodaysDailyFocus.ts`, `daily_focus` writer, new/edge fn.
-- Add edge function `regenerate-daily-focus` (Lovable AI, `openai/gpt-5.5`) that takes the latest carrying entries + recent check-ins and returns `{ focus, right_now, later_today, tonight, source_context }`. Store into `daily_focus` (upsert per user per day).
-- On save inside `LifeExperiencesSheet` / `UpdateExperiencesPrompt`, call the edge function, then broadcast a Supabase realtime `daily_focus` change.
-- `useTodaysFocus` subscribes to `postgres_changes` on `daily_focus` scoped to `user_id = auth.uid()` and re-fetches on any change. Add framer-motion `AnimatePresence` fade/slide when the payload id changes so the dashboard swaps smoothly with no reload.
+### Data
+Add two columns to `daily_focus` (migration):
+- `completions jsonb not null default '[]'::jsonb` — array of `{ slot: "right_now"|"later_today"|"tonight", tool_used: string, completed_at: timestamptz, note?: string }`
+- `carry_context jsonb not null default '{}'::jsonb` — rolling 7-day signals snapshot used to prompt the model (populated by Phase 5).
 
-## Phase 3 — Sequential adaptation (Right Now → Later → Tonight)
-Files: `YourPathTodayCard.tsx`, `daily_plans`, edge fn above.
-- When a slot is marked complete, append `{ slot, completed_at, tool_used }` to `daily_focus.completions` (jsonb).
-- The edge fn is re-invoked with the completions context and only regenerates the *next unstarted* slot(s), preserving completed ones.
-- The card highlights the newly rewritten slot with a subtle badge ("Updated after your reset").
+Grants + RLS: existing `daily_focus` policies already scope by `user_id`; no policy change needed.
 
-## Phase 4 — Thera opens with context
-Files: `SupportChat.tsx`, `useSupportChat.ts`, all entry points (Today's Focus card, Right Now / Later / Tonight buttons, Reflection, Update Carrying, journal prompts, mood insights, notification deep links, moment pages).
-- Adopt a single query-string contract: `/support-chat?from=<source>&ref=<id>` — sources: `todays_focus | right_now | later_today | tonight | reflection | carrying_update | journal_prompt | notification | mood_insight | moment_<name>`.
-- Update every entry point to build the URL with `from` and any relevant id (focus row id, prompt id, notification id).
-- `useSupportChat` reads params, fetches the referenced object + last carrying update + last check-in, and seeds a system+opening assistant turn using a small prompt template map (one line per source). Example: `carrying_update → "I noticed you updated what you're carrying. Tell me more about what's been happening."`
-- Persist the seed so refresh keeps continuity: conversation row stores `origin_source` and `origin_ref`.
+### Edge function changes (`generate-todays-focus`)
+Accept new body fields:
+- `completed_slots: Array<{ slot, tool_used, note? }>`
+- `preserve_completed: boolean` (default true)
 
-## Phase 5 — Day-long continuity graph
-- The edge fn always loads the last 24h of: latest carrying, today's completions, latest reflection, latest journal, latest mood — and feeds them as structured context. Tomorrow's first `daily_focus` build reads yesterday's reflection + tonight's journal to seed continuity.
-- No new tables; use existing `check_ins`, `reflections`, `journal entries`, `daily_focus.completions`.
+Flow:
+1. Load existing row (already does this).
+2. Append any newly-passed completions to `completions`.
+3. When regenerating, only ask the model for steps whose slot is NOT in `completions`. Prompt gets a new section: `ALREADY DONE TODAY: <slot> → <tool_used> (<note>)`.
+4. Merge: keep completed steps from `existing.steps` verbatim, splice new instructions into the empty slots. Header (`theme`, `opening_line`) preserved when `preserve_header=true`.
 
-## Phase 6 — Global em/en dash purge
-- Add a repo lint script `scripts/no-dashes.mjs` that scans `src/**/*.{ts,tsx}`, `src/i18n/locales/**/*.json`, and `supabase/functions/**/*.ts` for `—` / `–` in string literals & JSX text. Runs in CI (`bun run lint:dashes`), fails on any match outside an allow-list (date ranges like `2020–2024`).
-- One-time sweep rewriting existing occurrences: run the script in `--fix-report` mode to list every hit, then hand-rewrite each sentence using periods, commas, or line breaks (per the user's examples). Covers landing, dashboard, onboarding, therapist console, journal, reflections, notifications, emails (edge functions), empty states, error toasts, marketing.
+### Client
+- `useTodaysDailyFocus` gets a new `completeStep({ slot, tool_used, note? })` that:
+  1. Optimistically updates local cache (marks slot done).
+  2. Calls `generate-todays-focus` with `completed_slots: [...]` and `preserve_completed: true, preserve_header: true, silent: true`.
+- `YourPathTodayCard.markComplete` calls `completeStep(...)` instead of the current localStorage-only set. Completed state now sourced from `focus.completions` (localStorage retained as offline fallback).
+- Cross-fade already in place via `AnimatePresence` — just re-keys on `steps[idx].instruction`.
 
-## Phase 7 — Split Settings from Profile
-Files: `src/pages/Profile.tsx`, `src/pages/Settings.tsx` (new/existing), `App.tsx` routes, header/nav links.
-- Profile page keeps only: avatar, nickname, member-since, focus areas summary, achievements, connected therapist, subscription/plan snapshot (read-only), personal stats.
-- Move to Settings: appearance, notifications, language, location/timezone, privacy, security, danger zone, integrations, data export, circle memberships, goal settings — i.e. every card currently rendered in `Profile` that is preference/config.
-- Add a "Settings" link in the profile menu and bottom nav (already exists in header for md+; ensure mobile access via profile menu row).
-- Both pages get a shared back button; Settings mirrors the sectioned layout already used on the therapist side.
+## Phase 5 — Cross-day continuity graph
 
-## Technical notes
-- Realtime channel names namespaced per user (`daily_focus:${userId}`) to avoid cross-user updates.
-- Edge fn uses `LOVABLE_API_KEY` + `openai/gpt-5.5`; handles 402/429 with a toast fallback keeping the previous plan visible.
-- Animations: `framer-motion` `AnimatePresence` with 200ms crossfade; respect `prefers-reduced-motion`.
+**Goal:** Today's Focus is aware of the last ~72h of signals so it feels like one thread, not a fresh start each morning.
 
-## Out of scope / follow-ups
-- Rewriting long-form marketing site copy beyond the automated sweep (a human editorial pass may still be wanted).
-- Push notification body copy on already-sent notifications (only new ones will follow the new style).
+### Signal assembler (edge-side helper)
+New helper in the function (no new table) — assembles `carry_context`:
+- Last 3 days of `check_ins` (mood, stress, feeling_tags, one_sentence).
+- Last 3 days of `daily_focus.completions` (which slots were completed, tools used).
+- Last 3 days of `journal_entries` (titles only, no bodies for privacy) via count + latest snippet ≤ 120 chars.
+- Last reflection (`post_checkin_reflection` or `reflections` — whichever exists).
+- Yesterday's `daily_focus.steps` + whether tonight was completed.
 
-Confirm and I'll build phases 1 → 7 in order, verifying each with a Playwright pass on the dashboard/Thera flow before moving to the next.
+Stored on today's `daily_focus.carry_context` for observability + client display.
+
+### Prompt update
+Add a `CROSS-DAY CONTEXT` block. Model instruction: reference yesterday's incomplete tonight step ("You didn't get to X last night — try Y instead") when relevant; otherwise stay silent about it. Keep tone calm, plain.
+
+### Client
+- `YourPathTodayCard` shows a subtle single-line continuity chip *only when* `carry_context.continuity_note` is present (model-populated field ≤ 90 chars). E.g. *"Picking up where last night left off."* Placed under `opening_line`.
+- No new routes, no new components.
+
+### Non-goals
+- No new tables, no realtime channel work (existing event bus + `useTodaysDailyFocus` polling covers it).
+- No journal-body ingestion — privacy-preserving titles/snippets only.
+
+## Technical section
+
+Migration:
+```sql
+alter table public.daily_focus
+  add column if not exists completions jsonb not null default '[]'::jsonb,
+  add column if not exists carry_context jsonb not null default '{}'::jsonb;
+```
+No new grants (columns inherit table grants).
+
+Files touched:
+- `supabase/migrations/<ts>_daily_focus_sequential.sql` (new)
+- `supabase/functions/generate-todays-focus/index.ts` (accept `completed_slots`, `preserve_completed`; assemble `carry_context`; merge steps)
+- `src/hooks/useTodaysDailyFocus.ts` (add `completeStep`; expose `completions`)
+- `src/components/dashboard/YourPathTodayCard.tsx` (call `completeStep`; source completed from row; render `continuity_note`)
+
+Fallback: if the model returns fewer steps than expected slots, keep whatever it returned and pad missing slots from the existing row so the card never renders a hole.
