@@ -481,7 +481,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
                       <VideoSessionCard
                         key={session.id}
                         session={session}
-                        onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
+                        onJoin={(session) => window.open(getJoinUrl(session), '_blank')}
                         onCancel={cancelSession}
                       />
                     ))}
@@ -497,7 +497,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
                       <div key={session.id} className="space-y-2">
                         <VideoSessionCard
                           session={session}
-                          onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
+                          onJoin={(session) => window.open(getJoinUrl(session), '_blank')}
                           showCancelButton={false}
                         />
                         {session.status === 'scheduled' && (

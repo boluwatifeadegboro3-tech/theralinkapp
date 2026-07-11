@@ -473,7 +473,7 @@ export default function MyTherapist() {
                         <VideoSessionCard
                           key={session.id}
                           session={session}
-                          onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
+                          onJoin={(session) => window.open(getJoinUrl(session), '_blank')}
                           showCancelButton={false}
                         />
                       ))}
@@ -488,7 +488,7 @@ export default function MyTherapist() {
                         <VideoSessionCard
                           key={session.id}
                           session={session}
-                          onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
+                          onJoin={(session) => window.open(getJoinUrl(session), '_blank')}
                           showCancelButton={false}
                         />
                       ))}
