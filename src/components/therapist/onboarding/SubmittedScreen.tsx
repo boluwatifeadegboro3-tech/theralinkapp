@@ -51,7 +51,13 @@ export function TherapistSubmittedScreen({ email }: { email?: string | null }) {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-2">
-            <Button className="flex-1" onClick={() => navigate('/dashboard')}>
+            <Button
+              className="flex-1"
+              onClick={() => {
+                try { sessionStorage.setItem('therapist_preview_client', '1'); } catch {}
+                navigate('/dashboard?as=client');
+              }}
+            >
               Explore TheraLink while you wait
             </Button>
             <Button variant="outline" className="flex-1" onClick={() => navigate('/contact')}>

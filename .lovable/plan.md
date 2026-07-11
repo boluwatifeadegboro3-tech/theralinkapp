@@ -1,71 +1,36 @@
-## Phase 3 — Sequential slot regeneration
+# Fix therapist application flow issues
 
-**Goal:** When a user completes one focus step (Right now / Later today / Tonight), the *remaining* steps re-shape based on what they just did, without touching the completed step or the header.
+## 1. White dashboard after "Explore TheraLink while you wait"
 
-### Data
-Add two columns to `daily_focus` (migration):
-- `completions jsonb not null default '[]'::jsonb` — array of `{ slot: "right_now"|"later_today"|"tonight", tool_used: string, completed_at: timestamptz, note?: string }`
-- `carry_context jsonb not null default '{}'::jsonb` — rolling 7-day signals snapshot used to prompt the model (populated by Phase 5).
+**Root cause:** When a therapist applicant clicks Explore, they navigate to `/dashboard`. The Dashboard guard at `src/pages/Dashboard.tsx` (lines 164–173) blocks render when `intent_role === 'therapist'` unless the preview flag is set. The button never sets it, so the page shows the blank `route-frame` div forever with no redirect.
 
-Grants + RLS: existing `daily_focus` policies already scope by `user_id`; no policy change needed.
+**Fix:** In both places the Explore button lives — `src/pages/TherapistPending.tsx` (line ~125) and `src/components/therapist/onboarding/SubmittedScreen.tsx` (line ~55) — before navigating to `/dashboard`:
+- `sessionStorage.setItem('therapist_preview_client', '1')`
+- `navigate('/dashboard?as=client')`
 
-### Edge function changes (`generate-todays-focus`)
-Accept new body fields:
-- `completed_slots: Array<{ slot, tool_used, note? }>`
-- `preserve_completed: boolean` (default true)
+This activates the existing preview mode already handled inside Dashboard, so the applicant can browse the app as a client until approval. Change label wording untouched.
 
-Flow:
-1. Load existing row (already does this).
-2. Append any newly-passed completions to `completions`.
-3. When regenerating, only ask the model for steps whose slot is NOT in `completions`. Prompt gets a new section: `ALREADY DONE TODAY: <slot> → <tool_used> (<note>)`.
-4. Merge: keep completed steps from `existing.steps` verbatim, splice new instructions into the empty slots. Header (`theme`, `opening_line`) preserved when `preserve_header=true`.
+## 2. Admin not receiving the therapist application email
 
-### Client
-- `useTodaysDailyFocus` gets a new `completeStep({ slot, tool_used, note? })` that:
-  1. Optimistically updates local cache (marks slot done).
-  2. Calls `generate-todays-focus` with `completed_slots: [...]` and `preserve_completed: true, preserve_header: true, silent: true`.
-- `YourPathTodayCard.markComplete` calls `completeStep(...)` instead of the current localStorage-only set. Completed state now sourced from `focus.completions` (localStorage retained as offline fallback).
-- Cross-fade already in place via `AnimatePresence` — just re-keys on `steps[idx].instruction`.
+**Investigation:** `email_send_log` shows the last several `therapist-application-submitted` emails to both admins (juwonloadelere@gmail.com, boluwatifeadegboro3@gmail.com) reached `status = sent` on 2026‑07‑11, 2026‑07‑09 and 2026‑07‑08. The domain `notify.theralinkapp.me` is verified and the queue is healthy. Sending is working — the messages are being accepted by the provider. Admins likely have them in Gmail Spam / Promotions.
 
-## Phase 5 — Cross-day continuity graph
+**Code fix (defense in depth):** so admins never miss a submission even if email is filtered, add an in‑app notification for each admin when a new application is submitted. In `supabase/functions/notify-admins-therapist-application/index.ts`, alongside the existing per‑admin email invocation, insert a row into the existing `notifications` table for each admin user id:
+- `type: 'therapist_application'`
+- `title: 'New therapist application'`
+- `body: '<applicantName> submitted an application for review.'`
+- `link: '/admin'`
+- `user_id: <admin.user_id>`
 
-**Goal:** Today's Focus is aware of the last ~72h of signals so it feels like one thread, not a fresh start each morning.
+Return `sent`, `failed`, and `notified` counts.
 
-### Signal assembler (edge-side helper)
-New helper in the function (no new table) — assembles `carry_context`:
-- Last 3 days of `check_ins` (mood, stress, feeling_tags, one_sentence).
-- Last 3 days of `daily_focus.completions` (which slots were completed, tools used).
-- Last 3 days of `journal_entries` (titles only, no bodies for privacy) via count + latest snippet ≤ 120 chars.
-- Last reflection (`post_checkin_reflection` or `reflections` — whichever exists).
-- Yesterday's `daily_focus.steps` + whether tonight was completed.
+**No changes** to the email template, provider, or the queue.
 
-Stored on today's `daily_focus.carry_context` for observability + client display.
+## User-facing note
 
-### Prompt update
-Add a `CROSS-DAY CONTEXT` block. Model instruction: reference yesterday's incomplete tonight step ("You didn't get to X last night — try Y instead") when relevant; otherwise stay silent about it. Keep tone calm, plain.
+I'll also mention that admins should whitelist `@notify.theralinkapp.me` in Gmail and check Spam once — recent sends are delivered successfully per the send log.
 
-### Client
-- `YourPathTodayCard` shows a subtle single-line continuity chip *only when* `carry_context.continuity_note` is present (model-populated field ≤ 90 chars). E.g. *"Picking up where last night left off."* Placed under `opening_line`.
-- No new routes, no new components.
+## Files touched
 
-### Non-goals
-- No new tables, no realtime channel work (existing event bus + `useTodaysDailyFocus` polling covers it).
-- No journal-body ingestion — privacy-preserving titles/snippets only.
-
-## Technical section
-
-Migration:
-```sql
-alter table public.daily_focus
-  add column if not exists completions jsonb not null default '[]'::jsonb,
-  add column if not exists carry_context jsonb not null default '{}'::jsonb;
-```
-No new grants (columns inherit table grants).
-
-Files touched:
-- `supabase/migrations/<ts>_daily_focus_sequential.sql` (new)
-- `supabase/functions/generate-todays-focus/index.ts` (accept `completed_slots`, `preserve_completed`; assemble `carry_context`; merge steps)
-- `src/hooks/useTodaysDailyFocus.ts` (add `completeStep`; expose `completions`)
-- `src/components/dashboard/YourPathTodayCard.tsx` (call `completeStep`; source completed from row; render `continuity_note`)
-
-Fallback: if the model returns fewer steps than expected slots, keep whatever it returned and pad missing slots from the existing row so the card never renders a hole.
+- `src/pages/TherapistPending.tsx` — set preview flag + `?as=client` on Explore
+- `src/components/therapist/onboarding/SubmittedScreen.tsx` — same
+- `supabase/functions/notify-admins-therapist-application/index.ts` — also create in‑app notifications; redeploy

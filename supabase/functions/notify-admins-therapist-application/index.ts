@@ -135,7 +135,24 @@ Deno.serve(async (req) => {
 
   let sent = 0
   let failed = 0
+  let notified = 0
   for (const row of adminRows ?? []) {
+    // In-app notification (defense in depth — reaches admins even if email is filtered)
+    try {
+      const { error: notifErr } = await supabase.from('notifications').insert({
+        user_id: row.user_id,
+        kind: 'therapist_application',
+        title: 'New therapist application',
+        body: `${app.full_name || 'A new therapist'} submitted an application for review.`,
+        route: '/admin',
+        data: { application_id: app.id, applicant_email: applicantEmail ?? null },
+      })
+      if (notifErr) console.error('notification insert failed', notifErr)
+      else notified++
+    } catch (e) {
+      console.error('Per-admin in-app notify error', e)
+    }
+
     try {
       const { data: u } = await supabase.auth.admin.getUserById(row.user_id)
       const email = u?.user?.email
@@ -169,7 +186,7 @@ Deno.serve(async (req) => {
     }
   }
 
-  return new Response(JSON.stringify({ success: true, sent, failed }), {
+  return new Response(JSON.stringify({ success: true, sent, failed, notified }), {
     status: 200,
     headers: { ...corsHeaders, 'Content-Type': 'application/json' },
   })
