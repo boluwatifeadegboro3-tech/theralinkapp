@@ -201,6 +201,11 @@ export default function Dashboard() {
                 <NextSessionPill className="w-full" />
                 {user && (
                   <PageErrorBoundary>
+                    <PendingInvitationsCard />
+                  </PageErrorBoundary>
+                )}
+                {user && (
+                  <PageErrorBoundary>
                     <TherapistConnectionBanner userId={user.id} />
                   </PageErrorBoundary>
                 )}
