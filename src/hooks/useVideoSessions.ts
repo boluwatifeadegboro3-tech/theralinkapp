@@ -79,7 +79,7 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
       // Generate unique room name
       const roomName = `theralink-tc-${crypto.randomUUID().slice(0, 12)}`;
 
-      const { error } = await supabase
+      const { data: inserted, error } = await supabase
         .from('therapist_client_video_sessions')
         .insert({
           therapist_client_id: data.therapistClientId,
@@ -88,9 +88,23 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
           duration_minutes: data.durationMinutes || 60,
           notes: data.notes || null,
           created_by: user.id,
-        });
+        })
+        .select('id')
+        .single();
 
       if (error) throw error;
+
+      if (inserted?.id) {
+        // Best-effort integrations (Zoom meeting + Google Calendar event).
+        try {
+          await supabase.functions.invoke('sync-video-session-integrations', {
+            body: { video_session_id: inserted.id, action: 'create' },
+          });
+        } catch (integrationErr) {
+          // Non-blocking: session exists even if Zoom/Calendar fails.
+          console.error('Session integration sync failed', integrationErr);
+        }
+      }
 
       toast({
         title: 'Session scheduled',
