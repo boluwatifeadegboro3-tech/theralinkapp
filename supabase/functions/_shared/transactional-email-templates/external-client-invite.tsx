@@ -34,13 +34,13 @@ const ExternalClientInviteEmail = ({
           {clientName ? `${clientName}, ` : ''}you're invited to Theralink
         </Heading>
         <Text style={text}>
-          {therapistName} has invited you to use {SITE_NAME} — a private space
+          {therapistName} has invited you to use {SITE_NAME}. a private space
           to track how you're doing between sessions and share the right context
           with your therapist.
         </Text>
         <Text style={text}>
           Tap the button below to create your free account. You'll be connected
-          to {therapistName} automatically — no codes to copy.
+          to {therapistName} automatically. no codes to copy.
         </Text>
         <Section style={{ textAlign: 'center', margin: '32px 0' }}>
           <Button href={connectUrl} style={button}>
@@ -54,7 +54,7 @@ const ExternalClientInviteEmail = ({
         </Text>
         <Text style={footer}>
           Clients use {SITE_NAME} for free. Your information is private and
-          only shared with {therapistName}. — The {SITE_NAME} team
+          only shared with {therapistName}.. The {SITE_NAME} team
         </Text>
       </Container>
     </Body>

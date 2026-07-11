@@ -56,7 +56,7 @@ Deno.serve(async (req) => {
       senderId === tc.therapist_user_id ? tc.client_user_id : tc.therapist_user_id
 
     if (!recipientId) {
-      // External client, no auth user — skip
+      // External client, no auth user. skip
       await supabase
         .from('therapist_client_messages')
         .update({ unread_email_sent_at: new Date().toISOString() })

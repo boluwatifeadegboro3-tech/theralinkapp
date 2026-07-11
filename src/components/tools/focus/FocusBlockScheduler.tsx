@@ -226,7 +226,7 @@ export function FocusBlockScheduler() {
           <div className="border border-dashed border-border rounded-lg p-3 space-y-2">
             <p className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
               <AlertCircle className="h-3.5 w-3.5" />
-              Distraction? Log it here — don't stop working.
+              Distraction? Log it here. don't stop working.
             </p>
             <div className="flex gap-2">
               <Input
@@ -258,7 +258,7 @@ export function FocusBlockScheduler() {
           Focus Block Scheduler
         </CardTitle>
         <p className="text-sm text-muted-foreground mt-1">
-          Set a task and a time block. Distractions get logged — not acted on — keeping you in flow.
+          Set a task and a time block. Distractions get logged. not acted on. keeping you in flow.
         </p>
       </CardHeader>
       <CardContent className="space-y-5">

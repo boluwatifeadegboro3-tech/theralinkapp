@@ -15,7 +15,7 @@ const SENSES = [
 ];
 
 export default function Ground() {
-  usePageMeta({ title: 'Come back to your body — Theralink', description: '' });
+  usePageMeta({ title: 'Come back to your body. Theralink', description: '' });
   const navigate = useNavigate();
   const { user } = useAuth();
   const [active, setActive] = useState(0);
@@ -58,7 +58,7 @@ export default function Ground() {
           className="text-[14px] mt-2"
           style={{ color: '#6b3a2a', fontFamily: "'DM Mono', monospace", letterSpacing: '1px' }}
         >
-          5 — 4 — 3 — 2 — 1. slow as you need.
+          5. 4. 3. 2. 1. slow as you need.
         </p>
       </div>
 

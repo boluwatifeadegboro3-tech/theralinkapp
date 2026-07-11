@@ -13,7 +13,7 @@ interface Props {
 const TherapistWalkthroughOfferEmail = ({ therapistFirstName }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
-    <Preview>A quick offer — 10 minutes to walk you through Theralink</Preview>
+    <Preview>A quick offer. 10 minutes to walk you through Theralink</Preview>
     <Body style={main}>
       <Container style={container}>
         <Heading style={h1}>
@@ -42,7 +42,7 @@ const TherapistWalkthroughOfferEmail = ({ therapistFirstName }: Props) => (
 export const template = {
   component: TherapistWalkthroughOfferEmail,
   subject: 'A quick 10-minute walkthrough?',
-  displayName: 'Therapist — 24h walkthrough offer',
+  displayName: 'Therapist. 24h walkthrough offer',
   previewData: { therapistFirstName: 'Sam' },
 } satisfies TemplateEntry
 

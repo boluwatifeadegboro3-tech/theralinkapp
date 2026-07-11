@@ -183,7 +183,7 @@ export function JourneyPill() {
                 marginBottom: 18,
               }}
             >
-              Built around {journey.builtAround} — about 10 minutes total.
+              Built around {journey.builtAround}. about 10 minutes total.
             </p>
 
             <ul style={{ display: 'flex', flexDirection: 'column', gap: 14, margin: 0, padding: 0, listStyle: 'none' }}>

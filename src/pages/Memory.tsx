@@ -121,7 +121,7 @@ export default function Memory() {
 
       <main className="flex-1 container mx-auto px-4 py-5 max-w-2xl space-y-6">
         <p className="text-sm text-muted-foreground leading-relaxed">
-          A quiet record of what you've been carrying — the themes you keep coming back to, the things you've written down, the shape of the last few weeks.
+          A quiet record of what you've been carrying. the themes you keep coming back to, the things you've written down, the shape of the last few weeks.
         </p>
 
         {/* What Thera remembers — facts panel with pin/forget controls */}

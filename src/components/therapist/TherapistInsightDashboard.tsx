@@ -233,7 +233,7 @@ export function TherapistInsightDashboard({ activeClients }: InsightDashboardPro
                 <stat.icon className={`h-4 w-4 ${stat.color}`} />
                 <span className="text-xs text-muted-foreground">{stat.label}</span>
               </div>
-              <div className="text-2xl font-bold text-foreground">{loading ? '—' : stat.value}</div>
+              <div className="text-2xl font-bold text-foreground">{loading ? '.' : stat.value}</div>
               <div className="text-xs text-muted-foreground">{stat.sub}</div>
             </CardContent>
           </Card>

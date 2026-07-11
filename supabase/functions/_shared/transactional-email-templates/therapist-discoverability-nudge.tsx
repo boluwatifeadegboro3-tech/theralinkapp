@@ -41,7 +41,7 @@ const TherapistDiscoverabilityNudgeEmail = ({ therapistFirstName }: Props) => (
 export const template = {
   component: TherapistDiscoverabilityNudgeEmail,
   subject: "Clients can't find you yet on Theralink",
-  displayName: 'Therapist — discoverability nudge',
+  displayName: 'Therapist. discoverability nudge',
   previewData: { therapistFirstName: 'Sam' },
 } satisfies TemplateEntry
 

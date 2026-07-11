@@ -42,7 +42,7 @@ function generatePDF() {
   write(`Effective Date: ${EFFECTIVE_DATE}`, 9); y += 6;
 
   heading('1. Purpose');
-  write('This policy sets out Theralink\'s approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool — not a crisis service — but we take our duty of care seriously.', 9);
+  write('This policy sets out Theralink\'s approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool. not a crisis service. but we take our duty of care seriously.', 9);
   y += 4;
 
   heading('2. Scope');
@@ -140,7 +140,7 @@ export default function SafeguardingPolicy() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">1. Purpose</h2>
-              <p className="text-muted-foreground leading-relaxed">This policy sets out Theralink's approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool — <strong>not a crisis service</strong> — but we take our duty of care seriously.</p>
+              <p className="text-muted-foreground leading-relaxed">This policy sets out Theralink's approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool. <strong>not a crisis service</strong>. but we take our duty of care seriously.</p>
             </section>
 
             <section className="space-y-3">

@@ -27,7 +27,7 @@ interface Row {
 }
 
 /**
- * `/invitations` — full history of every therapist invitation the signed-in
+ * `/invitations`. full history of every therapist invitation the signed-in
  * user has received. Pending ones link to the accept/decline page; past ones
  * are shown as read-only history.
  */

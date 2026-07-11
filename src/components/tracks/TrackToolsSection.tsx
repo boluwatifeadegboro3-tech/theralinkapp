@@ -85,7 +85,7 @@ const getToolsForTrack = (trackName: string): Tool[] => {
   // Emotional Regulation
   if (lowerName.includes('emotional regulation') || lowerName.includes('emotion')) {
     return [
-      { id: 'tipp-skill', name: 'TIPP Skill', description: 'DBT physiological technique — reduce overwhelming emotions fast', component: <TIPPSkillTool /> },
+      { id: 'tipp-skill', name: 'TIPP Skill', description: 'DBT physiological technique. reduce overwhelming emotions fast', component: <TIPPSkillTool /> },
       { id: 'thought-challenger', name: 'Thought Challenger', description: 'Examine thoughts that are driving emotional dysregulation', component: <ThoughtChallenger /> },
       { id: 'rumination-timer', name: 'Rumination Timer', description: 'Contain looping emotional thoughts to a time-boxed window', component: <RuminationTimer /> },
     ];

@@ -90,7 +90,7 @@ export function TriggerTracker() {
       <div>
         <h3 className="text-base font-bold text-primary">Trigger Tracker</h3>
         <p className="text-xs text-muted-foreground mt-0.5">
-          Log situations that trigger difficult emotions — helps identify patterns over time
+          Log situations that trigger difficult emotions. helps identify patterns over time
         </p>
       </div>
 

@@ -209,7 +209,7 @@ export function HomeView({
     },
     {
       label: 'Avg Client Mood',
-      value: moodAvg.current != null ? moodAvg.current : '—',
+      value: moodAvg.current != null ? moodAvg.current : '.',
       sub: moodDelta == null
         ? 'last 7 days'
         : moodTrendUp
@@ -242,7 +242,7 @@ export function HomeView({
         </p>
       </section>
 
-      {/* Stats grid — number-first */}
+      {/* Stats grid. number-first */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         {stats.map((s) => (
           <div key={s.label} className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4">
@@ -257,7 +257,7 @@ export function HomeView({
         ))}
       </div>
 
-      {/* Imminent session prep — auto-surfaces within 15 min of next session */}
+      {/* Imminent session prep. auto-surfaces within 15 min of next session */}
       {imminent && (
         <section
           className="rounded-[20px] p-5 border-[1.5px] flex items-center gap-4"
@@ -277,7 +277,7 @@ export function HomeView({
               {imminent.client.hasRiskFlag
                 ? 'Safety check & crisis assessment'
                 : imminent.client.moodTrend === 'down'
-                ? 'Mood trending down — check coping'
+                ? 'Mood trending down. check coping'
                 : imminent.client.moodTrend === 'up'
                 ? 'Progress review & reinforcement'
                 : 'General check in'}

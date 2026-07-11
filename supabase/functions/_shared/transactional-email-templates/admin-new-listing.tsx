@@ -43,7 +43,7 @@ const Email = ({ therapistName = 'A therapist', therapistEmail, modality, region
 export const template = {
   component: Email,
   subject: (d: Record<string, any>) => `New listing for review: ${d?.therapistName ?? 'pending'}`,
-  displayName: 'Admin — new listing for review',
+  displayName: 'Admin. new listing for review',
   previewData: { therapistName: 'Dr. Sarah Johnson', therapistEmail: 'sarah@example.com', modality: 'Integrative', region: 'London', bio: 'A short bio.', accreditationBody: 'BACP', accreditationNumber: '123456' },
 } satisfies TemplateEntry
 

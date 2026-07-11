@@ -29,7 +29,7 @@ export default function Library() {
 
       <main className="flex-1 w-full md:max-w-none max-w-xl mx-auto md:mx-0 px-5 md:px-10 py-6 space-y-6">
         <p className="text-sm text-muted-foreground leading-relaxed">
-          A place to return to — not a syllabus. Nothing here needs to be finished.
+          A place to return to. not a syllabus. Nothing here needs to be finished.
           Tap what helps right now.
         </p>
 

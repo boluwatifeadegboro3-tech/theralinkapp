@@ -81,7 +81,7 @@ export function MentalTwinTrends() {
 
       {rendered.thin ? (
         <p className="text-[13px] italic" style={{ color: INK_SOFT }}>
-          Not enough check-ins in either window yet to compare honestly. Keep going — patterns appear around 4+ check-ins per month.
+          Not enough check-ins in either window yet to compare honestly. Keep going. patterns appear around 4+ check-ins per month.
         </p>
       ) : (
         <div className="grid grid-cols-2 gap-3">
@@ -124,13 +124,13 @@ function TrendCell({
     <div className="rounded-xl p-3" style={{ background: '#faf8f3', border: '1px solid #ece9e0' }}>
       <p className="text-[11px] uppercase tracking-wider" style={{ color: MUTED }}>{label}</p>
       <p className="text-[22px] font-semibold leading-none mt-1" style={{ color: INK }}>
-        {recent ?? '—'}<span className="text-[12px] font-normal" style={{ color: MUTED }}> / 10</span>
+        {recent ?? '.'}<span className="text-[12px] font-normal" style={{ color: MUTED }}> / 10</span>
       </p>
       <p className="text-[11px] mt-1.5 flex items-center gap-1" style={{ color }}>
         <span>{arrow}</span>
         <span>{!meaningful ? 'about the same' : `${delta! > 0 ? '+' : ''}${delta} vs prior 30d`}</span>
       </p>
-      <p className="text-[10px] mt-0.5" style={{ color: MUTED }}>was {prior ?? '—'}</p>
+      <p className="text-[10px] mt-0.5" style={{ color: MUTED }}>was {prior ?? '.'}</p>
     </div>
   );
 }

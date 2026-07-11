@@ -206,7 +206,7 @@ export function SessionPrepTab({
             {/* Session Snapshot Strip */}
             {selectedClientId && !isExternalClient && (
               <div className="space-y-1.5">
-                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Session Snapshot — Last 7 Days</p>
+                <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Session Snapshot. Last 7 Days</p>
                 <SessionSnapshotStrip clientId={selectedClientId} />
               </div>
             )}

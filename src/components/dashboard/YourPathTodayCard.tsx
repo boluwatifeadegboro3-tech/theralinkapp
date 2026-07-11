@@ -34,7 +34,7 @@ const TOOL_SUBLINE: Record<FocusStep['tool'], string> = {
   none: 'Take this one offline',
 };
 
-// Pre-route validator — if the instruction text contradicts the tool the
+// Pre-route validator. if the instruction text contradicts the tool the
 // model picked, coerce to the tool that actually matches. Cheap drift guard.
 function coerceTool(instruction: string, tool: FocusStep['tool']): FocusStep['tool'] {
   const t = instruction.toLowerCase();
@@ -53,8 +53,8 @@ const COMPLETED_COPY = "You've done today's focus. See you tomorrow.";
 
 /**
  * Top-of-dashboard card. Two derived stages:
- *   A. "What are you carrying?" — only when the user has no focus areas yet.
- *   B. "Today's Focus" — three directive steps for Right now / Later today / Tonight.
+ *   A. "What are you carrying?". only when the user has no focus areas yet.
+ *   B. "Today's Focus". three directive steps for Right now / Later today / Tonight.
  *
  * The quick-check-in mini-card was removed: users don't need to check in to see
  * their daily focus, and the dedicated /check-in page still exists for full check ins.
@@ -168,7 +168,7 @@ function CarryingStage({
     if (!user || !canContinue || saving) return;
     setSaving(true);
     try {
-      // Replace, don't merge — the user's current pick IS the truth.
+      // Replace, don't merge. the user's current pick IS the truth.
       const experienceIds = CHIPS
         .filter((c) => selected.has(c.key) && c.experienceId)
         .map((c) => c.experienceId!);

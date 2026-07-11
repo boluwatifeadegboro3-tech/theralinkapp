@@ -274,8 +274,8 @@ export default function Reflections() {
                       }
                       title={
                         entry.is_shared_with_therapist
-                          ? 'Shared with therapist — tap to make private'
-                          : 'Private — tap to share with therapist'
+                          ? 'Shared with therapist. tap to make private'
+                          : 'Private. tap to share with therapist'
                       }
                     >
                       {entry.is_shared_with_therapist ? (

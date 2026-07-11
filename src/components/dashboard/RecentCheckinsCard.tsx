@@ -57,7 +57,7 @@ export function RecentCheckinsCard({ checkIns }: RecentCheckinsCardProps) {
       <p className="eyebrow mb-4">Recent check ins</p>
 
       {items.length === 0 ? (
-        <p className="text-sm text-muted-foreground py-3">No check ins yet — your first one will appear here.</p>
+        <p className="text-sm text-muted-foreground py-3">No check ins yet. your first one will appear here.</p>
       ) : (
         <ul className="divide-y divide-card-border/70">
           {items.map((c) => {

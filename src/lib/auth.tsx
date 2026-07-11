@@ -236,7 +236,7 @@ export function useAuthSafe() {
  * Centralised post-auth routing.
  *
  * Used by Auth, RoleSelect, and Dashboard to make sure a freshly-authenticated
- * user always lands on the right screen on the first paint — no bouncing
+ * user always lands on the right screen on the first paint. no bouncing
  * through `/dashboard` first.
  */
 export interface PostAuthInputs {

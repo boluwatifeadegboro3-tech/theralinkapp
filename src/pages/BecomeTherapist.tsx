@@ -98,7 +98,7 @@ export default function BecomeTherapist() {
                 Join Our Verified Therapist Network
               </div>
               <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
-                Help people heal — on your terms.
+                Help people heal. on your terms.
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                 Join Theralink's professional network and support clients between sessions with evidence-based tools, AI-powered session prep, and in real time emotional insights.
@@ -136,7 +136,7 @@ export default function BecomeTherapist() {
                         <div className="p-3 bg-primary/5 rounded-lg flex items-start gap-2 text-left">
                           <Mail className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                           <p className="text-xs text-muted-foreground">
-                            Keep an eye on your inbox — we'll notify you as soon as a decision is made.
+                            Keep an eye on your inbox. we'll notify you as soon as a decision is made.
                           </p>
                         </div>
                         {user && (

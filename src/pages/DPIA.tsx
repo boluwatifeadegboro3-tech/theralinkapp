@@ -10,7 +10,7 @@ const LAST_REVIEWED = 'May 12, 2026';
 export default function DPIA() {
   usePageMeta({
     title: 'Data Protection Impact Assessment',
-    description: 'Theralink DPIA — data inventory, lawful basis, risks, and mitigations for processing mental-health support data under UK GDPR.',
+    description: 'Theralink DPIA. data inventory, lawful basis, risks, and mitigations for processing mental-health support data under UK GDPR.',
   });
 
   useEffect(() => {
@@ -69,7 +69,7 @@ export default function DPIA() {
                     <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Account (email, nickname)</td><td className="py-2 pr-3">Authentication</td><td className="py-2">Until account deletion</td></tr>
                     <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Mood / stress check ins</td><td className="py-2 pr-3">Self-regulation tracking</td><td className="py-2">Until account deletion</td></tr>
                     <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Reflections, journals</td><td className="py-2 pr-3">User-owned content</td><td className="py-2">Until account deletion</td></tr>
-                    <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Therapist–client messages</td><td className="py-2 pr-3">Between-session communication</td><td className="py-2">Until either party deletes</td></tr>
+                    <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Therapist, client messages</td><td className="py-2 pr-3">Between-session communication</td><td className="py-2">Until either party deletes</td></tr>
                     <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Clinical assessments (PHQ-9, GAD-7, WHO-5)</td><td className="py-2 pr-3">Outcome tracking with consent</td><td className="py-2">Until account deletion</td></tr>
                     <tr className="border-b border-card-border/50"><td className="py-2 pr-3">Audit logs of therapist access</td><td className="py-2 pr-3">Accountability</td><td className="py-2">24 months</td></tr>
                     <tr><td className="py-2 pr-3">Billing (therapists only)</td><td className="py-2 pr-3">Subscription management</td><td className="py-2">As required by tax law</td></tr>

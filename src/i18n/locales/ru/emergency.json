@@ -11,7 +11,7 @@
     "emotionally-overwhelmed": "Я чувствую себя перегруженным эмоциями",
     "panicky-body": "Я чувствую панику в теле",
     "numb-detached": "Я чувствую себя онемевшим или оторванным",
-    "everything-wrong": "Я не уверен — всё кажется неправильным"
+    "everything-wrong": "Я не уверен. всё кажется неправильным"
   },
   "matched": {
     "racing-thoughts": {
@@ -88,7 +88,7 @@
   "dump.shareWithThera": "Share with Thera",
   "dump.nothingToSay": "Nothing to say",
   "analysis.talkWithThera": "Talk with Thera",
-  "analysis.connectionIssues": "Connection issues — responses may be limited",
+  "analysis.connectionIssues": "Connection issues. responses may be limited",
   "analysis.feelingBetter": "I'm feeling better now",
   "analysis.typePlaceholder": "Type a message...",
   "situational.whatsHappening": "What's happening right now?",

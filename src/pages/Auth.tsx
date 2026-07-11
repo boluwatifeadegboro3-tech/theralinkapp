@@ -344,7 +344,7 @@ export default function Auth() {
         <LanguageSelector />
       </div>
 
-      {/* Left brand panel — hidden on mobile */}
+      {/* Left brand panel. hidden on mobile */}
       <div className="hidden lg:flex lg:w-1/2 bg-surface-warm border-r border-card-border flex-col justify-between p-12 relative overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,_rgba(184,151,90,0.10),_transparent_60%)] pointer-events-none" aria-hidden="true" />
         <Link to="/" className="flex items-center gap-3 relative">
@@ -362,7 +362,7 @@ export default function Auth() {
               Your private space to <em className="text-gold not-italic italic font-light">regulate</em>, reflect & grow.
             </h1>
             <p className="font-sans font-light text-muted-foreground text-lg leading-relaxed">
-              Evidence-based tools for emotional regulation — available between sessions, on tough days, and whenever you need them.
+              Evidence-based tools for emotional regulation. available between sessions, on tough days, and whenever you need them.
             </p>
           </div>
 

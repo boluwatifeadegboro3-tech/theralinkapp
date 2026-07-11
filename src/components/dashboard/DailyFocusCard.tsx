@@ -173,7 +173,7 @@ export function DailyFocusCard() {
             textUnderlineOffset: 3,
           }}
         >
-          Personalised once you set focus areas — tap to tailor this.
+          Personalised once you set focus areas. tap to tailor this.
         </button>
       )}
     </div>

@@ -50,7 +50,7 @@ export function CrisisEscalation({ onContinue }: CrisisEscalationProps) {
         transition={{ delay: 0.2 }}
         className="text-sm text-muted-foreground mb-6"
       >
-        What you're feeling matters. Please talk to someone who can help — right now.
+        What you're feeling matters. Please talk to someone who can help. right now.
       </motion.p>
 
       <div className="flex flex-col gap-3 mb-6">

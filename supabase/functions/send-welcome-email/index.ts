@@ -48,7 +48,7 @@ serve(async (req) => {
       });
     }
 
-    // SECURITY: Never trust caller-supplied recipient — fetch the authenticated
+    // SECURITY: Never trust caller-supplied recipient. fetch the authenticated
     // user's verified email + nickname from the database via service role.
     const adminClient = createClient(
       Deno.env.get('SUPABASE_URL')!,

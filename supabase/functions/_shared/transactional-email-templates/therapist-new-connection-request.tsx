@@ -47,7 +47,7 @@ const Email = ({
 export const template = {
   component: Email,
   subject: (d: Record<string, any>) => `${d?.clientName ?? 'A new client'} wants to connect with you on ${SITE}`,
-  displayName: 'Therapist — new connection request',
+  displayName: 'Therapist. new connection request',
   previewData: {
     therapistName: 'Sarah',
     clientName: 'Alex',

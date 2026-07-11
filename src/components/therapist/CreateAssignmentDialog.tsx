@@ -171,7 +171,7 @@ export function CreateAssignmentDialog({
                             : 'hover:bg-muted'
                         }`}
                       >
-                        {/* Custom SVG indicator — avoids React #185 depth error */}
+                        {/* Custom SVG indicator. avoids React #185 depth error */}
                         <div className={`h-4 w-4 shrink-0 rounded-sm border flex items-center justify-center transition-colors ${
                           selected ? 'bg-primary border-primary' : 'border-input'
                         }`}>

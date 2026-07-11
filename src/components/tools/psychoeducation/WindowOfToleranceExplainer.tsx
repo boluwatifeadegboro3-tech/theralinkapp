@@ -7,7 +7,7 @@ const ZONES = [
   {
     name: 'Hyperarousal',
     position: 'Above the window',
-    description: 'Too activated — fight/flight mode',
+    description: 'Too activated. fight/flight mode',
     signs: ['Anxiety, panic, rage', 'Racing thoughts', 'Hypervigilance', 'Difficulty sleeping'],
     color: 'bg-red-100 border-red-300 text-red-800',
     regulation: 'Grounding, slow breathing, cold water (TIPP)',
@@ -15,15 +15,15 @@ const ZONES = [
   {
     name: 'Window of Tolerance',
     position: 'Optimal zone',
-    description: 'Regulated — able to think, feel, and function',
+    description: 'Regulated. able to think, feel, and function',
     signs: ['Can process emotions', 'Thinking clearly', 'Connected to body', 'Present in the moment'],
     color: 'bg-green-100 border-green-300 text-green-800',
-    regulation: 'This is where you want to be — the goal of regulation skills',
+    regulation: 'This is where you want to be. the goal of regulation skills',
   },
   {
     name: 'Hypoarousal',
     position: 'Below the window',
-    description: 'Shutdown — freeze/collapse mode',
+    description: 'Shutdown. freeze/collapse mode',
     signs: ['Numbness, flatness', 'Disconnection, dissociation', 'Feeling "foggy"', 'Lack of energy or motivation'],
     color: 'bg-blue-100 border-blue-300 text-blue-800',
     regulation: 'Movement, sensory stimulation, temperature change',
@@ -68,7 +68,7 @@ export function WindowOfToleranceExplainer() {
               <div>
                 <p className="text-sm font-semibold text-foreground">Key takeaway</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Trauma, stress, and sleep deprivation all narrow your window. Therapy, regulation skills, and self care widen it. The goal isn't to never leave your window — it's to get back faster.
+                  Trauma, stress, and sleep deprivation all narrow your window. Therapy, regulation skills, and self care widen it. The goal isn't to never leave your window. it's to get back faster.
                 </p>
               </div>
             </div>

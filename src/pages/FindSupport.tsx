@@ -231,7 +231,7 @@ function RequestDialog({
             Request a session{therapist?.nickname ? ` with ${therapist.nickname}` : ''}
           </DialogTitle>
           <DialogDescription style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
-            They'll reply by email — usually within a few days.
+            They'll reply by email. usually within a few days.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-3" style={{ fontFamily: "'Outfit', sans-serif" }}>
@@ -300,7 +300,7 @@ export default function FindSupport() {
   usePageMeta({
     title: 'Looking for a therapist? | Theralink',
     description:
-      'Find a verified therapist on Theralink, or use the official UK directories — BACP, UKCP, BABCP, HCPC.',
+      'Find a verified therapist on Theralink, or use the official UK directories. BACP, UKCP, BABCP, HCPC.',
   });
 
   const [therapists, setTherapists] = useState<DiscoverableTherapist[]>([]);
@@ -379,7 +379,7 @@ export default function FindSupport() {
             You don't have to navigate this alone.
           </p>
           <p className="text-[15px] leading-relaxed max-w-2xl mx-auto" style={{ color: INK }}>
-            Theralink doesn't run a full therapist directory — there are organisations who do that
+            Theralink doesn't run a full therapist directory. there are organisations who do that
             work better than we ever could. What we do is support the work that happens between
             sessions. Below are the therapists already on Theralink who're open to new clients,
             plus the official UK directories where you can find more.
@@ -469,7 +469,7 @@ export default function FindSupport() {
                   Shout
                 </p>
                 <p className="text-[13px]" style={{ color: INK_SOFT }}>
-                  Free, 24/7 — text support
+                  Free, 24/7. text support
                 </p>
               </div>
               <a

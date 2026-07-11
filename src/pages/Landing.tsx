@@ -38,7 +38,7 @@ function ClientView() {
       <QuoteBand
         text={t(
           'quoteBandClient.text',
-          '“Somewhere to put it down — even when no one’s there to listen yet.”',
+          '“Somewhere to put it down. even when no one’s there to listen yet.”',
         )}
         attribution={t('quoteBandClient.attr', 'What clients tell us')}
       />

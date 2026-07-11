@@ -73,7 +73,7 @@ function generatePDF() {
 
   heading('5. Peer Circle Conduct');
   write('Within Peer Support Circles, additional rules apply:', 9);
-  write('• Respect confidentiality — do not share what others disclose outside the circle', 9);
+  write('• Respect confidentiality. do not share what others disclose outside the circle', 9);
   write('• Do not offer clinical advice if you are not a qualified professional', 9);
   write('• Follow moderator instructions', 9);
   write('• Use "I" statements and avoid confrontational language', 9);
@@ -186,7 +186,7 @@ export default function AcceptableUsePolicy() {
               <h2 className="text-xl font-semibold text-foreground">5. Peer Circle Conduct</h2>
               <p className="text-muted-foreground leading-relaxed">Within Peer Support Circles, additional rules apply:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Respect confidentiality — do not share what others disclose outside the circle</li>
+                <li>Respect confidentiality. do not share what others disclose outside the circle</li>
                 <li>Do not offer clinical advice if you are not a qualified professional</li>
                 <li>Follow moderator instructions</li>
                 <li>Use "I" statements and avoid confrontational language</li>

@@ -44,7 +44,7 @@ export function ReflectPromptSuggestions({ onPick }: { onPick: (prompt: string) 
   const suggestions = useMemo<Suggestion[]>(() => {
     const out: Suggestion[] = [];
     for (const t of themes) {
-      out.push({ id: `theme:${t}`, text: `You've been circling ${t} lately — what's underneath it?` });
+      out.push({ id: `theme:${t}`, text: `You've been circling ${t} lately. what's underneath it?` });
       if (out.length >= 2) break;
     }
     if (!factsLoading) {

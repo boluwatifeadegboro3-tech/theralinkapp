@@ -53,7 +53,7 @@ serve(async (req) => {
 
     const { messages } = await req.json();
 
-    // Validate payload — prevent oversized inputs.
+    // Validate payload. prevent oversized inputs.
     if (!Array.isArray(messages)) {
       return new Response(JSON.stringify({ error: "messages must be an array" }), {
         status: 400,

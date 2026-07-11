@@ -41,7 +41,7 @@ const sections: {
           heading: 'In a mental health emergency or crisis situation:',
           bullets: [
             'Call emergency services (e.g., 999 in the UK, 911 in the US).',
-            'Contact a crisis line such as Samaritans (116 123 – UK) or a local equivalent.',
+            'Contact a crisis line such as Samaritans (116 123 , UK) or a local equivalent.',
             'Visit your nearest A&E / emergency department.',
           ],
         },

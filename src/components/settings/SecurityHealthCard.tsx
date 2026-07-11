@@ -124,7 +124,7 @@ export function SecurityHealthCard() {
   const changePasswordRow: Check = {
     id: 'change-password',
     title: 'Update your password',
-    detail: 'A good habit every few months — pick something long and unique.',
+    detail: 'A good habit every few months. pick something long and unique.',
     severity: 'info',
     icon: KeyRound,
     fixLabel: 'Change',

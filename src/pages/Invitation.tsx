@@ -40,11 +40,11 @@ type UI =
 const PENDING_KEY = 'theralink_pending_invite_token';
 
 /**
- * `/invite/:token` — new client invitation flow (Phase 2 rebuild).
+ * `/invite/:token`. new client invitation flow (Phase 2 rebuild).
  *
  * Uses the new RPCs (`verify_client_invitation`, `accept_client_invitation`,
  * `decline_client_invitation`). The token is only ever CONSUMED by an explicit
- * user click — never on page mount, never on signup redirect. That fixes the
+ * user click. never on page mount, never on signup redirect. That fixes the
  * "invalid invite" bug where the previous flow marked the token used on load.
  */
 export default function Invitation() {
@@ -99,7 +99,7 @@ export default function Invitation() {
           ? 'This invite has expired. Please ask your therapist for a new one.'
           : result.error === 'email_mismatch'
             ? 'This invite was sent to a different email address.'
-            : 'Something went wrong — please try again.',
+            : 'Something went wrong. please try again.',
         variant: 'destructive',
       });
       setUi({ kind: 'ready', invite });

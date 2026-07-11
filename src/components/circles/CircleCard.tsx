@@ -75,7 +75,7 @@ export const CircleCard = memo(function CircleCard({
           <div className="flex items-center gap-3">
             <div>
               <h3 className="font-medium text-foreground">
-                {circle.title} {circle.circle_label} — {circle.day_of_week !== null ? DAY_NAMES[circle.day_of_week] : ''} {circle.start_time ? formatTime(circle.start_time) : ''}
+                {circle.title} {circle.circle_label}. {circle.day_of_week !== null ? DAY_NAMES[circle.day_of_week] : ''} {circle.start_time ? formatTime(circle.start_time) : ''}
               </h3>
               <div className="flex items-center gap-3 mt-1 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1" aria-label={`${memberCount} of ${circle.max_size} members`}>
@@ -175,7 +175,7 @@ export const CircleCard = memo(function CircleCard({
             ) : memberStatus === 'waitlist' ? (
               <Badge variant="secondary">On Waitlist</Badge>
             ) : isFull && !isTopicFull ? (
-              <Badge variant="secondary" className="text-xs">Full — try another session</Badge>
+              <Badge variant="secondary" className="text-xs">Full. try another session</Badge>
             ) : (
               <Button 
                 size="sm"

@@ -422,7 +422,7 @@ export default function CheckInFlow() {
       return 'You arrived with weight today. Naming it is already a small act of care. Let this evening be a little softer.';
     }
     if (allMoods.includes('lighter') || allMoods.includes('grateful')) {
-      return "Something shifted today — that's worth noticing. Try to stay with the lightness for a moment longer.";
+      return "Something shifted today. that's worth noticing. Try to stay with the lightness for a moment longer.";
     }
     return 'Thank you for showing up to this. Even a small check in counts. Your day has been seen.';
   };
@@ -542,7 +542,7 @@ export default function CheckInFlow() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Skip link — hidden on Step 2 (required) and Step 5 (landing). */}
+          {/* Skip link. hidden on Step 2 (required) and Step 5 (landing). */}
           {stepIdx !== 1 && stepIdx !== 4 && (
             <div className="text-center mt-10">
               <button

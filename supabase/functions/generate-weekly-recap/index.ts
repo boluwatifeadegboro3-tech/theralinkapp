@@ -188,7 +188,7 @@ Deno.serve(async (req) => {
       }
       generated++
 
-      // Email delivery (best-effort) — skip if unsubscribed or no email
+      // Email delivery (best-effort). skip if unsubscribed or no email
       const prof = profRes.data
       if (prof && !prof.unsubscribed && prof.email) {
         try {

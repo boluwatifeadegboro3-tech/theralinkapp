@@ -34,7 +34,7 @@ type SuggestionType = 'skill' | 'journal_prompt';
 
 const TOOL_OPTIONS: { id: string; label: string }[] = [
   { id: 'cold-reset', label: 'Cold Reset (2 min)' },
-  { id: 'tipp', label: 'TIPP — body-first reset' },
+  { id: 'tipp', label: 'TIPP. body-first reset' },
 ];
 
 const JOURNAL_PROMPTS = [
@@ -196,7 +196,7 @@ export function SuggestResourceDialog({
               Personal note (optional, max 280)
             </Label>
             <Textarea
-              placeholder="A short line — what made you think of this for them?"
+              placeholder="A short line. what made you think of this for them?"
               value={note}
               onChange={(e) => setNote(e.target.value.slice(0, 280))}
               rows={3}

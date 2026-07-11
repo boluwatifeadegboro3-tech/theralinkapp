@@ -15,7 +15,7 @@ const TOTAL_SECONDS = 15 * 60;
 const PROMPTS: { atSecond: number; text: string }[] = [
   { atSecond: 0, text: 'The urge has started. Take a slow breath. You don\'t have to act on it.' },
   { atSecond: 180, text: 'Notice where you feel this in your body. Is it tension? Heat? Restlessness? Just observe.' },
-  { atSecond: 360, text: 'Urges are like waves — they build, peak, and pass. You are the shore, not the wave.' },
+  { atSecond: 360, text: 'Urges are like waves. they build, peak, and pass. You are the shore, not the wave.' },
   { atSecond: 540, text: 'Observe the urge without judging it. It is information, not a command.' },
   { atSecond: 720, text: 'You\'re past the halfway point. Many urges peak between 5–10 minutes. Notice if it\'s shifting.' },
   { atSecond: 900, text: 'You are not your urge. There is space between the feeling and the action. You are in that space.' },
@@ -121,7 +121,7 @@ export function UrgeSurfingTimer() {
           reduction: preIntensity - postIntensity,
         },
       });
-      toast.success('Session saved — well done');
+      toast.success('Session saved. well done');
       setPhase('saved');
     } catch {
       toast.error('Could not save');
@@ -167,7 +167,7 @@ export function UrgeSurfingTimer() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">After the wave — how intense is the urge now?</CardTitle>
+          <CardTitle className="text-base">After the wave. how intense is the urge now?</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           <p className="text-sm text-muted-foreground">
@@ -175,7 +175,7 @@ export function UrgeSurfingTimer() {
           </p>
           <div className="space-y-3">
             <div className="flex justify-between text-sm text-muted-foreground">
-              <span>0 — Gone</span><span>10 — Overwhelming</span>
+              <span>0. Gone</span><span>10. Overwhelming</span>
             </div>
             <Slider value={[postIntensity]} onValueChange={([v]) => setPostIntensity(v)} min={0} max={10} step={1} className="py-2" />
             <div className="text-center text-3xl font-bold text-foreground">{postIntensity}</div>
@@ -253,14 +253,14 @@ export function UrgeSurfingTimer() {
         <div className="space-y-3">
           <label className="text-sm font-medium">How intense is it right now? ({preIntensity}/10)</label>
           <div className="flex justify-between text-xs text-muted-foreground">
-            <span>0 — Barely noticeable</span><span>10 — Overwhelming</span>
+            <span>0. Barely noticeable</span><span>10. Overwhelming</span>
           </div>
           <Slider value={[preIntensity]} onValueChange={([v]) => setPreIntensity(v)} min={0} max={10} step={1} className="py-2" />
         </div>
 
         <div className="bg-blue-50/50 border border-blue-200/60 rounded-lg p-3 text-xs text-muted-foreground space-y-1">
           <p className="font-medium text-foreground">How urge surfing works:</p>
-          <p>You observe the urge like a wave — without fighting it or giving in. Guided prompts appear every 3 minutes to help you stay present. Most urges lose their peak intensity within 15 minutes.</p>
+          <p>You observe the urge like a wave. without fighting it or giving in. Guided prompts appear every 3 minutes to help you stay present. Most urges lose their peak intensity within 15 minutes.</p>
         </div>
 
         <Button onClick={startSurfing} disabled={!urgeDescription.trim()} className="w-full gap-2">

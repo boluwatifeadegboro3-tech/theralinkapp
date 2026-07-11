@@ -126,7 +126,7 @@ export function ScheduleVideoModal({
           </p>
           <div className="flex items-start gap-2 rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">
             <Video className="h-3.5 w-3.5 mt-0.5 shrink-0 text-primary" />
-            <span>A secure video link will be generated. Both parties join from their browser via Jitsi Meet — no app required.</span>
+            <span>A secure video link will be generated. Both parties join from their browser via Jitsi Meet. no app required.</span>
           </div>
 
           <div className="space-y-2">

@@ -92,7 +92,7 @@ const ITEM_JOURNEY: Record<string, FocusJourney> = {
     'naming what you feel',
     'not knowing what you are feeling',
     { route: '/moments/ground', label: 'Try a grounding skill', description: 'Come back to the body first.' },
-    { route: '/journal?compose=1', label: 'Write whatever comes — even if it makes no sense', description: 'The words come after.' },
+    { route: '/journal?compose=1', label: 'Write whatever comes. even if it makes no sense', description: 'The words come after.' },
     { route: '/circles', label: 'Find a Circle for low mood', description: 'You do not have to have the words.' },
   ),
   emotionally_exhausted: J(

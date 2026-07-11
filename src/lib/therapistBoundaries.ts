@@ -95,7 +95,7 @@ export function isBoundariesConfigured(b: TherapistBoundaries | null | undefined
 }
 
 export const EMERGENCY_COPY =
-  'If you need urgent help, please contact your local emergency services or a crisis line right away — do not wait for a response through Theralink.';
+  'If you need urgent help, please contact your local emergency services or a crisis line right away. do not wait for a response through Theralink.';
 
 export const NOT_REALTIME_COPY =
   'Your therapist does not see entries in real time. Journal entries are reviewed according to their preferences.';

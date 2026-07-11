@@ -164,7 +164,7 @@ export default function AdminModeration() {
                   </div>
                   <p className="text-xs text-muted-foreground">{l.public_modality} · {l.public_region} · {(l.public_languages || []).join(', ')}</p>
                   <p className="text-sm">{l.public_bio}</p>
-                  <p className="text-xs"><strong>Accreditation:</strong> {l.accreditation_body} — {l.accreditation_number}</p>
+                  <p className="text-xs"><strong>Accreditation:</strong> {l.accreditation_body}. {l.accreditation_number}</p>
                   {l.discoverable_submitted_at && <p className="text-[11px] text-muted-foreground">Submitted {new Date(l.discoverable_submitted_at).toLocaleString()}</p>}
                 </div>
               </div>

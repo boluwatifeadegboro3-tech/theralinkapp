@@ -26,7 +26,7 @@ export function FinalCtaClient() {
           className="text-[16px] md:text-[17px] leading-[1.7] max-w-[480px] mx-auto mb-10"
           style={{ color: 'rgba(247,244,239,0.6)' }}
         >
-          Start your private space — it takes under two minutes.
+          Start your private space. it takes under two minutes.
         </p>
         <Button
           asChild

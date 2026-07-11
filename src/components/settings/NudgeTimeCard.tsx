@@ -11,7 +11,7 @@ const OPTIONS = [
   { value: 'morning', label: 'Morning (around 9 AM)' },
   { value: 'lunchtime', label: 'Lunchtime (around 1 PM)' },
   { value: 'evening', label: 'Evening (around 7 PM)' },
-  { value: 'off', label: 'Off — don\'t nudge me' },
+  { value: 'off', label: 'Off. don\'t nudge me' },
 ];
 
 export function NudgeTimeCard() {

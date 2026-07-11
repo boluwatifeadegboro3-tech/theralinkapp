@@ -148,7 +148,7 @@ type StepTemplate = Omit<PathStep, 'when'>;
 const STEP_POOL: Record<LifeContextKey, StepTemplate[]> = {
   burnout: [
     { kind: 'micro', title: 'Choose one thing that actually matters today', sub: 'Everything else is optional.', to: '/journal/new?prompt=one-priority' },
-    { kind: 'journal', title: 'Name what is draining you most', sub: 'Don\'t fix it yet — just put words on it.', to: '/journal/new?prompt=energy-audit' },
+    { kind: 'journal', title: 'Name what is draining you most', sub: 'Don\'t fix it yet. just put words on it.', to: '/journal/new?prompt=energy-audit' },
     { kind: 'rest', title: 'Cancel one non-essential thing tonight', sub: 'Permission to switch off.', to: '/ritual/evening' },
     { kind: 'skill', title: 'Take a 10-minute walk away from screens', sub: 'Your nervous system needs the gap.', to: '/skill-library' },
     { kind: 'companion', title: 'Tell Thera what you are behind on', sub: 'Just saying it out loud lifts some weight.', to: '/support-chat' },
@@ -179,7 +179,7 @@ const STEP_POOL: Record<LifeContextKey, StepTemplate[]> = {
     { kind: 'micro', title: 'Two minutes of box breathing', sub: 'Body first, plan after.', to: '/skill-library' },
     { kind: 'journal', title: 'Brain-dump everything in your head onto the page', sub: 'No filter, no order.', to: '/journal/new?prompt=brain-dump' },
     { kind: 'rest', title: 'Close the day with a three-line wrap up', sub: 'Mark the end on purpose.', to: '/ritual/evening' },
-    { kind: 'micro', title: 'Pick one priority for the day', sub: 'Just one — the rest can wait.', to: '/journal/new?prompt=one-priority' },
+    { kind: 'micro', title: 'Pick one priority for the day', sub: 'Just one. the rest can wait.', to: '/journal/new?prompt=one-priority' },
     { kind: 'companion', title: 'Tell Thera what is loudest right now', sub: 'A few sentences is plenty.', to: '/support-chat' },
   ],
   relationship: [
@@ -205,7 +205,7 @@ const STEP_POOL: Record<LifeContextKey, StepTemplate[]> = {
     { kind: 'check-in', title: 'Check in with yourself first', sub: 'Before reaching out to anyone else.', to: '/check-in' },
     { kind: 'micro', title: 'Send one short message to someone you trust', sub: 'A line is enough.', to: '/journal/new?prompt=connection' },
     { kind: 'companion', title: 'Sit with Thera for five minutes', sub: 'Kindness towards yourself counts as company.', to: '/support-chat' },
-    { kind: 'rest', title: 'Make the evening feel held — warm light, slow pace', sub: 'Small softness, on purpose.', to: '/ritual/evening' },
+    { kind: 'rest', title: 'Make the evening feel held. warm light, slow pace', sub: 'Small softness, on purpose.', to: '/ritual/evening' },
   ],
   sleep: [
     { kind: 'skill', title: 'Ten minutes of daylight on your face this morning', sub: 'Light is the strongest sleep cue you have.', to: '/skill-library' },
@@ -218,7 +218,7 @@ const STEP_POOL: Record<LifeContextKey, StepTemplate[]> = {
     { kind: 'rest', title: 'Rest when you can, not when you feel you\'ve earned it', sub: 'Both can be true.', to: '/ritual/evening' },
   ],
   change: [
-    { kind: 'journal', title: 'Write what is actually new — and what hasn\'t changed', sub: 'Sorting the two helps.', to: '/journal/new?prompt=whats-new' },
+    { kind: 'journal', title: 'Write what is actually new. and what hasn\'t changed', sub: 'Sorting the two helps.', to: '/journal/new?prompt=whats-new' },
     { kind: 'micro', title: 'Anchor the day with one repeated thing', sub: 'Same time, same small ritual.', to: '/check-in' },
     { kind: 'rest', title: 'Close the day softly', sub: 'Change is tiring even when it is good.', to: '/ritual/evening' },
   ],
@@ -320,8 +320,8 @@ function buildMemoryLine(snippets: string[] | undefined): string | undefined {
     if (!s) continue;
     // Reject anything that still looks like a prompt question.
     if (s.endsWith('?')) continue;
-    // Reject anything that looks like a Q — A composite.
-    if (/\?\s*[—–-]\s*/.test(s)) continue;
+    // Reject anything that looks like a Q. A composite.
+    if (/\?\s*[., -]\s*/.test(s)) continue;
     // Substantive answers only.
     const words = s.split(/\s+/).filter(Boolean);
     if (words.length <= 5) continue;

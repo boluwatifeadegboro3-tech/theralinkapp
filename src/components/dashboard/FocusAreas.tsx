@@ -251,7 +251,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
     
     if (moodTrend === 'declining') {
       return {
-        observation: "Your mood has dipped recently—this is a good time for extra self care.",
+        observation: "Your mood has dipped recently.this is a good time for extra self care.",
         suggestion: "Try a quick regulation exercise or reach out for support.",
         skillConnection: topSkill ? `${topSkill.skillName} has helped you before.` : undefined,
       };

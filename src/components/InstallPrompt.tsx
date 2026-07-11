@@ -57,7 +57,7 @@ export function InlinePWANudge() {
           </p>
         ) : (
           <p className="text-xs text-muted-foreground mt-0.5">
-            Install the app on your device for quick access — works offline too.
+            Install the app on your device for quick access. works offline too.
           </p>
         )}
       </div>
@@ -133,7 +133,7 @@ export function InstallPrompt() {
           <div className="flex-1 min-w-0">
             <p className="font-semibold text-sm text-foreground mb-0.5">Add THERALINK to your phone</p>
             <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
-              Install the app on your home screen for quick access — works offline too.
+              Install the app on your home screen for quick access. works offline too.
             </p>
             <div className="flex gap-2">
               <Button size="sm" variant="hero" onClick={handleInstall} className="gap-1.5">

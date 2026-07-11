@@ -25,7 +25,7 @@ export function TherapistHelpSupportCard() {
           <Mail className="h-4 w-4 text-primary" />
           <div className="flex-1">
             <p className="text-sm font-medium text-foreground">Email support</p>
-            <p className="text-xs text-muted-foreground">info@theralinkapp.me — we reply within one business day</p>
+            <p className="text-xs text-muted-foreground">info@theralinkapp.me. we reply within one business day</p>
           </div>
         </a>
         <a

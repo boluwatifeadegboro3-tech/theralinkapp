@@ -244,7 +244,7 @@ export function TherapistAvailabilityManager({ activeClients }: TherapistAvailab
                       {slot.is_active ? t('availability.active') : t('availability.inactive')}
                     </Badge>
                     <span className="text-sm font-medium">{DAYS[slot.day_of_week]}</span>
-                    <span className="text-sm text-muted-foreground">{slot.start_time.slice(0, 5)} – {slot.end_time.slice(0, 5)}</span>
+                    <span className="text-sm text-muted-foreground">{slot.start_time.slice(0, 5)}, {slot.end_time.slice(0, 5)}</span>
                   </div>
                   <Button
                     variant="ghost"
@@ -330,7 +330,7 @@ export function TherapistAvailabilityManager({ activeClients }: TherapistAvailab
                   <p className="text-xs text-muted-foreground font-medium uppercase tracking-wide">Past Requests</p>
                   {pastRequests.slice(0, 5).map(req => (
                     <div key={req.id} className="flex items-center justify-between py-2 gap-3 text-sm border-b border-border last:border-0">
-                      <span className="text-muted-foreground truncate">{req.clientName} — {format(new Date(req.proposed_time), 'd MMM HH:mm')}</span>
+                      <span className="text-muted-foreground truncate">{req.clientName}. {format(new Date(req.proposed_time), 'd MMM HH:mm')}</span>
                       <Badge
                         variant={req.status === 'confirmed' ? 'default' : 'secondary'}
                         className="text-[10px] shrink-0"

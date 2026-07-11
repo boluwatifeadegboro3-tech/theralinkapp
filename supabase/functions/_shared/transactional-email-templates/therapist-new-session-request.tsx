@@ -38,7 +38,7 @@ const Email = ({ therapistName = 'there', requesterName = 'Someone', requesterEm
 export const template = {
   component: Email,
   subject: (d: Record<string, any>) => `New session request from ${d?.requesterName ?? 'a new client'}`,
-  displayName: 'Therapist — new session request',
+  displayName: 'Therapist. new session request',
   previewData: { therapistName: 'Sarah', requesterName: 'Alex', requesterEmail: 'alex@example.com', context: 'Looking for support around work stress.', preferredTimes: 'Weekday evenings', openUrl: 'https://theralinkapp.me/therapist?tab=requests' },
 } satisfies TemplateEntry
 

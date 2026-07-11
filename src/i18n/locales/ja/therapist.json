@@ -202,7 +202,7 @@
     "cached": "キャッシュ済み",
     "generatedAgo": "{{time}}前に生成されました",
     "noClientSelected": "セッションの準備を生成するには、上記のクライアントを選択してください。",
-    "cachedLabel": "キャッシュ済み — {{time}}前に生成されました",
+    "cachedLabel": "キャッシュ済み. {{time}}前に生成されました",
     "loadedFromCache": "キャッシュから読み込まれました"
   },
   "insights": {

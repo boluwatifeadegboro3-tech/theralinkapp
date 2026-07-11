@@ -65,7 +65,7 @@ export function WeeklyInsightsSummary({ clients, assignments }: WeeklyInsightsSu
     if (items.length === 0) {
       items.push({
         icon: <Activity className="h-3.5 w-3.5" />,
-        text: 'No insights yet — check back as clients engage',
+        text: 'No insights yet. check back as clients engage',
         color: 'text-muted-foreground',
       });
     }

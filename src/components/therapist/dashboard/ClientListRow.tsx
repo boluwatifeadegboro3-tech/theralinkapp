@@ -69,7 +69,7 @@ export function ClientListRow({ client, tags = [], onSelect, delayClass = '' }: 
             {locked && (
               <span className="inline-flex items-center gap-1 text-[10px] font-medium text-muted-foreground bg-muted px-1.5 py-0.5 rounded-full">
                 <Lock className="h-3 w-3" />
-                Locked — billing paused
+                Locked. billing paused
               </span>
             )}
             {!locked && isAlert && (

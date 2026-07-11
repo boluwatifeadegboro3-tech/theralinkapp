@@ -408,8 +408,7 @@ async function fetchCohortData(supabase: any, goals: string[], userId: string) {
 
   try {
     // Find users with similar goals who have improved.
-    // Privacy: only select fields strictly required for aggregation —
-    // never log or return raw per-user data. Minimum cohort size = 5.
+    // Privacy: only select fields strictly required for aggregation. // never log or return raw per-user data. Minimum cohort size = 5.
     const { data: similarUsers } = await supabase
       .from('profiles')
       .select('id, onboarding_goals')

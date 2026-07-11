@@ -5,15 +5,15 @@ import { Lightbulb, ChevronDown, ChevronUp } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 const DISTORTIONS = [
-  { name: 'All-or-nothing thinking', example: '"If I\'m not perfect, I\'m a total failure."', fix: 'Look for the middle ground — most things exist on a spectrum.' },
-  { name: 'Catastrophising', example: '"I made a mistake at work — I\'ll definitely get fired."', fix: 'Ask: "What\'s the most likely outcome?" not the worst.' },
+  { name: 'All-or-nothing thinking', example: '"If I\'m not perfect, I\'m a total failure."', fix: 'Look for the middle ground. most things exist on a spectrum.' },
+  { name: 'Catastrophising', example: '"I made a mistake at work. I\'ll definitely get fired."', fix: 'Ask: "What\'s the most likely outcome?" not the worst.' },
   { name: 'Mind reading', example: '"They think I\'m boring and weird."', fix: 'You can\'t read minds. Check the evidence.' },
   { name: 'Fortune telling', example: '"This will definitely go wrong."', fix: 'Predictions aren\'t facts. What\'s happened in similar situations before?' },
   { name: 'Emotional reasoning', example: '"I feel anxious, so something must be dangerous."', fix: 'Feelings aren\'t facts. Anxiety can fire without real danger.' },
-  { name: 'Should statements', example: '"I should be over this by now."', fix: 'Replace "should" with "I\'d like to" — it\'s gentler and more realistic.' },
+  { name: 'Should statements', example: '"I should be over this by now."', fix: 'Replace "should" with "I\'d like to". it\'s gentler and more realistic.' },
   { name: 'Labelling', example: '"I\'m such an idiot."', fix: 'Describe the behaviour, not the person: "I made a mistake."' },
-  { name: 'Discounting the positive', example: '"That compliment doesn\'t count — they were just being nice."', fix: 'Would you dismiss a friend\'s achievement the same way?' },
-  { name: 'Personalisation', example: '"My friend cancelled — it must be because of me."', fix: 'Consider all possible explanations, not just self-blame.' },
+  { name: 'Discounting the positive', example: '"That compliment doesn\'t count. they were just being nice."', fix: 'Would you dismiss a friend\'s achievement the same way?' },
+  { name: 'Personalisation', example: '"My friend cancelled. it must be because of me."', fix: 'Consider all possible explanations, not just self-blame.' },
   { name: 'Mental filter', example: 'Focusing on one negative comment and ignoring ten positive ones.', fix: 'Zoom out. What does the full picture look like?' },
 ];
 
@@ -65,7 +65,7 @@ export function CognitiveDistortionsGuide() {
               <div>
                 <p className="text-sm font-semibold text-foreground">Key takeaway</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Everyone uses these thinking traps sometimes. The goal isn't to eliminate them — it's to notice them, so you can choose a more balanced perspective.
+                  Everyone uses these thinking traps sometimes. The goal isn't to eliminate them. it's to notice them, so you can choose a more balanced perspective.
                 </p>
               </div>
             </div>

@@ -106,7 +106,7 @@ Deno.serve(async (req) => {
     const systemPrompt = `You are a clinical AI assistant helping a therapist draft a concise, professional session note.
 Write in third-person clinical language. Be factual, warm, and structured.
 Output a ready-to-use session note the therapist can edit, NOT a prep document.
-Format: 2-3 short paragraphs. Max 250 words. No bullet points — use flowing prose.`;
+Format: 2-3 short paragraphs. Max 250 words. No bullet points. use flowing prose.`;
 
     const userPrompt = `Draft a ${sessionType || 'follow-up'} session note for: ${clientName}
 

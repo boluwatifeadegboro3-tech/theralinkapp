@@ -18,7 +18,7 @@ interface AIAnalysisPhaseProps {
   onContinue: () => void;
 }
 
-const FALLBACK_OPENING = `I hear you. It takes courage to share what's going on inside. Let's work through this together — what feels most overwhelming right now?`;
+const FALLBACK_OPENING = `I hear you. It takes courage to share what's going on inside. Let's work through this together. what feels most overwhelming right now?`;
 
 export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onContinue }: AIAnalysisPhaseProps) {
   const { t } = useTranslation('emergency');
@@ -104,7 +104,7 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
       const fallbacks = [
         "That sounds really heavy. When you're ready, I'd like to hear more about that.",
         "I hear you. What part of that feels the hardest right now?",
-        "Thank you for sharing that. What would feel most helpful — just being heard, or some ideas?",
+        "Thank you for sharing that. What would feel most helpful. just being heard, or some ideas?",
         "That takes courage to say out loud. What's sitting with you the most right now?",
       ];
       const fallbackText = fallbacks[Math.floor(Math.random() * fallbacks.length)];

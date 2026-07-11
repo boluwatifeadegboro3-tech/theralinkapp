@@ -178,7 +178,7 @@ export function DiscoverabilitySection() {
         <div>
           <h3 className="text-sm font-medium">Be findable by new clients</h3>
           <p className="text-xs text-muted-foreground mt-1">
-            Theralink can list you on our public 'Find a therapist' page. You control whether to be listed — changes go live instantly.
+            Theralink can list you on our public 'Find a therapist' page. You control whether to be listed. changes go live instantly.
           </p>
         </div>
 
@@ -276,7 +276,7 @@ export function DiscoverabilitySection() {
                 })}
               </div>
               <Input
-                placeholder="Add your own (e.g. Postnatal anxiety) — press Enter"
+                placeholder="Add your own (e.g. Postnatal anxiety). press Enter"
                 maxLength={60}
                 className="h-9 text-sm mt-1"
                 onKeyDown={(e) => {

@@ -369,7 +369,7 @@ export function useSupportChat() {
     const armWatchdog = (ms: number) => {
       if (watchdog) clearTimeout(watchdog);
       watchdog = setTimeout(() => {
-        // No bytes for `ms` — abort the stream so the spinner stops.
+        // No bytes for `ms`. abort the stream so the spinner stops.
         try { abortControllerRef.current?.abort(); } catch { /* noop */ }
       }, ms);
     };
@@ -467,7 +467,7 @@ export function useSupportChat() {
       while (!streamDone) {
         const { done, value } = await reader.read();
         if (done) break;
-        // Reset the watchdog on every byte — give the stream another 30s
+        // Reset the watchdog on every byte. give the stream another 30s
         // window between chunks before we consider it stuck.
         armWatchdog(30000);
         textBuffer += decoder.decode(value, { stream: true });
@@ -517,7 +517,7 @@ export function useSupportChat() {
         }
       }
 
-      // Empty-stream fallback — gateway closed without sending any tokens.
+      // Empty-stream fallback. gateway closed without sending any tokens.
       if (!receivedAnyChunk) {
         const fallback = t(
           'messages.emptyResponse',
@@ -573,7 +573,7 @@ export function useSupportChat() {
           toast({
             variant: 'destructive',
             title: t('messages.timeoutTitle', 'Thera is taking a moment'),
-            description: t('messages.timeoutDesc', 'No response yet — please try again.'),
+            description: t('messages.timeoutDesc', 'No response yet. please try again.'),
           });
         }
         return;

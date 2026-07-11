@@ -438,7 +438,7 @@ export default function CheckIn() {
               />
               <div className="flex items-center justify-between">
                 <span className="text-xs text-muted-foreground">
-                  {freeText.length > 0 ? `${freeText.length}/${MAX_FREE}` : 'A word, a sentence, a paragraph — anything.'}
+                  {freeText.length > 0 ? `${freeText.length}/${MAX_FREE}` : 'A word, a sentence, a paragraph. anything.'}
                 </span>
               </div>
               <div className="flex gap-2">
@@ -553,13 +553,13 @@ export default function CheckIn() {
 
               {/* Optional sleep & energy capture */}
               <div className="space-y-4 pt-2 border-t border-border/60">
-                <p className="text-xs text-muted-foreground">Optional — helps track patterns over time</p>
+                <p className="text-xs text-muted-foreground">Optional. helps track patterns over time</p>
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-foreground">Sleep quality last night</span>
                     <span className="text-primary font-medium">
-                      {sleepQuality !== null ? `${sleepQuality}/5` : '—'}
+                      {sleepQuality !== null ? `${sleepQuality}/5` : '.'}
                     </span>
                   </div>
                   <input
@@ -579,7 +579,7 @@ export default function CheckIn() {
                   <div className="flex items-center justify-between text-sm">
                     <span className="text-foreground">Energy today</span>
                     <span className="text-primary font-medium">
-                      {energyLevel !== null ? `${energyLevel}/5` : '—'}
+                      {energyLevel !== null ? `${energyLevel}/5` : '.'}
                     </span>
                   </div>
                   <input

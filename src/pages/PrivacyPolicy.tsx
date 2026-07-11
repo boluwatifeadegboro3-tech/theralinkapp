@@ -125,9 +125,9 @@ export default function PrivacyPolicy() {
               <h2 className="text-xl font-semibold text-foreground">4. Legal Basis for Processing (UK GDPR)</h2>
               <p className="text-muted-foreground leading-relaxed">We process your data under:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li><strong>Consent</strong> – When you create an account and use the platform</li>
-                <li><strong>Legitimate Interest</strong> – To improve functionality and ensure security</li>
-                <li><strong>Legal Obligation</strong> – Where required by law</li>
+                <li><strong>Consent</strong> , When you create an account and use the platform</li>
+                <li><strong>Legitimate Interest</strong> , To improve functionality and ensure security</li>
+                <li><strong>Legal Obligation</strong> , Where required by law</li>
               </ul>
               <p className="text-muted-foreground leading-relaxed">
                 You may withdraw consent at any time by deleting your account.

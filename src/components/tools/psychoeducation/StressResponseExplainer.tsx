@@ -45,7 +45,7 @@ export function StressResponseExplainer() {
         <CardHeader>
           <CardTitle className="text-base font-bold">The Stress Response</CardTitle>
           <p className="text-sm text-muted-foreground">
-            Your nervous system has four automatic responses to perceived threat. None are "wrong" — they're survival strategies.
+            Your nervous system has four automatic responses to perceived threat. None are "wrong". they're survival strategies.
           </p>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -84,7 +84,7 @@ export function StressResponseExplainer() {
               <div>
                 <p className="text-sm font-semibold text-foreground">Key takeaway</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  These responses are automatic — your body is trying to protect you. Learning to recognise which response you default to helps you choose a more intentional reaction.
+                  These responses are automatic. your body is trying to protect you. Learning to recognise which response you default to helps you choose a more intentional reaction.
                 </p>
               </div>
             </div>

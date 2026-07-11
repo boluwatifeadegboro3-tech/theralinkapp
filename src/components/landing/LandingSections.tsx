@@ -18,7 +18,7 @@ const therapistProblemPoints = [
 
 const therapistSolutionBlocks = [
   { icon: Brain, title: 'Client insight tools', description: 'See engagement patterns and reflections to better understand your clients\' progress between sessions.' },
-  { icon: HeartHandshake, title: 'Between-session support', description: 'Clients access structured tools to manage difficult moments — without needing to contact you directly.' },
+  { icon: HeartHandshake, title: 'Between-session support', description: 'Clients access structured tools to manage difficult moments. without needing to contact you directly.' },
   { icon: Calendar, title: 'Better prepared sessions', description: 'Clients arrive more aware and engaged, allowing you to go deeper from the very first minute.' },
 ];
 
@@ -46,7 +46,7 @@ const clientProblemPoints = [
 
 const clientSolutionBlocks = [
   { icon: Brain, title: 'Emotional regulation tools', description: 'Structured exercises to help you manage difficult moments as they happen, not just in the therapy room.' },
-  { icon: BookOpen, title: 'Reflection space', description: 'Capture thoughts and feelings before they fade — so nothing important gets lost between sessions.' },
+  { icon: BookOpen, title: 'Reflection space', description: 'Capture thoughts and feelings before they fade. so nothing important gets lost between sessions.' },
   { icon: Calendar, title: 'Arrive prepared', description: 'Come to each session with more clarity and context, so you and your therapist can go deeper.' },
 ];
 
@@ -213,7 +213,7 @@ function TestimonialCarousel({ quotes }: { quotes: { text: string; attr: string 
             <blockquote key={q.text} className="min-w-full px-3">
               <div className="rounded-2xl bg-card border border-border/50 p-8 shadow-sm">
                 <p className="text-foreground italic mb-4 text-lg leading-relaxed">"{q.text}"</p>
-                <cite className="text-sm text-muted-foreground not-italic font-medium">— {q.attr}</cite>
+                <cite className="text-sm text-muted-foreground not-italic font-medium">. {q.attr}</cite>
               </div>
             </blockquote>
           ))}
@@ -296,7 +296,7 @@ export default function LandingSections({ audience }: { audience: 'therapist' | 
         <>
           <ProblemSection
             title="Therapy once a week isn't always enough."
-            subtitle="Most of life — and the emotions it brings — happens between sessions:"
+            subtitle="Most of life. and the emotions it brings. happens between sessions:"
             points={clientProblemPoints}
             closing="Theralink supports you in the space between."
           />
@@ -307,7 +307,7 @@ export default function LandingSections({ audience }: { audience: 'therapist' | 
           <FadeSection className="py-20 md:py-28 px-4 bg-muted/25">
             <div className="max-w-2xl mx-auto text-center">
               <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-4 leading-snug">Stay connected to your therapeutic work.</h2>
-              <p className="text-muted-foreground mb-12 text-lg leading-relaxed">Theralink is designed to support you in the moments between — with tools that are calm, structured, and built around therapy.</p>
+              <p className="text-muted-foreground mb-12 text-lg leading-relaxed">Theralink is designed to support you in the moments between. with tools that are calm, structured, and built around therapy.</p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
                 <Button variant="hero" size="xl" className="hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 rounded-xl" asChild>
                   <Link to="/questionnaire">Get started with Theralink</Link>

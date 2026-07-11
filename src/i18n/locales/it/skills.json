@@ -31,17 +31,17 @@
     "instructions": "Istruzioni passo passo",
     "listenAloud": "Ascolta ad alta voce",
     "stopAudio": "Interrompi audio",
-    "beginPractice": "Sono pronto — Inizia la pratica",
+    "beginPractice": "Sono pronto. Inizia la pratica",
     "quickReference": "Guida passo passo (segui)",
-    "donePracticing": "Ho finito — Termina la pratica",
+    "donePracticing": "Ho finito. Termina la pratica",
     "niceWork": "Ottimo lavoro nel completare la tua pratica!",
-    "practicedFor": "Hai dedicato {{time}} a questa abilità — ogni momento conta per costruire la resilienza.",
+    "practicedFor": "Hai dedicato {{time}} a questa abilità. ogni momento conta per costruire la resilienza.",
     "confidenceQuestion": "Su una scala da 1 a 5, quanto ti senti sicuro di usare questa abilità da solo la prossima volta?",
-    "reflectionsQuestion": "Prenditi un momento per riflettere — cosa hai notato durante questa pratica?",
+    "reflectionsQuestion": "Prenditi un momento per riflettere. cosa hai notato durante questa pratica?",
     "reflectionsPlaceholder": "Ad esempio: Come si sentiva il tuo corpo? Sono emersi pensieri? C'è stato qualcosa di sorprendente o difficile?",
     "logPractice": "Salva e registra questa pratica",
-    "introHint": "Leggi le istruzioni qui sotto, quindi tocca Inizia quando sei pronto. Non c'è fretta — vai al tuo ritmo.",
-    "timerHint": "Il timer serve solo per il tracciamento — prenditi tutto il tempo necessario. Pausa in qualsiasi momento."
+    "introHint": "Leggi le istruzioni qui sotto, quindi tocca Inizia quando sei pronto. Non c'è fretta. vai al tuo ritmo.",
+    "timerHint": "Il timer serve solo per il tracciamento. prenditi tutto il tempo necessario. Pausa in qualsiasi momento."
   },
   "confidence": {
     "title": "Quanto ti senti sicuro?",
@@ -54,7 +54,7 @@
     "title": "Serie di pratiche",
     "days": "{{count}} giorni",
     "day": "serie di giorni",
-    "keepGoing": "Sei inarrestabile — continua la tua serie!",
+    "keepGoing": "Sei inarrestabile. continua la tua serie!",
     "startStreak": "Pratica un'abilità oggi per iniziare la tua serie!"
   },
   "categories": {

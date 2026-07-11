@@ -202,7 +202,7 @@
     "cached": "캐시됨",
     "generatedAgo": "{{time}} 전 생성됨",
     "noClientSelected": "세션 준비를 생성하려면 위에서 클라이언트를 선택하세요.",
-    "cachedLabel": "캐시됨 — {{time}} 전 생성됨",
+    "cachedLabel": "캐시됨. {{time}} 전 생성됨",
     "loadedFromCache": "캐시에서 로드됨"
   },
   "insights": {

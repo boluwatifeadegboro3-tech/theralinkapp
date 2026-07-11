@@ -112,7 +112,7 @@ function MonthBarChart({ data }: { data: { day: string; mood: number }[] }) {
 }
 
 export default function Growth() {
-  usePageMeta({ title: 'Progress', description: "How you've been doing — honestly." });
+  usePageMeta({ title: 'Progress', description: "How you've been doing. honestly." });
   const [period, setPeriod] = useState<'week' | 'month'>('week');
   const days = period === 'week' ? 7 : 30;
   const { data, isLoading } = useGrowthData(days);
@@ -123,7 +123,7 @@ export default function Growth() {
     const buckets = Array.from({ length: 7 }, (_, i) => addDays(start, i));
     return buckets.map((date) => {
       const dayChecks = (data?.moodChartData || []).filter((c: any) => {
-        // moodChartData has { date: 'MMM d' } — we can't match by Date. Instead use raw via reverse: skip and produce 0 if not present.
+        // moodChartData has { date: 'MMM d' }. we can't match by Date. Instead use raw via reverse: skip and produce 0 if not present.
         return false;
       });
       // Fallback: use last N checkins by index
@@ -168,10 +168,10 @@ export default function Growth() {
   const filledWeek = recentWeek.filter((d) => d.checkedIn);
   const avgMood = filledWeek.length
     ? (filledWeek.reduce((s, d) => s + d.mood, 0) / filledWeek.length).toFixed(1)
-    : '—';
+    : '.';
   const avgStress = filledWeek.length
     ? (filledWeek.reduce((s, d) => s + d.stress, 0) / filledWeek.length).toFixed(1)
-    : '—';
+    : '.';
   const checkins = filledWeek.length;
   const streak = data?.currentStreak ?? 0;
   const bestDay = filledWeek.length
@@ -209,7 +209,7 @@ export default function Growth() {
             Progress
           </h2>
           <p className="text-[14px] mt-1" style={{ color: INK_SOFT }}>
-            How you've been doing — honestly.
+            How you've been doing. honestly.
           </p>
         </div>
 
@@ -244,8 +244,8 @@ export default function Growth() {
         {/* Stats */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {[
-            { label: 'Avg mood', value: avgMood, sub: avgMood === '—' ? '—' : `out of 10 · ${moodLabel(parseFloat(avgMood))}`, color: avgMood === '—' ? INK_SOFT : moodColor(parseFloat(avgMood)) },
-            { label: 'Avg stress', value: avgStress, sub: 'out of 10', color: avgStress === '—' ? INK_SOFT : (parseFloat(avgStress) > 6 ? '#c07060' : '#9a8a5a') },
+            { label: 'Avg mood', value: avgMood, sub: avgMood === '.' ? '.' : `out of 10 · ${moodLabel(parseFloat(avgMood))}`, color: avgMood === '.' ? INK_SOFT : moodColor(parseFloat(avgMood)) },
+            { label: 'Avg stress', value: avgStress, sub: 'out of 10', color: avgStress === '.' ? INK_SOFT : (parseFloat(avgStress) > 6 ? '#c07060' : '#9a8a5a') },
             { label: 'Check-ins', value: checkins, sub: 'this week', color: FOREST_DEEP },
             { label: 'Day streak', value: streak, sub: 'in a row', color: FOREST_DEEP },
           ].map((s) => (
@@ -309,7 +309,7 @@ export default function Growth() {
                     </div>
                   </div>
                   <span className="text-[10px] w-10 text-right shrink-0" style={{ color: MUTED }}>
-                    {d.checkedIn ? `${d.mood}/${d.stress}` : '—'}
+                    {d.checkedIn ? `${d.mood}/${d.stress}` : '.'}
                   </span>
                 </div>
               ))}

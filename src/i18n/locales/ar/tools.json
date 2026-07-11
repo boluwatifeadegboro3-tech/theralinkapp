@@ -146,15 +146,15 @@
     "steps": {
       "trigger": {
         "label": "Trigger",
-        "description": "An event or situation — real or imagined"
+        "description": "An event or situation. real or imagined"
       },
       "anxiousThought": {
         "label": "Anxious thought",
-        "description": "\"What if something bad happens?\" — catastrophic interpretation"
+        "description": "\"What if something bad happens?\". catastrophic interpretation"
       },
       "physicalResponse": {
         "label": "Physical response",
-        "description": "Heart racing, sweating, tension — the body's alarm system"
+        "description": "Heart racing, sweating, tension. the body's alarm system"
       },
       "avoidance": {
         "label": "Avoidance",
@@ -162,7 +162,7 @@
       },
       "reinforcement": {
         "label": "Reinforcement",
-        "description": "The brain learns: \"Avoidance = safety\" — anxiety grows stronger"
+        "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
       }
     },
     "breakCycle": "Break the cycle",
@@ -175,11 +175,11 @@
       {
         "name": "All-or-nothing thinking",
         "example": "\"If I'm not perfect, I'm a total failure.\"",
-        "fix": "Look for the middle ground — most things exist on a spectrum."
+        "fix": "Look for the middle ground. most things exist on a spectrum."
       },
       {
         "name": "Catastrophising",
-        "example": "\"I made a mistake at work — I'll definitely get fired.\"",
+        "example": "\"I made a mistake at work. I'll definitely get fired.\"",
         "fix": "Ask: \"What's the most likely outcome?\" not the worst."
       },
       {
@@ -200,7 +200,7 @@
       {
         "name": "Should statements",
         "example": "\"I should be over this by now.\"",
-        "fix": "Replace \"should\" with \"I'd like to\" — it's gentler and more realistic."
+        "fix": "Replace \"should\" with \"I'd like to\". it's gentler and more realistic."
       },
       {
         "name": "Labelling",
@@ -209,12 +209,12 @@
       },
       {
         "name": "Discounting the positive",
-        "example": "\"That compliment doesn't count — they were just being nice.\"",
+        "example": "\"That compliment doesn't count. they were just being nice.\"",
         "fix": "Would you dismiss a friend's achievement the same way?"
       },
       {
         "name": "Personalisation",
-        "example": "\"My friend cancelled — it must be because of me.\"",
+        "example": "\"My friend cancelled. it must be because of me.\"",
         "fix": "Consider all possible explanations, not just self-blame."
       }
     ]
@@ -290,7 +290,7 @@
     "phonePlaceholder": "Phone",
     "serviceNamePlaceholder": "Name / Service",
     "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
-    "reasonsPlaceholder": "What matters most to you — people, goals, values...",
+    "reasonsPlaceholder": "What matters most to you. people, goals, values...",
     "saved": "Plan saved!",
     "savedDesc": "Your crisis coping plan has been updated."
   },
@@ -307,7 +307,7 @@
     "examples": [
       {
         "critic": "You're so lazy.",
-        "compassionate": "You're feeling tired and struggling with motivation. That's okay—everyone has low-energy days."
+        "compassionate": "You're feeling tired and struggling with motivation. That's okay.everyone has low-energy days."
       },
       {
         "critic": "You're a failure.",
@@ -327,7 +327,7 @@
     "weekHighlights": "Week Highlights",
     "weekHighlightsPlaceholder": "Key events, situations, or moments that stood out…",
     "emotionalTone": "Emotional Tone",
-    "emotionalTonePlaceholder": "Emotional tone of the week — e.g. anxious, more hopeful, exhausted…",
+    "emotionalTonePlaceholder": "Emotional tone of the week. e.g. anxious, more hopeful, exhausted…",
     "topicToExplore": "Topic to Explore",
     "topicToExplorePlaceholder": "The topic, theme, or feeling you most want to explore…",
     "questionsForTherapist": "Questions for Therapist",
@@ -350,11 +350,11 @@
     "title": "Weekly Reflection",
     "description": "Reflect on your week to build self-awareness.",
     "winsLabel": "Wins & Progress",
-    "winsPlaceholder": "Even small wins count — a good conversation, keeping a habit, feeling proud…",
+    "winsPlaceholder": "Even small wins count. a good conversation, keeping a habit, feeling proud…",
     "challengesLabel": "Challenges",
     "challengesPlaceholder": "Situations, emotions, or patterns that were difficult…",
     "learningLabel": "Key Learning",
-    "learningPlaceholder": "Not self-criticism — just one honest learning…",
+    "learningPlaceholder": "Not self-criticism. just one honest learning…",
     "save": "Save",
     "saved": "Reflection saved!"
   },
@@ -375,23 +375,23 @@
     "stages": {
       "precontemplation": {
         "name": "Pre-contemplation",
-        "description": "Not yet thinking about changing — or feeling like change isn't possible."
+        "description": "Not yet thinking about changing. or feeling like change isn't possible."
       },
       "contemplation": {
         "name": "Contemplation",
-        "description": "Aware change may be needed — but ambivalent or not yet committed."
+        "description": "Aware change may be needed. but ambivalent or not yet committed."
       },
       "preparation": {
         "name": "Preparation",
-        "description": "Getting ready — building motivation and planning first steps."
+        "description": "Getting ready. building motivation and planning first steps."
       },
       "action": {
         "name": "Action",
-        "description": "Actively making changes — effort is high, support is critical."
+        "description": "Actively making changes. effort is high, support is critical."
       },
       "maintenance": {
         "name": "Maintenance",
-        "description": "Sustaining progress — managing setbacks and reinforcing new patterns."
+        "description": "Sustaining progress. managing setbacks and reinforcing new patterns."
       }
     },
     "save": "Save",

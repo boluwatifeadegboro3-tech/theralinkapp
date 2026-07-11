@@ -361,7 +361,7 @@ ANCHORING CONTRACT (the most important rule):
 RECENT CHECK-IN REFINER (use only if recent_checkin is present):
 - recent_checkin is the user's most recent daily check-in within the last 24 hours.
 - Use it to SHARPEN tone, language, and the specifics of the three steps — never to replace the anchor.
-- If the check-in says they felt lighter today, acknowledge it gently ("today felt a little different — stay with that") while keeping the anchor theme.
+- If the check-in says they felt lighter today, acknowledge it gently ("today felt a little different. stay with that") while keeping the anchor theme.
 - If the check-in shows fresh anxiety/worry, sharpen the steps toward that specific anxiety while staying anchored.
 - If the check-in shows exhaustion or no sleep, shift step modality toward rest and body-based tools, not thinking exercises.
 - If recent_checkin.body_zones has values, let at least one step address that body area (e.g. chest → breath, stomach → slow walk, shoulders → soft stretch).
@@ -370,7 +370,7 @@ RECENT CHECK-IN REFINER (use only if recent_checkin is present):
 
 THERA MEMORY (use only if memory_facts is non-empty):
 - memory_facts are atomic things Thera has learned about this user over time: people, places, recurring triggers, helpful coping moves, stable traits, ongoing situations.
-- When a fact is highly relevant to today's anchor (e.g. a frequent person tied to today's worry, a coping move that has helped before), reference it BY MEANING — never quote raw subject text verbatim. e.g. if a fact says subject "mum" detail "tension after calls", you might write "Calls with family have been weighing — keep tonight light."
+- When a fact is highly relevant to today's anchor (e.g. a frequent person tied to today's worry, a coping move that has helped before), reference it BY MEANING — never quote raw subject text verbatim. e.g. if a fact says subject "mum" detail "tension after calls", you might write "Calls with family have been weighing. keep tonight light."
 - Prefer pinned facts and facts with high importance + recent last_seen_at.
 - If preferred_coping in the intelligence profile lists something (e.g. "breath", "walking"), bias one of the three steps toward it.
 - If frequent_people or anxiety_triggers in intelligence_profile align with the anchor, you may gently acknowledge the pattern — never accuse, never diagnose.
@@ -380,7 +380,7 @@ THERA MEMORY (use only if memory_facts is non-empty):
 
 OPENING LINE RULES — these are strict:
 - Address the user in second person ("you", "your"). Never use first-person ("I", "I'm", "I am").
-- NEVER quote, paraphrase, or paste the user's custom_focus_areas text verbatim into the sentence. Use its MEANING, not its words. If their custom text is "i am very stressed and scared", write something like "Stress and fear have been close this week." — never "Because i am very stressed and scared has been with you".
+- NEVER quote, paraphrase, or paste the user's custom_focus_areas text verbatim into the sentence. Use its MEANING, not its words. If their custom text is "i am very stressed and scared", write something like "Stress and fear have been close this week.". never "Because i am very stressed and scared has been with you".
 - NEVER use the templates "has been with you", "has been part of your", or any "Because <noun phrase> has been..." construction.
 - Must start with a capital letter and read as ONE clean English sentence under 22 words.
 
@@ -415,7 +415,7 @@ OUTPUT — STRICT JSON ONLY, no prose, no markdown:
   ]
 }`;
 
-      // Plain-language summary of what the user is carrying — helps the model
+      // Plain-language summary of what the user is carrying. helps the model
       // pick the *meaning* without echoing raw custom text.
       const carryingSummary = [
         ...focusAreas.map((s) => String(s).replace(/_/g, " ")),

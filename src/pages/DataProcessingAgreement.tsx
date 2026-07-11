@@ -46,7 +46,7 @@ function generatePDF() {
   doc.setFontSize(18); doc.setFont('helvetica', 'bold'); doc.setTextColor(255, 255, 255);
   doc.text('THERALINK', margin, 12);
   doc.setFontSize(10); doc.setFont('helvetica', 'normal');
-  doc.text('Data Processing Agreement — CONFIDENTIAL', margin, 20);
+  doc.text('Data Processing Agreement. CONFIDENTIAL', margin, 20);
   doc.setTextColor(0, 0, 0); y = 36;
 
   write(`Effective Date: ${EFFECTIVE_DATE}`, 9);
@@ -54,8 +54,8 @@ function generatePDF() {
 
   heading('1. Parties');
   write('This Data Processing Agreement ("DPA") is entered into between:', 9);
-  write('• The Therapist ("Data Controller") — the registered professional using Theralink to manage client relationships.', 9);
-  write('• Theralink ("Data Processor") — the platform operated from the United Kingdom that processes personal data on the Controller\'s behalf.', 9);
+  write('• The Therapist ("Data Controller"). the registered professional using Theralink to manage client relationships.', 9);
+  write('• Theralink ("Data Processor"). the platform operated from the United Kingdom that processes personal data on the Controller\'s behalf.', 9);
   y += 4;
 
   heading('2. Definitions');
@@ -86,7 +86,7 @@ function generatePDF() {
   write('Theralink uses the following categories of sub-processors:', 9);
   write('• Cloud hosting infrastructure (data storage and compute)', 9);
   write('• Authentication services (identity verification)', 9);
-  write('• AI model providers (session preparation — no data retained by provider)', 9);
+  write('• AI model providers (session preparation. no data retained by provider)', 9);
   write('The Controller will be notified of any changes to sub-processors with 30 days\' notice.', 9);
   y += 4;
 
@@ -156,8 +156,8 @@ export default function DataProcessingAgreement() {
               <h2 className="text-xl font-semibold text-foreground">1. Parties</h2>
               <p className="text-muted-foreground leading-relaxed">This Data Processing Agreement ("DPA") is entered into between:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li><strong>The Therapist</strong> ("Data Controller") — the registered professional using Theralink to manage client relationships.</li>
-                <li><strong>Theralink</strong> ("Data Processor") — the platform operated from the United Kingdom that processes personal data on the Controller's behalf.</li>
+                <li><strong>The Therapist</strong> ("Data Controller"). the registered professional using Theralink to manage client relationships.</li>
+                <li><strong>Theralink</strong> ("Data Processor"). the platform operated from the United Kingdom that processes personal data on the Controller's behalf.</li>
               </ul>
             </section>
 
@@ -199,7 +199,7 @@ export default function DataProcessingAgreement() {
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>Cloud hosting infrastructure (data storage and compute)</li>
                 <li>Authentication services (identity verification)</li>
-                <li>AI model providers (session preparation — no data retained by provider)</li>
+                <li>AI model providers (session preparation. no data retained by provider)</li>
               </ul>
               <p className="text-muted-foreground leading-relaxed">The Controller will be notified of any changes to sub-processors with <strong>30 days' notice</strong>.</p>
             </section>

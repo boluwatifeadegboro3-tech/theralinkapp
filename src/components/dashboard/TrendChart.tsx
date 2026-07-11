@@ -194,7 +194,7 @@ export const TrendChart = memo(function TrendChart({ checkIns, previousWeekCheck
     if (correlation < -0.5) {
       detected.push({
         type: 'correlation',
-        message: 'When your stress rises, your mood tends to drop—stress management may help',
+        message: 'When your stress rises, your mood tends to drop.stress management may help',
         priority: 'high',
       });
     } else if (correlation > 0.3) {
@@ -214,13 +214,13 @@ export const TrendChart = memo(function TrendChart({ checkIns, previousWeekCheck
       if (isImproving && recentMoods[0] > recentMoods[recentMoods.length - 1]) {
         detected.push({
           type: 'trend',
-          message: 'Things have been getting better—keep it up!',
+          message: 'Things have been getting better.keep it up!',
           priority: 'low',
         });
       } else if (isDeclining && recentMoods[0] < recentMoods[recentMoods.length - 1]) {
         detected.push({
           type: 'trend',
-          message: 'Your mood has dipped recently—this might be a good time for extra self care',
+          message: 'Your mood has dipped recently.this might be a good time for extra self care',
           priority: 'high',
         });
       }

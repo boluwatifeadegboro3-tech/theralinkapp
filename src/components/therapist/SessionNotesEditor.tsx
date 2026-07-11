@@ -125,7 +125,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
       if (!response.ok) throw new Error(data.error || 'Failed to generate draft');
       if (data.draft) {
         setNoteContent(data.draft);
-        toast.success('AI draft ready — edit as needed');
+        toast.success('AI draft ready. edit as needed');
       }
     } catch (error: any) {
       console.error('Draft error:', error);
@@ -300,8 +300,8 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
           ) : (
             <div className="space-y-3">
               {[
-                { key: 'S', label: 'Subjective', hint: "What the client reported — their words, feelings, concerns", value: soapS, setter: setSoapS },
-                { key: 'O', label: 'Objective', hint: "Your clinical observations — affect, behaviour, appearance", value: soapO, setter: setSoapO },
+                { key: 'S', label: 'Subjective', hint: "What the client reported. their words, feelings, concerns", value: soapS, setter: setSoapS },
+                { key: 'O', label: 'Objective', hint: "Your clinical observations. affect, behaviour, appearance", value: soapO, setter: setSoapO },
                 { key: 'A', label: 'Assessment', hint: "Your clinical formulation and diagnostic impressions", value: soapA, setter: setSoapA },
                 { key: 'P', label: 'Plan', hint: "Next steps, interventions, homework assigned, referrals", value: soapP, setter: setSoapP },
               ].map(({ key, label, hint, value, setter }) => (
@@ -309,7 +309,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
                   <div className="flex items-center gap-2">
                     <span className="h-6 w-6 rounded-full bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center shrink-0">{key}</span>
                     <span className="text-sm font-medium">{label}</span>
-                    <span className="text-xs text-muted-foreground">— {hint}</span>
+                    <span className="text-xs text-muted-foreground">. {hint}</span>
                   </div>
                   <Textarea
                     placeholder={`${label}…`}

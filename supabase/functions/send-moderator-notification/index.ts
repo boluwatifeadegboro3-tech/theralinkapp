@@ -279,7 +279,7 @@ const handler = async (req: Request): Promise<Response> => {
       }
       const userId = claims.claims.sub as string;
 
-      // Admin role check — only admins may trigger moderator payment/assignment emails
+      // Admin role check. only admins may trigger moderator payment/assignment emails
       const adminClient = createClient(
         Deno.env.get("SUPABASE_URL")!,
         Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,

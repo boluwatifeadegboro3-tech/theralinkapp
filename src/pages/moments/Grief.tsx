@@ -7,7 +7,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
  * The user is allowed to sit and do nothing.
  */
 export default function Grief() {
-  usePageMeta({ title: 'Grief comes in waves — Theralink', description: '' });
+  usePageMeta({ title: 'Grief comes in waves. Theralink', description: '' });
   const navigate = useNavigate();
 
   return (

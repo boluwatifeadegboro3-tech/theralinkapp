@@ -203,7 +203,7 @@ export default function JournalNewEntry() {
           {today}
         </p>
 
-        {/* Title — auto-growing, wraps full text */}
+        {/* Title. auto-growing, wraps full text */}
         <textarea
           ref={titleRef}
           value={title}
