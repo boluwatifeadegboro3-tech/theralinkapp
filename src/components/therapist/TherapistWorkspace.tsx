@@ -62,7 +62,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const saveDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const { sessions, loading: sessionsLoading, cancelSession, updateSessionStatus, getJitsiUrl, refetch: refetchSessions } = useVideoSessions({
+  const { sessions, loading: sessionsLoading, cancelSession, updateSessionStatus, getJoinUrl, refetch: refetchSessions } = useVideoSessions({
     therapistClientId: selectedTCId || undefined,
   });
 

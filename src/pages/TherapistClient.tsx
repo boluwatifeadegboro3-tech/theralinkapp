@@ -84,12 +84,12 @@ function CommunicationSection({
   clientName: string; 
   onScheduleVideo: () => void;
 }) {
-  const { sessions, upcomingSessions, cancelSession, getJitsiUrl, loading } = useVideoSessions({
+  const { sessions, upcomingSessions, cancelSession, getJoinUrl, loading } = useVideoSessions({
     therapistClientId: therapistClientId || undefined,
   });
 
-  const handleJoinVideo = (roomName: string) => {
-    window.open(getJitsiUrl(roomName), '_blank');
+  const handleJoinVideo = (session: VideoSession) => {
+    window.open(getJoinUrl(session), '_blank');
   };
 
   if (!therapistClientId) {

@@ -72,7 +72,7 @@ export default function MyTherapist() {
   const [completionNotes, setCompletionNotes] = useState('');
   const [submittingCompletion, setSubmittingCompletion] = useState(false);
 
-  const { sessions, loading: sessionsLoading, getJitsiUrl } = useVideoSessions({
+  const { sessions, loading: sessionsLoading, getJoinUrl } = useVideoSessions({
     therapistClientId: connection?.connectionId,
   });
 
