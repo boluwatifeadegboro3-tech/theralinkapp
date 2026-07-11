@@ -1,0 +1,293 @@
+import { useEffect, useRef, useState } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { useToast } from '@/hooks/use-toast';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import {
+  UserPlus, Loader2, CheckCircle2, AlertTriangle, Clock, XCircle, Ban, Mail,
+} from 'lucide-react';
+import { SupportLink } from '@/components/shared/SupportLink';
+import { usePageMeta } from '@/hooks/usePageMeta';
+
+type VerifyRow = {
+  invitation_id: string;
+  therapist_user_id: string;
+  therapist_display_name: string;
+  therapist_photo_url: string | null;
+  therapist_modality: string | null;
+  invited_email: string;
+  message: string | null;
+  status: 'pending' | 'accepted' | 'declined' | 'expired' | 'cancelled';
+  expires_at: string;
+};
+
+type UI =
+  | { kind: 'loading' }
+  | { kind: 'not-found' }
+  | { kind: 'expired'; invite: VerifyRow }
+  | { kind: 'already-accepted'; invite: VerifyRow }
+  | { kind: 'already-declined'; invite: VerifyRow }
+  | { kind: 'cancelled'; invite: VerifyRow }
+  | { kind: 'login-required'; invite: VerifyRow }
+  | { kind: 'email-mismatch'; invite: VerifyRow }
+  | { kind: 'ready'; invite: VerifyRow }
+  | { kind: 'busy'; invite: VerifyRow }
+  | { kind: 'accepted'; invite: VerifyRow }
+  | { kind: 'declined'; invite: VerifyRow };
+
+const PENDING_KEY = 'theralink_pending_invite_token';
+
+/**
+ * `/invite/:token` — new client invitation flow (Phase 2 rebuild).
+ *
+ * Uses the new RPCs (`verify_client_invitation`, `accept_client_invitation`,
+ * `decline_client_invitation`). The token is only ever CONSUMED by an explicit
+ * user click — never on page mount, never on signup redirect. That fixes the
+ * "invalid invite" bug where the previous flow marked the token used on load.
+ */
+export default function Invitation() {
+  usePageMeta({ title: 'Therapist invitation · TheraLink', description: 'Accept or decline your therapist invitation.' });
+  const { token = '' } = useParams<{ token: string }>();
+  const { user, loading: authLoading } = useAuth();
+  const navigate = useNavigate();
+  const { toast } = useToast();
+  const [ui, setUi] = useState<UI>({ kind: 'loading' });
+  const didVerify = useRef(false);
+
+  // Stash the token so we can auto-return after signup/signin.
+  useEffect(() => {
+    if (token) sessionStorage.setItem(PENDING_KEY, token);
+  }, [token]);
+
+  useEffect(() => {
+    if (authLoading || !token || didVerify.current) return;
+    didVerify.current = true;
+    (async () => {
+      const { data, error } = await supabase.rpc('verify_client_invitation', { _token: token });
+      if (error || !data || (Array.isArray(data) && data.length === 0)) {
+        setUi({ kind: 'not-found' });
+        return;
+      }
+      const invite = (Array.isArray(data) ? data[0] : data) as VerifyRow;
+
+      if (invite.status === 'accepted') { setUi({ kind: 'already-accepted', invite }); return; }
+      if (invite.status === 'declined') { setUi({ kind: 'already-declined', invite }); return; }
+      if (invite.status === 'cancelled') { setUi({ kind: 'cancelled', invite }); return; }
+      if (invite.status === 'expired') { setUi({ kind: 'expired', invite }); return; }
+
+      if (!user) { setUi({ kind: 'login-required', invite }); return; }
+
+      if (user.email?.toLowerCase() !== invite.invited_email.toLowerCase()) {
+        setUi({ kind: 'email-mismatch', invite }); return;
+      }
+      setUi({ kind: 'ready', invite });
+    })();
+  }, [token, user, authLoading]);
+
+  const handleAccept = async () => {
+    if (ui.kind !== 'ready') return;
+    const invite = ui.invite;
+    setUi({ kind: 'busy', invite });
+    const { data, error } = await supabase.rpc('accept_client_invitation', { _token: token });
+    const result = (data ?? {}) as { ok?: boolean; error?: string };
+    if (error || !result.ok) {
+      toast({
+        title: 'Could not accept invitation',
+        description: result.error === 'expired'
+          ? 'This invite has expired. Please ask your therapist for a new one.'
+          : result.error === 'email_mismatch'
+            ? 'This invite was sent to a different email address.'
+            : 'Something went wrong — please try again.',
+        variant: 'destructive',
+      });
+      setUi({ kind: 'ready', invite });
+      return;
+    }
+    sessionStorage.removeItem(PENDING_KEY);
+    setUi({ kind: 'accepted', invite });
+    setTimeout(() => navigate('/my-therapist'), 1600);
+  };
+
+  const handleDecline = async () => {
+    if (ui.kind !== 'ready') return;
+    const invite = ui.invite;
+    setUi({ kind: 'busy', invite });
+    const { data, error } = await supabase.rpc('decline_client_invitation', { _token: token });
+    const result = (data ?? {}) as { ok?: boolean; error?: string };
+    if (error || !result.ok) {
+      toast({ title: 'Could not decline', description: 'Please try again.', variant: 'destructive' });
+      setUi({ kind: 'ready', invite });
+      return;
+    }
+    sessionStorage.removeItem(PENDING_KEY);
+    setUi({ kind: 'declined', invite });
+  };
+
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-background p-4">
+      <Card className="max-w-md w-full">
+        <CardContent className="p-8 space-y-5">
+          {ui.kind === 'loading' && (
+            <div className="text-center space-y-3">
+              <Loader2 className="h-10 w-10 animate-spin text-primary mx-auto" />
+              <p className="text-muted-foreground text-sm">Verifying invitation…</p>
+            </div>
+          )}
+
+          {ui.kind === 'not-found' && (
+            <ErrorState
+              icon={<AlertTriangle className="h-10 w-10 text-destructive mx-auto" />}
+              title="This invitation link isn't valid"
+              body={<>The link may be mistyped. If you think that's a mistake, <SupportLink subject="Invite link issue">contact support</SupportLink>.</>}
+              cta={<Button onClick={() => navigate('/')} variant="outline" className="w-full">Go to home</Button>}
+            />
+          )}
+
+          {ui.kind === 'expired' && (
+            <ErrorState
+              icon={<Clock className="h-10 w-10 text-[hsl(38_92%_50%)] mx-auto" />}
+              title="This invitation has expired"
+              body={<>Ask <strong>{ui.invite.therapist_display_name}</strong> to send a fresh invite.</>}
+              cta={<Button variant="outline" onClick={() => navigate('/')} className="w-full">Go to home</Button>}
+            />
+          )}
+
+          {ui.kind === 'already-accepted' && (
+            <ErrorState
+              icon={<CheckCircle2 className="h-10 w-10 text-primary mx-auto" />}
+              title="You've already accepted this invitation"
+              body={<>You're connected with <strong>{ui.invite.therapist_display_name}</strong>.</>}
+              cta={<Button onClick={() => navigate('/my-therapist')} className="w-full">Open my therapist</Button>}
+            />
+          )}
+
+          {ui.kind === 'already-declined' && (
+            <ErrorState
+              icon={<XCircle className="h-10 w-10 text-muted-foreground mx-auto" />}
+              title="You declined this invitation"
+              body={<>If you changed your mind, ask <strong>{ui.invite.therapist_display_name}</strong> to send a new one.</>}
+              cta={<Button variant="outline" onClick={() => navigate('/')} className="w-full">Go to home</Button>}
+            />
+          )}
+
+          {ui.kind === 'cancelled' && (
+            <ErrorState
+              icon={<Ban className="h-10 w-10 text-muted-foreground mx-auto" />}
+              title="This invitation was cancelled"
+              body={<>The therapist cancelled the invite before it was accepted.</>}
+              cta={<Button variant="outline" onClick={() => navigate('/')} className="w-full">Go to home</Button>}
+            />
+          )}
+
+          {ui.kind === 'login-required' && (
+            <InviteHeader invite={ui.invite}>
+              <p className="text-sm text-muted-foreground text-center">
+                Sign in or create a free TheraLink account with{' '}
+                <span className="font-medium text-foreground">{ui.invite.invited_email}</span> to accept.
+              </p>
+              <Button className="w-full" onClick={() => navigate(`/auth?redirect=/invite/${token}`)}>
+                Sign in or sign up
+              </Button>
+            </InviteHeader>
+          )}
+
+          {ui.kind === 'email-mismatch' && (
+            <InviteHeader invite={ui.invite}>
+              <div className="flex items-start gap-2 p-3 rounded-lg bg-destructive/10 border border-destructive/30">
+                <Mail className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
+                <p className="text-xs text-foreground">
+                  This invitation was sent to <span className="font-mono">{ui.invite.invited_email}</span>,
+                  but you're signed in as <span className="font-mono">{user?.email}</span>.
+                  Sign out and sign in with the invited email to accept.
+                </p>
+              </div>
+              <Button variant="outline" onClick={() => navigate('/')} className="w-full">Go to home</Button>
+            </InviteHeader>
+          )}
+
+          {(ui.kind === 'ready' || ui.kind === 'busy') && (
+            <InviteHeader invite={ui.invite}>
+              {ui.invite.message && (
+                <div className="rounded-lg bg-muted/40 border border-border p-3">
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">Personal message</p>
+                  <p className="text-sm text-foreground italic">"{ui.invite.message}"</p>
+                </div>
+              )}
+              <p className="text-xs text-muted-foreground text-center">
+                Accepting connects your TheraLink account to your therapist. You can end the connection anytime from Settings.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <Button onClick={handleAccept} disabled={ui.kind === 'busy'} className="flex-1">
+                  {ui.kind === 'busy' ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Working…</> : 'Accept invitation'}
+                </Button>
+                <Button onClick={handleDecline} disabled={ui.kind === 'busy'} variant="outline" className="flex-1">
+                  Decline
+                </Button>
+              </div>
+            </InviteHeader>
+          )}
+
+          {ui.kind === 'accepted' && (
+            <div className="text-center space-y-3">
+              <CheckCircle2 className="h-10 w-10 text-primary mx-auto" />
+              <h2 className="text-lg font-semibold">You're connected</h2>
+              <p className="text-sm text-muted-foreground">Taking you to your therapist…</p>
+            </div>
+          )}
+
+          {ui.kind === 'declined' && (
+            <div className="text-center space-y-3">
+              <XCircle className="h-10 w-10 text-muted-foreground mx-auto" />
+              <h2 className="text-lg font-semibold">Invitation declined</h2>
+              <p className="text-sm text-muted-foreground">
+                We've let {ui.invite.therapist_display_name} know.
+              </p>
+              <Button variant="outline" onClick={() => navigate('/')} className="w-full">Go to home</Button>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+function InviteHeader({ invite, children }: { invite: VerifyRow; children: React.ReactNode }) {
+  return (
+    <div className="space-y-5">
+      <div className="text-center space-y-3">
+        {invite.therapist_photo_url ? (
+          <img src={invite.therapist_photo_url} alt="" className="w-20 h-20 rounded-full object-cover mx-auto" />
+        ) : (
+          <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+            <UserPlus className="h-8 w-8 text-primary" />
+          </div>
+        )}
+        <div>
+          <p className="text-xs text-muted-foreground">Invitation from</p>
+          <h1 className="text-xl font-semibold text-foreground" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+            {invite.therapist_display_name}
+          </h1>
+          {invite.therapist_modality && (
+            <p className="text-xs text-muted-foreground mt-0.5">{invite.therapist_modality}</p>
+          )}
+        </div>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+function ErrorState({
+  icon, title, body, cta,
+}: { icon: React.ReactNode; title: string; body: React.ReactNode; cta: React.ReactNode }) {
+  return (
+    <div className="text-center space-y-4">
+      {icon}
+      <h2 className="text-lg font-semibold">{title}</h2>
+      <p className="text-sm text-muted-foreground">{body}</p>
+      {cta}
+    </div>
+  );
+}
