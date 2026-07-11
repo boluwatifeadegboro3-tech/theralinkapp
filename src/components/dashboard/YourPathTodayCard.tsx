@@ -447,7 +447,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
       <ul className="space-y-2">
         {steps.map((s, idx) => {
-          const isDone = completed.has(idx);
+          const done = isDone(idx, s.when);
           const safeTool = coerceTool(s.instruction, s.tool);
           const canonicalRoute = TOOL_ROUTE[safeTool];
           const hasRoute = !!canonicalRoute && canonicalRoute !== 'none';
@@ -456,7 +456,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               <button
                 type="button"
                 onClick={() => {
-                  markComplete(idx);
+                  markComplete(idx, s.when, safeTool);
                   if (!hasRoute) return;
                   // Pass slot context to Thera so the chat opens continuing this focus step.
                   if (safeTool === 'thera_ai') {
@@ -480,9 +480,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               >
                 <span
                   className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-                  style={{ background: isDone ? SAGE : 'rgba(74,124,106,0.14)', color: isDone ? '#f7f4ef' : SAGE }}
+                  style={{ background: done ? SAGE : 'rgba(74,124,106,0.14)', color: done ? '#f7f4ef' : SAGE }}
                 >
-                  {isDone ? <Check className="h-4 w-4" /> : WHEN_ICONS[s.when]}
+                  {done ? <Check className="h-4 w-4" /> : WHEN_ICONS[s.when]}
                 </span>
                 <span className="flex-1 min-w-0">
                   <span className="block text-[11px] uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
@@ -490,13 +490,13 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                   </span>
                   <span
                     className={`block text-sm font-medium leading-snug text-foreground ${
-                      isDone ? 'opacity-60 line-through' : ''
+                      done ? 'opacity-60 line-through' : ''
                     }`}
                   >
                     {s.instruction}
                   </span>
                   <span className="block text-[11.5px] mt-0.5 text-muted-foreground">
-                    {isDone ? 'Done' : TOOL_SUBLINE[safeTool] ?? 'Opens a tool'}
+                    {done ? 'Done' : TOOL_SUBLINE[safeTool] ?? 'Opens a tool'}
                   </span>
                 </span>
                 {!isDone && hasRoute && (
