@@ -81,7 +81,9 @@ export function VideoSessionCard({
               )}
               <p className="text-xs text-muted-foreground flex items-center gap-1">
                 <ExternalLink className="h-3 w-3 shrink-0" />
-                Session takes place in your browser via Jitsi Meet — no app required
+                {session.join_url
+                  ? 'Zoom meeting link is ready'
+                  : 'Session takes place in your browser via Jitsi Meet — no app required'}
               </p>
               {session.notes && (
                 <p className="text-sm text-muted-foreground mt-2">
@@ -95,7 +97,7 @@ export function VideoSessionCard({
             {canJoin && (
               <Button
                 size="sm"
-                onClick={() => onJoin(session.room_name)}
+                onClick={() => onJoin(session)}
                 className="gap-1"
               >
                 <ExternalLink className="h-4 w-4" />
