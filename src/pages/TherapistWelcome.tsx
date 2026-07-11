@@ -39,26 +39,11 @@ export default function TherapistWelcome() {
           Welcome to Theralink
         </p>
         <h1 className="font-display text-3xl md:text-4xl leading-tight text-foreground">
-          Know how your clients are doing{' '}
-          <em className="italic text-primary not-italic font-normal">
-            between sessions.
-          </em>
+          Your console is ready.
         </h1>
         <p className="mt-3 text-muted-foreground max-w-lg">
-          That's the gap Theralink closes. the 6 days and 23 hours between
-          appointments.
+          Take a moment when you're ready. Everything is set up for you.
         </p>
-
-        <section className="mt-10 rounded-2xl border border-card-border bg-card p-6 md:p-8">
-          <h2 className="text-sm font-semibold text-foreground mb-4">
-            What Theralink helps you do
-          </h2>
-          <OutcomesList items={DEMO_OUTCOMES} />
-        </section>
-
-        <div className="mt-6">
-          <SessionSavingsCard variant="hero" />
-        </div>
 
         <div className="mt-10 flex flex-col gap-3">
           <Button size="lg" className="h-12 gap-2" onClick={openConsole}>
@@ -70,3 +55,4 @@ export default function TherapistWelcome() {
     </div>
   );
 }
+
