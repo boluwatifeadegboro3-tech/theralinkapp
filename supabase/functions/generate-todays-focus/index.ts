@@ -46,6 +46,27 @@ interface FocusShape {
   theme: string;
   opening_line: string;
   steps: Step[];
+  continuity_note?: string;
+}
+
+type SlotKey = "right_now" | "later_today" | "tonight";
+const SLOT_KEYS: SlotKey[] = ["right_now", "later_today", "tonight"];
+const SLOT_TO_WHEN: Record<SlotKey, When> = {
+  right_now: "Right now",
+  later_today: "Later today",
+  tonight: "Tonight",
+};
+const WHEN_TO_SLOT: Record<When, SlotKey> = {
+  "Right now": "right_now",
+  "Later today": "later_today",
+  "Tonight": "tonight",
+};
+
+interface Completion {
+  slot: SlotKey;
+  tool_used: string;
+  completed_at: string;
+  note?: string;
 }
 
 function localDateFromBody(body: any): string {
