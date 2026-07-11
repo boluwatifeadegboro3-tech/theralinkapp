@@ -111,7 +111,7 @@ function GroupBlock({ group, byGroup, toggle }: any) {
       <div className="flex items-center gap-2 pt-1">
         <input
           value={custom}
-          onChange={(e) => setCustom(e.target.value.slice(0, 60))}
+          onChange={(e) => setCustom(e.target.value.slice(0, 200))}
           onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustom(); } }}
           placeholder="Add your own…"
           className="flex-1 h-9 px-3 rounded-full border-[1.5px] border-card-border bg-card text-xs text-foreground placeholder:text-muted-foreground outline-none focus:border-primary/50"
