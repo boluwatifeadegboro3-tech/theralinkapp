@@ -897,6 +897,45 @@ export type Database = {
           },
         ]
       }
+      client_invitations: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          invited_email: string
+          invited_user_id: string | null
+          message: string | null
+          responded_at: string | null
+          status: string
+          therapist_user_id: string
+          token: string
+        }
+        Insert: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          invited_email: string
+          invited_user_id?: string | null
+          message?: string | null
+          responded_at?: string | null
+          status?: string
+          therapist_user_id: string
+          token: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          invited_email?: string
+          invited_user_id?: string | null
+          message?: string | null
+          responded_at?: string | null
+          status?: string
+          therapist_user_id?: string
+          token?: string
+        }
+        Relationships: []
+      }
       client_milestones: {
         Row: {
           client_id: string
@@ -5488,6 +5527,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      accept_client_invitation: { Args: { _token: string }; Returns: Json }
       accept_invite_token: { Args: { p_token: string }; Returns: string }
       admin_set_user_moderation: {
         Args: {
@@ -5576,6 +5616,7 @@ export type Database = {
           suspended_until: string
         }[]
       }
+      decline_client_invitation: { Args: { _token: string }; Returns: Json }
       delete_email: {
         Args: { message_id: number; queue_name: string }
         Returns: boolean
@@ -5904,6 +5945,20 @@ export type Database = {
           expires_at: string
           organization_id: string
           uses_remaining: number
+        }[]
+      }
+      verify_client_invitation: {
+        Args: { _token: string }
+        Returns: {
+          expires_at: string
+          invitation_id: string
+          invited_email: string
+          message: string
+          status: string
+          therapist_display_name: string
+          therapist_modality: string
+          therapist_photo_url: string
+          therapist_user_id: string
         }[]
       }
     }

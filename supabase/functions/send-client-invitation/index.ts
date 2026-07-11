@@ -1,0 +1,175 @@
+// Send (or resend) a client invitation.
+//
+// Body: { email: string, message?: string, resendInvitationId?: string }
+//
+// Flow:
+//  1. Auth the therapist.
+//  2. Look up the email in auth.users via admin client.
+//  3. Refuse if there is already a pending invite for this (therapist,email)
+//     unless the caller is explicitly resending that same invitation.
+//  4. Insert a new client_invitations row with a fresh token.
+//  5. If the email matches an existing account → also insert a notifications
+//     row for that user (in-app "you have a new therapist invitation").
+//  6. Send a branded email either way, containing the accept link.
+
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
+import { z } from 'https://esm.sh/zod@3.23.8'
+
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+}
+
+const Body = z.object({
+  email: z.string().email().transform((v) => v.trim().toLowerCase()),
+  message: z.string().max(500).optional().nullable(),
+  resendInvitationId: z.string().uuid().optional().nullable(),
+})
+
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  })
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
+
+  try {
+    const auth = req.headers.get('Authorization')
+    if (!auth) return json({ error: 'unauthenticated' }, 401)
+
+    const supabaseUrl = Deno.env.get('SUPABASE_URL')!
+    const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!
+    const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+
+    const userClient = createClient(supabaseUrl, anonKey, {
+      global: { headers: { Authorization: auth } },
+    })
+    const { data: { user } } = await userClient.auth.getUser()
+    if (!user) return json({ error: 'unauthenticated' }, 401)
+
+    const parsed = Body.safeParse(await req.json().catch(() => ({})))
+    if (!parsed.success) {
+      return json({ error: 'bad_request', details: parsed.error.flatten().fieldErrors }, 400)
+    }
+    const { email, message, resendInvitationId } = parsed.data
+
+    if (email === user.email?.toLowerCase()) {
+      return json({ error: 'cannot_invite_self' }, 400)
+    }
+
+    const admin = createClient(supabaseUrl, serviceKey)
+
+    // Therapist metadata
+    const { data: therapistProfile } = await admin
+      .from('profiles')
+      .select('public_display_name, nickname, public_photo_url')
+      .eq('id', user.id)
+      .maybeSingle()
+    const therapistName =
+      therapistProfile?.public_display_name || therapistProfile?.nickname || 'Your therapist'
+
+    // Look up existing account by email (admin API)
+    let invitedUserId: string | null = null
+    try {
+      const { data: match } = await admin
+        .from('profiles')
+        .select('id')
+        .eq('email', email)
+        .maybeSingle()
+      invitedUserId = match?.id ?? null
+    } catch { /* ignore */ }
+
+    // Duplicate-pending guard
+    if (!resendInvitationId) {
+      const { data: existing } = await admin
+        .from('client_invitations')
+        .select('id, expires_at')
+        .eq('therapist_user_id', user.id)
+        .eq('invited_email', email)
+        .eq('status', 'pending')
+        .maybeSingle()
+      if (existing) {
+        return json({ error: 'already_pending', invitationId: existing.id }, 409)
+      }
+    } else {
+      // Cancel the previous pending invite before creating the fresh one.
+      await admin
+        .from('client_invitations')
+        .update({ status: 'cancelled', responded_at: new Date().toISOString() })
+        .eq('id', resendInvitationId)
+        .eq('therapist_user_id', user.id)
+        .eq('status', 'pending')
+    }
+
+    // Generate a URL-safe token
+    const bytes = new Uint8Array(24)
+    crypto.getRandomValues(bytes)
+    const token = btoa(String.fromCharCode(...bytes))
+      .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+
+    const { data: inserted, error: insErr } = await admin
+      .from('client_invitations')
+      .insert({
+        therapist_user_id: user.id,
+        invited_email: email,
+        invited_user_id: invitedUserId,
+        token,
+        message: message?.trim() || null,
+      })
+      .select('id, token, expires_at')
+      .single()
+
+    if (insErr || !inserted) {
+      console.error('client_invitations insert error', insErr)
+      return json({ error: 'insert_failed' }, 500)
+    }
+
+    const inviteUrl = `https://theralinkapp.me/invite/${inserted.token}`
+
+    // In-app notification for existing accounts
+    if (invitedUserId) {
+      await admin.from('notifications').insert({
+        user_id: invitedUserId,
+        type: 'therapist_invitation',
+        title: 'New therapist invitation',
+        message: `${therapistName} has invited you to connect on TheraLink.`,
+        link: `/invite/${inserted.token}`,
+      })
+    }
+
+    // Send the email (best-effort — invitation stays in DB either way).
+    const { error: emailErr } = await admin.functions.invoke('send-transactional-email', {
+      body: {
+        templateName: 'therapist-client-invite',
+        recipientEmail: email,
+        idempotencyKey: `client-invite-${inserted.id}`,
+        templateData: {
+          therapistName,
+          personalMessage: message?.trim() || '',
+          connectUrl: inviteUrl,
+          hasAccount: !!invitedUserId,
+        },
+      },
+    })
+    if (emailErr) {
+      console.error('email send error', emailErr)
+      // Non-fatal — the therapist can resend.
+    }
+
+    return json({
+      ok: true,
+      invitationId: inserted.id,
+      status: 'pending',
+      matchedExistingUser: !!invitedUserId,
+      inviteUrl,
+      expiresAt: inserted.expires_at,
+    })
+  } catch (e) {
+    console.error('send-client-invitation error', e)
+    return json({ error: 'internal_error' }, 500)
+  }
+})
