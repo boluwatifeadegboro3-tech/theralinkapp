@@ -300,10 +300,37 @@ export function useTodaysDailyFocus() {
     }
   }, [load]);
 
+  const completeStep = useCallback(
+    (input: { slot: FocusSlotKey; tool_used: string; note?: string }) => {
+      // Optimistic local update — append to the cached focus.completions so
+      // the UI marks the slot as done immediately.
+      setFocus((prev) => {
+        if (!prev) return prev;
+        if (prev.completions.some((c) => c.slot === input.slot)) return prev;
+        const next = {
+          ...prev,
+          completions: [
+            ...prev.completions,
+            { slot: input.slot, tool_used: input.tool_used, completed_at: new Date().toISOString(), note: input.note },
+          ],
+        };
+        if (user?.id) primeCache(user.id, prev.focus_date, next);
+        return next;
+      });
+      return load({
+        preserveHeader: true,
+        silent: true,
+        completedSlots: [{ slot: input.slot, tool_used: input.tool_used, note: input.note }],
+      });
+    },
+    [load, user?.id],
+  );
+
   return {
     focus,
     loading,
     refresh: () => load({ force: true }),
     refreshFromCheckin: () => load({ force: true, preserveHeader: true, silent: true }),
+    completeStep,
   };
 }
