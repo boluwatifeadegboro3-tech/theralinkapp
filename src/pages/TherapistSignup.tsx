@@ -312,7 +312,7 @@ export default function TherapistSignup() {
     setIsSubmitting(true);
     try {
       const data = aboutForm.getValues();
-      const { data: inserted, error } = await supabase.from('therapist_applications').insert({
+      const { data: inserted, error } = await supabase.from('therapist_applications').upsert({
         user_id: userId,
         full_name: data.fullName,
         professional_title: data.professionalTitle,
@@ -322,7 +322,7 @@ export default function TherapistSignup() {
         license_number: data.licenseNumber,
         license_state: data.licenseState,
         license_expiry: data.licenseExpiry || null,
-        years_experience: data.yearsExperience,
+        years_experience: Number(data.yearsExperience) || 0,
         degree: data.degree || null,
         institution: data.institution || null,
         graduation_year: data.graduationYear ? Number(data.graduationYear) : null,
@@ -331,7 +331,10 @@ export default function TherapistSignup() {
         hourly_rate: data.hourlyRate ? Number(data.hourlyRate) : null,
         currency: selectedCurrency,
         attachment_urls: uploadedFiles.map(f => f.path),
-      }).select('id').single();
+        status: 'pending',
+        submitted_at: new Date().toISOString(),
+        rejection_reason: null,
+      }, { onConflict: 'user_id' }).select('id').single();
       if (error) throw error;
 
       // Send therapist welcome email
@@ -352,7 +355,11 @@ export default function TherapistSignup() {
 
       setSubmitted(true);
     } catch (err: any) {
-      toast({ title: 'Submission failed', description: err.message, variant: 'destructive' });
+      const msg = err?.message || 'Something went wrong. Please try again.';
+      const friendly = /duplicate key|unique/i.test(msg)
+        ? 'You already have an application on file. Refresh and you will be routed to its status page.'
+        : msg;
+      toast({ title: 'Submission failed', description: friendly, variant: 'destructive' });
     } finally {
       setIsSubmitting(false);
     }
