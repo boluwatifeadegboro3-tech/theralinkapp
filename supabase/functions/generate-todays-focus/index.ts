@@ -653,19 +653,44 @@ OUTPUT. STRICT JSON ONLY, no prose, no markdown:
     const effectiveTheme = (preserveHeader && existing?.theme) ? existing.theme : focus.theme;
     const effectiveOpening = (preserveHeader && existing?.opening_line) ? existing.opening_line : focus.opening_line;
 
+    // ── Merge steps: preserve completed slots' original copy ────────────
+    const existingStepsArr: Step[] = Array.isArray((existing as any)?.steps)
+      ? ((existing as any).steps as Step[])
+      : [];
+    const completedSlotSet = new Set(mergedCompletions.map((c) => c.slot));
+    const mergedSteps: Step[] = WHEN_VALUES.map((when, i) => {
+      const slot = WHEN_TO_SLOT[when];
+      if (preserveCompleted && completedSlotSet.has(slot) && existingStepsArr[i]?.instruction) {
+        return existingStepsArr[i];
+      }
+      return focus!.steps[i];
+    });
+
+    // Rebuild carry_context for storage (mirrors what we sent the model),
+    // scoped tighter for privacy: no journal snippet stored server-side.
+    const yesterdayForStorage = recentFocuses[0] ?? null;
+    const storedCarryContext = {
+      yesterday_theme: yesterdayForStorage?.theme ?? null,
+      yesterday_completed_slots: yesterdayForStorage?.completed_slots ?? [],
+      last_3_days_themes: recentFocuses.slice(0, 3).map((r) => r.theme).filter(Boolean),
+      continuity_note: focus.continuity_note ?? null,
+    };
+
     const insertPayload = {
       user_id: user.id,
       focus_date: today,
       theme: effectiveTheme,
       opening_line: effectiveOpening,
-      steps: focus.steps as any,
+      steps: mergedSteps as any,
+      completions: mergedCompletions as any,
+      carry_context: storedCarryContext as any,
       // Legacy columns — keep populated so anything still reading them works.
       anchor: effectiveOpening,
-      extension: focus.steps[0]?.instruction ?? "",
+      extension: mergedSteps[0]?.instruction ?? "",
       title: effectiveTheme,
-      prompt: focus.steps[0]?.instruction ?? "",
-      cta_label: focus.steps[0]?.instruction ? "Start now" : "",
-      cta_route: focus.steps[0]?.route ?? "none",
+      prompt: mergedSteps[0]?.instruction ?? "",
+      cta_label: mergedSteps[0]?.instruction ? "Start now" : "",
+      cta_route: mergedSteps[0]?.route ?? "none",
       category: "self_compassion",
       source: LOVABLE_API_KEY ? "ai_v3" : "fallback",
     };
