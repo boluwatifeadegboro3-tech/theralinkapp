@@ -50,6 +50,7 @@ export function SupportChatContainer() {
     loadConversation,
     deleteConversation,
     primeFromCheckIn,
+    primeFromContext,
   } = useSupportChat();
 
   const { incrementUsage } = useAIChatUsage();
