@@ -7,6 +7,8 @@ export interface VideoSession {
   id: string;
   therapist_client_id: string;
   room_name: string;
+  join_url: string | null;
+  calendar_event_id: string | null;
   scheduled_for: string;
   duration_minutes: number;
   status: 'scheduled' | 'active' | 'completed' | 'cancelled';
@@ -25,7 +27,12 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
   const [sessions, setSessions] = useState<VideoSession[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Generate Jitsi room URL
+  // Preferred join URL: Zoom link if available, otherwise Jitsi room.
+  const getJoinUrl = (session: VideoSession) => {
+    return session.join_url || `https://meet.jit.si/${session.room_name}`;
+  };
+
+  // Backward compatibility helper.
   const getJitsiUrl = (roomName: string) => {
     return `https://meet.jit.si/${roomName}`;
   };
@@ -72,7 +79,7 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
       // Generate unique room name
       const roomName = `theralink-tc-${crypto.randomUUID().slice(0, 12)}`;
 
-      const { error } = await supabase
+      const { data: inserted, error } = await supabase
         .from('therapist_client_video_sessions')
         .insert({
           therapist_client_id: data.therapistClientId,
@@ -81,9 +88,23 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
           duration_minutes: data.durationMinutes || 60,
           notes: data.notes || null,
           created_by: user.id,
-        });
+        })
+        .select('id')
+        .single();
 
       if (error) throw error;
+
+      if (inserted?.id) {
+        // Best-effort integrations (Zoom meeting + Google Calendar event).
+        try {
+          await supabase.functions.invoke('sync-video-session-integrations', {
+            body: { video_session_id: inserted.id, action: 'create' },
+          });
+        } catch (integrationErr) {
+          // Non-blocking: session exists even if Zoom/Calendar fails.
+          console.error('Session integration sync failed', integrationErr);
+        }
+      }
 
       toast({
         title: 'Session scheduled',
@@ -112,13 +133,25 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
   // Cancel a session
   const cancelSession = useCallback(
     async (sessionId: string) => {
+      const session = sessions.find((s) => s.id === sessionId);
       await updateSessionStatus(sessionId, 'cancelled');
+
+      if (session?.calendar_event_id) {
+        try {
+          await supabase.functions.invoke('sync-video-session-integrations', {
+            body: { video_session_id: sessionId, action: 'cancel' },
+          });
+        } catch (integrationErr) {
+          console.error('Session cancellation sync failed', integrationErr);
+        }
+      }
+
       toast({
         title: 'Session cancelled',
         description: 'The video session has been cancelled',
       });
     },
-    [updateSessionStatus, toast]
+    [updateSessionStatus, toast, sessions]
   );
 
   // Get upcoming sessions
@@ -135,6 +168,7 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
     createSession,
     updateSessionStatus,
     cancelSession,
+    getJoinUrl,
     getJitsiUrl,
     refetch: fetchSessions,
   };

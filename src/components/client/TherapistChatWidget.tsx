@@ -23,7 +23,7 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ChatDrawer, VideoSessionCard } from '@/components/communication';
-import { useVideoSessions } from '@/hooks/useVideoSessions';
+import { VideoSession, useVideoSessions } from '@/hooks/useVideoSessions';
 import { useTherapistClientChat } from '@/hooks/useTherapistClientChat';
 import { useToast } from '@/hooks/use-toast';
 import { useTranslation } from 'react-i18next';
@@ -133,12 +133,12 @@ function TherapistChatCard({
     therapistClientId: connection.id,
   });
 
-  const { upcomingSessions, getJitsiUrl } = useVideoSessions({
+  const { upcomingSessions, getJoinUrl } = useVideoSessions({
     therapistClientId: connection.id,
   });
 
-  const handleJoinVideo = (roomName: string) => {
-    window.open(getJitsiUrl(roomName), '_blank');
+  const handleJoinVideo = (session: VideoSession) => {
+    window.open(getJoinUrl(session), '_blank');
   };
 
   const handleDisconnect = async () => {

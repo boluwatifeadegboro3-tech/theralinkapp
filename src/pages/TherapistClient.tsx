@@ -21,7 +21,7 @@ import { useClinicalAssessments } from '@/hooks/useClinicalAssessments';
 import { format, subDays, differenceInDays } from 'date-fns';
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { ChatWindow, ScheduleVideoModal, VideoSessionCard } from '@/components/communication';
-import { useVideoSessions } from '@/hooks/useVideoSessions';
+import { VideoSession, useVideoSessions } from '@/hooks/useVideoSessions';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
 
 interface ClientProfile {
@@ -84,12 +84,12 @@ function CommunicationSection({
   clientName: string; 
   onScheduleVideo: () => void;
 }) {
-  const { sessions, upcomingSessions, cancelSession, getJitsiUrl, loading } = useVideoSessions({
+  const { sessions, upcomingSessions, cancelSession, getJoinUrl, loading } = useVideoSessions({
     therapistClientId: therapistClientId || undefined,
   });
 
-  const handleJoinVideo = (roomName: string) => {
-    window.open(getJitsiUrl(roomName), '_blank');
+  const handleJoinVideo = (session: VideoSession) => {
+    window.open(getJoinUrl(session), '_blank');
   };
 
   if (!therapistClientId) {

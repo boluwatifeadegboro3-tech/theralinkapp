@@ -11,7 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { SessionNotesEditor } from './SessionNotesEditor';
 import { SessionNotesHistory } from './SessionNotesHistory';
 import { VideoSessionCard, ScheduleVideoModal } from '@/components/communication';
-import { useVideoSessions } from '@/hooks/useVideoSessions';
+import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { TherapistFeatureGate } from './TherapistFeatureGate';
 import {
@@ -62,7 +62,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const saveDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const { sessions, loading: sessionsLoading, cancelSession, updateSessionStatus, getJitsiUrl, refetch: refetchSessions } = useVideoSessions({
+  const { sessions, loading: sessionsLoading, cancelSession, updateSessionStatus, getJoinUrl, refetch: refetchSessions } = useVideoSessions({
     therapistClientId: selectedTCId || undefined,
   });
 
@@ -481,7 +481,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
                       <VideoSessionCard
                         key={session.id}
                         session={session}
-                        onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
+                        onJoin={(session) => window.open(getJoinUrl(session), '_blank')}
                         onCancel={cancelSession}
                       />
                     ))}
@@ -497,7 +497,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
                       <div key={session.id} className="space-y-2">
                         <VideoSessionCard
                           session={session}
-                          onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
+                          onJoin={(session) => window.open(getJoinUrl(session), '_blank')}
                           showCancelButton={false}
                         />
                         {session.status === 'scheduled' && (

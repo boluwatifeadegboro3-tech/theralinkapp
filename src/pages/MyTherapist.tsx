@@ -13,7 +13,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ChatDrawer, VideoSessionCard } from '@/components/communication';
-import { useVideoSessions } from '@/hooks/useVideoSessions';
+import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { useToast } from '@/hooks/use-toast';
 import { SessionSlotPicker } from '@/components/therapist/SessionSlotPicker';
 import { format, addDays, startOfWeek } from 'date-fns';
@@ -72,7 +72,7 @@ export default function MyTherapist() {
   const [completionNotes, setCompletionNotes] = useState('');
   const [submittingCompletion, setSubmittingCompletion] = useState(false);
 
-  const { sessions, loading: sessionsLoading, getJitsiUrl } = useVideoSessions({
+  const { sessions, loading: sessionsLoading, getJoinUrl } = useVideoSessions({
     therapistClientId: connection?.connectionId,
   });
 
@@ -473,7 +473,7 @@ export default function MyTherapist() {
                         <VideoSessionCard
                           key={session.id}
                           session={session}
-                          onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
+                          onJoin={(session) => window.open(getJoinUrl(session), '_blank')}
                           showCancelButton={false}
                         />
                       ))}
@@ -488,7 +488,7 @@ export default function MyTherapist() {
                         <VideoSessionCard
                           key={session.id}
                           session={session}
-                          onJoin={(roomName) => window.open(getJitsiUrl(roomName), '_blank')}
+                          onJoin={(session) => window.open(getJoinUrl(session), '_blank')}
                           showCancelButton={false}
                         />
                       ))}
