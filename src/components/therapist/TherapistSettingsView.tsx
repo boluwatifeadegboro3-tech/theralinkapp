@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Settings, User, Clock, MessageCircle } from 'lucide-react';
+import { Settings, User, Clock, MessageCircle, Lock } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,12 @@ import { useToast } from '@/hooks/use-toast';
 import { QuietModeCard } from './QuietModeCard';
 import { BoundariesCard } from './BoundariesCard';
 import { DiscoverabilitySection } from '@/components/settings/DiscoverabilitySection';
+import { SecuritySettings } from '@/components/settings/SecuritySettings';
+import { TherapistNotificationPreferencesCard } from './settings/TherapistNotificationPreferencesCard';
+import { TherapistDataExportCard } from './settings/TherapistDataExportCard';
+import { TherapistIntegrationsCard } from './settings/TherapistIntegrationsCard';
+import { TherapistHelpSupportCard } from './settings/TherapistHelpSupportCard';
+import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
 
 export function TherapistSettingsView() {
   const { user } = useAuth();
