@@ -11,6 +11,7 @@ import {
 const Body = z.object({
   code: z.string().min(1).max(512),
   state: z.string().min(1).max(2048),
+  redirect_uri: z.string().url().max(512).optional(),
 })
 
 const GOOGLE_TOKEN_URL = 'https://oauth2.googleapis.com/token'
