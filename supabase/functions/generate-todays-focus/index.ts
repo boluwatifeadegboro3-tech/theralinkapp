@@ -139,7 +139,13 @@ function validateFocus(raw: any, customAreas: string[] = []): FocusShape | null 
     };
   });
   if (steps.some((s) => !s.instruction)) return null;
-  return { theme: theme.slice(0, 80), opening_line: opening.slice(0, 200), steps };
+  const continuity = clean(raw.continuity_note).slice(0, 90);
+  return {
+    theme: theme.slice(0, 80),
+    opening_line: opening.slice(0, 200),
+    steps,
+    continuity_note: continuity || undefined,
+  };
 }
 
 function buildFallback(focusAreas: string[], _customAreas: string[]): FocusShape {
