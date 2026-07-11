@@ -96,6 +96,8 @@ function processCode(src) {
     out += c;
     i++;
   }
+  // Second pass: JSX text nodes (`>…dash…<`) outside of code strings.
+  out = out.replace(/>([^<>{}]*[\u2013\u2014][^<>{}]*)</g, (_m, txt) => `>${rewriteText(txt)}<`);
   return out;
 }
 
