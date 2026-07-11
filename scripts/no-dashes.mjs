@@ -104,7 +104,9 @@ for (const root of ROOTS) {
         scanLine = extractUserText(scanLine, ext);
       }
       if (/^-{3,}$/.test(scanLine.trim())) return; // markdown rule
-      if (DASH_RE.test(scanLine)) {
+      // Ignore numeric ranges (e.g. 2–3, 18–24, 1–10) — the user's exception.
+      const scrubbed = scanLine.replace(/\d\s*[\u2013\u2014]\s*\d/g, '');
+      if (DASH_RE.test(scrubbed)) {
         hits.push(`${file}:${i + 1}: ${line.trim()}`);
       }
     });
