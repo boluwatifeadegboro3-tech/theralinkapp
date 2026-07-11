@@ -18,7 +18,7 @@ import {
 
 interface VideoSessionCardProps {
   session: VideoSession;
-  onJoin: (roomName: string) => void;
+  onJoin: (session: VideoSession) => void;
   onCancel?: (sessionId: string) => void;
   showCancelButton?: boolean;
 }
