@@ -472,7 +472,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 }}
                 className="tap w-full flex items-center gap-3 text-left rounded-xl px-3 py-3 transition-colors"
                 style={{
-                  background: isDone
+                  background: done
                     ? 'rgba(74,124,106,0.05)'
                     : 'rgba(74,124,106,0.08)',
                   border: '1px solid rgba(74,124,106,0.16)',
@@ -499,7 +499,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     {done ? 'Done' : TOOL_SUBLINE[safeTool] ?? 'Opens a tool'}
                   </span>
                 </span>
-                {!isDone && hasRoute && (
+                {!done && hasRoute && (
                   <ArrowRight className="h-4 w-4 shrink-0" style={{ color: SAGE, opacity: 0.6 }} />
                 )}
               </button>
