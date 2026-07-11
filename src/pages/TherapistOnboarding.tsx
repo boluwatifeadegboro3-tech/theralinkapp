@@ -297,9 +297,11 @@ export default function TherapistOnboarding() {
         hourly_rate: Number.isFinite(fee) && fee >= 0 ? fee : null,
         currency: Number.isFinite(fee) && fee >= 0 ? feeCurrency : null,
       };
-      const { error: appError } = await supabase
+      const { data: insertedApp, error: appError } = await supabase
         .from('therapist_applications')
-        .upsert(appPayload as any, { onConflict: 'user_id' });
+        .upsert(appPayload as any, { onConflict: 'user_id' })
+        .select('id')
+        .maybeSingle();
       if (appError) {
         console.error('therapist_applications upsert failed', appError);
         toast({
@@ -308,11 +310,14 @@ export default function TherapistOnboarding() {
           variant: 'destructive',
         });
       } else {
-        // Notify admins (non-blocking).
+        // Notify admins (non-blocking). Pass applicationId when we have it, userId as fallback.
+        const body: Record<string, string> = { userId: user.id };
+        if (insertedApp?.id) body.applicationId = insertedApp.id;
         supabase.functions
-          .invoke('notify-admins-therapist-application', { body: { userId: user.id } })
+          .invoke('notify-admins-therapist-application', { body })
           .catch((e) => console.error('notify-admins-therapist-application failed', e));
       }
+
 
       await refreshProfile();
       navigate('/therapist-pending', { replace: true });
