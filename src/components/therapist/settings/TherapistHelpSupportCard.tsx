@@ -39,7 +39,7 @@ export function TherapistHelpSupportCard() {
           </div>
         </a>
         <a
-          href="/legal/therapist-agreement"
+          href="/therapist-agreement"
           className="flex items-center gap-3 p-3 rounded-lg bg-muted/30 hover:bg-muted/50 transition-colors"
         >
           <BookOpen className="h-4 w-4 text-primary" />

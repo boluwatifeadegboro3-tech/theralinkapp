@@ -339,10 +339,6 @@ export default function Admin() {
                   Insights
                 </TabsTrigger>
                 <TabsTrigger value="users" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Users</TabsTrigger>
-                <TabsTrigger value="verification" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <span className="hidden sm:inline">Verification</span>
-                  <span className="sm:hidden">Verify</span>
-                </TabsTrigger>
                 <TabsTrigger value="flags" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
                   <span className="hidden sm:inline">Risk Flags</span>
                   <span className="sm:hidden">Flags</span>
@@ -378,7 +374,7 @@ export default function Admin() {
             <TabsContent value="analytics"><AnalyticsDashboard /></TabsContent>
             <TabsContent value="funnel"><FunnelAnalyticsDashboard /></TabsContent>
             <TabsContent value="insights"><DemographicInsightsTab /></TabsContent>
-            <TabsContent value="verification"><VerificationRequestsTab /></TabsContent>
+            
             <TabsContent value="users" className="space-y-4">
               <UsersTab
                 profiles={profiles}
