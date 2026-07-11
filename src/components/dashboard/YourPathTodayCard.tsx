@@ -308,9 +308,15 @@ function saveCompleted(date: string, set: Set<number>) {
   }
 }
 
+const WHEN_TO_SLOT: Record<FocusStepWhen, 'right_now' | 'later_today' | 'tonight'> = {
+  'Right now': 'right_now',
+  'Later today': 'later_today',
+  'Tonight': 'tonight',
+};
+
 function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const navigate = useNavigate();
-  const { focus, loading } = useTodaysDailyFocus();
+  const { focus, loading, completeStep } = useTodaysDailyFocus();
   const { ids: carryingIds, customEntries: carryingCustom } = useFocusAreas();
   const focusDate = focus?.focus_date ?? new Date().toISOString().slice(0, 10);
 
@@ -325,26 +331,36 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     return Array.from(new Set(labels));
   }, [carryingIds, carryingCustom]);
 
+  // Completion state comes from the server (focus.completions), with a
+  // localStorage fallback for offline / pre-sync scenarios.
+  const serverCompletedSlots = useMemo(
+    () => new Set((focus?.completions ?? []).map((c) => c.slot)),
+    [focus?.completions],
+  );
 
-  const [completed, setCompleted] = useState<Set<number>>(() => loadCompleted(focusDate));
-
-  // Reset/load the completion set whenever the focus date changes (e.g. midnight rollover).
+  const [localCompleted, setLocalCompleted] = useState<Set<number>>(() => loadCompleted(focusDate));
   useEffect(() => {
-    setCompleted(loadCompleted(focusDate));
+    setLocalCompleted(loadCompleted(focusDate));
   }, [focusDate]);
 
-  const markComplete = (idx: number) => {
-    setCompleted((prev) => {
+  const isDone = (idx: number, when: FocusStepWhen) =>
+    serverCompletedSlots.has(WHEN_TO_SLOT[when]) || localCompleted.has(idx);
+
+  const markComplete = (idx: number, when: FocusStepWhen, tool: FocusStep['tool']) => {
+    // Local fallback so offline / slow-network users still see the tick.
+    setLocalCompleted((prev) => {
       if (prev.has(idx)) return prev;
       const next = new Set(prev);
       next.add(idx);
       saveCompleted(focusDate, next);
       return next;
     });
+    void completeStep({ slot: WHEN_TO_SLOT[when], tool_used: tool });
   };
 
   const steps = focus?.steps ?? [];
-  const allDone = steps.length === 3 && completed.size >= 3;
+  const doneCount = steps.reduce((n, s, i) => (isDone(i, s.when) ? n + 1 : n), 0);
+  const allDone = steps.length === 3 && doneCount >= 3;
 
   if (allDone) {
     return (
