@@ -161,7 +161,7 @@ export default function Dashboard() {
     userRole === null ||
     (isTherapistRole && !therapistPreviewingClient) ||
     (intentIsTherapist && !therapistPreviewingClient) ||
-    onboardingIncomplete
+    (onboardingIncomplete && !therapistPreviewingClient)
   ) {
     return <div className="route-frame" style={{ backgroundColor: '#f7f4ef' }} aria-hidden="true" />;
   }
