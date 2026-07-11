@@ -46,6 +46,27 @@ interface FocusShape {
   theme: string;
   opening_line: string;
   steps: Step[];
+  continuity_note?: string;
+}
+
+type SlotKey = "right_now" | "later_today" | "tonight";
+const SLOT_KEYS: SlotKey[] = ["right_now", "later_today", "tonight"];
+const SLOT_TO_WHEN: Record<SlotKey, When> = {
+  right_now: "Right now",
+  later_today: "Later today",
+  tonight: "Tonight",
+};
+const WHEN_TO_SLOT: Record<When, SlotKey> = {
+  "Right now": "right_now",
+  "Later today": "later_today",
+  "Tonight": "tonight",
+};
+
+interface Completion {
+  slot: SlotKey;
+  tool_used: string;
+  completed_at: string;
+  note?: string;
 }
 
 function localDateFromBody(body: any): string {
@@ -118,7 +139,13 @@ function validateFocus(raw: any, customAreas: string[] = []): FocusShape | null 
     };
   });
   if (steps.some((s) => !s.instruction)) return null;
-  return { theme: theme.slice(0, 80), opening_line: opening.slice(0, 200), steps };
+  const continuity = clean(raw.continuity_note).slice(0, 90);
+  return {
+    theme: theme.slice(0, 80),
+    opening_line: opening.slice(0, 200),
+    steps,
+    continuity_note: continuity || undefined,
+  };
 }
 
 function buildFallback(focusAreas: string[], _customAreas: string[]): FocusShape {
@@ -185,6 +212,21 @@ Deno.serve(async (req) => {
     try { body = await req.json(); } catch { /* ignore */ }
     const force = body?.force === true;
     const preserveHeader = body?.preserve_header === true;
+    const preserveCompleted = body?.preserve_completed !== false; // default true
+    const incomingCompletionsRaw = Array.isArray(body?.completed_slots) ? body.completed_slots : [];
+    const incomingCompletions: Completion[] = incomingCompletionsRaw
+      .map((c: any): Completion | null => {
+        if (!c || typeof c !== "object") return null;
+        const slot = SLOT_KEYS.includes(c.slot) ? (c.slot as SlotKey) : null;
+        if (!slot) return null;
+        return {
+          slot,
+          tool_used: typeof c.tool_used === "string" ? c.tool_used.slice(0, 40) : "unknown",
+          completed_at: typeof c.completed_at === "string" ? c.completed_at : new Date().toISOString(),
+          note: typeof c.note === "string" ? c.note.slice(0, 200) : undefined,
+        };
+      })
+      .filter((c: Completion | null): c is Completion => !!c);
     const today = localDateFromBody(body);
 
     const admin = createClient(SUPABASE_URL, SERVICE);
@@ -226,18 +268,58 @@ Deno.serve(async (req) => {
     // preserved when preserve_header is true (the card header doesn't flicker).
     const checkinChanged = recentCheckinAt > 0 && recentCheckinAt > cachedAt;
 
+    // ── Merge completions (existing row + incoming from client) ────────
+    const existingCompletionsRaw = Array.isArray((existing as any)?.completions)
+      ? ((existing as any).completions as any[])
+      : [];
+    const completionsMap = new Map<SlotKey, Completion>();
+    for (const c of existingCompletionsRaw) {
+      if (c && SLOT_KEYS.includes(c.slot)) {
+        completionsMap.set(c.slot, {
+          slot: c.slot,
+          tool_used: String(c.tool_used ?? "unknown").slice(0, 40),
+          completed_at: String(c.completed_at ?? new Date().toISOString()),
+          note: typeof c.note === "string" ? c.note.slice(0, 200) : undefined,
+        });
+      }
+    }
+    for (const c of incomingCompletions) completionsMap.set(c.slot, c);
+    const mergedCompletions: Completion[] = SLOT_KEYS
+      .map((k) => completionsMap.get(k))
+      .filter((c): c is Completion => !!c);
+    const hasNewCompletions = incomingCompletions.length > 0;
+    const allSlotsDone = mergedCompletions.length === 3;
+
     // Per-calendar-day cache. Regenerate when forced, when focus areas changed
     // after caching, or when a new check-in landed since we last generated.
-    if (existing && existing.steps && !force && !focusAreasChangedToday && !checkinChanged) {
+    // Also regenerate when the client just marked a slot complete (so the
+    // remaining slots can adapt) — unless every slot is already done.
+    const shouldRegenerate =
+      force || focusAreasChangedToday || checkinChanged || (hasNewCompletions && !allSlotsDone);
+
+    if (existing && existing.steps && !shouldRegenerate) {
+      // Nothing to regenerate. Still persist merged completions if they changed.
+      if (hasNewCompletions) {
+        const { data: updated } = await admin
+          .from("daily_focus")
+          .update({ completions: mergedCompletions as any })
+          .eq("id", (existing as any).id)
+          .select("*")
+          .single();
+        return new Response(JSON.stringify({ focus: updated ?? existing }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
       return new Response(JSON.stringify({ focus: existing }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
 
-    // Last 7 days of focuses for anti-repetition.
+
+    // Last 7 days of focuses for anti-repetition + cross-day continuity.
     const { data: history } = await admin
       .from("daily_focus")
-      .select("focus_date,theme,opening_line,steps")
+      .select("focus_date,theme,opening_line,steps,completions")
       .eq("user_id", user.id)
       .neq("focus_date", today)
       .order("focus_date", { ascending: false })
@@ -249,6 +331,7 @@ Deno.serve(async (req) => {
       opening_line: h.opening_line ?? "",
       step_tools: Array.isArray(h.steps) ? h.steps.map((s: any) => s?.tool ?? "none") : [],
       step_instructions: Array.isArray(h.steps) ? h.steps.map((s: any) => s?.instruction ?? "") : [],
+      completed_slots: Array.isArray(h.completions) ? h.completions.map((c: any) => c?.slot).filter(Boolean) : [],
     }));
 
     // Tone signal — last 14 days check-ins (small footprint, just for mood/stress trend).
@@ -404,10 +487,22 @@ STEP COPY EXAMPLES (style only, do not reuse verbatim):
 - "Walk outside for two minutes. Don't bring your phone."
 - "Tell Thera one sentence about how today landed."
 
+ALREADY DONE TODAY (sequential regeneration):
+- The user has already completed some slots today. See "already_done_today" in the context.
+- For any completed slot you MUST still return a step object at that position, but you may reuse yesterday's copy verbatim — the client will keep the original completed step and only splice YOUR new steps into the empty slots.
+- The remaining (uncompleted) slots MUST clearly follow on from what they just did. If they just did a "breathe" for Right now, don't give them another breath for Later today — pick a different modality that builds on it (e.g. journal, walk, reflect).
+- Never repeat the same tool twice across the remaining slots unless there is a strong clinical reason.
+
+CROSS-DAY CONTINUITY:
+- See "cross_day_context". If the user did NOT complete yesterday's Tonight step, ONE of today's steps may gently pick up that thread (e.g. "Try the wind-down you didn't get to last night — put your phone down at 9pm.").
+- If yesterday's theme is closely related to today's carrying, acknowledge the thread quietly in "continuity_note" (≤ 90 chars, plain English, no dashes). Otherwise leave continuity_note empty.
+- Never make the user feel bad for skipping — phrase continuity as an invitation, not a reminder.
+
 OUTPUT. STRICT JSON ONLY, no prose, no markdown:
 {
   "theme": "short title in the user's language of carrying (≤8 words)",
   "opening_line": "ONE second-person sentence about what today is for this user (≤22 words)",
+  "continuity_note": "optional single line ≤90 chars connecting to yesterday, or empty string",
   "steps": [
     { "when": "Right now",    "instruction": "imperative ≤22 words", "tool": "<one of: moment|journal|reflect|thera_ai|ritual|ground|breathe|none>", "route": "<matching route from list above>" },
     { "when": "Later today", "instruction": "imperative ≤22 words", "tool": "...", "route": "..." },
@@ -421,6 +516,46 @@ OUTPUT. STRICT JSON ONLY, no prose, no markdown:
         ...focusAreas.map((s) => String(s).replace(/_/g, " ")),
         ...customAreas.map((s) => `custom: ${String(s)}`),
       ].slice(0, 12);
+
+      // ── CROSS-DAY CONTINUITY GRAPH ──────────────────────────────────
+      // Small privacy-preserving snapshot: yesterday's steps + which slots
+      // the user actually completed, plus the last 3 days of focus themes.
+      const yesterday = recentFocuses[0] ?? null;
+      const yesterdayIncomplete = yesterday
+        ? SLOT_KEYS.filter((k) => !yesterday.completed_slots.includes(k))
+        : [];
+      const yesterdayTonight = yesterday && Array.isArray((history?.[0] as any)?.steps)
+        ? (history![0] as any).steps.find((s: any) => s?.when === "Tonight")
+        : null;
+
+      // Last journal snippet (title + first 120 chars) — no bodies indexed.
+      const { data: lastJournal } = await admin
+        .from("journal_entries" as any)
+        .select("title,body,created_at")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      const carryContext = {
+        yesterday_theme: yesterday?.theme ?? null,
+        yesterday_completed_slots: yesterday?.completed_slots ?? [],
+        yesterday_incomplete_slots: yesterdayIncomplete,
+        yesterday_tonight_instruction: yesterdayTonight?.instruction ?? null,
+        last_3_days_themes: recentFocuses.slice(0, 3).map((r) => r.theme).filter(Boolean),
+        completions_today: mergedCompletions,
+        last_journal: lastJournal ? {
+          when: (lastJournal as any).created_at,
+          title: String((lastJournal as any).title ?? "").slice(0, 80),
+          snippet: String((lastJournal as any).body ?? "").slice(0, 120),
+        } : null,
+      };
+
+      const alreadyDone = mergedCompletions.map((c) => ({
+        slot: c.slot,
+        tool_used: c.tool_used,
+        note: c.note ?? null,
+      }));
 
       const ctx = {
         today,
@@ -448,9 +583,12 @@ OUTPUT. STRICT JSON ONLY, no prose, no markdown:
           feeling_tags: recentCheckin.feeling_tags ?? [],
         } : null,
         recent_focuses: recentFocuses.slice(0, 3),
+        cross_day_context: carryContext,
+        already_done_today: alreadyDone,
         memory_facts: memoryFacts.slice(0, 20),
         intelligence_profile: intelligence ?? null,
       };
+
 
 
       const callModel = async (extraInstruction = "") => {
@@ -515,19 +653,44 @@ OUTPUT. STRICT JSON ONLY, no prose, no markdown:
     const effectiveTheme = (preserveHeader && existing?.theme) ? existing.theme : focus.theme;
     const effectiveOpening = (preserveHeader && existing?.opening_line) ? existing.opening_line : focus.opening_line;
 
+    // ── Merge steps: preserve completed slots' original copy ────────────
+    const existingStepsArr: Step[] = Array.isArray((existing as any)?.steps)
+      ? ((existing as any).steps as Step[])
+      : [];
+    const completedSlotSet = new Set(mergedCompletions.map((c) => c.slot));
+    const mergedSteps: Step[] = WHEN_VALUES.map((when, i) => {
+      const slot = WHEN_TO_SLOT[when];
+      if (preserveCompleted && completedSlotSet.has(slot) && existingStepsArr[i]?.instruction) {
+        return existingStepsArr[i];
+      }
+      return focus!.steps[i];
+    });
+
+    // Rebuild carry_context for storage (mirrors what we sent the model),
+    // scoped tighter for privacy: no journal snippet stored server-side.
+    const yesterdayForStorage = recentFocuses[0] ?? null;
+    const storedCarryContext = {
+      yesterday_theme: yesterdayForStorage?.theme ?? null,
+      yesterday_completed_slots: yesterdayForStorage?.completed_slots ?? [],
+      last_3_days_themes: recentFocuses.slice(0, 3).map((r) => r.theme).filter(Boolean),
+      continuity_note: focus.continuity_note ?? null,
+    };
+
     const insertPayload = {
       user_id: user.id,
       focus_date: today,
       theme: effectiveTheme,
       opening_line: effectiveOpening,
-      steps: focus.steps as any,
+      steps: mergedSteps as any,
+      completions: mergedCompletions as any,
+      carry_context: storedCarryContext as any,
       // Legacy columns — keep populated so anything still reading them works.
       anchor: effectiveOpening,
-      extension: focus.steps[0]?.instruction ?? "",
+      extension: mergedSteps[0]?.instruction ?? "",
       title: effectiveTheme,
-      prompt: focus.steps[0]?.instruction ?? "",
-      cta_label: focus.steps[0]?.instruction ? "Start now" : "",
-      cta_route: focus.steps[0]?.route ?? "none",
+      prompt: mergedSteps[0]?.instruction ?? "",
+      cta_label: mergedSteps[0]?.instruction ? "Start now" : "",
+      cta_route: mergedSteps[0]?.route ?? "none",
       category: "self_compassion",
       source: LOVABLE_API_KEY ? "ai_v3" : "fallback",
     };

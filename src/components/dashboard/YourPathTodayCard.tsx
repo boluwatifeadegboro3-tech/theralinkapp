@@ -308,9 +308,15 @@ function saveCompleted(date: string, set: Set<number>) {
   }
 }
 
+const WHEN_TO_SLOT: Record<FocusStepWhen, 'right_now' | 'later_today' | 'tonight'> = {
+  'Right now': 'right_now',
+  'Later today': 'later_today',
+  'Tonight': 'tonight',
+};
+
 function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const navigate = useNavigate();
-  const { focus, loading } = useTodaysDailyFocus();
+  const { focus, loading, completeStep } = useTodaysDailyFocus();
   const { ids: carryingIds, customEntries: carryingCustom } = useFocusAreas();
   const focusDate = focus?.focus_date ?? new Date().toISOString().slice(0, 10);
 
@@ -325,26 +331,36 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     return Array.from(new Set(labels));
   }, [carryingIds, carryingCustom]);
 
+  // Completion state comes from the server (focus.completions), with a
+  // localStorage fallback for offline / pre-sync scenarios.
+  const serverCompletedSlots = useMemo(
+    () => new Set((focus?.completions ?? []).map((c) => c.slot)),
+    [focus?.completions],
+  );
 
-  const [completed, setCompleted] = useState<Set<number>>(() => loadCompleted(focusDate));
-
-  // Reset/load the completion set whenever the focus date changes (e.g. midnight rollover).
+  const [localCompleted, setLocalCompleted] = useState<Set<number>>(() => loadCompleted(focusDate));
   useEffect(() => {
-    setCompleted(loadCompleted(focusDate));
+    setLocalCompleted(loadCompleted(focusDate));
   }, [focusDate]);
 
-  const markComplete = (idx: number) => {
-    setCompleted((prev) => {
+  const isDone = (idx: number, when: FocusStepWhen) =>
+    serverCompletedSlots.has(WHEN_TO_SLOT[when]) || localCompleted.has(idx);
+
+  const markComplete = (idx: number, when: FocusStepWhen, tool: FocusStep['tool']) => {
+    // Local fallback so offline / slow-network users still see the tick.
+    setLocalCompleted((prev) => {
       if (prev.has(idx)) return prev;
       const next = new Set(prev);
       next.add(idx);
       saveCompleted(focusDate, next);
       return next;
     });
+    void completeStep({ slot: WHEN_TO_SLOT[when], tool_used: tool });
   };
 
   const steps = focus?.steps ?? [];
-  const allDone = steps.length === 3 && completed.size >= 3;
+  const doneCount = steps.reduce((n, s, i) => (isDone(i, s.when) ? n + 1 : n), 0);
+  const allDone = steps.length === 3 && doneCount >= 3;
 
   if (allDone) {
     return (
@@ -398,6 +414,11 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 {focus.opening_line}
               </p>
             )}
+            {focus?.carry_context?.continuity_note && (
+              <p className="text-[12px] mt-1 leading-snug italic" style={{ color: SAGE }}>
+                {focus.carry_context.continuity_note}
+              </p>
+            )}
           </div>
         </div>
       </div>
@@ -431,7 +452,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
       <ul className="space-y-2">
         {steps.map((s, idx) => {
-          const isDone = completed.has(idx);
+          const done = isDone(idx, s.when);
           const safeTool = coerceTool(s.instruction, s.tool);
           const canonicalRoute = TOOL_ROUTE[safeTool];
           const hasRoute = !!canonicalRoute && canonicalRoute !== 'none';
@@ -440,7 +461,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               <button
                 type="button"
                 onClick={() => {
-                  markComplete(idx);
+                  markComplete(idx, s.when, safeTool);
                   if (!hasRoute) return;
                   // Pass slot context to Thera so the chat opens continuing this focus step.
                   if (safeTool === 'thera_ai') {
@@ -456,7 +477,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 }}
                 className="tap w-full flex items-center gap-3 text-left rounded-xl px-3 py-3 transition-colors"
                 style={{
-                  background: isDone
+                  background: done
                     ? 'rgba(74,124,106,0.05)'
                     : 'rgba(74,124,106,0.08)',
                   border: '1px solid rgba(74,124,106,0.16)',
@@ -464,9 +485,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               >
                 <span
                   className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-                  style={{ background: isDone ? SAGE : 'rgba(74,124,106,0.14)', color: isDone ? '#f7f4ef' : SAGE }}
+                  style={{ background: done ? SAGE : 'rgba(74,124,106,0.14)', color: done ? '#f7f4ef' : SAGE }}
                 >
-                  {isDone ? <Check className="h-4 w-4" /> : WHEN_ICONS[s.when]}
+                  {done ? <Check className="h-4 w-4" /> : WHEN_ICONS[s.when]}
                 </span>
                 <span className="flex-1 min-w-0">
                   <span className="block text-[11px] uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
@@ -474,16 +495,16 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                   </span>
                   <span
                     className={`block text-sm font-medium leading-snug text-foreground ${
-                      isDone ? 'opacity-60 line-through' : ''
+                      done ? 'opacity-60 line-through' : ''
                     }`}
                   >
                     {s.instruction}
                   </span>
                   <span className="block text-[11.5px] mt-0.5 text-muted-foreground">
-                    {isDone ? 'Done' : TOOL_SUBLINE[safeTool] ?? 'Opens a tool'}
+                    {done ? 'Done' : TOOL_SUBLINE[safeTool] ?? 'Opens a tool'}
                   </span>
                 </span>
-                {!isDone && hasRoute && (
+                {!done && hasRoute && (
                   <ArrowRight className="h-4 w-4 shrink-0" style={{ color: SAGE, opacity: 0.6 }} />
                 )}
               </button>

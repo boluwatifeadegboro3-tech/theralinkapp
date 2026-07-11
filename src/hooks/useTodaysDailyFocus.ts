@@ -12,11 +12,29 @@ export interface FocusStep {
   route: string;
 }
 
+export type FocusSlotKey = 'right_now' | 'later_today' | 'tonight';
+
+export interface FocusCompletion {
+  slot: FocusSlotKey;
+  tool_used: string;
+  completed_at: string;
+  note?: string;
+}
+
+export interface FocusCarryContext {
+  yesterday_theme?: string | null;
+  yesterday_completed_slots?: FocusSlotKey[];
+  last_3_days_themes?: string[];
+  continuity_note?: string | null;
+}
+
 export interface TodaysDailyFocus {
   theme: string;
   opening_line: string;
   steps: FocusStep[];
   focus_date: string;
+  completions: FocusCompletion[];
+  carry_context: FocusCarryContext;
 }
 
 function localDateISO(): string {
@@ -31,11 +49,16 @@ function rowToFocus(row: any): TodaysDailyFocus | null {
   if (!row) return null;
   const steps = Array.isArray(row.steps) ? row.steps : null;
   if (!steps || steps.length !== 3) return null;
+  const completions: FocusCompletion[] = Array.isArray(row.completions) ? row.completions : [];
+  const carry: FocusCarryContext =
+    row.carry_context && typeof row.carry_context === 'object' ? row.carry_context : {};
   return {
     theme: row.theme ?? row.title ?? '',
     opening_line: row.opening_line ?? row.anchor ?? '',
     steps: steps as FocusStep[],
     focus_date: row.focus_date,
+    completions,
+    carry_context: carry,
   };
 }
 
@@ -143,7 +166,12 @@ export function useTodaysDailyFocus() {
   }, [user?.id, today]);
 
   const load = useCallback(
-    async (opts: { force?: boolean; preserveHeader?: boolean; silent?: boolean } = {}) => {
+    async (opts: {
+      force?: boolean;
+      preserveHeader?: boolean;
+      silent?: boolean;
+      completedSlots?: Array<{ slot: FocusSlotKey; tool_used: string; note?: string }>;
+    } = {}) => {
       if (!user?.id) {
         setLoading(false);
         return;
@@ -152,10 +180,11 @@ export function useTodaysDailyFocus() {
       const key = cacheKey(user.id, local_date);
       const focusUpdated = updatedAt ? new Date(updatedAt).getTime() : 0;
       const cached = hydrateCache(user.id, local_date);
+      const hasCompletions = !!opts.completedSlots?.length;
 
       // If we already have a valid cache and no reason to refresh, bail.
       const stale = focusUpdated > (cached?.fetchedAt ?? 0);
-      if (cached && !opts.force && !stale) {
+      if (cached && !opts.force && !stale && !hasCompletions) {
         setFocus(cached.focus);
         setLoading(false);
         return;
@@ -166,28 +195,31 @@ export function useTodaysDailyFocus() {
 
       // De-dupe concurrent invokes of the same (user, date).
       const existing = inflightRef.current.get(key);
-      if (existing && !opts.force) return existing;
+      if (existing && !opts.force && !hasCompletions) return existing;
 
       const run = (async () => {
-        // Cheap path: check the row directly first.
-        const { data: existingRow } = await supabase
-          .from('daily_focus' as any)
-          .select('*')
-          .eq('user_id', user.id)
-          .eq('focus_date', local_date)
-          .maybeSingle();
+        // Cheap path: check the row directly first — skip when we have
+        // completions to persist (always call the function in that case).
+        if (!hasCompletions) {
+          const { data: existingRow } = await supabase
+            .from('daily_focus' as any)
+            .select('*')
+            .eq('user_id', user.id)
+            .eq('focus_date', local_date)
+            .maybeSingle();
 
-        const rowFocus = rowToFocus(existingRow);
-        const rowFetchedAt =
-          existingRow && (existingRow as any).created_at
-            ? new Date((existingRow as any).created_at).getTime()
-            : 0;
+          const rowFocus = rowToFocus(existingRow);
+          const rowFetchedAt =
+            existingRow && (existingRow as any).created_at
+              ? new Date((existingRow as any).created_at).getTime()
+              : 0;
 
-        if (rowFocus && !opts.force && focusUpdated <= rowFetchedAt) {
-          primeCache(user.id, local_date, rowFocus);
-          setFocus(rowFocus);
-          setLoading(false);
-          return;
+          if (rowFocus && !opts.force && focusUpdated <= rowFetchedAt) {
+            primeCache(user.id, local_date, rowFocus);
+            setFocus(rowFocus);
+            setLoading(false);
+            return;
+          }
         }
 
         try {
@@ -196,6 +228,8 @@ export function useTodaysDailyFocus() {
               local_date,
               force: opts.force || stale,
               preserve_header: !!opts.preserveHeader,
+              preserve_completed: true,
+              completed_slots: opts.completedSlots ?? [],
             },
           });
           if (!error && data?.focus) {
@@ -212,7 +246,13 @@ export function useTodaysDailyFocus() {
         }
 
         // Fallback: whatever the DB currently has (or the cached value).
-        const fallback = rowFocus ?? cached?.focus ?? null;
+        const { data: fallbackRow } = await supabase
+          .from('daily_focus' as any)
+          .select('*')
+          .eq('user_id', user.id)
+          .eq('focus_date', local_date)
+          .maybeSingle();
+        const fallback = rowToFocus(fallbackRow) ?? cached?.focus ?? null;
         if (fallback) {
           primeCache(user.id, local_date, fallback);
           setFocus(fallback);
@@ -260,10 +300,37 @@ export function useTodaysDailyFocus() {
     }
   }, [load]);
 
+  const completeStep = useCallback(
+    (input: { slot: FocusSlotKey; tool_used: string; note?: string }) => {
+      // Optimistic local update — append to the cached focus.completions so
+      // the UI marks the slot as done immediately.
+      setFocus((prev) => {
+        if (!prev) return prev;
+        if (prev.completions.some((c) => c.slot === input.slot)) return prev;
+        const next = {
+          ...prev,
+          completions: [
+            ...prev.completions,
+            { slot: input.slot, tool_used: input.tool_used, completed_at: new Date().toISOString(), note: input.note },
+          ],
+        };
+        if (user?.id) primeCache(user.id, prev.focus_date, next);
+        return next;
+      });
+      return load({
+        preserveHeader: true,
+        silent: true,
+        completedSlots: [{ slot: input.slot, tool_used: input.tool_used, note: input.note }],
+      });
+    },
+    [load, user?.id],
+  );
+
   return {
     focus,
     loading,
     refresh: () => load({ force: true }),
     refreshFromCheckin: () => load({ force: true, preserveHeader: true, silent: true }),
+    completeStep,
   };
 }
