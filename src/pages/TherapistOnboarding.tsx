@@ -383,6 +383,28 @@ export default function TherapistOnboarding() {
         public_sliding_scale: slidingScale,
         public_availability: availability,
         public_accepting_clients: acceptingClients,
+        // Optional milestones
+        education_details: educationDetails.trim() || null,
+        additional_certifications: additionalCertifications.trim() || null,
+        professional_memberships: professionalMemberships.trim() || null,
+        intro_video_url: introVideoUrl.trim() || null,
+        profile_banner_url: profileBannerUrl.trim() || null,
+        practice_website: practiceWebsite.trim() || null,
+        social_links: (socialLinks.linkedin || socialLinks.instagram || socialLinks.twitter) ? socialLinks : null,
+        office_address: officeAddress.trim() || null,
+        insurance_accepted: insuranceAccepted.trim() || null,
+        session_length_minutes: sessionLengthMinutes ? Number(sessionLengthMinutes) : null,
+        cancellation_policy: cancellationPolicy.trim() || null,
+        evening_weekend_availability: eveningWeekendAvailability,
+        accessibility_info: accessibilityInfo.trim() || null,
+        avg_response_time: avgResponseTime.trim() || null,
+        free_consultation: freeConsultation,
+        welcome_message: welcomeMessage.trim() || null,
+        first_session_expectations: firstSessionExpectations.trim() || null,
+        treatment_philosophy: treatmentPhilosophy.trim() || null,
+        lgbtq_affirming: lgbtqAffirming,
+        faith_based: faithBased,
+        cultural_expertise: culturalExpertise.trim() || null,
       };
       const { error } = await supabase.from('profiles').update(update as any).eq('id', user.id);
       if (error) throw error;
