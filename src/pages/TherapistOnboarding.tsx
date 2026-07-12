@@ -477,7 +477,7 @@ export default function TherapistOnboarding() {
 
         {/* Persistent milestone header */}
         <div className="mb-6">
-          <div className="grid grid-cols-4 gap-2 mb-3">
+          <div className="grid grid-cols-9 gap-1.5 mb-3">
             {MILESTONES.map((m) => (
               <div
                 key={m.n}
@@ -489,7 +489,8 @@ export default function TherapistOnboarding() {
             ))}
           </div>
           <p className="text-[11px] text-muted-foreground text-center">
-            Milestone {step} of 4 · <span className="text-foreground">{activeMilestone.label}</span>
+            Milestone {step} of {TOTAL_STEPS} · <span className="text-foreground">{activeMilestone.label}</span>
+            {activeMilestone.optional && <span className="ml-2 text-primary/70">· Optional</span>}
           </p>
         </div>
 
@@ -500,7 +501,12 @@ export default function TherapistOnboarding() {
               <MilestoneIcon className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <p className="eyebrow">Milestone {step}</p>
+              <p className="eyebrow flex items-center gap-2">
+                Milestone {step}
+                {activeMilestone.optional && (
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-medium">Optional</span>
+                )}
+              </p>
               <p className="font-display font-light text-xl text-foreground leading-tight">
                 {activeMilestone.label}
               </p>
