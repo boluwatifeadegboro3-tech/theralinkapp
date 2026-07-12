@@ -7,7 +7,7 @@ import { computeEngagement } from '@/components/therapist/engagementUtils';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { MobileBottomNav } from '@/components/MobileBottomNav';
+
 import {
   TherapistLayout,
   TherapistStatsGrid,
