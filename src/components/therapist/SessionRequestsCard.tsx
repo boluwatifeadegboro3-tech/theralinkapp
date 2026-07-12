@@ -88,8 +88,39 @@ export function SessionRequestsCard() {
       clientName: nameByUser.get(userByTc.get(r.therapist_client_id) || '') || 'Client',
     }));
     setClientRequests(enriched);
+
+    // Incoming connection requests from clients (client -> therapist)
+    const { data: crRows } = await supabase.from('client_requests')
+      .select('id, client_user_id, message, status, created_at')
+      .eq('therapist_user_id', user.id)
+      .order('created_at', { ascending: false })
+      .limit(50);
+    const crClientIds = ((crRows || []) as any[]).map(r => r.client_user_id);
+    let crNames = new Map<string, string>();
+    if (crClientIds.length > 0) {
+      const { data: crProfs } = await supabase.from('profiles')
+        .select('id, nickname, public_display_name').in('id', crClientIds);
+      (crProfs || []).forEach((p: any) => crNames.set(p.id, p.public_display_name || p.nickname || 'Client'));
+    }
+    setConnReqs(((crRows || []) as any[]).map(r => ({
+      ...r, clientName: crNames.get(r.client_user_id) || 'Client',
+    })));
   };
   useEffect(() => { load(); }, [user]);
+
+  const respondConnection = async (req: ConnectionReq, action: 'accepted' | 'declined') => {
+    setBusy(req.id);
+    const { error } = await supabase.from('client_requests')
+      .update({ status: action, responded_at: new Date().toISOString() })
+      .eq('id', req.id);
+    setBusy(null);
+    if (error) { toast({ title: 'Error', description: 'Could not update request.', variant: 'destructive' }); return; }
+    toast({
+      title: action === 'accepted' ? 'Connection accepted' : 'Request declined',
+      description: 'The client has been notified.',
+    });
+    load();
+  };
 
   const respond = async (req: Req, action: 'accept' | 'decline', note?: string) => {
     setBusy(req.id);
