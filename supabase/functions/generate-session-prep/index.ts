@@ -278,7 +278,7 @@ ${JSON.stringify(dataset, null, 2)}`;
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${lovableApiKey}`,
+        'Lovable-API-Key': lovableApiKey,
       },
       body: JSON.stringify({
         model: 'openai/gpt-5.5',
