@@ -276,8 +276,8 @@ export default function TherapistSignup() {
   const ABOUT_SUBSTEP_FIELDS: Record<number, (keyof AboutFormData)[]> = {
     1: ['fullName', 'professionalTitle'],
     2: ['licenseType', 'licenseNumber', 'licenseState', 'yearsExperience'],
-    3: ['specialties'],
-    4: ['bio'],
+    3: ['specialties', 'modalities'],
+    4: ['bio', 'country', 'timezone', 'languages', 'sessionFormats', 'whoIWorkWith', 'availabilitySummary'],
     5: [],
   };
 
