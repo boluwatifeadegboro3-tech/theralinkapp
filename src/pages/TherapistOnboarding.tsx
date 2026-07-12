@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight, ArrowLeft, Check, Stethoscope, ShieldCheck, Globe, Sparkles,
-  Loader2, Info,
+  Loader2, Info, BookOpen, Video, Briefcase, Users, Heart, SkipForward,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
