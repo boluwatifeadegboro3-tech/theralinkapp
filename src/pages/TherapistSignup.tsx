@@ -7,8 +7,10 @@ import {
   UserPlus, ShieldCheck, User, FileSignature, Send,
   Check, ArrowLeft, ArrowRight, Loader2,
   Upload, Paperclip, X, Eye, EyeOff,
-  GraduationCap, FileText, Sparkles, Plus,
+  GraduationCap, FileText, Sparkles, Plus, IdCard, Image as ImageIcon,
 } from 'lucide-react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Switch } from '@/components/ui/switch';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -41,6 +43,12 @@ const SESSION_FORMATS = [
   { value: 'online', label: 'Online' },
   { value: 'in_person', label: 'In person' },
   { value: 'both', label: 'Online and in person' },
+];
+const THERAPY_TYPES = [
+  { value: 'individual', label: 'Individual' },
+  { value: 'couples', label: 'Couples' },
+  { value: 'family', label: 'Family' },
+  { value: 'group', label: 'Group' },
 ];
 
 const SAFETY_ITEMS = [
@@ -76,22 +84,52 @@ const aboutSchema = z.object({
   website: z.string().url('Enter a valid URL').optional().or(z.literal('')),
   licenseType: z.string().min(1, 'License type is required'),
   licenseNumber: z.string().min(1, 'License number is required'),
+  licensingBody: z.string().min(2, 'Licensing body is required'),
   licenseState: z.string().min(1, 'State/Region is required'),
   licenseExpiry: z.string().optional(),
   yearsExperience: z.coerce.number().min(0).max(60),
+  yearsLicensed: z.coerce.number().min(0).max(60),
   degree: z.string().optional(),
   institution: z.string().optional(),
   graduationYear: z.coerce.number().min(1950).max(new Date().getFullYear()).optional().or(z.literal('')),
   specialties: z.array(z.string()).min(1, 'Select at least one specialty'),
   modalities: z.array(z.string()).min(1, 'Select at least one therapeutic modality'),
+  therapyTypes: z.array(z.string()).min(1, 'Select at least one therapy type'),
+  minClientAge: z.coerce.number().min(0).max(120),
+  maxClientAge: z.coerce.number().min(0).max(120),
   languages: z.array(z.string()).min(1, 'Select at least one language'),
   sessionFormats: z.array(z.string()).min(1, 'Select at least one session format'),
   country: z.string().min(2, 'Country is required'),
   timezone: z.string().min(2, 'Timezone is required'),
-  bio: z.string().min(50, 'Bio must be at least 50 characters').max(500, 'Max 500 characters'),
+  bio: z.string().min(150, 'Bio must be at least 150 characters').max(1200, 'Max 1200 characters'),
   whoIWorkWith: z.string().min(20, 'Please describe who you work best with').max(500),
   availabilitySummary: z.string().min(10, 'Please add a short availability summary').max(300),
   hourlyRate: z.coerce.number().min(1, 'Hourly rate is required'),
+  // Optional
+  pronouns: z.string().optional(),
+  introVideoUrl: z.string().url().optional().or(z.literal('')),
+  additionalCertifications: z.string().optional(),
+  memberships: z.string().optional(),
+  awards: z.string().optional(),
+  publications: z.string().optional(),
+  slidingScale: z.boolean().optional(),
+  slidingScaleNote: z.string().optional(),
+  insuranceAccepted: z.string().optional(),
+  officeAddress: z.string().optional(),
+  cancellationPolicy: z.string().optional(),
+  sessionLengthMinutes: z.coerce.number().optional().or(z.literal('')),
+  eveningAvailability: z.boolean().optional(),
+  weekendAvailability: z.boolean().optional(),
+  accessibilityNotes: z.string().optional(),
+  welcomeMessage: z.string().optional(),
+  firstSessionExpectations: z.string().optional(),
+  treatmentPhilosophy: z.string().optional(),
+  calendarPreferences: z.string().optional(),
+  responseTimeHours: z.coerce.number().optional().or(z.literal('')),
+  freeConsultation: z.boolean().optional(),
+  lgbtqAffirming: z.boolean().optional(),
+  faithBased: z.boolean().optional(),
+  culturalExpertise: z.string().optional(),
 });
 
 type AccountFormData = z.infer<typeof accountSchema>;
@@ -150,12 +188,16 @@ export default function TherapistSignup() {
   const [agreementChecked, setAgreementChecked] = useState<boolean[]>(Array(AGREEMENT_ITEMS.length).fill(false));
   const [selectedCurrency, setSelectedCurrency] = useState('GBP');
   const [uploadedFiles, setUploadedFiles] = useState<{ name: string; path: string; size: number }[]>([]);
+  const [headshotUrl, setHeadshotUrl] = useState<string | null>(null);
+  const [govIdPath, setGovIdPath] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [isUploadingHeadshot, setIsUploadingHeadshot] = useState(false);
+  const [isUploadingGovId, setIsUploadingGovId] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
-  const [aboutSubStep, setAboutSubStep] = useState(1); // 1=PersonalInfo, 2=License, 3=Education, 4=Profile, 5=Documents
+  const [aboutSubStep, setAboutSubStep] = useState(1); // 1=Personal, 2=Verification, 3=License, 4=Education, 5=Profile, 6=Optional, 7=Docs
   const [customSpecialtyInput, setCustomSpecialtyInput] = useState('');
 
   // Loop guard: if therapist already has a bio (credentialed), send to console
@@ -196,13 +238,21 @@ export default function TherapistSignup() {
   const accountForm = useForm<AccountFormData>({ resolver: zodResolver(accountSchema) });
   const aboutForm = useForm<AboutFormData>({
     resolver: zodResolver(aboutSchema),
-    defaultValues: { specialties: [], modalities: [], languages: ['English'], sessionFormats: [], yearsExperience: 0 },
+    defaultValues: {
+      specialties: [], modalities: [], therapyTypes: [],
+      languages: ['English'], sessionFormats: [],
+      yearsExperience: 0, yearsLicensed: 0,
+      minClientAge: 18, maxClientAge: 99,
+      slidingScale: false, eveningAvailability: false, weekendAvailability: false,
+      freeConsultation: false, lgbtqAffirming: false, faithBased: false,
+    },
   });
 
   const selectedSpecialties = aboutForm.watch('specialties') || [];
   const selectedModalities = aboutForm.watch('modalities') || [];
   const selectedLanguages = aboutForm.watch('languages') || [];
   const selectedSessionFormats = aboutForm.watch('sessionFormats') || [];
+  const selectedTherapyTypes = aboutForm.watch('therapyTypes') || [];
 
   // Pre-fill from intake answers stored on profile
   useEffect(() => {
@@ -225,7 +275,7 @@ export default function TherapistSignup() {
     aboutForm.setValue('specialties', cur.includes(s) ? cur.filter(x => x !== s) : [...cur, s]);
   };
 
-  const toggleArrayValue = (field: 'modalities' | 'languages' | 'sessionFormats', value: string) => {
+  const toggleArrayValue = (field: 'modalities' | 'languages' | 'sessionFormats' | 'therapyTypes', value: string) => {
     const current = (aboutForm.getValues(field) || []) as string[];
     aboutForm.setValue(field, current.includes(value) ? current.filter(x => x !== value) : [...current, value]);
   };
@@ -275,17 +325,29 @@ export default function TherapistSignup() {
 
   const ABOUT_SUBSTEP_FIELDS: Record<number, (keyof AboutFormData)[]> = {
     1: ['fullName', 'professionalTitle'],
-    2: ['licenseType', 'licenseNumber', 'licenseState', 'yearsExperience'],
-    3: ['specialties', 'modalities'],
-    4: ['bio', 'country', 'timezone', 'languages', 'sessionFormats', 'whoIWorkWith', 'availabilitySummary', 'hourlyRate'],
-    5: [],
+    2: [], // Verification uploads validated separately (headshot required)
+    3: ['licenseType', 'licenseNumber', 'licensingBody', 'licenseState', 'yearsExperience', 'yearsLicensed'],
+    4: ['specialties', 'modalities', 'therapyTypes', 'minClientAge', 'maxClientAge'],
+    5: ['bio', 'country', 'timezone', 'languages', 'sessionFormats', 'whoIWorkWith', 'availabilitySummary', 'hourlyRate'],
+    6: [],
+    7: [],
   };
 
+  const TOTAL_SUBSTEPS = 7;
+
   const handleAboutNext = async () => {
+    if (aboutSubStep === 2 && !headshotUrl) {
+      toast({ title: 'Headshot required', description: 'Please upload a professional headshot to continue.', variant: 'destructive' });
+      return;
+    }
+    if (aboutSubStep === 2 && !govIdPath) {
+      toast({ title: 'Government ID required', description: 'Please upload a government-issued ID for verification.', variant: 'destructive' });
+      return;
+    }
     const fields = ABOUT_SUBSTEP_FIELDS[aboutSubStep];
     const valid = fields.length ? await aboutForm.trigger(fields) : true;
     if (!valid) return;
-    if (aboutSubStep < 5) { setAboutSubStep(s => s + 1); return; }
+    if (aboutSubStep < TOTAL_SUBSTEPS) { setAboutSubStep(s => s + 1); return; }
     setStep(4);
   };
 
@@ -294,7 +356,53 @@ export default function TherapistSignup() {
     setStep(2);
   };
 
-  // File upload helpers
+  // Headshot upload (public bucket)
+  const uploadHeadshot = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!userId) return;
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      toast({ title: 'Too large', description: 'Max 5 MB', variant: 'destructive' });
+      return;
+    }
+    setIsUploadingHeadshot(true);
+    try {
+      const path = `${userId}/headshot_${Date.now()}_${file.name}`;
+      const { error } = await supabase.storage.from('therapist-public-photos').upload(path, file, { upsert: true });
+      if (error) throw error;
+      const { data } = supabase.storage.from('therapist-public-photos').getPublicUrl(path);
+      setHeadshotUrl(data.publicUrl);
+    } catch (err: any) {
+      toast({ title: 'Upload failed', description: err.message, variant: 'destructive' });
+    } finally {
+      setIsUploadingHeadshot(false);
+      e.target.value = '';
+    }
+  };
+
+  // Government ID upload (private credentials bucket)
+  const uploadGovId = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!userId) return;
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      toast({ title: 'Too large', description: 'Max 10 MB', variant: 'destructive' });
+      return;
+    }
+    setIsUploadingGovId(true);
+    try {
+      const path = `${userId}/gov_id_${Date.now()}_${file.name}`;
+      const { error } = await supabase.storage.from('therapist-credentials').upload(path, file, { upsert: true });
+      if (error) throw error;
+      setGovIdPath(path);
+    } catch (err: any) {
+      toast({ title: 'Upload failed', description: err.message, variant: 'destructive' });
+    } finally {
+      setIsUploadingGovId(false);
+      e.target.value = '';
+    }
+  };
+
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!userId) return;
     const files = e.target.files;
@@ -343,16 +451,54 @@ export default function TherapistSignup() {
         website: data.website || null,
         license_type: data.licenseType,
         license_number: data.licenseNumber,
+        licensing_body: data.licensingBody,
         license_state: data.licenseState,
         license_expiry: data.licenseExpiry || null,
         years_experience: Number(data.yearsExperience) || 0,
+        years_licensed: Number(data.yearsLicensed) || 0,
         degree: data.degree || null,
         institution: data.institution || null,
         graduation_year: data.graduationYear ? Number(data.graduationYear) : null,
         specialties: data.specialties,
+        modalities: data.modalities,
+        therapy_types: data.therapyTypes,
+        min_client_age: Number(data.minClientAge),
+        max_client_age: Number(data.maxClientAge),
+        languages: data.languages,
+        session_formats: data.sessionFormats,
+        country: data.country,
+        timezone: data.timezone,
+        who_i_work_with: data.whoIWorkWith,
+        availability_summary: data.availabilitySummary,
         bio: data.bio,
         hourly_rate: data.hourlyRate ? Number(data.hourlyRate) : null,
         currency: selectedCurrency,
+        headshot_url: headshotUrl,
+        government_id_url: govIdPath,
+        pronouns: data.pronouns || null,
+        intro_video_url: data.introVideoUrl || null,
+        additional_certifications: data.additionalCertifications || null,
+        memberships: data.memberships || null,
+        awards: data.awards || null,
+        publications: data.publications || null,
+        sliding_scale: !!data.slidingScale,
+        sliding_scale_note: data.slidingScaleNote || null,
+        insurance_accepted: (data.insuranceAccepted || '').split(',').map(s => s.trim()).filter(Boolean),
+        office_address: data.officeAddress || null,
+        cancellation_policy: data.cancellationPolicy || null,
+        session_length_minutes: data.sessionLengthMinutes ? Number(data.sessionLengthMinutes) : null,
+        evening_availability: !!data.eveningAvailability,
+        weekend_availability: !!data.weekendAvailability,
+        accessibility_notes: data.accessibilityNotes || null,
+        welcome_message: data.welcomeMessage || null,
+        first_session_expectations: data.firstSessionExpectations || null,
+        treatment_philosophy: data.treatmentPhilosophy || null,
+        calendar_preferences: data.calendarPreferences || null,
+        response_time_hours: data.responseTimeHours ? Number(data.responseTimeHours) : null,
+        free_consultation: !!data.freeConsultation,
+        lgbtq_affirming: !!data.lgbtqAffirming,
+        faith_based: !!data.faithBased,
+        cultural_expertise: (data.culturalExpertise || '').split(',').map(s => s.trim()).filter(Boolean),
         attachment_urls: uploadedFiles.map(f => f.path),
         status: 'pending',
         submitted_at: new Date().toISOString(),
@@ -364,9 +510,14 @@ export default function TherapistSignup() {
         nickname: data.fullName,
         professional_title: data.professionalTitle,
         license_number: data.licenseNumber,
+        licensing_body: data.licensingBody,
         years_experience: Number(data.yearsExperience) || 0,
+        years_licensed: Number(data.yearsLicensed) || 0,
         therapist_specialties: data.specialties,
         therapist_modalities: data.modalities,
+        therapy_types: data.therapyTypes,
+        min_client_age: Number(data.minClientAge),
+        max_client_age: Number(data.maxClientAge),
         therapist_languages: data.languages,
         session_formats: data.sessionFormats,
         country: data.country,
@@ -377,6 +528,32 @@ export default function TherapistSignup() {
         availability_summary: data.availabilitySummary,
         therapist_hourly_rate: data.hourlyRate ? Number(data.hourlyRate) : null,
         therapist_currency: selectedCurrency,
+        therapist_avatar_url: headshotUrl,
+        government_id_url: govIdPath,
+        pronouns: data.pronouns || null,
+        intro_video_url: data.introVideoUrl || null,
+        additional_certifications: data.additionalCertifications ? [data.additionalCertifications] : null,
+        memberships: data.memberships ? [data.memberships] : null,
+        awards: data.awards || null,
+        publications: data.publications || null,
+        sliding_scale: !!data.slidingScale,
+        sliding_scale_note: data.slidingScaleNote || null,
+        insurance_accepted: (data.insuranceAccepted || '').split(',').map(s => s.trim()).filter(Boolean),
+        office_address: data.officeAddress || null,
+        cancellation_policy: data.cancellationPolicy || null,
+        session_length_minutes: data.sessionLengthMinutes ? Number(data.sessionLengthMinutes) : null,
+        evening_availability: !!data.eveningAvailability,
+        weekend_availability: !!data.weekendAvailability,
+        accessibility_notes: data.accessibilityNotes || null,
+        welcome_message: data.welcomeMessage || null,
+        first_session_expectations: data.firstSessionExpectations || null,
+        treatment_philosophy: data.treatmentPhilosophy || null,
+        calendar_preferences: data.calendarPreferences || null,
+        response_time_hours: data.responseTimeHours ? Number(data.responseTimeHours) : null,
+        free_consultation: !!data.freeConsultation,
+        lgbtq_affirming: !!data.lgbtqAffirming,
+        faith_based: !!data.faithBased,
+        cultural_expertise: (data.culturalExpertise || '').split(',').map(s => s.trim()).filter(Boolean),
       } as any).eq('id', userId);
 
       // Send therapist welcome email
@@ -601,24 +778,28 @@ export default function TherapistSignup() {
                     <CardTitle className="flex items-center gap-2">
                       <User className="h-5 w-5 text-primary" /> About You
                     </CardTitle>
-                    <span className="text-xs text-muted-foreground">{aboutSubStep} / 5</span>
+                    <span className="text-xs text-muted-foreground">{aboutSubStep} / {TOTAL_SUBSTEPS}</span>
                   </div>
                   <CardDescription>
                     {aboutSubStep === 1 && 'Personal information'}
-                    {aboutSubStep === 2 && 'Professional licence details'}
-                    {aboutSubStep === 3 && 'Education & specialties'}
-                    {aboutSubStep === 4 && 'Your complete public profile'}
-                    {aboutSubStep === 5 && 'Supporting documents (optional)'}
+                    {aboutSubStep === 2 && 'Identity & verification (headshot + government ID)'}
+                    {aboutSubStep === 3 && 'Professional licence details'}
+                    {aboutSubStep === 4 && 'Specialties, modalities & who you work with'}
+                    {aboutSubStep === 5 && 'Public profile: bio, formats, availability, rate'}
+                    {aboutSubStep === 6 && 'Optional details — everything below is skippable'}
+                    {aboutSubStep === 7 && 'Supporting documents (optional)'}
                   </CardDescription>
                   {/* Sub-step pills */}
                   <div className="flex gap-1.5 pt-1">
                     {[
                       { n: 1, icon: User },
-                      { n: 2, icon: FileText },
-                      { n: 3, icon: GraduationCap },
-                      { n: 4, icon: Sparkles },
-                      { n: 5, icon: Paperclip },
-                    ].map(({ n, icon: Icon }) => (
+                      { n: 2, icon: IdCard },
+                      { n: 3, icon: FileText },
+                      { n: 4, icon: GraduationCap },
+                      { n: 5, icon: Sparkles },
+                      { n: 6, icon: Plus },
+                      { n: 7, icon: Paperclip },
+                    ].map(({ n }) => (
                       <div key={n} className={`h-1.5 flex-1 rounded-full transition-all ${
                         aboutSubStep >= n ? 'bg-primary' : 'bg-muted'
                       }`} />
@@ -657,8 +838,43 @@ export default function TherapistSignup() {
                     </>
                   )}
 
-                  {/* Sub-step 2: License */}
+                  {/* Sub-step 2: Verification uploads */}
                   {aboutSubStep === 2 && (
+                    <>
+                      <div className="rounded-lg border border-border bg-muted/30 p-3 text-xs text-muted-foreground">
+                        Why we ask: your headshot builds trust with clients on your public profile, and a government ID is required to verify your identity before we approve your practice.
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Professional headshot *</Label>
+                        <div className="flex items-center gap-3">
+                          {headshotUrl ? (
+                            <img src={headshotUrl} alt="Headshot preview" className="w-20 h-20 rounded-full object-cover border border-border" />
+                          ) : (
+                            <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center">
+                              <ImageIcon className="h-6 w-6 text-muted-foreground" />
+                            </div>
+                          )}
+                          <label className="flex-1 flex items-center justify-center gap-2 h-11 border border-dashed border-border rounded-lg cursor-pointer hover:bg-muted/40 text-sm">
+                            <Upload className="h-4 w-4" />
+                            {isUploadingHeadshot ? 'Uploading…' : headshotUrl ? 'Replace photo' : 'Upload headshot (JPG/PNG, max 5 MB)'}
+                            <input type="file" className="hidden" accept="image/jpeg,image/png" onChange={uploadHeadshot} disabled={isUploadingHeadshot} />
+                          </label>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Government-issued ID *</Label>
+                        <label className="flex items-center justify-center gap-2 h-11 border border-dashed border-border rounded-lg cursor-pointer hover:bg-muted/40 text-sm">
+                          <IdCard className="h-4 w-4" />
+                          {isUploadingGovId ? 'Uploading…' : govIdPath ? 'ID uploaded — click to replace' : 'Upload passport / driver licence (PDF/JPG/PNG, max 10 MB)'}
+                          <input type="file" className="hidden" accept=".pdf,image/jpeg,image/png" onChange={uploadGovId} disabled={isUploadingGovId} />
+                        </label>
+                        <p className="text-xs text-muted-foreground">Stored privately; only visible to Theralink admins during review.</p>
+                      </div>
+                    </>
+                  )}
+
+                  {/* Sub-step 3: License */}
+                  {aboutSubStep === 3 && (
                     <>
                       <div className="space-y-2">
                         <Label>Licence Type *</Label>
@@ -685,47 +901,44 @@ export default function TherapistSignup() {
                           {aboutForm.formState.errors.licenseNumber && <p className="text-sm text-destructive">{aboutForm.formState.errors.licenseNumber.message}</p>}
                         </div>
                         <div className="space-y-2">
-                          <Label>State / Region *</Label>
-                          <Input placeholder="e.g. California" {...aboutForm.register('licenseState')} />
-                          {aboutForm.formState.errors.licenseState && <p className="text-sm text-destructive">{aboutForm.formState.errors.licenseState.message}</p>}
+                          <Label>Licensing body *</Label>
+                          <Input placeholder="e.g. BACP, HCPC, APA" {...aboutForm.register('licensingBody')} />
+                          {aboutForm.formState.errors.licensingBody && <p className="text-sm text-destructive">{aboutForm.formState.errors.licensingBody.message}</p>}
                         </div>
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <Label>Licence Expiry</Label>
-                          <Input
-                            type="date"
-                            className="h-11 rounded-full px-4 text-base text-center"
-                            {...aboutForm.register('licenseExpiry')}
-                          />
+                          <Label>State / Region *</Label>
+                          <Input placeholder="e.g. California" {...aboutForm.register('licenseState')} />
+                          {aboutForm.formState.errors.licenseState && <p className="text-sm text-destructive">{aboutForm.formState.errors.licenseState.message}</p>}
                         </div>
                         <div className="space-y-2">
-                          <Label>Years Experience *</Label>
-                          <Input
-                            type="number"
-                            inputMode="numeric"
-                            min="0"
-                            max="60"
-                            placeholder="5"
-                            className="h-11 rounded-full px-4 text-base text-center"
-                            {...aboutForm.register('yearsExperience', {
-                              setValueAs: (v) => {
-                                if (v === '' || v === null || v === undefined) return undefined;
-                                const cleaned = String(v).replace(/^0+(?=\d)/, '');
-                                const n = Number(cleaned);
-                                return Number.isFinite(n) ? n : undefined;
-                              },
-                            })}
-                          />
-                          {aboutForm.formState.errors.yearsExperience && <p className="text-sm text-destructive">{aboutForm.formState.errors.yearsExperience.message}</p>}
+                          <Label>Licence Expiry</Label>
+                          <Input type="date" className="h-11 rounded-full px-4 text-base text-center" {...aboutForm.register('licenseExpiry')} />
                         </div>
                       </div>
-                      <p className="text-xs text-muted-foreground -mt-2">Years of professional practice since licensure.</p>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label>Years experience *</Label>
+                          <Input type="number" inputMode="numeric" min="0" max="60" placeholder="5"
+                            className="h-11 rounded-full px-4 text-base text-center"
+                            {...aboutForm.register('yearsExperience')} />
+                          {aboutForm.formState.errors.yearsExperience && <p className="text-sm text-destructive">{aboutForm.formState.errors.yearsExperience.message}</p>}
+                        </div>
+                        <div className="space-y-2">
+                          <Label>Years licensed *</Label>
+                          <Input type="number" inputMode="numeric" min="0" max="60" placeholder="3"
+                            className="h-11 rounded-full px-4 text-base text-center"
+                            {...aboutForm.register('yearsLicensed')} />
+                          {aboutForm.formState.errors.yearsLicensed && <p className="text-sm text-destructive">{aboutForm.formState.errors.yearsLicensed.message}</p>}
+                        </div>
+                      </div>
                     </>
                   )}
 
-                  {/* Sub-step 3: Education & Specialties */}
-                  {aboutSubStep === 3 && (
+
+                  {/* Sub-step 4: Education, Specialties, Modalities, Therapy types & Client age */}
+                  {aboutSubStep === 4 && (
                     <>
                       <div className="space-y-2">
                         <Label>Degree</Label>
@@ -747,8 +960,7 @@ export default function TherapistSignup() {
                           {SPECIALTIES.map(s => {
                             const sel = selectedSpecialties.includes(s);
                             return (
-                              <div key={s}
-                                onClick={() => toggleSpecialty(s)}
+                              <div key={s} onClick={() => toggleSpecialty(s)}
                                 className={`flex items-center gap-2 p-2.5 rounded-md border cursor-pointer transition-colors ${sel ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/50'}`}>
                                 <div className={`w-4 h-4 shrink-0 rounded-sm border flex items-center justify-center ${sel ? 'bg-primary border-primary' : 'border-muted-foreground'}`}>
                                   {sel && <Check className="w-3 h-3 text-primary-foreground" />}
@@ -757,43 +969,24 @@ export default function TherapistSignup() {
                               </div>
                             );
                           })}
-                          {/* Custom specialties (added by user) */}
-                          {selectedSpecialties
-                            .filter(s => !SPECIALTIES.includes(s))
-                            .map(s => (
-                              <div key={s}
-                                className="flex items-center gap-2 p-2.5 rounded-md border cursor-pointer transition-colors border-primary bg-primary/10">
-                                <div className="w-4 h-4 shrink-0 rounded-sm border flex items-center justify-center bg-primary border-primary">
-                                  <Check className="w-3 h-3 text-primary-foreground" />
-                                </div>
-                                <span className="text-sm leading-tight flex-1">{s}</span>
-                                <button
-                                  type="button"
-                                  onClick={(e) => { e.stopPropagation(); toggleSpecialty(s); }}
-                                  className="text-muted-foreground hover:text-destructive ml-1 shrink-0"
-                                >
-                                  <X className="w-3 h-3" />
-                                </button>
+                          {selectedSpecialties.filter(s => !SPECIALTIES.includes(s)).map(s => (
+                            <div key={s} className="flex items-center gap-2 p-2.5 rounded-md border cursor-pointer transition-colors border-primary bg-primary/10">
+                              <div className="w-4 h-4 shrink-0 rounded-sm border flex items-center justify-center bg-primary border-primary">
+                                <Check className="w-3 h-3 text-primary-foreground" />
                               </div>
-                            ))}
+                              <span className="text-sm leading-tight flex-1">{s}</span>
+                              <button type="button" onClick={(e) => { e.stopPropagation(); toggleSpecialty(s); }} className="text-muted-foreground hover:text-destructive ml-1 shrink-0">
+                                <X className="w-3 h-3" />
+                              </button>
+                            </div>
+                          ))}
                         </div>
-                        {/* Add custom specialty */}
                         <div className="flex gap-2 mt-3">
-                          <Input
-                            placeholder="Add a custom specialty…"
-                            value={customSpecialtyInput}
+                          <Input placeholder="Add a custom specialty…" value={customSpecialtyInput}
                             onChange={e => setCustomSpecialtyInput(e.target.value)}
                             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addCustomSpecialty(); } }}
-                            className="flex-1"
-                          />
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={addCustomSpecialty}
-                            disabled={!customSpecialtyInput.trim()}
-                            className="shrink-0 gap-1"
-                          >
+                            className="flex-1" />
+                          <Button type="button" variant="outline" size="sm" onClick={addCustomSpecialty} disabled={!customSpecialtyInput.trim()} className="shrink-0 gap-1">
                             <Plus className="w-4 h-4" /> Add
                           </Button>
                         </div>
@@ -808,22 +1001,46 @@ export default function TherapistSignup() {
                         </div>
                         {aboutForm.formState.errors.modalities && <p className="text-sm text-destructive">{aboutForm.formState.errors.modalities.message}</p>}
                       </div>
+                      <div className="space-y-2">
+                        <Label>Therapy types offered *</Label>
+                        <div className="flex flex-wrap gap-2">
+                          {THERAPY_TYPES.map(t => (
+                            <button key={t.value} type="button" onClick={() => toggleArrayValue('therapyTypes', t.value)}
+                              className={`text-xs px-3 py-1.5 rounded-full border ${selectedTherapyTypes.includes(t.value) ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'}`}>
+                              {t.label}
+                            </button>
+                          ))}
+                        </div>
+                        {aboutForm.formState.errors.therapyTypes && <p className="text-sm text-destructive">{aboutForm.formState.errors.therapyTypes.message}</p>}
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label>Minimum client age *</Label>
+                          <Input type="number" min="0" max="120" placeholder="18"
+                            className="h-11 rounded-full px-4 text-base text-center"
+                            {...aboutForm.register('minClientAge')} />
+                          {aboutForm.formState.errors.minClientAge && <p className="text-sm text-destructive">{aboutForm.formState.errors.minClientAge.message}</p>}
+                        </div>
+                        <div className="space-y-2">
+                          <Label>Maximum client age *</Label>
+                          <Input type="number" min="0" max="120" placeholder="99"
+                            className="h-11 rounded-full px-4 text-base text-center"
+                            {...aboutForm.register('maxClientAge')} />
+                          {aboutForm.formState.errors.maxClientAge && <p className="text-sm text-destructive">{aboutForm.formState.errors.maxClientAge.message}</p>}
+                        </div>
+                      </div>
                     </>
                   )}
 
-                  {/* Sub-step 4: Profile */}
-                  {aboutSubStep === 4 && (
+                  {/* Sub-step 5: Profile */}
+                  {aboutSubStep === 5 && (
                     <>
                       <div className="space-y-2">
-                        <Label>Professional Bio * (50–500 characters)</Label>
-                        <Textarea
-                          placeholder="Tell potential clients about your approach, philosophy, and what makes you unique as a therapist..."
-                          rows={5}
-                          {...aboutForm.register('bio')}
-                        />
+                        <Label>Professional Bio * (150–1200 characters)</Label>
+                        <Textarea placeholder="Tell potential clients about your approach, philosophy, and what makes you unique as a therapist..." rows={6} {...aboutForm.register('bio')} />
                         <div className="flex justify-between text-xs text-muted-foreground">
                           <span className="text-destructive">{aboutForm.formState.errors.bio?.message}</span>
-                          <span>{(aboutForm.watch('bio') || '').length}/500</span>
+                          <span>{(aboutForm.watch('bio') || '').length}/1200</span>
                         </div>
                       </div>
                       <div className="grid sm:grid-cols-2 gap-4">
@@ -867,31 +1084,152 @@ export default function TherapistSignup() {
                         {aboutForm.formState.errors.availabilitySummary && <p className="text-sm text-destructive">{aboutForm.formState.errors.availabilitySummary.message}</p>}
                       </div>
                       <div className="space-y-2">
-                        <Label>Currency & Hourly Rate</Label>
+                        <Label>Currency & Hourly Rate *</Label>
                         <div className="flex gap-2">
                           <Select value={selectedCurrency} onValueChange={setSelectedCurrency}>
-                            <SelectTrigger className="w-36 shrink-0">
-                              <SelectValue placeholder="Currency" />
-                            </SelectTrigger>
+                            <SelectTrigger className="w-36 shrink-0"><SelectValue placeholder="Currency" /></SelectTrigger>
                             <SelectContent>
                               {CURRENCY_OPTIONS.map(o => <SelectItem key={o.code} value={o.code}>{o.label}</SelectItem>)}
                             </SelectContent>
                           </Select>
                           <Input type="number" min="0" placeholder="150" {...aboutForm.register('hourlyRate')} />
                         </div>
-                        <p className="text-xs text-muted-foreground">You can update this anytime in your therapist profile</p>
                       </div>
                     </>
                   )}
 
-                  {/* Sub-step 5: Documents */}
-                  {aboutSubStep === 5 && (
+                  {/* Sub-step 6: Optional details */}
+                  {aboutSubStep === 6 && (
+                    <>
+                      <p className="text-xs text-muted-foreground">
+                        Everything here is optional. Fields you fill in will appear on your public profile and help clients decide if you're the right fit.
+                      </p>
+                      <Accordion type="multiple" className="space-y-2">
+                        <AccordionItem value="prof" className="rounded-lg border border-border px-3">
+                          <AccordionTrigger className="text-sm py-3">Professional extras</AccordionTrigger>
+                          <AccordionContent className="space-y-3 pb-3">
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Intro video URL</Label>
+                              <Input placeholder="https://youtube.com/…" {...aboutForm.register('introVideoUrl')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Additional certifications</Label>
+                              <Textarea rows={2} placeholder="EMDR Level 2, Gottman Method Level 3…" {...aboutForm.register('additionalCertifications')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Memberships</Label>
+                              <Textarea rows={2} placeholder="BACP member, APA member…" {...aboutForm.register('memberships')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Awards</Label>
+                              <Textarea rows={2} {...aboutForm.register('awards')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Publications</Label>
+                              <Textarea rows={2} {...aboutForm.register('publications')} />
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="practice" className="rounded-lg border border-border px-3">
+                          <AccordionTrigger className="text-sm py-3">Practice details</AccordionTrigger>
+                          <AccordionContent className="space-y-3 pb-3">
+                            <div className="flex items-center justify-between rounded-md border border-border p-2.5">
+                              <Label className="text-sm">Sliding-scale pricing</Label>
+                              <Switch checked={!!aboutForm.watch('slidingScale')} onCheckedChange={(v) => aboutForm.setValue('slidingScale', v)} />
+                            </div>
+                            {aboutForm.watch('slidingScale') && (
+                              <Textarea rows={2} placeholder="Briefly describe your sliding-scale offer" {...aboutForm.register('slidingScaleNote')} />
+                            )}
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Insurance accepted (comma-separated)</Label>
+                              <Input placeholder="Aetna, BUPA, Cigna" {...aboutForm.register('insuranceAccepted')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Office address</Label>
+                              <Input {...aboutForm.register('officeAddress')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Cancellation policy</Label>
+                              <Textarea rows={2} {...aboutForm.register('cancellationPolicy')} />
+                            </div>
+                            <div className="grid grid-cols-2 gap-3">
+                              <div className="space-y-1.5">
+                                <Label className="text-xs">Session length (min)</Label>
+                                <Input type="number" min="15" max="180" placeholder="50" {...aboutForm.register('sessionLengthMinutes')} />
+                              </div>
+                              <div className="space-y-1.5">
+                                <Label className="text-xs">Avg response time (hrs)</Label>
+                                <Input type="number" min="1" max="168" placeholder="24" {...aboutForm.register('responseTimeHours')} />
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between rounded-md border border-border p-2.5">
+                              <Label className="text-sm">Evening availability</Label>
+                              <Switch checked={!!aboutForm.watch('eveningAvailability')} onCheckedChange={(v) => aboutForm.setValue('eveningAvailability', v)} />
+                            </div>
+                            <div className="flex items-center justify-between rounded-md border border-border p-2.5">
+                              <Label className="text-sm">Weekend availability</Label>
+                              <Switch checked={!!aboutForm.watch('weekendAvailability')} onCheckedChange={(v) => aboutForm.setValue('weekendAvailability', v)} />
+                            </div>
+                            <div className="flex items-center justify-between rounded-md border border-border p-2.5">
+                              <Label className="text-sm">Free initial consultation</Label>
+                              <Switch checked={!!aboutForm.watch('freeConsultation')} onCheckedChange={(v) => aboutForm.setValue('freeConsultation', v)} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Accessibility notes</Label>
+                              <Textarea rows={2} placeholder="e.g. Wheelchair accessible office, captioned video sessions" {...aboutForm.register('accessibilityNotes')} />
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="personal" className="rounded-lg border border-border px-3">
+                          <AccordionTrigger className="text-sm py-3">Personal & inclusive details</AccordionTrigger>
+                          <AccordionContent className="space-y-3 pb-3">
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Pronouns</Label>
+                              <Input placeholder="she/her, he/him, they/them" {...aboutForm.register('pronouns')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Welcome message</Label>
+                              <Textarea rows={2} placeholder="A short greeting shown at the top of your profile" {...aboutForm.register('welcomeMessage')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">What to expect in the first session</Label>
+                              <Textarea rows={3} {...aboutForm.register('firstSessionExpectations')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Treatment philosophy</Label>
+                              <Textarea rows={3} {...aboutForm.register('treatmentPhilosophy')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Calendar preferences</Label>
+                              <Textarea rows={2} placeholder="e.g. Booking at least 24h in advance" {...aboutForm.register('calendarPreferences')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Cultural expertise (comma-separated)</Label>
+                              <Input placeholder="South Asian diaspora, MENA cultures" {...aboutForm.register('culturalExpertise')} />
+                            </div>
+                            <div className="flex items-center justify-between rounded-md border border-border p-2.5">
+                              <Label className="text-sm">LGBTQ+ affirming</Label>
+                              <Switch checked={!!aboutForm.watch('lgbtqAffirming')} onCheckedChange={(v) => aboutForm.setValue('lgbtqAffirming', v)} />
+                            </div>
+                            <div className="flex items-center justify-between rounded-md border border-border p-2.5">
+                              <Label className="text-sm">Faith-based practice</Label>
+                              <Switch checked={!!aboutForm.watch('faithBased')} onCheckedChange={(v) => aboutForm.setValue('faithBased', v)} />
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
+                    </>
+                  )}
+
+                  {/* Sub-step 7: Supporting documents */}
+                  {aboutSubStep === 7 && (
                     <>
                       <label className="flex flex-col items-center justify-center gap-2 w-full h-32 border-2 border-dashed border-border rounded-xl cursor-pointer hover:bg-muted/40 transition-colors">
                         <Upload className="h-6 w-6 text-muted-foreground" />
                         <span className="text-sm text-muted-foreground">{isUploading ? 'Uploading…' : 'Click to upload (PDF, JPG, PNG. max 5 MB)'}</span>
-                        <input type="file" className="hidden" multiple accept=".pdf,.jpg,.jpeg,.png"
-                          onChange={handleFileUpload} disabled={isUploading} />
+                        <input type="file" className="hidden" multiple accept=".pdf,.jpg,.jpeg,.png" onChange={handleFileUpload} disabled={isUploading} />
                       </label>
                       {uploadedFiles.length > 0 && (
                         <div className="space-y-2">
@@ -913,12 +1251,13 @@ export default function TherapistSignup() {
                     </>
                   )}
 
+
                   <div className="flex justify-between pt-2">
                     <Button variant="outline" onClick={handleAboutBack}>
                       <ArrowLeft className="h-4 w-4 mr-2" /> Back
                     </Button>
                     <Button onClick={handleAboutNext} disabled={isUploading}>
-                      {aboutSubStep < 5 ? 'Next' : 'Continue'}
+                      {aboutSubStep < TOTAL_SUBSTEPS ? 'Next' : 'Continue'}
                       <ArrowRight className="h-4 w-4 ml-2" />
                     </Button>
                   </div>
