@@ -112,24 +112,39 @@ serve(async (req) => {
         <p style="color:#999;font-size:12px;">This email was sent by Theralink.</p>
       </div>`;
 
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendApiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        from: "Theralink <onboarding@resend.dev>",
-        to: [profile.email],
-        subject,
-        html,
-      }),
+    // In-app notification (source of truth — always succeeds)
+    await supabase.from("notifications").insert({
+      user_id: therapistId,
+      kind: "connection_response",
+      title: "Connection request update",
+      body: `${callerProfile?.nickname || "A client"} ${type === "accepted" ? "accepted" : "declined"} your connection request.`,
+      route: "/therapist?tab=clients",
     });
 
-    if (!res.ok) {
-      const errText = await res.text();
-      console.error("send-connection-notification resend error", errText);
-      throw new Error("Email send failed");
+    // Email is best-effort — don't fail the request if Resend rejects
+    // (e.g. unverified domain in test mode).
+    if (resendApiKey) {
+      try {
+        const res = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${resendApiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            from: "Theralink <info@theralinkapp.me>",
+            to: [profile.email],
+            subject,
+            html,
+          }),
+        });
+        if (!res.ok) {
+          const errText = await res.text();
+          console.warn("send-connection-notification resend non-ok", errText);
+        }
+      } catch (mailErr) {
+        console.warn("send-connection-notification email error", mailErr);
+      }
     }
 
     return new Response(JSON.stringify({ success: true }), {
