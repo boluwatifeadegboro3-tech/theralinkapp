@@ -17,6 +17,7 @@ import { TherapistDataExportCard } from './settings/TherapistDataExportCard';
 import { TherapistIntegrationsCard } from './settings/TherapistIntegrationsCard';
 import { TherapistHelpSupportCard } from './settings/TherapistHelpSupportCard';
 import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
+import { ProfileCompletenessCard } from './settings/ProfileCompletenessCard';
 
 export function TherapistSettingsView() {
   const { user } = useAuth();
