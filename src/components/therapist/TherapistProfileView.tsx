@@ -1,0 +1,357 @@
+import { useEffect, useState } from 'react';
+import { UserCircle, ShieldCheck, Stethoscope, CalendarClock, FileCheck2, Lock, AlertCircle, Loader2, Upload } from 'lucide-react';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Textarea } from '@/components/ui/textarea';
+import { Button } from '@/components/ui/button';
+import { Switch } from '@/components/ui/switch';
+import { Badge } from '@/components/ui/badge';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+
+/**
+ * TherapistProfileView — the single source of truth for a therapist's
+ * professional information. Sensitive edits (headshot, license number,
+ * licensing body, professional title, government ID) route through a
+ * verification queue by writing to `*_pending` columns and inserting a
+ * `therapist_credentials` review row; non-sensitive edits save immediately.
+ */
+
+const SENSITIVE_FIELDS = new Set(['therapist_avatar_url', 'license_number', 'licensing_body', 'professional_title', 'government_id_url']);
+
+type ProfileRow = Record<string, any>;
+
+async function uploadTo(bucket: string, userId: string, file: File) {
+  const ext = file.name.split('.').pop() || 'bin';
+  const path = `${userId}/${Date.now()}.${ext}`;
+  const { error } = await supabase.storage.from(bucket).upload(path, file, { upsert: true });
+  if (error) throw error;
+  if (bucket === 'therapist-public-photos') {
+    return supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+  }
+  return path; // private buckets store path
+}
+
+function Section({ value, icon: Icon, title, subtitle, children }: any) {
+  return (
+    <AccordionItem value={value} className="rounded-xl border border-border bg-card px-4">
+      <AccordionTrigger className="py-4 hover:no-underline">
+        <div className="flex items-start gap-3 text-left">
+          <Icon className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+          <div>
+            <div className="text-sm font-semibold text-foreground">{title}</div>
+            {subtitle && <div className="text-xs text-muted-foreground mt-0.5">{subtitle}</div>}
+          </div>
+        </div>
+      </AccordionTrigger>
+      <AccordionContent className="pb-4 space-y-4">{children}</AccordionContent>
+    </AccordionItem>
+  );
+}
+
+function SensitiveNote() {
+  return (
+    <div className="flex items-start gap-2 rounded-md border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs text-amber-800">
+      <Lock className="h-3.5 w-3.5 mt-0.5 shrink-0" />
+      <span>Changes to this field are reviewed before they become public. Your current information stays live until approved.</span>
+    </div>
+  );
+}
+
+export function TherapistProfileView() {
+  const { user } = useAuth();
+  const { toast } = useToast();
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [profile, setProfile] = useState<ProfileRow>({});
+  const [creds, setCreds] = useState<any | null>(null);
+
+  useEffect(() => {
+    if (!user) return;
+    (async () => {
+      const [{ data: p }, { data: c }] = await Promise.all([
+        supabase.from('profiles').select('*').eq('id', user.id).maybeSingle(),
+        supabase.from('therapist_credentials').select('*').eq('therapist_user_id', user.id).order('submitted_at', { ascending: false }).limit(1).maybeSingle(),
+      ]);
+      setProfile(p || {});
+      setCreds(c);
+      setLoading(false);
+    })();
+  }, [user]);
+
+  const set = (k: string, v: any) => setProfile((p) => ({ ...p, [k]: v }));
+
+  const savePublic = async () => {
+    if (!user) return;
+    setSaving(true);
+    const payload = {
+      nickname: profile.nickname,
+      pronouns: profile.pronouns,
+      welcome_message: profile.welcome_message,
+      therapist_bio: profile.therapist_bio,
+      banner_url: profile.banner_url,
+      intro_video_url: profile.intro_video_url,
+    };
+    const { error } = await supabase.from('profiles').update(payload as any).eq('id', user.id);
+    setSaving(false);
+    if (error) toast({ title: 'Save failed', description: error.message, variant: 'destructive' });
+    else toast({ title: 'Profile saved' });
+  };
+
+  const saveClinical = async () => {
+    if (!user) return;
+    setSaving(true);
+    const payload: any = {
+      therapist_specialties: profile.therapist_specialties,
+      therapy_types: profile.therapy_types,
+      therapist_modalities: profile.therapist_modalities,
+      therapist_languages: profile.therapist_languages,
+      session_length_minutes: profile.session_length_minutes,
+      sliding_scale: profile.sliding_scale,
+      accessibility_notes: profile.accessibility_notes,
+      years_licensed: profile.years_licensed,
+    };
+    const { error } = await supabase.from('profiles').update(payload).eq('id', user.id);
+    setSaving(false);
+    if (error) toast({ title: 'Save failed', description: error.message, variant: 'destructive' });
+    else toast({ title: 'Clinical details saved' });
+  };
+
+  const saveAvailability = async () => {
+    if (!user) return;
+    setSaving(true);
+    const { error } = await supabase.from('profiles').update({
+      therapist_hourly_rate: profile.therapist_hourly_rate,
+      therapist_currency: profile.therapist_currency,
+      therapist_available: profile.therapist_available,
+    } as any).eq('id', user.id);
+    setSaving(false);
+    if (error) toast({ title: 'Save failed', description: error.message, variant: 'destructive' });
+    else toast({ title: 'Availability saved' });
+  };
+
+  const submitVerification = async () => {
+    if (!user) return;
+    setSaving(true);
+    const updates: any = {};
+    if (profile._pending_headshot_url) updates.therapist_avatar_url_pending = profile._pending_headshot_url;
+    if (profile._pending_gov_id_url) updates.government_id_url_pending = profile._pending_gov_id_url;
+    if (profile._pending_license_number) updates.license_number_pending = profile._pending_license_number;
+    if (profile._pending_licensing_body) updates.licensing_body_pending = profile._pending_licensing_body;
+    if (profile._pending_professional_title) updates.professional_title_pending = profile._pending_professional_title;
+
+    if (Object.keys(updates).length === 0) {
+      setSaving(false);
+      toast({ title: 'Nothing to submit', description: 'Change or upload a field first.' });
+      return;
+    }
+
+    const { error: pErr } = await supabase.from('profiles').update(updates).eq('id', user.id);
+    if (pErr) { setSaving(false); toast({ title: 'Submit failed', description: pErr.message, variant: 'destructive' }); return; }
+
+    const { error: cErr } = await supabase.from('therapist_credentials').insert({
+      therapist_user_id: user.id,
+      license_number: profile._pending_license_number || profile.license_number || null,
+      license_type: profile._pending_professional_title || profile.professional_title || 'Update',
+      status: 'pending',
+      document_urls: profile._pending_gov_id_url ? [profile._pending_gov_id_url] : [],
+    } as any);
+    setSaving(false);
+    if (cErr) { toast({ title: 'Review row failed', description: cErr.message, variant: 'destructive' }); return; }
+    toast({ title: 'Sent for review', description: 'Your current profile stays live until an admin approves the changes.' });
+    setProfile((p) => ({ ...p, _pending_headshot_url: '', _pending_gov_id_url: '', _pending_license_number: '', _pending_licensing_body: '', _pending_professional_title: '' }));
+  };
+
+  const handleUpload = async (bucket: string, field: string, file: File | null) => {
+    if (!file || !user) return;
+    try {
+      const url = await uploadTo(bucket, user.id, file);
+      set(field, url);
+      toast({ title: 'Uploaded' });
+    } catch (e: any) {
+      toast({ title: 'Upload failed', description: e.message, variant: 'destructive' });
+    }
+  };
+
+  if (loading) return <div className="p-8 flex justify-center"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
+
+  const anyPending = profile.therapist_avatar_url_pending || profile.government_id_url_pending || profile.license_number_pending || profile.licensing_body_pending || profile.professional_title_pending;
+
+  return (
+    <div className="p-4 sm:p-6 space-y-6 max-w-3xl">
+      <header>
+        <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
+          <UserCircle className="h-5 w-5 text-primary" /> Professional profile
+        </h2>
+        <p className="text-sm text-muted-foreground mt-1">
+          This is the single source of truth for your professional information. Sensitive changes are reviewed before going live.
+        </p>
+        <div className="flex flex-wrap gap-2 mt-3">
+          <Badge variant={profile.therapist_verified ? 'default' : 'outline'}>
+            {profile.therapist_verified ? 'Verified' : 'Verification pending'}
+          </Badge>
+          {anyPending && <Badge variant="outline" className="border-amber-500/50 text-amber-700"><AlertCircle className="h-3 w-3 mr-1" /> Changes under review</Badge>}
+        </div>
+      </header>
+
+      <Accordion type="multiple" defaultValue={['identity']} className="space-y-3">
+        <Section value="identity" icon={UserCircle} title="Public identity" subtitle="How clients see you in search and on your profile.">
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label className="text-xs">Display name</Label>
+              <Input value={profile.nickname || ''} onChange={(e) => set('nickname', e.target.value)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs">Pronouns</Label>
+              <Input value={profile.pronouns || ''} onChange={(e) => set('pronouns', e.target.value)} placeholder="she/her" />
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">Welcome message</Label>
+            <Textarea rows={2} value={profile.welcome_message || ''} onChange={(e) => set('welcome_message', e.target.value)} placeholder="A short message clients see when they open your profile." />
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">Bio</Label>
+            <Textarea rows={4} value={profile.therapist_bio || ''} onChange={(e) => set('therapist_bio', e.target.value)} />
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label className="text-xs">Banner image URL</Label>
+              <Input value={profile.banner_url || ''} onChange={(e) => set('banner_url', e.target.value)} />
+              <input type="file" accept="image/*" onChange={(e) => handleUpload('therapist-public-photos', 'banner_url', e.target.files?.[0] ?? null)} className="text-xs" />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs">Intro video URL</Label>
+              <Input value={profile.intro_video_url || ''} onChange={(e) => set('intro_video_url', e.target.value)} placeholder="https://..." />
+            </div>
+          </div>
+          <Button size="sm" onClick={savePublic} disabled={saving}>{saving ? 'Saving…' : 'Save public identity'}</Button>
+        </Section>
+
+        <Section value="verification" icon={ShieldCheck} title="Verification" subtitle="Headshot, government ID, license number and licensing body. Reviewed by an admin.">
+          <SensitiveNote />
+
+          <div className="space-y-1.5">
+            <Label className="text-xs">Headshot (public)</Label>
+            {profile.therapist_avatar_url && <img src={profile.therapist_avatar_url} alt="Current headshot" className="h-16 w-16 rounded-full object-cover border border-border" />}
+            <input type="file" accept="image/*" className="text-xs"
+              onChange={async (e) => {
+                const file = e.target.files?.[0]; if (!file || !user) return;
+                try { const url = await uploadTo('therapist-public-photos', user.id, file); set('_pending_headshot_url', url); toast({ title: 'Headshot uploaded — submit for review' }); }
+                catch (err: any) { toast({ title: 'Upload failed', description: err.message, variant: 'destructive' }); }
+              }} />
+            {profile._pending_headshot_url && <p className="text-xs text-amber-700">Pending: new headshot ready to submit.</p>}
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label className="text-xs">Professional title</Label>
+              <Input value={profile._pending_professional_title ?? profile.professional_title ?? ''} onChange={(e) => set('_pending_professional_title', e.target.value)} placeholder="e.g. Licensed Clinical Psychologist" />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs">Licensing body</Label>
+              <Input value={profile._pending_licensing_body ?? profile.licensing_body ?? ''} onChange={(e) => set('_pending_licensing_body', e.target.value)} placeholder="BACP, HCPC, APA…" />
+            </div>
+            <div className="space-y-1.5 sm:col-span-2">
+              <Label className="text-xs">License number</Label>
+              <Input value={profile._pending_license_number ?? profile.license_number ?? ''} onChange={(e) => set('_pending_license_number', e.target.value)} />
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs">Government ID (private, admin only)</Label>
+            <input type="file" accept="image/*,application/pdf" className="text-xs"
+              onChange={async (e) => {
+                const file = e.target.files?.[0]; if (!file || !user) return;
+                try { const path = await uploadTo('therapist-credentials', user.id, file); set('_pending_gov_id_url', path); toast({ title: 'Government ID uploaded' }); }
+                catch (err: any) { toast({ title: 'Upload failed', description: err.message, variant: 'destructive' }); }
+              }} />
+            {profile._pending_gov_id_url && <p className="text-xs text-amber-700">Pending: government ID ready to submit.</p>}
+          </div>
+
+          <Button size="sm" onClick={submitVerification} disabled={saving}>
+            <Upload className="h-3.5 w-3.5 mr-1.5" /> {saving ? 'Submitting…' : 'Submit changes for review'}
+          </Button>
+          {creds && (
+            <p className="text-xs text-muted-foreground">Last submission: <span className="font-medium capitalize">{creds.status}</span>{creds.rejection_reason ? ` — ${creds.rejection_reason}` : ''}</p>
+          )}
+        </Section>
+
+        <Section value="clinical" icon={Stethoscope} title="Clinical practice" subtitle="Specialties, modalities and how you work with clients.">
+          <div className="space-y-1.5">
+            <Label className="text-xs">Specialties (comma separated)</Label>
+            <Input value={(profile.therapist_specialties || []).join(', ')} onChange={(e) => set('therapist_specialties', e.target.value.split(',').map((s: string) => s.trim()).filter(Boolean))} />
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">Therapy types (comma separated)</Label>
+            <Input value={(profile.therapy_types || []).join(', ')} onChange={(e) => set('therapy_types', e.target.value.split(',').map((s: string) => s.trim()).filter(Boolean))} placeholder="Individual, Couples, Family" />
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">Modalities (comma separated)</Label>
+            <Input value={(profile.therapist_modalities || []).join(', ')} onChange={(e) => set('therapist_modalities', e.target.value.split(',').map((s: string) => s.trim()).filter(Boolean))} placeholder="CBT, DBT, EMDR" />
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">Languages (comma separated)</Label>
+            <Input value={(profile.therapist_languages || []).join(', ')} onChange={(e) => set('therapist_languages', e.target.value.split(',').map((s: string) => s.trim()).filter(Boolean))} />
+          </div>
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="space-y-1.5">
+              <Label className="text-xs">Session length (min)</Label>
+              <Input type="number" value={profile.session_length_minutes || ''} onChange={(e) => set('session_length_minutes', parseInt(e.target.value) || null)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs">Years licensed</Label>
+              <Input type="number" value={profile.years_licensed || ''} onChange={(e) => set('years_licensed', parseInt(e.target.value) || null)} />
+            </div>
+            <div className="space-y-1.5 flex flex-col justify-end">
+              <Label className="text-xs">Sliding scale</Label>
+              <Switch checked={!!profile.sliding_scale} onCheckedChange={(v) => set('sliding_scale', v)} />
+            </div>
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">Accessibility notes</Label>
+            <Textarea rows={2} value={profile.accessibility_notes || ''} onChange={(e) => set('accessibility_notes', e.target.value)} placeholder="Wheelchair accessible, hearing-loop supported, etc." />
+          </div>
+          <Button size="sm" onClick={saveClinical} disabled={saving}>{saving ? 'Saving…' : 'Save clinical details'}</Button>
+        </Section>
+
+        <Section value="availability" icon={CalendarClock} title="Rates & availability" subtitle="Fees, currency and whether you're accepting new clients.">
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="space-y-1.5">
+              <Label className="text-xs">Hourly rate</Label>
+              <Input type="number" value={profile.therapist_hourly_rate || ''} onChange={(e) => set('therapist_hourly_rate', parseInt(e.target.value) || null)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs">Currency</Label>
+              <Input value={profile.therapist_currency || ''} onChange={(e) => set('therapist_currency', e.target.value.toUpperCase())} placeholder="USD" />
+            </div>
+            <div className="space-y-1.5 flex flex-col justify-end">
+              <Label className="text-xs">Accepting new clients</Label>
+              <Switch checked={!!profile.therapist_available} onCheckedChange={(v) => set('therapist_available', v)} />
+            </div>
+          </div>
+          <Button size="sm" onClick={saveAvailability} disabled={saving}>{saving ? 'Saving…' : 'Save availability'}</Button>
+        </Section>
+
+        <Section value="documents" icon={FileCheck2} title="Supporting documents" subtitle="Additional certificates and diplomas visible to admins.">
+          <div className="space-y-1.5">
+            <Label className="text-xs">Upload a document</Label>
+            <input type="file" accept="image/*,application/pdf" className="text-xs"
+              onChange={async (e) => {
+                const file = e.target.files?.[0]; if (!file || !user) return;
+                try {
+                  const path = await uploadTo('therapist-credentials', user.id, file);
+                  await supabase.from('therapist_credentials').insert({
+                    therapist_user_id: user.id, license_type: 'Supporting document', status: 'pending', document_urls: [path],
+                  } as any);
+                  toast({ title: 'Document submitted for review' });
+                } catch (err: any) { toast({ title: 'Upload failed', description: err.message, variant: 'destructive' }); }
+              }} />
+          </div>
+        </Section>
+      </Accordion>
+    </div>
+  );
+}
