@@ -176,20 +176,32 @@ export function SessionPrepTab({
     if (!sessionPrep || !user || !selectedClientId) return;
     setSavingToNotes(true);
     try {
-      await supabase.from('therapist_session_notes').insert({
+      const { error } = await supabase.from('therapist_session_notes').insert({
         therapist_id: user.id,
         client_id: selectedClientId,
         note_type: 'session_prep',
+        session_type: 'review',
         content: sessionPrep,
+        note_content: sessionPrep,
         session_date: new Date().toISOString().slice(0, 10),
+      } as any);
+      if (error) throw error;
+      toast({
+        title: t('sessionPrep.saveToNotes'),
+        description: t('sessionPrep.savedToNotes') || 'Saved to Session Notes.',
       });
-      toast({ title: t('sessionPrep.saveToNotes'), description: t('sessionPrep.savedToNotes') });
-    } catch {
-      toast({ title: 'Error', description: 'Could not save to notes.', variant: 'destructive' });
+    } catch (err: any) {
+      console.error('Save to notes failed:', err);
+      toast({
+        title: 'Could not save',
+        description: err?.message || 'Please try again.',
+        variant: 'destructive',
+      });
     } finally {
       setSavingToNotes(false);
     }
   }, [sessionPrep, user, selectedClientId, t, toast]);
+
 
   return (
     <Card>
