@@ -179,7 +179,7 @@ export function SessionRequestsCard() {
                 <div className="flex items-baseline justify-between gap-2 flex-wrap">
                   <div>
                     <p className="font-medium flex items-center gap-1.5"><UserPlus className="h-4 w-4 text-primary" />{r.clientName}</p>
-                    <p className="text-xs text-muted-foreground">Wants to connect \u00b7 {new Date(r.created_at).toLocaleDateString()}</p>
+                    <p className="text-xs text-muted-foreground">Wants to connect · {new Date(r.created_at).toLocaleDateString()}</p>
                   </div>
                   <Badge variant="outline">New</Badge>
                 </div>

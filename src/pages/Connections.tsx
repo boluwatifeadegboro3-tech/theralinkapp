@@ -53,7 +53,7 @@ interface HistoryRow {
 const nameOf = (t?: Therapist) => t?.public_display_name || t?.nickname || 'Therapist';
 
 export default function Connections() {
-  usePageMeta({ title: 'Connections \u00b7 TheraLink', description: 'Manage your therapist connections and pending requests.' });
+  usePageMeta({ title: 'Connections · TheraLink', description: 'Manage your therapist connections and pending requests.' });
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const { user, loading: authLoading } = useAuth();
@@ -203,7 +203,7 @@ export default function Connections() {
                           <div className="flex-1 min-w-0">
                             <p className="font-medium">{nameOf(inv.therapist)}</p>
                             <p className="text-xs text-muted-foreground">
-                              Invited you {new Date(inv.created_at).toLocaleDateString()} \u00b7 expires {new Date(inv.expires_at).toLocaleDateString()}
+                              Invited you {new Date(inv.created_at).toLocaleDateString()} · expires {new Date(inv.expires_at).toLocaleDateString()}
                             </p>
                             {inv.message && <p className="text-sm mt-1 italic">"{inv.message}"</p>}
                           </div>
@@ -230,7 +230,7 @@ export default function Connections() {
                           <div className="flex-1 min-w-0">
                             <p className="font-medium">{nameOf(req.therapist)}</p>
                             <p className="text-xs text-muted-foreground flex items-center gap-1">
-                              <Clock className="h-3 w-3" /> Awaiting response \u00b7 sent {new Date(req.created_at).toLocaleDateString()}
+                              <Clock className="h-3 w-3" /> Awaiting response · sent {new Date(req.created_at).toLocaleDateString()}
                             </p>
                           </div>
                           <Button size="sm" variant="outline" onClick={() => cancelRequest(req.id)} disabled={busy === req.id}>
@@ -277,7 +277,7 @@ export default function Connections() {
                     <Avatar t={d.therapist} />
                     <div className="flex-1 min-w-0">
                       <p className="font-medium">{nameOf(d.therapist)}</p>
-                      <p className="text-xs text-muted-foreground capitalize">{d.status} \u00b7 {new Date(d.responded_at || d.created_at).toLocaleDateString()}</p>
+                      <p className="text-xs text-muted-foreground capitalize">{d.status} · {new Date(d.responded_at || d.created_at).toLocaleDateString()}</p>
                     </div>
                     <Badge variant="secondary" className="capitalize">{d.status}</Badge>
                   </CardContent>
@@ -293,7 +293,7 @@ export default function Connections() {
               history.map((h) => (
                 <div key={h.id} className="flex items-center gap-3 p-3 border border-border rounded-lg text-sm">
                   <HistoryIcon className="h-4 w-4 text-muted-foreground" />
-                  <span className="flex-1"><strong>{nameOf(h.therapist)}</strong> \u00b7 <span className="capitalize">{h.event}</span> ({h.initiator_role})</span>
+                  <span className="flex-1"><strong>{nameOf(h.therapist)}</strong> · <span className="capitalize">{h.event}</span> ({h.initiator_role})</span>
                   <span className="text-xs text-muted-foreground">{new Date(h.created_at).toLocaleDateString()}</span>
                 </div>
               ))
