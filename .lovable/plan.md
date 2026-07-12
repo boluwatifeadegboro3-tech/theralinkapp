@@ -1,53 +1,84 @@
-# Therapist bottom navigation redesign
+# Plan
 
-Give the therapist workspace its own bottom navigation instead of the client footer, and add a proper Requests inbox so every tab lands on a fully populated therapist view.
+Four independent workstreams. All preserve existing design language, tokens, and animations.
 
-## New footer (mobile / below lg)
+---
 
-```text
-Home | Clients | Tasks | Requests | Profile
-```
+## 1. Therapist workspace layout cleanup
 
-Each tab immediately renders its view inside `/therapist` — no intermediate screens, no client-shell duplication.
+**Remove side menu (desktop sidebar)**
+- `TherapistLayout.tsx`: drop `<TherapistSidebar />` and the desktop grid column that hosts it. Main pane becomes full-width on desktop; `TherapistBottomNav` stays as the sole nav on mobile, and we add a slim top nav (logo + view title + Profile) for desktop since the sidebar is gone.
+- Keep `TherapistSidebar.tsx` file but stop importing it (safe to delete later).
 
-| Tab | Icon | Opens | Content |
-|---|---|---|---|
-| Home | Home | `dashboard` view | Today's schedule, upcoming sessions, session requests, connection requests, clients requiring attention, AI Practice Insights, recent activity, quick actions, practice statistics |
-| Clients | Users | `clients` view | Active clients, pending connections, session requests, search + filters, client profiles, AI Session Prep, notes, assignments |
-| Tasks | CheckSquare | `tasks` view | Today's tasks, upcoming sessions, notes awaiting completion, assignments awaiting review, follow-ups, reminders, calendar, pending admin actions, overdue tasks |
-| Requests | Inbox | `requests` view (new) | Unified inbox for connection + session requests, received & sent, with status tags |
-| Profile | UserCircle | `profile` view | Professional profile, verification, practice info, availability, pricing, calendar + Zoom integrations, notifications, security, settings, edit profile |
+**Remove Requests from the dashboard**
+- `TherapistDashboardView` / `HomeView`: remove the `SessionRequestsCard` block. Requests already live in the footer tab.
 
-## Requests view (new)
+**Add Workspace to navigation**
+- Extend `TherapistView` union with `'workspace'`.
+- Replace the removed Requests slot on the dashboard with a **Workspace** entry card (quick link into the workspace view — the same content that lived behind the sidebar "Workspace" item).
+- Add a **Workspace** item to the footer as a 6th tab OR (preferred, keeps 5-tab rhythm) swap the current dashboard tile: dashboard keeps Home/Clients/Tasks/Requests/Profile in footer, and Workspace is reached via the dashboard card. Confirm preference in build; default = dashboard card.
 
-A single inbox screen with two axes of filtering:
+---
 
-- **Type tabs:** All · Connection requests · Session requests
-- **Direction toggle:** Received / Sent
-- **Status chips:** Pending · Accepted · Declined · Cancelled
+## 2. Email rebrand: "theralinkapp" → "Theralink"
 
-Each row shows: requester/recipient name, type badge (Connection / Session), status badge (color-coded), timestamp, and inline actions (Accept / Decline for received-pending; Cancel for sent-pending; View details otherwise). Data comes from the existing `session_requests` and connection-request tables already wired up on the Home dashboard — this view just consolidates and filters them.
+**Sender identity**
+- `send-transactional-email/index.ts` and `auth-email-hook/index.ts`: set `FROM_NAME = "Theralink"` and `FROM_EMAIL = "Info@theralinkapp.me"`. Header becomes `Theralink <Info@theralinkapp.me>`.
+- Sweep every edge function under `supabase/functions/**` for hardcoded `theralinkapp` / `TheraLink App` / `noreply@` senders and replace.
 
-## Changes at a glance
+**Template copy sweep**
+Every file in `supabase/functions/_shared/email-templates/` and `supabase/functions/_shared/transactional-email-templates/`:
+- Replace brand string `theralinkapp` → `Theralink` in visible copy (URLs untouched).
+- Rewrite subject + body of `therapist-client-invite.tsx` per user's example:
+  - Subject: `You're invited to connect on Theralink`
+  - Body opener: `{therapistName} has invited you to join Theralink. Connect securely, access your mental health tools, and begin using Theralink with your therapist.`
+- Apply the same tone pass to sibling invite/notification templates (client-invite, welcome, therapist-welcome, session reminders, etc.) so branding reads "Theralink" consistently — no "theralinkapp" surface anywhere.
 
-1. **New `TherapistBottomNav` component** — mobile-only (hidden at `lg+`), portal-mounted, matches the sage active-state styling used elsewhere. Items dispatch to the parent's `setActiveView` (or push `?view=` for direct linking).
-2. **`Therapist.tsx`** — add `'requests'` to `TherapistView`, include it in the URL sync whitelist, and add a `case 'requests'` branch rendering `<TherapistRequestsView />`.
-3. **New `TherapistRequestsView` component** — the inbox described above, reusing existing request-data hooks/queries.
-4. **`TherapistSidebar`** — add a Requests entry (Inbox icon) so desktop matches mobile.
-5. **`TherapistLayout`** — render `<TherapistBottomNav />` at the bottom of the main pane; keep `pb-24` spacing.
-6. **`MobileBottomNav`** — suppress rendering when the user is on any `/therapist*` route so the two nav bars never stack. The existing therapist "Clients" portal item is removed from the client footer since therapist screens now own their own nav.
-7. **Home always returns to therapist workspace** — Home tab sets view to `dashboard` and, if the URL isn't `/therapist`, navigates there first.
+Redeploy `send-transactional-email` and `auth-email-hook` after edits.
+
+---
+
+## 3. Therapist onboarding: expanded milestones
+
+Keep the existing wizard shell (progress indicator, motion, card styling, Skip/Next controls). Split the current flow into **4 required milestones + 5 optional milestones**, one topic per screen so nothing feels crowded.
+
+**Required (blocks "Submit for approval")**
+1. **Personal Information** — full name, professional title, headshot upload, email
+2. **Credential Verification** — registration/licence number, licensing body, government ID upload, years licensed
+3. **Professional Profile** — years of experience, modalities, specialties, bio (≥150 chars, live counter), who you work best with, min/max client age, therapy types (Individual/Couples/Family/Group)
+4. **Practice Information** — session formats (Video/Audio/In-person), country, timezone, availability summary, session fee
+
+**Optional (each screen has visible "Optional" chip + Skip button)**
+5. **Languages & Education** — languages spoken, education, additional certifications, professional memberships
+6. **Media & Web** — intro video, practice website, profile banner, social links
+7. **Practice Details** — office address, insurance accepted, sliding scale, session length, cancellation policy, evening/weekend availability, accessibility info
+8. **Client Experience** — welcome message, what to expect in first session, treatment philosophy, average response time, free consultation
+9. **Inclusivity & Specialisation** — LGBTQ+ affirming, faith-based therapy, cultural/multilingual expertise
+
+**Submit gate**
+- "Submit for approval" button disabled until all required fields on milestones 1–4 pass validation. Inline summary lists any missing required fields.
+
+**Post-onboarding edit**
+- Profile → Edit Profile exposes every field (required + optional) grouped by the same milestone headings.
+- If any *verified* field (licence number, licensing body, government ID, years licensed) changes after approval:
+  - Set `therapist_credentials.status = 'pending'` (re-verification).
+  - Profile stays live (`is_published` / marketplace visibility unchanged) while re-review happens.
+  - Show a banner: "Your updated credentials are under review."
+
+**Schema**
+- Reuse existing `therapist_applications` / `profiles` / `therapist_credentials` columns where present. Add columns only for genuinely new optional fields (e.g. `intro_video_url`, `profile_banner_url`, `office_address`, `insurance_accepted`, `sliding_scale`, `session_length_minutes`, `cancellation_policy`, `evening_weekend_availability`, `accessibility_info`, `welcome_message`, `first_session_expectations`, `treatment_philosophy`, `avg_response_time`, `free_consultation`, `lgbtq_affirming`, `faith_based`, `cultural_expertise`, `social_links jsonb`). One migration, with GRANTs and RLS unchanged (owner-only writes).
+
+---
+
+## 4. Remove "Profile Completeness"
+
+- Delete the Profile Completeness card from the therapist console (dashboard/home view) and from Settings.
+- Remove the related hook usage and any nav badges tied to it. Onboarding progress is now the single source of truth for completeness.
+
+---
 
 ## Out of scope
 
-- No changes to the desktop right-rail or existing dashboard cards' internals — Home keeps its current composition.
-- No changes to client-side navigation.
-- Email sender/branding work from the previous message is not part of this plan.
-
-## Technical notes
-
-- `TherapistView` union extended: `'dashboard' | 'clients' | 'tasks' | 'workspace' | 'admin' | 'settings' | 'profile' | 'requests'`.
-- URL sync in `Therapist.tsx` (`validViews` array) updated to include `'requests'`.
-- `TherapistBottomNav` uses `createPortal` to `document.body` and `fixed bottom-0` with `env(safe-area-inset-bottom)` padding, mirroring `MobileBottomNav` styling for visual consistency.
-- `MobileBottomNav` early-returns `null` when `location.pathname.startsWith('/therapist')` and `userRole === 'therapist'`.
-- Requests view queries: `session_requests` filtered by `therapist_user_id` for received and `requester_user_id` for sent; connection requests read from `therapist_clients` where `status = 'pending'` (received) plus any outbound invites table already in use by `AddClientDialog`.
+- Redesigning the workspace inner content, dashboard cards, or footer icon set beyond the specific removals/additions above.
+- Client-side navigation and client email templates (only the sender identity + brand word changes apply to them).
+- Migrating existing therapist rows — new optional columns default null; existing therapists see empty optional fields they can fill from Edit Profile.
