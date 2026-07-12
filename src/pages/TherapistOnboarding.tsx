@@ -278,6 +278,53 @@ export default function TherapistOnboarding() {
       public_years_experience: yearsExperience ? Number(yearsExperience) : undefined,
       public_qualifications: qualifications,
     });
+    if (step >= 3) Object.assign(payload, {
+      public_display_name: displayName.trim() || undefined,
+      public_pronouns: pronouns.trim() || undefined,
+      public_modality: publicModality.trim() || undefined,
+      public_region: publicRegion.trim() || undefined,
+      public_bio: publicBio.trim() || undefined,
+      public_photo_url: photoUrl || undefined,
+      public_languages: languages.length ? languages : undefined,
+      public_focus_areas: focusAreas.length ? focusAreas : undefined,
+      public_session_format: sessionFormat,
+      public_fee_amount: feeAmount ? Number(feeAmount) : undefined,
+      public_fee_currency: feeAmount ? feeCurrency : undefined,
+      public_sliding_scale: slidingScale,
+      public_availability: availability.length ? availability : undefined,
+      public_accepting_clients: acceptingClients,
+    });
+    if (step >= 4) Object.assign(payload, {
+      education_details: educationDetails.trim() || undefined,
+      additional_certifications: additionalCertifications.trim() || undefined,
+      professional_memberships: professionalMemberships.trim() || undefined,
+    });
+    if (step >= 5) Object.assign(payload, {
+      intro_video_url: introVideoUrl.trim() || undefined,
+      profile_banner_url: profileBannerUrl.trim() || undefined,
+      practice_website: practiceWebsite.trim() || undefined,
+      social_links: (socialLinks.linkedin || socialLinks.instagram || socialLinks.twitter) ? socialLinks : undefined,
+    });
+    if (step >= 6) Object.assign(payload, {
+      office_address: officeAddress.trim() || undefined,
+      insurance_accepted: insuranceAccepted.trim() || undefined,
+      session_length_minutes: sessionLengthMinutes ? Number(sessionLengthMinutes) : undefined,
+      cancellation_policy: cancellationPolicy.trim() || undefined,
+      evening_weekend_availability: eveningWeekendAvailability,
+      accessibility_info: accessibilityInfo.trim() || undefined,
+      avg_response_time: avgResponseTime.trim() || undefined,
+      free_consultation: freeConsultation,
+    });
+    if (step >= 7) Object.assign(payload, {
+      welcome_message: welcomeMessage.trim() || undefined,
+      first_session_expectations: firstSessionExpectations.trim() || undefined,
+      treatment_philosophy: treatmentPhilosophy.trim() || undefined,
+    });
+    if (step >= 8) Object.assign(payload, {
+      lgbtq_affirming: lgbtqAffirming,
+      faith_based: faithBased,
+      cultural_expertise: culturalExpertise.trim() || undefined,
+    });
     // Strip undefined keys so we don't overwrite existing values with null.
     Object.keys(payload).forEach((k) => payload[k] === undefined && delete payload[k]);
     if (Object.keys(payload).length === 0) return;
@@ -286,7 +333,12 @@ export default function TherapistOnboarding() {
 
   const handleContinue = async () => {
     await autosave();
-    setStep((s) => Math.min(4, s + 1));
+    setStep((s) => Math.min(TOTAL_STEPS, s + 1));
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSkip = () => {
+    setStep((s) => Math.min(TOTAL_STEPS, s + 1));
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
