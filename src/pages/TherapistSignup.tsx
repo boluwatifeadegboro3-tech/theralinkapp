@@ -35,6 +35,14 @@ const SPECIALTIES = [
   'Child & Adolescent', 'Burnout',
 ];
 
+const MODALITIES = ['CBT', 'DBT', 'ACT', 'EMDR', 'Psychodynamic', 'Person-centred', 'Integrative', 'Trauma-informed'];
+const LANGUAGES = ['English', 'Spanish', 'French', 'German', 'Arabic', 'Hindi', 'Urdu', 'Portuguese', 'Italian', 'Mandarin'];
+const SESSION_FORMATS = [
+  { value: 'online', label: 'Online' },
+  { value: 'in_person', label: 'In person' },
+  { value: 'both', label: 'Online and in person' },
+];
+
 const SAFETY_ITEMS = [
   'I understand Theralink is a support tool, not a crisis service',
   'I accept clinical responsibility for clients I work with on this platform',
@@ -75,8 +83,15 @@ const aboutSchema = z.object({
   institution: z.string().optional(),
   graduationYear: z.coerce.number().min(1950).max(new Date().getFullYear()).optional().or(z.literal('')),
   specialties: z.array(z.string()).min(1, 'Select at least one specialty'),
+  modalities: z.array(z.string()).min(1, 'Select at least one therapeutic modality'),
+  languages: z.array(z.string()).min(1, 'Select at least one language'),
+  sessionFormats: z.array(z.string()).min(1, 'Select at least one session format'),
+  country: z.string().min(2, 'Country is required'),
+  timezone: z.string().min(2, 'Timezone is required'),
   bio: z.string().min(50, 'Bio must be at least 50 characters').max(500, 'Max 500 characters'),
-  hourlyRate: z.coerce.number().min(0).optional().or(z.literal('')),
+  whoIWorkWith: z.string().min(20, 'Please describe who you work best with').max(500),
+  availabilitySummary: z.string().min(10, 'Please add a short availability summary').max(300),
+  hourlyRate: z.coerce.number().min(1, 'Hourly rate is required'),
 });
 
 type AccountFormData = z.infer<typeof accountSchema>;
@@ -181,10 +196,13 @@ export default function TherapistSignup() {
   const accountForm = useForm<AccountFormData>({ resolver: zodResolver(accountSchema) });
   const aboutForm = useForm<AboutFormData>({
     resolver: zodResolver(aboutSchema),
-    defaultValues: { specialties: [], yearsExperience: 0 },
+    defaultValues: { specialties: [], modalities: [], languages: ['English'], sessionFormats: [], yearsExperience: 0 },
   });
 
   const selectedSpecialties = aboutForm.watch('specialties') || [];
+  const selectedModalities = aboutForm.watch('modalities') || [];
+  const selectedLanguages = aboutForm.watch('languages') || [];
+  const selectedSessionFormats = aboutForm.watch('sessionFormats') || [];
 
   // Pre-fill from intake answers stored on profile
   useEffect(() => {
@@ -205,6 +223,11 @@ export default function TherapistSignup() {
   const toggleSpecialty = (s: string) => {
     const cur = selectedSpecialties;
     aboutForm.setValue('specialties', cur.includes(s) ? cur.filter(x => x !== s) : [...cur, s]);
+  };
+
+  const toggleArrayValue = (field: 'modalities' | 'languages' | 'sessionFormats', value: string) => {
+    const current = (aboutForm.getValues(field) || []) as string[];
+    aboutForm.setValue(field, current.includes(value) ? current.filter(x => x !== value) : [...current, value]);
   };
 
   const addCustomSpecialty = () => {
@@ -253,8 +276,8 @@ export default function TherapistSignup() {
   const ABOUT_SUBSTEP_FIELDS: Record<number, (keyof AboutFormData)[]> = {
     1: ['fullName', 'professionalTitle'],
     2: ['licenseType', 'licenseNumber', 'licenseState', 'yearsExperience'],
-    3: ['specialties'],
-    4: ['bio'],
+    3: ['specialties', 'modalities'],
+    4: ['bio', 'country', 'timezone', 'languages', 'sessionFormats', 'whoIWorkWith', 'availabilitySummary', 'hourlyRate'],
     5: [],
   };
 
@@ -336,6 +359,25 @@ export default function TherapistSignup() {
         rejection_reason: null,
       }, { onConflict: 'user_id' }).select('id').single();
       if (error) throw error;
+
+      await supabase.from('profiles').update({
+        nickname: data.fullName,
+        professional_title: data.professionalTitle,
+        license_number: data.licenseNumber,
+        years_experience: Number(data.yearsExperience) || 0,
+        therapist_specialties: data.specialties,
+        therapist_modalities: data.modalities,
+        therapist_languages: data.languages,
+        session_formats: data.sessionFormats,
+        country: data.country,
+        timezone: data.timezone,
+        therapist_bio: data.bio,
+        public_bio: data.bio.slice(0, 280),
+        who_i_work_with: data.whoIWorkWith,
+        availability_summary: data.availabilitySummary,
+        therapist_hourly_rate: data.hourlyRate ? Number(data.hourlyRate) : null,
+        therapist_currency: selectedCurrency,
+      } as any).eq('id', userId);
 
       // Send therapist welcome email
       try {
@@ -565,7 +607,7 @@ export default function TherapistSignup() {
                     {aboutSubStep === 1 && 'Personal information'}
                     {aboutSubStep === 2 && 'Professional licence details'}
                     {aboutSubStep === 3 && 'Education & specialties'}
-                    {aboutSubStep === 4 && 'Your public profile'}
+                    {aboutSubStep === 4 && 'Your complete public profile'}
                     {aboutSubStep === 5 && 'Supporting documents (optional)'}
                   </CardDescription>
                   {/* Sub-step pills */}
@@ -757,6 +799,15 @@ export default function TherapistSignup() {
                         </div>
                         {aboutForm.formState.errors.specialties && <p className="text-sm text-destructive">{aboutForm.formState.errors.specialties.message}</p>}
                       </div>
+                      <div className="space-y-2">
+                        <Label>Therapeutic modalities *</Label>
+                        <div className="flex flex-wrap gap-2">
+                          {MODALITIES.map(m => (
+                            <button key={m} type="button" onClick={() => toggleArrayValue('modalities', m)} className={`text-xs px-3 py-1.5 rounded-full border ${selectedModalities.includes(m) ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'}`}>{m}</button>
+                          ))}
+                        </div>
+                        {aboutForm.formState.errors.modalities && <p className="text-sm text-destructive">{aboutForm.formState.errors.modalities.message}</p>}
+                      </div>
                     </>
                   )}
 
@@ -775,8 +826,48 @@ export default function TherapistSignup() {
                           <span>{(aboutForm.watch('bio') || '').length}/500</span>
                         </div>
                       </div>
+                      <div className="grid sm:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label>Country *</Label>
+                          <Input placeholder="United Kingdom" {...aboutForm.register('country')} />
+                          {aboutForm.formState.errors.country && <p className="text-sm text-destructive">{aboutForm.formState.errors.country.message}</p>}
+                        </div>
+                        <div className="space-y-2">
+                          <Label>Timezone *</Label>
+                          <Input placeholder="Europe/London" {...aboutForm.register('timezone')} />
+                          {aboutForm.formState.errors.timezone && <p className="text-sm text-destructive">{aboutForm.formState.errors.timezone.message}</p>}
+                        </div>
+                      </div>
                       <div className="space-y-2">
-                        <Label>Currency & Hourly Rate (optional)</Label>
+                        <Label>Languages spoken *</Label>
+                        <div className="flex flex-wrap gap-2">
+                          {LANGUAGES.map(l => (
+                            <button key={l} type="button" onClick={() => toggleArrayValue('languages', l)} className={`text-xs px-3 py-1.5 rounded-full border ${selectedLanguages.includes(l) ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'}`}>{l}</button>
+                          ))}
+                        </div>
+                        {aboutForm.formState.errors.languages && <p className="text-sm text-destructive">{aboutForm.formState.errors.languages.message}</p>}
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Session formats *</Label>
+                        <div className="flex flex-wrap gap-2">
+                          {SESSION_FORMATS.map(f => (
+                            <button key={f.value} type="button" onClick={() => toggleArrayValue('sessionFormats', f.value)} className={`text-xs px-3 py-1.5 rounded-full border ${selectedSessionFormats.includes(f.value) ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'}`}>{f.label}</button>
+                          ))}
+                        </div>
+                        {aboutForm.formState.errors.sessionFormats && <p className="text-sm text-destructive">{aboutForm.formState.errors.sessionFormats.message}</p>}
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Who do you work best with? *</Label>
+                        <Textarea placeholder="Describe the clients, concerns, or contexts where your work is strongest." rows={3} {...aboutForm.register('whoIWorkWith')} />
+                        {aboutForm.formState.errors.whoIWorkWith && <p className="text-sm text-destructive">{aboutForm.formState.errors.whoIWorkWith.message}</p>}
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Availability summary *</Label>
+                        <Textarea placeholder="e.g. Weekday evenings online, Tuesday and Thursday afternoons in person." rows={2} {...aboutForm.register('availabilitySummary')} />
+                        {aboutForm.formState.errors.availabilitySummary && <p className="text-sm text-destructive">{aboutForm.formState.errors.availabilitySummary.message}</p>}
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Currency & Hourly Rate</Label>
                         <div className="flex gap-2">
                           <Select value={selectedCurrency} onValueChange={setSelectedCurrency}>
                             <SelectTrigger className="w-36 shrink-0">

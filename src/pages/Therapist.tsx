@@ -1,5 +1,5 @@
 import { SplashScreen } from '@/components/SplashScreen';
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { startOfWeek, endOfWeek } from 'date-fns';
@@ -67,6 +67,7 @@ export default function Therapist() {
   const [tracks, setTracks] = useState<Track[]>([]);
   const [skills, setSkills] = useState<Skill[]>([]);
   const [loading, setLoading] = useState(true);
+  const hasLoadedRef = useRef(false);
   const [sessionsThisWeek, setSessionsThisWeek] = useState(0);
 
   // Dialog states
@@ -167,7 +168,7 @@ export default function Therapist() {
 
   const fetchData = useCallback(async () => {
     if (!user) return;
-    setLoading(true);
+    if (!hasLoadedRef.current) setLoading(true);
 
     const { data: clientsData } = await supabase
       .from('therapist_clients')
@@ -300,6 +301,8 @@ export default function Therapist() {
       )).filter(Boolean) as Client[];
 
       setClients(enrichedClients);
+    } else {
+      setClients([]);
     }
 
     // Pending client_invitations for this therapist
@@ -307,8 +310,8 @@ export default function Therapist() {
       .from('client_invitations')
       .select('id, invited_email, status, expires_at, created_at, message')
       .eq('therapist_user_id', user.id)
-      .eq('status', 'pending')
-      .order('created_at', { ascending: false });
+      .order('created_at', { ascending: false })
+      .limit(20);
     setPendingInvitations(invitesData ?? []);
 
     const { data: assignmentsData } = await supabase
@@ -355,6 +358,7 @@ export default function Therapist() {
       .lte('scheduled_for', weekEnd.toISOString());
     setSessionsThisWeek(sessionCount ?? 0);
 
+    hasLoadedRef.current = true;
     setLoading(false);
   }, [user]);
 
@@ -424,7 +428,7 @@ export default function Therapist() {
             description: `${payload.name} will see the invitation in their Theralink app${(data as any).emailSent ? ' and inbox' : ''}.`,
           });
         }
-      } else if ((data as any)?.mode === 'external') {
+      } else if ((data as any)?.mode === 'external' || (data as any)?.mode === 'new_user') {
         toast({
           title: (data as any).emailSent ? 'Invitation on its way' : 'Client added',
           description: (data as any).emailSent
@@ -583,7 +587,7 @@ export default function Therapist() {
   // surfaces a single, clear "Add your first client" CTA for therapists
   // who skipped onboarding's invite step.
 
-  if (authLoading || loading) {
+  if (authLoading || (loading && !hasLoadedRef.current)) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <SplashScreen />
@@ -679,7 +683,7 @@ export default function Therapist() {
         return <TherapistAdminView />;
 
       case 'settings':
-        return <TherapistSettingsView />;
+        return <TherapistSettingsView activeClients={activeClients} />;
 
       default:
         return null;

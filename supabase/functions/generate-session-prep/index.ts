@@ -1,272 +1,316 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
+const LABELS: Record<string, string> = {
+  calm_my_body: 'Reduce physical symptoms of stress and feel calmer',
+  calm_body: 'Calm the body and reduce stress symptoms',
+  make_sense: 'Make sense of thoughts and emotions',
+  be_heard: 'Feel heard and understood',
+  self_worth: 'Build self-worth and self-compassion',
+  evening_ritual: 'Evening reflection routine',
+  in_person: 'In person',
+  online: 'Online',
+  both: 'Online and in person',
+  moderately_severe: 'Moderately severe',
+};
+
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+  });
+}
+
+function human(value: unknown): string {
+  if (value === null || value === undefined) return '';
+  const raw = String(value).trim();
+  if (!raw) return '';
+  const key = raw.toLowerCase();
+  if (LABELS[key]) return LABELS[key];
+  return raw
+    .replace(/[_-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function humanList(values: unknown): string[] {
+  if (!Array.isArray(values)) return [];
+  return values.map(human).filter(Boolean);
+}
+
+function compactText(value: unknown, max = 280): string {
+  const text = typeof value === 'string' ? value.trim() : '';
+  if (!text) return '';
+  return text.length > max ? `${text.slice(0, max).trim()}…` : text;
+}
+
+function dateOnly(value: string | null | undefined): string {
+  if (!value) return 'Unknown date';
+  return new Date(value).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+}
+
+function avg(values: number[]): string {
+  if (!values.length) return 'Not enough data';
+  return (values.reduce((a, b) => a + b, 0) / values.length).toFixed(1);
+}
+
+function trend(values: number[], inverted = false): string {
+  if (values.length < 4) return 'Not enough data';
+  const midpoint = Math.floor(values.length / 2);
+  const early = values.slice(0, midpoint);
+  const recent = values.slice(midpoint);
+  const delta = Number(avg(recent)) - Number(avg(early));
+  if (Math.abs(delta) < 0.4) return 'Stable';
+  if (delta > 0) return inverted ? 'Increasing concern' : 'Improving';
+  return inverted ? 'Easing' : 'Declining';
+}
+
 Deno.serve(async (req) => {
-  if (req.method === 'OPTIONS') {
-    return new Response(null, { headers: corsHeaders });
-  }
+  if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
   try {
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-    const supabaseKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+    const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const lovableApiKey = Deno.env.get('LOVABLE_API_KEY')!;
+    if (!lovableApiKey) return json({ error: 'AI is not configured' }, 500);
 
-    const supabase = createClient(supabaseUrl, supabaseKey);
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader?.startsWith('Bearer ')) return json({ error: 'Unauthorized' }, 401);
+    const token = authHeader.replace('Bearer ', '');
 
-    const fullAuthHeader = req.headers.get('Authorization');
-    if (!fullAuthHeader?.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    }
-    const token = fullAuthHeader.replace('Bearer ', '');
-
-    // Use getClaims() for local JWT validation (works with Lovable Cloud ES256 JWTs)
-    const anonClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
-      global: { headers: { Authorization: fullAuthHeader } },
+    const userClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
+      global: { headers: { Authorization: authHeader } },
       auth: { persistSession: false },
     });
-    const { data: claimsData, error: claimsError } = await anonClient.auth.getClaims(token);
-    if (claimsError || !claimsData?.claims) {
-      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    }
-    const userId = claimsData.claims.sub;
+    const { data: userData, error: userError } = await userClient.auth.getUser(token);
+    if (userError || !userData?.user?.id) return json({ error: 'Unauthorized' }, 401);
+    const therapistId = userData.user.id;
 
-    // Per-user + per-IP rate limit
-    const gspIp = ipPrefixFromRequest(req);
-    const gspRlUser = await checkRateLimit(`generate-session-prep:user:${userId}`, 10, 60);
-    const gspRlIp = await checkRateLimit(`generate-session-prep:ip:${gspIp}`, 40, 60);
-    if (!gspRlUser.allowed || !gspRlIp.allowed) {
-      return new Response(JSON.stringify({ error: 'Too many requests.' }), {
-        status: 429,
-        headers: {
-          ...corsHeaders, 'Content-Type': 'application/json',
-          'Retry-After': String(Math.max(gspRlUser.retryAfter, gspRlIp.retryAfter)),
-        },
-      });
+    const ip = ipPrefixFromRequest(req);
+    const rlUser = await checkRateLimit(`generate-session-prep:user:${therapistId}`, 10, 60);
+    const rlIp = await checkRateLimit(`generate-session-prep:ip:${ip}`, 40, 60);
+    if (!rlUser.allowed || !rlIp.allowed) {
+      return json({ error: 'Too many requests.' }, 429);
     }
 
-    const { clientId } = await req.json();
+    const body = await req.json().catch(() => ({}));
+    const clientId = typeof body.clientId === 'string' ? body.clientId : '';
+    if (!clientId) return json({ error: 'Client ID required' }, 400);
 
-    if (!clientId) {
-      return new Response(JSON.stringify({ error: 'Client ID required' }), {
-        status: 400,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    }
+    const supabase = createClient(supabaseUrl, serviceKey);
 
-    // Verify therapist-client relationship (supports both internal and external clients)
-    let relationship: any = null;
-    
-    // Try internal client first
-    const { data: internalRel } = await supabase
+    const { data: relationship } = await supabase
       .from('therapist_clients')
-      .select('id, settings, client_user_id, external_client_id')
-      .eq('therapist_user_id', userId)
-      .eq('client_user_id', clientId)
+      .select('id, settings, client_user_id, external_client_id, connected_at')
+      .eq('therapist_user_id', therapistId)
+      .or(`client_user_id.eq.${clientId},external_client_id.eq.${clientId}`)
       .eq('status', 'active')
       .maybeSingle();
 
-    if (internalRel) {
-      relationship = internalRel;
-    } else {
-      // Try external client (clientId might be external_client_id)
-      const { data: externalRel } = await supabase
-        .from('therapist_clients')
-        .select('id, settings, client_user_id, external_client_id')
-        .eq('therapist_user_id', userId)
-        .eq('external_client_id', clientId)
-        .eq('status', 'active')
-        .maybeSingle();
-      
-      if (externalRel) {
-        relationship = externalRel;
-      }
-    }
+    if (!relationship) return json({ error: 'Access denied' }, 403);
 
-    if (!relationship) {
-      return new Response(JSON.stringify({ error: 'Access denied' }), {
-        status: 403,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    }
+    const isExternal = !!relationship.external_client_id;
+    const effectiveClientId = isExternal ? relationship.external_client_id : relationship.client_user_id;
+    const since = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
 
-    const isExternalClient = !!relationship.external_client_id;
-
-    // Fetch client data in parallel. skip user-specific tables for external clients
     let profile: any = null;
     let checkIns: any[] = [];
-    let assignments: any[] = [];
-    let progress: any[] = [];
-    let completions: any[] = [];
+    let reflections: any[] = [];
+    let moments: any[] = [];
+    let tools: any[] = [];
+    let assessments: any[] = [];
     let riskFlags: any[] = [];
-    let sessionNotes: any[] = [];
+    let safeguarding: any[] = [];
 
-    if (isExternalClient) {
-      // External client: only fetch external_clients record and session notes
-      const [externalProfileResult, sessionNotesResult] = await Promise.all([
-        supabase.from('external_clients').select('display_name, notes').eq('id', clientId).single(),
-        supabase.from('therapist_session_notes' as any).select('note_type, content, session_date').eq('therapist_id', userId).eq('client_id', relationship.id).order('session_date', { ascending: false }).limit(3),
-      ]);
-      profile = externalProfileResult.data ? { nickname: externalProfileResult.data.display_name, notes: externalProfileResult.data.notes } : null;
-      sessionNotes = sessionNotesResult.data || [];
+    const [assignmentsRes, notesRes, sessionsRes] = await Promise.all([
+      supabase.from('therapist_assignments').select('title, status, assignment_type, instructions, due_date, created_at, completed_at, client_notes').eq('therapist_id', therapistId).eq('client_id', effectiveClientId).order('created_at', { ascending: false }).limit(30),
+      supabase.from('therapist_session_notes' as any).select('note_type, session_date, content, note_content, key_themes, action_items, next_session_focus, created_at').eq('therapist_id', therapistId).eq('client_id', effectiveClientId).order('session_date', { ascending: false }).limit(8),
+      supabase.from('therapist_client_video_sessions' as any).select('scheduled_for, status, notes').eq('therapist_client_id', relationship.id).order('scheduled_for', { ascending: false }).limit(8),
+    ]);
+
+    if (isExternal) {
+      const { data } = await supabase.from('external_clients').select('display_name, notes, email').eq('id', effectiveClientId).maybeSingle();
+      profile = data ? { nickname: data.display_name, notes: data.notes, email: data.email } : null;
     } else {
-      const [
-        profileResult,
-        checkInsResult,
-        assignmentsResult,
-        progressResult,
-        completionsResult,
-        riskFlagsResult,
-        sessionNotesResult,
-      ] = await Promise.all([
-        supabase.from('profiles').select('nickname, onboarding_goals, support_goals, coping_patterns').eq('id', clientId).single(),
-        supabase.from('check_ins').select('mood_int, stress_int, feeling_tags, reflection_text, created_at').eq('user_id', clientId).order('created_at', { ascending: false }).limit(14),
-        supabase.from('therapist_assignments').select('title, status, assignment_type, created_at').eq('therapist_id', userId).eq('client_id', clientId).order('created_at', { ascending: false }).limit(10),
-        supabase.from('user_track_progress').select('track_id, is_active, pacing_mode').eq('user_id', clientId),
-        supabase.from('module_completions').select('module_id, completed_at').eq('user_id', clientId).order('completed_at', { ascending: false }).limit(10),
-        supabase.from('risk_flags').select('reason, created_at').eq('user_id', clientId).eq('resolved', false),
-        supabase.from('therapist_session_notes' as any).select('note_type, content, session_date').eq('therapist_id', userId).eq('client_id', clientId).order('session_date', { ascending: false }).limit(3),
+      const [profileRes, checkInsRes, reflectionsRes, momentsRes, toolsRes, assessmentsRes, riskRes, safeRes] = await Promise.all([
+        supabase.from('profiles').select('nickname, onboarding_goals, support_goals, coping_patterns, energy_level, intensity_level, country, timezone').eq('id', effectiveClientId).maybeSingle(),
+        supabase.from('check_ins').select('mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, mood_words, body_zones, opening_answer, one_sentence, reflection, reflection_text, free_text, prompt_response, helped_response, additional_notes, next_steps, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(90),
+        supabase.from('reflections').select('title, q1, a1, q2, a2, created_at').eq('user_id', effectiveClientId).eq('shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(40),
+        supabase.from('captured_moments').select('kind, text, audio_transcript, source, created_at').eq('user_id', effectiveClientId).eq('is_shared_with_therapist', true).gte('created_at', since).order('created_at', { ascending: true }).limit(50),
+        supabase.from('user_tool_entries').select('tool_type, entry_data, created_at').eq('user_id', effectiveClientId).gte('created_at', since).order('created_at', { ascending: true }).limit(60),
+        supabase.from('clinical_assessments').select('assessment_type, total_score, severity, created_at').eq('user_id', effectiveClientId).gte('created_at', since).order('created_at', { ascending: true }).limit(30),
+        supabase.from('risk_flags').select('reason, resolved, created_at').eq('user_id', effectiveClientId).order('created_at', { ascending: false }).limit(20),
+        supabase.from('safeguarding_alerts').select('source, note, reviewed_at, created_at').eq('client_user_id', effectiveClientId).eq('therapist_user_id', therapistId).order('created_at', { ascending: false }).limit(20),
       ]);
-      profile = profileResult.data;
-      checkIns = checkInsResult.data || [];
-      assignments = assignmentsResult.data || [];
-      progress = progressResult.data || [];
-      completions = completionsResult.data || [];
-      riskFlags = riskFlagsResult.data || [];
-      sessionNotes = sessionNotesResult.data || [];
+      profile = profileRes.data;
+      checkIns = checkInsRes.data || [];
+      reflections = reflectionsRes.data || [];
+      moments = momentsRes.data || [];
+      tools = toolsRes.data || [];
+      assessments = assessmentsRes.data || [];
+      riskFlags = riskRes.data || [];
+      safeguarding = safeRes.data || [];
     }
 
-    // Get custom label from therapist's settings
-    const customLabel = (relationship.settings as any)?.custom_label;
+    const assignments = assignmentsRes.data || [];
+    const notes = notesRes.data || [];
+    const sessions = sessionsRes.data || [];
+    const lastCompletedSession = sessions.find((s: any) => ['completed', 'ended'].includes(String(s.status))) || sessions.find((s: any) => new Date(s.scheduled_for) < new Date());
+    const sinceLastSession = lastCompletedSession?.scheduled_for || relationship.connected_at || since;
 
-    // Calculate mood stats
-    const moodValues = checkIns.map(c => c.mood_int);
-    const stressValues = checkIns.map(c => c.stress_int);
-    const avgMood = moodValues.length > 0 ? (moodValues.reduce((a, b) => a + b, 0) / moodValues.length).toFixed(1) : 'N/A';
-    const avgStress = stressValues.length > 0 ? (stressValues.reduce((a, b) => a + b, 0) / stressValues.length).toFixed(1) : 'N/A';
-
-    let moodTrend = 'stable';
-    if (moodValues.length >= 6) {
-      const recent = moodValues.slice(0, 3);
-      const older = moodValues.slice(3, 6);
-      const recentAvg = recent.reduce((a, b) => a + b, 0) / recent.length;
-      const olderAvg = older.reduce((a, b) => a + b, 0) / older.length;
-      if (recentAvg - olderAvg > 0.5) moodTrend = 'improving ↑';
-      else if (olderAvg - recentAvg > 0.5) moodTrend = 'declining ↓';
-    }
-
-    // Collect feeling tags
-    const allTags = checkIns.flatMap(c => c.feeling_tags || []);
-    const tagCounts = allTags.reduce((acc: Record<string, number>, tag: string) => {
+    const recentCheckIns = checkIns.filter((c) => new Date(c.created_at) >= new Date(sinceLastSession));
+    const moodValues = checkIns.map((c) => Number(c.mood_int)).filter(Number.isFinite);
+    const stressValues = checkIns.map((c) => Number(c.stress_int)).filter(Number.isFinite);
+    const sleepValues = checkIns.map((c) => Number(c.sleep_quality_int)).filter(Number.isFinite);
+    const energyValues = checkIns.map((c) => Number(c.energy_level_int)).filter(Number.isFinite);
+    const allTags = checkIns.flatMap((c) => humanList([...(c.feeling_tags || []), ...(c.mood_words || [])]));
+    const tagCounts = allTags.reduce((acc: Record<string, number>, tag) => {
       acc[tag] = (acc[tag] || 0) + 1;
       return acc;
-    }, {} as Record<string, number>);
-    const topTags = Object.entries(tagCounts)
-      .sort((a, b) => (b[1] as number) - (a[1] as number))
-      .slice(0, 5)
-      .map(([tag, count]) => `${tag} (${count}x)`);
+    }, {});
+    const topTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 12).map(([tag, count]) => `${tag} (${count})`);
 
-    const reflections = checkIns
-      .filter(c => c.reflection_text)
-      .slice(0, 3)
-      .map(c => `"${c.reflection_text}"`);
+    const carryingEntries = checkIns
+      .map((c) => ({ date: c.created_at, text: compactText(c.opening_answer || c.one_sentence || c.reflection || c.reflection_text || c.free_text || c.prompt_response, 360) }))
+      .filter((x) => x.text)
+      .slice(-35);
 
-    const pendingAssignments = assignments.filter(a => a.status !== 'completed');
-    const completedAssignments = assignments.filter(a => a.status === 'completed');
+    const reflectionEntries = reflections.map((r) => ({
+      date: r.created_at,
+      title: compactText(r.title, 80),
+      text: [r.q1, r.a1, r.q2, r.a2].map((v) => compactText(v, 220)).filter(Boolean).join(' | '),
+    })).filter((r) => r.text).slice(-25);
 
-    const recentNotesSummary = (sessionNotes as any[]).slice(0, 2).map(n =>
-      `[${n.note_type || 'note'} on ${n.session_date || 'unknown date'}]: ${(n.content || '').slice(0, 150)}...`
-    );
+    const journalEntries = moments.map((m) => ({
+      date: m.created_at,
+      source: human(m.source || m.kind),
+      text: compactText(m.text || m.audio_transcript, 300),
+    })).filter((m) => m.text).slice(-30);
 
-    const clientLabel = customLabel || profile?.nickname || 'Client';
+    const toolEntries = tools.map((t) => ({
+      date: t.created_at,
+      tool: human(t.tool_type),
+      data: compactText(JSON.stringify(t.entry_data || {}).replace(/[{}"\[\]]/g, ' '), 260),
+    })).slice(-30);
 
-    const systemPrompt = `You are a clinical AI assistant helping therapists prepare for sessions. 
-Produce a concise, structured session prep note. Be warm, clinically precise, and actionable.
-Output EXACTLY this structure with these numbered headings:
+    const clinicalTimeline = [
+      ...recentCheckIns.map((c) => ({ date: c.created_at, event: `Check-in: mood ${c.mood_int}/10, stress ${c.stress_int}/10${c.sleep_quality_int ? `, sleep ${c.sleep_quality_int}/5` : ''}${c.energy_level_int ? `, energy ${c.energy_level_int}/5` : ''}. ${compactText(c.one_sentence || c.reflection_text || c.free_text, 160)}` })),
+      ...journalEntries.filter((j) => new Date(j.date) >= new Date(sinceLastSession)).map((j) => ({ date: j.date, event: `${j.source}: ${j.text}` })),
+      ...toolEntries.filter((t) => new Date(t.date) >= new Date(sinceLastSession)).map((t) => ({ date: t.date, event: `Used ${t.tool}. ${t.data}` })),
+      ...assignments.filter((a: any) => new Date(a.created_at) >= new Date(sinceLastSession)).map((a: any) => ({ date: a.created_at, event: `Assignment ${human(a.status)}: ${a.title}` })),
+    ].sort((a, b) => +new Date(a.date) - +new Date(b.date)).slice(-25);
 
-1. **Quick Overview**
-2. **Key Patterns & Trends**  
-3. **Suggested Discussion Points**
-4. **Progress & Strengths**
-5. **Areas Needing Attention**
+    const dataset = {
+      client: {
+        name: (relationship.settings as any)?.custom_label || profile?.nickname || 'Client',
+        goals: [...humanList(profile?.onboarding_goals), ...humanList(profile?.support_goals)],
+        copingPatterns: humanList(profile?.coping_patterns),
+        profileNotes: compactText(profile?.notes, 500),
+      },
+      measurementSummary: {
+        checkInCount90Days: checkIns.length,
+        checkInsSinceLastSession: recentCheckIns.length,
+        averageMood: avg(moodValues),
+        averageStress: avg(stressValues),
+        averageSleep: avg(sleepValues),
+        averageEnergy: avg(energyValues),
+        moodTrend: trend(moodValues),
+        stressTrend: trend(stressValues, true),
+        sleepTrend: trend(sleepValues),
+        energyTrend: trend(energyValues),
+        dominantEmotionWords: topTags,
+        assessments: assessments.map((a) => `${human(a.assessment_type)} ${a.total_score} (${human(a.severity)}) on ${dateOnly(a.created_at)}`),
+      },
+      carryingEntries,
+      reflectionEntries,
+      journalEntries,
+      therapeuticToolEntries: toolEntries,
+      assignments: assignments.map((a: any) => `${a.title} — ${human(a.status)} (${human(a.assignment_type)})${a.client_notes ? `; client note: ${compactText(a.client_notes, 160)}` : ''}`).slice(0, 25),
+      priorTherapistNotes: notes.map((n: any) => `${dateOnly(n.session_date || n.created_at)} ${human(n.note_type)}: ${compactText(n.content || n.note_content || n.next_session_focus, 320)}`).filter(Boolean),
+      risk: {
+        activeRiskFlags: riskFlags.filter((f) => !f.resolved).map((f) => `${dateOnly(f.created_at)}: ${human(f.reason)}`),
+        recentResolvedRiskFlags: riskFlags.filter((f) => f.resolved).slice(0, 6).map((f) => `${dateOnly(f.created_at)}: ${human(f.reason)}`),
+        safeguardingAlerts: safeguarding.map((s) => `${dateOnly(s.created_at)} ${human(s.source)}: ${compactText(s.note, 180)}${s.reviewed_at ? ' (reviewed)' : ' (not reviewed)'}`),
+      },
+      clinicalTimeline: clinicalTimeline.map((e) => `${dateOnly(e.date)} — ${e.event}`),
+    };
 
-Keep each section to 2-4 bullet points. Total under 500 words. Use bullet points (- ) for each item.`;
+    const systemPrompt = `You are a senior clinical assistant preparing a therapist for a session.
 
-    const userPrompt = `Generate session prep for: ${clientLabel}
+You do not diagnose. You do not replace therapist judgement. You synthesise client-entered Theralink data into a practical clinical briefing.
 
-**Therapeutic Context:**
-- Goals: ${(profile?.onboarding_goals || profile?.support_goals || []).join(', ') || 'Not specified'}
-- Coping patterns: ${(profile?.coping_patterns || []).join(', ') || 'None recorded'}
+Critical formatting rules:
+- Use only human-friendly clinical language.
+- Never show raw internal identifiers, slugs, enum values, database values, snake_case, variable names, or JSON keys.
+- If an internal value appears in the data, translate it into natural language.
+- Be specific to the evidence. Do not invent events.
+- If evidence is limited, say so and lower confidence.
+- Use concise bullets under each heading.
 
-**Recent Check-ins (last 2 weeks, ${checkIns.length} total):**
-- Average mood: ${avgMood}/10 | Average stress: ${avgStress}/10
-- Mood trend: ${moodTrend}
-- Dominant feelings: ${topTags.join(', ') || 'None recorded'}
-- Recent reflections:
-${reflections.length > 0 ? reflections.join('\n') : '  None shared recently'}
+Output exactly these headings:
+1. Client Overview
+2. Emotional Timeline
+3. What They’re Carrying
+4. Reflection Summary
+5. Journaling Insights
+6. Behavioural Patterns
+7. Trigger Analysis
+8. Protective Factors
+9. Progress Since Last Session
+10. Suggested Session Agenda
+11. Clinical Timeline
+12. Flags
+13. AI Confidence
+14. Clinical Reminder`;
 
-**Assignments:**
-- Pending: ${pendingAssignments.length} | Completed: ${completedAssignments.length}
-- Active learning tracks: ${progress.filter(p => p.is_active).length}
-- Module completions (recent): ${completions.length}
+    const userPrompt = `Prepare the session briefing from this dataset. Keep it clinically useful and avoid generic filler.
 
-**Previous Session Notes:**
-${recentNotesSummary.length > 0 ? recentNotesSummary.join('\n') : 'No notes on record'}
-
-${riskFlags.length > 0 ? `**⚠️ ACTIVE RISK FLAGS (${riskFlags.length}):**\n${riskFlags.map(f => `- ${f.reason}`).join('\n')}` : '**Safety:** No active risk flags'}`;
+Dataset:
+${JSON.stringify(dataset, null, 2)}`;
 
     const aiResponse = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${lovableApiKey}`,
+        'Lovable-API-Key': lovableApiKey,
       },
       body: JSON.stringify({
-        model: 'google/gemini-2.5-flash',
+        model: 'openai/gpt-5.5',
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt },
         ],
-        max_tokens: 1000,
-        temperature: 0.6,
+        max_tokens: 3500,
+        temperature: 0.25,
       }),
     });
 
     if (!aiResponse.ok) {
-      console.error('AI API error:', await aiResponse.text());
-      throw new Error('Failed to generate session prep');
+      const details = await aiResponse.text();
+      console.error('AI API error:', details);
+      return json({ error: 'Failed to generate session prep', details }, 502);
     }
 
     const aiData = await aiResponse.json();
-    const summary = aiData.choices?.[0]?.message?.content || 'Unable to generate summary';
+    const summary = aiData.choices?.[0]?.message?.content || 'Unable to generate clinical briefing.';
 
-    // Audit log
     await supabase.from('audit_logs').insert({
       table_name: 'therapist_session_prep',
       operation: 'GENERATE',
-      record_id: clientId,
-      user_id: userId,
-      details: { clientId, timestamp: new Date().toISOString() },
+      record_id: effectiveClientId,
+      user_id: therapistId,
+      details: { clientId: effectiveClientId, relationshipId: relationship.id, timestamp: new Date().toISOString() },
     });
 
-    return new Response(JSON.stringify({ summary }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return json({ summary, generatedAt: new Date().toISOString() });
   } catch (error) {
     console.error('Error generating session prep:', error);
-    return new Response(JSON.stringify({ error: 'Internal server error' }), {
-      status: 500,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-    });
+    return json({ error: 'Internal server error' }, 500);
   }
 });

@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { formatFeelingTag } from '@/lib/checkin/tagLabels';
 
 interface CheckInRow {
   id: string;
@@ -193,7 +194,7 @@ export function PreSessionDigest({ clientId, hasNextSession }: PreSessionDigestP
           <div className="flex flex-wrap gap-1.5">
             {summary.topTags.map(([tag, count]) => (
               <Badge key={tag} variant="secondary" className="text-[10px] px-2 py-0 h-5">
-                {tag} ×{count}
+                {formatFeelingTag(tag)} ×{count}
               </Badge>
             ))}
           </div>

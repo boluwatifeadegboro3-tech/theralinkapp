@@ -2,6 +2,7 @@
 // Used in every therapist-facing surface so tag pills read like
 // human intent, not internal keys.
 const KNOWN: Record<string, { label: string; emoji?: string }> = {
+  calm_my_body: { label: 'Reducing physical symptoms of stress', emoji: '🌿' },
   calm_body: { label: 'Calming my body', emoji: '🌿' },
   make_sense: { label: 'Making sense of my thoughts', emoji: '🧠' },
   be_heard: { label: 'Wanting to be heard', emoji: '💬' },

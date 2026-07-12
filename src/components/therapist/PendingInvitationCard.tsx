@@ -24,6 +24,14 @@ interface Props {
 export function PendingInvitationCard({ invitation, onChanged }: Props) {
   const [busy, setBusy] = useState<'cancel' | 'resend' | null>(null);
   const expired = isPast(new Date(invitation.expires_at));
+  const effectiveStatus = invitation.status === 'pending' && expired ? 'expired' : invitation.status;
+  const statusLabel: Record<string, string> = {
+    pending: 'Awaiting response',
+    accepted: 'Accepted',
+    declined: 'Declined',
+    expired: 'Expired',
+    cancelled: 'Cancelled',
+  };
 
   const handleCancel = async () => {
     setBusy('cancel');
@@ -82,29 +90,33 @@ export function PendingInvitationCard({ invitation, onChanged }: Props) {
             </div>
           </div>
           <div className="flex items-center gap-1 shrink-0">
-            <Badge variant={expired ? 'destructive' : 'secondary'}>
-              {expired ? 'Expired' : 'Awaiting response'}
+            <Badge variant={effectiveStatus === 'expired' ? 'destructive' : effectiveStatus === 'accepted' ? 'default' : 'secondary'}>
+              {statusLabel[effectiveStatus] || effectiveStatus}
             </Badge>
-            <Button
-              size="sm"
-              variant="ghost"
-              className="h-7 w-7 p-0"
-              disabled={busy !== null}
-              onClick={handleResend}
-              title="Resend invitation"
-            >
-              <Send className="h-4 w-4" />
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              className="h-7 w-7 p-0 text-muted-foreground hover:text-destructive"
-              disabled={busy !== null}
-              onClick={handleCancel}
-              title="Cancel invitation"
-            >
-              <X className="h-4 w-4" />
-            </Button>
+            {invitation.status === 'pending' && (
+              <>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="h-7 w-7 p-0"
+                  disabled={busy !== null}
+                  onClick={handleResend}
+                  title="Resend invitation"
+                >
+                  <Send className="h-4 w-4" />
+                </Button>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="h-7 w-7 p-0 text-muted-foreground hover:text-destructive"
+                  disabled={busy !== null}
+                  onClick={handleCancel}
+                  title="Cancel invitation"
+                >
+                  <X className="h-4 w-4" />
+                </Button>
+              </>
+            )}
           </div>
         </div>
       </CardContent>
