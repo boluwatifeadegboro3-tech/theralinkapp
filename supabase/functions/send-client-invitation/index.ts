@@ -63,6 +63,14 @@ Deno.serve(async (req) => {
 
     const admin = createClient(supabaseUrl, serviceKey)
 
+    const [{ data: therapistRole }, { data: adminRole }, { data: roleProfile }] = await Promise.all([
+      admin.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'therapist').maybeSingle(),
+      admin.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'admin').maybeSingle(),
+      admin.from('profiles').select('intent_role, therapist_bio, professional_title').eq('id', user.id).maybeSingle(),
+    ])
+    const isTherapist = !!therapistRole || !!adminRole || (roleProfile as any)?.intent_role === 'therapist' || !!(roleProfile as any)?.therapist_bio || !!(roleProfile as any)?.professional_title
+    if (!isTherapist) return json({ error: 'forbidden' }, 403)
+
     // Therapist metadata
     const { data: therapistProfile } = await admin
       .from('profiles')
@@ -165,6 +173,7 @@ Deno.serve(async (req) => {
       invitationId: inserted.id,
       status: 'pending',
       matchedExistingUser: !!invitedUserId,
+      emailSent: !emailErr,
       inviteUrl,
       expiresAt: inserted.expires_at,
     })
