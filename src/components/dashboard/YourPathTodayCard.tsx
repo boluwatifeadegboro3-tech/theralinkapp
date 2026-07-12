@@ -414,11 +414,17 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 {focus.opening_line}
               </p>
             )}
+            {focus?.pattern_line && (
+              <p className="text-[12px] mt-1 leading-snug italic" style={{ color: SAGE }}>
+                {focus.pattern_line}
+              </p>
+            )}
             {focus?.carry_context?.continuity_note && (
               <p className="text-[12px] mt-1 leading-snug italic" style={{ color: SAGE }}>
                 {focus.carry_context.continuity_note}
               </p>
             )}
+
           </div>
         </div>
       </div>
@@ -454,15 +460,16 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         {steps.map((s, idx) => {
           const done = isDone(idx, s.when);
           const safeTool = coerceTool(s.instruction, s.tool);
-          const canonicalRoute = TOOL_ROUTE[safeTool];
-          const hasRoute = !!canonicalRoute && canonicalRoute !== 'none';
+          const rawRoute = TOOL_ROUTE[safeTool];
+          // Never render a dead row: if the tool routes to "none", fall back to journal.
+          const canonicalRoute = !rawRoute || rawRoute === 'none' ? '/journal/new' : rawRoute;
+          const hasRoute = true;
           return (
             <li key={`${s.when}-${idx}`}>
               <button
                 type="button"
                 onClick={() => {
                   markComplete(idx, s.when, safeTool);
-                  if (!hasRoute) return;
                   // Pass slot context to Thera so the chat opens continuing this focus step.
                   if (safeTool === 'thera_ai') {
                     const slotKey = s.when === 'Right now'
@@ -475,6 +482,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     navigate(canonicalRoute);
                   }
                 }}
+
                 className="tap w-full flex items-center gap-3 text-left rounded-xl px-3 py-3 transition-colors"
                 style={{
                   background: done

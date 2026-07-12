@@ -1,101 +1,112 @@
-## Overview
+# Rebuild Today's Focus
 
-Three related workstreams: (1) redesign the onboarding tour as a role-aware, interactive walkthrough, (2) build a full Connections system with pending/accepted/declined/history + email + in-app + dashboard notifications on both sides, (3) expand the therapist profile with required/optional fields, drafts, a completeness score, and directory-visibility gating.
+Today's Focus already exists (edge function `generate-todays-focus`, hook `useTodaysDailyFocus`, card `YourPathTodayCard`). This rewrites the *logic* — what it reads, how it decides, what it outputs, and how it renders — to satisfy the seven rules.
 
----
-
-## 1. Role-aware interactive tour
-
-Replace `src/components/onboarding/AppTour.tsx` with a new spotlight-style walkthrough.
-
-**Client tour (5 steps):**
-1. Welcome to TheraLink — secure mental health platform, supports wellbeing in or out of therapy.
-2. Start here — spotlight the Home tab, explains check-in + Today's Focus + personalised guidance.
-3. Where to go — decision guide with tappable rows spotlighting: Thera, Reflections, Progress, Find a Therapist, Connections.
-4. Your privacy — private by default; therapists only see what you explicitly share.
-5. You're ready — single CTA "Start my first check-in" → navigates to `/checkin`.
-
-**Therapist tour (5 steps):** Dashboard → Inviting clients → Reviewing shared reflections → Managing clients → Profile & Settings. Each step spotlights the matching nav item in the therapist shell.
-
-**Mechanics:**
-- New `SpotlightTour` component: full-screen dim overlay with a cut-out (SVG mask) around a target element resolved via `data-tour` attribute; auto-scrolls target into view; animated tooltip card with title/body/CTA/skip; keyboard + swipe navigation.
-- Add `data-tour="home|thera|reflections|progress|find-therapist|connections|profile"` on the client nav items, and `data-tour="dashboard|invite-clients|shared-reflections|clients|profile-settings"` on the therapist nav.
-- Role detection via `useAuth().profile.role` picks the correct step array. Stored keys: `theralink_tour_client_seen`, `theralink_tour_therapist_seen`.
-- Trigger conditions unchanged (new users, once per role).
+No schema changes needed: `daily_focus` already stores `theme`, `opening_line`, `steps`, `completions`, `carry_context`. Existing 7‑day history query is already in place; the change is in prompt, deterministic post‑processing, and card display.
 
 ---
 
-## 2. Connections system (both sides)
+## 1. Edge function `generate-todays-focus` — rewrite the brain
 
-### 2a. New page `/connections` (client)
+**Yesterday signal (Rule 1 + 4)**
+- Query the single most recent `check_ins` row (any age, not just 24h) and derive `yesterday_mood_int` when its calendar day is `today − 1` in the user's local date.
+- Compute 7‑day pattern: mood trend (declining ≥5d / improving ≥5d), checked‑in‑every‑day, no‑checkin‑in‑3d.
+- Feed a new `yesterday_signal` block into the prompt: `{ tier: 'low'|'mid'|'good'|'none', pattern: 'declining'|'improving'|'consistent'|'absent'|null }`.
 
-Tabs: **Pending · Connected · Declined · History**.
+**Opening‑line contract (Rule 1)**
+- Prompt lists the exact banks from the user's message for low/mid/good and the life_context fallback.
+- The model must pick or lightly vary one, never invent a generic one.
+- Server-side validator: if `yesterday_signal.tier !== 'none'` and the opening line does not reference yesterday/this week/pattern (regex on `yesterday|this week|last few|something shifted|carried|steady`), **retry once**, then deterministically prepend the matching bank line.
+- Keep existing banned patterns; extend with the "has been part of" family already covered.
 
-- **Pending** — merges outgoing requests (from client → therapist, status `pending`) and incoming invitations (from therapist → client, status `pending`). Each row shows initiator, therapist/client info, date. Actions: **Cancel** (outgoing), **Accept / Decline** (incoming).
-- **Connected** — active therapists. Actions: View profile, Share/Stop sharing reflections toggle, Disconnect.
-- **Declined** — declined by either party, read-only.
-- **History** — audit log of status changes.
+**Every step routes to a real tool (Rule 2)**
+- Restrict `tool` enum to `journal | breathe | ground | reflect | thera_ai | ritual | moment`. Remove `none` from acceptable outputs (still tolerated in validator, then re-mapped).
+- Server post‑processing: after `validateFocus`, for each step run a coercion pass (already exists on the client — move canonical logic to the function and keep client one as a defense):
+  - `none` → coerce by verbs in instruction to `journal`/`breathe`/`ground`/`reflect`/`thera_ai`/`ritual`.
+  - If still `none`, rewrite the step from a small deterministic bank tied to life_context + slot.
+- Route map is authoritative on both client and server; add a single shared constant duplicated (edge functions can't import from `src/`).
 
-Dashboard card `<ConnectionsCard>` appears only when the client has any pending item; links to `/connections`.
+**7‑day no‑repeat (Rule 3)**
+- Existing history query is fine. Strengthen diversity rule text with the exact wording from the user's brief.
+- Post‑validation enforcement: reject if
+  - `theme` (case-insensitive) matches any of last 3 days, OR
+  - `steps.map(tool)` equals yesterday's tool triple, OR
+  - `opening_line` normalised (lowercase, punctuation stripped) matches any of last 3, OR
+  - any `instruction` normalised matches any instruction from last 7.
+- On rejection, retry once with the specific violation quoted. If it still fails, deterministically mutate: swap the offending step from a bank keyed to `(life_context, slot, tool)` that isn't in the last‑7 set.
 
-### 2b. Therapist Dashboard "Session Requests / Connections" tab
+**Pattern lines (Rule 4)**
+- Add `pattern_line_hint` to context so model can weave into opening or a new `pattern_line` field.
+- No‑checkin ≥3d: force pattern signal to `null` and never mention absence.
 
-Sub-tabs: **Pending · Accepted · Declined · Cancelled · Expired**. Existing session-request UI is extended, not replaced. Accept/Decline updates status; connection only becomes Accepted after the *client* accepts a therapist-initiated invite (never auto-accepted on send).
+**Energy‑matched steps (Rule 5)**
+- Compute `energy_tier` from `avgMood` over last 3 days: `low` (<4), `stable` (4–7), `good` (>7 for 3+ days), `unknown`.
+- Prompt receives `energy_tier` with explicit rules:
+  - low → micro instructions, ≤12 words, no multi‑step; single verb; prefer `breathe`/`ground`/1‑word journal.
+  - stable → current behaviour, ≤22 words.
+  - good → may surface an unreached Moment; ≤22 words; slightly expansive verbs.
+  - unknown → treat as low.
+- Server enforces word cap per tier; if a step exceeds it, retry once, then truncate/replace from bank.
 
-### 2c. Data model
+**Win acknowledgement (Rule 6)**
+- Compute `completed_days_streak`: consecutive prior days (up to 7) where all three completions exist in `daily_focus`.
+- If `streak ≥ 5`, append (once) `"You've been showing up for yourself this week. That matters more than it sounds."` to `opening_line`.
+- If yesterday's row has 3 completions and today is fresh, prepend `"Yesterday's focus is done. Here's today's."` — this replaces the standard opening only when no `yesterday_signal.tier` mood line applies (mood takes priority).
+- Never emit numbers, "Day N", or streak counts.
 
-New table `public.connection_requests`:
-- `initiator_role` (`client` | `therapist`), `client_user_id`, `therapist_user_id`, `client_email` (nullable — for invites to non-users), `status` (`pending`/`accepted`/`declined`/`cancelled`/`expired`), `message`, `expires_at` (default `now() + 30 days`), `responded_at`, `initiated_at`, timestamps.
-- Unique partial index: one active pending row per (client, therapist) pair.
-- RLS: client sees rows where `client_user_id = auth.uid()` OR `client_email = auth.email()`; therapist sees rows where `therapist_user_id = auth.uid()`.
-- New `connection_history` table for the History tab (append-only status transitions).
-- Nightly `pg_cron` job flips overdue `pending` rows to `expired`.
-- On `accepted`, trigger inserts into existing `therapist_clients`.
+**Life_context lock (Rule 7)**
+- Compute a `life_context_frame`: `grief | burnout | anxiety | breakup | relationship | loneliness | work | generic` from `focus_areas + custom_focus_areas` using existing keyword map.
+- Prompt: "Every step must be consistent with `life_context_frame`. A grief user must never receive a burnout step" (verbatim from brief).
+- Post‑validation: if the coerced frame conflicts (heuristic keyword check on instructions), retry once, then fall back to `buildFallback` which is already frame‑aware.
 
-Existing `session_requests`, `client_invitations`, and `therapist_clients` tables are retained. A migration backfills `connection_requests` from them so nothing is lost.
-
-### 2d. Notifications & emails
-
-Whenever a request/invite is created, accepted, declined, cancelled, or expired:
-- Insert a `notifications` row with a `route` deep-link to `/connections?tab=…` (client) or `/therapist?tab=connections&…` (therapist).
-- Send a transactional email via existing `send-transactional-email` pipeline. New templates:
-  - `client-connection-request-received` (therapist → their client)
-  - `therapist-connection-invite-received` (therapist → prospective client, existing account)
-  - `therapist-connection-invite-external` (therapist → non-user, includes secure sign-up link that pre-attaches the invite)
-  - `connection-accepted`, `connection-declined`, `connection-cancelled`, `connection-expired` (both directions where relevant)
-- Resend action available on expired invitations for both sides.
-- External-user sign-up flow: token in URL → after account creation, edge function links pending invite to the new `user_id` so it appears under Pending.
-
----
-
-## 3. Therapist profile expansion
-
-### 3a. Required fields (must be complete before directory visibility & accepting new clients)
-
-Full name, professional headshot, professional title, registration/licence #, years of experience, specialties, modalities, languages, session formats (Online / In Person / Both), country, timezone, hourly rate + currency, professional bio (min 150 chars), "who I work best with", availability windows.
-
-### 3b. Optional fields
-
-Intro video, sliding-scale info, insurance accepted, education, professional memberships, website, social media, additional certifications, office address.
-
-### 3c. Draft + completeness
-
-- Add `profile_status` (`draft` | `published`) and `profile_completeness` (int 0–100) columns to `profiles`.
-- Server-side function recomputes completeness on update; visibility in `therapist_profiles_public` view is gated on all required fields present AND `profile_status = 'published'`.
-- Therapist settings page shows a **Profile Completeness** card: percentage + checklist of missing required items with jump-to-field links.
-- "Publish" button disabled until 100% of required fields are filled; explains what's missing.
-
-### 3d. Public therapist profile page updates
-
-Extend `TherapistProfilePage.tsx` to display all new fields with sensible sectioning (About, Credentials, Practice details, Availability, Fees, Extras). Preserves current design tokens.
+**Caching (unchanged intent, tightened)**
+- Per‑user per local date. Regenerate only on: `force`, new check‑in landed after cached row, focus areas edited, or a completion just arrived (existing behaviour).
+- No mid‑day regeneration otherwise.
 
 ---
 
-## Technical section
+## 2. Client hook `useTodaysDailyFocus` — no logic changes
 
-- **New files:** `src/components/onboarding/SpotlightTour.tsx`, `src/components/onboarding/clientTourSteps.ts`, `src/components/onboarding/therapistTourSteps.ts`, `src/pages/Connections.tsx`, `src/components/connections/{PendingTab,ConnectedTab,DeclinedTab,HistoryTab,ConnectionCard}.tsx`, `src/components/dashboard/ConnectionsCard.tsx`, `src/components/therapist/settings/ProfileCompletenessCard.tsx`, four new React Email templates under `supabase/functions/_shared/transactional-email-templates/`, edge functions `create-connection-request`, `respond-connection-request`, `cancel-connection-request`, `resend-connection-invite`, `link-invite-on-signup`, `expire-connections-cron`.
-- **Migrations:** create `connection_requests`, `connection_history`, backfill from `session_requests` + `client_invitations`, add `profile_status` + `profile_completeness` + new optional/required columns to `profiles`, update `therapist_profiles_public` view, add cron for expiry, add trigger to insert into `therapist_clients` on accept.
-- **Routing:** add `<Route path="/connections" …>` and add "Connections" to client bottom nav + desktop sidebar; add `data-tour` attributes on all nav items referenced by the tour.
-- **Existing UI touched:** Dashboard (mount `ConnectionsCard` conditionally), TherapistDashboard requests tab (add sub-tabs), TherapistProfilePage (render extra fields), TherapistOnboarding + Settings (new fields + completeness card), FindSupport / TherapistMarketplace request button (writes into new `connection_requests` table via edge function; keeps existing UX).
-- **Email registry** updated with the four new template names.
-- All deployed edge functions redeployed after changes.
+Already handles synchronous cache hydration, midnight rollover, completion optimistic update, silent refresh on check‑in event. Leave as is.
+
+---
+
+## 3. Card `YourPathTodayCard` — display rules
+
+- **Always expanded on home** — already is; explicitly remove any conditional that could collapse. Confirm no ancestor collapses it.
+- **Three steps visible immediately** — already the case.
+- **Each step tappable, opens correct tool** — already wired via `TOOL_ROUTE` + `coerceTool`. Add unit-like guard: if `canonicalRoute === 'none'`, replace with `/journal/new` (never render a dead row).
+- **Completed styling** — keep sage check + `line-through opacity-60`. Slight fade (opacity 0.7 on the row) — already close, tighten values.
+- **All three complete** — already shows sage‑pale card with exact copy `"You've done today's focus. See you tomorrow."` (matches brief).
+- **Midnight reset** — hook already ticks every 60s and re-hydrates for new local date.
+- **Pattern / win lines** — display `focus.carry_context.continuity_note` (already rendered) plus a new optional `focus.pattern_line` under the opening in the same sage italic style.
+- Remove the "Carrying" chip row from the front of steps? No — user did not ask; leave. Keep "Update what I'm carrying" pencil.
+
+---
+
+## 4. Files touched
+
+- `supabase/functions/generate-todays-focus/index.ts` — rewrite prompt + validator + deterministic banks + energy tier + streak + pattern detection + yesterday tier.
+- `src/components/dashboard/YourPathTodayCard.tsx` — render optional `pattern_line`, tighten completed fade, guarantee no dead‑route rows, ensure always expanded.
+- `src/hooks/useTodaysDailyFocus.ts` — extend `TodaysDailyFocus` type with optional `pattern_line: string | null`, pass through in `rowToFocus`.
+
+No DB migration. No new tables. No new routes.
+
+---
+
+## Technical notes
+
+- Instruction banks live inside the edge function as typed constants keyed by `(frame, slot, tool, energy_tier)`. Small (~40 lines).
+- Yesterday tier thresholds: 1–4 low, 5–6 mid, 7–10 good (per brief).
+- "Yesterday" is `today_local − 1` in user's local date (client passes `local_date`; function derives `yesterday_local` by subtracting one day from that string).
+- Streak query: single `select focus_date, completions from daily_focus where user_id and focus_date < today order desc limit 7`, count consecutive days from `today−1` down where `completions.length === 3`.
+- All new prompt fields are additive; existing legacy columns (`anchor`, `extension`, `title`, `prompt`, `cta_label`, `cta_route`, `category`, `source`) stay populated as today.
+
+---
+
+## Verification
+
+After shipping, I'll:
+1. Deploy the function (auto).
+2. Read the console + a synthetic call via `supabase.functions.invoke` from the browser to confirm valid JSON, correct tool routing, and word caps for each tier.
+3. Visually confirm the card shows opening line referencing yesterday when a same‑day check‑in exists, three tappable steps, and the completed state after marking all three.
