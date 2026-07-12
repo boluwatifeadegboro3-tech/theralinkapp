@@ -778,24 +778,28 @@ export default function TherapistSignup() {
                     <CardTitle className="flex items-center gap-2">
                       <User className="h-5 w-5 text-primary" /> About You
                     </CardTitle>
-                    <span className="text-xs text-muted-foreground">{aboutSubStep} / 5</span>
+                    <span className="text-xs text-muted-foreground">{aboutSubStep} / {TOTAL_SUBSTEPS}</span>
                   </div>
                   <CardDescription>
                     {aboutSubStep === 1 && 'Personal information'}
-                    {aboutSubStep === 2 && 'Professional licence details'}
-                    {aboutSubStep === 3 && 'Education & specialties'}
-                    {aboutSubStep === 4 && 'Your complete public profile'}
-                    {aboutSubStep === 5 && 'Supporting documents (optional)'}
+                    {aboutSubStep === 2 && 'Identity & verification (headshot + government ID)'}
+                    {aboutSubStep === 3 && 'Professional licence details'}
+                    {aboutSubStep === 4 && 'Specialties, modalities & who you work with'}
+                    {aboutSubStep === 5 && 'Public profile: bio, formats, availability, rate'}
+                    {aboutSubStep === 6 && 'Optional details — everything below is skippable'}
+                    {aboutSubStep === 7 && 'Supporting documents (optional)'}
                   </CardDescription>
                   {/* Sub-step pills */}
                   <div className="flex gap-1.5 pt-1">
                     {[
                       { n: 1, icon: User },
-                      { n: 2, icon: FileText },
-                      { n: 3, icon: GraduationCap },
-                      { n: 4, icon: Sparkles },
-                      { n: 5, icon: Paperclip },
-                    ].map(({ n, icon: Icon }) => (
+                      { n: 2, icon: IdCard },
+                      { n: 3, icon: FileText },
+                      { n: 4, icon: GraduationCap },
+                      { n: 5, icon: Sparkles },
+                      { n: 6, icon: Plus },
+                      { n: 7, icon: Paperclip },
+                    ].map(({ n }) => (
                       <div key={n} className={`h-1.5 flex-1 rounded-full transition-all ${
                         aboutSubStep >= n ? 'bg-primary' : 'bg-muted'
                       }`} />
