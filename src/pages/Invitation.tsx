@@ -229,8 +229,14 @@ export default function Invitation() {
           {ui.kind === 'login-required' && (
             <InviteHeader invite={ui.invite}>
               <p className="text-sm text-muted-foreground text-center">
-                Sign in or create a free Theralink account with{' '}
-                <span className="font-medium text-foreground">{ui.invite.invited_email}</span> to accept.
+                {ui.invite.invited_email ? (
+                  <>
+                    Sign in or create a free Theralink account with{' '}
+                    <span className="font-medium text-foreground">{ui.invite.invited_email}</span> to accept.
+                  </>
+                ) : (
+                  <>Sign in or create a free Theralink account to accept.</>
+                )}
               </p>
               <Button className="w-full" onClick={() => navigate(`/auth?redirect=/invite/${token}`)}>
                 Sign in or sign up
