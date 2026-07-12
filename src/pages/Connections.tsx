@@ -76,7 +76,7 @@ export default function Connections() {
     setLoading(true);
     const [{ data: reqs }, { data: invs }, { data: tcs }, { data: hist }] = await Promise.all([
       supabase.from('client_requests').select('*').eq('client_user_id', user.id).order('created_at', { ascending: false }),
-      (supabase as any).from('client_invitations').select('*').or(`invited_user_id.eq.${user.id}`).order('created_at', { ascending: false }),
+      (supabase as any).from('client_invitations').select('*').order('created_at', { ascending: false }),
       supabase.from('therapist_clients').select('therapist_user_id').eq('client_user_id', user.id).eq('status', 'active'),
       supabase.from('connection_history').select('*').eq('client_user_id', user.id).order('created_at', { ascending: false }).limit(50),
     ]);
@@ -131,9 +131,21 @@ export default function Connections() {
   const respondInvite = async (inv: IncomingInvite, action: 'accept' | 'decline') => {
     setBusy(inv.id);
     const rpc = action === 'accept' ? 'accept_client_invitation' : 'decline_client_invitation';
-    const { error } = await (supabase as any).rpc(rpc, { p_token: inv.token });
+    const { data, error } = await (supabase as any).rpc(rpc, { _token: inv.token });
     setBusy(null);
-    if (error) { toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
+    const result = (data ?? {}) as { ok?: boolean; error?: string };
+    if (error || !result.ok) {
+      toast({
+        title: 'Error',
+        description: result.error === 'expired'
+          ? 'This invitation has expired. Ask your therapist for a new one.'
+          : result.error === 'email_mismatch'
+            ? 'This invitation was sent to a different email address.'
+            : error?.message || 'Could not update the invitation.',
+        variant: 'destructive',
+      });
+      return;
+    }
     toast({ title: action === 'accept' ? 'Connected' : 'Invitation declined' });
     load();
   };

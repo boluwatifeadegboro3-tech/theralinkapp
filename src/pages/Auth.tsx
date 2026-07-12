@@ -134,6 +134,14 @@ export default function Auth() {
             return;
           }
 
+          // Therapist invitation recipients must return straight to the invite
+          // flow after auth so the token can auto-connect them before any
+          // normal onboarding routing runs.
+          if (safeRedirect?.startsWith('/invite/')) {
+            navigate(safeRedirect);
+            return;
+          }
+
           // No therapist application — branch on role intent
           if (profile.onboarding_completed) {
             navigate(safeRedirect || '/dashboard');
