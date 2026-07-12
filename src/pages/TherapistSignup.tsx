@@ -1257,7 +1257,7 @@ export default function TherapistSignup() {
                       <ArrowLeft className="h-4 w-4 mr-2" /> Back
                     </Button>
                     <Button onClick={handleAboutNext} disabled={isUploading}>
-                      {aboutSubStep < 5 ? 'Next' : 'Continue'}
+                      {aboutSubStep < TOTAL_SUBSTEPS ? 'Next' : 'Continue'}
                       <ArrowRight className="h-4 w-4 ml-2" />
                     </Button>
                   </div>
