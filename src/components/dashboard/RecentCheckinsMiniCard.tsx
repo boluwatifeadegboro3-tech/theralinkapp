@@ -56,12 +56,18 @@ export function RecentCheckinsMiniCard({ checkIns }: Props) {
       ) : (
         <ul className="divide-y divide-border/60">
           {recent.map((c) => (
-            <li key={c.id} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
-              <span className="text-lg leading-none">{moodEmoji(c.mood_int)}</span>
-              <div className="min-w-0 flex-1">
-                <p className="text-[11px] text-muted-foreground">{relTime(c.created_at!)}</p>
-                <p className="text-sm text-foreground truncate">{shortLabel(c)}</p>
-              </div>
+            <li key={c.id}>
+              <Link
+                to={`/history?tab=checkins&focus=${c.id}`}
+                className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0 -mx-1 px-1 rounded-md hover:bg-muted/40 transition-colors"
+                aria-label={`Open check-in from ${relTime(c.created_at!)}`}
+              >
+                <span className="text-lg leading-none">{moodEmoji(c.mood_int)}</span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[11px] text-muted-foreground">{relTime(c.created_at!)}</p>
+                  <p className="text-sm text-foreground truncate">{shortLabel(c)}</p>
+                </div>
+              </Link>
             </li>
           ))}
         </ul>
