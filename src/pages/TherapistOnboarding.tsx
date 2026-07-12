@@ -940,18 +940,23 @@ export default function TherapistOnboarding() {
             </motion.div>
           </AnimatePresence>
 
-          <div className="flex items-center gap-3 mt-7">
+          <div className="flex items-center gap-3 mt-7 flex-wrap">
             {step > 1 && (
-              <Button variant="outline" onClick={() => setStep((s) => Math.max(1, s - 1))} className="flex-1">
+              <Button variant="outline" onClick={() => setStep((s) => Math.max(1, s - 1))} className="flex-1 min-w-[100px]">
                 <ArrowLeft className="h-4 w-4" /> Back
               </Button>
             )}
-            {step < 4 ? (
-              <Button variant="hero" onClick={handleContinue} disabled={!canNext} className="flex-1">
+            {activeMilestone.optional && step < TOTAL_STEPS && (
+              <Button variant="ghost" onClick={handleSkip} className="flex-1 min-w-[100px]">
+                <SkipForward className="h-4 w-4" /> Skip for now
+              </Button>
+            )}
+            {step < TOTAL_STEPS ? (
+              <Button variant="hero" onClick={handleContinue} disabled={!canNext} className="flex-1 min-w-[140px]">
                 Continue <ArrowRight className="h-4 w-4" />
               </Button>
             ) : (
-              <Button variant="hero" onClick={handleSubmit} disabled={submitting} className="flex-1">
+              <Button variant="hero" onClick={handleSubmit} disabled={submitting} className="flex-1 min-w-[160px]">
                 {submitting ? (<><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Submitting…</>) : (<>Submit for review <ArrowRight className="h-4 w-4" /></>)}
               </Button>
             )}
