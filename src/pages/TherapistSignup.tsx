@@ -838,8 +838,43 @@ export default function TherapistSignup() {
                     </>
                   )}
 
-                  {/* Sub-step 2: License */}
+                  {/* Sub-step 2: Verification uploads */}
                   {aboutSubStep === 2 && (
+                    <>
+                      <div className="rounded-lg border border-border bg-muted/30 p-3 text-xs text-muted-foreground">
+                        Why we ask: your headshot builds trust with clients on your public profile, and a government ID is required to verify your identity before we approve your practice.
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Professional headshot *</Label>
+                        <div className="flex items-center gap-3">
+                          {headshotUrl ? (
+                            <img src={headshotUrl} alt="Headshot preview" className="w-20 h-20 rounded-full object-cover border border-border" />
+                          ) : (
+                            <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center">
+                              <ImageIcon className="h-6 w-6 text-muted-foreground" />
+                            </div>
+                          )}
+                          <label className="flex-1 flex items-center justify-center gap-2 h-11 border border-dashed border-border rounded-lg cursor-pointer hover:bg-muted/40 text-sm">
+                            <Upload className="h-4 w-4" />
+                            {isUploadingHeadshot ? 'Uploading…' : headshotUrl ? 'Replace photo' : 'Upload headshot (JPG/PNG, max 5 MB)'}
+                            <input type="file" className="hidden" accept="image/jpeg,image/png" onChange={uploadHeadshot} disabled={isUploadingHeadshot} />
+                          </label>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label>Government-issued ID *</Label>
+                        <label className="flex items-center justify-center gap-2 h-11 border border-dashed border-border rounded-lg cursor-pointer hover:bg-muted/40 text-sm">
+                          <IdCard className="h-4 w-4" />
+                          {isUploadingGovId ? 'Uploading…' : govIdPath ? 'ID uploaded — click to replace' : 'Upload passport / driver licence (PDF/JPG/PNG, max 10 MB)'}
+                          <input type="file" className="hidden" accept=".pdf,image/jpeg,image/png" onChange={uploadGovId} disabled={isUploadingGovId} />
+                        </label>
+                        <p className="text-xs text-muted-foreground">Stored privately; only visible to Theralink admins during review.</p>
+                      </div>
+                    </>
+                  )}
+
+                  {/* Sub-step 3: License */}
+                  {aboutSubStep === 3 && (
                     <>
                       <div className="space-y-2">
                         <Label>Licence Type *</Label>
@@ -866,44 +901,41 @@ export default function TherapistSignup() {
                           {aboutForm.formState.errors.licenseNumber && <p className="text-sm text-destructive">{aboutForm.formState.errors.licenseNumber.message}</p>}
                         </div>
                         <div className="space-y-2">
-                          <Label>State / Region *</Label>
-                          <Input placeholder="e.g. California" {...aboutForm.register('licenseState')} />
-                          {aboutForm.formState.errors.licenseState && <p className="text-sm text-destructive">{aboutForm.formState.errors.licenseState.message}</p>}
+                          <Label>Licensing body *</Label>
+                          <Input placeholder="e.g. BACP, HCPC, APA" {...aboutForm.register('licensingBody')} />
+                          {aboutForm.formState.errors.licensingBody && <p className="text-sm text-destructive">{aboutForm.formState.errors.licensingBody.message}</p>}
                         </div>
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <Label>Licence Expiry</Label>
-                          <Input
-                            type="date"
-                            className="h-11 rounded-full px-4 text-base text-center"
-                            {...aboutForm.register('licenseExpiry')}
-                          />
+                          <Label>State / Region *</Label>
+                          <Input placeholder="e.g. California" {...aboutForm.register('licenseState')} />
+                          {aboutForm.formState.errors.licenseState && <p className="text-sm text-destructive">{aboutForm.formState.errors.licenseState.message}</p>}
                         </div>
                         <div className="space-y-2">
-                          <Label>Years Experience *</Label>
-                          <Input
-                            type="number"
-                            inputMode="numeric"
-                            min="0"
-                            max="60"
-                            placeholder="5"
-                            className="h-11 rounded-full px-4 text-base text-center"
-                            {...aboutForm.register('yearsExperience', {
-                              setValueAs: (v) => {
-                                if (v === '' || v === null || v === undefined) return undefined;
-                                const cleaned = String(v).replace(/^0+(?=\d)/, '');
-                                const n = Number(cleaned);
-                                return Number.isFinite(n) ? n : undefined;
-                              },
-                            })}
-                          />
-                          {aboutForm.formState.errors.yearsExperience && <p className="text-sm text-destructive">{aboutForm.formState.errors.yearsExperience.message}</p>}
+                          <Label>Licence Expiry</Label>
+                          <Input type="date" className="h-11 rounded-full px-4 text-base text-center" {...aboutForm.register('licenseExpiry')} />
                         </div>
                       </div>
-                      <p className="text-xs text-muted-foreground -mt-2">Years of professional practice since licensure.</p>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label>Years experience *</Label>
+                          <Input type="number" inputMode="numeric" min="0" max="60" placeholder="5"
+                            className="h-11 rounded-full px-4 text-base text-center"
+                            {...aboutForm.register('yearsExperience')} />
+                          {aboutForm.formState.errors.yearsExperience && <p className="text-sm text-destructive">{aboutForm.formState.errors.yearsExperience.message}</p>}
+                        </div>
+                        <div className="space-y-2">
+                          <Label>Years licensed *</Label>
+                          <Input type="number" inputMode="numeric" min="0" max="60" placeholder="3"
+                            className="h-11 rounded-full px-4 text-base text-center"
+                            {...aboutForm.register('yearsLicensed')} />
+                          {aboutForm.formState.errors.yearsLicensed && <p className="text-sm text-destructive">{aboutForm.formState.errors.yearsLicensed.message}</p>}
+                        </div>
+                      </div>
                     </>
                   )}
+
 
                   {/* Sub-step 3: Education & Specialties */}
                   {aboutSubStep === 3 && (
