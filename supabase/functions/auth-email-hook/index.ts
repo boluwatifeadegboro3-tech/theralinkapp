@@ -36,10 +36,11 @@ const EMAIL_TEMPLATES: Record<string, React.ComponentType<any>> = {
 }
 
 // Configuration
-const SITE_NAME = "theralinkapp"
+const SITE_NAME = "Theralink"
 const SENDER_DOMAIN = "notify.theralinkapp.me"
 const ROOT_DOMAIN = "theralinkapp.me"
 const FROM_DOMAIN = "theralinkapp.me" // Domain shown in From address (may be root or sender subdomain)
+const FROM_LOCAL = "Info"
 
 // Sample data for preview mode ONLY (not used in actual email sending).
 // URLs are baked in at scaffold time from the project's real data.
