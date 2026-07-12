@@ -325,17 +325,29 @@ export default function TherapistSignup() {
 
   const ABOUT_SUBSTEP_FIELDS: Record<number, (keyof AboutFormData)[]> = {
     1: ['fullName', 'professionalTitle'],
-    2: ['licenseType', 'licenseNumber', 'licenseState', 'yearsExperience'],
-    3: ['specialties', 'modalities'],
-    4: ['bio', 'country', 'timezone', 'languages', 'sessionFormats', 'whoIWorkWith', 'availabilitySummary', 'hourlyRate'],
-    5: [],
+    2: [], // Verification uploads validated separately (headshot required)
+    3: ['licenseType', 'licenseNumber', 'licensingBody', 'licenseState', 'yearsExperience', 'yearsLicensed'],
+    4: ['specialties', 'modalities', 'therapyTypes', 'minClientAge', 'maxClientAge'],
+    5: ['bio', 'country', 'timezone', 'languages', 'sessionFormats', 'whoIWorkWith', 'availabilitySummary', 'hourlyRate'],
+    6: [],
+    7: [],
   };
 
+  const TOTAL_SUBSTEPS = 7;
+
   const handleAboutNext = async () => {
+    if (aboutSubStep === 2 && !headshotUrl) {
+      toast({ title: 'Headshot required', description: 'Please upload a professional headshot to continue.', variant: 'destructive' });
+      return;
+    }
+    if (aboutSubStep === 2 && !govIdPath) {
+      toast({ title: 'Government ID required', description: 'Please upload a government-issued ID for verification.', variant: 'destructive' });
+      return;
+    }
     const fields = ABOUT_SUBSTEP_FIELDS[aboutSubStep];
     const valid = fields.length ? await aboutForm.trigger(fields) : true;
     if (!valid) return;
-    if (aboutSubStep < 5) { setAboutSubStep(s => s + 1); return; }
+    if (aboutSubStep < TOTAL_SUBSTEPS) { setAboutSubStep(s => s + 1); return; }
     setStep(4);
   };
 
@@ -344,8 +356,54 @@ export default function TherapistSignup() {
     setStep(2);
   };
 
-  // File upload helpers
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Headshot upload (public bucket)
+  const uploadHeadshot = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!userId) return;
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      toast({ title: 'Too large', description: 'Max 5 MB', variant: 'destructive' });
+      return;
+    }
+    setIsUploadingHeadshot(true);
+    try {
+      const path = `${userId}/headshot_${Date.now()}_${file.name}`;
+      const { error } = await supabase.storage.from('therapist-public-photos').upload(path, file, { upsert: true });
+      if (error) throw error;
+      const { data } = supabase.storage.from('therapist-public-photos').getPublicUrl(path);
+      setHeadshotUrl(data.publicUrl);
+    } catch (err: any) {
+      toast({ title: 'Upload failed', description: err.message, variant: 'destructive' });
+    } finally {
+      setIsUploadingHeadshot(false);
+      e.target.value = '';
+    }
+  };
+
+  // Government ID upload (private credentials bucket)
+  const uploadGovId = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!userId) return;
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 10 * 1024 * 1024) {
+      toast({ title: 'Too large', description: 'Max 10 MB', variant: 'destructive' });
+      return;
+    }
+    setIsUploadingGovId(true);
+    try {
+      const path = `${userId}/gov_id_${Date.now()}_${file.name}`;
+      const { error } = await supabase.storage.from('therapist-credentials').upload(path, file, { upsert: true });
+      if (error) throw error;
+      setGovIdPath(path);
+    } catch (err: any) {
+      toast({ title: 'Upload failed', description: err.message, variant: 'destructive' });
+    } finally {
+      setIsUploadingGovId(false);
+      e.target.value = '';
+    }
+  };
+
+
     if (!userId) return;
     const files = e.target.files;
     if (!files?.length) return;
