@@ -120,8 +120,9 @@ export function MyTherapistCard() {
     } else {
       toast({ title: t('myTherapist.inviteDeclined') });
       await supabase.functions.invoke('send-connection-notification', {
-        body: { therapistClientId: therapist.connectionId, action: 'declined' },
+        body: { therapistId: therapist.therapistUserId, type: 'declined' },
       }).catch(() => {});
+
       setTherapist(null);
     }
     setActing(false);
