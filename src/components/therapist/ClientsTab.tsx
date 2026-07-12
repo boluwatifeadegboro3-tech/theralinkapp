@@ -266,11 +266,11 @@ export function ClientsTab({
         </div>
       )}
 
-      {/* Pending invitations (client_invitations) */}
+      {/* Invitations (client_invitations) */}
       {pendingInvitations.length > 0 && (
         <div>
           <h3 className="text-sm font-medium text-muted-foreground mb-2">
-            Awaiting response ({pendingInvitations.length})
+            Invitations ({pendingInvitations.length})
           </h3>
           <div className="grid gap-2">
             {pendingInvitations.map((inv) => (

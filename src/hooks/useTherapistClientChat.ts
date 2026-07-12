@@ -182,7 +182,19 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
 
       const trimmed = content.trim();
       const risk = scanForCrisisLanguage(trimmed);
+      const tempId = `temp-${Date.now()}`;
+      const optimistic: ChatMessage = {
+        id: tempId,
+        therapist_client_id: therapistClientId,
+        sender_id: user.id,
+        content: trimmed,
+        read_at: null,
+        created_at: new Date().toISOString(),
+        risk_flagged: risk.flagged,
+        risk_terms: risk.terms,
+      };
 
+      setMessages((prev) => [...prev, optimistic]);
       setSending(true);
       try {
         const { data: inserted, error } = await supabase
@@ -192,11 +204,15 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
             sender_id: user.id,
             content: trimmed,
           })
-          .select('id')
+          .select('*')
           .single();
 
         if (error) {
           throw error;
+        }
+
+        if (inserted) {
+          setMessages((prev) => prev.map((m) => (m.id === tempId ? inserted as ChatMessage : m)));
         }
 
         if (risk.flagged && inserted?.id) {
@@ -213,6 +229,7 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
 
         return { ok: true, riskFlagged: risk.flagged };
       } catch (err: any) {
+        setMessages((prev) => prev.filter((m) => m.id !== tempId));
         console.error('Error sending message:', err);
         toast({
           title: 'Error',
@@ -224,7 +241,7 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
         setSending(false);
       }
     },
-    [user, therapistClientId, toast]
+    [user, therapistClientId, toast, status.reason]
   );
 
   const markAsRead = useCallback(async () => {
