@@ -91,7 +91,7 @@ const aboutSchema = z.object({
   bio: z.string().min(50, 'Bio must be at least 50 characters').max(500, 'Max 500 characters'),
   whoIWorkWith: z.string().min(20, 'Please describe who you work best with').max(500),
   availabilitySummary: z.string().min(10, 'Please add a short availability summary').max(300),
-  hourlyRate: z.coerce.number().min(0).optional().or(z.literal('')),
+  hourlyRate: z.coerce.number().min(1, 'Hourly rate is required'),
 });
 
 type AccountFormData = z.infer<typeof accountSchema>;
@@ -277,7 +277,7 @@ export default function TherapistSignup() {
     1: ['fullName', 'professionalTitle'],
     2: ['licenseType', 'licenseNumber', 'licenseState', 'yearsExperience'],
     3: ['specialties', 'modalities'],
-    4: ['bio', 'country', 'timezone', 'languages', 'sessionFormats', 'whoIWorkWith', 'availabilitySummary'],
+    4: ['bio', 'country', 'timezone', 'languages', 'sessionFormats', 'whoIWorkWith', 'availabilitySummary', 'hourlyRate'],
     5: [],
   };
 
