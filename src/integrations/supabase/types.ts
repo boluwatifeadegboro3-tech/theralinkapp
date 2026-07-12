@@ -963,6 +963,42 @@ export type Database = {
         }
         Relationships: []
       }
+      client_requests: {
+        Row: {
+          client_user_id: string
+          created_at: string
+          expires_at: string
+          id: string
+          message: string | null
+          responded_at: string | null
+          status: string
+          therapist_user_id: string
+          updated_at: string
+        }
+        Insert: {
+          client_user_id: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          message?: string | null
+          responded_at?: string | null
+          status?: string
+          therapist_user_id: string
+          updated_at?: string
+        }
+        Update: {
+          client_user_id?: string
+          created_at?: string
+          expires_at?: string
+          id?: string
+          message?: string | null
+          responded_at?: string | null
+          status?: string
+          therapist_user_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       clinical_assessments: {
         Row: {
           assessment_type: string
@@ -990,6 +1026,39 @@ export type Database = {
           severity?: string
           total_score?: number
           user_id?: string
+        }
+        Relationships: []
+      }
+      connection_history: {
+        Row: {
+          client_user_id: string
+          created_at: string
+          event: string
+          id: string
+          initiator_role: string
+          source_id: string | null
+          source_table: string | null
+          therapist_user_id: string
+        }
+        Insert: {
+          client_user_id: string
+          created_at?: string
+          event: string
+          id?: string
+          initiator_role: string
+          source_id?: string | null
+          source_table?: string | null
+          therapist_user_id: string
+        }
+        Update: {
+          client_user_id?: string
+          created_at?: string
+          event?: string
+          id?: string
+          initiator_role?: string
+          source_id?: string | null
+          source_table?: string | null
+          therapist_user_id?: string
         }
         Relationships: []
       }
@@ -2299,10 +2368,12 @@ export type Database = {
           accepting_new_clients: boolean | null
           accreditation_body: string | null
           accreditation_number: string | null
+          additional_certifications: string | null
           additional_context: string | null
           age_range: string | null
           allow_client_messaging: boolean
           assessment_reminder_enabled: boolean | null
+          availability_summary: string | null
           baseline_assessment_completed: boolean | null
           between_session_challenges: string[] | null
           between_session_model:
@@ -2325,6 +2396,7 @@ export type Database = {
           discoverable_status: string
           discoverable_submitted_at: string | null
           dismissed_first_client_prompt: boolean
+          education: string | null
           eligibility_confirmed: boolean | null
           email: string
           energy_level: string | null
@@ -2333,9 +2405,11 @@ export type Database = {
           focus_recheck_completed_at: string | null
           has_demo_client: boolean
           id: string
+          insurance_accepted: string[] | null
           intensity_level: string | null
           intent_reasons: string[] | null
           intent_role: string | null
+          intro_video_url: string | null
           is_banned: boolean
           languages: string[] | null
           last_active_at: string | null
@@ -2343,6 +2417,7 @@ export type Database = {
           last_quote_notification: string | null
           last_reengagement_email: string | null
           last_streak_reminder: string | null
+          license_number: string | null
           life_context: string[]
           life_context_custom: string | null
           life_context_updated_at: string | null
@@ -2350,18 +2425,22 @@ export type Database = {
           life_experiences_prompted_at: string | null
           lifecycle_email_state: Json
           location: string | null
+          memberships: string | null
           moderation_reason: string | null
           moderation_updated_at: string | null
           moderation_updated_by: string | null
           mood_goal_set_at: string | null
           mood_goal_target: number | null
           nickname: string | null
+          office_address: string | null
           onboarding_completed: boolean | null
           onboarding_goals: string[] | null
           organization_id: string | null
           practice_modality: string | null
           preferred_nudge_time: string | null
           professional_title: string | null
+          profile_completeness: number
+          profile_status: string
           pronouns: string | null
           public_accepting_clients: boolean
           public_availability: string[] | null
@@ -2390,9 +2469,12 @@ export type Database = {
           session_fee_max: number | null
           session_fee_min: number | null
           session_format: string | null
+          session_formats: string[] | null
           short_bio: string | null
           show_accreditation_public: boolean | null
           sliding_scale: boolean | null
+          sliding_scale_note: string | null
+          social_links: Json | null
           soft_deleted_at: string | null
           stability_sprint_completed: boolean | null
           stability_sprint_started_at: string | null
@@ -2406,6 +2488,8 @@ export type Database = {
           therapist_bio: string | null
           therapist_currency: string | null
           therapist_hourly_rate: number | null
+          therapist_languages: string[] | null
+          therapist_modalities: string[] | null
           therapist_quiet_mode: Json
           therapist_specialties: string[] | null
           therapist_tour_completed: boolean
@@ -2413,17 +2497,21 @@ export type Database = {
           therapist_welcome_seen_at: string | null
           timezone: string | null
           typical_availability: string | null
+          website_url: string | null
           week4_reflection_answered_at: string | null
+          who_i_work_with: string | null
           years_experience: number | null
         }
         Insert: {
           accepting_new_clients?: boolean | null
           accreditation_body?: string | null
           accreditation_number?: string | null
+          additional_certifications?: string | null
           additional_context?: string | null
           age_range?: string | null
           allow_client_messaging?: boolean
           assessment_reminder_enabled?: boolean | null
+          availability_summary?: string | null
           baseline_assessment_completed?: boolean | null
           between_session_challenges?: string[] | null
           between_session_model?:
@@ -2446,6 +2534,7 @@ export type Database = {
           discoverable_status?: string
           discoverable_submitted_at?: string | null
           dismissed_first_client_prompt?: boolean
+          education?: string | null
           eligibility_confirmed?: boolean | null
           email: string
           energy_level?: string | null
@@ -2454,9 +2543,11 @@ export type Database = {
           focus_recheck_completed_at?: string | null
           has_demo_client?: boolean
           id: string
+          insurance_accepted?: string[] | null
           intensity_level?: string | null
           intent_reasons?: string[] | null
           intent_role?: string | null
+          intro_video_url?: string | null
           is_banned?: boolean
           languages?: string[] | null
           last_active_at?: string | null
@@ -2464,6 +2555,7 @@ export type Database = {
           last_quote_notification?: string | null
           last_reengagement_email?: string | null
           last_streak_reminder?: string | null
+          license_number?: string | null
           life_context?: string[]
           life_context_custom?: string | null
           life_context_updated_at?: string | null
@@ -2471,18 +2563,22 @@ export type Database = {
           life_experiences_prompted_at?: string | null
           lifecycle_email_state?: Json
           location?: string | null
+          memberships?: string | null
           moderation_reason?: string | null
           moderation_updated_at?: string | null
           moderation_updated_by?: string | null
           mood_goal_set_at?: string | null
           mood_goal_target?: number | null
           nickname?: string | null
+          office_address?: string | null
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
           organization_id?: string | null
           practice_modality?: string | null
           preferred_nudge_time?: string | null
           professional_title?: string | null
+          profile_completeness?: number
+          profile_status?: string
           pronouns?: string | null
           public_accepting_clients?: boolean
           public_availability?: string[] | null
@@ -2511,9 +2607,12 @@ export type Database = {
           session_fee_max?: number | null
           session_fee_min?: number | null
           session_format?: string | null
+          session_formats?: string[] | null
           short_bio?: string | null
           show_accreditation_public?: boolean | null
           sliding_scale?: boolean | null
+          sliding_scale_note?: string | null
+          social_links?: Json | null
           soft_deleted_at?: string | null
           stability_sprint_completed?: boolean | null
           stability_sprint_started_at?: string | null
@@ -2527,6 +2626,8 @@ export type Database = {
           therapist_bio?: string | null
           therapist_currency?: string | null
           therapist_hourly_rate?: number | null
+          therapist_languages?: string[] | null
+          therapist_modalities?: string[] | null
           therapist_quiet_mode?: Json
           therapist_specialties?: string[] | null
           therapist_tour_completed?: boolean
@@ -2534,17 +2635,21 @@ export type Database = {
           therapist_welcome_seen_at?: string | null
           timezone?: string | null
           typical_availability?: string | null
+          website_url?: string | null
           week4_reflection_answered_at?: string | null
+          who_i_work_with?: string | null
           years_experience?: number | null
         }
         Update: {
           accepting_new_clients?: boolean | null
           accreditation_body?: string | null
           accreditation_number?: string | null
+          additional_certifications?: string | null
           additional_context?: string | null
           age_range?: string | null
           allow_client_messaging?: boolean
           assessment_reminder_enabled?: boolean | null
+          availability_summary?: string | null
           baseline_assessment_completed?: boolean | null
           between_session_challenges?: string[] | null
           between_session_model?:
@@ -2567,6 +2672,7 @@ export type Database = {
           discoverable_status?: string
           discoverable_submitted_at?: string | null
           dismissed_first_client_prompt?: boolean
+          education?: string | null
           eligibility_confirmed?: boolean | null
           email?: string
           energy_level?: string | null
@@ -2575,9 +2681,11 @@ export type Database = {
           focus_recheck_completed_at?: string | null
           has_demo_client?: boolean
           id?: string
+          insurance_accepted?: string[] | null
           intensity_level?: string | null
           intent_reasons?: string[] | null
           intent_role?: string | null
+          intro_video_url?: string | null
           is_banned?: boolean
           languages?: string[] | null
           last_active_at?: string | null
@@ -2585,6 +2693,7 @@ export type Database = {
           last_quote_notification?: string | null
           last_reengagement_email?: string | null
           last_streak_reminder?: string | null
+          license_number?: string | null
           life_context?: string[]
           life_context_custom?: string | null
           life_context_updated_at?: string | null
@@ -2592,18 +2701,22 @@ export type Database = {
           life_experiences_prompted_at?: string | null
           lifecycle_email_state?: Json
           location?: string | null
+          memberships?: string | null
           moderation_reason?: string | null
           moderation_updated_at?: string | null
           moderation_updated_by?: string | null
           mood_goal_set_at?: string | null
           mood_goal_target?: number | null
           nickname?: string | null
+          office_address?: string | null
           onboarding_completed?: boolean | null
           onboarding_goals?: string[] | null
           organization_id?: string | null
           practice_modality?: string | null
           preferred_nudge_time?: string | null
           professional_title?: string | null
+          profile_completeness?: number
+          profile_status?: string
           pronouns?: string | null
           public_accepting_clients?: boolean
           public_availability?: string[] | null
@@ -2632,9 +2745,12 @@ export type Database = {
           session_fee_max?: number | null
           session_fee_min?: number | null
           session_format?: string | null
+          session_formats?: string[] | null
           short_bio?: string | null
           show_accreditation_public?: boolean | null
           sliding_scale?: boolean | null
+          sliding_scale_note?: string | null
+          social_links?: Json | null
           soft_deleted_at?: string | null
           stability_sprint_completed?: boolean | null
           stability_sprint_started_at?: string | null
@@ -2648,6 +2764,8 @@ export type Database = {
           therapist_bio?: string | null
           therapist_currency?: string | null
           therapist_hourly_rate?: number | null
+          therapist_languages?: string[] | null
+          therapist_modalities?: string[] | null
           therapist_quiet_mode?: Json
           therapist_specialties?: string[] | null
           therapist_tour_completed?: boolean
@@ -2655,7 +2773,9 @@ export type Database = {
           therapist_welcome_seen_at?: string | null
           timezone?: string | null
           typical_availability?: string | null
+          website_url?: string | null
           week4_reflection_answered_at?: string | null
+          who_i_work_with?: string | null
           years_experience?: number | null
         }
         Relationships: [
@@ -5654,6 +5774,10 @@ export type Database = {
       client_messaging_status: {
         Args: { p_therapist_client_id: string }
         Returns: Json
+      }
+      compute_therapist_profile_completeness: {
+        Args: { p_profile: Database["public"]["Tables"]["profiles"]["Row"] }
+        Returns: number
       }
       convert_external_to_internal: {
         Args: { p_external_client_id: string; p_user_id: string }

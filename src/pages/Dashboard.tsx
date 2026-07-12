@@ -39,6 +39,7 @@ import { EmergencyRegulationButton } from '@/components/emergency';
 import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
 import { TherapistConnectionBanner } from '@/components/therapist';
 import { PendingInvitationsCard } from '@/components/client/PendingInvitationsCard';
+import { ConnectionsCard } from '@/components/dashboard/ConnectionsCard';
 import { MyTherapistCard, NextSessionPill } from '@/components/client';
 import { SubscriptionSuccessModal } from '@/components/subscription';
 import { InstallPrompt } from '@/components/InstallPrompt';
@@ -207,6 +208,7 @@ export default function Dashboard() {
                 {user && (
                   <PageErrorBoundary>
                     <PendingInvitationsCard />
+                    <ConnectionsCard />
                   </PageErrorBoundary>
                 )}
                 {user && (

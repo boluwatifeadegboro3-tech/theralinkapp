@@ -173,19 +173,22 @@ export default function TherapistMarketplace() {
     };
   }, []);
 
-  // Load existing connections to seed requested state
+  // Load existing connections + pending client_requests to seed state
   useEffect(() => {
     if (!user) return;
     let cancelled = false;
     (async () => {
-      const { data } = await supabase
-        .from('therapist_clients')
-        .select('therapist_user_id, status')
-        .eq('client_user_id', user.id)
-        .in('status', ['pending', 'active']);
-      if (cancelled || !data) return;
-      setRequestedIds(data.map((d) => d.therapist_user_id));
-      setPendingIds(data.filter((d) => d.status === 'pending').map((d) => d.therapist_user_id));
+      const [{ data: tcs }, { data: reqs }] = await Promise.all([
+        supabase.from('therapist_clients').select('therapist_user_id, status')
+          .eq('client_user_id', user.id).in('status', ['pending', 'active']),
+        supabase.from('client_requests').select('therapist_user_id, status')
+          .eq('client_user_id', user.id).eq('status', 'pending'),
+      ]);
+      if (cancelled) return;
+      const active = (tcs || []).map((d: any) => d.therapist_user_id);
+      const pendingReqs = (reqs || []).map((d: any) => d.therapist_user_id);
+      setRequestedIds([...active, ...pendingReqs]);
+      setPendingIds(pendingReqs);
     })();
     return () => { cancelled = true; };
   }, [user]);
@@ -194,18 +197,18 @@ export default function TherapistMarketplace() {
     if (!user) return;
     setRequestedIds((prev) => [...prev, id]);
     setPendingIds((prev) => [...prev, id]);
-    const { error } = await supabase.from('therapist_clients').insert({
+    // Insert into client_requests. Trigger will notify the therapist in-app + audit history.
+    const { error } = await supabase.from('client_requests').insert({
       therapist_user_id: id,
       client_user_id: user.id,
       status: 'pending',
     });
     if (error) {
-      // Roll back on failure
       setRequestedIds((prev) => prev.filter((x) => x !== id));
       setPendingIds((prev) => prev.filter((x) => x !== id));
       return;
     }
-    // Notify therapist (non-blocking).
+    // Best-effort email notification to the therapist.
     try {
       const [{ data: therapistProfile }, { data: clientProfile }] = await Promise.all([
         supabase.from('profiles').select('email, nickname').eq('id', id).single(),

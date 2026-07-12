@@ -17,6 +17,7 @@ import { TherapistDataExportCard } from './settings/TherapistDataExportCard';
 import { TherapistIntegrationsCard } from './settings/TherapistIntegrationsCard';
 import { TherapistHelpSupportCard } from './settings/TherapistHelpSupportCard';
 import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
+import { ProfileCompletenessCard } from './settings/ProfileCompletenessCard';
 
 export function TherapistSettingsView() {
   const { user } = useAuth();
@@ -102,6 +103,9 @@ export function TherapistSettingsView() {
           <Switch checked={allowMessaging} onCheckedChange={handleToggleMessaging} />
         </div>
       </div>
+
+      {/* Profile completeness (drives directory visibility) */}
+      <ProfileCompletenessCard />
 
       {/* Profile */}
       <div className="rounded-2xl border border-border bg-card p-5 space-y-4">

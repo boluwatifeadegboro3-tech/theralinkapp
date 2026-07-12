@@ -55,13 +55,14 @@ export default function TherapistProfilePage() {
   useEffect(() => {
     if (!user || !id) return;
     (async () => {
-      const { data } = await supabase
-        .from('therapist_clients')
-        .select('status')
-        .eq('therapist_user_id', id)
-        .eq('client_user_id', user.id)
-        .maybeSingle();
-      if (data) setConnectionStatus(data.status);
+      const [{ data: tc }, { data: req }] = await Promise.all([
+        supabase.from('therapist_clients').select('status').eq('therapist_user_id', id)
+          .eq('client_user_id', user.id).maybeSingle(),
+        supabase.from('client_requests').select('status').eq('therapist_user_id', id)
+          .eq('client_user_id', user.id).eq('status', 'pending').maybeSingle(),
+      ]);
+      if (tc?.status === 'active') setConnectionStatus('active');
+      else if (req) setConnectionStatus('pending');
     })();
   }, [id, user]);
 
@@ -70,11 +71,11 @@ export default function TherapistProfilePage() {
     setConnecting(true);
     try {
       const { error } = await supabase
-        .from('therapist_clients')
+        .from('client_requests')
         .insert({ therapist_user_id: id, client_user_id: user.id, status: 'pending' });
       if (error) throw error;
       setConnectionStatus('pending');
-      toast({ title: 'Request sent!', description: 'The therapist will review your connection request.' });
+      toast({ title: 'Request sent', description: 'The therapist will review your request. You can track it under Connections.' });
     } catch (error: any) {
       toast({ title: 'Error', description: error.message || 'Failed to send request.', variant: 'destructive' });
     } finally {

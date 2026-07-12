@@ -1,0 +1,327 @@
+import { useEffect, useState, useCallback } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { ArrowLeft, Clock, Check, X, UserRound, History as HistoryIcon, Loader2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Card, CardContent } from '@/components/ui/card';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
+import { useToast } from '@/hooks/use-toast';
+import { usePageMeta } from '@/hooks/usePageMeta';
+
+interface Therapist {
+  id: string;
+  nickname: string | null;
+  public_display_name: string | null;
+  therapist_avatar_url: string | null;
+  professional_title: string | null;
+  therapist_specialties: string[] | null;
+}
+
+interface OutgoingReq {
+  id: string;
+  therapist_user_id: string;
+  status: string;
+  message: string | null;
+  created_at: string;
+  expires_at: string;
+  responded_at: string | null;
+  therapist?: Therapist;
+}
+
+interface IncomingInvite {
+  id: string;
+  therapist_user_id: string;
+  status: string;
+  message: string | null;
+  created_at: string;
+  expires_at: string;
+  token: string;
+  therapist?: Therapist;
+}
+
+interface HistoryRow {
+  id: string;
+  event: string;
+  initiator_role: string;
+  therapist_user_id: string;
+  created_at: string;
+  therapist?: Therapist;
+}
+
+const nameOf = (t?: Therapist) => t?.public_display_name || t?.nickname || 'Therapist';
+
+export default function Connections() {
+  usePageMeta({ title: 'Connections · TheraLink', description: 'Manage your therapist connections and pending requests.' });
+  const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const { user, loading: authLoading } = useAuth();
+  const { toast } = useToast();
+  const [tab, setTab] = useState(params.get('tab') || 'pending');
+  const [loading, setLoading] = useState(true);
+  const [outgoing, setOutgoing] = useState<OutgoingReq[]>([]);
+  const [incoming, setIncoming] = useState<IncomingInvite[]>([]);
+  const [connected, setConnected] = useState<Therapist[]>([]);
+  const [declined, setDeclined] = useState<(OutgoingReq | IncomingInvite)[]>([]);
+  const [history, setHistory] = useState<HistoryRow[]>([]);
+  const [busy, setBusy] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!authLoading && !user) navigate('/auth');
+  }, [authLoading, user, navigate]);
+
+  const load = useCallback(async () => {
+    if (!user) return;
+    setLoading(true);
+    const [{ data: reqs }, { data: invs }, { data: tcs }, { data: hist }] = await Promise.all([
+      supabase.from('client_requests').select('*').eq('client_user_id', user.id).order('created_at', { ascending: false }),
+      (supabase as any).from('client_invitations').select('*').or(`invited_user_id.eq.${user.id}`).order('created_at', { ascending: false }),
+      supabase.from('therapist_clients').select('therapist_user_id').eq('client_user_id', user.id).eq('status', 'active'),
+      supabase.from('connection_history').select('*').eq('client_user_id', user.id).order('created_at', { ascending: false }).limit(50),
+    ]);
+
+    // Fetch therapist profiles once
+    const ids = new Set<string>();
+    (reqs || []).forEach((r: any) => ids.add(r.therapist_user_id));
+    (invs || []).forEach((r: any) => ids.add(r.therapist_user_id));
+    (tcs || []).forEach((r: any) => ids.add(r.therapist_user_id));
+    (hist || []).forEach((r: any) => ids.add(r.therapist_user_id));
+
+    let profileMap = new Map<string, Therapist>();
+    if (ids.size > 0) {
+      const { data: profs } = await supabase
+        .from('profiles')
+        .select('id, nickname, public_display_name, therapist_avatar_url, professional_title, therapist_specialties')
+        .in('id', Array.from(ids));
+      (profs || []).forEach((p: any) => profileMap.set(p.id, p));
+    }
+
+    const attach = <T extends { therapist_user_id: string }>(rows: T[]): (T & { therapist?: Therapist })[] =>
+      rows.map((r) => ({ ...r, therapist: profileMap.get(r.therapist_user_id) }));
+
+    const allReqs = attach((reqs || []) as OutgoingReq[]);
+    const allInvs = attach((invs || []) as IncomingInvite[]);
+
+    setOutgoing(allReqs.filter((r) => r.status === 'pending'));
+    setIncoming(allInvs.filter((r) => r.status === 'pending'));
+    setConnected(attach((tcs || []) as any).map((t) => t.therapist!).filter(Boolean));
+    setDeclined([
+      ...allReqs.filter((r) => ['declined', 'cancelled', 'expired'].includes(r.status)),
+      ...allInvs.filter((r) => ['declined', 'cancelled', 'expired'].includes(r.status)),
+    ]);
+    setHistory(attach((hist || []) as HistoryRow[]));
+    setLoading(false);
+  }, [user]);
+
+  useEffect(() => { load(); }, [load]);
+
+  const cancelRequest = async (id: string) => {
+    setBusy(id);
+    const { error } = await supabase
+      .from('client_requests')
+      .update({ status: 'cancelled', responded_at: new Date().toISOString() })
+      .eq('id', id);
+    setBusy(null);
+    if (error) { toast({ title: 'Could not cancel', variant: 'destructive' }); return; }
+    toast({ title: 'Request cancelled' });
+    load();
+  };
+
+  const respondInvite = async (inv: IncomingInvite, action: 'accept' | 'decline') => {
+    setBusy(inv.id);
+    const rpc = action === 'accept' ? 'accept_client_invitation' : 'decline_client_invitation';
+    const { error } = await (supabase as any).rpc(rpc, { p_token: inv.token });
+    setBusy(null);
+    if (error) { toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
+    toast({ title: action === 'accept' ? 'Connected' : 'Invitation declined' });
+    load();
+  };
+
+  const disconnect = async (therapistId: string) => {
+    if (!user) return;
+    if (!confirm('Disconnect from this therapist? They will no longer see your shared reflections.')) return;
+    setBusy(therapistId);
+    await supabase.from('therapist_clients')
+      .update({ status: 'ended' })
+      .eq('therapist_user_id', therapistId)
+      .eq('client_user_id', user.id);
+    await supabase.from('connection_history').insert({
+      client_user_id: user.id,
+      therapist_user_id: therapistId,
+      initiator_role: 'client',
+      event: 'disconnected',
+    });
+    setBusy(null);
+    toast({ title: 'Disconnected' });
+    load();
+  };
+
+  const pendingCount = outgoing.length + incoming.length;
+
+  return (
+    <div className="min-h-screen bg-background pb-24">
+      <header className="sticky top-0 z-30 bg-background/95 backdrop-blur border-b border-border">
+        <div className="max-w-3xl mx-auto px-4 h-14 flex items-center gap-3">
+          <Button variant="ghost" size="icon" onClick={() => navigate(-1)} aria-label="Back">
+            <ArrowLeft className="h-5 w-5" />
+          </Button>
+          <h1 className="text-lg font-semibold">Connections</h1>
+        </div>
+      </header>
+
+      <main className="max-w-3xl mx-auto px-4 py-6">
+        <Tabs value={tab} onValueChange={(v) => { setTab(v); setParams({ tab: v }); }}>
+          <TabsList className="grid grid-cols-4 w-full">
+            <TabsTrigger value="pending">
+              Pending {pendingCount > 0 && <Badge className="ml-2" variant="secondary">{pendingCount}</Badge>}
+            </TabsTrigger>
+            <TabsTrigger value="connected">Connected</TabsTrigger>
+            <TabsTrigger value="declined">Declined</TabsTrigger>
+            <TabsTrigger value="history">History</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="pending" className="space-y-6 mt-6">
+            {loading ? (
+              <div className="flex justify-center py-12"><Loader2 className="animate-spin text-muted-foreground" /></div>
+            ) : pendingCount === 0 ? (
+              <EmptyState
+                title="No pending requests"
+                body="When you send a request to a therapist or receive an invitation, it will appear here."
+                cta="Find a therapist"
+                onCta={() => navigate('/therapists')}
+              />
+            ) : (
+              <>
+                {incoming.length > 0 && (
+                  <section className="space-y-3">
+                    <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Invitations to you</h2>
+                    {incoming.map((inv) => (
+                      <Card key={inv.id}>
+                        <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                          <Avatar t={inv.therapist} />
+                          <div className="flex-1 min-w-0">
+                            <p className="font-medium">{nameOf(inv.therapist)}</p>
+                            <p className="text-xs text-muted-foreground">
+                              Invited you {new Date(inv.created_at).toLocaleDateString()} · expires {new Date(inv.expires_at).toLocaleDateString()}
+                            </p>
+                            {inv.message && <p className="text-sm mt-1 italic">"{inv.message}"</p>}
+                          </div>
+                          <div className="flex gap-2">
+                            <Button size="sm" onClick={() => respondInvite(inv, 'accept')} disabled={busy === inv.id}>
+                              <Check className="h-4 w-4 mr-1" /> Accept
+                            </Button>
+                            <Button size="sm" variant="outline" onClick={() => respondInvite(inv, 'decline')} disabled={busy === inv.id}>
+                              <X className="h-4 w-4 mr-1" /> Decline
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </section>
+                )}
+                {outgoing.length > 0 && (
+                  <section className="space-y-3">
+                    <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Requests you sent</h2>
+                    {outgoing.map((req) => (
+                      <Card key={req.id}>
+                        <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                          <Avatar t={req.therapist} />
+                          <div className="flex-1 min-w-0">
+                            <p className="font-medium">{nameOf(req.therapist)}</p>
+                            <p className="text-xs text-muted-foreground flex items-center gap-1">
+                              <Clock className="h-3 w-3" /> Awaiting response · sent {new Date(req.created_at).toLocaleDateString()}
+                            </p>
+                          </div>
+                          <Button size="sm" variant="outline" onClick={() => cancelRequest(req.id)} disabled={busy === req.id}>
+                            Cancel
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </section>
+                )}
+              </>
+            )}
+          </TabsContent>
+
+          <TabsContent value="connected" className="space-y-3 mt-6">
+            {connected.length === 0 ? (
+              <EmptyState title="No connected therapists" body="Once you accept an invitation or a therapist accepts your request, they will appear here." />
+            ) : (
+              connected.map((t) => (
+                <Card key={t.id}>
+                  <CardContent className="p-4 flex items-center gap-3">
+                    <Avatar t={t} />
+                    <div className="flex-1 min-w-0">
+                      <p className="font-medium">{nameOf(t)}</p>
+                      {t.professional_title && <p className="text-xs text-muted-foreground">{t.professional_title}</p>}
+                    </div>
+                    <Button size="sm" variant="ghost" onClick={() => navigate(`/therapists/${t.id}`)}>View</Button>
+                    <Button size="sm" variant="outline" onClick={() => disconnect(t.id)} disabled={busy === t.id}>
+                      Disconnect
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))
+            )}
+          </TabsContent>
+
+          <TabsContent value="declined" className="space-y-3 mt-6">
+            {declined.length === 0 ? (
+              <EmptyState title="Nothing here" body="Requests declined by either side will appear here for your records." />
+            ) : (
+              declined.map((d: any) => (
+                <Card key={d.id}>
+                  <CardContent className="p-4 flex items-center gap-3">
+                    <Avatar t={d.therapist} />
+                    <div className="flex-1 min-w-0">
+                      <p className="font-medium">{nameOf(d.therapist)}</p>
+                      <p className="text-xs text-muted-foreground capitalize">{d.status} · {new Date(d.responded_at || d.created_at).toLocaleDateString()}</p>
+                    </div>
+                    <Badge variant="secondary" className="capitalize">{d.status}</Badge>
+                  </CardContent>
+                </Card>
+              ))
+            )}
+          </TabsContent>
+
+          <TabsContent value="history" className="space-y-2 mt-6">
+            {history.length === 0 ? (
+              <EmptyState title="No activity yet" body="A record of all your connection activity will appear here." />
+            ) : (
+              history.map((h) => (
+                <div key={h.id} className="flex items-center gap-3 p-3 border border-border rounded-lg text-sm">
+                  <HistoryIcon className="h-4 w-4 text-muted-foreground" />
+                  <span className="flex-1"><strong>{nameOf(h.therapist)}</strong> · <span className="capitalize">{h.event}</span> ({h.initiator_role})</span>
+                  <span className="text-xs text-muted-foreground">{new Date(h.created_at).toLocaleDateString()}</span>
+                </div>
+              ))
+            )}
+          </TabsContent>
+        </Tabs>
+      </main>
+    </div>
+  );
+}
+
+function Avatar({ t }: { t?: Therapist }) {
+  if (t?.therapist_avatar_url) {
+    return <img src={t.therapist_avatar_url} alt="" className="w-11 h-11 rounded-full object-cover" />;
+  }
+  return (
+    <div className="w-11 h-11 rounded-full bg-muted flex items-center justify-center">
+      <UserRound className="w-5 h-5 text-muted-foreground" />
+    </div>
+  );
+}
+
+function EmptyState({ title, body, cta, onCta }: { title: string; body: string; cta?: string; onCta?: () => void }) {
+  return (
+    <div className="text-center py-12 space-y-3">
+      <p className="font-medium text-foreground">{title}</p>
+      <p className="text-sm text-muted-foreground max-w-sm mx-auto">{body}</p>
+      {cta && onCta && <Button onClick={onCta} variant="outline">{cta}</Button>}
+    </div>
+  );
+}

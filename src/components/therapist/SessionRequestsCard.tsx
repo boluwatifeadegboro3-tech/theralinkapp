@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Inbox, Check, X, CalendarClock } from 'lucide-react';
+import { Inbox, Check, X, CalendarClock, UserPlus } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -29,11 +29,21 @@ interface ClientReq {
   clientName: string;
 }
 
+interface ConnectionReq {
+  id: string;
+  client_user_id: string;
+  message: string | null;
+  status: string;
+  created_at: string;
+  clientName: string;
+}
+
 export function SessionRequestsCard() {
   const { user } = useAuth();
   const { toast } = useToast();
   const [requests, setRequests] = useState<Req[]>([]);
   const [clientRequests, setClientRequests] = useState<ClientReq[]>([]);
+  const [connReqs, setConnReqs] = useState<ConnectionReq[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [declineFor, setDeclineFor] = useState<Req | null>(null);
   const [declineNote, setDeclineNote] = useState('');
@@ -78,8 +88,39 @@ export function SessionRequestsCard() {
       clientName: nameByUser.get(userByTc.get(r.therapist_client_id) || '') || 'Client',
     }));
     setClientRequests(enriched);
+
+    // Incoming connection requests from clients (client -> therapist)
+    const { data: crRows } = await supabase.from('client_requests')
+      .select('id, client_user_id, message, status, created_at')
+      .eq('therapist_user_id', user.id)
+      .order('created_at', { ascending: false })
+      .limit(50);
+    const crClientIds = ((crRows || []) as any[]).map(r => r.client_user_id);
+    let crNames = new Map<string, string>();
+    if (crClientIds.length > 0) {
+      const { data: crProfs } = await supabase.from('profiles')
+        .select('id, nickname, public_display_name').in('id', crClientIds);
+      (crProfs || []).forEach((p: any) => crNames.set(p.id, p.public_display_name || p.nickname || 'Client'));
+    }
+    setConnReqs(((crRows || []) as any[]).map(r => ({
+      ...r, clientName: crNames.get(r.client_user_id) || 'Client',
+    })));
   };
   useEffect(() => { load(); }, [user]);
+
+  const respondConnection = async (req: ConnectionReq, action: 'accepted' | 'declined') => {
+    setBusy(req.id);
+    const { error } = await supabase.from('client_requests')
+      .update({ status: action, responded_at: new Date().toISOString() })
+      .eq('id', req.id);
+    setBusy(null);
+    if (error) { toast({ title: 'Error', description: 'Could not update request.', variant: 'destructive' }); return; }
+    toast({
+      title: action === 'accepted' ? 'Connection accepted' : 'Request declined',
+      description: 'The client has been notified.',
+    });
+    load();
+  };
 
   const respond = async (req: Req, action: 'accept' | 'decline', note?: string) => {
     setBusy(req.id);
@@ -112,7 +153,9 @@ export function SessionRequestsCard() {
   const past = requests.filter(r => r.status !== 'new');
   const openClient = clientRequests.filter(r => r.status === 'pending');
   const pastClient = clientRequests.filter(r => r.status !== 'pending');
-  const totalOpen = open.length + openClient.length;
+  const openConn = connReqs.filter(r => r.status === 'pending');
+  const pastConn = connReqs.filter(r => r.status !== 'pending');
+  const totalOpen = open.length + openClient.length + openConn.length;
 
   return (
     <Card>
@@ -123,9 +166,37 @@ export function SessionRequestsCard() {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {totalOpen === 0 && past.length === 0 && pastClient.length === 0 && (
-          <p className="text-sm text-muted-foreground">No requests yet. Requests from your connected clients and new clients from the public page will appear here.</p>
+        {totalOpen === 0 && past.length === 0 && pastClient.length === 0 && pastConn.length === 0 && (
+          <p className="text-sm text-muted-foreground">No requests yet. New connection and session requests will appear here.</p>
         )}
+
+        {/* Connection requests from clients */}
+        {openConn.length > 0 && (
+          <div className="space-y-2">
+            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">New connection requests</p>
+            {openConn.map(r => (
+              <div key={r.id} className="p-3 rounded-lg border space-y-2">
+                <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                  <div>
+                    <p className="font-medium flex items-center gap-1.5"><UserPlus className="h-4 w-4 text-primary" />{r.clientName}</p>
+                    <p className="text-xs text-muted-foreground">Wants to connect · {new Date(r.created_at).toLocaleDateString()}</p>
+                  </div>
+                  <Badge variant="outline">New</Badge>
+                </div>
+                {r.message && <p className="text-sm italic">"{r.message}"</p>}
+                <div className="flex gap-2 pt-1">
+                  <Button size="sm" onClick={() => respondConnection(r, 'accepted')} disabled={busy === r.id}>
+                    <Check className="h-4 w-4 mr-1" /> Accept
+                  </Button>
+                  <Button size="sm" variant="outline" onClick={() => respondConnection(r, 'declined')} disabled={busy === r.id}>
+                    <X className="h-4 w-4 mr-1" /> Decline
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
 
         {/* Connected-client requests */}
         {openClient.length > 0 && (
