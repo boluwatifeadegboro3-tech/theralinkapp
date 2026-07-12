@@ -38,27 +38,27 @@ const Email = ({
   return (
     <Html lang="en" dir="ltr">
       <Head />
-      <Preview>{therapistName} has invited you to join Theralink</Preview>
+      <Preview>You're invited to connect on Theralink</Preview>
       <Body style={main}>
         <Container style={container}>
           <Text style={text}>Hi {greetingName},</Text>
 
           <Text style={text}>
-            {therapistName} has invited you to connect with them on Theralink.
+            {therapistName} has invited you to join Theralink.
           </Text>
 
           <Text style={text}>
-            Theralink is a secure mental health platform where you can privately reflect, journal, and track your wellbeing. If you choose, you can securely share selected reflections with your therapist to provide more meaningful context for your care.
+            Connect securely, access your mental health tools, and begin using Theralink with your therapist.
           </Text>
 
           <Text style={text}>
-            Your privacy comes first. You're always in control of what you share.
+            Your privacy comes first — you're always in control of what you share.
           </Text>
 
           {note && (<Text style={quote}>"{note}"</Text>)}
 
           <Text style={text}>
-            <Link href={connectUrl} style={link}>Accept Invitation</Link>
+            <Link href={connectUrl} style={link}>Accept invitation</Link>
           </Text>
 
           <Text style={text}>We look forward to welcoming you.</Text>
@@ -71,8 +71,7 @@ const Email = ({
 
 export const template = {
   component: Email,
-  subject: (d: Record<string, any>) =>
-    `${d?.therapistName ?? 'Your therapist'} has invited you to join Theralink`,
+  subject: () => `You're invited to connect on Theralink`,
   displayName: 'Therapist -> client invite',
   previewData: {
     therapistName: 'Dr. Alex Rivera',
