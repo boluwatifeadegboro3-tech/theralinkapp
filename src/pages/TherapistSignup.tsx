@@ -7,8 +7,10 @@ import {
   UserPlus, ShieldCheck, User, FileSignature, Send,
   Check, ArrowLeft, ArrowRight, Loader2,
   Upload, Paperclip, X, Eye, EyeOff,
-  GraduationCap, FileText, Sparkles, Plus,
+  GraduationCap, FileText, Sparkles, Plus, IdCard, Image as ImageIcon,
 } from 'lucide-react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Switch } from '@/components/ui/switch';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
