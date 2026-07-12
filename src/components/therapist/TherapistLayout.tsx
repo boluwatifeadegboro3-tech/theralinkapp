@@ -3,6 +3,7 @@ import { Menu, LayoutDashboard } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SidebarProvider, useSidebar } from '@/components/ui/sidebar';
 import { TherapistSidebar, type TherapistView } from './TherapistSidebar';
+import { TherapistBottomNav } from './TherapistBottomNav';
 import { useTranslation } from 'react-i18next';
 
 interface TherapistLayoutProps {
@@ -51,6 +52,8 @@ export function TherapistLayout({ activeView, onViewChange, children }: Therapis
           </main>
         </div>
       </div>
+      <TherapistBottomNav activeView={activeView} onViewChange={onViewChange} />
     </SidebarProvider>
   );
 }
+

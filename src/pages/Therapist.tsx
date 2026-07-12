@@ -7,7 +7,7 @@ import { computeEngagement } from '@/components/therapist/engagementUtils';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { MobileBottomNav } from '@/components/MobileBottomNav';
+
 import {
   TherapistLayout,
   TherapistStatsGrid,
@@ -29,6 +29,7 @@ import { PracticeInsightsGrid } from '@/components/therapist/PracticeInsightsGri
 import { HomeView } from '@/components/therapist/dashboard';
 import { TherapistSettingsView } from '@/components/therapist/TherapistSettingsView';
 import { TherapistProfileView } from '@/components/therapist/TherapistProfileView';
+import { TherapistRequestsView } from '@/components/therapist/TherapistRequestsView';
 import { FirstClientGuide } from '@/components/therapist/FirstClientGuide';
 import { TherapistEmptyState } from '@/components/therapist/TherapistEmptyState';
 
@@ -119,7 +120,7 @@ export default function Therapist() {
   useEffect(() => {
     const tabParam = searchParams.get('tab');
     const clientParam = searchParams.get('client');
-    const validViews: TherapistView[] = ['dashboard', 'clients', 'tasks', 'workspace', 'admin', 'settings', 'profile'];
+    const validViews: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'workspace', 'admin', 'settings', 'profile'];
     if (tabParam === 'sessionPrep') {
       setActiveView('clients');
       if (clientParam) handleSessionPrepClientSelect(clientParam);
@@ -673,6 +674,9 @@ export default function Therapist() {
       case 'tasks':
         return <TherapistTaskManager clients={activeClients} />;
 
+      case 'requests':
+        return <TherapistRequestsView />;
+
       case 'workspace':
         return (
           <div className="p-4 sm:p-6">
@@ -748,7 +752,7 @@ export default function Therapist() {
         defaultClientIds={assignDefaultClientIds}
       />
 
-      <MobileBottomNav />
+      
     </>
   );
 }
