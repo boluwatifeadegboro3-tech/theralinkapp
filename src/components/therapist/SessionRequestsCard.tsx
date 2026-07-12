@@ -29,11 +29,21 @@ interface ClientReq {
   clientName: string;
 }
 
+interface ConnectionReq {
+  id: string;
+  client_user_id: string;
+  message: string | null;
+  status: string;
+  created_at: string;
+  clientName: string;
+}
+
 export function SessionRequestsCard() {
   const { user } = useAuth();
   const { toast } = useToast();
   const [requests, setRequests] = useState<Req[]>([]);
   const [clientRequests, setClientRequests] = useState<ClientReq[]>([]);
+  const [connReqs, setConnReqs] = useState<ConnectionReq[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [declineFor, setDeclineFor] = useState<Req | null>(null);
   const [declineNote, setDeclineNote] = useState('');
