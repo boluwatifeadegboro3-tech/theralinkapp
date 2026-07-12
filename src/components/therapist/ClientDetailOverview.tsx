@@ -73,7 +73,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
         : supabase.rpc('get_client_checkins_for_therapist', {
             p_therapist_id: user.id,
             p_client_id: effectiveClientId,
-            p_limit: 14,
+            p_limit: 180,
           });
 
       const assignmentsPromise = supabase
