@@ -286,7 +286,7 @@ ${JSON.stringify(dataset, null, 2)}`;
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt },
         ],
-        max_tokens: 3500,
+        max_completion_tokens: 3500,
         temperature: 0.25,
       }),
     });
