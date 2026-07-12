@@ -2366,6 +2366,7 @@ export type Database = {
       profiles: {
         Row: {
           accepting_new_clients: boolean | null
+          accessibility_info: string | null
           accessibility_notes: string | null
           accreditation_body: string | null
           accreditation_number: string | null
@@ -2375,6 +2376,7 @@ export type Database = {
           allow_client_messaging: boolean
           assessment_reminder_enabled: boolean | null
           availability_summary: string | null
+          avg_response_time: string | null
           awards: string | null
           banner_url: string | null
           baseline_assessment_completed: boolean | null
@@ -2403,11 +2405,13 @@ export type Database = {
           discoverable_submitted_at: string | null
           dismissed_first_client_prompt: boolean
           education: string | null
+          education_details: string | null
           eligibility_confirmed: boolean | null
           email: string
           energy_level: string | null
           evening_availability: boolean | null
           evening_ritual_time: string | null
+          evening_weekend_availability: boolean | null
           faith_based: boolean | null
           first_session_expectations: string | null
           focus_areas_updated_at: string | null
@@ -2455,9 +2459,12 @@ export type Database = {
           onboarding_goals: string[] | null
           organization_id: string | null
           practice_modality: string | null
+          practice_website: string | null
           preferred_nudge_time: string | null
+          professional_memberships: string[] | null
           professional_title: string | null
           professional_title_pending: string | null
+          profile_banner_url: string | null
           profile_completeness: number
           profile_status: string
           pronouns: string | null
@@ -2533,6 +2540,7 @@ export type Database = {
         }
         Insert: {
           accepting_new_clients?: boolean | null
+          accessibility_info?: string | null
           accessibility_notes?: string | null
           accreditation_body?: string | null
           accreditation_number?: string | null
@@ -2542,6 +2550,7 @@ export type Database = {
           allow_client_messaging?: boolean
           assessment_reminder_enabled?: boolean | null
           availability_summary?: string | null
+          avg_response_time?: string | null
           awards?: string | null
           banner_url?: string | null
           baseline_assessment_completed?: boolean | null
@@ -2570,11 +2579,13 @@ export type Database = {
           discoverable_submitted_at?: string | null
           dismissed_first_client_prompt?: boolean
           education?: string | null
+          education_details?: string | null
           eligibility_confirmed?: boolean | null
           email: string
           energy_level?: string | null
           evening_availability?: boolean | null
           evening_ritual_time?: string | null
+          evening_weekend_availability?: boolean | null
           faith_based?: boolean | null
           first_session_expectations?: string | null
           focus_areas_updated_at?: string | null
@@ -2622,9 +2633,12 @@ export type Database = {
           onboarding_goals?: string[] | null
           organization_id?: string | null
           practice_modality?: string | null
+          practice_website?: string | null
           preferred_nudge_time?: string | null
+          professional_memberships?: string[] | null
           professional_title?: string | null
           professional_title_pending?: string | null
+          profile_banner_url?: string | null
           profile_completeness?: number
           profile_status?: string
           pronouns?: string | null
@@ -2700,6 +2714,7 @@ export type Database = {
         }
         Update: {
           accepting_new_clients?: boolean | null
+          accessibility_info?: string | null
           accessibility_notes?: string | null
           accreditation_body?: string | null
           accreditation_number?: string | null
@@ -2709,6 +2724,7 @@ export type Database = {
           allow_client_messaging?: boolean
           assessment_reminder_enabled?: boolean | null
           availability_summary?: string | null
+          avg_response_time?: string | null
           awards?: string | null
           banner_url?: string | null
           baseline_assessment_completed?: boolean | null
@@ -2737,11 +2753,13 @@ export type Database = {
           discoverable_submitted_at?: string | null
           dismissed_first_client_prompt?: boolean
           education?: string | null
+          education_details?: string | null
           eligibility_confirmed?: boolean | null
           email?: string
           energy_level?: string | null
           evening_availability?: boolean | null
           evening_ritual_time?: string | null
+          evening_weekend_availability?: boolean | null
           faith_based?: boolean | null
           first_session_expectations?: string | null
           focus_areas_updated_at?: string | null
@@ -2789,9 +2807,12 @@ export type Database = {
           onboarding_goals?: string[] | null
           organization_id?: string | null
           practice_modality?: string | null
+          practice_website?: string | null
           preferred_nudge_time?: string | null
+          professional_memberships?: string[] | null
           professional_title?: string | null
           professional_title_pending?: string | null
+          profile_banner_url?: string | null
           profile_completeness?: number
           profile_status?: string
           pronouns?: string | null
@@ -4478,6 +4499,7 @@ export type Database = {
           license_state: string
           license_type: string
           rejection_reason: string | null
+          reverification_requested_at: string | null
           reviewed_at: string | null
           reviewed_by: string | null
           status: string
@@ -4499,6 +4521,7 @@ export type Database = {
           license_state: string
           license_type: string
           rejection_reason?: string | null
+          reverification_requested_at?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
           status?: string
@@ -4520,6 +4543,7 @@ export type Database = {
           license_state?: string
           license_type?: string
           rejection_reason?: string | null
+          reverification_requested_at?: string | null
           reviewed_at?: string | null
           reviewed_by?: string | null
           status?: string
