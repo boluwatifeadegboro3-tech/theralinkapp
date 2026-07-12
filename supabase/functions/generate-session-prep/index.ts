@@ -88,9 +88,9 @@ Deno.serve(async (req) => {
       global: { headers: { Authorization: authHeader } },
       auth: { persistSession: false },
     });
-    const { data: claimsData, error: claimsError } = await userClient.auth.getClaims(token);
-    if (claimsError || !claimsData?.claims?.sub) return json({ error: 'Unauthorized' }, 401);
-    const therapistId = claimsData.claims.sub;
+    const { data: userData, error: userError } = await userClient.auth.getUser(token);
+    if (userError || !userData?.user?.id) return json({ error: 'Unauthorized' }, 401);
+    const therapistId = userData.user.id;
 
     const ip = ipPrefixFromRequest(req);
     const rlUser = await checkRateLimit(`generate-session-prep:user:${therapistId}`, 10, 60);
