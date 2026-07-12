@@ -238,13 +238,21 @@ export default function TherapistSignup() {
   const accountForm = useForm<AccountFormData>({ resolver: zodResolver(accountSchema) });
   const aboutForm = useForm<AboutFormData>({
     resolver: zodResolver(aboutSchema),
-    defaultValues: { specialties: [], modalities: [], languages: ['English'], sessionFormats: [], yearsExperience: 0 },
+    defaultValues: {
+      specialties: [], modalities: [], therapyTypes: [],
+      languages: ['English'], sessionFormats: [],
+      yearsExperience: 0, yearsLicensed: 0,
+      minClientAge: 18, maxClientAge: 99,
+      slidingScale: false, eveningAvailability: false, weekendAvailability: false,
+      freeConsultation: false, lgbtqAffirming: false, faithBased: false,
+    },
   });
 
   const selectedSpecialties = aboutForm.watch('specialties') || [];
   const selectedModalities = aboutForm.watch('modalities') || [];
   const selectedLanguages = aboutForm.watch('languages') || [];
   const selectedSessionFormats = aboutForm.watch('sessionFormats') || [];
+  const selectedTherapyTypes = aboutForm.watch('therapyTypes') || [];
 
   // Pre-fill from intake answers stored on profile
   useEffect(() => {
