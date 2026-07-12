@@ -153,7 +153,9 @@ export function SessionRequestsCard() {
   const past = requests.filter(r => r.status !== 'new');
   const openClient = clientRequests.filter(r => r.status === 'pending');
   const pastClient = clientRequests.filter(r => r.status !== 'pending');
-  const totalOpen = open.length + openClient.length;
+  const openConn = connReqs.filter(r => r.status === 'pending');
+  const pastConn = connReqs.filter(r => r.status !== 'pending');
+  const totalOpen = open.length + openClient.length + openConn.length;
 
   return (
     <Card>
