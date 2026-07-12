@@ -6,6 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '@/components/ui/textarea';
 import type { Client, Assignment } from '../types';
+import { CredentialReverificationBanner } from '../CredentialReverificationBanner';
 
 interface HomeViewProps {
   activeClients: Client[];
