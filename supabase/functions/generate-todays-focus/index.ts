@@ -634,17 +634,27 @@ Deno.serve(async (req) => {
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
 
     const authHeader = req.headers.get("Authorization") ?? "";
+    const token = authHeader.replace(/^Bearer\s+/i, "");
     const userClient = createClient(SUPABASE_URL, ANON, {
       global: { headers: { Authorization: authHeader } },
     });
-    const { data: userData } = await userClient.auth.getUser();
-    const user = userData?.user;
+    let user: { id: string } | null = null;
+    if (token) {
+      const { data: claimsData } = await userClient.auth.getClaims(token);
+      const sub = claimsData?.claims?.sub;
+      if (sub) user = { id: sub };
+    }
+    if (!user) {
+      const { data: userData } = await userClient.auth.getUser();
+      if (userData?.user) user = { id: userData.user.id };
+    }
     if (!user) {
       return new Response(JSON.stringify({ error: "unauthorized" }), {
         status: 401,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+
 
     let body: any = {};
     try { body = await req.json(); } catch { /* ignore */ }
