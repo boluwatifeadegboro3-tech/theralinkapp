@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Cloud } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { formatFeelingTag } from '@/lib/checkin/tagLabels';
 
 interface FeelingTagCloudProps {
   feelingTags: string[];
@@ -71,7 +72,7 @@ export const FeelingTagCloud = ({ feelingTags }: FeelingTagCloudProps) => {
               variant={getTagVariant(count)}
               className={`${getTagSize(count)} cursor-default transition-transform hover:scale-105`}
             >
-              {tag}
+              {formatFeelingTag(tag)}
               <span className="ml-1.5 opacity-60">×{count}</span>
             </Badge>
           ))}

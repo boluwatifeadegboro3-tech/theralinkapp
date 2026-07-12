@@ -23,6 +23,7 @@ import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianG
 import { ChatWindow, ScheduleVideoModal, VideoSessionCard } from '@/components/communication';
 import { VideoSession, useVideoSessions } from '@/hooks/useVideoSessions';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
+import { humanizeValue } from '@/lib/humanLabels';
 
 interface ClientProfile {
   id?: string;
