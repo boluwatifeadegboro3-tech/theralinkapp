@@ -94,6 +94,7 @@ const TIPP = lazy(() => import("./pages/tools/TIPP"));
 const Notifications = lazy(() => import("./pages/Notifications"));
 const Reflect = lazy(() => import("./pages/Reflect"));
 const OAuthCallback = lazy(() => import("./pages/OAuthCallback"));
+const Connections = lazy(() => import("./pages/Connections"));
 
 // Heavy AppShell — auth/subscription/toaster providers and adornments.
 // Loaded lazily so the landing page doesn't ship them in the initial bundle.
