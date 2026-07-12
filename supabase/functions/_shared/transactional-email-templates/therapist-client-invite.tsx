@@ -77,7 +77,7 @@ export const template = {
   previewData: {
     therapistName: 'Dr. Alex Rivera',
     clientName: 'Sam Taylor',
-    connectUrl: 'https://theralinkapp.me/join/example-token',
+    connectUrl: 'https://theralinkapp.me/invite/example-token',
     note: 'Looking forward to working together.',
     existingAccount: false,
   },

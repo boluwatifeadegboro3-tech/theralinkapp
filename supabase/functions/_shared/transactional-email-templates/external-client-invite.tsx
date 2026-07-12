@@ -69,7 +69,7 @@ export const template = {
   previewData: {
     therapistName: 'Dr. Alex Rivera',
     clientName: 'Sam',
-    connectUrl: 'https://theralinkapp.me/join/example-token',
+    connectUrl: 'https://theralinkapp.me/invite/example-token',
   },
 } satisfies TemplateEntry
 

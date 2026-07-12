@@ -27,7 +27,7 @@ export const template = {
   component: Email,
   subject: (d: Record<string, any>) => `${d?.therapistName ?? 'Your therapist'} accepted your session request`,
   displayName: 'Client. session request accepted',
-  previewData: { requesterName: 'Alex', therapistName: 'Dr. Sarah Johnson', connectUrl: 'https://theralinkapp.me/join/abc' },
+  previewData: { requesterName: 'Alex', therapistName: 'Dr. Sarah Johnson', connectUrl: 'https://theralinkapp.me/invite/abc' },
 } satisfies TemplateEntry
 
 const main = { backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif' }

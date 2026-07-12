@@ -185,7 +185,7 @@ Deno.serve(async (req) => {
       return json({ error: 'token_failed' }, 500)
     }
 
-    const connectUrl = `https://theralinkapp.me/join/${tok.token}`
+    const connectUrl = `https://theralinkapp.me/invite/${tok.token}`
 
     const { error: emailErr } = await admin.functions.invoke(
       'send-transactional-email',
