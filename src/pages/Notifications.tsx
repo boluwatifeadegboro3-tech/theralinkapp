@@ -58,9 +58,29 @@ export default function Notifications() {
     return buckets;
   }, [notifications]);
 
+  // Deterministic fallback routes so every kind lands somewhere concrete.
+  const FALLBACK_ROUTE: Record<string, string> = {
+    session_request: '/therapist?tab=requests',
+    session_request_accepted: '/my-therapist',
+    session_request_declined: '/my-therapist',
+    client_connected: '/therapist?tab=clients',
+    connection_accepted: '/my-therapist',
+    therapist_message: '/my-therapist?tab=messages',
+    client_message: '/therapist?tab=messages',
+    shared_entry: '/therapist?tab=clients',
+    pre_session_digest: '/therapist?tab=clients',
+    discoverability_decision: '/therapist?tab=settings',
+    self_reminder: '/dashboard',
+    therapist_invitation: '/invitations',
+    system_update: settingsHref,
+  };
+
+  const routeFor = (n: NotificationRow) =>
+    n.route || FALLBACK_ROUTE[n.kind] || '/dashboard';
+
   const handleTap = async (n: NotificationRow) => {
     if (!n.read_at) markRead(n.id);
-    if (n.route) navigate(n.route);
+    navigate(routeFor(n));
   };
 
   const hasAny = notifications.length > 0;
