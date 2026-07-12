@@ -634,6 +634,7 @@ export default function Therapist() {
               onSelectClient={(client) => setSelectedClient(client)}
               onInviteClick={() => setInviteOpen(true)}
               onJumpToInsights={() => setActiveView('clients')}
+              onOpenWorkspace={() => setActiveView('workspace')}
             />
           </>
         );

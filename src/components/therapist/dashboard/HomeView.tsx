@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { format, parseISO, startOfDay, endOfDay, subDays, differenceInMinutes } from 'date-fns';
-import { AlertTriangle, Video, FileText, Clock } from 'lucide-react';
+import { AlertTriangle, Video, FileText, Clock, ClipboardEdit, ChevronRight } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '@/components/ui/textarea';
-import { SessionRequestsCard } from '@/components/therapist/SessionRequestsCard';
 import type { Client, Assignment } from '../types';
 
 interface HomeViewProps {
@@ -15,6 +14,7 @@ interface HomeViewProps {
   onSelectClient: (client: Client) => void;
   onInviteClick: () => void;
   onJumpToInsights?: () => void;
+  onOpenWorkspace?: () => void;
 }
 
 interface SessionRow {
@@ -49,6 +49,7 @@ export function HomeView({
   onSelectClient,
   onInviteClick,
   onJumpToInsights,
+  onOpenWorkspace,
 }: HomeViewProps) {
   const { user, profile } = useAuth();
   const { toast } = useToast();
@@ -456,8 +457,25 @@ export function HomeView({
         )}
       </section>
 
-      {/* Public session requests inbox */}
-      <SessionRequestsCard />
+      {/* Workspace entry (replaces the old requests inbox; requests now live in the footer tab) */}
+      {onOpenWorkspace && (
+        <button
+          type="button"
+          onClick={onOpenWorkspace}
+          className="w-full text-left rounded-[20px] p-5 border-[1.5px] border-card-border bg-card hover:border-primary/40 transition-colors flex items-center gap-4 group"
+        >
+          <div className="w-11 h-11 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+            <ClipboardEdit className="h-5 w-5" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-medium text-foreground">Open workspace</p>
+            <p className="text-[11px] text-muted-foreground mt-0.5">
+              Session notes, agendas, homework and clinical tools in one place.
+            </p>
+          </div>
+          <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-colors shrink-0" />
+        </button>
+      )}
     </div>
   );
 }
