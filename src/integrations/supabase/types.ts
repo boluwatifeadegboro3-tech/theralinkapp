@@ -999,6 +999,45 @@ export type Database = {
         }
         Relationships: []
       }
+      client_therapist_invites: {
+        Row: {
+          accepted_at: string | null
+          accepted_by_user_id: string | null
+          client_user_id: string
+          created_at: string
+          id: string
+          note: string | null
+          status: string
+          therapist_email: string
+          therapist_name: string | null
+          token: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          accepted_by_user_id?: string | null
+          client_user_id: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          status?: string
+          therapist_email: string
+          therapist_name?: string | null
+          token?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          accepted_by_user_id?: string | null
+          client_user_id?: string
+          created_at?: string
+          id?: string
+          note?: string | null
+          status?: string
+          therapist_email?: string
+          therapist_name?: string | null
+          token?: string
+        }
+        Relationships: []
+      }
       clinical_assessments: {
         Row: {
           assessment_type: string

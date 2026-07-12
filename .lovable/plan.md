@@ -1,84 +1,49 @@
 # Plan
 
-Four independent workstreams. All preserve existing design language, tokens, and animations.
+## 1. Client-invites-therapist flow (during signup)
 
----
+Today the client onboarding only accepts an invite link/code *from* a therapist. If a client is already working with a therapist who isn't on Theralink, there's no path. We'll add a second option on the same "Do you have a therapist invite link?" step.
 
-## 1. Therapist workspace layout cleanup
+**UX (client onboarding, Step 3 of 8):**
+- Convert the current single-input step into two clearly separated options with tab-style toggles:
+  1. **"I have an invite link"** — existing paste-code field (unchanged).
+  2. **"Invite my therapist"** — new form: therapist name, therapist email, optional personal note. Button: *Send invitation*.
+- Both options remain optional; "Skip" continues to advance the wizard.
+- After a successful therapist invite, show inline confirmation ("We'll email {name} an invitation to join Theralink and connect with you.") and auto-advance.
 
-**Remove side menu (desktop sidebar)**
-- `TherapistLayout.tsx`: drop `<TherapistSidebar />` and the desktop grid column that hosts it. Main pane becomes full-width on desktop; `TherapistBottomNav` stays as the sole nav on mobile, and we add a slim top nav (logo + view title + Profile) for desktop since the sidebar is gone.
-- Keep `TherapistSidebar.tsx` file but stop importing it (safe to delete later).
+**Backend:**
+- New table `public.client_therapist_invites` (client_user_id, therapist_email, therapist_name, note, status pending|sent|accepted|declined, created_at, accepted_at, token). RLS: client can insert/select their own rows; service_role full.
+- New edge function `send-therapist-invite`: validates input, inserts row, sends branded email via existing `send-transactional-email` sender (`Theralink <Info@theralinkapp.me>`). Subject: *"{ClientName} has invited you to join Theralink"*. CTA link → `/join-therapist?invite={token}` (existing page — extend it to auto-prefill and, on therapist signup completion, create the connection with the inviting client).
+- On therapist signup via that link: mark invite `accepted`, create pending entry in `therapist_client_connections` so the client sees the therapist appear once approved.
 
-**Remove Requests from the dashboard**
-- `TherapistDashboardView` / `HomeView`: remove the `SessionRequestsCard` block. Requests already live in the footer tab.
+**Client-side surfacing after onboarding:**
+- Add a "Invite your therapist" entry point in client Settings → Care team so the flow isn't only available at signup.
 
-**Add Workspace to navigation**
-- Extend `TherapistView` union with `'workspace'`.
-- Replace the removed Requests slot on the dashboard with a **Workspace** entry card (quick link into the workspace view — the same content that lived behind the sidebar "Workspace" item).
-- Add a **Workspace** item to the footer as a 6th tab OR (preferred, keeps 5-tab rhythm) swap the current dashboard tile: dashboard keeps Home/Clients/Tasks/Requests/Profile in footer, and Workspace is reached via the dashboard card. Confirm preference in build; default = dashboard card.
+## 2. Landing hero spacing
 
----
+Purely presentational. File: `src/components/landing/editorial/EditorialHero.tsx`.
 
-## 2. Email rebrand: "theralinkapp" → "Theralink"
+Current: `pt-24 pb-16 md:pt-32 md:pb-20` under a sticky nav → large empty band above the "FOR ME" label.
 
-**Sender identity**
-- `send-transactional-email/index.ts` and `auth-email-hook/index.ts`: set `FROM_NAME = "Theralink"` and `FROM_EMAIL = "Info@theralinkapp.me"`. Header becomes `Theralink <Info@theralinkapp.me>`.
-- Sweep every edge function under `supabase/functions/**` for hardcoded `theralinkapp` / `TheraLink App` / `noreply@` senders and replace.
+Changes:
+- Section padding → `pt-6 md:pt-10 pb-12 md:pb-16` (≈24px mobile / 40px desktop below nav).
+- Reduce label→toggle gap: role tagline `mb-5` → `mb-3`; drop "Tap to switch view" hint bottom margin (`mb-2` → `mb-1`); toggle container `mb-8` → `mb-5`.
+- Headline top: unchanged size, but the cumulative reduction lifts it ~80–100px into the first viewport.
+- Verify sticky-nav offset still clears (nav has its own height; no overlap because section is no longer negative-margin).
+- Mobile: same tokens apply via the `md:` breakpoints above; check at 393×588 (current preview) that headline first line is above the fold.
 
-**Template copy sweep**
-Every file in `supabase/functions/_shared/email-templates/` and `supabase/functions/_shared/transactional-email-templates/`:
-- Replace brand string `theralinkapp` → `Theralink` in visible copy (URLs untouched).
-- Rewrite subject + body of `therapist-client-invite.tsx` per user's example:
-  - Subject: `You're invited to connect on Theralink`
-  - Body opener: `{therapistName} has invited you to join Theralink. Connect securely, access your mental health tools, and begin using Theralink with your therapist.`
-- Apply the same tone pass to sibling invite/notification templates (client-invite, welcome, therapist-welcome, session reminders, etc.) so branding reads "Theralink" consistently — no "theralinkapp" surface anywhere.
+No typography, color, or component structure changes.
 
-Redeploy `send-transactional-email` and `auth-email-hook` after edits.
+## Files touched
 
----
+- `src/pages/ClientOnboarding.tsx` (or the existing invite step component — will confirm exact path at build time)
+- `src/components/landing/editorial/EditorialHero.tsx`
+- `src/pages/JoinTherapist.tsx` (extend to consume `?invite=` token)
+- `src/pages/Settings*` (client care team section — add "Invite your therapist" entry)
+- New: `supabase/functions/send-therapist-invite/index.ts`
+- New migration: `client_therapist_invites` table + RLS + GRANTs
+- New: `supabase/functions/_shared/transactional-email-templates/client-invites-therapist.tsx`
 
-## 3. Therapist onboarding: expanded milestones
+## Open question
 
-Keep the existing wizard shell (progress indicator, motion, card styling, Skip/Next controls). Split the current flow into **4 required milestones + 5 optional milestones**, one topic per screen so nothing feels crowded.
-
-**Required (blocks "Submit for approval")**
-1. **Personal Information** — full name, professional title, headshot upload, email
-2. **Credential Verification** — registration/licence number, licensing body, government ID upload, years licensed
-3. **Professional Profile** — years of experience, modalities, specialties, bio (≥150 chars, live counter), who you work best with, min/max client age, therapy types (Individual/Couples/Family/Group)
-4. **Practice Information** — session formats (Video/Audio/In-person), country, timezone, availability summary, session fee
-
-**Optional (each screen has visible "Optional" chip + Skip button)**
-5. **Languages & Education** — languages spoken, education, additional certifications, professional memberships
-6. **Media & Web** — intro video, practice website, profile banner, social links
-7. **Practice Details** — office address, insurance accepted, sliding scale, session length, cancellation policy, evening/weekend availability, accessibility info
-8. **Client Experience** — welcome message, what to expect in first session, treatment philosophy, average response time, free consultation
-9. **Inclusivity & Specialisation** — LGBTQ+ affirming, faith-based therapy, cultural/multilingual expertise
-
-**Submit gate**
-- "Submit for approval" button disabled until all required fields on milestones 1–4 pass validation. Inline summary lists any missing required fields.
-
-**Post-onboarding edit**
-- Profile → Edit Profile exposes every field (required + optional) grouped by the same milestone headings.
-- If any *verified* field (licence number, licensing body, government ID, years licensed) changes after approval:
-  - Set `therapist_credentials.status = 'pending'` (re-verification).
-  - Profile stays live (`is_published` / marketplace visibility unchanged) while re-review happens.
-  - Show a banner: "Your updated credentials are under review."
-
-**Schema**
-- Reuse existing `therapist_applications` / `profiles` / `therapist_credentials` columns where present. Add columns only for genuinely new optional fields (e.g. `intro_video_url`, `profile_banner_url`, `office_address`, `insurance_accepted`, `sliding_scale`, `session_length_minutes`, `cancellation_policy`, `evening_weekend_availability`, `accessibility_info`, `welcome_message`, `first_session_expectations`, `treatment_philosophy`, `avg_response_time`, `free_consultation`, `lgbtq_affirming`, `faith_based`, `cultural_expertise`, `social_links jsonb`). One migration, with GRANTs and RLS unchanged (owner-only writes).
-
----
-
-## 4. Remove "Profile Completeness"
-
-- Delete the Profile Completeness card from the therapist console (dashboard/home view) and from Settings.
-- Remove the related hook usage and any nav badges tied to it. Onboarding progress is now the single source of truth for completeness.
-
----
-
-## Out of scope
-
-- Redesigning the workspace inner content, dashboard cards, or footer icon set beyond the specific removals/additions above.
-- Client-side navigation and client email templates (only the sender identity + brand word changes apply to them).
-- Migrating existing therapist rows — new optional columns default null; existing therapists see empty optional fields they can fill from Edit Profile.
+Should the invited therapist, upon accepting, be **auto-connected** to the client (pending client confirmation), or should the client still have to approve after the therapist signs up? Default assumption: auto-create a **pending** connection visible to both sides, requiring one-tap confirmation from the client — safest for consent.
