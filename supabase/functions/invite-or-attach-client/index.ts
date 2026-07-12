@@ -54,17 +54,16 @@ Deno.serve(async (req) => {
 
     const admin = createClient(supabaseUrl, serviceKey)
 
-    // Authorization: caller must be a therapist or admin. Manual verification
-    // is no longer required for core console actions.
-    // The service-role client below bypasses RLS, so we must enforce the
-    // therapist-only rule that RLS would normally apply here in code.
-    const [{ data: therapistRole }, { data: adminRole }, { data: roleProfile }] = await Promise.all([
+    // Authorization: caller must have a verified therapist or admin role.
+    // Self-editable profile fields (intent_role, professional_title, therapist_bio)
+    // are NOT sufficient — any authenticated user can set them.
+    const [{ data: therapistRole }, { data: adminRole }, { data: verifiedProfile }] = await Promise.all([
       admin.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'therapist').maybeSingle(),
       admin.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'admin').maybeSingle(),
-      admin.from('profiles').select('intent_role, therapist_bio, professional_title').eq('id', user.id).maybeSingle(),
+      admin.from('profiles').select('therapist_verified').eq('id', user.id).maybeSingle(),
     ])
-    const isTherapist = !!therapistRole || !!adminRole || (roleProfile as any)?.intent_role === 'therapist' || !!(roleProfile as any)?.therapist_bio || !!(roleProfile as any)?.professional_title
-    if (!isTherapist) return json({ error: 'forbidden' }, 403)
+    const isVerifiedTherapist = !!therapistRole || !!adminRole || (verifiedProfile as any)?.therapist_verified === true
+    if (!isVerifiedTherapist) return json({ error: 'forbidden' }, 403)
 
     // Therapist display name for the email
     const { data: therapist } = await admin
