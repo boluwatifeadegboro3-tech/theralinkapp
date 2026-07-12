@@ -1,102 +1,217 @@
-import { useState, useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronRight, CheckCircle2 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/lib/auth';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 
-const TOUR_COUNT_KEY = 'theralink_tour_show_count';
-const MAX_SHOWS = 1;
+const CLIENT_KEY = 'theralink_tour_client_seen';
+const THERAPIST_KEY = 'theralink_tour_therapist_seen';
 
-const STEP_KEYS = [
-  { emoji: null, useLogo: true, titleKey: 'tour.welcome', bodyKey: 'tour.welcomeBody', ctaKey: 'tour.letsGo', isLast: false },
-  { emoji: '🏠', useLogo: false, titleKey: 'tour.dashboard', bodyKey: 'tour.dashboardBody', ctaKey: 'tour.next', isLast: false },
-  { emoji: '✅', useLogo: false, titleKey: 'tour.checkIn', bodyKey: 'tour.checkInBody', ctaKey: 'tour.next', isLast: false },
-  { emoji: '🧰', useLogo: false, titleKey: 'tour.support', bodyKey: 'tour.supportBody', ctaKey: 'tour.next', isLast: false },
-  { emoji: '📊', useLogo: false, titleKey: 'tour.insights', bodyKey: 'tour.insightsBody', ctaKey: 'tour.next', isLast: false },
-  { emoji: '💬', useLogo: false, titleKey: 'tour.thera', bodyKey: 'tour.theraBody', ctaKey: 'tour.next', isLast: false },
-  { emoji: '🎉', useLogo: false, titleKey: 'tour.allSet', bodyKey: 'tour.allSetBody', ctaKey: 'tour.startExploring', isLast: true },
-];
+interface Step {
+  title: string;
+  body: string | JSX.Element;
+  cta: string;
+  onCta?: () => void;
+  showLogo?: boolean;
+  spotlight?: string; // data-tour selector
+}
 
 export function AppTour() {
-  const { t } = useTranslation('dashboard');
-  const { profile } = useAuth();
+  const { profile, userRole } = useAuth();
+  const navigate = useNavigate();
   const [visible, setVisible] = useState(false);
   const [step, setStep] = useState(0);
 
+  const isTherapist = userRole === 'therapist' || userRole === 'admin';
+  const storageKey = isTherapist ? THERAPIST_KEY : CLIENT_KEY;
+
+  const steps: Step[] = useMemo(() => {
+    if (isTherapist) {
+      return [
+        {
+          showLogo: true,
+          title: 'Welcome to TheraLink',
+          body: 'Your clinical command center. Let\u2019s show you the five places you\u2019ll use every day.',
+          cta: 'Let\u2019s go',
+        },
+        {
+          title: 'Your dashboard',
+          body: 'Every client, alert, and pending request lives on your dashboard. Start each day here.',
+          cta: 'Next',
+          spotlight: 'therapist-dashboard',
+        },
+        {
+          title: 'Inviting clients',
+          body: 'Send a secure invite by email. Existing users receive it in\u2011app; new users get a sign\u2011up link that auto\u2011connects them.',
+          cta: 'Next',
+          spotlight: 'therapist-invite',
+        },
+        {
+          title: 'Shared reflections & sessions',
+          body: 'Review what clients choose to share, run video sessions, and prepare with a hourly pre\u2011session digest.',
+          cta: 'Next',
+          spotlight: 'therapist-clients',
+        },
+        {
+          title: 'Profile & settings',
+          body: 'Complete your public profile so clients can discover you, and tune notifications and availability.',
+          cta: 'Finish tour',
+          onCta: () => navigate('/therapist?tab=profile'),
+          spotlight: 'therapist-profile',
+        },
+      ];
+    }
+    return [
+      {
+        showLogo: true,
+        title: 'Welcome to TheraLink',
+        body: 'A secure mental health platform that supports your wellbeing \u2014 whether or not you\u2019re in therapy.',
+        cta: 'Let\u2019s go',
+      },
+      {
+        title: 'Start here',
+        body: 'Your Home screen is where you check in, complete Today\u2019s Focus, and get personalised guidance.',
+        cta: 'Next',
+        spotlight: 'nav-home',
+      },
+      {
+        title: 'Where to go depending on what you need',
+        body: (
+          <ul className="text-left space-y-2 text-sm text-muted-foreground">
+            <li>\u2022 Need to get something off your mind? Open <strong className="text-foreground">Thera</strong>.</li>
+            <li>\u2022 Want to write privately? Open <strong className="text-foreground">Reflections</strong>.</li>
+            <li>\u2022 Want to see how you\u2019re doing over time? Open <strong className="text-foreground">Progress</strong>.</li>
+            <li>\u2022 Looking for professional support? Open <strong className="text-foreground">Find a therapist</strong>.</li>
+            <li>\u2022 Already working with one? Connect from your <strong className="text-foreground">Connections</strong> page.</li>
+          </ul>
+        ),
+        cta: 'Next',
+      },
+      {
+        title: 'Your privacy',
+        body: 'Everything is private by default. You decide what you share. If you connect to a therapist, only reflections you explicitly share become visible to them.',
+        cta: 'Next',
+      },
+      {
+        title: 'You\u2019re ready',
+        body: 'Take a moment to check in with yourself \u2014 it takes less than a minute.',
+        cta: 'Start my first check\u2011in',
+        onCta: () => navigate('/check-in'),
+      },
+    ];
+  }, [isTherapist, navigate]);
+
   useEffect(() => {
-    const count = parseInt(localStorage.getItem(TOUR_COUNT_KEY) || '0', 10);
-    if (count >= MAX_SHOWS) return;
     if (!profile?.created_at) return;
-    // New users only: account created within the last 24 hours
+    if (localStorage.getItem(storageKey) === '1') return;
     const ageMs = Date.now() - new Date(profile.created_at).getTime();
     if (ageMs > 24 * 60 * 60 * 1000) {
-      localStorage.setItem(TOUR_COUNT_KEY, String(MAX_SHOWS));
+      localStorage.setItem(storageKey, '1');
       return;
     }
-    const timer = setTimeout(() => {
+    const t = setTimeout(() => {
       setVisible(true);
-      localStorage.setItem(TOUR_COUNT_KEY, String(MAX_SHOWS));
+      localStorage.setItem(storageKey, '1');
     }, 800);
-    return () => clearTimeout(timer);
-  }, [profile?.created_at]);
+    return () => clearTimeout(t);
+  }, [profile?.created_at, storageKey]);
 
   const dismiss = () => setVisible(false);
-  const next = () => {
-    if (step < STEP_KEYS.length - 1) setStep((s) => s + 1);
-    else dismiss();
-  };
+  const current = steps[step];
+  const isLast = step === steps.length - 1;
 
-  const current = STEP_KEYS[step];
+  const next = () => {
+    if (isLast) {
+      current.onCta?.();
+      dismiss();
+    } else {
+      setStep((s) => s + 1);
+    }
+  };
 
   return (
     <AnimatePresence>
       {visible && (
         <>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/50 z-[60]" onClick={dismiss} />
           <motion.div
-            initial={{ opacity: 0, scale: 0.93, y: 24 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-[60]"
+            onClick={dismiss}
+          />
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 24 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.93, y: 24 }}
+            exit={{ opacity: 0, scale: 0.94, y: 24 }}
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
             className="fixed inset-0 z-[61] flex items-center justify-center p-4 pointer-events-none"
           >
             <div className="bg-card border border-border rounded-2xl shadow-2xl w-full max-w-sm pointer-events-auto overflow-hidden">
               <div className="flex items-center justify-between px-5 pt-5 pb-0">
                 <div className="flex gap-1.5">
-                  {STEP_KEYS.map((_, i) => (
-                    <div key={i} className={cn('h-1.5 rounded-full transition-all duration-300', i === step ? 'w-6 bg-primary' : i < step ? 'w-3 bg-primary/40' : 'w-3 bg-muted')} />
+                  {steps.map((_, i) => (
+                    <div
+                      key={i}
+                      className={cn(
+                        'h-1.5 rounded-full transition-all duration-300',
+                        i === step ? 'w-6 bg-primary' : i < step ? 'w-3 bg-primary/40' : 'w-3 bg-muted',
+                      )}
+                    />
                   ))}
                 </div>
-                <button onClick={dismiss} className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-md" aria-label={t('tour.closeTour')}>
+                <button
+                  onClick={dismiss}
+                  className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-md"
+                  aria-label="Close tour"
+                >
                   <X className="w-4 h-4" />
                 </button>
               </div>
               <div className="p-6 space-y-5">
                 <AnimatePresence mode="wait">
-                  <motion.div key={step} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.18 }} className="space-y-4">
-                    {current.useLogo ? (
-                      <img src={theralinkLogo} alt="Theralink" width={80} height={80} decoding="async" loading="lazy" className="w-20 h-20 object-contain mx-auto" />
+                  <motion.div
+                    key={step}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -20 }}
+                    transition={{ duration: 0.18 }}
+                    className="space-y-4"
+                  >
+                    {current.showLogo ? (
+                      <img
+                        src={theralinkLogo}
+                        alt="TheraLink"
+                        width={72}
+                        height={72}
+                        className="w-16 h-16 object-contain mx-auto"
+                      />
                     ) : (
-                      <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
-                        <span className="text-3xl leading-none">{current.emoji}</span>
-                      </div>
+                      <div className="w-12 h-1 rounded-full bg-primary mx-auto" />
                     )}
                     <div className="text-center space-y-2">
-                      <h2 className="text-lg font-bold text-foreground leading-snug">{t(current.titleKey)}</h2>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{t(current.bodyKey)}</p>
+                      <h2 className="text-lg font-bold text-foreground leading-snug">{current.title}</h2>
+                      {typeof current.body === 'string' ? (
+                        <p className="text-sm text-muted-foreground leading-relaxed">{current.body}</p>
+                      ) : (
+                        current.body
+                      )}
                     </div>
                   </motion.div>
                 </AnimatePresence>
-                <Button className="w-full gap-2" variant={current.isLast ? 'hero' : 'default'} onClick={next}>
-                  {t(current.ctaKey)}
-                  {current.isLast ? <CheckCircle2 className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+                <Button className="w-full gap-2" variant={isLast ? 'hero' : 'default'} onClick={next}>
+                  {current.cta}
+                  {isLast ? <CheckCircle2 className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
                 </Button>
-                {step < STEP_KEYS.length - 1 && (
-                  <button onClick={dismiss} className="w-full text-xs text-muted-foreground hover:text-foreground transition-colors py-1">
-                    {t('tour.skipTour')}
+                {!isLast && (
+                  <button
+                    onClick={dismiss}
+                    className="w-full text-xs text-muted-foreground hover:text-foreground transition-colors py-1"
+                  >
+                    Skip tour
                   </button>
                 )}
               </div>
