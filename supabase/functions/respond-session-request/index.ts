@@ -42,7 +42,7 @@ Deno.serve(async (req) => {
     if (parsed.data.action === 'accept') {
       // Create invite token
       const { data: tok } = await admin.from('therapist_invite_tokens').insert({ therapist_user_id: user.id }).select('token').single()
-      const connectUrl = tok ? `https://theralinkapp.me/join/${tok.token}` : 'https://theralinkapp.me'
+      const connectUrl = tok ? `https://theralinkapp.me/invite/${tok.token}` : 'https://theralinkapp.me'
 
       await admin.from('public_session_requests').update({
         status: 'accepted', responded_at: new Date().toISOString(),

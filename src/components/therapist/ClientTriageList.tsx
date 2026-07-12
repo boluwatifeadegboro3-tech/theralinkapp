@@ -29,6 +29,10 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
         : 'Never';
 
     for (const client of clients) {
+      // External clients (no platform account) cannot check in — never surface
+      // them as "Disconnected / Never checked in".
+      if ((client as any).is_external) continue;
+
       if (client.hasRiskFlag) {
         items.push({ client, reason: 'High distress check in', lastActivity: getLastActivity(client), severity: 'critical', statusTag: 'At Risk', statusColor: 'bg-destructive/10 text-destructive' });
         continue;
@@ -46,7 +50,12 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
           continue;
         }
       } else {
-        items.push({ client, reason: 'Never checked in', lastActivity: 'Never', severity: 'warning', statusTag: 'Disconnected', statusColor: 'bg-muted text-muted-foreground' });
+        // No check-ins yet, but only flag if they've been connected for a while.
+        const connectedAt = (client as any).connected_at ? new Date((client as any).connected_at) : null;
+        const daysConnected = connectedAt ? differenceInDays(new Date(), connectedAt) : 0;
+        if (daysConnected >= 7) {
+          items.push({ client, reason: 'Never checked in', lastActivity: 'Never', severity: 'warning', statusTag: 'Inactive', statusColor: 'bg-muted text-muted-foreground' });
+        }
         continue;
       }
 

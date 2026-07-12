@@ -1,112 +1,142 @@
-# Rebuild Today's Focus
+## Goal
 
-Today's Focus already exists (edge function `generate-todays-focus`, hook `useTodaysDailyFocus`, card `YourPathTodayCard`). This rewrites the *logic* — what it reads, how it decides, what it outputs, and how it renders — to satisfy the seven rules.
+Two related product changes:
 
-No schema changes needed: `daily_focus` already stores `theme`, `opening_line`, `steps`, `completions`, `carry_context`. Existing 7‑day history query is already in place; the change is in prompt, deterministic post‑processing, and card display.
+**A. Direct Navigation principle** — every tappable item routes straight to its destination, no dead ends, no interstitials.
 
----
-
-## 1. Edge function `generate-todays-focus` — rewrite the brain
-
-**Yesterday signal (Rule 1 + 4)**
-- Query the single most recent `check_ins` row (any age, not just 24h) and derive `yesterday_mood_int` when its calendar day is `today − 1` in the user's local date.
-- Compute 7‑day pattern: mood trend (declining ≥5d / improving ≥5d), checked‑in‑every‑day, no‑checkin‑in‑3d.
-- Feed a new `yesterday_signal` block into the prompt: `{ tier: 'low'|'mid'|'good'|'none', pattern: 'declining'|'improving'|'consistent'|'absent'|null }`.
-
-**Opening‑line contract (Rule 1)**
-- Prompt lists the exact banks from the user's message for low/mid/good and the life_context fallback.
-- The model must pick or lightly vary one, never invent a generic one.
-- Server-side validator: if `yesterday_signal.tier !== 'none'` and the opening line does not reference yesterday/this week/pattern (regex on `yesterday|this week|last few|something shifted|carried|steady`), **retry once**, then deterministically prepend the matching bank line.
-- Keep existing banned patterns; extend with the "has been part of" family already covered.
-
-**Every step routes to a real tool (Rule 2)**
-- Restrict `tool` enum to `journal | breathe | ground | reflect | thera_ai | ritual | moment`. Remove `none` from acceptable outputs (still tolerated in validator, then re-mapped).
-- Server post‑processing: after `validateFocus`, for each step run a coercion pass (already exists on the client — move canonical logic to the function and keep client one as a defense):
-  - `none` → coerce by verbs in instruction to `journal`/`breathe`/`ground`/`reflect`/`thera_ai`/`ritual`.
-  - If still `none`, rewrite the step from a small deterministic bank tied to life_context + slot.
-- Route map is authoritative on both client and server; add a single shared constant duplicated (edge functions can't import from `src/`).
-
-**7‑day no‑repeat (Rule 3)**
-- Existing history query is fine. Strengthen diversity rule text with the exact wording from the user's brief.
-- Post‑validation enforcement: reject if
-  - `theme` (case-insensitive) matches any of last 3 days, OR
-  - `steps.map(tool)` equals yesterday's tool triple, OR
-  - `opening_line` normalised (lowercase, punctuation stripped) matches any of last 3, OR
-  - any `instruction` normalised matches any instruction from last 7.
-- On rejection, retry once with the specific violation quoted. If it still fails, deterministically mutate: swap the offending step from a bank keyed to `(life_context, slot, tool)` that isn't in the last‑7 set.
-
-**Pattern lines (Rule 4)**
-- Add `pattern_line_hint` to context so model can weave into opening or a new `pattern_line` field.
-- No‑checkin ≥3d: force pattern signal to `null` and never mention absence.
-
-**Energy‑matched steps (Rule 5)**
-- Compute `energy_tier` from `avgMood` over last 3 days: `low` (<4), `stable` (4–7), `good` (>7 for 3+ days), `unknown`.
-- Prompt receives `energy_tier` with explicit rules:
-  - low → micro instructions, ≤12 words, no multi‑step; single verb; prefer `breathe`/`ground`/1‑word journal.
-  - stable → current behaviour, ≤22 words.
-  - good → may surface an unreached Moment; ≤22 words; slightly expansive verbs.
-  - unknown → treat as low.
-- Server enforces word cap per tier; if a step exceeds it, retry once, then truncate/replace from bank.
-
-**Win acknowledgement (Rule 6)**
-- Compute `completed_days_streak`: consecutive prior days (up to 7) where all three completions exist in `daily_focus`.
-- If `streak ≥ 5`, append (once) `"You've been showing up for yourself this week. That matters more than it sounds."` to `opening_line`.
-- If yesterday's row has 3 completions and today is fresh, prepend `"Yesterday's focus is done. Here's today's."` — this replaces the standard opening only when no `yesterday_signal.tier` mood line applies (mood takes priority).
-- Never emit numbers, "Day N", or streak counts.
-
-**Life_context lock (Rule 7)**
-- Compute a `life_context_frame`: `grief | burnout | anxiety | breakup | relationship | loneliness | work | generic` from `focus_areas + custom_focus_areas` using existing keyword map.
-- Prompt: "Every step must be consistent with `life_context_frame`. A grief user must never receive a burnout step" (verbatim from brief).
-- Post‑validation: if the coerced frame conflicts (heuristic keyword check on instructions), retry once, then fall back to `buildFallback` which is already frame‑aware.
-
-**Caching (unchanged intent, tightened)**
-- Per‑user per local date. Regenerate only on: `force`, new check‑in landed after cached row, focus areas edited, or a completion just arrived (existing behaviour).
-- No mid‑day regeneration otherwise.
+**B. Redesign the therapist request + invitation lifecycle** so Requests, Invitations, and Active Clients are three distinct states, kept in sync in real time, and the invite email link actually works.
 
 ---
 
-## 2. Client hook `useTodaysDailyFocus` — no logic changes
+## Part 1 — Requests hub (therapist side)
 
-Already handles synchronous cache hydration, midnight rollover, completion optimistic update, silent refresh on check‑in event. Leave as is.
+Rename `SessionRequestsCard` and its page section from "Session requests" to **"Requests"**. Convert it from a single-purpose card into a unified inbox that shows four streams from three tables:
+
+- `client_invitations` (therapist → external email) — outgoing connection requests
+- `therapist_clients` where `status = 'pending'` and the therapist is the recipient — incoming connection requests from in-app users
+- `session_requests` received (client → therapist)
+- `session_requests` / `session_slot_proposals` sent (therapist → client)
+
+Each row shows:
+- Type badge: `Connection Request` or `Session Request`
+- Direction: `Received` or `Sent`
+- Status badge: `Pending` · `Accepted` · `Declined` · `Cancelled` · `Expired`
+- Person name + avatar, relative timestamp, session time when applicable
+- Tap → destination:
+  - Connection request received → detail sheet with Accept / Decline
+  - Connection request sent → detail sheet with Cancel + resend
+  - Session request received → existing session accept/propose flow
+  - Session request sent → proposal detail with Cancel
+
+Filter chips at the top: `All` · `Connection` · `Session` · `Received` · `Sent` · `Pending` · `Accepted` · `Declined` · `Cancelled`.
+
+Live updates via a single Supabase realtime subscription across those tables so both parties see status flips instantly.
+
+## Part 2 — Active Clients must reflect real acceptance
+
+Today, pending invites appear as Active Clients (the "Tuddle · Disconnected · Never checked in" row in the screenshot). Fix by:
+
+- Every list of "Active Clients" (`ClientsTab`, `ClientListTable`, `CaseloadHealth`, triage, "Requiring attention", counts) filters `therapist_clients.status = 'active'` only. Pending / declined / cancelled / expired never appear here.
+- Pending outgoing invites live only inside **Requests**.
+- The "Requiring Attention" strip drops the "Never checked in · Disconnected" pseudo-client entirely.
+- `PendingClientCard` is repurposed as a Requests-list row, not a client row.
+
+## Part 3 — Fix the invite link ("This invite can't be used")
+
+Root cause: `/invite/:token` and `/join/:token` both currently call `lookup_invite_token` / `accept_invite_token`, but the flow for a recipient without an account either consumes the token during signup redirect or lands them post-signup on a URL that no longer matches. Fix:
+
+- `Invitation.tsx` (email link target `/invite/:token`) becomes the single public entry point. It never consumes the token on mount.
+- States: `loading` → `preview` (shows inviter details) → if signed out: `Create account & accept` / `Sign in & accept` / `Decline` → if signed in with matching email: `Accept` / `Decline` → `accepting` → `success`.
+- Accept goes through a new edge function `accept-therapist-invite` (service-role) that:
+  - Validates token (unused, unexpired, not revoked)
+  - Matches `invited_email` to `auth.users.email` case-insensitively
+  - Creates the `therapist_clients` row with `status = 'active'`
+  - Marks invitation `accepted`, stores `used_by`
+  - Idempotent — safe if user reloads
+- Auth redirect flow: `/auth?redirect=/invite/:token` preserves the token so newly-signed-up users land back on the invite screen automatically; the token is only consumed after the explicit Accept tap.
+- The email deep link uses `/invite/:token`; `/join/:token` becomes an alias that forwards.
+
+## Part 4 — Invitation preview shows the inviter
+
+The invite preview screen renders, from `profiles` of the inviting therapist:
+
+- Photo, display name, credentials line (e.g. "Registered Therapist")
+- Short bio (truncated), primary specialisms (Anxiety, Trauma, …)
+- Location, languages
+- Personal note the therapist typed on send
+- Big `Accept` and secondary `Decline` buttons
+
+Same component is used in both the public `/invite/:token` route and the in-app modal for existing users, so external and internal recipients see the same context before deciding.
+
+## Part 5 — In-app delivery for existing accounts
+
+When `send-client-invitation` detects `invited_user_id` is set (email matches an existing profile) it already writes a `notifications` row. Extend so:
+
+- Notification `kind = 'therapist_invitation'` shows in the bell with a badge count.
+- A new `IncomingRequestsCard` on the client dashboard surfaces pending therapist invitations inline (same component as bell target).
+- Tapping the notification or card opens an **in-app invitation sheet** (not the public `/invite/:token` page) that reuses the preview component + Accept / Decline. Accept calls the same `accept-therapist-invite` edge function.
+- Email is still sent as a fallback, but the in-app path is primary for existing users.
+
+## Part 6 — Real-time sync of both sides
+
+- `accept-therapist-invite`, `decline-therapist-invite`, `cancel-therapist-invite` edge functions perform all state transitions server-side so both accounts converge.
+- Therapist Requests view and client dashboard both subscribe to `therapist_clients`, `client_invitations`, `session_requests`, and `notifications` filtered by their own id — so a status change on one device updates the other within a second.
+
+## Part 7 — Direct Navigation audit (global)
+
+Establish the rule: **every visually-actionable element navigates to its concrete destination**. Concrete sweep:
+
+- **Notifications** (`Notifications.tsx`, bell dropdown): every row uses its `route` field to navigate to the exact target (message thread, invitation sheet, reflection, check-in, session, etc.), not `/notifications`.
+- **Dashboard cards** (client + therapist): Today's Focus card → activity route; Reflections tile → `/reflections`; Progress tile → `/progress`; Thera tile → `/thera`; Find a Therapist tile → `/find-support`; Check-in row → that specific check-in `/check-in/:id`; Journal entry → `/journal/:id`.
+- **Settings groupings** (`Profile.tsx`, Settings sections): each category row (Notification Settings, Privacy & Security, Language, Subscription, etc.) links to a dedicated sub-route rather than expanding an accordion or being decorative.
+- **Therapist rows**: tap a marketplace card → `/therapist/:id`; tap a client row → `/therapist/client/:id`; tap a request row → its detail sheet.
+- **Back navigation**: continue using the existing `navStack` / `SmartBack` so context is preserved, no jumps to home.
+- Add a shared `<Tappable>` (or lint rule + code review checklist) so any card/row with `role="button"` must accept an `onClick` or `to`. Purely decorative elements lose `hover:` and cursor styles.
+
+The audit ships as a single sweep across `src/pages/**` and the top-level dashboard/therapist component folders, each file touched only where a currently non-navigating element should navigate.
 
 ---
 
-## 3. Card `YourPathTodayCard` — display rules
+## Technical section
 
-- **Always expanded on home** — already is; explicitly remove any conditional that could collapse. Confirm no ancestor collapses it.
-- **Three steps visible immediately** — already the case.
-- **Each step tappable, opens correct tool** — already wired via `TOOL_ROUTE` + `coerceTool`. Add unit-like guard: if `canonicalRoute === 'none'`, replace with `/journal/new` (never render a dead row).
-- **Completed styling** — keep sage check + `line-through opacity-60`. Slight fade (opacity 0.7 on the row) — already close, tighten values.
-- **All three complete** — already shows sage‑pale card with exact copy `"You've done today's focus. See you tomorrow."` (matches brief).
-- **Midnight reset** — hook already ticks every 60s and re-hydrates for new local date.
-- **Pattern / win lines** — display `focus.carry_context.continuity_note` (already rendered) plus a new optional `focus.pattern_line` under the opening in the same sage italic style.
-- Remove the "Carrying" chip row from the front of steps? No — user did not ask; leave. Keep "Update what I'm carrying" pencil.
+### Database
 
----
+Migration:
 
-## 4. Files touched
+- Add `status` transitions to `client_invitations`: ensure enum-like check accepts `pending | accepted | declined | cancelled | expired`.
+- Backfill: any `therapist_clients` row whose corresponding invitation is still `pending` is downgraded to `status = 'pending'` (or deleted if never accepted). Verify with the user before running destructive backfill.
+- Index `client_invitations(therapist_user_id, status)` and `(invited_user_id, status)` for the new lists.
+- RLS: therapist can select their own invitations (already true); invited user (matched by `invited_user_id` or `lower(invited_email) = lower(auth.email())`) can select + update status of invitations addressed to them.
 
-- `supabase/functions/generate-todays-focus/index.ts` — rewrite prompt + validator + deterministic banks + energy tier + streak + pattern detection + yesterday tier.
-- `src/components/dashboard/YourPathTodayCard.tsx` — render optional `pattern_line`, tighten completed fade, guarantee no dead‑route rows, ensure always expanded.
-- `src/hooks/useTodaysDailyFocus.ts` — extend `TodaysDailyFocus` type with optional `pattern_line: string | null`, pass through in `rowToFocus`.
+### Edge functions
 
-No DB migration. No new tables. No new routes.
+- `accept-therapist-invite` (new) — token in, creates/activates `therapist_clients`, marks invitation accepted, inserts notification for therapist.
+- `decline-therapist-invite` (new) — marks invitation declined, notifies therapist.
+- `cancel-therapist-invite` (new, therapist-only) — cancels a pending outgoing invite.
+- `send-client-invitation` — unchanged except it stops creating any `therapist_clients` row up front.
 
----
+### Frontend structure
 
-## Technical notes
+New:
+- `src/pages/therapist/Requests.tsx` (or refactor within `TherapistWorkspace`) — unified inbox.
+- `src/components/therapist/requests/RequestRow.tsx`, `RequestFilters.tsx`, `RequestDetailSheet.tsx`.
+- `src/components/invitations/InviteePreview.tsx` — shared inviter preview.
+- `src/components/invitations/IncomingRequestsCard.tsx` — client dashboard surfacing.
+- `src/hooks/useTherapistRequests.ts`, `src/hooks/useIncomingInvites.ts` — with realtime subscriptions.
 
-- Instruction banks live inside the edge function as typed constants keyed by `(frame, slot, tool, energy_tier)`. Small (~40 lines).
-- Yesterday tier thresholds: 1–4 low, 5–6 mid, 7–10 good (per brief).
-- "Yesterday" is `today_local − 1` in user's local date (client passes `local_date`; function derives `yesterday_local` by subtracting one day from that string).
-- Streak query: single `select focus_date, completions from daily_focus where user_id and focus_date < today order desc limit 7`, count consecutive days from `today−1` down where `completions.length === 3`.
-- All new prompt fields are additive; existing legacy columns (`anchor`, `extension`, `title`, `prompt`, `cta_label`, `cta_route`, `category`, `source`) stay populated as today.
+Refactored:
+- `Invitation.tsx` — preview-first, never consumes token on mount, routes through the new edge function.
+- `JoinTherapist.tsx` — alias that redirects to `/invite/:token`.
+- `SessionRequestsCard.tsx` → replaced by Requests inbox surface on the therapist home.
+- Client/attention lists filter to `status = 'active'`.
+- Notifications, dashboards, and settings pages routed per the Direct Navigation audit.
 
----
+### Rollout order
 
-## Verification
-
-After shipping, I'll:
-1. Deploy the function (auto).
-2. Read the console + a synthetic call via `supabase.functions.invoke` from the browser to confirm valid JSON, correct tool routing, and word caps for each tier.
-3. Visually confirm the card shows opening line referencing yesterday when a same‑day check‑in exists, three tappable steps, and the completed state after marking all three.
+1. Migration + edge functions
+2. Requests inbox + Active Clients filter
+3. Invite link fix + inviter preview (public route)
+4. In-app invitation surface for existing users
+5. Realtime subscriptions
+6. Direct-navigation sweep across pages/components
+7. QA: send invite to new email, send invite to existing user, accept, decline, cancel, expire — verify both sides update live.

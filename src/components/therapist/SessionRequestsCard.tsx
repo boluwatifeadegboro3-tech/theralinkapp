@@ -161,13 +161,13 @@ export function SessionRequestsCard() {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <Inbox className="h-5 w-5 text-primary" /> Session requests
+          <Inbox className="h-5 w-5 text-primary" /> Requests
           {totalOpen > 0 && <Badge>{totalOpen} new</Badge>}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
         {totalOpen === 0 && past.length === 0 && pastClient.length === 0 && pastConn.length === 0 && (
-          <p className="text-sm text-muted-foreground">No requests yet. New connection and session requests will appear here.</p>
+          <p className="text-sm text-muted-foreground">No requests yet. Connection and session requests, sent or received, will appear here.</p>
         )}
 
         {/* Connection requests from clients */}
