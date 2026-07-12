@@ -101,6 +101,34 @@ export default function TherapistOnboarding() {
   const [availability, setAvailability] = useState<string[]>([]);
   const [acceptingClients, setAcceptingClients] = useState(true);
 
+  // Optional milestones 4-8
+  // Step 4 · Languages & education
+  const [educationDetails, setEducationDetails] = useState('');
+  const [additionalCertifications, setAdditionalCertifications] = useState('');
+  const [professionalMemberships, setProfessionalMemberships] = useState('');
+  // Step 5 · Media & web
+  const [introVideoUrl, setIntroVideoUrl] = useState('');
+  const [profileBannerUrl, setProfileBannerUrl] = useState('');
+  const [practiceWebsite, setPracticeWebsite] = useState('');
+  const [socialLinks, setSocialLinks] = useState({ linkedin: '', instagram: '', twitter: '' });
+  // Step 6 · Practice details
+  const [officeAddress, setOfficeAddress] = useState('');
+  const [insuranceAccepted, setInsuranceAccepted] = useState('');
+  const [sessionLengthMinutes, setSessionLengthMinutes] = useState('');
+  const [cancellationPolicy, setCancellationPolicy] = useState('');
+  const [eveningWeekendAvailability, setEveningWeekendAvailability] = useState(false);
+  const [accessibilityInfo, setAccessibilityInfo] = useState('');
+  const [avgResponseTime, setAvgResponseTime] = useState('');
+  const [freeConsultation, setFreeConsultation] = useState(false);
+  // Step 7 · Client experience
+  const [welcomeMessage, setWelcomeMessage] = useState('');
+  const [firstSessionExpectations, setFirstSessionExpectations] = useState('');
+  const [treatmentPhilosophy, setTreatmentPhilosophy] = useState('');
+  // Step 8 · Inclusivity & specialisation
+  const [lgbtqAffirming, setLgbtqAffirming] = useState(false);
+  const [faithBased, setFaithBased] = useState(false);
+  const [culturalExpertise, setCulturalExpertise] = useState('');
+
   // Strict auth gate. the TherapistRouteGate should have routed us here,
   // but we still guard against direct URL access.
   useEffect(() => {
