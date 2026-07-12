@@ -39,6 +39,11 @@ type UI =
 
 const PENDING_KEY = 'theralink_pending_invite_token';
 
+function firstRow<T>(value: T | T[] | null | undefined): T | null {
+  if (!value) return null;
+  return Array.isArray(value) ? value[0] ?? null : value;
+}
+
 /**
  * `/invite/:token`. new client invitation flow (Phase 2 rebuild).
  *
@@ -101,7 +106,7 @@ export default function Invitation() {
         navigate('/my-therapist', { replace: true });
         return;
       }
-      const invite = (Array.isArray(data) ? data[0] : data) as VerifyRow;
+      const invite = firstRow(data) as VerifyRow;
 
       if (invite.status === 'accepted') { setUi({ kind: 'already-accepted', invite }); return; }
       if (invite.status === 'declined') { setUi({ kind: 'already-declined', invite }); return; }
@@ -112,6 +117,18 @@ export default function Invitation() {
 
       if (user.email?.toLowerCase() !== invite.invited_email.toLowerCase()) {
         setUi({ kind: 'email-mismatch', invite }); return;
+      }
+      const pendingToken = sessionStorage.getItem(PENDING_KEY);
+      if (pendingToken === token && new URLSearchParams(window.location.search).get('auto') === '1') {
+        setUi({ kind: 'busy', invite });
+        const { data: acceptData, error: acceptErr } = await supabase.rpc('accept_client_invitation', { _token: token });
+        const result = (acceptData ?? {}) as { ok?: boolean; error?: string };
+        if (!acceptErr && result.ok) {
+          sessionStorage.removeItem(PENDING_KEY);
+          toast({ title: 'Connected', description: 'You are now connected with your therapist.' });
+          navigate('/my-therapist', { replace: true });
+          return;
+        }
       }
       setUi({ kind: 'ready', invite });
     })();
@@ -238,8 +255,8 @@ export default function Invitation() {
                   <>Sign in or create a free Theralink account to accept.</>
                 )}
               </p>
-              <Button className="w-full" onClick={() => navigate(`/auth?redirect=/invite/${token}`)}>
-                Sign in or sign up
+                <Button className="w-full" onClick={() => navigate(`/auth?mode=signup&redirect=/invite/${token}?auto=1`)}>
+                  Create account or sign in
               </Button>
             </InviteHeader>
           )}
