@@ -275,7 +275,7 @@ export default function TherapistSignup() {
     aboutForm.setValue('specialties', cur.includes(s) ? cur.filter(x => x !== s) : [...cur, s]);
   };
 
-  const toggleArrayValue = (field: 'modalities' | 'languages' | 'sessionFormats', value: string) => {
+  const toggleArrayValue = (field: 'modalities' | 'languages' | 'sessionFormats' | 'therapyTypes', value: string) => {
     const current = (aboutForm.getValues(field) || []) as string[];
     aboutForm.setValue(field, current.includes(value) ? current.filter(x => x !== value) : [...current, value]);
   };
