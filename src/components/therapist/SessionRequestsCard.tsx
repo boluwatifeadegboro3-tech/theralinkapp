@@ -166,9 +166,37 @@ export function SessionRequestsCard() {
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        {totalOpen === 0 && past.length === 0 && pastClient.length === 0 && (
-          <p className="text-sm text-muted-foreground">No requests yet. Requests from your connected clients and new clients from the public page will appear here.</p>
+        {totalOpen === 0 && past.length === 0 && pastClient.length === 0 && pastConn.length === 0 && (
+          <p className="text-sm text-muted-foreground">No requests yet. New connection and session requests will appear here.</p>
         )}
+
+        {/* Connection requests from clients */}
+        {openConn.length > 0 && (
+          <div className="space-y-2">
+            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">New connection requests</p>
+            {openConn.map(r => (
+              <div key={r.id} className="p-3 rounded-lg border space-y-2">
+                <div className="flex items-baseline justify-between gap-2 flex-wrap">
+                  <div>
+                    <p className="font-medium flex items-center gap-1.5"><UserPlus className="h-4 w-4 text-primary" />{r.clientName}</p>
+                    <p className="text-xs text-muted-foreground">Wants to connect \u00b7 {new Date(r.created_at).toLocaleDateString()}</p>
+                  </div>
+                  <Badge variant="outline">New</Badge>
+                </div>
+                {r.message && <p className="text-sm italic">"{r.message}"</p>}
+                <div className="flex gap-2 pt-1">
+                  <Button size="sm" onClick={() => respondConnection(r, 'accepted')} disabled={busy === r.id}>
+                    <Check className="h-4 w-4 mr-1" /> Accept
+                  </Button>
+                  <Button size="sm" variant="outline" onClick={() => respondConnection(r, 'declined')} disabled={busy === r.id}>
+                    <X className="h-4 w-4 mr-1" /> Decline
+                  </Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
 
         {/* Connected-client requests */}
         {openClient.length > 0 && (
