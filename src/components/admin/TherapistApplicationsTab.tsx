@@ -498,20 +498,20 @@ export function TherapistApplicationsTab() {
               {applications.map((application) => (
                 <div
                   key={application.id}
-                  className="p-4 border border-border rounded-lg"
+                  className="p-4 border border-border rounded-lg overflow-hidden"
                 >
-                  <div className="flex items-start justify-between gap-4 mb-3">
-                    <div className="flex items-center gap-4">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3">
+                    <div className="flex items-start gap-3 min-w-0">
                       <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center shrink-0">
                         <User className="h-5 w-5 text-muted-foreground" />
                       </div>
-                      <div>
-                        <div className="font-medium text-foreground">
+                      <div className="min-w-0">
+                        <div className="font-medium text-foreground truncate">
                           {application.full_name || application.profile?.nickname || 'No name'}
                         </div>
-                        <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                          <Mail className="h-3 w-3" />
-                          {application.profile?.email || 'Unknown email'}
+                        <div className="flex items-center gap-1 text-sm text-muted-foreground min-w-0">
+                          <Mail className="h-3 w-3 shrink-0" />
+                          <span className="truncate">{application.profile?.email || 'Unknown email'}</span>
                         </div>
                         <div className="text-xs text-muted-foreground mt-1">
                           Applied: {format(new Date(application.submitted_at), 'MMM d, yyyy HH:mm')}
@@ -519,22 +519,23 @@ export function TherapistApplicationsTab() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 shrink-0">
+                    <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap sm:justify-end shrink-0">
                       <Badge
                         variant={
                           application.status === 'pending' ? 'secondary' :
                           application.status === 'approved' ? 'default' : 'destructive'
                         }
+                        className="shrink-0"
                       >
                         {application.status}
                       </Badge>
 
                       {application.status === 'pending' && (
-                        <div className="flex gap-2">
+                        <div className="flex gap-2 flex-wrap">
                           <Button
                             size="sm"
-                            variant="outline"
-                            className="text-green-600 border-green-600 hover:bg-green-50"
+                            variant="default"
+                            className="bg-primary hover:bg-primary/90"
                             onClick={() => handleApprove(application)}
                             disabled={processingId === application.id}
                           >
@@ -550,7 +551,7 @@ export function TherapistApplicationsTab() {
                           <Button
                             size="sm"
                             variant="outline"
-                            className="text-red-600 border-red-600 hover:bg-red-50"
+                            className="text-destructive border-destructive/40 hover:bg-destructive/10"
                             onClick={() => openRejectDialog(application)}
                             disabled={processingId === application.id}
                           >
@@ -567,6 +568,7 @@ export function TherapistApplicationsTab() {
                 </div>
               ))}
             </div>
+
           )}
         </CardContent>
       </Card>
