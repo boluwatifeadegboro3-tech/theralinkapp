@@ -20,16 +20,16 @@ export function CredentialReverificationBanner() {
   useEffect(() => {
     if (!user) return;
     let cancelled = false;
-    supabase
+    (supabase as any)
       .from('therapist_credentials')
       .select('status, reverification_requested_at')
       .eq('therapist_id', user.id)
       .maybeSingle()
-      .then(({ data }) => {
+      .then(({ data }: { data: any }) => {
         if (cancelled || !data) return;
-        if (data.status === 'pending' && (data as any).reverification_requested_at) {
+        if (data.status === 'pending' && data.reverification_requested_at) {
           setShow(true);
-          setRequestedAt((data as any).reverification_requested_at);
+          setRequestedAt(data.reverification_requested_at);
         }
       });
     return () => { cancelled = true; };
