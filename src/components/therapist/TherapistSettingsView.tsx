@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Settings, User, MessageCircle, Lock } from 'lucide-react';
+import { Settings, User, MessageCircle, Lock, CalendarDays, Bell, Puzzle, Download, HelpCircle, Trash2, Globe, Shield } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -18,6 +18,23 @@ import { TherapistIntegrationsCard } from './settings/TherapistIntegrationsCard'
 import { TherapistHelpSupportCard } from './settings/TherapistHelpSupportCard';
 import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
 import { ProfileCompletenessCard } from './settings/ProfileCompletenessCard';
+import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+
+function SettingsSection({ value, icon: Icon, title, children }: { value: string; icon: any; title: string; children: React.ReactNode }) {
+  return (
+    <AccordionItem value={value} className="rounded-xl border border-border bg-card px-4">
+      <AccordionTrigger className="py-4 hover:no-underline">
+        <span className="text-sm font-semibold text-foreground flex items-center gap-2">
+          <Icon className="h-4 w-4 text-primary" /> {title}
+        </span>
+      </AccordionTrigger>
+      <AccordionContent className="pb-4">
+        {children}
+      </AccordionContent>
+    </AccordionItem>
+  );
+}
 
 export function TherapistSettingsView() {
   const { user } = useAuth();
@@ -77,7 +94,7 @@ export function TherapistSettingsView() {
   };
 
   return (
-    <div className="p-4 sm:p-6 space-y-6 max-w-2xl">
+    <div className="p-4 sm:p-6 space-y-6 max-w-3xl">
       <div>
         <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
           <Settings className="h-5 w-5 text-primary" /> Settings
@@ -85,80 +102,76 @@ export function TherapistSettingsView() {
         <p className="text-sm text-muted-foreground mt-1">Manage your profile, availability, and notification preferences.</p>
       </div>
 
-      {/* Availability is managed via the Discoverability section below */}
+      <Accordion type="multiple" defaultValue={["completeness", "availability"]} className="space-y-3">
+        <SettingsSection value="completeness" icon={User} title="Profile completeness">
+          <ProfileCompletenessCard />
+        </SettingsSection>
 
+        <SettingsSection value="availability" icon={CalendarDays} title="Weekly availability">
+          <TherapistAvailabilityManager activeClients={[]} />
+        </SettingsSection>
 
-      {/* Between-session messaging */}
-      <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
-        <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-          <MessageCircle className="h-4 w-4 text-primary" /> Between-session messaging
-        </h3>
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <Label className="text-sm">Allow clients to message me between sessions</Label>
-            <p className="text-xs text-muted-foreground">
-              Default off. When off, clients see a notice that you only communicate inside sessions. When on, messages appear when you open Theralink. no in real time notifications. Crisis-language alerts always break through.
-            </p>
+        <SettingsSection value="profile" icon={User} title="Practice profile">
+          <div className="space-y-3">
+            <div className="space-y-1.5">
+              <Label htmlFor="bio" className="text-xs">Bio</Label>
+              <Textarea id="bio" value={bio} onChange={(e) => setBio(e.target.value)} placeholder="A short bio about your practice..." rows={3} />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="specialties" className="text-xs">Specialties</Label>
+              <Input id="specialties" value={specialties} onChange={(e) => setSpecialties(e.target.value)} placeholder="e.g. Anxiety, CBT, Trauma" />
+              <p className="text-[11px] text-muted-foreground">Separate with commas</p>
+            </div>
+            <Button onClick={handleSaveProfile} disabled={saving} size="sm">
+              {saving ? 'Saving...' : 'Save Profile'}
+            </Button>
           </div>
-          <Switch checked={allowMessaging} onCheckedChange={handleToggleMessaging} />
-        </div>
-      </div>
+        </SettingsSection>
 
-      {/* Profile completeness (drives directory visibility) */}
-      <ProfileCompletenessCard />
+        <SettingsSection value="discoverability" icon={Globe} title="Public profile and discoverability">
+          <DiscoverabilitySection />
+        </SettingsSection>
 
-      {/* Profile */}
-      <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
-        <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-          <User className="h-4 w-4 text-primary" /> Profile
-        </h3>
-        <div className="space-y-3">
-          <div className="space-y-1.5">
-            <Label htmlFor="bio" className="text-xs">Bio</Label>
-            <Textarea id="bio" value={bio} onChange={(e) => setBio(e.target.value)} placeholder="A short bio about your practice..." rows={3} />
+        <SettingsSection value="messaging" icon={MessageCircle} title="Messaging and boundaries">
+          <div className="space-y-4">
+            <div className="flex items-center justify-between gap-4 rounded-lg border border-border p-3">
+              <div>
+                <Label className="text-sm">Allow clients to message me between sessions</Label>
+                <p className="text-xs text-muted-foreground">
+                  Messages appear when you open Theralink. Crisis-language alerts always break through.
+                </p>
+              </div>
+              <Switch checked={allowMessaging} onCheckedChange={handleToggleMessaging} />
+            </div>
+            <BoundariesCard />
+            <QuietModeCard />
           </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="specialties" className="text-xs">Specialties</Label>
-            <Input id="specialties" value={specialties} onChange={(e) => setSpecialties(e.target.value)} placeholder="e.g. Anxiety, CBT, Trauma" />
-            <p className="text-[11px] text-muted-foreground">Separate with commas</p>
-          </div>
-          <Button onClick={handleSaveProfile} disabled={saving} size="sm">
-            {saving ? 'Saving...' : 'Save Profile'}
-          </Button>
-        </div>
-      </div>
+        </SettingsSection>
 
-      {/* Boundaries. how the therapist uses Theralink between sessions */}
-      <BoundariesCard />
+        <SettingsSection value="notifications" icon={Bell} title="Notifications">
+          <TherapistNotificationPreferencesCard />
+        </SettingsSection>
 
-      {/* Notification preferences (per category) */}
-      <TherapistNotificationPreferencesCard />
+        <SettingsSection value="integrations" icon={Puzzle} title="Integrations">
+          <TherapistIntegrationsCard />
+        </SettingsSection>
 
-      {/* Quiet Mode */}
-      <QuietModeCard />
+        <SettingsSection value="security" icon={Lock} title="Account security">
+          <SecuritySettings />
+        </SettingsSection>
 
-      {/* Discoverability. public Find a therapist listing */}
-      <DiscoverabilitySection />
+        <SettingsSection value="data" icon={Download} title="Data and privacy">
+          <TherapistDataExportCard />
+        </SettingsSection>
 
-      {/* Account security. password + 2FA */}
-      <section className="space-y-4">
-        <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-          <Lock className="h-4 w-4 text-primary" /> Account security
-        </h3>
-        <SecuritySettings />
-      </section>
+        <SettingsSection value="support" icon={HelpCircle} title="Help and support">
+          <TherapistHelpSupportCard />
+        </SettingsSection>
 
-      {/* Data & privacy */}
-      <TherapistDataExportCard />
-
-      {/* Connected integrations */}
-      <TherapistIntegrationsCard />
-
-      {/* Help & support + sign out */}
-      <TherapistHelpSupportCard />
-
-      {/* Danger zone. delete account with typed DELETE */}
-      <TherapistDeleteAccountCard />
+        <SettingsSection value="danger" icon={Trash2} title="Danger zone">
+          <TherapistDeleteAccountCard />
+        </SettingsSection>
+      </Accordion>
     </div>
   );
 }
