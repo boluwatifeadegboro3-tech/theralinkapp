@@ -16,7 +16,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
 
   return (
     <section
-      className="relative overflow-hidden px-6 md:px-12 pt-24 pb-16 md:pt-32 md:pb-20"
+      className="relative overflow-hidden px-6 md:px-12 pt-6 pb-12 md:pt-10 md:pb-16"
       style={{
         background:
           'radial-gradient(ellipse 60% 50% at 70% 40%, rgba(74,124,106,0.08) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 80%, rgba(196,98,58,0.06) 0%, transparent 70%)',
