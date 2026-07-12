@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, CheckSquare, Settings, Shield, ClipboardEdit } from 'lucide-react';
+import { LayoutDashboard, Users, CheckSquare, Settings, Shield, ClipboardEdit, UserCircle } from 'lucide-react';
 
 import {
   Sidebar,
