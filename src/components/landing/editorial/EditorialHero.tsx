@@ -26,7 +26,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
         <div className="max-w-[620px] relative z-10">
           {/* Role tagline */}
           <p
-            className="text-[11px] md:text-[12px] font-medium tracking-[0.18em] uppercase mb-5 ll-fade-up"
+            className="text-[11px] md:text-[12px] font-medium tracking-[0.18em] uppercase mb-3 ll-fade-up"
             style={{ color: 'var(--ll-sage)', animationDelay: '0.1s' }}
           >
             {audience === 'therapist' ? 'For practitioners' : 'For me'}
@@ -34,7 +34,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
 
           {/* Tap hint */}
           <p
-            className="text-[12px] mb-2 ll-fade-up"
+            className="text-[12px] mb-1 ll-fade-up"
             style={{ color: 'var(--ll-ink-muted)', animationDelay: '0.12s', letterSpacing: '0.04em' }}
           >
             ↓ Tap to switch view
@@ -42,7 +42,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
 
           {/* Audience toggle */}
           <div
-            className="inline-flex items-center p-1 rounded-full mb-8 ll-fade-up bg-card"
+            className="inline-flex items-center p-1 rounded-full mb-5 ll-fade-up bg-card"
             style={{
               border: '1px solid var(--ll-sage)',
               animationDelay: '0.15s',

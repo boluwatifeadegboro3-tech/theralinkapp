@@ -1,0 +1,113 @@
+// Client-initiated invite: creates a client_therapist_invites row and emails the therapist.
+import { createClient } from 'npm:@supabase/supabase-js@2.45.0'
+
+const corsHeaders = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers':
+    'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+}
+
+interface Payload {
+  therapistName?: string
+  therapistEmail?: string
+  note?: string
+  clientName?: string
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
+
+  try {
+    const authHeader = req.headers.get('Authorization') || ''
+    const jwt = authHeader.replace(/^Bearer\s+/i, '')
+    if (!jwt) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    const url = Deno.env.get('SUPABASE_URL')!
+    const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!
+    const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+
+    const userClient = createClient(url, anonKey, {
+      global: { headers: { Authorization: `Bearer ${jwt}` } },
+    })
+    const { data: userData, error: userErr } = await userClient.auth.getUser()
+    if (userErr || !userData?.user) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+    const user = userData.user
+
+    const body = (await req.json()) as Payload
+    const therapistEmail = String(body.therapistEmail || '').trim().toLowerCase()
+    const therapistName = String(body.therapistName || '').trim().slice(0, 120)
+    const note = String(body.note || '').trim().slice(0, 500)
+    const clientName = String(body.clientName || '').trim().slice(0, 120) || 'A client'
+
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(therapistEmail)
+    if (!emailOk) {
+      return new Response(JSON.stringify({ error: 'Invalid therapist email' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    const admin = createClient(url, serviceKey)
+
+    const { data: invite, error: insertErr } = await admin
+      .from('client_therapist_invites')
+      .insert({
+        client_user_id: user.id,
+        therapist_email: therapistEmail,
+        therapist_name: therapistName || null,
+        note: note || null,
+        status: 'sent',
+      })
+      .select('id, token')
+      .single()
+
+    if (insertErr || !invite) {
+      return new Response(JSON.stringify({ error: insertErr?.message || 'Failed to create invite' }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
+    }
+
+    const joinUrl = `https://theralinkapp.me/join-therapist?invite=${invite.token}`
+
+    const { error: sendErr } = await admin.functions.invoke('send-transactional-email', {
+      body: {
+        templateName: 'client-invites-therapist',
+        recipientEmail: therapistEmail,
+        idempotencyKey: `client-invites-therapist-${invite.id}`,
+        templateData: {
+          therapistName: therapistName || 'there',
+          clientName,
+          joinUrl,
+          note,
+        },
+      },
+    })
+
+    if (sendErr) {
+      console.error('send-transactional-email error', sendErr)
+    }
+
+    return new Response(JSON.stringify({ success: true, inviteId: invite.id }), {
+      status: 200,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  } catch (e) {
+    console.error(e)
+    return new Response(JSON.stringify({ error: (e as Error).message }), {
+      status: 500,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    })
+  }
+})
