@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Inbox, Check, X, CalendarClock, UserPlus } from 'lucide-react';
+import { useEffect, useState, useMemo } from 'react';
+import { Inbox, Check, X, CalendarClock, UserPlus, Mail, Send, Copy } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -8,265 +8,307 @@ import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { formatDistanceToNow } from 'date-fns';
 
-interface Req {
+/** Unified request-inbox model. Every stream flattens into this shape. */
+type RequestKind = 'connection' | 'session';
+type Direction = 'received' | 'sent';
+type Status = 'pending' | 'accepted' | 'declined' | 'cancelled' | 'expired' | 'confirmed';
+
+interface Row {
   id: string;
-  requester_name: string;
-  requester_email: string;
-  context: string | null;
-  preferred_times: string | null;
-  status: string;
-  created_at: string;
+  kind: RequestKind;
+  direction: Direction;
+  status: Status;
+  displayName: string;
+  meta: string | null;         // e.g. email, session time
+  note: string | null;         // client message
+  createdAt: string;
+  raw: any;                    // original row for action handlers
+  source: 'client_requests' | 'session_requests' | 'public_session_requests' | 'client_invitations';
 }
 
-interface ClientReq {
-  id: string;
-  therapist_client_id: string;
-  proposed_time: string;
-  client_note: string | null;
-  status: string;
-  created_at: string;
-  clientName: string;
-}
+const STATUS_STYLE: Record<Status, string> = {
+  pending: 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30',
+  accepted: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30',
+  confirmed: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30',
+  declined: 'bg-muted text-muted-foreground border-border',
+  cancelled: 'bg-muted text-muted-foreground border-border',
+  expired: 'bg-muted text-muted-foreground border-border',
+};
 
-interface ConnectionReq {
-  id: string;
-  client_user_id: string;
-  message: string | null;
-  status: string;
-  created_at: string;
-  clientName: string;
-}
+const FILTERS = [
+  { key: 'all', label: 'All' },
+  { key: 'connection', label: 'Connection' },
+  { key: 'session', label: 'Session' },
+  { key: 'received', label: 'Received' },
+  { key: 'sent', label: 'Sent' },
+  { key: 'pending', label: 'Pending' },
+  { key: 'accepted', label: 'Accepted' },
+  { key: 'declined', label: 'Declined' },
+  { key: 'cancelled', label: 'Cancelled' },
+] as const;
+type FilterKey = typeof FILTERS[number]['key'];
 
 export function SessionRequestsCard() {
   const { user } = useAuth();
   const { toast } = useToast();
-  const [requests, setRequests] = useState<Req[]>([]);
-  const [clientRequests, setClientRequests] = useState<ClientReq[]>([]);
-  const [connReqs, setConnReqs] = useState<ConnectionReq[]>([]);
+  const [rows, setRows] = useState<Row[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
-  const [declineFor, setDeclineFor] = useState<Req | null>(null);
+  const [declineFor, setDeclineFor] = useState<Row | null>(null);
   const [declineNote, setDeclineNote] = useState('');
+  const [filter, setFilter] = useState<FilterKey>('all');
 
   const load = async () => {
     if (!user) return;
-    const { data } = await supabase.from('public_session_requests')
+
+    // Public inbound session requests (external form)
+    const { data: publicReqs } = await supabase.from('public_session_requests')
       .select('id, requester_name, requester_email, context, preferred_times, status, created_at')
       .eq('therapist_user_id', user.id)
       .order('created_at', { ascending: false })
       .limit(50);
-    setRequests((data || []) as Req[]);
 
-    // Connected-client requests
+    // Session requests from connected clients
     const { data: tcs } = await (supabase as any)
       .from('therapist_clients')
       .select('id, client_user_id')
       .eq('therapist_id', user.id)
       .eq('status', 'active');
     const tcRows = (tcs || []) as { id: string; client_user_id: string }[];
-    if (tcRows.length === 0) { setClientRequests([]); return; }
-    const tcIds = tcRows.map(r => r.id);
-    const userIds = tcRows.map(r => r.client_user_id);
+    let clientSessionReqs: any[] = [];
+    let userNameMap = new Map<string, string>();
+    if (tcRows.length > 0) {
+      const tcIds = tcRows.map(r => r.id);
+      const userIds = tcRows.map(r => r.client_user_id);
+      const [{ data: reqRows }, { data: profs }] = await Promise.all([
+        (supabase as any).from('session_requests')
+          .select('id, therapist_client_id, proposed_time, client_note, status, created_at')
+          .in('therapist_client_id', tcIds)
+          .order('created_at', { ascending: false })
+          .limit(50),
+        supabase.from('profiles').select('id, nickname, public_display_name').in('id', userIds),
+      ]);
+      clientSessionReqs = reqRows || [];
+      userNameMap = new Map(
+        ((profs || []) as any[]).map(p => [p.id, p.public_display_name || p.nickname || 'Client'])
+      );
+      const userByTc = new Map(tcRows.map(r => [r.id, r.client_user_id]));
+      clientSessionReqs = clientSessionReqs.map(r => ({
+        ...r,
+        clientName: userNameMap.get(userByTc.get(r.therapist_client_id) || '') || 'Client',
+      }));
+    }
 
-    const [{ data: reqRows }, { data: profiles }] = await Promise.all([
-      (supabase as any).from('session_requests')
-        .select('id, therapist_client_id, proposed_time, client_note, status, created_at')
-        .in('therapist_client_id', tcIds)
-        .order('created_at', { ascending: false })
-        .limit(50),
-      (supabase as any).from('profiles')
-        .select('id, nickname, public_display_name')
-        .in('id', userIds),
-    ]);
-
-    const nameByUser = new Map(
-      ((profiles || []) as any[]).map(p => [p.id, p.public_display_name || p.nickname || 'Client'])
-    );
-    const userByTc = new Map(tcRows.map(r => [r.id, r.client_user_id]));
-    const enriched: ClientReq[] = ((reqRows || []) as any[]).map(r => ({
-      ...r,
-      clientName: nameByUser.get(userByTc.get(r.therapist_client_id) || '') || 'Client',
-    }));
-    setClientRequests(enriched);
-
-    // Incoming connection requests from clients (client -> therapist)
+    // Inbound connection requests
     const { data: crRows } = await supabase.from('client_requests')
       .select('id, client_user_id, message, status, created_at')
       .eq('therapist_user_id', user.id)
       .order('created_at', { ascending: false })
       .limit(50);
-    const crClientIds = ((crRows || []) as any[]).map(r => r.client_user_id);
-    let crNames = new Map<string, string>();
-    if (crClientIds.length > 0) {
+    const crUserIds = ((crRows || []) as any[]).map(r => r.client_user_id);
+    if (crUserIds.length > 0) {
       const { data: crProfs } = await supabase.from('profiles')
-        .select('id, nickname, public_display_name').in('id', crClientIds);
-      (crProfs || []).forEach((p: any) => crNames.set(p.id, p.public_display_name || p.nickname || 'Client'));
+        .select('id, nickname, public_display_name').in('id', crUserIds);
+      (crProfs || []).forEach((p: any) =>
+        userNameMap.set(p.id, p.public_display_name || p.nickname || 'Client')
+      );
     }
-    setConnReqs(((crRows || []) as any[]).map(r => ({
-      ...r, clientName: crNames.get(r.client_user_id) || 'Client',
-    })));
-  };
-  useEffect(() => { load(); }, [user]);
 
-  const respondConnection = async (req: ConnectionReq, action: 'accepted' | 'declined') => {
-    setBusy(req.id);
+    // Outbound connection invitations
+    const { data: invRows } = await supabase.from('client_invitations')
+      .select('id, invited_email, status, message, created_at, expires_at, token')
+      .eq('therapist_user_id', user.id)
+      .order('created_at', { ascending: false })
+      .limit(50);
+
+    const flat: Row[] = [];
+
+    for (const r of (crRows || []) as any[]) {
+      flat.push({
+        id: `cr-${r.id}`,
+        kind: 'connection',
+        direction: 'received',
+        status: (r.status === 'pending' ? 'pending' : r.status) as Status,
+        displayName: userNameMap.get(r.client_user_id) || 'Client',
+        meta: 'Wants to connect',
+        note: r.message,
+        createdAt: r.created_at,
+        raw: r,
+        source: 'client_requests',
+      });
+    }
+
+    for (const r of (invRows || []) as any[]) {
+      const isExpired = new Date(r.expires_at) < new Date() && r.status === 'pending';
+      flat.push({
+        id: `inv-${r.id}`,
+        kind: 'connection',
+        direction: 'sent',
+        status: isExpired ? 'expired' : (r.status as Status),
+        displayName: r.invited_email,
+        meta: 'Invitation sent',
+        note: r.message,
+        createdAt: r.created_at,
+        raw: r,
+        source: 'client_invitations',
+      });
+    }
+
+    for (const r of clientSessionReqs) {
+      flat.push({
+        id: `sr-${r.id}`,
+        kind: 'session',
+        direction: 'received',
+        status: (r.status === 'pending' ? 'pending' : r.status) as Status,
+        displayName: r.clientName,
+        meta: new Date(r.proposed_time).toLocaleString([], {
+          weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
+        }),
+        note: r.client_note,
+        createdAt: r.created_at,
+        raw: r,
+        source: 'session_requests',
+      });
+    }
+
+    for (const r of (publicReqs || []) as any[]) {
+      flat.push({
+        id: `pr-${r.id}`,
+        kind: 'session',
+        direction: 'received',
+        status: (r.status === 'new' ? 'pending' : r.status) as Status,
+        displayName: r.requester_name,
+        meta: r.requester_email,
+        note: r.context,
+        createdAt: r.created_at,
+        raw: r,
+        source: 'public_session_requests',
+      });
+    }
+
+    flat.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
+    setRows(flat);
+  };
+  useEffect(() => { load(); /* eslint-disable-next-line */ }, [user]);
+
+  const filtered = useMemo(() => {
+    return rows.filter(r => {
+      switch (filter) {
+        case 'all': return true;
+        case 'connection': return r.kind === 'connection';
+        case 'session': return r.kind === 'session';
+        case 'received': return r.direction === 'received';
+        case 'sent': return r.direction === 'sent';
+        case 'pending': return r.status === 'pending';
+        case 'accepted': return r.status === 'accepted' || r.status === 'confirmed';
+        case 'declined': return r.status === 'declined';
+        case 'cancelled': return r.status === 'cancelled';
+      }
+    });
+  }, [rows, filter]);
+
+  const openCount = rows.filter(r => r.status === 'pending' && r.direction === 'received').length;
+
+  const respondConnection = async (row: Row, action: 'accepted' | 'declined') => {
+    setBusy(row.id);
     const { error } = await supabase.from('client_requests')
       .update({ status: action, responded_at: new Date().toISOString() })
-      .eq('id', req.id);
+      .eq('id', row.raw.id);
     setBusy(null);
     if (error) { toast({ title: 'Error', description: 'Could not update request.', variant: 'destructive' }); return; }
-    toast({
-      title: action === 'accepted' ? 'Connection accepted' : 'Request declined',
-      description: 'The client has been notified.',
-    });
+    toast({ title: action === 'accepted' ? 'Connection accepted' : 'Request declined' });
     load();
   };
 
-  const respond = async (req: Req, action: 'accept' | 'decline', note?: string) => {
-    setBusy(req.id);
+  const respondClientSession = async (row: Row, action: 'confirmed' | 'declined') => {
+    setBusy(row.id);
+    const { error } = await (supabase as any).from('session_requests')
+      .update({ status: action }).eq('id', row.raw.id);
+    setBusy(null);
+    if (error) { toast({ title: 'Error', description: 'Could not update request.', variant: 'destructive' }); return; }
+    toast({ title: action === 'confirmed' ? 'Session confirmed' : 'Request declined' });
+    load();
+  };
+
+  const respondPublic = async (row: Row, action: 'accept' | 'decline', note?: string) => {
+    setBusy(row.id);
     const { error } = await supabase.functions.invoke('respond-session-request', {
-      body: { requestId: req.id, action, note: note || undefined },
+      body: { requestId: row.raw.id, action, note: note || undefined },
     });
     setBusy(null);
     if (error) { toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
-    toast({ title: action === 'accept' ? 'Accepted' : 'Declined', description: action === 'accept' ? 'Connection link sent to client.' : 'Polite note sent to client.' });
+    toast({ title: action === 'accept' ? 'Accepted' : 'Declined' });
     setDeclineFor(null); setDeclineNote('');
     load();
   };
 
-  const respondClient = async (req: ClientReq, action: 'confirmed' | 'declined') => {
-    setBusy(req.id);
-    const { error } = await (supabase as any)
-      .from('session_requests')
-      .update({ status: action })
-      .eq('id', req.id);
+  const cancelInvite = async (row: Row) => {
+    setBusy(row.id);
+    const { error } = await supabase.from('client_invitations')
+      .update({ status: 'cancelled', responded_at: new Date().toISOString() })
+      .eq('id', row.raw.id);
     setBusy(null);
-    if (error) { toast({ title: 'Error', description: 'Could not update request.', variant: 'destructive' }); return; }
-    toast({
-      title: action === 'confirmed' ? 'Session confirmed' : 'Request declined',
-      description: 'The client has been notified.',
-    });
+    if (error) { toast({ title: 'Error', description: 'Could not cancel invite.', variant: 'destructive' }); return; }
+    toast({ title: 'Invitation cancelled' });
     load();
   };
 
-  const open = requests.filter(r => r.status === 'new');
-  const past = requests.filter(r => r.status !== 'new');
-  const openClient = clientRequests.filter(r => r.status === 'pending');
-  const pastClient = clientRequests.filter(r => r.status !== 'pending');
-  const openConn = connReqs.filter(r => r.status === 'pending');
-  const pastConn = connReqs.filter(r => r.status !== 'pending');
-  const totalOpen = open.length + openClient.length + openConn.length;
+  const copyInviteLink = (row: Row) => {
+    const url = `https://theralinkapp.me/invite/${row.raw.token}`;
+    navigator.clipboard.writeText(url).then(
+      () => toast({ title: 'Link copied' }),
+      () => toast({ title: 'Could not copy', variant: 'destructive' })
+    );
+  };
 
   return (
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Inbox className="h-5 w-5 text-primary" /> Requests
-          {totalOpen > 0 && <Badge>{totalOpen} new</Badge>}
+          {openCount > 0 && <Badge>{openCount} new</Badge>}
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-4">
-        {totalOpen === 0 && past.length === 0 && pastClient.length === 0 && pastConn.length === 0 && (
-          <p className="text-sm text-muted-foreground">No requests yet. Connection and session requests, sent or received, will appear here.</p>
+      <CardContent className="space-y-3">
+        {/* Filter chips */}
+        <div className="flex flex-wrap gap-1.5 -mt-1">
+          {FILTERS.map(f => (
+            <button
+              key={f.key}
+              onClick={() => setFilter(f.key)}
+              className={`text-xs px-2.5 py-1 rounded-full border transition-colors ${
+                filter === f.key
+                  ? 'bg-primary text-primary-foreground border-primary'
+                  : 'bg-background text-muted-foreground border-border hover:border-primary/40'
+              }`}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+
+        {filtered.length === 0 && (
+          <p className="text-sm text-muted-foreground py-2">
+            No requests here. Connection and session requests, sent or received, will appear.
+          </p>
         )}
 
-        {/* Connection requests from clients */}
-        {openConn.length > 0 && (
-          <div className="space-y-2">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">New connection requests</p>
-            {openConn.map(r => (
-              <div key={r.id} className="p-3 rounded-lg border space-y-2">
-                <div className="flex items-baseline justify-between gap-2 flex-wrap">
-                  <div>
-                    <p className="font-medium flex items-center gap-1.5"><UserPlus className="h-4 w-4 text-primary" />{r.clientName}</p>
-                    <p className="text-xs text-muted-foreground">Wants to connect · {new Date(r.created_at).toLocaleDateString()}</p>
-                  </div>
-                  <Badge variant="outline">New</Badge>
-                </div>
-                {r.message && <p className="text-sm italic">"{r.message}"</p>}
-                <div className="flex gap-2 pt-1">
-                  <Button size="sm" onClick={() => respondConnection(r, 'accepted')} disabled={busy === r.id}>
-                    <Check className="h-4 w-4 mr-1" /> Accept
-                  </Button>
-                  <Button size="sm" variant="outline" onClick={() => respondConnection(r, 'declined')} disabled={busy === r.id}>
-                    <X className="h-4 w-4 mr-1" /> Decline
-                  </Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-
-        {/* Connected-client requests */}
-        {openClient.length > 0 && (
-          <div className="space-y-2">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">From your clients</p>
-            {openClient.map(r => (
-              <div key={r.id} className="p-3 rounded-lg border space-y-2">
-                <div className="flex items-baseline justify-between gap-2 flex-wrap">
-                  <div>
-                    <p className="font-medium">{r.clientName}</p>
-                    <p className="text-xs text-muted-foreground flex items-center gap-1">
-                      <CalendarClock className="h-3 w-3" />
-                      {new Date(r.proposed_time).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
-                    </p>
-                  </div>
-                  <Badge variant="outline">Pending</Badge>
-                </div>
-                {r.client_note && <p className="text-sm">{r.client_note}</p>}
-                <div className="flex gap-2 pt-1">
-                  <Button size="sm" onClick={() => respondClient(r, 'confirmed')} disabled={busy === r.id}><Check className="h-4 w-4 mr-1" /> Confirm</Button>
-                  <Button size="sm" variant="outline" onClick={() => respondClient(r, 'declined')} disabled={busy === r.id}><X className="h-4 w-4 mr-1" /> Decline</Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {/* Public requests */}
-        {open.length > 0 && (
-          <div className="space-y-2">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">From the public page</p>
-            {open.map(r => (
-              <div key={r.id} className="p-3 rounded-lg border space-y-2">
-                <div className="flex items-baseline justify-between gap-2 flex-wrap">
-                  <div>
-                    <p className="font-medium">{r.requester_name}</p>
-                    <p className="text-xs text-muted-foreground">{r.requester_email} · {new Date(r.created_at).toLocaleDateString()}</p>
-                  </div>
-                  <Badge variant="outline">New</Badge>
-                </div>
-                {r.context && <p className="text-sm">{r.context}</p>}
-                {r.preferred_times && <p className="text-xs text-muted-foreground"><strong>Preferred:</strong> {r.preferred_times}</p>}
-                <div className="flex gap-2 pt-1">
-                  <Button size="sm" onClick={() => respond(r, 'accept')} disabled={busy === r.id}><Check className="h-4 w-4 mr-1" /> Accept</Button>
-                  <Button size="sm" variant="outline" onClick={() => setDeclineFor(r)} disabled={busy === r.id}><X className="h-4 w-4 mr-1" /> Decline</Button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {(past.length > 0 || pastClient.length > 0) && (
-          <details className="pt-2">
-            <summary className="text-xs text-muted-foreground cursor-pointer">Past requests ({past.length + pastClient.length})</summary>
-            <div className="space-y-2 mt-2">
-              {pastClient.map(r => (
-                <div key={r.id} className="p-2 rounded border text-xs flex items-center justify-between">
-                  <span>{r.clientName}. {new Date(r.proposed_time).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
-                  <Badge variant={r.status === 'confirmed' ? 'default' : 'secondary'}>{r.status}</Badge>
-                </div>
-              ))}
-              {past.map(r => (
-                <div key={r.id} className="p-2 rounded border text-xs flex items-center justify-between">
-                  <span>{r.requester_name}. {r.requester_email}</span>
-                  <Badge variant={r.status === 'accepted' ? 'default' : 'secondary'}>{r.status}</Badge>
-                </div>
-              ))}
-            </div>
-          </details>
-        )}
+        {filtered.map(row => (
+          <RequestRow
+            key={row.id}
+            row={row}
+            busy={busy === row.id}
+            onAcceptConnection={() => respondConnection(row, 'accepted')}
+            onDeclineConnection={() => respondConnection(row, 'declined')}
+            onConfirmSession={() => respondClientSession(row, 'confirmed')}
+            onDeclineSession={() => respondClientSession(row, 'declined')}
+            onAcceptPublic={() => respondPublic(row, 'accept')}
+            onDeclinePublicOpen={() => setDeclineFor(row)}
+            onCancelInvite={() => cancelInvite(row)}
+            onCopyInvite={() => copyInviteLink(row)}
+          />
+        ))}
       </CardContent>
 
       <Dialog open={!!declineFor} onOpenChange={o => !o && setDeclineFor(null)}>
@@ -276,10 +318,107 @@ export function SessionRequestsCard() {
           <Textarea value={declineNote} onChange={e => setDeclineNote(e.target.value)} rows={3} placeholder="(optional)" maxLength={500} />
           <div className="flex gap-2 justify-end">
             <Button variant="ghost" onClick={() => setDeclineFor(null)}>Cancel</Button>
-            <Button onClick={() => declineFor && respond(declineFor, 'decline', declineNote)}>Send decline</Button>
+            <Button onClick={() => declineFor && respondPublic(declineFor, 'decline', declineNote)}>Send decline</Button>
           </div>
         </DialogContent>
       </Dialog>
     </Card>
+  );
+}
+
+interface RowProps {
+  row: Row;
+  busy: boolean;
+  onAcceptConnection: () => void;
+  onDeclineConnection: () => void;
+  onConfirmSession: () => void;
+  onDeclineSession: () => void;
+  onAcceptPublic: () => void;
+  onDeclinePublicOpen: () => void;
+  onCancelInvite: () => void;
+  onCopyInvite: () => void;
+}
+
+function RequestRow(p: RowProps) {
+  const { row } = p;
+  const KindIcon = row.kind === 'connection' ? UserPlus : CalendarClock;
+  const isPending = row.status === 'pending';
+
+  return (
+    <div className="p-3 rounded-lg border space-y-2">
+      <div className="flex items-baseline justify-between gap-2 flex-wrap">
+        <div className="min-w-0">
+          <p className="font-medium flex items-center gap-1.5 truncate">
+            <KindIcon className="h-4 w-4 text-primary shrink-0" />
+            <span className="truncate">{row.displayName}</span>
+          </p>
+          <p className="text-xs text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <span className="inline-flex items-center gap-1">
+              {row.direction === 'sent'
+                ? <><Send className="h-3 w-3" /> Sent</>
+                : <><Mail className="h-3 w-3" /> Received</>}
+            </span>
+            <span>·</span>
+            <span>{row.kind === 'connection' ? 'Connection' : 'Session'} request</span>
+            {row.meta && <><span>·</span><span className="truncate">{row.meta}</span></>}
+            <span>·</span>
+            <span>{formatDistanceToNow(new Date(row.createdAt), { addSuffix: true })}</span>
+          </p>
+        </div>
+        <Badge
+          variant="outline"
+          className={`capitalize text-[10px] ${STATUS_STYLE[row.status] ?? ''}`}
+        >
+          {row.status}
+        </Badge>
+      </div>
+      {row.note && <p className="text-sm italic text-foreground/80">"{row.note}"</p>}
+
+      {isPending && row.direction === 'received' && (
+        <div className="flex gap-2 pt-1 flex-wrap">
+          {row.source === 'client_requests' && (
+            <>
+              <Button size="sm" onClick={p.onAcceptConnection} disabled={p.busy}>
+                <Check className="h-4 w-4 mr-1" /> Accept
+              </Button>
+              <Button size="sm" variant="outline" onClick={p.onDeclineConnection} disabled={p.busy}>
+                <X className="h-4 w-4 mr-1" /> Decline
+              </Button>
+            </>
+          )}
+          {row.source === 'session_requests' && (
+            <>
+              <Button size="sm" onClick={p.onConfirmSession} disabled={p.busy}>
+                <Check className="h-4 w-4 mr-1" /> Confirm
+              </Button>
+              <Button size="sm" variant="outline" onClick={p.onDeclineSession} disabled={p.busy}>
+                <X className="h-4 w-4 mr-1" /> Decline
+              </Button>
+            </>
+          )}
+          {row.source === 'public_session_requests' && (
+            <>
+              <Button size="sm" onClick={p.onAcceptPublic} disabled={p.busy}>
+                <Check className="h-4 w-4 mr-1" /> Accept
+              </Button>
+              <Button size="sm" variant="outline" onClick={p.onDeclinePublicOpen} disabled={p.busy}>
+                <X className="h-4 w-4 mr-1" /> Decline
+              </Button>
+            </>
+          )}
+        </div>
+      )}
+
+      {isPending && row.direction === 'sent' && row.source === 'client_invitations' && (
+        <div className="flex gap-2 pt-1 flex-wrap">
+          <Button size="sm" variant="outline" onClick={p.onCopyInvite} disabled={p.busy}>
+            <Copy className="h-4 w-4 mr-1" /> Copy link
+          </Button>
+          <Button size="sm" variant="ghost" onClick={p.onCancelInvite} disabled={p.busy}>
+            <X className="h-4 w-4 mr-1" /> Cancel
+          </Button>
+        </div>
+      )}
+    </div>
   );
 }
