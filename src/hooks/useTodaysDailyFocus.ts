@@ -31,6 +31,7 @@ export interface FocusCarryContext {
 export interface TodaysDailyFocus {
   theme: string;
   opening_line: string;
+  pattern_line?: string | null;
   steps: FocusStep[];
   focus_date: string;
   completions: FocusCompletion[];
@@ -55,12 +56,14 @@ function rowToFocus(row: any): TodaysDailyFocus | null {
   return {
     theme: row.theme ?? row.title ?? '',
     opening_line: row.opening_line ?? row.anchor ?? '',
+    pattern_line: row.pattern_line ?? null,
     steps: steps as FocusStep[],
     focus_date: row.focus_date,
     completions,
     carry_context: carry,
   };
 }
+
 
 /* ------------------------------------------------------------------ */
 /* Module-level cache + localStorage mirror                             */
