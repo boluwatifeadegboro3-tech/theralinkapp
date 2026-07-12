@@ -683,7 +683,7 @@ export default function Therapist() {
         return <TherapistAdminView />;
 
       case 'settings':
-        return <TherapistSettingsView />;
+        return <TherapistSettingsView activeClients={activeClients} />;
 
       default:
         return null;

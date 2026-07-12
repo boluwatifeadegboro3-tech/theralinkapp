@@ -20,6 +20,7 @@ import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCar
 import { ProfileCompletenessCard } from './settings/ProfileCompletenessCard';
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import type { Client } from './types';
 
 function SettingsSection({ value, icon: Icon, title, children }: { value: string; icon: any; title: string; children: React.ReactNode }) {
   return (
@@ -36,7 +37,7 @@ function SettingsSection({ value, icon: Icon, title, children }: { value: string
   );
 }
 
-export function TherapistSettingsView() {
+export function TherapistSettingsView({ activeClients = [] }: { activeClients?: Client[] }) {
   const { user } = useAuth();
   const { toast } = useToast();
 
@@ -108,7 +109,7 @@ export function TherapistSettingsView() {
         </SettingsSection>
 
         <SettingsSection value="availability" icon={CalendarDays} title="Weekly availability">
-          <TherapistAvailabilityManager activeClients={[]} />
+          <TherapistAvailabilityManager activeClients={activeClients} />
         </SettingsSection>
 
         <SettingsSection value="profile" icon={User} title="Practice profile">
