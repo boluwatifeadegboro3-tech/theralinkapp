@@ -1,109 +1,53 @@
-## Scope
+# Therapist bottom navigation redesign
 
-Six coordinated changes across the therapist experience. Kept concise — full field lists from your brief carry over verbatim.
+Give the therapist workspace its own bottom navigation instead of the client footer, and add a proper Requests inbox so every tab lands on a fully populated therapist view.
 
----
+## New footer (mobile / below lg)
 
-### 1. AI Session Prep — faster load + working "Save to Note" + SOAP drafting
+```text
+Home | Clients | Tasks | Requests | Profile
+```
 
-**Speed**
-- Switch model in `generate-session-prep` from `gpt-5.5` → `openai/gpt-5-mini` with `service_tier: "priority"` (fast mode).
-- Stream the response (`streamText`) and render incrementally instead of blocking on full completion.
-- Cache last generated prep per client (7-day TTL in `pre_session_digests`) so re-opening is instant; add a "Regenerate" button.
-- Prefetch prep in background when therapist opens client Overview tab.
+Each tab immediately renders its view inside `/therapist` — no intermediate screens, no client-shell duplication.
 
-**Save to Note (currently broken)**
-- Wire the "Save to Note" button in `SessionPrepPreview`/prep view to create a `therapist_session_notes` row with prep content prefilled into the Subjective/Objective fields, then navigate to the new note.
-- Show inline confirmation toast + link to the created note.
+| Tab | Icon | Opens | Content |
+|---|---|---|---|
+| Home | Home | `dashboard` view | Today's schedule, upcoming sessions, session requests, connection requests, clients requiring attention, AI Practice Insights, recent activity, quick actions, practice statistics |
+| Clients | Users | `clients` view | Active clients, pending connections, session requests, search + filters, client profiles, AI Session Prep, notes, assignments |
+| Tasks | CheckSquare | `tasks` view | Today's tasks, upcoming sessions, notes awaiting completion, assignments awaiting review, follow-ups, reminders, calendar, pending admin actions, overdue tasks |
+| Requests | Inbox | `requests` view (new) | Unified inbox for connection + session requests, received & sent, with status tags |
+| Profile | UserCircle | `profile` view | Professional profile, verification, practice info, availability, pricing, calendar + Zoom integrations, notifications, security, settings, edit profile |
 
-**SOAP drafting**
-- Add "Draft in SOAP format" option in `New Session Notes` (image 3). Calls a new/extended edge function that returns `{ subjective, objective, assessment, plan }` (structured output via `Output.object` + zod).
-- Auto-fills the four SOAP fields; therapist edits and saves.
+## Requests view (new)
 
----
+A single inbox screen with two axes of filtering:
 
-### 2. Admin application review — Approve/Reject buttons + Tuddle card fix (image 5)
+- **Type tabs:** All · Connection requests · Session requests
+- **Direction toggle:** Received / Sent
+- **Status chips:** Pending · Accepted · Declined · Cancelled
 
-- Fix the visible truncation of the approve badge on the right edge (overflow issue on the applications list card).
-- Make Approve/Reject buttons prominent and always visible on the card (not only inside View Details): primary green Approve, outline destructive Reject, with confirmation dialog for Reject requiring a reason.
-- Restore proper spacing so "Therapist Applications" header isn't clipped behind sticky top bar.
+Each row shows: requester/recipient name, type badge (Connection / Session), status badge (color-coded), timestamp, and inline actions (Accept / Decline for received-pending; Cancel for sent-pending; View details otherwise). Data comes from the existing `session_requests` and connection-request tables already wired up on the Home dashboard — this view just consolidates and filters them.
 
----
+## Changes at a glance
 
-### 3. Invitation "signed-in as wrong email" screen (image 7)
+1. **New `TherapistBottomNav` component** — mobile-only (hidden at `lg+`), portal-mounted, matches the sage active-state styling used elsewhere. Items dispatch to the parent's `setActiveView` (or push `?view=` for direct linking).
+2. **`Therapist.tsx`** — add `'requests'` to `TherapistView`, include it in the URL sync whitelist, and add a `case 'requests'` branch rendering `<TherapistRequestsView />`.
+3. **New `TherapistRequestsView` component** — the inbox described above, reusing existing request-data hooks/queries.
+4. **`TherapistSidebar`** — add a Requests entry (Inbox icon) so desktop matches mobile.
+5. **`TherapistLayout`** — render `<TherapistBottomNav />` at the bottom of the main pane; keep `pb-24` spacing.
+6. **`MobileBottomNav`** — suppress rendering when the user is on any `/therapist*` route so the two nav bars never stack. The existing therapist "Clients" portal item is removed from the client footer since therapist screens now own their own nav.
+7. **Home always returns to therapist workspace** — Home tab sets view to `dashboard` and, if the URL isn't `/therapist`, navigates there first.
 
-- Replace the black circle avatar with the therapist's actual headshot (fallback to initials on branded background).
-- Add clear primary CTA "Sign out & accept invitation" (one-click: signs out, preserves invite token, redirects back to invite URL after re-auth).
-- Keep "Go to home" as secondary.
-- Ensure the invite token survives sign-out via URL param (already the invite URL) so no manual re-click needed.
+## Out of scope
 
----
-
-### 4. Therapist onboarding — expand to full professional profile (keep existing flow & design)
-
-Extend `TherapistSignup.tsx` wizard with additional steps. Keep current animations, step transitions, premium visual identity. Each required field gets a small "Why we ask" helper caption.
-
-**New required steps added (compulsory to submit):**
-- Identity & Verification: full name, professional title, headshot upload, email, registration/licence number, licensing body, government ID upload
-- Professional Info: years experience, years licensed, modalities, specialties, bio (150+ chars), who you work best with, min/max client age, therapy types (individual/couples/family/group)
-- Practice: session formats (video/audio/in-person), country, timezone, availability summary
-- Pricing: hourly rate
-
-**Optional step (skippable, single screen with collapsible groups):**
-- Professional: intro video, education, additional certifications, memberships, awards, publications
-- Practice: sliding scale, insurance, website, office address, cancellation policy, session length, evening/weekend availability, accessibility
-- Personal: languages, pronouns, welcome message, first-session expectations, treatment philosophy, calendar prefs, social links, banner image, avg response time, free consultation, LGBTQ+ affirming, faith-based, cultural/multilingual expertise
-
-**Submit gate:** disabled until every compulsory field is filled; inline validation with jump-to-field.
-
-**Database:** migration to add missing columns to `profiles` and `therapist_applications` (min/max client age, therapy types, years licensed, licensing body, gov ID URL, intro video, education, memberships, awards, publications, sliding scale, insurance, office address, cancellation policy, session length, evening/weekend availability, accessibility, pronouns, welcome message, first-session expectations, treatment philosophy, calendar prefs, social links, banner URL, response time, free consultation, LGBTQ+ affirming, faith-based, cultural expertise). Storage buckets for headshot / gov ID / banner / intro video.
-
----
-
-### 5. Therapist Profile section (post-onboarding editing) + Verification flow
-
-- New **Profile** page (or expanded tab in Settings) with 5 collapsible sections exactly as specified: Professional / Practice / About My Practice / Media / Verification.
-- Every onboarding field editable here.
-- **Verification-gated fields** (registration number, licensing body, government ID, professional title, headshot): edits save to a `*_pending` column, mark status = `pending_verification`, keep approved value publicly visible until admin approves. Notification sent on approval; public profile then swaps.
-- Non-sensitive fields update immediately.
-- Migration: add `_pending` columns + `verification_status` per field, admin review queue extended to show pending edits alongside new applications.
-
-**Remove Profile Completeness card** from:
-- `TherapistAdminView` (console)
-- Settings (`ProfileCompletenessCard.tsx` — delete import & usage)
-
----
-
-### 6. Client Overview (replaces "Recent Check-ins" on therapist client page)
-
-Replace the current recent check-ins list with a `ClientOverview` component showing:
-- Current emotional state, what client is carrying
-- Trends: mood / stress / anxiety / sleep (sparklines)
-- Emotional themes, reflection summary, journal summary
-- Behavioural patterns, coping tools used, assignment completion
-- Significant emotional changes, risk indicators, protective factors
-- Progress since last session, timeline of major events
-
-Range filter chips: 7d / 30d / 90d / custom.
-Each item expandable to reveal source check-ins/reflections.
-Data computed from existing tables (`check_ins`, `reflections`, `risk_flags`, `therapist_assignments`, `check_in_themes`, `skill_practice_log`, `session_summaries`); AI-generated narrative summaries cached per range in `pre_session_digests`-style table.
-
----
+- No changes to the desktop right-rail or existing dashboard cards' internals — Home keeps its current composition.
+- No changes to client-side navigation.
+- Email sender/branding work from the previous message is not part of this plan.
 
 ## Technical notes
 
-- Edge functions to add/update: `generate-session-prep` (stream + priority), `draft-soap-note` (new, structured output), `submit-verification-review` (new).
-- New migration: profile field expansion + `_pending` verification columns + `client_overview_cache` table.
-- Storage buckets: `therapist-headshots` (public), `therapist-gov-id` (private, admin-only), `therapist-banners` (public), `therapist-intro-videos` (public).
-- All new tables get GRANTs + RLS per project rules.
-- Onboarding wizard uses the existing step framer-motion transitions — no visual redesign.
-
----
-
-## Out of scope (ask if you want these too)
-
-- Redesigning the onboarding visual identity (explicitly excluded per your instructions).
-- Payment/Stripe changes for the new pricing fields.
-- Client-facing therapist directory changes beyond swapping approved vs pending fields.
-
-Approve to build, or tell me what to adjust.
+- `TherapistView` union extended: `'dashboard' | 'clients' | 'tasks' | 'workspace' | 'admin' | 'settings' | 'profile' | 'requests'`.
+- URL sync in `Therapist.tsx` (`validViews` array) updated to include `'requests'`.
+- `TherapistBottomNav` uses `createPortal` to `document.body` and `fixed bottom-0` with `env(safe-area-inset-bottom)` padding, mirroring `MobileBottomNav` styling for visual consistency.
+- `MobileBottomNav` early-returns `null` when `location.pathname.startsWith('/therapist')` and `userRole === 'therapist'`.
+- Requests view queries: `session_requests` filtered by `therapist_user_id` for received and `requester_user_id` for sent; connection requests read from `therapist_clients` where `status = 'pending'` (received) plus any outbound invites table already in use by `AddClientDialog`.
