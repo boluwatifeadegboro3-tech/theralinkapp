@@ -67,7 +67,38 @@ export default function Invitation() {
     (async () => {
       const { data, error } = await supabase.rpc('verify_client_invitation', { _token: token });
       if (error || !data || (Array.isArray(data) && data.length === 0)) {
-        setUi({ kind: 'not-found' });
+        // Fall back to the legacy therapist_invite_tokens flow (used by
+        // send-external-client-invite / invite-or-attach-client / respond-
+        // session-request). If the token exists there, auto-accept for the
+        // signed-in user and route into the connection.
+        const { data: legacy } = await supabase.rpc('lookup_invite_token', { p_token: token });
+        const legacyRow = Array.isArray(legacy) && legacy.length > 0 ? legacy[0] : null;
+        if (!legacyRow) { setUi({ kind: 'not-found' }); return; }
+
+        // Already used by the current user → straight into the relationship.
+        if (legacyRow.used_by && user && legacyRow.used_by === user.id) {
+          navigate('/my-therapist', { replace: true });
+          return;
+        }
+        if (legacyRow.used_by) { setUi({ kind: 'not-found' }); return; }
+        if (new Date(legacyRow.expires_at) < new Date()) {
+          setUi({ kind: 'expired', invite: buildLegacyInvite(legacyRow) as VerifyRow });
+          return;
+        }
+        if (!user) { setUi({ kind: 'login-required', invite: buildLegacyInvite(legacyRow) as VerifyRow }); return; }
+        // Auto-accept for the signed-in user (legacy tokens are not email-scoped).
+        const { error: acceptErr } = await supabase.rpc('accept_invite_token', { p_token: token });
+        if (acceptErr) {
+          if ((acceptErr as any).code === '23505' || acceptErr.message?.includes('already')) {
+            navigate('/my-therapist', { replace: true });
+            return;
+          }
+          setUi({ kind: 'not-found' });
+          return;
+        }
+        sessionStorage.removeItem(PENDING_KEY);
+        toast({ title: 'Connected', description: 'You are now connected with your therapist.' });
+        navigate('/my-therapist', { replace: true });
         return;
       }
       const invite = (Array.isArray(data) ? data[0] : data) as VerifyRow;
@@ -84,7 +115,21 @@ export default function Invitation() {
       }
       setUi({ kind: 'ready', invite });
     })();
-  }, [token, user, authLoading]);
+  }, [token, user, authLoading, navigate, toast]);
+
+  function buildLegacyInvite(row: { therapist_user_id: string; expires_at: string }): Partial<VerifyRow> {
+    return {
+      invitation_id: 'legacy',
+      therapist_user_id: row.therapist_user_id,
+      therapist_display_name: 'your therapist',
+      therapist_photo_url: null,
+      therapist_modality: null,
+      invited_email: user?.email || '',
+      message: null,
+      status: 'pending',
+      expires_at: row.expires_at,
+    };
+  }
 
   const handleAccept = async () => {
     if (ui.kind !== 'ready') return;
