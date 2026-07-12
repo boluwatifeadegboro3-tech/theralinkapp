@@ -46,6 +46,12 @@ export default function Onboarding() {
   const [firstName, setFirstName] = useState('');
   const [hasTherapist, setHasTherapist] = useState<'yes' | 'no' | null>(null);
   const [inviteCode, setInviteCode] = useState('');
+  const [inviteMode, setInviteMode] = useState<'have' | 'invite'>('have');
+  const [invTherapistName, setInvTherapistName] = useState('');
+  const [invTherapistEmail, setInvTherapistEmail] = useState('');
+  const [invNote, setInvNote] = useState('');
+  const [invSending, setInvSending] = useState(false);
+  const [invSent, setInvSent] = useState(false);
   const [goals, setGoals] = useState<string[]>([]);
   const [customGoals, setCustomGoals] = useState<string[]>([]);
   const [customGoalDraft, setCustomGoalDraft] = useState('');
@@ -289,13 +295,92 @@ export default function Onboarding() {
             {step === 3 && hasTherapist === 'yes' && (
               <motion.div key="s3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <h2 className="font-display font-light text-2xl text-foreground leading-tight">
-                  Do you have a <em className="text-gold not-italic italic">therapist invite link?</em>
+                  Connect with your <em className="text-gold not-italic italic">therapist</em>
                 </h2>
-                <div className="space-y-2">
-                  <Label>Invite link or code <span className="text-muted-foreground font-normal">(optional)</span></Label>
-                  <Input value={inviteCode} onChange={(e) => setInviteCode(e.target.value)} placeholder="Paste the link your therapist sent" maxLength={200} />
-                  <p className="text-xs text-muted-foreground">Your therapist can share an invite link from inside their Theralink account. You can also add it later from Settings.</p>
+
+                <div className="inline-flex items-center p-1 rounded-full border-[1.5px] border-card-border bg-muted/40" role="tablist">
+                  <button
+                    type="button"
+                    onClick={() => setInviteMode('have')}
+                    className={cn(
+                      'h-9 px-4 rounded-full text-xs font-medium transition-colors',
+                      inviteMode === 'have' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'
+                    )}
+                  >
+                    I have an invite link
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setInviteMode('invite')}
+                    className={cn(
+                      'h-9 px-4 rounded-full text-xs font-medium transition-colors',
+                      inviteMode === 'invite' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'
+                    )}
+                  >
+                    Invite my therapist
+                  </button>
                 </div>
+
+                {inviteMode === 'have' ? (
+                  <div className="space-y-2">
+                    <Label>Invite link or code <span className="text-muted-foreground font-normal">(optional)</span></Label>
+                    <Input value={inviteCode} onChange={(e) => setInviteCode(e.target.value)} placeholder="Paste the link your therapist sent" maxLength={200} />
+                    <p className="text-xs text-muted-foreground">Your therapist can share an invite link from inside their Theralink account. You can also add it later from Settings.</p>
+                  </div>
+                ) : invSent ? (
+                  <div className="p-4 rounded-2xl border-[1.5px] border-primary/30 bg-primary/5 space-y-1">
+                    <p className="text-sm font-medium text-foreground">Invitation sent</p>
+                    <p className="text-xs text-muted-foreground">
+                      We've emailed {invTherapistName || 'your therapist'}. Once they join Theralink, they'll appear as a pending connection you can approve.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    <div className="space-y-2">
+                      <Label>Therapist's name</Label>
+                      <Input value={invTherapistName} onChange={(e) => setInvTherapistName(e.target.value)} placeholder="e.g. Dr. Alex Rivera" maxLength={120} />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Therapist's email</Label>
+                      <Input type="email" value={invTherapistEmail} onChange={(e) => setInvTherapistEmail(e.target.value)} placeholder="therapist@example.com" maxLength={200} />
+                    </div>
+                    <div className="space-y-2">
+                      <Label>Personal note <span className="text-muted-foreground font-normal">(optional)</span></Label>
+                      <Input value={invNote} onChange={(e) => setInvNote(e.target.value)} placeholder="A short message they'll see" maxLength={280} />
+                    </div>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      disabled={invSending || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(invTherapistEmail.trim())}
+                      onClick={async () => {
+                        setInvSending(true);
+                        try {
+                          const { error } = await supabase.functions.invoke('send-client-therapist-invite', {
+                            body: {
+                              therapistName: invTherapistName.trim(),
+                              therapistEmail: invTherapistEmail.trim(),
+                              note: invNote.trim(),
+                              clientName: firstName.trim() || 'A client',
+                            },
+                          });
+                          if (error) throw error;
+                          setInvSent(true);
+                          toast({ title: 'Invitation sent', description: `We emailed ${invTherapistName || 'your therapist'}.` });
+                        } catch (e: any) {
+                          toast({ title: 'Could not send invitation', description: e.message ?? 'Please try again.', variant: 'destructive' });
+                        } finally {
+                          setInvSending(false);
+                        }
+                      }}
+                      className="w-full"
+                    >
+                      {invSending ? 'Sending…' : 'Send invitation'}
+                    </Button>
+                    <p className="text-xs text-muted-foreground">
+                      Your therapist will receive an email inviting them to create a Theralink account and connect with you. You can also skip and add them later.
+                    </p>
+                  </div>
+                )}
               </motion.div>
             )}
 
