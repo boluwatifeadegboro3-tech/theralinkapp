@@ -117,15 +117,23 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
             sessionType,
             themes,
             previousNotes: noteContent || undefined,
+            format: noteMode === 'soap' ? 'soap' : 'free',
           }),
         }
       );
 
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Failed to generate draft');
-      if (data.draft) {
+
+      if (noteMode === 'soap' && data.soap) {
+        setSoapS(data.soap.subjective || '');
+        setSoapO(data.soap.objective || '');
+        setSoapA(data.soap.assessment || '');
+        setSoapP(data.soap.plan || '');
+        toast.success('SOAP draft ready. Edit as needed.');
+      } else if (data.draft) {
         setNoteContent(data.draft);
-        toast.success('AI draft ready. edit as needed');
+        toast.success('AI draft ready. Edit as needed.');
       }
     } catch (error: any) {
       console.error('Draft error:', error);

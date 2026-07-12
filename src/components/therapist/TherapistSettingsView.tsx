@@ -17,7 +17,7 @@ import { TherapistDataExportCard } from './settings/TherapistDataExportCard';
 import { TherapistIntegrationsCard } from './settings/TherapistIntegrationsCard';
 import { TherapistHelpSupportCard } from './settings/TherapistHelpSupportCard';
 import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
-import { ProfileCompletenessCard } from './settings/ProfileCompletenessCard';
+
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import type { Client } from './types';
@@ -103,10 +103,8 @@ export function TherapistSettingsView({ activeClients = [] }: { activeClients?: 
         <p className="text-sm text-muted-foreground mt-1">Manage your profile, availability, and notification preferences.</p>
       </div>
 
-      <Accordion type="multiple" defaultValue={["completeness", "availability"]} className="space-y-3">
-        <SettingsSection value="completeness" icon={User} title="Profile completeness">
-          <ProfileCompletenessCard />
-        </SettingsSection>
+      <Accordion type="multiple" defaultValue={["availability"]} className="space-y-3">
+
 
         <SettingsSection value="availability" icon={CalendarDays} title="Weekly availability">
           <TherapistAvailabilityManager activeClients={activeClients} />

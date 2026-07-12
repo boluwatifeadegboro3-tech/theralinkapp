@@ -281,12 +281,13 @@ ${JSON.stringify(dataset, null, 2)}`;
         'Lovable-API-Key': lovableApiKey,
       },
       body: JSON.stringify({
-        model: 'openai/gpt-5.5',
+        model: 'openai/gpt-5-mini',
+        service_tier: 'priority',
         messages: [
           { role: 'system', content: systemPrompt },
           { role: 'user', content: userPrompt },
         ],
-        max_completion_tokens: 3500,
+        max_completion_tokens: 2200,
       }),
     });
 
