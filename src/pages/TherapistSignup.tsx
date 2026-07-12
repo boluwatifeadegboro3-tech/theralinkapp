@@ -403,7 +403,7 @@ export default function TherapistSignup() {
     }
   };
 
-
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (!userId) return;
     const files = e.target.files;
     if (!files?.length) return;
