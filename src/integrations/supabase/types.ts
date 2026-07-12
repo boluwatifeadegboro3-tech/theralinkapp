@@ -2366,6 +2366,7 @@ export type Database = {
       profiles: {
         Row: {
           accepting_new_clients: boolean | null
+          accessibility_notes: string | null
           accreditation_body: string | null
           accreditation_number: string | null
           additional_certifications: string | null
@@ -2374,6 +2375,8 @@ export type Database = {
           allow_client_messaging: boolean
           assessment_reminder_enabled: boolean | null
           availability_summary: string | null
+          awards: string | null
+          banner_url: string | null
           baseline_assessment_completed: boolean | null
           between_session_challenges: string[] | null
           between_session_model:
@@ -2381,9 +2384,12 @@ export type Database = {
             | null
           boundaries_configured_at: string | null
           boundaries_public_note: string | null
+          calendar_preferences: string | null
+          cancellation_policy: string | null
           coping_patterns: string[] | null
           country: string | null
           created_at: string | null
+          cultural_expertise: string[] | null
           current_client_count: number | null
           custom_focus_areas: string[]
           custom_onboarding_goals: string[]
@@ -2400,9 +2406,15 @@ export type Database = {
           eligibility_confirmed: boolean | null
           email: string
           energy_level: string | null
+          evening_availability: boolean | null
           evening_ritual_time: string | null
+          faith_based: boolean | null
+          first_session_expectations: string | null
           focus_areas_updated_at: string | null
           focus_recheck_completed_at: string | null
+          free_consultation: boolean | null
+          government_id_url: string | null
+          government_id_url_pending: string | null
           has_demo_client: boolean
           id: string
           insurance_accepted: string[] | null
@@ -2417,7 +2429,11 @@ export type Database = {
           last_quote_notification: string | null
           last_reengagement_email: string | null
           last_streak_reminder: string | null
+          lgbtq_affirming: boolean | null
           license_number: string | null
+          license_number_pending: string | null
+          licensing_body: string | null
+          licensing_body_pending: string | null
           life_context: string[]
           life_context_custom: string | null
           life_context_updated_at: string | null
@@ -2425,7 +2441,9 @@ export type Database = {
           life_experiences_prompted_at: string | null
           lifecycle_email_state: Json
           location: string | null
+          max_client_age: number | null
           memberships: string | null
+          min_client_age: number | null
           moderation_reason: string | null
           moderation_updated_at: string | null
           moderation_updated_by: string | null
@@ -2439,6 +2457,7 @@ export type Database = {
           practice_modality: string | null
           preferred_nudge_time: string | null
           professional_title: string | null
+          professional_title_pending: string | null
           profile_completeness: number
           profile_status: string
           pronouns: string | null
@@ -2458,11 +2477,13 @@ export type Database = {
           public_session_format: string
           public_sliding_scale: boolean | null
           public_years_experience: number | null
+          publications: string | null
           qualifications: string | null
           reengagement_email_unsubscribed: boolean | null
           referral_code: string | null
           referral_source: string | null
           registration_number_verified_at: string | null
+          response_time_hours: number | null
           review_cadence:
             | Database["public"]["Enums"]["therapist_review_cadence"]
             | null
@@ -2470,6 +2491,7 @@ export type Database = {
           session_fee_min: number | null
           session_format: string | null
           session_formats: string[] | null
+          session_length_minutes: number | null
           short_bio: string | null
           show_accreditation_public: boolean | null
           sliding_scale: boolean | null
@@ -2485,6 +2507,7 @@ export type Database = {
           therapist_agreement_accepted_at: string | null
           therapist_available: boolean | null
           therapist_avatar_url: string | null
+          therapist_avatar_url_pending: string | null
           therapist_bio: string | null
           therapist_currency: string | null
           therapist_hourly_rate: number | null
@@ -2495,15 +2518,22 @@ export type Database = {
           therapist_tour_completed: boolean
           therapist_verified: boolean | null
           therapist_welcome_seen_at: string | null
+          therapy_types: string[] | null
           timezone: string | null
+          treatment_philosophy: string | null
           typical_availability: string | null
+          verification_status: Json | null
           website_url: string | null
           week4_reflection_answered_at: string | null
+          weekend_availability: boolean | null
+          welcome_message: string | null
           who_i_work_with: string | null
           years_experience: number | null
+          years_licensed: number | null
         }
         Insert: {
           accepting_new_clients?: boolean | null
+          accessibility_notes?: string | null
           accreditation_body?: string | null
           accreditation_number?: string | null
           additional_certifications?: string | null
@@ -2512,6 +2542,8 @@ export type Database = {
           allow_client_messaging?: boolean
           assessment_reminder_enabled?: boolean | null
           availability_summary?: string | null
+          awards?: string | null
+          banner_url?: string | null
           baseline_assessment_completed?: boolean | null
           between_session_challenges?: string[] | null
           between_session_model?:
@@ -2519,9 +2551,12 @@ export type Database = {
             | null
           boundaries_configured_at?: string | null
           boundaries_public_note?: string | null
+          calendar_preferences?: string | null
+          cancellation_policy?: string | null
           coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
+          cultural_expertise?: string[] | null
           current_client_count?: number | null
           custom_focus_areas?: string[]
           custom_onboarding_goals?: string[]
@@ -2538,9 +2573,15 @@ export type Database = {
           eligibility_confirmed?: boolean | null
           email: string
           energy_level?: string | null
+          evening_availability?: boolean | null
           evening_ritual_time?: string | null
+          faith_based?: boolean | null
+          first_session_expectations?: string | null
           focus_areas_updated_at?: string | null
           focus_recheck_completed_at?: string | null
+          free_consultation?: boolean | null
+          government_id_url?: string | null
+          government_id_url_pending?: string | null
           has_demo_client?: boolean
           id: string
           insurance_accepted?: string[] | null
@@ -2555,7 +2596,11 @@ export type Database = {
           last_quote_notification?: string | null
           last_reengagement_email?: string | null
           last_streak_reminder?: string | null
+          lgbtq_affirming?: boolean | null
           license_number?: string | null
+          license_number_pending?: string | null
+          licensing_body?: string | null
+          licensing_body_pending?: string | null
           life_context?: string[]
           life_context_custom?: string | null
           life_context_updated_at?: string | null
@@ -2563,7 +2608,9 @@ export type Database = {
           life_experiences_prompted_at?: string | null
           lifecycle_email_state?: Json
           location?: string | null
+          max_client_age?: number | null
           memberships?: string | null
+          min_client_age?: number | null
           moderation_reason?: string | null
           moderation_updated_at?: string | null
           moderation_updated_by?: string | null
@@ -2577,6 +2624,7 @@ export type Database = {
           practice_modality?: string | null
           preferred_nudge_time?: string | null
           professional_title?: string | null
+          professional_title_pending?: string | null
           profile_completeness?: number
           profile_status?: string
           pronouns?: string | null
@@ -2596,11 +2644,13 @@ export type Database = {
           public_session_format?: string
           public_sliding_scale?: boolean | null
           public_years_experience?: number | null
+          publications?: string | null
           qualifications?: string | null
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
           referral_source?: string | null
           registration_number_verified_at?: string | null
+          response_time_hours?: number | null
           review_cadence?:
             | Database["public"]["Enums"]["therapist_review_cadence"]
             | null
@@ -2608,6 +2658,7 @@ export type Database = {
           session_fee_min?: number | null
           session_format?: string | null
           session_formats?: string[] | null
+          session_length_minutes?: number | null
           short_bio?: string | null
           show_accreditation_public?: boolean | null
           sliding_scale?: boolean | null
@@ -2623,6 +2674,7 @@ export type Database = {
           therapist_agreement_accepted_at?: string | null
           therapist_available?: boolean | null
           therapist_avatar_url?: string | null
+          therapist_avatar_url_pending?: string | null
           therapist_bio?: string | null
           therapist_currency?: string | null
           therapist_hourly_rate?: number | null
@@ -2633,15 +2685,22 @@ export type Database = {
           therapist_tour_completed?: boolean
           therapist_verified?: boolean | null
           therapist_welcome_seen_at?: string | null
+          therapy_types?: string[] | null
           timezone?: string | null
+          treatment_philosophy?: string | null
           typical_availability?: string | null
+          verification_status?: Json | null
           website_url?: string | null
           week4_reflection_answered_at?: string | null
+          weekend_availability?: boolean | null
+          welcome_message?: string | null
           who_i_work_with?: string | null
           years_experience?: number | null
+          years_licensed?: number | null
         }
         Update: {
           accepting_new_clients?: boolean | null
+          accessibility_notes?: string | null
           accreditation_body?: string | null
           accreditation_number?: string | null
           additional_certifications?: string | null
@@ -2650,6 +2709,8 @@ export type Database = {
           allow_client_messaging?: boolean
           assessment_reminder_enabled?: boolean | null
           availability_summary?: string | null
+          awards?: string | null
+          banner_url?: string | null
           baseline_assessment_completed?: boolean | null
           between_session_challenges?: string[] | null
           between_session_model?:
@@ -2657,9 +2718,12 @@ export type Database = {
             | null
           boundaries_configured_at?: string | null
           boundaries_public_note?: string | null
+          calendar_preferences?: string | null
+          cancellation_policy?: string | null
           coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
+          cultural_expertise?: string[] | null
           current_client_count?: number | null
           custom_focus_areas?: string[]
           custom_onboarding_goals?: string[]
@@ -2676,9 +2740,15 @@ export type Database = {
           eligibility_confirmed?: boolean | null
           email?: string
           energy_level?: string | null
+          evening_availability?: boolean | null
           evening_ritual_time?: string | null
+          faith_based?: boolean | null
+          first_session_expectations?: string | null
           focus_areas_updated_at?: string | null
           focus_recheck_completed_at?: string | null
+          free_consultation?: boolean | null
+          government_id_url?: string | null
+          government_id_url_pending?: string | null
           has_demo_client?: boolean
           id?: string
           insurance_accepted?: string[] | null
@@ -2693,7 +2763,11 @@ export type Database = {
           last_quote_notification?: string | null
           last_reengagement_email?: string | null
           last_streak_reminder?: string | null
+          lgbtq_affirming?: boolean | null
           license_number?: string | null
+          license_number_pending?: string | null
+          licensing_body?: string | null
+          licensing_body_pending?: string | null
           life_context?: string[]
           life_context_custom?: string | null
           life_context_updated_at?: string | null
@@ -2701,7 +2775,9 @@ export type Database = {
           life_experiences_prompted_at?: string | null
           lifecycle_email_state?: Json
           location?: string | null
+          max_client_age?: number | null
           memberships?: string | null
+          min_client_age?: number | null
           moderation_reason?: string | null
           moderation_updated_at?: string | null
           moderation_updated_by?: string | null
@@ -2715,6 +2791,7 @@ export type Database = {
           practice_modality?: string | null
           preferred_nudge_time?: string | null
           professional_title?: string | null
+          professional_title_pending?: string | null
           profile_completeness?: number
           profile_status?: string
           pronouns?: string | null
@@ -2734,11 +2811,13 @@ export type Database = {
           public_session_format?: string
           public_sliding_scale?: boolean | null
           public_years_experience?: number | null
+          publications?: string | null
           qualifications?: string | null
           reengagement_email_unsubscribed?: boolean | null
           referral_code?: string | null
           referral_source?: string | null
           registration_number_verified_at?: string | null
+          response_time_hours?: number | null
           review_cadence?:
             | Database["public"]["Enums"]["therapist_review_cadence"]
             | null
@@ -2746,6 +2825,7 @@ export type Database = {
           session_fee_min?: number | null
           session_format?: string | null
           session_formats?: string[] | null
+          session_length_minutes?: number | null
           short_bio?: string | null
           show_accreditation_public?: boolean | null
           sliding_scale?: boolean | null
@@ -2761,6 +2841,7 @@ export type Database = {
           therapist_agreement_accepted_at?: string | null
           therapist_available?: boolean | null
           therapist_avatar_url?: string | null
+          therapist_avatar_url_pending?: string | null
           therapist_bio?: string | null
           therapist_currency?: string | null
           therapist_hourly_rate?: number | null
@@ -2771,12 +2852,18 @@ export type Database = {
           therapist_tour_completed?: boolean
           therapist_verified?: boolean | null
           therapist_welcome_seen_at?: string | null
+          therapy_types?: string[] | null
           timezone?: string | null
+          treatment_philosophy?: string | null
           typical_availability?: string | null
+          verification_status?: Json | null
           website_url?: string | null
           week4_reflection_answered_at?: string | null
+          weekend_availability?: boolean | null
+          welcome_message?: string | null
           who_i_work_with?: string | null
           years_experience?: number | null
+          years_licensed?: number | null
         }
         Relationships: [
           {
@@ -3840,82 +3927,205 @@ export type Database = {
       }
       therapist_applications: {
         Row: {
+          accessibility_notes: string | null
+          additional_certifications: string | null
           attachment_urls: string[] | null
+          availability_summary: string | null
+          awards: string | null
+          banner_url: string | null
           bio: string | null
+          calendar_preferences: string | null
+          cancellation_policy: string | null
+          country: string | null
+          cultural_expertise: string[] | null
           currency: string | null
           degree: string | null
+          education: string | null
+          evening_availability: boolean | null
+          faith_based: boolean | null
+          first_session_expectations: string | null
+          free_consultation: boolean | null
           full_name: string | null
+          government_id_url: string | null
           graduation_year: number | null
+          headshot_url: string | null
           hourly_rate: number | null
           id: string
           institution: string | null
+          insurance_accepted: string[] | null
+          intro_video_url: string | null
+          languages: string[] | null
+          lgbtq_affirming: boolean | null
           license_expiry: string | null
           license_number: string | null
           license_state: string | null
           license_type: string | null
+          licensing_body: string | null
+          max_client_age: number | null
+          memberships: string | null
+          min_client_age: number | null
+          modalities: string[] | null
+          office_address: string | null
           phone: string | null
           professional_title: string | null
+          pronouns: string | null
+          publications: string | null
           rejection_reason: string | null
+          response_time_hours: number | null
           reviewed_at: string | null
           reviewed_by: string | null
+          session_formats: string[] | null
+          session_length_minutes: number | null
+          sliding_scale: boolean | null
+          sliding_scale_note: string | null
+          social_links: Json | null
           specialties: string[] | null
           status: string
           submitted_at: string | null
+          therapy_types: string[] | null
+          timezone: string | null
+          treatment_philosophy: string | null
           user_id: string
           website: string | null
+          weekend_availability: boolean | null
+          welcome_message: string | null
+          who_i_work_with: string | null
           years_experience: number | null
+          years_licensed: number | null
         }
         Insert: {
+          accessibility_notes?: string | null
+          additional_certifications?: string | null
           attachment_urls?: string[] | null
+          availability_summary?: string | null
+          awards?: string | null
+          banner_url?: string | null
           bio?: string | null
+          calendar_preferences?: string | null
+          cancellation_policy?: string | null
+          country?: string | null
+          cultural_expertise?: string[] | null
           currency?: string | null
           degree?: string | null
+          education?: string | null
+          evening_availability?: boolean | null
+          faith_based?: boolean | null
+          first_session_expectations?: string | null
+          free_consultation?: boolean | null
           full_name?: string | null
+          government_id_url?: string | null
           graduation_year?: number | null
+          headshot_url?: string | null
           hourly_rate?: number | null
           id?: string
           institution?: string | null
+          insurance_accepted?: string[] | null
+          intro_video_url?: string | null
+          languages?: string[] | null
+          lgbtq_affirming?: boolean | null
           license_expiry?: string | null
           license_number?: string | null
           license_state?: string | null
           license_type?: string | null
+          licensing_body?: string | null
+          max_client_age?: number | null
+          memberships?: string | null
+          min_client_age?: number | null
+          modalities?: string[] | null
+          office_address?: string | null
           phone?: string | null
           professional_title?: string | null
+          pronouns?: string | null
+          publications?: string | null
           rejection_reason?: string | null
+          response_time_hours?: number | null
           reviewed_at?: string | null
           reviewed_by?: string | null
+          session_formats?: string[] | null
+          session_length_minutes?: number | null
+          sliding_scale?: boolean | null
+          sliding_scale_note?: string | null
+          social_links?: Json | null
           specialties?: string[] | null
           status?: string
           submitted_at?: string | null
+          therapy_types?: string[] | null
+          timezone?: string | null
+          treatment_philosophy?: string | null
           user_id: string
           website?: string | null
+          weekend_availability?: boolean | null
+          welcome_message?: string | null
+          who_i_work_with?: string | null
           years_experience?: number | null
+          years_licensed?: number | null
         }
         Update: {
+          accessibility_notes?: string | null
+          additional_certifications?: string | null
           attachment_urls?: string[] | null
+          availability_summary?: string | null
+          awards?: string | null
+          banner_url?: string | null
           bio?: string | null
+          calendar_preferences?: string | null
+          cancellation_policy?: string | null
+          country?: string | null
+          cultural_expertise?: string[] | null
           currency?: string | null
           degree?: string | null
+          education?: string | null
+          evening_availability?: boolean | null
+          faith_based?: boolean | null
+          first_session_expectations?: string | null
+          free_consultation?: boolean | null
           full_name?: string | null
+          government_id_url?: string | null
           graduation_year?: number | null
+          headshot_url?: string | null
           hourly_rate?: number | null
           id?: string
           institution?: string | null
+          insurance_accepted?: string[] | null
+          intro_video_url?: string | null
+          languages?: string[] | null
+          lgbtq_affirming?: boolean | null
           license_expiry?: string | null
           license_number?: string | null
           license_state?: string | null
           license_type?: string | null
+          licensing_body?: string | null
+          max_client_age?: number | null
+          memberships?: string | null
+          min_client_age?: number | null
+          modalities?: string[] | null
+          office_address?: string | null
           phone?: string | null
           professional_title?: string | null
+          pronouns?: string | null
+          publications?: string | null
           rejection_reason?: string | null
+          response_time_hours?: number | null
           reviewed_at?: string | null
           reviewed_by?: string | null
+          session_formats?: string[] | null
+          session_length_minutes?: number | null
+          sliding_scale?: boolean | null
+          sliding_scale_note?: string | null
+          social_links?: Json | null
           specialties?: string[] | null
           status?: string
           submitted_at?: string | null
+          therapy_types?: string[] | null
+          timezone?: string | null
+          treatment_philosophy?: string | null
           user_id?: string
           website?: string | null
+          weekend_availability?: boolean | null
+          welcome_message?: string | null
+          who_i_work_with?: string | null
           years_experience?: number | null
+          years_licensed?: number | null
         }
         Relationships: []
       }
