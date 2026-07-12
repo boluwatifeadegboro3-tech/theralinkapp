@@ -188,12 +188,16 @@ export default function TherapistSignup() {
   const [agreementChecked, setAgreementChecked] = useState<boolean[]>(Array(AGREEMENT_ITEMS.length).fill(false));
   const [selectedCurrency, setSelectedCurrency] = useState('GBP');
   const [uploadedFiles, setUploadedFiles] = useState<{ name: string; path: string; size: number }[]>([]);
+  const [headshotUrl, setHeadshotUrl] = useState<string | null>(null);
+  const [govIdPath, setGovIdPath] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [isUploadingHeadshot, setIsUploadingHeadshot] = useState(false);
+  const [isUploadingGovId, setIsUploadingGovId] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
-  const [aboutSubStep, setAboutSubStep] = useState(1); // 1=PersonalInfo, 2=License, 3=Education, 4=Profile, 5=Documents
+  const [aboutSubStep, setAboutSubStep] = useState(1); // 1=Personal, 2=Verification, 3=License, 4=Education, 5=Profile, 6=Optional, 7=Docs
   const [customSpecialtyInput, setCustomSpecialtyInput] = useState('');
 
   // Loop guard: if therapist already has a bio (credentialed), send to console
