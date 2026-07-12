@@ -217,7 +217,7 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
                     stats.phq9.latest.severity === 'moderate' ? 'bg-orange-100 text-orange-800' :
                     'bg-red-100 text-red-800'
                   }>
-                    {stats.phq9.latest.severity.replace('_', ' ')}
+                    {humanizeValue(stats.phq9.latest.severity)}
                   </Badge>
                 </div>
                 {stats.phq9.trend && (
@@ -254,7 +254,7 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
                     stats.gad7.latest.severity === 'moderate' ? 'bg-orange-100 text-orange-800' :
                     'bg-red-100 text-red-800'
                   }>
-                    {stats.gad7.latest.severity.replace('_', ' ')}
+                    {humanizeValue(stats.gad7.latest.severity)}
                   </Badge>
                 </div>
                 {stats.gad7.trend && (
@@ -832,7 +832,7 @@ export default function TherapistClient() {
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
                     {client.support_goals.map((goal, i) => (
-                      <Badge key={i} variant="secondary">{goal}</Badge>
+                      <Badge key={i} variant="secondary">{humanizeValue(goal)}</Badge>
                     ))}
                   </div>
                 </CardContent>
@@ -982,10 +982,10 @@ export default function TherapistClient() {
                               assignment.status === 'completed' ? 'default' :
                               assignment.status === 'started' ? 'secondary' : 'outline'
                             }>
-                              {assignment.status}
+                              {humanizeValue(assignment.status)}
                             </Badge>
                             <Badge variant="outline" className="capitalize">
-                              {assignment.assignment_type.replace('_', ' ')}
+                              {humanizeValue(assignment.assignment_type)}
                             </Badge>
                           </div>
                           <h4 className="font-medium">{assignment.title}</h4>
