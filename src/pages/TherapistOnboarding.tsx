@@ -38,11 +38,17 @@ const AVAILABILITY_SLOTS = ['Weekday mornings', 'Weekday afternoons', 'Weekday e
 const ROLE_KEY = 'theralink_role_intent';
 
 const MILESTONES = [
-  { n: 1, label: 'Professional profile', icon: Stethoscope, why: 'So your future clients see the real practitioner behind the profile. not a form entry.' },
-  { n: 2, label: 'Credential verification', icon: ShieldCheck, why: 'Every therapist on Theralink is verified. This step protects clients and protects your reputation.' },
-  { n: 3, label: 'Practice profile', icon: Globe, why: 'This is how new clients discover you in Find a Therapist. Warm, specific, and honest works best.' },
-  { n: 4, label: 'Review & submit', icon: Check, why: "Final look. you're joining a small, quality-led network of clinicians." },
+  { n: 1, label: 'Professional profile', icon: Stethoscope, optional: false, why: 'So your future clients see the real practitioner behind the profile. not a form entry.' },
+  { n: 2, label: 'Credential verification', icon: ShieldCheck, optional: false, why: 'Every therapist on Theralink is verified. This step protects clients and protects your reputation.' },
+  { n: 3, label: 'Practice profile', icon: Globe, optional: false, why: 'This is how new clients discover you in Find a Therapist. Warm, specific, and honest works best.' },
+  { n: 4, label: 'Languages & education', icon: BookOpen, optional: true, why: 'A richer picture of your training helps clients find the right fit.' },
+  { n: 5, label: 'Media & web', icon: Video, optional: true, why: 'A short intro video and a link to your practice site make profiles convert 3× better.' },
+  { n: 6, label: 'Practice details', icon: Briefcase, optional: true, why: 'Session length, cancellation policy, insurance — the everyday details clients look for.' },
+  { n: 7, label: 'Client experience', icon: Users, optional: true, why: 'What clients can expect in their first session with you.' },
+  { n: 8, label: 'Inclusivity & specialisation', icon: Heart, optional: true, why: 'Cultural competence and affirming practice help clients feel safe reaching out.' },
+  { n: 9, label: 'Review & submit', icon: Check, optional: false, why: "Final look. you're joining a small, quality-led network of clinicians." },
 ];
+const TOTAL_STEPS = 9;
 
 /**
  * Therapist onboarding shell — 4 milestones, single mount, framer-motion
