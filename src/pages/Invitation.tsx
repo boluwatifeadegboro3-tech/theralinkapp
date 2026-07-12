@@ -334,14 +334,24 @@ export default function Invitation() {
 }
 
 function InviteHeader({ invite, children }: { invite: VerifyRow; children: React.ReactNode }) {
+  const [imgOk, setImgOk] = useState(!!invite.therapist_photo_url);
+  const initials = (invite.therapist_display_name || 'T')
+    .split(' ').filter(Boolean).slice(0, 2).map(s => s[0]?.toUpperCase()).join('') || 'T';
   return (
     <div className="space-y-5">
       <div className="text-center space-y-3">
-        {invite.therapist_photo_url ? (
-          <img src={invite.therapist_photo_url} alt="" className="w-20 h-20 rounded-full object-cover mx-auto" />
+        {invite.therapist_photo_url && imgOk ? (
+          <img
+            src={invite.therapist_photo_url}
+            alt={invite.therapist_display_name}
+            onError={() => setImgOk(false)}
+            className="w-20 h-20 rounded-full object-cover mx-auto border border-border"
+          />
         ) : (
-          <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
-            <UserPlus className="h-8 w-8 text-primary" />
+          <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto border border-primary/20">
+            <span className="text-2xl font-semibold text-primary" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
+              {initials}
+            </span>
           </div>
         )}
         <div>
@@ -358,6 +368,7 @@ function InviteHeader({ invite, children }: { invite: VerifyRow; children: React
     </div>
   );
 }
+
 
 function ErrorState({
   icon, title, body, cta,
