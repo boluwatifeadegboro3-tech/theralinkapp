@@ -6,6 +6,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '@/components/ui/textarea';
 import type { Client, Assignment } from '../types';
+import { CredentialReverificationBanner } from '../CredentialReverificationBanner';
 
 interface HomeViewProps {
   activeClients: Client[];
@@ -226,6 +227,7 @@ export function HomeView({
 
   return (
     <div className="px-5 md:px-8 lg:px-10 py-6 max-w-[1400px] mx-auto space-y-6">
+      <CredentialReverificationBanner />
       {/* Hero greeting band */}
       <section
         className="rounded-[24px] px-6 py-7 md:px-8"

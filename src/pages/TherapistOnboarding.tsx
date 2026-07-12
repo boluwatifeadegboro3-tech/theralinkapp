@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   ArrowRight, ArrowLeft, Check, Stethoscope, ShieldCheck, Globe, Sparkles,
-  Loader2, Info,
+  Loader2, Info, BookOpen, Video, Briefcase, Users, Heart, SkipForward,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -38,11 +38,17 @@ const AVAILABILITY_SLOTS = ['Weekday mornings', 'Weekday afternoons', 'Weekday e
 const ROLE_KEY = 'theralink_role_intent';
 
 const MILESTONES = [
-  { n: 1, label: 'Professional profile', icon: Stethoscope, why: 'So your future clients see the real practitioner behind the profile. not a form entry.' },
-  { n: 2, label: 'Credential verification', icon: ShieldCheck, why: 'Every therapist on Theralink is verified. This step protects clients and protects your reputation.' },
-  { n: 3, label: 'Practice profile', icon: Globe, why: 'This is how new clients discover you in Find a Therapist. Warm, specific, and honest works best.' },
-  { n: 4, label: 'Review & submit', icon: Check, why: "Final look. you're joining a small, quality-led network of clinicians." },
+  { n: 1, label: 'Professional profile', icon: Stethoscope, optional: false, why: 'So your future clients see the real practitioner behind the profile. not a form entry.' },
+  { n: 2, label: 'Credential verification', icon: ShieldCheck, optional: false, why: 'Every therapist on Theralink is verified. This step protects clients and protects your reputation.' },
+  { n: 3, label: 'Practice profile', icon: Globe, optional: false, why: 'This is how new clients discover you in Find a Therapist. Warm, specific, and honest works best.' },
+  { n: 4, label: 'Languages & education', icon: BookOpen, optional: true, why: 'A richer picture of your training helps clients find the right fit.' },
+  { n: 5, label: 'Media & web', icon: Video, optional: true, why: 'A short intro video and a link to your practice site make profiles convert 3× better.' },
+  { n: 6, label: 'Practice details', icon: Briefcase, optional: true, why: 'Session length, cancellation policy, insurance — the everyday details clients look for.' },
+  { n: 7, label: 'Client experience', icon: Users, optional: true, why: 'What clients can expect in their first session with you.' },
+  { n: 8, label: 'Inclusivity & specialisation', icon: Heart, optional: true, why: 'Cultural competence and affirming practice help clients feel safe reaching out.' },
+  { n: 9, label: 'Review & submit', icon: Check, optional: false, why: "Final look. you're joining a small, quality-led network of clinicians." },
 ];
+const TOTAL_STEPS = 9;
 
 /**
  * Therapist onboarding shell — 4 milestones, single mount, framer-motion
@@ -95,6 +101,34 @@ export default function TherapistOnboarding() {
   const [availability, setAvailability] = useState<string[]>([]);
   const [acceptingClients, setAcceptingClients] = useState(true);
 
+  // Optional milestones 4-8
+  // Step 4 · Languages & education
+  const [educationDetails, setEducationDetails] = useState('');
+  const [additionalCertifications, setAdditionalCertifications] = useState('');
+  const [professionalMemberships, setProfessionalMemberships] = useState('');
+  // Step 5 · Media & web
+  const [introVideoUrl, setIntroVideoUrl] = useState('');
+  const [profileBannerUrl, setProfileBannerUrl] = useState('');
+  const [practiceWebsite, setPracticeWebsite] = useState('');
+  const [socialLinks, setSocialLinks] = useState({ linkedin: '', instagram: '', twitter: '' });
+  // Step 6 · Practice details
+  const [officeAddress, setOfficeAddress] = useState('');
+  const [insuranceAccepted, setInsuranceAccepted] = useState('');
+  const [sessionLengthMinutes, setSessionLengthMinutes] = useState('');
+  const [cancellationPolicy, setCancellationPolicy] = useState('');
+  const [eveningWeekendAvailability, setEveningWeekendAvailability] = useState(false);
+  const [accessibilityInfo, setAccessibilityInfo] = useState('');
+  const [avgResponseTime, setAvgResponseTime] = useState('');
+  const [freeConsultation, setFreeConsultation] = useState(false);
+  // Step 7 · Client experience
+  const [welcomeMessage, setWelcomeMessage] = useState('');
+  const [firstSessionExpectations, setFirstSessionExpectations] = useState('');
+  const [treatmentPhilosophy, setTreatmentPhilosophy] = useState('');
+  // Step 8 · Inclusivity & specialisation
+  const [lgbtqAffirming, setLgbtqAffirming] = useState(false);
+  const [faithBased, setFaithBased] = useState(false);
+  const [culturalExpertise, setCulturalExpertise] = useState('');
+
   // Strict auth gate. the TherapistRouteGate should have routed us here,
   // but we still guard against direct URL access.
   useEffect(() => {
@@ -143,6 +177,28 @@ export default function TherapistOnboarding() {
     if (p.public_sliding_scale != null) setSlidingScale(p.public_sliding_scale);
     if (Array.isArray(p.public_availability)) setAvailability(p.public_availability);
     if (p.public_accepting_clients != null) setAcceptingClients(p.public_accepting_clients);
+    // Optional
+    if (p.education_details) setEducationDetails(p.education_details);
+    if (p.additional_certifications) setAdditionalCertifications(p.additional_certifications);
+    if (p.professional_memberships) setProfessionalMemberships(p.professional_memberships);
+    if (p.intro_video_url) setIntroVideoUrl(p.intro_video_url);
+    if (p.profile_banner_url) setProfileBannerUrl(p.profile_banner_url);
+    if (p.practice_website) setPracticeWebsite(p.practice_website);
+    if (p.social_links && typeof p.social_links === 'object') setSocialLinks({ linkedin: '', instagram: '', twitter: '', ...p.social_links });
+    if (p.office_address) setOfficeAddress(p.office_address);
+    if (p.insurance_accepted) setInsuranceAccepted(p.insurance_accepted);
+    if (p.session_length_minutes != null) setSessionLengthMinutes(String(p.session_length_minutes));
+    if (p.cancellation_policy) setCancellationPolicy(p.cancellation_policy);
+    if (p.evening_weekend_availability != null) setEveningWeekendAvailability(p.evening_weekend_availability);
+    if (p.accessibility_info) setAccessibilityInfo(p.accessibility_info);
+    if (p.avg_response_time) setAvgResponseTime(p.avg_response_time);
+    if (p.free_consultation != null) setFreeConsultation(p.free_consultation);
+    if (p.welcome_message) setWelcomeMessage(p.welcome_message);
+    if (p.first_session_expectations) setFirstSessionExpectations(p.first_session_expectations);
+    if (p.treatment_philosophy) setTreatmentPhilosophy(p.treatment_philosophy);
+    if (p.lgbtq_affirming != null) setLgbtqAffirming(p.lgbtq_affirming);
+    if (p.faith_based != null) setFaithBased(p.faith_based);
+    if (p.cultural_expertise) setCulturalExpertise(p.cultural_expertise);
     setHydrated(true);
   }, [profile, hydrated]);
 
@@ -222,6 +278,53 @@ export default function TherapistOnboarding() {
       public_years_experience: yearsExperience ? Number(yearsExperience) : undefined,
       public_qualifications: qualifications,
     });
+    if (step >= 3) Object.assign(payload, {
+      public_display_name: displayName.trim() || undefined,
+      public_pronouns: pronouns.trim() || undefined,
+      public_modality: publicModality.trim() || undefined,
+      public_region: publicRegion.trim() || undefined,
+      public_bio: publicBio.trim() || undefined,
+      public_photo_url: photoUrl || undefined,
+      public_languages: languages.length ? languages : undefined,
+      public_focus_areas: focusAreas.length ? focusAreas : undefined,
+      public_session_format: sessionFormat,
+      public_fee_amount: feeAmount ? Number(feeAmount) : undefined,
+      public_fee_currency: feeAmount ? feeCurrency : undefined,
+      public_sliding_scale: slidingScale,
+      public_availability: availability.length ? availability : undefined,
+      public_accepting_clients: acceptingClients,
+    });
+    if (step >= 4) Object.assign(payload, {
+      education_details: educationDetails.trim() || undefined,
+      additional_certifications: additionalCertifications.trim() || undefined,
+      professional_memberships: professionalMemberships.trim() || undefined,
+    });
+    if (step >= 5) Object.assign(payload, {
+      intro_video_url: introVideoUrl.trim() || undefined,
+      profile_banner_url: profileBannerUrl.trim() || undefined,
+      practice_website: practiceWebsite.trim() || undefined,
+      social_links: (socialLinks.linkedin || socialLinks.instagram || socialLinks.twitter) ? socialLinks : undefined,
+    });
+    if (step >= 6) Object.assign(payload, {
+      office_address: officeAddress.trim() || undefined,
+      insurance_accepted: insuranceAccepted.trim() || undefined,
+      session_length_minutes: sessionLengthMinutes ? Number(sessionLengthMinutes) : undefined,
+      cancellation_policy: cancellationPolicy.trim() || undefined,
+      evening_weekend_availability: eveningWeekendAvailability,
+      accessibility_info: accessibilityInfo.trim() || undefined,
+      avg_response_time: avgResponseTime.trim() || undefined,
+      free_consultation: freeConsultation,
+    });
+    if (step >= 7) Object.assign(payload, {
+      welcome_message: welcomeMessage.trim() || undefined,
+      first_session_expectations: firstSessionExpectations.trim() || undefined,
+      treatment_philosophy: treatmentPhilosophy.trim() || undefined,
+    });
+    if (step >= 8) Object.assign(payload, {
+      lgbtq_affirming: lgbtqAffirming,
+      faith_based: faithBased,
+      cultural_expertise: culturalExpertise.trim() || undefined,
+    });
     // Strip undefined keys so we don't overwrite existing values with null.
     Object.keys(payload).forEach((k) => payload[k] === undefined && delete payload[k]);
     if (Object.keys(payload).length === 0) return;
@@ -230,7 +333,12 @@ export default function TherapistOnboarding() {
 
   const handleContinue = async () => {
     await autosave();
-    setStep((s) => Math.min(4, s + 1));
+    setStep((s) => Math.min(TOTAL_STEPS, s + 1));
+    if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSkip = () => {
+    setStep((s) => Math.min(TOTAL_STEPS, s + 1));
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -275,6 +383,28 @@ export default function TherapistOnboarding() {
         public_sliding_scale: slidingScale,
         public_availability: availability,
         public_accepting_clients: acceptingClients,
+        // Optional milestones
+        education_details: educationDetails.trim() || null,
+        additional_certifications: additionalCertifications.trim() || null,
+        professional_memberships: professionalMemberships.trim() || null,
+        intro_video_url: introVideoUrl.trim() || null,
+        profile_banner_url: profileBannerUrl.trim() || null,
+        practice_website: practiceWebsite.trim() || null,
+        social_links: (socialLinks.linkedin || socialLinks.instagram || socialLinks.twitter) ? socialLinks : null,
+        office_address: officeAddress.trim() || null,
+        insurance_accepted: insuranceAccepted.trim() || null,
+        session_length_minutes: sessionLengthMinutes ? Number(sessionLengthMinutes) : null,
+        cancellation_policy: cancellationPolicy.trim() || null,
+        evening_weekend_availability: eveningWeekendAvailability,
+        accessibility_info: accessibilityInfo.trim() || null,
+        avg_response_time: avgResponseTime.trim() || null,
+        free_consultation: freeConsultation,
+        welcome_message: welcomeMessage.trim() || null,
+        first_session_expectations: firstSessionExpectations.trim() || null,
+        treatment_philosophy: treatmentPhilosophy.trim() || null,
+        lgbtq_affirming: lgbtqAffirming,
+        faith_based: faithBased,
+        cultural_expertise: culturalExpertise.trim() || null,
       };
       const { error } = await supabase.from('profiles').update(update as any).eq('id', user.id);
       if (error) throw error;
@@ -347,7 +477,7 @@ export default function TherapistOnboarding() {
 
         {/* Persistent milestone header */}
         <div className="mb-6">
-          <div className="grid grid-cols-4 gap-2 mb-3">
+          <div className="grid grid-cols-9 gap-1.5 mb-3">
             {MILESTONES.map((m) => (
               <div
                 key={m.n}
@@ -359,7 +489,8 @@ export default function TherapistOnboarding() {
             ))}
           </div>
           <p className="text-[11px] text-muted-foreground text-center">
-            Milestone {step} of 4 · <span className="text-foreground">{activeMilestone.label}</span>
+            Milestone {step} of {TOTAL_STEPS} · <span className="text-foreground">{activeMilestone.label}</span>
+            {activeMilestone.optional && <span className="ml-2 text-primary/70">· Optional</span>}
           </p>
         </div>
 
@@ -370,7 +501,12 @@ export default function TherapistOnboarding() {
               <MilestoneIcon className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <p className="eyebrow">Milestone {step}</p>
+              <p className="eyebrow flex items-center gap-2">
+                Milestone {step}
+                {activeMilestone.optional && (
+                  <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[10px] font-medium">Optional</span>
+                )}
+              </p>
               <p className="font-display font-light text-xl text-foreground leading-tight">
                 {activeMilestone.label}
               </p>
@@ -638,6 +774,119 @@ export default function TherapistOnboarding() {
               )}
 
               {step === 4 && (
+                <>
+                  <Field label="Education & training" hint="Your degrees, training institutions, and supervision history.">
+                    <Textarea rows={4} value={educationDetails} onChange={(e) => setEducationDetails(e.target.value.slice(0, 800))}
+                      placeholder="e.g. MSc Counselling Psychology, University of Edinburgh (2016). 2-year clinical placement at NHS Lothian." />
+                  </Field>
+                  <Field label="Additional certifications" hint="EMDR, IFS, DBT-Linehan intensive, etc.">
+                    <Textarea rows={3} value={additionalCertifications} onChange={(e) => setAdditionalCertifications(e.target.value.slice(0, 500))}
+                      placeholder="e.g. EMDR Level 2, Certified IFS Practitioner" />
+                  </Field>
+                  <Field label="Professional memberships">
+                    <Textarea rows={2} value={professionalMemberships} onChange={(e) => setProfessionalMemberships(e.target.value.slice(0, 300))}
+                      placeholder="e.g. BACP registered member, EMDR Association UK" />
+                  </Field>
+                </>
+              )}
+
+              {step === 5 && (
+                <>
+                  <Field label="Intro video URL" hint="A 60–90 second video helps clients feel your presence before booking.">
+                    <Input value={introVideoUrl} onChange={(e) => setIntroVideoUrl(e.target.value)} placeholder="https://youtube.com/… or https://vimeo.com/…" />
+                  </Field>
+                  <Field label="Profile banner image URL" hint="Landscape image for the top of your public profile.">
+                    <Input value={profileBannerUrl} onChange={(e) => setProfileBannerUrl(e.target.value)} placeholder="https://…" />
+                  </Field>
+                  <Field label="Practice website">
+                    <Input value={practiceWebsite} onChange={(e) => setPracticeWebsite(e.target.value)} placeholder="https://yourpractice.com" />
+                  </Field>
+                  <Field label="Social links">
+                    <div className="space-y-2">
+                      <Input value={socialLinks.linkedin} onChange={(e) => setSocialLinks((s) => ({ ...s, linkedin: e.target.value }))} placeholder="LinkedIn URL" />
+                      <Input value={socialLinks.instagram} onChange={(e) => setSocialLinks((s) => ({ ...s, instagram: e.target.value }))} placeholder="Instagram URL" />
+                      <Input value={socialLinks.twitter} onChange={(e) => setSocialLinks((s) => ({ ...s, twitter: e.target.value }))} placeholder="X / Twitter URL" />
+                    </div>
+                  </Field>
+                </>
+              )}
+
+              {step === 6 && (
+                <>
+                  <Field label="Office address" hint="Shown only if you offer in-person sessions.">
+                    <Input value={officeAddress} onChange={(e) => setOfficeAddress(e.target.value)} placeholder="e.g. 12 Marchmont Rd, Edinburgh EH9 1HR" />
+                  </Field>
+                  <Field label="Insurance accepted" hint="Comma-separated. Leave blank if private-pay only.">
+                    <Input value={insuranceAccepted} onChange={(e) => setInsuranceAccepted(e.target.value)} placeholder="e.g. AXA, Bupa, Vitality" />
+                  </Field>
+                  <Field label="Typical session length (minutes)">
+                    <Input type="number" inputMode="numeric" min={20} max={180}
+                      value={sessionLengthMinutes} onChange={(e) => setSessionLengthMinutes(e.target.value.replace(/[^0-9]/g, ''))}
+                      placeholder="e.g. 50" />
+                  </Field>
+                  <Field label="Cancellation policy">
+                    <Textarea rows={3} value={cancellationPolicy} onChange={(e) => setCancellationPolicy(e.target.value.slice(0, 400))}
+                      placeholder="e.g. 24 hours notice required, full fee charged for late cancellations." />
+                  </Field>
+                  <Field label="Accessibility information">
+                    <Textarea rows={2} value={accessibilityInfo} onChange={(e) => setAccessibilityInfo(e.target.value.slice(0, 300))}
+                      placeholder="e.g. Step-free access, hearing loop available." />
+                  </Field>
+                  <Field label="Average response time">
+                    <Input value={avgResponseTime} onChange={(e) => setAvgResponseTime(e.target.value)} placeholder="e.g. within 24 hours" maxLength={80} />
+                  </Field>
+                  <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-card-border">
+                    <Label className="text-sm">Evening / weekend sessions available</Label>
+                    <Switch checked={eveningWeekendAvailability} onCheckedChange={setEveningWeekendAvailability} />
+                  </div>
+                  <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-card-border">
+                    <Label className="text-sm">Offer a free introductory consultation</Label>
+                    <Switch checked={freeConsultation} onCheckedChange={setFreeConsultation} />
+                  </div>
+                </>
+              )}
+
+              {step === 7 && (
+                <>
+                  <Field label="Welcome message" hint="The first thing prospective clients read on your profile.">
+                    <Textarea rows={3} value={welcomeMessage} onChange={(e) => setWelcomeMessage(e.target.value.slice(0, 400))}
+                      placeholder="e.g. Thank you for taking the first step. Reaching out isn't easy — I'm glad you're here." />
+                  </Field>
+                  <Field label="What to expect in the first session">
+                    <Textarea rows={4} value={firstSessionExpectations} onChange={(e) => setFirstSessionExpectations(e.target.value.slice(0, 600))}
+                      placeholder="e.g. We'll spend most of the hour getting a picture of what's brought you here, and I'll answer any questions about how I work." />
+                  </Field>
+                  <Field label="Treatment philosophy">
+                    <Textarea rows={4} value={treatmentPhilosophy} onChange={(e) => setTreatmentPhilosophy(e.target.value.slice(0, 600))}
+                      placeholder="e.g. I believe therapy works best when it's collaborative, curious, and grounded in the body as well as the mind." />
+                  </Field>
+                </>
+              )}
+
+              {step === 8 && (
+                <>
+                  <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-card-border">
+                    <div>
+                      <Label className="text-sm">LGBTQ+ affirming practice</Label>
+                      <p className="text-[11px] text-muted-foreground">Displayed as a badge on your public profile.</p>
+                    </div>
+                    <Switch checked={lgbtqAffirming} onCheckedChange={setLgbtqAffirming} />
+                  </div>
+                  <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-card-border">
+                    <div>
+                      <Label className="text-sm">Faith-based / spiritually integrated</Label>
+                      <p className="text-[11px] text-muted-foreground">For clients seeking faith-informed therapy.</p>
+                    </div>
+                    <Switch checked={faithBased} onCheckedChange={setFaithBased} />
+                  </div>
+                  <Field label="Cultural expertise" hint="Communities you have specific training or lived experience with.">
+                    <Textarea rows={3} value={culturalExpertise} onChange={(e) => setCulturalExpertise(e.target.value.slice(0, 400))}
+                      placeholder="e.g. South Asian diaspora, first-generation immigrants, mixed-heritage families." />
+                  </Field>
+                </>
+              )}
+
+              {step === 9 && (
                 <div className="space-y-4">
                   <p className="text-sm text-muted-foreground">
                     Here's how you'll appear in Find a Therapist. Tap any section to edit.
@@ -691,18 +940,23 @@ export default function TherapistOnboarding() {
             </motion.div>
           </AnimatePresence>
 
-          <div className="flex items-center gap-3 mt-7">
+          <div className="flex items-center gap-3 mt-7 flex-wrap">
             {step > 1 && (
-              <Button variant="outline" onClick={() => setStep((s) => Math.max(1, s - 1))} className="flex-1">
+              <Button variant="outline" onClick={() => setStep((s) => Math.max(1, s - 1))} className="flex-1 min-w-[100px]">
                 <ArrowLeft className="h-4 w-4" /> Back
               </Button>
             )}
-            {step < 4 ? (
-              <Button variant="hero" onClick={handleContinue} disabled={!canNext} className="flex-1">
+            {activeMilestone.optional && step < TOTAL_STEPS && (
+              <Button variant="ghost" onClick={handleSkip} className="flex-1 min-w-[100px]">
+                <SkipForward className="h-4 w-4" /> Skip for now
+              </Button>
+            )}
+            {step < TOTAL_STEPS ? (
+              <Button variant="hero" onClick={handleContinue} disabled={!canNext} className="flex-1 min-w-[140px]">
                 Continue <ArrowRight className="h-4 w-4" />
               </Button>
             ) : (
-              <Button variant="hero" onClick={handleSubmit} disabled={submitting} className="flex-1">
+              <Button variant="hero" onClick={handleSubmit} disabled={submitting} className="flex-1 min-w-[160px]">
                 {submitting ? (<><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Submitting…</>) : (<>Submit for review <ArrowRight className="h-4 w-4" /></>)}
               </Button>
             )}
