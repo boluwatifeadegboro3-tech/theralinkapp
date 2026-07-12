@@ -44,6 +44,12 @@ const SESSION_FORMATS = [
   { value: 'in_person', label: 'In person' },
   { value: 'both', label: 'Online and in person' },
 ];
+const THERAPY_TYPES = [
+  { value: 'individual', label: 'Individual' },
+  { value: 'couples', label: 'Couples' },
+  { value: 'family', label: 'Family' },
+  { value: 'group', label: 'Group' },
+];
 
 const SAFETY_ITEMS = [
   'I understand Theralink is a support tool, not a crisis service',
