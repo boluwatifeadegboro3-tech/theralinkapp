@@ -177,6 +177,28 @@ export default function TherapistOnboarding() {
     if (p.public_sliding_scale != null) setSlidingScale(p.public_sliding_scale);
     if (Array.isArray(p.public_availability)) setAvailability(p.public_availability);
     if (p.public_accepting_clients != null) setAcceptingClients(p.public_accepting_clients);
+    // Optional
+    if (p.education_details) setEducationDetails(p.education_details);
+    if (p.additional_certifications) setAdditionalCertifications(p.additional_certifications);
+    if (p.professional_memberships) setProfessionalMemberships(p.professional_memberships);
+    if (p.intro_video_url) setIntroVideoUrl(p.intro_video_url);
+    if (p.profile_banner_url) setProfileBannerUrl(p.profile_banner_url);
+    if (p.practice_website) setPracticeWebsite(p.practice_website);
+    if (p.social_links && typeof p.social_links === 'object') setSocialLinks({ linkedin: '', instagram: '', twitter: '', ...p.social_links });
+    if (p.office_address) setOfficeAddress(p.office_address);
+    if (p.insurance_accepted) setInsuranceAccepted(p.insurance_accepted);
+    if (p.session_length_minutes != null) setSessionLengthMinutes(String(p.session_length_minutes));
+    if (p.cancellation_policy) setCancellationPolicy(p.cancellation_policy);
+    if (p.evening_weekend_availability != null) setEveningWeekendAvailability(p.evening_weekend_availability);
+    if (p.accessibility_info) setAccessibilityInfo(p.accessibility_info);
+    if (p.avg_response_time) setAvgResponseTime(p.avg_response_time);
+    if (p.free_consultation != null) setFreeConsultation(p.free_consultation);
+    if (p.welcome_message) setWelcomeMessage(p.welcome_message);
+    if (p.first_session_expectations) setFirstSessionExpectations(p.first_session_expectations);
+    if (p.treatment_philosophy) setTreatmentPhilosophy(p.treatment_philosophy);
+    if (p.lgbtq_affirming != null) setLgbtqAffirming(p.lgbtq_affirming);
+    if (p.faith_based != null) setFaithBased(p.faith_based);
+    if (p.cultural_expertise) setCulturalExpertise(p.cultural_expertise);
     setHydrated(true);
   }, [profile, hydrated]);
 
