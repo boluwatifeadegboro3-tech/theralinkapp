@@ -208,6 +208,7 @@ export default function Dashboard() {
                 {user && (
                   <PageErrorBoundary>
                     <PendingInvitationsCard />
+                    <ConnectionsCard />
                   </PageErrorBoundary>
                 )}
                 {user && (
