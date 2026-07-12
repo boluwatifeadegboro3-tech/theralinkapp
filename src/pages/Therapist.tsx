@@ -674,6 +674,9 @@ export default function Therapist() {
       case 'tasks':
         return <TherapistTaskManager clients={activeClients} />;
 
+      case 'requests':
+        return <TherapistRequestsView />;
+
       case 'workspace':
         return (
           <div className="p-4 sm:p-6">
