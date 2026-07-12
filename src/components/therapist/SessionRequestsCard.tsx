@@ -190,7 +190,23 @@ export function SessionRequestsCard() {
     flat.sort((a, b) => (a.createdAt < b.createdAt ? 1 : -1));
     setRows(flat);
   };
-  useEffect(() => { load(); /* eslint-disable-next-line */ }, [user]);
+  useEffect(() => {
+    if (!user) return;
+    load();
+    // Realtime: reload when any request-related row for this therapist changes.
+    let t: any;
+    const debounced = () => { clearTimeout(t); t = setTimeout(load, 250); };
+    const channel = supabase
+      .channel(`requests-inbox-${user.id}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'client_requests', filter: `therapist_user_id=eq.${user.id}` }, debounced)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'public_session_requests', filter: `therapist_user_id=eq.${user.id}` }, debounced)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'client_invitations', filter: `therapist_user_id=eq.${user.id}` }, debounced)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'therapist_clients', filter: `therapist_id=eq.${user.id}` }, debounced)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'session_requests' }, debounced)
+      .subscribe();
+    return () => { clearTimeout(t); supabase.removeChannel(channel); };
+    /* eslint-disable-next-line */
+  }, [user]);
 
   const filtered = useMemo(() => {
     return rows.filter(r => {
