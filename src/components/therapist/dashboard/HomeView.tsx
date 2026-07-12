@@ -49,6 +49,7 @@ export function HomeView({
   onSelectClient,
   onInviteClick,
   onJumpToInsights,
+  onOpenWorkspace,
 }: HomeViewProps) {
   const { user, profile } = useAuth();
   const { toast } = useToast();
