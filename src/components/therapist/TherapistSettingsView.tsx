@@ -110,22 +110,7 @@ export function TherapistSettingsView({ activeClients = [] }: { activeClients?: 
           <TherapistAvailabilityManager activeClients={activeClients} />
         </SettingsSection>
 
-        <SettingsSection value="profile" icon={User} title="Practice profile">
-          <div className="space-y-3">
-            <div className="space-y-1.5">
-              <Label htmlFor="bio" className="text-xs">Bio</Label>
-              <Textarea id="bio" value={bio} onChange={(e) => setBio(e.target.value)} placeholder="A short bio about your practice..." rows={3} />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="specialties" className="text-xs">Specialties</Label>
-              <Input id="specialties" value={specialties} onChange={(e) => setSpecialties(e.target.value)} placeholder="e.g. Anxiety, CBT, Trauma" />
-              <p className="text-[11px] text-muted-foreground">Separate with commas</p>
-            </div>
-            <Button onClick={handleSaveProfile} disabled={saving} size="sm">
-              {saving ? 'Saving...' : 'Save Profile'}
-            </Button>
-          </div>
-        </SettingsSection>
+        {/* Practice profile now lives in the dedicated Profile view. */}
 
         <SettingsSection value="discoverability" icon={Globe} title="Public profile and discoverability">
           <DiscoverabilitySection />
