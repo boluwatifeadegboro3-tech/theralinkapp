@@ -28,6 +28,7 @@ import {
 import { PracticeInsightsGrid } from '@/components/therapist/PracticeInsightsGrid';
 import { HomeView } from '@/components/therapist/dashboard';
 import { TherapistSettingsView } from '@/components/therapist/TherapistSettingsView';
+import { TherapistProfileView } from '@/components/therapist/TherapistProfileView';
 import { FirstClientGuide } from '@/components/therapist/FirstClientGuide';
 import { TherapistEmptyState } from '@/components/therapist/TherapistEmptyState';
 
