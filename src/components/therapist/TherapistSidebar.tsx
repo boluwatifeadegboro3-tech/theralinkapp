@@ -13,7 +13,7 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar';
 
-export type TherapistView = 'dashboard' | 'clients' | 'tasks' | 'workspace' | 'admin' | 'settings';
+export type TherapistView = 'dashboard' | 'clients' | 'tasks' | 'workspace' | 'admin' | 'settings' | 'profile';
 
 interface TherapistSidebarProps {
   activeView: TherapistView;
@@ -28,6 +28,7 @@ const mainItems: { key: TherapistView; label: string; icon: typeof LayoutDashboa
 ];
 
 const manageItems: { key: TherapistView; label: string; icon: typeof LayoutDashboard }[] = [
+  { key: 'profile', label: 'Profile', icon: UserCircle },
   { key: 'admin', label: 'Admin', icon: Shield },
   { key: 'settings', label: 'Settings', icon: Settings },
 ];
