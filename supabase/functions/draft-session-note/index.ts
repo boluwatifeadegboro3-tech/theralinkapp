@@ -50,7 +50,8 @@ Deno.serve(async (req) => {
       });
     }
 
-    const { clientId, sessionType, themes, previousNotes } = await req.json();
+    const { clientId, sessionType, themes, previousNotes, format } = await req.json();
+    const wantsSoap = format === 'soap';
 
     if (!clientId) {
       return new Response(JSON.stringify({ error: 'clientId required' }), {
@@ -103,10 +104,18 @@ Deno.serve(async (req) => {
     }, {});
     const topTags = Object.entries(tagFreq).sort((a, b) => (b[1] as number) - (a[1] as number)).slice(0, 5).map(([t]) => t);
 
-    const systemPrompt = `You are a clinical AI assistant helping a therapist draft a concise, professional session note.
+    const systemPrompt = wantsSoap
+      ? `You are a clinical AI drafting a SOAP-format session note.
+Return STRICT JSON with keys: subjective, objective, assessment, plan.
+Each value is 2-4 concise clinical sentences in third-person prose. No markdown, no bullets, no preamble.
+- subjective: what the client reported (feelings, concerns, in their words).
+- objective: your clinical observations (affect, behaviour, engagement).
+- assessment: clinical formulation and impressions grounded in the data.
+- plan: next steps, interventions, homework, referrals.`
+      : `You are a clinical AI assistant helping a therapist draft a concise, professional session note.
 Write in third-person clinical language. Be factual, warm, and structured.
 Output a ready-to-use session note the therapist can edit, NOT a prep document.
-Format: 2-3 short paragraphs. Max 250 words. No bullet points. use flowing prose.`;
+Format: 2-3 short paragraphs. Max 250 words. No bullet points. Use flowing prose.`;
 
     const userPrompt = `Draft a ${sessionType || 'follow-up'} session note for: ${clientName}
 
@@ -122,7 +131,18 @@ ${treatmentGoals.filter((g: any) => !g.done).map((g: any) => `- ${g.text}`).join
 
 ${previousNotes ? `**Most recent previous note summary:** ${previousNotes.slice(0, 200)}` : ''}
 
-Write the session note now:`;
+${wantsSoap ? 'Return the SOAP JSON object now.' : 'Write the session note now:'}`;
+
+    const aiBody: any = {
+      model: 'openai/gpt-5-mini',
+      service_tier: 'priority',
+      messages: [
+        { role: 'system', content: systemPrompt },
+        { role: 'user', content: userPrompt },
+      ],
+      max_completion_tokens: 900,
+    };
+    if (wantsSoap) aiBody.response_format = { type: 'json_object' };
 
     const aiResponse = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
       method: 'POST',
@@ -130,15 +150,7 @@ Write the session note now:`;
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${lovableApiKey}`,
       },
-      body: JSON.stringify({
-        model: 'google/gemini-3-flash-preview',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userPrompt },
-        ],
-        max_tokens: 500,
-        temperature: 0.7,
-      }),
+      body: JSON.stringify(aiBody),
     });
 
     if (!aiResponse.ok) {
@@ -153,9 +165,27 @@ Write the session note now:`;
     }
 
     const aiData = await aiResponse.json();
-    const draft = aiData.choices?.[0]?.message?.content || '';
+    const raw = aiData.choices?.[0]?.message?.content || '';
 
-    return new Response(JSON.stringify({ draft }), {
+    if (wantsSoap) {
+      let soap = { subjective: '', objective: '', assessment: '', plan: '' };
+      try {
+        const parsed = JSON.parse(raw);
+        soap = {
+          subjective: String(parsed.subjective || '').trim(),
+          objective: String(parsed.objective || '').trim(),
+          assessment: String(parsed.assessment || '').trim(),
+          plan: String(parsed.plan || '').trim(),
+        };
+      } catch (e) {
+        console.error('SOAP JSON parse failed:', e, raw);
+      }
+      return new Response(JSON.stringify({ soap }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    return new Response(JSON.stringify({ draft: raw }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (error) {
