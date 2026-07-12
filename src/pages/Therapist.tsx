@@ -752,7 +752,7 @@ export default function Therapist() {
         defaultClientIds={assignDefaultClientIds}
       />
 
-      <MobileBottomNav />
+      
     </>
   );
 }
