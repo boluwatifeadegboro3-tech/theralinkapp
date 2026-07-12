@@ -104,6 +104,9 @@ export function TherapistSettingsView() {
         </div>
       </div>
 
+      {/* Profile completeness (drives directory visibility) */}
+      <ProfileCompletenessCard />
+
       {/* Profile */}
       <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
         <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
