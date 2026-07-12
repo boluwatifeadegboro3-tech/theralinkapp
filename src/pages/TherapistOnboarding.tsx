@@ -774,6 +774,119 @@ export default function TherapistOnboarding() {
               )}
 
               {step === 4 && (
+                <>
+                  <Field label="Education & training" hint="Your degrees, training institutions, and supervision history.">
+                    <Textarea rows={4} value={educationDetails} onChange={(e) => setEducationDetails(e.target.value.slice(0, 800))}
+                      placeholder="e.g. MSc Counselling Psychology, University of Edinburgh (2016). 2-year clinical placement at NHS Lothian." />
+                  </Field>
+                  <Field label="Additional certifications" hint="EMDR, IFS, DBT-Linehan intensive, etc.">
+                    <Textarea rows={3} value={additionalCertifications} onChange={(e) => setAdditionalCertifications(e.target.value.slice(0, 500))}
+                      placeholder="e.g. EMDR Level 2, Certified IFS Practitioner" />
+                  </Field>
+                  <Field label="Professional memberships">
+                    <Textarea rows={2} value={professionalMemberships} onChange={(e) => setProfessionalMemberships(e.target.value.slice(0, 300))}
+                      placeholder="e.g. BACP registered member, EMDR Association UK" />
+                  </Field>
+                </>
+              )}
+
+              {step === 5 && (
+                <>
+                  <Field label="Intro video URL" hint="A 60–90 second video helps clients feel your presence before booking.">
+                    <Input value={introVideoUrl} onChange={(e) => setIntroVideoUrl(e.target.value)} placeholder="https://youtube.com/… or https://vimeo.com/…" />
+                  </Field>
+                  <Field label="Profile banner image URL" hint="Landscape image for the top of your public profile.">
+                    <Input value={profileBannerUrl} onChange={(e) => setProfileBannerUrl(e.target.value)} placeholder="https://…" />
+                  </Field>
+                  <Field label="Practice website">
+                    <Input value={practiceWebsite} onChange={(e) => setPracticeWebsite(e.target.value)} placeholder="https://yourpractice.com" />
+                  </Field>
+                  <Field label="Social links">
+                    <div className="space-y-2">
+                      <Input value={socialLinks.linkedin} onChange={(e) => setSocialLinks((s) => ({ ...s, linkedin: e.target.value }))} placeholder="LinkedIn URL" />
+                      <Input value={socialLinks.instagram} onChange={(e) => setSocialLinks((s) => ({ ...s, instagram: e.target.value }))} placeholder="Instagram URL" />
+                      <Input value={socialLinks.twitter} onChange={(e) => setSocialLinks((s) => ({ ...s, twitter: e.target.value }))} placeholder="X / Twitter URL" />
+                    </div>
+                  </Field>
+                </>
+              )}
+
+              {step === 6 && (
+                <>
+                  <Field label="Office address" hint="Shown only if you offer in-person sessions.">
+                    <Input value={officeAddress} onChange={(e) => setOfficeAddress(e.target.value)} placeholder="e.g. 12 Marchmont Rd, Edinburgh EH9 1HR" />
+                  </Field>
+                  <Field label="Insurance accepted" hint="Comma-separated. Leave blank if private-pay only.">
+                    <Input value={insuranceAccepted} onChange={(e) => setInsuranceAccepted(e.target.value)} placeholder="e.g. AXA, Bupa, Vitality" />
+                  </Field>
+                  <Field label="Typical session length (minutes)">
+                    <Input type="number" inputMode="numeric" min={20} max={180}
+                      value={sessionLengthMinutes} onChange={(e) => setSessionLengthMinutes(e.target.value.replace(/[^0-9]/g, ''))}
+                      placeholder="e.g. 50" />
+                  </Field>
+                  <Field label="Cancellation policy">
+                    <Textarea rows={3} value={cancellationPolicy} onChange={(e) => setCancellationPolicy(e.target.value.slice(0, 400))}
+                      placeholder="e.g. 24 hours notice required, full fee charged for late cancellations." />
+                  </Field>
+                  <Field label="Accessibility information">
+                    <Textarea rows={2} value={accessibilityInfo} onChange={(e) => setAccessibilityInfo(e.target.value.slice(0, 300))}
+                      placeholder="e.g. Step-free access, hearing loop available." />
+                  </Field>
+                  <Field label="Average response time">
+                    <Input value={avgResponseTime} onChange={(e) => setAvgResponseTime(e.target.value)} placeholder="e.g. within 24 hours" maxLength={80} />
+                  </Field>
+                  <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-card-border">
+                    <Label className="text-sm">Evening / weekend sessions available</Label>
+                    <Switch checked={eveningWeekendAvailability} onCheckedChange={setEveningWeekendAvailability} />
+                  </div>
+                  <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-card-border">
+                    <Label className="text-sm">Offer a free introductory consultation</Label>
+                    <Switch checked={freeConsultation} onCheckedChange={setFreeConsultation} />
+                  </div>
+                </>
+              )}
+
+              {step === 7 && (
+                <>
+                  <Field label="Welcome message" hint="The first thing prospective clients read on your profile.">
+                    <Textarea rows={3} value={welcomeMessage} onChange={(e) => setWelcomeMessage(e.target.value.slice(0, 400))}
+                      placeholder="e.g. Thank you for taking the first step. Reaching out isn't easy — I'm glad you're here." />
+                  </Field>
+                  <Field label="What to expect in the first session">
+                    <Textarea rows={4} value={firstSessionExpectations} onChange={(e) => setFirstSessionExpectations(e.target.value.slice(0, 600))}
+                      placeholder="e.g. We'll spend most of the hour getting a picture of what's brought you here, and I'll answer any questions about how I work." />
+                  </Field>
+                  <Field label="Treatment philosophy">
+                    <Textarea rows={4} value={treatmentPhilosophy} onChange={(e) => setTreatmentPhilosophy(e.target.value.slice(0, 600))}
+                      placeholder="e.g. I believe therapy works best when it's collaborative, curious, and grounded in the body as well as the mind." />
+                  </Field>
+                </>
+              )}
+
+              {step === 8 && (
+                <>
+                  <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-card-border">
+                    <div>
+                      <Label className="text-sm">LGBTQ+ affirming practice</Label>
+                      <p className="text-[11px] text-muted-foreground">Displayed as a badge on your public profile.</p>
+                    </div>
+                    <Switch checked={lgbtqAffirming} onCheckedChange={setLgbtqAffirming} />
+                  </div>
+                  <div className="flex items-center justify-between gap-3 p-3 rounded-lg border border-card-border">
+                    <div>
+                      <Label className="text-sm">Faith-based / spiritually integrated</Label>
+                      <p className="text-[11px] text-muted-foreground">For clients seeking faith-informed therapy.</p>
+                    </div>
+                    <Switch checked={faithBased} onCheckedChange={setFaithBased} />
+                  </div>
+                  <Field label="Cultural expertise" hint="Communities you have specific training or lived experience with.">
+                    <Textarea rows={3} value={culturalExpertise} onChange={(e) => setCulturalExpertise(e.target.value.slice(0, 400))}
+                      placeholder="e.g. South Asian diaspora, first-generation immigrants, mixed-heritage families." />
+                  </Field>
+                </>
+              )}
+
+              {step === 9 && (
                 <div className="space-y-4">
                   <p className="text-sm text-muted-foreground">
                     Here's how you'll appear in Find a Therapist. Tap any section to edit.
