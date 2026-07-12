@@ -1,12 +1,12 @@
 // Unified "Add a Client" endpoint.
 //
 // One entry point that:
-//   - Verifies the caller is an approved therapist.
+//   - Verifies the caller is a therapist.
 //   - Looks up the target email in auth.users via a security-definer RPC.
-//   - If a Theralink account exists → creates a pending therapist_clients row
-//     and (best-effort) notifies the client in-app + by email.
-//   - If no account exists → creates an external_clients row + therapist_clients
-//     row + a single-use invite token, and sends a plain, personal-tone email.
+//   - Creates one canonical client_invitations record for both account and
+//     no-account recipients.
+//   - Existing users also receive an in-app notification.
+//   - No account users become real connected clients only after signup + accept.
 //
 // Callers pass { name, email, note? } and get back { mode, therapistClientId, connectUrl? }.
 
@@ -54,15 +54,16 @@ Deno.serve(async (req) => {
 
     const admin = createClient(supabaseUrl, serviceKey)
 
-    // Authorization: caller must be an approved therapist or admin.
+    // Authorization: caller must be a therapist or admin. Manual verification
+    // is no longer required for core console actions.
     // The service-role client below bypasses RLS, so we must enforce the
     // therapist-only rule that RLS would normally apply here in code.
-    const [{ data: therapistRole }, { data: adminRole }, { data: verifiedProfile }] = await Promise.all([
+    const [{ data: therapistRole }, { data: adminRole }, { data: roleProfile }] = await Promise.all([
       admin.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'therapist').maybeSingle(),
       admin.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'admin').maybeSingle(),
-      admin.from('profiles').select('therapist_verified').eq('id', user.id).maybeSingle(),
+      admin.from('profiles').select('intent_role, therapist_bio, professional_title').eq('id', user.id).maybeSingle(),
     ])
-    const isTherapist = !!therapistRole || !!adminRole || (verifiedProfile as any)?.therapist_verified === true
+    const isTherapist = !!therapistRole || !!adminRole || (roleProfile as any)?.intent_role === 'therapist' || !!(roleProfile as any)?.therapist_bio || !!(roleProfile as any)?.professional_title
     if (!isTherapist) return json({ error: 'forbidden' }, 403)
 
     // Therapist display name for the email
@@ -81,9 +82,8 @@ Deno.serve(async (req) => {
     const foundUserId: string | null =
       profileLookup && profileLookup.length > 0 ? profileLookup[0].id : null
 
-    // -------------------- Path A: existing Theralink user --------------------
+    // Already actively connected? Applies to existing platform users only.
     if (foundUserId) {
-      // Already actively connected?
       const { data: existing } = await admin
         .from('therapist_clients')
         .select('id, status')
@@ -99,135 +99,51 @@ Deno.serve(async (req) => {
           status: existing.status,
         })
       }
+    }
 
-      // Any pending invitation already?
-      const { data: existingInvite } = await admin
-        .from('client_invitations')
-        .select('id')
-        .eq('therapist_user_id', user.id)
-        .eq('invited_email', email)
-        .eq('status', 'pending')
-        .maybeSingle()
+    // Any pending invitation already?
+    const { data: existingInvite } = await admin
+      .from('client_invitations')
+      .select('id, token, expires_at')
+      .eq('therapist_user_id', user.id)
+      .eq('invited_email', email)
+      .eq('status', 'pending')
+      .maybeSingle()
 
-      if (existingInvite) {
-        return json({
-          mode: 'existing_user',
-          alreadyConnected: false,
-          invitationId: existingInvite.id,
-          alreadyInvited: true,
-        })
-      }
-
-      // Delegate to send-client-invitation — creates client_invitations row,
-      // in-app notification, and best-effort email.
-      const { data: inviteResp, error: inviteErr } = await admin.functions.invoke(
-        'send-client-invitation',
-        {
-          body: {
-            email,
-            message: note ?? undefined,
-          },
-          headers: { Authorization: auth },
-        },
-      )
-      if (inviteErr) {
-        console.error('send-client-invitation failed', inviteErr)
-        return json({ error: 'invitation_failed' }, 500)
-      }
-
+    if (existingInvite) {
       return json({
-        mode: 'existing_user',
+        mode: foundUserId ? 'existing_user' : 'new_user',
         alreadyConnected: false,
-        invitationId: (inviteResp as any)?.invitationId,
-        emailSent: (inviteResp as any)?.emailSent ?? false,
+        invitationId: existingInvite.id,
+        connectUrl: `https://theralinkapp.me/invite/${existingInvite.token}`,
+        alreadyInvited: true,
       })
     }
 
-    // -------------------- Path B: no account yet → external + invite --------
-    // Create the external_clients row (with the collected name/notes/email).
-    const { data: extClient, error: extErr } = await admin
-      .from('external_clients')
-      .insert({
-        therapist_user_id: user.id,
-        display_name: name,
-        email,
-        notes: note ?? null,
-      })
-      .select('id')
-      .single()
-    if (extErr || !extClient) {
-      console.error('external_clients insert failed', extErr)
-      return json({ error: 'external_insert_failed' }, 500)
-    }
-
-    const { data: tcRow, error: tcErr } = await admin
-      .from('therapist_clients')
-      .insert({
-        therapist_user_id: user.id,
-        external_client_id: extClient.id,
-        status: 'active',
-        connected_at: new Date().toISOString(),
-      } as any)
-      .select('id')
-      .single()
-    if (tcErr) {
-      console.error('therapist_clients insert (external) failed', tcErr)
-      return json({ error: 'link_insert_failed' }, 500)
-    }
-
-    const { data: tok, error: tokErr } = await admin
-      .from('therapist_invite_tokens')
-      .insert({ therapist_user_id: user.id })
-      .select('token')
-      .single()
-    if (tokErr || !tok) {
-      console.error('invite token insert failed', tokErr)
-      return json({ error: 'token_failed' }, 500)
-    }
-
-    const connectUrl = `https://theralinkapp.me/invite/${tok.token}`
-
-    const { error: emailErr } = await admin.functions.invoke(
-      'send-transactional-email',
+    // Delegate to send-client-invitation — creates client_invitations row,
+    // in-app notification for existing accounts, and best-effort email.
+    const { data: inviteResp, error: inviteErr } = await admin.functions.invoke(
+      'send-client-invitation',
       {
         body: {
-          templateName: 'therapist-client-invite',
-          recipientEmail: email,
-          idempotencyKey: `client-invite-${tok.token.slice(0, 12)}`,
-          templateData: {
-            therapistName,
-            clientName: name,
-            connectUrl,
-            note: note ?? '',
-            existingAccount: false,
-          },
+          email,
+          message: note ?? undefined,
         },
+        headers: { Authorization: auth },
       },
     )
-    if (emailErr) {
-      console.error('invite email failed', emailErr)
-      // We still return success — the client row exists; therapist can resend.
-      return json({
-        mode: 'external',
-        emailSent: false,
-        therapistClientId: tcRow.id,
-        externalClientId: extClient.id,
-        connectUrl,
-        warning: 'email_failed',
-      })
+    if (inviteErr) {
+      console.error('send-client-invitation failed', inviteErr)
+      return json({ error: 'invitation_failed' }, 500)
     }
 
-    await admin
-      .from('external_clients')
-      .update({ invite_sent_at: new Date().toISOString() })
-      .eq('id', extClient.id)
-
     return json({
-      mode: 'external',
-      emailSent: true,
-      therapistClientId: tcRow.id,
-      externalClientId: extClient.id,
-      connectUrl,
+      mode: foundUserId ? 'existing_user' : 'new_user',
+      alreadyConnected: false,
+      invitationId: (inviteResp as any)?.invitationId,
+      emailSent: (inviteResp as any)?.emailSent ?? true,
+      connectUrl: (inviteResp as any)?.inviteUrl,
+      matchedExistingUser: !!foundUserId,
     })
   } catch (e) {
     console.error('invite-or-attach-client error', e)
