@@ -28,6 +28,7 @@ import {
 import { PracticeInsightsGrid } from '@/components/therapist/PracticeInsightsGrid';
 import { HomeView } from '@/components/therapist/dashboard';
 import { TherapistSettingsView } from '@/components/therapist/TherapistSettingsView';
+import { TherapistProfileView } from '@/components/therapist/TherapistProfileView';
 import { FirstClientGuide } from '@/components/therapist/FirstClientGuide';
 import { TherapistEmptyState } from '@/components/therapist/TherapistEmptyState';
 
@@ -118,7 +119,7 @@ export default function Therapist() {
   useEffect(() => {
     const tabParam = searchParams.get('tab');
     const clientParam = searchParams.get('client');
-    const validViews: TherapistView[] = ['dashboard', 'clients', 'tasks', 'workspace', 'admin', 'settings'];
+    const validViews: TherapistView[] = ['dashboard', 'clients', 'tasks', 'workspace', 'admin', 'settings', 'profile'];
     if (tabParam === 'sessionPrep') {
       setActiveView('clients');
       if (clientParam) handleSessionPrepClientSelect(clientParam);
@@ -684,6 +685,9 @@ export default function Therapist() {
 
       case 'settings':
         return <TherapistSettingsView activeClients={activeClients} />;
+
+      case 'profile':
+        return <TherapistProfileView />;
 
       default:
         return null;
