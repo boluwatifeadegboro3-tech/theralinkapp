@@ -213,7 +213,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
         </Card>
       )}
 
-      {/* Recent check ins */}
+      {/* Client Overview: sparklines, themes, risk/protective factors, range filter */}
       {isExternal ? (
         <Card>
           <CardContent className="p-4">
@@ -224,52 +224,9 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
           </CardContent>
         </Card>
       ) : (
-        <Card>
-          <CardHeader className="pb-2 pt-4 px-4">
-            <CardTitle className="text-sm flex items-center gap-2">
-              <Activity className="h-4 w-4 text-primary" />
-              Recent Check-ins
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="px-4 pb-4">
-            {loading ? (
-              <div className="space-y-2">{[1,2,3].map(i => <Skeleton key={i} className="h-8 w-full" />)}</div>
-            ) : checkIns.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No check in data yet.</p>
-            ) : (
-              <div className="space-y-1.5">
-                {checkIns.slice(0, 7).map(ci => (
-                  <div key={ci.id} className="flex items-center gap-3 py-1.5 border-b border-border last:border-0">
-                    <span className="text-xs text-muted-foreground w-14 shrink-0">
-                      {format(new Date(ci.created_at), 'MMM d')}
-                    </span>
-                    <div className="flex gap-3 text-xs flex-1">
-                      <span className={`font-medium ${ci.mood_int >= 7 ? 'text-[hsl(var(--success,142_70%_45%))]' : ci.mood_int <= 3 ? 'text-destructive' : 'text-foreground'}`}>
-                        Mood {ci.mood_int}/10
-                      </span>
-                      <span className={`font-medium ${ci.stress_int >= 8 ? 'text-destructive' : 'text-foreground'}`}>
-                        Stress {ci.stress_int}/10
-                      </span>
-                    </div>
-                    {ci.feeling_tags && ci.feeling_tags.length > 0 && (
-                      <Badge variant="secondary" className="text-[10px] px-1.5 py-0 shrink-0">
-                        {formatFeelingTagWithEmoji(ci.feeling_tags[0])}
-                      </Badge>
-                    )}
-                    {(ci.sleep_quality_int != null || ci.energy_level_int != null) && (
-                      <span className="text-[10px] text-muted-foreground shrink-0 hidden sm:inline">
-                        {ci.sleep_quality_int != null && `Sleep ${ci.sleep_quality_int}/5`}
-                        {ci.sleep_quality_int != null && ci.energy_level_int != null && ' · '}
-                        {ci.energy_level_int != null && `Energy ${ci.energy_level_int}/5`}
-                      </span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </CardContent>
-        </Card>
+        <ClientOverviewInsights checkIns={checkIns} loading={loading} />
       )}
+
 
       {/* Assignment completion */}
       <Card>
