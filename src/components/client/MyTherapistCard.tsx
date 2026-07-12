@@ -99,8 +99,9 @@ export function MyTherapistCard() {
       toast({ title: t('errors.generic'), description: 'Failed to accept invitation.', variant: 'destructive' });
     } else {
       await supabase.functions.invoke('send-connection-notification', {
-        body: { therapistClientId: therapist.connectionId, action: 'accepted' },
+        body: { therapistId: therapist.therapistUserId, type: 'accepted' },
       }).catch(() => {});
+
       navigate('/my-therapist');
     }
     setActing(false);
