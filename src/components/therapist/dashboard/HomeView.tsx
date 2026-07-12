@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { format, parseISO, startOfDay, endOfDay, subDays, differenceInMinutes } from 'date-fns';
-import { AlertTriangle, Video, FileText, Clock } from 'lucide-react';
+import { AlertTriangle, Video, FileText, Clock, ClipboardEdit, ChevronRight } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '@/components/ui/textarea';
-import { SessionRequestsCard } from '@/components/therapist/SessionRequestsCard';
 import type { Client, Assignment } from '../types';
 
 interface HomeViewProps {
@@ -15,6 +14,7 @@ interface HomeViewProps {
   onSelectClient: (client: Client) => void;
   onInviteClick: () => void;
   onJumpToInsights?: () => void;
+  onOpenWorkspace?: () => void;
 }
 
 interface SessionRow {
