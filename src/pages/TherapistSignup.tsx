@@ -937,8 +937,8 @@ export default function TherapistSignup() {
                   )}
 
 
-                  {/* Sub-step 3: Education & Specialties */}
-                  {aboutSubStep === 3 && (
+                  {/* Sub-step 4: Education, Specialties, Modalities, Therapy types & Client age */}
+                  {aboutSubStep === 4 && (
                     <>
                       <div className="space-y-2">
                         <Label>Degree</Label>
@@ -960,8 +960,7 @@ export default function TherapistSignup() {
                           {SPECIALTIES.map(s => {
                             const sel = selectedSpecialties.includes(s);
                             return (
-                              <div key={s}
-                                onClick={() => toggleSpecialty(s)}
+                              <div key={s} onClick={() => toggleSpecialty(s)}
                                 className={`flex items-center gap-2 p-2.5 rounded-md border cursor-pointer transition-colors ${sel ? 'border-primary bg-primary/10' : 'border-border hover:border-primary/50'}`}>
                                 <div className={`w-4 h-4 shrink-0 rounded-sm border flex items-center justify-center ${sel ? 'bg-primary border-primary' : 'border-muted-foreground'}`}>
                                   {sel && <Check className="w-3 h-3 text-primary-foreground" />}
@@ -970,43 +969,24 @@ export default function TherapistSignup() {
                               </div>
                             );
                           })}
-                          {/* Custom specialties (added by user) */}
-                          {selectedSpecialties
-                            .filter(s => !SPECIALTIES.includes(s))
-                            .map(s => (
-                              <div key={s}
-                                className="flex items-center gap-2 p-2.5 rounded-md border cursor-pointer transition-colors border-primary bg-primary/10">
-                                <div className="w-4 h-4 shrink-0 rounded-sm border flex items-center justify-center bg-primary border-primary">
-                                  <Check className="w-3 h-3 text-primary-foreground" />
-                                </div>
-                                <span className="text-sm leading-tight flex-1">{s}</span>
-                                <button
-                                  type="button"
-                                  onClick={(e) => { e.stopPropagation(); toggleSpecialty(s); }}
-                                  className="text-muted-foreground hover:text-destructive ml-1 shrink-0"
-                                >
-                                  <X className="w-3 h-3" />
-                                </button>
+                          {selectedSpecialties.filter(s => !SPECIALTIES.includes(s)).map(s => (
+                            <div key={s} className="flex items-center gap-2 p-2.5 rounded-md border cursor-pointer transition-colors border-primary bg-primary/10">
+                              <div className="w-4 h-4 shrink-0 rounded-sm border flex items-center justify-center bg-primary border-primary">
+                                <Check className="w-3 h-3 text-primary-foreground" />
                               </div>
-                            ))}
+                              <span className="text-sm leading-tight flex-1">{s}</span>
+                              <button type="button" onClick={(e) => { e.stopPropagation(); toggleSpecialty(s); }} className="text-muted-foreground hover:text-destructive ml-1 shrink-0">
+                                <X className="w-3 h-3" />
+                              </button>
+                            </div>
+                          ))}
                         </div>
-                        {/* Add custom specialty */}
                         <div className="flex gap-2 mt-3">
-                          <Input
-                            placeholder="Add a custom specialty…"
-                            value={customSpecialtyInput}
+                          <Input placeholder="Add a custom specialty…" value={customSpecialtyInput}
                             onChange={e => setCustomSpecialtyInput(e.target.value)}
                             onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addCustomSpecialty(); } }}
-                            className="flex-1"
-                          />
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={addCustomSpecialty}
-                            disabled={!customSpecialtyInput.trim()}
-                            className="shrink-0 gap-1"
-                          >
+                            className="flex-1" />
+                          <Button type="button" variant="outline" size="sm" onClick={addCustomSpecialty} disabled={!customSpecialtyInput.trim()} className="shrink-0 gap-1">
                             <Plus className="w-4 h-4" /> Add
                           </Button>
                         </div>
@@ -1021,22 +1001,46 @@ export default function TherapistSignup() {
                         </div>
                         {aboutForm.formState.errors.modalities && <p className="text-sm text-destructive">{aboutForm.formState.errors.modalities.message}</p>}
                       </div>
+                      <div className="space-y-2">
+                        <Label>Therapy types offered *</Label>
+                        <div className="flex flex-wrap gap-2">
+                          {THERAPY_TYPES.map(t => (
+                            <button key={t.value} type="button" onClick={() => toggleArrayValue('therapyTypes', t.value)}
+                              className={`text-xs px-3 py-1.5 rounded-full border ${selectedTherapyTypes.includes(t.value) ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'}`}>
+                              {t.label}
+                            </button>
+                          ))}
+                        </div>
+                        {aboutForm.formState.errors.therapyTypes && <p className="text-sm text-destructive">{aboutForm.formState.errors.therapyTypes.message}</p>}
+                      </div>
+                      <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label>Minimum client age *</Label>
+                          <Input type="number" min="0" max="120" placeholder="18"
+                            className="h-11 rounded-full px-4 text-base text-center"
+                            {...aboutForm.register('minClientAge')} />
+                          {aboutForm.formState.errors.minClientAge && <p className="text-sm text-destructive">{aboutForm.formState.errors.minClientAge.message}</p>}
+                        </div>
+                        <div className="space-y-2">
+                          <Label>Maximum client age *</Label>
+                          <Input type="number" min="0" max="120" placeholder="99"
+                            className="h-11 rounded-full px-4 text-base text-center"
+                            {...aboutForm.register('maxClientAge')} />
+                          {aboutForm.formState.errors.maxClientAge && <p className="text-sm text-destructive">{aboutForm.formState.errors.maxClientAge.message}</p>}
+                        </div>
+                      </div>
                     </>
                   )}
 
-                  {/* Sub-step 4: Profile */}
-                  {aboutSubStep === 4 && (
+                  {/* Sub-step 5: Profile */}
+                  {aboutSubStep === 5 && (
                     <>
                       <div className="space-y-2">
-                        <Label>Professional Bio * (50–500 characters)</Label>
-                        <Textarea
-                          placeholder="Tell potential clients about your approach, philosophy, and what makes you unique as a therapist..."
-                          rows={5}
-                          {...aboutForm.register('bio')}
-                        />
+                        <Label>Professional Bio * (150–1200 characters)</Label>
+                        <Textarea placeholder="Tell potential clients about your approach, philosophy, and what makes you unique as a therapist..." rows={6} {...aboutForm.register('bio')} />
                         <div className="flex justify-between text-xs text-muted-foreground">
                           <span className="text-destructive">{aboutForm.formState.errors.bio?.message}</span>
-                          <span>{(aboutForm.watch('bio') || '').length}/500</span>
+                          <span>{(aboutForm.watch('bio') || '').length}/1200</span>
                         </div>
                       </div>
                       <div className="grid sm:grid-cols-2 gap-4">
@@ -1080,31 +1084,152 @@ export default function TherapistSignup() {
                         {aboutForm.formState.errors.availabilitySummary && <p className="text-sm text-destructive">{aboutForm.formState.errors.availabilitySummary.message}</p>}
                       </div>
                       <div className="space-y-2">
-                        <Label>Currency & Hourly Rate</Label>
+                        <Label>Currency & Hourly Rate *</Label>
                         <div className="flex gap-2">
                           <Select value={selectedCurrency} onValueChange={setSelectedCurrency}>
-                            <SelectTrigger className="w-36 shrink-0">
-                              <SelectValue placeholder="Currency" />
-                            </SelectTrigger>
+                            <SelectTrigger className="w-36 shrink-0"><SelectValue placeholder="Currency" /></SelectTrigger>
                             <SelectContent>
                               {CURRENCY_OPTIONS.map(o => <SelectItem key={o.code} value={o.code}>{o.label}</SelectItem>)}
                             </SelectContent>
                           </Select>
                           <Input type="number" min="0" placeholder="150" {...aboutForm.register('hourlyRate')} />
                         </div>
-                        <p className="text-xs text-muted-foreground">You can update this anytime in your therapist profile</p>
                       </div>
                     </>
                   )}
 
-                  {/* Sub-step 5: Documents */}
-                  {aboutSubStep === 5 && (
+                  {/* Sub-step 6: Optional details */}
+                  {aboutSubStep === 6 && (
+                    <>
+                      <p className="text-xs text-muted-foreground">
+                        Everything here is optional. Fields you fill in will appear on your public profile and help clients decide if you're the right fit.
+                      </p>
+                      <Accordion type="multiple" className="space-y-2">
+                        <AccordionItem value="prof" className="rounded-lg border border-border px-3">
+                          <AccordionTrigger className="text-sm py-3">Professional extras</AccordionTrigger>
+                          <AccordionContent className="space-y-3 pb-3">
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Intro video URL</Label>
+                              <Input placeholder="https://youtube.com/…" {...aboutForm.register('introVideoUrl')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Additional certifications</Label>
+                              <Textarea rows={2} placeholder="EMDR Level 2, Gottman Method Level 3…" {...aboutForm.register('additionalCertifications')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Memberships</Label>
+                              <Textarea rows={2} placeholder="BACP member, APA member…" {...aboutForm.register('memberships')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Awards</Label>
+                              <Textarea rows={2} {...aboutForm.register('awards')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Publications</Label>
+                              <Textarea rows={2} {...aboutForm.register('publications')} />
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="practice" className="rounded-lg border border-border px-3">
+                          <AccordionTrigger className="text-sm py-3">Practice details</AccordionTrigger>
+                          <AccordionContent className="space-y-3 pb-3">
+                            <div className="flex items-center justify-between rounded-md border border-border p-2.5">
+                              <Label className="text-sm">Sliding-scale pricing</Label>
+                              <Switch checked={!!aboutForm.watch('slidingScale')} onCheckedChange={(v) => aboutForm.setValue('slidingScale', v)} />
+                            </div>
+                            {aboutForm.watch('slidingScale') && (
+                              <Textarea rows={2} placeholder="Briefly describe your sliding-scale offer" {...aboutForm.register('slidingScaleNote')} />
+                            )}
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Insurance accepted (comma-separated)</Label>
+                              <Input placeholder="Aetna, BUPA, Cigna" {...aboutForm.register('insuranceAccepted')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Office address</Label>
+                              <Input {...aboutForm.register('officeAddress')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Cancellation policy</Label>
+                              <Textarea rows={2} {...aboutForm.register('cancellationPolicy')} />
+                            </div>
+                            <div className="grid grid-cols-2 gap-3">
+                              <div className="space-y-1.5">
+                                <Label className="text-xs">Session length (min)</Label>
+                                <Input type="number" min="15" max="180" placeholder="50" {...aboutForm.register('sessionLengthMinutes')} />
+                              </div>
+                              <div className="space-y-1.5">
+                                <Label className="text-xs">Avg response time (hrs)</Label>
+                                <Input type="number" min="1" max="168" placeholder="24" {...aboutForm.register('responseTimeHours')} />
+                              </div>
+                            </div>
+                            <div className="flex items-center justify-between rounded-md border border-border p-2.5">
+                              <Label className="text-sm">Evening availability</Label>
+                              <Switch checked={!!aboutForm.watch('eveningAvailability')} onCheckedChange={(v) => aboutForm.setValue('eveningAvailability', v)} />
+                            </div>
+                            <div className="flex items-center justify-between rounded-md border border-border p-2.5">
+                              <Label className="text-sm">Weekend availability</Label>
+                              <Switch checked={!!aboutForm.watch('weekendAvailability')} onCheckedChange={(v) => aboutForm.setValue('weekendAvailability', v)} />
+                            </div>
+                            <div className="flex items-center justify-between rounded-md border border-border p-2.5">
+                              <Label className="text-sm">Free initial consultation</Label>
+                              <Switch checked={!!aboutForm.watch('freeConsultation')} onCheckedChange={(v) => aboutForm.setValue('freeConsultation', v)} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Accessibility notes</Label>
+                              <Textarea rows={2} placeholder="e.g. Wheelchair accessible office, captioned video sessions" {...aboutForm.register('accessibilityNotes')} />
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+
+                        <AccordionItem value="personal" className="rounded-lg border border-border px-3">
+                          <AccordionTrigger className="text-sm py-3">Personal & inclusive details</AccordionTrigger>
+                          <AccordionContent className="space-y-3 pb-3">
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Pronouns</Label>
+                              <Input placeholder="she/her, he/him, they/them" {...aboutForm.register('pronouns')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Welcome message</Label>
+                              <Textarea rows={2} placeholder="A short greeting shown at the top of your profile" {...aboutForm.register('welcomeMessage')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">What to expect in the first session</Label>
+                              <Textarea rows={3} {...aboutForm.register('firstSessionExpectations')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Treatment philosophy</Label>
+                              <Textarea rows={3} {...aboutForm.register('treatmentPhilosophy')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Calendar preferences</Label>
+                              <Textarea rows={2} placeholder="e.g. Booking at least 24h in advance" {...aboutForm.register('calendarPreferences')} />
+                            </div>
+                            <div className="space-y-1.5">
+                              <Label className="text-xs">Cultural expertise (comma-separated)</Label>
+                              <Input placeholder="South Asian diaspora, MENA cultures" {...aboutForm.register('culturalExpertise')} />
+                            </div>
+                            <div className="flex items-center justify-between rounded-md border border-border p-2.5">
+                              <Label className="text-sm">LGBTQ+ affirming</Label>
+                              <Switch checked={!!aboutForm.watch('lgbtqAffirming')} onCheckedChange={(v) => aboutForm.setValue('lgbtqAffirming', v)} />
+                            </div>
+                            <div className="flex items-center justify-between rounded-md border border-border p-2.5">
+                              <Label className="text-sm">Faith-based practice</Label>
+                              <Switch checked={!!aboutForm.watch('faithBased')} onCheckedChange={(v) => aboutForm.setValue('faithBased', v)} />
+                            </div>
+                          </AccordionContent>
+                        </AccordionItem>
+                      </Accordion>
+                    </>
+                  )}
+
+                  {/* Sub-step 7: Supporting documents */}
+                  {aboutSubStep === 7 && (
                     <>
                       <label className="flex flex-col items-center justify-center gap-2 w-full h-32 border-2 border-dashed border-border rounded-xl cursor-pointer hover:bg-muted/40 transition-colors">
                         <Upload className="h-6 w-6 text-muted-foreground" />
                         <span className="text-sm text-muted-foreground">{isUploading ? 'Uploading…' : 'Click to upload (PDF, JPG, PNG. max 5 MB)'}</span>
-                        <input type="file" className="hidden" multiple accept=".pdf,.jpg,.jpeg,.png"
-                          onChange={handleFileUpload} disabled={isUploading} />
+                        <input type="file" className="hidden" multiple accept=".pdf,.jpg,.jpeg,.png" onChange={handleFileUpload} disabled={isUploading} />
                       </label>
                       {uploadedFiles.length > 0 && (
                         <div className="space-y-2">
@@ -1125,6 +1250,7 @@ export default function TherapistSignup() {
                       <p className="text-xs text-muted-foreground">Documents are optional but may speed up your review.</p>
                     </>
                   )}
+
 
                   <div className="flex justify-between pt-2">
                     <Button variant="outline" onClick={handleAboutBack}>
