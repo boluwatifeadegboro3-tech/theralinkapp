@@ -271,9 +271,21 @@ export default function Invitation() {
                   Sign out and sign in with the invited email to accept.
                 </p>
               </div>
-              <Button variant="outline" onClick={() => navigate('/')} className="w-full">Go to home</Button>
+              <Button
+                className="w-full"
+                onClick={async () => {
+                  // Preserve the invite token and route back to it after auth.
+                  sessionStorage.setItem(PENDING_KEY, token);
+                  await supabase.auth.signOut();
+                  navigate(`/auth?mode=signin&email=${encodeURIComponent(ui.invite.invited_email)}&redirect=${encodeURIComponent(`/invite/${token}?auto=1`)}`, { replace: true });
+                }}
+              >
+                Sign out &amp; continue as {ui.invite.invited_email}
+              </Button>
+              <Button variant="ghost" onClick={() => navigate('/')} className="w-full">Go to home</Button>
             </InviteHeader>
           )}
+
 
           {(ui.kind === 'ready' || ui.kind === 'busy') && (
             <InviteHeader invite={ui.invite}>
