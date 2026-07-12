@@ -81,11 +81,11 @@ export function AppTour() {
         title: 'Where to go depending on what you need',
         body: (
           <ul className="text-left space-y-2 text-sm text-muted-foreground">
-            <li>\u2022 Need to get something off your mind? Open <strong className="text-foreground">Thera</strong>.</li>
-            <li>\u2022 Want to write privately? Open <strong className="text-foreground">Reflections</strong>.</li>
-            <li>\u2022 Want to see how you\u2019re doing over time? Open <strong className="text-foreground">Progress</strong>.</li>
-            <li>\u2022 Looking for professional support? Open <strong className="text-foreground">Find a therapist</strong>.</li>
-            <li>\u2022 Already working with one? Connect from your <strong className="text-foreground">Connections</strong> page.</li>
+            <li>• Need to get something off your mind? Open <strong className="text-foreground">Thera</strong>.</li>
+            <li>• Want to write privately? Open <strong className="text-foreground">Reflections</strong>.</li>
+            <li>• Want to see how you’re doing over time? Open <strong className="text-foreground">Progress</strong>.</li>
+            <li>• Looking for professional support? Open <strong className="text-foreground">Find a therapist</strong>.</li>
+            <li>• Already working with one? Connect from your <strong className="text-foreground">Connections</strong> page.</li>
           </ul>
         ),
         cta: 'Next',
