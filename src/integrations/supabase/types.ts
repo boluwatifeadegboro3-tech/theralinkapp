@@ -6047,6 +6047,9 @@ export type Database = {
         Args: { p_token: string }
         Returns: {
           expires_at: string
+          therapist_display_name: string
+          therapist_modality: string
+          therapist_photo_url: string
           therapist_user_id: string
           used_by: string
         }[]
