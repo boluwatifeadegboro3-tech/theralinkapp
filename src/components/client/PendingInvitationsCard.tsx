@@ -61,7 +61,18 @@ export function PendingInvitationsCard() {
     setLoading(false);
   }, [user]);
 
-  useEffect(() => { load(); }, [load]);
+  useEffect(() => {
+    if (!user) return;
+    load();
+    let t: any;
+    const debounced = () => { clearTimeout(t); t = setTimeout(load, 250); };
+    const channel = supabase
+      .channel(`client-invites-${user.id}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'client_invitations' }, debounced)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'therapist_clients', filter: `client_user_id=eq.${user.id}` }, debounced)
+      .subscribe();
+    return () => { clearTimeout(t); supabase.removeChannel(channel); };
+  }, [load, user]);
 
   if (loading || rows.length === 0) return null;
 
