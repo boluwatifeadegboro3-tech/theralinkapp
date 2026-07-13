@@ -131,12 +131,14 @@ export default function TherapistOnboarding() {
 
   // Strict auth gate. the TherapistRouteGate should have routed us here,
   // but we still guard against direct URL access.
+  // Strict auth gate. The TherapistRouteGate should have routed us here,
+  // but we still guard against direct URL access. We intentionally do NOT
+  // redirect based on intent_role — reaching this page is itself an explicit
+  // therapist intent (via /become-therapist or the route gate).
   useEffect(() => {
     if (authLoading) return;
     if (!user) { navigate('/auth'); return; }
-    const stored = (profile as any)?.intent_role || localStorage.getItem(ROLE_KEY);
-    if (stored === 'client') navigate('/onboarding', { replace: true });
-  }, [user, profile, authLoading, navigate]);
+  }, [user, authLoading, navigate]);
 
   // Hydrate from any previously saved profile so therapists never re-type.
   const [hydrated, setHydrated] = useState(false);
