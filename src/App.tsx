@@ -92,6 +92,8 @@ const AdminModeration = lazy(() => import("./pages/AdminModeration"));
 const ColdReset = lazy(() => import("./pages/tools/ColdReset"));
 const TIPP = lazy(() => import("./pages/tools/TIPP"));
 const Notifications = lazy(() => import("./pages/Notifications"));
+const NotificationSettingsPage = lazy(() => import("./pages/NotificationSettingsPage"));
+
 const Reflect = lazy(() => import("./pages/Reflect"));
 const OAuthCallback = lazy(() => import("./pages/OAuthCallback"));
 const Connections = lazy(() => import("./pages/Connections"));
