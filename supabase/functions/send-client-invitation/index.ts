@@ -169,8 +169,13 @@ Deno.serve(async (req) => {
     })
     if (emailErr) {
       console.error('email send error', emailErr)
-      // Non-fatal — the therapist can resend.
+      return json({
+        error: 'email_send_failed',
+        message: 'Invitation saved but the email could not be sent. Please try again.',
+        invitationId: inserted.id,
+      }, 502)
     }
+
 
     return json({
       ok: true,
