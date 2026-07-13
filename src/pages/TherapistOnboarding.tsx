@@ -19,6 +19,7 @@ import { cn } from '@/lib/utils';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { FOCUS_AREAS as FOCUS_AREA_OPTIONS } from '@/lib/therapistFocusAreas';
 import { TherapistSubmittedScreen } from '@/components/therapist/onboarding/SubmittedScreen';
+import { SplashScreen } from '@/components/SplashScreen';
 
 // ────────────────────────────── options ──────────────────────────────
 const TITLES = ['Dr', 'Mr', 'Ms', 'Mx', 'Other'];
@@ -131,12 +132,14 @@ export default function TherapistOnboarding() {
 
   // Strict auth gate. the TherapistRouteGate should have routed us here,
   // but we still guard against direct URL access.
+  // Strict auth gate. The TherapistRouteGate should have routed us here,
+  // but we still guard against direct URL access. We intentionally do NOT
+  // redirect based on intent_role — reaching this page is itself an explicit
+  // therapist intent (via /become-therapist or the route gate).
   useEffect(() => {
     if (authLoading) return;
     if (!user) { navigate('/auth'); return; }
-    const stored = (profile as any)?.intent_role || localStorage.getItem(ROLE_KEY);
-    if (stored === 'client') navigate('/onboarding', { replace: true });
-  }, [user, profile, authLoading, navigate]);
+  }, [user, authLoading, navigate]);
 
   // Hydrate from any previously saved profile so therapists never re-type.
   const [hydrated, setHydrated] = useState(false);
@@ -460,6 +463,7 @@ export default function TherapistOnboarding() {
 
 
   if (done) return <TherapistSubmittedScreen email={user?.email} />;
+  if (authLoading || !user) return <SplashScreen />;
 
   const activeMilestone = MILESTONES[step - 1];
   const MilestoneIcon = activeMilestone.icon;
