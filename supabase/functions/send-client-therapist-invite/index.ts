@@ -97,7 +97,16 @@ Deno.serve(async (req) => {
 
     if (sendErr) {
       console.error('send-transactional-email error', sendErr)
+      return new Response(JSON.stringify({
+        error: 'email_send_failed',
+        message: 'Invite saved but the email could not be sent. Please try again.',
+        inviteId: invite.id,
+      }), {
+        status: 502,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      })
     }
+
 
     return new Response(JSON.stringify({ success: true, inviteId: invite.id }), {
       status: 200,
