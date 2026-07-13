@@ -463,6 +463,7 @@ export default function TherapistOnboarding() {
 
 
   if (done) return <TherapistSubmittedScreen email={user?.email} />;
+  if (authLoading || !user) return <SplashScreen />;
 
   const activeMilestone = MILESTONES[step - 1];
   const MilestoneIcon = activeMilestone.icon;
