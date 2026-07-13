@@ -301,6 +301,8 @@ const router = createBrowserRouter(
         { path: "/tools/cold-reset", element: <ColdReset /> },
         { path: "/tools/tipp", element: <TIPP /> },
         { path: "/notifications", element: <Notifications /> },
+        { path: "/settings/notifications", element: <NotificationSettingsPage /> },
+
         { path: "/reflect", element: <Reflect /> },
         { path: "/connections", element: <Connections /> },
         { path: "/integrations/:provider/callback", element: <OAuthCallback /> },
