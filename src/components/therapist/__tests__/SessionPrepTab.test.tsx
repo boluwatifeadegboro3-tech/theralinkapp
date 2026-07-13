@@ -76,11 +76,11 @@ describe("SessionPrepTab", () => {
         selectedClientId="u1"
         onClientSelect={mockOnClientSelect}
         onGenerate={mockOnGenerate}
-        sessionPrep="This is the AI-generated session prep summary."
+        sessionPrep="This is the AI-generated pre-session digest summary."
         isLoading={false}
       />
     );
-    expect(screen.getByText(/AI-generated session prep/i)).toBeInTheDocument();
+    expect(screen.getByText(/AI-generated pre-session digest/i)).toBeInTheDocument();
   });
 
   it("calls onGenerate when generate button clicked", () => {

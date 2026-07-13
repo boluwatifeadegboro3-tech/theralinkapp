@@ -628,7 +628,7 @@ export default function TherapistClient() {
           </div>
           <Button onClick={handleGenerateSessionPrep} disabled={prepLoading}>
             <Brain className="h-4 w-4 mr-2" />
-            {prepLoading ? 'Generating...' : 'Session Prep'}
+            {prepLoading ? 'Generating...' : 'Pre-Session Digest'}
           </Button>
         </div>
       </header>
@@ -653,7 +653,7 @@ export default function TherapistClient() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Brain className="h-5 w-5 text-primary" />
-                AI Session Prep
+                Pre-Session Digest
               </CardTitle>
             </CardHeader>
             <CardContent>

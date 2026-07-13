@@ -81,7 +81,7 @@ export function SessionPrep() {
   return (
     <div className="space-y-5">
       <div>
-        <h3 className="text-base font-bold text-primary">Session Preparation</h3>
+        <h3 className="text-base font-bold text-primary">Pre-Session Digest</h3>
         <p className="text-xs text-muted-foreground mt-0.5">
           Prepare for your therapy session. your therapist can see these notes
         </p>

@@ -15,7 +15,7 @@ export function SessionPrepQuickAccess({ onOpenSessionPrep }: SessionPrepQuickAc
             <FileText className="h-4 w-4" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-foreground">Session Preparation</p>
+            <p className="text-sm font-semibold text-foreground">Pre-Session Digest</p>
             <p className="text-xs text-muted-foreground mt-0.5">
               AI-powered prep summaries for your next client session.
             </p>
@@ -25,7 +25,7 @@ export function SessionPrepQuickAccess({ onOpenSessionPrep }: SessionPrepQuickAc
               className="mt-2.5 gap-1.5"
               onClick={onOpenSessionPrep}
             >
-              Open Session Prep
+              Open Pre-Session Digest
               <ArrowRight className="h-3.5 w-3.5" />
             </Button>
           </div>

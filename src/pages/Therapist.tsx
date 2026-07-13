@@ -555,8 +555,8 @@ export default function Therapist() {
         );
       });
     } catch (err) {
-      console.error('Error generating session prep:', err);
-      toast({ title: "Error", description: "Failed to generate session prep.", variant: "destructive" });
+      console.error('Error generating pre-session digest:', err);
+      toast({ title: "Error", description: "Failed to generate pre-session digest.", variant: "destructive" });
     } finally {
       setPrepLoading(false);
     }
