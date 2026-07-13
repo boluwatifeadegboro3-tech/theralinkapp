@@ -19,6 +19,7 @@ import { cn } from '@/lib/utils';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { FOCUS_AREAS as FOCUS_AREA_OPTIONS } from '@/lib/therapistFocusAreas';
 import { TherapistSubmittedScreen } from '@/components/therapist/onboarding/SubmittedScreen';
+import { SplashScreen } from '@/components/SplashScreen';
 
 // ────────────────────────────── options ──────────────────────────────
 const TITLES = ['Dr', 'Mr', 'Ms', 'Mx', 'Other'];
