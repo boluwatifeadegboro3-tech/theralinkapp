@@ -92,6 +92,8 @@ const AdminModeration = lazy(() => import("./pages/AdminModeration"));
 const ColdReset = lazy(() => import("./pages/tools/ColdReset"));
 const TIPP = lazy(() => import("./pages/tools/TIPP"));
 const Notifications = lazy(() => import("./pages/Notifications"));
+const NotificationSettingsPage = lazy(() => import("./pages/NotificationSettingsPage"));
+
 const Reflect = lazy(() => import("./pages/Reflect"));
 const OAuthCallback = lazy(() => import("./pages/OAuthCallback"));
 const Connections = lazy(() => import("./pages/Connections"));
@@ -299,6 +301,8 @@ const router = createBrowserRouter(
         { path: "/tools/cold-reset", element: <ColdReset /> },
         { path: "/tools/tipp", element: <TIPP /> },
         { path: "/notifications", element: <Notifications /> },
+        { path: "/settings/notifications", element: <NotificationSettingsPage /> },
+
         { path: "/reflect", element: <Reflect /> },
         { path: "/connections", element: <Connections /> },
         { path: "/integrations/:provider/callback", element: <OAuthCallback /> },

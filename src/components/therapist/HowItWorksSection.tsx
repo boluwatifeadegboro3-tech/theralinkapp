@@ -35,7 +35,7 @@ const features = [
   },
   {
     icon: Sparkles,
-    title: 'Session Preparation',
+    title: 'Pre-Session Digest',
     description:
       'Get AI-powered summaries of each client\'s recent activity, mood, and tool usage before your session. The preview on the main page highlights the three clients who need the most preparation.',
   },

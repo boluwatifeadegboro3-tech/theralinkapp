@@ -107,7 +107,7 @@ export default function BecomeTherapist() {
                 Help people heal. on your terms.
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                Join Theralink's professional network and support clients between sessions with evidence-based tools, AI-powered session prep, and in real time emotional insights.
+                Join Theralink's professional network and support clients between sessions with evidence-based tools, AI-powered pre-session digest, and in real time emotional insights.
               </p>
 
               {/* Social proof */}

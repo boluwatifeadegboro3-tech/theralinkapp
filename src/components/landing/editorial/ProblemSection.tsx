@@ -31,7 +31,7 @@ const ITEMS = [
     titleFallback: 'Admin quietly takes over',
     descKey: 'problem.editorialItems.4.desc',
     descFallback:
-      'Notes, progress tracking, session prep. it all piles up. Most therapists are managing their caseload across three different tools, or just their memory.',
+      'Notes, progress tracking, pre-session digest. it all piles up. Most therapists are managing their caseload across three different tools, or just their memory.',
   },
 ];
 

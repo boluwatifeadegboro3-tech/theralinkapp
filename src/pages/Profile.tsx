@@ -313,13 +313,16 @@ export default function Profile() {
               </button>
             )}
 
-            {/* Profile. always visible */}
-            <ProfileSection
-              profile={{ email: profile.email, nickname: profile.nickname, created_at: profile.created_at }}
-              nickname={nickname}
-              onNicknameChange={(value) => { setNickname(value); setHasChanges(true); }}
-              userId={user.id}
-            />
+            {/* Profile. only shown on the /profile page — Settings has its own scope. */}
+            {!isSettingsPage && (
+              <ProfileSection
+                profile={{ email: profile.email, nickname: profile.nickname, created_at: profile.created_at }}
+                nickname={nickname}
+                onNicknameChange={(value) => { setNickname(value); setHasChanges(true); }}
+                userId={user.id}
+              />
+            )}
+
 
             {/* Settings entry. only on the Profile page (settings lives on its own route). */}
             {!isSettingsPage && (

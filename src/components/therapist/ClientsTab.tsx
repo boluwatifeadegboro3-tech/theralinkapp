@@ -131,7 +131,7 @@ export function ClientsTab({
           <h3 className="text-lg font-semibold mb-2">Your client workspace</h3>
           <p className="text-muted-foreground mb-4">
             You can use Theralink to organise your practice even without connected clients. 
-            Notes, session prep templates, tasks, and availability all work standalone. 
+            Notes, pre-session digest templates, tasks, and availability all work standalone. 
             Invite clients when you're ready.
           </p>
           <Button onClick={onInviteClick}>

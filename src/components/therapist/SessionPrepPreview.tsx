@@ -52,7 +52,7 @@ export function SessionPrepPreview({ clients, onPrepare }: SessionPrepPreviewPro
     <section>
       <h2 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
         <Sparkles className="h-4 w-4 text-primary" />
-        Session Preparation
+        Pre-Session Digest
       </h2>
       <div className="grid gap-3 sm:grid-cols-3">
         {prepClients.map((client) => {
