@@ -1,49 +1,44 @@
-# Plan
+## Problem
 
-## 1. Client-invites-therapist flow (during signup)
+On `/become-therapist`, clicking **Start Your Application** navigates to `/therapist/onboarding` → white screen.
 
-Today the client onboarding only accepts an invite link/code *from* a therapist. If a client is already working with a therapist who isn't on Theralink, there's no path. We'll add a second option on the same "Do you have a therapist invite link?" step.
+Root cause: `TherapistOnboarding.tsx` has an unconditional guard:
 
-**UX (client onboarding, Step 3 of 8):**
-- Convert the current single-input step into two clearly separated options with tab-style toggles:
-  1. **"I have an invite link"** — existing paste-code field (unchanged).
-  2. **"Invite my therapist"** — new form: therapist name, therapist email, optional personal note. Button: *Send invitation*.
-- Both options remain optional; "Skip" continues to advance the wizard.
-- After a successful therapist invite, show inline confirmation ("We'll email {name} an invitation to join Theralink and connect with you.") and auto-advance.
+```ts
+const stored = profile?.intent_role || localStorage.getItem('theralink_role_intent');
+if (stored === 'client') navigate('/onboarding', { replace: true });
+```
 
-**Backend:**
-- New table `public.client_therapist_invites` (client_user_id, therapist_email, therapist_name, note, status pending|sent|accepted|declined, created_at, accepted_at, token). RLS: client can insert/select their own rows; service_role full.
-- New edge function `send-therapist-invite`: validates input, inserts row, sends branded email via existing `send-transactional-email` sender (`Theralink <Info@theralinkapp.me>`). Subject: *"{ClientName} has invited you to join Theralink"*. CTA link → `/join-therapist?invite={token}` (existing page — extend it to auto-prefill and, on therapist signup completion, create the connection with the inviting client).
-- On therapist signup via that link: mark invite `accepted`, create pending entry in `therapist_client_connections` so the client sees the therapist appear once approved.
+A user who originally signed up on the client side (or whose profile still has `intent_role='client'`) is redirected to the client `/onboarding`, which itself gates onward to `/dashboard`; while the cascading redirects resolve, and if any of them momentarily unmount without a fallback, the screen flashes blank. Clicking "Start Your Application" is an unambiguous therapist intent — the guard should not silently kick the user off the therapist wizard.
 
-**Client-side surfacing after onboarding:**
-- Add a "Invite your therapist" entry point in client Settings → Care team so the flow isn't only available at signup.
+## Fix
 
-## 2. Landing hero spacing
+Scope: minimal, presentation-only, no schema/business-logic change.
 
-Purely presentational. File: `src/components/landing/editorial/EditorialHero.tsx`.
+### 1. `src/pages/BecomeTherapist.tsx`
+Update `handleStartApplication` to *explicitly claim therapist intent* before navigating:
 
-Current: `pt-24 pb-16 md:pt-32 md:pb-20` under a sticky nav → large empty band above the "FOR ME" label.
+- Set `localStorage.setItem('theralink_role_intent', 'therapist')`.
+- Best-effort update `profiles.intent_role = 'therapist'` for the current user (fire-and-forget; ignore errors).
+- Then `navigate('/therapist/onboarding')`.
 
-Changes:
-- Section padding → `pt-6 md:pt-10 pb-12 md:pb-16` (≈24px mobile / 40px desktop below nav).
-- Reduce label→toggle gap: role tagline `mb-5` → `mb-3`; drop "Tap to switch view" hint bottom margin (`mb-2` → `mb-1`); toggle container `mb-8` → `mb-5`.
-- Headline top: unchanged size, but the cumulative reduction lifts it ~80–100px into the first viewport.
-- Verify sticky-nav offset still clears (nav has its own height; no overlap because section is no longer negative-margin).
-- Mobile: same tokens apply via the `md:` breakpoints above; check at 393×588 (current preview) that headline first line is above the fold.
+### 2. `src/pages/TherapistOnboarding.tsx`
+Harden the entry guard so it can never orphan the user:
 
-No typography, color, or component structure changes.
+- Remove the `stored === 'client'` auto-redirect. The user landed here from an explicit therapist CTA; we should let them continue and, on first autosave, upgrade `intent_role` to `'therapist'`.
+- Keep the `!user → /auth` guard.
+- Ensure a visible fallback while `authLoading || !profile` (branded `SplashScreen`) so a slow profile fetch never renders a white page.
+
+### 3. Guard fallback for the redirect chain
+While `RootLayout`'s `<Suspense fallback={<InitialLoader/>}>` covers lazy loading, the render tree can still return `null` briefly during the `useEffect` redirect. Wrap the early return in `TherapistOnboarding` with the existing `SplashScreen` component (already used by `TherapistRouteGate`) to eliminate the blank flash.
 
 ## Files touched
 
-- `src/pages/ClientOnboarding.tsx` (or the existing invite step component — will confirm exact path at build time)
-- `src/components/landing/editorial/EditorialHero.tsx`
-- `src/pages/JoinTherapist.tsx` (extend to consume `?invite=` token)
-- `src/pages/Settings*` (client care team section — add "Invite your therapist" entry)
-- New: `supabase/functions/send-therapist-invite/index.ts`
-- New migration: `client_therapist_invites` table + RLS + GRANTs
-- New: `supabase/functions/_shared/transactional-email-templates/client-invites-therapist.tsx`
+- `src/pages/BecomeTherapist.tsx` — set therapist intent before navigating.
+- `src/pages/TherapistOnboarding.tsx` — drop the `intent_role==='client'` boot-out, add `SplashScreen` fallback while auth/profile hydrate.
 
-## Open question
+## Verification
 
-Should the invited therapist, upon accepting, be **auto-connected** to the client (pending client confirmation), or should the client still have to approve after the therapist signs up? Default assumption: auto-create a **pending** connection visible to both sides, requiring one-tap confirmation from the client — safest for consent.
+- With a fresh client-intent account, sign in → `/become-therapist` → click **Start Your Application** → the 9-step therapist wizard renders (Step 1: Professional profile) instead of a white screen.
+- With a returning therapist-intent account, behavior is unchanged.
+- No database migration, no policy change, no edge function change.
