@@ -44,7 +44,7 @@ export default function Notifications() {
   const { goBack } = useSmartBack('/dashboard');
   const { notifications, isLoading, markRead, markAllRead, dismiss } = useNotifications();
   const { userRole } = useAuth();
-  const settingsHref = userRole === 'therapist' ? '/therapist?tab=settings#notifications' : '/profile#notifications';
+  const settingsHref = userRole === 'therapist' ? '/therapist?tab=settings#notifications' : '/settings/notifications';
 
   const grouped = useMemo(() => {
     const buckets: Record<'today' | 'week' | 'earlier', NotificationRow[]> = {
