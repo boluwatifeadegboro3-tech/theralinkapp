@@ -155,18 +155,24 @@ export default function Invitation() {
     const { data, error } = await supabase.rpc('accept_client_invitation', { _token: token });
     const result = (data ?? {}) as { ok?: boolean; error?: string };
     if (error || !result.ok) {
+      const descByCode: Record<string, string> = {
+        expired: 'This invite has expired. Please ask your therapist for a new one.',
+        email_mismatch: 'This invite was sent to a different email address.',
+        inviter_not_therapist: 'The person who sent this invitation is not registered as a therapist yet.',
+        inviter_not_verified_therapist: 'The person who sent this invitation is not registered as a therapist yet.',
+        not_found: 'This invitation link is no longer valid.',
+        unauthenticated: 'Please sign in to accept this invitation.',
+      };
+      const code = result.error || (error as any)?.message || '';
       toast({
         title: 'Could not accept invitation',
-        description: result.error === 'expired'
-          ? 'This invite has expired. Please ask your therapist for a new one.'
-          : result.error === 'email_mismatch'
-            ? 'This invite was sent to a different email address.'
-            : 'Something went wrong. please try again.',
+        description: descByCode[result.error ?? ''] || (code ? `Something went wrong (${code}). Please try again.` : 'Something went wrong. Please try again.'),
         variant: 'destructive',
       });
       setUi({ kind: 'ready', invite });
       return;
     }
+
     sessionStorage.removeItem(PENDING_KEY);
     setUi({ kind: 'accepted', invite });
     setTimeout(() => navigate('/my-therapist'), 1600);
