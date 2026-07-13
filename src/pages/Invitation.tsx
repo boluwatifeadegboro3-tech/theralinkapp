@@ -185,10 +185,16 @@ export default function Invitation() {
     const { data, error } = await supabase.rpc('decline_client_invitation', { _token: token });
     const result = (data ?? {}) as { ok?: boolean; error?: string };
     if (error || !result.ok) {
-      toast({ title: 'Could not decline', description: 'Please try again.', variant: 'destructive' });
+      const code = result.error || (error as any)?.message || '';
+      toast({
+        title: 'Could not decline',
+        description: code ? `Please try again (${code}).` : 'Please try again.',
+        variant: 'destructive',
+      });
       setUi({ kind: 'ready', invite });
       return;
     }
+
     sessionStorage.removeItem(PENDING_KEY);
     setUi({ kind: 'declined', invite });
   };
