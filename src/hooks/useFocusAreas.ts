@@ -41,20 +41,26 @@ export function useFocusAreas(): FocusAreasState {
     setLoading(true);
     const { data } = await supabase
       .from('profiles')
-      .select('life_experiences, custom_focus_areas, focus_areas_updated_at, onboarding_goals')
+      .select('life_experiences, custom_focus_areas, focus_areas_updated_at, life_experiences_prompted_at, onboarding_goals')
       .eq('id', user.id)
       .maybeSingle();
     const normalised = normaliseLifeExperiences(data?.life_experiences);
     let flat = flattenItemIds(data?.life_experiences);
-    // legacy fallback: if life_experiences is empty but onboarding_goals exists
-    if (flat.length === 0 && Array.isArray(data?.onboarding_goals)) {
+    const customs = (data?.custom_focus_areas as string[] | null) ?? [];
+    const promptedAt = (data as any)?.life_experiences_prompted_at ?? null;
+    // Legacy fallback: only when the user has NEVER saved carrying tags
+    // (no prompt timestamp AND no custom entries). Otherwise respect their
+    // explicit choice, even if life_experiences ended up empty (e.g. only
+    // "Something else" was picked).
+    if (flat.length === 0 && !promptedAt && customs.length === 0 && Array.isArray(data?.onboarding_goals)) {
       flat = flattenItemIds(data.onboarding_goals);
     }
     setIds(flat);
     setGrouped(normalised);
-    setCustomEntries((data?.custom_focus_areas as string[] | null) ?? []);
+    setCustomEntries(customs);
     setUpdatedAt((data?.focus_areas_updated_at as string | null) ?? null);
     setLoading(false);
+
   }, [user?.id]);
 
   useEffect(() => {
