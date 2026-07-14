@@ -246,6 +246,14 @@ export default function CheckIn() {
         } as any);
       }
 
+      // Signal any listening dashboards (Today's Focus) that a new check-in
+      // just landed, so they can regenerate their plan around it.
+      try {
+        window.dispatchEvent(new CustomEvent('theralink:check-in-saved', {
+          detail: { checkInId: inserted?.id },
+        }));
+      } catch { /* noop */ }
+
       setStep(goToTailored ? 'tailored' : 'done');
     } catch (err: any) {
       console.error('check in save failed', err);

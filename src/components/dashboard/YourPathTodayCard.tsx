@@ -1,13 +1,14 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, Loader2, Sunrise, Sun, CloudSun, Moon, Pencil, X, Bookmark } from 'lucide-react';
+import { ArrowRight, Check, Loader2, Sunrise, Sun, CloudSun, Moon, Pencil, MessageCircle, UserRound } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { useTodaysDailyFocus } from '@/hooks/useTodaysDailyFocus';
 import { useFocusActionPlan, type FocusSlot, type FocusRecommendation } from '@/hooks/useFocusActionPlan';
+import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { toast } from '@/hooks/use-toast';
 
 const COMPLETED_COPY = "You've done today's plan. See you tomorrow.";
@@ -256,8 +257,16 @@ const SLOT_ORDER: FocusSlot[] = ['right_now', 'later_today', 'this_afternoon', '
 function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const navigate = useNavigate();
   const { focus, loading: focusLoading } = useTodaysDailyFocus();
-  const { data: recs, loading: recsLoading, generating, complete, skip, save } = useFocusActionPlan();
+  const { data: recs, loading: recsLoading, generating, complete, regeneratePlan } = useFocusActionPlan();
   const { ids: carryingIds, customEntries: carryingCustom } = useFocusAreas();
+  const { therapistClientId, hasTherapist } = useLinkedTherapist();
+
+  // When a check-in lands, re-shape today's plan around the freshest signals.
+  useEffect(() => {
+    const handler = () => { void regeneratePlan(); };
+    window.addEventListener('theralink:check-in-saved', handler);
+    return () => window.removeEventListener('theralink:check-in-saved', handler);
+  }, [regeneratePlan]);
 
   const carryingLabels = useMemo(() => {
     const labels: string[] = [];
@@ -284,6 +293,14 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     0,
   );
   const allDone = totalActions > 0 && doneCount >= totalActions;
+
+  const handleTalkToTherapist = () => {
+    if (hasTherapist && therapistClientId) {
+      navigate('/my-therapist');
+    } else {
+      navigate('/therapists');
+    }
+  };
 
   return (
     <motion.div
@@ -371,8 +388,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
             const r = bySlot[slot]!;
             const meta = SLOT_META[slot];
             const done = r.status === 'completed';
-            const skipped = r.status === 'skipped';
-            const saved = r.status === 'saved';
             return (
               <motion.li
                 key={r.id}
@@ -385,7 +400,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 style={{
                   background: done ? 'rgba(74,124,106,0.05)' : 'rgba(74,124,106,0.08)',
                   border: `1px solid ${done ? 'rgba(74,124,106,0.35)' : 'rgba(74,124,106,0.16)'}`,
-                  opacity: skipped ? 0.6 : 1,
                 }}
               >
                 <div className="flex items-start gap-3">
@@ -415,9 +429,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                   </div>
                 </div>
 
-                {/* Action row */}
+                {/* Action row — Done only. Skip/Save were removed to keep the focus tight. */}
                 <div className="flex items-center gap-1.5 mt-2.5 flex-wrap pl-12">
-                  {!done && !skipped && (
+                  {!done && (
                     <>
                       <button
                         type="button"
@@ -440,32 +454,12 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                           Open <ArrowRight className="h-3 w-3" />
                         </button>
                       )}
-                      <button
-                        type="button"
-                        onClick={() => skip(r.id)}
-                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[12px] text-muted-foreground hover:text-foreground"
-                      >
-                        <X className="h-3 w-3" /> Skip
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => save(r.id)}
-                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[12px] text-muted-foreground hover:text-foreground"
-                      >
-                        <Bookmark className="h-3 w-3" /> Save
-                      </button>
                     </>
                   )}
                   {done && (
                     <span className="inline-flex items-center gap-1 text-[12px]" style={{ color: SAGE }}>
                       <Check className="h-3 w-3" /> Completed
                     </span>
-                  )}
-                  {skipped && (
-                    <span className="text-[12px] text-muted-foreground">Skipped</span>
-                  )}
-                  {saved && !done && (
-                    <span className="text-[12px] text-muted-foreground">Saved for later</span>
                   )}
                 </div>
               </motion.li>
@@ -483,6 +477,37 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         )}
       </ul>
 
+      {/* Completion state: offer to share how they feel with Thera or their therapist. */}
+      {allDone && (
+        <div
+          className="mt-3 rounded-xl p-3.5"
+          style={{ background: 'rgba(74,124,106,0.06)', border: '1px solid rgba(74,124,106,0.18)' }}
+        >
+          <p className="text-[13px] text-foreground/85 leading-snug mb-2.5">
+            Nicely done. Want to share how you feel now?
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => navigate('/support-chat?from=focus_complete')}
+              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium"
+              style={{ background: SAGE, color: '#fff' }}
+            >
+              <MessageCircle className="h-3.5 w-3.5" /> Talk to Thera
+            </button>
+            <button
+              type="button"
+              onClick={handleTalkToTherapist}
+              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium border"
+              style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
+            >
+              <UserRound className="h-3.5 w-3.5" />
+              {hasTherapist ? 'Talk to your therapist' : 'Find a therapist'}
+            </button>
+          </div>
+        </div>
+      )}
+
       <div className="mt-3 flex justify-end">
         <button
           type="button"
@@ -496,5 +521,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     </motion.div>
   );
 }
+
 
 
