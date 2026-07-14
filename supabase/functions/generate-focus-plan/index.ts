@@ -148,7 +148,7 @@ Deno.serve(async (req) => {
         .select("*")
         .eq("user_id", user.id)
         .eq("focus_date", today);
-      if (existing && existing.length >= 3) {
+      if (existing && existing.length >= SLOTS.length) {
         return new Response(JSON.stringify({ recommendations: existing }), {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
