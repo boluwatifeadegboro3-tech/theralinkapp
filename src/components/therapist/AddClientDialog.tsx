@@ -107,6 +107,11 @@ export function AddClientDialog({ open, onOpenChange, onAdd, isInviting }: AddCl
               rows={3}
             />
           </div>
+
+          <div className="pt-2 border-t">
+            <p className="text-sm font-medium mb-3">Or share your invite link</p>
+            <TherapistInviteLinkCard variant="plain" />
+          </div>
         </div>
 
         <DialogFooter className="mt-2">
