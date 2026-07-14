@@ -93,10 +93,17 @@ export function useFocusActionPlan() {
       if (error) {
         console.warn("update focus rec failed", error);
         void load(); // resync on failure
+        return;
+      }
+      // Refresh the shared intelligence profile when the user completes an
+      // action — updates focus_completion_rate + unused_strategies.
+      if (status === "completed") {
+        supabase.functions.invoke("update-intelligence-profile", { body: {} }).catch(() => {});
       }
     },
     [load],
   );
+
 
   const regeneratePlan = useCallback(
     async (opts?: { customText?: string }) => {
