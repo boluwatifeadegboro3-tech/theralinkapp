@@ -72,7 +72,7 @@ export function FirstClientGuide({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <div className="inline-flex items-center gap-2 text-xs font-medium text-primary mb-2">
             <Sparkles className="h-3.5 w-3.5" />
