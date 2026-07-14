@@ -25,7 +25,7 @@ export function AuthenticatedRedirect({ children }: { children: ReactNode }) {
     !!user &&
     (userRole === 'therapist' ||
       userRole === 'admin' ||
-      (profile?.intent_role === 'therapist'));
+      ((profile as any)?.intent_role === 'therapist'));
   const { status: appStatus, loading: appLoading } =
     useTherapistApplicationStatus(isTherapistIntent ? user?.id : null);
 
