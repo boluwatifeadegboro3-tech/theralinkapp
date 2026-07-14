@@ -481,18 +481,18 @@ export default function TherapistOnboarding() {
 
         {/* Persistent milestone header */}
         <div className="mb-6">
-          <div className="grid grid-cols-9 gap-1.5 mb-3">
+          <div className="grid grid-cols-9 gap-1 mb-2 max-w-[260px] mx-auto">
             {MILESTONES.map((m) => (
               <div
                 key={m.n}
                 className={cn(
-                  'h-1.5 rounded-full transition-all duration-500',
+                  'h-1 rounded-full transition-all duration-500',
                   m.n < step ? 'bg-primary' : m.n === step ? 'bg-primary' : 'bg-muted'
                 )}
               />
             ))}
           </div>
-          <p className="text-[11px] text-muted-foreground text-center">
+          <p className="text-[11px] text-muted-foreground text-center mt-2">
             Milestone {step} of {TOTAL_STEPS} · <span className="text-foreground">{activeMilestone.label}</span>
             {activeMilestone.optional && <span className="ml-2 text-primary/70">· Optional</span>}
           </p>

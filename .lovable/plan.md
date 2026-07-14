@@ -1,63 +1,54 @@
-## Goal
+## Fixes for therapist onboarding review & submit
 
-Returning authenticated users should never see the landing page or sign-in screen. Opening TheraLink lands them directly in the workspace that matches their role. Only unauthenticated visitors see marketing.
+**1. `fe.trim is not a function` on Submit (image 2)**
 
-## What already works
+Root cause: `handleSubmit` (and `autosave`) in `src/pages/TherapistOnboarding.tsx` call `.trim()` on ~30 fields. Some of those fields are hydrated from `profiles` (e.g. `insurance_accepted`, `office_address`, `cultural_expertise`, `avg_response_time`, `welcome_message`, etc.). If a hydrated column ever comes back as a non-string (null coerced by a set, a number, or an object), the minified variable `fe.trim()` throws and the submit aborts with the toast the user saw.
 
-- Supabase client is configured with `persistSession: true` + `autoRefreshToken: true` in `src/integrations/supabase/client.ts`. A valid session in `localStorage` is silently restored on load and refreshed in the background.
-- `AuthProvider` subscribes to `onAuthStateChange` and hydrates `user` / `profile` / `userRole`.
-- `resolvePostAuthRoute()` already knows how to map a session → correct destination (`/dashboard`, `/therapist`, `/therapist/onboarding`, `/therapist-pending`, `/become-therapist`, `/onboarding`, admin console, etc.) and is fully unit-tested.
+Fix: add a small helper at the top of the component
 
-## What's broken today
-
-1. **Landing.tsx** waits for auth then hard-codes `navigate('/dashboard')` for *every* authenticated user. A signed-in therapist / admin / pending applicant lands on the client dashboard first, then a second guard bounces them — that flash reads as "I had to log in / re-route again."
-2. **Auth.tsx** (the sign-in page) doesn't gate on an existing session either — a returning user visiting `/auth` directly (bookmarks, old tabs, marketing links) is shown the login form even though they're already signed in.
-3. There's no shared "already authenticated → send to the right workspace" component, so each public route re-implements the check inconsistently.
-
-## Fix
-
-Create a single `AuthenticatedRedirect` gate and use it on every public/marketing/auth route.
-
-```text
-<Route path="/"        element={<AuthenticatedRedirect><Landing /></AuthenticatedRedirect>} />
-<Route path="/auth"    element={<AuthenticatedRedirect><Auth /></AuthenticatedRedirect>} />
-<Route path="/pre-auth-questionnaire" element={<AuthenticatedRedirect>…</AuthenticatedRedirect>} />
-<Route path="/join/:code" …  // keep public, but same gate
+```ts
+const s = (v: unknown) => (typeof v === 'string' ? v : v == null ? '' : String(v));
+const t = (v: unknown) => s(v).trim();
 ```
 
-Behavior:
+Replace every `<field>.trim()` inside `autosave` and `handleSubmit` with `t(<field>)`. This makes both the Submit for review click and the silent autosave crash-proof, so **Continue / Skip for now / Submit for review** all work regardless of hydration shape. Also wrap the whole body of `autosave` in a top-level `try/catch` so a future edge case never blocks navigation on Continue.
 
-1. While `loading` is true → render `<SplashScreen />` (no marketing flash).
-2. If `!user` → render children (Landing / Auth / etc.).
-3. If `user` and `profile` + `userRole` are hydrated:
-   - For therapists: fetch latest `therapist_applications.status` (already done inside `TherapistRouteGate` — reuse the same query via a small hook `useTherapistApplicationStatus` that already exists).
-   - Compute `resolvePostAuthRoute({ profile, userRole, therapistApplicationStatus })`.
-   - `<Navigate to={route} replace />`.
+**2. Continue / Skip for now not working properly**
 
-This means:
-- Signed-in client opening `theralinkapp.me` → splash → `/dashboard`, never sees Landing.
-- Signed-in therapist → splash → `/therapist` (or `/therapist/onboarding` / `/therapist-pending` as appropriate), never sees `/dashboard` flash.
-- Signed-in admin → `/admin`.
-- Unauthenticated visitor → Landing renders normally.
+Same root cause as #1: `handleContinue` awaits `autosave`, and if `.trim()` throws inside `autosave` before the `try` around `supabase.update`, the promise rejects and the step never advances. After the helper swap plus the outer try/catch in `autosave`, both `handleContinue` and `handleSkip` (already synchronous) advance the step reliably.
 
-### Also
+**3. Shrink the milestone progress bar (image 1)**
 
-- Remove the now-duplicate `if (!loading && user) navigate('/dashboard')` block from `Landing.tsx` (the gate handles it and does so role-aware).
-- Same cleanup in `Auth.tsx` — drop any bespoke "if already signed in go to dashboard" logic and rely on the gate.
-- Keep `signOut()` behavior untouched: explicit sign-out clears the session (already the case), which is the only user-driven way back to Landing.
-- Keep session refresh behavior untouched — Supabase's `autoRefreshToken` already handles silent refresh; expired-and-unrefreshable sessions naturally fall through to Landing.
+In the persistent milestone header (`src/pages/TherapistOnboarding.tsx` around line 483), the 9-segment bar (`grid grid-cols-9 gap-1.5` with `h-1.5` dashes) currently spans the full card width, which on a 393px viewport reads as oversized dashes that dominate the top of the screen.
 
-## Files
+Fix: constrain the bar and slim the dashes.
+- Wrap the grid in `max-w-[260px] mx-auto`
+- Change `gap-1.5` → `gap-1`
+- Change `h-1.5` → `h-1`
+- Give the meta line below `mt-2` for breathing room
 
-- **New:** `src/components/auth/AuthenticatedRedirect.tsx` — the shared gate described above.
-- **Edit:** `src/App.tsx` — wrap `/`, `/auth`, `/pre-auth-questionnaire`, `/role-select`, `/become-therapist` public entry points with the gate.
-- **Edit:** `src/pages/Landing.tsx` — remove the local `navigate('/dashboard')` effect and the "show splash while user exists" branch (the gate handles both).
-- **Edit:** `src/pages/Auth.tsx` — remove any local "already signed in" redirect; rely on the gate.
+Result: a compact, centered progress indicator that clearly reads as 9 steps without pushing the layout.
 
-## Out of scope
+**4. "Only therapists can rotate invite links" (image 2 popup)**
 
-- No changes to Supabase auth settings, session lifetime, or storage. Persistence already works; this plan only stops the UI from asking users to re-authenticate that already are.
-- No changes to sign-out, password reset, or email-verification flows.
-- No changes to `TherapistRouteGate` — it still owns therapist-route protection after the workspace loads.
+The RPCs `get_or_create_invite_token` and `rotate_invite_token` in `supabase/migrations/20260714014205_…sql` gate on `has_role(uid, 'therapist')`. A user going through therapist onboarding does not yet hold the `therapist` role in `user_roles` (that's granted on approval), so both RPCs raise. Yet the invite link card is shown inside the therapist console for anyone with `intent_role='therapist'`.
 
-Reply "go" to implement.
+Fix (single new migration): `CREATE OR REPLACE` both functions so the check becomes
+
+```
+IF NOT (
+  public.has_role(v_uid, 'therapist')
+  OR EXISTS (
+    SELECT 1 FROM public.profiles
+    WHERE id = v_uid AND intent_role = 'therapist'
+  )
+) THEN RAISE EXCEPTION …
+```
+
+Re-`GRANT EXECUTE … TO authenticated`. No schema changes, no RLS changes, no other callers touched.
+
+### Scope / out of scope
+
+- Only `src/pages/TherapistOnboarding.tsx` is edited on the client.
+- One new SQL migration updates the two invite-token RPCs.
+- No changes to auth flow, `AuthenticatedRedirect`, `TherapistInviteLinkCard`, or any other page.
