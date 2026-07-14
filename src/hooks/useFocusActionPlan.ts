@@ -1,0 +1,134 @@
+import { useCallback, useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/lib/auth";
+
+export type FocusSlot = "right_now" | "later_today" | "tonight";
+
+export interface FocusRecommendation {
+  id: string;
+  slot: FocusSlot;
+  action_id: string | null;
+  title: string;
+  body: string;
+  category: string | null;
+  reason: string | null;
+  route: string | null;
+  status: "pending" | "completed" | "skipped" | "saved" | "replaced";
+  focus_date: string;
+}
+
+interface State {
+  data: FocusRecommendation[];
+  loading: boolean;
+  generating: boolean;
+}
+
+const SLOT_ORDER: FocusSlot[] = ["right_now", "later_today", "tonight"];
+
+function sortRecs(rows: FocusRecommendation[]): FocusRecommendation[] {
+  return [...rows].sort(
+    (a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot),
+  );
+}
+
+function todayISO() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+export function useFocusActionPlan() {
+  const { user } = useAuth();
+  const [state, setState] = useState<State>({ data: [], loading: true, generating: false });
+
+  const load = useCallback(async () => {
+    if (!user?.id) {
+      setState({ data: [], loading: false, generating: false });
+      return;
+    }
+    setState((s) => ({ ...s, loading: true }));
+    const today = todayISO();
+
+    const { data } = await supabase
+      .from("focus_recommendations" as any)
+      .select("*")
+      .eq("user_id", user.id)
+      .eq("focus_date", today);
+
+    const rows = ((data as any) ?? []) as FocusRecommendation[];
+    if (rows.length >= 3) {
+      setState({ data: sortRecs(rows), loading: false, generating: false });
+      return;
+    }
+
+    // Ask edge function to generate today's plan
+    setState({ data: sortRecs(rows), loading: false, generating: true });
+    try {
+      const { data: fnData } = await supabase.functions.invoke("generate-focus-plan", {
+        body: {},
+      });
+      const fresh = ((fnData as any)?.recommendations ?? []) as FocusRecommendation[];
+      setState({ data: sortRecs(fresh), loading: false, generating: false });
+    } catch (e) {
+      console.warn("[useFocusActionPlan] generate failed", e);
+      setState((s) => ({ ...s, generating: false }));
+    }
+  }, [user?.id]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  const updateStatus = useCallback(
+    async (id: string, status: FocusRecommendation["status"]) => {
+      // Optimistic
+      setState((s) => ({
+        ...s,
+        data: s.data.map((r) => (r.id === id ? { ...r, status } : r)),
+      }));
+      const patch: any = { status };
+      if (status === "completed") patch.completed_at = new Date().toISOString();
+      const { error } = await supabase
+        .from("focus_recommendations" as any)
+        .update(patch)
+        .eq("id", id);
+      if (error) {
+        console.warn("update focus rec failed", error);
+        void load(); // resync on failure
+      }
+    },
+    [load],
+  );
+
+  const swap = useCallback(
+    async (slot: FocusSlot) => {
+      setState((s) => ({ ...s, generating: true }));
+      try {
+        // Mark current as replaced, then regenerate that slot
+        const current = state.data.find((r) => r.slot === slot);
+        if (current) {
+          await supabase
+            .from("focus_recommendations" as any)
+            .update({ status: "replaced" })
+            .eq("id", current.id);
+        }
+        const { data: fnData } = await supabase.functions.invoke("generate-focus-plan", {
+          body: { swap_slot: slot },
+        });
+        const fresh = ((fnData as any)?.recommendations ?? []) as FocusRecommendation[];
+        setState({ data: sortRecs(fresh), loading: false, generating: false });
+      } catch (e) {
+        console.warn("[useFocusActionPlan] swap failed", e);
+        setState((s) => ({ ...s, generating: false }));
+      }
+    },
+    [state.data],
+  );
+
+  return {
+    ...state,
+    reload: load,
+    complete: (id: string) => updateStatus(id, "completed"),
+    skip: (id: string) => updateStatus(id, "skipped"),
+    save: (id: string) => updateStatus(id, "saved"),
+    swap,
+  };
+}
