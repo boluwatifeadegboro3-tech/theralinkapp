@@ -13,8 +13,8 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-type Slot = "right_now" | "later_today" | "tonight";
-const SLOTS: Slot[] = ["right_now", "later_today", "tonight"];
+type Slot = "right_now" | "later_today" | "this_afternoon" | "tonight";
+const SLOTS: Slot[] = ["right_now", "later_today", "this_afternoon", "tonight"];
 
 interface LibraryAction {
   id: string;
@@ -70,6 +70,7 @@ const TAG_TO_TRIGGER: Record<string, string[]> = {
 };
 
 function pickSlotBands(slot: Slot): string[] {
+  if (slot === "this_afternoon") return ["this_afternoon", "later_today", "any"];
   return [slot, "any"];
 }
 
@@ -148,7 +149,7 @@ Deno.serve(async (req) => {
         .select("*")
         .eq("user_id", user.id)
         .eq("focus_date", today);
-      if (existing && existing.length >= 3) {
+      if (existing && existing.length >= SLOTS.length) {
         return new Response(JSON.stringify({ recommendations: existing }), {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
@@ -228,7 +229,7 @@ Deno.serve(async (req) => {
     const slotsToGenerate: Slot[] = swapSlot ? [swapSlot] : SLOTS;
 
     // If not forcing, keep existing rows for non-target slots
-    let existingBySlot: Record<Slot, any> = { right_now: null, later_today: null, tonight: null };
+    let existingBySlot: Record<Slot, any> = { right_now: null, later_today: null, this_afternoon: null, tonight: null };
     if (!force || swapSlot) {
       const { data: existingRows } = await admin
         .from("focus_recommendations")
@@ -241,7 +242,7 @@ Deno.serve(async (req) => {
     }
 
     // Score once per slot; pick top action; exclude picks from same-day duplicates
-    const chosen: Record<Slot, LibraryAction | null> = { right_now: null, later_today: null, tonight: null };
+    const chosen: Record<Slot, LibraryAction | null> = { right_now: null, later_today: null, this_afternoon: null, tonight: null };
     const dayPickIds = new Set<string>();
 
     for (const slot of slotsToGenerate) {

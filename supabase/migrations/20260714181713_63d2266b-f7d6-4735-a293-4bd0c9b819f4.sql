@@ -1,0 +1,2 @@
+ALTER TABLE public.focus_recommendations DROP CONSTRAINT focus_recommendations_slot_check;
+ALTER TABLE public.focus_recommendations ADD CONSTRAINT focus_recommendations_slot_check CHECK (slot = ANY (ARRAY['right_now'::text, 'later_today'::text, 'this_afternoon'::text, 'tonight'::text]));

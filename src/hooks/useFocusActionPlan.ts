@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 
-export type FocusSlot = "right_now" | "later_today" | "tonight";
+export type FocusSlot = "right_now" | "later_today" | "this_afternoon" | "tonight";
 
 export interface FocusRecommendation {
   id: string;
@@ -23,7 +23,7 @@ interface State {
   generating: boolean;
 }
 
-const SLOT_ORDER: FocusSlot[] = ["right_now", "later_today", "tonight"];
+const SLOT_ORDER: FocusSlot[] = ["right_now", "later_today", "this_afternoon", "tonight"];
 
 function sortRecs(rows: FocusRecommendation[]): FocusRecommendation[] {
   return [...rows].sort(
@@ -54,7 +54,7 @@ export function useFocusActionPlan() {
       .eq("focus_date", today);
 
     const rows = ((data as any) ?? []) as FocusRecommendation[];
-    if (rows.length >= 3) {
+    if (rows.length >= SLOT_ORDER.length) {
       setState({ data: sortRecs(rows), loading: false, generating: false });
       return;
     }

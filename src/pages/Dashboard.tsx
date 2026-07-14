@@ -27,7 +27,7 @@ import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
 import { AppTour } from '@/components/onboarding/AppTour';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
-import { RealLifeFocusCard } from '@/components/dashboard/RealLifeFocusCard';
+
 import { TheralinkNoticeCard } from '@/components/dashboard/TheralinkNoticeCard';
 import { TheraProactiveNudge } from '@/components/dashboard/TheraProactiveNudge';
 import { TheraOpenerCard } from '@/components/dashboard/TheraOpenerCard';
@@ -218,7 +218,6 @@ export default function Dashboard() {
                   </PageErrorBoundary>
                 )}
                 <YourPathTodayCard />
-                <RealLifeFocusCard />
               </div>
 
               <SavedPathCard />
