@@ -266,32 +266,32 @@ export default function TherapistOnboarding() {
   // Autosave when leaving a step (best-effort, silent).
   const autosave = async () => {
     if (!user) return;
-    const finalModality = modality === 'Other' ? modalityOther.trim() : modality;
+    const finalModality = modality === 'Other' ? t(modalityOther) : modality;
     const payload: Record<string, any> = {};
     if (step >= 1) Object.assign(payload, {
       intent_role: 'therapist',
-      nickname: name.trim() || undefined,
+      nickname: t(name) || undefined,
       professional_title: title || undefined,
       practice_modality: finalModality || undefined,
       current_client_count: clientCount !== '' ? Number(clientCount) : undefined,
       between_session_challenges: challenges.length
-        ? challenges.map((c) => (c === 'Other' ? challengeOther.trim() : c))
+        ? challenges.map((c) => (c === 'Other' ? t(challengeOther) : c))
         : undefined,
       referral_source: referral || undefined,
     });
     if (step >= 2) Object.assign(payload, {
-      accreditation_body: accreditationBody.trim() || undefined,
-      accreditation_number: accreditationNumber.trim() || undefined,
+      accreditation_body: t(accreditationBody) || undefined,
+      accreditation_number: t(accreditationNumber) || undefined,
       discoverable_show_accreditation: showAccreditation,
       public_years_experience: yearsExperience ? Number(yearsExperience) : undefined,
       public_qualifications: qualifications,
     });
     if (step >= 3) Object.assign(payload, {
-      public_display_name: displayName.trim() || undefined,
-      public_pronouns: pronouns.trim() || undefined,
-      public_modality: publicModality.trim() || undefined,
-      public_region: publicRegion.trim() || undefined,
-      public_bio: publicBio.trim() || undefined,
+      public_display_name: t(displayName) || undefined,
+      public_pronouns: t(pronouns) || undefined,
+      public_modality: t(publicModality) || undefined,
+      public_region: t(publicRegion) || undefined,
+      public_bio: t(publicBio) || undefined,
       public_photo_url: photoUrl || undefined,
       public_languages: languages.length ? languages : undefined,
       public_focus_areas: focusAreas.length ? focusAreas : undefined,
@@ -303,35 +303,35 @@ export default function TherapistOnboarding() {
       public_accepting_clients: acceptingClients,
     });
     if (step >= 4) Object.assign(payload, {
-      education_details: educationDetails.trim() || undefined,
-      additional_certifications: additionalCertifications.trim() || undefined,
-      professional_memberships: professionalMemberships.trim() || undefined,
+      education_details: t(educationDetails) || undefined,
+      additional_certifications: t(additionalCertifications) || undefined,
+      professional_memberships: t(professionalMemberships) || undefined,
     });
     if (step >= 5) Object.assign(payload, {
-      intro_video_url: introVideoUrl.trim() || undefined,
-      profile_banner_url: profileBannerUrl.trim() || undefined,
-      practice_website: practiceWebsite.trim() || undefined,
+      intro_video_url: t(introVideoUrl) || undefined,
+      profile_banner_url: t(profileBannerUrl) || undefined,
+      practice_website: t(practiceWebsite) || undefined,
       social_links: (socialLinks.linkedin || socialLinks.instagram || socialLinks.twitter) ? socialLinks : undefined,
     });
     if (step >= 6) Object.assign(payload, {
-      office_address: officeAddress.trim() || undefined,
-      insurance_accepted: insuranceAccepted.trim() || undefined,
+      office_address: t(officeAddress) || undefined,
+      insurance_accepted: t(insuranceAccepted) || undefined,
       session_length_minutes: sessionLengthMinutes ? Number(sessionLengthMinutes) : undefined,
-      cancellation_policy: cancellationPolicy.trim() || undefined,
+      cancellation_policy: t(cancellationPolicy) || undefined,
       evening_weekend_availability: eveningWeekendAvailability,
-      accessibility_info: accessibilityInfo.trim() || undefined,
-      avg_response_time: avgResponseTime.trim() || undefined,
+      accessibility_info: t(accessibilityInfo) || undefined,
+      avg_response_time: t(avgResponseTime) || undefined,
       free_consultation: freeConsultation,
     });
     if (step >= 7) Object.assign(payload, {
-      welcome_message: welcomeMessage.trim() || undefined,
-      first_session_expectations: firstSessionExpectations.trim() || undefined,
-      treatment_philosophy: treatmentPhilosophy.trim() || undefined,
+      welcome_message: t(welcomeMessage) || undefined,
+      first_session_expectations: t(firstSessionExpectations) || undefined,
+      treatment_philosophy: t(treatmentPhilosophy) || undefined,
     });
     if (step >= 8) Object.assign(payload, {
       lgbtq_affirming: lgbtqAffirming,
       faith_based: faithBased,
-      cultural_expertise: culturalExpertise.trim() || undefined,
+      cultural_expertise: t(culturalExpertise) || undefined,
     });
     // Strip undefined keys so we don't overwrite existing values with null.
     Object.keys(payload).forEach((k) => payload[k] === undefined && delete payload[k]);
@@ -354,21 +354,21 @@ export default function TherapistOnboarding() {
     if (!user) return;
     setSubmitting(true);
     try {
-      const finalModality = modality === 'Other' ? modalityOther.trim() : modality;
+      const finalModality = modality === 'Other' ? t(modalityOther) : modality;
       const yrs = parseInt(yearsExperience, 10);
       const fee = parseFloat(feeAmount);
       const update: Record<string, any> = {
         intent_role: 'therapist',
-        nickname: name.trim(),
+        nickname: t(name),
         professional_title: title,
         practice_modality: finalModality,
         current_client_count: Number(clientCount),
-        between_session_challenges: challenges.map((c) => (c === 'Other' ? challengeOther.trim() : c)),
+        between_session_challenges: challenges.map((c) => (c === 'Other' ? t(challengeOther) : c)),
         referral_source: referral,
         onboarding_completed: true,
         // Credentials
-        accreditation_body: accreditationBody.trim(),
-        accreditation_number: accreditationNumber.trim(),
+        accreditation_body: t(accreditationBody),
+        accreditation_number: t(accreditationNumber),
         discoverable_show_accreditation: showAccreditation,
         public_qualifications: qualifications,
         public_years_experience: Number.isFinite(yrs) && yrs >= 0 ? yrs : null,
@@ -377,11 +377,11 @@ export default function TherapistOnboarding() {
         discoverable_status: 'pending',
         discoverable_submitted_at: new Date().toISOString(),
         discoverable_rejection_reason: null,
-        public_display_name: displayName.trim(),
-        public_pronouns: pronouns.trim() || null,
-        public_modality: publicModality.trim(),
-        public_region: publicRegion.trim(),
-        public_bio: publicBio.trim(),
+        public_display_name: t(displayName),
+        public_pronouns: t(pronouns) || null,
+        public_modality: t(publicModality),
+        public_region: t(publicRegion),
+        public_bio: t(publicBio),
         public_photo_url: photoUrl,
         public_languages: languages,
         public_focus_areas: focusAreas,
@@ -392,27 +392,27 @@ export default function TherapistOnboarding() {
         public_availability: availability,
         public_accepting_clients: acceptingClients,
         // Optional milestones
-        education_details: educationDetails.trim() || null,
-        additional_certifications: additionalCertifications.trim() || null,
-        professional_memberships: professionalMemberships.trim() || null,
-        intro_video_url: introVideoUrl.trim() || null,
-        profile_banner_url: profileBannerUrl.trim() || null,
-        practice_website: practiceWebsite.trim() || null,
+        education_details: t(educationDetails) || null,
+        additional_certifications: t(additionalCertifications) || null,
+        professional_memberships: t(professionalMemberships) || null,
+        intro_video_url: t(introVideoUrl) || null,
+        profile_banner_url: t(profileBannerUrl) || null,
+        practice_website: t(practiceWebsite) || null,
         social_links: (socialLinks.linkedin || socialLinks.instagram || socialLinks.twitter) ? socialLinks : null,
-        office_address: officeAddress.trim() || null,
-        insurance_accepted: insuranceAccepted.trim() || null,
+        office_address: t(officeAddress) || null,
+        insurance_accepted: t(insuranceAccepted) || null,
         session_length_minutes: sessionLengthMinutes ? Number(sessionLengthMinutes) : null,
-        cancellation_policy: cancellationPolicy.trim() || null,
+        cancellation_policy: t(cancellationPolicy) || null,
         evening_weekend_availability: eveningWeekendAvailability,
-        accessibility_info: accessibilityInfo.trim() || null,
-        avg_response_time: avgResponseTime.trim() || null,
+        accessibility_info: t(accessibilityInfo) || null,
+        avg_response_time: t(avgResponseTime) || null,
         free_consultation: freeConsultation,
-        welcome_message: welcomeMessage.trim() || null,
-        first_session_expectations: firstSessionExpectations.trim() || null,
-        treatment_philosophy: treatmentPhilosophy.trim() || null,
+        welcome_message: t(welcomeMessage) || null,
+        first_session_expectations: t(firstSessionExpectations) || null,
+        treatment_philosophy: t(treatmentPhilosophy) || null,
         lgbtq_affirming: lgbtqAffirming,
         faith_based: faithBased,
-        cultural_expertise: culturalExpertise.trim() || null,
+        cultural_expertise: t(culturalExpertise) || null,
       };
       const { error } = await supabase.from('profiles').update(update as any).eq('id', user.id);
       if (error) throw error;
@@ -425,13 +425,13 @@ export default function TherapistOnboarding() {
         reviewed_at: null,
         reviewed_by: null,
         rejection_reason: null,
-        full_name: name.trim() || displayName.trim() || null,
+        full_name: t(name) || t(displayName) || null,
         professional_title: title || null,
-        license_type: accreditationBody.trim() || null,
-        license_number: accreditationNumber.trim() || null,
+        license_type: t(accreditationBody) || null,
+        license_number: t(accreditationNumber) || null,
         years_experience: Number.isFinite(yrs) && yrs >= 0 ? yrs : null,
         specialties: focusAreas ?? [],
-        bio: publicBio.trim() || null,
+        bio: t(publicBio) || null,
         hourly_rate: Number.isFinite(fee) && fee >= 0 ? fee : null,
         currency: Number.isFinite(fee) && fee >= 0 ? feeCurrency : null,
       };
