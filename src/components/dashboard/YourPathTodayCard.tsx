@@ -353,25 +353,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </button>
       )}
 
-      {/* Chosen because */}
-      {chosenBecause.length > 0 && (
-        <div
-          className="rounded-xl px-3 py-2.5 mb-3"
-          style={{ background: 'rgba(74,124,106,0.05)', border: '1px solid rgba(74,124,106,0.14)' }}
-        >
-          <p className="text-[11px] uppercase tracking-wider font-semibold mb-1.5" style={{ color: SAGE }}>
-            Chosen because
-          </p>
-          <ul className="space-y-0.5">
-            {chosenBecause.map((b, i) => (
-              <li key={i} className="text-[12.5px] text-foreground/85 leading-snug flex gap-1.5">
-                <span aria-hidden style={{ color: SAGE }}>•</span>
-                <span>{b}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
 
       {/* Progress */}
       {totalActions > 0 && (
