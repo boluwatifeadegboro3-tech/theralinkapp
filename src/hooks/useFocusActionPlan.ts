@@ -23,7 +23,7 @@ interface State {
   generating: boolean;
 }
 
-const SLOT_ORDER: FocusSlot[] = ["right_now", "later_today", "tonight"];
+const SLOT_ORDER: FocusSlot[] = ["right_now", "later_today", "this_afternoon", "tonight"];
 
 function sortRecs(rows: FocusRecommendation[]): FocusRecommendation[] {
   return [...rows].sort(
