@@ -132,6 +132,13 @@ export function FirstClientGuide({
             {isInviting ? 'Sending invite…' : 'Send invite'}
           </Button>
 
+          <div className="pt-3 border-t">
+            <p className="text-xs font-medium mb-2 text-center text-muted-foreground uppercase tracking-wide">
+              Or share a link
+            </p>
+            <TherapistInviteLinkCard variant="plain" />
+          </div>
+
           <button
             type="button"
             onClick={handleSkip}
