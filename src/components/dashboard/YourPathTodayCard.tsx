@@ -236,50 +236,22 @@ function CarryingStage({
   );
 }
 
-/* -------------------------- Stage B: Path -------------------------- */
+/* -------------------------- Stage B: Path (unified) -------------------------- */
 
-const WHEN_ICONS: Record<FocusStepWhen, JSX.Element> = {
-  'Right now': <Sunrise className="h-4 w-4" />,
-  'Later today': <Sun className="h-4 w-4" />,
-  Tonight: <Moon className="h-4 w-4" />,
+const SLOT_META: Record<FocusSlot, { label: string; icon: JSX.Element }> = {
+  right_now: { label: 'Right now', icon: <Sunrise className="h-4 w-4" /> },
+  later_today: { label: 'Later today', icon: <Sun className="h-4 w-4" /> },
+  this_afternoon: { label: 'This afternoon', icon: <CloudSun className="h-4 w-4" /> },
+  tonight: { label: 'Tonight', icon: <Moon className="h-4 w-4" /> },
 };
 
-function completionKey(date: string) {
-  return `theralink:focus-completed:${date}`;
-}
-
-function loadCompleted(date: string): Set<number> {
-  if (typeof window === 'undefined') return new Set();
-  try {
-    const raw = window.localStorage.getItem(completionKey(date));
-    if (!raw) return new Set();
-    const arr = JSON.parse(raw);
-    return new Set(Array.isArray(arr) ? arr.filter((n: any) => typeof n === 'number') : []);
-  } catch {
-    return new Set();
-  }
-}
-
-function saveCompleted(date: string, set: Set<number>) {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(completionKey(date), JSON.stringify([...set]));
-  } catch {
-    /* ignore */
-  }
-}
-
-const WHEN_TO_SLOT: Record<FocusStepWhen, 'right_now' | 'later_today' | 'tonight'> = {
-  'Right now': 'right_now',
-  'Later today': 'later_today',
-  'Tonight': 'tonight',
-};
+const SLOT_ORDER: FocusSlot[] = ['right_now', 'later_today', 'this_afternoon', 'tonight'];
 
 function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const navigate = useNavigate();
-  const { focus, loading, completeStep } = useTodaysDailyFocus();
+  const { focus, loading: focusLoading } = useTodaysDailyFocus();
+  const { data: recs, loading: recsLoading, generating, complete, skip, save, swap } = useFocusActionPlan();
   const { ids: carryingIds, customEntries: carryingCustom } = useFocusAreas();
-  const focusDate = focus?.focus_date ?? new Date().toISOString().slice(0, 10);
 
   const carryingLabels = useMemo(() => {
     const labels: string[] = [];
@@ -292,61 +264,41 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     return Array.from(new Set(labels));
   }, [carryingIds, carryingCustom]);
 
-  // Completion state comes from the server (focus.completions), with a
-  // localStorage fallback for offline / pre-sync scenarios.
-  const serverCompletedSlots = useMemo(
-    () => new Set((focus?.completions ?? []).map((c) => c.slot)),
-    [focus?.completions],
+  // "Chosen because" bullets — derived from the focus insight layer +
+  // whatever unique reasons the action library attached to individual slots.
+  const chosenBecause = useMemo(() => {
+    const bullets: string[] = [];
+    if (focus?.pattern_line) bullets.push(focus.pattern_line);
+    if (focus?.carry_context?.continuity_note) bullets.push(focus.carry_context.continuity_note);
+    if (carryingLabels.length > 0) {
+      bullets.push(`you're carrying ${carryingLabels.slice(0, 3).join(', ').toLowerCase()}`);
+    }
+    const seen = new Set(bullets.map((b) => b.toLowerCase()));
+    for (const r of recs) {
+      if (!r.reason) continue;
+      const key = r.reason.toLowerCase();
+      if (!seen.has(key)) {
+        bullets.push(r.reason);
+        seen.add(key);
+      }
+      if (bullets.length >= 4) break;
+    }
+    return bullets.slice(0, 4);
+  }, [focus?.pattern_line, focus?.carry_context?.continuity_note, carryingLabels, recs]);
+
+  const bySlot = useMemo(() => {
+    const map: Partial<Record<FocusSlot, FocusRecommendation>> = {};
+    for (const r of recs) if (!map[r.slot]) map[r.slot] = r;
+    return map;
+  }, [recs]);
+
+  const visibleSlots = SLOT_ORDER.filter((s) => bySlot[s]);
+  const totalActions = visibleSlots.length;
+  const doneCount = visibleSlots.reduce(
+    (n, s) => (bySlot[s]?.status === 'completed' ? n + 1 : n),
+    0,
   );
-
-  const [localCompleted, setLocalCompleted] = useState<Set<number>>(() => loadCompleted(focusDate));
-  useEffect(() => {
-    setLocalCompleted(loadCompleted(focusDate));
-  }, [focusDate]);
-
-  const isDone = (idx: number, when: FocusStepWhen) =>
-    serverCompletedSlots.has(WHEN_TO_SLOT[when]) || localCompleted.has(idx);
-
-  const markComplete = (idx: number, when: FocusStepWhen, tool: FocusStep['tool']) => {
-    // Local fallback so offline / slow-network users still see the tick.
-    setLocalCompleted((prev) => {
-      if (prev.has(idx)) return prev;
-      const next = new Set(prev);
-      next.add(idx);
-      saveCompleted(focusDate, next);
-      return next;
-    });
-    void completeStep({ slot: WHEN_TO_SLOT[when], tool_used: tool });
-  };
-
-  const steps = focus?.steps ?? [];
-  const doneCount = steps.reduce((n, s, i) => (isDone(i, s.when) ? n + 1 : n), 0);
-  const allDone = steps.length === 3 && doneCount >= 3;
-
-  if (allDone) {
-    return (
-      <motion.div
-        key="done"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.3 }}
-        className="flex items-center gap-3 rounded-xl px-3 py-3"
-        style={{ background: 'rgba(74,124,106,0.08)', border: '1px solid rgba(74,124,106,0.18)' }}
-      >
-        <span
-          className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
-          style={{ background: SAGE }}
-        >
-          <Check className="h-4 w-4 text-primary-foreground" />
-        </span>
-        <p className="text-sm leading-snug text-foreground">
-          {COMPLETED_COPY}
-        </p>
-      </motion.div>
-    );
-  }
-
+  const allDone = totalActions > 0 && doneCount >= totalActions;
 
   return (
     <motion.div
@@ -355,48 +307,35 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       exit={{ opacity: 0, y: -6 }}
       transition={{ duration: 0.25 }}
     >
-      <div className="flex items-start justify-between gap-3 mb-3">
-        <div className="flex items-center gap-3 min-w-0">
-          <div
-            className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
-            style={{ background: 'rgba(74,124,106,0.10)' }}
-          >
-            <TheralinkLogo size="sm" />
-          </div>
-          <div className="min-w-0">
-            <p className="eyebrow" style={{ color: SAGE }}>Today's Focus</p>
-            <h3 className="font-display font-light text-lg leading-tight text-foreground">
-              <em className="not-italic italic" style={{ color: SAGE }}>
-                {focus?.theme || (loading ? 'Shaping today for you…' : 'Coming back to yourself today')}
-              </em>
-            </h3>
-            {focus?.opening_line && (
-              <p className="text-[13px] mt-1.5 leading-snug text-muted-foreground">
-                {focus.opening_line}
-              </p>
-            )}
-            {focus?.pattern_line && (
-              <p className="text-[12px] mt-1 leading-snug italic" style={{ color: SAGE }}>
-                {focus.pattern_line}
-              </p>
-            )}
-            {focus?.carry_context?.continuity_note && (
-              <p className="text-[12px] mt-1 leading-snug italic" style={{ color: SAGE }}>
-                {focus.carry_context.continuity_note}
-              </p>
-            )}
-
-          </div>
+      {/* Header: theme + compassionate opener */}
+      <div className="flex items-start gap-3 mb-3">
+        <div
+          className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+          style={{ background: 'rgba(74,124,106,0.10)' }}
+        >
+          <TheralinkLogo size="sm" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="eyebrow" style={{ color: SAGE }}>Today's Focus</p>
+          <h3 className="font-display font-light text-lg leading-tight text-foreground">
+            <em className="not-italic italic" style={{ color: SAGE }}>
+              {focus?.theme || (focusLoading ? 'Shaping today for you…' : 'Coming back to yourself today')}
+            </em>
+          </h3>
+          {focus?.opening_line && (
+            <p className="text-[13px] mt-1.5 leading-snug text-muted-foreground">
+              {focus.opening_line}
+            </p>
+          )}
         </div>
       </div>
 
-
+      {/* Carrying chips (editable) */}
       {carryingLabels.length > 0 && (
         <button
           type="button"
           onClick={onEditLifeContext}
           className="w-full flex flex-wrap items-center gap-1.5 mb-3 rounded-lg px-2 py-1.5 -mx-2 text-left transition-colors"
-          style={{ background: 'transparent' }}
           aria-label="Update what you are carrying"
         >
           <span className="text-[11px] uppercase tracking-wider font-semibold mr-1" style={{ color: SAGE }}>
@@ -414,73 +353,174 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </button>
       )}
 
+      {/* Chosen because */}
+      {chosenBecause.length > 0 && (
+        <div
+          className="rounded-xl px-3 py-2.5 mb-3"
+          style={{ background: 'rgba(74,124,106,0.05)', border: '1px solid rgba(74,124,106,0.14)' }}
+        >
+          <p className="text-[11px] uppercase tracking-wider font-semibold mb-1.5" style={{ color: SAGE }}>
+            Chosen because
+          </p>
+          <ul className="space-y-0.5">
+            {chosenBecause.map((b, i) => (
+              <li key={i} className="text-[12.5px] text-foreground/85 leading-snug flex gap-1.5">
+                <span aria-hidden style={{ color: SAGE }}>•</span>
+                <span>{b}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
+      {/* Progress */}
+      {totalActions > 0 && (
+        <div className="flex items-center justify-between mb-2.5">
+          <p className="text-[12px] font-medium text-foreground/80">
+            Progress · <span style={{ color: SAGE }}>{doneCount}/{totalActions}</span> actions
+          </p>
+          {generating && <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" />}
+        </div>
+      )}
 
+      {allDone && (
+        <div
+          className="flex items-center gap-3 rounded-xl px-3 py-3 mb-2"
+          style={{ background: 'rgba(74,124,106,0.08)', border: '1px solid rgba(74,124,106,0.18)' }}
+        >
+          <span
+            className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
+            style={{ background: SAGE }}
+          >
+            <Check className="h-4 w-4 text-primary-foreground" />
+          </span>
+          <p className="text-sm leading-snug text-foreground">{COMPLETED_COPY}</p>
+        </div>
+      )}
 
+      {/* Action slots */}
       <ul className="space-y-2">
-        {steps.map((s, idx) => {
-          const done = isDone(idx, s.when);
-          const safeTool = coerceTool(s.instruction, s.tool);
-          const rawRoute = TOOL_ROUTE[safeTool];
-          // Never render a dead row: if the tool routes to "none", fall back to journal.
-          const canonicalRoute = !rawRoute || rawRoute === 'none' ? '/journal/new' : rawRoute;
-          const hasRoute = true;
-          return (
-            <li key={`${s.when}-${idx}`}>
-              <button
-                type="button"
-                onClick={() => {
-                  markComplete(idx, s.when, safeTool);
-                  // Pass slot context to Thera so the chat opens continuing this focus step.
-                  if (safeTool === 'thera_ai') {
-                    const slotKey = s.when === 'Right now'
-                      ? 'right_now'
-                      : s.when === 'Later today'
-                        ? 'later_today'
-                        : 'tonight';
-                    navigate(`${canonicalRoute}?from=${slotKey}`);
-                  } else {
-                    navigate(canonicalRoute);
-                  }
-                }}
-
-                className="tap w-full flex items-center gap-3 text-left rounded-xl px-3 py-3 transition-colors"
+        <AnimatePresence initial={false}>
+          {visibleSlots.map((slot) => {
+            const r = bySlot[slot]!;
+            const meta = SLOT_META[slot];
+            const done = r.status === 'completed';
+            const skipped = r.status === 'skipped';
+            const saved = r.status === 'saved';
+            return (
+              <motion.li
+                key={r.id}
+                layout
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.2 }}
+                className="rounded-xl px-3 py-3"
                 style={{
-                  background: done
-                    ? 'rgba(74,124,106,0.05)'
-                    : 'rgba(74,124,106,0.08)',
-                  border: '1px solid rgba(74,124,106,0.16)',
+                  background: done ? 'rgba(74,124,106,0.05)' : 'rgba(74,124,106,0.08)',
+                  border: `1px solid ${done ? 'rgba(74,124,106,0.35)' : 'rgba(74,124,106,0.16)'}`,
+                  opacity: skipped ? 0.6 : 1,
                 }}
               >
-                <span
-                  className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-                  style={{ background: done ? SAGE : 'rgba(74,124,106,0.14)', color: done ? '#f7f4ef' : SAGE }}
-                >
-                  {done ? <Check className="h-4 w-4" /> : WHEN_ICONS[s.when]}
-                </span>
-                <span className="flex-1 min-w-0">
-                  <span className="block text-[11px] uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
-                    {s.when}
-                  </span>
+                <div className="flex items-start gap-3">
                   <span
-                    className={`block text-sm font-medium leading-snug text-foreground ${
-                      done ? 'opacity-60 line-through' : ''
-                    }`}
+                    className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
+                    style={{
+                      background: done ? SAGE : 'rgba(74,124,106,0.14)',
+                      color: done ? '#f7f4ef' : SAGE,
+                    }}
                   >
-                    {s.instruction}
+                    {done ? <Check className="h-4 w-4" /> : meta.icon}
                   </span>
-                  <span className="block text-[11.5px] mt-0.5 text-muted-foreground">
-                    {done ? 'Done' : TOOL_SUBLINE[safeTool] ?? 'Opens a tool'}
-                  </span>
-                </span>
-                {!done && hasRoute && (
-                  <ArrowRight className="h-4 w-4 shrink-0" style={{ color: SAGE, opacity: 0.6 }} />
-                )}
-              </button>
-            </li>
-          );
-        })}
-        {loading && steps.length === 0 && (
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
+                      {meta.label}
+                    </p>
+                    <p
+                      className={`text-sm font-medium leading-snug text-foreground ${
+                        done ? 'opacity-60 line-through' : ''
+                      }`}
+                    >
+                      {r.title}
+                    </p>
+                    {r.body && !done && (
+                      <p className="text-[12.5px] mt-0.5 text-foreground/75 leading-snug">{r.body}</p>
+                    )}
+                  </div>
+                </div>
+
+                {/* Action row */}
+                <div className="flex items-center gap-1.5 mt-2.5 flex-wrap pl-12">
+                  {!done && !skipped && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => complete(r.id)}
+                        className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-medium"
+                        style={{ background: SAGE, color: '#fff' }}
+                      >
+                        <Check className="h-3 w-3" /> Done
+                      </button>
+                      {r.route && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            complete(r.id);
+                            navigate(r.route!);
+                          }}
+                          className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-medium border"
+                          style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
+                        >
+                          Open <ArrowRight className="h-3 w-3" />
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => skip(r.id)}
+                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[12px] text-muted-foreground hover:text-foreground"
+                      >
+                        <X className="h-3 w-3" /> Skip
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => swap(r.slot)}
+                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[12px] text-muted-foreground hover:text-foreground"
+                      >
+                        <RefreshCw className="h-3 w-3" /> Swap
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => save(r.id)}
+                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[12px] text-muted-foreground hover:text-foreground"
+                      >
+                        <Bookmark className="h-3 w-3" /> Save
+                      </button>
+                    </>
+                  )}
+                  {done && (
+                    <span className="inline-flex items-center gap-1 text-[12px]" style={{ color: SAGE }}>
+                      <Check className="h-3 w-3" /> Completed
+                    </span>
+                  )}
+                  {skipped && (
+                    <button
+                      type="button"
+                      onClick={() => swap(r.slot)}
+                      className="inline-flex items-center gap-1 text-[12px] text-muted-foreground hover:text-foreground"
+                    >
+                      <RefreshCw className="h-3 w-3" /> Try a different one
+                    </button>
+                  )}
+                  {saved && !done && (
+                    <span className="text-[12px] text-muted-foreground">Saved for later</span>
+                  )}
+                </div>
+              </motion.li>
+            );
+          })}
+        </AnimatePresence>
+
+        {recsLoading && visibleSlots.length === 0 && (
           <li
             className="rounded-xl px-3 py-4 text-center text-xs text-muted-foreground"
             style={{ background: 'rgba(74,124,106,0.05)', border: '1px solid rgba(74,124,106,0.14)' }}
@@ -500,8 +540,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           <Pencil className="h-3.5 w-3.5" /> Update what I'm carrying
         </button>
       </div>
-
     </motion.div>
   );
 }
+
 
