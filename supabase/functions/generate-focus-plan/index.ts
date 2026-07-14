@@ -70,6 +70,7 @@ const TAG_TO_TRIGGER: Record<string, string[]> = {
 };
 
 function pickSlotBands(slot: Slot): string[] {
+  if (slot === "this_afternoon") return ["this_afternoon", "later_today", "any"];
   return [slot, "any"];
 }
 
