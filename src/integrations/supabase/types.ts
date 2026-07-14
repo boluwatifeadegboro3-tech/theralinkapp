@@ -1559,6 +1559,122 @@ export type Database = {
         }
         Relationships: []
       }
+      focus_action_library: {
+        Row: {
+          body: string
+          category: string
+          created_at: string
+          duration_min: number | null
+          evidence_tag: string | null
+          id: string
+          intensity: number
+          is_active: boolean
+          route: string | null
+          time_bands: string[]
+          title: string
+          triggers: string[]
+          updated_at: string
+          weight: number
+        }
+        Insert: {
+          body: string
+          category: string
+          created_at?: string
+          duration_min?: number | null
+          evidence_tag?: string | null
+          id?: string
+          intensity?: number
+          is_active?: boolean
+          route?: string | null
+          time_bands?: string[]
+          title: string
+          triggers?: string[]
+          updated_at?: string
+          weight?: number
+        }
+        Update: {
+          body?: string
+          category?: string
+          created_at?: string
+          duration_min?: number | null
+          evidence_tag?: string | null
+          id?: string
+          intensity?: number
+          is_active?: boolean
+          route?: string | null
+          time_bands?: string[]
+          title?: string
+          triggers?: string[]
+          updated_at?: string
+          weight?: number
+        }
+        Relationships: []
+      }
+      focus_recommendations: {
+        Row: {
+          action_id: string | null
+          body: string
+          category: string | null
+          completed_at: string | null
+          created_at: string
+          focus_date: string
+          id: string
+          note: string | null
+          rating: number | null
+          reason: string | null
+          route: string | null
+          slot: string
+          status: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          action_id?: string | null
+          body: string
+          category?: string | null
+          completed_at?: string | null
+          created_at?: string
+          focus_date?: string
+          id?: string
+          note?: string | null
+          rating?: number | null
+          reason?: string | null
+          route?: string | null
+          slot: string
+          status?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          action_id?: string | null
+          body?: string
+          category?: string | null
+          completed_at?: string | null
+          created_at?: string
+          focus_date?: string
+          id?: string
+          note?: string | null
+          rating?: number | null
+          reason?: string | null
+          route?: string | null
+          slot?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "focus_recommendations_action_id_fkey"
+            columns: ["action_id"]
+            isOneToOne: false
+            referencedRelation: "focus_action_library"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       known_devices: {
         Row: {
           device_hash: string
