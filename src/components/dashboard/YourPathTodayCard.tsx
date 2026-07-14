@@ -148,10 +148,16 @@ function CarryingStage({
         .eq('id', user.id);
       if (error) throw error;
 
-      // Fire-and-forget: regenerate today's focus server-side immediately so
-      // the path stage shows fresh content without waiting on cache staleness.
+      // Fire-and-forget: regenerate today's focus + action plan so the path
+      // stage shows fresh content reflecting the updated carrying tags
+      // (including any free-text "Something else" the user typed).
       supabase.functions
         .invoke('generate-todays-focus', { body: { force: true } })
+        .catch(() => { /* hook will retry on mount */ });
+      supabase.functions
+        .invoke('generate-focus-plan', {
+          body: { force: true, custom_text: customs[0] },
+        })
         .catch(() => { /* hook will retry on mount */ });
       try { window.dispatchEvent(new CustomEvent('theralink:life-context-saved')); } catch {}
 
