@@ -258,6 +258,11 @@ export default function TherapistOnboarding() {
     return true;
   }, [step, step1Valid, step2Valid, step3Valid]);
 
+  // Coerce potentially non-string hydrated values before calling string methods,
+  // so a stray null/number from `profiles` can't crash Submit or autosave.
+  const s = (v: unknown): string => (typeof v === 'string' ? v : v == null ? '' : String(v));
+  const t = (v: unknown): string => s(v).trim();
+
   // Autosave when leaving a step (best-effort, silent).
   const autosave = async () => {
     if (!user) return;
