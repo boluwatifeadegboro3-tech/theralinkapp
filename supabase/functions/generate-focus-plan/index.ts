@@ -228,7 +228,7 @@ Deno.serve(async (req) => {
     const slotsToGenerate: Slot[] = swapSlot ? [swapSlot] : SLOTS;
 
     // If not forcing, keep existing rows for non-target slots
-    let existingBySlot: Record<Slot, any> = { right_now: null, later_today: null, tonight: null };
+    let existingBySlot: Record<Slot, any> = { right_now: null, later_today: null, this_afternoon: null, tonight: null };
     if (!force || swapSlot) {
       const { data: existingRows } = await admin
         .from("focus_recommendations")
@@ -241,7 +241,7 @@ Deno.serve(async (req) => {
     }
 
     // Score once per slot; pick top action; exclude picks from same-day duplicates
-    const chosen: Record<Slot, LibraryAction | null> = { right_now: null, later_today: null, tonight: null };
+    const chosen: Record<Slot, LibraryAction | null> = { right_now: null, later_today: null, this_afternoon: null, tonight: null };
     const dayPickIds = new Set<string>();
 
     for (const slot of slotsToGenerate) {
