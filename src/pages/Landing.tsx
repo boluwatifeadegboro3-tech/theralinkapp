@@ -49,8 +49,6 @@ function ClientView() {
 
 export default function Landing() {
   usePageMeta(PAGE_META.landing);
-  const { user, loading } = useAuth();
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [audience, setAudience] = useState<Audience>('client');
 
@@ -83,17 +81,6 @@ export default function Landing() {
     }
   }, [searchParams]);
 
-  useEffect(() => {
-    if (!loading && user) navigate('/dashboard');
-  }, [user, loading, navigate]);
-
-  if (loading || user) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <SplashScreen />
-      </div>
-    );
-  }
 
   return (
     <div className="landing-theme min-h-screen flex flex-col">
