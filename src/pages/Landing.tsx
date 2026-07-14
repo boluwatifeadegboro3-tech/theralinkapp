@@ -1,7 +1,5 @@
-import { SplashScreen } from '@/components/SplashScreen';
 import { useState, useEffect, lazy, Suspense } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { useAuth } from '@/lib/auth';
+import { Link, useSearchParams } from 'react-router-dom';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { LazySection } from '@/components/LazySection';
