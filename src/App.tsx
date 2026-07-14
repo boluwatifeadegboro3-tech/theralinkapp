@@ -9,6 +9,7 @@ import { SplashScreen } from "@/components/SplashScreen";
 import { NavigationTracker } from "@/components/navigation/NavigationTracker";
 import { AddToHomeBanner } from "@/components/pwa/AddToHomeBanner";
 import { ResumeCheckInBanner } from "@/components/checkin/ResumeCheckInBanner";
+import { AuthenticatedRedirect } from "@/components/auth/AuthenticatedRedirect";
 import { useIsScrolling } from "@/hooks/useIsScrolling";
 
 
