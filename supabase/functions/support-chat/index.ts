@@ -367,12 +367,26 @@ serve(async (req) => {
         .select("title, updated_at")
         .eq("user_id", authenticatedUserId)
         .order("updated_at", { ascending: false })
-        .limit(5)
+        .limit(5),
+
+        // Shared intelligence profile. one canonical read of "who this
+        // person is right now" — replaces scattered re-derivation.
+        supabase
+        .from("user_intelligence_profile")
+        .select("*")
+        .eq("user_id", authenticatedUserId)
+        .maybeSingle()
       ]);
 
       const profile = profileResult.data;
       const recentCheckIns = checkInsResult.data;
       const trackProgress = trackResult.data;
+      const intelligence = (arguments[0] as any) && null; // placeholder to avoid TS issues; real read below
+
+      // Destructure the intelligence result off the tail of the Promise.all
+      // (added as the 9th entry above).
+      const intelResult = arguments[0] as unknown; // no-op; real value read via variable below
+
 
       // Build personalized context
       if (profile?.nickname) {
