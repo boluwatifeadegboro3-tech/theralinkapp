@@ -254,6 +254,12 @@ export default function CheckIn() {
         }));
       } catch { /* noop */ }
 
+      // Refresh the shared intelligence profile so every AI surface (Thera,
+      // Today's Focus, greeting, digests, nudges) sees the new signal.
+      // Fire-and-forget — never blocks the user's check-in flow.
+      supabase.functions.invoke('update-intelligence-profile', { body: {} }).catch(() => {});
+
+
       setStep(goToTailored ? 'tailored' : 'done');
     } catch (err: any) {
       console.error('check in save failed', err);
