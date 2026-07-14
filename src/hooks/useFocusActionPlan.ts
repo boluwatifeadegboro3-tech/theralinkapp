@@ -54,7 +54,7 @@ export function useFocusActionPlan() {
       .eq("focus_date", today);
 
     const rows = ((data as any) ?? []) as FocusRecommendation[];
-    if (rows.length >= 3) {
+    if (rows.length >= SLOT_ORDER.length) {
       setState({ data: sortRecs(rows), loading: false, generating: false });
       return;
     }
