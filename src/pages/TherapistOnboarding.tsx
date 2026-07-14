@@ -340,7 +340,7 @@ export default function TherapistOnboarding() {
   };
 
   const handleContinue = async () => {
-    await autosave();
+    try { await autosave(); } catch (e) { console.error('autosave failed', e); }
     setStep((s) => Math.min(TOTAL_STEPS, s + 1));
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
   };
