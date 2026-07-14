@@ -13,8 +13,8 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-type Slot = "right_now" | "later_today" | "tonight";
-const SLOTS: Slot[] = ["right_now", "later_today", "tonight"];
+type Slot = "right_now" | "later_today" | "this_afternoon" | "tonight";
+const SLOTS: Slot[] = ["right_now", "later_today", "this_afternoon", "tonight"];
 
 interface LibraryAction {
   id: string;
