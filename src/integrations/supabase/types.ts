@@ -5291,58 +5291,103 @@ export type Database = {
       user_intelligence_profile: {
         Row: {
           anxiety_triggers: Json
+          avg_energy_30d: number | null
+          avg_mood_30d: number | null
+          avg_sleep_30d: number | null
+          avg_stress_30d: number | null
+          carrying_snapshot: Json | null
+          checkin_count_30d: number | null
+          checkin_streak_days: number | null
           created_at: string
+          custom_focus_snapshot: Json | null
+          dominant_tags_30d: Json | null
           drains_when: Json
           energy_pattern: string | null
+          focus_completion_rate_14d: number | null
           frequent_people: Json
+          last_checkin_at: string | null
           last_rebuilt_at: string | null
+          mood_delta_7v14: number | null
           mood_trend_14d: string | null
           preferred_coping: Json
           recent_wins: Json
           signal_count: number
+          sleep_delta_3v7: number | null
           sleep_trend_14d: string | null
+          stress_delta_7v14: number | null
           stress_trend_14d: string | null
           struggle_windows: Json
           thrives_when: Json
           top_worries: Json
+          unused_strategies: Json | null
           updated_at: string
           user_id: string
         }
         Insert: {
           anxiety_triggers?: Json
+          avg_energy_30d?: number | null
+          avg_mood_30d?: number | null
+          avg_sleep_30d?: number | null
+          avg_stress_30d?: number | null
+          carrying_snapshot?: Json | null
+          checkin_count_30d?: number | null
+          checkin_streak_days?: number | null
           created_at?: string
+          custom_focus_snapshot?: Json | null
+          dominant_tags_30d?: Json | null
           drains_when?: Json
           energy_pattern?: string | null
+          focus_completion_rate_14d?: number | null
           frequent_people?: Json
+          last_checkin_at?: string | null
           last_rebuilt_at?: string | null
+          mood_delta_7v14?: number | null
           mood_trend_14d?: string | null
           preferred_coping?: Json
           recent_wins?: Json
           signal_count?: number
+          sleep_delta_3v7?: number | null
           sleep_trend_14d?: string | null
+          stress_delta_7v14?: number | null
           stress_trend_14d?: string | null
           struggle_windows?: Json
           thrives_when?: Json
           top_worries?: Json
+          unused_strategies?: Json | null
           updated_at?: string
           user_id: string
         }
         Update: {
           anxiety_triggers?: Json
+          avg_energy_30d?: number | null
+          avg_mood_30d?: number | null
+          avg_sleep_30d?: number | null
+          avg_stress_30d?: number | null
+          carrying_snapshot?: Json | null
+          checkin_count_30d?: number | null
+          checkin_streak_days?: number | null
           created_at?: string
+          custom_focus_snapshot?: Json | null
+          dominant_tags_30d?: Json | null
           drains_when?: Json
           energy_pattern?: string | null
+          focus_completion_rate_14d?: number | null
           frequent_people?: Json
+          last_checkin_at?: string | null
           last_rebuilt_at?: string | null
+          mood_delta_7v14?: number | null
           mood_trend_14d?: string | null
           preferred_coping?: Json
           recent_wins?: Json
           signal_count?: number
+          sleep_delta_3v7?: number | null
           sleep_trend_14d?: string | null
+          stress_delta_7v14?: number | null
           stress_trend_14d?: string | null
           struggle_windows?: Json
           thrives_when?: Json
           top_worries?: Json
+          unused_strategies?: Json | null
           updated_at?: string
           user_id?: string
         }
