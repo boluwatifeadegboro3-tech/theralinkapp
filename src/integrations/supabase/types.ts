@@ -6211,6 +6211,7 @@ export type Database = {
           therapist_verified: boolean
         }[]
       }
+      get_or_create_invite_token: { Args: never; Returns: string }
       get_org_license_safe: {
         Args: { p_org_id: string }
         Returns: {
@@ -6374,10 +6375,12 @@ export type Database = {
         }
         Returns: undefined
       }
+      resolve_invite_short_code: { Args: { p_code: string }; Returns: string }
       respond_to_therapist_invite: {
         Args: { _accept: boolean; _connection_id: string }
         Returns: undefined
       }
+      rotate_invite_token: { Args: never; Returns: string }
       seed_demo_client: { Args: { p_therapist_id: string }; Returns: string }
       therapist_can_view_client: {
         Args: { client_uuid: string; therapist_uuid: string }
