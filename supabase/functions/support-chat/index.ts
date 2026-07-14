@@ -292,7 +292,7 @@ serve(async (req) => {
     let userContext = "";
     try {
       // Parallelize all database queries for speed
-      const [profileResult, checkInsResult, trackResult, thoughtsResult, assessmentsResult, spiralsResult, toolUsageResult, recentConvosResult] = await Promise.all([
+      const [profileResult, checkInsResult, trackResult, thoughtsResult, assessmentsResult, spiralsResult, toolUsageResult, recentConvosResult, intelligenceResult] = await Promise.all([
         // Extended profile with coping patterns, support preferences, energy level
         supabase
         .from("profiles")
@@ -367,12 +367,53 @@ serve(async (req) => {
         .select("title, updated_at")
         .eq("user_id", authenticatedUserId)
         .order("updated_at", { ascending: false })
-        .limit(5)
+        .limit(5),
+
+        // Shared intelligence profile. one canonical read of "who this
+        // person is right now" — replaces scattered re-derivation.
+        supabase
+        .from("user_intelligence_profile")
+        .select("*")
+        .eq("user_id", authenticatedUserId)
+        .maybeSingle()
       ]);
 
       const profile = profileResult.data;
       const recentCheckIns = checkInsResult.data;
       const trackProgress = trackResult.data;
+      const intelligence = intelligenceResult.data as any;
+
+      // Shared intelligence profile — one canonical snapshot for Thera to
+      // reference (mood/stress/sleep trends, dominant tags, unused strategies).
+      if (intelligence) {
+        const parts: string[] = [];
+        if (intelligence.mood_trend_14d && intelligence.mood_trend_14d !== 'stable') {
+          parts.push(`mood trend: ${intelligence.mood_trend_14d}`);
+        }
+        if (intelligence.stress_trend_14d && intelligence.stress_trend_14d !== 'stable') {
+          parts.push(`stress trend: ${intelligence.stress_trend_14d}`);
+        }
+        if (intelligence.sleep_trend_14d && intelligence.sleep_trend_14d !== 'stable') {
+          parts.push(`sleep trend: ${intelligence.sleep_trend_14d}`);
+        }
+        if (Array.isArray(intelligence.dominant_tags_30d) && intelligence.dominant_tags_30d.length > 0) {
+          const top = intelligence.dominant_tags_30d.slice(0, 4).map((t: any) => t.tag).join(', ');
+          parts.push(`recurring feelings: ${top}`);
+        }
+        if (typeof intelligence.checkin_streak_days === 'number' && intelligence.checkin_streak_days >= 3) {
+          parts.push(`check-in streak: ${intelligence.checkin_streak_days} days`);
+        }
+        if (Array.isArray(intelligence.unused_strategies) && intelligence.unused_strategies.length > 0) {
+          const skill = intelligence.unused_strategies[0];
+          parts.push(`hasn't used "${String(skill.key).replace(/_/g, ' ')}" in a while — a skill that used to help`);
+        }
+        if (parts.length > 0) {
+          userContext += `\n\n## Shared Intelligence Snapshot (reference gently, never recite)\n- ${parts.join('\n- ')}`;
+        }
+      }
+
+
+
 
       // Build personalized context
       if (profile?.nickname) {

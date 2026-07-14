@@ -1,40 +1,78 @@
-# Fix: "Not feeling like myself" auto-appearing in Carrying
+# Next Phase — Shared Intelligence + Proactive Nudges + Check-in Tightening + Thera Polish
 
-## What's happening
+Delivered in 4 sequential slices. Each slice is independently shippable so we can pause between them if something needs adjustment.
 
-When you pick only **Something else** (or any combination that resolves to zero preset chips) and continue, the Carrying row later shows tags you never selected — most often **"Not feeling like myself"**.
+## Slice 1 — Shared Intelligence Layer (foundation)
 
-Root cause is in `src/hooks/useFocusAreas.ts`:
+One canonical read of "who this user is right now," consumed by every AI surface.
 
-```ts
-let flat = flattenItemIds(data?.life_experiences);
-// legacy fallback: if life_experiences is empty but onboarding_goals exists
-if (flat.length === 0 && Array.isArray(data?.onboarding_goals)) {
-  flat = flattenItemIds(data.onboarding_goals);
-}
-```
+**Backend**
+- New edge function `update-intelligence-profile` (idempotent upsert into existing `user_intelligence_profile` table). Aggregates from:
+  - `check_ins` (last 30d): avg mood/stress/sleep/energy, trend deltas, dominant `feeling_tags`, streak, last-checked-in-at.
+  - `daily_focus.carrying_tags` + `profiles.life_experiences` + `profiles.custom_focus_areas`.
+  - `focus_recommendations` (14d): completion rate, most/least-used categories, unused strategies (>10d).
+  - `chat_messages` (last 20 assistant/user turns summary counts only — no content stored).
+  - `user_memory_facts` (recent salient facts).
+  - `spiral_sessions`, `skill_practice_log`, `reflections` (activity signals).
+  - `therapist_session_notes` — only summary counts + last date, gated by `therapist_clients.share_notes_with_ai` consent flag; if not set, treated as absent.
+- Triggered on: check-in save, carrying update, focus-plan completion, and nightly cron (03:00 UTC).
+- Emits a `theralink:intelligence-updated` client event via realtime channel `user_intelligence_profile:<user_id>` for live surfaces to refresh.
 
-If your saved `life_experiences` is empty (which happens when you only typed a custom "Something else"), the hook silently falls back to your old onboarding goals. Those legacy ids get mapped via `LEGACY_MAP` in `src/lib/lifeExperiences.ts` — e.g. `self_worth → not_feeling_like_myself`, `anxiety → mind_wont_switch_off` — and rendered as Carrying chips you never picked.
+**Client**
+- New `useUserIntelligence()` hook — single subscription, replaces scattered re-derivation.
+- Migrate readers (behind feature flag `useSharedIntel`, on by default in dev):
+  - `useTodaysFocus`, `useBestNextStep`, `usePersonalizedGreeting`, `useAIInsights`.
+  - `generate-focus-plan` edge function (server-side reader).
+  - Thera chat context builder in `supabase/functions/ai-chat`.
+  - `pre_session_digests` generator.
 
-That same set also feeds `initiallySelected` in `CarryingStage`, which is why the corresponding preset chip (like Anxiety) can look pre-checked next time you open the card.
+**Migration**
+- Add missing columns to `user_intelligence_profile` if any of the above aggregates aren't yet represented (verify current 17 cols first). No breaking rename.
 
-## The fix
+## Slice 2 — Check-in → Today's Focus tightening
 
-Only fall back to `onboarding_goals` when the user has **never** interacted with the Carrying stage. Once they've saved once, respect their choice — even if the resulting `life_experiences` array is empty (because they only used "Something else").
+Make the plan visibly reflect the latest check-in, not just re-rank silently.
 
-### Change 1 — `src/hooks/useFocusAreas.ts`
+- Extend `generate-focus-plan` to read today's most recent `check_ins` row and pass `{ mood, stress, sleep, energy, feeling_tags, note }` to the model.
+- If a check-in exists, replace the generic `theme`/`opening_line` with a check-in-specific reflection ("You said stress was 8 this morning — let's soften the edges first").
+- On check-in submit in `CheckIn.tsx`, dispatch `theralink:check-in-saved` (already partially wired) AND call `update-intelligence-profile` + `regeneratePlan()`. Confirmed `YourPathTodayCard` already listens.
+- Add subtle "Updated from your 9:14am check-in" caption under the theme when a same-day check-in fed the plan.
 
-- Also select `life_experiences_prompted_at` from `profiles`.
-- Apply the `onboarding_goals` fallback only when BOTH `life_experiences_prompted_at` is null AND `custom_focus_areas` is empty. In other words: never override an explicit save.
+## Slice 3 — Proactive Nudges
 
-### Change 2 — `src/components/dashboard/YourPathTodayCard.tsx` (`CarryingStage.initiallySelected`)
+At most one nudge per user per day, via existing `notifications` table.
 
-- Build `initiallySelected` strictly from chips whose `experienceId` matches `initialIds`, and only add `'other'` when `initialCustom` has entries. (This is already the logic — it just needs the upstream `ids` to stop being polluted by the fallback, which Change 1 handles.)
+**Backend**
+- New edge function `evaluate-proactive-nudges`.
+- Rules (evaluated against `user_intelligence_profile`):
+  1. **Sleep decline** — avg sleep dropped ≥1.5 points across last 3 vs prior 7 days.
+  2. **Anxiety spike** — anxiety-tag frequency doubled week-over-week.
+  3. **Unused strategy in rough patch** — mood <5 for 3+ days AND a previously-used skill hasn't been practiced in 10+ days.
+  4. **Reinforce improvement** — mood trend improving ≥1.5 points over 7 days (celebration nudge, capped at 1/week).
+  5. **Check-in drift** — no check-in in 4+ days after a 7+ day streak.
+- Each nudge writes to `notifications` with `category = 'proactive'`, `dedupe_key = <rule>:<YYYY-MM-DD>` to prevent duplicates.
+- Cron: 3× daily (08:00, 13:00, 19:00 user local via UTC approximation — pg_cron entry, one per time bucket).
+- Hard cap: one proactive notification per user per calendar day, enforced by `SELECT ... WHERE category = 'proactive' AND created_at::date = today` gate.
 
-No other files change. No schema change. No new logic in the edge functions.
+**Client**
+- No UI changes required — existing `useNotifications` + notification bell render them.
+- Add small "Why am I seeing this?" affordance on proactive notifications (expands to show the rule reason).
 
-## How to verify
+## Slice 4 — Thera auto-open polish
 
-1. Open the dashboard, tap **Something else**, type a phrase, tap Continue.
-2. Reload the dashboard — the Carrying row should show only your custom phrase, no "Not feeling like myself".
-3. Re-open the Carrying editor — only the "Something else" chip should be pre-selected.
+- Verify `auto=1` flow in `SupportChat.tsx` / `SupportChatContainer.tsx`:
+  - When `auto=1` and `ref=focus_complete|opener|nudge`, call new `thera-open-conversation` edge function on mount (once, guarded by ref) that creates an assistant-first message using today's intelligence profile + the ref context.
+  - Focus composer after opener lands. No prefill in the composer.
+- Openers pull from `user_intelligence_profile` so Thera opens with real context ("I noticed sleep has been lighter this week — want to talk about it?") rather than generic prompts.
+
+## Order & delivery
+
+I'll ship Slice 1 first (unlocks all others), then 2, then 3, then 4. After each slice I'll pause briefly for you to sanity-check on the preview before moving on.
+
+## Files touched (high-level)
+
+- New: `supabase/functions/update-intelligence-profile/index.ts`, `supabase/functions/evaluate-proactive-nudges/index.ts`, `supabase/functions/thera-open-conversation/index.ts`, `src/hooks/useUserIntelligence.ts`.
+- Edited: `generate-focus-plan/index.ts`, `ai-chat/index.ts` (context builder), `pre_session_digests` generator, `useTodaysFocus.ts`, `useBestNextStep.ts`, `usePersonalizedGreeting.ts`, `useAIInsights.ts`, `SupportChat.tsx`, `SupportChatContainer.tsx`, `CheckIn.tsx`.
+- Migrations: possible additive columns on `user_intelligence_profile`; pg_cron entries for nightly aggregator + proactive nudges cron (via insert tool, not migration, since they contain project-specific URL/key).
+
+Reply "go" to start with Slice 1, or tell me which slice to start with / drop.
