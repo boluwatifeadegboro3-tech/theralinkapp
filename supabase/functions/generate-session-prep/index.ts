@@ -100,18 +100,35 @@ Deno.serve(async (req) => {
     }
 
     const body = await req.json().catch(() => ({}));
-    const clientId = typeof body.clientId === 'string' ? body.clientId : '';
-    if (!clientId) return json({ error: 'Client ID required' }, 400);
+    const clientId = typeof body.clientId === 'string' ? body.clientId.trim() : '';
+    const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (!clientId || !UUID_RE.test(clientId)) {
+      return json({ error: 'Valid client ID required' }, 400);
+    }
 
     const supabase = createClient(supabaseUrl, serviceKey);
 
-    const { data: relationship } = await supabase
+    // Look up by client_user_id first, then external_client_id — using
+    // separate .eq() calls avoids interpolating user input into a
+    // PostgREST .or() filter string.
+    let { data: relationship } = await supabase
       .from('therapist_clients')
       .select('id, settings, client_user_id, external_client_id, connected_at')
       .eq('therapist_user_id', therapistId)
-      .or(`client_user_id.eq.${clientId},external_client_id.eq.${clientId}`)
+      .eq('client_user_id', clientId)
       .eq('status', 'active')
       .maybeSingle();
+
+    if (!relationship) {
+      const { data: extRel } = await supabase
+        .from('therapist_clients')
+        .select('id, settings, client_user_id, external_client_id, connected_at')
+        .eq('therapist_user_id', therapistId)
+        .eq('external_client_id', clientId)
+        .eq('status', 'active')
+        .maybeSingle();
+      relationship = extRel;
+    }
 
     if (!relationship) return json({ error: 'Access denied' }, 403);
 
