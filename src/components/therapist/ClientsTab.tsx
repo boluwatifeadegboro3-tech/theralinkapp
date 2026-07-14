@@ -11,6 +11,7 @@ import { PendingClientCard } from './PendingClientCard';
 import { PendingInvitationCard, type PendingInvitationRow } from './PendingInvitationCard';
 import { ClientTriageList } from './ClientTriageList';
 import { ClientDetailPanel } from './ClientDetailPanel';
+import { TherapistInviteLinkCard } from './TherapistInviteLinkCard';
 import type { Client, Assignment } from './types';
 
 type MoodFilter = 'all' | 'risk' | 'up' | 'down' | 'stable';
