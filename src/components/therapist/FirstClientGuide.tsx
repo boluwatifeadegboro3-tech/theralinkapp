@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { TherapistInviteLinkCard } from './TherapistInviteLinkCard';
 
 interface FirstClientGuideProps {
   open: boolean;
