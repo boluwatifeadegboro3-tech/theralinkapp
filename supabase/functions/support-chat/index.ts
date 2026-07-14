@@ -381,11 +381,38 @@ serve(async (req) => {
       const profile = profileResult.data;
       const recentCheckIns = checkInsResult.data;
       const trackProgress = trackResult.data;
-      const intelligence = (arguments[0] as any) && null; // placeholder to avoid TS issues; real read below
+      const intelligence = intelligenceResult.data as any;
 
-      // Destructure the intelligence result off the tail of the Promise.all
-      // (added as the 9th entry above).
-      const intelResult = arguments[0] as unknown; // no-op; real value read via variable below
+      // Shared intelligence profile — one canonical snapshot for Thera to
+      // reference (mood/stress/sleep trends, dominant tags, unused strategies).
+      if (intelligence) {
+        const parts: string[] = [];
+        if (intelligence.mood_trend_14d && intelligence.mood_trend_14d !== 'stable') {
+          parts.push(`mood trend: ${intelligence.mood_trend_14d}`);
+        }
+        if (intelligence.stress_trend_14d && intelligence.stress_trend_14d !== 'stable') {
+          parts.push(`stress trend: ${intelligence.stress_trend_14d}`);
+        }
+        if (intelligence.sleep_trend_14d && intelligence.sleep_trend_14d !== 'stable') {
+          parts.push(`sleep trend: ${intelligence.sleep_trend_14d}`);
+        }
+        if (Array.isArray(intelligence.dominant_tags_30d) && intelligence.dominant_tags_30d.length > 0) {
+          const top = intelligence.dominant_tags_30d.slice(0, 4).map((t: any) => t.tag).join(', ');
+          parts.push(`recurring feelings: ${top}`);
+        }
+        if (typeof intelligence.checkin_streak_days === 'number' && intelligence.checkin_streak_days >= 3) {
+          parts.push(`check-in streak: ${intelligence.checkin_streak_days} days`);
+        }
+        if (Array.isArray(intelligence.unused_strategies) && intelligence.unused_strategies.length > 0) {
+          const skill = intelligence.unused_strategies[0];
+          parts.push(`hasn't used "${String(skill.key).replace(/_/g, ' ')}" in a while — a skill that used to help`);
+        }
+        if (parts.length > 0) {
+          userContext += `\n\n## Shared Intelligence Snapshot (reference gently, never recite)\n- ${parts.join('\n- ')}`;
+        }
+      }
+
+
 
 
       // Build personalized context
