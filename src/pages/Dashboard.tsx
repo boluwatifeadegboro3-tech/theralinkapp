@@ -218,7 +218,6 @@ export default function Dashboard() {
                   </PageErrorBoundary>
                 )}
                 <YourPathTodayCard />
-                <RealLifeFocusCard />
               </div>
 
               <SavedPathCard />
