@@ -1,7 +1,5 @@
-import { SplashScreen } from '@/components/SplashScreen';
 import { useState, useEffect, lazy, Suspense } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { useAuth } from '@/lib/auth';
+import { Link, useSearchParams } from 'react-router-dom';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { LazySection } from '@/components/LazySection';
@@ -49,8 +47,6 @@ function ClientView() {
 
 export default function Landing() {
   usePageMeta(PAGE_META.landing);
-  const { user, loading } = useAuth();
-  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [audience, setAudience] = useState<Audience>('client');
 
@@ -83,17 +79,6 @@ export default function Landing() {
     }
   }, [searchParams]);
 
-  useEffect(() => {
-    if (!loading && user) navigate('/dashboard');
-  }, [user, loading, navigate]);
-
-  if (loading || user) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background">
-        <SplashScreen />
-      </div>
-    );
-  }
 
   return (
     <div className="landing-theme min-h-screen flex flex-col">

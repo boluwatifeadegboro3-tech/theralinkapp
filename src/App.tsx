@@ -9,6 +9,7 @@ import { SplashScreen } from "@/components/SplashScreen";
 import { NavigationTracker } from "@/components/navigation/NavigationTracker";
 import { AddToHomeBanner } from "@/components/pwa/AddToHomeBanner";
 import { ResumeCheckInBanner } from "@/components/checkin/ResumeCheckInBanner";
+import { AuthenticatedRedirect } from "@/components/auth/AuthenticatedRedirect";
 import { useIsScrolling } from "@/hooks/useIsScrolling";
 
 
@@ -219,13 +220,13 @@ const router = createBrowserRouter(
     {
       element: <RootLayout />,
       children: [
-        { path: "/", element: <Landing /> },
-        { path: "/auth", element: <Auth /> },
+        { path: "/", element: <AuthenticatedRedirect><Landing /></AuthenticatedRedirect> },
+        { path: "/auth", element: <AuthenticatedRedirect><Auth /></AuthenticatedRedirect> },
         { path: "/onboarding", element: <Onboarding /> },
         { path: "/role-select", element: <RoleSelect /> },
         { path: "/therapist/onboarding", element: <TherapistOnboarding /> },
         { path: "/therapist-intake", element: <Navigate to="/therapist/onboarding" replace /> },
-        { path: "/questionnaire", element: <PreAuthQuestionnaire /> },
+        { path: "/questionnaire", element: <AuthenticatedRedirect><PreAuthQuestionnaire /></AuthenticatedRedirect> },
         { path: "/dashboard", element: <Dashboard /> },
         { path: "/check-in", element: <CheckIn /> },
         { path: "/tracks", element: <Tracks /> },
