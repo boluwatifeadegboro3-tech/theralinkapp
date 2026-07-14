@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 
-export type FocusSlot = "right_now" | "later_today" | "tonight";
+export type FocusSlot = "right_now" | "later_today" | "this_afternoon" | "tonight";
 
 export interface FocusRecommendation {
   id: string;
