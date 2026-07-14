@@ -43,10 +43,12 @@ export function TheraOpenerCard() {
       }
     })();
 
-    const prompt = encodeURIComponent(question);
+    const ref = encodeURIComponent(question);
     return {
       question,
-      chatHref: `/support-chat?prompt=${prompt}&source=thera_opener`,
+      // from=thera_opener triggers primeFromContext, which inserts the
+      // question as Thera's opening message. No user typing required.
+      chatHref: `/support-chat?from=thera_opener&ref=${ref}`,
       key: `thera_opener_${fact.id}`,
     };
   }, [facts, loading]);
