@@ -46,8 +46,7 @@ export function TheraOpenerCard() {
     const prompt = encodeURIComponent(question);
     return {
       question,
-      journalHref: `/journal/new?prompt=${prompt}&title=${encodeURIComponent(subj)}`,
-      chatHref: `/support-chat`,
+      chatHref: `/support-chat?prompt=${prompt}&source=thera_opener`,
       key: `thera_opener_${fact.id}`,
     };
   }, [facts, loading]);
