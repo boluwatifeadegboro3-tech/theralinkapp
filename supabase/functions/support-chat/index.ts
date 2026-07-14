@@ -292,7 +292,7 @@ serve(async (req) => {
     let userContext = "";
     try {
       // Parallelize all database queries for speed
-      const [profileResult, checkInsResult, trackResult, thoughtsResult, assessmentsResult, spiralsResult, toolUsageResult, recentConvosResult] = await Promise.all([
+      const [profileResult, checkInsResult, trackResult, thoughtsResult, assessmentsResult, spiralsResult, toolUsageResult, recentConvosResult, intelligenceResult] = await Promise.all([
         // Extended profile with coping patterns, support preferences, energy level
         supabase
         .from("profiles")
