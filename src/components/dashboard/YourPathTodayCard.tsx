@@ -264,27 +264,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     return Array.from(new Set(labels));
   }, [carryingIds, carryingCustom]);
 
-  // "Chosen because" bullets — derived from the focus insight layer +
-  // whatever unique reasons the action library attached to individual slots.
-  const chosenBecause = useMemo(() => {
-    const bullets: string[] = [];
-    if (focus?.pattern_line) bullets.push(focus.pattern_line);
-    if (focus?.carry_context?.continuity_note) bullets.push(focus.carry_context.continuity_note);
-    if (carryingLabels.length > 0) {
-      bullets.push(`you're carrying ${carryingLabels.slice(0, 3).join(', ').toLowerCase()}`);
-    }
-    const seen = new Set(bullets.map((b) => b.toLowerCase()));
-    for (const r of recs) {
-      if (!r.reason) continue;
-      const key = r.reason.toLowerCase();
-      if (!seen.has(key)) {
-        bullets.push(r.reason);
-        seen.add(key);
-      }
-      if (bullets.length >= 4) break;
-    }
-    return bullets.slice(0, 4);
-  }, [focus?.pattern_line, focus?.carry_context?.continuity_note, carryingLabels, recs]);
 
   const bySlot = useMemo(() => {
     const map: Partial<Record<FocusSlot, FocusRecommendation>> = {};
