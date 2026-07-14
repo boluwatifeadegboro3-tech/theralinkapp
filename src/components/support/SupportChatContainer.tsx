@@ -324,6 +324,7 @@ export function SupportChatContainer() {
               onSend={handleSendMessage}
               isLoading={isLoading}
               placeholder={t('support:chat.placeholder', 'Message Thera...')}
+              initialInput={searchParams.get('prompt') ?? undefined}
             />
           </div>
         </div>
