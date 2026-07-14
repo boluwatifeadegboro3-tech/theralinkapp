@@ -11,6 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { TherapistInviteLinkCard } from './TherapistInviteLinkCard';
 
 export interface AddClientPayload {
   name: string;
