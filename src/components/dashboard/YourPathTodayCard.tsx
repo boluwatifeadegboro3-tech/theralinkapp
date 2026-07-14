@@ -250,7 +250,7 @@ const SLOT_ORDER: FocusSlot[] = ['right_now', 'later_today', 'this_afternoon', '
 function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const navigate = useNavigate();
   const { focus, loading: focusLoading } = useTodaysDailyFocus();
-  const { data: recs, loading: recsLoading, generating, complete, skip, save, swap } = useFocusActionPlan();
+  const { data: recs, loading: recsLoading, generating, complete, skip, save } = useFocusActionPlan();
   const { ids: carryingIds, customEntries: carryingCustom } = useFocusAreas();
 
   const carryingLabels = useMemo(() => {
