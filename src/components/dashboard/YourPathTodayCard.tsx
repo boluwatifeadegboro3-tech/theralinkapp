@@ -1,13 +1,14 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, Loader2, Sunrise, Sun, CloudSun, Moon, Pencil, X, Bookmark } from 'lucide-react';
+import { ArrowRight, Check, Loader2, Sunrise, Sun, CloudSun, Moon, Pencil, MessageCircle, UserRound } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { useTodaysDailyFocus } from '@/hooks/useTodaysDailyFocus';
 import { useFocusActionPlan, type FocusSlot, type FocusRecommendation } from '@/hooks/useFocusActionPlan';
+import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { toast } from '@/hooks/use-toast';
 
 const COMPLETED_COPY = "You've done today's plan. See you tomorrow.";
@@ -256,8 +257,16 @@ const SLOT_ORDER: FocusSlot[] = ['right_now', 'later_today', 'this_afternoon', '
 function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const navigate = useNavigate();
   const { focus, loading: focusLoading } = useTodaysDailyFocus();
-  const { data: recs, loading: recsLoading, generating, complete, skip, save } = useFocusActionPlan();
+  const { data: recs, loading: recsLoading, generating, complete, regeneratePlan } = useFocusActionPlan();
   const { ids: carryingIds, customEntries: carryingCustom } = useFocusAreas();
+  const { therapistClientId, hasTherapist } = useLinkedTherapist();
+
+  // When a check-in lands, re-shape today's plan around the freshest signals.
+  useEffect(() => {
+    const handler = () => { void regeneratePlan(); };
+    window.addEventListener('theralink:check-in-saved', handler);
+    return () => window.removeEventListener('theralink:check-in-saved', handler);
+  }, [regeneratePlan]);
 
   const carryingLabels = useMemo(() => {
     const labels: string[] = [];
@@ -284,6 +293,14 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     0,
   );
   const allDone = totalActions > 0 && doneCount >= totalActions;
+
+  const handleTalkToTherapist = () => {
+    if (hasTherapist && therapistClientId) {
+      navigate('/my-therapist');
+    } else {
+      navigate('/therapists');
+    }
+  };
 
   return (
     <motion.div
