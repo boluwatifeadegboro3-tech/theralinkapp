@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { TherapistInviteLinkCard } from './TherapistInviteLinkCard';
 
 interface FirstClientGuideProps {
   open: boolean;
@@ -71,7 +72,7 @@ export function FirstClientGuide({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <div className="inline-flex items-center gap-2 text-xs font-medium text-primary mb-2">
             <Sparkles className="h-3.5 w-3.5" />
@@ -130,6 +131,13 @@ export function FirstClientGuide({
           >
             {isInviting ? 'Sending invite…' : 'Send invite'}
           </Button>
+
+          <div className="pt-3 border-t">
+            <p className="text-xs font-medium mb-2 text-center text-muted-foreground uppercase tracking-wide">
+              Or share a link
+            </p>
+            <TherapistInviteLinkCard variant="plain" />
+          </div>
 
           <button
             type="button"

@@ -11,6 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
+import { TherapistInviteLinkCard } from './TherapistInviteLinkCard';
 
 export interface AddClientPayload {
   name: string;
@@ -58,7 +59,7 @@ export function AddClientDialog({ open, onOpenChange, onAdd, isInviting }: AddCl
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-md">
+      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>Add a client</DialogTitle>
           <DialogDescription>
@@ -105,6 +106,11 @@ export function AddClientDialog({ open, onOpenChange, onAdd, isInviting }: AddCl
               maxLength={500}
               rows={3}
             />
+          </div>
+
+          <div className="pt-2 border-t">
+            <p className="text-sm font-medium mb-3">Or share your invite link</p>
+            <TherapistInviteLinkCard variant="plain" />
           </div>
         </div>
 

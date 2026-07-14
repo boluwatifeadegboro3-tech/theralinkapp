@@ -156,22 +156,40 @@ export default function Onboarding() {
 
 
       // Best-effort invite token application. non-blocking.
-      // Accepts a full /join/<token> URL or just the raw token.
+      // Accepts a full /invite/<token> or /join/<token> URL, a bare 32-char token,
+      // or a short 6-8 char code that we resolve server-side.
       if (hasTherapist === 'yes' && inviteCode.trim().length > 0) {
         const raw = inviteCode.trim();
-        const match = raw.match(/([a-f0-9]{16,})/i);
-        const token = match ? match[1] : raw;
-        supabase.rpc('accept_invite_token', { p_token: token as any })
-          .then(({ error: inviteErr }) => {
-            if (inviteErr) {
-              toast({
-                title: 'Invite link not recognised',
-                description: 'You can paste it later in Settings.',
-                variant: 'destructive',
-              });
+        const fullMatch = raw.match(/([a-f0-9]{32})/i);
+        (async () => {
+          let token: string | null = fullMatch ? fullMatch[1].toLowerCase() : null;
+          if (!token) {
+            // Try short code resolution (last 6-8 hex chars)
+            const shortMatch = raw.match(/([a-f0-9]{6,31})/i);
+            if (shortMatch) {
+              const { data } = await supabase.rpc('resolve_invite_short_code', { p_code: shortMatch[1] });
+              if (data) token = String(data);
             }
-          });
+          }
+          if (!token) {
+            toast({
+              title: 'Invite link not recognised',
+              description: 'You can paste it later in Settings.',
+              variant: 'destructive',
+            });
+            return;
+          }
+          const { error: inviteErr } = await supabase.rpc('accept_invite_token', { p_token: token as any });
+          if (inviteErr) {
+            toast({
+              title: 'Invite link not recognised',
+              description: 'You can paste it later in Settings.',
+              variant: 'destructive',
+            });
+          }
+        })();
       }
+
 
       await refreshProfile();
       setDone(true);
@@ -324,8 +342,8 @@ export default function Onboarding() {
                 {inviteMode === 'have' ? (
                   <div className="space-y-2">
                     <Label>Invite link or code <span className="text-muted-foreground font-normal">(optional)</span></Label>
-                    <Input value={inviteCode} onChange={(e) => setInviteCode(e.target.value)} placeholder="Paste the link your therapist sent" maxLength={200} />
-                    <p className="text-xs text-muted-foreground">Your therapist can share an invite link from inside their Theralink account. You can also add it later from Settings.</p>
+                    <Input value={inviteCode} onChange={(e) => setInviteCode(e.target.value)} placeholder="Paste the link or 8-character code" maxLength={200} />
+                    <p className="text-xs text-muted-foreground">Your therapist can share an invite link (or short code) from inside their Theralink account. You can also add it later from Settings.</p>
                   </div>
                 ) : invSent ? (
                   <div className="p-4 rounded-2xl border-[1.5px] border-primary/30 bg-primary/5 space-y-1">

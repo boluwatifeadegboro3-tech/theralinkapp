@@ -11,6 +11,7 @@ import { PendingClientCard } from './PendingClientCard';
 import { PendingInvitationCard, type PendingInvitationRow } from './PendingInvitationCard';
 import { ClientTriageList } from './ClientTriageList';
 import { ClientDetailPanel } from './ClientDetailPanel';
+import { TherapistInviteLinkCard } from './TherapistInviteLinkCard';
 import type { Client, Assignment } from './types';
 
 type MoodFilter = 'all' | 'risk' | 'up' | 'down' | 'stable';
@@ -125,26 +126,30 @@ export function ClientsTab({
 
   if (activeClients.length === 0 && pendingClients.length === 0 && pendingInvitations.length === 0) {
     return (
-      <Card>
-        <CardContent className="p-8 text-center">
-          <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-          <h3 className="text-lg font-semibold mb-2">Your client workspace</h3>
-          <p className="text-muted-foreground mb-4">
-            You can use Theralink to organise your practice even without connected clients. 
-            Notes, pre-session digest templates, tasks, and availability all work standalone. 
-            Invite clients when you're ready.
-          </p>
-          <Button onClick={onInviteClick}>
-            <UserPlus className="h-4 w-4 mr-2" />
-            {t('clients.inviteClient')}
-          </Button>
-        </CardContent>
-      </Card>
+      <div className="space-y-4">
+        <TherapistInviteLinkCard />
+        <Card>
+          <CardContent className="p-8 text-center">
+            <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
+            <h3 className="text-lg font-semibold mb-2">Your client workspace</h3>
+            <p className="text-muted-foreground mb-4">
+              You can use Theralink to organise your practice even without connected clients. 
+              Notes, pre-session digest templates, tasks, and availability all work standalone. 
+              Invite clients when you're ready.
+            </p>
+            <Button onClick={onInviteClick}>
+              <UserPlus className="h-4 w-4 mr-2" />
+              {t('clients.inviteClient')}
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
     );
   }
 
   return (
     <div className="space-y-4">
+      <TherapistInviteLinkCard />
       {/* Triage list — clients needing review */}
       {activeClients.length > 0 && moodFilter === 'all' && !search && (
         <ClientTriageList clients={activeClients} onSelectClient={handleViewDetail} />

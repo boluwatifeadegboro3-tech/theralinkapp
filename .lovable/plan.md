@@ -1,61 +1,46 @@
-## 1. Fix "Could not accept / decline invitation" error
+## Problem
 
-The screenshots show accept and decline both failing on `/invite/:token` for a legitimate pending invite from "Your therapist".
+Client onboarding **step 3 of 8** asks: *"Do you have a therapist invite link?"* and calls the `accept_invite_token` RPC when a client pastes one. But **therapists have no UI to generate or copy such a link** — the therapist portal only offers "invite by email" (`AddClientDialog`), which sends an email invite, not a reusable link the therapist can hand to a client in-session, on WhatsApp, on a business card, etc.
 
-Root causes in the current flow:
-- The invite came from a therapist whose `public_display_name` is empty (so the page shows "Your therapist") and who is not marked `is_verified_therapist`. `accept_client_invitation` returns `inviter_not_verified_therapist` and cancels the invite — surfaced to the user as a generic error.
-- The generic "Something went wrong" toast hides the real reason, so users cannot recover.
+The database side is already in place:
+- Table `therapist_invite_tokens` (single-use tokens per therapist)
+- RPC `accept_invite_token(p_token uuid)` used by onboarding
+- Route `/invite/:token` handles the paste flow
 
-Fixes:
-- Update `accept_client_invitation` RPC: instead of requiring `is_verified_therapist`, require only that the inviter has the `therapist` role in `user_roles` (or is admin). This matches how the invite was allowed to be created in the first place.
-- Keep the strict verified-therapist requirement only for public marketplace listing, not for accepting an invite the therapist explicitly sent.
-- Update `decline_client_invitation` RPC to be resilient: wrap the follow-up `notifications` and `connection_history` inserts so a failure there does not roll back the decline.
-- In `src/pages/Invitation.tsx`, surface the RPC `error` code in the toast (`inviter_not_verified_therapist`, `email_mismatch`, `expired`, etc.) with clear, human messages so the user knows what to do next.
+Only the therapist-facing UI is missing.
 
-## 2. Guarantee invitation emails are sent (existing or new users)
+## What to build
 
-Audit and normalize every invitation path so an email always goes out, whether or not the recipient has a Theralink account.
+### 1. New `TherapistInviteLinkCard` component
+Location: `src/components/therapist/TherapistInviteLinkCard.tsx`
 
-- Therapist → client (`send-client-invitation`): already invokes `send-transactional-email`. Change email send from best-effort to required: if the send fails, return an error to the UI (and log to `email_send_log`) so the therapist knows to retry, instead of silently succeeding with no email.
-- Client → therapist (`send-client-therapist-invite`): already sends `client-invites-therapist`. Same change — bubble email failures up.
-- Session/booking request notifications (`send-connection-notification`, `send-session-request-notification` if present): verify each triggers an email through `send-transactional-email` for both sides. Add the email step where missing.
-- After the code changes, redeploy the affected Edge Functions.
-- Verify the Lovable email domain is active (`email_domain--check_email_domain_status`). Report status back to the user. If DNS is still verifying, note that emails will start flowing once verification completes.
+Behavior:
+- On mount, look up the therapist's most recent unused `therapist_invite_tokens` row. If none exists, insert one (via a small `get_or_create_invite_token` RPC — SECURITY DEFINER, returns the token for `auth.uid()`).
+- Display the full shareable URL: `https://theralinkapp.me/invite/<token>` plus a short code (last 8 chars of the token) as a fallback for manual typing.
+- Buttons: **Copy link**, **Copy code**, **Share** (uses `navigator.share` when available), and **Generate new link** (invalidates the current one and mints a new token — useful if a link leaks).
+- Short helper text: *"Send this to a client. When they sign up and paste it at step 3, you'll be connected automatically."*
 
-## 3. Dedicated Notification Settings page
+### 2. Surface the card in the therapist portal
+- Add it to `src/components/therapist/ClientsTab.tsx` at the top of the Clients tab, above the pending/active client lists.
+- Add it inside `AddClientDialog.tsx` as a secondary section under the email form (heading: *"Or share your invite link"*) so both flows live together.
+- Add it to `FirstClientGuide.tsx` as an additional step so a therapist with zero clients sees it immediately.
 
-Currently `/notifications` "Notification settings" link points to `/profile#notifications`, which opens the full Profile/Settings page and just scrolls.
+### 3. Onboarding step 3 tolerance
+`src/pages/Onboarding.tsx` already extracts a token from a pasted URL, but it should also accept the raw code shown on the therapist side. Update the parsing helper to:
+- Accept full URLs (`/invite/<uuid>` or `/join/<uuid>`)
+- Accept a bare UUID
+- Accept the short 8-char code (look up matching token via a `resolve_invite_short_code` RPC that returns the full token if it uniquely matches an unused token)
 
-- Add a new route `/settings/notifications` rendering only the `NotificationSettings` component + `NudgeTimeCard`, wrapped in the standard client layout with a back button to `/notifications`.
-- For therapists, route to `/therapist?tab=settings#notifications` (already correct) — no change.
-- Update `src/pages/Notifications.tsx` so the client `settingsHref` becomes `/settings/notifications`.
-- Any other "Notification settings" links found during implementation get updated to the same route.
+### 4. Copy consistency
+Update the step 3 helper text and the "How do I invite my clients?" landing FAQ answer to mention *"You can also share a personal invite link from your therapist portal — clients paste it at signup and you're connected instantly."*
 
-## 4. Remove "Your profile" card from Settings
+## Technical section
 
-On `/settings`, the `ProfileSection` (email + nickname) is rendered alongside the collapsible settings sections, duplicating what's already on `/profile`.
+- Migration: add two small SECURITY DEFINER RPCs — `get_or_create_invite_token()` and `resolve_invite_short_code(p_code text)` — both scoped to `auth.uid()` with the `therapist` role check. No new tables. Grant EXECUTE to `authenticated`.
+- The existing `therapist_invite_tokens` RLS policies and `accept_invite_token` RPC stay unchanged.
+- No new secrets, no edge functions, no email changes.
+- No changes to the email-based `AddClientDialog` flow itself — the link card is additive.
 
-- In `src/pages/Profile.tsx`, render `ProfileSection` only when `!isSettingsPage`. The Settings page keeps Location, Notifications, Theme, Language, Privacy, Security, etc.
-
-## 5. Rename "AI Session Prep" → "Pre-Session Digest" everywhere
-
-Standardize the feature name across UI, marketing copy, and code identifiers where user-visible.
-
-User-visible strings to update:
-- `src/pages/TherapistClient.tsx`: button label "Session Prep" → "Pre-Session Digest"; result heading "AI Session Prep" → "Pre-Session Digest"; toast/error copy.
-- `src/pages/Therapist.tsx`: same toast/error copy.
-- `src/components/therapist/SessionPrepPreview.tsx`, `SessionPrepTab.tsx`, `SessionPrepQuickAccess.tsx`, `HowItWorksSection.tsx`, `dashboard/HomeView.tsx`: replace "Session Preparation" / "Session Prep" headings and CTAs with "Pre-Session Digest".
-- `src/components/tools/session-prep/SessionPrep.tsx` (client-facing): heading → "Pre-Session Digest".
-- `src/components/tools/AllToolsHub.tsx` and `src/components/therapist/ClientsTab.tsx`: descriptive copy updated to "pre-session digest".
-- `src/lib/therapistSubscription.ts`: plan bullet "Full analytics & AI session prep" → "Full analytics & pre-session digest".
-- `src/pages/BecomeTherapist.tsx`, `ProblemSection.tsx`: marketing copy updated.
-- Legal docs (`TherapistAgreement.tsx`, `DataProcessingAgreement.tsx`): keep legal phrasing but reference "pre-session digest (AI-assisted)" so the product name is consistent.
-
-Internal identifiers (`session_prep` questionnaire value, component/file names, `sessionPrep` state variables, `SessionPrepTab` component name, test file) are left as-is to avoid churn — only user-facing text changes.
-
-## Technical details
-
-- Migration updates two SECURITY DEFINER functions: `accept_client_invitation`, `decline_client_invitation`. No schema changes.
-- New route added in `src/App.tsx` for `/settings/notifications` with the shared client layout.
-- Edge Function edits require redeploy of `send-client-invitation`, `send-client-therapist-invite`, and any connection-notification function touched.
-- No new tables, no RLS changes, no new secrets.
+## Out of scope
+- Multi-use / expiring / QR-code variants (can be follow-ups).
+- Any change to the therapist → therapist referral flow or `client_therapist_invites`.
