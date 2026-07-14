@@ -160,7 +160,13 @@ function CarryingStage({
           body: { force: true, custom_text: customs[0] },
         })
         .catch(() => { /* hook will retry on mount */ });
+      // Refresh the shared intelligence profile so downstream surfaces see
+      // the updated carrying snapshot immediately.
+      supabase.functions
+        .invoke('update-intelligence-profile', { body: {} })
+        .catch(() => {});
       try { window.dispatchEvent(new CustomEvent('theralink:life-context-saved')); } catch {}
+
 
       await onSaved();
     } catch (e: any) {
