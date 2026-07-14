@@ -11,6 +11,7 @@ interface ChatInputProps {
   onSend: (message: string) => void;
   isLoading: boolean;
   placeholder?: string;
+  initialInput?: string;
 }
 
 const getErrorMessage = (error: string): string => {
@@ -30,9 +31,9 @@ const getErrorMessage = (error: string): string => {
   }
 };
 
-export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
+export function ChatInput({ onSend, isLoading, placeholder, initialInput }: ChatInputProps) {
   const { t } = useTranslation('support');
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState(initialInput ?? '');
   const [isListening, setIsListening] = useState(false);
   const [isTranscribing, setIsTranscribing] = useState(false);
   const [isFocused, setIsFocused] = useState(false);

@@ -46,8 +46,7 @@ export function TheraOpenerCard() {
     const prompt = encodeURIComponent(question);
     return {
       question,
-      journalHref: `/journal/new?prompt=${prompt}&title=${encodeURIComponent(subj)}`,
-      chatHref: `/support-chat`,
+      chatHref: `/support-chat?prompt=${prompt}&source=thera_opener`,
       key: `thera_opener_${fact.id}`,
     };
   }, [facts, loading]);
@@ -77,20 +76,12 @@ export function TheraOpenerCard() {
       <p className="text-[14px] leading-relaxed text-foreground mb-2.5">{opener.question}</p>
       <div className="flex flex-wrap gap-2">
         <Link
-          to={opener.journalHref}
+          to={opener.chatHref}
           className="inline-flex items-center text-[12px] font-medium px-3 py-1.5 rounded-full"
           style={{ background: ACCENT, color: '#fff' }}
           onClick={dismiss}
         >
-          Write about it
-        </Link>
-        <Link
-          to={opener.chatHref}
-          className="inline-flex items-center text-[12px] font-medium px-3 py-1.5 rounded-full"
-          style={{ border: `1px solid ${ACCENT}`, color: ACCENT }}
-          onClick={dismiss}
-        >
-          Tell Thera
+          Talk to Thera
         </Link>
       </div>
       <button

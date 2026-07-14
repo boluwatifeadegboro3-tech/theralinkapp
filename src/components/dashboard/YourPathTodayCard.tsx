@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, Loader2, Sunrise, Sun, CloudSun, Moon, Pencil, X, RefreshCw, Bookmark } from 'lucide-react';
+import { ArrowRight, Check, Loader2, Sunrise, Sun, CloudSun, Moon, Pencil, X, Bookmark } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -148,10 +148,16 @@ function CarryingStage({
         .eq('id', user.id);
       if (error) throw error;
 
-      // Fire-and-forget: regenerate today's focus server-side immediately so
-      // the path stage shows fresh content without waiting on cache staleness.
+      // Fire-and-forget: regenerate today's focus + action plan so the path
+      // stage shows fresh content reflecting the updated carrying tags
+      // (including any free-text "Something else" the user typed).
       supabase.functions
         .invoke('generate-todays-focus', { body: { force: true } })
+        .catch(() => { /* hook will retry on mount */ });
+      supabase.functions
+        .invoke('generate-focus-plan', {
+          body: { force: true, custom_text: customs[0] },
+        })
         .catch(() => { /* hook will retry on mount */ });
       try { window.dispatchEvent(new CustomEvent('theralink:life-context-saved')); } catch {}
 
@@ -250,7 +256,7 @@ const SLOT_ORDER: FocusSlot[] = ['right_now', 'later_today', 'this_afternoon', '
 function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const navigate = useNavigate();
   const { focus, loading: focusLoading } = useTodaysDailyFocus();
-  const { data: recs, loading: recsLoading, generating, complete, skip, save, swap } = useFocusActionPlan();
+  const { data: recs, loading: recsLoading, generating, complete, skip, save } = useFocusActionPlan();
   const { ids: carryingIds, customEntries: carryingCustom } = useFocusAreas();
 
   const carryingLabels = useMemo(() => {
@@ -264,27 +270,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     return Array.from(new Set(labels));
   }, [carryingIds, carryingCustom]);
 
-  // "Chosen because" bullets — derived from the focus insight layer +
-  // whatever unique reasons the action library attached to individual slots.
-  const chosenBecause = useMemo(() => {
-    const bullets: string[] = [];
-    if (focus?.pattern_line) bullets.push(focus.pattern_line);
-    if (focus?.carry_context?.continuity_note) bullets.push(focus.carry_context.continuity_note);
-    if (carryingLabels.length > 0) {
-      bullets.push(`you're carrying ${carryingLabels.slice(0, 3).join(', ').toLowerCase()}`);
-    }
-    const seen = new Set(bullets.map((b) => b.toLowerCase()));
-    for (const r of recs) {
-      if (!r.reason) continue;
-      const key = r.reason.toLowerCase();
-      if (!seen.has(key)) {
-        bullets.push(r.reason);
-        seen.add(key);
-      }
-      if (bullets.length >= 4) break;
-    }
-    return bullets.slice(0, 4);
-  }, [focus?.pattern_line, focus?.carry_context?.continuity_note, carryingLabels, recs]);
 
   const bySlot = useMemo(() => {
     const map: Partial<Record<FocusSlot, FocusRecommendation>> = {};
@@ -353,25 +338,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </button>
       )}
 
-      {/* Chosen because */}
-      {chosenBecause.length > 0 && (
-        <div
-          className="rounded-xl px-3 py-2.5 mb-3"
-          style={{ background: 'rgba(74,124,106,0.05)', border: '1px solid rgba(74,124,106,0.14)' }}
-        >
-          <p className="text-[11px] uppercase tracking-wider font-semibold mb-1.5" style={{ color: SAGE }}>
-            Chosen because
-          </p>
-          <ul className="space-y-0.5">
-            {chosenBecause.map((b, i) => (
-              <li key={i} className="text-[12.5px] text-foreground/85 leading-snug flex gap-1.5">
-                <span aria-hidden style={{ color: SAGE }}>•</span>
-                <span>{b}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
 
       {/* Progress */}
       {totalActions > 0 && (
@@ -483,13 +449,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                       </button>
                       <button
                         type="button"
-                        onClick={() => swap(r.slot)}
-                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[12px] text-muted-foreground hover:text-foreground"
-                      >
-                        <RefreshCw className="h-3 w-3" /> Swap
-                      </button>
-                      <button
-                        type="button"
                         onClick={() => save(r.id)}
                         className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[12px] text-muted-foreground hover:text-foreground"
                       >
@@ -503,13 +462,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     </span>
                   )}
                   {skipped && (
-                    <button
-                      type="button"
-                      onClick={() => swap(r.slot)}
-                      className="inline-flex items-center gap-1 text-[12px] text-muted-foreground hover:text-foreground"
-                    >
-                      <RefreshCw className="h-3 w-3" /> Try a different one
-                    </button>
+                    <span className="text-[12px] text-muted-foreground">Skipped</span>
                   )}
                   {saved && !done && (
                     <span className="text-[12px] text-muted-foreground">Saved for later</span>

@@ -98,29 +98,21 @@ export function useFocusActionPlan() {
     [load],
   );
 
-  const swap = useCallback(
-    async (slot: FocusSlot) => {
+  const regeneratePlan = useCallback(
+    async (opts?: { customText?: string }) => {
       setState((s) => ({ ...s, generating: true }));
       try {
-        // Mark current as replaced, then regenerate that slot
-        const current = state.data.find((r) => r.slot === slot);
-        if (current) {
-          await supabase
-            .from("focus_recommendations" as any)
-            .update({ status: "replaced" })
-            .eq("id", current.id);
-        }
         const { data: fnData } = await supabase.functions.invoke("generate-focus-plan", {
-          body: { swap_slot: slot },
+          body: { force: true, custom_text: opts?.customText },
         });
         const fresh = ((fnData as any)?.recommendations ?? []) as FocusRecommendation[];
         setState({ data: sortRecs(fresh), loading: false, generating: false });
       } catch (e) {
-        console.warn("[useFocusActionPlan] swap failed", e);
+        console.warn("[useFocusActionPlan] regenerate failed", e);
         setState((s) => ({ ...s, generating: false }));
       }
     },
-    [state.data],
+    [],
   );
 
   return {
@@ -129,6 +121,6 @@ export function useFocusActionPlan() {
     complete: (id: string) => updateStatus(id, "completed"),
     skip: (id: string) => updateStatus(id, "skipped"),
     save: (id: string) => updateStatus(id, "saved"),
-    swap,
+    regeneratePlan,
   };
 }
