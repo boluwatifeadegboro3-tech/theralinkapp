@@ -483,13 +483,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                       </button>
                       <button
                         type="button"
-                        onClick={() => swap(r.slot)}
-                        className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[12px] text-muted-foreground hover:text-foreground"
-                      >
-                        <RefreshCw className="h-3 w-3" /> Swap
-                      </button>
-                      <button
-                        type="button"
                         onClick={() => save(r.id)}
                         className="inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[12px] text-muted-foreground hover:text-foreground"
                       >
@@ -503,13 +496,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     </span>
                   )}
                   {skipped && (
-                    <button
-                      type="button"
-                      onClick={() => swap(r.slot)}
-                      className="inline-flex items-center gap-1 text-[12px] text-muted-foreground hover:text-foreground"
-                    >
-                      <RefreshCw className="h-3 w-3" /> Try a different one
-                    </button>
+                    <span className="text-[12px] text-muted-foreground">Skipped</span>
                   )}
                   {saved && !done && (
                     <span className="text-[12px] text-muted-foreground">Saved for later</span>
