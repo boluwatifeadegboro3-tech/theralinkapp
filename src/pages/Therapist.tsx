@@ -411,6 +411,16 @@ export default function Therapist() {
         body: payload,
         headers: freshToken ? { Authorization: `Bearer ${freshToken}` } : undefined,
       });
+      // Server-side plan-limit rejection (safety net if the client cache is stale).
+      const serverErr = (data as any)?.error;
+      if (serverErr === 'client_limit_reached' || serverErr === 'invitation_failed') {
+        if (serverErr === 'client_limit_reached') {
+          setUpgradeReason('limit_reached');
+          setUpgradeModalOpen(true);
+          checkSubscription();
+          return;
+        }
+      }
       if (error) throw error;
 
       if ((data as any)?.mode === 'existing_user') {
