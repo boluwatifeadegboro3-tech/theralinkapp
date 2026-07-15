@@ -149,8 +149,14 @@ export function AppTour() {
             exit={{ opacity: 0, scale: 0.94, y: 24 }}
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
             className="fixed inset-0 z-[61] flex items-center justify-center p-4 pointer-events-none"
+            style={{
+              paddingLeft: 'max(1rem, env(safe-area-inset-left))',
+              paddingRight: 'max(1rem, env(safe-area-inset-right))',
+              paddingTop: 'max(1rem, env(safe-area-inset-top))',
+              paddingBottom: 'max(1rem, env(safe-area-inset-bottom))',
+            }}
           >
-            <div className="bg-card border border-border rounded-2xl shadow-2xl w-full max-w-sm pointer-events-auto overflow-hidden">
+            <div className="bg-card border border-border rounded-2xl shadow-2xl w-full max-w-sm mx-auto pointer-events-auto overflow-hidden">
               <div className="flex items-center justify-between px-5 pt-5 pb-0">
                 <div className="flex gap-1.5">
                   {steps.map((_, i) => (

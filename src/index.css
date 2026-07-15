@@ -184,6 +184,16 @@
     touch-action: pan-y;
   }
 
+  /* Prevent any raw media from pushing the viewport wider than the screen. */
+  img, video, canvas, svg, iframe {
+    max-width: 100%;
+    height: auto;
+  }
+  /* Break long unbroken tokens (URLs, emails, ids) instead of overflowing. */
+  p, span, h1, h2, h3, h4, h5, h6, a, li, dd, dt, label, button {
+    overflow-wrap: anywhere;
+  }
+
   #root {
     position: relative;
     min-height: 100dvh;
