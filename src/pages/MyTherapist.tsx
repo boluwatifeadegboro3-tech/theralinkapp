@@ -121,15 +121,23 @@ export default function MyTherapist() {
       .eq('id', connData.therapist_user_id)
       .maybeSingle();
 
+    // Prefer the therapist's public display name over their internal nickname
+    // so the client sees the real name/photo they registered with (fixes the
+    // "YO / Your Therapist" placeholder shown when nickname wasn't set).
+    const { data: display } = await (supabase.rpc as any)('get_connected_therapist_display', {
+      p_therapist_user_id: connData.therapist_user_id,
+    }).maybeSingle();
+
     setConnection({
       connectionId: connData.id,
       therapistUserId: connData.therapist_user_id,
-      therapistName: profile?.nickname || t('myTherapist.defaultName'),
-      therapistAvatar: profile?.therapist_avatar_url || null,
+      therapistName: display?.display_name || profile?.nickname || t('myTherapist.defaultName'),
+      therapistAvatar: display?.avatar_url || profile?.therapist_avatar_url || null,
       therapistBio: profile?.therapist_bio || null,
       therapistSpecialties: profile?.therapist_specialties || null,
       connectedAt: connData.connected_at,
     });
+
 
     const { data: assignmentsData } = await supabase
       .from('therapist_assignments')
@@ -291,7 +299,9 @@ export default function MyTherapist() {
     );
   }
 
-  const initials = connection.therapistName.slice(0, 2).toUpperCase();
+  const initials = connection.therapistName
+    .split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || 'T';
+
   const upcomingSessions = sessions.filter(s => s.status === 'scheduled' && new Date(s.scheduled_for) > new Date());
   const pastSessions = sessions.filter(s => s.status !== 'scheduled' || new Date(s.scheduled_for) <= new Date());
   const nextOccurrences = getNextOccurrences();

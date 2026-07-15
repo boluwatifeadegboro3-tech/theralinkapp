@@ -1,7 +1,10 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, ReactNode } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import i18n from '@/i18n';
+import { consumePendingInvite } from '@/lib/invitation';
+import { toast as sonnerToast } from 'sonner';
+
 
 interface Profile {
   id: string;
@@ -76,6 +79,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const inviteAttachedRef = useRef(false);
+
   useEffect(() => {
     let isMounted = true;
 
@@ -84,18 +89,34 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!isMounted) return;
         setSession(session);
         setUser(session?.user ?? null);
-        
+
         if (session?.user) {
           // Background refresh — loading is already false at this point
           fetchProfile(session.user.id);
 
+          // Attach any pending therapist invite exactly once per session.
+          // Works for email/password, Google, Apple, magic link, and PWA cold starts.
+          if (!inviteAttachedRef.current) {
+            inviteAttachedRef.current = true;
+            // defer so the SDK finishes storing tokens before we hit the RPC
+            setTimeout(() => {
+              consumePendingInvite().then((r) => {
+                if (r?.status === 'accepted') {
+                  sonnerToast.success('Connected with your therapist');
+                }
+              });
+            }, 0);
+          }
+
           // New-device sign-in email disabled per product decision.
         } else {
+          inviteAttachedRef.current = false;
           setProfile(null);
           setUserRole(null);
         }
       }
     );
+
 
     supabase.auth.getSession().then(async ({ data: { session } }) => {
       if (!isMounted) return;

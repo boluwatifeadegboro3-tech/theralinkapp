@@ -1,16 +1,18 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { UserCheck, MessageCircle, Clock, CheckCircle2, XCircle } from 'lucide-react';
+import { UserCheck, MessageCircle, Clock, CheckCircle2, XCircle, ChevronDown } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { WorkingWithTherapistPanel } from './WorkingWithTherapistPanel';
 import type { TherapistBoundaries } from '@/lib/therapistBoundaries';
+
 
 interface TherapistInfo {
   connectionId: string;
@@ -138,86 +140,102 @@ export function MyTherapistCard() {
     .join('')
     .toUpperCase() || 'T';
 
+  const OPEN_KEY = 'theralink_my_therapist_card_open';
+  const initialOpen = therapist.status === 'pending'
+    ? true
+    : (() => { try { return localStorage.getItem(OPEN_KEY) === '1'; } catch { return false; } })();
+
   return (
     <Card className="border-primary/20">
-      <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-base">
-          <UserCheck className="h-5 w-5 text-primary" />
-          {t('myTherapist.title')}
-          {therapist.status === 'pending' && (
-            <Badge variant="outline" className="ml-auto border-border text-muted-foreground">
-              <Clock className="h-3 w-3 mr-1" />
-              {t('myTherapist.invitePending')}
-            </Badge>
-          )}
-          {therapist.status === 'active' && (
-            <Badge variant="outline" className="ml-auto border-primary text-primary">
-              <CheckCircle2 className="h-3 w-3 mr-1" />
-              {t('myTherapist.connected')}
-            </Badge>
-          )}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="flex items-center gap-3">
-          <Avatar className="h-12 w-12">
-            {therapist.therapistAvatar && <AvatarImage src={therapist.therapistAvatar} />}
-            <AvatarFallback className="bg-primary/10 text-primary font-semibold">{initials}</AvatarFallback>
-          </Avatar>
-          <div className="flex-1 min-w-0">
-            <p className="font-semibold truncate">{therapist.therapistName}</p>
-            <p className="text-sm text-muted-foreground line-clamp-2">
-              {therapist.therapistBio || 'Licensed Therapist'}
-            </p>
-          </div>
-        </div>
+      <Collapsible
+        defaultOpen={initialOpen}
+        onOpenChange={(v) => { try { localStorage.setItem(OPEN_KEY, v ? '1' : '0'); } catch {} }}
+      >
+        <CollapsibleTrigger asChild>
+          <button type="button" className="w-full text-left" aria-label="Toggle therapist details">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-3 text-base">
+                <Avatar className="h-9 w-9 shrink-0">
+                  {therapist.therapistAvatar && <AvatarImage src={therapist.therapistAvatar} />}
+                  <AvatarFallback className="bg-primary/10 text-primary text-sm font-semibold">{initials}</AvatarFallback>
+                </Avatar>
+                <span className="flex-1 min-w-0">
+                  <span className="block truncate font-semibold">{therapist.therapistName}</span>
+                  <span className="block text-xs font-normal text-muted-foreground">
+                    <UserCheck className="inline h-3 w-3 mr-1" />
+                    {t('myTherapist.title')}
+                  </span>
+                </span>
+                {therapist.status === 'pending' && (
+                  <Badge variant="outline" className="border-border text-muted-foreground shrink-0">
+                    <Clock className="h-3 w-3 mr-1" />
+                    {t('myTherapist.invitePending')}
+                  </Badge>
+                )}
+                {therapist.status === 'active' && (
+                  <Badge variant="outline" className="border-primary text-primary shrink-0">
+                    <CheckCircle2 className="h-3 w-3 mr-1" />
+                    {t('myTherapist.connected')}
+                  </Badge>
+                )}
+                <ChevronDown className="h-4 w-4 text-muted-foreground shrink-0 transition-transform ui-open:rotate-180 data-[state=open]:rotate-180" />
+              </CardTitle>
+            </CardHeader>
+          </button>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <CardContent className="space-y-4">
+            {therapist.therapistBio && (
+              <p className="text-sm text-muted-foreground line-clamp-3">{therapist.therapistBio}</p>
+            )}
 
-        {therapist.status === 'pending' && (
-          <div className="rounded-lg bg-muted border border-border p-3">
-            <p className="text-sm text-foreground font-medium mb-1">
-              {t('myTherapist.inviteReceived')}
-            </p>
-            <p className="text-xs text-muted-foreground">
-              {t('myTherapist.inviteDesc', { name: therapist.therapistName })}
-            </p>
-          </div>
-        )}
+            {therapist.status === 'pending' && (
+              <div className="rounded-lg bg-muted border border-border p-3">
+                <p className="text-sm text-foreground font-medium mb-1">
+                  {t('myTherapist.inviteReceived')}
+                </p>
+                <p className="text-xs text-muted-foreground">
+                  {t('myTherapist.inviteDesc', { name: therapist.therapistName })}
+                </p>
+              </div>
+            )}
 
-        <WorkingWithTherapistPanel
-          therapistName={therapist.therapistName}
-          boundaries={therapist.boundaries}
-          compact
-        />
+            <WorkingWithTherapistPanel
+              therapistName={therapist.therapistName}
+              boundaries={therapist.boundaries}
+              compact
+            />
 
-
-
-        <div className="flex gap-2">
-          {therapist.status === 'pending' && (
-            <>
-              <Button onClick={handleAccept} disabled={acting} className="flex-1 gap-2" size="sm">
-                <CheckCircle2 className="h-4 w-4" />
-                {t('myTherapist.acceptInvite')}
-              </Button>
-              <Button
-                onClick={handleDecline}
-                disabled={acting}
-                variant="outline"
-                className="flex-1 gap-2 border-destructive/50 text-destructive hover:bg-destructive/10"
-                size="sm"
-              >
-                <XCircle className="h-4 w-4" />
-                {t('myTherapist.decline')}
-              </Button>
-            </>
-          )}
-          {therapist.status === 'active' && (
-            <Button onClick={() => navigate('/my-therapist')} className="flex-1 gap-2" size="sm">
-              <MessageCircle className="h-4 w-4" />
-              {t('myTherapist.viewDashboard')}
-            </Button>
-          )}
-        </div>
-      </CardContent>
+            <div className="flex gap-2">
+              {therapist.status === 'pending' && (
+                <>
+                  <Button onClick={handleAccept} disabled={acting} className="flex-1 gap-2" size="sm">
+                    <CheckCircle2 className="h-4 w-4" />
+                    {t('myTherapist.acceptInvite')}
+                  </Button>
+                  <Button
+                    onClick={handleDecline}
+                    disabled={acting}
+                    variant="outline"
+                    className="flex-1 gap-2 border-destructive/50 text-destructive hover:bg-destructive/10"
+                    size="sm"
+                  >
+                    <XCircle className="h-4 w-4" />
+                    {t('myTherapist.decline')}
+                  </Button>
+                </>
+              )}
+              {therapist.status === 'active' && (
+                <Button onClick={() => navigate('/my-therapist')} className="flex-1 gap-2" size="sm">
+                  <MessageCircle className="h-4 w-4" />
+                  {t('myTherapist.viewDashboard')}
+                </Button>
+              )}
+            </div>
+          </CardContent>
+        </CollapsibleContent>
+      </Collapsible>
     </Card>
   );
 }
+

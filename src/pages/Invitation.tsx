@@ -10,6 +10,8 @@ import {
 } from 'lucide-react';
 import { SupportLink } from '@/components/shared/SupportLink';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { storePendingInvite, clearPendingInvite } from '@/lib/invitation';
+
 
 type VerifyRow = {
   invitation_id: string;
@@ -61,10 +63,12 @@ export default function Invitation() {
   const [ui, setUi] = useState<UI>({ kind: 'loading' });
   const didVerify = useRef(false);
 
-  // Stash the token so we can auto-return after signup/signin.
+  // Stash the token in BOTH local + session storage so it survives OAuth
+  // redirects, PWA cold starts, and switching auth methods mid-flow.
   useEffect(() => {
-    if (token) sessionStorage.setItem(PENDING_KEY, token);
+    if (token) storePendingInvite(token);
   }, [token]);
+
 
   useEffect(() => {
     if (authLoading || !token || didVerify.current) return;
@@ -101,7 +105,7 @@ export default function Invitation() {
           setUi({ kind: 'not-found' });
           return;
         }
-        sessionStorage.removeItem(PENDING_KEY);
+        clearPendingInvite();
         toast({ title: 'Connected', description: 'You are now connected with your therapist.' });
         navigate('/my-therapist', { replace: true });
         return;
@@ -118,13 +122,18 @@ export default function Invitation() {
       if (user.email?.toLowerCase() !== invite.invited_email.toLowerCase()) {
         setUi({ kind: 'email-mismatch', invite }); return;
       }
-      const pendingToken = sessionStorage.getItem(PENDING_KEY);
-      if (pendingToken === token && new URLSearchParams(window.location.search).get('auto') === '1') {
+      const pendingToken = sessionStorage.getItem(PENDING_KEY) || localStorage.getItem(PENDING_KEY);
+      // Auto-accept if we returned here via ?auto=1 after signup/signin, OR if
+      // the user is already signed in with the matching email (no manual click
+      // needed for the invitation flow to complete).
+      const shouldAutoAccept = (pendingToken === token && new URLSearchParams(window.location.search).get('auto') === '1') || pendingToken === token;
+      if (shouldAutoAccept) {
+
         setUi({ kind: 'busy', invite });
         const { data: acceptData, error: acceptErr } = await supabase.rpc('accept_client_invitation', { _token: token });
         const result = (acceptData ?? {}) as { ok?: boolean; error?: string };
         if (!acceptErr && result.ok) {
-          sessionStorage.removeItem(PENDING_KEY);
+          clearPendingInvite();
           toast({ title: 'Connected', description: 'You are now connected with your therapist.' });
           navigate('/my-therapist', { replace: true });
           return;
@@ -173,7 +182,7 @@ export default function Invitation() {
       return;
     }
 
-    sessionStorage.removeItem(PENDING_KEY);
+    clearPendingInvite();
     setUi({ kind: 'accepted', invite });
     setTimeout(() => navigate('/my-therapist'), 1600);
   };
@@ -195,7 +204,7 @@ export default function Invitation() {
       return;
     }
 
-    sessionStorage.removeItem(PENDING_KEY);
+    clearPendingInvite();
     setUi({ kind: 'declined', invite });
   };
 
@@ -287,7 +296,7 @@ export default function Invitation() {
                 className="w-full"
                 onClick={async () => {
                   // Preserve the invite token and route back to it after auth.
-                  sessionStorage.setItem(PENDING_KEY, token);
+                  storePendingInvite(token);
                   await supabase.auth.signOut();
                   navigate(`/auth?mode=signin&email=${encodeURIComponent(ui.invite.invited_email)}&redirect=${encodeURIComponent(`/invite/${token}?auto=1`)}`, { replace: true });
                 }}
