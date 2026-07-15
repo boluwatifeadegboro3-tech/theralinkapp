@@ -63,10 +63,12 @@ export default function Invitation() {
   const [ui, setUi] = useState<UI>({ kind: 'loading' });
   const didVerify = useRef(false);
 
-  // Stash the token so we can auto-return after signup/signin.
+  // Stash the token in BOTH local + session storage so it survives OAuth
+  // redirects, PWA cold starts, and switching auth methods mid-flow.
   useEffect(() => {
-    if (token) sessionStorage.setItem(PENDING_KEY, token);
+    if (token) storePendingInvite(token);
   }, [token]);
+
 
   useEffect(() => {
     if (authLoading || !token || didVerify.current) return;
