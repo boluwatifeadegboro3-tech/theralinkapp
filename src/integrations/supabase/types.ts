@@ -6188,6 +6188,10 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      attach_pending_invite_after_signup: {
+        Args: { _token: string }
+        Returns: Json
+      }
       can_view_profile_email: {
         Args: { _profile_id: string; _viewer_id: string }
         Returns: boolean
