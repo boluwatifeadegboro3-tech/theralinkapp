@@ -75,6 +75,48 @@ Deno.serve(async (req) => {
     const isVerifiedTherapist = !!therapistRole || !!adminRole || (verifiedProfile as any)?.therapist_verified === true
     if (!isVerifiedTherapist) return json({ error: 'forbidden' }, 403)
 
+    // Per-plan client limit enforcement.
+    // Free = 3, Starter = 10, Pro/Enterprise = unlimited. Existing active
+    // connections + still-pending invitations count toward the cap so a
+    // therapist cannot flood invites past their plan.
+    if (!resendInvitationId) {
+      const { data: sub } = await admin
+        .from('therapist_subscriptions')
+        .select('plan, client_limit, status')
+        .eq('user_id', user.id)
+        .maybeSingle()
+      const plan = ((sub as any)?.plan as string) || 'free'
+      const rawLimit =
+        typeof (sub as any)?.client_limit === 'number'
+          ? (sub as any).client_limit
+          : plan === 'starter' ? 10 : plan === 'pro' || plan === 'enterprise' ? Infinity : 3
+      const limit = rawLimit == null ? 3 : rawLimit
+      if (Number.isFinite(limit)) {
+        const [{ count: activeCount }, { count: pendingCount }] = await Promise.all([
+          admin
+            .from('therapist_clients')
+            .select('id', { count: 'exact', head: true })
+            .eq('therapist_user_id', user.id)
+            .eq('status', 'active'),
+          admin
+            .from('client_invitations')
+            .select('id', { count: 'exact', head: true })
+            .eq('therapist_user_id', user.id)
+            .eq('status', 'pending'),
+        ])
+        const total = (activeCount ?? 0) + (pendingCount ?? 0)
+        if (total >= (limit as number)) {
+          return json({
+            error: 'client_limit_reached',
+            plan,
+            limit,
+            currentActive: activeCount ?? 0,
+            currentPending: pendingCount ?? 0,
+          }, 402)
+        }
+      }
+    }
+
     // Therapist metadata
     const { data: therapistProfile } = await admin
       .from('profiles')
