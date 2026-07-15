@@ -1,76 +1,98 @@
-## Goal
-Eliminate horizontal overflow and viewport clipping across every screen (onboarding, dashboard, modals, sheets, settings, therapist portal, moments). Guarantee edge-to-edge responsive fit on iPhone SE (375px) through large Android, with proper iOS/Android safe-area handling.
 
-## Root causes to fix
+# Invitation system rebuild + surrounding fixes
 
-From the uploaded screenshots and codebase scan, the recurring issues are:
+This is a large piece of work. I've grouped it into 7 workstreams. All UI fixes are frontend-only; the invitation rebuild also touches the DB and 3 edge functions.
 
-1. **AppTour modal** (`src/components/onboarding/AppTour.tsx`) — the dialog uses `max-w-sm` + `p-4` but its inner card lacks `mx-auto` centering constraint against safe area; on 393px it's bleeding right (visible `>` arrow clipped in IMG_5725).
-2. **Bottom nav overflow** — IMG_5726 shows a 5th tab ("P…") clipped off-screen. The nav row isn't constrained to `overflow-hidden` with equal `flex-1` items inside a safe-area padded container.
-3. **Dashboard action grid** (`Find a Therapist`, `Support Circles`, `Toolkit`, `Library`) — cards extend past the right edge because the parent grid uses a fixed `gap` + `px` that overflows on narrow widths.
-4. **Global horizontal overflow** — no `overflow-x-hidden` guard on `<html>/<body>`; long words, wide tables, and inline SVGs can push layouts.
-5. **Safe-area insets** — only `AppScrollContainer` applies `env(safe-area-inset-left/right)`. Fixed elements (bottom nav, FAB, modals, crisis link, moment chrome) need `env(safe-area-inset-bottom/top)` too.
-6. **Typography** — display serif headings (`Good morning,`) use fixed `text-4xl+` without a `clamp()` scale, causing single words to overflow on 320–360px devices.
+## 1. Invitation & connection system (core rebuild)
 
-## Plan
+**Database (one migration)**
 
-### 1. Global overflow + safe-area foundation
-- `src/index.css`: add
-  - `html, body { overflow-x: hidden; overscroll-behavior-x: none; }`
-  - `:root { --safe-top: env(safe-area-inset-top); --safe-bottom: env(safe-area-inset-bottom); --safe-left: env(safe-area-inset-left); --safe-right: env(safe-area-inset-right); }`
-  - Utility classes: `.px-safe`, `.pb-safe`, `.pt-safe` that combine base padding with safe-area env vars.
-- `index.html`: ensure `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />` (add `viewport-fit=cover` if missing).
+- Consolidate on a single `client_invitations` table as the source of truth. Add missing columns if absent: `token uuid unique`, `short_code text unique` (8-char), `invited_email citext`, `therapist_user_id`, `status` (`pending|accepted|declined|expired|cancelled`), `expires_at` (default `now()+7d`), `accepted_by_user_id`, `accepted_at`, `note`, timestamps.
+- Keep legacy `therapist_invite_tokens` readable for old links but stop writing to it. `Invitation.tsx` already falls back via `lookup_invite_token`.
+- RPCs (all `SECURITY DEFINER`, `search_path=public`):
+  - `verify_client_invitation(_token uuid)` — returns therapist profile + status; never mutates.
+  - `accept_client_invitation(_token uuid)` — requires `auth.uid()`, validates status/expiry, does NOT enforce email match when the invite was sent to `""` or a matching-account email; creates `therapist_clients` row idempotently (unique on `therapist_user_id, client_user_id`), marks invite `accepted`. Returns `{ok, error}`.
+  - `decline_client_invitation(_token uuid)`.
+  - `resolve_invite_short_code(p_code text)` — returns the full token.
+  - `get_or_create_invite_token()` / `rotate_invite_token()` — therapist's personal reusable link (already exists, verify).
+  - `attach_pending_invite_after_signup(_user_id uuid, _token uuid)` — called from the client on the very first signed-in render if a pending token is present. Handles both new client_invitations and legacy tokens.
+- Unique constraint: `unique(therapist_user_id, client_user_id)` on `therapist_clients` to make double-accept a no-op.
 
-### 2. Shared responsive primitives
-- New `src/components/layout/SafeArea.tsx` — wrapper applying top/bottom/left/right safe-area padding via CSS vars.
-- New `src/components/layout/ResponsiveContainer.tsx` — enforces `w-full max-w-[100vw] px-4 sm:px-6 mx-auto` and clips overflow.
-- Tailwind config: add `screens: { xs: '375px' }` and a `clamp`-based `fluid-*` font size scale for display headings.
+**Client-side token persistence (fixes lost-invite bug)**
 
-### 3. Bottom navigation (fixes clipped 5th tab in IMG_5726)
-- Locate the bottom nav component (search `bottom-nav-height`, `BottomNav`).
-- Rewrite items row: `flex w-full` + each item `flex-1 min-w-0` + `overflow-hidden` on the row.
-- Labels: `truncate text-[10px]` with `text-center`.
-- Container: `pb-[env(safe-area-inset-bottom)] px-[env(safe-area-inset-left)]`.
-- If 5 tabs still crowd, drop icon-only mode below 360px via `xs:` breakpoint.
+Central helper `src/lib/invitation.ts` with:
+- `storePendingInvite(token)` writes to BOTH `localStorage` and `sessionStorage` under `theralink_pending_invite_token` (localStorage survives OAuth redirect + PWA cold start; sessionStorage covers private-browsing).
+- `getPendingInvite()` / `clearPendingInvite()`.
+- `consumePendingInvite(userId)` — calls `attach_pending_invite_after_signup`; on success clears storage and returns therapist name for the toast.
 
-### 4. AppTour modal (fixes clipped card + `>` arrow in IMG_5725)
-- Change outer wrapper from `p-4` to `p-4 pr-[max(1rem,env(safe-area-inset-right))] pl-[max(1rem,env(safe-area-inset-left))]`.
-- Inner card: `w-full max-w-[min(24rem,calc(100vw-2rem))]` instead of `max-w-sm`.
-- Body text: replace `text-lg`/`text-sm` with fluid scale; ensure `break-words`.
+Wire `consumePendingInvite` in exactly one place: the `onAuthStateChange('SIGNED_IN')` handler in `src/lib/auth.tsx`, so it fires regardless of auth method (email/password, Google, Apple, magic link, PWA) and regardless of whether the user landed on `/invite/:token`, `/auth`, `/onboarding`, or `/oauth/callback`.
 
-### 5. Dashboard action-card grid (fixes right-clipped cards in IMG_5726)
-- Grid: `grid grid-cols-2 gap-3 px-4` with `w-full max-w-full`.
-- Cards: `min-w-0 w-full` to allow flex/grid children to shrink.
-- Card titles use `text-base sm:text-lg` and `break-words`.
+**Route + UI updates**
 
-### 6. Landing / hero / onboarding headings
-- Replace fixed `text-4xl md:text-5xl lg:text-6xl` with `text-[clamp(1.75rem,7vw,3rem)]` for headline serif copy.
-- Ensure hero images use `max-w-full h-auto object-contain`.
+- `/invite/:token` (`src/pages/Invitation.tsx`): store token via helper on mount, then:
+  - Not signed in → "Sign in / Create account" CTA that goes to `/auth?redirect=/invite/{token}?auto=1`.
+  - Signed in + email matches → auto-accept via RPC, then redirect to `/my-therapist`.
+  - Signed in + email mismatch → show mismatch state + "Use a different account" that signs out and returns here.
+  - Legacy token fallback already works — keep it.
+- `/join/:token` legacy redirect — keep as-is (already forwards to `/invite/:token`).
+- `src/pages/Onboarding.tsx` step 3: keep manual paste as a fallback, but if a pending invite is present, pre-fill and mark connected; skip forward automatically after auth listener attaches. Auto-detection means new users who signed up via link never need to type anything.
+- `src/pages/Auth.tsx`: preserve `redirect` param through email confirmation + OAuth; ensure `emailRedirectTo` for signup includes the redirect back. Google/Apple OAuth `redirect_uri` stays `${origin}/oauth/callback` (per platform rules); the callback + auth listener finish the attach.
+- `src/pages/OAuthCallback.tsx`: no invite logic needed — the auth listener handles it. Just add a small toast if attach succeeded.
 
-### 7. Moments, Reflect, Sit, Emergency, Progress, Settings, Library, Therapist portal
-- Wrap top-level containers in `ResponsiveContainer` OR add `w-full max-w-full overflow-x-hidden px-4`.
-- Replace hardcoded widths (`w-[420px]`, `min-w-[600px]`) with responsive `w-full max-w-[420px] mx-auto`.
-- Long horizontal filter rows (tags, chips): wrap `flex-wrap` OR make horizontal scroll opt-in with `overflow-x-auto snap-x` inside a container that itself doesn't overflow the page.
+**Edge functions**
 
-### 8. Modals / bottom sheets / dialogs
-- Audit shadcn `Dialog`, `Sheet`, `Drawer` usages: enforce `max-w-[calc(100vw-2rem)]` on Dialog `content` variants globally by editing `src/components/ui/dialog.tsx` DialogContent classes.
-- Sheet side="bottom": add `pb-[env(safe-area-inset-bottom)]` and `max-h-[calc(100dvh-2rem)]`.
+- `send-client-invitation`: keep, but always insert into `client_invitations` (never legacy), include short_code in the email, and enqueue an in-app `notifications` row for existing accounts pointing to `/invite/{token}`.
+- `invite-or-attach-client`: keep as the "Add a Client" unified endpoint; ensure it returns `{token, shortCode, connectUrl}` and writes only to `client_invitations`.
+- `send-client-therapist-invite` (client → therapist): also insert a notification for existing therapist accounts.
 
-### 9. Images and media
-- Global rule via `index.css`: `img, video, svg, canvas { max-width: 100%; height: auto; }`.
+**Notifications on connection request (image-related, but part of this flow)**
 
-### 10. Verification pass
-- Playwright script under `/tmp/browser/viewport/` iterating a route list at three widths (320, 375, 393, 414) and asserting `document.documentElement.scrollWidth <= innerWidth` for each. Screenshot each. Log any offenders and fix in a follow-up pass.
+New edge function `notify-therapist-connection-request` fired when a `client_requests` row is inserted (or reused from an existing similar function). Sends the `therapist-new-connection-request` template email + inserts an in-app notification. Trigger it from the client submission code in `src/pages/TherapistMarketplace.tsx` / wherever the request is created.
+
+**Error handling & recovery**
+
+Explicit UI states in `/invite/:token`: not-found, expired, already-accepted (→ deep link), cancelled, email-mismatch, network error with "Try again". A single retry never consumes the token twice thanks to the idempotent RPCs.
+
+## 2. Admin email on therapist application submission
+
+`notify-admins-therapist-application` already sends emails + in-app notifications. The bug is that it's only invoked from one submit path. Audit call sites: search for `therapist_applications` insert / `submitted_at` update and ensure every finalize path (`TherapistSignup.tsx`, `TherapistOnboarding.tsx`, `BecomeTherapist.tsx`, the resubmit path in `TherapistPending.tsx`) calls it with `{ applicationId }`. Add a small helper `notifyAdminsOfApplication(applicationId)` used by all four.
+
+## 3. Foldable "My Therapist" card on client dashboard (image 3)
+
+`src/components/client/MyTherapistCard.tsx`: wrap the "Working with X" block + safety notice + "View Therapist Dashboard" button in a `Collapsible` (shadcn). Collapsed by default once connected (show only avatar, name, status pill, chevron). Persist open/closed in `localStorage`.
+
+## 4. Show client name + photo on therapist's client detail (image 4)
+
+`src/pages/TherapistClient.tsx` currently shows "YO / Your Therapist". Replace with the actual connected client's `public_display_name` (or `nickname`) and `avatar_url` fetched from the client's `profiles` row via the existing `therapist_clients` join. Fallback initials only when no avatar. Same header pattern used on the therapist Clients list.
+
+## 5. Foldable "Your client invite link" card (image 2)
+
+`src/components/therapist/TherapistInviteLinkCard.tsx`: wrap the body in `Collapsible`, collapsed by default. Header shows the icon, title, and a small "Invite a client" chevron button. State persisted in `localStorage`.
+
+## 6. Move plans to Professional Profile + enforce per-plan limits
+
+- Move the therapist subscription plans UI out of the current standalone page/tab and into `src/pages/TherapistProfilePage.tsx` under a "Plan & billing" section that lists Free / Starter / Pro with the existing `create-therapist-checkout` flow.
+- Client limits: read `plan` + `client_limit` from `therapist_subscriptions` via `useTherapistSubscription`. Enforce in two places:
+  - Frontend guard in `AddClientDialog.tsx` and `TherapistInviteLinkCard` (disable + upgrade CTA when `activeClientCount >= client_limit`).
+  - Server-side check in `invite-or-attach-client` and `send-client-invitation`: count `therapist_clients` where `status='active'` for the therapist, reject with `{error:'client_limit_reached', limit, plan}` when at cap. Existing invites don't count until accepted; pending invites count toward a `pending_limit` = `client_limit` (to prevent flooding).
+- Plans: Free = 3, Starter = 10, Pro = unlimited (align with `mem://business/billing-and-pricing-strategy`).
+
+## 7. Testing pass (Playwright, after build)
+
+Scripts under `/tmp/browser/invites/` covering the matrix from the request:
+new-therapist→new-client, existing→new, existing→existing, Google, email/password, link-before-signup, link-after-signup, mobile 393px + desktop 1280px. Assert: `therapist_clients` row exists exactly once, invitation status is `accepted`, no route redirects to `/onboarding` for an existing user.
 
 ## Technical notes
-- Do NOT change business logic, data fetching, or route structure.
-- All fixes are CSS/layout in `src/index.css`, `tailwind.config.ts`, `index.html`, shared layout components, and touched page/component class lists.
-- Keep desktop (`lg+`) layouts unchanged — changes gated to mobile/tablet breakpoints where feasible.
-- Preserve existing design tokens (Forest Green, 0.75rem radius, Notion+Stripe minimal).
 
-## Deliverable order
-1. Global CSS + tailwind + viewport meta (foundation).
-2. Bottom nav + AppTour + Dashboard grid (visible bugs in screenshots).
-3. Dialog/Sheet primitives.
-4. Sweep remaining pages using Playwright audit.
-5. Final Playwright verification at 320/375/393/414 widths.
+- Auth listener attach must be idempotent — guard with a ref so it runs at most once per session.
+- `attach_pending_invite_after_signup` returns `{status:'accepted'|'already'|'invalid'|'expired'}` so the client can toast appropriately without extra round-trips.
+- All new SQL follows the standard structure: CREATE → GRANT (`authenticated`, `service_role`) → ENABLE RLS → CREATE POLICY.
+- No changes to `src/integrations/supabase/client.ts`, `types.ts`, or `.env`.
+
+## Deliverables
+
+- 1 migration
+- 3 edited edge functions + 1 new (`notify-therapist-connection-request`)
+- `src/lib/invitation.ts` (new), `src/lib/auth.tsx` (wire listener)
+- Edits to: `Invitation.tsx`, `Onboarding.tsx`, `Auth.tsx`, `OAuthCallback.tsx`, `MyTherapistCard.tsx`, `TherapistInviteLinkCard.tsx`, `TherapistClient.tsx`, `TherapistProfilePage.tsx`, `AddClientDialog.tsx`, `TherapistSignup.tsx` / other app-submit paths
+- Playwright verification scripts
