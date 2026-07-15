@@ -299,7 +299,9 @@ export default function MyTherapist() {
     );
   }
 
-  const initials = connection.therapistName.slice(0, 2).toUpperCase();
+  const initials = connection.therapistName
+    .split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase() || 'T';
+
   const upcomingSessions = sessions.filter(s => s.status === 'scheduled' && new Date(s.scheduled_for) > new Date());
   const pastSessions = sessions.filter(s => s.status !== 'scheduled' || new Date(s.scheduled_for) <= new Date());
   const nextOccurrences = getNextOccurrences();
