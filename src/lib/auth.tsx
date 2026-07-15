@@ -1,7 +1,10 @@
-import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, ReactNode } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase } from '@/integrations/supabase/client';
 import i18n from '@/i18n';
+import { consumePendingInvite } from '@/lib/invitation';
+import { toast as sonnerToast } from 'sonner';
+
 
 interface Profile {
   id: string;
