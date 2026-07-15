@@ -155,15 +155,31 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
     return <div className={className}>{body}</div>;
   }
 
+  const OPEN_KEY = 'theralink_invite_link_card_open';
+  const initialOpen = (() => { try { return localStorage.getItem(OPEN_KEY) === '1'; } catch { return false; } })();
+
   return (
     <Card className={className}>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-base">
-          <Link2 className="h-4 w-4 text-primary" />
-          Your client invite link
-        </CardTitle>
-      </CardHeader>
-      <CardContent>{body}</CardContent>
+      <Collapsible
+        defaultOpen={initialOpen}
+        onOpenChange={(v) => { try { localStorage.setItem(OPEN_KEY, v ? '1' : '0'); } catch {} }}
+      >
+        <CollapsibleTrigger asChild>
+          <button type="button" className="w-full text-left" aria-label="Toggle invite link">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-base">
+                <Link2 className="h-4 w-4 text-primary" />
+                <span className="flex-1">Your client invite link</span>
+                <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform data-[state=open]:rotate-180" />
+              </CardTitle>
+            </CardHeader>
+          </button>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <CardContent>{body}</CardContent>
+        </CollapsibleContent>
+      </Collapsible>
     </Card>
   );
+
 }
