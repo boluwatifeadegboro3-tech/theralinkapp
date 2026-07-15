@@ -1,16 +1,18 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { UserCheck, MessageCircle, Clock, CheckCircle2, XCircle } from 'lucide-react';
+import { UserCheck, MessageCircle, Clock, CheckCircle2, XCircle, ChevronDown } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
 import { WorkingWithTherapistPanel } from './WorkingWithTherapistPanel';
 import type { TherapistBoundaries } from '@/lib/therapistBoundaries';
+
 
 interface TherapistInfo {
   connectionId: string;
