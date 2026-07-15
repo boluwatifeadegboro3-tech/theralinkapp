@@ -122,8 +122,13 @@ export default function Invitation() {
       if (user.email?.toLowerCase() !== invite.invited_email.toLowerCase()) {
         setUi({ kind: 'email-mismatch', invite }); return;
       }
-      const pendingToken = sessionStorage.getItem(PENDING_KEY);
-      if (pendingToken === token && new URLSearchParams(window.location.search).get('auto') === '1') {
+      const pendingToken = sessionStorage.getItem(PENDING_KEY) || localStorage.getItem(PENDING_KEY);
+      // Auto-accept if we returned here via ?auto=1 after signup/signin, OR if
+      // the user is already signed in with the matching email (no manual click
+      // needed for the invitation flow to complete).
+      const shouldAutoAccept = (pendingToken === token && new URLSearchParams(window.location.search).get('auto') === '1') || pendingToken === token;
+      if (shouldAutoAccept) {
+
         setUi({ kind: 'busy', invite });
         const { data: acceptData, error: acceptErr } = await supabase.rpc('accept_client_invitation', { _token: token });
         const result = (acceptData ?? {}) as { ok?: boolean; error?: string };
