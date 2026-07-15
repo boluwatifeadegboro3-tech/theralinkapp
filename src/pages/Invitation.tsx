@@ -105,7 +105,7 @@ export default function Invitation() {
           setUi({ kind: 'not-found' });
           return;
         }
-        sessionStorage.removeItem(PENDING_KEY);
+        clearPendingInvite();
         toast({ title: 'Connected', description: 'You are now connected with your therapist.' });
         navigate('/my-therapist', { replace: true });
         return;
@@ -128,7 +128,7 @@ export default function Invitation() {
         const { data: acceptData, error: acceptErr } = await supabase.rpc('accept_client_invitation', { _token: token });
         const result = (acceptData ?? {}) as { ok?: boolean; error?: string };
         if (!acceptErr && result.ok) {
-          sessionStorage.removeItem(PENDING_KEY);
+          clearPendingInvite();
           toast({ title: 'Connected', description: 'You are now connected with your therapist.' });
           navigate('/my-therapist', { replace: true });
           return;
@@ -177,7 +177,7 @@ export default function Invitation() {
       return;
     }
 
-    sessionStorage.removeItem(PENDING_KEY);
+    clearPendingInvite();
     setUi({ kind: 'accepted', invite });
     setTimeout(() => navigate('/my-therapist'), 1600);
   };
@@ -199,7 +199,7 @@ export default function Invitation() {
       return;
     }
 
-    sessionStorage.removeItem(PENDING_KEY);
+    clearPendingInvite();
     setUi({ kind: 'declined', invite });
   };
 
