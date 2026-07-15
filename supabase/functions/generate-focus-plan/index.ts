@@ -322,15 +322,12 @@ Deno.serve(async (req) => {
     }
 
     if (rows.length > 0) {
-      const { error: delErr } = await admin
+      // Upsert on the unique (user_id, focus_date, slot) index so concurrent
+      // invocations don't collide between the delete+insert race window.
+      const { error: upsertErr } = await admin
         .from("focus_recommendations")
-        .delete()
-        .eq("user_id", user.id)
-        .eq("focus_date", today);
-      if (delErr) console.error("delete existing focus recs failed", delErr);
-
-      const { error: insErr } = await admin.from("focus_recommendations").insert(rows);
-      if (insErr) throw insErr;
+        .upsert(rows, { onConflict: "user_id,focus_date,slot" });
+      if (upsertErr) throw upsertErr;
     }
 
     const { data: final } = await admin
