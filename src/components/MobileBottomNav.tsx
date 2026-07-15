@@ -143,7 +143,7 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
       aria-label={t('aria.mainNavigation')}
       role="navigation"
     >
-      <div className="flex items-center justify-around py-2.5" role="menubar">
+      <div className="flex items-stretch justify-around py-2.5 px-[max(0.25rem,env(safe-area-inset-left))] pr-[max(0.25rem,env(safe-area-inset-right))] w-full overflow-hidden" role="menubar">
         {navItems.map(({ to, icon: Icon, labelKey, navId }) => (
           <NavLink
             key={to}
@@ -152,15 +152,15 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
             aria-label={`Navigate to ${t(labelKey)}`}
             role="menuitem"
             className={({ isActive }) =>
-              `relative flex flex-col items-center gap-0.5 min-w-[64px] min-h-[48px] px-3 py-1.5 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/20 focus-visible:ring-offset-2 rounded-lg ${
+              `relative flex-1 min-w-0 flex flex-col items-center gap-0.5 min-h-[48px] px-1 py-1.5 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/20 focus-visible:ring-offset-2 rounded-lg ${
                 isActive ? 'text-sage' : 'text-ink-muted hover:text-foreground'
               }`
             }
           >
             {({ isActive }) => (
               <>
-                <Icon className="h-5 w-5" aria-hidden="true" strokeWidth={isActive ? 2 : 1.6} />
-                <span className="text-[10px] font-sans font-medium tracking-wide">{t(labelKey)}</span>
+                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" strokeWidth={isActive ? 2 : 1.6} />
+                <span className="text-[10px] font-sans font-medium tracking-wide truncate max-w-full">{t(labelKey)}</span>
                 {isActive && (
                   <span className="absolute -top-0.5 left-1/2 -translate-x-1/2 h-0.5 w-8 rounded-full bg-sage" aria-hidden="true" />
                 )}
