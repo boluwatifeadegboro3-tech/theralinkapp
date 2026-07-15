@@ -9,7 +9,7 @@ import {
   UserPlus, Loader2, CheckCircle2, AlertTriangle, Clock, XCircle, Ban, Mail,
 } from 'lucide-react';
 import { SupportLink } from '@/components/shared/SupportLink';
-import { usePageMeta } from '@/hooks/usePageMeta';
+import { storePendingInvite, clearPendingInvite } from '@/lib/invitation';
 
 type VerifyRow = {
   invitation_id: string;
