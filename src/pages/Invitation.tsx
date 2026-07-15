@@ -296,7 +296,7 @@ export default function Invitation() {
                 className="w-full"
                 onClick={async () => {
                   // Preserve the invite token and route back to it after auth.
-                  sessionStorage.setItem(PENDING_KEY, token);
+                  storePendingInvite(token);
                   await supabase.auth.signOut();
                   navigate(`/auth?mode=signin&email=${encodeURIComponent(ui.invite.invited_email)}&redirect=${encodeURIComponent(`/invite/${token}?auto=1`)}`, { replace: true });
                 }}
