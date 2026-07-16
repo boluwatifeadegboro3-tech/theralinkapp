@@ -96,6 +96,7 @@ const Notifications = lazy(() => import("./pages/Notifications"));
 const NotificationSettingsPage = lazy(() => import("./pages/NotificationSettingsPage"));
 
 const Reflect = lazy(() => import("./pages/Reflect"));
+const InsightReflection = lazy(() => import("./pages/InsightReflection"));
 const OAuthCallback = lazy(() => import("./pages/OAuthCallback"));
 const Connections = lazy(() => import("./pages/Connections"));
 
@@ -305,6 +306,7 @@ const router = createBrowserRouter(
         { path: "/settings/notifications", element: <NotificationSettingsPage /> },
 
         { path: "/reflect", element: <Reflect /> },
+        { path: "/reflect/insight/:noticeKey", element: <InsightReflection /> },
         { path: "/connections", element: <Connections /> },
         { path: "/integrations/:provider/callback", element: <OAuthCallback /> },
         { path: "*", element: <NotFound /> },

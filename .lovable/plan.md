@@ -1,98 +1,151 @@
+# TheraLink Intelligence & UX Overhaul — Plan
 
-# Invitation system rebuild + surrounding fixes
+This is a large scope. I'll deliver it in **4 sequenced phases** so each ships something usable and testable. You can approve the whole plan; I'll implement phase by phase.
 
-This is a large piece of work. I've grouped it into 7 workstreams. All UI fixes are frontend-only; the invitation rebuild also touches the DB and 3 edge functions.
+---
 
-## 1. Invitation & connection system (core rebuild)
+## Phase 1 — Therapist desktop/tablet sidebar + connected proactive cards
 
-**Database (one migration)**
+### 1a. Therapist Sidebar on md+ screens
+Currently `TherapistLayout.tsx` only renders `TherapistBottomNav` (mobile-style) even on desktop. `TherapistSidebar.tsx` already exists but is unused.
 
-- Consolidate on a single `client_invitations` table as the source of truth. Add missing columns if absent: `token uuid unique`, `short_code text unique` (8-char), `invited_email citext`, `therapist_user_id`, `status` (`pending|accepted|declined|expired|cancelled`), `expires_at` (default `now()+7d`), `accepted_by_user_id`, `accepted_at`, `note`, timestamps.
-- Keep legacy `therapist_invite_tokens` readable for old links but stop writing to it. `Invitation.tsx` already falls back via `lookup_invite_token`.
-- RPCs (all `SECURITY DEFINER`, `search_path=public`):
-  - `verify_client_invitation(_token uuid)` — returns therapist profile + status; never mutates.
-  - `accept_client_invitation(_token uuid)` — requires `auth.uid()`, validates status/expiry, does NOT enforce email match when the invite was sent to `""` or a matching-account email; creates `therapist_clients` row idempotently (unique on `therapist_user_id, client_user_id`), marks invite `accepted`. Returns `{ok, error}`.
-  - `decline_client_invitation(_token uuid)`.
-  - `resolve_invite_short_code(p_code text)` — returns the full token.
-  - `get_or_create_invite_token()` / `rotate_invite_token()` — therapist's personal reusable link (already exists, verify).
-  - `attach_pending_invite_after_signup(_user_id uuid, _token uuid)` — called from the client on the very first signed-in render if a pending token is present. Handles both new client_invitations and legacy tokens.
-- Unique constraint: `unique(therapist_user_id, client_user_id)` on `therapist_clients` to make double-accept a no-op.
+- Wrap `TherapistLayout` in `<SidebarProvider>`.
+- Render `<TherapistSidebar>` visible at `md:` and up; hide `<TherapistBottomNav>` at `md:` and up.
+- Add `<SidebarTrigger>` in header for collapse/expand.
+- Keep mobile behavior identical (bottom nav only).
 
-**Client-side token persistence (fixes lost-invite bug)**
+### 1b. Wire "I've noticed something" → contextual Reflect
+Today `TheralinkNoticeCard` sends users to `/journal/new?prompt=...&title=...` — blank editor ignores the insight.
 
-Central helper `src/lib/invitation.ts` with:
-- `storePendingInvite(token)` writes to BOTH `localStorage` and `sessionStorage` under `theralink_pending_invite_token` (localStorage survives OAuth redirect + PWA cold start; sessionStorage covers private-browsing).
-- `getPendingInvite()` / `clearPendingInvite()`.
-- `consumePendingInvite(userId)` — calls `attach_pending_invite_after_signup`; on success clears storage and returns therapist name for the toast.
+- New route `/reflect/insight/:noticeKey` rendered by new `InsightReflection.tsx`.
+- Page receives full notice payload (body, kind, evidence, generated_reason) via router state + fallback lookup from `theralink_notices_surfaced`.
+- Layout:
+  1. Observation card (the insight text)
+  2. "Why this was noticed" (evidence + reason)
+  3. 3 guided reflection questions generated per-kind (emotional / moment / positive / consistency / journaling) — deterministic templates seeded by the notice content, no fake AI
+  4. Journal editor beneath
+  5. Save → writes to `reflections` table with `source='insight'`, `source_ref=noticeKey`, then marks the notice completed (`theralink_notices_dismissed` with reason `completed`)
+- Update `TheralinkNoticeCard.ctaFor` positive/journaling/consistency branches to navigate to `/reflect/insight/${notice.key}` with state.
 
-Wire `consumePendingInvite` in exactly one place: the `onAuthStateChange('SIGNED_IN')` handler in `src/lib/auth.tsx`, so it fires regardless of auth method (email/password, Google, Apple, magic link, PWA) and regardless of whether the user landed on `/invite/:token`, `/auth`, `/onboarding`, or `/oauth/callback`.
+### 1c. Wire "Thera wants to ask you something" → seeded chat
+Today "Explore this with Thera" navigates `/thera?seed=<body>` — chat ignores it and shows generic welcome.
 
-**Route + UI updates**
+- Extend Thera chat page to read `?seed=` and router state `{ seededQuestion, contextPayload }`.
+- On mount for a fresh conversation with a seed:
+  - Insert an assistant message = the notice question (renders as Thera's first message, not a user echo).
+  - Send a hidden system message to the edge function containing: `detected_pattern`, `evidence`, `recent_mood_summary` (last 7 check-ins), `recent_journal_titles` (last 5), `relevant_memory_facts` (top 5 from `user_memory_facts`), `reason_generated`.
+- Edge function `chat` accepts new optional `context` block, merges into system prompt.
+- If user replies, Thera continues on-topic (no generic intro).
 
-- `/invite/:token` (`src/pages/Invitation.tsx`): store token via helper on mount, then:
-  - Not signed in → "Sign in / Create account" CTA that goes to `/auth?redirect=/invite/{token}?auto=1`.
-  - Signed in + email matches → auto-accept via RPC, then redirect to `/my-therapist`.
-  - Signed in + email mismatch → show mismatch state + "Use a different account" that signs out and returns here.
-  - Legacy token fallback already works — keep it.
-- `/join/:token` legacy redirect — keep as-is (already forwards to `/invite/:token`).
-- `src/pages/Onboarding.tsx` step 3: keep manual paste as a fallback, but if a pending invite is present, pre-fill and mark connected; skip forward automatically after auth listener attaches. Auto-detection means new users who signed up via link never need to type anything.
-- `src/pages/Auth.tsx`: preserve `redirect` param through email confirmation + OAuth; ensure `emailRedirectTo` for signup includes the redirect back. Google/Apple OAuth `redirect_uri` stays `${origin}/oauth/callback` (per platform rules); the callback + auth listener finish the attach.
-- `src/pages/OAuthCallback.tsx`: no invite logic needed — the auth listener handles it. Just add a small toast if attach succeeded.
+---
 
-**Edge functions**
+## Phase 2 — Shared Context Layer
 
-- `send-client-invitation`: keep, but always insert into `client_invitations` (never legacy), include short_code in the email, and enqueue an in-app `notifications` row for existing accounts pointing to `/invite/{token}`.
-- `invite-or-attach-client`: keep as the "Add a Client" unified endpoint; ensure it returns `{token, shortCode, connectUrl}` and writes only to `client_invitations`.
-- `send-client-therapist-invite` (client → therapist): also insert a notification for existing therapist accounts.
+Create one canonical `buildUserContext(userId, {reason, seedNoticeKey?})` helper (server + client mirror) that returns:
+- Wellbeing profile snapshot (see Phase 3)
+- Recent mood/stress/sleep trend
+- Top memory facts
+- Active focus areas
+- Recent journal themes
+- Origin notice (if any)
 
-**Notifications on connection request (image-related, but part of this flow)**
+Consumed by: `chat` edge function, `InsightReflection`, therapist pre-session digest, "I've noticed something" generator, weekly recap. This is the "same shared context" requirement.
 
-New edge function `notify-therapist-connection-request` fired when a `client_requests` row is inserted (or reused from an existing similar function). Sends the `therapist-new-connection-request` template email + inserts an in-app notification. Trigger it from the client submission code in `src/pages/TherapistMarketplace.tsx` / wherever the request is created.
+---
 
-**Error handling & recovery**
+## Phase 3 — Wellbeing Intelligence Engine
 
-Explicit UI states in `/invite/:token`: not-found, expired, already-accepted (→ deep link), cancelled, email-mismatch, network error with "Try again". A single retry never consumes the token twice thanks to the idempotent RPCs.
+Extend the existing `user_intelligence_profile` table + `update-intelligence-profile` edge function.
 
-## 2. Admin email on therapist application submission
+### 3a. Schema
+New table `wellbeing_dimensions`:
+```
+user_id, dimension (enum: anxiety, stress, mood, emotional_regulation,
+  confidence, self_esteem, motivation, energy, sleep, social_connection,
+  burnout, overthinking, relationships, work_study_stress, recovery,
+  coping_usage, reflection_consistency),
+status_score (0-100 | null), confidence (0-1),
+direction ('improving'|'stable'|'worsening'|null),
+evidence jsonb (array of {source, ref, excerpt, weight, at}),
+last_updated_at, updated_at
+```
+With RLS + GRANTs per project rules.
 
-`notify-admins-therapist-application` already sends emails + in-app notifications. The bug is that it's only invoked from one submit path. Audit call sites: search for `therapist_applications` insert / `submitted_at` update and ensure every finalize path (`TherapistSignup.tsx`, `TherapistOnboarding.tsx`, `BecomeTherapist.tsx`, the resubmit path in `TherapistPending.tsx`) calls it with `{ applicationId }`. Add a small helper `notifyAdminsOfApplication(applicationId)` used by all four.
+New table `wellbeing_milestones` for the Personal Timeline (Phase 3d).
 
-## 3. Foldable "My Therapist" card on client dashboard (image 3)
+New table `intervention_outcomes`: {user_id, intervention_key, target_dimension, before_score, after_score, delta, at} — feeds Learning Engine.
 
-`src/components/client/MyTherapistCard.tsx`: wrap the "Working with X" block + safety notice + "View Therapist Dashboard" button in a `Collapsible` (shadcn). Collapsed by default once connected (show only avatar, name, status pill, chevron). Persist open/closed in `localStorage`.
+### 3b. Analyzer
+Rewrite `update-intelligence-profile` to also update `wellbeing_dimensions`:
+- Deterministic aggregators per dimension pulling from `check_ins`, `chat_messages` (keyword+embedding), `reflections`, `user_tool_entries`, `skill_practice_log`, sleep-tagged check-ins.
+- Only writes a dimension when signal_count ≥ threshold (no invented data). Confidence reflects sample size.
+- Runs on check-in save, journal save, chat close, and nightly cron.
 
-## 4. Show client name + photo on therapist's client detail (image 4)
+### 3c. Action Engine
+New table `insight_actions` mapping dimension+direction → suggested next steps (grounding, breathing, thought record, sleep toolkit, boundary exercise, etc.). Rendered on every insight/notice card as one of `Reflect | Talk with Thera | Try exercise | Dismiss`. Never a dead end.
 
-`src/pages/TherapistClient.tsx` currently shows "YO / Your Therapist". Replace with the actual connected client's `public_display_name` (or `nickname`) and `avatar_url` fetched from the client's `profiles` row via the existing `therapist_clients` join. Fallback initials only when no avatar. Same header pattern used on the therapist Clients list.
+### 3d. Progress & Timeline
+- `/progress` page rebuild: per-dimension trend charts with 7d/30d/90d/1y/all-time toggles.
+- `/timeline` page: chronological milestones auto-generated from dimension direction changes and completed tracks.
 
-## 5. Foldable "Your client invite link" card (image 2)
+### 3e. Learning Engine
+When a user completes an intervention within 48h of an insight, log a `intervention_outcomes` row with delta of the target dimension. Recommendations re-rank by per-user effectiveness.
 
-`src/components/therapist/TherapistInviteLinkCard.tsx`: wrap the body in `Collapsible`, collapsed by default. Header shows the icon, title, and a small "Invite a client" chevron button. State persisted in `localStorage`.
+### 3f. Thera proactivity
+New nightly job `generate-proactive-insights` produces `theralink_notices_surfaced` rows only from dimensions with sufficient evidence, using templated messages with real numbers ("'tired' appeared 2× this week vs 9× last week"). Ties into the new Reflect / Chat wiring from Phase 1.
 
-## 6. Move plans to Professional Profile + enforce per-plan limits
+### 3g. Therapist summaries
+Edge function `generate-therapist-summary` runs before each therapist opens a client → produces {themes, trends, improvements, challenges, discussion_topics, effective_coping, behavioral_changes}, cached per client per day.
 
-- Move the therapist subscription plans UI out of the current standalone page/tab and into `src/pages/TherapistProfilePage.tsx` under a "Plan & billing" section that lists Free / Starter / Pro with the existing `create-therapist-checkout` flow.
-- Client limits: read `plan` + `client_limit` from `therapist_subscriptions` via `useTherapistSubscription`. Enforce in two places:
-  - Frontend guard in `AddClientDialog.tsx` and `TherapistInviteLinkCard` (disable + upgrade CTA when `activeClientCount >= client_limit`).
-  - Server-side check in `invite-or-attach-client` and `send-client-invitation`: count `therapist_clients` where `status='active'` for the therapist, reject with `{error:'client_limit_reached', limit, plan}` when at cap. Existing invites don't count until accepted; pending invites count toward a `pending_limit` = `client_limit` (to prevent flooding).
-- Plans: Free = 3, Starter = 10, Pro = unlimited (align with `mem://business/billing-and-pricing-strategy`).
+---
 
-## 7. Testing pass (Playwright, after build)
+## Phase 4 — Loading & polish
 
-Scripts under `/tmp/browser/invites/` covering the matrix from the request:
-new-therapist→new-client, existing→new, existing→existing, Google, email/password, link-before-signup, link-after-signup, mobile 393px + desktop 1280px. Assert: `therapist_clients` row exists exactly once, invitation status is `accepted`, no route redirects to `/onboarding` for an existing user.
+### 4a. Global loading system
+- Add `<PageSkeleton>` component and per-route skeletons matching final layout (Dashboard, Therapist Dashboard, Progress, Timeline, Journal, Thera chat, Insight Reflection).
+- Standardize on `AnimatePresence` fade-in (150ms) once data resolves.
+- Route-level `React.Suspense` boundaries with skeleton fallback — no white flash.
+- Query cache: keep `staleTime: 60s` on React Query hooks used by dashboards; prefetch on hover for primary nav links.
+- Reserve layout dimensions (`min-h`, aspect-ratio wrappers) on all image/chart containers to prevent CLS.
 
-## Technical notes
+### 4b. Mobile responsiveness audit
+Already partly done. Sweep remaining screens listed in this request (Progress, Timeline, InsightReflection, Therapist views) at 320/375/393/430 px, fix any overflow with the existing container tokens and safe-area padding.
 
-- Auth listener attach must be idempotent — guard with a ref so it runs at most once per session.
-- `attach_pending_invite_after_signup` returns `{status:'accepted'|'already'|'invalid'|'expired'}` so the client can toast appropriately without extra round-trips.
-- All new SQL follows the standard structure: CREATE → GRANT (`authenticated`, `service_role`) → ENABLE RLS → CREATE POLICY.
-- No changes to `src/integrations/supabase/client.ts`, `types.ts`, or `.env`.
+---
 
-## Deliverables
+## Technical Details (for reference)
 
-- 1 migration
-- 3 edited edge functions + 1 new (`notify-therapist-connection-request`)
-- `src/lib/invitation.ts` (new), `src/lib/auth.tsx` (wire listener)
-- Edits to: `Invitation.tsx`, `Onboarding.tsx`, `Auth.tsx`, `OAuthCallback.tsx`, `MyTherapistCard.tsx`, `TherapistInviteLinkCard.tsx`, `TherapistClient.tsx`, `TherapistProfilePage.tsx`, `AddClientDialog.tsx`, `TherapistSignup.tsx` / other app-submit paths
-- Playwright verification scripts
+**Files created**
+- `src/pages/InsightReflection.tsx`
+- `src/pages/Timeline.tsx`
+- `src/components/wellbeing/DimensionCard.tsx`, `DimensionTrendChart.tsx`
+- `src/components/skeletons/*` (per route)
+- `src/lib/userContext.ts` (shared context builder — client)
+- `supabase/functions/_shared/user-context.ts` (mirror — server)
+- `supabase/functions/generate-proactive-insights/index.ts`
+- `supabase/functions/generate-therapist-summary/index.ts`
+- Migrations: `wellbeing_dimensions`, `wellbeing_milestones`, `intervention_outcomes`, `insight_actions` (+ GRANTs + RLS)
+
+**Files edited**
+- `src/components/therapist/TherapistLayout.tsx` (sidebar wiring)
+- `src/components/dashboard/TheralinkNoticeCard.tsx` (new CTA routes)
+- `src/pages/Thera.tsx` + `supabase/functions/chat/index.ts` (seeded chat + context)
+- `src/pages/Progress.tsx` (rebuild)
+- `supabase/functions/update-intelligence-profile/index.ts` (dimension updates)
+- Route registration in `src/App.tsx`
+
+**Non-goals / guardrails**
+- No fabricated insights — every dimension update requires ≥ N signals; notices template real counts.
+- Client-facing copy stays plain-English, non-alarmist.
+- No changes to auth, billing, invitation system (already stabilized in prior turn).
+
+---
+
+## Suggested order of execution
+
+1. **Phase 1** (sidebar + connected notice → reflect/chat) — highest visible impact, ~1 build.
+2. **Phase 2** (shared context helper) — enabler.
+3. **Phase 3** (intelligence engine, progress, timeline, therapist summaries) — largest.
+4. **Phase 4** (loading + responsive polish) — final coat.
+
+Approve to start with Phase 1, or tell me to reorder / drop any piece.

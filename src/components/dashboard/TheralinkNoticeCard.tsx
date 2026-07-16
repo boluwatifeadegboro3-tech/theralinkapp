@@ -27,22 +27,32 @@ const MEANING: Record<TheralinkNotice['kind'], string> = {
   consistency: 'Habits like this tend to compound quietly.',
 };
 
-function ctaFor(notice: TheralinkNotice): { label: string; to: string } {
-  if (notice.cta) return notice.cta;
+/**
+ * Every notice routes to a contextual next step, never a blank editor or
+ * generic chat welcome. Reflection kinds open the InsightReflection page
+ * with the notice payload in router state. Conversational kinds open
+ * Thera with `from=thera_opener&ref=<question>` so Thera's first message
+ * is the notice itself (see useSupportChat.primeFromContext).
+ */
+function ctaFor(notice: TheralinkNotice): { label: string; to: string; useReflection?: boolean } {
   switch (notice.kind) {
     case 'emotional':
-      return { label: 'Explore this with Thera', to: `/thera?seed=${encodeURIComponent(notice.body)}` };
-    case 'moment':
-      return { label: 'Open a Moment', to: notice.momentId ? `/moments/${notice.momentId}` : '/dashboard' };
-    case 'positive':
       return {
-        label: 'Reflect on this',
-        to: `/journal/new?prompt=${encodeURIComponent('Something has been shifting. What do you think changed?')}&title=${encodeURIComponent('A shift')}`,
+        label: 'Explore this with Thera',
+        to: `/thera?from=thera_opener&ref=${encodeURIComponent(notice.body)}`,
       };
+    case 'moment':
+      return {
+        label: 'Open this moment',
+        to: notice.momentId ? `/moments/${notice.momentId}` : `/reflect/insight/${notice.key}`,
+        useReflection: !notice.momentId,
+      };
+    case 'positive':
+      return { label: 'Reflect on this', to: `/reflect/insight/${notice.key}`, useReflection: true };
     case 'consistency':
     case 'journaling':
     default:
-      return { label: 'Write about this', to: '/journal/new' };
+      return { label: 'Write about this', to: `/reflect/insight/${notice.key}`, useReflection: true };
   }
 }
 
@@ -102,7 +112,7 @@ export function TheralinkNoticeCard() {
               return (
                 <button
                   type="button"
-                  onClick={() => navigate(cta.to)}
+                  onClick={() => navigate(cta.to, cta.useReflection ? { state: { notice } } : undefined)}
                   style={{
                     background: SAGE,
                     color: CREAM,
