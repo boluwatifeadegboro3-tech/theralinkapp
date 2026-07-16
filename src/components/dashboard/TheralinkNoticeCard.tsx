@@ -112,7 +112,7 @@ export function TheralinkNoticeCard() {
               return (
                 <button
                   type="button"
-                  onClick={() => navigate(cta.to)}
+                  onClick={() => navigate(cta.to, cta.useReflection ? { state: { notice } } : undefined)}
                   style={{
                     background: SAGE,
                     color: CREAM,
