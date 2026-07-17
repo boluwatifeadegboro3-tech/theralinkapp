@@ -378,6 +378,9 @@ export default function Growth() {
           </p>
         </div>
 
+        {/* Phase 3: Wellbeing dimensions */}
+        <WellbeingDimensionsSection />
+
         {/* Phase 4: Thera's weekly discoveries + personal growth timeline */}
         <WeeklyDiscoveriesCard />
         <MentalTwinTrends />
