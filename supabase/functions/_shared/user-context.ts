@@ -147,11 +147,11 @@ export async function buildUserContext(
   const origin = (noticeRes as any)?.data ?? null;
   const origin_notice: OriginNotice | null = origin
     ? {
-        key: origin.key,
-        kind: origin.kind ?? null,
-        body: origin.body ?? null,
-        evidence: origin.evidence ?? null,
-        reason: origin.generated_reason ?? null,
+        key: origin.notice_key,
+        kind: null,
+        body: null,
+        evidence: null,
+        reason: null,
       }
     : null;
 
