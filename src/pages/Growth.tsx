@@ -9,6 +9,7 @@ import { formatFeelingTag } from '@/lib/checkin/tagLabels';
 import { WeeklyDiscoveriesCard } from '@/components/dashboard/WeeklyDiscoveriesCard';
 import { GrowthTimeline } from '@/components/growth/GrowthTimeline';
 import { MentalTwinTrends } from '@/components/growth/MentalTwinTrends';
+import { WellbeingDimensionsSection } from '@/components/wellbeing/WellbeingDimensionsSection';
 
 const FOREST_DEEP = '#2d4a3e';
 const INK = '#1a1a14';
