@@ -60,10 +60,10 @@ export default function Timeline() {
     return Array.from(map.entries());
   }, [rows]);
 
-  if (loading) return <AppShell><PageSkeleton lines={6} /></AppShell>;
+  if (loading) return <PageSkeleton lines={6} />;
 
   return (
-    <AppShell>
+    
       <div className="mx-auto w-full max-w-2xl px-4 py-6 space-y-6">
         <header className="space-y-1">
           <h1 className="text-2xl font-semibold">Your timeline</h1>
@@ -110,6 +110,6 @@ export default function Timeline() {
           </div>
         )}
       </div>
-    </AppShell>
+    
   );
 }
