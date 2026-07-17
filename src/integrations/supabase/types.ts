@@ -1675,6 +1675,93 @@ export type Database = {
           },
         ]
       }
+      insight_actions: {
+        Row: {
+          action_key: string
+          active: boolean
+          created_at: string
+          cta_href: string | null
+          cta_kind: string
+          dimension: Database["public"]["Enums"]["wellbeing_dimension"]
+          direction: Database["public"]["Enums"]["wellbeing_direction"] | null
+          id: string
+          label: string
+          priority: number
+          updated_at: string
+        }
+        Insert: {
+          action_key: string
+          active?: boolean
+          created_at?: string
+          cta_href?: string | null
+          cta_kind: string
+          dimension: Database["public"]["Enums"]["wellbeing_dimension"]
+          direction?: Database["public"]["Enums"]["wellbeing_direction"] | null
+          id?: string
+          label: string
+          priority?: number
+          updated_at?: string
+        }
+        Update: {
+          action_key?: string
+          active?: boolean
+          created_at?: string
+          cta_href?: string | null
+          cta_kind?: string
+          dimension?: Database["public"]["Enums"]["wellbeing_dimension"]
+          direction?: Database["public"]["Enums"]["wellbeing_direction"] | null
+          id?: string
+          label?: string
+          priority?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      intervention_outcomes: {
+        Row: {
+          after_score: number | null
+          at: string
+          before_score: number | null
+          created_at: string
+          delta: number | null
+          id: string
+          intervention_key: string
+          source_notice_key: string | null
+          target_dimension:
+            | Database["public"]["Enums"]["wellbeing_dimension"]
+            | null
+          user_id: string
+        }
+        Insert: {
+          after_score?: number | null
+          at?: string
+          before_score?: number | null
+          created_at?: string
+          delta?: number | null
+          id?: string
+          intervention_key: string
+          source_notice_key?: string | null
+          target_dimension?:
+            | Database["public"]["Enums"]["wellbeing_dimension"]
+            | null
+          user_id: string
+        }
+        Update: {
+          after_score?: number | null
+          at?: string
+          before_score?: number | null
+          created_at?: string
+          delta?: number | null
+          id?: string
+          intervention_key?: string
+          source_notice_key?: string | null
+          target_dimension?:
+            | Database["public"]["Enums"]["wellbeing_dimension"]
+            | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       known_devices: {
         Row: {
           device_hash: string
@@ -5856,6 +5943,84 @@ export type Database = {
         }
         Relationships: []
       }
+      wellbeing_dimensions: {
+        Row: {
+          confidence: number
+          created_at: string
+          dimension: Database["public"]["Enums"]["wellbeing_dimension"]
+          direction: Database["public"]["Enums"]["wellbeing_direction"] | null
+          evidence: Json
+          id: string
+          last_updated_at: string
+          signal_count: number
+          status_score: number | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          confidence?: number
+          created_at?: string
+          dimension: Database["public"]["Enums"]["wellbeing_dimension"]
+          direction?: Database["public"]["Enums"]["wellbeing_direction"] | null
+          evidence?: Json
+          id?: string
+          last_updated_at?: string
+          signal_count?: number
+          status_score?: number | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          confidence?: number
+          created_at?: string
+          dimension?: Database["public"]["Enums"]["wellbeing_dimension"]
+          direction?: Database["public"]["Enums"]["wellbeing_direction"] | null
+          evidence?: Json
+          id?: string
+          last_updated_at?: string
+          signal_count?: number
+          status_score?: number | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      wellbeing_milestones: {
+        Row: {
+          body: string | null
+          created_at: string
+          dimension: Database["public"]["Enums"]["wellbeing_dimension"] | null
+          id: string
+          kind: string
+          metadata: Json
+          occurred_at: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          dimension?: Database["public"]["Enums"]["wellbeing_dimension"] | null
+          id?: string
+          kind: string
+          metadata?: Json
+          occurred_at?: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          dimension?: Database["public"]["Enums"]["wellbeing_dimension"] | null
+          id?: string
+          kind?: string
+          metadata?: Json
+          occurred_at?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       circles_public: {
@@ -6610,6 +6775,25 @@ export type Database = {
         | "weekly"
         | "on_demand"
         | "never"
+      wellbeing_dimension:
+        | "anxiety"
+        | "stress"
+        | "mood"
+        | "emotional_regulation"
+        | "confidence"
+        | "self_esteem"
+        | "motivation"
+        | "energy"
+        | "sleep"
+        | "social_connection"
+        | "burnout"
+        | "overthinking"
+        | "relationships"
+        | "work_study_stress"
+        | "recovery"
+        | "coping_usage"
+        | "reflection_consistency"
+      wellbeing_direction: "improving" | "stable" | "worsening"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -6768,6 +6952,26 @@ export const Constants = {
         "on_demand",
         "never",
       ],
+      wellbeing_dimension: [
+        "anxiety",
+        "stress",
+        "mood",
+        "emotional_regulation",
+        "confidence",
+        "self_esteem",
+        "motivation",
+        "energy",
+        "sleep",
+        "social_connection",
+        "burnout",
+        "overthinking",
+        "relationships",
+        "work_study_stress",
+        "recovery",
+        "coping_usage",
+        "reflection_consistency",
+      ],
+      wellbeing_direction: ["improving", "stable", "worsening"],
     },
   },
 } as const

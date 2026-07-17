@@ -109,9 +109,11 @@ export async function buildUserContext(
     opts.seedNoticeKey
       ? supabase
           .from("theralink_notices_surfaced")
-          .select("key, kind, body, evidence, generated_reason")
+          .select("notice_key, surfaced_at")
           .eq("user_id", userId)
-          .eq("key", opts.seedNoticeKey)
+          .eq("notice_key", opts.seedNoticeKey)
+          .order("surfaced_at", { ascending: false })
+          .limit(1)
           .maybeSingle()
       : Promise.resolve({ data: null, error: null }),
   ]);
@@ -145,11 +147,11 @@ export async function buildUserContext(
   const origin = (noticeRes as any)?.data ?? null;
   const origin_notice: OriginNotice | null = origin
     ? {
-        key: origin.key,
-        kind: origin.kind ?? null,
-        body: origin.body ?? null,
-        evidence: origin.evidence ?? null,
-        reason: origin.generated_reason ?? null,
+        key: origin.notice_key,
+        kind: null,
+        body: null,
+        evidence: null,
+        reason: null,
       }
     : null;
 

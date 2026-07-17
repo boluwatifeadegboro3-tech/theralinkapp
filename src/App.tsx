@@ -32,6 +32,7 @@ const TherapeuticTools = lazy(() => import("./pages/TherapeuticTools"));
 const SupportChat = lazy(() => import("./pages/SupportChat"));
 const Growth = lazy(() => import("./pages/Growth"));
 const Activity = lazy(() => import("./pages/Activity"));
+const Timeline = lazy(() => import("./pages/Timeline"));
 
 const EmergencyCalm = lazy(() => import("./pages/EmergencyCalm"));
 const MomentSpiralling = lazy(() => import("./pages/moments/Spiralling"));
@@ -272,6 +273,7 @@ const router = createBrowserRouter(
         { path: "/reflections", element: <Navigate to="/history?tab=checkins" replace /> },
         { path: "/activity", element: <Activity /> },
         { path: "/progress", element: <Progress /> },
+        { path: "/timeline", element: <Timeline /> },
         { path: "/unsubscribe", element: <Unsubscribe /> },
         { path: "/email-unsubscribe", element: <EmailUnsubscribe /> },
         { path: "/terms", element: <Terms /> },
