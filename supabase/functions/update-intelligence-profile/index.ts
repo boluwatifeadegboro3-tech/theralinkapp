@@ -5,6 +5,7 @@
 // Idempotent: always upserts the whole profile row for the target user.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { writeDimensions } from "../_shared/wellbeing-dimensions.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
