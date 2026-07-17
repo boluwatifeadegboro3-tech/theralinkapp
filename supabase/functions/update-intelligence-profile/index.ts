@@ -218,6 +218,9 @@ Deno.serve(async (req) => {
           const row = await aggregate(admin, uid);
           const { error } = await admin.from("user_intelligence_profile").upsert(row, { onConflict: "user_id" });
           if (!error) ok++;
+          await writeDimensions(admin, uid, row as any).catch((e) =>
+            console.warn("[wellbeing-dimensions] failed for", uid, e),
+          );
         } catch (e) {
           console.warn("[update-intelligence-profile] user failed", uid, e);
         }
@@ -237,6 +240,9 @@ Deno.serve(async (req) => {
     const row = await aggregate(admin, targetUserId);
     const { error } = await admin.from("user_intelligence_profile").upsert(row, { onConflict: "user_id" });
     if (error) throw error;
+    await writeDimensions(admin, targetUserId, row as any).catch((e) =>
+      console.warn("[wellbeing-dimensions] failed for", targetUserId, e),
+    );
 
     return new Response(JSON.stringify({ ok: true, profile: row }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
