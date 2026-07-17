@@ -114,9 +114,11 @@ export async function buildUserContext(
     opts.seedNoticeKey
       ? supabase
           .from("theralink_notices_surfaced")
-          .select("key, kind, body, evidence, generated_reason")
+          .select("notice_key, surfaced_at")
           .eq("user_id", userId)
-          .eq("key", opts.seedNoticeKey)
+          .eq("notice_key", opts.seedNoticeKey)
+          .order("surfaced_at", { ascending: false })
+          .limit(1)
           .maybeSingle()
       : Promise.resolve({ data: null, error: null } as any),
   ]);
