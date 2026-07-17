@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageSkeleton } from "@/components/skeletons/PageSkeleton";
-import { AppShell } from "@/components/layout/AppShell";
+import { format } from "date-fns";
 import { format } from "date-fns";
 
 interface Milestone {
