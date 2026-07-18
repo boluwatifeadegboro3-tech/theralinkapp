@@ -1,4 +1,5 @@
-// update-intelligence-profile
+
+import { verifyJwt } from "../_shared/auth.ts";// update-intelligence-profile
 // Aggregates the last 30 days of user signals into user_intelligence_profile.
 // Called on: check-in save, carrying update, focus completion, nightly cron.
 //
@@ -6,7 +7,6 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { writeDimensions } from "../_shared/wellbeing-dimensions.ts";
-import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

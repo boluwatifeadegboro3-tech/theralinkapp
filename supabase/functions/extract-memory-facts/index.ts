@@ -1,4 +1,5 @@
-// Extracts atomic memory facts (people, events, triggers, wins, worries,
+
+import { verifyJwt } from "../_shared/auth.ts";// Extracts atomic memory facts (people, events, triggers, wins, worries,
 // coping, routines, identity, values) from a single piece of user text and
 // upserts them into user_memory_facts. Designed to be called fire-and-forget
 // from the client after a journal entry, check-in reflection, or Thera turn.
@@ -13,7 +14,6 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
-import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

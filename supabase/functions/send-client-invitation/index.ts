@@ -1,4 +1,5 @@
-// Send (or resend) a client invitation.
+
+import { verifyJwt } from "../_shared/auth.ts";// Send (or resend) a client invitation.
 //
 // Body: { email: string, message?: string, resendInvitationId?: string }
 //
@@ -14,7 +15,6 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
-import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',

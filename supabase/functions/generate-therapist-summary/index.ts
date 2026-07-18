@@ -1,4 +1,5 @@
-// generate-therapist-summary
+
+import { verifyJwt } from "../_shared/auth.ts";// generate-therapist-summary
 // Called by therapist client-detail view. Produces an evidence-backed summary
 // of a client for the therapist to review before a session. Cached per client
 // per day via pre_session_digests table when available; otherwise returns
@@ -9,7 +10,6 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildUserContext, renderContextForPrompt } from "../_shared/user-context.ts";
-import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

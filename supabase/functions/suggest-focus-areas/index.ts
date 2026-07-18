@@ -1,10 +1,10 @@
-// suggest-focus-areas — keyword + signal scorer for Focus Areas suggestions.
+
+import { verifyJwt } from "../_shared/auth.ts";// suggest-focus-areas — keyword + signal scorer for Focus Areas suggestions.
 // No LLM. Reads check_ins (feeling_tags, reflection_text) + profiles.onboarding_goals
 // and matches them against a small keyword index over the taxonomy.
 // Returns up to 5 suggestions with a one-line "why".
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

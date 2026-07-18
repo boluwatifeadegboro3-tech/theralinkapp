@@ -1,11 +1,11 @@
-// Reflection Mode prompt generator.
+
+import { verifyJwt } from "../_shared/auth.ts";// Reflection Mode prompt generator.
 // Handles three stages: initial question, follow-up, and title.
 // Stage 'question' reads life_context + recent check-ins.
 // Stage 'followup' reads q1+a1 and goes one layer deeper.
 // Stage 'title' produces a short Cormorant-italic title for the saved entry.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

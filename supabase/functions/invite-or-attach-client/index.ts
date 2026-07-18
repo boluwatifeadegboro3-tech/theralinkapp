@@ -1,4 +1,5 @@
-// Unified "Add a Client" endpoint.
+
+import { verifyJwt } from "../_shared/auth.ts";// Unified "Add a Client" endpoint.
 //
 // One entry point that:
 //   - Verifies the caller is a therapist.
@@ -12,7 +13,6 @@
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
-import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',

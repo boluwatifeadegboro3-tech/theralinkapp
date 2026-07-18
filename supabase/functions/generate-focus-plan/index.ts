@@ -1,11 +1,11 @@
-// generate-focus-plan
+
+import { verifyJwt } from "../_shared/auth.ts";// generate-focus-plan
 // Reads recent client signals, scores actions in focus_action_library,
 // writes today's 4-slot plan (right_now / later_today / this_afternoon /
 // tonight) to focus_recommendations, and returns them. When force=true or
 // custom_text is provided, the full plan is regenerated.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
-import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",

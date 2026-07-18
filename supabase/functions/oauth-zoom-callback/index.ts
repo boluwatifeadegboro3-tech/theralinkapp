@@ -1,6 +1,6 @@
-import { z } from 'https://esm.sh/zod@3.23.8'
+
+import { verifyJwt } from "../_shared/auth.ts";import { z } from 'https://esm.sh/zod@3.23.8'
 import {
-import { verifyJwt } from "../_shared/auth.ts";
   corsHeaders,
   json,
   verifyOAuthState,
