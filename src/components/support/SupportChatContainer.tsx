@@ -115,6 +115,10 @@ export function SupportChatContainer() {
       return;
     }
     scrollModeRef.current = 'bottom';
+    // Activation funnel: first Thera chat message ever.
+    void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
+      fireActivation('first_thera_chat', user?.id, {}),
+    );
     sendMessage(message);
   };
 
