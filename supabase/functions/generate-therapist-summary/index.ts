@@ -30,7 +30,7 @@ Deno.serve(async (req) => {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    const { data: userData } = await verifyJwt(req.headers.get('Authorization')));
+    const { data: userData } = await verifyJwt(req.headers.get('Authorization'));
     const therapistId = userData?.user?.id;
     if (!therapistId) {
       return new Response(JSON.stringify({ error: "unauthorized" }), {
