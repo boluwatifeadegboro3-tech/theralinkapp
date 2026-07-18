@@ -3257,6 +3257,108 @@ export type Database = {
           },
         ]
       }
+      pulse_prompts: {
+        Row: {
+          answer_scale: number | null
+          answer_text: string | null
+          answered_at: string | null
+          created_at: string
+          dimension: string | null
+          dismissed_at: string | null
+          expires_at: string
+          followup_action_key: string | null
+          id: string
+          kind: string
+          prompt_key: string
+          prompt_text: string
+          scale_high_label: string | null
+          scale_low_label: string | null
+          scale_max: number
+          scale_min: number
+          scheduled_for: string
+          sent_at: string | null
+          user_id: string
+        }
+        Insert: {
+          answer_scale?: number | null
+          answer_text?: string | null
+          answered_at?: string | null
+          created_at?: string
+          dimension?: string | null
+          dismissed_at?: string | null
+          expires_at?: string
+          followup_action_key?: string | null
+          id?: string
+          kind?: string
+          prompt_key: string
+          prompt_text: string
+          scale_high_label?: string | null
+          scale_low_label?: string | null
+          scale_max?: number
+          scale_min?: number
+          scheduled_for?: string
+          sent_at?: string | null
+          user_id: string
+        }
+        Update: {
+          answer_scale?: number | null
+          answer_text?: string | null
+          answered_at?: string | null
+          created_at?: string
+          dimension?: string | null
+          dismissed_at?: string | null
+          expires_at?: string
+          followup_action_key?: string | null
+          id?: string
+          kind?: string
+          prompt_key?: string
+          prompt_text?: string
+          scale_high_label?: string | null
+          scale_low_label?: string | null
+          scale_max?: number
+          scale_min?: number
+          scheduled_for?: string
+          sent_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      pulse_settings: {
+        Row: {
+          created_at: string
+          frequency: string
+          id: string
+          push_enabled: boolean
+          quiet_end_hour: number
+          quiet_start_hour: number
+          timezone: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          frequency?: string
+          id?: string
+          push_enabled?: boolean
+          quiet_end_hour?: number
+          quiet_start_hour?: number
+          timezone?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          frequency?: string
+          id?: string
+          push_enabled?: boolean
+          quiet_end_hour?: number
+          quiet_start_hour?: number
+          timezone?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       push_subscriptions: {
         Row: {
           auth: string
