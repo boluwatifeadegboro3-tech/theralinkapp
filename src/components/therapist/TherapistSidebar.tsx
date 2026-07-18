@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, CheckSquare, Settings, Shield, ClipboardEdit, UserCircle, Inbox } from 'lucide-react';
+import { LayoutDashboard, Users, CheckSquare, Settings, CreditCard, ClipboardEdit, UserCircle, Inbox } from 'lucide-react';
 
 import {
   Sidebar,
