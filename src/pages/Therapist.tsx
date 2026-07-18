@@ -636,6 +636,23 @@ export default function Therapist() {
                 />
               </div>
             )}
+            {subscriptionStatus && !isLapsed && subscriptionStatus.tier === 'free' && (
+              <div className="px-4 sm:px-6 lg:px-8 pt-4 max-w-[1280px] mx-auto w-full">
+                <button
+                  type="button"
+                  onClick={() => setActiveView('admin')}
+                  className="w-full flex items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/5 hover:bg-primary/10 transition-colors px-4 py-3 text-left"
+                >
+                  <div>
+                    <div className="text-sm font-semibold text-foreground">You're on the Free plan</div>
+                    <div className="text-xs text-muted-foreground mt-0.5">
+                      View Starter and Pro pricing to unlock more clients and features.
+                    </div>
+                  </div>
+                  <span className="text-xs text-primary font-medium shrink-0">View plans →</span>
+                </button>
+              </div>
+            )}
             <HomeView
 
               activeClients={activeClients}
