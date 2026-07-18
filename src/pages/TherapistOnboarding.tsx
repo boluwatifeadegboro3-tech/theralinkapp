@@ -263,6 +263,20 @@ export default function TherapistOnboarding() {
   const s = (v: unknown): string => (typeof v === 'string' ? v : v == null ? '' : String(v));
   const t = (v: unknown): string => s(v).trim();
 
+  // Coerce a free-text field (which the user may fill via textarea or that we may
+  // hydrate as an array from Postgres text[]) into a clean string[] for storage.
+  const toTextArray = (v: unknown): string[] | null => {
+    if (Array.isArray(v)) {
+      const arr = v.map((x) => String(x).trim()).filter(Boolean);
+      return arr.length ? arr : null;
+    }
+    if (typeof v === 'string') {
+      const arr = v.split(/[\n;]+/).map((s) => s.trim()).filter(Boolean);
+      return arr.length ? arr : null;
+    }
+    return null;
+  };
+
   // Autosave when leaving a step (best-effort, silent).
   const autosave = async () => {
     if (!user) return;
