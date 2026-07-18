@@ -189,7 +189,7 @@ export default function TherapistOnboarding() {
     if (p.practice_website) setPracticeWebsite(p.practice_website);
     if (p.social_links && typeof p.social_links === 'object') setSocialLinks({ linkedin: '', instagram: '', twitter: '', ...p.social_links });
     if (p.office_address) setOfficeAddress(p.office_address);
-    if (p.insurance_accepted) setInsuranceAccepted(p.insurance_accepted);
+    if (p.insurance_accepted) setInsuranceAccepted(Array.isArray(p.insurance_accepted) ? p.insurance_accepted.join(', ') : String(p.insurance_accepted));
     if (p.session_length_minutes != null) setSessionLengthMinutes(String(p.session_length_minutes));
     if (p.cancellation_policy) setCancellationPolicy(p.cancellation_policy);
     if (p.evening_weekend_availability != null) setEveningWeekendAvailability(p.evening_weekend_availability);
