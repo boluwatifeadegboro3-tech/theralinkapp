@@ -39,8 +39,10 @@ serve(async (req) => {
     const supaAuth = createClient(supabaseUrl, supabaseAnonKey, {
       global: { headers: { Authorization: authHeader } },
     });
-    const { data: { user }, error: userErr } = await supaAuth.auth.getUser();
-    if (userErr || !user) return json({ error: "Invalid token" }, 401);
+    const token = authHeader.replace(/^Bearer\s+/i, "");
+    const { data: claims, error: userErr } = await supaAuth.auth.getClaims(token);
+    if (userErr || !claims?.claims?.sub) return json({ error: "Invalid token" }, 401);
+    const user = { id: claims.claims.sub as string };
 
     const supa = createClient(supabaseUrl, supabaseServiceKey);
 
