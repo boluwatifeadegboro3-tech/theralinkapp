@@ -1,54 +1,36 @@
-## What's actually happening
+## Problem
 
-Two confirmed backend issues explain "most buttons hang / some open, some don't":
+The "Daily reflection" card on the Dashboard (`src/pages/Dashboard.tsx` line 253–261) currently shows a static motivational quote from `src/data/quotes.ts`, picked only from onboarding goals. It never adapts to what the user is actually facing today — their Carrying tags, latest check-in, Today's Focus theme, or trending wellbeing dimensions.
 
-**1. Client invitations query returns 403 for every signed-in user**
+## Goal
 
-Network log:
-```
-GET /rest/v1/client_invitations?... → 403
-{"message":"permission denied for table users"}
-```
+Turn the Daily reflection line into a personalised, present-tense reflective sentence that responds to the user's current context. Same visual card, same "Daily reflection" eyebrow, same serif italic — only the source of the sentence changes.
 
-The RLS policy `"Invited users can view their invitations"` runs `SELECT email FROM auth.users WHERE id = auth.uid()`, but the `authenticated` role has no grant on `auth.users`. Every dashboard load fires this query, so any surface that awaits it (invitations widget, therapist card, and anything wrapped in the same query batch) stalls.
+## Approach
 
-**2. Edge functions fail auth under the new asymmetric signing keys**
+1. New edge function `generate-daily-reflection` (mirrors `generate-reflection-prompts` conventions: `verifyJwt`, CORS, Lovable AI gateway, `google/gemini-2.5-flash`).
+   Reads for the signed-in user:
+   - Today's Carrying tags + Today's Focus theme from `daily_focus` / `check_in_themes`
+   - Most recent 1–3 `check_ins` (mood_int, feeling_tags, reflection_text)
+   - `user_intelligence_profile` snapshot (dominant themes, current struggle)
+   - Trending `wellbeing_dimensions` (worsening direction wins)
+   - Fallback: `profiles.life_experiences` + `custom_focus_areas`
 
-Confirmed live:
-- `track-activity` → `{"ok":true,"skipped":"invalid_token"}`
-- `check-subscription` → `Auth failed - returning free tier - Auth session missing!`
-- Earlier `generate-weekly-discoveries` → `401 Invalid token` (already fixed by switching to `getClaims`).
+   Returns `{ reflection: string }` — one warm, second-person reflective line, 12–24 words, plain English, no advice, no clinical jargon, no "you should". Never a generic motivational quote.
 
-~40 other edge functions still call `supabase.auth.getUser()` the old way. Under the new signing keys they either return 401 or silently degrade, so features that depend on them (focus plan, session prep, spiral chat, support chat, checkout, delete account, oauth callbacks, etc.) hang or misbehave.
+   Deterministic fallback: keyword-mapped sentences (grief / burnout / anxiety / relationships / work / low mood / general) so the card never shows a broken state.
 
-## Fix
+2. Client hook `useDailyReflection` in `src/hooks/useDailyReflection.ts`:
+   - Caches result per user + local date in `localStorage` (`theralink:daily_reflection:<uid>:<yyyy-mm-dd>`).
+   - Invalidates on `theralink:check-in-saved`, `theralink:carrying-updated`, and `theralink:focus-plan-updated` so it refreshes the moment context changes (matches existing reactive pattern used by the Focus Plan).
+   - Returns `{ reflection, loading }`.
 
-### A. Repair `client_invitations` RLS (one migration)
-
-- Drop the `"Invited users can view their invitations"` policy that reads `auth.users`.
-- Replace with a policy that only checks `invited_user_id = auth.uid()` (populated on signup by `attach_pending_invite_after_signup`), which needs no `auth.users` read.
-- For the pre-signup email-match path, keep using the existing `SECURITY DEFINER` RPC `verify_client_invitation(token)` — the UI already calls it and it bypasses RLS safely.
-
-### B. Migrate every edge function from `auth.getUser()` → `auth.getClaims(token)`
-
-Standard swap used already in `generate-weekly-discoveries` and `check-therapist-subscription`:
-
-```ts
-const token = req.headers.get("Authorization")?.replace("Bearer ", "");
-const { data: claims, error } = await supabase.auth.getClaims(token);
-const userId = claims?.claims?.sub;
-const email  = claims?.claims?.email;
-```
-
-Apply to every file listed by `rg -l "auth.getUser" supabase/functions/` (~40 functions), preserving each function's existing error/CORS behaviour. No business-logic changes.
-
-### C. Verify
-
-1. Reload dashboard → confirm the `client_invitations` request returns 200.
-2. Hit `track-activity`, `check-subscription`, `generate-focus-plan`, `support-chat`, `spiral-chat` from the UI → confirm 200 and correct `userId` in edge logs.
-3. Manually click through the buttons the user reported (Today's Focus, Thera, Timeline, Reflect, Therapist tab) and watch the network panel for 4xx/5xx.
+3. Update `src/pages/Dashboard.tsx`:
+   - Remove `getPersonalizedQuote` usage for this card only (the `DailyQuote` component elsewhere is untouched).
+   - Render `reflection` from the hook inside the existing card. Keep eyebrow, gradient, serif italic styling exactly as-is. Show a subtle shimmer while loading; on failure fall back to the deterministic sentence.
 
 ## Out of scope
 
-- No UI redesign, no new features, no changes to focus plan / pulse / intelligence logic.
-- No touching `src/integrations/supabase/client.ts`, auth config, or signing-key settings.
+- No changes to `DailyQuote.tsx`, `Reflect.tsx`, `generate-reflection-prompts`, or `src/data/quotes.ts`.
+- No visual redesign of the card.
+- No new tables or migrations.
