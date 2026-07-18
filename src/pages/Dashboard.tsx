@@ -47,7 +47,7 @@ import { SubscriptionSuccessModal } from '@/components/subscription';
 import { InstallPrompt } from '@/components/InstallPrompt';
 import { AppFooter } from '@/components/layout/AppFooter';
 import { DesktopShell } from '@/components/layout/DesktopShell';
-import { getPersonalizedQuote } from '@/data/quotes';
+import { useDailyReflection } from '@/hooks/useDailyReflection';
 
 export default function Dashboard() {
   usePageMeta(PAGE_META.dashboard);
@@ -143,9 +143,10 @@ export default function Dashboard() {
 
   const handleSignOut = async () => { await signOut(); navigate('/auth'); };
 
-  // Daily quote — pulled from existing personalized-quote module
-  const { quote } = useMemo(
-    () => getPersonalizedQuote(profile?.onboarding_goals || []),
+  // Daily reflection — personalised to what the user is facing right now
+  const { reflection: dailyReflection, loading: reflectionLoading } = useDailyReflection();
+  const _unusedQuoteMemo = useMemo(
+    () => ({ text: '' }),
     [profile?.onboarding_goals]
   );
 
