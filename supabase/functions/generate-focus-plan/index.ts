@@ -5,6 +5,7 @@
 // custom_text is provided, the full plan is regenerated.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -172,7 +173,7 @@ Deno.serve(async (req) => {
     });
     const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE);
 
-    const { data: userData, error: userErr } = await userClient.auth.getUser();
+    const { data: userData, error: userErr } = await verifyJwt(req.headers.get('Authorization'));
     if (userErr || !userData?.user) {
       return new Response(JSON.stringify({ error: "unauthorized" }), {
         status: 401,

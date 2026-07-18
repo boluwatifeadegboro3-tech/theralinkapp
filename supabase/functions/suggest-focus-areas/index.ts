@@ -4,6 +4,7 @@
 // Returns up to 5 suggestions with a one-line "why".
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -109,7 +110,7 @@ Deno.serve(async (req) => {
       { global: { headers: { Authorization: authHeader } } },
     );
 
-    const { data: userData } = await supabase.auth.getUser();
+    const { data: userData } = await verifyJwt(req.headers.get('Authorization'));
     const userId = userData?.user?.id;
     if (!userId) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {

@@ -6,6 +6,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { writeDimensions } from "../_shared/wellbeing-dimensions.ts";
+import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -201,7 +202,7 @@ Deno.serve(async (req) => {
 
     if (!targetUserId && authHeader.startsWith("Bearer ")) {
       const token = authHeader.slice(7);
-      const { data: userData } = await admin.auth.getUser(token);
+      const { data: userData } = await verifyJwt(req.headers.get('Authorization'));
       if (userData?.user?.id) targetUserId = userData.user.id;
     }
 

@@ -9,6 +9,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildUserContext, renderContextForPrompt } from "../_shared/user-context.ts";
+import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -29,7 +30,7 @@ Deno.serve(async (req) => {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    const { data: userData } = await admin.auth.getUser(authHeader.slice(7));
+    const { data: userData } = await verifyJwt(req.headers.get('Authorization')));
     const therapistId = userData?.user?.id;
     if (!therapistId) {
       return new Response(JSON.stringify({ error: "unauthorized" }), {

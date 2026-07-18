@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import {
+import { verifyJwt } from "../_shared/auth.ts";
   buildFallbackPlan,
   KNOWN_RESET_IDS,
   RESET_LOOKUP,
@@ -44,7 +45,7 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_ANON_KEY") ?? "",
       { global: { headers: { Authorization: authHeader } } },
     );
-    const { data: userData } = await supabaseClient.auth.getUser();
+    const { data: userData } = await verifyJwt(req.headers.get('Authorization'));
     if (!userData.user) return json({ error: "Unauthorized" }, 401);
 
     // Rate limit

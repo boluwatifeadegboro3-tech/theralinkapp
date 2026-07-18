@@ -1,5 +1,6 @@
 import { z } from 'https://esm.sh/zod@3.23.8'
 import {
+import { verifyJwt } from "../_shared/auth.ts";
   corsHeaders,
   json,
   getUserClient,
@@ -26,7 +27,7 @@ Deno.serve(async (req) => {
     if (!auth) return json({ error: 'unauthenticated' }, 401)
 
     const userClient = getUserClient(auth)
-    const { data: { user } } = await userClient.auth.getUser()
+    const { data: { user } } = await verifyJwt(req.headers.get('Authorization'))
     if (!user) return json({ error: 'unauthenticated' }, 401)
 
     const parsed = Body.safeParse(await req.json())

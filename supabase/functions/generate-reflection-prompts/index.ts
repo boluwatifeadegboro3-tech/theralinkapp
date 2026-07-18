@@ -5,6 +5,7 @@
 // Stage 'title' produces a short Cormorant-italic title for the saved entry.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -67,7 +68,7 @@ Deno.serve(async (req) => {
     const userClient = createClient(SUPABASE_URL, ANON, {
       global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } },
     });
-    const { data: ud } = await userClient.auth.getUser();
+    const { data: ud } = await verifyJwt(req.headers.get('Authorization'));
     const user = ud?.user;
     if (!user) {
       return new Response(JSON.stringify({ error: "unauthorized" }), {

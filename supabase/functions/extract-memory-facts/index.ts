@@ -13,6 +13,7 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
+import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -50,7 +51,7 @@ serve(async (req) => {
     const supaAuth = createClient(supabaseUrl, supabaseAnonKey, {
       global: { headers: { Authorization: authHeader } },
     });
-    const { data: { user }, error: userErr } = await supaAuth.auth.getUser();
+    const { data: { user }, error: userErr } = await verifyJwt(req.headers.get('Authorization'));
     if (userErr || !user) return json({ error: "Invalid token" }, 401);
 
     const body = await req.json().catch(() => ({}));

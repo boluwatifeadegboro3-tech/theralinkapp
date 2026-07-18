@@ -1,6 +1,7 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
+import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -122,7 +123,7 @@ serve(async (req) => {
     });
 
     // Verify JWT and get authenticated user
-    const { data: { user: authUser }, error: userError } = await supabaseAuth.auth.getUser();
+    const { data: { user: authUser }, error: userError } = await verifyJwt(req.headers.get('Authorization'));
     
     if (userError || !authUser) {
       console.error('Auth validation failed:', userError);
