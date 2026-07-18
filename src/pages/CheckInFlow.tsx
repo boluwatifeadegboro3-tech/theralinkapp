@@ -319,6 +319,10 @@ export default function CheckInFlow() {
     if (typeof window !== 'undefined') {
       window.dispatchEvent(new CustomEvent('theralink:checkin-saved', { detail: { id: data?.id } }));
     }
+    // Activation funnel: first check-in ever.
+    void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
+      fireActivation('first_check_in', user?.id, { source: 'conversational' }),
+    );
     const memText = [openingAnswer, oneSentence, allMoods.join(', ')].filter(Boolean).join('\n');
     if (memText.trim().length >= 12) {
       import('@/lib/memory').then(({ rememberFromText }) =>

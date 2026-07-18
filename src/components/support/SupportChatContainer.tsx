@@ -115,6 +115,14 @@ export function SupportChatContainer() {
       return;
     }
     scrollModeRef.current = 'bottom';
+    // Activation funnel: first Thera chat message ever.
+    void Promise.all([
+      import('@/lib/activationAnalytics'),
+      import('@/integrations/supabase/client'),
+    ]).then(async ([{ fireActivation }, { supabase }]) => {
+      const { data } = await supabase.auth.getUser();
+      if (data.user?.id) void fireActivation('first_thera_chat', data.user.id, {});
+    });
     sendMessage(message);
   };
 

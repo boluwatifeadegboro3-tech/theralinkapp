@@ -422,6 +422,10 @@ export default function Therapist() {
         }
       }
       if (error) throw error;
+      // Activation funnel: therapist sent an invitation.
+      void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
+        fireActivation('therapist_invite_sent', user?.id, { mode: (data as any)?.mode ?? 'unknown' }),
+      );
 
       if ((data as any)?.mode === 'existing_user') {
         if ((data as any).alreadyConnected) {

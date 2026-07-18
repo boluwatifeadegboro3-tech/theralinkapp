@@ -134,6 +134,9 @@ export default function Invitation() {
         const result = (acceptData ?? {}) as { ok?: boolean; error?: string };
         if (!acceptErr && result.ok) {
           clearPendingInvite();
+          void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
+            fireActivation('therapist_invite_accepted', user?.id, { auto: true }),
+          );
           toast({ title: 'Connected', description: 'You are now connected with your therapist.' });
           navigate('/my-therapist', { replace: true });
           return;
@@ -183,6 +186,9 @@ export default function Invitation() {
     }
 
     clearPendingInvite();
+    void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
+      fireActivation('therapist_invite_accepted', user?.id, { manual: true }),
+    );
     setUi({ kind: 'accepted', invite });
     setTimeout(() => navigate('/my-therapist'), 1600);
   };
