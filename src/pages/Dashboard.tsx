@@ -256,8 +256,11 @@ export default function Dashboard() {
                 style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0ece0 100%)' }}
               >
                 <p className="eyebrow mb-3" style={{ color: '#4a7c6a' }}>Daily reflection</p>
-                <p className="font-display italic text-xl md:text-2xl leading-snug" style={{ color: '#b8975a' }}>
-                  "{quote.text}"
+                <p
+                  className={`font-display italic text-xl md:text-2xl leading-snug transition-opacity ${reflectionLoading ? 'opacity-60' : 'opacity-100'}`}
+                  style={{ color: '#b8975a' }}
+                >
+                  "{dailyReflection}"
                 </p>
               </div>
             </div>
