@@ -203,8 +203,8 @@ export default function Timeline() {
           id: `mm-${row.id}`,
           kind: "moment",
           occurredAt: row.created_at as string,
-          title: row.moment_type ? String(row.moment_type).replace(/_/g, " ") : "Moment",
-          body: (row.note as string | null) ?? null,
+          title: row.kind ? String(row.kind).replace(/_/g, " ") : "Moment",
+          body: (row.text as string | null) ?? null,
         });
       });
 
