@@ -475,7 +475,12 @@ export default function TherapistOnboarding() {
       await refreshProfile();
       navigate('/therapist-pending', { replace: true });
     } catch (e: any) {
-      toast({ title: 'Could not save', description: e.message ?? 'Please try again.', variant: 'destructive' });
+      console.error('therapist onboarding submit failed', e);
+      toast({
+        title: "We couldn't submit your profile",
+        description: 'Please try again, or contact support if the problem continues.',
+        variant: 'destructive',
+      });
     } finally {
       setSubmitting(false);
     }
