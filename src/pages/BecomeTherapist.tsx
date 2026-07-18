@@ -29,11 +29,17 @@ export default function BecomeTherapist() {
         .select('*')
         .eq('user_id', user.id)
         .maybeSingle();
+      // Approved therapists shouldn't keep seeing the "Welcome to the network"
+      // page — send them straight into the console.
+      if (data?.status === 'approved') {
+        navigate('/therapist', { replace: true });
+        return;
+      }
       setExistingApplication(data);
       setCheckingApplication(false);
     };
     if (!authLoading) checkExistingApplication();
-  }, [user, authLoading]);
+  }, [user, authLoading, navigate]);
 
   const handleStartApplication = () => {
     // Explicit therapist intent — persist locally and best-effort on the profile
