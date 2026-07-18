@@ -702,7 +702,26 @@ export default function Therapist() {
         return <TherapistSettingsView activeClients={activeClients} />;
 
       case 'profile':
-        return <TherapistProfileView />;
+        return (
+          <div>
+            <div className="px-4 sm:px-6 pt-4 max-w-3xl">
+              <button
+                type="button"
+                onClick={() => setActiveView('admin')}
+                className="w-full flex items-center justify-between gap-3 rounded-xl border border-border bg-card hover:bg-accent transition-colors px-4 py-3 text-left"
+              >
+                <div>
+                  <div className="text-sm font-semibold text-foreground">Billing & Plan</div>
+                  <div className="text-xs text-muted-foreground mt-0.5">
+                    View pricing, manage your subscription, and see plan limits.
+                  </div>
+                </div>
+                <span className="text-xs text-primary font-medium shrink-0">Open →</span>
+              </button>
+            </div>
+            <TherapistProfileView />
+          </div>
+        );
 
       default:
         return null;
