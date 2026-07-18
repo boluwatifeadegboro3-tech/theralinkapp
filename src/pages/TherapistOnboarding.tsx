@@ -183,7 +183,7 @@ export default function TherapistOnboarding() {
     // Optional
     if (p.education_details) setEducationDetails(p.education_details);
     if (p.additional_certifications) setAdditionalCertifications(p.additional_certifications);
-    if (p.professional_memberships) setProfessionalMemberships(p.professional_memberships);
+    if (p.professional_memberships) setProfessionalMemberships(Array.isArray(p.professional_memberships) ? p.professional_memberships.join('\n') : String(p.professional_memberships));
     if (p.intro_video_url) setIntroVideoUrl(p.intro_video_url);
     if (p.profile_banner_url) setProfileBannerUrl(p.profile_banner_url);
     if (p.practice_website) setPracticeWebsite(p.practice_website);
