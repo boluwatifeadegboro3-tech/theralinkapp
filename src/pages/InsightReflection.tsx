@@ -1,19 +1,21 @@
 import { useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Loader2, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Loader2, Sparkles, TrendingUp } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { fireMilestone } from '@/lib/milestones';
+import { fireActivation } from '@/lib/activationAnalytics';
 import { toast } from '@/hooks/use-toast';
 import type { TheralinkNotice } from '@/hooks/useTheralinkNotices';
 
 /**
  * Contextual reflection page opened from a Theralink notice card.
- * Renders the observation, why it was noticed, three guided questions
- * seeded from the notice kind, and a journal editor. On save the
- * reflection is stored and the source notice is marked dismissed
- * with reason `completed` so it won't resurface.
+ * Renders the observation, three guided questions seeded from the notice
+ * kind, and a journal editor. On save we (a) persist the reflection with
+ * full linkage (notice, mood-at-time, related check-in), (b) show an
+ * explicit success screen so the user knows where it went, and only then
+ * (c) offer navigation to the Timeline or Home.
  */
 
 const CREAM = '#f7f4ef';
@@ -107,6 +109,10 @@ export default function InsightReflection() {
 
   const [answers, setAnswers] = useState<string[]>(['', '', '']);
   const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState<null | {
+    savedAt: string;
+    hasTherapist: boolean;
+  }>(null);
 
   const canSave = answers.some((a) => a.trim().length >= 3);
 
@@ -114,16 +120,37 @@ export default function InsightReflection() {
     if (!user || !canSave || saving) return;
     setSaving(true);
     try {
-      // Persist as a reflection. Fold the guided prompts + answers into q1/a1/q2/a2
-      // so it renders correctly in the existing history UI.
+      // 1) Look up the most recent check-in from today so we can attach
+      //    mood / emotions / check-in id as reflection metadata.
+      const since = new Date();
+      since.setHours(0, 0, 0, 0);
+      const { data: ci } = await supabase
+        .from('check_ins')
+        .select('id, mood_int, feeling_tags')
+        .eq('user_id', user.id)
+        .gte('created_at', since.toISOString())
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      // 2) Detect whether the user has a connected therapist so the
+      //    success screen tells the truth about who will see it.
+      const { count: therapistCount } = await supabase
+        .from('therapist_clients')
+        .select('id', { count: 'exact', head: true })
+        .eq('client_user_id', user.id)
+        .eq('status', 'active');
+      const hasTherapist = (therapistCount ?? 0) > 0;
+
+      // 3) Fold the guided prompts + answers into q1/a1/q2/a2 so it renders
+      //    correctly in the existing history UI, and persist full linkage.
       const q1 = questions[0];
       const a1 = answers[0].trim();
       const q2 = [questions[1], answers[1]?.trim(), '', questions[2], answers[2]?.trim()]
         .filter(Boolean)
         .join('\n\n');
-      const a2 = null;
 
-      const { error } = await (supabase as any)
+      const { error } = await (supabase as unknown as { from: (t: string) => { insert: (v: Record<string, unknown>) => Promise<{ error: unknown }> } })
         .from('reflections')
         .insert({
           user_id: user.id,
@@ -131,25 +158,31 @@ export default function InsightReflection() {
           q1,
           a1: a1 || questions.map((q, i) => `${q}\n${answers[i]?.trim() ?? ''}`).join('\n\n'),
           q2: q2 || null,
+          notice_key: notice?.key ?? noticeKey ?? null,
+          notice_kind: notice?.kind ?? null,
+          insight_body: notice?.body ?? null,
+          mood_at_time: ci?.mood_int ?? null,
+          emotions: ci?.feeling_tags ?? null,
+          check_in_id: ci?.id ?? null,
         });
       if (error) throw error;
 
-      // Mark the source notice completed so it won't resurface.
+      // 4) Mark the source notice completed so it won't resurface.
       if (notice?.key) {
-        await (supabase as any).from('theralink_notices_dismissed').insert({
-          user_id: user.id,
-          notice_key: notice.key,
-        });
+        await (supabase as unknown as { from: (t: string) => { insert: (v: Record<string, unknown>) => Promise<unknown> } })
+          .from('theralink_notices_dismissed')
+          .insert({ user_id: user.id, notice_key: notice.key });
       }
 
       void fireMilestone('first_reflection');
+      void fireActivation('first_reflection', user.id, { notice_kind: notice?.kind ?? null });
       try {
         window.dispatchEvent(new CustomEvent('theralink:reflection-saved'));
-      } catch {}
+      } catch {/* ignore */}
       void import('@/lib/interventionOutcomes').then(({ logInterventionOutcome }) =>
         logInterventionOutcome('reflection', user.id).catch(() => {}),
       );
-      import('@/lib/memory').then(({ rememberFromText }) =>
+      void import('@/lib/memory').then(({ rememberFromText }) =>
         rememberFromText({
           text: [notice?.body, ...questions.map((q, i) => `${q}\n${answers[i]?.trim() ?? ''}`)]
             .filter(Boolean)
@@ -158,17 +191,101 @@ export default function InsightReflection() {
         }),
       );
 
-      toast({ title: 'Saved', description: 'Your reflection is in your history.' });
-      navigate('/history');
-    } catch (e: any) {
+      setSaved({
+        savedAt: new Date().toISOString(),
+        hasTherapist,
+      });
+    } catch (e) {
+      const message = e instanceof Error ? e.message : 'Please try again.';
       toast({
         variant: 'destructive',
         title: "Couldn't save",
-        description: e?.message ?? 'Please try again.',
+        description: message,
       });
       setSaving(false);
     }
   };
+
+  // ─── Success screen ──────────────────────────────────────────────
+  if (saved) {
+    return (
+      <div
+        className="route-frame"
+        style={{
+          minHeight: '100dvh',
+          background: CREAM,
+          padding: '20px 16px 40px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <motion.div
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          style={{ maxWidth: 480, width: '100%' }}
+        >
+          <div
+            style={{
+              width: 56,
+              height: 56,
+              borderRadius: 999,
+              background: SAGE,
+              color: CREAM,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              margin: '0 auto 20px',
+            }}
+          >
+            <CheckCircle2 className="h-7 w-7" />
+          </div>
+          <h1
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontSize: 28,
+              color: FOREST,
+              margin: 0,
+              marginBottom: 8,
+              textAlign: 'center',
+            }}
+          >
+            Reflection saved
+          </h1>
+          <p style={{ color: INK_MUTED, fontSize: 13, textAlign: 'center', margin: 0, marginBottom: 24 }}>
+            {new Date(saved.savedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
+          </p>
+
+          <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 24px 0', display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <SuccessLine icon={<Clock className="h-4 w-4" />}>
+              Added to your <strong>Between-Session Timeline</strong>.
+            </SuccessLine>
+            <SuccessLine icon={<Sparkles className="h-4 w-4" />}>
+              Thera will use this to better understand your patterns.
+            </SuccessLine>
+            <SuccessLine icon={<TrendingUp className="h-4 w-4" />}>
+              Visible in your <strong>Progress</strong> and Reflections history.
+            </SuccessLine>
+            {saved.hasTherapist && (
+              <SuccessLine icon={<CheckCircle2 className="h-4 w-4" />}>
+                Your therapist will see this in your weekly summary.
+              </SuccessLine>
+            )}
+          </ul>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            <button type="button" onClick={() => navigate('/timeline')} style={primaryBtn}>
+              View Timeline <ArrowRight className="h-4 w-4" />
+            </button>
+            <button type="button" onClick={() => navigate('/dashboard')} style={secondaryBtn}>
+              Continue home
+            </button>
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
 
   return (
     <div
@@ -358,3 +475,52 @@ export default function InsightReflection() {
     </div>
   );
 }
+
+function SuccessLine({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <li
+      style={{
+        display: 'flex',
+        gap: 12,
+        alignItems: 'flex-start',
+        background: '#fff',
+        border: `1px solid ${SAGE}22`,
+        borderRadius: 12,
+        padding: '12px 14px',
+        fontSize: 14,
+        color: INK,
+        lineHeight: 1.5,
+      }}
+    >
+      <span style={{ color: SAGE, marginTop: 2, flexShrink: 0 }}>{icon}</span>
+      <span>{children}</span>
+    </li>
+  );
+}
+
+const primaryBtn: React.CSSProperties = {
+  background: SAGE,
+  color: CREAM,
+  border: 'none',
+  padding: '14px 22px',
+  borderRadius: 999,
+  fontFamily: 'Outfit, sans-serif',
+  fontSize: 15,
+  fontWeight: 500,
+  cursor: 'pointer',
+  display: 'inline-flex',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 8,
+};
+
+const secondaryBtn: React.CSSProperties = {
+  background: 'transparent',
+  color: FOREST,
+  border: `1px solid ${SAGE}55`,
+  padding: '12px 22px',
+  borderRadius: 999,
+  fontFamily: 'Outfit, sans-serif',
+  fontSize: 14,
+  cursor: 'pointer',
+};
