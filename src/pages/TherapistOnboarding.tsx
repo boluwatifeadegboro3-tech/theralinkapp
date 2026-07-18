@@ -329,7 +329,7 @@ export default function TherapistOnboarding() {
     });
     if (step >= 6) Object.assign(payload, {
       office_address: t(officeAddress) || undefined,
-      insurance_accepted: t(insuranceAccepted) || undefined,
+      insurance_accepted: toTextArray(insuranceAccepted) ?? undefined,
       session_length_minutes: sessionLengthMinutes ? Number(sessionLengthMinutes) : undefined,
       cancellation_policy: t(cancellationPolicy) || undefined,
       evening_weekend_availability: eveningWeekendAvailability,
