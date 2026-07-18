@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { useNavigate } from "react-router-dom";
 import type { WellbeingDimension } from "@/hooks/useWellbeingDimensions";
+import { DimensionTrendChart } from "@/components/wellbeing/DimensionTrendChart";
+import { dimensionHasHistory } from "@/hooks/useDimensionHistory";
 
 const LABELS: Record<string, string> = {
   mood: "Mood",
@@ -60,7 +62,11 @@ export function DimensionCard({ dimension }: Props) {
               <span className="text-2xl font-semibold tabular-nums">{score}</span>
               <span className="text-xs text-muted-foreground">/ 100</span>
             </div>
-            <Progress value={score} className="h-1.5" />
+            {dimensionHasHistory(dimension.dimension) ? (
+              <DimensionTrendChart dimension={dimension.dimension} days={30} height={56} />
+            ) : (
+              <Progress value={score} className="h-1.5" />
+            )}
           </div>
         ) : (
           <p className="text-sm text-muted-foreground">Not enough signal yet.</p>
@@ -73,7 +79,7 @@ export function DimensionCard({ dimension }: Props) {
           variant="ghost"
           size="sm"
           className="w-full justify-between px-2"
-          onClick={() => nav(`/timeline?dimension=${dimension.dimension}`)}
+          onClick={() => nav(`/wellbeing/${dimension.dimension}`)}
         >
           View history
           <ArrowRight className="h-4 w-4" />
