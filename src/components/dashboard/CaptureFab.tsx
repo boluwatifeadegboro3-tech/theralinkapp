@@ -50,6 +50,9 @@ export function CaptureFab() {
       toast({ title: 'Could not save', description: error.message, variant: 'destructive' });
       return;
     }
+    void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
+      fireActivation('first_moment_used', user.id, { source: 'dashboard_fab' }),
+    );
     setText('');
     setOpen(false);
     toast({
