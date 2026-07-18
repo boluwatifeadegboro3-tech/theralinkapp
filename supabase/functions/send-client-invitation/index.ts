@@ -63,16 +63,16 @@ Deno.serve(async (req) => {
 
     const admin = createClient(supabaseUrl, serviceKey)
 
-    const [{ data: therapistRole }, { data: adminRole }, { data: verifiedProfile }] = await Promise.all([
+    const [{ data: therapistRole }, { data: adminRole }] = await Promise.all([
       admin.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'therapist').maybeSingle(),
       admin.from('user_roles').select('role').eq('user_id', user.id).eq('role', 'admin').maybeSingle(),
-      admin.from('profiles').select('therapist_verified').eq('id', user.id).maybeSingle(),
     ])
-    // Only accept a verified therapist role. Self-editable profile fields
-    // (intent_role, professional_title, therapist_bio) do NOT count — any
-    // authenticated user can set them and would otherwise be able to send
-    // "your therapist invited you" emails to arbitrary addresses.
-    const isVerifiedTherapist = !!therapistRole || !!adminRole || (verifiedProfile as any)?.therapist_verified === true
+    // Only accept a verified therapist/admin role in user_roles.
+    // Self-editable profile fields (intent_role, professional_title,
+    // therapist_bio, profiles.therapist_verified) do NOT count — any
+    // authenticated user can set them and would otherwise be able to
+    // impersonate a therapist to send invitations to arbitrary addresses.
+    const isVerifiedTherapist = !!therapistRole || !!adminRole
     if (!isVerifiedTherapist) return json({ error: 'forbidden' }, 403)
 
     // Per-plan client limit enforcement.
