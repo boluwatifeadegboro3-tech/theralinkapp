@@ -319,7 +319,7 @@ export default function TherapistOnboarding() {
     if (step >= 4) Object.assign(payload, {
       education_details: t(educationDetails) || undefined,
       additional_certifications: t(additionalCertifications) || undefined,
-      professional_memberships: t(professionalMemberships) || undefined,
+      professional_memberships: toTextArray(professionalMemberships) ?? undefined,
     });
     if (step >= 5) Object.assign(payload, {
       intro_video_url: t(introVideoUrl) || undefined,
