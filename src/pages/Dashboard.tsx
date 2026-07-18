@@ -27,6 +27,7 @@ import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
 import { AppTour } from '@/components/onboarding/AppTour';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
+import TheraPulseCard from '@/components/dashboard/TheraPulseCard';
 
 import { TheralinkNoticeCard } from '@/components/dashboard/TheralinkNoticeCard';
 import { TheraProactiveNudge } from '@/components/dashboard/TheraProactiveNudge';
