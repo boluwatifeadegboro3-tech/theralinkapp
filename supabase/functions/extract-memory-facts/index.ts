@@ -1,4 +1,5 @@
-// Extracts atomic memory facts (people, events, triggers, wins, worries,
+
+import { verifyJwt } from "../_shared/auth.ts";// Extracts atomic memory facts (people, events, triggers, wins, worries,
 // coping, routines, identity, values) from a single piece of user text and
 // upserts them into user_memory_facts. Designed to be called fire-and-forget
 // from the client after a journal entry, check-in reflection, or Thera turn.
@@ -50,7 +51,7 @@ serve(async (req) => {
     const supaAuth = createClient(supabaseUrl, supabaseAnonKey, {
       global: { headers: { Authorization: authHeader } },
     });
-    const { data: { user }, error: userErr } = await supaAuth.auth.getUser();
+    const { data: { user }, error: userErr } = await verifyJwt(req.headers.get('Authorization'));
     if (userErr || !user) return json({ error: "Invalid token" }, 401);
 
     const body = await req.json().catch(() => ({}));

@@ -1,4 +1,5 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
+
+import { verifyJwt } from "../_shared/auth.ts";import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
 
 const corsHeaders = {
@@ -29,7 +30,7 @@ Deno.serve(async (req) => {
     const userClient = createClient(supabaseUrl, anonKey, {
       global: { headers: { Authorization: auth } },
     })
-    const { data: { user } } = await userClient.auth.getUser()
+    const { data: { user } } = await verifyJwt(req.headers.get('Authorization'))
     if (!user) {
       return new Response(JSON.stringify({ error: 'unauthenticated' }), {
         status: 401,

@@ -1,4 +1,5 @@
-// Generates a personalized daily focus for the signed-in user.
+
+import { verifyJwt } from "../_shared/auth.ts";// Generates a personalized daily focus for the signed-in user.
 // Deterministic journey selection with per-phase variant rotation so the
 // same journey produces different steps day-to-day.
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
@@ -276,7 +277,7 @@ Deno.serve(async (req) => {
     if (!token) return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
     const supabase = createClient(SUPABASE_URL, SERVICE_KEY);
-    const { data: userData, error: userErr } = await supabase.auth.getUser(token);
+    const { data: userData, error: userErr } = await verifyJwt(req.headers.get('Authorization'));
     if (userErr || !userData.user) return new Response(JSON.stringify({ error: "Unauthorized" }), { status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" } });
 
     const userId = userData.user.id;

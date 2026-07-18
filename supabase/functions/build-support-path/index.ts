@@ -8,6 +8,7 @@ import {
   type NeedType,
   type PathPlan,
 } from "../_shared/focusPathFallback.ts";
+import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -44,7 +45,7 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_ANON_KEY") ?? "",
       { global: { headers: { Authorization: authHeader } } },
     );
-    const { data: userData } = await supabaseClient.auth.getUser();
+    const { data: userData } = await verifyJwt(req.headers.get('Authorization'));
     if (!userData.user) return json({ error: "Unauthorized" }, 401);
 
     // Rate limit

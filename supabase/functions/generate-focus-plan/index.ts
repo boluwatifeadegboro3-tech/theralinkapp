@@ -1,4 +1,5 @@
-// generate-focus-plan
+
+import { verifyJwt } from "../_shared/auth.ts";// generate-focus-plan
 // Reads recent client signals, scores actions in focus_action_library,
 // writes today's 4-slot plan (right_now / later_today / this_afternoon /
 // tonight) to focus_recommendations, and returns them. When force=true or
@@ -172,7 +173,7 @@ Deno.serve(async (req) => {
     });
     const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE);
 
-    const { data: userData, error: userErr } = await userClient.auth.getUser();
+    const { data: userData, error: userErr } = await verifyJwt(req.headers.get('Authorization'));
     if (userErr || !userData?.user) {
       return new Response(JSON.stringify({ error: "unauthorized" }), {
         status: 401,

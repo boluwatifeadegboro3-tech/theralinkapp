@@ -1,4 +1,5 @@
-// suggest-focus-areas — keyword + signal scorer for Focus Areas suggestions.
+
+import { verifyJwt } from "../_shared/auth.ts";// suggest-focus-areas — keyword + signal scorer for Focus Areas suggestions.
 // No LLM. Reads check_ins (feeling_tags, reflection_text) + profiles.onboarding_goals
 // and matches them against a small keyword index over the taxonomy.
 // Returns up to 5 suggestions with a one-line "why".
@@ -109,7 +110,7 @@ Deno.serve(async (req) => {
       { global: { headers: { Authorization: authHeader } } },
     );
 
-    const { data: userData } = await supabase.auth.getUser();
+    const { data: userData } = await verifyJwt(req.headers.get('Authorization'));
     const userId = userData?.user?.id;
     if (!userId) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {

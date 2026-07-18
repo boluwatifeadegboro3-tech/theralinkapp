@@ -1,4 +1,5 @@
-// Unified "Add a Client" endpoint.
+
+import { verifyJwt } from "../_shared/auth.ts";// Unified "Add a Client" endpoint.
 //
 // One entry point that:
 //   - Verifies the caller is a therapist.
@@ -44,7 +45,7 @@ Deno.serve(async (req) => {
     const userClient = createClient(supabaseUrl, anonKey, {
       global: { headers: { Authorization: auth } },
     })
-    const { data: { user } } = await userClient.auth.getUser()
+    const { data: { user } } = await verifyJwt(req.headers.get('Authorization'))
     if (!user) return json({ error: 'unauthenticated' }, 401)
 
     const parsed = Body.safeParse(await req.json())

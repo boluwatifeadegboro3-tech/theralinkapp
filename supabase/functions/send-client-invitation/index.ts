@@ -1,4 +1,5 @@
-// Send (or resend) a client invitation.
+
+import { verifyJwt } from "../_shared/auth.ts";// Send (or resend) a client invitation.
 //
 // Body: { email: string, message?: string, resendInvitationId?: string }
 //
@@ -48,7 +49,7 @@ Deno.serve(async (req) => {
     const userClient = createClient(supabaseUrl, anonKey, {
       global: { headers: { Authorization: auth } },
     })
-    const { data: { user } } = await userClient.auth.getUser()
+    const { data: { user } } = await verifyJwt(req.headers.get('Authorization'))
     if (!user) return json({ error: 'unauthenticated' }, 401)
 
     const parsed = Body.safeParse(await req.json().catch(() => ({})))

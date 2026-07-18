@@ -1,4 +1,5 @@
-// update-intelligence-profile
+
+import { verifyJwt } from "../_shared/auth.ts";// update-intelligence-profile
 // Aggregates the last 30 days of user signals into user_intelligence_profile.
 // Called on: check-in save, carrying update, focus completion, nightly cron.
 //
@@ -201,7 +202,7 @@ Deno.serve(async (req) => {
 
     if (!targetUserId && authHeader.startsWith("Bearer ")) {
       const token = authHeader.slice(7);
-      const { data: userData } = await admin.auth.getUser(token);
+      const { data: userData } = await verifyJwt(req.headers.get('Authorization'));
       if (userData?.user?.id) targetUserId = userData.user.id;
     }
 

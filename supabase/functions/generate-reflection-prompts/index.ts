@@ -1,4 +1,5 @@
-// Reflection Mode prompt generator.
+
+import { verifyJwt } from "../_shared/auth.ts";// Reflection Mode prompt generator.
 // Handles three stages: initial question, follow-up, and title.
 // Stage 'question' reads life_context + recent check-ins.
 // Stage 'followup' reads q1+a1 and goes one layer deeper.
@@ -67,7 +68,7 @@ Deno.serve(async (req) => {
     const userClient = createClient(SUPABASE_URL, ANON, {
       global: { headers: { Authorization: req.headers.get("Authorization") ?? "" } },
     });
-    const { data: ud } = await userClient.auth.getUser();
+    const { data: ud } = await verifyJwt(req.headers.get('Authorization'));
     const user = ud?.user;
     if (!user) {
       return new Response(JSON.stringify({ error: "unauthorized" }), {

@@ -1,4 +1,5 @@
-// generate-therapist-summary
+
+import { verifyJwt } from "../_shared/auth.ts";// generate-therapist-summary
 // Called by therapist client-detail view. Produces an evidence-backed summary
 // of a client for the therapist to review before a session. Cached per client
 // per day via pre_session_digests table when available; otherwise returns
@@ -29,7 +30,7 @@ Deno.serve(async (req) => {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    const { data: userData } = await admin.auth.getUser(authHeader.slice(7));
+    const { data: userData } = await verifyJwt(req.headers.get('Authorization'));
     const therapistId = userData?.user?.id;
     if (!therapistId) {
       return new Response(JSON.stringify({ error: "unauthorized" }), {
