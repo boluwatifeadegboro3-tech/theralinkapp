@@ -1,39 +1,23 @@
-## Per-dimension trend charts (final item)
+## Fixes
 
-Add real time-series charts so users can see how each wellbeing dimension has moved over 7d / 30d / 90d, not just the current status score.
+### 1. Approved therapists shouldn't keep seeing the "Welcome to the network" screen
+`/become-therapist` isn't wrapped in `AuthenticatedRedirect`, so an already-approved therapist who lands on that URL (footer link, marketing link, remembered URL) always sees the "Application Approved / Open Therapist Console" panel again.
 
-### What ships
+Fix in `src/pages/BecomeTherapist.tsx`: after the existing application is loaded, if `existingApplication.status === 'approved'`, `navigate('/therapist', { replace: true })` immediately instead of rendering the approval card. Approved therapists go straight into the console; only pending / rejected / no-application users still see the page.
 
-1. **New `DimensionTrendChart` component** (`src/components/wellbeing/DimensionTrendChart.tsx`)
-   - Recharts area+line chart, single dimension, ~80px tall inline / ~240px tall on dedicated view.
-   - Range toggle: 7d / 30d / 90d (segmented control, defaults to 30d).
-   - Y axis 0–100 for status-score dimensions; empty state when signal_count is 0.
+### 2. Therapist pricing & subscriptions aren't discoverable
+`TherapistSubscriptionCard` (Starter / Pro / annual pricing) and `SubscriptionStatusBanner` are only reachable through the `admin` view in `src/pages/Therapist.tsx`. On mobile, `TherapistBottomNav` doesn't include Admin, and the Profile view has no link to it, so most therapists never see pricing.
 
-2. **New `useDimensionHistory(dimension, days)` hook** (`src/hooks/useDimensionHistory.ts`)
-   - Pulls the underlying signal per dimension from tables already in use by the analyzer:
-     - `mood`, `stress`, `sleep`, `anxiety`, `energy`, `burnout` → `check_ins` (existing columns, normalised to 0–100 the same way the analyzer does, so the chart matches the card).
-     - `reflection_consistency` → daily count from `reflections`.
-     - `coping_usage` → daily count from `user_tool_entries`.
-     - `focus_completion` (if surfaced) → daily completion rate from `focus_recommendations`.
-   - Buckets into daily points, forward-fills gaps as null (chart renders a dotted gap, not a fake zero).
-   - No new tables, no new edge functions — reads existing rows only.
+Fix:
+- Rename the sidebar item `admin` → `Billing & Plan` (icon: `CreditCard`) in `src/components/therapist/TherapistSidebar.tsx` so it's obviously where subscriptions live. Keep the same `admin` view key so URLs/tests stay stable.
+- Add a "Billing & Plan" entry point on mobile: add a small `Billing & Plan` card/link inside the Profile view (`TherapistProfileView` — the component rendered for the `profile` case in `Therapist.tsx`) that calls `setActiveView('admin')`. This keeps the 5-item bottom nav unchanged but gives mobile therapists a clear path to pricing.
+- On the therapist dashboard (home view), if `useTherapistSubscription` reports the therapist is on the free tier, show a compact "View plans" link/banner that routes to the `admin` view. This makes pricing visible without hunting.
 
-3. **Inline sparkline on `DimensionCard`**
-   - Replace the current static `Progress` bar with a 30-day mini sparkline for dimensions that have a time series. Keeps the numeric score + direction chip above it.
-   - Dimensions without a mapped signal source keep the current Progress bar (unchanged).
+### 3. "Back to Dashboard" from `/my-therapist` after accepting an invite
+`MyTherapist.tsx` uses `SmartBackButton`, which calls `navigate(-1)` when `canGoBackInApp()` is true. After accepting an invitation the user's previous entry is `/invite/<token>`, which auto-navigates back to `/my-therapist` — so the back button appears to do nothing / loop.
 
-4. **Dedicated dimension detail route** `/wellbeing/:dimension`
-   - Full-size `DimensionTrendChart` with 7/30/90 toggle at the top.
-   - Below the chart: the milestone list already rendered by `/timeline?dimension=X`, inlined so it's one screen.
-   - "View history" button on `DimensionCard` routes here instead of `/timeline`.
+Fix in `src/pages/MyTherapist.tsx`: replace the `SmartBackButton` in the header with a plain `Button` that always does `navigate('/dashboard')`. The label already reads "Back to Dashboard", so explicit navigation matches the label and avoids the invite-page loop.
 
-### Out of scope (unchanged)
-
-- No new DB tables, migrations, edge functions, or cron jobs.
-- No changes to how dimensions or milestones are computed — this is a read-only visualisation layer over data that already exists.
-- Timeline page is untouched; the new route reuses its milestone query.
-
-### Files
-
-- Create: `src/components/wellbeing/DimensionTrendChart.tsx`, `src/hooks/useDimensionHistory.ts`, `src/pages/WellbeingDimensionDetail.tsx`
-- Edit: `src/components/wellbeing/DimensionCard.tsx` (sparkline + new route), `src/App.tsx` (register `/wellbeing/:dimension`)
+## Out of scope
+- No changes to invitation acceptance RPCs, subscription pricing, or Stripe checkout flow.
+- No redesign of the therapist console layout beyond the sidebar label + one new profile link + one dashboard hint.
