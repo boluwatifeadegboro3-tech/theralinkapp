@@ -30,7 +30,7 @@ const mainItems: { key: TherapistView; label: string; icon: typeof LayoutDashboa
 
 const manageItems: { key: TherapistView; label: string; icon: typeof LayoutDashboard }[] = [
   { key: 'profile', label: 'Profile', icon: UserCircle },
-  { key: 'admin', label: 'Admin', icon: Shield },
+  { key: 'admin', label: 'Billing & Plan', icon: CreditCard },
   { key: 'settings', label: 'Settings', icon: Settings },
 ];
 
