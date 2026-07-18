@@ -345,7 +345,7 @@ export default function TherapistOnboarding() {
     if (step >= 8) Object.assign(payload, {
       lgbtq_affirming: lgbtqAffirming,
       faith_based: faithBased,
-      cultural_expertise: t(culturalExpertise) || undefined,
+      cultural_expertise: toTextArray(culturalExpertise) ?? undefined,
     });
     // Strip undefined keys so we don't overwrite existing values with null.
     Object.keys(payload).forEach((k) => payload[k] === undefined && delete payload[k]);
