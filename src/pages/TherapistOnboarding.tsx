@@ -394,7 +394,7 @@ export default function TherapistOnboarding() {
         // Optional milestones
         education_details: t(educationDetails) || null,
         additional_certifications: t(additionalCertifications) || null,
-        professional_memberships: t(professionalMemberships) || null,
+        professional_memberships: toTextArray(professionalMemberships),
         intro_video_url: t(introVideoUrl) || null,
         profile_banner_url: t(profileBannerUrl) || null,
         practice_website: t(practiceWebsite) || null,
