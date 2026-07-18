@@ -183,13 +183,13 @@ export default function TherapistOnboarding() {
     // Optional
     if (p.education_details) setEducationDetails(p.education_details);
     if (p.additional_certifications) setAdditionalCertifications(p.additional_certifications);
-    if (p.professional_memberships) setProfessionalMemberships(p.professional_memberships);
+    if (p.professional_memberships) setProfessionalMemberships(Array.isArray(p.professional_memberships) ? p.professional_memberships.join('\n') : String(p.professional_memberships));
     if (p.intro_video_url) setIntroVideoUrl(p.intro_video_url);
     if (p.profile_banner_url) setProfileBannerUrl(p.profile_banner_url);
     if (p.practice_website) setPracticeWebsite(p.practice_website);
     if (p.social_links && typeof p.social_links === 'object') setSocialLinks({ linkedin: '', instagram: '', twitter: '', ...p.social_links });
     if (p.office_address) setOfficeAddress(p.office_address);
-    if (p.insurance_accepted) setInsuranceAccepted(p.insurance_accepted);
+    if (p.insurance_accepted) setInsuranceAccepted(Array.isArray(p.insurance_accepted) ? p.insurance_accepted.join(', ') : String(p.insurance_accepted));
     if (p.session_length_minutes != null) setSessionLengthMinutes(String(p.session_length_minutes));
     if (p.cancellation_policy) setCancellationPolicy(p.cancellation_policy);
     if (p.evening_weekend_availability != null) setEveningWeekendAvailability(p.evening_weekend_availability);
@@ -201,7 +201,7 @@ export default function TherapistOnboarding() {
     if (p.treatment_philosophy) setTreatmentPhilosophy(p.treatment_philosophy);
     if (p.lgbtq_affirming != null) setLgbtqAffirming(p.lgbtq_affirming);
     if (p.faith_based != null) setFaithBased(p.faith_based);
-    if (p.cultural_expertise) setCulturalExpertise(p.cultural_expertise);
+    if (p.cultural_expertise) setCulturalExpertise(Array.isArray(p.cultural_expertise) ? p.cultural_expertise.join('\n') : String(p.cultural_expertise));
     setHydrated(true);
   }, [profile, hydrated]);
 
@@ -263,6 +263,20 @@ export default function TherapistOnboarding() {
   const s = (v: unknown): string => (typeof v === 'string' ? v : v == null ? '' : String(v));
   const t = (v: unknown): string => s(v).trim();
 
+  // Coerce a free-text field (which the user may fill via textarea or that we may
+  // hydrate as an array from Postgres text[]) into a clean string[] for storage.
+  const toTextArray = (v: unknown): string[] | null => {
+    if (Array.isArray(v)) {
+      const arr = v.map((x) => String(x).trim()).filter(Boolean);
+      return arr.length ? arr : null;
+    }
+    if (typeof v === 'string') {
+      const arr = v.split(/[\n;]+/).map((s) => s.trim()).filter(Boolean);
+      return arr.length ? arr : null;
+    }
+    return null;
+  };
+
   // Autosave when leaving a step (best-effort, silent).
   const autosave = async () => {
     if (!user) return;
@@ -305,7 +319,7 @@ export default function TherapistOnboarding() {
     if (step >= 4) Object.assign(payload, {
       education_details: t(educationDetails) || undefined,
       additional_certifications: t(additionalCertifications) || undefined,
-      professional_memberships: t(professionalMemberships) || undefined,
+      professional_memberships: toTextArray(professionalMemberships) ?? undefined,
     });
     if (step >= 5) Object.assign(payload, {
       intro_video_url: t(introVideoUrl) || undefined,
@@ -315,7 +329,7 @@ export default function TherapistOnboarding() {
     });
     if (step >= 6) Object.assign(payload, {
       office_address: t(officeAddress) || undefined,
-      insurance_accepted: t(insuranceAccepted) || undefined,
+      insurance_accepted: toTextArray(insuranceAccepted) ?? undefined,
       session_length_minutes: sessionLengthMinutes ? Number(sessionLengthMinutes) : undefined,
       cancellation_policy: t(cancellationPolicy) || undefined,
       evening_weekend_availability: eveningWeekendAvailability,
@@ -331,7 +345,7 @@ export default function TherapistOnboarding() {
     if (step >= 8) Object.assign(payload, {
       lgbtq_affirming: lgbtqAffirming,
       faith_based: faithBased,
-      cultural_expertise: t(culturalExpertise) || undefined,
+      cultural_expertise: toTextArray(culturalExpertise) ?? undefined,
     });
     // Strip undefined keys so we don't overwrite existing values with null.
     Object.keys(payload).forEach((k) => payload[k] === undefined && delete payload[k]);
@@ -350,17 +364,6 @@ export default function TherapistOnboarding() {
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const toTextArray = (v: unknown): string[] | null => {
-    if (Array.isArray(v)) {
-      const arr = v.map((x) => String(x).trim()).filter(Boolean);
-      return arr.length ? arr : null;
-    }
-    if (typeof v === 'string') {
-      const arr = v.split(/[\n,;]+/).map((s) => s.trim()).filter(Boolean);
-      return arr.length ? arr : null;
-    }
-    return null;
-  };
 
   const handleSubmit = async () => {
     if (!user) return;
@@ -472,7 +475,12 @@ export default function TherapistOnboarding() {
       await refreshProfile();
       navigate('/therapist-pending', { replace: true });
     } catch (e: any) {
-      toast({ title: 'Could not save', description: e.message ?? 'Please try again.', variant: 'destructive' });
+      console.error('therapist onboarding submit failed', e);
+      toast({
+        title: "We couldn't submit your profile",
+        description: 'Please try again, or contact support if the problem continues.',
+        variant: 'destructive',
+      });
     } finally {
       setSubmitting(false);
     }
