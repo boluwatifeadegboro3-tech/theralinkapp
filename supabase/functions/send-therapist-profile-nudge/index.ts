@@ -9,14 +9,20 @@ Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
 
   try {
-    const { data: { user }, error: authErr } = await verifyJwt(req.headers.get('Authorization'))
-    if (authErr || !user) {
-      return json({ error: 'Unauthorized' }, 401)
-    }
+    const nudgeToken = req.headers.get('x-nudge-admin-token') || ''
+    const envToken = Deno.env.get('NUDGE_ADMIN_TOKEN') || ''
+    const isTokenOk = !!envToken && nudgeToken === envToken
 
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE)
-    const { data: isAdmin } = await admin.rpc('has_role', { _user_id: user.id, _role: 'admin' })
-    if (!isAdmin) return json({ error: 'Forbidden' }, 403)
+
+    if (!isTokenOk) {
+      const { data: { user }, error: authErr } = await verifyJwt(req.headers.get('Authorization'))
+      if (authErr || !user) {
+        return json({ error: 'Unauthorized' }, 401)
+      }
+      const { data: isAdmin } = await admin.rpc('has_role', { _user_id: user.id, _role: 'admin' })
+      if (!isAdmin) return json({ error: 'Forbidden' }, 403)
+    }
 
     const body = await req.json().catch(() => ({}))
     const mode = body.mode === 'batch' ? 'batch' : 'test'
