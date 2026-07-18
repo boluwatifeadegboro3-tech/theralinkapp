@@ -145,10 +145,7 @@ export default function Dashboard() {
 
   // Daily reflection — personalised to what the user is facing right now
   const { reflection: dailyReflection, loading: reflectionLoading } = useDailyReflection();
-  const _unusedQuoteMemo = useMemo(
-    () => ({ text: '' }),
-    [profile?.onboarding_goals]
-  );
+
 
   // Prevent dashboard flash for therapist applicants while their post-auth route
   // resolves. We wait for BOTH profile and role to be known, and we also block
