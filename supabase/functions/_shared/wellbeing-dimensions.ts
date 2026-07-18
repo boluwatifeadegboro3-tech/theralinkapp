@@ -185,13 +185,29 @@ export function analyzeDimensions(input: AggregateInput): DimRow[] {
   return rows;
 }
 
+const DIRECTION_LABEL: Record<Direction, string> = {
+  improving: "improving",
+  stable: "stable",
+  worsening: "needs attention",
+};
+
 export async function writeDimensions(
   supabase: SupabaseLike,
   userId: string,
   input: AggregateInput,
-): Promise<{ written: number }> {
+): Promise<{ written: number; milestones: number }> {
   const rows = analyzeDimensions(input);
-  if (rows.length === 0) return { written: 0 };
+  if (rows.length === 0) return { written: 0, milestones: 0 };
+
+  // Fetch prior directions so we can log a milestone when direction flips.
+  const { data: prior } = await supabase
+    .from("wellbeing_dimensions")
+    .select("dimension, direction")
+    .eq("user_id", userId);
+  const priorMap = new Map<string, string | null>();
+  for (const p of (prior ?? []) as Array<{ dimension: string; direction: string | null }>) {
+    priorMap.set(p.dimension, p.direction);
+  }
 
   const upserts = rows.map((r) => ({
     user_id: userId,
@@ -210,7 +226,33 @@ export async function writeDimensions(
 
   if (error) {
     console.warn("[wellbeing-dimensions] upsert failed", error);
-    return { written: 0 };
+    return { written: 0, milestones: 0 };
   }
-  return { written: rows.length };
+
+  // Direction-change milestones. Only when confidence >= 0.4 and direction actually changed.
+  const milestones = rows
+    .filter((r) => r.direction && r.confidence >= 0.4)
+    .filter((r) => priorMap.has(r.dimension) && priorMap.get(r.dimension) !== r.direction)
+    .map((r) => ({
+      user_id: userId,
+      dimension: r.dimension,
+      kind: "direction_change",
+      title: `${r.dimension.replace(/_/g, " ")} is ${DIRECTION_LABEL[r.direction as Direction]}`,
+      body: `Based on ${r.signal_count} recent signals.`,
+      metadata: {
+        from: priorMap.get(r.dimension),
+        to: r.direction,
+        status_score: r.status_score,
+        confidence: r.confidence,
+      },
+      occurred_at: new Date().toISOString(),
+    }));
+
+  if (milestones.length > 0) {
+    const { error: mErr } = await supabase.from("wellbeing_milestones").insert(milestones);
+    if (mErr) console.warn("[wellbeing-dimensions] milestone insert failed", mErr);
+  }
+
+  return { written: rows.length, milestones: milestones.length };
 }
+
