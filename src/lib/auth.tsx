@@ -149,6 +149,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => clearInterval(interval);
   }, [user]);
 
+  // Keep profiles.last_active_at fresh: ping every 5 minutes while the tab is
+  // open, and immediately when the tab regains focus. Fire-and-forget.
+  useEffect(() => {
+    if (!user) return;
+    const ping = () => {
+      supabase.functions.invoke('track-activity').catch(() => {});
+    };
+    const interval = setInterval(ping, 5 * 60 * 1000);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') ping();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    window.addEventListener('focus', ping);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisible);
+      window.removeEventListener('focus', ping);
+    };
+  }, [user]);
+
   const signUp = async (email: string, password: string) => {
     const redirectUrl = `${window.location.origin}/`;
     
