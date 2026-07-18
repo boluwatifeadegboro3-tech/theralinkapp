@@ -47,7 +47,7 @@ import { SubscriptionSuccessModal } from '@/components/subscription';
 import { InstallPrompt } from '@/components/InstallPrompt';
 import { AppFooter } from '@/components/layout/AppFooter';
 import { DesktopShell } from '@/components/layout/DesktopShell';
-import { getPersonalizedQuote } from '@/data/quotes';
+import { useDailyReflection } from '@/hooks/useDailyReflection';
 
 export default function Dashboard() {
   usePageMeta(PAGE_META.dashboard);
@@ -143,11 +143,9 @@ export default function Dashboard() {
 
   const handleSignOut = async () => { await signOut(); navigate('/auth'); };
 
-  // Daily quote — pulled from existing personalized-quote module
-  const { quote } = useMemo(
-    () => getPersonalizedQuote(profile?.onboarding_goals || []),
-    [profile?.onboarding_goals]
-  );
+  // Daily reflection — personalised to what the user is facing right now
+  const { reflection: dailyReflection, loading: reflectionLoading } = useDailyReflection();
+
 
   // Prevent dashboard flash for therapist applicants while their post-auth route
   // resolves. We wait for BOTH profile and role to be known, and we also block
@@ -255,8 +253,11 @@ export default function Dashboard() {
                 style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0ece0 100%)' }}
               >
                 <p className="eyebrow mb-3" style={{ color: '#4a7c6a' }}>Daily reflection</p>
-                <p className="font-display italic text-xl md:text-2xl leading-snug" style={{ color: '#b8975a' }}>
-                  "{quote.text}"
+                <p
+                  className={`font-display italic text-xl md:text-2xl leading-snug transition-opacity ${reflectionLoading ? 'opacity-60' : 'opacity-100'}`}
+                  style={{ color: '#b8975a' }}
+                >
+                  "{dailyReflection}"
                 </p>
               </div>
             </div>
