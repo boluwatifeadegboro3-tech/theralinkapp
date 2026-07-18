@@ -350,6 +350,18 @@ export default function TherapistOnboarding() {
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const toTextArray = (v: unknown): string[] | null => {
+    if (Array.isArray(v)) {
+      const arr = v.map((x) => String(x).trim()).filter(Boolean);
+      return arr.length ? arr : null;
+    }
+    if (typeof v === 'string') {
+      const arr = v.split(/[\n,;]+/).map((s) => s.trim()).filter(Boolean);
+      return arr.length ? arr : null;
+    }
+    return null;
+  };
+
   const handleSubmit = async () => {
     if (!user) return;
     setSubmitting(true);
@@ -394,13 +406,13 @@ export default function TherapistOnboarding() {
         // Optional milestones
         education_details: t(educationDetails) || null,
         additional_certifications: t(additionalCertifications) || null,
-        professional_memberships: t(professionalMemberships) || null,
+        professional_memberships: toTextArray(professionalMemberships),
         intro_video_url: t(introVideoUrl) || null,
         profile_banner_url: t(profileBannerUrl) || null,
         practice_website: t(practiceWebsite) || null,
         social_links: (socialLinks.linkedin || socialLinks.instagram || socialLinks.twitter) ? socialLinks : null,
         office_address: t(officeAddress) || null,
-        insurance_accepted: t(insuranceAccepted) || null,
+        insurance_accepted: toTextArray(insuranceAccepted),
         session_length_minutes: sessionLengthMinutes ? Number(sessionLengthMinutes) : null,
         cancellation_policy: t(cancellationPolicy) || null,
         evening_weekend_availability: eveningWeekendAvailability,
@@ -412,7 +424,7 @@ export default function TherapistOnboarding() {
         treatment_philosophy: t(treatmentPhilosophy) || null,
         lgbtq_affirming: lgbtqAffirming,
         faith_based: faithBased,
-        cultural_expertise: t(culturalExpertise) || null,
+        cultural_expertise: toTextArray(culturalExpertise),
       };
       const { error } = await supabase.from('profiles').update(update as any).eq('id', user.id);
       if (error) throw error;
