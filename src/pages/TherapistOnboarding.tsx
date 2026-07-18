@@ -400,7 +400,7 @@ export default function TherapistOnboarding() {
         practice_website: t(practiceWebsite) || null,
         social_links: (socialLinks.linkedin || socialLinks.instagram || socialLinks.twitter) ? socialLinks : null,
         office_address: t(officeAddress) || null,
-        insurance_accepted: t(insuranceAccepted) || null,
+        insurance_accepted: toTextArray(insuranceAccepted),
         session_length_minutes: sessionLengthMinutes ? Number(sessionLengthMinutes) : null,
         cancellation_policy: t(cancellationPolicy) || null,
         evening_weekend_availability: eveningWeekendAvailability,
