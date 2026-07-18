@@ -364,17 +364,6 @@ export default function TherapistOnboarding() {
     if (typeof window !== 'undefined') window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const toTextArray = (v: unknown): string[] | null => {
-    if (Array.isArray(v)) {
-      const arr = v.map((x) => String(x).trim()).filter(Boolean);
-      return arr.length ? arr : null;
-    }
-    if (typeof v === 'string') {
-      const arr = v.split(/[\n,;]+/).map((s) => s.trim()).filter(Boolean);
-      return arr.length ? arr : null;
-    }
-    return null;
-  };
 
   const handleSubmit = async () => {
     if (!user) return;
