@@ -170,21 +170,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [user]);
 
   // Activation funnel: fire d1_return / d7_return the first time the user
-  // opens the app on the day after signup and again on day 7 after signup.
+  // opens the app on the day after signup, and again on day 7 after signup.
+  // Also fire onboarding_completed the first time the profile flag flips true.
   useEffect(() => {
     if (!user || !profile?.created_at) return;
     const created = new Date(profile.created_at);
     const now = new Date();
     const days = Math.floor((now.getTime() - created.getTime()) / 86400000);
-    if (days < 1) return;
     import('@/lib/activationAnalytics').then(({ fireActivation }) => {
+      if (profile.onboarding_completed) {
+        void fireActivation('onboarding_completed', user.id, {});
+      }
       if (days >= 1) void fireActivation('d1_return', user.id, { days });
       if (days >= 7) void fireActivation('d7_return', user.id, { days });
       if (userRole === 'therapist' && days >= 7) {
         void fireActivation('therapist_d7_return', user.id, { days });
       }
     });
-  }, [user, profile?.created_at, userRole]);
+  }, [user, profile?.created_at, profile?.onboarding_completed, userRole]);
 
   const signUp = async (email: string, password: string) => {
     const redirectUrl = `${window.location.origin}/`;
