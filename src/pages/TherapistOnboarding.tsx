@@ -201,7 +201,7 @@ export default function TherapistOnboarding() {
     if (p.treatment_philosophy) setTreatmentPhilosophy(p.treatment_philosophy);
     if (p.lgbtq_affirming != null) setLgbtqAffirming(p.lgbtq_affirming);
     if (p.faith_based != null) setFaithBased(p.faith_based);
-    if (p.cultural_expertise) setCulturalExpertise(p.cultural_expertise);
+    if (p.cultural_expertise) setCulturalExpertise(Array.isArray(p.cultural_expertise) ? p.cultural_expertise.join('\n') : String(p.cultural_expertise));
     setHydrated(true);
   }, [profile, hydrated]);
 
