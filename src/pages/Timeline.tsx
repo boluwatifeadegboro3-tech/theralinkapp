@@ -132,7 +132,7 @@ export default function Timeline() {
           .limit(80),
         supabase
           .from("captured_moments")
-          .select("id, moment_type, note, created_at")
+          .select("id, kind, text, created_at")
           .eq("user_id", uid)
           .order("created_at", { ascending: false })
           .limit(40),
