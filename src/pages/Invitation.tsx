@@ -186,6 +186,9 @@ export default function Invitation() {
     }
 
     clearPendingInvite();
+    void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
+      fireActivation('therapist_invite_accepted', user?.id, { manual: true }),
+    );
     setUi({ kind: 'accepted', invite });
     setTimeout(() => navigate('/my-therapist'), 1600);
   };
