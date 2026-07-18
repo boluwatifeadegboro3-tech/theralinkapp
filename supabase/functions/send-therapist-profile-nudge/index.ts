@@ -24,15 +24,22 @@ Deno.serve(async (req) => {
 
     const send = async (recipientEmail: string, firstName: string | null, userId: string) => {
       const idempotencyKey = `therapist-profile-nudge-${userId}-${today}`
-      const { error } = await admin.functions.invoke('send-transactional-email', {
-        body: {
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/send-transactional-email`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${SERVICE_ROLE}`,
+          apikey: SERVICE_ROLE,
+        },
+        body: JSON.stringify({
           templateName: 'therapist-discoverability-nudge',
           recipientEmail,
           idempotencyKey,
           templateData: { therapistFirstName: firstName ?? undefined },
-        },
+        }),
       })
-      return { recipientEmail, ok: !error, error: error?.message ?? null }
+      const text = await res.text()
+      return { recipientEmail, ok: res.ok, status: res.status, body: text.slice(0, 300) }
     }
 
     if (mode === 'test') {
