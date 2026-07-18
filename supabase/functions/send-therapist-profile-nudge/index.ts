@@ -50,15 +50,15 @@ Deno.serve(async (req) => {
 
     if (mode === 'test') {
       const to = typeof body.to === 'string' && body.to ? body.to : 'boluwatifeadegboro3@gmail.com'
-      const result = await send(to, 'Sam', `test-${user.id}`)
+      const result = await send(to, 'Sam', `test-${Date.now()}`)
       return json({ mode, result })
     }
 
-    // batch: therapists with role in (therapist, verified_therapist) missing bio
+    // batch: therapists missing bio
     const { data: roleRows, error: roleErr } = await admin
       .from('user_roles')
       .select('user_id')
-      .in('role', ['therapist', 'verified_therapist'])
+      .eq('role', 'therapist')
     if (roleErr) return json({ error: roleErr.message }, 500)
 
     const userIds = Array.from(new Set((roleRows ?? []).map((r: any) => r.user_id)))
