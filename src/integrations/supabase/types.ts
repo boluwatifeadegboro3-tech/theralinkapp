@@ -3366,10 +3366,17 @@ export type Database = {
         Row: {
           a1: string
           a2: string | null
+          check_in_id: string | null
           created_at: string
+          emotions: string[] | null
           id: string
+          insight_body: string | null
+          mood_at_time: number | null
+          notice_key: string | null
+          notice_kind: string | null
           q1: string
           q2: string | null
+          recovery_delta: number | null
           session_summary_include: boolean
           shared_with_therapist: boolean
           title: string
@@ -3378,10 +3385,17 @@ export type Database = {
         Insert: {
           a1: string
           a2?: string | null
+          check_in_id?: string | null
           created_at?: string
+          emotions?: string[] | null
           id?: string
+          insight_body?: string | null
+          mood_at_time?: number | null
+          notice_key?: string | null
+          notice_kind?: string | null
           q1: string
           q2?: string | null
+          recovery_delta?: number | null
           session_summary_include?: boolean
           shared_with_therapist?: boolean
           title?: string
@@ -3390,10 +3404,17 @@ export type Database = {
         Update: {
           a1?: string
           a2?: string | null
+          check_in_id?: string | null
           created_at?: string
+          emotions?: string[] | null
           id?: string
+          insight_body?: string | null
+          mood_at_time?: number | null
+          notice_key?: string | null
+          notice_kind?: string | null
           q1?: string
           q2?: string | null
+          recovery_delta?: number | null
           session_summary_include?: boolean
           shared_with_therapist?: boolean
           title?: string
