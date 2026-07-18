@@ -1,16 +1,17 @@
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheralinkNotices, type TheralinkNotice } from '@/hooks/useTheralinkNotices';
+import { useInsightActions } from '@/hooks/useInsightActions';
+import { mapNoticeToDimension } from '@/lib/insightMapping';
+import { markNoticeAnchor } from '@/lib/interventionOutcomes';
 
 /**
- * Theralink Notice card v3 — fixed home placement under Your Path Today.
- * Returns null when there's no active notice (no placeholder).
+ * Theralink Notice card v4 — fixed home placement under Your Path Today.
+ * Never a dead end: renders 1-3 action CTAs sourced from `insight_actions`
+ * for the notice's mapped dimension+direction, always ending with "Not now".
  *
- * Structure:
- *   1. Eyebrow label "I've noticed something"
- *   2. Observation + a meaning sentence based on notice kind
- *   3. Primary soft action button + "Not now" link (14-day dismissal cooldown
- *      is enforced inside useTheralinkNotices)
+ * Falls back to the notice's own primary CTA when no dimension mapping
+ * exists (e.g. memory-driven notices about a specific person).
  */
 
 const SAGE = '#4a7c6a';
@@ -27,14 +28,7 @@ const MEANING: Record<TheralinkNotice['kind'], string> = {
   consistency: 'Habits like this tend to compound quietly.',
 };
 
-/**
- * Every notice routes to a contextual next step, never a blank editor or
- * generic chat welcome. Reflection kinds open the InsightReflection page
- * with the notice payload in router state. Conversational kinds open
- * Thera with `from=thera_opener&ref=<question>` so Thera's first message
- * is the notice itself (see useSupportChat.primeFromContext).
- */
-function ctaFor(notice: TheralinkNotice): { label: string; to: string; useReflection?: boolean } {
+function fallbackCta(notice: TheralinkNotice): { label: string; to: string; useReflection?: boolean } {
   switch (notice.kind) {
     case 'emotional':
       return {
@@ -56,9 +50,40 @@ function ctaFor(notice: TheralinkNotice): { label: string; to: string; useReflec
   }
 }
 
+const primaryBtn: React.CSSProperties = {
+  background: SAGE,
+  color: CREAM,
+  border: 'none',
+  padding: '9px 16px',
+  borderRadius: 999,
+  fontFamily: 'Outfit, sans-serif',
+  fontSize: 13,
+  fontWeight: 500,
+  cursor: 'pointer',
+};
+const secondaryBtn: React.CSSProperties = {
+  background: 'transparent',
+  color: FOREST,
+  border: `1px solid ${SAGE}`,
+  padding: '8px 15px',
+  borderRadius: 999,
+  fontFamily: 'Outfit, sans-serif',
+  fontSize: 13,
+  fontWeight: 500,
+  cursor: 'pointer',
+};
+
 export function TheralinkNoticeCard() {
   const navigate = useNavigate();
   const { notice, dismiss } = useTheralinkNotices();
+
+  const mapping = notice ? mapNoticeToDimension(notice.key) : null;
+  const { actions } = useInsightActions(mapping?.dimension, mapping?.direction, 3);
+
+  const go = (to: string, extraState?: Record<string, unknown>) => {
+    if (notice) markNoticeAnchor(notice.key, mapping?.dimension ?? null);
+    navigate(to, extraState ? { state: extraState } : undefined);
+  };
 
   return (
     <AnimatePresence mode="wait">
@@ -106,24 +131,25 @@ export function TheralinkNoticeCard() {
             {notice.body} {MEANING[notice.kind]}
           </p>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8, alignItems: 'flex-start' }}>
-            {(() => {
-              const cta = ctaFor(notice);
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+            {actions.length > 0 ? (
+              actions.map((a, i) => (
+                <button
+                  key={a.id}
+                  type="button"
+                  onClick={() => go(a.cta_href || `/reflect/insight/${notice.key}`, { notice, action: a })}
+                  style={i === 0 ? primaryBtn : secondaryBtn}
+                >
+                  {a.label}
+                </button>
+              ))
+            ) : (() => {
+              const cta = fallbackCta(notice);
               return (
                 <button
                   type="button"
-                  onClick={() => navigate(cta.to, cta.useReflection ? { state: { notice } } : undefined)}
-                  style={{
-                    background: SAGE,
-                    color: CREAM,
-                    border: 'none',
-                    padding: '9px 18px',
-                    borderRadius: 999,
-                    fontFamily: 'Outfit, sans-serif',
-                    fontSize: 13,
-                    fontWeight: 500,
-                    cursor: 'pointer',
-                  }}
+                  onClick={() => go(cta.to, cta.useReflection ? { notice } : undefined)}
+                  style={primaryBtn}
                 >
                   {cta.label}
                 </button>
@@ -135,7 +161,7 @@ export function TheralinkNoticeCard() {
               style={{
                 background: 'none',
                 border: 'none',
-                padding: '4px 0',
+                padding: '4px 8px',
                 fontFamily: 'Outfit, sans-serif',
                 fontSize: 12,
                 color: INK_MUTED,
@@ -152,3 +178,4 @@ export function TheralinkNoticeCard() {
     </AnimatePresence>
   );
 }
+

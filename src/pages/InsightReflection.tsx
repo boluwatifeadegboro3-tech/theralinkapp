@@ -146,6 +146,9 @@ export default function InsightReflection() {
       try {
         window.dispatchEvent(new CustomEvent('theralink:reflection-saved'));
       } catch {}
+      void import('@/lib/interventionOutcomes').then(({ logInterventionOutcome }) =>
+        logInterventionOutcome('reflection', user.id).catch(() => {}),
+      );
       import('@/lib/memory').then(({ rememberFromText }) =>
         rememberFromText({
           text: [notice?.body, ...questions.map((q, i) => `${q}\n${answers[i]?.trim() ?? ''}`)]
