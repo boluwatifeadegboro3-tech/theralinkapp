@@ -412,7 +412,7 @@ export default function TherapistOnboarding() {
         treatment_philosophy: t(treatmentPhilosophy) || null,
         lgbtq_affirming: lgbtqAffirming,
         faith_based: faithBased,
-        cultural_expertise: t(culturalExpertise) || null,
+        cultural_expertise: toTextArray(culturalExpertise),
       };
       const { error } = await supabase.from('profiles').update(update as any).eq('id', user.id);
       if (error) throw error;
