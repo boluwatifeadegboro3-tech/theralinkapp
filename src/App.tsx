@@ -16,6 +16,7 @@ import { useIsScrolling } from "@/hooks/useIsScrolling";
 // Eagerly load only the landing page — everything else is route-split
 const Landing = lazy(() => import("./pages/Landing"));
 const Auth = lazy(() => import("./pages/Auth"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const Onboarding = lazy(() => import("./pages/Onboarding"));
 const RoleSelect = lazy(() => import("./pages/RoleSelect"));
 const TherapistOnboarding = lazy(() => import("./pages/TherapistOnboarding"));
