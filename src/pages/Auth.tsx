@@ -83,16 +83,25 @@ export default function Auth() {
   useEffect(() => {
     captureAttribution();
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
-      if (event === 'PASSWORD_RECOVERY') setMode('update-password');
+      // Recovery links may still land here in edge cases (old emails, cached
+      // redirects). Punt to the dedicated reset page so the user isn't dropped
+      // into the dashboard by the authenticated redirect.
+      if (event === 'PASSWORD_RECOVERY') {
+        navigate('/reset-password' + window.location.search + window.location.hash, { replace: true });
+        return;
+      }
       if (event === 'SIGNED_IN') {
-        // Fire-and-forget; RPC is idempotent so safe to call on every sign-in.
         recordAttributionForCurrentUser();
       }
     });
     const hashParams = new URLSearchParams(window.location.hash.substring(1));
-    if (hashParams.get('type') === 'recovery') setMode('update-password');
+    const hasRecoveryHash = hashParams.get('type') === 'recovery';
+    const hasRecoveryCode = new URLSearchParams(window.location.search).has('code');
+    if (hasRecoveryHash || hasRecoveryCode) {
+      navigate('/reset-password' + window.location.search + window.location.hash, { replace: true });
+    }
     return () => subscription.unsubscribe();
-  }, []);
+  }, [navigate]);
 
   useEffect(() => {
     const stored = localStorage.getItem(QUESTIONNAIRE_KEY);
@@ -228,7 +237,7 @@ export default function Auth() {
         }
       } else if (mode === 'reset') {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: `${window.location.origin}/auth`,
+          redirectTo: `${window.location.origin}/reset-password`,
         });
         if (error) {
           toast({ title: t('errors.generic'), description: error.message, variant: 'destructive' });
