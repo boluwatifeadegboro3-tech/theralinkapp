@@ -226,6 +226,10 @@ const router = createBrowserRouter(
       children: [
         { path: "/", element: <AuthenticatedRedirect><Landing /></AuthenticatedRedirect> },
         { path: "/auth", element: <AuthenticatedRedirect><Auth /></AuthenticatedRedirect> },
+        // NOTE: /reset-password must NOT be wrapped in AuthenticatedRedirect —
+        // the recovery link auto-signs the user in and the guard would send
+        // them into the dashboard before they can set a new password.
+        { path: "/reset-password", element: <ResetPassword /> },
         { path: "/onboarding", element: <Onboarding /> },
         { path: "/role-select", element: <RoleSelect /> },
         { path: "/therapist/onboarding", element: <TherapistOnboarding /> },
