@@ -237,7 +237,7 @@ export default function Auth() {
         }
       } else if (mode === 'reset') {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
-          redirectTo: `${window.location.origin}/auth`,
+          redirectTo: `${window.location.origin}/reset-password`,
         });
         if (error) {
           toast({ title: t('errors.generic'), description: error.message, variant: 'destructive' });
