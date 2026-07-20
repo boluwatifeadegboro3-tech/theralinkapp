@@ -1,5 +1,5 @@
 
-import { verifyJwt } from "../_shared/auth.ts";// Client-initiated invite: creates a client_therapist_invites row and emails the therapist.
+// Client-initiated invite: creates a client_therapist_invites row and emails the therapist.
 import { createClient } from 'npm:@supabase/supabase-js@2.45.0'
 
 const corsHeaders = {
@@ -33,17 +33,17 @@ Deno.serve(async (req) => {
     const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!
     const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 
-    const userClient = createClient(url, anonKey, {
-      global: { headers: { Authorization: `Bearer ${jwt}` } },
-    })
-    const { data: userData, error: userErr } = await verifyJwt(req.headers.get('Authorization'))
-    if (userErr || !userData?.user) {
+    const authClient = createClient(url, anonKey)
+    const { data: claimsData, error: userErr } = await authClient.auth.getClaims(jwt)
+    if (userErr || !claimsData?.claims?.sub) {
+      console.error('getClaims failed', userErr)
       return new Response(JSON.stringify({ error: 'Unauthorized' }), {
         status: 401,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })
     }
-    const user = userData.user
+    const user = { id: claimsData.claims.sub as string }
+
 
     const body = (await req.json()) as Payload
     const therapistEmail = String(body.therapistEmail || '').trim().toLowerCase()
