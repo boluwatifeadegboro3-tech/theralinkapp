@@ -402,10 +402,12 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2 }}
-                className="rounded-xl px-3 py-3"
+                onClick={(e) => { if (done) e.stopPropagation(); }}
+                className={`rounded-xl px-3 py-3 ${done ? 'cursor-default' : ''}`}
                 style={{
                   background: done ? 'rgba(74,124,106,0.05)' : 'rgba(74,124,106,0.08)',
                   border: `1px solid ${done ? 'rgba(74,124,106,0.35)' : 'rgba(74,124,106,0.16)'}`,
+                  pointerEvents: done ? 'none' : undefined,
                 }}
               >
                 <div className="flex items-start gap-3">

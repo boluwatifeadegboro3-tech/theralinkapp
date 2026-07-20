@@ -29,6 +29,16 @@ export function useActivePulsePrompt(): { prompt: PulsePrompt | null; refresh: (
     if (!user) { setPrompt(null); return; }
     let cancelled = false;
     (async () => {
+      // Skip any prompt whose question_key was already answered in the last 48h,
+      // so the same pulse doesn't resurface right after the user engaged with it.
+      const twoDaysAgo = new Date(Date.now() - 48 * 3600_000).toISOString();
+      const { data: recent } = await supabase
+        .from('pulse_responses')
+        .select('question_key')
+        .eq('user_id', user.id)
+        .gte('created_at', twoDaysAgo);
+      const recentKeys = new Set((recent ?? []).map((r: any) => r.question_key));
+
       const { data } = await supabase
         .from('pulse_prompts')
         .select('id, prompt_key, prompt_text, kind, dimension, scale_min, scale_max, scale_low_label, scale_high_label, expires_at, answered_at, dismissed_at')
@@ -37,8 +47,9 @@ export function useActivePulsePrompt(): { prompt: PulsePrompt | null; refresh: (
         .is('dismissed_at', null)
         .gt('expires_at', new Date().toISOString())
         .order('created_at', { ascending: false })
-        .limit(1);
-      if (!cancelled) setPrompt((data?.[0] as PulsePrompt | undefined) ?? null);
+        .limit(5);
+      const next = (data ?? []).find((p: any) => !recentKeys.has(p.prompt_key)) as PulsePrompt | undefined;
+      if (!cancelled) setPrompt(next ?? null);
     })();
     return () => { cancelled = true; };
   }, [user, tick]);

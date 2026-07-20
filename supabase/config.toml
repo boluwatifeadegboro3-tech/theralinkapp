@@ -99,3 +99,6 @@ project_id = "wkhdtaxhbsfuwvyofesz"
 
   [functions.send-client-invitation]
     verify_jwt = true
+
+  [functions.pulse-next-step]
+    verify_jwt = false
