@@ -1,5 +1,5 @@
 
-import { verifyJwt } from "../_shared/auth.ts";// Client-initiated invite: creates a client_therapist_invites row and emails the therapist.
+// Client-initiated invite: creates a client_therapist_invites row and emails the therapist.
 import { createClient } from 'npm:@supabase/supabase-js@2.45.0'
 
 const corsHeaders = {
