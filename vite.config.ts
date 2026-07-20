@@ -14,7 +14,7 @@ export default defineConfig(({ mode }) => ({
     react(),
     mode === "development" && componentTagger(),
     VitePWA({
-      registerType: "prompt",
+      registerType: "autoUpdate",
       injectRegister: null,
       devOptions: { enabled: false },
       includeAssets: ["favicon.ico", "placeholder.svg", "apple-touch-icon.png"],
