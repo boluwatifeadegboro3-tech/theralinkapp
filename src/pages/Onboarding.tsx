@@ -385,7 +385,12 @@ export default function Onboarding() {
                           setInvSent(true);
                           toast({ title: 'Invitation sent', description: `We emailed ${invTherapistName || 'your therapist'}.` });
                         } catch (e: any) {
-                          toast({ title: 'Could not send invitation', description: e.message ?? 'Please try again.', variant: 'destructive' });
+                          console.warn('invite therapist failed', e);
+                          toast({
+                            title: "Couldn't send invitation",
+                            description: 'Please try again in a moment. If it keeps happening, contact support.',
+                            variant: 'destructive',
+                          });
                         } finally {
                           setInvSending(false);
                         }
