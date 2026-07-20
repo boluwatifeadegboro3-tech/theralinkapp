@@ -3262,6 +3262,7 @@ export type Database = {
           answer_scale: number | null
           answer_text: string | null
           answered_at: string | null
+          conversation_id: string | null
           created_at: string
           dimension: string | null
           dismissed_at: string | null
@@ -3269,6 +3270,7 @@ export type Database = {
           followup_action_key: string | null
           id: string
           kind: string
+          parent_response_id: string | null
           prompt_key: string
           prompt_text: string
           scale_high_label: string | null
@@ -3277,12 +3279,14 @@ export type Database = {
           scale_min: number
           scheduled_for: string
           sent_at: string | null
+          step: number
           user_id: string
         }
         Insert: {
           answer_scale?: number | null
           answer_text?: string | null
           answered_at?: string | null
+          conversation_id?: string | null
           created_at?: string
           dimension?: string | null
           dismissed_at?: string | null
@@ -3290,6 +3294,7 @@ export type Database = {
           followup_action_key?: string | null
           id?: string
           kind?: string
+          parent_response_id?: string | null
           prompt_key: string
           prompt_text: string
           scale_high_label?: string | null
@@ -3298,12 +3303,14 @@ export type Database = {
           scale_min?: number
           scheduled_for?: string
           sent_at?: string | null
+          step?: number
           user_id: string
         }
         Update: {
           answer_scale?: number | null
           answer_text?: string | null
           answered_at?: string | null
+          conversation_id?: string | null
           created_at?: string
           dimension?: string | null
           dismissed_at?: string | null
@@ -3311,6 +3318,7 @@ export type Database = {
           followup_action_key?: string | null
           id?: string
           kind?: string
+          parent_response_id?: string | null
           prompt_key?: string
           prompt_text?: string
           scale_high_label?: string | null
@@ -3319,9 +3327,77 @@ export type Database = {
           scale_min?: number
           scheduled_for?: string
           sent_at?: string | null
+          step?: number
           user_id?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "pulse_prompts_parent_response_id_fkey"
+            columns: ["parent_response_id"]
+            isOneToOne: false
+            referencedRelation: "pulse_responses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pulse_responses: {
+        Row: {
+          answer_label: string | null
+          answer_tags: string[] | null
+          answer_value: number | null
+          conversation_id: string
+          created_at: string
+          id: string
+          mood_int: number | null
+          prompt_id: string | null
+          question: string
+          question_key: string
+          recovery_score: number | null
+          related_checkin_id: string | null
+          step: number
+          user_id: string
+        }
+        Insert: {
+          answer_label?: string | null
+          answer_tags?: string[] | null
+          answer_value?: number | null
+          conversation_id: string
+          created_at?: string
+          id?: string
+          mood_int?: number | null
+          prompt_id?: string | null
+          question: string
+          question_key: string
+          recovery_score?: number | null
+          related_checkin_id?: string | null
+          step?: number
+          user_id: string
+        }
+        Update: {
+          answer_label?: string | null
+          answer_tags?: string[] | null
+          answer_value?: number | null
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          mood_int?: number | null
+          prompt_id?: string | null
+          question?: string
+          question_key?: string
+          recovery_score?: number | null
+          related_checkin_id?: string | null
+          step?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pulse_responses_prompt_id_fkey"
+            columns: ["prompt_id"]
+            isOneToOne: false
+            referencedRelation: "pulse_prompts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       pulse_settings: {
         Row: {

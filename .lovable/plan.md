@@ -1,57 +1,109 @@
-## Root cause
+## Scope
 
-The recovery link points to `/auth` (`redirectTo: ${origin}/auth` in `src/pages/Auth.tsx` line 231). But `/auth` is wrapped in `<AuthenticatedRedirect>` in `src/App.tsx` line 227.
+Four workstreams, delivered end-to-end:
 
-When the user clicks the reset email:
-1. Supabase exchanges the recovery token in the URL and creates a session (fires `SIGNED_IN`, then `PASSWORD_RECOVERY`).
-2. `AuthenticatedRedirect` sees `user` + `profile` and immediately `<Navigate>`s to `/dashboard` (or the therapist workspace) via `resolvePostAuthRoute` — before `Auth.tsx` ever mounts, so its `onAuthStateChange` listener that flips `mode` to `update-password` never runs.
+1. Auto-update on new production deploys (no manual refresh).
+2. Fix the completed "Later today" Focus row that currently opens check-in history.
+3. Turn Thera Pulse into a short, adaptive, memory-aware conversation.
+4. Confirm the therapist-invite 401 is resolved and surface a friendlier error.
 
-Result: users land on the dashboard already signed in, with no chance to set a new password. This matches the reported behaviour exactly.
+The therapist-invite fix (missing `verify_jwt = false` in `supabase/config.toml` + inline `getClaims`) was already deployed at the end of the previous turn. The error in the screenshot was thrown before that deploy; the plan re-verifies it and adds a friendlier toast so failures no longer surface as the raw "The app encountered an error" overlay.
 
-Secondary issues found:
-- Even if we bypass the guard, `Auth.tsx`'s post-auth `useEffect` (line 108) navigates away as soon as `user && mode !== 'update-password'`. There is a race between `SIGNED_IN` (fires first, sets user) and `PASSWORD_RECOVERY` (flips mode). On a fast render the redirect can win.
-- The hash-based detection at line 92 (`hashParams.get('type') === 'recovery'`) is stale — new Supabase links use `?code=...` (PKCE) in the query string, not `#type=recovery`, so that branch never triggers on production links.
-- No dedicated `/reset-password` route exists, contradicting the auth knowledge guide and the i18n `updatePassword` strings that are already translated.
-- Success state on `/auth` doesn't send the user anywhere afterwards — they stay on the "Password Updated" toast with no CTA to sign in.
+---
 
-## Fix
+## 1. Auto-update on new deploys
 
-### 1. New dedicated route `src/pages/ResetPassword.tsx`
-- Public route, NOT wrapped in `AuthenticatedRedirect`.
-- On mount:
-  - If URL has `?code=...`, call `supabase.auth.exchangeCodeForSession(code)` and clear the query string.
-  - Otherwise rely on Supabase's automatic hash detection (`#access_token=…&type=recovery`).
-  - Subscribe to `onAuthStateChange` to catch `PASSWORD_RECOVERY` as a safety net.
-  - Verify a recovery session actually exists via `supabase.auth.getSession()`. If none, show a friendly "This reset link is invalid or has expired — request a new one" state with a link back to `/auth?mode=reset`.
-- Render a form with new password + confirm password (reuse existing `passwordSchema`, i18n keys under `auth.updatePassword.*`).
-- On submit call `supabase.auth.updateUser({ password })`.
-- On success: show confirmation, sign the user out (`supabase.auth.signOut()`) so the recovery session cannot be reused, then navigate to `/auth?mode=login` with a success toast. Signing out also guarantees the recovery token can't be replayed.
-- Handle every Supabase error with the friendly `errors.generic` copy (technical message logged to console only).
+**Version manifest**
+- Vite `build.rollupOptions` already hashes JS/CSS. Add a tiny `postbuild` step that writes `dist/version.json` containing `{ buildId: <hash>, builtAt: <ISO> }`. `buildId` = short hash of the main entry file so any real deploy changes it.
+- Serve `version.json` with `Cache-Control: no-store` via `public/_headers` so every check reads the freshest value.
+- Ensure `index.html` also gets `Cache-Control: no-store` (add to `public/_headers`); hashed assets keep the default long cache.
 
-### 2. Wire the new route
-- `src/App.tsx`: add `{ path: "/reset-password", element: <ResetPassword /> }` (no auth wrapper, no gate).
+**Client poller (`src/lib/appUpdate.ts`)**
+- On boot, read the initial `version.json` and remember `buildId`.
+- Poll `/version.json?ts=<now>` every 60s, on `visibilitychange` → visible, and on `online`.
+- When `buildId` changes, mark `updatePending = true` (exposed via a small store/hook).
 
-### 3. Point the reset email at the new route
-- `src/pages/Auth.tsx` line 230: change `redirectTo` to `${window.location.origin}/reset-password`.
+**Safe auto-reload**
+- Add `useIsBusy()` that returns true when any of: a form with `data-updating` is dirty, a payment flow route is active (`/checkout`, `/billing/*`), a reflection composer is open, or a global `window.__theralinkBusy` counter > 0. Long-lived flows call `markBusy()/clearBusy()`.
+- When `updatePending && !isBusy`, wait 3s idle, persist `sessionStorage.postUpdatePath = location.pathname + search + hash`, then `location.reload()`.
+- On boot, if `postUpdatePath` is present and matches a valid in-app route, `navigate(postUpdatePath, { replace: true })` and clear it. Auth state persists automatically via Supabase's localStorage session.
 
-### 4. Harden `AuthenticatedRedirect` against future recovery flows
-- If the current URL is `/reset-password` OR the hash contains `type=recovery` OR the query contains a Supabase recovery `code`, render `children` (or `<Navigate to="/reset-password" replace />` when triggered from `/auth`) instead of resolving to the dashboard. This defends the flow even if someone reuses the old `/auth` link.
+**Service worker (`public/sw-push.js` already exists)**
+- Add `self.skipWaiting()` in `install`, `clients.claim()` in `activate`, and a `message` listener for `{ type: 'SKIP_WAITING' }`.
+- In the client SW registration, on `updatefound` → new worker `installed` → post `SKIP_WAITING`. Listen for `controllerchange` and reuse the same "safe reload" gate above.
+- Purge old runtime caches in `activate` by deleting any cache whose name doesn't match the current build id.
 
-### 5. Clean up the old inline reset path in `Auth.tsx`
-- Remove the `update-password` mode branch and the `PASSWORD_RECOVERY` listener from `Auth.tsx` (now handled by `ResetPassword.tsx`), and keep only the `reset` mode (the "enter your email" step). This eliminates the race in the post-auth `useEffect`.
+**Verification**
+- Bump `version.json` manually on a preview build, open two tabs (desktop + mobile), confirm both reload within ~60s without user action, that a route like `/reflect/new` with dirty content does **not** reload until the composer is closed, and that the user lands back on the same route logged in.
 
-### 6. Supabase auth configuration (verification only)
-- Site URL and additional redirect URLs must include the production domain(s) so `redirectTo` isn't silently rewritten. Verify with `supabase--debug_oauth_server` / `supabase--project_info`; if `https://theralinkapp.me`, `https://www.theralinkapp.me`, `https://theralinkapp.lovable.app`, and the preview host aren't listed, add `/reset-password` variants and update Site URL. No code change — configuration only.
-- Recovery email template already uses `{{ .ConfirmationURL }}` (see `supabase/functions/_shared/email-templates/recovery.tsx`); no template edit needed once `redirectTo` is correct.
+## 2. "Later today" completed row opens check-in history
 
-### 7. Manual production verification
-- Trigger reset from `/auth` on production, click the link in the delivered email, confirm the browser lands on `/reset-password` (not `/dashboard`), set a new password, confirm redirect to `/auth?mode=login`, sign in with the new password, then click the original reset link again and confirm it now shows the "link expired/invalid" state (token cannot be reused).
+**Diagnosis (to confirm first in build mode)**
+Read the dashboard tree wrapping `YourPathTodayCard` (`Dashboard.tsx`) and the completed row markup in `YourPathTodayCard.tsx` lines 464-471. The completed slot renders only a non-interactive `<span>`, so the navigation must come from either (a) a parent element wrapping the whole card with an `onClick` that routes to check-in history, or (b) a stray click handler on the `motion.li` after completion. Confirm with a `console.log` before editing.
 
-## Files touched
+**Fix**
+- Ensure the completed `motion.li` has no `onClick`/`role="button"` and `stopPropagation` on the row so a parent card click can't hijack it.
+- If the parent card is the culprit, remove that global click and expose explicit CTAs only.
+- After the fix, tap the "Completed" row on mobile and desktop; nothing should navigate.
 
-- `src/pages/ResetPassword.tsx` (new)
-- `src/App.tsx` (add route)
-- `src/pages/Auth.tsx` (change `redirectTo`; remove `update-password` mode and PASSWORD_RECOVERY listener)
-- `src/components/auth/AuthenticatedRedirect.tsx` (recovery-aware bypass)
+## 3. Thera Pulse — adaptive conversation
 
-No database, edge function, or email template changes required.
+**Schema (new migration)**
+```
+pulse_responses (
+  id uuid pk, user_id uuid, prompt_id uuid references pulse_prompts,
+  step int, question text, question_key text,
+  answer_value int, answer_label text, answer_tags text[],
+  mood_int int, recovery_score int, related_checkin_id uuid,
+  created_at timestamptz default now()
+)
+```
+- RLS: owner-only select/insert/update; therapist read via existing `therapist_clients` policy pattern.
+- GRANT SELECT, INSERT, UPDATE on `public.pulse_responses` TO authenticated; GRANT ALL TO service_role.
+- Add columns to `pulse_prompts`: `conversation_id uuid`, `step int default 0`, `parent_response_id uuid`.
+
+**Edge function `pulse-next-step`** (new, `verify_jwt = false` + in-code `getClaims`)
+- Input: `{ conversationId, lastResponse: { question_key, answer_value, answer_label } }`
+- Uses Lovable AI Gateway (`google/gemini-2.5-flash`) with a system prompt that:
+  - Reads the user's last 20 `pulse_responses`, current carrying tags, latest check-in mood, and wellbeing dimension trends via `buildUserContext`.
+  - Returns strict JSON: `{ followUp: { text, kind: 'buttons'|'chips'|'scale', options: [...] } | null, closingAction: { label, route, kind } }`.
+  - When enough history exists, biases openers/follow-ups to reference past patterns ("Your breathing usually feels more open after journaling — how is it now?").
+- If AI fails or returns null, deterministic fallback picks a follow-up from a static map keyed on `question_key + answer bucket` so the card is never a dead end.
+
+**Edge function `pulse-generate-insight`** (nightly cron, batches per user)
+- Aggregates last 14 days of `pulse_responses` + check-ins, produces up to 3 short insights, stores in the existing `intelligence_insights` (or `wellbeing_insights`) table that already feeds Progress and therapist summaries.
+
+**Client refactor (`TheraPulseCard.tsx` → conversational)**
+- Replace one-shot scale with a stepper:
+  1. Render current prompt with dynamic controls (scale / buttons / chips).
+  2. On answer: `insert pulse_responses`, `update pulse_prompts.answered_at` for that step, call `pulse-next-step`. If `followUp` returned, render the next step; else render `closingAction`.
+- Closing card always shows a single primary CTA from the AI response (Breathing / Reflection / Journal / Talk to Thera / Continue) plus a subtle "Not now" that just closes without penalty.
+- "Something else" option opens a small textarea; text is saved as `answer_label`, tagged via the same AI call so it feeds insights.
+
+**Learning + memory**
+- `useActivePulsePrompt` avoids resurfacing a `question_key` answered in the last 48h (query filter on `pulse_responses`).
+- Extend `src/lib/memory.ts` to include the 5 most recent Pulse Q/A pairs in the Thera companion context so chat naturally references them ("Yesterday you mentioned feeling tense before your meeting…").
+
+**Verification**
+- Answer a pulse prompt; confirm a follow-up appears, a closing action appears, a `pulse_responses` row exists, the same `question_key` doesn't reappear for 48h, and the response shows up in the therapist client detail feed.
+
+## 4. Therapist invite 401 — final check
+
+- Redeploy `send-client-therapist-invite` (already using inline `getClaims`).
+- Replace the raw error toast in `JoinTherapist.tsx` (the "Invite my therapist" screen) with: title "Couldn't send invite", description "Please try again in a moment. If it keeps happening, contact support." — the dark "Error" overlay in the screenshot comes from the generic uncaught-error boundary because the current handler re-throws.
+- Manually call the function with a real session token via `supabase.functions.invoke` and confirm 200 + `email_send_log` row.
+
+---
+
+## Technical details
+
+- Files to add: `src/lib/appUpdate.ts`, `src/hooks/useAppUpdate.ts`, `src/hooks/useIsBusy.ts`, `supabase/functions/pulse-next-step/index.ts`, `supabase/functions/pulse-generate-insight/index.ts`, one migration for `pulse_responses` + `pulse_prompts` columns, `postbuild` script `scripts/write-version.mjs`.
+- Files to edit: `vite.config.ts` (postbuild hook), `public/_headers` (no-store on `index.html` + `version.json`), `public/sw-push.js`, `src/main.tsx` (SW registration + update boot), `src/components/dashboard/TheraPulseCard.tsx`, `src/components/dashboard/YourPathTodayCard.tsx` (completed-row click fix), `src/pages/JoinTherapist.tsx` (friendly error), `supabase/config.toml` (register the two new pulse functions with `verify_jwt = false`).
+- No changes to auth-managed schemas. All new tables get explicit GRANTs + RLS.
+- No new secrets required — Pulse AI calls use `LOVABLE_API_KEY` via the AI Gateway.
+
+## Out of scope
+
+- Rewriting existing check-in / reflection flows.
+- Payment provider changes.
+- Marketing site or landing copy.
