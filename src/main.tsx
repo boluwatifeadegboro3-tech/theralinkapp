@@ -86,7 +86,30 @@ idle(() => {
   idle(async () => {
     try {
       const { registerSW } = await import("virtual:pwa-register");
-      registerSW({ immediate: true });
+      const updateSW = registerSW({
+        immediate: true,
+        onNeedRefresh() {
+          // autoUpdate handles activation; force reload once the new SW takes control.
+        },
+      });
+      // Poll every 5 minutes for a new deployment.
+      setInterval(() => { updateSW?.(true).catch(() => {}); }, 5 * 60 * 1000);
+
+      // When a new SW takes control, reload — unless the user is mid-task.
+      const { isAppBusy } = await import("./lib/appBusy");
+      let reloading = false;
+      navigator.serviceWorker?.addEventListener("controllerchange", () => {
+        if (reloading) return;
+        const tryReload = () => {
+          if (isAppBusy()) {
+            setTimeout(tryReload, 10_000);
+            return;
+          }
+          reloading = true;
+          window.location.reload();
+        };
+        tryReload();
+      });
     } catch {
       // vite-plugin-pwa virtual module isn't available in some build contexts.
     }
