@@ -51,6 +51,8 @@ project_id = "wkhdtaxhbsfuwvyofesz"
     verify_jwt = false
   [functions.send-circle-session-prestart]
     verify_jwt = false
+  [functions.send-client-therapist-invite]
+    verify_jwt = false
   [functions.send-circle-session-reminder]
     verify_jwt = false
   [functions.send-daily-quote]
