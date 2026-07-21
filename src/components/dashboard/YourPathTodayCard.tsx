@@ -512,9 +512,20 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               <UserRound className="h-3.5 w-3.5" />
               {hasTherapist ? 'Talk to your therapist' : 'Find a therapist'}
             </button>
+            <button
+              type="button"
+              disabled={generating}
+              onClick={() => void regeneratePlan()}
+              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium border disabled:opacity-60"
+              style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
+            >
+              <Pencil className="h-3.5 w-3.5" />
+              {generating ? 'Refreshing…' : "Update today's focus"}
+            </button>
           </div>
         </div>
       )}
+
 
       <div className="mt-3 flex justify-end">
         <button

@@ -82,7 +82,7 @@ Deno.serve(async (req) => {
 
     const joinUrl = `https://theralinkapp.me/join-therapist?invite=${invite.token}`
 
-    const { error: sendErr } = await admin.functions.invoke('send-transactional-email', {
+    const { data: sendData, error: sendErr } = await admin.functions.invoke('send-transactional-email', {
       body: {
         templateName: 'client-invites-therapist',
         recipientEmail: therapistEmail,
@@ -97,16 +97,23 @@ Deno.serve(async (req) => {
     })
 
     if (sendErr) {
-      console.error('send-transactional-email error', sendErr)
+      console.error('send-transactional-email error', {
+        message: (sendErr as any)?.message,
+        context: (sendErr as any)?.context,
+        details: sendErr,
+      })
       return new Response(JSON.stringify({
         error: 'email_send_failed',
-        message: 'Invite saved but the email could not be sent. Please try again.',
+        message: (sendErr as any)?.message || 'Invite saved but the email could not be sent. Please try again.',
         inviteId: invite.id,
       }), {
         status: 502,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })
     }
+
+    console.log('invite email dispatched', { inviteId: invite.id, sendData })
+
 
 
     return new Response(JSON.stringify({ success: true, inviteId: invite.id }), {
