@@ -4,6 +4,24 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ------------------------------------------------------------------
+ * Mobile input zoom fix (iOS Safari)
+ * iOS zooms the viewport whenever a focused form control has a
+ * computed font-size below 16px and never zooms back. Forcing 16px
+ * on mobile widths prevents the zoom without disabling the user's
+ * pinch-to-zoom accessibility gesture. Desktop typography untouched.
+ * ------------------------------------------------------------------ */
+@media (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  textarea,
+  select,
+  [contenteditable="true"],
+  [contenteditable=""] {
+    font-size: 16px !important;
+  }
+}
+
+
 @layer base {
   :root {
     /* Theralink palette — cream surfaces, sage accents, forest depth */
