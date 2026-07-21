@@ -1,109 +1,128 @@
-## Scope
+# TheraLink Reliability, Mobile UX & Therapist Refinement
 
-Four workstreams, delivered end-to-end:
-
-1. Auto-update on new production deploys (no manual refresh).
-2. Fix the completed "Later today" Focus row that currently opens check-in history.
-3. Turn Thera Pulse into a short, adaptive, memory-aware conversation.
-4. Confirm the therapist-invite 401 is resolved and surface a friendlier error.
-
-The therapist-invite fix (missing `verify_jwt = false` in `supabase/config.toml` + inline `getClaims`) was already deployed at the end of the previous turn. The error in the screenshot was thrown before that deploy; the plan re-verifies it and adds a friendlier toast so failures no longer surface as the raw "The app encountered an error" overlay.
+This plan bundles the five workstreams you asked for into one execution pass. No visual redesign — only functional, information‑architecture, and reliability changes.
 
 ---
 
-## 1. Auto-update on new deploys
+## 1. Invitation email (still failing)
 
-**Version manifest**
-- Vite `build.rollupOptions` already hashes JS/CSS. Add a tiny `postbuild` step that writes `dist/version.json` containing `{ buildId: <hash>, builtAt: <ISO> }`. `buildId` = short hash of the main entry file so any real deploy changes it.
-- Serve `version.json` with `Cache-Control: no-store` via `public/_headers` so every check reads the freshest value.
-- Ensure `index.html` also gets `Cache-Control: no-store` (add to `public/_headers`); hashed assets keep the default long cache.
+**Diagnosis to confirm first (Step 1 of build):** re-check edge function logs for `send-client-therapist-invite` and `send-transactional-email`. The previous fix moved auth to inline `getClaims`, but the user still sees failure. Likely causes to verify in order:
+1. `send-transactional-email` rejecting the invoke because the outer function no longer forwards a user JWT (service-role invoke path may hit a policy).
+2. Missing `client-invites-therapist` template registered in the email registry.
+3. `client_therapist_invites` insert failing silently (RLS / missing column) — surface real error to client.
 
-**Client poller (`src/lib/appUpdate.ts`)**
-- On boot, read the initial `version.json` and remember `buildId`.
-- Poll `/version.json?ts=<now>` every 60s, on `visibilitychange` → visible, and on `online`.
-- When `buildId` changes, mark `updatePending = true` (exposed via a small store/hook).
-
-**Safe auto-reload**
-- Add `useIsBusy()` that returns true when any of: a form with `data-updating` is dirty, a payment flow route is active (`/checkout`, `/billing/*`), a reflection composer is open, or a global `window.__theralinkBusy` counter > 0. Long-lived flows call `markBusy()/clearBusy()`.
-- When `updatePending && !isBusy`, wait 3s idle, persist `sessionStorage.postUpdatePath = location.pathname + search + hash`, then `location.reload()`.
-- On boot, if `postUpdatePath` is present and matches a valid in-app route, `navigate(postUpdatePath, { replace: true })` and clear it. Auth state persists automatically via Supabase's localStorage session.
-
-**Service worker (`public/sw-push.js` already exists)**
-- Add `self.skipWaiting()` in `install`, `clients.claim()` in `activate`, and a `message` listener for `{ type: 'SKIP_WAITING' }`.
-- In the client SW registration, on `updatefound` → new worker `installed` → post `SKIP_WAITING`. Listen for `controllerchange` and reuse the same "safe reload" gate above.
-- Purge old runtime caches in `activate` by deleting any cache whose name doesn't match the current build id.
-
-**Verification**
-- Bump `version.json` manually on a preview build, open two tabs (desktop + mobile), confirm both reload within ~60s without user action, that a route like `/reflect/new` with dirty content does **not** reload until the composer is closed, and that the user lands back on the same route logged in.
-
-## 2. "Later today" completed row opens check-in history
-
-**Diagnosis (to confirm first in build mode)**
-Read the dashboard tree wrapping `YourPathTodayCard` (`Dashboard.tsx`) and the completed row markup in `YourPathTodayCard.tsx` lines 464-471. The completed slot renders only a non-interactive `<span>`, so the navigation must come from either (a) a parent element wrapping the whole card with an `onClick` that routes to check-in history, or (b) a stray click handler on the `motion.li` after completion. Confirm with a `console.log` before editing.
-
-**Fix**
-- Ensure the completed `motion.li` has no `onClick`/`role="button"` and `stopPropagation` on the row so a parent card click can't hijack it.
-- If the parent card is the culprit, remove that global click and expose explicit CTAs only.
-- After the fix, tap the "Completed" row on mobile and desktop; nothing should navigate.
-
-## 3. Thera Pulse — adaptive conversation
-
-**Schema (new migration)**
-```
-pulse_responses (
-  id uuid pk, user_id uuid, prompt_id uuid references pulse_prompts,
-  step int, question text, question_key text,
-  answer_value int, answer_label text, answer_tags text[],
-  mood_int int, recovery_score int, related_checkin_id uuid,
-  created_at timestamptz default now()
-)
-```
-- RLS: owner-only select/insert/update; therapist read via existing `therapist_clients` policy pattern.
-- GRANT SELECT, INSERT, UPDATE on `public.pulse_responses` TO authenticated; GRANT ALL TO service_role.
-- Add columns to `pulse_prompts`: `conversation_id uuid`, `step int default 0`, `parent_response_id uuid`.
-
-**Edge function `pulse-next-step`** (new, `verify_jwt = false` + in-code `getClaims`)
-- Input: `{ conversationId, lastResponse: { question_key, answer_value, answer_label } }`
-- Uses Lovable AI Gateway (`google/gemini-2.5-flash`) with a system prompt that:
-  - Reads the user's last 20 `pulse_responses`, current carrying tags, latest check-in mood, and wellbeing dimension trends via `buildUserContext`.
-  - Returns strict JSON: `{ followUp: { text, kind: 'buttons'|'chips'|'scale', options: [...] } | null, closingAction: { label, route, kind } }`.
-  - When enough history exists, biases openers/follow-ups to reference past patterns ("Your breathing usually feels more open after journaling — how is it now?").
-- If AI fails or returns null, deterministic fallback picks a follow-up from a static map keyed on `question_key + answer bucket` so the card is never a dead end.
-
-**Edge function `pulse-generate-insight`** (nightly cron, batches per user)
-- Aggregates last 14 days of `pulse_responses` + check-ins, produces up to 3 short insights, stores in the existing `intelligence_insights` (or `wellbeing_insights`) table that already feeds Progress and therapist summaries.
-
-**Client refactor (`TheraPulseCard.tsx` → conversational)**
-- Replace one-shot scale with a stepper:
-  1. Render current prompt with dynamic controls (scale / buttons / chips).
-  2. On answer: `insert pulse_responses`, `update pulse_prompts.answered_at` for that step, call `pulse-next-step`. If `followUp` returned, render the next step; else render `closingAction`.
-- Closing card always shows a single primary CTA from the AI response (Breathing / Reflection / Journal / Talk to Thera / Continue) plus a subtle "Not now" that just closes without penalty.
-- "Something else" option opens a small textarea; text is saved as `answer_label`, tagged via the same AI call so it feeds insights.
-
-**Learning + memory**
-- `useActivePulsePrompt` avoids resurfacing a `question_key` answered in the last 48h (query filter on `pulse_responses`).
-- Extend `src/lib/memory.ts` to include the 5 most recent Pulse Q/A pairs in the Thera companion context so chat naturally references them ("Yesterday you mentioned feeling tense before your meeting…").
-
-**Verification**
-- Answer a pulse prompt; confirm a follow-up appears, a closing action appears, a `pulse_responses` row exists, the same `question_key` doesn't reappear for 48h, and the response shows up in the therapist client detail feed.
-
-## 4. Therapist invite 401 — final check
-
-- Redeploy `send-client-therapist-invite` (already using inline `getClaims`).
-- Replace the raw error toast in `JoinTherapist.tsx` (the "Invite my therapist" screen) with: title "Couldn't send invite", description "Please try again in a moment. If it keeps happening, contact support." — the dark "Error" overlay in the screenshot comes from the generic uncaught-error boundary because the current handler re-throws.
-- Manually call the function with a real session token via `supabase.functions.invoke` and confirm 200 + `email_send_log` row.
+**Fix:**
+- Add structured error logging around every await in `send-client-therapist-invite` and return the real reason (not `[object Object]`) to the caller.
+- Ensure the template `client-invites-therapist` exists and is deployed; scaffold it via the email template tool if missing.
+- Return `{ error, code }` JSON so `Onboarding.tsx` can show the specific message; keep the friendly toast but log the code.
 
 ---
 
-## Technical details
+## 2. "Update today's focus" must regenerate a brand‑new plan
 
-- Files to add: `src/lib/appUpdate.ts`, `src/hooks/useAppUpdate.ts`, `src/hooks/useIsBusy.ts`, `supabase/functions/pulse-next-step/index.ts`, `supabase/functions/pulse-generate-insight/index.ts`, one migration for `pulse_responses` + `pulse_prompts` columns, `postbuild` script `scripts/write-version.mjs`.
-- Files to edit: `vite.config.ts` (postbuild hook), `public/_headers` (no-store on `index.html` + `version.json`), `public/sw-push.js`, `src/main.tsx` (SW registration + update boot), `src/components/dashboard/TheraPulseCard.tsx`, `src/components/dashboard/YourPathTodayCard.tsx` (completed-row click fix), `src/pages/JoinTherapist.tsx` (friendly error), `supabase/config.toml` (register the two new pulse functions with `verify_jwt = false`).
-- No changes to auth-managed schemas. All new tables get explicit GRANTs + RLS.
-- No new secrets required — Pulse AI calls use `LOVABLE_API_KEY` via the AI Gateway.
+Today, completing the plan leaves the same 4 actions on screen. When the user taps **Update today's focus**, we must:
+- Call `generate-focus-plan` with `force: true` and a `reason: 'user_refresh'` flag.
+- Server-side: ignore any cached row for today when `force` is set; upsert a new plan seeded from the latest `carrying` tags, recent check-ins, and pulse responses.
+- Clear the client cache key for today so the card re-fetches.
+- If the user has just changed **Carrying**, auto-invalidate as well (already wired) — verify it still fires.
+
+---
+
+## 3. Global mobile input zoom fix (iOS Safari)
+
+Root cause: any `<input>`/`<textarea>`/`<select>` with computed `font-size < 16px` triggers Safari auto‑zoom, and because the viewport meta lacks `maximum-scale` behavior tuned for this, it never zooms back.
+
+**Approach (no visual change):**
+- Keep `viewport-fit=cover`. Do **not** add `maximum-scale=1` (breaks accessibility zoom).
+- Add a global CSS rule in `src/index.css`:
+  ```css
+  @media (max-width: 768px) {
+    input, textarea, select, [contenteditable="true"] { font-size: 16px; }
+  }
+  ```
+  Scoped to mobile widths so desktop typography is untouched. Use `font-size: max(16px, 1rem)` where a component intentionally scales up.
+- Audit shadcn `Input`, `Textarea`, `Select`, `Command`, `Combobox`, chat composer, search fields, OTP inputs, and any bespoke inputs (onboarding, therapist wizard, notes, reflections, AI prompts) — ensure none override with `text-sm`/`text-xs` on mobile. Where they do, wrap with a `md:text-sm` pattern so mobile stays ≥16px.
+- Verify PWA (`display: standalone`) inherits the same styles.
+
+---
+
+## 4. Dead / frozen / double‑tap interaction audit
+
+Not a redesign — a sweep. Deliverables:
+- Introduce a small `useAsyncAction` hook that: disables the trigger while pending, shows spinner state, re-enables on error, surfaces toast, and guards against double-submit.
+- Retrofit high-risk buttons: invite send, onboarding submit, therapist application submit, reflection save, focus complete, pulse next-step, chat send, connection accept/decline, payment CTAs.
+- Grep for `onClick` handlers that are `undefined` / `() => {}` / TODO and either wire them, disable them, or route to a shared `<ComingSoon />` page.
+- Ensure every `Link`/`navigate` target exists in the router. Add smoke test list.
+- Fix any `setState` after unmount that keeps buttons in loading state (AbortController + mounted ref pattern where needed).
+- Confirm browser back works on: onboarding steps, therapist workspace tabs, notification center, client detail.
+
+Output: a short report file `docs/interaction-audit.md` listing every fix.
+
+---
+
+## 5. Therapist experience refinement (keep current design)
+
+### 5.1 Dashboard
+- **Hero card** (`GreetingHero.tsx`): add Today's date, Sessions today count, Active clients count next to greeting. Keep card style.
+- **Practice Snapshot** (`TherapistStatsGrid.tsx`): replace tiles with: Active Clients, Sessions Today, Clients Requiring Attention, Weekly Engagement, Homework Completion, Avg Mood (7d). Same card visual.
+- **Today's Sessions**: unchanged.
+- **Thera noticed** (new section below sessions): rename any "AI noticed" copy → "Thera noticed". Each insight groups by client name with bullet evidence and a `Review Client →` / `View Progress →` CTA. Source: existing insight generators; no fabricated data — only render if evidence rows exist.
+- **Quick Note**: move below Thera noticed.
+- **Open Workspace** shortcut: unchanged.
+
+### 5.2 Clients page
+- Above search bar: three summary cards — Improving / Stable / Needs Attention (derived from existing `moodTrend` + risk flags).
+- Client cards: add Mood arrow, Engagement %, Homework ✓/✗, Latest Check-in, Risk Level. Same card chrome.
+
+### 5.3 Client workspace tabs
+Add new tab **Thera Insights** between Observations and Video Sessions. Sections (data-driven, hide if empty):
+Executive Summary · Mood Timeline · Emotional Trends · Journal Highlights · Check-in Patterns · Homework Progress · Goal Progress · Behaviour Patterns · Suggested Discussion Topics · Conversation Starters · Strengths · Areas Requiring Attention. Each row shows the evidence it was derived from.
+
+### 5.4 Notification Centre
+- Bell icon (already exists in `NotificationBell.tsx`) opens `/notifications` Notification Centre with tabs: **All · Requests · Activity · Thera Notices**.
+- Move all current Requests functionality (connection, session, invitations · pending/accepted/declined/cancelled) into the Requests tab. Retire the standalone Requests page shell — redirect to `/notifications?tab=requests`.
+- Activity tab shows homework/journal/check-in/goal events.
+- Thera Notices tab shows evidence-based client change notices.
+
+### 5.5 Analytics (replaces Requests in therapist bottom nav)
+Bottom nav becomes: **Home · Clients · Tasks · Analytics · Profile**.
+New `/therapist/analytics` page: Practice Overview, Mood Trends, Client Progress (Improving/Stable/Declining), Common Themes, Homework Completion, Goal Completion, monthly Practice Summary generated by Thera from real aggregate data only.
+
+### 5.6 Client details page
+Reorganise `ClientDetailPanel.tsx` groups: key signals + risk on top, then Prep/Notes/Activity/Thera Insights, deprioritise low-signal blocks. Same visual tokens, tighter spacing/hierarchy.
+
+### 5.7 Performance
+- Wrap heavy therapist lists in `memo` + stable keys.
+- Replace N+1 queries in client list and insights with batched selects (`.in('id', ids)`).
+- Use `useAsyncAction` on all therapist buttons (share with §4).
+- Add `<Suspense>` skeletons where routes lazy-load.
+
+---
+
+## Execution order (single pass)
+
+```text
+1. Diagnose + fix invite email (§1)
+2. Focus plan force-refresh (§2)
+3. Global 16px input CSS + audit (§3)
+4. useAsyncAction hook + retrofit + dead-link sweep + ComingSoon (§4)
+5. Therapist dashboard hero + stats + Thera noticed (§5.1)
+6. Clients page summary + richer cards (§5.2)
+7. Thera Insights tab (§5.3)
+8. Notification Centre tabs + move Requests (§5.4)
+9. Bottom nav swap + Analytics page (§5.5)
+10. Client detail reorg (§5.6)
+11. Perf pass + interaction-audit report (§5.7, §4)
+12. Deploy edge functions, verify email queue, smoke test primary flows
+```
 
 ## Out of scope
+- No visual redesign, color/typography/spacing overhaul.
+- No new backend beyond what these features require.
+- No changes to accessibility zoom gestures.
 
-- Rewriting existing check-in / reflection flows.
-- Payment provider changes.
-- Marketing site or landing copy.
+## Risks & mitigations
+- **Email template missing**: scaffold via email tooling before batch send.
+- **Global 16px CSS could enlarge a few desktop inputs**: rule is media-query scoped to `max-width: 768px`.
+- **Requests page removal**: keep route as redirect to preserve deep links and back-nav.
+- **Thera Insights fabrications**: strictly render server-computed evidence; hide sections with no data.
