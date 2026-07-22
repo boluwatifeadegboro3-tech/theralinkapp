@@ -122,7 +122,7 @@ export default function Therapist() {
   useEffect(() => {
     const tabParam = searchParams.get('tab');
     const clientParam = searchParams.get('client');
-    const validViews: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'workspace', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
+    const validViews: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'workspace', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
     if (tabParam === 'sessionPrep') {
       setActiveView('clients');
       if (clientParam) handleSessionPrepClientSelect(clientParam);
@@ -717,6 +717,9 @@ export default function Therapist() {
             <TherapistWorkspace activeClients={activeClients} />
           </div>
         );
+
+      case 'insights':
+        return <TherapistInsightsView activeClients={activeClients} />;
 
       case 'notifications':
         return <TherapistNotificationsView />;
