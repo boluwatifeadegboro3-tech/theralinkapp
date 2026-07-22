@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { UserCircle, ShieldCheck, Stethoscope, CalendarClock, FileCheck2, Lock, AlertCircle, Loader2, Upload } from 'lucide-react';
+import { UserCircle, ShieldCheck, Stethoscope, CalendarClock, FileCheck2, Lock, AlertCircle, Loader2, Upload, Sparkles } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -10,6 +10,17 @@ import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { useProfileAutosave, SavedChip } from '@/hooks/useProfileAutosave';
+
+const DAYS: Array<[string, string]> = [
+  ['mon', 'Mon'], ['tue', 'Tue'], ['wed', 'Wed'], ['thu', 'Thu'],
+  ['fri', 'Fri'], ['sat', 'Sat'], ['sun', 'Sun'],
+];
+const WINDOWS: Array<[string, string]> = [
+  ['morning', 'Morning'], ['afternoon', 'Afternoon'], ['evening', 'Evening'],
+];
+const CLIENT_TYPES = ['Adults', 'Teenagers', 'Children', 'Couples', 'Families', 'Students', 'Professionals', 'Older adults'];
+const STYLE_DESCRIPTORS = ['Collaborative', 'Compassionate', 'Practical', 'Reflective', 'Structured', 'Warm', 'Direct', 'Playful'];
 
 /**
  * TherapistProfileView — the single source of truth for a therapist's
