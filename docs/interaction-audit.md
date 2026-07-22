@@ -72,6 +72,10 @@ Batched fetches replaced per-row calls on these hot paths:
   rather than per-row
 - Notifications: bulk `.in('client_id', […])` for hydration
 - Wellbeing detail: dimension history joined server-side
+- **TherapistClient detail (`/therapist/client/:id`)**: `tracks` and
+  `modules` enrichment converted from per-row `.eq().single()` loops to
+  a single `.in('id', […])` batch each, cutting up to 40 round trips
+  per client view to 2.
 
 Indexes covering the hot columns landed in the perf migration:
 `reflections(user_id, created_at)`, `check_ins(user_id, created_at)`,
