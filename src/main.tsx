@@ -92,8 +92,15 @@ idle(() => {
           // autoUpdate handles activation; force reload once the new SW takes control.
         },
       });
-      // Poll every 5 minutes for a new deployment.
-      setInterval(() => { updateSW?.(true).catch(() => {}); }, 5 * 60 * 1000);
+      // Poll for a new deployment every 15 minutes, but only when the tab is
+      // visible and online — avoids waking the network / draining battery in
+      // background tabs and installed PWAs left open overnight.
+      setInterval(() => {
+        if (document.visibilityState !== "visible") return;
+        if (typeof navigator.onLine === "boolean" && !navigator.onLine) return;
+        updateSW?.(true).catch(() => {});
+      }, 15 * 60 * 1000);
+
 
       // When a new SW takes control, reload — unless the user is mid-task.
       const { isAppBusy } = await import("./lib/appBusy");
