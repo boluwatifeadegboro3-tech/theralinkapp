@@ -448,6 +448,46 @@ export default function Founder() {
                   </div>
                 </Card>
               </div>
+
+              {/* Recent signups with names */}
+              <div className="mt-4">
+                <Card className="!p-0 overflow-x-auto">
+                  <div className="px-5 py-3 flex items-center justify-between" style={{ borderBottom: `1px solid ${taupeBorder}` }}>
+                    <div className="text-[10px] uppercase tracking-wider" style={{ color: taupe }}>
+                      Recent signups · last 30 days ({recentSignups.length})
+                    </div>
+                  </div>
+                  {recentSignups.length === 0 ? (
+                    <p className="px-5 py-4 text-xs" style={{ color: taupe }}>No signups in the last 30 days.</p>
+                  ) : (
+                    <table className="w-full text-sm">
+                      <thead style={{ background: cream, borderBottom: `1px solid ${taupeBorder}` }}>
+                        <tr>
+                          <th className="text-left px-3 py-2 font-normal text-[10px] tracking-wider uppercase" style={{ color: taupe }}>Name</th>
+                          <th className="text-left px-3 py-2 font-normal text-[10px] tracking-wider uppercase" style={{ color: taupe }}>Email</th>
+                          <th className="text-left px-3 py-2 font-normal text-[10px] tracking-wider uppercase" style={{ color: taupe }}>Role</th>
+                          <th className="text-left px-3 py-2 font-normal text-[10px] tracking-wider uppercase" style={{ color: taupe }}>Signed up from</th>
+                          <th className="text-left px-3 py-2 font-normal text-[10px] tracking-wider uppercase" style={{ color: taupe }}>When</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {recentSignups.map((r) => (
+                          <tr key={r.user_id} style={{ borderTop: `1px solid ${taupeBorder}` }}>
+                            <td className="px-3 py-2" style={{ color: forest }}>{r.name}</td>
+                            <td className="px-3 py-2" style={{ color: taupe }}>{r.email}</td>
+                            <td className="px-3 py-2 capitalize" style={{ color: forest }}>{r.role}</td>
+                            <td className="px-3 py-2" style={{ color: forest }}>
+                              {r.source_label}
+                              {r.utm_campaign ? <span style={{ color: taupe }}> · {r.utm_campaign}</span> : null}
+                            </td>
+                            <td className="px-3 py-2 whitespace-nowrap" style={{ color: taupe }}>{fmtRelativeExact(r.signed_up_at)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
+                </Card>
+              </div>
             </section>
 
             {/* ============ Funnels ============ */}
