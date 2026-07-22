@@ -428,6 +428,9 @@ export default function Admin() {
             <TabsContent value="applications" className="space-y-4">
               <TherapistApplicationsTab />
             </TabsContent>
+            <TabsContent value="verification" className="space-y-4">
+              <VerificationRequestsTab />
+            </TabsContent>
             <TabsContent value="waitlist" className="space-y-4">
               <CircleWaitlistTab />
             </TabsContent>
