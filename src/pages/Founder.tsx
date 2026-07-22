@@ -288,6 +288,11 @@ type ClKey = keyof Client;
 export default function Founder() {
   const { user, loading: authLoading } = useAuth();
   const [data, setData] = useState<DashboardData | null>(null);
+  const [recentSignups, setRecentSignups] = useState<Array<{
+    user_id: string; name: string; email: string; role: string;
+    source_label: string; utm_source: string | null; utm_campaign: string | null;
+    referrer: string | null; signed_up_at: string;
+  }>>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -304,6 +309,9 @@ export default function Founder() {
     const { data: result, error: rpcError } = await supabase.rpc("founder_dashboard_data" as any);
     if (rpcError) setError(rpcError.message);
     else setData(result as unknown as DashboardData);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: rs } = await supabase.rpc("founder_recent_signups" as any, { _limit: 100, _days: 30 });
+    if (Array.isArray(rs)) setRecentSignups(rs as any);
     setLoading(false);
   }, []);
 
