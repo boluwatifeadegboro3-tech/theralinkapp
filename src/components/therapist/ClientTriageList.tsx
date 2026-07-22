@@ -33,10 +33,17 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
       // them as "Disconnected / Never checked in".
       if ((client as any).is_external) continue;
 
+      // Newly connected (< 7 days) clients get grace time. Only surface immediately
+      // if there's an active risk flag.
+      const connectedAt = (client as any).connected_at ? new Date((client as any).connected_at) : null;
+      const daysConnected = connectedAt ? differenceInDays(new Date(), connectedAt) : 999;
+
       if (client.hasRiskFlag) {
         items.push({ client, reason: 'High distress check in', lastActivity: getLastActivity(client), severity: 'critical', statusTag: 'At Risk', statusColor: 'bg-destructive/10 text-destructive' });
         continue;
       }
+
+      if (daysConnected < 7) continue;
 
       if (client.moodTrend === 'down') {
         items.push({ client, reason: 'Mood dropped this week', lastActivity: getLastActivity(client), severity: 'warning', statusTag: 'Low', statusColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400' });
@@ -50,12 +57,7 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
           continue;
         }
       } else {
-        // No check-ins yet, but only flag if they've been connected for a while.
-        const connectedAt = (client as any).connected_at ? new Date((client as any).connected_at) : null;
-        const daysConnected = connectedAt ? differenceInDays(new Date(), connectedAt) : 0;
-        if (daysConnected >= 7) {
-          items.push({ client, reason: 'Never checked in', lastActivity: 'Never', severity: 'warning', statusTag: 'Inactive', statusColor: 'bg-muted text-muted-foreground' });
-        }
+        items.push({ client, reason: 'Never checked in', lastActivity: 'Never', severity: 'warning', statusTag: 'Inactive', statusColor: 'bg-muted text-muted-foreground' });
         continue;
       }
 
