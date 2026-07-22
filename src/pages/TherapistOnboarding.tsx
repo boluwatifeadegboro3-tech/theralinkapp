@@ -385,7 +385,10 @@ export default function TherapistOnboarding() {
         accreditation_body: t(accreditationBody),
         accreditation_number: t(accreditationNumber),
         discoverable_show_accreditation: showAccreditation,
-        public_qualifications: qualifications,
+        // Every text[] field goes through toTextArray so a stray string (e.g.
+        // legacy row hydrated as text) can never trigger Postgres "malformed
+        // array literal" on submit.
+        public_qualifications: toTextArray(qualifications) ?? [],
         public_years_experience: Number.isFinite(yrs) && yrs >= 0 ? yrs : null,
         // Practice profile. pending admin approval before going live in Find a Therapist.
         discoverable: false,
@@ -398,13 +401,13 @@ export default function TherapistOnboarding() {
         public_region: t(publicRegion),
         public_bio: t(publicBio),
         public_photo_url: photoUrl,
-        public_languages: languages,
-        public_focus_areas: focusAreas,
+        public_languages: toTextArray(languages) ?? [],
+        public_focus_areas: toTextArray(focusAreas) ?? [],
         public_session_format: sessionFormat,
         public_fee_amount: Number.isFinite(fee) && fee >= 0 ? fee : null,
         public_fee_currency: Number.isFinite(fee) && fee >= 0 ? feeCurrency : null,
         public_sliding_scale: slidingScale,
-        public_availability: availability,
+        public_availability: toTextArray(availability) ?? [],
         public_accepting_clients: acceptingClients,
         // Optional milestones
         education_details: t(educationDetails) || null,

@@ -100,18 +100,24 @@ export function TherapistProfileView() {
     else toast({ title: 'Profile saved' });
   };
 
+  const toArr = (v: unknown): string[] => {
+    if (Array.isArray(v)) return v.map((x) => String(x).trim()).filter(Boolean);
+    if (typeof v === 'string') return v.split(/[\n;]+/).map((s) => s.trim()).filter(Boolean);
+    return [];
+  };
+
   const saveClinical = async () => {
     if (!user) return;
     setSaving(true);
     const payload: any = {
-      therapist_specialties: profile.therapist_specialties,
-      therapy_types: profile.therapy_types,
-      therapist_modalities: profile.therapist_modalities,
-      therapist_languages: profile.therapist_languages,
-      session_length_minutes: profile.session_length_minutes,
-      sliding_scale: profile.sliding_scale,
-      accessibility_notes: profile.accessibility_notes,
-      years_licensed: profile.years_licensed,
+      therapist_specialties: toArr(profile.therapist_specialties),
+      therapy_types: toArr(profile.therapy_types),
+      therapist_modalities: toArr(profile.therapist_modalities),
+      therapist_languages: toArr(profile.therapist_languages),
+      session_length_minutes: profile.session_length_minutes ?? null,
+      sliding_scale: !!profile.sliding_scale,
+      accessibility_notes: profile.accessibility_notes ?? null,
+      years_licensed: profile.years_licensed ?? null,
     };
     const { error } = await supabase.from('profiles').update(payload).eq('id', user.id);
     setSaving(false);
