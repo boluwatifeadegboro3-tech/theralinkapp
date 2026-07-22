@@ -589,9 +589,13 @@ export default function TherapistSignup() {
       setSubmitted(true);
     } catch (err: any) {
       const msg = err?.message || 'Something went wrong. Please try again.';
-      const friendly = /duplicate key|unique/i.test(msg)
-        ? 'You already have an application on file. Refresh and you will be routed to its status page.'
-        : msg;
+      console.error('Therapist application submit failed:', err);
+      let friendly = msg;
+      if (/duplicate key|unique/i.test(msg)) {
+        friendly = 'You already have an application on file. Refresh and you will be routed to its status page.';
+      } else if (/malformed array literal/i.test(msg)) {
+        friendly = "One of the list fields (specialties, modalities, languages, insurance, cultural expertise) contained unexpected text. Please re-open that step and re-select the items.";
+      }
       toast({ title: 'Submission failed', description: friendly, variant: 'destructive' });
     } finally {
       setIsSubmitting(false);
