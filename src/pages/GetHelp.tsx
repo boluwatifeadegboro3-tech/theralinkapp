@@ -88,19 +88,23 @@ export default function GetHelp() {
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="max-w-2xl mx-auto">
           {/* Emergency Notice */}
-          <div className="mb-8 p-6 bg-destructive/10 border-2 border-destructive/30 rounded-xl">
+          <section
+            aria-labelledby="crisis-heading"
+            role="region"
+            className="mb-8 p-6 bg-destructive/10 border-2 border-destructive/30 rounded-xl"
+          >
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-destructive/20 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-full bg-destructive/20 flex items-center justify-center shrink-0" aria-hidden="true">
                 <AlertTriangle className="h-6 w-6 text-destructive" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-destructive mb-2">{t('help:header.title')}</h1>
+                <h1 id="crisis-heading" className="text-xl font-bold text-destructive mb-2">{t('help:header.title')}</h1>
                 <p className="text-foreground">
                   {t('help:crisis.emergencyNotice', 'If you feel unsafe, are thinking about self-harm, or might hurt someone else, contact your local emergency number immediately. Theralink cannot provide emergency services.')}
                 </p>
               </div>
             </div>
-          </div>
+          </section>
 
           {/* Emergency Services Quick Access */}
           <Card className="mb-8 border-2 border-destructive/20 bg-destructive/5">
