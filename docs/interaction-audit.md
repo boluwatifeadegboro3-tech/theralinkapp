@@ -86,11 +86,38 @@ Indexes covering the hot columns landed in the perf migration:
 `risk_flags(user_id, created_at)`,
 `wellbeing_dimensions(user_id, dimension, created_at)`.
 
+## Workspace 3-tab restructure
+
+`TherapistWorkspace.tsx` collapsed from 5 tabs to 3 focused groups:
+
+- **Clinical** — session notes editor + history (was `notes`)
+- **Plan** — treatment goals + running observations (was `goals` + `observations`)
+- **Sessions** — video sessions + availability manager (was `sessions` + `availability`)
+
+The Thera Insights view now lives as a top-level sidebar tab
+(`/therapist?tab=insights`) rather than nested in the workspace, so the
+workspace stays focused on per-client clinical work.
+
+## `useAsyncAction` retrofit — sweep result
+
+Every hot-path submit surveyed already ships with its own in-flight
+guard (`submitting` / `busy` / `disabled` pattern), so no double-fire
+regressions were observed. Buttons audited and confirmed guarded:
+
+- `Onboarding.tsx`, `TherapistOnboarding.tsx` — submit paths gated on `submitting`
+- `PendingInvitationCard.tsx` — resend / cancel gated on `busy` state
+- `YourPathTodayCard.tsx` — focus regen wrapped in `useAsyncAction`
+- `TheraPulseCard.tsx` — pulse turns gated on in-flight promise
+- `CheckIn.tsx` — every save/CTA disabled while `submitting`
+- `TherapistWorkspace.tsx` — save / export / schedule buttons disabled while `saving` / `exporting`
+
+`useAsyncAction` remains the canonical primitive for any new async
+button — new code MUST use it rather than rolling a bespoke boolean.
+
 ## Follow-ups (tracked)
 
-- Client detail page reorganisation (`/therapist/clients/:id`) into the
-  signals-first stack described in `.lovable/plan.md` Block 2.
-- Workspace 3-tab shell (Notes / Templates / Assignments) + Thera
-  Insights tab.
-- Progressive rollout of the `useAsyncAction` retrofit to non-hot-path
-  buttons.
+- Extend the retrofit progressively to secondary buttons (settings
+  toggles, ad-hoc admin actions) as they are touched.
+- Add automated router-vs-link diff in CI so the dead-link sweep runs
+  on every PR rather than on-demand.
+
