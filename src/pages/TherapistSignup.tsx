@@ -538,7 +538,7 @@ export default function TherapistSignup() {
         publications: data.publications || null,
         sliding_scale: !!data.slidingScale,
         sliding_scale_note: data.slidingScaleNote || null,
-        insurance_accepted: (data.insuranceAccepted || '').split(',').map(s => s.trim()).filter(Boolean),
+        insurance_accepted: (data.insuranceAccepted || '').split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean),
         office_address: data.officeAddress || null,
         cancellation_policy: data.cancellationPolicy || null,
         session_length_minutes: data.sessionLengthMinutes ? Number(data.sessionLengthMinutes) : null,
