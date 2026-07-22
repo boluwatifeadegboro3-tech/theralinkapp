@@ -1,6 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { ArrowLeft, Check, Clock, Send, Shield, Globe, MapPin } from 'lucide-react';
+import {
+  ArrowLeft, Check, Clock, Send, Shield, Globe, MapPin, Award,
+  Sparkles, Users, MessageSquare, CalendarDays, Languages as LanguagesIcon,
+  PlayCircle, Heart, GraduationCap,
+} from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -11,9 +15,79 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { PageLoader } from '@/components/ui/page-loader';
-import { WorkingWithTherapistPanel } from '@/components/client/WorkingWithTherapistPanel';
-import type { TherapistBoundaries } from '@/lib/therapistBoundaries';
 import type { DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
+
+const DAY_LABELS: Array<[string, string]> = [
+  ['mon', 'Mon'], ['tue', 'Tue'], ['wed', 'Wed'], ['thu', 'Thu'],
+  ['fri', 'Fri'], ['sat', 'Sat'], ['sun', 'Sun'],
+];
+const WIN_LABELS: Array<[string, string]> = [
+  ['morning', 'AM'], ['afternoon', 'PM'], ['evening', 'Eve'],
+];
+
+function ResponseTimeText({ hours }: { hours?: number | null }) {
+  if (!hours) return null;
+  if (hours <= 2) return <>Usually replies within a few hours</>;
+  if (hours <= 12) return <>Usually replies the same day</>;
+  if (hours <= 24) return <>Usually replies within 24 hours</>;
+  return <>Usually replies within {hours} hours</>;
+}
+
+function SectionCard({ title, icon: Icon, children }: any) {
+  return (
+    <Card className="border-border/70 shadow-sm">
+      <CardContent className="p-5 sm:p-6 space-y-3">
+        <h2 className="text-base font-semibold text-foreground flex items-center gap-2">
+          {Icon ? <Icon className="h-4 w-4 text-primary" /> : null}
+          {title}
+        </h2>
+        {children}
+      </CardContent>
+    </Card>
+  );
+}
+
+function TagRow({ items, variant = 'secondary' }: { items?: string[] | null; variant?: 'secondary' | 'outline' | 'default' }) {
+  if (!items || items.length === 0) return null;
+  return (
+    <div className="flex flex-wrap gap-1.5">
+      {items.map((it) => (
+        <Badge key={it} variant={variant} className="rounded-full font-normal">
+          {it}
+        </Badge>
+      ))}
+    </div>
+  );
+}
+
+function IntroVideo({ url }: { url?: string | null }) {
+  if (!url) return null;
+  const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]+)/);
+  const vimeo = url.match(/vimeo\.com\/(\d+)/);
+  return (
+    <div className="aspect-video w-full overflow-hidden rounded-lg bg-black">
+      {yt ? (
+        <iframe
+          className="h-full w-full"
+          src={`https://www.youtube.com/embed/${yt[1]}`}
+          title="Therapist introduction"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+        />
+      ) : vimeo ? (
+        <iframe
+          className="h-full w-full"
+          src={`https://player.vimeo.com/video/${vimeo[1]}`}
+          title="Therapist introduction"
+          allow="autoplay; fullscreen; picture-in-picture"
+          allowFullScreen
+        />
+      ) : (
+        <video className="h-full w-full" controls src={url} />
+      )}
+    </div>
+  );
+}
 
 export default function TherapistProfilePage() {
   const { id } = useParams<{ id: string }>();
@@ -22,7 +96,7 @@ export default function TherapistProfilePage() {
   const { toast } = useToast();
 
   const [therapist, setTherapist] = useState<DiscoverableTherapist | null>(null);
-  const [boundaries, setBoundaries] = useState<TherapistBoundaries | null>(null);
+  const [verified, setVerified] = useState(false);
   const [connectionStatus, setConnectionStatus] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
   const [message, setMessage] = useState('');
@@ -40,13 +114,12 @@ export default function TherapistProfilePage() {
       const match = (data as DiscoverableTherapist[] | null)?.find((t) => t.id === id) || null;
       setTherapist(match);
 
-      // Fetch this therapist's boundaries (readable via existing profiles RLS for authenticated users).
-      const { data: b } = await supabase
+      const { data: v } = await supabase
         .from('profiles')
-        .select('between_session_model, review_cadence, boundaries_public_note, boundaries_configured_at')
+        .select('therapist_verified')
         .eq('id', id)
         .maybeSingle();
-      setBoundaries((b as any) ?? null);
+      setVerified(!!(v as any)?.therapist_verified);
 
       setLoading(false);
     })();
@@ -85,7 +158,7 @@ export default function TherapistProfilePage() {
 
   if (authLoading || loading) {
     return (
-      <div className="min-h-screen bg-background p-4">
+      <div className="min-h-dvh bg-background p-4">
         <PageLoader variant="cards" />
       </div>
     );
@@ -93,7 +166,7 @@ export default function TherapistProfilePage() {
 
   if (!therapist) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="min-h-dvh bg-background flex items-center justify-center">
         <Card>
           <CardContent className="p-8 text-center">
             <p className="text-muted-foreground mb-4">Therapist not found.</p>
@@ -104,163 +177,334 @@ export default function TherapistProfilePage() {
     );
   }
 
-  const displayName = therapist.public_display_name || therapist.nickname || 'Therapist';
-  const photo = therapist.public_photo_url || therapist.therapist_avatar_url;
-  const focusAreas = therapist.public_focus_areas || [];
-  const languages = therapist.public_languages || [];
-  const accepting = therapist.public_accepting_clients !== false;
-  const formatLabel =
-    therapist.public_session_format === 'in_person' ? 'In person'
-    : therapist.public_session_format === 'online' ? 'Online'
-    : therapist.public_session_format === 'both' ? 'In person & online'
-    : null;
+  const t = therapist;
+  const displayName = t.public_display_name || t.nickname || 'Therapist';
+  const photo = t.public_photo_url || t.therapist_avatar_url;
+  const focusAreas = t.public_focus_areas || t.therapist_specialties || [];
+  const modalities = t.therapist_modalities || [];
+  const languages = t.public_languages || [];
+  const clientTypes = t.public_client_types || [];
+  const styleWords = t.public_style_descriptors || [];
+  const goodFit = t.public_good_fit_if || [];
+  const qualifications = t.public_qualifications || [];
+  const sessionFormats = t.session_formats || (t.public_session_format ? [
+    t.public_session_format === 'in_person' ? 'In person'
+      : t.public_session_format === 'online' ? 'Online'
+      : 'Online & In person'
+  ] : []);
+  const accepting = t.public_accepting_clients !== false;
+  const location = [t.public_city, t.public_country || t.public_region].filter(Boolean).join(', ');
+
+  const RequestBlock = (
+    <Card className="border-border/70 shadow-sm">
+      <CardContent className="p-5 sm:p-6">
+        {connectionStatus === 'active' ? (
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-success">
+              <Check className="w-5 h-5" />
+              <span className="text-sm">You're connected with {displayName}</span>
+            </div>
+            <Button variant="outline" size="sm" onClick={() => navigate('/therapist')}>Open chat</Button>
+          </div>
+        ) : connectionStatus === 'pending' ? (
+          <div className="flex items-center gap-2 text-warning">
+            <Clock className="w-5 h-5" />
+            <span className="text-sm">Connection request pending</span>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            <div>
+              <h3 className="text-sm font-semibold text-foreground">Request a connection</h3>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Introduce yourself and share what you're hoping to work on.
+              </p>
+            </div>
+            <Textarea
+              placeholder="Hi, I'd like to talk about…"
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
+              rows={3}
+            />
+            <Button
+              variant="hero"
+              className="w-full"
+              onClick={handleRequestConnection}
+              disabled={connecting || !accepting}
+            >
+              {connecting ? 'Sending…' : 'Request connection'}
+              <Send className="w-4 h-4 ml-2" />
+            </Button>
+            {!accepting && (
+              <p className="text-xs text-muted-foreground text-center">
+                Not accepting new clients right now.
+              </p>
+            )}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
 
   return (
-    <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+    <div className="min-h-dvh flex flex-col bg-background pb-28 md:pb-0">
+      <header className="border-b border-border bg-card/60 backdrop-blur-sm sticky top-0 z-40">
+        <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <Link to="/dashboard" className="flex items-center gap-2">
             <TheralinkLogo size="lg" />
             <span className="text-base font-bold text-foreground">Theralink</span>
           </Link>
           <Button variant="ghost" size="sm" onClick={() => navigate('/therapists')}>
-            <ArrowLeft className="h-4 w-4 mr-2" />
-            Back to Search
+            <ArrowLeft className="h-4 w-4 mr-1.5" />
+            Back
           </Button>
         </div>
       </header>
 
-      <main className="flex-1 container mx-auto px-4 py-8 max-w-3xl">
-        <Card className="mb-6">
-          <CardContent className="p-6">
-            <div className="flex items-start gap-5">
-              {photo ? (
-                <img
-                  src={photo}
-                  alt={displayName}
-                  width={96}
-                  height={96}
-                  loading="lazy"
-                  decoding="async"
-                  referrerPolicy="no-referrer"
-                  className="w-24 h-24 rounded-full object-cover shrink-0"
-                />
-              ) : (
-                <div className="w-24 h-24 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                  <span className="text-3xl font-bold text-primary">{displayName[0].toUpperCase()}</span>
+      <main className="flex-1 container mx-auto px-4 py-6 max-w-6xl">
+        <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
+          {/* MAIN COLUMN */}
+          <div className="space-y-5">
+            {/* HERO */}
+            <Card className="overflow-hidden border-border/70 shadow-sm">
+              <CardContent className="p-5 sm:p-6">
+                <div className="flex items-start gap-4 sm:gap-5">
+                  {photo ? (
+                    <img
+                      src={photo}
+                      alt={displayName}
+                      width={112}
+                      height={112}
+                      loading="lazy"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl object-cover shrink-0 ring-1 ring-border"
+                    />
+                  ) : (
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-primary/10 flex items-center justify-center shrink-0">
+                      <span className="text-4xl font-bold text-primary">{displayName[0].toUpperCase()}</span>
+                    </div>
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start gap-2 flex-wrap">
+                      <h1 className="text-2xl font-bold text-foreground leading-tight">{displayName}</h1>
+                      {verified && (
+                        <Badge className="bg-success text-success-foreground gap-1 mt-1">
+                          <Check className="h-3 w-3" /> Verified
+                        </Badge>
+                      )}
+                    </div>
+                    {t.professional_title && (
+                      <p className="text-sm text-muted-foreground mt-1">{t.professional_title}</p>
+                    )}
+                    <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-xs text-muted-foreground">
+                      {t.public_years_experience ? (
+                        <span className="inline-flex items-center gap-1"><Award className="h-3.5 w-3.5" /> {t.public_years_experience}+ yrs experience</span>
+                      ) : null}
+                      {location && (
+                        <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" /> {location}</span>
+                      )}
+                      {languages.length > 0 && (
+                        <span className="inline-flex items-center gap-1"><LanguagesIcon className="h-3.5 w-3.5" /> {languages.slice(0, 2).join(', ')}{languages.length > 2 ? ` +${languages.length - 2}` : ''}</span>
+                      )}
+                    </div>
+                  </div>
                 </div>
-              )}
-              <div className="flex-1 min-w-0">
-                <h1 className="text-2xl font-bold text-foreground mb-1">{displayName}</h1>
-                <p className="text-sm text-muted-foreground mb-2">
-                  {[therapist.public_modality, therapist.public_region].filter(Boolean).join(' · ') || 'Therapist'}
-                </p>
-                <div className="flex flex-wrap gap-2">
+
+                <div className="flex flex-wrap gap-2 mt-4">
                   <Badge
                     variant={accepting ? 'default' : 'secondary'}
                     className={accepting ? 'bg-success text-success-foreground' : ''}
                   >
                     {accepting ? 'Accepting new clients' : 'Not currently accepting'}
                   </Badge>
-                  {formatLabel && (
-                    <Badge variant="outline" className="gap-1">
-                      {therapist.public_session_format === 'online' ? <Globe className="h-3 w-3" /> : <MapPin className="h-3 w-3" />}
-                      {formatLabel}
+                  {sessionFormats.map((f) => (
+                    <Badge key={f} variant="outline" className="gap-1">
+                      {/(online|remote|virtual)/i.test(f) ? <Globe className="h-3 w-3" /> : <MapPin className="h-3 w-3" />}
+                      {f}
                     </Badge>
-                  )}
+                  ))}
                 </div>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+              </CardContent>
+            </Card>
 
-        {therapist.public_bio && (
-          <Card className="mb-6">
-            <CardContent className="p-6">
-              <h2 className="font-semibold text-foreground mb-3">About</h2>
-              <p className="text-muted-foreground whitespace-pre-line">{therapist.public_bio}</p>
-            </CardContent>
-          </Card>
-        )}
-
-        {focusAreas.length > 0 && (
-          <Card className="mb-6">
-            <CardContent className="p-6">
-              <h2 className="font-semibold text-foreground mb-3">What they help with</h2>
-              <div className="flex flex-wrap gap-2">
-                {focusAreas.map((f) => <Badge key={f} variant="secondary">{f}</Badge>)}
-              </div>
-            </CardContent>
-          </Card>
-        )}
-
-        {languages.length > 0 && (
-          <Card className="mb-6">
-            <CardContent className="p-6">
-              <h2 className="font-semibold text-foreground mb-3">Languages</h2>
-              <div className="flex flex-wrap gap-2">
-                {languages.map((l) => <Badge key={l} variant="outline">{l}</Badge>)}
-              </div>
-            </CardContent>
-          </Card>
-        )}
-
-        {therapist.accreditation_body && (
-          <Card className="mb-6">
-            <CardContent className="p-6">
-              <h2 className="font-semibold text-foreground mb-3 flex items-center gap-2">
-                <Shield className="h-5 w-5 text-primary" /> Accreditation
-              </h2>
-              <p className="text-sm text-muted-foreground">
-                {therapist.accreditation_body}
-                {therapist.accreditation_number ? ` · ${therapist.accreditation_number}` : ''}
-              </p>
-            </CardContent>
-          </Card>
-        )}
-
-        <div className="mb-6">
-          <WorkingWithTherapistPanel therapistName={displayName} boundaries={boundaries} />
-        </div>
-
-
-
-        <Card>
-          <CardContent className="p-6">
-            {connectionStatus === 'active' ? (
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-success">
-                  <Check className="w-5 h-5" />
-                  <span>You're connected with this therapist</span>
-                </div>
-                <Button variant="outline" onClick={() => navigate('/therapist')}>Go to Chat</Button>
-              </div>
-            ) : connectionStatus === 'pending' ? (
-              <div className="flex items-center gap-2 text-warning">
-                <Clock className="w-5 h-5" />
-                <span>Connection request pending</span>
-              </div>
-            ) : (
-              <div className="space-y-4">
-                <Textarea
-                  placeholder="Introduce yourself (optional)..."
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  rows={3}
-                />
-                <Button
-                  variant="hero"
-                  className="w-full"
-                  onClick={handleRequestConnection}
-                  disabled={connecting || !accepting}
-                >
-                  {connecting ? 'Sending...' : 'Request Connection'}
-                  <Send className="w-4 h-4 ml-2" />
-                </Button>
-              </div>
+            {/* INTRO VIDEO */}
+            {t.intro_video_url && (
+              <SectionCard title="Introduction" icon={PlayCircle}>
+                <IntroVideo url={t.intro_video_url} />
+              </SectionCard>
             )}
-          </CardContent>
-        </Card>
+
+            {/* ABOUT */}
+            {t.public_bio && (
+              <SectionCard title="About" icon={undefined}>
+                <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
+                  {t.public_bio}
+                </p>
+              </SectionCard>
+            )}
+
+            {/* AREAS OF EXPERTISE */}
+            {focusAreas.length > 0 && (
+              <SectionCard title="Areas of expertise" icon={Heart}>
+                <TagRow items={focusAreas} variant="secondary" />
+              </SectionCard>
+            )}
+
+            {/* THERAPY APPROACHES */}
+            {modalities.length > 0 && (
+              <SectionCard title="Therapy approaches" icon={Sparkles}>
+                <TagRow items={modalities} variant="outline" />
+              </SectionCard>
+            )}
+
+            {/* WHO I WORK WITH */}
+            {clientTypes.length > 0 && (
+              <SectionCard title="Who I work with" icon={Users}>
+                <TagRow items={clientTypes} variant="secondary" />
+              </SectionCard>
+            )}
+
+            {/* QUALIFICATIONS */}
+            {qualifications.length > 0 && (
+              <SectionCard title="Qualifications" icon={GraduationCap}>
+                <ul className="space-y-1.5">
+                  {qualifications.map((q) => (
+                    <li key={q} className="text-sm text-foreground flex items-start gap-2">
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
+                      <span>{q}</span>
+                    </li>
+                  ))}
+                </ul>
+              </SectionCard>
+            )}
+
+            {/* WHAT TO EXPECT */}
+            {t.public_what_to_expect && (
+              <SectionCard title="What to expect" icon={MessageSquare}>
+                <div className="rounded-lg border-l-2 border-primary bg-muted/40 px-4 py-3">
+                  <p className="text-sm text-foreground whitespace-pre-line leading-relaxed">
+                    {t.public_what_to_expect}
+                  </p>
+                </div>
+              </SectionCard>
+            )}
+
+            {/* THERAPEUTIC STYLE */}
+            {styleWords.length > 0 && (
+              <SectionCard title="My therapeutic style" icon={Sparkles}>
+                <TagRow items={styleWords} variant="outline" />
+              </SectionCard>
+            )}
+
+            {/* GOOD FIT IF */}
+            {goodFit.length > 0 && (
+              <SectionCard title="You may be a good fit if…" icon={Check}>
+                <ul className="space-y-2">
+                  {goodFit.map((line) => (
+                    <li key={line} className="text-sm text-foreground flex items-start gap-2">
+                      <Check className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+                      <span>{line}</span>
+                    </li>
+                  ))}
+                </ul>
+              </SectionCard>
+            )}
+
+            {/* SESSION INFO */}
+            <SectionCard title="Session information" icon={CalendarDays}>
+              <div className="grid gap-3 sm:grid-cols-2 text-sm">
+                {t.session_length_minutes ? (
+                  <div><span className="text-muted-foreground">Session length</span><div className="font-medium">{t.session_length_minutes} minutes</div></div>
+                ) : null}
+                {t.timezone ? (
+                  <div><span className="text-muted-foreground">Time zone</span><div className="font-medium">{t.timezone}</div></div>
+                ) : null}
+                {sessionFormats.length > 0 ? (
+                  <div><span className="text-muted-foreground">Formats</span><div className="font-medium">{sessionFormats.join(', ')}</div></div>
+                ) : null}
+                {t.response_time_hours ? (
+                  <div><span className="text-muted-foreground">Response time</span><div className="font-medium"><ResponseTimeText hours={t.response_time_hours} /></div></div>
+                ) : null}
+              </div>
+
+              {t.availability_windows && Object.keys(t.availability_windows).length > 0 && (
+                <div className="mt-4">
+                  <div className="text-xs text-muted-foreground mb-2">Weekly availability</div>
+                  <div className="overflow-x-auto">
+                    <table className="text-xs">
+                      <thead>
+                        <tr className="text-muted-foreground">
+                          <th className="text-left font-normal py-1 pr-3"></th>
+                          {DAY_LABELS.map(([k, l]) => <th key={k} className="font-normal px-2">{l}</th>)}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {WIN_LABELS.map(([w, wl]) => (
+                          <tr key={w}>
+                            <td className="py-1 pr-3 text-muted-foreground">{wl}</td>
+                            {DAY_LABELS.map(([d]) => {
+                              const on = (t.availability_windows?.[d] || []).includes(w);
+                              return (
+                                <td key={d} className="px-2 py-1 text-center">
+                                  <span className={`inline-block h-3 w-3 rounded-sm ${on ? 'bg-primary' : 'bg-muted'}`} />
+                                </td>
+                              );
+                            })}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+            </SectionCard>
+
+            {/* LANGUAGES */}
+            {languages.length > 0 && (
+              <SectionCard title="Languages" icon={LanguagesIcon}>
+                <TagRow items={languages} variant="outline" />
+              </SectionCard>
+            )}
+
+            {/* TRUST INDICATORS */}
+            <SectionCard title="Trust & credentials" icon={Shield}>
+              <div className="grid gap-3 sm:grid-cols-2 text-sm">
+                <div className="flex items-center gap-2">
+                  {verified ? <Check className="h-4 w-4 text-success" /> : <Clock className="h-4 w-4 text-muted-foreground" />}
+                  <span>{verified ? 'Credentials verified by Theralink' : 'Verification in progress'}</span>
+                </div>
+                {t.public_years_experience ? (
+                  <div className="flex items-center gap-2"><Award className="h-4 w-4 text-primary" /><span>{t.public_years_experience}+ years of experience</span></div>
+                ) : null}
+                {t.accreditation_body ? (
+                  <div className="flex items-center gap-2"><Shield className="h-4 w-4 text-primary" /><span>Registered with {t.accreditation_body}{t.accreditation_number ? ` · ${t.accreditation_number}` : ''}</span></div>
+                ) : null}
+                {t.response_time_hours ? (
+                  <div className="flex items-center gap-2"><Clock className="h-4 w-4 text-primary" /><span><ResponseTimeText hours={t.response_time_hours} /></span></div>
+                ) : null}
+              </div>
+              {/* reserved: reviews */}
+              {/* reserved: sessions completed */}
+              {/* reserved: clients helped */}
+            </SectionCard>
+
+            {/* reserved: reviews */}
+            {/* reserved: availability calendar */}
+            {/* reserved: booking */}
+            {/* reserved: insurance */}
+            {/* reserved: pricing */}
+
+            {/* Mobile request block */}
+            <div className="lg:hidden">{RequestBlock}</div>
+          </div>
+
+          {/* SIDE RAIL (desktop only) */}
+          <aside className="hidden lg:block space-y-4">
+            <div className="sticky top-24 space-y-4">
+              {RequestBlock}
+            </div>
+          </aside>
+        </div>
       </main>
 
       <MobileBottomNav />
