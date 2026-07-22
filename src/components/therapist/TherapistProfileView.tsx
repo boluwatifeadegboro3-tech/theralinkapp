@@ -279,22 +279,22 @@ export function TherapistProfileView() {
           )}
         </Section>
 
-        <Section value="clinical" icon={Stethoscope} title="Clinical practice" subtitle="Specialties, modalities and how you work with clients.">
+        <Section value="clinical" icon={Stethoscope} title="Clinical practice" subtitle="Specialties, modalities and how you work with clients. Put each entry on its own line if it contains a comma.">
           <div className="space-y-1.5">
-            <Label className="text-xs">Specialties (comma separated)</Label>
-            <Input value={(profile.therapist_specialties || []).join(', ')} onChange={(e) => set('therapist_specialties', e.target.value.split(',').map((s: string) => s.trim()).filter(Boolean))} />
+            <Label className="text-xs">Specialties (one per line)</Label>
+            <Textarea rows={3} value={(profile.therapist_specialties || []).join('\n')} onChange={(e) => set('therapist_specialties', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} />
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">Therapy types (comma separated)</Label>
-            <Input value={(profile.therapy_types || []).join(', ')} onChange={(e) => set('therapy_types', e.target.value.split(',').map((s: string) => s.trim()).filter(Boolean))} placeholder="Individual, Couples, Family" />
+            <Label className="text-xs">Therapy types (one per line)</Label>
+            <Textarea rows={2} value={(profile.therapy_types || []).join('\n')} onChange={(e) => set('therapy_types', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} placeholder={'Individual\nCouples\nFamily'} />
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">Modalities (comma separated)</Label>
-            <Input value={(profile.therapist_modalities || []).join(', ')} onChange={(e) => set('therapist_modalities', e.target.value.split(',').map((s: string) => s.trim()).filter(Boolean))} placeholder="CBT, DBT, EMDR" />
+            <Label className="text-xs">Modalities (one per line)</Label>
+            <Textarea rows={2} value={(profile.therapist_modalities || []).join('\n')} onChange={(e) => set('therapist_modalities', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} placeholder={'CBT\nDBT\nEMDR'} />
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">Languages (comma separated)</Label>
-            <Input value={(profile.therapist_languages || []).join(', ')} onChange={(e) => set('therapist_languages', e.target.value.split(',').map((s: string) => s.trim()).filter(Boolean))} />
+            <Label className="text-xs">Languages (one per line)</Label>
+            <Textarea rows={2} value={(profile.therapist_languages || []).join('\n')} onChange={(e) => set('therapist_languages', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} />
           </div>
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="space-y-1.5">
