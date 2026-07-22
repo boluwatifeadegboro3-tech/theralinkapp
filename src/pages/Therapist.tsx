@@ -32,6 +32,8 @@ import { TherapistProfileView } from '@/components/therapist/TherapistProfileVie
 import { TherapistRequestsView } from '@/components/therapist/TherapistRequestsView';
 import { FirstClientGuide } from '@/components/therapist/FirstClientGuide';
 import { TherapistEmptyState } from '@/components/therapist/TherapistEmptyState';
+import { TherapistNotificationsView } from '@/components/therapist/TherapistNotificationsView';
+import { TherapistAnalyticsView } from '@/components/therapist/TherapistAnalyticsView';
 
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import type { TherapistView } from '@/components/therapist/TherapistSidebar';
@@ -120,7 +122,7 @@ export default function Therapist() {
   useEffect(() => {
     const tabParam = searchParams.get('tab');
     const clientParam = searchParams.get('client');
-    const validViews: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'workspace', 'admin', 'settings', 'profile'];
+    const validViews: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'workspace', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
     if (tabParam === 'sessionPrep') {
       setActiveView('clients');
       if (clientParam) handleSessionPrepClientSelect(clientParam);
@@ -714,6 +716,18 @@ export default function Therapist() {
           <div className="p-4 sm:p-6">
             <TherapistWorkspace activeClients={activeClients} />
           </div>
+        );
+
+      case 'notifications':
+        return <TherapistNotificationsView />;
+
+      case 'analytics':
+        return (
+          <TherapistAnalyticsView
+            activeClients={activeClients}
+            assignments={assignments}
+            sessionsThisWeek={sessionsThisWeek}
+          />
         );
 
       case 'admin':
