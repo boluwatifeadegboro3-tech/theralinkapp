@@ -292,8 +292,13 @@ export default function GetHelp() {
                             <Badge variant="outline">{resource.phone}</Badge>
                           )}
                           {resource.url && (
-                            <a href={resource.url} target="_blank" rel="noopener noreferrer">
-                              <Button variant="ghost" size="sm" className="h-6 px-2">
+                            <a
+                              href={resource.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Open ${resource.title} website (opens in new tab)`}
+                            >
+                              <Button variant="ghost" size="sm" className="h-6 px-2" aria-hidden="true" tabIndex={-1}>
                                 <ExternalLink className="h-3 w-3" />
                               </Button>
                             </a>
