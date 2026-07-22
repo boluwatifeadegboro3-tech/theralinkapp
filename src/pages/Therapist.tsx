@@ -32,6 +32,8 @@ import { TherapistProfileView } from '@/components/therapist/TherapistProfileVie
 import { TherapistRequestsView } from '@/components/therapist/TherapistRequestsView';
 import { FirstClientGuide } from '@/components/therapist/FirstClientGuide';
 import { TherapistEmptyState } from '@/components/therapist/TherapistEmptyState';
+import { TherapistNotificationsView } from '@/components/therapist/TherapistNotificationsView';
+import { TherapistAnalyticsView } from '@/components/therapist/TherapistAnalyticsView';
 
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import type { TherapistView } from '@/components/therapist/TherapistSidebar';
