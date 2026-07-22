@@ -241,7 +241,7 @@ export function TherapistProfileView() {
     } as any);
     setSaving(false);
     if (cErr) { toast({ title: 'Review row failed', description: cErr.message, variant: 'destructive' }); return; }
-    toast({ title: 'Sent for review', description: 'Your current profile stays live until an admin approves the changes.' });
+    toast({ title: 'Sent to admin for review', description: 'Track it under Admin → Verification requests. Your live profile stays unchanged until it is approved.' });
     setProfile((p) => ({ ...p, _pending_headshot_url: '', _pending_gov_id_url: '', _pending_license_number: '', _pending_licensing_body: '', _pending_professional_title: '', _pending_license_state: '' }));
   };
 
@@ -267,7 +267,7 @@ export function TherapistProfileView() {
           <UserCircle className="h-5 w-5 text-primary" /> Professional profile
         </h2>
         <p className="text-sm text-muted-foreground mt-1">
-          This is the single source of truth for your professional information. Sensitive changes are reviewed before going live.
+          Sensitive changes (license, professional title, headshot, government ID) go to <span className="font-medium text-foreground">Admin → Verification requests</span>. An admin reviews them before they appear on your public profile.
         </p>
         <div className="flex flex-wrap gap-2 mt-3">
           <Badge variant={profile.therapist_verified ? 'default' : 'outline'}>

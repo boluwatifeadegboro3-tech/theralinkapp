@@ -298,7 +298,7 @@ export default function TherapistOnboarding() {
       accreditation_number: t(accreditationNumber) || undefined,
       discoverable_show_accreditation: showAccreditation,
       public_years_experience: yearsExperience ? Number(yearsExperience) : undefined,
-      public_qualifications: qualifications,
+      public_qualifications: toTextArray(qualifications) ?? [],
     });
     if (step >= 3) Object.assign(payload, {
       public_display_name: t(displayName) || undefined,

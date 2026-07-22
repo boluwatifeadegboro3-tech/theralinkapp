@@ -105,7 +105,7 @@ export default function RoleSelect() {
         </div>
 
         <p className="text-xs text-muted-foreground text-center mt-8">
-          You can't change this later without contacting support.
+          You can't change this later without emailing <a href="mailto:info@theralinkapp.me?subject=Change%20my%20account%20role" className="font-medium text-primary underline underline-offset-4 hover:text-primary/80">info@theralinkapp.me</a>.
         </p>
       </div>
     </div>

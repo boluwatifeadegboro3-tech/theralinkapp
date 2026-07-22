@@ -438,6 +438,14 @@ export default function TherapistSignup() {
 
   // ── Step 5: Submit ─────────────────────────────────────────────────────────
 
+  // Coerce any value into a clean string[] for Postgres text[] columns.
+  // Guards against a stray string (with parens, commas, etc.) landing in an array field.
+  const ensureArray = (v: unknown): string[] => {
+    if (Array.isArray(v)) return v.map((x) => String(x).trim()).filter(Boolean);
+    if (typeof v === 'string') return v.split(/[\n;,]+/).map((s) => s.trim()).filter(Boolean);
+    return [];
+  };
+
   const handleSubmit = async () => {
     if (!userId) return;
     setIsSubmitting(true);
@@ -459,13 +467,13 @@ export default function TherapistSignup() {
         degree: data.degree || null,
         institution: data.institution || null,
         graduation_year: data.graduationYear ? Number(data.graduationYear) : null,
-        specialties: data.specialties,
-        modalities: data.modalities,
-        therapy_types: data.therapyTypes,
+        specialties: ensureArray(data.specialties),
+        modalities: ensureArray(data.modalities),
+        therapy_types: ensureArray(data.therapyTypes),
         min_client_age: Number(data.minClientAge),
         max_client_age: Number(data.maxClientAge),
-        languages: data.languages,
-        session_formats: data.sessionFormats,
+        languages: ensureArray(data.languages),
+        session_formats: ensureArray(data.sessionFormats),
         country: data.country,
         timezone: data.timezone,
         who_i_work_with: data.whoIWorkWith,
@@ -483,7 +491,7 @@ export default function TherapistSignup() {
         publications: data.publications || null,
         sliding_scale: !!data.slidingScale,
         sliding_scale_note: data.slidingScaleNote || null,
-        insurance_accepted: (data.insuranceAccepted || '').split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean),
+        insurance_accepted: ensureArray(data.insuranceAccepted),
         office_address: data.officeAddress || null,
         cancellation_policy: data.cancellationPolicy || null,
         session_length_minutes: data.sessionLengthMinutes ? Number(data.sessionLengthMinutes) : null,
@@ -498,8 +506,8 @@ export default function TherapistSignup() {
         free_consultation: !!data.freeConsultation,
         lgbtq_affirming: !!data.lgbtqAffirming,
         faith_based: !!data.faithBased,
-        cultural_expertise: (data.culturalExpertise || '').split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean),
-        attachment_urls: uploadedFiles.map(f => f.path),
+        cultural_expertise: ensureArray(data.culturalExpertise),
+        attachment_urls: ensureArray(uploadedFiles.map(f => f.path)),
         status: 'pending',
         submitted_at: new Date().toISOString(),
         rejection_reason: null,
@@ -513,13 +521,13 @@ export default function TherapistSignup() {
         licensing_body: data.licensingBody,
         years_experience: Number(data.yearsExperience) || 0,
         years_licensed: Number(data.yearsLicensed) || 0,
-        therapist_specialties: data.specialties,
-        therapist_modalities: data.modalities,
-        therapy_types: data.therapyTypes,
+        therapist_specialties: ensureArray(data.specialties),
+        therapist_modalities: ensureArray(data.modalities),
+        therapy_types: ensureArray(data.therapyTypes),
         min_client_age: Number(data.minClientAge),
         max_client_age: Number(data.maxClientAge),
-        therapist_languages: data.languages,
-        session_formats: data.sessionFormats,
+        therapist_languages: ensureArray(data.languages),
+        session_formats: ensureArray(data.sessionFormats),
         country: data.country,
         timezone: data.timezone,
         therapist_bio: data.bio,
@@ -532,13 +540,13 @@ export default function TherapistSignup() {
         government_id_url: govIdPath,
         pronouns: data.pronouns || null,
         intro_video_url: data.introVideoUrl || null,
-        additional_certifications: data.additionalCertifications ? [data.additionalCertifications] : null,
-        memberships: data.memberships ? [data.memberships] : null,
+        additional_certifications: data.additionalCertifications || null,
+        memberships: data.memberships || null,
         awards: data.awards || null,
         publications: data.publications || null,
         sliding_scale: !!data.slidingScale,
         sliding_scale_note: data.slidingScaleNote || null,
-        insurance_accepted: (data.insuranceAccepted || '').split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean),
+        insurance_accepted: ensureArray(data.insuranceAccepted),
         office_address: data.officeAddress || null,
         cancellation_policy: data.cancellationPolicy || null,
         session_length_minutes: data.sessionLengthMinutes ? Number(data.sessionLengthMinutes) : null,
@@ -553,7 +561,7 @@ export default function TherapistSignup() {
         free_consultation: !!data.freeConsultation,
         lgbtq_affirming: !!data.lgbtqAffirming,
         faith_based: !!data.faithBased,
-        cultural_expertise: (data.culturalExpertise || '').split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean),
+        cultural_expertise: ensureArray(data.culturalExpertise),
       } as any).eq('id', userId);
 
       // Send therapist welcome email
@@ -581,9 +589,13 @@ export default function TherapistSignup() {
       setSubmitted(true);
     } catch (err: any) {
       const msg = err?.message || 'Something went wrong. Please try again.';
-      const friendly = /duplicate key|unique/i.test(msg)
-        ? 'You already have an application on file. Refresh and you will be routed to its status page.'
-        : msg;
+      console.error('Therapist application submit failed:', err);
+      let friendly = msg;
+      if (/duplicate key|unique/i.test(msg)) {
+        friendly = 'You already have an application on file. Refresh and you will be routed to its status page.';
+      } else if (/malformed array literal/i.test(msg)) {
+        friendly = "One of the list fields (specialties, modalities, languages, insurance, cultural expertise) contained unexpected text. Please re-open that step and re-select the items.";
+      }
       toast({ title: 'Submission failed', description: friendly, variant: 'destructive' });
     } finally {
       setIsSubmitting(false);

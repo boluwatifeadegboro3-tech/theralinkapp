@@ -171,7 +171,7 @@ export default function EnterpriseSetup() {
       console.error('Payment verification error:', error);
       toast({
         title: 'Verification Error',
-        description: error.message || 'Failed to verify payment. Please contact support.',
+        description: (error.message || 'Failed to verify payment.') + ' Email info@theralinkapp.me for help.',
         variant: 'destructive',
       });
       // Clear URL params safely (prevents callback loop)
