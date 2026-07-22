@@ -498,7 +498,7 @@ export default function TherapistSignup() {
         free_consultation: !!data.freeConsultation,
         lgbtq_affirming: !!data.lgbtqAffirming,
         faith_based: !!data.faithBased,
-        cultural_expertise: (data.culturalExpertise || '').split(',').map(s => s.trim()).filter(Boolean),
+        cultural_expertise: (data.culturalExpertise || '').split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean),
         attachment_urls: uploadedFiles.map(f => f.path),
         status: 'pending',
         submitted_at: new Date().toISOString(),
