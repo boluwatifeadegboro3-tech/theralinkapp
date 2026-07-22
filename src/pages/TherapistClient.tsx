@@ -296,6 +296,7 @@ export default function TherapistClient() {
   const [client, setClient] = useState<ClientProfile | null>(null);
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
+  const [theraInsights, setTheraInsights] = useState<Array<{ id: string; title: string; description: string | null; created_at: string }>>([]);
   const [trackProgress, setTrackProgress] = useState<TrackProgress[]>([]);
   const [completions, setCompletions] = useState<ModuleCompletion[]>([]);
   const [hasRiskFlag, setHasRiskFlag] = useState(false);
