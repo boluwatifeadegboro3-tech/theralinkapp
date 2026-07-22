@@ -1,94 +1,64 @@
-## Scope
+Three tightly-related fixes plus one Founder addition.
 
-Three connected problems:
+## 1. Fix the "license_state NOT NULL" crash on verification submit
 
-1. Therapist "Rates & availability" section only exposes hourly rate + accepting toggle — it's missing the availability inputs the profile actually needs (session length, time zone, response time, session formats, availability window). Session length lives in the "Clinical practice" section and time zone / response time / session format aren't editable at all.
-2. Submitting anything under "Verification" fails with `new row violates row-level security policy for table "therapist_credentials"`. Root cause verified in RLS: the INSERT policy requires `has_role(auth.uid(), 'therapist')`, but a therapist who has applied but not yet been approved doesn't have that role granted. The existing therapist just editing their profile can also hit this if their role row was never provisioned.
-3. Client-facing `TherapistProfilePage.tsx` (route `/therapist/:id`) is too thin — one bio card, one focus-area card, one accreditation line. It needs a full premium redesign per spec.
+The Professional Profile "submit for review" panel currently collects only `license_number`, `licensing_body`, `professional_title`, headshot, and gov-ID, then inserts a bare row into `therapist_credentials`. That table requires `license_type`, `license_number`, AND `license_state` NOT NULL — hence the toast in the screenshot.
 
-Non-goals: no new therapist onboarding flow, no marketplace search change, no billing/subscription change, no reviews backend (leave placeholder for future).
+Fixes in `TherapistProfileView.tsx` (verification section only):
 
----
+- Add a required **Licensing region / state** input (`license_state`) to the "Verification" fields, alongside the existing license number, licensing body, and professional title.
+- Client-side guard: the "Submit for review" button stays disabled until `license_type` (professional title), `license_number`, and `license_state` are all present. Show a small inline hint listing which fields are still missing.
+- Insert the full credential row: `{ therapist_user_id, license_type, license_number, license_state, document_urls, status: 'pending', submitted_at: now() }`.
+- Keep the existing `profiles.*_pending` writes for the headshot / gov-ID so the admin can see them attached to the same review.
 
-## 1. Fix Verification RLS error
+## 2. Route review + approval through the existing Admin console
 
-Change the INSERT policy on `therapist_credentials` so a therapist can insert their own review row without needing the `therapist` app_role. The `therapist_user_id = auth.uid()` check is already enough — role is separately enforced by the approval workflow.
+Approvals already live at **Admin → Verification requests** (`VerificationRequestsTab` + `CredentialReviewModal`), which reads `therapist_credentials` and calls `approveCredential` / `rejectCredential`. There is no second review destination — the fix above simply makes new submissions land there correctly.
 
-Migration:
-- Drop `Therapists can insert own credentials` and recreate as `WITH CHECK (auth.uid() = therapist_user_id)` (authenticated only).
-- Same relaxation for `Therapists can update own credentials`: keep `status <> 'approved'` but drop the `has_role` check.
-- Leave admin SELECT/UPDATE, self SELECT untouched.
+Small clarity fixes so this is obvious to the therapist:
 
-No frontend change needed for the fix itself; the existing `submitVerification()` handler will succeed.
+- Under the profile status badges, replace the current one-line description with: "Sensitive changes are reviewed by an admin before going live. You can track the request under **Admin → Verification requests**." (Wording only — no route link, since therapists can't open Admin.)
+- On successful submit, update the toast to: "Sent to admin for review — your live profile stays unchanged until it's approved."
+- `CredentialReviewModal` already displays license_state; no change needed there.
 
-## 2. Restructure "Rates & availability" section
+Extend `approveCredential` (in `useAdminCredentials`) so that when an admin approves a credential, the pending profile mirrors also promote: copy `*_pending` columns into their live counterparts and clear the pending fields. This closes the loop so headshot + gov ID + professional title actually update once approved. Rejection clears the pending values too.
 
-Edit `src/components/therapist/TherapistProfileView.tsx`:
+## 3. Polish the Therapist Profile settings surface
 
-- Move `session_length_minutes` out of "Clinical practice" and into "Rates & availability".
-- Add these editable fields (all instant-save, non-sensitive, saved to `profiles`):
-  - Session formats — multi-select chips: Online / In person / Hybrid → `public_session_format` (existing text column, extended to accept 'both'/'online'/'in_person').
-  - Time zone — text input → new column `timezone` (add via migration if missing; check `profiles` first — likely already exists as `timezone`/`time_zone`).
-  - Typical response time — select (within a few hours / same day / within 24h / within 48h) → `response_time_hours` (new column).
-  - Weekly availability windows — simple day-of-week × morning/afternoon/evening grid → `availability_windows` jsonb (new column, structured as `{ mon: ['morning','evening'], ... }`).
-- Keep Hourly rate, Currency, Accepting-new-clients toggle where they are.
-- Extend `saveAvailability()` payload with the new fields.
+The current page is a stack of accordion sections with dense form fields and a very tall single column on mobile — the screenshot shows why it feels "rough". Same information, cleaner presentation:
 
-Make edits feel instant: switch to on-change autosave with a debounced 600 ms write per field group, plus a small "Saved" chip that fades in after write (mirrors existing pattern in `useDraftAutosave`). Remove the manual "Save availability" button; keep an explicit save only for text-heavy sections (bio, welcome message) where debounced autosave is noisy.
+- **Sticky header** with the profile status chips (Verified / Verification pending / Changes under review) plus a "Preview public profile" button that opens `/therapist/:id`.
+- **Two-column layout on `md+`**: left column = editable sections, right column = a small "How your profile is used" helper card + verification checklist (which fields are approved, which are pending).
+- **Section restyle**: each accordion trigger becomes a card row with icon + title + one-line subtitle + a status hint on the right ("Auto-saves" / "Reviewed by admin"). Only one section open at a time on mobile so it stops feeling like an infinite form.
+- **Verification section**: promote it to its own card at the top so the required fields (title, license number, license state, documents) are the first thing a pending therapist sees. Show the current approved values in muted text beside each editable "pending" field.
+- **Consistent typography and spacing** using existing tokens — no new colors, no gradients.
 
-## 3. Redesign client-facing Therapist Profile page
+No behavioural changes beyond what section 1 requires; this is a visual/structural pass.
 
-Rewrite `src/pages/TherapistProfilePage.tsx` as a section-stacked layout using the existing card/token system (Forest Green, 0.75rem radius, cream surfaces). Mobile-first, one column on mobile, two-column asymmetric (main 2fr / rail 1fr) from `lg:`.
+## 4. Founder view: name the people behind each signup
 
-Sections (in order, each its own component under `src/components/marketplace/profile/`):
+Today the Acquisition card shows aggregate counts per source but no names. Extend it to answer "who signed up from where?".
 
-- `ProfileHero` — photo, full name, professional title, verified badge, years of experience, city + country, session-format badges, accepting-new-clients pill, languages row, sticky "Request Connection" CTA on mobile.
-- `AboutSection` — bio in readable prose column, max-width 65ch.
-- `ExpertiseTags` — specialties as pill badges.
-- `ApproachesTags` — modalities as outlined badges.
-- `WorksWithTags` — client-type badges (Adults, Teens, Couples, …).
-- `QualificationsList` — degrees / registrations / memberships / certifications / licences as a labeled list.
-- `WhatToExpect` — short paragraph, quoted-style card.
-- `TherapeuticStyle` — 3–5 style descriptors as chips + optional paragraph.
-- `GoodFitIf` — bulleted "You may be a good fit if…" list.
-- `SessionInfo` — session length, availability windows summary, time zone, typical response time, formats.
-- `LanguagesSection` — full language list with flags fallback to text.
-- `IntroVideo` — if `intro_video_url` present, embedded `<video>` or YouTube-style iframe with poster.
-- `TrustIndicators` — verified credentials line, years of experience, registration body, "Avg response: X" (from `response_time_hours`), placeholders scaffolded but hidden for "sessions completed / clients helped".
-- `RequestConnectionCard` — sticky-on-desktop rail with textarea + primary CTA + status states (active / pending).
+- Extend `founder_dashboard_data()` to return a new field:
+  ```
+  acquisition.recent_signups: [{
+    user_id, name, email, role, source_label,
+    utm_source, utm_campaign, referrer, signed_up_at
+  }]
+  ```
+  Pulled from `signup_attributions` LEFT JOIN `profiles` LEFT JOIN `auth.users`, last 30 days, ordered newest first, cap 100.
+- In `Founder.tsx`, add a new sub-card under "Acquisition" titled **"Recent signups"** with a compact table: Name · Email · Role · Source · When. Group visually by `source_label` (Direct / LinkedIn / Google / Other) so the counts already shown line up with the actual names underneath.
+- Small "Copy emails" button per source for outreach.
 
-Data source: extend `get_discoverable_therapists` RPC to return the new fields (`public_client_types`, `public_qualifications`, `public_what_to_expect`, `public_style_descriptors`, `public_good_fit_if`, `public_years_experience`, `public_city`, `public_country`, `response_time_hours`, `availability_windows`, `intro_video_url`, `public_session_format`). All are optional — the components render only when the therapist has filled them.
+## Technical notes (developer detail)
 
-Add matching editors in `TherapistProfileView.tsx` (new "Fit & style" accordion section) so therapists can populate the new fields. All fields non-sensitive → instant save.
+- Migration: extend `founder_dashboard_data` RPC to add `acquisition.recent_signups` while preserving every existing field the frontend reads.
+- `therapist_credentials` INSERT already permitted by RLS for the row owner; no policy change.
+- The admin approval extension will be a new security-definer RPC `apply_approved_credential(_credential_id uuid)` called from `useAdminCredentials.approveCredential`, so the pending → live column promotion happens atomically and respects `has_role('admin')`.
+- No new tables. No design tokens added.
 
-Future-ready scaffolding: leave dedicated named slots in the layout (`{/* reserved: reviews */}`, `{/* reserved: availability calendar */}`, `{/* reserved: booking */}`, `{/* reserved: insurance */}`, `{/* reserved: pricing */}`) with no visual output until backing data is added — no layout change needed later.
+## Out of scope
 
-## 4. Instant-save behavior across the therapist profile
-
-Wrap the profile setter in a small `useAutosave(field, value)` helper that:
-- Skips first render.
-- Debounces 600 ms per key group.
-- Writes only the changed field via `supabase.from('profiles').update({ [k]: v }).eq('id', user.id)`.
-- Surfaces a per-section "Saved just now" line + toast on failure.
-
-Applies to: public identity, clinical practice, rates & availability, fit & style. Verification section still uses the explicit "Submit for review" flow (unchanged).
-
----
-
-## Technical details
-
-Database migration (single migration):
-- `ALTER POLICY` replacements for `therapist_credentials` INSERT / UPDATE (drop role check).
-- `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS` for: `availability_windows jsonb`, `response_time_hours int`, `public_client_types text[]`, `public_qualifications text[]`, `public_what_to_expect text`, `public_style_descriptors text[]`, `public_good_fit_if text[]`, `public_years_experience int`, `public_city text`, `public_country text` (only if not already present — probe first via `supabase--read_query`).
-- `CREATE OR REPLACE FUNCTION get_discoverable_therapists` to include the new columns (keep existing signature and callers intact).
-- GRANTs: no new tables, so profile grants already cover this. `therapist_credentials` grants already exist.
-
-Files touched:
-- `supabase/migrations/<new>.sql`
-- `src/components/therapist/TherapistProfileView.tsx` (restructure sections + autosave + new fit/style section)
-- `src/pages/TherapistProfilePage.tsx` (rewrite as composed layout)
-- `src/components/marketplace/profile/*` (new files, one per section listed above)
-- `src/hooks/useProfileAutosave.ts` (new small helper)
-- `src/components/findSupport/TherapistDiscoveryPanel.tsx` — extend `DiscoverableTherapist` type only (no UI change to search cards)
-
-Out of scope for this pass: therapist search-card visual changes, reviews table, booking calendar, insurance, pricing tiers.
+- Redesigning the public `/therapist/:id` client-facing profile (that was done in a prior turn).
+- Adding reviews / ratings / booking calendar (already reserved slots exist).
+- Notification email template changes.
