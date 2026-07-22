@@ -19,6 +19,23 @@ export interface DiscoverableTherapist {
   public_focus_areas?: string[] | null;
   public_session_format?: 'in_person' | 'online' | 'both' | string | null;
   public_accepting_clients?: boolean | null;
+  public_client_types?: string[] | null;
+  public_qualifications?: string[] | null;
+  public_what_to_expect?: string | null;
+  public_style_descriptors?: string[] | null;
+  public_good_fit_if?: string[] | null;
+  public_years_experience?: number | null;
+  public_city?: string | null;
+  public_country?: string | null;
+  response_time_hours?: number | null;
+  availability_windows?: Record<string, string[]> | null;
+  intro_video_url?: string | null;
+  session_formats?: string[] | null;
+  therapist_modalities?: string[] | null;
+  therapist_specialties?: string[] | null;
+  professional_title?: string | null;
+  session_length_minutes?: number | null;
+  timezone?: string | null;
 }
 
 // FOCUS_AREAS is imported from the shared module above and re-exported.
