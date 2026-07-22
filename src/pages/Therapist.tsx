@@ -716,6 +716,18 @@ export default function Therapist() {
           </div>
         );
 
+      case 'notifications':
+        return <TherapistNotificationsView />;
+
+      case 'analytics':
+        return (
+          <TherapistAnalyticsView
+            activeClients={activeClients}
+            assignments={assignments}
+            sessionsThisWeek={sessionsThisWeek}
+          />
+        );
+
       case 'admin':
         return <TherapistAdminView />;
 
