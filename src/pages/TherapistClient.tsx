@@ -16,6 +16,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { SessionNotesEditor, SessionNotesHistory, ClientEngagementScore, FeelingTagCloud, ClientTimeline } from '@/components/therapist';
+import { ClientOverviewInsights } from '@/components/therapist/ClientOverviewInsights';
 import { AssessmentHistory, AssessmentTrendChart } from '@/components/assessments';
 import { useClinicalAssessments } from '@/hooks/useClinicalAssessments';
 import { format, subDays, differenceInDays } from 'date-fns';
@@ -295,6 +296,7 @@ export default function TherapistClient() {
   const [client, setClient] = useState<ClientProfile | null>(null);
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
+  const [theraInsights, setTheraInsights] = useState<Array<{ id: string; title: string; description: string | null; created_at: string }>>([]);
   const [trackProgress, setTrackProgress] = useState<TrackProgress[]>([]);
   const [completions, setCompletions] = useState<ModuleCompletion[]>([]);
   const [hasRiskFlag, setHasRiskFlag] = useState(false);
@@ -414,6 +416,16 @@ export default function TherapistClient() {
     if (checkInData) {
       setCheckIns(checkInData);
     }
+
+    // Fetch recent Thera insights for this client
+    const { data: insightsData } = await supabase
+      .from('ai_insights')
+      .select('id, title, description, created_at')
+      .eq('user_id', clientId)
+      .eq('dismissed', false)
+      .order('created_at', { ascending: false })
+      .limit(5);
+    if (insightsData) setTheraInsights(insightsData as any);
 
     // Fetch assignments
     const { data: assignmentsData } = await supabase
@@ -772,6 +784,34 @@ export default function TherapistClient() {
 
           {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-6">
+            {/* Signals-first: clinical read + Thera noticed at the top */}
+            <ClientOverviewInsights checkIns={checkIns as any} />
+
+            {theraInsights.length > 0 && (
+              <Card className="border-primary/20">
+                <CardHeader className="pb-3">
+                  <CardTitle className="flex items-center gap-2 text-base">
+                    <Brain className="h-4 w-4 text-primary" />
+                    Thera noticed
+                  </CardTitle>
+                  <CardDescription>Recent patterns surfaced from this client's activity.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {theraInsights.map((i) => (
+                    <div key={i.id} className="rounded-md border border-border/60 p-3 bg-muted/20">
+                      <p className="text-sm font-medium">{i.title}</p>
+                      {i.description && (
+                        <p className="text-sm text-muted-foreground mt-1">{i.description}</p>
+                      )}
+                      <p className="text-xs text-muted-foreground mt-2">
+                        {format(new Date(i.created_at), 'MMM d, yyyy')}
+                      </p>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            )}
+
             {/* Mood/Stress Chart */}
             {chartData.length > 0 && (
               <Card>
