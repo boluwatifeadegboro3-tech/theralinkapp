@@ -334,10 +334,38 @@ export function useAdminCredentials() {
 
       if (credError) throw credError;
 
-      // Set therapist as verified
+      // Promote pending profile fields to live and set therapist as verified
+      const { data: currentProfile } = await supabase
+        .from('profiles')
+        .select('therapist_avatar_url_pending, government_id_url_pending, license_number_pending, licensing_body_pending, professional_title_pending')
+        .eq('id', cred.therapist_user_id)
+        .maybeSingle();
+
+      const promo: Record<string, any> = { therapist_verified: true };
+      if (currentProfile?.therapist_avatar_url_pending) {
+        promo.therapist_avatar_url = currentProfile.therapist_avatar_url_pending;
+        promo.therapist_avatar_url_pending = null;
+      }
+      if (currentProfile?.government_id_url_pending) {
+        promo.government_id_url = currentProfile.government_id_url_pending;
+        promo.government_id_url_pending = null;
+      }
+      if (currentProfile?.license_number_pending) {
+        promo.license_number = currentProfile.license_number_pending;
+        promo.license_number_pending = null;
+      }
+      if (currentProfile?.licensing_body_pending) {
+        promo.licensing_body = currentProfile.licensing_body_pending;
+        promo.licensing_body_pending = null;
+      }
+      if (currentProfile?.professional_title_pending) {
+        promo.professional_title = currentProfile.professional_title_pending;
+        promo.professional_title_pending = null;
+      }
+
       const { error: profileError } = await supabase
         .from('profiles')
-        .update({ therapist_verified: true })
+        .update(promo)
         .eq('id', cred.therapist_user_id);
 
       if (profileError) throw profileError;
