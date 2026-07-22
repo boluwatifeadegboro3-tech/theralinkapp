@@ -16,6 +16,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { SessionNotesEditor, SessionNotesHistory, ClientEngagementScore, FeelingTagCloud, ClientTimeline } from '@/components/therapist';
+import { ClientOverviewInsights } from '@/components/therapist/ClientOverviewInsights';
 import { AssessmentHistory, AssessmentTrendChart } from '@/components/assessments';
 import { useClinicalAssessments } from '@/hooks/useClinicalAssessments';
 import { format, subDays, differenceInDays } from 'date-fns';
