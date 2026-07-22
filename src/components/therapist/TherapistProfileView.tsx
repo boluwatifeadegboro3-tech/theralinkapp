@@ -198,7 +198,11 @@ export function TherapistProfileView() {
 
   const submitVerification = async () => {
     if (!user) return;
-    setSaving(true);
+
+    const licenseNumber = (profile._pending_license_number ?? profile.license_number ?? '').trim();
+    const licenseType = (profile._pending_professional_title ?? profile.professional_title ?? '').trim();
+    const licenseState = (profile._pending_license_state ?? '').trim();
+
     const updates: any = {};
     if (profile._pending_headshot_url) updates.therapist_avatar_url_pending = profile._pending_headshot_url;
     if (profile._pending_gov_id_url) updates.government_id_url_pending = profile._pending_gov_id_url;
@@ -207,25 +211,38 @@ export function TherapistProfileView() {
     if (profile._pending_professional_title) updates.professional_title_pending = profile._pending_professional_title;
 
     if (Object.keys(updates).length === 0) {
-      setSaving(false);
       toast({ title: 'Nothing to submit', description: 'Change or upload a field first.' });
       return;
     }
+    if (!licenseNumber) {
+      toast({ title: 'License number required', description: 'Enter your license number before submitting.', variant: 'destructive' });
+      return;
+    }
+    if (!licenseType) {
+      toast({ title: 'Professional title required', description: 'Enter your professional title before submitting.', variant: 'destructive' });
+      return;
+    }
+    if (!licenseState) {
+      toast({ title: 'Licensing region required', description: 'Enter the state, region or country that issued your license.', variant: 'destructive' });
+      return;
+    }
 
+    setSaving(true);
     const { error: pErr } = await supabase.from('profiles').update(updates).eq('id', user.id);
     if (pErr) { setSaving(false); toast({ title: 'Submit failed', description: pErr.message, variant: 'destructive' }); return; }
 
     const { error: cErr } = await supabase.from('therapist_credentials').insert({
       therapist_user_id: user.id,
-      license_number: profile._pending_license_number || profile.license_number || null,
-      license_type: profile._pending_professional_title || profile.professional_title || 'Update',
+      license_number: licenseNumber,
+      license_type: licenseType,
+      license_state: licenseState,
       status: 'pending',
       document_urls: profile._pending_gov_id_url ? [profile._pending_gov_id_url] : [],
     } as any);
     setSaving(false);
     if (cErr) { toast({ title: 'Review row failed', description: cErr.message, variant: 'destructive' }); return; }
     toast({ title: 'Sent for review', description: 'Your current profile stays live until an admin approves the changes.' });
-    setProfile((p) => ({ ...p, _pending_headshot_url: '', _pending_gov_id_url: '', _pending_license_number: '', _pending_licensing_body: '', _pending_professional_title: '' }));
+    setProfile((p) => ({ ...p, _pending_headshot_url: '', _pending_gov_id_url: '', _pending_license_number: '', _pending_licensing_body: '', _pending_professional_title: '', _pending_license_state: '' }));
   };
 
   const handleUpload = async (bucket: string, field: string, file: File | null) => {
