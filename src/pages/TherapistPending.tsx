@@ -175,6 +175,9 @@ export default function TherapistPending() {
                   <Mail className="h-4 w-4 mr-2" /> Contact support
                 </Button>
               </div>
+              <p className="text-xs text-muted-foreground text-center">
+                Or email <a href="mailto:info@theralinkapp.me?subject=Application%20not%20approved" className="font-medium text-primary underline underline-offset-4">info@theralinkapp.me</a>
+              </p>
               <Button variant="ghost" className="w-full" onClick={handleSignOut}>
                 <LogOut className="h-4 w-4 mr-2" /> Sign out
               </Button>
