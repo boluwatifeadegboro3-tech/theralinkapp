@@ -134,7 +134,7 @@ export function AddToHomeBanner() {
     <div
       className="fixed left-0 right-0 z-40 px-3 pointer-events-none"
       style={{
-        bottom: 'calc(var(--bottom-nav-height) + 8px)',
+        bottom: 'calc(var(--bottom-nav-height) + 8px + env(safe-area-inset-bottom))',
       }}
       role="dialog"
       aria-label="Add Theralink to your home screen"
@@ -149,22 +149,22 @@ export function AddToHomeBanner() {
         >
           <Plus className="w-5 h-5" strokeWidth={2} />
         </div>
-        <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium leading-snug" style={{ color: '#1e3a2f' }}>
+        <div className="flex-1 min-w-0 pr-1">
+          <p className="text-sm font-medium leading-snug break-words" style={{ color: '#1e3a2f' }}>
             Add Theralink to your home screen
           </p>
           {iosHint ? (
-            <p className="mt-1 text-xs leading-relaxed" style={{ color: '#4a7c6a' }}>
+            <p className="mt-1 text-xs leading-relaxed break-words" style={{ color: '#4a7c6a' }}>
               Tap{' '}
               <Share
                 className="inline-block align-[-2px] w-3.5 h-3.5 mx-0.5"
                 aria-hidden="true"
               />{' '}
-              then <span className="whitespace-nowrap">“Add to Home Screen”</span> for the full experience.
+              then “Add to Home Screen” for the full experience.
             </p>
           ) : (
-            <p className="mt-1 text-xs leading-relaxed" style={{ color: '#4a7c6a' }}>
-              Faster access. feels like a real app.
+            <p className="mt-1 text-xs leading-relaxed break-words" style={{ color: '#4a7c6a' }}>
+              Faster access. Feels like a real app.
             </p>
           )}
           {!iosHint && deferred && (
@@ -182,7 +182,7 @@ export function AddToHomeBanner() {
           type="button"
           onClick={dismiss}
           aria-label="Dismiss"
-          className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center hover:bg-black/5 tap-press"
+          className="shrink-0 -mr-1 w-7 h-7 rounded-full flex items-center justify-center hover:bg-black/5 tap-press"
           style={{ color: '#5a544c' }}
         >
           <X className="w-4 h-4" />
