@@ -417,6 +417,16 @@ export default function TherapistClient() {
       setCheckIns(checkInData);
     }
 
+    // Fetch recent Thera insights for this client
+    const { data: insightsData } = await supabase
+      .from('ai_insights')
+      .select('id, title, description, created_at')
+      .eq('user_id', clientId)
+      .eq('dismissed', false)
+      .order('created_at', { ascending: false })
+      .limit(5);
+    if (insightsData) setTheraInsights(insightsData as any);
+
     // Fetch assignments
     const { data: assignmentsData } = await supabase
       .from('therapist_assignments')
