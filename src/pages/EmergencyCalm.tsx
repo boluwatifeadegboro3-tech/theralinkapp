@@ -143,7 +143,8 @@ export default function EmergencyCalm() {
           <div className="space-y-4">
             <button
               onClick={() => startSequence('breathing')}
-              className="w-full p-6 rounded-xl bg-primary/10 border border-primary/20 hover:bg-primary/20 transition-colors text-left"
+              aria-label="Start Breathing Reset: 60 seconds of paced breathing"
+              className="w-full p-6 rounded-xl bg-primary/10 border border-primary/20 hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
             >
               <h3 className="font-semibold text-foreground mb-1">Breathing Reset</h3>
               <p className="text-sm text-muted-foreground">60 seconds of paced breathing</p>
@@ -151,7 +152,8 @@ export default function EmergencyCalm() {
 
             <button
               onClick={() => startSequence('grounding')}
-              className="w-full p-6 rounded-xl bg-secondary/10 border border-secondary/20 hover:bg-secondary/20 transition-colors text-left"
+              aria-label="Start 5-4-3-2-1 Grounding: sensory awareness exercise"
+              className="w-full p-6 rounded-xl bg-secondary/10 border border-secondary/20 hover:bg-secondary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
             >
               <h3 className="font-semibold text-foreground mb-1">5-4-3-2-1 Grounding</h3>
               <p className="text-sm text-muted-foreground">Sensory awareness exercise</p>
@@ -159,7 +161,8 @@ export default function EmergencyCalm() {
 
             <button
               onClick={() => startSequence('body-scan')}
-              className="w-full p-6 rounded-xl bg-accent/50 border border-border hover:bg-accent transition-colors text-left"
+              aria-label="Start Quick Body Scan: release tension in 45 seconds"
+              className="w-full p-6 rounded-xl bg-accent/50 border border-border hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
             >
               <h3 className="font-semibold text-foreground mb-1">Quick Body Scan</h3>
               <p className="text-sm text-muted-foreground">Release tension in 45 seconds</p>
