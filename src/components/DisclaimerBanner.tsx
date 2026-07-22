@@ -51,6 +51,6 @@ export function DisclaimerBanner() {
           )}
         </Button>
       </div>
-    </div>
+    </aside>
   );
 }
