@@ -6637,6 +6637,10 @@ export type Database = {
         Returns: undefined
       }
       founder_dashboard_data: { Args: never; Returns: Json }
+      founder_recent_signups: {
+        Args: { _days?: number; _limit?: number }
+        Returns: Json
+      }
       generate_video_room_name: { Args: never; Returns: string }
       get_circle_meeting_link: { Args: { _circle_id: string }; Returns: string }
       get_circle_member_counts: {
