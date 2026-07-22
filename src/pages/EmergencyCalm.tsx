@@ -125,11 +125,11 @@ export default function EmergencyCalm() {
   // Selection screen
   if (!selectedSequence) {
     return (
-      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6">
+      <div className="min-h-dvh bg-background flex flex-col items-center justify-center p-6">
         <button
           onClick={handleExit}
           className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground transition-colors"
-          aria-label="Exit"
+          aria-label="Exit calming exercise"
         >
           <X className="h-6 w-6" />
         </button>
@@ -173,7 +173,7 @@ export default function EmergencyCalm() {
   // Completed screen
   if (completed) {
     return (
-      <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6">
+      <div className="min-h-dvh bg-background flex flex-col items-center justify-center p-6">
         <div className="max-w-md w-full text-center space-y-8">
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
@@ -213,12 +213,12 @@ export default function EmergencyCalm() {
 
   // Active sequence screen
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center p-6 relative overflow-hidden">
+    <div className="min-h-dvh bg-background flex flex-col items-center justify-center p-6 relative overflow-hidden">
       {/* Exit button */}
       <button
         onClick={handleExit}
         className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground transition-colors z-10"
-        aria-label="Exit"
+        aria-label="Exit calming exercise"
       >
         <X className="h-6 w-6" />
       </button>
