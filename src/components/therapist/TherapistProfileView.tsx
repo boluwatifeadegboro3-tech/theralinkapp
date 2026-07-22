@@ -241,7 +241,7 @@ export function TherapistProfileView() {
     } as any);
     setSaving(false);
     if (cErr) { toast({ title: 'Review row failed', description: cErr.message, variant: 'destructive' }); return; }
-    toast({ title: 'Sent for review', description: 'Your current profile stays live until an admin approves the changes.' });
+    toast({ title: 'Sent to admin for review', description: 'Track it under Admin → Verification requests. Your live profile stays unchanged until it is approved.' });
     setProfile((p) => ({ ...p, _pending_headshot_url: '', _pending_gov_id_url: '', _pending_license_number: '', _pending_licensing_body: '', _pending_professional_title: '', _pending_license_state: '' }));
   };
 
