@@ -41,7 +41,7 @@ export default function OAuthCallback() {
       if (cancelled) return
       if (error || !data?.ok) {
         setStatus('error')
-        setMessage('Could not connect the integration. Please try again or contact support.')
+        setMessage('Could not connect the integration. Please try again or email info@theralinkapp.me.')
         console.error('OAuth callback failed', error, data)
         return
       }
