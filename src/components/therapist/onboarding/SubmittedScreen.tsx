@@ -64,6 +64,9 @@ export function TherapistSubmittedScreen({ email }: { email?: string | null }) {
               <Mail className="h-4 w-4 mr-2" /> Contact support
             </Button>
           </div>
+          <p className="text-xs text-muted-foreground text-center">
+            Or email <a href="mailto:info@theralinkapp.me?subject=Therapist%20application" className="font-medium text-primary underline underline-offset-4">info@theralinkapp.me</a>
+          </p>
         </CardContent>
       </Card>
     </main>
