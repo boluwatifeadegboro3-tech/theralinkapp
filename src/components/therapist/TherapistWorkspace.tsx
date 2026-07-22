@@ -58,7 +58,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
   const [newMilestone, setNewMilestone] = useState('');
   const [saving, setSaving] = useState(false);
   const [exporting, setExporting] = useState(false);
-  const [activeTab, setActiveTab] = useState<'notes' | 'goals' | 'observations' | 'sessions' | 'availability'>('notes');
+  const [activeTab, setActiveTab] = useState<'clinical' | 'plan' | 'sessions'>('clinical');
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const saveDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
