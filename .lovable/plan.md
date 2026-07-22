@@ -1,85 +1,94 @@
+## Scope
 
-# All-remaining backlog: execution plan
+Three connected problems:
 
-Four blocks in one pass. Sequenced so foundations land first, then UI restructure, then app-wide sweeps. Existing design language (Notion+Stripe clinical minimal, Forest Green) is preserved throughout — this is structural, not visual.
+1. Therapist "Rates & availability" section only exposes hourly rate + accepting toggle — it's missing the availability inputs the profile actually needs (session length, time zone, response time, session formats, availability window). Session length lives in the "Clinical practice" section and time zone / response time / session format aren't editable at all.
+2. Submitting anything under "Verification" fails with `new row violates row-level security policy for table "therapist_credentials"`. Root cause verified in RLS: the INSERT policy requires `has_role(auth.uid(), 'therapist')`, but a therapist who has applied but not yet been approved doesn't have that role granted. The existing therapist just editing their profile can also hit this if their role row was never provisioned.
+3. Client-facing `TherapistProfilePage.tsx` (route `/therapist/:id`) is too thin — one bio card, one focus-area card, one accreditation line. It needs a full premium redesign per spec.
 
-## Block 1 — Therapist dashboard restructure
+Non-goals: no new therapist onboarding flow, no marketplace search change, no billing/subscription change, no reviews backend (leave placeholder for future).
 
-Keep current design tokens. Restructure the therapist portal into five focused views under `src/pages/therapist/*` and route them off `TherapistSidebar`.
+---
 
-- **Dashboard**: today's caseload signals only. Cards: "Needs attention" (deterioration alerts + red/yellow flags), "Sessions today", "Homework awaiting review", "Recent Thera noticed" (renamed from "AI noticed" everywhere — global rename).
-- **Clients**: list already exists; add filter chips (Attention / Active / New / Paused) and a persistent search. No column changes.
-- **Workspace**: notes + templates + assignments, grouped in a single 3-tab shell.
-- **Notifications**: new `src/pages/therapist/Notifications.tsx` — grouped by client, marks-as-read, foldable cards (reuses the invitation card foldable primitive).
-- **Analytics**: new `/therapist/analytics` — caseload health (WHO-5 avg, mood trend, PHQ-9 movement), homework completion %, session cadence. Aggregate only, no per-client PHI at this level.
-- **Thera Insights** (new tab under Workspace): surfaces `ai_insights` grouped by client with an "Apply as note" action.
+## 1. Fix Verification RLS error
 
-Global rename: "AI noticed" → "Thera noticed" across `TheralinkNoticeCard`, notifications, digests, and edge-function copy.
+Change the INSERT policy on `therapist_credentials` so a therapist can insert their own review row without needing the `therapist` app_role. The `therapist_user_id = auth.uid()` check is already enough — role is separately enforced by the approval workflow.
 
-## Block 2 — Client detail page reorganisation
+Migration:
+- Drop `Therapists can insert own credentials` and recreate as `WITH CHECK (auth.uid() = therapist_user_id)` (authenticated only).
+- Same relaxation for `Therapists can update own credentials`: keep `status <> 'approved'` but drop the `has_role` check.
+- Leave admin SELECT/UPDATE, self SELECT untouched.
 
-Single route `/therapist/clients/:id` restructured into a signals-first vertical stack (mobile-safe, no horizontal scroll):
+No frontend change needed for the fix itself; the existing `submitVerification()` handler will succeed.
 
-1. Header: name, status pill, last active, quick actions (Message, Schedule, Add note)
-2. **Signals strip**: WHO-5 sparkline, mood 7-day, PHQ-9/GAD-7 latest, risk flag count
-3. **Thera noticed**: dimension-aware insight cards with CTAs
-4. **Unified timeline**: reflections + check-ins + pulse + sessions + homework, chronological (reuses `Timeline.tsx` filtered by client)
-5. **Homework & assignments**: assigned / in-progress / completed tabs
-6. **Assessments**: latest scores + trend
-7. **Notes**: SOAP editor already exists — keep, move to bottom
+## 2. Restructure "Rates & availability" section
 
-## Block 3 — App-wide interaction audit
+Edit `src/components/therapist/TherapistProfileView.tsx`:
 
-Two sweeps:
+- Move `session_length_minutes` out of "Clinical practice" and into "Rates & availability".
+- Add these editable fields (all instant-save, non-sensitive, saved to `profiles`):
+  - Session formats — multi-select chips: Online / In person / Hybrid → `public_session_format` (existing text column, extended to accept 'both'/'online'/'in_person').
+  - Time zone — text input → new column `timezone` (add via migration if missing; check `profiles` first — likely already exists as `timezone`/`time_zone`).
+  - Typical response time — select (within a few hours / same day / within 24h / within 48h) → `response_time_hours` (new column).
+  - Weekly availability windows — simple day-of-week × morning/afternoon/evening grid → `availability_windows` jsonb (new column, structured as `{ mon: ['morning','evening'], ... }`).
+- Keep Hourly rate, Currency, Accepting-new-clients toggle where they are.
+- Extend `saveAvailability()` payload with the new fields.
 
-- **Dead-link sweep**: script walks every `<Link>`, `navigate(...)`, and `href` in `src/` and cross-checks against the router config in `src/App.tsx`. Anything unresolved gets a report; broken ones fixed or removed.
-- **`useAsyncAction` retrofit**: every `<Button onClick={async ...}>` in the app is wrapped with the existing `useAsyncAction` hook so the first tap disables the button, shows the pending state, and never double-fires. Prioritised: onboarding, invitations, focus plan, pulse, therapist workspace.
+Make edits feel instant: switch to on-change autosave with a debounced 600 ms write per field group, plus a small "Saved" chip that fades in after write (mirrors existing pattern in `useDraftAutosave`). Remove the manual "Save availability" button; keep an explicit save only for text-heavy sections (bio, welcome message) where debounced autosave is noisy.
 
-Delivered as a single sweep PR with a short report in `docs/interaction-audit.md` listing every button touched.
+## 3. Redesign client-facing Therapist Profile page
 
-## Block 4 — Query performance pass
+Rewrite `src/pages/TherapistProfilePage.tsx` as a section-stacked layout using the existing card/token system (Forest Green, 0.75rem radius, cream surfaces). Mobile-first, one column on mobile, two-column asymmetric (main 2fr / rail 1fr) from `lg:`.
 
-- Identify N+1s in: client dashboard, therapist Clients list, `/timeline`, wellbeing detail, notifications.
-- Convert per-row fetches to `.in()` batch queries.
-- Add covering indexes where the linter or `pg_stat_statements` flags sequential scans on hot paths (`reflections(user_id, created_at)`, `check_ins(user_id, created_at)`, `pulse_responses(user_id, created_at)`, `ai_insights(therapist_id, created_at)`, `therapist_clients(therapist_id, status)`).
-- One migration for indexes, code changes for batch fetches.
+Sections (in order, each its own component under `src/components/marketplace/profile/`):
 
-## Sequencing
+- `ProfileHero` — photo, full name, professional title, verified badge, years of experience, city + country, session-format badges, accepting-new-clients pill, languages row, sticky "Request Connection" CTA on mobile.
+- `AboutSection` — bio in readable prose column, max-width 65ch.
+- `ExpertiseTags` — specialties as pill badges.
+- `ApproachesTags` — modalities as outlined badges.
+- `WorksWithTags` — client-type badges (Adults, Teens, Couples, …).
+- `QualificationsList` — degrees / registrations / memberships / certifications / licences as a labeled list.
+- `WhatToExpect` — short paragraph, quoted-style card.
+- `TherapeuticStyle` — 3–5 style descriptors as chips + optional paragraph.
+- `GoodFitIf` — bulleted "You may be a good fit if…" list.
+- `SessionInfo` — session length, availability windows summary, time zone, typical response time, formats.
+- `LanguagesSection` — full language list with flags fallback to text.
+- `IntroVideo` — if `intro_video_url` present, embedded `<video>` or YouTube-style iframe with poster.
+- `TrustIndicators` — verified credentials line, years of experience, registration body, "Avg response: X" (from `response_time_hours`), placeholders scaffolded but hidden for "sessions completed / clients helped".
+- `RequestConnectionCard` — sticky-on-desktop rail with textarea + primary CTA + status states (active / pending).
 
-```text
-1. Global rename "AI noticed" -> "Thera noticed"        (foundation)
-2. Perf migration: indexes                               (foundation)
-3. Therapist restructure (Block 1)
-4. Client detail reorg (Block 2)   -- consumes Block 1 shell
-5. Interaction audit sweep (Block 3)
-6. N+1 code changes (Block 4)
-```
+Data source: extend `get_discoverable_therapists` RPC to return the new fields (`public_client_types`, `public_qualifications`, `public_what_to_expect`, `public_style_descriptors`, `public_good_fit_if`, `public_years_experience`, `public_city`, `public_country`, `response_time_hours`, `availability_windows`, `intro_video_url`, `public_session_format`). All are optional — the components render only when the therapist has filled them.
 
-## Technical notes
+Add matching editors in `TherapistProfileView.tsx` (new "Fit & style" accordion section) so therapists can populate the new fields. All fields non-sensitive → instant save.
 
-- No design-token changes. Reuse `Card`, `Tabs`, `Sheet`, `Badge` from shadcn as configured.
-- `TherapistSidebar` already exists — extend its items, don't rebuild.
-- `useAsyncAction` already exists — this is a retrofit, not a new API.
-- New tables: none. New edge functions: none. Migrations: one (indexes) + one (rename any DB-stored copy referring to "AI noticed" if present in `insight_actions.title`).
-- Foldable card primitive already used in invitations; reuse for notifications.
-- All new routes registered in `src/App.tsx`, therapist-role-guarded.
-- `docs/interaction-audit.md` is the audit deliverable.
+Future-ready scaffolding: leave dedicated named slots in the layout (`{/* reserved: reviews */}`, `{/* reserved: availability calendar */}`, `{/* reserved: booking */}`, `{/* reserved: insurance */}`, `{/* reserved: pricing */}`) with no visual output until backing data is added — no layout change needed later.
 
-## Scope guardrails
+## 4. Instant-save behavior across the therapist profile
 
-- No visual redesign. No new color, no font swap, no layout language change.
-- No new AI models introduced. Existing Gemini flows unchanged.
-- No auth changes. No RLS relaxation.
+Wrap the profile setter in a small `useAutosave(field, value)` helper that:
+- Skips first render.
+- Debounces 600 ms per key group.
+- Writes only the changed field via `supabase.from('profiles').update({ [k]: v }).eq('id', user.id)`.
+- Surfaces a per-section "Saved just now" line + toast on failure.
 
-## Deliverables checklist
+Applies to: public identity, clinical practice, rates & availability, fit & style. Verification section still uses the explicit "Submit for review" flow (unchanged).
 
-- [ ] Rename sweep merged
-- [ ] Index migration applied
-- [ ] `TherapistSidebar` updated, 5 views live
-- [ ] `/therapist/notifications`, `/therapist/analytics` live
-- [ ] Thera Insights tab live
-- [ ] Client detail page restructured
-- [ ] Dead-link report + fixes
-- [ ] `useAsyncAction` retrofit merged
-- [ ] N+1 batch fetches merged
-- [ ] `docs/interaction-audit.md` committed
+---
+
+## Technical details
+
+Database migration (single migration):
+- `ALTER POLICY` replacements for `therapist_credentials` INSERT / UPDATE (drop role check).
+- `ALTER TABLE profiles ADD COLUMN IF NOT EXISTS` for: `availability_windows jsonb`, `response_time_hours int`, `public_client_types text[]`, `public_qualifications text[]`, `public_what_to_expect text`, `public_style_descriptors text[]`, `public_good_fit_if text[]`, `public_years_experience int`, `public_city text`, `public_country text` (only if not already present — probe first via `supabase--read_query`).
+- `CREATE OR REPLACE FUNCTION get_discoverable_therapists` to include the new columns (keep existing signature and callers intact).
+- GRANTs: no new tables, so profile grants already cover this. `therapist_credentials` grants already exist.
+
+Files touched:
+- `supabase/migrations/<new>.sql`
+- `src/components/therapist/TherapistProfileView.tsx` (restructure sections + autosave + new fit/style section)
+- `src/pages/TherapistProfilePage.tsx` (rewrite as composed layout)
+- `src/components/marketplace/profile/*` (new files, one per section listed above)
+- `src/hooks/useProfileAutosave.ts` (new small helper)
+- `src/components/findSupport/TherapistDiscoveryPanel.tsx` — extend `DiscoverableTherapist` type only (no UI change to search cards)
+
+Out of scope for this pass: therapist search-card visual changes, reviews table, booking calendar, insurance, pricing tiers.
