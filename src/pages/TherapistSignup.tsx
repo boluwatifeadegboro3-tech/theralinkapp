@@ -553,7 +553,7 @@ export default function TherapistSignup() {
         free_consultation: !!data.freeConsultation,
         lgbtq_affirming: !!data.lgbtqAffirming,
         faith_based: !!data.faithBased,
-        cultural_expertise: (data.culturalExpertise || '').split(',').map(s => s.trim()).filter(Boolean),
+        cultural_expertise: (data.culturalExpertise || '').split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean),
       } as any).eq('id', userId);
 
       // Send therapist welcome email
