@@ -42,7 +42,7 @@ const MILESTONES = [
   { n: 1, label: 'Professional profile', icon: Stethoscope, optional: false, why: 'So your future clients see the real practitioner behind the profile. not a form entry.' },
   { n: 2, label: 'Credential verification', icon: ShieldCheck, optional: false, why: 'Every therapist on Theralink is verified. This step protects clients and protects your reputation.' },
   { n: 3, label: 'Practice profile', icon: Globe, optional: false, why: 'This is how new clients discover you in Find a Therapist. Warm, specific, and honest works best.' },
-  { n: 4, label: 'Languages & education', icon: BookOpen, optional: true, why: 'A richer picture of your training helps clients find the right fit.' },
+  { n: 4, label: 'Education & training', icon: BookOpen, optional: true, why: 'A richer picture of your training helps clients find the right fit.' },
   { n: 5, label: 'Media & web', icon: Video, optional: true, why: 'A short intro video and a link to your practice site make profiles convert 3× better.' },
   { n: 6, label: 'Practice details', icon: Briefcase, optional: true, why: 'Session length, cancellation policy, insurance — the everyday details clients look for.' },
   { n: 7, label: 'Client experience', icon: Users, optional: true, why: 'What clients can expect in their first session with you.' },
