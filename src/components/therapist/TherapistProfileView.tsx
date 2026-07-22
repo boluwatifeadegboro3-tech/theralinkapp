@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { UserCircle, ShieldCheck, Stethoscope, CalendarClock, FileCheck2, Lock, AlertCircle, Loader2, Upload } from 'lucide-react';
+import { UserCircle, ShieldCheck, Stethoscope, CalendarClock, FileCheck2, Lock, AlertCircle, Loader2, Upload, Sparkles } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -10,6 +10,17 @@ import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
 import { Badge } from '@/components/ui/badge';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { useProfileAutosave, SavedChip } from '@/hooks/useProfileAutosave';
+
+const DAYS: Array<[string, string]> = [
+  ['mon', 'Mon'], ['tue', 'Tue'], ['wed', 'Wed'], ['thu', 'Thu'],
+  ['fri', 'Fri'], ['sat', 'Sat'], ['sun', 'Sun'],
+];
+const WINDOWS: Array<[string, string]> = [
+  ['morning', 'Morning'], ['afternoon', 'Afternoon'], ['evening', 'Evening'],
+];
+const CLIENT_TYPES = ['Adults', 'Teenagers', 'Children', 'Couples', 'Families', 'Students', 'Professionals', 'Older adults'];
+const STYLE_DESCRIPTORS = ['Collaborative', 'Compassionate', 'Practical', 'Reflective', 'Structured', 'Warm', 'Direct', 'Playful'];
 
 /**
  * TherapistProfileView — the single source of truth for a therapist's
@@ -83,6 +94,54 @@ export function TherapistProfileView() {
 
   const set = (k: string, v: any) => setProfile((p) => ({ ...p, [k]: v }));
 
+  const toggleInArr = (k: string, v: string) => {
+    setProfile((p) => {
+      const cur: string[] = Array.isArray(p[k]) ? p[k] : [];
+      const next = cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v];
+      return { ...p, [k]: next };
+    });
+  };
+
+  const toggleWindow = (day: string, win: string) => {
+    setProfile((p) => {
+      const cur: Record<string, string[]> = (p.availability_windows && typeof p.availability_windows === 'object') ? { ...p.availability_windows } : {};
+      const list = cur[day] || [];
+      cur[day] = list.includes(win) ? list.filter((x) => x !== win) : [...list, win];
+      return { ...p, availability_windows: cur };
+    });
+  };
+
+  // Autosave streams for each non-sensitive section — write only the section's keys.
+  const availStatus = useProfileAutosave(user?.id, {
+    therapist_hourly_rate: profile.therapist_hourly_rate ?? null,
+    therapist_currency: profile.therapist_currency ?? null,
+    therapist_available: !!profile.therapist_available,
+    session_length_minutes: profile.session_length_minutes ?? null,
+    timezone: profile.timezone ?? null,
+    response_time_hours: profile.response_time_hours ?? null,
+    session_formats: Array.isArray(profile.session_formats) ? profile.session_formats : [],
+    availability_windows: profile.availability_windows ?? {},
+  }, [
+    profile.therapist_hourly_rate, profile.therapist_currency, profile.therapist_available,
+    profile.session_length_minutes, profile.timezone, profile.response_time_hours,
+    profile.session_formats, profile.availability_windows,
+  ]);
+
+  const fitStatus = useProfileAutosave(user?.id, {
+    public_client_types: Array.isArray(profile.public_client_types) ? profile.public_client_types : [],
+    public_style_descriptors: Array.isArray(profile.public_style_descriptors) ? profile.public_style_descriptors : [],
+    public_what_to_expect: profile.public_what_to_expect ?? null,
+    public_good_fit_if: Array.isArray(profile.public_good_fit_if) ? profile.public_good_fit_if : [],
+    public_qualifications: Array.isArray(profile.public_qualifications) ? profile.public_qualifications : [],
+    public_years_experience: profile.public_years_experience ?? null,
+    public_city: profile.public_city ?? null,
+    public_country: profile.public_country ?? null,
+  }, [
+    profile.public_client_types, profile.public_style_descriptors, profile.public_what_to_expect,
+    profile.public_good_fit_if, profile.public_qualifications, profile.public_years_experience,
+    profile.public_city, profile.public_country,
+  ]);
+
   const savePublic = async () => {
     if (!user) return;
     setSaving(true);
@@ -114,7 +173,6 @@ export function TherapistProfileView() {
       therapy_types: toArr(profile.therapy_types),
       therapist_modalities: toArr(profile.therapist_modalities),
       therapist_languages: toArr(profile.therapist_languages),
-      session_length_minutes: profile.session_length_minutes ?? null,
       sliding_scale: !!profile.sliding_scale,
       accessibility_notes: profile.accessibility_notes ?? null,
       years_licensed: profile.years_licensed ?? null,
@@ -302,11 +360,7 @@ export function TherapistProfileView() {
             <Label className="text-xs">Languages (one per line)</Label>
             <Textarea rows={2} value={(profile.therapist_languages || []).join('\n')} onChange={(e) => set('therapist_languages', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} />
           </div>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <div className="space-y-1.5">
-              <Label className="text-xs">Session length (min)</Label>
-              <Input type="number" value={profile.session_length_minutes || ''} onChange={(e) => set('session_length_minutes', parseInt(e.target.value) || null)} />
-            </div>
+          <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
               <Label className="text-xs">Years licensed</Label>
               <Input type="number" value={profile.years_licensed || ''} onChange={(e) => set('years_licensed', parseInt(e.target.value) || null)} />
@@ -323,7 +377,9 @@ export function TherapistProfileView() {
           <Button size="sm" onClick={saveClinical} disabled={saving}>{saving ? 'Saving…' : 'Save clinical details'}</Button>
         </Section>
 
-        <Section value="availability" icon={CalendarClock} title="Rates & availability" subtitle="Fees, currency and whether you're accepting new clients.">
+        <Section value="availability" icon={CalendarClock} title="Rates & availability" subtitle="Fees, formats, session length and when you're available. Changes save automatically.">
+          <div className="flex justify-end -mt-2"><SavedChip status={availStatus} /></div>
+
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="space-y-1.5">
               <Label className="text-xs">Hourly rate</Label>
@@ -333,12 +389,167 @@ export function TherapistProfileView() {
               <Label className="text-xs">Currency</Label>
               <Input value={profile.therapist_currency || ''} onChange={(e) => set('therapist_currency', e.target.value.toUpperCase())} placeholder="USD" />
             </div>
-            <div className="space-y-1.5 flex flex-col justify-end">
-              <Label className="text-xs">Accepting new clients</Label>
-              <Switch checked={!!profile.therapist_available} onCheckedChange={(v) => set('therapist_available', v)} />
+            <div className="space-y-1.5">
+              <Label className="text-xs">Session length (min)</Label>
+              <Input type="number" value={profile.session_length_minutes || ''} onChange={(e) => set('session_length_minutes', parseInt(e.target.value) || null)} placeholder="50" />
             </div>
           </div>
-          <Button size="sm" onClick={saveAvailability} disabled={saving}>{saving ? 'Saving…' : 'Save availability'}</Button>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs">Session formats</Label>
+            <div className="flex flex-wrap gap-2">
+              {['Online', 'In person', 'Hybrid'].map((fmt) => {
+                const active = Array.isArray(profile.session_formats) && profile.session_formats.includes(fmt);
+                return (
+                  <button
+                    key={fmt}
+                    type="button"
+                    onClick={() => toggleInArr('session_formats', fmt)}
+                    className={`px-3 py-1.5 rounded-full text-xs border transition-colors ${active ? 'bg-primary text-primary-foreground border-primary' : 'bg-background text-foreground border-border hover:bg-muted'}`}
+                  >
+                    {fmt}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div className="space-y-1.5">
+              <Label className="text-xs">Time zone</Label>
+              <Input value={profile.timezone || ''} onChange={(e) => set('timezone', e.target.value)} placeholder="Europe/London" />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs">Typical response time</Label>
+              <select
+                className="h-9 rounded-md border border-input bg-background px-3 text-sm"
+                value={profile.response_time_hours ?? ''}
+                onChange={(e) => set('response_time_hours', e.target.value === '' ? null : parseInt(e.target.value))}
+              >
+                <option value="">Select…</option>
+                <option value="2">Within a few hours</option>
+                <option value="12">Same day</option>
+                <option value="24">Within 24 hours</option>
+                <option value="48">Within 48 hours</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs">Accepting new clients</Label>
+            <div className="flex items-center gap-3">
+              <Switch checked={!!profile.therapist_available} onCheckedChange={(v) => set('therapist_available', v)} />
+              <span className="text-xs text-muted-foreground">{profile.therapist_available ? 'Visible in search as accepting.' : 'Hidden as accepting in search.'}</span>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-xs">Weekly availability</Label>
+            <div className="overflow-x-auto">
+              <table className="text-xs w-full">
+                <thead>
+                  <tr className="text-muted-foreground">
+                    <th className="text-left font-normal py-1">Day</th>
+                    {WINDOWS.map(([k, l]) => <th key={k} className="font-normal py-1 px-2">{l}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {DAYS.map(([d, lbl]) => (
+                    <tr key={d} className="border-t border-border">
+                      <td className="py-2 font-medium">{lbl}</td>
+                      {WINDOWS.map(([w]) => {
+                        const on = (profile.availability_windows?.[d] || []).includes(w);
+                        return (
+                          <td key={w} className="py-2 px-2 text-center">
+                            <button
+                              type="button"
+                              onClick={() => toggleWindow(d, w)}
+                              className={`h-6 w-6 rounded-md border transition-colors ${on ? 'bg-primary border-primary' : 'bg-background border-border hover:bg-muted'}`}
+                              aria-label={`Toggle ${lbl} ${w}`}
+                            />
+                          </td>
+                        );
+                      })}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </Section>
+
+        <Section value="fit" icon={Sparkles} title="Fit & style" subtitle="Help clients decide if you're the right therapist for them. Changes save automatically.">
+          <div className="flex justify-end -mt-2"><SavedChip status={fitStatus} /></div>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="space-y-1.5">
+              <Label className="text-xs">Years of experience</Label>
+              <Input type="number" value={profile.public_years_experience || ''} onChange={(e) => set('public_years_experience', parseInt(e.target.value) || null)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs">City</Label>
+              <Input value={profile.public_city || ''} onChange={(e) => set('public_city', e.target.value)} placeholder="London" />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs">Country</Label>
+              <Input value={profile.public_country || ''} onChange={(e) => set('public_country', e.target.value)} placeholder="United Kingdom" />
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs">Who you work with</Label>
+            <div className="flex flex-wrap gap-2">
+              {CLIENT_TYPES.map((ct) => {
+                const active = Array.isArray(profile.public_client_types) && profile.public_client_types.includes(ct);
+                return (
+                  <button key={ct} type="button" onClick={() => toggleInArr('public_client_types', ct)}
+                    className={`px-3 py-1.5 rounded-full text-xs border transition-colors ${active ? 'bg-primary text-primary-foreground border-primary' : 'bg-background text-foreground border-border hover:bg-muted'}`}>
+                    {ct}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs">Therapeutic style</Label>
+            <div className="flex flex-wrap gap-2">
+              {STYLE_DESCRIPTORS.map((s) => {
+                const active = Array.isArray(profile.public_style_descriptors) && profile.public_style_descriptors.includes(s);
+                return (
+                  <button key={s} type="button" onClick={() => toggleInArr('public_style_descriptors', s)}
+                    className={`px-3 py-1.5 rounded-full text-xs border transition-colors ${active ? 'bg-primary text-primary-foreground border-primary' : 'bg-background text-foreground border-border hover:bg-muted'}`}>
+                    {s}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs">What to expect from the first session</Label>
+            <Textarea rows={3} value={profile.public_what_to_expect || ''} onChange={(e) => set('public_what_to_expect', e.target.value)} placeholder="Describe what a first session with you looks like." />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs">Good fit if… (one per line)</Label>
+            <Textarea
+              rows={3}
+              value={(profile.public_good_fit_if || []).join('\n')}
+              onChange={(e) => set('public_good_fit_if', e.target.value.split(/\n+/).map((s: string) => s.trim()).filter(Boolean))}
+              placeholder={'You experience anxiety or burnout\nYou prefer structured CBT techniques\nYou want practical tools between sessions'}
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs">Qualifications (one per line)</Label>
+            <Textarea
+              rows={3}
+              value={(profile.public_qualifications || []).join('\n')}
+              onChange={(e) => set('public_qualifications', e.target.value.split(/\n+/).map((s: string) => s.trim()).filter(Boolean))}
+              placeholder={'MSc Clinical Psychology, University of X\nBACP Registered\nEMDR Level 2 Certified'}
+            />
+          </div>
         </Section>
 
         <Section value="documents" icon={FileCheck2} title="Supporting documents" subtitle="Additional certificates and diplomas visible to admins.">
