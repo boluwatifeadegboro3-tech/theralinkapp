@@ -388,7 +388,7 @@ export default function Onboarding() {
                           console.warn('invite therapist failed', e);
                           toast({
                             title: "Couldn't send invitation",
-                            description: 'Please try again in a moment. If it keeps happening, contact support.',
+                            description: 'Please try again in a moment. If it keeps happening, email info@theralinkapp.me.',
                             variant: 'destructive',
                           });
                         } finally {
