@@ -94,6 +94,54 @@ export function TherapistProfileView() {
 
   const set = (k: string, v: any) => setProfile((p) => ({ ...p, [k]: v }));
 
+  const toggleInArr = (k: string, v: string) => {
+    setProfile((p) => {
+      const cur: string[] = Array.isArray(p[k]) ? p[k] : [];
+      const next = cur.includes(v) ? cur.filter((x) => x !== v) : [...cur, v];
+      return { ...p, [k]: next };
+    });
+  };
+
+  const toggleWindow = (day: string, win: string) => {
+    setProfile((p) => {
+      const cur: Record<string, string[]> = (p.availability_windows && typeof p.availability_windows === 'object') ? { ...p.availability_windows } : {};
+      const list = cur[day] || [];
+      cur[day] = list.includes(win) ? list.filter((x) => x !== win) : [...list, win];
+      return { ...p, availability_windows: cur };
+    });
+  };
+
+  // Autosave streams for each non-sensitive section — write only the section's keys.
+  const availStatus = useProfileAutosave(user?.id, {
+    therapist_hourly_rate: profile.therapist_hourly_rate ?? null,
+    therapist_currency: profile.therapist_currency ?? null,
+    therapist_available: !!profile.therapist_available,
+    session_length_minutes: profile.session_length_minutes ?? null,
+    timezone: profile.timezone ?? null,
+    response_time_hours: profile.response_time_hours ?? null,
+    session_formats: Array.isArray(profile.session_formats) ? profile.session_formats : [],
+    availability_windows: profile.availability_windows ?? {},
+  }, [
+    profile.therapist_hourly_rate, profile.therapist_currency, profile.therapist_available,
+    profile.session_length_minutes, profile.timezone, profile.response_time_hours,
+    profile.session_formats, profile.availability_windows,
+  ]);
+
+  const fitStatus = useProfileAutosave(user?.id, {
+    public_client_types: Array.isArray(profile.public_client_types) ? profile.public_client_types : [],
+    public_style_descriptors: Array.isArray(profile.public_style_descriptors) ? profile.public_style_descriptors : [],
+    public_what_to_expect: profile.public_what_to_expect ?? null,
+    public_good_fit_if: Array.isArray(profile.public_good_fit_if) ? profile.public_good_fit_if : [],
+    public_qualifications: Array.isArray(profile.public_qualifications) ? profile.public_qualifications : [],
+    public_years_experience: profile.public_years_experience ?? null,
+    public_city: profile.public_city ?? null,
+    public_country: profile.public_country ?? null,
+  }, [
+    profile.public_client_types, profile.public_style_descriptors, profile.public_what_to_expect,
+    profile.public_good_fit_if, profile.public_qualifications, profile.public_years_experience,
+    profile.public_city, profile.public_country,
+  ]);
+
   const savePublic = async () => {
     if (!user) return;
     setSaving(true);
@@ -125,7 +173,6 @@ export function TherapistProfileView() {
       therapy_types: toArr(profile.therapy_types),
       therapist_modalities: toArr(profile.therapist_modalities),
       therapist_languages: toArr(profile.therapist_languages),
-      session_length_minutes: profile.session_length_minutes ?? null,
       sliding_scale: !!profile.sliding_scale,
       accessibility_notes: profile.accessibility_notes ?? null,
       years_licensed: profile.years_licensed ?? null,
