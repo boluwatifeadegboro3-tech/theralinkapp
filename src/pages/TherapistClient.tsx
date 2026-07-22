@@ -784,6 +784,34 @@ export default function TherapistClient() {
 
           {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-6">
+            {/* Signals-first: clinical read + Thera noticed at the top */}
+            <ClientOverviewInsights checkIns={checkIns as any} />
+
+            {theraInsights.length > 0 && (
+              <Card className="border-primary/20">
+                <CardHeader className="pb-3">
+                  <CardTitle className="flex items-center gap-2 text-base">
+                    <Brain className="h-4 w-4 text-primary" />
+                    Thera noticed
+                  </CardTitle>
+                  <CardDescription>Recent patterns surfaced from this client's activity.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  {theraInsights.map((i) => (
+                    <div key={i.id} className="rounded-md border border-border/60 p-3 bg-muted/20">
+                      <p className="text-sm font-medium">{i.title}</p>
+                      {i.description && (
+                        <p className="text-sm text-muted-foreground mt-1">{i.description}</p>
+                      )}
+                      <p className="text-xs text-muted-foreground mt-2">
+                        {format(new Date(i.created_at), 'MMM d, yyyy')}
+                      </p>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
+            )}
+
             {/* Mood/Stress Chart */}
             {chartData.length > 0 && (
               <Card>
