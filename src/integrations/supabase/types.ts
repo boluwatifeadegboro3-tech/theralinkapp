@@ -2618,6 +2618,7 @@ export type Database = {
           allow_client_messaging: boolean
           assessment_reminder_enabled: boolean | null
           availability_summary: string | null
+          availability_windows: Json | null
           avg_response_time: string | null
           awards: string | null
           banner_url: string | null
@@ -2713,10 +2714,14 @@ export type Database = {
           public_accepting_clients: boolean
           public_availability: string[] | null
           public_bio: string | null
+          public_city: string | null
+          public_client_types: string[] | null
+          public_country: string | null
           public_display_name: string | null
           public_fee_amount: number | null
           public_fee_currency: string | null
           public_focus_areas: string[]
+          public_good_fit_if: string[] | null
           public_languages: string[]
           public_modality: string | null
           public_photo_url: string | null
@@ -2725,6 +2730,8 @@ export type Database = {
           public_region: string | null
           public_session_format: string
           public_sliding_scale: boolean | null
+          public_style_descriptors: string[] | null
+          public_what_to_expect: string | null
           public_years_experience: number | null
           publications: string | null
           qualifications: string | null
@@ -2792,6 +2799,7 @@ export type Database = {
           allow_client_messaging?: boolean
           assessment_reminder_enabled?: boolean | null
           availability_summary?: string | null
+          availability_windows?: Json | null
           avg_response_time?: string | null
           awards?: string | null
           banner_url?: string | null
@@ -2887,10 +2895,14 @@ export type Database = {
           public_accepting_clients?: boolean
           public_availability?: string[] | null
           public_bio?: string | null
+          public_city?: string | null
+          public_client_types?: string[] | null
+          public_country?: string | null
           public_display_name?: string | null
           public_fee_amount?: number | null
           public_fee_currency?: string | null
           public_focus_areas?: string[]
+          public_good_fit_if?: string[] | null
           public_languages?: string[]
           public_modality?: string | null
           public_photo_url?: string | null
@@ -2899,6 +2911,8 @@ export type Database = {
           public_region?: string | null
           public_session_format?: string
           public_sliding_scale?: boolean | null
+          public_style_descriptors?: string[] | null
+          public_what_to_expect?: string | null
           public_years_experience?: number | null
           publications?: string | null
           qualifications?: string | null
@@ -2966,6 +2980,7 @@ export type Database = {
           allow_client_messaging?: boolean
           assessment_reminder_enabled?: boolean | null
           availability_summary?: string | null
+          availability_windows?: Json | null
           avg_response_time?: string | null
           awards?: string | null
           banner_url?: string | null
@@ -3061,10 +3076,14 @@ export type Database = {
           public_accepting_clients?: boolean
           public_availability?: string[] | null
           public_bio?: string | null
+          public_city?: string | null
+          public_client_types?: string[] | null
+          public_country?: string | null
           public_display_name?: string | null
           public_fee_amount?: number | null
           public_fee_currency?: string | null
           public_focus_areas?: string[]
+          public_good_fit_if?: string[] | null
           public_languages?: string[]
           public_modality?: string | null
           public_photo_url?: string | null
@@ -3073,6 +3092,8 @@ export type Database = {
           public_region?: string | null
           public_session_format?: string
           public_sliding_scale?: boolean | null
+          public_style_descriptors?: string[] | null
+          public_what_to_expect?: string | null
           public_years_experience?: number | null
           publications?: string | null
           qualifications?: string | null
@@ -6713,18 +6734,35 @@ export type Database = {
         Returns: {
           accreditation_body: string
           accreditation_number: string
+          availability_windows: Json
           id: string
+          intro_video_url: string
           nickname: string
+          professional_title: string
           public_accepting_clients: boolean
           public_bio: string
+          public_city: string
+          public_client_types: string[]
+          public_country: string
           public_display_name: string
           public_focus_areas: string[]
+          public_good_fit_if: string[]
           public_languages: string[]
           public_modality: string
           public_photo_url: string
+          public_qualifications: string[]
           public_region: string
           public_session_format: string
+          public_style_descriptors: string[]
+          public_what_to_expect: string
+          public_years_experience: number
+          response_time_hours: number
+          session_formats: string[]
+          session_length_minutes: number
           therapist_avatar_url: string
+          therapist_modalities: string[]
+          therapist_specialties: string[]
+          timezone: string
         }[]
       }
       get_marketplace_therapists: {
