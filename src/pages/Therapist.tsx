@@ -34,6 +34,7 @@ import { FirstClientGuide } from '@/components/therapist/FirstClientGuide';
 import { TherapistEmptyState } from '@/components/therapist/TherapistEmptyState';
 import { TherapistNotificationsView } from '@/components/therapist/TherapistNotificationsView';
 import { TherapistAnalyticsView } from '@/components/therapist/TherapistAnalyticsView';
+import { TherapistInsightsView } from '@/components/therapist/TherapistInsightsView';
 
 import type { Client, Assignment, Track, Skill } from '@/components/therapist';
 import type { TherapistView } from '@/components/therapist/TherapistSidebar';
@@ -122,7 +123,7 @@ export default function Therapist() {
   useEffect(() => {
     const tabParam = searchParams.get('tab');
     const clientParam = searchParams.get('client');
-    const validViews: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'workspace', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
+    const validViews: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'workspace', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
     if (tabParam === 'sessionPrep') {
       setActiveView('clients');
       if (clientParam) handleSessionPrepClientSelect(clientParam);
@@ -717,6 +718,9 @@ export default function Therapist() {
             <TherapistWorkspace activeClients={activeClients} />
           </div>
         );
+
+      case 'insights':
+        return <TherapistInsightsView activeClients={activeClients} />;
 
       case 'notifications':
         return <TherapistNotificationsView />;

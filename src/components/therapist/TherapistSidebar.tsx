@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, CheckSquare, Settings, CreditCard, ClipboardEdit, UserCircle, Inbox, Bell, BarChart3 } from 'lucide-react';
+import { LayoutDashboard, Users, CheckSquare, Settings, CreditCard, ClipboardEdit, UserCircle, Inbox, Bell, BarChart3, Sparkles } from 'lucide-react';
 
 import {
   Sidebar,
@@ -19,6 +19,7 @@ export type TherapistView =
   | 'tasks'
   | 'requests'
   | 'workspace'
+  | 'insights'
   | 'notifications'
   | 'analytics'
   | 'admin'
@@ -36,6 +37,7 @@ const mainItems: { key: TherapistView; label: string; icon: typeof LayoutDashboa
   { key: 'tasks', label: 'Tasks', icon: CheckSquare },
   { key: 'requests', label: 'Requests', icon: Inbox },
   { key: 'workspace', label: 'Workspace', icon: ClipboardEdit },
+  { key: 'insights', label: 'Thera Insights', icon: Sparkles },
   { key: 'notifications', label: 'Notifications', icon: Bell },
   { key: 'analytics', label: 'Analytics', icon: BarChart3 },
 ];
