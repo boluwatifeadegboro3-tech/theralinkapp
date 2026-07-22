@@ -72,7 +72,7 @@ export default function GetHelp() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-background">
+    <div className="min-h-dvh flex flex-col bg-background">
       {/* Header */}
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
@@ -88,19 +88,23 @@ export default function GetHelp() {
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="max-w-2xl mx-auto">
           {/* Emergency Notice */}
-          <div className="mb-8 p-6 bg-destructive/10 border-2 border-destructive/30 rounded-xl">
+          <section
+            aria-labelledby="crisis-heading"
+            role="region"
+            className="mb-8 p-6 bg-destructive/10 border-2 border-destructive/30 rounded-xl"
+          >
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-destructive/20 flex items-center justify-center shrink-0">
+              <div className="w-12 h-12 rounded-full bg-destructive/20 flex items-center justify-center shrink-0" aria-hidden="true">
                 <AlertTriangle className="h-6 w-6 text-destructive" />
               </div>
               <div>
-                <h1 className="text-xl font-bold text-destructive mb-2">{t('help:header.title')}</h1>
+                <h1 id="crisis-heading" className="text-xl font-bold text-destructive mb-2">{t('help:header.title')}</h1>
                 <p className="text-foreground">
                   {t('help:crisis.emergencyNotice', 'If you feel unsafe, are thinking about self-harm, or might hurt someone else, contact your local emergency number immediately. Theralink cannot provide emergency services.')}
                 </p>
               </div>
             </div>
-          </div>
+          </section>
 
           {/* Emergency Services Quick Access */}
           <Card className="mb-8 border-2 border-destructive/20 bg-destructive/5">
@@ -292,8 +296,13 @@ export default function GetHelp() {
                             <Badge variant="outline">{resource.phone}</Badge>
                           )}
                           {resource.url && (
-                            <a href={resource.url} target="_blank" rel="noopener noreferrer">
-                              <Button variant="ghost" size="sm" className="h-6 px-2">
+                            <a
+                              href={resource.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`Open ${resource.title} website (opens in new tab)`}
+                            >
+                              <Button variant="ghost" size="sm" className="h-6 px-2" aria-hidden="true" tabIndex={-1}>
                                 <ExternalLink className="h-3 w-3" />
                               </Button>
                             </a>

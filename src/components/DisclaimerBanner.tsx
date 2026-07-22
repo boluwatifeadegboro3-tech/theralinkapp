@@ -26,9 +26,13 @@ export function DisclaimerBanner() {
   if (!isVisible) return null;
 
   return (
-    <div className="bg-accent/50 border-b border-border px-3 py-2">
+    <aside
+      role="region"
+      aria-label="Important safety disclaimer"
+      className="bg-accent/50 border-b border-border px-3 py-2"
+    >
       <div className="container mx-auto flex items-start gap-2">
-        <Info className="h-4 w-4 text-accent-foreground shrink-0 mt-0.5" />
+        <Info className="h-4 w-4 text-accent-foreground shrink-0 mt-0.5" aria-hidden="true" />
         <p className="text-xs text-accent-foreground flex-1">
           Theralink provides structured self-help tools and moderated peer support. It is not a medical service, not therapy, and does not provide diagnosis or treatment. If you are in danger or considering self-harm, contact your local emergency number or a crisis service immediately.
         </p>
@@ -47,6 +51,6 @@ export function DisclaimerBanner() {
           )}
         </Button>
       </div>
-    </div>
+    </aside>
   );
 }
