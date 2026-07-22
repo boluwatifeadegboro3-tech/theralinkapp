@@ -427,26 +427,27 @@ export default function TherapistClient() {
       setAssignments(assignmentsData);
     }
 
-    // Fetch track progress
+    // Fetch track progress (batched)
     const { data: progressData } = await supabase
       .from('user_track_progress')
       .select('track_id, is_active')
       .eq('user_id', clientId);
 
-    if (progressData) {
-      const enriched: TrackProgress[] = [];
-      for (const p of progressData) {
-        const { data: trackData } = await supabase
-          .from('tracks')
-          .select('name')
-          .eq('id', p.track_id)
-          .single();
-        enriched.push({ ...p, track: trackData || undefined });
-      }
-      setTrackProgress(enriched);
+    if (progressData && progressData.length > 0) {
+      const trackIds = progressData.map((p) => p.track_id);
+      const { data: tracksData } = await supabase
+        .from('tracks')
+        .select('id, name')
+        .in('id', trackIds);
+      const trackMap = new Map((tracksData || []).map((t) => [t.id, t]));
+      setTrackProgress(
+        progressData.map((p) => ({ ...p, track: trackMap.get(p.track_id) || undefined }))
+      );
+    } else {
+      setTrackProgress([]);
     }
 
-    // Fetch module completions
+    // Fetch module completions (batched)
     const { data: completionsData } = await supabase
       .from('module_completions')
       .select('module_id, completed_at')
@@ -454,17 +455,18 @@ export default function TherapistClient() {
       .order('completed_at', { ascending: false })
       .limit(20);
 
-    if (completionsData) {
-      const enriched: ModuleCompletion[] = [];
-      for (const c of completionsData) {
-        const { data: moduleData } = await supabase
-          .from('modules')
-          .select('title, track_id')
-          .eq('id', c.module_id)
-          .single();
-        enriched.push({ ...c, module: moduleData || undefined });
-      }
-      setCompletions(enriched);
+    if (completionsData && completionsData.length > 0) {
+      const moduleIds = completionsData.map((c) => c.module_id);
+      const { data: modulesData } = await supabase
+        .from('modules')
+        .select('id, title, track_id')
+        .in('id', moduleIds);
+      const moduleMap = new Map((modulesData || []).map((m) => [m.id, m]));
+      setCompletions(
+        completionsData.map((c) => ({ ...c, module: moduleMap.get(c.module_id) || undefined }))
+      );
+    } else {
+      setCompletions([]);
     }
 
     // Check for risk flags
