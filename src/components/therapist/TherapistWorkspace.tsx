@@ -216,7 +216,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
   const handleMarkComplete = async (sessionId: string) => {
     await updateSessionStatus(sessionId, 'completed');
     toast({ title: t('workspace.sessions.markComplete'), description: 'Add session notes below.' });
-    setActiveTab('notes');
+    setActiveTab('clinical');
   };
 
   const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
@@ -244,11 +244,9 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
   );
 
   const tabs = [
-    { id: 'notes', label: t('workspace.tabs.notes'), icon: Notebook },
-    { id: 'goals', label: t('workspace.tabs.goals'), icon: Target },
-    { id: 'observations', label: t('workspace.tabs.observations'), icon: BookOpen },
+    { id: 'clinical', label: t('workspace.tabs.notes'), icon: Notebook },
+    { id: 'plan', label: t('workspace.tabs.goals'), icon: Target },
     { id: 'sessions', label: t('workspace.tabs.sessions'), icon: Video },
-    { id: 'availability', label: t('workspace.tabs.availability'), icon: CalendarClock },
   ];
 
   return (
@@ -305,7 +303,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
       </div>
 
       {/* Session Notes */}
-      {activeTab === 'notes' && selectedClientId && user && (
+      {activeTab === 'clinical' && selectedClientId && user && (
         <div className="space-y-4">
           <SessionNotesEditor therapistId={user.id} clientId={selectedClientId} />
           <SessionNotesHistory therapistId={user.id} clientId={selectedClientId} />
@@ -313,7 +311,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
       )}
 
       {/* Treatment Goals */}
-      {activeTab === 'goals' && (
+      {activeTab === 'plan' && (
         <div className="space-y-4">
           <Card>
             <CardHeader className="pb-3">
@@ -411,7 +409,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
       )}
 
       {/* Observations */}
-      {activeTab === 'observations' && (
+      {activeTab === 'plan' && (
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-sm flex items-center gap-2">
@@ -514,7 +512,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
                             <Button
                               size="sm"
                               className="gap-2 text-xs"
-                              onClick={() => { handleMarkComplete(session.id); setActiveTab('notes'); }}
+                              onClick={() => { handleMarkComplete(session.id); setActiveTab('clinical'); }}
                             >
                               <Pencil className="h-3.5 w-3.5" />
                               {t('workspace.sessions.completeAndNotes')}
@@ -532,8 +530,10 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
       )}
 
       {/* Availability */}
-      {activeTab === 'availability' && (
-        <TherapistAvailabilityManager activeClients={activeClients} />
+      {activeTab === 'sessions' && (
+        <div className="pt-2">
+          <TherapistAvailabilityManager activeClients={activeClients} />
+        </div>
       )}
 
       {/* Schedule modal */}
