@@ -335,9 +335,13 @@ export function TherapistProfileView() {
               <Label className="text-xs">Licensing body</Label>
               <Input value={profile._pending_licensing_body ?? profile.licensing_body ?? ''} onChange={(e) => set('_pending_licensing_body', e.target.value)} placeholder="BACP, HCPC, APA…" />
             </div>
-            <div className="space-y-1.5 sm:col-span-2">
+            <div className="space-y-1.5">
               <Label className="text-xs">License number</Label>
               <Input value={profile._pending_license_number ?? profile.license_number ?? ''} onChange={(e) => set('_pending_license_number', e.target.value)} />
+            </div>
+            <div className="space-y-1.5">
+              <Label className="text-xs">Licensing state / region / country</Label>
+              <Input value={profile._pending_license_state ?? ''} onChange={(e) => set('_pending_license_state', e.target.value)} placeholder="e.g. California, England, Romania" />
             </div>
           </div>
 
