@@ -477,12 +477,8 @@ export default function TherapistSignup() {
         government_id_url: govIdPath,
         pronouns: data.pronouns || null,
         intro_video_url: data.introVideoUrl || null,
-        additional_certifications: data.additionalCertifications
-          ? String(data.additionalCertifications).split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean)
-          : null,
-        memberships: data.memberships
-          ? String(data.memberships).split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean)
-          : null,
+        additional_certifications: data.additionalCertifications || null,
+        memberships: data.memberships || null,
         awards: data.awards || null,
         publications: data.publications || null,
         sliding_scale: !!data.slidingScale,
