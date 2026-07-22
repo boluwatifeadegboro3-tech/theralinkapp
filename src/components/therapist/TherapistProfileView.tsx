@@ -267,7 +267,7 @@ export function TherapistProfileView() {
           <UserCircle className="h-5 w-5 text-primary" /> Professional profile
         </h2>
         <p className="text-sm text-muted-foreground mt-1">
-          This is the single source of truth for your professional information. Sensitive changes are reviewed before going live.
+          Sensitive changes (license, professional title, headshot, government ID) go to <span className="font-medium text-foreground">Admin → Verification requests</span>. An admin reviews them before they appear on your public profile.
         </p>
         <div className="flex flex-wrap gap-2 mt-3">
           <Badge variant={profile.therapist_verified ? 'default' : 'outline'}>
