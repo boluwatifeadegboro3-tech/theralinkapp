@@ -355,6 +355,10 @@ export default function Admin() {
                   <span className="hidden sm:inline">Applications</span>
                   <span className="sm:hidden">Apps</span>
                 </TabsTrigger>
+                <TabsTrigger value="verification" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <span className="hidden sm:inline">Verification</span>
+                  <span className="sm:hidden">Verify</span>
+                </TabsTrigger>
                 <TabsTrigger value="waitlist" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
                   <span className="hidden sm:inline">Waitlist</span>
                   <span className="sm:hidden">List</span>
