@@ -2635,6 +2635,7 @@ export type Database = {
           country: string | null
           created_at: string | null
           cultural_expertise: string[] | null
+          cultural_expertise_pending: string[] | null
           current_client_count: number | null
           custom_focus_areas: string[]
           custom_onboarding_goals: string[]
@@ -2669,6 +2670,7 @@ export type Database = {
           intent_reasons: string[] | null
           intent_role: string | null
           intro_video_url: string | null
+          intro_video_url_pending: string | null
           is_banned: boolean
           languages: string[] | null
           last_active_at: string | null
@@ -2708,23 +2710,31 @@ export type Database = {
           professional_title: string | null
           professional_title_pending: string | null
           profile_banner_url: string | null
+          profile_banner_url_pending: string | null
+          profile_changes_rejection_reason: string | null
+          profile_changes_reviewed_at: string | null
           profile_completeness: number
           profile_status: string
           pronouns: string | null
           public_accepting_clients: boolean
           public_availability: string[] | null
+          public_availability_pending: string[] | null
           public_bio: string | null
+          public_bio_pending: string | null
           public_city: string | null
           public_client_types: string[] | null
           public_country: string | null
           public_display_name: string | null
           public_fee_amount: number | null
+          public_fee_amount_pending: number | null
           public_fee_currency: string | null
           public_focus_areas: string[]
+          public_focus_areas_pending: string[] | null
           public_good_fit_if: string[] | null
           public_languages: string[]
           public_modality: string | null
           public_photo_url: string | null
+          public_photo_url_pending: string | null
           public_pronouns: string | null
           public_qualifications: string[] | null
           public_region: string | null
@@ -2777,12 +2787,14 @@ export type Database = {
           therapy_types: string[] | null
           timezone: string | null
           treatment_philosophy: string | null
+          treatment_philosophy_pending: string | null
           typical_availability: string | null
           verification_status: Json | null
           website_url: string | null
           week4_reflection_answered_at: string | null
           weekend_availability: boolean | null
           welcome_message: string | null
+          welcome_message_pending: string | null
           who_i_work_with: string | null
           years_experience: number | null
           years_licensed: number | null
@@ -2816,6 +2828,7 @@ export type Database = {
           country?: string | null
           created_at?: string | null
           cultural_expertise?: string[] | null
+          cultural_expertise_pending?: string[] | null
           current_client_count?: number | null
           custom_focus_areas?: string[]
           custom_onboarding_goals?: string[]
@@ -2850,6 +2863,7 @@ export type Database = {
           intent_reasons?: string[] | null
           intent_role?: string | null
           intro_video_url?: string | null
+          intro_video_url_pending?: string | null
           is_banned?: boolean
           languages?: string[] | null
           last_active_at?: string | null
@@ -2889,23 +2903,31 @@ export type Database = {
           professional_title?: string | null
           professional_title_pending?: string | null
           profile_banner_url?: string | null
+          profile_banner_url_pending?: string | null
+          profile_changes_rejection_reason?: string | null
+          profile_changes_reviewed_at?: string | null
           profile_completeness?: number
           profile_status?: string
           pronouns?: string | null
           public_accepting_clients?: boolean
           public_availability?: string[] | null
+          public_availability_pending?: string[] | null
           public_bio?: string | null
+          public_bio_pending?: string | null
           public_city?: string | null
           public_client_types?: string[] | null
           public_country?: string | null
           public_display_name?: string | null
           public_fee_amount?: number | null
+          public_fee_amount_pending?: number | null
           public_fee_currency?: string | null
           public_focus_areas?: string[]
+          public_focus_areas_pending?: string[] | null
           public_good_fit_if?: string[] | null
           public_languages?: string[]
           public_modality?: string | null
           public_photo_url?: string | null
+          public_photo_url_pending?: string | null
           public_pronouns?: string | null
           public_qualifications?: string[] | null
           public_region?: string | null
@@ -2958,12 +2980,14 @@ export type Database = {
           therapy_types?: string[] | null
           timezone?: string | null
           treatment_philosophy?: string | null
+          treatment_philosophy_pending?: string | null
           typical_availability?: string | null
           verification_status?: Json | null
           website_url?: string | null
           week4_reflection_answered_at?: string | null
           weekend_availability?: boolean | null
           welcome_message?: string | null
+          welcome_message_pending?: string | null
           who_i_work_with?: string | null
           years_experience?: number | null
           years_licensed?: number | null
@@ -2997,6 +3021,7 @@ export type Database = {
           country?: string | null
           created_at?: string | null
           cultural_expertise?: string[] | null
+          cultural_expertise_pending?: string[] | null
           current_client_count?: number | null
           custom_focus_areas?: string[]
           custom_onboarding_goals?: string[]
@@ -3031,6 +3056,7 @@ export type Database = {
           intent_reasons?: string[] | null
           intent_role?: string | null
           intro_video_url?: string | null
+          intro_video_url_pending?: string | null
           is_banned?: boolean
           languages?: string[] | null
           last_active_at?: string | null
@@ -3070,23 +3096,31 @@ export type Database = {
           professional_title?: string | null
           professional_title_pending?: string | null
           profile_banner_url?: string | null
+          profile_banner_url_pending?: string | null
+          profile_changes_rejection_reason?: string | null
+          profile_changes_reviewed_at?: string | null
           profile_completeness?: number
           profile_status?: string
           pronouns?: string | null
           public_accepting_clients?: boolean
           public_availability?: string[] | null
+          public_availability_pending?: string[] | null
           public_bio?: string | null
+          public_bio_pending?: string | null
           public_city?: string | null
           public_client_types?: string[] | null
           public_country?: string | null
           public_display_name?: string | null
           public_fee_amount?: number | null
+          public_fee_amount_pending?: number | null
           public_fee_currency?: string | null
           public_focus_areas?: string[]
+          public_focus_areas_pending?: string[] | null
           public_good_fit_if?: string[] | null
           public_languages?: string[]
           public_modality?: string | null
           public_photo_url?: string | null
+          public_photo_url_pending?: string | null
           public_pronouns?: string | null
           public_qualifications?: string[] | null
           public_region?: string | null
@@ -3139,12 +3173,14 @@ export type Database = {
           therapy_types?: string[] | null
           timezone?: string | null
           treatment_philosophy?: string | null
+          treatment_philosophy_pending?: string | null
           typical_availability?: string | null
           verification_status?: Json | null
           website_url?: string | null
           week4_reflection_answered_at?: string | null
           weekend_availability?: boolean | null
           welcome_message?: string | null
+          welcome_message_pending?: string | null
           who_i_work_with?: string | null
           years_experience?: number | null
           years_licensed?: number | null
@@ -6572,6 +6608,14 @@ export type Database = {
           isOneToOne: false
           isSetofReturn: true
         }
+      }
+      apply_profile_changes: {
+        Args: {
+          _decision: string
+          _rejection_reason?: string
+          _user_id: string
+        }
+        Returns: undefined
       }
       attach_pending_invite_after_signup: {
         Args: { _token: string }
