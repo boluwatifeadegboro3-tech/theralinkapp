@@ -145,18 +145,23 @@ export function TherapistProfileView() {
   const savePublic = async () => {
     if (!user) return;
     setSaving(true);
-    const payload = {
+    // Non-marketing fields save live. Marketing fields shown on the public
+    // therapist profile route through *_pending mirrors for admin review.
+    const payload: any = {
       nickname: profile.nickname,
       pronouns: profile.pronouns,
-      welcome_message: profile.welcome_message,
       therapist_bio: profile.therapist_bio,
-      banner_url: profile.banner_url,
-      intro_video_url: profile.intro_video_url,
+      welcome_message_pending: profile.welcome_message ?? null,
+      profile_banner_url_pending: profile.banner_url ?? null,
+      intro_video_url_pending: profile.intro_video_url ?? null,
     };
-    const { error } = await supabase.from('profiles').update(payload as any).eq('id', user.id);
+    const { error } = await supabase.from('profiles').update(payload).eq('id', user.id);
     setSaving(false);
     if (error) toast({ title: 'Save failed', description: error.message, variant: 'destructive' });
-    else toast({ title: 'Profile saved' });
+    else toast({
+      title: 'Sent for review',
+      description: 'Public profile changes go to Admin → Profile changes. Your visible profile stays the same until approved.',
+    });
   };
 
   const toArr = (v: unknown): string[] => {
@@ -259,6 +264,18 @@ export function TherapistProfileView() {
   if (loading) return <div className="p-8 flex justify-center"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
 
   const anyPending = profile.therapist_avatar_url_pending || profile.government_id_url_pending || profile.license_number_pending || profile.licensing_body_pending || profile.professional_title_pending;
+  const marketingPending = [
+    ['Welcome message', profile.welcome_message_pending],
+    ['Banner image', profile.profile_banner_url_pending],
+    ['Intro video', profile.intro_video_url_pending],
+    ['Public bio', profile.public_bio_pending],
+    ['Public photo', profile.public_photo_url_pending],
+    ['Focus areas', profile.public_focus_areas_pending],
+    ['Fee', profile.public_fee_amount_pending],
+    ['Treatment philosophy', profile.treatment_philosophy_pending],
+    ['Cultural expertise', profile.cultural_expertise_pending],
+    ['Availability', profile.public_availability_pending],
+  ].filter(([, v]) => v !== null && v !== undefined && (Array.isArray(v) ? v.length > 0 : String(v).length > 0));
 
   return (
     <div className="p-4 sm:p-6 space-y-6 max-w-3xl">
@@ -273,7 +290,12 @@ export function TherapistProfileView() {
           <Badge variant={profile.therapist_verified ? 'default' : 'outline'}>
             {profile.therapist_verified ? 'Verified' : 'Verification pending'}
           </Badge>
-          {anyPending && <Badge variant="outline" className="border-amber-500/50 text-amber-700"><AlertCircle className="h-3 w-3 mr-1" /> Changes under review</Badge>}
+          {anyPending && <Badge variant="outline" className="border-amber-500/50 text-amber-700"><AlertCircle className="h-3 w-3 mr-1" /> Credential changes under review</Badge>}
+          {marketingPending.length > 0 && (
+            <Badge variant="outline" className="border-amber-500/50 text-amber-700">
+              <AlertCircle className="h-3 w-3 mr-1" /> Profile changes under review: {marketingPending.map(([label]) => label).join(', ')}
+            </Badge>
+          )}
         </div>
       </header>
 
