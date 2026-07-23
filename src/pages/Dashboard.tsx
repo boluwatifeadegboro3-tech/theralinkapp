@@ -216,7 +216,7 @@ export default function Dashboard() {
                     <TherapistConnectionBanner userId={user.id} />
                   </PageErrorBoundary>
                 )}
-                <TheraPulseCard />
+                
                 <YourPathTodayCard />
               </div>
 
