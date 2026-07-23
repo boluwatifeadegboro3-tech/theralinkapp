@@ -13,6 +13,7 @@ import {
   DemographicInsightsTab,
   ModeratorAssignmentsTab, 
   VerificationRequestsTab,
+  ProfileChangesTab,
   TherapistApplicationsTab,
   AdminHeader,
   AdminStatsGrid,
@@ -359,6 +360,10 @@ export default function Admin() {
                   <span className="hidden sm:inline">Verification</span>
                   <span className="sm:hidden">Verify</span>
                 </TabsTrigger>
+                <TabsTrigger value="profilechanges" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                  <span className="hidden sm:inline">Profile changes</span>
+                  <span className="sm:hidden">Profile</span>
+                </TabsTrigger>
                 <TabsTrigger value="waitlist" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
                   <span className="hidden sm:inline">Waitlist</span>
                   <span className="sm:hidden">List</span>
@@ -430,6 +435,9 @@ export default function Admin() {
             </TabsContent>
             <TabsContent value="verification" className="space-y-4">
               <VerificationRequestsTab />
+            </TabsContent>
+            <TabsContent value="profilechanges" className="space-y-4">
+              <ProfileChangesTab />
             </TabsContent>
             <TabsContent value="waitlist" className="space-y-4">
               <CircleWaitlistTab />

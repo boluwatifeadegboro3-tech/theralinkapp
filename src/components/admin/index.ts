@@ -3,6 +3,7 @@ export { FunnelAnalyticsDashboard } from './FunnelAnalyticsDashboard';
 export { DemographicInsightsTab } from './DemographicInsightsTab';
 export { ModeratorAssignmentsTab } from './ModeratorAssignmentsTab';
 export { VerificationRequestsTab } from './VerificationRequestsTab';
+export { ProfileChangesTab } from './ProfileChangesTab';
 export { CredentialReviewModal } from './CredentialReviewModal';
 export { TherapistApplicationsTab } from './TherapistApplicationsTab';
 export * from './charts';
