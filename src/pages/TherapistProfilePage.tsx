@@ -570,11 +570,11 @@ export default function TherapistProfilePage() {
               {/* reserved: clients helped */}
             </SectionCard>
 
-            {/* reserved: reviews */}
-            {/* reserved: availability calendar */}
-            {/* reserved: booking */}
-            {/* reserved: insurance */}
-            {/* reserved: pricing */}
+            {/* CLIENT REVIEWS */}
+            <SectionCard title="Client reviews" icon={MessageSquare}>
+              <TherapistReviews therapistId={t.id} />
+            </SectionCard>
+
 
             {/* Mobile request block */}
             <div className="lg:hidden">{RequestBlock}</div>
