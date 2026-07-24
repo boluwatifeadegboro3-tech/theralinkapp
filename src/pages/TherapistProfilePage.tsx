@@ -246,9 +246,21 @@ export default function TherapistProfilePage() {
             <Button variant="outline" size="sm" onClick={() => navigate('/therapist')}>Open chat</Button>
           </div>
         ) : connectionStatus === 'pending' ? (
-          <div className="flex items-center gap-2 text-warning">
-            <Clock className="w-5 h-5" />
-            <span className="text-sm">Connection request pending</span>
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-warning">
+              <Clock className="w-5 h-5" />
+              <span className="text-sm">Connection request pending</span>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full"
+              onClick={handleCancelRequest}
+              disabled={cancelling || !pendingRequestId}
+            >
+              <X className="w-4 h-4 mr-1.5" />
+              {cancelling ? 'Cancelling…' : 'Cancel request'}
+            </Button>
           </div>
         ) : (
           <div className="space-y-3">
