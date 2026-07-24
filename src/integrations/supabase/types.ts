@@ -2776,9 +2776,14 @@ export type Database = {
           therapist_avatar_url_pending: string | null
           therapist_bio: string | null
           therapist_currency: string | null
+          therapist_fees_note: string | null
+          therapist_fees_note_pending: string | null
           therapist_hourly_rate: number | null
+          therapist_how_i_work: string | null
+          therapist_how_i_work_pending: string | null
           therapist_languages: string[] | null
           therapist_modalities: string[] | null
+          therapist_modalities_pending: string[] | null
           therapist_quiet_mode: Json
           therapist_specialties: string[] | null
           therapist_tour_completed: boolean
@@ -2969,9 +2974,14 @@ export type Database = {
           therapist_avatar_url_pending?: string | null
           therapist_bio?: string | null
           therapist_currency?: string | null
+          therapist_fees_note?: string | null
+          therapist_fees_note_pending?: string | null
           therapist_hourly_rate?: number | null
+          therapist_how_i_work?: string | null
+          therapist_how_i_work_pending?: string | null
           therapist_languages?: string[] | null
           therapist_modalities?: string[] | null
+          therapist_modalities_pending?: string[] | null
           therapist_quiet_mode?: Json
           therapist_specialties?: string[] | null
           therapist_tour_completed?: boolean
@@ -3162,9 +3172,14 @@ export type Database = {
           therapist_avatar_url_pending?: string | null
           therapist_bio?: string | null
           therapist_currency?: string | null
+          therapist_fees_note?: string | null
+          therapist_fees_note_pending?: string | null
           therapist_hourly_rate?: number | null
+          therapist_how_i_work?: string | null
+          therapist_how_i_work_pending?: string | null
           therapist_languages?: string[] | null
           therapist_modalities?: string[] | null
+          therapist_modalities_pending?: string[] | null
           therapist_quiet_mode?: Json
           therapist_specialties?: string[] | null
           therapist_tour_completed?: boolean
@@ -6512,7 +6527,10 @@ export type Database = {
           therapist_avatar_url: string | null
           therapist_bio: string | null
           therapist_currency: string | null
+          therapist_fees_note: string | null
           therapist_hourly_rate: number | null
+          therapist_how_i_work: string | null
+          therapist_modalities: string[] | null
           therapist_specialties: string[] | null
           therapist_verified: boolean | null
         }
@@ -6523,7 +6541,10 @@ export type Database = {
           therapist_avatar_url?: string | null
           therapist_bio?: string | null
           therapist_currency?: string | null
+          therapist_fees_note?: string | null
           therapist_hourly_rate?: number | null
+          therapist_how_i_work?: string | null
+          therapist_modalities?: string[] | null
           therapist_specialties?: string[] | null
           therapist_verified?: boolean | null
         }
@@ -6534,7 +6555,10 @@ export type Database = {
           therapist_avatar_url?: string | null
           therapist_bio?: string | null
           therapist_currency?: string | null
+          therapist_fees_note?: string | null
           therapist_hourly_rate?: number | null
+          therapist_how_i_work?: string | null
+          therapist_modalities?: string[] | null
           therapist_specialties?: string[] | null
           therapist_verified?: boolean | null
         }
