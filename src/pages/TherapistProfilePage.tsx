@@ -3,7 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import {
   ArrowLeft, Check, Clock, Send, Shield, Globe, MapPin, Award,
   Sparkles, Users, MessageSquare, CalendarDays, Languages as LanguagesIcon,
-  PlayCircle, Heart, GraduationCap,
+  PlayCircle, Heart, GraduationCap, DollarSign, X,
 } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,8 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { PageLoader } from '@/components/ui/page-loader';
+import { TherapistReviews } from '@/components/marketplace/TherapistReviews';
+import { formatRate } from '@/lib/currencyUtils';
 import type { DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
 
 const DAY_LABELS: Array<[string, string]> = [
@@ -98,7 +100,9 @@ export default function TherapistProfilePage() {
   const [therapist, setTherapist] = useState<DiscoverableTherapist | null>(null);
   const [verified, setVerified] = useState(false);
   const [connectionStatus, setConnectionStatus] = useState<string | null>(null);
+  const [pendingRequestId, setPendingRequestId] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -125,34 +129,69 @@ export default function TherapistProfilePage() {
     })();
   }, [id]);
 
-  useEffect(() => {
+  const refreshConnection = async () => {
     if (!user || !id) return;
-    (async () => {
-      const [{ data: tc }, { data: req }] = await Promise.all([
-        supabase.from('therapist_clients').select('status').eq('therapist_user_id', id)
-          .eq('client_user_id', user.id).maybeSingle(),
-        supabase.from('client_requests').select('status').eq('therapist_user_id', id)
-          .eq('client_user_id', user.id).eq('status', 'pending').maybeSingle(),
-      ]);
-      if (tc?.status === 'active') setConnectionStatus('active');
-      else if (req) setConnectionStatus('pending');
-    })();
+    const [{ data: tc }, { data: req }] = await Promise.all([
+      supabase.from('therapist_clients').select('status').eq('therapist_user_id', id)
+        .eq('client_user_id', user.id).maybeSingle(),
+      supabase.from('client_requests').select('id, status').eq('therapist_user_id', id)
+        .eq('client_user_id', user.id).eq('status', 'pending').maybeSingle(),
+    ]);
+    if (tc?.status === 'active') {
+      setConnectionStatus('active');
+      setPendingRequestId(null);
+    } else if (req) {
+      setConnectionStatus('pending');
+      setPendingRequestId((req as any).id);
+    } else {
+      setConnectionStatus(null);
+      setPendingRequestId(null);
+    }
+  };
+
+  useEffect(() => {
+    refreshConnection();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, user]);
 
   const handleRequestConnection = async () => {
     if (!user || !id) return;
     setConnecting(true);
     try {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('client_requests')
-        .insert({ therapist_user_id: id, client_user_id: user.id, status: 'pending' });
+        .insert({ therapist_user_id: id, client_user_id: user.id, status: 'pending', message: message.trim() || null })
+        .select('id')
+        .single();
       if (error) throw error;
       setConnectionStatus('pending');
+      setPendingRequestId((data as any)?.id ?? null);
       toast({ title: 'Request sent', description: 'The therapist will review your request. You can track it under Connections.' });
     } catch (error: any) {
       toast({ title: 'Error', description: error.message || 'Failed to send request.', variant: 'destructive' });
     } finally {
       setConnecting(false);
+    }
+  };
+
+  const handleCancelRequest = async () => {
+    if (!user || !pendingRequestId) return;
+    setCancelling(true);
+    try {
+      const { error } = await supabase
+        .from('client_requests')
+        .update({ status: 'cancelled' })
+        .eq('id', pendingRequestId)
+        .eq('client_user_id', user.id);
+      if (error) throw error;
+      setConnectionStatus(null);
+      setPendingRequestId(null);
+      setMessage('');
+      toast({ title: 'Request cancelled', description: 'You can send a new request whenever you like.' });
+    } catch (error: any) {
+      toast({ title: 'Error', description: error.message || 'Failed to cancel request.', variant: 'destructive' });
+    } finally {
+      setCancelling(false);
     }
   };
 
@@ -207,9 +246,21 @@ export default function TherapistProfilePage() {
             <Button variant="outline" size="sm" onClick={() => navigate('/therapist')}>Open chat</Button>
           </div>
         ) : connectionStatus === 'pending' ? (
-          <div className="flex items-center gap-2 text-warning">
-            <Clock className="w-5 h-5" />
-            <span className="text-sm">Connection request pending</span>
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-warning">
+              <Clock className="w-5 h-5" />
+              <span className="text-sm">Connection request pending</span>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              className="w-full"
+              onClick={handleCancelRequest}
+              disabled={cancelling || !pendingRequestId}
+            >
+              <X className="w-4 h-4 mr-1.5" />
+              {cancelling ? 'Cancelling…' : 'Cancel request'}
+            </Button>
           </div>
         ) : (
           <div className="space-y-3">
@@ -389,6 +440,37 @@ export default function TherapistProfilePage() {
               </SectionCard>
             )}
 
+            {/* HOW I WORK */}
+            {t.therapist_how_i_work && (
+              <SectionCard title="How I work" icon={Sparkles}>
+                <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
+                  {t.therapist_how_i_work}
+                </p>
+              </SectionCard>
+            )}
+
+            {/* FEES */}
+            {(t.therapist_hourly_rate || t.therapist_fees_note) && (
+              <SectionCard title="Fees" icon={DollarSign}>
+                <div className="space-y-2 text-sm text-foreground">
+                  {t.therapist_hourly_rate ? (
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-lg font-semibold text-primary">
+                        {formatRate(t.therapist_hourly_rate, t.therapist_currency ?? undefined)}
+                      </span>
+                      <span className="text-xs text-muted-foreground">per session</span>
+                    </div>
+                  ) : null}
+                  {t.therapist_fees_note ? (
+                    <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
+                      {t.therapist_fees_note}
+                    </p>
+                  ) : null}
+                </div>
+              </SectionCard>
+            )}
+
+
             {/* THERAPEUTIC STYLE */}
             {styleWords.length > 0 && (
               <SectionCard title="My therapeutic style" icon={Sparkles}>
@@ -488,11 +570,11 @@ export default function TherapistProfilePage() {
               {/* reserved: clients helped */}
             </SectionCard>
 
-            {/* reserved: reviews */}
-            {/* reserved: availability calendar */}
-            {/* reserved: booking */}
-            {/* reserved: insurance */}
-            {/* reserved: pricing */}
+            {/* CLIENT REVIEWS */}
+            <SectionCard title="Client reviews" icon={MessageSquare}>
+              <TherapistReviews therapistId={t.id} />
+            </SectionCard>
+
 
             {/* Mobile request block */}
             <div className="lg:hidden">{RequestBlock}</div>
