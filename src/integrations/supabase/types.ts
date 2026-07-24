@@ -6832,8 +6832,13 @@ export type Database = {
           session_formats: string[]
           session_length_minutes: number
           therapist_avatar_url: string
+          therapist_currency: string
+          therapist_fees_note: string
+          therapist_hourly_rate: number
+          therapist_how_i_work: string
           therapist_modalities: string[]
           therapist_specialties: string[]
+          therapist_verified: boolean
           timezone: string
         }[]
       }
