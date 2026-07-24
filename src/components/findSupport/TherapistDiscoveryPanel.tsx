@@ -36,6 +36,11 @@ export interface DiscoverableTherapist {
   professional_title?: string | null;
   session_length_minutes?: number | null;
   timezone?: string | null;
+  therapist_how_i_work?: string | null;
+  therapist_fees_note?: string | null;
+  therapist_hourly_rate?: number | null;
+  therapist_currency?: string | null;
+  therapist_verified?: boolean | null;
 }
 
 // FOCUS_AREAS is imported from the shared module above and re-exported.
