@@ -54,7 +54,7 @@ export function TherapistProfileView({ activeClients = [] }: { activeClients?: C
     (async () => {
       const { data } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle();
       // Default accepting-new-clients ON if it was never set (matches new DB default).
-      const p = data || {};
+      const p: ProfileRow = (data as any) || {};
       if (p.therapist_available === null || p.therapist_available === undefined) {
         p.therapist_available = true;
       }
