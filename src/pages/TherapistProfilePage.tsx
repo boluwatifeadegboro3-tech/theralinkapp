@@ -100,7 +100,9 @@ export default function TherapistProfilePage() {
   const [therapist, setTherapist] = useState<DiscoverableTherapist | null>(null);
   const [verified, setVerified] = useState(false);
   const [connectionStatus, setConnectionStatus] = useState<string | null>(null);
+  const [pendingRequestId, setPendingRequestId] = useState<string | null>(null);
   const [connecting, setConnecting] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [message, setMessage] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -127,34 +129,69 @@ export default function TherapistProfilePage() {
     })();
   }, [id]);
 
-  useEffect(() => {
+  const refreshConnection = async () => {
     if (!user || !id) return;
-    (async () => {
-      const [{ data: tc }, { data: req }] = await Promise.all([
-        supabase.from('therapist_clients').select('status').eq('therapist_user_id', id)
-          .eq('client_user_id', user.id).maybeSingle(),
-        supabase.from('client_requests').select('status').eq('therapist_user_id', id)
-          .eq('client_user_id', user.id).eq('status', 'pending').maybeSingle(),
-      ]);
-      if (tc?.status === 'active') setConnectionStatus('active');
-      else if (req) setConnectionStatus('pending');
-    })();
+    const [{ data: tc }, { data: req }] = await Promise.all([
+      supabase.from('therapist_clients').select('status').eq('therapist_user_id', id)
+        .eq('client_user_id', user.id).maybeSingle(),
+      supabase.from('client_requests').select('id, status').eq('therapist_user_id', id)
+        .eq('client_user_id', user.id).eq('status', 'pending').maybeSingle(),
+    ]);
+    if (tc?.status === 'active') {
+      setConnectionStatus('active');
+      setPendingRequestId(null);
+    } else if (req) {
+      setConnectionStatus('pending');
+      setPendingRequestId((req as any).id);
+    } else {
+      setConnectionStatus(null);
+      setPendingRequestId(null);
+    }
+  };
+
+  useEffect(() => {
+    refreshConnection();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, user]);
 
   const handleRequestConnection = async () => {
     if (!user || !id) return;
     setConnecting(true);
     try {
-      const { error } = await supabase
+      const { data, error } = await supabase
         .from('client_requests')
-        .insert({ therapist_user_id: id, client_user_id: user.id, status: 'pending' });
+        .insert({ therapist_user_id: id, client_user_id: user.id, status: 'pending', message: message.trim() || null })
+        .select('id')
+        .single();
       if (error) throw error;
       setConnectionStatus('pending');
+      setPendingRequestId((data as any)?.id ?? null);
       toast({ title: 'Request sent', description: 'The therapist will review your request. You can track it under Connections.' });
     } catch (error: any) {
       toast({ title: 'Error', description: error.message || 'Failed to send request.', variant: 'destructive' });
     } finally {
       setConnecting(false);
+    }
+  };
+
+  const handleCancelRequest = async () => {
+    if (!user || !pendingRequestId) return;
+    setCancelling(true);
+    try {
+      const { error } = await supabase
+        .from('client_requests')
+        .update({ status: 'cancelled' })
+        .eq('id', pendingRequestId)
+        .eq('client_user_id', user.id);
+      if (error) throw error;
+      setConnectionStatus(null);
+      setPendingRequestId(null);
+      setMessage('');
+      toast({ title: 'Request cancelled', description: 'You can send a new request whenever you like.' });
+    } catch (error: any) {
+      toast({ title: 'Error', description: error.message || 'Failed to cancel request.', variant: 'destructive' });
+    } finally {
+      setCancelling(false);
     }
   };
 
