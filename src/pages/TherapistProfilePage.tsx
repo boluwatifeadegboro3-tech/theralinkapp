@@ -440,6 +440,37 @@ export default function TherapistProfilePage() {
               </SectionCard>
             )}
 
+            {/* HOW I WORK */}
+            {t.therapist_how_i_work && (
+              <SectionCard title="How I work" icon={Sparkles}>
+                <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
+                  {t.therapist_how_i_work}
+                </p>
+              </SectionCard>
+            )}
+
+            {/* FEES */}
+            {(t.therapist_hourly_rate || t.therapist_fees_note) && (
+              <SectionCard title="Fees" icon={DollarSign}>
+                <div className="space-y-2 text-sm text-foreground">
+                  {t.therapist_hourly_rate ? (
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-lg font-semibold text-primary">
+                        {formatRate(t.therapist_hourly_rate, t.therapist_currency ?? undefined)}
+                      </span>
+                      <span className="text-xs text-muted-foreground">per session</span>
+                    </div>
+                  ) : null}
+                  {t.therapist_fees_note ? (
+                    <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
+                      {t.therapist_fees_note}
+                    </p>
+                  ) : null}
+                </div>
+              </SectionCard>
+            )}
+
+
             {/* THERAPEUTIC STYLE */}
             {styleWords.length > 0 && (
               <SectionCard title="My therapeutic style" icon={Sparkles}>
