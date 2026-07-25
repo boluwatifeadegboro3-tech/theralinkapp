@@ -189,7 +189,7 @@ export default function Profile() {
     const patch: Record<string, any> = { user_id: user.id, [key]: value };
     supabase
       .from('user_preferences')
-      .upsert(patch, { onConflict: 'user_id' })
+      .upsert(patch as any, { onConflict: 'user_id' })
       .then(({ error }) => {
         if (error) {
           toast({ title: 'Could not save', description: error.message, variant: 'destructive' });
