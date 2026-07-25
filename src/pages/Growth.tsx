@@ -260,10 +260,13 @@ export default function Growth() {
 
         {/* Mood chart */}
         <div className="rounded-2xl p-5" style={{ background: '#fff', border: '1px solid #ece9e0' }}>
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center justify-between mb-1">
             <p className="text-[13px] font-medium" style={{ color: INK }}>Mood</p>
             <p className="text-[11px]" style={{ color: MUTED }}>Scale 1–10</p>
           </div>
+          <p className="text-[11.5px] leading-snug mb-3" style={{ color: INK_SOFT }}>
+            Your daily mood from each check-in. Higher points mean a lighter day, lower points a harder one.
+          </p>
           {isLoading ? (
             <div className="h-32 animate-pulse rounded-lg" style={{ background: '#f0ece3' }} />
           ) : period === 'week' ? (
