@@ -540,16 +540,7 @@ export default function Profile() {
             </CardContent>
           </Card>}
 
-          {/* Save Button */}
-          <Button 
-            variant="hero" 
-            className="w-full" 
-            onClick={handleSave}
-            disabled={loading || !hasChanges}
-          >
-            <Save className="h-4 w-4" />
-            {loading ? t('settings:saving') : t('settings:save')}
-          </Button>
+          {/* Save button removed — client settings autosave on change. */}
 
           {/* Achievements Section — Profile only (progress belongs with identity). */}
           {!isSettingsPage && <AchievementsList showAll={true} />}
