@@ -40,9 +40,9 @@ interface State {
 const SLOT_ORDER: FocusSlot[] = ["right_now", "later_today", "this_afternoon", "tonight"];
 
 function sortRecs(rows: FocusRecommendation[]): FocusRecommendation[] {
-  return [...rows].sort(
-    (a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot),
-  );
+  return [...rows]
+    .map(remapRoute)
+    .sort((a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot));
 }
 
 function todayISO() {
