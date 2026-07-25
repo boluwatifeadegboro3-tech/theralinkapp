@@ -476,12 +476,21 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </AnimatePresence>
 
         {recsLoading && visibleSlots.length === 0 && (
-          <li
-            className="rounded-xl px-3 py-4 text-center text-xs text-muted-foreground"
-            style={{ background: 'rgba(74,124,106,0.05)', border: '1px solid rgba(74,124,106,0.14)' }}
-          >
-            Shaping today for you…
-          </li>
+          <>
+            {[0, 1, 2, 3].map((i) => (
+              <li
+                key={`sk-${i}`}
+                className="rounded-xl px-3 py-3.5 flex items-center gap-3 animate-pulse"
+                style={{ background: 'rgba(74,124,106,0.05)', border: '1px solid rgba(74,124,106,0.10)' }}
+              >
+                <div className="h-8 w-8 rounded-full" style={{ background: 'rgba(74,124,106,0.14)' }} />
+                <div className="flex-1 space-y-1.5">
+                  <div className="h-3 w-1/3 rounded" style={{ background: 'rgba(74,124,106,0.14)' }} />
+                  <div className="h-2.5 w-2/3 rounded" style={{ background: 'rgba(74,124,106,0.10)' }} />
+                </div>
+              </li>
+            ))}
+          </>
         )}
       </ul>
 

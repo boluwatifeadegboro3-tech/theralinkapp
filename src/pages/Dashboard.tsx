@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 
 import { PageErrorBoundary } from '@/components/PageErrorBoundary';
+import { SplashScreen } from '@/components/SplashScreen';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useDashboardData, calculateTodayCheckedIn, calculateLastCheckInDaysAgo } from '@/hooks/useDashboardData';
@@ -170,11 +171,7 @@ export default function Dashboard() {
     (intentIsTherapist && !therapistPreviewingClient) ||
     (onboardingIncomplete && !therapistPreviewingClient)
   ) {
-    return (
-      <div className="route-frame flex min-h-screen items-center justify-center bg-background px-6">
-        <div className="text-center text-sm text-muted-foreground">Opening your Theralink space...</div>
-      </div>
-    );
+    return <SplashScreen />;
   }
 
 

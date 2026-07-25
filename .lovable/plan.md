@@ -1,71 +1,57 @@
-## Goals
+# Fix Pack: Dashboard, Settings, Nav, Routing & Responsive Fit
 
-Make the therapist profile fully self-serve and make session requests actionable from notifications on both sides.
+Scoped bug/UX pass. No new features, no redesigns. Grouped by area.
 
-## 1. Therapist profile page (`TherapistProfileView.tsx`)
+## 1. Therapist mobile nav — missing views
+`TherapistBottomNav` only surfaces 5 items (Home, Clients, Tasks, Requests, Profile). Thera Insights, Notifications, and Analytics are unreachable on mobile.
+- Collapse the bar to 5 primary items + a "More" sheet (opens a bottom sheet listing Workspace, Thera Insights, Notifications, Analytics, Settings, Billing).
+- Route each entry through the same `onViewChange` handler used by the sidebar.
 
-Rework into an **edit-and-save** page (no re-verification prompts for marketing fields — verification stays admin-side for credentials only):
+## 2. "Opening your Theralink space…" screen
+The extra loading screen after the branded splash is redundant.
+- Remove the intermediate `AuthenticatedRedirect` / auth-hydration loader UI; keep the branded splash only, then navigate straight into the target route.
 
-- **Delete profile** section (danger zone) at the bottom — reuse `TherapistDeleteAccountCard` (already exists in `settings/`) so therapists can delete without going through Settings > Danger zone.
-- **Accepting new clients** toggle (`therapist_available`)
-  - Default = ON for new therapists (migration: set default true + backfill nulls to true).
-  - When OFF: therapist is hidden from `therapist_profiles_public` / Find a Therapist directory. Enforce in the SQL view/hook filter (`useTherapistMarketplace` already reads `therapist_available` — add `.eq('therapist_available', true)` server-side).
-- **Editable fields** grouped as simple sections, each with an inline Save button (autosave stays for low-risk fields):
-  - Basics: display name, title, pronouns, location, languages, avatar, banner
-  - About: bio, welcome message
-  - How I work: new free-text field `therapist_how_i_work`
-  - Modalities: multi-tag input `therapist_modalities text[]`
-  - Areas of expertise (existing `therapist_specialties`)
-  - Who I work with (existing)
-  - Fees: hourly rate, currency, sliding-scale note (`therapist_fees_note`)
-  - **Weekly availability** grid (reuse `TherapistAvailabilityManager` — currently only in Settings; embed here too)
-- Remove the "under review" / "submit for verification" affordances from this page for anything that isn't a credential. Marketing-field `_pending` mirror still writes silently for admin review, but the UI just shows "Save" and a "Saved" chip.
+## 3. Today's Focus flicker on load
+The "Shaping today for you…" placeholder shows large centered text (image 3) while `generate-focus-plan` runs.
+- Replace the placeholder with a compact skeleton (title bar + 3 short lines) inside the card so layout stays stable and doesn't dominate the viewport.
 
-## 2. Public therapist profile (`src/pages/TherapistProfilePage.tsx` + `components/marketplace/TherapistProfile.tsx`)
+## 4. Pricing card layout (image 4)
+Copy is wrapping badly in tablet.
+- Widen columns, remove forced line-breaks, normalize `£29/m` → `£29/mo`, align tick rows, and stop the "Best Value" badge from clipping the card border.
 
-Add these sections for clients viewing a therapist from Find a Therapist:
+## 5. Settings — remove sections & save button
+Client Settings page:
+- Remove "Public profile and discoverability" section entirely for clients (keep therapist-only in therapist settings).
+- Remove the "Wellness nudges" toggle from the Notifications section.
+- Remove the global "Save changes" button; wire every field through the existing `useProfileAutosave` hook so edits persist on blur/toggle.
+- Fix the Theme selector so switching Light/Dark/System immediately applies (currently the value writes to profile but never calls the theme provider).
 
-- **How I work** (new)
-- **Modalities** (chip list)
-- **Fees** (rate + sliding-scale note)
-- **Reviews** — surface existing `TherapistReviews` component prominently with average rating summary card at top
-- Keep existing About / Areas / Who I work with / Weekly availability / Languages / Trust & credentials
-- Existing "Connection request pending" banner: add a **Cancel request** button that calls a new edge function `cancel-session-request` (or updates `public_session_requests` / `session_requests` row status to `cancelled` when `requester_user_id = auth.uid()` and status = `new`). RLS policy update to allow requester to cancel own pending request.
+## 6. Notifications actually working
+- Audit every toggle in Notification Preferences (email, push, session reminders, message alerts, weekly digest). Ensure each writes to `notification_preferences` and is respected by the corresponding edge functions / push scheduler.
+- Verify the bell routes correctly and marks-as-read on open.
 
-## 3. Notifications become actionable
+## 7. Progress page clarity (image 5)
+"Mood chart" and "Growth timeline" are unlabeled/confusing.
+- Add a one-line caption under each: Mood chart → "Daily mood scores over the selected range (1 low — 10 high)". Growth timeline → short legend explaining bar colors (green = improving, amber = steady, red = struggling).
+- Add axis labels (dates on X, 1–10 on Y) and a small legend key.
 
-Both sides currently just deep-link to the console. Change to inline view + actions:
+## 8. Today's Focus "write down" actions route wrong
+Any action whose verb/kind is `write`, `journal`, `reflect`, or contains "write down" currently opens Check-in history.
+- Route these to `/journal/new?prompt=<encoded>` instead. Keep check-in routing only for explicit `check_in` action kinds.
 
-- **Therapist** notification for new session request:
-  - Notification row already exists. Add `SessionRequestSheet` opened by clicking the bell item — shows requester name, message, proposed slots, Accept / Decline buttons (uses existing `respond-session-request`).
-  - Route change in `useMessageNotifications` / `NotificationsView`: instead of `navigate('/therapist?tab=requests')`, open the sheet with the request preloaded.
-- **Client** notification for accepted/declined/cancelled: opens a small sheet with next-step CTA (connect link on accept, message on decline). No console redirect needed.
+## 9. "Thera wants to ask you something" — auto-start conversation
+Tapping "Talk to Thera" opens `/support-chat?from=thera_opener&ref=…`, but Thera doesn't always speak first (image 6 shows the card).
+- Confirm `SupportChat` primes the opener as an assistant message on mount when `from=thera_opener` is present, regardless of chat history state. Fix the guard that skips priming for returning users.
 
-## 4. Database migration
+## 10. Responsive fit on PC / tablet
+Several client screens use `max-w-*` centering on a cream background, leaving unused space and, on some cards, causing overflow/freeze on click.
+- Audit Dashboard, Progress, Reflections, Journal, Profile, Settings, Support Chat: ensure each uses the existing `DesktopShell` (sidebar + main + optional rail) on `lg+` and fills the viewport without horizontal overflow.
+- Fix cards/buttons that appear unresponsive on click (likely stale/blocked pointer handlers behind an invisible overlay — inspect z-index / `pointer-events` on shell wrappers). Sweep the known offenders: Today's Focus CTAs, Between-session support tiles, Quick action hub cards, Sidebar links.
 
-```text
-- profiles.therapist_available default true; backfill null/false-for-new set to true
-- profiles: add therapist_how_i_work text, therapist_modalities text[] default '{}', therapist_fees_note text
-- mirror _pending columns for the 3 new fields (extends existing verification system)
-- public_session_requests: allow requester to UPDATE status -> 'cancelled' via RLS (self only, status='new')
-- therapist_profiles_public view/policy: filter therapist_available = true
-```
-
-## 5. Files touched
-
-- `src/components/therapist/TherapistProfileView.tsx` — restructure to edit/save + delete section + availability grid
-- `src/components/therapist/SessionRequestSheet.tsx` — new
-- `src/components/therapist/TherapistNotificationsView.tsx` — open sheet on click
-- `src/pages/TherapistProfilePage.tsx` + `components/marketplace/TherapistProfile.tsx` — new sections + cancel-request button
-- `src/hooks/useTherapistMarketplace.ts` — filter `therapist_available = true`
-- `src/hooks/useMessageNotifications.ts` — inline handler for request notifications
-- New edge function `cancel-session-request`
-- New migration for schema + defaults + RLS
+## Technical notes
+- Files likely touched: `TherapistBottomNav.tsx` (+ new `TherapistMoreSheet.tsx`), `AuthenticatedRedirect.tsx`, `YourPathTodayCard.tsx`, dashboard skeletons, `Pricing.tsx` / therapist billing view, `src/pages/Settings.tsx` (client), `NotificationPreferencesCard.tsx`, theme provider hookup, `Progress.tsx` chart components, focus-action router in `useFocusActionPlan`, `SupportChat.tsx` primeFromContext, `DesktopShell.tsx` wrappers.
+- No schema changes required.
+- Verify with typecheck + Playwright screenshots at 393px, 820px, 1440px for Dashboard, Progress, Settings, Therapist workspace.
 
 ## Out of scope
-
-- Redesigning the notifications bell UI itself
-- Changing credential verification flow (stays admin-approved)
-- Reviews write flow (already exists via `therapist_reviews`)
-
-Confirm and I'll build it.
+Any new feature, redesign of visual language, or backend model changes beyond wiring the existing notification toggles to their edge functions.

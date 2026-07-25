@@ -17,6 +17,20 @@ export interface FocusRecommendation {
   focus_date: string;
 }
 
+/**
+ * Ensure "write / journal / reflect" style actions always open the
+ * journal composer rather than the check-in history page.
+ */
+function remapRoute(rec: FocusRecommendation): FocusRecommendation {
+  const hay = `${rec.title ?? ""} ${rec.body ?? ""} ${rec.category ?? ""}`.toLowerCase();
+  const looksLikeWriting = /(write|writing|journal|reflect|note it|note down|jot)/.test(hay);
+  const bad = !rec.route || /check-?in\/history|checkin\/history|\/history/i.test(rec.route);
+  if (looksLikeWriting && bad) {
+    return { ...rec, route: "/journal/new" };
+  }
+  return rec;
+}
+
 interface State {
   data: FocusRecommendation[];
   loading: boolean;
@@ -26,9 +40,9 @@ interface State {
 const SLOT_ORDER: FocusSlot[] = ["right_now", "later_today", "this_afternoon", "tonight"];
 
 function sortRecs(rows: FocusRecommendation[]): FocusRecommendation[] {
-  return [...rows].sort(
-    (a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot),
-  );
+  return [...rows]
+    .map(remapRoute)
+    .sort((a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot));
 }
 
 function todayISO() {

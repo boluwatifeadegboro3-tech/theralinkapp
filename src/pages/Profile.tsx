@@ -184,6 +184,17 @@ export default function Profile() {
   const handlePreferenceChange = (key: keyof UserPreferences, value: boolean | string) => {
     setPreferences(prev => ({ ...prev, [key]: value }));
     setHasChanges(true);
+    // Autosave: no explicit Save button in client settings anymore.
+    if (!user) return;
+    const patch: Record<string, any> = { user_id: user.id, [key]: value };
+    supabase
+      .from('user_preferences')
+      .upsert(patch as any, { onConflict: 'user_id' })
+      .then(({ error }) => {
+        if (error) {
+          toast({ title: 'Could not save', description: error.message, variant: 'destructive' });
+        }
+      });
   };
 
   const handleSave = async () => {
@@ -529,16 +540,7 @@ export default function Profile() {
             </CardContent>
           </Card>}
 
-          {/* Save Button */}
-          <Button 
-            variant="hero" 
-            className="w-full" 
-            onClick={handleSave}
-            disabled={loading || !hasChanges}
-          >
-            <Save className="h-4 w-4" />
-            {loading ? t('settings:saving') : t('settings:save')}
-          </Button>
+          {/* Save button removed — client settings autosave on change. */}
 
           {/* Achievements Section — Profile only (progress belongs with identity). */}
           {!isSettingsPage && <AchievementsList showAll={true} />}
