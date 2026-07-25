@@ -387,7 +387,13 @@ export default function Growth() {
         {/* Phase 4: Thera's weekly discoveries + personal growth timeline */}
         <WeeklyDiscoveriesCard />
         <MentalTwinTrends />
-        <GrowthTimeline days={60} />
+        <div className="rounded-2xl p-5" style={{ background: '#fff', border: '1px solid #ece9e0' }}>
+          <p className="text-[13px] font-medium" style={{ color: INK }}>Your growth timeline</p>
+          <p className="text-[11.5px] leading-snug mt-1 mb-4" style={{ color: INK_SOFT }}>
+            A running record of the milestones Theralink has noticed — check-ins, reflections, streaks, and moments you marked as meaningful.
+          </p>
+          <GrowthTimeline days={60} />
+        </div>
         </div>
       </main>
       <MobileBottomNav />
