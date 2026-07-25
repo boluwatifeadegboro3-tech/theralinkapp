@@ -184,6 +184,17 @@ export default function Profile() {
   const handlePreferenceChange = (key: keyof UserPreferences, value: boolean | string) => {
     setPreferences(prev => ({ ...prev, [key]: value }));
     setHasChanges(true);
+    // Autosave: no explicit Save button in client settings anymore.
+    if (!user) return;
+    const patch: Record<string, any> = { user_id: user.id, [key]: value };
+    supabase
+      .from('user_preferences')
+      .upsert(patch, { onConflict: 'user_id' })
+      .then(({ error }) => {
+        if (error) {
+          toast({ title: 'Could not save', description: error.message, variant: 'destructive' });
+        }
+      });
   };
 
   const handleSave = async () => {
