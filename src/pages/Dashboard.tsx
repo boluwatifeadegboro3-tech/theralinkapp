@@ -194,13 +194,17 @@ export default function Dashboard() {
             </>
           }
         >
-          <div className="w-full px-5 md:px-10 lg:px-0 pt-3 pb-8 max-w-3xl xl:max-w-none">
+          <div className="w-full px-5 md:px-10 lg:px-0 pt-3 pb-4 md:pb-8 max-w-3xl xl:max-w-none">
             <div className="space-y-5 min-w-0">
-              <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
+              <PageErrorBoundary>
+                <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
+              </PageErrorBoundary>
 
               <div className="space-y-2">
                 <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
-                <NextSessionPill className="w-full" />
+                <PageErrorBoundary>
+                  <NextSessionPill className="w-full" />
+                </PageErrorBoundary>
                 {user && (
                   <PageErrorBoundary>
                     <PendingInvitationsCard />
@@ -212,50 +216,68 @@ export default function Dashboard() {
                     <TherapistConnectionBanner userId={user.id} />
                   </PageErrorBoundary>
                 )}
-                
-                <YourPathTodayCard />
+
+                <PageErrorBoundary>
+                  <YourPathTodayCard />
+                </PageErrorBoundary>
               </div>
 
-              <SavedPathCard />
+              <PageErrorBoundary>
+                <SavedPathCard />
+              </PageErrorBoundary>
 
-              <MyTherapistCard />
-
-              
-
-              
+              <PageErrorBoundary>
+                <MyTherapistCard />
+              </PageErrorBoundary>
 
               <div className="space-y-2">
                 <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you're in crisis</p>
-                <EmergencyRegulationButton variant="inline" />
+                <PageErrorBoundary>
+                  <EmergencyRegulationButton variant="inline" />
+                </PageErrorBoundary>
               </div>
 
-              <RightNowSection />
+              <PageErrorBoundary>
+                <RightNowSection />
+              </PageErrorBoundary>
 
               {/* Between-sessions support cluster: notice sits with the support tools. */}
               <div className="space-y-3">
-                <TheraOpenerCard />
-                <TheraProactiveNudge />
-                <TheralinkNoticeCard />
-                <BetweenSessionGrid />
+                <PageErrorBoundary>
+                  <TheraOpenerCard />
+                </PageErrorBoundary>
+                <PageErrorBoundary>
+                  <TheraProactiveNudge />
+                </PageErrorBoundary>
+                <PageErrorBoundary>
+                  <TheralinkNoticeCard />
+                </PageErrorBoundary>
+                <PageErrorBoundary>
+                  <BetweenSessionGrid />
+                </PageErrorBoundary>
               </div>
 
               {/* Secondary content shown inline on viewports without the right rail (<xl) */}
               <div className="xl:hidden space-y-3">
-                <TherapistSuggestionCard />
+                <PageErrorBoundary>
+                  <TherapistSuggestionCard />
+                </PageErrorBoundary>
               </div>
 
-              <div
-                className="rounded-[20px] p-6 text-center"
-                style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0ece0 100%)' }}
-              >
-                <p className="eyebrow mb-3" style={{ color: '#4a7c6a' }}>Daily reflection</p>
-                <p
-                  className={`font-display italic text-xl md:text-2xl leading-snug transition-opacity ${reflectionLoading ? 'opacity-60' : 'opacity-100'}`}
-                  style={{ color: '#b8975a' }}
+              <PageErrorBoundary>
+                <div
+                  className="rounded-[20px] p-6 text-center"
+                  style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0ece0 100%)' }}
                 >
-                  "{dailyReflection}"
-                </p>
-              </div>
+                  <p className="eyebrow mb-3" style={{ color: '#4a7c6a' }}>Daily reflection</p>
+                  <p
+                    className={`font-display italic text-xl md:text-2xl leading-snug transition-opacity ${reflectionLoading ? 'opacity-60' : 'opacity-100'}`}
+                    style={{ color: '#b8975a' }}
+                  >
+                    "{dailyReflection}"
+                  </p>
+                </div>
+              </PageErrorBoundary>
             </div>
           </div>
         </DesktopShell>
