@@ -252,10 +252,11 @@ export function SupportChatContainer() {
             <div className="flex items-center gap-2.5">
               <img
                 src={theralinkLogo}
-                alt="Theralink"
+                alt="Thera"
                 width={22}
                 height={22}
                 className="w-5 h-5 object-contain opacity-80"
+
               />
               <span className="text-sm font-medium tracking-tight text-foreground">Thera</span>
             </div>
