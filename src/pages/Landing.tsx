@@ -84,7 +84,7 @@ export default function Landing() {
     <div className="landing-theme min-h-screen flex flex-col">
       {/* ── Sticky Nav ── */}
       <nav
-        className="landing-nav sticky left-0 right-0 z-50 h-16 px-6 md:px-12 flex items-center justify-between transform-gpu will-change-transform"
+        className="landing-nav sticky left-0 right-0 z-50 h-16 px-6 md:px-12 flex items-center justify-between"
         style={{
           top: 0,
           background: 'var(--ll-cream)',

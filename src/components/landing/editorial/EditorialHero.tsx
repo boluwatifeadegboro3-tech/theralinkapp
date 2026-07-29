@@ -153,8 +153,8 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             style={{ color: 'var(--ll-ink-muted)', animationDelay: '0.55s' }}
           >
             {audience === 'therapist'
-              ? 'Free to start · No credit card · UK-based platform'
-              : "It's free · No credit card · UK-based"}
+              ? 'Free to start · No credit card · Used by practitioners worldwide'
+              : "It's free · No credit card · Available worldwide"}
           </p>
 
           {/* Mobile preview */}

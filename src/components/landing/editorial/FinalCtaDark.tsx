@@ -36,7 +36,7 @@ export function FinalCtaDark() {
           <Link to="/auth">For therapists →</Link>
         </Button>
         <p className="mt-4 text-[12px]" style={{ color: 'rgba(247,244,239,0.3)' }}>
-          Free to start · No credit card · UK-based platform
+          Free to start · No credit card · Used by practitioners worldwide
         </p>
       </div>
     </section>

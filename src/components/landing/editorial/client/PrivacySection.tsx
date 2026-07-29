@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 const ITEMS = [
   {
     key: '1',
-    fallback: 'Encrypted and stored in the UK.',
+    fallback: 'Encrypted and UK-hosted. Available to clients and therapists internationally.',
   },
   {
     key: '2',

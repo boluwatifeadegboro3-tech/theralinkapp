@@ -28,7 +28,8 @@ export function DashboardHeader({
 
   return (
     <header
-      className="border-b border-card-border bg-background sticky top-0 z-40 h-16 transform-gpu will-change-transform"
+      className="border-b border-card-border bg-background sticky top-0 z-40 h-16"
+      style={{ contain: 'paint' }}
       role="banner"
     >
       <div className="w-full h-full max-w-screen-2xl mx-auto px-5 flex items-center justify-between">
