@@ -99,7 +99,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
           >
             {audience === 'client'
               ? "Whether you're feeling overwhelmed, lost, or simply looking after yourself, Theralink is here to support your journey."
-              : 'Run and grow your practice. Clear the admin desk. Support your clients between sessions.'}
+              : 'One place to run your practice, understand client progress, and support people between sessions.'}
 
           </p>
 
@@ -110,7 +110,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
           >
             {audience === 'client'
               ? "For the days that feel heavy. The thoughts that won't settle. The moments you just need somewhere to land. Theralink is a private space to check in, reflect, and find your way through what you're carrying. one small moment at a time."
-              : 'Theralink handles bookings, notes, and client management end to end. and adds something no other practice tool has: a quiet, secure layer that supports your clients in the days between sessions, so you walk in already knowing.'}
+              : 'Theralink combines your therapist console, client context, everyday support tools, session prep, and discoverability. Clients can use support privately, connect with you directly, or discover verified therapists when they need care.'}
           </p>
 
           {/* CTA */}
@@ -119,11 +119,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             style={{ animationDelay: '0.45s' }}
             id="hero-cta"
           >
-            <Button
-              asChild
-              className="h-12 rounded-full px-7 text-[14px] font-medium hover:-translate-y-0.5 transition-all"
-              style={{ background: 'var(--ll-ink)', color: '#f7f4ef' }}
-            >
+            <Button asChild className="h-12 rounded-full px-7 text-[14px] font-medium hover:-translate-y-0.5 transition-all bg-foreground text-background hover:bg-foreground/90">
               <Link
                 to="/auth?mode=signup"
                 onClick={() => {
@@ -136,9 +132,18 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                   } catch {}
                 }}
               >
-                {audience === 'therapist' ? 'I’m a therapist →' : "I'm here for my wellbeing →"}
+                {audience === 'therapist' ? 'Start as a therapist →' : "I'm here for my wellbeing →"}
               </Link>
             </Button>
+            {audience === 'client' && (
+              <Link
+                to="/therapists"
+                className="text-[13px] underline-offset-4 hover:underline"
+                style={{ color: 'var(--ll-sage)' }}
+              >
+                Find a therapist on Theralink
+              </Link>
+            )}
             <Link
               to="/auth?mode=signin"
               className="text-[13px] underline-offset-4 hover:underline"

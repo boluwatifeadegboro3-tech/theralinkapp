@@ -1,33 +1,33 @@
 const FEATURES = [
   {
     icon: '📅',
-    title: 'Bookings, appointments, and client management',
-    body: 'All in one place. your calendar, your caseload, the whole picture.',
+    title: 'Know what happened between sessions',
+    body: 'See check-ins, reflections, risk signals, and engagement patterns before the next appointment.',
   },
   {
     icon: '✍️',
-    title: 'Quiet notes and tracking',
-    body: 'They handle themselves in the background, organised and findable when you need them.',
+    title: 'Spend less time catching up',
+    body: 'Pre-session digests give you the clinical thread quickly, without asking clients to repeat everything.',
   },
   {
     icon: '📋',
-    title: 'A short summary before each session',
-    body: 'So the first ten minutes go into the work, not the catching up.',
+    title: 'Offer everyday support safely',
+    body: 'Clients get structured check-ins, journaling, grounding tools, and Thera support while clinical responsibility stays with you.',
   },
   {
-    icon: '🌙',
-    title: 'Quiet Mode protects your boundaries',
-    body: 'Nothing reaches you outside the window you set.',
+    icon: '🔎',
+    title: 'Be discoverable when you choose',
+    body: 'Verified therapists can appear in Find a Therapist, with control over availability and accepted client locations.',
   },
   {
     icon: '🚨',
-    title: 'Safeguarding flags break through when they need to',
-    body: 'Clinical risk never gets missed.',
+    title: 'Prioritise the clients who need attention',
+    body: 'Mood decline, inactivity, and risk indicators are surfaced so outreach is easier to plan.',
   },
   {
-    icon: '🩺',
-    title: 'Clinical responsibility stays with you',
-    body: 'Always. Theralink supports your work. never replaces it.',
+    icon: '🌍',
+    title: 'Built for international practice',
+    body: 'Therapists can join from outside the UK and state exactly where they are able to accept clients.',
   },
 ];
 
@@ -43,21 +43,20 @@ export function FeaturesGrid() {
           className="text-[11px] font-medium tracking-[0.18em] uppercase mb-4"
           style={{ color: 'var(--ll-sage)' }}
         >
-          For practitioners
+          Why therapists use Theralink
         </div>
         <h2
           className="font-display text-[36px] md:text-[52px] leading-[1.15] mb-6"
           style={{ color: 'var(--ll-ink)' }}
         >
-          A modern practice runs on more than{' '}
-          <em style={{ color: 'var(--ll-sage)' }}>calendars and notes</em>.
+          Make the work between sessions{' '}
+          <em style={{ color: 'var(--ll-sage)' }}>visible, useful, and safe</em>.
         </h2>
         <p
           className="text-[17px] leading-[1.75] font-light max-w-[680px] mb-14"
           style={{ color: 'var(--ll-ink-light)' }}
         >
-          Theralink brings the whole thing together. and gives you the layer between sessions
-          you've never had.
+          Theralink is not just a directory or client app. It is a practice system that helps therapists manage clients, prepare better sessions, and offer structured everyday support.
         </p>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">

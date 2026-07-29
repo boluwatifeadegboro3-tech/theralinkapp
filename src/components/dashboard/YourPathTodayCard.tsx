@@ -139,6 +139,11 @@ function CarryingStage({
       const customs = selected.has('other') && customText.trim()
         ? [customText.trim().slice(0, 80)]
         : [];
+      const eventDetail = {
+        customText: customs[0],
+        lifeExperienceIds: experienceIds,
+        customEntries: customs,
+      };
 
       const { error } = await supabase
         .from('profiles')
@@ -151,21 +156,33 @@ function CarryingStage({
         .eq('id', user.id);
       if (error) throw error;
 
-      // Fire-and-forget: regenerate today's focus + action plan so the path
-      // stage shows fresh content reflecting the updated carrying tags
-      // (including any free-text "Something else" the user typed).
-      supabase.functions
-        .invoke('generate-todays-focus', { body: { force: true } })
-        .catch(() => { /* hook will retry on mount */ });
+      // Regenerate before switching stages so the path opens with actions
+      // shaped around the new carrying tags, not yesterday's cached plan.
+      await Promise.allSettled([
+        supabase.functions.invoke('generate-todays-focus', {
+          body: {
+            force: true,
+            preserve_header: false,
+            life_experiences: experienceIds,
+            custom_focus_areas: customs,
+          },
+        }),
+        supabase.functions.invoke('generate-focus-plan', {
+          body: {
+            force: true,
+            custom_text: customs[0],
+            life_experiences: experienceIds,
+            custom_focus_areas: customs,
+          },
+        }),
+      ]);
       // Refresh the shared intelligence profile so downstream surfaces see
       // the updated carrying snapshot immediately.
       supabase.functions
         .invoke('update-intelligence-profile', { body: {} })
         .catch(() => {});
       try {
-        window.dispatchEvent(
-          new CustomEvent('theralink:life-context-saved', { detail: { customText: customs[0] } }),
-        );
+        window.dispatchEvent(new CustomEvent('theralink:life-context-saved', { detail: eventDetail }));
       } catch {}
 
 
@@ -263,7 +280,7 @@ const SLOT_ORDER: FocusSlot[] = ['right_now', 'later_today', 'this_afternoon', '
 
 function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const navigate = useNavigate();
-  const { focus, loading: focusLoading } = useTodaysDailyFocus();
+  const { focus, loading: focusLoading, refresh: refreshDailyFocus } = useTodaysDailyFocus();
   const { data: recs, loading: recsLoading, generating, complete, regeneratePlan } = useFocusActionPlan();
   const { ids: carryingIds, customEntries: carryingCustom } = useFocusAreas();
   const { therapistClientId, hasTherapist } = useLinkedTherapist();
@@ -272,8 +289,17 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   // re-shape today's plan around the freshest signals.
   useEffect(() => {
     const handler = (e: Event) => {
-      const customText = (e as CustomEvent)?.detail?.customText as string | undefined;
-      void regeneratePlan(customText ? { customText } : undefined);
+      const detail = (e as CustomEvent)?.detail ?? {};
+      const customText = detail.customText as string | undefined;
+      void regeneratePlan({
+        customText,
+        lifeExperienceIds: Array.isArray(detail.lifeExperienceIds) ? detail.lifeExperienceIds : undefined,
+        customEntries: Array.isArray(detail.customEntries) ? detail.customEntries : undefined,
+      });
+      void refreshDailyFocus({
+        lifeExperienceIds: Array.isArray(detail.lifeExperienceIds) ? detail.lifeExperienceIds : undefined,
+        customEntries: Array.isArray(detail.customEntries) ? detail.customEntries : undefined,
+      });
     };
     window.addEventListener('theralink:check-in-saved', handler);
     window.addEventListener('theralink:life-context-saved', handler);
@@ -281,7 +307,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       window.removeEventListener('theralink:check-in-saved', handler);
       window.removeEventListener('theralink:life-context-saved', handler);
     };
-  }, [regeneratePlan]);
+  }, [regeneratePlan, refreshDailyFocus]);
 
 
   const carryingLabels = useMemo(() => {

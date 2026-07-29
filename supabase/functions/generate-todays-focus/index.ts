@@ -662,6 +662,12 @@ Deno.serve(async (req) => {
     const force = body?.force === true;
     const preserveHeader = body?.preserve_header === true;
     const preserveCompleted = body?.preserve_completed !== false;
+    const bodyLifeExperiences: string[] | null = Array.isArray(body?.life_experiences)
+      ? body.life_experiences.map((v: unknown) => String(v).trim()).filter(Boolean).slice(0, 20)
+      : null;
+    const bodyCustomFocusAreas: string[] | null = Array.isArray(body?.custom_focus_areas)
+      ? body.custom_focus_areas.map((v: unknown) => String(v).trim()).filter(Boolean).slice(0, 5)
+      : null;
     const incomingCompletionsRaw = Array.isArray(body?.completed_slots) ? body.completed_slots : [];
     const incomingCompletions: Completion[] = incomingCompletionsRaw
       .map((c: any): Completion | null => {
@@ -840,7 +846,7 @@ Deno.serve(async (req) => {
 
     // Life context frame.
     const lifeExperiences: string[] = [];
-    const le = profile?.life_experiences;
+    const le = bodyLifeExperiences ?? profile?.life_experiences;
     if (Array.isArray(le)) {
       for (const g of le) {
         if (typeof g === "string") lifeExperiences.push(g);
@@ -864,8 +870,10 @@ Deno.serve(async (req) => {
           return [];
         })
       : [];
-    const customAreas = (profile?.custom_focus_areas as string[] | null) ?? [];
-    const focusAreas = [...new Set([...lifeExperiences, ...onboardingGoals])];
+    const customAreas = bodyCustomFocusAreas ?? ((profile?.custom_focus_areas as string[] | null) ?? []);
+    const focusAreas = bodyLifeExperiences
+      ? [...new Set(lifeExperiences)]
+      : [...new Set([...lifeExperiences, ...onboardingGoals])];
     const frame: LifeFrame = detectFrame(focusAreas, customAreas);
 
     // Thera memory + intelligence

@@ -2607,6 +2607,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          accepted_client_countries: string[]
           accepting_new_clients: boolean | null
           accessibility_info: string | null
           accessibility_notes: string | null
@@ -2631,6 +2632,7 @@ export type Database = {
           boundaries_public_note: string | null
           calendar_preferences: string | null
           cancellation_policy: string | null
+          client_location_note: string | null
           coping_patterns: string[] | null
           country: string | null
           created_at: string | null
@@ -2805,6 +2807,7 @@ export type Database = {
           years_licensed: number | null
         }
         Insert: {
+          accepted_client_countries?: string[]
           accepting_new_clients?: boolean | null
           accessibility_info?: string | null
           accessibility_notes?: string | null
@@ -2829,6 +2832,7 @@ export type Database = {
           boundaries_public_note?: string | null
           calendar_preferences?: string | null
           cancellation_policy?: string | null
+          client_location_note?: string | null
           coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
@@ -3003,6 +3007,7 @@ export type Database = {
           years_licensed?: number | null
         }
         Update: {
+          accepted_client_countries?: string[]
           accepting_new_clients?: boolean | null
           accessibility_info?: string | null
           accessibility_notes?: string | null
@@ -3027,6 +3032,7 @@ export type Database = {
           boundaries_public_note?: string | null
           calendar_preferences?: string | null
           cancellation_policy?: string | null
+          client_location_note?: string | null
           coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
@@ -6804,9 +6810,11 @@ export type Database = {
       get_discoverable_therapists: {
         Args: never
         Returns: {
+          accepted_client_countries: string[]
           accreditation_body: string
           accreditation_number: string
           availability_windows: Json
+          client_location_note: string
           id: string
           intro_video_url: string
           nickname: string

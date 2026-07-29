@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { UserCircle, Stethoscope, CalendarClock, Sparkles, Loader2, Trash2 } from 'lucide-react';
+import { UserCircle, Stethoscope, CalendarClock, Sparkles, Loader2, Trash2, Globe } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -132,6 +132,8 @@ export function TherapistProfileView({ activeClients = [] }: { activeClients?: C
       public_years_experience: profile.public_years_experience ?? null,
       public_city: profile.public_city ?? null,
       public_country: profile.public_country ?? null,
+      accepted_client_countries: toArr(profile.accepted_client_countries),
+      client_location_note: profile.client_location_note?.trim() || null,
     });
 
   const toggleAvailable = async (v: boolean) => {
@@ -351,6 +353,27 @@ export function TherapistProfileView({ activeClients = [] }: { activeClients?: C
               <Label className="text-xs">Country</Label>
               <Input value={profile.public_country || ''} onChange={(e) => set('public_country', e.target.value)} placeholder="United Kingdom" />
             </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs flex items-center gap-1.5"><Globe className="h-3.5 w-3.5" /> Countries / regions where you accept clients</Label>
+            <Textarea
+              rows={3}
+              value={(profile.accepted_client_countries || []).join('\n')}
+              onChange={(e) => set('accepted_client_countries', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))}
+              placeholder={'United Kingdom\nIreland\nUnited States\nWorldwide online'}
+            />
+            <p className="text-xs text-muted-foreground">Clients will see this on your public profile and can filter by country.</p>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label className="text-xs">Client location note</Label>
+            <Textarea
+              rows={2}
+              value={profile.client_location_note || ''}
+              onChange={(e) => set('client_location_note', e.target.value)}
+              placeholder="e.g. I work online with adults in the UK and Ireland, and internationally where local rules allow."
+            />
           </div>
 
           <div className="space-y-1.5">

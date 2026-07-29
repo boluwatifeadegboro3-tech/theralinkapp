@@ -173,6 +173,8 @@ export function useTodaysDailyFocus() {
       force?: boolean;
       preserveHeader?: boolean;
       silent?: boolean;
+      lifeExperienceIds?: string[];
+      customEntries?: string[];
       completedSlots?: Array<{ slot: FocusSlotKey; tool_used: string; note?: string }>;
     } = {}) => {
       if (!user?.id) {
@@ -232,6 +234,8 @@ export function useTodaysDailyFocus() {
               force: opts.force || stale,
               preserve_header: !!opts.preserveHeader,
               preserve_completed: true,
+              life_experiences: opts.lifeExperienceIds,
+              custom_focus_areas: opts.customEntries,
               completed_slots: opts.completedSlots ?? [],
             },
           });
@@ -290,7 +294,16 @@ export function useTodaysDailyFocus() {
   // saved. Refresh silently so the card cross-fades to new steps without a
   // shimmer.
   useEffect(() => {
-    const handler = () => void load({ force: true, preserveHeader: true, silent: true });
+    const handler = (event: Event) => {
+      const detail = (event as CustomEvent)?.detail ?? {};
+      void load({
+        force: true,
+        preserveHeader: true,
+        silent: true,
+        lifeExperienceIds: Array.isArray(detail.lifeExperienceIds) ? detail.lifeExperienceIds : undefined,
+        customEntries: Array.isArray(detail.customEntries) ? detail.customEntries : undefined,
+      });
+    };
     if (typeof window !== 'undefined') {
       const events = [
         'theralink:checkin-saved',
@@ -332,7 +345,8 @@ export function useTodaysDailyFocus() {
   return {
     focus,
     loading,
-    refresh: () => load({ force: true }),
+    refresh: (opts?: { lifeExperienceIds?: string[]; customEntries?: string[] }) =>
+      load({ force: true, lifeExperienceIds: opts?.lifeExperienceIds, customEntries: opts?.customEntries }),
     refreshFromCheckin: () => load({ force: true, preserveHeader: true, silent: true }),
     completeStep,
   };

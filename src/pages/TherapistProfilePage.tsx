@@ -226,6 +226,7 @@ export default function TherapistProfilePage() {
   const styleWords = t.public_style_descriptors || [];
   const goodFit = t.public_good_fit_if || [];
   const qualifications = t.public_qualifications || [];
+  const acceptedCountries = t.accepted_client_countries || [];
   const sessionFormats = t.session_formats || (t.public_session_format ? [
     t.public_session_format === 'in_person' ? 'In person'
       : t.public_session_format === 'online' ? 'Online'
@@ -353,6 +354,9 @@ export default function TherapistProfilePage() {
                       ) : null}
                       {location && (
                         <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" /> {location}</span>
+                      )}
+                      {acceptedCountries.length > 0 && (
+                        <span className="inline-flex items-center gap-1"><Globe className="h-3.5 w-3.5" /> Works with clients in {acceptedCountries.slice(0, 2).join(', ')}{acceptedCountries.length > 2 ? ` +${acceptedCountries.length - 2}` : ''}</span>
                       )}
                       {languages.length > 0 && (
                         <span className="inline-flex items-center gap-1"><LanguagesIcon className="h-3.5 w-3.5" /> {languages.slice(0, 2).join(', ')}{languages.length > 2 ? ` +${languages.length - 2}` : ''}</span>
@@ -508,6 +512,20 @@ export default function TherapistProfilePage() {
                   <div><span className="text-muted-foreground">Response time</span><div className="font-medium"><ResponseTimeText hours={t.response_time_hours} /></div></div>
                 ) : null}
               </div>
+
+              {(acceptedCountries.length > 0 || t.client_location_note) && (
+                <div className="mt-4 rounded-lg border border-border bg-muted/30 p-3">
+                  <div className="text-xs font-medium text-foreground flex items-center gap-1.5 mb-1">
+                    <Globe className="h-3.5 w-3.5 text-primary" /> Client locations accepted
+                  </div>
+                  {acceptedCountries.length > 0 && (
+                    <p className="text-sm text-muted-foreground">{acceptedCountries.join(', ')}</p>
+                  )}
+                  {t.client_location_note && (
+                    <p className="text-xs text-muted-foreground mt-1 whitespace-pre-line">{t.client_location_note}</p>
+                  )}
+                </div>
+              )}
 
               {t.availability_windows && Object.keys(t.availability_windows).length > 0 && (
                 <div className="mt-4">

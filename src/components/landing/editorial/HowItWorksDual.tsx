@@ -1,19 +1,19 @@
 import { useTranslation } from 'react-i18next';
 
 const THERAPIST_ITEMS = [
-  'Client progress dashboard across your full caseload',
-  'Session prep digest generated automatically',
-  'Structured notes and session history in one place',
-  'Alerts when a client flags high stress or low mood',
-  'Exportable progress records for reviews and referrals',
+  'Apply and complete verification from any supported country',
+  'Set where you accept clients and whether you are taking new requests',
+  'Invite existing clients or let new clients request a connection',
+  'Review session prep, mood changes, and engagement signals',
+  'Keep everyday support separate from emergency or clinical responsibility',
 ];
 
 const CLIENT_ITEMS = [
-  'Quick mood and stress check ins between sessions',
-  'Private reflection space. safe and confidential',
-  'Feeling tags to track patterns over time',
-  'Continuity so nothing important gets forgotten',
-  'Feeling heard even outside the therapy room',
+  'Use private wellbeing tools with or without a therapist',
+  'Find verified therapists who match location, format, and focus area',
+  'Send a connection request directly from a therapist profile',
+  'Cancel requests or disconnect when needed',
+  'Choose what context is shared with a connected therapist',
 ];
 
 function CheckList({
@@ -68,13 +68,13 @@ export function HowItWorksDual() {
           className="text-[11px] font-medium tracking-[0.12em] uppercase mb-4"
           style={{ color: 'var(--ll-sage)' }}
         >
-          {t('how.editorialEyebrow', 'How Theralink Works')}
+          {t('how.editorialEyebrow', 'How it works')}
         </div>
         <h2
           className="font-display text-[36px] md:text-[52px] leading-[1.15] mb-6"
           style={{ color: 'var(--ll-ink)' }}
         >
-          {t('how.editorialHeadlineA', 'How Theralink Works')}
+          {t('how.editorialHeadlineA', 'Two clear paths, one connected platform')}
         </h2>
         <p
           className="text-[15px] md:text-[17px] leading-[1.6] mb-14 max-w-[680px]"
@@ -82,7 +82,7 @@ export function HowItWorksDual() {
         >
           {t(
             'how.editorialSubhead',
-            'One platform, two clear paths. a private refuge for individuals and a high-performance practice system for therapists.',
+            'Existing client support and therapist discovery are separate by design. Clients can use Theralink privately, connect to their own therapist, or find a verified therapist when they are ready.',
           )}
         </p>
 
@@ -106,12 +106,12 @@ export function HowItWorksDual() {
               ◎ {t('how.therapist.badge', 'For Therapists')}
             </div>
             <h3 className="font-display text-[28px] leading-[1.2] mb-4" style={{ color: 'var(--ll-ink)' }}>
-              {t('how.therapist.title', 'Walk into every session already knowing')}
+              {t('how.therapist.title', 'For therapists: run the practice and support the gap')}
             </h3>
             <p className="text-[14px] leading-[1.8] mb-6" style={{ color: 'var(--ll-ink-light)' }}>
               {t(
                 'how.therapist.body',
-                'Before each appointment, Theralink surfaces a plain-English digest of how your client has been doing. mood trends, recurring feelings, and anything worth exploring. No prep needed.',
+                'Theralink helps you manage a caseload, support clients between sessions, and stay visible to new clients without losing control of who you work with or where you practise.',
               )}
             </p>
             <CheckList
@@ -142,12 +142,12 @@ export function HowItWorksDual() {
               ◇ {t('how.client.badge', 'For Individuals')}
             </div>
             <h3 className="font-display text-[28px] leading-[1.2] mb-4" style={{ color: 'var(--ll-ink)' }}>
-              {t('how.client.title', "Support that doesn't stop between sessions")}
+              {t('how.client.title', 'For clients: support first, discovery when needed')}
             </h3>
             <p className="text-[14px] leading-[1.8] mb-6" style={{ color: 'var(--ll-ink-light)' }}>
               {t(
                 'how.client.body',
-                'Clients get a private, simple space to check in whenever they need it. logging how they feel, what\'s been hard, what\'s helped. It takes two minutes and makes every session more useful.',
+                'People can use Theralink for private daily support without choosing a therapist. If they want care, Find a Therapist helps them request a verified professional directly.',
               )}
             </p>
             <CheckList

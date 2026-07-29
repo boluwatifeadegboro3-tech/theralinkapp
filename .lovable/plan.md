@@ -1,56 +1,50 @@
-## 1. Today's Focus info popover — fit the screen, say less
+## Plan
 
-The popover currently overflows the top of the viewport on mobile (screenshot 1).
+### 1. Stop the mobile header vibration
+- Replace the dashboard header’s sticky positioning with a fixed, viewport-stable header on mobile.
+- Add matching top padding to the dashboard shell/content so nothing hides underneath it.
+- Keep desktop/tablet layout aligned with the existing sidebar/header structure.
+- Remove remaining inline hardcoded menu button colours in the header and use theme tokens/classes instead.
 
-- Cap it to the viewport: width `min(20rem, calc(100vw - 2rem))`, `max-height: 70vh` with internal scroll, `side="bottom"`, `collisionPadding`, and `avoidCollisions` so it never runs off the top.
-- Cut the copy roughly in half:
-  - What it is: "Your personalised plan for today."
-  - What it does: "Four small actions — right now, later today, this afternoon, tonight."
-  - When to use it: "Open it each morning and tick actions off."
-- Drop the bullet list (now folded into one line) so the card is 3 short rows.
+### 2. Make Today’s Focus update when “what I’m carrying” changes
+- Update the save flow so after the user changes Carrying tags, the app waits for the new focus plan generation instead of firing it in the background and immediately showing stale data.
+- Pass the selected carrying labels/IDs directly into the regeneration request so the backend does not depend only on a delayed profile read.
+- Make the action list visibly enter a generating state, then replace the four actions from the fresh backend response.
+- Update the focus-plan function to accept explicit carrying IDs/custom text, prioritise them in scoring, and upsert fresh same-day actions.
 
-## 2. Header vibration while scrolling
+### 3. Clarify therapist value proposition on the homepage
+- Update the therapist hero copy so the first message says TheraLink helps therapists:
+  - support clients between sessions,
+  - grow their practice,
+  - reduce admin,
+  - gain pre-session insight.
+- Add a prominent “Why therapists use TheraLink” section before feature-heavy sections.
+- Add clear “Available internationally” messaging near the therapist hero/benefits.
 
-The sticky dashboard header (circled in screenshot 2) jitters and content shows through above it on iOS.
+### 4. Separate the two therapist value propositions
+- Add two distinct therapist landing sections:
+  - **Support Existing Clients**: invite clients, receive secure updates, get session context, improve continuity.
+  - **Grow Your Practice**: public profile, discovery, connection requests, control who you work with.
+- Make discovery explicit instead of hidden inside general practice-management copy.
 
-- Remove `transform-gpu will-change-transform` from `DashboardHeader` — a promoted layer on a `position: sticky` element is what causes the repaint wobble in mobile Safari.
-- Keep `sticky top-0`, opaque `bg-background`, fixed `h-16`, and add `contain: paint`.
-- Apply the same treatment to the landing nav in `src/pages/Landing.tsx` and the therapist portal header if they use the same pattern.
+### 5. Add a simple therapist “How it works” section
+- Rework the therapist how-it-works flow into five plain steps:
+  1. Create your therapist profile.
+  2. Invite your existing clients.
+  3. Receive secure updates between sessions.
+  4. Be discovered by new clients.
+  5. Deliver more informed, continuous care.
 
-## 3. Today's Focus actions don't change when "what I'm carrying" is updated
+### 6. Add international client-control fields to therapist onboarding/profile
+- Add therapist onboarding fields for:
+  - countries they accept clients from,
+  - online / in-person / both session format messaging.
+- Add the same editable fields to the therapist profile settings so therapists can update them later.
+- Show these details on the public therapist profile so clients can see where the therapist accepts clients from and how they work.
+- Update discovery filter copy from UK-only language to international language.
 
-Verified causes in `supabase/functions/generate-focus-plan/index.ts`:
-
-- `CARRY_TO_TRIGGER` only maps 8 life-experience ids. The full picker has ~40, so most selections map to **zero** triggers and fall through to the hardcoded `triggers.push("stress")` fallback — same input, same plan.
-- The action library has uneven trigger coverage (grief: 4 actions, anxiety: 21). Combined with the hard novelty rule (`seenIds` → `-Infinity` for anything used in the last 14 days), the few grief-specific actions get filtered out and generic actions win again.
-
-Fixes:
-- Expand `CARRY_TO_TRIGGER` to cover every id in `src/lib/lifeExperiences.ts` (grouped mapping — loss ids → `grief`/`low_mood`, identity ids → `low_mood`, work ids → `work_stress`/`burnout`, etc.).
-- Turn the 14-day novelty rule into a soft penalty (e.g. `-3`) rather than `-Infinity`, so a strongly matching action still wins over a generic unseen one.
-- Increase the weight of the top carrying trigger so carrying dominates time-band and weight tie-breaks.
-- On the client, after the forced regenerate resolves, refetch instead of relying only on the returned payload, so the card visibly updates.
-
-## 4. "I'm overwhelmed" should do the work for the user
-
-Today `/moments/overwhelmed` asks the user to list items and then pick one and choose Reframe / Break down / Write — more decisions while overwhelmed.
-
-New flow (replacing the choice step, keeping the same visual language):
-1. **Settle** — a 40-second guided breath (paced circle) starts immediately, no input required.
-2. **Offload** — "What's on you right now?" free-text or quick list, single field, optional.
-3. **Theralink decides** — instead of asking the user to pick, the app picks the single item and the single next step for them, states it plainly ("Start here: …"), and offers one action button. Uses the existing `pulse-next-step` style edge call when text was entered, with a deterministic rule-based fallback so it always resolves offline.
-4. **Set it down** — confirmation screen; everything captured to `captured_moments` as today.
-
-Reframe / break-down / journal remain reachable, but as a secondary "something else instead" link, not the primary path.
-
-## 5. Make it clear Theralink isn't UK-only
-
-Current copy says "UK-based platform", "Built for UK private practice", "Encrypted and stored in the UK".
-
-- Therapist landing (`EditorialHero`, `EditorialSocialProofBar`, `FinalCtaDark`, client `FinalCtaClient`): change to wording like "Built for private practice worldwide · UK-hosted, EU-safe data" and drop the 🇬🇧-only framing from the social-proof bar.
-- Privacy section: keep the factual hosting statement ("Encrypted and stored in the UK") but add "Available to therapists and clients internationally."
-- Therapist onboarding (`TherapistSignup`): add a short line under the credentials step — "Practising outside the UK? You're welcome here — enter your local regulator or registration body." Broaden the licensing-body/country placeholders beyond BACP examples, and make the license-type list show a clear "Outside the UK / other regulator" option.
-
-## Technical notes
-
-- Files: `src/components/layout/FeatureExplainer.tsx`, `src/components/dashboard/YourPathTodayCard.tsx`, `src/components/dashboard/DashboardHeader.tsx`, `src/pages/Landing.tsx`, `src/pages/moments/Overwhelmed.tsx`, `supabase/functions/generate-focus-plan/index.ts`, `src/hooks/useFocusActionPlan.ts`, the four landing copy files, `src/pages/TherapistSignup.tsx`, `src/config/therapistLicenseTypes.ts`.
-- No schema changes; one edge function redeploy.
+### Technical details
+- Likely frontend files: `DashboardHeader`, dashboard shell/page layout, `YourPathTodayCard`, `useFocusActionPlan`, therapist landing components, `TherapistSignup`, `TherapistProfileView`, `TherapistProfilePage`, and therapist discovery panel.
+- Backend/function work: update `generate-focus-plan` request handling to accept explicit carrying context.
+- If storing “countries accepted from” requires a new column, add a small backend migration with RLS-safe grants/policies preserved.
+- Validate by checking the dashboard on mobile dimensions, changing Carrying from one topic to another, and reviewing the therapist landing/onboarding/profile flows.

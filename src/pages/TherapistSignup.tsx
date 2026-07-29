@@ -7,7 +7,7 @@ import {
   UserPlus, ShieldCheck, User, FileSignature, Send,
   Check, ArrowLeft, ArrowRight, Loader2,
   Upload, Paperclip, X, Eye, EyeOff,
-  GraduationCap, FileText, Sparkles, Plus, IdCard, Image as ImageIcon,
+  GraduationCap, FileText, Sparkles, Plus, IdCard, Image as ImageIcon, Globe,
 } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Switch } from '@/components/ui/switch';
@@ -39,6 +39,7 @@ const SPECIALTIES = [
 
 const MODALITIES = ['CBT', 'DBT', 'ACT', 'EMDR', 'Psychodynamic', 'Person-centred', 'Integrative', 'Trauma-informed'];
 const LANGUAGES = ['English', 'Spanish', 'French', 'German', 'Arabic', 'Hindi', 'Urdu', 'Portuguese', 'Italian', 'Mandarin'];
+const CLIENT_COUNTRY_OPTIONS = ['United Kingdom', 'Ireland', 'United States', 'Canada', 'Australia', 'New Zealand', 'Nigeria', 'South Africa', 'India', 'Worldwide online'];
 const SESSION_FORMATS = [
   { value: 'online', label: 'Online' },
   { value: 'in_person', label: 'In person' },
@@ -99,6 +100,8 @@ const aboutSchema = z.object({
   maxClientAge: z.coerce.number().min(0).max(120),
   languages: z.array(z.string()).min(1, 'Select at least one language'),
   sessionFormats: z.array(z.string()).min(1, 'Select at least one session format'),
+  acceptedClientCountries: z.array(z.string()).min(1, 'Add at least one country or region where you can accept clients'),
+  clientLocationNote: z.string().max(300).optional(),
   country: z.string().min(2, 'Country is required'),
   timezone: z.string().min(2, 'Timezone is required'),
   bio: z.string().min(150, 'Bio must be at least 150 characters').max(1200, 'Max 1200 characters'),
@@ -240,7 +243,7 @@ export default function TherapistSignup() {
     resolver: zodResolver(aboutSchema),
     defaultValues: {
       specialties: [], modalities: [], therapyTypes: [],
-      languages: ['English'], sessionFormats: [],
+      languages: ['English'], sessionFormats: [], acceptedClientCountries: [],
       yearsExperience: 0, yearsLicensed: 0,
       minClientAge: 18, maxClientAge: 99,
       slidingScale: false, eveningAvailability: false, weekendAvailability: false,
@@ -252,6 +255,7 @@ export default function TherapistSignup() {
   const selectedModalities = aboutForm.watch('modalities') || [];
   const selectedLanguages = aboutForm.watch('languages') || [];
   const selectedSessionFormats = aboutForm.watch('sessionFormats') || [];
+  const selectedAcceptedCountries = aboutForm.watch('acceptedClientCountries') || [];
   const selectedTherapyTypes = aboutForm.watch('therapyTypes') || [];
 
   // Pre-fill from intake answers stored on profile
@@ -275,7 +279,7 @@ export default function TherapistSignup() {
     aboutForm.setValue('specialties', cur.includes(s) ? cur.filter(x => x !== s) : [...cur, s]);
   };
 
-  const toggleArrayValue = (field: 'modalities' | 'languages' | 'sessionFormats' | 'therapyTypes', value: string) => {
+  const toggleArrayValue = (field: 'modalities' | 'languages' | 'sessionFormats' | 'therapyTypes' | 'acceptedClientCountries', value: string) => {
     const current = (aboutForm.getValues(field) || []) as string[];
     aboutForm.setValue(field, current.includes(value) ? current.filter(x => x !== value) : [...current, value]);
   };
@@ -328,7 +332,7 @@ export default function TherapistSignup() {
     2: [], // Verification uploads validated separately (headshot required)
     3: ['licenseType', 'licenseNumber', 'licensingBody', 'licenseState', 'yearsExperience', 'yearsLicensed'],
     4: ['specialties', 'modalities', 'therapyTypes', 'minClientAge', 'maxClientAge'],
-    5: ['bio', 'country', 'timezone', 'languages', 'sessionFormats', 'whoIWorkWith', 'availabilitySummary', 'hourlyRate'],
+    5: ['bio', 'country', 'timezone', 'languages', 'sessionFormats', 'acceptedClientCountries', 'whoIWorkWith', 'availabilitySummary', 'hourlyRate'],
     6: [],
     7: [],
   };
@@ -528,6 +532,8 @@ export default function TherapistSignup() {
         max_client_age: Number(data.maxClientAge),
         therapist_languages: ensureArray(data.languages),
         session_formats: ensureArray(data.sessionFormats),
+        accepted_client_countries: ensureArray(data.acceptedClientCountries),
+        client_location_note: data.clientLocationNote || null,
         country: data.country,
         timezone: data.timezone,
         therapist_bio: data.bio,
@@ -1088,6 +1094,17 @@ export default function TherapistSignup() {
                           ))}
                         </div>
                         {aboutForm.formState.errors.sessionFormats && <p className="text-sm text-destructive">{aboutForm.formState.errors.sessionFormats.message}</p>}
+                      </div>
+                      <div className="space-y-2 rounded-xl border border-border bg-muted/20 p-3">
+                        <Label className="flex items-center gap-2"><Globe className="h-4 w-4 text-primary" /> Where can clients be based? *</Label>
+                        <p className="text-xs text-muted-foreground">Choose the locations where your licence, insurance, and professional rules allow you to accept clients.</p>
+                        <div className="flex flex-wrap gap-2">
+                          {CLIENT_COUNTRY_OPTIONS.map(c => (
+                            <button key={c} type="button" onClick={() => toggleArrayValue('acceptedClientCountries', c)} className={`text-xs px-3 py-1.5 rounded-full border ${selectedAcceptedCountries.includes(c) ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'}`}>{c}</button>
+                          ))}
+                        </div>
+                        {aboutForm.formState.errors.acceptedClientCountries && <p className="text-sm text-destructive">{aboutForm.formState.errors.acceptedClientCountries.message}</p>}
+                        <Textarea rows={2} placeholder="Optional note. e.g. I work online with UK and Ireland clients, and internationally where local rules allow." {...aboutForm.register('clientLocationNote')} />
                       </div>
                       <div className="space-y-2">
                         <Label>Who do you work best with? *</Label>
