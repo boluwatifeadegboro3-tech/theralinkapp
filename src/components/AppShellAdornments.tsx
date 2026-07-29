@@ -28,7 +28,7 @@ export default function AppShellAdornments() {
   return (
     <TheraMomentProvider>
       <Toaster />
-      <Sonner />
+      <Sonner position="top-center" richColors closeButton />
       <OfflineIndicator />
     </TheraMomentProvider>
   );
