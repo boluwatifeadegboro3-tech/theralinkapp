@@ -558,10 +558,14 @@ export function useSupportChat() {
       });
 
       // Save assistant message after streaming completes (store visible content only)
-      const finalConvId = currentConversationId || await pendingConversationRef.current;
+      const finalConvId =
+        currentConversationId ||
+        resolvedConversationIdRef.current ||
+        (pendingConversationRef.current ? await pendingConversationRef.current : null);
       if (finalConvId && finalContent) {
         saveMessage(finalConvId, 'assistant', finalContent);
       }
+
 
       // Non-blocking emotional analysis after stream completes
       if (assistantContent) {
