@@ -255,6 +255,25 @@ export default function TherapistMarketplace() {
     } catch (_) { /* non-blocking */ }
   };
 
+  const handleCancel = async (id: string) => {
+    if (!user) return;
+    const prevPending = pendingIds;
+    const prevRequested = requestedIds;
+    setPendingIds((p) => p.filter((x) => x !== id));
+    setRequestedIds((p) => p.filter((x) => x !== id));
+    const { error } = await supabase
+      .from('client_requests')
+      .update({ status: 'cancelled', responded_at: new Date().toISOString() })
+      .eq('client_user_id', user.id)
+      .eq('therapist_user_id', id)
+      .eq('status', 'pending');
+    if (error) {
+      setPendingIds(prevPending);
+      setRequestedIds(prevRequested);
+    }
+  };
+
+
   return (
     <div
       className="min-h-screen flex flex-col pb-28 md:pb-0"
