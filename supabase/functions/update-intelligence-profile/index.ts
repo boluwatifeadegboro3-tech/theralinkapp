@@ -195,18 +195,21 @@ Deno.serve(async (req) => {
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const admin = createClient(url, serviceKey);
 
-    // Two callers: authenticated user (self) OR internal cron with { user_id } or { all: true }.
+    // Two callers: authenticated user (self only) OR internal cron with CRON_SECRET/service role.
     const body = await req.json().catch(() => ({} as any));
     const authHeader = req.headers.get("Authorization") ?? "";
-    let targetUserId: string | null = body?.user_id ?? null;
-
-    if (!targetUserId && authHeader.startsWith("Bearer ")) {
-      const token = authHeader.slice(7);
-      const { data: userData } = await verifyJwt(req.headers.get('Authorization'));
-      if (userData?.user?.id) targetUserId = userData.user.id;
-    }
+    const cronSecret = Deno.env.get("CRON_SECRET");
+    const providedCron = req.headers.get("x-cron-secret");
+    const isCron = !!cronSecret && providedCron === cronSecret;
+    const isServiceRole = authHeader === `Bearer ${serviceKey}`;
+    const isInternal = isCron || isServiceRole;
 
     if (body?.all === true) {
+      if (!isInternal) {
+        return new Response(JSON.stringify({ error: "forbidden" }), {
+          status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+        });
+      }
       // Nightly cron path — aggregate active users (those with a check-in in last 45d).
       const { data: activeUsers } = await admin
         .from("check_ins")
@@ -230,6 +233,18 @@ Deno.serve(async (req) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+
+    // Single-user path: internal callers may target any user_id. Regular
+    // callers can ONLY aggregate their own profile — a client-supplied
+    // user_id is ignored to prevent IDOR against other users' data.
+    let targetUserId: string | null = null;
+    if (isInternal && typeof body?.user_id === "string") {
+      targetUserId = body.user_id;
+    } else if (authHeader.startsWith("Bearer ")) {
+      const { data: userData } = await verifyJwt(authHeader);
+      if (userData?.user?.id) targetUserId = userData.user.id;
+    }
+
 
     if (!targetUserId) {
       return new Response(JSON.stringify({ error: "unauthorized" }), {
