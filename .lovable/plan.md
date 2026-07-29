@@ -1,43 +1,31 @@
 ## Fixes
 
-### 1. Theralink loading screen — static wordmark
-`src/components/SplashScreen.tsx`: remove `animate-pulse-gentle`. Render a static "Theralink" wordmark on cream, no animation, no dots.
+### 1. Splash screen — subtle loading animation, no flashing
+`src/components/SplashScreen.tsx` currently renders a static wordmark. The "flashing multiple times" happens because the splash mounts/unmounts on every Suspense boundary during route hydration.
+- Add a calm loading indicator: keep the "Theralink" wordmark, add a slim horizontal progress bar underneath (indeterminate shimmer using an existing keyframe like `animate-pulse` on an `::after` sliver), plus a soft fade-in on mount (`opacity-0 → 100` over ~180ms) so remounts don't flash.
+- Add a short min-display delay (~250ms) on the auth-hydration/route Suspense fallback wrapper so the splash doesn't appear for sub-frame flickers. Only render the splash if hydration takes >120ms.
 
-### 2. Today's Focus stale when "Carrying" changes (Grief → Burnout)
-`src/hooks/useFocusActionPlan.ts` only reads the day's cached rows and never regenerates when the user's carrying tags change. `supabase/functions/generate-focus-plan/index.ts` also only writes once per day.
-- Compute a `context_hash` from the current carrying tags + top feeling tags on the client, pass it to the edge function.
-- Edge function: if the stored plan's `context_hash` differs from the incoming hash (or `force: true`), delete today's rows and regenerate — heading, subtext, and all 4 actions get re-derived from the new tag (Burnout vs Grief).
-- Client: when `YourPathTodayCard` sees the carrying tags change, call `regeneratePlan()` automatically.
+### 2. Today's Focus info popover — more organised
+The current `FeatureExplainer` popover on the Today's Focus card shows three walls of text (What it is / What it does / When to use it) with no visual structure (see uploaded screenshot IMG_6134).
+- Restructure the popover content: title header with the icon, then three compact labelled rows with clear typographic hierarchy (small caps label, one-sentence body). Tighter line-height, more whitespace between blocks, max-width narrower, and a subtle divider between rows.
+- Bullet the four slots (Right now / Later today / This afternoon / Tonight) as a small inline list rather than prose.
 
-### 3. Toast/error position always visible
-`src/components/AppShellAdornments.tsx` already uses `position="top-center"` for Sonner, but the "Please describe the issue" error on the bug-report card is a legacy toast anchored to document top (see screenshot 3 — appears above page, not viewport).
-- Switch that validation to an **inline field error** under the textarea in the bug-report card (no toast at all for form validation).
-- Audit other in-page validation toasts on Settings and convert to inline errors.
-- Confirm `Sonner` toaster is `position="top-center"` and `richColors` (already set) so any remaining toasts render fixed to the viewport, not the document.
+### 3. Landing page — button + spacing organisation
+Screenshot IMG_6131 shows the audience toggle where "I'm a therapist" wraps to two lines and its underline treatment collides with the pill border, while "I'm here for my wellbeing" also wraps. Overall the hero has uneven vertical rhythm on mobile.
+- In `src/components/landing/editorial/EditorialHero.tsx`:
+  - Make the toggle a full-width two-column grid on mobile (`grid grid-cols-2 w-full`) so both buttons get equal width, remove the underline on inactive tab (rely on colour + background contrast), keep pill shape.
+  - Shorten labels on narrow viewports: "I'm a therapist" stays; "I'm here for my wellbeing" → same copy but allow it to wrap on two lines cleanly by tightening `leading-[1.15]` and reducing horizontal padding from `px-7` to `px-4` on mobile.
+  - Tighten vertical rhythm: heading `mb-6 → mb-5`, subline `mb-5 → mb-4`, body `mb-9 → mb-7`, and reduce hero section `pb-12 → pb-10` on mobile.
+  - Center-align the "Choose the experience that's right for you" label on mobile so it aligns with the toggle above the headline.
 
-### 4. "I'm overwhelmed" → "Pick one to look at" flow
-`src/pages/moments/Overwhelmed.tsx` currently jumps straight to `/journal/new`. Replace with an inline "Look at it" step showing the picked item and three follow-ups:
-1. **Reframe it** — opens a short thought-reset prompt inline
-2. **Break it down** — turns the item into 1–3 tiny next steps (stored to `captured_moments`)
-3. **Write about it** — then routes to `/journal/new?prompt=…`
-Save the chosen path + item to `captured_moments` so it feeds the intelligence profile.
-
-### 5. Vibrating top header on scroll
-`src/components/dashboard/DashboardHeader.tsx` uses `sticky top-0` + `bg-background/85 backdrop-blur-xl` — same iOS Safari jitter root cause as the landing nav.
-- Give the header a fixed height (`h-16`).
-- Remove `backdrop-blur-xl` and translucent `/85`; use opaque `bg-background`.
-- Add `transform-gpu will-change-transform` to stabilize compositing.
-- Apply the same fix to any therapist portal header using the same pattern.
-
-### 6. Feature explanations everywhere
-Users should understand what each screen and card is for.
-- Extend `src/components/layout/PagePurpose.tsx` so every top-level client page renders a one-sentence "What this is for" explainer under the title (Dashboard, Reflections, Progress, Profile, Tools, Moments, Journal, Check-in, Companions, Evening Ritual, Everyday Support, Get Help).
-- New `FeatureExplainer` component: a small `(i)` info button next to every major dashboard card header (Today's Focus, Right Now moments, Suggested Focus, Reflections, Progress cards, etc.) that opens a popover with **what it is**, **what it does**, **when to use it**.
-- Expand `src/pages/AppGuide.tsx` (Explore Theralink) so each listed feature has a detailed description card rather than just a link.
-- Add "Replay app tour" in Profile → Settings so users can revisit the onboarding walkthrough anytime.
-
-Scope: client-facing pages first. Therapist portal explanations can follow in a second pass if you want.
+### 4. Header/URL-bar jitter while scrolling
+The screen recording top area shows the mobile Safari URL bar collapsing/expanding while scrolling, which visually pushes the sticky `Theralink` header up/down. `DashboardHeader.tsx` already has `bg-background sticky top-0 h-16 transform-gpu will-change-transform` — the jitter is from the browser toolbar behaviour combined with the header sitting flush at `top-0` without `overscroll-behavior` on the body.
+- Add `overscroll-behavior-y: none` to the app root (or the dashboard scroll container) so the rubber-band scroll doesn't repaint the header.
+- Add `contain: layout paint` to the header element to isolate compositing.
+- Ensure `body`/`html` use `min-height: 100dvh` (not `100vh`) so the layout doesn't reflow when the URL bar hides/shows.
+- Apply the same three-line fix to the landing nav in `src/pages/Landing.tsx` and any therapist-portal header using the same pattern.
 
 ## Technical notes
-- Files: `src/components/SplashScreen.tsx`, `src/hooks/useFocusActionPlan.ts`, `supabase/functions/generate-focus-plan/index.ts`, `src/components/dashboard/YourPathTodayCard.tsx` (or wherever carrying tags are read), `src/pages/moments/Overwhelmed.tsx`, `src/components/dashboard/DashboardHeader.tsx`, `src/components/settings/BugReport*.tsx`, `src/components/layout/PagePurpose.tsx`, new `src/components/layout/FeatureExplainer.tsx`, `src/pages/AppGuide.tsx`, plus explainer copy inserted on each major client page.
-- No schema changes; edge function change is additive (adds `context_hash` handling).
+- Files: `src/components/SplashScreen.tsx`, wherever the Suspense fallback wraps routes (likely `src/main.tsx` or `src/App.tsx`), `src/components/layout/FeatureExplainer.tsx` (or the Today's Focus usage in `src/components/dashboard/YourPathTodayCard.tsx`), `src/components/landing/editorial/EditorialHero.tsx`, `src/components/dashboard/DashboardHeader.tsx`, `src/pages/Landing.tsx`, `src/index.css` for the global `overscroll-behavior` + `100dvh`.
+- No backend or schema changes.
+- Scope: presentation only.
