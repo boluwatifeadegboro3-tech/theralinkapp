@@ -10,6 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ChatDrawer, VideoSessionCard } from '@/components/communication';
@@ -73,6 +74,26 @@ export default function MyTherapist() {
   const [completingAssignment, setCompletingAssignment] = useState<Assignment | null>(null);
   const [completionNotes, setCompletionNotes] = useState('');
   const [submittingCompletion, setSubmittingCompletion] = useState(false);
+  const [disconnecting, setDisconnecting] = useState(false);
+
+  const handleDisconnect = async () => {
+    if (!connection || !user) return;
+    setDisconnecting(true);
+    const { error } = await supabase
+      .from('therapist_clients')
+      .update({ status: 'ended' })
+      .eq('id', connection.connectionId)
+      .eq('client_user_id', user.id);
+    setDisconnecting(false);
+    if (error) {
+      toast({ title: 'Could not disconnect', description: error.message, variant: 'destructive' });
+      return;
+    }
+    toast({ title: 'Disconnected', description: 'You are no longer connected to this therapist.' });
+    setConnection(null);
+    navigate('/dashboard');
+  };
+
 
   const { sessions, loading: sessionsLoading, getJoinUrl } = useVideoSessions({
     therapistClientId: connection?.connectionId,
@@ -386,13 +407,41 @@ export default function MyTherapist() {
                   </p>
                 )}
               </div>
-              <Button
-                onClick={() => setChatOpen(true)}
-                className="gap-2 shrink-0 w-full sm:w-auto"
-              >
-                <MessageCircle className="h-4 w-4" />
-                {t('myTherapist.messageBtn')}
-              </Button>
+              <div className="flex flex-col gap-2 shrink-0 w-full sm:w-auto">
+                <Button
+                  onClick={() => setChatOpen(true)}
+                  className="gap-2 w-full sm:w-auto"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  {t('myTherapist.messageBtn')}
+                </Button>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive">
+                      Disconnect
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Disconnect from {connection.therapistName}?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        You'll no longer share check-ins, assignments, or messages with this therapist.
+                        You can reconnect later by invitation. This does not delete your account or data.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Keep connection</AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={handleDisconnect}
+                        disabled={disconnecting}
+                        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                      >
+                        {disconnecting ? 'Disconnecting…' : 'Disconnect'}
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </div>
             </div>
           </CardContent>
         </Card>
