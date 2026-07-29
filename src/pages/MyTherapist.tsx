@@ -65,6 +65,8 @@ export default function MyTherapist() {
   const [selectedSlotTime, setSelectedSlotTime] = useState<string | null>(null);
   const [requestNote, setRequestNote] = useState('');
   const [submittingRequest, setSubmittingRequest] = useState(false);
+  const [pendingRequests, setPendingRequests] = useState<Array<{ id: string; proposed_time: string; client_note: string | null; status: string }>>([]);
+  const [cancellingRequestId, setCancellingRequestId] = useState<string | null>(null);
 
   // Exercise completion state
   const [completionDialogOpen, setCompletionDialogOpen] = useState(false);
