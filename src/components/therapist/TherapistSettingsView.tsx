@@ -153,6 +153,10 @@ export function TherapistSettingsView({ activeClients = [] }: { activeClients?: 
           <TherapistHelpSupportCard />
         </SettingsSection>
 
+        <SettingsSection value="bug" icon={Bug} title="Report a bug">
+          <BugReportCard />
+        </SettingsSection>
+
         <SettingsSection value="danger" icon={Trash2} title="Danger zone">
           <TherapistDeleteAccountCard />
         </SettingsSection>
