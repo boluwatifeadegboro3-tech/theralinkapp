@@ -227,15 +227,11 @@ export function SupportChatContainer() {
           side="left"
           className="w-full sm:max-w-md p-0 flex flex-col"
         >
-          <div className="flex items-center justify-between px-5 py-4 border-b border-border/60">
-            <div>
-              <SheetTitle className="text-lg font-serif tracking-tight">Conversations</SheetTitle>
-              <p className="text-xs text-muted-foreground mt-0.5">Here for you, always.</p>
-            </div>
-            <Button variant="ghost" size="icon" onClick={() => setHistoryOpen(false)} className="h-8 w-8">
-              <X className="h-4 w-4" />
-            </Button>
+          <div className="px-5 py-4 border-b border-border/60">
+            <SheetTitle className="text-lg font-serif tracking-tight">Conversations</SheetTitle>
+            <p className="text-xs text-muted-foreground mt-0.5">Here for you, always.</p>
           </div>
+
           <div className="flex-1 min-h-0">
             <ConversationList
               conversations={conversations}
