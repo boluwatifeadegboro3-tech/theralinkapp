@@ -75,7 +75,8 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                 textDecorationThickness: '1px',
               }}
             >
-              I need support
+              I'm here for my wellbeing
+
             </button>
           </div>
 
