@@ -330,7 +330,16 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           <TheralinkLogo size="sm" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="eyebrow" style={{ color: SAGE }}>Today's Focus</p>
+          <div className="flex items-center gap-1.5">
+            <p className="eyebrow" style={{ color: SAGE }}>Today's Focus</p>
+            <FeatureExplainer
+              title="Today's Focus"
+              what="A single, personalised plan for today built around what you're carrying, your recent check-ins and the time of day."
+              does="It gives you four small, doable moments — Right now, Later today, This afternoon and Tonight — so you always know what would help most next."
+              when="Open it first thing, then tap actions off as the day unfolds. It reshapes itself as soon as you check in or update what you're carrying."
+            />
+          </div>
+
           <h3 className="font-display font-light text-lg leading-tight text-foreground">
             <em className="not-italic italic" style={{ color: SAGE }}>
               {focus?.theme || (focusLoading ? 'Shaping today for you…' : 'Coming back to yourself today')}
