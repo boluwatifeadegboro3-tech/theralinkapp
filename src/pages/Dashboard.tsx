@@ -26,7 +26,6 @@ import { SavedPathCard } from '@/components/dashboard/SavedPathCard';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
-import { AppTour } from '@/components/onboarding/AppTour';
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
 import TheraPulseCard from '@/components/dashboard/TheraPulseCard';
 
@@ -268,7 +267,6 @@ export default function Dashboard() {
       <Week4ReflectionModal />
 
       <FirstVisitWalkthrough />
-      <AppTour />
       <MobileBottomNav />
       
       <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />

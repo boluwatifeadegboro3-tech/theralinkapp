@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 /**
  * Modern-app back behaviour for overlays. While `open` is true, pushes a
@@ -10,8 +10,15 @@ import { useEffect } from 'react';
  *   useBackToClose(isOpen, () => setOpen(false));
  */
 export function useBackToClose(open: boolean, onClose: () => void) {
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!open) return;
+    let closedByPop = false;
 
     // Push a sentinel so popstate fires for the next back gesture.
     const state = { __tlOverlay: Date.now() };
@@ -23,7 +30,8 @@ export function useBackToClose(open: boolean, onClose: () => void) {
 
     const handler = (e: PopStateEvent) => {
       // Any back navigation while open = close the overlay.
-      onClose();
+      closedByPop = true;
+      onCloseRef.current();
       // Don't navigate away — stay on the underlying screen.
       e.stopImmediatePropagation?.();
     };
@@ -34,10 +42,10 @@ export function useBackToClose(open: boolean, onClose: () => void) {
       window.removeEventListener('popstate', handler);
       // If the overlay closed without a back gesture, pop our sentinel.
       try {
-        if (window.history.state && (window.history.state as any).__tlOverlay) {
+        if (!closedByPop && window.history.state && (window.history.state as any).__tlOverlay) {
           window.history.back();
         }
       } catch {}
     };
-  }, [open, onClose]);
+  }, [open]);
 }

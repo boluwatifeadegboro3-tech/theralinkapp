@@ -8,6 +8,69 @@ import { captureAttribution } from "./lib/signupAttribution";
 // before any auth flow. Stored in localStorage and recorded on sign-up.
 captureAttribution();
 
+// Recover from stale deployment chunks. If a user has the app open during a
+// deploy, route-level dynamic imports can fail and make taps feel like the
+// dashboard is frozen. Clear app caches once and reload into the fresh bundle.
+(() => {
+  const RECOVERY_KEY = "theralink:chunk-recovery-attempted-at";
+  const RECOVERY_COOLDOWN_MS = 30_000;
+  const CHUNK_ERROR_PATTERN = /Importing a module script failed|Failed to fetch dynamically imported module|error loading dynamically imported module|ChunkLoadError|Loading chunk|preload/i;
+  let scheduled = false;
+
+  const shouldRecover = (value: unknown) => {
+    const message = value instanceof Error ? value.message : String(value ?? "");
+    return CHUNK_ERROR_PATTERN.test(message);
+  };
+
+  const clearRuntimeCaches = async () => {
+    await Promise.allSettled([
+      navigator.serviceWorker?.getRegistrations().then((registrations) => {
+        return Promise.all(registrations.map((registration) => registration.unregister()));
+      }),
+      typeof caches !== "undefined"
+        ? caches.keys().then((keys) => Promise.all(keys.map((key) => caches.delete(key))))
+        : Promise.resolve(),
+    ]);
+  };
+
+  const recover = () => {
+    if (scheduled) return;
+    scheduled = true;
+    try {
+      const lastAttempt = Number(sessionStorage.getItem(RECOVERY_KEY) ?? "0");
+      if (Date.now() - lastAttempt < RECOVERY_COOLDOWN_MS) return;
+      sessionStorage.setItem(RECOVERY_KEY, String(Date.now()));
+    } catch {
+      // If sessionStorage is unavailable, still try one reload for this page.
+    }
+    void clearRuntimeCaches().finally(() => window.location.reload());
+  };
+
+  window.addEventListener("vite:preloadError", (event) => {
+    event.preventDefault();
+    recover();
+  });
+
+  window.addEventListener(
+    "error",
+    (event) => {
+      const target = event.target;
+      const failedModuleScript = target instanceof HTMLScriptElement && target.type === "module";
+      if (failedModuleScript || shouldRecover(event.error) || shouldRecover(event.message)) {
+        recover();
+      }
+    },
+    true,
+  );
+
+  window.addEventListener("unhandledrejection", (event) => {
+    if (shouldRecover(event.reason)) {
+      event.preventDefault();
+      recover();
+    }
+  });
+})();
+
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <App />
