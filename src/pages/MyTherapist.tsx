@@ -74,6 +74,26 @@ export default function MyTherapist() {
   const [completingAssignment, setCompletingAssignment] = useState<Assignment | null>(null);
   const [completionNotes, setCompletionNotes] = useState('');
   const [submittingCompletion, setSubmittingCompletion] = useState(false);
+  const [disconnecting, setDisconnecting] = useState(false);
+
+  const handleDisconnect = async () => {
+    if (!connection || !user) return;
+    setDisconnecting(true);
+    const { error } = await supabase
+      .from('therapist_clients')
+      .update({ status: 'ended' })
+      .eq('id', connection.connectionId)
+      .eq('client_user_id', user.id);
+    setDisconnecting(false);
+    if (error) {
+      toast({ title: 'Could not disconnect', description: error.message, variant: 'destructive' });
+      return;
+    }
+    toast({ title: 'Disconnected', description: 'You are no longer connected to this therapist.' });
+    setConnection(null);
+    navigate('/dashboard');
+  };
+
 
   const { sessions, loading: sessionsLoading, getJoinUrl } = useVideoSessions({
     therapistClientId: connection?.connectionId,
