@@ -1,5 +1,5 @@
 import { useEffect, useState, createContext, useContext, useCallback, ReactNode } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -126,43 +126,40 @@ export function TheraMomentProvider({ children }: { children: ReactNode }) {
         aria-live="polite"
         className="fixed bottom-24 left-0 right-0 flex flex-col items-center gap-3 z-50 pointer-events-none px-4 md:bottom-8"
       >
-        <AnimatePresence mode="sync">
-          {moments.map(moment => (
-            <motion.div
-              key={moment.id}
-              initial={{ opacity: 0, y: 24, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -12, scale: 0.97 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-              className="pointer-events-auto w-full max-w-sm"
-            >
-              <div className="relative rounded-2xl bg-card border border-border shadow-lg px-5 py-4 flex items-start gap-3">
-                {/* Thera avatar dot */}
-                <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center shrink-0 mt-0.5">
-                  <span className="text-base leading-none">🌿</span>
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-xs font-semibold text-primary mb-0.5">Thera</p>
-                  <p className="text-sm text-foreground leading-relaxed">{moment.message}</p>
-                </div>
-                <button
-                  onClick={() => dismiss(moment.id)}
-                  className="shrink-0 text-muted-foreground hover:text-foreground transition-colors mt-0.5"
-                  aria-label="Dismiss"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-                {/* Progress bar */}
-                <motion.div
-                  className="absolute bottom-0 left-0 h-0.5 rounded-b-2xl bg-primary/30"
-                  initial={{ width: '100%' }}
-                  animate={{ width: '0%' }}
-                  transition={{ duration: 5.5, ease: 'linear' }}
-                />
+        {moments.map(moment => (
+          <motion.div
+            key={moment.id}
+            initial={{ opacity: 0, y: 24, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+            className="pointer-events-auto w-full max-w-sm"
+          >
+            <div className="relative rounded-2xl bg-card border border-border shadow-lg px-5 py-4 flex items-start gap-3">
+              {/* Thera avatar dot */}
+              <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center shrink-0 mt-0.5">
+                <span className="text-base leading-none">🌿</span>
               </div>
-            </motion.div>
-          ))}
-        </AnimatePresence>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-semibold text-primary mb-0.5">Thera</p>
+                <p className="text-sm text-foreground leading-relaxed">{moment.message}</p>
+              </div>
+              <button
+                onClick={() => dismiss(moment.id)}
+                className="shrink-0 text-muted-foreground hover:text-foreground transition-colors mt-0.5"
+                aria-label="Dismiss"
+              >
+                <X className="h-4 w-4" />
+              </button>
+              {/* Progress bar */}
+              <motion.div
+                className="absolute bottom-0 left-0 h-0.5 rounded-b-2xl bg-primary/30"
+                initial={{ width: '100%' }}
+                animate={{ width: '0%' }}
+                transition={{ duration: 5.5, ease: 'linear' }}
+              />
+            </div>
+          </motion.div>
+        ))}
       </div>
     </TheraMomentContext.Provider>
   );
