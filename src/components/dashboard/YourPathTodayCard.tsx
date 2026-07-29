@@ -10,6 +10,8 @@ import { useTodaysDailyFocus } from '@/hooks/useTodaysDailyFocus';
 import { useFocusActionPlan, type FocusSlot, type FocusRecommendation } from '@/hooks/useFocusActionPlan';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { toast } from '@/hooks/use-toast';
+import { FeatureExplainer } from '@/components/layout/FeatureExplainer';
+
 
 const COMPLETED_COPY = "You've done today's plan. See you tomorrow.";
 
