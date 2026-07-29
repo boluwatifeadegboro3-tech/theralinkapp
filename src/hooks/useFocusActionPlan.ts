@@ -1,3 +1,4 @@
+import { invokeFn } from "@/lib/invokeFn";
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
@@ -76,9 +77,7 @@ export function useFocusActionPlan() {
     // Ask edge function to generate today's plan
     setState({ data: sortRecs(rows), loading: false, generating: true });
     try {
-      const { data: fnData } = await supabase.functions.invoke("generate-focus-plan", {
-        body: {},
-      });
+      const { data: fnData } = await invokeFn("generate-focus-plan", {});
       const fresh = ((fnData as any)?.recommendations ?? []) as FocusRecommendation[];
       setState({ data: sortRecs(fresh), loading: false, generating: false });
     } catch (e) {
@@ -128,13 +127,11 @@ export function useFocusActionPlan() {
     async (opts?: { customText?: string; lifeExperienceIds?: string[]; customEntries?: string[] }) => {
       setState((s) => ({ ...s, generating: true }));
       try {
-        const { data: fnData } = await supabase.functions.invoke("generate-focus-plan", {
-          body: {
+        const { data: fnData } = await invokeFn("generate-focus-plan", {
             force: true,
             custom_text: opts?.customText,
             life_experiences: opts?.lifeExperienceIds,
             custom_focus_areas: opts?.customEntries,
-          },
         });
         const fresh = ((fnData as any)?.recommendations ?? []) as FocusRecommendation[];
         setState({ data: sortRecs(fresh), loading: false, generating: false });
