@@ -148,6 +148,26 @@ export default function Profile() {
     }
   }, [profile]);
 
+  // Autosave nickname (debounced) so users don't need a Save button.
+  useEffect(() => {
+    if (!user || !profile) return;
+    if ((profile.nickname || '') === nickname) return;
+    const sanitized = nickname.trim().slice(0, 50) || null;
+    if (sanitized && !/^[\p{L}\p{N}\s\-_]+$/u.test(sanitized)) return;
+    const t = setTimeout(async () => {
+      const { error } = await supabase
+        .from('profiles')
+        .update({ nickname: sanitized } as any)
+        .eq('id', user.id);
+      if (error) {
+        toast({ title: 'Could not save nickname', description: error.message, variant: 'destructive' });
+      } else {
+        refreshProfile();
+      }
+    }, 600);
+    return () => clearTimeout(t);
+  }, [nickname, user, profile, toast, refreshProfile]);
+
   useEffect(() => {
     const fetchPreferences = async () => {
       if (!user) return;
