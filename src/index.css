@@ -241,6 +241,9 @@
   html {
     /* Stop the document-level rubber-band bleed in standalone PWA mode. */
     overscroll-behavior-y: none;
+    /* 100dvh so the viewport tracks the URL bar without reflowing the
+       sticky header on scroll. */
+    min-height: 100dvh;
   }
 
   body {
@@ -250,6 +253,12 @@
     font-weight: 400;
     font-feature-settings: "rlig" 1, "calt" 1;
     overscroll-behavior-y: none;
+    min-height: 100dvh;
+  }
+
+  /* Isolate sticky headers so URL-bar collapse doesn't trigger their repaint. */
+  header[role="banner"] {
+    contain: layout paint;
   }
 
   /* Unified scroll model: document scroll everywhere. We previously locked
