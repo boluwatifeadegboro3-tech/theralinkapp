@@ -116,7 +116,23 @@ Deno.serve(async (req) => {
   try {
     const url = Deno.env.get("SUPABASE_URL")!;
     const service = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
+    // Only the internal scheduler (CRON_SECRET) or service-role callers may
+    // trigger this all-user batch. Prevents signed-in users from spamming
+    // every user with proactive notifications.
+    const cronSecret = Deno.env.get("CRON_SECRET");
+    const providedCron = req.headers.get("x-cron-secret");
+    const authHeader = req.headers.get("Authorization") ?? "";
+    const isCron = !!cronSecret && providedCron === cronSecret;
+    const isServiceRole = authHeader === `Bearer ${service}`;
+    if (!isCron && !isServiceRole) {
+      return new Response(JSON.stringify({ error: "forbidden" }), {
+        status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const admin = createClient(url, service);
+
 
     const today = new Date().toISOString().slice(0, 10);
 
