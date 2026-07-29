@@ -336,9 +336,10 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
             <p className="eyebrow" style={{ color: SAGE }}>Today's Focus</p>
             <FeatureExplainer
               title="Today's Focus"
-              what="A single, personalised plan for today built around what you're carrying, your recent check-ins and the time of day."
-              does="It gives you four small, doable moments — Right now, Later today, This afternoon and Tonight — so you always know what would help most next."
-              when="Open it first thing, then tap actions off as the day unfolds. It reshapes itself as soon as you check in or update what you're carrying."
+              what="One personalised plan for today, shaped by what you're carrying, your recent check-ins and the time of day."
+              does="Four small, doable moments to guide your day:"
+              bullets={['Right now', 'Later today', 'This afternoon', 'Tonight']}
+              when="Open it first thing, then tap actions off as the day unfolds. It reshapes as soon as you check in or update what you're carrying."
             />
           </div>
 
