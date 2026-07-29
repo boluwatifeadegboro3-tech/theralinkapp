@@ -97,7 +97,7 @@ export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSession
   const visible = typeof limit === 'number' ? TILES.slice(0, limit) : TILES;
   return (
     <section>
-      {!hideHeader && <p className="eyebrow mb-4">Between-session support</p>}
+      {!hideHeader && <p className="eyebrow mb-4">Everyday support</p>}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
         {visible.map((t) => {
           const Icon = t.icon;
