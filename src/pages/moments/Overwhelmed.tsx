@@ -1,23 +1,44 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Plus, RefreshCcw, ListChecks, PenLine, ArrowLeft } from 'lucide-react';
+import { Plus, ArrowLeft, Loader2 } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
-type Step = 'list' | 'look' | 'reframe' | 'breakdown' | 'parked';
+type Step = 'settle' | 'offload' | 'thinking' | 'plan' | 'parked';
+
+const SAGE = '#4a7c6a';
+const INK = '#1e3a2f';
+const BREATH_SECONDS = 40;
 
 export default function Overwhelmed() {
   usePageMeta({ title: 'Put some things down. Theralink', description: '' });
   const navigate = useNavigate();
   const { user } = useAuth();
+
+  const [step, setStep] = useState<Step>('settle');
   const [items, setItems] = useState<string[]>(['']);
-  const [step, setStep] = useState<Step>('list');
-  const [picked, setPicked] = useState<string>('');
-  const [reframe, setReframe] = useState('');
-  const [steps, setSteps] = useState<string[]>(['', '', '']);
+  const [plan, setPlan] = useState<{ pick: string; step: string; why: string } | null>(null);
+  const [secondsLeft, setSecondsLeft] = useState(BREATH_SECONDS);
+  const [phase, setPhase] = useState<'in' | 'hold' | 'out'>('in');
+  const startedAt = useRef<number>(Date.now());
+
+  // Paced breathing runs immediately. No input, no decisions.
+  useEffect(() => {
+    if (step !== 'settle') return;
+    startedAt.current = Date.now();
+    const tick = window.setInterval(() => {
+      const elapsed = Math.floor((Date.now() - startedAt.current) / 1000);
+      const remaining = Math.max(0, BREATH_SECONDS - elapsed);
+      setSecondsLeft(remaining);
+      const inCycle = elapsed % 10;
+      setPhase(inCycle < 4 ? 'in' : inCycle < 6 ? 'hold' : 'out');
+      if (remaining === 0) setStep('offload');
+    }, 250);
+    return () => window.clearInterval(tick);
+  }, [step]);
 
   const update = (i: number, v: string) => {
     const next = [...items];
@@ -25,11 +46,6 @@ export default function Overwhelmed() {
     setItems(next);
   };
   const add = () => setItems([...items, '']);
-  const updateStep = (i: number, v: string) => {
-    const next = [...steps];
-    next[i] = v;
-    setSteps(next);
-  };
 
   const persist = async (kind: string, text: string, meta?: Record<string, unknown>) => {
     if (!text.trim() || !user?.id) return;
@@ -42,39 +58,35 @@ export default function Overwhelmed() {
         ...(meta ? { metadata: meta as any } : {}),
       });
     } catch {
-      // soft fail — listing alone is the medicine
+      // soft fail. setting it down is the medicine
     }
   };
 
-  const handlePick = async () => {
+  const decideForMe = async () => {
     const filtered = items.map((s) => s.trim()).filter(Boolean);
-    if (!filtered.length) return;
-    await persist('overwhelm_list', filtered.join('\n. '));
-    setPicked(filtered[0]);
-    setStep('look');
-  };
-
-  const handleParkIt = async () => {
-    const filtered = items.map((s) => s.trim()).filter(Boolean);
+    setStep('thinking');
     if (filtered.length) await persist('overwhelm_list', filtered.join('\n. '));
-    setStep('parked');
-  };
 
-  const handleReframeSave = async () => {
-    await persist('overwhelm_reframe', reframe, { original: picked });
-    setStep('parked');
-  };
-
-  const handleBreakdownSave = async () => {
-    const cleaned = steps.map((s) => s.trim()).filter(Boolean);
-    if (!cleaned.length) return;
-    await persist('overwhelm_breakdown', cleaned.join('\n- '), { original: picked });
-    setStep('parked');
-  };
-
-  const handleWriteAbout = async () => {
-    await persist('overwhelm_write_link', picked);
-    navigate(`/journal/new?prompt=${encodeURIComponent(picked)}`);
+    let result = {
+      pick: filtered[0] ?? '',
+      step: filtered[0]
+        ? `Give five minutes to the first small part of "${filtered[0]}". Nothing else today.`
+        : 'Drink a glass of water, then do the one thing already in front of you.',
+      why: 'Small is enough right now.',
+    };
+    try {
+      const { data } = await supabase.functions.invoke('overwhelm-next-step', {
+        body: { items: filtered },
+      });
+      if (data && typeof (data as any).step === 'string' && (data as any).step.trim()) {
+        result = data as any;
+      }
+    } catch {
+      // deterministic fallback above already stands
+    }
+    setPlan(result);
+    void persist('overwhelm_next_step', result.step, { original: result.pick });
+    setStep('plan');
   };
 
   const heading = 'Put some';
@@ -84,12 +96,12 @@ export default function Overwhelmed() {
   return (
     <MomentChrome background="linear-gradient(180deg, #f7f4ef 0%, #efeae0 100%)">
       <div className="pt-4 pb-2">
-        {step !== 'list' && step !== 'parked' && (
+        {step === 'plan' && (
           <button
             type="button"
-            onClick={() => setStep('list')}
+            onClick={() => setStep('offload')}
             className="inline-flex items-center gap-1.5 text-[13px] mb-3 opacity-75 hover:opacity-100"
-            style={{ color: '#4a7c6a' }}
+            style={{ color: SAGE }}
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             Back to the list
@@ -97,33 +109,60 @@ export default function Overwhelmed() {
         )}
         <h1
           className="text-[30px] font-medium leading-[1.1] tracking-tight"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: '#1e3a2f' }}
+          style={{ fontFamily: "'Cormorant Garamond', serif", color: INK }}
         >
-          {step === 'list' && (
+          {step === 'settle' && <>Let's slow the breath first.</>}
+          {(step === 'offload' || step === 'thinking') && (
             <>
-              {heading} <em style={{ color: '#4a7c6a' }}>{gold}</em> {tail}
+              {heading} <em style={{ color: SAGE }}>{gold}</em> {tail}
             </>
           )}
-          {step === 'look' && <>Which one wants a little air?</>}
-          {step === 'reframe' && <>A softer way to hold it</>}
-          {step === 'breakdown' && <>Make it smaller</>}
+          {step === 'plan' && <>Start here.</>}
           {step === 'parked' && <>It's set down.</>}
         </h1>
-        {step === 'list' && (
+        {step === 'settle' && (
           <p className="text-[14px] mt-2" style={{ color: '#5a544c' }}>
-            you don't have to carry all of it right now.
+            Nothing to decide. Just follow the circle.
+          </p>
+        )}
+        {step === 'offload' && (
+          <p className="text-[14px] mt-2" style={{ color: '#5a544c' }}>
+            Type what's on you. Theralink will choose what to start with.
           </p>
         )}
       </div>
 
-      {step === 'list' && (
-        <>
-          <p
-            className="text-[14px] mt-3 italic"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: '#4a7c6a' }}
-          >
-            What's been heaviest today?
+      {step === 'settle' && (
+        <div className="flex-1 flex flex-col items-center justify-center">
+          <div
+            className="rounded-full transition-all ease-in-out"
+            style={{
+              width: phase === 'in' ? 200 : phase === 'hold' ? 200 : 120,
+              height: phase === 'in' ? 200 : phase === 'hold' ? 200 : 120,
+              transitionDuration: phase === 'hold' ? '400ms' : '3800ms',
+              background: 'radial-gradient(circle, rgba(74,124,106,0.22) 0%, rgba(74,124,106,0.06) 70%)',
+              border: '1px solid rgba(74,124,106,0.3)',
+            }}
+          />
+          <p className="mt-8 text-[15px]" style={{ color: INK }}>
+            {phase === 'in' ? 'Breathe in…' : phase === 'hold' ? 'Hold' : 'Breathe out…'}
           </p>
+          <p className="mt-1 text-[12px]" style={{ color: '#5a544c' }}>
+            {secondsLeft}s
+          </p>
+          <button
+            type="button"
+            onClick={() => setStep('offload')}
+            className="mt-8 text-[13px] underline-offset-4 hover:underline"
+            style={{ color: '#5a544c' }}
+          >
+            Skip ahead
+          </button>
+        </div>
+      )}
+
+      {step === 'offload' && (
+        <>
           <div className="space-y-2 mt-4">
             {items.map((v, i) => (
               <div
@@ -131,10 +170,7 @@ export default function Overwhelmed() {
                 className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-card"
                 style={{ border: '1px solid rgba(74,124,106,0.18)' }}
               >
-                <span
-                  className="w-1.5 h-1.5 rounded-full shrink-0"
-                  style={{ background: '#4a7c6a' }}
-                />
+                <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: SAGE }} />
                 <input
                   value={v}
                   onChange={(e) => update(i, e.target.value)}
@@ -150,7 +186,7 @@ export default function Overwhelmed() {
               className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-[13px]"
               style={{
                 border: '1px dashed rgba(74,124,106,0.4)',
-                color: '#4a7c6a',
+                color: SAGE,
                 background: 'transparent',
               }}
             >
@@ -162,15 +198,19 @@ export default function Overwhelmed() {
           <div className="mt-8 flex flex-col items-center gap-3">
             <button
               type="button"
-              onClick={handlePick}
+              onClick={decideForMe}
               className="w-full px-5 py-3.5 rounded-full text-[14px] font-medium transition-opacity hover:opacity-90"
-              style={{ background: '#1e3a2f', color: '#f7f4ef' }}
+              style={{ background: INK, color: '#f7f4ef' }}
             >
-              Pick one to look at →
+              Tell me where to start
             </button>
             <button
               type="button"
-              onClick={handleParkIt}
+              onClick={async () => {
+                const filtered = items.map((s) => s.trim()).filter(Boolean);
+                if (filtered.length) await persist('overwhelm_list', filtered.join('\n. '));
+                setStep('parked');
+              }}
               className="text-[13px] underline-offset-4 hover:underline"
               style={{ color: '#5a544c' }}
             >
@@ -180,94 +220,63 @@ export default function Overwhelmed() {
         </>
       )}
 
-      {step === 'look' && (
+      {step === 'thinking' && (
+        <div className="flex-1 flex flex-col items-center justify-center gap-3">
+          <Loader2 className="w-5 h-5 animate-spin" style={{ color: SAGE }} />
+          <p className="text-[13px]" style={{ color: '#5a544c' }}>
+            Working out the one thing that matters most…
+          </p>
+        </div>
+      )}
+
+      {step === 'plan' && plan && (
         <>
+          {plan.pick && (
+            <div
+              className="mt-4 px-4 py-3 rounded-2xl bg-card"
+              style={{ border: '1px solid rgba(74,124,106,0.22)' }}
+            >
+              <p className="text-[11px] uppercase tracking-wider mb-1" style={{ color: SAGE }}>
+                The one to hold today
+              </p>
+              <p className="text-[15px]" style={{ color: '#2a2620' }}>{plan.pick}</p>
+            </div>
+          )}
+
           <div
-            className="mt-4 px-4 py-3 rounded-2xl bg-card"
-            style={{ border: '1px solid rgba(74,124,106,0.22)' }}
+            className="mt-3 px-4 py-4 rounded-2xl"
+            style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)' }}
           >
-            <p className="text-[11px] uppercase tracking-wider mb-1" style={{ color: '#4a7c6a' }}>
-              What you picked
+            <p className="text-[11px] uppercase tracking-wider mb-1.5" style={{ color: SAGE }}>
+              Your next step
             </p>
-            <p className="text-[15px]" style={{ color: '#2a2620' }}>{picked}</p>
+            <p className="text-[15px] leading-snug" style={{ color: INK }}>{plan.step}</p>
+            {plan.why && (
+              <p className="text-[13px] mt-2" style={{ color: '#5a544c' }}>{plan.why}</p>
+            )}
           </div>
-          <p className="text-[13px] mt-5 mb-3" style={{ color: '#5a544c' }}>
-            Choose how you'd like to look at it.
-          </p>
-          <div className="space-y-2.5">
-            <ChoiceButton
-              icon={<RefreshCcw className="w-4 h-4" />}
-              title="Reframe it"
-              body="Write a softer, more balanced way to see this."
-              onClick={() => setStep('reframe')}
-            />
-            <ChoiceButton
-              icon={<ListChecks className="w-4 h-4" />}
-              title="Break it down"
-              body="Turn it into one to three tiny next steps."
-              onClick={() => setStep('breakdown')}
-            />
-            <ChoiceButton
-              icon={<PenLine className="w-4 h-4" />}
-              title="Write about it"
-              body="Open your journal and unpack it in your own words."
-              onClick={handleWriteAbout}
-            />
-          </div>
-        </>
-      )}
 
-      {step === 'reframe' && (
-        <>
-          <p className="text-[13px] mt-4 mb-3" style={{ color: '#5a544c' }}>
-            About: <span style={{ color: '#1e3a2f' }}>{picked}</span>
-          </p>
-          <textarea
-            value={reframe}
-            onChange={(e) => setReframe(e.target.value.slice(0, 400))}
-            placeholder="If a kind friend saw this, what would they say?"
-            rows={5}
-            className="w-full rounded-2xl bg-card px-4 py-3 text-[14px] outline-none"
-            style={{ border: '1px solid rgba(74,124,106,0.22)', color: '#2a2620' }}
-          />
-          <button
-            type="button"
-            disabled={!reframe.trim()}
-            onClick={handleReframeSave}
-            className="mt-4 w-full px-5 py-3.5 rounded-full text-[14px] font-medium disabled:opacity-40"
-            style={{ background: '#1e3a2f', color: '#f7f4ef' }}
-          >
-            Save this reframe
-          </button>
-        </>
-      )}
-
-      {step === 'breakdown' && (
-        <>
-          <p className="text-[13px] mt-4 mb-3" style={{ color: '#5a544c' }}>
-            About: <span style={{ color: '#1e3a2f' }}>{picked}</span>
-          </p>
-          <div className="space-y-2">
-            {steps.map((s, i) => (
-              <input
-                key={i}
-                value={s}
-                onChange={(e) => updateStep(i, e.target.value)}
-                placeholder={`Tiny step ${i + 1}…`}
-                className="w-full rounded-2xl bg-card px-4 py-3 text-[14px] outline-none"
-                style={{ border: '1px solid rgba(74,124,106,0.22)', color: '#2a2620' }}
-              />
-            ))}
+          <div className="mt-7 flex flex-col items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setStep('parked')}
+              className="w-full px-5 py-3.5 rounded-full text-[14px] font-medium transition-opacity hover:opacity-90"
+              style={{ background: INK, color: '#f7f4ef' }}
+            >
+              Okay, I'll start there
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                void persist('overwhelm_write_link', plan.pick);
+                navigate(`/journal/new?prompt=${encodeURIComponent(plan.pick || plan.step)}`);
+              }}
+              className="text-[13px] underline-offset-4 hover:underline"
+              style={{ color: '#5a544c' }}
+            >
+              Something else instead. write about it
+            </button>
           </div>
-          <button
-            type="button"
-            disabled={steps.every((s) => !s.trim())}
-            onClick={handleBreakdownSave}
-            className="mt-4 w-full px-5 py-3.5 rounded-full text-[14px] font-medium disabled:opacity-40"
-            style={{ background: '#1e3a2f', color: '#f7f4ef' }}
-          >
-            Save these steps
-          </button>
         </>
       )}
 
@@ -280,39 +289,5 @@ export default function Overwhelmed() {
         </div>
       )}
     </MomentChrome>
-  );
-}
-
-function ChoiceButton({
-  icon,
-  title,
-  body,
-  onClick,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  body: string;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="w-full text-left px-4 py-3.5 rounded-2xl bg-card transition-all hover:-translate-y-0.5 hover:shadow-sm"
-      style={{ border: '1px solid rgba(74,124,106,0.22)' }}
-    >
-      <div className="flex items-start gap-3">
-        <span
-          className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-          style={{ background: 'rgba(74,124,106,0.12)', color: '#4a7c6a' }}
-        >
-          {icon}
-        </span>
-        <div className="min-w-0">
-          <p className="text-[14px] font-medium" style={{ color: '#1e3a2f' }}>{title}</p>
-          <p className="text-[12.5px] mt-0.5" style={{ color: '#5a544c' }}>{body}</p>
-        </div>
-      </div>
-    </button>
   );
 }

@@ -46,7 +46,7 @@ export function EditorialSocialProofBar() {
       <span className="hidden md:block w-px h-6" style={{ background: 'var(--ll-border)' }} />
 
       <span className="text-[13px]" style={{ color: 'var(--ll-ink-light)' }}>
-        🇬🇧&nbsp;&nbsp;{t('socialBar.uk', 'Built for UK private practice')}
+        {t('socialBar.uk', 'Built for private practice worldwide')}
       </span>
 
       <span className="hidden md:block w-px h-6" style={{ background: 'var(--ll-border)' }} />

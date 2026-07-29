@@ -61,6 +61,7 @@ export const LICENSE_OPTIONS: LicenseOption[] = [
   { value: 'Occupational Therapist - Mental Health (registered)' },
   { value: 'Pastoral Counselor (certified)' },
   { value: 'ICF Accredited Coach (PCC / MCC) - non-clinical' },
+  { value: 'Registered / licensed outside the listed regions (specify regulator)' },
   { value: 'Other (please specify in bio)' },
 ];
 
