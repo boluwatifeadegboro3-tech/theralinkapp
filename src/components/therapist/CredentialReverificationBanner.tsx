@@ -43,7 +43,7 @@ export function CredentialReverificationBanner() {
       <div className="text-sm">
         <p className="font-medium text-foreground">Credentials under re-verification</p>
         <p className="text-xs text-muted-foreground mt-1">
-          You updated a verified detail{requestedAt ? ` on ${new Date(requestedAt).toLocaleDateString()}` : ''}. Your profile stays live while our clinical team reviews the change — usually within 2–3 business days.
+          You updated a verified detail{requestedAt ? ` on ${new Date(requestedAt).toLocaleDateString()}` : ''}. Your profile stays live while our clinical team reviews the change — usually within usually within minutes, up to 24 hours.
         </p>
       </div>
     </div>

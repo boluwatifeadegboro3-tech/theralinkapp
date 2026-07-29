@@ -68,7 +68,7 @@ export default function BecomeTherapist() {
 
   const steps = [
     { step: 1, title: 'Apply', description: 'Submit your credentials and professional background' },
-    { step: 2, title: 'Review', description: 'Our team reviews your application (2–3 business days)' },
+    { step: 2, title: 'Review', description: 'Our team reviews your application (usually within minutes, up to 24 hours)' },
     { step: 3, title: 'Verify', description: 'Complete a brief credentials verification call' },
     { step: 4, title: 'Start', description: 'Access your console and begin connecting with clients' },
   ];
@@ -143,7 +143,7 @@ export default function BecomeTherapist() {
                         </div>
                         <h3 className="text-lg font-semibold text-foreground">Application Under Review</h3>
                         <p className="text-muted-foreground text-sm">
-                          We're reviewing your credentials. You'll hear from us within 2–3 business days via email.
+                          We're reviewing your credentials. You'll hear from us within usually within minutes, up to 24 hours via email.
                         </p>
                         <div className="p-3 bg-primary/5 rounded-lg flex items-start gap-2 text-left">
                           <Mail className="h-4 w-4 text-primary shrink-0 mt-0.5" />

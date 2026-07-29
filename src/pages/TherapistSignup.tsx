@@ -639,7 +639,7 @@ export default function TherapistSignup() {
               </div>
               <h2 className="text-2xl font-bold text-foreground">Application Submitted! 🎉</h2>
               <p className="text-muted-foreground max-w-sm mx-auto">
-                Our team will review your credentials within 2–3 business days. Keep an eye on your inbox. we'll notify you as soon as a decision is made.
+                Our team will review your credentials within usually within minutes, up to 24 hours. Keep an eye on your inbox. we'll notify you as soon as a decision is made.
               </p>
               <p className="text-sm text-muted-foreground max-w-sm mx-auto">
                 While you wait, you're welcome to use Theralink the way clients do. try a check in, explore the tools, see the experience from their side.
@@ -1368,7 +1368,7 @@ export default function TherapistSignup() {
 
                   <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 text-sm text-muted-foreground space-y-1">
                     <p className="font-medium text-foreground">What happens next?</p>
-                    <p>• Our team reviews your application within 2–3 business days</p>
+                    <p>• Our team reviews your application within usually within minutes, up to 24 hours</p>
                     <p>• We may reach out for additional verification</p>
                     <p>• You'll be notified by email once a decision is made</p>
                   </div>

@@ -8,6 +8,29 @@ import { captureAttribution } from "./lib/signupAttribution";
 // before any auth flow. Stored in localStorage and recorded on sign-up.
 captureAttribution();
 
+// "Remember me" enforcement. Supabase client always uses localStorage for
+// session persistence, so we simulate session-only storage by clearing the
+// persisted session on a fresh tab when the user opted out of "Remember me".
+// - `theralink_session_only` lives in localStorage (set at sign-in).
+// - `theralink_tab_alive` lives in sessionStorage (cleared when browser closes).
+// If session_only is set and this is a brand-new tab (no tab_alive marker),
+// wipe any `sb-*` auth tokens so the user is signed out.
+(() => {
+  try {
+    const sessionOnly = localStorage.getItem("theralink_session_only") === "true";
+    const tabAlive = sessionStorage.getItem("theralink_tab_alive") === "1";
+    if (sessionOnly && !tabAlive) {
+      Object.keys(localStorage)
+        .filter((k) => k.startsWith("sb-") && k.endsWith("-auth-token"))
+        .forEach((k) => localStorage.removeItem(k));
+      localStorage.removeItem("theralink_session_only");
+    }
+    sessionStorage.setItem("theralink_tab_alive", "1");
+  } catch {
+    // storage unavailable — nothing to do
+  }
+})();
+
 // Recover from stale deployment chunks. If a user has the app open during a
 // deploy, route-level dynamic imports can fail and make taps feel like the
 // dashboard is frozen. Clear app caches once and reload into the fresh bundle.
