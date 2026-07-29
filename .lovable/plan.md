@@ -1,31 +1,56 @@
-## Fixes
+## 1. Today's Focus info popover — fit the screen, say less
 
-### 1. Splash screen — subtle loading animation, no flashing
-`src/components/SplashScreen.tsx` currently renders a static wordmark. The "flashing multiple times" happens because the splash mounts/unmounts on every Suspense boundary during route hydration.
-- Add a calm loading indicator: keep the "Theralink" wordmark, add a slim horizontal progress bar underneath (indeterminate shimmer using an existing keyframe like `animate-pulse` on an `::after` sliver), plus a soft fade-in on mount (`opacity-0 → 100` over ~180ms) so remounts don't flash.
-- Add a short min-display delay (~250ms) on the auth-hydration/route Suspense fallback wrapper so the splash doesn't appear for sub-frame flickers. Only render the splash if hydration takes >120ms.
+The popover currently overflows the top of the viewport on mobile (screenshot 1).
 
-### 2. Today's Focus info popover — more organised
-The current `FeatureExplainer` popover on the Today's Focus card shows three walls of text (What it is / What it does / When to use it) with no visual structure (see uploaded screenshot IMG_6134).
-- Restructure the popover content: title header with the icon, then three compact labelled rows with clear typographic hierarchy (small caps label, one-sentence body). Tighter line-height, more whitespace between blocks, max-width narrower, and a subtle divider between rows.
-- Bullet the four slots (Right now / Later today / This afternoon / Tonight) as a small inline list rather than prose.
+- Cap it to the viewport: width `min(20rem, calc(100vw - 2rem))`, `max-height: 70vh` with internal scroll, `side="bottom"`, `collisionPadding`, and `avoidCollisions` so it never runs off the top.
+- Cut the copy roughly in half:
+  - What it is: "Your personalised plan for today."
+  - What it does: "Four small actions — right now, later today, this afternoon, tonight."
+  - When to use it: "Open it each morning and tick actions off."
+- Drop the bullet list (now folded into one line) so the card is 3 short rows.
 
-### 3. Landing page — button + spacing organisation
-Screenshot IMG_6131 shows the audience toggle where "I'm a therapist" wraps to two lines and its underline treatment collides with the pill border, while "I'm here for my wellbeing" also wraps. Overall the hero has uneven vertical rhythm on mobile.
-- In `src/components/landing/editorial/EditorialHero.tsx`:
-  - Make the toggle a full-width two-column grid on mobile (`grid grid-cols-2 w-full`) so both buttons get equal width, remove the underline on inactive tab (rely on colour + background contrast), keep pill shape.
-  - Shorten labels on narrow viewports: "I'm a therapist" stays; "I'm here for my wellbeing" → same copy but allow it to wrap on two lines cleanly by tightening `leading-[1.15]` and reducing horizontal padding from `px-7` to `px-4` on mobile.
-  - Tighten vertical rhythm: heading `mb-6 → mb-5`, subline `mb-5 → mb-4`, body `mb-9 → mb-7`, and reduce hero section `pb-12 → pb-10` on mobile.
-  - Center-align the "Choose the experience that's right for you" label on mobile so it aligns with the toggle above the headline.
+## 2. Header vibration while scrolling
 
-### 4. Header/URL-bar jitter while scrolling
-The screen recording top area shows the mobile Safari URL bar collapsing/expanding while scrolling, which visually pushes the sticky `Theralink` header up/down. `DashboardHeader.tsx` already has `bg-background sticky top-0 h-16 transform-gpu will-change-transform` — the jitter is from the browser toolbar behaviour combined with the header sitting flush at `top-0` without `overscroll-behavior` on the body.
-- Add `overscroll-behavior-y: none` to the app root (or the dashboard scroll container) so the rubber-band scroll doesn't repaint the header.
-- Add `contain: layout paint` to the header element to isolate compositing.
-- Ensure `body`/`html` use `min-height: 100dvh` (not `100vh`) so the layout doesn't reflow when the URL bar hides/shows.
-- Apply the same three-line fix to the landing nav in `src/pages/Landing.tsx` and any therapist-portal header using the same pattern.
+The sticky dashboard header (circled in screenshot 2) jitters and content shows through above it on iOS.
+
+- Remove `transform-gpu will-change-transform` from `DashboardHeader` — a promoted layer on a `position: sticky` element is what causes the repaint wobble in mobile Safari.
+- Keep `sticky top-0`, opaque `bg-background`, fixed `h-16`, and add `contain: paint`.
+- Apply the same treatment to the landing nav in `src/pages/Landing.tsx` and the therapist portal header if they use the same pattern.
+
+## 3. Today's Focus actions don't change when "what I'm carrying" is updated
+
+Verified causes in `supabase/functions/generate-focus-plan/index.ts`:
+
+- `CARRY_TO_TRIGGER` only maps 8 life-experience ids. The full picker has ~40, so most selections map to **zero** triggers and fall through to the hardcoded `triggers.push("stress")` fallback — same input, same plan.
+- The action library has uneven trigger coverage (grief: 4 actions, anxiety: 21). Combined with the hard novelty rule (`seenIds` → `-Infinity` for anything used in the last 14 days), the few grief-specific actions get filtered out and generic actions win again.
+
+Fixes:
+- Expand `CARRY_TO_TRIGGER` to cover every id in `src/lib/lifeExperiences.ts` (grouped mapping — loss ids → `grief`/`low_mood`, identity ids → `low_mood`, work ids → `work_stress`/`burnout`, etc.).
+- Turn the 14-day novelty rule into a soft penalty (e.g. `-3`) rather than `-Infinity`, so a strongly matching action still wins over a generic unseen one.
+- Increase the weight of the top carrying trigger so carrying dominates time-band and weight tie-breaks.
+- On the client, after the forced regenerate resolves, refetch instead of relying only on the returned payload, so the card visibly updates.
+
+## 4. "I'm overwhelmed" should do the work for the user
+
+Today `/moments/overwhelmed` asks the user to list items and then pick one and choose Reframe / Break down / Write — more decisions while overwhelmed.
+
+New flow (replacing the choice step, keeping the same visual language):
+1. **Settle** — a 40-second guided breath (paced circle) starts immediately, no input required.
+2. **Offload** — "What's on you right now?" free-text or quick list, single field, optional.
+3. **Theralink decides** — instead of asking the user to pick, the app picks the single item and the single next step for them, states it plainly ("Start here: …"), and offers one action button. Uses the existing `pulse-next-step` style edge call when text was entered, with a deterministic rule-based fallback so it always resolves offline.
+4. **Set it down** — confirmation screen; everything captured to `captured_moments` as today.
+
+Reframe / break-down / journal remain reachable, but as a secondary "something else instead" link, not the primary path.
+
+## 5. Make it clear Theralink isn't UK-only
+
+Current copy says "UK-based platform", "Built for UK private practice", "Encrypted and stored in the UK".
+
+- Therapist landing (`EditorialHero`, `EditorialSocialProofBar`, `FinalCtaDark`, client `FinalCtaClient`): change to wording like "Built for private practice worldwide · UK-hosted, EU-safe data" and drop the 🇬🇧-only framing from the social-proof bar.
+- Privacy section: keep the factual hosting statement ("Encrypted and stored in the UK") but add "Available to therapists and clients internationally."
+- Therapist onboarding (`TherapistSignup`): add a short line under the credentials step — "Practising outside the UK? You're welcome here — enter your local regulator or registration body." Broaden the licensing-body/country placeholders beyond BACP examples, and make the license-type list show a clear "Outside the UK / other regulator" option.
 
 ## Technical notes
-- Files: `src/components/SplashScreen.tsx`, wherever the Suspense fallback wraps routes (likely `src/main.tsx` or `src/App.tsx`), `src/components/layout/FeatureExplainer.tsx` (or the Today's Focus usage in `src/components/dashboard/YourPathTodayCard.tsx`), `src/components/landing/editorial/EditorialHero.tsx`, `src/components/dashboard/DashboardHeader.tsx`, `src/pages/Landing.tsx`, `src/index.css` for the global `overscroll-behavior` + `100dvh`.
-- No backend or schema changes.
-- Scope: presentation only.
+
+- Files: `src/components/layout/FeatureExplainer.tsx`, `src/components/dashboard/YourPathTodayCard.tsx`, `src/components/dashboard/DashboardHeader.tsx`, `src/pages/Landing.tsx`, `src/pages/moments/Overwhelmed.tsx`, `supabase/functions/generate-focus-plan/index.ts`, `src/hooks/useFocusActionPlan.ts`, the four landing copy files, `src/pages/TherapistSignup.tsx`, `src/config/therapistLicenseTypes.ts`.
+- No schema changes; one edge function redeploy.
