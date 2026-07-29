@@ -1,3 +1,4 @@
+import { invokeFn } from "@/lib/invokeFn";
 import { useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -85,8 +86,7 @@ export function useDailyFocus(): DailyFocusResult {
       }
 
       try {
-        const { data, error } = await supabase.functions.invoke('generate-todays-focus', {
-          body: { force: stale, time_band: band },
+        const { data, error } = await invokeFn('generate-todays-focus', { force: stale, time_band: band },
         });
         if (!cancelled && !error && data?.focus) {
           setFocus(rowToFocus(data.focus));

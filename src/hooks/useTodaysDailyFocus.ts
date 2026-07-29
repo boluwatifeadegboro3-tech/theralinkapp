@@ -1,3 +1,4 @@
+import { invokeFn } from "@/lib/invokeFn";
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -228,8 +229,7 @@ export function useTodaysDailyFocus() {
         }
 
         try {
-          const { data, error } = await supabase.functions.invoke('generate-todays-focus', {
-            body: {
+          const { data, error } = await invokeFn('generate-todays-focus', {
               local_date,
               force: opts.force || stale,
               preserve_header: !!opts.preserveHeader,
