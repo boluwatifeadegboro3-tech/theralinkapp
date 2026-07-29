@@ -77,12 +77,16 @@ function Tag({ label }: { label: string }) {
 function Card({
   t,
   requested,
+  pending,
   onRequest,
+  onCancel,
   onOpen,
 }: {
   t: DiscoverableTherapist;
   requested: boolean;
+  pending: boolean;
   onRequest: (id: string) => void;
+  onCancel: (id: string) => void;
   onOpen: (id: string) => void;
 }) {
   const name = t.public_display_name || t.nickname || 'Therapist';
@@ -130,19 +134,38 @@ function Card({
         </p>
       </button>
 
-      <button
-        type="button"
-        onClick={() => !requested && onRequest(t.id)}
-        disabled={requested}
-        className="w-full text-[13px] font-semibold rounded-full py-2.5 transition-all"
-        style={
-          requested
-            ? { background: '#eef6f1', color: '#4a7a65', border: '1px solid #c8e0d4' }
-            : { background: FOREST_DEEP, color: '#f7f4ef', border: '1px solid transparent' }
-        }
-      >
-        {requested ? 'Requested ✓' : 'Request session'}
-      </button>
+      {pending ? (
+        <div className="grid grid-cols-2 gap-2">
+          <div
+            className="text-[13px] font-semibold rounded-full py-2.5 text-center"
+            style={{ background: '#eef6f1', color: '#4a7a65', border: '1px solid #c8e0d4' }}
+          >
+            Requested ✓
+          </div>
+          <button
+            type="button"
+            onClick={() => onCancel(t.id)}
+            className="w-full text-[13px] font-semibold rounded-full py-2.5 transition-all"
+            style={{ background: '#fff', color: '#8a5a5a', border: '1px solid #e4c8c8' }}
+          >
+            Cancel request
+          </button>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => !requested && onRequest(t.id)}
+          disabled={requested}
+          className="w-full text-[13px] font-semibold rounded-full py-2.5 transition-all"
+          style={
+            requested
+              ? { background: '#eef6f1', color: '#4a7a65', border: '1px solid #c8e0d4' }
+              : { background: FOREST_DEEP, color: '#f7f4ef', border: '1px solid transparent' }
+          }
+        >
+          {requested ? 'Connected ✓' : 'Request session'}
+        </button>
+      )}
     </div>
   );
 }
