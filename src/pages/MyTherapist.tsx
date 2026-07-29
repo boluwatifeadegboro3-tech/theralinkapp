@@ -407,13 +407,41 @@ export default function MyTherapist() {
                   </p>
                 )}
               </div>
-              <Button
-                onClick={() => setChatOpen(true)}
-                className="gap-2 shrink-0 w-full sm:w-auto"
-              >
-                <MessageCircle className="h-4 w-4" />
-                {t('myTherapist.messageBtn')}
-              </Button>
+              <div className="flex flex-col gap-2 shrink-0 w-full sm:w-auto">
+                <Button
+                  onClick={() => setChatOpen(true)}
+                  className="gap-2 w-full sm:w-auto"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  {t('myTherapist.messageBtn')}
+                </Button>
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive">
+                      Disconnect
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent>
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>Disconnect from {connection.therapistName}?</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        You'll no longer share check-ins, assignments, or messages with this therapist.
+                        You can reconnect later by invitation. This does not delete your account or data.
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>Keep connection</AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={handleDisconnect}
+                        disabled={disconnecting}
+                        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                      >
+                        {disconnecting ? 'Disconnecting…' : 'Disconnect'}
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              </div>
             </div>
           </CardContent>
         </Card>
