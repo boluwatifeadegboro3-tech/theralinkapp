@@ -63,7 +63,9 @@ export function useSupportChat() {
   const [checkInContext, setCheckInContext] = useState<CheckInContext | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const pendingConversationRef = useRef<Promise<string | null> | null>(null);
+  const resolvedConversationIdRef = useRef<string | null>(null);
   const primedCheckInRef = useRef<string | null>(null);
+
 
   const formatBodyZones = (zones?: string[] | null) => {
     const labels: Record<string, string> = {
