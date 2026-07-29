@@ -84,13 +84,14 @@ export default function Landing() {
     <div className="landing-theme min-h-screen flex flex-col">
       {/* ── Sticky Nav ── */}
       <nav
-        className="landing-nav sticky left-0 right-0 z-50 px-6 md:px-12 flex items-center justify-between backdrop-blur-md"
+        className="landing-nav sticky left-0 right-0 z-50 h-16 px-6 md:px-12 flex items-center justify-between transform-gpu will-change-transform"
         style={{
           top: 0,
-          background: 'rgba(247,244,239,0.92)',
+          background: 'var(--ll-cream)',
           borderBottom: '1px solid var(--ll-border)',
         }}
       >
+
         <Link to="/" className="font-display text-[22px] font-semibold tracking-tight" style={{ color: 'var(--ll-ink)' }}>
           Thera<span style={{ color: 'var(--ll-sage)' }}>link</span>
         </Link>
