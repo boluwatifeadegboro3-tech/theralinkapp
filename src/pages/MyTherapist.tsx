@@ -400,6 +400,42 @@ export default function MyTherapist() {
           therapistName={connection.therapistName}
         />
 
+        {/* Client's own pending session requests (can be cancelled) */}
+        {pendingRequests.length > 0 && (
+          <Card className="border-primary/20">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm flex items-center gap-2">
+                <Clock className="h-4 w-4 text-primary" />
+                Your pending requests
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              {pendingRequests.map((r) => (
+                <div key={r.id} className="flex items-center justify-between gap-3 p-3 rounded-lg border border-border">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-foreground">
+                      {format(new Date(r.proposed_time), 'EEE, MMM d @ HH:mm')}
+                    </p>
+                    {r.client_note && (
+                      <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{r.client_note}</p>
+                    )}
+                    <Badge variant="outline" className="mt-1.5 text-[10px]">Awaiting therapist</Badge>
+                  </div>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => cancelSessionRequest(r.id)}
+                    disabled={cancellingRequestId === r.id}
+                  >
+                    {cancellingRequestId === r.id ? 'Cancelling…' : 'Cancel'}
+                  </Button>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        )}
+
+
         {/* Tabs: exercises + sessions + book */}
         <Tabs defaultValue="exercises">
           <TabsList className="w-full overflow-x-auto flex-nowrap justify-start no-scrollbar">
