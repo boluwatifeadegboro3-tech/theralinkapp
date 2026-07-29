@@ -70,7 +70,11 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
     setSaving(false);
     if (error) {
       toast({ title: "Couldn't save", description: error.message, variant: 'destructive' });
+      return;
     }
+    // Regenerate today's focus plan so the actions immediately reflect the
+    // updated "what I'm carrying" selection.
+    supabase.functions.invoke('generate-focus-plan', { body: { force: true } }).catch(() => {});
   }, [user?.id, toast]);
 
   const scheduleSave = useCallback((next: Set<string>, customs: string[]) => {
