@@ -65,6 +65,8 @@ export default function MyTherapist() {
   const [selectedSlotTime, setSelectedSlotTime] = useState<string | null>(null);
   const [requestNote, setRequestNote] = useState('');
   const [submittingRequest, setSubmittingRequest] = useState(false);
+  const [pendingRequests, setPendingRequests] = useState<Array<{ id: string; proposed_time: string; client_note: string | null; status: string }>>([]);
+  const [cancellingRequestId, setCancellingRequestId] = useState<string | null>(null);
 
   // Exercise completion state
   const [completionDialogOpen, setCompletionDialogOpen] = useState(false);
@@ -158,7 +160,32 @@ export default function MyTherapist() {
     setAvailabilitySlots((slotsData as AvailabilitySlot[]) || []);
     setLoadingAvailability(false);
 
+    const { data: pendingReqs } = await (supabase as any)
+      .from('session_requests')
+      .select('id, proposed_time, client_note, status')
+      .eq('therapist_client_id', connData.id)
+      .eq('status', 'pending')
+      .order('proposed_time', { ascending: true });
+    setPendingRequests((pendingReqs as any[]) || []);
+
     setLoading(false);
+  };
+
+  const cancelSessionRequest = async (id: string) => {
+    setCancellingRequestId(id);
+    try {
+      const { error } = await (supabase as any)
+        .from('session_requests')
+        .update({ status: 'cancelled' })
+        .eq('id', id);
+      if (error) throw error;
+      setPendingRequests(prev => prev.filter(r => r.id !== id));
+      toast({ title: 'Request cancelled' });
+    } catch {
+      toast({ title: 'Error', description: 'Could not cancel request.', variant: 'destructive' });
+    } finally {
+      setCancellingRequestId(null);
+    }
   };
 
   const getStatusBadge = (status: string) => {
@@ -253,7 +280,7 @@ export default function MyTherapist() {
     if (!connection || !user || !selectedSlotTime) return;
     setSubmittingRequest(true);
     try {
-      const { error } = await (supabase as any)
+      const { data: inserted, error } = await (supabase as any)
         .from('session_requests')
         .insert({
           therapist_client_id: connection.connectionId,
@@ -261,8 +288,11 @@ export default function MyTherapist() {
           proposed_time: selectedSlotTime,
           status: 'pending',
           client_note: requestNote.trim() || null,
-        });
+        })
+        .select('id, proposed_time, client_note, status')
+        .single();
       if (error) throw error;
+      if (inserted) setPendingRequests(prev => [...prev, inserted as any]);
       toast({
         title: tT('availability.requests.pending'),
         description: 'Your therapist will confirm soon.',
@@ -372,6 +402,42 @@ export default function MyTherapist() {
           therapistClientId={connection.connectionId}
           therapistName={connection.therapistName}
         />
+
+        {/* Client's own pending session requests (can be cancelled) */}
+        {pendingRequests.length > 0 && (
+          <Card className="border-primary/20">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm flex items-center gap-2">
+                <Clock className="h-4 w-4 text-primary" />
+                Your pending requests
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-2">
+              {pendingRequests.map((r) => (
+                <div key={r.id} className="flex items-center justify-between gap-3 p-3 rounded-lg border border-border">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-foreground">
+                      {format(new Date(r.proposed_time), 'EEE, MMM d @ HH:mm')}
+                    </p>
+                    {r.client_note && (
+                      <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{r.client_note}</p>
+                    )}
+                    <Badge variant="outline" className="mt-1.5 text-[10px]">Awaiting therapist</Badge>
+                  </div>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => cancelSessionRequest(r.id)}
+                    disabled={cancellingRequestId === r.id}
+                  >
+                    {cancellingRequestId === r.id ? 'Cancelling…' : 'Cancel'}
+                  </Button>
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        )}
+
 
         {/* Tabs: exercises + sessions + book */}
         <Tabs defaultValue="exercises">
