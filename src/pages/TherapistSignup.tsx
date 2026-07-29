@@ -906,6 +906,10 @@ export default function TherapistSignup() {
                         </Select>
                         {aboutForm.formState.errors.licenseType && <p className="text-sm text-destructive">{aboutForm.formState.errors.licenseType.message}</p>}
                       </div>
+                      <p className="text-sm text-muted-foreground">
+                        Practising outside the UK? You're welcome here. Theralink is used by
+                        practitioners worldwide. enter your local regulator or registration body below.
+                      </p>
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <Label>Licence Number *</Label>
@@ -914,14 +918,14 @@ export default function TherapistSignup() {
                         </div>
                         <div className="space-y-2">
                           <Label>Licensing body *</Label>
-                          <Input placeholder="e.g. BACP, HCPC, APA" {...aboutForm.register('licensingBody')} />
+                          <Input placeholder="e.g. BACP, HCPC, APA, PSI, AHPRA, your local regulator" {...aboutForm.register('licensingBody')} />
                           {aboutForm.formState.errors.licensingBody && <p className="text-sm text-destructive">{aboutForm.formState.errors.licensingBody.message}</p>}
                         </div>
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <Label>State / Region *</Label>
-                          <Input placeholder="e.g. California" {...aboutForm.register('licenseState')} />
+                          <Input placeholder="e.g. California, Ontario, Lagos, n/a" {...aboutForm.register('licenseState')} />
                           {aboutForm.formState.errors.licenseState && <p className="text-sm text-destructive">{aboutForm.formState.errors.licenseState.message}</p>}
                         </div>
                         <div className="space-y-2">
@@ -1058,7 +1062,7 @@ export default function TherapistSignup() {
                       <div className="grid sm:grid-cols-2 gap-4">
                         <div className="space-y-2">
                           <Label>Country *</Label>
-                          <Input placeholder="United Kingdom" {...aboutForm.register('country')} />
+                          <Input placeholder="Any country. e.g. United Kingdom, Ireland, USA, Nigeria" {...aboutForm.register('country')} />
                           {aboutForm.formState.errors.country && <p className="text-sm text-destructive">{aboutForm.formState.errors.country.message}</p>}
                         </div>
                         <div className="space-y-2">
