@@ -1,7 +1,7 @@
 import { useRef, useState, useLayoutEffect, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { History, PenSquare, AlertTriangle, PhoneCall, X } from 'lucide-react';
+import { History, PenSquare, AlertTriangle, PhoneCall } from 'lucide-react';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
@@ -227,15 +227,11 @@ export function SupportChatContainer() {
           side="left"
           className="w-full sm:max-w-md p-0 flex flex-col"
         >
-          <div className="flex items-center justify-between px-5 py-4 border-b border-border/60">
-            <div>
-              <SheetTitle className="text-lg font-serif tracking-tight">Conversations</SheetTitle>
-              <p className="text-xs text-muted-foreground mt-0.5">Here for you, always.</p>
-            </div>
-            <Button variant="ghost" size="icon" onClick={() => setHistoryOpen(false)} className="h-8 w-8">
-              <X className="h-4 w-4" />
-            </Button>
+          <div className="px-5 py-4 border-b border-border/60">
+            <SheetTitle className="text-lg font-serif tracking-tight">Conversations</SheetTitle>
+            <p className="text-xs text-muted-foreground mt-0.5">Here for you, always.</p>
           </div>
+
           <div className="flex-1 min-h-0">
             <ConversationList
               conversations={conversations}
@@ -256,10 +252,11 @@ export function SupportChatContainer() {
             <div className="flex items-center gap-2.5">
               <img
                 src={theralinkLogo}
-                alt="Theralink"
+                alt="Thera"
                 width={22}
                 height={22}
                 className="w-5 h-5 object-contain opacity-80"
+
               />
               <span className="text-sm font-medium tracking-tight text-foreground">Thera</span>
             </div>

@@ -63,7 +63,9 @@ export function useSupportChat() {
   const [checkInContext, setCheckInContext] = useState<CheckInContext | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const pendingConversationRef = useRef<Promise<string | null> | null>(null);
+  const resolvedConversationIdRef = useRef<string | null>(null);
   const primedCheckInRef = useRef<string | null>(null);
+
 
   const formatBodyZones = (zones?: string[] | null) => {
     const labels: Record<string, string> = {
@@ -434,21 +436,22 @@ export function useSupportChat() {
       // Handle conversation creation and message saving in background
       let convId = currentConversationId;
       if (!convId) {
-        // Create conversation in background, track with ref for cleanup
+        resolvedConversationIdRef.current = null;
         pendingConversationRef.current = createConversation(input.trim());
         pendingConversationRef.current.then(newConvId => {
           if (newConvId) {
             convId = newConvId;
+            resolvedConversationIdRef.current = newConvId;
             setCurrentConversationId(newConvId);
             // Save user message after conversation is created
             saveMessage(newConvId, 'user', input.trim());
           }
-          pendingConversationRef.current = null;
         });
       } else {
         // Fire and forget - save user message in background
         saveMessage(convId, 'user', input.trim());
       }
+
 
       // Fire-and-forget memory extraction on the user's turn.
       void import('@/lib/memory').then(({ rememberFromText }) =>
@@ -555,10 +558,14 @@ export function useSupportChat() {
       });
 
       // Save assistant message after streaming completes (store visible content only)
-      const finalConvId = currentConversationId || await pendingConversationRef.current;
+      const finalConvId =
+        currentConversationId ||
+        resolvedConversationIdRef.current ||
+        (pendingConversationRef.current ? await pendingConversationRef.current : null);
       if (finalConvId && finalContent) {
         saveMessage(finalConvId, 'assistant', finalContent);
       }
+
 
       // Non-blocking emotional analysis after stream completes
       if (assistantContent) {

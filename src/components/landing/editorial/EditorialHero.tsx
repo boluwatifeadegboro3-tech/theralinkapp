@@ -24,21 +24,14 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
     >
       <div className="max-w-[1200px] mx-auto relative">
         <div className="max-w-[620px] relative z-10">
-          {/* Role tagline */}
+          {/* Section heading */}
           <p
-            className="text-[11px] md:text-[12px] font-medium tracking-[0.18em] uppercase mb-3 ll-fade-up"
-            style={{ color: 'var(--ll-sage)', animationDelay: '0.1s' }}
+            className="text-[13px] md:text-[14px] font-medium tracking-tight mb-3 ll-fade-up"
+            style={{ color: 'var(--ll-ink-light)', animationDelay: '0.1s' }}
           >
-            {audience === 'therapist' ? 'For practitioners' : 'For me'}
+            Choose the experience that's right for you.
           </p>
 
-          {/* Tap hint */}
-          <p
-            className="text-[12px] mb-1 ll-fade-up"
-            style={{ color: 'var(--ll-ink-muted)', animationDelay: '0.12s', letterSpacing: '0.04em' }}
-          >
-            ↓ Tap to switch view
-          </p>
 
           {/* Audience toggle */}
           <div
@@ -82,7 +75,8 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                 textDecorationThickness: '1px',
               }}
             >
-              I need support
+              I'm here for my wellbeing
+
             </button>
           </div>
 
@@ -111,8 +105,9 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             style={{ color: 'var(--ll-ink)', animationDelay: '0.3s' }}
           >
             {audience === 'client'
-              ? "Whether you're in therapy or just looking after yourself."
-              : 'Run your practice. Clear the admin desk. Support your clients between sessions.'}
+              ? "Whether you're feeling overwhelmed, lost, or simply looking after yourself, Theralink is here to support your journey."
+              : 'Run and grow your practice. Clear the admin desk. Support your clients between sessions.'}
+
           </p>
 
           {/* Body */}
@@ -148,7 +143,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                   } catch {}
                 }}
               >
-                {audience === 'therapist' ? 'I’m a therapist →' : 'I need support →'}
+                {audience === 'therapist' ? 'I’m a therapist →' : "I'm here for my wellbeing →"}
               </Link>
             </Button>
             <Link
