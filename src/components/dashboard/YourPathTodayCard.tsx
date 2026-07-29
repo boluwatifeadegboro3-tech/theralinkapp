@@ -157,17 +157,16 @@ function CarryingStage({
       supabase.functions
         .invoke('generate-todays-focus', { body: { force: true } })
         .catch(() => { /* hook will retry on mount */ });
-      supabase.functions
-        .invoke('generate-focus-plan', {
-          body: { force: true, custom_text: customs[0] },
-        })
-        .catch(() => { /* hook will retry on mount */ });
       // Refresh the shared intelligence profile so downstream surfaces see
       // the updated carrying snapshot immediately.
       supabase.functions
         .invoke('update-intelligence-profile', { body: {} })
         .catch(() => {});
-      try { window.dispatchEvent(new CustomEvent('theralink:life-context-saved')); } catch {}
+      try {
+        window.dispatchEvent(
+          new CustomEvent('theralink:life-context-saved', { detail: { customText: customs[0] } }),
+        );
+      } catch {}
 
 
       await onSaved();
@@ -272,7 +271,10 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   // When a check-in lands OR the user updates what they're carrying,
   // re-shape today's plan around the freshest signals.
   useEffect(() => {
-    const handler = () => { void regeneratePlan(); };
+    const handler = (e: Event) => {
+      const customText = (e as CustomEvent)?.detail?.customText as string | undefined;
+      void regeneratePlan(customText ? { customText } : undefined);
+    };
     window.addEventListener('theralink:check-in-saved', handler);
     window.addEventListener('theralink:life-context-saved', handler);
     return () => {

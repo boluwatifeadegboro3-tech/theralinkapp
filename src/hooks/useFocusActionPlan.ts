@@ -133,12 +133,26 @@ export function useFocusActionPlan() {
         });
         const fresh = ((fnData as any)?.recommendations ?? []) as FocusRecommendation[];
         setState({ data: sortRecs(fresh), loading: false, generating: false });
+        // Re-read from the database so the card always reflects the
+        // persisted plan, even if another regenerate landed concurrently.
+        const today = todayISO();
+        if (user?.id) {
+          const { data: rows } = await supabase
+            .from("focus_recommendations" as any)
+            .select("*")
+            .eq("user_id", user.id)
+            .eq("focus_date", today);
+          const persisted = ((rows as any) ?? []) as FocusRecommendation[];
+          if (persisted.length) {
+            setState({ data: sortRecs(persisted), loading: false, generating: false });
+          }
+        }
       } catch (e) {
         console.warn("[useFocusActionPlan] regenerate failed", e);
         setState((s) => ({ ...s, generating: false }));
       }
     },
-    [],
+    [user?.id],
   );
 
   return {
