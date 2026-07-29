@@ -533,6 +533,7 @@ export default function Profile() {
 
           {/* Feedback Section */}
           {isSettingsPage && <FeedbackCard />}
+          {isSettingsPage && <BugReportCard />}
 
           {/* Account Actions - Sign Out */}
           {isSettingsPage && <Card>
