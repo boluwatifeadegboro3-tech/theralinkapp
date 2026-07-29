@@ -16,7 +16,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
 
   return (
     <section
-      className="relative overflow-hidden px-6 md:px-12 pt-6 pb-12 md:pt-10 md:pb-16"
+      className="relative overflow-hidden px-6 md:px-12 pt-6 pb-10 md:pt-10 md:pb-16"
       style={{
         background:
           'radial-gradient(ellipse 60% 50% at 70% 40%, rgba(74,124,106,0.08) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 80%, rgba(196,98,58,0.06) 0%, transparent 70%)',
@@ -26,7 +26,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
         <div className="max-w-[620px] relative z-10">
           {/* Section heading */}
           <p
-            className="text-[13px] md:text-[14px] font-medium tracking-tight mb-3 ll-fade-up"
+            className="text-[13px] md:text-[14px] font-medium tracking-tight mb-3 ll-fade-up text-center md:text-left"
             style={{ color: 'var(--ll-ink-light)', animationDelay: '0.1s' }}
           >
             Choose the experience that's right for you.
@@ -35,7 +35,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
 
           {/* Audience toggle */}
           <div
-            className="inline-flex items-center p-1 rounded-full mb-5 ll-fade-up bg-card"
+            className="grid grid-cols-2 gap-1 p-1 rounded-full mb-6 ll-fade-up bg-card w-full md:inline-grid md:w-auto"
             style={{
               border: '1px solid var(--ll-sage)',
               animationDelay: '0.15s',
@@ -48,14 +48,11 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
               role="tab"
               aria-pressed={audience === 'therapist'}
               aria-selected={audience === 'therapist'}
-              className="h-12 px-7 rounded-full text-[15px] md:text-[16px] font-medium tracking-tight transition-all duration-200 cursor-pointer hover:opacity-90"
+              className="h-11 md:h-12 px-4 md:px-7 rounded-full text-[14px] md:text-[15px] font-medium tracking-tight transition-all duration-200 cursor-pointer hover:opacity-90 leading-[1.15] whitespace-nowrap"
               style={{
                 background: audience === 'therapist' ? 'var(--ll-sage)' : 'transparent',
                 color: audience === 'therapist' ? '#fff' : 'var(--ll-ink-muted)',
                 boxShadow: audience === 'therapist' ? '0 2px 8px rgba(74,124,106,0.25)' : 'none',
-                textDecoration: audience !== 'therapist' ? 'underline' : 'none',
-                textUnderlineOffset: '4px',
-                textDecorationThickness: '1px',
               }}
             >
               I'm a therapist
@@ -65,25 +62,21 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
               role="tab"
               aria-pressed={audience === 'client'}
               aria-selected={audience === 'client'}
-              className="h-12 px-7 rounded-full text-[15px] md:text-[16px] font-medium tracking-tight transition-all duration-200 cursor-pointer hover:opacity-90"
+              className="h-11 md:h-12 px-4 md:px-7 rounded-full text-[14px] md:text-[15px] font-medium tracking-tight transition-all duration-200 cursor-pointer hover:opacity-90 leading-[1.15] whitespace-nowrap"
               style={{
                 background: audience === 'client' ? 'var(--ll-sage)' : 'transparent',
                 color: audience === 'client' ? '#fff' : 'var(--ll-ink-muted)',
                 boxShadow: audience === 'client' ? '0 2px 8px rgba(74,124,106,0.25)' : 'none',
-                textDecoration: audience !== 'client' ? 'underline' : 'none',
-                textUnderlineOffset: '4px',
-                textDecorationThickness: '1px',
               }}
             >
               I'm here for my wellbeing
-
             </button>
           </div>
 
           {/* Headline */}
           {audience === 'client' ? (
             <h1
-              className="font-display text-[40px] md:text-[58px] lg:text-[64px] leading-[1.05] mb-6 ll-fade-up"
+              className="font-display text-[40px] md:text-[58px] lg:text-[64px] leading-[1.05] mb-5 ll-fade-up"
               style={{ color: 'var(--ll-ink)', animationDelay: '0.2s' }}
             >
               A quieter place for the days{' '}
@@ -91,7 +84,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             </h1>
           ) : (
             <h1
-              className="font-display text-[40px] md:text-[58px] lg:text-[64px] leading-[1.05] mb-6 ll-fade-up"
+              className="font-display text-[40px] md:text-[58px] lg:text-[64px] leading-[1.05] mb-5 ll-fade-up"
               style={{ color: 'var(--ll-ink)', animationDelay: '0.2s' }}
             >
               The operating system for{' '}
@@ -101,7 +94,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
 
           {/* Subline */}
           <p
-            className="text-[18px] md:text-[20px] leading-[1.55] max-w-[520px] mb-5 ll-fade-up"
+            className="text-[18px] md:text-[20px] leading-[1.55] max-w-[520px] mb-4 ll-fade-up"
             style={{ color: 'var(--ll-ink)', animationDelay: '0.3s' }}
           >
             {audience === 'client'
@@ -112,7 +105,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
 
           {/* Body */}
           <p
-            className="text-[15px] md:text-[16px] leading-[1.75] max-w-[520px] mb-9 ll-fade-up font-light"
+            className="text-[15px] md:text-[16px] leading-[1.75] max-w-[520px] mb-7 ll-fade-up font-light"
             style={{ color: 'var(--ll-ink-light)', animationDelay: '0.35s' }}
           >
             {audience === 'client'
