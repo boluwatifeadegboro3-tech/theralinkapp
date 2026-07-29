@@ -42,7 +42,9 @@ export function FeatureExplainer({
       <PopoverContent
         align="start"
         side="bottom"
-        className="w-[19rem] p-0 text-sm overflow-hidden"
+        avoidCollisions
+        collisionPadding={12}
+        className="p-0 text-sm overflow-y-auto w-[min(20rem,calc(100vw-2rem))] max-h-[70vh]"
       >
         <div className="px-4 pt-3.5 pb-3 border-b border-border/60">
           <p className="font-semibold text-foreground text-[15px] leading-tight">{title}</p>
