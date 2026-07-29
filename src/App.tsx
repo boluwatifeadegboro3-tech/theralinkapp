@@ -126,7 +126,10 @@ const PageLoader = () => (
     aria-hidden="true"
   />
 );
-const InitialLoader = () => <SplashScreen />;
+// After the inline branded loader in index.html plays through and fades,
+// we never re-show the branded splash — subsequent Suspense boundaries use
+// the neutral cream frame so the wordmark doesn't flash on lazy loads.
+const InitialLoader = () => <PageLoader />;
 
 // Warm up the most likely next routes during browser idle time.
 const useIdlePrefetch = () => {
