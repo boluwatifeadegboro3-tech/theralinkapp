@@ -53,7 +53,22 @@ Deno.serve(async (req) => {
   const url = Deno.env.get('SUPABASE_URL');
   const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
   if (!url || !key) return new Response('missing env', { status: 500, headers: corsHeaders });
+
+  // Only the internal scheduler (CRON_SECRET) or service-role callers may run
+  // this all-user batch job. Prevents any signed-in user from spamming pulses.
+  const cronSecret = Deno.env.get('CRON_SECRET');
+  const providedCron = req.headers.get('x-cron-secret');
+  const authHeader = req.headers.get('Authorization') ?? '';
+  const isCron = !!cronSecret && providedCron === cronSecret;
+  const isServiceRole = authHeader === `Bearer ${key}`;
+  if (!isCron && !isServiceRole) {
+    return new Response(JSON.stringify({ error: 'forbidden' }), {
+      status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
+  }
+
   const admin = createClient(url, key);
+
 
   const { data: users } = await admin
     .from('pulse_settings')
