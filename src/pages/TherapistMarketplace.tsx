@@ -323,7 +323,9 @@ export default function TherapistMarketplace() {
               key={t.id}
               t={t}
               requested={requestedIds.includes(t.id)}
+              pending={pendingIds.includes(t.id)}
               onRequest={handleRequest}
+              onCancel={handleCancel}
               onOpen={(id) => navigate(`/therapists/${id}`)}
             />
           )}
