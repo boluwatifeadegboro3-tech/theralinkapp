@@ -179,7 +179,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
         </Button>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {/* Free Plan */}
         <Card className="border-2 border-border">
           <CardHeader>
@@ -243,10 +243,11 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
         </Card>
 
         {/* Pro Plan */}
-        <Card className="relative overflow-hidden border-2 border-primary bg-primary/5">
+        <Card className="relative overflow-hidden border-2 border-primary bg-primary/5 sm:col-span-2 xl:col-span-1">
           <div className="absolute top-0 right-0 bg-primary text-primary-foreground px-3 py-1 text-xs font-medium rounded-bl-lg">
             Best Value
           </div>
+
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Crown className="h-5 w-5 text-primary" />

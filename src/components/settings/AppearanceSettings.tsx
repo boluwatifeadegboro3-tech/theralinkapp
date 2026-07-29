@@ -46,45 +46,9 @@ export function AppearanceSettings({ theme, onThemeChange }: AppearanceSettingsP
 
   return (
     <div className="space-y-6">
-      {/* Theme Selection */}
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Palette className="h-5 w-5 text-primary" />
-            Theme
-          </CardTitle>
-          <CardDescription>
-            Choose how Theralink looks on your device.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-3 gap-3">
-            {themes.map(({ value, label, icon: Icon }) => (
-              <button
-                key={value}
-                onClick={() => handleThemeChange(value)}
-                className={cn(
-                  "flex flex-col items-center gap-2 p-4 rounded-lg border-2 transition-all",
-                  theme === value
-                    ? "border-primary bg-primary/5"
-                    : "border-border hover:border-primary/50 hover:bg-muted/50"
-                )}
-              >
-                <Icon className={cn(
-                  "h-6 w-6",
-                  theme === value ? "text-primary" : "text-muted-foreground"
-                )} />
-                <span className={cn(
-                  "text-sm font-medium",
-                  theme === value ? "text-primary" : "text-muted-foreground"
-                )}>
-                  {label}
-                </span>
-              </button>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+      {/* Theme selector intentionally removed: Theralink uses a single
+          calming light/cream palette by design. Keeping only Voice. */}
+
 
       {/* Voice Selection */}
       <Card>
