@@ -100,7 +100,7 @@ export default function TherapistPending() {
                   <Clock className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
                   <div>
                     <p className="font-medium text-foreground">Typical review time</p>
-                    <p className="text-muted-foreground text-xs mt-0.5">2–3 business days. We'll email you when a decision is made.</p>
+                    <p className="text-muted-foreground text-xs mt-0.5">usually within minutes, up to 24 hours. We'll email you when a decision is made.</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">

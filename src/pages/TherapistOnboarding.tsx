@@ -964,7 +964,7 @@ export default function TherapistOnboarding() {
                   <div className="flex items-start gap-2 p-3 rounded-lg bg-primary/5 border border-primary/20">
                     <Sparkles className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                     <p className="text-xs text-foreground">
-                      When you submit, our clinical review team will verify your credentials. You'll receive an email decision within 2–3 business days.
+                      When you submit, our clinical review team will verify your credentials. You'll receive an email decision within usually within minutes, up to 24 hours.
                     </p>
                   </div>
                 </div>
