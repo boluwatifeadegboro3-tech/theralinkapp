@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Settings, User, MessageCircle, Lock, CalendarDays, Bell, Puzzle, Download, HelpCircle, Trash2, Globe } from 'lucide-react';
+import { Settings, User, MessageCircle, Lock, CalendarDays, Bell, Puzzle, Download, HelpCircle, Trash2, Globe, Bug } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,7 @@ import { TherapistDataExportCard } from './settings/TherapistDataExportCard';
 import { TherapistIntegrationsCard } from './settings/TherapistIntegrationsCard';
 import { TherapistHelpSupportCard } from './settings/TherapistHelpSupportCard';
 import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
+import { BugReportCard } from '@/components/settings/BugReportCard';
 
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -103,7 +104,7 @@ export function TherapistSettingsView({ activeClients = [] }: { activeClients?: 
         <p className="text-sm text-muted-foreground mt-1">Manage your profile, availability, and notification preferences.</p>
       </div>
 
-      <Accordion type="multiple" defaultValue={["availability"]} className="space-y-3">
+      <Accordion type="single" collapsible defaultValue="availability" className="space-y-3">
 
 
         <SettingsSection value="availability" icon={CalendarDays} title="Weekly availability">
@@ -150,6 +151,10 @@ export function TherapistSettingsView({ activeClients = [] }: { activeClients?: 
 
         <SettingsSection value="support" icon={HelpCircle} title="Help and support">
           <TherapistHelpSupportCard />
+        </SettingsSection>
+
+        <SettingsSection value="bug" icon={Bug} title="Report a bug">
+          <BugReportCard />
         </SettingsSection>
 
         <SettingsSection value="danger" icon={Trash2} title="Danger zone">

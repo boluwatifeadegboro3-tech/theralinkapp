@@ -85,7 +85,7 @@ export function HowItWorksSection() {
         A quick guide to every section of your therapist console. Expand any item to learn more.
       </p>
 
-      <Accordion type="multiple" className="w-full">
+      <Accordion type="single" collapsible className="w-full">
         {features.map((feature) => (
           <AccordionItem key={feature.title} value={feature.title}>
             <AccordionTrigger className="text-sm hover:no-underline py-3 gap-3">

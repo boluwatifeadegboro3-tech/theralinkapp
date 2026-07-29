@@ -1116,7 +1116,7 @@ export default function TherapistSignup() {
                       <p className="text-xs text-muted-foreground">
                         Everything here is optional. Fields you fill in will appear on your public profile and help clients decide if you're the right fit.
                       </p>
-                      <Accordion type="multiple" className="space-y-2">
+                      <Accordion type="single" collapsible className="space-y-2">
                         <AccordionItem value="prof" className="rounded-lg border border-border px-3">
                           <AccordionTrigger className="text-sm py-3">Professional extras</AccordionTrigger>
                           <AccordionContent className="space-y-3 pb-3">

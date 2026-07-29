@@ -32,6 +32,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 
 import { FeedbackCard } from '@/components/FeedbackButton';
+import { BugReportCard } from '@/components/settings/BugReportCard';
 import { cn } from '@/lib/utils';
 
 interface UserPreferences {
@@ -533,6 +534,7 @@ export default function Profile() {
 
           {/* Feedback Section */}
           {isSettingsPage && <FeedbackCard />}
+          {isSettingsPage && <BugReportCard />}
 
           {/* Account Actions - Sign Out */}
           {isSettingsPage && <Card>
