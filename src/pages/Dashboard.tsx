@@ -175,7 +175,7 @@ export default function Dashboard() {
 
 
   return (
-    <div className="flex flex-col bg-background" style={{ height: '100dvh' }}>
+    <div className="flex flex-col bg-background min-h-[100dvh]">
       <SubscriptionSuccessModal />
 
 
