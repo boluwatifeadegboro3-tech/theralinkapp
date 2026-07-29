@@ -24,21 +24,14 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
     >
       <div className="max-w-[1200px] mx-auto relative">
         <div className="max-w-[620px] relative z-10">
-          {/* Role tagline */}
+          {/* Section heading */}
           <p
-            className="text-[11px] md:text-[12px] font-medium tracking-[0.18em] uppercase mb-3 ll-fade-up"
-            style={{ color: 'var(--ll-sage)', animationDelay: '0.1s' }}
+            className="text-[13px] md:text-[14px] font-medium tracking-tight mb-3 ll-fade-up"
+            style={{ color: 'var(--ll-ink-light)', animationDelay: '0.1s' }}
           >
-            {audience === 'therapist' ? 'For practitioners' : 'For me'}
+            Choose the experience that's right for you.
           </p>
 
-          {/* Tap hint */}
-          <p
-            className="text-[12px] mb-1 ll-fade-up"
-            style={{ color: 'var(--ll-ink-muted)', animationDelay: '0.12s', letterSpacing: '0.04em' }}
-          >
-            ↓ Tap to switch view
-          </p>
 
           {/* Audience toggle */}
           <div
