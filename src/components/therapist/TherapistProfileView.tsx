@@ -182,7 +182,7 @@ export function TherapistProfileView({ activeClients = [] }: { activeClients?: C
         <Switch checked={!!profile.therapist_available} onCheckedChange={toggleAvailable} />
       </div>
 
-      <Accordion type="multiple" defaultValue={['identity']} className="space-y-3">
+      <Accordion type="single" collapsible defaultValue="identity" className="space-y-3">
         <Section value="identity" icon={UserCircle} title="Public identity" subtitle="How clients see you in search and on your profile.">
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">

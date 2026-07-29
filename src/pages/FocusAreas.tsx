@@ -161,7 +161,7 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
           </div>
         ) : (
           <>
-            <Accordion type="multiple" defaultValue={defaultOpen as any} className="space-y-2">
+            <Accordion type="single" collapsible defaultValue={Array.isArray(defaultOpen) ? defaultOpen[0] : (defaultOpen as any)} className="space-y-2">
               {LIFE_EXPERIENCE_GROUPS.map((group) => (
                 <AccordionItem key={group.id} value={group.id} className="border-b border-border/60">
                   <AccordionTrigger className="hover:no-underline py-4">
