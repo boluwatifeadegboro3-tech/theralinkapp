@@ -77,8 +77,7 @@ export function useFocusActionPlan() {
     // Ask edge function to generate today's plan
     setState({ data: sortRecs(rows), loading: false, generating: true });
     try {
-      const { data: fnData } = await invokeFn("generate-focus-plan", {},
-      });
+      const { data: fnData } = await invokeFn("generate-focus-plan", {});
       const fresh = ((fnData as any)?.recommendations ?? []) as FocusRecommendation[];
       setState({ data: sortRecs(fresh), loading: false, generating: false });
     } catch (e) {
@@ -133,7 +132,6 @@ export function useFocusActionPlan() {
             custom_text: opts?.customText,
             life_experiences: opts?.lifeExperienceIds,
             custom_focus_areas: opts?.customEntries,
-          },
         });
         const fresh = ((fnData as any)?.recommendations ?? []) as FocusRecommendation[];
         setState({ data: sortRecs(fresh), loading: false, generating: false });

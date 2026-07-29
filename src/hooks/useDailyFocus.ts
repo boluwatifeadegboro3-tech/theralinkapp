@@ -86,8 +86,7 @@ export function useDailyFocus(): DailyFocusResult {
       }
 
       try {
-        const { data, error } = await invokeFn('generate-todays-focus', { force: stale, time_band: band },
-        });
+        const { data, error } = await invokeFn('generate-todays-focus', { force: stale, time_band: band });
         if (!cancelled && !error && data?.focus) {
           setFocus(rowToFocus(data.focus));
           setLoading(false);

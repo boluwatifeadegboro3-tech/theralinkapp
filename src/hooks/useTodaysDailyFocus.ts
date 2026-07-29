@@ -237,7 +237,6 @@ export function useTodaysDailyFocus() {
               life_experiences: opts.lifeExperienceIds,
               custom_focus_areas: opts.customEntries,
               completed_slots: opts.completedSlots ?? [],
-            },
           });
           if (!error && data?.focus) {
             const next = rowToFocus(data.focus);

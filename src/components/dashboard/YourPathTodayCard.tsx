@@ -165,14 +165,12 @@ function CarryingStage({
             preserve_header: false,
             life_experiences: experienceIds,
             custom_focus_areas: customs,
-          },
         }),
         invokeFn('generate-focus-plan', {
             force: true,
             custom_text: customs[0],
             life_experiences: experienceIds,
             custom_focus_areas: customs,
-          },
         }),
       ]);
       // Refresh the shared intelligence profile so downstream surfaces see
