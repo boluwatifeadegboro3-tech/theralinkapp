@@ -9,15 +9,25 @@ interface FeatureExplainerProps {
   does: string;
   /** When it's best used. Optional short sentence. */
   when?: string;
+  /** Optional short bullet list rendered under "What it does". */
+  bullets?: string[];
   className?: string;
 }
 
 /**
  * A small (i) info button that opens a plain-English explanation
- * of what a Theralink surface is for. Use next to card headings so
- * users always understand each feature at a glance.
+ * of what a Theralink surface is for. Structured so users can scan:
+ * three labelled rows with a divider, tight typography, and an
+ * optional inline bullet list.
  */
-export function FeatureExplainer({ title, what, does, when, className }: FeatureExplainerProps) {
+export function FeatureExplainer({
+  title,
+  what,
+  does,
+  when,
+  bullets,
+  className,
+}: FeatureExplainerProps) {
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -29,16 +39,51 @@ export function FeatureExplainer({ title, what, does, when, className }: Feature
           <Info className="h-3.5 w-3.5" />
         </button>
       </PopoverTrigger>
-      <PopoverContent align="start" side="bottom" className="w-72 p-4 text-sm">
-        <p className="font-semibold text-foreground mb-2">{title}</p>
-        <div className="space-y-2 text-foreground/85 leading-snug">
-          <p><span className="font-medium text-primary">What it is. </span>{what}</p>
-          <p><span className="font-medium text-primary">What it does. </span>{does}</p>
-          {when && (
-            <p><span className="font-medium text-primary">When to use it. </span>{when}</p>
-          )}
+      <PopoverContent
+        align="start"
+        side="bottom"
+        className="w-[19rem] p-0 text-sm overflow-hidden"
+      >
+        <div className="px-4 pt-3.5 pb-3 border-b border-border/60">
+          <p className="font-semibold text-foreground text-[15px] leading-tight">{title}</p>
+        </div>
+        <div className="divide-y divide-border/60">
+          <Row label="What it is" body={what} />
+          <Row label="What it does" body={does} bullets={bullets} />
+          {when && <Row label="When to use it" body={when} />}
         </div>
       </PopoverContent>
     </Popover>
+  );
+}
+
+function Row({
+  label,
+  body,
+  bullets,
+}: {
+  label: string;
+  body: string;
+  bullets?: string[];
+}) {
+  return (
+    <div className="px-4 py-3">
+      <p className="text-[10.5px] font-semibold tracking-[0.1em] uppercase text-primary mb-1.5">
+        {label}
+      </p>
+      <p className="text-[13px] leading-[1.55] text-foreground/85">{body}</p>
+      {bullets && bullets.length > 0 && (
+        <ul className="mt-2 space-y-1">
+          {bullets.map((b) => (
+            <li
+              key={b}
+              className="text-[12.5px] leading-snug text-foreground/75 pl-3 relative before:content-[''] before:absolute before:left-0 before:top-[0.55em] before:w-1 before:h-1 before:rounded-full before:bg-primary/70"
+            >
+              {b}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
