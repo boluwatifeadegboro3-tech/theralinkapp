@@ -1,8 +1,7 @@
 import { lazy, Suspense, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, RouterProvider, Outlet, Navigate, useLocation, useNavigationType } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet, Navigate } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
-import { AnimatePresence, motion, useReducedMotion, type Transition } from "framer-motion";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
 import { SplashScreen } from "@/components/SplashScreen";
@@ -148,57 +147,14 @@ const useIdlePrefetch = () => {
   }, []);
 };
 
-// Single-screen transition pattern: AnimatePresence with mode="wait" ensures
-// the outgoing route fully exits and unmounts before the incoming route
-// mounts. This prevents two pages from ever rendering simultaneously, which
-// was the root cause of "feature flashes" during navigation.
-const EASE: Transition["ease"] = [0.25, 0.1, 0.25, 1];
-
 const RouteTransition = () => {
-  const location = useLocation();
-  const navType = useNavigationType(); // PUSH | REPLACE | POP
-  const reduce = useReducedMotion();
-  const isBack = navType === "POP";
-
   return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={location.pathname}
-        className="route-frame"
-        initial={
-          reduce
-            ? { opacity: 0 }
-            : isBack
-              ? { opacity: 0, x: -24 }
-              : { opacity: 0, scale: 0.98, y: 8 }
-        }
-        animate={reduce ? { opacity: 1 } : { opacity: 1, x: 0, scale: 1, y: 0 }}
-        exit={
-          reduce
-            ? { opacity: 0 }
-            : isBack
-              ? { opacity: 0, x: 24 }
-              : { opacity: 0 }
-        }
-        transition={
-          {
-            duration: reduce ? 0.15 : 0.35,
-            ease: EASE,
-            exit: { duration: 0.2, ease: "easeOut" },
-          } as Transition
-        }
-        style={{
-          position: "relative",
-          zIndex: 10,
-          willChange: "opacity, transform",
-        }}
-      >
-        <Suspense fallback={<PageLoader />}>
-          <NavigationTracker />
-          <Outlet />
-        </Suspense>
-      </motion.div>
-    </AnimatePresence>
+    <div className="route-frame relative z-10">
+      <Suspense fallback={<PageLoader />}>
+        <NavigationTracker />
+        <Outlet />
+      </Suspense>
+    </div>
   );
 };
 
