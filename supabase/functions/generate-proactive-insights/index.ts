@@ -64,11 +64,29 @@ async function runForUser(admin: any, userId: string): Promise<number> {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
   try {
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+
+    // Both the single-user and bulk paths write proactive notices to
+    // arbitrary user rows, so both require internal-caller auth
+    // (CRON_SECRET header or service-role bearer). Prevents any signed-in
+    // user from surfacing fabricated notices or forcing bulk scans.
+    const cronSecret = Deno.env.get("CRON_SECRET");
+    const providedCron = req.headers.get("x-cron-secret");
+    const authHeader = req.headers.get("Authorization") ?? "";
+    const isCron = !!cronSecret && providedCron === cronSecret;
+    const isServiceRole = authHeader === `Bearer ${serviceKey}`;
+    if (!isCron && !isServiceRole) {
+      return new Response(JSON.stringify({ error: "forbidden" }), {
+        status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const admin = createClient(
       Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+      serviceKey,
     );
     const body = await req.json().catch(() => ({} as any));
+
 
     if (body?.user_id) {
       const surfaced = await runForUser(admin, body.user_id);
