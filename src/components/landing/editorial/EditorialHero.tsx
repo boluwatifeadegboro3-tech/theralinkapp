@@ -105,8 +105,9 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             style={{ color: 'var(--ll-ink)', animationDelay: '0.3s' }}
           >
             {audience === 'client'
-              ? "Whether you're in therapy or just looking after yourself."
-              : 'Run your practice. Clear the admin desk. Support your clients between sessions.'}
+              ? "Whether you're feeling overwhelmed, lost, or simply looking after yourself, Theralink is here to support your journey."
+              : 'Run and grow your practice. Clear the admin desk. Support your clients between sessions.'}
+
           </p>
 
           {/* Body */}
