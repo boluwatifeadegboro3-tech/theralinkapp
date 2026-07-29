@@ -436,21 +436,22 @@ export function useSupportChat() {
       // Handle conversation creation and message saving in background
       let convId = currentConversationId;
       if (!convId) {
-        // Create conversation in background, track with ref for cleanup
+        resolvedConversationIdRef.current = null;
         pendingConversationRef.current = createConversation(input.trim());
         pendingConversationRef.current.then(newConvId => {
           if (newConvId) {
             convId = newConvId;
+            resolvedConversationIdRef.current = newConvId;
             setCurrentConversationId(newConvId);
             // Save user message after conversation is created
             saveMessage(newConvId, 'user', input.trim());
           }
-          pendingConversationRef.current = null;
         });
       } else {
         // Fire and forget - save user message in background
         saveMessage(convId, 'user', input.trim());
       }
+
 
       // Fire-and-forget memory extraction on the user's turn.
       void import('@/lib/memory').then(({ rememberFromText }) =>
