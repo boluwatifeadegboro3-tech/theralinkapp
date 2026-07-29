@@ -143,7 +143,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                   } catch {}
                 }}
               >
-                {audience === 'therapist' ? 'I’m a therapist →' : 'I need support →'}
+                {audience === 'therapist' ? 'I’m a therapist →' : "I'm here for my wellbeing →"}
               </Link>
             </Button>
             <Link
