@@ -160,7 +160,32 @@ export default function MyTherapist() {
     setAvailabilitySlots((slotsData as AvailabilitySlot[]) || []);
     setLoadingAvailability(false);
 
+    const { data: pendingReqs } = await (supabase as any)
+      .from('session_requests')
+      .select('id, proposed_time, client_note, status')
+      .eq('therapist_client_id', connData.id)
+      .eq('status', 'pending')
+      .order('proposed_time', { ascending: true });
+    setPendingRequests((pendingReqs as any[]) || []);
+
     setLoading(false);
+  };
+
+  const cancelSessionRequest = async (id: string) => {
+    setCancellingRequestId(id);
+    try {
+      const { error } = await (supabase as any)
+        .from('session_requests')
+        .update({ status: 'cancelled' })
+        .eq('id', id);
+      if (error) throw error;
+      setPendingRequests(prev => prev.filter(r => r.id !== id));
+      toast({ title: 'Request cancelled' });
+    } catch {
+      toast({ title: 'Error', description: 'Could not cancel request.', variant: 'destructive' });
+    } finally {
+      setCancellingRequestId(null);
+    }
   };
 
   const getStatusBadge = (status: string) => {
