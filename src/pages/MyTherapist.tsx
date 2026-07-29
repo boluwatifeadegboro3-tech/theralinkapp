@@ -280,7 +280,7 @@ export default function MyTherapist() {
     if (!connection || !user || !selectedSlotTime) return;
     setSubmittingRequest(true);
     try {
-      const { error } = await (supabase as any)
+      const { data: inserted, error } = await (supabase as any)
         .from('session_requests')
         .insert({
           therapist_client_id: connection.connectionId,
@@ -288,8 +288,11 @@ export default function MyTherapist() {
           proposed_time: selectedSlotTime,
           status: 'pending',
           client_note: requestNote.trim() || null,
-        });
+        })
+        .select('id, proposed_time, client_note, status')
+        .single();
       if (error) throw error;
+      if (inserted) setPendingRequests(prev => [...prev, inserted as any]);
       toast({
         title: tT('availability.requests.pending'),
         description: 'Your therapist will confirm soon.',
