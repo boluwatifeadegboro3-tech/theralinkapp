@@ -17,6 +17,7 @@ import { TherapistDataExportCard } from './settings/TherapistDataExportCard';
 import { TherapistIntegrationsCard } from './settings/TherapistIntegrationsCard';
 import { TherapistHelpSupportCard } from './settings/TherapistHelpSupportCard';
 import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
+import { BugReportCard } from '@/components/settings/BugReportCard';
 
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
