@@ -267,12 +267,18 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const { ids: carryingIds, customEntries: carryingCustom } = useFocusAreas();
   const { therapistClientId, hasTherapist } = useLinkedTherapist();
 
-  // When a check-in lands, re-shape today's plan around the freshest signals.
+  // When a check-in lands OR the user updates what they're carrying,
+  // re-shape today's plan around the freshest signals.
   useEffect(() => {
     const handler = () => { void regeneratePlan(); };
     window.addEventListener('theralink:check-in-saved', handler);
-    return () => window.removeEventListener('theralink:check-in-saved', handler);
+    window.addEventListener('theralink:life-context-saved', handler);
+    return () => {
+      window.removeEventListener('theralink:check-in-saved', handler);
+      window.removeEventListener('theralink:life-context-saved', handler);
+    };
   }, [regeneratePlan]);
+
 
   const carryingLabels = useMemo(() => {
     const labels: string[] = [];
