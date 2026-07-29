@@ -1,42 +1,43 @@
-## 1. Homepage experience selector copy (EditorialHero.tsx)
+## Fixes
 
-Keep design, layout, animations, colours, and functionality identical. Only:
+### 1. Theralink loading screen — static wordmark
+`src/components/SplashScreen.tsx`: remove `animate-pulse-gentle`. Render a static "Theralink" wordmark on cream, no animation, no dots.
 
-- Remove the "For me / For practitioners" role tagline (line 28-33) and the "↓ Tap to switch view" hint (line 36-41).
-- Insert one heading above the toggle: **"Choose the experience that's right for you."** (styled as a small serif eyebrow-heading matching current spacing).
-- Rename the client toggle button label from "I need support" → **"I'm here for my wellbeing"** (line 85) and the CTA line 151 to match.
-- Subline copy (line 113-115):
-  - client → **"Whether you're feeling overwhelmed, lost, or simply looking after yourself, Theralink is here to support your journey."**
-  - therapist → **"Run and grow your practice. Clear the admin desk. Support your clients between sessions."**
-- Leave the "I'm a therapist" button, headline, body paragraph, and CTA behaviour untouched.
+### 2. Today's Focus stale when "Carrying" changes (Grief → Burnout)
+`src/hooks/useFocusActionPlan.ts` only reads the day's cached rows and never regenerates when the user's carrying tags change. `supabase/functions/generate-focus-plan/index.ts` also only writes once per day.
+- Compute a `context_hash` from the current carrying tags + top feeling tags on the client, pass it to the edge function.
+- Edge function: if the stored plan's `context_hash` differs from the incoming hash (or `force: true`), delete today's rows and regenerate — heading, subtext, and all 4 actions get re-derived from the new tag (Burnout vs Grief).
+- Client: when `YourPathTodayCard` sees the carrying tags change, call `regeneratePlan()` automatically.
 
-## 2. Vibrating sticky nav (Landing.tsx line 86-93)
+### 3. Toast/error position always visible
+`src/components/AppShellAdornments.tsx` already uses `position="top-center"` for Sonner, but the "Please describe the issue" error on the bug-report card is a legacy toast anchored to document top (see screenshot 3 — appears above page, not viewport).
+- Switch that validation to an **inline field error** under the textarea in the bug-report card (no toast at all for form validation).
+- Audit other in-page validation toasts on Settings and convert to inline errors.
+- Confirm `Sonner` toaster is `position="top-center"` and `richColors` (already set) so any remaining toasts render fixed to the viewport, not the document.
 
-The sticky nav uses `backdrop-blur-md` + semi-transparent bg, which jitters on iOS scroll. Fix:
-- Give the nav an explicit height (`h-16`) and `transform-gpu will-change-transform` to force a stable compositor layer.
-- Replace `backdrop-blur-md` + `rgba(...,0.92)` with a fully opaque `var(--ll-cream)` background (no blur), which removes the repaint-on-scroll jitter while keeping the same look.
+### 4. "I'm overwhelmed" → "Pick one to look at" flow
+`src/pages/moments/Overwhelmed.tsx` currently jumps straight to `/journal/new`. Replace with an inline "Look at it" step showing the picked item and three follow-ups:
+1. **Reframe it** — opens a short thought-reset prompt inline
+2. **Break it down** — turns the item into 1–3 tiny next steps (stored to `captured_moments`)
+3. **Write about it** — then routes to `/journal/new?prompt=…`
+Save the chosen path + item to `captured_moments` so it feeds the intelligence profile.
 
-## 3. Theralink splash (SplashScreen.tsx)
+### 5. Vibrating top header on scroll
+`src/components/dashboard/DashboardHeader.tsx` uses `sticky top-0` + `bg-background/85 backdrop-blur-xl` — same iOS Safari jitter root cause as the landing nav.
+- Give the header a fixed height (`h-16`).
+- Remove `backdrop-blur-xl` and translucent `/85`; use opaque `bg-background`.
+- Add `transform-gpu will-change-transform` to stabilize compositing.
+- Apply the same fix to any therapist portal header using the same pattern.
 
-Second screenshot shows three dots on cream — user wants the branded loader here. Restore the wordmark:
-- Render `Theralink` (serif, matching landing) centred with a subtle pulse, keeping cream background. Remove the three-dot placeholder.
+### 6. Feature explanations everywhere
+Users should understand what each screen and card is for.
+- Extend `src/components/layout/PagePurpose.tsx` so every top-level client page renders a one-sentence "What this is for" explainer under the title (Dashboard, Reflections, Progress, Profile, Tools, Moments, Journal, Check-in, Companions, Evening Ritual, Everyday Support, Get Help).
+- New `FeatureExplainer` component: a small `(i)` info button next to every major dashboard card header (Today's Focus, Right Now moments, Suggested Focus, Reflections, Progress cards, etc.) that opens a popover with **what it is**, **what it does**, **when to use it**.
+- Expand `src/pages/AppGuide.tsx` (Explore Theralink) so each listed feature has a detailed description card rather than just a link.
+- Add "Replay app tour" in Profile → Settings so users can revisit the onboarding walkthrough anytime.
 
-## 4. Double X on Conversations sheet (SupportChatContainer.tsx line 224-250)
+Scope: client-facing pages first. Therapist portal explanations can follow in a second pass if you want.
 
-Radix `SheetContent` already renders a built-in close X in the corner; the header adds a second manual X → two X icons.
-- Remove the manual `<Button>` with `<X />` from the sheet header. Keep title/description.
-
-## 5. Thera chat history missing assistant replies
-
-Bug in `useSupportChat.ts` line 558: `finalConvId = currentConversationId || await pendingConversationRef.current`. For a brand-new conversation the `.then` handler on line 439-447 sets the ref back to `null` before this line awaits it → assistant message is never saved, so reloaded conversations only show the user's turns.
-
-Fix:
-- Store the resolved id in a local variable inside the `.then` (e.g. `newConvIdRef.current = newConvId`) or don't null out `pendingConversationRef.current` until after save. Cleanest: keep a `newConversationIdRef` that holds the id after resolution, and use `currentConversationId || newConversationIdRef.current || await pendingConversationRef.current` when saving the assistant message.
-- Verify by starting a new chat, sending one message, reopening the conversation from history — both user and Thera turns should appear.
-
-## 6. Rename "Theralink" → "Thera" in chat header (SupportChatContainer.tsx line 259)
-
-- Change the `alt="Theralink"` and the visible label span from `Thera` (already "Thera") — the label is already correct, but the logo `alt` should read "Thera". Confirm the visible text stays "Thera".
-
-## Out of scope
-No functional/behavioural changes beyond the five bug fixes above. No redesign of the hero, splash, sheet, or chat surfaces.
+## Technical notes
+- Files: `src/components/SplashScreen.tsx`, `src/hooks/useFocusActionPlan.ts`, `supabase/functions/generate-focus-plan/index.ts`, `src/components/dashboard/YourPathTodayCard.tsx` (or wherever carrying tags are read), `src/pages/moments/Overwhelmed.tsx`, `src/components/dashboard/DashboardHeader.tsx`, `src/components/settings/BugReport*.tsx`, `src/components/layout/PagePurpose.tsx`, new `src/components/layout/FeatureExplainer.tsx`, `src/pages/AppGuide.tsx`, plus explainer copy inserted on each major client page.
+- No schema changes; edge function change is additive (adds `context_hash` handling).

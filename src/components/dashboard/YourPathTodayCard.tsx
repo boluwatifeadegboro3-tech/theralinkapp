@@ -10,6 +10,8 @@ import { useTodaysDailyFocus } from '@/hooks/useTodaysDailyFocus';
 import { useFocusActionPlan, type FocusSlot, type FocusRecommendation } from '@/hooks/useFocusActionPlan';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { toast } from '@/hooks/use-toast';
+import { FeatureExplainer } from '@/components/layout/FeatureExplainer';
+
 
 const COMPLETED_COPY = "You've done today's plan. See you tomorrow.";
 
@@ -267,12 +269,18 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const { ids: carryingIds, customEntries: carryingCustom } = useFocusAreas();
   const { therapistClientId, hasTherapist } = useLinkedTherapist();
 
-  // When a check-in lands, re-shape today's plan around the freshest signals.
+  // When a check-in lands OR the user updates what they're carrying,
+  // re-shape today's plan around the freshest signals.
   useEffect(() => {
     const handler = () => { void regeneratePlan(); };
     window.addEventListener('theralink:check-in-saved', handler);
-    return () => window.removeEventListener('theralink:check-in-saved', handler);
+    window.addEventListener('theralink:life-context-saved', handler);
+    return () => {
+      window.removeEventListener('theralink:check-in-saved', handler);
+      window.removeEventListener('theralink:life-context-saved', handler);
+    };
   }, [regeneratePlan]);
+
 
   const carryingLabels = useMemo(() => {
     const labels: string[] = [];
@@ -324,7 +332,16 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           <TheralinkLogo size="sm" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="eyebrow" style={{ color: SAGE }}>Today's Focus</p>
+          <div className="flex items-center gap-1.5">
+            <p className="eyebrow" style={{ color: SAGE }}>Today's Focus</p>
+            <FeatureExplainer
+              title="Today's Focus"
+              what="A single, personalised plan for today built around what you're carrying, your recent check-ins and the time of day."
+              does="It gives you four small, doable moments — Right now, Later today, This afternoon and Tonight — so you always know what would help most next."
+              when="Open it first thing, then tap actions off as the day unfolds. It reshapes itself as soon as you check in or update what you're carrying."
+            />
+          </div>
+
           <h3 className="font-display font-light text-lg leading-tight text-foreground">
             <em className="not-italic italic" style={{ color: SAGE }}>
               {focus?.theme || (focusLoading ? 'Shaping today for you…' : 'Coming back to yourself today')}
