@@ -1,7 +1,7 @@
 import { useRef, useState, useLayoutEffect, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
-import { History, PenSquare, AlertTriangle, PhoneCall, X } from 'lucide-react';
+import { History, PenSquare, AlertTriangle, PhoneCall } from 'lucide-react';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet';
