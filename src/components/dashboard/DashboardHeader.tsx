@@ -28,8 +28,7 @@ export function DashboardHeader({
 
   return (
     <header
-      className="border-b border-card-border bg-background sticky top-0 z-40 h-16"
-      style={{ contain: 'paint' }}
+      className="border-b border-card-border bg-background fixed inset-x-0 top-0 z-40 h-16 lg:sticky"
       role="banner"
     >
       <div className="w-full h-full max-w-screen-2xl mx-auto px-5 flex items-center justify-between">
@@ -80,12 +79,7 @@ export function DashboardHeader({
             <DropdownMenuTrigger asChild>
               <button
                 aria-label="Open menu"
-                className="w-9 h-9 rounded-full flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                style={{
-                  background: '#f0ede8',
-                  border: '1px solid #e8e4de',
-                  color: '#4a7c6a',
-                }}
+                className="w-9 h-9 rounded-full flex items-center justify-center bg-muted border border-card-border text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <Menu className="h-4 w-4" />
               </button>

@@ -186,7 +186,7 @@ export default function Dashboard() {
         nickname={profile?.nickname}
       />
 
-      <AppScrollContainer id="main-content" className="">
+      <AppScrollContainer id="main-content" className="pt-16 lg:pt-0">
         <DesktopShell
           rightRail={
             <>
@@ -265,14 +265,11 @@ export default function Dashboard() {
               </div>
 
               <PageErrorBoundary>
-                <div
-                  className="rounded-[20px] p-6 text-center"
-                  style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0ece0 100%)' }}
-                >
-                  <p className="eyebrow mb-3" style={{ color: '#4a7c6a' }}>Daily reflection</p>
+                <div className="rounded-[20px] p-6 text-center bg-surface-warm border border-card-border">
+                  <p className="eyebrow mb-3 text-primary">Daily reflection</p>
                   <p
                     className={`font-display italic text-xl md:text-2xl leading-snug transition-opacity ${reflectionLoading ? 'opacity-60' : 'opacity-100'}`}
-                    style={{ color: '#b8975a' }}
+                    style={{ color: 'hsl(var(--gold))' }}
                   >
                     "{dailyReflection}"
                   </p>

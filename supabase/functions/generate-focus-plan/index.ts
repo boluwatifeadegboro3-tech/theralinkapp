@@ -287,6 +287,12 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({}));
     const force: boolean = !!body?.force;
     const customText: string | undefined = typeof body?.custom_text === "string" ? body.custom_text : undefined;
+    const bodyLifeExperiences: string[] | null = Array.isArray(body?.life_experiences)
+      ? body.life_experiences.map((v: unknown) => String(v).trim()).filter(Boolean).slice(0, 20)
+      : null;
+    const bodyCustomFocusAreas: string[] | null = Array.isArray(body?.custom_focus_areas)
+      ? body.custom_focus_areas.map((v: unknown) => String(v).trim()).filter(Boolean).slice(0, 5)
+      : null;
 
     const today = new Date().toISOString().slice(0, 10);
 
@@ -311,7 +317,7 @@ Deno.serve(async (req) => {
       .eq("id", user.id)
       .maybeSingle();
 
-    const carrying: string[] = (profile as any)?.life_experiences ?? [];
+    const carrying: string[] = bodyLifeExperiences ?? ((profile as any)?.life_experiences ?? []);
     const triggers: string[] = [];
     for (const c of carrying) {
       const mapped = CARRY_TO_TRIGGER[c] ?? [];
@@ -352,7 +358,7 @@ Deno.serve(async (req) => {
     let boostedCategories: string[] = [];
 
     // Analyze free-text "Something else" input via Lovable AI
-    const effectiveCustom = customText ?? ((profile as any)?.custom_focus_areas?.[0] as string | undefined);
+    const effectiveCustom = customText ?? bodyCustomFocusAreas?.[0] ?? ((profile as any)?.custom_focus_areas?.[0] as string | undefined);
     if (effectiveCustom && effectiveCustom.trim()) {
       const cls = await classifyCustomText(effectiveCustom, allCategories);
       for (const t of cls.inferred_tags) if (!triggers.includes(t)) triggers.unshift(t);

@@ -125,11 +125,16 @@ export function useFocusActionPlan() {
 
 
   const regeneratePlan = useCallback(
-    async (opts?: { customText?: string }) => {
+    async (opts?: { customText?: string; lifeExperienceIds?: string[]; customEntries?: string[] }) => {
       setState((s) => ({ ...s, generating: true }));
       try {
         const { data: fnData } = await supabase.functions.invoke("generate-focus-plan", {
-          body: { force: true, custom_text: opts?.customText },
+          body: {
+            force: true,
+            custom_text: opts?.customText,
+            life_experiences: opts?.lifeExperienceIds,
+            custom_focus_areas: opts?.customEntries,
+          },
         });
         const fresh = ((fnData as any)?.recommendations ?? []) as FocusRecommendation[];
         setState({ data: sortRecs(fresh), loading: false, generating: false });

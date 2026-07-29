@@ -41,6 +41,8 @@ export interface DiscoverableTherapist {
   therapist_hourly_rate?: number | null;
   therapist_currency?: string | null;
   therapist_verified?: boolean | null;
+  accepted_client_countries?: string[] | null;
+  client_location_note?: string | null;
 }
 
 // FOCUS_AREAS is imported from the shared module above and re-exported.
@@ -116,6 +118,8 @@ export function TherapistDiscoveryPanel({
           t.public_modality || '',
           (t.public_focus_areas || []).join(' '),
           (t.public_languages || []).join(' '),
+          (t.accepted_client_countries || []).join(' '),
+          t.public_country || '',
           t.public_display_name || t.nickname || '',
         ].join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
@@ -124,7 +128,12 @@ export function TherapistDiscoveryPanel({
         const f = (t.public_session_format || 'both').toString();
         if (f !== 'online' && f !== 'both') return false;
       } else if (location) {
-        if (!(t.public_region || '').toLowerCase().includes(location.toLowerCase())) return false;
+        const locHay = [
+          t.public_region || '',
+          t.public_country || '',
+          ...(t.accepted_client_countries || []),
+        ].join(' ').toLowerCase();
+        if (!locHay.includes(location.toLowerCase())) return false;
       }
       if (focusAreas.length > 0) {
         const tf = (t.public_focus_areas || []).map(s => s.toLowerCase());
@@ -156,6 +165,14 @@ export function TherapistDiscoveryPanel({
   const chipOff = { background: cream, color: ink, borderColor: `${sage}88` };
 
   const QUICK_PICKS = ['Anxiety', 'Depression', 'Trauma', 'Relationships', 'Grief', 'Stress & burnout'];
+  const countryOptions = useMemo(() => {
+    const countries = new Set<string>();
+    for (const t of therapists) {
+      if (t.public_country) countries.add(t.public_country);
+      for (const c of t.accepted_client_countries || []) countries.add(c);
+    }
+    return Array.from(countries).sort((a, b) => a.localeCompare(b)).slice(0, 40);
+  }, [therapists]);
 
   return (
     <div>
@@ -182,8 +199,9 @@ export function TherapistDiscoveryPanel({
           style={{ background: cream, border: `1px solid ${sage}66`, color: ink }}
           aria-label="Location"
         >
-          <option value="">Anywhere in the UK</option>
+          <option value="">Anywhere worldwide</option>
           <option value="__online">Online / remote</option>
+          {countryOptions.map((c) => <option key={c} value={c}>{c}</option>)}
           {UK_REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
         </select>
       </div>
@@ -341,8 +359,8 @@ export function TherapistDiscoveryPanel({
             className="text-[15px] italic leading-relaxed"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: inkSoft }}
           >
-            No therapists match that just yet. our network is growing. You can also explore the
-            official UK directories below.
+            No therapists match that just yet. our network is growing worldwide. You can also explore
+            the external directories below.
           </p>
         </div>
       ) : (
