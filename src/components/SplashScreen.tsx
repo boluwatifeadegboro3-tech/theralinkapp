@@ -2,7 +2,7 @@ import { forwardRef } from "react";
 
 /**
  * Branded splash used for in-app Suspense / auth-hydration fallbacks.
- * Renders the Theralink wordmark on cream with a subtle pulse.
+ * Static Theralink wordmark on cream — no animation, no dots.
  */
 export const SplashScreen = forwardRef<HTMLDivElement>(function SplashScreen(_props, ref) {
   return (
@@ -13,7 +13,7 @@ export const SplashScreen = forwardRef<HTMLDivElement>(function SplashScreen(_pr
       aria-hidden="true"
     >
       <div
-        className="font-display tracking-tight animate-pulse-gentle"
+        className="font-display tracking-tight"
         style={{ fontSize: "clamp(28px, 5vw, 40px)", color: "#1a1a1a", fontWeight: 300 }}
       >
         Thera<span style={{ color: "#4a7c6a" }}>link</span>
