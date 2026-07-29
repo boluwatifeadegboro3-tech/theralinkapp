@@ -38,16 +38,116 @@ interface Signals {
 }
 
 const CARRY_TO_TRIGGER: Record<string, string[]> = {
+  // Daily life and self
   mind_wont_switch_off: ["overthinking", "anxiety", "sleep"],
+  cant_switch_mind_off: ["overthinking", "sleep"],
+  overthinking_everything: ["overthinking", "anxiety"],
+  everything_heavier: ["low_mood", "burnout"],
+  everything_too_much: ["overwhelm", "stress"],
   feel_overwhelmed: ["overwhelm", "stress"],
+  feel_stuck: ["low_mood", "avoidance"],
+  feel_numb: ["low_mood"],
+  dont_know_what_feeling: ["low_mood", "overthinking"],
+  emotionally_exhausted: ["burnout", "low_energy", "low_mood"],
+  struggling_to_cope: ["overwhelm", "stress"],
+  not_feeling_like_myself: ["low_mood"],
   burnt_out: ["burnout", "low_energy", "work_stress"],
-  worried_about_relationship: ["relationship_stress"],
-  grieving_someone: ["grief", "low_mood"],
-  emotionally_exhausted: ["burnout", "low_mood"],
-  conflict_with_family: ["relationship_stress", "anger"],
-  feel_lonely: ["loneliness", "low_mood"],
-};
+  sleep_stopped_working: ["sleep", "overthinking"],
+  anger_dont_know: ["anger", "stress"],
 
+  // Relationships
+  friendship_ending: ["loneliness", "low_mood"],
+  unsure_about_partner: ["relationship_stress", "overthinking"],
+  breakup_or_divorce: ["grief", "relationship_stress", "low_mood"],
+  conflict_with_family: ["relationship_stress", "anger"],
+  caring_for_someone: ["burnout", "overwhelm"],
+  feel_lonely: ["loneliness", "low_mood"],
+  dont_feel_understood: ["loneliness"],
+  someone_let_me_down: ["anger", "relationship_stress"],
+  struggling_to_trust: ["relationship_stress", "anxiety"],
+  keep_people_at_distance: ["loneliness"],
+  disconnected_from_people: ["loneliness", "low_mood"],
+  worried_about_relationship: ["relationship_stress", "anxiety"],
+  miss_someone: ["grief", "loneliness"],
+
+  // Loss and change
+  grieving_someone: ["grief", "low_mood"],
+  pregnancy_loss: ["grief", "low_mood"],
+  a_diagnosis: ["anxiety", "grief"],
+  parent_ageing_or_dying: ["grief", "anxiety"],
+  struggling_to_move_on: ["grief", "overthinking"],
+  major_change_affected_me: ["stress", "overwhelm"],
+  finding_change_difficult: ["anxiety", "stress"],
+  miss_how_things_were: ["grief", "low_mood"],
+
+  // Identity and meaning
+  sexuality_or_gender: ["anxiety", "low_mood"],
+  faith_shift: ["low_mood", "overthinking"],
+  lost_about_direction: ["low_mood", "overthinking"],
+  imposter_syndrome: ["anxiety", "work_stress"],
+  body_image: ["low_mood", "anxiety"],
+  coming_to_terms: ["grief", "low_mood"],
+  not_good_enough: ["low_mood", "anxiety"],
+  low_confidence: ["low_mood", "anxiety"],
+  comparing_myself: ["low_mood", "overthinking"],
+  too_hard_on_myself: ["low_mood", "overthinking"],
+  feel_like_failure: ["low_mood"],
+  dont_know_who_i_am: ["low_mood", "overthinking"],
+  feel_lost: ["low_mood", "overwhelm"],
+
+  // Work and money
+  toxic_workplace: ["work_stress", "stress"],
+  job_loss_or_change: ["work_stress", "anxiety"],
+  money_stress: ["stress", "anxiety"],
+  trapped_in_work: ["work_stress", "burnout"],
+  work_stressing_me: ["work_stress", "stress"],
+  hate_my_job: ["work_stress", "low_mood"],
+  worried_about_money: ["anxiety", "stress"],
+  struggling_motivation: ["low_energy", "low_mood", "avoidance"],
+  pressure_to_succeed: ["work_stress", "anxiety"],
+  unsure_about_future: ["anxiety", "overthinking"],
+
+  // Past and patterns
+  childhood_still_affects: ["low_mood", "anxiety"],
+  specific_event_unhealed: ["anxiety", "grief"],
+  repeating_patterns: ["overthinking", "low_mood"],
+  past_still_affects_me: ["overthinking", "low_mood"],
+  replaying_things: ["overthinking", "sleep"],
+  cant_let_something_go: ["overthinking", "grief"],
+  dont_feel_emotionally_safe: ["anxiety", "panic"],
+
+  // Parenting
+  new_baby: ["low_energy", "overwhelm", "sleep"],
+  losing_touch_with_teenager: ["relationship_stress", "low_mood"],
+  parenting_through_healing: ["overwhelm", "burnout"],
+  co_parenting_hard: ["relationship_stress", "stress"],
+  worried_about_my_child: ["anxiety", "overthinking"],
+  feel_like_failing_parent: ["low_mood", "anxiety"],
+  no_time_for_myself: ["burnout", "overwhelm"],
+
+  // Transitions
+  move_country_or_city: ["loneliness", "stress"],
+  new_chapter_unready: ["anxiety", "overwhelm"],
+  annual_anniversary: ["grief", "low_mood"],
+  difficult_decision: ["overthinking", "anxiety"],
+  uncertain_about_future: ["anxiety", "overthinking"],
+  life_not_where_thought: ["low_mood", "grief"],
+  everything_changing_at_once: ["overwhelm", "stress"],
+  starting_a_new_job: ["work_stress", "anxiety"],
+  getting_married_or_engaged: ["stress", "anxiety"],
+  becoming_a_parent: ["anxiety", "overwhelm"],
+
+  // Private / unspoken
+  keeping_to_myself: ["loneliness"],
+  havent_told_anyone: ["loneliness", "anxiety"],
+  carrying_a_secret: ["anxiety", "loneliness"],
+  ashamed_of_something: ["low_mood", "anxiety"],
+  dont_know_who_to_talk_to: ["loneliness"],
+  alone_in_this: ["loneliness", "low_mood"],
+  pretending_im_fine: ["low_mood", "loneliness"],
+  scared_to_be_judged: ["anxiety", "loneliness"],
+  thoughts_that_scare_me: ["anxiety", "panic"],
+};
 const TAG_TO_TRIGGER: Record<string, string[]> = {
   anxious: ["anxiety"],
   anxiety: ["anxiety"],
@@ -82,7 +182,7 @@ function scoreAction(a: LibraryAction, s: Signals, slot: Slot, seenIds: Set<stri
   else score -= 1;
 
   s.triggers.forEach((t, i) => {
-    if (a.triggers.includes(t)) score += (i === 0 ? 4 : i === 1 ? 2.5 : 1.5);
+    if (a.triggers.includes(t)) score += (i === 0 ? 8 : i === 1 ? 5 : 2.5);
   });
 
   if (s.boostedCategories.includes(a.category)) score += 3;
@@ -94,7 +194,9 @@ function scoreAction(a: LibraryAction, s: Signals, slot: Slot, seenIds: Set<stri
 
   if (a.category === "theralink_tool") score -= 0.5;
 
-  if (seenIds.has(a.id)) return -Infinity;
+  // Soft novelty penalty: a strongly matching action can still win over a
+  // generic unseen one. Actions already picked for *today* stay excluded.
+  if (seenIds.has(a.id)) score -= 3;
 
   const skipped = skipCountByCat.get(a.category) ?? 0;
   score -= Math.min(skipped * 0.5, 2);
