@@ -389,9 +389,9 @@ Deno.serve(async (req) => {
     const dayPickIds = new Set<string>();
 
     for (const slot of SLOTS) {
-      const localSeen = new Set<string>([...seenIds, ...dayPickIds]);
       const scored = library
-        .map((a) => ({ a, score: scoreAction(a, signals, slot, localSeen, skipCountByCat) }))
+        .filter((a) => !dayPickIds.has(a.id))
+        .map((a) => ({ a, score: scoreAction(a, signals, slot, seenIds, skipCountByCat) }))
         .filter((x) => Number.isFinite(x.score))
         .sort((x, y) => y.score - x.score);
       chosen[slot] = scored[0]?.a ?? null;
