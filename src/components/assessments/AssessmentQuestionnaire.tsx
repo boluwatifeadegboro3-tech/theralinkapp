@@ -64,8 +64,13 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
     try {
       await submitAssessment(type, responses as number[]);
       onComplete();
-    } catch (err) {
+    } catch (err: any) {
       console.error('Failed to submit assessment:', err);
+      toast({
+        title: "Couldn't save your answers",
+        description: err?.message || 'Something went wrong saving this assessment. Please try again.',
+        variant: 'destructive',
+      });
     } finally {
       setSubmitting(false);
     }
