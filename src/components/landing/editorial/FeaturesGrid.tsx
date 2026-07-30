@@ -48,7 +48,7 @@ export function FeaturesGrid() {
         </p>
 
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {FEATURES.map((f) => (
             <div
               key={f.title}
@@ -74,20 +74,6 @@ export function FeaturesGrid() {
           ))}
         </div>
 
-        <div
-          className="rounded-[20px] px-7 py-6 max-w-[760px]"
-          style={{
-            background: 'rgba(74,124,106,0.08)',
-            border: '1px solid rgba(74,124,106,0.18)',
-          }}
-        >
-          <p
-            className="font-display italic text-[18px] md:text-[20px] leading-[1.55]"
-            style={{ color: 'var(--ll-ink)' }}
-          >
-            “Theralink doesn't assess, diagnose, or intervene. It supports your work. never replaces it.”
-          </p>
-        </div>
       </div>
     </section>
   );
