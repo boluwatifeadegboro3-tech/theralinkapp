@@ -1,30 +1,33 @@
+import { PenLine, LineChart, ClipboardList, Sprout, Search } from 'lucide-react';
+
 const FEATURES = [
   {
-    icon: '✍️',
+    Icon: PenLine,
     title: 'Support between sessions',
     body: 'Secure reflections, journaling, and AI-guided support keep care going after the session ends.',
   },
   {
-    icon: '📊',
+    Icon: LineChart,
     title: 'Insight before every session',
     body: "Gain meaningful insight into your clients' progress before you meet.",
   },
   {
-    icon: '📋',
+    Icon: ClipboardList,
     title: 'Less admin',
     body: 'Reduce administrative workload by keeping everything in one secure platform.',
   },
   {
-    icon: '🌱',
+    Icon: Sprout,
     title: 'Stronger engagement',
     body: 'Help clients stay engaged throughout their therapeutic journey.',
   },
   {
-    icon: '🔎',
+    Icon: Search,
     title: 'Be discovered',
     body: 'Be discovered by people seeking therapy, making it easier for potential clients to find and connect with you.',
   },
 ];
+
 
 export function FeaturesGrid() {
   return (
