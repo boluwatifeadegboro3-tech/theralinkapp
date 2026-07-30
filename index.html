@@ -104,32 +104,17 @@
         animation: tl-rise 800ms ease-out forwards;
       }
       #theralink-loader .tl-underline {
-        height: 1.5px; width: 0; background-color: #4a7c6a;
-        margin-top: 14px;
-        animation: tl-draw 600ms ease-out 800ms forwards;
+        height: 1.5px; width: 100px; background-color: #4a7c6a;
+        margin-top: 14px; transform: scaleX(0.35); opacity: 0.55;
+        animation: tl-breathe 1.8s ease-in-out 700ms infinite;
       }
-      #theralink-loader .tl-dots {
-        display: flex; gap: 8px; margin-top: 18px;
-      }
-      #theralink-loader .tl-dots span {
-        width: 6px; height: 6px; border-radius: 50%;
-        background-color: #4a7c6a;
-        opacity: 0; transform: scale(0);
-        animation:
-          tl-pop 320ms ease-out forwards,
-          tl-bounce 1.2s ease-in-out infinite;
-      }
-      #theralink-loader .tl-dots span:nth-child(1) { animation-delay: 1600ms, 2000ms; }
-      #theralink-loader .tl-dots span:nth-child(2) { animation-delay: 1800ms, 2200ms; }
-      #theralink-loader .tl-dots span:nth-child(3) { animation-delay: 2000ms, 2400ms; }
 
       @keyframes tl-rise   { to { opacity: 1; transform: translateY(0); } }
-      @keyframes tl-draw   { to { width: 100px; } }
-      @keyframes tl-pop    { to { opacity: 1; transform: scale(1); } }
-      @keyframes tl-bounce {
-        0%, 100% { transform: translateY(0); }
-        50%      { transform: translateY(-6px); }
+      @keyframes tl-breathe {
+        0%, 100% { transform: scaleX(0.35); opacity: 0.55; }
+        50%      { transform: scaleX(1);    opacity: 1; }
       }
+
 
       /* App rises into place once the loader fades out. */
       #root.app-enter {
