@@ -25,6 +25,7 @@ import { AnxietyCycleExplainer, CognitiveDistortionsGuide, StressResponseExplain
 import { HabitTracker, MicroTaskGoals } from './behaviour-change';
 import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
 import { useTranslation } from 'react-i18next';
+import { ToolNextStep } from './ToolNextStep';
 
 interface ToolDef {
   id: string;
@@ -561,6 +562,7 @@ export function AllToolsHub() {
           <ArrowLeft className="h-3.5 w-3.5 mr-1" /> {activeSection.label}
         </Button>
         {activeTool.component}
+        <ToolNextStep />
       </div>
     );
   }
