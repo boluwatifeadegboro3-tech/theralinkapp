@@ -121,11 +121,11 @@ export default function Landing() {
 
         {audience === 'therapist' ? (
           <>
-            <ProblemSection />
-            <HowItWorksDual />
-            <QuoteBand />
             <FeaturesGrid />
-            <TestimonialsGrid />
+            <ExistingClientsSection />
+            <DiscoverabilitySection />
+            <TherapistHowItWorks />
+            <InternationalBand />
 
             <section id="faq" style={{ background: 'var(--ll-cream)' }}>
               <LazySection minHeight={400}>
@@ -137,6 +137,7 @@ export default function Landing() {
 
             <FinalCtaDark />
           </>
+
         ) : (
           <ClientView />
         )}
