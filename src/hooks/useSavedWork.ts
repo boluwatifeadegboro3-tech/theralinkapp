@@ -54,7 +54,7 @@ export function useSavedWork(limit = 5) {
         .limit(limit),
       supabase
         .from('reflections')
-        .select('id, content, created_at')
+        .select('id, title, a1, created_at')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false })
         .limit(limit),
