@@ -23,6 +23,7 @@ import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
 import { SectionHeader } from '@/components/dashboard/SectionHeader';
 import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
 import { SavedPathCard } from '@/components/dashboard/SavedPathCard';
+import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
