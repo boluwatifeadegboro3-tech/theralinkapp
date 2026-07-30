@@ -31,21 +31,30 @@ export const SplashScreen = forwardRef<HTMLDivElement>(function SplashScreen(_pr
       <div className="tl-splash-underline" />
       <style>{`
         .tl-splash-underline {
+          position: relative;
+          overflow: hidden;
           height: 1.5px;
           width: 100px;
           margin-top: 14px;
-          background-color: #4a7c6a;
-          transform-origin: center;
-          animation: tl-splash-breathe 1.8s ease-in-out infinite;
+          background-color: rgba(74, 124, 106, 0.22);
         }
-        @keyframes tl-splash-breathe {
-          0%, 100% { transform: scaleX(0.35); opacity: 0.55; }
-          50%      { transform: scaleX(1);    opacity: 1; }
+        .tl-splash-underline::after {
+          content: '';
+          position: absolute;
+          top: 0; bottom: 0; left: 0;
+          width: 45%;
+          background-color: #4a7c6a;
+          animation: tl-splash-sweep 1.4s linear infinite;
+        }
+        @keyframes tl-splash-sweep {
+          0%   { transform: translateX(-100%); }
+          100% { transform: translateX(222%); }
         }
         @media (prefers-reduced-motion: reduce) {
-          .tl-splash-underline { animation: none; }
+          .tl-splash-underline::after { animation: none; width: 100%; }
         }
       `}</style>
+
     </div>
   );
 });

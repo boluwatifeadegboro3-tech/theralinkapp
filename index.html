@@ -104,25 +104,30 @@
         animation: tl-rise 800ms ease-out forwards;
       }
       #theralink-loader .tl-underline {
-        height: 1.5px; width: 100px; background-color: #4a7c6a;
-        margin-top: 14px; transform: scaleX(0.35); opacity: 0.55;
-        animation: tl-breathe 1.8s ease-in-out 700ms infinite;
+        position: relative; overflow: hidden;
+        height: 1.5px; width: 100px; margin-top: 14px;
+        background-color: rgba(74, 124, 106, 0.22);
+      }
+      #theralink-loader .tl-underline::after {
+        content: ''; position: absolute; top: 0; bottom: 0; left: 0;
+        width: 45%; background-color: #4a7c6a;
+        animation: tl-sweep 1.4s linear infinite;
       }
 
       @keyframes tl-rise   { to { opacity: 1; transform: translateY(0); } }
-      @keyframes tl-breathe {
-        0%, 100% { transform: scaleX(0.35); opacity: 0.55; }
-        50%      { transform: scaleX(1);    opacity: 1; }
+      @keyframes tl-sweep {
+        0%   { transform: translateX(-100%); }
+        100% { transform: translateX(222%); }
       }
 
 
-      /* App rises into place once the loader fades out. */
+      /* App fades into place once the loader fades out. */
       #root.app-enter {
-        animation: tl-app-enter 400ms ease-out both;
+        animation: tl-app-enter 320ms ease-out both;
       }
       @keyframes tl-app-enter {
-        from { opacity: 0; transform: translateY(6px) scale(0.98); }
-        to   { opacity: 1; transform: translateY(0)  scale(1); }
+        from { opacity: 0; }
+        to   { opacity: 1; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -130,9 +135,10 @@
           animation: tl-rise 200ms ease-out forwards;
           transform: none;
         }
-        #theralink-loader .tl-underline { animation: none; opacity: 1; transform: none; }
+        #theralink-loader .tl-underline::after { animation: none; width: 100%; }
         #root.app-enter { animation: none; }
       }
+
     </style>
   </head>
 

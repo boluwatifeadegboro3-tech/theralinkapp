@@ -10,6 +10,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { getPendingInvite } from '@/lib/invitation';
 import { useToast } from '@/hooks/use-toast';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -64,6 +65,10 @@ export default function Onboarding() {
   const [demoRegion, setDemoRegion] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  // When the user arrived from a therapist invite link (or is already linked),
+  // we skip the "are you working with a therapist?" questions entirely.
+  const [invitedTherapistName, setInvitedTherapistName] = useState<string | null>(null);
+  const cameFromInvite = invitedTherapistName !== null;
 
   // Auth + role gate
   useEffect(() => {
@@ -76,6 +81,45 @@ export default function Onboarding() {
   }, [user, profile, authLoading, navigate]);
 
   useEffect(() => () => { if (completionTimerRef.current) clearTimeout(completionTimerRef.current); }, []);
+
+  // Detect an invite-link arrival: a stored pending token, or an already
+  // attached therapist connection created moments ago at signup.
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    (async () => {
+      const token = getPendingInvite();
+      if (token) {
+        try {
+          const { data } = await supabase.rpc('lookup_invite_token', { p_token: token });
+          const row = Array.isArray(data) && data.length > 0 ? (data[0] as any) : null;
+          if (!cancelled && row) {
+            setInvitedTherapistName(row.therapist_display_name || 'your therapist');
+            setHasTherapist('yes');
+            return;
+          }
+        } catch { /* fall through to connection check */ }
+      }
+      const { data: link } = await supabase
+        .from('therapist_clients')
+        .select('therapist_id')
+        .eq('client_user_id', user.id)
+        .eq('status', 'active')
+        .maybeSingle();
+      if (cancelled || !link) return;
+      const { data: prof } = await supabase
+        .from('profiles')
+        .select('public_display_name, nickname')
+        .eq('id', (link as any).therapist_id)
+        .maybeSingle();
+      if (cancelled) return;
+      setInvitedTherapistName(
+        (prof as any)?.public_display_name || (prof as any)?.nickname || 'your therapist',
+      );
+      setHasTherapist('yes');
+    })();
+    return () => { cancelled = true; };
+  }, [user]);
 
   const toggleGoal = (id: string) => {
     setGoals((prev) => prev.includes(id) ? prev.filter((g) => g !== id) : [...prev, id]);
@@ -94,11 +138,13 @@ export default function Onboarding() {
 
   // Derive step flow — step 3 (invite code) is skipped if hasTherapist === 'no'
   const goNext = () => {
-    if (step === 2 && hasTherapist === 'no') setStep(4);
+    if (step === 1 && cameFromInvite) setStep(4);
+    else if (step === 2 && hasTherapist === 'no') setStep(4);
     else setStep(step + 1);
   };
   const goBack = () => {
-    if (step === 4 && hasTherapist === 'no') setStep(2);
+    if (step === 4 && cameFromInvite) setStep(1);
+    else if (step === 4 && hasTherapist === 'no') setStep(2);
     else setStep(step - 1);
   };
 
@@ -281,6 +327,13 @@ export default function Onboarding() {
                   <Input value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="e.g. Alex" maxLength={40} autoFocus />
                   <p className="text-xs text-muted-foreground">This is how Theralink will greet you.</p>
                 </div>
+                {cameFromInvite && (
+                  <div className="rounded-2xl border-[1.5px] border-primary/30 bg-primary/5 p-4">
+                    <p className="text-sm text-foreground">
+                      You'll be connected to <strong>{invitedTherapistName}</strong> after you finish signing up.
+                    </p>
+                  </div>
+                )}
               </motion.div>
             )}
 
