@@ -62,11 +62,12 @@ export function FeaturesGrid() {
               }}
             >
               <div
-                className="w-11 h-11 rounded-[12px] flex items-center justify-center text-[20px] mb-4"
+                className="w-11 h-11 rounded-[12px] flex items-center justify-center mb-4"
                 style={{ background: 'var(--ll-sage-light)' }}
               >
-                {f.icon}
+                <f.Icon className="h-5 w-5" strokeWidth={1.6} style={{ color: 'var(--ll-sage)' }} />
               </div>
+
               <h4 className="text-[16px] font-semibold mb-2.5 leading-snug" style={{ color: 'var(--ll-ink)' }}>
                 {f.title}
               </h4>
