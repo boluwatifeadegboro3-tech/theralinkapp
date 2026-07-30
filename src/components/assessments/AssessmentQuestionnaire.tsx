@@ -11,6 +11,7 @@ import {
   getAssessmentInfo,
   useClinicalAssessments 
 } from '@/hooks/useClinicalAssessments';
+import { toast } from '@/hooks/use-toast';
 
 interface AssessmentQuestionnaireProps {
   type: AssessmentType;
