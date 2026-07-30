@@ -1,0 +1,4 @@
+ALTER TABLE public.clinical_assessments DROP CONSTRAINT IF EXISTS clinical_assessments_assessment_type_check;
+ALTER TABLE public.clinical_assessments ADD CONSTRAINT clinical_assessments_assessment_type_check CHECK (assessment_type = ANY (ARRAY['phq9','gad7','who5','dass21','core10','ors','srs']));
+ALTER TABLE public.clinical_assessments DROP CONSTRAINT IF EXISTS clinical_assessments_severity_check;
+ALTER TABLE public.clinical_assessments ADD CONSTRAINT clinical_assessments_severity_check CHECK (severity = ANY (ARRAY['minimal','mild','moderate','moderately_severe','severe','low','high','optimal','good','poor']));
