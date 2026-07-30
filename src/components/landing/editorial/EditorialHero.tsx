@@ -160,7 +160,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             style={{ color: 'var(--ll-ink-muted)', animationDelay: '0.55s' }}
           >
             {audience === 'therapist'
-              ? 'Free to start · No credit card · Used by practitioners worldwide'
+              ? 'Free to start · No credit card · Open to therapists worldwide'
               : "It's free · No credit card · Available worldwide"}
           </p>
 
