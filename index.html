@@ -130,9 +130,7 @@
           animation: tl-rise 200ms ease-out forwards;
           transform: none;
         }
-        #theralink-loader .tl-underline,
-        #theralink-loader .tl-dots span { animation: none; opacity: 1; transform: none; }
-        #theralink-loader .tl-underline { width: 100px; }
+        #theralink-loader .tl-underline { animation: none; opacity: 1; transform: none; }
         #root.app-enter { animation: none; }
       }
     </style>
@@ -142,7 +140,6 @@
     <div id="theralink-loader" aria-hidden="true">
       <div class="tl-wordmark">Theralink</div>
       <div class="tl-underline"></div>
-      <div class="tl-dots"><span></span><span></span><span></span></div>
     </div>
     <script>window.__tlLoaderShownAt = Date.now();</script>
     <div id="root" style="background-color:#f7f4ef"></div>
