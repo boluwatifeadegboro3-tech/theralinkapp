@@ -5,8 +5,6 @@ import { PAGE_META } from '@/config/pageMeta';
 import { LazySection } from '@/components/LazySection';
 import { EditorialHero } from '@/components/landing/editorial/EditorialHero';
 
-import { ProblemSection } from '@/components/landing/editorial/ProblemSection';
-import { HowItWorksDual } from '@/components/landing/editorial/HowItWorksDual';
 import { QuoteBand } from '@/components/landing/editorial/QuoteBand';
 import { FeaturesGrid } from '@/components/landing/editorial/FeaturesGrid';
 import {
@@ -16,7 +14,6 @@ import {
   InternationalBand,
 } from '@/components/landing/editorial/TherapistSections';
 
-import { TestimonialsGrid } from '@/components/landing/editorial/TestimonialsGrid';
 import { FinalCtaDark } from '@/components/landing/editorial/FinalCtaDark';
 import { WhatItIs } from '@/components/landing/editorial/client/WhatItIs';
 import { HowItWorksClient } from '@/components/landing/editorial/client/HowItWorksClient';
