@@ -9,6 +9,13 @@ import { ProblemSection } from '@/components/landing/editorial/ProblemSection';
 import { HowItWorksDual } from '@/components/landing/editorial/HowItWorksDual';
 import { QuoteBand } from '@/components/landing/editorial/QuoteBand';
 import { FeaturesGrid } from '@/components/landing/editorial/FeaturesGrid';
+import {
+  ExistingClientsSection,
+  DiscoverabilitySection,
+  TherapistHowItWorks,
+  InternationalBand,
+} from '@/components/landing/editorial/TherapistSections';
+
 import { TestimonialsGrid } from '@/components/landing/editorial/TestimonialsGrid';
 import { FinalCtaDark } from '@/components/landing/editorial/FinalCtaDark';
 import { WhatItIs } from '@/components/landing/editorial/client/WhatItIs';
