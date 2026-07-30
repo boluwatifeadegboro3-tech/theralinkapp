@@ -78,8 +78,8 @@ export function useSavedWork(limit = 5) {
       ...(journals.data ?? []).map((j: any) => ({
         id: j.id,
         kind: 'journal' as const,
-        label: 'Journal entry',
-        preview: String(j.content ?? '').slice(0, 90),
+        label: j.title || 'Reflection',
+        preview: String(j.a1 ?? '').slice(0, 90),
         createdAt: j.created_at ?? '',
         route: '/journal',
       })),
