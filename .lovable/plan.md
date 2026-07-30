@@ -1,50 +1,46 @@
-## Plan
+## 1. Therapist landing page copy
 
-### 1. Stop the mobile header vibration
-- Replace the dashboard header’s sticky positioning with a fixed, viewport-stable header on mobile.
-- Add matching top padding to the dashboard shell/content so nothing hides underneath it.
-- Keep desktop/tablet layout aligned with the existing sidebar/header structure.
-- Remove remaining inline hardcoded menu button colours in the header and use theme tokens/classes instead.
+All changes are copy/layout only inside `src/components/landing/editorial/*` — no functional or data changes. Client-side (wellbeing) view stays as is.
 
-### 2. Make Today’s Focus update when “what I’m carrying” changes
-- Update the save flow so after the user changes Carrying tags, the app waits for the new focus plan generation instead of firing it in the background and immediately showing stale data.
-- Pass the selected carrying labels/IDs directly into the regeneration request so the backend does not depend only on a delayed profile read.
-- Make the action list visibly enter a generating state, then replace the four actions from the fresh backend response.
-- Update the focus-plan function to accept explicit carrying IDs/custom text, prioritise them in scoring, and upsert fresh same-day actions.
+**Hero (`EditorialHero.tsx`, therapist tab only)**
+- Headline: "Support clients between sessions. Be discovered by people seeking therapy. Reduce admin." Rendered as one headline with the middle clause emphasised in sage italic, sized down slightly (it is longer than the current one) so it still fits on mobile without wrapping awkwardly.
+- Supporting text (two short paragraphs, exactly the user's wording).
+- Primary CTA label: "Create Your Therapist Account →".
 
-### 3. Clarify therapist value proposition on the homepage
-- Update the therapist hero copy so the first message says TheraLink helps therapists:
-  - support clients between sessions,
-  - grow their practice,
-  - reduce admin,
-  - gain pre-session insight.
-- Add a prominent “Why therapists use TheraLink” section before feature-heavy sections.
-- Add clear “Available internationally” messaging near the therapist hero/benefits.
+**Why Therapists Choose Theralink (`FeaturesGrid.tsx`)**
+- Section heading + intro line: "Theralink is built to help therapists deliver better care while making practice management simpler."
+- Replace the 6 existing cards with the 5 stated benefits (between-session support, pre-session insight, less admin, client engagement, discoverability). Keep the existing card grid styling.
 
-### 4. Separate the two therapist value propositions
-- Add two distinct therapist landing sections:
-  - **Support Existing Clients**: invite clients, receive secure updates, get session context, improve continuity.
-  - **Grow Your Practice**: public profile, discovery, connection requests, control who you work with.
-- Make discovery explicit instead of hidden inside general practice-management copy.
+**Continue Supporting Your Existing Clients** (replaces `ProblemSection` content)
+- Heading, the two paragraphs given, and a compact 5-item benefits list (reflections/journaling, AI-supported care, session prep, less admin, more informed sessions). Rendered as a tight list, not cards, to avoid crowding.
 
-### 5. Add a simple therapist “How it works” section
-- Rework the therapist how-it-works flow into five plain steps:
-  1. Create your therapist profile.
-  2. Invite your existing clients.
-  3. Receive secure updates between sessions.
-  4. Be discovered by new clients.
-  5. Deliver more informed, continuous care.
+**Be Discovered by People Seeking Therapy** (new section, placed after the above)
+- Intro paragraph plus the four "you remain in control" items (countries, online/in-person/hybrid, availability, fees) and the closing bridge line.
 
-### 6. Add international client-control fields to therapist onboarding/profile
-- Add therapist onboarding fields for:
-  - countries they accept clients from,
-  - online / in-person / both session format messaging.
-- Add the same editable fields to the therapist profile settings so therapists can update them later.
-- Show these details on the public therapist profile so clients can see where the therapist accepts clients from and how they work.
-- Update discovery filter copy from UK-only language to international language.
+**How It Works (`HowItWorksDual.tsx`, therapist side)**
+- Replace with the 5 numbered steps verbatim; keep existing numbered layout.
 
-### Technical details
-- Likely frontend files: `DashboardHeader`, dashboard shell/page layout, `YourPathTodayCard`, `useFocusActionPlan`, therapist landing components, `TherapistSignup`, `TherapistProfileView`, `TherapistProfilePage`, and therapist discovery panel.
-- Backend/function work: update `generate-focus-plan` request handling to accept explicit carrying context.
-- If storing “countries accepted from” requires a new column, add a small backend migration with RLS-safe grants/policies preserved.
-- Validate by checking the dashboard on mobile dimensions, changing Carrying from one topic to another, and reviewing the therapist landing/onboarding/profile flows.
+**Available Internationally**
+- Short two-line band (reuse the existing quote/band styling) with the international copy.
+
+**Final CTA (`FinalCtaDark.tsx`)**
+- Heading "Join Therapists Delivering More Connected Care", the two-sentence body, button "Create Your Therapist Account".
+
+**De-clutter**
+- Remove `TestimonialsGrid` and the extra quote band from the therapist flow so the page reads: Hero → Why Therapists Choose → Existing Clients → Be Discovered → How It Works → Available Internationally → FAQ → Final CTA.
+
+## 2. Circled hero area (audience toggle)
+
+In `EditorialHero.tsx`, the "Choose the experience that's right for you." line + toggle currently leave dead space on desktop and a cramped pill on mobile. Make the toggle a full-width segmented control (`w-full` on mobile, and stretched to the hero text column width on desktop) with equal 50/50 halves, taller touch targets, and slightly reduced gap to the headline so the block fills the space cleanly.
+
+## 3. Theralink loading screen
+
+Target look = the second uploaded image: serif "Theralink" wordmark with a single drawn green underline on cream. No dots, no shimmer bar, no flashing.
+
+- `index.html` boot loader: remove the three bouncing dots; keep wordmark + underline, and make the underline a slow, subtle draw/pulse so it reads as loading without blinking.
+- `src/components/SplashScreen.tsx`: rewrite to render exactly the same wordmark + underline treatment (same serif, size, colours, animation timing). Remove the shimmer sliver and the 120 ms fade-in gate that causes the visible flash; instead render immediately at full opacity so the handoff from the HTML loader is seamless.
+- Audit full-page loading states that currently use a spinner (`animate-spin` used as a whole-screen fallback, e.g. route gates and auth/redirect screens) and switch those to `SplashScreen` so loading looks identical everywhere. Inline/button spinners stay unchanged.
+
+## Technical notes
+
+Files touched: `index.html`, `src/components/SplashScreen.tsx`, `src/pages/Landing.tsx` (section ordering), and the editorial landing components (`EditorialHero`, `FeaturesGrid`, `ProblemSection`, `HowItWorksDual`, `FinalCtaDark`, plus one new section component for discoverability/international). Copy is hardcoded English in these components, matching the current pattern. Verification: Playwright screenshots of the therapist tab at mobile and desktop widths, plus a reload check that the loader does not flash.
