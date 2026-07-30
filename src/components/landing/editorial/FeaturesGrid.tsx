@@ -1,33 +1,28 @@
 const FEATURES = [
   {
-    icon: '📅',
-    title: 'Know what happened between sessions',
-    body: 'See check-ins, reflections, risk signals, and engagement patterns before the next appointment.',
+    icon: '✍️',
+    title: 'Support between sessions',
+    body: 'Secure reflections, journaling, and AI-guided support keep care going after the session ends.',
   },
   {
-    icon: '✍️',
-    title: 'Spend less time catching up',
-    body: 'Pre-session digests give you the clinical thread quickly, without asking clients to repeat everything.',
+    icon: '📊',
+    title: 'Insight before every session',
+    body: "Gain meaningful insight into your clients' progress before you meet.",
   },
   {
     icon: '📋',
-    title: 'Offer everyday support safely',
-    body: 'Clients get structured check-ins, journaling, grounding tools, and Thera support while clinical responsibility stays with you.',
+    title: 'Less admin',
+    body: 'Reduce administrative workload by keeping everything in one secure platform.',
+  },
+  {
+    icon: '🌱',
+    title: 'Stronger engagement',
+    body: 'Help clients stay engaged throughout their therapeutic journey.',
   },
   {
     icon: '🔎',
-    title: 'Be discoverable when you choose',
-    body: 'Verified therapists can appear in Find a Therapist, with control over availability and accepted client locations.',
-  },
-  {
-    icon: '🚨',
-    title: 'Prioritise the clients who need attention',
-    body: 'Mood decline, inactivity, and risk indicators are surfaced so outreach is easier to plan.',
-  },
-  {
-    icon: '🌍',
-    title: 'Built for international practice',
-    body: 'Therapists can join from outside the UK and state exactly where they are able to accept clients.',
+    title: 'Be discovered',
+    body: 'Be discovered by people seeking therapy, making it easier for potential clients to find and connect with you.',
   },
 ];
 
@@ -35,29 +30,23 @@ export function FeaturesGrid() {
   return (
     <section
       id="features"
-      className="px-6 md:px-12 py-20 md:py-28"
+      className="px-6 md:px-12 py-16 md:py-24"
       style={{ background: 'var(--ll-cream)' }}
     >
       <div className="max-w-[1200px] mx-auto">
-        <div
-          className="text-[11px] font-medium tracking-[0.18em] uppercase mb-4"
-          style={{ color: 'var(--ll-sage)' }}
-        >
-          Why therapists use Theralink
-        </div>
         <h2
-          className="font-display text-[36px] md:text-[52px] leading-[1.15] mb-6"
+          className="font-display text-[30px] md:text-[44px] leading-[1.15] mb-5"
           style={{ color: 'var(--ll-ink)' }}
         >
-          Make the work between sessions{' '}
-          <em style={{ color: 'var(--ll-sage)' }}>visible, useful, and safe</em>.
+          Why therapists choose <em style={{ color: 'var(--ll-sage)' }}>Theralink</em>
         </h2>
         <p
-          className="text-[17px] leading-[1.75] font-light max-w-[680px] mb-14"
+          className="text-[16px] leading-[1.75] font-light max-w-[680px] mb-12"
           style={{ color: 'var(--ll-ink-light)' }}
         >
-          Theralink is not just a directory or client app. It is a practice system that helps therapists manage clients, prepare better sessions, and offer structured everyday support.
+          Theralink is built to help therapists deliver better care while making practice management simpler.
         </p>
+
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
           {FEATURES.map((f) => (
