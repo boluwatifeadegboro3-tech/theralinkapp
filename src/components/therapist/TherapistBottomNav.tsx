@@ -4,6 +4,8 @@ import type { LucideIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import type { TherapistView } from './TherapistSidebar';
+import { useTherapistRequestCount } from '@/hooks/useTherapistRequestCount';
+import { useNotifications } from '@/hooks/useNotifications';
 
 interface NavItem {
   key: TherapistView;
@@ -16,7 +18,7 @@ const PRIMARY_ITEMS: NavItem[] = [
   { key: 'dashboard', label: 'Home', icon: Home },
   { key: 'clients', label: 'Clients', icon: Users },
   { key: 'requests', label: 'Requests', icon: Inbox },
-  { key: 'profile', label: 'Profile', icon: UserCircle },
+  { key: 'notifications', label: 'Alerts', icon: Bell },
 ];
 
 // Everything else the sidebar exposes on desktop — surfaced via a "More" sheet
@@ -24,7 +26,7 @@ const PRIMARY_ITEMS: NavItem[] = [
 // and workspace/settings/billing without opening the sidebar.
 const MORE_ITEMS: NavItem[] = [
   { key: 'insights', label: 'Thera Insights', icon: Sparkles },
-  { key: 'notifications', label: 'Notifications', icon: Bell },
+  { key: 'profile', label: 'Profile', icon: UserCircle },
   { key: 'analytics', label: 'Analytics', icon: BarChart3 },
   { key: 'tasks', label: 'Tasks', icon: CheckSquare },
   { key: 'workspace', label: 'Workspace', icon: ClipboardEdit },
@@ -42,6 +44,8 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
     typeof window === 'undefined' ? true : window.innerWidth < 1024,
   );
   const [moreOpen, setMoreOpen] = useState(false);
+  const requestCount = useTherapistRequestCount();
+  const { unreadCount } = useNotifications();
 
   useEffect(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return;
@@ -58,6 +62,8 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
   const renderTab = (item: NavItem) => {
     const Icon = item.icon;
     const isActive = activeView === item.key;
+    const badge =
+      item.key === 'requests' ? requestCount : item.key === 'notifications' ? unreadCount : 0;
     return (
       <button
         key={item.key}
@@ -65,12 +71,19 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
         onClick={() => onViewChange(item.key)}
         role="menuitem"
         aria-current={isActive ? 'page' : undefined}
-        aria-label={`Navigate to ${item.label}`}
+        aria-label={badge > 0 ? `Navigate to ${item.label}, ${badge} awaiting you` : `Navigate to ${item.label}`}
         className={`relative flex flex-col items-center gap-0.5 min-w-[56px] min-h-[48px] px-2 py-1.5 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2 rounded-lg ${
           isActive ? 'text-primary' : 'text-ink-muted hover:text-foreground'
         }`}
       >
-        <Icon className="h-5 w-5" aria-hidden="true" strokeWidth={isActive ? 2 : 1.6} />
+        <span className="relative">
+          <Icon className="h-5 w-5" aria-hidden="true" strokeWidth={isActive ? 2 : 1.6} />
+          {badge > 0 && (
+            <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-primary text-primary-foreground text-[9px] font-semibold leading-4 text-center">
+              {badge > 9 ? '9+' : badge}
+            </span>
+          )}
+        </span>
         <span className="text-[10px] font-sans font-medium tracking-wide">{item.label}</span>
         {isActive && (
           <span

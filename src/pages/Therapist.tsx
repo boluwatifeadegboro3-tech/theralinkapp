@@ -743,7 +743,7 @@ export default function Therapist() {
       case 'profile':
         return (
           <div>
-            <div className="px-4 sm:px-6 pt-4 max-w-3xl">
+            <div className="px-4 sm:px-6 pt-4 w-full max-w-3xl lg:max-w-none">
               <button
                 type="button"
                 onClick={() => setActiveView('admin')}

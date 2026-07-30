@@ -17,6 +17,12 @@ export interface NotificationRow {
 }
 
 /**
+ * Kinds that live in the therapist Requests inbox. They always need a decision,
+ * so they are handled there instead of duplicating as passive notifications.
+ */
+const REQUEST_KINDS = new Set(['session_request', 'client_connection_request']);
+
+/**
  * useNotifications. list + realtime subscription for /notifications and bell.
  *
  * Excludes dismissed rows. Bounded to last 50.
@@ -37,7 +43,7 @@ export function useNotifications() {
         .order('created_at', { ascending: false })
         .limit(50);
       if (error) throw error;
-      return (data ?? []) as NotificationRow[];
+      return ((data ?? []) as NotificationRow[]).filter((n) => !REQUEST_KINDS.has(n.kind));
     },
   });
 

@@ -12,6 +12,7 @@ import {
   SidebarSeparator,
   useSidebar,
 } from '@/components/ui/sidebar';
+import { useTherapistRequestCount } from '@/hooks/useTherapistRequestCount';
 
 export type TherapistView =
   | 'dashboard'
@@ -51,6 +52,7 @@ const manageItems: { key: TherapistView; label: string; icon: typeof LayoutDashb
 export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarProps) {
   const { state, setOpenMobile } = useSidebar();
   const collapsed = state === 'collapsed';
+  const requestCount = useTherapistRequestCount();
 
   const renderItem = (item: { key: TherapistView; label: string; icon: typeof LayoutDashboard }) => {
     const isActive = activeView === item.key;
@@ -69,7 +71,12 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
           tooltip={collapsed ? item.label : undefined}
         >
           <item.icon className="h-4 w-4 shrink-0" />
-          {!collapsed && <span>{item.label}</span>}
+          {!collapsed && <span className="flex-1">{item.label}</span>}
+          {item.key === 'requests' && requestCount > 0 && (
+            <span className="ml-auto min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-semibold leading-[18px] text-center">
+              {requestCount > 9 ? '9+' : requestCount}
+            </span>
+          )}
         </SidebarMenuButton>
       </SidebarMenuItem>
     );

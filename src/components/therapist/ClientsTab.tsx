@@ -149,7 +149,15 @@ export function ClientsTab({
 
   return (
     <div className="space-y-4">
+      <div className="flex items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold text-foreground">Clients</h2>
+        <Button size="sm" onClick={onInviteClick}>
+          <UserPlus className="h-4 w-4 mr-2" />
+          Invite a client
+        </Button>
+      </div>
       <TherapistInviteLinkCard />
+
       {/* Triage list — clients needing review */}
       {activeClients.length > 0 && moodFilter === 'all' && !search && (
         <ClientTriageList clients={activeClients} onSelectClient={handleViewDetail} />

@@ -1,45 +1,60 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { formatDistanceToNow } from 'date-fns';
-import { Bell, ChevronDown, ChevronRight, Check, X, Inbox } from 'lucide-react';
+import { formatDistanceToNow, isToday, isYesterday, differenceInDays } from 'date-fns';
+import { Bell, Inbox } from 'lucide-react';
 import { useNotifications, type NotificationRow } from '@/hooks/useNotifications';
 import { Button } from '@/components/ui/button';
 
 /**
  * Therapist Notifications view.
- * Groups notifications by client (falls back to kind), foldable cards, mark-read + dismiss.
- * Reuses design tokens; no new visual language.
+ * Requests (connection + session) live in the Requests tab, so this list only
+ * shows things that don't need a decision. Grouped by recency, no duplicates,
+ * and actions are plainly labelled rather than bare tick/cross icons.
  */
+function groupLabel(created: string) {
+  const d = new Date(created);
+  if (isToday(d)) return 'Today';
+  if (isYesterday(d)) return 'Yesterday';
+  if (differenceInDays(new Date(), d) <= 7) return 'Earlier this week';
+  if (differenceInDays(new Date(), d) <= 30) return 'Earlier this month';
+  return 'Older';
+}
+
+const GROUP_ORDER = ['Today', 'Yesterday', 'Earlier this week', 'Earlier this month', 'Older'];
+
 export function TherapistNotificationsView() {
   const navigate = useNavigate();
   const { notifications, isLoading, unreadCount, markRead, markAllRead, dismiss } = useNotifications();
-  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
 
   const groups = useMemo(() => {
-    const map = new Map<string, { key: string; label: string; items: NotificationRow[] }>();
+    // De-duplicate: the same title + body within the same minute only shows once.
+    const seen = new Set<string>();
+    const unique: NotificationRow[] = [];
     for (const n of notifications) {
-      const clientId = (n.data && typeof n.data === 'object' ? (n.data as any).client_id ?? (n.data as any).clientId : null) as string | null;
-      const groupKey = clientId ?? n.kind ?? 'other';
-      const label = clientId
-        ? ((n.data as any)?.client_name ?? (n.data as any)?.clientName ?? 'Client update')
-        : humanizeKind(n.kind);
-      if (!map.has(groupKey)) map.set(groupKey, { key: groupKey, label, items: [] });
-      map.get(groupKey)!.items.push(n);
+      const key = `${n.title}|${n.body ?? ''}|${n.created_at.slice(0, 16)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      unique.push(n);
     }
-    return Array.from(map.values());
+
+    const map = new Map<string, NotificationRow[]>();
+    for (const n of unique) {
+      const label = groupLabel(n.created_at);
+      if (!map.has(label)) map.set(label, []);
+      map.get(label)!.push(n);
+    }
+    return GROUP_ORDER.filter((l) => map.has(l)).map((l) => ({ label: l, items: map.get(l)! }));
   }, [notifications]);
 
-  const toggle = (k: string) => setOpenGroups((s) => ({ ...s, [k]: !(s[k] ?? true) }));
-
   return (
-    <div className="p-4 sm:p-6 max-w-3xl mx-auto w-full">
+    <div className="p-4 sm:p-6 w-full max-w-4xl mx-auto">
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-semibold text-foreground flex items-center gap-2">
             <Bell className="h-5 w-5 text-primary" /> Notifications
           </h1>
           <p className="text-sm text-muted-foreground mt-1">
-            {unreadCount > 0 ? `${unreadCount} unread` : 'All caught up'}
+            {unreadCount > 0 ? `${unreadCount} unread` : 'All caught up'}. Anything needing a reply is in Requests.
           </p>
         </div>
         {unreadCount > 0 && (
@@ -54,84 +69,55 @@ export function TherapistNotificationsView() {
       ) : groups.length === 0 ? (
         <div className="rounded-2xl border bg-card p-10 text-center">
           <Inbox className="h-8 w-8 mx-auto text-muted-foreground/60 mb-3" />
-          <div className="text-sm font-medium text-foreground">No notifications</div>
-          <div className="text-xs text-muted-foreground mt-1">You'll see client signals and platform updates here.</div>
+          <div className="text-sm font-medium text-foreground">Nothing new</div>
+          <div className="text-xs text-muted-foreground mt-1">
+            Client signals and platform updates show up here.
+          </div>
         </div>
       ) : (
-        <div className="space-y-3">
-          {groups.map((g) => {
-            const isOpen = openGroups[g.key] ?? true;
-            const unread = g.items.filter((i) => !i.read_at).length;
-            return (
-              <div key={g.key} className="rounded-2xl border bg-card overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => toggle(g.key)}
-                  className="w-full flex items-center justify-between px-4 py-3 hover:bg-accent/40 transition-colors text-left"
-                >
-                  <div className="flex items-center gap-2">
-                    {isOpen ? <ChevronDown className="h-4 w-4 text-muted-foreground" /> : <ChevronRight className="h-4 w-4 text-muted-foreground" />}
-                    <span className="text-sm font-medium text-foreground">{g.label}</span>
-                    {unread > 0 && (
-                      <span className="text-[10px] rounded-full bg-primary/10 text-primary px-2 py-0.5 font-medium">{unread} new</span>
-                    )}
-                  </div>
-                  <span className="text-xs text-muted-foreground">{g.items.length}</span>
-                </button>
-                {isOpen && (
-                  <div className="divide-y divide-border">
-                    {g.items.map((n) => (
-                      <div key={n.id} className={`px-4 py-3 flex items-start gap-3 ${!n.read_at ? 'bg-primary/[0.03]' : ''}`}>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (!n.read_at) markRead(n.id);
-                            if (n.route) navigate(n.route);
-                          }}
-                          className="flex-1 text-left"
-                        >
-                          <div className="text-sm font-medium text-foreground">{n.title}</div>
-                          {n.body && <div className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{n.body}</div>}
-                          <div className="text-[11px] text-muted-foreground/70 mt-1">
-                            {formatDistanceToNow(new Date(n.created_at), { addSuffix: true })}
-                          </div>
-                        </button>
-                        <div className="flex items-center gap-1 shrink-0">
-                          {!n.read_at && (
-                            <button
-                              type="button"
-                              onClick={() => markRead(n.id)}
-                              className="p-1.5 rounded-md hover:bg-accent text-muted-foreground hover:text-foreground"
-                              aria-label="Mark as read"
-                            >
-                              <Check className="h-3.5 w-3.5" />
-                            </button>
-                          )}
-                          <button
-                            type="button"
-                            onClick={() => dismiss(n.id)}
-                            className="p-1.5 rounded-md hover:bg-accent text-muted-foreground hover:text-foreground"
-                            aria-label="Dismiss"
-                          >
-                            <X className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
+        <div className="space-y-6">
+          {groups.map((g) => (
+            <section key={g.label}>
+              <h2 className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2 px-1">
+                {g.label}
+              </h2>
+              <div className="rounded-2xl border bg-card divide-y divide-border overflow-hidden">
+                {g.items.map((n) => (
+                  <div
+                    key={n.id}
+                    className={`px-4 py-3 sm:flex sm:items-start sm:gap-3 ${!n.read_at ? 'bg-primary/[0.03]' : ''}`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!n.read_at) markRead(n.id);
+                        if (n.route) navigate(n.route);
+                      }}
+                      className="flex-1 text-left block w-full"
+                    >
+                      <div className="text-sm font-medium text-foreground">{n.title}</div>
+                      {n.body && <div className="text-xs text-muted-foreground mt-0.5">{n.body}</div>}
+                      <div className="text-[11px] text-muted-foreground/70 mt-1">
+                        {formatDistanceToNow(new Date(n.created_at), { addSuffix: true })}
                       </div>
-                    ))}
+                    </button>
+                    <div className="flex items-center gap-2 shrink-0 mt-2 sm:mt-0">
+                      {!n.read_at && (
+                        <Button variant="ghost" size="sm" className="h-7 text-xs" onClick={() => markRead(n.id)}>
+                          Mark read
+                        </Button>
+                      )}
+                      <Button variant="ghost" size="sm" className="h-7 text-xs text-muted-foreground" onClick={() => dismiss(n.id)}>
+                        Dismiss
+                      </Button>
+                    </div>
                   </div>
-                )}
+                ))}
               </div>
-            );
-          })}
+            </section>
+          ))}
         </div>
       )}
     </div>
   );
-}
-
-function humanizeKind(kind: string | null | undefined) {
-  if (!kind) return 'Notifications';
-  return kind
-    .replace(/[_-]+/g, ' ')
-    .replace(/\b\w/g, (c) => c.toUpperCase());
 }
