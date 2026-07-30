@@ -77,3 +77,32 @@ Recommendations are drawn to match the stated concern, not generic rotation. If 
 - Invite fix: audit `attach_pending_invite_after_signup` and the `/invite/:token` accept path so both create the `therapist_clients` row with `status = 'active'` and set `client_invitations.status = 'accepted'` in one transaction; add the same path for code entry.
 - Discoverability: adjust `get_discoverable_therapists` to filter only on the listing flag (plus account active), and have the settings toggle invalidate the marketplace query.
 - Deletion email: send from `self-delete-account` and `delete-user-account` via the existing Resend transactional path before the auth user is removed.
+
+## 7. Assessments won't submit
+
+Confirmed cause: the database only accepts three assessment types (`phq9`, `gad7`, `who5`), so finishing ORS, SRS, DASS-21 or CORE-10 fails on save. Fix:
+
+- Widen the allowed assessment types to every test the app offers, and widen the allowed severity labels to match what each test produces.
+- Show the real error in the questionnaire instead of it failing silently, so a save problem is never invisible again.
+- After a successful submit the result screen appears and the score joins history straight away.
+
+## 8. Saved work reachable from the dashboard
+
+Anything a person writes and may want to return to (therapeutic tool entries, journal, reflections, assessments) gets a clear home:
+
+- A "Your saved work" section on the client dashboard listing the most recent saved entries with what they were and when, each opening straight back into that tool.
+- A "See all" link to the full list.
+
+## 9. Every therapeutic tool ends with a next step
+
+No tool should end at a blank text box. After saving any tool entry, Theralink responds with:
+
+- A short reflection on what the person wrote, in plain warm English.
+- One concrete next step tied to that entry (a specific exercise, a follow-up prompt, or a check back tomorrow), with a button that does it.
+- The same safety rules as Today's Focus: if the entry contains a high-risk disclosure, the tool switches to the safety response instead of a routine suggestion.
+
+## Technical notes (added)
+
+- Migration: recreate the `assessment_type` and `severity` check constraints on `clinical_assessments` to cover `dass21`, `core10`, `ors`, `srs` and every severity label those scales return.
+- New edge function `tool-entry-next-step`: takes the saved `user_tool_entries` row, runs the same risk pre-filter plus model call as the focus plan, and returns `{ reflection, next_step: { label, route }, severity }`. A shared `ToolNextStep` component renders it under every tool's save confirmation.
+- Dashboard "Your saved work" reads recent `user_tool_entries`, journal entries and assessments through a small `useSavedWork` hook that merges and orders them.
