@@ -227,6 +227,10 @@ export default function Dashboard() {
               </PageErrorBoundary>
 
               <PageErrorBoundary>
+                <SavedWorkCard />
+              </PageErrorBoundary>
+
+              <PageErrorBoundary>
                 <MyTherapistCard />
               </PageErrorBoundary>
 
