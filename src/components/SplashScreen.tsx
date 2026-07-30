@@ -1,54 +1,49 @@
-import { forwardRef, useEffect, useState } from "react";
+import { forwardRef } from "react";
 
 /**
  * Branded splash used for in-app Suspense / auth-hydration fallbacks.
- * Static "Theralink" wordmark on cream with a subtle indeterminate
- * progress sliver underneath. Fades in after ~120ms so sub-frame
- * remounts don't cause a visible flash.
+ * Visually identical to the boot loader in index.html: serif "Theralink"
+ * wordmark on cream with a single drawn sage underline. No dots, no
+ * shimmer, no fade gate. so handoff from the HTML loader is seamless.
  */
 export const SplashScreen = forwardRef<HTMLDivElement>(function SplashScreen(_props, ref) {
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const t = window.setTimeout(() => setVisible(true), 120);
-    return () => window.clearTimeout(t);
-  }, []);
-
   return (
     <div
       ref={ref}
-      className="flex items-center justify-center transition-opacity duration-200"
-      style={{
-        backgroundColor: "#f7f4ef",
-        minHeight: "100dvh",
-        opacity: visible ? 1 : 0,
-      }}
+      className="flex flex-col items-center justify-center"
+      style={{ backgroundColor: "#f7f4ef", minHeight: "100dvh" }}
       aria-hidden="true"
     >
-      <div className="flex flex-col items-center gap-5">
-        <div
-          className="font-display tracking-tight"
-          style={{ fontSize: "clamp(28px, 5vw, 40px)", color: "#1a1a1a", fontWeight: 300 }}
-        >
-          Thera<span style={{ color: "#4a7c6a" }}>link</span>
-        </div>
-        <div
-          className="relative overflow-hidden rounded-full"
-          style={{ width: 120, height: 2, backgroundColor: "rgba(74,124,106,0.15)" }}
-        >
-          <div
-            className="absolute inset-y-0 splash-shimmer"
-            style={{ width: "40%", backgroundColor: "#4a7c6a", borderRadius: 999 }}
-          />
-        </div>
+      <div
+        className="tl-splash-wordmark"
+        style={{
+          fontFamily:
+            "'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', serif",
+          fontSize: 32,
+          fontWeight: 400,
+          color: "#1e3a2f",
+          letterSpacing: "1px",
+          lineHeight: 1,
+        }}
+      >
+        Theralink
       </div>
+      <div className="tl-splash-underline" />
       <style>{`
-        @keyframes splash-shimmer-move {
-          0%   { transform: translateX(-120%); }
-          100% { transform: translateX(360%); }
+        .tl-splash-underline {
+          height: 1.5px;
+          width: 100px;
+          margin-top: 14px;
+          background-color: #4a7c6a;
+          transform-origin: center;
+          animation: tl-splash-breathe 1.8s ease-in-out infinite;
         }
-        .splash-shimmer {
-          animation: splash-shimmer-move 1.4s ease-in-out infinite;
+        @keyframes tl-splash-breathe {
+          0%, 100% { transform: scaleX(0.35); opacity: 0.55; }
+          50%      { transform: scaleX(1);    opacity: 1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tl-splash-underline { animation: none; }
         }
       `}</style>
     </div>
