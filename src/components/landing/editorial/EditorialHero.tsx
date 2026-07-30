@@ -35,7 +35,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
 
           {/* Audience toggle */}
           <div
-            className="grid grid-cols-2 gap-1 p-1 rounded-full mb-6 ll-fade-up bg-card w-full md:inline-grid md:w-auto"
+            className="grid grid-cols-2 gap-1 p-1 rounded-full mb-7 ll-fade-up bg-card w-full"
             style={{
               border: '1px solid var(--ll-sage)',
               animationDelay: '0.15s',
@@ -48,7 +48,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
               role="tab"
               aria-pressed={audience === 'therapist'}
               aria-selected={audience === 'therapist'}
-              className="h-11 md:h-12 px-4 md:px-7 rounded-full text-[14px] md:text-[15px] font-medium tracking-tight transition-all duration-200 cursor-pointer hover:opacity-90 leading-[1.15] whitespace-nowrap"
+              className="h-11 md:h-12 w-full px-2 md:px-4 rounded-full text-[14px] md:text-[15px] font-medium tracking-tight transition-all duration-200 cursor-pointer hover:opacity-90 leading-[1.15] whitespace-nowrap"
               style={{
                 background: audience === 'therapist' ? 'var(--ll-sage)' : 'transparent',
                 color: audience === 'therapist' ? '#fff' : 'var(--ll-ink-muted)',
@@ -62,7 +62,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
               role="tab"
               aria-pressed={audience === 'client'}
               aria-selected={audience === 'client'}
-              className="h-11 md:h-12 px-4 md:px-7 rounded-full text-[14px] md:text-[15px] font-medium tracking-tight transition-all duration-200 cursor-pointer hover:opacity-90 leading-[1.15] whitespace-nowrap"
+              className="h-11 md:h-12 w-full px-2 md:px-4 rounded-full text-[14px] md:text-[15px] font-medium tracking-tight transition-all duration-200 cursor-pointer hover:opacity-90 leading-[1.15] whitespace-nowrap"
               style={{
                 background: audience === 'client' ? 'var(--ll-sage)' : 'transparent',
                 color: audience === 'client' ? '#fff' : 'var(--ll-ink-muted)',
@@ -84,11 +84,12 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             </h1>
           ) : (
             <h1
-              className="font-display text-[40px] md:text-[58px] lg:text-[64px] leading-[1.05] mb-5 ll-fade-up"
+              className="font-display text-[32px] md:text-[46px] lg:text-[52px] leading-[1.1] mb-5 ll-fade-up"
               style={{ color: 'var(--ll-ink)', animationDelay: '0.2s' }}
             >
-              The operating system for{' '}
-              <em style={{ color: 'var(--ll-sage)' }}>modern</em> therapy practices.
+              Support clients between sessions.{' '}
+              <em style={{ color: 'var(--ll-sage)' }}>Be discovered by people seeking therapy.</em>{' '}
+              Reduce admin.
             </h1>
           )}
 
@@ -99,7 +100,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
           >
             {audience === 'client'
               ? "Whether you're feeling overwhelmed, lost, or simply looking after yourself, Theralink is here to support your journey."
-              : 'One place to run your practice, understand client progress, and support people between sessions.'}
+              : 'Theralink helps therapists provide more continuous, connected care while reducing administrative workload and making it easier for people seeking therapy to discover and connect with you.'}
 
           </p>
 
@@ -110,8 +111,9 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
           >
             {audience === 'client'
               ? "For the days that feel heavy. The thoughts that won't settle. The moments you just need somewhere to land. Theralink is a private space to check in, reflect, and find your way through what you're carrying. one small moment at a time."
-              : 'Theralink combines your therapist console, client context, everyday support tools, session prep, and discoverability. Clients can use support privately, connect with you directly, or discover verified therapists when they need care.'}
+              : "Whether you're supporting existing clients or welcoming new ones, Theralink brings your therapeutic journey into one secure platform, helping you spend less time on administration and more time delivering meaningful care."}
           </p>
+
 
           {/* CTA */}
           <div
@@ -132,7 +134,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                   } catch {}
                 }}
               >
-                {audience === 'therapist' ? 'Start as a therapist →' : "I'm here for my wellbeing →"}
+                {audience === 'therapist' ? 'Create your therapist account →' : "I'm here for my wellbeing →"}
               </Link>
             </Button>
             {audience === 'client' && (
@@ -158,7 +160,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             style={{ color: 'var(--ll-ink-muted)', animationDelay: '0.55s' }}
           >
             {audience === 'therapist'
-              ? 'Free to start · No credit card · Used by practitioners worldwide'
+              ? 'Free to start · No credit card · Open to therapists worldwide'
               : "It's free · No credit card · Available worldwide"}
           </p>
 

@@ -100,17 +100,19 @@ createRoot(document.getElementById("root")!).render(
   </React.StrictMode>
 );
 
-// Remove the inline branded loader once React has mounted, with a minimum
-// display of 1500ms (so the wordmark + underline + dot sequence plays
-// through cleanly) and a hard 3s cap so a stuck bundle never traps the
-// user on the loader forever. The app fades in underneath simultaneously.
+// Remove the inline branded loader once React has mounted, with a short
+// minimum display (so the wordmark settles cleanly instead of blinking)
+// and a hard 3s cap so a stuck bundle never traps the user on the loader.
+// The in-app SplashScreen renders the same wordmark, so the handoff is
+// seamless with no visible flash.
 (() => {
   const el = document.getElementById("theralink-loader");
   const root = document.getElementById("root");
   if (!el) return;
   const shownAt = (window as any).__tlLoaderShownAt ?? Date.now();
-  const MIN_MS = 1500;
+  const MIN_MS = 900;
   const MAX_MS = 3000;
+
   let removed = false;
   const remove = () => {
     if (removed) return;

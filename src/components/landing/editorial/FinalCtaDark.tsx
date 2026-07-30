@@ -16,28 +16,29 @@ export function FinalCtaDark() {
       />
       <div className="relative max-w-[720px] mx-auto">
         <h2
-          className="font-display text-[36px] md:text-[52px] leading-[1.15] mb-4"
+          className="font-display text-[32px] md:text-[46px] leading-[1.15] mb-5"
           style={{ color: 'var(--ll-cream)' }}
         >
-          The OS for{' '}
-          <em>modern therapy practices.</em>
+          Join therapists delivering{' '}
+          <em>more connected care.</em>
         </h2>
         <p
-          className="text-[16px] md:text-[17px] leading-[1.7] max-w-[520px] mx-auto mb-10"
-          style={{ color: 'rgba(247,244,239,0.55)' }}
+          className="text-[16px] md:text-[17px] leading-[1.7] max-w-[560px] mx-auto mb-10"
+          style={{ color: 'rgba(247,244,239,0.6)' }}
         >
-          Run your practice. Clear the admin desk. Support your clients between sessions. all in one place.
+          Theralink is built with therapists, for therapists, and is continually refined around real clinical practice. Join a platform designed to help you strengthen client relationships, reduce administrative burden, and make it easier for people seeking therapy to discover and connect with you.
         </p>
         <Button
           asChild
           className="h-12 rounded-full px-8 text-[14px] font-medium hover:-translate-y-0.5 transition-all"
           style={{ background: 'var(--ll-cream)', color: 'var(--ll-ink)' }}
         >
-          <Link to="/auth">For therapists →</Link>
+          <Link to="/auth?mode=signup">Create your therapist account →</Link>
         </Button>
         <p className="mt-4 text-[12px]" style={{ color: 'rgba(247,244,239,0.3)' }}>
-          Free to start · No credit card · Used by practitioners worldwide
+          Free to start · No credit card · Available worldwide
         </p>
+
       </div>
     </section>
   );
