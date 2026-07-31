@@ -608,11 +608,19 @@ Deno.serve(async (req) => {
 
     const reasonFor = (a: LibraryAction) => {
       const matched = a.triggers.find((t) => triggers.includes(t));
-      if (matched) return `For ${matched.replace(/_/g, " ")}.`;
-      if (stress !== null && stress >= 7) return "Because stress has been high.";
-      if (mood !== null && mood <= 4) return "A gentle step while mood is low.";
-      return "A gentle suggestion for today.";
+      if (matched) return `This is suggested for ${matched.replace(/_/g, " ")}.`;
+      if (stress !== null && stress >= 7) return "This can take some pressure off a high-stress day.";
+      if (mood !== null && mood <= 4) return "This is a gentle step while your mood is low.";
+      return "This is a small step that tends to help most days.";
     };
+
+    const picked = SLOTS
+      .filter((slot) => chosen[slot])
+      .map((slot) => ({ slot, title: chosen[slot]!.title, body: chosen[slot]!.body }));
+    const aiReasons = await writeReasons(
+      picked,
+      `Carrying: ${carrying.join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10. They wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4.`,
+    );
 
     const rows: any[] = [];
     for (const slot of SLOTS) {
@@ -626,11 +634,14 @@ Deno.serve(async (req) => {
         title: a.title,
         body: a.body,
         category: a.category,
-        reason: reasonFor(a),
+        reason: aiReasons[slot] || reasonFor(a),
         route: a.route,
         status: "pending",
+        severity: cls.severity,
+        plan_title: cls.title,
       });
     }
+
 
     if (rows.length > 0) {
       // Upsert on the unique (user_id, focus_date, slot) index so concurrent
