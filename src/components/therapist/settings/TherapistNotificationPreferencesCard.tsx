@@ -23,7 +23,7 @@ const DEFAULTS: Prefs = {
 };
 
 const ROWS: { key: keyof Prefs; label: string; desc: string }[] = [
-  { key: 'push_session_request', label: 'Session requests', desc: 'New booking requests from clients or prospects.' },
+  // Session requests live in the Requests inbox (with its own badge), not here.
   { key: 'push_new_connection', label: 'Client activity', desc: 'Invitation accepted/declined, new connections.' },
   { key: 'push_messages', label: 'Messages', desc: 'Between-session messages from active clients.' },
   { key: 'push_pre_session_digest', label: 'Pre-session digest', desc: 'Hourly summary of clients you have a session with soon.' },
