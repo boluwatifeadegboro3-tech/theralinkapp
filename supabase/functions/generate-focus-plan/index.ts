@@ -548,6 +548,32 @@ Deno.serve(async (req) => {
       if (triggers.length === 0) triggers.push("stress");
     }
 
+    // Classify how serious today is before choosing anything.
+    const situationText = (effectiveCustom ?? "").trim();
+    const deterministicRisk = keywordRisk(situationText);
+    const cls = deterministicRisk
+      ? { severity: 4, title: "You're safe here" }
+      : await classifySituation(situationText, carrying, triggers, mood, stress);
+
+    if (cls.severity >= 4) {
+      const safetyRows = safetyPlan(user.id, today, cls.title);
+      const { error: safetyErr } = await admin
+        .from("focus_recommendations")
+        .upsert(safetyRows, { onConflict: "user_id,focus_date,slot" });
+      if (safetyErr) throw safetyErr;
+      const { data: safeFinal } = await admin
+        .from("focus_recommendations")
+        .select("*")
+        .eq("user_id", user.id)
+        .eq("focus_date", today)
+        .order("slot");
+      return new Response(JSON.stringify({ recommendations: safeFinal ?? [], severity: 4, plan_title: cls.title }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+
+
     // Recently shown ids (14 days) for novelty
     const fourteenAgo = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10);
     const { data: recent } = await admin
