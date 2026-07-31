@@ -261,6 +261,182 @@ Return ONLY compact JSON: {"inferred_tags": string[], "categories": string[]}.
   }
 }
 
+// ─── Severity model ──────────────────────────────────────────────────────────
+// 1 general wellbeing · 2 emotional difficulty · 3 high distress · 4 high risk.
+
+const RISK_KEYWORDS = [
+  "suicide", "suicidal", "kill myself", "end my life", "end it all", "want to die",
+  "wanna die", "better off dead", "no reason to live", "self-harm", "self harm",
+  "selfharm", "cut myself", "hurt myself", "overdose",
+  "raped", "rape", "sexual assault", "molested", "abused me", "abusing me",
+  "he hits me", "she hits me", "beats me", "beating me", "domestic violence",
+  "not safe at home", "in danger", "threatened to kill", "child abuse",
+];
+
+function keywordRisk(text: string): boolean {
+  const lower = (text || "").toLowerCase();
+  return RISK_KEYWORDS.some((k) => lower.includes(k));
+}
+
+const TITLE_BY_TRIGGER: Record<string, string> = {
+  anxiety: "Finding steady ground",
+  panic: "Finding steady ground",
+  stress: "Taking the pressure down",
+  overwhelm: "Taking the pressure down",
+  grief: "Holding space for today",
+  burnout: "Rest is productive too",
+  low_energy: "Rest is productive too",
+  loneliness: "Reconnecting with yourself",
+  low_mood: "Small steps count today",
+  overthinking: "Quieting the noise",
+  sleep: "Winding the day down",
+  anger: "Letting the heat settle",
+  relationship_stress: "Caring for what matters",
+  work_stress: "Protecting your energy",
+};
+
+function fallbackTitle(triggers: string[], mood: number | null): string {
+  for (const t of triggers) if (TITLE_BY_TRIGGER[t]) return TITLE_BY_TRIGGER[t];
+  if (mood !== null && mood >= 7) return "Let's build on today";
+  return "Your plan for today";
+}
+
+async function classifySituation(
+  text: string,
+  carrying: string[],
+  triggers: string[],
+  mood: number | null,
+  stress: number | null,
+): Promise<{ severity: number; title: string }> {
+  const heuristic = {
+    severity: (stress !== null && stress >= 9) || (mood !== null && mood <= 2) ? 3 : triggers.length ? 2 : 1,
+    title: fallbackTitle(triggers, mood),
+  };
+  const key = Deno.env.get("LOVABLE_API_KEY");
+  if (!key) return heuristic;
+
+  const system = `You classify how serious a person's current situation is inside a mental health app. Reply with ONLY JSON:
+{"severity": 1|2|3|4, "title": string}
+Severity:
+1 = general wellbeing (motivation, mild stress)
+2 = emotional difficulty (anxiety, low mood, burnout, relationship strain, grief)
+3 = high distress (panic, severe depression, trauma responses, cannot function)
+4 = high-risk disclosure (abuse, sexual assault, domestic violence, self-harm, suicide, violence, child abuse, immediate danger)
+title: a short warm heading (max 5 words) that reflects their situation, e.g. "Finding steady ground", "Rest is productive too", "You're safe here". No punctuation at the end.`;
+
+  const userMsg = `Carrying: ${carrying.join(", ") || "none"}\nSignals: ${triggers.join(", ") || "none"}\nMood: ${mood ?? "unknown"}/10, Stress: ${stress ?? "unknown"}/10\nThey wrote: ${text || "(nothing)"}`;
+
+  try {
+    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Lovable-API-Key": key },
+      body: JSON.stringify({
+        model: "google/gemini-2.5-flash",
+        messages: [{ role: "system", content: system }, { role: "user", content: userMsg }],
+        response_format: { type: "json_object" },
+        temperature: 0.2,
+      }),
+    });
+    if (!res.ok) return heuristic;
+    const data = await res.json();
+    const parsed = JSON.parse(data?.choices?.[0]?.message?.content ?? "{}");
+    const sev = Number(parsed?.severity);
+    const title = typeof parsed?.title === "string" ? parsed.title.slice(0, 60) : heuristic.title;
+    return {
+      severity: sev >= 1 && sev <= 4 ? Math.round(sev) : heuristic.severity,
+      title: title || heuristic.title,
+    };
+  } catch (e) {
+    console.warn("classifySituation failed", e);
+    return heuristic;
+  }
+}
+
+function safetyPlan(userId: string, today: string, title: string) {
+  const steps: { slot: Slot; title: string; body: string; reason: string; route: string }[] = [
+    {
+      slot: "right_now",
+      title: "Get somewhere you feel safe",
+      body: "If you are in danger right now, move to a safer place or call your local emergency number.",
+      reason: "Safety comes before anything else today.",
+      route: "/get-help",
+    },
+    {
+      slot: "later_today",
+      title: "Think of one person you trust",
+      body: "One text or call to someone safe is enough. You do not have to explain everything.",
+      reason: "Being heard by one safe person makes this easier to carry.",
+      route: "/chat",
+    },
+    {
+      slot: "this_afternoon",
+      title: "Write down what happened, only if it feels safe",
+      body: "A few lines, in your own words. You can stop at any point.",
+      reason: "Putting words to it can help, but only when you feel ready.",
+      route: "/journal",
+    },
+    {
+      slot: "tonight",
+      title: "See the support available to you",
+      body: "Confidential helplines and services you can contact today.",
+      reason: "You should not have to handle this on your own.",
+      route: "/get-help",
+    },
+  ];
+  return steps.map((s) => ({
+    user_id: userId,
+    focus_date: today,
+    slot: s.slot,
+    action_id: null,
+    title: s.title,
+    body: s.body,
+    category: "safety",
+    reason: s.reason,
+    route: s.route,
+    status: "pending",
+    severity: 4,
+    plan_title: title || "You're safe here",
+  }));
+}
+
+async function writeReasons(
+  actions: { slot: string; title: string; body: string }[],
+  context: string,
+): Promise<Record<string, string>> {
+  const key = Deno.env.get("LOVABLE_API_KEY");
+  if (!key) return {};
+  const system = `You explain why each suggested action fits this person's situation. Reply with ONLY JSON:
+{"reasons": {"<slot>": "<one sentence>"}}
+Rules: one short sentence per slot, plain English, starts with "This", warm and specific to their situation, never diagnose, no emojis.`;
+  try {
+    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Lovable-API-Key": key },
+      body: JSON.stringify({
+        model: "google/gemini-2.5-flash",
+        messages: [
+          { role: "system", content: system },
+          { role: "user", content: `Situation: ${context}\nActions: ${JSON.stringify(actions)}` },
+        ],
+        response_format: { type: "json_object" },
+        temperature: 0.4,
+      }),
+    });
+    if (!res.ok) return {};
+    const data = await res.json();
+    const parsed = JSON.parse(data?.choices?.[0]?.message?.content ?? "{}");
+    const reasons = parsed?.reasons ?? {};
+    const out: Record<string, string> = {};
+    for (const [k, v] of Object.entries(reasons)) {
+      if (typeof v === "string" && v.trim()) out[k] = v.trim().slice(0, 180);
+    }
+    return out;
+  } catch (e) {
+    console.warn("writeReasons failed", e);
+    return {};
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
