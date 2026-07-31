@@ -413,7 +413,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
 
       {/* Progress */}
-      {totalActions > 0 && (
+      {totalActions > 0 && !safetyMode && (
         <div className="flex items-center justify-between mb-2.5">
           <p className="text-[12px] font-medium text-foreground/80">
             Progress · <span style={{ color: SAGE }}>{doneCount}/{totalActions}</span> actions
