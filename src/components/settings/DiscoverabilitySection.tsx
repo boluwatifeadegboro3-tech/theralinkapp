@@ -81,7 +81,17 @@ export function DiscoverabilitySection() {
       toast({ title: 'Removed from public page', description: 'You will not appear on Find a therapist.' });
       return;
     }
+    // The switch is authoritative: turning it on lists you straight away.
+    const { error } = await supabase.from('profiles').update({
+      discoverable: true,
+      discoverable_status: 'approved',
+      discoverable_submitted_at: new Date().toISOString(),
+      discoverable_rejection_reason: null,
+    } as any).eq('id', user.id);
+    if (error) { toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
     setDiscoverable(true);
+    setLive(true);
+    toast({ title: "You're live on Find a therapist", description: 'Add your details below so clients see a full profile.' });
   };
 
   const deletePublicProfile = async () => {
