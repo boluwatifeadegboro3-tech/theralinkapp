@@ -5,7 +5,7 @@ import { FeatureInfo } from '@/components/ui/feature-info';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
 // Tool components
 import { ThoughtChallenger, ExposureLadder, WorryTimeScheduler } from './anxiety';
@@ -512,9 +512,24 @@ function ToolCard({ tool, onClick }: { tool: ToolDef; onClick: () => void }) {
 export function AllToolsHub() {
   const { t } = useTranslation('tools');
   const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const [activeToolId, setActiveToolId] = useState<string | null>(null);
   const [therapistAssignment, setTherapistAssignment] = useState<Assignment | null>(null);
+
+  // Deep link straight into a tool: /tools?tool=behaviour-log
+  const requestedTool = searchParams.get('tool');
+  useEffect(() => {
+    if (!requestedTool) return;
+    const section = SECTIONS.find((s) => s.tools.some((tl) => tl.id === requestedTool));
+    if (section) {
+      setActiveSectionId(section.id);
+      setActiveToolId(requestedTool);
+    }
+    const next = new URLSearchParams(searchParams);
+    next.delete('tool');
+    setSearchParams(next, { replace: true });
+  }, [requestedTool]);
 
   const activeSection = SECTIONS.find((s) => s.id === activeSectionId);
   const activeTool = activeSection?.tools.find((t) => t.id === activeToolId);

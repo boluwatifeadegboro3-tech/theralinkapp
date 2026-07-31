@@ -16,6 +16,8 @@ export interface FocusRecommendation {
   route: string | null;
   status: "pending" | "completed" | "skipped" | "saved" | "replaced";
   focus_date: string;
+  severity?: number | null;
+  plan_title?: string | null;
 }
 
 /**

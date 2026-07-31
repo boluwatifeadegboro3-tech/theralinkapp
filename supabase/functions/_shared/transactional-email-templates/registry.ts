@@ -27,6 +27,7 @@ import { template as externalClientInvite } from './external-client-invite.tsx'
 import { template as therapistClientInvite } from './therapist-client-invite.tsx'
 import { template as clientInvitesTherapist } from './client-invites-therapist.tsx'
 import { template as weeklyRecap } from './weekly-recap.tsx'
+import { template as accountDeleted } from './account-deleted.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'unread-message-notification': unreadMessageNotification,
@@ -47,4 +48,5 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'therapist-client-invite': therapistClientInvite,
   'client-invites-therapist': clientInvitesTherapist,
   'weekly-recap': weeklyRecap,
+  'account-deleted': accountDeleted,
 }

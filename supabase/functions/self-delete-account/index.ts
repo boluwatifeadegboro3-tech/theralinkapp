@@ -63,6 +63,24 @@ Deno.serve(async (req) => {
       // Don't block deletion if audit logging fails
     }
 
+    // Notify the person their account is gone (before the auth user disappears).
+    try {
+      const email = (caller as any)?.email as string | undefined;
+      if (email) {
+        const { data: prof } = await adminClient.from('profiles').select('nickname').eq('id', userId).maybeSingle();
+        await adminClient.functions.invoke('send-transactional-email', {
+          body: {
+            templateName: 'account-deleted',
+            recipientEmail: email,
+            idempotencyKey: `account-deleted-${userId}`,
+            templateData: { name: (prof as any)?.nickname || 'there' },
+          },
+        });
+      }
+    } catch (_emailErr) {
+      // Never block deletion on email delivery.
+    }
+
     // Clean up all user data from tables without FK cascade
     await adminClient.rpc('cleanup_user_data', { target_user_id: userId });
 

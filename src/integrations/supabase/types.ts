@@ -1620,9 +1620,11 @@ export type Database = {
           focus_date: string
           id: string
           note: string | null
+          plan_title: string | null
           rating: number | null
           reason: string | null
           route: string | null
+          severity: number
           slot: string
           status: string
           title: string
@@ -1638,9 +1640,11 @@ export type Database = {
           focus_date?: string
           id?: string
           note?: string | null
+          plan_title?: string | null
           rating?: number | null
           reason?: string | null
           route?: string | null
+          severity?: number
           slot: string
           status?: string
           title: string
@@ -1656,9 +1660,11 @@ export type Database = {
           focus_date?: string
           id?: string
           note?: string | null
+          plan_title?: string | null
           rating?: number | null
           reason?: string | null
           route?: string | null
+          severity?: number
           slot?: string
           status?: string
           title?: string
