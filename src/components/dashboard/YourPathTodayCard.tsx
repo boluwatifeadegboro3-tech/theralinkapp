@@ -325,6 +325,10 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     return map;
   }, [recs]);
 
+  const planTitle = recs.find((r) => r.plan_title)?.plan_title ?? null;
+  const severity = recs.reduce((max, r) => Math.max(max, r.severity ?? 1), 1);
+  const safetyMode = severity >= 4;
+
   const visibleSlots = SLOT_ORDER.filter((s) => bySlot[s]);
   const totalActions = visibleSlots.length;
   const doneCount = visibleSlots.reduce(
@@ -369,14 +373,18 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
           <h3 className="font-display font-light text-lg leading-tight text-foreground">
             <em className="not-italic italic" style={{ color: SAGE }}>
-              {focus?.theme || (focusLoading ? 'Shaping today for you…' : 'Coming back to yourself today')}
+              {planTitle || focus?.theme || (focusLoading ? 'Shaping today for you…' : 'Coming back to yourself today')}
             </em>
           </h3>
-          {focus?.opening_line && (
+          {safetyMode ? (
+            <p className="text-[13px] mt-1.5 leading-snug text-muted-foreground">
+              Thank you for sharing something this heavy. Today is about safety and support, nothing else.
+            </p>
+          ) : focus?.opening_line ? (
             <p className="text-[13px] mt-1.5 leading-snug text-muted-foreground">
               {focus.opening_line}
             </p>
-          )}
+          ) : null}
         </div>
       </div>
 
@@ -475,6 +483,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     </p>
                     {r.body && !done && (
                       <p className="text-[12.5px] mt-0.5 text-foreground/75 leading-snug">{r.body}</p>
+                    )}
+                    {r.reason && !done && (
+                      <p className="text-[11.5px] mt-1 italic leading-snug text-muted-foreground">{r.reason}</p>
                     )}
                   </div>
                 </div>
