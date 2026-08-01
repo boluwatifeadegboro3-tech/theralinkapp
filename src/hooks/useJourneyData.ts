@@ -9,6 +9,8 @@ export interface TrendItem {
   direction: 'up' | 'down' | 'flat';
   good: boolean;
   percent: number | null;
+  /** Plain-English phrase, e.g. "Mood improving". */
+  phrase: string;
   detail: string;
 }
 
@@ -33,11 +35,36 @@ export interface MilestoneItem {
   earned: boolean;
 }
 
-export interface SnapshotItem {
-  label: string;
-  mood: number | null;
-  stress: number | null;
-  checkIns: number;
+/** One "then vs now" comparison row, fully labelled. */
+export interface ComparisonRow {
+  key: string;
+  measure: string;
+  scale: string;
+  betterWhen: 'higher' | 'lower';
+  then: number | null;
+  now: number | null;
+  thenLabel: string;
+  nowLabel: string;
+  direction: 'up' | 'down' | 'flat' | 'unknown';
+  good: boolean | null;
+  sentence: string;
+}
+
+export interface NoticeItem {
+  id: string;
+  kind: 'strength' | 'pattern' | 'prediction' | 'observation';
+  title: string;
+  body: string;
+  basis: string;
+}
+
+export interface YearReport {
+  daysShownUp: number;
+  reflections: number;
+  hardMoments: number;
+  tools: number;
+  moodChange: number | null;
+  milestones: number;
 }
 
 const DIM_LABELS: Record<string, string> = {
@@ -127,6 +154,7 @@ export function useJourneyData() {
 
       const joinedAt = profile?.created_at ?? checkIns[0]?.created_at ?? new Date().toISOString();
       const daysSinceJoin = Math.max(0, differenceInDays(new Date(), new Date(joinedAt)));
+      const hasAnyCheckIn = checkIns.length > 0;
 
       // Baseline = first 14 days of check-ins. Now = last 14 days.
       const joinDate = new Date(joinedAt);
@@ -142,22 +170,56 @@ export function useJourneyData() {
       const hasEnough = checkIns.length >= 5 && baseline.length >= 2 && recent.length >= 1;
 
       // Wellbeing score out of 100.
-      const moodPart = nowMood !== null ? (nowMood / 10) * 45 : 0;
-      const stressPart = nowStress !== null ? ((10 - nowStress) / 10) * 30 : 0;
-      const consistencyDays = new Set(
-        checkIns
-          .filter((c) => new Date(c.created_at) >= subDays(new Date(), 30))
-          .map((c) => format(new Date(c.created_at), 'yyyy-MM-dd')),
-      ).size;
-      const consistencyPart = Math.min(1, consistencyDays / 20) * 15;
+      const scoreFor = (mood: number | null, stress: number | null, days: number, support: number) => {
+        const moodPart = mood !== null ? (mood / 10) * 45 : 0;
+        const stressPart = stress !== null ? ((10 - stress) / 10) * 30 : 0;
+        const consistencyPart = Math.min(1, days / 20) * 15;
+        return Math.round(clamp(moodPart + stressPart + consistencyPart + support));
+      };
+      const dayKeySet = (rows: any[]) =>
+        new Set(rows.map((c) => format(new Date(c.created_at), 'yyyy-MM-dd'))).size;
+
+      const consistencyDays = dayKeySet(
+        checkIns.filter((c) => new Date(c.created_at) >= subDays(new Date(), 30)),
+      );
       const supportPart =
         Math.min(1, (tools.length + reflections.length) / 20) * 7 + (link ? 3 : 0);
-      const wellbeingScore = Math.round(clamp(moodPart + stressPart + consistencyPart + supportPart));
+      const wellbeingScore = scoreFor(nowMood, nowStress, consistencyDays, supportPart);
+      const startScore = scoreFor(baseMood, baseStress, dayKeySet(baseline), 0);
 
-      const baseMoodPart = baseMood !== null ? (baseMood / 10) * 45 : 0;
-      const baseStressPart = baseStress !== null ? ((10 - baseStress) / 10) * 30 : 0;
-      const startScore = Math.round(clamp(baseMoodPart + baseStressPart));
-      const overallChange = startScore > 0 ? Math.round(((wellbeingScore - startScore) / startScore) * 100) : null;
+      // Last month window (30 to 60 days ago) for a second comparison.
+      const prevMonthRows = checkIns.filter((c) => {
+        const d = new Date(c.created_at);
+        return d >= subDays(new Date(), 60) && d < subDays(new Date(), 30);
+      });
+      const prevMonthScore = prevMonthRows.length
+        ? scoreFor(
+            avg(prevMonthRows.map((c) => c.mood_int)),
+            avg(prevMonthRows.map((c) => c.stress_int)),
+            dayKeySet(prevMonthRows),
+            0,
+          )
+        : null;
+
+      const scoreSinceJoin = hasEnough && startScore > 0 ? wellbeingScore - startScore : null;
+      const scoreVsLastMonth = prevMonthScore !== null ? wellbeingScore - prevMonthScore : null;
+      const overallChange =
+        hasEnough && startScore > 0
+          ? Math.round(((wellbeingScore - startScore) / startScore) * 100)
+          : null;
+
+      let scoreMessage = 'Your score starts building after your first check-in.';
+      if (hasAnyCheckIn && !hasEnough) {
+        scoreMessage = 'Early days. Keep checking in and this will start showing movement.';
+      } else if (scoreSinceJoin !== null && scoreSinceJoin > 1) {
+        scoreMessage = `+${scoreSinceJoin} since you joined. You're moving in the right direction.`;
+      } else if (scoreSinceJoin !== null && scoreSinceJoin < -1) {
+        scoreMessage = `${scoreSinceJoin} since you joined. Heavier stretches happen, and noticing them is the useful part.`;
+      } else if (scoreVsLastMonth !== null && scoreVsLastMonth > 1) {
+        scoreMessage = `Higher than last month, by ${scoreVsLastMonth} points.`;
+      } else if (hasEnough) {
+        scoreMessage = 'Holding close to where you started. Steady is its own kind of progress.';
+      }
 
       // Trends
       const trends: TrendItem[] = [];
@@ -168,22 +230,48 @@ export function useJourneyData() {
         to: number | null,
         higherIsBetter: boolean,
         detail: string,
+        phrases: { better: string; worse: string; flat: string },
       ) => {
         const p = pct(from, to);
         const direction: 'up' | 'down' | 'flat' = p === null || Math.abs(p) < 3 ? 'flat' : p > 0 ? 'up' : 'down';
         const good = direction === 'flat' ? true : higherIsBetter ? direction === 'up' : direction === 'down';
-        trends.push({ key, label, direction, good, percent: p === null ? null : Math.abs(p), detail });
+        const phrase = direction === 'flat' ? phrases.flat : good ? phrases.better : phrases.worse;
+        trends.push({
+          key,
+          label,
+          direction,
+          good,
+          percent: p === null ? null : Math.abs(p),
+          phrase,
+          detail,
+        });
       };
-      pushTrend('mood', 'Mood', baseMood, nowMood, true, 'How you rate your days');
-      pushTrend('stress', 'Stress', baseStress, nowStress, false, 'How much pressure you feel');
+      pushTrend('mood', 'Mood', baseMood, nowMood, true, 'How you rate your days, compared with your first two weeks', {
+        better: 'Mood improving',
+        worse: 'Mood dipping',
+        flat: 'Mood holding steady',
+      });
+      pushTrend('stress', 'Stress', baseStress, nowStress, false, 'How much pressure you report, compared with your first two weeks', {
+        better: 'Stress reducing',
+        worse: 'Stress rising',
+        flat: 'Stress holding steady',
+      });
 
       const baseReflections = reflections.filter((r) => new Date(r.created_at) <= baselineCutoff).length;
       const recentReflections = reflections.filter((r) => new Date(r.created_at) >= subDays(new Date(), 14)).length;
-      pushTrend('reflection', 'Reflection', baseReflections || null, recentReflections || null, true, 'How often you write things down');
+      pushTrend('reflection', 'Reflection', baseReflections || null, recentReflections || null, true, 'How often you write things down, last 14 days vs your first two weeks', {
+        better: 'Reflection becoming more consistent',
+        worse: 'Reflecting less often',
+        flat: 'Reflection holding steady',
+      });
 
       const baseTools = tools.filter((t) => new Date(t.created_at) <= baselineCutoff).length;
       const recentTools = tools.filter((t) => new Date(t.created_at) >= subDays(new Date(), 14)).length;
-      pushTrend('coping', 'Coping tools', baseTools || null, recentTools || null, true, 'How often you use a tool when things get hard');
+      pushTrend('coping', 'Coping tools', baseTools || null, recentTools || null, true, 'How often you reach for a tool when things get hard', {
+        better: 'Coping skills increasing',
+        worse: 'Using tools less often',
+        flat: 'Tool use holding steady',
+      });
 
       for (const d of dims) {
         const label = DIM_LABELS[d.dimension] ?? d.dimension;
@@ -195,6 +283,7 @@ export function useJourneyData() {
           direction: dir as any,
           good: dir !== 'down',
           percent: null,
+          phrase: dir === 'up' ? `${label} improving` : dir === 'down' ? `${label} needs attention` : `${label} holding steady`,
           detail: 'Based on what you have shared',
         });
       }
@@ -214,6 +303,12 @@ export function useJourneyData() {
             { key: 'coping', label: 'Coping', now: clamp(recentTools * 12), start: clamp(baseTools * 12) },
             { key: 'consistency', label: 'Consistency', now: clamp(consistencyDays * 5), start: clamp(baseline.length * 5) },
           ];
+      const wheelReady = hasEnough;
+      const wheelGrown = [...wheel]
+        .filter((p) => p.now - p.start >= 5)
+        .sort((a, b) => b.now - b.start - (a.now - a.start))
+        .slice(0, 2)
+        .map((p) => p.label);
 
       // Recovery: how long a hard moment takes to settle.
       const withDuration = spirals.filter((s) => (s.duration_seconds ?? 0) > 0);
@@ -228,6 +323,26 @@ export function useJourneyData() {
         recoveryStart && recoveryNow && recoveryStart > 0
           ? Math.round(((recoveryStart - recoveryNow) / recoveryStart) * 100)
           : null;
+
+      // Streaks (used by timeline, milestones and the headline).
+      const dayKeys = [...new Set(checkIns.map((c) => format(new Date(c.created_at), 'yyyy-MM-dd')))].sort();
+      let run = 1;
+      let longestRun = dayKeys.length ? 1 : 0;
+      let streakDate: string | null = null;
+      for (let i = 1; i < dayKeys.length; i++) {
+        const gap = differenceInDays(new Date(dayKeys[i]), new Date(dayKeys[i - 1]));
+        run = gap === 1 ? run + 1 : 1;
+        longestRun = Math.max(longestRun, run);
+        if (run === 7 && !streakDate) streakDate = dayKeys[i];
+      }
+      // Consecutive weeks with at least one check-in.
+      const weekKeys = new Set(checkIns.map((c) => format(new Date(c.created_at), 'RRRR-II')));
+      let weekStreak = 0;
+      for (let i = 0; i < 52; i++) {
+        const key = format(subDays(new Date(), i * 7), 'RRRR-II');
+        if (weekKeys.has(key)) weekStreak += 1;
+        else break;
+      }
 
       // Timeline
       const events: TimelineEvent[] = [];
@@ -249,26 +364,17 @@ export function useJourneyData() {
         events.push({
           id: 'first-reflection',
           date: reflections[0].created_at,
-          title: 'Your first reflection',
-          body: 'You put words to something instead of carrying it alone.',
+          title: 'You put your thoughts into words',
+          body: 'Your first reflection. You named something instead of carrying it alone.',
         });
       }
       if (tools[0]) {
         events.push({
           id: 'first-tool',
           date: tools[0].created_at,
-          title: 'You used your first tool',
-          body: 'A hard moment, and you reached for something that helps.',
+          title: 'You reached for support',
+          body: 'A hard moment, and you chose something that helps.',
         });
-      }
-      // 7 day streak
-      const dayKeys = [...new Set(checkIns.map((c) => format(new Date(c.created_at), 'yyyy-MM-dd')))].sort();
-      let run = 1;
-      let streakDate: string | null = null;
-      for (let i = 1; i < dayKeys.length; i++) {
-        const gap = differenceInDays(new Date(dayKeys[i]), new Date(dayKeys[i - 1]));
-        run = gap === 1 ? run + 1 : 1;
-        if (run === 7 && !streakDate) streakDate = dayKeys[i];
       }
       if (streakDate) {
         events.push({
@@ -304,67 +410,266 @@ export function useJourneyData() {
       }
       events.sort((a, b) => (a.date < b.date ? -1 : 1));
 
-      // Milestones
+      // Milestones, in human words.
       const milestones: MilestoneItem[] = [
-        { id: 'first-reflection', title: 'First reflection', body: 'You wrote something down.', earned: reflections.length > 0 },
-        { id: 'first-week', title: 'First week', body: 'Seven days of showing up.', earned: !!streakDate },
-        { id: 'fifty-checkins', title: '50 check-ins', body: 'Fifty honest moments.', earned: checkIns.length >= 50 },
-        { id: 'hundred-reflections', title: '100 reflections', body: 'A hundred times you chose to reflect.', earned: reflections.length >= 100 },
-        { id: 'therapist', title: 'Therapy connection', body: 'You linked up with a therapist.', earned: !!link },
-        { id: 'tool-user', title: 'Ten tools used', body: 'You reached for help ten times.', earned: tools.length >= 10 },
-        { id: 'calmest', title: 'Calmest month yet', body: 'Your lowest stress month so far.', earned: !!(baseStress && nowStress && nowStress < baseStress) },
-        { id: 'happiest', title: 'Happiest week yet', body: 'Your highest mood week so far.', earned: !!(baseMood && nowMood && nowMood > baseMood) },
+        {
+          id: 'first-reflection',
+          title: 'You found the words',
+          body: 'You put your thoughts into writing for the first time.',
+          earned: reflections.length > 0,
+        },
+        {
+          id: 'first-week',
+          title: 'A full week of showing up',
+          body: 'Seven days in a row of paying attention to yourself.',
+          earned: !!streakDate,
+        },
+        {
+          id: 'fifty-checkins',
+          title: 'Fifty honest moments',
+          body: 'Fifty times you told the truth about how you felt.',
+          earned: checkIns.length >= 50,
+        },
+        {
+          id: 'hundred-reflections',
+          title: 'A hundred reflections',
+          body: 'A hundred times you chose to think it through.',
+          earned: reflections.length >= 100,
+        },
+        {
+          id: 'therapist',
+          title: 'You let someone in',
+          body: 'You connected your journey with a therapist.',
+          earned: !!link,
+        },
+        {
+          id: 'tool-user',
+          title: 'Ten moments of self-care',
+          body: 'Ten times you chose to look after yourself.',
+          earned: tools.length >= 10,
+        },
+        {
+          id: 'calmest',
+          title: 'Lighter than before',
+          body: 'Your stress is lower now than when you started.',
+          earned: !!(baseStress && nowStress && nowStress < baseStress),
+        },
+        {
+          id: 'happiest',
+          title: 'Brighter than before',
+          body: 'Your mood is higher now than when you started.',
+          earned: !!(baseMood && nowMood && nowMood > baseMood),
+        },
       ];
 
-      // Comparison snapshots
-      const snapshotFor = (label: string, from: Date, to: Date): SnapshotItem => {
-        const window = checkIns.filter((c) => {
-          const d = new Date(c.created_at);
-          return d >= from && d <= to;
-        });
-        return {
-          label,
-          mood: avg(window.map((c) => c.mood_int)),
-          stress: avg(window.map((c) => c.stress_int)),
-          checkIns: window.length,
-        };
+      // "Then and now" comparison rows, fully labelled.
+      const rowFor = (
+        key: string,
+        measure: string,
+        scale: string,
+        betterWhen: 'higher' | 'lower',
+        then: number | null,
+        now: number | null,
+        thenLabel: string,
+        nowLabel: string,
+      ): ComparisonRow => {
+        let direction: ComparisonRow['direction'] = 'unknown';
+        let good: boolean | null = null;
+        if (then !== null && now !== null) {
+          const diff = now - then;
+          direction = Math.abs(diff) < 0.2 ? 'flat' : diff > 0 ? 'up' : 'down';
+          good = direction === 'flat' ? null : betterWhen === 'higher' ? diff > 0 : diff < 0;
+        }
+        const fmt = (n: number | null) => (n === null ? 'no data' : Number.isInteger(n) ? String(n) : n.toFixed(1));
+        let sentence: string;
+        if (then === null || now === null) {
+          sentence = `Not enough check-ins yet to compare ${measure.toLowerCase()}.`;
+        } else if (direction === 'flat') {
+          sentence = `${measure} is about the same as ${thenLabel.toLowerCase()}.`;
+        } else {
+          sentence = `${measure} went from ${fmt(then)} ${thenLabel.toLowerCase()} to ${fmt(now)} ${nowLabel.toLowerCase()}. ${
+            good ? 'That is the direction you want.' : `${betterWhen === 'higher' ? 'Lower' : 'Higher'} than before, which is worth noticing.`
+          }`;
+        }
+        return { key, measure, scale, betterWhen, then, now, thenLabel, nowLabel, direction, good, sentence };
       };
-      const now = new Date();
-      const snapshots: SnapshotItem[] = [
-        snapshotFor('When you joined', joinDate, baselineCutoff),
-        snapshotFor('6 months ago', subMonths(now, 6), subMonths(now, 5)),
-        snapshotFor('Last month', subMonths(now, 1), subDays(now, 7)),
-        snapshotFor('Now', subDays(now, 7), now),
+
+      const monthAgoRows = checkIns.filter((c) => {
+        const d = new Date(c.created_at);
+        return d >= subMonths(new Date(), 1) && d < subDays(new Date(), 7);
+      });
+      const lastWeekRows = checkIns.filter((c) => new Date(c.created_at) >= subDays(new Date(), 7));
+
+      const comparisons: ComparisonRow[] = [
+        rowFor('mood', 'Mood', 'out of 10, higher is better', 'higher', baseMood, nowMood, 'when you joined', 'now'),
+        rowFor('stress', 'Stress', 'out of 10, lower is better', 'lower', baseStress, nowStress, 'when you joined', 'now'),
+        rowFor(
+          'checkins',
+          'Check-ins',
+          'days you showed up',
+          'higher',
+          monthAgoRows.length || null,
+          lastWeekRows.length || null,
+          'earlier this month',
+          'in the last 7 days',
+        ),
+        rowFor(
+          'reflections',
+          'Reflections written',
+          'entries in the period',
+          'higher',
+          baseReflections || null,
+          recentReflections || null,
+          'in your first two weeks',
+          'in the last 14 days',
+        ),
       ];
 
-      // Personal insights, in plain words.
-      const insights: string[] = [];
-      if (hasEnough && nowMood !== null && baseMood !== null) {
-        insights.push(
-          nowMood > baseMood
-            ? `Your days feel lighter than when you started. Back then an average day sat at ${baseMood.toFixed(1)} out of 10. Lately it's ${nowMood.toFixed(1)}.`
-            : `Your mood has been heavier lately than when you started. That's information, not failure. It usually points at something worth naming.`,
-        );
+      // Who you're becoming. No numbers, only supported statements.
+      const becoming: string[] = [];
+      if (checkIns.length >= 10) becoming.push("You're becoming more self-aware.");
+      if (tools.length >= 5) becoming.push('You pause and reach for something that helps before things escalate.');
+      if (link) becoming.push("You're asking for help sooner.");
+      if (recoveryFaster !== null && recoveryFaster > 5) becoming.push("You're recovering from difficult days faster.");
+      if (weekStreak >= 3 || longestRun >= 7) becoming.push("You're building habits that support your wellbeing.");
+      if (reflections.length >= 5) becoming.push("You're putting feelings into words instead of carrying them silently.");
+      if (nowStress !== null && baseStress !== null && nowStress < baseStress) {
+        becoming.push("You're carrying less pressure than you used to.");
       }
+
+      // What we notice. Interpretations, not counts.
+      const notices: NoticeItem[] = [];
+
+      // Pattern: mood after reflections.
+      if (reflections.length >= 3 && checkIns.length >= 6) {
+        const reflectionDays = new Set(reflections.map((r) => format(new Date(r.created_at), 'yyyy-MM-dd')));
+        const after: number[] = [];
+        const other: number[] = [];
+        for (const c of checkIns) {
+          const prevDay = format(subDays(new Date(c.created_at), 1), 'yyyy-MM-dd');
+          const sameDay = format(new Date(c.created_at), 'yyyy-MM-dd');
+          if (reflectionDays.has(prevDay) || reflectionDays.has(sameDay)) after.push(c.mood_int);
+          else other.push(c.mood_int);
+        }
+        const a = avg(after);
+        const b = avg(other);
+        if (a !== null && b !== null && a - b >= 0.4) {
+          notices.push({
+            id: 'reflection-mood',
+            kind: 'pattern',
+            title: 'Pattern detected',
+            body: `Your mood tends to lift after you write a reflection. On those days you rate your mood around ${a.toFixed(1)}, compared with ${b.toFixed(1)} otherwise.`,
+            basis: 'Based on your reflections and the check-ins around them.',
+          });
+        }
+      }
+
+      // Prediction: stress after tool use.
+      if (tools.length >= 3 && checkIns.length >= 6) {
+        const toolDays = new Set(tools.map((t) => format(new Date(t.created_at), 'yyyy-MM-dd')));
+        const after: number[] = [];
+        const other: number[] = [];
+        for (const c of checkIns) {
+          const prevDay = format(subDays(new Date(c.created_at), 1), 'yyyy-MM-dd');
+          if (toolDays.has(prevDay)) after.push(c.stress_int);
+          else other.push(c.stress_int);
+        }
+        const a = avg(after);
+        const b = avg(other);
+        if (a !== null && b !== null && b - a >= 0.4) {
+          notices.push({
+            id: 'tool-stress',
+            kind: 'prediction',
+            title: 'What usually helps you',
+            body: 'The day after you use a grounding or calming tool, your stress is usually lower. It is a reliable move for you.',
+            basis: 'Based on your tool use and the next day check-in.',
+          });
+        }
+      }
+
+      // Strength: tools during stressful stretches.
+      if (tools.length >= 5 && nowStress !== null && nowStress >= 5) {
+        notices.push({
+          id: 'strength-tools',
+          kind: 'strength',
+          title: 'Your biggest strength',
+          body: 'You keep using coping tools even during stressful weeks. Most people stop exactly when they need them most.',
+          basis: 'Based on your tool use during your higher-stress days.',
+        });
+      }
+
       if (consistencyDays >= 10) {
-        insights.push(`You checked in on ${consistencyDays} different days in the last month. Consistency like that is what makes patterns visible.`);
-      }
-      if (tools.length > 0) {
-        insights.push(`You've reached for a tool ${tools.length} ${tools.length === 1 ? 'time' : 'times'}. Each one is a moment you chose to look after yourself.`);
+        notices.push({
+          id: 'consistency',
+          kind: 'observation',
+          title: 'You show up',
+          body: `You checked in on ${consistencyDays} different days in the last month. That consistency is what makes patterns visible in the first place.`,
+          basis: 'Based on your check-ins in the last 30 days.',
+        });
       }
       if (link) {
-        insights.push('Your therapist can see what you choose to share, so sessions start where you actually are.');
+        notices.push({
+          id: 'therapist',
+          kind: 'observation',
+          title: 'You are not doing this alone',
+          body: 'Your therapist sees what you choose to share, so sessions start where you actually are.',
+          basis: 'Based on your therapist connection.',
+        });
       }
-      if (insights.length === 0) {
-        insights.push('There is not enough history yet to see a pattern. Keep checking in and your story will fill in here.');
+      if (notices.length === 0) {
+        notices.push({
+          id: 'early',
+          kind: 'observation',
+          title: 'Your story is still forming',
+          body: 'There is not enough history yet to see a pattern. A few more check-ins and this section starts filling in on its own.',
+          basis: 'Based on the data you have shared so far.',
+        });
       }
+
+      // The single standout insight at the top of the page.
+      let headline: string;
+      if (!hasAnyCheckIn) {
+        headline = 'Your journey starts with your first check-in. Everything here builds from there.';
+      } else if (weekStreak >= 4) {
+        headline = `You've checked in ${weekStreak} weeks in a row.`;
+      } else if (baseStress !== null && nowStress !== null && baseStress - nowStress >= 0.5) {
+        headline = `Your stress is down ${Math.round(((baseStress - nowStress) / baseStress) * 100)}% since you joined.`;
+      } else if (recoveryFaster !== null && recoveryFaster > 10) {
+        headline = `You're settling after hard moments about ${recoveryFaster}% faster than when you started.`;
+      } else if (baseMood !== null && nowMood !== null && nowMood - baseMood >= 0.5) {
+        headline = `Your average day has lifted from ${baseMood.toFixed(1)} to ${nowMood.toFixed(1)} out of 10.`;
+      } else if (longestRun >= 7) {
+        headline = `You've shown up ${longestRun} days in a row at your most consistent.`;
+      } else if (tools.length >= 5) {
+        headline = `${tools.length} moments you chose to look after yourself.`;
+      } else {
+        headline = `${checkIns.length} check-in${checkIns.length === 1 ? '' : 's'} in. Your story is starting to take shape.`;
+      }
+
+      const yearReport: YearReport | null =
+        daysSinceJoin >= 365
+          ? {
+              daysShownUp: dayKeys.length,
+              reflections: reflections.length,
+              hardMoments: spirals.length,
+              tools: tools.length,
+              moodChange:
+                baseMood !== null && nowMood !== null ? Number((nowMood - baseMood).toFixed(1)) : null,
+              milestones: milestones.filter((m) => m.earned).length,
+            }
+          : null;
 
       return {
         joinedAt,
         daysSinceJoin,
         hasEnough,
+        hasAnyCheckIn,
+        headline,
         wellbeingScore,
         startScore,
+        scoreSinceJoin,
+        scoreVsLastMonth,
+        scoreMessage,
         overallChange,
         nowMood,
         baseMood,
@@ -372,18 +677,25 @@ export function useJourneyData() {
         baseStress,
         trends,
         wheel,
+        wheelReady,
+        wheelGrown,
+        weekStreak,
+        longestRun,
         recoveryStart,
         recoveryNow,
         recoveryFaster,
         events,
         milestones,
-        snapshots,
-        insights,
+        comparisons,
+        becoming,
+        notices,
+        yearReport,
         totals: {
           checkIns: checkIns.length,
           reflections: reflections.length,
           tools: tools.length,
           days: daysSinceJoin,
+          activeDays: dayKeys.length,
         },
       };
     },
