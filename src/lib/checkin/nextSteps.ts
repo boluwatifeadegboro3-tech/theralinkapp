@@ -165,7 +165,7 @@ export function buildNextStepsPlan(signals: CheckInSignals): NextStepsPlan {
         title: 'A short evening ritual',
         detail: 'Close the day softly so tomorrow has somewhere to land.',
         cta: 'Open evening ritual',
-        route: '/evening-ritual',
+        route: '/ritual/evening',
         tool: 'reflect',
       });
     }

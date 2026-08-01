@@ -201,38 +201,61 @@ export default function Onboarding() {
       }
 
 
-      // Best-effort invite token application. non-blocking.
-      // Accepts a full /invite/<token> or /join/<token> URL, a bare 32-char token,
-      // or a short 6-8 char code that we resolve server-side.
+      // Best-effort invite application. non-blocking.
+      // Accepts a full /invite/<token> or /join/<token> URL, a bare token in
+      // either the modern (base64url, mixed case) or legacy (32 hex) format,
+      // or a short code that we resolve server-side.
       if (hasTherapist === 'yes' && inviteCode.trim().length > 0) {
         const raw = inviteCode.trim();
-        const fullMatch = raw.match(/([a-f0-9]{32})/i);
         (async () => {
-          let token: string | null = fullMatch ? fullMatch[1].toLowerCase() : null;
-          if (!token) {
-            // Try short code resolution (last 6-8 hex chars)
-            const shortMatch = raw.match(/([a-f0-9]{6,31})/i);
-            if (shortMatch) {
-              const { data } = await supabase.rpc('resolve_invite_short_code', { p_code: shortMatch[1] });
-              if (data) token = String(data);
+          // Pull the token out of a pasted URL, otherwise use the raw value.
+          const urlMatch = raw.match(/(?:invite|join)\/([A-Za-z0-9_-]{8,})/);
+          const candidate = (urlMatch ? urlMatch[1] : raw.split(/\s+/).pop() || raw)
+            .replace(/[?#].*$/, '')
+            .trim();
+
+          const fail = () => {
+            toast({
+              title: "We couldn't match that code",
+              description: 'Check it, or ask your therapist to resend the invite. You can also paste it later in Settings.',
+              variant: 'destructive',
+            });
+          };
+          const succeed = () => {
+            toast({
+              title: 'Connected',
+              description: invitedTherapistName
+                ? `You are now connected with ${invitedTherapistName}.`
+                : 'You are now connected with your therapist.',
+            });
+          };
+
+          if (!candidate) { fail(); return; }
+
+          // 1. Modern client invitation token.
+          try {
+            const { error } = await supabase.rpc('accept_client_invitation', { _token: candidate });
+            if (!error) { succeed(); return; }
+          } catch { /* try the next path */ }
+
+          // 2. Legacy therapist invite token (32 hex).
+          const hex = candidate.match(/^([a-f0-9]{32})$/i);
+          if (hex) {
+            const { error } = await supabase.rpc('accept_invite_token', { p_token: hex[1].toLowerCase() });
+            if (!error) { succeed(); return; }
+          }
+
+          // 3. Short code → legacy token.
+          const shortMatch = candidate.match(/([a-f0-9]{6,31})/i);
+          if (shortMatch) {
+            const { data: resolved } = await supabase.rpc('resolve_invite_short_code', { p_code: shortMatch[1] });
+            if (resolved) {
+              const { error } = await supabase.rpc('accept_invite_token', { p_token: String(resolved) });
+              if (!error) { succeed(); return; }
             }
           }
-          if (!token) {
-            toast({
-              title: 'Invite link not recognised',
-              description: 'You can paste it later in Settings.',
-              variant: 'destructive',
-            });
-            return;
-          }
-          const { error: inviteErr } = await supabase.rpc('accept_invite_token', { p_token: token as any });
-          if (inviteErr) {
-            toast({
-              title: 'Invite link not recognised',
-              description: 'You can paste it later in Settings.',
-              variant: 'destructive',
-            });
-          }
+
+          fail();
         })();
       }
 

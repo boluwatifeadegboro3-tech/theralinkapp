@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { format } from 'date-fns';
-import { ArrowDownRight, ArrowUpRight, Minus, Lock, Sparkles } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Minus, Lock, Sparkles, Info, Quote } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { NextSessionPill } from '@/components/client';
@@ -15,20 +16,47 @@ const CREAM = '#f7f4ef';
 const BG = '#faf8f3';
 const CARD = { background: '#fff', border: '1px solid #ece9e0' };
 
+/** Small "what is this?" toggle used on every section. */
+function InfoNote({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-label="What does this mean?"
+        className="inline-flex items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1"
+        style={{ color: MUTED }}
+      >
+        <Info className="h-3.5 w-3.5" />
+      </button>
+      {open && (
+        <p className="basis-full text-[12px] leading-snug mt-1 rounded-xl px-3 py-2" style={{ color: INK_SOFT, background: CREAM }}>
+          {text}
+        </p>
+      )}
+    </>
+  );
+}
+
 function Section({
   title,
   sub,
+  info,
   children,
 }: {
   title: string;
   sub?: string;
+  info?: string;
   children: React.ReactNode;
 }) {
   return (
     <section className="space-y-3">
-      <div>
+      <div className="flex flex-wrap items-center gap-2">
         <h2 className="text-[15px] font-semibold" style={{ color: INK }}>{title}</h2>
-        {sub && <p className="text-[12.5px] mt-0.5" style={{ color: INK_SOFT }}>{sub}</p>}
+        {info && <InfoNote text={info} />}
+        {sub && <p className="basis-full text-[12.5px] -mt-0.5" style={{ color: INK_SOFT }}>{sub}</p>}
       </div>
       {children}
     </section>
@@ -78,44 +106,209 @@ export default function Growth() {
             </div>
           ) : (
             <div className="space-y-8 lg:grid lg:grid-cols-2 lg:gap-6 lg:space-y-0 lg:items-start">
-              {/* Overall progress + score */}
-              <div className="rounded-2xl p-5 lg:col-span-2" style={{ background: CREAM, border: '1px solid #ece9e0' }}>
-                <p className="text-[11px] font-semibold uppercase tracking-wider mb-2" style={{ color: MUTED }}>
-                  Overall progress
-                </p>
-                {data.hasEnough && data.overallChange !== null ? (
-                  <>
-                    <p className="text-[34px] font-semibold leading-none" style={{ color: FOREST_DEEP }}>
-                      {data.overallChange > 0 ? '+' : ''}{data.overallChange}%
-                    </p>
-                    <p className="text-[14px] mt-2 leading-relaxed" style={{ color: INK }}>
-                      That's how much your wellbeing has moved since you joined
-                      {data.daysSinceJoin > 0 ? `, ${data.daysSinceJoin} days ago` : ''}. It's built from your
-                      mood, stress, how often you check in, the tools you use and the goals you set.
-                    </p>
-                  </>
-                ) : (
-                  <p className="text-[14px] leading-relaxed" style={{ color: INK }}>
-                    Not enough history yet to show a change. Keep checking in and this will fill in on its own.
+              {/* The one thing worth knowing today */}
+              <div className="lg:col-span-2 rounded-2xl p-5 flex gap-3" style={{ background: '#eef6f1', border: '1px solid #c8e0d4' }}>
+                <Quote className="h-5 w-5 shrink-0" style={{ color: FOREST_DEEP }} />
+                <div>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: FOREST_DEEP }}>
+                    The headline
                   </p>
-                )}
-                <div className="mt-4 pt-4 border-t flex items-end gap-6" style={{ borderColor: '#e5e0d5' }}>
-                  <div>
-                    <p className="text-[11px] uppercase tracking-wider" style={{ color: MUTED }}>Wellbeing score</p>
-                    <p className="text-[26px] font-semibold leading-none mt-1" style={{ color: FOREST_DEEP }}>
-                      {data.wellbeingScore}<span className="text-[13px] font-normal" style={{ color: MUTED }}> / 100</span>
-                    </p>
-                  </div>
-                  <p className="text-[12px] leading-snug flex-1" style={{ color: INK_SOFT }}>
-                    A simple summary of how you've been recently: how your days feel, how much pressure you're
-                    under, how often you show up, and the support around you.
+                  <p className="text-[17px] font-semibold leading-snug mt-1" style={{ color: INK }}>
+                    {data.headline}
                   </p>
                 </div>
               </div>
 
+              {/* Wellbeing score */}
+              <div className="rounded-2xl p-5 lg:col-span-2" style={{ background: CREAM, border: '1px solid #ece9e0' }}>
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
+                    Wellbeing score
+                  </p>
+                  <InfoNote text="A single number out of 100 built from four things: how you rate your mood, how much stress you report, how often you check in, and the support you use (tools, reflections, a therapist). Higher is better. It only starts moving once you have a few check-ins." />
+                </div>
+
+                {data.hasAnyCheckIn ? (
+                  <>
+                    <div className="flex items-end gap-3 flex-wrap">
+                      <p className="text-[40px] font-semibold leading-none" style={{ color: FOREST_DEEP }}>
+                        {data.wellbeingScore}
+                        <span className="text-[15px] font-normal" style={{ color: MUTED }}> / 100</span>
+                      </p>
+                      {data.scoreSinceJoin !== null && (
+                        <span
+                          className="inline-flex items-center gap-1 text-[13px] font-medium rounded-full px-2.5 py-1"
+                          style={{
+                            color: data.scoreSinceJoin >= 0 ? '#2d6a4e' : '#a8563f',
+                            background: data.scoreSinceJoin >= 0 ? '#e2f0e8' : '#f7e9e4',
+                          }}
+                        >
+                          {data.scoreSinceJoin >= 0 ? <ArrowUpRight className="h-3.5 w-3.5" /> : <ArrowDownRight className="h-3.5 w-3.5" />}
+                          {data.scoreSinceJoin >= 0 ? '+' : ''}{data.scoreSinceJoin} since you joined
+                        </span>
+                      )}
+                      {data.scoreVsLastMonth !== null && (
+                        <span className="text-[12.5px]" style={{ color: INK_SOFT }}>
+                          {data.scoreVsLastMonth >= 0 ? '+' : ''}{data.scoreVsLastMonth} vs last month
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-[14px] mt-3 leading-relaxed" style={{ color: INK }}>
+                      {data.scoreMessage}
+                    </p>
+                  </>
+                ) : (
+                  <p className="text-[14px] leading-relaxed" style={{ color: INK }}>
+                    Your score starts building after your first check-in. One honest minute is all it takes to begin.
+                  </p>
+                )}
+              </div>
+
+              {/* Who you're becoming */}
+              {data.becoming.length > 0 && (
+                <div className="lg:col-span-1">
+                  <Section
+                    title="Who you're becoming"
+                    sub="Changes in how you handle life, not just numbers."
+                    info="These are drawn from what you actually do: how often you check in, when you reach for a tool, whether you write things down, and how quickly hard moments settle."
+                  >
+                    <div className="rounded-2xl p-5 space-y-2.5" style={CARD}>
+                      {data.becoming.map((line, i) => (
+                        <p key={i} className="text-[14px] leading-relaxed flex gap-2" style={{ color: INK }}>
+                          <span style={{ color: FOREST_DEEP }}>•</span>
+                          {line}
+                        </p>
+                      ))}
+                    </div>
+                  </Section>
+                </div>
+              )}
+
+              {/* Trends */}
+              <div className="lg:col-span-1">
+                <Section
+                  title="Your trends"
+                  sub="Where each area is heading."
+                  info="Each card compares the last 14 days with your first two weeks on Theralink. Green means the change is in a helpful direction. A percentage shows how big the change is."
+                >
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {data.trends.map((t) => {
+                      const Icon = t.direction === 'up' ? ArrowUpRight : t.direction === 'down' ? ArrowDownRight : Minus;
+                      const color = t.direction === 'flat' ? INK_SOFT : t.good ? '#2d6a4e' : '#a8563f';
+                      return (
+                        <div key={t.key} className="rounded-2xl p-4" style={CARD}>
+                          <p className="text-[11px] uppercase tracking-wider" style={{ color: MUTED }}>{t.label}</p>
+                          <p className="flex items-center gap-1.5 text-[14.5px] font-semibold mt-1 leading-snug" style={{ color }}>
+                            <Icon className="h-4 w-4 shrink-0" /> {t.phrase}
+                          </p>
+                          {t.percent !== null && (
+                            <p className="text-[12px] mt-0.5" style={{ color }}>
+                              {t.percent}% change
+                            </p>
+                          )}
+                          <p className="text-[11.5px] mt-1 leading-snug" style={{ color: INK_SOFT }}>{t.detail}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </Section>
+              </div>
+
+              {/* Wheel */}
+              <div className="lg:col-span-1">
+                <Section
+                  title="Your wellbeing wheel"
+                  sub="How full each part of life feels right now."
+                  info="Each spoke is one area of wellbeing, scored from the centre (0, struggling) to the edge (100, thriving). The solid green shape is today. The dashed line is where you were when you started, so the gap between them is your growth."
+                >
+                  <div className="rounded-2xl p-4" style={CARD}>
+                    {data.wheelReady ? (
+                      <>
+                        <WellbeingWheel points={data.wheel} />
+                        {data.wheelGrown.length > 0 && (
+                          <p className="text-[12.5px] mt-3 text-center leading-snug" style={{ color: INK }}>
+                            Biggest growth: <strong>{data.wheelGrown.join(' and ')}</strong>.
+                          </p>
+                        )}
+                      </>
+                    ) : (
+                      <p className="text-[13px] py-6 text-center leading-relaxed" style={{ color: INK_SOFT }}>
+                        Your wheel appears once you have a handful of check-ins. It needs a starting point before it can
+                        show you movement.
+                      </p>
+                    )}
+                  </div>
+                </Section>
+              </div>
+
+              {/* What we notice */}
+              <div className="lg:col-span-1">
+                <Section
+                  title="What we notice"
+                  sub="Patterns in your own data, in plain words."
+                  info="These are observations Theralink draws by comparing your check-ins with what you did around them. They are patterns, not diagnoses, and your therapist remains the clinical voice."
+                >
+                  <div className="space-y-3">
+                    {data.notices.map((n) => (
+                      <div key={n.id} className="rounded-2xl p-4" style={CARD}>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: FOREST_DEEP }}>
+                          {n.title}
+                        </p>
+                        <p className="text-[14px] mt-1.5 leading-relaxed" style={{ color: INK }}>{n.body}</p>
+                        <p className="text-[11.5px] mt-1.5" style={{ color: MUTED }}>{n.basis}</p>
+                      </div>
+                    ))}
+                  </div>
+                </Section>
+              </div>
+
+              {/* Then and now */}
+              <div className="lg:col-span-1">
+                <Section
+                  title="Then and now"
+                  sub="The same measures, compared side by side."
+                  info="Each row names what is measured, the scale it uses, and which direction is the good one, so a number never sits on its own without meaning."
+                >
+                  <div className="space-y-3">
+                    {data.comparisons.map((c) => {
+                      const color = c.good === null ? INK_SOFT : c.good ? '#2d6a4e' : '#a8563f';
+                      const Icon = c.direction === 'up' ? ArrowUpRight : c.direction === 'down' ? ArrowDownRight : Minus;
+                      return (
+                        <div key={c.key} className="rounded-2xl p-4" style={CARD}>
+                          <div className="flex items-center justify-between gap-3">
+                            <p className="text-[13.5px] font-semibold" style={{ color: INK }}>{c.measure}</p>
+                            <span className="text-[11px]" style={{ color: MUTED }}>{c.scale}</span>
+                          </div>
+                          <div className="flex items-center gap-3 mt-3">
+                            <div className="flex-1">
+                              <p className="text-[10.5px] uppercase tracking-wider" style={{ color: MUTED }}>{c.thenLabel}</p>
+                              <p className="text-[20px] font-semibold" style={{ color: INK_SOFT }}>
+                                {c.then === null ? '—' : Number.isInteger(c.then) ? c.then : c.then.toFixed(1)}
+                              </p>
+                            </div>
+                            <Icon className="h-4 w-4 shrink-0" style={{ color }} />
+                            <div className="flex-1 text-right">
+                              <p className="text-[10.5px] uppercase tracking-wider" style={{ color: MUTED }}>{c.nowLabel}</p>
+                              <p className="text-[20px] font-semibold" style={{ color: FOREST_DEEP }}>
+                                {c.now === null ? '—' : Number.isInteger(c.now) ? c.now : c.now.toFixed(1)}
+                              </p>
+                            </div>
+                          </div>
+                          <p className="text-[12.5px] mt-2 leading-snug" style={{ color: INK }}>{c.sentence}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </Section>
+              </div>
+
               {/* Timeline */}
               <div className="lg:col-span-1">
-                <Section title="Your wellbeing timeline" sub="The story so far, in order.">
+                <Section
+                  title="Your wellbeing timeline"
+                  sub="The story so far, in order."
+                  info="Key moments from your own history: when you joined, your first check-in, your first reflection, and the turning points since."
+                >
                   <div className="rounded-2xl p-5" style={CARD}>
                     <ol className="relative pl-5">
                       <span className="absolute left-[5px] top-1 bottom-1 w-px" style={{ background: '#e5e0d5' }} />
@@ -145,86 +338,13 @@ export default function Growth() {
                 </Section>
               </div>
 
-              {/* Trends + wheel */}
-              <div className="space-y-8 lg:col-span-1">
-                <Section title="Your trends" sub="Where things are heading.">
-                  <div className="grid grid-cols-2 gap-3">
-                    {data.trends.map((t) => {
-                      const Icon = t.direction === 'up' ? ArrowUpRight : t.direction === 'down' ? ArrowDownRight : Minus;
-                      const color = t.direction === 'flat' ? MUTED : t.good ? '#2d6a4e' : '#c07060';
-                      const word =
-                        t.direction === 'flat'
-                          ? 'Steady'
-                          : t.good
-                            ? t.direction === 'up' ? 'Improving' : 'Easing'
-                            : t.direction === 'up' ? 'Rising' : 'Slipping';
-                      return (
-                        <div key={t.key} className="rounded-2xl p-4" style={CARD}>
-                          <p className="text-[11px] uppercase tracking-wider" style={{ color: MUTED }}>{t.label}</p>
-                          <p className="flex items-center gap-1 text-[15px] font-semibold mt-1" style={{ color }}>
-                            <Icon className="h-4 w-4" /> {word}
-                            {t.percent !== null && <span className="text-[12px] font-normal">{t.percent}%</span>}
-                          </p>
-                          <p className="text-[11.5px] mt-1 leading-snug" style={{ color: INK_SOFT }}>{t.detail}</p>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </Section>
-
-                <Section title="Your wellbeing wheel" sub="How wide your life feels right now compared with when you started.">
-                  <div className="rounded-2xl p-4" style={CARD}>
-                    <WellbeingWheel points={data.wheel} />
-                  </div>
-                </Section>
-              </div>
-
-              {/* Recovery */}
-              <div className="lg:col-span-1">
-                <Section title="Bouncing back" sub="How long a hard moment takes to settle.">
-                  <div className="rounded-2xl p-5" style={CARD}>
-                    {data.recoveryStart !== null && data.recoveryNow !== null ? (
-                      <>
-                        <div className="flex items-end gap-6">
-                          <div>
-                            <p className="text-[11px] uppercase tracking-wider" style={{ color: MUTED }}>When you joined</p>
-                            <p className="text-[22px] font-semibold" style={{ color: INK_SOFT }}>{data.recoveryStart} min</p>
-                          </div>
-                          <div>
-                            <p className="text-[11px] uppercase tracking-wider" style={{ color: MUTED }}>Now</p>
-                            <p className="text-[22px] font-semibold" style={{ color: FOREST_DEEP }}>{data.recoveryNow} min</p>
-                          </div>
-                        </div>
-                        {data.recoveryFaster !== null && data.recoveryFaster > 0 && (
-                          <p className="text-[13px] mt-3" style={{ color: INK }}>
-                            You settle about <strong>{data.recoveryFaster}% faster</strong> than when you started.
-                          </p>
-                        )}
-                      </>
-                    ) : (
-                      <p className="text-[13px]" style={{ color: INK_SOFT }}>
-                        Once you've used a calming tool a few times, we'll show how quickly you settle now compared
-                        with before.
-                      </p>
-                    )}
-                  </div>
-                </Section>
-              </div>
-
-              {/* Insights */}
-              <div className="lg:col-span-1">
-                <Section title="What we notice" sub="In plain words.">
-                  <div className="rounded-2xl p-5 space-y-3" style={{ background: CREAM, border: '1px solid #ece9e0' }}>
-                    {data.insights.map((line, i) => (
-                      <p key={i} className="text-[14px] leading-relaxed" style={{ color: INK }}>{line}</p>
-                    ))}
-                  </div>
-                </Section>
-              </div>
-
               {/* Milestones */}
               <div className="lg:col-span-2">
-                <Section title="Milestones" sub="Moments worth keeping.">
+                <Section
+                  title="Moments worth keeping"
+                  sub="What you have already done."
+                  info="Milestones celebrate things you did, not scores you hit. Faded ones are still ahead of you."
+                >
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {data.milestones.map((m) => (
                       <div
@@ -251,24 +371,37 @@ export default function Growth() {
                 </Section>
               </div>
 
-              {/* Comparison */}
-              <div className="lg:col-span-2">
-                <Section title="Then and now" sub="The same measures at different points in your journey.">
-                  <div className="rounded-2xl overflow-hidden" style={CARD}>
-                    <div className="grid grid-cols-4 text-[11px] uppercase tracking-wider px-4 py-2" style={{ color: MUTED, background: CREAM }}>
-                      <span>When</span><span>Mood</span><span>Stress</span><span>Check-ins</span>
+              {/* Year in review */}
+              {data.yearReport && (
+                <div className="lg:col-span-2">
+                  <Section
+                    title="Your year on Theralink"
+                    sub="A look back across the last twelve months."
+                    info="This appears once you have been with Theralink for a year. It gathers everything you did across that time into one place."
+                  >
+                    <div className="rounded-2xl p-5 grid grid-cols-2 sm:grid-cols-3 gap-4" style={CARD}>
+                      {[
+                        ['Days you showed up', String(data.yearReport.daysShownUp)],
+                        ['Reflections written', String(data.yearReport.reflections)],
+                        ['Hard moments you moved through', String(data.yearReport.hardMoments)],
+                        ['Times you used a tool', String(data.yearReport.tools)],
+                        ['Milestones reached', String(data.yearReport.milestones)],
+                        [
+                          'Mood change',
+                          data.yearReport.moodChange === null
+                            ? '—'
+                            : `${data.yearReport.moodChange > 0 ? '+' : ''}${data.yearReport.moodChange} / 10`,
+                        ],
+                      ].map(([label, value]) => (
+                        <div key={label}>
+                          <p className="text-[22px] font-semibold" style={{ color: FOREST_DEEP }}>{value}</p>
+                          <p className="text-[11.5px] leading-snug" style={{ color: INK_SOFT }}>{label}</p>
+                        </div>
+                      ))}
                     </div>
-                    {data.snapshots.map((s) => (
-                      <div key={s.label} className="grid grid-cols-4 px-4 py-3 text-[13px] border-t" style={{ borderColor: '#f0ece3', color: INK }}>
-                        <span style={{ color: INK_SOFT }}>{s.label}</span>
-                        <span>{s.mood !== null ? s.mood.toFixed(1) : '—'}</span>
-                        <span>{s.stress !== null ? s.stress.toFixed(1) : '—'}</span>
-                        <span>{s.checkIns}</span>
-                      </div>
-                    ))}
-                  </div>
-                </Section>
-              </div>
+                  </Section>
+                </div>
+              )}
 
               {/* Closing */}
               <div className="lg:col-span-2 rounded-2xl p-6 text-center" style={{ background: FOREST_DEEP }}>
