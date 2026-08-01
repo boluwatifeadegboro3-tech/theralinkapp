@@ -65,6 +65,9 @@ export function WellbeingWheel({ points }: { points: WheelPoint[] }) {
           <span className="inline-block w-4 border-t border-dashed" style={{ borderColor: SAGE }} /> When you started
         </span>
       </div>
+      <p className="text-[10.5px] mt-1 text-center" style={{ color: '#9e9889' }}>
+        Centre = struggling (0). Outer edge = thriving (100). A wider shape means more areas feel supported.
+      </p>
     </div>
   );
 }
