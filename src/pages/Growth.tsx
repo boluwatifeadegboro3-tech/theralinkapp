@@ -191,6 +191,14 @@ export default function Growth() {
                   sub="Where each area is heading."
                   info="Each card compares the last 14 days with your first two weeks on Theralink. Green means the change is in a helpful direction. A percentage shows how big the change is."
                 >
+                  {data.trends.length === 0 ? (
+                    <div className="rounded-2xl p-4" style={CARD}>
+                      <p className="text-[13px] leading-snug" style={{ color: INK_SOFT }}>
+                        Your trends start once you have a few check-ins. Each check-in adds a point
+                        to compare, so this fills in over your first couple of weeks.
+                      </p>
+                    </div>
+                  ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {data.trends.map((t) => {
                       const Icon = t.direction === 'up' ? ArrowUpRight : t.direction === 'down' ? ArrowDownRight : Minus;
@@ -211,6 +219,8 @@ export default function Growth() {
                       );
                     })}
                   </div>
+                  )}
+
                 </Section>
               </div>
 
