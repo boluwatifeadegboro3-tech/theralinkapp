@@ -326,8 +326,14 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   }, [recs]);
 
   const planTitle = recs.find((r) => r.plan_title)?.plan_title ?? null;
+  const planSummary = recs.find((r) => r.plan_summary)?.plan_summary ?? null;
+  const concerns = useMemo(
+    () => Array.from(new Set(recs.map((r) => r.concern).filter(Boolean) as string[])),
+    [recs],
+  );
   const severity = recs.reduce((max, r) => Math.max(max, r.severity ?? 1), 1);
   const safetyMode = severity >= 4;
+
 
   const visibleSlots = SLOT_ORDER.filter((s) => bySlot[s]);
   const totalActions = visibleSlots.length;
