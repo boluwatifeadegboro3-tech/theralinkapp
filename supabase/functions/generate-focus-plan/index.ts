@@ -352,6 +352,95 @@ title: a short warm heading (max 5 words) that reflects their situation, e.g. "F
   }
 }
 
+export interface Concern {
+  label: string;
+  categories: string[];
+  triggers: string[];
+  urgency: number;
+}
+
+/**
+ * Extract EVERY distinct concern the person is carrying, rather than
+ * collapsing them into one category. Concerns are ranked by urgency and
+ * emotional intensity, and each one gets at least one action in the plan.
+ */
+async function extractConcerns(
+  text: string,
+  carrying: string[],
+  triggers: string[],
+  categories: string[],
+  mood: number | null,
+  stress: number | null,
+): Promise<Concern[]> {
+  const heuristic: Concern[] = triggers.slice(0, 3).map((t, i) => ({
+    label: t.replace(/_/g, " "),
+    categories: [],
+    triggers: [t],
+    urgency: 3 - i,
+  }));
+
+  const key = Deno.env.get("LOVABLE_API_KEY");
+  if (!key) return heuristic;
+
+  const system = `You read what someone is carrying inside a mental health app and list EVERY distinct concern they mention.
+Reply with ONLY JSON: {"concerns": [{"label": string, "categories": string[], "triggers": string[], "urgency": 1-5}]}
+Rules:
+- Identify each separate concern. If they mention work anxiety, exhaustion and relationship stress, that is THREE concerns, not one.
+- NEVER drop, merge or collapse a concern unless it is clearly insignificant. Do not summarise several concerns into one broader theme.
+- Maximum 4 concerns. If there are more, keep the 4 most urgent and intense.
+- label: 1-3 plain English words, lower case, e.g. "work anxiety", "exhaustion", "relationship stress".
+- categories: pick from this list only: ${categories.join(", ")}.
+- triggers: short snake_case signal words, e.g. anxiety, burnout, low_mood, sleep, relationship_stress, work_stress, grief, loneliness, overwhelm.
+- urgency: 5 = most urgent/intense, 1 = least.
+- No diagnosis, no emojis.`;
+
+  const userMsg = `Carrying tags: ${carrying.join(", ") || "none"}\nSignals: ${triggers.join(", ") || "none"}\nMood: ${mood ?? "unknown"}/10, Stress: ${stress ?? "unknown"}/10\nThey wrote: ${text || "(nothing)"}`;
+
+  try {
+    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Lovable-API-Key": key },
+      body: JSON.stringify({
+        model: "google/gemini-3.6-flash",
+        reasoning_effort: "none",
+        messages: [{ role: "system", content: system }, { role: "user", content: userMsg }],
+        response_format: { type: "json_object" },
+      }),
+    });
+    if (!res.ok) return heuristic;
+    const data = await res.json();
+    const parsed = JSON.parse(data?.choices?.[0]?.message?.content ?? "{}");
+    const list = Array.isArray(parsed?.concerns) ? parsed.concerns : [];
+    const out: Concern[] = [];
+    for (const c of list) {
+      const label = String(c?.label ?? "").trim().slice(0, 40);
+      if (!label) continue;
+      out.push({
+        label,
+        categories: Array.isArray(c?.categories)
+          ? c.categories.map((v: unknown) => String(v)).filter((v: string) => categories.includes(v))
+          : [],
+        triggers: Array.isArray(c?.triggers) ? c.triggers.map((v: unknown) => String(v).toLowerCase()) : [],
+        urgency: Number.isFinite(Number(c?.urgency)) ? Math.min(5, Math.max(1, Math.round(Number(c.urgency)))) : 3,
+      });
+      if (out.length >= 4) break;
+    }
+    return out.length ? out.sort((a, b) => b.urgency - a.urgency) : heuristic;
+  } catch (e) {
+    console.warn("extractConcerns failed", e);
+    return heuristic;
+  }
+}
+
+/** Short acknowledgement shown above the plan when several things are in play. */
+function buildAcknowledgement(concerns: Concern[]): string | null {
+  if (concerns.length < 2) return null;
+  const labels = concerns.map((c) => c.label);
+  return `You're carrying several heavy things at once: ${labels.join(", ")}. You don't have to solve them all today. Let's take one small step for each.`;
+}
+
+
+
 function safetyPlan(userId: string, today: string, title: string) {
   const steps: { slot: Slot; title: string; body: string; reason: string; route: string }[] = [
     {
