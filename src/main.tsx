@@ -117,10 +117,12 @@ createRoot(document.getElementById("root")!).render(
   const remove = () => {
     if (removed) return;
     removed = true;
-    el.classList.add("tl-loader--out");
-    root?.classList.add("app-enter");
-    setTimeout(() => el.remove(), 450);
+    // The in-app splash renders the exact same wordmark underneath, so the
+    // loader is removed outright. Crossfading two identical layers is what
+    // made the handoff look like a flash.
+    el.remove();
   };
+
   const scheduleRemoval = () => {
     const elapsed = Date.now() - shownAt;
     const wait = Math.max(0, MIN_MS - elapsed);
