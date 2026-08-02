@@ -102,7 +102,7 @@ export default function Onboarding() {
       }
       const { data: link } = await supabase
         .from('therapist_clients')
-        .select('therapist_id')
+        .select('therapist_user_id')
         .eq('client_user_id', user.id)
         .eq('status', 'active')
         .maybeSingle();
@@ -110,8 +110,9 @@ export default function Onboarding() {
       const { data: prof } = await supabase
         .from('profiles')
         .select('public_display_name, nickname')
-        .eq('id', (link as any).therapist_id)
+        .eq('id', (link as any).therapist_user_id)
         .maybeSingle();
+
       if (cancelled) return;
       setInvitedTherapistName(
         (prof as any)?.public_display_name || (prof as any)?.nickname || 'your therapist',
