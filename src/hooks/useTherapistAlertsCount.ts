@@ -19,7 +19,7 @@ export function useTherapistAlertsCount() {
       const { data: tcs } = await (supabase as any)
         .from('therapist_clients')
         .select('client_user_id')
-        .eq('therapist_id', user.id)
+        .eq('therapist_user_id', user.id)
         .eq('status', 'active');
 
       const clientIds: string[] = (tcs || [])

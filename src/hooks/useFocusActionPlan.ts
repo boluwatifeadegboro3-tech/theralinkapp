@@ -18,6 +18,9 @@ export interface FocusRecommendation {
   focus_date: string;
   severity?: number | null;
   plan_title?: string | null;
+  plan_summary?: string | null;
+  concern?: string | null;
+
 }
 
 /**

@@ -1616,10 +1616,12 @@ export type Database = {
           body: string
           category: string | null
           completed_at: string | null
+          concern: string | null
           created_at: string
           focus_date: string
           id: string
           note: string | null
+          plan_summary: string | null
           plan_title: string | null
           rating: number | null
           reason: string | null
@@ -1636,10 +1638,12 @@ export type Database = {
           body: string
           category?: string | null
           completed_at?: string | null
+          concern?: string | null
           created_at?: string
           focus_date?: string
           id?: string
           note?: string | null
+          plan_summary?: string | null
           plan_title?: string | null
           rating?: number | null
           reason?: string | null
@@ -1656,10 +1660,12 @@ export type Database = {
           body?: string
           category?: string | null
           completed_at?: string | null
+          concern?: string | null
           created_at?: string
           focus_date?: string
           id?: string
           note?: string | null
+          plan_summary?: string | null
           plan_title?: string | null
           rating?: number | null
           reason?: string | null
@@ -5995,7 +6001,9 @@ export type Database = {
       }
       user_tool_entries: {
         Row: {
+          completed_at: string | null
           created_at: string | null
+          dismissed_at: string | null
           entry_data: Json
           id: string
           tool_type: string
@@ -6003,7 +6011,9 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          completed_at?: string | null
           created_at?: string | null
+          dismissed_at?: string | null
           entry_data?: Json
           id?: string
           tool_type: string
@@ -6011,7 +6021,9 @@ export type Database = {
           user_id: string
         }
         Update: {
+          completed_at?: string | null
           created_at?: string | null
+          dismissed_at?: string | null
           entry_data?: Json
           id?: string
           tool_type?: string

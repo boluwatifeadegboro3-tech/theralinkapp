@@ -102,7 +102,7 @@ export default function Onboarding() {
       }
       const { data: link } = await supabase
         .from('therapist_clients')
-        .select('therapist_id')
+        .select('therapist_user_id')
         .eq('client_user_id', user.id)
         .eq('status', 'active')
         .maybeSingle();
@@ -110,8 +110,9 @@ export default function Onboarding() {
       const { data: prof } = await supabase
         .from('profiles')
         .select('public_display_name, nickname')
-        .eq('id', (link as any).therapist_id)
+        .eq('id', (link as any).therapist_user_id)
         .maybeSingle();
+
       if (cancelled) return;
       setInvitedTherapistName(
         (prof as any)?.public_display_name || (prof as any)?.nickname || 'your therapist',
@@ -200,70 +201,73 @@ export default function Onboarding() {
         });
       }
 
-
-      // Best-effort invite application. non-blocking.
-      // Accepts a full /invite/<token> or /join/<token> URL, a bare token in
-      // either the modern (base64url, mixed case) or legacy (32 hex) format,
-      // or a short code that we resolve server-side.
-      if (hasTherapist === 'yes' && inviteCode.trim().length > 0) {
+      // Invite application. Accepts a full /invite/<token> or /join/<token>
+      // URL, a bare token in either the modern (base64url) or legacy (32 hex)
+      // format, or a short code that we resolve server-side.
+      const applyInvite = async (): Promise<{ ok: boolean; reason?: string }> => {
         const raw = inviteCode.trim();
-        (async () => {
-          // Pull the token out of a pasted URL, otherwise use the raw value.
-          const urlMatch = raw.match(/(?:invite|join)\/([A-Za-z0-9_-]{8,})/);
-          const candidate = (urlMatch ? urlMatch[1] : raw.split(/\s+/).pop() || raw)
-            .replace(/[?#].*$/, '')
-            .trim();
+        const urlMatch = raw.match(/(?:invite|join)\/([A-Za-z0-9_-]{8,})/);
+        const candidate = (urlMatch ? urlMatch[1] : raw.split(/\s+/).pop() || raw)
+          .replace(/[?#].*$/, '')
+          .trim();
+        if (!candidate) return { ok: false };
 
-          const fail = () => {
-            toast({
-              title: "We couldn't match that code",
-              description: 'Check it, or ask your therapist to resend the invite. You can also paste it later in Settings.',
-              variant: 'destructive',
-            });
-          };
-          const succeed = () => {
-            toast({
-              title: 'Connected',
-              description: invitedTherapistName
-                ? `You are now connected with ${invitedTherapistName}.`
-                : 'You are now connected with your therapist.',
-            });
-          };
+        // 1. Modern client invitation token. This RPC returns a JSON result
+        //    rather than throwing, so the payload has to be inspected.
+        try {
+          const { data } = await supabase.rpc('accept_client_invitation', { _token: candidate });
+          const res = (data ?? {}) as { ok?: boolean; error?: string };
+          if (res.ok) return { ok: true };
+          if (res.error && res.error !== 'not_found') return { ok: false, reason: res.error };
+        } catch { /* try the next path */ }
 
-          if (!candidate) { fail(); return; }
+        // 2. Legacy therapist invite token (32 hex).
+        const hex = candidate.match(/^([a-f0-9]{32})$/i);
+        if (hex) {
+          const { error } = await supabase.rpc('accept_invite_token', { p_token: hex[1].toLowerCase() });
+          if (!error) return { ok: true };
+        }
 
-          // 1. Modern client invitation token.
-          try {
-            const { error } = await supabase.rpc('accept_client_invitation', { _token: candidate });
-            if (!error) { succeed(); return; }
-          } catch { /* try the next path */ }
-
-          // 2. Legacy therapist invite token (32 hex).
-          const hex = candidate.match(/^([a-f0-9]{32})$/i);
-          if (hex) {
-            const { error } = await supabase.rpc('accept_invite_token', { p_token: hex[1].toLowerCase() });
-            if (!error) { succeed(); return; }
+        // 3. Short code → legacy token.
+        const shortMatch = candidate.match(/([a-f0-9]{6,31})/i);
+        if (shortMatch) {
+          const { data: resolved } = await supabase.rpc('resolve_invite_short_code', { p_code: shortMatch[1] });
+          if (resolved) {
+            const { error } = await supabase.rpc('accept_invite_token', { p_token: String(resolved) });
+            if (!error) return { ok: true };
           }
-
-          // 3. Short code → legacy token.
-          const shortMatch = candidate.match(/([a-f0-9]{6,31})/i);
-          if (shortMatch) {
-            const { data: resolved } = await supabase.rpc('resolve_invite_short_code', { p_code: shortMatch[1] });
-            if (resolved) {
-              const { error } = await supabase.rpc('accept_invite_token', { p_token: String(resolved) });
-              if (!error) { succeed(); return; }
-            }
-          }
-
-          fail();
-        })();
-      }
-
+        }
+        return { ok: false };
+      };
 
       await refreshProfile();
       setDone(true);
       fireConfetti();
+      // Welcome first, connection confirmation after.
       toast({ title: '🌱 You\'re in', description: 'Welcome to Theralink.' });
+
+      if (hasTherapist === 'yes' && inviteCode.trim().length > 0) {
+        const result = await applyInvite();
+        if (result.ok) {
+          toast({
+            title: 'Connected',
+            description: invitedTherapistName
+              ? `You are now connected with ${invitedTherapistName}.`
+              : 'You are now connected with your therapist.',
+          });
+        } else {
+          toast({
+            title: result.reason === 'email_mismatch'
+              ? 'That invite was sent to a different email'
+              : "We couldn't match that code",
+            description: result.reason === 'email_mismatch'
+              ? 'Ask your therapist to resend the invite to this email address.'
+              : 'Check it, or ask your therapist to resend the invite. You can also paste it later in Settings.',
+            variant: 'destructive',
+          });
+        }
+      }
+
 
       completionTimerRef.current = setTimeout(() => {
         const postRedirect = sessionStorage.getItem('theralink_post_onboarding_redirect');

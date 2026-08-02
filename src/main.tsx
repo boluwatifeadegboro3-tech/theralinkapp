@@ -107,7 +107,7 @@ createRoot(document.getElementById("root")!).render(
 // seamless with no visible flash.
 (() => {
   const el = document.getElementById("theralink-loader");
-  const root = document.getElementById("root");
+  
   if (!el) return;
   const shownAt = (window as any).__tlLoaderShownAt ?? Date.now();
   const MIN_MS = 900;
@@ -117,10 +117,12 @@ createRoot(document.getElementById("root")!).render(
   const remove = () => {
     if (removed) return;
     removed = true;
-    el.classList.add("tl-loader--out");
-    root?.classList.add("app-enter");
-    setTimeout(() => el.remove(), 450);
+    // The in-app splash renders the exact same wordmark underneath, so the
+    // loader is removed outright. Crossfading two identical layers is what
+    // made the handoff look like a flash.
+    el.remove();
   };
+
   const scheduleRemoval = () => {
     const elapsed = Date.now() - shownAt;
     const wait = Math.max(0, MIN_MS - elapsed);
@@ -174,39 +176,50 @@ idle(() => {
   idle(async () => {
     try {
       const { registerSW } = await import("virtual:pwa-register");
-      const updateSW = registerSW({
+      registerSW({
         immediate: true,
         onNeedRefresh() {
-          // autoUpdate handles activation; force reload once the new SW takes control.
+          // autoUpdate handles activation; the controllerchange handler below
+          // decides when it is safe to swap the user onto the new bundle.
         },
       });
-      // Poll for a new deployment every 15 minutes, but only when the tab is
-      // visible and online — avoids waking the network / draining battery in
-      // background tabs and installed PWAs left open overnight.
+
+      // Check for a new deployment every 30 minutes. This only asks the
+      // browser to re-fetch the service worker — it never forces a reload on
+      // its own, so a long session is not interrupted when nothing changed.
       setInterval(() => {
         if (document.visibilityState !== "visible") return;
         if (typeof navigator.onLine === "boolean" && !navigator.onLine) return;
-        updateSW?.(true).catch(() => {});
-      }, 15 * 60 * 1000);
+        navigator.serviceWorker?.getRegistration().then((reg) => reg?.update()).catch(() => {});
+      }, 30 * 60 * 1000);
 
-
-      // When a new SW takes control, reload — unless the user is mid-task.
+      // A new service worker took control, which means a genuinely new build
+      // is live. Swap onto it only when the user is not mid-task and not
+      // actively reading or typing on the page.
       const { isAppBusy } = await import("./lib/appBusy");
       let reloading = false;
+      const userIsEngaged = () => {
+        const el = document.activeElement as HTMLElement | null;
+        if (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return true;
+        if (el?.isContentEditable) return true;
+        return !!document.querySelector('[role="dialog"][data-state="open"]');
+      };
       navigator.serviceWorker?.addEventListener("controllerchange", () => {
         if (reloading) return;
         const tryReload = () => {
-          if (isAppBusy()) {
-            setTimeout(tryReload, 10_000);
+          if (isAppBusy() || userIsEngaged()) {
+            setTimeout(tryReload, 30_000);
             return;
           }
           reloading = true;
           window.location.reload();
         };
-        tryReload();
+        // Give the page a moment to settle before considering a swap.
+        setTimeout(tryReload, 5_000);
       });
     } catch {
       // vite-plugin-pwa virtual module isn't available in some build contexts.
     }
   });
+
 })();
