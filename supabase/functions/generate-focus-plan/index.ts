@@ -681,21 +681,45 @@ Deno.serve(async (req) => {
 
     const signals: Signals = { triggers, boostedCategories, mood, stress, hour: localHour() };
 
-    // Regenerate the full plan
-    const chosen: Record<Slot, LibraryAction | null> = { right_now: null, later_today: null, this_afternoon: null, tonight: null };
-    const dayPickIds = new Set<string>();
+    // Extract every distinct concern, rank them, then blend the plan so each
+    // concern is addressed at least once before any concern gets a second slot.
+    const concerns = await extractConcerns(situationText, carrying, triggers, allCategories, mood, stress);
+    const acknowledgement = buildAcknowledgement(concerns);
 
-    for (const slot of SLOTS) {
-      const scored = library
-        .filter((a) => !dayPickIds.has(a.id))
-        .map((a) => ({ a, score: scoreAction(a, signals, slot, seenIds, skipCountByCat) }))
-        .filter((x) => Number.isFinite(x.score))
-        .sort((x, y) => y.score - x.score);
-      chosen[slot] = scored[0]?.a ?? null;
-      if (chosen[slot]) dayPickIds.add(chosen[slot]!.id);
+    // Slot order to fill, most urgent concern first.
+    const assignment: Concern[] = [];
+    if (concerns.length > 0) {
+      for (let i = 0; i < SLOTS.length; i++) assignment.push(concerns[i % concerns.length]);
     }
 
-    const reasonFor = (a: LibraryAction) => {
+    const chosen: Record<Slot, { action: LibraryAction; concern: Concern | null } | null> = {
+      right_now: null, later_today: null, this_afternoon: null, tonight: null,
+    };
+    const dayPickIds = new Set<string>();
+
+    SLOTS.forEach((slot, idx) => {
+      const concern = assignment[idx] ?? null;
+      const concernSignals: Signals = concern
+        ? {
+            ...signals,
+            triggers: [...concern.triggers, ...signals.triggers],
+            boostedCategories: [...concern.categories, ...signals.boostedCategories],
+          }
+        : signals;
+      const scored = library
+        .filter((a) => !dayPickIds.has(a.id))
+        .map((a) => ({ a, score: scoreAction(a, concernSignals, slot, seenIds, skipCountByCat) }))
+        .filter((x) => Number.isFinite(x.score))
+        .sort((x, y) => y.score - x.score);
+      const action = scored[0]?.a;
+      if (action) {
+        chosen[slot] = { action, concern };
+        dayPickIds.add(action.id);
+      }
+    });
+
+    const reasonFor = (a: LibraryAction, concern: Concern | null) => {
+      if (concern) return `This is for the ${concern.label} you mentioned.`;
       const matched = a.triggers.find((t) => triggers.includes(t));
       if (matched) return `This is suggested for ${matched.replace(/_/g, " ")}.`;
       if (stress !== null && stress >= 7) return "This can take some pressure off a high-stress day.";
@@ -705,16 +729,22 @@ Deno.serve(async (req) => {
 
     const picked = SLOTS
       .filter((slot) => chosen[slot])
-      .map((slot) => ({ slot, title: chosen[slot]!.title, body: chosen[slot]!.body }));
+      .map((slot) => ({
+        slot,
+        title: chosen[slot]!.action.title,
+        body: chosen[slot]!.action.body,
+        concern: chosen[slot]!.concern?.label ?? null,
+      }));
     const aiReasons = await writeReasons(
       picked,
-      `Carrying: ${carrying.join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10. They wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4.`,
+      `Carrying: ${carrying.join(", ") || "none"}. Separate concerns: ${concerns.map((c) => c.label).join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10. They wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4. Each action is tied to the concern named alongside it. Never imply the other concerns do not matter.`,
     );
 
     const rows: any[] = [];
     for (const slot of SLOTS) {
-      const a = chosen[slot];
-      if (!a) continue;
+      const entry = chosen[slot];
+      if (!entry) continue;
+      const a = entry.action;
       rows.push({
         user_id: user.id,
         focus_date: today,
@@ -723,13 +753,16 @@ Deno.serve(async (req) => {
         title: a.title,
         body: a.body,
         category: a.category,
-        reason: aiReasons[slot] || reasonFor(a),
+        reason: aiReasons[slot] || reasonFor(a, entry.concern),
         route: a.route,
         status: "pending",
         severity: cls.severity,
         plan_title: cls.title,
+        plan_summary: acknowledgement,
+        concern: entry.concern?.label ?? null,
       });
     }
+
 
 
     if (rows.length > 0) {
