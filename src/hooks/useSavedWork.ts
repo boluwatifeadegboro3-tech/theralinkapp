@@ -26,17 +26,19 @@ export function useSavedWork(limit = 5) {
     }
     setLoading(true);
 
-    const { data } = await supabase
+    const { data } = await (supabase as any)
       .from('user_tool_entries')
       .select('id, tool_type, entry_data, created_at')
       .eq('user_id', user.id)
+      .is('completed_at', null)
+      .is('dismissed_at', null)
       .order('created_at', { ascending: false })
       .limit(limit * 4);
 
     const seen = new Set<string>();
     const merged: SavedWorkItem[] = [];
 
-    for (const row of data ?? []) {
+    for (const row of (data ?? []) as any[]) {
       const info = toolRouteInfo(row.tool_type);
       if (!info.isTool || !row.created_at) continue;
       // Collapse repeats of the same tool so the list stays useful.
@@ -61,5 +63,32 @@ export function useSavedWork(limit = 5) {
     load();
   }, [load]);
 
-  return { items, loading, refresh: load };
+  /** Mark an entry done or remove it from the list. The entry itself is kept. */
+  const resolveItem = useCallback(
+    async (id: string, action: 'completed' | 'dismissed') => {
+      setItems((prev) => prev.filter((i) => i.id !== id));
+      const patch =
+        action === 'completed'
+          ? { completed_at: new Date().toISOString() }
+          : { dismissed_at: new Date().toISOString() };
+      const { error } = await (supabase as any)
+        .from('user_tool_entries')
+        .update(patch)
+        .eq('id', id);
+      if (error) {
+        console.warn('saved work update failed', error);
+        void load();
+      }
+    },
+    [load],
+  );
+
+  return {
+    items,
+    loading,
+    refresh: load,
+    markDone: (id: string) => resolveItem(id, 'completed'),
+    remove: (id: string) => resolveItem(id, 'dismissed'),
+  };
 }
+
