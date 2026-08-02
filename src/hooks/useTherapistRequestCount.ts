@@ -35,7 +35,7 @@ export function useTherapistRequestCount(): number {
         (supabase as any)
           .from('therapist_clients')
           .select('id')
-          .eq('therapist_id', user.id)
+          .eq('therapist_user_id', user.id)
           .eq('status', 'active'),
       ]);
 

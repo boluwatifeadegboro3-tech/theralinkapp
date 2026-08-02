@@ -73,7 +73,7 @@ export function SessionRequestsCard() {
     const { data: tcs } = await (supabase as any)
       .from('therapist_clients')
       .select('id, client_user_id')
-      .eq('therapist_id', user.id)
+      .eq('therapist_user_id', user.id)
       .eq('status', 'active');
     const tcRows = (tcs || []) as { id: string; client_user_id: string }[];
     let clientSessionReqs: any[] = [];
@@ -201,7 +201,7 @@ export function SessionRequestsCard() {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'client_requests', filter: `therapist_user_id=eq.${user.id}` }, debounced)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'public_session_requests', filter: `therapist_user_id=eq.${user.id}` }, debounced)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'client_invitations', filter: `therapist_user_id=eq.${user.id}` }, debounced)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'therapist_clients', filter: `therapist_id=eq.${user.id}` }, debounced)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'therapist_clients', filter: `therapist_user_id=eq.${user.id}` }, debounced)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'session_requests' }, debounced)
       .subscribe();
     return () => { clearTimeout(t); supabase.removeChannel(channel); };
