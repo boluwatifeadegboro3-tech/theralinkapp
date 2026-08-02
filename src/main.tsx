@@ -107,7 +107,7 @@ createRoot(document.getElementById("root")!).render(
 // seamless with no visible flash.
 (() => {
   const el = document.getElementById("theralink-loader");
-  const root = document.getElementById("root");
+  
   if (!el) return;
   const shownAt = (window as any).__tlLoaderShownAt ?? Date.now();
   const MIN_MS = 900;
