@@ -417,6 +417,29 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </button>
       )}
 
+      {/* Acknowledgement when several separate concerns are in play */}
+      {planSummary && !safetyMode && (
+        <div
+          className="rounded-xl px-3 py-2.5 mb-3"
+          style={{ background: 'rgba(74,124,106,0.07)', border: '1px solid rgba(74,124,106,0.16)' }}
+        >
+          <p className="text-[12.5px] leading-relaxed text-foreground/85">{planSummary}</p>
+          {concerns.length > 1 && (
+            <ul className="flex flex-wrap gap-1.5 mt-2">
+              {concerns.map((c) => (
+                <li
+                  key={c}
+                  className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px]"
+                  style={{ background: 'rgba(74,124,106,0.12)', color: '#1e3a2f' }}
+                >
+                  {c}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+
 
       {/* Progress */}
       {totalActions > 0 && !safetyMode && (
