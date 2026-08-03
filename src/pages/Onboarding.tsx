@@ -49,6 +49,7 @@ export default function Onboarding() {
   const [firstName, setFirstName] = useState('');
   const [hasTherapist, setHasTherapist] = useState<'yes' | 'no' | null>(null);
   const [inviteCode, setInviteCode] = useState('');
+  const [inviteConnected, setInviteConnected] = useState(false);
   const [inviteMode, setInviteMode] = useState<'have' | 'invite'>('have');
   const [invTherapistName, setInvTherapistName] = useState('');
   const [invTherapistEmail, setInvTherapistEmail] = useState('');
