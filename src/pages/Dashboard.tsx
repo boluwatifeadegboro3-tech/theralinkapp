@@ -27,6 +27,7 @@ import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { IntelligenceCard } from '@/components/dashboard/IntelligenceCard';
+import { AdaptiveRecommendationsCard } from '@/components/dashboard/AdaptiveRecommendationsCard';
 
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
 import { TherapistNudgeCard } from '@/components/client/TherapistNudgeCard';
