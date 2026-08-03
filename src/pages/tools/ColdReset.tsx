@@ -7,6 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { toast } from 'sonner';
+import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 
 type Option = { id: string; label: string; detail: string; seconds: number };
 
@@ -60,6 +61,7 @@ export default function ColdReset() {
         tool_type: 'cold_reset',
         entry_data: { option: selected.id, seconds: selected.seconds },
       });
+      triggerIntelligenceUpdate();
       toast.success('Logged');
     } catch {
       /* best-effort */

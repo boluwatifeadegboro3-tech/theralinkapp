@@ -11,6 +11,7 @@ import {
   type JourneyStep,
   type VariantHistory,
 } from '@/lib/dailyJourneys';
+import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 
 export type DailyPlanPhase = 'morning' | 'midday' | 'evening';
 export type DailyPlanMode = 'support' | 'arc' | 'close';
@@ -375,6 +376,7 @@ export function useDailyPlan() {
     await sb.from('daily_plans')
       .update({ reflection_text: trimmed || null, reflection_at: now })
       .eq('id', plan.id);
+    triggerIntelligenceUpdate();
   }, [plan]);
 
   const dismissSupport = useCallback(() => setSupportDismissed(true), []);

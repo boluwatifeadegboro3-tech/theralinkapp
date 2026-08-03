@@ -9,6 +9,7 @@ import { useDraftAutosave } from '@/hooks/useDraftAutosave';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { PAGE_META } from '@/config/pageMeta';
 import { rememberFromText } from '@/lib/memory';
+import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { MemoryJournalPrompts } from '@/components/journal/MemoryJournalPrompts';
 
 // No character limit on journal body — write as much as you want.
@@ -112,6 +113,7 @@ export default function JournalNewEntry() {
       titleDraft.clear();
       try { window.dispatchEvent(new CustomEvent('theralink:journal-saved')); } catch {}
       rememberFromText({ text: `${finalTitle}\n\n${trimmed}`, source_type: 'journal' });
+      triggerIntelligenceUpdate();
       toast({ title: priorCount && priorCount > 0 ? '✨ Put down. Well done.' : '✨ Nice start.' });
       navigate('/history');
     } catch (err: any) {

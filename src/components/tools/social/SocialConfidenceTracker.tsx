@@ -11,6 +11,7 @@ import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { useTranslation } from 'react-i18next';
+import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 
 type Outcome = 'done' | 'avoided' | 'partial';
 
@@ -109,6 +110,7 @@ export function SocialConfidenceTracker() {
       setNewDesc('');
       setNewDifficulty(5);
       setAddingNew(false);
+      triggerIntelligenceUpdate();
       toast.success('Challenge added');
     } else {
       toast.error('Could not save challenge');
@@ -132,6 +134,7 @@ export function SocialConfidenceTracker() {
         },
       })
       .eq('id', id);
+    if (patch.outcome) triggerIntelligenceUpdate();
     setChallenges(prev => prev.map(c => c.id === id ? { ...c, ...patch } : c));
   };
 

@@ -5,6 +5,7 @@ import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 
 const SENSES = [
   { n: 5, name: 'things you can see', hint: 'name them out loud if you can' },
@@ -31,7 +32,7 @@ export default function Ground() {
         user_id: user.id,
         tool_type: 'moment_ground_complete',
         entry_data: { source: 'ground_sequence_complete' },
-      }).then(() => {}, () => {});
+      }).then(() => triggerIntelligenceUpdate(), () => {});
     }
   }, [done, user?.id]);
 

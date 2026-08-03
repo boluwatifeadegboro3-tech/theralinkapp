@@ -2,6 +2,25 @@ import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
+export interface IntelligenceInsight {
+  id: string;
+  type: 'pattern' | 'resilience' | 'risk' | 'recommendation';
+  summary: string;
+  detail?: string;
+  route: string;
+  dismissible: boolean;
+  generated_at: string;
+  confidence: number;
+  source: string[];
+}
+
+export interface PredictiveFlags {
+  risk_of_dip: boolean;
+  risk_reason: string | null;
+  helpful_tools: string[];
+  helpful_before_routes: string[];
+}
+
 /**
  * Shared intelligence profile. One canonical read of "who this user is right
  * now" that every AI surface (Today's Focus, Thera chat, greetings, pre-session
@@ -42,6 +61,11 @@ export interface UserIntelligence {
   // Carrying snapshot at aggregation time
   carrying_snapshot: string[];
   custom_focus_snapshot: string[];
+
+  // Intelligence insights
+  recent_insights: IntelligenceInsight[];
+  dismissed_insight_ids: string[];
+  predictive_flags: PredictiveFlags;
 
   // Meta
   signal_count: number;
@@ -86,6 +110,35 @@ export function useUserIntelligence() {
     await load();
   }, [user?.id, load]);
 
+  const dismissInsight = useCallback(
+    async (insightId: string) => {
+      if (!user?.id) return;
+      const current = state.data?.dismissed_insight_ids ?? [];
+      const next = Array.from(new Set([...current, insightId]));
+      try {
+        await supabase
+          .from('user_intelligence_profile' as any)
+          .update({ dismissed_insight_ids: next } as any)
+          .eq('user_id', user.id);
+        setState((prev) =>
+          prev.data
+            ? {
+                ...prev,
+                data: {
+                  ...prev.data,
+                  dismissed_insight_ids: next,
+                  recent_insights: prev.data.recent_insights.filter((i) => i.id !== insightId),
+                },
+              }
+            : prev,
+        );
+      } catch (e) {
+        console.warn('[useUserIntelligence] dismiss failed', e);
+      }
+    },
+    [user?.id, state.data?.dismissed_insight_ids],
+  );
+
   useEffect(() => {
     void load();
   }, [load]);
@@ -115,5 +168,5 @@ export function useUserIntelligence() {
     };
   }, [user?.id]);
 
-  return { ...state, reload: load, refresh };
+  return { ...state, reload: load, refresh, dismissInsight };
 }

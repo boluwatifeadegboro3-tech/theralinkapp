@@ -9,6 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
 import { format } from 'date-fns';
 import { useTranslation } from 'react-i18next';
+import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 
 type Stage =
   | 'pre-contemplation'
@@ -154,6 +155,7 @@ export function ChangeReadinessWorksheet() {
           created_at: data.created_at,
         }, ...prev]);
       }
+      triggerIntelligenceUpdate();
       toast.success('Worksheet saved');
       setTransition('');
       setStage(null);
