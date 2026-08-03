@@ -4,6 +4,7 @@ import { ArrowRight, Sparkles, LifeBuoy } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 
 interface MomentReflectionProps {
   momentId: string;
@@ -44,6 +45,7 @@ export function MomentReflection({
           tool_type: `moment_${momentId}`,
           entry_data: { mood_after: answer, source: 'moment_reflection' } as any,
         });
+        triggerIntelligenceUpdate();
       } catch {/* silent */}
     }
     setSubmitting(false);
