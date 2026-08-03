@@ -297,19 +297,39 @@ export function TherapistApplicationsTab() {
       // Fetch profiles for each application
       if (apps && apps.length > 0) {
         const userIds = apps.map(a => a.user_id);
-        const { data: profiles } = await supabase
-          .from('profiles')
-          .select('id, email, nickname')
-          .in('id', userIds);
+        const EXTRA_COLS = [
+          'licensing_body', 'license_number', 'years_licensed', 'accreditation_body', 'accreditation_number',
+          'public_qualifications', 'therapist_modalities', 'therapist_how_i_work', 'therapist_fees_note',
+          'public_fee_amount', 'public_fee_currency', 'public_sliding_scale', 'public_availability',
+          'availability_summary', 'typical_availability', 'evening_weekend_availability',
+          'public_session_format', 'public_languages', 'therapist_bio', 'public_bio',
+        ].join(', ');
 
-        const profileMap = new Map(profiles?.map(p => [p.id, p]) || []);
-        
-        const enrichedApps = apps.map(app => ({
-          ...app,
-          profile: profileMap.get(app.user_id),
-        }));
+        const [{ data: profiles }, { data: credentials }] = await Promise.all([
+          supabase.from('profiles').select(`id, email, nickname, ${EXTRA_COLS}`).in('id', userIds),
+          supabase
+            .from('therapist_credentials')
+            .select('therapist_user_id, status, reviewed_at, submitted_at, document_urls, additional_certifications, insurance_provider')
+            .in('therapist_user_id', userIds),
+        ]);
+
+        const profileMap = new Map((profiles as any[])?.map((p: any) => [p.id, p]) || []);
+        const credentialMap = new Map(
+          (credentials as any[])?.map((c: any) => [c.therapist_user_id, c as ApplicantCredential]) || [],
+        );
+
+        const enrichedApps = apps.map(app => {
+          const p: any = profileMap.get(app.user_id);
+          return {
+            ...app,
+            profile: p ? { email: p.email, nickname: p.nickname } : undefined,
+            extras: (p ?? null) as ApplicantProfileExtras | null,
+            credential: credentialMap.get(app.user_id) ?? null,
+          };
+        });
 
         setApplications(enrichedApps as Application[]);
+
       } else {
         setApplications([]);
       }
