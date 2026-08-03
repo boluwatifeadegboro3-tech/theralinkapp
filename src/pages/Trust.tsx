@@ -97,7 +97,7 @@ export default function Trust() {
             >
               <CardContent className="p-6 flex flex-col h-full gap-3">
                 <div className="flex items-center gap-2">
-                  <span aria-hidden className="text-lg">{c.emoji}</span>
+                  <c.icon aria-hidden className="h-5 w-5 text-primary" />
                   <h2 className="text-lg font-medium text-foreground">{c.title}</h2>
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed flex-1">{c.body}</p>
