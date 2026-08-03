@@ -67,18 +67,38 @@ export function Footer() {
             <div className={labelClass}>{t('footer.colLegal', 'Legal')}</div>
             <ul className="space-y-3">
               <li>
+                <Link to="/trust" className={linkClass}>
+                  Trust Centre
+                </Link>
+              </li>
+              <li>
+                <Link to="/security-privacy" className={linkClass}>
+                  Security &amp; Privacy
+                </Link>
+              </li>
+              <li>
+                <Link to="/clinical-evidence" className={linkClass}>
+                  Clinical Evidence
+                </Link>
+              </li>
+              <li>
+                <Link to="/ai-transparency" className={linkClass}>
+                  AI Transparency
+                </Link>
+              </li>
+              <li>
                 <Link to="/privacy-policy" className={linkClass}>
                   {t('footer.linkPrivacyPolicy', 'Privacy Policy')}
                 </Link>
               </li>
               <li>
-                <Link to="/terms" className={linkClass}>
-                  {t('footer.linkTerms', 'Terms of Use')}
+                <Link to="/dpa" className={linkClass}>
+                  {t('footer.linkGdpr', 'GDPR Statement')}
                 </Link>
               </li>
               <li>
-                <Link to="/trust" className={linkClass}>
-                  Trust &amp; Security
+                <Link to="/terms" className={linkClass}>
+                  {t('footer.linkTerms', 'Terms of Use')}
                 </Link>
               </li>
               <li>
@@ -91,12 +111,8 @@ export function Footer() {
                   Incident Response
                 </Link>
               </li>
-              <li>
-                <Link to="/dpa" className={linkClass}>
-                  {t('footer.linkGdpr', 'GDPR Statement')}
-                </Link>
-              </li>
             </ul>
+
           </div>
         </div>
 
