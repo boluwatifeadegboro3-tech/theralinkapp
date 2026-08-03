@@ -71,6 +71,11 @@ export default function Growth() {
   });
 
   const { data, isLoading } = useJourneyData();
+  const { data: intelligence, loading: intelLoading } = useUserIntelligence();
+  const flags = intelligence?.predictive_flags;
+  const riskOfDip = flags?.risk_of_dip ?? false;
+  const helpfulTools = flags?.helpful_tools ?? [];
+  const helpfulRoutes = flags?.helpful_before_routes ?? [];
 
   return (
     <div
