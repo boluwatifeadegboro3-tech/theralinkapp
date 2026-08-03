@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { format } from 'date-fns';
-import { ArrowDownRight, ArrowUpRight, Minus, Lock, Sparkles, Info, Quote } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Minus, Lock, Sparkles, Info, Quote, ShieldAlert, ArrowRight } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useJourneyData } from '@/hooks/useJourneyData';
+import { useUserIntelligence } from '@/hooks/useUserIntelligence';
 import { WellbeingWheel } from '@/components/growth/WellbeingWheel';
 
 const FOREST_DEEP = '#2d4a3e';
