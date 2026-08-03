@@ -389,7 +389,7 @@ export default function CheckIn() {
               className="w-full text-left p-5 rounded-xl border border-card-border bg-card hover:border-primary/40 hover:shadow-sm transition-all"
             >
               <div className="font-medium text-foreground mb-1">Quick check in</div>
-              <div className="text-sm text-muted-foreground">Just place your mood. Ten seconds.</div>
+              <div className="text-sm text-muted-foreground">Mood, feelings, body, energy and sleep. All tapping, no writing.</div>
             </button>
             <button
               onClick={() => { setMode('guided'); setStep('open'); }}
