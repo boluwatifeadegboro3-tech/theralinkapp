@@ -257,16 +257,36 @@ export default function Onboarding() {
               : 'You are now connected with your therapist.',
           });
         } else {
-          toast({
-            title: result.reason === 'email_mismatch'
-              ? 'That invite was sent to a different email'
-              : "We couldn't match that code",
-            description: result.reason === 'email_mismatch'
-              ? 'Ask your therapist to resend the invite to this email address.'
-              : 'Check it, or ask your therapist to resend the invite. You can also paste it later in Settings.',
-            variant: 'destructive',
-          });
+          const messages: Record<string, { title: string; description: string }> = {
+            email_mismatch: {
+              title: 'That invite was sent to a different email',
+              description: 'Ask your therapist to resend the invite to this email address.',
+            },
+            expired: {
+              title: 'That invitation has expired',
+              description: 'Ask your therapist to send you a new invite link or code.',
+            },
+            accepted: {
+              title: 'That invitation was already used',
+              description: 'If you are not connected yet, ask your therapist to send a new invite.',
+            },
+            revoked: {
+              title: 'That invitation was withdrawn',
+              description: 'Ask your therapist to send you a new invite link or code.',
+            },
+            inviter_not_verified_therapist: {
+              title: 'That therapist is not verified yet',
+              description: 'Their account is still being reviewed. You can connect once it is approved.',
+            },
+          };
+          const fallback = {
+            title: "We couldn't match that code",
+            description: 'Check it, or ask your therapist to resend the invite. You can also paste it later in Settings.',
+          };
+          const msg = (result.reason && messages[result.reason]) || fallback;
+          toast({ ...msg, variant: 'destructive' });
         }
+
       }
 
 
