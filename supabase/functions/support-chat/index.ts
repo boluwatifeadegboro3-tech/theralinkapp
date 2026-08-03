@@ -388,7 +388,8 @@ serve(async (req) => {
       const intelligence = intelligenceResult.data as any;
 
       // Shared intelligence profile — one canonical snapshot for Thera to
-      // reference (mood/stress/sleep trends, dominant tags, unused strategies).
+      // reference (mood/stress/sleep trends, dominant tags, unused strategies,
+      // and recent generated insights).
       if (intelligence) {
         const parts: string[] = [];
         if (intelligence.mood_trend_14d && intelligence.mood_trend_14d !== 'stable') {
@@ -413,6 +414,18 @@ serve(async (req) => {
         }
         if (parts.length > 0) {
           userContext += `\n\n## Shared Intelligence Snapshot (reference gently, never recite)\n- ${parts.join('\n- ')}`;
+        }
+
+        // Highest-confidence insight to weave in as a soft observation.
+        const insights = (intelligence.recent_insights ?? []) as any[];
+        const topInsight = insights
+          .filter((i) => i.type === 'risk' || i.type === 'pattern' || i.type === 'recommendation')
+          .sort((a, b) => (b.confidence ?? 0) - (a.confidence ?? 0))[0];
+        if (topInsight) {
+          userContext += `\n\n## One current observation (use only if it fits naturally)\n${topInsight.summary}`;
+          if (topInsight.route) {
+            userContext += ` If you suggest an action, prefer the route "${topInsight.route}".`;
+          }
         }
       }
 
