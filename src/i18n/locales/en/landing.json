@@ -173,15 +173,15 @@
     "steps": {
       "1": {
         "title": "Check in when you need to",
-        "body": "Two-minute mood and feeling check ins, whenever something comes up."
+        "body": "A two-minute check in whenever something comes up. No writing required."
       },
       "2": {
-        "title": "Reflect in your own words",
-        "body": "A private space to put down what's hard, what's helped, what you noticed."
+        "title": "Get a plan for today",
+        "body": "Theralink turns what you're carrying into a few small, doable steps for the day you're actually having."
       },
       "3": {
-        "title": "Carry it into your next session",
-        "body": "If you have a therapist on Theralink, what you share gives them gentle context. If not, it's still yours to keep."
+        "title": "See what's changing",
+        "body": "Patterns, progress and words for it. Yours to keep, and yours to share with anyone you choose."
       }
     }
   },
