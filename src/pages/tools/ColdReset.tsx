@@ -60,6 +60,7 @@ export default function ColdReset() {
         tool_type: 'cold_reset',
         entry_data: { option: selected.id, seconds: selected.seconds },
       });
+      triggerIntelligenceUpdate();
       toast.success('Logged');
     } catch {
       /* best-effort */
