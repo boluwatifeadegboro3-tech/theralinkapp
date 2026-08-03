@@ -47,3 +47,4 @@ export { SectionHeader } from './SectionHeader';
 export { MoodQuickCard } from './MoodQuickCard';
 export { FocusAreasMiniCard } from './FocusAreasMiniCard';
 export { RecentCheckinsMiniCard } from './RecentCheckinsMiniCard';
+export { IntelligenceCard } from './IntelligenceCard';
