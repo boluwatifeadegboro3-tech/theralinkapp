@@ -404,6 +404,14 @@ export default function Profile() {
                 </CollapsibleSection>
                 </div>
 
+                {/* Connect to a therapist. collapsible */}
+                <CollapsibleSection
+                  title="Connect to a therapist"
+                  icon={<span className="h-5 w-5 text-primary">🤝</span>}
+                >
+                  <ConnectTherapistCard />
+                </CollapsibleSection>
+
                 {/* How we speak to you. collapsible */}
                 <CollapsibleSection
                   title="How we speak to you"
