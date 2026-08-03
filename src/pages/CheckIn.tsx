@@ -22,6 +22,15 @@ import { CrisisSupportDialog } from '@/components/shared/CrisisSupportDialog';
 
 
 const MOOD_WORDS = ['Heavy', 'Low', 'Tender', 'Mixed', 'Okay', 'Steady', 'Light'];
+
+/** Tap-only vocabulary for the quick check in. No typing required anywhere. */
+const QUICK_FEELINGS = [
+  'Anxious', 'Low', 'Flat', 'Angry', 'Overwhelmed', 'Restless',
+  'Lonely', 'Numb', 'Tearful', 'Calm', 'Hopeful', 'Steady',
+];
+const QUICK_BODY = ['Tense', 'Tired', 'Heavy', 'Jittery', 'Achy', 'Settled'];
+const SCALE_LABELS = ['Very low', 'Low', 'Okay', 'Good', 'Great'];
+const INTENSITY_LABELS = ['Quiet', 'Murmuring', 'Busy', 'Loud', 'Deafening'];
 const MAX_FREE = 2000;
 const MAX_PROMPT = 1000;
 const MAX_HELPED = 500;
@@ -65,6 +74,9 @@ export default function CheckIn() {
   const [sleepQuality, setSleepQuality] = useState<number | null>(null);
   const [energyLevel, setEnergyLevel] = useState<number | null>(null);
   const [needType, setNeedType] = useState<NeedType | null>(null);
+  const [quickFeelings, setQuickFeelings] = useState<string[]>([]);
+  const [quickBody, setQuickBody] = useState<string | null>(null);
+  const [quickIntensity, setQuickIntensity] = useState<number | null>(null);
 
   const [submitting, setSubmitting] = useState(false);
   const [showCrisis, setShowCrisis] = useState(false);
@@ -200,8 +212,13 @@ export default function CheckIn() {
     if (!user || submitting) return;
     setSubmitting(true);
     try {
-      const mood_int = mode === 'guided' && moodSet ? gradientToMood(moodGradient) : 5;
-      const stress_int = mode === 'guided' ? intensity : 5;
+      const mood_int = mode !== 'dump' && moodSet ? gradientToMood(moodGradient) : 5;
+      const stress_int =
+        mode === 'guided'
+          ? intensity
+          : mode === 'quick' && quickIntensity != null
+            ? Math.max(1, Math.min(10, quickIntensity * 2))
+            : 5;
       const shareFlags = sharingToFlags(sharing);
       // Crisis entries always surface to the therapist regardless of the client's sharing pick,
       // so risk_flags reach them on their next review.
@@ -223,7 +240,13 @@ export default function CheckIn() {
           : null,
         // legacy compat
         reflection_text: (freeText || promptResponse || helpedResponse).slice(0, 500) || null,
-        feeling_tags: needType ? [needType] : [],
+        feeling_tags:
+          mode === 'quick'
+            ? [
+                ...quickFeelings.map((f) => f.toLowerCase()),
+                ...(quickBody ? [`body_${quickBody.toLowerCase()}`] : []),
+              ]
+            : needType ? [needType] : [],
         is_shared_with_therapist: effectiveShare.is_shared_with_therapist,
         session_summary_include: effectiveShare.session_summary_include,
         sleep_quality_int: sleepQuality,
@@ -366,7 +389,7 @@ export default function CheckIn() {
               className="w-full text-left p-5 rounded-xl border border-card-border bg-card hover:border-primary/40 hover:shadow-sm transition-all"
             >
               <div className="font-medium text-foreground mb-1">Quick check in</div>
-              <div className="text-sm text-muted-foreground">Just place your mood. Ten seconds.</div>
+              <div className="text-sm text-muted-foreground">Mood, feelings, body, energy and sleep. All tapping, no writing.</div>
             </button>
             <button
               onClick={() => { setMode('guided'); setStep('open'); }}
@@ -392,24 +415,84 @@ export default function CheckIn() {
           >
             <ArrowLeft className="h-4 w-4" /> Back
           </button>
-          <h1 className="text-2xl md:text-3xl font-medium text-foreground mb-8">Where are you right now?</h1>
+          <h1 className="text-2xl md:text-3xl font-medium text-foreground mb-2">Where are you right now?</h1>
+          <p className="text-sm text-muted-foreground mb-8">Tap only. Nothing here needs writing.</p>
+
           <MoodGradient
             value={moodGradient}
             touched={moodSet}
             onChange={(v) => { setMoodGradient(v); setMoodSet(true); }}
           />
-          <Button
-            onClick={() => completeAndSave()}
-            disabled={submitting || !moodSet}
-            className="w-full mt-10"
-          >
-            {submitting ? 'Saving…' : 'Save'} <Check className="h-4 w-4 ml-1" />
-          </Button>
+
+          <div className="mt-10 space-y-8">
+            <TapGroup
+              label="What's here?"
+              hint="Pick up to three."
+              options={QUICK_FEELINGS}
+              selected={quickFeelings}
+              onToggle={(v) =>
+                setQuickFeelings((prev) =>
+                  prev.includes(v)
+                    ? prev.filter((x) => x !== v)
+                    : prev.length >= 3 ? prev : [...prev, v],
+                )
+              }
+            />
+
+            <TapGroup
+              label="Your body"
+              options={QUICK_BODY}
+              selected={quickBody ? [quickBody] : []}
+              onToggle={(v) => setQuickBody((prev) => (prev === v ? null : v))}
+            />
+
+            <TapScale
+              label="Energy"
+              options={SCALE_LABELS}
+              value={energyLevel}
+              onChange={(v) => setEnergyLevel((prev) => (prev === v ? null : v))}
+            />
+
+            <TapScale
+              label="Last night's sleep"
+              options={SCALE_LABELS}
+              value={sleepQuality}
+              onChange={(v) => setSleepQuality((prev) => (prev === v ? null : v))}
+            />
+
+            <TapScale
+              label="How loud is it in your head?"
+              options={INTENSITY_LABELS}
+              value={quickIntensity}
+              onChange={(v) => setQuickIntensity((prev) => (prev === v ? null : v))}
+            />
+          </div>
+
+          <div className="mt-10 space-y-3">
+            <EntrySharingControl
+              value={sharing}
+              onChange={setSharing}
+              therapistConnected={therapistConnected}
+            />
+            <Button
+              onClick={() => completeAndSave()}
+              disabled={submitting || !moodSet}
+              className="w-full"
+            >
+              {submitting ? 'Saving…' : 'Save check in'} <Check className="h-4 w-4 ml-1" />
+            </Button>
+            {!moodSet && (
+              <p className="text-center text-xs text-muted-foreground">
+                Place your mood above to save.
+              </p>
+            )}
+          </div>
         </div>
         {renderCrisisModal()}
       </div>
     );
   }
+
 
   // ── GUIDED ───────────────────────────────────────────────────────────────
   return (
@@ -836,5 +919,80 @@ function MoodGradient({
         </p>
       </div>
     </div>
+  );
+}
+
+function TapGroup({
+  label, hint, options, selected, onToggle,
+}: {
+  label: string;
+  hint?: string;
+  options: readonly string[];
+  selected: string[];
+  onToggle: (value: string) => void;
+}) {
+  return (
+    <section>
+      <div className="flex items-baseline justify-between mb-3">
+        <p className="text-sm font-medium text-foreground">{label}</p>
+        {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        {options.map((o) => {
+          const active = selected.includes(o);
+          return (
+            <button
+              key={o}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onToggle(o)}
+              className={`px-3.5 py-2 rounded-full text-sm border transition-colors ${
+                active
+                  ? 'bg-primary text-primary-foreground border-primary'
+                  : 'bg-card text-foreground border-card-border hover:border-primary/40'
+              }`}
+            >
+              {o}
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function TapScale({
+  label, options, value, onChange,
+}: {
+  label: string;
+  options: readonly string[];
+  value: number | null;
+  onChange: (value: number) => void;
+}) {
+  return (
+    <section>
+      <p className="text-sm font-medium text-foreground mb-3">{label}</p>
+      <div className="grid grid-cols-5 gap-1.5">
+        {options.map((o, i) => {
+          const score = i + 1;
+          const active = value === score;
+          return (
+            <button
+              key={o}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onChange(score)}
+              className={`py-2.5 px-1 rounded-xl text-[11px] leading-tight border transition-colors ${
+                active
+                  ? 'bg-primary text-primary-foreground border-primary'
+                  : 'bg-card text-muted-foreground border-card-border hover:border-primary/40'
+              }`}
+            >
+              {o}
+            </button>
+          );
+        })}
+      </div>
+    </section>
   );
 }

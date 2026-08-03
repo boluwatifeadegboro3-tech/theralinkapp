@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves } from 'lucide-react';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { fireMilestone } from '@/lib/milestones';
+import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
 
 /**
  * MomentsGrid — the new spine of the between sessions experience.
@@ -51,8 +52,14 @@ interface MomentsGridProps {
 export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridProps = {}) {
   const navigate = useNavigate();
   const { ids } = useFocusAreas();
+  const { recordUse, sortByUse } = useAdaptiveOrder('moments');
   const excludeSet = new Set(exclude || []);
-  const moments = orderForFocus(ids).filter((m) => !excludeSet.has(m.id));
+  // Focus areas set the baseline order; real usage then pulls the moments this
+  // person actually reaches for to the front.
+  const moments = sortByUse(
+    orderForFocus(ids).filter((m) => !excludeSet.has(m.id)),
+    (m) => m.id,
+  );
   const visible = typeof limit === 'number' ? moments.slice(0, limit) : moments;
 
 
@@ -72,6 +79,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridP
               key={m.id}
               type="button"
               onClick={() => {
+                recordUse(m.id);
                 void fireMilestone('first_moment');
                 navigate(`${m.to}${m.to.includes('?') ? '&' : '?'}from=moment_${m.id}`);
               }}
