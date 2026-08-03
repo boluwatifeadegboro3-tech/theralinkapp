@@ -86,6 +86,9 @@ const TherapistAgreement = lazy(() => import("./pages/TherapistAgreement"));
 const AcceptableUsePolicy = lazy(() => import("./pages/AcceptableUsePolicy"));
 const Founder = lazy(() => import("./pages/Founder"));
 const Trust = lazy(() => import("./pages/Trust"));
+const SecurityPrivacy = lazy(() => import("./pages/SecurityPrivacy"));
+const ClinicalEvidence = lazy(() => import("./pages/ClinicalEvidence"));
+const SecurityFAQ = lazy(() => import("./pages/SecurityFAQ"));
 const IncidentResponse = lazy(() => import("./pages/IncidentResponse"));
 const DPIA = lazy(() => import("./pages/DPIA"));
 const Library = lazy(() => import("./pages/Library"));
@@ -255,6 +258,9 @@ const router = createBrowserRouter(
         { path: "/acceptable-use", element: <AcceptableUsePolicy /> },
         { path: "/founder", element: <Founder /> },
         { path: "/trust", element: <Trust /> },
+        { path: "/security-privacy", element: <SecurityPrivacy /> },
+        { path: "/clinical-evidence", element: <ClinicalEvidence /> },
+        { path: "/security-faq", element: <SecurityFAQ /> },
         { path: "/security/incident-response", element: <IncidentResponse /> },
         { path: "/incident-response", element: <IncidentResponse /> },
         { path: "/dpia", element: <DPIA /> },
