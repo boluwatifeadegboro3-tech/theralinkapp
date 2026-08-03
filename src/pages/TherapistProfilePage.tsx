@@ -384,47 +384,100 @@ export default function TherapistProfilePage() {
               </CardContent>
             </Card>
 
-            {/* INTRO VIDEO */}
-            {t.intro_video_url && (
-              <SectionCard title="Introduction" icon={PlayCircle}>
-                <IntroVideo url={t.intro_video_url} />
+            {/* 2. ABOUT */}
+            {(t.public_bio || t.intro_video_url) && (
+              <SectionCard title={`About ${displayName.split(' ')[0]}`} icon={Heart}>
+                {t.public_bio && (
+                  <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
+                    {t.public_bio}
+                  </p>
+                )}
+                {t.intro_video_url && (
+                  <div className="pt-2">
+                    <div className="text-xs text-muted-foreground mb-2 inline-flex items-center gap-1.5">
+                      <PlayCircle className="h-3.5 w-3.5 text-primary" /> Short introduction
+                    </div>
+                    <IntroVideo url={t.intro_video_url} />
+                  </div>
+                )}
               </SectionCard>
             )}
 
-            {/* ABOUT */}
-            {t.public_bio && (
-              <SectionCard title="About" icon={undefined}>
-                <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
-                  {t.public_bio}
-                </p>
-              </SectionCard>
-            )}
-
-            {/* AREAS OF EXPERTISE */}
-            {focusAreas.length > 0 && (
-              <SectionCard title="Areas of expertise" icon={Heart}>
+            {/* 3. AREAS I CAN HELP WITH */}
+            {(focusAreas.length > 0 || clientTypes.length > 0 || goodFit.length > 0) && (
+              <SectionCard title="Areas I can help with" icon={Sparkles}>
                 <TagRow items={focusAreas} variant="secondary" />
+                {clientTypes.length > 0 && (
+                  <div className="pt-1">
+                    <div className="text-xs text-muted-foreground mb-1.5 inline-flex items-center gap-1.5">
+                      <Users className="h-3.5 w-3.5" /> Who I work with
+                    </div>
+                    <TagRow items={clientTypes} variant="outline" />
+                  </div>
+                )}
+                {goodFit.length > 0 && (
+                  <div className="pt-2">
+                    <div className="text-xs text-muted-foreground mb-1.5">You may be a good fit if…</div>
+                    <ul className="space-y-2">
+                      {goodFit.map((line) => (
+                        <li key={line} className="text-sm text-foreground flex items-start gap-2">
+                          <Check className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+                          <span>{line}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </SectionCard>
             )}
 
-            {/* THERAPY APPROACHES */}
-            {modalities.length > 0 && (
-              <SectionCard title="Therapy approaches" icon={Sparkles}>
-                <TagRow items={modalities} variant="outline" />
+            {/* 4. HOW I WORK */}
+            {(t.therapist_how_i_work || modalities.length > 0 || styleWords.length > 0 || t.public_what_to_expect) && (
+              <SectionCard title="How I work" icon={MessageSquare}>
+                {t.therapist_how_i_work && (
+                  <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
+                    {t.therapist_how_i_work}
+                  </p>
+                )}
+                {modalities.length > 0 && (
+                  <div className="pt-1">
+                    <div className="text-xs text-muted-foreground mb-1.5">Approaches I draw on</div>
+                    <TagRow items={modalities} variant="outline" />
+                  </div>
+                )}
+                {styleWords.length > 0 && (
+                  <div className="pt-1">
+                    <div className="text-xs text-muted-foreground mb-1.5">My style</div>
+                    <TagRow items={styleWords} variant="secondary" />
+                  </div>
+                )}
+                {t.public_what_to_expect && (
+                  <div className="rounded-lg border-l-2 border-primary bg-muted/40 px-4 py-3 mt-2">
+                    <div className="text-xs font-medium text-foreground mb-1">What to expect</div>
+                    <p className="text-sm text-foreground whitespace-pre-line leading-relaxed">
+                      {t.public_what_to_expect}
+                    </p>
+                  </div>
+                )}
               </SectionCard>
             )}
 
-            {/* WHO I WORK WITH */}
-            {clientTypes.length > 0 && (
-              <SectionCard title="Who I work with" icon={Users}>
-                <TagRow items={clientTypes} variant="secondary" />
-              </SectionCard>
-            )}
-
-            {/* QUALIFICATIONS */}
-            {qualifications.length > 0 && (
-              <SectionCard title="Qualifications" icon={GraduationCap}>
-                <ul className="space-y-1.5">
+            {/* 5. CREDENTIALS */}
+            <SectionCard title="Credentials" icon={GraduationCap}>
+              <div className="grid gap-3 sm:grid-cols-2 text-sm">
+                <div className="flex items-center gap-2">
+                  {verified ? <Check className="h-4 w-4 text-success" /> : <Clock className="h-4 w-4 text-muted-foreground" />}
+                  <span>{verified ? 'Credentials verified by Theralink' : 'Verification in progress'}</span>
+                </div>
+                {t.public_years_experience ? (
+                  <div className="flex items-center gap-2"><Award className="h-4 w-4 text-primary" /><span>{t.public_years_experience}+ years of experience</span></div>
+                ) : null}
+                {t.accreditation_body ? (
+                  <div className="flex items-center gap-2"><Shield className="h-4 w-4 text-primary" /><span>Registered with {t.accreditation_body}{t.accreditation_number ? ` · ${t.accreditation_number}` : ''}</span></div>
+                ) : null}
+              </div>
+              {qualifications.length > 0 && (
+                <ul className="space-y-1.5 pt-2">
                   {qualifications.map((q) => (
                     <li key={q} className="text-sm text-foreground flex items-start gap-2">
                       <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
@@ -432,88 +485,42 @@ export default function TherapistProfilePage() {
                     </li>
                   ))}
                 </ul>
-              </SectionCard>
-            )}
+              )}
+            </SectionCard>
 
-            {/* WHAT TO EXPECT */}
-            {t.public_what_to_expect && (
-              <SectionCard title="What to expect" icon={MessageSquare}>
-                <div className="rounded-lg border-l-2 border-primary bg-muted/40 px-4 py-3">
-                  <p className="text-sm text-foreground whitespace-pre-line leading-relaxed">
-                    {t.public_what_to_expect}
-                  </p>
-                </div>
-              </SectionCard>
-            )}
-
-            {/* HOW I WORK */}
-            {t.therapist_how_i_work && (
-              <SectionCard title="How I work" icon={Sparkles}>
-                <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
-                  {t.therapist_how_i_work}
-                </p>
-              </SectionCard>
-            )}
-
-            {/* FEES */}
-            {(t.therapist_hourly_rate || t.therapist_fees_note) && (
-              <SectionCard title="Fees" icon={DollarSign}>
-                <div className="space-y-2 text-sm text-foreground">
-                  {t.therapist_hourly_rate ? (
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-lg font-semibold text-primary">
-                        {formatRate(t.therapist_hourly_rate, t.therapist_currency ?? undefined)}
-                      </span>
-                      <span className="text-xs text-muted-foreground">per session</span>
-                    </div>
-                  ) : null}
-                  {t.therapist_fees_note ? (
-                    <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed">
-                      {t.therapist_fees_note}
-                    </p>
-                  ) : null}
-                </div>
-              </SectionCard>
-            )}
-
-
-            {/* THERAPEUTIC STYLE */}
-            {styleWords.length > 0 && (
-              <SectionCard title="My therapeutic style" icon={Sparkles}>
-                <TagRow items={styleWords} variant="outline" />
-              </SectionCard>
-            )}
-
-            {/* GOOD FIT IF */}
-            {goodFit.length > 0 && (
-              <SectionCard title="You may be a good fit if…" icon={Check}>
-                <ul className="space-y-2">
-                  {goodFit.map((line) => (
-                    <li key={line} className="text-sm text-foreground flex items-start gap-2">
-                      <Check className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-                      <span>{line}</span>
-                    </li>
-                  ))}
-                </ul>
-              </SectionCard>
-            )}
-
-            {/* SESSION INFO */}
-            <SectionCard title="Session information" icon={CalendarDays}>
+            {/* 6. PRACTICAL INFORMATION */}
+            <SectionCard title="Practical information" icon={CalendarDays}>
               <div className="grid gap-3 sm:grid-cols-2 text-sm">
+                {t.therapist_hourly_rate ? (
+                  <div>
+                    <span className="text-muted-foreground">Fee</span>
+                    <div className="font-medium text-primary">
+                      {formatRate(t.therapist_hourly_rate, t.therapist_currency ?? undefined)} <span className="text-xs font-normal text-muted-foreground">per session</span>
+                    </div>
+                  </div>
+                ) : null}
                 {t.session_length_minutes ? (
                   <div><span className="text-muted-foreground">Session length</span><div className="font-medium">{t.session_length_minutes} minutes</div></div>
-                ) : null}
-                {t.timezone ? (
-                  <div><span className="text-muted-foreground">Time zone</span><div className="font-medium">{t.timezone}</div></div>
                 ) : null}
                 {sessionFormats.length > 0 ? (
                   <div><span className="text-muted-foreground">Formats</span><div className="font-medium">{sessionFormats.join(', ')}</div></div>
                 ) : null}
+                {t.timezone ? (
+                  <div><span className="text-muted-foreground">Time zone</span><div className="font-medium">{t.timezone}</div></div>
+                ) : null}
                 {t.response_time_hours ? (
                   <div><span className="text-muted-foreground">Response time</span><div className="font-medium"><ResponseTimeText hours={t.response_time_hours} /></div></div>
                 ) : null}
+                {languages.length > 0 ? (
+                  <div><span className="text-muted-foreground">Languages</span><div className="font-medium">{languages.join(', ')}</div></div>
+                ) : null}
               </div>
+
+              {t.therapist_fees_note && (
+                <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed pt-1">
+                  {t.therapist_fees_note}
+                </p>
+              )}
 
               {(acceptedCountries.length > 0 || t.client_location_note) && (
                 <div className="mt-4 rounded-lg border border-border bg-muted/30 p-3">
@@ -561,39 +568,28 @@ export default function TherapistProfilePage() {
               )}
             </SectionCard>
 
-            {/* LANGUAGES */}
-            {languages.length > 0 && (
-              <SectionCard title="Languages" icon={LanguagesIcon}>
-                <TagRow items={languages} variant="outline" />
+            {/* 7. INCLUSIVITY & SPECIALIST BADGES */}
+            {(t.lgbtq_affirming || clientTypes.length > 0 || languages.length > 1) && (
+              <SectionCard title="Inclusivity & specialisms" icon={Shield}>
+                <div className="flex flex-wrap items-center gap-2">
+                  {t.lgbtq_affirming && <LgbtqAffirmingBadge />}
+                  {languages.length > 1 && (
+                    <Badge variant="outline" className="rounded-full font-normal gap-1">
+                      <LanguagesIcon className="h-3 w-3" /> Works in {languages.length} languages
+                    </Badge>
+                  )}
+                  {clientTypes.map((c) => (
+                    <Badge key={c} variant="secondary" className="rounded-full font-normal">{c}</Badge>
+                  ))}
+                </div>
               </SectionCard>
             )}
-
-            {/* TRUST INDICATORS */}
-            <SectionCard title="Trust & credentials" icon={Shield}>
-              <div className="grid gap-3 sm:grid-cols-2 text-sm">
-                <div className="flex items-center gap-2">
-                  {verified ? <Check className="h-4 w-4 text-success" /> : <Clock className="h-4 w-4 text-muted-foreground" />}
-                  <span>{verified ? 'Credentials verified by Theralink' : 'Verification in progress'}</span>
-                </div>
-                {t.public_years_experience ? (
-                  <div className="flex items-center gap-2"><Award className="h-4 w-4 text-primary" /><span>{t.public_years_experience}+ years of experience</span></div>
-                ) : null}
-                {t.accreditation_body ? (
-                  <div className="flex items-center gap-2"><Shield className="h-4 w-4 text-primary" /><span>Registered with {t.accreditation_body}{t.accreditation_number ? ` · ${t.accreditation_number}` : ''}</span></div>
-                ) : null}
-                {t.response_time_hours ? (
-                  <div className="flex items-center gap-2"><Clock className="h-4 w-4 text-primary" /><span><ResponseTimeText hours={t.response_time_hours} /></span></div>
-                ) : null}
-              </div>
-              {/* reserved: reviews */}
-              {/* reserved: sessions completed */}
-              {/* reserved: clients helped */}
-            </SectionCard>
 
             {/* CLIENT REVIEWS */}
             <SectionCard title="Client reviews" icon={MessageSquare}>
               <TherapistReviews therapistId={t.id} />
             </SectionCard>
+
 
 
             {/* Mobile request block */}
