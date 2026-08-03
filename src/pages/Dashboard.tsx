@@ -25,6 +25,7 @@ import { BetweenSessionGrid } from '@/components/dashboard/BetweenSessionGrid';
 import { SavedPathCard } from '@/components/dashboard/SavedPathCard';
 import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
+import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { IntelligenceCard } from '@/components/dashboard/IntelligenceCard';
 
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
