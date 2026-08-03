@@ -746,9 +746,9 @@ export default function TherapistOnboarding() {
                       >Add</Button>
                     </div>
                   </Field>
-                  <Field label="Specialties & focus areas *" hint={`${focusAreas.length} selected · at least 1 required`}>
+                  <Field label="Specialties & focus areas *" hint={`${focusAreas.length} selected · at least 1 required. Add your own if it isn't listed.`}>
                     <div className="flex flex-wrap gap-1.5">
-                      {FOCUS_AREA_OPTIONS.map((fa) => {
+                      {Array.from(new Set([...FOCUS_AREA_OPTIONS, ...focusAreas])).map((fa) => {
                         const on = focusAreas.includes(fa);
                         return (
                           <button
@@ -762,6 +762,17 @@ export default function TherapistOnboarding() {
                           >{fa}</button>
                         );
                       })}
+                    </div>
+                    <div className="flex gap-2 mt-2">
+                      <Input
+                        value={focusAreaInput}
+                        onChange={(e) => setFocusAreaInput(e.target.value)}
+                        placeholder="Add your own focus area…"
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') { e.preventDefault(); addCustomFocusArea(); }
+                        }}
+                      />
+                      <Button type="button" variant="outline" onClick={addCustomFocusArea} disabled={!focusAreaInput.trim()}>Add</Button>
                     </div>
                   </Field>
                   <Field label="Session fee" hint="Optional.">
