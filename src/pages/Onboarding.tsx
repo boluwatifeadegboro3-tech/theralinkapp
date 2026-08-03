@@ -453,28 +453,39 @@ export default function Onboarding() {
                       onClick={async () => {
                         setInvSending(true);
                         try {
-                          const { error } = await supabase.functions.invoke('send-client-therapist-invite', {
-                            body: {
-                              therapistName: invTherapistName.trim(),
-                              therapistEmail: invTherapistEmail.trim(),
-                              note: invNote.trim(),
-                              clientName: firstName.trim() || 'A client',
-                            },
+                          const { data, error } = await invokeFn<any>('send-client-therapist-invite', {
+                            therapistName: invTherapistName.trim(),
+                            therapistEmail: invTherapistEmail.trim(),
+                            note: invNote.trim(),
+                            clientName: firstName.trim() || 'A client',
                           });
                           if (error) throw error;
                           setInvSent(true);
-                          toast({ title: 'Invitation sent', description: `We emailed ${invTherapistName || 'your therapist'}.` });
+                          if (data?.emailSent === false) {
+                            toast({
+                              title: 'Invitation saved',
+                              description: 'We could not deliver the email right now. Share this link with your therapist: ' + (data?.joinUrl ?? ''),
+                            });
+                          } else {
+                            toast({ title: 'Invitation sent', description: `We emailed ${invTherapistName || 'your therapist'}.` });
+                          }
                         } catch (e: any) {
                           console.warn('invite therapist failed', e);
-                          toast({
-                            title: "Couldn't send invitation",
-                            description: 'Please try again in a moment. If it keeps happening, email info@theralinkapp.me.',
-                            variant: 'destructive',
-                          });
+                          const status = e?.context?.status ?? e?.status;
+                          const description =
+                            status === 400
+                              ? 'That email address does not look right. Please check it and try again.'
+                              : status === 401
+                                ? 'Your session expired. Please sign in again and retry.'
+                                : status === 429
+                                  ? 'Too many invitations sent. Please try again a little later.'
+                                  : 'Please try again in a moment. If it keeps happening, email info@theralinkapp.me.';
+                          toast({ title: "Couldn't send invitation", description, variant: 'destructive' });
                         } finally {
                           setInvSending(false);
                         }
                       }}
+
                       className="w-full"
                     >
                       {invSending ? 'Sending…' : 'Send invitation'}
