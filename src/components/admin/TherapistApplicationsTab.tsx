@@ -38,6 +38,12 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
 import { useTranslation } from 'react-i18next';
+import {
+  ApplicationFullDetail,
+  type ApplicantProfileExtras,
+  type ApplicantCredential,
+} from './ApplicationFullDetail';
+
 
 interface Application {
   id: string;
