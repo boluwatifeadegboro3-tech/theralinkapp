@@ -248,8 +248,11 @@ function ApplicationDetails({ application }: { application: Application }) {
             )}
           </div>
         )}
+
+        <ApplicationFullDetail extras={application.extras} credential={application.credential} />
       </CollapsibleContent>
     </Collapsible>
+
   );
 }
 
