@@ -3,30 +3,31 @@ import { PenLine, LineChart, ClipboardList, Sprout, Search } from 'lucide-react'
 const FEATURES = [
   {
     Icon: PenLine,
-    title: 'Support between sessions',
-    body: 'Secure reflections, journaling, and AI-guided support keep care going after the session ends.',
+    title: 'Clients keep working between sessions',
+    body: 'Reflections, journaling and guided tools mean progress continues in the six days you do not see them.',
   },
   {
     Icon: LineChart,
-    title: 'Insight before every session',
-    body: "Gain meaningful insight into your clients' progress before you meet.",
+    title: 'You walk in already knowing',
+    body: 'A short, readable picture of how the fortnight actually went. no guessing, no ten-minute catch-up.',
   },
   {
     Icon: ClipboardList,
-    title: 'Less admin',
-    body: 'Reduce administrative workload by keeping everything in one secure platform.',
+    title: 'Fewer hours on admin',
+    body: 'Notes, assignments, scheduling and client records in one place, so evenings stay yours.',
   },
   {
     Icon: Sprout,
-    title: 'Stronger engagement',
-    body: 'Help clients stay engaged throughout their therapeutic journey.',
+    title: 'Fewer clients drift away',
+    body: 'Gentle contact between appointments keeps people engaged, which shows up as steadier attendance.',
   },
   {
     Icon: Search,
-    title: 'Be discovered',
-    body: 'Be discovered by people seeking therapy, making it easier for potential clients to find and connect with you.',
+    title: 'New clients find you',
+    body: 'A professional profile puts you in front of people actively looking for a therapist, on your terms.',
   },
 ];
+
 
 
 export function FeaturesGrid() {
@@ -41,13 +42,13 @@ export function FeaturesGrid() {
           className="font-display text-[30px] md:text-[44px] leading-[1.15] mb-5"
           style={{ color: 'var(--ll-ink)' }}
         >
-          Why therapists choose <em style={{ color: 'var(--ll-sage)' }}>Theralink</em>
+          What changes when you use <em style={{ color: 'var(--ll-sage)' }}>Theralink</em>
         </h2>
         <p
           className="text-[16px] leading-[1.75] font-light max-w-[680px] mb-12"
           style={{ color: 'var(--ll-ink-light)' }}
         >
-          Theralink is built to help therapists deliver better care while making practice management simpler.
+          Better outcomes for your clients, without increasing your administrative workload.
         </p>
 
 
