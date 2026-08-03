@@ -177,6 +177,8 @@ Deno.serve(async (req) => {
       focusTheme,
       worsening: worseningDim,
       dominantThemes,
+      // User-chosen language preferences shape the voice of the reflection.
+      tone: buildTonePrompt(profile),
     };
 
     const llm = await llmReflection(ctx);
