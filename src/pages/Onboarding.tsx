@@ -17,6 +17,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
+import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
 import type { UserLifeExperience } from '@/lib/lifeExperiences';
 
 const ROLE_KEY = 'theralink_role_intent';
@@ -48,6 +49,7 @@ export default function Onboarding() {
   const [firstName, setFirstName] = useState('');
   const [hasTherapist, setHasTherapist] = useState<'yes' | 'no' | null>(null);
   const [inviteCode, setInviteCode] = useState('');
+  const [inviteConnected, setInviteConnected] = useState(false);
   const [inviteMode, setInviteMode] = useState<'have' | 'invite'>('have');
   const [invTherapistName, setInvTherapistName] = useState('');
   const [invTherapistEmail, setInvTherapistEmail] = useState('');
@@ -202,92 +204,32 @@ export default function Onboarding() {
         });
       }
 
-      // Invite application. Accepts a full /invite/<token> or /join/<token>
-      // URL, a bare token in either the modern (base64url) or legacy (32 hex)
-      // format, or a short code that we resolve server-side.
-      const applyInvite = async (): Promise<{ ok: boolean; reason?: string }> => {
-        const raw = inviteCode.trim();
-        const urlMatch = raw.match(/(?:invite|join)\/([A-Za-z0-9_-]{8,})/);
-        const candidate = (urlMatch ? urlMatch[1] : raw.split(/\s+/).pop() || raw)
-          .replace(/[?#].*$/, '')
-          .trim();
-        if (!candidate) return { ok: false };
-
-        // 1. Modern client invitation token. This RPC returns a JSON result
-        //    rather than throwing, so the payload has to be inspected.
-        try {
-          const { data } = await supabase.rpc('accept_client_invitation', { _token: candidate });
-          const res = (data ?? {}) as { ok?: boolean; error?: string };
-          if (res.ok) return { ok: true };
-          if (res.error && res.error !== 'not_found') return { ok: false, reason: res.error };
-        } catch { /* try the next path */ }
-
-        // 2. Legacy therapist invite token (32 hex).
-        const hex = candidate.match(/^([a-f0-9]{32})$/i);
-        if (hex) {
-          const { error } = await supabase.rpc('accept_invite_token', { p_token: hex[1].toLowerCase() });
-          if (!error) return { ok: true };
-        }
-
-        // 3. Short code → legacy token.
-        const shortMatch = candidate.match(/([a-f0-9]{6,31})/i);
-        if (shortMatch) {
-          const { data: resolved } = await supabase.rpc('resolve_invite_short_code', { p_code: shortMatch[1] });
-          if (resolved) {
-            const { error } = await supabase.rpc('accept_invite_token', { p_token: String(resolved) });
-            if (!error) return { ok: true };
-          }
-        }
-        return { ok: false };
-      };
-
       await refreshProfile();
       setDone(true);
       fireConfetti();
       // Welcome first, connection confirmation after.
       toast({ title: '🌱 You\'re in', description: 'Welcome to Theralink.' });
 
-      if (hasTherapist === 'yes' && inviteCode.trim().length > 0) {
-        const result = await applyInvite();
-        if (result.ok) {
+      // The code is normally redeemed inline on the invite step. This is the
+      // safety net for anyone who typed one and pressed straight through.
+      if (hasTherapist === 'yes' && !inviteConnected && inviteCode.trim().length > 0) {
+        const { data } = await supabase.rpc('redeem_invite_code' as any, { _code: inviteCode.trim() });
+        const res = (data ?? {}) as { ok?: boolean; therapist_name?: string | null };
+        if (res.ok) {
           toast({
             title: 'Connected',
-            description: invitedTherapistName
-              ? `You are now connected with ${invitedTherapistName}.`
-              : 'You are now connected with your therapist.',
+            description: `You are now connected with ${res.therapist_name || 'your therapist'}.`,
           });
         } else {
-          const messages: Record<string, { title: string; description: string }> = {
-            email_mismatch: {
-              title: 'That invite was sent to a different email',
-              description: 'Ask your therapist to resend the invite to this email address.',
-            },
-            expired: {
-              title: 'That invitation has expired',
-              description: 'Ask your therapist to send you a new invite link or code.',
-            },
-            accepted: {
-              title: 'That invitation was already used',
-              description: 'If you are not connected yet, ask your therapist to send a new invite.',
-            },
-            revoked: {
-              title: 'That invitation was withdrawn',
-              description: 'Ask your therapist to send you a new invite link or code.',
-            },
-            inviter_not_verified_therapist: {
-              title: 'That therapist is not verified yet',
-              description: 'Their account is still being reviewed. You can connect once it is approved.',
-            },
-          };
-          const fallback = {
-            title: "We couldn't match that code",
-            description: 'Check it, or ask your therapist to resend the invite. You can also paste it later in Settings.',
-          };
-          const msg = (result.reason && messages[result.reason]) || fallback;
-          toast({ ...msg, variant: 'destructive' });
+          toast({
+            title: 'Code not added yet',
+            description: 'You can add your therapist\'s invite code any time from Settings.',
+          });
         }
-
+      } else if (inviteConnected) {
+        toast({ title: 'Connected', description: 'You are now connected with your therapist.' });
       }
+
 
 
       completionTimerRef.current = setTimeout(() => {
@@ -441,11 +383,18 @@ export default function Onboarding() {
                 </div>
 
                 {inviteMode === 'have' ? (
-                  <div className="space-y-2">
-                    <Label>Invite link or code <span className="text-muted-foreground font-normal">(optional)</span></Label>
-                    <Input value={inviteCode} onChange={(e) => setInviteCode(e.target.value)} placeholder="Paste the link or 8-character code" maxLength={200} />
-                    <p className="text-xs text-muted-foreground">Your therapist can share an invite link (or short code) from inside their Theralink account. You can also add it later from Settings.</p>
-                  </div>
+                  <InviteCodeRedeemer
+                    label="Invite link or code"
+                    helper="Your therapist can share an invite link (or short code) from inside their Theralink account. You can also add it later from Settings."
+                    onConnected={() => {
+                      setInviteConnected(true);
+                      setInviteCode('');
+                    }}
+                    onSkip={() => {
+                      setInviteCode('');
+                      goNext();
+                    }}
+                  />
                 ) : invSent ? (
                   <div className="p-4 rounded-2xl border-[1.5px] border-primary/30 bg-primary/5 space-y-1">
                     <p className="text-sm font-medium text-foreground">Invitation sent</p>
@@ -743,7 +692,7 @@ export default function Onboarding() {
             )}
             {step < TOTAL ? (
               <Button variant="hero" onClick={goNext} disabled={!canNext} className="flex-1">
-                {(step === 3 && inviteCode.trim().length === 0 && !invSent) || (step === 5 && lifeExperiences.length === 0) || (step === 6 && !moodTouched) || (step === 7 && !demoAge && !demoTherapyType && !demoRegion) ? 'Skip' : 'Continue'} <ArrowRight className="h-4 w-4" />
+                {(step === 3 && inviteCode.trim().length === 0 && !invSent && !inviteConnected) || (step === 5 && lifeExperiences.length === 0) || (step === 6 && !moodTouched) || (step === 7 && !demoAge && !demoTherapyType && !demoRegion) ? 'Skip' : 'Continue'} <ArrowRight className="h-4 w-4" />
               </Button>
             ) : (
               <Button variant="hero" onClick={handleComplete} disabled={!canNext || submitting} className="flex-1">

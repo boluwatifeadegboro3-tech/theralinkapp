@@ -6611,6 +6611,10 @@ export type Database = {
         Returns: undefined
       }
       accept_client_invitation: { Args: { _token: string }; Returns: Json }
+      accept_client_therapist_invite: {
+        Args: { _token: string }
+        Returns: Json
+      }
       accept_invite_token: { Args: { p_token: string }; Returns: string }
       admin_set_user_moderation: {
         Args: {
@@ -6733,6 +6737,7 @@ export type Database = {
         Args: { payload: Json; queue_name: string }
         Returns: number
       }
+      ensure_own_profile: { Args: never; Returns: undefined }
       flag_client_message_risk: {
         Args: { p_message_id: string; p_terms: string[] }
         Returns: undefined
@@ -6999,6 +7004,10 @@ export type Database = {
       }
       is_verified_therapist: { Args: { _uid: string }; Returns: boolean }
       join_organization_via_invite: { Args: { p_code: string }; Returns: Json }
+      lookup_client_therapist_invite: {
+        Args: { _token: string }
+        Returns: Json
+      }
       lookup_invite_token: {
         Args: { p_token: string }
         Returns: {
@@ -7056,6 +7065,7 @@ export type Database = {
         }
         Returns: undefined
       }
+      redeem_invite_code: { Args: { _code: string }; Returns: Json }
       resolve_invite_short_code: { Args: { p_code: string }; Returns: string }
       respond_to_therapist_invite: {
         Args: { _accept: boolean; _connection_id: string }

@@ -15,6 +15,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
+import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 import { cn } from '@/lib/utils';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { FOCUS_AREAS as FOCUS_AREA_OPTIONS } from '@/lib/therapistFocusAreas';
@@ -939,23 +940,57 @@ export default function TherapistOnboarding() {
               {step === 9 && (
                 <div className="space-y-4">
                   <p className="text-sm text-muted-foreground">
-                    Here's how you'll appear in Find a Therapist. Tap any section to edit.
+                    This is exactly how you'll appear in Find a Therapist. Tap any section to edit.
                   </p>
-                  <div className="rounded-2xl border border-card-border bg-background p-5 space-y-4">
-                    <div className="flex items-center gap-4">
+                  <div className="rounded-2xl border border-card-border bg-background p-5 space-y-5">
+                    {/* Hero */}
+                    <div className="flex items-start gap-4">
                       {photoUrl
-                        ? <img src={photoUrl} alt="" className="w-16 h-16 rounded-full object-cover" />
-                        : <div className="w-16 h-16 rounded-full bg-muted" />}
-                      <div className="min-w-0 flex-1">
-                        <p className="font-medium text-foreground truncate">{displayName || '.'}</p>
+                        ? <img src={photoUrl} alt="" className="w-16 h-16 rounded-2xl object-cover" />
+                        : <div className="w-16 h-16 rounded-2xl bg-muted" />}
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <p className="font-semibold text-foreground truncate">{displayName || 'Your name'}</p>
+                        {pronouns && <p className="text-[11px] text-muted-foreground">{pronouns}</p>}
                         <p className="text-xs text-muted-foreground truncate">{publicModality}</p>
                         <p className="text-xs text-muted-foreground truncate">{publicRegion}</p>
+                        <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                          <span className={cn(
+                            'text-[11px] px-2 py-0.5 rounded-full',
+                            acceptingClients ? 'bg-success/15 text-success' : 'bg-muted text-muted-foreground',
+                          )}>
+                            {acceptingClients ? 'Accepting new clients' : 'Not currently accepting'}
+                          </span>
+                          <span className="text-[11px] px-2 py-0.5 rounded-full border border-card-border text-muted-foreground">
+                            {SESSION_FORMATS.find((f) => f.v === sessionFormat)?.l}
+                          </span>
+                          {lgbtqAffirming && <LgbtqAffirmingBadge compact />}
+                        </div>
                       </div>
                       <button type="button" onClick={() => setStep(3)} className="text-xs text-primary hover:underline">Edit</button>
                     </div>
+
                     <ReviewRow title="About" onEdit={() => setStep(3)}>
-                      <p className="text-sm text-foreground">{publicBio || '.'}</p>
+                      <p className="text-sm text-foreground whitespace-pre-line">{publicBio || 'Add a short introduction so clients know who you are.'}</p>
                     </ReviewRow>
+
+                    <ReviewRow title="Areas I can help with" onEdit={() => setStep(3)}>
+                      {focusAreas.length > 0 ? (
+                        <div className="flex flex-wrap gap-1.5">
+                          {focusAreas.map((fa) => (
+                            <span key={fa} className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-primary">{fa}</span>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="text-sm text-muted-foreground">No areas added yet.</p>
+                      )}
+                    </ReviewRow>
+
+                    <ReviewRow title="How I work" onEdit={() => setStep(7)}>
+                      <p className="text-sm text-foreground whitespace-pre-line">
+                        {treatmentPhilosophy || firstSessionExpectations || 'Add how you work so clients know what to expect.'}
+                      </p>
+                    </ReviewRow>
+
                     <ReviewRow title="Credentials" onEdit={() => setStep(2)}>
                       <p className="text-sm text-foreground">
                         {accreditationBody} {accreditationNumber && `· ${accreditationNumber}`}
@@ -965,28 +1000,42 @@ export default function TherapistOnboarding() {
                         <p className="text-xs text-muted-foreground mt-1">{qualifications.join(' · ')}</p>
                       )}
                     </ReviewRow>
-                    <ReviewRow title="Specialties" onEdit={() => setStep(3)}>
-                      <div className="flex flex-wrap gap-1.5">
-                        {focusAreas.map((fa) => (
-                          <span key={fa} className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-primary">{fa}</span>
-                        ))}
-                      </div>
-                    </ReviewRow>
-                    <ReviewRow title="Sessions" onEdit={() => setStep(3)}>
+
+                    <ReviewRow title="Practical information" onEdit={() => setStep(3)}>
                       <p className="text-sm text-foreground">
-                        {SESSION_FORMATS.find((f) => f.v === sessionFormat)?.l}
-                        {' · '}{acceptingClients ? 'Accepting clients' : 'Not accepting'}
+                        {[
+                          feeAmount ? `${feeCurrency} ${feeAmount} per session` : null,
+                          slidingScale ? 'Sliding scale available' : null,
+                          sessionLengthMinutes ? `${sessionLengthMinutes} minutes` : null,
+                          languages.length > 0 ? languages.join(', ') : null,
+                        ].filter(Boolean).join(' · ') || 'Add your fee, session length and languages.'}
                       </p>
+                    </ReviewRow>
+
+                    <ReviewRow title="Inclusivity & specialisms" onEdit={() => setStep(8)}>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {lgbtqAffirming && <LgbtqAffirmingBadge compact />}
+                        {faithBased && (
+                          <span className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-primary">Faith-informed</span>
+                        )}
+                        {culturalExpertise && (
+                          <span className="text-[11px] text-muted-foreground">{culturalExpertise}</span>
+                        )}
+                        {!lgbtqAffirming && !faithBased && !culturalExpertise && (
+                          <span className="text-sm text-muted-foreground">Nothing added yet.</span>
+                        )}
+                      </div>
                     </ReviewRow>
                   </div>
                   <div className="flex items-start gap-2 p-3 rounded-lg bg-primary/5 border border-primary/20">
                     <Sparkles className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                     <p className="text-xs text-foreground">
-                      When you submit, our clinical review team will verify your credentials. You'll receive an email decision within usually within minutes, up to 24 hours.
+                      When you submit, our clinical review team will verify your credentials. You'll receive an email decision usually within minutes, up to 24 hours.
                     </p>
                   </div>
                 </div>
               )}
+
             </motion.div>
           </AnimatePresence>
 

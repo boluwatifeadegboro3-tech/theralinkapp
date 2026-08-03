@@ -24,6 +24,7 @@ import {
 } from '@/components/settings';
 import { LanguageSettings } from '@/components/settings/LanguageSettings';
 import { NudgeTimeCard } from '@/components/settings/NudgeTimeCard';
+import { ConnectTherapistCard } from '@/components/settings/ConnectTherapistCard';
 
 import { AchievementsList } from '@/components/achievements/AchievementsList';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -403,6 +404,14 @@ export default function Profile() {
                   </div>
                 </CollapsibleSection>
                 </div>
+
+                {/* Connect to a therapist. collapsible */}
+                <CollapsibleSection
+                  title="Connect to a therapist"
+                  icon={<span className="h-5 w-5 text-primary">🤝</span>}
+                >
+                  <ConnectTherapistCard />
+                </CollapsibleSection>
 
                 {/* How we speak to you. collapsible */}
                 <CollapsibleSection
