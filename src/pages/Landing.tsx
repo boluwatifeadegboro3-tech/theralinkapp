@@ -13,6 +13,7 @@ import {
   TherapistHowItWorks,
   InternationalBand,
 } from '@/components/landing/editorial/TherapistSections';
+import { TrustGovernanceSection } from '@/components/landing/editorial/TrustGovernanceSection';
 
 import { FinalCtaDark } from '@/components/landing/editorial/FinalCtaDark';
 import { WhatItIs } from '@/components/landing/editorial/client/WhatItIs';
@@ -130,6 +131,7 @@ export default function Landing() {
             <DiscoverabilitySection />
             <TherapistHowItWorks />
             <InternationalBand />
+            <TrustGovernanceSection />
 
             <section id="faq" style={{ background: 'var(--ll-cream)' }}>
               <LazySection minHeight={400}>
