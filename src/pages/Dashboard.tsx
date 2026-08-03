@@ -28,6 +28,8 @@ import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
+import { TherapistNudgeCard } from '@/components/client/TherapistNudgeCard';
+
 import TheraPulseCard from '@/components/dashboard/TheraPulseCard';
 
 import { TheralinkNoticeCard } from '@/components/dashboard/TheralinkNoticeCard';
@@ -219,8 +221,13 @@ export default function Dashboard() {
                 )}
 
                 <PageErrorBoundary>
+                  <TherapistNudgeCard />
+                </PageErrorBoundary>
+
+                <PageErrorBoundary>
                   <YourPathTodayCard />
                 </PageErrorBoundary>
+
               </div>
 
               <PageErrorBoundary>

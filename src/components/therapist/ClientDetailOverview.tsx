@@ -15,6 +15,8 @@ import { PreSessionDigest } from './PreSessionDigest';
 import type { Client } from './types';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
 import { ClientOverviewInsights } from './ClientOverviewInsights';
+import { ClientNudgeCard } from './ClientNudgeCard';
+
 
 interface CheckIn {
   id: string;
@@ -226,6 +228,10 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
       ) : (
         <ClientOverviewInsights checkIns={checkIns} loading={loading} />
       )}
+
+      <ClientNudgeCard client={client} checkIns={checkIns} />
+
+
 
 
       {/* Assignment completion */}

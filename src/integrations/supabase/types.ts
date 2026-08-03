@@ -4814,6 +4814,7 @@ export type Database = {
           created_at: string | null
           id: string
           is_demo: boolean
+          kind: string
           read_at: string | null
           risk_flagged: boolean
           risk_terms: string[]
@@ -4826,6 +4827,7 @@ export type Database = {
           created_at?: string | null
           id?: string
           is_demo?: boolean
+          kind?: string
           read_at?: string | null
           risk_flagged?: boolean
           risk_terms?: string[]
@@ -4838,6 +4840,7 @@ export type Database = {
           created_at?: string | null
           id?: string
           is_demo?: boolean
+          kind?: string
           read_at?: string | null
           risk_flagged?: boolean
           risk_terms?: string[]
