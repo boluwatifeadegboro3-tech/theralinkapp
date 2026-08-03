@@ -9,7 +9,7 @@ const FEATURES = [
   {
     Icon: LineChart,
     title: 'You walk in already knowing',
-    body: 'A short, readable picture of how the fortnight actually went. no guessing, no ten-minute catch-up.',
+    body: 'A short, readable picture of how the fortnight actually went — no guessing, no ten-minute catch-up.',
   },
   {
     Icon: ClipboardList,

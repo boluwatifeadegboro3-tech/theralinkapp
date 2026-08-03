@@ -18,7 +18,7 @@ export function WhatItIs() {
     },
     {
       title: 'Help is never more than a tap away',
-      body: 'Samaritans, Shout and 999. there if you ever need them.',
+      body: 'Samaritans, Shout and 999 — there if you ever need them.',
     },
   ];
 
