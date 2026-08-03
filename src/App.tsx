@@ -78,6 +78,7 @@ const MyTherapist = lazy(() => import("./pages/MyTherapist"));
 const JournalNewEntry = lazy(() => import("./pages/JournalNewEntry"));
 const Contact = lazy(() => import("./pages/Contact"));
 const JoinTherapist = lazy(() => import("./pages/JoinTherapist"));
+const JoinTherapistInvite = lazy(() => import("./pages/JoinTherapistInvite"));
 const Invitation = lazy(() => import("./pages/Invitation"));
 const Invitations = lazy(() => import("./pages/Invitations"));
 const DataProcessingAgreement = lazy(() => import("./pages/DataProcessingAgreement"));
