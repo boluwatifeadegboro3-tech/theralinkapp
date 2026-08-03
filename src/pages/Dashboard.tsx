@@ -219,8 +219,13 @@ export default function Dashboard() {
                 )}
 
                 <PageErrorBoundary>
+                  <TherapistNudgeCard />
+                </PageErrorBoundary>
+
+                <PageErrorBoundary>
                   <YourPathTodayCard />
                 </PageErrorBoundary>
+
               </div>
 
               <PageErrorBoundary>
