@@ -274,6 +274,68 @@ export default function Growth() {
                         <p className="text-[11.5px] mt-1.5" style={{ color: MUTED }}>{n.basis}</p>
                       </div>
                     ))}
+              </div>
+              </Section>
+            </div>
+
+              {/* What might help */}
+              <div className="lg:col-span-1">
+                <Section
+                  title="What might help"
+                  sub="Based on what you’ve done before and where you are now."
+                  info="Theralink looks for tools that came before your mood improved, and flags when recent check-ins suggest a dip may be coming."
+                >
+                  <div className="space-y-3">
+                    {riskOfDip && (
+                      <div
+                        className="rounded-2xl p-4"
+                        style={{ background: '#fbf3f0', border: '1px solid #f0d9cd' }}
+                      >
+                        <div className="flex items-start gap-2.5">
+                          <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" style={{ color: '#a8563f' }} />
+                          <div>
+                            <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: '#a8563f' }}>
+                              We noticed
+                            </p>
+                            <p className="text-[14px] mt-1 leading-relaxed" style={{ color: INK }}>
+                              {flags?.risk_reason || 'Your recent patterns suggest a dip may be coming.'}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
+                    {helpfulTools.length > 0 && (
+                      <div className="rounded-2xl p-4" style={CARD}>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: FOREST_DEEP }}>
+                          What helped before
+                        </p>
+                        <div className="mt-2 space-y-2">
+                          {helpfulTools.map((tool, i) => {
+                            const route = helpfulRoutes[i] || '/therapeutic-tools';
+                            return (
+                              <a
+                                key={tool}
+                                href={route}
+                                className="flex items-center justify-between rounded-xl p-3 text-[13.5px] font-medium transition-colors hover:bg-black/[0.03]"
+                                style={{ background: CREAM, color: FOREST_DEEP }}
+                              >
+                                <span className="capitalize">{tool.replace(/_/g, ' ')}</span>
+                                <ArrowRight className="h-4 w-4" />
+                              </a>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {!riskOfDip && helpfulTools.length === 0 && (
+                      <div className="rounded-2xl p-4" style={CARD}>
+                        <p className="text-[13px] leading-relaxed" style={{ color: INK_SOFT }}>
+                          As you use more tools and check in more, Theralink will notice which ones come before your mood lifts and surface them here.
+                        </p>
+                      </div>
+                    )}
                   </div>
                 </Section>
               </div>
