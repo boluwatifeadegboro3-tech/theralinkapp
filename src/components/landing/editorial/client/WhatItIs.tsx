@@ -1,26 +1,27 @@
 export function WhatItIs() {
   const bullets = [
     {
-      title: 'A private space to check in',
-      body: 'when something rises. a thought, a wave, a heavy day.',
+      title: 'Days stop blurring into each other',
+      body: 'a private check-in when something rises, so you can see what is actually going on.',
     },
     {
-      title: 'Reflection prompts that meet you where you are',
-      body: 'open, gentle, never demanding.',
+      title: 'You start to notice your own patterns',
+      body: 'what makes the hard days harder, and what quietly helps.',
     },
     {
-      title: 'Six small moments',
-      body: 'for the states that come up. spiralling, overwhelmed, angry, grieving, far away, or needing to ground.',
+      title: 'The worst moments get shorter',
+      body: 'small guided resets for spiralling, overwhelm, anger, grief, numbness, or needing to ground.',
     },
     {
-      title: 'Thera, a quiet AI companion',
-      body: "who remembers what you've been carrying and helps you reflect.",
+      title: 'You are not thinking it through alone',
+      body: 'Thera remembers what you have been carrying and helps you make sense of it.',
     },
     {
-      title: 'Crisis support always one tap away',
-      body: 'Samaritans, Shout, 999. there if you ever need it.',
+      title: 'Help is never more than a tap away',
+      body: 'Samaritans, Shout and 999. there if you ever need them.',
     },
   ];
+
 
   return (
     <section
