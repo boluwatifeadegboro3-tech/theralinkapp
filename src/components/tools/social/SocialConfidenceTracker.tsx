@@ -110,6 +110,7 @@ export function SocialConfidenceTracker() {
       setNewDesc('');
       setNewDifficulty(5);
       setAddingNew(false);
+      triggerIntelligenceUpdate();
       toast.success('Challenge added');
     } else {
       toast.error('Could not save challenge');

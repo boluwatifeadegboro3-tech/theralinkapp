@@ -155,6 +155,7 @@ export function ChangeReadinessWorksheet() {
           created_at: data.created_at,
         }, ...prev]);
       }
+      triggerIntelligenceUpdate();
       toast.success('Worksheet saved');
       setTransition('');
       setStage(null);
