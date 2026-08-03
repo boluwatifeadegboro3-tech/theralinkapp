@@ -61,6 +61,19 @@ export function PrivacySection() {
             </div>
           ))}
         </div>
+
+        <p className="text-[14px] leading-[1.7] mt-12" style={{ color: 'rgba(247,244,239,0.7)' }}>
+          Want the detail? Read exactly how your data is stored, how AI is used, and what we never
+          do with what you write.{' '}
+          <Link
+            to="/trust"
+            className="underline underline-offset-4"
+            style={{ color: 'var(--ll-gold)' }}
+          >
+            Visit the Trust Centre
+          </Link>
+          .
+        </p>
       </div>
     </section>
   );
