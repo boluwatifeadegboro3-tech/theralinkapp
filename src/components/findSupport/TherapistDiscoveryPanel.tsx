@@ -43,6 +43,7 @@ export interface DiscoverableTherapist {
   therapist_verified?: boolean | null;
   accepted_client_countries?: string[] | null;
   client_location_note?: string | null;
+  lgbtq_affirming?: boolean | null;
 }
 
 // FOCUS_AREAS is imported from the shared module above and re-exported.
