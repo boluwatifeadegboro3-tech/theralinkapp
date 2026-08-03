@@ -6841,6 +6841,7 @@ export type Database = {
           client_location_note: string
           id: string
           intro_video_url: string
+          lgbtq_affirming: boolean
           nickname: string
           professional_title: string
           public_accepting_clients: boolean
@@ -6878,6 +6879,7 @@ export type Database = {
         Args: never
         Returns: {
           id: string
+          lgbtq_affirming: boolean
           nickname: string
           therapist_available: boolean
           therapist_avatar_url: string
