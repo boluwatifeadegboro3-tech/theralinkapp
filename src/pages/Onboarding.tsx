@@ -17,6 +17,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
+import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
 import type { UserLifeExperience } from '@/lib/lifeExperiences';
 
 const ROLE_KEY = 'theralink_role_intent';
