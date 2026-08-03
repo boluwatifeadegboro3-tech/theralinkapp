@@ -1,0 +1,1 @@
+ALTER VIEW public.therapist_profiles_public SET (security_invoker = on);
