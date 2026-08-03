@@ -64,11 +64,14 @@ interface Application {
   bio: string | null;
   hourly_rate: number | null;
   currency: string | null;
+  extras?: ApplicantProfileExtras | null;
+  credential?: ApplicantCredential | null;
   profile?: {
     email: string;
     nickname: string | null;
   };
 }
+
 
 function ApplicationDetails({ application }: { application: Application }) {
   const [isOpen, setIsOpen] = useState(false);
