@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Wind, Brain, MessageCircle, AlertTriangle } from 'lucide-react';
+import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
 
 interface QuickAction {
   id: string;
@@ -22,6 +23,9 @@ const quickActions: QuickAction[] = [
 export function QuickActionHub() {
   const { t } = useTranslation('dashboard');
   const [dismissed, setDismissed] = useState(() => sessionStorage.getItem('theralink_quickhub_dismissed') === 'true');
+  const { recordUse, sortByUse } = useAdaptiveOrder('quick_actions');
+  // The shortcuts reorder themselves around what this person actually uses.
+  const orderedActions = sortByUse(quickActions, (a) => a.id);
 
   if (dismissed) return null;
 
@@ -29,10 +33,15 @@ export function QuickActionHub() {
     <div className="mb-6">
       <p className="text-xs text-muted-foreground mb-2.5 px-0.5">{t('howFeeling')}</p>
       <div className="flex gap-2 overflow-x-auto pb-1 no-scrollbar">
-        {quickActions.map((action) => {
+        {orderedActions.map((action) => {
           const Icon = action.icon;
           return (
-            <Link key={action.id} to={action.link} className="shrink-0">
+            <Link
+              key={action.id}
+              to={action.link}
+              onClick={() => recordUse(action.id)}
+              className="shrink-0"
+            >
               <div className="flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-border/40 bg-card hover:bg-accent/60 transition-colors cursor-pointer active:scale-[0.97] text-sm font-medium text-foreground">
                 <div className={`w-5 h-5 rounded-full ${action.bgColor} flex items-center justify-center`}>
                   <Icon className={`h-3 w-3 ${action.color}`} />
