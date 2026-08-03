@@ -106,6 +106,7 @@ export function TherapistProfileView({ activeClients = [] }: { activeClients?: C
       therapist_languages: toArr(profile.therapist_languages),
       therapist_how_i_work: profile.therapist_how_i_work?.trim() || null,
       sliding_scale: !!profile.sliding_scale,
+      lgbtq_affirming: !!profile.lgbtq_affirming,
       accessibility_notes: profile.accessibility_notes ?? null,
       years_licensed: profile.years_licensed ?? null,
     });
