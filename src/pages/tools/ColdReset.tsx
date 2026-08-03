@@ -7,6 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { toast } from 'sonner';
+import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 
 type Option = { id: string; label: string; detail: string; seconds: number };
 
