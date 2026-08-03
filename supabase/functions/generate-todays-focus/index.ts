@@ -1,5 +1,6 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { verifyJwt } from "../_shared/auth.ts";
+import { buildTonePrompt } from "../_shared/tone.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -689,7 +690,7 @@ Deno.serve(async (req) => {
 
     const { data: profile } = await admin
       .from("profiles")
-      .select("nickname,life_experiences,custom_focus_areas,focus_areas_updated_at,onboarding_goals")
+      .select("nickname,life_experiences,custom_focus_areas,focus_areas_updated_at,onboarding_goals,tone_preferences,pronouns")
       .eq("id", user.id)
       .maybeSingle();
 
@@ -1047,7 +1048,7 @@ OUTPUT. STRICT JSON ONLY:
           body: JSON.stringify({
             model: "google/gemini-2.5-flash",
             messages: [
-              { role: "system", content: system },
+              { role: "system", content: system + buildTonePrompt(profile as any) },
               { role: "user", content: userMsg.trim() },
             ],
             response_format: { type: "json_object" },
