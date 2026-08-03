@@ -95,6 +95,13 @@ export default function TherapistOnboarding() {
   const [languages, setLanguages] = useState<string[]>(['English']);
   const [languageInput, setLanguageInput] = useState('');
   const [focusAreas, setFocusAreas] = useState<string[]>([]);
+  const [focusAreaInput, setFocusAreaInput] = useState('');
+  const addCustomFocusArea = () => {
+    const v = focusAreaInput.trim().slice(0, 60);
+    if (!v) return;
+    setFocusAreas((p) => (p.includes(v) ? p : [...p, v]));
+    setFocusAreaInput('');
+  };
   const [sessionFormat, setSessionFormat] = useState<'in_person' | 'online' | 'both'>('both');
   const [feeAmount, setFeeAmount] = useState('');
   const [feeCurrency, setFeeCurrency] = useState('GBP');
