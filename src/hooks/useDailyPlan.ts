@@ -375,6 +375,7 @@ export function useDailyPlan() {
     await sb.from('daily_plans')
       .update({ reflection_text: trimmed || null, reflection_at: now })
       .eq('id', plan.id);
+    triggerIntelligenceUpdate();
   }, [plan]);
 
   const dismissSupport = useCallback(() => setSupportDismissed(true), []);
