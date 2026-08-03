@@ -33,10 +33,10 @@ const Section = ({
   </section>
 );
 
-export default function Trust() {
+export default function SecurityPrivacy() {
   usePageMeta({
-    title: 'Trust & Security',
-    description: 'How Theralink protects confidentiality, encrypts data, controls access, and meets UK GDPR. Sub-processor list, breach response, and security controls.',
+    title: 'Security & Privacy',
+    description: 'How Theralink stores, encrypts and protects mental health information, who can access it, and how AI is used responsibly.',
   });
 
   useEffect(() => {
@@ -48,9 +48,9 @@ export default function Trust() {
       <div className="container mx-auto px-4 py-8 max-w-3xl">
         <div className="mb-6">
           <Button variant="ghost" size="sm" asChild>
-            <Link to="/">
+            <Link to="/trust">
               <ArrowLeft className="h-4 w-4 mr-1" />
-              Back to Home
+              Back to Trust Centre
             </Link>
           </Button>
         </div>
@@ -60,15 +60,47 @@ export default function Trust() {
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-primary">
                 <Shield className="h-6 w-6" />
-                <h1 className="text-3xl font-bold text-foreground">Trust &amp; Security</h1>
+                <h1 className="text-3xl font-bold text-foreground">Security &amp; Privacy</h1>
               </div>
               <p className="text-sm text-muted-foreground">Last reviewed: {LAST_REVIEWED}</p>
               <p className="text-muted-foreground leading-relaxed">
-                Clients share highly sensitive material in therapy. Therapists carry the duty to keep
-                that material safe. Theralink is the tooling that sits between sessions. so we hold
-                ourselves to the same standard. This page is a plain-English summary of how we do that.
+                Mental health information deserves the highest level of protection. Theralink is
+                designed with security and privacy at its core, so the information people trust us
+                with stays private, controlled and safe. This page is maintained by the Theralink
+                team and describes the controls we operate today.
               </p>
             </div>
+
+            <Section icon={Database} title="How your data is stored">
+              <p>
+                Client information is stored on managed cloud infrastructure (Supabase, via Lovable
+                Cloud), protected by encryption in transit, encryption at rest, secure
+                authentication, database-level access rules and industry standard operational
+                practices.
+              </p>
+            </Section>
+
+            <Section icon={Eye} title="Your information">
+              <ul className="list-disc pl-5 space-y-1.5">
+                <li>We never sell personal information.</li>
+                <li>Your information is used only to provide the Theralink service.</li>
+                <li>Only authorised users can access their own information.</li>
+                <li>You remain in control of your personal data, including deletion.</li>
+              </ul>
+            </Section>
+
+            <Section icon={Shield} title="AI and your data">
+              <p>
+                AI assists with personalised reflections, wellbeing exercises, administrative help
+                and therapist productivity. AI never diagnoses mental illness, replaces a therapist,
+                makes clinical decisions, prescribes treatment, or operates without human oversight.
+                Clinical judgement always remains with the therapist.
+              </p>
+              <p>
+                Read the full <Link to="/ai-transparency" className="text-primary hover:underline">AI Transparency</Link> page.
+              </p>
+            </Section>
+
 
             <Section icon={Lock} title="Encryption">
               <p>
