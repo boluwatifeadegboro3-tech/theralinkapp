@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { ShieldCheck } from 'lucide-react';
+import { ShieldCheck, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -84,7 +84,7 @@ export default function AITransparency() {
               'Learn from your data over time \u2014 each request is stateless',
             ].map((item) => (
               <li key={item} className="flex items-start gap-2">
-                <span aria-hidden className="mt-0.5">❌</span>
+                <X aria-hidden className="h-4 w-4 mt-0.5 shrink-0 text-destructive" />
                 <span>{item}</span>
               </li>
             ))}
