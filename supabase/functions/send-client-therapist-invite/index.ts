@@ -97,29 +97,31 @@ Deno.serve(async (req) => {
     })
 
     if (sendErr) {
+      // The invite record exists and the therapist can still be connected via
+      // the join link, so a failed email is a partial success, not a failure.
       console.error('send-transactional-email error', {
         message: (sendErr as any)?.message,
         context: (sendErr as any)?.context,
-        details: sendErr,
       })
       return new Response(JSON.stringify({
-        error: 'email_send_failed',
-        message: (sendErr as any)?.message || 'Invite saved but the email could not be sent. Please try again.',
+        success: true,
+        emailSent: false,
+        code: 'email_send_failed',
         inviteId: invite.id,
+        joinUrl,
       }), {
-        status: 502,
+        status: 200,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })
     }
 
     console.log('invite email dispatched', { inviteId: invite.id, sendData })
 
-
-
-    return new Response(JSON.stringify({ success: true, inviteId: invite.id }), {
+    return new Response(JSON.stringify({ success: true, emailSent: true, inviteId: invite.id, joinUrl }), {
       status: 200,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
+
   } catch (e) {
     console.error(e)
     return new Response(JSON.stringify({ error: (e as Error).message }), {
