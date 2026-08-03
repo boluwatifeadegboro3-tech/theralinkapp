@@ -1,0 +1,158 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Loader2, HeartHandshake } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { useToast } from '@/hooks/use-toast';
+
+/**
+ * `/join-therapist?invite=<token>` — the therapist side of a client-initiated
+ * invitation (the `client_therapist_invites` table). This is the link emailed
+ * by `send-client-therapist-invite`.
+ */
+
+interface InviteInfo {
+  found: boolean;
+  status?: string;
+  therapist_email?: string;
+  therapist_name?: string | null;
+  note?: string | null;
+  client_name?: string | null;
+}
+
+export default function JoinTherapistInvite() {
+  const [params] = useSearchParams();
+  const token = params.get('invite') || params.get('token') || '';
+  const { user, loading: authLoading } = useAuth();
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
+  const [info, setInfo] = useState<InviteInfo | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [accepting, setAccepting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    if (!token) {
+      setLoading(false);
+      return;
+    }
+    (async () => {
+      const { data } = await supabase.rpc('lookup_client_therapist_invite' as any, { _token: token });
+      setInfo((data ?? { found: false }) as InviteInfo);
+      setLoading(false);
+    })();
+  }, [token]);
+
+  const accept = async () => {
+    setAccepting(true);
+    setError(null);
+    const { data, error: rpcError } = await supabase.rpc('accept_client_therapist_invite' as any, {
+      _token: token,
+    });
+    const res = (data ?? {}) as { ok?: boolean; error?: string };
+    setAccepting(false);
+
+    if (rpcError || !res.ok) {
+      if (res.error === 'not_a_verified_therapist') {
+        setError(
+          'Your account is not an approved therapist account yet. Once your application is approved you can accept this invitation.',
+        );
+      } else if (res.error === 'not_found') {
+        setError('We could not find that invitation. Ask your client to send a new one.');
+      } else {
+        setError('That invitation is no longer active. Ask your client to send a new one.');
+      }
+      return;
+    }
+    setDone(true);
+    toast({ title: 'Connected', description: 'They now appear in your client list.' });
+    setTimeout(() => navigate('/therapist?tab=clients'), 1200);
+  };
+
+  if (loading || authLoading) {
+    return (
+      <div className="flex min-h-[60vh] items-center justify-center">
+        <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
+
+  const clientName = info?.client_name || 'A client';
+
+  return (
+    <div className="mx-auto flex min-h-[70vh] max-w-lg items-center px-4 py-10">
+      <Card className="w-full">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <HeartHandshake className="h-5 w-5 text-primary" />
+            {info?.found ? `${clientName} invited you to connect` : 'Invitation not found'}
+          </CardTitle>
+          <CardDescription>
+            {info?.found
+              ? 'Theralink helps you support this person between sessions, with only what they choose to share.'
+              : 'That invitation link is not valid any more. Ask your client to send a new one.'}
+          </CardDescription>
+        </CardHeader>
+
+        {info?.found && (
+          <CardContent className="space-y-4">
+            {info.note && (
+              <p className="border-l-2 border-card-border pl-3 text-sm italic text-muted-foreground">
+                “{info.note}”
+              </p>
+            )}
+
+            {done ? (
+              <p className="text-sm text-foreground">You are connected. Taking you to your client list…</p>
+            ) : !user ? (
+              <div className="space-y-2">
+                <Button
+                  className="w-full"
+                  onClick={() =>
+                    navigate(
+                      `/auth?mode=signin&redirect=${encodeURIComponent(`/join-therapist?invite=${token}`)}`,
+                    )
+                  }
+                >
+                  Sign in to accept
+                </Button>
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={() =>
+                    navigate(
+                      `/auth?mode=signup&role=therapist&redirect=${encodeURIComponent(`/join-therapist?invite=${token}`)}`,
+                    )
+                  }
+                >
+                  I am new to Theralink
+                </Button>
+              </div>
+            ) : info.status === 'accepted' ? (
+              <p className="text-sm text-muted-foreground">This invitation has already been accepted.</p>
+            ) : (
+              <div className="space-y-2">
+                {error && <p className="text-xs text-muted-foreground">{error}</p>}
+                <Button className="w-full" onClick={accept} disabled={accepting}>
+                  {accepting ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Accept and connect'}
+                </Button>
+                {error?.includes('approved therapist') && (
+                  <Button variant="outline" className="w-full" onClick={() => navigate('/therapist-signup')}>
+                    Apply as a therapist
+                  </Button>
+                )}
+                <Button variant="ghost" className="w-full" onClick={() => navigate('/')}>
+                  Not now
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        )}
+      </Card>
+    </div>
+  );
+}
