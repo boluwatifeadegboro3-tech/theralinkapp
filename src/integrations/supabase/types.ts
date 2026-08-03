@@ -6552,6 +6552,7 @@ export type Database = {
       therapist_profiles_public: {
         Row: {
           id: string | null
+          lgbtq_affirming: boolean | null
           nickname: string | null
           therapist_available: boolean | null
           therapist_avatar_url: string | null
@@ -6566,6 +6567,7 @@ export type Database = {
         }
         Insert: {
           id?: string | null
+          lgbtq_affirming?: never
           nickname?: string | null
           therapist_available?: boolean | null
           therapist_avatar_url?: string | null
@@ -6580,6 +6582,7 @@ export type Database = {
         }
         Update: {
           id?: string | null
+          lgbtq_affirming?: never
           nickname?: string | null
           therapist_available?: boolean | null
           therapist_avatar_url?: string | null
