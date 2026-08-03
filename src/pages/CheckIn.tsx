@@ -392,24 +392,84 @@ export default function CheckIn() {
           >
             <ArrowLeft className="h-4 w-4" /> Back
           </button>
-          <h1 className="text-2xl md:text-3xl font-medium text-foreground mb-8">Where are you right now?</h1>
+          <h1 className="text-2xl md:text-3xl font-medium text-foreground mb-2">Where are you right now?</h1>
+          <p className="text-sm text-muted-foreground mb-8">Tap only. Nothing here needs writing.</p>
+
           <MoodGradient
             value={moodGradient}
             touched={moodSet}
             onChange={(v) => { setMoodGradient(v); setMoodSet(true); }}
           />
-          <Button
-            onClick={() => completeAndSave()}
-            disabled={submitting || !moodSet}
-            className="w-full mt-10"
-          >
-            {submitting ? 'Saving…' : 'Save'} <Check className="h-4 w-4 ml-1" />
-          </Button>
+
+          <div className="mt-10 space-y-8">
+            <TapGroup
+              label="What's here?"
+              hint="Pick up to three."
+              options={QUICK_FEELINGS}
+              selected={quickFeelings}
+              onToggle={(v) =>
+                setQuickFeelings((prev) =>
+                  prev.includes(v)
+                    ? prev.filter((x) => x !== v)
+                    : prev.length >= 3 ? prev : [...prev, v],
+                )
+              }
+            />
+
+            <TapGroup
+              label="Your body"
+              options={QUICK_BODY}
+              selected={quickBody ? [quickBody] : []}
+              onToggle={(v) => setQuickBody((prev) => (prev === v ? null : v))}
+            />
+
+            <TapScale
+              label="Energy"
+              options={SCALE_LABELS}
+              value={energyLevel}
+              onChange={(v) => setEnergyLevel((prev) => (prev === v ? null : v))}
+            />
+
+            <TapScale
+              label="Last night's sleep"
+              options={SCALE_LABELS}
+              value={sleepQuality}
+              onChange={(v) => setSleepQuality((prev) => (prev === v ? null : v))}
+            />
+
+            <TapScale
+              label="How loud is it in your head?"
+              options={INTENSITY_LABELS}
+              value={quickIntensity}
+              onChange={(v) => setQuickIntensity((prev) => (prev === v ? null : v))}
+            />
+          </div>
+
+          <div className="mt-10 space-y-3">
+            <EntrySharingControl
+              value={sharing}
+              onChange={setSharing}
+              therapistConnected={therapistConnected}
+            />
+            <Button
+              onClick={() => completeAndSave()}
+              disabled={submitting || !moodSet}
+              className="w-full"
+            >
+              {submitting ? 'Saving…' : 'Save check in'} <Check className="h-4 w-4 ml-1" />
+            </Button>
+            {!moodSet && (
+              <p className="text-center text-xs text-muted-foreground">
+                Place your mood above to save.
+              </p>
+            )}
+          </div>
         </div>
         {renderCrisisModal()}
       </div>
     );
   }
+
 
   // ── GUIDED ───────────────────────────────────────────────────────────────
   return (
