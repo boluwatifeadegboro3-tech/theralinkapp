@@ -4,7 +4,7 @@ import { Sparkles, ArrowRight } from 'lucide-react';
 import { useDashboardData } from '@/hooks/useDashboardData';
 import { useUserIntelligence } from '@/hooks/useUserIntelligence';
 import { useAdaptiveRecommendations } from '@/hooks/useAdaptiveRecommendations';
-import { toolRoutes } from '@/lib/toolRoutes';
+import { toolRouteInfo } from '@/lib/toolRoutes';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
@@ -15,12 +15,9 @@ const INK = '#3a3a3a';
 const INK_SOFT = '#6c6c6c';
 
 const TOOL_KEYS = [
-  'grounding',
-  'breathing',
-  'safe_place',
-  'tipp',
-  'self_soothing',
-  'worry_time',
+  'behavioral_activation',
+  'micro_goals',
+  'urge_surfing',
   'thought_challenge',
   'worry_tree',
   'exposure_ladder',
@@ -31,16 +28,22 @@ const TOOL_KEYS = [
   'habit_tracker',
   'crisis_plan',
   'relapse_prevention',
+  'session_prep',
+  'weekly_reflection',
+  'worry_time',
   'change_readiness',
   'communication_templates',
   'social_confidence',
   'focus_block',
   'burnout_check',
-  'weekly_reflection',
-  'session_prep',
-  'micro_goals',
-  'behavioral_activation',
-  'urge_surfing',
+  'safe_place',
+  'self_soothing',
+  'tipp',
+  'moment_ground',
+  'moment_overwhelmed',
+  'moment_spiralling',
+  'moment_grief',
+  'moment_far_away',
 ];
 
 export function AdaptiveRecommendationsCard() {
@@ -51,12 +54,12 @@ export function AdaptiveRecommendationsCard() {
 
   const tools = useMemo(() => {
     return TOOL_KEYS.map((key) => {
-      const route = toolRoutes(key, true);
-      return { key, label: route.label, route: route.route };
-    }).filter((t) => t.route && t.route !== '/tools');
+      const route = toolRouteInfo(key);
+      return { id: key, name: route.label, type: key, tags: [] };
+    });
   }, []);
 
-  const recommendations = useAdaptiveRecommendations({
+  const { recommendations } = useAdaptiveRecommendations({
     tracks,
     tools,
     limit: 4,
@@ -78,10 +81,9 @@ export function AdaptiveRecommendationsCard() {
 
       <div className="grid gap-3 sm:grid-cols-2">
         {recommendations.map((rec) => {
-          const isTrack = rec.type === 'track';
           return (
             <button
-              key={`${rec.type}-${rec.id}`}
+              key={`${rec.id}`}
               onClick={() => navigate(rec.route)}
               className={cn(
                 'group text-left rounded-xl p-4 transition-all',
@@ -91,14 +93,14 @@ export function AdaptiveRecommendationsCard() {
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <p className="text-[13.5px] font-semibold" style={{ color: INK }}>
-                    {rec.title}
+                    {rec.name}
                   </p>
                   <p className="text-[11.5px] mt-1 leading-relaxed" style={{ color: INK_SOFT }}>
                     {rec.reason}
                   </p>
-                  {rec.score && rec.score > 0 && (
+                  {rec.score > 0 && (
                     <p className="text-[10px] mt-2 font-medium" style={{ color: FOREST }}>
-                      {isTrack ? 'Track' : 'Tool'} · {Math.round(rec.score)}% match
+                      {Math.round(rec.score)}% match
                     </p>
                   )}
                 </div>
