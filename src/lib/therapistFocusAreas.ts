@@ -60,4 +60,38 @@ export const FOCUS_AREAS: string[] = [
   'Infertility',
   'Postnatal',
   'Menopause',
+  // Anxiety spectrum
+  'Panic attacks',
+  'Social anxiety',
+  'Phobias',
+  'Chronic stress',
+  'Overthinking & rumination',
+  // Risk & safety
+  'Self-harm',
+  'Suicidal thoughts support',
+  'Bereavement by suicide',
+  'Dissociation',
+  // Neurodivergence & sleep
+  'ADHD (adults)',
+  'Autistic adults',
+  'Tics & Tourette\u2019s',
+  'Sleep disorders',
+  // Life circumstances
+  'Veterans & armed forces',
+  'Refugees & asylum seekers',
+  'Adoption & fostering',
+  'Single parenting',
+  'IVF & assisted conception',
+  'Disability',
+  'Carers',
+  'Retirement & ageing',
+  // Intimacy & compulsive behaviour
+  'Sex & intimacy',
+  'Porn & compulsive behaviour',
+  'Screen & gaming use',
+  'Anger in relationships',
+  // Work, study & belief
+  'Students',
+  'Entrepreneurs & founders',
+  'Faith transitions & deconstruction',
 ];
