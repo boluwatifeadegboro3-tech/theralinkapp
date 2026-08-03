@@ -233,6 +233,10 @@ export default function Dashboard() {
                   <YourPathTodayCard />
                 </PageErrorBoundary>
 
+                <PageErrorBoundary>
+                  <AdaptiveRecommendationsCard />
+                </PageErrorBoundary>
+
               </div>
 
               <PageErrorBoundary>
