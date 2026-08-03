@@ -82,7 +82,13 @@ interface Application {
 function ApplicationDetails({ application }: { application: Application }) {
   const [isOpen, setIsOpen] = useState(false);
 
-  const hasDetails = application.full_name || application.license_type || application.bio;
+  const hasDetails =
+    application.full_name ||
+    application.license_type ||
+    application.bio ||
+    application.extras ||
+    application.credential;
+
 
   if (!hasDetails) {
     return (
