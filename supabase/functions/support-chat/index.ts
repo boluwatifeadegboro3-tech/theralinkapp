@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { buildTonePrompt } from "../_shared/tone.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { verifyJwt } from "../_shared/auth.ts";
@@ -308,7 +309,9 @@ serve(async (req) => {
           energy_level,
           additional_context,
           life_experiences,
-          custom_focus_areas
+          custom_focus_areas,
+          pronouns,
+          tone_preferences
         `)
         .eq("id", authenticatedUserId)
         .single(),
@@ -422,6 +425,10 @@ serve(async (req) => {
 Their name is "${profile.nickname}". Use their name occasionally to make things feel personal.`;
       }
       
+      // Explicit, user-chosen language preferences take priority over every
+      // other style hint below.
+      userContext += buildTonePrompt(profile as any);
+
       if (profile?.support_preference) {
         const styleGuides: Record<string, string> = {
           quick: `\n\n**Support Style Preference**: This person prefers QUICK, direct support. Be concise and action-oriented. Lead with suggestions, skip lengthy exploration. Don't over-explain.`,

@@ -2805,6 +2805,7 @@ export type Database = {
           therapist_welcome_seen_at: string | null
           therapy_types: string[] | null
           timezone: string | null
+          tone_preferences: string[]
           treatment_philosophy: string | null
           treatment_philosophy_pending: string | null
           typical_availability: string | null
@@ -3005,6 +3006,7 @@ export type Database = {
           therapist_welcome_seen_at?: string | null
           therapy_types?: string[] | null
           timezone?: string | null
+          tone_preferences?: string[]
           treatment_philosophy?: string | null
           treatment_philosophy_pending?: string | null
           typical_availability?: string | null
@@ -3205,6 +3207,7 @@ export type Database = {
           therapist_welcome_seen_at?: string | null
           therapy_types?: string[] | null
           timezone?: string | null
+          tone_preferences?: string[]
           treatment_philosophy?: string | null
           treatment_philosophy_pending?: string | null
           typical_availability?: string | null

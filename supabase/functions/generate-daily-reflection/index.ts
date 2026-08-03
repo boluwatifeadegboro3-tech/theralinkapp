@@ -5,6 +5,7 @@
 // Never a generic motivational quote.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { buildTonePrompt } from "../_shared/tone.ts";
 import { verifyJwt } from "../_shared/auth.ts";
 
 const corsHeaders = {
@@ -63,6 +64,7 @@ async function llmReflection(ctx: {
   focusTheme: string | null;
   worsening: string | null;
   dominantThemes: string[];
+  tone: string;
 }): Promise<string | null> {
   const key = Deno.env.get("LOVABLE_API_KEY");
   if (!key) return null;
@@ -89,7 +91,7 @@ Rules:
 - No advice, no "you should", no imperatives like "try", "do", "practice".
 - Never a generic motivational quote (nothing like "the journey of a thousand miles").
 - Never mention the app, therapist, or any tool.
-Return ONLY the sentence text, nothing else.`;
+Return ONLY the sentence text, nothing else.${ctx.tone}`;
 
   try {
     const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
@@ -137,7 +139,7 @@ Deno.serve(async (req) => {
     const admin = createClient(SUPABASE_URL, SUPABASE_SERVICE);
 
     const [profileRes, checkinRes, focusRes, dimRes, intelRes] = await Promise.all([
-      admin.from("profiles").select("life_experiences, custom_focus_areas").eq("id", user.id).maybeSingle(),
+      admin.from("profiles").select("life_experiences, custom_focus_areas, pronouns, tone_preferences").eq("id", user.id).maybeSingle(),
       admin.from("check_ins").select("mood_int, feeling_tags, reflection_text, created_at")
         .eq("user_id", user.id).order("created_at", { ascending: false }).limit(1).maybeSingle(),
       admin.from("daily_focus").select("theme, custom_text").eq("user_id", user.id)
@@ -175,6 +177,8 @@ Deno.serve(async (req) => {
       focusTheme,
       worsening: worseningDim,
       dominantThemes,
+      // User-chosen language preferences shape the voice of the reflection.
+      tone: buildTonePrompt(profile),
     };
 
     const llm = await llmReflection(ctx);
