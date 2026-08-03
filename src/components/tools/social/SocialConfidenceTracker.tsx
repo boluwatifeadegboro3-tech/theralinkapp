@@ -134,6 +134,7 @@ export function SocialConfidenceTracker() {
         },
       })
       .eq('id', id);
+    if (patch.outcome) triggerIntelligenceUpdate();
     setChallenges(prev => prev.map(c => c.id === id ? { ...c, ...patch } : c));
   };
 
