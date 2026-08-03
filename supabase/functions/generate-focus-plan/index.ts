@@ -6,6 +6,7 @@ import { verifyJwt } from "../_shared/auth.ts";// generate-focus-plan
 // custom_text is provided, the full plan is regenerated.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { buildTonePrompt } from "../_shared/tone.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -491,6 +492,7 @@ function safetyPlan(userId: string, today: string, title: string) {
 async function writeReasons(
   actions: { slot: string; title: string; body: string }[],
   context: string,
+  tonePrompt = "",
 ): Promise<Record<string, string>> {
   const key = Deno.env.get("LOVABLE_API_KEY");
   if (!key) return {};
@@ -504,7 +506,7 @@ Rules: one short sentence per slot, plain English, starts with "This", warm and 
       body: JSON.stringify({
         model: "google/gemini-2.5-flash",
         messages: [
-          { role: "system", content: system },
+          { role: "system", content: system + tonePrompt },
           { role: "user", content: `Situation: ${context}\nActions: ${JSON.stringify(actions)}` },
         ],
         response_format: { type: "json_object" },
@@ -578,7 +580,7 @@ Deno.serve(async (req) => {
     // Always re-read latest carrying tags so edits take effect
     const { data: profile } = await admin
       .from("profiles")
-      .select("life_experiences, custom_focus_areas")
+      .select("life_experiences, custom_focus_areas, tone_preferences, pronouns")
       .eq("id", user.id)
       .maybeSingle();
 
@@ -738,6 +740,7 @@ Deno.serve(async (req) => {
     const aiReasons = await writeReasons(
       picked,
       `Carrying: ${carrying.join(", ") || "none"}. Separate concerns: ${concerns.map((c) => c.label).join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10. They wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4. Each action is tied to the concern named alongside it. Never imply the other concerns do not matter.`,
+      buildTonePrompt(profile as any),
     );
 
     const rows: any[] = [];

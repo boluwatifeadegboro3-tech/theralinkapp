@@ -19,7 +19,7 @@ import { FinalCtaDark } from '@/components/landing/editorial/FinalCtaDark';
 import { WhatItIs } from '@/components/landing/editorial/client/WhatItIs';
 import { HowItWorksClient } from '@/components/landing/editorial/client/HowItWorksClient';
 import { PrivacySection } from '@/components/landing/editorial/client/PrivacySection';
-import { FeelingsPreview } from '@/components/landing/editorial/client/FeelingsPreview';
+
 import { FinalCtaClient } from '@/components/landing/editorial/client/FinalCtaClient';
 import { useTranslation } from 'react-i18next';
 
@@ -37,7 +37,7 @@ function ClientView() {
       <WhatItIs />
       <HowItWorksClient />
       <PrivacySection />
-      <FeelingsPreview />
+      
       <QuoteBand
         text={t(
           'quoteBandClient.text',

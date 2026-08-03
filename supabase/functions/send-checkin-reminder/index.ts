@@ -144,10 +144,45 @@ serve(async (req) => {
       throw prefsError;
     }
 
-    const allUserIds = (prefs || []).map((p: { user_id: string }) => p.user_id);
+    let allUserIds = (prefs || []).map((p: { user_id: string }) => p.user_id);
+
+    // Respect each person's preferred nudge time (profiles.preferred_nudge_time)
+    // in their own timezone. Cron runs hourly; we only nudge inside their window.
+    const NUDGE_HOUR: Record<string, number> = { morning: 9, lunchtime: 13, evening: 19 };
+    if (allUserIds.length > 0) {
+      const { data: nudgeProfiles } = await supabase
+        .from("profiles")
+        .select("id, preferred_nudge_time, timezone")
+        .in("id", allUserIds);
+
+      const byId = new Map(
+        (nudgeProfiles || []).map((p: any) => [p.id, p]),
+      );
+
+      allUserIds = allUserIds.filter((id: string) => {
+        const p: any = byId.get(id);
+        const pref = (p?.preferred_nudge_time as string) || "morning";
+        if (pref === "off") return false;
+        const targetHour = NUDGE_HOUR[pref] ?? 9;
+        let localHour: number;
+        try {
+          localHour = Number(
+            new Intl.DateTimeFormat("en-GB", {
+              hour: "numeric",
+              hour12: false,
+              timeZone: p?.timezone || "UTC",
+            }).format(new Date()),
+          );
+        } catch {
+          localHour = new Date().getUTCHours();
+        }
+        return localHour === targetHour;
+      });
+    }
+
     if (allUserIds.length === 0) {
       return new Response(
-        JSON.stringify({ success: true, sent: 0, message: "No users with reminders enabled" }),
+        JSON.stringify({ success: true, sent: 0, message: "No users due for a nudge this hour" }),
         { headers: { ...corsHeaders, "Content-Type": "application/json" } }
       );
     }

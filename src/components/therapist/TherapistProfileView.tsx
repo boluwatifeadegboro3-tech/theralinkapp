@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
+import { LgbtqAffirmingBadge } from './LgbtqAffirmingBadge';
 import type { Client } from './types';
 
 const CLIENT_TYPES = ['Adults', 'Teenagers', 'Children', 'Couples', 'Families', 'Students', 'Professionals', 'Older adults'];
@@ -106,6 +107,7 @@ export function TherapistProfileView({ activeClients = [] }: { activeClients?: C
       therapist_languages: toArr(profile.therapist_languages),
       therapist_how_i_work: profile.therapist_how_i_work?.trim() || null,
       sliding_scale: !!profile.sliding_scale,
+      lgbtq_affirming: !!profile.lgbtq_affirming,
       accessibility_notes: profile.accessibility_notes ?? null,
       years_licensed: profile.years_licensed ?? null,
     });
@@ -258,6 +260,14 @@ export function TherapistProfileView({ activeClients = [] }: { activeClients?: C
           <div className="space-y-1.5">
             <Label className="text-xs">Accessibility notes</Label>
             <Textarea rows={2} value={profile.accessibility_notes || ''} onChange={(e) => set('accessibility_notes', e.target.value)} placeholder="Wheelchair accessible, hearing-loop supported, etc." />
+          </div>
+          <div className="flex items-start justify-between gap-3 rounded-lg border border-border p-3">
+            <div className="space-y-1">
+              <Label className="text-xs">LGBTQ+ affirming practice</Label>
+              <p className="text-xs text-muted-foreground">Displayed as a badge on your public profile.</p>
+              {profile.lgbtq_affirming && <LgbtqAffirmingBadge className="mt-1" />}
+            </div>
+            <Switch checked={!!profile.lgbtq_affirming} onCheckedChange={(v) => set('lgbtq_affirming', v)} />
           </div>
           <Button size="sm" onClick={saveClinical} disabled={saving === 'Clinical practice'}>
             {saving === 'Clinical practice' ? 'Saving…' : 'Save'}

@@ -18,6 +18,7 @@ import { PageLoader } from '@/components/ui/page-loader';
 import { TherapistReviews } from '@/components/marketplace/TherapistReviews';
 import { formatRate } from '@/lib/currencyUtils';
 import type { DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
+import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 
 const DAY_LABELS: Array<[string, string]> = [
   ['mon', 'Mon'], ['tue', 'Tue'], ['wed', 'Wed'], ['thu', 'Thu'],
@@ -344,6 +345,7 @@ export default function TherapistProfilePage() {
                           <Check className="h-3 w-3" /> Verified
                         </Badge>
                       )}
+                      {t.lgbtq_affirming && <LgbtqAffirmingBadge className="mt-1" />}
                     </div>
                     {t.professional_title && (
                       <p className="text-sm text-muted-foreground mt-1">{t.professional_title}</p>

@@ -6,22 +6,23 @@ const STEPS = [
     titleKey: 'howItWorksClient.steps.1.title',
     titleFallback: 'Check in when you need to',
     bodyKey: 'howItWorksClient.steps.1.body',
-    bodyFallback: 'Two-minute mood and feeling check ins, whenever something comes up.',
+    bodyFallback: 'A two-minute check in whenever something comes up. No writing required.',
   },
   {
     num: '02',
     titleKey: 'howItWorksClient.steps.2.title',
-    titleFallback: 'Reflect in your own words',
+    titleFallback: 'Get a plan for today',
     bodyKey: 'howItWorksClient.steps.2.body',
-    bodyFallback: "A private space to put down what's hard, what's helped, what you noticed.",
+    bodyFallback:
+      "Theralink turns what you're carrying into a few small, doable steps for the day you're actually having.",
   },
   {
     num: '03',
     titleKey: 'howItWorksClient.steps.3.title',
-    titleFallback: 'Carry it into your next session',
+    titleFallback: "See what's changing",
     bodyKey: 'howItWorksClient.steps.3.body',
     bodyFallback:
-      "If you have a therapist on Theralink, what you share gives them gentle context. If not, it's still yours to keep.",
+      'Patterns, progress and words for it. Yours to keep, and yours to share with anyone you choose.',
   },
 ];
 
