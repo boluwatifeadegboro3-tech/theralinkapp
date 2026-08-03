@@ -33,16 +33,33 @@ Deno.serve(async (req) => {
     const anonKey = Deno.env.get('SUPABASE_ANON_KEY')!
     const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
 
-    const authClient = createClient(url, anonKey)
-    const { data: claimsData, error: userErr } = await authClient.auth.getClaims(jwt)
-    if (userErr || !claimsData?.claims?.sub) {
-      console.error('getClaims failed', userErr)
-      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
-        status: 401,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      })
+    // Resolve the caller. getClaims is preferred; if it cannot verify the
+    // token (signing-key rotation, clock skew) fall back to validating the
+    // token against the auth server directly before giving up.
+    let userId: string | null = null
+    try {
+      const authClient = createClient(url, anonKey)
+      const { data: claimsData } = await authClient.auth.getClaims(jwt)
+      userId = (claimsData?.claims?.sub as string) ?? null
+    } catch (e) {
+      console.warn('getClaims threw', (e as Error)?.message)
     }
-    const user = { id: claimsData.claims.sub as string }
+    if (!userId) {
+      const probe = createClient(url, anonKey, {
+        global: { headers: { Authorization: `Bearer ${jwt}` } },
+      })
+      const { data: userData, error: userErr } = await probe.auth.getUser(jwt)
+      if (userErr || !userData?.user?.id) {
+        console.error('unauthorized invite attempt', userErr?.message)
+        return new Response(JSON.stringify({ error: 'Unauthorized', code: 'unauthorized' }), {
+          status: 401,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        })
+      }
+      userId = userData.user.id
+    }
+    const user = { id: userId }
+
 
 
     const body = (await req.json()) as Payload
@@ -97,29 +114,31 @@ Deno.serve(async (req) => {
     })
 
     if (sendErr) {
+      // The invite record exists and the therapist can still be connected via
+      // the join link, so a failed email is a partial success, not a failure.
       console.error('send-transactional-email error', {
         message: (sendErr as any)?.message,
         context: (sendErr as any)?.context,
-        details: sendErr,
       })
       return new Response(JSON.stringify({
-        error: 'email_send_failed',
-        message: (sendErr as any)?.message || 'Invite saved but the email could not be sent. Please try again.',
+        success: true,
+        emailSent: false,
+        code: 'email_send_failed',
         inviteId: invite.id,
+        joinUrl,
       }), {
-        status: 502,
+        status: 200,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       })
     }
 
     console.log('invite email dispatched', { inviteId: invite.id, sendData })
 
-
-
-    return new Response(JSON.stringify({ success: true, inviteId: invite.id }), {
+    return new Response(JSON.stringify({ success: true, emailSent: true, inviteId: invite.id, joinUrl }), {
       status: 200,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     })
+
   } catch (e) {
     console.error(e)
     return new Response(JSON.stringify({ error: (e as Error).message }), {
