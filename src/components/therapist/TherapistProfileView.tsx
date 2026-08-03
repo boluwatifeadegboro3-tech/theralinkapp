@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
+import { LgbtqAffirmingBadge } from './LgbtqAffirmingBadge';
 import type { Client } from './types';
 
 const CLIENT_TYPES = ['Adults', 'Teenagers', 'Children', 'Couples', 'Families', 'Students', 'Professionals', 'Older adults'];
