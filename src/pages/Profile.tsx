@@ -19,7 +19,8 @@ import {
   PrivacySettings,
   SecuritySettings,
   DangerZone,
-  GoalSettings
+  GoalSettings,
+  ToneSettings
 } from '@/components/settings';
 import { LanguageSettings } from '@/components/settings/LanguageSettings';
 import { NudgeTimeCard } from '@/components/settings/NudgeTimeCard';
@@ -402,6 +403,14 @@ export default function Profile() {
                   </div>
                 </CollapsibleSection>
                 </div>
+
+                {/* How we speak to you. collapsible */}
+                <CollapsibleSection
+                  title="How we speak to you"
+                  icon={<span className="h-5 w-5 text-primary">💬</span>}
+                >
+                  <ToneSettings />
+                </CollapsibleSection>
 
                 {/* Theme & Voice. collapsible */}
                 <CollapsibleSection
