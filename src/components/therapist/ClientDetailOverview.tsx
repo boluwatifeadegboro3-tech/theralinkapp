@@ -227,6 +227,10 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
         <ClientOverviewInsights checkIns={checkIns} loading={loading} />
       )}
 
+      <ClientNudgeCard client={client} checkIns={checkIns} />
+
+
+
 
       {/* Assignment completion */}
       <Card>
