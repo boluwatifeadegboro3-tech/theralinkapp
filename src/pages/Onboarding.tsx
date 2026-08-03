@@ -441,11 +441,19 @@ export default function Onboarding() {
                 </div>
 
                 {inviteMode === 'have' ? (
-                  <div className="space-y-2">
-                    <Label>Invite link or code <span className="text-muted-foreground font-normal">(optional)</span></Label>
-                    <Input value={inviteCode} onChange={(e) => setInviteCode(e.target.value)} placeholder="Paste the link or 8-character code" maxLength={200} />
-                    <p className="text-xs text-muted-foreground">Your therapist can share an invite link (or short code) from inside their Theralink account. You can also add it later from Settings.</p>
-                  </div>
+                  <InviteCodeRedeemer
+                    label="Invite link or code"
+                    helper="Your therapist can share an invite link (or short code) from inside their Theralink account. You can also add it later from Settings."
+                    onConnected={(name) => {
+                      setInviteConnected(true);
+                      setInvitedTherapistName(name || '');
+                      setInviteCode('');
+                    }}
+                    onSkip={() => {
+                      setInviteCode('');
+                      goNext();
+                    }}
+                  />
                 ) : invSent ? (
                   <div className="p-4 rounded-2xl border-[1.5px] border-primary/30 bg-primary/5 space-y-1">
                     <p className="text-sm font-medium text-foreground">Invitation sent</p>
