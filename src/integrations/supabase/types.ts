@@ -5682,6 +5682,7 @@ export type Database = {
           checkin_streak_days: number | null
           created_at: string
           custom_focus_snapshot: Json | null
+          dismissed_insight_ids: Json
           dominant_tags_30d: Json | null
           drains_when: Json
           energy_pattern: string | null
@@ -5691,7 +5692,9 @@ export type Database = {
           last_rebuilt_at: string | null
           mood_delta_7v14: number | null
           mood_trend_14d: string | null
+          predictive_flags: Json
           preferred_coping: Json
+          recent_insights: Json
           recent_wins: Json
           signal_count: number
           sleep_delta_3v7: number | null
@@ -5716,6 +5719,7 @@ export type Database = {
           checkin_streak_days?: number | null
           created_at?: string
           custom_focus_snapshot?: Json | null
+          dismissed_insight_ids?: Json
           dominant_tags_30d?: Json | null
           drains_when?: Json
           energy_pattern?: string | null
@@ -5725,7 +5729,9 @@ export type Database = {
           last_rebuilt_at?: string | null
           mood_delta_7v14?: number | null
           mood_trend_14d?: string | null
+          predictive_flags?: Json
           preferred_coping?: Json
+          recent_insights?: Json
           recent_wins?: Json
           signal_count?: number
           sleep_delta_3v7?: number | null
@@ -5750,6 +5756,7 @@ export type Database = {
           checkin_streak_days?: number | null
           created_at?: string
           custom_focus_snapshot?: Json | null
+          dismissed_insight_ids?: Json
           dominant_tags_30d?: Json | null
           drains_when?: Json
           energy_pattern?: string | null
@@ -5759,7 +5766,9 @@ export type Database = {
           last_rebuilt_at?: string | null
           mood_delta_7v14?: number | null
           mood_trend_14d?: string | null
+          predictive_flags?: Json
           preferred_coping?: Json
+          recent_insights?: Json
           recent_wins?: Json
           signal_count?: number
           sleep_delta_3v7?: number | null
