@@ -271,6 +271,18 @@ export default function SecurityPrivacy() {
                 we grow, we will add those external attestations and publish them here.
               </p>
             </Section>
+
+            <Section icon={Users} title="Need help?">
+              <p>
+                Questions about privacy or security? Contact us at{' '}
+                <a className="text-primary hover:underline" href="mailto:info@theralinkapp.me">
+                  info@theralinkapp.me
+                </a>
+                . You can also read the{' '}
+                <Link to="/security-faq" className="text-primary hover:underline">Security FAQ</Link>.
+              </p>
+            </Section>
+
           </CardContent>
         </Card>
       </div>
