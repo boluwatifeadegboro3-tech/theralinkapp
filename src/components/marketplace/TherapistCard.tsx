@@ -2,6 +2,7 @@ import { Star, Check } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { formatRate } from '@/lib/currencyUtils';
+import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 
 export interface TherapistData {
   id: string;
@@ -13,6 +14,7 @@ export interface TherapistData {
   therapist_verified: boolean;
   therapist_avatar_url: string | null;
   therapist_currency: string | null;
+  lgbtq_affirming?: boolean | null;
   averageRating?: number;
   reviewCount?: number;
 }
