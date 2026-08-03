@@ -345,6 +345,7 @@ export default function TherapistProfilePage() {
                           <Check className="h-3 w-3" /> Verified
                         </Badge>
                       )}
+                      {t.lgbtq_affirming && <LgbtqAffirmingBadge className="mt-1" />}
                     </div>
                     {t.professional_title && (
                       <p className="text-sm text-muted-foreground mt-1">{t.professional_title}</p>
