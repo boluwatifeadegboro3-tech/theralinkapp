@@ -23,10 +23,20 @@ export function ConnectTherapistCard() {
     if (!user || !hasTherapist) return;
     let cancelled = false;
     (async () => {
-      const { data } = await supabase.rpc('get_connected_therapist_display' as any);
+      const { data: link } = await supabase
+        .from('therapist_clients')
+        .select('therapist_user_id')
+        .eq('client_user_id', user.id)
+        .eq('status', 'active')
+        .maybeSingle();
+      const therapistId = (link as any)?.therapist_user_id;
+      if (cancelled || !therapistId) return;
+      const { data } = await supabase.rpc('get_connected_therapist_display' as any, {
+        p_therapist_user_id: therapistId,
+      });
       if (cancelled) return;
       const row = Array.isArray(data) ? data[0] : data;
-      setTherapistName((row as any)?.display_name ?? (row as any)?.nickname ?? null);
+      setTherapistName((row as any)?.display_name ?? null);
     })();
     return () => {
       cancelled = true;
