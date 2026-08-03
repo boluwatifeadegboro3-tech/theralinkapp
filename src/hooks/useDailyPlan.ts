@@ -11,6 +11,7 @@ import {
   type JourneyStep,
   type VariantHistory,
 } from '@/lib/dailyJourneys';
+import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 
 export type DailyPlanPhase = 'morning' | 'midday' | 'evening';
 export type DailyPlanMode = 'support' | 'arc' | 'close';
