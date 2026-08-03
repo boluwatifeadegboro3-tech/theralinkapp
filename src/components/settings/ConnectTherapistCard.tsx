@@ -1,0 +1,72 @@
+import { useEffect, useState } from 'react';
+import { Link2 } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
+import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { useNavigate } from 'react-router-dom';
+
+/**
+ * Settings entry point for connecting to a therapist after onboarding.
+ * If a connection already exists we show who it is with instead of the field.
+ */
+export function ConnectTherapistCard() {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const { hasTherapist, loading } = useLinkedTherapist();
+  const [therapistName, setTherapistName] = useState<string | null>(null);
+  const [justConnected, setJustConnected] = useState(false);
+
+  useEffect(() => {
+    if (!user || !hasTherapist) return;
+    let cancelled = false;
+    (async () => {
+      const { data } = await supabase.rpc('get_connected_therapist_display' as any);
+      if (cancelled) return;
+      const row = Array.isArray(data) ? data[0] : data;
+      setTherapistName((row as any)?.display_name ?? (row as any)?.nickname ?? null);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [user, hasTherapist]);
+
+  if (loading) return null;
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Link2 className="h-5 w-5 text-primary" />
+          Connect to a therapist
+        </CardTitle>
+        <CardDescription>
+          {hasTherapist || justConnected
+            ? 'You are connected. Everything you choose to share goes to them.'
+            : 'Have an invite from your therapist? Add the link or code here.'}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        {hasTherapist || justConnected ? (
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-sm text-foreground">
+              Connected with <span className="font-medium">{therapistName || 'your therapist'}</span>
+            </p>
+            <Button variant="outline" size="sm" onClick={() => navigate('/my-therapist')}>
+              View
+            </Button>
+          </div>
+        ) : (
+          <>
+            <InviteCodeRedeemer onConnected={() => setJustConnected(true)} />
+            <Button variant="ghost" size="sm" className="px-0" onClick={() => navigate('/therapists')}>
+              Or find a therapist
+            </Button>
+          </>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
