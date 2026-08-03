@@ -1,0 +1,147 @@
+import { memo, useCallback } from 'react';
+import { Link } from 'react-router-dom';
+import { X, TrendingDown, Sparkles, Lightbulb, ShieldAlert, ArrowRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useUserIntelligence, type IntelligenceInsight } from '@/hooks/useUserIntelligence';
+
+const FOREST_DEEP = '#2d4a3e';
+const FOREST = '#4a7c6a';
+const AMBER = '#a8563f';
+const CREAM = '#f7f4ef';
+
+interface IntelligenceCardProps {
+  hasRiskFlag?: boolean;
+}
+
+function insightIcon(insight: IntelligenceInsight) {
+  if (insight.type === 'risk') return <ShieldAlert className="h-4 w-4" />;
+  if (insight.type === 'resilience') return <Sparkles className="h-4 w-4" />;
+  if (insight.type === 'recommendation') return <Lightbulb className="h-4 w-4" />;
+  return <TrendingDown className="h-4 w-4" />;
+}
+
+function insightStyle(insight: IntelligenceInsight) {
+  if (insight.type === 'risk') {
+    return {
+      border: `1px solid rgba(168,86,63,0.25)`,
+      background: '#fff',
+      leftBorder: AMBER,
+      iconColor: AMBER,
+      labelColor: AMBER,
+    };
+  }
+  if (insight.type === 'resilience') {
+    return {
+      border: `1px solid rgba(74,124,106,0.25)`,
+      background: CREAM,
+      leftBorder: FOREST,
+      iconColor: FOREST,
+      labelColor: FOREST_DEEP,
+    };
+  }
+  return {
+    border: `1px solid rgba(74,124,106,0.18)`,
+    background: '#fff',
+    leftBorder: FOREST,
+    iconColor: FOREST,
+    labelColor: FOREST_DEEP,
+  };
+}
+
+export const IntelligenceCard = memo(function IntelligenceCard({ hasRiskFlag }: IntelligenceCardProps) {
+  const { data, loading, dismissInsight } = useUserIntelligence();
+
+  const insight = data?.recent_insights?.[0];
+
+  const handleDismiss = useCallback(
+    (e: React.MouseEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (insight?.dismissible) void dismissInsight(insight.id);
+    },
+    [insight, dismissInsight],
+  );
+
+  if (loading) return null;
+  if (!insight) return null;
+  if (hasRiskFlag && insight.type !== 'risk') return null;
+
+  const style = insightStyle(insight);
+
+  return (
+    <div
+      className="rounded-2xl p-4 relative overflow-hidden"
+      style={{
+        background: style.background,
+        border: style.border,
+        borderLeftWidth: 3,
+        borderLeftColor: style.leftBorder,
+      }}
+    >
+      <div className="flex items-start gap-3">
+        <div
+          className="shrink-0 mt-0.5"
+          style={{ color: style.iconColor }}
+          aria-hidden="true"
+        >
+          {insightIcon(insight)}
+        </div>
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center justify-between gap-2">
+            <p
+              className="text-[11px] font-semibold uppercase tracking-wider"
+              style={{ color: style.labelColor }}
+            >
+              {insight.type === 'risk' && 'We noticed'}
+              {insight.type === 'pattern' && 'Pattern'}
+              {insight.type === 'resilience' && 'We noticed'}
+              {insight.type === 'recommendation' && 'Suggestion'}
+            </p>
+            {insight.dismissible && (
+              <button
+                type="button"
+                onClick={handleDismiss}
+                className="shrink-0 rounded-full p-1 hover:bg-black/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-foreground/20"
+                aria-label="Dismiss this insight"
+              >
+                <X className="h-3.5 w-3.5 text-muted-foreground" />
+              </button>
+            )}
+          </div>
+          <p className="text-[14px] font-medium leading-snug mt-1" style={{ color: '#1a1a14' }}>
+            {insight.summary}
+          </p>
+          {insight.detail && (
+            <p className="text-[12.5px] leading-snug mt-1.5" style={{ color: '#5a564e' }}>
+              {insight.detail}
+            </p>
+          )}
+          {insight.route && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="mt-3 h-8 px-2 text-xs font-medium hover:bg-transparent hover:underline p-0"
+              asChild
+            >
+              <Link to={insight.route} className="inline-flex items-center gap-1">
+                {routeLabel(insight.route)}
+                <ArrowRight className="h-3 w-3" />
+              </Link>
+            </Button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+});
+
+function routeLabel(route: string): string {
+  if (route.includes('/check-in')) return 'Check in';
+  if (route.includes('/journal')) return 'Open journal';
+  if (route.includes('/thera')) return 'Talk to Thera';
+  if (route.includes('/emergency-calm')) return 'Try a reset';
+  if (route.includes('/ritual/evening')) return 'Evening ritual';
+  if (route.includes('/therapeutic-tools')) return 'Browse tools';
+  if (route.includes('/progress')) return 'View progress';
+  return 'Explore';
+}
