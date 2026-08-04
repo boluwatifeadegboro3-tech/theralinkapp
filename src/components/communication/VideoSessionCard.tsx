@@ -31,7 +31,10 @@ export function VideoSessionCard({
 }: VideoSessionCardProps) {
   const sessionDate = new Date(session.scheduled_for);
   const endTime = addMinutes(sessionDate, session.duration_minutes);
-  const isLive = isPast(sessionDate) && isFuture(endTime) && session.status === 'scheduled';
+  // The join link opens 10 minutes before the start time and stays open until the end.
+  const joinWindowOpens = addMinutes(sessionDate, -10);
+  const isLive =
+    isPast(joinWindowOpens) && isFuture(endTime) && session.status === 'scheduled';
   const canJoin = isLive || session.status === 'active';
   const isUpcoming = isFuture(sessionDate);
 
