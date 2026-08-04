@@ -138,22 +138,6 @@ export function TherapistProfileView({ activeClients = [] }: { activeClients?: C
       client_location_note: profile.client_location_note?.trim() || null,
     });
 
-  const toggleAvailable = async (v: boolean) => {
-    set('therapist_available', v);
-    if (!user) return;
-    const { error } = await supabase.from('profiles').update({ therapist_available: v } as any).eq('id', user.id);
-    if (error) {
-      set('therapist_available', !v);
-      toast({ title: 'Update failed', description: error.message, variant: 'destructive' });
-      return;
-    }
-    toast({
-      title: v ? 'Accepting new clients' : 'Not accepting new clients',
-      description: v
-        ? 'Your profile is visible in the Find a Therapist directory.'
-        : 'Your profile is now hidden from the Find a Therapist directory.',
-    });
-  };
 
   if (loading) return <div className="p-8 flex justify-center"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
 
