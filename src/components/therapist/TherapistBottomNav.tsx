@@ -1,5 +1,5 @@
 import { createPortal } from 'react-dom';
-import { Home, Users, Inbox, MoreHorizontal, Sparkles, Bell, BarChart3, CheckSquare, ClipboardEdit, UserCircle, CreditCard, Settings } from 'lucide-react';
+import { CalendarDays, Home, Users, Inbox, MoreHorizontal, Sparkles, Bell, BarChart3, CheckSquare, ClipboardEdit, UserCircle, CreditCard, Settings } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -25,6 +25,7 @@ const PRIMARY_ITEMS: NavItem[] = [
 // so mobile / tablet users can still reach Insights, Notifications, Analytics
 // and workspace/settings/billing without opening the sidebar.
 const MORE_ITEMS: NavItem[] = [
+  { key: 'sessions', label: 'Sessions', icon: CalendarDays },
   { key: 'insights', label: 'Thera Insights', icon: Sparkles },
   { key: 'profile', label: 'Profile', icon: UserCircle },
   { key: 'analytics', label: 'Analytics', icon: BarChart3 },
@@ -79,7 +80,7 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
         <span className="relative">
           <Icon className="h-5 w-5" aria-hidden="true" strokeWidth={isActive ? 2 : 1.6} />
           {badge > 0 && (
-            <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-primary text-primary-foreground text-[9px] font-semibold leading-4 text-center">
+            <span className="absolute -top-1.5 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-destructive text-destructive-foreground text-[9px] font-semibold leading-4 text-center">
               {badge > 9 ? '9+' : badge}
             </span>
           )}
