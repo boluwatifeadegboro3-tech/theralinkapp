@@ -150,10 +150,6 @@ export function DiscoverabilitySection() {
     if (form.public_bio.length > 280) { toast({ title: 'Bio too long', description: 'Please keep your bio under 280 characters.', variant: 'destructive' }); return; }
     setSaving(true);
     const { error } = await supabase.from('profiles').update({
-      discoverable: true,
-      discoverable_status: 'approved',
-      discoverable_submitted_at: new Date().toISOString(),
-      discoverable_rejection_reason: null,
       public_display_name: form.public_display_name.trim(),
       public_modality: form.public_modality.trim(),
       public_region: form.public_region.trim(),
@@ -167,8 +163,11 @@ export function DiscoverabilitySection() {
       public_session_format: form.public_session_format,
       public_accepting_clients: form.public_accepting_clients,
     } as any).eq('id', user.id);
+    if (error) { setSaving(false); toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
+    const { error: listErr } = await supabase.rpc('set_own_discoverability' as any, { _discoverable: true });
     setSaving(false);
-    if (error) { toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
+    if (listErr) { toast({ title: 'Saved, but not listed', description: listErr.message, variant: 'destructive' }); return; }
+    setDiscoverable(true);
     setLive(true);
     toast({ title: "You're live on Find a therapist", description: 'Clients can now discover and message you.' });
   };
