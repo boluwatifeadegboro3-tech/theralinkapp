@@ -7082,6 +7082,10 @@ export type Database = {
       }
       rotate_invite_token: { Args: never; Returns: string }
       seed_demo_client: { Args: { p_therapist_id: string }; Returns: string }
+      set_own_discoverability: {
+        Args: { _discoverable: boolean }
+        Returns: boolean
+      }
       therapist_can_view_client: {
         Args: { client_uuid: string; therapist_uuid: string }
         Returns: boolean
