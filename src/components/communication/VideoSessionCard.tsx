@@ -31,7 +31,10 @@ export function VideoSessionCard({
 }: VideoSessionCardProps) {
   const sessionDate = new Date(session.scheduled_for);
   const endTime = addMinutes(sessionDate, session.duration_minutes);
-  const isLive = isPast(sessionDate) && isFuture(endTime) && session.status === 'scheduled';
+  // The join link opens 10 minutes before the start time and stays open until the end.
+  const joinWindowOpens = addMinutes(sessionDate, -10);
+  const isLive =
+    isPast(joinWindowOpens) && isFuture(endTime) && session.status === 'scheduled';
   const canJoin = isLive || session.status === 'active';
   const isUpcoming = isFuture(sessionDate);
 
@@ -43,7 +46,11 @@ export function VideoSessionCard({
       return <Badge variant="secondary">Completed</Badge>;
     }
     if (isLive || session.status === 'active') {
-      return <Badge className="bg-primary hover:bg-primary/90">Live Now</Badge>;
+      return (
+        <Badge className="bg-primary hover:bg-primary/90">
+          {isUpcoming ? 'Starting soon' : 'Live Now'}
+        </Badge>
+      );
     }
     if (isUpcoming) {
       return <Badge variant="outline">Upcoming</Badge>;

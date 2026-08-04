@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, CheckSquare, Settings, CreditCard, ClipboardEdit, UserCircle, Inbox, Bell, BarChart3, Sparkles } from 'lucide-react';
+import { CalendarDays, LayoutDashboard, Users, CheckSquare, Settings, CreditCard, ClipboardEdit, UserCircle, Inbox, Bell, BarChart3, Sparkles } from 'lucide-react';
 
 import {
   Sidebar,
@@ -13,12 +13,14 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar';
 import { useTherapistRequestCount } from '@/hooks/useTherapistRequestCount';
+import { useNotifications } from '@/hooks/useNotifications';
 
 export type TherapistView =
   | 'dashboard'
   | 'clients'
   | 'tasks'
   | 'requests'
+  | 'sessions'
   | 'workspace'
   | 'insights'
   | 'notifications'
@@ -37,6 +39,7 @@ const mainItems: { key: TherapistView; label: string; icon: typeof LayoutDashboa
   { key: 'clients', label: 'Clients', icon: Users },
   { key: 'tasks', label: 'Tasks', icon: CheckSquare },
   { key: 'requests', label: 'Requests', icon: Inbox },
+  { key: 'sessions', label: 'Sessions', icon: CalendarDays },
   { key: 'workspace', label: 'Workspace', icon: ClipboardEdit },
   { key: 'insights', label: 'Thera Insights', icon: Sparkles },
   { key: 'notifications', label: 'Notifications', icon: Bell },
@@ -53,17 +56,21 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
   const { state, setOpenMobile } = useSidebar();
   const collapsed = state === 'collapsed';
   const requestCount = useTherapistRequestCount();
+  const { unreadCount } = useNotifications();
 
   const renderItem = (item: { key: TherapistView; label: string; icon: typeof LayoutDashboard }) => {
     const isActive = activeView === item.key;
+    const badge =
+      item.key === 'requests' ? requestCount : item.key === 'notifications' ? unreadCount : 0;
     return (
       <SidebarMenuItem key={item.key}>
         <SidebarMenuButton
+          aria-label={badge > 0 ? `${item.label}, ${badge} needing attention` : item.label}
           onClick={() => {
             onViewChange(item.key);
             setOpenMobile(false);
           }}
-          className={`gap-3 rounded-xl transition-colors ${
+          className={`relative gap-3 rounded-xl transition-colors ${
             isActive
               ? 'bg-primary/10 text-primary font-medium'
               : 'text-muted-foreground hover:bg-accent hover:text-foreground'
@@ -72,10 +79,14 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
         >
           <item.icon className="h-4 w-4 shrink-0" />
           {!collapsed && <span className="flex-1">{item.label}</span>}
-          {item.key === 'requests' && requestCount > 0 && (
-            <span className="ml-auto min-w-[18px] h-[18px] px-1 rounded-full bg-primary text-primary-foreground text-[10px] font-semibold leading-[18px] text-center">
-              {requestCount > 9 ? '9+' : requestCount}
-            </span>
+          {badge > 0 && (
+            collapsed ? (
+              <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-destructive" aria-hidden="true" />
+            ) : (
+              <span className="ml-auto min-w-[18px] h-[18px] px-1 rounded-full bg-destructive text-destructive-foreground text-[10px] font-semibold leading-[18px] text-center">
+                {badge > 9 ? '9+' : badge}
+              </span>
+            )
           )}
         </SidebarMenuButton>
       </SidebarMenuItem>

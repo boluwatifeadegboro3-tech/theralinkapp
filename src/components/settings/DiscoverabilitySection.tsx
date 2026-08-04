@@ -73,26 +73,22 @@ export function DiscoverabilitySection() {
 
   const toggleDiscoverable = async (next: boolean) => {
     if (!user) return;
-    if (!next) {
-      const { error } = await supabase.from('profiles').update({ discoverable: false } as any).eq('id', user.id);
-      if (error) { toast({ title: 'Error', variant: 'destructive' }); return; }
-      setDiscoverable(false);
-      setLive(false);
-      toast({ title: 'Removed from public page', description: 'You will not appear on Find a therapist.' });
+    // Written through a security-definer RPC: a profile trigger blocks direct
+    // writes to the discoverable columns, which used to make the switch snap back.
+    const { error } = await supabase.rpc('set_own_discoverability' as any, { _discoverable: next });
+    if (error) {
+      toast({ title: "Couldn't update your listing", description: error.message, variant: 'destructive' });
       return;
     }
-    // The switch is authoritative: turning it on lists you straight away.
-    const { error } = await supabase.from('profiles').update({
-      discoverable: true,
-      discoverable_status: 'approved',
-      discoverable_submitted_at: new Date().toISOString(),
-      discoverable_rejection_reason: null,
-    } as any).eq('id', user.id);
-    if (error) { toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
-    setDiscoverable(true);
-    setLive(true);
-    toast({ title: "You're live on Find a therapist", description: 'Add your details below so clients see a full profile.' });
+    setDiscoverable(next);
+    setLive(next);
+    toast(
+      next
+        ? { title: "You're live on Find a therapist", description: 'Add your details below so clients see a full profile.' }
+        : { title: 'Removed from public page', description: 'You will not appear on Find a therapist.' },
+    );
   };
+
 
   const deletePublicProfile = async () => {
     if (!user) return;
@@ -101,10 +97,8 @@ export function DiscoverabilitySection() {
     );
     if (!ok) return;
     setSaving(true);
+    const { error: unlistErr } = await supabase.rpc('set_own_discoverability' as any, { _discoverable: false });
     const { error } = await supabase.from('profiles').update({
-      discoverable: false,
-      discoverable_status: 'none',
-      discoverable_rejection_reason: null,
       public_display_name: null,
       public_modality: null,
       public_region: null,
@@ -117,7 +111,8 @@ export function DiscoverabilitySection() {
       discoverable_show_accreditation: false,
     } as any).eq('id', user.id);
     setSaving(false);
-    if (error) { toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
+    const failure = unlistErr || error;
+    if (failure) { toast({ title: 'Error', description: failure.message, variant: 'destructive' }); return; }
     setDiscoverable(false);
     setLive(false);
     setForm({
@@ -154,10 +149,6 @@ export function DiscoverabilitySection() {
     if (form.public_bio.length > 280) { toast({ title: 'Bio too long', description: 'Please keep your bio under 280 characters.', variant: 'destructive' }); return; }
     setSaving(true);
     const { error } = await supabase.from('profiles').update({
-      discoverable: true,
-      discoverable_status: 'approved',
-      discoverable_submitted_at: new Date().toISOString(),
-      discoverable_rejection_reason: null,
       public_display_name: form.public_display_name.trim(),
       public_modality: form.public_modality.trim(),
       public_region: form.public_region.trim(),
@@ -171,8 +162,11 @@ export function DiscoverabilitySection() {
       public_session_format: form.public_session_format,
       public_accepting_clients: form.public_accepting_clients,
     } as any).eq('id', user.id);
+    if (error) { setSaving(false); toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
+    const { error: listErr } = await supabase.rpc('set_own_discoverability' as any, { _discoverable: true });
     setSaving(false);
-    if (error) { toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
+    if (listErr) { toast({ title: 'Saved, but not listed', description: listErr.message, variant: 'destructive' }); return; }
+    setDiscoverable(true);
     setLive(true);
     toast({ title: "You're live on Find a therapist", description: 'Clients can now discover and message you.' });
   };

@@ -30,6 +30,7 @@ import { HomeView } from '@/components/therapist/dashboard';
 import { TherapistSettingsView } from '@/components/therapist/TherapistSettingsView';
 import { TherapistProfileView } from '@/components/therapist/TherapistProfileView';
 import { TherapistRequestsView } from '@/components/therapist/TherapistRequestsView';
+import { TherapistSessionsView } from '@/components/therapist/TherapistSessionsView';
 import { FirstClientGuide } from '@/components/therapist/FirstClientGuide';
 import { TherapistEmptyState } from '@/components/therapist/TherapistEmptyState';
 import { TherapistNotificationsView } from '@/components/therapist/TherapistNotificationsView';
@@ -414,17 +415,40 @@ export default function Therapist() {
         body: payload,
         headers: freshToken ? { Authorization: `Bearer ${freshToken}` } : undefined,
       });
-      // Server-side plan-limit rejection (safety net if the client cache is stale).
-      const serverErr = (data as any)?.error;
-      if (serverErr === 'client_limit_reached' || serverErr === 'invitation_failed') {
-        if (serverErr === 'client_limit_reached') {
-          setUpgradeReason('limit_reached');
-          setUpgradeModalOpen(true);
-          checkSubscription();
-          return;
-        }
+      // Non-2xx responses arrive as `error` with the real body on error.context,
+      // so read that before falling back to a generic message.
+      let serverErr = (data as any)?.error as string | undefined;
+      let serverMessage: string | undefined;
+      if (error) {
+        try {
+          const body = await (error as any)?.context?.json?.();
+          serverErr = body?.error ?? serverErr;
+          serverMessage = body?.message;
+        } catch { /* body unavailable */ }
       }
-      if (error) throw error;
+
+      // Server-side plan-limit rejection (safety net if the client cache is stale).
+      if (serverErr === 'client_limit_reached') {
+        setUpgradeReason('limit_reached');
+        setUpgradeModalOpen(true);
+        checkSubscription();
+        toast({
+          title: "You've reached your plan's client limit",
+          description: 'Upgrade your plan to invite more clients.',
+        });
+        return;
+      }
+      if (error) {
+        const friendly: Record<string, string> = {
+          already_pending: 'That person already has an open invitation from you.',
+          cannot_invite_self: 'You cannot invite your own email address.',
+          forbidden: 'Your therapist account needs to be verified before inviting clients.',
+          email_send_failed: 'The invitation was created but the email could not be sent. Share your invite link instead.',
+        };
+        throw new Error(
+          (serverErr && friendly[serverErr]) || serverMessage || 'Could not send the invitation. Please try again.',
+        );
+      }
       // Activation funnel: therapist sent an invitation.
       void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
         fireActivation('therapist_invite_sent', user?.id, { mode: (data as any)?.mode ?? 'unknown' }),
@@ -711,6 +735,9 @@ export default function Therapist() {
 
       case 'requests':
         return <TherapistRequestsView />;
+
+      case 'sessions':
+        return <TherapistSessionsView activeClients={activeClients} />;
 
       case 'workspace':
         return (

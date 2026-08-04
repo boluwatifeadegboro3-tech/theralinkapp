@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Users, UserPlus, AlertTriangle, Search, X, TrendingUp, TrendingDown, Minus } from 'lucide-react';
+import { Users, UserPlus, AlertTriangle, Search, X, TrendingUp, TrendingDown, Minus, ChevronDown } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -67,6 +67,7 @@ export function ClientsTab({
   const [moodFilter, setMoodFilter] = useState<MoodFilter>('all');
   const [detailClient, setDetailClient] = useState<Client | null>(null);
   const [initialDetailTab, setInitialDetailTab] = useState('overview');
+  const [invitesOpen, setInvitesOpen] = useState(false);
 
   const handlePrepClick = (client: Client) => {
     setInitialDetailTab('prep');
@@ -128,6 +129,37 @@ export function ClientsTab({
     return (
       <div className="space-y-4">
         <TherapistInviteLinkCard />
+
+      {/* Pending invitations live in one quiet, foldable strip so the client
+          list stays a list of actual clients. */}
+      {(pendingInvitations.length > 0 || pendingClients.length > 0) && (
+        <div className="rounded-xl border border-border bg-muted/30 overflow-hidden">
+          <button
+            type="button"
+            onClick={() => setInvitesOpen((o) => !o)}
+            aria-expanded={invitesOpen}
+            className="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-muted/50 transition-colors"
+          >
+            <span className="text-sm text-muted-foreground">
+              {pendingInvitations.length + pendingClients.length} invitation
+              {pendingInvitations.length + pendingClients.length > 1 ? 's' : ''} awaiting a response
+            </span>
+            <ChevronDown
+              className={`h-4 w-4 text-muted-foreground transition-transform ${invitesOpen ? 'rotate-180' : ''}`}
+            />
+          </button>
+          {invitesOpen && (
+            <div className="p-3 pt-0 space-y-2">
+              {pendingInvitations.map((inv) => (
+                <PendingInvitationCard key={inv.id} invitation={inv} onChanged={onRefresh} />
+              ))}
+              {pendingClients.map((client) => (
+                <PendingClientCard key={client.id} client={client} onCancelled={onRefresh} />
+              ))}
+            </div>
+          )}
+        </div>
+      )}
         <Card>
           <CardContent className="p-8 text-center">
             <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
@@ -279,33 +311,6 @@ export function ClientsTab({
         </div>
       )}
 
-      {/* Invitations (client_invitations) */}
-      {pendingInvitations.length > 0 && (
-        <div>
-          <h3 className="text-sm font-medium text-muted-foreground mb-2">
-            Invitations ({pendingInvitations.length})
-          </h3>
-          <div className="grid gap-2">
-            {pendingInvitations.map((inv) => (
-              <PendingInvitationCard key={inv.id} invitation={inv} onChanged={onRefresh} />
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Legacy pending client links */}
-      {pendingClients.length > 0 && (
-        <div>
-          <h3 className="text-sm font-medium text-muted-foreground mb-2">
-            {t('invite.pending')} ({pendingClients.length})
-          </h3>
-          <div className="grid gap-2">
-            {pendingClients.map((client) => (
-              <PendingClientCard key={client.id} client={client} onCancelled={onRefresh} />
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 }

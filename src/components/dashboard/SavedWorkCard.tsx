@@ -18,7 +18,7 @@ export function SavedWorkCard() {
           Your saved work
         </h2>
         <button
-          onClick={() => navigate('/timeline')}
+          onClick={() => navigate('/therapeutic-tools')}
           className="text-xs text-primary hover:underline"
         >
           See all

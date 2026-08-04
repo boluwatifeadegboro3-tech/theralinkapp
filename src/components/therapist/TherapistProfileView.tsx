@@ -138,22 +138,6 @@ export function TherapistProfileView({ activeClients = [] }: { activeClients?: C
       client_location_note: profile.client_location_note?.trim() || null,
     });
 
-  const toggleAvailable = async (v: boolean) => {
-    set('therapist_available', v);
-    if (!user) return;
-    const { error } = await supabase.from('profiles').update({ therapist_available: v } as any).eq('id', user.id);
-    if (error) {
-      set('therapist_available', !v);
-      toast({ title: 'Update failed', description: error.message, variant: 'destructive' });
-      return;
-    }
-    toast({
-      title: v ? 'Accepting new clients' : 'Not accepting new clients',
-      description: v
-        ? 'Your profile is visible in the Find a Therapist directory.'
-        : 'Your profile is now hidden from the Find a Therapist directory.',
-    });
-  };
 
   if (loading) return <div className="p-8 flex justify-center"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
 
@@ -173,18 +157,8 @@ export function TherapistProfileView({ activeClients = [] }: { activeClients?: C
         </div>
       </header>
 
-      {/* Accepting new clients — top-level toggle, immediate save. */}
-      <div className="rounded-2xl border border-border bg-card p-4 flex items-start justify-between gap-4">
-        <div>
-          <div className="text-sm font-semibold text-foreground">Accepting new clients</div>
-          <p className="text-xs text-muted-foreground mt-1">
-            {profile.therapist_available
-              ? 'Your profile shows in the Find a Therapist directory.'
-              : 'Your profile is hidden from the directory. Existing clients are unaffected.'}
-          </p>
-        </div>
-        <Switch checked={!!profile.therapist_available} onCheckedChange={toggleAvailable} />
-      </div>
+      {/* Directory listing is controlled in Settings → Public profile. */}
+
 
       <Accordion type="single" collapsible defaultValue="identity" className="space-y-3">
         <Section value="identity" icon={UserCircle} title="Public identity" subtitle="How clients see you in search and on your profile.">
