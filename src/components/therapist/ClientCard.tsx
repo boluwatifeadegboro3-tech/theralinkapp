@@ -58,11 +58,6 @@ export const ClientCard = memo(function ClientCard({
   const [savingName, setSavingName] = useState(false);
   const [displayName, setDisplayName] = useState<string | null>(null);
 
-  // Quick note state
-  const [quickNoteOpen, setQuickNoteOpen] = useState(false);
-  const [quickNoteText, setQuickNoteText] = useState('');
-  const [quickNoteType, setQuickNoteType] = useState<QuickNoteType>('follow-up');
-  const [savingNote, setSavingNote] = useState(false);
 
   const clientName = displayName ?? client.profile.nickname ?? 'Client';
   const therapistClientId = client.therapistClientId || client.id;
