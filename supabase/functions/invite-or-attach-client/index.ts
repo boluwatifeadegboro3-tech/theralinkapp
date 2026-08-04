@@ -122,27 +122,42 @@ Deno.serve(async (req) => {
 
     // Delegate to send-client-invitation — creates client_invitations row,
     // in-app notification for existing accounts, and best-effort email.
-    const { data: inviteResp, error: inviteErr } = await admin.functions.invoke(
-      'send-client-invitation',
-      {
-        body: {
-          email,
-          message: note ?? undefined,
-        },
-        headers: { Authorization: auth },
+    // Called over fetch (not functions.invoke) so the downstream status code and
+    // error message survive — invoke collapses everything into a generic non-2xx.
+    const inviteRes = await fetch(`${supabaseUrl}/functions/v1/send-client-invitation`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: auth,
+        apikey: anonKey,
       },
-    )
-    if (inviteErr) {
-      console.error('send-client-invitation failed', inviteErr)
-      return json({ error: 'invitation_failed' }, 500)
+      body: JSON.stringify({ email, message: note ?? undefined }),
+    })
+
+    const inviteText = await inviteRes.text()
+    let inviteResp: any = null
+    try { inviteResp = inviteText ? JSON.parse(inviteText) : null } catch { /* non-JSON body */ }
+
+    if (!inviteRes.ok) {
+      console.error('send-client-invitation failed', inviteRes.status, inviteText)
+      return json(
+        {
+          error: inviteResp?.error || 'invitation_failed',
+          message:
+            inviteResp?.message ||
+            inviteResp?.error ||
+            'We could not send that invitation. Please try again.',
+        },
+        inviteRes.status,
+      )
     }
 
     return json({
       mode: foundUserId ? 'existing_user' : 'new_user',
       alreadyConnected: false,
-      invitationId: (inviteResp as any)?.invitationId,
-      emailSent: (inviteResp as any)?.emailSent ?? true,
-      connectUrl: (inviteResp as any)?.inviteUrl,
+      invitationId: inviteResp?.invitationId,
+      emailSent: inviteResp?.emailSent ?? true,
+      connectUrl: inviteResp?.inviteUrl,
       matchedExistingUser: !!foundUserId,
     })
   } catch (e) {
