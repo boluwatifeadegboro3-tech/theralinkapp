@@ -97,10 +97,8 @@ export function DiscoverabilitySection() {
     );
     if (!ok) return;
     setSaving(true);
+    const { error: unlistErr } = await supabase.rpc('set_own_discoverability' as any, { _discoverable: false });
     const { error } = await supabase.from('profiles').update({
-      discoverable: false,
-      discoverable_status: 'none',
-      discoverable_rejection_reason: null,
       public_display_name: null,
       public_modality: null,
       public_region: null,
@@ -113,7 +111,8 @@ export function DiscoverabilitySection() {
       discoverable_show_accreditation: false,
     } as any).eq('id', user.id);
     setSaving(false);
-    if (error) { toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
+    const failure = unlistErr || error;
+    if (failure) { toast({ title: 'Error', description: failure.message, variant: 'destructive' }); return; }
     setDiscoverable(false);
     setLive(false);
     setForm({
