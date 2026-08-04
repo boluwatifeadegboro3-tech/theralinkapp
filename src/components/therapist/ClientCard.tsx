@@ -123,35 +123,6 @@ export const ClientCard = memo(function ClientCard({
     }
   };
 
-  const saveQuickNote = async () => {
-    const trimmed = quickNoteText.trim().slice(0, 500);
-    if (!trimmed) return;
-    setSavingNote(true);
-    try {
-      const { error } = await supabase.from('therapist_session_notes').insert({
-        therapist_id: therapistId,
-        client_id: client.client_user_id,
-        note_type: quickNoteType,
-        session_date: format(new Date(), 'yyyy-MM-dd'),
-        note_content: trimmed,
-      });
-      if (error) throw error;
-      toast({ title: t('clients.quickNoteSaved'), description: clientName });
-      setQuickNoteText('');
-      setQuickNoteType('follow-up');
-      setQuickNoteOpen(false);
-    } catch {
-      toast({ title: t('clients.saveNameError'), description: t('clients.saveNameErrorDesc'), variant: 'destructive' });
-    } finally {
-      setSavingNote(false);
-    }
-  };
-
-  const noteTypeOptions: { key: QuickNoteType; label: string }[] = [
-    { key: 'follow-up', label: t('clients.quickNoteTypeFollowUp') },
-    { key: 'observation', label: t('clients.quickNoteTypeObservation') },
-    { key: 'check-in', label: t('clients.quickNoteTypeCheckIn') },
-  ];
 
   return (
     <>
