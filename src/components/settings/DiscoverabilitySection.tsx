@@ -73,26 +73,22 @@ export function DiscoverabilitySection() {
 
   const toggleDiscoverable = async (next: boolean) => {
     if (!user) return;
-    if (!next) {
-      const { error } = await supabase.from('profiles').update({ discoverable: false } as any).eq('id', user.id);
-      if (error) { toast({ title: 'Error', variant: 'destructive' }); return; }
-      setDiscoverable(false);
-      setLive(false);
-      toast({ title: 'Removed from public page', description: 'You will not appear on Find a therapist.' });
+    // Written through a security-definer RPC: a profile trigger blocks direct
+    // writes to the discoverable columns, which used to make the switch snap back.
+    const { error } = await supabase.rpc('set_own_discoverability' as any, { _discoverable: next });
+    if (error) {
+      toast({ title: "Couldn't update your listing", description: error.message, variant: 'destructive' });
       return;
     }
-    // The switch is authoritative: turning it on lists you straight away.
-    const { error } = await supabase.from('profiles').update({
-      discoverable: true,
-      discoverable_status: 'approved',
-      discoverable_submitted_at: new Date().toISOString(),
-      discoverable_rejection_reason: null,
-    } as any).eq('id', user.id);
-    if (error) { toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
-    setDiscoverable(true);
-    setLive(true);
-    toast({ title: "You're live on Find a therapist", description: 'Add your details below so clients see a full profile.' });
+    setDiscoverable(next);
+    setLive(next);
+    toast(
+      next
+        ? { title: "You're live on Find a therapist", description: 'Add your details below so clients see a full profile.' }
+        : { title: 'Removed from public page', description: 'You will not appear on Find a therapist.' },
+    );
   };
+
 
   const deletePublicProfile = async () => {
     if (!user) return;
