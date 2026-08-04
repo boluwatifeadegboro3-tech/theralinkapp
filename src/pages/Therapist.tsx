@@ -30,6 +30,7 @@ import { HomeView } from '@/components/therapist/dashboard';
 import { TherapistSettingsView } from '@/components/therapist/TherapistSettingsView';
 import { TherapistProfileView } from '@/components/therapist/TherapistProfileView';
 import { TherapistRequestsView } from '@/components/therapist/TherapistRequestsView';
+import { TherapistSessionsView } from '@/components/therapist/TherapistSessionsView';
 import { FirstClientGuide } from '@/components/therapist/FirstClientGuide';
 import { TherapistEmptyState } from '@/components/therapist/TherapistEmptyState';
 import { TherapistNotificationsView } from '@/components/therapist/TherapistNotificationsView';
@@ -711,6 +712,9 @@ export default function Therapist() {
 
       case 'requests':
         return <TherapistRequestsView />;
+
+      case 'sessions':
+        return <TherapistSessionsView activeClients={activeClients} />;
 
       case 'workspace':
         return (
