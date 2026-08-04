@@ -173,18 +173,8 @@ export function TherapistProfileView({ activeClients = [] }: { activeClients?: C
         </div>
       </header>
 
-      {/* Accepting new clients — top-level toggle, immediate save. */}
-      <div className="rounded-2xl border border-border bg-card p-4 flex items-start justify-between gap-4">
-        <div>
-          <div className="text-sm font-semibold text-foreground">Accepting new clients</div>
-          <p className="text-xs text-muted-foreground mt-1">
-            {profile.therapist_available
-              ? 'Your profile shows in the Find a Therapist directory.'
-              : 'Your profile is hidden from the directory. Existing clients are unaffected.'}
-          </p>
-        </div>
-        <Switch checked={!!profile.therapist_available} onCheckedChange={toggleAvailable} />
-      </div>
+      {/* Directory listing is controlled in Settings → Public profile. */}
+
 
       <Accordion type="single" collapsible defaultValue="identity" className="space-y-3">
         <Section value="identity" icon={UserCircle} title="Public identity" subtitle="How clients see you in search and on your profile.">
