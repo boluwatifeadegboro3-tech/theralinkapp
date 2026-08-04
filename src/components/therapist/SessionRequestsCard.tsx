@@ -384,6 +384,7 @@ export function SessionRequestsCard() {
             onAcceptPublic={() => respondPublic(row, 'accept')}
             onDeclinePublicOpen={() => setDeclineFor(row)}
             onCancelInvite={() => cancelInvite(row)}
+            onCancelSession={() => cancelClientSession(row)}
             onCopyInvite={() => copyInviteLink(row)}
           />
         ))}
