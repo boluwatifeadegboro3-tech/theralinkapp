@@ -238,12 +238,74 @@ export function SessionRequestsCard() {
   };
 
   const respondClientSession = async (row: Row, action: 'confirmed' | 'declined') => {
+    if (!user) return;
     setBusy(row.id);
     const { error } = await (supabase as any).from('session_requests')
       .update({ status: action }).eq('id', row.raw.id);
+    if (error) {
+      setBusy(null);
+      toast({ title: 'Error', description: 'Could not update request.', variant: 'destructive' });
+      return;
+    }
+
+    // Confirming a request books the actual video session so it shows up under
+    // Sessions for both sides, with a join link.
+    if (action === 'confirmed') {
+      try {
+        const roomName = `theralink-tc-${crypto.randomUUID().slice(0, 12)}`;
+        const { data: created, error: createErr } = await (supabase as any)
+          .from('therapist_client_video_sessions')
+          .insert({
+            therapist_client_id: row.raw.therapist_client_id,
+            room_name: roomName,
+            scheduled_for: new Date(row.raw.proposed_time).toISOString(),
+            duration_minutes: 50,
+            notes: row.raw.client_note || null,
+            created_by: user.id,
+          })
+          .select('id')
+          .single();
+        if (createErr) throw createErr;
+        if (created?.id) {
+          supabase.functions
+            .invoke('sync-video-session-integrations', {
+              body: { video_session_id: created.id, action: 'create' },
+            })
+            .catch((e) => console.warn('session integration sync failed', e));
+        }
+        toast({
+          title: 'Session confirmed',
+          description: 'It is now booked under Sessions with a video link.',
+        });
+      } catch (e: any) {
+        toast({
+          title: 'Confirmed, but not booked',
+          description: e?.message || 'Add the session manually from the client workspace.',
+          variant: 'destructive',
+        });
+      }
+    } else {
+      toast({ title: 'Request declined' });
+    }
     setBusy(null);
-    if (error) { toast({ title: 'Error', description: 'Could not update request.', variant: 'destructive' }); return; }
-    toast({ title: action === 'confirmed' ? 'Session confirmed' : 'Request declined' });
+    load();
+  };
+
+  const cancelClientSession = async (row: Row) => {
+    setBusy(row.id);
+    const { error } = await (supabase as any).from('session_requests')
+      .update({ status: 'cancelled' }).eq('id', row.raw.id);
+    if (!error && row.raw.proposed_time && row.raw.therapist_client_id) {
+      await (supabase as any)
+        .from('therapist_client_video_sessions')
+        .update({ status: 'cancelled' })
+        .eq('therapist_client_id', row.raw.therapist_client_id)
+        .eq('scheduled_for', new Date(row.raw.proposed_time).toISOString())
+        .eq('status', 'scheduled');
+    }
+    setBusy(null);
+    if (error) { toast({ title: 'Error', description: 'Could not cancel this session.', variant: 'destructive' }); return; }
+    toast({ title: 'Session cancelled', description: 'Your client has been updated.' });
     load();
   };
 
