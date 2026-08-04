@@ -34,18 +34,20 @@ type QuickNoteType = 'follow-up' | 'check-in' | 'observation';
 
 interface ClientCardProps {
   client: Client;
-  therapistId: string;
-  onChat: (client: { therapistClientId: string; name: string }) => void;
-  onVideo: (client: { therapistClientId: string; name: string }) => void;
-  onGeneratePrep: (clientId: string) => void;
+  therapistId?: string;
+  onChat?: (client: { therapistClientId: string; name: string }) => void;
+  onVideo?: (client: { therapistClientId: string; name: string }) => void;
+  onGeneratePrep?: (clientId: string) => void;
   onRemoveClient?: (clientUserId: string) => void;
   onNameChange?: (clientUserId: string, newName: string) => void;
   onViewDetail?: (client: Client) => void;
   onAssignExercise?: (clientUserId: string) => void;
 }
 
+// The client list is for viewing, adding and removing clients only.
+// Clinical actions (chat, video, notes, prep) live in the Workspace view.
 export const ClientCard = memo(function ClientCard({
-  client, therapistId, onChat, onVideo, onGeneratePrep, onRemoveClient, onNameChange, onViewDetail, onAssignExercise
+  client, onRemoveClient, onNameChange, onViewDetail, onAssignExercise
 }: ClientCardProps) {
 
   const { t } = useTranslation('therapist');
