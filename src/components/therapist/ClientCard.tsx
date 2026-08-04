@@ -400,10 +400,6 @@ export const ClientCard = memo(function ClientCard({
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   {/* Mobile-only items */}
-                  <DropdownMenuItem className="sm:hidden" onClick={() => setQuickNoteOpen(true)}>
-                    <StickyNote className="h-4 w-4 mr-2" />
-                    {t('clients.quickNote')}
-                  </DropdownMenuItem>
                   <DropdownMenuItem className="sm:hidden" onClick={startEditing}>
                     <Pencil className="h-4 w-4 mr-2" />
                     {t('clients.editName')}
