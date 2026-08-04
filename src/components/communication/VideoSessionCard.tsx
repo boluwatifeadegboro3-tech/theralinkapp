@@ -46,7 +46,11 @@ export function VideoSessionCard({
       return <Badge variant="secondary">Completed</Badge>;
     }
     if (isLive || session.status === 'active') {
-      return <Badge className="bg-primary hover:bg-primary/90">Live Now</Badge>;
+      return (
+        <Badge className="bg-primary hover:bg-primary/90">
+          {isUpcoming ? 'Starting soon' : 'Live Now'}
+        </Badge>
+      );
     }
     if (isUpcoming) {
       return <Badge variant="outline">Upcoming</Badge>;
