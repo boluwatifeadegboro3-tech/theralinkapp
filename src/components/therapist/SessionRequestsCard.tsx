@@ -415,6 +415,7 @@ interface RowProps {
   onAcceptPublic: () => void;
   onDeclinePublicOpen: () => void;
   onCancelInvite: () => void;
+  onCancelSession: () => void;
   onCopyInvite: () => void;
 }
 
@@ -485,6 +486,14 @@ function RequestRow(p: RowProps) {
               </Button>
             </>
           )}
+        </div>
+      )}
+
+      {row.source === 'session_requests' && (row.status === 'confirmed' || row.status === 'pending') && (
+        <div className="pt-1">
+          <Button size="sm" variant="ghost" onClick={p.onCancelSession} disabled={p.busy}>
+            <X className="h-4 w-4 mr-1" /> Cancel session
+          </Button>
         </div>
       )}
 
