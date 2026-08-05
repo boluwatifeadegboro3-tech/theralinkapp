@@ -37,8 +37,12 @@ export function QuickNoteCard({ clients }: QuickNoteCardProps) {
       if (error) throw error;
       toast({ title: t('clients.quickNoteSaved') });
       setText('');
-    } catch {
-      toast({ title: t('clients.saveNameError'), variant: 'destructive' });
+    } catch (e: any) {
+      toast({
+        title: t('clients.saveNameError'),
+        description: e?.message || 'Please try again.',
+        variant: 'destructive',
+      });
     } finally {
       setSaving(false);
     }
