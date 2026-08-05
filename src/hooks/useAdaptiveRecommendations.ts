@@ -251,7 +251,7 @@ export function useAdaptiveRecommendations(options: UseAdaptiveRecommendationsOp
       name: track.name,
       reason: reasonFromScore(track, tags, focusAreas, moodTrend, stressTrend, sleepTrend),
       explanation: `This matches what Theralink sees in your recent patterns: ${tags.slice(0, 3).join(', ') || 'early days yet'}.`,
-      route: trackRoute(track),
+      ...trackDestination(track),
       score: scoreTrack(track, tags, focusAreas, moodTrend, stressTrend, sleepTrend, completedTrackIds, toolHistory),
     }));
 
@@ -260,9 +260,10 @@ export function useAdaptiveRecommendations(options: UseAdaptiveRecommendationsOp
       name: tool.name,
       reason: reasonFromScore(tool, tags, focusAreas, moodTrend, stressTrend, sleepTrend),
       explanation: `A quick tool that fits your current state.`,
-      route: toolRoute(tool),
+      ...toolDestination(tool),
       score: scoreTool(tool, tags, focusAreas, moodTrend, stressTrend, sleepTrend, toolHistory),
     }));
+
 
     return [...trackRecs, ...toolRecs]
       .sort((a, b) => b.score - a.score)
