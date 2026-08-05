@@ -16,7 +16,8 @@ import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { TherapistFeatureGate } from './TherapistFeatureGate';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
-  Target, BookOpen, Notebook, Video, Download, CalendarPlus, Loader2, Pencil, CalendarClock
+  Target, BookOpen, Notebook, Video, Download, CalendarPlus, Loader2, Pencil, CalendarClock,
+  MessageCircle
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { exportWorkspacePDF } from '@/lib/exportPDF';
