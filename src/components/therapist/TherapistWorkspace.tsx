@@ -243,6 +243,13 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
     s.status === 'scheduled' &&
     new Date(s.scheduled_for) >= now
   );
+  // Join link opens 10 minutes before the start and stays open for 2 hours.
+  const joinableSession = sessions.find((s) => {
+    if (s.status === 'cancelled') return false;
+    const start = new Date(s.scheduled_for).getTime();
+    return Date.now() >= start - 10 * 60 * 1000 && Date.now() <= start + 2 * 60 * 60 * 1000;
+  }) || null;
+
 
   const tabs = [
     { id: 'clinical', label: t('workspace.tabs.notes'), icon: Notebook },
