@@ -560,6 +560,10 @@ Deno.serve(async (req) => {
     const bodyCustomFocusAreas: string[] | null = Array.isArray(body?.custom_focus_areas)
       ? body.custom_focus_areas.map((v: unknown) => String(v).trim()).filter(Boolean).slice(0, 5)
       : null;
+    // The user's own local hour. UTC on the server is not the user's day.
+    const rawHour = Number(body?.local_hour);
+    const clientHour: number | null =
+      Number.isFinite(rawHour) && rawHour >= 0 && rawHour <= 23 ? Math.floor(rawHour) : null;
 
     const today = new Date().toISOString().slice(0, 10);
 
@@ -681,7 +685,7 @@ Deno.serve(async (req) => {
       }
     }
 
-    const signals: Signals = { triggers, boostedCategories, mood, stress, hour: localHour() };
+    const signals: Signals = { triggers, boostedCategories, mood, stress, hour: clientHour ?? localHour() };
 
     // Extract every distinct concern, rank them, then blend the plan so each
     // concern is addressed at least once before any concern gets a second slot.
@@ -708,8 +712,14 @@ Deno.serve(async (req) => {
             boostedCategories: [...concern.categories, ...signals.boostedCategories],
           }
         : signals;
-      const scored = library
-        .filter((a) => !dayPickIds.has(a.id))
+      // Hard time-band filter: an action may only fill a slot whose band it
+      // declares (or "any"). Falls back to band-agnostic actions, and only
+      // then to the whole library, so a plan is never short.
+      const bands = pickSlotBands(slot);
+      const inBand = library.filter((a) => !dayPickIds.has(a.id) && a.time_bands.some((b) => bands.includes(b)));
+      const anyBand = library.filter((a) => !dayPickIds.has(a.id) && (a.time_bands.length === 0 || a.time_bands.includes("any")));
+      const pool = inBand.length > 0 ? inBand : (anyBand.length > 0 ? anyBand : library.filter((a) => !dayPickIds.has(a.id)));
+      const scored = pool
         .map((a) => ({ a, score: scoreAction(a, concernSignals, slot, seenIds, skipCountByCat) }))
         .filter((x) => Number.isFinite(x.score))
         .sort((x, y) => y.score - x.score);
@@ -719,6 +729,7 @@ Deno.serve(async (req) => {
         dayPickIds.add(action.id);
       }
     });
+
 
     const reasonFor = (a: LibraryAction, concern: Concern | null) => {
       if (concern) return `This is for the ${concern.label} you mentioned.`;

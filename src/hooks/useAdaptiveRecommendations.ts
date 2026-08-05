@@ -6,7 +6,12 @@ export interface AdaptiveRecommendation {
   name: string;
   reason: string;
   explanation: string;
+  /** In-app destination. Empty when this is an off-app action. */
   route: string;
+  /** True when nothing in the app fits and we suggest a real-world action. */
+  offApp?: boolean;
+  /** The real-world instruction shown when offApp is true. */
+  action?: string;
   score: number;
 }
 
@@ -15,6 +20,8 @@ export interface TrackItem {
   name: string;
   description?: string;
   tags?: string[];
+  /** Explicit destination. Takes priority over keyword matching. */
+  route?: string;
 }
 
 export interface ToolItem {
@@ -22,27 +29,75 @@ export interface ToolItem {
   name: string;
   type: string;
   tags?: string[];
+  /** Explicit destination. Takes priority over keyword matching. */
+  route?: string;
 }
 
 const KEYWORD_TO_ROUTE: Record<string, string> = {
-  anxiety: '/emergency-calm?start=grounding',
-  worry: '/emergency-calm?start=breathing',
+  panic: '/moments/spiralling',
+  spiral: '/moments/spiralling',
+  anxiety: '/moments/ground',
+  anxious: '/moments/ground',
+  grounding: '/moments/ground',
+  worry: '/tools?tool=worry-tree',
+  overthinking: '/tools?tool=rumination-timer',
+  rumination: '/tools?tool=rumination-timer',
   stress: '/emergency-calm?start=breathing',
-  burnout: '/emergency-calm?start=breathing',
-  overwhelm: '/emergency-calm?start=grounding',
-  overthinking: '/therapeutic-tools',
-  rumination: '/therapeutic-tools',
+  overwhelm: '/moments/overwhelmed',
+  burnout: '/tools?tool=burnout-check',
+  'burnt out': '/tools?tool=burnout-check',
+  energy: '/tools?tool=energy-audit',
+  boundaries: '/tools?tool=boundary-builder',
+  boundary: '/tools?tool=boundary-builder',
   sleep: '/ritual/evening',
   insomnia: '/ritual/evening',
+  evening: '/ritual/evening',
   loneliness: '/journal',
-  mood: '/journal',
+  lonely: '/journal',
+  mood: '/check-in',
   depression: '/journal',
-  trauma: '/emergency-calm?start=grounding',
-  grounding: '/emergency-calm?start=grounding',
-  confidence: '/therapeutic-tools',
-  relationship: '/journal',
-  grief: '/journal',
+  low: '/journal',
+  trauma: '/moments/ground',
+  safe: '/tools?tool=safe-place',
+  confidence: '/tools?tool=social-confidence',
+  social: '/tools?tool=social-confidence',
+  relationship: '/tools?tool=communication-templates',
+  parenting: '/journal',
+  grief: '/moments/grief',
+  decision: '/tools?tool=change-readiness',
+  urge: '/tools?tool=urge-surfing',
+  habit: '/tools?tool=habit-tracker',
+  goal: '/tools?tool=micro-goals',
+  focus: '/tools?tool=focus-block',
+  thought: '/tools?tool=thought-challenge',
+  reflection: '/journal',
+  journal: '/journal',
+  progress: '/growth',
+  talk: '/support-chat',
+  thera: '/support-chat',
 };
+
+/**
+ * Real-world actions used when nothing in the app genuinely matches, so a
+ * recommendation never becomes a dead link into a generic list.
+ */
+const OFF_APP_ACTIONS: Array<{ test: RegExp; action: string }> = [
+  { test: /(burnout|burnt out|exhaust|tired|drained)/, action: 'Take a 15 minute break away from screens before your next task.' },
+  { test: /(sleep|insomnia|night)/, action: 'Put your phone in another room an hour before bed tonight.' },
+  { test: /(lonely|loneliness|isolat)/, action: 'Send one short message to someone you have not spoken to this week.' },
+  { test: /(anger|frustrat|irritab)/, action: 'Step outside and walk for five minutes before responding to what annoyed you.' },
+  { test: /(parent|family|child)/, action: 'Give one uninterrupted ten minute stretch of attention today, phone away.' },
+  { test: /(work|deadline|admin)/, action: 'Pick the three things that actually matter today and let the rest wait.' },
+  { test: /(body|pain|movement)/, action: 'Stretch or walk for five minutes to let your body reset.' },
+];
+
+function offAppActionFor(hay: string): string {
+  for (const { test, action } of OFF_APP_ACTIONS) {
+    if (test.test(hay)) return action;
+  }
+  return 'Step outside for five minutes without your phone and notice what you see.';
+}
+
 
 function normalizeTags(items: Array<{ tag: string; count: number }> | undefined): string[] {
   if (!items) return [];
@@ -118,21 +173,36 @@ function scoreTool(
   return score;
 }
 
-function trackRoute(track: TrackItem): string {
-  const hay = `${track.name} ${track.description ?? ''} ${(track.tags ?? []).join(' ')}`.toLowerCase();
+type Destination = { route: string; offApp?: boolean; action?: string };
+
+function keywordRoute(hay: string): string | null {
   for (const [keyword, route] of Object.entries(KEYWORD_TO_ROUTE)) {
     if (hay.includes(keyword)) return route;
   }
-  return '/tracks';
+  return null;
 }
 
-function toolRoute(tool: ToolItem): string {
-  const hay = `${tool.name} ${tool.type}`.toLowerCase();
-  for (const [keyword, route] of Object.entries(KEYWORD_TO_ROUTE)) {
-    if (hay.includes(keyword)) return route;
-  }
-  return '/therapeutic-tools';
+function trackDestination(track: TrackItem): Destination {
+  if (track.route) return { route: track.route };
+  const hay = `${track.name} ${track.description ?? ''} ${(track.tags ?? []).join(' ')}`.toLowerCase();
+  // A real track always has its own page — go straight to it.
+  if (track.id) return { route: `/tracks/${track.id}` };
+  const kw = keywordRoute(hay);
+  if (kw) return { route: kw };
+  return { route: '', offApp: true, action: offAppActionFor(hay) };
 }
+
+function toolDestination(tool: ToolItem, resolvedRoute?: string): Destination {
+  if (tool.route) return { route: tool.route };
+  if (resolvedRoute && resolvedRoute !== '/tools' && resolvedRoute !== '/therapeutic-tools') {
+    return { route: resolvedRoute };
+  }
+  const hay = `${tool.name} ${tool.type} ${(tool.tags ?? []).join(' ')}`.toLowerCase();
+  const kw = keywordRoute(hay);
+  if (kw) return { route: kw };
+  return { route: '', offApp: true, action: offAppActionFor(hay) };
+}
+
 
 function reasonFromScore(
   item: { name: string; type?: string },
@@ -181,7 +251,7 @@ export function useAdaptiveRecommendations(options: UseAdaptiveRecommendationsOp
       name: track.name,
       reason: reasonFromScore(track, tags, focusAreas, moodTrend, stressTrend, sleepTrend),
       explanation: `This matches what Theralink sees in your recent patterns: ${tags.slice(0, 3).join(', ') || 'early days yet'}.`,
-      route: trackRoute(track),
+      ...trackDestination(track),
       score: scoreTrack(track, tags, focusAreas, moodTrend, stressTrend, sleepTrend, completedTrackIds, toolHistory),
     }));
 
@@ -190,9 +260,10 @@ export function useAdaptiveRecommendations(options: UseAdaptiveRecommendationsOp
       name: tool.name,
       reason: reasonFromScore(tool, tags, focusAreas, moodTrend, stressTrend, sleepTrend),
       explanation: `A quick tool that fits your current state.`,
-      route: toolRoute(tool),
+      ...toolDestination(tool),
       score: scoreTool(tool, tags, focusAreas, moodTrend, stressTrend, sleepTrend, toolHistory),
     }));
+
 
     return [...trackRecs, ...toolRecs]
       .sort((a, b) => b.score - a.score)

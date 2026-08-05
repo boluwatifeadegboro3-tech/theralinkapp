@@ -10,13 +10,14 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { SessionNotesEditor } from './SessionNotesEditor';
 import { SessionNotesHistory } from './SessionNotesHistory';
-import { VideoSessionCard, ScheduleVideoModal } from '@/components/communication';
+import { VideoSessionCard, ScheduleVideoModal, ChatWindow } from '@/components/communication';
 import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { TherapistFeatureGate } from './TherapistFeatureGate';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
-  Target, BookOpen, Notebook, Video, Download, CalendarPlus, Loader2, Pencil, CalendarClock
+  Target, BookOpen, Notebook, Video, Download, CalendarPlus, Loader2, Pencil, CalendarClock,
+  MessageCircle
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { exportWorkspacePDF } from '@/lib/exportPDF';
@@ -58,7 +59,7 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
   const [newMilestone, setNewMilestone] = useState('');
   const [saving, setSaving] = useState(false);
   const [exporting, setExporting] = useState(false);
-  const [activeTab, setActiveTab] = useState<'clinical' | 'plan' | 'sessions'>('clinical');
+  const [activeTab, setActiveTab] = useState<'clinical' | 'plan' | 'sessions' | 'messages'>('clinical');
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const saveDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -242,12 +243,21 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
     s.status === 'scheduled' &&
     new Date(s.scheduled_for) >= now
   );
+  // Join link opens 10 minutes before the start and stays open for 2 hours.
+  const joinableSession = sessions.find((s) => {
+    if (s.status === 'cancelled') return false;
+    const start = new Date(s.scheduled_for).getTime();
+    return Date.now() >= start - 10 * 60 * 1000 && Date.now() <= start + 2 * 60 * 60 * 1000;
+  }) || null;
+
 
   const tabs = [
     { id: 'clinical', label: t('workspace.tabs.notes'), icon: Notebook },
     { id: 'plan', label: t('workspace.tabs.goals'), icon: Target },
     { id: 'sessions', label: t('workspace.tabs.sessions'), icon: Video },
+    { id: 'messages', label: 'Messages', icon: MessageCircle },
   ];
+
 
   return (
     <div className="space-y-6">
@@ -284,23 +294,77 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
         </Button>
       </div>
 
-      {/* Sub-nav */}
-      <div className="flex gap-2 border-b border-border overflow-x-auto scrollbar-hide">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id as typeof activeTab)}
-            className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium border-b-2 transition-colors -mb-px whitespace-nowrap ${
-              activeTab === tab.id
-                ? 'border-primary text-primary'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
+      {/* Quick clinical actions for the selected client */}
+      {selectedClient && (
+        <div className="flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant="outline"
+            className="gap-1.5"
+            onClick={() => setActiveTab('messages')}
+            disabled={!selectedTCId}
           >
-            <tab.icon className="h-3.5 w-3.5" />
-            {tab.label}
-          </button>
-        ))}
+            <MessageCircle className="h-3.5 w-3.5" />
+            Message
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            className="gap-1.5"
+            onClick={() => {
+              if (!joinableSession) return;
+              const url = getJoinUrl(joinableSession);
+              if (url) window.open(url, '_blank', 'noopener,noreferrer');
+            }}
+            disabled={!joinableSession}
+            title={joinableSession ? 'Join the video room' : 'Available 10 minutes before a scheduled session'}
+          >
+            <Video className="h-3.5 w-3.5" />
+            Video call
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            className="gap-1.5"
+            onClick={() => setScheduleOpen(true)}
+            disabled={!selectedTCId}
+          >
+            <CalendarPlus className="h-3.5 w-3.5" />
+            Schedule session
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            className="gap-1.5"
+            onClick={() => setActiveTab('clinical')}
+          >
+            <Notebook className="h-3.5 w-3.5" />
+            Session prep
+          </Button>
+        </div>
+      )}
+
+      {/* Sub-nav */}
+      <div className="relative -mx-1">
+        <div className="flex gap-1 border-b border-border overflow-x-auto scrollbar-hide px-1">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as typeof activeTab)}
+              className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium border-b-2 transition-colors -mb-px whitespace-nowrap shrink-0 ${
+                activeTab === tab.id
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              <tab.icon className="h-3.5 w-3.5 shrink-0" />
+              {tab.label}
+            </button>
+          ))}
+        </div>
+        <div className="pointer-events-none absolute right-0 top-0 bottom-px w-6 bg-gradient-to-l from-background to-transparent sm:hidden" />
       </div>
+
 
       {/* Session Notes */}
       {activeTab === 'clinical' && selectedClientId && user && (
@@ -535,6 +599,42 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
           <TherapistAvailabilityManager activeClients={activeClients} />
         </div>
       )}
+
+      {/* Messages */}
+      {activeTab === 'messages' && (
+        selectedTCId && selectedClient ? (
+          <Card className="overflow-hidden">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm flex items-center gap-2">
+                <MessageCircle className="h-4 w-4 text-primary" />
+                Chat with {selectedClient.profile.nickname || 'this client'}
+              </CardTitle>
+              <CardDescription className="text-xs">
+                Secure messaging. Clients see these in their TheraLink inbox.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="p-0">
+              <div className="h-[480px]">
+                <ChatWindow
+                  therapistClientId={selectedTCId}
+                  otherPartyName={selectedClient.profile.nickname || 'Client'}
+                  viewerRole="therapist"
+                />
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card className="border-dashed">
+            <CardContent className="p-8 text-center">
+              <MessageCircle className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
+              <p className="text-sm text-muted-foreground">
+                Messaging is available for connected TheraLink clients.
+              </p>
+            </CardContent>
+          </Card>
+        )
+      )}
+
 
       {/* Schedule modal */}
       {selectedTCId && selectedClient && (

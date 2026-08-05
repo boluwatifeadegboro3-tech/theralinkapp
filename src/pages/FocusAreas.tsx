@@ -74,7 +74,7 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
     }
     // Regenerate today's focus plan so the actions immediately reflect the
     // updated "what I'm carrying" selection.
-    supabase.functions.invoke('generate-focus-plan', { body: { force: true } }).catch(() => {});
+    supabase.functions.invoke('generate-focus-plan', { body: { force: true, local_hour: new Date().getHours() } }).catch(() => {});
   }, [user?.id, toast]);
 
   const scheduleSave = useCallback((next: Set<string>, customs: string[]) => {
