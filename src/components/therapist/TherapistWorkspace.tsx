@@ -247,7 +247,9 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
     { id: 'clinical', label: t('workspace.tabs.notes'), icon: Notebook },
     { id: 'plan', label: t('workspace.tabs.goals'), icon: Target },
     { id: 'sessions', label: t('workspace.tabs.sessions'), icon: Video },
+    { id: 'messages', label: 'Messages', icon: MessageCircle },
   ];
+
 
   return (
     <div className="space-y-6">
