@@ -168,6 +168,7 @@ function CarryingStage({
         }),
         invokeFn('generate-focus-plan', {
             force: true,
+            local_hour: new Date().getHours(),
             custom_text: customs[0],
             life_experiences: experienceIds,
             custom_focus_areas: customs,
