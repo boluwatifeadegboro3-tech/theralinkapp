@@ -600,6 +600,42 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
         </div>
       )}
 
+      {/* Messages */}
+      {activeTab === 'messages' && (
+        selectedTCId && selectedClient ? (
+          <Card className="overflow-hidden">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-sm flex items-center gap-2">
+                <MessageCircle className="h-4 w-4 text-primary" />
+                Chat with {selectedClient.profile.nickname || 'this client'}
+              </CardTitle>
+              <CardDescription className="text-xs">
+                Secure messaging. Clients see these in their TheraLink inbox.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="p-0">
+              <div className="h-[480px]">
+                <ChatWindow
+                  therapistClientId={selectedTCId}
+                  otherPartyName={selectedClient.profile.nickname || 'Client'}
+                  viewerRole="therapist"
+                />
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card className="border-dashed">
+            <CardContent className="p-8 text-center">
+              <MessageCircle className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
+              <p className="text-sm text-muted-foreground">
+                Messaging is available for connected TheraLink clients.
+              </p>
+            </CardContent>
+          </Card>
+        )
+      )}
+
+
       {/* Schedule modal */}
       {selectedTCId && selectedClient && (
         <ScheduleVideoModal
