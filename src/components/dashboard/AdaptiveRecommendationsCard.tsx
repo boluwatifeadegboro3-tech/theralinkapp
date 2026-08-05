@@ -55,7 +55,7 @@ export function AdaptiveRecommendationsCard() {
   const tools = useMemo(() => {
     return TOOL_KEYS.map((key) => {
       const route = toolRouteInfo(key);
-      return { id: key, name: route.label, type: key, tags: [] };
+      return { id: key, name: route.label, type: key, tags: [], route: route.route };
     });
   }, []);
 
@@ -81,6 +81,41 @@ export function AdaptiveRecommendationsCard() {
 
       <div className="grid gap-3 sm:grid-cols-2">
         {recommendations.map((rec) => {
+          const body = (
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <p className="text-[13.5px] font-semibold" style={{ color: INK }}>
+                  {rec.offApp ? rec.action : rec.name}
+                </p>
+                <p className="text-[11.5px] mt-1 leading-relaxed" style={{ color: INK_SOFT }}>
+                  {rec.reason}
+                </p>
+                {rec.offApp && (
+                  <p className="text-[10px] mt-2 font-medium" style={{ color: FOREST }}>
+                    Away from the app
+                  </p>
+                )}
+              </div>
+              {!rec.offApp && (
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
+                  style={{ color: FOREST }}
+                />
+              )}
+            </div>
+          );
+
+          if (rec.offApp) {
+            return (
+              <div
+                key={rec.id}
+                className="group text-left rounded-xl p-4 bg-white border border-transparent"
+              >
+                {body}
+              </div>
+            );
+          }
+
           return (
             <button
               key={`${rec.id}`}
@@ -90,25 +125,7 @@ export function AdaptiveRecommendationsCard() {
                 'bg-white border border-transparent hover:border-[#5f8f7b]/30 hover:shadow-sm'
               )}
             >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <p className="text-[13.5px] font-semibold" style={{ color: INK }}>
-                    {rec.name}
-                  </p>
-                  <p className="text-[11.5px] mt-1 leading-relaxed" style={{ color: INK_SOFT }}>
-                    {rec.reason}
-                  </p>
-                  {rec.score > 0 && (
-                    <p className="text-[10px] mt-2 font-medium" style={{ color: FOREST }}>
-                      {Math.round(rec.score)}% match
-                    </p>
-                  )}
-                </div>
-                <ArrowRight
-                  className="h-4 w-4 shrink-0 mt-0.5 opacity-0 group-hover:opacity-100 transition-opacity"
-                  style={{ color: FOREST }}
-                />
-              </div>
+              {body}
             </button>
           );
         })}
@@ -116,3 +133,4 @@ export function AdaptiveRecommendationsCard() {
     </Card>
   );
 }
+
