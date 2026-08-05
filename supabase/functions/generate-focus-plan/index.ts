@@ -560,6 +560,10 @@ Deno.serve(async (req) => {
     const bodyCustomFocusAreas: string[] | null = Array.isArray(body?.custom_focus_areas)
       ? body.custom_focus_areas.map((v: unknown) => String(v).trim()).filter(Boolean).slice(0, 5)
       : null;
+    // The user's own local hour. UTC on the server is not the user's day.
+    const rawHour = Number(body?.local_hour);
+    const clientHour: number | null =
+      Number.isFinite(rawHour) && rawHour >= 0 && rawHour <= 23 ? Math.floor(rawHour) : null;
 
     const today = new Date().toISOString().slice(0, 10);
 
