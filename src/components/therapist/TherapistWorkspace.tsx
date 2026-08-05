@@ -287,23 +287,77 @@ export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
         </Button>
       </div>
 
-      {/* Sub-nav */}
-      <div className="flex gap-2 border-b border-border overflow-x-auto scrollbar-hide">
-        {tabs.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id as typeof activeTab)}
-            className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium border-b-2 transition-colors -mb-px whitespace-nowrap ${
-              activeTab === tab.id
-                ? 'border-primary text-primary'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
+      {/* Quick clinical actions for the selected client */}
+      {selectedClient && (
+        <div className="flex flex-wrap gap-2">
+          <Button
+            size="sm"
+            variant="outline"
+            className="gap-1.5"
+            onClick={() => setActiveTab('messages')}
+            disabled={!selectedTCId}
           >
-            <tab.icon className="h-3.5 w-3.5" />
-            {tab.label}
-          </button>
-        ))}
+            <MessageCircle className="h-3.5 w-3.5" />
+            Message
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            className="gap-1.5"
+            onClick={() => {
+              if (!joinableSession) return;
+              const url = getJoinUrl(joinableSession);
+              if (url) window.open(url, '_blank', 'noopener,noreferrer');
+            }}
+            disabled={!joinableSession}
+            title={joinableSession ? 'Join the video room' : 'Available 10 minutes before a scheduled session'}
+          >
+            <Video className="h-3.5 w-3.5" />
+            Video call
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            className="gap-1.5"
+            onClick={() => setScheduleOpen(true)}
+            disabled={!selectedTCId}
+          >
+            <CalendarPlus className="h-3.5 w-3.5" />
+            Schedule session
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            className="gap-1.5"
+            onClick={() => setActiveTab('clinical')}
+          >
+            <Notebook className="h-3.5 w-3.5" />
+            Session prep
+          </Button>
+        </div>
+      )}
+
+      {/* Sub-nav */}
+      <div className="relative -mx-1">
+        <div className="flex gap-1 border-b border-border overflow-x-auto scrollbar-hide px-1">
+          {tabs.map((tab) => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id as typeof activeTab)}
+              className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium border-b-2 transition-colors -mb-px whitespace-nowrap shrink-0 ${
+                activeTab === tab.id
+                  ? 'border-primary text-primary'
+                  : 'border-transparent text-muted-foreground hover:text-foreground'
+              }`}
+            >
+              <tab.icon className="h-3.5 w-3.5 shrink-0" />
+              {tab.label}
+            </button>
+          ))}
+        </div>
+        <div className="pointer-events-none absolute right-0 top-0 bottom-px w-6 bg-gradient-to-l from-background to-transparent sm:hidden" />
       </div>
+
 
       {/* Session Notes */}
       {activeTab === 'clinical' && selectedClientId && user && (
