@@ -5178,6 +5178,39 @@ export type Database = {
         }
         Relationships: []
       }
+      therapist_quick_notes: {
+        Row: {
+          client_id: string
+          created_at: string
+          id: string
+          note_content: string
+          note_type: string
+          session_date: string
+          therapist_id: string
+          updated_at: string
+        }
+        Insert: {
+          client_id: string
+          created_at?: string
+          id?: string
+          note_content: string
+          note_type?: string
+          session_date?: string
+          therapist_id: string
+          updated_at?: string
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          id?: string
+          note_content?: string
+          note_type?: string
+          session_date?: string
+          therapist_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       therapist_referrals: {
         Row: {
           created_at: string
