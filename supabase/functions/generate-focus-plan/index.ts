@@ -708,8 +708,14 @@ Deno.serve(async (req) => {
             boostedCategories: [...concern.categories, ...signals.boostedCategories],
           }
         : signals;
-      const scored = library
-        .filter((a) => !dayPickIds.has(a.id))
+      // Hard time-band filter: an action may only fill a slot whose band it
+      // declares (or "any"). Falls back to band-agnostic actions, and only
+      // then to the whole library, so a plan is never short.
+      const bands = pickSlotBands(slot);
+      const inBand = library.filter((a) => !dayPickIds.has(a.id) && a.time_bands.some((b) => bands.includes(b)));
+      const anyBand = library.filter((a) => !dayPickIds.has(a.id) && (a.time_bands.length === 0 || a.time_bands.includes("any")));
+      const pool = inBand.length > 0 ? inBand : (anyBand.length > 0 ? anyBand : library.filter((a) => !dayPickIds.has(a.id)));
+      const scored = pool
         .map((a) => ({ a, score: scoreAction(a, concernSignals, slot, seenIds, skipCountByCat) }))
         .filter((x) => Number.isFinite(x.score))
         .sort((x, y) => y.score - x.score);
@@ -719,6 +725,7 @@ Deno.serve(async (req) => {
         dayPickIds.add(action.id);
       }
     });
+
 
     const reasonFor = (a: LibraryAction, concern: Concern | null) => {
       if (concern) return `This is for the ${concern.label} you mentioned.`;
