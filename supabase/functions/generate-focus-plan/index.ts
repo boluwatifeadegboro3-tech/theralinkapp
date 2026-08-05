@@ -681,7 +681,7 @@ Deno.serve(async (req) => {
       }
     }
 
-    const signals: Signals = { triggers, boostedCategories, mood, stress, hour: localHour() };
+    const signals: Signals = { triggers, boostedCategories, mood, stress, hour: clientHour ?? localHour() };
 
     // Extract every distinct concern, rank them, then blend the plan so each
     // concern is addressed at least once before any concern gets a second slot.
