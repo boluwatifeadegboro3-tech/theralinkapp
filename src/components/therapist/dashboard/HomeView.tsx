@@ -186,8 +186,12 @@ export function HomeView({
       setNoteSaved(true);
       setNoteText('');
       setTimeout(() => setNoteSaved(false), 2000);
-    } catch {
-      toast({ title: 'Failed to save note', variant: 'destructive' });
+    } catch (e: any) {
+      toast({
+        title: 'Failed to save note',
+        description: e?.message || 'Please try again.',
+        variant: 'destructive',
+      });
     } finally {
       setNoteSaving(false);
     }
