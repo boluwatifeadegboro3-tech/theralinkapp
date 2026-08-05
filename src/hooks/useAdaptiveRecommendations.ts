@@ -173,21 +173,36 @@ function scoreTool(
   return score;
 }
 
-function trackRoute(track: TrackItem): string {
-  const hay = `${track.name} ${track.description ?? ''} ${(track.tags ?? []).join(' ')}`.toLowerCase();
+type Destination = { route: string; offApp?: boolean; action?: string };
+
+function keywordRoute(hay: string): string | null {
   for (const [keyword, route] of Object.entries(KEYWORD_TO_ROUTE)) {
     if (hay.includes(keyword)) return route;
   }
-  return '/tracks';
+  return null;
 }
 
-function toolRoute(tool: ToolItem): string {
-  const hay = `${tool.name} ${tool.type}`.toLowerCase();
-  for (const [keyword, route] of Object.entries(KEYWORD_TO_ROUTE)) {
-    if (hay.includes(keyword)) return route;
-  }
-  return '/therapeutic-tools';
+function trackDestination(track: TrackItem): Destination {
+  if (track.route) return { route: track.route };
+  const hay = `${track.name} ${track.description ?? ''} ${(track.tags ?? []).join(' ')}`.toLowerCase();
+  // A real track always has its own page — go straight to it.
+  if (track.id) return { route: `/tracks/${track.id}` };
+  const kw = keywordRoute(hay);
+  if (kw) return { route: kw };
+  return { route: '', offApp: true, action: offAppActionFor(hay) };
 }
+
+function toolDestination(tool: ToolItem, resolvedRoute?: string): Destination {
+  if (tool.route) return { route: tool.route };
+  if (resolvedRoute && resolvedRoute !== '/tools' && resolvedRoute !== '/therapeutic-tools') {
+    return { route: resolvedRoute };
+  }
+  const hay = `${tool.name} ${tool.type} ${(tool.tags ?? []).join(' ')}`.toLowerCase();
+  const kw = keywordRoute(hay);
+  if (kw) return { route: kw };
+  return { route: '', offApp: true, action: offAppActionFor(hay) };
+}
+
 
 function reasonFromScore(
   item: { name: string; type?: string },
