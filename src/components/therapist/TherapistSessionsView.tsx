@@ -91,7 +91,7 @@ export function TherapistSessionsView({ activeClients }: TherapistSessionsViewPr
     for (const s of sessions) {
       const start = parseISO(s.scheduled_for);
       const end = addMinutes(start, s.duration_minutes || 50);
-      const live = s.status === 'scheduled' || s.status === 'in_progress';
+      const live = !['cancelled', 'completed', 'no_show', 'deleted'].includes(String(s.status));
       // An in-progress session stays under Today until it actually ends.
       if (live && isSameDay(start, now) && end > now) today.push(s);
       else if (live && end > now) upcoming.push(s);
