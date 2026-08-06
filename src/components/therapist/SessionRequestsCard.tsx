@@ -58,6 +58,8 @@ export function SessionRequestsCard() {
   const [declineFor, setDeclineFor] = useState<Row | null>(null);
   const [declineNote, setDeclineNote] = useState('');
   const [filter, setFilter] = useState<FilterKey>('all');
+  const [pastOpen, setPastOpen] = useState(false);
+
 
   const load = async () => {
     if (!user) return;
