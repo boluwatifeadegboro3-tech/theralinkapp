@@ -5,6 +5,8 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { fmtRelativeExact, fmtDate, humanRate, lightForRate, lightForDelta, frequencyColor, type Light } from "@/lib/founder/formatters";
 import { exportCsv } from "@/lib/founder/exportCsv";
+import { FounderCopilot } from "@/components/founder/FounderCopilot";
+
 
 const FOUNDER_EMAIL = "boluwatifeadegboro3@gmail.com";
 
