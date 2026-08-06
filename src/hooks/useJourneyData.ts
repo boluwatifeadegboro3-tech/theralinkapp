@@ -156,18 +156,32 @@ export function useJourneyData() {
       const daysSinceJoin = Math.max(0, differenceInDays(new Date(), new Date(joinedAt)));
       const hasAnyCheckIn = checkIns.length > 0;
 
-      // Baseline = first 14 days of check-ins. Now = last 14 days.
-      const joinDate = new Date(joinedAt);
-      const baselineCutoff = new Date(joinDate.getTime() + 14 * 86400000);
-      const baseline = checkIns.filter((c) => new Date(c.created_at) <= baselineCutoff);
-      const recent = checkIns.filter((c) => new Date(c.created_at) >= subDays(new Date(), 14));
+      // Baseline = the first 14 days of actual check-in activity (not of account
+      // age — someone who signs up and only starts logging weeks later still
+      // deserves a baseline). Now = the last 14 days.
+      const firstCheckInAt = checkIns.length ? new Date(checkIns[0].created_at) : new Date(joinedAt);
+      const baselineCutoff = new Date(firstCheckInAt.getTime() + 14 * 86400000);
+      let baseline = checkIns.filter((c) => new Date(c.created_at) <= baselineCutoff);
+      let recent = checkIns.filter((c) => new Date(c.created_at) >= subDays(new Date(), 14));
+
+      // If the two windows are the same rows (everything logged inside one
+      // fortnight) compare the earlier half against the later half instead, so
+      // trends and the wheel read something real rather than a flat zero.
+      const overlapping =
+        checkIns.length >= 4 && baseline.length === checkIns.length && recent.length === checkIns.length;
+      if (overlapping) {
+        const mid = Math.floor(checkIns.length / 2);
+        baseline = checkIns.slice(0, mid);
+        recent = checkIns.slice(mid);
+      }
 
       const baseMood = avg(baseline.map((c) => c.mood_int));
       const nowMood = avg(recent.map((c) => c.mood_int));
       const baseStress = avg(baseline.map((c) => c.stress_int));
       const nowStress = avg(recent.map((c) => c.stress_int));
 
-      const hasEnough = checkIns.length >= 5 && baseline.length >= 2 && recent.length >= 1;
+      const hasEnough = checkIns.length >= 4 && baseline.length >= 2 && recent.length >= 1;
+
 
       // Wellbeing score out of 100.
       const scoreFor = (mood: number | null, stress: number | null, days: number, support: number) => {
