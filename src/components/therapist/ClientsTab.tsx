@@ -215,30 +215,34 @@ export function ClientsTab({
               </button>
             )}
           </div>
-          <div className="flex gap-1.5 flex-wrap">
-            {moodFilters.map(f => (
-              <button
-                key={f.key}
-                onClick={() => setMoodFilter(f.key)}
-                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
-                  moodFilter === f.key
-                    ? 'bg-primary text-primary-foreground border-primary'
-                    : 'bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground'
-                }`}
-              >
-                {f.icon}
-                {f.label}
-                {f.key !== 'all' && (
-                  <span className="opacity-70">
-                    ({f.key === 'risk' ? activeClients.filter(c => c.hasRiskFlag).length
-                      : f.key === 'up' ? activeClients.filter(c => c.moodTrend === 'up').length
-                      : f.key === 'down' ? activeClients.filter(c => c.moodTrend === 'down').length
-                      : activeClients.filter(c => c.moodTrend === 'stable').length})
-                  </span>
-                )}
-              </button>
-            ))}
+          <div className="relative -mx-1">
+            <div className="flex gap-1.5 overflow-x-auto scrollbar-hide px-1 pb-0.5">
+              {moodFilters.map(f => (
+                <button
+                  key={f.key}
+                  onClick={() => setMoodFilter(f.key)}
+                  className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
+                    moodFilter === f.key
+                      ? 'bg-primary text-primary-foreground border-primary'
+                      : 'bg-background text-muted-foreground border-border hover:border-primary/40 hover:text-foreground'
+                  }`}
+                >
+                  {f.icon}
+                  {f.label}
+                  {f.key !== 'all' && (
+                    <span className="opacity-70">
+                      ({f.key === 'risk' ? activeClients.filter(c => c.hasRiskFlag).length
+                        : f.key === 'up' ? activeClients.filter(c => c.moodTrend === 'up').length
+                        : f.key === 'down' ? activeClients.filter(c => c.moodTrend === 'down').length
+                        : activeClients.filter(c => c.moodTrend === 'stable').length})
+                    </span>
+                  )}
+                </button>
+              ))}
+            </div>
+            <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-background to-transparent sm:hidden" />
           </div>
+
         </div>
       )}
 
@@ -302,11 +306,6 @@ export function ClientsTab({
 
               />
             ))}
-          </div>
-          <div className="pt-6">
-            <Button variant="outline" size="sm" onClick={onInviteClick}>
-              <UserPlus className="h-4 w-4 mr-2" /> Add
-            </Button>
           </div>
         </div>
       )}
