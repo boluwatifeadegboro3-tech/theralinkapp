@@ -1,0 +1,91 @@
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
+import { createClient } from 'npm:@supabase/supabase-js@2';
+
+const FOUNDER_EMAIL = 'theralinkapp@gmail.com';
+
+function decodeJwt(token: string): any | null {
+  try {
+    const payload = token.split('.')[1];
+    return JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
+  } catch {
+    return null;
+  }
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+
+  try {
+    const auth = req.headers.get('Authorization') || '';
+    const token = auth.replace('Bearer ', '');
+    const claims = decodeJwt(token);
+    const email = String(claims?.email || '').toLowerCase();
+    if (!claims?.sub || email !== FOUNDER_EMAIL) {
+      return new Response(JSON.stringify({ error: 'Not authorised' }), {
+        status: 403,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const body = await req.json().catch(() => ({}));
+    const question = typeof body?.question === 'string' ? body.question.slice(0, 500) : null;
+
+    // Pull the same snapshot the dashboard renders, server-side.
+    const supabase = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+    );
+    const { data: snapshot, error: rpcError } = await supabase.rpc('founder_dashboard_data');
+    if (rpcError) throw new Error(rpcError.message);
+
+    const apiKey = Deno.env.get('LOVABLE_API_KEY');
+    if (!apiKey) throw new Error('LOVABLE_API_KEY is not configured');
+
+    const system = [
+      'You are the founder copilot for Theralink, a mental health platform where therapists pay and clients are free.',
+      'You read the raw product metrics snapshot and write a short, blunt daily briefing for the founder.',
+      'Plain English. No hype, no emojis, no bullet symbols other than "-".',
+      'Structure: 1) one sentence on how the business is actually doing, 2) "What changed" (max 3 lines),',
+      '3) "What is stuck" (max 3 lines, name the specific number), 4) "Do this today" (max 3 concrete actions).',
+      'If a number is zero or missing, say so plainly rather than inventing a trend.',
+    ].join(' ');
+
+    const userMsg = question
+      ? `Snapshot JSON:\n${JSON.stringify(snapshot).slice(0, 60000)}\n\nAnswer this question directly and briefly, using only the snapshot: ${question}`
+      : `Snapshot JSON:\n${JSON.stringify(snapshot).slice(0, 60000)}\n\nWrite today's briefing.`;
+
+    const res = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Lovable-API-Key': apiKey },
+      body: JSON.stringify({
+        model: 'google/gemini-2.5-flash',
+        messages: [
+          { role: 'system', content: system },
+          { role: 'user', content: userMsg },
+        ],
+      }),
+    });
+
+    if (!res.ok) {
+      const details = await res.text();
+      console.error(`AI gateway failed [${res.status}]: ${details}`);
+      return new Response(JSON.stringify({ error: 'AI request failed', status: res.status, details }), {
+        status: res.status,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const json = await res.json();
+    const text = json?.choices?.[0]?.message?.content ?? '';
+
+    return new Response(JSON.stringify({ briefing: text, generated_at: new Date().toISOString() }), {
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
+  } catch (e) {
+    console.error('founder-copilot-briefing error', e);
+    return new Response(JSON.stringify({ error: (e as Error).message }), {
+      status: 500,
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+    });
+  }
+});
