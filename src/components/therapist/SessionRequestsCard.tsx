@@ -355,6 +355,28 @@ export function SessionRequestsCard() {
     );
   };
 
+  const renderRow = (row: Row) => (
+    <RequestRow
+      key={row.id}
+      row={row}
+      busy={busy === row.id}
+      onAcceptConnection={() => respondConnection(row, 'accepted')}
+      onDeclineConnection={() => respondConnection(row, 'declined')}
+      onConfirmSession={() => respondClientSession(row, 'confirmed')}
+      onDeclineSession={() => respondClientSession(row, 'declined')}
+      onAcceptPublic={() => respondPublic(row, 'accept')}
+      onDeclinePublicOpen={() => setDeclineFor(row)}
+      onCancelInvite={() => cancelInvite(row)}
+      onCancelSession={() => cancelClientSession(row)}
+      onCopyInvite={() => copyInviteLink(row)}
+    />
+  );
+
+  const isOpen = (r: Row) => r.status === 'pending' || (r.kind === 'session' && r.status === 'confirmed');
+  const openConnections = rows.filter((r) => r.kind === 'connection' && isOpen(r));
+  const openSessions = rows.filter((r) => r.kind === 'session' && isOpen(r));
+  const pastRows = rows.filter((r) => !isOpen(r));
+
   return (
     <Card>
       <CardHeader>
@@ -363,47 +385,77 @@ export function SessionRequestsCard() {
           {openCount > 0 && <Badge>{openCount} new</Badge>}
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-3">
-        {/* Filter chips */}
-        <div className="flex flex-wrap gap-1.5 -mt-1">
-          {FILTERS.map(f => (
+      <CardContent className="space-y-6">
+        {/* Connection requests — a separate, clearly-labelled block */}
+        <section className="space-y-2">
+          <div className="flex items-center gap-2">
+            <UserPlus className="h-4 w-4 text-primary" />
+            <h3 className="text-sm font-semibold text-foreground">Connection requests</h3>
+            <span className="text-xs text-muted-foreground">({openConnections.length})</span>
+          </div>
+          <p className="text-xs text-muted-foreground">People asking to work with you, and invitations you have sent.</p>
+          {openConnections.length === 0 ? (
+            <p className="text-sm text-muted-foreground py-1">Nothing waiting on you here.</p>
+          ) : (
+            <div className="space-y-2">{openConnections.map(renderRow)}</div>
+          )}
+        </section>
+
+        <div className="h-px bg-border" />
+
+        {/* Session requests — kept well away from connection requests */}
+        <section className="space-y-2">
+          <div className="flex items-center gap-2">
+            <CalendarClock className="h-4 w-4 text-primary" />
+            <h3 className="text-sm font-semibold text-foreground">Session requests</h3>
+            <span className="text-xs text-muted-foreground">({openSessions.length})</span>
+          </div>
+          <p className="text-xs text-muted-foreground">Times clients have asked for, and sessions you have confirmed.</p>
+          {openSessions.length === 0 ? (
+            <p className="text-sm text-muted-foreground py-1">No session requests waiting.</p>
+          ) : (
+            <div className="space-y-2">{openSessions.map(renderRow)}</div>
+          )}
+        </section>
+
+        {/* Everything already dealt with, folded away */}
+        {pastRows.length > 0 && (
+          <div className="rounded-xl border border-border bg-muted/30 overflow-hidden">
             <button
-              key={f.key}
-              onClick={() => setFilter(f.key)}
-              className={`text-xs px-2.5 py-1 rounded-full border transition-colors ${
-                filter === f.key
-                  ? 'bg-primary text-primary-foreground border-primary'
-                  : 'bg-background text-muted-foreground border-border hover:border-primary/40'
-              }`}
+              type="button"
+              onClick={() => setPastOpen((o) => !o)}
+              aria-expanded={pastOpen}
+              className="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-muted/50 transition-colors"
             >
-              {f.label}
+              <span className="text-sm text-muted-foreground">
+                Past requests and sessions ({pastRows.length})
+              </span>
+              <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${pastOpen ? 'rotate-180' : ''}`} />
             </button>
-          ))}
-        </div>
-
-        {filtered.length === 0 && (
-          <p className="text-sm text-muted-foreground py-2">
-            No requests here. Connection and session requests, sent or received, will appear.
-          </p>
+            {pastOpen && (
+              <div className="p-3 pt-0 space-y-2">
+                <div className="flex gap-1.5 overflow-x-auto pb-1 -mx-1 px-1">
+                  {FILTERS.map((f) => (
+                    <button
+                      key={f.key}
+                      onClick={() => setFilter(f.key)}
+                      className={`text-xs shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full border transition-colors ${
+                        filter === f.key
+                          ? 'bg-primary text-primary-foreground border-primary'
+                          : 'bg-background text-muted-foreground border-border hover:border-primary/40'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+                {pastRows.filter((r) => filtered.includes(r)).map(renderRow)}
+              </div>
+            )}
+          </div>
         )}
-
-        {filtered.map(row => (
-          <RequestRow
-            key={row.id}
-            row={row}
-            busy={busy === row.id}
-            onAcceptConnection={() => respondConnection(row, 'accepted')}
-            onDeclineConnection={() => respondConnection(row, 'declined')}
-            onConfirmSession={() => respondClientSession(row, 'confirmed')}
-            onDeclineSession={() => respondClientSession(row, 'declined')}
-            onAcceptPublic={() => respondPublic(row, 'accept')}
-            onDeclinePublicOpen={() => setDeclineFor(row)}
-            onCancelInvite={() => cancelInvite(row)}
-            onCancelSession={() => cancelClientSession(row)}
-            onCopyInvite={() => copyInviteLink(row)}
-          />
-        ))}
       </CardContent>
+
 
       <Dialog open={!!declineFor} onOpenChange={o => !o && setDeclineFor(null)}>
         <DialogContent>
