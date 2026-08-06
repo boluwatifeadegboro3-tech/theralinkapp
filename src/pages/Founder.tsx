@@ -390,9 +390,13 @@ export default function Founder() {
           </div>
         )}
 
+        {/* ============ AI copilot briefing ============ */}
+        <FounderCopilot />
+
         {error && (
           <Card className="mb-6"><p style={{ color: terracotta }}>{error}</p></Card>
         )}
+
         {loading && !data && (
           <Card><p style={{ color: taupe }}>Loading…</p></Card>
         )}
