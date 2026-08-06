@@ -1,7 +1,7 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-const FOUNDER_EMAIL = 'theralinkapp@gmail.com';
+const FOUNDER_EMAIL = 'boluwatifeadegboro3@gmail.com';
 
 function decodeJwt(token: string): any | null {
   try {
