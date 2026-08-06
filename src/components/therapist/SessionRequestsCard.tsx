@@ -295,19 +295,34 @@ export function SessionRequestsCard() {
     setBusy(row.id);
     const { error } = await (supabase as any).from('session_requests')
       .update({ status: 'cancelled' }).eq('id', row.raw.id);
-    if (!error && row.raw.proposed_time && row.raw.therapist_client_id) {
-      await (supabase as any)
+    if (error) {
+      setBusy(null);
+      toast({ title: "Couldn't cancel this session", description: error.message, variant: 'destructive' });
+      return;
+    }
+    if (row.raw.proposed_time && row.raw.therapist_client_id) {
+      const { error: vsError } = await (supabase as any)
         .from('therapist_client_video_sessions')
         .update({ status: 'cancelled' })
         .eq('therapist_client_id', row.raw.therapist_client_id)
         .eq('scheduled_for', new Date(row.raw.proposed_time).toISOString())
         .eq('status', 'scheduled');
+      if (vsError) {
+        setBusy(null);
+        toast({
+          title: 'Request cancelled, booking not',
+          description: vsError.message,
+          variant: 'destructive',
+        });
+        load();
+        return;
+      }
     }
     setBusy(null);
-    if (error) { toast({ title: 'Error', description: 'Could not cancel this session.', variant: 'destructive' }); return; }
     toast({ title: 'Session cancelled', description: 'Your client has been updated.' });
     load();
   };
+
 
   const respondPublic = async (row: Row, action: 'accept' | 'decline', note?: string) => {
     setBusy(row.id);
