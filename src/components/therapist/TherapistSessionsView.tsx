@@ -28,8 +28,10 @@ export function TherapistSessionsView({ activeClients }: TherapistSessionsViewPr
   const { user } = useAuth();
   const { toast } = useToast();
   const [sessions, setSessions] = useState<VideoSession[]>([]);
+  const [names, setNames] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [tab, setTab] = useState<Bucket>('today');
+  const [touched, setTouched] = useState(false);
 
   const load = async () => {
     if (!user) return;
@@ -38,6 +40,24 @@ export function TherapistSessionsView({ activeClients }: TherapistSessionsViewPr
       .select('*')
       .order('scheduled_for', { ascending: true });
     setSessions((data as VideoSession[]) || []);
+
+    // Resolve client names independently of the loaded caseload so a session
+    // never renders nameless (or gets hidden) just because the list lagged.
+    const { data: tcs } = await (supabase as any)
+      .from('therapist_clients')
+      .select('id, client_user_id')
+      .eq('therapist_user_id', user.id);
+    const rows = (tcs || []) as { id: string; client_user_id: string }[];
+    if (rows.length > 0) {
+      const { data: profs } = await supabase
+        .from('profiles')
+        .select('id, nickname, public_display_name')
+        .in('id', rows.map((r) => r.client_user_id));
+      const byUser = new Map(
+        ((profs || []) as any[]).map((p) => [p.id, p.public_display_name || p.nickname || 'Client']),
+      );
+      setNames(Object.fromEntries(rows.map((r) => [r.id, byUser.get(r.client_user_id) || 'Client'])));
+    }
     setLoading(false);
   };
 
@@ -59,7 +79,9 @@ export function TherapistSessionsView({ activeClients }: TherapistSessionsViewPr
   }, [user]);
 
   const nameFor = (tcId: string) =>
-    activeClients.find((c) => c.therapistClientId === tcId)?.profile?.nickname || 'Client';
+    names[tcId] ||
+    activeClients.find((c) => c.therapistClientId === tcId)?.profile?.nickname ||
+    'Client';
 
   const buckets = useMemo(() => {
     const now = new Date();
@@ -69,13 +91,23 @@ export function TherapistSessionsView({ activeClients }: TherapistSessionsViewPr
     for (const s of sessions) {
       const start = parseISO(s.scheduled_for);
       const end = addMinutes(start, s.duration_minutes || 50);
-      if (s.status === 'scheduled' && isSameDay(start, now)) today.push(s);
-      else if (s.status === 'scheduled' && end > now) upcoming.push(s);
+      const live = s.status === 'scheduled' || s.status === 'in_progress';
+      // An in-progress session stays under Today until it actually ends.
+      if (live && isSameDay(start, now) && end > now) today.push(s);
+      else if (live && end > now) upcoming.push(s);
       else past.push(s);
     }
     past.reverse();
     return { today, upcoming, past };
   }, [sessions]);
+
+  // Land on a tab that actually has something in it.
+  useEffect(() => {
+    if (loading || touched) return;
+    if (buckets.today.length === 0 && buckets.upcoming.length > 0) setTab('upcoming');
+    else if (buckets.today.length === 0 && buckets.upcoming.length === 0 && buckets.past.length > 0)
+      setTab('past');
+  }, [loading, touched, buckets]);
 
   const cancelSession = async (id: string) => {
     const { error } = await supabase
@@ -91,6 +123,7 @@ export function TherapistSessionsView({ activeClients }: TherapistSessionsViewPr
   };
 
   const list = buckets[tab];
+
 
   return (
     <div className="p-4 sm:p-6 max-w-3xl mx-auto w-full space-y-4">
