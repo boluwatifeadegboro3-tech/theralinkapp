@@ -149,14 +149,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return () => clearInterval(interval);
   }, [user]);
 
-  // Keep profiles.last_active_at fresh: ping every 5 minutes while the tab is
-  // open, and immediately when the tab regains focus. Fire-and-forget.
+  // Keep profiles.last_active_at genuinely accurate: a 60-second heartbeat
+  // while the tab is visible (paused when hidden so nobody looks "online"
+  // after they have left), plus a ping on focus and on real interaction.
   useEffect(() => {
     if (!user) return;
+    let last = 0;
     const ping = () => {
+      if (document.visibilityState !== 'visible') return;
+      const now = Date.now();
+      if (now - last < 20_000) return; // throttle interaction-driven pings
+      last = now;
       supabase.functions.invoke('track-activity').catch(() => {});
     };
-    const interval = setInterval(ping, 5 * 60 * 1000);
+    const interval = setInterval(ping, 60 * 1000);
+    window.addEventListener('click', ping, { passive: true });
+    window.addEventListener('keydown', ping, { passive: true });
     const onVisible = () => {
       if (document.visibilityState === 'visible') ping();
     };
@@ -166,6 +174,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       clearInterval(interval);
       document.removeEventListener('visibilitychange', onVisible);
       window.removeEventListener('focus', ping);
+      window.removeEventListener('click', ping);
+      window.removeEventListener('keydown', ping);
     };
   }, [user]);
 
