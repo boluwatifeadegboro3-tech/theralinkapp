@@ -1,4 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
+import { useEffect } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { differenceInDays, format, subDays, subMonths } from 'date-fns';
@@ -97,8 +98,25 @@ const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
 export function useJourneyData() {
   const { user } = useAuth();
 
+  const queryClient = useQueryClient();
+
+  // Everything on the Progress page must move with every check-in.
+  useEffect(() => {
+    if (!user?.id) return;
+    const channel = supabase
+      .channel(`journey-check-ins:${user.id}`)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'check_ins', filter: `user_id=eq.${user.id}` },
+        () => { void queryClient.invalidateQueries({ queryKey: ['journey-data', user.id] }); },
+      )
+      .subscribe();
+    return () => { supabase.removeChannel(channel); };
+  }, [user?.id, queryClient]);
+
   return useQuery({
     queryKey: ['journey-data', user?.id],
+    refetchOnMount: 'always',
     enabled: !!user,
     staleTime: 60_000,
     queryFn: async () => {
@@ -226,9 +244,9 @@ export function useJourneyData() {
       if (hasAnyCheckIn && !hasEnough) {
         scoreMessage = 'Early days. Keep checking in and this will start showing movement.';
       } else if (scoreSinceJoin !== null && scoreSinceJoin > 1) {
-        scoreMessage = `+${scoreSinceJoin} since you joined. You're moving in the right direction.`;
+        scoreMessage = `+${scoreSinceJoin} since your first check-ins. You're moving in the right direction.`;
       } else if (scoreSinceJoin !== null && scoreSinceJoin < -1) {
-        scoreMessage = `${scoreSinceJoin} since you joined. Heavier stretches happen, and noticing them is the useful part.`;
+        scoreMessage = `${scoreSinceJoin} since your first check-ins. Heavier stretches happen, and noticing them is the useful part.`;
       } else if (scoreVsLastMonth !== null && scoreVsLastMonth > 1) {
         scoreMessage = `Higher than last month, by ${scoreVsLastMonth} points.`;
       } else if (hasEnough) {
@@ -647,7 +665,7 @@ export function useJourneyData() {
       } else if (weekStreak >= 4) {
         headline = `You've checked in ${weekStreak} weeks in a row.`;
       } else if (baseStress !== null && nowStress !== null && baseStress - nowStress >= 0.5) {
-        headline = `Your stress is down ${Math.round(((baseStress - nowStress) / baseStress) * 100)}% since you joined.`;
+        headline = `Your stress is down ${Math.round(((baseStress - nowStress) / baseStress) * 100)}% since your first check-ins.`;
       } else if (recoveryFaster !== null && recoveryFaster > 10) {
         headline = `You're settling after hard moments about ${recoveryFaster}% faster than when you started.`;
       } else if (baseMood !== null && nowMood !== null && nowMood - baseMood >= 0.5) {
