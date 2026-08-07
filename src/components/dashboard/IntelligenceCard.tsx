@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { X, TrendingDown, Sparkles, Lightbulb, ShieldAlert, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useUserIntelligence, type IntelligenceInsight } from '@/hooks/useUserIntelligence';
+import { resolveSuggestionRoute } from '@/lib/appRoutes';
 
 const FOREST_DEEP = '#2d4a3e';
 const FOREST = '#4a7c6a';
@@ -67,6 +68,8 @@ export const IntelligenceCard = memo(function IntelligenceCard({ hasRiskFlag }: 
   if (hasRiskFlag && insight.type !== 'risk') return null;
 
   const style = insightStyle(insight);
+  // Never render a destination that does not resolve to a real screen.
+  const target = resolveSuggestionRoute(insight.route);
 
   return (
     <div
@@ -123,8 +126,12 @@ export const IntelligenceCard = memo(function IntelligenceCard({ hasRiskFlag }: 
               className="mt-3 h-8 px-2 text-xs font-medium hover:bg-transparent hover:underline p-0"
               asChild
             >
-              <Link to={insight.route} className="inline-flex items-center gap-1">
-                {routeLabel(insight.route)}
+              <Link
+                to={target as string}
+                onClick={() => { if (insight.dismissible) void dismissInsight(insight.id); }}
+                className="inline-flex items-center gap-1"
+              >
+                {routeLabel(target as string)}
                 <ArrowRight className="h-3 w-3" />
               </Link>
             </Button>
@@ -136,12 +143,13 @@ export const IntelligenceCard = memo(function IntelligenceCard({ hasRiskFlag }: 
 });
 
 function routeLabel(route: string): string {
-  if (route.includes('/check-in')) return 'Check in';
-  if (route.includes('/journal')) return 'Open journal';
-  if (route.includes('/thera')) return 'Talk to Thera';
-  if (route.includes('/emergency-calm')) return 'Try a reset';
-  if (route.includes('/ritual/evening')) return 'Evening ritual';
-  if (route.includes('/therapeutic-tools')) return 'Browse tools';
-  if (route.includes('/progress')) return 'View progress';
-  return 'Explore';
+  const path = route.split('?')[0];
+  if (path.startsWith('/check-in')) return 'Check in';
+  if (path.startsWith('/journal')) return 'Open journal';
+  if (path.startsWith('/emergency-calm')) return 'Try a reset';
+  if (path.startsWith('/ritual/evening')) return 'Evening ritual';
+  if (path.startsWith('/tools') || path.startsWith('/skill-library')) return 'Open the tool';
+  if (path.startsWith('/progress') || path.startsWith('/growth')) return 'View progress';
+  if (path === '/thera' || path === '/chat' || path === '/support-chat') return 'Talk to Thera';
+  return 'Open';
 }
