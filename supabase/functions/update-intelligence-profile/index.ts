@@ -396,7 +396,7 @@ function computeInsights(
       type: "recommendation",
       summary: "There's a strategy you haven't finished yet.",
       detail: `You started "${unusedCategory.replace(/_/g, " ")}" but haven't completed it. Returning to it might be easier than starting something new.`,
-      route: "/progress",
+      route: "/tools",
       dismissible: true,
       generated_at: now,
       confidence: 0.6,
@@ -420,8 +420,17 @@ function computeInsights(
     });
   }
 
-  // Filter out dismissed insights
-  return insights.filter((i) => !dismissedIds.includes(i.id));
+  // Filter out insights dismissed or completed in the last 24 hours.
+  // Entries are stored as "<id>::<iso>"; legacy plain ids stay suppressed.
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const suppressed = (id: string) =>
+    dismissedIds.some((entry) => {
+      const [entryId, iso] = String(entry).split("::");
+      if (entryId !== id) return false;
+      if (!iso) return true;
+      return Date.now() - new Date(iso).getTime() < DAY_MS;
+    });
+  return insights.filter((i) => !suppressed(i.id));
 }
 
 async function aggregate(supabase: any, userId: string, existing: any) {
