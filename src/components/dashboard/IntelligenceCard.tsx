@@ -119,7 +119,7 @@ export const IntelligenceCard = memo(function IntelligenceCard({ hasRiskFlag }: 
               {insight.detail}
             </p>
           )}
-          {insight.route && (
+          {target && (
             <Button
               variant="ghost"
               size="sm"
