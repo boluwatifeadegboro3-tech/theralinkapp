@@ -1,0 +1,80 @@
+/**
+ * Single source of truth for "does this destination actually exist?".
+ *
+ * Suggestions, recommendations and focus actions must always land on a real
+ * screen, in the state where the thing can be done. Anything that cannot be
+ * resolved here is dropped rather than rendered as a dead link.
+ *
+ * Keep in sync with the route table in src/App.tsx.
+ */
+
+const ROUTE_PATTERNS: string[] = [
+  '/', '/auth', '/reset-password', '/onboarding', '/role-select',
+  '/therapist/onboarding', '/therapist-intake', '/questionnaire',
+  '/dashboard', '/check-in', '/tracks', '/circles', '/get-help', '/profile',
+  '/settings', '/moderator', '/admin', '/emergency-calm',
+  '/moments/spiralling', '/moments/overwhelmed', '/moments/ground',
+  '/moments/faraway', '/moments/anger', '/moments/grief',
+  '/support-chat', '/thera', '/chat', '/skill-library',
+  '/therapist', '/therapist/welcome', '/therapist/demo-client',
+  '/therapist/demo-client-experience', '/therapist/client/:clientId',
+  '/therapists', '/therapists/:id', '/become-therapist', '/therapist-signup',
+  '/therapist-pending', '/enterprise', '/enterprise/setup',
+  '/assessment', '/assessment/:type', '/guide', '/tools', '/privacy-policy',
+  '/history', '/journal', '/sprint', '/growth', '/reflections', '/activity',
+  '/progress', '/timeline', '/wellbeing/:dimension', '/unsubscribe',
+  '/email-unsubscribe', '/terms', '/my-therapist', '/journal/new', '/contact',
+  '/join/:token', '/join-therapist', '/invite/:token', '/invitations',
+  '/dpa', '/safeguarding', '/therapist-agreement', '/acceptable-use',
+  '/founder', '/trust', '/security-privacy', '/clinical-evidence',
+  '/security-faq', '/security/incident-response', '/incident-response',
+  '/dpia', '/gdpr', '/profile/focus-areas', '/focus/path', '/ai-transparency',
+  '/memory', '/ritual/evening', '/library', '/sit', '/find-support',
+  '/admin/moderation', '/tools/cold-reset', '/tools/tipp', '/notifications',
+  '/settings/notifications', '/reflect', '/reflect/insight/:noticeKey',
+  '/connections', '/integrations/:provider/callback',
+];
+
+/**
+ * Destinations that exist but are not where the user should actually land.
+ * `/journal` redirects to the journal list; a "write something" suggestion
+ * must open the composer instead.
+ */
+const REWRITES: Record<string, string> = {
+  '/journal': '/journal/new',
+  '/therapeutic-tools': '/tools',
+  '/reflections': '/history?tab=checkins',
+  '/journey': '/progress',
+};
+
+function pathMatches(pattern: string, path: string): boolean {
+  const p = pattern.split('/');
+  const t = path.split('/');
+  if (p.length !== t.length) return false;
+  return p.every((seg, i) => seg.startsWith(':') ? t[i].length > 0 : seg === t[i]);
+}
+
+export function isValidAppRoute(route: string): boolean {
+  const path = route.split('?')[0].split('#')[0];
+  if (!path.startsWith('/')) return false;
+  return ROUTE_PATTERNS.some((pattern) => pathMatches(pattern, path));
+}
+
+/**
+ * Normalise a suggested destination and confirm it resolves.
+ * Returns null when nothing real is behind it — callers must then drop the
+ * suggestion rather than show a link that 404s.
+ */
+export function resolveSuggestionRoute(route: string | null | undefined): string | null {
+  if (!route || typeof route !== 'string') return null;
+  let candidate = route.trim();
+  if (!candidate.startsWith('/')) return null;
+
+  const [path, query] = candidate.split('?');
+  const rewritten = REWRITES[path];
+  if (rewritten) {
+    candidate = query && !rewritten.includes('?') ? `${rewritten}?${query}` : rewritten;
+  }
+
+  return isValidAppRoute(candidate) ? candidate : null;
+}

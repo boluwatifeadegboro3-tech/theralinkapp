@@ -125,9 +125,6 @@ export function HeroGreeting({ nickname, checkIns }: HeroGreetingProps) {
               >
                 {d.checked ? '✓' : labels[i]}
               </div>
-              <span className={`text-[9px] uppercase tracking-wider ${d.isToday ? 'text-primary font-semibold' : 'text-muted-foreground/70'}`}>
-                {labels[i]}
-              </span>
             </div>
           ))}
         </div>

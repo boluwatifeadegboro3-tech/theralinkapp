@@ -150,7 +150,7 @@ export default function Growth() {
                           }}
                         >
                           {data.scoreSinceJoin >= 0 ? <ArrowUpRight className="h-3.5 w-3.5" /> : <ArrowDownRight className="h-3.5 w-3.5" />}
-                          {data.scoreSinceJoin >= 0 ? '+' : ''}{data.scoreSinceJoin} since you joined
+                          {data.scoreSinceJoin >= 0 ? '+' : ''}{data.scoreSinceJoin} since your first check-ins
                         </span>
                       )}
                       {data.scoreVsLastMonth !== null && (
@@ -195,7 +195,7 @@ export default function Growth() {
                 <Section
                   title="Your trends"
                   sub="Where each area is heading."
-                  info="Each card compares the last 14 days with your first two weeks on Theralink. Green means the change is in a helpful direction. A percentage shows how big the change is."
+                  info="Each card compares your last 14 days of check-ins with your first two weeks of check-ins. Green means the change is in a helpful direction. A percentage shows how big the change is."
                 >
                   {data.trends.length === 0 ? (
                     <div className="rounded-2xl p-4" style={CARD}>

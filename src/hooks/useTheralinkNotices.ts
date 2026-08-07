@@ -11,8 +11,8 @@ import { useDashboardData } from '@/hooks/useDashboardData';
  *  2. First→last occurrence spans ≥7 days.
  *  3. Meaningful signal: mood shift, frequency uptick, or escalating language.
  *  4. 48h cooldown after any risk flag or very distressed check in (mood ≤2 / stress ≥9).
- *  5. 7-day per-key cooldown (same notice not surfaced again for 7 days).
- *  6. 14-day cooldown after dismissal.
+ *  5. 24h per-key cooldown (same notice not surfaced again for 24 hours).
+ *  6. 24h cooldown after dismissal or completion.
  *  7. Max one notice per user per day.
  *
  * Includes positive templates (calmer after journaling, lighter language, theme fading,
@@ -136,19 +136,19 @@ export function useTheralinkNotices(): {
     const surfacedTodayKey = surfaced.find((s) => hoursAgo(s.surfaced_at) < 24)?.notice_key ?? null;
 
     // Helpers for per-key cooldowns.
-    const surfacedKeyDaysAgo = (key: string): number | null => {
-      const hit = surfaced.find((s) => s.notice_key === key);
-      return hit ? Math.floor((Date.now() - new Date(hit.surfaced_at).getTime()) / DAY) : null;
+    const surfacedKeyHoursAgo = (key: string): number | null => {
+      const hits = surfaced.filter((s) => s.notice_key === key).map((s) => new Date(s.surfaced_at).getTime());
+      return hits.length ? (Date.now() - Math.max(...hits)) / HOUR : null;
     };
-    const dismissedKeyDaysAgo = (key: string): number | null => {
-      const hit = dismissed.find((d) => d.notice_key === key);
-      return hit ? Math.floor((Date.now() - new Date(hit.dismissed_at).getTime()) / DAY) : null;
+    const dismissedKeyHoursAgo = (key: string): number | null => {
+      const hits = dismissed.filter((d) => d.notice_key === key).map((d) => new Date(d.dismissed_at).getTime());
+      return hits.length ? (Date.now() - Math.max(...hits)) / HOUR : null;
     };
     const passesKeyCooldown = (key: string): boolean => {
-      const surf = surfacedKeyDaysAgo(key);
-      if (surf !== null && surf < 7) return false; // (5) 7-day per-key
-      const dism = dismissedKeyDaysAgo(key);
-      if (dism !== null && dism < 14) return false; // (6) 14-day post-dismiss
+      const surf = surfacedKeyHoursAgo(key);
+      if (surf !== null && surf < 24) return false; // (5) 24h per-key
+      const dism = dismissedKeyHoursAgo(key);
+      if (dism !== null && dism < 24) return false; // (6) 24h post-dismiss
       return true;
     };
 

@@ -79,6 +79,18 @@ interface State {
   error: string | null;
 }
 
+const DISMISS_WINDOW_MS = 24 * 60 * 60 * 1000;
+
+/** True when this insight was dismissed or acted on in the last 24 hours. */
+export function isRecentlyDismissed(entries: string[] | undefined, insightId: string): boolean {
+  return (entries ?? []).some((entry) => {
+    const [id, iso] = String(entry).split('::');
+    if (id !== insightId) return false;
+    if (!iso) return true; // legacy permanent entries
+    return Date.now() - new Date(iso).getTime() < DISMISS_WINDOW_MS;
+  });
+}
+
 export function useUserIntelligence() {
   const { user } = useAuth();
   const [state, setState] = useState<State>({ data: null, loading: true, error: null });
@@ -113,8 +125,19 @@ export function useUserIntelligence() {
   const dismissInsight = useCallback(
     async (insightId: string) => {
       if (!user?.id) return;
+      // Dismissals are time-stamped: the same insight stays away for 24 hours
+      // and then becomes eligible again. Entries older than 24h are pruned.
       const current = state.data?.dismissed_insight_ids ?? [];
-      const next = Array.from(new Set([...current, insightId]));
+      const stamped = `${insightId}::${new Date().toISOString()}`;
+      const next = [
+        ...current.filter((entry) => {
+          const [id, iso] = String(entry).split('::');
+          if (id === insightId) return false;
+          if (!iso) return false;
+          return Date.now() - new Date(iso).getTime() < DISMISS_WINDOW_MS;
+        }),
+        stamped,
+      ];
       try {
         await supabase
           .from('user_intelligence_profile' as any)

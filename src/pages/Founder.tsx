@@ -6,6 +6,7 @@ import { useAuth } from "@/lib/auth";
 import { fmtRelativeExact, fmtDate, humanRate, lightForRate, lightForDelta, frequencyColor, type Light } from "@/lib/founder/formatters";
 import { exportCsv } from "@/lib/founder/exportCsv";
 import { FounderCopilot } from "@/components/founder/FounderCopilot";
+import { FounderLiveUsers } from "@/components/founder/FounderLiveUsers";
 
 
 const FOUNDER_EMAIL = "boluwatifeadegboro3@gmail.com";
@@ -394,6 +395,8 @@ export default function Founder() {
 
         {/* ============ AI copilot briefing ============ */}
         <FounderCopilot />
+
+        <FounderLiveUsers />
 
         {error && (
           <Card className="mb-6"><p style={{ color: terracotta }}>{error}</p></Card>
