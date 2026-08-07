@@ -6785,6 +6785,10 @@ export type Database = {
         Returns: undefined
       }
       founder_dashboard_data: { Args: never; Returns: Json }
+      founder_live_users: {
+        Args: { _limit?: number; _search?: string }
+        Returns: Json
+      }
       founder_recent_signups: {
         Args: { _days?: number; _limit?: number }
         Returns: Json
