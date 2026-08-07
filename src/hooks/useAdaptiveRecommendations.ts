@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { useUserIntelligence } from '@/hooks/useUserIntelligence';
+import { resolveSuggestionRoute } from '@/lib/appRoutes';
 
 export interface AdaptiveRecommendation {
   id: string;
@@ -183,22 +184,25 @@ function keywordRoute(hay: string): string | null {
 }
 
 function trackDestination(track: TrackItem): Destination {
-  if (track.route) return { route: track.route };
+  const explicit = resolveSuggestionRoute(track.route);
+  if (explicit) return { route: explicit };
   const hay = `${track.name} ${track.description ?? ''} ${(track.tags ?? []).join(' ')}`.toLowerCase();
-  // A real track always has its own page — go straight to it.
-  if (track.id) return { route: `/tracks/${track.id}` };
-  const kw = keywordRoute(hay);
+  // A track opens inside the tracks page with the track pre-selected.
+  if (track.id) return { route: `/tracks?trackId=${encodeURIComponent(track.id)}` };
+  const kw = resolveSuggestionRoute(keywordRoute(hay));
   if (kw) return { route: kw };
   return { route: '', offApp: true, action: offAppActionFor(hay) };
 }
 
 function toolDestination(tool: ToolItem, resolvedRoute?: string): Destination {
-  if (tool.route) return { route: tool.route };
-  if (resolvedRoute && resolvedRoute !== '/tools' && resolvedRoute !== '/therapeutic-tools') {
-    return { route: resolvedRoute };
+  const explicit = resolveSuggestionRoute(tool.route);
+  if (explicit) return { route: explicit };
+  const resolved = resolveSuggestionRoute(resolvedRoute);
+  if (resolved && resolved !== '/tools') {
+    return { route: resolved };
   }
   const hay = `${tool.name} ${tool.type} ${(tool.tags ?? []).join(' ')}`.toLowerCase();
-  const kw = keywordRoute(hay);
+  const kw = resolveSuggestionRoute(keywordRoute(hay));
   if (kw) return { route: kw };
   return { route: '', offApp: true, action: offAppActionFor(hay) };
 }
@@ -266,9 +270,13 @@ export function useAdaptiveRecommendations(options: UseAdaptiveRecommendationsOp
 
 
     return [...trackRecs, ...toolRecs]
+      // Only keep things that genuinely match what the person is going
+      // through right now, and that resolve to a real destination.
+      .filter((r) => r.score > 0)
+      .filter((r) => r.offApp || !!resolveSuggestionRoute(r.route))
+      .map((r) => ({ ...r, route: r.offApp ? '' : (resolveSuggestionRoute(r.route) as string) }))
       .sort((a, b) => b.score - a.score)
-      .slice(0, limit)
-      .filter((r) => r.score > -2);
+      .slice(0, limit);
   }, [intelligence, tracks, tools, completedTrackIds, toolHistory, limit]);
 
   return { recommendations, loading: loading || !intelligence };
