@@ -1,6 +1,7 @@
 import { invokeFn } from "@/lib/invokeFn";
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { resolveSuggestionRoute } from "@/lib/appRoutes";
 import { useAuth } from "@/lib/auth";
 
 export type FocusSlot = "right_now" | "later_today" | "this_afternoon" | "tonight";
@@ -31,10 +32,11 @@ function remapRoute(rec: FocusRecommendation): FocusRecommendation {
   const hay = `${rec.title ?? ""} ${rec.body ?? ""} ${rec.category ?? ""}`.toLowerCase();
   const looksLikeWriting = /(write|writing|journal|reflect|note it|note down|jot)/.test(hay);
   const bad = !rec.route || /check-?in\/history|checkin\/history|\/history/i.test(rec.route);
-  if (looksLikeWriting && bad) {
+  if (looksLikeWriting && (bad || /^\/journal(\?|$)/.test(rec.route ?? ""))) {
     return { ...rec, route: "/journal/new" };
   }
-  return rec;
+  // Anything that does not resolve to a real screen is dropped rather than 404ing.
+  return { ...rec, route: resolveSuggestionRoute(rec.route) };
 }
 
 interface State {
