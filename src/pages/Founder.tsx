@@ -398,6 +398,11 @@ export default function Founder() {
 
         <FounderLiveUsers />
 
+        <FounderActivityFeed />
+
+        <FounderPlatformAnalytics />
+
+
         {error && (
           <Card className="mb-6"><p style={{ color: terracotta }}>{error}</p></Card>
         )}
