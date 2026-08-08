@@ -6784,11 +6784,13 @@ export type Database = {
         Args: { p_message_id: string; p_terms: string[] }
         Returns: undefined
       }
+      founder_activity_feed: { Args: { _limit?: number }; Returns: Json }
       founder_dashboard_data: { Args: never; Returns: Json }
       founder_live_users: {
         Args: { _limit?: number; _search?: string }
         Returns: Json
       }
+      founder_platform_analytics: { Args: never; Returns: Json }
       founder_recent_signups: {
         Args: { _days?: number; _limit?: number }
         Returns: Json
