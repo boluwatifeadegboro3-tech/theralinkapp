@@ -83,7 +83,7 @@ export function useSavedWork(limit = 50) {
         .eq('status', 'published')
         .order('order_index');
 
-      const trackNameById = new Map((tracks ?? []).map((t: any) => [t.id, t.name]));
+      const trackNameById = new Map<string, string>((tracks ?? []).map((t: any) => [t.id as string, (t.name ?? 'Track') as string]));
 
       for (const progress of trackProgress) {
         const trackModules = (modules ?? []).filter((m: any) => m.track_id === progress.track_id);
