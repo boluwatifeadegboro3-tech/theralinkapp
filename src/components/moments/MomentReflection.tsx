@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, LifeBuoy } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -17,9 +17,76 @@ interface MomentReflectionProps {
 
 type Answer = 'better' | 'same' | 'worse';
 
+interface NextAction {
+  label: string;
+  body: string;
+  /** In-app destination. Omitted for off-app, real-life actions. */
+  to?: string;
+}
+
+/**
+ * Pool of next actions offered when the user says "same" or "worse". Mixes
+ * in-app tools with real, off-app actions (which render without a link —
+ * there's nothing to click through to). Kept per-moment so the suggestion
+ * stays relevant to what they're actually experiencing.
+ */
+const ACTION_POOLS: Record<string, NextAction[]> = {
+  spiralling: [
+    { label: 'Splash cold water on your face', body: 'Shocks the nervous system out of the loop. 10 seconds is enough.' },
+    { label: 'Step outside for a minute', body: 'Change of air, change of light. Even a doorway counts.' },
+    { label: 'Try a 30-second cold reset', body: 'A guided reset for when breathing alone is not cutting through.', to: '/tools/cold-reset' },
+    { label: 'Call or text someone', body: "Doesn't have to be about this. Just hearing a voice can ground you." },
+    { label: 'Try grounding instead', body: '5-4-3-2-1 through your senses, one at a time.', to: '/moments/ground' },
+    { label: 'Talk to Thera', body: 'Say what is looping, out loud or typed. Naming it slows it.', to: '/thera?from=moment_spiralling' },
+  ],
+  overwhelmed: [
+    { label: 'Step outside for a minute', body: "Leave the room the list is in, even briefly." },
+    { label: 'Drink a full glass of water', body: 'Small, doable, done. That counts as a win right now.' },
+    { label: 'Stretch your arms overhead', body: '20 seconds. Shoulders down, exhale on the way out.' },
+    { label: 'Try grounding instead', body: 'Come back into your body before you come back to the list.', to: '/moments/ground' },
+    { label: 'Write just one line', body: "Not the plan. Just what's loudest right now.", to: '/journal/new' },
+    { label: 'Talk to Thera', body: 'Let someone else help sort the pile.', to: '/thera?from=moment_overwhelmed' },
+  ],
+  ground: [
+    { label: 'Hold something cold', body: 'Ice, a cold drink, cold water on your wrists.' },
+    { label: 'Press your feet into the floor', body: 'Notice the actual contact. Push down for a few seconds.' },
+    { label: 'Name three sounds you can hear', body: 'Near, far, near again. No need to identify them.' },
+    { label: 'Cold water', body: 'A splash on the face resets faster than most tools.', to: '/tools?focus=cold_water' },
+    { label: 'Try a slower breathing pattern', body: 'Longer exhale than inhale, a few rounds.', to: '/moments/spiralling' },
+    { label: 'Talk to Thera', body: "Say out loud where you are and what's around you.", to: '/thera?from=moment_ground' },
+  ],
+  faraway: [
+    { label: 'Hold something with texture', body: 'A fabric, a wall, your own hands. Notice the detail.' },
+    { label: 'Say your name and today\'s date out loud', body: 'Small facts pull you back into the room.' },
+    { label: 'Splash cold water on your face', body: 'A sharp, physical anchor back into your body.' },
+    { label: 'Slow body scan', body: 'Move attention through your body, piece by piece.', to: '/tools?focus=body_scan' },
+    { label: 'Step outside for a minute', body: 'Fresh air and a change of scene can pull you back in.' },
+    { label: 'Talk to Thera', body: "Describe what far away feels like right now.", to: '/thera?from=moment_faraway' },
+  ],
+  anger: [
+    { label: 'Shake your hands out hard', body: '15 seconds. Let the tension leave through your hands.' },
+    { label: 'Step outside or into another room', body: 'Distance from the trigger, even for a minute, helps.' },
+    { label: 'Move it through your body', body: '90 seconds of fists, breath, motion.', to: '/moments/anger' },
+    { label: 'Drink some cold water', body: 'A small physical reset while the heat settles.' },
+    { label: 'Write what you can\'t say', body: "Private. Nobody sees it. Let it out on the page.", to: '/moments/anger' },
+    { label: 'Talk to Thera', body: 'Say what crossed the line, without an audience.', to: '/thera?from=moment_anger' },
+  ],
+  grief: [
+    { label: 'Sit with a photo or object of theirs', body: 'No task attached. Just be with it for a minute.' },
+    { label: 'Step outside for a minute', body: 'Air on your face while the wave passes.' },
+    { label: 'Breathe through this wave', body: '90 seconds of slow, witnessed breath.', to: '/moments/spiralling' },
+    { label: 'Write something to them', body: 'An unsent letter. Stays private to you.', to: '/journal/new?prompt=Unsent%20letter' },
+    { label: 'Call someone who knew them', body: 'You don\'t have to explain the wave. They may feel it too.' },
+    { label: 'Talk to Thera', body: 'Let someone hold this wave with you.', to: '/thera?from=moment_grief' },
+  ],
+};
+
+const DEFAULT_POOL: NextAction[] = ACTION_POOLS.spiralling;
+
 /**
  * Optional reflection footer after a moment's primary tool.
- * Each answer leads somewhere meaningful instead of dumping the user back.
+ * "Better" ends the loop. "Same"/"worse" keep offering a fresh next action —
+ * never one already shown this session — until the user reports "better".
  */
 export function MomentReflection({
   momentId,
@@ -33,9 +100,20 @@ export function MomentReflection({
   const { user } = useAuth();
   const [answered, setAnswered] = useState<Answer | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [offeredLabels, setOfferedLabels] = useState<string[]>([]);
+  const [currentAction, setCurrentAction] = useState<NextAction | null>(null);
+  const [rounds, setRounds] = useState(0);
+
+  const pool = useMemo(() => ACTION_POOLS[momentId] ?? DEFAULT_POOL, [momentId]);
+
+  const pickNextAction = (exclude: string[]): NextAction => {
+    const remaining = pool.filter((a) => !exclude.includes(a.label));
+    const candidates = remaining.length ? remaining : pool; // pool exhausted — start a fresh lap
+    return candidates[Math.floor(Math.random() * candidates.length)];
+  };
 
   const log = async (answer: Answer) => {
-    if (answered || submitting) return;
+    if (submitting) return;
     setSubmitting(true);
     setAnswered(answer);
     if (user?.id) {
@@ -43,47 +121,72 @@ export function MomentReflection({
         await supabase.from('user_tool_entries').insert({
           user_id: user.id,
           tool_type: `moment_${momentId}`,
-          entry_data: { mood_after: answer, source: 'moment_reflection' } as any,
+          entry_data: { mood_after: answer, source: 'moment_reflection', round: rounds + 1 } as any,
         });
         triggerIntelligenceUpdate();
       } catch {/* silent */}
     }
+    if (answer !== 'better') {
+      const next = pickNextAction(offeredLabels);
+      setOfferedLabels((prev) => [...prev, next.label]);
+      setCurrentAction(next);
+      setRounds((r) => r + 1);
+    }
     setSubmitting(false);
   };
 
-  const followUp = () => {
-    if (answered === 'better') {
-      return {
-        title: 'Good. that\'s worth noticing.',
-        body: 'Tiny wins land in the nervous system. Want to capture it?',
-        actions: [
-          { label: 'Save as a reflection', to: '/reflections' },
-          { label: 'Back to dashboard', to: '/dashboard' },
-        ],
-      };
-    }
-    if (answered === 'same') {
-      return {
-        title: 'Okay. Sometimes it takes more than one pass.',
-        body: 'Try another short reset. they stack.',
-        actions: [
-          { label: 'Try a 30-second cold reset', to: '/tools/cold-reset' },
-          { label: 'Read a Companion', to: '/library' },
-        ],
-      };
-    }
-    return {
-      title: 'Thanks for telling the truth.',
-      body: 'Let\'s try something deeper, or reach for support.',
-      actions: [
-        { label: 'Try a deeper reset (Sit)', to: '/sit' },
-        { label: 'Talk to someone now', to: '/get-help' },
-      ],
-    };
+  const tryAgain = () => {
+    setAnswered(null);
   };
 
-  if (answered) {
-    const fu = followUp();
+  if (answered === 'better') {
+    return (
+      <div className="mt-10 mb-2 max-w-md mx-auto px-4 animate-in fade-in duration-500">
+        <div
+          className="rounded-2xl p-5 text-center"
+          style={{ background: pillBg, border: `1px solid ${pillBorder}`, color: pillText }}
+        >
+          <div className="inline-flex items-center justify-center w-9 h-9 rounded-full mb-3"
+               style={{ background: accentColor, color: '#f7f4ef' }}>
+            <Sparkles className="h-4 w-4" />
+          </div>
+          <p className="font-display text-lg mb-1" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+            Good. that's worth noticing.
+          </p>
+          <p className="text-sm opacity-80 mb-4">Tiny wins land in the nervous system. Want to capture it?</p>
+          <div className="flex flex-col gap-2">
+            <Link
+              to="/reflections"
+              className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
+              style={{ background: accentColor, color: '#f7f4ef' }}
+            >
+              <span>Save as a reflection</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              to="/dashboard"
+              className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
+              style={{ background: accentColor, color: '#f7f4ef' }}
+            >
+              <span>Back to dashboard</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => goBack()}
+              className="text-[12px] mt-1 underline-offset-4 hover:underline opacity-60"
+              style={{ color: pillText }}
+            >
+              just close this
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if ((answered === 'same' || answered === 'worse') && currentAction) {
+    const title = answered === 'worse' ? "Thanks for telling the truth." : "Okay. Sometimes it takes more than one pass.";
     return (
       <div className="mt-10 mb-2 max-w-md mx-auto px-4 animate-in fade-in duration-500">
         <div
@@ -95,21 +198,34 @@ export function MomentReflection({
             {answered === 'worse' ? <LifeBuoy className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
           </div>
           <p className="font-display text-lg mb-1" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-            {fu.title}
+            {title}
           </p>
-          <p className="text-sm opacity-80 mb-4">{fu.body}</p>
+          <div className="rounded-xl p-3.5 mt-3 mb-4 text-left" style={{ background: 'rgba(0,0,0,0.04)' }}>
+            <p className="text-sm font-medium mb-1">{currentAction.label}</p>
+            <p className="text-[13px] opacity-80">{currentAction.body}</p>
+            {!currentAction.to && (
+              <p className="text-[11px] mt-1.5 opacity-60 italic">something to do, not somewhere to click</p>
+            )}
+          </div>
           <div className="flex flex-col gap-2">
-            {fu.actions.map((a) => (
+            {currentAction.to && (
               <Link
-                key={a.to}
-                to={a.to}
+                to={currentAction.to}
                 className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
                 style={{ background: accentColor, color: '#f7f4ef' }}
               >
-                <span>{a.label}</span>
+                <span>{currentAction.label}</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
-            ))}
+            )}
+            <button
+              type="button"
+              onClick={tryAgain}
+              className="inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
+              style={currentAction.to ? { border: `1px solid ${pillBorder}`, color: pillText } : { background: accentColor, color: '#f7f4ef' }}
+            >
+              <span>I tried it. how do I feel now?</span>
+            </button>
             <button
               type="button"
               onClick={() => goBack()}
