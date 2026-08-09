@@ -113,10 +113,24 @@ export default function Landing() {
           <Link to="/auth" className="text-[14px] transition-colors" style={{ color: 'var(--ll-ink-light)' }}>
             Sign in
           </Link>
+          <Link
+            to="/auth?mode=signup"
+            className="text-[14px] font-medium px-4 py-2 rounded-full transition-colors"
+            style={{ background: 'var(--ll-sage)', color: 'var(--ll-cream)' }}
+          >
+            Sign up
+          </Link>
         </div>
         <div className="md:hidden flex items-center gap-3">
           <Link to="/auth" className="text-[13px]" style={{ color: 'var(--ll-ink-light)' }}>
             Sign in
+          </Link>
+          <Link
+            to="/auth?mode=signup"
+            className="text-[13px] font-medium px-3 py-1.5 rounded-full"
+            style={{ background: 'var(--ll-sage)', color: 'var(--ll-cream)' }}
+          >
+            Sign up
           </Link>
         </div>
       </nav>

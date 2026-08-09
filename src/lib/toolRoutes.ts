@@ -6,43 +6,46 @@
 export interface ToolRouteInfo {
   label: string;
   route: string;
+  /** Breadcrumb shown as "From: <section> > <label>". */
+  section: string;
   /** false for entries that aren't therapeutic tool work (e.g. focus plans). */
   isTool: boolean;
 }
 
 const MAP: Record<string, ToolRouteInfo> = {
-  moment_ground: { label: 'Grounding exercise', route: '/moments/ground', isTool: true },
-  moment_ground_complete: { label: 'Grounding exercise', route: '/moments/ground', isTool: true },
-  moment_overwhelmed: { label: 'Overwhelm reset', route: '/moments/overwhelmed', isTool: true },
-  moment_spiralling: { label: 'Spiral reset', route: '/moments/spiralling', isTool: true },
-  moment_grief: { label: 'Grief moment', route: '/moments/grief', isTool: true },
-  moment_far_away: { label: 'Feeling far away', route: '/moments/far-away', isTool: true },
-  behavioral_activation: { label: 'Activity log', route: '/tools?tool=behaviour-log', isTool: true },
-  micro_goals: { label: 'Small goals', route: '/tools?tool=micro-goals', isTool: true },
-  urge_surfing: { label: 'Urge surfing', route: '/tools?tool=urge-surfing', isTool: true },
-  thought_challenge: { label: 'Thought challenge', route: '/tools?tool=thought-challenge', isTool: true },
-  worry_tree: { label: 'Worry tree', route: '/tools?tool=worry-tree', isTool: true },
-  exposure_ladder: { label: 'Exposure ladder', route: '/tools?tool=exposure-ladder', isTool: true },
-  rumination_timer: { label: 'Rumination timer', route: '/tools?tool=rumination-timer', isTool: true },
-  trigger_tracker: { label: 'Trigger tracker', route: '/tools?tool=trigger-tracker', isTool: true },
-  energy_audit: { label: 'Energy audit', route: '/tools?tool=energy-audit', isTool: true },
-  boundary_builder: { label: 'Boundary builder', route: '/tools?tool=boundary-builder', isTool: true },
-  habit_tracker: { label: 'Habit tracker', route: '/tools?tool=habit-tracker', isTool: true },
-  crisis_plan: { label: 'Crisis coping plan', route: '/tools?tool=crisis-plan', isTool: true },
-  relapse_prevention: { label: 'Relapse prevention plan', route: '/tools?tool=relapse-prevention', isTool: true },
-  session_prep: { label: 'Session prep', route: '/tools?tool=session-prep', isTool: true },
-  weekly_reflection: { label: 'Weekly reflection', route: '/tools?tool=weekly-reflection', isTool: true },
-  worry_time: { label: 'Worry time', route: '/tools?tool=worry-time', isTool: true },
-  change_readiness: { label: 'Change readiness', route: '/tools?tool=change-readiness', isTool: true },
-  communication_templates: { label: 'Saying the hard thing', route: '/tools?tool=communication-templates', isTool: true },
-  social_confidence: { label: 'Social confidence', route: '/tools?tool=social-confidence', isTool: true },
-  focus_block: { label: 'Focus block', route: '/tools?tool=focus-block', isTool: true },
-  burnout_check: { label: 'Burnout check', route: '/tools?tool=burnout-check', isTool: true },
-  safe_place: { label: 'Safe place', route: '/tools?tool=safe-place', isTool: true },
-  self_soothing: { label: 'Self-soothing kit', route: '/tools?tool=self-soothing', isTool: true },
-  tipp: { label: 'TIPP skill', route: '/tools?tool=tipp', isTool: true },
+  moment_ground: { label: 'Grounding exercise', route: '/moments/ground', section: 'Moments', isTool: true },
+  moment_ground_complete: { label: 'Grounding exercise', route: '/moments/ground', section: 'Moments', isTool: true },
+  moment_overwhelmed: { label: 'Overwhelm reset', route: '/moments/overwhelmed', section: 'Moments', isTool: true },
+  moment_spiralling: { label: 'Spiral reset', route: '/moments/spiralling', section: 'Moments', isTool: true },
+  moment_grief: { label: 'Grief moment', route: '/moments/grief', section: 'Moments', isTool: true },
+  moment_far_away: { label: 'Feeling far away', route: '/moments/faraway', section: 'Moments', isTool: true },
+  behavioral_activation: { label: 'Behaviour log', route: '/tools?tool=behaviour-log', section: 'Therapeutic tools › Patterns', isTool: true },
+  micro_goals: { label: 'Micro-task goals', route: '/tools?tool=micro-goals', section: 'Therapeutic tools › Behaviour change', isTool: true },
+  urge_surfing: { label: 'Urge surfing', route: '/tools?tool=urge-surfing', section: 'Therapeutic tools › Emotions', isTool: true },
+  thought_challenge: { label: 'Thought challenge', route: '/tools?tool=thought-challenge', section: 'Therapeutic tools › Thinking', isTool: true },
+  worry_tree: { label: 'Worry tree', route: '/tools?tool=worry-tree', section: 'Therapeutic tools › Thinking', isTool: true },
+  exposure_ladder: { label: 'Exposure ladder', route: '/tools?tool=exposure-ladder', section: 'Therapeutic tools › Thinking', isTool: true },
+  rumination_timer: { label: 'Rumination timer', route: '/tools?tool=rumination-timer', section: 'Therapeutic tools › Patterns', isTool: true },
+  trigger_tracker: { label: 'Trigger tracker', route: '/tools?tool=trigger-tracker', section: 'Therapeutic tools › Patterns', isTool: true },
+  energy_audit: { label: 'Energy audit', route: '/tools?tool=energy-audit', section: 'Therapeutic tools › Patterns', isTool: true },
+  boundary_builder: { label: 'Boundary builder', route: '/tools?tool=boundary-builder', section: 'Therapeutic tools › Patterns', isTool: true },
+  habit_tracker: { label: 'Habit tracker', route: '/tools?tool=habit-tracker', section: 'Therapeutic tools › Behaviour change', isTool: true },
+  crisis_plan: { label: 'Crisis coping plan', route: '/tools?tool=crisis-plan', section: 'Therapeutic tools › Safety planning', isTool: true },
+  relapse_prevention: { label: 'Relapse prevention plan', route: '/tools?tool=relapse-prevention', section: 'Therapeutic tools › Safety planning', isTool: true },
+  session_prep: { label: 'Session prep', route: '/tools?tool=session-prep', section: 'Therapeutic tools › Safety planning', isTool: true },
+  weekly_reflection: { label: 'Weekly reflection', route: '/tools?tool=weekly-reflection', section: 'Therapeutic tools › Safety planning', isTool: true },
+  worry_time: { label: 'Worry time', route: '/tools?tool=worry-time', section: 'Therapeutic tools › Thinking', isTool: true },
+  change_readiness: { label: 'Change readiness', route: '/tools?tool=change-readiness', section: 'Therapeutic tools › Transitions', isTool: true },
+  communication_templates: { label: 'Saying the hard thing', route: '/tools?tool=communication-templates', section: 'Therapeutic tools › Relationships', isTool: true },
+  social_confidence: { label: 'Social confidence', route: '/tools?tool=social-confidence', section: 'Therapeutic tools › Social', isTool: true },
+  focus_block: { label: 'Focus block', route: '/tools?tool=focus-block', section: 'Therapeutic tools › Focus', isTool: true },
+  burnout_check: { label: 'Burnout check', route: '/tools?tool=burnout-check', section: 'Therapeutic tools › Burnout', isTool: true },
+  safe_place: { label: 'Safe place', route: '/tools?tool=safe-place', section: 'Therapeutic tools › Emotions', isTool: true },
+  self_soothing: { label: 'Self-soothing kit', route: '/tools?tool=self-soothing', section: 'Therapeutic tools › Emotions', isTool: true },
+  tipp: { label: 'TIPP skill', route: '/tools?tool=tipp', section: 'Therapeutic tools › Emotions', isTool: true },
+  boundary_examination: { label: 'Belief examination', route: '/tools?tool=belief-examination', section: 'Therapeutic tools › Thinking', isTool: true },
   // Not therapeutic tool work.
-  focus_path: { label: "Today's focus", route: '/', isTool: false },
+  focus_path: { label: "Today's focus", route: '/', section: 'Home', isTool: false },
 };
 
 function titleise(slug: string) {
@@ -51,7 +54,7 @@ function titleise(slug: string) {
 
 export function toolRouteInfo(toolType: string | null | undefined): ToolRouteInfo {
   const key = (toolType || '').toLowerCase();
-  return MAP[key] ?? { label: titleise(key || 'Exercise'), route: '/tools', isTool: true };
+  return MAP[key] ?? { label: titleise(key || 'Exercise'), route: '/tools', section: 'Therapeutic tools', isTool: true };
 }
 
 const MOOD_LABELS: Record<string, string> = {

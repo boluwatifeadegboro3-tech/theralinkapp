@@ -20,6 +20,11 @@ export default function Spiralling() {
   const [round, setRound] = useState(1);
   const [target, setTarget] = useState(4);
   const [done, setDone] = useState(false);
+  // The circle must be visibly animating the instant this screen opens — no
+  // dead first frame. It mounts at a neutral scale, then on the very next
+  // paint we flip to the phase's target scale so the CSS transition kicks
+  // off immediately instead of the browser just painting the end state.
+  const [animateIn, setAnimateIn] = useState(false);
 
   // Drive everything from a single animation frame loop anchored to performance.now().
   // setInterval/setTimeout drift on iOS Safari (especially when backgrounded). rAF
@@ -35,6 +40,11 @@ export default function Spiralling() {
   useEffect(() => {
     doneRef.current = done;
   }, [done]);
+
+  useEffect(() => {
+    const raf1 = requestAnimationFrame(() => setAnimateIn(true));
+    return () => cancelAnimationFrame(raf1);
+  }, []);
 
   useEffect(() => {
     let raf = 0;
@@ -75,6 +85,7 @@ export default function Spiralling() {
 
   const phase = PHASES[phaseIdx];
   const transitionDur = `${phase.secs}s`;
+  const liveScale = animateIn ? phase.scale : 1;
 
   return (
     <MomentChrome
@@ -102,7 +113,7 @@ export default function Spiralling() {
                   width: 180 + i * 50,
                   height: 180 + i * 50,
                   borderColor: 'rgba(216,226,220,0.18)',
-                  transform: `scale(${phase.scale})`,
+                  transform: `scale(${liveScale})`,
                   transition: `transform ${transitionDur} ease-in-out, opacity ${transitionDur} ease-in-out`,
                   opacity: 0.5 - i * 0.18,
                 }}
@@ -121,7 +132,7 @@ export default function Spiralling() {
                   'radial-gradient(circle, rgba(216,226,220,0.3) 0%, rgba(216,226,220,0) 70%)',
                 border: '1px solid rgba(216,226,220,0.4)',
                 color: '#f7f4ef',
-                transform: `scale(${phase.scale})`,
+                transform: `scale(${liveScale})`,
                 transition: `transform ${transitionDur} ease-in-out`,
               }}
             >

@@ -27,7 +27,7 @@ interface Row extends JournalEntryRow {
   additional_notes?: any;
 }
 
-type Filter = 'all' | 'journal' | 'checkins';
+type Filter = 'journal' | 'checkins';
 
 const CREAM = '#f7f4ef';
 const SOFT_BORDER = 'rgba(74,124,106,0.18)';
@@ -75,9 +75,8 @@ export default function History() {
   const { goBack } = useSmartBack('/dashboard');
 
   const initialFilter: Filter =
-    searchParams.get('tab') === 'checkins' ? 'checkins'
-    : searchParams.get('tab') === 'journal' ? 'journal'
-    : 'all';
+    searchParams.get('tab') === 'journal' ? 'journal'
+    : 'checkins';
 
   const [filter, setFilter] = useState<Filter>(initialFilter);
   const [rows, setRows] = useState<Row[]>([]);
@@ -91,8 +90,7 @@ export default function History() {
 
   useEffect(() => {
     const next = new URLSearchParams(searchParams);
-    if (filter === 'all') next.delete('tab');
-    else next.set('tab', filter);
+    next.set('tab', filter);
     setSearchParams(next, { replace: true });
     setVisibleCount(INITIAL_PAGE);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -115,8 +113,7 @@ export default function History() {
 
   const filtered = useMemo(() => {
     if (filter === 'journal') return rows.filter((r) => r.entry_type === 'journal');
-    if (filter === 'checkins') return rows.filter((r) => r.entry_type !== 'journal');
-    return rows;
+    return rows.filter((r) => r.entry_type !== 'journal');
   }, [rows, filter]);
 
   const visible = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
@@ -214,7 +211,6 @@ export default function History() {
           style={{ display: 'flex', gap: 18, marginBottom: 24 }}
         >
           {([
-            { id: 'all', label: 'All' },
             { id: 'journal', label: 'Journal' },
             { id: 'checkins', label: 'Check ins' },
           ] as { id: Filter; label: string }[]).map((f) => {
