@@ -30,10 +30,12 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({}));
     const question = typeof body?.question === 'string' ? body.question.slice(0, 500) : null;
 
-    // Pull the same snapshot the dashboard renders, server-side.
+    // Pull the same snapshot the dashboard renders, as the signed-in founder so
+    // the RPC's own auth checks (which read auth.uid()) pass.
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL')!,
-      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
+      Deno.env.get('SUPABASE_ANON_KEY')!,
+      { global: { headers: { Authorization: auth } } },
     );
     const { data: snapshot, error: rpcError } = await supabase.rpc('founder_dashboard_data');
     if (rpcError) throw new Error(rpcError.message);
