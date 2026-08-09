@@ -18,12 +18,13 @@ export function SavedWorkCard() {
           Your saved work
         </h2>
         <button
-          onClick={() => navigate('/therapeutic-tools')}
+          onClick={() => navigate('/saved')}
           className="text-xs text-primary hover:underline"
         >
           See all
         </button>
       </div>
+
 
       <ul className="space-y-1.5">
         {items.map((item) => (
@@ -40,6 +41,7 @@ export function SavedWorkCard() {
                 {item.preview && (
                   <p className="text-xs text-muted-foreground truncate">{item.preview}</p>
                 )}
+                <p className="text-[11px] text-muted-foreground/80 truncate">{item.source}</p>
               </div>
               <div className="flex items-center gap-1.5 shrink-0">
                 <span className="text-[11px] text-muted-foreground hidden sm:inline">
@@ -50,7 +52,7 @@ export function SavedWorkCard() {
             </button>
             <button
               type="button"
-              onClick={() => markDone(item.id)}
+              onClick={() => markDone(item)}
               aria-label={`Mark ${item.label} as done`}
               title="Mark as done"
               className="p-1.5 rounded-md text-muted-foreground hover:text-primary hover:bg-background transition-colors"
@@ -59,7 +61,7 @@ export function SavedWorkCard() {
             </button>
             <button
               type="button"
-              onClick={() => remove(item.id)}
+              onClick={() => remove(item)}
               aria-label={`Remove ${item.label} from saved work`}
               title="Remove from saved work"
               className="p-1.5 rounded-md text-muted-foreground hover:text-destructive hover:bg-background transition-colors"

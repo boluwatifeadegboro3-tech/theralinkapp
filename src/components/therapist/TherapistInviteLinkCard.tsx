@@ -88,7 +88,8 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
         Share this with a client. When they sign up on Theralink and paste it at step 3,
-        you'll be connected automatically. Expires in 7 days per link, single-use per client.
+        you'll be connected automatically. This link doesn't expire — once a client uses it,
+        a fresh link is generated automatically so it can't be reused by anyone else.
       </p>
 
       <div className="space-y-2">
