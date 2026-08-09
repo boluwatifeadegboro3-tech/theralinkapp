@@ -45,6 +45,13 @@ interface State {
   generating: boolean;
 }
 
+/* Module-level cache so returning to the dashboard renders instantly from
+ * the last-known plan instead of showing a loading gap while we re-fetch. */
+const planCache = new Map<string, FocusRecommendation[]>();
+function planCacheKey(userId: string, date: string) {
+  return `${userId}:${date}`;
+}
+
 const SLOT_ORDER: FocusSlot[] = ["right_now", "later_today", "this_afternoon", "tonight"];
 
 function sortRecs(rows: FocusRecommendation[]): FocusRecommendation[] {
@@ -59,15 +66,25 @@ function todayISO() {
 
 export function useFocusActionPlan() {
   const { user } = useAuth();
-  const [state, setState] = useState<State>({ data: [], loading: true, generating: false });
+  const today0 = todayISO();
+  const cached = user?.id ? planCache.get(planCacheKey(user.id, today0)) : undefined;
+  const [state, setState] = useState<State>(
+    cached ? { data: cached, loading: false, generating: false } : { data: [], loading: true, generating: false },
+  );
 
   const load = useCallback(async () => {
     if (!user?.id) {
       setState({ data: [], loading: false, generating: false });
       return;
     }
-    setState((s) => ({ ...s, loading: true }));
     const today = todayISO();
+    const hit = planCache.get(planCacheKey(user.id, today));
+    // Cache hit — render instantly, refresh quietly in the background.
+    if (hit) {
+      setState({ data: hit, loading: false, generating: false });
+    } else {
+      setState((s) => ({ ...s, loading: true }));
+    }
 
     const { data } = await supabase
       .from("focus_recommendations" as any)
@@ -77,16 +94,19 @@ export function useFocusActionPlan() {
 
     const rows = ((data as any) ?? []) as FocusRecommendation[];
     if (rows.length >= SLOT_ORDER.length) {
-      setState({ data: sortRecs(rows), loading: false, generating: false });
+      const sorted = sortRecs(rows);
+      planCache.set(planCacheKey(user.id, today), sorted);
+      setState({ data: sorted, loading: false, generating: false });
       return;
     }
 
     // Ask edge function to generate today's plan
-    setState({ data: sortRecs(rows), loading: false, generating: true });
+    setState((s) => ({ data: sortRecs(rows), loading: false, generating: true }));
     try {
       const { data: fnData } = await invokeFn("generate-focus-plan", { local_hour: new Date().getHours() });
-      const fresh = ((fnData as any)?.recommendations ?? []) as FocusRecommendation[];
-      setState({ data: sortRecs(fresh), loading: false, generating: false });
+      const fresh = sortRecs(((fnData as any)?.recommendations ?? []) as FocusRecommendation[]);
+      planCache.set(planCacheKey(user.id, today), fresh);
+      setState({ data: fresh, loading: false, generating: false });
     } catch (e) {
       console.warn("[useFocusActionPlan] generate failed", e);
       setState((s) => ({ ...s, generating: false }));
@@ -100,10 +120,11 @@ export function useFocusActionPlan() {
   const updateStatus = useCallback(
     async (id: string, status: FocusRecommendation["status"]) => {
       // Optimistic
-      setState((s) => ({
-        ...s,
-        data: s.data.map((r) => (r.id === id ? { ...r, status } : r)),
-      }));
+      setState((s) => {
+        const next = s.data.map((r) => (r.id === id ? { ...r, status } : r));
+        if (user?.id) planCache.set(planCacheKey(user.id, todayISO()), next);
+        return { ...s, data: next };
+      });
       const patch: any = { status };
       if (status === "completed") patch.completed_at = new Date().toISOString();
       const { error } = await supabase
@@ -141,11 +162,12 @@ export function useFocusActionPlan() {
             life_experiences: opts?.lifeExperienceIds,
             custom_focus_areas: opts?.customEntries,
         });
-        const fresh = ((fnData as any)?.recommendations ?? []) as FocusRecommendation[];
-        setState({ data: sortRecs(fresh), loading: false, generating: false });
+        const fresh = sortRecs(((fnData as any)?.recommendations ?? []) as FocusRecommendation[]);
+        const today = todayISO();
+        if (user?.id) planCache.set(planCacheKey(user.id, today), fresh);
+        setState({ data: fresh, loading: false, generating: false });
         // Re-read from the database so the card always reflects the
         // persisted plan, even if another regenerate landed concurrently.
-        const today = todayISO();
         if (user?.id) {
           const { data: rows } = await supabase
             .from("focus_recommendations" as any)
@@ -154,7 +176,9 @@ export function useFocusActionPlan() {
             .eq("focus_date", today);
           const persisted = ((rows as any) ?? []) as FocusRecommendation[];
           if (persisted.length) {
-            setState({ data: sortRecs(persisted), loading: false, generating: false });
+            const sorted = sortRecs(persisted);
+            planCache.set(planCacheKey(user.id, today), sorted);
+            setState({ data: sorted, loading: false, generating: false });
           }
         }
       } catch (e) {
