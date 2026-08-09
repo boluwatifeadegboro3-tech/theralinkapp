@@ -29,7 +29,7 @@ const ROUTE_PATTERNS: string[] = [
   '/founder', '/trust', '/security-privacy', '/clinical-evidence',
   '/security-faq', '/security/incident-response', '/incident-response',
   '/dpia', '/gdpr', '/profile/focus-areas', '/focus/path', '/ai-transparency',
-  '/memory', '/ritual/evening', '/library', '/sit', '/find-support',
+  '/memory', '/ritual/evening', '/library', '/saved', '/sit', '/find-support',
   '/admin/moderation', '/tools/cold-reset', '/tools/tipp', '/notifications',
   '/settings/notifications', '/reflect', '/reflect/insight/:noticeKey',
   '/connections', '/integrations/:provider/callback',

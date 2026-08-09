@@ -23,7 +23,15 @@ export default function Overwhelmed() {
   const [plan, setPlan] = useState<{ pick: string; step: string; why: string } | null>(null);
   const [secondsLeft, setSecondsLeft] = useState(BREATH_SECONDS);
   const [phase, setPhase] = useState<'in' | 'hold' | 'out'>('in');
+  const [animateIn, setAnimateIn] = useState(false);
   const startedAt = useRef<number>(Date.now());
+
+  // Kick the circle from its resting size to the "in" size on the very next
+  // paint so it's visibly animating the instant the screen opens.
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setAnimateIn(true));
+    return () => cancelAnimationFrame(raf);
+  }, []);
 
   // Paced breathing runs immediately. No input, no decisions.
   useEffect(() => {
@@ -137,9 +145,9 @@ export default function Overwhelmed() {
           <div
             className="rounded-full transition-all ease-in-out"
             style={{
-              width: phase === 'in' ? 200 : phase === 'hold' ? 200 : 120,
-              height: phase === 'in' ? 200 : phase === 'hold' ? 200 : 120,
-              transitionDuration: phase === 'hold' ? '400ms' : '3800ms',
+              width: !animateIn ? 120 : phase === 'in' ? 200 : phase === 'hold' ? 200 : 120,
+              height: !animateIn ? 120 : phase === 'in' ? 200 : phase === 'hold' ? 200 : 120,
+              transitionDuration: !animateIn ? '0ms' : phase === 'hold' ? '400ms' : '3800ms',
               background: 'radial-gradient(circle, rgba(74,124,106,0.22) 0%, rgba(74,124,106,0.06) 70%)',
               border: '1px solid rgba(74,124,106,0.3)',
             }}

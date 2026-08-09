@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves } from 'lucide-react';
+import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves, HeartPulse, Brain, MoonStar } from 'lucide-react';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { fireMilestone } from '@/lib/milestones';
 import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
@@ -31,6 +31,11 @@ const MOMENTS: Moment[] = [
   { id: 'far-away', icon: Wind, label: 'I feel far away', to: '/moments/faraway', focusAffinity: ['not_feeling_like_myself', 'sexuality_or_gender', 'lost_about_direction'] },
   { id: 'angry', icon: Flame, label: "I'm angry", to: '/moments/anger', focusAffinity: ['anger_dont_know', 'conflict_with_family', 'toxic_workplace'] },
   { id: 'grieving', icon: HeartCrack, label: "I'm grieving", to: '/moments/grief', focusAffinity: ['grieving_someone', 'pregnancy_loss', 'parent_ageing_or_dying', 'breakup_or_divorce'] },
+  // No dedicated route exists for these states yet — each reuses the closest
+  // existing moment flow rather than creating a dead link.
+  { id: 'anxious', icon: HeartPulse, label: "I'm feeling anxious", to: '/moments/spiralling', focusAffinity: ['mind_wont_switch_off'] },
+  { id: 'overthinking', icon: Brain, label: "I'm overthinking", to: '/moments/spiralling', focusAffinity: ['mind_wont_switch_off'] },
+  { id: 'cant-sleep', icon: MoonStar, label: "I can't sleep", to: '/moments/ground', focusAffinity: ['everything_heavier'] },
 ];
 
 function orderForFocus(ids: string[]): Moment[] {

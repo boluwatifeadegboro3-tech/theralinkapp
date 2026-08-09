@@ -79,8 +79,7 @@ export function useTheralinkNotices(): {
         (supabase as any)
           .from('theralink_notices_dismissed')
           .select('notice_key, dismissed_at')
-          .eq('user_id', user.id)
-          .gte('dismissed_at', since),
+          .eq('user_id', user.id),
         (supabase as any)
           .from('theralink_notices_surfaced')
           .select('notice_key, surfaced_at')
@@ -140,15 +139,15 @@ export function useTheralinkNotices(): {
       const hits = surfaced.filter((s) => s.notice_key === key).map((s) => new Date(s.surfaced_at).getTime());
       return hits.length ? (Date.now() - Math.max(...hits)) / HOUR : null;
     };
-    const dismissedKeyHoursAgo = (key: string): number | null => {
-      const hits = dismissed.filter((d) => d.notice_key === key).map((d) => new Date(d.dismissed_at).getTime());
-      return hits.length ? (Date.now() - Math.max(...hits)) / HOUR : null;
-    };
+    // (6) Dismissal is permanent for this exact pattern signature. The key
+    // already encodes the specific pattern (e.g. the tag, or the fact
+    // subject), so it only becomes eligible again once the underlying data
+    // produces a genuinely different signature (a new key).
+    const isDismissed = (key: string): boolean => dismissed.some((d) => d.notice_key === key);
     const passesKeyCooldown = (key: string): boolean => {
       const surf = surfacedKeyHoursAgo(key);
-      if (surf !== null && surf < 24) return false; // (5) 24h per-key
-      const dism = dismissedKeyHoursAgo(key);
-      if (dism !== null && dism < 24) return false; // (6) 24h post-dismiss
+      if (surf !== null && surf < 24) return false; // (5) 24h per-key re-surface cooldown
+      if (isDismissed(key)) return false; // (6) permanent per-signature dismissal
       return true;
     };
 

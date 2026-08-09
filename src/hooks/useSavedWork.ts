@@ -5,15 +5,21 @@ import { toolEntryPreview, toolRouteInfo } from '@/lib/toolRoutes';
 
 export interface SavedWorkItem {
   id: string;
-  kind: 'tool';
+  kind: 'tool' | 'track' | 'journal';
   label: string;
   preview: string;
+  source: string;
   createdAt: string;
   route: string;
 }
 
-/** Recent saved work from the therapeutic tools, deep-linked back to each tool. */
-export function useSavedWork(limit = 5) {
+const journalDraftKeys = (userId: string) => ({
+  body: `theralink_draft_journal_plain_${userId}`,
+  title: `theralink_draft_journal_title_${userId}`,
+});
+
+/** Everything the user started but hasn't finished, deep-linked back to where it can be resumed. */
+export function useSavedWork(limit = 50) {
   const { user } = useAuth();
   const [items, setItems] = useState<SavedWorkItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -26,7 +32,10 @@ export function useSavedWork(limit = 5) {
     }
     setLoading(true);
 
-    const { data } = await (supabase as any)
+    const merged: SavedWorkItem[] = [];
+
+    // 1. Unfinished therapeutic tool entries (covers habit tracker, worry tree, etc).
+    const { data: toolRows } = await (supabase as any)
       .from('user_tool_entries')
       .select('id, tool_type, entry_data, created_at')
       .eq('user_id', user.id)
@@ -35,27 +44,89 @@ export function useSavedWork(limit = 5) {
       .order('created_at', { ascending: false })
       .limit(limit * 4);
 
-    const seen = new Set<string>();
-    const merged: SavedWorkItem[] = [];
-
-    for (const row of (data ?? []) as any[]) {
+    for (const row of (toolRows ?? []) as any[]) {
       const info = toolRouteInfo(row.tool_type);
       if (!info.isTool || !row.created_at) continue;
-      // Collapse repeats of the same tool so the list stays useful.
-      if (seen.has(info.route)) continue;
-      seen.add(info.route);
       merged.push({
-        id: row.id,
+        id: `tool-${row.id}`,
         kind: 'tool',
         label: info.label,
         preview: toolEntryPreview(row.tool_type, row.entry_data).slice(0, 90),
+        source: `From: ${info.section}`,
         createdAt: row.created_at,
         route: info.route,
       });
-      if (merged.length >= limit) break;
     }
 
-    setItems(merged);
+    // 2. Tracks/modules started but not completed.
+    const { data: trackProgress } = await (supabase as any)
+      .from('user_track_progress')
+      .select('id, track_id, is_active, last_active_at, created_at')
+      .eq('user_id', user.id)
+      .eq('is_active', true);
+
+    if (trackProgress?.length) {
+      const trackIds = trackProgress.map((r: any) => r.track_id).filter(Boolean);
+      const { data: tracks } = await (supabase as any)
+        .from('tracks')
+        .select('id, name')
+        .in('id', trackIds);
+      const { data: completions } = await (supabase as any)
+        .from('module_completions')
+        .select('module_id')
+        .eq('user_id', user.id);
+      const completedModuleIds = new Set((completions ?? []).map((c: any) => c.module_id));
+      const { data: modules } = await (supabase as any)
+        .from('modules')
+        .select('id, track_id, title, order_index')
+        .in('track_id', trackIds)
+        .eq('status', 'published')
+        .order('order_index');
+
+      const trackNameById = new Map<string, string>((tracks ?? []).map((t: any) => [t.id as string, (t.name ?? 'Track') as string]));
+
+      for (const progress of trackProgress) {
+        const trackModules = (modules ?? []).filter((m: any) => m.track_id === progress.track_id);
+        if (!trackModules.length) continue;
+        const allDone = trackModules.every((m: any) => completedModuleIds.has(m.id));
+        if (allDone) continue; // track finished — nothing to resume
+        const nextModule = trackModules.find((m: any) => !completedModuleIds.has(m.id));
+        const trackName = trackNameById.get(progress.track_id) || 'Track';
+        merged.push({
+          id: `track-${progress.id}`,
+          kind: 'track',
+          label: trackName,
+          preview: nextModule ? `Continue: ${nextModule.title}` : 'Continue where you left off',
+          source: 'From: Tracks',
+          createdAt: progress.last_active_at || progress.created_at || new Date().toISOString(),
+          route: nextModule
+            ? `/tracks?trackId=${progress.track_id}&moduleId=${nextModule.id}`
+            : `/tracks?trackId=${progress.track_id}`,
+        });
+      }
+    }
+
+    // 3. Journal draft (autosaved, unsaved reflections).
+    try {
+      const keys = journalDraftKeys(user.id);
+      const draftBody = window.localStorage.getItem(keys.body);
+      if (draftBody && draftBody.trim().length >= 8) {
+        merged.push({
+          id: 'journal-draft',
+          kind: 'journal',
+          label: 'Journal draft',
+          preview: draftBody.trim().slice(0, 90),
+          source: 'From: Journal',
+          createdAt: new Date().toISOString(),
+          route: '/journal/new',
+        });
+      }
+    } catch {
+      /* localStorage unavailable */
+    }
+
+    merged.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    setItems(merged.slice(0, limit));
     setLoading(false);
   }, [user, limit]);
 
@@ -65,8 +136,24 @@ export function useSavedWork(limit = 5) {
 
   /** Mark an entry done or remove it from the list. The entry itself is kept. */
   const resolveItem = useCallback(
-    async (id: string, action: 'completed' | 'dismissed') => {
-      setItems((prev) => prev.filter((i) => i.id !== id));
+    async (item: SavedWorkItem, action: 'completed' | 'dismissed') => {
+      setItems((prev) => prev.filter((i) => i.id !== item.id));
+      if (item.kind === 'journal') {
+        if (user) {
+          try {
+            window.localStorage.removeItem(journalDraftKeys(user.id).body);
+            window.localStorage.removeItem(journalDraftKeys(user.id).title);
+          } catch {
+            /* ignore */
+          }
+        }
+        return;
+      }
+      if (item.kind === 'track') {
+        // Tracks resurface until finished or the user pauses them; nothing to patch here.
+        return;
+      }
+      const id = item.id.replace(/^tool-/, '');
       const patch =
         action === 'completed'
           ? { completed_at: new Date().toISOString() }
@@ -80,15 +167,14 @@ export function useSavedWork(limit = 5) {
         void load();
       }
     },
-    [load],
+    [load, user],
   );
 
   return {
     items,
     loading,
     refresh: load,
-    markDone: (id: string) => resolveItem(id, 'completed'),
-    remove: (id: string) => resolveItem(id, 'dismissed'),
+    markDone: (item: SavedWorkItem) => resolveItem(item, 'completed'),
+    remove: (item: SavedWorkItem) => resolveItem(item, 'dismissed'),
   };
 }
-

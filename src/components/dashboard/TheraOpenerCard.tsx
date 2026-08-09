@@ -56,16 +56,24 @@ export function TheraOpenerCard() {
   useEffect(() => {
     if (!opener) return;
     try {
+      // Any stamp at all (legacy date-strings or the new 'consumed' marker)
+      // means this exact discovery has already been shown/acted on.
       const stamp = localStorage.getItem(opener.key);
-      const today = new Date().toISOString().slice(0, 10);
-      if (stamp === today) setDismissed(true);
+      if (stamp) setDismissed(true);
     } catch { /* ignore */ }
   }, [opener]);
 
   if (!opener || dismissed) return null;
 
+  // "Not today" and clicking through both permanently retire this specific
+  // opener (keyed to the memory fact behind it) so it never returns for the
+  // same discovery — only a new fact/question can surface again.
   const dismiss = () => {
-    try { localStorage.setItem(opener.key, new Date().toISOString().slice(0, 10)); } catch { /* ignore */ }
+    try { localStorage.setItem(opener.key, 'consumed'); } catch { /* ignore */ }
+    setDismissed(true);
+  };
+  const consume = () => {
+    try { localStorage.setItem(opener.key, 'consumed'); } catch { /* ignore */ }
     setDismissed(true);
   };
 
@@ -81,7 +89,7 @@ export function TheraOpenerCard() {
           to={opener.chatHref}
           className="inline-flex items-center text-[12px] font-medium px-3 py-1.5 rounded-full"
           style={{ background: ACCENT, color: '#fff' }}
-          onClick={dismiss}
+          onClick={consume}
         >
           Talk to Thera
         </Link>
