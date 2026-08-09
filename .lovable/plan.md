@@ -8,9 +8,14 @@ Confirmed cause: three founder database functions read `p.full_name` and `p.is_t
 
 Fix: rewrite `founder_live_users`, `founder_activity_feed`, `founder_dashboard_data` and `founder_platform_analytics` to use `coalesce(public_display_name, nickname, email)` for the display name and a join on the roles table for therapist counts. The AI briefing card fails for the same reason (it calls the snapshot function server-side), so it will start working once the snapshot query is fixed.
 
-## 2. Progress / Journey
+## 2. Progress / Journey — "Am I getting better?"
 
-You still don't like how it reads. Before rebuilding it again I need to know what you want it to answer — see the question below the plan.
+Rebuild the page around that single question:
+- One headline answer at the top in plain English: better, about the same, or harder lately — with the period it covers.
+- One direction line showing how you have moved over time, no jargon and no wheel of scores as the lead.
+- A short "what's behind this" list: the two or three things that moved most (sleep, overthinking, mood), each in a sentence.
+- Everything else (streaks, totals, tool counts) demoted below the fold as supporting detail.
+
 
 ## 3. Cards that keep coming back
 
