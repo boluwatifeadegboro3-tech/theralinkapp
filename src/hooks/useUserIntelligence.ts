@@ -79,15 +79,16 @@ interface State {
   error: string | null;
 }
 
-const DISMISS_WINDOW_MS = 24 * 60 * 60 * 1000;
-
-/** True when this insight was dismissed or acted on in the last 24 hours. */
+/**
+ * Dismissals are permanent per insight signature. An insight is identified
+ * by its id (which already encodes type + source signal upstream), so once
+ * dismissed it stays hidden until the generator produces a genuinely new
+ * insight with a different id — never re-shown on a timer.
+ */
 export function isRecentlyDismissed(entries: string[] | undefined, insightId: string): boolean {
   return (entries ?? []).some((entry) => {
-    const [id, iso] = String(entry).split('::');
-    if (id !== insightId) return false;
-    if (!iso) return true; // legacy permanent entries
-    return Date.now() - new Date(iso).getTime() < DISMISS_WINDOW_MS;
+    const [id] = String(entry).split('::');
+    return id === insightId;
   });
 }
 
@@ -125,19 +126,14 @@ export function useUserIntelligence() {
   const dismissInsight = useCallback(
     async (insightId: string) => {
       if (!user?.id) return;
-      // Dismissals are time-stamped: the same insight stays away for 24 hours
-      // and then becomes eligible again. Entries older than 24h are pruned.
+      // Dismissals are permanent for this exact insight signature (its id).
+      // The insight will not reappear until a new insight with a different
+      // id is generated for this user.
       const current = state.data?.dismissed_insight_ids ?? [];
       const stamped = `${insightId}::${new Date().toISOString()}`;
-      const next = [
-        ...current.filter((entry) => {
-          const [id, iso] = String(entry).split('::');
-          if (id === insightId) return false;
-          if (!iso) return false;
-          return Date.now() - new Date(iso).getTime() < DISMISS_WINDOW_MS;
-        }),
-        stamped,
-      ];
+      const next = current.some((entry) => String(entry).split('::')[0] === insightId)
+        ? current
+        : [...current, stamped];
       try {
         await supabase
           .from('user_intelligence_profile' as any)

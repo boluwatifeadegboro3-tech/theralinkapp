@@ -693,6 +693,7 @@ export function useJourneyData() {
 
       return {
         joinedAt,
+        firstCheckInAt: hasAnyCheckIn ? firstCheckInAt.toISOString() : null,
         daysSinceJoin,
         hasEnough,
         hasAnyCheckIn,
