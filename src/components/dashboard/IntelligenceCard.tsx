@@ -138,7 +138,7 @@ export const IntelligenceCard = memo(function IntelligenceCard({ hasRiskFlag }: 
             >
               <Link
                 to={target as string}
-                onClick={() => { if (insight.dismissible) void dismissInsight(insight.id); }}
+                onClick={retire}
                 className="inline-flex items-center gap-1"
               >
                 {routeLabel(target as string)}
