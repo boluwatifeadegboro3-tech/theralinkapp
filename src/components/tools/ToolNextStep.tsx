@@ -85,15 +85,23 @@ export function ToolNextStep() {
       ) : result ? (
         <>
           <p className="text-sm text-foreground leading-relaxed">{result.reflection}</p>
-          <Button
-            size="sm"
-            variant={isSafety ? 'destructive' : 'default'}
-            className="mt-3"
-            onClick={() => navigate(result.next_step.route)}
-          >
-            {result.next_step.label}
-            <ArrowRight className="h-3.5 w-3.5 ml-1.5" />
-          </Button>
+          {(() => {
+            // Never render a dead link: only show the CTA when the suggested
+            // destination resolves to a real screen.
+            const target = resolveSuggestionRoute(result.next_step?.route);
+            if (!target) return null;
+            return (
+              <Button
+                size="sm"
+                variant={isSafety ? 'destructive' : 'default'}
+                className="mt-3"
+                onClick={() => navigate(target)}
+              >
+                {result.next_step.label}
+                <ArrowRight className="h-3.5 w-3.5 ml-1.5" />
+              </Button>
+            );
+          })()}
         </>
       ) : null}
     </div>
