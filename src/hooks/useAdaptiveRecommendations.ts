@@ -269,15 +269,42 @@ export function useAdaptiveRecommendations(options: UseAdaptiveRecommendationsOp
     }));
 
 
-    return [...trackRecs, ...toolRecs]
-      // Only keep things that genuinely match what the person is going
-      // through right now, and that resolve to a real destination.
+    // Guided tracks are useful but they should never dominate the card, and
+    // the same four items shouldn't greet the user every single day.
+    const dayIndex = Math.floor(Date.now() / 86400000);
+    const prepared = [...trackRecs, ...toolRecs]
       .filter((r) => r.score > 0)
       .filter((r) => r.offApp || !!resolveSuggestionRoute(r.route))
       .map((r) => ({ ...r, route: r.offApp ? '' : (resolveSuggestionRoute(r.route) as string) }))
-      .sort((a, b) => b.score - a.score)
-      .slice(0, limit);
+      .sort((a, b) => b.score - a.score);
+
+    const trackPool = prepared.filter((r) => tracks.some((t) => t.id === r.id));
+    const otherPool = prepared.filter((r) => !tracks.some((t) => t.id === r.id));
+
+    // Rotate within the pool of good matches so today's set differs from
+    // yesterday's without ever surfacing something irrelevant.
+    const rotate = <T,>(list: T[]) => {
+      if (list.length <= 1) return list;
+      const offset = dayIndex % list.length;
+      return [...list.slice(offset), ...list.slice(0, offset)];
+    };
+
+    const strong = otherPool.slice(0, Math.max(2, Math.ceil(limit / 2)));
+    const rest = rotate(otherPool.slice(strong.length));
+    const nonTrack = [...strong, ...rest];
+
+    const out = [...nonTrack.slice(0, Math.max(0, limit - 1))];
+    if (trackPool.length) out.push(trackPool[dayIndex % trackPool.length]);
+    if (out.length < limit) {
+      for (const item of nonTrack.slice(Math.max(0, limit - 1))) {
+        if (out.length >= limit) break;
+        out.push(item);
+      }
+    }
+
+    return out.slice(0, limit);
   }, [intelligence, tracks, tools, completedTrackIds, toolHistory, limit]);
+
 
   return { recommendations, loading: loading || !intelligence };
 }

@@ -194,29 +194,26 @@ idle(() => {
       }, 30 * 60 * 1000);
 
       // A new service worker took control, which means a genuinely new build
-      // is live. Swap onto it only when the user is not mid-task and not
-      // actively reading or typing on the page.
-      const { isAppBusy } = await import("./lib/appBusy");
-      let reloading = false;
-      const userIsEngaged = () => {
-        const el = document.activeElement as HTMLElement | null;
-        if (el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return true;
-        if (el?.isContentEditable) return true;
-        return !!document.querySelector('[role="dialog"][data-state="open"]');
-      };
-      navigator.serviceWorker?.addEventListener("controllerchange", () => {
-        if (reloading) return;
-        const tryReload = () => {
-          if (isAppBusy() || userIsEngaged()) {
-            setTimeout(tryReload, 30_000);
-            return;
-          }
-          reloading = true;
-          window.location.reload();
-        };
-        // Give the page a moment to settle before considering a swap.
-        setTimeout(tryReload, 5_000);
+      // is live. Never reload underneath the user: offer it instead.
+      let offered = false;
+      navigator.serviceWorker?.addEventListener("controllerchange", async () => {
+        if (offered) return;
+        offered = true;
+        try {
+          const { toast } = await import("sonner");
+          toast("A new version of Theralink is ready", {
+            description: "Refresh when you're ready — nothing will be lost.",
+            duration: Infinity,
+            action: {
+              label: "Refresh",
+              onClick: () => window.location.reload(),
+            },
+          });
+        } catch {
+          /* toast unavailable; the new build applies on the next load */
+        }
       });
+
     } catch {
       // vite-plugin-pwa virtual module isn't available in some build contexts.
     }

@@ -1,4 +1,4 @@
-import { memo, useCallback } from 'react';
+import { memo, useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X, TrendingDown, Sparkles, Lightbulb, ShieldAlert, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -51,21 +51,30 @@ function insightStyle(insight: IntelligenceInsight) {
 
 export const IntelligenceCard = memo(function IntelligenceCard({ hasRiskFlag }: IntelligenceCardProps) {
   const { data, loading, dismissInsight } = useUserIntelligence();
+  const [hidden, setHidden] = useState(false);
 
   const insight = data?.recent_insights?.[0];
+
+  // Dismissing it or acting on it both retire this exact insight for good.
+  const retire = useCallback(() => {
+    if (!insight) return;
+    setHidden(true);
+    void dismissInsight(insight.id);
+  }, [insight, dismissInsight]);
 
   const handleDismiss = useCallback(
     (e: React.MouseEvent) => {
       e.preventDefault();
       e.stopPropagation();
-      if (insight?.dismissible) void dismissInsight(insight.id);
+      retire();
     },
-    [insight, dismissInsight],
+    [retire],
   );
 
   if (loading) return null;
-  if (!insight) return null;
+  if (!insight || hidden) return null;
   if (hasRiskFlag && insight.type !== 'risk') return null;
+
 
   const style = insightStyle(insight);
   // Never render a destination that does not resolve to a real screen.
@@ -110,6 +119,7 @@ export const IntelligenceCard = memo(function IntelligenceCard({ hasRiskFlag }: 
                 <X className="h-3.5 w-3.5 text-muted-foreground" />
               </button>
             )}
+
           </div>
           <p className="text-[14px] font-medium leading-snug mt-1" style={{ color: '#1a1a14' }}>
             {insight.summary}
@@ -128,7 +138,7 @@ export const IntelligenceCard = memo(function IntelligenceCard({ hasRiskFlag }: 
             >
               <Link
                 to={target as string}
-                onClick={() => { if (insight.dismissible) void dismissInsight(insight.id); }}
+                onClick={retire}
                 className="inline-flex items-center gap-1"
               >
                 {routeLabel(target as string)}

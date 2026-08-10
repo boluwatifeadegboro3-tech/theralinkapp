@@ -126,8 +126,20 @@ export function useSavedWork(limit = 50) {
     }
 
     merged.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
-    setItems(merged.slice(0, limit));
+
+    // Never show the same thing twice: one entry per destination + label,
+    // keeping the most recent one (the list is already newest-first).
+    const seen = new Set<string>();
+    const deduped = merged.filter((item) => {
+      const signature = `${item.kind}|${item.route}|${item.label.toLowerCase()}`;
+      if (seen.has(signature)) return false;
+      seen.add(signature);
+      return true;
+    });
+
+    setItems(deduped.slice(0, limit));
     setLoading(false);
+
   }, [user, limit]);
 
   useEffect(() => {

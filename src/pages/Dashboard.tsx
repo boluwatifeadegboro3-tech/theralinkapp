@@ -17,6 +17,8 @@ import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 import { Week4ReflectionModal } from '@/components/dashboard/Week4ReflectionModal';
 
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
+import { PrivacyNote } from '@/components/common/PrivacyNote';
+import { QuickCheckInCard } from '@/components/dashboard/QuickCheckInCard';
 
 
 
@@ -203,7 +205,13 @@ export default function Dashboard() {
             <div className="space-y-5 min-w-0">
               <PageErrorBoundary>
                 <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
+                <PrivacyNote className="mt-2" />
               </PageErrorBoundary>
+
+              <PageErrorBoundary>
+                <QuickCheckInCard />
+              </PageErrorBoundary>
+
 
               <div className="space-y-2">
                 <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
