@@ -1,6 +1,6 @@
 # Dashboard clean-up, quick check-in and a rebuilt Progress page
 
-## 1. "TheraLink is private to you"
+## 1. "Theralink is private to you"
 
 A quiet, consistent privacy line (lock icon, small muted text) placed where people actually share something:
 
