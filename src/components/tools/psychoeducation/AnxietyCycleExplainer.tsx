@@ -75,7 +75,7 @@ export function AnxietyCycleExplainer() {
             variant="outline"
             size="sm"
             className="w-full"
-            onClick={() => navigate('/tools')}
+            onClick={() => navigate('/tools?tool=thought-challenge')}
           >
             Try the Thought Challenger →
           </Button>

@@ -90,7 +90,7 @@ export function StressResponseExplainer() {
             </div>
           </div>
 
-          <Button variant="outline" size="sm" className="w-full" onClick={() => navigate('/tools')}>
+          <Button variant="outline" size="sm" className="w-full" onClick={() => navigate('/tools?tool=tipp')}>
             Try the TIPP Skill for regulation →
           </Button>
         </CardContent>
