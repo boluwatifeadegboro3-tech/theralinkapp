@@ -194,9 +194,6 @@ idle(() => {
       }, 30 * 60 * 1000);
 
       // A new service worker took control, which means a genuinely new build
-      // is live. Swap onto it only when the user is not mid-task and not
-      // actively reading or typing on the page.
-      // A new service worker took control, which means a genuinely new build
       // is live. Never reload underneath the user: offer it instead.
       let offered = false;
       navigator.serviceWorker?.addEventListener("controllerchange", async () => {

@@ -203,7 +203,13 @@ export default function Dashboard() {
             <div className="space-y-5 min-w-0">
               <PageErrorBoundary>
                 <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
+                <PrivacyNote className="mt-2" />
               </PageErrorBoundary>
+
+              <PageErrorBoundary>
+                <QuickCheckInCard />
+              </PageErrorBoundary>
+
 
               <div className="space-y-2">
                 <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
