@@ -110,8 +110,17 @@ export function useUserIntelligence() {
       setState({ data: null, loading: false, error: error.message });
       return;
     }
-    setState({ data: (data as any) ?? null, loading: false, error: null });
-  }, [user?.id]);
+    const row = (data as any) ?? null;
+    if (row) {
+      // Defensive: a stored profile can still carry an insight the user has
+      // already dismissed or acted on. Never show those again.
+      const dismissed = (row.dismissed_insight_ids ?? []) as string[];
+      row.recent_insights = ((row.recent_insights ?? []) as any[]).filter(
+        (i: any) => !isRecentlyDismissed(dismissed, i?.id),
+      );
+    }
+    setState({ data: row, loading: false, error: null });
+
 
   const refresh = useCallback(async () => {
     if (!user?.id) return;
