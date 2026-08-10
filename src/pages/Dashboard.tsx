@@ -17,6 +17,8 @@ import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 import { Week4ReflectionModal } from '@/components/dashboard/Week4ReflectionModal';
 
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
+import { PrivacyNote } from '@/components/common/PrivacyNote';
+import { QuickCheckInCard } from '@/components/dashboard/QuickCheckInCard';
 
 
 
