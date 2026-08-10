@@ -1,4 +1,4 @@
-import { memo, useCallback } from 'react';
+import { memo, useCallback, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X, TrendingDown, Sparkles, Lightbulb, ShieldAlert, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -119,6 +119,7 @@ export const IntelligenceCard = memo(function IntelligenceCard({ hasRiskFlag }: 
                 <X className="h-3.5 w-3.5 text-muted-foreground" />
               </button>
             )}
+
           </div>
           <p className="text-[14px] font-medium leading-snug mt-1" style={{ color: '#1a1a14' }}>
             {insight.summary}
