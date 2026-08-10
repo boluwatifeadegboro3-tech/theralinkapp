@@ -71,10 +71,12 @@ export default function Saved() {
                 onClick={() => markDone(item)}
                 aria-label={`Mark ${item.label} as done`}
                 title="Mark as done"
-                className="p-2 rounded-md text-muted-foreground hover:text-primary hover:bg-background transition-colors"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium text-muted-foreground hover:text-primary hover:bg-background transition-colors"
               >
                 <Check className="h-4 w-4" />
+                Done
               </button>
+
               <button
                 type="button"
                 onClick={() => remove(item)}
