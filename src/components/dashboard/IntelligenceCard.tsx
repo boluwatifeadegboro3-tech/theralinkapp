@@ -51,21 +51,30 @@ function insightStyle(insight: IntelligenceInsight) {
 
 export const IntelligenceCard = memo(function IntelligenceCard({ hasRiskFlag }: IntelligenceCardProps) {
   const { data, loading, dismissInsight } = useUserIntelligence();
+  const [hidden, setHidden] = useState(false);
 
   const insight = data?.recent_insights?.[0];
+
+  // Dismissing it or acting on it both retire this exact insight for good.
+  const retire = useCallback(() => {
+    if (!insight) return;
+    setHidden(true);
+    void dismissInsight(insight.id);
+  }, [insight, dismissInsight]);
 
   const handleDismiss = useCallback(
     (e: React.MouseEvent) => {
       e.preventDefault();
       e.stopPropagation();
-      if (insight?.dismissible) void dismissInsight(insight.id);
+      retire();
     },
-    [insight, dismissInsight],
+    [retire],
   );
 
   if (loading) return null;
-  if (!insight) return null;
+  if (!insight || hidden) return null;
   if (hasRiskFlag && insight.type !== 'risk') return null;
+
 
   const style = insightStyle(insight);
   // Never render a destination that does not resolve to a real screen.
