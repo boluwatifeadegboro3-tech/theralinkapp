@@ -120,6 +120,9 @@ export function useUserIntelligence() {
       );
     }
     setState({ data: row, loading: false, error: null });
+  }, [user?.id]);
+
+
 
 
   const refresh = useCallback(async () => {
