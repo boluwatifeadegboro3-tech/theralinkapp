@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { invokeFn } from '@/lib/invokeFn';
+import { resolveSuggestionRoute } from '@/lib/appRoutes';
 
 interface NextStep {
   reflection: string;
