@@ -32,10 +32,15 @@ export function useScrollRestoration(_el?: HTMLElement | null) {
 
     let cancelled = false;
 
-    if (navType === 'POP' || flagged) {
-      const raw = sessionStorage.getItem(key);
-      const y = raw ? parseInt(raw, 10) : 0;
-      if (!Number.isNaN(y) && y > 0) {
+    // A saved offset means the user has been on this screen before in this
+    // session, so coming back to it should land where they left off — whether
+    // that was a browser back, an in-app back button or a nav tap.
+    const raw = sessionStorage.getItem(key);
+    const y = raw ? parseInt(raw, 10) : 0;
+    const hasSaved = !Number.isNaN(y) && y > 0;
+
+    if (navType === 'POP' || flagged || hasSaved) {
+      if (hasSaved) {
         const start = Date.now();
         const attempt = () => {
           if (cancelled) return;
