@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { HeroPreviewCards } from './HeroPreviewCards';
 import { cn } from '@/lib/utils';
+import { PrivacyNote } from '@/components/common/PrivacyNote';
 
 type Audience = 'therapist' | 'client';
 
