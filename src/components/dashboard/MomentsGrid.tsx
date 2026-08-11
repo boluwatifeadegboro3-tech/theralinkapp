@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves, HeartPulse, Brain, MoonStar } from 'lucide-react';
+import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves, HeartPulse, Brain, MoonStar, CloudRain, Snowflake, UserRound, Zap } from 'lucide-react';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { fireMilestone } from '@/lib/milestones';
 import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
