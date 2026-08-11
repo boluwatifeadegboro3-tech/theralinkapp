@@ -413,9 +413,9 @@ export default function Profile() {
                   <ConnectTherapistCard />
                 </CollapsibleSection>
 
-                {/* How we speak to you. collapsible */}
+                {/* How Thera speaks to you. collapsible */}
                 <CollapsibleSection
-                  title="How we speak to you"
+                  title="How Thera speaks to you"
                   icon={<span className="h-5 w-5 text-primary">💬</span>}
                 >
                   <ToneSettings />
