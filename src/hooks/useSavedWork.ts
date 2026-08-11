@@ -132,11 +132,16 @@ export function useSavedWork(limit = 50) {
 
     merged.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
+    // Anything already marked done or removed never comes back, even after a
+    // refresh or on another device.
+    const resolved = await loadDismissedKeys('saved_work');
+
     // Never show the same thing twice: one entry per destination + label,
     // keeping the most recent one (the list is already newest-first).
     const seen = new Set<string>();
     const deduped = merged.filter((item) => {
-      const signature = `${item.kind}|${item.route}|${item.label.toLowerCase()}`;
+      const signature = savedWorkSignature(item);
+      if (resolved.has(signature)) return false;
       if (seen.has(signature)) return false;
       seen.add(signature);
       return true;
@@ -144,6 +149,7 @@ export function useSavedWork(limit = 50) {
 
     setItems(deduped.slice(0, limit));
     setLoading(false);
+
 
   }, [user, limit]);
 
