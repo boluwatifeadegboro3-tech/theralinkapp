@@ -153,6 +153,9 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             >
               Already have an account? Sign in
             </Link>
+            {audience === 'client' && (
+              <PrivacyNote className="text-[12px]" />
+            )}
           </div>
 
           <p
