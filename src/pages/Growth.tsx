@@ -7,6 +7,8 @@ import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useJourneyData, type TrendItem } from '@/hooks/useJourneyData';
 import { WellbeingWheel } from '@/components/growth/WellbeingWheel';
+import { JourneyMonths } from '@/components/growth/JourneyMonths';
+import { PrivacyNote } from '@/components/common/PrivacyNote';
 
 const FOREST_DEEP = '#2d4a3e';
 const INK = '#1a1a14';
