@@ -7,6 +7,8 @@ import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useJourneyData, type TrendItem } from '@/hooks/useJourneyData';
 import { WellbeingWheel } from '@/components/growth/WellbeingWheel';
+import { JourneyMonths } from '@/components/growth/JourneyMonths';
+import { PrivacyNote } from '@/components/common/PrivacyNote';
 
 const FOREST_DEEP = '#2d4a3e';
 const INK = '#1a1a14';
@@ -99,6 +101,8 @@ export default function Growth() {
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
         <div className="w-full max-w-2xl mx-auto space-y-6">
           <NextSessionPill className="w-full" />
+          <PrivacyNote />
+
 
           {isLoading || !data ? (
             <div className="space-y-4">
@@ -142,8 +146,12 @@ export default function Growth() {
                 </div>
               )}
 
-              {/* 4: optional supporting detail, collapsed by default */}
+              {/* 4: the story, month by month */}
+              <JourneyMonths events={data.events} />
+
+              {/* 5: optional supporting detail, collapsed by default */}
               <div className="rounded-2xl overflow-hidden" style={CARD}>
+
                 <button
                   type="button"
                   onClick={() => setDetailsOpen((o) => !o)}

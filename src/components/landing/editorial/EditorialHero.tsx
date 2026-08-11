@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { HeroPreviewCards } from './HeroPreviewCards';
 import { cn } from '@/lib/utils';
+import { PrivacyNote } from '@/components/common/PrivacyNote';
 
 type Audience = 'therapist' | 'client';
 
@@ -153,6 +154,9 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             >
               Already have an account? Sign in
             </Link>
+            {audience === 'client' && (
+              <PrivacyNote className="text-[12px]" />
+            )}
           </div>
 
           <p
