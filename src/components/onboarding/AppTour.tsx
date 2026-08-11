@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronRight, CheckCircle2 } from 'lucide-react';
+import { X, ChevronRight, ChevronLeft, CheckCircle2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -9,6 +9,12 @@ import theralinkLogo from '@/assets/theralink-logo.webp';
 
 const CLIENT_KEY = 'theralink_tour_client_seen';
 const THERAPIST_KEY = 'theralink_tour_therapist_seen';
+export const TOUR_EVENT = 'theralink:start-tour';
+
+/** Replay the walkthrough from anywhere (e.g. a Settings link). */
+export function startAppTour() {
+  window.dispatchEvent(new CustomEvent(TOUR_EVENT));
+}
 
 interface Step {
   title: string;
@@ -29,6 +35,7 @@ export function AppTour() {
   const storageKey = isTherapist ? THERAPIST_KEY : CLIENT_KEY;
 
   const steps: Step[] = useMemo(() => {
+
     if (isTherapist) {
       return [
         {
