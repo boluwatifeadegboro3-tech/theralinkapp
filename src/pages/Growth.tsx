@@ -101,6 +101,8 @@ export default function Growth() {
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
         <div className="w-full max-w-2xl mx-auto space-y-6">
           <NextSessionPill className="w-full" />
+          <PrivacyNote />
+
 
           {isLoading || !data ? (
             <div className="space-y-4">
