@@ -8,6 +8,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { useDraftAutosave } from '@/hooks/useDraftAutosave';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { PAGE_META } from '@/config/pageMeta';
+import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { rememberFromText } from '@/lib/memory';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { MemoryJournalPrompts } from '@/components/journal/MemoryJournalPrompts';
