@@ -161,6 +161,10 @@ export function useSavedWork(limit = 50) {
   const resolveItem = useCallback(
     async (item: SavedWorkItem, action: 'completed' | 'dismissed') => {
       setItems((prev) => prev.filter((i) => i.id !== item.id));
+
+      // Durable record first — this is what stops it coming back on refresh.
+      void recordDismissal('saved_work', savedWorkSignature(item), action);
+
       if (item.kind === 'journal') {
         if (user) {
           try {
@@ -173,7 +177,7 @@ export function useSavedWork(limit = 50) {
         return;
       }
       if (item.kind === 'track') {
-        // Tracks resurface until finished or the user pauses them; nothing to patch here.
+        // The track itself stays active; only this saved-work entry is retired.
         return;
       }
       const id = item.id.replace(/^tool-/, '');
@@ -187,11 +191,11 @@ export function useSavedWork(limit = 50) {
         .eq('id', id);
       if (error) {
         console.warn('saved work update failed', error);
-        void load();
       }
     },
-    [load, user],
+    [user],
   );
+
 
   return {
     items,
