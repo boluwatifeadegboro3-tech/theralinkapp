@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toolEntryPreview, toolRouteInfo } from '@/lib/toolRoutes';
+import { loadDismissedKeys, recordDismissal } from '@/lib/dismissals';
 
 export interface SavedWorkItem {
   id: string;
@@ -12,6 +13,10 @@ export interface SavedWorkItem {
   createdAt: string;
   route: string;
 }
+
+/** Stable identity for an item, independent of the underlying row id. */
+export const savedWorkSignature = (item: Pick<SavedWorkItem, 'kind' | 'route' | 'label'>) =>
+  `${item.kind}|${item.route}|${item.label.toLowerCase()}`;
 
 const journalDraftKeys = (userId: string) => ({
   body: `theralink_draft_journal_plain_${userId}`,
