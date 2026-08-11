@@ -144,8 +144,12 @@ export default function Growth() {
                 </div>
               )}
 
-              {/* 4: optional supporting detail, collapsed by default */}
+              {/* 4: the story, month by month */}
+              <JourneyMonths events={data.events} />
+
+              {/* 5: optional supporting detail, collapsed by default */}
               <div className="rounded-2xl overflow-hidden" style={CARD}>
+
                 <button
                   type="button"
                   onClick={() => setDetailsOpen((o) => !o)}
