@@ -36,6 +36,10 @@ const MOMENTS: Moment[] = [
   { id: 'anxious', icon: HeartPulse, label: "I'm feeling anxious", to: '/moments/spiralling', focusAffinity: ['mind_wont_switch_off'] },
   { id: 'overthinking', icon: Brain, label: "I'm overthinking", to: '/moments/spiralling', focusAffinity: ['mind_wont_switch_off'] },
   { id: 'cant-sleep', icon: MoonStar, label: "I can't sleep", to: '/moments/ground', focusAffinity: ['everything_heavier'] },
+  { id: 'low', icon: CloudRain, label: "I'm feeling low", to: '/moments/grief', focusAffinity: ['everything_heavier', 'not_feeling_like_myself'] },
+  { id: 'numb', icon: Snowflake, label: 'I feel numb', to: '/moments/faraway', focusAffinity: ['not_feeling_like_myself'] },
+  { id: 'lonely', icon: UserRound, label: "I'm lonely", to: '/moments/grief', focusAffinity: ['breakup_or_divorce', 'lost_about_direction'] },
+  { id: 'panicky', icon: Zap, label: 'My body feels panicky', to: '/moments/ground', focusAffinity: ['mind_wont_switch_off'] },
 ];
 
 function orderForFocus(ids: string[]): Moment[] {
