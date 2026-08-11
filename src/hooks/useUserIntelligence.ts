@@ -150,16 +150,24 @@ export function useUserIntelligence() {
   }, [user?.id, load]);
 
   const dismissInsight = useCallback(
-    async (insightId: string) => {
+    async (insight: string | IntelligenceInsight) => {
       if (!user?.id) return;
-      // Dismissals are permanent for this exact insight signature (its id).
-      // The insight will not reappear until a new insight with a different
-      // id is generated for this user.
+      const target =
+        typeof insight === 'string'
+          ? ({ id: insight } as Partial<IntelligenceInsight>)
+          : insight;
+      // Retire both the raw id and the stable signature so a regenerated
+      // profile carrying the same observation never re-surfaces it.
+      const signature = insightSignature(target as any);
       const current = state.data?.dismissed_insight_ids ?? [];
-      const stamped = `${insightId}::${new Date().toISOString()}`;
-      const next = current.some((entry) => String(entry).split('::')[0] === insightId)
-        ? current
-        : [...current, stamped];
+      const stamp = new Date().toISOString();
+      const keys = [target.id, signature].filter(Boolean) as string[];
+      const next = [...current];
+      for (const key of keys) {
+        if (!next.some((entry) => String(entry).split('::')[0] === key)) {
+          next.push(`${key}::${stamp}`);
+        }
+      }
       try {
         await supabase
           .from('user_intelligence_profile' as any)
@@ -172,7 +180,9 @@ export function useUserIntelligence() {
                 data: {
                   ...prev.data,
                   dismissed_insight_ids: next,
-                  recent_insights: prev.data.recent_insights.filter((i) => i.id !== insightId),
+                  recent_insights: prev.data.recent_insights.filter(
+                    (i) => !isRecentlyDismissed(next, i),
+                  ),
                 },
               }
             : prev,
@@ -183,6 +193,7 @@ export function useUserIntelligence() {
     },
     [user?.id, state.data?.dismissed_insight_ids],
   );
+
 
   useEffect(() => {
     void load();
