@@ -283,10 +283,18 @@ export function AppTour() {
                     </div>
                   </motion.div>
                 </AnimatePresence>
-                <Button className="w-full gap-2" variant={isLast ? 'hero' : 'default'} onClick={next}>
-                  {current.cta}
-                  {isLast ? <CheckCircle2 className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-                </Button>
+                <div className="flex items-center gap-2">
+                  {step > 0 && (
+                    <Button variant="outline" size="icon" onClick={back} aria-label="Previous step">
+                      <ChevronLeft className="w-4 h-4" />
+                    </Button>
+                  )}
+                  <Button className="flex-1 gap-2" variant={isLast ? 'hero' : 'default'} onClick={next}>
+                    {current.cta}
+                    {isLast ? <CheckCircle2 className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+                  </Button>
+                </div>
+
                 {!isLast && (
                   <button
                     onClick={dismiss}
