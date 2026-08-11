@@ -281,6 +281,8 @@ export default function JournalNewEntry() {
           }}
         />
 
+        <PrivacyNote className="mt-4" />
+
         <MemoryJournalPrompts
           onPick={(p) => {
             setBody((prev) => (prev.trim() ? `${prev.replace(/\s*$/, '')}\n\n${p}\n\n` : `${p}\n\n`));
