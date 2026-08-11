@@ -1242,6 +1242,36 @@ export type Database = {
         }
         Relationships: []
       }
+      dismissals: {
+        Row: {
+          created_at: string
+          id: string
+          item_key: string
+          resolution: string
+          surface: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          item_key: string
+          resolution?: string
+          surface: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          item_key?: string
+          resolution?: string
+          surface?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       early_access_signups: {
         Row: {
           created_at: string

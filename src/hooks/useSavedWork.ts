@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toolEntryPreview, toolRouteInfo } from '@/lib/toolRoutes';
+import { loadDismissedKeys, recordDismissal } from '@/lib/dismissals';
 
 export interface SavedWorkItem {
   id: string;
@@ -12,6 +13,10 @@ export interface SavedWorkItem {
   createdAt: string;
   route: string;
 }
+
+/** Stable identity for an item, independent of the underlying row id. */
+export const savedWorkSignature = (item: Pick<SavedWorkItem, 'kind' | 'route' | 'label'>) =>
+  `${item.kind}|${item.route}|${item.label.toLowerCase()}`;
 
 const journalDraftKeys = (userId: string) => ({
   body: `theralink_draft_journal_plain_${userId}`,
@@ -127,11 +132,16 @@ export function useSavedWork(limit = 50) {
 
     merged.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
+    // Anything already marked done or removed never comes back, even after a
+    // refresh or on another device.
+    const resolved = await loadDismissedKeys('saved_work');
+
     // Never show the same thing twice: one entry per destination + label,
     // keeping the most recent one (the list is already newest-first).
     const seen = new Set<string>();
     const deduped = merged.filter((item) => {
-      const signature = `${item.kind}|${item.route}|${item.label.toLowerCase()}`;
+      const signature = savedWorkSignature(item);
+      if (resolved.has(signature)) return false;
       if (seen.has(signature)) return false;
       seen.add(signature);
       return true;
@@ -139,6 +149,7 @@ export function useSavedWork(limit = 50) {
 
     setItems(deduped.slice(0, limit));
     setLoading(false);
+
 
   }, [user, limit]);
 
@@ -150,6 +161,10 @@ export function useSavedWork(limit = 50) {
   const resolveItem = useCallback(
     async (item: SavedWorkItem, action: 'completed' | 'dismissed') => {
       setItems((prev) => prev.filter((i) => i.id !== item.id));
+
+      // Durable record first — this is what stops it coming back on refresh.
+      void recordDismissal('saved_work', savedWorkSignature(item), action);
+
       if (item.kind === 'journal') {
         if (user) {
           try {
@@ -162,7 +177,7 @@ export function useSavedWork(limit = 50) {
         return;
       }
       if (item.kind === 'track') {
-        // Tracks resurface until finished or the user pauses them; nothing to patch here.
+        // The track itself stays active; only this saved-work entry is retired.
         return;
       }
       const id = item.id.replace(/^tool-/, '');
@@ -176,11 +191,11 @@ export function useSavedWork(limit = 50) {
         .eq('id', id);
       if (error) {
         console.warn('saved work update failed', error);
-        void load();
       }
     },
-    [load, user],
+    [user],
   );
+
 
   return {
     items,

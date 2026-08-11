@@ -80,17 +80,31 @@ interface State {
 }
 
 /**
- * Dismissals are permanent per insight signature. An insight is identified
- * by its id (which already encodes type + source signal upstream), so once
- * dismissed it stays hidden until the generator produces a genuinely new
- * insight with a different id — never re-shown on a timer.
+ * Dismissals are permanent. An insight is matched on a stable signature
+ * (type + wording) as well as its raw id, so a regenerated profile that
+ * re-derives the same observation under a new id never re-shows it.
  */
-export function isRecentlyDismissed(entries: string[] | undefined, insightId: string): boolean {
+export function insightSignature(insight: { id?: string; type?: string; summary?: string }): string {
+  const type = String(insight?.type ?? 'insight');
+  const summary = String(insight?.summary ?? '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+  return summary ? `sig:${type}|${summary}` : `sig:${type}|${insight?.id ?? ''}`;
+}
+
+export function isRecentlyDismissed(
+  entries: string[] | undefined,
+  insight: string | { id?: string; type?: string; summary?: string },
+): boolean {
+  const target = typeof insight === 'string' ? { id: insight } : insight;
+  const signature = insightSignature(target);
   return (entries ?? []).some((entry) => {
     const [id] = String(entry).split('::');
-    return id === insightId;
+    return id === target.id || id === signature;
   });
 }
+
 
 export function useUserIntelligence() {
   const { user } = useAuth();
@@ -116,7 +130,7 @@ export function useUserIntelligence() {
       // already dismissed or acted on. Never show those again.
       const dismissed = (row.dismissed_insight_ids ?? []) as string[];
       row.recent_insights = ((row.recent_insights ?? []) as any[]).filter(
-        (i: any) => !isRecentlyDismissed(dismissed, i?.id),
+        (i: any) => !isRecentlyDismissed(dismissed, i),
       );
     }
     setState({ data: row, loading: false, error: null });
@@ -136,16 +150,24 @@ export function useUserIntelligence() {
   }, [user?.id, load]);
 
   const dismissInsight = useCallback(
-    async (insightId: string) => {
+    async (insight: string | IntelligenceInsight) => {
       if (!user?.id) return;
-      // Dismissals are permanent for this exact insight signature (its id).
-      // The insight will not reappear until a new insight with a different
-      // id is generated for this user.
+      const target =
+        typeof insight === 'string'
+          ? ({ id: insight } as Partial<IntelligenceInsight>)
+          : insight;
+      // Retire both the raw id and the stable signature so a regenerated
+      // profile carrying the same observation never re-surfaces it.
+      const signature = insightSignature(target as any);
       const current = state.data?.dismissed_insight_ids ?? [];
-      const stamped = `${insightId}::${new Date().toISOString()}`;
-      const next = current.some((entry) => String(entry).split('::')[0] === insightId)
-        ? current
-        : [...current, stamped];
+      const stamp = new Date().toISOString();
+      const keys = [target.id, signature].filter(Boolean) as string[];
+      const next = [...current];
+      for (const key of keys) {
+        if (!next.some((entry) => String(entry).split('::')[0] === key)) {
+          next.push(`${key}::${stamp}`);
+        }
+      }
       try {
         await supabase
           .from('user_intelligence_profile' as any)
@@ -158,7 +180,9 @@ export function useUserIntelligence() {
                 data: {
                   ...prev.data,
                   dismissed_insight_ids: next,
-                  recent_insights: prev.data.recent_insights.filter((i) => i.id !== insightId),
+                  recent_insights: prev.data.recent_insights.filter(
+                    (i) => !isRecentlyDismissed(next, i),
+                  ),
                 },
               }
             : prev,
@@ -169,6 +193,7 @@ export function useUserIntelligence() {
     },
     [user?.id, state.data?.dismissed_insight_ids],
   );
+
 
   useEffect(() => {
     void load();

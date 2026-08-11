@@ -96,7 +96,7 @@ export function ToneSettings() {
           <div>
             <CardTitle className="flex items-center gap-2">
               <MessageCircleHeart className="h-5 w-5 text-primary" />
-              How we speak to you
+              How Thera speaks to you
             </CardTitle>
             <CardDescription className="mt-1">
               Thera and your daily plans follow these. Change them any time.
