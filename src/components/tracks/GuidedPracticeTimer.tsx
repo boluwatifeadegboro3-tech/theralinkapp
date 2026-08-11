@@ -54,8 +54,6 @@ export function GuidedPracticeTimer({
       });
     }, 1000);
 
-  const { t } = useTranslation('tracks');
-
     return () => clearInterval(timer);
   }, [isRunning, timeLeft]);
 
