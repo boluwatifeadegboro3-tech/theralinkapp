@@ -2,6 +2,7 @@ import { useMemo, useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
 import { useMemoryFacts } from '@/hooks/useMemoryFacts';
+import { loadDismissedKeys, recordDismissal } from '@/lib/dismissals';
 
 const ACCENT = '#4a7c6a';
 
