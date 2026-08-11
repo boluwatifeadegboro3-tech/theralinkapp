@@ -59,7 +59,7 @@ export const IntelligenceCard = memo(function IntelligenceCard({ hasRiskFlag }: 
   const retire = useCallback(() => {
     if (!insight) return;
     setHidden(true);
-    void dismissInsight(insight.id);
+    void dismissInsight(insight);
   }, [insight, dismissInsight]);
 
   const handleDismiss = useCallback(
