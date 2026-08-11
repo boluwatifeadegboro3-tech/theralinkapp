@@ -15,14 +15,33 @@ const ACCENT = '#4a7c6a';
 export function TheraOpenerCard() {
   const { facts, loading } = useMemoryFacts();
   const [dismissed, setDismissed] = useState(false);
+  const [consumed, setConsumed] = useState<Set<string> | null>(null);
+
+  // Durable list of openers already asked or dismissed, on any device.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const server = await loadDismissedKeys('thera_opener');
+      if (cancelled) return;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (k?.startsWith('thera_opener_')) server.add(k);
+        }
+      } catch { /* ignore */ }
+      setConsumed(server);
+    })();
+    return () => { cancelled = true; };
+  }, []);
 
   const opener = useMemo(() => {
-    if (loading || !facts.length) return null;
+    if (loading || !facts.length || !consumed) return null;
     const week = 7 * 86400_000;
     const candidates = facts.filter((f) =>
       !f.user_forgotten
       && f.importance >= 6
       && (Date.now() - new Date(f.last_seen_at).getTime()) >= week
+      && !consumed.has(`thera_opener_${f.id}`)
     );
     if (!candidates.length) return null;
     // Stable choice per day so it doesn't flip on re-render.
@@ -52,31 +71,22 @@ export function TheraOpenerCard() {
       chatHref: `/support-chat?from=thera_opener&ref=${ref}`,
       key: `thera_opener_${fact.id}`,
     };
-  }, [facts, loading]);
-
-  useEffect(() => {
-    if (!opener) return;
-    try {
-      // Any stamp at all (legacy date-strings or the new 'consumed' marker)
-      // means this exact discovery has already been shown/acted on.
-      const stamp = localStorage.getItem(opener.key);
-      if (stamp) setDismissed(true);
-    } catch { /* ignore */ }
-  }, [opener]);
+  }, [facts, loading, consumed]);
 
   if (!opener || dismissed) return null;
 
   // "Not today" and clicking through both permanently retire this specific
   // opener (keyed to the memory fact behind it) so it never returns for the
   // same discovery — only a new fact/question can surface again.
-  const dismiss = () => {
+  const retire = () => {
     try { localStorage.setItem(opener.key, 'consumed'); } catch { /* ignore */ }
+    void recordDismissal('thera_opener', opener.key, 'dismissed');
+    setConsumed((prev) => new Set([...(prev ?? []), opener.key]));
     setDismissed(true);
   };
-  const consume = () => {
-    try { localStorage.setItem(opener.key, 'consumed'); } catch { /* ignore */ }
-    setDismissed(true);
-  };
+  const dismiss = retire;
+  const consume = retire;
+
 
   return (
     <div
