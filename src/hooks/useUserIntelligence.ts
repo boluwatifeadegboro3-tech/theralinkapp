@@ -130,7 +130,7 @@ export function useUserIntelligence() {
       // already dismissed or acted on. Never show those again.
       const dismissed = (row.dismissed_insight_ids ?? []) as string[];
       row.recent_insights = ((row.recent_insights ?? []) as any[]).filter(
-        (i: any) => !isRecentlyDismissed(dismissed, i?.id),
+        (i: any) => !isRecentlyDismissed(dismissed, i),
       );
     }
     setState({ data: row, loading: false, error: null });
