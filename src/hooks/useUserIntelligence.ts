@@ -80,17 +80,31 @@ interface State {
 }
 
 /**
- * Dismissals are permanent per insight signature. An insight is identified
- * by its id (which already encodes type + source signal upstream), so once
- * dismissed it stays hidden until the generator produces a genuinely new
- * insight with a different id — never re-shown on a timer.
+ * Dismissals are permanent. An insight is matched on a stable signature
+ * (type + wording) as well as its raw id, so a regenerated profile that
+ * re-derives the same observation under a new id never re-shows it.
  */
-export function isRecentlyDismissed(entries: string[] | undefined, insightId: string): boolean {
+export function insightSignature(insight: { id?: string; type?: string; summary?: string }): string {
+  const type = String(insight?.type ?? 'insight');
+  const summary = String(insight?.summary ?? '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+  return summary ? `sig:${type}|${summary}` : `sig:${type}|${insight?.id ?? ''}`;
+}
+
+export function isRecentlyDismissed(
+  entries: string[] | undefined,
+  insight: string | { id?: string; type?: string; summary?: string },
+): boolean {
+  const target = typeof insight === 'string' ? { id: insight } : insight;
+  const signature = insightSignature(target);
   return (entries ?? []).some((entry) => {
     const [id] = String(entry).split('::');
-    return id === insightId;
+    return id === target.id || id === signature;
   });
 }
+
 
 export function useUserIntelligence() {
   const { user } = useAuth();
