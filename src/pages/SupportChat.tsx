@@ -8,6 +8,7 @@ import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { PrivacyNote } from '@/components/common/PrivacyNote';
 
 export default function SupportChat() {
   const { t } = useTranslation('common');
