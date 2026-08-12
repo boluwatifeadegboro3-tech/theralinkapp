@@ -148,45 +148,72 @@ export function QuickCheckInCard() {
       </div>
 
       {/* 2. Topics */}
-      <div className="mt-5 pt-4 border-t border-card-border/70">
+      <div className="mt-6 pt-4 border-t border-card-border/70">
         <div className="flex items-baseline justify-between gap-3">
           <p className="text-[13px] font-medium" style={{ color: INK }}>What's on your mind?</p>
           <span className="text-[11.5px]" style={{ color: INK_SOFT }}>Optional</span>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 mt-2.5">
-          {topics.map((tag) => {
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3">
+          {topics.filter((t) => t !== 'Nothing specific').map((tag) => {
             const active = tags.includes(tag);
             const isCustom = custom.includes(tag);
             return (
-              <span key={tag} className="inline-flex items-center">
+              <div key={tag} className="relative">
                 <button
                   type="button"
                   onClick={() => toggleTag(tag)}
                   aria-pressed={active}
-                  className="rounded-full px-3.5 py-2 text-[12.5px] transition-colors"
+                  className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[12.5px] transition-colors truncate"
                   style={{
                     background: active ? FOREST : 'transparent',
                     color: active ? '#fff' : INK_SOFT,
                     border: `1px solid ${active ? FOREST : 'rgba(0,0,0,0.10)'}`,
+                    fontWeight: active ? 600 : 400,
                   }}
                 >
-                  {tag}
+                  {active && <Check className="h-3.5 w-3.5 shrink-0" />}
+                  <span className="truncate">{tag}</span>
                 </button>
                 {isCustom && (
                   <button
                     type="button"
                     onClick={() => removeCustom(tag)}
                     aria-label={`Remove ${tag}`}
-                    className="-ml-1.5 p-1 rounded-full text-muted-foreground hover:text-destructive"
+                    className="absolute -top-1.5 -right-1.5 p-1 rounded-full bg-card border border-card-border text-muted-foreground hover:text-destructive"
                   >
                     <X className="h-3 w-3" />
                   </button>
                 )}
-              </span>
+              </div>
             );
           })}
+        </div>
 
+        <div className="mt-2">
+          {(() => {
+            const active = tags.includes('Nothing specific');
+            return (
+              <button
+                type="button"
+                onClick={() => toggleTag('Nothing specific')}
+                aria-pressed={active}
+                className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[12.5px] transition-colors"
+                style={{
+                  background: active ? FOREST : 'transparent',
+                  color: active ? '#fff' : INK_SOFT,
+                  border: `1px solid ${active ? FOREST : 'rgba(0,0,0,0.06)'}`,
+                  fontWeight: active ? 600 : 400,
+                }}
+              >
+                {active && <Check className="h-3.5 w-3.5 shrink-0" />}
+                Nothing specific
+              </button>
+            );
+          })()}
+        </div>
+
+        <div className="mt-2">
           {adding ? (
             <input
               autoFocus
@@ -200,14 +227,14 @@ export function QuickCheckInCard() {
               }}
               placeholder="Add your own"
               aria-label="Add your own topic"
-              className="rounded-full px-3.5 py-2 text-[12.5px] bg-transparent outline-none"
-              style={{ border: `1px solid ${FOREST}`, color: INK, minWidth: 130 }}
+              className="w-full rounded-full px-3.5 py-2.5 text-[12.5px] bg-transparent outline-none text-center"
+              style={{ border: `1px solid ${FOREST}`, color: INK }}
             />
           ) : (
             <button
               type="button"
               onClick={() => setAdding(true)}
-              className="inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[12.5px] transition-colors"
+              className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[12.5px] transition-colors"
               style={{ color: FOREST, border: '1px dashed rgba(74,124,106,0.45)' }}
             >
               <Plus className="h-3.5 w-3.5" />
@@ -216,6 +243,7 @@ export function QuickCheckInCard() {
           )}
         </div>
       </div>
+
 
       {/* 3. Log */}
       <div className="mt-5 flex items-center justify-between gap-3">
