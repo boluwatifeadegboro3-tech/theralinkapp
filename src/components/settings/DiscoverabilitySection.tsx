@@ -80,14 +80,31 @@ export function DiscoverabilitySection() {
       toast({ title: "Couldn't update your listing", description: error.message, variant: 'destructive' });
       return;
     }
-    setDiscoverable(next);
-    setLive(next);
+    // Read the stored value back so the switch can never show a state the
+    // database did not accept.
+    const { data: saved } = await supabase
+      .from('profiles')
+      .select('discoverable, discoverable_status')
+      .eq('id', user.id)
+      .single();
+    const isOn = !!(saved as any)?.discoverable;
+    setDiscoverable(isOn);
+    setLive(isOn && (saved as any)?.discoverable_status === 'approved');
+    if (isOn !== next) {
+      toast({
+        title: "Your listing didn't change",
+        description: 'Please try again, or contact support at info@theralinkapp.me if it keeps happening.',
+        variant: 'destructive',
+      });
+      return;
+    }
     toast(
       next
         ? { title: "You're live on Find a therapist", description: 'Add your details below so clients see a full profile.' }
         : { title: 'Removed from public page', description: 'You will not appear on Find a therapist.' },
     );
   };
+
 
 
   const deletePublicProfile = async () => {

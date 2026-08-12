@@ -54,6 +54,7 @@ export function MilestoneModal({
   totalModules,
   onClose,
 }: MilestoneModalProps) {
+  const { t } = useTranslation('tracks');
   const [isVisible, setIsVisible] = useState(false);
   const [confetti, setConfetti] = useState<Array<{ id: number; left: number; delay: number; duration: number }>>([]);
   
@@ -79,10 +80,9 @@ export function MilestoneModal({
       setTimeout(onClose, 300);
     }, 4000);
 
-  const { t } = useTranslation('tracks');
-
     return () => clearTimeout(timer);
   }, [onClose]);
+
 
   const handleClose = () => {
     setIsVisible(false);

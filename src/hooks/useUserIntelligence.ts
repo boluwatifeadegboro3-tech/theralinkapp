@@ -1,6 +1,8 @@
 import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { loadDismissedKeys, recordDismissal } from '@/lib/dismissals';
+
 
 export interface IntelligenceInsight {
   id: string;
@@ -126,15 +128,21 @@ export function useUserIntelligence() {
     }
     const row = (data as any) ?? null;
     if (row) {
-      // Defensive: a stored profile can still carry an insight the user has
-      // already dismissed or acted on. Never show those again.
-      const dismissed = (row.dismissed_insight_ids ?? []) as string[];
+      // Dismissals live in the durable `dismissals` store: the profile row
+      // itself is read-only to the client, so writes there never stuck.
+      const serverKeys = await loadDismissedKeys('intelligence');
+      const dismissed = [
+        ...((row.dismissed_insight_ids ?? []) as string[]),
+        ...Array.from(serverKeys),
+      ];
+      row.dismissed_insight_ids = dismissed;
       row.recent_insights = ((row.recent_insights ?? []) as any[]).filter(
         (i: any) => !isRecentlyDismissed(dismissed, i),
       );
     }
     setState({ data: row, loading: false, error: null });
   }, [user?.id]);
+
 
 
 
@@ -169,10 +177,11 @@ export function useUserIntelligence() {
         }
       }
       try {
-        await supabase
-          .from('user_intelligence_profile' as any)
-          .update({ dismissed_insight_ids: next } as any)
-          .eq('user_id', user.id);
+        // Durable, per-user record. The profile row itself is not writable
+        // from the client, which is why dismissals used to reappear.
+        for (const key of keys) {
+          await recordDismissal('intelligence', key, 'dismissed');
+        }
         setState((prev) =>
           prev.data
             ? {
@@ -190,6 +199,7 @@ export function useUserIntelligence() {
       } catch (e) {
         console.warn('[useUserIntelligence] dismiss failed', e);
       }
+
     },
     [user?.id, state.data?.dismissed_insight_ids],
   );

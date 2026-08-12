@@ -13,6 +13,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { notifyTherapistOfConnectionRequest } from '@/lib/notifyConnectionRequest';
 import { useToast } from '@/hooks/use-toast';
 import { PageLoader } from '@/components/ui/page-loader';
 import { TherapistReviews } from '@/components/marketplace/TherapistReviews';
@@ -167,7 +168,9 @@ export default function TherapistProfilePage() {
       if (error) throw error;
       setConnectionStatus('pending');
       setPendingRequestId((data as any)?.id ?? null);
+      void notifyTherapistOfConnectionRequest(id, user.id, (data as any)?.id, message);
       toast({ title: 'Request sent', description: 'The therapist will review your request. You can track it under Connections.' });
+
     } catch (error: any) {
       toast({ title: 'Error', description: error.message || 'Failed to send request.', variant: 'destructive' });
     } finally {

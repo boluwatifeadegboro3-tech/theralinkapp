@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Plus, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -17,10 +18,11 @@ const FACES = [
   { emoji: '😄', label: 'Great', mood: 10 },
 ];
 
-const CARRYING = ['work', 'sleep', 'people', 'money', 'health', 'nothing specific'];
+const DEFAULT_TOPICS = ['Work', 'Sleep', 'People', 'Money', 'Health', 'Nothing specific'];
+const CUSTOM_KEY = 'theralink:checkin_topics';
 
 /**
- * Five-second check-in: one mood face plus what's carrying you. Writes to the
+ * Five-second check-in: one mood face, then what's on your mind. Writes to the
  * same check_ins table as the full flow, so streaks and progress both count it.
  */
 export function QuickCheckInCard() {
@@ -28,17 +30,50 @@ export function QuickCheckInCard() {
   const navigate = useNavigate();
   const [mood, setMood] = useState<number | null>(null);
   const [tags, setTags] = useState<string[]>([]);
+  const [custom, setCustom] = useState<string[]>([]);
+  const [adding, setAdding] = useState(false);
+  const [draft, setDraft] = useState('');
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
-  const canSave = useMemo(() => mood !== null && !saving, [mood, saving]);
+  // The user's own topics are remembered and shown first next time.
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(CUSTOM_KEY);
+      if (raw) setCustom(JSON.parse(raw).slice(0, 12));
+    } catch { /* ignore */ }
+  }, []);
+
+  const persistCustom = (next: string[]) => {
+    setCustom(next);
+    try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(next)); } catch { /* ignore */ }
+  };
+
+  const topics = useMemo(() => [...custom, ...DEFAULT_TOPICS.filter((t) => !custom.includes(t))], [custom]);
+  const canSave = mood !== null && !saving;
 
   const toggleTag = (tag: string) => {
     setTags((prev) => {
-      if (tag === 'nothing specific') return prev.includes(tag) ? [] : [tag];
-      const without = prev.filter((t) => t !== 'nothing specific');
+      if (tag === 'Nothing specific') return prev.includes(tag) ? [] : [tag];
+      const without = prev.filter((t) => t !== 'Nothing specific');
       return without.includes(tag) ? without.filter((t) => t !== tag) : [...without, tag];
     });
+  };
+
+  const addCustom = () => {
+    const value = draft.trim().slice(0, 24);
+    if (!value) { setAdding(false); return; }
+    if (!topics.some((t) => t.toLowerCase() === value.toLowerCase())) {
+      persistCustom([value, ...custom].slice(0, 12));
+    }
+    setTags((prev) => (prev.includes(value) ? prev : [...prev.filter((t) => t !== 'Nothing specific'), value]));
+    setDraft('');
+    setAdding(false);
+  };
+
+  const removeCustom = (tag: string) => {
+    persistCustom(custom.filter((t) => t !== tag));
+    setTags((prev) => prev.filter((t) => t !== tag));
   };
 
   const save = async () => {
@@ -50,7 +85,7 @@ export function QuickCheckInCard() {
         mode: 'quick',
         mood_int: mood,
         stress_int: Math.max(1, Math.min(10, 11 - mood)),
-        feeling_tags: tags.map((t) => t.replace(/\s+/g, '_')),
+        feeling_tags: tags.map((t) => t.toLowerCase().replace(/\s+/g, '_')),
       } as any);
       if (error) throw error;
       setSaved(true);
@@ -84,9 +119,10 @@ export function QuickCheckInCard() {
   return (
     <section className="rounded-2xl p-5 bg-card border border-card-border">
       <p className="eyebrow" style={{ color: FOREST }}>Quick check-in</p>
-      <p className="text-[14px] font-medium mt-1" style={{ color: INK }}>How are you right now?</p>
 
-      <div className="mt-3 flex items-center justify-between gap-1">
+      {/* 1. Mood */}
+      <p className="text-[14px] font-medium mt-1" style={{ color: INK }}>How are you right now?</p>
+      <div className="mt-3 grid grid-cols-5 gap-1.5">
         {FACES.map((f) => (
           <button
             key={f.mood}
@@ -94,47 +130,100 @@ export function QuickCheckInCard() {
             onClick={() => setMood(f.mood)}
             aria-label={f.label}
             aria-pressed={mood === f.mood}
-            className="flex flex-col items-center gap-1 rounded-xl px-2 py-2 transition-colors"
+            className="flex flex-col items-center justify-center gap-1 rounded-xl py-3 min-h-[64px] transition-colors"
             style={{
               background: mood === f.mood ? 'rgba(74,124,106,0.12)' : 'transparent',
-              border: `1px solid ${mood === f.mood ? 'rgba(74,124,106,0.35)' : 'transparent'}`,
+              border: `1px solid ${mood === f.mood ? 'rgba(74,124,106,0.45)' : 'rgba(0,0,0,0.07)'}`,
             }}
           >
-            <span className="text-xl leading-none">{f.emoji}</span>
-            <span className="text-[10.5px]" style={{ color: INK_SOFT }}>{f.label}</span>
+            <span className="text-2xl leading-none">{f.emoji}</span>
+            <span
+              className="text-[11px]"
+              style={{ color: mood === f.mood ? FOREST : INK_SOFT, fontWeight: mood === f.mood ? 600 : 400 }}
+            >
+              {f.label}
+            </span>
           </button>
         ))}
       </div>
 
-      <p className="text-[12px] mt-4 mb-2" style={{ color: INK_SOFT }}>What's carrying you?</p>
-      <div className="flex flex-wrap gap-1.5">
-        {CARRYING.map((tag) => {
-          const active = tags.includes(tag);
-          return (
-            <button
-              key={tag}
-              type="button"
-              onClick={() => toggleTag(tag)}
-              aria-pressed={active}
-              className="rounded-full px-3 py-1.5 text-[12px] transition-colors"
-              style={{
-                background: active ? FOREST : 'transparent',
-                color: active ? '#fff' : INK_SOFT,
-                border: `1px solid ${active ? FOREST : 'rgba(0,0,0,0.10)'}`,
+      {/* 2. Topics */}
+      <div className="mt-5 pt-4 border-t border-card-border/70">
+        <div className="flex items-baseline justify-between gap-3">
+          <p className="text-[13px] font-medium" style={{ color: INK }}>What's on your mind?</p>
+          <span className="text-[11.5px]" style={{ color: INK_SOFT }}>Optional</span>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5 mt-2.5">
+          {topics.map((tag) => {
+            const active = tags.includes(tag);
+            const isCustom = custom.includes(tag);
+            return (
+              <span key={tag} className="inline-flex items-center">
+                <button
+                  type="button"
+                  onClick={() => toggleTag(tag)}
+                  aria-pressed={active}
+                  className="rounded-full px-3.5 py-2 text-[12.5px] transition-colors"
+                  style={{
+                    background: active ? FOREST : 'transparent',
+                    color: active ? '#fff' : INK_SOFT,
+                    border: `1px solid ${active ? FOREST : 'rgba(0,0,0,0.10)'}`,
+                  }}
+                >
+                  {tag}
+                </button>
+                {isCustom && (
+                  <button
+                    type="button"
+                    onClick={() => removeCustom(tag)}
+                    aria-label={`Remove ${tag}`}
+                    className="-ml-1.5 p-1 rounded-full text-muted-foreground hover:text-destructive"
+                  >
+                    <X className="h-3 w-3" />
+                  </button>
+                )}
+              </span>
+            );
+          })}
+
+          {adding ? (
+            <input
+              autoFocus
+              value={draft}
+              maxLength={24}
+              onChange={(e) => setDraft(e.target.value)}
+              onBlur={addCustom}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') { e.preventDefault(); addCustom(); }
+                if (e.key === 'Escape') { setDraft(''); setAdding(false); }
               }}
+              placeholder="Add your own"
+              aria-label="Add your own topic"
+              className="rounded-full px-3.5 py-2 text-[12.5px] bg-transparent outline-none"
+              style={{ border: `1px solid ${FOREST}`, color: INK, minWidth: 130 }}
+            />
+          ) : (
+            <button
+              type="button"
+              onClick={() => setAdding(true)}
+              className="inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[12.5px] transition-colors"
+              style={{ color: FOREST, border: '1px dashed rgba(74,124,106,0.45)' }}
             >
-              {tag}
+              <Plus className="h-3.5 w-3.5" />
+              Add your own
             </button>
-          );
-        })}
+          )}
+        </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-3">
+      {/* 3. Log */}
+      <div className="mt-5 flex items-center justify-between gap-3">
         <button
           type="button"
           onClick={save}
           disabled={!canSave}
-          className="rounded-full px-4 py-2 text-[13px] font-medium disabled:opacity-50"
+          className="rounded-full px-5 py-2.5 text-[13px] font-medium disabled:opacity-50"
           style={{ background: FOREST, color: '#fff' }}
         >
           {saving ? 'Saving…' : 'Log it'}

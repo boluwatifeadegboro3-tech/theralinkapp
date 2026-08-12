@@ -14,9 +14,20 @@ export interface SavedWorkItem {
   route: string;
 }
 
-/** Stable identity for an item, independent of the underlying row id. */
-export const savedWorkSignature = (item: Pick<SavedWorkItem, 'kind' | 'route' | 'label'>) =>
-  `${item.kind}|${item.route}|${item.label.toLowerCase()}`;
+/**
+ * Stable identity for an item, independent of the underlying row id *and* of
+ * any progress-dependent part of the route (e.g. the next module of a track).
+ * Once retired, an item must never come back because its deep link moved on.
+ */
+export const savedWorkSignature = (item: Pick<SavedWorkItem, 'kind' | 'route' | 'label'>) => {
+  const [path, query = ''] = item.route.split('?');
+  if (item.kind === 'track') {
+    const trackId = new URLSearchParams(query).get('trackId') ?? '';
+    return `track|${trackId || item.label.toLowerCase()}`;
+  }
+  return `${item.kind}|${path}|${item.label.toLowerCase()}`;
+};
+
 
 const journalDraftKeys = (userId: string) => ({
   body: `theralink_draft_journal_plain_${userId}`,
@@ -133,8 +144,18 @@ export function useSavedWork(limit = 50) {
     merged.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
     // Anything already marked done or removed never comes back, even after a
-    // refresh or on another device.
-    const resolved = await loadDismissedKeys('saved_work');
+    // refresh or on another device. Legacy keys stored the full deep link
+    // (including the module id), so normalise those to the stable signature.
+    const rawResolved = await loadDismissedKeys('saved_work');
+    const resolved = new Set<string>();
+    for (const key of rawResolved) {
+      resolved.add(key);
+      const [kind, rest = ''] = key.split('|');
+      if (kind === 'track') {
+        const trackId = new URLSearchParams(rest.split('?')[1] ?? '').get('trackId');
+        if (trackId) resolved.add(`track|${trackId}`);
+      }
+    }
 
     // Never show the same thing twice: one entry per destination + label,
     // keeping the most recent one (the list is already newest-first).
@@ -146,6 +167,7 @@ export function useSavedWork(limit = 50) {
       seen.add(signature);
       return true;
     });
+
 
     setItems(deduped.slice(0, limit));
     setLoading(false);
