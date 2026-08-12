@@ -25,7 +25,7 @@ export function TrackProgressCard({ tracks }: { tracks: TrackProgressItem[] }) {
             <button
               key={t.trackId}
               type="button"
-              onClick={() => navigate(`/tracks/${t.trackId}`)}
+              onClick={() => navigate(`/tracks?trackId=${t.trackId}`)}
               className="w-full text-left rounded-xl p-3.5 transition-colors hover:opacity-90"
               style={{ background: '#f7f4ef' }}
             >
