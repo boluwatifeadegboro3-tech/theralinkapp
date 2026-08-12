@@ -185,16 +185,6 @@ export function useSupportChat() {
       };
     }
 
-    // Thera-initiated opener. `ref` carries the specific question Thera
-    // wanted to ask, grounded in a memory fact. Use it verbatim so the
-    // conversation starts with Thera speaking, not a template.
-    if (source === 'thera_opener' && ref) {
-      map[source] = {
-        content: ref,
-        chips: ['Yes, let\'s talk about that', 'Something else came up', 'Just sit with me'],
-      };
-    }
-
     // Focus completion opener.
     if (source === 'focus_complete') {
       map[source] = {

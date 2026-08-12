@@ -215,7 +215,12 @@ export function DiscoverabilitySection() {
               </div>
             )}
           </div>
-          <Switch checked={discoverable} onCheckedChange={toggleDiscoverable} />
+          <Switch
+            checked={discoverable}
+            disabled={saving}
+            onCheckedChange={toggleDiscoverable}
+            aria-label="List me on Theralink's Find a Therapist page"
+          />
         </div>
 
         {discoverable && (

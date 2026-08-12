@@ -33,7 +33,7 @@ function fallbackCta(notice: TheralinkNotice): { label: string; to: string; useR
     case 'emotional':
       return {
         label: 'Explore this with Thera',
-        to: `/thera?from=thera_opener&ref=${encodeURIComponent(notice.body)}`,
+        to: `/thera?from=insight&ref=${encodeURIComponent(notice.body)}`,
       };
     case 'moment':
       return {
