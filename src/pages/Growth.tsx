@@ -158,10 +158,40 @@ export default function Growth() {
                 </div>
               )}
 
-              {/* 4: the story, month by month */}
+              {/* 4: the score, the trend and the comparison */}
+              <WellbeingScoreCard
+                score={data.wellbeingScore}
+                changeSinceJoin={data.scoreSinceJoin}
+                message={data.scoreMessage}
+                hasEnough={data.hasEnough}
+              />
+
+              <ProgressTrendCard daily={data.daily} />
+
+              <CompareCard snapshots={data.snapshots} />
+
+              <RecoveryCard
+                start={data.recoveryStart}
+                now={data.recoveryNow}
+                faster={data.recoveryFaster}
+              />
+
+              <WinsCard wins={data.wins} />
+
+              <TrackProgressCard tracks={data.trackProgress} />
+
+              {/* 5: the story, month by month */}
               <JourneyMonths events={data.events} />
 
-              {/* 5: optional supporting detail, collapsed by default */}
+              <ShareWithTherapistCard
+                therapistLinkId={data.therapistLinkId}
+                summary={`${verdictCopy(verdict)}. Wellbeing score ${data.wellbeingScore}/100${
+                  data.scoreSinceJoin ? ` (${data.scoreSinceJoin > 0 ? '+' : ''}${data.scoreSinceJoin} since I joined)` : ''
+                }. ${movers.slice(0, 3).map((m) => m.phrase).join(' ')}`}
+              />
+
+              {/* 6: optional supporting detail, collapsed by default */}
+
               <div className="rounded-2xl overflow-hidden" style={CARD}>
 
                 <button
