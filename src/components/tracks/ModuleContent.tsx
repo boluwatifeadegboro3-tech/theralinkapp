@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { LessonCard } from './LessonCard';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import { useToast } from '@/hooks/use-toast';
-import { useTranslation } from 'react-i18next';
 
 interface Exercise {
   name: string;
@@ -53,8 +52,14 @@ const timeAnchorLabels: Record<string, string> = {
 // Check if content is in the new lessons format
 function isLessonsContent(content: string): LessonsContent | null {
   try {
-    const parsed = JSON.parse(content);
-    if (Array.isArray(parsed.lessons) && parsed.lessons.length > 0) {
+    const parsed = JSON.parse(content) as Partial<LessonsContent>;
+    if (Array.isArray(parsed.lessons) && parsed.lessons.length > 0 && parsed.lessons.every((lesson) =>
+      typeof lesson?.number === 'number' &&
+      typeof lesson?.title === 'string' &&
+      typeof lesson?.content === 'string' &&
+      typeof lesson?.exercise?.name === 'string' &&
+      (Array.isArray(lesson.exercise.instructions) || typeof lesson.exercise.instructions === 'string')
+    )) {
       return parsed as LessonsContent;
     }
     return null;
@@ -105,8 +110,6 @@ export function ModuleContent({
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     };
-
-  const { t } = useTranslation('tracks');
 
     return (
       <div className="space-y-6">
