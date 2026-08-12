@@ -221,6 +221,10 @@ export function useJourneyData() {
       const dims = ((dimsRes as any)?.data ?? []) as any[];
       const link = ((linkRes.data ?? []) as any[])[0] ?? null;
       const profile = (profileRes.data ?? null) as any;
+      const trackRows = ((trackProgressRes as any)?.data ?? []) as any[];
+      const completionRows = ((moduleCompletionsRes as any)?.data ?? []) as any[];
+      const moduleRows = ((modulesRes as any)?.data ?? []) as any[];
+
 
       const joinedAt = profile?.created_at ?? checkIns[0]?.created_at ?? new Date().toISOString();
       const daysSinceJoin = Math.max(0, differenceInDays(new Date(), new Date(joinedAt)));
