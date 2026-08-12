@@ -31,16 +31,22 @@ export function useScrollRestoration(_el?: HTMLElement | null) {
     } catch { /* ignore */ }
 
     let cancelled = false;
+    // While a restore is in flight the page is still short and the browser
+    // emits scroll events at ~0. Saving those would wipe the offset we are
+    // trying to return to, which is what made the dashboard snap to the top.
+    let restoring = false;
 
     // A saved offset means the user has been on this screen before in this
     // session, so coming back to it should land where they left off — whether
     // that was a browser back, an in-app back button or a nav tap.
     const raw = sessionStorage.getItem(key);
-    const y = raw ? parseInt(raw, 10) : 0;
-    const hasSaved = !Number.isNaN(y) && y > 0;
+    const stored = raw ? parseInt(raw, 10) : NaN;
+    const y = Number.isNaN(stored) ? memoryOffsets.get(key) ?? 0 : stored;
+    const hasSaved = y > 0;
 
     if (navType === 'POP' || flagged || hasSaved) {
       if (hasSaved) {
+        restoring = true;
         const start = Date.now();
         const attempt = () => {
           if (cancelled) return;
@@ -48,8 +54,10 @@ export function useScrollRestoration(_el?: HTMLElement | null) {
           const reached = Math.abs(window.scrollY - y) < 4;
           // Cards mount progressively; keep trying briefly until the page is
           // tall enough to hold the saved offset.
-          if (!reached && Date.now() - start < 1500) {
+          if (!reached && Date.now() - start < 2500) {
             requestAnimationFrame(attempt);
+          } else {
+            restoring = false;
           }
         };
         requestAnimationFrame(attempt);
@@ -59,8 +67,11 @@ export function useScrollRestoration(_el?: HTMLElement | null) {
     }
 
     const save = () => {
+      if (restoring) return;
+      const value = window.scrollY;
+      memoryOffsets.set(key, value);
       try {
-        sessionStorage.setItem(key, String(window.scrollY));
+        sessionStorage.setItem(key, String(value));
       } catch { /* ignore */ }
     };
 
@@ -75,3 +86,4 @@ export function useScrollRestoration(_el?: HTMLElement | null) {
     };
   }, [location.pathname, navType]);
 }
+
