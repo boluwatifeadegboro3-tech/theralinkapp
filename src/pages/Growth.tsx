@@ -119,9 +119,12 @@ export default function Growth() {
                 <div key={i} className="h-28 rounded-2xl animate-pulse" style={{ background: '#f0ece3' }} />
               ))}
             </div>
+          ) : !data.hasAnyCheckIn ? (
+            <EmptyProgressState />
           ) : (
             <>
               {/* 1 & 2: the verdict + timeframe */}
+
               <div className="rounded-2xl p-6" style={verdictStyle(verdict)}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'inherit', opacity: 0.75 }}>
                   Am I getting better?
