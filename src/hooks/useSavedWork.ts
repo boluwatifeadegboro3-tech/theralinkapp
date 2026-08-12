@@ -144,8 +144,18 @@ export function useSavedWork(limit = 50) {
     merged.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
     // Anything already marked done or removed never comes back, even after a
-    // refresh or on another device.
-    const resolved = await loadDismissedKeys('saved_work');
+    // refresh or on another device. Legacy keys stored the full deep link
+    // (including the module id), so normalise those to the stable signature.
+    const rawResolved = await loadDismissedKeys('saved_work');
+    const resolved = new Set<string>();
+    for (const key of rawResolved) {
+      resolved.add(key);
+      const [kind, rest = ''] = key.split('|');
+      if (kind === 'track') {
+        const trackId = new URLSearchParams(rest.split('?')[1] ?? '').get('trackId');
+        if (trackId) resolved.add(`track|${trackId}`);
+      }
+    }
 
     // Never show the same thing twice: one entry per destination + label,
     // keeping the most recent one (the list is already newest-first).
@@ -157,6 +167,7 @@ export function useSavedWork(limit = 50) {
       seen.add(signature);
       return true;
     });
+
 
     setItems(deduped.slice(0, limit));
     setLoading(false);
