@@ -734,6 +734,98 @@ export function useJourneyData() {
         headline = `${checkIns.length} check-in${checkIns.length === 1 ? '' : 's'} in. Your story is starting to take shape.`;
       }
 
+      // ---- Daily series (one point per day) for the range chart ----
+      const dailyMap = new Map<string, { mood: number[]; stress: number[] }>();
+      for (const c of checkIns) {
+        const key = format(new Date(c.created_at), 'yyyy-MM-dd');
+        const entry = dailyMap.get(key) ?? { mood: [], stress: [] };
+        if (typeof c.mood_int === 'number') entry.mood.push(c.mood_int);
+        if (typeof c.stress_int === 'number') entry.stress.push(c.stress_int);
+        dailyMap.set(key, entry);
+      }
+      const daily: DailyPoint[] = [...dailyMap.entries()]
+        .sort((a, b) => (a[0] < b[0] ? -1 : 1))
+        .map(([date, v]) => ({ date, mood: avg(v.mood), stress: avg(v.stress) }));
+
+      // ---- Compare snapshots ----
+      const windowRows = (fromDaysAgo: number, toDaysAgo: number) =>
+        checkIns.filter((c) => {
+          const d = new Date(c.created_at);
+          return d >= subDays(new Date(), fromDaysAgo) && d < subDays(new Date(), toDaysAgo);
+        });
+      const snapshotFor = (key: string, label: string, rows: any[]): SnapshotItem => ({
+        key,
+        label,
+        mood: avg(rows.map((c) => c.mood_int)),
+        stress: avg(rows.map((c) => c.stress_int)),
+        checkIns: rows.length,
+      });
+      const snapshots: SnapshotItem[] = [
+        snapshotFor('joined', 'When you joined', baseline),
+        snapshotFor('six-months', '6 months ago', windowRows(195, 165)),
+        snapshotFor('last-month', 'Last month', windowRows(37, 7)),
+        snapshotFor('now', 'Now', windowRows(7, -1)),
+      ];
+
+      // ---- Track progress ----
+      const totalsByTrack = new Map<string, number>();
+      for (const m of moduleRows) {
+        if (!m?.track_id) continue;
+        totalsByTrack.set(m.track_id, (totalsByTrack.get(m.track_id) ?? 0) + 1);
+      }
+      const doneByTrack = new Map<string, number>();
+      for (const c of completionRows) {
+        const tid = c?.modules?.track_id;
+        if (!tid) continue;
+        doneByTrack.set(tid, (doneByTrack.get(tid) ?? 0) + 1);
+      }
+      const trackProgress: TrackProgressItem[] = trackRows
+        .map((r) => ({
+          trackId: r.track_id,
+          name: r.tracks?.name ?? 'Guided track',
+          completed: doneByTrack.get(r.track_id) ?? 0,
+          total: totalsByTrack.get(r.track_id) ?? 0,
+          active: !!r.is_active,
+        }))
+        .filter((t) => t.total > 0)
+        .sort((a, b) => Number(b.active) - Number(a.active) || b.completed - a.completed);
+
+      // ---- Wins: specific, concrete, no numbers-for-numbers' sake ----
+      const wins: WinItem[] = [];
+      const last30CheckIns = checkIns.filter((c) => new Date(c.created_at) >= subDays(new Date(), 30));
+      if (last30CheckIns.length > 0) {
+        wins.push({
+          id: 'showed-up',
+          text: `You checked in on ${consistencyDays} day${consistencyDays === 1 ? '' : 's'} this month.`,
+        });
+      }
+      if (recentReflections > 0) {
+        wins.push({
+          id: 'reflected',
+          text: `You wrote ${recentReflections} reflection${recentReflections === 1 ? '' : 's'} in the last two weeks.`,
+        });
+      }
+      if (recentTools > 0) {
+        wins.push({
+          id: 'tools',
+          text: `You reached for a tool ${recentTools} time${recentTools === 1 ? '' : 's'} recently instead of pushing through alone.`,
+        });
+      }
+      const completedModulesRecently = completionRows.length;
+      if (completedModulesRecently > 0) {
+        wins.push({
+          id: 'modules',
+          text: `You've finished ${completedModulesRecently} guided-track lesson${completedModulesRecently === 1 ? '' : 's'}.`,
+        });
+      }
+      if (spirals.some((s) => s.state_stabilised)) {
+        wins.push({ id: 'settled', text: 'You brought yourself back down from a hard moment.' });
+      }
+      if (longestRun >= 3) {
+        wins.push({ id: 'run', text: `Your longest run of showing up is ${longestRun} days in a row.` });
+      }
+
+
       const yearReport: YearReport | null =
         daysSinceJoin >= 365
           ? {
