@@ -1,6 +1,13 @@
 import { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronRight, ChevronLeft, CheckCircle2 } from 'lucide-react';
+import {
+  X, ChevronRight, ChevronLeft, CheckCircle2, Home, Users, Flag, UserPlus, Inbox,
+  Calendar, Clock, FileText, ClipboardCheck, ClipboardList, MessageCircle, BarChart3,
+  CalendarClock, User as UserIcon, BadgeCheck, CreditCard, Settings, ListChecks, Zap,
+  Brain, PenLine, Wrench, Route, Sun, Bookmark, TrendingUp, Gauge, FileBarChart,
+  Stethoscope, Bell, ShieldCheck,
+  type LucideIcon,
+} from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
