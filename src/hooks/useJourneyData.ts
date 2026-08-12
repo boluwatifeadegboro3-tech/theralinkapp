@@ -68,6 +68,36 @@ export interface YearReport {
   milestones: number;
 }
 
+/** One point per day, used by the range chart. */
+export interface DailyPoint {
+  date: string; // yyyy-MM-dd
+  mood: number | null;
+  stress: number | null;
+}
+
+/** A labelled snapshot of a period, used by the Compare block. */
+export interface SnapshotItem {
+  key: string;
+  label: string;
+  mood: number | null;
+  stress: number | null;
+  checkIns: number;
+}
+
+export interface TrackProgressItem {
+  trackId: string;
+  name: string;
+  completed: number;
+  total: number;
+  active: boolean;
+}
+
+export interface WinItem {
+  id: string;
+  text: string;
+}
+
+
 const DIM_LABELS: Record<string, string> = {
   anxiety: 'Anxiety',
   stress: 'Stress',
