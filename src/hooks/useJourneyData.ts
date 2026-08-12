@@ -184,13 +184,25 @@ export function useJourneyData() {
             .eq('user_id', user.id),
           supabase
             .from('therapist_clients')
-            .select('id, created_at')
+            .select('id, created_at, therapist_user_id')
             .eq('client_user_id', user.id)
             .eq('status', 'active')
             .order('created_at', { ascending: true })
             .limit(1),
           supabase.from('profiles').select('created_at, nickname').eq('id', user.id).maybeSingle(),
+          supabase
+            .from('user_track_progress')
+            .select('track_id, is_active, tracks(name)')
+            .eq('user_id', user.id)
+            .limit(50),
+          supabase
+            .from('module_completions')
+            .select('module_id, modules(track_id)')
+            .eq('user_id', user.id)
+            .limit(2000),
+          supabase.from('modules').select('id, track_id').eq('status', 'published').limit(3000),
         ]);
+
 
       const checkIns = (checkInsRes.data ?? []) as any[];
       const reflections = (reflectionsRes.data ?? []) as any[];
