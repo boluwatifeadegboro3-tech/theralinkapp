@@ -13,6 +13,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { notifyTherapistOfConnectionRequest } from '@/lib/notifyConnectionRequest';
 import { useToast } from '@/hooks/use-toast';
 import { PageLoader } from '@/components/ui/page-loader';
 import { TherapistReviews } from '@/components/marketplace/TherapistReviews';
