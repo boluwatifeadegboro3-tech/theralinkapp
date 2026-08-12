@@ -23,7 +23,8 @@ export function PrivacyNote({ className, short = false }: PrivacyNoteProps) {
       <span>
         {short
           ? 'Private to you.'
-          : 'Theralink is private to you. Only shared with your therapist if you choose.'}
+          : 'Theralink is private to you.'}
+
       </span>
     </p>
   );
