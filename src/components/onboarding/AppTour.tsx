@@ -30,6 +30,7 @@ interface Step {
   onCta?: () => void;
   showLogo?: boolean;
   spotlight?: string; // data-tour selector
+  icon?: LucideIcon;
 }
 
 export function AppTour() {
