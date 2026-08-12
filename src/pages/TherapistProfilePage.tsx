@@ -167,7 +167,9 @@ export default function TherapistProfilePage() {
       if (error) throw error;
       setConnectionStatus('pending');
       setPendingRequestId((data as any)?.id ?? null);
+      void notifyTherapistOfConnectionRequest(id, user.id, (data as any)?.id, message);
       toast({ title: 'Request sent', description: 'The therapist will review your request. You can track it under Connections.' });
+
     } catch (error: any) {
       toast({ title: 'Error', description: error.message || 'Failed to send request.', variant: 'destructive' });
     } finally {
