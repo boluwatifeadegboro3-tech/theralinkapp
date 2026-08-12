@@ -152,8 +152,18 @@ export function useJourneyData() {
     queryFn: async () => {
       if (!user) throw new Error('Not authenticated');
 
-      const [checkInsRes, reflectionsRes, toolsRes, spiralsRes, dimsRes, linkRes, profileRes] =
-        await Promise.all([
+      const [
+        checkInsRes,
+        reflectionsRes,
+        toolsRes,
+        spiralsRes,
+        dimsRes,
+        linkRes,
+        profileRes,
+        trackProgressRes,
+        moduleCompletionsRes,
+        modulesRes,
+      ] = await Promise.all([
           supabase
             .from('check_ins')
             .select('id, mood_int, stress_int, created_at, feeling_tags')
