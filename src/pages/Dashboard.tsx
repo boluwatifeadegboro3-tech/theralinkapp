@@ -15,6 +15,7 @@ import { useTheraMoment } from '@/components/feedback/TheraMoment';
 import { DashboardHeader, FirstVisitWalkthrough } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
 import { Week4ReflectionModal } from '@/components/dashboard/Week4ReflectionModal';
+import { AppTour } from '@/components/onboarding/AppTour';
 
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
@@ -311,6 +312,7 @@ export default function Dashboard() {
       <Week4ReflectionModal />
 
       <FirstVisitWalkthrough />
+      <AppTour />
       <MobileBottomNav />
       
       <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />

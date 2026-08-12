@@ -74,24 +74,33 @@ export default function Tracks() {
     }
   }, [user]);
 
-  // Handle deep linking from dashboard "Continue" button
+  // Handle deep linking: ?trackId=... opens the track, +&moduleId=... opens a lesson.
   useEffect(() => {
     const trackId = searchParams.get('trackId');
     const moduleId = searchParams.get('moduleId');
-    
-    if (trackId && moduleId && tracks.length > 0 && modules.length > 0) {
-      const track = tracks.find(t => t.id === trackId);
+
+    if (!trackId || tracks.length === 0) return;
+    const track = tracks.find(t => t.id === trackId);
+    if (!track) return;
+
+    if (moduleId) {
+      if (modules.length === 0) return;
       const module = modules.find(m => m.id === moduleId);
-      
-      if (track && module) {
-        setSearchParams({});
-        setSelectedTrack(track);
-        fetchTrackProgress(track.id);
-        fetchHelpfulActions(track.id);
-        setSelectedModule(module);
-        setViewState('module-view');
-      }
+      if (!module) return;
+      setSearchParams({});
+      setSelectedTrack(track);
+      fetchTrackProgress(track.id);
+      fetchHelpfulActions(track.id);
+      setSelectedModule(module);
+      setViewState('module-view');
+      return;
     }
+
+    setSearchParams({});
+    setSelectedTrack(track);
+    fetchTrackProgress(track.id);
+    fetchHelpfulActions(track.id);
+    setViewState('track-detail');
   }, [tracks, modules, searchParams]);
 
   const fetchData = async () => {
