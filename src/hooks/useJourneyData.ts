@@ -871,6 +871,12 @@ export function useJourneyData() {
         becoming,
         notices,
         yearReport,
+        daily,
+        snapshots,
+        trackProgress,
+        wins,
+        therapistLinkId: link?.id ?? null,
+
         totals: {
           checkIns: checkIns.length,
           reflections: reflections.length,
