@@ -43,10 +43,10 @@ export function DiscoverabilityIntroCard() {
   const turnOn = async () => {
     if (!user || busy) return;
     setBusy(true);
-    const { error } = await supabase
-      .from('profiles')
-      .update({ discoverable: true } as any)
-      .eq('id', user.id);
+    // Must go through the protected write path: a profile trigger rejects
+    // direct writes to the listing columns, which silently un-listed people.
+    const { error } = await supabase.rpc('set_own_discoverability' as any, { _discoverable: true });
+
     setBusy(false);
     if (error) {
       toast.error("Couldn't turn on discoverability. Please try from Settings.");
