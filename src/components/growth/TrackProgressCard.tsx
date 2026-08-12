@@ -1,0 +1,58 @@
+import { useNavigate } from 'react-router-dom';
+import { ChevronRight } from 'lucide-react';
+import type { TrackProgressItem } from '@/hooks/useJourneyData';
+
+const INK = '#1a1a14';
+const INK_SOFT = '#5a564e';
+const MUTED = '#9e9889';
+const FOREST = '#2d4a3e';
+const CARD = { background: '#fff', border: '1px solid #ece9e0' };
+
+/** Guided-track progress, with a direct way back into the track. */
+export function TrackProgressCard({ tracks }: { tracks: TrackProgressItem[] }) {
+  const navigate = useNavigate();
+  if (tracks.length === 0) return null;
+
+  return (
+    <div className="rounded-2xl p-5" style={CARD}>
+      <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
+        Your guided tracks
+      </p>
+      <div className="mt-3 space-y-3">
+        {tracks.slice(0, 4).map((t) => {
+          const pct = t.total ? Math.round((Math.min(t.completed, t.total) / t.total) * 100) : 0;
+          return (
+            <button
+              key={t.trackId}
+              type="button"
+              onClick={() => navigate(`/tracks/${t.trackId}`)}
+              className="w-full text-left rounded-xl p-3.5 transition-colors hover:opacity-90"
+              style={{ background: '#f7f4ef' }}
+            >
+              <div className="flex items-center gap-2">
+                <span className="text-[13.5px] font-semibold flex-1 min-w-0 truncate" style={{ color: INK }}>
+                  {t.name}
+                </span>
+                {t.active && (
+                  <span
+                    className="rounded-full px-2 py-0.5 text-[10.5px] font-medium"
+                    style={{ background: '#e2f0e8', color: '#2d6a4e' }}
+                  >
+                    Active
+                  </span>
+                )}
+                <ChevronRight className="h-4 w-4 shrink-0" style={{ color: MUTED }} />
+              </div>
+              <div className="mt-2 h-1.5 w-full rounded-full" style={{ background: '#e8e3d8' }}>
+                <div className="h-1.5 rounded-full" style={{ width: `${pct}%`, background: FOREST }} />
+              </div>
+              <p className="text-[12px] mt-1.5" style={{ color: INK_SOFT }}>
+                {Math.min(t.completed, t.total)} of {t.total} lessons done
+              </p>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
