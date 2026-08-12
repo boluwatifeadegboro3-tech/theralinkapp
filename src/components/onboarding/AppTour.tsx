@@ -317,27 +317,27 @@ export function AppTour() {
             }}
           >
             <div className="bg-card border border-border rounded-2xl shadow-2xl w-full max-w-sm mx-auto pointer-events-auto overflow-hidden">
-              <div className="flex items-center justify-between px-5 pt-5 pb-0">
-                <div className="flex gap-1.5">
-                  {steps.map((_, i) => (
-                    <div
-                      key={i}
-                      className={cn(
-                        'h-1.5 rounded-full transition-all duration-300',
-                        i === step ? 'w-6 bg-primary' : i < step ? 'w-3 bg-primary/40' : 'w-3 bg-muted',
-                      )}
-                    />
-                  ))}
+              <div className="px-5 pt-5 pb-0">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[11.5px] font-medium text-muted-foreground">
+                    Step {step + 1} of {steps.length}
+                  </span>
+                  <button
+                    onClick={dismiss}
+                    className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-md"
+                    aria-label="Close tour"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
                 </div>
-                <button
-                  onClick={dismiss}
-                  className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-md"
-                  aria-label="Close tour"
-                >
-                  <X className="w-4 h-4" />
-                </button>
+                <div className="mt-2 h-1.5 w-full rounded-full bg-muted overflow-hidden">
+                  <div
+                    className={cn('h-full rounded-full bg-primary transition-all duration-300')}
+                    style={{ width: `${((step + 1) / steps.length) * 100}%` }}
+                  />
+                </div>
               </div>
-              <div className="p-6 space-y-5">
+              <div className="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={step}
