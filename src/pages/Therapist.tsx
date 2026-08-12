@@ -8,6 +8,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
+import { AppTour } from '@/components/onboarding/AppTour';
 import {
   TherapistLayout,
   TherapistStatsGrid,
