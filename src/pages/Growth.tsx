@@ -8,7 +8,16 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { useJourneyData, type TrendItem } from '@/hooks/useJourneyData';
 import { WellbeingWheel } from '@/components/growth/WellbeingWheel';
 import { JourneyMonths } from '@/components/growth/JourneyMonths';
+import { ProgressTrendCard } from '@/components/growth/ProgressTrendCard';
+import { CompareCard } from '@/components/growth/CompareCard';
+import { WellbeingScoreCard } from '@/components/growth/WellbeingScoreCard';
+import { RecoveryCard } from '@/components/growth/RecoveryCard';
+import { WinsCard } from '@/components/growth/WinsCard';
+import { TrackProgressCard } from '@/components/growth/TrackProgressCard';
+import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCard';
+import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
+
 
 const FOREST_DEEP = '#2d4a3e';
 const INK = '#1a1a14';
