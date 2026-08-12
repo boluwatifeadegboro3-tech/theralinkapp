@@ -1144,6 +1144,7 @@ export type Database = {
           focus_date: string
           id: string
           opening_line: string | null
+          pattern_line: string | null
           prompt: string
           source: string
           steps: Json | null
@@ -1164,6 +1165,7 @@ export type Database = {
           focus_date: string
           id?: string
           opening_line?: string | null
+          pattern_line?: string | null
           prompt: string
           source?: string
           steps?: Json | null
@@ -1184,6 +1186,7 @@ export type Database = {
           focus_date?: string
           id?: string
           opening_line?: string | null
+          pattern_line?: string | null
           prompt?: string
           source?: string
           steps?: Json | null
