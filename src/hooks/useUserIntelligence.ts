@@ -1,6 +1,8 @@
 import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { loadDismissedKeys, recordDismissal } from '@/lib/dismissals';
+
 
 export interface IntelligenceInsight {
   id: string;
