@@ -1,0 +1,1 @@
+ALTER TABLE public.daily_focus ADD COLUMN IF NOT EXISTS pattern_line TEXT;
