@@ -5,7 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
  * (marked done, dismissed, or clicked through). Stored server-side so it
  * survives refreshes, new devices and cleared browser storage.
  */
-export type DismissalSurface = 'saved_work' | 'intelligence' | 'thera_opener';
+export type DismissalSurface = 'saved_work' | 'intelligence';
 
 export async function loadDismissedKeys(surface: DismissalSurface): Promise<Set<string>> {
   const { data, error } = await (supabase as any)

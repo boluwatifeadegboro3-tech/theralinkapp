@@ -72,11 +72,13 @@ export function DiscoverabilitySection() {
   }, [user]);
 
   const toggleDiscoverable = async (next: boolean) => {
-    if (!user) return;
+    if (!user || saving) return;
+    setSaving(true);
     // Written through a security-definer RPC: a profile trigger blocks direct
     // writes to the discoverable columns, which used to make the switch snap back.
     const { error } = await supabase.rpc('set_own_discoverability' as any, { _discoverable: next });
     if (error) {
+      setSaving(false);
       toast({ title: "Couldn't update your listing", description: error.message, variant: 'destructive' });
       return;
     }
@@ -88,6 +90,7 @@ export function DiscoverabilitySection() {
       .eq('id', user.id)
       .single();
     const isOn = !!(saved as any)?.discoverable;
+    setSaving(false);
     setDiscoverable(isOn);
     setLive(isOn && (saved as any)?.discoverable_status === 'approved');
     if (isOn !== next) {
@@ -212,7 +215,12 @@ export function DiscoverabilitySection() {
               </div>
             )}
           </div>
-          <Switch checked={discoverable} onCheckedChange={toggleDiscoverable} />
+          <Switch
+            checked={discoverable}
+            disabled={saving}
+            onCheckedChange={toggleDiscoverable}
+            aria-label="List me on Theralink's Find a Therapist page"
+          />
         </div>
 
         {discoverable && (
