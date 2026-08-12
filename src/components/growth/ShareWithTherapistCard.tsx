@@ -1,0 +1,71 @@
+import { useState } from 'react';
+import { Send } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+import { toast } from 'sonner';
+
+const INK = '#1a1a14';
+const INK_SOFT = '#5a564e';
+const MUTED = '#9e9889';
+const FOREST = '#2d4a3e';
+const CARD = { background: '#fff', border: '1px solid #ece9e0' };
+
+interface Props {
+  therapistLinkId: string | null;
+  summary: string;
+}
+
+/**
+ * Sends a short, plain-English snapshot of the person's progress to their
+ * therapist as a message. Nothing is shared unless they press the button.
+ */
+export function ShareWithTherapistCard({ therapistLinkId, summary }: Props) {
+  const { user } = useAuth();
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+
+  if (!therapistLinkId) return null;
+
+  const share = async () => {
+    if (!user) return;
+    setSending(true);
+    try {
+      const { error } = await supabase.from('therapist_client_messages').insert({
+        therapist_client_id: therapistLinkId,
+        sender_id: user.id,
+        content: `Progress snapshot I wanted to share:\n\n${summary}`,
+      });
+      if (error) throw error;
+      setSent(true);
+      toast.success('Sent to your therapist');
+    } catch {
+      toast.error("That didn't send. Please try again in a moment.");
+    } finally {
+      setSending(false);
+    }
+  };
+
+  return (
+    <div className="rounded-2xl p-5" style={CARD}>
+      <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
+        Share with your therapist
+      </p>
+      <p className="text-[13.5px] mt-1.5 leading-snug" style={{ color: INK }}>
+        Send a short summary of where you are right now, so your next session starts in the right place.
+      </p>
+      <p className="text-[12.5px] mt-2 leading-snug rounded-xl p-3" style={{ background: '#f7f4ef', color: INK_SOFT }}>
+        {summary}
+      </p>
+      <button
+        type="button"
+        onClick={share}
+        disabled={sending || sent}
+        className="mt-3 inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-medium disabled:opacity-60"
+        style={{ background: FOREST, color: '#fff' }}
+      >
+        <Send className="h-3.5 w-3.5" />
+        {sent ? 'Shared' : sending ? 'Sending…' : 'Share this snapshot'}
+      </button>
+    </div>
+  );
+}
