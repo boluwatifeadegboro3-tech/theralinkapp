@@ -14,9 +14,20 @@ export interface SavedWorkItem {
   route: string;
 }
 
-/** Stable identity for an item, independent of the underlying row id. */
-export const savedWorkSignature = (item: Pick<SavedWorkItem, 'kind' | 'route' | 'label'>) =>
-  `${item.kind}|${item.route}|${item.label.toLowerCase()}`;
+/**
+ * Stable identity for an item, independent of the underlying row id *and* of
+ * any progress-dependent part of the route (e.g. the next module of a track).
+ * Once retired, an item must never come back because its deep link moved on.
+ */
+export const savedWorkSignature = (item: Pick<SavedWorkItem, 'kind' | 'route' | 'label'>) => {
+  const [path, query = ''] = item.route.split('?');
+  if (item.kind === 'track') {
+    const trackId = new URLSearchParams(query).get('trackId') ?? '';
+    return `track|${trackId || item.label.toLowerCase()}`;
+  }
+  return `${item.kind}|${path}|${item.label.toLowerCase()}`;
+};
+
 
 const journalDraftKeys = (userId: string) => ({
   body: `theralink_draft_journal_plain_${userId}`,
