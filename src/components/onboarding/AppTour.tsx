@@ -402,7 +402,13 @@ export function AppTour() {
                         className="w-16 h-16 object-contain mx-auto"
                       />
                     ) : (
-                      <div className="w-12 h-1 rounded-full bg-primary mx-auto" />
+                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+                        {current.icon ? (
+                          <current.icon className="w-6 h-6 text-primary" strokeWidth={1.7} />
+                        ) : (
+                          <span className="block w-5 h-1 rounded-full bg-primary" />
+                        )}
+                      </div>
                     )}
                     <div className="text-center space-y-2">
                       <h2 className="text-lg font-bold text-foreground leading-snug">{current.title}</h2>
