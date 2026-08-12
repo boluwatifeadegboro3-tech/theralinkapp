@@ -41,57 +41,102 @@ export function AppTour() {
         {
           showLogo: true,
           title: 'Welcome to TheraLink',
-          body: 'A short walkthrough of how you\u2019ll run your practice here: clients, sessions, everyday support and getting discovered.',
+          body: 'A full walkthrough of your console: clients, requests, sessions, notes, assignments, insights and getting discovered. About two minutes.',
           cta: 'Start the tour',
         },
         {
           title: '1. Your workspace',
-          body: 'Everything starts on your workspace: clients needing attention, today\u2019s sessions, new requests and unread messages. On desktop and tablet the side menu keeps every area one click away.',
+          body: 'The home of your practice: clients needing attention, today\u2019s sessions, new requests and unread messages. On desktop and tablet the side menu keeps every area one click away; on phones use the bottom bar.',
           cta: 'Next',
           spotlight: 'therapist-dashboard',
         },
         {
-          title: '2. Adding clients',
+          title: '2. Clients',
+          body: 'Every connected client in one list, ordered by who needs you most. Open a client for their timeline, check\u2011ins, shared reflections, assessments, notes and assignments.',
+          cta: 'Next',
+          spotlight: 'therapist-clients',
+        },
+        {
+          title: '3. Priority flags',
+          body: 'Green means steady, amber means watch, red means act soon. Flags come from mood drops, missed check\u2011ins, risk language and rising assessment scores \u2014 never from a single bad day alone.',
+          cta: 'Next',
+        },
+        {
+          title: '4. Adding clients',
           body: (
             <ul className="text-left space-y-2 text-sm text-muted-foreground">
-              <li>• <strong className="text-foreground">Invite link</strong> \u2014 reusable, share it with anyone. It reconnects a code after each use.</li>
+              <li>• <strong className="text-foreground">Invite link</strong> \u2014 reusable, share it with anyone.</li>
               <li>• <strong className="text-foreground">Email invite</strong> \u2014 existing users get it in\u2011app; new users get a sign\u2011up link that auto\u2011connects them.</li>
-              <li>• <strong className="text-foreground">External clients</strong> \u2014 people not on TheraLink can still be tracked with notes and assignments.</li>
+              <li>• <strong className="text-foreground">External clients</strong> \u2014 people not on TheraLink, still tracked with notes and assignments.</li>
             </ul>
           ),
           cta: 'Next',
           spotlight: 'therapist-invite',
         },
         {
-          title: '3. Between sessions',
-          body: 'Clients log check\u2011ins, reflections and tool work. You see only what they choose to share, plus risk signals. The pre\u2011session digest summarises what changed since you last met.',
-          cta: 'Next',
-          spotlight: 'therapist-clients',
-        },
-        {
-          title: '4. Sessions and notes',
-          body: 'Schedule or accept sessions from Sessions (Today, Upcoming, Past), run them by video, then write SOAP\u2011style notes against the client record.',
+          title: '5. Requests',
+          body: 'Connection requests from clients and session requests both land in Requests. Accept or decline; accepting a session puts it straight into your schedule and tells the client it\u2019s approved.',
           cta: 'Next',
         },
         {
-          title: '5. Assign work',
-          body: 'Send a client a specific tool, guided track or assessment. It lands in their saved work with a direct link, and completions come back to you.',
+          title: '6. Sessions',
+          body: 'Today, Upcoming and Past in one place. Schedule sessions, run them by secure video from inside TheraLink, and reschedule or cancel with the client notified automatically.',
           cta: 'Next',
         },
         {
-          title: '6. Alerts and priorities',
-          body: 'Green, amber and red flags tell you who needs attention first: mood drops, missed check\u2011ins, risk language or rising assessment scores.',
+          title: '7. Session prep',
+          body: 'Before each session you get a digest: what changed since you last met, mood and stress movement, tools used, homework completed and anything flagged. Read it in under a minute.',
           cta: 'Next',
         },
         {
-          title: '7. Getting discovered',
-          body: 'Turn on discoverability and complete your public profile \u2014 how you work, modalities, fees, availability and specialties. Verification changes are reviewed by an admin, usually within 24 hours.',
+          title: '8. Notes',
+          body: 'SOAP\u2011style notes attached to the client record, with templates so you\u2019re not starting from a blank page. Notes are yours \u2014 clients never see them.',
+          cta: 'Next',
+        },
+        {
+          title: '9. Assignments and assessments',
+          body: 'Send a specific tool, guided track lesson or clinical assessment (PHQ\u20119, GAD\u20117, WHO\u20115 and more). It lands in the client\u2019s saved work with a direct link, and results come back to you scored.',
+          cta: 'Next',
+        },
+        {
+          title: '10. Messaging',
+          body: 'Secure in\u2011app messages with each client, for brief between\u2011session contact. Unread counts show on your workspace and in the bell.',
+          cta: 'Next',
+        },
+        {
+          title: '11. Insights and analytics',
+          body: 'Trends across your caseload: who is improving, who is stalling, engagement levels, and outcome movement over time. Useful for supervision and reviews.',
+          cta: 'Next',
+        },
+        {
+          title: '12. Availability',
+          body: 'Set your weekly hours and whether you\u2019re accepting new clients. This drives what people see on your public profile and when they can request a session.',
+          cta: 'Next',
+        },
+        {
+          title: '13. Public profile',
+          body: 'How you work, modalities, specialties, fees, languages and reviews. Everything is editable and saves as you type. Changes to credentials are reviewed by an admin, usually within 24 hours.',
           cta: 'Next',
           spotlight: 'therapist-profile',
         },
         {
+          title: '14. Discoverability',
+          body: 'Turn on \u201cList me on Find a Therapist\u201d to appear in the public directory. Turn it off any time \u2014 existing clients stay connected either way.',
+          cta: 'Next',
+        },
+        {
+          title: '15. Billing and plan',
+          body: 'Clients are always free; you pay. Your plan sets how many connected clients you can hold, and you can change it any time from Billing & Plan.',
+          cta: 'Next',
+        },
+        {
+          title: '16. Settings and notifications',
+          body: 'Choose what you\u2019re emailed and notified about: new connection requests, session requests, messages and client alerts. Everything is off or on per type.',
+          cta: 'Next',
+        },
+        {
           title: 'You\u2019re set up',
-          body: 'Complete your profile now so clients can find you. You can replay this tour any time from your profile settings.',
+          body: 'Complete your profile so clients can find you. You can replay this tour any time from your profile settings.',
           cta: 'Open my profile',
           onCta: () => navigate('/therapist?tab=profile'),
         },
@@ -101,69 +146,113 @@ export function AppTour() {
       {
         showLogo: true,
         title: 'Welcome to TheraLink',
-        body: 'A private space to track how you\u2019re doing, get support in hard moments, and improve over time \u2014 with or without a therapist.',
+        body: 'A private space to track how you\u2019re doing, get support in hard moments, and improve over time \u2014 with or without a therapist. Here\u2019s everything, briefly.',
         cta: 'Start the tour',
       },
       {
-        title: '1. Home is your starting point',
-        body: 'Each day you\u2019ll find a quick check\u2011in, one personalised plan (Today\u2019s Focus), and a Right now row for moments when something hits suddenly.',
+        title: '1. Home',
+        body: 'Your starting point each day: a quick check\u2011in, one personalised plan, a Right now row for sudden moments, and anything waiting for you.',
         cta: 'Next',
         spotlight: 'nav-home',
       },
       {
-        title: '2. Checking in',
-        body: 'A quick check\u2011in takes seconds: how you feel and what\u2019s carrying you. The fuller check\u2011in adds context. This is what everything else learns from.',
+        title: '2. Quick check\u2011in',
+        body: 'Seconds long: how you feel, and optionally what\u2019s on your mind. You can add your own topics. Everything else in TheraLink learns from these.',
         cta: 'Next',
       },
       {
-        title: '3. Today\u2019s Focus',
-        body: 'One short plan built from what you\u2019ve told us \u2014 usually a mix of something in the app and something in real life. Tick things off; it adapts as your day and mood change.',
+        title: '3. Full check\u2011in',
+        body: 'Tap \u201cMore detail\u201d for sleep, energy, what happened and a short reflection. Use it when you have a minute and something to say.',
         cta: 'Next',
       },
       {
-        title: '4. Right now',
-        body: 'Overwhelmed, anxious, overthinking, can\u2019t sleep, numb, lonely, panicky. Tap one and you get a guided step immediately \u2014 and a new option each time until you feel steadier.',
+        title: '4. Today\u2019s Focus',
+        body: 'One short plan built from what you\u2019ve told us \u2014 usually something in the app and something in real life. Tick things off; it adapts to your day, your mood and the time.',
         cta: 'Next',
       },
       {
-        title: '5. Thera, your companion',
-        body: 'Thera remembers what matters to you and can pick up where you left off. Ask for help thinking something through, or just get it off your chest. Thera is support, not a clinician.',
+        title: '5. Right now',
+        body: 'Overwhelmed, anxious, overthinking, can\u2019t sleep, numb, lonely, panicky, grieving. Tap one and a guided step starts immediately \u2014 a new option each time until you feel steadier.',
         cta: 'Next',
       },
       {
-        title: '6. Tools and tracks',
-        body: (
-          <ul className="text-left space-y-2 text-sm text-muted-foreground">
-            <li>• <strong className="text-foreground">Therapeutic tools</strong> \u2014 grounding, thought challenging, TIPP, sleep, worry time and more.</li>
-            <li>• <strong className="text-foreground">Guided tracks</strong> \u2014 multi\u2011week programmes for anxiety, low mood, trauma and burnout.</li>
-            <li>• <strong className="text-foreground">Journal</strong> \u2014 anything reflective opens here.</li>
-          </ul>
-        ),
+        title: '6. Thera, your companion',
+        body: 'An AI companion that remembers what matters to you and picks up where you left off. Think something through, or just get it off your chest. Thera is support, not a clinician.',
         cta: 'Next',
       },
       {
-        title: '7. Saved work',
-        body: 'Anything unfinished \u2014 a tool you started, a track lesson, prep for a session \u2014 waits in Saved work with a link straight back to it. Mark it Done and it disappears.',
+        title: '7. What Thera remembers',
+        body: 'Thera keeps a short memory of the things you\u2019ve said matter \u2014 people, pressures, what helps. You can see and clear it any time under Memory.',
         cta: 'Next',
       },
       {
-        title: '8. Progress',
-        body: 'A plain\u2011English answer to \u201cam I getting better?\u201d, then your story month by month: mood trends, wins, patterns and what changed. No scores or diagnoses.',
+        title: '8. Journal and reflections',
+        body: 'Write freely, or use a prompt matched to the time of day and how you\u2019re feeling. Past entries and check\u2011ins live together in your history.',
         cta: 'Next',
       },
       {
-        title: '9. Working with a therapist',
-        body: 'Find one in the directory, or connect with an invite from yours. You choose what they see, and you can disconnect at any time \u2014 access ends immediately for both of you.',
+        title: '9. The toolkit',
+        body: 'Practical exercises grouped by what they\u2019re for: grounding, thought challenging, TIPP, cold reset, sleep, worry time, self\u2011compassion and more. Each one guides you step by step.',
         cta: 'Next',
       },
       {
-        title: '10. Your privacy',
-        body: 'TheraLink is private to you. Your data is encrypted, never used to train AI, and nothing is shared with a therapist unless you share it. TheraLink is not an emergency service \u2014 if you\u2019re in crisis, use Get help.',
+        title: '10. Guided tracks',
+        body: 'Structured programmes for anxiety, low mood, trauma, burnout, life transitions and more. Short lessons with a practice each time \u2014 plus a low\u2011energy option for hard days.',
+        cta: 'Next',
+      },
+      {
+        title: '11. Everyday support',
+        body: 'Small things between the big ones: companions to read, an evening ritual to close the day, and gentle nudges when you\u2019ve gone quiet.',
+        cta: 'Next',
+      },
+      {
+        title: '12. Saved work',
+        body: 'Anything unfinished \u2014 a tool you started, a track lesson, work your therapist assigned \u2014 waits here with a link straight back to it. Mark it done and it goes.',
+        cta: 'Next',
+      },
+      {
+        title: '13. Progress',
+        body: 'A plain\u2011English answer to \u201cam I getting better?\u201d, then your story: mood and stress over 7, 30 or 90 days, then\u2011and\u2011now comparisons, recovery times, wins and track progress.',
+        cta: 'Next',
+      },
+      {
+        title: '14. Your wellbeing score',
+        body: 'One number out of 100 built from consistency, mood, recovery and the areas you\u2019ve told us matter. It always explains why it moved \u2014 it\u2019s not a diagnosis.',
+        cta: 'Next',
+      },
+      {
+        title: '15. Assessments',
+        body: 'Recognised questionnaires (PHQ\u20119, GAD\u20117, WHO\u20115 and others) you can take whenever you like. Scores are explained in plain English and tracked over time.',
+        cta: 'Next',
+      },
+      {
+        title: '16. Peer circles',
+        body: 'Small moderated groups around a shared experience. Join a waitlist, get placed in a circle, and take part as much or as little as you want.',
+        cta: 'Next',
+      },
+      {
+        title: '17. Working with a therapist',
+        body: 'Find one in the directory, or connect using an invite from yours. You choose what they see, and you can disconnect at any time \u2014 access ends immediately.',
+        cta: 'Next',
+      },
+      {
+        title: '18. Notifications and requests',
+        body: 'The bell holds updates; Requests holds anything needing a yes or no \u2014 connection invites and session times. Nothing is ever decided for you.',
+        cta: 'Next',
+      },
+      {
+        title: '19. Privacy and safety',
+        body: 'TheraLink is private to you. Encrypted, never used to train AI, and nothing reaches a therapist unless you share it. TheraLink is not an emergency service \u2014 in a crisis, use Get help.',
+        cta: 'Next',
+      },
+      {
+        title: '20. Settings',
+        body: 'Your focus areas, reminders, language, and \u201cHow Thera speaks to you\u201d \u2014 pronouns and tone, so the words fit you. You can also delete your account and all data.',
         cta: 'Next',
       },
       {
         title: 'You\u2019re ready',
-        body: 'Start with a check\u2011in \u2014 it takes less than a minute. You can replay this tour any time from your profile.',
+        body: 'Start with a check\u2011in \u2014 less than a minute. You can replay this tour any time from Settings.',
         cta: 'Start my first check\u2011in',
         onCta: () => navigate('/check-in'),
       },
@@ -171,19 +260,15 @@ export function AppTour() {
   }, [isTherapist, navigate]);
 
   useEffect(() => {
-    if (!profile?.created_at) return;
-    if (localStorage.getItem(storageKey) === '1') return;
-    const ageMs = Date.now() - new Date(profile.created_at).getTime();
-    if (ageMs > 24 * 60 * 60 * 1000) {
-      localStorage.setItem(storageKey, '1');
-      return;
-    }
+    if (!profile?.id) return;
+    const key = `${storageKey}:${profile.id}`;
+    if (localStorage.getItem(key) === '1' || localStorage.getItem(storageKey) === '1') return;
     const t = setTimeout(() => {
       setVisible(true);
-      localStorage.setItem(storageKey, '1');
-    }, 800);
+      localStorage.setItem(key, '1');
+    }, 900);
     return () => clearTimeout(t);
-  }, [profile?.created_at, storageKey]);
+  }, [profile?.id, storageKey]);
 
   // Replay on demand from anywhere in the app.
   useEffect(() => {
