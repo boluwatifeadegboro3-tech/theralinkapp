@@ -3,6 +3,10 @@ import { useLocation, useNavigationType } from 'react-router-dom';
 
 const RESTORE_FLAG = 'theralink:restore-scroll';
 
+/** In-memory mirror of the saved offsets, in case session storage is blocked. */
+const memoryOffsets = new Map<string, number>();
+
+
 /** Mark the next navigation as a "return" so scroll position is restored. */
 export function markScrollRestoreFor(pathname: string) {
   try { sessionStorage.setItem(RESTORE_FLAG, pathname); } catch { /* ignore */ }
