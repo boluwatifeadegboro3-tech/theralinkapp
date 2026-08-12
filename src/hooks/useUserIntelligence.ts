@@ -177,10 +177,11 @@ export function useUserIntelligence() {
         }
       }
       try {
-        await supabase
-          .from('user_intelligence_profile' as any)
-          .update({ dismissed_insight_ids: next } as any)
-          .eq('user_id', user.id);
+        // Durable, per-user record. The profile row itself is not writable
+        // from the client, which is why dismissals used to reappear.
+        for (const key of keys) {
+          await recordDismissal('intelligence', key, 'dismissed');
+        }
         setState((prev) =>
           prev.data
             ? {
@@ -198,6 +199,7 @@ export function useUserIntelligence() {
       } catch (e) {
         console.warn('[useUserIntelligence] dismiss failed', e);
       }
+
     },
     [user?.id, state.data?.dismissed_insight_ids],
   );
