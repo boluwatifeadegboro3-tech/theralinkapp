@@ -63,16 +63,24 @@ export function useSavedWork(limit = 50) {
     for (const row of (toolRows ?? []) as any[]) {
       const info = toolRouteInfo(row.tool_type);
       if (!info.isTool || !row.created_at) continue;
+      const preview = toolEntryPreview(row.tool_type, row.entry_data).slice(0, 90);
+      // Only list work the user actually put something into — opening a tool
+      // without writing anything should not create a saved-work entry.
+      if (!preview.trim()) continue;
       merged.push({
         id: `tool-${row.id}`,
         kind: 'tool',
         label: info.label,
-        preview: toolEntryPreview(row.tool_type, row.entry_data).slice(0, 90),
+        preview,
         source: `From: ${info.section}`,
         createdAt: row.created_at,
-        route: info.route,
+        // Deep link straight back to this entry, not just the tool.
+        route: info.route.includes('?')
+          ? `${info.route}&entryId=${row.id}`
+          : `${info.route}?entryId=${row.id}`,
       });
     }
+
 
     // 2. Tracks/modules started but not completed.
     const { data: trackProgress } = await (supabase as any)
@@ -104,9 +112,13 @@ export function useSavedWork(limit = 50) {
       for (const progress of trackProgress) {
         const trackModules = (modules ?? []).filter((m: any) => m.track_id === progress.track_id);
         if (!trackModules.length) continue;
-        const allDone = trackModules.every((m: any) => completedModuleIds.has(m.id));
-        if (allDone) continue; // track finished — nothing to resume
+        // Only surface tracks with real progress — starting a track and doing
+        // nothing should not fill up the list.
+        const doneCount = trackModules.filter((m: any) => completedModuleIds.has(m.id)).length;
+        if (doneCount === 0) continue;
+        if (doneCount === trackModules.length) continue; // track finished — nothing to resume
         const nextModule = trackModules.find((m: any) => !completedModuleIds.has(m.id));
+
         const trackName = trackNameById.get(progress.track_id) || 'Track';
         merged.push({
           id: `track-${progress.id}`,

@@ -15,7 +15,8 @@ interface LessonCardProps {
   number: number;
   title: string;
   content: string;
-  exercise: Exercise;
+  /** Some lessons are prose only — the exercise box is skipped when absent. */
+  exercise?: Exercise | null;
 }
 
 export function LessonCard({ number, title, content, exercise }: LessonCardProps) {
@@ -33,13 +34,19 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
   }, [error, toast]);
 
   // Normalize instructions to array
-  const normalizedInstructions = Array.isArray(exercise.instructions)
-    ? exercise.instructions
-    : exercise.instructions.split(/\\n|\n/).filter(line => line.trim());
+  const normalizedInstructions = Array.isArray(exercise?.instructions)
+    ? exercise!.instructions as string[]
+    : typeof exercise?.instructions === 'string'
+      ? exercise.instructions.split(/\\n|\n/).filter(line => line.trim())
+      : [];
 
   const getTextToRead = () => {
-    return `Lesson ${number}. ${title}. ${content}. Exercise: ${exercise.name}. ${exercise.purpose ? `Purpose: ${exercise.purpose}. ` : ''}${normalizedInstructions.join('. ')}`;
+    const exerciseText = exercise
+      ? ` Exercise: ${exercise.name}. ${exercise.purpose ? `Purpose: ${exercise.purpose}. ` : ''}${normalizedInstructions.join('. ')}`
+      : '';
+    return `Lesson ${number}. ${title}. ${content}.${exerciseText}`;
   };
+
 
   const handleAudioToggle = async () => {
     if (isLoading) return;
@@ -100,37 +107,42 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
       </div>
 
       {/* Exercise Box */}
-      <Card className="ml-11 bg-primary/5 border-primary/20">
-        <CardContent className="py-4 space-y-3">
-          <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold uppercase tracking-wide text-primary">
-              Exercise
-            </span>
-            <span className="text-sm font-medium text-foreground">
-              {exercise.name}
-            </span>
-          </div>
-          
-          {exercise.purpose && (
-            <p className="text-sm text-muted-foreground italic">
-              Purpose: {exercise.purpose}
-            </p>
-          )}
-          
-          <div className="space-y-2">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              Instructions
-            </p>
-            <ol className="list-decimal list-inside space-y-1.5">
-              {normalizedInstructions.map((instruction, idx) => (
-                <li key={idx} className="text-sm text-foreground leading-relaxed">
-                  {instruction}
-                </li>
-              ))}
-            </ol>
-          </div>
-        </CardContent>
-      </Card>
+      {exercise && (
+        <Card className="ml-11 bg-primary/5 border-primary/20">
+          <CardContent className="py-4 space-y-3">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-semibold uppercase tracking-wide text-primary">
+                Exercise
+              </span>
+              <span className="text-sm font-medium text-foreground">
+                {exercise.name}
+              </span>
+            </div>
+
+            {exercise.purpose && (
+              <p className="text-sm text-muted-foreground italic">
+                Purpose: {exercise.purpose}
+              </p>
+            )}
+
+            {normalizedInstructions.length > 0 && (
+              <div className="space-y-2">
+                <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  Instructions
+                </p>
+                <ol className="list-decimal list-inside space-y-1.5">
+                  {normalizedInstructions.map((instruction, idx) => (
+                    <li key={idx} className="text-sm text-foreground leading-relaxed">
+                      {instruction}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
     </article>
   );
 }

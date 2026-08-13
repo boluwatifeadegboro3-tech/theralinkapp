@@ -179,9 +179,15 @@ export default function TherapistMarketplace() {
   const [requestedIds, setRequestedIds] = useState<string[]>([]);
   const [pendingIds, setPendingIds] = useState<string[]>([]);
 
+  // Always open at the top of the directory, never mid-page on the directories list.
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
   }, [user, authLoading, navigate]);
+
 
   useEffect(() => {
     let cancelled = false;
