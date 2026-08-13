@@ -61,6 +61,9 @@ export default function CheckIn() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const autostart = searchParams.get('autostart');
+  // When opened from "Add more detail", we update today's entry instead of
+  // creating a second one for the same day.
+  const entryId = searchParams.get('entry');
 
   const [mode, setMode] = useState<Mode>(autostart ? 'quick' : 'guided');
   const [step, setStep] = useState<Step>(autostart ? 'quick' : 'pick');
