@@ -422,8 +422,9 @@ export default function CheckInFlow() {
       setSavedRowId(data.id);
       const ns: any = (data as any).next_steps;
       if (ns?.steps?.length) setNextPlan(ns as NextStepsPlan);
-      const r = (data as any).reflection || (data as any).reflection_text || '';
+      const r = cleanAiText((data as any).reflection || (data as any).reflection_text || '');
       if (r) setReflection(r);
+
       else setReflection(fallbackReflection());
       setStepIdx(4);
       setActiveCheckInPlan(data.id);
