@@ -8,21 +8,22 @@ import { useToast } from '@/hooks/use-toast';
 
 interface Exercise {
   name: string;
-  purpose: string;
-  instructions: string[];
+  purpose?: string;
+  instructions: string[] | string;
 }
 
 interface Lesson {
   number: number;
   title: string;
   content: string;
-  exercise: Exercise;
+  exercise?: Exercise | null;
 }
 
 interface LessonsContent {
   format?: 'lessons';
   lessons: Lesson[];
 }
+
 
 interface ModuleContentProps {
   /** "Why this happens" - educational explanation (legacy format) */
