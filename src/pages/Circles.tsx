@@ -583,7 +583,24 @@ export default function Circles() {
 
           {/* Circles Grouped by Topic */}
           <div className="space-y-8">
+            {!loading && circles.length === 0 && (
+              <Card className="border-muted bg-muted/30">
+                <CardContent className="py-6 text-center space-y-3">
+                  <p className="text-sm text-muted-foreground">
+                    We could not load the circles just now. Your connection or our end may have hiccupped.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => fetchData()}
+                    className="text-sm font-medium text-primary hover:underline"
+                  >
+                    Try again
+                  </button>
+                </CardContent>
+              </Card>
+            )}
             {groupedCircles.map((group) => {
+
               const allFull = isTopicFullyBooked(group);
               
               return (
