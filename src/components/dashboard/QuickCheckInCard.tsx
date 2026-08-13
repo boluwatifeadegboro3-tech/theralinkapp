@@ -338,6 +338,10 @@ export function QuickCheckInCard() {
       </div>
 
       <PrivacyNote className="mt-3" />
+      </motion.div>
+        )}
+      </AnimatePresence>
     </section>
+
   );
 }
