@@ -26,6 +26,50 @@ const MOOD_WORDS = [
   'tired', 'lighter', 'raw', 'restless', 'grateful',
 ];
 
+// Words that signal distress vs. steadiness. Used to decide whether the
+// body-location and sentence-stem steps are worth asking.
+const DISTRESS_WORDS = [
+  'anxious', 'overwhelmed', 'heavy', 'restless', 'raw', 'exhausted', 'tense',
+  'low', 'numb', 'angry', 'flat', 'tired', 'panicky', 'stressed', 'sad',
+];
+const STEADY_WORDS = [
+  'grateful', 'settled', 'okay', 'lighter', 'happy', 'content', 'calm', 'steady', 'hopeful',
+];
+
+const BASE_WORDS = ['okay', 'settled', 'tired', 'heavy', 'lighter'];
+const WORD_SETS: Record<string, string[]> = {
+  anxious: ['anxious', 'restless', 'tense', 'on edge', 'wired'],
+  low: ['heavy', 'low', 'flat', 'numb', 'raw'],
+  angry: ['angry', 'frustrated', 'irritable', 'raw'],
+  tired: ['tired', 'exhausted', 'flat', 'drained'],
+  positive: ['lighter', 'grateful', 'settled', 'content', 'hopeful'],
+  mixed: ['mixed', 'unsure', 'restless', 'okay'],
+};
+
+/** Words offered on step 2, shaped by what the person wrote on step 1. */
+function moodWordsFor(analysis: CheckInAnalysis | null): string[] {
+  const toned = analysis ? (WORD_SETS[analysis.tone] ?? []) : [];
+  const suggested = analysis?.moodWords ?? [];
+  return unique([...suggested, ...toned, ...BASE_WORDS, ...MOOD_WORDS]).slice(0, 12);
+}
+
+/** True when the answers so far read as emotional or physical distress. */
+function distressSignal(words: string[], analysis: CheckInAnalysis | null): boolean {
+  const lower = words.map((w) => w.toLowerCase().trim());
+  if (lower.some((w) => DISTRESS_WORDS.some((d) => w.includes(d)))) return true;
+  if (lower.some((w) => STEADY_WORDS.some((s) => w.includes(s)))) return false;
+  if (!analysis) return false;
+  return ['anxious', 'low', 'angry', 'tired'].includes(analysis.tone);
+}
+
+/** The sentence stem is only worth asking when there is something to unpack. */
+function needsSentenceStep(distressed: boolean, analysis: CheckInAnalysis | null, openingText: string): boolean {
+  if (distressed) return true;
+  if (analysis?.tone === 'mixed') return true;
+  return openingText.trim().length < 60;
+}
+
+
 // --- Body zones ----------------------------------------------------------
 const BODY_ZONES = [
   { id: 'head', label: 'Head', prompt: 'A busy head. Has it been like this all day?' },
