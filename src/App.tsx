@@ -42,6 +42,13 @@ const MomentGround = lazy(() => import("./pages/moments/Ground"));
 const MomentFarAway = lazy(() => import("./pages/moments/FarAway"));
 const MomentAnger = lazy(() => import("./pages/moments/Anger"));
 const MomentGrief = lazy(() => import("./pages/moments/Grief"));
+const MomentCantSleep = lazy(() => import("./pages/moments/CantSleep"));
+const MomentNumb = lazy(() => import("./pages/moments/Numb"));
+const MomentAnxious = lazy(() => import("./pages/moments/Anxious"));
+const MomentOverthinking = lazy(() => import("./pages/moments/Overthinking"));
+const MomentLow = lazy(() => import("./pages/moments/Low"));
+const MomentLonely = lazy(() => import("./pages/moments/Lonely"));
+const MomentPanicky = lazy(() => import("./pages/moments/Panicky"));
 const SkillLibrary = lazy(() => import("./pages/SkillLibrary"));
 const Tracks = lazy(() => import("./pages/Tracks"));
 
