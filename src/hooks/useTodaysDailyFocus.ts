@@ -3,6 +3,7 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
+import { cleanAiText, cleanAiTextOrNull } from '@/lib/text/cleanAiText';
 
 export type FocusStepWhen = 'Right now' | 'Later today' | 'Tonight';
 
@@ -55,10 +56,14 @@ function rowToFocus(row: any): TodaysDailyFocus | null {
   const carry: FocusCarryContext =
     row.carry_context && typeof row.carry_context === 'object' ? row.carry_context : {};
   return {
-    theme: row.theme ?? row.title ?? '',
-    opening_line: row.opening_line ?? row.anchor ?? '',
-    pattern_line: row.pattern_line ?? null,
-    steps: steps as FocusStep[],
+    theme: cleanAiText(row.theme ?? row.title ?? ''),
+    opening_line: cleanAiText(row.opening_line ?? row.anchor ?? ''),
+    pattern_line: cleanAiTextOrNull(row.pattern_line),
+    steps: (steps as FocusStep[]).map((s: any) => ({
+      ...s,
+      title: cleanAiText(s?.title ?? ''),
+      description: s?.description ? cleanAiText(s.description) : s?.description,
+    })) as FocusStep[],
     focus_date: row.focus_date,
     completions,
     carry_context: carry,
