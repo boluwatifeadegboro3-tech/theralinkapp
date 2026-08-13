@@ -452,6 +452,13 @@ export default function MyTherapist() {
           therapistName={connection.therapistName}
         />
 
+        {/* Rate your therapist — available any time while connected */}
+        <RateTherapistCard
+          therapistUserId={connection.therapistUserId}
+          therapistName={connection.therapistName}
+        />
+
+
         {/* Client's own pending session requests (can be cancelled) */}
         {pendingRequests.length > 0 && (
           <Card className="border-primary/20">
