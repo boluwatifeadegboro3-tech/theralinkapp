@@ -112,9 +112,13 @@ export function useSavedWork(limit = 50) {
       for (const progress of trackProgress) {
         const trackModules = (modules ?? []).filter((m: any) => m.track_id === progress.track_id);
         if (!trackModules.length) continue;
-        const allDone = trackModules.every((m: any) => completedModuleIds.has(m.id));
-        if (allDone) continue; // track finished — nothing to resume
+        // Only surface tracks with real progress — starting a track and doing
+        // nothing should not fill up the list.
+        const doneCount = trackModules.filter((m: any) => completedModuleIds.has(m.id)).length;
+        if (doneCount === 0) continue;
+        if (doneCount === trackModules.length) continue; // track finished — nothing to resume
         const nextModule = trackModules.find((m: any) => !completedModuleIds.has(m.id));
+
         const trackName = trackNameById.get(progress.track_id) || 'Track';
         merged.push({
           id: `track-${progress.id}`,
