@@ -34,7 +34,7 @@ export function FeaturesGrid() {
   return (
     <section
       id="features"
-      className="px-6 md:px-12 py-16 md:py-24"
+      className="px-6 md:px-12 py-24 md:py-36"
       style={{ background: 'var(--ll-cream)' }}
     >
       <div className="max-w-[1200px] mx-auto">
@@ -52,7 +52,7 @@ export function FeaturesGrid() {
         </p>
 
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
           {FEATURES.map((f) => (
             <div
               key={f.title}

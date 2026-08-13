@@ -35,6 +35,10 @@ export function QuickCheckInCard() {
   const [draft, setDraft] = useState('');
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [todayId, setTodayId] = useState<string | null>(null);
+  const [todayMood, setTodayMood] = useState<number | null>(null);
+  const [todayTags, setTodayTags] = useState<string[]>([]);
+  const [checking, setChecking] = useState(true);
 
   // The user's own topics are remembered and shown first next time.
   useEffect(() => {
@@ -43,6 +47,34 @@ export function QuickCheckInCard() {
       if (raw) setCustom(JSON.parse(raw).slice(0, 12));
     } catch { /* ignore */ }
   }, []);
+
+  // A check-in already logged today keeps the card in its "logged" state for
+  // the rest of the day, even across refreshes and navigation.
+  useEffect(() => {
+    if (!user) { setChecking(false); return; }
+    let cancelled = false;
+    (async () => {
+      const start = new Date();
+      start.setHours(0, 0, 0, 0);
+      const { data } = await supabase
+        .from('check_ins')
+        .select('id, mood_int, feeling_tags, created_at')
+        .eq('user_id', user.id)
+        .gte('created_at', start.toISOString())
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (cancelled) return;
+      if (data) {
+        setTodayId((data as any).id);
+        setTodayMood((data as any).mood_int ?? null);
+        setTodayTags(Array.isArray((data as any).feeling_tags) ? (data as any).feeling_tags : []);
+        setSaved(true);
+      }
+      setChecking(false);
+    })();
+    return () => { cancelled = true; };
+  }, [user?.id]);
 
   const persistCustom = (next: string[]) => {
     setCustom(next);
@@ -80,14 +112,18 @@ export function QuickCheckInCard() {
     if (!user || mood === null) return;
     setSaving(true);
     try {
-      const { error } = await supabase.from('check_ins').insert({
+      const normalised = tags.map((t) => t.toLowerCase().replace(/\s+/g, '_'));
+      const { data, error } = await supabase.from('check_ins').insert({
         user_id: user.id,
         mode: 'quick',
         mood_int: mood,
         stress_int: Math.max(1, Math.min(10, 11 - mood)),
-        feeling_tags: tags.map((t) => t.toLowerCase().replace(/\s+/g, '_')),
-      } as any);
+        feeling_tags: normalised,
+      } as any).select('id').single();
       if (error) throw error;
+      setTodayId((data as any)?.id ?? null);
+      setTodayMood(mood);
+      setTodayTags(normalised);
       setSaved(true);
       try {
         window.dispatchEvent(new CustomEvent('theralink:check-in-saved'));
@@ -101,17 +137,40 @@ export function QuickCheckInCard() {
     }
   };
 
+  if (checking) {
+    return <section className="rounded-2xl p-5 bg-card border border-card-border h-[92px] animate-pulse" aria-hidden />;
+  }
+
   if (saved) {
+    const face = todayMood != null
+      ? FACES.reduce((best, f) => (Math.abs(f.mood - todayMood) < Math.abs(best.mood - todayMood) ? f : best), FACES[0])
+      : null;
+    const shown = todayTags
+      .filter((t) => t !== 'nothing_specific')
+      .map((t) => t.replace(/_/g, ' '))
+      .slice(0, 4);
     return (
       <section className="rounded-2xl p-5 bg-card border border-card-border">
-        <p className="text-[14px] font-medium" style={{ color: INK }}>Logged for today.</p>
-        <button
-          onClick={() => navigate('/check-in')}
-          className="mt-1 text-[12.5px] underline"
-          style={{ color: FOREST }}
-        >
-          Add more detail
-        </button>
+        <div className="flex items-start gap-3">
+          {face && <span className="text-2xl leading-none" aria-hidden>{face.emoji}</span>}
+          <div className="min-w-0">
+            <p className="text-[14px] font-medium" style={{ color: INK }}>
+              Logged for today{face ? ` · ${face.label}` : ''}.
+            </p>
+            {shown.length > 0 && (
+              <p className="mt-0.5 text-[12.5px] capitalize" style={{ color: INK_SOFT }}>
+                {shown.join(' · ')}
+              </p>
+            )}
+            <button
+              onClick={() => navigate(todayId ? `/check-in?entry=${todayId}` : '/check-in')}
+              className="mt-1.5 text-[12.5px] underline"
+              style={{ color: FOREST }}
+            >
+              Add more detail
+            </button>
+          </div>
+        </div>
       </section>
     );
   }

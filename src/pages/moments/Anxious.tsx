@@ -1,0 +1,167 @@
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { MomentChrome } from '@/components/moments/MomentChrome';
+import { MomentReflection } from '@/components/moments/MomentReflection';
+import { usePageMeta } from '@/hooks/usePageMeta';
+
+const CREAM = '#eef3f8';
+const SOFT = 'rgba(238,243,248,0.62)';
+
+/** 03 · I'm feeling anxious — steel blue, three-step guided inquiry, one step at a time. */
+export default function Anxious() {
+  usePageMeta({ title: 'Feeling anxious. Theralink', description: '' });
+  const navigate = useNavigate();
+  const [step, setStep] = useState(0);
+  const [what, setWhat] = useState('');
+  const [timing, setTiming] = useState<'now' | 'later' | null>(null);
+  const [breaths, setBreaths] = useState(0);
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    if (step !== 2 || done) return;
+    const id = setInterval(() => {
+      setBreaths((b) => {
+        if (b >= 3) { clearInterval(id); setDone(true); return b; }
+        return b + 1;
+      });
+    }, 8000);
+    return () => clearInterval(id);
+  }, [step, done]);
+
+  const pill = {
+    background: 'rgba(223,235,245,0.1)',
+    border: '1px solid rgba(223,235,245,0.24)',
+    color: CREAM,
+  };
+
+  return (
+    <MomentChrome
+      darkText
+      background="linear-gradient(180deg, #21384d 0%, #2c4a63 55%, #223b51 100%)"
+    >
+      {!done ? (
+        <div className="pt-4">
+          <h1 className="text-[26px] leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
+            Anxiety is trying to protect you. <em>Let's slow it down.</em>
+          </h1>
+          <p className="text-[13.5px] mt-2" style={{ color: SOFT }}>
+            One step at a time. You don't have to calm it all at once.
+          </p>
+          <p
+            className="text-[14px] italic mt-5 mb-7"
+            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(238,243,248,0.82)' }}
+          >
+            “The feeling is real. What's driving it might be smaller than it seems right now.”
+          </p>
+
+          <p className="text-[11px] uppercase mb-3" style={{ color: SOFT, letterSpacing: '2px' }}>
+            step {step + 1} of 3
+          </p>
+
+          {step === 0 && (
+            <div>
+              <p className="text-[15px]" style={{ color: CREAM }}>
+                Name what you're anxious about. One sentence. Just the thing.
+              </p>
+              <textarea
+                autoFocus
+                value={what}
+                onChange={(e) => setWhat(e.target.value)}
+                rows={3}
+                placeholder="I'm anxious about…"
+                className="mt-3 w-full rounded-2xl p-3.5 text-[14px] bg-transparent outline-none resize-none"
+                style={{ border: '1px solid rgba(223,235,245,0.2)', color: CREAM }}
+              />
+              <button
+                type="button"
+                onClick={() => setStep(1)}
+                disabled={!what.trim()}
+                className="mt-4 w-full rounded-full py-3 text-[13.5px] disabled:opacity-40"
+                style={pill}
+              >
+                Next
+              </button>
+            </div>
+          )}
+
+          {step === 1 && (
+            <div>
+              <p className="text-[15px]" style={{ color: CREAM }}>
+                Is it happening right now, or is it a worry about what might happen?
+              </p>
+              <div className="mt-4 flex flex-col gap-2.5">
+                {([['now', "It's happening right now"], ['later', "It's a worry about what might happen"]] as const).map(
+                  ([id, label]) => (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => { setTiming(id); setStep(2); }}
+                      className="rounded-2xl px-4 py-3.5 text-left text-[14px]"
+                      style={pill}
+                    >
+                      {label}
+                    </button>
+                  ),
+                )}
+              </div>
+            </div>
+          )}
+
+          {step === 2 && (
+            <div className="text-center">
+              <p className="text-[15px] mb-6" style={{ color: CREAM }}>
+                {timing === 'later'
+                  ? "Then it isn't here yet. Take four slow breaths, then come back to it."
+                  : "Then let's meet it with a slower body. Four slow breaths."}
+              </p>
+              <div
+                className="mx-auto rounded-full flex items-center justify-center"
+                style={{
+                  width: 150,
+                  height: 150,
+                  background: 'radial-gradient(circle, rgba(200,222,240,0.24) 0%, rgba(200,222,240,0) 70%)',
+                  border: '1px solid rgba(200,222,240,0.32)',
+                  color: CREAM,
+                  transform: `scale(${breaths % 2 === 0 ? 1.12 : 0.82})`,
+                  transition: 'transform 4s ease-in-out',
+                }}
+              >
+                <span className="text-[13px] italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
+                  {breaths % 2 === 0 ? 'breathe in' : 'breathe out'}
+                </span>
+              </div>
+              <p className="text-[12px] mt-6" style={{ color: SOFT, letterSpacing: '1px' }}>
+                breath {Math.min(breaths + 1, 4)} of 4
+              </p>
+              <button type="button" onClick={() => setDone(true)} className="mt-4 text-[12.5px] underline" style={{ color: SOFT }}>
+                that's enough
+              </button>
+            </div>
+          )}
+
+          <div className="flex items-center justify-center gap-3 mt-8">
+            <button type="button" onClick={() => navigate('/moments/ground')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
+              Try grounding
+            </button>
+            <button type="button" onClick={() => navigate('/thera?from=moment_anxious')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
+              Talk to Thera
+            </button>
+          </div>
+        </div>
+      ) : (
+        <div className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
+          <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
+            You slowed it down a notch.
+          </p>
+          <MomentReflection
+            momentId="anxious"
+            pillBg="rgba(223,235,245,0.08)"
+            pillBorder="rgba(223,235,245,0.22)"
+            pillText={CREAM}
+            accentColor="#42688a"
+          />
+        </div>
+      )}
+    </MomentChrome>
+  );
+}

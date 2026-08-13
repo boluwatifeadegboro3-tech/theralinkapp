@@ -61,6 +61,9 @@ export default function CheckIn() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const autostart = searchParams.get('autostart');
+  // When opened from "Add more detail", we update today's entry instead of
+  // creating a second one for the same day.
+  const entryId = searchParams.get('entry');
 
   const [mode, setMode] = useState<Mode>(autostart ? 'quick' : 'guided');
   const [step, setStep] = useState<Step>(autostart ? 'quick' : 'pick');
@@ -98,6 +101,39 @@ export default function CheckIn() {
   });
   const [weekStreak, setWeekStreak] = useState(0);
   const openRef = useRef<HTMLTextAreaElement>(null);
+
+  // Editing today's entry: prefill from the existing row so the person adds to
+  // what they already logged rather than starting over.
+  useEffect(() => {
+    if (!user || !entryId) return;
+    let cancelled = false;
+    (async () => {
+      const { data } = await supabase
+        .from('check_ins')
+        .select('*')
+        .eq('id', entryId)
+        .eq('user_id', user.id)
+        .maybeSingle();
+      if (cancelled || !data) return;
+      const row: any = data;
+      if (typeof row.mood_int === 'number') {
+        setMoodGradient(Math.max(0, Math.min(1, (row.mood_int - 1) / 9)));
+        setMoodSet(true);
+      }
+      if (typeof row.stress_int === 'number') setIntensity(row.stress_int);
+      if (typeof row.sleep_quality_int === 'number') setSleepQuality(row.sleep_quality_int);
+      if (typeof row.energy_level_int === 'number') setEnergyLevel(row.energy_level_int);
+      if (row.free_text) setFreeText(String(row.free_text));
+      if (row.prompt_response) setPromptResponse(String(row.prompt_response));
+      if (row.helped_response) setHelpedResponse(String(row.helped_response));
+      if (Array.isArray(row.feeling_tags)) {
+        setQuickFeelings(row.feeling_tags.filter((t: string) => !String(t).startsWith('body_')));
+        const body = row.feeling_tags.find((t: string) => String(t).startsWith('body_'));
+        if (body) setQuickBody(String(body).replace('body_', ''));
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [user?.id, entryId]);
 
   // Load context for adaptive prompts
   useEffect(() => {
@@ -253,11 +289,19 @@ export default function CheckIn() {
         energy_level_int: energyLevel,
       };
 
-      const { data: inserted, error } = await supabase
-        .from('check_ins')
-        .insert(payload as any)
-        .select('id')
-        .single();
+      const { data: inserted, error } = entryId
+        ? await supabase
+            .from('check_ins')
+            .update(payload as any)
+            .eq('id', entryId)
+            .eq('user_id', user.id)
+            .select('id')
+            .single()
+        : await supabase
+            .from('check_ins')
+            .insert(payload as any)
+            .select('id')
+            .single();
       if (error) throw error;
 
       if (riskTerms.length > 0) {

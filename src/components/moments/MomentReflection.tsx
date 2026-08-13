@@ -79,6 +79,56 @@ const ACTION_POOLS: Record<string, NextAction[]> = {
     { label: 'Call someone who knew them', body: 'You don\'t have to explain the wave. They may feel it too.' },
     { label: 'Talk to Thera', body: 'Let someone hold this wave with you.', to: '/thera?from=moment_grief' },
   ],
+  cant_sleep: [
+    { label: 'Let the thoughts out on paper', body: "Whatever is still awake in your head. It can wait until morning.", to: '/moments/cant-sleep' },
+    { label: 'Lie still and scan your body', body: 'Head to toe, slowly. No goal but noticing.' },
+    { label: 'Get up for five minutes', body: 'Dim light, no screen. Then come back to bed.' },
+    { label: 'Breathe 4-7-8 for six rounds', body: 'The rhythm that signals rest.', to: '/moments/cant-sleep' },
+    { label: 'Talk to Thera', body: "Say what's keeping you up. Nobody else is awake to hear it.", to: '/thera?from=moment_cant_sleep' },
+  ],
+  numb: [
+    { label: 'Hold something cold or textured', body: 'Sensation before feeling. No pressure to feel more.' },
+    { label: 'Name one thing you can hear', body: 'Let it be enough.' },
+    { label: 'Move your body slowly for a minute', body: 'Stretch, walk the room. Gentle, not energising.' },
+    { label: 'Write one line about the numbness', body: 'Even "I feel nothing" counts.', to: '/journal/new' },
+    { label: 'Talk to Thera', body: 'Describe the flatness without having to fix it.', to: '/thera?from=moment_numb' },
+  ],
+  anxious: [
+    { label: 'Ask: now, or might-happen?', body: 'The question that interrupts the loop.', to: '/moments/anxious' },
+    { label: 'Four slow breaths, longer out than in', body: 'Signals safety to the body.' },
+    { label: 'Write the worry down in one sentence', body: 'On the page it stops growing.', to: '/journal/new' },
+    { label: 'Step outside or open a window', body: 'Cooler air changes the state faster than thinking does.' },
+    { label: 'Try grounding instead', body: 'Come into your senses before the thoughts.', to: '/moments/ground' },
+    { label: 'Talk to Thera', body: "Name what's driving it out loud.", to: '/thera?from=moment_anxious' },
+  ],
+  overthinking: [
+    { label: 'Circuit break — 60 seconds', body: 'Stand up, shake it out, look across the room.', to: '/moments/overthinking' },
+    { label: 'Write the looping thought down', body: 'Externalise before you try to interrupt.', to: '/journal/new' },
+    { label: 'Set the thought a time slot', body: '"I will think about this at 6pm." Then leave it there.' },
+    { label: 'Do one physical, small task', body: 'Dishes, tidying, a short walk. The body breaks the loop.' },
+    { label: 'Talk to Thera', body: "See what's underneath the loop.", to: '/thera?from=moment_overthinking' },
+  ],
+  low: [
+    { label: 'One small act of care', body: 'Water, warmth, a short walk. Just one.' },
+    { label: 'Name today\'s weight in one word', body: "You don't have to explain it.", to: '/moments/low' },
+    { label: 'Message one person, two lines', body: "No need to say you're low. Contact is the point." },
+    { label: 'Write what would help right now', body: 'Even if it\'s "I don\'t know."', to: '/journal/new' },
+    { label: 'Talk to Thera', body: 'Somewhere to put the heaviness.', to: '/thera?from=moment_low' },
+  ],
+  lonely: [
+    { label: 'Write the unsent letter', body: "To whoever you're actually missing.", to: '/moments/lonely' },
+    { label: 'Send one message, no agenda', body: 'Someone you haven\'t spoken to in a while.' },
+    { label: 'Be around people without talking', body: 'A café, a park bench, a shop. Proximity counts.' },
+    { label: 'Sit in a Circle', body: 'Other people, same kind of week.', to: '/circles' },
+    { label: 'Talk to Thera', body: 'Not a replacement for real connection. Just a presence right now.', to: '/thera?from=moment_lonely' },
+  ],
+  panicky: [
+    { label: 'Cold water on your face or wrists', body: 'Activates the dive reflex. Fastest body reset there is.' },
+    { label: 'Press your feet hard into the floor', body: 'Feel the ground. You are physically safe right now.' },
+    { label: 'Breathe out longer than you breathe in', body: 'In for 4. Out for 8. Until the wave passes.', to: '/moments/panicky' },
+    { label: 'Try grounding instead', body: 'Senses, one at a time.', to: '/moments/ground' },
+    { label: 'Talk to Thera', body: "Stay with someone while it passes.", to: '/thera?from=moment_panicky' },
+  ],
 };
 
 const DEFAULT_POOL: NextAction[] = ACTION_POOLS.spiralling;

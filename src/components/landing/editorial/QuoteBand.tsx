@@ -9,7 +9,7 @@ export function QuoteBand({ text, attribution }: Props) {
   const { t } = useTranslation('landing');
   return (
     <section
-      className="ll-sage-band px-6 md:px-12 py-20 md:py-24 text-center"
+      className="ll-sage-band px-6 md:px-12 py-28 md:py-36 text-center"
       style={{ background: 'var(--ll-sage)' }}
     >
       <p

@@ -210,6 +210,25 @@ function localHour(): number {
   return new Date().getUTCHours();
 }
 
+// Actions that only make sense in daylight or while the world is open.
+// At night we never suggest them, whatever slot they'd otherwise fill.
+const DAYTIME_ONLY = /\b(sunlight|daylight|sunshine|walk outside|go outside|outdoors|outdoor|fresh air walk|step outside|garden|park|shop|shops|errand|errands|café|cafe|library|gym|call (your |a )?(gp|doctor|clinic|pharmacy)|book an appointment|appointment|colleague|classmate|daylight walk|morning light|lunch break|during the day)\b/i;
+const LOUD_AT_NIGHT = /\b(run|jog|workout|exercise class|vacuum|loud music|dance)\b/i;
+
+function isNightHour(hour: number): boolean {
+  return hour >= 21 || hour < 6;
+}
+
+/** Keeps night-time plans to things that are actually doable at night. */
+function filterForHour(actions: LibraryAction[], hour: number): LibraryAction[] {
+  if (!isNightHour(hour)) return actions;
+  const ok = actions.filter((a) => {
+    const text = `${a.title} ${a.body}`;
+    return !DAYTIME_ONLY.test(text) && !LOUD_AT_NIGHT.test(text);
+  });
+  return ok.length > 0 ? ok : actions;
+}
+
 async function classifyCustomText(
   text: string,
   categories: string[],
@@ -718,7 +737,11 @@ Deno.serve(async (req) => {
       const bands = pickSlotBands(slot);
       const inBand = library.filter((a) => !dayPickIds.has(a.id) && a.time_bands.some((b) => bands.includes(b)));
       const anyBand = library.filter((a) => !dayPickIds.has(a.id) && (a.time_bands.length === 0 || a.time_bands.includes("any")));
-      const pool = inBand.length > 0 ? inBand : (anyBand.length > 0 ? anyBand : library.filter((a) => !dayPickIds.has(a.id)));
+      const basePool = inBand.length > 0 ? inBand : (anyBand.length > 0 ? anyBand : library.filter((a) => !dayPickIds.has(a.id)));
+      // "tonight" is always evaluated as a night slot; other slots follow the
+      // user's actual local hour so nothing daylight-only lands after dark.
+      const slotHour = slot === "tonight" ? 22 : signals.hour;
+      const pool = filterForHour(basePool, slotHour);
       const scored = pool
         .map((a) => ({ a, score: scoreAction(a, concernSignals, slot, seenIds, skipCountByCat) }))
         .filter((x) => Number.isFinite(x.score))

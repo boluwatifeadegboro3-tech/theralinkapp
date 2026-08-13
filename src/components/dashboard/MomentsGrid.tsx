@@ -22,6 +22,8 @@ interface Moment {
   to: string;
   /** Focus-area ids that should pin this moment to the top. */
   focusAffinity?: string[];
+  /** Floats to the top of the grid late at night. */
+  nightFirst?: boolean;
 }
 
 const MOMENTS: Moment[] = [
@@ -31,15 +33,14 @@ const MOMENTS: Moment[] = [
   { id: 'far-away', icon: Wind, label: 'I feel far away', to: '/moments/faraway', focusAffinity: ['not_feeling_like_myself', 'sexuality_or_gender', 'lost_about_direction'] },
   { id: 'angry', icon: Flame, label: "I'm angry", to: '/moments/anger', focusAffinity: ['anger_dont_know', 'conflict_with_family', 'toxic_workplace'] },
   { id: 'grieving', icon: HeartCrack, label: "I'm grieving", to: '/moments/grief', focusAffinity: ['grieving_someone', 'pregnancy_loss', 'parent_ageing_or_dying', 'breakup_or_divorce'] },
-  // No dedicated route exists for these states yet — each reuses the closest
-  // existing moment flow rather than creating a dead link.
-  { id: 'anxious', icon: HeartPulse, label: "I'm feeling anxious", to: '/moments/spiralling', focusAffinity: ['mind_wont_switch_off'] },
-  { id: 'overthinking', icon: Brain, label: "I'm overthinking", to: '/moments/spiralling', focusAffinity: ['mind_wont_switch_off'] },
-  { id: 'cant-sleep', icon: MoonStar, label: "I can't sleep", to: '/moments/ground', focusAffinity: ['everything_heavier'] },
-  { id: 'low', icon: CloudRain, label: "I'm feeling low", to: '/moments/grief', focusAffinity: ['everything_heavier', 'not_feeling_like_myself'] },
-  { id: 'numb', icon: Snowflake, label: 'I feel numb', to: '/moments/faraway', focusAffinity: ['not_feeling_like_myself'] },
-  { id: 'lonely', icon: UserRound, label: "I'm lonely", to: '/moments/grief', focusAffinity: ['breakup_or_divorce', 'lost_about_direction'] },
-  { id: 'panicky', icon: Zap, label: 'My body feels panicky', to: '/moments/ground', focusAffinity: ['mind_wont_switch_off'] },
+  // Each of these now has its own dedicated screen, palette and tools.
+  { id: 'anxious', icon: HeartPulse, label: "I'm feeling anxious", to: '/moments/anxious', focusAffinity: ['mind_wont_switch_off'] },
+  { id: 'overthinking', icon: Brain, label: "I'm overthinking", to: '/moments/overthinking', focusAffinity: ['mind_wont_switch_off'] },
+  { id: 'cant-sleep', icon: MoonStar, label: "I can't sleep", to: '/moments/cant-sleep', focusAffinity: ['everything_heavier'], nightFirst: true },
+  { id: 'low', icon: CloudRain, label: "I'm feeling low", to: '/moments/low', focusAffinity: ['everything_heavier', 'not_feeling_like_myself'] },
+  { id: 'numb', icon: Snowflake, label: 'I feel numb', to: '/moments/numb', focusAffinity: ['not_feeling_like_myself'] },
+  { id: 'lonely', icon: UserRound, label: "I'm lonely", to: '/moments/lonely', focusAffinity: ['breakup_or_divorce', 'lost_about_direction'] },
+  { id: 'panicky', icon: Zap, label: 'My body feels panicky', to: '/moments/panicky', focusAffinity: ['mind_wont_switch_off'] },
 ];
 
 function orderForFocus(ids: string[]): Moment[] {
@@ -65,10 +66,16 @@ export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridP
   const excludeSet = new Set(exclude || []);
   // Focus areas set the baseline order; real usage then pulls the moments this
   // person actually reaches for to the front.
-  const moments = sortByUse(
+  const ordered = sortByUse(
     orderForFocus(ids).filter((m) => !excludeSet.has(m.id)),
     (m) => m.id,
   );
+  // Late at night, sleep comes first — it's the state most people are in at 2am.
+  const hour = new Date().getHours();
+  const isNight = hour >= 22 || hour < 5;
+  const moments = isNight
+    ? [...ordered].sort((a, b) => (b.nightFirst ? 1 : 0) - (a.nightFirst ? 1 : 0))
+    : ordered;
   const visible = typeof limit === 'number' ? moments.slice(0, limit) : moments;
 
 

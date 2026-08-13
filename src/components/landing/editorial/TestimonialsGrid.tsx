@@ -8,7 +8,7 @@ export function TestimonialsGrid() {
 
   return (
     <section
-      className="px-6 md:px-12 py-20 md:py-28"
+      className="px-6 md:px-12 py-28 md:py-40"
       style={{ background: 'var(--ll-warm-white)' }}
     >
       <div className="max-w-[1200px] mx-auto">

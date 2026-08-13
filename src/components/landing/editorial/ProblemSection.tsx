@@ -40,7 +40,7 @@ export function ProblemSection() {
 
   return (
     <section
-      className="ll-dark px-6 md:px-12 py-20 md:py-28"
+      className="ll-dark px-6 md:px-12 py-28 md:py-40"
       style={{ background: 'var(--ll-ink)', color: 'var(--ll-cream)' }}
     >
       <div className="max-w-[1100px] mx-auto">

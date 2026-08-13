@@ -31,7 +31,7 @@ export function HowItWorksClient() {
   return (
     <section
       id="how-it-works"
-      className="px-6 md:px-12 py-20 md:py-28"
+      className="px-6 md:px-12 py-28 md:py-40"
       style={{ background: 'var(--ll-cream)' }}
     >
       <div className="max-w-[1100px] mx-auto">
