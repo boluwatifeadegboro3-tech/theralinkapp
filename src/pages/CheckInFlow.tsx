@@ -646,7 +646,8 @@ export default function CheckInFlow() {
 }
 
 // --- Header --------------------------------------------------------------
-function Header({ stepIdx, onExit, onBack }: { stepIdx: number; onExit: () => void; onBack: () => void }) {
+function Header({ stepIdx, path, onExit, onBack }: { stepIdx: number; path?: number[]; onExit: () => void; onBack: () => void }) {
+  const dots = path && path.length ? path : [0, 1, 2, 3, 4];
   return (
     <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
       <button
@@ -658,7 +659,7 @@ function Header({ stepIdx, onExit, onBack }: { stepIdx: number; onExit: () => vo
         <ArrowLeft className="w-5 h-5" />
       </button>
       <div className="flex items-center gap-2">
-        {[0, 1, 2, 3, 4].map((i) => (
+        {dots.map((i) => (
           <span
             key={i}
             className="w-2 h-2 rounded-full transition-colors"
@@ -666,6 +667,7 @@ function Header({ stepIdx, onExit, onBack }: { stepIdx: number; onExit: () => vo
           />
         ))}
       </div>
+
       <button
         onClick={onExit}
         aria-label="Close check in"
