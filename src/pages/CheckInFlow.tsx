@@ -497,31 +497,42 @@ export default function CheckInFlow() {
   };
 
   const advance = async () => {
-    if (stepIdx < 4) {
-      const next = (stepIdx + 1) as StepIdx;
-      if (stepIdx === 0) {
-        const nextAnalysis = analyzeCheckInText(openingAnswer);
-        setAnalysis(nextAnalysis);
-        if (moods.length === 0 && nextAnalysis.moodWords.length > 0) {
-          setMoods(nextAnalysis.moodWords.slice(0, 2));
-        }
-        if (zones.length === 0 && nextAnalysis.bodyZones.length > 0) {
-          setZones(nextAnalysis.bodyZones);
-        }
+    if (stepIdx >= 4) return;
+
+    let nextPath = path;
+    if (stepIdx === 0) {
+      const nextAnalysis = analyzeCheckInText(openingAnswer);
+      setAnalysis(nextAnalysis);
+      if (moods.length === 0 && nextAnalysis.moodWords.length > 0) {
+        setMoods(nextAnalysis.moodWords.slice(0, 2));
       }
-      // When reaching step 5, save first then generate reflection + personalize plan.
-      if (next === 4) {
-        const { id, plan, analysis: a } = await saveCheckIn();
-        setSavedRowId(id);
-        if (plan) setNextPlan(plan);
-        setStepIdx(4);
-        if (id) setActiveCheckInPlan(id);
-        generateReflection(id);
-        if (plan && a) personalizePlan(id, plan, a);
-        return;
+      if (zones.length === 0 && nextAnalysis.bodyZones.length > 0) {
+        setZones(nextAnalysis.bodyZones);
       }
-      setStepIdx(next);
     }
+    if (stepIdx === 1) {
+      // Recompute the path from everything said so far before branching.
+      const combined = analyzeCheckInText([openingAnswer, allMoods.join(' ')].filter(Boolean).join(' '));
+      const d = distressSignal(allMoods, analysis ?? combined);
+      const s = needsSentenceStep(d, analysis ?? combined, openingAnswer);
+      nextPath = [0, 1, ...(d ? [2 as StepIdx] : []), ...(s ? [3 as StepIdx] : []), 4];
+    }
+
+    const pos = nextPath.indexOf(stepIdx);
+    const next = (pos >= 0 ? nextPath[pos + 1] : 4) ?? 4;
+
+    // When reaching the closing step, save first then reflect + personalize.
+    if (next === 4) {
+      const { id, plan, analysis: a } = await saveCheckIn();
+      setSavedRowId(id);
+      if (plan) setNextPlan(plan);
+      setStepIdx(4);
+      if (id) setActiveCheckInPlan(id);
+      generateReflection(id);
+      if (plan && a) personalizePlan(id, plan, a);
+      return;
+    }
+    setStepIdx(next);
   };
 
   const skip = () => {
@@ -542,8 +553,11 @@ export default function CheckInFlow() {
       exit();
       return;
     }
-    setStepIdx((s) => (s - 1) as StepIdx);
+    const pos = path.indexOf(stepIdx);
+    const prev = pos > 0 ? path[pos - 1] : 0;
+    setStepIdx(prev);
   };
+
 
   // --- Render ------------------------------------------------------------
   return (
