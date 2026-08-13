@@ -586,8 +586,10 @@ export default function CheckInFlow() {
               {stepIdx === 1 && (
                 <Step2
                   selected={moods}
+                  words={wordChoices}
                   suggested={analysis?.moodWords ?? []}
                   onToggle={(w) => setMoods((prev) => prev.includes(w) ? prev.filter((x) => x !== w) : prev.length >= 2 ? [prev[1], w] : [...prev, w])}
+
                   showCustom={showCustomMood}
                   setShowCustom={setShowCustomMood}
                   custom={moodCustom}
