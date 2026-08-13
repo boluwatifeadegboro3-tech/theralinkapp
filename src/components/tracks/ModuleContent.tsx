@@ -50,24 +50,59 @@ const timeAnchorLabels: Record<string, string> = {
   anytime: 'Anytime',
 };
 
-// Check if content is in the new lessons format
+/**
+ * Parse stored lesson content. Deliberately tolerant: lessons are authored in
+ * slightly different shapes across tracks (content as a string or as an array of
+ * paragraphs, missing lesson numbers, exercises without a purpose, or no
+ * exercise at all). Anything that has a title and some body text is rendered as
+ * a lesson so raw JSON can never leak into the page.
+ */
 function isLessonsContent(content: string): LessonsContent | null {
+  if (!content || !content.trim().startsWith('{')) return null;
   try {
-    const parsed = JSON.parse(content) as Partial<LessonsContent>;
-    if (Array.isArray(parsed.lessons) && parsed.lessons.length > 0 && parsed.lessons.every((lesson) =>
-      typeof lesson?.number === 'number' &&
-      typeof lesson?.title === 'string' &&
-      typeof lesson?.content === 'string' &&
-      typeof lesson?.exercise?.name === 'string' &&
-      (Array.isArray(lesson.exercise.instructions) || typeof lesson.exercise.instructions === 'string')
-    )) {
-      return parsed as LessonsContent;
-    }
-    return null;
+    const parsed = JSON.parse(content) as { lessons?: unknown };
+    if (!Array.isArray(parsed.lessons) || parsed.lessons.length === 0) return null;
+
+    const toText = (value: unknown): string => {
+      if (typeof value === 'string') return value;
+      if (Array.isArray(value)) return value.map(toText).filter(Boolean).join('\n\n');
+      return '';
+    };
+
+    const lessons: Lesson[] = [];
+    (parsed.lessons as any[]).forEach((raw, index) => {
+      if (!raw || typeof raw !== 'object') return;
+      const title = typeof raw.title === 'string' ? raw.title : '';
+      const body = toText(raw.content ?? raw.body ?? raw.text);
+      if (!title && !body) return;
+
+      const rawExercise = raw.exercise ?? raw.practice;
+      let exercise: Exercise | null = null;
+      if (rawExercise && typeof rawExercise === 'object' && typeof rawExercise.name === 'string') {
+        const instructions = Array.isArray(rawExercise.instructions)
+          ? rawExercise.instructions.map(toText).filter(Boolean)
+          : toText(rawExercise.instructions);
+        exercise = {
+          name: rawExercise.name,
+          purpose: typeof rawExercise.purpose === 'string' ? rawExercise.purpose : undefined,
+          instructions,
+        };
+      }
+
+      lessons.push({
+        number: typeof raw.number === 'number' ? raw.number : index + 1,
+        title: title || `Lesson ${index + 1}`,
+        content: body,
+        exercise,
+      });
+    });
+
+    return lessons.length > 0 ? { format: 'lessons', lessons } : null;
   } catch {
     return null;
   }
 }
+
 
 export function ModuleContent({
   whyThisHappens,
