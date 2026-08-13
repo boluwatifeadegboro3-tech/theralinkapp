@@ -66,10 +66,16 @@ export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridP
   const excludeSet = new Set(exclude || []);
   // Focus areas set the baseline order; real usage then pulls the moments this
   // person actually reaches for to the front.
-  const moments = sortByUse(
+  const ordered = sortByUse(
     orderForFocus(ids).filter((m) => !excludeSet.has(m.id)),
     (m) => m.id,
   );
+  // Late at night, sleep comes first — it's the state most people are in at 2am.
+  const hour = new Date().getHours();
+  const isNight = hour >= 22 || hour < 5;
+  const moments = isNight
+    ? [...ordered].sort((a, b) => (b.nightFirst ? 1 : 0) - (a.nightFirst ? 1 : 0))
+    : ordered;
   const visible = typeof limit === 'number' ? moments.slice(0, limit) : moments;
 
 
