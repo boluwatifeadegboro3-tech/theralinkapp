@@ -23,6 +23,7 @@ import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { formatFeelingTag } from '@/lib/checkin/tagLabels';
+import { cleanAiText } from '@/lib/text/cleanAiText';
 
 export interface JournalEntryRow {
   id: string;
@@ -208,7 +209,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                     minHeight: 60,
                   }}
                 >
-                  {entry.reflection || entry.reflection_text || <span className="italic" style={{ color: '#9e9889' }}>No note on this entry.</span>}
+                  {cleanAiText(entry.reflection || entry.reflection_text) || <span className="italic" style={{ color: '#9e9889' }}>No note on this entry.</span>}
                 </div>
               </div>
 
@@ -285,7 +286,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
 
             {entry.reflection_text ? (
               <p className="text-sm text-foreground/90 whitespace-pre-wrap leading-relaxed">
-                {entry.reflection_text}
+                {cleanAiText(entry.reflection_text)}
               </p>
             ) : (
               <p className="text-sm text-muted-foreground italic">No written reflection on this entry.</p>

@@ -3,6 +3,7 @@ import { format } from 'date-fns';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { EntryDetailDialog, type JournalEntryRow } from './EntryDetailDialog';
+import { cleanAiText } from '@/lib/text/cleanAiText';
 
 const MOOD_EMOJIS: Record<number, string> = {
   1: '😢', 2: '😞', 3: '😔', 4: '😐', 5: '🙂',
@@ -80,7 +81,7 @@ export function JournalEntry({ checkIn }: JournalEntryProps) {
 
               {checkIn.reflection_text && (
                 <p className="text-sm text-foreground leading-relaxed line-clamp-3">
-                  {checkIn.reflection_text}
+                  {cleanAiText(checkIn.reflection_text)}
                 </p>
               )}
             </div>
