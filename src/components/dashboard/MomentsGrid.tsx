@@ -22,6 +22,8 @@ interface Moment {
   to: string;
   /** Focus-area ids that should pin this moment to the top. */
   focusAffinity?: string[];
+  /** Floats to the top of the grid late at night. */
+  nightFirst?: boolean;
 }
 
 const MOMENTS: Moment[] = [
