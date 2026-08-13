@@ -289,11 +289,19 @@ export default function CheckIn() {
         energy_level_int: energyLevel,
       };
 
-      const { data: inserted, error } = await supabase
-        .from('check_ins')
-        .insert(payload as any)
-        .select('id')
-        .single();
+      const { data: inserted, error } = entryId
+        ? await supabase
+            .from('check_ins')
+            .update(payload as any)
+            .eq('id', entryId)
+            .eq('user_id', user.id)
+            .select('id')
+            .single()
+        : await supabase
+            .from('check_ins')
+            .insert(payload as any)
+            .select('id')
+            .single();
       if (error) throw error;
 
       if (riskTerms.length > 0) {
