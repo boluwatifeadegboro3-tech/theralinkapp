@@ -313,6 +313,24 @@ export default function CheckInFlow() {
   const allMoods = useMemo(() => (moodCustom.trim() ? [...moods, moodCustom.trim()] : moods), [moods, moodCustom]);
   const step4Stem = useMemo(() => sentenceStem(allMoods, analysis), [allMoods, analysis]);
 
+  // Adaptive path: steps 0, 1 and 4 always run. Step 2 (body) only when the
+  // answers so far read as distress; step 3 (sentence stem) only when more
+  // reflection would add something.
+  const distressed = useMemo(() => distressSignal(allMoods, analysis), [allMoods, analysis]);
+  const wantsSentence = useMemo(
+    () => needsSentenceStep(distressed, analysis, openingAnswer),
+    [distressed, analysis, openingAnswer],
+  );
+  const path = useMemo<StepIdx[]>(() => {
+    const steps: StepIdx[] = [0, 1];
+    if (distressed) steps.push(2);
+    if (wantsSentence) steps.push(3);
+    steps.push(4);
+    return steps;
+  }, [distressed, wantsSentence]);
+  const wordChoices = useMemo(() => moodWordsFor(analysis), [analysis]);
+
+
   // Save check-in (when reaching step 5)
   const saveCheckIn = async () => {
     if (!user) return { id: null as string | null, plan: null as NextStepsPlan | null, analysis: null as CheckInAnalysis | null };
