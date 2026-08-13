@@ -44,7 +44,7 @@ function Tick() {
 export function ExistingClientsSection() {
   return (
     <section
-      className="px-6 md:px-12 py-16 md:py-24"
+      className="px-6 md:px-12 py-24 md:py-36"
       style={{ background: 'var(--ll-warm-white)' }}
     >
       <div className="max-w-[860px] mx-auto">
@@ -80,7 +80,7 @@ export function ExistingClientsSection() {
 export function DiscoverabilitySection() {
   return (
     <section
-      className="px-6 md:px-12 py-16 md:py-24"
+      className="px-6 md:px-12 py-24 md:py-36"
       style={{ background: 'var(--ll-cream)' }}
     >
       <div className="max-w-[860px] mx-auto">
@@ -120,7 +120,7 @@ export function TherapistHowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="px-6 md:px-12 py-16 md:py-24"
+      className="px-6 md:px-12 py-24 md:py-36"
       style={{ background: 'var(--ll-warm-white)' }}
     >
       <div className="max-w-[860px] mx-auto">
@@ -163,7 +163,7 @@ export function TherapistHowItWorks() {
 export function InternationalBand() {
   return (
     <section
-      className="px-6 md:px-12 py-16 md:py-20 text-center"
+      className="px-6 md:px-12 py-24 md:py-32 text-center"
       style={{ background: 'var(--ll-sage)' }}
     >
       <div className="max-w-[720px] mx-auto">

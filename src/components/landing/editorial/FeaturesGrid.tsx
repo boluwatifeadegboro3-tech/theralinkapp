@@ -34,7 +34,7 @@ export function FeaturesGrid() {
   return (
     <section
       id="features"
-      className="px-6 md:px-12 py-16 md:py-24"
+      className="px-6 md:px-12 py-24 md:py-36"
       style={{ background: 'var(--ll-cream)' }}
     >
       <div className="max-w-[1200px] mx-auto">
