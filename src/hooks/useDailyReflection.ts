@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
+import { cleanAiText } from "@/lib/text/cleanAiText";
 
 const FALLBACK = "Whatever today holds, showing up for yourself in small ways is enough.";
 
@@ -26,7 +27,7 @@ export function useDailyReflection() {
         try {
           const cached = localStorage.getItem(key);
           if (cached) {
-            setReflection(cached);
+            setReflection(cleanAiText(cached) || FALLBACK);
             setLoading(false);
             return;
           }
@@ -46,7 +47,7 @@ export function useDailyReflection() {
             ? (data as any).reflection
             : undefined;
         const next = text && text.trim().length > 0 ? text.trim() : FALLBACK;
-        setReflection(next);
+        setReflection(cleanAiText(next) || FALLBACK);
         try {
           localStorage.setItem(key, next);
         } catch {
