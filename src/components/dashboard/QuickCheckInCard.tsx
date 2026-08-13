@@ -35,6 +35,10 @@ export function QuickCheckInCard() {
   const [draft, setDraft] = useState('');
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [todayId, setTodayId] = useState<string | null>(null);
+  const [todayMood, setTodayMood] = useState<number | null>(null);
+  const [todayTags, setTodayTags] = useState<string[]>([]);
+  const [checking, setChecking] = useState(true);
 
   // The user's own topics are remembered and shown first next time.
   useEffect(() => {
@@ -43,6 +47,34 @@ export function QuickCheckInCard() {
       if (raw) setCustom(JSON.parse(raw).slice(0, 12));
     } catch { /* ignore */ }
   }, []);
+
+  // A check-in already logged today keeps the card in its "logged" state for
+  // the rest of the day, even across refreshes and navigation.
+  useEffect(() => {
+    if (!user) { setChecking(false); return; }
+    let cancelled = false;
+    (async () => {
+      const start = new Date();
+      start.setHours(0, 0, 0, 0);
+      const { data } = await supabase
+        .from('check_ins')
+        .select('id, mood_int, feeling_tags, created_at')
+        .eq('user_id', user.id)
+        .gte('created_at', start.toISOString())
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (cancelled) return;
+      if (data) {
+        setTodayId((data as any).id);
+        setTodayMood((data as any).mood_int ?? null);
+        setTodayTags(Array.isArray((data as any).feeling_tags) ? (data as any).feeling_tags : []);
+        setSaved(true);
+      }
+      setChecking(false);
+    })();
+    return () => { cancelled = true; };
+  }, [user?.id]);
 
   const persistCustom = (next: string[]) => {
     setCustom(next);
