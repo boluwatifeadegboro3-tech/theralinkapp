@@ -902,9 +902,10 @@ function Step1({ question, value, onChange, onVoiceFilled, onContinue }: {
 
 // --- Step 2 --------------------------------------------------------------
 function Step2({
-  selected, suggested, onToggle, showCustom, setShowCustom, custom, setCustom, onContinue,
+  selected, words, suggested, onToggle, showCustom, setShowCustom, custom, setCustom, onContinue,
 }: {
   selected: string[];
+  words?: string[];
   suggested?: string[];
   onToggle: (w: string) => void;
   showCustom: boolean;
@@ -914,6 +915,7 @@ function Step2({
   onContinue: () => void;
 }) {
   const canContinue = selected.length > 0 || custom.trim().length > 0;
+  const options = words && words.length ? words : MOOD_WORDS;
   return (
     <div className="space-y-8 text-center">
       <h1 className="italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 22 }}>
@@ -923,7 +925,8 @@ function Step2({
         Pick one or two. You can change anything Theralink suggested.
       </p>
       <div className="flex flex-wrap justify-center gap-2">
-        {MOOD_WORDS.map((w) => {
+        {options.map((w) => {
+
           const isOn = selected.includes(w);
           const isSuggested = suggested?.includes(w);
           return (
