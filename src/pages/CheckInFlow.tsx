@@ -994,7 +994,7 @@ function Step3({ selected, onToggle, onContinue }: {
   return (
     <div className="space-y-8 text-center">
       <h1 className="italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 22 }}>
-        Where are you feeling it today?
+        Where do you notice this feeling in your body?
       </h1>
 
       <div className="flex justify-center">
