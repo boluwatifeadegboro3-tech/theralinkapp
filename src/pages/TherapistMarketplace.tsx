@@ -115,6 +115,11 @@ function Card({
             <p className="text-[12px] mt-0.5" style={{ color: INK_SOFT }}>
               {[t.public_modality, t.public_region].filter(Boolean).join(' · ') || 'Therapist'}
             </p>
+            {t.lgbtq_affirming && (
+              <div className="mt-1.5">
+                <LgbtqAffirmingBadge compact />
+              </div>
+            )}
             {tags.length > 0 && (
               <div className="flex flex-wrap gap-1.5 mt-2">
                 {tags.map((tg) => <Tag key={tg} label={tg} />)}
