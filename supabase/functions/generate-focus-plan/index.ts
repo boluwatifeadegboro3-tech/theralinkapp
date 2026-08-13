@@ -737,7 +737,11 @@ Deno.serve(async (req) => {
       const bands = pickSlotBands(slot);
       const inBand = library.filter((a) => !dayPickIds.has(a.id) && a.time_bands.some((b) => bands.includes(b)));
       const anyBand = library.filter((a) => !dayPickIds.has(a.id) && (a.time_bands.length === 0 || a.time_bands.includes("any")));
-      const pool = inBand.length > 0 ? inBand : (anyBand.length > 0 ? anyBand : library.filter((a) => !dayPickIds.has(a.id)));
+      const basePool = inBand.length > 0 ? inBand : (anyBand.length > 0 ? anyBand : library.filter((a) => !dayPickIds.has(a.id)));
+      // "tonight" is always evaluated as a night slot; other slots follow the
+      // user's actual local hour so nothing daylight-only lands after dark.
+      const slotHour = slot === "tonight" ? 22 : signals.hour;
+      const pool = filterForHour(basePool, slotHour);
       const scored = pool
         .map((a) => ({ a, score: scoreAction(a, concernSignals, slot, seenIds, skipCountByCat) }))
         .filter((x) => Number.isFinite(x.score))
