@@ -112,14 +112,18 @@ export function QuickCheckInCard() {
     if (!user || mood === null) return;
     setSaving(true);
     try {
-      const { error } = await supabase.from('check_ins').insert({
+      const normalised = tags.map((t) => t.toLowerCase().replace(/\s+/g, '_'));
+      const { data, error } = await supabase.from('check_ins').insert({
         user_id: user.id,
         mode: 'quick',
         mood_int: mood,
         stress_int: Math.max(1, Math.min(10, 11 - mood)),
-        feeling_tags: tags.map((t) => t.toLowerCase().replace(/\s+/g, '_')),
-      } as any);
+        feeling_tags: normalised,
+      } as any).select('id').single();
       if (error) throw error;
+      setTodayId((data as any)?.id ?? null);
+      setTodayMood(mood);
+      setTodayTags(normalised);
       setSaved(true);
       try {
         window.dispatchEvent(new CustomEvent('theralink:check-in-saved'));
