@@ -277,7 +277,7 @@ export function ModuleContent({
           Why this happens
         </h3>
         <div className="prose prose-sm max-w-none">
-          <p className="text-foreground leading-relaxed">{whyThisHappens}</p>
+          <p className="text-foreground leading-relaxed whitespace-pre-line">{readableWhy}</p>
         </div>
       </section>
 
