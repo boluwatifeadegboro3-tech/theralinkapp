@@ -201,8 +201,8 @@ export default function Dashboard() {
             </>
           }
         >
-          <div className="w-full px-5 md:px-10 lg:px-0 pt-3 pb-4 md:pb-8 max-w-3xl xl:max-w-none">
-            <div className="space-y-5 min-w-0">
+          <div className="w-full px-5 md:px-10 lg:px-0 pt-4 pb-8 md:pb-12 max-w-3xl xl:max-w-none">
+            <div className="space-y-6 min-w-0">
               <PageErrorBoundary>
                 <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
                 <PrivacyNote className="mt-2" />
@@ -213,7 +213,7 @@ export default function Dashboard() {
               </PageErrorBoundary>
 
 
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
                 <PageErrorBoundary>
                   <IntelligenceCard hasRiskFlag={hasRiskFlag} />
@@ -259,7 +259,7 @@ export default function Dashboard() {
                 <MyTherapistCard />
               </PageErrorBoundary>
 
-              <div className="space-y-2">
+              <div className="space-y-3">
                 <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you're in crisis</p>
                 <PageErrorBoundary>
                   <EmergencyRegulationButton variant="inline" />
