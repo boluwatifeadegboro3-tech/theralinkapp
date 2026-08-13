@@ -15,7 +15,8 @@ interface LessonCardProps {
   number: number;
   title: string;
   content: string;
-  exercise: Exercise;
+  /** Some lessons are prose only — the exercise box is skipped when absent. */
+  exercise?: Exercise | null;
 }
 
 export function LessonCard({ number, title, content, exercise }: LessonCardProps) {
@@ -33,13 +34,19 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
   }, [error, toast]);
 
   // Normalize instructions to array
-  const normalizedInstructions = Array.isArray(exercise.instructions)
-    ? exercise.instructions
-    : exercise.instructions.split(/\\n|\n/).filter(line => line.trim());
+  const normalizedInstructions = Array.isArray(exercise?.instructions)
+    ? exercise!.instructions as string[]
+    : typeof exercise?.instructions === 'string'
+      ? exercise.instructions.split(/\\n|\n/).filter(line => line.trim())
+      : [];
 
   const getTextToRead = () => {
-    return `Lesson ${number}. ${title}. ${content}. Exercise: ${exercise.name}. ${exercise.purpose ? `Purpose: ${exercise.purpose}. ` : ''}${normalizedInstructions.join('. ')}`;
+    const exerciseText = exercise
+      ? ` Exercise: ${exercise.name}. ${exercise.purpose ? `Purpose: ${exercise.purpose}. ` : ''}${normalizedInstructions.join('. ')}`
+      : '';
+    return `Lesson ${number}. ${title}. ${content}.${exerciseText}`;
   };
+
 
   const handleAudioToggle = async () => {
     if (isLoading) return;
