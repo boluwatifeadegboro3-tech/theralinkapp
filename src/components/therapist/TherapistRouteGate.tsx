@@ -1,4 +1,4 @@
-import { ReactNode, useEffect, useState } from 'react';
+import { ReactNode, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -24,11 +24,18 @@ import { SplashScreen } from '@/components/SplashScreen';
  * This is the single source of truth — child routes should NOT re-check
  * application status or navigate on mount. That eliminates the client-dashboard
  * flash during therapist onboarding.
+ *
+ * Resilience: opening the console straight from an email is a cold start, and if
+ * auth, role or the application lookup never resolves the gate used to sit on the
+ * loader forever. A watchdog retries once and then sends the user somewhere
+ * useful instead of leaving them stuck.
  */
 export function TherapistRouteGate({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const { user, profile, userRole, loading: authLoading } = useAuth();
   const [resolved, setResolved] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const settled = useRef(false);
 
   useEffect(() => {
     if (authLoading) return;
@@ -39,10 +46,11 @@ export function TherapistRouteGate({ children }: { children: ReactNode }) {
     let cancelled = false;
     (async () => {
       if (userRole !== 'therapist' && userRole !== 'admin') {
+        settled.current = true;
         navigate('/dashboard', { replace: true });
         return;
       }
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('therapist_applications')
         .select('status')
         .eq('user_id', user.id)
@@ -51,7 +59,10 @@ export function TherapistRouteGate({ children }: { children: ReactNode }) {
         .maybeSingle();
       if (cancelled) return;
 
+      if (error) return; // watchdog below retries / redirects
+
       const status = data?.status;
+      settled.current = true;
       if (!status) { navigate('/become-therapist', { replace: true }); return; }
       if (status === 'pending' || status === 'rejected') {
         navigate('/therapist-pending', { replace: true });
@@ -66,7 +77,21 @@ export function TherapistRouteGate({ children }: { children: ReactNode }) {
       }
     })();
     return () => { cancelled = true; };
-  }, [user, profile, userRole, authLoading, navigate]);
+  }, [user, profile, userRole, authLoading, navigate, attempt]);
+
+  // Watchdog: never leave the console stuck on the loading screen.
+  useEffect(() => {
+    if (resolved) return;
+    const timer = window.setTimeout(() => {
+      if (settled.current || resolved) return;
+      if (attempt === 0) {
+        setAttempt(1); // one retry
+        return;
+      }
+      navigate(user ? '/therapist-pending' : '/auth', { replace: true });
+    }, attempt === 0 ? 6000 : 6000);
+    return () => window.clearTimeout(timer);
+  }, [attempt, resolved, navigate, user]);
 
   if (!resolved) return <SplashScreen />;
   return <>{children}</>;
