@@ -453,7 +453,7 @@ export default function CheckInFlow() {
         },
       });
       if (!error && (data as any)?.reflection) {
-        const r = (data as any).reflection as string;
+        const r = cleanAiText((data as any).reflection);
         setReflection(r);
         if (rowId) {
           await supabase.from('check_ins').update({ reflection: r, reflection_text: r }).eq('id', rowId);
