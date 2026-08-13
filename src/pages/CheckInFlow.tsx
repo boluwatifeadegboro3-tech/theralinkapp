@@ -9,6 +9,8 @@ import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { buildNextStepsPlan, type NextStepsPlan, type NextStep } from '@/lib/checkin/nextSteps';
+import { cleanAiText } from '@/lib/text/cleanAiText';
+
 
 // --- Design tokens (cream/forest/sage) -----------------------------------
 const CREAM = '#f7f4ef';
@@ -25,6 +27,50 @@ const MOOD_WORDS = [
   'settled', 'heavy', 'anxious', 'flat', 'okay',
   'tired', 'lighter', 'raw', 'restless', 'grateful',
 ];
+
+// Words that signal distress vs. steadiness. Used to decide whether the
+// body-location and sentence-stem steps are worth asking.
+const DISTRESS_WORDS = [
+  'anxious', 'overwhelmed', 'heavy', 'restless', 'raw', 'exhausted', 'tense',
+  'low', 'numb', 'angry', 'flat', 'tired', 'panicky', 'stressed', 'sad',
+];
+const STEADY_WORDS = [
+  'grateful', 'settled', 'okay', 'lighter', 'happy', 'content', 'calm', 'steady', 'hopeful',
+];
+
+const BASE_WORDS = ['okay', 'settled', 'tired', 'heavy', 'lighter'];
+const WORD_SETS: Record<string, string[]> = {
+  anxious: ['anxious', 'restless', 'tense', 'on edge', 'wired'],
+  low: ['heavy', 'low', 'flat', 'numb', 'raw'],
+  angry: ['angry', 'frustrated', 'irritable', 'raw'],
+  tired: ['tired', 'exhausted', 'flat', 'drained'],
+  positive: ['lighter', 'grateful', 'settled', 'content', 'hopeful'],
+  mixed: ['mixed', 'unsure', 'restless', 'okay'],
+};
+
+/** Words offered on step 2, shaped by what the person wrote on step 1. */
+function moodWordsFor(analysis: CheckInAnalysis | null): string[] {
+  const toned = analysis ? (WORD_SETS[analysis.tone] ?? []) : [];
+  const suggested = analysis?.moodWords ?? [];
+  return unique([...suggested, ...toned, ...BASE_WORDS, ...MOOD_WORDS]).slice(0, 12);
+}
+
+/** True when the answers so far read as emotional or physical distress. */
+function distressSignal(words: string[], analysis: CheckInAnalysis | null): boolean {
+  const lower = words.map((w) => w.toLowerCase().trim());
+  if (lower.some((w) => DISTRESS_WORDS.some((d) => w.includes(d)))) return true;
+  if (lower.some((w) => STEADY_WORDS.some((s) => w.includes(s)))) return false;
+  if (!analysis) return false;
+  return ['anxious', 'low', 'angry', 'tired'].includes(analysis.tone);
+}
+
+/** The sentence stem is only worth asking when there is something to unpack. */
+function needsSentenceStep(distressed: boolean, analysis: CheckInAnalysis | null, openingText: string): boolean {
+  if (distressed) return true;
+  if (analysis?.tone === 'mixed') return true;
+  return openingText.trim().length < 60;
+}
+
 
 // --- Body zones ----------------------------------------------------------
 const BODY_ZONES = [
@@ -267,6 +313,24 @@ export default function CheckInFlow() {
   const allMoods = useMemo(() => (moodCustom.trim() ? [...moods, moodCustom.trim()] : moods), [moods, moodCustom]);
   const step4Stem = useMemo(() => sentenceStem(allMoods, analysis), [allMoods, analysis]);
 
+  // Adaptive path: steps 0, 1 and 4 always run. Step 2 (body) only when the
+  // answers so far read as distress; step 3 (sentence stem) only when more
+  // reflection would add something.
+  const distressed = useMemo(() => distressSignal(allMoods, analysis), [allMoods, analysis]);
+  const wantsSentence = useMemo(
+    () => needsSentenceStep(distressed, analysis, openingAnswer),
+    [distressed, analysis, openingAnswer],
+  );
+  const path = useMemo<StepIdx[]>(() => {
+    const steps: StepIdx[] = [0, 1];
+    if (distressed) steps.push(2);
+    if (wantsSentence) steps.push(3);
+    steps.push(4);
+    return steps;
+  }, [distressed, wantsSentence]);
+  const wordChoices = useMemo(() => moodWordsFor(analysis), [analysis]);
+
+
   // Save check-in (when reaching step 5)
   const saveCheckIn = async () => {
     if (!user) return { id: null as string | null, plan: null as NextStepsPlan | null, analysis: null as CheckInAnalysis | null };
@@ -378,8 +442,9 @@ export default function CheckInFlow() {
       setSavedRowId(data.id);
       const ns: any = (data as any).next_steps;
       if (ns?.steps?.length) setNextPlan(ns as NextStepsPlan);
-      const r = (data as any).reflection || (data as any).reflection_text || '';
+      const r = cleanAiText((data as any).reflection || (data as any).reflection_text || '');
       if (r) setReflection(r);
+
       else setReflection(fallbackReflection());
       setStepIdx(4);
       setActiveCheckInPlan(data.id);
@@ -406,7 +471,7 @@ export default function CheckInFlow() {
         },
       });
       if (!error && (data as any)?.reflection) {
-        const r = (data as any).reflection as string;
+        const r = cleanAiText((data as any).reflection);
         setReflection(r);
         if (rowId) {
           await supabase.from('check_ins').update({ reflection: r, reflection_text: r }).eq('id', rowId);
@@ -432,31 +497,42 @@ export default function CheckInFlow() {
   };
 
   const advance = async () => {
-    if (stepIdx < 4) {
-      const next = (stepIdx + 1) as StepIdx;
-      if (stepIdx === 0) {
-        const nextAnalysis = analyzeCheckInText(openingAnswer);
-        setAnalysis(nextAnalysis);
-        if (moods.length === 0 && nextAnalysis.moodWords.length > 0) {
-          setMoods(nextAnalysis.moodWords.slice(0, 2));
-        }
-        if (zones.length === 0 && nextAnalysis.bodyZones.length > 0) {
-          setZones(nextAnalysis.bodyZones);
-        }
+    if (stepIdx >= 4) return;
+
+    let nextPath = path;
+    if (stepIdx === 0) {
+      const nextAnalysis = analyzeCheckInText(openingAnswer);
+      setAnalysis(nextAnalysis);
+      if (moods.length === 0 && nextAnalysis.moodWords.length > 0) {
+        setMoods(nextAnalysis.moodWords.slice(0, 2));
       }
-      // When reaching step 5, save first then generate reflection + personalize plan.
-      if (next === 4) {
-        const { id, plan, analysis: a } = await saveCheckIn();
-        setSavedRowId(id);
-        if (plan) setNextPlan(plan);
-        setStepIdx(4);
-        if (id) setActiveCheckInPlan(id);
-        generateReflection(id);
-        if (plan && a) personalizePlan(id, plan, a);
-        return;
+      if (zones.length === 0 && nextAnalysis.bodyZones.length > 0) {
+        setZones(nextAnalysis.bodyZones);
       }
-      setStepIdx(next);
     }
+    if (stepIdx === 1) {
+      // Recompute the path from everything said so far before branching.
+      const combined = analyzeCheckInText([openingAnswer, allMoods.join(' ')].filter(Boolean).join(' '));
+      const d = distressSignal(allMoods, analysis ?? combined);
+      const s = needsSentenceStep(d, analysis ?? combined, openingAnswer);
+      nextPath = [0, 1, ...(d ? [2 as StepIdx] : []), ...(s ? [3 as StepIdx] : []), 4];
+    }
+
+    const pos = nextPath.indexOf(stepIdx);
+    const next = (pos >= 0 ? nextPath[pos + 1] : 4) ?? 4;
+
+    // When reaching the closing step, save first then reflect + personalize.
+    if (next === 4) {
+      const { id, plan, analysis: a } = await saveCheckIn();
+      setSavedRowId(id);
+      if (plan) setNextPlan(plan);
+      setStepIdx(4);
+      if (id) setActiveCheckInPlan(id);
+      generateReflection(id);
+      if (plan && a) personalizePlan(id, plan, a);
+      return;
+    }
+    setStepIdx(next);
   };
 
   const skip = () => {
@@ -477,13 +553,16 @@ export default function CheckInFlow() {
       exit();
       return;
     }
-    setStepIdx((s) => (s - 1) as StepIdx);
+    const pos = path.indexOf(stepIdx);
+    const prev = pos > 0 ? path[pos - 1] : 0;
+    setStepIdx(prev);
   };
+
 
   // --- Render ------------------------------------------------------------
   return (
     <div className="min-h-screen flex flex-col" style={{ background: CREAM, color: INK }}>
-      <Header stepIdx={stepIdx} onExit={exit} onBack={back} />
+      <Header stepIdx={stepIdx} path={path} onExit={exit} onBack={back} />
 
       <main className="flex-1 flex items-center justify-center px-6 pb-12">
         <div className="w-full max-w-xl">
@@ -507,8 +586,10 @@ export default function CheckInFlow() {
               {stepIdx === 1 && (
                 <Step2
                   selected={moods}
+                  words={wordChoices}
                   suggested={analysis?.moodWords ?? []}
                   onToggle={(w) => setMoods((prev) => prev.includes(w) ? prev.filter((x) => x !== w) : prev.length >= 2 ? [prev[1], w] : [...prev, w])}
+
                   showCustom={showCustomMood}
                   setShowCustom={setShowCustomMood}
                   custom={moodCustom}
@@ -565,7 +646,8 @@ export default function CheckInFlow() {
 }
 
 // --- Header --------------------------------------------------------------
-function Header({ stepIdx, onExit, onBack }: { stepIdx: number; onExit: () => void; onBack: () => void }) {
+function Header({ stepIdx, path, onExit, onBack }: { stepIdx: number; path?: number[]; onExit: () => void; onBack: () => void }) {
+  const dots = path && path.length ? path : [0, 1, 2, 3, 4];
   return (
     <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
       <button
@@ -577,7 +659,7 @@ function Header({ stepIdx, onExit, onBack }: { stepIdx: number; onExit: () => vo
         <ArrowLeft className="w-5 h-5" />
       </button>
       <div className="flex items-center gap-2">
-        {[0, 1, 2, 3, 4].map((i) => (
+        {dots.map((i) => (
           <span
             key={i}
             className="w-2 h-2 rounded-full transition-colors"
@@ -585,6 +667,7 @@ function Header({ stepIdx, onExit, onBack }: { stepIdx: number; onExit: () => vo
           />
         ))}
       </div>
+
       <button
         onClick={onExit}
         aria-label="Close check in"
@@ -819,9 +902,10 @@ function Step1({ question, value, onChange, onVoiceFilled, onContinue }: {
 
 // --- Step 2 --------------------------------------------------------------
 function Step2({
-  selected, suggested, onToggle, showCustom, setShowCustom, custom, setCustom, onContinue,
+  selected, words, suggested, onToggle, showCustom, setShowCustom, custom, setCustom, onContinue,
 }: {
   selected: string[];
+  words?: string[];
   suggested?: string[];
   onToggle: (w: string) => void;
   showCustom: boolean;
@@ -831,6 +915,7 @@ function Step2({
   onContinue: () => void;
 }) {
   const canContinue = selected.length > 0 || custom.trim().length > 0;
+  const options = words && words.length ? words : MOOD_WORDS;
   return (
     <div className="space-y-8 text-center">
       <h1 className="italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 22 }}>
@@ -840,7 +925,8 @@ function Step2({
         Pick one or two. You can change anything Theralink suggested.
       </p>
       <div className="flex flex-wrap justify-center gap-2">
-        {MOOD_WORDS.map((w) => {
+        {options.map((w) => {
+
           const isOn = selected.includes(w);
           const isSuggested = suggested?.includes(w);
           return (
@@ -908,7 +994,7 @@ function Step3({ selected, onToggle, onContinue }: {
   return (
     <div className="space-y-8 text-center">
       <h1 className="italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 22 }}>
-        Where are you feeling it today?
+        Where do you notice this feeling in your body?
       </h1>
 
       <div className="flex justify-center">

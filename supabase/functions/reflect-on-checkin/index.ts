@@ -19,6 +19,19 @@ interface Body {
   life_context?: string[];
 }
 
+/** Strips HTML tags and markdown emphasis the model sometimes adds. */
+function stripMarkup(input: string): string {
+  return input
+    .replace(/```[a-zA-Z]*\n?/g, "")
+    .replace(/`/g, "")
+    .replace(/<\/?[a-zA-Z][^>]*>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/\*\*|__/g, "")
+    .replace(/(^|\s)[*_]([^*_\n]+)[*_](?=\s|$|[.,!?])/g, "$1$2")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
+}
+
 const cap = (s: unknown, n: number) => (typeof s === "string" ? s.slice(0, n) : "");
 const capArr = (a: unknown, itemMax: number, listMax: number) =>
   Array.isArray(a) ? a.slice(0, listMax).map((x) => cap(x, itemMax)).filter(Boolean) : [];
@@ -101,7 +114,8 @@ Deno.serve(async (req) => {
     const system = `You are Theralink reflecting back to the user what they just shared in a daily check-in.
 RULES (strict):
 - 2 to 3 sentences. Never more. Under 60 words total.
-- Cormorant Garamond italic style. quiet, plain, grounded English. No clinical jargon.
+- Plain text ONLY. Never output HTML tags (no <i>, <em>, <b>, <p>), markdown, asterisks, underscores or backticks. Styling is handled by the app.
+- Quiet, plain, grounded English. No clinical jargon.
 - Mirror what they actually said. Reference their mood words, body sensations, and the one-sentence answer specifically.
 - Acknowledge their life_context if relevant, but do NOT diagnose, fix, or offer advice.
 - Second person. Warm. Never cheerful. Never "I" or "we".
@@ -146,7 +160,7 @@ Write the reflection now. JSON only.`;
     const content = jsonResp?.choices?.[0]?.message?.content;
     let parsed: any = null;
     try { parsed = typeof content === "string" ? JSON.parse(content) : content; } catch { /* ignore */ }
-    const text = typeof parsed?.reflection === "string" ? parsed.reflection.trim() : "";
+    const text = typeof parsed?.reflection === "string" ? stripMarkup(parsed.reflection) : "";
     return new Response(JSON.stringify({ reflection: text || fallback(body) }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });

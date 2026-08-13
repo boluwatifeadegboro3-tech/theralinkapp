@@ -8,6 +8,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { EntryDetailDialog, type JournalEntryRow } from '@/components/journal';
+import { cleanAiText } from '@/lib/text/cleanAiText';
 
 interface CheckIn {
   id: string;
@@ -318,7 +319,7 @@ export default function Journal() {
                       margin: 0,
                     }}
                   >
-                    {entry.reflection_text}
+                    {cleanAiText(entry.reflection_text)}
                   </p>
                 )}
               </button>
