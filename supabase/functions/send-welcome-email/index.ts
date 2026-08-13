@@ -64,12 +64,22 @@ serve(async (req) => {
     }
     const email = authUser.user.email;
 
-    // Optional role from caller (client|therapist). Never trusted for identity, only for copy branching.
+    // Resolve the role server-side from user_roles. The caller hint is only a
+    // fallback for brand-new signups whose role row has not landed yet.
     let role: 'client' | 'therapist' = 'client';
-    try {
-      const body = await req.json().catch(() => ({} as any));
-      if (body?.role === 'therapist') role = 'therapist';
-    } catch { /* ignore */ }
+    const { data: roleRows } = await adminClient
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', userId);
+    if ((roleRows ?? []).some((r: { role: string }) => r.role === 'therapist')) {
+      role = 'therapist';
+    } else {
+      try {
+        const body = await req.json().catch(() => ({} as any));
+        if (body?.role === 'therapist') role = 'therapist';
+      } catch { /* ignore */ }
+    }
+
 
     const { data: profile } = await adminClient
       .from('profiles')
