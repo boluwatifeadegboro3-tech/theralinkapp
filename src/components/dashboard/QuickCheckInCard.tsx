@@ -206,8 +206,20 @@ export function QuickCheckInCard() {
         ))}
       </div>
 
+      {/* Everything below stays folded until a mood is chosen. */}
+      <AnimatePresence initial={false}>
+        {mood !== null && (
+      <motion.div
+        key="rest"
+        initial={{ opacity: 0, height: 0 }}
+        animate={{ opacity: 1, height: 'auto' }}
+        exit={{ opacity: 0, height: 0 }}
+        transition={{ duration: 0.32, ease: [0.22, 0.61, 0.36, 1] }}
+        style={{ overflow: 'hidden' }}
+      >
       {/* 2. Topics */}
       <div className="mt-6 pt-4 border-t border-card-border/70">
+
         <div className="flex items-baseline justify-between gap-3">
           <p className="text-[13px] font-medium" style={{ color: INK }}>What's on your mind?</p>
           <span className="text-[11.5px]" style={{ color: INK_SOFT }}>Optional</span>
