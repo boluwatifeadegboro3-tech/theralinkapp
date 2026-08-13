@@ -562,7 +562,7 @@ export default function CheckInFlow() {
   // --- Render ------------------------------------------------------------
   return (
     <div className="min-h-screen flex flex-col" style={{ background: CREAM, color: INK }}>
-      <Header stepIdx={stepIdx} onExit={exit} onBack={back} />
+      <Header stepIdx={stepIdx} path={path} onExit={exit} onBack={back} />
 
       <main className="flex-1 flex items-center justify-center px-6 pb-12">
         <div className="w-full max-w-xl">
