@@ -216,6 +216,16 @@ export function ModuleContent({
   // Legacy format: Education + Solution structure
   const TimeIcon = timeAnchorIcons[timeAnchor] || Zap;
 
+  // Safety net: never print raw stored data. If the text still looks like
+  // structured content, pull out whatever readable prose it holds.
+  const readableWhy = (() => {
+    const raw = (whyThisHappens ?? '').trim();
+    if (!raw.startsWith('{') && !raw.startsWith('[')) return raw;
+    const prose = raw.match(/"(?:content|text|body)"\s*:\s*"([^"]{20,})"/)?.[1];
+    return prose ? prose.replace(/\\n/g, '\n') : '';
+  })();
+
+
   const getTextToRead = () => {
     return `Why this happens. ${whyThisHappens}. What to do. ${todaysAction}. ${lowEnergyOption ? `If today feels heavy, this still counts: ${lowEnergyOption}` : ''}`;
   };
