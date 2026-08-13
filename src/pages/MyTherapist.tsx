@@ -17,6 +17,8 @@ import { ChatDrawer, VideoSessionCard } from '@/components/communication';
 import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { useToast } from '@/hooks/use-toast';
 import { SessionSlotPicker } from '@/components/therapist/SessionSlotPicker';
+import { RateTherapistCard } from '@/components/client/RateTherapistCard';
+
 import { format, addDays, startOfWeek } from 'date-fns';
 
 interface TherapistConnection {
