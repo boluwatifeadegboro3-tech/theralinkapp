@@ -2678,6 +2678,7 @@ export type Database = {
           calendar_preferences: string | null
           cancellation_policy: string | null
           client_location_note: string | null
+          client_tour_completed: boolean
           coping_patterns: string[] | null
           country: string | null
           created_at: string | null
@@ -2879,6 +2880,7 @@ export type Database = {
           calendar_preferences?: string | null
           cancellation_policy?: string | null
           client_location_note?: string | null
+          client_tour_completed?: boolean
           coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null
@@ -3080,6 +3082,7 @@ export type Database = {
           calendar_preferences?: string | null
           cancellation_policy?: string | null
           client_location_note?: string | null
+          client_tour_completed?: boolean
           coping_patterns?: string[] | null
           country?: string | null
           created_at?: string | null

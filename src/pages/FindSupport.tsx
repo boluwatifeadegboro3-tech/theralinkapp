@@ -14,6 +14,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 
 import { TherapistDiscoveryPanel, type DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
 import { UKDirectoriesSection } from '@/components/findSupport/UKDirectoriesSection';
+import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 
 
 const DIRECTORIES = [
@@ -117,6 +118,11 @@ function TherapistCard({
           <p className="text-[13px] mt-0.5" style={{ color: INK_SOFT }}>
             {[t.public_modality, t.public_region].filter(Boolean).join(' · ') || 'Therapist'}
           </p>
+          {t.lgbtq_affirming && (
+            <div className="mt-1.5">
+              <LgbtqAffirmingBadge compact />
+            </div>
+          )}
         </div>
       </div>
 

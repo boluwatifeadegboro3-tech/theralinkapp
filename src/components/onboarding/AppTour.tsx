@@ -12,6 +12,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 
 const CLIENT_KEY = 'theralink_tour_client_seen';
@@ -308,13 +309,41 @@ export function AppTour() {
   useEffect(() => {
     if (!profile?.id) return;
     const key = `${storageKey}:${profile.id}`;
+    // Fast local guard so the tour never flashes for someone who has seen it.
     if (localStorage.getItem(key) === '1' || localStorage.getItem(storageKey) === '1') return;
-    const t = setTimeout(() => {
-      setVisible(true);
-      localStorage.setItem(key, '1');
-    }, 900);
-    return () => clearTimeout(t);
-  }, [profile?.id, storageKey]);
+
+    let cancelled = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const column = isTherapist ? 'therapist_tour_completed' : 'client_tour_completed';
+
+    (async () => {
+      // Server-side flag: shown once per person, on any device.
+      const { data } = await supabase
+        .from('profiles')
+        .select(column)
+        .eq('id', profile.id)
+        .maybeSingle();
+      if (cancelled) return;
+      if ((data as any)?.[column]) {
+        localStorage.setItem(key, '1');
+        return;
+      }
+      timer = setTimeout(() => {
+        if (cancelled) return;
+        setVisible(true);
+        localStorage.setItem(key, '1');
+        void supabase
+          .from('profiles')
+          .update({ [column]: true } as any)
+          .eq('id', profile.id);
+      }, 900);
+    })();
+
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+    };
+  }, [profile?.id, storageKey, isTherapist]);
 
   // Replay on demand from anywhere in the app.
   useEffect(() => {

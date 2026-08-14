@@ -35,6 +35,7 @@ import { PAGE_META } from '@/config/pageMeta';
 
 import { FeedbackCard } from '@/components/FeedbackButton';
 import { BugReportCard } from '@/components/settings/BugReportCard';
+import { TourReplayCard } from '@/components/settings/TourReplayCard';
 import { cn } from '@/lib/utils';
 
 interface UserPreferences {
@@ -549,6 +550,9 @@ export default function Profile() {
               </Card>
             </Collapsible>
           )}
+
+          {/* Replay the guided walkthrough */}
+          {isSettingsPage && <TourReplayCard audience="client" />}
 
           {/* Feedback Section */}
           {isSettingsPage && <FeedbackCard />}

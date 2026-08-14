@@ -18,6 +18,7 @@ import { TherapistIntegrationsCard } from './settings/TherapistIntegrationsCard'
 import { TherapistHelpSupportCard } from './settings/TherapistHelpSupportCard';
 import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
 import { BugReportCard } from '@/components/settings/BugReportCard';
+import { TourReplayCard } from '@/components/settings/TourReplayCard';
 
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
@@ -150,6 +151,7 @@ export function TherapistSettingsView({ activeClients = [] }: { activeClients?: 
         </SettingsSection>
 
         <SettingsSection value="support" icon={HelpCircle} title="Help and support">
+          <TourReplayCard audience="therapist" />
           <TherapistHelpSupportCard />
         </SettingsSection>
 
