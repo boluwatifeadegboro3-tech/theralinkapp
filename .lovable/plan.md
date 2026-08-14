@@ -1,7 +1,8 @@
 # Finish the badge work, then make the tour once-only with a replay option
 
 ## 1. Finish the LGBTQ+ affirming badge
-- Add the compact badge to therapist results in the Find Support discovery panel, matching the marketplace cards (the data field is already available there).
+- Fix the current build error: the badge is used on the Find a Therapist cards but its import is missing.
+- Add the same compact badge to therapist results in the Find Support discovery panel (the data field is already available there).
 
 ## 2. Tour shows once per person
 Today the tour is gated only by browser storage, so it can reappear on a new device or after clearing data, and it can re-show across roles.
