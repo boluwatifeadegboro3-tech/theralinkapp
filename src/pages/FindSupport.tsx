@@ -117,6 +117,11 @@ function TherapistCard({
           <p className="text-[13px] mt-0.5" style={{ color: INK_SOFT }}>
             {[t.public_modality, t.public_region].filter(Boolean).join(' · ') || 'Therapist'}
           </p>
+          {t.lgbtq_affirming && (
+            <div className="mt-1.5">
+              <LgbtqAffirmingBadge compact />
+            </div>
+          )}
         </div>
       </div>
 
