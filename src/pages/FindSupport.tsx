@@ -14,6 +14,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 
 import { TherapistDiscoveryPanel, type DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
 import { UKDirectoriesSection } from '@/components/findSupport/UKDirectoriesSection';
+import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 
 
 const DIRECTORIES = [
