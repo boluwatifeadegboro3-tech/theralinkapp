@@ -150,6 +150,7 @@ export function TherapistSettingsView({ activeClients = [] }: { activeClients?: 
         </SettingsSection>
 
         <SettingsSection value="support" icon={HelpCircle} title="Help and support">
+          <TourReplayCard audience="therapist" />
           <TherapistHelpSupportCard />
         </SettingsSection>
 
