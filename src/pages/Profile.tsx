@@ -550,6 +550,9 @@ export default function Profile() {
             </Collapsible>
           )}
 
+          {/* Replay the guided walkthrough */}
+          {isSettingsPage && <TourReplayCard audience="client" />}
+
           {/* Feedback Section */}
           {isSettingsPage && <FeedbackCard />}
           {isSettingsPage && <BugReportCard />}
