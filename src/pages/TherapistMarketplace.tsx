@@ -13,6 +13,7 @@ import {
   type DiscoverableTherapist,
 } from '@/components/findSupport/TherapistDiscoveryPanel';
 import { UKDirectoriesSection } from '@/components/findSupport/UKDirectoriesSection';
+import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 
 // Match Find Support palette so both surfaces feel like one product.
 const FOREST = '#3a5a4a';
