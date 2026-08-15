@@ -107,7 +107,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
 
           {/* CTA */}
           <div
-            className="ll-fade-up mb-3.5 flex flex-col items-start gap-3"
+            className="ll-fade-up mb-4 flex flex-col items-start gap-4"
             style={{ animationDelay: '0.45s' }}
             id="hero-cta"
           >
