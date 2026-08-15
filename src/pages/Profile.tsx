@@ -415,12 +415,16 @@ export default function Profile() {
                 </CollapsibleSection>
 
                 {/* How Thera speaks to you. collapsible */}
-                <CollapsibleSection
-                  title="How Thera speaks to you"
-                  icon={<span className="h-5 w-5 text-primary">💬</span>}
-                >
-                  <ToneSettings />
-                </CollapsibleSection>
+                <div id="tone" style={{ scrollMarginTop: '80px' }}>
+                  <CollapsibleSection
+                    title="How Thera speaks to you"
+                    icon={<span className="h-5 w-5 text-primary">💬</span>}
+                    defaultOpen={typeof window !== 'undefined' && window.location.hash === '#tone'}
+                  >
+                    <ToneSettings />
+                  </CollapsibleSection>
+                </div>
+
 
                 {/* Theme & Voice. collapsible */}
                 <CollapsibleSection
