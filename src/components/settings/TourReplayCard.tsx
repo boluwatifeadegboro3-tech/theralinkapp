@@ -1,7 +1,7 @@
 import { Compass } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { startAppTour } from '@/components/onboarding/AppTour';
 
 interface TourReplayCardProps {
   /** Tailors the copy to the surface it sits on. */
@@ -9,14 +9,19 @@ interface TourReplayCardProps {
 }
 
 /**
- * Lets anyone replay the guided walkthrough. The tour itself only opens
- * automatically once per person, so this is the way back to it.
+ * Lets anyone replay the guided walkthrough. The tour only lives on the home
+ * screens, so this navigates there with a flag that opens it on arrival.
  */
 export function TourReplayCard({ audience = 'client' }: TourReplayCardProps) {
+  const navigate = useNavigate();
   const description =
     audience === 'therapist'
       ? 'A walkthrough of your console: clients, requests, sessions, notes, assignments and getting discovered.'
       : 'A walkthrough of Theralink: check-ins, Thera, your tools, guided tracks and progress.';
+
+  const start = () => {
+    navigate(audience === 'therapist' ? '/therapist?tour=1' : '/dashboard?tour=1');
+  };
 
   return (
     <Card>
@@ -28,7 +33,7 @@ export function TourReplayCard({ audience = 'client' }: TourReplayCardProps) {
           <h3 className="text-sm font-semibold text-foreground">Product tour</h3>
           <p className="text-sm text-muted-foreground leading-relaxed mt-0.5">{description}</p>
         </div>
-        <Button variant="outline" className="sm:shrink-0" onClick={() => startAppTour()}>
+        <Button variant="outline" className="sm:shrink-0" onClick={start}>
           Take the tour again
         </Button>
       </CardContent>

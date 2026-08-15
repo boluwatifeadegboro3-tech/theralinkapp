@@ -21,7 +21,7 @@ import { useAIChatUsage } from '@/hooks/useAIChatUsage';
 import { usePersonalizedGreeting } from '@/hooks/usePersonalizedGreeting';
 import { UsageLimitBanner } from '@/components/subscription/UsageLimitBanner';
 import { useToast } from '@/hooks/use-toast';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 
 const CRISIS_KEYWORDS = [
   'suicid', 'kill myself', 'end my life', 'self-harm', 'self harm',
@@ -305,6 +305,13 @@ export function SupportChatContainer() {
                 <p className="text-sm text-muted-foreground max-w-sm">
                   {displayGreeting}
                 </p>
+                <p className="text-xs text-muted-foreground/90 max-w-sm mt-4">
+                  You can change how Thera speaks to you.{' '}
+                  <Link to="/profile#tone" className="text-primary underline underline-offset-2">
+                    Adjust tone and pronouns
+                  </Link>
+                </p>
+
               </motion.div>
             ) : (
               <div className="flex flex-col min-h-full justify-end">
