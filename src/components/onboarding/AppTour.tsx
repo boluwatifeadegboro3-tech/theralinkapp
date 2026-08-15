@@ -353,6 +353,22 @@ export function AppTour() {
     return () => window.removeEventListener(TOUR_EVENT, onStart);
   }, []);
 
+  // Replay via URL flag (?tour=1) so Settings can link here from another screen.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('tour') !== '1') return;
+    setStep(0);
+    setVisible(true);
+    params.delete('tour');
+    const query = params.toString();
+    window.history.replaceState(
+      {},
+      '',
+      window.location.pathname + (query ? `?${query}` : '') + window.location.hash,
+    );
+  }, []);
+
+
   const dismiss = () => setVisible(false);
   const current = steps[step];
   const isLast = step === steps.length - 1;
