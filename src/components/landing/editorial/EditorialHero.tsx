@@ -105,8 +105,6 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
           </p>
 
 
-
-
           {/* CTA */}
           <div
             className="ll-fade-up mb-3.5 flex flex-col items-start gap-3"
