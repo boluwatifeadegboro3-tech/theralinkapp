@@ -96,24 +96,15 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
 
           {/* Subline */}
           <p
-            className="text-[18px] md:text-[20px] leading-[1.55] max-w-[520px] mb-4 ll-fade-up"
+            className="text-[18px] md:text-[20px] leading-[1.6] max-w-[520px] mb-9 md:mb-10 ll-fade-up"
             style={{ color: 'var(--ll-ink)', animationDelay: '0.3s' }}
           >
             {audience === 'client'
-              ? "Whether you're feeling overwhelmed, lost, or simply looking after yourself, Theralink is here to support your journey."
+              ? "Whether you're feeling overwhelmed or simply looking after yourself, Theralink gives you a private space to check in, reflect, and understand yourself better."
               : 'Theralink helps therapists provide more continuous, connected care while reducing administrative workload and making it easier for people seeking therapy to discover and connect with you.'}
-
           </p>
 
-          {/* Body */}
-          <p
-            className="text-[15px] md:text-[16px] leading-[1.75] max-w-[520px] mb-7 ll-fade-up font-light"
-            style={{ color: 'var(--ll-ink-light)', animationDelay: '0.35s' }}
-          >
-            {audience === 'client'
-              ? "For the days that feel heavy. The thoughts that won't settle. The moments you just need somewhere to land. Theralink is a private space to check in, reflect, and find your way through what you're carrying. one small moment at a time."
-              : "Whether you're supporting existing clients or welcoming new ones, Theralink brings your therapeutic journey into one secure platform, helping you spend less time on administration and more time delivering meaningful care."}
-          </p>
+
 
 
           {/* CTA */}
