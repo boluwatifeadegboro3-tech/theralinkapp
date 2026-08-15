@@ -305,6 +305,13 @@ export function SupportChatContainer() {
                 <p className="text-sm text-muted-foreground max-w-sm">
                   {displayGreeting}
                 </p>
+                <p className="text-xs text-muted-foreground/90 max-w-sm mt-4">
+                  You can change how Thera speaks to you.{' '}
+                  <Link to="/profile#tone" className="text-primary underline underline-offset-2">
+                    Adjust tone and pronouns
+                  </Link>
+                </p>
+
               </motion.div>
             ) : (
               <div className="flex flex-col min-h-full justify-end">
