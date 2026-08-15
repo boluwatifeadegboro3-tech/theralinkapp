@@ -24,6 +24,7 @@ export function startAppTour() {
   window.dispatchEvent(new CustomEvent(TOUR_EVENT));
 }
 
+
 interface Step {
   title: string;
   body: string | JSX.Element;
