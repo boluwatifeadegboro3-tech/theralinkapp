@@ -40,7 +40,7 @@ function readActivePlan(): ActivePlan | null {
   }
 }
 
-const HIDDEN_PATHS = ['/check-in', '/dashboard'];
+const HIDDEN_PATHS = ['/check-in'];
 
 export function ResumeCheckInBanner() {
   const location = useLocation();
