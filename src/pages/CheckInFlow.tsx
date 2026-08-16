@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { setActiveCheckInPlan, clearActiveCheckInPlan } from '@/components/checkin/ResumeCheckInBanner';
+import {
+  setCheckInReturn,
+  clearCheckInReturn,
+  getCompletedCheckInSteps,
+  clearCompletedCheckInSteps,
+} from '@/lib/checkin/planReturn';
 import { X, Mic, Square, ArrowRight, ArrowLeft } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/lib/auth';
@@ -268,6 +274,15 @@ export default function CheckInFlow() {
   const resumeId = searchParams.get('resume');
 
   const [stepIdx, setStepIdx] = useState<StepIdx>(resumeId ? 4 : 0);
+  const [completedStepIds, setCompletedStepIds] = useState<string[]>(
+    resumeId ? getCompletedCheckInSteps(resumeId) : [],
+  );
+
+  // Arriving back on the plan means no step is in flight any more.
+  useEffect(() => {
+    clearCheckInReturn();
+    if (resumeId) setCompletedStepIds(getCompletedCheckInSteps(resumeId));
+  }, [resumeId]);
 
   // Step 1
   const [openingAnswer, setOpeningAnswer] = useState('');
@@ -619,9 +634,18 @@ export default function CheckInFlow() {
                   loading={reflectionLoading}
                   plan={nextPlan}
                   personalizing={planPersonalizing}
-                  onPickStep={(step) => navigate(step.route)}
+                  completedStepIds={completedStepIds}
+                  onPickStep={(step) => {
+                    if (savedRowId) setCheckInReturn(savedRowId, step.id);
+                    navigate(step.route);
+                  }}
                   onTalkToThera={() => navigate(savedRowId ? `/thera?context=checkin:${savedRowId}` : '/thera')}
-                  onDone={() => { clearActiveCheckInPlan(); navigate('/dashboard'); }}
+                  onDone={() => {
+                    clearCheckInReturn();
+                    if (savedRowId) clearCompletedCheckInSteps(savedRowId);
+                    clearActiveCheckInPlan();
+                    navigate('/dashboard');
+                  }}
                 />
               )}
             </motion.div>
@@ -1118,11 +1142,12 @@ function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
 }
 
 // --- Step 5 --------------------------------------------------------------
-function Step5({ reflection, loading, plan, personalizing, onPickStep, onTalkToThera, onDone }: {
+function Step5({ reflection, loading, plan, personalizing, completedStepIds, onPickStep, onTalkToThera, onDone }: {
   reflection: string;
   loading: boolean;
   plan: NextStepsPlan | null;
   personalizing: boolean;
+  completedStepIds: string[];
   onPickStep: (step: NextStep) => void;
   onTalkToThera: () => void;
   onDone: () => void;
@@ -1159,7 +1184,9 @@ function Step5({ reflection, loading, plan, personalizing, onPickStep, onTalkToT
           >
             {personalizing ? 'Shaping your next steps…' : (plan.theme || 'What might help next')}
           </p>
-          {plan.steps.map((s) => (
+          {plan.steps.map((s) => {
+            const done = completedStepIds.includes(s.id);
+            return (
             <button
               key={s.id}
               type="button"
@@ -1167,13 +1194,14 @@ function Step5({ reflection, loading, plan, personalizing, onPickStep, onTalkToT
               className="w-full text-left rounded-2xl p-4 transition-colors bg-card hover:bg-card/80"
               style={{
                 border: `1px solid ${SAGE}33`,
+                opacity: done ? 0.6 : 1,
               }}
             >
               <p
                 className="text-[11px] uppercase tracking-wider mb-1"
                 style={{ color: SAGE, fontFamily: "'Outfit', sans-serif", letterSpacing: 1 }}
               >
-                {s.when}
+                {done ? 'Done' : s.when}
               </p>
               <p
                 className="text-[15px] mb-1"
@@ -1191,11 +1219,12 @@ function Step5({ reflection, loading, plan, personalizing, onPickStep, onTalkToT
                 className="inline-flex items-center gap-1.5 text-[13px]"
                 style={{ color: FOREST_DEEP, fontFamily: "'Outfit', sans-serif" }}
               >
-                {s.cta}
+                {done ? 'Do it again' : s.cta}
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </button>
-          ))}
+            );
+          })}
         </div>
       )}
 

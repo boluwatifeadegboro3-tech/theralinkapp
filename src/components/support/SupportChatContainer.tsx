@@ -307,7 +307,7 @@ export function SupportChatContainer() {
                 </p>
                 <p className="text-xs text-muted-foreground/90 max-w-sm mt-4">
                   You can change how Thera speaks to you.{' '}
-                  <Link to="/profile#tone" className="text-primary underline underline-offset-2">
+                  <Link to="/settings#tone" className="text-primary underline underline-offset-2">
                     Adjust tone and pronouns
                   </Link>
                 </p>
