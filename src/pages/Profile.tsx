@@ -132,15 +132,23 @@ export default function Profile() {
     }
   }, [user, authLoading, navigate]);
 
-  // Scroll to hash target (e.g. /profile#notifications) after mount
+  // Scroll to hash target (e.g. /settings#tone). Sections render after the
+  // profile loads, so retry briefly until the anchor actually exists.
   useEffect(() => {
     if (!location.hash) return;
     const id = location.hash.replace('#', '');
-    const raf = requestAnimationFrame(() => {
+    let attempts = 0;
+    let timer: number | undefined;
+    const tryScroll = () => {
       const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-    return () => cancelAnimationFrame(raf);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      if (attempts++ < 40) timer = window.setTimeout(tryScroll, 100);
+    };
+    tryScroll();
+    return () => { if (timer) window.clearTimeout(timer); };
   }, [location.hash]);
 
   useEffect(() => {
