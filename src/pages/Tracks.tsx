@@ -229,6 +229,7 @@ export default function Tracks() {
   };
 
   const handleStartModule = async (module: Module) => {
+    deepLinkedModuleRef.current = false;
     setSelectedModule(module);
     
     if (user && selectedTrack && trackProgress) {
