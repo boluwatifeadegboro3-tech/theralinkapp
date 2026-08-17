@@ -219,7 +219,10 @@ export default function Tracks() {
   }, [completions]);
 
   const handleSelectTrack = async (track: Track) => {
+    deepLinkedRef.current = false;
+    deepLinkedModuleRef.current = false;
     setSelectedTrack(track);
+
     await fetchTrackProgress(track.id);
     await fetchHelpfulActions(track.id);
     setViewState('track-detail');
