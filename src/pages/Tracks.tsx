@@ -1,5 +1,5 @@
 import { SplashScreen } from '@/components/SplashScreen';
-import { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState, useCallback, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Compass } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -26,6 +26,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 // Get the start of the current week (Monday)
 const getWeekStart = () => {
@@ -61,6 +62,11 @@ export default function Tracks() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
   const { trigger: triggerThera } = useTheraMoment();
+  const { goBack } = useSmartBack('/dashboard');
+  // True when the current track/module view was opened via a ?trackId= deep link,
+  // so back should leave the page instead of showing the tracks list.
+  const deepLinkedRef = useRef(false);
+  const deepLinkedModuleRef = useRef(false);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -87,7 +93,9 @@ export default function Tracks() {
       if (modules.length === 0) return;
       const module = modules.find(m => m.id === moduleId);
       if (!module) return;
-      setSearchParams({});
+      setSearchParams({}, { replace: true });
+      deepLinkedRef.current = true;
+      deepLinkedModuleRef.current = true;
       setSelectedTrack(track);
       fetchTrackProgress(track.id);
       fetchHelpfulActions(track.id);
@@ -96,7 +104,9 @@ export default function Tracks() {
       return;
     }
 
-    setSearchParams({});
+    setSearchParams({}, { replace: true });
+    deepLinkedRef.current = true;
+    deepLinkedModuleRef.current = false;
     setSelectedTrack(track);
     fetchTrackProgress(track.id);
     fetchHelpfulActions(track.id);
@@ -209,13 +219,17 @@ export default function Tracks() {
   }, [completions]);
 
   const handleSelectTrack = async (track: Track) => {
+    deepLinkedRef.current = false;
+    deepLinkedModuleRef.current = false;
     setSelectedTrack(track);
+
     await fetchTrackProgress(track.id);
     await fetchHelpfulActions(track.id);
     setViewState('track-detail');
   };
 
   const handleStartModule = async (module: Module) => {
+    deepLinkedModuleRef.current = false;
     setSelectedModule(module);
     
     if (user && selectedTrack && trackProgress) {
@@ -490,6 +504,12 @@ export default function Tracks() {
           hasRiskFlag={hasRiskFlag}
           isCompleted={isModuleCompleted(selectedModule.id)}
           onBack={() => {
+            if (deepLinkedModuleRef.current) {
+              deepLinkedModuleRef.current = false;
+              deepLinkedRef.current = false;
+              goBack('/dashboard');
+              return;
+            }
             setSelectedModule(null);
             setViewState('track-detail');
           }}
@@ -531,6 +551,11 @@ export default function Tracks() {
           hasRiskFlag={hasRiskFlag}
           isModuleCompleted={isModuleCompleted}
           onBack={() => {
+            if (deepLinkedRef.current) {
+              deepLinkedRef.current = false;
+              goBack('/dashboard');
+              return;
+            }
             setSelectedTrack(null);
             setViewState('tracks-list');
           }}
