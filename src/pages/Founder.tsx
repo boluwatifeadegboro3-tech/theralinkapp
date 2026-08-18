@@ -264,11 +264,6 @@ type ClKey = keyof Client;
 export default function Founder() {
   const { user, loading: authLoading } = useAuth();
   const [data, setData] = useState<DashboardData | null>(null);
-  const [recentSignups, setRecentSignups] = useState<Array<{
-    user_id: string; name: string; email: string; role: string;
-    source_label: string; utm_source: string | null; utm_campaign: string | null;
-    referrer: string | null; signed_up_at: string;
-  }>>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
