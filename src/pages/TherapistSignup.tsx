@@ -864,6 +864,9 @@ export default function TherapistSignup() {
                       </div>
                       <div className="space-y-2">
                         <Label>Professional headshot *</Label>
+                        <p className="text-xs text-muted-foreground">
+                          This must be a clear photo of yourself, face visible, no logos, avatars or group photos.
+                        </p>
                         <div className="flex items-center gap-3">
                           {headshotUrl ? (
                             <img src={headshotUrl} alt="Headshot preview" className="w-20 h-20 rounded-full object-cover border border-border" />
