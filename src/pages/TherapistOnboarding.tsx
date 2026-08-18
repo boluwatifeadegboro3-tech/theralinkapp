@@ -643,13 +643,19 @@ export default function TherapistOnboarding() {
               {step === 2 && (
                 <>
                   <Field label="Accreditation body *" hint="Wherever you practise. choose your local regulator or register.">
-                    <Select value={ACCREDITATION_BODIES.includes(accreditationBody) ? accreditationBody : (accreditationBody ? 'Other' : '')} onValueChange={(v) => setAccreditationBody(v === 'Other' ? '' : v)}>
+                    <Select
+                      value={ACCREDITATION_BODIES.includes(accreditationBody) ? accreditationBody : (customBody ? 'Other' : '')}
+                      onValueChange={(v) => {
+                        setCustomBody(v === 'Other');
+                        setAccreditationBody(v === 'Other' ? '' : v);
+                      }}
+                    >
                       <SelectTrigger><SelectValue placeholder="Select your registering body" /></SelectTrigger>
                       <SelectContent>
                         {ACCREDITATION_BODIES.map((b) => <SelectItem key={b} value={b}>{b}</SelectItem>)}
                       </SelectContent>
                     </Select>
-                    {!ACCREDITATION_BODIES.includes(accreditationBody) && (
+                    {customBody && (
                       <Input
                         className="mt-2"
                         value={accreditationBody}
