@@ -258,7 +258,7 @@ export default function TherapistOnboarding() {
     !!title && name.trim().length > 0 &&
     !!modality && (modality !== 'Other' || modalityOther.trim().length > 0) &&
     clientCount !== '' && Number(clientCount) >= 0 && Number(clientCount) <= 200 &&
-    challenges.length > 0 && (!challenges.includes('Other') || challengeOther.trim().length > 0) &&
+    (!challenges.includes('Other') || challengeOther.trim().length > 0) &&
     !!referral;
 
   const step2Valid =
