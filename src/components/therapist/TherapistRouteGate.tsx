@@ -39,7 +39,13 @@ export function TherapistRouteGate({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (authLoading) return;
-    if (!user) { navigate('/auth', { replace: true }); return; }
+    if (!user) {
+      // Email deep-links (e.g. "Review request") land here signed out. Keep the
+      // full destination so sign-in returns them to the right view.
+      const dest = `${window.location.pathname}${window.location.search}`;
+      navigate(`/auth?redirect=${encodeURIComponent(dest)}`, { replace: true });
+      return;
+    }
     if (userRole === null) return; // still loading role
     if (!profile) return;
 
@@ -88,7 +94,12 @@ export function TherapistRouteGate({ children }: { children: ReactNode }) {
         setAttempt(1); // one retry
         return;
       }
-      navigate(user ? '/therapist-pending' : '/auth', { replace: true });
+      navigate(
+        user
+          ? '/therapist-pending'
+          : `/auth?redirect=${encodeURIComponent(`${window.location.pathname}${window.location.search}`)}`,
+        { replace: true },
+      );
     }, attempt === 0 ? 6000 : 6000);
     return () => window.clearTimeout(timer);
   }, [attempt, resolved, navigate, user]);
