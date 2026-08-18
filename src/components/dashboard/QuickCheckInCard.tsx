@@ -124,6 +124,9 @@ export function QuickCheckInCard() {
         mood_int: mood,
         stress_int: Math.max(1, Math.min(10, 11 - mood)),
         feeling_tags: normalised,
+        sleep_quality_int: sleep,
+        energy_level_int: energy,
+
       } as any).select('id').single();
       if (error) throw error;
       setTodayId((data as any)?.id ?? null);
