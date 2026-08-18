@@ -505,14 +505,6 @@ export default function Founder() {
               </div>
             </section>
 
-            {/* ============ Funnels ============ */}
-            <section className="mb-12">
-              <SectionHeader title="Activation funnels" insight={ins.activation} />
-              <div className="grid md:grid-cols-2 gap-4">
-                <Funnel title="Therapist activation" steps={data.therapist_funnel} />
-                <Funnel title="Client activation" steps={data.client_funnel} />
-              </div>
-            </section>
 
             {/* ============ Therapist table ============ */}
             <section className="mb-12">
