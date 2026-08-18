@@ -1,0 +1,1 @@
+UPDATE public.profiles SET referral_source = 'search' WHERE referral_source ILIKE 'search';

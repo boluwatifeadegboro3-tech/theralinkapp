@@ -20,7 +20,14 @@ export interface DailyFocusResult {
 }
 
 function todayISO() {
-  return new Date().toISOString().slice(0, 10);
+  // Local calendar date (YYYY-MM-DD) so Today's Focus resets at the user's
+  // local midnight, not UTC midnight — matches the "new focus_date row per
+  // calendar day, no carry-over" requirement.
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
 }
 
 function rowToFocus(row: any): DailyFocusV3 {
@@ -86,7 +93,7 @@ export function useDailyFocus(): DailyFocusResult {
       }
 
       try {
-        const { data, error } = await invokeFn('generate-todays-focus', { force: stale, time_band: band });
+        const { data, error } = await invokeFn('generate-todays-focus', { force: stale, time_band: band, local_date: today });
         if (!cancelled && !error && data?.focus) {
           setFocus(rowToFocus(data.focus));
           setLoading(false);

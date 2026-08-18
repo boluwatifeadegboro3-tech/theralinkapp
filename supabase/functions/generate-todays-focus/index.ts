@@ -492,19 +492,19 @@ function enforceDiversity(
   frame: LifeFrame,
   energy: EnergyTier,
   last7Instructions: Set<string>,
-  last3Themes: Set<string>,
-  last3Openings: Set<string>,
+  recentThemes: Set<string>,
+  recentOpenings: Set<string>,
   yesterdayTools: Tool[],
 ): FocusShape {
   const next = { ...focus, steps: [...focus.steps] };
 
   // theme
-  if (last3Themes.has(next.theme.toLowerCase())) {
+  if (recentThemes.has(next.theme.toLowerCase())) {
     next.theme = `${next.theme} — today`;
   }
 
   // opening
-  if (last3Openings.has(normaliseText(next.opening_line))) {
+  if (recentOpenings.has(normaliseText(next.opening_line))) {
     // Force via bank later — signal that opening is stale
     next.opening_line = `${next.opening_line} Let's shift the tone today.`;
   }
@@ -901,8 +901,10 @@ Deno.serve(async (req) => {
     const hasEnoughHistory = recentFocuses.length >= 3;
     const cap = wordCapFor(energyTier);
 
-    const last3Themes = new Set(recentFocuses.slice(0, 3).map((r) => r.theme.toLowerCase()));
-    const last3Openings = new Set(recentFocuses.slice(0, 3).map((r) => normaliseText(r.opening_line)));
+    // Exclude the last ~10 days of themes/openings so consecutive days feel
+    // genuinely distinct rather than reworded repeats (spec: ~10, not 3).
+    const recentThemes = new Set(recentFocuses.slice(0, 10).map((r) => r.theme.toLowerCase()));
+    const recentOpenings = new Set(recentFocuses.slice(0, 10).map((r) => normaliseText(r.opening_line)));
     const last7Instructions = new Set<string>();
     for (const r of recentFocuses) for (const i of r.step_instructions) if (i) last7Instructions.add(normaliseText(i));
     const yesterdayTools = (recentFocuses[0]?.step_tools ?? []) as Tool[];
@@ -947,11 +949,11 @@ Routing (tool → destination the user actually lands on):
 - moment → generic somatic reset (route: /emergency-calm?start=grounding)
 Match the tool to the verb. Writing → journal. Breath → breathe. Sensory grounding → ground. Talking through → thera_ai. Wind-down → ritual.
 
-RULE 3 — 7-DAY DIVERSITY.
-Do not repeat any of the following within this generation: opening line themes, step-type triples, or specific instructions used in the last 7 days. Every day must feel genuinely different.
-${hasEnoughHistory ? `- Primary theme must differ from these last 3 days: ${[...last3Themes].map((t) => `"${t}"`).join(", ")}
+RULE 3 — DIVERSITY.
+Do not repeat any of the following within this generation: opening line themes, step-type triples, or specific instructions used recently. Every day must feel genuinely different.
+${hasEnoughHistory ? `- Primary theme must differ from these last 10 days: ${[...recentThemes].map((t) => `"${t}"`).join(", ")}
 - Do NOT use the same trio of step tools as yesterday: ${JSON.stringify(yesterdayTools)}
-- Opening must differ from these last 3: ${[...last3Openings].slice(0, 3).map((t) => `"${t}"`).join(", ")}
+- Opening must differ from these last 10: ${[...recentOpenings].slice(0, 10).map((t) => `"${t}"`).join(", ")}
 - Do NOT repeat any of these instructions (last 7 days): ${[...last7Instructions].slice(0, 15).map((t) => `"${t}"`).join(", ")}` : "- Diversity rules skipped (fewer than 3 days of history)."}
 
 RULE 4 — PATTERN LINES.
@@ -1078,8 +1080,8 @@ OUTPUT. STRICT JSON ONLY:
 
       // Retry once for diversity/frame if violated.
       if (focus && hasEnoughHistory) {
-        const violatesTheme = last3Themes.has(focus.theme.toLowerCase());
-        const violatesOpening = last3Openings.has(normaliseText(focus.opening_line));
+        const violatesTheme = recentThemes.has(focus.theme.toLowerCase());
+        const violatesOpening = recentOpenings.has(normaliseText(focus.opening_line));
         const violatesTools = yesterdayTools.length === 3 && JSON.stringify(focus.steps.map((s) => s.tool)) === JSON.stringify(yesterdayTools);
         const violatesInstr = focus.steps.some((s) => last7Instructions.has(normaliseText(s.instruction)));
         if (violatesTheme || violatesOpening || violatesTools || violatesInstr) {
@@ -1093,7 +1095,7 @@ OUTPUT. STRICT JSON ONLY:
     if (!focus) focus = buildFallback(frame, energyTier, moodTier, patternTag, streak, yesterdayCompletedAll);
 
     // Deterministic post-processing: diversity + frame + energy caps.
-    focus = enforceDiversity(focus, frame, energyTier, last7Instructions, last3Themes, last3Openings, yesterdayTools);
+    focus = enforceDiversity(focus, frame, energyTier, last7Instructions, recentThemes, recentOpenings, yesterdayTools);
 
     // Opening safety: if tier requires it and still missing, prepend the bank line.
     if (moodTier !== "none" && !openingReferencesYesterday(focus.opening_line)) {

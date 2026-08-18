@@ -53,7 +53,15 @@ function deriveSourceLabel(a: Attribution): string {
   if (/reddit/.test(haystack)) return 'reddit';
   if (/google/.test(haystack)) return 'google';
   if (/bing|duckduckgo/.test(haystack)) return 'search';
-  if (a.referrer) return 'other';
+  // Unrecognised referrer → name it by its domain so the Founder view never
+  // renders a bare "Other" bucket (e.g. "medium.com", "theralinkapp.me").
+  if (a.referrer) {
+    try {
+      return new URL(a.referrer).hostname.replace(/^www\./, '').toLowerCase();
+    } catch {
+      return 'referral';
+    }
+  }
   return 'direct';
 }
 

@@ -1,6 +1,6 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState, useCallback, useRef } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { startOfWeek, endOfWeek } from 'date-fns';
 import { computeEngagement } from '@/components/therapist/engagementUtils';
@@ -629,6 +629,14 @@ export default function Therapist() {
   // the FirstClientGuide modal here. The TherapistEmptyState below still
   // surfaces a single, clear "Add your first client" CTA for therapists
   // who skipped onboarding's invite step.
+
+  // Email deep-links (e.g. the "Review request" button) can land here while the
+  // visitor is signed out. Redirect them to sign in preserving the full return
+  // path so they land on the requests view — never stick on the loading gate.
+  if (!authLoading && !user) {
+    const returnPath = `/therapist${searchParams.toString() ? `?${searchParams.toString()}` : ''}`;
+    return <Navigate to={`/auth?redirect=${encodeURIComponent(returnPath)}`} replace />;
+  }
 
   if (authLoading || (loading && !hasLoadedRef.current)) {
     return (
