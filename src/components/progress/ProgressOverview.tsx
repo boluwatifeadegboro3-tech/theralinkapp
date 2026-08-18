@@ -64,7 +64,7 @@ export function ProgressOverview() {
                 You have not completed a questionnaire yet. PHQ-9, GAD-7 and WHO-5 give this page a
                 clinical anchor alongside your daily check-ins.
               </p>
-              <a href="/assessments" className="text-[12.5px] font-medium mt-2 inline-block" style={{ color: '#2d6a4e' }}>
+              <a href="/assessment" className="text-[12.5px] font-medium mt-2 inline-block" style={{ color: '#2d6a4e' }}>
                 Take one now
               </a>
             </div>

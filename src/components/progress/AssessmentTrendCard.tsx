@@ -66,7 +66,7 @@ export function AssessmentTrendCard({ series }: { series: AssessmentSeries }) {
           : 'Take this again in a couple of weeks to see the direction of travel.'}
       </p>
 
-      <Link to="/assessments" className="text-[12.5px] font-medium mt-2 inline-block" style={{ color: FOREST }}>
+      <Link to="/assessment" className="text-[12.5px] font-medium mt-2 inline-block" style={{ color: FOREST }}>
         Retake this questionnaire
       </Link>
       <p className="text-[11.5px] mt-2 leading-snug" style={{ color: INK_SOFT }}>
