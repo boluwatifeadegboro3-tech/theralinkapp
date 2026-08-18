@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Search, RefreshCw } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { formatRegion } from '@/lib/regionLabels';
 
 const cream = '#FAF7F2';
 const forest = '#2F4F3E';
@@ -12,6 +13,7 @@ interface LiveUser {
   name: string;
   email: string | null;
   country: string | null;
+  signup_source: string | null;
   created_at: string;
   last_active_at: string | null;
   current_streak: number | null;
@@ -22,6 +24,7 @@ interface LiveUser {
   latest_mood: number | null;
   therapist_connected: boolean;
 }
+
 
 interface Counts {
   online_now: number;
