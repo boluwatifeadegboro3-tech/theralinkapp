@@ -963,17 +963,20 @@ export default function TherapistSignup() {
                   {aboutSubStep === 4 && (
                     <>
                       <div className="space-y-2">
-                        <Label>Degree</Label>
+                        <Label>Highest qualification *</Label>
                         <Input placeholder="Master of Arts in Clinical Psychology" {...aboutForm.register('degree')} />
+                        {aboutForm.formState.errors.degree && <p className="text-sm text-destructive">{aboutForm.formState.errors.degree.message}</p>}
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <Label>Institution</Label>
+                          <Label>Institution *</Label>
                           <Input placeholder="University name" {...aboutForm.register('institution')} />
+                          {aboutForm.formState.errors.institution && <p className="text-sm text-destructive">{aboutForm.formState.errors.institution.message}</p>}
                         </div>
                         <div className="space-y-2">
-                          <Label>Graduation Year</Label>
+                          <Label>Year qualified *</Label>
                           <Input type="number" min="1950" max={new Date().getFullYear()} placeholder="2015" {...aboutForm.register('graduationYear')} />
+                          {aboutForm.formState.errors.graduationYear && <p className="text-sm text-destructive">{aboutForm.formState.errors.graduationYear.message}</p>}
                         </div>
                       </div>
                       <div className="space-y-2">
