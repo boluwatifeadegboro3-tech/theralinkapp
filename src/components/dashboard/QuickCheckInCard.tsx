@@ -323,6 +323,26 @@ export function QuickCheckInCard() {
         </div>
       </div>
 
+      {/* 3. Sleep and energy */}
+      <div className="mt-6 pt-4 border-t border-card-border/70 space-y-4">
+        <ScaleRow
+          label="How did you sleep?"
+          hint="Higher = better sleep"
+          options={['Very poor', 'Poor', 'Okay', 'Good', 'Great']}
+          value={sleep}
+          onChange={setSleep}
+        />
+        <ScaleRow
+          label="Energy right now"
+          hint="Higher = more energy"
+          options={['Empty', 'Low', 'Steady', 'High', 'Full']}
+          value={energy}
+          onChange={setEnergy}
+        />
+      </div>
+
+
+
 
       {/* 3. Log */}
       <div className="mt-5 flex items-center justify-between gap-3">
