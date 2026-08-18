@@ -22,6 +22,53 @@ const FACES = [
 
 const DEFAULT_TOPICS = ['Work', 'Sleep', 'People', 'Money', 'Health', 'Nothing specific'];
 const CUSTOM_KEY = 'theralink:checkin_topics';
+/** Compact 1-5 scale used for sleep and energy, with a direction hint. */
+function ScaleRow({
+  label,
+  hint,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  hint: string;
+  options: string[];
+  value: number | null;
+  onChange: (v: number) => void;
+}) {
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-[13px] font-medium" style={{ color: INK }}>{label}</p>
+        <span className="text-[11.5px]" style={{ color: INK_SOFT }}>{hint}</span>
+      </div>
+      <div className="mt-2.5 grid grid-cols-5 gap-1.5">
+        {options.map((opt, i) => {
+          const v = i + 1;
+          const active = value === v;
+          return (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => onChange(v)}
+              aria-pressed={active}
+              className="rounded-xl px-1 py-2.5 text-[11.5px] transition-colors"
+              style={{
+                background: active ? FOREST : 'transparent',
+                color: active ? '#fff' : INK_SOFT,
+                border: `1px solid ${active ? FOREST : 'rgba(0,0,0,0.10)'}`,
+                fontWeight: active ? 600 : 400,
+              }}
+            >
+              {opt}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 
 /**
  * Five-second check-in: one mood face, then what's on your mind. Writes to the
