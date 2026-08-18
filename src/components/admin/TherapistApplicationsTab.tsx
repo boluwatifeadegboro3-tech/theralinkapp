@@ -265,6 +265,9 @@ function ApplicationDetails({ application }: { application: Application }) {
         )}
 
         <ApplicationFullDetail extras={application.extras} credential={application.credential} />
+
+        <AllSubmittedAnswers application={application} />
+
       </CollapsibleContent>
     </Collapsible>
 
