@@ -239,36 +239,6 @@ function DailyChart({ data }: { data: { date: string; therapists: number; client
   );
 }
 
-// ============== Funnel ==============
-function Funnel({ title, steps }: { title: string; steps: { step: string; count: number }[] }) {
-  const top = steps[0]?.count ?? 0;
-  return (
-    <Card>
-      <div className="text-xs font-medium mb-3" style={{ color: forest }}>{title}</div>
-      <div className="space-y-2">
-        {steps.map((s, i) => {
-          const pct = top > 0 ? (s.count / top) * 100 : 0;
-          const prev = i > 0 ? steps[i - 1].count : null;
-          const drop = prev !== null && prev > 0 ? Math.round(((prev - s.count) / prev) * 100) : null;
-          return (
-            <div key={s.step}>
-              <div className="flex items-baseline justify-between text-xs mb-1">
-                <span style={{ color: forest }}>{s.step}</span>
-                <span style={{ color: taupe }}>
-                  {s.count}{top > 0 && ` (${Math.round((s.count / top) * 100)}%)`}
-                  {drop !== null && drop > 0 && <span className="ml-2" style={{ color: terracotta }}>−{drop}%</span>}
-                </span>
-              </div>
-              <div className="h-1.5 rounded-sm overflow-hidden" style={{ background: "#F2EBE0" }}>
-                <div className="h-full transition-all duration-500" style={{ width: `${pct}%`, background: forest }} />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </Card>
-  );
-}
 
 // ============== Detail drawer ==============
 function Drawer({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode }) {
@@ -294,11 +264,6 @@ type ClKey = keyof Client;
 export default function Founder() {
   const { user, loading: authLoading } = useAuth();
   const [data, setData] = useState<DashboardData | null>(null);
-  const [recentSignups, setRecentSignups] = useState<Array<{
-    user_id: string; name: string; email: string; role: string;
-    source_label: string; utm_source: string | null; utm_campaign: string | null;
-    referrer: string | null; signed_up_at: string;
-  }>>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
@@ -315,9 +280,6 @@ export default function Founder() {
     const { data: result, error: rpcError } = await supabase.rpc("founder_dashboard_data" as any);
     if (rpcError) setError(rpcError.message);
     else setData(result as unknown as DashboardData);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data: rs } = await supabase.rpc("founder_recent_signups" as any, { _limit: 100, _days: 30 });
-    if (Array.isArray(rs)) setRecentSignups(rs as any);
     setLoading(false);
   }, []);
 
@@ -464,55 +426,10 @@ export default function Founder() {
                 </Card>
               </div>
 
-              {/* Recent signups with names */}
-              <div className="mt-4">
-                <Card className="!p-0 overflow-x-auto">
-                  <div className="px-5 py-3 flex items-center justify-between" style={{ borderBottom: `1px solid ${taupeBorder}` }}>
-                    <div className="text-[10px] uppercase tracking-wider" style={{ color: taupe }}>
-                      Recent signups · last 30 days ({recentSignups.length})
-                    </div>
-                  </div>
-                  {recentSignups.length === 0 ? (
-                    <p className="px-5 py-4 text-xs" style={{ color: taupe }}>No signups in the last 30 days.</p>
-                  ) : (
-                    <table className="w-full text-sm">
-                      <thead style={{ background: cream, borderBottom: `1px solid ${taupeBorder}` }}>
-                        <tr>
-                          <th className="text-left px-3 py-2 font-normal text-[10px] tracking-wider uppercase" style={{ color: taupe }}>Name</th>
-                          <th className="text-left px-3 py-2 font-normal text-[10px] tracking-wider uppercase" style={{ color: taupe }}>Email</th>
-                          <th className="text-left px-3 py-2 font-normal text-[10px] tracking-wider uppercase" style={{ color: taupe }}>Role</th>
-                          <th className="text-left px-3 py-2 font-normal text-[10px] tracking-wider uppercase" style={{ color: taupe }}>Signed up from</th>
-                          <th className="text-left px-3 py-2 font-normal text-[10px] tracking-wider uppercase" style={{ color: taupe }}>When</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {recentSignups.map((r) => (
-                          <tr key={r.user_id} style={{ borderTop: `1px solid ${taupeBorder}` }}>
-                            <td className="px-3 py-2" style={{ color: forest }}>{r.name}</td>
-                            <td className="px-3 py-2" style={{ color: taupe }}>{r.email}</td>
-                            <td className="px-3 py-2 capitalize" style={{ color: forest }}>{r.role}</td>
-                            <td className="px-3 py-2" style={{ color: forest }}>
-                              {r.source_label}
-                              {r.utm_campaign ? <span style={{ color: taupe }}> · {r.utm_campaign}</span> : null}
-                            </td>
-                            <td className="px-3 py-2 whitespace-nowrap" style={{ color: taupe }}>{fmtRelativeExact(r.signed_up_at)}</td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  )}
-                </Card>
-              </div>
+              {/* Per-user signup origin lives in Live presence, not duplicated here. */}
+
             </section>
 
-            {/* ============ Funnels ============ */}
-            <section className="mb-12">
-              <SectionHeader title="Activation funnels" insight={ins.activation} />
-              <div className="grid md:grid-cols-2 gap-4">
-                <Funnel title="Therapist activation" steps={data.therapist_funnel} />
-                <Funnel title="Client activation" steps={data.client_funnel} />
-              </div>
-            </section>
 
             {/* ============ Therapist table ============ */}
             <section className="mb-12">

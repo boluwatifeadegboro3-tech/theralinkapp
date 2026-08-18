@@ -211,8 +211,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
 
     if (!error && data?.user?.id) {
+      // Role hint so therapists never receive the client welcome email. The
+      // function still resolves the real role server-side when it can.
+      let roleHint: 'client' | 'therapist' = 'client';
+      try {
+        if (localStorage.getItem('theralink_role_intent') === 'therapist') roleHint = 'therapist';
+      } catch { /* storage unavailable */ }
       supabase.functions.invoke('send-welcome-email', {
-        body: { userId: data.user.id, role: 'client' },
+        body: { userId: data.user.id, role: roleHint },
       }).then(({ error: welcomeError }) => {
         if (welcomeError) console.warn('Welcome email failed:', welcomeError.message);
       }).catch((welcomeError) => {

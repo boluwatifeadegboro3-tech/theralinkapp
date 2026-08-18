@@ -4,6 +4,7 @@ import { Activity, Brain, TrendingDown, Tag, Zap, Moon, Battery } from 'lucide-r
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { Badge } from '@/components/ui/badge';
+import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
 
 interface CheckIn {
   id: string;
@@ -102,7 +103,7 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
     {
       icon: Activity,
       label: 'Avg Mood',
-      value: snapshot.avgMood !== null ? `${snapshot.avgMood}/10` : '.',
+      value: snapshot.avgMood !== null ? `${snapshot.avgMood}/10` : 'No data',
       sub: 'Last 7 days',
       color: moodColor,
       bg: 'bg-primary/5',
@@ -110,7 +111,7 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
     {
       icon: Brain,
       label: 'Avg Stress',
-      value: snapshot.avgStress !== null ? `${snapshot.avgStress}/10` : '.',
+      value: snapshot.avgStress !== null ? `${snapshot.avgStress}/10` : 'No data',
       sub: 'Last 7 days',
       color: stressColor,
       bg: 'bg-orange-500/5',
@@ -134,7 +135,7 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
     {
       icon: Moon,
       label: 'Avg Sleep',
-      value: snapshot.avgSleep !== null ? `${snapshot.avgSleep}/5` : '.',
+      value: snapshot.avgSleep !== null ? `${snapshot.avgSleep}/5` : 'No data',
       sub: 'Last 7 days',
       color: snapshot.avgSleep === null ? 'text-muted-foreground'
         : snapshot.avgSleep >= 4 ? 'text-green-600'
@@ -145,7 +146,7 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
     {
       icon: Battery,
       label: 'Avg Energy',
-      value: snapshot.avgEnergy !== null ? `${snapshot.avgEnergy}/5` : '.',
+      value: snapshot.avgEnergy !== null ? `${snapshot.avgEnergy}/5` : 'No data',
       sub: 'Last 7 days',
       color: snapshot.avgEnergy === null ? 'text-muted-foreground'
         : snapshot.avgEnergy >= 4 ? 'text-green-600'
@@ -164,7 +165,7 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
               <card.icon className={`h-3.5 w-3.5 ${card.color}`} />
               <span className="text-[11px] text-muted-foreground font-medium">{card.label}</span>
             </div>
-            <p className={`text-xl font-bold ${card.color}`}>{card.value}</p>
+            <p className={`${card.value === 'No data' ? 'text-sm font-medium' : 'text-xl font-bold'} ${card.color}`}>{card.value}</p>
             <p className="text-[10px] text-muted-foreground mt-0.5">{card.sub}</p>
           </div>
         ))}
@@ -177,7 +178,7 @@ export function SessionSnapshotStrip({ clientId }: SessionSnapshotStripProps) {
             <span>Top feelings:</span>
           </div>
           {snapshot.topTags.map(tag => (
-            <Badge key={tag} variant="secondary" className="text-[11px] px-2 py-0 h-5">{tag}</Badge>
+            <Badge key={tag} variant="secondary" className="text-[11px] px-2 py-0 h-5">{formatFeelingTagWithEmoji(tag)}</Badge>
           ))}
         </div>
       )}

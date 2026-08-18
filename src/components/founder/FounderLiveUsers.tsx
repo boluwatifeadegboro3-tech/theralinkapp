@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Search, RefreshCw } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { formatRegion } from '@/lib/regionLabels';
 
 const cream = '#FAF7F2';
 const forest = '#2F4F3E';
@@ -12,6 +13,7 @@ interface LiveUser {
   name: string;
   email: string | null;
   country: string | null;
+  signup_source: string | null;
   created_at: string;
   last_active_at: string | null;
   current_streak: number | null;
@@ -22,6 +24,7 @@ interface LiveUser {
   latest_mood: number | null;
   therapist_connected: boolean;
 }
+
 
 interface Counts {
   online_now: number;
@@ -154,7 +157,7 @@ export function FounderLiveUsers() {
           <table className="w-full text-sm">
             <thead>
               <tr style={{ background: cream, color: taupe }} className="text-[10px] uppercase tracking-[0.12em]">
-                {['User', 'Role', 'Country', 'Therapist', 'Check-ins', 'Journals', 'AI', 'Streak', 'Last active', 'Last seen'].map((h) => (
+                {['User', 'Signed up from', 'Role', 'Region', 'Therapist', 'Check-ins', 'Journals', 'AI', 'Streak', 'Last active', 'Last seen'].map((h) => (
                   <th key={h} className="text-left font-medium px-3 py-2 whitespace-nowrap">{h}</th>
                 ))}
               </tr>
@@ -168,8 +171,9 @@ export function FounderLiveUsers() {
                       <div className="font-medium">{u.name}</div>
                       <div className="text-xs" style={{ color: taupe }}>{u.email ?? '—'}</div>
                     </td>
+                    <td className="px-3 py-2 capitalize">{u.signup_source || 'Direct'}</td>
                     <td className="px-3 py-2">{u.is_therapist ? 'Therapist' : 'Client'}</td>
-                    <td className="px-3 py-2">{u.country ?? '—'}</td>
+                    <td className="px-3 py-2">{formatRegion(u.country)}</td>
                     <td className="px-3 py-2">{u.therapist_connected ? 'Connected' : '—'}</td>
                     <td className="px-3 py-2">{u.check_ins}</td>
                     <td className="px-3 py-2">{u.reflections}</td>
@@ -192,7 +196,7 @@ export function FounderLiveUsers() {
               })}
               {users.length === 0 && (
                 <tr>
-                  <td colSpan={10} className="px-3 py-6 text-center text-sm" style={{ color: taupe }}>
+                  <td colSpan={11} className="px-3 py-6 text-center text-sm" style={{ color: taupe }}>
                     No users match that search.
                   </td>
                 </tr>

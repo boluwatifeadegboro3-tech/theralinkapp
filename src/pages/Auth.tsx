@@ -266,7 +266,22 @@ export default function Auth() {
       } else {
         const { error } = await signIn(email, password);
         if (error) {
-          toast({ title: t('errors.invalidCredentials'), description: t('errors.invalidCredentials'), variant: 'destructive' });
+          // Distinguish "you have no account yet" from a genuinely wrong password.
+          let hasAccount = true;
+          try {
+            const { data: exists } = await supabase.rpc('account_exists_for_email' as never, { _email: email.trim() } as never);
+            if (exists === false) hasAccount = false;
+          } catch { /* fall back to the generic message */ }
+          if (!hasAccount) {
+            toast({
+              title: 'No account found',
+              description: `We could not find a Theralink account for ${email.trim()}. Create one to get started.`,
+              variant: 'destructive',
+            });
+            setMode('signup');
+          } else {
+            toast({ title: t('errors.invalidCredentials'), description: t('errors.invalidCredentials'), variant: 'destructive' });
+          }
         } else {
           if (!rememberMe) sessionStorage.setItem('theralink_session_only', 'true');
           else sessionStorage.removeItem('theralink_session_only');

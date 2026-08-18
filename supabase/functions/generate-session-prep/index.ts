@@ -292,31 +292,57 @@ Output exactly these headings:
 Dataset:
 ${JSON.stringify(dataset, null, 2)}`;
 
-    const aiResponse = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Lovable-API-Key': lovableApiKey,
-      },
-      body: JSON.stringify({
-        model: 'openai/gpt-5-mini',
-        service_tier: 'priority',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userPrompt },
-        ],
-        max_completion_tokens: 2200,
-      }),
-    });
+    // Ask the gateway, retrying on a second model when the first returns an
+    // empty completion (reasoning models occasionally spend the whole budget).
+    const askModel = async (model: string, maxTokens: number) => {
+      const res = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Lovable-API-Key': lovableApiKey },
+        body: JSON.stringify({
+          model,
+          messages: [
+            { role: 'system', content: systemPrompt },
+            { role: 'user', content: userPrompt },
+          ],
+          max_completion_tokens: maxTokens,
+        }),
+      });
+      if (!res.ok) {
+        console.error('AI API error:', model, await res.text());
+        return '';
+      }
+      const body = await res.json();
+      return String(body.choices?.[0]?.message?.content ?? '').trim();
+    };
 
-    if (!aiResponse.ok) {
-      const details = await aiResponse.text();
-      console.error('AI API error:', details);
-      return json({ error: 'Failed to generate session prep', details }, 502);
+    let summary = await askModel('openai/gpt-5-mini', 3000);
+    if (!summary) summary = await askModel('google/gemini-2.5-flash', 3000);
+
+    if (!summary) {
+      // Deterministic fallback so the therapist always sees the evidence.
+      const m = dataset.measurementSummary;
+      const lines = [
+        '1. Client Overview',
+        `- ${dataset.client.name}. ${m.checkInCount90Days} check-ins in the last 90 days, ${m.checkInsSinceLastSession} since the last session.`,
+        dataset.client.goals.length ? `- Goals: ${dataset.client.goals.join(', ')}.` : '- Goals: not yet shared.',
+        '',
+        '2. Emotional Timeline',
+        `- Average mood ${m.averageMood ?? 'not recorded'}, average stress ${m.averageStress ?? 'not recorded'}, sleep ${m.averageSleep ?? 'not recorded'}, energy ${m.averageEnergy ?? 'not recorded'}.`,
+        `- Mood trend ${m.moodTrend}. stress trend ${m.stressTrend}.`,
+        m.dominantEmotionWords?.length ? `- Recurring themes: ${m.dominantEmotionWords.join(', ')}.` : '',
+        '',
+        '3. Clinical Timeline',
+        ...(dataset.clinicalTimeline.length ? dataset.clinicalTimeline.slice(-12).map((e: string) => `- ${e}`) : ['- No entries since the last session.']),
+        '',
+        '4. Flags',
+        ...(dataset.risk.activeRiskFlags.length ? dataset.risk.activeRiskFlags.map((f: string) => `- ${f}`) : ['- No active risk flags.']),
+        '',
+        '5. Clinical Reminder',
+        '- This is a summary of client-entered data. Clinical judgement remains with you.',
+      ].filter(Boolean);
+      summary = lines.join('\n');
     }
 
-    const aiData = await aiResponse.json();
-    const summary = aiData.choices?.[0]?.message?.content || 'Unable to generate clinical briefing.';
 
     await supabase.from('audit_logs').insert({
       table_name: 'therapist_session_prep',

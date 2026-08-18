@@ -33,7 +33,22 @@ const SESSION_FORMATS: { v: 'in_person' | 'online' | 'both'; l: string }[] = [
   { v: 'both', l: 'Both' },
 ];
 const LANGUAGE_PRESETS = ['English', 'Spanish', 'French', 'German', 'Arabic', 'Mandarin', 'Hindi', 'Portuguese'];
-const ACCREDITATION_BODIES = ['BACP', 'UKCP', 'BPS', 'HCPC', 'BABCP', 'NCS', 'COSCA', 'IACP', 'Other'];
+// Theralink is international, so registering bodies are not UK-only.
+const ACCREDITATION_BODIES = [
+  // UK & Ireland
+  'BACP', 'UKCP', 'BPS', 'HCPC', 'BABCP', 'NCPS', 'COSCA', 'IACP', 'PSI',
+  // North America
+  'APA (US)', 'NBCC (US)', 'ACA (US)', 'AAMFT (US)', 'NASW (US)', 'State licensing board (US)',
+  'CPA (Canada)', 'CRPO (Ontario)', 'CCPA (Canada)',
+  // Europe
+  'EAP (Europe)', 'EFPA (Europe)', 'National psychology board (Europe)',
+  // Africa, Middle East, Asia, Oceania, LATAM
+  'HPCSA (South Africa)', 'Nigerian Psychological Association', 'CDA / DHA (UAE)',
+  'RCI (India)', 'Singapore Register of Psychologists', 'HKPS (Hong Kong)',
+  'AHPRA (Australia)', 'PBANZ (New Zealand)', 'NZAC (New Zealand)',
+  'Consejo / Colegio de Psicólogos (Latin America)',
+  'Other',
+];
 const FEE_CURRENCIES = ['GBP', 'EUR', 'USD', 'CAD', 'AUD', 'NGN', 'ZAR', 'AED'];
 const AVAILABILITY_SLOTS = ['Weekday mornings', 'Weekday afternoons', 'Weekday evenings', 'Weekends'];
 
@@ -80,6 +95,7 @@ export default function TherapistOnboarding() {
 
   // Step 2. Credentials
   const [accreditationBody, setAccreditationBody] = useState('');
+  const [customBody, setCustomBody] = useState(false);
   const [accreditationNumber, setAccreditationNumber] = useState('');
   const [showAccreditation, setShowAccreditation] = useState(true);
   const [yearsExperience, setYearsExperience] = useState('');
@@ -243,7 +259,7 @@ export default function TherapistOnboarding() {
     !!title && name.trim().length > 0 &&
     !!modality && (modality !== 'Other' || modalityOther.trim().length > 0) &&
     clientCount !== '' && Number(clientCount) >= 0 && Number(clientCount) <= 200 &&
-    challenges.length > 0 && (!challenges.includes('Other') || challengeOther.trim().length > 0) &&
+    (!challenges.includes('Other') || challengeOther.trim().length > 0) &&
     !!referral;
 
   const step2Valid =
@@ -591,7 +607,7 @@ export default function TherapistOnboarding() {
                     <Input type="number" inputMode="numeric" min={0} max={200}
                       value={clientCount} onChange={(e) => setClientCount(e.target.value)} placeholder="e.g. 12" />
                   </Field>
-                  <Field label="Biggest challenge between sessions *" hint="Pick one or more.">
+                  <Field label="Biggest challenge between sessions" hint="Optional. Pick one or more.">
                     <div className="flex flex-wrap gap-2">
                       {CHALLENGES.map((c) => {
                         const active = challenges.includes(c);
@@ -627,13 +643,28 @@ export default function TherapistOnboarding() {
 
               {step === 2 && (
                 <>
-                  <Field label="Accreditation body *">
-                    <Select value={accreditationBody} onValueChange={setAccreditationBody}>
+                  <Field label="Accreditation body *" hint="Wherever you practise. choose your local regulator or register.">
+                    <Select
+                      value={ACCREDITATION_BODIES.includes(accreditationBody) ? accreditationBody : (customBody ? 'Other' : '')}
+                      onValueChange={(v) => {
+                        setCustomBody(v === 'Other');
+                        setAccreditationBody(v === 'Other' ? '' : v);
+                      }}
+                    >
                       <SelectTrigger><SelectValue placeholder="Select your registering body" /></SelectTrigger>
                       <SelectContent>
                         {ACCREDITATION_BODIES.map((b) => <SelectItem key={b} value={b}>{b}</SelectItem>)}
                       </SelectContent>
                     </Select>
+                    {customBody && (
+                      <Input
+                        className="mt-2"
+                        value={accreditationBody}
+                        onChange={(e) => setAccreditationBody(e.target.value)}
+                        placeholder="Type your regulator or register"
+                        maxLength={80}
+                      />
+                    )}
                   </Field>
                   <Field label="Registration number *">
                     <Input value={accreditationNumber} onChange={(e) => setAccreditationNumber(e.target.value)} placeholder="e.g. 123456" maxLength={60} />

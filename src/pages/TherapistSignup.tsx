@@ -90,9 +90,9 @@ const aboutSchema = z.object({
   licenseExpiry: z.string().optional(),
   yearsExperience: z.coerce.number().min(0).max(60),
   yearsLicensed: z.coerce.number().min(0).max(60),
-  degree: z.string().optional(),
-  institution: z.string().optional(),
-  graduationYear: z.coerce.number().min(1950).max(new Date().getFullYear()).optional().or(z.literal('')),
+  degree: z.string().min(2, 'Highest qualification is required'),
+  institution: z.string().min(2, 'Awarding institution is required'),
+  graduationYear: z.coerce.number({ invalid_type_error: 'Year of qualification is required' }).min(1950, 'Enter a valid year').max(new Date().getFullYear(), 'Enter a valid year'),
   specialties: z.array(z.string()).min(1, 'Select at least one specialty'),
   modalities: z.array(z.string()).min(1, 'Select at least one therapeutic modality'),
   therapyTypes: z.array(z.string()).min(1, 'Select at least one therapy type'),
@@ -864,6 +864,9 @@ export default function TherapistSignup() {
                       </div>
                       <div className="space-y-2">
                         <Label>Professional headshot *</Label>
+                        <p className="text-xs text-muted-foreground">
+                          This must be a clear photo of yourself, face visible, no logos, avatars or group photos.
+                        </p>
                         <div className="flex items-center gap-3">
                           {headshotUrl ? (
                             <img src={headshotUrl} alt="Headshot preview" className="w-20 h-20 rounded-full object-cover border border-border" />
@@ -963,17 +966,20 @@ export default function TherapistSignup() {
                   {aboutSubStep === 4 && (
                     <>
                       <div className="space-y-2">
-                        <Label>Degree</Label>
+                        <Label>Highest qualification *</Label>
                         <Input placeholder="Master of Arts in Clinical Psychology" {...aboutForm.register('degree')} />
+                        {aboutForm.formState.errors.degree && <p className="text-sm text-destructive">{aboutForm.formState.errors.degree.message}</p>}
                       </div>
                       <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
-                          <Label>Institution</Label>
+                          <Label>Institution *</Label>
                           <Input placeholder="University name" {...aboutForm.register('institution')} />
+                          {aboutForm.formState.errors.institution && <p className="text-sm text-destructive">{aboutForm.formState.errors.institution.message}</p>}
                         </div>
                         <div className="space-y-2">
-                          <Label>Graduation Year</Label>
+                          <Label>Year qualified *</Label>
                           <Input type="number" min="1950" max={new Date().getFullYear()} placeholder="2015" {...aboutForm.register('graduationYear')} />
+                          {aboutForm.formState.errors.graduationYear && <p className="text-sm text-destructive">{aboutForm.formState.errors.graduationYear.message}</p>}
                         </div>
                       </div>
                       <div className="space-y-2">

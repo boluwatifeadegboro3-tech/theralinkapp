@@ -110,11 +110,18 @@ export function SessionRequestsCard() {
       .limit(50);
     const crUserIds = ((crRows || []) as any[]).map(r => r.client_user_id);
     if (crUserIds.length > 0) {
-      const { data: crProfs } = await supabase.from('profiles')
-        .select('id, nickname, public_display_name').in('id', crUserIds);
-      (crProfs || []).forEach((p: any) =>
-        userNameMap.set(p.id, p.public_display_name || p.nickname || 'Client')
-      );
+      // Requester profiles are not directly readable before acceptance, so the
+      // real name comes from a scoped function instead of falling back to "Client".
+      const { data: names } = await supabase.rpc('get_requester_display_names' as never, { _client_ids: crUserIds } as never);
+      ((names || []) as any[]).forEach((n: any) => userNameMap.set(n.id, n.display_name || 'Client'));
+      const missing = crUserIds.filter(id => !userNameMap.get(id));
+      if (missing.length > 0) {
+        const { data: crProfs } = await supabase.from('profiles')
+          .select('id, nickname, public_display_name').in('id', missing);
+        (crProfs || []).forEach((p: any) =>
+          userNameMap.set(p.id, p.public_display_name || p.nickname || 'Client')
+        );
+      }
     }
 
     // Outbound connection invitations
