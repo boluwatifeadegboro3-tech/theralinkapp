@@ -31,7 +31,10 @@ export function QuickCheckInCard() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [mood, setMood] = useState<number | null>(null);
+  const [sleep, setSleep] = useState<number | null>(null);
+  const [energy, setEnergy] = useState<number | null>(null);
   const [tags, setTags] = useState<string[]>([]);
+
   const [custom, setCustom] = useState<string[]>([]);
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState('');
