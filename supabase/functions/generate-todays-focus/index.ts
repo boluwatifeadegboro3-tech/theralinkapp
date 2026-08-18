@@ -949,11 +949,11 @@ Routing (tool → destination the user actually lands on):
 - moment → generic somatic reset (route: /emergency-calm?start=grounding)
 Match the tool to the verb. Writing → journal. Breath → breathe. Sensory grounding → ground. Talking through → thera_ai. Wind-down → ritual.
 
-RULE 3 — 7-DAY DIVERSITY.
-Do not repeat any of the following within this generation: opening line themes, step-type triples, or specific instructions used in the last 7 days. Every day must feel genuinely different.
-${hasEnoughHistory ? `- Primary theme must differ from these last 3 days: ${[...last3Themes].map((t) => `"${t}"`).join(", ")}
+RULE 3 — DIVERSITY.
+Do not repeat any of the following within this generation: opening line themes, step-type triples, or specific instructions used recently. Every day must feel genuinely different.
+${hasEnoughHistory ? `- Primary theme must differ from these last 10 days: ${[...recentThemes].map((t) => `"${t}"`).join(", ")}
 - Do NOT use the same trio of step tools as yesterday: ${JSON.stringify(yesterdayTools)}
-- Opening must differ from these last 3: ${[...last3Openings].slice(0, 3).map((t) => `"${t}"`).join(", ")}
+- Opening must differ from these last 10: ${[...recentOpenings].slice(0, 10).map((t) => `"${t}"`).join(", ")}
 - Do NOT repeat any of these instructions (last 7 days): ${[...last7Instructions].slice(0, 15).map((t) => `"${t}"`).join(", ")}` : "- Diversity rules skipped (fewer than 3 days of history)."}
 
 RULE 4 — PATTERN LINES.
@@ -1080,8 +1080,8 @@ OUTPUT. STRICT JSON ONLY:
 
       // Retry once for diversity/frame if violated.
       if (focus && hasEnoughHistory) {
-        const violatesTheme = last3Themes.has(focus.theme.toLowerCase());
-        const violatesOpening = last3Openings.has(normaliseText(focus.opening_line));
+        const violatesTheme = recentThemes.has(focus.theme.toLowerCase());
+        const violatesOpening = recentOpenings.has(normaliseText(focus.opening_line));
         const violatesTools = yesterdayTools.length === 3 && JSON.stringify(focus.steps.map((s) => s.tool)) === JSON.stringify(yesterdayTools);
         const violatesInstr = focus.steps.some((s) => last7Instructions.has(normaliseText(s.instruction)));
         if (violatesTheme || violatesOpening || violatesTools || violatesInstr) {
