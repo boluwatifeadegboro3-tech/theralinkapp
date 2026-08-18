@@ -157,7 +157,7 @@ export function FounderLiveUsers() {
           <table className="w-full text-sm">
             <thead>
               <tr style={{ background: cream, color: taupe }} className="text-[10px] uppercase tracking-[0.12em]">
-                {['User', 'Role', 'Country', 'Therapist', 'Check-ins', 'Journals', 'AI', 'Streak', 'Last active', 'Last seen'].map((h) => (
+                {['User', 'Signed up from', 'Role', 'Region', 'Therapist', 'Check-ins', 'Journals', 'AI', 'Streak', 'Last active', 'Last seen'].map((h) => (
                   <th key={h} className="text-left font-medium px-3 py-2 whitespace-nowrap">{h}</th>
                 ))}
               </tr>
