@@ -79,6 +79,55 @@ interface Application {
 }
 
 
+/** Field names already rendered in the structured sections above. */
+const RENDERED_FIELDS = new Set([
+  'id', 'user_id', 'status', 'submitted_at', 'reviewed_at', 'reviewed_by', 'created_at', 'updated_at',
+  'rejection_reason', 'extras', 'credential', 'profile', 'full_name', 'professional_title', 'phone',
+  'website', 'license_type', 'license_number', 'license_state', 'license_expiry', 'years_experience',
+  'degree', 'institution', 'graduation_year', 'specialties', 'bio', 'hourly_rate', 'currency',
+]);
+
+function humanLabel(key: string) {
+  return key.replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+}
+
+/**
+ * Catch-all so admins see every answer a therapist submitted, including newer
+ * application questions that have no dedicated section yet.
+ */
+function AllSubmittedAnswers({ application }: { application: Application }) {
+  const entries = Object.entries(application as Record<string, unknown>).filter(([key, value]) => {
+    if (RENDERED_FIELDS.has(key)) return false;
+    if (value === null || value === undefined || value === '') return false;
+    if (Array.isArray(value) && value.length === 0) return false;
+    return true;
+  });
+
+  if (entries.length === 0) return null;
+
+  return (
+    <div className="bg-muted/50 rounded-lg p-4">
+      <h4 className="text-sm font-semibold text-foreground mb-3">All submitted answers</h4>
+      <div className="grid sm:grid-cols-2 gap-3 text-sm">
+        {entries.map(([key, value]) => (
+          <div key={key} className="min-w-0">
+            <span className="text-muted-foreground">{humanLabel(key)}:</span>{' '}
+            <span className="text-foreground break-words">
+              {Array.isArray(value)
+                ? value.join(', ')
+                : typeof value === 'object'
+                  ? JSON.stringify(value)
+                  : typeof value === 'boolean'
+                    ? (value ? 'Yes' : 'No')
+                    : String(value)}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function ApplicationDetails({ application }: { application: Application }) {
   const [isOpen, setIsOpen] = useState(false);
 
