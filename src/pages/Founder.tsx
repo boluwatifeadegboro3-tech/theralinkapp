@@ -7,7 +7,7 @@ import { fmtRelativeExact, fmtDate, humanRate, lightForRate, lightForDelta, freq
 import { exportCsv } from "@/lib/founder/exportCsv";
 import { FounderCopilot } from "@/components/founder/FounderCopilot";
 import { FounderLiveUsers } from "@/components/founder/FounderLiveUsers";
-import { FounderActivityFeed } from "@/components/founder/FounderActivityFeed";
+
 import { FounderPlatformAnalytics } from "@/components/founder/FounderPlatformAnalytics";
 
 

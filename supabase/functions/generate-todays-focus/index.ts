@@ -901,8 +901,10 @@ Deno.serve(async (req) => {
     const hasEnoughHistory = recentFocuses.length >= 3;
     const cap = wordCapFor(energyTier);
 
-    const last3Themes = new Set(recentFocuses.slice(0, 3).map((r) => r.theme.toLowerCase()));
-    const last3Openings = new Set(recentFocuses.slice(0, 3).map((r) => normaliseText(r.opening_line)));
+    // Exclude the last ~10 days of themes/openings so consecutive days feel
+    // genuinely distinct rather than reworded repeats (spec: ~10, not 3).
+    const recentThemes = new Set(recentFocuses.slice(0, 10).map((r) => r.theme.toLowerCase()));
+    const recentOpenings = new Set(recentFocuses.slice(0, 10).map((r) => normaliseText(r.opening_line)));
     const last7Instructions = new Set<string>();
     for (const r of recentFocuses) for (const i of r.step_instructions) if (i) last7Instructions.add(normaliseText(i));
     const yesterdayTools = (recentFocuses[0]?.step_tools ?? []) as Tool[];
