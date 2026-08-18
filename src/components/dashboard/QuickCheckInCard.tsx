@@ -291,7 +291,7 @@ export function QuickCheckInCard() {
             <input
               autoFocus
               value={draft}
-              maxLength={24}
+              maxLength={60}
               onChange={(e) => setDraft(e.target.value)}
               onBlur={addCustom}
               onKeyDown={(e) => {
