@@ -196,7 +196,7 @@ export function FounderLiveUsers() {
               })}
               {users.length === 0 && (
                 <tr>
-                  <td colSpan={10} className="px-3 py-6 text-center text-sm" style={{ color: taupe }}>
+                  <td colSpan={11} className="px-3 py-6 text-center text-sm" style={{ color: taupe }}>
                     No users match that search.
                   </td>
                 </tr>
