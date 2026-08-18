@@ -171,8 +171,9 @@ export function FounderLiveUsers() {
                       <div className="font-medium">{u.name}</div>
                       <div className="text-xs" style={{ color: taupe }}>{u.email ?? '—'}</div>
                     </td>
+                    <td className="px-3 py-2 capitalize">{u.signup_source || 'Direct'}</td>
                     <td className="px-3 py-2">{u.is_therapist ? 'Therapist' : 'Client'}</td>
-                    <td className="px-3 py-2">{u.country ?? '—'}</td>
+                    <td className="px-3 py-2">{formatRegion(u.country)}</td>
                     <td className="px-3 py-2">{u.therapist_connected ? 'Connected' : '—'}</td>
                     <td className="px-3 py-2">{u.check_ins}</td>
                     <td className="px-3 py-2">{u.reflections}</td>
