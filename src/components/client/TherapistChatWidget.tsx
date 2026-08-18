@@ -143,15 +143,16 @@ function TherapistChatCard({
 
   const handleDisconnect = async () => {
     setDisconnecting(true);
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from('therapist_clients')
       .update({ status: 'ended' })
-      .eq('id', connection.id);
+      .eq('id', connection.id)
+      .select('id');
 
-    if (error) {
+    if (error || !data || data.length === 0) {
       toast({
         title: 'Error',
-        description: 'Failed to disconnect from therapist.',
+        description: 'Failed to disconnect from therapist. Please try again or contact support.',
         variant: 'destructive',
       });
     } else {
