@@ -6694,6 +6694,7 @@ export type Database = {
         Returns: Json
       }
       accept_invite_token: { Args: { p_token: string }; Returns: string }
+      account_exists_for_email: { Args: { _email: string }; Returns: boolean }
       admin_set_user_moderation: {
         Args: {
           p_action: string
