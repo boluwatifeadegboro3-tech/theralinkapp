@@ -154,10 +154,19 @@ export default function Connections() {
     if (!user) return;
     if (!confirm('Disconnect from this therapist? They will no longer see your shared reflections.')) return;
     setBusy(therapistId);
-    await supabase.from('therapist_clients')
+    const { error } = await supabase.from('therapist_clients')
       .update({ status: 'ended' })
       .eq('therapist_user_id', therapistId)
       .eq('client_user_id', user.id);
+    if (error) {
+      setBusy(null);
+      toast({
+        title: 'Could not disconnect',
+        description: error.message,
+        variant: 'destructive',
+      });
+      return;
+    }
     await supabase.from('connection_history').insert({
       client_user_id: user.id,
       therapist_user_id: therapistId,
