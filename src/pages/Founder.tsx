@@ -239,36 +239,6 @@ function DailyChart({ data }: { data: { date: string; therapists: number; client
   );
 }
 
-// ============== Funnel ==============
-function Funnel({ title, steps }: { title: string; steps: { step: string; count: number }[] }) {
-  const top = steps[0]?.count ?? 0;
-  return (
-    <Card>
-      <div className="text-xs font-medium mb-3" style={{ color: forest }}>{title}</div>
-      <div className="space-y-2">
-        {steps.map((s, i) => {
-          const pct = top > 0 ? (s.count / top) * 100 : 0;
-          const prev = i > 0 ? steps[i - 1].count : null;
-          const drop = prev !== null && prev > 0 ? Math.round(((prev - s.count) / prev) * 100) : null;
-          return (
-            <div key={s.step}>
-              <div className="flex items-baseline justify-between text-xs mb-1">
-                <span style={{ color: forest }}>{s.step}</span>
-                <span style={{ color: taupe }}>
-                  {s.count}{top > 0 && ` (${Math.round((s.count / top) * 100)}%)`}
-                  {drop !== null && drop > 0 && <span className="ml-2" style={{ color: terracotta }}>−{drop}%</span>}
-                </span>
-              </div>
-              <div className="h-1.5 rounded-sm overflow-hidden" style={{ background: "#F2EBE0" }}>
-                <div className="h-full transition-all duration-500" style={{ width: `${pct}%`, background: forest }} />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </Card>
-  );
-}
 
 // ============== Detail drawer ==============
 function Drawer({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: React.ReactNode }) {
