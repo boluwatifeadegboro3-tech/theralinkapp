@@ -158,7 +158,7 @@ export default function Growth() {
                 </div>
               )}
 
-              {/* 4: the score, the trend and the comparison */}
+              {/* 4: the score, then the measured detail (week / month / year) */}
               <WellbeingScoreCard
                 score={data.wellbeingScore}
                 changeSinceJoin={data.scoreSinceJoin}
@@ -166,9 +166,8 @@ export default function Growth() {
                 hasEnough={data.hasEnough}
               />
 
-              <ProgressTrendCard daily={data.daily} />
+              <ProgressOverview />
 
-              <CompareCard snapshots={data.snapshots} />
 
               <RecoveryCard
                 start={data.recoveryStart}
