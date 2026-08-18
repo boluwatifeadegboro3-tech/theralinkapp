@@ -606,7 +606,7 @@ export default function TherapistOnboarding() {
                     <Input type="number" inputMode="numeric" min={0} max={200}
                       value={clientCount} onChange={(e) => setClientCount(e.target.value)} placeholder="e.g. 12" />
                   </Field>
-                  <Field label="Biggest challenge between sessions" hint="Optional. Pick one or more.">ics
+                  <Field label="Biggest challenge between sessions" hint="Optional. Pick one or more.">
                     <div className="flex flex-wrap gap-2">
                       {CHALLENGES.map((c) => {
                         const active = challenges.includes(c);
