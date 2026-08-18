@@ -22,6 +22,53 @@ const FACES = [
 
 const DEFAULT_TOPICS = ['Work', 'Sleep', 'People', 'Money', 'Health', 'Nothing specific'];
 const CUSTOM_KEY = 'theralink:checkin_topics';
+/** Compact 1-5 scale used for sleep and energy, with a direction hint. */
+function ScaleRow({
+  label,
+  hint,
+  options,
+  value,
+  onChange,
+}: {
+  label: string;
+  hint: string;
+  options: string[];
+  value: number | null;
+  onChange: (v: number) => void;
+}) {
+  return (
+    <div>
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-[13px] font-medium" style={{ color: INK }}>{label}</p>
+        <span className="text-[11.5px]" style={{ color: INK_SOFT }}>{hint}</span>
+      </div>
+      <div className="mt-2.5 grid grid-cols-5 gap-1.5">
+        {options.map((opt, i) => {
+          const v = i + 1;
+          const active = value === v;
+          return (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => onChange(v)}
+              aria-pressed={active}
+              className="rounded-xl px-1 py-2.5 text-[11.5px] transition-colors"
+              style={{
+                background: active ? FOREST : 'transparent',
+                color: active ? '#fff' : INK_SOFT,
+                border: `1px solid ${active ? FOREST : 'rgba(0,0,0,0.10)'}`,
+                fontWeight: active ? 600 : 400,
+              }}
+            >
+              {opt}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 
 /**
  * Five-second check-in: one mood face, then what's on your mind. Writes to the
@@ -31,7 +78,10 @@ export function QuickCheckInCard() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [mood, setMood] = useState<number | null>(null);
+  const [sleep, setSleep] = useState<number | null>(null);
+  const [energy, setEnergy] = useState<number | null>(null);
   const [tags, setTags] = useState<string[]>([]);
+
   const [custom, setCustom] = useState<string[]>([]);
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState('');
@@ -95,7 +145,7 @@ export function QuickCheckInCard() {
   };
 
   const addCustom = () => {
-    const value = draft.trim().slice(0, 24);
+    const value = draft.trim().slice(0, 60);
     if (!value) { setAdding(false); return; }
     if (!topics.some((t) => t.toLowerCase() === value.toLowerCase())) {
       persistCustom([value, ...custom].slice(0, 12));
@@ -121,6 +171,9 @@ export function QuickCheckInCard() {
         mood_int: mood,
         stress_int: Math.max(1, Math.min(10, 11 - mood)),
         feeling_tags: normalised,
+        sleep_quality_int: sleep,
+        energy_level_int: energy,
+
       } as any).select('id').single();
       if (error) throw error;
       setTodayId((data as any)?.id ?? null);
@@ -291,7 +344,7 @@ export function QuickCheckInCard() {
             <input
               autoFocus
               value={draft}
-              maxLength={24}
+              maxLength={60}
               onChange={(e) => setDraft(e.target.value)}
               onBlur={addCustom}
               onKeyDown={(e) => {
@@ -316,6 +369,26 @@ export function QuickCheckInCard() {
           )}
         </div>
       </div>
+
+      {/* 3. Sleep and energy */}
+      <div className="mt-6 pt-4 border-t border-card-border/70 space-y-4">
+        <ScaleRow
+          label="How did you sleep?"
+          hint="Higher = better sleep"
+          options={['Very poor', 'Poor', 'Okay', 'Good', 'Great']}
+          value={sleep}
+          onChange={setSleep}
+        />
+        <ScaleRow
+          label="Energy right now"
+          hint="Higher = more energy"
+          options={['Empty', 'Low', 'Steady', 'High', 'Full']}
+          value={energy}
+          onChange={setEnergy}
+        />
+      </div>
+
+
 
 
       {/* 3. Log */}

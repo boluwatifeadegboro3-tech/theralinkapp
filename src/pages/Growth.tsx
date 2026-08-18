@@ -8,8 +8,8 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { useJourneyData, type TrendItem } from '@/hooks/useJourneyData';
 import { WellbeingWheel } from '@/components/growth/WellbeingWheel';
 import { JourneyMonths } from '@/components/growth/JourneyMonths';
-import { ProgressTrendCard } from '@/components/growth/ProgressTrendCard';
-import { CompareCard } from '@/components/growth/CompareCard';
+import { ProgressOverview } from '@/components/progress/ProgressOverview';
+
 import { WellbeingScoreCard } from '@/components/growth/WellbeingScoreCard';
 import { RecoveryCard } from '@/components/growth/RecoveryCard';
 import { WinsCard } from '@/components/growth/WinsCard';
@@ -158,7 +158,7 @@ export default function Growth() {
                 </div>
               )}
 
-              {/* 4: the score, the trend and the comparison */}
+              {/* 4: the score, then the measured detail (week / month / year) */}
               <WellbeingScoreCard
                 score={data.wellbeingScore}
                 changeSinceJoin={data.scoreSinceJoin}
@@ -166,9 +166,8 @@ export default function Growth() {
                 hasEnough={data.hasEnough}
               />
 
-              <ProgressTrendCard daily={data.daily} />
+              <ProgressOverview />
 
-              <CompareCard snapshots={data.snapshots} />
 
               <RecoveryCard
                 start={data.recoveryStart}
