@@ -7005,6 +7005,13 @@ export type Database = {
           strikes_count: number
         }[]
       }
+      get_requester_display_names: {
+        Args: { _client_ids: string[] }
+        Returns: {
+          display_name: string
+          id: string
+        }[]
+      }
       get_subscription_status_for_admin: {
         Args: { p_user_id?: string }
         Returns: {
