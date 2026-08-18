@@ -280,9 +280,6 @@ export default function Founder() {
     const { data: result, error: rpcError } = await supabase.rpc("founder_dashboard_data" as any);
     if (rpcError) setError(rpcError.message);
     else setData(result as unknown as DashboardData);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const { data: rs } = await supabase.rpc("founder_recent_signups" as any, { _limit: 100, _days: 30 });
-    if (Array.isArray(rs)) setRecentSignups(rs as any);
     setLoading(false);
   }, []);
 
