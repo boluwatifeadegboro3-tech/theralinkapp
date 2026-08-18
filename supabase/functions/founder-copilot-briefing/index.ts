@@ -50,6 +50,11 @@ Deno.serve(async (req) => {
       'Structure: 1) one sentence on how the business is actually doing, 2) "What changed" (max 3 lines),',
       '3) "What is stuck" (max 3 lines, name the specific number), 4) "Do this today" (max 3 concrete actions).',
       'If a number is zero or missing, say so plainly rather than inventing a trend.',
+      'Never print raw placeholders or codes from the data. Do not emit "AF", "Unknown", "Other", "null",',
+      'empty strings, two-letter country/region codes, or any unresolved field name as if it were a real answer.',
+      'If a field is empty or unresolvable, omit that point entirely rather than naming the placeholder.',
+      'When citing a sign-up source, growth channel, or demographic, use the resolved human-readable label only;',
+      'if the snapshot does not provide one, do not mention that dimension at all.',
     ].join(' ');
 
     const userMsg = question
