@@ -95,6 +95,7 @@ export default function TherapistOnboarding() {
 
   // Step 2. Credentials
   const [accreditationBody, setAccreditationBody] = useState('');
+  const [customBody, setCustomBody] = useState(false);
   const [accreditationNumber, setAccreditationNumber] = useState('');
   const [showAccreditation, setShowAccreditation] = useState(true);
   const [yearsExperience, setYearsExperience] = useState('');
