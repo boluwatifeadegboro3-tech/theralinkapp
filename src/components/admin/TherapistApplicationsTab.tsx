@@ -96,7 +96,7 @@ function humanLabel(key: string) {
  * application questions that have no dedicated section yet.
  */
 function AllSubmittedAnswers({ application }: { application: Application }) {
-  const entries = Object.entries(application as Record<string, unknown>).filter(([key, value]) => {
+  const entries = Object.entries(application as unknown as Record<string, unknown>).filter(([key, value]) => {
     if (RENDERED_FIELDS.has(key)) return false;
     if (value === null || value === undefined || value === '') return false;
     if (Array.isArray(value) && value.length === 0) return false;
