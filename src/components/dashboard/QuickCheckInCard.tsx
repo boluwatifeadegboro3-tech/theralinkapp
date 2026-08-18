@@ -95,7 +95,7 @@ export function QuickCheckInCard() {
   };
 
   const addCustom = () => {
-    const value = draft.trim().slice(0, 24);
+    const value = draft.trim().slice(0, 60);
     if (!value) { setAdding(false); return; }
     if (!topics.some((t) => t.toLowerCase() === value.toLowerCase())) {
       persistCustom([value, ...custom].slice(0, 12));
