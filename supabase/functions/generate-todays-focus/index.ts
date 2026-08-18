@@ -492,19 +492,19 @@ function enforceDiversity(
   frame: LifeFrame,
   energy: EnergyTier,
   last7Instructions: Set<string>,
-  last3Themes: Set<string>,
-  last3Openings: Set<string>,
+  recentThemes: Set<string>,
+  recentOpenings: Set<string>,
   yesterdayTools: Tool[],
 ): FocusShape {
   const next = { ...focus, steps: [...focus.steps] };
 
   // theme
-  if (last3Themes.has(next.theme.toLowerCase())) {
+  if (recentThemes.has(next.theme.toLowerCase())) {
     next.theme = `${next.theme} — today`;
   }
 
   // opening
-  if (last3Openings.has(normaliseText(next.opening_line))) {
+  if (recentOpenings.has(normaliseText(next.opening_line))) {
     // Force via bank later — signal that opening is stale
     next.opening_line = `${next.opening_line} Let's shift the tone today.`;
   }
@@ -1095,7 +1095,7 @@ OUTPUT. STRICT JSON ONLY:
     if (!focus) focus = buildFallback(frame, energyTier, moodTier, patternTag, streak, yesterdayCompletedAll);
 
     // Deterministic post-processing: diversity + frame + energy caps.
-    focus = enforceDiversity(focus, frame, energyTier, last7Instructions, last3Themes, last3Openings, yesterdayTools);
+    focus = enforceDiversity(focus, frame, energyTier, last7Instructions, recentThemes, recentOpenings, yesterdayTools);
 
     // Opening safety: if tier requires it and still missing, prepend the bank line.
     if (moodTier !== "none" && !openingReferencesYesterday(focus.opening_line)) {
