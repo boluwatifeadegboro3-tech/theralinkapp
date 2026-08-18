@@ -22,6 +22,10 @@ export function WellbeingScoreCard({ score, changeSinceJoin, message, hasEnough 
       <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
         Wellbeing score
       </p>
+      <p className="text-[12px] mt-0.5" style={{ color: MUTED }}>
+        Higher = better. 0 to 100.
+      </p>
+
 
       <div className="flex items-end gap-2 mt-2">
         <span className="text-[40px] font-semibold leading-none" style={{ color: FOREST }}>
