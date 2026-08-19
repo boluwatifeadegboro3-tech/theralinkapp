@@ -661,6 +661,25 @@ export default function Therapist() {
         }
         return (
           <>
+            {profile && !((profile as any).between_session_model && (profile as any).review_cadence) && (
+              <div className="px-4 sm:px-6 lg:px-8 pt-4 max-w-[1280px] mx-auto w-full">
+                <button
+                  type="button"
+                  onClick={() => setActiveView('settings')}
+                  className="w-full flex items-center justify-between gap-3 rounded-xl border border-amber-300/60 bg-amber-50 hover:bg-amber-100 transition-colors px-4 py-3 text-left"
+                >
+                  <div>
+                    <div className="text-sm font-semibold text-foreground">
+                      Set how you use Theralink between sessions
+                    </div>
+                    <div className="text-xs text-muted-foreground mt-0.5">
+                      Until you do, your clients see "your therapist has not set this yet" on their dashboard.
+                    </div>
+                  </div>
+                  <span className="text-xs text-primary font-medium shrink-0">Set it now →</span>
+                </button>
+              </div>
+            )}
             {subscriptionStatus && isLapsed && (
               <div className="px-4 sm:px-6 lg:px-8 pt-4 max-w-[1280px] mx-auto w-full">
                 <SubscriptionStatusBanner
