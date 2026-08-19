@@ -95,6 +95,25 @@ export default function Connections() {
         .select('id, nickname, public_display_name, therapist_avatar_url, professional_title, therapist_specialties')
         .in('id', Array.from(ids));
       (profs || []).forEach((p: any) => profileMap.set(p.id, p));
+
+      // Clients cannot read therapist profile rows directly, so anything the
+      // direct select missed is resolved through the scoped display lookup.
+      const missing = Array.from(ids).filter((id) => !profileMap.has(id));
+      if (missing.length > 0) {
+        const { data: displays } = await (supabase as any).rpc('get_therapist_display_for_client', {
+          _ids: missing,
+        });
+        (displays || []).forEach((d: any) =>
+          profileMap.set(d.id, {
+            id: d.id,
+            nickname: d.display_name,
+            public_display_name: d.display_name,
+            therapist_avatar_url: d.avatar_url,
+            professional_title: d.professional_title,
+            therapist_specialties: null,
+          }),
+        );
+      }
     }
 
     const attach = <T extends { therapist_user_id: string }>(rows: T[]): (T & { therapist?: Therapist })[] =>
