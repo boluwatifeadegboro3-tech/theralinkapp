@@ -7028,6 +7028,15 @@ export type Database = {
         Args: { p_therapist_id: string }
         Returns: number
       }
+      get_therapist_display_for_client: {
+        Args: { _ids: string[] }
+        Returns: {
+          avatar_url: string
+          display_name: string
+          id: string
+          professional_title: string
+        }[]
+      }
       get_therapist_earnings: {
         Args: { p_therapist_id: string }
         Returns: {
