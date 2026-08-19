@@ -210,7 +210,7 @@ export default function Connections() {
         </div>
       </header>
 
-      <main className="max-w-3xl mx-auto px-4 py-6">
+      <main className="max-w-3xl mx-auto px-4 pt-3 pb-6">
         <Tabs value={tab} onValueChange={(v) => { setTab(v); setParams({ tab: v }); }}>
           <TabsList className="grid grid-cols-4 w-full">
             <TabsTrigger value="pending">
