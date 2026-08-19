@@ -168,17 +168,6 @@ export default function Growth() {
 
               <ProgressOverview />
 
-
-              <RecoveryCard
-                start={data.recoveryStart}
-                now={data.recoveryNow}
-                faster={data.recoveryFaster}
-              />
-
-              <WinsCard wins={data.wins} />
-
-              <TrackProgressCard tracks={data.trackProgress} />
-
               {/* 5: the story, month by month */}
               <JourneyMonths events={data.events} />
 
