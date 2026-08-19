@@ -34,7 +34,7 @@ Deno.serve(async (req) => {
     )
     .is('read_at', null)
     .is('unread_email_sent_at', null)
-    .lt('created_at', new Date(Date.now() - 60 * 60 * 1000).toISOString())
+    .lt('created_at', new Date(Date.now() - 10 * 60 * 1000).toISOString())
     .limit(100)
 
   if (error) {
