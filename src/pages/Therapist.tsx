@@ -544,9 +544,16 @@ export default function Therapist() {
             title: data.title.trim(),
             instructions: data.instructions.trim() || null,
             due_date: data.dueDate || null,
-          })
+          }).select('id').single()
         )
       );
+      // Email each client straight away so new work does not sit unseen.
+      const newIds = results.map(r => (r.data as any)?.id).filter(Boolean);
+      if (newIds.length > 0) {
+        supabase.functions
+          .invoke('notify-client-assignment', { body: { assignmentIds: newIds } })
+          .catch(err => console.error('assignment notification failed', err));
+      }
       const failed = results.filter(r => r.error).length;
       if (failed > 0) {
         toast({ title: t('assignments.bulkAssignError'), variant: "destructive" });
