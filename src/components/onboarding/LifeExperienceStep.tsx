@@ -42,7 +42,8 @@ export function LifeExperienceStep({ value, onChange }: Props) {
           <em className="text-gold not-italic italic">on your mind?</em>
         </h2>
         <p className="text-xs text-muted-foreground mt-2">
-          Pick anything that feels true right now. You can change this any time.
+          Pick at least one thing that feels true right now. This shapes your daily focus, and you
+          can change it any time.
         </p>
       </div>
 
