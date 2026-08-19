@@ -53,6 +53,15 @@ const scale10 = (good: 'higher' | 'lower'): Band[] =>
         { max: 10, label: 'very high', good: false },
       ];
 
+/** Sleep and energy are captured on a 1-5 scale in the check-in. */
+const scale5: Band[] = [
+  { max: 1, label: 'poor', good: false },
+  { max: 2, label: 'low', good: false },
+  { max: 3, label: 'okay', good: true },
+  { max: 4, label: 'good', good: true },
+  { max: 5, label: 'great', good: true },
+];
+
 export const METRICS: Record<MetricKey, MetricMeta> = {
   mood: {
     key: 'mood',
@@ -75,20 +84,20 @@ export const METRICS: Record<MetricKey, MetricMeta> = {
   sleep: {
     key: 'sleep',
     label: 'Sleep',
-    hint: 'Higher = better sleep',
+    hint: 'Logged 1-5. Higher = better sleep',
     direction: 'higher_better',
     min: 1,
-    max: 10,
-    bands: scale10('higher'),
+    max: 5,
+    bands: scale5,
   },
   energy: {
     key: 'energy',
     label: 'Energy',
-    hint: 'Higher = more energy',
+    hint: 'Logged 1-5. Higher = more energy',
     direction: 'higher_better',
     min: 1,
-    max: 10,
-    bands: scale10('higher'),
+    max: 5,
+    bands: scale5,
   },
   phq9: {
     key: 'phq9',
@@ -193,10 +202,18 @@ export function plainValue(key: MetricKey, value: number | null): string {
     return 'Low';
   }
   if (key === 'sleep') {
-    if (value >= 8) return 'Restful';
-    if (value >= 6) return 'Okay';
-    if (value >= 4) return 'Broken';
+    if (value >= 5) return 'Restful';
+    if (value >= 4) return 'Good';
+    if (value >= 3) return 'Okay';
+    if (value >= 2) return 'Broken';
     return 'Poor';
   }
-  return `${value}/10`;
+  if (key === 'energy') {
+    if (value >= 5) return 'Full';
+    if (value >= 4) return 'Good';
+    if (value >= 3) return 'Okay';
+    if (value >= 2) return 'Low';
+    return 'Running on empty';
+  }
+  return `${value}/${METRICS[key].max}`;
 }

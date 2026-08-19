@@ -168,17 +168,6 @@ export default function Growth() {
 
               <ProgressOverview />
 
-
-              <RecoveryCard
-                start={data.recoveryStart}
-                now={data.recoveryNow}
-                faster={data.recoveryFaster}
-              />
-
-              <WinsCard wins={data.wins} />
-
-              <TrackProgressCard tracks={data.trackProgress} />
-
               {/* 5: the story, month by month */}
               <JourneyMonths events={data.events} />
 
@@ -210,8 +199,18 @@ export default function Growth() {
 
                 {detailsOpen && (
                   <div className="px-4 pb-5 space-y-6 border-t" style={{ borderColor: '#ece9e0' }}>
+                    <div className="pt-4 space-y-4">
+                      <RecoveryCard
+                        start={data.recoveryStart}
+                        now={data.recoveryNow}
+                        faster={data.recoveryFaster}
+                      />
+                      <WinsCard wins={data.wins} />
+                      <TrackProgressCard tracks={data.trackProgress} />
+                    </div>
+
                     {/* Wellbeing wheel */}
-                    <div className="pt-4">
+                    <div>
                       <p className="text-[12.5px] font-medium mb-2" style={{ color: INK_SOFT }}>
                         How each part of life feels right now, compared with where you started.
                       </p>

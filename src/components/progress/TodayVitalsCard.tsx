@@ -20,7 +20,9 @@ function Cell({ metricKey, value }: { metricKey: MetricKey; value: number | null
       </p>
       <p className="text-[22px] font-semibold leading-none mt-2" style={{ color: value == null ? MUTED : INK }}>
         {value == null ? '—' : value}
-        {value != null && <span className="text-[13px] font-normal" style={{ color: MUTED }}> /10</span>}
+        {value != null && (
+          <span className="text-[13px] font-normal" style={{ color: MUTED }}> /{meta.max}</span>
+        )}
       </p>
       <p className="text-[12.5px] mt-1.5" style={{ color: band ? (band.good ? FOREST : '#a8563f') : INK_SOFT }}>
         {plainValue(metricKey, value)}

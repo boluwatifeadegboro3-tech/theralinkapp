@@ -19,6 +19,12 @@ import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge'
 import { cn } from '@/lib/utils';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { FOCUS_AREAS as FOCUS_AREA_OPTIONS } from '@/lib/therapistFocusAreas';
+import {
+  BETWEEN_SESSION_OPTIONS,
+  REVIEW_CADENCE_OPTIONS,
+  type BetweenSessionModel,
+  type ReviewCadence,
+} from '@/lib/therapistBoundaries';
 import { TherapistSubmittedScreen } from '@/components/therapist/onboarding/SubmittedScreen';
 import { SplashScreen } from '@/components/SplashScreen';
 
@@ -61,7 +67,7 @@ const MILESTONES = [
   { n: 4, label: 'Education & training', icon: BookOpen, optional: true, why: 'A richer picture of your training helps clients find the right fit.' },
   { n: 5, label: 'Media & web', icon: Video, optional: true, why: 'A short intro video and a link to your practice site make profiles convert 3× better.' },
   { n: 6, label: 'Practice details', icon: Briefcase, optional: true, why: 'Session length, cancellation policy, insurance — the everyday details clients look for.' },
-  { n: 7, label: 'Client experience', icon: Users, optional: true, why: 'What clients can expect in their first session with you.' },
+  { n: 7, label: 'Client experience', icon: Users, optional: false, why: 'What clients can expect in their first session with you, and how you use Theralink between sessions.' },
   { n: 8, label: 'Inclusivity & specialisation', icon: Heart, optional: true, why: 'Cultural competence and affirming practice help clients feel safe reaching out.' },
   { n: 9, label: 'Review & submit', icon: Check, optional: false, why: "Final look. you're joining a small, quality-led network of clinicians." },
 ];
@@ -149,6 +155,8 @@ export default function TherapistOnboarding() {
   const [welcomeMessage, setWelcomeMessage] = useState('');
   const [firstSessionExpectations, setFirstSessionExpectations] = useState('');
   const [treatmentPhilosophy, setTreatmentPhilosophy] = useState('');
+  const [betweenSessionModel, setBetweenSessionModel] = useState<BetweenSessionModel | ''>('');
+  const [reviewCadence, setReviewCadence] = useState<ReviewCadence | ''>('');
   // Step 8 · Inclusivity & specialisation
   const [lgbtqAffirming, setLgbtqAffirming] = useState(false);
   const [faithBased, setFaithBased] = useState(false);
@@ -190,6 +198,8 @@ export default function TherapistOnboarding() {
     if (p.discoverable_show_accreditation != null) setShowAccreditation(p.discoverable_show_accreditation);
     if (p.public_years_experience != null) setYearsExperience(String(p.public_years_experience));
     if (Array.isArray(p.public_qualifications)) setQualifications(p.public_qualifications);
+    if (p.between_session_model) setBetweenSessionModel(p.between_session_model);
+    if (p.review_cadence) setReviewCadence(p.review_cadence);
     if (p.public_display_name) setDisplayName(p.public_display_name);
     if (p.public_pronouns) setPronouns(p.public_pronouns);
     if (p.public_modality) setPublicModality(p.public_modality);
@@ -275,12 +285,17 @@ export default function TherapistOnboarding() {
     languages.length > 0 &&
     focusAreas.length > 0;
 
+  // Clients see "your therapist has not set how they use Theralink" until
+  // these two are answered, so the application cannot pass this step without them.
+  const step7Valid = !!betweenSessionModel && !!reviewCadence;
+
   const canNext = useMemo(() => {
     if (step === 1) return step1Valid;
     if (step === 2) return step2Valid;
     if (step === 3) return step3Valid;
+    if (step === 7) return step7Valid;
     return true;
-  }, [step, step1Valid, step2Valid, step3Valid]);
+  }, [step, step1Valid, step2Valid, step3Valid, step7Valid]);
 
   // Coerce potentially non-string hydrated values before calling string methods,
   // so a stray null/number from `profiles` can't crash Submit or autosave.
@@ -362,6 +377,9 @@ export default function TherapistOnboarding() {
       free_consultation: freeConsultation,
     });
     if (step >= 7) Object.assign(payload, {
+      between_session_model: betweenSessionModel || undefined,
+      review_cadence: reviewCadence || undefined,
+      boundaries_configured_at: betweenSessionModel && reviewCadence ? new Date().toISOString() : undefined,
       welcome_message: t(welcomeMessage) || undefined,
       first_session_expectations: t(firstSessionExpectations) || undefined,
       treatment_philosophy: t(treatmentPhilosophy) || undefined,
@@ -404,6 +422,10 @@ export default function TherapistOnboarding() {
         current_client_count: Number(clientCount),
         between_session_challenges: challenges.map((c) => (c === 'Other' ? t(challengeOther) : c)),
         referral_source: referral,
+        between_session_model: betweenSessionModel || null,
+        review_cadence: reviewCadence || null,
+        boundaries_configured_at:
+          betweenSessionModel && reviewCadence ? new Date().toISOString() : null,
         onboarding_completed: true,
         // Credentials
         accreditation_body: t(accreditationBody),
@@ -930,6 +952,47 @@ export default function TherapistOnboarding() {
 
               {step === 7 && (
                 <>
+                  <Field
+                    label="How do you use Theralink between sessions? (required)"
+                    hint="Your clients see this on their dashboard, so they know what to expect."
+                  >
+                    <div className="space-y-2">
+                      {BETWEEN_SESSION_OPTIONS.map((o) => (
+                        <button
+                          key={o.value}
+                          type="button"
+                          onClick={() => setBetweenSessionModel(o.value)}
+                          className={`w-full text-left p-3 rounded-lg border transition-colors ${
+                            betweenSessionModel === o.value
+                              ? 'border-primary bg-primary/5'
+                              : 'border-card-border hover:border-primary/40'
+                          }`}
+                        >
+                          <p className="text-sm font-medium text-foreground">{o.label}</p>
+                          <p className="text-[11px] text-muted-foreground mt-0.5">{o.description}</p>
+                        </button>
+                      ))}
+                    </div>
+                  </Field>
+                  <Field label="How often will you review what clients share? (required)">
+                    <div className="space-y-2">
+                      {REVIEW_CADENCE_OPTIONS.map((o) => (
+                        <button
+                          key={o.value}
+                          type="button"
+                          onClick={() => setReviewCadence(o.value)}
+                          className={`w-full text-left p-3 rounded-lg border transition-colors ${
+                            reviewCadence === o.value
+                              ? 'border-primary bg-primary/5'
+                              : 'border-card-border hover:border-primary/40'
+                          }`}
+                        >
+                          <p className="text-sm font-medium text-foreground">{o.label}</p>
+                          <p className="text-[11px] text-muted-foreground mt-0.5">{o.clientCopy}</p>
+                        </button>
+                      ))}
+                    </div>
+                  </Field>
                   <Field label="Welcome message" hint="The first thing prospective clients read on your profile.">
                     <Textarea rows={3} value={welcomeMessage} onChange={(e) => setWelcomeMessage(e.target.value.slice(0, 400))}
                       placeholder="e.g. Thank you for taking the first step. Reaching out isn't easy — I'm glad you're here." />

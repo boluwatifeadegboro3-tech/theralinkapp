@@ -171,8 +171,10 @@ function openingReferencesYesterday(opening: string): boolean {
 function detectFrame(areas: string[], customs: string[]): LifeFrame {
   const hay = [...areas, ...customs].map((s) => String(s).toLowerCase()).join(" ");
   if (/grief|loss|miss(ing)?|bereav|died|passed/.test(hay)) return "grief";
+  // Anxiety and overthinking are checked before burnout: "overwhelm" alone was
+  // pulling overthinking/anxiety users into a burnout/stress frame.
+  if (/anxiet|panic|spiral|overthink|worry|fear|scared|racing|rumina/.test(hay)) return "anxiety";
   if (/burnout|exhaust|drained|overload|overwhelm/.test(hay)) return "burnout";
-  if (/anxiet|panic|spiral|overthink|worry|fear|scared|racing/.test(hay)) return "anxiety";
   if (/breakup|break.?up|divorce|split|ex\b|heartbreak/.test(hay)) return "breakup";
   if (/relationship|partner|marriage|family|conflict/.test(hay)) return "relationship";
   if (/lonely|alone|isolat|disconnect/.test(hay)) return "loneliness";

@@ -157,7 +157,7 @@ export default function Onboarding() {
     (step === 2 && hasTherapist !== null) ||
     (step === 3) || // invite code optional
     (step === 4 && (goals.length > 0 || customGoals.length > 0)) ||
-    (step === 5) || // life experiences optional
+    (step === 5 && lifeExperiences.length > 0) || // what's on your mind is required
     (step === 6) || // mood optional
     (step === 7) || // demographics optional
     (step === 8 && eligibility);
@@ -692,7 +692,7 @@ export default function Onboarding() {
             )}
             {step < TOTAL ? (
               <Button variant="hero" onClick={goNext} disabled={!canNext} className="flex-1">
-                {(step === 3 && inviteCode.trim().length === 0 && !invSent && !inviteConnected) || (step === 5 && lifeExperiences.length === 0) || (step === 6 && !moodTouched) || (step === 7 && !demoAge && !demoTherapyType && !demoRegion) ? 'Skip' : 'Continue'} <ArrowRight className="h-4 w-4" />
+                {(step === 3 && inviteCode.trim().length === 0 && !invSent && !inviteConnected) || (step === 6 && !moodTouched) || (step === 7 && !demoAge && !demoTherapyType && !demoRegion) ? 'Skip' : 'Continue'} <ArrowRight className="h-4 w-4" />
               </Button>
             ) : (
               <Button variant="hero" onClick={handleComplete} disabled={!canNext || submitting} className="flex-1">

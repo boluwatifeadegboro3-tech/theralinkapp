@@ -20,6 +20,7 @@ import { AppTour } from '@/components/onboarding/AppTour';
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { QuickCheckInCard } from '@/components/dashboard/QuickCheckInCard';
+import { FirstJourneyCard } from '@/components/dashboard/FirstJourneyCard';
 
 
 
@@ -206,6 +207,10 @@ export default function Dashboard() {
               <PageErrorBoundary>
                 <HeroGreeting nickname={profile?.nickname || null} checkIns={checkIns} />
                 <PrivacyNote className="mt-2" />
+              </PageErrorBoundary>
+
+              <PageErrorBoundary>
+                <FirstJourneyCard />
               </PageErrorBoundary>
 
               <PageErrorBoundary>
