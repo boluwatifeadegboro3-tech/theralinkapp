@@ -26,6 +26,7 @@ import { template as clientSessionRequestDeclined } from './client-session-reque
 import { template as externalClientInvite } from './external-client-invite.tsx'
 import { template as therapistClientInvite } from './therapist-client-invite.tsx'
 import { template as clientInvitesTherapist } from './client-invites-therapist.tsx'
+import { template as clientNewAssignment } from './client-new-assignment.tsx'
 import { template as weeklyRecap } from './weekly-recap.tsx'
 import { template as accountDeleted } from './account-deleted.tsx'
 
@@ -47,6 +48,7 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'external-client-invite': externalClientInvite,
   'therapist-client-invite': therapistClientInvite,
   'client-invites-therapist': clientInvitesTherapist,
+  'client-new-assignment': clientNewAssignment,
   'weekly-recap': weeklyRecap,
   'account-deleted': accountDeleted,
 }
