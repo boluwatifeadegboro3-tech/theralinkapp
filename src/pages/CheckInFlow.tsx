@@ -263,7 +263,26 @@ async function transcribeAudio(blob: Blob): Promise<string | null> {
 // =========================================================================
 // Main page
 // =========================================================================
-type StepIdx = 0 | 1 | 2 | 3 | 4;
+// 0 opening · 1 feeling words · 5 vitals · 6 what's taking up space
+// 2 body · 3 sentence stem · 4 closing reflection
+type StepIdx = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+
+const CONTEXT_OPTIONS_HARD = [
+  'Something that happened',
+  "Something I'm worried about",
+  'Work or study',
+  'Relationships',
+  'My thoughts',
+  "I'm not sure",
+];
+const CONTEXT_OPTIONS_GOOD = [
+  'Rest or sleep',
+  'People around me',
+  'Something I did',
+  'Movement or being outside',
+  'Work went well',
+  "I'm not sure",
+];
 
 export default function CheckInFlow() {
   usePageMeta(PAGE_META.checkIn);
