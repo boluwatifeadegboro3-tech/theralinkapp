@@ -859,17 +859,6 @@ function StepContext({ positive, value, onPick, onContinue }: {
   );
 }
 
-function ContinueButton({ onClick }: { onClick: () => void }) {
-  return (
-    <button
-      onClick={onClick}
-      className="mt-8 w-full rounded-full py-3.5 text-[14px] font-medium flex items-center justify-center gap-2 tap-press"
-      style={{ background: FOREST, color: '#fff' }}
-    >
-      Continue <ArrowRight className="w-4 h-4" />
-    </button>
-  );
-}
 
 // --- Header --------------------------------------------------------------
 function Header({ stepIdx, path, onExit, onBack }: { stepIdx: number; path?: number[]; onExit: () => void; onBack: () => void }) {
