@@ -291,6 +291,13 @@ export default function CheckInFlow() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const resumeId = searchParams.get('resume');
+  // Carried over from the quick check-in card so nothing the person already
+  // chose has to be answered twice. `entry` means we update that same row.
+  const entryId = searchParams.get('entry');
+  const prefillMood = Number(searchParams.get('m'));
+  const prefillSleep = Number(searchParams.get('s'));
+  const prefillEnergy = Number(searchParams.get('e'));
+  const prefillTags = (searchParams.get('tags') || '').split(',').map((t) => t.trim()).filter(Boolean);
 
   const [stepIdx, setStepIdx] = useState<StepIdx>(resumeId ? 4 : 0);
   const [completedStepIds, setCompletedStepIds] = useState<string[]>(
@@ -307,9 +314,21 @@ export default function CheckInFlow() {
   const [openingAnswer, setOpeningAnswer] = useState('');
   const [voiceUsed, setVoiceUsed] = useState(false);
   // Step 2
-  const [moods, setMoods] = useState<string[]>([]);
+  const [moods, setMoods] = useState<string[]>(prefillTags.slice(0, 2).map((t) => t.toLowerCase()));
   const [moodCustom, setMoodCustom] = useState('');
   const [showCustomMood, setShowCustomMood] = useState(false);
+  // Vitals (step 5) and context (step 6)
+  const [wellbeing, setWellbeing] = useState<number | null>(
+    Number.isFinite(prefillMood) && prefillMood > 0 ? Math.max(1, Math.min(5, Math.round(prefillMood / 2))) : null,
+  );
+  const [sleep, setSleep] = useState<number | null>(
+    Number.isFinite(prefillSleep) && prefillSleep > 0 ? prefillSleep : null,
+  );
+  const [energy, setEnergy] = useState<number | null>(
+    Number.isFinite(prefillEnergy) && prefillEnergy > 0 ? prefillEnergy : null,
+  );
+  const [contextAnswer, setContextAnswer] = useState<string | null>(null);
+  const [existingRowId, setExistingRowId] = useState<string | null>(entryId);
   // Step 3
   const [zones, setZones] = useState<string[]>([]);
   // Step 4
@@ -355,13 +374,18 @@ export default function CheckInFlow() {
     () => needsSentenceStep(distressed, analysis, openingAnswer),
     [distressed, analysis, openingAnswer],
   );
+  // Sleep is only worth asking when we do not already have it for today, or
+  // when tiredness showed up in what the person said.
+  const asksSleep = sleep === null;
   const path = useMemo<StepIdx[]>(() => {
     const steps: StepIdx[] = [0, 1];
+    if (wellbeing === null || energy === null || asksSleep) steps.push(5);
+    steps.push(6);
     if (distressed) steps.push(2);
     if (wantsSentence) steps.push(3);
     steps.push(4);
     return steps;
-  }, [distressed, wantsSentence]);
+  }, [distressed, wantsSentence, wellbeing, energy, asksSleep]);
   const wordChoices = useMemo(() => moodWordsFor(analysis), [analysis]);
 
 
@@ -384,8 +408,10 @@ export default function CheckInFlow() {
       user_id: user.id,
       mode: 'flow_v1',
       entry_type: 'check_in',
-      mood_int: currentAnalysis.moodInt,
+      mood_int: wellbeing !== null ? wellbeing * 2 : currentAnalysis.moodInt,
       stress_int: currentAnalysis.stressInt,
+      sleep_quality_int: sleep,
+      energy_level_int: energy,
       time_band: band,
       opening_question: openingQuestion,
       opening_answer: openingAnswer || null,
@@ -402,13 +428,13 @@ export default function CheckInFlow() {
       additional_notes: {
         source: 'conversational_checkin_v1',
         analysis: currentAnalysis,
+        context_answer: contextAnswer,
       },
     };
-    const { data, error } = await supabase
-      .from('check_ins')
-      .insert(payload)
-      .select('id')
-      .single();
+    const q = existingRowId
+      ? supabase.from('check_ins').update(payload).eq('id', existingRowId).eq('user_id', user.id).select('id').single()
+      : supabase.from('check_ins').insert(payload).select('id').single();
+    const { data, error } = await q;
     if (error) {
       console.error('save check-in failed', error);
       toast({ title: 'Could not save', description: 'Please try again.', variant: 'destructive' });
@@ -549,7 +575,14 @@ export default function CheckInFlow() {
       const combined = analyzeCheckInText([openingAnswer, allMoods.join(' ')].filter(Boolean).join(' '));
       const d = distressSignal(allMoods, analysis ?? combined);
       const s = needsSentenceStep(d, analysis ?? combined, openingAnswer);
-      nextPath = [0, 1, ...(d ? [2 as StepIdx] : []), ...(s ? [3 as StepIdx] : []), 4];
+      nextPath = [
+        0, 1,
+        ...((wellbeing === null || energy === null || asksSleep) ? [5 as StepIdx] : []),
+        6 as StepIdx,
+        ...(d ? [2 as StepIdx] : []),
+        ...(s ? [3 as StepIdx] : []),
+        4,
+      ];
     }
 
     const pos = nextPath.indexOf(stepIdx);
