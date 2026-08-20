@@ -664,6 +664,26 @@ export default function CheckInFlow() {
                   onContinue={advance}
                 />
               )}
+              {stepIdx === 5 && (
+                <StepVitals
+                  wellbeing={wellbeing}
+                  setWellbeing={setWellbeing}
+                  energy={energy}
+                  setEnergy={setEnergy}
+                  sleep={sleep}
+                  setSleep={setSleep}
+                  askSleep={asksSleep}
+                  onContinue={advance}
+                />
+              )}
+              {stepIdx === 6 && (
+                <StepContext
+                  positive={!distressed}
+                  value={contextAnswer}
+                  onPick={(v) => setContextAnswer(v)}
+                  onContinue={advance}
+                />
+              )}
               {stepIdx === 2 && (
                 <Step3
                   selected={zones}
@@ -718,6 +738,136 @@ export default function CheckInFlow() {
         </div>
       </main>
     </div>
+  );
+}
+
+// --- Step: vitals (wellbeing, energy, sleep) -----------------------------
+function PickRow({ label, options, value, onChange }: {
+  label: string;
+  options: string[];
+  value: number | null;
+  onChange: (v: number) => void;
+}) {
+  return (
+    <div>
+      <p className="text-[14px] mb-2.5" style={{ color: INK }}>{label}</p>
+      <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
+        {options.map((opt, i) => {
+          const v = i + 1;
+          const active = value === v;
+          return (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => onChange(v)}
+              aria-pressed={active}
+              className="rounded-xl px-1 py-3 text-[12px] transition-colors"
+              style={{
+                background: active ? FOREST : 'transparent',
+                color: active ? '#fff' : INK_SOFT,
+                border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
+                fontWeight: active ? 600 : 400,
+              }}
+            >
+              {opt}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSleep, askSleep, onContinue }: {
+  wellbeing: number | null;
+  setWellbeing: (v: number) => void;
+  energy: number | null;
+  setEnergy: (v: number) => void;
+  sleep: number | null;
+  setSleep: (v: number) => void;
+  askSleep: boolean;
+  onContinue: () => void;
+}) {
+  return (
+    <div>
+      <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
+        A couple of quick ones
+      </h2>
+      <div className="space-y-6">
+        <PickRow
+          label="Overall, how are you doing today?"
+          options={['Really struggling', 'Struggling', 'Okay', 'Pretty good', 'Good']}
+          value={wellbeing}
+          onChange={setWellbeing}
+        />
+        <PickRow
+          label="Energy right now"
+          options={['Low', 'Medium', 'High']}
+          value={energy === null ? null : energy <= 2 ? 1 : energy === 3 ? 2 : 3}
+          onChange={(v) => setEnergy(v === 1 ? 2 : v === 2 ? 3 : 5)}
+        />
+        {askSleep && (
+          <PickRow
+            label="How did you sleep?"
+            options={['Poorly', 'Okay', 'Well']}
+            value={sleep === null ? null : sleep <= 2 ? 1 : sleep === 3 ? 2 : 3}
+            onChange={(v) => setSleep(v === 1 ? 2 : v === 2 ? 3 : 5)}
+          />
+        )}
+      </div>
+      <ContinueButton onClick={onContinue} />
+    </div>
+  );
+}
+
+// --- Step: what is taking up the space -----------------------------------
+function StepContext({ positive, value, onPick, onContinue }: {
+  positive: boolean;
+  value: string | null;
+  onPick: (v: string) => void;
+  onContinue: () => void;
+}) {
+  const options = positive ? CONTEXT_OPTIONS_GOOD : CONTEXT_OPTIONS_HARD;
+  return (
+    <div>
+      <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
+        {positive ? 'What do you think helped you feel this way?' : "What's taking up the most space right now?"}
+      </h2>
+      <div className="grid gap-2">
+        {options.map((opt) => {
+          const active = value === opt;
+          return (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => onPick(opt)}
+              aria-pressed={active}
+              className="rounded-xl px-4 py-3.5 text-[14px] text-left transition-colors"
+              style={{
+                background: active ? FOREST : 'transparent',
+                color: active ? '#fff' : INK,
+                border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
+              }}
+            >
+              {opt}
+            </button>
+          );
+        })}
+      </div>
+      <ContinueButton onClick={onContinue} />
+    </div>
+  );
+}
+
+function ContinueButton({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      onClick={onClick}
+      className="mt-8 w-full rounded-full py-3.5 text-[14px] font-medium flex items-center justify-center gap-2 tap-press"
+      style={{ background: FOREST, color: '#fff' }}
+    >
+      Continue <ArrowRight className="w-4 h-4" />
+    </button>
   );
 }
 
