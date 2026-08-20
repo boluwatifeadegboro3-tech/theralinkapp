@@ -263,7 +263,26 @@ async function transcribeAudio(blob: Blob): Promise<string | null> {
 // =========================================================================
 // Main page
 // =========================================================================
-type StepIdx = 0 | 1 | 2 | 3 | 4;
+// 0 opening · 1 feeling words · 5 vitals · 6 what's taking up space
+// 2 body · 3 sentence stem · 4 closing reflection
+type StepIdx = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+
+const CONTEXT_OPTIONS_HARD = [
+  'Something that happened',
+  "Something I'm worried about",
+  'Work or study',
+  'Relationships',
+  'My thoughts',
+  "I'm not sure",
+];
+const CONTEXT_OPTIONS_GOOD = [
+  'Rest or sleep',
+  'People around me',
+  'Something I did',
+  'Movement or being outside',
+  'Work went well',
+  "I'm not sure",
+];
 
 export default function CheckInFlow() {
   usePageMeta(PAGE_META.checkIn);
@@ -272,6 +291,13 @@ export default function CheckInFlow() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const resumeId = searchParams.get('resume');
+  // Carried over from the quick check-in card so nothing the person already
+  // chose has to be answered twice. `entry` means we update that same row.
+  const entryId = searchParams.get('entry');
+  const prefillMood = Number(searchParams.get('m'));
+  const prefillSleep = Number(searchParams.get('s'));
+  const prefillEnergy = Number(searchParams.get('e'));
+  const prefillTags = (searchParams.get('tags') || '').split(',').map((t) => t.trim()).filter(Boolean);
 
   const [stepIdx, setStepIdx] = useState<StepIdx>(resumeId ? 4 : 0);
   const [completedStepIds, setCompletedStepIds] = useState<string[]>(
@@ -288,9 +314,21 @@ export default function CheckInFlow() {
   const [openingAnswer, setOpeningAnswer] = useState('');
   const [voiceUsed, setVoiceUsed] = useState(false);
   // Step 2
-  const [moods, setMoods] = useState<string[]>([]);
+  const [moods, setMoods] = useState<string[]>(prefillTags.slice(0, 2).map((t) => t.toLowerCase()));
   const [moodCustom, setMoodCustom] = useState('');
   const [showCustomMood, setShowCustomMood] = useState(false);
+  // Vitals (step 5) and context (step 6)
+  const [wellbeing, setWellbeing] = useState<number | null>(
+    Number.isFinite(prefillMood) && prefillMood > 0 ? Math.max(1, Math.min(5, Math.round(prefillMood / 2))) : null,
+  );
+  const [sleep, setSleep] = useState<number | null>(
+    Number.isFinite(prefillSleep) && prefillSleep > 0 ? prefillSleep : null,
+  );
+  const [energy, setEnergy] = useState<number | null>(
+    Number.isFinite(prefillEnergy) && prefillEnergy > 0 ? prefillEnergy : null,
+  );
+  const [contextAnswer, setContextAnswer] = useState<string | null>(null);
+  const [existingRowId, setExistingRowId] = useState<string | null>(entryId);
   // Step 3
   const [zones, setZones] = useState<string[]>([]);
   // Step 4
@@ -336,13 +374,18 @@ export default function CheckInFlow() {
     () => needsSentenceStep(distressed, analysis, openingAnswer),
     [distressed, analysis, openingAnswer],
   );
+  // Sleep is only worth asking when we do not already have it for today, or
+  // when tiredness showed up in what the person said.
+  const asksSleep = sleep === null;
   const path = useMemo<StepIdx[]>(() => {
     const steps: StepIdx[] = [0, 1];
+    if (wellbeing === null || energy === null || asksSleep) steps.push(5);
+    steps.push(6);
     if (distressed) steps.push(2);
     if (wantsSentence) steps.push(3);
     steps.push(4);
     return steps;
-  }, [distressed, wantsSentence]);
+  }, [distressed, wantsSentence, wellbeing, energy, asksSleep]);
   const wordChoices = useMemo(() => moodWordsFor(analysis), [analysis]);
 
 
@@ -365,8 +408,10 @@ export default function CheckInFlow() {
       user_id: user.id,
       mode: 'flow_v1',
       entry_type: 'check_in',
-      mood_int: currentAnalysis.moodInt,
+      mood_int: wellbeing !== null ? wellbeing * 2 : currentAnalysis.moodInt,
       stress_int: currentAnalysis.stressInt,
+      sleep_quality_int: sleep,
+      energy_level_int: energy,
       time_band: band,
       opening_question: openingQuestion,
       opening_answer: openingAnswer || null,
@@ -383,13 +428,13 @@ export default function CheckInFlow() {
       additional_notes: {
         source: 'conversational_checkin_v1',
         analysis: currentAnalysis,
+        context_answer: contextAnswer,
       },
     };
-    const { data, error } = await supabase
-      .from('check_ins')
-      .insert(payload)
-      .select('id')
-      .single();
+    const q = existingRowId
+      ? supabase.from('check_ins').update(payload).eq('id', existingRowId).eq('user_id', user.id).select('id').single()
+      : supabase.from('check_ins').insert(payload).select('id').single();
+    const { data, error } = await q;
     if (error) {
       console.error('save check-in failed', error);
       toast({ title: 'Could not save', description: 'Please try again.', variant: 'destructive' });
@@ -530,7 +575,14 @@ export default function CheckInFlow() {
       const combined = analyzeCheckInText([openingAnswer, allMoods.join(' ')].filter(Boolean).join(' '));
       const d = distressSignal(allMoods, analysis ?? combined);
       const s = needsSentenceStep(d, analysis ?? combined, openingAnswer);
-      nextPath = [0, 1, ...(d ? [2 as StepIdx] : []), ...(s ? [3 as StepIdx] : []), 4];
+      nextPath = [
+        0, 1,
+        ...((wellbeing === null || energy === null || asksSleep) ? [5 as StepIdx] : []),
+        6 as StepIdx,
+        ...(d ? [2 as StepIdx] : []),
+        ...(s ? [3 as StepIdx] : []),
+        4,
+      ];
     }
 
     const pos = nextPath.indexOf(stepIdx);
@@ -612,6 +664,26 @@ export default function CheckInFlow() {
                   onContinue={advance}
                 />
               )}
+              {stepIdx === 5 && (
+                <StepVitals
+                  wellbeing={wellbeing}
+                  setWellbeing={setWellbeing}
+                  energy={energy}
+                  setEnergy={setEnergy}
+                  sleep={sleep}
+                  setSleep={setSleep}
+                  askSleep={asksSleep}
+                  onContinue={advance}
+                />
+              )}
+              {stepIdx === 6 && (
+                <StepContext
+                  positive={!distressed}
+                  value={contextAnswer}
+                  onPick={(v) => setContextAnswer(v)}
+                  onContinue={advance}
+                />
+              )}
               {stepIdx === 2 && (
                 <Step3
                   selected={zones}
@@ -668,6 +740,125 @@ export default function CheckInFlow() {
     </div>
   );
 }
+
+// --- Step: vitals (wellbeing, energy, sleep) -----------------------------
+function PickRow({ label, options, value, onChange }: {
+  label: string;
+  options: string[];
+  value: number | null;
+  onChange: (v: number) => void;
+}) {
+  return (
+    <div>
+      <p className="text-[14px] mb-2.5" style={{ color: INK }}>{label}</p>
+      <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
+        {options.map((opt, i) => {
+          const v = i + 1;
+          const active = value === v;
+          return (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => onChange(v)}
+              aria-pressed={active}
+              className="rounded-xl px-1 py-3 text-[12px] transition-colors"
+              style={{
+                background: active ? FOREST : 'transparent',
+                color: active ? '#fff' : INK_SOFT,
+                border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
+                fontWeight: active ? 600 : 400,
+              }}
+            >
+              {opt}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSleep, askSleep, onContinue }: {
+  wellbeing: number | null;
+  setWellbeing: (v: number) => void;
+  energy: number | null;
+  setEnergy: (v: number) => void;
+  sleep: number | null;
+  setSleep: (v: number) => void;
+  askSleep: boolean;
+  onContinue: () => void;
+}) {
+  return (
+    <div>
+      <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
+        A couple of quick ones
+      </h2>
+      <div className="space-y-6">
+        <PickRow
+          label="Overall, how are you doing today?"
+          options={['Really struggling', 'Struggling', 'Okay', 'Pretty good', 'Good']}
+          value={wellbeing}
+          onChange={setWellbeing}
+        />
+        <PickRow
+          label="Energy right now"
+          options={['Low', 'Medium', 'High']}
+          value={energy === null ? null : energy <= 2 ? 1 : energy === 3 ? 2 : 3}
+          onChange={(v) => setEnergy(v === 1 ? 2 : v === 2 ? 3 : 5)}
+        />
+        {askSleep && (
+          <PickRow
+            label="How did you sleep?"
+            options={['Poorly', 'Okay', 'Well']}
+            value={sleep === null ? null : sleep <= 2 ? 1 : sleep === 3 ? 2 : 3}
+            onChange={(v) => setSleep(v === 1 ? 2 : v === 2 ? 3 : 5)}
+          />
+        )}
+      </div>
+      <ContinueButton onClick={onContinue} />
+    </div>
+  );
+}
+
+// --- Step: what is taking up the space -----------------------------------
+function StepContext({ positive, value, onPick, onContinue }: {
+  positive: boolean;
+  value: string | null;
+  onPick: (v: string) => void;
+  onContinue: () => void;
+}) {
+  const options = positive ? CONTEXT_OPTIONS_GOOD : CONTEXT_OPTIONS_HARD;
+  return (
+    <div>
+      <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
+        {positive ? 'What do you think helped you feel this way?' : "What's taking up the most space right now?"}
+      </h2>
+      <div className="grid gap-2">
+        {options.map((opt) => {
+          const active = value === opt;
+          return (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => onPick(opt)}
+              aria-pressed={active}
+              className="rounded-xl px-4 py-3.5 text-[14px] text-left transition-colors"
+              style={{
+                background: active ? FOREST : 'transparent',
+                color: active ? '#fff' : INK,
+                border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
+              }}
+            >
+              {opt}
+            </button>
+          );
+        })}
+      </div>
+      <ContinueButton onClick={onContinue} />
+    </div>
+  );
+}
+
 
 // --- Header --------------------------------------------------------------
 function Header({ stepIdx, path, onExit, onBack }: { stepIdx: number; path?: number[]; onExit: () => void; onBack: () => void }) {

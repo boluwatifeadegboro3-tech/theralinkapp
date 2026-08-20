@@ -320,11 +320,12 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   }, [carryingIds, carryingCustom]);
 
 
-  const bySlot = useMemo(() => {
-    const map: Partial<Record<FocusSlot, FocusRecommendation>> = {};
-    for (const r of recs) if (!map[r.slot]) map[r.slot] = r;
-    return map;
-  }, [recs]);
+  // Today's Focus is a plain ordered list of actions. Time-of-day labels were
+  // removed, and the plan is no longer capped at one action per slot.
+  const actions = useMemo(
+    () => [...recs].sort((a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot)),
+    [recs],
+  );
 
   const planTitle = recs.find((r) => r.plan_title)?.plan_title ?? null;
   const planSummary = recs.find((r) => r.plan_summary)?.plan_summary ?? null;
@@ -336,8 +337,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const safetyMode = severity >= 4;
 
 
-  const visibleSlots = SLOT_ORDER.filter((s) => bySlot[s]);
-  const totalActions = visibleSlots.length;
+  const totalActions = actions.length;
   const doneCount = visibleSlots.reduce(
     (n, s) => (bySlot[s]?.status === 'completed' ? n + 1 : n),
     0,
@@ -470,9 +470,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       {/* Action slots */}
       <ul className="space-y-2">
         <AnimatePresence initial={false}>
-          {visibleSlots.map((slot) => {
-            const r = bySlot[slot]!;
-            const meta = SLOT_META[slot];
+          {actions.map((r, idx) => {
             const done = r.status === 'completed';
             return (
               <motion.li
@@ -498,12 +496,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                       color: done ? '#f7f4ef' : SAGE,
                     }}
                   >
-                    {done ? <Check className="h-4 w-4" /> : meta.icon}
+                    {done ? <Check className="h-4 w-4" /> : <span className="text-[13px] font-semibold">{idx + 1}</span>}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <p className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
-                      {meta.label}
-                    </p>
                     <p
                       className={`text-sm font-medium leading-snug text-foreground ${
                         done ? 'opacity-60 line-through' : ''

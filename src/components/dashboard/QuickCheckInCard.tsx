@@ -404,7 +404,16 @@ export function QuickCheckInCard() {
         </button>
         <button
           type="button"
-          onClick={() => navigate('/check-in')}
+          onClick={() => {
+            // Carry everything already chosen into the full check-in so
+            // nothing has to be answered twice.
+            const p = new URLSearchParams();
+            if (mood !== null) p.set('m', String(mood));
+            if (sleep !== null) p.set('s', String(sleep));
+            if (energy !== null) p.set('e', String(energy));
+            if (tags.length) p.set('tags', tags.join(','));
+            navigate(`/check-in${p.toString() ? `?${p}` : ''}`);
+          }}
           className="text-[12.5px] underline"
           style={{ color: INK_SOFT }}
         >
