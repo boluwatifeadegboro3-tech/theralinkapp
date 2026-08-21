@@ -22,7 +22,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { formatFeelingTag, visibleTags } from '@/lib/checkin/tagLabels';
+import { visibleTags } from '@/lib/checkin/tagLabels';
 import { cleanAiText } from '@/lib/text/cleanAiText';
 
 export interface JournalEntryRow {
