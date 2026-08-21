@@ -41,10 +41,16 @@ function moodWord(m: number | null | undefined, s: number | null | undefined): s
   return 'Low';
 }
 
+function isEvening(e: Entry): boolean {
+  const mode = (e.mode || '').toLowerCase();
+  return mode === 'evening' || mode === 'evening_ritual' || !!e.feeling_tags?.includes('evening_ritual');
+}
+
 function eyebrow(e: Entry): string {
   const mode = (e.mode || '').toLowerCase();
-  if (mode === 'evening' || mode === 'evening_ritual') return 'EVENING RITUAL';
+  if (isEvening(e)) return 'EVENING RITUAL';
   if (mode === 'reflect') return 'REFLECT';
+  if (mode === 'dump') return 'JOURNAL';
   return 'MOOD CHECK IN';
 }
 
