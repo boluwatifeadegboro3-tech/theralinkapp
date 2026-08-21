@@ -52,12 +52,20 @@ export default function EveningRitual() {
     }
     if (!user) return;
     setSaving(true);
-    const composed = STEPS.map((s, i) => `${s.title}\n${answers[i] || '.'}`).join('\n\n');
+    // Store the person's own words, not the questions. Short labels keep the
+    // entry readable in history without turning it into a transcript.
+    const LABELS = ['What landed', 'Being softer', 'Tomorrow'];
+    const composed = STEPS.map((_, i) => (answers[i]?.trim() ? `${LABELS[i]}: ${answers[i].trim()}` : null))
+      .filter(Boolean)
+      .join('\n\n');
     const { error } = await (supabase as any).from('check_ins').insert({
       user_id: user.id,
-      mode: 'guided',
+      mode: 'evening_ritual',
+      title: 'Closing the day',
       reflection_text: composed,
       free_text: composed,
+      opening_answer: answers[0]?.trim() || null,
+      one_sentence: answers[2]?.trim() || null,
       feeling_tags: ['evening_ritual'],
       mood_int: null,
       stress_int: null,
