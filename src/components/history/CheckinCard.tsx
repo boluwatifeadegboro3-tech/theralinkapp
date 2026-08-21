@@ -76,11 +76,14 @@ function scoreLabel(label: string, value?: number | null): string | null {
 
 export function CheckinCard({ entry, onOpen }: { entry: Entry; onOpen: () => void }) {
   const time = fmtCorner(entry.created_at);
-  const words = entry.mood_words?.length ? entry.mood_words : entry.feeling_tags;
+  const evening = isEvening(entry);
+  const rawWords = entry.mood_words?.length ? entry.mood_words : entry.feeling_tags;
+  const words = visibleTags(rawWords);
   const zones = (entry.body_zones || []).map((zone) => BODY_ZONE_LABELS[zone] || zone.replace(/_/g, ' '));
-  const preview = (entry.opening_answer || entry.one_sentence || entry.reflection_text || entry.reflection || '').trim()
-    || (words && words.length ? words.join(' · ') : '');
+  const preview = (entry.reflection_text || entry.reflection || entry.opening_answer || entry.one_sentence || '').trim()
+    || (words.length ? words.join(' · ') : '');
   const stats = [scoreLabel('Mood', entry.mood_int), scoreLabel('Stress', entry.stress_int), entry.voice_used ? 'Voice' : null].filter(Boolean) as string[];
+  const title = evening ? 'Closing the day' : moodWord(entry.mood_int, entry.stress_int);
 
   return (
     <button type="button" onClick={onOpen} style={cardStyle}>
@@ -88,7 +91,7 @@ export function CheckinCard({ entry, onOpen }: { entry: Entry; onOpen: () => voi
         <span style={eyebrowStyle}>{eyebrow(entry)}</span>
         <span style={dateStyle}>{time}</span>
       </div>
-      <h3 style={titleStyle}>{moodWord(entry.mood_int, entry.stress_int)}</h3>
+      <h3 style={titleStyle}>{title}</h3>
       {stats.length > 0 && <p style={statsStyle}>{stats.join(' · ')}</p>}
       {words && words.length > 0 && (
         <div style={chipRowStyle}>
