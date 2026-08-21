@@ -562,7 +562,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           })}
         </AnimatePresence>
 
-        {recsLoading && visibleSlots.length === 0 && (
+        {recsLoading && actions.length === 0 && (
           <>
             {[0, 1, 2, 3].map((i) => (
               <li
