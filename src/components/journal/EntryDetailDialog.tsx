@@ -159,7 +159,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                         className="text-xs font-medium px-2.5 py-1 rounded-full"
                         style={{ background: '#ece6d6', color: '#3a3830' }}
                       >
-                        {formatFeelingTag(tag)}
+                        {tag}
                       </span>
                     ))}
                   </div>
