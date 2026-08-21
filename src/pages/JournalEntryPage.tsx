@@ -1,0 +1,204 @@
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, Trash2 } from 'lucide-react';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
+import { useSmartBack } from '@/hooks/useSmartBack';
+import { usePageMeta } from '@/hooks/usePageMeta';
+import { PAGE_META } from '@/config/pageMeta';
+import { cleanAiText } from '@/lib/text/cleanAiText';
+import { visibleTags } from '@/lib/checkin/tagLabels';
+import { useToast } from '@/hooks/use-toast';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
+
+const CREAM = '#f4f1ea';
+const BORDER = '#e8e3d8';
+const INK = '#1e1e18';
+const MUTED = '#9e9889';
+
+interface Row {
+  id: string;
+  title?: string | null;
+  created_at: string;
+  mood_int?: number | null;
+  stress_int?: number | null;
+  sleep_quality_int?: number | null;
+  energy_level_int?: number | null;
+  reflection_text?: string | null;
+  free_text?: string | null;
+  feeling_tags?: string[] | null;
+  mode?: string | null;
+}
+
+/** Full-page, notepad-style reading view for a single journal entry. */
+export default function JournalEntryPage() {
+  usePageMeta(PAGE_META.journal);
+  const { id } = useParams<{ id: string }>();
+  const { user, loading: authLoading } = useAuth();
+  const navigate = useNavigate();
+  const { goBack } = useSmartBack('/journal');
+  const { toast } = useToast();
+  const [entry, setEntry] = useState<Row | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!authLoading && !user) navigate('/auth');
+  }, [user, authLoading, navigate]);
+
+  useEffect(() => {
+    if (!user || !id) return;
+    (async () => {
+      setLoading(true);
+      const { data } = await supabase
+        .from('check_ins')
+        .select('*')
+        .eq('id', id)
+        .eq('user_id', user.id)
+        .maybeSingle();
+      setEntry((data as Row) ?? null);
+      setLoading(false);
+    })();
+  }, [user, id]);
+
+  const remove = async () => {
+    if (!entry) return;
+    const { error } = await supabase.from('check_ins').delete().eq('id', entry.id);
+    if (error) {
+      toast({ title: 'Could not delete', description: error.message, variant: 'destructive' });
+      return;
+    }
+    toast({ title: 'Entry deleted' });
+    navigate('/journal', { replace: true });
+  };
+
+  const body = cleanAiText(entry?.reflection_text || entry?.free_text || '');
+  const tags = visibleTags(entry?.feeling_tags);
+  const date = entry
+    ? new Date(entry.created_at).toLocaleDateString(undefined, {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
+      })
+    : '';
+  const time = entry
+    ? new Date(entry.created_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase()
+    : '';
+
+  const footnotes = [
+    typeof entry?.mood_int === 'number' ? `Mood ${entry.mood_int}/10` : null,
+    typeof entry?.stress_int === 'number' ? `Stress ${entry.stress_int}/10` : null,
+    typeof entry?.sleep_quality_int === 'number' ? `Sleep ${entry.sleep_quality_int}/5` : null,
+    typeof entry?.energy_level_int === 'number' ? `Energy ${entry.energy_level_int}/5` : null,
+  ].filter(Boolean) as string[];
+
+  const heading =
+    entry?.title?.trim() ||
+    (entry?.mode === 'evening_ritual' || entry?.feeling_tags?.includes('evening_ritual')
+      ? 'Closing the day'
+      : 'Journal entry');
+
+  return (
+    <div
+      style={{
+        background: CREAM,
+        minHeight: '100vh',
+        paddingBottom: 120,
+        fontFamily: "'DM Sans', sans-serif",
+        color: INK,
+      }}
+    >
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap');`}</style>
+
+      <header
+        style={{
+          padding: '16px 20px 14px',
+          borderBottom: `1px solid ${BORDER}`,
+          background: CREAM,
+          position: 'sticky',
+          top: 0,
+          zIndex: 20,
+        }}
+      >
+        <div className="max-w-2xl mx-auto" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <button
+            type="button"
+            onClick={() => goBack()}
+            aria-label="Back"
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: '#6b6558', background: 'transparent', border: 'none', cursor: 'pointer', fontFamily: 'inherit', fontSize: 14 }}
+          >
+            <ArrowLeft size={18} /> Journal
+          </button>
+          {entry && (
+            <button
+              type="button"
+              onClick={remove}
+              aria-label="Delete entry"
+              style={{ color: '#b08a7a', background: 'transparent', border: 'none', cursor: 'pointer', padding: 4 }}
+            >
+              <Trash2 size={17} />
+            </button>
+          )}
+        </div>
+      </header>
+
+      <main className="max-w-2xl mx-auto" style={{ padding: '28px 22px 0' }}>
+        {loading ? (
+          <p style={{ color: MUTED, fontSize: 13 }}>Opening…</p>
+        ) : !entry ? (
+          <p style={{ color: MUTED, fontSize: 13 }}>This entry is no longer here.</p>
+        ) : (
+          <>
+            <p style={{ fontSize: 11, color: MUTED, letterSpacing: '0.08em', textTransform: 'uppercase', margin: 0 }}>
+              {date} · {time}
+            </p>
+            <h1
+              style={{
+                fontFamily: "'Cormorant Garamond', serif",
+                fontWeight: 600,
+                fontSize: 30,
+                lineHeight: 1.2,
+                margin: '10px 0 20px',
+              }}
+            >
+              {heading}
+            </h1>
+
+            {body ? (
+              <p
+                style={{
+                  whiteSpace: 'pre-wrap',
+                  fontSize: 16.5,
+                  lineHeight: 1.85,
+                  color: '#2c2a24',
+                  maxWidth: '38em',
+                  margin: 0,
+                }}
+              >
+                {body}
+              </p>
+            ) : (
+              <p style={{ color: MUTED, fontSize: 14, fontStyle: 'italic' }}>Nothing was written on this entry.</p>
+            )}
+
+            {(tags.length > 0 || footnotes.length > 0) && (
+              <div style={{ marginTop: 36, paddingTop: 16, borderTop: `1px solid ${BORDER}` }}>
+                {footnotes.length > 0 && (
+                  <p style={{ fontSize: 12, color: MUTED, margin: 0 }}>{footnotes.join(' · ')}</p>
+                )}
+                {tags.length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
+                    {tags.map((t) => (
+                      <span key={t} style={{ fontSize: 11.5, color: '#5a564e', background: '#ece6d6', borderRadius: 999, padding: '4px 10px' }}>
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </>
+        )}
+      </main>
+
+      <MobileBottomNav />
+    </div>
+  );
+}

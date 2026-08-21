@@ -22,7 +22,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { formatFeelingTag } from '@/lib/checkin/tagLabels';
+import { visibleTags } from '@/lib/checkin/tagLabels';
 import { cleanAiText } from '@/lib/text/cleanAiText';
 
 export interface JournalEntryRow {
@@ -106,7 +106,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
 
   if (isCheckin) {
     const label = moodLabelForCheckin(entry.mood_int);
-    const words = entry.mood_words?.length ? entry.mood_words : entry.feeling_tags;
+    const words = visibleTags(entry.mood_words?.length ? entry.mood_words : entry.feeling_tags);
     const zones = (entry.body_zones || []).map((zone) => BODY_ZONE_LABELS[zone] || zone.replace(/_/g, ' '));
     const analysis = entry.additional_notes?.analysis;
     const themes: string[] = Array.isArray(analysis?.themes) ? analysis.themes : [];
@@ -159,7 +159,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                         className="text-xs font-medium px-2.5 py-1 rounded-full"
                         style={{ background: '#ece6d6', color: '#3a3830' }}
                       >
-                        {formatFeelingTag(tag)}
+                        {tag}
                       </span>
                     ))}
                   </div>
@@ -276,10 +276,10 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
               )}
             </div>
 
-            {entry.feeling_tags && entry.feeling_tags.length > 0 && (
+            {visibleTags(entry.feeling_tags).length > 0 && (
               <div className="flex flex-wrap gap-1.5">
-                {entry.feeling_tags.map((tag) => (
-                  <Badge key={tag} variant="secondary" className="text-xs">{formatFeelingTag(tag)}</Badge>
+                {visibleTags(entry.feeling_tags).map((tag) => (
+                  <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
                 ))}
               </div>
             )}

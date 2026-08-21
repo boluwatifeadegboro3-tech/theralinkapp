@@ -37,3 +37,19 @@ export function formatFeelingTagWithEmoji(tag: string): string {
   const spaced = tag.replace(/_/g, ' ').trim();
   return spaced.charAt(0).toUpperCase() + spaced.slice(1);
 }
+
+/**
+ * Internal/system tags that should never be shown to a person as a chip.
+ * They exist to route logic (streaks, moment sources), not to be read.
+ */
+const SYSTEM_TAGS = new Set(['evening_ritual', 'quick_checkin', 'guided', 'dump']);
+
+export function isSystemTag(tag: string): boolean {
+  if (!tag) return true;
+  return SYSTEM_TAGS.has(tag) || tag.startsWith('moment_') || tag.startsWith('tool_') || tag.startsWith('source_');
+}
+
+/** Human-readable tags only, with system slugs stripped out. */
+export function visibleTags(tags?: string[] | null): string[] {
+  return (tags ?? []).filter((t) => !isSystemTag(t)).map(formatFeelingTag);
+}
