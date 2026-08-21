@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { visibleTags } from '@/lib/checkin/tagLabels';
 
 interface Entry {
   id: string;
