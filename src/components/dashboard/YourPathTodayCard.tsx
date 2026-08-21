@@ -338,8 +338,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
 
   const totalActions = actions.length;
-  const doneCount = visibleSlots.reduce(
-    (n, s) => (bySlot[s]?.status === 'completed' ? n + 1 : n),
+  const doneCount = actions.reduce(
+    (n, r) => (r.status === 'completed' ? n + 1 : n),
     0,
   );
   const allDone = totalActions > 0 && doneCount >= totalActions;
