@@ -283,7 +283,7 @@ export default function Journal() {
               <button
                 key={entry.id}
                 type="button"
-                onClick={() => setSelected(entry as JournalEntryRow)}
+                onClick={() => navigate(`/journal/entry/${entry.id}`)}
                 style={{
                   background: '#fff',
                   borderRadius: 14,
