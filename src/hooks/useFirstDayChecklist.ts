@@ -21,6 +21,7 @@ const CELEBRATED_KEY = 'theralink_first_journey_celebrated';
 export function useFirstDayChecklist() {
   const { user } = useAuth();
   const { ids } = useFocusAreas();
+  const idsKey = (ids ?? []).join(',');
   const [loading, setLoading] = useState(true);
   const [done, setDone] = useState<Record<ChecklistKey, boolean>>({
     tone: false,
@@ -59,12 +60,12 @@ export function useFirstDayChecklist() {
     setDone({
       tone: hasTone,
       reminder: hasReminder,
-      focus: (ids ?? []).length > 0,
+      focus: idsKey.length > 0,
       check_in: (checkInCount ?? 0) > 0,
       tool: hasTool,
     });
     setLoading(false);
-  }, [user?.id, ids]);
+  }, [user?.id, idsKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { refresh(); }, [refresh]);
 
