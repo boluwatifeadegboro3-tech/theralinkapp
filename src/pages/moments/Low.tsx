@@ -157,16 +157,49 @@ export default function Low() {
             <button type="button" onClick={() => navigate('/thera?from=moment_low')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
               Talk to Thera
             </button>
-            <button type="button" onClick={() => setDone(true)} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
-              Just sit here
+            <button type="button" onClick={finish} disabled={saving} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
+              {saving ? 'Saving…' : 'Save and sit here'}
             </button>
           </div>
         </div>
       ) : (
-        <div className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
-          <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
+        <div className="flex-1 flex flex-col pt-8">
+          <p className="text-[22px] italic text-center" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
             Low days pass. You don't have to hurry them.
           </p>
+
+          {(weight.trim() || care || helps.trim()) && (
+            <div className="rounded-2xl p-4 mt-6" style={pill}>
+              <p className="text-[12px] uppercase tracking-[0.08em]" style={{ color: SOFT }}>What you said</p>
+              <div className="mt-2 space-y-1.5">
+                {weight.trim() && (
+                  <p className="text-[14px]">
+                    Today felt <em className="not-italic" style={{ color: '#fff' }}>{weight.trim()}</em>. That's been carried, and it's now written down.
+                  </p>
+                )}
+                {care && <p className="text-[14px]">Your one act of care: {care}. Small counts today.</p>}
+                {helps.trim() && (
+                  <p className="text-[14px]" style={{ color: SOFT }}>“{helps.trim()}”</p>
+                )}
+              </div>
+              <p className="text-[12.5px] mt-3" style={{ color: SOFT }}>
+                Saved to your journal, so this day is part of what Theralink tracks for you.
+              </p>
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center justify-center gap-2.5 mt-5">
+            <button type="button" onClick={() => navigate('/tools/tipp')} className="px-4 py-2.5 rounded-full text-[13px]" style={pill}>
+              A two minute reset
+            </button>
+            <button type="button" onClick={() => navigate('/thera?from=moment_low')} className="px-4 py-2.5 rounded-full text-[13px]" style={pill}>
+              Talk to Thera
+            </button>
+            <button type="button" onClick={() => navigate('/history')} className="px-4 py-2.5 rounded-full text-[13px]" style={pill}>
+              See your journal
+            </button>
+          </div>
+
           <MomentReflection
             momentId="low"
             pillBg="rgba(236,234,246,0.08)"
@@ -175,6 +208,7 @@ export default function Low() {
             accentColor="#4b4f86"
           />
         </div>
+
       )}
     </MomentChrome>
   );
