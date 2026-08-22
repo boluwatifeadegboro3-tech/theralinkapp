@@ -4,6 +4,9 @@ import { Flame, Sprout, Pencil } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
+import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 
 const CREAM = '#eceaf6';
 const SOFT = 'rgba(236,234,246,0.62)';
@@ -12,16 +15,53 @@ const SOFT = 'rgba(236,234,246,0.62)';
 export default function Low() {
   usePageMeta({ title: 'Feeling low. Theralink', description: '' });
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [weight, setWeight] = useState('');
   const [care, setCare] = useState<string | null>(null);
   const [helps, setHelps] = useState('');
   const [done, setDone] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const finish = async () => {
+    if (saving) return;
+    setSaving(true);
+    const w = weight.trim();
+    const h = helps.trim();
+    if (user?.id && (w || h || care)) {
+      const composed = [
+        w ? `Today's weight: ${w}` : null,
+        care ? `One small act of care: ${care}` : null,
+        h ? `What would help: ${h}` : null,
+      ].filter(Boolean).join('\n');
+      try {
+        await Promise.all([
+          (supabase.from('user_tool_entries') as any).insert({
+            user_id: user.id,
+            tool_type: 'moment_low',
+            entry_data: { weight: w || null, care, helps: h || null, source: 'moment_low' },
+          }),
+          (supabase.from('check_ins') as any).insert({
+            user_id: user.id,
+            mode: 'moment',
+            title: 'A low moment',
+            reflection_text: composed,
+            free_text: composed,
+            feeling_tags: ['moment_low', 'low'],
+          }),
+        ]);
+        triggerIntelligenceUpdate();
+      } catch {/* silent — the moment still completes */}
+    }
+    setSaving(false);
+    setDone(true);
+  };
 
   const pill = {
     background: 'rgba(236,234,246,0.09)',
     border: '1px solid rgba(236,234,246,0.22)',
     color: CREAM,
   };
+
 
   return (
     <MomentChrome
