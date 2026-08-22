@@ -310,9 +310,9 @@ export default function History() {
                       style={{ animation: `hFade 0.2s ease ${(gi * 0.05) + (i * 0.02)}s both` }}
                     >
                       {isCheckinRow(r) ? (
-                        <CheckinCard entry={r} onOpen={() => setSelected(r as JournalEntryRow)} />
+                        <CheckinCard entry={r} onOpen={() => navigate(`/journal/entry/${r.id}`)} />
                       ) : (
-                        <JournalCard entry={r} onOpen={() => setSelected(r as JournalEntryRow)} />
+                        <JournalCard entry={r} onOpen={() => navigate(`/journal/entry/${r.id}`)} />
                       )}
                     </li>
                   ))}

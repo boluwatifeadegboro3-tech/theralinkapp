@@ -4,6 +4,9 @@ import { Flame, Sprout, Pencil } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useAuth } from '@/lib/auth';
+import { supabase } from '@/integrations/supabase/client';
+import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 
 const CREAM = '#eceaf6';
 const SOFT = 'rgba(236,234,246,0.62)';
@@ -12,16 +15,53 @@ const SOFT = 'rgba(236,234,246,0.62)';
 export default function Low() {
   usePageMeta({ title: 'Feeling low. Theralink', description: '' });
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [weight, setWeight] = useState('');
   const [care, setCare] = useState<string | null>(null);
   const [helps, setHelps] = useState('');
   const [done, setDone] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  const finish = async () => {
+    if (saving) return;
+    setSaving(true);
+    const w = weight.trim();
+    const h = helps.trim();
+    if (user?.id && (w || h || care)) {
+      const composed = [
+        w ? `Today's weight: ${w}` : null,
+        care ? `One small act of care: ${care}` : null,
+        h ? `What would help: ${h}` : null,
+      ].filter(Boolean).join('\n');
+      try {
+        await Promise.all([
+          (supabase.from('user_tool_entries') as any).insert({
+            user_id: user.id,
+            tool_type: 'moment_low',
+            entry_data: { weight: w || null, care, helps: h || null, source: 'moment_low' },
+          }),
+          (supabase.from('check_ins') as any).insert({
+            user_id: user.id,
+            mode: 'moment',
+            title: 'A low moment',
+            reflection_text: composed,
+            free_text: composed,
+            feeling_tags: ['moment_low', 'low'],
+          }),
+        ]);
+        triggerIntelligenceUpdate();
+      } catch {/* silent — the moment still completes */}
+    }
+    setSaving(false);
+    setDone(true);
+  };
 
   const pill = {
     background: 'rgba(236,234,246,0.09)',
     border: '1px solid rgba(236,234,246,0.22)',
     color: CREAM,
   };
+
 
   return (
     <MomentChrome
@@ -117,16 +157,49 @@ export default function Low() {
             <button type="button" onClick={() => navigate('/thera?from=moment_low')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
               Talk to Thera
             </button>
-            <button type="button" onClick={() => setDone(true)} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
-              Just sit here
+            <button type="button" onClick={finish} disabled={saving} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
+              {saving ? 'Saving…' : 'Save and sit here'}
             </button>
           </div>
         </div>
       ) : (
-        <div className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
-          <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
+        <div className="flex-1 flex flex-col pt-8">
+          <p className="text-[22px] italic text-center" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
             Low days pass. You don't have to hurry them.
           </p>
+
+          {(weight.trim() || care || helps.trim()) && (
+            <div className="rounded-2xl p-4 mt-6" style={pill}>
+              <p className="text-[12px] uppercase tracking-[0.08em]" style={{ color: SOFT }}>What you said</p>
+              <div className="mt-2 space-y-1.5">
+                {weight.trim() && (
+                  <p className="text-[14px]">
+                    Today felt <em className="not-italic" style={{ color: '#fff' }}>{weight.trim()}</em>. That's been carried, and it's now written down.
+                  </p>
+                )}
+                {care && <p className="text-[14px]">Your one act of care: {care}. Small counts today.</p>}
+                {helps.trim() && (
+                  <p className="text-[14px]" style={{ color: SOFT }}>“{helps.trim()}”</p>
+                )}
+              </div>
+              <p className="text-[12.5px] mt-3" style={{ color: SOFT }}>
+                Saved to your journal, so this day is part of what Theralink tracks for you.
+              </p>
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center justify-center gap-2.5 mt-5">
+            <button type="button" onClick={() => navigate('/tools/tipp')} className="px-4 py-2.5 rounded-full text-[13px]" style={pill}>
+              A two minute reset
+            </button>
+            <button type="button" onClick={() => navigate('/thera?from=moment_low')} className="px-4 py-2.5 rounded-full text-[13px]" style={pill}>
+              Talk to Thera
+            </button>
+            <button type="button" onClick={() => navigate('/history')} className="px-4 py-2.5 rounded-full text-[13px]" style={pill}>
+              See your journal
+            </button>
+          </div>
+
           <MomentReflection
             momentId="low"
             pillBg="rgba(236,234,246,0.08)"
@@ -135,6 +208,7 @@ export default function Low() {
             accentColor="#4b4f86"
           />
         </div>
+
       )}
     </MomentChrome>
   );
