@@ -83,6 +83,7 @@ const EmailUnsubscribe = lazy(() => import("./pages/EmailUnsubscribe"));
 const Terms = lazy(() => import("./pages/Terms"));
 const MyTherapist = lazy(() => import("./pages/MyTherapist"));
 const JournalNewEntry = lazy(() => import("./pages/JournalNewEntry"));
+const JournalEntryPage = lazy(() => import("./pages/JournalEntryPage"));
 const Contact = lazy(() => import("./pages/Contact"));
 const JoinTherapist = lazy(() => import("./pages/JoinTherapist"));
 const JoinTherapistInvite = lazy(() => import("./pages/JoinTherapistInvite"));
@@ -264,6 +265,7 @@ const router = createBrowserRouter(
         { path: "/terms", element: <Terms /> },
         { path: "/my-therapist", element: <MyTherapist /> },
         { path: "/journal/new", element: <JournalNewEntry /> },
+        { path: "/journal/entry/:id", element: <JournalEntryPage /> },
         { path: "/contact", element: <Contact /> },
         { path: "/join/:token", element: <JoinTherapist /> },
         { path: "/join-therapist", element: <JoinTherapistInvite /> },
