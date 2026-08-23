@@ -12,6 +12,7 @@ import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { rememberFromText } from '@/lib/memory';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { MemoryJournalPrompts } from '@/components/journal/MemoryJournalPrompts';
+import { TheraWritingSuggestion } from '@/components/journal/TheraWritingSuggestion';
 
 // No character limit on journal body — write as much as you want.
 const CREAM = '#f4f1ea';
@@ -283,6 +284,14 @@ export default function JournalNewEntry() {
         />
 
         <PrivacyNote className="mt-4" />
+
+        <TheraWritingSuggestion
+          text={body}
+          onPick={(p) => {
+            setBody((prev) => `${prev.replace(/\s*$/, '')}\n\n${p}\n\n`);
+            setTimeout(() => textRef.current?.focus(), 50);
+          }}
+        />
 
         <MemoryJournalPrompts
           onPick={(p) => {

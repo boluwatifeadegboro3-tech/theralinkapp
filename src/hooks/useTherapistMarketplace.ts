@@ -12,6 +12,8 @@ interface TherapistData {
   therapist_avatar_url: string | null;
   therapist_currency: string | null;
   lgbtq_affirming?: boolean | null;
+  public_session_format?: string | null;
+  free_consultation?: boolean | null;
   averageRating?: number;
   reviewCount?: number;
 }
@@ -45,7 +47,7 @@ export function useTherapistMarketplace(options: UseTherapistMarketplaceOptions 
     try {
       let query = supabase
         .from('therapist_profiles_public')
-        .select('id, nickname, therapist_bio, therapist_specialties, therapist_hourly_rate, therapist_available, therapist_verified, therapist_avatar_url, therapist_currency, lgbtq_affirming');
+        .select('id, nickname, therapist_bio, therapist_specialties, therapist_hourly_rate, therapist_available, therapist_verified, therapist_avatar_url, therapist_currency, lgbtq_affirming, public_session_format, free_consultation');
 
       if (options.minPrice !== undefined && options.minPrice > 0) {
         query = query.gte('therapist_hourly_rate', options.minPrice);
