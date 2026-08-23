@@ -96,8 +96,28 @@ export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
               )}
             </div>
 
+            {/* Practicalities */}
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2 text-xs text-muted-foreground">
+              {sessionFormat && (
+                <span className="inline-flex items-center gap-1">
+                  {sessionFormat === 'In person' ? (
+                    <MapPin className="w-3.5 h-3.5" />
+                  ) : (
+                    <Monitor className="w-3.5 h-3.5" />
+                  )}
+                  {sessionFormat}
+                </span>
+              )}
+              {therapist.free_consultation && (
+                <span className="inline-flex items-center gap-1 text-success">
+                  <Gift className="w-3.5 h-3.5" />
+                  Free first consultation
+                </span>
+              )}
+            </div>
+
             {/* Price and availability */}
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               {therapist.therapist_hourly_rate ? (
                 <span className="text-sm font-medium">
                   {formatRate(therapist.therapist_hourly_rate, therapist.therapist_currency)}/session
@@ -113,6 +133,11 @@ export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
                 {therapist.therapist_available ? 'Available' : 'Not taking new clients'}
               </Badge>
             </div>
+
+            <p className="mt-2 flex items-center gap-1 text-xs text-primary font-medium">
+              Tap to view full profile
+              <ArrowRight className="w-3.5 h-3.5" />
+            </p>
           </div>
         </div>
       </CardContent>
