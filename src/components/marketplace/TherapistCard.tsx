@@ -30,6 +30,7 @@ interface TherapistCardProps {
 export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
   const displayName = therapist.nickname || 'Therapist';
   const specialties = therapist.therapist_specialties || [];
+  const sessionFormat = humanizeValue(therapist.public_session_format);
 
   return (
     <Card 
