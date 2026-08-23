@@ -6629,9 +6629,11 @@ export type Database = {
       }
       therapist_profiles_public: {
         Row: {
+          free_consultation: boolean | null
           id: string | null
           lgbtq_affirming: boolean | null
           nickname: string | null
+          public_session_format: string | null
           therapist_available: boolean | null
           therapist_avatar_url: string | null
           therapist_bio: string | null
@@ -6644,9 +6646,11 @@ export type Database = {
           therapist_verified: boolean | null
         }
         Insert: {
+          free_consultation?: never
           id?: string | null
           lgbtq_affirming?: never
           nickname?: string | null
+          public_session_format?: string | null
           therapist_available?: boolean | null
           therapist_avatar_url?: string | null
           therapist_bio?: string | null
@@ -6659,9 +6663,11 @@ export type Database = {
           therapist_verified?: boolean | null
         }
         Update: {
+          free_consultation?: never
           id?: string | null
           lgbtq_affirming?: never
           nickname?: string | null
+          public_session_format?: string | null
           therapist_available?: boolean | null
           therapist_avatar_url?: string | null
           therapist_bio?: string | null
