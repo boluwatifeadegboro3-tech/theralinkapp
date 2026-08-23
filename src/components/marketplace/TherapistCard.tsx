@@ -1,4 +1,5 @@
-import { Star, Check } from 'lucide-react';
+import { Star, Check, MapPin, Monitor, Gift, ArrowRight } from 'lucide-react';
+import { humanizeValue } from '@/lib/humanLabels';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { formatRate } from '@/lib/currencyUtils';
