@@ -284,6 +284,14 @@ export default function JournalNewEntry() {
 
         <PrivacyNote className="mt-4" />
 
+        <TheraWritingSuggestion
+          text={body}
+          onPick={(p) => {
+            setBody((prev) => `${prev.replace(/\s*$/, '')}\n\n${p}\n\n`);
+            setTimeout(() => textRef.current?.focus(), 50);
+          }}
+        />
+
         <MemoryJournalPrompts
           onPick={(p) => {
             setBody((prev) => (prev.trim() ? `${prev.replace(/\s*$/, '')}\n\n${p}\n\n` : `${p}\n\n`));
