@@ -12,6 +12,8 @@ interface TherapistData {
   therapist_avatar_url: string | null;
   therapist_currency: string | null;
   lgbtq_affirming?: boolean | null;
+  public_session_format?: string | null;
+  free_consultation?: boolean | null;
   averageRating?: number;
   reviewCount?: number;
 }
