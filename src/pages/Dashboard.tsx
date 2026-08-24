@@ -31,7 +31,6 @@ import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
 import { IntelligenceCard } from '@/components/dashboard/IntelligenceCard';
-import { AdaptiveRecommendationsCard } from '@/components/dashboard/AdaptiveRecommendationsCard';
 
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
 import { TherapistNudgeCard } from '@/components/client/TherapistNudgeCard';
@@ -132,6 +131,23 @@ export default function Dashboard() {
       return () => { cancelled = true; };
     }
   }, [user, profile, userRole, authLoading, navigate]);
+
+  // Welcome celebration: confetti plays first when arriving straight from
+  // sign-up. The app tour waits for it to settle (see AppTour).
+  useEffect(() => {
+    let pending = false;
+    try { pending = sessionStorage.getItem('theralink_welcome_confetti') === '1'; } catch {}
+    if (!pending) return;
+    try { sessionStorage.removeItem('theralink_welcome_confetti'); } catch {}
+    const t = setTimeout(() => {
+      void import('canvas-confetti').then(({ default: confetti }) => {
+        const colors = ['#4a7c6a', '#b8975a', '#1e3a2f', '#f5ede8'];
+        confetti({ particleCount: 90, spread: 75, origin: { y: 0.35 }, colors });
+        setTimeout(() => confetti({ particleCount: 50, spread: 100, origin: { y: 0.3 }, colors }), 350);
+      });
+    }, 250);
+    return () => clearTimeout(t);
+  }, []);
 
   // Streak milestone fireworks (kept from previous implementation)
   const { streak: currentStreak } = calculateStreakWithShield(checkIns);
@@ -244,10 +260,6 @@ export default function Dashboard() {
 
                 <PageErrorBoundary>
                   <YourPathTodayCard />
-                </PageErrorBoundary>
-
-                <PageErrorBoundary>
-                  <AdaptiveRecommendationsCard />
                 </PageErrorBoundary>
 
               </div>
