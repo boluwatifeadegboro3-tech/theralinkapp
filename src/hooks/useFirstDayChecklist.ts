@@ -3,8 +3,9 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { resolveFocusJourney } from '@/lib/focusJourney';
+import { loadDismissedKeys, recordDismissal } from '@/lib/dismissals';
 
-export type ChecklistKey = 'tone' | 'reminder' | 'focus' | 'check_in' | 'tool';
+export type ChecklistKey = 'focus_today' | 'check_in' | 'tool';
 
 export interface ChecklistItem {
   key: ChecklistKey;
@@ -17,6 +18,16 @@ export interface ChecklistItem {
 const CIRCLE_VISITED_KEY = 'theralink_circle_visited';
 const DISMISSED_KEY = 'theralink_start_here_dismissed';
 const CELEBRATED_KEY = 'theralink_first_journey_celebrated';
+/** Durable key marking the whole card as finished with. */
+const CARD_KEY = '__card__';
+
+export const FIRST_JOURNEY_CLOSING = `This is only your starting point.
+
+As you continue using Theralink, your check-ins and reflections help build a clearer picture of your wellbeing over time.
+
+You'll be able to notice what's changing, recognise recurring patterns, see what helps, and reflect on your progress.
+
+You don't have to figure everything out at once. Just keep checking in.`;
 
 export function useFirstDayChecklist() {
   const { user } = useAuth();
@@ -24,9 +35,7 @@ export function useFirstDayChecklist() {
   const idsKey = (ids ?? []).join(',');
   const [loading, setLoading] = useState(true);
   const [done, setDone] = useState<Record<ChecklistKey, boolean>>({
-    tone: false,
-    reminder: false,
-    focus: false,
+    focus_today: false,
     check_in: false,
     tool: false,
   });
@@ -35,6 +44,8 @@ export function useFirstDayChecklist() {
 
   useEffect(() => {
     try {
+      // Local value is only a fast first paint; the server record below is
+      // the source of truth and never comes back once set.
       setDismissedState(localStorage.getItem(DISMISSED_KEY) === 'true');
       setCelebratedState(localStorage.getItem(CELEBRATED_KEY) === 'true');
     } catch {}
@@ -45,24 +56,23 @@ export function useFirstDayChecklist() {
     setLoading(true);
 
     const sb = supabase as any;
-    const [{ count: checkInCount }, { data: profile }, { data: prefs }, { data: tools }] = await Promise.all([
+    const [{ count: checkInCount }, { data: tools }, marks] = await Promise.all([
       sb.from('check_ins').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
-      sb.from('profiles').select('tone_preferences, pronouns').eq('id', user.id).maybeSingle(),
-      sb.from('notification_preferences').select('push_self_reminders').eq('user_id', user.id).maybeSingle(),
       sb.from('user_tool_entries').select('tool_id, tool_type').eq('user_id', user.id).limit(20),
+      loadDismissedKeys('first_journey'),
     ]);
 
-    const tones = (profile as any)?.tone_preferences;
-    const hasTone = (Array.isArray(tones) && tones.length > 0) || !!(profile as any)?.pronouns;
-    const hasReminder = (prefs as any)?.push_self_reminders === true;
     const hasTool = ((tools ?? []) as any[]).length > 0;
 
+    if (marks.has(CARD_KEY)) {
+      setDismissedState(true);
+      try { localStorage.setItem(DISMISSED_KEY, 'true'); } catch {}
+    }
+
     setDone({
-      tone: hasTone,
-      reminder: hasReminder,
-      focus: idsKey.length > 0,
+      focus_today: marks.has('focus_today'),
       check_in: (checkInCount ?? 0) > 0,
-      tool: hasTool,
+      tool: hasTool || marks.has('tool'),
     });
     setLoading(false);
   }, [user?.id, idsKey]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -82,51 +92,45 @@ export function useFirstDayChecklist() {
     };
   }, [refresh]);
 
-
   const journey = resolveFocusJourney(ids);
 
   const items: ChecklistItem[] = [
     {
-      key: 'tone',
-      label: 'Set how Thera talks to you',
-      description: 'Pick the tone and pronouns that feel right, so nothing lands wrong.',
-      to: '/settings#tone',
-      done: done.tone,
-    },
-    {
-      key: 'reminder',
-      label: 'Turn on a daily check in reminder',
-      description: 'A quiet nudge each day is what lets Theralink track how you are over time.',
-      to: '/settings/notifications',
-      done: done.reminder,
-    },
-    {
-      key: 'focus',
-      label: "Set what you're carrying right now",
-      description: 'Tell Theralink what you are working through so your day is shaped around it.',
-      to: '/profile/focus-areas',
-      done: done.focus,
+      key: 'focus_today',
+      label: "Go through today's focus",
+      description:
+        "Practical steps to settle what you told us is on your mind. Start at the top and work down.",
+      to: '/dashboard#todays-focus',
+      done: done.focus_today,
     },
     {
       key: 'check_in',
       label: 'Do your first check in',
-      description: 'A minute on how today is sitting with you. This is where progress starts.',
+      description:
+        'A minute on how today is sitting with you. This is where your tracking and progress begin.',
       to: '/check-in',
       done: done.check_in,
     },
     {
       key: 'tool',
-      label: 'Try one exercise',
-      description: 'Something short and practical you can use when things get heavy.',
-      to: '/tools',
+      label: journey.skill.label,
+      description: `${journey.skill.description} Chosen because you mentioned ${journey.builtAround}.`,
+      to: journey.skill.route,
       done: done.tool,
     },
   ];
   const completed = items.filter((i) => i.done).length;
 
+  /** Mark a step as attended to, durably. */
+  const markStep = (key: ChecklistKey) => {
+    setDone((prev) => ({ ...prev, [key]: true }));
+    void recordDismissal('first_journey', key, 'completed');
+  };
+
   const dismiss = () => {
     try { localStorage.setItem(DISMISSED_KEY, 'true'); } catch {}
     setDismissedState(true);
+    void recordDismissal('first_journey', CARD_KEY, 'dismissed');
   };
 
   const markCelebrated = () => {
@@ -141,10 +145,12 @@ export function useFirstDayChecklist() {
     loading,
     dismissed,
     dismiss,
+    markStep,
     refresh,
     journey,
     celebrated,
     markCelebrated,
+    closingMessage: FIRST_JOURNEY_CLOSING,
   };
 }
 

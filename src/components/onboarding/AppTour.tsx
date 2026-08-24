@@ -329,6 +329,13 @@ export function AppTour() {
         localStorage.setItem(key, '1');
         return;
       }
+      // Straight after sign-up the welcome confetti plays first; the tour
+      // only fades in once it has settled.
+      let afterConfetti = false;
+      try { afterConfetti = sessionStorage.getItem('theralink_tour_after_confetti') === '1'; } catch {}
+      if (afterConfetti) {
+        try { sessionStorage.removeItem('theralink_tour_after_confetti'); } catch {}
+      }
       timer = setTimeout(() => {
         if (cancelled) return;
         setVisible(true);
@@ -337,7 +344,7 @@ export function AppTour() {
           .from('profiles')
           .update({ [column]: true } as any)
           .eq('id', profile.id);
-      }, 900);
+      }, afterConfetti ? 3200 : 900);
     })();
 
     return () => {
