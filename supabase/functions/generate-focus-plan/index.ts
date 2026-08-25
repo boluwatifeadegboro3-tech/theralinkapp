@@ -463,9 +463,10 @@ Rules:
 - Identify each separate concern. If they mention work anxiety, exhaustion and relationship stress, that is THREE concerns, not one.
 - NEVER drop, merge or collapse a concern unless it is clearly insignificant. Do not summarise several concerns into one broader theme.
 - Maximum 4 concerns. If there are more, keep the 4 most urgent and intense.
-- label: 1-3 plain English words, lower case, e.g. "work anxiety", "exhaustion", "relationship stress".
+- label: 1-4 plain English words, lower case, and it MUST reuse the person's own wording. Never substitute a different problem (e.g. never label trauma as "insomnia").
 - categories: pick from this list only: ${categories.join(", ")}.
-- triggers: short snake_case signal words, e.g. anxiety, burnout, low_mood, sleep, relationship_stress, work_stress, grief, loneliness, overwhelm.
+- triggers: short snake_case signal words, e.g. anxiety, burnout, low_mood, sleep, trauma, relationship_stress, work_stress, grief, loneliness, overwhelm.
+
 - urgency: 5 = most urgent/intense, 1 = least.
 - No diagnosis, no emojis.`;
 
