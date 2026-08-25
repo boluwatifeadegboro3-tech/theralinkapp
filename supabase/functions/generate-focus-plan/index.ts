@@ -168,7 +168,14 @@ const TAG_TO_TRIGGER: Record<string, string[]> = {
   racing: ["overthinking", "anxiety"],
   insomnia: ["sleep"],
   sleep: ["sleep"],
+  ptsd: ["trauma", "anxiety"],
+  trauma: ["trauma", "anxiety"],
+  flashback: ["trauma", "panic"],
+  flashbacks: ["trauma", "panic"],
+  assault: ["trauma", "anxiety"],
+  abuse: ["trauma", "anxiety"],
 };
+
 
 function pickSlotBands(slot: Slot): string[] {
   if (slot === "this_afternoon") return ["this_afternoon", "later_today", "any"];
@@ -239,8 +246,9 @@ async function classifyCustomText(
   const knownTriggers = [
     "anxiety", "panic", "overwhelm", "stress", "overthinking", "sleep",
     "low_mood", "low_energy", "burnout", "grief", "loneliness", "anger",
-    "relationship_stress", "work_stress",
+    "relationship_stress", "work_stress", "trauma",
   ];
+
 
   const system = `You classify a user's short free-text description of what they're carrying today into two lists.
 Return ONLY compact JSON: {"inferred_tags": string[], "categories": string[]}.
@@ -304,6 +312,8 @@ const TITLE_BY_TRIGGER: Record<string, string> = {
   stress: "Taking the pressure down",
   overwhelm: "Taking the pressure down",
   grief: "Holding space for today",
+  trauma: "Safety and steadiness first",
+
   burnout: "Rest is productive too",
   low_energy: "Rest is productive too",
   loneliness: "Reconnecting with yourself",
@@ -379,6 +389,51 @@ export interface Concern {
   urgency: number;
 }
 
+const STOP_WORDS = new Set([
+  "the", "and", "for", "with", "about", "that", "this", "from", "have", "has",
+  "been", "feel", "feeling", "feels", "very", "just", "into", "over", "my",
+  "me", "im", "i", "a", "of", "to", "it", "is", "am", "on", "at", "in",
+]);
+
+function contentWords(s: string): Set<string> {
+  return new Set(
+    String(s || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length > 2 && !STOP_WORDS.has(w)),
+  );
+}
+
+/**
+ * A concern label must be grounded in what the person actually wrote or
+ * selected. Anything else (e.g. labelling "PTSD from an assault" as
+ * "insomnia") is dropped and replaced with their own wording.
+ */
+function groundConcernLabels(concerns: Concern[], text: string, carrying: string[]): Concern[] {
+  const source = contentWords(`${text} ${carrying.join(" ")}`);
+  if (source.size === 0) return concerns;
+  const ownWords = (text || "").trim().replace(/\s+/g, " ");
+  const fallbackLabel =
+    (ownWords ? ownWords.split(/[.,;]/)[0].split(" ").slice(0, 4).join(" ") : "") ||
+    (carrying[0] ? String(carrying[0]).replace(/_/g, " ") : "");
+
+  const out: Concern[] = [];
+  for (const c of concerns) {
+    const words = [...contentWords(c.label)];
+    const grounded = words.length === 0 || words.some((w) =>
+      [...source].some((s) => s === w || s.startsWith(w) || w.startsWith(s)),
+    );
+    const label = grounded ? c.label : fallbackLabel;
+    if (!label) continue;
+    if (out.some((o) => o.label.toLowerCase() === label.toLowerCase())) continue;
+    out.push({ ...c, label });
+  }
+  return out.length ? out : concerns;
+}
+
+
+
 /**
  * Extract EVERY distinct concern the person is carrying, rather than
  * collapsing them into one category. Concerns are ranked by urgency and
@@ -408,9 +463,10 @@ Rules:
 - Identify each separate concern. If they mention work anxiety, exhaustion and relationship stress, that is THREE concerns, not one.
 - NEVER drop, merge or collapse a concern unless it is clearly insignificant. Do not summarise several concerns into one broader theme.
 - Maximum 4 concerns. If there are more, keep the 4 most urgent and intense.
-- label: 1-3 plain English words, lower case, e.g. "work anxiety", "exhaustion", "relationship stress".
+- label: 1-4 plain English words, lower case, and it MUST reuse the person's own wording. Never substitute a different problem (e.g. never label trauma as "insomnia").
 - categories: pick from this list only: ${categories.join(", ")}.
-- triggers: short snake_case signal words, e.g. anxiety, burnout, low_mood, sleep, relationship_stress, work_stress, grief, loneliness, overwhelm.
+- triggers: short snake_case signal words, e.g. anxiety, burnout, low_mood, sleep, trauma, relationship_stress, work_stress, grief, loneliness, overwhelm.
+
 - urgency: 5 = most urgent/intense, 1 = least.
 - No diagnosis, no emojis.`;
 
@@ -445,7 +501,9 @@ Rules:
       });
       if (out.length >= 4) break;
     }
-    return out.length ? out.sort((a, b) => b.urgency - a.urgency) : heuristic;
+    const sorted = out.length ? out.sort((a, b) => b.urgency - a.urgency) : heuristic;
+    return groundConcernLabels(sorted, text, carrying);
+
   } catch (e) {
     console.warn("extractConcerns failed", e);
     return heuristic;
