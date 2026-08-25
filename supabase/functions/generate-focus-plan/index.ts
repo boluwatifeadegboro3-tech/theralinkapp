@@ -239,8 +239,9 @@ async function classifyCustomText(
   const knownTriggers = [
     "anxiety", "panic", "overwhelm", "stress", "overthinking", "sleep",
     "low_mood", "low_energy", "burnout", "grief", "loneliness", "anger",
-    "relationship_stress", "work_stress",
+    "relationship_stress", "work_stress", "trauma",
   ];
+
 
   const system = `You classify a user's short free-text description of what they're carrying today into two lists.
 Return ONLY compact JSON: {"inferred_tags": string[], "categories": string[]}.
