@@ -168,7 +168,14 @@ const TAG_TO_TRIGGER: Record<string, string[]> = {
   racing: ["overthinking", "anxiety"],
   insomnia: ["sleep"],
   sleep: ["sleep"],
+  ptsd: ["trauma", "anxiety"],
+  trauma: ["trauma", "anxiety"],
+  flashback: ["trauma", "panic"],
+  flashbacks: ["trauma", "panic"],
+  assault: ["trauma", "anxiety"],
+  abuse: ["trauma", "anxiety"],
 };
+
 
 function pickSlotBands(slot: Slot): string[] {
   if (slot === "this_afternoon") return ["this_afternoon", "later_today", "any"];
