@@ -312,6 +312,8 @@ const TITLE_BY_TRIGGER: Record<string, string> = {
   stress: "Taking the pressure down",
   overwhelm: "Taking the pressure down",
   grief: "Holding space for today",
+  trauma: "Safety and steadiness first",
+
   burnout: "Rest is productive too",
   low_energy: "Rest is productive too",
   loneliness: "Reconnecting with yourself",
