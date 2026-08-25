@@ -500,7 +500,9 @@ Rules:
       });
       if (out.length >= 4) break;
     }
-    return out.length ? out.sort((a, b) => b.urgency - a.urgency) : heuristic;
+    const sorted = out.length ? out.sort((a, b) => b.urgency - a.urgency) : heuristic;
+    return groundConcernLabels(sorted, text, carrying);
+
   } catch (e) {
     console.warn("extractConcerns failed", e);
     return heuristic;
