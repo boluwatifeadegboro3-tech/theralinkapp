@@ -389,6 +389,51 @@ export interface Concern {
   urgency: number;
 }
 
+const STOP_WORDS = new Set([
+  "the", "and", "for", "with", "about", "that", "this", "from", "have", "has",
+  "been", "feel", "feeling", "feels", "very", "just", "into", "over", "my",
+  "me", "im", "i", "a", "of", "to", "it", "is", "am", "on", "at", "in",
+]);
+
+function contentWords(s: string): Set<string> {
+  return new Set(
+    String(s || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length > 2 && !STOP_WORDS.has(w)),
+  );
+}
+
+/**
+ * A concern label must be grounded in what the person actually wrote or
+ * selected. Anything else (e.g. labelling "PTSD from an assault" as
+ * "insomnia") is dropped and replaced with their own wording.
+ */
+function groundConcernLabels(concerns: Concern[], text: string, carrying: string[]): Concern[] {
+  const source = contentWords(`${text} ${carrying.join(" ")}`);
+  if (source.size === 0) return concerns;
+  const ownWords = (text || "").trim().replace(/\s+/g, " ");
+  const fallbackLabel =
+    (ownWords ? ownWords.split(/[.,;]/)[0].split(" ").slice(0, 4).join(" ") : "") ||
+    (carrying[0] ? String(carrying[0]).replace(/_/g, " ") : "");
+
+  const out: Concern[] = [];
+  for (const c of concerns) {
+    const words = [...contentWords(c.label)];
+    const grounded = words.length === 0 || words.some((w) =>
+      [...source].some((s) => s === w || s.startsWith(w) || w.startsWith(s)),
+    );
+    const label = grounded ? c.label : fallbackLabel;
+    if (!label) continue;
+    if (out.some((o) => o.label.toLowerCase() === label.toLowerCase())) continue;
+    out.push({ ...c, label });
+  }
+  return out.length ? out : concerns;
+}
+
+
+
 /**
  * Extract EVERY distinct concern the person is carrying, rather than
  * collapsing them into one category. Concerns are ranked by urgency and
