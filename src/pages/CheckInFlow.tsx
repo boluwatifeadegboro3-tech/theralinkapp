@@ -342,7 +342,15 @@ export default function CheckInFlow() {
     Number.isFinite(prefillEnergy) && prefillEnergy > 0 ? prefillEnergy : null,
   );
   const [contextAnswer, setContextAnswer] = useState<string | null>(null);
+  const [stress, setStress] = useState<number | null>(null);
+  const [duration, setDuration] = useState<string | null>(null);
+  const [manageability, setManageability] = useState<string | null>(null);
+  const [wouldHelp, setWouldHelp] = useState<string | null>(null);
+  // The branching path is frozen once computed so answering a question can
+  // never remove the step the person is standing on (the old "quick ones" hang).
+  const [flowPath, setFlowPath] = useState<StepIdx[] | null>(null);
   const [existingRowId, setExistingRowId] = useState<string | null>(entryId);
+
   // Step 3
   const [zones, setZones] = useState<string[]>([]);
   // Step 4
