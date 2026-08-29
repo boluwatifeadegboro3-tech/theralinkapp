@@ -294,6 +294,7 @@ const router = createBrowserRouter(
         { path: "/profile/focus-areas", element: <FocusAreas /> },
         { path: "/focus/path", element: <SupportPath /> },
         { path: "/focus/goal", element: <WellbeingGoal /> },
+        { path: "/support", element: <SupportPage /> },
         { path: "/focus/new", element: <WellbeingGoalNew /> },
         { path: "/ai-transparency", element: <AITransparency /> },
         { path: "/memory", element: <Memory /> },
