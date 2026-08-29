@@ -263,9 +263,10 @@ async function transcribeAudio(blob: Blob): Promise<string | null> {
 // =========================================================================
 // Main page
 // =========================================================================
-// 0 opening · 1 feeling words · 5 vitals · 6 what's taking up space
-// 2 body · 3 sentence stem · 4 closing reflection
-type StepIdx = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+// 0 opening · 1 feeling words · 5 vitals (wellbeing/energy/stress/sleep)
+// 6 what's taking up space · 7 duration + manageability · 8 what would help
+// 2 body · 3 sentence stem · 4 result ("Here's what we noticed")
+type StepIdx = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 const CONTEXT_OPTIONS_HARD = [
   'Something that happened',
@@ -283,6 +284,19 @@ const CONTEXT_OPTIONS_GOOD = [
   'Work went well',
   "I'm not sure",
 ];
+
+const DURATION_OPTIONS = ['Just today', 'A few days', 'A couple of weeks', 'Longer than that'];
+const MANAGEABILITY_OPTIONS = ['Not manageable', 'Hard to manage', 'Manageable', 'Fine right now'];
+const HELP_OPTIONS = [
+  'Something to calm me down',
+  'Help thinking it through',
+  'A small step I can do',
+  'To feel less alone',
+  'Rest, nothing demanding',
+  "I don't know yet",
+];
+const NONE_FEELING = 'None of these feel right';
+
 
 export default function CheckInFlow() {
   usePageMeta(PAGE_META.checkIn);
@@ -328,7 +342,15 @@ export default function CheckInFlow() {
     Number.isFinite(prefillEnergy) && prefillEnergy > 0 ? prefillEnergy : null,
   );
   const [contextAnswer, setContextAnswer] = useState<string | null>(null);
+  const [stress, setStress] = useState<number | null>(null);
+  const [duration, setDuration] = useState<string | null>(null);
+  const [manageability, setManageability] = useState<string | null>(null);
+  const [wouldHelp, setWouldHelp] = useState<string | null>(null);
+  // The branching path is frozen once computed so answering a question can
+  // never remove the step the person is standing on (the old "quick ones" hang).
+  const [flowPath, setFlowPath] = useState<StepIdx[] | null>(null);
   const [existingRowId, setExistingRowId] = useState<string | null>(entryId);
+
   // Step 3
   const [zones, setZones] = useState<string[]>([]);
   // Step 4
@@ -366,27 +388,56 @@ export default function CheckInFlow() {
   const allMoods = useMemo(() => (moodCustom.trim() ? [...moods, moodCustom.trim()] : moods), [moods, moodCustom]);
   const step4Stem = useMemo(() => sentenceStem(allMoods, analysis), [allMoods, analysis]);
 
-  // Adaptive path: steps 0, 1 and 4 always run. Step 2 (body) only when the
-  // answers so far read as distress; step 3 (sentence stem) only when more
-  // reflection would add something.
+  // Adaptive path. Everyone gets: opening, feelings, vitals, what's taking up
+  // space, what would help and the result. Extra steps are added when the
+  // answers suggest there is more worth understanding.
   const distressed = useMemo(() => distressSignal(allMoods, analysis), [allMoods, analysis]);
   const wantsSentence = useMemo(
     () => needsSentenceStep(distressed, analysis, openingAnswer),
     [distressed, analysis, openingAnswer],
   );
-  // Sleep is only worth asking when we do not already have it for today, or
-  // when tiredness showed up in what the person said.
   const asksSleep = sleep === null;
-  const path = useMemo<StepIdx[]>(() => {
-    const steps: StepIdx[] = [0, 1];
-    if (wellbeing === null || energy === null || asksSleep) steps.push(5);
-    steps.push(6);
-    if (distressed) steps.push(2);
-    if (wantsSentence) steps.push(3);
-    steps.push(4);
+  const buildPath = (opts: {
+    distressed: boolean;
+    sentence: boolean;
+    stress: number | null;
+    wellbeing: number | null;
+  }): StepIdx[] => {
+    const needsFollowUp =
+      opts.distressed || (opts.stress !== null && opts.stress >= 4) || (opts.wellbeing !== null && opts.wellbeing <= 2);
+    const steps: StepIdx[] = [0, 1, 5, 6];
+    if (needsFollowUp) steps.push(7);
+    if (opts.distressed) steps.push(2);
+    if (opts.sentence) steps.push(3);
+    steps.push(8, 4);
     return steps;
-  }, [distressed, wantsSentence, wellbeing, energy, asksSleep]);
+  };
+  const computedPath = useMemo<StepIdx[]>(
+    () => buildPath({ distressed, sentence: wantsSentence, stress, wellbeing }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [distressed, wantsSentence, stress, wellbeing],
+  );
+  const path = flowPath ?? computedPath;
   const wordChoices = useMemo(() => moodWordsFor(analysis), [analysis]);
+
+  // Plain-language summary of what this check-in recorded, shown on the result.
+  const noticedSummary = useMemo(() => {
+    const out: { label: string; value: string }[] = [];
+    const wellbeingWords = ['Really struggling', 'Struggling', 'Okay', 'Pretty good', 'Good'];
+    const stressWords = ['Not at all', 'A little', 'Moderate', 'High', 'Very high'];
+    if (wellbeing !== null) out.push({ label: 'Overall', value: wellbeingWords[wellbeing - 1] ?? '—' });
+    if (allMoods.length) out.push({ label: 'Feelings', value: allMoods.join(', ') });
+    if (stress !== null) out.push({ label: 'Stress', value: stressWords[stress - 1] ?? '—' });
+    if (energy !== null) out.push({ label: 'Energy', value: energy <= 2 ? 'Low' : energy === 3 ? 'Medium' : 'High' });
+    if (sleep !== null) out.push({ label: 'Sleep', value: sleep <= 2 ? 'Poor' : sleep === 3 ? 'Okay' : 'Well' });
+    if (manageability) out.push({ label: 'Manageability', value: manageability });
+    if (duration) out.push({ label: 'Going on for', value: duration });
+    if (contextAnswer) out.push({ label: "What's affecting you", value: contextAnswer });
+    if (wouldHelp) out.push({ label: 'What might help', value: wouldHelp });
+    return out;
+  }, [wellbeing, allMoods, stress, energy, sleep, manageability, duration, contextAnswer, wouldHelp]);
+
+
 
 
   // Save check-in (when reaching step 5)
@@ -409,7 +460,7 @@ export default function CheckInFlow() {
       mode: 'flow_v1',
       entry_type: 'check_in',
       mood_int: wellbeing !== null ? wellbeing * 2 : currentAnalysis.moodInt,
-      stress_int: currentAnalysis.stressInt,
+      stress_int: stress !== null ? stress * 2 : currentAnalysis.stressInt,
       sleep_quality_int: sleep,
       energy_level_int: energy,
       time_band: band,
@@ -426,10 +477,15 @@ export default function CheckInFlow() {
       reflection_text: openingAnswer || oneSentence || null,
       next_steps: initialPlan,
       additional_notes: {
-        source: 'conversational_checkin_v1',
+        source: 'conversational_checkin_v2',
         analysis: currentAnalysis,
         context_answer: contextAnswer,
+        stress_level: stress,
+        duration,
+        manageability,
+        would_help: wouldHelp,
       },
+
     };
     const q = existingRowId
       ? supabase.from('check_ins').update(payload).eq('id', existingRowId).eq('user_id', user.id).select('id').single()
@@ -564,29 +620,25 @@ export default function CheckInFlow() {
       const nextAnalysis = analyzeCheckInText(openingAnswer);
       setAnalysis(nextAnalysis);
       if (moods.length === 0 && nextAnalysis.moodWords.length > 0) {
-        setMoods(nextAnalysis.moodWords.slice(0, 2));
+        setMoods(nextAnalysis.moodWords.slice(0, 3));
       }
       if (zones.length === 0 && nextAnalysis.bodyZones.length > 0) {
         setZones(nextAnalysis.bodyZones);
       }
     }
-    if (stepIdx === 1) {
-      // Recompute the path from everything said so far before branching.
+    if (stepIdx === 1 || stepIdx === 5) {
+      // Recompute the branch from everything said so far, then freeze it so the
+      // current step can never disappear from under the person.
       const combined = analyzeCheckInText([openingAnswer, allMoods.join(' ')].filter(Boolean).join(' '));
       const d = distressSignal(allMoods, analysis ?? combined);
       const s = needsSentenceStep(d, analysis ?? combined, openingAnswer);
-      nextPath = [
-        0, 1,
-        ...((wellbeing === null || energy === null || asksSleep) ? [5 as StepIdx] : []),
-        6 as StepIdx,
-        ...(d ? [2 as StepIdx] : []),
-        ...(s ? [3 as StepIdx] : []),
-        4,
-      ];
+      nextPath = buildPath({ distressed: d, sentence: s, stress, wellbeing });
+      setFlowPath(nextPath);
     }
 
     const pos = nextPath.indexOf(stepIdx);
     const next = (pos >= 0 ? nextPath[pos + 1] : 4) ?? 4;
+
 
     // When reaching the closing step, save first then reflect + personalize.
     if (next === 4) {
@@ -655,7 +707,12 @@ export default function CheckInFlow() {
                   selected={moods}
                   words={wordChoices}
                   suggested={analysis?.moodWords ?? []}
-                  onToggle={(w) => setMoods((prev) => prev.includes(w) ? prev.filter((x) => x !== w) : prev.length >= 2 ? [prev[1], w] : [...prev, w])}
+                  onToggle={(w) => setMoods((prev) => {
+                    if (w === NONE_FEELING) return prev.includes(w) ? [] : [NONE_FEELING];
+                    const base = prev.filter((x) => x !== NONE_FEELING);
+                    if (base.includes(w)) return base.filter((x) => x !== w);
+                    return base.length >= 3 ? [...base.slice(1), w] : [...base, w];
+                  })}
 
                   showCustom={showCustomMood}
                   setShowCustom={setShowCustomMood}
@@ -672,6 +729,8 @@ export default function CheckInFlow() {
                   setEnergy={setEnergy}
                   sleep={sleep}
                   setSleep={setSleep}
+                  stress={stress}
+                  setStress={setStress}
                   askSleep={asksSleep}
                   onContinue={advance}
                 />
@@ -684,6 +743,23 @@ export default function CheckInFlow() {
                   onContinue={advance}
                 />
               )}
+              {stepIdx === 7 && (
+                <StepFollowUp
+                  duration={duration}
+                  setDuration={setDuration}
+                  manageability={manageability}
+                  setManageability={setManageability}
+                  onContinue={advance}
+                />
+              )}
+              {stepIdx === 8 && (
+                <StepWhatHelps
+                  value={wouldHelp}
+                  onPick={setWouldHelp}
+                  onContinue={advance}
+                />
+              )}
+
               {stepIdx === 2 && (
                 <Step3
                   selected={zones}
@@ -706,6 +782,8 @@ export default function CheckInFlow() {
                   loading={reflectionLoading}
                   plan={nextPlan}
                   personalizing={planPersonalizing}
+                  noticed={noticedSummary}
+
                   completedStepIds={completedStepIds}
                   onPickStep={(step) => {
                     if (savedRowId) setCheckInReturn(savedRowId, step.id);
@@ -778,13 +856,15 @@ function PickRow({ label, options, value, onChange }: {
   );
 }
 
-function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSleep, askSleep, onContinue }: {
+function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSleep, stress, setStress, askSleep, onContinue }: {
   wellbeing: number | null;
   setWellbeing: (v: number) => void;
   energy: number | null;
   setEnergy: (v: number) => void;
   sleep: number | null;
   setSleep: (v: number) => void;
+  stress: number | null;
+  setStress: (v: number) => void;
   askSleep: boolean;
   onContinue: () => void;
 }) {
@@ -806,6 +886,12 @@ function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSlee
           value={energy === null ? null : energy <= 2 ? 1 : energy === 3 ? 2 : 3}
           onChange={(v) => setEnergy(v === 1 ? 2 : v === 2 ? 3 : 5)}
         />
+        <PickRow
+          label="How stressed do you feel?"
+          options={['Not at all', 'A little', 'Moderate', 'High', 'Very high']}
+          value={stress}
+          onChange={setStress}
+        />
         {askSleep && (
           <PickRow
             label="How did you sleep?"
@@ -819,6 +905,75 @@ function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSlee
     </div>
   );
 }
+
+// --- Step: how long, and how manageable ----------------------------------
+function OptionList({ options, value, onPick }: {
+  options: string[];
+  value: string | null;
+  onPick: (v: string) => void;
+}) {
+  return (
+    <div className="grid gap-2">
+      {options.map((opt) => {
+        const active = value === opt;
+        return (
+          <button
+            key={opt}
+            type="button"
+            onClick={() => onPick(opt)}
+            aria-pressed={active}
+            className="rounded-xl px-4 py-3.5 text-[14px] text-left transition-colors"
+            style={{
+              background: active ? FOREST : 'transparent',
+              color: active ? '#fff' : INK,
+              border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
+            }}
+          >
+            {opt}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function StepFollowUp({ duration, setDuration, manageability, setManageability, onContinue }: {
+  duration: string | null;
+  setDuration: (v: string) => void;
+  manageability: string | null;
+  setManageability: (v: string) => void;
+  onContinue: () => void;
+}) {
+  return (
+    <div>
+      <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
+        How long has this been going on?
+      </h2>
+      <OptionList options={DURATION_OPTIONS} value={duration} onPick={setDuration} />
+      <p className="text-[14px] mt-7 mb-2.5" style={{ color: INK }}>And how manageable does it feel?</p>
+      <OptionList options={MANAGEABILITY_OPTIONS} value={manageability} onPick={setManageability} />
+      <ContinueButton onClick={onContinue} />
+    </div>
+  );
+}
+
+// --- Step: what would help today -----------------------------------------
+function StepWhatHelps({ value, onPick, onContinue }: {
+  value: string | null;
+  onPick: (v: string) => void;
+  onContinue: () => void;
+}) {
+  return (
+    <div>
+      <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
+        What would help you today?
+      </h2>
+      <OptionList options={HELP_OPTIONS} value={value} onPick={onPick} />
+      <ContinueButton onClick={onContinue} />
+    </div>
+  );
+}
+
 
 // --- Step: what is taking up the space -----------------------------------
 function StepContext({ positive, value, onPick, onContinue }: {
@@ -1137,8 +1292,9 @@ function Step2({
         Which word feels true right now?
       </h1>
       <p className="text-[13px]" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
-        Pick one or two. You can change anything Theralink suggested.
+        Pick up to three. You can change anything Theralink suggested.
       </p>
+
       <div className="flex flex-wrap justify-center gap-2">
         {options.map((w) => {
 
@@ -1333,12 +1489,13 @@ function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
 }
 
 // --- Step 5 --------------------------------------------------------------
-function Step5({ reflection, loading, plan, personalizing, completedStepIds, onPickStep, onTalkToThera, onDone }: {
+function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, onPickStep, onTalkToThera, onDone }: {
   reflection: string;
   loading: boolean;
   plan: NextStepsPlan | null;
   personalizing: boolean;
   completedStepIds: string[];
+  noticed?: { label: string; value: string }[];
   onPickStep: (step: NextStep) => void;
   onTalkToThera: () => void;
   onDone: () => void;
@@ -1366,6 +1523,21 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, onP
           {reflection}
         </p>
       )}
+
+      {noticed && noticed.length > 0 && (
+        <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
+          <p className="eyebrow mb-3" style={{ color: FOREST }}>Here's what we noticed</p>
+          <div className="space-y-1.5">
+            {noticed.map((n) => (
+              <div key={n.label} className="flex items-baseline justify-between gap-4">
+                <span className="text-[13px]" style={{ color: INK_SOFT }}>{n.label}</span>
+                <span className="text-[13px] text-right" style={{ color: FOREST_DEEP, fontWeight: 500 }}>{n.value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
 
       {plan && plan.steps.length > 0 && (
         <div className="pt-2 space-y-3 text-left">
