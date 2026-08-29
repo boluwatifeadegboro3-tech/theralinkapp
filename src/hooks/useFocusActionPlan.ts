@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { resolveSuggestionRoute } from "@/lib/appRoutes";
 import { useAuth } from "@/lib/auth";
 
-export type FocusSlot = "right_now" | "later_today" | "this_afternoon" | "tonight";
+export type FocusSlot = "right_now" | "later_today" | "this_afternoon" | "tonight" | `extra_${number}`;
 
 export interface FocusRecommendation {
   id: string;
@@ -54,10 +54,18 @@ function planCacheKey(userId: string, date: string) {
 
 const SLOT_ORDER: FocusSlot[] = ["right_now", "later_today", "this_afternoon", "tonight"];
 
+/** Named slots keep their time-of-day order; extra_N slots sort after, numerically. */
+function slotRank(slot: FocusSlot): number {
+  const base = SLOT_ORDER.indexOf(slot);
+  if (base >= 0) return base;
+  const m = /^extra_(\d+)$/.exec(slot);
+  return m ? 100 + Number(m[1]) : 999;
+}
+
 function sortRecs(rows: FocusRecommendation[]): FocusRecommendation[] {
   return [...rows]
     .map(remapRoute)
-    .sort((a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot));
+    .sort((a, b) => slotRank(a.slot) - slotRank(b.slot));
 }
 
 function todayISO() {
