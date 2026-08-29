@@ -8,3 +8,4 @@ export { SecuritySettings } from './SecuritySettings';
 export { DangerZone } from './DangerZone';
 export { GoalSettings } from './GoalSettings';
 export { ToneSettings, TONE_OPTIONS } from './ToneSettings';
+export { AiConsentSettings } from './AiConsentSettings';

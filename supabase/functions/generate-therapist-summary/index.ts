@@ -1,5 +1,6 @@
 
 import { verifyJwt } from "../_shared/auth.ts";// generate-therapist-summary
+import { requireAiConsent, getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 // Called by therapist client-detail view. Produces an evidence-backed summary
 // of a client for the therapist to review before a session. Cached per client
 // per day via pre_session_digests table when available; otherwise returns
@@ -56,6 +57,15 @@ Deno.serve(async (req) => {
       return new Response(JSON.stringify({ error: "forbidden" }), {
         status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
+    }
+
+    const clientConsent = await getAiConsent(admin, client_id);
+    if (!consentAllows(clientConsent, "therapist_sharing")) {
+      return new Response(JSON.stringify({
+        declined: true,
+        reason: "client_ai_sharing_disabled",
+        message: "This client has turned off automatic AI summaries. Ask them directly for an update.",
+      }), { status: 200, headers: { ...corsHeaders, "Content-Type": "application/json" } });
     }
 
     const ctx = await buildUserContext(admin, client_id, { reason: "therapist_pre_session_summary" });

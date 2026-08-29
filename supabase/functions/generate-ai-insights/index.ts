@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { requireAiConsent } from "../_shared/ai-consent.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 
@@ -71,6 +72,9 @@ serve(async (req) => {
       });
     }
     const userId = claimsData.claims.sub as string;
+
+    const insightsDenied = await requireAiConsent(supabaseAdmin, userId, "personalization", corsHeaders);
+    if (insightsDenied) return insightsDenied;
 
     // Per-user rate limit (AI gateway)
     const gaiIp = ipPrefixFromRequest(req);

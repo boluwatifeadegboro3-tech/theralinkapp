@@ -4,6 +4,7 @@
 // check-ins, themes, life experiences, and safeguarding flags.
 
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { requireAiConsent, getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -52,6 +53,9 @@ Deno.serve(async (req) => {
     for (const s of (sessions || []) as any[]) {
       const tc = s.therapist_clients;
       if (!tc || tc.status !== 'active' || !tc.client_user_id) continue;
+
+      const digestConsent = await getAiConsent(supabase, tc.client_user_id);
+      if (!consentAllows(digestConsent, 'therapist_sharing')) continue;
 
       // Skip if already have a digest
       const { data: existing } = await supabase

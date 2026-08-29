@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { requireAiConsent, getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 import { buildTonePrompt } from "../_shared/tone.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
@@ -246,6 +247,9 @@ serve(async (req) => {
     const isCrisis = CRISIS_KEYWORDS.some(keyword => latestMessage.includes(keyword));
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
+
+    const chatDenied = await requireAiConsent(supabase, authenticatedUserId, "ai", corsHeaders);
+    if (chatDenied) return chatDenied;
 
     // Build message history from database if conversationId provided
     let fullMessages = messages;

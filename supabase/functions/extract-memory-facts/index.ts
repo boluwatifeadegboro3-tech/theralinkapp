@@ -1,5 +1,6 @@
 
 import { verifyJwt } from "../_shared/auth.ts";// Extracts atomic memory facts (people, events, triggers, wins, worries,
+import { requireAiConsent } from "../_shared/ai-consent.ts";
 // coping, routines, identity, values) from a single piece of user text and
 // upserts them into user_memory_facts. Designed to be called fire-and-forget
 // from the client after a journal entry, check-in reflection, or Thera turn.
@@ -109,6 +110,8 @@ Return ONLY JSON: { "facts": [ { "kind": "...", "scope": "...", "subject": "..."
     const facts = Array.isArray(parsed.facts) ? parsed.facts : [];
 
     const supa = createClient(supabaseUrl, supabaseServiceKey);
+    const memoryDenied = await requireAiConsent(supa, user.id, "memory", corsHeaders);
+    if (memoryDenied) return memoryDenied;
     let upserted = 0;
     const nowIso = new Date().toISOString();
 

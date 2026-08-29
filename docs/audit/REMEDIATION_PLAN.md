@@ -32,3 +32,10 @@ data, release evidence pack.
 
 Rollback for every phase: migrations are additive and reversible; copy changes are revertible per
 file; feature flags gate safeguarding and AI behaviour changes.
+
+## Status update (Phase 3-6 pass)
+
+- Phase 3 DONE (code): `user_preferences` AI consent columns + `get_ai_consent()`; settings card in Profile > Privacy & Data; server-side gating via `_shared/ai-consent.ts` in generate-focus-plan, support-chat, spiral-chat, extract-memory-facts, generate-ai-insights, update-intelligence-profile, generate-therapist-summary, generate-pre-session-digest.
+- Phase 4 PARTIAL: leaked-password protection + require-current-password enabled; `get_ai_consent` execute revoked from anon/public. Remaining: broad SECURITY DEFINER execute review (106/111 pre-existing findings), storage policy review, external pentest (founder action).
+- Phase 5 PARTIAL: data residency, GDPR rights, breach-notification and AI training copy de-UK-ified and made evidence-bounded; AI transparency now states safeguarding automation is OFF. Remaining: legal counsel review, provider contract evidence.
+- Phase 6 PARTIAL: typecheck clean; public routes render with no page errors. Remaining: authenticated end-to-end QA, accessibility audit, staging sign-off.

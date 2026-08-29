@@ -20,7 +20,8 @@ import {
   SecuritySettings,
   DangerZone,
   GoalSettings,
-  ToneSettings
+  ToneSettings,
+  AiConsentSettings
 } from '@/components/settings';
 import { LanguageSettings } from '@/components/settings/LanguageSettings';
 import { NudgeTimeCard } from '@/components/settings/NudgeTimeCard';
@@ -458,7 +459,10 @@ export default function Profile() {
                   title={t('settings:privacy.title', 'Privacy & Data')}
                   icon={<Shield className="h-5 w-5 text-primary" />}
                 >
-                  <PrivacySettings userId={user.id} userEmail={profile.email} />
+                  <div className="space-y-6">
+                    <AiConsentSettings />
+                    <PrivacySettings userId={user.id} userEmail={profile.email} />
+                  </div>
                 </CollapsibleSection>
 
                 {/* Security. always visible */}
