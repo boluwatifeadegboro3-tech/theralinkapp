@@ -841,13 +841,13 @@ Deno.serve(async (req) => {
       return "This is a small step that tends to help most days.";
     };
 
-    const picked = SLOTS
-      .filter((slot) => chosen[slot])
+    const picked = slotList
+      .filter((slot) => chosen.has(slot))
       .map((slot) => ({
         slot,
-        title: chosen[slot]!.action.title,
-        body: chosen[slot]!.action.body,
-        concern: chosen[slot]!.concern?.label ?? null,
+        title: chosen.get(slot)!.action.title,
+        body: chosen.get(slot)!.action.body,
+        concern: chosen.get(slot)!.concern?.label ?? null,
       }));
     const aiReasons = await writeReasons(
       picked,
