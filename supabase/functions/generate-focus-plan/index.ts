@@ -915,13 +915,18 @@ Deno.serve(async (req) => {
 
 
     const reasonFor = (a: LibraryAction, concern: Concern | null) => {
-      if (concern) return `This is for the ${concern.label} you mentioned.`;
+      if (concern) return `This is here for the ${concern.label} you told us about.`;
       const matched = a.triggers.find((t) => triggers.includes(t));
       if (matched) return `This is suggested for ${matched.replace(/_/g, " ")}.`;
       if (stress !== null && stress >= 7) return "This can take some pressure off a high-stress day.";
       if (mood !== null && mood <= 4) return "This is a gentle step while your mood is low.";
       return "This is a small step that tends to help most days.";
     };
+
+    // Any reason that slips into third person ("she", "his", "the client") is
+    // discarded — every explanation must speak directly to the person.
+    const THIRD_PERSON = /\b(he|she|him|her|hers|his|they|them|their|the (client|user|person))\b/i;
+
 
     const picked = slotList
       .filter((slot) => chosen.has(slot))
