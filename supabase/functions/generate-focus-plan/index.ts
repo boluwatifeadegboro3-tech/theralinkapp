@@ -887,6 +887,22 @@ Deno.serve(async (req) => {
         .from("focus_recommendations")
         .upsert(rows, { onConflict: "user_id,focus_date,slot" });
       if (upsertErr) throw upsertErr;
+
+      // A regenerated plan may be shorter than the last one — drop any
+      // leftover extra slots so completed/skipped history for the four named
+      // slots is preserved but stale extras never linger.
+      const keptSlots = new Set(rows.map((r) => r.slot));
+      const { data: todayRows } = await admin
+        .from("focus_recommendations")
+        .select("id, slot")
+        .eq("user_id", user.id)
+        .eq("focus_date", today);
+      const staleIds = ((todayRows as any[]) ?? [])
+        .filter((r) => String(r.slot).startsWith("extra_") && !keptSlots.has(r.slot))
+        .map((r) => r.id);
+      if (staleIds.length > 0) {
+        await admin.from("focus_recommendations").delete().in("id", staleIds);
+      }
     }
 
     const { data: final } = await admin
