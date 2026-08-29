@@ -836,13 +836,15 @@ function PickRow({ label, options, value, onChange }: {
   );
 }
 
-function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSleep, askSleep, onContinue }: {
+function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSleep, stress, setStress, askSleep, onContinue }: {
   wellbeing: number | null;
   setWellbeing: (v: number) => void;
   energy: number | null;
   setEnergy: (v: number) => void;
   sleep: number | null;
   setSleep: (v: number) => void;
+  stress: number | null;
+  setStress: (v: number) => void;
   askSleep: boolean;
   onContinue: () => void;
 }) {
@@ -864,6 +866,12 @@ function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSlee
           value={energy === null ? null : energy <= 2 ? 1 : energy === 3 ? 2 : 3}
           onChange={(v) => setEnergy(v === 1 ? 2 : v === 2 ? 3 : 5)}
         />
+        <PickRow
+          label="How stressed do you feel?"
+          options={['Not at all', 'A little', 'Moderate', 'High', 'Very high']}
+          value={stress}
+          onChange={setStress}
+        />
         {askSleep && (
           <PickRow
             label="How did you sleep?"
@@ -877,6 +885,75 @@ function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSlee
     </div>
   );
 }
+
+// --- Step: how long, and how manageable ----------------------------------
+function OptionList({ options, value, onPick }: {
+  options: string[];
+  value: string | null;
+  onPick: (v: string) => void;
+}) {
+  return (
+    <div className="grid gap-2">
+      {options.map((opt) => {
+        const active = value === opt;
+        return (
+          <button
+            key={opt}
+            type="button"
+            onClick={() => onPick(opt)}
+            aria-pressed={active}
+            className="rounded-xl px-4 py-3.5 text-[14px] text-left transition-colors"
+            style={{
+              background: active ? FOREST : 'transparent',
+              color: active ? '#fff' : INK,
+              border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
+            }}
+          >
+            {opt}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function StepFollowUp({ duration, setDuration, manageability, setManageability, onContinue }: {
+  duration: string | null;
+  setDuration: (v: string) => void;
+  manageability: string | null;
+  setManageability: (v: string) => void;
+  onContinue: () => void;
+}) {
+  return (
+    <div>
+      <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
+        How long has this been going on?
+      </h2>
+      <OptionList options={DURATION_OPTIONS} value={duration} onPick={setDuration} />
+      <p className="text-[14px] mt-7 mb-2.5" style={{ color: INK }}>And how manageable does it feel?</p>
+      <OptionList options={MANAGEABILITY_OPTIONS} value={manageability} onPick={setManageability} />
+      <ContinueButton onClick={onContinue} />
+    </div>
+  );
+}
+
+// --- Step: what would help today -----------------------------------------
+function StepWhatHelps({ value, onPick, onContinue }: {
+  value: string | null;
+  onPick: (v: string) => void;
+  onContinue: () => void;
+}) {
+  return (
+    <div>
+      <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
+        What would help you today?
+      </h2>
+      <OptionList options={HELP_OPTIONS} value={value} onPick={onPick} />
+      <ContinueButton onClick={onContinue} />
+    </div>
+  );
+}
+
 
 // --- Step: what is taking up the space -----------------------------------
 function StepContext({ positive, value, onPick, onContinue }: {
