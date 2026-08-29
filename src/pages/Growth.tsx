@@ -190,6 +190,16 @@ export default function Growth() {
                 </p>
               </a>
 
+              <a href="/support" className="block rounded-2xl p-4" style={{ ...CARD }}>
+                <p className="text-[14.5px] font-semibold" style={{ color: INK }}>
+                  Support
+                </p>
+                <p className="text-[13px] mt-1" style={{ color: INK_SOFT }}>
+                  What you can do right now, working with a therapist, and urgent help.
+                </p>
+              </a>
+
+
 
 
               {/* 5: the story, month by month */}

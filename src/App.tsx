@@ -36,6 +36,7 @@ const Timeline = lazy(() => import("./pages/Timeline"));
 const WellbeingDimensionDetail = lazy(() => import("./pages/WellbeingDimensionDetail"));
 const WellbeingAreaDetail = lazy(() => import("./pages/WellbeingAreaDetail"));
 const Insights = lazy(() => import("./pages/Insights"));
+const SupportPage = lazy(() => import("./pages/Support"));
 const WellbeingGoal = lazy(() => import("./pages/WellbeingGoal"));
 const WellbeingGoalNew = lazy(() => import("./pages/WellbeingGoalNew"));
 
@@ -293,6 +294,7 @@ const router = createBrowserRouter(
         { path: "/profile/focus-areas", element: <FocusAreas /> },
         { path: "/focus/path", element: <SupportPath /> },
         { path: "/focus/goal", element: <WellbeingGoal /> },
+        { path: "/support", element: <SupportPage /> },
         { path: "/focus/new", element: <WellbeingGoalNew /> },
         { path: "/ai-transparency", element: <AITransparency /> },
         { path: "/memory", element: <Memory /> },
