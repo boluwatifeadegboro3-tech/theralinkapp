@@ -442,7 +442,7 @@ export default function CheckInFlow() {
       mode: 'flow_v1',
       entry_type: 'check_in',
       mood_int: wellbeing !== null ? wellbeing * 2 : currentAnalysis.moodInt,
-      stress_int: currentAnalysis.stressInt,
+      stress_int: stress !== null ? stress * 2 : currentAnalysis.stressInt,
       sleep_quality_int: sleep,
       energy_level_int: energy,
       time_band: band,
@@ -459,10 +459,15 @@ export default function CheckInFlow() {
       reflection_text: openingAnswer || oneSentence || null,
       next_steps: initialPlan,
       additional_notes: {
-        source: 'conversational_checkin_v1',
+        source: 'conversational_checkin_v2',
         analysis: currentAnalysis,
         context_answer: contextAnswer,
+        stress_level: stress,
+        duration,
+        manageability,
+        would_help: wouldHelp,
       },
+
     };
     const q = existingRowId
       ? supabase.from('check_ins').update(payload).eq('id', existingRowId).eq('user_id', user.id).select('id').single()
