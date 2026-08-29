@@ -13,8 +13,12 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-type Slot = "right_now" | "later_today" | "this_afternoon" | "tonight";
+type Slot = "right_now" | "later_today" | "this_afternoon" | "tonight" | `extra_${number}`;
 const SLOTS: Slot[] = ["right_now", "later_today", "this_afternoon", "tonight"];
+// Plans are no longer capped at 4 actions: every selected concern gets at
+// least one action. Plans can grow past the named slots into numbered extras.
+const MAX_ACTIONS = 8;
+const MAX_CONCERNS = 6;
 
 interface LibraryAction {
   id: string;
@@ -179,6 +183,8 @@ const TAG_TO_TRIGGER: Record<string, string[]> = {
 
 function pickSlotBands(slot: Slot): string[] {
   if (slot === "this_afternoon") return ["this_afternoon", "later_today", "any"];
+  // Extra slots are concern-driven, not time-driven: any band qualifies.
+  if (slot.startsWith("extra_")) return ["right_now", "later_today", "this_afternoon", "tonight", "any"];
   return [slot, "any"];
 }
 
@@ -462,7 +468,7 @@ Reply with ONLY JSON: {"concerns": [{"label": string, "categories": string[], "t
 Rules:
 - Identify each separate concern. If they mention work anxiety, exhaustion and relationship stress, that is THREE concerns, not one.
 - NEVER drop, merge or collapse a concern unless it is clearly insignificant. Do not summarise several concerns into one broader theme.
-- Maximum 4 concerns. If there are more, keep the 4 most urgent and intense.
+- Maximum 6 concerns. If there are more, keep the 6 most urgent and intense.
 - label: 1-4 plain English words, lower case, and it MUST reuse the person's own wording. Never substitute a different problem (e.g. never label trauma as "insomnia").
 - categories: pick from this list only: ${categories.join(", ")}.
 - triggers: short snake_case signal words, e.g. anxiety, burnout, low_mood, sleep, trauma, relationship_stress, work_stress, grief, loneliness, overwhelm.
@@ -499,7 +505,7 @@ Rules:
         triggers: Array.isArray(c?.triggers) ? c.triggers.map((v: unknown) => String(v).toLowerCase()) : [],
         urgency: Number.isFinite(Number(c?.urgency)) ? Math.min(5, Math.max(1, Math.round(Number(c.urgency)))) : 3,
       });
-      if (out.length >= 4) break;
+      if (out.length >= MAX_CONCERNS) break;
     }
     const sorted = out.length ? out.sort((a, b) => b.urgency - a.urgency) : heuristic;
     return groundConcernLabels(sorted, text, carrying);
@@ -769,18 +775,23 @@ Deno.serve(async (req) => {
     const concerns = await extractConcerns(situationText, carrying, triggers, allCategories, mood, stress);
     const acknowledgement = buildAcknowledgement(concerns);
 
-    // Slot order to fill, most urgent concern first.
-    const assignment: Concern[] = [];
-    if (concerns.length > 0) {
-      for (let i = 0; i < SLOTS.length; i++) assignment.push(concerns[i % concerns.length]);
+    // One action per selected concern, most urgent first. Plans with more
+    // concerns than named slots spill into numbered extra slots — nothing the
+    // user told us about gets dropped just because the plan hit four items.
+    const slotList: Slot[] = [...SLOTS];
+    for (let i = SLOTS.length; i < Math.min(concerns.length, MAX_ACTIONS); i++) {
+      slotList.push(`extra_${i - SLOTS.length + 1}` as Slot);
     }
 
-    const chosen: Record<Slot, { action: LibraryAction; concern: Concern | null } | null> = {
-      right_now: null, later_today: null, this_afternoon: null, tonight: null,
-    };
+    const assignment: Concern[] = [];
+    if (concerns.length > 0) {
+      for (let i = 0; i < slotList.length; i++) assignment.push(concerns[i % concerns.length]);
+    }
+
+    const chosen = new Map<Slot, { action: LibraryAction; concern: Concern | null }>();
     const dayPickIds = new Set<string>();
 
-    SLOTS.forEach((slot, idx) => {
+    slotList.forEach((slot, idx) => {
       const concern = assignment[idx] ?? null;
       const concernSignals: Signals = concern
         ? {
@@ -804,9 +815,18 @@ Deno.serve(async (req) => {
         .map((a) => ({ a, score: scoreAction(a, concernSignals, slot, seenIds, skipCountByCat) }))
         .filter((x) => Number.isFinite(x.score))
         .sort((x, y) => y.score - x.score);
-      const action = scored[0]?.a;
+      // High distress (severity 3): the first step must be a grounding or
+      // safety action before anything else — stabilise first, then the rest.
+      let action = scored[0]?.a;
+      if (idx === 0 && cls.severity === 3 && scored.length > 0) {
+        const steady = scored.find((x) =>
+          x.a.triggers.some((t) => t === "trauma" || t === "panic") ||
+          /ground|breath|calm|safe|soothe/i.test(`${x.a.title} ${x.a.body} ${x.a.category}`),
+        );
+        if (steady) action = steady.a;
+      }
       if (action) {
-        chosen[slot] = { action, concern };
+        chosen.set(slot, { action, concern });
         dayPickIds.add(action.id);
       }
     });
@@ -821,13 +841,13 @@ Deno.serve(async (req) => {
       return "This is a small step that tends to help most days.";
     };
 
-    const picked = SLOTS
-      .filter((slot) => chosen[slot])
+    const picked = slotList
+      .filter((slot) => chosen.has(slot))
       .map((slot) => ({
         slot,
-        title: chosen[slot]!.action.title,
-        body: chosen[slot]!.action.body,
-        concern: chosen[slot]!.concern?.label ?? null,
+        title: chosen.get(slot)!.action.title,
+        body: chosen.get(slot)!.action.body,
+        concern: chosen.get(slot)!.concern?.label ?? null,
       }));
     const aiReasons = await writeReasons(
       picked,
@@ -836,8 +856,8 @@ Deno.serve(async (req) => {
     );
 
     const rows: any[] = [];
-    for (const slot of SLOTS) {
-      const entry = chosen[slot];
+    for (const slot of slotList) {
+      const entry = chosen.get(slot);
       if (!entry) continue;
       const a = entry.action;
       rows.push({
@@ -867,6 +887,22 @@ Deno.serve(async (req) => {
         .from("focus_recommendations")
         .upsert(rows, { onConflict: "user_id,focus_date,slot" });
       if (upsertErr) throw upsertErr;
+
+      // A regenerated plan may be shorter than the last one — drop any
+      // leftover extra slots so completed/skipped history for the four named
+      // slots is preserved but stale extras never linger.
+      const keptSlots = new Set(rows.map((r) => r.slot));
+      const { data: todayRows } = await admin
+        .from("focus_recommendations")
+        .select("id, slot")
+        .eq("user_id", user.id)
+        .eq("focus_date", today);
+      const staleIds = ((todayRows as any[]) ?? [])
+        .filter((r) => String(r.slot).startsWith("extra_") && !keptSlots.has(r.slot))
+        .map((r) => r.id);
+      if (staleIds.length > 0) {
+        await admin.from("focus_recommendations").delete().in("id", staleIds);
+      }
     }
 
     const { data: final } = await admin
