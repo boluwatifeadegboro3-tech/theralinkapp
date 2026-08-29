@@ -1571,6 +1571,12 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
         </div>
       )}
 
+      {!loading && (!plan || plan.steps.length === 0) && (
+        <p className="text-[14px]" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
+          You're doing okay today. Keep checking in.
+        </p>
+      )}
+
 
       {plan && plan.steps.length > 0 && (
         <div className="pt-2 space-y-3 text-left">
