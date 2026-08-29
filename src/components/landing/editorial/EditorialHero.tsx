@@ -100,7 +100,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             style={{ color: 'var(--ll-ink)', animationDelay: '0.3s' }}
           >
             {audience === 'client'
-              ? "Whether you're feeling overwhelmed or simply looking after yourself, Theralink gives you a private space to check in, reflect, and understand yourself better."
+              ? 'Check in, reflect, notice patterns, and decide what you want to share with a therapist.' 
               : 'Theralink helps therapists provide more continuous, connected care while reducing administrative workload and making it easier for people seeking therapy to discover and connect with you.'}
           </p>
 
