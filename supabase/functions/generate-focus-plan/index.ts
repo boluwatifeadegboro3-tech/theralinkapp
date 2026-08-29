@@ -711,11 +711,16 @@ Deno.serve(async (req) => {
 
     const mood = (lastCheckin as any)?.mood_int ?? null;
     const stress = (lastCheckin as any)?.stress_int ?? null;
-    for (const tag of ((lastCheckin as any)?.feeling_tags ?? []) as string[]) {
+    const feelingTags: string[] = (((lastCheckin as any)?.feeling_tags ?? []) as string[]).map((t) => String(t));
+    for (const tag of feelingTags) {
       const key = String(tag).toLowerCase();
       const mapped = TAG_TO_TRIGGER[key] ?? [];
       for (const t of mapped) if (!triggers.includes(t)) triggers.push(t);
     }
+    // Today's check-in feelings matter as much as the long-term Carrying tags
+    // when working out what the plan should actually address.
+    const concernSources: string[] = [...feelingTags, ...carrying];
+
 
     // Load library early so we know the category set for the classifier
     const { data: libRows, error: libErr } = await admin
