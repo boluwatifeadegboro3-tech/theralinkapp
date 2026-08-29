@@ -783,8 +783,12 @@ export default function CheckInFlow() {
                   plan={nextPlan}
                   personalizing={planPersonalizing}
                   noticed={noticedSummary}
-
+                  showFeedback={completedStepIds.length > 0}
+                  feedback={actionFeedback}
+                  onFeedback={recordActionFeedback}
+                  onViewWellbeing={() => navigate('/progress')}
                   completedStepIds={completedStepIds}
+
                   onPickStep={(step) => {
                     if (savedRowId) setCheckInReturn(savedRowId, step.id);
                     navigate(step.route);
