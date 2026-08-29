@@ -267,7 +267,7 @@ function CarryingStage({
 
 /* -------------------------- Stage B: Path (unified) -------------------------- */
 
-const SLOT_META: Record<FocusSlot, { label: string; icon: JSX.Element }> = {
+const SLOT_META: Partial<Record<FocusSlot, { label: string; icon: JSX.Element }>> = {
   right_now: { label: 'Right now', icon: <Sunrise className="h-4 w-4" /> },
   later_today: { label: 'Later today', icon: <Sun className="h-4 w-4" /> },
   this_afternoon: { label: 'This afternoon', icon: <CloudSun className="h-4 w-4" /> },
@@ -275,6 +275,14 @@ const SLOT_META: Record<FocusSlot, { label: string; icon: JSX.Element }> = {
 };
 
 const SLOT_ORDER: FocusSlot[] = ['right_now', 'later_today', 'this_afternoon', 'tonight'];
+
+/** Named slots first in time-of-day order, then extra_N slots numerically. */
+function slotRank(slot: FocusSlot): number {
+  const base = SLOT_ORDER.indexOf(slot);
+  if (base >= 0) return base;
+  const m = /^extra_(\d+)$/.exec(slot);
+  return m ? 100 + Number(m[1]) : 999;
+}
 
 function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const navigate = useNavigate();
@@ -323,7 +331,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   // Today's Focus is a plain ordered list of actions. Time-of-day labels were
   // removed, and the plan is no longer capped at one action per slot.
   const actions = useMemo(
-    () => [...recs].sort((a, b) => SLOT_ORDER.indexOf(a.slot) - SLOT_ORDER.indexOf(b.slot)),
+    () => [...recs].sort((a, b) => slotRank(a.slot) - slotRank(b.slot)),
     [recs],
   );
 
