@@ -33,8 +33,8 @@ const CARDS = [
   {
     icon: FileCheck,
     emoji: '📄',
-    title: 'GDPR & Compliance',
-    body: 'Learn about our commitment to GDPR, privacy and responsible data handling.',
+    title: 'Privacy & Compliance',
+    body: 'How we handle privacy and data protection, with regional detail where it applies.',
     cta: 'View compliance',
     to: '/dpia',
   },

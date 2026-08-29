@@ -168,7 +168,7 @@ export function generateRecommendations(
         id: anxietyTrack.id,
         name: anxietyTrack.name,
         reason: 'Based on recurring anxious feelings',
-        explanation: `We noticed anxiety-related feelings in ${anxietyCount} of your recent check ins. This track teaches practical techniques to manage worry and find calm.`,
+        explanation: `Anxiety-related feelings appeared in ${anxietyCount} of your recent check ins. This track teaches practical techniques to manage worry and find calm.`,
       });
     }
   }
@@ -202,7 +202,7 @@ export function generateRecommendations(
         id: traumaTrack.id,
         name: traumaTrack.name,
         reason: 'Based on signs of overwhelm in your check ins',
-        explanation: `We noticed feelings like numbness or being triggered in your recent check ins. This track offers gentle, body-based tools to help you feel safer.`,
+        explanation: `Feelings like numbness or being triggered appeared in your recent check ins. This track offers gentle, body-based tools to help you feel safer.`,
       });
     }
   }
@@ -217,7 +217,7 @@ export function generateRecommendations(
         id: moodTrack.id,
         name: moodTrack.name,
         reason: 'Your mood has been trending down',
-        explanation: 'We noticed your mood scores have been declining over the past week. This track offers evidence-based strategies to lift your mood.',
+        explanation: 'Your mood scores have been lower over the past week.'.replace(/'$/,'') + ' ' This track offers evidence-based strategies to lift your mood.',
       });
     }
   }

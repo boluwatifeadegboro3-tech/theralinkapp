@@ -104,9 +104,9 @@ export const IntelligenceCard = memo(function IntelligenceCard({ hasRiskFlag }: 
               className="text-[11px] font-semibold uppercase tracking-wider"
               style={{ color: style.labelColor }}
             >
-              {insight.type === 'risk' && 'We noticed'}
+              {insight.type === 'risk' && 'Worth noting'}
               {insight.type === 'pattern' && 'Pattern'}
-              {insight.type === 'resilience' && 'We noticed'}
+              {insight.type === 'resilience' && 'A strength'}
               {insight.type === 'recommendation' && 'Suggestion'}
             </p>
             {insight.dismissible && (

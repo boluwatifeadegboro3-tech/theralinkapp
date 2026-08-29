@@ -9,7 +9,7 @@ export function WhatItIs() {
       body: 'what makes the hard days harder, and what quietly helps.',
     },
     {
-      title: 'The worst moments get shorter',
+      title: 'Hard moments have somewhere to go',
       body: 'small guided resets for spiralling, overwhelm, anger, grief, numbness, or needing to ground.',
     },
     {
@@ -17,8 +17,8 @@ export function WhatItIs() {
       body: 'Thera remembers what you have been carrying and helps you make sense of it.',
     },
     {
-      title: 'Help is never more than a tap away',
-      body: 'Samaritans, Shout and 999 — there if you ever need them.',
+      title: 'Support is never more than a tap away',
+      body: 'Crisis resources for your country, there if you ever need them.',
     },
   ];
 
