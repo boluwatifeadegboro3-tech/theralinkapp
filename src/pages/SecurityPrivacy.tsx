@@ -163,8 +163,11 @@ export default function SecurityPrivacy() {
 
             <Section icon={Server} title="Data residency">
               <p>
-                Primary data is held in the UK / EU. Where any sub-processor processes data outside
-                the UK, we rely on Standard Contractual Clauses approved by the UK ICO.
+                Theralink is available internationally. Our infrastructure provider hosts the primary
+                database and file storage in the European Union / United Kingdom, and support may be
+                provided from other locations. Where a sub-processor processes data outside that
+                region, we rely on Standard Contractual Clauses. If you need written confirmation of
+                the current hosting region for a specific deployment, contact us and we will provide it.
               </p>
             </Section>
 
@@ -180,7 +183,8 @@ export default function SecurityPrivacy() {
             </Section>
 
             <Section icon={Users} title="Your rights">
-              <p>Under UK GDPR you can ask us to:</p>
+              <p>Wherever you live, you can ask us to (these rights are guaranteed under UK/EU GDPR and we
+                apply them to all users):</p>
               <ul className="list-disc pl-5 space-y-1.5">
                 <li>Access a copy of your data.</li>
                 <li>Correct anything that is wrong.</li>
@@ -225,7 +229,7 @@ export default function SecurityPrivacy() {
             <Section icon={AlertTriangle} title="If something goes wrong">
               <p>
                 We follow a documented incident response process. In the event of a personal data
-                breach affecting users, we will notify the UK ICO within 72 hours where required
+                breach affecting users, we will notify the relevant supervisory authority (the UK ICO for our UK registration, and any other applicable regulator) within 72 hours where required
                 and inform affected users directly.
               </p>
               <p>

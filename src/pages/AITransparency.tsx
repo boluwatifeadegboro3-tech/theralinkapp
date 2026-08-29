@@ -30,7 +30,7 @@ export default function AITransparency() {
           <h2 className="font-display text-lg text-foreground">What the AI does</h2>
           <ul className="space-y-3 text-sm text-foreground/90 leading-relaxed list-disc pl-5">
             <li>
-              <strong>Before your session digest for therapists.</strong> About 24 hours before each scheduled session, an automated job synthesises the client's last 14 days of check ins (mood, stress, sleep, energy, feeling tags, free-text reflections), recurring themes, life-experience tags, and any safeguarding flags into a 4–7 sentence narrative for the therapist.
+              <strong>Before your session digest for therapists.</strong> Only if you leave therapist AI summaries switched on in Settings. About 24 hours before each scheduled session, an automated job synthesises the client's last 14 days of check ins (mood, stress, sleep, energy, feeling tags, free-text reflections), recurring themes, life-experience tags, and any safeguarding flags into a 4–7 sentence narrative for the therapist.
             </li>
             <li>
               <strong>Optional in-app helpers.</strong> Post-check in reflections, regulation suggestions, focus insights, the "Thera" companion chat, and a draft session-note helper for therapists. Each only runs when the user explicitly triggers it.
@@ -41,7 +41,7 @@ export default function AITransparency() {
         <section className="space-y-3">
           <h2 className="font-display text-lg text-foreground">Risk screening is not done by AI</h2>
           <p className="text-sm text-foreground/90 leading-relaxed">
-            Crisis-language detection is a deterministic keyword scan that runs locally in the browser (e.g. "want to die", "kill myself", "hurt myself"). It never sends content to an AI model to make that judgement. When it matches, Theralink shows the client the get-help resources and creates a safeguarding alert visible to the therapist.
+            Crisis-language detection is a deterministic keyword scan that runs locally in the browser (e.g. "want to die", "kill myself", "hurt myself"). It never sends content to an AI model to make that judgement. When it matches, Theralink shows the client crisis resources for their country. It does not automatically alert a therapist: automated safeguarding alerting is switched off until a clinical protocol is approved and published here.
           </p>
           <p className="text-sm text-foreground/90 leading-relaxed">
             Clinical responsibility for risk always remains with the therapist. Theralink is not an emergency or crisis service.
@@ -52,10 +52,10 @@ export default function AITransparency() {
           <h2 className="font-display text-lg text-foreground">Where client text goes</h2>
           <ul className="space-y-3 text-sm text-foreground/90 leading-relaxed list-disc pl-5">
             <li>
-              AI requests are routed through the <strong>Lovable AI Gateway</strong>, a server-side proxy. From there, requests are sent to <strong>Google Gemini</strong> (currently Gemini 2.5 Flash for digests). Content is not sent to any other AI provider.
+              AI requests are routed through the <strong>Lovable AI Gateway</strong>, a server-side proxy. From there, requests are sent to <strong>Google Gemini</strong> (Gemini models). Content is not sent to any other AI provider.
             </li>
             <li>
-              Per Google's enterprise Gemini API terms, prompts and responses are <strong>not used to train models</strong> and are not retained beyond what's needed to serve the request. This is distinct from the consumer Gemini app.
+              We do not use your content to train any model, and we do not permit our AI provider to do so under the enterprise API terms we rely on. We publish the current provider terms on request.
             </li>
             <li>
               The original check in, journal, and reflection content is stored in Theralink's database, encrypted at rest, with row-level security so only the user (and their therapist where explicitly connected) can read it.
@@ -106,7 +106,7 @@ export default function AITransparency() {
           <ul className="space-y-2 text-sm text-foreground/90 leading-relaxed">
             {[
               ['Transparency', 'We say plainly where AI is used and what it sees.'],
-              ['Privacy', 'Mental health content is never used to train models.'],
+              ['Privacy', 'We do not use mental health content to train models, and you can switch AI features off entirely in Settings.'],
               ['Human oversight', 'Clinical judgement always stays with the therapist.'],
               ['Fairness', 'Language and suggestions are reviewed to avoid stereotyping or exclusion.'],
               ['Continuous improvement', 'Outputs are reviewed and prompts refined as we learn.'],
