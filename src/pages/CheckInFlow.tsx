@@ -16,6 +16,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { buildNextStepsPlan, type NextStepsPlan, type NextStep } from '@/lib/checkin/nextSteps';
 import { cleanAiText } from '@/lib/text/cleanAiText';
+import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 
 
 // --- Design tokens (cream/forest/sage) -----------------------------------
@@ -1047,7 +1048,8 @@ function StepContext({ positive, value, onPick, onContinue }: {
 function Header({ stepIdx, path, onExit, onBack }: { stepIdx: number; path?: number[]; onExit: () => void; onBack: () => void }) {
   const dots = path && path.length ? path : [0, 1, 2, 3, 4];
   return (
-    <header className="w-full px-5 pt-5 pb-3 flex items-center justify-between">
+    <header className="w-full px-5 pt-5 pb-3">
+      <div className="flex items-center justify-between">
       <button
         onClick={onBack}
         aria-label={stepIdx === 0 ? 'Close check in' : 'Previous step'}
@@ -1074,6 +1076,10 @@ function Header({ stepIdx, path, onExit, onBack }: { stepIdx: number; path?: num
       >
         <X className="w-5 h-5" />
       </button>
+      </div>
+      <div className="w-full flex justify-center pt-2">
+        <CrisisSupportLink />
+      </div>
     </header>
   );
 }
