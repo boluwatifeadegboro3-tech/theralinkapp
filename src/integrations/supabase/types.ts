@@ -6023,6 +6023,12 @@ export type Database = {
           midday_reset_enabled: boolean | null
           morning_stabilization_enabled: boolean | null
           night_intercept_enabled: boolean | null
+          push_daily_reminder: boolean
+          push_enabled: boolean
+          push_goal_reminders: boolean
+          push_prompt_dismissed_at: string | null
+          push_reminder_hour: number
+          push_weekly_progress: boolean
           theme: string | null
           updated_at: string | null
           user_id: string
@@ -6041,6 +6047,12 @@ export type Database = {
           midday_reset_enabled?: boolean | null
           morning_stabilization_enabled?: boolean | null
           night_intercept_enabled?: boolean | null
+          push_daily_reminder?: boolean
+          push_enabled?: boolean
+          push_goal_reminders?: boolean
+          push_prompt_dismissed_at?: string | null
+          push_reminder_hour?: number
+          push_weekly_progress?: boolean
           theme?: string | null
           updated_at?: string | null
           user_id: string
@@ -6059,6 +6071,12 @@ export type Database = {
           midday_reset_enabled?: boolean | null
           morning_stabilization_enabled?: boolean | null
           night_intercept_enabled?: boolean | null
+          push_daily_reminder?: boolean
+          push_enabled?: boolean
+          push_goal_reminders?: boolean
+          push_prompt_dismissed_at?: string | null
+          push_reminder_hour?: number
+          push_weekly_progress?: boolean
           theme?: string | null
           updated_at?: string | null
           user_id?: string
