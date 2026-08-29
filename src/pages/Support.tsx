@@ -36,7 +36,7 @@ const ROUTES: Record<string, SelfRoute> = {
     key: 'ground',
     title: 'Steady yourself now',
     body: 'A short guided reset for when everything feels like too much.',
-    to: '/overwhelmed',
+    to: '/moments/overwhelmed',
     icon: Wind,
     reason: 'For moments of high stress',
   },
