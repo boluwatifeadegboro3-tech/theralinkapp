@@ -1,4 +1,6 @@
 import { useTranslation } from 'react-i18next';
+import { Lock } from 'lucide-react';
+
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { HeroPreviewCards } from './HeroPreviewCards';
@@ -30,8 +32,9 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             className="text-[13px] md:text-[14px] font-medium tracking-tight mb-3 ll-fade-up text-center md:text-left"
             style={{ color: 'var(--ll-ink-light)', animationDelay: '0.1s' }}
           >
-            Choose the experience that's right for you.
+            What brings you to Theralink?
           </p>
+
 
 
           {/* Audience toggle */}
@@ -70,7 +73,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                 boxShadow: audience === 'client' ? '0 2px 8px rgba(74,124,106,0.25)' : 'none',
               }}
             >
-              I'm here for my wellbeing
+              I want to improve my wellbeing
             </button>
           </div>
 
@@ -80,17 +83,17 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
               className="font-display text-[40px] md:text-[58px] lg:text-[64px] leading-[1.05] mb-5 ll-fade-up"
               style={{ color: 'var(--ll-ink)', animationDelay: '0.2s' }}
             >
-              A quieter place for the days{' '}
-              <em style={{ color: 'var(--ll-sage)' }}>between</em>.
+              Understand your mental{' '}
+              <span style={{ color: 'var(--ll-sage)' }}>wellbeing</span>.
             </h1>
           ) : (
             <h1
-              className="font-display text-[32px] md:text-[46px] lg:text-[52px] leading-[1.1] mb-5 ll-fade-up"
+              className="font-display text-[36px] md:text-[50px] lg:text-[56px] leading-[1.1] mb-5 ll-fade-up"
               style={{ color: 'var(--ll-ink)', animationDelay: '0.2s' }}
             >
-              Support clients between sessions.{' '}
-              <em style={{ color: 'var(--ll-sage)' }}>Be discovered by people seeking therapy.</em>{' '}
-              Reduce admin.
+              <span style={{ color: 'var(--ll-sage)' }}>Support</span> your clients.{' '}
+              <span style={{ color: 'var(--ll-sage)' }}>Simplify</span> your practice.{' '}
+              <span style={{ color: 'var(--ll-sage)' }}>Grow</span> your reach.
             </h1>
           )}
 
@@ -100,9 +103,10 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             style={{ color: 'var(--ll-ink)', animationDelay: '0.3s' }}
           >
             {audience === 'client'
-              ? 'Check in, reflect, notice patterns, and decide what you want to share with a therapist.' 
-              : 'Theralink helps therapists provide more continuous, connected care while reducing administrative workload and making it easier for people seeking therapy to discover and connect with you.'}
+              ? "Track how you're feeling, understand what affects your wellbeing, and take meaningful steps towards feeling better."
+              : 'Stay connected with your clients between sessions, reduce admin, and make it easier for new clients to find you.'}
           </p>
+
 
 
           {/* CTA */}
@@ -124,7 +128,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                   } catch {}
                 }}
               >
-                {audience === 'therapist' ? 'Create your therapist account →' : "I'm here for my wellbeing →"}
+                {audience === 'therapist' ? 'Create your therapist account →' : 'Start my wellbeing journey →'}
               </Link>
             </Button>
             {audience === 'client' && (
@@ -133,7 +137,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                 className="text-[13px] underline-offset-4 hover:underline"
                 style={{ color: 'var(--ll-sage)' }}
               >
-                Find a therapist on Theralink
+                Find professional support
               </Link>
             )}
             <Link
@@ -143,9 +147,15 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             >
               Already have an account? Sign in
             </Link>
-            {audience === 'client' && (
+            {audience === 'client' ? (
               <PrivacyNote className="text-[12px]" />
+            ) : (
+              <p className="flex items-center gap-1.5 text-[12px] leading-snug" style={{ color: 'var(--ll-ink-muted)' }}>
+                <Lock className="h-3 w-3 shrink-0 opacity-70" aria-hidden="true" />
+                Theralink is private and secure.
+              </p>
             )}
+
           </div>
 
           <p

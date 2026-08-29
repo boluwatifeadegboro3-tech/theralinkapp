@@ -12,6 +12,8 @@ import { useFocusActionPlan, type FocusSlot, type FocusRecommendation } from '@/
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { toast } from '@/hooks/use-toast';
 import { FeatureExplainer } from '@/components/layout/FeatureExplainer';
+import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
+
 
 
 const COMPLETED_COPY = "You've done today's plan. See you tomorrow.";
@@ -631,7 +633,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       )}
 
 
-      <div className="mt-3 flex justify-end">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <CrisisSupportLink label="Need urgent help?" />
         <button
           type="button"
           onClick={onEditLifeContext}
@@ -641,6 +644,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           <Pencil className="h-3.5 w-3.5" /> Update what I'm carrying
         </button>
       </div>
+
     </motion.div>
   );
 }
