@@ -388,27 +388,38 @@ export default function CheckInFlow() {
   const allMoods = useMemo(() => (moodCustom.trim() ? [...moods, moodCustom.trim()] : moods), [moods, moodCustom]);
   const step4Stem = useMemo(() => sentenceStem(allMoods, analysis), [allMoods, analysis]);
 
-  // Adaptive path: steps 0, 1 and 4 always run. Step 2 (body) only when the
-  // answers so far read as distress; step 3 (sentence stem) only when more
-  // reflection would add something.
+  // Adaptive path. Everyone gets: opening, feelings, vitals, what's taking up
+  // space, what would help and the result. Extra steps are added when the
+  // answers suggest there is more worth understanding.
   const distressed = useMemo(() => distressSignal(allMoods, analysis), [allMoods, analysis]);
   const wantsSentence = useMemo(
     () => needsSentenceStep(distressed, analysis, openingAnswer),
     [distressed, analysis, openingAnswer],
   );
-  // Sleep is only worth asking when we do not already have it for today, or
-  // when tiredness showed up in what the person said.
   const asksSleep = sleep === null;
-  const path = useMemo<StepIdx[]>(() => {
-    const steps: StepIdx[] = [0, 1];
-    if (wellbeing === null || energy === null || asksSleep) steps.push(5);
-    steps.push(6);
-    if (distressed) steps.push(2);
-    if (wantsSentence) steps.push(3);
-    steps.push(4);
+  const buildPath = (opts: {
+    distressed: boolean;
+    sentence: boolean;
+    stress: number | null;
+    wellbeing: number | null;
+  }): StepIdx[] => {
+    const needsFollowUp =
+      opts.distressed || (opts.stress !== null && opts.stress >= 4) || (opts.wellbeing !== null && opts.wellbeing <= 2);
+    const steps: StepIdx[] = [0, 1, 5, 6];
+    if (needsFollowUp) steps.push(7);
+    if (opts.distressed) steps.push(2);
+    if (opts.sentence) steps.push(3);
+    steps.push(8, 4);
     return steps;
-  }, [distressed, wantsSentence, wellbeing, energy, asksSleep]);
+  };
+  const computedPath = useMemo<StepIdx[]>(
+    () => buildPath({ distressed, sentence: wantsSentence, stress, wellbeing }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [distressed, wantsSentence, stress, wellbeing],
+  );
+  const path = flowPath ?? computedPath;
   const wordChoices = useMemo(() => moodWordsFor(analysis), [analysis]);
+
 
 
   // Save check-in (when reaching step 5)
