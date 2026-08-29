@@ -1,0 +1,373 @@
+import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/lib/auth';
+
+/**
+ * Phase 5 — Insights.
+ *
+ * Progress answers "how am I changing". Insights answers "what patterns can I see".
+ *
+ * Rules that this file exists to enforce:
+ *  - Nothing is manufactured. Every line is traceable to recorded check-ins.
+ *  - Data-volume gates: 1-2 check-ins -> nothing personalised, 3-6 -> simple
+ *    descriptions, 7-13 -> early patterns, 14+ -> comparative insights.
+ *  - Careful language only ("tends to", "appears alongside") — never causal
+ *    or diagnostic.
+ *  - A pattern that stops holding simply stops being returned.
+ */
+
+export type Confidence = 'early' | 'emerging' | 'consistent';
+
+export type InsightGroup = 'baseline' | 'change' | 'pattern' | 'context' | 'helps';
+
+export interface Insight {
+  id: string;
+  group: InsightGroup;
+  title: string;
+  /** One careful sentence. */
+  body: string;
+  /** "How we know" — the evidence behind the line. */
+  evidence: string;
+  confidence: Confidence | null;
+  basedOn: number;
+}
+
+export interface PersonalInsightsData {
+  checkInCount: number;
+  /** 'none' | 'simple' | 'early' | 'comparative' */
+  stage: 'none' | 'simple' | 'early' | 'comparative';
+  insights: Insight[];
+  firstCheckIn: string | null;
+}
+
+const CONFIDENCE_LABEL: Record<Confidence, string> = {
+  early: 'Early pattern',
+  emerging: 'Emerging pattern',
+  consistent: 'Consistent pattern',
+};
+
+export function confidenceLabel(c: Confidence | null) {
+  return c ? CONFIDENCE_LABEL[c] : 'Description';
+}
+
+function confidenceFor(n: number): Confidence {
+  if (n >= 21) return 'consistent';
+  if (n >= 14) return 'emerging';
+  return 'early';
+}
+
+function avg(nums: number[]) {
+  if (!nums.length) return null;
+  return Math.round((nums.reduce((a, b) => a + b, 0) / nums.length) * 10) / 10;
+}
+
+function round1(n: number) {
+  return Math.round(n * 10) / 10;
+}
+
+/** Pearson correlation, or null when there isn't enough paired data. */
+function correlate(pairs: [number, number][]): number | null {
+  if (pairs.length < 8) return null;
+  const xs = pairs.map((p) => p[0]);
+  const ys = pairs.map((p) => p[1]);
+  const mx = xs.reduce((a, b) => a + b, 0) / xs.length;
+  const my = ys.reduce((a, b) => a + b, 0) / ys.length;
+  let num = 0;
+  let dx = 0;
+  let dy = 0;
+  for (let i = 0; i < pairs.length; i++) {
+    const a = xs[i] - mx;
+    const b = ys[i] - my;
+    num += a * b;
+    dx += a * a;
+    dy += b * b;
+  }
+  if (dx === 0 || dy === 0) return null;
+  return num / Math.sqrt(dx * dy);
+}
+
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+export function usePersonalInsights() {
+  const { user } = useAuth();
+
+  return useQuery({
+    queryKey: ['personal-insights', user?.id],
+    enabled: !!user?.id,
+    staleTime: 5 * 60 * 1000,
+    queryFn: async (): Promise<PersonalInsightsData> => {
+      const since = new Date();
+      since.setDate(since.getDate() - 120);
+
+      const [checkInsRes, actionsRes] = await Promise.all([
+        supabase
+          .from('check_ins')
+          .select(
+            'created_at, mood_int, stress_int, energy_level_int, sleep_quality_int, feeling_tags, additional_notes, helped_response',
+          )
+          .eq('user_id', user!.id)
+          .gte('created_at', since.toISOString())
+          .order('created_at', { ascending: true }),
+        supabase
+          .from('focus_recommendations')
+          .select('title, category, status, rating, focus_date')
+          .eq('user_id', user!.id)
+          .gte('focus_date', since.toISOString().slice(0, 10)),
+      ]);
+
+      const rows = checkInsRes.data ?? [];
+      const actions = actionsRes.data ?? [];
+      const n = rows.length;
+
+      const stage: PersonalInsightsData['stage'] =
+        n < 3 ? 'none' : n < 7 ? 'simple' : n < 14 ? 'early' : 'comparative';
+
+      const insights: Insight[] = [];
+      const firstCheckIn = rows[0]?.created_at ?? null;
+
+      if (stage === 'none') {
+        return { checkInCount: n, stage, insights, firstCheckIn };
+      }
+
+      const moods = rows.map((r) => r.mood_int).filter((v): v is number => v != null);
+      const stresses = rows.map((r) => r.stress_int).filter((v): v is number => v != null);
+      const sleeps = rows.map((r) => r.sleep_quality_int).filter((v): v is number => v != null);
+      const energies = rows.map((r) => r.energy_level_int).filter((v): v is number => v != null);
+
+      // 1. Personal baseline ---------------------------------------------
+      const moodBase = avg(moods);
+      if (moodBase != null && moods.length >= 3) {
+        insights.push({
+          id: 'baseline-mood',
+          group: 'baseline',
+          title: 'Your usual mood',
+          body: `Across your check-ins, your mood tends to sit around ${moodBase} out of 10.`,
+          evidence: `The average of the ${moods.length} mood ratings you have recorded.`,
+          confidence: null,
+          basedOn: moods.length,
+        });
+      }
+      const stressBase = avg(stresses);
+      if (stressBase != null && stresses.length >= 3) {
+        insights.push({
+          id: 'baseline-stress',
+          group: 'baseline',
+          title: 'Your usual stress',
+          body: `Your stress tends to sit around ${stressBase} out of 10.`,
+          evidence: `The average of the ${stresses.length} stress ratings you have recorded.`,
+          confidence: null,
+          basedOn: stresses.length,
+        });
+      }
+      const sleepBase = avg(sleeps);
+      if (sleepBase != null && sleeps.length >= 3) {
+        insights.push({
+          id: 'baseline-sleep',
+          group: 'baseline',
+          title: 'Your usual sleep',
+          body: `You tend to rate your sleep around ${sleepBase} out of 5.`,
+          evidence: `The average of the ${sleeps.length} sleep answers you have recorded.`,
+          confidence: null,
+          basedOn: sleeps.length,
+        });
+      }
+
+      // 2. Meaningful change (comparative only) ---------------------------
+      if (stage === 'comparative') {
+        const half = Math.floor(rows.length / 2);
+        const earlier = rows.slice(0, half);
+        const recent = rows.slice(half);
+        const compare = (
+          key: 'mood_int' | 'stress_int' | 'energy_level_int' | 'sleep_quality_int',
+          label: string,
+          scale: number,
+          higherIsBetter: boolean,
+        ) => {
+          const a = avg(earlier.map((r) => r[key]).filter((v): v is number => v != null));
+          const b = avg(recent.map((r) => r[key]).filter((v): v is number => v != null));
+          if (a == null || b == null) return;
+          const diff = round1(b - a);
+          const threshold = scale === 10 ? 0.8 : 0.4;
+          if (Math.abs(diff) < threshold) return;
+          const better = higherIsBetter ? diff > 0 : diff < 0;
+          insights.push({
+            id: `change-${key}`,
+            group: 'change',
+            title: `${label} has shifted`,
+            body: `Your ${label.toLowerCase()} has been ${better ? 'better' : 'harder'} recently than it was earlier on — ${Math.abs(diff)} points of movement on a ${scale}-point scale.`,
+            evidence: `Comparing your most recent ${recent.length} check-ins with the ${earlier.length} before them.`,
+            confidence: confidenceFor(rows.length),
+            basedOn: rows.length,
+          });
+        };
+        compare('mood_int', 'Mood', 10, true);
+        compare('stress_int', 'Stress', 10, false);
+        compare('sleep_quality_int', 'Sleep', 5, true);
+        compare('energy_level_int', 'Energy', 5, true);
+      }
+
+      // 3. Patterns --------------------------------------------------------
+      if (stage !== 'simple') {
+        // Weekday stress
+        const byDay = new Map<number, number[]>();
+        rows.forEach((r) => {
+          if (r.stress_int == null || !r.created_at) return;
+          const d = new Date(r.created_at).getDay();
+          byDay.set(d, [...(byDay.get(d) ?? []), r.stress_int]);
+        });
+        const dayAverages = [...byDay.entries()]
+          .filter(([, v]) => v.length >= 2)
+          .map(([d, v]) => ({ day: d, value: avg(v)!, count: v.length }));
+        if (dayAverages.length >= 3 && stressBase != null) {
+          const worst = dayAverages.reduce((a, b) => (b.value > a.value ? b : a));
+          if (worst.value - stressBase >= 1) {
+            insights.push({
+              id: 'pattern-weekday-stress',
+              group: 'pattern',
+              title: `${WEEKDAYS[worst.day]}s tend to be heavier`,
+              body: `Your stress tends to run higher on ${WEEKDAYS[worst.day]}s (around ${worst.value}) than on a typical day (around ${stressBase}).`,
+              evidence: `Based on ${worst.count} ${WEEKDAYS[worst.day]} check-ins compared with your overall average.`,
+              confidence: confidenceFor(rows.length),
+              basedOn: rows.length,
+            });
+          }
+        }
+
+        // Sleep <-> mood
+        const sleepMood = rows
+          .filter((r) => r.sleep_quality_int != null && r.mood_int != null)
+          .map((r) => [r.sleep_quality_int as number, r.mood_int as number] as [number, number]);
+        const rSleepMood = correlate(sleepMood);
+        if (rSleepMood != null && rSleepMood >= 0.35) {
+          insights.push({
+            id: 'pattern-sleep-mood',
+            group: 'pattern',
+            title: 'Better sleep appears alongside better days',
+            body: 'On days when you rate your sleep higher, your mood tends to be higher too.',
+            evidence: `Based on ${sleepMood.length} check-ins where you recorded both sleep and mood.`,
+            confidence: confidenceFor(sleepMood.length),
+            basedOn: sleepMood.length,
+          });
+        }
+
+        // Stress <-> energy
+        const stressEnergy = rows
+          .filter((r) => r.stress_int != null && r.energy_level_int != null)
+          .map((r) => [r.stress_int as number, r.energy_level_int as number] as [number, number]);
+        const rStressEnergy = correlate(stressEnergy);
+        if (rStressEnergy != null && rStressEnergy <= -0.35) {
+          insights.push({
+            id: 'pattern-stress-energy',
+            group: 'pattern',
+            title: 'Higher stress appears alongside lower energy',
+            body: 'When your stress is higher, your energy tends to be lower on the same day.',
+            evidence: `Based on ${stressEnergy.length} check-ins where you recorded both stress and energy.`,
+            confidence: confidenceFor(stressEnergy.length),
+            basedOn: stressEnergy.length,
+          });
+        }
+      }
+
+      // 4. Context — what is often present ---------------------------------
+      const tagCounts = new Map<string, number>();
+      rows.forEach((r) => {
+        (Array.isArray(r.feeling_tags) ? r.feeling_tags : []).forEach((t: string) => {
+          const key = String(t).trim().toLowerCase();
+          if (!key) return;
+          tagCounts.set(key, (tagCounts.get(key) ?? 0) + 1);
+        });
+      });
+      const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+      const strongTags = topTags.filter(([, c]) => c >= Math.max(3, Math.ceil(n * 0.25)));
+      if (strongTags.length) {
+        const list = strongTags.map(([t]) => t).join(', ');
+        insights.push({
+          id: 'context-feelings',
+          group: 'context',
+          title: 'What comes up most often',
+          body: `${strongTags.length > 1 ? 'These come up' : 'This comes up'} most in your check-ins: ${list}.`,
+          evidence: strongTags
+            .map(([t, c]) => `${t} in ${c} of ${n} check-ins`)
+            .join('; ') + '.',
+          confidence: stage === 'simple' ? null : confidenceFor(n),
+          basedOn: n,
+        });
+      }
+
+      const whatHelps = new Map<string, number>();
+      rows.forEach((r) => {
+        const notes = (r.additional_notes ?? {}) as any;
+        const v = notes?.would_help ?? notes?.conversational_checkin_v2?.would_help;
+        if (typeof v === 'string' && v.trim()) {
+          const key = v.trim().toLowerCase();
+          whatHelps.set(key, (whatHelps.get(key) ?? 0) + 1);
+        }
+      });
+      const topWant = [...whatHelps.entries()].sort((a, b) => b[1] - a[1])[0];
+      if (topWant && topWant[1] >= 3) {
+        insights.push({
+          id: 'context-what-you-ask-for',
+          group: 'context',
+          title: 'What you most often ask for',
+          body: `When you check in, you most often say what would help is: ${topWant[0]}.`,
+          evidence: `You chose this in ${topWant[1]} of your check-ins.`,
+          confidence: null,
+          basedOn: topWant[1],
+        });
+      }
+
+      // 5. What helps — learned from action feedback -----------------------
+      const helpful = rows.filter((r) => r.helped_response === 'yes').length;
+      const answered = rows.filter((r) => r.helped_response != null).length;
+      if (answered >= 3) {
+        insights.push({
+          id: 'helps-checkin-feedback',
+          group: 'helps',
+          title: 'How the suggested steps land',
+          body:
+            helpful / answered >= 0.5
+              ? `You said a suggested step helped on ${helpful} of the ${answered} times you told us.`
+              : `Suggested steps have helped ${helpful} of the ${answered} times you told us — worth trying different ones.`,
+          evidence: 'Based on your "how do you feel now?" answers after a check-in.',
+          confidence: confidenceFor(answered),
+          basedOn: answered,
+        });
+      }
+
+      const byCategory = new Map<string, { done: number; total: number }>();
+      actions.forEach((a) => {
+        const key = (a.category ?? 'other').toLowerCase();
+        const entry = byCategory.get(key) ?? { done: 0, total: 0 };
+        entry.total += 1;
+        if (a.status === 'completed') entry.done += 1;
+        byCategory.set(key, entry);
+      });
+      const bestCategory = [...byCategory.entries()]
+        .filter(([, v]) => v.total >= 4)
+        .sort((a, b) => b[1].done / b[1].total - a[1].done / a[1].total)[0];
+      if (bestCategory && bestCategory[1].done >= 2) {
+        insights.push({
+          id: 'helps-category',
+          group: 'helps',
+          title: 'The kind of step you actually finish',
+          body: `You tend to follow through most on ${bestCategory[0]} steps.`,
+          evidence: `You completed ${bestCategory[1].done} of ${bestCategory[1].total} ${bestCategory[0]} steps in your daily focus.`,
+          confidence: confidenceFor(bestCategory[1].total),
+          basedOn: bestCategory[1].total,
+        });
+      }
+
+      return { checkInCount: n, stage, insights, firstCheckIn };
+    },
+  });
+}
+
+export const GROUP_META: Record<InsightGroup, { label: string; blurb: string }> = {
+  baseline: { label: 'Your baseline', blurb: 'Where things usually sit for you.' },
+  change: { label: 'What has changed', blurb: 'Movement big enough to be worth noticing.' },
+  pattern: { label: 'Patterns', blurb: 'Things that tend to show up together.' },
+  context: { label: "What's often present", blurb: 'The themes running through your check-ins.' },
+  helps: { label: 'What helps', blurb: 'Learned from what you told us afterwards.' },
+};
+
+export const GROUP_ORDER: InsightGroup[] = ['baseline', 'change', 'pattern', 'context', 'helps'];
