@@ -28,14 +28,25 @@ serve(async (req) => {
   const provided = req.headers.get("x-cron-secret");
   const authHeader = req.headers.get("Authorization") || "";
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
-  const isCron = cronSecret && provided === cronSecret;
-  const isService = serviceKey && authHeader === `Bearer ${serviceKey}`;
-  if (!isCron && !isService) {
+  const bearer = authHeader.replace(/^Bearer\s+/i, "");
+  // Scheduled jobs may carry the legacy service-role JWT rather than the
+  // current key value, so accept a token whose role claim is service_role.
+  let isServiceJwt = false;
+  try {
+    const payload = JSON.parse(atob(bearer.split(".")[1] || ""));
+    isServiceJwt = payload?.role === "service_role" && payload?.ref === "wkhdtaxhbsfuwvyofesz";
+  } catch {
+    isServiceJwt = false;
+  }
+  const isCron = Boolean(cronSecret && provided === cronSecret);
+  const isService = Boolean(serviceKey && bearer === serviceKey);
+  if (!isCron && !isService && !isServiceJwt) {
     return new Response(JSON.stringify({ error: "Forbidden" }), {
       status: 403,
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   }
+
 
   try {
     const supabase = createClient(
