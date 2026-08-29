@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { requireAiConsent } from "../_shared/ai-consent.ts";
 import { verifyJwt } from "../_shared/auth.ts";
 import { writeDimensions } from "../_shared/wellbeing-dimensions.ts";
 
@@ -644,6 +645,10 @@ Deno.serve(async (req) => {
     } else if (authHeader.startsWith("Bearer ")) {
       const { data: userData } = await verifyJwt(authHeader);
       if (userData?.user?.id) targetUserId = userData.user.id;
+      if (targetUserId) {
+        const intelDenied = await requireAiConsent(admin, targetUserId, "personalization", corsHeaders);
+        if (intelDenied) return intelDenied;
+      }
     }
 
     if (!targetUserId) {
