@@ -41,6 +41,7 @@ const CARDS = [
 ];
 
 const MORE_LINKS = [
+  { label: 'Official Theralink', to: '/official-theralink' },
   { label: 'Security FAQ', to: '/security-faq' },
   { label: 'Privacy Policy', to: '/privacy-policy' },
   { label: 'Data Processing Agreement', to: '/dpa' },
