@@ -1,22 +1,24 @@
 import { Link } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { useEffect } from 'react';
 import { ShieldCheck, Globe, Mail, AlertTriangle } from 'lucide-react';
 
 const OFFICIAL_DOMAIN = 'theralinkapp.me';
 const OFFICIAL_EMAILS = ['info@theralinkapp.me'];
 
 export default function OfficialTheralink() {
+  useEffect(() => {
+    document.title = 'Official Theralink | Verify our domain and contacts';
+    const meta = document.querySelector('meta[name="description"]');
+    if (meta) {
+      meta.setAttribute(
+        'content',
+        'How to confirm you are using the official Theralink website and contacting a real Theralink address.',
+      );
+    }
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
-      <Helmet>
-        <title>Official Theralink | Verify our domain and contacts</title>
-        <meta
-          name="description"
-          content="How to confirm you are using the official Theralink website and contacting a real Theralink address."
-        />
-        <link rel="canonical" href={`https://${OFFICIAL_DOMAIN}/official-theralink`} />
-      </Helmet>
-
       <main className="mx-auto max-w-2xl px-6 py-16">
         <Link to="/trust" className="text-sm text-muted-foreground hover:underline">
           ← Trust Centre
