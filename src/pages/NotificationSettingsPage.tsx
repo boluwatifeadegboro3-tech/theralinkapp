@@ -7,6 +7,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
 import { NotificationSettings } from '@/components/settings/NotificationSettings';
 import { NudgeTimeCard } from '@/components/settings/NudgeTimeCard';
+import { PushNotificationCard } from '@/components/settings/PushNotificationCard';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 interface Preferences {
