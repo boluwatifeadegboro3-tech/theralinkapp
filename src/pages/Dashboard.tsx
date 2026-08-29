@@ -21,6 +21,7 @@ import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { QuickCheckInCard } from '@/components/dashboard/QuickCheckInCard';
 import { FirstJourneyCard } from '@/components/dashboard/FirstJourneyCard';
+import { PushPermissionPrompt } from '@/components/dashboard/PushPermissionPrompt';
 
 
 
