@@ -99,6 +99,7 @@ export default function NotificationSettingsPage() {
         </div>
       ) : (
         <div className="space-y-4">
+          <PushNotificationCard />
           <NotificationSettings preferences={prefs} onPreferenceChange={handleChange} />
           <NudgeTimeCard />
         </div>
