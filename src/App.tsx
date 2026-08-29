@@ -36,6 +36,7 @@ const Timeline = lazy(() => import("./pages/Timeline"));
 const WellbeingDimensionDetail = lazy(() => import("./pages/WellbeingDimensionDetail"));
 const WellbeingAreaDetail = lazy(() => import("./pages/WellbeingAreaDetail"));
 const Insights = lazy(() => import("./pages/Insights"));
+const SupportPage = lazy(() => import("./pages/Support"));
 const WellbeingGoal = lazy(() => import("./pages/WellbeingGoal"));
 const WellbeingGoalNew = lazy(() => import("./pages/WellbeingGoalNew"));
 
