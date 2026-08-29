@@ -292,6 +292,8 @@ const router = createBrowserRouter(
         { path: "/gdpr", element: <DPIA /> },
         { path: "/profile/focus-areas", element: <FocusAreas /> },
         { path: "/focus/path", element: <SupportPath /> },
+        { path: "/focus/goal", element: <WellbeingGoal /> },
+        { path: "/focus/new", element: <WellbeingGoalNew /> },
         { path: "/ai-transparency", element: <AITransparency /> },
         { path: "/memory", element: <Memory /> },
         { path: "/ritual/evening", element: <EveningRitual /> },
