@@ -689,7 +689,12 @@ export default function CheckInFlow() {
                   selected={moods}
                   words={wordChoices}
                   suggested={analysis?.moodWords ?? []}
-                  onToggle={(w) => setMoods((prev) => prev.includes(w) ? prev.filter((x) => x !== w) : prev.length >= 2 ? [prev[1], w] : [...prev, w])}
+                  onToggle={(w) => setMoods((prev) => {
+                    if (w === NONE_FEELING) return prev.includes(w) ? [] : [NONE_FEELING];
+                    const base = prev.filter((x) => x !== NONE_FEELING);
+                    if (base.includes(w)) return base.filter((x) => x !== w);
+                    return base.length >= 3 ? [...base.slice(1), w] : [...base, w];
+                  })}
 
                   showCustom={showCustomMood}
                   setShowCustom={setShowCustomMood}
@@ -706,6 +711,8 @@ export default function CheckInFlow() {
                   setEnergy={setEnergy}
                   sleep={sleep}
                   setSleep={setSleep}
+                  stress={stress}
+                  setStress={setStress}
                   askSleep={asksSleep}
                   onContinue={advance}
                 />
@@ -718,6 +725,23 @@ export default function CheckInFlow() {
                   onContinue={advance}
                 />
               )}
+              {stepIdx === 7 && (
+                <StepFollowUp
+                  duration={duration}
+                  setDuration={setDuration}
+                  manageability={manageability}
+                  setManageability={setManageability}
+                  onContinue={advance}
+                />
+              )}
+              {stepIdx === 8 && (
+                <StepWhatHelps
+                  value={wouldHelp}
+                  onPick={setWouldHelp}
+                  onContinue={advance}
+                />
+              )}
+
               {stepIdx === 2 && (
                 <Step3
                   selected={zones}
