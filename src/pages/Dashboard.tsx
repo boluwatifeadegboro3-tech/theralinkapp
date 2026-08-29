@@ -230,6 +230,11 @@ export default function Dashboard() {
               </PageErrorBoundary>
 
               <PageErrorBoundary>
+                <PushPermissionPrompt />
+              </PageErrorBoundary>
+
+
+              <PageErrorBoundary>
                 <QuickCheckInCard />
               </PageErrorBoundary>
 
