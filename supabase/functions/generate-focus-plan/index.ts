@@ -13,8 +13,12 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-type Slot = "right_now" | "later_today" | "this_afternoon" | "tonight";
+type Slot = "right_now" | "later_today" | "this_afternoon" | "tonight" | `extra_${number}`;
 const SLOTS: Slot[] = ["right_now", "later_today", "this_afternoon", "tonight"];
+// Plans are no longer capped at 4 actions: every selected concern gets at
+// least one action. Plans can grow past the named slots into numbered extras.
+const MAX_ACTIONS = 8;
+const MAX_CONCERNS = 6;
 
 interface LibraryAction {
   id: string;
@@ -179,6 +183,8 @@ const TAG_TO_TRIGGER: Record<string, string[]> = {
 
 function pickSlotBands(slot: Slot): string[] {
   if (slot === "this_afternoon") return ["this_afternoon", "later_today", "any"];
+  // Extra slots are concern-driven, not time-driven: any band qualifies.
+  if (slot.startsWith("extra_")) return ["right_now", "later_today", "this_afternoon", "tonight", "any"];
   return [slot, "any"];
 }
 
