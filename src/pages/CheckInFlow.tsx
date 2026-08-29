@@ -1272,8 +1272,9 @@ function Step2({
         Which word feels true right now?
       </h1>
       <p className="text-[13px]" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
-        Pick one or two. You can change anything Theralink suggested.
+        Pick up to three. You can change anything Theralink suggested.
       </p>
+
       <div className="flex flex-wrap justify-center gap-2">
         {options.map((w) => {
 
