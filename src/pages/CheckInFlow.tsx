@@ -361,6 +361,28 @@ export default function CheckInFlow() {
   const [reflection, setReflection] = useState<string>('');
   const [reflectionLoading, setReflectionLoading] = useState(false);
   const [savedRowId, setSavedRowId] = useState<string | null>(null);
+  // "How do you feel now?" after an action — feeds wellbeing data.
+  const [actionFeedback, setActionFeedback] = useState<string | null>(null);
+  const recordActionFeedback = useCallback(async (value: string) => {
+    setActionFeedback(value);
+    const rowId = savedRowId ?? resumeId;
+    if (!rowId) return;
+    const map: Record<string, string> = {
+      'Better': 'yes',
+      'A little better': 'somewhat',
+      'Same': 'no',
+      'Worse': 'no',
+    };
+    try {
+      await supabase
+        .from('check_ins')
+        .update({ helped_response: (map[value] ?? 'somewhat') as 'yes' | 'somewhat' | 'no' })
+        .eq('id', rowId);
+    } catch {
+      /* feedback is best-effort; never block the flow */
+    }
+  }, [savedRowId, resumeId]);
+
   const [analysis, setAnalysis] = useState<CheckInAnalysis | null>(null);
   const [nextPlan, setNextPlan] = useState<NextStepsPlan | null>(null);
   const [planPersonalizing, setPlanPersonalizing] = useState(false);
