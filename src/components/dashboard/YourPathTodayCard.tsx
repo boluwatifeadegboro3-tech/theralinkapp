@@ -631,7 +631,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       )}
 
 
-      <div className="mt-3 flex justify-end">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+        <CrisisSupportLink label="Need urgent help?" />
         <button
           type="button"
           onClick={onEditLifeContext}
@@ -641,6 +642,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           <Pencil className="h-3.5 w-3.5" /> Update what I'm carrying
         </button>
       </div>
+
     </motion.div>
   );
 }
