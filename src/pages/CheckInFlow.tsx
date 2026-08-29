@@ -1591,6 +1591,33 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
         </div>
       )}
 
+      {showFeedback && (
+        <div className="rounded-2xl p-4 text-left" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
+          <p className="eyebrow mb-3" style={{ color: FOREST }}>How do you feel now?</p>
+          <div className="grid grid-cols-2 gap-2">
+            {FEEL_NOW_OPTIONS.map((opt) => {
+              const active = feedback === opt;
+              return (
+                <button
+                  key={opt}
+                  type="button"
+                  onClick={() => onFeedback(opt)}
+                  aria-pressed={active}
+                  className="rounded-xl px-3 py-3 text-[13px] transition-colors"
+                  style={{
+                    background: active ? FOREST : 'transparent',
+                    color: active ? '#fff' : INK,
+                    border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
+                  }}
+                >
+                  {opt}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       <div className="flex flex-col items-center gap-3 pt-4">
         <button
           onClick={onTalkToThera}
@@ -1606,6 +1633,13 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
           Talk to Thera about this
         </button>
         <button
+          onClick={onViewWellbeing}
+          className="text-[13px] underline-offset-4 hover:underline"
+          style={{ color: FOREST, fontFamily: "'Outfit', sans-serif" }}
+        >
+          This is your starting point → View my wellbeing
+        </button>
+        <button
           onClick={onDone}
           className="text-[14px] underline-offset-4 hover:underline"
           style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
@@ -1613,6 +1647,7 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
           Done for today
         </button>
       </div>
+
     </div>
   );
 }
