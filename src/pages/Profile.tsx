@@ -20,7 +20,8 @@ import {
   SecuritySettings,
   DangerZone,
   GoalSettings,
-  ToneSettings
+  ToneSettings,
+  AiConsentSettings
 } from '@/components/settings';
 import { LanguageSettings } from '@/components/settings/LanguageSettings';
 import { NudgeTimeCard } from '@/components/settings/NudgeTimeCard';
