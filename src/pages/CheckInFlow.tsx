@@ -1469,12 +1469,13 @@ function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
 }
 
 // --- Step 5 --------------------------------------------------------------
-function Step5({ reflection, loading, plan, personalizing, completedStepIds, onPickStep, onTalkToThera, onDone }: {
+function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, onPickStep, onTalkToThera, onDone }: {
   reflection: string;
   loading: boolean;
   plan: NextStepsPlan | null;
   personalizing: boolean;
   completedStepIds: string[];
+  noticed?: { label: string; value: string }[];
   onPickStep: (step: NextStep) => void;
   onTalkToThera: () => void;
   onDone: () => void;
@@ -1502,6 +1503,21 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, onP
           {reflection}
         </p>
       )}
+
+      {noticed && noticed.length > 0 && (
+        <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
+          <p className="eyebrow mb-3" style={{ color: FOREST }}>Here's what we noticed</p>
+          <div className="space-y-1.5">
+            {noticed.map((n) => (
+              <div key={n.label} className="flex items-baseline justify-between gap-4">
+                <span className="text-[13px]" style={{ color: INK_SOFT }}>{n.label}</span>
+                <span className="text-[13px] text-right" style={{ color: FOREST_DEEP, fontWeight: 500 }}>{n.value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
 
       {plan && plan.steps.length > 0 && (
         <div className="pt-2 space-y-3 text-left">
