@@ -744,11 +744,18 @@ Deno.serve(async (req) => {
     }
 
     // Classify how serious today is before choosing anything.
+    // Immediate-safety plans require an EXPLICIT current-danger signal:
+    // either the "I'm not safe right now" flag, or active-threat language in
+    // what the person wrote today. Long-term "Carrying" tags never qualify.
     const situationText = (effectiveCustom ?? "").trim();
-    const deterministicRisk = keywordRisk(situationText);
-    const cls = deterministicRisk
+    const notSafeNow: boolean = body?.not_safe_now === true;
+    const deterministicRisk = notSafeNow || keywordRisk(situationText);
+    const rawCls = deterministicRisk
       ? { severity: 4, title: "You're safe here" }
       : await classifySituation(situationText, carrying, triggers, mood, stress);
+    // Cap AI-inferred severity at 3 without an explicit current-danger signal,
+    // so a Carrying tag alone produces grounding and coping steps instead.
+    const cls = deterministicRisk ? rawCls : { ...rawCls, severity: Math.min(rawCls.severity, 3) };
 
     if (cls.severity >= 4) {
       const safetyRows = safetyPlan(user.id, today, cls.title);
