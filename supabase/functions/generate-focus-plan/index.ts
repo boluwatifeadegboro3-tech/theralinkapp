@@ -599,7 +599,7 @@ async function writeReasons(
   if (!key) return {};
   const system = `You explain why each suggested action fits this person's situation. Reply with ONLY JSON:
 {"reasons": {"<slot>": "<one sentence>"}}
-Rules: one short sentence per slot, plain English, starts with "This", warm and specific to their situation, never diagnose, no emojis.`;
+Rules: one short sentence per slot, plain English, starts with "This", written in the second person ("you", "your"). Never use he/she/they or "the client". Never restate a diagnosis or label back at them. Warm and specific, never diagnose, no emojis.`;
   try {
     const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
