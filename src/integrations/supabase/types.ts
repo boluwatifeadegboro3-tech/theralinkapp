@@ -6364,6 +6364,63 @@ export type Database = {
         }
         Relationships: []
       }
+      wellbeing_goals: {
+        Row: {
+          area_key: string
+          baseline_captured_at: string | null
+          baseline_value: number | null
+          created_at: string
+          desired_outcome: string | null
+          ended_at: string | null
+          ends_on: string
+          id: string
+          review_note: string | null
+          review_outcome: string | null
+          started_on: string
+          statement: string
+          status: string
+          timeframe_days: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          area_key: string
+          baseline_captured_at?: string | null
+          baseline_value?: number | null
+          created_at?: string
+          desired_outcome?: string | null
+          ended_at?: string | null
+          ends_on: string
+          id?: string
+          review_note?: string | null
+          review_outcome?: string | null
+          started_on?: string
+          statement: string
+          status?: string
+          timeframe_days?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          area_key?: string
+          baseline_captured_at?: string | null
+          baseline_value?: number | null
+          created_at?: string
+          desired_outcome?: string | null
+          ended_at?: string | null
+          ends_on?: string
+          id?: string
+          review_note?: string | null
+          review_outcome?: string | null
+          started_on?: string
+          statement?: string
+          status?: string
+          timeframe_days?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       wellbeing_milestones: {
         Row: {
           body: string | null

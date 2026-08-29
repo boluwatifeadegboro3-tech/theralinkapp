@@ -36,6 +36,8 @@ const Timeline = lazy(() => import("./pages/Timeline"));
 const WellbeingDimensionDetail = lazy(() => import("./pages/WellbeingDimensionDetail"));
 const WellbeingAreaDetail = lazy(() => import("./pages/WellbeingAreaDetail"));
 const Insights = lazy(() => import("./pages/Insights"));
+const WellbeingGoal = lazy(() => import("./pages/WellbeingGoal"));
+const WellbeingGoalNew = lazy(() => import("./pages/WellbeingGoalNew"));
 
 const EmergencyCalm = lazy(() => import("./pages/EmergencyCalm"));
 const MomentSpiralling = lazy(() => import("./pages/moments/Spiralling"));
@@ -290,6 +292,8 @@ const router = createBrowserRouter(
         { path: "/gdpr", element: <DPIA /> },
         { path: "/profile/focus-areas", element: <FocusAreas /> },
         { path: "/focus/path", element: <SupportPath /> },
+        { path: "/focus/goal", element: <WellbeingGoal /> },
+        { path: "/focus/new", element: <WellbeingGoalNew /> },
         { path: "/ai-transparency", element: <AITransparency /> },
         { path: "/memory", element: <Memory /> },
         { path: "/ritual/evening", element: <EveningRitual /> },
