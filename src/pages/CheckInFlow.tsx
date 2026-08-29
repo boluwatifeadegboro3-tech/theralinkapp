@@ -1489,17 +1489,22 @@ function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
 }
 
 // --- Step 5 --------------------------------------------------------------
-function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, onPickStep, onTalkToThera, onDone }: {
+function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone }: {
   reflection: string;
   loading: boolean;
   plan: NextStepsPlan | null;
   personalizing: boolean;
   completedStepIds: string[];
   noticed?: { label: string; value: string }[];
+  showFeedback: boolean;
+  feedback: string | null;
+  onFeedback: (v: string) => void;
+  onViewWellbeing: () => void;
   onPickStep: (step: NextStep) => void;
   onTalkToThera: () => void;
   onDone: () => void;
 }) {
+
   return (
     <div className="space-y-8 text-center">
       <p className="eyebrow" style={{ color: FOREST }}>What we heard</p>
