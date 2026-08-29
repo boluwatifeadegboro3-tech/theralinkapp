@@ -815,9 +815,18 @@ Deno.serve(async (req) => {
         .map((a) => ({ a, score: scoreAction(a, concernSignals, slot, seenIds, skipCountByCat) }))
         .filter((x) => Number.isFinite(x.score))
         .sort((x, y) => y.score - x.score);
-      const action = scored[0]?.a;
+      // High distress (severity 3): the first step must be a grounding or
+      // safety action before anything else — stabilise first, then the rest.
+      let action = scored[0]?.a;
+      if (idx === 0 && cls.severity === 3 && scored.length > 0) {
+        const steady = scored.find((x) =>
+          x.a.triggers.some((t) => t === "trauma" || t === "panic") ||
+          /ground|breath|calm|safe|soothe/i.test(`${x.a.title} ${x.a.body} ${x.a.category}`),
+        );
+        if (steady) action = steady.a;
+      }
       if (action) {
-        chosen[slot] = { action, concern };
+        chosen.set(slot, { action, concern });
         dayPickIds.add(action.id);
       }
     });
