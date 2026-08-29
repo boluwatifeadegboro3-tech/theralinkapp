@@ -295,7 +295,7 @@ const HELP_OPTIONS = [
   'Rest, nothing demanding',
   "I don't know yet",
 ];
-const NONE_FEELING = 'None of these feel right';
+const FEEL_NOW_OPTIONS = ['Better', 'A little better', 'Same', 'Worse'];
 
 
 export default function CheckInFlow() {
