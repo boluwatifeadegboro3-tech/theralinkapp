@@ -6010,6 +6010,11 @@ export type Database = {
       }
       user_preferences: {
         Row: {
+          ai_consent_updated_at: string | null
+          ai_features_enabled: boolean
+          ai_memory_enabled: boolean
+          ai_personalization_enabled: boolean
+          ai_therapist_sharing_enabled: boolean
           checkin_reminder_enabled: boolean | null
           checkin_reminder_time: string | null
           created_at: string | null
@@ -6034,6 +6039,11 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          ai_consent_updated_at?: string | null
+          ai_features_enabled?: boolean
+          ai_memory_enabled?: boolean
+          ai_personalization_enabled?: boolean
+          ai_therapist_sharing_enabled?: boolean
           checkin_reminder_enabled?: boolean | null
           checkin_reminder_time?: string | null
           created_at?: string | null
@@ -6058,6 +6068,11 @@ export type Database = {
           user_id: string
         }
         Update: {
+          ai_consent_updated_at?: string | null
+          ai_features_enabled?: boolean
+          ai_memory_enabled?: boolean
+          ai_personalization_enabled?: boolean
+          ai_therapist_sharing_enabled?: boolean
           checkin_reminder_enabled?: boolean | null
           checkin_reminder_time?: string | null
           created_at?: string | null
@@ -6914,6 +6929,15 @@ export type Database = {
         Returns: Json
       }
       generate_video_room_name: { Args: never; Returns: string }
+      get_ai_consent: {
+        Args: { _user_id: string }
+        Returns: {
+          ai_features_enabled: boolean
+          ai_memory_enabled: boolean
+          ai_personalization_enabled: boolean
+          ai_therapist_sharing_enabled: boolean
+        }[]
+      }
       get_circle_meeting_link: { Args: { _circle_id: string }; Returns: string }
       get_circle_member_counts: {
         Args: never
