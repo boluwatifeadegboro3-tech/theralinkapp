@@ -30,8 +30,9 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             className="text-[13px] md:text-[14px] font-medium tracking-tight mb-3 ll-fade-up text-center md:text-left"
             style={{ color: 'var(--ll-ink-light)', animationDelay: '0.1s' }}
           >
-            Choose the experience that's right for you.
+            What brings you to Theralink?
           </p>
+
 
 
           {/* Audience toggle */}
