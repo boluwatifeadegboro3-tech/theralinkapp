@@ -602,29 +602,25 @@ export default function CheckInFlow() {
       const nextAnalysis = analyzeCheckInText(openingAnswer);
       setAnalysis(nextAnalysis);
       if (moods.length === 0 && nextAnalysis.moodWords.length > 0) {
-        setMoods(nextAnalysis.moodWords.slice(0, 2));
+        setMoods(nextAnalysis.moodWords.slice(0, 3));
       }
       if (zones.length === 0 && nextAnalysis.bodyZones.length > 0) {
         setZones(nextAnalysis.bodyZones);
       }
     }
-    if (stepIdx === 1) {
-      // Recompute the path from everything said so far before branching.
+    if (stepIdx === 1 || stepIdx === 5) {
+      // Recompute the branch from everything said so far, then freeze it so the
+      // current step can never disappear from under the person.
       const combined = analyzeCheckInText([openingAnswer, allMoods.join(' ')].filter(Boolean).join(' '));
       const d = distressSignal(allMoods, analysis ?? combined);
       const s = needsSentenceStep(d, analysis ?? combined, openingAnswer);
-      nextPath = [
-        0, 1,
-        ...((wellbeing === null || energy === null || asksSleep) ? [5 as StepIdx] : []),
-        6 as StepIdx,
-        ...(d ? [2 as StepIdx] : []),
-        ...(s ? [3 as StepIdx] : []),
-        4,
-      ];
+      nextPath = buildPath({ distressed: d, sentence: s, stress, wellbeing });
+      setFlowPath(nextPath);
     }
 
     const pos = nextPath.indexOf(stepIdx);
     const next = (pos >= 0 ? nextPath[pos + 1] : 4) ?? 4;
+
 
     // When reaching the closing step, save first then reflect + personalize.
     if (next === 4) {
