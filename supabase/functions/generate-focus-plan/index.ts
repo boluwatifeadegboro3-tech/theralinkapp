@@ -856,8 +856,8 @@ Deno.serve(async (req) => {
     );
 
     const rows: any[] = [];
-    for (const slot of SLOTS) {
-      const entry = chosen[slot];
+    for (const slot of slotList) {
+      const entry = chosen.get(slot);
       if (!entry) continue;
       const a = entry.action;
       rows.push({
