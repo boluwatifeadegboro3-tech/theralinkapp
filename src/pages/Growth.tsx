@@ -8,7 +8,6 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { useJourneyData, type TrendItem } from '@/hooks/useJourneyData';
 import { WellbeingWheel } from '@/components/growth/WellbeingWheel';
 import { JourneyMonths } from '@/components/growth/JourneyMonths';
-import { ProgressOverview } from '@/components/progress/ProgressOverview';
 import { WellbeingAreasSection } from '@/components/progress/wellbeing/WellbeingAreasSection';
 
 import { WellbeingScoreCard } from '@/components/growth/WellbeingScoreCard';
