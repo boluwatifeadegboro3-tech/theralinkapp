@@ -217,7 +217,7 @@ export function generateRecommendations(
         id: moodTrack.id,
         name: moodTrack.name,
         reason: 'Your mood has been trending down',
-        explanation: 'Your mood scores have been lower over the past week.'.replace(/'$/,'') + ' ' This track offers evidence-based strategies to lift your mood.',
+        explanation: 'Your mood scores have been lower over the past week. This track offers evidence-based strategies to lift your mood.',
       });
     }
   }
