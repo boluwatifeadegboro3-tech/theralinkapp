@@ -955,7 +955,10 @@ Deno.serve(async (req) => {
         title: a.title,
         body: a.body,
         category: a.category,
-        reason: aiReasons[slot] || reasonFor(a, entry.concern),
+        reason: (aiReasons[slot] && !THIRD_PERSON.test(aiReasons[slot]))
+          ? aiReasons[slot]
+          : reasonFor(a, entry.concern),
+
         route: a.route,
         status: "pending",
         severity: cls.severity,
