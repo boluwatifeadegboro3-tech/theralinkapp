@@ -1,4 +1,4 @@
-import { AlertTriangle, Phone, LifeBuoy } from 'lucide-react';
+import { AlertTriangle, LifeBuoy } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import {
   Dialog,
@@ -9,6 +9,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { CrisisSupport } from '@/components/shared/CrisisSupport';
 
 interface Props {
   open: boolean;
@@ -35,13 +36,7 @@ export function CrisisSupportDialog({ open, onClose, terms = [] }: Props) {
         </DialogHeader>
 
         <div className="space-y-3 text-sm">
-          <div className="rounded-lg border border-destructive/30 bg-destructive/5 p-3">
-            <p className="font-medium text-destructive">If you're in immediate danger</p>
-            <p className="text-muted-foreground mt-1">
-              Please contact your local emergency services or a crisis line now.
-              They can help right away.
-            </p>
-          </div>
+          <CrisisSupport compact className="border-destructive/30" />
 
           <div className="rounded-lg border border-border bg-muted/50 p-3">
             <p className="font-medium text-foreground">A note about Theralink</p>
@@ -72,13 +67,7 @@ export function CrisisSupportDialog({ open, onClose, terms = [] }: Props) {
             <LifeBuoy className="h-4 w-4 mr-2" />
             See support options
           </Button>
-          <a
-            href="tel:988"
-            className="inline-flex items-center justify-center gap-2 rounded-md bg-destructive text-destructive-foreground px-4 py-2 text-sm font-medium hover:opacity-90 w-full sm:w-auto"
-          >
-            <Phone className="h-4 w-4" />
-            Call for help
-          </a>
+
         </DialogFooter>
       </DialogContent>
     </Dialog>

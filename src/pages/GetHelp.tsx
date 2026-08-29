@@ -12,6 +12,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { fireMilestone } from '@/lib/milestones';
+import { CrisisSupport } from '@/components/shared/CrisisSupport';
 
 interface Resource {
   id: string;
@@ -87,6 +88,8 @@ export default function GetHelp() {
 
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="max-w-2xl mx-auto">
+          <CrisisSupport className="mb-6" />
+
           {/* Emergency Notice */}
           <section
             aria-labelledby="crisis-heading"
