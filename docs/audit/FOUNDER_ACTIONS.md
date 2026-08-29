@@ -13,3 +13,10 @@
 8. Commission an external penetration test; do not publish any claim about it beforehand.
 9. Trademark and brand-disambiguation review.
 10. Confirm subprocessor list and contracts, and consent/provenance for any testimonial.
+
+## Still blocked on founder (as of final remediation pass)
+1. Approve the clinical safeguarding protocol, then set `SAFEGUARDING_APPROVED=true` to enable therapist alerting.
+2. Provide/approve crisis directory data beyond US and UK.
+3. Supply written AI provider terms (training + retention) and hosting-region confirmation to support Trust Centre claims.
+4. Confirm official contact addresses and social accounts listed on /official-theralink.
+5. Commission independent penetration test and legal review of privacy, terms, DPA and safeguarding copy.
