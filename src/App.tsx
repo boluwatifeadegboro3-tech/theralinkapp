@@ -260,6 +260,7 @@ const router = createBrowserRouter(
         { path: "/activity", element: <Activity /> },
         { path: "/progress", element: <Progress /> },
         { path: "/progress/area/:key", element: <WellbeingAreaDetail /> },
+        { path: "/insights", element: <Insights /> },
         { path: "/timeline", element: <Timeline /> },
         { path: "/wellbeing/:dimension", element: <WellbeingDimensionDetail /> },
         { path: "/unsubscribe", element: <Unsubscribe /> },
