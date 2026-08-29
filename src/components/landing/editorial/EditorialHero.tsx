@@ -126,7 +126,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                   } catch {}
                 }}
               >
-                {audience === 'therapist' ? 'Create your therapist account →' : "I'm here for my wellbeing →"}
+                {audience === 'therapist' ? 'Create your therapist account →' : 'Start my wellbeing journey →'}
               </Link>
             </Button>
             {audience === 'client' && (
@@ -135,7 +135,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                 className="text-[13px] underline-offset-4 hover:underline"
                 style={{ color: 'var(--ll-sage)' }}
               >
-                Find a therapist on Theralink
+                Find professional support
               </Link>
             )}
             <Link
@@ -145,9 +145,15 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
             >
               Already have an account? Sign in
             </Link>
-            {audience === 'client' && (
+            {audience === 'client' ? (
               <PrivacyNote className="text-[12px]" />
+            ) : (
+              <p className="flex items-center gap-1.5 text-[12px] leading-snug" style={{ color: 'var(--ll-ink-muted)' }}>
+                <Lock className="h-3 w-3 shrink-0 opacity-70" aria-hidden="true" />
+                Theralink is private and secure.
+              </p>
             )}
+
           </div>
 
           <p
