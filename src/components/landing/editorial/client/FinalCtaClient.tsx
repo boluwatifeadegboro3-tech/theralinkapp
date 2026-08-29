@@ -45,7 +45,7 @@ export function FinalCtaClient() {
           </Link>
         </div>
         <p className="mt-4 text-[12px]" style={{ color: 'rgba(247,244,239,0.32)' }}>
-          It's free · No credit card · Available worldwide
+          Free to start · No credit card required · Use independently or connect with a therapist where available
         </p>
       </div>
     </section>

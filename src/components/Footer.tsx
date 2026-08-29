@@ -72,6 +72,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/official-theralink" className={linkClass}>
+                  Official Theralink
+                </Link>
+              </li>
+              <li>
                 <Link to="/security-privacy" className={linkClass}>
                   Security &amp; Privacy
                 </Link>

@@ -100,6 +100,7 @@ const TherapistAgreement = lazy(() => import("./pages/TherapistAgreement"));
 const AcceptableUsePolicy = lazy(() => import("./pages/AcceptableUsePolicy"));
 const Founder = lazy(() => import("./pages/Founder"));
 const Trust = lazy(() => import("./pages/Trust"));
+const OfficialTheralink = lazy(() => import("./pages/OfficialTheralink"));
 const SecurityPrivacy = lazy(() => import("./pages/SecurityPrivacy"));
 const ClinicalEvidence = lazy(() => import("./pages/ClinicalEvidence"));
 const SecurityFAQ = lazy(() => import("./pages/SecurityFAQ"));
@@ -284,6 +285,7 @@ const router = createBrowserRouter(
         { path: "/acceptable-use", element: <AcceptableUsePolicy /> },
         { path: "/founder", element: <Founder /> },
         { path: "/trust", element: <Trust /> },
+        { path: "/official-theralink", element: <OfficialTheralink /> },
         { path: "/security-privacy", element: <SecurityPrivacy /> },
         { path: "/clinical-evidence", element: <ClinicalEvidence /> },
         { path: "/security-faq", element: <SecurityFAQ /> },

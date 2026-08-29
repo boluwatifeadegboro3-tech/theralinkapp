@@ -105,7 +105,7 @@ export default function SecurityPrivacy() {
             <Section icon={Lock} title="Encryption">
               <p>
                 <strong className="text-foreground">In transit:</strong> All traffic is served over
-                HTTPS using TLS 1.3 with HSTS preloaded. There are no plaintext endpoints.
+                HTTPS with HSTS enabled. There are no plaintext endpoints.
               </p>
               <p>
                 <strong className="text-foreground">At rest:</strong> Data is encrypted with AES-256

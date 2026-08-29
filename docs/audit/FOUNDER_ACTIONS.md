@@ -1,0 +1,15 @@
+# Founder actions (cannot be resolved in code)
+
+1. Confirm hosting and data-residency regions in writing from the infrastructure provider.
+2. Supply AI provider contract terms covering retention and model training.
+3. Confirm the `security@theralinkapp.me` mailbox (or nominate the official contact) before
+   `security.txt` is published.
+4. Provide official social account handles for the Official Theralink page and structured data.
+5. Legal review: US consumer health data policy, FTC Health Breach Notification process, Washington
+   My Health My Data, California requirements, HIPAA/BAA analysis, minors policy, governing law.
+6. Clinical review of the Clinical Evidence page and of any safeguarding protocol before the
+   SAFEGUARDING_APPROVED flag is enabled.
+7. Approve a crisis-directory partner (for example Find A Helpline) and obtain linking permission.
+8. Commission an external penetration test; do not publish any claim about it beforehand.
+9. Trademark and brand-disambiguation review.
+10. Confirm subprocessor list and contracts, and consent/provenance for any testimonial.

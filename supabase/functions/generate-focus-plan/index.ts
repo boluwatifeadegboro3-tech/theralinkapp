@@ -298,19 +298,36 @@ Return ONLY compact JSON: {"inferred_tags": string[], "categories": string[]}.
 // ─── Severity model ──────────────────────────────────────────────────────────
 // 1 general wellbeing · 2 emotional difficulty · 3 high distress · 4 high risk.
 
+// Only language that indicates an ACTIVE, ongoing threat or intent right now.
+// Past-tense disclosures ("I was abused", "I was raped years ago") describe
+// something the person is carrying, not an emergency, and must never on their
+// own produce "get somewhere safe" style steps.
 const RISK_KEYWORDS = [
   "suicide", "suicidal", "kill myself", "end my life", "end it all", "want to die",
   "wanna die", "better off dead", "no reason to live", "self-harm", "self harm",
   "selfharm", "cut myself", "hurt myself", "overdose",
-  "raped", "rape", "sexual assault", "molested", "abused me", "abusing me",
-  "he hits me", "she hits me", "beats me", "beating me", "domestic violence",
-  "not safe at home", "in danger", "threatened to kill", "child abuse",
+  "abusing me", "he hits me", "she hits me", "beats me", "beating me",
+  "not safe at home", "not safe right now", "i am in danger", "i'm in danger",
+  "threatened to kill", "going to hurt me", "he is here", "she is here",
+];
+
+// Past-tense / historical phrasing that must NOT be treated as current danger.
+const HISTORICAL_MARKERS = [
+  "was raped", "was assaulted", "was abused", "used to", "years ago", "when i was a child",
+  "as a child", "happened to me", "survivor of", "in the past", "growing up",
 ];
 
 function keywordRisk(text: string): boolean {
   const lower = (text || "").toLowerCase();
+  if (!lower.trim()) return false;
+  if (HISTORICAL_MARKERS.some((m) => lower.includes(m))) {
+    // Historical context: only self-harm / suicide intent still counts as acute.
+    return ["suicide", "suicidal", "kill myself", "end my life", "want to die", "hurt myself", "overdose"]
+      .some((k) => lower.includes(k));
+  }
   return RISK_KEYWORDS.some((k) => lower.includes(k));
 }
+
 
 const TITLE_BY_TRIGGER: Record<string, string> = {
   anxiety: "Finding steady ground",
@@ -727,11 +744,18 @@ Deno.serve(async (req) => {
     }
 
     // Classify how serious today is before choosing anything.
+    // Immediate-safety plans require an EXPLICIT current-danger signal:
+    // either the "I'm not safe right now" flag, or active-threat language in
+    // what the person wrote today. Long-term "Carrying" tags never qualify.
     const situationText = (effectiveCustom ?? "").trim();
-    const deterministicRisk = keywordRisk(situationText);
-    const cls = deterministicRisk
+    const notSafeNow: boolean = body?.not_safe_now === true;
+    const deterministicRisk = notSafeNow || keywordRisk(situationText);
+    const rawCls = deterministicRisk
       ? { severity: 4, title: "You're safe here" }
       : await classifySituation(situationText, carrying, triggers, mood, stress);
+    // Cap AI-inferred severity at 3 without an explicit current-danger signal,
+    // so a Carrying tag alone produces grounding and coping steps instead.
+    const cls = deterministicRisk ? rawCls : { ...rawCls, severity: Math.min(rawCls.severity, 3) };
 
     if (cls.severity >= 4) {
       const safetyRows = safetyPlan(user.id, today, cls.title);

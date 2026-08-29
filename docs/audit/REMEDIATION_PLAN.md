@@ -1,0 +1,34 @@
+# Remediation plan
+
+Phase 1 — Global copy and identity (in progress)
+Files: landing editorial components, en/landing.json, Trust.tsx, SecurityPrivacy.tsx,
+dashboard/IntelligenceCard.tsx, TrackRecommendations.tsx, new OfficialTheralink.tsx, App.tsx,
+Footer.tsx. No migrations. Rollback: revert commits.
+
+Phase 2 — Crisis support
+New `src/components/crisis/CrisisSupport.tsx` + `src/config/crisisResources.ts`, country preference
+column on `user_preferences` (additive, nullable). Replace hard-coded UK blocks. Safeguarding writes
+move behind an authenticated edge function and a SAFEGUARDING_APPROVED flag. Tests for country
+selection, links, fallbacks and permissions.
+
+Phase 3 — AI consent
+Migration: `ai_preferences` table (owner-only RLS, grants for authenticated + service_role), plus an
+`ai_activity` metadata table. Consent sheet component, server-side consent checks in every AI edge
+function, one shared model-config module, `/ai-activity` page, AI Transparency rewrite.
+
+Phase 4 — Security
+RLS inventory and fixes, pgTAP tests, edge-function auth/validation/rate limits, MFA (TOTP, AAL2 for
+therapists), storage policy tightening, log redaction, audit events, security headers in
+`public/_headers`, `/security-reporting`, `public/.well-known/security.txt`.
+
+Phase 5 — Trust Centre and legal
+Global-first restructure with regional sections, page metadata (owner, verified, review, history),
+DPA relabelled UK/EEA, private drafts in `docs/legal-drafts/`, verified subprocessor table, Clinical
+Evidence separation.
+
+Phase 6 — QA and release
+Unit/integration/e2e/RLS tests, WCAG 2.2 AA pass, security and dependency scans, SEO and structured
+data, release evidence pack.
+
+Rollback for every phase: migrations are additive and reversible; copy changes are revertible per
+file; feature flags gate safeguarding and AI behaviour changes.
