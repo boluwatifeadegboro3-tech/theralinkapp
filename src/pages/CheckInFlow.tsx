@@ -420,6 +420,24 @@ export default function CheckInFlow() {
   const path = flowPath ?? computedPath;
   const wordChoices = useMemo(() => moodWordsFor(analysis), [analysis]);
 
+  // Plain-language summary of what this check-in recorded, shown on the result.
+  const noticedSummary = useMemo(() => {
+    const out: { label: string; value: string }[] = [];
+    const wellbeingWords = ['Really struggling', 'Struggling', 'Okay', 'Pretty good', 'Good'];
+    const stressWords = ['Not at all', 'A little', 'Moderate', 'High', 'Very high'];
+    if (wellbeing !== null) out.push({ label: 'Overall', value: wellbeingWords[wellbeing - 1] ?? '—' });
+    if (allMoods.length) out.push({ label: 'Feelings', value: allMoods.join(', ') });
+    if (stress !== null) out.push({ label: 'Stress', value: stressWords[stress - 1] ?? '—' });
+    if (energy !== null) out.push({ label: 'Energy', value: energy <= 2 ? 'Low' : energy === 3 ? 'Medium' : 'High' });
+    if (sleep !== null) out.push({ label: 'Sleep', value: sleep <= 2 ? 'Poor' : sleep === 3 ? 'Okay' : 'Well' });
+    if (manageability) out.push({ label: 'Manageability', value: manageability });
+    if (duration) out.push({ label: 'Going on for', value: duration });
+    if (contextAnswer) out.push({ label: "What's affecting you", value: contextAnswer });
+    if (wouldHelp) out.push({ label: 'What might help', value: wouldHelp });
+    return out;
+  }, [wellbeing, allMoods, stress, energy, sleep, manageability, duration, contextAnswer, wouldHelp]);
+
+
 
 
   // Save check-in (when reaching step 5)
