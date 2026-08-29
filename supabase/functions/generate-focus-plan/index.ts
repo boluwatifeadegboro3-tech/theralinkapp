@@ -468,7 +468,7 @@ Reply with ONLY JSON: {"concerns": [{"label": string, "categories": string[], "t
 Rules:
 - Identify each separate concern. If they mention work anxiety, exhaustion and relationship stress, that is THREE concerns, not one.
 - NEVER drop, merge or collapse a concern unless it is clearly insignificant. Do not summarise several concerns into one broader theme.
-- Maximum 4 concerns. If there are more, keep the 4 most urgent and intense.
+- Maximum 6 concerns. If there are more, keep the 6 most urgent and intense.
 - label: 1-4 plain English words, lower case, and it MUST reuse the person's own wording. Never substitute a different problem (e.g. never label trauma as "insomnia").
 - categories: pick from this list only: ${categories.join(", ")}.
 - triggers: short snake_case signal words, e.g. anxiety, burnout, low_mood, sleep, trauma, relationship_stress, work_stress, grief, loneliness, overwhelm.
@@ -505,7 +505,7 @@ Rules:
         triggers: Array.isArray(c?.triggers) ? c.triggers.map((v: unknown) => String(v).toLowerCase()) : [],
         urgency: Number.isFinite(Number(c?.urgency)) ? Math.min(5, Math.max(1, Math.round(Number(c.urgency)))) : 3,
       });
-      if (out.length >= 4) break;
+      if (out.length >= MAX_CONCERNS) break;
     }
     const sorted = out.length ? out.sort((a, b) => b.urgency - a.urgency) : heuristic;
     return groundConcernLabels(sorted, text, carrying);
