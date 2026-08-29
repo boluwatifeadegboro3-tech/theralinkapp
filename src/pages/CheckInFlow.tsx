@@ -263,9 +263,10 @@ async function transcribeAudio(blob: Blob): Promise<string | null> {
 // =========================================================================
 // Main page
 // =========================================================================
-// 0 opening · 1 feeling words · 5 vitals · 6 what's taking up space
-// 2 body · 3 sentence stem · 4 closing reflection
-type StepIdx = 0 | 1 | 2 | 3 | 4 | 5 | 6;
+// 0 opening · 1 feeling words · 5 vitals (wellbeing/energy/stress/sleep)
+// 6 what's taking up space · 7 duration + manageability · 8 what would help
+// 2 body · 3 sentence stem · 4 result ("Here's what we noticed")
+type StepIdx = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
 
 const CONTEXT_OPTIONS_HARD = [
   'Something that happened',
@@ -283,6 +284,19 @@ const CONTEXT_OPTIONS_GOOD = [
   'Work went well',
   "I'm not sure",
 ];
+
+const DURATION_OPTIONS = ['Just today', 'A few days', 'A couple of weeks', 'Longer than that'];
+const MANAGEABILITY_OPTIONS = ['Not manageable', 'Hard to manage', 'Manageable', 'Fine right now'];
+const HELP_OPTIONS = [
+  'Something to calm me down',
+  'Help thinking it through',
+  'A small step I can do',
+  'To feel less alone',
+  'Rest, nothing demanding',
+  "I don't know yet",
+];
+const NONE_FEELING = 'None of these feel right';
+
 
 export default function CheckInFlow() {
   usePageMeta(PAGE_META.checkIn);
