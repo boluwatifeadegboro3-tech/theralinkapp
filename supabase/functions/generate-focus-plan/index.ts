@@ -599,7 +599,7 @@ async function writeReasons(
   if (!key) return {};
   const system = `You explain why each suggested action fits this person's situation. Reply with ONLY JSON:
 {"reasons": {"<slot>": "<one sentence>"}}
-Rules: one short sentence per slot, plain English, starts with "This", warm and specific to their situation, never diagnose, no emojis.`;
+Rules: one short sentence per slot, plain English, starts with "This", written in the second person ("you", "your"). Never use he/she/they or "the client". Never restate a diagnosis or label back at them. Warm and specific, never diagnose, no emojis.`;
   try {
     const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -875,16 +875,19 @@ Deno.serve(async (req) => {
 
       // Relevance floor: the step must actually relate to the concern it is
       // paired with. If nothing in the pool matches, prefer a grounding or
-      // coping action over an unrelated library item.
+      // coping action over an unrelated library item — and mark it as a
+      // general step so we never claim a link that isn't there.
       let action = scored[0]?.a;
+      let matchedConcern = false;
+      const isConcernMatch = (a: LibraryAction, c: Concern) =>
+        a.triggers.some((t) => c.triggers.includes(t)) || c.categories.includes(a.category);
+
       if (concern && scored.length > 0) {
-        const relevant = scored.find((x) =>
-          x.a.triggers.some((t) => concern.triggers.includes(t)) ||
-          concern.categories.includes(x.a.category) ||
-          x.a.triggers.some((t) => triggers.includes(t)),
-        );
-        if (relevant) action = relevant.a;
-        else {
+        const relevant = scored.find((x) => isConcernMatch(x.a, concern));
+        if (relevant) {
+          action = relevant.a;
+          matchedConcern = true;
+        } else {
           const steady = scored.find((x) => GROUNDING_RE.test(`${x.a.title} ${x.a.body} ${x.a.category}`));
           if (steady) action = steady.a;
         }
@@ -896,24 +899,34 @@ Deno.serve(async (req) => {
           x.a.triggers.some((t) => t === "trauma" || t === "panic") ||
           GROUNDING_RE.test(`${x.a.title} ${x.a.body} ${x.a.category}`),
         );
-        if (steady) action = steady.a;
+        if (steady) {
+          action = steady.a;
+          matchedConcern = !!concern && isConcernMatch(steady.a, concern);
+        }
       }
       if (action) {
-        chosen.set(slot, { action, concern });
+        chosen.set(slot, { action, concern: matchedConcern ? concern : null });
         dayPickIds.add(action.id);
       }
     });
 
 
 
+
+
     const reasonFor = (a: LibraryAction, concern: Concern | null) => {
-      if (concern) return `This is for the ${concern.label} you mentioned.`;
+      if (concern) return `This is here for the ${concern.label} you told us about.`;
       const matched = a.triggers.find((t) => triggers.includes(t));
       if (matched) return `This is suggested for ${matched.replace(/_/g, " ")}.`;
       if (stress !== null && stress >= 7) return "This can take some pressure off a high-stress day.";
       if (mood !== null && mood <= 4) return "This is a gentle step while your mood is low.";
       return "This is a small step that tends to help most days.";
     };
+
+    // Any reason that slips into third person ("she", "his", "the client") is
+    // discarded — every explanation must speak directly to the person.
+    const THIRD_PERSON = /\b(he|she|him|her|hers|his|they|them|their|the (client|user|person))\b/i;
+
 
     const picked = slotList
       .filter((slot) => chosen.has(slot))
@@ -942,7 +955,10 @@ Deno.serve(async (req) => {
         title: a.title,
         body: a.body,
         category: a.category,
-        reason: aiReasons[slot] || reasonFor(a, entry.concern),
+        reason: (aiReasons[slot] && !THIRD_PERSON.test(aiReasons[slot]))
+          ? aiReasons[slot]
+          : reasonFor(a, entry.concern),
+
         route: a.route,
         status: "pending",
         severity: cls.severity,
