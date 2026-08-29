@@ -1,4 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { requireAiConsent, getAiConsent, consentAllows } from "../_shared/ai-consent.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { verifyJwt } from "../_shared/auth.ts";
@@ -170,7 +171,10 @@ serve(async (req) => {
 
     // Fetch comprehensive user context using service role
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
-    
+
+    const spiralDenied = await requireAiConsent(supabase, authUser.id, "ai", corsHeaders);
+    if (spiralDenied) return spiralDenied;
+
     let userContext = "";
     let nickname = "";
     let supportPreference = "balanced";
