@@ -1,5 +1,6 @@
 
 import { verifyJwt } from "../_shared/auth.ts";// generate-therapist-summary
+import { requireAiConsent } from "../_shared/ai-consent.ts";
 // Called by therapist client-detail view. Produces an evidence-backed summary
 // of a client for the therapist to review before a session. Cached per client
 // per day via pre_session_digests table when available; otherwise returns
