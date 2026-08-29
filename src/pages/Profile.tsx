@@ -459,7 +459,10 @@ export default function Profile() {
                   title={t('settings:privacy.title', 'Privacy & Data')}
                   icon={<Shield className="h-5 w-5 text-primary" />}
                 >
-                  <PrivacySettings userId={user.id} userEmail={profile.email} />
+                  <div className="space-y-6">
+                    <AiConsentSettings />
+                    <PrivacySettings userId={user.id} userEmail={profile.email} />
+                  </div>
                 </CollapsibleSection>
 
                 {/* Security. always visible */}
