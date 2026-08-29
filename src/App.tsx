@@ -35,6 +35,7 @@ const Activity = lazy(() => import("./pages/Activity"));
 const Timeline = lazy(() => import("./pages/Timeline"));
 const WellbeingDimensionDetail = lazy(() => import("./pages/WellbeingDimensionDetail"));
 const WellbeingAreaDetail = lazy(() => import("./pages/WellbeingAreaDetail"));
+const Insights = lazy(() => import("./pages/Insights"));
 
 const EmergencyCalm = lazy(() => import("./pages/EmergencyCalm"));
 const MomentSpiralling = lazy(() => import("./pages/moments/Spiralling"));
@@ -260,6 +261,7 @@ const router = createBrowserRouter(
         { path: "/activity", element: <Activity /> },
         { path: "/progress", element: <Progress /> },
         { path: "/progress/area/:key", element: <WellbeingAreaDetail /> },
+        { path: "/insights", element: <Insights /> },
         { path: "/timeline", element: <Timeline /> },
         { path: "/wellbeing/:dimension", element: <WellbeingDimensionDetail /> },
         { path: "/unsubscribe", element: <Unsubscribe /> },

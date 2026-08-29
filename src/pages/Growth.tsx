@@ -168,6 +168,20 @@ export default function Growth() {
 
               <WellbeingAreasSection />
 
+              <a
+                href="/insights"
+                className="block rounded-2xl p-4"
+                style={{ ...CARD }}
+              >
+                <p className="text-[14.5px] font-semibold" style={{ color: INK }}>
+                  Your insights
+                </p>
+                <p className="text-[13px] mt-1" style={{ color: INK_SOFT }}>
+                  Patterns we have noticed in your check-ins — what tends to show up together.
+                </p>
+              </a>
+
+
               {/* 5: the story, month by month */}
               <JourneyMonths events={data.events} />
 
