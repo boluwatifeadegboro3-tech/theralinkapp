@@ -39,3 +39,16 @@ file; feature flags gate safeguarding and AI behaviour changes.
 - Phase 4 PARTIAL: leaked-password protection + require-current-password enabled; `get_ai_consent` execute revoked from anon/public. Remaining: broad SECURITY DEFINER execute review (106/111 pre-existing findings), storage policy review, external pentest (founder action).
 - Phase 5 PARTIAL: data residency, GDPR rights, breach-notification and AI training copy de-UK-ified and made evidence-bounded; AI transparency now states safeguarding automation is OFF. Remaining: legal counsel review, provider contract evidence.
 - Phase 6 PARTIAL: typecheck clean; public routes render with no page errors. Remaining: authenticated end-to-end QA, accessibility audit, staging sign-off.
+
+## Final hardening pass (Phase 4 close-out)
+
+Database linter findings reduced 224 -> 82 via reversible grant-only migrations:
+- pgmq wrapper functions pinned to `search_path = public, pgmq, pg_temp`.
+- EXECUTE revoked from `anon`/`PUBLIC` on all SECURITY DEFINER functions except a 9-function pre-auth allowlist (account lookup, invite validation, signup attribution, public therapist directory + ratings/reviews).
+- EXECUTE revoked from `anon`/`authenticated` on all SECURITY DEFINER trigger functions.
+- EXECUTE revoked from `authenticated` on SECURITY DEFINER functions never called by the app or edge functions; `service_role` retained.
+- Auth: leaked-password protection (HIBP) on, current password required for password change, anonymous sign-ups off.
+
+Remaining 82 findings are documented as accepted in security memory (app RPC surface with internal auth checks, intentional public directory RPCs, platform-owned extension/function).
+
+Rollback: each migration is grant-only; re-granting EXECUTE restores prior behaviour.
