@@ -775,18 +775,23 @@ Deno.serve(async (req) => {
     const concerns = await extractConcerns(situationText, carrying, triggers, allCategories, mood, stress);
     const acknowledgement = buildAcknowledgement(concerns);
 
-    // Slot order to fill, most urgent concern first.
-    const assignment: Concern[] = [];
-    if (concerns.length > 0) {
-      for (let i = 0; i < SLOTS.length; i++) assignment.push(concerns[i % concerns.length]);
+    // One action per selected concern, most urgent first. Plans with more
+    // concerns than named slots spill into numbered extra slots — nothing the
+    // user told us about gets dropped just because the plan hit four items.
+    const slotList: Slot[] = [...SLOTS];
+    for (let i = SLOTS.length; i < Math.min(concerns.length, MAX_ACTIONS); i++) {
+      slotList.push(`extra_${i - SLOTS.length + 1}` as Slot);
     }
 
-    const chosen: Record<Slot, { action: LibraryAction; concern: Concern | null } | null> = {
-      right_now: null, later_today: null, this_afternoon: null, tonight: null,
-    };
+    const assignment: Concern[] = [];
+    if (concerns.length > 0) {
+      for (let i = 0; i < slotList.length; i++) assignment.push(concerns[i % concerns.length]);
+    }
+
+    const chosen = new Map<Slot, { action: LibraryAction; concern: Concern | null }>();
     const dayPickIds = new Set<string>();
 
-    SLOTS.forEach((slot, idx) => {
+    slotList.forEach((slot, idx) => {
       const concern = assignment[idx] ?? null;
       const concernSignals: Signals = concern
         ? {
