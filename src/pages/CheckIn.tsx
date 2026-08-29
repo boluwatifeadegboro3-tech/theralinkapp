@@ -305,12 +305,13 @@ export default function CheckIn() {
       if (error) throw error;
 
       if (riskTerms.length > 0) {
-        await supabase.from('risk_flags').insert({
-          user_id: user.id,
-          reason: 'Crisis language in check in: ' + riskTerms.join(', '),
-          resolved: false,
-          checkin_id: inserted?.id ?? null,
-        } as any);
+        // Display-only unless safeguarding is enabled server-side. The client
+        // never writes risk flags directly and never promises therapist action.
+        supabase.functions
+          .invoke('record-safeguarding-signal', {
+            body: { terms: riskTerms, checkin_id: inserted?.id ?? null },
+          })
+          .catch(() => {});
       }
 
       // Signal any listening dashboards (Today's Focus) that a new check-in
