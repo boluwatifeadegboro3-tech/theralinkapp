@@ -875,16 +875,19 @@ Deno.serve(async (req) => {
 
       // Relevance floor: the step must actually relate to the concern it is
       // paired with. If nothing in the pool matches, prefer a grounding or
-      // coping action over an unrelated library item.
+      // coping action over an unrelated library item — and mark it as a
+      // general step so we never claim a link that isn't there.
       let action = scored[0]?.a;
+      let matchedConcern = false;
+      const isConcernMatch = (a: LibraryAction, c: Concern) =>
+        a.triggers.some((t) => c.triggers.includes(t)) || c.categories.includes(a.category);
+
       if (concern && scored.length > 0) {
-        const relevant = scored.find((x) =>
-          x.a.triggers.some((t) => concern.triggers.includes(t)) ||
-          concern.categories.includes(x.a.category) ||
-          x.a.triggers.some((t) => triggers.includes(t)),
-        );
-        if (relevant) action = relevant.a;
-        else {
+        const relevant = scored.find((x) => isConcernMatch(x.a, concern));
+        if (relevant) {
+          action = relevant.a;
+          matchedConcern = true;
+        } else {
           const steady = scored.find((x) => GROUNDING_RE.test(`${x.a.title} ${x.a.body} ${x.a.category}`));
           if (steady) action = steady.a;
         }
@@ -896,13 +899,18 @@ Deno.serve(async (req) => {
           x.a.triggers.some((t) => t === "trauma" || t === "panic") ||
           GROUNDING_RE.test(`${x.a.title} ${x.a.body} ${x.a.category}`),
         );
-        if (steady) action = steady.a;
+        if (steady) {
+          action = steady.a;
+          matchedConcern = !!concern && isConcernMatch(steady.a, concern);
+        }
       }
       if (action) {
-        chosen.set(slot, { action, concern });
+        chosen.set(slot, { action, concern: matchedConcern ? concern : null });
         dayPickIds.add(action.id);
       }
     });
+
+
 
 
 
