@@ -12,6 +12,8 @@ import { useFocusActionPlan, type FocusSlot, type FocusRecommendation } from '@/
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { toast } from '@/hooks/use-toast';
 import { FeatureExplainer } from '@/components/layout/FeatureExplainer';
+import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
+
 
 
 const COMPLETED_COPY = "You've done today's plan. See you tomorrow.";
