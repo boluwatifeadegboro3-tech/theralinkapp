@@ -764,6 +764,8 @@ export default function CheckInFlow() {
                   loading={reflectionLoading}
                   plan={nextPlan}
                   personalizing={planPersonalizing}
+                  noticed={noticedSummary}
+
                   completedStepIds={completedStepIds}
                   onPickStep={(step) => {
                     if (savedRowId) setCheckInReturn(savedRowId, step.id);
