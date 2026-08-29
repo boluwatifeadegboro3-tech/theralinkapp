@@ -784,15 +784,24 @@ Deno.serve(async (req) => {
 
     // Recently shown ids (14 days) for novelty
     const fourteenAgo = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10);
+    const threeAgo = new Date(Date.now() - 3 * 86400000).toISOString().slice(0, 10);
     const { data: recent } = await admin
       .from("focus_recommendations")
       .select("action_id, status, category, focus_date")
       .eq("user_id", user.id)
       .gte("focus_date", fourteenAgo);
     const seenIds = new Set<string>();
+    const blockedIds = new Set<string>();
     const skipCountByCat = new Map<string, number>();
     for (const r of (recent as any[]) ?? []) {
-      if (r.action_id) seenIds.add(r.action_id);
+      if (r.action_id) {
+        seenIds.add(r.action_id);
+        // A forced refresh must never return the plan the user just saw, and
+        // nothing from the last three days should come back either.
+        if (r.focus_date >= threeAgo || (force && r.focus_date === today)) {
+          blockedIds.add(r.action_id);
+        }
+      }
       if (r.status === "skipped" && r.category) {
         skipCountByCat.set(r.category, (skipCountByCat.get(r.category) ?? 0) + 1);
       }
@@ -802,7 +811,7 @@ Deno.serve(async (req) => {
 
     // Extract every distinct concern, rank them, then blend the plan so each
     // concern is addressed at least once before any concern gets a second slot.
-    const concerns = await extractConcerns(situationText, carrying, triggers, allCategories, mood, stress);
+    const concerns = await extractConcerns(situationText, concernSources, triggers, allCategories, mood, stress);
     const acknowledgement = buildAcknowledgement(concerns);
 
     // One action per selected concern, most urgent first. Plans with more
@@ -821,6 +830,8 @@ Deno.serve(async (req) => {
     const chosen = new Map<Slot, { action: LibraryAction; concern: Concern | null }>();
     const dayPickIds = new Set<string>();
 
+    const GROUNDING_RE = /ground|breath|calm|safe|soothe|steady|slow down|body scan|journal|write|reach out|text|call someone/i;
+
     slotList.forEach((slot, idx) => {
       const concern = assignment[idx] ?? null;
       const concernSignals: Signals = concern
@@ -834,9 +845,20 @@ Deno.serve(async (req) => {
       // declares (or "any"). Falls back to band-agnostic actions, and only
       // then to the whole library, so a plan is never short.
       const bands = pickSlotBands(slot);
-      const inBand = library.filter((a) => !dayPickIds.has(a.id) && a.time_bands.some((b) => bands.includes(b)));
-      const anyBand = library.filter((a) => !dayPickIds.has(a.id) && (a.time_bands.length === 0 || a.time_bands.includes("any")));
-      const basePool = inBand.length > 0 ? inBand : (anyBand.length > 0 ? anyBand : library.filter((a) => !dayPickIds.has(a.id)));
+      const available = (a: LibraryAction, strict: boolean) =>
+        !dayPickIds.has(a.id) && (!strict || !blockedIds.has(a.id));
+
+      const buildPool = (strict: boolean) => {
+        const inBand = library.filter((a) => available(a, strict) && a.time_bands.some((b) => bands.includes(b)));
+        if (inBand.length > 0) return inBand;
+        const anyBand = library.filter((a) => available(a, strict) && (a.time_bands.length === 0 || a.time_bands.includes("any")));
+        if (anyBand.length > 0) return anyBand;
+        return library.filter((a) => available(a, strict));
+      };
+
+      // Relax the hard exclusion only if the library genuinely runs out.
+      let basePool = buildPool(true);
+      if (basePool.length === 0) basePool = buildPool(false);
       // "tonight" is always evaluated as a night slot; other slots follow the
       // user's actual local hour so nothing daylight-only lands after dark.
       const slotHour = slot === "tonight" ? 22 : signals.hour;
@@ -845,13 +867,29 @@ Deno.serve(async (req) => {
         .map((a) => ({ a, score: scoreAction(a, concernSignals, slot, seenIds, skipCountByCat) }))
         .filter((x) => Number.isFinite(x.score))
         .sort((x, y) => y.score - x.score);
+
+      // Relevance floor: the step must actually relate to the concern it is
+      // paired with. If nothing in the pool matches, prefer a grounding or
+      // coping action over an unrelated library item.
+      let action = scored[0]?.a;
+      if (concern && scored.length > 0) {
+        const relevant = scored.find((x) =>
+          x.a.triggers.some((t) => concern.triggers.includes(t)) ||
+          concern.categories.includes(x.a.category) ||
+          x.a.triggers.some((t) => triggers.includes(t)),
+        );
+        if (relevant) action = relevant.a;
+        else {
+          const steady = scored.find((x) => GROUNDING_RE.test(`${x.a.title} ${x.a.body} ${x.a.category}`));
+          if (steady) action = steady.a;
+        }
+      }
       // High distress (severity 3): the first step must be a grounding or
       // safety action before anything else — stabilise first, then the rest.
-      let action = scored[0]?.a;
       if (idx === 0 && cls.severity === 3 && scored.length > 0) {
         const steady = scored.find((x) =>
           x.a.triggers.some((t) => t === "trauma" || t === "panic") ||
-          /ground|breath|calm|safe|soothe/i.test(`${x.a.title} ${x.a.body} ${x.a.category}`),
+          GROUNDING_RE.test(`${x.a.title} ${x.a.body} ${x.a.category}`),
         );
         if (steady) action = steady.a;
       }
@@ -860,6 +898,7 @@ Deno.serve(async (req) => {
         dayPickIds.add(action.id);
       }
     });
+
 
 
     const reasonFor = (a: LibraryAction, concern: Concern | null) => {
