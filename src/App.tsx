@@ -35,6 +35,7 @@ const Activity = lazy(() => import("./pages/Activity"));
 const Timeline = lazy(() => import("./pages/Timeline"));
 const WellbeingDimensionDetail = lazy(() => import("./pages/WellbeingDimensionDetail"));
 const WellbeingAreaDetail = lazy(() => import("./pages/WellbeingAreaDetail"));
+const Insights = lazy(() => import("./pages/Insights"));
 
 const EmergencyCalm = lazy(() => import("./pages/EmergencyCalm"));
 const MomentSpiralling = lazy(() => import("./pages/moments/Spiralling"));
