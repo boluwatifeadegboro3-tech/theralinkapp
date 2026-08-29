@@ -1,3 +1,4 @@
+import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
@@ -201,6 +202,9 @@ export default function JournalNewEntry() {
           </button>
         </div>
       </header>
+      <div className="w-full flex justify-center py-2">
+        <CrisisSupportLink />
+      </div>
 
       <main className="max-w-2xl mx-auto md:mx-0" style={{ padding: '24px 20px 0' }}>
         <p style={{ fontSize: 11, color: MUTED, letterSpacing: '0.08em', textTransform: 'uppercase', margin: 0 }}>

@@ -1,3 +1,4 @@
+import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Loader2 } from 'lucide-react';
@@ -93,6 +94,9 @@ export default function NotificationSettingsPage() {
         </h1>
         <p className="text-sm text-muted-foreground">Control the reminders, nudges, and emails Theralink sends you.</p>
       </header>
+      <div className="w-full flex justify-center py-2">
+        <CrisisSupportLink />
+      </div>
 
       {loading ? (
         <div className="flex items-center justify-center py-16">
