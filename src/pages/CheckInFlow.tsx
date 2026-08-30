@@ -160,10 +160,10 @@ function analyzeCheckInText(text: string): CheckInAnalysis {
   if (has(['hands', 'fingers', 'shaky'])) bodyZones.push('hands');
   if (has(['legs', 'feet', 'restless legs', 'walking'])) bodyZones.push('legs');
 
-  const cleanedMoods = unique(moodWords).filter((m) => MOOD_WORDS.includes(m)).slice(0, 2);
+  const cleanedMoods = unique(moodWords).filter((m) => MOOD_WORDS.includes(m)).slice(0, 6);
   return {
     moodWords: cleanedMoods,
-    bodyZones: unique(bodyZones).slice(0, 3),
+    bodyZones: unique(bodyZones).slice(0, 6),
     moodInt: text.trim() ? clampScore(moodInt) : null,
     stressInt: text.trim() ? clampScore(stressInt) : null,
     themes: unique(themes).slice(0, 4),
@@ -331,7 +331,7 @@ export default function CheckInFlow() {
   const [openingAnswer, setOpeningAnswer] = useState('');
   const [voiceUsed, setVoiceUsed] = useState(false);
   // Step 2
-  const [moods, setMoods] = useState<string[]>(prefillTags.slice(0, 2).map((t) => t.toLowerCase()));
+  const [moods, setMoods] = useState<string[]>(prefillTags.slice(0, 6).map((t) => t.toLowerCase()));
   const [moodCustom, setMoodCustom] = useState('');
   const [showCustomMood, setShowCustomMood] = useState(false);
   // Vitals (step 5) and context (step 6)
@@ -650,7 +650,7 @@ export default function CheckInFlow() {
         const nextAnalysis = analyzeCheckInText(openingAnswer);
         setAnalysis(nextAnalysis);
         if (moods.length === 0 && nextAnalysis.moodWords.length > 0) {
-          setMoods(nextAnalysis.moodWords.slice(0, 3));
+          setMoods(nextAnalysis.moodWords.slice(0, 6));
         }
         if (zones.length === 0 && nextAnalysis.bodyZones.length > 0) {
           setZones(nextAnalysis.bodyZones);
@@ -743,7 +743,8 @@ export default function CheckInFlow() {
                     if (w === NONE_FEELING) return prev.includes(w) ? [] : [NONE_FEELING];
                     const base = prev.filter((x) => x !== NONE_FEELING);
                     if (base.includes(w)) return base.filter((x) => x !== w);
-                    return base.length >= 3 ? [...base.slice(1), w] : [...base, w];
+                    // No cap: people can name everything they're carrying.
+                    return [...base, w];
                   })}
 
                   showCustom={showCustomMood}
