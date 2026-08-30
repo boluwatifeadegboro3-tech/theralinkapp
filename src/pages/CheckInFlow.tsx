@@ -6,6 +6,7 @@ import {
   clearCheckInReturn,
   getCompletedCheckInSteps,
   clearCompletedCheckInSteps,
+  markCheckInStepDone,
 } from '@/lib/checkin/planReturn';
 import { X, Mic, Square, ArrowRight, ArrowLeft } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -823,7 +824,13 @@ export default function CheckInFlow() {
                   completedStepIds={completedStepIds}
 
                   onPickStep={(step) => {
-                    if (savedRowId) setCheckInReturn(savedRowId, step.id);
+                    // Mark it done the moment it's opened, so coming back
+                    // always lands on the next step, never the same one.
+                    if (savedRowId) {
+                      setCheckInReturn(savedRowId, step.id);
+                      markCheckInStepDone(savedRowId, step.id);
+                      setCompletedStepIds((prev) => (prev.includes(step.id) ? prev : [...prev, step.id]));
+                    }
                     navigate(step.route);
                   }}
                   onTalkToThera={() => navigate(savedRowId ? `/thera?context=checkin:${savedRowId}` : '/thera')}
@@ -1600,7 +1607,9 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
           >
             {personalizing ? 'Shaping your next steps…' : (plan.theme || 'What might help next')}
           </p>
-          {plan.steps.map((s) => {
+          {[...plan.steps]
+            .sort((a, b) => Number(completedStepIds.includes(a.id)) - Number(completedStepIds.includes(b.id)))
+            .map((s) => {
             const done = completedStepIds.includes(s.id);
             return (
             <button
