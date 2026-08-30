@@ -705,6 +705,7 @@ Deno.serve(async (req) => {
       .from("check_ins")
       .select("mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, free_text, reflection_text, additional_notes, created_at")
       .eq("user_id", user.id)
+      .gte("created_at", `${today}T00:00:00.000Z`)
       .order("created_at", { ascending: false })
       .limit(1)
       .maybeSingle();
@@ -752,29 +753,32 @@ Deno.serve(async (req) => {
     let boostedCategories: string[] = [];
 
     // Analyze free-text "Something else" input via Lovable AI
-    const effectiveCustom = customText?.trim()
+    const currentSituationText = customText?.trim() || checkInText;
+    const effectiveCustom = currentSituationText
       ? customText.trim()
-      : checkInText || bodyCustomFocusAreas?.[0] || ((profile as any)?.custom_focus_areas?.[0] as string | undefined);
+      : bodyCustomFocusAreas?.[0] || ((profile as any)?.custom_focus_areas?.[0] as string | undefined);
     if (effectiveCustom && effectiveCustom.trim()) {
       const cls = await classifyCustomText(effectiveCustom, allCategories);
       for (const t of cls.inferred_tags) if (!triggers.includes(t)) triggers.unshift(t);
       boostedCategories = cls.categories;
     }
 
-    // Fallback triggers
-    if (triggers.length === 0) {
-      if (stress !== null && stress >= 7) triggers.push("stress", "overwhelm");
-      if (mood !== null && mood <= 4) triggers.push("low_mood");
-      if (sleep !== null && sleep <= 2) triggers.push("sleep");
-      if (energy !== null && energy <= 2) triggers.push("low_energy");
-      if (triggers.length === 0) triggers.push("stress");
-    }
+    // Numeric check-in signals supplement, rather than replace, written/tagged
+    // concerns so poor sleep or low energy are never lost in a multi-concern plan.
+    if (stress !== null && stress >= 7 && !triggers.includes("stress")) triggers.push("stress", "overwhelm");
+    if (mood !== null && mood <= 4 && !triggers.includes("low_mood")) triggers.push("low_mood");
+    if (sleep !== null && sleep <= 2 && !triggers.includes("sleep")) triggers.push("sleep");
+    if (energy !== null && energy <= 2 && !triggers.includes("low_energy")) triggers.push("low_energy");
+    if (triggers.length === 0) triggers.push("stress");
 
     // Classify how serious today is before choosing anything.
     // Immediate-safety plans require an EXPLICIT current-danger signal:
     // either the "I'm not safe right now" flag, or active-threat language in
     // what the person wrote today. Long-term "Carrying" tags never qualify.
-    const situationText = (effectiveCustom ?? "").trim();
+    // Only text actively supplied today may trigger the current-danger gate.
+    // Persistent profile focus areas and Carrying context inform relevance,
+    // but can never independently produce an acute-safety plan.
+    const situationText = currentSituationText.trim();
     const notSafeNow: boolean = body?.not_safe_now === true;
     const deterministicRisk = notSafeNow || keywordRisk(situationText);
     const rawCls = deterministicRisk
