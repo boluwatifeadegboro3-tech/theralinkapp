@@ -111,11 +111,11 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
 
           {/* CTA */}
           <div
-            className="ll-fade-up mb-4 flex flex-col items-start gap-4"
+            className="ll-fade-up mb-6 mt-2 flex flex-col items-start gap-5 md:gap-6"
             style={{ animationDelay: '0.45s' }}
             id="hero-cta"
           >
-            <Button asChild className="h-12 rounded-full px-7 text-[14px] font-medium hover:-translate-y-0.5 transition-all bg-foreground text-background hover:bg-foreground/90">
+            <Button asChild className="mb-1 h-12 rounded-full px-7 text-[14px] font-medium hover:-translate-y-0.5 transition-all bg-foreground text-background hover:bg-foreground/90">
               <Link
                 to="/auth?mode=signup"
                 onClick={() => {
@@ -159,7 +159,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
           </div>
 
           <p
-            className="text-[12px] ll-fade-up"
+            className="text-[12px] ll-fade-up mt-2"
             style={{ color: 'var(--ll-ink-muted)', animationDelay: '0.55s' }}
           >
             {audience === 'therapist'
