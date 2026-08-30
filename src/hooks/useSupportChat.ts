@@ -444,9 +444,10 @@ export function useSupportChat() {
 
 
       // Fire-and-forget memory extraction on the user's turn.
-      void import('@/lib/memory').then(({ rememberFromText }) =>
-        rememberFromText({ text: input.trim(), source_type: 'thera_chat' })
-      );
+      void import('@/lib/memory')
+        .then(({ rememberFromText }) => rememberFromText({ text: input.trim(), source_type: 'thera_chat' }))
+        .catch(() => {/* silent: never surfaces to the person chatting */});
+
 
 
       const resp = await streamPromise;
@@ -596,18 +597,27 @@ export function useSupportChat() {
 
       console.error("Chat error:", error);
 
-      const errorMessage = error instanceof Error ? error.message : t('messages.unknownError', 'Something went wrong');
+      // If Thera's reply already arrived, a late socket/background failure is
+      // not something the person needs to see. Only speak up when nothing came.
+      if (receivedAnyChunk || assistantContent) {
+        return;
+      }
+
+      const rawMessage = error instanceof Error ? error.message : '';
+      const isNetworkNoise = /load failed|failed to fetch|network|networkerror/i.test(rawMessage);
+      const description = !rawMessage || isNetworkNoise
+        ? t('messages.retryHint', 'That message did not go through. Please try again.')
+        : rawMessage;
 
       toast({
         variant: "destructive",
         title: t('messages.connectionIssue', 'Connection issue'),
-        description: errorMessage
+        description,
       });
 
-      // Remove the user message if we failed completely
-      if (!assistantContent) {
-        setMessages(prev => prev.slice(0, -1));
-      }
+      // Remove the user message since nothing came back.
+      setMessages(prev => prev.slice(0, -1));
+
     } finally {
       clearWatchdog();
       setIsLoading(false);

@@ -214,38 +214,10 @@ export function QuickCheckInCard() {
   }
 
   if (saved) {
-    const face = todayMood != null
-      ? FACES.reduce((best, f) => (Math.abs(f.mood - todayMood) < Math.abs(best.mood - todayMood) ? f : best), FACES[0])
-      : null;
-    const shown = todayTags
-      .filter((t) => t !== 'nothing_specific')
-      .map((t) => t.replace(/_/g, ' '))
-      .slice(0, 4);
-    return (
-      <section className="rounded-2xl p-5 bg-card border border-card-border">
-        <div className="flex items-start gap-3">
-          {face && <span className="text-2xl leading-none" aria-hidden>{face.emoji}</span>}
-          <div className="min-w-0">
-            <p className="text-[14px] font-medium" style={{ color: INK }}>
-              Logged for today{face ? ` · ${face.label}` : ''}.
-            </p>
-            {shown.length > 0 && (
-              <p className="mt-0.5 text-[12.5px] capitalize" style={{ color: INK_SOFT }}>
-                {shown.join(' · ')}
-              </p>
-            )}
-            <button
-              onClick={() => navigate(todayId ? `/check-in?entry=${todayId}` : '/check-in')}
-              className="mt-1.5 text-[12.5px] underline"
-              style={{ color: FOREST }}
-            >
-              Add more detail
-            </button>
-          </div>
-        </div>
-      </section>
-    );
+    // Once today's check-in exists, the dashboard moves on: nothing renders here.
+    return null;
   }
+
 
   return (
     <section className="rounded-2xl p-5 bg-card border border-card-border">

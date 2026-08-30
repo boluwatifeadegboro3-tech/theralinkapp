@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { format } from 'date-fns';
-import { ArrowDownRight, ArrowUpRight, Minus, Lock, Sparkles, ChevronDown } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Minus, Lock, Sparkles, ChevronDown, Lightbulb, Target, LifeBuoy, NotebookPen } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { NextSessionPill } from '@/components/client';
@@ -171,41 +171,56 @@ export default function Growth() {
                 hasEnough={data.hasEnough}
               />
 
-              <a
-                href="/insights"
-                className="block rounded-2xl p-4"
-                style={{ ...CARD }}
-              >
-                <p className="text-[14.5px] font-semibold" style={{ color: INK }}>
-                  What may be influencing it
-                </p>
-                <p className="text-[13px] mt-1" style={{ color: INK_SOFT }}>
-                  See which feelings, situations, and habits tend to show up together in your check-ins.
-                </p>
-              </a>
 
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wider mb-2" style={{ color: MUTED }}>Each part of your wellbeing</p>
                 <WellbeingAreasSection />
               </div>
 
-              <a href="/focus/goal" className="block rounded-2xl p-4" style={{ ...CARD }}>
-                <p className="text-[14.5px] font-semibold" style={{ color: INK }}>
-                  Your focus
-                </p>
-                <p className="text-[13px] mt-1" style={{ color: INK_SOFT }}>
-                  Pick one area to work on, with a starting point and a timeframe.
-                </p>
-              </a>
+              <div className="grid grid-cols-2 gap-3">
+                {[
+                  {
+                    href: '/insights',
+                    Icon: Lightbulb,
+                    title: 'What may be influencing it',
+                    desc: 'Feelings, situations, and habits that show up together.',
+                  },
+                  {
+                    href: '/focus/goal',
+                    Icon: Target,
+                    title: 'Your focus',
+                    desc: 'One area to work on, with a starting point.',
+                  },
+                  {
+                    href: '/support',
+                    Icon: LifeBuoy,
+                    title: 'Support',
+                    desc: 'What to do right now, and urgent help.',
+                  },
+                  {
+                    href: '/check-in',
+                    Icon: NotebookPen,
+                    title: 'Check in',
+                    desc: 'Add today to your record.',
+                  },
+                ].map(({ href, Icon, title, desc }) => (
+                  <a key={href} href={href} className="block rounded-2xl p-4" style={{ ...CARD }}>
+                    <span
+                      className="flex h-9 w-9 items-center justify-center rounded-full mb-3"
+                      style={{ background: CREAM }}
+                    >
+                      <Icon className="h-4 w-4" style={{ color: FOREST_DEEP }} />
+                    </span>
+                    <p className="text-[15px] font-semibold leading-tight" style={{ color: INK }}>
+                      {title}
+                    </p>
+                    <p className="text-[13px] mt-1 leading-snug" style={{ color: INK_SOFT }}>
+                      {desc}
+                    </p>
+                  </a>
+                ))}
+              </div>
 
-              <a href="/support" className="block rounded-2xl p-4" style={{ ...CARD }}>
-                <p className="text-[14.5px] font-semibold" style={{ color: INK }}>
-                  Support
-                </p>
-                <p className="text-[13px] mt-1" style={{ color: INK_SOFT }}>
-                  What you can do right now, working with a therapist, and urgent help.
-                </p>
-              </a>
 
 
 
