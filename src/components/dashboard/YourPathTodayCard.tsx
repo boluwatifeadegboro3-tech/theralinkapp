@@ -379,7 +379,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
             <FeatureExplainer
               title="Today's Focus"
               what="Your personalised plan for today."
-              does="Four small actions: right now, later today, this afternoon and tonight."
+              does="A short list of steps shaped around what you're carrying today, mixing real life and Theralink tools."
               when="Open it each morning and tick actions off."
             />
           </div>
