@@ -1193,7 +1193,7 @@ Deno.serve(async (req) => {
         .eq("user_id", user.id)
         .eq("focus_date", today);
       const staleIds = ((todayRows as any[]) ?? [])
-        .filter((r) => String(r.slot).startsWith("extra_") && !keptSlots.has(r.slot))
+        .filter((r) => !keptSlots.has(r.slot))
         .map((r) => r.id);
       if (staleIds.length > 0) {
         await admin.from("focus_recommendations").delete().in("id", staleIds);
