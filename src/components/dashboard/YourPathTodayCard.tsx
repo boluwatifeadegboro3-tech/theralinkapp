@@ -512,14 +512,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     {r.body && !done && (
                       <p className="text-[12.5px] mt-0.5 text-foreground/75 leading-snug">{r.body}</p>
                     )}
-                    {r.concern && !done && (
-                      <span
-                        className="inline-flex items-center rounded-full px-2 py-0.5 text-[10.5px] mt-1.5"
-                        style={{ background: 'rgba(74,124,106,0.12)', color: '#1e3a2f' }}
-                      >
-                        for {r.concern}
-                      </span>
-                    )}
+
+
                     {r.reason && !done && (
                       <p className="text-[11.5px] mt-1 italic leading-snug text-muted-foreground">{r.reason}</p>
                     )}
