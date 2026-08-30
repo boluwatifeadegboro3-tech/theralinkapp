@@ -6,6 +6,7 @@ import {
   clearCheckInReturn,
   getCompletedCheckInSteps,
   clearCompletedCheckInSteps,
+  markCheckInStepDone,
 } from '@/lib/checkin/planReturn';
 import { X, Mic, Square, ArrowRight, ArrowLeft } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
