@@ -1607,7 +1607,9 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
           >
             {personalizing ? 'Shaping your next steps…' : (plan.theme || 'What might help next')}
           </p>
-          {plan.steps.map((s) => {
+          {[...plan.steps]
+            .sort((a, b) => Number(completedStepIds.includes(a.id)) - Number(completedStepIds.includes(b.id)))
+            .map((s) => {
             const done = completedStepIds.includes(s.id);
             return (
             <button
