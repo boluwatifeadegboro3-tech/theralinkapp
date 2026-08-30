@@ -1065,45 +1065,113 @@ Deno.serve(async (req) => {
     const THIRD_PERSON = /\b(he|she|him|her|hers|his|they|them|their|the (client|user|person))\b/i;
 
 
-    const picked = slotList
-      .filter((slot) => chosen.has(slot))
-      .map((slot) => ({
-        slot,
-        title: chosen.get(slot)!.action.title,
-        body: chosen.get(slot)!.action.body,
-        concern: chosen.get(slot)!.concern?.label ?? null,
-      }));
-    const aiReasons = await writeReasons(
-      picked,
-      `Carrying: ${carrying.join(", ") || "none"}. Separate concerns: ${concerns.map((c) => c.label).join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10, sleep ${sleep ?? "?"} /5, energy ${energy ?? "?"} /5. The person wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4. Speak directly to the person using 'you'. Each action must stay tied to the concern named alongside it. Never diagnose, invent context, or imply the other concerns do not matter.`,
-      buildTonePrompt(profile as any),
-    );
+    // AI composer runs first: it authors today's plan from what the person
+    // actually wrote, reusing library actions where they fit and adding
+    // real-life, time-conscious steps of its own. The scored library plan
+    // below stays as the fallback whenever the composer returns nothing.
+    const candidatePool = Array.from(
+      new Map(
+        [
+          ...slotList.map((s) => chosen.get(s)?.action).filter(Boolean) as LibraryAction[],
+          ...library,
+        ].map((a) => [a.id, a]),
+      ).values(),
+    )
+      .slice(0, 60)
+      .map((a) => ({ id: a.id, title: a.title, body: a.body, category: a.category, route: a.route }));
+
+    const feelingSameOrWorse =
+      (mood !== null && mood <= 5) ||
+      (stress !== null && stress >= 6) ||
+      /same|no better|worse|still (feel|feeling)|not helping/i.test(situationText);
+
+    const composed = cls.severity >= 4
+      ? []
+      : await composePlanActions({
+          situationText,
+          carrying,
+          concerns,
+          candidates: candidatePool,
+          mood,
+          stress,
+          sleep,
+          energy,
+          hour: signals.hour,
+          feelingSameOrWorse,
+          tonePrompt: buildTonePrompt(profile as any),
+        });
+
+    const planContext = `Carrying: ${carrying.join(", ") || "none"}. Separate concerns: ${concerns.map((c) => c.label).join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10, sleep ${sleep ?? "?"} /5, energy ${energy ?? "?"} /5. The person wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4. Speak directly to the person using 'you'. Each action must stay tied to the concern named alongside it. Never diagnose, invent context, or imply the other concerns do not matter.`;
 
     const rows: any[] = [];
-    for (const slot of slotList) {
-      const entry = chosen.get(slot);
-      if (!entry) continue;
-      const a = entry.action;
-      rows.push({
-        user_id: user.id,
-        focus_date: today,
-        slot,
-        action_id: a.id,
-        title: a.title,
-        body: a.body,
-        category: a.category,
-        reason: (aiReasons[slot] && !THIRD_PERSON.test(aiReasons[slot]))
-          ? aiReasons[slot]
-          : reasonFor(a, entry.concern),
 
-        route: a.route,
-        status: "pending",
-        severity: cls.severity,
-        plan_title: cls.title,
-        plan_summary: acknowledgement,
-        concern: entry.concern?.label ?? null,
+    if (composed.length >= 3) {
+      const composedSlots: Slot[] = composed.map((_, i) =>
+        i < SLOTS.length ? SLOTS[i] : (`extra_${i - SLOTS.length + 1}` as Slot),
+      );
+      const aiReasons = await writeReasons(
+        composed.map((c, i) => ({ slot: composedSlots[i], title: c.title, body: c.body })),
+        planContext,
+        buildTonePrompt(profile as any),
+      );
+      composed.forEach((c, i) => {
+        const slot = composedSlots[i];
+        rows.push({
+          user_id: user.id,
+          focus_date: today,
+          slot,
+          action_id: c.action_id,
+          title: c.title,
+          body: c.body,
+          category: c.category,
+          reason: (aiReasons[slot] && !THIRD_PERSON.test(aiReasons[slot]))
+            ? aiReasons[slot]
+            : "This is here for what you told us today.",
+          route: c.route,
+          status: "pending",
+          severity: cls.severity,
+          plan_title: cls.title,
+          plan_summary: acknowledgement,
+          concern: c.concern,
+        });
       });
+    } else {
+      const picked = slotList
+        .filter((slot) => chosen.has(slot))
+        .map((slot) => ({
+          slot,
+          title: chosen.get(slot)!.action.title,
+          body: chosen.get(slot)!.action.body,
+          concern: chosen.get(slot)!.concern?.label ?? null,
+        }));
+      const aiReasons = await writeReasons(picked, planContext, buildTonePrompt(profile as any));
+
+      for (const slot of slotList) {
+        const entry = chosen.get(slot);
+        if (!entry) continue;
+        const a = entry.action;
+        rows.push({
+          user_id: user.id,
+          focus_date: today,
+          slot,
+          action_id: a.id,
+          title: a.title,
+          body: a.body,
+          category: a.category,
+          reason: (aiReasons[slot] && !THIRD_PERSON.test(aiReasons[slot]))
+            ? aiReasons[slot]
+            : reasonFor(a, entry.concern),
+
+          route: a.route,
+          status: "pending",
+          severity: cls.severity,
+          plan_title: cls.title,
+          plan_summary: acknowledgement,
+          concern: entry.concern?.label ?? null,
+        });
+      }
     }
+
 
 
 
