@@ -348,28 +348,6 @@ function computeInsights(
     });
   }
 
-  // Resilience: tool use
-  if (tools.length >= 3) {
-    const toolCounts = new Map<string, number>();
-    for (const t of tools) {
-      toolCounts.set(t.tool_type, (toolCounts.get(t.tool_type) || 0) + 1);
-    }
-    const topTool = [...toolCounts.entries()].sort((a, b) => b[1] - a[1])[0];
-    if (topTool) {
-      insights.push({
-        id: generateInsightId("resilience", "tool_use"),
-        type: "resilience",
-        summary: "You keep reaching for tools when things get hard.",
-        detail: `That's a real skill. ${topTool[0].replace(/_/g, " ")} has helped you most often.`,
-        route: "/therapeutic-tools",
-        dismissible: true,
-        generated_at: now,
-        confidence: 0.7,
-        source: ["user_tool_entries:tool_type"],
-      });
-    }
-  }
-
   // Resilience: check-in streak
   const streak = streakDays(checkIns.map((c) => c.created_at));
   if (streak >= 3) {

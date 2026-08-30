@@ -4,25 +4,33 @@ const STEPS = [
   {
     num: '01',
     titleKey: 'howItWorksClient.steps.1.title',
-    titleFallback: 'Check in when you need to',
+    titleFallback: 'Track',
     bodyKey: 'howItWorksClient.steps.1.body',
-    bodyFallback: 'A two-minute check in whenever something comes up. No writing required.',
+    bodyFallback: "Whenever it gets loud — two minutes, one tap, and it's out of your head instead of stuck there. No writing required.",
   },
   {
     num: '02',
     titleKey: 'howItWorksClient.steps.2.title',
-    titleFallback: 'Get a plan for today',
+    titleFallback: 'Manage',
     bodyKey: 'howItWorksClient.steps.2.body',
     bodyFallback:
-      "Theralink turns what you're carrying into a few small, doable steps for the day you're actually having.",
+      "Theralink turns what you just named into a few small steps — sized for the day you're actually having, not the one you planned.",
   },
   {
     num: '03',
     titleKey: 'howItWorksClient.steps.3.title',
-    titleFallback: "See what's changing",
+    titleFallback: 'Improve',
     bodyKey: 'howItWorksClient.steps.3.body',
     bodyFallback:
-      'Patterns, progress and words for it. Yours to keep, and yours to share with anyone you choose.',
+      "Patterns you couldn't see from inside any single day. Progress, and finally, words for it. Yours to keep — yours to share only if you choose.",
+  },
+  {
+    num: '04',
+    titleKey: 'howItWorksClient.steps.4.title',
+    titleFallback: 'Feel better',
+    bodyKey: 'howItWorksClient.steps.4.body',
+    bodyFallback:
+      "Not overnight, and not every day. But steadily, what you're carrying gets easier to hold — some days, lighter altogether.",
   },
 ];
 
@@ -48,7 +56,7 @@ export function HowItWorksClient() {
           {t('howItWorksClient.headline', 'Small steps, on the days you need them.')}
         </h2>
 
-        <div className="grid md:grid-cols-3 gap-10 md:gap-12">
+        <div className="grid md:grid-cols-4 gap-10 md:gap-12">
           {STEPS.map((s) => (
             <div
               key={s.num}

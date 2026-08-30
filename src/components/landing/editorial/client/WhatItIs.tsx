@@ -2,19 +2,23 @@ export function WhatItIs() {
   const bullets = [
     {
       title: 'Days stop blurring into each other',
-      body: 'a private check-in when something rises, so you can see what is actually going on.',
+      body: "a private check-in the moment something rises, so you can see what's actually going on.",
     },
     {
       title: 'You start to notice your own patterns',
-      body: 'what makes the hard days harder, and what quietly helps.',
+      body: 'what makes the hard days harder, and what actually, quietly helps.',
     },
     {
       title: 'Hard moments have somewhere to go',
       body: 'small guided resets for spiralling, overwhelm, anger, grief, numbness, or needing to ground.',
     },
     {
-      title: 'You are not thinking it through alone',
-      body: 'Thera remembers what you have been carrying and helps you make sense of it.',
+      title: "You're not doing this alone",
+      body: "Thera remembers what you've told it, so you're never re-explaining or starting from zero.",
+    },
+    {
+      title: 'You start to feel better',
+      body: 'not instantly, not every day — but steadier, and a little more like yourself over time.',
     },
     {
       title: 'Support is never more than a tap away',

@@ -31,7 +31,6 @@ import { SavedPathCard } from '@/components/dashboard/SavedPathCard';
 import { SavedWorkCard } from '@/components/dashboard/SavedWorkCard';
 import { MomentsGrid } from '@/components/dashboard/MomentsGrid';
 import { RiskFlagWarning } from '@/components/dashboard/RiskFlagWarning';
-import { IntelligenceCard } from '@/components/dashboard/IntelligenceCard';
 
 import { YourPathTodayCard } from '@/components/dashboard/YourPathTodayCard';
 import { TherapistNudgeCard } from '@/components/client/TherapistNudgeCard';
@@ -242,9 +241,6 @@ export default function Dashboard() {
 
               <div className="space-y-3">
                 <RiskFlagWarning hasRiskFlag={hasRiskFlag} />
-                <PageErrorBoundary>
-                  <IntelligenceCard hasRiskFlag={hasRiskFlag} />
-                </PageErrorBoundary>
                 <PageErrorBoundary>
                   <NextSessionPill className="w-full" />
                 </PageErrorBoundary>

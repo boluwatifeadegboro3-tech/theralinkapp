@@ -52,7 +52,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
               role="tab"
               aria-pressed={audience === 'therapist'}
               aria-selected={audience === 'therapist'}
-              className="h-11 md:h-12 w-full px-2 md:px-4 rounded-full text-[14px] md:text-[15px] font-medium tracking-tight transition-all duration-200 cursor-pointer hover:opacity-90 leading-[1.15] whitespace-nowrap"
+              className="min-h-11 md:min-h-12 w-full px-2 md:px-4 py-2 rounded-full text-[14px] md:text-[15px] font-medium tracking-tight transition-all duration-200 cursor-pointer hover:opacity-90 leading-[1.15]"
               style={{
                 background: audience === 'therapist' ? 'var(--ll-sage)' : 'transparent',
                 color: audience === 'therapist' ? '#fff' : 'var(--ll-ink-muted)',
@@ -66,7 +66,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
               role="tab"
               aria-pressed={audience === 'client'}
               aria-selected={audience === 'client'}
-              className="h-11 md:h-12 w-full px-2 md:px-4 rounded-full text-[14px] md:text-[15px] font-medium tracking-tight transition-all duration-200 cursor-pointer hover:opacity-90 leading-[1.15] whitespace-nowrap"
+              className="min-h-11 md:min-h-12 w-full px-2 md:px-4 py-2 rounded-full text-[14px] md:text-[15px] font-medium tracking-tight transition-all duration-200 cursor-pointer hover:opacity-90 leading-[1.15]"
               style={{
                 background: audience === 'client' ? 'var(--ll-sage)' : 'transparent',
                 color: audience === 'client' ? '#fff' : 'var(--ll-ink-muted)',
