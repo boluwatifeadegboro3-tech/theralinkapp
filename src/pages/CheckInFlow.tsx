@@ -523,6 +523,7 @@ export default function CheckInFlow() {
       return { id: null, plan: initialPlan, analysis: currentAnalysis };
     }
     if (typeof window !== 'undefined') {
+      localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
       window.dispatchEvent(new CustomEvent('theralink:check-in-saved', {
         detail: { id: data?.id, customText: [openingAnswer, oneSentence].filter(Boolean).join(' ') },
       }));

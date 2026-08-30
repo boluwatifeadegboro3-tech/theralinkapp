@@ -187,6 +187,7 @@ export function QuickCheckInCard() {
       setTodayTags(normalised);
       setSaved(true);
       try {
+        localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
         window.dispatchEvent(new CustomEvent('theralink:check-in-saved', {
           detail: { id: (data as any)?.id, customText: tags.filter((tag) => tag !== 'Nothing specific').join(', ') },
         }));

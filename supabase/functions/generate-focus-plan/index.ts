@@ -673,14 +673,28 @@ Deno.serve(async (req) => {
 
     const today = new Date().toISOString().slice(0, 10);
 
-    // Return cached plan only when neither force nor custom_text is provided
+    // Return cached plan only when no newer check-in exists. This makes a
+    // newly saved check-in reshape today's plan even if the dashboard event
+    // occurred while the card was unmounted.
     if (!force && !customText) {
       const { data: existing } = await admin
         .from("focus_recommendations")
         .select("*")
         .eq("user_id", user.id)
         .eq("focus_date", today);
-      if (existing && existing.length >= SLOTS.length) {
+      const newestPlanTime = (existing ?? []).reduce(
+        (latest: number, row: any) => Math.max(latest, Date.parse(row.updated_at ?? row.created_at ?? 0) || 0),
+        0,
+      );
+      const { data: newestCheckIn } = await admin
+        .from("check_ins")
+        .select("created_at")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      const checkInTime = Date.parse((newestCheckIn as any)?.created_at ?? 0) || 0;
+      if (existing && existing.length >= SLOTS.length && checkInTime <= newestPlanTime) {
         return new Response(JSON.stringify({ recommendations: existing }), {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
