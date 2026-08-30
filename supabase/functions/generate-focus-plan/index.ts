@@ -755,7 +755,7 @@ Deno.serve(async (req) => {
     // Analyze free-text "Something else" input via Lovable AI
     const currentSituationText = customText?.trim() || checkInText;
     const effectiveCustom = currentSituationText
-      ? customText.trim()
+      ? currentSituationText
       : bodyCustomFocusAreas?.[0] || ((profile as any)?.custom_focus_areas?.[0] as string | undefined);
     if (effectiveCustom && effectiveCustom.trim()) {
       const cls = await classifyCustomText(effectiveCustom, allCategories);
