@@ -177,7 +177,7 @@ export default function Growth() {
                 <WellbeingAreasSection />
               </div>
 
-              <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-2 gap-3">
                 {[
                   {
                     href: '/insights',
