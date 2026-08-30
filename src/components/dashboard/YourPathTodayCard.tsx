@@ -337,6 +337,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     () => Array.from(new Set(recs.map((r) => r.concern).filter(Boolean) as string[])),
     [recs],
   );
+  void concerns;
+
   const severity = recs.reduce((max, r) => Math.max(max, r.severity ?? 1), 1);
   const safetyMode = severity >= 4;
 
