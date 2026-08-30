@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Check, Plus, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useQueryClient } from '@tanstack/react-query';
 
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
@@ -77,6 +78,7 @@ function ScaleRow({
 export function QuickCheckInCard() {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const [mood, setMood] = useState<number | null>(null);
   const [sleep, setSleep] = useState<number | null>(null);
   const [energy, setEnergy] = useState<number | null>(null);
@@ -134,7 +136,7 @@ export function QuickCheckInCard() {
   };
 
   const topics = useMemo(() => [...custom, ...DEFAULT_TOPICS.filter((t) => !custom.includes(t))], [custom]);
-  const canSave = mood !== null && !saving;
+  const canSave = mood !== null && tags.length > 0 && !saving;
 
   const toggleTag = (tag: string) => {
     setTags((prev) => {
@@ -165,15 +167,19 @@ export function QuickCheckInCard() {
     setSaving(true);
     try {
       const normalised = tags.map((t) => t.toLowerCase().replace(/\s+/g, '_'));
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError || !sessionData.session) throw sessionError ?? new Error('Your session has expired.');
       const { data, error } = await supabase.from('check_ins').insert({
         user_id: user.id,
         mode: 'quick',
+        entry_type: 'check_in',
         mood_int: mood,
         stress_int: Math.max(1, Math.min(10, 11 - mood)),
         feeling_tags: normalised,
         sleep_quality_int: sleep,
         energy_level_int: energy,
-
+        free_text: tags.filter((tag) => tag !== 'Nothing specific').join(', ') || null,
+        additional_notes: { source: 'dashboard_quick_checkin' },
       } as any).select('id').single();
       if (error) throw error;
       setTodayId((data as any)?.id ?? null);
@@ -181,12 +187,23 @@ export function QuickCheckInCard() {
       setTodayTags(normalised);
       setSaved(true);
       try {
-        window.dispatchEvent(new CustomEvent('theralink:check-in-saved'));
+        localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
+        window.dispatchEvent(new CustomEvent('theralink:check-in-saved', {
+          detail: { id: (data as any)?.id, customText: tags.filter((tag) => tag !== 'Nothing specific').join(', ') },
+        }));
       } catch { /* ignore */ }
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['dashboard-data'] }),
+        queryClient.invalidateQueries({ queryKey: ['journey-data'] }),
+        queryClient.invalidateQueries({ queryKey: ['wellbeing-areas'] }),
+      ]);
       toast.success('Logged. Thank you for checking in.');
     } catch (e) {
       console.warn('quick check-in failed', e);
-      toast.error("That didn't save. Please try again.");
+      const message = e instanceof Error ? e.message : '';
+      toast.error(/session|jwt|auth/i.test(message)
+        ? 'Your session needs refreshing. Please sign in again.'
+        : "That didn't save. Your answers are still here — please try again.");
     } finally {
       setSaving(false);
     }
@@ -277,7 +294,7 @@ export function QuickCheckInCard() {
 
         <div className="flex items-baseline justify-between gap-3">
           <p className="text-[13px] font-medium" style={{ color: INK }}>What's on your mind?</p>
-          <span className="text-[11.5px]" style={{ color: INK_SOFT }}>Optional</span>
+          <span className="text-[11.5px]" style={{ color: INK_SOFT }}>Choose at least one</span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3">

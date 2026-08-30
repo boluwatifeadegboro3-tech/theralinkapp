@@ -172,16 +172,20 @@
     "headline": "Small steps, on the days you need them.",
     "steps": {
       "1": {
-        "title": "Check in when you need to",
-        "body": "A two-minute check in whenever something comes up. No writing required."
+        "title": "Track",
+        "body": "Whenever it gets loud — two minutes, one tap, and it's out of your head instead of stuck there. No writing required."
       },
       "2": {
-        "title": "Get a plan for today",
-        "body": "Theralink turns what you're carrying into a few small, doable steps for the day you're actually having."
+        "title": "Manage",
+        "body": "Theralink turns what you just named into a few small steps — sized for the day you're actually having, not the one you planned."
       },
       "3": {
-        "title": "See what's changing",
-        "body": "Patterns, progress and words for it. Yours to keep, and yours to share with anyone you choose."
+        "title": "Improve",
+        "body": "Patterns you couldn't see from inside any single day. Progress, and finally, words for it. Yours to keep — yours to share only if you choose."
+      },
+      "4": {
+        "title": "Feel better",
+        "body": "Not overnight, and not every day. But steadily, what you're carrying gets easier to hold — some days, lighter altogether."
       }
     }
   },

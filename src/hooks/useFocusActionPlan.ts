@@ -48,6 +48,7 @@ interface State {
 /* Module-level cache so returning to the dashboard renders instantly from
  * the last-known plan instead of showing a loading gap while we re-fetch. */
 const planCache = new Map<string, FocusRecommendation[]>();
+const FOCUS_DIRTY_KEY = 'theralink:focus-plan-dirty';
 function planCacheKey(userId: string, date: string) {
   return `${userId}:${date}`;
 }
@@ -86,9 +87,10 @@ export function useFocusActionPlan() {
       return;
     }
     const today = todayISO();
+    const dirty = typeof window !== 'undefined' && localStorage.getItem(FOCUS_DIRTY_KEY) === today;
     const hit = planCache.get(planCacheKey(user.id, today));
     // Cache hit — render instantly, refresh quietly in the background.
-    if (hit) {
+    if (hit && !dirty) {
       setState({ data: hit, loading: false, generating: false });
     } else {
       setState((s) => ({ ...s, loading: true }));
@@ -101,7 +103,7 @@ export function useFocusActionPlan() {
       .eq("focus_date", today);
 
     const rows = ((data as any) ?? []) as FocusRecommendation[];
-    if (rows.length >= SLOT_ORDER.length) {
+    if (rows.length >= SLOT_ORDER.length && !dirty) {
       const sorted = sortRecs(rows);
       planCache.set(planCacheKey(user.id, today), sorted);
       setState({ data: sorted, loading: false, generating: false });
@@ -115,6 +117,7 @@ export function useFocusActionPlan() {
       const fresh = sortRecs(((fnData as any)?.recommendations ?? []) as FocusRecommendation[]);
       planCache.set(planCacheKey(user.id, today), fresh);
       setState({ data: fresh, loading: false, generating: false });
+      if (typeof window !== 'undefined') localStorage.removeItem(FOCUS_DIRTY_KEY);
     } catch (e) {
       console.warn("[useFocusActionPlan] generate failed", e);
       setState((s) => ({ ...s, generating: false }));
@@ -174,6 +177,7 @@ export function useFocusActionPlan() {
         const today = todayISO();
         if (user?.id) planCache.set(planCacheKey(user.id, today), fresh);
         setState({ data: fresh, loading: false, generating: false });
+        if (typeof window !== 'undefined') localStorage.removeItem(FOCUS_DIRTY_KEY);
         // Re-read from the database so the card always reflects the
         // persisted plan, even if another regenerate landed concurrently.
         if (user?.id) {

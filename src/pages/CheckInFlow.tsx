@@ -387,6 +387,7 @@ export default function CheckInFlow() {
   const [analysis, setAnalysis] = useState<CheckInAnalysis | null>(null);
   const [nextPlan, setNextPlan] = useState<NextStepsPlan | null>(null);
   const [planPersonalizing, setPlanPersonalizing] = useState(false);
+  const [advancing, setAdvancing] = useState(false);
 
   // Derived
   const band = useMemo(() => getTimeBand(), []);
@@ -522,7 +523,10 @@ export default function CheckInFlow() {
       return { id: null, plan: initialPlan, analysis: currentAnalysis };
     }
     if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('theralink:checkin-saved', { detail: { id: data?.id } }));
+      localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
+      window.dispatchEvent(new CustomEvent('theralink:check-in-saved', {
+        detail: { id: data?.id, customText: [openingAnswer, oneSentence].filter(Boolean).join(' ') },
+      }));
     }
     // Activation funnel: first check-in ever.
     void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
@@ -638,50 +642,53 @@ export default function CheckInFlow() {
   };
 
   const advance = async () => {
-    if (stepIdx >= 4) return;
-
-    let nextPath = path;
-    if (stepIdx === 0) {
-      const nextAnalysis = analyzeCheckInText(openingAnswer);
-      setAnalysis(nextAnalysis);
-      if (moods.length === 0 && nextAnalysis.moodWords.length > 0) {
-        setMoods(nextAnalysis.moodWords.slice(0, 3));
+    if (stepIdx === 4 || advancing) return;
+    setAdvancing(true);
+    try {
+      let nextPath = path;
+      if (stepIdx === 0) {
+        const nextAnalysis = analyzeCheckInText(openingAnswer);
+        setAnalysis(nextAnalysis);
+        if (moods.length === 0 && nextAnalysis.moodWords.length > 0) {
+          setMoods(nextAnalysis.moodWords.slice(0, 3));
+        }
+        if (zones.length === 0 && nextAnalysis.bodyZones.length > 0) {
+          setZones(nextAnalysis.bodyZones);
+        }
       }
-      if (zones.length === 0 && nextAnalysis.bodyZones.length > 0) {
-        setZones(nextAnalysis.bodyZones);
+      if (stepIdx === 1 || stepIdx === 5) {
+        const combined = analyzeCheckInText([openingAnswer, allMoods.join(' ')].filter(Boolean).join(' '));
+        const d = distressSignal(allMoods, analysis ?? combined);
+        const s = needsSentenceStep(d, analysis ?? combined, openingAnswer);
+        nextPath = buildPath({ distressed: d, sentence: s, stress, wellbeing });
+        setFlowPath(nextPath);
       }
-    }
-    if (stepIdx === 1 || stepIdx === 5) {
-      // Recompute the branch from everything said so far, then freeze it so the
-      // current step can never disappear from under the person.
-      const combined = analyzeCheckInText([openingAnswer, allMoods.join(' ')].filter(Boolean).join(' '));
-      const d = distressSignal(allMoods, analysis ?? combined);
-      const s = needsSentenceStep(d, analysis ?? combined, openingAnswer);
-      nextPath = buildPath({ distressed: d, sentence: s, stress, wellbeing });
-      setFlowPath(nextPath);
-    }
 
-    const pos = nextPath.indexOf(stepIdx);
-    const next = (pos >= 0 ? nextPath[pos + 1] : 4) ?? 4;
-
-
-    // When reaching the closing step, save first then reflect + personalize.
-    if (next === 4) {
-      const { id, plan, analysis: a } = await saveCheckIn();
-      setSavedRowId(id);
-      if (plan) setNextPlan(plan);
-      setStepIdx(4);
-      if (id) setActiveCheckInPlan(id);
-      generateReflection(id);
-      if (plan && a) personalizePlan(id, plan, a);
-      return;
+      const pos = nextPath.indexOf(stepIdx);
+      const next = (pos >= 0 ? nextPath[pos + 1] : 4) ?? 4;
+      if (next === 4) {
+        const { id, plan, analysis: a } = await saveCheckIn();
+        if (!id) return;
+        setSavedRowId(id);
+        if (plan) setNextPlan(plan);
+        setStepIdx(4);
+        setActiveCheckInPlan(id);
+        void generateReflection(id);
+        if (plan && a) void personalizePlan(id, plan, a);
+        return;
+      }
+      setStepIdx(next);
+    } catch (error) {
+      console.error('check-in advance failed', error);
+      toast({ title: 'Could not continue', description: 'Your answers are still here. Please try again.', variant: 'destructive' });
+    } finally {
+      setAdvancing(false);
     }
-    setStepIdx(next);
   };
 
   const skip = () => {
     if (stepIdx === 1) return; // not skippable
-    advance();
+    void advance();
   };
 
   const exit = async () => {
@@ -724,7 +731,7 @@ export default function CheckInFlow() {
                   value={openingAnswer}
                   onChange={setOpeningAnswer}
                   onVoiceFilled={(t) => { setOpeningAnswer((prev) => (prev ? prev + ' ' + t : t)); setVoiceUsed(true); }}
-                  onContinue={advance}
+                  onContinue={() => void advance()}
                 />
               )}
               {stepIdx === 1 && (
@@ -743,7 +750,7 @@ export default function CheckInFlow() {
                   setShowCustom={setShowCustomMood}
                   custom={moodCustom}
                   setCustom={setMoodCustom}
-                  onContinue={advance}
+                  onContinue={() => void advance()}
                 />
               )}
               {stepIdx === 5 && (
@@ -757,7 +764,7 @@ export default function CheckInFlow() {
                   stress={stress}
                   setStress={setStress}
                   askSleep={asksSleep}
-                  onContinue={advance}
+                  onContinue={() => void advance()}
                 />
               )}
               {stepIdx === 6 && (
@@ -765,7 +772,7 @@ export default function CheckInFlow() {
                   positive={!distressed}
                   value={contextAnswer}
                   onPick={(v) => setContextAnswer(v)}
-                  onContinue={advance}
+                  onContinue={() => void advance()}
                 />
               )}
               {stepIdx === 7 && (
@@ -774,14 +781,14 @@ export default function CheckInFlow() {
                   setDuration={setDuration}
                   manageability={manageability}
                   setManageability={setManageability}
-                  onContinue={advance}
+                  onContinue={() => void advance()}
                 />
               )}
               {stepIdx === 8 && (
                 <StepWhatHelps
                   value={wouldHelp}
                   onPick={setWouldHelp}
-                  onContinue={advance}
+                  onContinue={() => void advance()}
                 />
               )}
 
@@ -789,7 +796,7 @@ export default function CheckInFlow() {
                 <Step3
                   selected={zones}
                   onToggle={(id) => setZones((prev) => prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id])}
-                  onContinue={advance}
+                  onContinue={() => void advance()}
                 />
               )}
               {stepIdx === 3 && (
@@ -798,7 +805,7 @@ export default function CheckInFlow() {
                   value={oneSentence}
                   onChange={setOneSentence}
                   onVoiceFilled={(t) => { setOneSentence((prev) => (prev ? prev + ' ' + t : t)); setVoiceUsed(true); }}
-                  onContinue={advance}
+                  onContinue={() => void advance()}
                 />
               )}
               {stepIdx === 4 && (

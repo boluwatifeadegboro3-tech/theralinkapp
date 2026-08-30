@@ -104,13 +104,16 @@ export default function Growth() {
         style={{ background: 'rgba(250,248,243,0.92)', borderColor: '#ece9e0' }}
       >
         <SmartBackButton label="" size="icon" ariaLabel="Back" />
-        <h1 className="font-semibold text-lg flex-1" style={{ color: INK }}>Your progress</h1>
+        <h1 className="font-semibold text-lg flex-1" style={{ color: INK }}>Your mental wellbeing journey</h1>
       </header>
 
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
         <div className="w-full max-w-2xl mx-auto space-y-6">
           <NextSessionPill className="w-full" />
           <PrivacyNote />
+          <p className="text-[14px] leading-relaxed" style={{ color: INK_SOFT }}>
+            A plain-language view of how you have felt, what has changed, and what may be shaping your wellbeing.
+          </p>
 
 
           {isLoading || !data ? (
@@ -123,7 +126,8 @@ export default function Growth() {
             <EmptyProgressState />
           ) : (
             <>
-              {/* 1 & 2: the verdict + timeframe */}
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-wider mb-2" style={{ color: MUTED }}>How things have felt</p>
 
               <div className="rounded-2xl p-6" style={verdictStyle(verdict)}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'inherit', opacity: 0.75 }}>
@@ -139,16 +143,17 @@ export default function Growth() {
                 )}
                 {verdict === 'unknown' && (
                   <p className="text-[13.5px] mt-2" style={{ color: INK_SOFT }}>
-                    Keep checking in — once you have a couple of weeks of check-ins, we can show you a real comparison.
+                    Four check-ins, including at least two earlier check-ins, are needed before we compare change.
                   </p>
                 )}
+              </div>
               </div>
 
               {/* 3: what's behind it */}
               {movers.length > 0 && (
                 <div className="rounded-2xl p-5" style={CARD}>
                   <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                    What's behind this
+                    What changed
                   </p>
                   <div className="mt-1">
                     {movers.map((t) => (
@@ -166,20 +171,23 @@ export default function Growth() {
                 hasEnough={data.hasEnough}
               />
 
-              <WellbeingAreasSection />
-
               <a
                 href="/insights"
                 className="block rounded-2xl p-4"
                 style={{ ...CARD }}
               >
                 <p className="text-[14.5px] font-semibold" style={{ color: INK }}>
-                  Your insights
+                  What may be influencing it
                 </p>
                 <p className="text-[13px] mt-1" style={{ color: INK_SOFT }}>
-                  Patterns we have noticed in your check-ins — what tends to show up together.
+                  See which feelings, situations, and habits tend to show up together in your check-ins.
                 </p>
               </a>
+
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-wider mb-2" style={{ color: MUTED }}>Each part of your wellbeing</p>
+                <WellbeingAreasSection />
+              </div>
 
               <a href="/focus/goal" className="block rounded-2xl p-4" style={{ ...CARD }}>
                 <p className="text-[14.5px] font-semibold" style={{ color: INK }}>
@@ -202,7 +210,7 @@ export default function Growth() {
 
 
 
-              {/* 5: the story, month by month */}
+              <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>Your month-by-month story</p>
               <JourneyMonths events={data.events} />
 
               <ShareWithTherapistCard
