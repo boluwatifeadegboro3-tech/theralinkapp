@@ -824,7 +824,13 @@ export default function CheckInFlow() {
                   completedStepIds={completedStepIds}
 
                   onPickStep={(step) => {
-                    if (savedRowId) setCheckInReturn(savedRowId, step.id);
+                    // Mark it done the moment it's opened, so coming back
+                    // always lands on the next step, never the same one.
+                    if (savedRowId) {
+                      setCheckInReturn(savedRowId, step.id);
+                      markCheckInStepDone(savedRowId, step.id);
+                      setCompletedStepIds((prev) => (prev.includes(step.id) ? prev : [...prev, step.id]));
+                    }
                     navigate(step.route);
                   }}
                   onTalkToThera={() => navigate(savedRowId ? `/thera?context=checkin:${savedRowId}` : '/thera')}
