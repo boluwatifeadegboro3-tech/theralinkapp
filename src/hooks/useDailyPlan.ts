@@ -315,7 +315,7 @@ export function useDailyPlan() {
     const [{ data: ci }, { data: te }] = await Promise.all([
       sb.from('check_ins').select('created_at,reflection_text,free_text')
         .eq('user_id', user.id).gte('created_at', `${today}T00:00:00`),
-      sb.from('user_tool_entries').select('tool_id,tool_type,completed_at')
+      sb.from('user_tool_entries').select('tool_type,completed_at')
         .eq('user_id', user.id).gte('completed_at', `${today}T00:00:00`),
     ]);
 
@@ -324,7 +324,7 @@ export function useDailyPlan() {
       (r: any) => (r.reflection_text && r.reflection_text.trim()) || (r.free_text && r.free_text.trim())
     );
     const toolTypes = new Set<string>(
-      (te ?? []).map((t: any) => String(t.tool_type || t.tool_id || ''))
+      (te ?? []).map((t: any) => String(t.tool_type || ''))
     );
 
     let changed = false;

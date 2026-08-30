@@ -58,7 +58,7 @@ export function useFirstDayChecklist() {
     const sb = supabase as any;
     const [{ count: checkInCount }, { data: tools }, marks] = await Promise.all([
       sb.from('check_ins').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
-      sb.from('user_tool_entries').select('tool_id, tool_type').eq('user_id', user.id).limit(20),
+      sb.from('user_tool_entries').select('tool_type').eq('user_id', user.id).limit(20),
       loadDismissedKeys('first_journey'),
     ]);
 

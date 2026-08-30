@@ -629,6 +629,109 @@ Rules: one short sentence per slot, plain English, starts with "This", written i
   }
 }
 
+/**
+ * AI composer. Turns everything the person told us today into the final list of
+ * actions. It may reuse Theralink library actions (by id, keeping their route)
+ * and may author real-life, time-conscious steps of its own. Every distinct
+ * concern the person wrote about must be covered by at least one action.
+ */
+interface ComposedAction {
+  title: string;
+  body: string;
+  action_id: string | null;
+  route: string | null;
+  category: string | null;
+  concern: string | null;
+}
+
+async function composePlanActions(args: {
+  situationText: string;
+  carrying: string[];
+  concerns: Concern[];
+  candidates: { id: string; title: string; body: string; category: string; route: string | null }[];
+  mood: number | null;
+  stress: number | null;
+  sleep: number | null;
+  energy: number | null;
+  hour: number;
+  feelingSameOrWorse: boolean;
+  tonePrompt: string;
+}): Promise<ComposedAction[]> {
+  const key = Deno.env.get("LOVABLE_API_KEY");
+  if (!key || (!args.situationText.trim() && args.concerns.length === 0)) return [];
+
+  const system = `You build one person's plan for today inside Theralink, a mental health app.
+
+Reply with ONLY JSON:
+{"actions":[{"title":string,"body":string,"action_id":string|null,"route":string|null,"category":string|null,"concern":string|null}]}
+
+Rules:
+- Cover EVERYTHING the person wrote. Every distinct concern needs at least one action. Never drop a concern because the list is getting long.
+- Between 3 and ${MAX_ACTIONS} actions, ordered so the most pressing comes first.
+- Mix two kinds of action: real-life, time-conscious steps the person does away from their phone (name a rough time of day or a natural moment, e.g. "before you open your laptop", "on the walk home"), and Theralink actions taken from the candidate list.
+- To use a Theralink candidate, copy its id into action_id and its route into route. You may rewrite the title and body so it speaks to today. For your own real-life steps set action_id and route to null.
+- At least one action must be a real-life step, and at least one must be a Theralink candidate when candidates exist.
+${args.feelingSameOrWorse ? `- Include one action titled "Talk to Thera" with route "/support-chat" and action_id null, inviting them to say how they feel now.` : ""}
+- title: max 8 words, plain English, no punctuation at the end. body: one or two short sentences, second person ("you", "your"), concrete and doable today.
+- concern: the short label of the concern this action answers, copied from the concern list, or null.
+- Never diagnose, never use clinical labels back at them, no emojis, no third person, no crisis or emergency content.`;
+
+  const user = `The person wrote: ${args.situationText || "(nothing written)"}
+Carrying: ${args.carrying.join(", ") || "none"}
+Concerns to cover: ${JSON.stringify(args.concerns.map((c) => ({ label: c.label, urgency: c.urgency })))}
+Signals: mood ${args.mood ?? "?"} /10, stress ${args.stress ?? "?"} /10, sleep ${args.sleep ?? "?"} /5, energy ${args.energy ?? "?"} /5. Local hour ${args.hour}.
+Theralink candidates: ${JSON.stringify(args.candidates)}`;
+
+  try {
+    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Lovable-API-Key": key },
+      body: JSON.stringify({
+        model: "google/gemini-3.7-flash",
+        messages: [
+          { role: "system", content: system + args.tonePrompt },
+          { role: "user", content: user },
+        ],
+        response_format: { type: "json_object" },
+        temperature: 0.6,
+      }),
+    });
+    if (!res.ok) {
+      console.warn("composePlanActions gateway error", res.status, await res.text());
+      return [];
+    }
+    const data = await res.json();
+    const parsed = JSON.parse(data?.choices?.[0]?.message?.content ?? "{}");
+    const byId = new Map(args.candidates.map((c) => [c.id, c]));
+    const out: ComposedAction[] = [];
+    for (const raw of Array.isArray(parsed?.actions) ? parsed.actions : []) {
+      const title = typeof raw?.title === "string" ? raw.title.trim() : "";
+      const body = typeof raw?.body === "string" ? raw.body.trim() : "";
+      if (!title || !body) continue;
+      const id = typeof raw?.action_id === "string" && byId.has(raw.action_id) ? raw.action_id : null;
+      const known = id ? byId.get(id)! : null;
+      const route = typeof raw?.route === "string" && raw.route.startsWith("/")
+        ? raw.route
+        : known?.route ?? null;
+      out.push({
+        title: title.slice(0, 90),
+        body: body.slice(0, 240),
+        action_id: id,
+        route,
+        category: known?.category ?? (typeof raw?.category === "string" ? raw.category.slice(0, 40) : null),
+        concern: typeof raw?.concern === "string" && raw.concern.trim() ? raw.concern.trim().slice(0, 60) : null,
+      });
+      if (out.length >= MAX_ACTIONS) break;
+    }
+    return out.length >= 3 ? out : [];
+  } catch (e) {
+    console.warn("composePlanActions failed", e);
+    return [];
+  }
+}
+
+
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
 
@@ -962,45 +1065,113 @@ Deno.serve(async (req) => {
     const THIRD_PERSON = /\b(he|she|him|her|hers|his|they|them|their|the (client|user|person))\b/i;
 
 
-    const picked = slotList
-      .filter((slot) => chosen.has(slot))
-      .map((slot) => ({
-        slot,
-        title: chosen.get(slot)!.action.title,
-        body: chosen.get(slot)!.action.body,
-        concern: chosen.get(slot)!.concern?.label ?? null,
-      }));
-    const aiReasons = await writeReasons(
-      picked,
-      `Carrying: ${carrying.join(", ") || "none"}. Separate concerns: ${concerns.map((c) => c.label).join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10, sleep ${sleep ?? "?"} /5, energy ${energy ?? "?"} /5. The person wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4. Speak directly to the person using 'you'. Each action must stay tied to the concern named alongside it. Never diagnose, invent context, or imply the other concerns do not matter.`,
-      buildTonePrompt(profile as any),
-    );
+    // AI composer runs first: it authors today's plan from what the person
+    // actually wrote, reusing library actions where they fit and adding
+    // real-life, time-conscious steps of its own. The scored library plan
+    // below stays as the fallback whenever the composer returns nothing.
+    const candidatePool = Array.from(
+      new Map(
+        [
+          ...slotList.map((s) => chosen.get(s)?.action).filter(Boolean) as LibraryAction[],
+          ...library,
+        ].map((a) => [a.id, a]),
+      ).values(),
+    )
+      .slice(0, 60)
+      .map((a) => ({ id: a.id, title: a.title, body: a.body, category: a.category, route: a.route }));
+
+    const feelingSameOrWorse =
+      (mood !== null && mood <= 5) ||
+      (stress !== null && stress >= 6) ||
+      /same|no better|worse|still (feel|feeling)|not helping/i.test(situationText);
+
+    const composed = cls.severity >= 4
+      ? []
+      : await composePlanActions({
+          situationText,
+          carrying,
+          concerns,
+          candidates: candidatePool,
+          mood,
+          stress,
+          sleep,
+          energy,
+          hour: signals.hour,
+          feelingSameOrWorse,
+          tonePrompt: buildTonePrompt(profile as any),
+        });
+
+    const planContext = `Carrying: ${carrying.join(", ") || "none"}. Separate concerns: ${concerns.map((c) => c.label).join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10, sleep ${sleep ?? "?"} /5, energy ${energy ?? "?"} /5. The person wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4. Speak directly to the person using 'you'. Each action must stay tied to the concern named alongside it. Never diagnose, invent context, or imply the other concerns do not matter.`;
 
     const rows: any[] = [];
-    for (const slot of slotList) {
-      const entry = chosen.get(slot);
-      if (!entry) continue;
-      const a = entry.action;
-      rows.push({
-        user_id: user.id,
-        focus_date: today,
-        slot,
-        action_id: a.id,
-        title: a.title,
-        body: a.body,
-        category: a.category,
-        reason: (aiReasons[slot] && !THIRD_PERSON.test(aiReasons[slot]))
-          ? aiReasons[slot]
-          : reasonFor(a, entry.concern),
 
-        route: a.route,
-        status: "pending",
-        severity: cls.severity,
-        plan_title: cls.title,
-        plan_summary: acknowledgement,
-        concern: entry.concern?.label ?? null,
+    if (composed.length >= 3) {
+      const composedSlots: Slot[] = composed.map((_, i) =>
+        i < SLOTS.length ? SLOTS[i] : (`extra_${i - SLOTS.length + 1}` as Slot),
+      );
+      const aiReasons = await writeReasons(
+        composed.map((c, i) => ({ slot: composedSlots[i], title: c.title, body: c.body })),
+        planContext,
+        buildTonePrompt(profile as any),
+      );
+      composed.forEach((c, i) => {
+        const slot = composedSlots[i];
+        rows.push({
+          user_id: user.id,
+          focus_date: today,
+          slot,
+          action_id: c.action_id,
+          title: c.title,
+          body: c.body,
+          category: c.category,
+          reason: (aiReasons[slot] && !THIRD_PERSON.test(aiReasons[slot]))
+            ? aiReasons[slot]
+            : "This is here for what you told us today.",
+          route: c.route,
+          status: "pending",
+          severity: cls.severity,
+          plan_title: cls.title,
+          plan_summary: acknowledgement,
+          concern: c.concern,
+        });
       });
+    } else {
+      const picked = slotList
+        .filter((slot) => chosen.has(slot))
+        .map((slot) => ({
+          slot,
+          title: chosen.get(slot)!.action.title,
+          body: chosen.get(slot)!.action.body,
+          concern: chosen.get(slot)!.concern?.label ?? null,
+        }));
+      const aiReasons = await writeReasons(picked, planContext, buildTonePrompt(profile as any));
+
+      for (const slot of slotList) {
+        const entry = chosen.get(slot);
+        if (!entry) continue;
+        const a = entry.action;
+        rows.push({
+          user_id: user.id,
+          focus_date: today,
+          slot,
+          action_id: a.id,
+          title: a.title,
+          body: a.body,
+          category: a.category,
+          reason: (aiReasons[slot] && !THIRD_PERSON.test(aiReasons[slot]))
+            ? aiReasons[slot]
+            : reasonFor(a, entry.concern),
+
+          route: a.route,
+          status: "pending",
+          severity: cls.severity,
+          plan_title: cls.title,
+          plan_summary: acknowledgement,
+          concern: entry.concern?.label ?? null,
+        });
+      }
     }
+
 
 
 
@@ -1022,7 +1193,7 @@ Deno.serve(async (req) => {
         .eq("user_id", user.id)
         .eq("focus_date", today);
       const staleIds = ((todayRows as any[]) ?? [])
-        .filter((r) => String(r.slot).startsWith("extra_") && !keptSlots.has(r.slot))
+        .filter((r) => !keptSlots.has(r.slot))
         .map((r) => r.id);
       if (staleIds.length > 0) {
         await admin.from("focus_recommendations").delete().in("id", staleIds);

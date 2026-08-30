@@ -26,7 +26,7 @@ export function useRecentActivity() {
 
     const [{ data: tools }, { data: reflections }] = await Promise.all([
       sb.from('user_tool_entries')
-        .select('tool_id, created_at')
+        .select('tool_type, created_at')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false })
         .limit(50),
@@ -39,7 +39,7 @@ export function useRecentActivity() {
 
     const list: RecentItem[] = [];
 
-    const lastSkill = (tools ?? []).find((t: any) => !String(t.tool_id ?? '').startsWith('co-'));
+    const lastSkill = (tools ?? []).find((t: any) => !String(t.tool_type ?? '').startsWith('co-'));
     if (lastSkill) {
       list.push({
         key: 'skill',

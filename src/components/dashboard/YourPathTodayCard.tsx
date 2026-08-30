@@ -337,6 +337,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     () => Array.from(new Set(recs.map((r) => r.concern).filter(Boolean) as string[])),
     [recs],
   );
+  void concerns;
+
   const severity = recs.reduce((max, r) => Math.max(max, r.severity ?? 1), 1);
   const safetyMode = severity >= 4;
 
@@ -377,7 +379,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
             <FeatureExplainer
               title="Today's Focus"
               what="Your personalised plan for today."
-              does="Four small actions: right now, later today, this afternoon and tonight."
+              does="A short list of steps shaped around what you're carrying today, mixing real life and Theralink tools."
               when="Open it each morning and tick actions off."
             />
           </div>
@@ -422,27 +424,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </button>
       )}
 
-      {/* Acknowledgement when several separate concerns are in play */}
-      {planSummary && concerns.length > 1 && !safetyMode && (
-        <div
-          className="rounded-xl px-3 py-2.5 mb-3"
-          style={{ background: 'rgba(74,124,106,0.07)', border: '1px solid rgba(74,124,106,0.16)' }}
-        >
-          {concerns.length > 1 && (
-            <ul className="flex flex-wrap gap-1.5 mt-2">
-              {concerns.map((c) => (
-                <li
-                  key={c}
-                  className="inline-flex items-center rounded-full px-2 py-0.5 text-[11px]"
-                  style={{ background: 'rgba(74,124,106,0.12)', color: '#1e3a2f' }}
-                >
-                  {c}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
+
+
 
 
       {/* Progress */}
@@ -512,14 +495,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     {r.body && !done && (
                       <p className="text-[12.5px] mt-0.5 text-foreground/75 leading-snug">{r.body}</p>
                     )}
-                    {r.concern && !done && (
-                      <span
-                        className="inline-flex items-center rounded-full px-2 py-0.5 text-[10.5px] mt-1.5"
-                        style={{ background: 'rgba(74,124,106,0.12)', color: '#1e3a2f' }}
-                      >
-                        for {r.concern}
-                      </span>
-                    )}
+
+
                     {r.reason && !done && (
                       <p className="text-[11.5px] mt-1 italic leading-snug text-muted-foreground">{r.reason}</p>
                     )}

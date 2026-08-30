@@ -67,9 +67,9 @@ export function useBestNextStep(): { step: BestNextStep | null; loading: boolean
           .order('created_at', { ascending: false })
           .limit(20),
         sb.from('user_tool_entries')
-          .select('tool_id, completed_at')
+          .select('tool_type, completed_at')
           .eq('user_id', user.id)
-          .eq('tool_id', 'evening-ritual')
+          .eq('tool_type', 'evening-ritual')
           .not('completed_at', 'is', null)
           .order('completed_at', { ascending: false })
           .limit(1),
