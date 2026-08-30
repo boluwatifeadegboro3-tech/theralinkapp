@@ -189,23 +189,50 @@ export default function Growth() {
                 <WellbeingAreasSection />
               </div>
 
-              <a href="/focus/goal" className="block rounded-2xl p-4" style={{ ...CARD }}>
-                <p className="text-[14.5px] font-semibold" style={{ color: INK }}>
-                  Your focus
-                </p>
-                <p className="text-[13px] mt-1" style={{ color: INK_SOFT }}>
-                  Pick one area to work on, with a starting point and a timeframe.
-                </p>
-              </a>
+              <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-3">
+                {[
+                  {
+                    href: '/insights',
+                    Icon: Lightbulb,
+                    title: 'What may be influencing it',
+                    desc: 'Feelings, situations, and habits that show up together.',
+                  },
+                  {
+                    href: '/focus/goal',
+                    Icon: Target,
+                    title: 'Your focus',
+                    desc: 'One area to work on, with a starting point.',
+                  },
+                  {
+                    href: '/support',
+                    Icon: LifeBuoy,
+                    title: 'Support',
+                    desc: 'What to do right now, and urgent help.',
+                  },
+                  {
+                    href: '/check-in',
+                    Icon: NotebookPen,
+                    title: 'Check in',
+                    desc: 'Add today to your record.',
+                  },
+                ].map(({ href, Icon, title, desc }) => (
+                  <a key={href} href={href} className="block rounded-2xl p-4" style={{ ...CARD }}>
+                    <span
+                      className="flex h-9 w-9 items-center justify-center rounded-full mb-3"
+                      style={{ background: CREAM }}
+                    >
+                      <Icon className="h-4 w-4" style={{ color: FOREST_DEEP }} />
+                    </span>
+                    <p className="text-[15px] font-semibold leading-tight" style={{ color: INK }}>
+                      {title}
+                    </p>
+                    <p className="text-[13px] mt-1 leading-snug" style={{ color: INK_SOFT }}>
+                      {desc}
+                    </p>
+                  </a>
+                ))}
+              </div>
 
-              <a href="/support" className="block rounded-2xl p-4" style={{ ...CARD }}>
-                <p className="text-[14.5px] font-semibold" style={{ color: INK }}>
-                  Support
-                </p>
-                <p className="text-[13px] mt-1" style={{ color: INK_SOFT }}>
-                  What you can do right now, working with a therapist, and urgent help.
-                </p>
-              </a>
 
 
 
