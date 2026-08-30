@@ -444,9 +444,10 @@ export function useSupportChat() {
 
 
       // Fire-and-forget memory extraction on the user's turn.
-      void import('@/lib/memory').then(({ rememberFromText }) =>
-        rememberFromText({ text: input.trim(), source_type: 'thera_chat' })
-      );
+      void import('@/lib/memory')
+        .then(({ rememberFromText }) => rememberFromText({ text: input.trim(), source_type: 'thera_chat' }))
+        .catch(() => {/* silent: never surfaces to the person chatting */});
+
 
 
       const resp = await streamPromise;
