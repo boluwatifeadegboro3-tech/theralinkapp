@@ -121,13 +121,21 @@ function TherapistMock({ wrapperClass, variant }: { wrapperClass: string; varian
 /* ───────────────── CLIENT ───────────────── */
 function ClientMock({ wrapperClass, variant }: { wrapperClass: string; variant: string }) {
   const week = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
-  const todayIdx = 4;
+  const todayIdx = 6;
+  const done = [0, 1, 3, 4];
+  const faces = [
+    { e: '😞', l: 'Rough' },
+    { e: '🙁', l: 'Low' },
+    { e: '😐', l: 'Okay' },
+    { e: '🙂', l: 'Good' },
+    { e: '😄', l: 'Great' },
+  ];
   return (
     <div
       className={wrapperClass}
       style={variant === 'floating' ? { animationDelay: '0.6s' } : {}}
       role="img"
-      aria-label="Theralink client app preview showing daily check in, mood selector, and a recent journal entry"
+      aria-label="Theralink app preview showing the morning greeting, weekly check in streak, and the quick check in mood selector"
     >
       <div
         className="rounded-[22px] overflow-hidden"
@@ -135,113 +143,120 @@ function ClientMock({ wrapperClass, variant }: { wrapperClass: string; variant: 
           background: '#f7f4ef',
           border: '1px solid #e8e3d8',
           boxShadow: '0 12px 40px rgba(0,0,0,0.08)',
-          padding: 18,
         }}
       >
-        {/* Streak strip */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 14 }}>
-          {week.map((d, i) => (
-            <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6 }}>
-              <span style={{ fontSize: 10, color: MUTED, fontWeight: 500 }}>{d}</span>
-              <div
-                style={{
-                  width: 22,
-                  height: 22,
-                  borderRadius: '50%',
-                  background: i === todayIdx ? FOREST : i < todayIdx ? '#d8d3c6' : 'transparent',
-                  border: i === todayIdx || i < todayIdx ? 'none' : '1.5px solid #d8d3c6',
-                }}
-              />
-            </div>
-          ))}
-        </div>
-
-        {/* Prompt + moods */}
-        <div
-          style={{
-            fontFamily: "'Cormorant Garamond', Georgia, serif",
-            fontStyle: 'italic',
-            fontSize: 17,
-            color: INK_2,
-            marginBottom: 12,
-          }}
-        >
-          How are you right now?
-        </div>
-        <div style={{ display: 'flex', gap: 6, marginBottom: 16, justifyContent: 'space-between' }}>
-          {['🌧', '🌥', '🌤', '☀️', '🌿'].map((e, i) => (
-            <div
-              key={i}
-              style={{
-                width: 44,
-                height: 44,
-                borderRadius: 14,
-                background: i === 2 ? FOREST : '#eceae3',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                fontSize: 20,
-                boxShadow: i === 2 ? '0 0 0 3px rgba(255,255,255,0.7), 0 4px 12px rgba(45,74,62,0.25)' : 'none',
-              }}
-            >
-              {e}
-            </div>
-          ))}
-        </div>
-
-        {/* Recent entry */}
-        <div
-          style={{
-            background: '#fff',
-            border: '1px solid #ece9e0',
-            borderRadius: 14,
-            padding: '12px 14px',
-          }}
-        >
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6, gap: 8 }}>
-            <span style={{ fontSize: 10, color: MUTED, fontWeight: 500, letterSpacing: '0.04em' }}>TODAY · 8:14 AM</span>
-            <div style={{ display: 'flex', gap: 10 }}>
-              <span style={{ fontSize: 10, color: '#7a9e8e' }}>mood 6/10</span>
-              <span style={{ fontSize: 10, color: MUTED }}>stress 4/10</span>
-            </div>
+        {/* Greeting header */}
+        <div style={{ background: 'linear-gradient(160deg, #e9f0ea 0%, #f2efe5 100%)', padding: '18px 20px 16px' }}>
+          <div style={{ fontSize: 10, fontWeight: 600, color: SAGE, letterSpacing: '0.14em', marginBottom: 6 }}>
+            SUNDAY · AUGUST 30
           </div>
-          <p
+          <div
             style={{
-              fontSize: 12.5,
-              color: INK_2,
-              lineHeight: 1.55,
               fontFamily: "'Cormorant Garamond', Georgia, serif",
-              fontStyle: 'italic',
-              margin: 0,
+              fontSize: 26,
+              fontWeight: 600,
+              color: INK,
+              lineHeight: 1.1,
             }}
           >
-            Woke up already thinking about the presentation. Tried two slow breaths before reaching for my phone.
-          </p>
+            Good morning
+          </div>
+          <div
+            style={{
+              fontFamily: "'Cormorant Garamond', Georgia, serif",
+              fontStyle: 'italic',
+              fontSize: 14,
+              color: '#5a5550',
+              marginTop: 8,
+            }}
+          >
+            We can let things slow down here.
+          </div>
+          <div style={{ fontSize: 12, color: INK_2, marginTop: 8 }}>
+            You've checked in <strong>4</strong> times this week
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 5, marginTop: 12 }}>
+            {week.map((d, i) => (
+              <div
+                key={i}
+                style={{
+                  flex: 1,
+                  height: 30,
+                  borderRadius: 9,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: 11,
+                  fontWeight: 500,
+                  background: done.includes(i) ? FOREST : '#fbfaf6',
+                  color: done.includes(i) ? '#fff' : MUTED,
+                  border: i === todayIdx ? `1.5px solid ${SAGE}` : '1px solid #ece9e0',
+                }}
+              >
+                {d}
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Privacy footer */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'flex-start',
-            gap: 6,
-            marginTop: 12,
-            paddingTop: 10,
-            borderTop: '1px solid #e8e3d8',
-            fontSize: 11,
-            color: MUTED,
-            fontFamily: "'Cormorant Garamond', Georgia, serif",
-            fontStyle: 'italic',
-            lineHeight: 1.45,
-          }}
-        >
-          <span aria-hidden>🔒</span>
-          <span>Saved privately. Your therapist sees this before your next session.</span>
+        {/* Quick check in */}
+        <div style={{ padding: 16 }}>
+          <div
+            style={{
+              background: '#fff',
+              border: '1px solid #ece9e0',
+              borderRadius: 16,
+              padding: '14px 14px 16px',
+            }}
+          >
+            <div style={{ fontSize: 10, fontWeight: 600, color: SAGE, letterSpacing: '0.12em', marginBottom: 6 }}>
+              QUICK CHECK-IN
+            </div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: INK, marginBottom: 12 }}>How are you right now?</div>
+            <div style={{ display: 'flex', gap: 6, justifyContent: 'space-between' }}>
+              {faces.map((f, i) => (
+                <div
+                  key={f.l}
+                  style={{
+                    flex: 1,
+                    borderRadius: 14,
+                    padding: '9px 2px',
+                    textAlign: 'center',
+                    background: i === 3 ? 'rgba(45,74,62,0.07)' : '#fbfaf6',
+                    border: i === 3 ? `1.5px solid ${FOREST}` : '1px solid #ece9e0',
+                  }}
+                >
+                  <div style={{ fontSize: 18, lineHeight: 1.2 }}>{f.e}</div>
+                  <div style={{ fontSize: 9.5, color: MUTED, marginTop: 3 }}>{f.l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Privacy footer */}
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'flex-start',
+              gap: 6,
+              marginTop: 12,
+              fontSize: 11,
+              color: MUTED,
+              fontFamily: "'Cormorant Garamond', Georgia, serif",
+              fontStyle: 'italic',
+              lineHeight: 1.45,
+            }}
+          >
+            <span aria-hidden>🔒</span>
+            <span>Saved privately. Yours to keep, yours to share only if you choose.</span>
+          </div>
         </div>
       </div>
     </div>
   );
 }
+
 
 function Bar({ value, color }: { value: number; color: string }) {
   return (
