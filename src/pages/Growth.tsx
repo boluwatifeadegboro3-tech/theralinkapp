@@ -171,18 +171,6 @@ export default function Growth() {
                 hasEnough={data.hasEnough}
               />
 
-              <a
-                href="/insights"
-                className="block rounded-2xl p-4"
-                style={{ ...CARD }}
-              >
-                <p className="text-[14.5px] font-semibold" style={{ color: INK }}>
-                  What may be influencing it
-                </p>
-                <p className="text-[13px] mt-1" style={{ color: INK_SOFT }}>
-                  See which feelings, situations, and habits tend to show up together in your check-ins.
-                </p>
-              </a>
 
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-wider mb-2" style={{ color: MUTED }}>Each part of your wellbeing</p>
