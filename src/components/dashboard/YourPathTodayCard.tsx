@@ -7,7 +7,6 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
-import { useTodaysDailyFocus } from '@/hooks/useTodaysDailyFocus';
 import { useFocusActionPlan, type FocusSlot, type FocusRecommendation } from '@/hooks/useFocusActionPlan';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 import { toast } from '@/hooks/use-toast';
@@ -288,7 +287,6 @@ function slotRank(slot: FocusSlot): number {
 
 function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const navigate = useNavigate();
-  const { focus, loading: focusLoading, refresh: refreshDailyFocus } = useTodaysDailyFocus();
   const { data: recs, loading: recsLoading, generating, complete, regeneratePlan } = useFocusActionPlan();
   const { ids: carryingIds, customEntries: carryingCustom } = useFocusAreas();
   const { therapistClientId, hasTherapist } = useLinkedTherapist();
@@ -304,10 +302,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         lifeExperienceIds: Array.isArray(detail.lifeExperienceIds) ? detail.lifeExperienceIds : undefined,
         customEntries: Array.isArray(detail.customEntries) ? detail.customEntries : undefined,
       });
-      void refreshDailyFocus({
-        lifeExperienceIds: Array.isArray(detail.lifeExperienceIds) ? detail.lifeExperienceIds : undefined,
-        customEntries: Array.isArray(detail.customEntries) ? detail.customEntries : undefined,
-      });
     };
     window.addEventListener('theralink:check-in-saved', handler);
     window.addEventListener('theralink:life-context-saved', handler);
@@ -315,7 +309,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       window.removeEventListener('theralink:check-in-saved', handler);
       window.removeEventListener('theralink:life-context-saved', handler);
     };
-  }, [regeneratePlan, refreshDailyFocus]);
+  }, [regeneratePlan]);
 
 
   const carryingLabels = useMemo(() => {
@@ -390,16 +384,16 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
           <h3 className="font-display font-light text-lg leading-tight text-foreground">
             <em className="not-italic italic" style={{ color: SAGE }}>
-              {planTitle || focus?.theme || (focusLoading ? 'Shaping today for you…' : 'Coming back to yourself today')}
+              {planTitle || (generating ? 'Shaping today for you…' : 'Coming back to yourself today')}
             </em>
           </h3>
           {safetyMode ? (
             <p className="text-[13px] mt-1.5 leading-snug text-muted-foreground">
               Thank you for sharing something this heavy. Today is about safety and support, nothing else.
             </p>
-          ) : focus?.opening_line ? (
+          ) : planSummary ? (
             <p className="text-[13px] mt-1.5 leading-snug text-muted-foreground">
-              {focus.opening_line}
+              {planSummary}
             </p>
           ) : null}
         </div>
@@ -429,12 +423,11 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       )}
 
       {/* Acknowledgement when several separate concerns are in play */}
-      {planSummary && !safetyMode && (
+      {planSummary && concerns.length > 1 && !safetyMode && (
         <div
           className="rounded-xl px-3 py-2.5 mb-3"
           style={{ background: 'rgba(74,124,106,0.07)', border: '1px solid rgba(74,124,106,0.16)' }}
         >
-          <p className="text-[12.5px] leading-relaxed text-foreground/85">{planSummary}</p>
           {concerns.length > 1 && (
             <ul className="flex flex-wrap gap-1.5 mt-2">
               {concerns.map((c) => (

@@ -703,7 +703,7 @@ Deno.serve(async (req) => {
 
     const { data: lastCheckin } = await admin
       .from("check_ins")
-      .select("mood_int, stress_int, feeling_tags, created_at")
+      .select("mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, free_text, reflection_text, additional_notes, created_at")
       .eq("user_id", user.id)
       .order("created_at", { ascending: false })
       .limit(1)
@@ -711,6 +711,8 @@ Deno.serve(async (req) => {
 
     const mood = (lastCheckin as any)?.mood_int ?? null;
     const stress = (lastCheckin as any)?.stress_int ?? null;
+    const sleep = (lastCheckin as any)?.sleep_quality_int ?? null;
+    const energy = (lastCheckin as any)?.energy_level_int ?? null;
     const feelingTags: string[] = (((lastCheckin as any)?.feeling_tags ?? []) as string[]).map((t) => String(t));
     for (const tag of feelingTags) {
       const key = String(tag).toLowerCase();
@@ -719,7 +721,17 @@ Deno.serve(async (req) => {
     }
     // Today's check-in feelings matter as much as the long-term Carrying tags
     // when working out what the plan should actually address.
-    const concernSources: string[] = [...feelingTags, ...carrying];
+    const notes = ((lastCheckin as any)?.additional_notes ?? {}) as Record<string, unknown>;
+    const checkInText = [
+      (lastCheckin as any)?.opening_answer,
+      (lastCheckin as any)?.one_sentence,
+      (lastCheckin as any)?.free_text,
+      typeof notes.context_answer === "string" ? notes.context_answer : null,
+      typeof notes.duration === "string" ? `This has been going on for ${notes.duration}.` : null,
+      typeof notes.manageability === "string" ? `It feels ${notes.manageability}.` : null,
+      typeof notes.would_help === "string" ? `What may help: ${notes.would_help}.` : null,
+    ].filter((value): value is string => typeof value === "string" && value.trim().length > 0).join(" ").slice(0, 1600);
+    const concernSources: string[] = [...feelingTags, ...carrying, ...(checkInText ? [checkInText] : [])];
 
 
     // Load library early so we know the category set for the classifier
@@ -740,7 +752,9 @@ Deno.serve(async (req) => {
     let boostedCategories: string[] = [];
 
     // Analyze free-text "Something else" input via Lovable AI
-    const effectiveCustom = customText ?? bodyCustomFocusAreas?.[0] ?? ((profile as any)?.custom_focus_areas?.[0] as string | undefined);
+    const effectiveCustom = customText?.trim()
+      ? customText.trim()
+      : checkInText || bodyCustomFocusAreas?.[0] || ((profile as any)?.custom_focus_areas?.[0] as string | undefined);
     if (effectiveCustom && effectiveCustom.trim()) {
       const cls = await classifyCustomText(effectiveCustom, allCategories);
       for (const t of cls.inferred_tags) if (!triggers.includes(t)) triggers.unshift(t);
@@ -751,6 +765,8 @@ Deno.serve(async (req) => {
     if (triggers.length === 0) {
       if (stress !== null && stress >= 7) triggers.push("stress", "overwhelm");
       if (mood !== null && mood <= 4) triggers.push("low_mood");
+      if (sleep !== null && sleep <= 2) triggers.push("sleep");
+      if (energy !== null && energy <= 2) triggers.push("low_energy");
       if (triggers.length === 0) triggers.push("stress");
     }
 
@@ -938,7 +954,7 @@ Deno.serve(async (req) => {
       }));
     const aiReasons = await writeReasons(
       picked,
-      `Carrying: ${carrying.join(", ") || "none"}. Separate concerns: ${concerns.map((c) => c.label).join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10. They wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4. Each action is tied to the concern named alongside it. Never imply the other concerns do not matter.`,
+      `Carrying: ${carrying.join(", ") || "none"}. Separate concerns: ${concerns.map((c) => c.label).join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10, sleep ${sleep ?? "?"} /5, energy ${energy ?? "?"} /5. The person wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4. Speak directly to the person using 'you'. Each action must stay tied to the concern named alongside it. Never diagnose, invent context, or imply the other concerns do not matter.`,
       buildTonePrompt(profile as any),
     );
 
