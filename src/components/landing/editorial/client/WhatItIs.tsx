@@ -18,7 +18,7 @@ export function WhatItIs() {
     },
     {
       title: 'You start to feel better',
-      body: 'not instantly, not every day — but steadier, and a little more like yourself over time.',
+      body: 'not instantly, not every day, but steadier, and a little more like yourself over time.',
     },
     {
       title: 'Support is never more than a tap away',

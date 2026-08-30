@@ -6,7 +6,7 @@ const STEPS = [
     titleKey: 'howItWorksClient.steps.1.title',
     titleFallback: 'Track',
     bodyKey: 'howItWorksClient.steps.1.body',
-    bodyFallback: "Whenever it gets loud — two minutes, one tap, and it's out of your head instead of stuck there. No writing required.",
+    bodyFallback: "Whenever it gets loud, two minutes, one tap, and it's out of your head instead of stuck there. No writing required.",
   },
   {
     num: '02',
@@ -14,7 +14,7 @@ const STEPS = [
     titleFallback: 'Manage',
     bodyKey: 'howItWorksClient.steps.2.body',
     bodyFallback:
-      "Theralink turns what you just named into a few small steps — sized for the day you're actually having, not the one you planned.",
+      "Theralink turns what you just named into a few small steps, sized for the day you're actually having, not the one you planned.",
   },
   {
     num: '03',
@@ -22,7 +22,7 @@ const STEPS = [
     titleFallback: 'Improve',
     bodyKey: 'howItWorksClient.steps.3.body',
     bodyFallback:
-      "Patterns you couldn't see from inside any single day. Progress, and finally, words for it. Yours to keep — yours to share only if you choose.",
+      "Patterns you couldn't see from inside any single day. Progress, and finally, words for it. Yours to keep, yours to share only if you choose.",
   },
   {
     num: '04',
@@ -30,7 +30,7 @@ const STEPS = [
     titleFallback: 'Feel better',
     bodyKey: 'howItWorksClient.steps.4.body',
     bodyFallback:
-      "Not overnight, and not every day. But steadily, what you're carrying gets easier to hold — some days, lighter altogether.",
+      "Not overnight, and not every day. But steadily, what you're carrying gets easier to hold, some days, lighter altogether.",
   },
 ];
 
