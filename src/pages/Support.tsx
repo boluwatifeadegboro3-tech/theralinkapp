@@ -290,7 +290,7 @@ export default function Support() {
         </Section>
 
 
-        <Section eyebrow="Level two" title="Working with a professional">
+        <Section eyebrow="With someone" title="Working with a professional">
           <div className="rounded-2xl p-4" style={CARD}>
             <div className="flex items-start gap-3">
               <span
@@ -348,7 +348,7 @@ export default function Support() {
           </div>
         </Section>
 
-        <Section eyebrow="Level three" title="If you need help urgently">
+        <Section eyebrow="If it gets urgent" title="If you need help urgently">
           <div className="rounded-2xl p-4" style={CARD}>
             <p className="text-[13.5px] leading-relaxed" style={{ color: INK_SOFT }}>
               Theralink is not an emergency service. If you are in crisis, thinking about harming
