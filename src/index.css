@@ -555,6 +555,21 @@
   font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
   font-weight: 400;
 }
+.dark .landing-theme,
+.dark.landing-theme {
+  --ll-cream: #1B1A17;
+  --ll-warm-white: #252420;
+  --ll-ink: #EDEAE1;
+  --ll-ink-light: #A6A399;
+  --ll-ink-muted: #8b8880;
+  --ll-sage: #7FA08E;
+  --ll-sage-light: #2b332e;
+  --ll-rust: #d47a55;
+  --ll-rust-light: #33261f;
+  --ll-gold: #c9a970;
+  --ll-border: #38362F;
+}
+
 .landing-theme .landing-nav {
   padding-top: calc(3rem + env(safe-area-inset-top));
   padding-bottom: 1rem;
