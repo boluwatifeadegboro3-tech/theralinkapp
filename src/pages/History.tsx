@@ -113,7 +113,7 @@ export default function History() {
 
   const filtered = useMemo(() => {
     if (filter === 'journal') return rows.filter((r) => r.entry_type === 'journal');
-    return rows.filter((r) => r.entry_type !== 'journal');
+    return rows.filter((r) => r.entry_type === 'check_in');
   }, [rows, filter]);
 
   const visible = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
