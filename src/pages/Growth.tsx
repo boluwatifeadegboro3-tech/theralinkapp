@@ -182,20 +182,20 @@ export default function Growth() {
                   {
                     href: '/insights',
                     Icon: Lightbulb,
-                    title: 'What may be influencing it',
-                    desc: 'Feelings, situations, and habits that show up together.',
+                    title: 'Patterns',
+                    desc: 'What tends to show up together.',
                   },
                   {
                     href: '/focus/goal',
                     Icon: Target,
                     title: 'Your focus',
-                    desc: 'One area to work on, with a starting point.',
+                    desc: 'One area, one starting point.',
                   },
                   {
                     href: '/support',
                     Icon: LifeBuoy,
                     title: 'Support',
-                    desc: 'What to do right now, and urgent help.',
+                    desc: supportDesc,
                   },
                   {
                     href: '/check-in',
@@ -220,6 +220,7 @@ export default function Growth() {
                   </a>
                 ))}
               </div>
+
 
 
 
