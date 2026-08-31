@@ -23,7 +23,7 @@ const FOREST_DEEP = '#2d4a3e';
 const INK = '#1a1a14';
 const INK_SOFT = '#5a564e';
 const MUTED = '#9e9889';
-const CREAM = '#f7f4ef';
+const CREAM = 'hsl(var(--cream))';
 const BG = '#faf8f3';
 const CARD = { background: '#fff', border: '1px solid #ece9e0' };
 

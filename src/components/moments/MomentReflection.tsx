@@ -143,8 +143,8 @@ export function MomentReflection({
   textColor = 'rgba(42,38,32,0.7)',
   pillBg = 'rgba(255,255,255,0.6)',
   pillBorder = 'rgba(74,124,106,0.25)',
-  pillText = '#1e3a2f',
-  accentColor = '#4a7c6a',
+  pillText = 'hsl(var(--forest))',
+  accentColor = 'hsl(var(--sage))',
 }: MomentReflectionProps) {
   const { goBack } = useSmartBack('/dashboard');
   const { user } = useAuth();
@@ -197,7 +197,7 @@ export function MomentReflection({
           style={{ background: pillBg, border: `1px solid ${pillBorder}`, color: pillText }}
         >
           <div className="inline-flex items-center justify-center w-9 h-9 rounded-full mb-3"
-               style={{ background: accentColor, color: '#f7f4ef' }}>
+               style={{ background: accentColor, color: 'hsl(var(--cream))' }}>
             <Sparkles className="h-4 w-4" />
           </div>
           <p className="font-display text-lg mb-1" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
@@ -208,7 +208,7 @@ export function MomentReflection({
             <Link
               to="/reflections"
               className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
-              style={{ background: accentColor, color: '#f7f4ef' }}
+              style={{ background: accentColor, color: 'hsl(var(--cream))' }}
             >
               <span>Save as a reflection</span>
               <ArrowRight className="h-4 w-4" />
@@ -216,7 +216,7 @@ export function MomentReflection({
             <Link
               to="/dashboard"
               className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
-              style={{ background: accentColor, color: '#f7f4ef' }}
+              style={{ background: accentColor, color: 'hsl(var(--cream))' }}
             >
               <span>Back to dashboard</span>
               <ArrowRight className="h-4 w-4" />
@@ -244,7 +244,7 @@ export function MomentReflection({
           style={{ background: pillBg, border: `1px solid ${pillBorder}`, color: pillText }}
         >
           <div className="inline-flex items-center justify-center w-9 h-9 rounded-full mb-3"
-               style={{ background: accentColor, color: '#f7f4ef' }}>
+               style={{ background: accentColor, color: 'hsl(var(--cream))' }}>
             {answered === 'worse' ? <LifeBuoy className="h-4 w-4" /> : <Sparkles className="h-4 w-4" />}
           </div>
           <p className="font-display text-lg mb-1" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
@@ -262,7 +262,7 @@ export function MomentReflection({
               <Link
                 to={currentAction.to}
                 className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
-                style={{ background: accentColor, color: '#f7f4ef' }}
+                style={{ background: accentColor, color: 'hsl(var(--cream))' }}
               >
                 <span>{currentAction.label}</span>
                 <ArrowRight className="h-4 w-4" />
@@ -272,7 +272,7 @@ export function MomentReflection({
               type="button"
               onClick={tryAgain}
               className="inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
-              style={currentAction.to ? { border: `1px solid ${pillBorder}`, color: pillText } : { background: accentColor, color: '#f7f4ef' }}
+              style={currentAction.to ? { border: `1px solid ${pillBorder}`, color: pillText } : { background: accentColor, color: 'hsl(var(--cream))' }}
             >
               <span>I tried it. how do I feel now?</span>
             </button>

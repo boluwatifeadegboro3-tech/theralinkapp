@@ -160,7 +160,7 @@ export default function Onboarding() {
     (step === 7 && eligibility);
 
   const fireConfetti = () => {
-    const colors = ['#4a7c6a', '#b8975a', '#1e3a2f', '#f5ede8'];
+    const colors = ['hsl(var(--sage))', '#b8975a', 'hsl(var(--forest))', '#f5ede8'];
     confetti({ particleCount: 80, spread: 70, origin: { y: 0.4 }, colors });
   };
 

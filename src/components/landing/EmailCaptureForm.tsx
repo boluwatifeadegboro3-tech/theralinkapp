@@ -207,7 +207,7 @@ export function EmailCaptureForm({
             style={
               isDark
                 ? { background: 'var(--ll-cream)', color: 'var(--ll-ink)', fontFamily: 'inherit' }
-                : { background: 'var(--ll-ink)', color: '#f7f4ef', fontFamily: 'inherit' }
+                : { background: 'var(--ll-ink)', color: 'hsl(var(--cream))', fontFamily: 'inherit' }
             }
           >
             {status === 'loading' ? (

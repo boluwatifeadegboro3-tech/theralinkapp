@@ -11,7 +11,7 @@ export const SplashScreen = forwardRef<HTMLDivElement>(function SplashScreen(_pr
     <div
       ref={ref}
       className="flex flex-col items-center justify-center"
-      style={{ backgroundColor: "#f7f4ef", minHeight: "100dvh" }}
+      style={{ backgroundColor: "hsl(var(--cream))", minHeight: "100dvh" }}
       aria-hidden="true"
     >
       <div
@@ -21,7 +21,7 @@ export const SplashScreen = forwardRef<HTMLDivElement>(function SplashScreen(_pr
             "'Cormorant Garamond', Georgia, Cambria, 'Times New Roman', serif",
           fontSize: 32,
           fontWeight: 400,
-          color: "#1e3a2f",
+          color: "hsl(var(--forest))",
           letterSpacing: "1px",
           lineHeight: 1,
         }}
@@ -43,7 +43,7 @@ export const SplashScreen = forwardRef<HTMLDivElement>(function SplashScreen(_pr
           position: absolute;
           top: 0; bottom: 0; left: 0;
           width: 45%;
-          background-color: #4a7c6a;
+          background-color: hsl(var(--sage));
           animation: tl-splash-sweep 1.4s linear infinite;
         }
         @keyframes tl-splash-sweep {

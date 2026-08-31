@@ -21,7 +21,7 @@ import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 
 
 // --- Design tokens (cream/forest/sage) -----------------------------------
-const CREAM = '#f7f4ef';
+const CREAM = 'hsl(var(--cream))';
 const CREAM_DEEP = '#e8e1d4';
 const FOREST = 'hsl(152 45% 38%)';
 const FOREST_DEEP = '#1f3d33';
@@ -1269,7 +1269,7 @@ function ContinueButton({ onClick, disabled, label = 'Continue' }: { onClick: ()
       className="mt-8 mx-auto flex items-center gap-2 px-6 py-3 rounded-full transition-all disabled:opacity-40"
       style={{
         background: FOREST_DEEP,
-        color: '#f7f4ef',
+        color: 'hsl(var(--cream))',
         fontFamily: "'Outfit', sans-serif",
         fontSize: 14,
         letterSpacing: 0.3,
@@ -1687,7 +1687,7 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
           className="px-6 py-3 rounded-full transition-all disabled:opacity-40"
           style={{
             background: FOREST_DEEP,
-            color: '#f7f4ef',
+            color: 'hsl(var(--cream))',
             fontFamily: "'Outfit', sans-serif",
             fontSize: 14,
           }}

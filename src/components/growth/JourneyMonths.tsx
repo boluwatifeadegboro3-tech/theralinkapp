@@ -4,7 +4,7 @@ import type { TimelineEvent } from '@/hooks/useJourneyData';
 const INK = '#1a1a14';
 const INK_SOFT = '#5a564e';
 const MUTED = '#9e9889';
-const ACCENT = '#4a7c6a';
+const ACCENT = 'hsl(var(--sage))';
 
 interface Props {
   events: TimelineEvent[];

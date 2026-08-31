@@ -8,7 +8,7 @@ import { toolRouteInfo } from '@/lib/toolRoutes';
 import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
-const FOREST_DEEP = '#4a7c6a';
+const FOREST_DEEP = 'hsl(var(--sage))';
 const FOREST = '#5f8f7b';
 const CREAM = '#f9f7f1';
 const INK = '#3a3a3a';

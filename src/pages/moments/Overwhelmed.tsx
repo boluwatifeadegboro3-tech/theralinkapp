@@ -9,8 +9,8 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 
 type Step = 'settle' | 'offload' | 'thinking' | 'plan' | 'parked';
 
-const SAGE = '#4a7c6a';
-const INK = '#1e3a2f';
+const SAGE = 'hsl(var(--sage))';
+const INK = 'hsl(var(--forest))';
 const BREATH_SECONDS = 40;
 
 export default function Overwhelmed() {
@@ -102,7 +102,7 @@ export default function Overwhelmed() {
   const tail = 'down here';
 
   return (
-    <MomentChrome background="linear-gradient(180deg, #f7f4ef 0%, #efeae0 100%)">
+    <MomentChrome background="linear-gradient(180deg, hsl(var(--cream)) 0%, hsl(var(--cream-deep)) 100%)">
       <div className="pt-4 pb-2">
         {step === 'plan' && (
           <button
@@ -129,12 +129,12 @@ export default function Overwhelmed() {
           {step === 'parked' && <>It's set down.</>}
         </h1>
         {step === 'settle' && (
-          <p className="text-[14px] mt-2" style={{ color: '#5a544c' }}>
+          <p className="text-[14px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>
             Nothing to decide. Just follow the circle.
           </p>
         )}
         {step === 'offload' && (
-          <p className="text-[14px] mt-2" style={{ color: '#5a544c' }}>
+          <p className="text-[14px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>
             Type what's on you. Theralink will choose what to start with.
           </p>
         )}
@@ -155,14 +155,14 @@ export default function Overwhelmed() {
           <p className="mt-8 text-[15px]" style={{ color: INK }}>
             {phase === 'in' ? 'Breathe in…' : phase === 'hold' ? 'Hold' : 'Breathe out…'}
           </p>
-          <p className="mt-1 text-[12px]" style={{ color: '#5a544c' }}>
+          <p className="mt-1 text-[12px]" style={{ color: 'hsl(var(--ink-soft))' }}>
             {secondsLeft}s
           </p>
           <button
             type="button"
             onClick={() => setStep('offload')}
             className="mt-8 text-[13px] underline-offset-4 hover:underline"
-            style={{ color: '#5a544c' }}
+            style={{ color: 'hsl(var(--ink-soft))' }}
           >
             Skip ahead
           </button>
@@ -184,7 +184,7 @@ export default function Overwhelmed() {
                   onChange={(e) => update(i, e.target.value)}
                   placeholder="one thing on its own line…"
                   className="flex-1 bg-transparent outline-none text-[14px] placeholder:opacity-40"
-                  style={{ color: '#2a2620' }}
+                  style={{ color: 'hsl(var(--ink))' }}
                 />
               </div>
             ))}
@@ -208,7 +208,7 @@ export default function Overwhelmed() {
               type="button"
               onClick={decideForMe}
               className="w-full px-5 py-3.5 rounded-full text-[14px] font-medium transition-opacity hover:opacity-90"
-              style={{ background: INK, color: '#f7f4ef' }}
+              style={{ background: INK, color: 'hsl(var(--cream))' }}
             >
               Tell me where to start
             </button>
@@ -220,7 +220,7 @@ export default function Overwhelmed() {
                 setStep('parked');
               }}
               className="text-[13px] underline-offset-4 hover:underline"
-              style={{ color: '#5a544c' }}
+              style={{ color: 'hsl(var(--ink-soft))' }}
             >
               Or just leave it here and be done
             </button>
@@ -231,7 +231,7 @@ export default function Overwhelmed() {
       {step === 'thinking' && (
         <div className="flex-1 flex flex-col items-center justify-center gap-3">
           <Loader2 className="w-5 h-5 animate-spin" style={{ color: SAGE }} />
-          <p className="text-[13px]" style={{ color: '#5a544c' }}>
+          <p className="text-[13px]" style={{ color: 'hsl(var(--ink-soft))' }}>
             Working out the one thing that matters most…
           </p>
         </div>
@@ -247,7 +247,7 @@ export default function Overwhelmed() {
               <p className="text-[11px] uppercase tracking-wider mb-1" style={{ color: SAGE }}>
                 The one to hold today
               </p>
-              <p className="text-[15px]" style={{ color: '#2a2620' }}>{plan.pick}</p>
+              <p className="text-[15px]" style={{ color: 'hsl(var(--ink))' }}>{plan.pick}</p>
             </div>
           )}
 
@@ -260,7 +260,7 @@ export default function Overwhelmed() {
             </p>
             <p className="text-[15px] leading-snug" style={{ color: INK }}>{plan.step}</p>
             {plan.why && (
-              <p className="text-[13px] mt-2" style={{ color: '#5a544c' }}>{plan.why}</p>
+              <p className="text-[13px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>{plan.why}</p>
             )}
           </div>
 
@@ -269,7 +269,7 @@ export default function Overwhelmed() {
               type="button"
               onClick={() => setStep('parked')}
               className="w-full px-5 py-3.5 rounded-full text-[14px] font-medium transition-opacity hover:opacity-90"
-              style={{ background: INK, color: '#f7f4ef' }}
+              style={{ background: INK, color: 'hsl(var(--cream))' }}
             >
               Okay, I'll start there
             </button>
@@ -280,7 +280,7 @@ export default function Overwhelmed() {
                 navigate(`/journal/new?prompt=${encodeURIComponent(plan.pick || plan.step)}`);
               }}
               className="text-[13px] underline-offset-4 hover:underline"
-              style={{ color: '#5a544c' }}
+              style={{ color: 'hsl(var(--ink-soft))' }}
             >
               Something else instead. write about it
             </button>
@@ -290,7 +290,7 @@ export default function Overwhelmed() {
 
       {step === 'parked' && (
         <div className="flex-1 flex flex-col items-center justify-center text-center">
-          <p className="text-[13px]" style={{ color: '#5a544c' }}>
+          <p className="text-[13px]" style={{ color: 'hsl(var(--ink-soft))' }}>
             You don't have to pick any of it back up tonight.
           </p>
           <MomentReflection momentId="overwhelmed" />

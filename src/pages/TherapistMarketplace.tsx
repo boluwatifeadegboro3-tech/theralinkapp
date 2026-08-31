@@ -19,7 +19,7 @@ import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge'
 const FOREST = '#3a5a4a';
 const FOREST_DEEP = '#2d4a3a';
 const SAGE = '#a8c0a0';
-const CREAM = '#f7f4ef';
+const CREAM = 'hsl(var(--cream))';
 const SAGE_PALE = '#e8efe8';
 const INK = '#2d2d2d';
 const INK_SOFT = '#5a5a5a';
@@ -166,7 +166,7 @@ function Card({
           style={
             requested
               ? { background: '#eef6f1', color: '#4a7a65', border: '1px solid #c8e0d4' }
-              : { background: FOREST_DEEP, color: '#f7f4ef', border: '1px solid transparent' }
+              : { background: FOREST_DEEP, color: 'hsl(var(--cream))', border: '1px solid transparent' }
           }
         >
           {requested ? 'Connected ✓' : 'Request session'}
@@ -379,7 +379,7 @@ export default function TherapistMarketplace() {
           <Link
             to="/my-therapist"
             className="inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-semibold shadow-large"
-            style={{ background: FOREST_DEEP, color: '#f7f4ef' }}
+            style={{ background: FOREST_DEEP, color: 'hsl(var(--cream))' }}
           >
             <span
               className="inline-flex items-center justify-center rounded-full text-xs"

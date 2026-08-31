@@ -45,7 +45,7 @@ export function ProgressOverview() {
           />
 
           {data.pattern && (
-            <div className="rounded-2xl p-4" style={{ background: '#f7f4ef', border: '1px solid #ece9e0' }}>
+            <div className="rounded-2xl p-4" style={{ background: 'hsl(var(--cream))', border: '1px solid #ece9e0' }}>
               <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
                 A pattern we noticed
               </p>

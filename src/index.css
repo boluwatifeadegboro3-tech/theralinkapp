@@ -26,28 +26,28 @@
   :root {
     /* Theralink palette — cream surfaces, sage accents, forest depth */
 
-    --background: 36 35% 95%;            /* #f7f4ef cream */
-    --surface-warm: 36 50% 98%;          /* #fdfcfa warm white */
-    --foreground: 36 14% 14%;            /* #2a2620 ink */
+    --background: 36 35% 95%;            /* hsl(var(--cream)) cream */
+    --surface-warm: 36 50% 98%;          /* hsl(var(--surface-warm)) warm white */
+    --foreground: 36 14% 14%;            /* hsl(var(--ink)) ink */
 
     --card: 0 0% 100%;                   /* #ffffff */
     --card-foreground: 36 14% 14%;
-    --card-border: 36 33% 91%;           /* #efeae0 cream deep */
+    --card-border: 36 33% 91%;           /* hsl(var(--cream-deep)) cream deep */
 
     --popover: 0 0% 100%;
     --popover-foreground: 36 14% 14%;
 
-    --primary: 156 26% 39%;              /* #4a7c6a sage */
+    --primary: 156 26% 39%;              /* hsl(var(--sage)) sage */
     --primary-foreground: 36 35% 95%;    /* cream */
 
     --secondary: 16 53% 49%;             /* #c4623a rust */
     --secondary-foreground: 36 35% 95%;
 
     --muted: 36 33% 91%;                 /* cream deep */
-    --muted-foreground: 36 8% 32%;       /* #5a544c ink soft */
-    --faint-foreground: #8b8478;         /* ink muted */
+    --muted-foreground: 36 8% 32%;       /* hsl(var(--ink-soft)) ink soft */
+    --faint-foreground: hsl(var(--ink-muted));         /* ink muted */
 
-    --accent: 144 17% 87%;               /* #d8e2dc sage pale */
+    --accent: 144 17% 87%;               /* hsl(var(--sage-pale)) sage pale */
     --accent-foreground: 152 33% 18%;    /* forest */
 
     --destructive: 16 53% 49%;           /* rust */
@@ -64,16 +64,16 @@
 
     --gold: 36 36% 54%;                  /* #b8975a */
     --rust: 16 53% 49%;                  /* #c4623a */
-    --ink: 36 14% 14%;                   /* #2a2620 */
-    --ink-soft: 36 8% 32%;               /* #5a544c */
-    --ink-muted: 36 8% 51%;              /* #8b8478 */
+    --ink: 36 14% 14%;                   /* hsl(var(--ink)) */
+    --ink-soft: 36 8% 32%;               /* hsl(var(--ink-soft)) */
+    --ink-muted: 36 8% 51%;              /* hsl(var(--ink-muted)) */
 
-    --cream: 36 35% 95%;                 /* #f7f4ef */
-    --cream-deep: 36 33% 91%;            /* #efeae0 */
-    --sage: 156 26% 39%;                 /* #4a7c6a */
+    --cream: 36 35% 95%;                 /* hsl(var(--cream)) */
+    --cream-deep: 36 33% 91%;            /* hsl(var(--cream-deep)) */
+    --sage: 156 26% 39%;                 /* hsl(var(--sage)) */
     --sage-soft: 144 16% 60%;            /* #8aa89a */
-    --sage-pale: 144 17% 87%;            /* #d8e2dc */
-    --forest: 152 33% 18%;               /* #1e3a2f */
+    --sage-pale: 144 17% 87%;            /* hsl(var(--sage-pale)) */
+    --forest: 152 33% 18%;               /* hsl(var(--forest)) */
     --forest-soft: 152 30% 25%;          /* #2d5142 */
 
     --border: 36 33% 91%;                /* cream deep */
@@ -237,7 +237,7 @@
   .route-frame {
     position: relative;
     min-height: 100dvh;
-    background-color: #f7f4ef;
+    background-color: hsl(var(--cream));
   }
 
   /* Immediate tap feedback for primary tappable surfaces. */
@@ -265,7 +265,7 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    background-color: #f7f4ef;
+    background-color: hsl(var(--cream));
     font-family: var(--font-sans);
     font-weight: 400;
     font-feature-settings: "rlig" 1, "calt" 1;
@@ -538,17 +538,17 @@
    LANDING THEME — re-exports global tokens, adds gold radial wash
    ============================================================ */
 .landing-theme {
-  --ll-cream: #f7f4ef;
-  --ll-warm-white: #fdfcfa;
-  --ll-ink: #1a1714;
+  --ll-cream: hsl(var(--cream));
+  --ll-warm-white: hsl(var(--surface-warm));
+  --ll-ink: hsl(var(--ink));
   --ll-ink-light: #5a5550;
   --ll-ink-muted: #9a9390;
-  --ll-sage: #4a7c6a;
+  --ll-sage: hsl(var(--sage));
   --ll-sage-light: #e8f0ec;
   --ll-rust: #c4623a;
   --ll-rust-light: #f5ede8;
   --ll-gold: #b8975a;
-  --ll-border: #e8e4de;
+  --ll-border: hsl(var(--border));
 
   background: var(--ll-cream);
   color: var(--ll-ink);

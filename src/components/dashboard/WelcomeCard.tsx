@@ -49,7 +49,7 @@ export function WelcomeCard() {
             <Heart className="h-5 w-5 text-primary" />
           </div>
           <div>
-            <p className="eyebrow" style={{ color: '#4a7c6a' }}>Welcome</p>
+            <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Welcome</p>
             <h3 className="font-display font-light text-lg text-foreground leading-tight">
               Welcome to <em className="text-gold not-italic italic">Theralink</em>
             </h3>

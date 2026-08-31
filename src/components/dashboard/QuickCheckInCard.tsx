@@ -9,7 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 
-const FOREST = '#4a7c6a';
+const FOREST = 'hsl(var(--sage))';
 const INK = '#1a1a14';
 const INK_SOFT = '#5a564e';
 

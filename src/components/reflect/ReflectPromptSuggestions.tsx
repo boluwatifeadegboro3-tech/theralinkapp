@@ -3,7 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useMemoryFacts } from '@/hooks/useMemoryFacts';
 
-const ACCENT = '#4a7c6a';
+const ACCENT = 'hsl(var(--sage))';
 const MUTED = '#9e9889';
 const DISMISS_KEY = 'theralink:reflect-suggestions-dismissed';
 

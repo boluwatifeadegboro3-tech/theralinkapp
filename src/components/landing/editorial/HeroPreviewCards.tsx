@@ -5,8 +5,8 @@ interface Props {
 }
 
 const FOREST = '#2d4a3e';
-const SAGE = '#4a7c6a';
-const INK = '#1a1714';
+const SAGE = 'hsl(var(--sage))';
+const INK = 'hsl(var(--ink))';
 const INK_2 = '#3a3830';
 const MUTED = '#9a9390';
 
@@ -38,8 +38,8 @@ function TherapistMock({ wrapperClass, variant }: { wrapperClass: string; varian
       <div
         className="rounded-[22px] overflow-hidden"
         style={{
-          background: '#fdfcfa',
-          border: '1px solid #e8e4de',
+          background: 'hsl(var(--surface-warm))',
+          border: '1px solid hsl(var(--border))',
           boxShadow: '0 12px 40px rgba(0,0,0,0.08)',
         }}
       >
@@ -140,7 +140,7 @@ function ClientMock({ wrapperClass, variant }: { wrapperClass: string; variant: 
       <div
         className="rounded-[22px] overflow-hidden"
         style={{
-          background: '#f7f4ef',
+          background: 'hsl(var(--cream))',
           border: '1px solid #e8e3d8',
           boxShadow: '0 12px 40px rgba(0,0,0,0.08)',
         }}

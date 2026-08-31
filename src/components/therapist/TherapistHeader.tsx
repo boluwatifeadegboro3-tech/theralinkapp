@@ -49,7 +49,7 @@ export function TherapistHeader(_props: TherapistHeaderProps) {
             to="/therapist?view=settings"
             aria-label="Profile settings"
             className="w-9 h-9 rounded-full flex items-center justify-center text-cream text-xs font-semibold font-sans"
-            style={{ background: 'linear-gradient(135deg, #4a7c6a, #6a9c8a)' }}
+            style={{ background: 'linear-gradient(135deg, hsl(var(--sage)), #6a9c8a)' }}
           >
             {initials}
           </Link>

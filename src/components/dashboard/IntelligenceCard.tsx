@@ -6,9 +6,9 @@ import { useUserIntelligence, type IntelligenceInsight } from '@/hooks/useUserIn
 import { resolveSuggestionRoute } from '@/lib/appRoutes';
 
 const FOREST_DEEP = '#2d4a3e';
-const FOREST = '#4a7c6a';
+const FOREST = 'hsl(var(--sage))';
 const AMBER = '#a8563f';
-const CREAM = '#f7f4ef';
+const CREAM = 'hsl(var(--cream))';
 
 interface IntelligenceCardProps {
   hasRiskFlag?: boolean;

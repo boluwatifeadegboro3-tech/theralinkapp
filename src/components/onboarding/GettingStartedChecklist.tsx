@@ -43,7 +43,7 @@ export function GettingStartedChecklist() {
               <PartyPopper className="h-5 w-5 text-primary" />
             </div>
             <div>
-              <p className="eyebrow" style={{ color: '#4a7c6a' }}>Well done</p>
+              <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Well done</p>
               <h3 className="font-display font-light text-lg text-foreground leading-tight">
                 You have completed your first <em className="text-gold not-italic italic">Theralink journey</em>
               </h3>
@@ -88,7 +88,7 @@ export function GettingStartedChecklist() {
             <TheralinkLogo size="sm" className="!h-6" />
           </div>
           <div>
-            <p className="eyebrow" style={{ color: '#4a7c6a' }}>Start here</p>
+            <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Start here</p>
             <h3 className="font-display font-light text-lg text-foreground leading-tight">
               Your first <em className="text-gold not-italic italic">Theralink journey</em>
             </h3>

@@ -141,20 +141,20 @@ export function AddToHomeBanner() {
     >
       <div
         className="pointer-events-auto mx-auto max-w-md rounded-2xl border bg-cream shadow-md px-4 py-3 flex items-start gap-3"
-        style={{ borderColor: '#efeae0', color: '#1e3a2f' }}
+        style={{ borderColor: 'hsl(var(--cream-deep))', color: 'hsl(var(--forest))' }}
       >
         <div
           className="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center"
-          style={{ background: '#1e3a2f', color: '#f7f4ef' }}
+          style={{ background: 'hsl(var(--forest))', color: 'hsl(var(--cream))' }}
         >
           <Plus className="w-5 h-5" strokeWidth={2} />
         </div>
         <div className="flex-1 min-w-0 pr-1">
-          <p className="text-sm font-medium leading-snug break-words" style={{ color: '#1e3a2f' }}>
+          <p className="text-sm font-medium leading-snug break-words" style={{ color: 'hsl(var(--forest))' }}>
             Add Theralink to your home screen
           </p>
           {iosHint ? (
-            <p className="mt-1 text-xs leading-relaxed break-words" style={{ color: '#4a7c6a' }}>
+            <p className="mt-1 text-xs leading-relaxed break-words" style={{ color: 'hsl(var(--sage))' }}>
               Tap{' '}
               <Share
                 className="inline-block align-[-2px] w-3.5 h-3.5 mx-0.5"
@@ -163,7 +163,7 @@ export function AddToHomeBanner() {
               then “Add to Home Screen” for the full experience.
             </p>
           ) : (
-            <p className="mt-1 text-xs leading-relaxed break-words" style={{ color: '#4a7c6a' }}>
+            <p className="mt-1 text-xs leading-relaxed break-words" style={{ color: 'hsl(var(--sage))' }}>
               Faster access. Feels like a real app.
             </p>
           )}
@@ -172,7 +172,7 @@ export function AddToHomeBanner() {
               type="button"
               onClick={install}
               className="mt-2 text-xs font-medium underline tap-press"
-              style={{ color: '#4a7c6a' }}
+              style={{ color: 'hsl(var(--sage))' }}
             >
               Add to Home Screen
             </button>
@@ -183,7 +183,7 @@ export function AddToHomeBanner() {
           onClick={dismiss}
           aria-label="Dismiss"
           className="shrink-0 -mr-1 w-7 h-7 rounded-full flex items-center justify-center hover:bg-black/5 tap-press"
-          style={{ color: '#5a544c' }}
+          style={{ color: 'hsl(var(--ink-soft))' }}
         >
           <X className="w-4 h-4" />
         </button>

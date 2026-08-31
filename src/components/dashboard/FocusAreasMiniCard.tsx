@@ -26,7 +26,7 @@ export function FocusAreasMiniCard() {
   return (
     <div className="rounded-[20px] bg-card border border-card-border p-5 flex flex-col gap-3 h-full">
       <div className="flex items-center justify-between">
-        <p className="eyebrow" style={{ color: '#4a7c6a' }}>Your focus</p>
+        <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Your focus</p>
         <Link to="/profile/focus-areas" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Edit focus areas">
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>

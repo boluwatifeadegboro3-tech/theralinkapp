@@ -34,7 +34,7 @@ export function FirstJourneyCard() {
             <Heart className="h-5 w-5 text-primary" />
           </div>
           <div className="min-w-0">
-            <p className="eyebrow" style={{ color: '#4a7c6a' }}>Welcome to Theralink</p>
+            <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Welcome to Theralink</p>
             <h3 className="font-display font-light text-lg text-foreground leading-tight">
               Your first <em className="text-gold not-italic italic">journey</em>
               <span className="ml-2 text-xs font-sans text-muted-foreground">

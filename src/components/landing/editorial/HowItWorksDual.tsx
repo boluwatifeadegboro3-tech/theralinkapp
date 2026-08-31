@@ -118,7 +118,7 @@ export function HowItWorksDual() {
               items={THERAPIST_ITEMS.map((it, i) =>
                 t(`how.therapist.items.${i + 1}`, it),
               )}
-              accent="#4a7c6a"
+              accent="hsl(var(--sage))"
               bg="var(--ll-sage-light)"
             />
           </div>

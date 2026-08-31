@@ -324,7 +324,7 @@ export function HomeView({
                 >
                   <div
                     className="w-11 h-11 rounded-2xl flex items-center justify-center text-cream text-sm font-medium shrink-0"
-                    style={{ background: 'linear-gradient(135deg, #4a7c6a 0%, #6a9c8a 100%)' }}
+                    style={{ background: 'linear-gradient(135deg, hsl(var(--sage)) 0%, #6a9c8a 100%)' }}
                   >
                     {(name[0] || 'C').toUpperCase()}
                   </div>

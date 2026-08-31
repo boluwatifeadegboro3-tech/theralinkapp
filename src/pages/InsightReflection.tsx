@@ -18,12 +18,12 @@ import type { TheralinkNotice } from '@/hooks/useTheralinkNotices';
  * (c) offer navigation to the Timeline or Home.
  */
 
-const CREAM = '#f7f4ef';
+const CREAM = 'hsl(var(--cream))';
 const FOREST = '#2d4a3e';
-const SAGE = '#4a7c6a';
-const SAGE_BG = '#d8e2dc';
-const INK = '#2a2620';
-const INK_MUTED = '#8b8478';
+const SAGE = 'hsl(var(--sage))';
+const SAGE_BG = 'hsl(var(--sage-pale))';
+const INK = 'hsl(var(--ink))';
+const INK_MUTED = 'hsl(var(--ink-muted))';
 
 interface LocationState {
   notice?: TheralinkNotice;

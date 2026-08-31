@@ -10,7 +10,7 @@ export function SectionHeader({ label, subtitle, showAll, onToggle, canToggle = 
   return (
     <div className="mb-3 flex items-baseline justify-between gap-3">
       <div>
-        <p className="eyebrow" style={{ color: '#4a7c6a' }}>{label}</p>
+        <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{label}</p>
         {subtitle && <p className="text-xs text-muted-foreground mt-1">{subtitle}</p>}
       </div>
       {canToggle && onToggle && (

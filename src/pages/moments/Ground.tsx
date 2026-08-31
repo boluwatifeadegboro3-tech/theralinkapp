@@ -78,7 +78,7 @@ export default function Ground() {
                 style={
                   isActive
                     ? {
-                        background: '#f7f4ef',
+                        background: 'hsl(var(--cream))',
                         boxShadow: '0 12px 28px -10px rgba(168,90,62,0.3)',
                       }
                     : {
@@ -98,13 +98,13 @@ export default function Ground() {
                   {s.n}
                 </span>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[14px] font-medium" style={{ color: '#2a2620' }}>
+                  <p className="text-[14px] font-medium" style={{ color: 'hsl(var(--ink))' }}>
                     {s.name}
                   </p>
                   {isActive && (
                     <p
                       className="text-[12px] italic mt-1"
-                      style={{ color: '#8b8478', fontFamily: "'Cormorant Garamond', serif" }}
+                      style={{ color: 'hsl(var(--ink-muted))', fontFamily: "'Cormorant Garamond', serif" }}
                     >
                       {s.hint}
                     </p>

@@ -8,11 +8,11 @@ import { fireMilestone } from '@/lib/milestones';
 import { toast } from '@/hooks/use-toast';
 import { ReflectPromptSuggestions } from '@/components/reflect/ReflectPromptSuggestions';
 
-const CREAM = '#f7f4ef';
+const CREAM = 'hsl(var(--cream))';
 const FOREST = '#2d4a3e';
-const SAGE = '#4a7c6a';
-const INK = '#2a2620';
-const INK_MUTED = '#8b8478';
+const SAGE = 'hsl(var(--sage))';
+const INK = 'hsl(var(--ink))';
+const INK_MUTED = 'hsl(var(--ink-muted))';
 
 export default function Reflect() {
   const navigate = useNavigate();
