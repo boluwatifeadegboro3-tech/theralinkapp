@@ -110,29 +110,38 @@ export default function Landing() {
           <a href="#faq" className="text-[14px] transition-colors hover:opacity-100" style={{ color: 'var(--ll-ink-light)' }}>
             FAQ
           </a>
-          <Link to="/auth" className="text-[14px] transition-colors" style={{ color: 'var(--ll-ink-light)' }}>
+          <Link
+            to="/auth"
+            className="inline-flex items-center justify-center h-9 px-4 rounded-full text-[14px] font-medium border transition-colors whitespace-nowrap"
+            style={{ color: 'var(--ll-ink-light)', borderColor: 'var(--ll-border)' }}
+          >
             Sign in
           </Link>
           <Link
             to="/auth?mode=signup"
-            className="text-[14px] font-medium px-4 py-2 rounded-full transition-colors"
+            className="inline-flex items-center justify-center h-9 px-5 rounded-full text-[14px] font-medium transition-colors whitespace-nowrap"
             style={{ background: 'var(--ll-sage)', color: 'var(--ll-cream)' }}
           >
             Sign up
           </Link>
         </div>
-        <div className="md:hidden flex items-center gap-3">
-          <Link to="/auth" className="text-[13px]" style={{ color: 'var(--ll-ink-light)' }}>
+        <div className="md:hidden flex items-center gap-2">
+          <Link
+            to="/auth"
+            className="inline-flex items-center justify-center h-8 px-3 rounded-full text-[13px] font-medium border whitespace-nowrap"
+            style={{ color: 'var(--ll-ink-light)', borderColor: 'var(--ll-border)' }}
+          >
             Sign in
           </Link>
           <Link
             to="/auth?mode=signup"
-            className="text-[13px] font-medium px-3 py-1.5 rounded-full"
+            className="inline-flex items-center justify-center h-8 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap"
             style={{ background: 'var(--ll-sage)', color: 'var(--ll-cream)' }}
           >
             Sign up
           </Link>
         </div>
+
       </nav>
 
       <main className="flex-1">
