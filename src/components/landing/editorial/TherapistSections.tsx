@@ -31,7 +31,7 @@ function Tick() {
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
         <path
           d="M2 5l2.5 2.5L8 3"
-          stroke="#4a7c6a"
+          stroke="hsl(var(--sage))"
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"

@@ -27,7 +27,7 @@ export function RecoveryCard({ start, now, faster }: Props) {
       </p>
 
       <div className="grid grid-cols-2 gap-3 mt-4">
-        <div className="rounded-xl p-3.5" style={{ background: '#f7f4ef' }}>
+        <div className="rounded-xl p-3.5" style={{ background: 'hsl(var(--cream))' }}>
           <p className="text-[11.5px]" style={{ color: MUTED }}>
             When you started
           </p>

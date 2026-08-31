@@ -18,8 +18,8 @@ interface Entry {
   created_at: string;
 }
 
-const SAGE = '#4a7c6a';
-const FOREST = '#1e3a2f';
+const SAGE = 'hsl(var(--sage))';
+const FOREST = 'hsl(var(--forest))';
 const INK_SOFT = '#5a5648';
 const MUTED = '#9e9889';
 const CARD_BG = '#ffffff';

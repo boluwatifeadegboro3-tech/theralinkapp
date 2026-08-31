@@ -53,7 +53,7 @@ export function ShareWithTherapistCard({ therapistLinkId, summary }: Props) {
       <p className="text-[13.5px] mt-1.5 leading-snug" style={{ color: INK }}>
         Send a short summary of where you are right now, so your next session starts in the right place.
       </p>
-      <p className="text-[12.5px] mt-2 leading-snug rounded-xl p-3" style={{ background: '#f7f4ef', color: INK_SOFT }}>
+      <p className="text-[12.5px] mt-2 leading-snug rounded-xl p-3" style={{ background: 'hsl(var(--cream))', color: INK_SOFT }}>
         {summary}
       </p>
       <button

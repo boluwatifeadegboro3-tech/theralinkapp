@@ -188,7 +188,7 @@ export default function JournalNewEntry() {
             disabled={saving || !body.trim()}
             style={{
               background: body.trim() ? FOREST : '#d8d2c4',
-              color: '#f7f4ef',
+              color: 'hsl(var(--cream))',
               borderRadius: 999,
               padding: '8px 16px',
               fontSize: 13,

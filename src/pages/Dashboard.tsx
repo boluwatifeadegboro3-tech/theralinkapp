@@ -141,7 +141,7 @@ export default function Dashboard() {
     try { sessionStorage.removeItem('theralink_welcome_confetti'); } catch {}
     const t = setTimeout(() => {
       void import('canvas-confetti').then(({ default: confetti }) => {
-        const colors = ['#4a7c6a', '#b8975a', '#1e3a2f', '#f5ede8'];
+        const colors = ['hsl(var(--sage))', '#b8975a', 'hsl(var(--forest))', '#f5ede8'];
         confetti({ particleCount: 90, spread: 75, origin: { y: 0.35 }, colors });
         setTimeout(() => confetti({ particleCount: 50, spread: 100, origin: { y: 0.3 }, colors }), 350);
       });
@@ -279,7 +279,7 @@ export default function Dashboard() {
               </PageErrorBoundary>
 
               <div className="space-y-3">
-                <p className="eyebrow" style={{ color: '#4a7c6a' }}>If you're in crisis</p>
+                <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>If you're in crisis</p>
                 <PageErrorBoundary>
                   <EmergencyRegulationButton variant="inline" />
                 </PageErrorBoundary>

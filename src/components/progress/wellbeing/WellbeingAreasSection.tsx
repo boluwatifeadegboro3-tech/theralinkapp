@@ -76,7 +76,7 @@ export function WellbeingAreasSection() {
           </div>
 
           {data.lowData && (
-            <div className="rounded-2xl p-4" style={{ background: '#f7f4ef', border: '1px solid #ece9e0' }}>
+            <div className="rounded-2xl p-4" style={{ background: 'hsl(var(--cream))', border: '1px solid #ece9e0' }}>
               <p className="text-[13px] leading-snug" style={{ color: INK_SOFT }}>
                 Based on {data.checkInCount} check-in{data.checkInCount === 1 ? '' : 's'} — this may not yet show a
                 reliable trend.

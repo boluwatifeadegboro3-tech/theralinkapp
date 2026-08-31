@@ -3,7 +3,7 @@ import { useMemoryFacts } from '@/hooks/useMemoryFacts';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { getTimeBand } from '@/lib/todaysFocusAnchor';
 
-const ACCENT = '#4a7c6a';
+const ACCENT = 'hsl(var(--sage))';
 const MUTED = '#9e9889';
 
 const TIME_PROMPTS: Record<string, string[]> = {

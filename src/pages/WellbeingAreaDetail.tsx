@@ -140,7 +140,7 @@ export default function WellbeingAreaDetail() {
               <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                 {[
                   ['Better days', area.betterDays, '#eef6f1'],
-                  ['In between', area.middleDays, '#f7f4ef'],
+                  ['In between', area.middleDays, 'hsl(var(--cream))'],
                   ['Difficult days', area.difficultDays, '#fbf3f0'],
                 ].map(([label, value, bg]) => (
                   <div key={label as string} className="rounded-xl py-3" style={{ background: bg as string, border: '1px solid #ece9e0' }}>

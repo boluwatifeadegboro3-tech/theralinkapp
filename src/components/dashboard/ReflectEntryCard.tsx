@@ -2,9 +2,9 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
 const CREAM = '#f0ede6';
-const SAGE = '#4a7c6a';
+const SAGE = 'hsl(var(--sage))';
 const FOREST = '#2d4a3e';
-const INK_MUTED = '#8b8478';
+const INK_MUTED = 'hsl(var(--ink-muted))';
 
 /**
  * Soft entry point for Reflection Mode on the home screen.
@@ -19,7 +19,7 @@ export function ReflectEntryCard() {
       style={{
         width: '100%',
         background: '#ffffff',
-        border: `1px solid #efeae0`,
+        border: `1px solid hsl(var(--cream-deep))`,
         borderRadius: 16,
         padding: 20,
         textAlign: 'left',

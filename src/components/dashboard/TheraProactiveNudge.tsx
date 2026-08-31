@@ -30,7 +30,7 @@ export function TheraProactiveNudge() {
   };
 
   const isElevated = signal.level === 'elevated';
-  const accent = isElevated ? '#4a7c6a' : '#7a9b8c';
+  const accent = isElevated ? 'hsl(var(--sage))' : '#7a9b8c';
 
   return (
     <div

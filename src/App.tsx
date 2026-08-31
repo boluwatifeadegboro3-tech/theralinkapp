@@ -141,7 +141,7 @@ const queryClient = new QueryClient({
 const PageLoader = () => (
   <div
     className="route-frame"
-    style={{ backgroundColor: "#f7f4ef", overflow: "hidden" }}
+    style={{ backgroundColor: "hsl(var(--cream))", overflow: "hidden" }}
     aria-hidden="true"
   />
 );
@@ -329,7 +329,7 @@ const router = createBrowserRouter(
 const App = () => (
   <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
         <RouterProvider router={router} />
       </ThemeProvider>
     </QueryClientProvider>

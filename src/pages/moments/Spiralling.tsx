@@ -90,12 +90,12 @@ export default function Spiralling() {
   return (
     <MomentChrome
       darkText
-      background="linear-gradient(180deg, #1e3a2f 0%, #2d5142 50%, #1e3a2f 100%)"
+      background="linear-gradient(180deg, hsl(var(--forest)) 0%, #2d5142 50%, hsl(var(--forest)) 100%)"
     >
       <div className="text-center pt-6 pb-4">
         <h1
           className="text-[26px] italic font-medium leading-tight"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: '#f7f4ef' }}
+          style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
         >
           Let's slow this down together
         </h1>
@@ -131,7 +131,7 @@ export default function Spiralling() {
                 background:
                   'radial-gradient(circle, rgba(216,226,220,0.3) 0%, rgba(216,226,220,0) 70%)',
                 border: '1px solid rgba(216,226,220,0.4)',
-                color: '#f7f4ef',
+                color: 'hsl(var(--cream))',
                 transform: `scale(${liveScale})`,
                 transition: `transform ${transitionDur} ease-in-out`,
               }}
@@ -166,7 +166,7 @@ export default function Spiralling() {
               style={{
                 background: 'rgba(216,226,220,0.1)',
                 border: '1px solid rgba(216,226,220,0.25)',
-                color: '#f7f4ef',
+                color: 'hsl(var(--cream))',
               }}
             >
               Try grounding instead
@@ -178,7 +178,7 @@ export default function Spiralling() {
               style={{
                 background: 'rgba(216,226,220,0.1)',
                 border: '1px solid rgba(216,226,220,0.25)',
-                color: '#f7f4ef',
+                color: 'hsl(var(--cream))',
               }}
             >
               Talk to Thera
@@ -189,7 +189,7 @@ export default function Spiralling() {
         <div className="flex-1 flex flex-col items-center justify-center">
           <p
             className="text-[22px] italic text-center mb-2"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: '#f7f4ef' }}
+            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
           >
             That's {target} rounds.
           </p>
@@ -201,7 +201,7 @@ export default function Spiralling() {
             textColor="rgba(247,244,239,0.75)"
             pillBg="rgba(216,226,220,0.08)"
             pillBorder="rgba(216,226,220,0.3)"
-            pillText="#f7f4ef"
+            pillText="hsl(var(--cream))"
             accentColor="#8aa89a"
           />
         </div>

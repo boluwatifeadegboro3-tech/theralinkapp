@@ -36,7 +36,7 @@ export default function FarAway() {
       <div className="pt-4 pb-4 relative z-10">
         <h1
           className="text-[28px] italic font-medium leading-tight"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: '#f7f4ef' }}
+          style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
         >
           Let's find your way back, slowly
         </h1>
@@ -67,7 +67,7 @@ export default function FarAway() {
           >
             ANCHOR 01
           </p>
-          <p className="text-[14px] mb-3" style={{ color: '#f7f4ef' }}>
+          <p className="text-[14px] mb-3" style={{ color: 'hsl(var(--cream))' }}>
             Name where you are.
           </p>
           <input
@@ -78,7 +78,7 @@ export default function FarAway() {
             className="w-full bg-transparent outline-none text-[15px] italic pb-1"
             style={{
               fontFamily: "'Cormorant Garamond', serif",
-              color: '#f7f4ef',
+              color: 'hsl(var(--cream))',
               borderBottom: '1px solid rgba(247,244,239,0.4)',
             }}
           />
@@ -106,7 +106,7 @@ export default function FarAway() {
           >
             ANCHOR 02
           </p>
-          <p className="text-[14px] mb-2" style={{ color: '#f7f4ef' }}>
+          <p className="text-[14px] mb-2" style={{ color: 'hsl(var(--cream))' }}>
             Find a strong sensation.
           </p>
           <p className="text-[13px]" style={{ color: 'rgba(247,244,239,0.75)' }}>
@@ -135,7 +135,7 @@ export default function FarAway() {
           >
             ANCHOR 03
           </p>
-          <p className="text-[14px] mb-3" style={{ color: '#f7f4ef' }}>
+          <p className="text-[14px] mb-3" style={{ color: 'hsl(var(--cream))' }}>
             One sentence that's true right now.
           </p>
           <input
@@ -146,7 +146,7 @@ export default function FarAway() {
             className="w-full bg-transparent outline-none text-[15px] italic pb-1"
             style={{
               fontFamily: "'Cormorant Garamond', serif",
-              color: '#f7f4ef',
+              color: 'hsl(var(--cream))',
               borderBottom: '1px solid rgba(247,244,239,0.4)',
             }}
           />
@@ -161,7 +161,7 @@ export default function FarAway() {
           style={{
             background: 'rgba(255,255,255,0.15)',
             border: '1px solid rgba(255,255,255,0.3)',
-            color: '#f7f4ef',
+            color: 'hsl(var(--cream))',
           }}
         >
           Slow body scan
@@ -173,7 +173,7 @@ export default function FarAway() {
           style={{
             background: 'rgba(255,255,255,0.15)',
             border: '1px solid rgba(255,255,255,0.3)',
-            color: '#f7f4ef',
+            color: 'hsl(var(--cream))',
           }}
         >
           Talk to Thera
@@ -186,7 +186,7 @@ export default function FarAway() {
           textColor="rgba(247,244,239,0.85)"
           pillBg="rgba(255,255,255,0.15)"
           pillBorder="rgba(255,255,255,0.35)"
-          pillText="#f7f4ef"
+          pillText="hsl(var(--cream))"
           accentColor="#6b5f7a"
         />
       )}

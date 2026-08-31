@@ -47,7 +47,7 @@ const CHIPS: Chip[] = [
   { key: 'other', label: 'Something else', custom: true },
 ];
 
-const SAGE = '#4a7c6a';
+const SAGE = 'hsl(var(--sage))';
 
 export function YourPathTodayCard() {
   const { ids, customEntries, hasAny, loading: faLoading, refresh: refreshFA } = useFocusAreas();
@@ -210,7 +210,7 @@ function CarryingStage({
           <TheralinkLogo size="sm" />
         </div>
         <div className="min-w-0">
-          <p className="eyebrow" style={{ color: '#4a7c6a' }}>Welcome to Theralink</p>
+          <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Welcome to Theralink</p>
           <h3 className="font-display font-light text-lg text-foreground leading-tight">
             What are you <em className="text-gold not-italic italic">carrying?</em>
           </h3>
@@ -416,7 +416,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
             <span
               key={label}
               className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11.5px]"
-              style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: '#1e3a2f' }}
+              style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: 'hsl(var(--forest))' }}
             >
               {label}
             </span>
@@ -479,7 +479,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
                     style={{
                       background: done ? SAGE : 'rgba(74,124,106,0.14)',
-                      color: done ? '#f7f4ef' : SAGE,
+                      color: done ? 'hsl(var(--cream))' : SAGE,
                     }}
                   >
                     {done ? <Check className="h-4 w-4" /> : <span className="text-[13px] font-semibold">{idx + 1}</span>}

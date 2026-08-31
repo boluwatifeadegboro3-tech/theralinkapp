@@ -94,7 +94,7 @@ export function CaptureFab() {
         <DialogContent className="sm:max-w-md p-0 overflow-hidden">
           <DialogTitle className="sr-only">Capture this</DialogTitle>
           <div className="px-5 pt-5 pb-3 border-b border-border/40">
-            <p className="eyebrow" style={{ color: '#4a7c6a' }}>Capture this</p>
+            <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Capture this</p>
           </div>
           <div className="px-5 pb-5">
             <p className="text-xs text-muted-foreground mb-3">

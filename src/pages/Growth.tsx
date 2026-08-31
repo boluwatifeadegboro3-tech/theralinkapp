@@ -23,7 +23,7 @@ const FOREST_DEEP = '#2d4a3e';
 const INK = '#1a1a14';
 const INK_SOFT = '#5a564e';
 const MUTED = '#9e9889';
-const CREAM = '#f7f4ef';
+const CREAM = 'hsl(var(--cream))';
 const BG = '#faf8f3';
 const CARD = { background: '#fff', border: '1px solid #ece9e0' };
 
@@ -93,6 +93,18 @@ export default function Growth() {
   }
 
   const firstCheckInLabel = data?.firstCheckInAt ? format(new Date(data.firstCheckInAt), 'MMMM') : null;
+
+  // Support is keyed off the current wellbeing score, so it either steadies,
+  // targets the weakest areas, or helps hold a good place.
+  const wbScore = data?.wellbeingScore ?? 0;
+  const supportDesc = !data?.hasEnough
+    ? 'Steps for right now, and urgent help.'
+    : wbScore < 40
+      ? 'Steadying steps for right now, and urgent help.'
+      : wbScore < 70
+        ? 'Targeted steps for the areas dragging your score.'
+        : 'Ways to hold onto where you are.';
+
 
   return (
     <div
@@ -182,20 +194,20 @@ export default function Growth() {
                   {
                     href: '/insights',
                     Icon: Lightbulb,
-                    title: 'What may be influencing it',
-                    desc: 'Feelings, situations, and habits that show up together.',
+                    title: 'Patterns',
+                    desc: 'What tends to show up together.',
                   },
                   {
                     href: '/focus/goal',
                     Icon: Target,
                     title: 'Your focus',
-                    desc: 'One area to work on, with a starting point.',
+                    desc: 'One area, one starting point.',
                   },
                   {
                     href: '/support',
                     Icon: LifeBuoy,
                     title: 'Support',
-                    desc: 'What to do right now, and urgent help.',
+                    desc: supportDesc,
                   },
                   {
                     href: '/check-in',
@@ -220,6 +232,7 @@ export default function Growth() {
                   </a>
                 ))}
               </div>
+
 
 
 

@@ -14,11 +14,11 @@ import { markNoticeAnchor } from '@/lib/interventionOutcomes';
  * exists (e.g. memory-driven notices about a specific person).
  */
 
-const SAGE = '#4a7c6a';
-const SAGE_BG = '#d8e2dc';
-const CREAM = '#f7f4ef';
-const INK_MUTED = '#8b8478';
-const FOREST = '#1e3a2f';
+const SAGE = 'hsl(var(--sage))';
+const SAGE_BG = 'hsl(var(--sage-pale))';
+const CREAM = 'hsl(var(--cream))';
+const INK_MUTED = 'hsl(var(--ink-muted))';
+const FOREST = 'hsl(var(--forest))';
 
 const MEANING: Record<TheralinkNotice['kind'], string> = {
   emotional: 'That kind of shift is sometimes worth sitting with.',

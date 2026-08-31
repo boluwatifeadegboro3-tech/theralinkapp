@@ -3,7 +3,7 @@ import { invokeFn } from '@/lib/invokeFn';
 
 const BORDER = '#e8e3d8';
 const MUTED = '#9e9889';
-const ACCENT = '#4a7c6a';
+const ACCENT = 'hsl(var(--sage))';
 
 /**
  * Content-aware "Thera suggests" line. Once the user has written a real

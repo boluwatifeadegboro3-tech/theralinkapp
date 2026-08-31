@@ -69,7 +69,7 @@ export function ProgressTrendCard({ daily }: { daily: DailyPoint[] }) {
                 aria-pressed={active}
                 className="rounded-full px-2.5 py-1 text-[11.5px] font-medium transition-colors"
                 style={{
-                  background: active ? '#eef6f1' : '#f7f4ef',
+                  background: active ? '#eef6f1' : 'hsl(var(--cream))',
                   color: active ? FOREST : INK_SOFT,
                   border: `1px solid ${active ? '#c8e0d4' : '#ece9e0'}`,
                 }}

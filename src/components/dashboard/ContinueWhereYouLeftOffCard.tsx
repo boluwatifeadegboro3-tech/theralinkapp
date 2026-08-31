@@ -28,7 +28,7 @@ export function ContinueWhereYouLeftOffCard() {
     >
       <div className="flex items-center justify-between mb-3">
         <div>
-          <p className="eyebrow" style={{ color: '#4a7c6a' }}>Pick up where you left off</p>
+          <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Pick up where you left off</p>
           <h3 className="font-display font-light text-lg text-foreground leading-tight">
             Continue your journey
           </h3>

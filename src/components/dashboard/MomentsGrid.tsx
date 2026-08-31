@@ -83,7 +83,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridP
     <section aria-label="Right now">
       {!hideHeader && (
         <div className="mb-3 flex items-baseline justify-between">
-          <p className="eyebrow" style={{ color: '#4a7c6a' }}>Right now</p>
+          <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Right now</p>
           <p className="text-xs text-muted-foreground">It's okay to just tap.</p>
         </div>
       )}

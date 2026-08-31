@@ -12,7 +12,7 @@ export default function Grief() {
 
   return (
     <MomentChrome
-      background="linear-gradient(180deg, #f7f4ef 0%, #d8e2dc 100%)"
+      background="linear-gradient(180deg, hsl(var(--cream)) 0%, hsl(var(--sage-pale)) 100%)"
       labelColor="rgba(74,124,106,0.6)"
     >
       {/* Gold radial glow upper-right */}
@@ -51,7 +51,7 @@ export default function Grief() {
             style={{
               width: 1.5,
               height: 2,
-              background: '#5a544c',
+              background: 'hsl(var(--ink-soft))',
               opacity: 0.5,
             }}
           />
@@ -59,7 +59,7 @@ export default function Grief() {
             style={{
               width: 3,
               height: 22,
-              background: 'linear-gradient(180deg, #efeae0 0%, #d8d2c4 100%)',
+              background: 'linear-gradient(180deg, hsl(var(--cream-deep)) 0%, #d8d2c4 100%)',
               borderRadius: 1,
             }}
           />
@@ -69,16 +69,16 @@ export default function Grief() {
       <div className="pt-4 pb-3 relative z-10 pr-16">
         <h1
           className="text-[28px] italic font-medium leading-tight"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: '#1e3a2f' }}
+          style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--forest))' }}
         >
           Grief comes in waves, not stages
         </h1>
-        <p className="text-[13px] mt-2" style={{ color: '#5a544c' }}>
+        <p className="text-[13px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>
           today might be heavier, or lighter, or strange. all of it is allowed.
         </p>
         <p
           className="text-[14px] mt-5 italic"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: '#4a7c6a' }}
+          style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--sage))' }}
         >
           You don't have to do anything here. But if you want, there are three small things waiting.
         </p>
@@ -111,11 +111,11 @@ export default function Grief() {
           >
             <p
               className="text-[16px] font-medium mb-1"
-              style={{ fontFamily: "'Cormorant Garamond', serif", color: '#1e3a2f' }}
+              style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--forest))' }}
             >
               {c.t}
             </p>
-            <p className="text-[12px]" style={{ color: '#5a544c' }}>
+            <p className="text-[12px]" style={{ color: 'hsl(var(--ink-soft))' }}>
               {c.s}
             </p>
           </button>
@@ -127,13 +127,13 @@ export default function Grief() {
           type="button"
           onClick={() => navigate('/thera?from=moment_grief')}
           className="w-full px-5 py-3.5 rounded-full text-[14px] font-medium"
-          style={{ background: '#4a7c6a', color: '#f7f4ef' }}
+          style={{ background: 'hsl(var(--sage))', color: 'hsl(var(--cream))' }}
         >
           Talk to Thera
         </button>
         <p
           className="text-center text-[12px] italic mt-4"
-          style={{ fontFamily: "'Cormorant Garamond', serif", color: '#8b8478' }}
+          style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--ink-muted))' }}
         >
           or sit here. the candle is enough.
         </p>

@@ -418,5 +418,5 @@ export function directionStyle(d: AreaDirection) {
   const group = directionGroup(d);
   if (group === 'improving') return { background: '#eef6f1', border: '1px solid #c8e0d4', color: '#2d4a3e' };
   if (group === 'attention') return { background: '#fbf3f0', border: '1px solid #f0d9cd', color: '#a8563f' };
-  return { background: '#f7f4ef', border: '1px solid #ece9e0', color: '#1a1a14' };
+  return { background: 'hsl(var(--cream))', border: '1px solid #ece9e0', color: '#1a1a14' };
 }

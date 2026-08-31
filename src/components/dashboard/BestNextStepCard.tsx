@@ -15,7 +15,7 @@ export function BestNextStepCard() {
       style={{ background: 'linear-gradient(135deg, #f5ede8 0%, #f0faf4 100%)' }}
       aria-label={`${step.eyebrow}: ${step.cta}`}
     >
-      <p className="eyebrow mb-2" style={{ color: '#4a7c6a' }}>{step.eyebrow}</p>
+      <p className="eyebrow mb-2" style={{ color: 'hsl(var(--sage))' }}>{step.eyebrow}</p>
       <p className="font-display font-light text-xl md:text-2xl text-foreground leading-snug mb-4">
         {step.message}
       </p>

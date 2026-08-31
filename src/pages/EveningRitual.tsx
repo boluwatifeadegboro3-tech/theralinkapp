@@ -112,7 +112,7 @@ export default function EveningRitual() {
       </header>
       <main className="flex-1 flex items-center justify-center px-5">
         <div className="w-full max-w-md space-y-6">
-          <p className="eyebrow" style={{ color: '#4a7c6a' }}>{s.eyebrow}</p>
+          <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{s.eyebrow}</p>
           <h1 className="font-display font-light text-2xl md:text-3xl text-foreground leading-tight tracking-tight">
             {s.title}
           </h1>

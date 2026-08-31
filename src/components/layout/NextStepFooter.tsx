@@ -45,7 +45,7 @@ export function NextStepFooter({ currentPage, prefer, prompt = 'What would you l
 
   return (
     <section className="mt-10 mb-6 rounded-2xl border-[1.5px] border-card-border bg-card/60 p-5">
-      <p className="eyebrow mb-3" style={{ color: '#4a7c6a' }}>Next step</p>
+      <p className="eyebrow mb-3" style={{ color: 'hsl(var(--sage))' }}>Next step</p>
       <p className="text-sm text-foreground/85 mb-4">{prompt}</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         {items.map(({ key, label, to, Icon }) => (

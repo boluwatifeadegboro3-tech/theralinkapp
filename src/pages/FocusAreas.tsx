@@ -124,14 +124,11 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
     if (mode === 'onboarding' && onComplete) {
       onComplete();
     } else {
-      if (totalCount > 0) {
-        navigate('/focus/path');
-      } else {
-        toast({ title: 'Saved', description: 'Theralink will use this to shape what you see.' });
-        navigate(-1);
-      }
+      toast({ title: 'Saved', description: 'Theralink will use this to shape what you see.' });
+      navigate('/dashboard');
     }
   };
+
 
   const defaultOpen = useMemo(() => LIFE_EXPERIENCE_GROUPS.map((g) => g.id), []);
 

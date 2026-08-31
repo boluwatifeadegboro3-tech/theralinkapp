@@ -74,7 +74,7 @@ export function ResumeCheckInBanner() {
         className="pointer-events-auto inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] shadow-md hover:shadow-lg transition-shadow"
         style={{
           background: '#1f3d33',
-          color: '#f7f4ef',
+          color: 'hsl(var(--cream))',
           fontFamily: "'Outfit', sans-serif",
         }}
       >

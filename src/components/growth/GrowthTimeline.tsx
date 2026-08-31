@@ -3,7 +3,7 @@ import { format, formatDistanceToNowStrict, parseISO } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
-const ACCENT = '#4a7c6a';
+const ACCENT = 'hsl(var(--sage))';
 const INK = '#1a1a14';
 const INK_SOFT = '#5a564e';
 const MUTED = '#9e9889';

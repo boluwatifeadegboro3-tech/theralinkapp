@@ -133,7 +133,7 @@ export default function Memory() {
           <section className="rounded-2xl p-5 border border-primary/20 bg-gradient-to-br from-primary/[0.04] to-primary/[0.02]">
             <div className="flex items-center gap-2 mb-2">
               <Sparkles className="h-4 w-4 text-primary" />
-              <p className="eyebrow" style={{ color: '#4a7c6a' }}>Where you are</p>
+              <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Where you are</p>
             </div>
             <p className="text-sm text-foreground/90 leading-relaxed whitespace-pre-line">{narrative}</p>
           </section>
@@ -143,7 +143,7 @@ export default function Memory() {
         <section id="captured" className="scroll-mt-20">
           <div className="flex items-center gap-2 mb-3">
             <Bookmark className="h-3.5 w-3.5 text-primary" />
-            <p className="eyebrow" style={{ color: '#4a7c6a' }}>Things you captured</p>
+            <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Things you captured</p>
           </div>
           {loading ? (
             <Skeleton className="h-24 w-full" />

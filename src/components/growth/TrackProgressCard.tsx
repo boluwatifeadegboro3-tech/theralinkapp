@@ -27,7 +27,7 @@ export function TrackProgressCard({ tracks }: { tracks: TrackProgressItem[] }) {
               type="button"
               onClick={() => navigate(`/tracks?trackId=${t.trackId}`)}
               className="w-full text-left rounded-xl p-3.5 transition-colors hover:opacity-90"
-              style={{ background: '#f7f4ef' }}
+              style={{ background: 'hsl(var(--cream))' }}
             >
               <div className="flex items-center gap-2">
                 <span className="text-[13.5px] font-semibold flex-1 min-w-0 truncate" style={{ color: INK }}>

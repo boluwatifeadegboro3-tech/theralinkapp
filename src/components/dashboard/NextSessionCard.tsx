@@ -101,7 +101,7 @@ export function NextSessionCard() {
 
       <div className="flex items-center gap-3">
         <div className="w-12 h-12 rounded-2xl flex items-center justify-center text-cream font-medium text-sm shrink-0"
-          style={{ background: 'linear-gradient(135deg, #4a7c6a 0%, #6a9c8a 100%)' }}
+          style={{ background: 'linear-gradient(135deg, hsl(var(--sage)) 0%, #6a9c8a 100%)' }}
         >
           {session.therapist_avatar ? (
             <img src={session.therapist_avatar} alt={session.therapist_name || ''} className="w-full h-full rounded-2xl object-cover" />

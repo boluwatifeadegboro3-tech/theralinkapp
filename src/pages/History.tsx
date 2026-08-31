@@ -29,13 +29,13 @@ interface Row extends JournalEntryRow {
 
 type Filter = 'journal' | 'checkins';
 
-const CREAM = '#f7f4ef';
+const CREAM = 'hsl(var(--cream))';
 const SOFT_BORDER = 'rgba(74,124,106,0.18)';
 const INK = '#1e1e18';
 const INK_SOFT = '#5a5648';
 const MUTED = '#9e9889';
-const FOREST = '#1e3a2f';
-const SAGE = '#4a7c6a';
+const FOREST = 'hsl(var(--forest))';
+const SAGE = 'hsl(var(--sage))';
 
 const INITIAL_PAGE = 10;
 const PAGE_SIZE = 20;
@@ -113,7 +113,7 @@ export default function History() {
 
   const filtered = useMemo(() => {
     if (filter === 'journal') return rows.filter((r) => r.entry_type === 'journal');
-    return rows.filter((r) => r.entry_type !== 'journal');
+    return rows.filter((r) => r.entry_type === 'check_in');
   }, [rows, filter]);
 
   const visible = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);

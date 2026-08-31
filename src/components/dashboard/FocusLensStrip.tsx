@@ -32,7 +32,7 @@ export function FocusLensStrip() {
     <div className="px-5 md:px-8 mt-4 max-w-xl mx-auto md:mx-0">
       <div className="rounded-2xl border border-border/40 bg-card/60 px-4 py-3">
         <div className="flex items-center justify-between gap-3 mb-2">
-          <p className="eyebrow" style={{ color: '#4a7c6a' }}>You're focused on</p>
+          <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>You're focused on</p>
           <Link
             to="/profile/focus-areas"
             className="text-xs text-primary hover:underline shrink-0"

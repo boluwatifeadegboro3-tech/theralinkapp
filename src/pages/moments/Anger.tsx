@@ -66,7 +66,7 @@ export default function Anger() {
           <div className="pt-4 pb-3">
             <h1
               className="text-[28px] font-medium leading-tight"
-              style={{ fontFamily: "'Cormorant Garamond', serif", color: '#f7f4ef' }}
+              style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
             >
               Anger is <strong className="font-semibold">information</strong>. Let's move it.
             </h1>
@@ -88,7 +88,7 @@ export default function Anger() {
               onClick={() => setMode('move')}
               className="w-full text-left rounded-2xl p-5"
               style={{
-                background: '#f7f4ef',
+                background: 'hsl(var(--cream))',
                 boxShadow: '0 18px 40px -12px rgba(0,0,0,0.35)',
               }}
             >
@@ -112,7 +112,7 @@ export default function Anger() {
                 border: '1px solid rgba(247,244,239,0.25)',
               }}
             >
-              <p className="text-[15px] font-medium mb-1" style={{ color: '#f7f4ef' }}>
+              <p className="text-[15px] font-medium mb-1" style={{ color: 'hsl(var(--cream))' }}>
                 Write what you can't say
               </p>
               <p className="text-[12px]" style={{ color: 'rgba(247,244,239,0.7)' }}>
@@ -129,7 +129,7 @@ export default function Anger() {
                 border: '1px solid rgba(247,244,239,0.25)',
               }}
             >
-              <p className="text-[15px] font-medium mb-1" style={{ color: '#f7f4ef' }}>
+              <p className="text-[15px] font-medium mb-1" style={{ color: 'hsl(var(--cream))' }}>
                 What's underneath?
               </p>
               <p className="text-[12px]" style={{ color: 'rgba(247,244,239,0.7)' }}>
@@ -146,7 +146,7 @@ export default function Anger() {
               style={{
                 background: 'rgba(247,244,239,0.15)',
                 border: '1px solid rgba(247,244,239,0.3)',
-                color: '#f7f4ef',
+                color: 'hsl(var(--cream))',
               }}
             >
               Talk to Thera
@@ -158,7 +158,7 @@ export default function Anger() {
               style={{
                 background: 'rgba(247,244,239,0.15)',
                 border: '1px solid rgba(247,244,239,0.3)',
-                color: '#f7f4ef',
+                color: 'hsl(var(--cream))',
               }}
             >
               I just need space
@@ -171,13 +171,13 @@ export default function Anger() {
         <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center pt-4">
           <p
             className="text-[18px] italic mb-6"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: '#f7f4ef' }}
+            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
           >
             {moveDone ? 'rest. breathe.' : MOVE_PROMPTS[Math.floor((90 - seconds) / 18) % MOVE_PROMPTS.length]}
           </p>
           <div
             className="text-[64px] font-medium mb-6"
-            style={{ fontFamily: "'DM Mono', monospace", color: '#f7f4ef' }}
+            style={{ fontFamily: "'DM Mono', monospace", color: 'hsl(var(--cream))' }}
           >
             {String(seconds).padStart(2, '0')}
           </div>
@@ -189,7 +189,7 @@ export default function Anger() {
               style={{
                 background: 'rgba(247,244,239,0.15)',
                 border: '1px solid rgba(247,244,239,0.3)',
-                color: '#f7f4ef',
+                color: 'hsl(var(--cream))',
               }}
             >
               Stop
@@ -200,7 +200,7 @@ export default function Anger() {
               textColor="rgba(247,244,239,0.9)"
               pillBg="rgba(247,244,239,0.15)"
               pillBorder="rgba(247,244,239,0.35)"
-              pillText="#f7f4ef"
+              pillText="hsl(var(--cream))"
               accentColor="#5c2018"
             />
           )}
@@ -220,7 +220,7 @@ export default function Anger() {
             className="w-full rounded-2xl p-4 outline-none resize-none"
             style={{
               background: 'rgba(247,244,239,0.95)',
-              color: '#2a2620',
+              color: 'hsl(var(--ink))',
               fontFamily: "'Outfit', sans-serif",
             }}
           />
@@ -232,7 +232,7 @@ export default function Anger() {
                 setMode('menu');
               }}
               className="text-[12px] underline-offset-4 hover:underline"
-              style={{ color: '#f7f4ef' }}
+              style={{ color: 'hsl(var(--cream))' }}
             >
               clear and close
             </button>
@@ -252,7 +252,7 @@ export default function Anger() {
         <div className="relative z-10 mt-3">
           <p
             className="text-[20px] italic mb-3"
-            style={{ fontFamily: "'Cormorant Garamond', serif", color: '#f7f4ef' }}
+            style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
           >
             Under the heat. what else is there?
           </p>
@@ -264,7 +264,7 @@ export default function Anger() {
                 style={{
                   background: 'rgba(247,244,239,0.12)',
                   border: '1px solid rgba(247,244,239,0.2)',
-                  color: '#f7f4ef',
+                  color: 'hsl(var(--cream))',
                   fontFamily: "'Cormorant Garamond', serif",
                   fontSize: '16px',
                 }}
@@ -284,7 +284,7 @@ export default function Anger() {
             textColor="rgba(247,244,239,0.9)"
             pillBg="rgba(247,244,239,0.15)"
             pillBorder="rgba(247,244,239,0.35)"
-            pillText="#f7f4ef"
+            pillText="hsl(var(--cream))"
             accentColor="#5c2018"
           />
         </div>
