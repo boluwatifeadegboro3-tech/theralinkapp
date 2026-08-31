@@ -133,58 +133,73 @@
   }
 
 
-  /* App is light/cream only — .dark scope mirrors :root */
+  /* Dark theme — warm near-black surfaces, brightened sage */
   .dark {
-    --background: 36 35% 95%;
-    --surface-warm: 36 50% 98%;
-    --foreground: 36 14% 14%;
-    --card: 0 0% 100%;
-    --card-foreground: 36 14% 14%;
-    --card-border: 36 33% 91%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 36 14% 14%;
-    --primary: 156 26% 39%;
-    --primary-foreground: 36 35% 95%;
-    --secondary: 16 53% 49%;
-    --secondary-foreground: 36 35% 95%;
-    --muted: 36 33% 91%;
-    --muted-foreground: 36 8% 32%;
-    --faint-foreground: #8b8478;
-    --accent: 144 17% 87%;
-    --accent-foreground: 152 33% 18%;
-    --destructive: 16 53% 49%;
-    --destructive-foreground: 36 35% 95%;
-    --safety: 16 53% 49%;
-    --safety-foreground: 36 35% 95%;
-    --success: 156 26% 39%;
-    --success-foreground: 36 35% 95%;
-    --warning: 36 36% 54%;
-    --warning-foreground: 36 14% 14%;
-    --gold: 36 36% 54%;
-    --rust: 16 53% 49%;
-    --ink: 36 14% 14%;
-    --ink-soft: 36 8% 32%;
-    --ink-muted: 36 8% 51%;
-    --cream: 36 35% 95%;
-    --cream-deep: 36 33% 91%;
-    --sage: 156 26% 39%;
-    --sage-soft: 144 16% 60%;
-    --sage-pale: 144 17% 87%;
-    --forest: 152 33% 18%;
-    --forest-soft: 152 30% 25%;
-    --border: 36 33% 91%;
-    --input: 0 0% 100%;
-    --ring: 156 26% 39%;
+    --background: 45 8% 10%;             /* #1B1A17 */
+    --surface-warm: 45 7% 14%;           /* #252420 */
+    --foreground: 45 25% 91%;            /* #EDEAE1 */
+    --card: 45 7% 14%;                   /* #252420 */
+    --card-foreground: 45 25% 91%;
+    --card-border: 45 9% 20%;            /* #38362F */
+    --popover: 45 7% 14%;
+    --popover-foreground: 45 25% 91%;
+    --primary: 147 15% 56%;              /* #7FA08E */
+    --primary-foreground: 45 8% 10%;
+    --secondary: 16 53% 58%;
+    --secondary-foreground: 45 8% 10%;
+    --muted: 45 9% 20%;
+    --muted-foreground: 45 7% 63%;       /* #A6A399 */
+    --faint-foreground: #A6A399;
+    --accent: 45 9% 20%;
+    --accent-foreground: 45 25% 91%;
+    --destructive: 16 53% 58%;
+    --destructive-foreground: 45 8% 10%;
+    --safety: 16 53% 58%;
+    --safety-foreground: 45 8% 10%;
+    --success: 147 15% 56%;
+    --success-foreground: 45 8% 10%;
+    --warning: 36 40% 62%;
+    --warning-foreground: 45 8% 10%;
+    --gold: 36 40% 62%;
+    --rust: 16 53% 58%;
+    --ink: 45 25% 91%;
+    --ink-soft: 45 7% 70%;
+    --ink-muted: 45 7% 63%;
+    --cream: 45 8% 10%;
+    --cream-deep: 45 7% 14%;
+    --sage: 147 15% 56%;
+    --sage-soft: 147 13% 45%;
+    --sage-pale: 45 9% 20%;
+    --forest: 147 18% 75%;
+    --forest-soft: 147 15% 62%;
+    --border: 45 9% 20%;                 /* #38362F */
+    --input: 45 7% 14%;
+    --ring: 147 15% 56%;
 
-    --sidebar-background: 152 25% 12%;
-    --sidebar-foreground: 36 35% 95%;
-    --sidebar-primary: 156 45% 55%;
-    --sidebar-primary-foreground: 152 25% 12%;
-    --sidebar-accent: 152 22% 20%;
-    --sidebar-accent-foreground: 36 35% 95%;
-    --sidebar-border: 152 22% 20%;
-    --sidebar-ring: 156 45% 55%;
-    --sidebar: 152 25% 12%;
+    --gradient-calm: linear-gradient(135deg, hsl(147 15% 40%) 0%, hsl(147 15% 30%) 100%);
+    --gradient-hero: radial-gradient(ellipse at top, rgba(184,151,90,0.08), transparent 60%);
+    --gradient-card: linear-gradient(145deg, hsl(45 7% 14%) 0%, hsl(45 7% 16%) 100%);
+    --gradient-closing: linear-gradient(180deg, hsl(45 8% 10%) 0%, hsl(45 9% 16%) 100%);
+
+    --shadow-2xs: 0 1px 2px 0px rgba(0,0,0,0.30);
+    --shadow-xs: 0 1px 3px 0px rgba(0,0,0,0.35);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.35), 0 8px 24px -12px rgba(0,0,0,0.55);
+    --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 8px 24px -12px rgba(0,0,0,0.55);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.40), 0 2px 4px -2px rgba(0,0,0,0.30);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.45), 0 4px 6px -4px rgba(0,0,0,0.30);
+    --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.50), 0 8px 10px -6px rgba(0,0,0,0.30);
+    --shadow-2xl: 0 25px 50px -12px rgba(0,0,0,0.60);
+    --shadow-glow: 0 0 25px rgba(127,160,142,0.20);
+
+    --sidebar-background: 45 7% 12%;
+    --sidebar-foreground: 45 25% 91%;
+    --sidebar-primary: 147 15% 56%;
+    --sidebar-primary-foreground: 45 8% 10%;
+    --sidebar-accent: 45 9% 20%;
+    --sidebar-accent-foreground: 45 25% 91%;
+    --sidebar-border: 45 9% 20%;
+    --sidebar-ring: 147 15% 56%;
+    --sidebar: 45 7% 12%;
   }
 }
 
@@ -195,13 +210,14 @@
   }
 
   html, body, #root {
-    background-color: #f7f4ef;
+    background-color: hsl(var(--background));
     min-height: 100dvh;
     overflow-x: clip;
     /* Explicitly allow vertical scrolling everywhere; some mobile browsers
        inherit restrictive touch-action from ancestors when unset. */
     touch-action: pan-y;
   }
+
 
   /* Prevent any raw media from pushing the viewport wider than the screen. */
   img, video, canvas, svg, iframe {
