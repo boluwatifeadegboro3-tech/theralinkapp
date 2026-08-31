@@ -168,25 +168,78 @@ export default function Support() {
     (manage !== null && manage <= 2.5) ||
     (byKey?.mood?.difficultDays ?? 0) >= 4;
 
+  // Band the support by how the person is actually doing, so someone who is
+  // steady gets maintenance rather than the same "level one" list as someone
+  // who is struggling.
+  const known = [mood, manage, stress].filter((v): v is number => v !== null);
+  const avg = known.length ? known.reduce((a, b) => a + b, 0) / known.length : null;
+  const band: 'struggling' | 'mixed' | 'steady' | 'unknown' = urgent
+    ? 'struggling'
+    : avg === null
+      ? 'unknown'
+      : avg <= 4.5
+        ? 'struggling'
+        : avg < 6.5
+          ? 'mixed'
+          : 'steady';
+
+  const bandCopy = {
+    struggling: {
+      eyebrow: 'Right now',
+      title: 'Steadying things today',
+      intro: 'Your recent check-ins have been heavy, so these start with settling your body before anything else.',
+    },
+    mixed: {
+      eyebrow: 'Right now',
+      title: 'Lifting where it is dragging',
+      intro: 'Some parts are working and some are not. These target the areas pulling your score down.',
+    },
+    steady: {
+      eyebrow: 'Right now',
+      title: 'Holding onto where you are',
+      intro: 'Things look reasonably steady. These help you keep it that way and build a little further.',
+    },
+    unknown: {
+      eyebrow: 'Right now',
+      title: 'Things you can do yourself',
+      intro: 'A few check-ins will let Theralink shape this around you.',
+    },
+  }[band];
+
   const picks: SelfRoute[] = [];
   const add = (r: SelfRoute) => {
     if (!picks.find((p) => p.key === r.key)) picks.push(r);
   };
 
-  if (stress !== null && stress <= 4.5) add(ROUTES.ground);
-  if (goal) {
-    add({
-      ...ROUTES.focus,
-      reason: `Chosen around your focus on ${goalAreaLabel(goal.area_key).toLowerCase()}`,
-    });
-  } else {
+  if (band === 'struggling') {
+    add(ROUTES.ground);
+    add(ROUTES.thera);
+    if (mood !== null && mood <= 5.5) add(ROUTES.journal);
     add(ROUTES.focus);
+    add(ROUTES.tools);
+  } else if (band === 'mixed') {
+    if (stress !== null && stress <= 4.5) add(ROUTES.ground);
+    add(
+      goal
+        ? { ...ROUTES.focus, reason: `Chosen around your focus on ${goalAreaLabel(goal.area_key).toLowerCase()}` }
+        : ROUTES.focus,
+    );
+    add(ROUTES.journal);
+    add(ROUTES.thera);
+    add(ROUTES.tools);
+    add(ROUTES.tracks);
+  } else if (band === 'steady') {
+    add({ ...ROUTES.checkin, reason: 'Keeps the picture accurate while things are good' });
+    add({ ...ROUTES.tracks, reason: 'A good time to build a skill while you have capacity' });
+    add({ ...ROUTES.journal, reason: 'Notice what has been working, so you can repeat it' });
+    add(ROUTES.tools);
+  } else {
+    add(ROUTES.checkin);
+    add(ROUTES.focus);
+    add(ROUTES.thera);
+    add(ROUTES.tools);
   }
-  if (mood !== null && mood <= 5.5) add(ROUTES.journal);
-  add(ROUTES.thera);
   if (!areas?.hasAnyCheckIn) add(ROUTES.checkin);
-  add(ROUTES.tools);
-  add(ROUTES.tracks);
 
   return (
     <div className="min-h-screen pb-28" style={{ background: BG }}>
@@ -201,8 +254,7 @@ export default function Support() {
             Support
           </h1>
           <p className="text-[14px] mt-2 leading-relaxed" style={{ color: INK_SOFT }}>
-            Three ways to get support — something you can do right now, a professional to work with,
-            and urgent help if you ever need it.
+            {bandCopy.intro}
           </p>
         </header>
 
@@ -229,13 +281,14 @@ export default function Support() {
           </div>
         )}
 
-        <Section eyebrow="Level one" title="Things you can do yourself">
+        <Section eyebrow={bandCopy.eyebrow} title={bandCopy.title}>
           <div className="space-y-2.5">
             {picks.map((r) => (
               <RouteCard key={r.key} route={r} />
             ))}
           </div>
         </Section>
+
 
         <Section eyebrow="Level two" title="Working with a professional">
           <div className="rounded-2xl p-4" style={CARD}>
