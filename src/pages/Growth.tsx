@@ -94,6 +94,18 @@ export default function Growth() {
 
   const firstCheckInLabel = data?.firstCheckInAt ? format(new Date(data.firstCheckInAt), 'MMMM') : null;
 
+  // Support is keyed off the current wellbeing score, so it either steadies,
+  // targets the weakest areas, or helps hold a good place.
+  const wbScore = data?.wellbeingScore ?? 0;
+  const supportDesc = !data?.hasEnough
+    ? 'Steps for right now, and urgent help.'
+    : wbScore < 40
+      ? 'Steadying steps for right now, and urgent help.'
+      : wbScore < 70
+        ? 'Targeted steps for the areas dragging your score.'
+        : 'Ways to hold onto where you are.';
+
+
   return (
     <div
       className="min-h-screen pb-28 md:pb-0"
