@@ -165,18 +165,24 @@ export function CrisisSupport({ compact = false, className = '' }: Props) {
       {country && !resolved && (
         <div className="rounded-lg border border-border p-3 space-y-2">
           <p className="text-sm text-foreground">
-            We have not verified helpline details for that country yet.
+            Verified helplines for {countryName(country)} are listed in our partner directory.
           </p>
           <p className="text-xs text-muted-foreground">
-            Contact your local emergency number if you may be in immediate danger, or use a
-            directory of verified helplines.
+            Contact your local emergency number if you may be in immediate danger, or open the
+            directory below for helplines in {countryName(country)}.
           </p>
           <Button asChild size="sm" variant="outline">
-            <a href={CRISIS_DIRECTORY.url} target="_blank" rel="noopener noreferrer">
+            <a
+              href={`${CRISIS_DIRECTORY.url}/${country.toLowerCase()}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Globe className="h-3.5 w-3.5 mr-1.5" aria-hidden />
               Open {CRISIS_DIRECTORY.name} (leaves Theralink)
             </a>
           </Button>
+        </div>
+
         </div>
       )}
     </section>
