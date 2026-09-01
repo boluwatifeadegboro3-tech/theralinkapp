@@ -182,9 +182,8 @@ export function CrisisSupport({ compact = false, className = '' }: Props) {
             </a>
           </Button>
         </div>
-
-        </div>
       )}
+
     </section>
   );
 }
