@@ -1,18 +1,21 @@
-import { AlertTriangle, ExternalLink, MessageSquare, Phone, Globe } from 'lucide-react';
+import { useState } from 'react';
+import { AlertTriangle, ExternalLink, MessageSquare, Phone, Globe, Check, ChevronsUpDown } from 'lucide-react';
 import {
-  CRISIS_COUNTRIES,
   CRISIS_DIRECTORY,
   findCrisisCountry,
 } from '@/config/crisisResources';
+import { ALL_COUNTRIES, countryName } from '@/config/countries';
 import { useCrisisCountry } from '@/hooks/useCrisisCountry';
 import { Button } from '@/components/ui/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from '@/components/ui/command';
 
 const DISCLAIMER =
   'Theralink is not an emergency or crisis service and is not monitored continuously. If you may be in immediate danger, contact your local emergency services now.';
@@ -29,6 +32,7 @@ interface Props {
  */
 export function CrisisSupport({ compact = false, className = '' }: Props) {
   const { country, setCountry, suggestion, ready } = useCrisisCountry();
+  const [open, setOpen] = useState(false);
   const resolved = findCrisisCountry(country);
   const suggested = findCrisisCountry(suggestion);
 
@@ -46,19 +50,46 @@ export function CrisisSupport({ compact = false, className = '' }: Props) {
         <label htmlFor="crisis-country" className="text-sm font-medium text-foreground">
           Choose your country to see relevant support
         </label>
-        <Select value={country ?? ''} onValueChange={(v) => setCountry(v)}>
-          <SelectTrigger id="crisis-country" className="w-full">
-            <SelectValue placeholder="Select a country" />
-          </SelectTrigger>
-          <SelectContent>
-            {CRISIS_COUNTRIES.map((c) => (
-              <SelectItem key={c.code} value={c.code}>
-                {c.name}
-              </SelectItem>
-            ))}
-            <SelectItem value="OTHER">Another country</SelectItem>
-          </SelectContent>
-        </Select>
+        <Popover open={open} onOpenChange={setOpen}>
+          <PopoverTrigger asChild>
+            <Button
+              id="crisis-country"
+              variant="outline"
+              role="combobox"
+              aria-expanded={open}
+              className="w-full justify-between font-normal"
+            >
+              {country ? countryName(country) : 'Select a country'}
+              <ChevronsUpDown className="ml-2 h-4 w-4 opacity-50" aria-hidden />
+            </Button>
+          </PopoverTrigger>
+          <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
+            <Command>
+              <CommandInput placeholder="Search countries..." />
+              <CommandList className="max-h-64">
+                <CommandEmpty>No country found.</CommandEmpty>
+                <CommandGroup>
+                  {ALL_COUNTRIES.map((c) => (
+                    <CommandItem
+                      key={c.code}
+                      value={`${c.name} ${c.code}`}
+                      onSelect={() => {
+                        setCountry(c.code);
+                        setOpen(false);
+                      }}
+                    >
+                      <Check
+                        className={`mr-2 h-4 w-4 ${country === c.code ? 'opacity-100' : 'opacity-0'}`}
+                        aria-hidden
+                      />
+                      {c.name}
+                    </CommandItem>
+                  ))}
+                </CommandGroup>
+              </CommandList>
+            </Command>
+          </PopoverContent>
+        </Popover>
 
         {ready && !country && suggested && (
           <p className="text-xs text-muted-foreground">
@@ -73,6 +104,7 @@ export function CrisisSupport({ compact = false, className = '' }: Props) {
           </p>
         )}
       </div>
+
 
       {resolved && (
         <div className="space-y-3">
