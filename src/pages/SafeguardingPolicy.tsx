@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import jsPDF from 'jspdf';
+import { CrisisSupport } from '@/components/shared/CrisisSupport';
 
 const EFFECTIVE_DATE = 'April 12, 2026';
 
@@ -55,15 +56,15 @@ function generatePDF() {
   write('• Persistent low mood scores (mood ≤ 2 for 3+ consecutive days)', 9);
   write('• Explicit crisis-related feeling tags selected during check ins', 9);
   write('When detected, the platform immediately:', 9);
-  write('• Surfaces crisis resource information (Samaritans: 116 123, Shout: text SHOUT to 85258, Emergency: 999)', 9);
-  write('• Flags the user\'s connected therapist (if applicable) via risk flag notification', 9);
+  write('• Surfaces crisis resources for the country the user selects, or an international helpline directory', 9);
+  write('• Raises a risk flag visible to the connected therapist (best effort, not real-time monitoring)', 9);
   write('• Offers access to the Emergency Calm grounding tools', 9);
   y += 4;
 
   heading('4. Therapist Responsibilities');
   write('Therapists using Theralink retain full clinical responsibility for their clients. Specifically:', 9);
   write('• Review risk flags promptly when notified', 9);
-  write('• Maintain their own safeguarding procedures in accordance with their professional body (BACP, UKCP, BPS, etc.)', 9);
+  write('• Maintain their own safeguarding procedures in accordance with their professional body and jurisdiction (for example BACP, UKCP or BPS in the UK; APA, NASW or state licensing boards in the US; equivalent regulators elsewhere)', 9);
   write('• Escalate concerns through their own clinical governance framework', 9);
   write('• Document safeguarding actions within their own professional records', 9);
   y += 4;
@@ -92,7 +93,7 @@ function generatePDF() {
   y += 4;
 
   heading('8. Children and Young People');
-  write('Theralink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with UK safeguarding legislation.', 9);
+  write('Theralink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with the safeguarding legislation that applies in their country, and UK safeguarding legislation where the user is in the UK.', 9);
   y += 4;
 
   heading('9. Review');
@@ -144,6 +145,15 @@ export default function SafeguardingPolicy() {
             </section>
 
             <section className="space-y-3">
+              <h2 className="text-xl font-semibold text-foreground">Crisis resources for your country</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                Pick your country to see the crisis lines that apply to you. Theralink never collects your precise
+                location; the selection is manual and you can change it at any time.
+              </p>
+              <CrisisSupport />
+            </section>
+
+            <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">2. Scope</h2>
               <p className="text-muted-foreground leading-relaxed">This policy applies to all users, therapists, moderators, and staff interacting with the Theralink platform.</p>
             </section>
@@ -158,8 +168,8 @@ export default function SafeguardingPolicy() {
               </ul>
               <p className="text-muted-foreground leading-relaxed mt-3">When detected, the platform immediately:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Surfaces crisis resource information (<strong>Samaritans: 116 123</strong>, <strong>Shout: text SHOUT to 85258</strong>, <strong>Emergency: 999</strong>)</li>
-                <li>Flags the user's connected therapist (if applicable) via risk flag notification</li>
+                <li>Surfaces crisis resources for the country the user selects (Theralink never collects precise location). Verified national lines are shown where we have them, and a link to an international helpline directory everywhere else</li>
+                <li>Raises a risk flag visible to the user's connected therapist, if they have one. This is a best-effort prompt for the therapist to review, not real-time monitoring, and may be seen hours or days later</li>
                 <li>Offers access to the Emergency Calm grounding tools</li>
               </ul>
             </section>
@@ -169,7 +179,7 @@ export default function SafeguardingPolicy() {
               <p className="text-muted-foreground leading-relaxed">Therapists using Theralink retain <strong>full clinical responsibility</strong> for their clients:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>Review risk flags promptly when notified</li>
-                <li>Maintain their own safeguarding procedures in accordance with their professional body (BACP, UKCP, BPS, etc.)</li>
+                <li>Maintain their own safeguarding procedures in accordance with their professional body and jurisdiction (for example BACP, UKCP or BPS in the UK; APA, NASW or state licensing boards in the US; equivalent regulators elsewhere)</li>
                 <li>Escalate concerns through their own clinical governance framework</li>
                 <li>Document safeguarding actions within their own professional records</li>
               </ul>
@@ -190,7 +200,7 @@ export default function SafeguardingPolicy() {
               <h2 className="text-xl font-semibold text-foreground">6. Platform Limitations</h2>
               <p className="text-muted-foreground leading-relaxed">Theralink is <strong>not a crisis service</strong>. The platform:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
-                <li>Cannot guarantee in real time monitoring of all user content</li>
+                <li>Does not monitor user content in real time. Risk flags are reviewed by therapists when they next work, not immediately</li>
                 <li>Does not replace professional clinical judgment</li>
                 <li>Cannot make emergency service referrals on behalf of users</li>
                 <li>Relies on automated detection which may not capture all situations</li>
@@ -209,7 +219,7 @@ export default function SafeguardingPolicy() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">8. Children and Young People</h2>
-              <p className="text-muted-foreground leading-relaxed">Theralink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with UK safeguarding legislation.</p>
+              <p className="text-muted-foreground leading-relaxed">Theralink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with the safeguarding legislation that applies in their country, and UK safeguarding legislation where the user is in the UK.</p>
             </section>
 
             <section className="space-y-3">

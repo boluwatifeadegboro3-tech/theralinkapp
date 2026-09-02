@@ -62,27 +62,42 @@ export default function Moderator() {
     }
   }, [user, userRole]);
 
+  const reportError = (what: string, error: unknown) => {
+    if (!error) return;
+    console.error(`[moderator] ${what}`, error);
+    toast({
+      title: `Could not load ${what}`,
+      description: (error as { message?: string })?.message ?? 'Please try again.',
+      variant: 'destructive',
+    });
+  };
+
   const fetchData = async () => {
-    const { data: flagData } = await supabase
+    const { data: flagData, error: flagError } = await supabase
       .from('risk_flags')
       .select('*')
       .eq('resolved', false)
       .order('created_at', { ascending: false })
       .limit(20);
 
+    reportError('risk flags', flagError);
     if (flagData) setRiskFlags(flagData);
 
-    const { data: logData } = await supabase
+    const { data: logData, error: logError } = await supabase
       .from('moderation_logs')
       .select('*')
       .order('created_at', { ascending: false })
       .limit(20);
 
+    reportError('moderation logs', logError);
     if (logData) setLogs(logData);
 
-    const { data: circleData } = await supabase
+    const { data: circleData, error: circleError } = await supabase
       .from('circles_public')
       .select('id, title, topic, circle_label');
+
+    reportError('circles', circleError);
+
 
     if (circleData) {
       const { data: memberData } = await supabase

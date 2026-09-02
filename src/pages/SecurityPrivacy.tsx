@@ -238,9 +238,9 @@ export default function SecurityPrivacy() {
                   incident response policy
                 </Link>
                 . To report a vulnerability, see{' '}
-                <a className="text-primary hover:underline" href="/.well-known/security.txt">
-                  /.well-known/security.txt
-                </a>
+                <Link to="/security/responsible-disclosure" className="text-primary hover:underline">
+                  our responsible disclosure page
+                </Link>
                 .
               </p>
             </Section>
