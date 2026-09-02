@@ -92,7 +92,12 @@ export function CheckinCard({ entry, onOpen }: { entry: Entry; onOpen: () => voi
         <span style={eyebrowStyle}>{eyebrow(entry)}</span>
         <span style={dateStyle}>{time}</span>
       </div>
-      <h3 style={titleStyle}>{title}</h3>
+      <div style={titleRow}>
+        {typeof entry.mood_int === 'number' && (
+          <span style={scoreBadge}>{entry.mood_int}<span style={scoreOutOf}>/10</span></span>
+        )}
+        <h3 style={titleStyle}>{title}</h3>
+      </div>
       {stats.length > 0 && <p style={statsStyle}>{stats.join(' · ')}</p>}
       {words && words.length > 0 && (
         <div style={chipRowStyle}>
@@ -106,10 +111,14 @@ export function CheckinCard({ entry, onOpen }: { entry: Entry; onOpen: () => voi
 }
 
 const cardStyle: CSSProperties = {
-  background: CARD_BG,
+  background: '#f7f4ee',
   borderRadius: 14,
-  padding: '16px 16px',
+  padding: '14px 16px',
+  borderLeft: `3px solid ${FOREST}`,
   border: `1px solid ${SOFT_BORDER}`,
+  borderLeftWidth: 3,
+  borderLeftColor: FOREST,
+  borderLeftStyle: 'solid',
   boxShadow: 'none',
   cursor: 'pointer',
   textAlign: 'left',
@@ -135,11 +144,35 @@ const eyebrowStyle: CSSProperties = {
   textTransform: 'uppercase',
 };
 
-const titleStyle: CSSProperties = {
-  fontFamily: "'Cormorant Garamond', serif",
-  fontStyle: 'italic',
+const titleRow: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 8,
+};
+
+const scoreBadge: CSSProperties = {
+  fontSize: 13,
+  fontWeight: 700,
+  color: FOREST,
+  background: '#ffffff',
+  border: `1px solid ${SOFT_BORDER}`,
+  borderRadius: 8,
+  padding: '2px 7px',
+  lineHeight: 1.3,
+  flexShrink: 0,
+};
+
+const scoreOutOf: CSSProperties = {
+  fontSize: 9,
   fontWeight: 500,
-  fontSize: 15,
+  color: MUTED,
+};
+
+const titleStyle: CSSProperties = {
+  fontFamily: 'inherit',
+  fontWeight: 600,
+  letterSpacing: '0.01em',
+  fontSize: 14,
   lineHeight: 1.3,
   color: FOREST,
   margin: 0,

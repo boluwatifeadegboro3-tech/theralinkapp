@@ -49,6 +49,9 @@ export function JournalCard({ entry, onOpen }: { entry: Entry; onOpen: () => voi
       </div>
       <h3 style={titleStyle}>{deriveTitle(entry)}</h3>
       {excerpt && <p style={previewStyle}>{excerpt}</p>}
+      {excerpt && (
+        <p style={metaStyle}>{excerpt.split(/\s+/).filter(Boolean).length} words</p>
+      )}
     </button>
   );
 }
@@ -87,8 +90,8 @@ const titleStyle: CSSProperties = {
   fontFamily: "'Cormorant Garamond', serif",
   fontStyle: 'italic',
   fontWeight: 500,
-  fontSize: 15,
-  lineHeight: 1.3,
+  fontSize: 17,
+  lineHeight: 1.25,
   color: FOREST,
   margin: 0,
   whiteSpace: 'nowrap',
@@ -103,11 +106,19 @@ const dateStyle: CSSProperties = {
 };
 
 const previewStyle: CSSProperties = {
-  fontSize: 12,
+  fontSize: 12.5,
   color: INK_SOFT,
-  lineHeight: 1.55,
-  margin: '4px 0 0 0',
-  whiteSpace: 'nowrap',
+  lineHeight: 1.6,
+  margin: '6px 0 0 0',
+  display: '-webkit-box',
+  WebkitLineClamp: 3,
+  WebkitBoxOrient: 'vertical',
   overflow: 'hidden',
-  textOverflow: 'ellipsis',
+};
+
+const metaStyle: CSSProperties = {
+  fontSize: 10,
+  color: MUTED,
+  margin: '8px 0 0 0',
+  letterSpacing: '0.04em',
 };
