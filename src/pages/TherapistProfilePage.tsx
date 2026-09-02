@@ -465,31 +465,22 @@ export default function TherapistProfilePage() {
               </SectionCard>
             )}
 
-            {/* 5. CREDENTIALS */}
-            <SectionCard title="Credentials" icon={GraduationCap}>
-              <div className="grid gap-3 sm:grid-cols-2 text-sm">
-                <div className="flex items-center gap-2">
-                  {verified ? <Check className="h-4 w-4 text-success" /> : <Clock className="h-4 w-4 text-muted-foreground" />}
-                  <span>{verified ? 'Credentials verified by Theralink' : 'Verification in progress'}</span>
+            {/* 5. EXPERIENCE */}
+            {t.public_years_experience ? (
+              <SectionCard title="Experience" icon={Award}>
+                <div className="flex items-center gap-2 text-sm">
+                  <Award className="h-4 w-4 text-primary" />
+                  <span>{t.public_years_experience}+ years of practice</span>
                 </div>
-                {t.public_years_experience ? (
-                  <div className="flex items-center gap-2"><Award className="h-4 w-4 text-primary" /><span>{t.public_years_experience}+ years of experience</span></div>
-                ) : null}
-                {t.accreditation_body ? (
-                  <div className="flex items-center gap-2"><Shield className="h-4 w-4 text-primary" /><span>Registered with {t.accreditation_body}{t.accreditation_number ? ` · ${t.accreditation_number}` : ''}</span></div>
-                ) : null}
-              </div>
-              {qualifications.length > 0 && (
-                <ul className="space-y-1.5 pt-2">
-                  {qualifications.map((q) => (
-                    <li key={q} className="text-sm text-foreground flex items-start gap-2">
-                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-primary shrink-0" />
-                      <span>{q}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </SectionCard>
+                {verified && (
+                  <div className="flex items-center gap-2 text-sm">
+                    <Check className="h-4 w-4 text-success" />
+                    <span>Verified by Theralink</span>
+                  </div>
+                )}
+              </SectionCard>
+            ) : null}
+
 
             {/* 6. PRACTICAL INFORMATION */}
             <SectionCard title="Practical information" icon={CalendarDays}>
