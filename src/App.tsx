@@ -329,7 +329,7 @@ const router = createBrowserRouter(
 const App = () => (
   <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
-      <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+      <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
         <RouterProvider router={router} />
       </ThemeProvider>
     </QueryClientProvider>
