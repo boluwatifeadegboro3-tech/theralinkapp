@@ -105,6 +105,7 @@ const SecurityPrivacy = lazy(() => import("./pages/SecurityPrivacy"));
 const ClinicalEvidence = lazy(() => import("./pages/ClinicalEvidence"));
 const SecurityFAQ = lazy(() => import("./pages/SecurityFAQ"));
 const IncidentResponse = lazy(() => import("./pages/IncidentResponse"));
+const ResponsibleDisclosure = lazy(() => import("./pages/ResponsibleDisclosure"));
 const DPIA = lazy(() => import("./pages/DPIA"));
 const Library = lazy(() => import("./pages/Library"));
 const Saved = lazy(() => import("./pages/Saved"));
@@ -291,6 +292,7 @@ const router = createBrowserRouter(
         { path: "/security-faq", element: <SecurityFAQ /> },
         { path: "/security/incident-response", element: <IncidentResponse /> },
         { path: "/incident-response", element: <IncidentResponse /> },
+        { path: "/security/responsible-disclosure", element: <ResponsibleDisclosure /> },
         { path: "/dpia", element: <DPIA /> },
         { path: "/gdpr", element: <DPIA /> },
         { path: "/profile/focus-areas", element: <FocusAreas /> },

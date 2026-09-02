@@ -72,7 +72,7 @@ export default function IncidentResponse() {
                 <li>Reports from users or external researchers via{' '}
                   <a className="text-primary hover:underline" href="mailto:info@theralinkapp.me">info@theralinkapp.me</a>
                   {' '}or{' '}
-                  <a className="text-primary hover:underline" href="/.well-known/security.txt">/.well-known/security.txt</a>.
+                  <Link to="/security/responsible-disclosure" className="text-primary hover:underline">our responsible disclosure page</Link>.
                 </li>
               </ul>
             </section>
@@ -131,9 +131,9 @@ export default function IncidentResponse() {
                   info@theralinkapp.me
                 </a>
                 . Responsible disclosure details at{' '}
-                <a className="text-primary hover:underline" href="/.well-known/security.txt">
-                  /.well-known/security.txt
-                </a>
+                <Link to="/security/responsible-disclosure" className="text-primary hover:underline">
+                  our responsible disclosure page
+                </Link>
                 .
               </p>
             </section>
