@@ -1,12 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { EARLY_ACCESS_DISPLAY_COUNT } from '@/config/landing';
-
-const AVATARS = [
-  { initials: 'SR', bg: 'var(--ll-sage)' },
-  { initials: 'AT', bg: 'var(--ll-rust)' },
-  { initials: 'JP', bg: 'var(--ll-gold)' },
-  { initials: 'KM', bg: 'var(--ll-ink)' },
-];
 
 export function EditorialSocialProofBar() {
   const { t } = useTranslation('landing');
@@ -20,31 +12,6 @@ export function EditorialSocialProofBar() {
         borderBottom: '1px solid var(--ll-border)',
       }}
     >
-      <div className="flex items-center gap-2.5 text-[13px]" style={{ color: 'var(--ll-ink-light)' }}>
-        <div className="flex">
-          {AVATARS.map((a, i) => (
-            <div
-              key={a.initials}
-              className="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-semibold text-cream"
-              style={{
-                background: a.bg,
-                border: '2px solid var(--ll-warm-white)',
-                marginLeft: i === 0 ? 0 : -6,
-              }}
-            >
-              {a.initials}
-            </div>
-          ))}
-        </div>
-        <span>
-          {t('socialBar.counter', '{{count}} therapists exploring Theralink', {
-            count: EARLY_ACCESS_DISPLAY_COUNT,
-          })}
-        </span>
-      </div>
-
-      <span className="hidden md:block w-px h-6" style={{ background: 'var(--ll-border)' }} />
-
       <span className="text-[13px]" style={{ color: 'var(--ll-ink-light)' }}>
         {t('socialBar.uk', 'Built for private practice worldwide')}
       </span>
@@ -58,7 +25,7 @@ export function EditorialSocialProofBar() {
       <span className="hidden md:block w-px h-6" style={{ background: 'var(--ll-border)' }} />
 
       <span className="text-[13px]" style={{ color: 'var(--ll-ink-light)' }}>
-        ✦&nbsp;&nbsp;{t('socialBar.freeAccess', 'Free during early access')}
+        {t('socialBar.private', 'Private by default · You choose what is shared')}
       </span>
     </div>
   );
