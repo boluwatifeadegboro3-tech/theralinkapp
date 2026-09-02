@@ -41,10 +41,20 @@ export default function AITransparency() {
         <section className="space-y-3">
           <h2 className="font-display text-lg text-foreground">Risk screening is not done by AI</h2>
           <p className="text-sm text-foreground/90 leading-relaxed">
-            Crisis-language detection is a deterministic keyword scan that runs locally in the browser (e.g. "want to die", "kill myself", "hurt myself"). It never sends content to an AI model to make that judgement. When it matches, Theralink shows the client crisis resources for their country. It does not automatically alert a therapist: automated safeguarding alerting is switched off until a clinical protocol is approved and published here.
+            Crisis-language detection is a deterministic keyword scan that runs locally in the browser (e.g. "want to die", "kill myself", "hurt myself"). It never sends content to an AI model to make that judgement. When it matches, Theralink shows the client crisis resources for their country. If the client has a connected therapist, the match also creates a risk flag that is shown to that therapist inside their console.
           </p>
           <p className="text-sm text-foreground/90 leading-relaxed">
-            Clinical responsibility for risk always remains with the therapist. Theralink is not an emergency or crisis service.
+            <strong>What a risk flag is and is not.</strong> A flag is raised when the keyword scan matches, when a
+            check in records a very low mood for several days running, or when a client selects an explicit crisis
+            feeling tag. The flag appears in the therapist console and, where the therapist has email alerts on, in a
+            notification email. It is a best-effort prompt to look, not real-time monitoring: no one is watching your
+            entries as you write them, flags may be seen hours or days later depending on when the therapist next
+            works, and Theralink never contacts emergency services for you.
+          </p>
+          <p className="text-sm text-foreground/90 leading-relaxed">
+            Clinical responsibility for risk always remains with the therapist. Theralink is not an emergency or crisis
+            service. If you may be in immediate danger, use your local emergency number or a crisis line for your
+            country.
           </p>
         </section>
 
