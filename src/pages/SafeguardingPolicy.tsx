@@ -63,7 +63,7 @@ function generatePDF() {
   heading('4. Therapist Responsibilities');
   write('Therapists using Theralink retain full clinical responsibility for their clients. Specifically:', 9);
   write('• Review risk flags promptly when notified', 9);
-  write('• Maintain their own safeguarding procedures in accordance with their professional body (BACP, UKCP, BPS, etc.)', 9);
+  write('• Maintain their own safeguarding procedures in accordance with their professional body and jurisdiction (for example BACP, UKCP or BPS in the UK; APA, NASW or state licensing boards in the US; equivalent regulators elsewhere)', 9);
   write('• Escalate concerns through their own clinical governance framework', 9);
   write('• Document safeguarding actions within their own professional records', 9);
   y += 4;
@@ -169,7 +169,7 @@ export default function SafeguardingPolicy() {
               <p className="text-muted-foreground leading-relaxed">Therapists using Theralink retain <strong>full clinical responsibility</strong> for their clients:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>Review risk flags promptly when notified</li>
-                <li>Maintain their own safeguarding procedures in accordance with their professional body (BACP, UKCP, BPS, etc.)</li>
+                <li>Maintain their own safeguarding procedures in accordance with their professional body and jurisdiction (for example BACP, UKCP or BPS in the UK; APA, NASW or state licensing boards in the US; equivalent regulators elsewhere)</li>
                 <li>Escalate concerns through their own clinical governance framework</li>
                 <li>Document safeguarding actions within their own professional records</li>
               </ul>
