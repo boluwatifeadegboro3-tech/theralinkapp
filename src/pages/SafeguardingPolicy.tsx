@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import jsPDF from 'jspdf';
+import { CrisisSupport } from '@/components/shared/CrisisSupport';
 
 const EFFECTIVE_DATE = 'April 12, 2026';
 
@@ -141,6 +142,15 @@ export default function SafeguardingPolicy() {
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">1. Purpose</h2>
               <p className="text-muted-foreground leading-relaxed">This policy sets out Theralink's approach to safeguarding users who may be at risk of harm. Theralink is a structured support tool. <strong>not a crisis service</strong>. but we take our duty of care seriously.</p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl font-semibold text-foreground">Crisis resources for your country</h2>
+              <p className="text-muted-foreground leading-relaxed">
+                Pick your country to see the crisis lines that apply to you. Theralink never collects your precise
+                location; the selection is manual and you can change it at any time.
+              </p>
+              <CrisisSupport />
             </section>
 
             <section className="space-y-3">
