@@ -1,5 +1,8 @@
 // Personalize the rule-based check in next-step plan using the user's own words.
-// Keeps routes/tools/timing fixed; only rewrites `title` and `detail`.
+// Keeps routes/tools/timing fixed for app steps; rewrites title/detail.
+// Can also add real-life steps (things to do away from the app) and, when the
+// user reports feeling the same or worse after a step, generate a fresh set of
+// alternatives that exclude steps already tried.
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -9,7 +12,27 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const WATCHDOG_MS = 6000;
+const WATCHDOG_MS = 9000;
+
+// Routes the AI may point an in-app step at. Anything else is discarded.
+const ALLOWED_ROUTES: Record<string, string> = {
+  breathe: "/emergency-calm?start=breathing",
+  ground: "/moments/ground",
+  spiralling: "/moments/spiralling",
+  overthinking: "/moments/overthinking",
+  grief: "/moments/grief",
+  faraway: "/moments/faraway",
+  panicky: "/moments/panicky",
+  anxious: "/moments/anxious",
+  numb: "/moments/numb",
+  lonely: "/moments/lonely",
+  cold_reset: "/tools/cold-reset",
+  tipp: "/tools/tipp",
+  journal: "/journal/new",
+  evening_ritual: "/ritual/evening",
+  thera: "/thera",
+  tools: "/tools",
+};
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -33,7 +56,10 @@ serve(async (req) => {
     }
 
     const body = await req.json();
-    const { theme, steps, signals } = body || {};
+    const { theme, steps, signals, exclude_ids, feeling_state } = body || {};
+    const excludeIds: string[] = Array.isArray(exclude_ids) ? exclude_ids.map(String) : [];
+    const feelingState = feeling_state === "okay" ? "okay" : "struggling";
+
     if (!Array.isArray(steps) || steps.length === 0) {
       return new Response(JSON.stringify({ theme, steps: [] }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
@@ -49,28 +75,40 @@ serve(async (req) => {
 
     const openingText = String(signals?.openingText ?? "").slice(0, 800);
     const oneSentence = String(signals?.oneSentence ?? "").slice(0, 400);
-    const moodWords = Array.isArray(signals?.moodWords) ? signals.moodWords.slice(0, 4) : [];
+    const moodWords = Array.isArray(signals?.moodWords) ? signals.moodWords.slice(0, 6) : [];
     const bodyZones = Array.isArray(signals?.bodyZones) ? signals.bodyZones.slice(0, 4) : [];
     const moodInt = signals?.moodInt ?? null;
     const stressInt = signals?.stressInt ?? null;
+    const isAlternativeRound = excludeIds.length > 0;
 
-    const sys = `You are Theralink, a calm clinical voice writing 2-3 next-step cards a user sees right after their check in.
+    const sys = `You are Theralink, a calm clinical voice writing next-step cards a user sees right after their check in.
 You will receive a JSON object with:
 - "theme": short overall theme
-- "steps": an array of cards, each with id, when, title, detail, cta, route, tool
-- "signals": the user's check in (their own words, mood words, body zones, mood and stress scores).
-Return ONLY JSON with the same shape: { "theme": string, "steps": [...] }.
-Rules:
+- "steps": in-app cards, each with id, when, title, detail, cta, route, tool
+- "signals": the user's check in (their own words, mood words, body zones, mood and stress scores)
+- "feeling_state": "struggling" or "okay"
+- "exclude_ids": step ids already tried that did not help (only when the user said they feel the same or worse)
+Return ONLY JSON: { "theme": string, "steps": [...] }.
+
+Rules for the in-app steps you were given:
 - Keep every "id", "cta", "route", "tool", "when" EXACTLY as given. Only rewrite "title" and "detail".
 - Title: under 7 words, verb-led, plain English, no hyphens.
-- Detail: ONE sentence, under 22 words, written like a calm therapist who just read the check in. Reference what the user actually said when it fits. never invent facts. No emojis. No hype. No questions.
+- Detail: ONE sentence, under 22 words, written like a calm therapist who just read the check in. Reference what the user actually said when it fits. Never invent facts. No emojis. No hype. No questions.
+
+Rules for ADDED real-life steps:
+- Add 1-3 extra steps for things the user can do in real life, away from the app, that directly address what they wrote (e.g. a short walk, texting one person, drinking water, stepping away from a screen, writing a list on paper, going to bed earlier).
+- Everything the user wrote about must be covered by at least one step (in-app or real-life).
+- A real-life step has: "id": "real_<short_slug>", "when": "Right now" | "Today" | "Tonight", "tool": "real_life", "route": "", "cta": "Mark as done".
+- If feeling_state is "okay", steps should MAINTAIN their wellbeing (protect the routine, savour what worked, rest), not fix problems.
+${isAlternativeRound ? `- The user already tried these step ids and feels the same or worse: ${excludeIds.join(", ")}. Do NOT return any of them. Generate 3-5 FRESH, meaningfully different ideas (mix real-life and in-app). Always include one in-app step with id "talk_to_thera", tool "thera", route "/thera", cta "Open Thera", when "When you are ready".` : ""}
 - "theme" may be rewritten in under 6 words.
-- If you cannot personalize a card, keep its original title/detail.
 - Return strictly valid JSON, no markdown, no commentary.`;
 
     const userPayload = {
       theme,
       steps,
+      feeling_state: feelingState,
+      exclude_ids: excludeIds,
       signals: { openingText, oneSentence, moodWords, bodyZones, moodInt, stressInt },
     };
 
@@ -93,7 +131,7 @@ Rules:
             { role: "user", content: JSON.stringify(userPayload) },
           ],
           response_format: { type: "json_object" },
-          max_tokens: 400,
+          max_tokens: 900,
           stream: false,
         }),
       });
@@ -109,10 +147,72 @@ Rules:
       clearTimeout(watchdog);
     }
 
-    // Merge: preserve original fixed fields, swap in personalized title/detail.
+    const sanitizeStep = (s: any): any | null => {
+      if (!s || typeof s !== "object") return null;
+      const tool = s.tool === "real_life" ? "real_life" : s.tool;
+      if (tool === "real_life") {
+        if (!s.title || !s.detail) return null;
+        return {
+          id: String(s.id ?? `real_${Math.random().toString(36).slice(2, 8)}`),
+          when: ["Right now", "Today", "Tonight", "When you are ready"].includes(s.when) ? s.when : "Today",
+          title: String(s.title).slice(0, 80),
+          detail: String(s.detail).slice(0, 200),
+          cta: "Mark as done",
+          route: "",
+          tool: "real_life",
+        };
+      }
+      // In-app step: route must be allowed.
+      const route = typeof s.route === "string" ? s.route : "";
+      const allowed = route === "" || Object.values(ALLOWED_ROUTES).includes(route) || route.startsWith("/moments/") || route.startsWith("/tools/");
+      if (!allowed) return null;
+      return s;
+    };
+
+    if (isAlternativeRound) {
+      // Return a fresh set: only sanitized steps that were not tried before.
+      const fresh: any[] = [];
+      if (personalized && Array.isArray(personalized.steps)) {
+        for (const raw of personalized.steps) {
+          const s = sanitizeStep(raw);
+          if (!s || !s.id || excludeIds.includes(String(s.id))) continue;
+          fresh.push(s);
+        }
+      }
+      // Guarantee a Thera option.
+      if (!fresh.some((s) => s.id === "talk_to_thera")) {
+        fresh.push({
+          id: "talk_to_thera",
+          when: "When you are ready",
+          title: "Talk it through with Thera",
+          detail: "I have everything you shared. We can keep going from here.",
+          cta: "Open Thera",
+          route: "/thera",
+          tool: "thera",
+        });
+      }
+      const themeOut =
+        personalized && typeof personalized.theme === "string" && personalized.theme.trim()
+          ? personalized.theme.trim() : "A few different things to try";
+      return new Response(JSON.stringify({ theme: themeOut, steps: fresh.slice(0, 5) }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
+    // Normal round: merge personalized copy into the fixed in-app steps, then
+    // append sanitized real-life steps.
     const byId = new Map<string, any>();
+    const extraRealLife: any[] = [];
     if (personalized && Array.isArray(personalized.steps)) {
-      for (const s of personalized.steps) if (s?.id) byId.set(s.id, s);
+      for (const s of personalized.steps) {
+        if (!s?.id) continue;
+        if (s.tool === "real_life") {
+          const clean = sanitizeStep(s);
+          if (clean) extraRealLife.push(clean);
+        } else {
+          byId.set(s.id, s);
+        }
+      }
     }
     const merged = (steps as any[]).map((s) => {
       const p = byId.get(s.id);
@@ -126,7 +226,7 @@ Rules:
       personalized && typeof personalized.theme === "string" && personalized.theme.trim()
         ? personalized.theme.trim() : theme;
 
-    return new Response(JSON.stringify({ theme: themeOut, steps: merged }), {
+    return new Response(JSON.stringify({ theme: themeOut, steps: [...merged, ...extraRealLife.slice(0, 3)] }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {
