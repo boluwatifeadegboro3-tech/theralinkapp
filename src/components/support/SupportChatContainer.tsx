@@ -258,8 +258,12 @@ export function SupportChatContainer() {
                 className="w-5 h-5 object-contain opacity-80"
 
               />
-              <span className="text-sm font-medium tracking-tight text-foreground">Thera</span>
+              <div className="leading-tight">
+                <p className="text-sm font-medium tracking-tight text-foreground">Thera</p>
+                <p className="text-[11px] text-muted-foreground">Private to you</p>
+              </div>
             </div>
+
             <div className="flex items-center gap-1">
               <Button
                 variant="ghost"
@@ -290,29 +294,29 @@ export function SupportChatContainer() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                className="flex flex-col items-center text-center px-6 pt-16 pb-6"
+                className="flex flex-col items-center justify-center text-center px-6 min-h-full py-12"
               >
                 <img
                   src={theralinkLogo}
                   alt="Theralink"
                   width={48}
                   height={48}
-                  className="w-12 h-12 object-contain mb-6 opacity-90"
+                  className="w-11 h-11 object-contain mb-8 opacity-90"
                 />
-                <h2 className="text-2xl font-serif text-foreground mb-2 tracking-tight">
+                <h2 className="text-3xl sm:text-4xl font-serif text-foreground mb-3 tracking-tight leading-snug max-w-md">
                   Talk it through. I'll listen.
                 </h2>
                 <p className="text-sm text-muted-foreground max-w-sm">
                   {displayGreeting}
                 </p>
-                <p className="text-xs text-muted-foreground/90 max-w-sm mt-4">
-                  You can change how Thera speaks to you.{' '}
-                  <Link to="/settings#tone" className="text-primary underline underline-offset-2">
+                <p className="text-xs text-muted-foreground/90 max-w-sm mt-5">
+                  <Link to="/settings#tone" className="text-primary underline underline-offset-4">
                     Adjust tone and pronouns
                   </Link>
                 </p>
 
               </motion.div>
+
             ) : (
               <div className="flex flex-col min-h-full justify-end">
                 <div className="py-4">
