@@ -150,7 +150,7 @@ export function ChatInput({ onSend, isLoading, placeholder, initialInput }: Chat
         {/* Input container - ChatGPT style pill */}
         <div 
           className={cn(
-            "relative flex items-end gap-2 rounded-2xl border bg-muted/50 px-4 py-3 transition-all duration-200",
+            "relative flex items-end gap-2 rounded-[26px] border bg-muted/40 px-3 py-2.5 transition-all duration-200",
             isFocused 
               ? "border-primary/50 shadow-sm ring-1 ring-primary/20" 
               : "border-border"
