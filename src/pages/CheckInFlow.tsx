@@ -1722,9 +1722,13 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
         <div className="pt-2 space-y-3 text-left">
           <p
             className="text-center eyebrow"
-            style={{ color: FOREST, opacity: personalizing ? 0.6 : 1 }}
+            style={{ color: FOREST, opacity: personalizing || loadingAlternatives ? 0.6 : 1 }}
           >
-            {personalizing ? 'Shaping your next steps…' : (plan.theme || 'What might help next')}
+            {personalizing
+              ? 'Shaping your next steps…'
+              : loadingAlternatives
+                ? 'Finding something different…'
+                : (plan.theme || 'What might help next')}
           </p>
           {[...plan.steps]
             .sort((a, b) => Number(completedStepIds.includes(a.id)) - Number(completedStepIds.includes(b.id)))
