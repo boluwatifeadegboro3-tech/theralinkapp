@@ -345,11 +345,23 @@ export default function CheckInFlow() {
   const [energy, setEnergy] = useState<number | null>(
     Number.isFinite(prefillEnergy) && prefillEnergy > 0 ? prefillEnergy : null,
   );
-  const [contextAnswer, setContextAnswer] = useState<string | null>(null);
+  // Every option question allows several answers plus something typed.
+  const [contextAnswers, setContextAnswers] = useState<string[]>([]);
+  const [contextCustom, setContextCustom] = useState('');
   const [stress, setStress] = useState<number | null>(null);
   const [duration, setDuration] = useState<string | null>(null);
   const [manageability, setManageability] = useState<string | null>(null);
-  const [wouldHelp, setWouldHelp] = useState<string | null>(null);
+  const [wouldHelpAnswers, setWouldHelpAnswers] = useState<string[]>([]);
+  const [helpCustom, setHelpCustom] = useState('');
+  const contextAnswer =
+    [...contextAnswers, contextCustom.trim()].filter(Boolean).join(', ') || null;
+  const wouldHelp =
+    [...wouldHelpAnswers, helpCustom.trim()].filter(Boolean).join(', ') || null;
+  // Consecutive "same or worse" answers. Crisis support only after three.
+  const [sameWorseCount, setSameWorseCount] = useState(0);
+  const [triedStepIds, setTriedStepIds] = useState<string[]>([]);
+  const [doneRealLifeIds, setDoneRealLifeIds] = useState<string[]>([]);
+  const [loadingAlternatives, setLoadingAlternatives] = useState(false);
   // The branching path is frozen once computed so answering a question can
   // never remove the step the person is standing on (the old "quick ones" hang).
   const [flowPath, setFlowPath] = useState<StepIdx[] | null>(null);
@@ -365,8 +377,15 @@ export default function CheckInFlow() {
   const [savedRowId, setSavedRowId] = useState<string | null>(null);
   // "How do you feel now?" after an action — feeds wellbeing data.
   const [actionFeedback, setActionFeedback] = useState<string | null>(null);
-  const recordActionFeedback = useCallback(async (value: string) => {
+  const recordActionFeedback = async (value: string) => {
     setActionFeedback(value);
+    const sameOrWorse = value === 'Same' || value === 'Worse';
+    setSameWorseCount((prev) => (sameOrWorse ? prev + 1 : 0));
+    if (sameOrWorse) {
+      // Fresh, different suggestions each time. Crisis support is only
+      // surfaced after three consecutive same/worse answers (handled in Step5).
+      void fetchAlternatives();
+    }
     const rowId = savedRowId ?? resumeId;
     if (!rowId) return;
     const map: Record<string, string> = {
@@ -383,7 +402,7 @@ export default function CheckInFlow() {
     } catch {
       /* feedback is best-effort; never block the flow */
     }
-  }, [savedRowId, resumeId]);
+  };
 
   const [analysis, setAnalysis] = useState<CheckInAnalysis | null>(null);
   const [nextPlan, setNextPlan] = useState<NextStepsPlan | null>(null);
@@ -549,8 +568,9 @@ export default function CheckInFlow() {
         body: {
           theme: plan.theme,
           steps: plan.steps,
+          feeling_state: distressed ? 'struggling' : 'okay',
           signals: {
-            openingText: openingAnswer,
+            openingText: [openingAnswer, contextAnswer, wouldHelp].filter(Boolean).join('. '),
             oneSentence,
             moodWords: allMoods,
             bodyZones: unique([...currentAnalysis.bodyZones, ...zones]),
@@ -570,6 +590,48 @@ export default function CheckInFlow() {
       console.warn('personalize plan failed', e);
     } finally {
       setPlanPersonalizing(false);
+    }
+  };
+
+  // "Same or worse" — ask for a fresh, different set of things to try,
+  // excluding everything already attempted.
+  const fetchAlternatives = async () => {
+    const current = nextPlan;
+    if (!current) return;
+    const tried = unique([...triedStepIds, ...completedStepIds, ...current.steps.map((s) => s.id)]);
+    setTriedStepIds(tried);
+    setLoadingAlternatives(true);
+    try {
+      const a = analysis ?? analyzeCheckInText([openingAnswer, oneSentence, allMoods.join(' ')].filter(Boolean).join(' '));
+      const { data, error } = await supabase.functions.invoke('personalize-checkin-next-steps', {
+        body: {
+          theme: current.theme,
+          steps: current.steps,
+          exclude_ids: tried,
+          feeling_state: 'struggling',
+          signals: {
+            openingText: [openingAnswer, contextAnswer, wouldHelp].filter(Boolean).join('. '),
+            oneSentence,
+            moodWords: allMoods,
+            bodyZones: unique([...a.bodyZones, ...zones]),
+            moodInt: a.moodInt,
+            stressInt: a.stressInt,
+          },
+        },
+      });
+      if (!error && (data as any)?.steps?.length) {
+        const next: NextStepsPlan = { theme: (data as any).theme ?? 'A few different things to try', steps: (data as any).steps };
+        setNextPlan(next);
+        setActionFeedback(null);
+        const rowId = savedRowId ?? resumeId;
+        if (rowId) {
+          await supabase.from('check_ins').update({ next_steps: next as any }).eq('id', rowId);
+        }
+      }
+    } catch (e) {
+      console.warn('alternatives failed', e);
+    } finally {
+      setLoadingAlternatives(false);
     }
   };
 
@@ -772,8 +834,11 @@ export default function CheckInFlow() {
               {stepIdx === 6 && (
                 <StepContext
                   positive={!distressed}
-                  value={contextAnswer}
-                  onPick={(v) => setContextAnswer(v)}
+                  selected={contextAnswers}
+                  onToggle={(v) => setContextAnswers((prev) =>
+                    prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v])}
+                  custom={contextCustom}
+                  setCustom={setContextCustom}
                   onContinue={() => void advance()}
                 />
               )}
@@ -788,8 +853,11 @@ export default function CheckInFlow() {
               )}
               {stepIdx === 8 && (
                 <StepWhatHelps
-                  value={wouldHelp}
-                  onPick={setWouldHelp}
+                  selected={wouldHelpAnswers}
+                  onToggle={(v) => setWouldHelpAnswers((prev) =>
+                    prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v])}
+                  custom={helpCustom}
+                  setCustom={setHelpCustom}
                   onContinue={() => void advance()}
                 />
               )}
@@ -817,13 +885,21 @@ export default function CheckInFlow() {
                   plan={nextPlan}
                   personalizing={planPersonalizing}
                   noticed={noticedSummary}
-                  showFeedback={completedStepIds.length > 0}
+                  showFeedback={completedStepIds.length > 0 || doneRealLifeIds.length > 0}
                   feedback={actionFeedback}
                   onFeedback={recordActionFeedback}
                   onViewWellbeing={() => navigate('/progress')}
-                  completedStepIds={completedStepIds}
+                  completedStepIds={unique([...completedStepIds, ...doneRealLifeIds])}
+                  loadingAlternatives={loadingAlternatives}
+                  showCrisis={sameWorseCount >= 3}
 
                   onPickStep={(step) => {
+                    // Real-life steps happen away from the app: mark them done
+                    // in place instead of navigating anywhere.
+                    if (step.tool === 'real_life' || !step.route) {
+                      setDoneRealLifeIds((prev) => (prev.includes(step.id) ? prev : [...prev, step.id]));
+                      return;
+                    }
                     // Mark it done the moment it's opened, so coming back
                     // always lands on the next step, never the same one.
                     if (savedRowId) {
@@ -1001,10 +1077,53 @@ function StepFollowUp({ duration, setDuration, manageability, setManageability, 
   );
 }
 
+// --- Multi-select list with a typed "something else" ---------------------
+function MultiOptionList({ options, selected, onToggle, custom, setCustom, placeholder }: {
+  options: string[];
+  selected: string[];
+  onToggle: (v: string) => void;
+  custom: string;
+  setCustom: (v: string) => void;
+  placeholder: string;
+}) {
+  return (
+    <div className="grid gap-2">
+      {options.map((opt) => {
+        const active = selected.includes(opt);
+        return (
+          <button
+            key={opt}
+            type="button"
+            onClick={() => onToggle(opt)}
+            aria-pressed={active}
+            className="rounded-xl px-4 py-3.5 text-[14px] text-left transition-colors"
+            style={{
+              background: active ? FOREST : 'transparent',
+              color: active ? '#fff' : INK,
+              border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
+            }}
+          >
+            {active ? '✓ ' : ''}{opt}
+          </button>
+        );
+      })}
+      <input
+        value={custom}
+        onChange={(e) => setCustom(e.target.value)}
+        placeholder={placeholder}
+        className="rounded-xl px-4 py-3.5 text-[14px]"
+        style={{ background: '#fff', color: INK, border: `1px solid ${CREAM_DEEP}` }}
+      />
+    </div>
+  );
+}
+
 // --- Step: what would help today -----------------------------------------
-function StepWhatHelps({ value, onPick, onContinue }: {
-  value: string | null;
-  onPick: (v: string) => void;
+function StepWhatHelps({ selected, onToggle, custom, setCustom, onContinue }: {
+  selected: string[];
+  onToggle: (v: string) => void;
+  custom: string;
+  setCustom: (v: string) => void;
   onContinue: () => void;
 }) {
   return (
@@ -1012,7 +1131,15 @@ function StepWhatHelps({ value, onPick, onContinue }: {
       <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
         What would help you today?
       </h2>
-      <OptionList options={HELP_OPTIONS} value={value} onPick={onPick} />
+      <p className="text-[13px] mb-3" style={{ color: INK_SOFT }}>Choose as many as fit.</p>
+      <MultiOptionList
+        options={HELP_OPTIONS}
+        selected={selected}
+        onToggle={onToggle}
+        custom={custom}
+        setCustom={setCustom}
+        placeholder="Something else that would help…"
+      />
       <ContinueButton onClick={onContinue} />
     </div>
   );
@@ -1020,10 +1147,12 @@ function StepWhatHelps({ value, onPick, onContinue }: {
 
 
 // --- Step: what is taking up the space -----------------------------------
-function StepContext({ positive, value, onPick, onContinue }: {
+function StepContext({ positive, selected, onToggle, custom, setCustom, onContinue }: {
   positive: boolean;
-  value: string | null;
-  onPick: (v: string) => void;
+  selected: string[];
+  onToggle: (v: string) => void;
+  custom: string;
+  setCustom: (v: string) => void;
   onContinue: () => void;
 }) {
   const options = positive ? CONTEXT_OPTIONS_GOOD : CONTEXT_OPTIONS_HARD;
@@ -1032,27 +1161,15 @@ function StepContext({ positive, value, onPick, onContinue }: {
       <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
         {positive ? 'What do you think helped you feel this way?' : "What's taking up the most space right now?"}
       </h2>
-      <div className="grid gap-2">
-        {options.map((opt) => {
-          const active = value === opt;
-          return (
-            <button
-              key={opt}
-              type="button"
-              onClick={() => onPick(opt)}
-              aria-pressed={active}
-              className="rounded-xl px-4 py-3.5 text-[14px] text-left transition-colors"
-              style={{
-                background: active ? FOREST : 'transparent',
-                color: active ? '#fff' : INK,
-                border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
-              }}
-            >
-              {opt}
-            </button>
-          );
-        })}
-      </div>
+      <p className="text-[13px] mb-3" style={{ color: INK_SOFT }}>Choose as many as fit.</p>
+      <MultiOptionList
+        options={options}
+        selected={selected}
+        onToggle={onToggle}
+        custom={custom}
+        setCustom={setCustom}
+        placeholder="In your own words…"
+      />
       <ContinueButton onClick={onContinue} />
     </div>
   );
@@ -1538,7 +1655,7 @@ function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
 }
 
 // --- Step 5 --------------------------------------------------------------
-function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone }: {
+function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis }: {
   reflection: string;
   loading: boolean;
   plan: NextStepsPlan | null;
@@ -1552,6 +1669,8 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
   onPickStep: (step: NextStep) => void;
   onTalkToThera: () => void;
   onDone: () => void;
+  loadingAlternatives?: boolean;
+  showCrisis?: boolean;
 }) {
 
   return (
@@ -1603,9 +1722,13 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
         <div className="pt-2 space-y-3 text-left">
           <p
             className="text-center eyebrow"
-            style={{ color: FOREST, opacity: personalizing ? 0.6 : 1 }}
+            style={{ color: FOREST, opacity: personalizing || loadingAlternatives ? 0.6 : 1 }}
           >
-            {personalizing ? 'Shaping your next steps…' : (plan.theme || 'What might help next')}
+            {personalizing
+              ? 'Shaping your next steps…'
+              : loadingAlternatives
+                ? 'Finding something different…'
+                : (plan.theme || 'What might help next')}
           </p>
           {[...plan.steps]
             .sort((a, b) => Number(completedStepIds.includes(a.id)) - Number(completedStepIds.includes(b.id)))

@@ -26,7 +26,7 @@ export interface NextStep {
   detail: string;    // one personalized sentence (rule default; AI rewrites)
   cta: string;       // button label
   route: string;     // app route
-  tool: 'breathe' | 'ground' | 'moment' | 'journal' | 'thera' | 'skill' | 'reflect';
+  tool: 'breathe' | 'ground' | 'moment' | 'journal' | 'thera' | 'skill' | 'reflect' | 'real_life';
 }
 
 export interface NextStepsPlan {
