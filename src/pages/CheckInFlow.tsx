@@ -377,8 +377,15 @@ export default function CheckInFlow() {
   const [savedRowId, setSavedRowId] = useState<string | null>(null);
   // "How do you feel now?" after an action — feeds wellbeing data.
   const [actionFeedback, setActionFeedback] = useState<string | null>(null);
-  const recordActionFeedback = useCallback(async (value: string) => {
+  const recordActionFeedback = async (value: string) => {
     setActionFeedback(value);
+    const sameOrWorse = value === 'Same' || value === 'Worse';
+    setSameWorseCount((prev) => (sameOrWorse ? prev + 1 : 0));
+    if (sameOrWorse) {
+      // Fresh, different suggestions each time. Crisis support is only
+      // surfaced after three consecutive same/worse answers (handled in Step5).
+      void fetchAlternatives();
+    }
     const rowId = savedRowId ?? resumeId;
     if (!rowId) return;
     const map: Record<string, string> = {
@@ -395,7 +402,7 @@ export default function CheckInFlow() {
     } catch {
       /* feedback is best-effort; never block the flow */
     }
-  }, [savedRowId, resumeId]);
+  };
 
   const [analysis, setAnalysis] = useState<CheckInAnalysis | null>(null);
   const [nextPlan, setNextPlan] = useState<NextStepsPlan | null>(null);
