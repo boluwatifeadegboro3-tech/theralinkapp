@@ -345,11 +345,23 @@ export default function CheckInFlow() {
   const [energy, setEnergy] = useState<number | null>(
     Number.isFinite(prefillEnergy) && prefillEnergy > 0 ? prefillEnergy : null,
   );
-  const [contextAnswer, setContextAnswer] = useState<string | null>(null);
+  // Every option question allows several answers plus something typed.
+  const [contextAnswers, setContextAnswers] = useState<string[]>([]);
+  const [contextCustom, setContextCustom] = useState('');
   const [stress, setStress] = useState<number | null>(null);
   const [duration, setDuration] = useState<string | null>(null);
   const [manageability, setManageability] = useState<string | null>(null);
-  const [wouldHelp, setWouldHelp] = useState<string | null>(null);
+  const [wouldHelpAnswers, setWouldHelpAnswers] = useState<string[]>([]);
+  const [helpCustom, setHelpCustom] = useState('');
+  const contextAnswer =
+    [...contextAnswers, contextCustom.trim()].filter(Boolean).join(', ') || null;
+  const wouldHelp =
+    [...wouldHelpAnswers, helpCustom.trim()].filter(Boolean).join(', ') || null;
+  // Consecutive "same or worse" answers. Crisis support only after three.
+  const [sameWorseCount, setSameWorseCount] = useState(0);
+  const [triedStepIds, setTriedStepIds] = useState<string[]>([]);
+  const [doneRealLifeIds, setDoneRealLifeIds] = useState<string[]>([]);
+  const [loadingAlternatives, setLoadingAlternatives] = useState(false);
   // The branching path is frozen once computed so answering a question can
   // never remove the step the person is standing on (the old "quick ones" hang).
   const [flowPath, setFlowPath] = useState<StepIdx[] | null>(null);
