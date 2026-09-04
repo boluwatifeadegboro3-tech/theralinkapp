@@ -1077,10 +1077,53 @@ function StepFollowUp({ duration, setDuration, manageability, setManageability, 
   );
 }
 
+// --- Multi-select list with a typed "something else" ---------------------
+function MultiOptionList({ options, selected, onToggle, custom, setCustom, placeholder }: {
+  options: string[];
+  selected: string[];
+  onToggle: (v: string) => void;
+  custom: string;
+  setCustom: (v: string) => void;
+  placeholder: string;
+}) {
+  return (
+    <div className="grid gap-2">
+      {options.map((opt) => {
+        const active = selected.includes(opt);
+        return (
+          <button
+            key={opt}
+            type="button"
+            onClick={() => onToggle(opt)}
+            aria-pressed={active}
+            className="rounded-xl px-4 py-3.5 text-[14px] text-left transition-colors"
+            style={{
+              background: active ? FOREST : 'transparent',
+              color: active ? '#fff' : INK,
+              border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
+            }}
+          >
+            {active ? '✓ ' : ''}{opt}
+          </button>
+        );
+      })}
+      <input
+        value={custom}
+        onChange={(e) => setCustom(e.target.value)}
+        placeholder={placeholder}
+        className="rounded-xl px-4 py-3.5 text-[14px]"
+        style={{ background: '#fff', color: INK, border: `1px solid ${CREAM_DEEP}` }}
+      />
+    </div>
+  );
+}
+
 // --- Step: what would help today -----------------------------------------
-function StepWhatHelps({ value, onPick, onContinue }: {
-  value: string | null;
-  onPick: (v: string) => void;
+function StepWhatHelps({ selected, onToggle, custom, setCustom, onContinue }: {
+  selected: string[];
+  onToggle: (v: string) => void;
+  custom: string;
+  setCustom: (v: string) => void;
   onContinue: () => void;
 }) {
   return (
@@ -1088,7 +1131,15 @@ function StepWhatHelps({ value, onPick, onContinue }: {
       <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
         What would help you today?
       </h2>
-      <OptionList options={HELP_OPTIONS} value={value} onPick={onPick} />
+      <p className="text-[13px] mb-3" style={{ color: INK_SOFT }}>Choose as many as fit.</p>
+      <MultiOptionList
+        options={HELP_OPTIONS}
+        selected={selected}
+        onToggle={onToggle}
+        custom={custom}
+        setCustom={setCustom}
+        placeholder="Something else that would help…"
+      />
       <ContinueButton onClick={onContinue} />
     </div>
   );
@@ -1096,10 +1147,12 @@ function StepWhatHelps({ value, onPick, onContinue }: {
 
 
 // --- Step: what is taking up the space -----------------------------------
-function StepContext({ positive, value, onPick, onContinue }: {
+function StepContext({ positive, selected, onToggle, custom, setCustom, onContinue }: {
   positive: boolean;
-  value: string | null;
-  onPick: (v: string) => void;
+  selected: string[];
+  onToggle: (v: string) => void;
+  custom: string;
+  setCustom: (v: string) => void;
   onContinue: () => void;
 }) {
   const options = positive ? CONTEXT_OPTIONS_GOOD : CONTEXT_OPTIONS_HARD;
@@ -1108,27 +1161,15 @@ function StepContext({ positive, value, onPick, onContinue }: {
       <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
         {positive ? 'What do you think helped you feel this way?' : "What's taking up the most space right now?"}
       </h2>
-      <div className="grid gap-2">
-        {options.map((opt) => {
-          const active = value === opt;
-          return (
-            <button
-              key={opt}
-              type="button"
-              onClick={() => onPick(opt)}
-              aria-pressed={active}
-              className="rounded-xl px-4 py-3.5 text-[14px] text-left transition-colors"
-              style={{
-                background: active ? FOREST : 'transparent',
-                color: active ? '#fff' : INK,
-                border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
-              }}
-            >
-              {opt}
-            </button>
-          );
-        })}
-      </div>
+      <p className="text-[13px] mb-3" style={{ color: INK_SOFT }}>Choose as many as fit.</p>
+      <MultiOptionList
+        options={options}
+        selected={selected}
+        onToggle={onToggle}
+        custom={custom}
+        setCustom={setCustom}
+        placeholder="In your own words…"
+      />
       <ContinueButton onClick={onContinue} />
     </div>
   );
