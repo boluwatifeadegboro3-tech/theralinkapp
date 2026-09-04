@@ -834,8 +834,11 @@ export default function CheckInFlow() {
               {stepIdx === 6 && (
                 <StepContext
                   positive={!distressed}
-                  value={contextAnswer}
-                  onPick={(v) => setContextAnswer(v)}
+                  selected={contextAnswers}
+                  onToggle={(v) => setContextAnswers((prev) =>
+                    prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v])}
+                  custom={contextCustom}
+                  setCustom={setContextCustom}
                   onContinue={() => void advance()}
                 />
               )}
@@ -850,8 +853,11 @@ export default function CheckInFlow() {
               )}
               {stepIdx === 8 && (
                 <StepWhatHelps
-                  value={wouldHelp}
-                  onPick={setWouldHelp}
+                  selected={wouldHelpAnswers}
+                  onToggle={(v) => setWouldHelpAnswers((prev) =>
+                    prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v])}
+                  custom={helpCustom}
+                  setCustom={setHelpCustom}
                   onContinue={() => void advance()}
                 />
               )}
