@@ -568,8 +568,9 @@ export default function CheckInFlow() {
         body: {
           theme: plan.theme,
           steps: plan.steps,
+          feeling_state: distressed ? 'struggling' : 'okay',
           signals: {
-            openingText: openingAnswer,
+            openingText: [openingAnswer, contextAnswer, wouldHelp].filter(Boolean).join('. '),
             oneSentence,
             moodWords: allMoods,
             bodyZones: unique([...currentAnalysis.bodyZones, ...zones]),
@@ -589,6 +590,48 @@ export default function CheckInFlow() {
       console.warn('personalize plan failed', e);
     } finally {
       setPlanPersonalizing(false);
+    }
+  };
+
+  // "Same or worse" — ask for a fresh, different set of things to try,
+  // excluding everything already attempted.
+  const fetchAlternatives = async () => {
+    const current = nextPlan;
+    if (!current) return;
+    const tried = unique([...triedStepIds, ...completedStepIds, ...current.steps.map((s) => s.id)]);
+    setTriedStepIds(tried);
+    setLoadingAlternatives(true);
+    try {
+      const a = analysis ?? analyzeCheckInText([openingAnswer, oneSentence, allMoods.join(' ')].filter(Boolean).join(' '));
+      const { data, error } = await supabase.functions.invoke('personalize-checkin-next-steps', {
+        body: {
+          theme: current.theme,
+          steps: current.steps,
+          exclude_ids: tried,
+          feeling_state: 'struggling',
+          signals: {
+            openingText: [openingAnswer, contextAnswer, wouldHelp].filter(Boolean).join('. '),
+            oneSentence,
+            moodWords: allMoods,
+            bodyZones: unique([...a.bodyZones, ...zones]),
+            moodInt: a.moodInt,
+            stressInt: a.stressInt,
+          },
+        },
+      });
+      if (!error && (data as any)?.steps?.length) {
+        const next: NextStepsPlan = { theme: (data as any).theme ?? 'A few different things to try', steps: (data as any).steps };
+        setNextPlan(next);
+        setActionFeedback(null);
+        const rowId = savedRowId ?? resumeId;
+        if (rowId) {
+          await supabase.from('check_ins').update({ next_steps: next as any }).eq('id', rowId);
+        }
+      }
+    } catch (e) {
+      console.warn('alternatives failed', e);
+    } finally {
+      setLoadingAlternatives(false);
     }
   };
 
