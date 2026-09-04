@@ -885,13 +885,21 @@ export default function CheckInFlow() {
                   plan={nextPlan}
                   personalizing={planPersonalizing}
                   noticed={noticedSummary}
-                  showFeedback={completedStepIds.length > 0}
+                  showFeedback={completedStepIds.length > 0 || doneRealLifeIds.length > 0}
                   feedback={actionFeedback}
                   onFeedback={recordActionFeedback}
                   onViewWellbeing={() => navigate('/progress')}
-                  completedStepIds={completedStepIds}
+                  completedStepIds={unique([...completedStepIds, ...doneRealLifeIds])}
+                  loadingAlternatives={loadingAlternatives}
+                  showCrisis={sameWorseCount >= 3}
 
                   onPickStep={(step) => {
+                    // Real-life steps happen away from the app: mark them done
+                    // in place instead of navigating anywhere.
+                    if (step.tool === 'real_life' || !step.route) {
+                      setDoneRealLifeIds((prev) => (prev.includes(step.id) ? prev : [...prev, step.id]));
+                      return;
+                    }
                     // Mark it done the moment it's opened, so coming back
                     // always lands on the next step, never the same one.
                     if (savedRowId) {
