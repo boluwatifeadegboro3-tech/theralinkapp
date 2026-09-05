@@ -27,6 +27,28 @@ export function SecuritySettings() {
   }, []);
 
 
+  const [signingOutOthers, setSigningOutOthers] = useState(false);
+
+  const handleSignOutOthers = async () => {
+    setSigningOutOthers(true);
+    try {
+      const { error } = await supabase.auth.signOut({ scope: 'others' });
+      if (error) throw error;
+      toast({
+        title: 'Other devices signed out',
+        description: 'Every other session has been ended. This device stays signed in.',
+      });
+    } catch (error: any) {
+      toast({
+        title: 'Error',
+        description: error.message || 'Could not sign out other devices. Please try again.',
+        variant: 'destructive',
+      });
+    } finally {
+      setSigningOutOthers(false);
+    }
+  };
+
   const handleChangePassword = async () => {
     if (newPassword.length < 6) {
       toast({
@@ -88,6 +110,17 @@ export function SecuritySettings() {
       </CardHeader>
       <CardContent>
         <div className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
+          <div>
+            <p className="font-medium text-foreground">Other devices</p>
+            <p className="text-sm text-muted-foreground">
+              Sign out of every session except this one
+            </p>
+          </div>
+          <Button variant="outline" size="sm" onClick={handleSignOutOthers} disabled={signingOutOthers}>
+            {signingOutOthers ? 'Signing out…' : 'Sign out others'}
+          </Button>
+        </div>
+        <div className="flex items-center justify-between p-3 rounded-lg bg-muted/30 mt-3">
           <div>
             <p className="font-medium text-foreground">Password</p>
             <p className="text-sm text-muted-foreground">
@@ -160,6 +193,7 @@ export function SecuritySettings() {
         </div>
       </CardContent>
     </Card>
+    <TwoStepVerificationCard />
     </div>
   );
 }

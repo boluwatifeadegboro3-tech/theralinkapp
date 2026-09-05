@@ -892,6 +892,8 @@ export default function CheckInFlow() {
                   completedStepIds={unique([...completedStepIds, ...doneRealLifeIds])}
                   loadingAlternatives={loadingAlternatives}
                   showCrisis={sameWorseCount >= 3}
+                  onGetHelp={() => navigate('/get-help')}
+
 
                   onPickStep={(step) => {
                     // Real-life steps happen away from the app: mark them done
@@ -1655,7 +1657,7 @@ function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
 }
 
 // --- Step 5 --------------------------------------------------------------
-function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis }: {
+function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis, onGetHelp }: {
   reflection: string;
   loading: boolean;
   plan: NextStepsPlan | null;
@@ -1671,6 +1673,7 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
   onDone: () => void;
   loadingAlternatives?: boolean;
   showCrisis?: boolean;
+  onGetHelp?: () => void;
 }) {
 
   return (
@@ -1800,6 +1803,26 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
               );
             })}
           </div>
+        </div>
+      )}
+
+      {showCrisis && (
+        <div className="rounded-2xl p-4 text-left space-y-2" style={{ border: '1px solid hsl(var(--destructive) / 0.3)', background: 'hsl(var(--destructive) / 0.05)' }}>
+          <p className="text-[14px] font-medium" style={{ color: 'hsl(var(--destructive))', fontFamily: "'Outfit', sans-serif" }}>
+            Things don't seem to be shifting
+          </p>
+          <p className="text-[13px] leading-relaxed" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
+            You've tried a few things and still feel the same or worse. You deserve support that can
+            reach you quickly — please consider reaching out to a crisis line or someone you trust.
+          </p>
+          <button
+            type="button"
+            onClick={onGetHelp}
+            className="text-[13px] underline underline-offset-4"
+            style={{ color: 'hsl(var(--destructive))', fontFamily: "'Outfit', sans-serif" }}
+          >
+            See support options
+          </button>
         </div>
       )}
 

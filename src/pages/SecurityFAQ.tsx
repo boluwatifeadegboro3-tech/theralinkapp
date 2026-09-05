@@ -28,7 +28,7 @@ const FAQS = [
   },
   {
     q: 'How is my account protected?',
-    a: 'Accounts use secure authentication with leaked-password checking, optional two-step verification, new-device sign-in alerts, and the ability to sign out of other devices at any time.',
+    a: 'Accounts use secure authentication with leaked-password checking, optional two-step verification, and the ability to sign out of other devices at any time.',
   },
   {
     q: 'Can therapists export their data?',
