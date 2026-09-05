@@ -1657,7 +1657,7 @@ function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
 }
 
 // --- Step 5 --------------------------------------------------------------
-function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis }: {
+function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis, onGetHelp }: {
   reflection: string;
   loading: boolean;
   plan: NextStepsPlan | null;
@@ -1673,6 +1673,7 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
   onDone: () => void;
   loadingAlternatives?: boolean;
   showCrisis?: boolean;
+  onGetHelp?: () => void;
 }) {
 
   return (
