@@ -1814,7 +1814,7 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
           </p>
           <button
             type="button"
-            onClick={() => navigate('/get-help')}
+            onClick={onViewWellbeing /* placeholder replaced below */}
             className="text-[13px] underline underline-offset-4"
             style={{ color: 'hsl(var(--destructive))', fontFamily: "'Outfit', sans-serif" }}
           >
