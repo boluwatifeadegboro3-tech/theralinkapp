@@ -1803,6 +1803,26 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
         </div>
       )}
 
+      {showCrisis && (
+        <div className="rounded-2xl p-4 text-left space-y-2" style={{ border: '1px solid hsl(var(--destructive) / 0.3)', background: 'hsl(var(--destructive) / 0.05)' }}>
+          <p className="text-[14px] font-medium" style={{ color: 'hsl(var(--destructive))', fontFamily: "'Outfit', sans-serif" }}>
+            Things don't seem to be shifting
+          </p>
+          <p className="text-[13px] leading-relaxed" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
+            You've tried a few things and still feel the same or worse. You deserve support that can
+            reach you quickly — please consider reaching out to a crisis line or someone you trust.
+          </p>
+          <button
+            type="button"
+            onClick={() => navigate('/get-help')}
+            className="text-[13px] underline underline-offset-4"
+            style={{ color: 'hsl(var(--destructive))', fontFamily: "'Outfit', sans-serif" }}
+          >
+            See support options
+          </button>
+        </div>
+      )}
+
       <div className="flex flex-col items-center gap-3 pt-4">
         <button
           onClick={onTalkToThera}
