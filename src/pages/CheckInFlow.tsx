@@ -892,6 +892,8 @@ export default function CheckInFlow() {
                   completedStepIds={unique([...completedStepIds, ...doneRealLifeIds])}
                   loadingAlternatives={loadingAlternatives}
                   showCrisis={sameWorseCount >= 3}
+                  onGetHelp={() => navigate('/get-help')}
+
 
                   onPickStep={(step) => {
                     // Real-life steps happen away from the app: mark them done
