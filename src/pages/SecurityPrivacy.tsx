@@ -142,15 +142,12 @@ export default function SecurityPrivacy() {
                   passwords are checked against the Have I Been Pwned database. Reused or breached
                   passwords are rejected at signup and on password change.</li>
                 <li><strong className="text-foreground">Two-step verification (TOTP):</strong>
-                  Available to therapists from the Profile page. Strongly recommended for any
-                  account that holds client data.</li>
+                  Available to every account from the security section of the Profile page.
+                  Strongly recommended for any account that holds client data.</li>
                 <li><strong className="text-foreground">No anonymous signups.</strong> Email and
                   password, or Google sign-in.</li>
                 <li><strong className="text-foreground">Session control:</strong> You can sign out
-                  of other devices at any time from your account settings.</li>
-                <li><strong className="text-foreground">New-device sign-in alerts:</strong> Every
-                  new browser or device that signs in to your account triggers an email so you can
-                  catch unauthorised access immediately.</li>
+                  of all other devices at any time from the security section of your Profile page.</li>
                 <li><strong className="text-foreground">Per-entry sharing:</strong> Reflections,
                   journal entries and check ins are private by default. Clients explicitly opt in
                   to share specific entries with their therapist. there is no all-or-nothing
