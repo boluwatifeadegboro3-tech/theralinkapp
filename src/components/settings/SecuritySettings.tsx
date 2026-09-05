@@ -193,6 +193,7 @@ export function SecuritySettings() {
         </div>
       </CardContent>
     </Card>
+    <TwoStepVerificationCard />
     </div>
   );
 }
