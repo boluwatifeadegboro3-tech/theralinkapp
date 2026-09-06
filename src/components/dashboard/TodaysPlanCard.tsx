@@ -3,13 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { Sparkles, ChevronRight, Check, Heart, ArrowRight, LifeBuoy } from 'lucide-react';
 import { useDailyPlan, type DailyPlanPhase, type DailyPlanStep } from '@/hooks/useDailyPlan';
 
-const CREAM = '#f0ede6';
-const CREAM_BORDER = '#ddd8ce';
-const FOREST = '#2d4a3e';
+const CREAM = 'hsl(var(--cream-deep))';
+const CREAM_BORDER = 'hsl(var(--cream-deep))';
+const FOREST = 'hsl(var(--forest))';
 const FOREST_TINT = 'rgba(45, 74, 62, 0.06)';
 const FOREST_TINT_STRONG = 'rgba(45, 74, 62, 0.1)';
-const MUTED = '#8a8a7a';
-const PEND_BORDER = '#c8c3b8';
+const MUTED = 'hsl(var(--ink-muted))';
+const PEND_BORDER = 'hsl(var(--cream-deep))';
 const TRACK = 'rgba(45, 74, 62, 0.12)';
 
 const PHASE_LABEL: Record<DailyPlanPhase, string> = {
@@ -206,7 +206,7 @@ export function TodaysPlanCard() {
               onChange={(e) => setReflectionDraft(e.target.value)}
               placeholder="One line is enough…"
               style={{
-                width: '100%', background: '#fff',
+                width: '100%', background: 'hsl(var(--card))',
                 border: `1px solid ${PEND_BORDER}`, borderRadius: 10,
                 padding: '10px 12px', fontSize: 13, color: FOREST, outline: 'none',
               }}
@@ -362,7 +362,7 @@ export function TodaysPlanCard() {
           onClick={() => navigate(safeRoute(activeStep.route))}
           style={{
             width: '100%', textAlign: 'left',
-            background: '#fff', border: `1px solid ${PEND_BORDER}`,
+            background: 'hsl(var(--card))', border: `1px solid ${PEND_BORDER}`,
             borderRadius: 14, padding: 14,
             display: 'flex', alignItems: 'flex-start', gap: 12, cursor: 'pointer',
           }}

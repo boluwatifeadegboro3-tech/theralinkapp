@@ -49,7 +49,7 @@ export function MoodQuickCard({ todayCheckedIn }: MoodQuickCardProps) {
   return (
     <div
       className="rounded-[20px] p-5 flex flex-col gap-4"
-      style={{ background: 'linear-gradient(155deg, #1f3a30 0%, #2d4a3e 100%)' }}
+      style={{ background: 'linear-gradient(155deg, hsl(var(--forest)) 0%, hsl(var(--forest)) 100%)' }}
     >
       <div className="flex items-start justify-between gap-3">
         <p className="text-[13px] font-medium text-cream/80">

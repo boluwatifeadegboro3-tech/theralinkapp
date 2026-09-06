@@ -79,7 +79,7 @@ export function HeroGreeting({ nickname, checkIns }: HeroGreetingProps) {
     <section
       className="w-full px-5 pt-7 pb-7 md:px-8"
       style={{
-        background: 'linear-gradient(135deg, #e8f0ec 0%, #f0ece0 100%)',
+        background: 'linear-gradient(135deg, #e8f0ec 0%, hsl(var(--cream-deep)) 100%)',
       }}
     >
       <div className="max-w-xl mx-auto md:mx-0">

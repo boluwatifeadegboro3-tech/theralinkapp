@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { useUserIntelligence, type IntelligenceInsight } from '@/hooks/useUserIntelligence';
 import { resolveSuggestionRoute } from '@/lib/appRoutes';
 
-const FOREST_DEEP = '#2d4a3e';
+const FOREST_DEEP = 'hsl(var(--forest))';
 const FOREST = 'hsl(var(--sage))';
 const AMBER = '#a8563f';
 const CREAM = 'hsl(var(--cream))';
@@ -25,7 +25,7 @@ function insightStyle(insight: IntelligenceInsight) {
   if (insight.type === 'risk') {
     return {
       border: `1px solid rgba(168,86,63,0.25)`,
-      background: '#fff',
+      background: 'hsl(var(--card))',
       leftBorder: AMBER,
       iconColor: AMBER,
       labelColor: AMBER,
@@ -42,7 +42,7 @@ function insightStyle(insight: IntelligenceInsight) {
   }
   return {
     border: `1px solid rgba(74,124,106,0.18)`,
-    background: '#fff',
+    background: 'hsl(var(--card))',
     leftBorder: FOREST,
     iconColor: FOREST,
     labelColor: FOREST_DEEP,
@@ -121,11 +121,11 @@ export const IntelligenceCard = memo(function IntelligenceCard({ hasRiskFlag }: 
             )}
 
           </div>
-          <p className="text-[14px] font-medium leading-snug mt-1" style={{ color: '#1a1a14' }}>
+          <p className="text-[14px] font-medium leading-snug mt-1" style={{ color: 'hsl(var(--ink))' }}>
             {insight.summary}
           </p>
           {insight.detail && (
-            <p className="text-[12.5px] leading-snug mt-1.5" style={{ color: '#5a564e' }}>
+            <p className="text-[12.5px] leading-snug mt-1.5" style={{ color: 'hsl(var(--ink-soft))' }}>
               {insight.detail}
             </p>
           )}

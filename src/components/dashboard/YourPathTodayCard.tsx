@@ -63,7 +63,7 @@ export function YourPathTodayCard() {
       aria-label="Today's focus"
       className="rounded-2xl p-5 text-foreground"
       style={{
-        background: '#ffffff',
+        background: 'hsl(var(--card))',
         borderLeft: `3px solid ${SAGE}`,
         border: '1px solid rgba(74,124,106,0.14)',
         borderLeftWidth: 3,

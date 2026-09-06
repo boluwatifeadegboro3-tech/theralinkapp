@@ -66,28 +66,28 @@ export function PushPermissionPrompt() {
   return (
     <div
       className="rounded-2xl p-4 relative"
-      style={{ background: '#fff', border: '1px solid #ece9e0' }}
+      style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--cream-deep))' }}
     >
       <button
         onClick={dismiss}
         aria-label="Dismiss reminder prompt"
         className="absolute top-3 right-3 p-1 rounded-full"
-        style={{ color: '#9e9889' }}
+        style={{ color: 'hsl(var(--ink-muted))' }}
       >
         <X className="w-4 h-4" />
       </button>
       <div className="flex items-start gap-3 pr-6">
         <span
           className="shrink-0 w-9 h-9 rounded-xl flex items-center justify-center"
-          style={{ background: '#f2efe8', color: '#5a564e' }}
+          style={{ background: 'hsl(var(--cream-deep))', color: 'hsl(var(--ink-soft))' }}
         >
           <BellRing className="w-4 h-4" />
         </span>
         <div className="min-w-0">
-          <p className="text-[14.5px] font-semibold" style={{ color: '#1a1a14' }}>
+          <p className="text-[14.5px] font-semibold" style={{ color: 'hsl(var(--ink))' }}>
             Want a daily reminder?
           </p>
-          <p className="text-[13px] mt-1 leading-relaxed" style={{ color: '#5a564e' }}>
+          <p className="text-[13px] mt-1 leading-relaxed" style={{ color: 'hsl(var(--ink-soft))' }}>
             You have been checking in regularly. We can send one quiet nudge a day — and nothing
             else unless you ask for it.
           </p>
@@ -96,14 +96,14 @@ export function PushPermissionPrompt() {
               onClick={enable}
               disabled={pushLoading}
               className="rounded-full px-4 py-2 text-[13px] font-semibold"
-              style={{ background: '#2d4a3a', color: '#fff' }}
+              style={{ background: 'hsl(var(--forest))', color: '#fff' }}
             >
               Turn on reminders
             </button>
             <button
               onClick={dismiss}
               className="rounded-full px-4 py-2 text-[13px]"
-              style={{ color: '#5a564e' }}
+              style={{ color: 'hsl(var(--ink-soft))' }}
             >
               Not now
             </button>

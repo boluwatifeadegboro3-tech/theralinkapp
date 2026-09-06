@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 
 const FOREST_DEEP = 'hsl(var(--sage))';
 const FOREST = '#5f8f7b';
-const CREAM = '#f9f7f1';
+const CREAM = 'hsl(var(--cream))';
 const INK = '#3a3a3a';
 const INK_SOFT = '#6c6c6c';
 

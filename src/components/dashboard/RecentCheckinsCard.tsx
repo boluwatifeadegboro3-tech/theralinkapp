@@ -39,7 +39,7 @@ const TAG_COLOURS: Record<string, { bg: string; fg: string }> = {
   exhausted:   { bg: '#f3f0fc', fg: '#6c3fc7' },
 };
 
-const TAG_FALLBACK = { bg: '#f1f1ee', fg: '#5a5a55' };
+const TAG_FALLBACK = { bg: 'hsl(var(--cream))', fg: '#5a5a55' };
 
 function tagStyle(tag: string) {
   const key = tag.trim().toLowerCase();

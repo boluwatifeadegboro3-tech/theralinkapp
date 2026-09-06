@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useFirstDayChecklist } from '@/hooks/useFirstDayChecklist';
 
-const CREAM = '#f0ede6';
-const CREAM_BORDER = '#ddd8ce';
-const FOREST = '#2d4a3e';
-const MUTED = '#8a8a7a';
-const PEND_BORDER = '#c8c3b8';
-const PEND_NUM = '#b0aa9e';
+const CREAM = 'hsl(var(--cream-deep))';
+const CREAM_BORDER = 'hsl(var(--cream-deep))';
+const FOREST = 'hsl(var(--forest))';
+const MUTED = 'hsl(var(--ink-muted))';
+const PEND_BORDER = 'hsl(var(--cream-deep))';
+const PEND_NUM = 'hsl(var(--ink-muted))';
 
 /**
  * Minimal pinned progress pill — warm cream + forest, inline expand panel.
