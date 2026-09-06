@@ -2273,6 +2273,8 @@ export type Database = {
       notification_preferences: {
         Row: {
           created_at: string
+          email_client_messages: boolean
+          email_client_requests: boolean
           push_messages: boolean
           push_new_connection: boolean
           push_pre_session_digest: boolean
@@ -2284,6 +2286,8 @@ export type Database = {
         }
         Insert: {
           created_at?: string
+          email_client_messages?: boolean
+          email_client_requests?: boolean
           push_messages?: boolean
           push_new_connection?: boolean
           push_pre_session_digest?: boolean
@@ -2295,6 +2299,8 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          email_client_messages?: boolean
+          email_client_requests?: boolean
           push_messages?: boolean
           push_new_connection?: boolean
           push_pre_session_digest?: boolean
@@ -6996,6 +7002,24 @@ export type Database = {
           nickname: string
           support_goals: string[]
           timezone: string
+        }[]
+      }
+      get_client_request_preview: {
+        Args: { _request_id: string }
+        Returns: {
+          created_at: string
+          custom_goals: string[]
+          display_name: string
+          expires_at: string
+          message: string
+          onboarding_goals: string[]
+          pronouns: string
+          request_id: string
+          session_format: string
+          status: string
+          support_goals: string[]
+          support_preference: string
+          typical_availability: string
         }[]
       }
       get_client_risk_flags_for_therapist: {
