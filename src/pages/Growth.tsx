@@ -16,6 +16,8 @@ import { WinsCard } from '@/components/growth/WinsCard';
 import { TrackProgressCard } from '@/components/growth/TrackProgressCard';
 import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCard';
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
+import { MonthInReview } from '@/components/growth/MonthInReview';
+import { WeeklyFeedbackStrip } from '@/components/growth/WeeklyFeedbackStrip';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 
 
@@ -247,6 +249,12 @@ export default function Growth() {
                   data.scoreSinceJoin ? ` (${data.scoreSinceJoin > 0 ? '+' : ''}${data.scoreSinceJoin} since I joined)` : ''
                 }. ${movers.slice(0, 3).map((m) => m.phrase).join(' ')}`}
               />
+
+              <MonthInReview />
+
+              <WeeklyFeedbackStrip />
+
+
 
               {/* 6: optional supporting detail, collapsed by default */}
 
