@@ -59,17 +59,17 @@ export function WeeklyFeedbackStrip() {
   return (
     <div
       className="rounded-2xl p-4 flex items-center gap-3"
-      style={{ background: '#fff', border: '1px solid #ece9e0' }}
+      style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--cream-deep))' }}
       role="region"
       aria-label="Weekly feedback"
     >
       {answered ? (
-        <p className="text-[13px] flex-1" style={{ color: '#2d4a3e' }}>
+        <p className="text-[13px] flex-1" style={{ color: 'hsl(var(--forest))' }}>
           Thank you — that helps us make Theralink better.
         </p>
       ) : (
         <>
-          <p className="text-[13px] flex-1" style={{ color: '#1a1a14' }}>
+          <p className="text-[13px] flex-1" style={{ color: 'hsl(var(--ink))' }}>
             Did Theralink help you this week?
           </p>
           <div className="flex items-center gap-1.5">
@@ -79,7 +79,7 @@ export function WeeklyFeedbackStrip() {
                 type="button"
                 onClick={() => respond(r)}
                 className="rounded-full px-3 py-1.5 text-[12.5px] capitalize transition-colors"
-                style={{ border: '1px solid #ece9e0', color: '#2d4a3e', background: '#faf8f3' }}
+                style={{ border: '1px solid hsl(var(--cream-deep))', color: 'hsl(var(--forest))', background: 'hsl(var(--cream))' }}
               >
                 {r}
               </button>
@@ -92,7 +92,7 @@ export function WeeklyFeedbackStrip() {
         onClick={dismiss}
         aria-label="Dismiss"
         className="shrink-0 p-1 rounded-full hover:opacity-70"
-        style={{ color: '#9e9889' }}
+        style={{ color: 'hsl(var(--ink-muted))' }}
       >
         <X className="h-3.5 w-3.5" />
       </button>

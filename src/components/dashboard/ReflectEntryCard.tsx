@@ -1,9 +1,9 @@
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
-const CREAM = '#f0ede6';
+const CREAM = 'hsl(var(--cream-deep))';
 const SAGE = 'hsl(var(--sage))';
-const FOREST = '#2d4a3e';
+const FOREST = 'hsl(var(--forest))';
 const INK_MUTED = 'hsl(var(--ink-muted))';
 
 /**
@@ -18,7 +18,7 @@ export function ReflectEntryCard() {
       onClick={() => navigate('/reflect')}
       style={{
         width: '100%',
-        background: '#ffffff',
+        background: 'hsl(var(--card))',
         border: `1px solid hsl(var(--cream-deep))`,
         borderRadius: 16,
         padding: 20,

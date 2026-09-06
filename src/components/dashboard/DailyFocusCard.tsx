@@ -5,11 +5,11 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useDailyFocus } from '@/hooks/useDailyFocus';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 
-const CREAM = '#f0ede6';
-const CREAM_BORDER = '#ddd8ce';
-const FOREST = '#2d4a3e';
-const INK = '#1e1e18';
-const MUTED = '#8a8a7a';
+const CREAM = 'hsl(var(--cream-deep))';
+const CREAM_BORDER = 'hsl(var(--cream-deep))';
+const FOREST = 'hsl(var(--forest))';
+const INK = 'hsl(var(--ink))';
+const MUTED = 'hsl(var(--ink-muted))';
 
 export function DailyFocusCard() {
   const navigate = useNavigate();
@@ -111,7 +111,7 @@ export function DailyFocusCard() {
         <p
           style={{
             fontSize: 14.5,
-            color: '#4a4a40',
+            color: 'hsl(var(--ink-soft))',
             lineHeight: 1.55,
             margin: 0,
             marginTop: 8,
