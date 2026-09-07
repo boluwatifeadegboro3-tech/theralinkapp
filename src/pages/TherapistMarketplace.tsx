@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { notifyTherapistOfConnectionRequest } from '@/lib/notifyConnectionRequest';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -233,38 +234,18 @@ export default function TherapistMarketplace() {
     setRequestedIds((prev) => [...prev, id]);
     setPendingIds((prev) => [...prev, id]);
     // Insert into client_requests. Trigger will notify the therapist in-app + audit history.
-    const { error } = await supabase.from('client_requests').insert({
+    const { data: inserted, error } = await supabase.from('client_requests').insert({
       therapist_user_id: id,
       client_user_id: user.id,
       status: 'pending',
-    });
+    }).select('id').single();
     if (error) {
       setRequestedIds((prev) => prev.filter((x) => x !== id));
       setPendingIds((prev) => prev.filter((x) => x !== id));
       return;
     }
-    // Best-effort email notification to the therapist.
-    try {
-      const [{ data: therapistProfile }, { data: clientProfile }] = await Promise.all([
-        supabase.from('profiles').select('email, nickname').eq('id', id).single(),
-        supabase.from('profiles').select('nickname, email').eq('id', user.id).single(),
-      ]);
-      if (therapistProfile?.email) {
-        await supabase.functions.invoke('send-transactional-email', {
-          body: {
-            templateName: 'therapist-new-connection-request',
-            recipientEmail: therapistProfile.email,
-            idempotencyKey: `connection-request-${user.id}-${id}`,
-            templateData: {
-              therapistName: therapistProfile.nickname || 'there',
-              clientName: clientProfile?.nickname || 'A new client',
-              clientEmail: clientProfile?.email || '',
-              openUrl: 'https://theralinkapp.me/therapist?tab=requests',
-            },
-          },
-        });
-      }
-    } catch (_) { /* non-blocking */ }
+    // Best-effort email notification to the therapist (server-composed, no sensitive data).
+    void notifyTherapistOfConnectionRequest((inserted as any)?.id);
   };
 
   const handleCancel = async (id: string) => {
