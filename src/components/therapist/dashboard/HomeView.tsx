@@ -86,6 +86,27 @@ export function HomeView({
     return () => { cancelled = true; };
   }, [user]);
 
+  // Pending connection requests waiting on this therapist
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    const load = async () => {
+      const { count } = await supabase
+        .from('client_requests')
+        .select('id', { count: 'exact', head: true })
+        .eq('therapist_user_id', user.id)
+        .eq('status', 'pending');
+      if (!cancelled) setPendingRequests(count ?? 0);
+    };
+    load();
+    const channel = supabase
+      .channel(`home-requests-${user.id}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'client_requests', filter: `therapist_user_id=eq.${user.id}` }, load)
+      .subscribe();
+    return () => { cancelled = true; supabase.removeChannel(channel); };
+  }, [user]);
+
+
   // Aggregate check ins today + mood-week-over-week
   useEffect(() => {
     if (!user || activeClients.length === 0) return;
