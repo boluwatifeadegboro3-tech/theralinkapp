@@ -7,6 +7,9 @@ import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '@/components/ui/textarea';
 import type { Client, Assignment } from '../types';
 import { CredentialReverificationBanner } from '../CredentialReverificationBanner';
+import { therapistFullName } from '@/lib/therapistName';
+import { Link } from 'react-router-dom';
+import { Inbox } from 'lucide-react';
 
 interface HomeViewProps {
   activeClients: Client[];
@@ -32,12 +35,6 @@ function greetingFor(): string {
   return 'Good evening';
 }
 
-function lastNameFromNickname(name: string | null | undefined): string {
-  if (!name) return 'there';
-  const parts = name.trim().split(/\s+/);
-  return parts[parts.length - 1] || name;
-}
-
 function moodChipColor(mood: number): string {
   if (mood <= 4) return 'bg-secondary/15 text-secondary';
   if (mood <= 6) return 'bg-[hsl(var(--gold))]/15 text-[hsl(var(--gold))]';
@@ -58,6 +55,7 @@ export function HomeView({
   const [todaySessions, setTodaySessions] = useState<SessionRow[]>([]);
   const [loadingSessions, setLoadingSessions] = useState(true);
   const [checkInsToday, setCheckInsToday] = useState(0);
+  const [pendingRequests, setPendingRequests] = useState(0);
   const [moodAvg, setMoodAvg] = useState<{ current: number | null; prev: number | null }>({ current: null, prev: null });
 
   // Quick note state
@@ -87,6 +85,27 @@ export function HomeView({
     })();
     return () => { cancelled = true; };
   }, [user]);
+
+  // Pending connection requests waiting on this therapist
+  useEffect(() => {
+    if (!user) return;
+    let cancelled = false;
+    const load = async () => {
+      const { count } = await supabase
+        .from('client_requests')
+        .select('id', { count: 'exact', head: true })
+        .eq('therapist_user_id', user.id)
+        .eq('status', 'pending');
+      if (!cancelled) setPendingRequests(count ?? 0);
+    };
+    load();
+    const channel = supabase
+      .channel(`home-requests-${user.id}`)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'client_requests', filter: `therapist_user_id=eq.${user.id}` }, load)
+      .subscribe();
+    return () => { cancelled = true; supabase.removeChannel(channel); };
+  }, [user]);
+
 
   // Aggregate check ins today + mood-week-over-week
   useEffect(() => {
@@ -232,6 +251,25 @@ export function HomeView({
   return (
     <div className="px-5 md:px-8 lg:px-10 py-6 max-w-[1400px] mx-auto space-y-6">
       <CredentialReverificationBanner />
+
+      {pendingRequests > 0 && (
+        <Link
+          to="/therapist?view=requests"
+          className="flex items-center justify-between gap-3 rounded-[18px] border-[1.5px] border-primary/35 bg-primary/5 px-4 py-3.5 hover:bg-primary/10 transition-colors"
+        >
+          <span className="flex items-center gap-3 min-w-0">
+            <span className="w-9 h-9 rounded-xl bg-primary/15 text-primary flex items-center justify-center shrink-0">
+              <Inbox className="h-4 w-4" />
+            </span>
+            <span className="text-sm font-medium text-foreground">
+              {pendingRequests} client request{pendingRequests === 1 ? '' : 's'} waiting for your response
+            </span>
+          </span>
+          <span className="text-sm text-primary font-medium shrink-0 inline-flex items-center gap-1">
+            View request<ChevronRight className="h-4 w-4" />
+          </span>
+        </Link>
+      )}
       {/* Hero greeting band */}
       <section
         className="rounded-[24px] px-6 py-7 md:px-8"
@@ -241,7 +279,7 @@ export function HomeView({
         <h1 className="font-display font-light text-3xl md:text-[30px] leading-[1.15] tracking-tight text-foreground">
           {greetingFor()},{' '}
           <em className="font-display italic text-primary not-italic font-normal">
-            Dr. {lastNameFromNickname(profile?.nickname)}
+            {therapistFullName(profile as any)}
           </em>
         </h1>
         <p className="mt-3 text-sm text-muted-foreground font-sans">

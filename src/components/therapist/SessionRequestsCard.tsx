@@ -1,5 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
-import { Inbox, Check, X, CalendarClock, UserPlus, Mail, Send, Copy, ChevronDown } from 'lucide-react';
+import { Inbox, Check, X, CalendarClock, UserPlus, Mail, Send, Copy, ChevronDown, Eye, MessageCircle } from 'lucide-react';
+import { ClientRequestPreviewDialog } from './ClientRequestPreviewDialog';
+import { ChatDrawer } from '@/components/communication/ChatDrawer';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -59,6 +61,8 @@ export function SessionRequestsCard() {
   const [declineNote, setDeclineNote] = useState('');
   const [filter, setFilter] = useState<FilterKey>('all');
   const [pastOpen, setPastOpen] = useState(false);
+  const [previewId, setPreviewId] = useState<string | null>(null);
+  const [chat, setChat] = useState<{ id: string; name: string } | null>(null);
 
 
   const load = async () => {
@@ -242,7 +246,13 @@ export function SessionRequestsCard() {
       .eq('id', row.raw.id);
     setBusy(null);
     if (error) { toast({ title: 'Error', description: 'Could not update request.', variant: 'destructive' }); return; }
-    toast({ title: action === 'accepted' ? 'Connection accepted' : 'Request declined' });
+    setPreviewId(null);
+    toast({
+      title: action === 'accepted' ? 'Connection accepted' : 'Request declined',
+      description: action === 'accepted'
+        ? 'They can now message you securely in Theralink.'
+        : 'They have been told, kindly, and can keep looking.',
+    });
     load();
   };
 
@@ -364,6 +374,22 @@ export function SessionRequestsCard() {
     );
   };
 
+  const openChat = async (row: Row) => {
+    if (!user) return;
+    const { data } = await (supabase as any)
+      .from('therapist_clients')
+      .select('id')
+      .eq('therapist_user_id', user.id)
+      .eq('client_user_id', row.raw.client_user_id)
+      .eq('status', 'active')
+      .maybeSingle();
+    if (!data?.id) {
+      toast({ title: 'Not connected yet', description: 'Accept the request first.', variant: 'destructive' });
+      return;
+    }
+    setChat({ id: data.id, name: row.displayName });
+  };
+
   const renderRow = (row: Row) => (
     <RequestRow
       key={row.id}
@@ -378,6 +404,8 @@ export function SessionRequestsCard() {
       onCancelInvite={() => cancelInvite(row)}
       onCancelSession={() => cancelClientSession(row)}
       onCopyInvite={() => copyInviteLink(row)}
+      onPreview={() => setPreviewId(row.raw.id)}
+      onMessage={() => openChat(row)}
     />
   );
 
@@ -466,6 +494,30 @@ export function SessionRequestsCard() {
       </CardContent>
 
 
+      <ClientRequestPreviewDialog
+        requestId={previewId}
+        onOpenChange={(o) => !o && setPreviewId(null)}
+        busy={!!busy}
+        onAccept={() => {
+          const row = rows.find((r) => r.source === 'client_requests' && r.raw.id === previewId);
+          if (row) respondConnection(row, 'accepted');
+        }}
+        onDecline={() => {
+          const row = rows.find((r) => r.source === 'client_requests' && r.raw.id === previewId);
+          if (row) respondConnection(row, 'declined');
+        }}
+      />
+
+      {chat && (
+        <ChatDrawer
+          open={!!chat}
+          onOpenChange={(o) => !o && setChat(null)}
+          therapistClientId={chat.id}
+          otherPartyName={chat.name}
+          viewerRole="therapist"
+        />
+      )}
+
       <Dialog open={!!declineFor} onOpenChange={o => !o && setDeclineFor(null)}>
         <DialogContent>
           <DialogHeader><DialogTitle>Decline politely</DialogTitle></DialogHeader>
@@ -493,6 +545,8 @@ interface RowProps {
   onCancelInvite: () => void;
   onCancelSession: () => void;
   onCopyInvite: () => void;
+  onPreview: () => void;
+  onMessage: () => void;
 }
 
 function RequestRow(p: RowProps) {
@@ -534,6 +588,9 @@ function RequestRow(p: RowProps) {
         <div className="flex gap-2 pt-1 flex-wrap">
           {row.source === 'client_requests' && (
             <>
+              <Button size="sm" variant="secondary" onClick={p.onPreview} disabled={p.busy}>
+                <Eye className="h-4 w-4 mr-1" /> View request
+              </Button>
               <Button size="sm" onClick={p.onAcceptConnection} disabled={p.busy}>
                 <Check className="h-4 w-4 mr-1" /> Accept
               </Button>
@@ -569,6 +626,14 @@ function RequestRow(p: RowProps) {
         <div className="pt-1">
           <Button size="sm" variant="ghost" onClick={p.onCancelSession} disabled={p.busy}>
             <X className="h-4 w-4 mr-1" /> Cancel session
+          </Button>
+        </div>
+      )}
+
+      {row.source === 'client_requests' && row.status === 'accepted' && (
+        <div className="pt-1">
+          <Button size="sm" variant="outline" onClick={p.onMessage} disabled={p.busy}>
+            <MessageCircle className="h-4 w-4 mr-1" /> Message
           </Button>
         </div>
       )}

@@ -1,0 +1,127 @@
+import { useEffect, useState } from 'react';
+import { Check, X, Loader2 } from 'lucide-react';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { supabase } from '@/integrations/supabase/client';
+
+interface Preview {
+  request_id: string;
+  status: string;
+  created_at: string;
+  expires_at: string | null;
+  message: string | null;
+  display_name: string | null;
+  pronouns: string | null;
+  support_goals: string[] | null;
+  custom_goals: string[] | null;
+  onboarding_goals: string[] | null;
+  session_format: string | null;
+  typical_availability: string | null;
+  support_preference: string | null;
+}
+
+interface Props {
+  requestId: string | null;
+  onOpenChange: (open: boolean) => void;
+  onAccept: () => void;
+  onDecline: () => void;
+  busy?: boolean;
+}
+
+function Field({ label, value }: { label: string; value: string | null | undefined }) {
+  if (!value) return null;
+  return (
+    <div className="space-y-0.5">
+      <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{label}</p>
+      <p className="text-sm text-foreground">{value}</p>
+    </div>
+  );
+}
+
+/**
+ * Read-only preview of what a person chose to share when asking to connect.
+ * Nothing sensitive: no email, no phone, no clinical notes.
+ */
+export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, onDecline, busy }: Props) {
+  const [data, setData] = useState<Preview | null>(null);
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!requestId) {
+      setData(null);
+      return;
+    }
+    let cancelled = false;
+    setLoading(true);
+    (async () => {
+      const { data: rows } = await supabase.rpc('get_client_request_preview' as never, { _request_id: requestId } as never);
+      if (cancelled) return;
+      setData(((rows as any[]) || [])[0] ?? null);
+      setLoading(false);
+    })();
+    return () => { cancelled = true; };
+  }, [requestId]);
+
+  const goals = [
+    ...(data?.support_goals || []),
+    ...(data?.custom_goals || []),
+    ...(data?.onboarding_goals || []),
+  ].filter(Boolean);
+
+  return (
+    <Dialog open={!!requestId} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-md">
+        <DialogHeader>
+          <DialogTitle>{data?.display_name || 'Connection request'}</DialogTitle>
+        </DialogHeader>
+
+        {loading ? (
+          <div className="py-10 flex justify-center">
+            <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+          </div>
+        ) : !data ? (
+          <p className="text-sm text-muted-foreground py-4">This request is no longer available.</p>
+        ) : (
+          <div className="space-y-4">
+            <p className="text-xs text-muted-foreground">
+              Only what this person chose to share. No contact details are shown before you accept.
+            </p>
+            <Field label="Pronouns" value={data.pronouns} />
+            {goals.length > 0 && (
+              <div className="space-y-1">
+                <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Looking for support with</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {goals.map((g) => (
+                    <span key={g} className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary">{g}</span>
+                  ))}
+                </div>
+              </div>
+            )}
+            <Field label="Session format" value={data.session_format} />
+            <Field label="Typical availability" value={data.typical_availability} />
+            <Field label="Support preference" value={data.support_preference} />
+            {data.message && (
+              <div className="space-y-0.5">
+                <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Their note</p>
+                <p className="text-sm italic text-foreground/80">"{data.message}"</p>
+              </div>
+            )}
+
+            {data.status === 'pending' ? (
+              <div className="flex gap-2 justify-end pt-2">
+                <Button variant="outline" size="sm" onClick={onDecline} disabled={busy}>
+                  <X className="h-4 w-4 mr-1" /> Decline
+                </Button>
+                <Button size="sm" onClick={onAccept} disabled={busy}>
+                  <Check className="h-4 w-4 mr-1" /> Accept
+                </Button>
+              </div>
+            ) : (
+              <p className="text-sm text-muted-foreground capitalize">Status: {data.status}</p>
+            )}
+          </div>
+        )}
+      </DialogContent>
+    </Dialog>
+  );
+}

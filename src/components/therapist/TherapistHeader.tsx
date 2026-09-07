@@ -3,6 +3,7 @@ import { AlertTriangle } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { useTherapistAlertsCount } from '@/hooks/useTherapistAlertsCount';
 import { TimeSavedBadge } from '@/components/therapist/TimeSavedBadge';
+import { therapistInitials } from '@/lib/therapistName';
 
 interface TherapistHeaderProps {
   onInviteClient?: () => void;
@@ -10,18 +11,11 @@ interface TherapistHeaderProps {
   onSearch?: (query: string) => void;
 }
 
-function initialsFor(name?: string | null): string {
-  if (!name) return 'DR';
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return 'DR';
-  if (parts.length === 1) return ('D' + parts[0]![0]!).toUpperCase();
-  return (parts[0]![0]! + parts[parts.length - 1]![0]!).toUpperCase();
-}
 
 export function TherapistHeader(_props: TherapistHeaderProps) {
   const { profile } = useAuth();
   const { count: alertsCount } = useTherapistAlertsCount();
-  const initials = initialsFor(profile?.nickname);
+  const initials = therapistInitials(profile as any) || 'TL';
 
   return (
     <header className="border-b border-card-border bg-background/85 backdrop-blur-xl sticky top-0 z-40">
