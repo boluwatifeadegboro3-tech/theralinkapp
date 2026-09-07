@@ -12,6 +12,8 @@ type Prefs = {
   push_messages: boolean;
   push_pre_session_digest: boolean;
   push_system_updates: boolean;
+  email_client_requests: boolean;
+  email_client_messages: boolean;
 };
 
 const DEFAULTS: Prefs = {
@@ -20,6 +22,8 @@ const DEFAULTS: Prefs = {
   push_messages: true,
   push_pre_session_digest: true,
   push_system_updates: true,
+  email_client_requests: true,
+  email_client_messages: true,
 };
 
 const ROWS: { key: keyof Prefs; label: string; desc: string }[] = [
@@ -28,6 +32,11 @@ const ROWS: { key: keyof Prefs; label: string; desc: string }[] = [
   { key: 'push_messages', label: 'Messages', desc: 'Between-session messages from active clients.' },
   { key: 'push_pre_session_digest', label: 'Pre-session digest', desc: 'Hourly summary of clients you have a session with soon.' },
   { key: 'push_system_updates', label: 'System updates', desc: 'Product changes, policy updates, maintenance notices.' },
+];
+
+const EMAIL_ROWS: { key: keyof Prefs; label: string; desc: string }[] = [
+  { key: 'email_client_requests', label: 'New client requests', desc: 'Email me when someone asks to connect. Recommended.' },
+  { key: 'email_client_messages', label: 'New client messages', desc: 'Email me when an active client sends a message.' },
 ];
 
 export function TherapistNotificationPreferencesCard() {
@@ -40,7 +49,7 @@ export function TherapistNotificationPreferencesCard() {
     if (!user) return;
     supabase
       .from('notification_preferences')
-      .select('push_session_request, push_new_connection, push_messages, push_pre_session_digest, push_system_updates')
+      .select('push_session_request, push_new_connection, push_messages, push_pre_session_digest, push_system_updates, email_client_requests, email_client_messages')
       .eq('user_id', user.id)
       .maybeSingle()
       .then(({ data }) => {
@@ -72,6 +81,23 @@ export function TherapistNotificationPreferencesCard() {
       </p>
       <div className="space-y-4">
         {ROWS.map((row) => (
+          <div key={row.key} className="flex items-start justify-between gap-4">
+            <div className="space-y-0.5">
+              <Label className="text-sm">{row.label}</Label>
+              <p className="text-xs text-muted-foreground">{row.desc}</p>
+            </div>
+            <Switch
+              checked={prefs[row.key]}
+              onCheckedChange={(v) => update(row.key, v)}
+              disabled={!loaded}
+            />
+          </div>
+        ))}
+      </div>
+
+      <div className="pt-2 border-t border-border space-y-4">
+        <p className="text-xs font-medium text-foreground">Email</p>
+        {EMAIL_ROWS.map((row) => (
           <div key={row.key} className="flex items-start justify-between gap-4">
             <div className="space-y-0.5">
               <Label className="text-sm">{row.label}</Label>
