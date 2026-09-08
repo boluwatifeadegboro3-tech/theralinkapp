@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Clock, Check, X, UserRound, History as HistoryIcon, Loader2 } from 'lucide-react';
+import { ArrowLeft, Clock, Check, X, UserRound, History as HistoryIcon, Loader2, MessageCircle, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -9,6 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { ChatDrawer } from '@/components/communication/ChatDrawer';
 
 interface Therapist {
   id: string;
@@ -62,7 +63,8 @@ export default function Connections() {
   const [loading, setLoading] = useState(true);
   const [outgoing, setOutgoing] = useState<OutgoingReq[]>([]);
   const [incoming, setIncoming] = useState<IncomingInvite[]>([]);
-  const [connected, setConnected] = useState<Therapist[]>([]);
+  const [connected, setConnected] = useState<(Therapist & { therapist_client_id: string })[]>([]);
+  const [chatTarget, setChatTarget] = useState<{ therapistClientId: string; name: string } | null>(null);
   const [declined, setDeclined] = useState<(OutgoingReq | IncomingInvite)[]>([]);
   const [history, setHistory] = useState<HistoryRow[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
@@ -77,7 +79,7 @@ export default function Connections() {
     const [{ data: reqs }, { data: invs }, { data: tcs }, { data: hist }] = await Promise.all([
       supabase.from('client_requests').select('*').eq('client_user_id', user.id).order('created_at', { ascending: false }),
       (supabase as any).from('client_invitations').select('*').order('created_at', { ascending: false }),
-      supabase.from('therapist_clients').select('therapist_user_id').eq('client_user_id', user.id).eq('status', 'active'),
+      supabase.from('therapist_clients').select('id, therapist_user_id').eq('client_user_id', user.id).eq('status', 'active'),
       supabase.from('connection_history').select('*').eq('client_user_id', user.id).order('created_at', { ascending: false }).limit(50),
     ]);
 
@@ -124,7 +126,14 @@ export default function Connections() {
 
     setOutgoing(allReqs.filter((r) => r.status === 'pending'));
     setIncoming(allInvs.filter((r) => r.status === 'pending'));
-    setConnected(attach((tcs || []) as any).map((t) => t.therapist!).filter(Boolean));
+    setConnected(
+      (tcs || [])
+        .map((tc: any) => {
+          const t = profileMap.get(tc.therapist_user_id);
+          return t ? { ...t, therapist_client_id: tc.id } : null;
+        })
+        .filter(Boolean) as (Therapist & { therapist_client_id: string })[],
+    );
     setDeclined([
       ...allReqs.filter((r) => ['declined', 'cancelled', 'expired'].includes(r.status)),
       ...allInvs.filter((r) => ['declined', 'cancelled', 'expired'].includes(r.status)),
@@ -297,10 +306,15 @@ export default function Connections() {
                       <p className="font-medium">{nameOf(t)}</p>
                       {t.professional_title && <p className="text-xs text-muted-foreground">{t.professional_title}</p>}
                     </div>
-                    <Button size="sm" variant="ghost" onClick={() => navigate(`/therapists/${t.id}`)}>View</Button>
-                    <Button size="sm" variant="outline" onClick={() => disconnect(t.id)} disabled={busy === t.id}>
-                      Disconnect
-                    </Button>
+                    <div className="flex flex-col sm:flex-row gap-2">
+                      <Button size="sm" onClick={() => setChatTarget({ therapistClientId: t.therapist_client_id, name: nameOf(t) })}>
+                        <MessageCircle className="h-4 w-4 mr-1" /> Message
+                      </Button>
+                      <Button size="sm" variant="ghost" onClick={() => navigate(`/therapists/${t.id}`)}>View</Button>
+                      <Button size="sm" variant="outline" onClick={() => disconnect(t.id)} disabled={busy === t.id}>
+                        Disconnect
+                      </Button>
+                    </div>
                   </CardContent>
                 </Card>
               ))
@@ -317,8 +331,20 @@ export default function Connections() {
                     <Avatar t={d.therapist} />
                     <div className="flex-1 min-w-0">
                       <p className="font-medium">{nameOf(d.therapist)}</p>
-                      <p className="text-xs text-muted-foreground capitalize">{d.status} · {new Date(d.responded_at || d.created_at).toLocaleDateString()}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {d.status === 'declined'
+                          ? 'They were unable to take this on right now — no hard feelings.'
+                          : d.status === 'cancelled'
+                            ? 'You cancelled this request.'
+                            : 'This request expired without a response.'}
+                        {' '}{new Date(d.responded_at || d.created_at).toLocaleDateString()}
+                      </p>
                     </div>
+                    {d.status === 'declined' && (
+                      <Button size="sm" variant="outline" onClick={() => navigate('/therapists')}>
+                        <Search className="h-4 w-4 mr-1" /> Keep looking
+                      </Button>
+                    )}
                     <Badge variant="secondary" className="capitalize">{d.status}</Badge>
                   </CardContent>
                 </Card>
@@ -341,6 +367,14 @@ export default function Connections() {
           </TabsContent>
         </Tabs>
       </main>
+
+      <ChatDrawer
+        open={!!chatTarget}
+        onOpenChange={(open) => { if (!open) setChatTarget(null); }}
+        therapistClientId={chatTarget?.therapistClientId || ''}
+        otherPartyName={chatTarget?.name || 'your therapist'}
+        viewerRole="client"
+      />
     </div>
   );
 }
