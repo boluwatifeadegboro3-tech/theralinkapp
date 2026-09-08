@@ -83,6 +83,22 @@ Deno.serve(async (req) => {
       continue
     }
 
+    // Respect the recipient's email preference. Therapists have a
+    // "New client messages" switch; default is on.
+    const { data: prefs } = await supabase
+      .from('notification_preferences')
+      .select('email_client_messages')
+      .eq('user_id', recipientId)
+      .maybeSingle()
+    if (prefs && prefs.email_client_messages === false) {
+      await supabase
+        .from('therapist_client_messages')
+        .update({ unread_email_sent_at: new Date().toISOString() })
+        .eq('id', msg.id)
+      skipped++
+      continue
+    }
+
     // Determine recipient role to pick the correct landing route
     const isRecipientTherapist = recipientId === tc.therapist_user_id
     const url = isRecipientTherapist
