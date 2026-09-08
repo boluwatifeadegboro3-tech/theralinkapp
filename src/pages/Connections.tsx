@@ -367,6 +367,14 @@ export default function Connections() {
           </TabsContent>
         </Tabs>
       </main>
+
+      <ChatDrawer
+        open={!!chatTarget}
+        onOpenChange={(open) => { if (!open) setChatTarget(null); }}
+        therapistClientId={chatTarget?.therapistClientId || ''}
+        otherPartyName={chatTarget?.name || 'your therapist'}
+        viewerRole="client"
+      />
     </div>
   );
 }
