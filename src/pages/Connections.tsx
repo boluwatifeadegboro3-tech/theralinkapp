@@ -63,7 +63,8 @@ export default function Connections() {
   const [loading, setLoading] = useState(true);
   const [outgoing, setOutgoing] = useState<OutgoingReq[]>([]);
   const [incoming, setIncoming] = useState<IncomingInvite[]>([]);
-  const [connected, setConnected] = useState<Therapist[]>([]);
+  const [connected, setConnected] = useState<(Therapist & { therapist_client_id: string })[]>([]);
+  const [chatTarget, setChatTarget] = useState<{ therapistClientId: string; name: string } | null>(null);
   const [declined, setDeclined] = useState<(OutgoingReq | IncomingInvite)[]>([]);
   const [history, setHistory] = useState<HistoryRow[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
@@ -78,7 +79,7 @@ export default function Connections() {
     const [{ data: reqs }, { data: invs }, { data: tcs }, { data: hist }] = await Promise.all([
       supabase.from('client_requests').select('*').eq('client_user_id', user.id).order('created_at', { ascending: false }),
       (supabase as any).from('client_invitations').select('*').order('created_at', { ascending: false }),
-      supabase.from('therapist_clients').select('therapist_user_id').eq('client_user_id', user.id).eq('status', 'active'),
+      supabase.from('therapist_clients').select('id, therapist_user_id').eq('client_user_id', user.id).eq('status', 'active'),
       supabase.from('connection_history').select('*').eq('client_user_id', user.id).order('created_at', { ascending: false }).limit(50),
     ]);
 
