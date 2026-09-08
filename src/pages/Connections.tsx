@@ -126,7 +126,14 @@ export default function Connections() {
 
     setOutgoing(allReqs.filter((r) => r.status === 'pending'));
     setIncoming(allInvs.filter((r) => r.status === 'pending'));
-    setConnected(attach((tcs || []) as any).map((t) => t.therapist!).filter(Boolean));
+    setConnected(
+      (tcs || [])
+        .map((tc: any) => {
+          const t = profileMap.get(tc.therapist_user_id);
+          return t ? { ...t, therapist_client_id: tc.id } : null;
+        })
+        .filter(Boolean) as (Therapist & { therapist_client_id: string })[],
+    );
     setDeclined([
       ...allReqs.filter((r) => ['declined', 'cancelled', 'expired'].includes(r.status)),
       ...allInvs.filter((r) => ['declined', 'cancelled', 'expired'].includes(r.status)),
