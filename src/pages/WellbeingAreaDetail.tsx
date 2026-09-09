@@ -24,7 +24,7 @@ const BG = '#faf8f3';
 const CARD = { background: '#fff', border: '1px solid #ece9e0' };
 const FOREST = '#2d6a4e';
 
-const VALID: AreaKey[] = ['overall', 'mood', 'stress', 'energy', 'sleep', 'manageability', 'emotional', 'connection'];
+const VALID: AreaKey[] = ['overall', 'mood', 'stress', 'energy', 'sleep', 'emotional'];
 
 export default function WellbeingAreaDetail() {
   const { key } = useParams<{ key: string }>();

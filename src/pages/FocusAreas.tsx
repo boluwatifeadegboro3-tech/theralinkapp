@@ -73,9 +73,23 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
       return;
     }
     // Regenerate today's focus plan so the actions immediately reflect the
-    // updated "what I'm carrying" selection.
-    supabase.functions.invoke('generate-focus-plan', { body: { force: true, local_hour: new Date().getHours() } }).catch(() => {});
+    // CURRENT selection only — anything removed here stops influencing it.
+    try {
+      localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
+    } catch { /* storage unavailable */ }
+    supabase.functions
+      .invoke('generate-focus-plan', {
+        body: {
+          force: true,
+          local_hour: new Date().getHours(),
+          life_experiences: grouped.flatMap((g) => g.items),
+          custom_focus_areas: customs,
+        },
+      })
+      .catch(() => {});
   }, [user?.id, toast]);
+
+
 
   const scheduleSave = useCallback((next: Set<string>, customs: string[]) => {
     if (saveTimer.current) window.clearTimeout(saveTimer.current);

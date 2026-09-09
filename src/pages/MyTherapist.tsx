@@ -57,9 +57,13 @@ export default function MyTherapist() {
   const { toast } = useToast();
 
   const [connection, setConnection] = useState<TherapistConnection | null>(null);
+  /** Every active connection, so someone seeing several therapists can switch. */
+  const [connections, setConnections] = useState<Array<{ id: string; therapistUserId: string; name: string; avatar: string | null }>>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loading, setLoading] = useState(true);
   const [chatOpen, setChatOpen] = useState(false);
+
 
   // Availability / request session state
   const [availabilitySlots, setAvailabilitySlots] = useState<AvailabilitySlot[]>([]);
@@ -122,23 +126,30 @@ export default function MyTherapist() {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [user]);
+  }, [user, selectedId]);
 
   const fetchConnection = async () => {
     if (!user) return;
     setLoading(true);
 
-    const { data: connData } = await supabase
+    // A person can be connected to more than one therapist, so fetch every
+    // active link and work with the selected one (the first by default).
+    const { data: allConns } = await supabase
       .from('therapist_clients')
       .select('id, therapist_user_id, connected_at')
       .eq('client_user_id', user.id)
       .eq('status', 'active')
-      .maybeSingle();
+      .order('connected_at', { ascending: true });
 
-    if (!connData) {
+    const rows = (allConns as any[]) ?? [];
+    if (rows.length === 0) {
+      setConnections([]);
+      setConnection(null);
       setLoading(false);
       return;
     }
+
+    const connData = rows.find((r) => r.id === selectedId) ?? rows[0];
 
     const { data: profile } = await supabase
       .from('therapist_profiles_public')
@@ -153,6 +164,30 @@ export default function MyTherapist() {
       p_therapist_user_id: connData.therapist_user_id,
     }).maybeSingle();
 
+    // Names for the switcher — one lookup per connection, small list.
+    const others = await Promise.all(
+      rows.map(async (r: any) => {
+        if (r.id === connData.id) {
+          return {
+            id: r.id,
+            therapistUserId: r.therapist_user_id,
+            name: display?.display_name || profile?.nickname || t('myTherapist.defaultName'),
+            avatar: display?.avatar_url || profile?.therapist_avatar_url || null,
+          };
+        }
+        const { data: d } = await (supabase.rpc as any)('get_connected_therapist_display', {
+          p_therapist_user_id: r.therapist_user_id,
+        }).maybeSingle();
+        return {
+          id: r.id,
+          therapistUserId: r.therapist_user_id,
+          name: d?.display_name || t('myTherapist.defaultName'),
+          avatar: d?.avatar_url || null,
+        };
+      }),
+    );
+    setConnections(others);
+
     setConnection({
       connectionId: connData.id,
       therapistUserId: connData.therapist_user_id,
@@ -162,6 +197,7 @@ export default function MyTherapist() {
       therapistSpecialties: profile?.therapist_specialties || null,
       connectedAt: connData.connected_at,
     });
+
 
 
     const { data: assignmentsData } = await supabase
@@ -375,7 +411,36 @@ export default function MyTherapist() {
 
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
         <div className="max-w-4xl mx-auto lg:mx-0 space-y-6">
+        {/* My therapists — only when there is more than one active connection */}
+        {connections.length > 1 && (
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">My therapists</p>
+            <div className="flex flex-wrap gap-2">
+              {connections.map((c) => {
+                const active = c.id === connection.connectionId;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => setSelectedId(c.id)}
+                    className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors ${
+                      active ? 'border-primary bg-primary/10 text-primary font-medium' : 'border-border hover:bg-accent'
+                    }`}
+                  >
+                    <Avatar className="h-6 w-6">
+                      <AvatarImage src={c.avatar || ''} />
+                      <AvatarFallback className="text-[10px]">{c.name.slice(0, 2).toUpperCase()}</AvatarFallback>
+                    </Avatar>
+                    {c.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {/* Therapist profile card */}
+
         <Card className="border-primary/20 bg-card">
           <CardContent className="p-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">

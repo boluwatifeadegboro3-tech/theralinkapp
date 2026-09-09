@@ -106,10 +106,9 @@ export const AREA_ORDER: AreaKey[] = [
   'stress',
   'energy',
   'sleep',
-  'manageability',
   'emotional',
-  'connection',
 ];
+
 
 export interface AreaPoint {
   date: string;
