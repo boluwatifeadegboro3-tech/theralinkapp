@@ -411,7 +411,36 @@ export default function MyTherapist() {
 
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
         <div className="max-w-4xl mx-auto lg:mx-0 space-y-6">
+        {/* My therapists — only when there is more than one active connection */}
+        {connections.length > 1 && (
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">My therapists</p>
+            <div className="flex flex-wrap gap-2">
+              {connections.map((c) => {
+                const active = c.id === connection.connectionId;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    onClick={() => setSelectedId(c.id)}
+                    className={`flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors ${
+                      active ? 'border-primary bg-primary/10 text-primary font-medium' : 'border-border hover:bg-accent'
+                    }`}
+                  >
+                    <Avatar className="h-6 w-6">
+                      <AvatarImage src={c.avatar || ''} />
+                      <AvatarFallback className="text-[10px]">{c.name.slice(0, 2).toUpperCase()}</AvatarFallback>
+                    </Avatar>
+                    {c.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {/* Therapist profile card */}
+
         <Card className="border-primary/20 bg-card">
           <CardContent className="p-6">
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
