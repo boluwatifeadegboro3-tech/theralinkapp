@@ -82,12 +82,13 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
         body: {
           force: true,
           local_hour: new Date().getHours(),
-          life_experiences: grouped,
+          life_experiences: grouped.flatMap((g) => g.items),
           custom_focus_areas: customs,
         },
       })
       .catch(() => {});
   }, [user?.id, toast]);
+
 
 
   const scheduleSave = useCallback((next: Set<string>, customs: string[]) => {
