@@ -57,9 +57,13 @@ export default function MyTherapist() {
   const { toast } = useToast();
 
   const [connection, setConnection] = useState<TherapistConnection | null>(null);
+  /** Every active connection, so someone seeing several therapists can switch. */
+  const [connections, setConnections] = useState<Array<{ id: string; therapistUserId: string; name: string; avatar: string | null }>>([]);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loading, setLoading] = useState(true);
   const [chatOpen, setChatOpen] = useState(false);
+
 
   // Availability / request session state
   const [availabilitySlots, setAvailabilitySlots] = useState<AvailabilitySlot[]>([]);
