@@ -74,24 +74,20 @@ captureAttribution();
     recover();
   });
 
+  // Only a genuinely failed module/chunk fetch justifies an automatic reload.
+  // General runtime errors and rejected promises are handled by the in-app
+  // error boundary — reloading on those made the app refresh itself during
+  // normal use and while idle.
   window.addEventListener(
     "error",
     (event) => {
       const target = event.target;
       const failedModuleScript = target instanceof HTMLScriptElement && target.type === "module";
-      if (failedModuleScript || shouldRecover(event.error) || shouldRecover(event.message)) {
-        recover();
-      }
+      if (failedModuleScript) recover();
     },
     true,
   );
 
-  window.addEventListener("unhandledrejection", (event) => {
-    if (shouldRecover(event.reason)) {
-      event.preventDefault();
-      recover();
-    }
-  });
 })();
 
 createRoot(document.getElementById("root")!).render(
