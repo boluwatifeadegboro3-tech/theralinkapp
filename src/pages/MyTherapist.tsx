@@ -126,23 +126,30 @@ export default function MyTherapist() {
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [user]);
+  }, [user, selectedId]);
 
   const fetchConnection = async () => {
     if (!user) return;
     setLoading(true);
 
-    const { data: connData } = await supabase
+    // A person can be connected to more than one therapist, so fetch every
+    // active link and work with the selected one (the first by default).
+    const { data: allConns } = await supabase
       .from('therapist_clients')
       .select('id, therapist_user_id, connected_at')
       .eq('client_user_id', user.id)
       .eq('status', 'active')
-      .maybeSingle();
+      .order('connected_at', { ascending: true });
 
-    if (!connData) {
+    const rows = (allConns as any[]) ?? [];
+    if (rows.length === 0) {
+      setConnections([]);
+      setConnection(null);
       setLoading(false);
       return;
     }
+
+    const connData = rows.find((r) => r.id === selectedId) ?? rows[0];
 
     const { data: profile } = await supabase
       .from('therapist_profiles_public')
@@ -157,6 +164,30 @@ export default function MyTherapist() {
       p_therapist_user_id: connData.therapist_user_id,
     }).maybeSingle();
 
+    // Names for the switcher — one lookup per connection, small list.
+    const others = await Promise.all(
+      rows.map(async (r: any) => {
+        if (r.id === connData.id) {
+          return {
+            id: r.id,
+            therapistUserId: r.therapist_user_id,
+            name: display?.display_name || profile?.nickname || t('myTherapist.defaultName'),
+            avatar: display?.avatar_url || profile?.therapist_avatar_url || null,
+          };
+        }
+        const { data: d } = await (supabase.rpc as any)('get_connected_therapist_display', {
+          p_therapist_user_id: r.therapist_user_id,
+        }).maybeSingle();
+        return {
+          id: r.id,
+          therapistUserId: r.therapist_user_id,
+          name: d?.display_name || t('myTherapist.defaultName'),
+          avatar: d?.avatar_url || null,
+        };
+      }),
+    );
+    setConnections(others);
+
     setConnection({
       connectionId: connData.id,
       therapistUserId: connData.therapist_user_id,
@@ -166,6 +197,7 @@ export default function MyTherapist() {
       therapistSpecialties: profile?.therapist_specialties || null,
       connectedAt: connData.connected_at,
     });
+
 
 
     const { data: assignmentsData } = await supabase
