@@ -277,6 +277,16 @@ const SLOT_META: Partial<Record<FocusSlot, { label: string; icon: JSX.Element }>
 
 const SLOT_ORDER: FocusSlot[] = ['right_now', 'later_today', 'this_afternoon', 'tonight'];
 
+type FeelingKey = 'helpful' | 'a_little' | 'no_different' | 'difficult' | 'not_sure';
+
+const FEELING_OPTIONS: { key: FeelingKey; label: string }[] = [
+  { key: 'helpful', label: 'Helpful' },
+  { key: 'a_little', label: 'A little helpful' },
+  { key: 'no_different', label: 'No different' },
+  { key: 'difficult', label: 'Difficult' },
+  { key: 'not_sure', label: 'Not sure' },
+];
+
 /** Named slots first in time-of-day order, then extra_N slots numerically. */
 function slotRank(slot: FocusSlot): number {
   const base = SLOT_ORDER.indexOf(slot);
