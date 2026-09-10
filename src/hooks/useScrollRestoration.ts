@@ -23,6 +23,12 @@ export function useScrollRestoration(_el?: HTMLElement | null) {
   const navType = useNavigationType();
 
   useEffect(() => {
+    // We manage offsets ourselves; the browser's own restoration fights with
+    // async-mounting content and lands the user at the top.
+    try {
+      if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    } catch { /* ignore */ }
+
     const key = `theralink:scroll:${location.pathname}`;
 
     let flagged = false;
