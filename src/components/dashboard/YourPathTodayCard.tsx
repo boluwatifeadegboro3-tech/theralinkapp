@@ -360,6 +360,22 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   );
   const allDone = totalActions > 0 && doneCount >= totalActions;
 
+  // Post-completion reflection: how it felt, then what to do next.
+  const [feeling, setFeeling] = useState<FeelingKey | null>(null);
+  const [restingUntilTomorrow, setRestingUntilTomorrow] = useState(false);
+  const needsAlternatives = feeling === 'no_different' || feeling === 'difficult';
+  const alternativesHint = needsAlternatives
+    ? `The previous steps felt ${feeling === 'difficult' ? 'difficult' : 'no different'}. Suggest different approaches for the same focus.`
+    : undefined;
+
+  // A fresh plan resets the reflection so it can be answered again.
+  useEffect(() => {
+    if (!allDone) {
+      setFeeling(null);
+      setRestingUntilTomorrow(false);
+    }
+  }, [allDone]);
+
   const handleTalkToTherapist = () => {
     if (hasTherapist && therapistClientId) {
       navigate('/my-therapist');
