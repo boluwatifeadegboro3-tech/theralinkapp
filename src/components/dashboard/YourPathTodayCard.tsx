@@ -277,6 +277,16 @@ const SLOT_META: Partial<Record<FocusSlot, { label: string; icon: JSX.Element }>
 
 const SLOT_ORDER: FocusSlot[] = ['right_now', 'later_today', 'this_afternoon', 'tonight'];
 
+type FeelingKey = 'helpful' | 'a_little' | 'no_different' | 'difficult' | 'not_sure';
+
+const FEELING_OPTIONS: { key: FeelingKey; label: string }[] = [
+  { key: 'helpful', label: 'Helpful' },
+  { key: 'a_little', label: 'A little helpful' },
+  { key: 'no_different', label: 'No different' },
+  { key: 'difficult', label: 'Difficult' },
+  { key: 'not_sure', label: 'Not sure' },
+];
+
 /** Named slots first in time-of-day order, then extra_N slots numerically. */
 function slotRank(slot: FocusSlot): number {
   const base = SLOT_ORDER.indexOf(slot);
@@ -349,6 +359,22 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     0,
   );
   const allDone = totalActions > 0 && doneCount >= totalActions;
+
+  // Post-completion reflection: how it felt, then what to do next.
+  const [feeling, setFeeling] = useState<FeelingKey | null>(null);
+  const [restingUntilTomorrow, setRestingUntilTomorrow] = useState(false);
+  const needsAlternatives = feeling === 'no_different' || feeling === 'difficult';
+  const alternativesHint = needsAlternatives
+    ? `The previous steps felt ${feeling === 'difficult' ? 'difficult' : 'no different'}. Suggest different approaches for the same focus.`
+    : undefined;
+
+  // A fresh plan resets the reflection so it can be answered again.
+  useEffect(() => {
+    if (!allDone) {
+      setFeeling(null);
+      setRestingUntilTomorrow(false);
+    }
+  }, [allDone]);
 
   const handleTalkToTherapist = () => {
     if (hasTherapist && therapistClientId) {
@@ -561,44 +587,89 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         )}
       </ul>
 
-      {/* Completion state: offer to share how they feel with Thera or their therapist. */}
-      {allDone && (
+      {/* Completion flow: Done for today → how did that feel → what next. */}
+      {allDone && !restingUntilTomorrow && (
         <div
           className="mt-3 rounded-xl p-3.5"
           style={{ background: 'rgba(74,124,106,0.06)', border: '1px solid rgba(74,124,106,0.18)' }}
         >
-          <p className="text-[13px] text-foreground/85 leading-snug mb-2.5">
-            Nicely done. Want to share how you feel now?
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => navigate('/support-chat?from=focus_complete')}
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium"
-              style={{ background: SAGE, color: '#fff' }}
-            >
-              <MessageCircle className="h-3.5 w-3.5" /> Talk to Thera
-            </button>
-            <button
-              type="button"
-              onClick={handleTalkToTherapist}
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium border"
-              style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
-            >
-              <UserRound className="h-3.5 w-3.5" />
-              {hasTherapist ? 'Talk to your therapist' : 'Find a therapist'}
-            </button>
-            <button
-              type="button"
-              disabled={generating}
-              onClick={() => void regeneratePlan()}
-              className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium border disabled:opacity-60"
-              style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
-            >
-              <Pencil className="h-3.5 w-3.5" />
-              {generating ? 'Refreshing…' : "Update today's focus"}
-            </button>
-          </div>
+          {!feeling ? (
+            <>
+              <p className="text-sm font-medium text-foreground mb-1">Done for today.</p>
+              <p className="text-[13px] text-foreground/80 leading-snug mb-2.5">How did that feel?</p>
+              <div className="flex flex-wrap gap-2">
+                {FEELING_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.key}
+                    type="button"
+                    onClick={() => setFeeling(opt.key)}
+                    className="rounded-full px-3.5 py-1.5 text-[12.5px] font-medium border"
+                    style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="text-[13px] text-foreground/80 leading-snug mb-2.5">
+                What would you like to do next?
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  disabled={generating}
+                  onClick={() => void regeneratePlan()}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium disabled:opacity-60"
+                  style={{ background: SAGE, color: '#fff' }}
+                >
+                  <ArrowRight className="h-3.5 w-3.5" />
+                  {generating ? 'Shaping new steps…' : 'Continue with my focus'}
+                </button>
+                {needsAlternatives && (
+                  <button
+                    type="button"
+                    disabled={generating}
+                    onClick={() => void regeneratePlan({ customText: alternativesHint })}
+                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium border disabled:opacity-60"
+                    style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
+                  >
+                    <Pencil className="h-3.5 w-3.5" /> Get other recommendations
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setRestingUntilTomorrow(true)}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium border"
+                  style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
+                >
+                  <Moon className="h-3.5 w-3.5" /> Come back tomorrow
+                </button>
+              </div>
+              {needsAlternatives && (
+                <div className="flex flex-wrap gap-2 mt-2.5">
+                  <button
+                    type="button"
+                    onClick={() => navigate('/support-chat?from=focus_complete')}
+                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium border"
+                    style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" /> Talk to Thera
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleTalkToTherapist}
+                    className="inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12.5px] font-medium border"
+                    style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
+                  >
+                    <UserRound className="h-3.5 w-3.5" />
+                    {hasTherapist ? 'Talk to your therapist' : 'Find a therapist'}
+                  </button>
+                </div>
+              )}
+            </>
+          )}
         </div>
       )}
 
@@ -607,11 +678,11 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         <CrisisSupportLink label="Need urgent help?" />
         <button
           type="button"
-          onClick={onEditLifeContext}
+          onClick={() => navigate('/profile/focus-areas')}
           className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
           style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: SAGE }}
         >
-          <Pencil className="h-3.5 w-3.5" /> Update what I'm carrying
+          <Pencil className="h-3.5 w-3.5" /> Change my focus areas
         </button>
       </div>
 

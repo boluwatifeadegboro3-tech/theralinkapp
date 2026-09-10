@@ -23,6 +23,12 @@ export function useScrollRestoration(_el?: HTMLElement | null) {
   const navType = useNavigationType();
 
   useEffect(() => {
+    // We manage offsets ourselves; the browser's own restoration fights with
+    // async-mounting content and lands the user at the top.
+    try {
+      if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+    } catch { /* ignore */ }
+
     const key = `theralink:scroll:${location.pathname}`;
 
     let flagged = false;
@@ -58,7 +64,9 @@ export function useScrollRestoration(_el?: HTMLElement | null) {
           const reached = Math.abs(window.scrollY - y) < 4;
           // Cards mount progressively; keep trying briefly until the page is
           // tall enough to hold the saved offset.
-          if (!reached && Date.now() - start < 2500) {
+          // Dashboard cards mount over several seconds (queries, images), so
+          // keep re-applying the offset for longer than a single frame burst.
+          if (!reached && Date.now() - start < 6000) {
             requestAnimationFrame(attempt);
           } else {
             restoring = false;
