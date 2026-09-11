@@ -140,123 +140,62 @@ export default function Growth() {
             <EmptyProgressState />
           ) : (
             <>
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider mb-2" style={{ color: MUTED }}>How things have felt</p>
+              {/* 1. Where you are now */}
+              <section className="space-y-4">
+                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>Where you are now</p>
 
-              <div className="rounded-2xl p-6" style={verdictStyle(verdict)}>
-                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'inherit', opacity: 0.75 }}>
-                  Am I getting better?
-                </p>
-                <p className="text-[24px] font-semibold leading-tight mt-1" style={{ color: verdict === 'same' ? INK : 'inherit' }}>
-                  {verdictCopy(verdict)}
-                </p>
-                {verdict !== 'unknown' && firstCheckInLabel && (
-                  <p className="text-[13.5px] mt-2" style={{ color: verdict === 'same' ? INK_SOFT : 'inherit', opacity: verdict === 'same' ? 1 : 0.85 }}>
-                    Compared with your first check-ins in {firstCheckInLabel}.
+                <div className="rounded-2xl p-6" style={verdictStyle(verdict)}>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'inherit', opacity: 0.75 }}>
+                    Am I getting better?
                   </p>
-                )}
-                {verdict === 'unknown' && (
-                  <p className="text-[13.5px] mt-2" style={{ color: INK_SOFT }}>
-                    Four check-ins, including at least two earlier check-ins, are needed before we compare change.
+                  <p className="text-[24px] font-semibold leading-tight mt-1" style={{ color: verdict === 'same' ? INK : 'inherit' }}>
+                    {verdictCopy(verdict)}
                   </p>
-                )}
-              </div>
-              </div>
-
-              {/* 3: what's behind it */}
-              {movers.length > 0 && (
-                <div className="rounded-2xl p-5" style={CARD}>
-                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                    What changed
-                  </p>
-                  <div className="mt-1">
-                    {movers.map((t) => (
-                      <MoverRow key={t.key} t={t} />
-                    ))}
-                  </div>
+                  {verdict !== 'unknown' && firstCheckInLabel && (
+                    <p className="text-[13.5px] mt-2" style={{ color: verdict === 'same' ? INK_SOFT : 'inherit', opacity: verdict === 'same' ? 1 : 0.85 }}>
+                      Compared with your first check-ins in {firstCheckInLabel}.
+                    </p>
+                  )}
+                  {verdict === 'unknown' && (
+                    <p className="text-[13.5px] mt-2" style={{ color: INK_SOFT }}>
+                      Four check-ins, including at least two earlier check-ins, are needed before we compare change.
+                    </p>
+                  )}
                 </div>
+
+                <WellbeingScoreCard
+                  score={data.wellbeingScore}
+                  changeSinceJoin={data.scoreSinceJoin}
+                  message={data.scoreMessage}
+                  hasEnough={data.hasEnough}
+                />
+              </section>
+
+              {/* 2. What's moved */}
+              {movers.length > 0 && (
+                <section className="space-y-3 pt-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>What's moved</p>
+                  <div className="rounded-2xl p-5" style={CARD}>
+                    <div className="-mt-2.5">
+                      {movers.map((t) => (
+                        <MoverRow key={t.key} t={t} />
+                      ))}
+                    </div>
+                  </div>
+                </section>
               )}
 
-              {/* 4: the score, then the measured detail (week / month / year) */}
-              <WellbeingScoreCard
-                score={data.wellbeingScore}
-                changeSinceJoin={data.scoreSinceJoin}
-                message={data.scoreMessage}
-                hasEnough={data.hasEnough}
-              />
+              {/* 3. Your months */}
+              <section className="space-y-4 pt-4">
+                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>Your months</p>
+                <JourneyMonths events={data.events} />
+                <MonthInReview />
+              </section>
 
+              {/* 4. Deeper detail, collapsed by default */}
+              <section className="space-y-3 pt-4">
+                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>Deeper detail</p>
 
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider mb-2" style={{ color: MUTED }}>Each part of your wellbeing</p>
-                <WellbeingAreasSection />
-              </div>
-
-              <div className="grid grid-cols-2 gap-3">
-                {[
-                  {
-                    href: '/insights',
-                    Icon: Lightbulb,
-                    title: 'Patterns',
-                    desc: 'What tends to show up together.',
-                  },
-                  {
-                    href: '/focus/goal',
-                    Icon: Target,
-                    title: 'Your focus',
-                    desc: 'One area, one starting point.',
-                  },
-                  {
-                    href: '/support',
-                    Icon: LifeBuoy,
-                    title: 'Support',
-                    desc: supportDesc,
-                  },
-                  {
-                    href: '/check-in',
-                    Icon: NotebookPen,
-                    title: 'Check in',
-                    desc: 'Add today to your record.',
-                  },
-                ].map(({ href, Icon, title, desc }) => (
-                  <a key={href} href={href} className="block rounded-2xl p-4" style={{ ...CARD }}>
-                    <span
-                      className="flex h-9 w-9 items-center justify-center rounded-full mb-3"
-                      style={{ background: CREAM }}
-                    >
-                      <Icon className="h-4 w-4" style={{ color: FOREST_DEEP }} />
-                    </span>
-                    <p className="text-[15px] font-semibold leading-tight" style={{ color: INK }}>
-                      {title}
-                    </p>
-                    <p className="text-[13px] mt-1 leading-snug" style={{ color: INK_SOFT }}>
-                      {desc}
-                    </p>
-                  </a>
-                ))}
-              </div>
-
-
-
-
-
-
-              <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>Your month-by-month story</p>
-              <JourneyMonths events={data.events} />
-
-              <ShareWithTherapistCard
-                therapistLinkId={data.therapistLinkId}
-                summary={`${verdictCopy(verdict)}. Wellbeing score ${data.wellbeingScore}/100${
-                  data.scoreSinceJoin ? ` (${data.scoreSinceJoin > 0 ? '+' : ''}${data.scoreSinceJoin} since I joined)` : ''
-                }. ${movers.slice(0, 3).map((m) => m.phrase).join(' ')}`}
-              />
-
-              <MonthInReview />
-
-              <WeeklyFeedbackStrip />
-
-
-
-              {/* 6: optional supporting detail, collapsed by default */}
 
               <div className="rounded-2xl overflow-hidden" style={CARD}>
 
