@@ -57,8 +57,18 @@ Deno.serve(async (req) => {
     const { data: settings } = await admin.from('admin_settings').select('cc_admin_on_session_requests, admin_email').eq('id', true).single()
     const cc = settings?.cc_admin_on_session_requests ? settings.admin_email : null
 
-    // In-app notification
+    // In-app notification always happens; the email respects the therapist's
+    // "new client requests" switch (default on when no row exists).
     await admin.from('message_notifications').insert({ user_id: therapist.id, message_type: 'public_session_request', reference_id: reqRow.id })
+
+    const { data: prefs } = await admin
+      .from('notification_preferences')
+      .select('email_client_requests')
+      .eq('user_id', therapist.id)
+      .maybeSingle()
+    if (prefs && prefs.email_client_requests === false) {
+      return new Response(JSON.stringify({ ok: true, emailSkipped: true }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+    }
 
     const therapistName = therapist.public_display_name || therapist.nickname || 'there'
     const openUrl = `https://theralinkapp.me/therapist?tab=requests&request=${reqRow.id}`
