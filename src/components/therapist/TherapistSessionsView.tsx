@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CalendarDays } from 'lucide-react';
+import { CalendarDays, Inbox, Clock3 } from 'lucide-react';
 import { addMinutes, format, isSameDay, parseISO } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -7,9 +7,12 @@ import { useToast } from '@/hooks/use-toast';
 import { VideoSessionCard } from '@/components/communication';
 import type { VideoSession } from '@/hooks/useVideoSessions';
 import type { Client } from './types';
+import type { TherapistView } from './TherapistSidebar';
 
 interface TherapistSessionsViewProps {
   activeClients: Client[];
+  /** Lets this view link out to Requests / Availability instead of duplicating them. */
+  onNavigate?: (view: TherapistView) => void;
 }
 
 type Bucket = 'today' | 'upcoming' | 'past';
@@ -24,7 +27,7 @@ const TABS: { key: Bucket; label: string }[] = [
  * Every session across the whole caseload — today, upcoming and past —
  * with the join link opening 10 minutes before the start time.
  */
-export function TherapistSessionsView({ activeClients }: TherapistSessionsViewProps) {
+export function TherapistSessionsView({ activeClients, onNavigate }: TherapistSessionsViewProps) {
   const { user } = useAuth();
   const { toast } = useToast();
   const [sessions, setSessions] = useState<VideoSession[]>([]);
@@ -134,6 +137,24 @@ export function TherapistSessionsView({ activeClients }: TherapistSessionsViewPr
         <p className="text-sm text-muted-foreground mt-1">
           Everything booked across your caseload. Join links open 10 minutes before the start.
         </p>
+        {onNavigate && (
+          <div className="flex flex-wrap gap-2 mt-3">
+            <button
+              type="button"
+              onClick={() => onNavigate('requests')}
+              className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:border-primary/40 hover:text-foreground transition-colors"
+            >
+              <Inbox className="h-3.5 w-3.5" /> View requests
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('profile')}
+              className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full border border-border text-muted-foreground hover:border-primary/40 hover:text-foreground transition-colors"
+            >
+              <Clock3 className="h-3.5 w-3.5" /> Manage availability
+            </button>
+          </div>
+        )}
       </header>
 
       <div className="flex gap-1.5">

@@ -23,6 +23,7 @@ import { TourReplayCard } from '@/components/settings/TourReplayCard';
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import type { Client } from './types';
+import type { TherapistView } from './TherapistSidebar';
 
 function SettingsSection({ value, icon: Icon, title, children }: { value: string; icon: any; title: string; children: React.ReactNode }) {
   return (
@@ -39,7 +40,13 @@ function SettingsSection({ value, icon: Icon, title, children }: { value: string
   );
 }
 
-export function TherapistSettingsView({ activeClients = [] }: { activeClients?: Client[] }) {
+export function TherapistSettingsView({
+  activeClients = [],
+  onNavigate,
+}: {
+  activeClients?: Client[];
+  onNavigate?: (view: TherapistView) => void;
+}) {
   const { user } = useAuth();
   const { toast } = useToast();
 
@@ -109,7 +116,7 @@ export function TherapistSettingsView({ activeClients = [] }: { activeClients?: 
 
 
         <SettingsSection value="availability" icon={CalendarDays} title="Weekly availability">
-          <TherapistAvailabilityManager activeClients={activeClients} />
+          <TherapistAvailabilityManager activeClients={activeClients} onNavigate={onNavigate} />
         </SettingsSection>
 
         {/* Practice profile now lives in the dedicated Profile view. */}

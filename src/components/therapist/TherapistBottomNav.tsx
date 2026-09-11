@@ -1,10 +1,11 @@
 import { createPortal } from 'react-dom';
-import { CalendarDays, Home, Users, Inbox, MoreHorizontal, Sparkles, Bell, BarChart3, CheckSquare, ClipboardEdit, UserCircle, CreditCard, Settings } from 'lucide-react';
+import { CalendarDays, Home, Users, Inbox, MoreHorizontal, Sparkles, Bell, BarChart3, CheckSquare, ClipboardEdit, UserCircle, CreditCard, Settings, MessageCircle } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import type { TherapistView } from './TherapistSidebar';
 import { useTherapistRequestCount } from '@/hooks/useTherapistRequestCount';
+import { useTherapistUnreadMessageCount } from '@/hooks/useTherapistUnreadMessageCount';
 import { useNotifications } from '@/hooks/useNotifications';
 
 interface NavItem {
@@ -25,6 +26,7 @@ const PRIMARY_ITEMS: NavItem[] = [
 // so mobile / tablet users can still reach Insights, Notifications, Analytics
 // and workspace/settings/billing without opening the sidebar.
 const MORE_ITEMS: NavItem[] = [
+  { key: 'messages', label: 'Messages', icon: MessageCircle },
   { key: 'sessions', label: 'Sessions', icon: CalendarDays },
   { key: 'insights', label: 'Thera Insights', icon: Sparkles },
   { key: 'profile', label: 'Profile', icon: UserCircle },
@@ -46,6 +48,7 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
   );
   const [moreOpen, setMoreOpen] = useState(false);
   const requestCount = useTherapistRequestCount();
+  const unreadMessageCount = useTherapistUnreadMessageCount();
   const { unreadCount } = useNotifications();
 
   useEffect(() => {
@@ -59,6 +62,8 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
   if (!isBelowLg || typeof document === 'undefined') return null;
 
   const isMoreActive = MORE_ITEMS.some((i) => i.key === activeView);
+  const moreBadgeCount = unreadMessageCount;
+  const moreItemBadge = (key: TherapistView) => (key === 'messages' ? unreadMessageCount : 0);
 
   const renderTab = (item: NavItem) => {
     const Icon = item.icon;
@@ -116,7 +121,12 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
                 isMoreActive ? 'text-primary' : 'text-ink-muted hover:text-foreground'
               }`}
             >
-              <MoreHorizontal className="h-5 w-5" strokeWidth={isMoreActive ? 2 : 1.6} />
+              <span className="relative">
+                <MoreHorizontal className="h-5 w-5" strokeWidth={isMoreActive ? 2 : 1.6} />
+                {moreBadgeCount > 0 && (
+                  <span className="absolute -top-1 -right-1.5 h-2.5 w-2.5 rounded-full bg-destructive" aria-hidden="true" />
+                )}
+              </span>
               <span className="text-[10px] font-sans font-medium tracking-wide">More</span>
               {isMoreActive && (
                 <span
@@ -134,6 +144,7 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
               {MORE_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeView === item.key;
+                const badge = moreItemBadge(item.key);
                 return (
                   <button
                     key={item.key}
@@ -149,7 +160,12 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
                     }`}
                   >
                     <Icon className="h-4 w-4 shrink-0" />
-                    <span className="text-sm font-medium">{item.label}</span>
+                    <span className="text-sm font-medium flex-1">{item.label}</span>
+                    {badge > 0 && (
+                      <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-destructive text-destructive-foreground text-[10px] font-semibold leading-[18px] text-center">
+                        {badge > 9 ? '9+' : badge}
+                      </span>
+                    )}
                   </button>
                 );
               })}
