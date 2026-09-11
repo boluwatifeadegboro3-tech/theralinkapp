@@ -8,6 +8,7 @@ import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { toast } from 'sonner';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
+import { useActionCompletion } from '@/hooks/useActionCompletion';
 
 type Option = { id: string; label: string; detail: string; seconds: number };
 
@@ -30,6 +31,7 @@ export default function ColdReset() {
   });
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { logCompletion: logActionCompletion } = useActionCompletion();
   const [selected, setSelected] = useState<Option | null>(null);
   const [remaining, setRemaining] = useState(0);
   const [done, setDone] = useState(false);
@@ -66,6 +68,13 @@ export default function ColdReset() {
     } catch {
       /* best-effort */
     }
+    void logActionCompletion({
+      actionTitle: `Cold reset · ${selected.label}`,
+      actionSource: 'tool',
+      sourceId: selected.id,
+      focusArea: 'Emotional regulation',
+      route: '/tools/cold-reset',
+    });
     navigate('/dashboard');
   };
 
