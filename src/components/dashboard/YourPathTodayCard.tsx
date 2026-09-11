@@ -159,6 +159,14 @@ function CarryingStage({
         .eq('id', user.id);
       if (error) throw error;
 
+      // Mark today's cached plan stale so useFocusActionPlan's own load()
+      // path (e.g. a returning user with an existing cache hit) re-fetches
+      // instead of showing yesterday's plan — same key QuickCheckInCard sets
+      // after a check-in.
+      try {
+        localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
+      } catch { /* ignore */ }
+
       // Regenerate before switching stages so the path opens with actions
       // shaped around the new carrying tags, not yesterday's cached plan.
       await Promise.allSettled([

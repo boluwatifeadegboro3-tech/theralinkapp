@@ -401,6 +401,10 @@ export function QuickCheckInCard() {
             if (sleep !== null) p.set('s', String(sleep));
             if (energy !== null) p.set('e', String(energy));
             if (tags.length) p.set('tags', tags.join(','));
+            // If today's row is already known (an earlier save this session),
+            // pass it along so the full flow updates it instead of creating
+            // a second row for the same day.
+            if (todayId) p.set('entry', todayId);
             navigate(`/check-in${p.toString() ? `?${p}` : ''}`);
           }}
           className="text-[12.5px] underline"
