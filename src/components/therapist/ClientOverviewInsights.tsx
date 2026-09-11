@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { subDays, format } from 'date-fns';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Activity, TrendingUp, TrendingDown, Minus, Shield, AlertTriangle } from 'lucide-react';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
+import { supabase } from '@/integrations/supabase/client';
 
 interface CheckIn {
   id: string;
@@ -16,11 +17,15 @@ interface CheckIn {
 }
 
 interface Props {
-  checkIns: CheckIn[];
-  loading?: boolean;
+  clientId: string;
 }
 
 type RangeKey = 7 | 30 | 90;
+// Covers the widest range (90d) plus its own prior-period comparison window
+// (another 90d back) — fetched once per client, independent of whatever
+// range the therapist has selected, so switching to 90d shows real data
+// instead of re-filtering a 30-day fetch down to itself.
+const FETCH_WINDOW_DAYS = 180;
 
 // Categorise feeling tags into risk vs protective signals for a quick clinical read.
 const RISK_TAGS = new Set([
@@ -59,8 +64,29 @@ function trendArrow(delta: number | null) {
     : <TrendingDown className="h-3.5 w-3.5 text-amber-600" />;
 }
 
-export function ClientOverviewInsights({ checkIns, loading }: Props) {
+export function ClientOverviewInsights({ clientId }: Props) {
   const [range, setRange] = useState<RangeKey>(30);
+  const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    (async () => {
+      const { data } = await supabase
+        .from('check_ins')
+        .select('id, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, created_at, reflection_text')
+        .eq('user_id', clientId)
+        .eq('is_shared_with_therapist', true)
+        .gte('created_at', subDays(new Date(), FETCH_WINDOW_DAYS).toISOString())
+        .order('created_at', { ascending: true });
+      if (!cancelled) {
+        setCheckIns((data as CheckIn[]) ?? []);
+        setLoading(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [clientId]);
 
   const data = useMemo(() => {
     const cutoff = subDays(new Date(), range);

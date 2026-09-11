@@ -18,7 +18,6 @@ import {
   ClientListTable,
   ClientsTab,
   CaseloadHealth,
-  TodaysFocusPanel,
   TherapistTaskManager,
   TherapistWorkspace,
   TherapistAdminView,
@@ -178,7 +177,7 @@ export default function Therapist() {
 
     const { data: clientsData } = await supabase
       .from('therapist_clients')
-      .select('id, client_user_id, external_client_id, status, connected_at, invited_at, settings, is_locked_by_billing')
+      .select('id, client_user_id, external_client_id, status, connected_at, invited_at, settings, is_locked_by_billing, is_demo')
       .eq('therapist_user_id', user.id)
       .order('connected_at', { ascending: false, nullsFirst: false });
 
@@ -711,6 +710,11 @@ export default function Therapist() {
               onInviteClick={() => setInviteOpen(true)}
               onJumpToInsights={() => setActiveView('clients')}
               onOpenWorkspace={() => setActiveView('workspace')}
+              onRemoveDemoClients={async () => {
+                if (!user) return;
+                await (supabase as any).rpc('dismiss_demo_client', { p_therapist_id: user.id });
+                fetchData();
+              }}
             />
           </>
         );

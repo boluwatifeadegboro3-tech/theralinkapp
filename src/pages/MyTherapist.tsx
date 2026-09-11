@@ -57,6 +57,7 @@ export default function MyTherapist() {
   const { toast } = useToast();
 
   const [connection, setConnection] = useState<TherapistConnection | null>(null);
+  const [pendingInvite, setPendingInvite] = useState<{ therapistName: string } | null>(null);
   /** Every active connection, so someone seeing several therapists can switch. */
   const [connections, setConnections] = useState<Array<{ id: string; therapistUserId: string; name: string; avatar: string | null }>>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -145,9 +146,31 @@ export default function MyTherapist() {
     if (rows.length === 0) {
       setConnections([]);
       setConnection(null);
+
+      // No active connection — but a client with an unanswered invite
+      // shouldn't see the same "no therapist yet" empty state as someone
+      // who's never had one.
+      const { data: pendingRows } = await supabase
+        .from('therapist_clients')
+        .select('therapist_user_id')
+        .eq('client_user_id', user.id)
+        .eq('status', 'pending')
+        .order('invited_at', { ascending: false })
+        .limit(1);
+      const pendingRow = ((pendingRows as any[]) ?? [])[0];
+      if (pendingRow) {
+        const { data: d } = await (supabase.rpc as any)('get_connected_therapist_display', {
+          p_therapist_user_id: pendingRow.therapist_user_id,
+        }).maybeSingle();
+        setPendingInvite({ therapistName: d?.display_name || t('myTherapist.defaultName') });
+      } else {
+        setPendingInvite(null);
+      }
+
       setLoading(false);
       return;
     }
+    setPendingInvite(null);
 
     const connData = rows.find((r) => r.id === selectedId) ?? rows[0];
 
@@ -370,6 +393,22 @@ export default function MyTherapist() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
+      </div>
+    );
+  }
+
+  if (!connection && pendingInvite) {
+    return (
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 p-8 text-center">
+        <Clock className="h-12 w-12 text-muted-foreground" />
+        <h2 className="text-xl font-semibold">Invitation pending</h2>
+        <p className="text-muted-foreground max-w-sm">
+          Your request to connect with {pendingInvite.therapistName} is waiting for them to accept. You'll be able to message and book sessions here once they do.
+        </p>
+        <Button onClick={() => navigate('/dashboard')} variant="outline">
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          {t('myTherapist.backToDashboard')}
+        </Button>
       </div>
     );
   }

@@ -36,6 +36,7 @@ export interface Client {
   checkInCount14Days?: number;
   engagementLevel?: 'high' | 'medium' | 'low';
   isLockedByBilling?: boolean;
+  is_demo?: boolean;
 }
 
 export interface Assignment {

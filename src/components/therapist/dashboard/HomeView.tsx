@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { format, parseISO, startOfDay, endOfDay, subDays, differenceInMinutes } from 'date-fns';
-import { AlertTriangle, Video, FileText, Clock, ClipboardEdit, ChevronRight } from 'lucide-react';
+import { AlertTriangle, Video, FileText, Clock, ClipboardEdit, ChevronRight, MessageCircle } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -19,6 +19,7 @@ interface HomeViewProps {
   onInviteClick: () => void;
   onJumpToInsights?: () => void;
   onOpenWorkspace?: () => void;
+  onRemoveDemoClients?: () => void | Promise<void>;
 }
 
 interface SessionRow {
@@ -48,9 +49,12 @@ export function HomeView({
   onInviteClick,
   onJumpToInsights,
   onOpenWorkspace,
+  onRemoveDemoClients,
 }: HomeViewProps) {
   const { user, profile } = useAuth();
   const { toast } = useToast();
+  const [removingDemo, setRemovingDemo] = useState(false);
+  const hasDemoClients = activeClients.some((c) => c.is_demo);
 
   const [todaySessions, setTodaySessions] = useState<SessionRow[]>([]);
   const [loadingSessions, setLoadingSessions] = useState(true);
@@ -155,6 +159,14 @@ export function HomeView({
     [activeClients]
   );
 
+  // fetchData() already computes unreadMessages per client — it just never
+  // reached the dashboard, so a therapist had no way to see they had
+  // messages waiting without opening every client individually.
+  const awaitingResponse = useMemo(
+    () => activeClients.filter((c) => (c.unreadMessages ?? 0) > 0),
+    [activeClients]
+  );
+
   const internalClients = useMemo(
     () => activeClients.filter((c) => !c.is_external && c.client_user_id),
     [activeClients]
@@ -251,6 +263,29 @@ export function HomeView({
   return (
     <div className="px-5 md:px-8 lg:px-10 py-6 max-w-[1400px] mx-auto space-y-6">
       <CredentialReverificationBanner />
+
+      {hasDemoClients && onRemoveDemoClients && (
+        <div className="flex items-center justify-between gap-3 rounded-[18px] border-[1.5px] border-border bg-muted/40 px-4 py-3">
+          <span className="text-sm text-muted-foreground">
+            You're exploring with a few sample clients.
+          </span>
+          <button
+            type="button"
+            disabled={removingDemo}
+            onClick={async () => {
+              setRemovingDemo(true);
+              try {
+                await onRemoveDemoClients();
+              } finally {
+                setRemovingDemo(false);
+              }
+            }}
+            className="text-xs font-medium text-primary underline-offset-4 hover:underline shrink-0 disabled:opacity-50"
+          >
+            {removingDemo ? 'Removing…' : 'Remove demo clients'}
+          </button>
+        </div>
+      )}
 
       {pendingRequests > 0 && (
         <Link
@@ -413,6 +448,42 @@ export function HomeView({
           </div>
         )}
       </section>
+
+      {/* Awaiting response — unread client messages */}
+      {awaitingResponse.length > 0 && (
+        <section>
+          <p className="eyebrow mb-3 inline-flex items-center gap-1.5">
+            <MessageCircle className="h-3.5 w-3.5" />
+            Awaiting your response
+          </p>
+          <div className="space-y-2.5">
+            {awaitingResponse.slice(0, 5).map((c) => (
+              <div
+                key={c.id}
+                className="rounded-[18px] bg-card border-[1.5px] border-card-border p-4 flex items-center gap-3"
+              >
+                <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                  <MessageCircle className="h-4 w-4" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium text-foreground truncate">
+                    {c.profile.nickname || 'Client'}
+                  </p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5">
+                    {c.unreadMessages} unread message{c.unreadMessages === 1 ? '' : 's'}
+                  </p>
+                </div>
+                <button
+                  onClick={() => onSelectClient(c)}
+                  className="px-3 h-8 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors shrink-0"
+                >
+                  Reply
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Alerts — needs attention */}
       {alerts.length > 0 && (
