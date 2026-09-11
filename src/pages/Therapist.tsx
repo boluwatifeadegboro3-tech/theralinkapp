@@ -580,6 +580,13 @@ export default function Therapist() {
         headers: freshToken ? { Authorization: `Bearer ${freshToken}` } : undefined,
       });
       if (error) throw error;
+      if (data?.declined) {
+        toast({
+          title: "AI prep unavailable",
+          description: data.message || "This client has turned off AI sharing with their therapist.",
+        });
+        return;
+      }
       setSessionPrep(data.summary);
       const now = new Date();
       setPrepGeneratedAt(now);
