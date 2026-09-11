@@ -8,10 +8,9 @@ import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
-import { Calendar, Plus, Trash2, Clock, Loader2, Inbox } from 'lucide-react';
+import { Calendar, Plus, Trash2, CheckCircle2, XCircle, Clock, Loader2 } from 'lucide-react';
 import { format } from 'date-fns';
 import type { Client } from './types';
-import type { TherapistView } from './TherapistSidebar';
 
 interface AvailabilitySlot {
   id: string;
@@ -34,8 +33,6 @@ interface SessionRequest {
 
 interface TherapistAvailabilityManagerProps {
   activeClients: Client[];
-  /** Lets this view hand off to the Requests screen, which is the only place that actually books a session. */
-  onNavigate?: (view: TherapistView) => void;
 }
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -46,7 +43,7 @@ for (let h = 6; h <= 21; h++) {
   TIME_OPTIONS.push(`${String(h).padStart(2, '0')}:30`);
 }
 
-export function TherapistAvailabilityManager({ activeClients, onNavigate }: TherapistAvailabilityManagerProps) {
+export function TherapistAvailabilityManager({ activeClients }: TherapistAvailabilityManagerProps) {
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
   const { toast } = useToast();
@@ -61,6 +58,9 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
   const [newDay, setNewDay] = useState<string>('1');
   const [newStart, setNewStart] = useState('09:00');
   const [newEnd, setNewEnd] = useState('17:00');
+
+  // Responding to requests
+  const [respondingId, setRespondingId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!user) return;
@@ -141,6 +141,25 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
       .update({ is_active: !current })
       .eq('id', id);
     setSlots(prev => prev.map(s => s.id === id ? { ...s, is_active: !current } : s));
+  };
+
+  const respondToRequest = async (requestId: string, action: 'confirmed' | 'declined', note?: string) => {
+    setRespondingId(requestId);
+    const { error } = await (supabase as any)
+      .from('session_requests')
+      .update({ status: action, therapist_note: note || null })
+      .eq('id', requestId);
+
+    if (error) {
+      toast({ title: 'Error', description: 'Could not update request.', variant: 'destructive' });
+    } else {
+      toast({
+        title: action === 'confirmed' ? 'Session confirmed' : 'Request declined',
+        description: action === 'confirmed' ? 'The client will be notified.' : 'The client has been notified.',
+      });
+      fetchRequests();
+    }
+    setRespondingId(null);
   };
 
   const pendingRequests = requests.filter(r => r.status === 'pending');
@@ -242,28 +261,13 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
         </CardContent>
       </Card>
 
-      {/* Session Requests — read-only summary; confirm/decline happens on the
-          Requests screen, which is the only place that actually books the
-          video session alongside updating the request status. */}
+      {/* Session Requests */}
       <Card>
         <CardHeader className="pb-3">
-          <div className="flex items-center justify-between gap-2">
-            <CardTitle className="text-sm flex items-center gap-2">
-              <Clock className="h-4 w-4 text-primary" />
-              {t('availability.requests.title')}
-            </CardTitle>
-            {onNavigate && (
-              <Button
-                size="sm"
-                variant="outline"
-                className="gap-1.5 h-7 text-xs"
-                onClick={() => onNavigate('requests')}
-              >
-                <Inbox className="h-3.5 w-3.5" />
-                See all requests
-              </Button>
-            )}
-          </div>
+          <CardTitle className="text-sm flex items-center gap-2">
+            <Clock className="h-4 w-4 text-primary" />
+            {t('availability.requests.title')}
+          </CardTitle>
         </CardHeader>
         <CardContent className="space-y-3">
           {loadingRequests ? (
@@ -295,16 +299,27 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
                         {t('availability.requests.pending')}
                       </Badge>
                     </div>
-                    {onNavigate && (
+                    <div className="flex gap-2">
                       <Button
                         size="sm"
-                        variant="ghost"
-                        className="gap-1.5 h-7 text-xs px-2 -ml-2"
-                        onClick={() => onNavigate('requests')}
+                        className="gap-1.5 h-7 text-xs"
+                        onClick={() => respondToRequest(req.id, 'confirmed')}
+                        disabled={respondingId === req.id}
                       >
-                        Respond in Requests →
+                        {respondingId === req.id ? <Loader2 className="h-3 w-3 animate-spin" /> : <CheckCircle2 className="h-3 w-3" />}
+                        {t('availability.requests.confirm')}
                       </Button>
-                    )}
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="gap-1.5 h-7 text-xs text-destructive border-destructive/30 hover:bg-destructive/10"
+                        onClick={() => respondToRequest(req.id, 'declined')}
+                        disabled={respondingId === req.id}
+                      >
+                        <XCircle className="h-3 w-3" />
+                        {t('availability.requests.decline')}
+                      </Button>
+                    </div>
                   </div>
                 ))
               )}

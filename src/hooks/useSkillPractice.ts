@@ -3,7 +3,6 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
-import { useActionCompletion } from '@/hooks/useActionCompletion';
 
 export type Skill = {
   id: string;
@@ -35,7 +34,6 @@ export type Streak = {
 export function useSkillPractice() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
-  const { logCompletion, logOutcome } = useActionCompletion();
 
   // Fetch all skills
   const { data: skills = [], isLoading: isLoadingSkills } = useQuery({
@@ -116,22 +114,6 @@ export function useSkillPractice() {
         });
 
       if (logError) throw logError;
-
-      // Record it in the shared wellbeing history too — every caller of
-      // logPractice (SkillLibrary, the practice modal, the dashboard
-      // suggestion) inherits this for free. Best-effort: never blocks the
-      // practice log itself.
-      const skill = skills.find((s) => s.id === skillId);
-      void logCompletion({
-        actionTitle: skill?.name ?? 'Skill practice',
-        actionSource: 'skill',
-        sourceId: skillId,
-        focusArea: skill?.category ?? null,
-      }).then((completionId) => {
-        if (completionId && typeof confidenceRating === 'number') {
-          void logOutcome(completionId, { foundHelpful: confidenceRating >= 6 });
-        }
-      });
 
       // Update streak
       const today = new Date().toISOString().split('T')[0];

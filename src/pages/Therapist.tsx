@@ -30,7 +30,6 @@ import { TherapistSettingsView } from '@/components/therapist/TherapistSettingsV
 import { TherapistProfileView } from '@/components/therapist/TherapistProfileView';
 import { TherapistRequestsView } from '@/components/therapist/TherapistRequestsView';
 import { TherapistSessionsView } from '@/components/therapist/TherapistSessionsView';
-import { TherapistMessagesView } from '@/components/therapist/TherapistMessagesView';
 import { FirstClientGuide } from '@/components/therapist/FirstClientGuide';
 import { TherapistEmptyState } from '@/components/therapist/TherapistEmptyState';
 import { TherapistNotificationsView } from '@/components/therapist/TherapistNotificationsView';
@@ -124,7 +123,7 @@ export default function Therapist() {
   useEffect(() => {
     const tabParam = searchParams.get('tab');
     const clientParam = searchParams.get('client');
-    const validViews: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'sessions', 'messages', 'workspace', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
+    const validViews: TherapistView[] = ['dashboard', 'clients', 'tasks', 'requests', 'workspace', 'insights', 'notifications', 'analytics', 'admin', 'settings', 'profile'];
     if (tabParam === 'sessionPrep') {
       setActiveView('clients');
       if (clientParam) handleSessionPrepClientSelect(clientParam);
@@ -581,13 +580,6 @@ export default function Therapist() {
         headers: freshToken ? { Authorization: `Bearer ${freshToken}` } : undefined,
       });
       if (error) throw error;
-      if (data?.declined) {
-        toast({
-          title: "AI prep unavailable",
-          description: data.message || "This client has turned off AI sharing with their therapist.",
-        });
-        return;
-      }
       setSessionPrep(data.summary);
       const now = new Date();
       setPrepGeneratedAt(now);
@@ -767,14 +759,12 @@ export default function Therapist() {
         return <TherapistRequestsView />;
 
       case 'sessions':
-        return <TherapistSessionsView activeClients={activeClients} onNavigate={setActiveView} />;
-      case 'messages':
-        return <TherapistMessagesView activeClients={activeClients} />;
+        return <TherapistSessionsView activeClients={activeClients} />;
 
       case 'workspace':
         return (
           <div className="p-4 sm:p-6">
-            <TherapistWorkspace activeClients={activeClients} onNavigate={setActiveView} />
+            <TherapistWorkspace activeClients={activeClients} />
           </div>
         );
 
@@ -797,7 +787,7 @@ export default function Therapist() {
         return <TherapistAdminView />;
 
       case 'settings':
-        return <TherapistSettingsView activeClients={activeClients} onNavigate={setActiveView} />;
+        return <TherapistSettingsView activeClients={activeClients} />;
 
       case 'profile':
         return (
@@ -817,7 +807,7 @@ export default function Therapist() {
                 <span className="text-xs text-primary font-medium shrink-0">Open →</span>
               </button>
             </div>
-            <TherapistProfileView activeClients={activeClients} onNavigate={setActiveView} />
+            <TherapistProfileView />
           </div>
         );
 

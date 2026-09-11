@@ -6,8 +6,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { invokeFn } from '@/lib/invokeFn';
 import { resolveSuggestionRoute } from '@/lib/appRoutes';
-import { toolRouteInfo } from '@/lib/toolRoutes';
-import { useActionCompletion } from '@/hooks/useActionCompletion';
 
 interface NextStep {
   reflection: string;
@@ -27,49 +25,15 @@ export function ToolNextStep() {
   const lastSeen = useRef<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<NextStep | null>(null);
-  const { logCompletion, logOutcome } = useActionCompletion();
 
   useEffect(() => {
     if (!user) return;
     let cancelled = false;
 
-    // Records the completion in the shared wellbeing history (same table
-    // Today's Focus, moments and track modules already write to), deriving
-    // a helpful/not signal from whichever before/after rating this
-    // particular tool happens to capture — most tools have none, and that's
-    // fine, it just means foundHelpful stays unset for that entry.
-    const logToolCompletion = async (entry: { id: string; tool_type: string | null; entry_data: unknown }) => {
-      const info = toolRouteInfo(entry.tool_type);
-      const d = (entry.entry_data ?? {}) as Record<string, unknown>;
-      const completionId = await logCompletion({
-        actionTitle: info.label,
-        actionSource: 'tool',
-        sourceId: entry.id,
-        focusArea: info.section,
-        route: info.route,
-      });
-      if (!completionId) return;
-
-      const toWellbeing = (badness: number) => Math.max(1, Math.min(5, Math.round(((10 - badness) / 10) * 4) + 1));
-      if (typeof d.pre_distress === 'number' && typeof d.post_distress === 'number') {
-        await logOutcome(completionId, {
-          foundHelpful: d.post_distress < d.pre_distress,
-          wellbeingAfter: toWellbeing(d.post_distress),
-        });
-      } else if (typeof d.pre_intensity === 'number' && typeof d.post_intensity === 'number') {
-        await logOutcome(completionId, {
-          foundHelpful: d.post_intensity < d.pre_intensity,
-          wellbeingAfter: toWellbeing(d.post_intensity),
-        });
-      } else if (typeof d.focus_rating === 'number') {
-        await logOutcome(completionId, { foundHelpful: d.focus_rating >= 6 });
-      }
-    };
-
     const check = async () => {
       const { data } = await supabase
         .from('user_tool_entries')
-        .select('id, created_at, tool_type, entry_data')
+        .select('id, created_at')
         .eq('user_id', user.id)
         .gt('created_at', mountedAt.current)
         .order('created_at', { ascending: false })
@@ -78,7 +42,6 @@ export function ToolNextStep() {
       const entry = data?.[0];
       if (!entry || cancelled || entry.id === lastSeen.current) return;
       lastSeen.current = entry.id;
-      void logToolCompletion(entry);
       setLoading(true);
       setResult(null);
       const { data: res } = await invokeFn<NextStep>('tool-entry-next-step', {
@@ -94,7 +57,7 @@ export function ToolNextStep() {
       cancelled = true;
       clearInterval(interval);
     };
-  }, [user, logCompletion, logOutcome]);
+  }, [user]);
 
   if (!loading && !result) return null;
 

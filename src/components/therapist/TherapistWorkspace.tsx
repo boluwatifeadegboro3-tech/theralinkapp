@@ -14,7 +14,6 @@ import { VideoSessionCard, ScheduleVideoModal, ChatWindow } from '@/components/c
 import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { TherapistFeatureGate } from './TherapistFeatureGate';
-import type { TherapistView } from './TherapistSidebar';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
   Target, BookOpen, Notebook, Video, Download, CalendarPlus, Loader2, Pencil, CalendarClock,
@@ -47,10 +46,9 @@ interface SessionNote {
 
 interface TherapistWorkspaceProps {
   activeClients: Client[];
-  onNavigate?: (view: TherapistView) => void;
 }
 
-export function TherapistWorkspace({ activeClients, onNavigate }: TherapistWorkspaceProps) {
+export function TherapistWorkspace({ activeClients }: TherapistWorkspaceProps) {
   const { user } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation('therapist');
@@ -598,7 +596,7 @@ export function TherapistWorkspace({ activeClients, onNavigate }: TherapistWorks
       {/* Availability */}
       {activeTab === 'sessions' && (
         <div className="pt-2">
-          <TherapistAvailabilityManager activeClients={activeClients} onNavigate={onNavigate} />
+          <TherapistAvailabilityManager activeClients={activeClients} />
         </div>
       )}
 

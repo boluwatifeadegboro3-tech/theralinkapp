@@ -532,13 +532,6 @@ export default function TherapistClient() {
       });
 
       if (error) throw error;
-      if (data?.declined) {
-        toast({
-          title: "AI prep unavailable",
-          description: data.message || "This client has turned off AI sharing with their therapist.",
-        });
-        return;
-      }
       setSessionPrep(data.summary);
     } catch (err) {
       console.error('Error generating session prep:', err);

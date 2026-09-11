@@ -1,6 +1,5 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
-import { requireAiConsent } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -74,12 +73,6 @@ Deno.serve(async (req) => {
         status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
-
-    // Client's check-ins and reflections feed this AI draft — same
-    // therapist_sharing scope generate-pre-session-digest and
-    // generate-therapist-summary already gate on.
-    const consentDenied = await requireAiConsent(supabase, clientId, "therapist_sharing", corsHeaders);
-    if (consentDenied) return consentDenied;
 
     // Fetch recent client check-ins (last 7 days)
     const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();

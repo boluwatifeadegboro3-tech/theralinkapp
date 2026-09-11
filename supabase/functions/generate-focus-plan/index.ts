@@ -154,23 +154,6 @@ const CARRY_TO_TRIGGER: Record<string, string[]> = {
   scared_to_be_judged: ["anxiety", "loneliness"],
   thoughts_that_scare_me: ["anxiety", "panic"],
 };
-
-// None of the trauma_and_past carrying-tag ids above map to a "trauma"
-// trigger (they map to anxiety/low_mood/grief/overthinking instead), so a
-// carrying tag alone never surfaces a trauma-matched library action — the
-// plan falls back to a generic action instead. Mirrors the same 7 ids from
-// the trauma_and_past group in src/lib/lifeExperiences.ts (this function
-// runs in a separate Deno runtime and can't import that file directly).
-const TRAUMA_CARRY_IDS = new Set([
-  "childhood_still_affects",
-  "specific_event_unhealed",
-  "repeating_patterns",
-  "past_still_affects_me",
-  "replaying_things",
-  "cant_let_something_go",
-  "dont_feel_emotionally_safe",
-]);
-
 const TAG_TO_TRIGGER: Record<string, string[]> = {
   anxious: ["anxiety"],
   anxiety: ["anxiety"],
@@ -611,13 +594,12 @@ async function writeReasons(
   actions: { slot: string; title: string; body: string }[],
   context: string,
   tonePrompt = "",
-  honestyNote = "",
 ): Promise<Record<string, string>> {
   const key = Deno.env.get("LOVABLE_API_KEY");
   if (!key) return {};
   const system = `You explain why each suggested action fits this person's situation. Reply with ONLY JSON:
 {"reasons": {"<slot>": "<one sentence>"}}
-Rules: one short sentence per slot, plain English, starts with "This", written in the second person ("you", "your"). Never use he/she/they or "the client". Never restate a diagnosis or label back at them. Warm and specific, never diagnose, no emojis.${honestyNote}`;
+Rules: one short sentence per slot, plain English, starts with "This", written in the second person ("you", "your"). Never use he/she/they or "the client". Never restate a diagnosis or label back at them. Warm and specific, never diagnose, no emojis.`;
   try {
     const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -967,16 +949,6 @@ Deno.serve(async (req) => {
       }
     }
 
-    // The user is carrying something trauma-related, but nothing in the
-    // signals we've built actually says "trauma" — the library has no
-    // trauma-tagged actions to match against, so any slot that can't find a
-    // real match for its concern should say so honestly rather than
-    // confidently mislabeling a generic action as if it fit.
-    const traumaCarryingUnaddressed = carrying.some((id) => TRAUMA_CARRY_IDS.has(id)) && !triggers.includes("trauma");
-    const traumaHonestyNote = traumaCarryingUnaddressed
-      ? " Important: they are also carrying something about a difficult past experience, but nothing in today's steps was specifically matched to that — do not claim these steps address it. Where relevant, write something honest instead, e.g. \"This won't address everything you're carrying, but it's a steady step for right now\" — never imply a specific fit that isn't there."
-      : "";
-
     const signals: Signals = { triggers, boostedCategories, mood, stress, hour: clientHour ?? localHour() };
 
     // Extract every distinct concern, rank them, then blend the plan so each
@@ -1080,12 +1052,6 @@ Deno.serve(async (req) => {
 
 
     const reasonFor = (a: LibraryAction, concern: Concern | null) => {
-      // Nothing here was actually matched to the trauma-related concern —
-      // say so plainly rather than claiming a fit ("This is here for the
-      // X you told us about") that isn't real.
-      if (traumaCarryingUnaddressed && (!concern || !a.triggers.some((t) => concern.triggers.includes(t)))) {
-        return "This won't address everything you're carrying, but it's a steady, gentle step for right now.";
-      }
       if (concern) return `This is here for the ${concern.label} you told us about.`;
       const matched = a.triggers.find((t) => triggers.includes(t));
       if (matched) return `This is suggested for ${matched.replace(/_/g, " ")}.`;
@@ -1147,7 +1113,6 @@ Deno.serve(async (req) => {
         composed.map((c, i) => ({ slot: composedSlots[i], title: c.title, body: c.body })),
         planContext,
         buildTonePrompt(profile as any),
-        traumaHonestyNote,
       );
       composed.forEach((c, i) => {
         const slot = composedSlots[i];
@@ -1179,7 +1144,7 @@ Deno.serve(async (req) => {
           body: chosen.get(slot)!.action.body,
           concern: chosen.get(slot)!.concern?.label ?? null,
         }));
-      const aiReasons = await writeReasons(picked, planContext, buildTonePrompt(profile as any), traumaHonestyNote);
+      const aiReasons = await writeReasons(picked, planContext, buildTonePrompt(profile as any));
 
       for (const slot of slotList) {
         const entry = chosen.get(slot);

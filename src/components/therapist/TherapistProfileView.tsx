@@ -14,7 +14,6 @@ import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
 import { LgbtqAffirmingBadge } from './LgbtqAffirmingBadge';
 import type { Client } from './types';
-import type { TherapistView } from './TherapistSidebar';
 
 const CLIENT_TYPES = ['Adults', 'Teenagers', 'Children', 'Couples', 'Families', 'Students', 'Professionals', 'Older adults'];
 const STYLE_DESCRIPTORS = ['Collaborative', 'Compassionate', 'Practical', 'Reflective', 'Structured', 'Warm', 'Direct', 'Playful'];
@@ -44,10 +43,7 @@ function Section({ value, icon: Icon, title, subtitle, children }: any) {
  * this page is for editing what the therapist entered during signup and
  * onboarding, plus a delete-account section at the bottom.
  */
-export function TherapistProfileView({
-  activeClients = [],
-  onNavigate,
-}: { activeClients?: Client[]; onNavigate?: (view: TherapistView) => void } = {}) {
+export function TherapistProfileView({ activeClients = [] }: { activeClients?: Client[] } = {}) {
   const { user } = useAuth();
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);
@@ -336,7 +332,7 @@ export function TherapistProfileView({
         </Section>
 
         <Section value="availability" icon={CalendarClock} title="Weekly availability" subtitle="Set the times you're available for new sessions.">
-          <TherapistAvailabilityManager activeClients={activeClients} onNavigate={onNavigate} />
+          <TherapistAvailabilityManager activeClients={activeClients} />
         </Section>
 
         <Section value="fit" icon={Sparkles} title="Fit & style" subtitle="Help clients decide if you're the right therapist for them.">

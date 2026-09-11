@@ -1,7 +1,6 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 import { verifyJwt } from "../_shared/auth.ts";
-import { requireAiConsent } from "../_shared/ai-consent.ts";
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -136,16 +135,6 @@ Deno.serve(async (req) => {
 
     const isExternal = !!relationship.external_client_id;
     const effectiveClientId = isExternal ? relationship.external_client_id : relationship.client_user_id;
-
-    // External clients aren't Theralink users and have no consent row to
-    // check. Internal clients must have AI therapist-sharing turned on —
-    // same scope generate-pre-session-digest and generate-therapist-summary
-    // already gate on.
-    if (!isExternal) {
-      const consentDenied = await requireAiConsent(supabase, effectiveClientId, "therapist_sharing", corsHeaders);
-      if (consentDenied) return consentDenied;
-    }
-
     const since = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
 
     let profile: any = null;

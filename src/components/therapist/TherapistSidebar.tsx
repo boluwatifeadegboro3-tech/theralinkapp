@@ -1,4 +1,4 @@
-import { CalendarDays, LayoutDashboard, Users, CheckSquare, Settings, CreditCard, ClipboardEdit, UserCircle, Inbox, Bell, BarChart3, Sparkles, MessageCircle } from 'lucide-react';
+import { CalendarDays, LayoutDashboard, Users, CheckSquare, Settings, CreditCard, ClipboardEdit, UserCircle, Inbox, Bell, BarChart3, Sparkles } from 'lucide-react';
 
 import {
   Sidebar,
@@ -13,7 +13,6 @@ import {
   useSidebar,
 } from '@/components/ui/sidebar';
 import { useTherapistRequestCount } from '@/hooks/useTherapistRequestCount';
-import { useTherapistUnreadMessageCount } from '@/hooks/useTherapistUnreadMessageCount';
 import { useNotifications } from '@/hooks/useNotifications';
 
 export type TherapistView =
@@ -22,7 +21,6 @@ export type TherapistView =
   | 'tasks'
   | 'requests'
   | 'sessions'
-  | 'messages'
   | 'workspace'
   | 'insights'
   | 'notifications'
@@ -41,7 +39,6 @@ const mainItems: { key: TherapistView; label: string; icon: typeof LayoutDashboa
   { key: 'clients', label: 'Clients', icon: Users },
   { key: 'tasks', label: 'Tasks', icon: CheckSquare },
   { key: 'requests', label: 'Requests', icon: Inbox },
-  { key: 'messages', label: 'Messages', icon: MessageCircle },
   { key: 'sessions', label: 'Sessions', icon: CalendarDays },
   { key: 'workspace', label: 'Workspace', icon: ClipboardEdit },
   { key: 'insights', label: 'Thera Insights', icon: Sparkles },
@@ -59,16 +56,12 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
   const { state, setOpenMobile } = useSidebar();
   const collapsed = state === 'collapsed';
   const requestCount = useTherapistRequestCount();
-  const unreadMessageCount = useTherapistUnreadMessageCount();
   const { unreadCount } = useNotifications();
 
   const renderItem = (item: { key: TherapistView; label: string; icon: typeof LayoutDashboard }) => {
     const isActive = activeView === item.key;
     const badge =
-      item.key === 'requests' ? requestCount
-      : item.key === 'messages' ? unreadMessageCount
-      : item.key === 'notifications' ? unreadCount
-      : 0;
+      item.key === 'requests' ? requestCount : item.key === 'notifications' ? unreadCount : 0;
     return (
       <SidebarMenuItem key={item.key}>
         <SidebarMenuButton
