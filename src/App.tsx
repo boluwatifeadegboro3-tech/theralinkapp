@@ -30,10 +30,7 @@ const Profile = lazy(() => import("./pages/Profile"));
 const History = lazy(() => import("./pages/History"));
 const TherapeuticTools = lazy(() => import("./pages/TherapeuticTools"));
 const SupportChat = lazy(() => import("./pages/SupportChat"));
-const Growth = lazy(() => import("./pages/Growth"));
-const Activity = lazy(() => import("./pages/Activity"));
 const Timeline = lazy(() => import("./pages/Timeline"));
-const WellbeingDimensionDetail = lazy(() => import("./pages/WellbeingDimensionDetail"));
 const WellbeingAreaDetail = lazy(() => import("./pages/WellbeingAreaDetail"));
 const Insights = lazy(() => import("./pages/Insights"));
 const SupportPage = lazy(() => import("./pages/Support"));
@@ -261,14 +258,13 @@ const router = createBrowserRouter(
         { path: "/history", element: <History /> },
         { path: "/journal", element: <Navigate to="/history" replace /> },
         { path: "/sprint", element: <StabilitySprint /> },
-        { path: "/growth", element: <Growth /> },
+        { path: "/growth", element: <Navigate to="/progress" replace /> },
         { path: "/reflections", element: <Navigate to="/history?tab=checkins" replace /> },
-        { path: "/activity", element: <Activity /> },
+        { path: "/activity", element: <Navigate to="/history" replace /> },
         { path: "/progress", element: <Progress /> },
         { path: "/progress/area/:key", element: <WellbeingAreaDetail /> },
         { path: "/insights", element: <Insights /> },
         { path: "/timeline", element: <Timeline /> },
-        { path: "/wellbeing/:dimension", element: <WellbeingDimensionDetail /> },
         { path: "/unsubscribe", element: <Unsubscribe /> },
         { path: "/email-unsubscribe", element: <EmailUnsubscribe /> },
         { path: "/terms", element: <Terms /> },

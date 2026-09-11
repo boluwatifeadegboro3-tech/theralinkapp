@@ -22,7 +22,7 @@ const ROUTE_PATTERNS: string[] = [
   '/therapist-pending', '/enterprise', '/enterprise/setup',
   '/assessment', '/assessment/:type', '/guide', '/tools', '/privacy-policy',
   '/history', '/journal', '/sprint', '/growth', '/reflections', '/activity',
-  '/progress', '/timeline', '/wellbeing/:dimension', '/unsubscribe',
+  '/progress', '/timeline', '/unsubscribe',
   '/email-unsubscribe', '/terms', '/my-therapist', '/journal/new', '/contact',
   '/join/:token', '/join-therapist', '/invite/:token', '/invitations',
   '/dpa', '/safeguarding', '/therapist-agreement', '/acceptable-use',
@@ -45,6 +45,8 @@ const REWRITES: Record<string, string> = {
   '/therapeutic-tools': '/tools',
   '/reflections': '/history?tab=checkins',
   '/journey': '/progress',
+  '/growth': '/progress',
+  '/activity': '/history',
 };
 
 function pathMatches(pattern: string, path: string): boolean {

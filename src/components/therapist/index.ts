@@ -52,7 +52,6 @@ export { TodaysAppointments } from './TodaysAppointments';
 export { OnYourRadar } from './OnYourRadar';
 
 // New command center components
-export { TodaysFocusPanel } from './TodaysFocusPanel';
 export { BetweenSessionActivity } from './BetweenSessionActivity';
 export { TherapistTaskManager } from './TherapistTaskManager';
 export { TherapistAdminView } from './TherapistAdminView';

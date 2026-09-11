@@ -25,6 +25,7 @@ import { ChatWindow, ScheduleVideoModal, VideoSessionCard } from '@/components/c
 import { VideoSession, useVideoSessions } from '@/hooks/useVideoSessions';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
 import { humanizeValue } from '@/lib/humanLabels';
+import { normaliseLifeExperiences, getItemLabel } from '@/lib/lifeExperiences';
 
 interface ClientProfile {
   id?: string;
@@ -36,6 +37,9 @@ interface ClientProfile {
   coping_patterns?: string[] | null;
   country?: string | null;
   is_external?: boolean;
+  life_experiences?: unknown;
+  custom_focus_areas?: string[] | null;
+  focus_areas_updated_at?: string | null;
 }
 
 interface CheckIn {
@@ -45,6 +49,14 @@ interface CheckIn {
   created_at: string;
   reflection_text: string | null;
   feeling_tags: string[] | null;
+}
+
+interface ActionCompletionRow {
+  id: string;
+  action_title: string;
+  focus_area: string | null;
+  completed_at: string;
+  found_helpful: boolean | null;
 }
 
 interface Assignment {
@@ -295,6 +307,7 @@ export default function TherapistClient() {
 
   const [client, setClient] = useState<ClientProfile | null>(null);
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
+  const [actionCompletions, setActionCompletions] = useState<ActionCompletionRow[]>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [theraInsights, setTheraInsights] = useState<Array<{ id: string; title: string; description: string | null; created_at: string }>>([]);
   const [trackProgress, setTrackProgress] = useState<TrackProgress[]>([]);
@@ -416,6 +429,17 @@ export default function TherapistClient() {
     if (checkInData) {
       setCheckIns(checkInData);
     }
+
+    // Recent completed actions and what tended to help — RLS already scopes
+    // this to active therapist-client connections (no separate share flag,
+    // same as the other newer between-session tables like pulse_responses).
+    const { data: actionData } = await supabase
+      .from('action_completions' as any)
+      .select('id, action_title, focus_area, completed_at, found_helpful')
+      .eq('user_id', clientId)
+      .order('completed_at', { ascending: false })
+      .limit(10);
+    setActionCompletions(((actionData as any) ?? []) as ActionCompletionRow[]);
 
     // Fetch recent Thera insights for this client
     const { data: insightsData } = await supabase
@@ -785,7 +809,7 @@ export default function TherapistClient() {
           {/* Overview Tab */}
           <TabsContent value="overview" className="space-y-6">
             {/* Signals-first: clinical read + Thera noticed at the top */}
-            <ClientOverviewInsights checkIns={checkIns as any} />
+            {clientId && <ClientOverviewInsights clientId={clientId} />}
 
             {theraInsights.length > 0 && (
               <Card className="border-primary/20">
@@ -862,6 +886,40 @@ export default function TherapistClient() {
               </Card>
             )}
 
+            {/* Focus Areas — the client's live, currently-selected focus, not a
+                one-time signup snapshot. */}
+            {(() => {
+              const grouped = normaliseLifeExperiences(client.life_experiences);
+              const focusLabels = [
+                ...grouped.flatMap((g) => g.items.map((id) => getItemLabel(g.group, id))),
+                ...(client.custom_focus_areas ?? []),
+              ];
+              if (focusLabels.length === 0) return null;
+              return (
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Target className="h-5 w-5" />
+                      Focus Areas
+                    </CardTitle>
+                    <CardDescription>
+                      What your client has currently marked as their focus
+                      {client.focus_areas_updated_at
+                        ? ` — updated ${format(new Date(client.focus_areas_updated_at), 'MMM d, yyyy')}`
+                        : ''}.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="flex flex-wrap gap-2">
+                      {focusLabels.map((label, i) => (
+                        <Badge key={i} variant="secondary">{label}</Badge>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })()}
+
             {/* Support Goals */}
             {client.support_goals && client.support_goals.length > 0 && (
               <Card>
@@ -870,6 +928,7 @@ export default function TherapistClient() {
                     <Target className="h-5 w-5" />
                     Client Goals
                   </CardTitle>
+                  <CardDescription>Set once at signup — may not reflect their current focus.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
@@ -877,6 +936,35 @@ export default function TherapistClient() {
                       <Badge key={i} variant="secondary">{humanizeValue(goal)}</Badge>
                     ))}
                   </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Recent actions & what's helped */}
+            {actionCompletions.length > 0 && (
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <CheckCircle2 className="h-5 w-5" />
+                    Recent actions
+                  </CardTitle>
+                  <CardDescription>What they've done between sessions, and whether it helped.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-2.5">
+                    {actionCompletions.map((a) => (
+                      <li key={a.id} className="flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium truncate">{a.action_title}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {format(new Date(a.completed_at), 'MMM d')}{a.focus_area ? ` · ${a.focus_area}` : ''}
+                          </p>
+                        </div>
+                        {a.found_helpful === true && <Badge variant="secondary" className="shrink-0">Helped</Badge>}
+                        {a.found_helpful === false && <Badge variant="outline" className="shrink-0">Didn't help</Badge>}
+                      </li>
+                    ))}
+                  </ul>
                 </CardContent>
               </Card>
             )}

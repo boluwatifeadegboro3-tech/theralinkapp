@@ -504,11 +504,22 @@ export default function TherapistProfilePage() {
                 ) : null}
                 {t.response_time_hours ? (
                   <div><span className="text-muted-foreground">Response time</span><div className="font-medium"><ResponseTimeText hours={t.response_time_hours} /></div></div>
+                ) : t.avg_response_time_label ? (
+                  <div><span className="text-muted-foreground">Response time</span><div className="font-medium">{t.avg_response_time_label}</div></div>
+                ) : null}
+                {t.sliding_scale ? (
+                  <div><span className="text-muted-foreground">Sliding scale</span><div className="font-medium">Available on request</div></div>
                 ) : null}
                 {languages.length > 0 ? (
                   <div><span className="text-muted-foreground">Languages</span><div className="font-medium">{languages.join(', ')}</div></div>
                 ) : null}
               </div>
+
+              {t.accessibility_notes && (
+                <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed pt-1">
+                  <span className="font-medium text-foreground">Accessibility: </span>{t.accessibility_notes}
+                </p>
+              )}
 
               {t.therapist_fees_note && (
                 <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed pt-1">

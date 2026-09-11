@@ -367,6 +367,32 @@ export default function CheckInFlow() {
   const [flowPath, setFlowPath] = useState<StepIdx[] | null>(null);
   const [existingRowId, setExistingRowId] = useState<string | null>(entryId);
 
+  // No explicit resume/entry link, but a check-in already exists for today
+  // (e.g. a quick check-in logged earlier, or the user simply came back to
+  // /check-in without a saved draft): treat this as continuing today's entry
+  // instead of silently creating a second row. Covers every way into this
+  // page, not just the ones that remember to pass ?entry=<id>.
+  useEffect(() => {
+    if (resumeId || entryId || !user) return;
+    let cancelled = false;
+    (async () => {
+      const start = new Date();
+      start.setHours(0, 0, 0, 0);
+      const { data } = await supabase
+        .from('check_ins')
+        .select('id')
+        .eq('user_id', user.id)
+        .eq('entry_type', 'check_in')
+        .gte('created_at', start.toISOString())
+        .order('created_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
+      if (!cancelled && data?.id) setExistingRowId(data.id);
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id, resumeId, entryId]);
+
   // Step 3
   const [zones, setZones] = useState<string[]>([]);
   // Step 4
@@ -375,6 +401,9 @@ export default function CheckInFlow() {
   const [reflection, setReflection] = useState<string>('');
   const [reflectionLoading, setReflectionLoading] = useState(false);
   const [savedRowId, setSavedRowId] = useState<string | null>(null);
+  // True when a ?resume=<id> link points at a check-in that no longer
+  // exists or isn't ours — shows an explicit way out instead of a blank Step 5.
+  const [resumeNotFound, setResumeNotFound] = useState(false);
   // "How do you feel now?" after an action — feeds wellbeing data.
   const [actionFeedback, setActionFeedback] = useState<string | null>(null);
   const recordActionFeedback = async (value: string) => {
@@ -646,7 +675,11 @@ export default function CheckInFlow() {
         .eq('id', resumeId)
         .eq('user_id', user.id)
         .maybeSingle();
-      if (cancelled || error || !data) return;
+      if (cancelled) return;
+      if (error || !data) {
+        setResumeNotFound(true);
+        return;
+      }
       setSavedRowId(data.id);
       const ns: any = (data as any).next_steps;
       if (ns?.steps?.length) setNextPlan(ns as NextStepsPlan);
@@ -666,6 +699,10 @@ export default function CheckInFlow() {
 
   const generateReflection = async (rowId: string | null) => {
     setReflectionLoading(true);
+    // The reflection screen waits on this call before feeling "done" — never
+    // let it hang forever if the edge function or network stalls.
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12_000);
     try {
       const { data, error } = await supabase.functions.invoke('reflect-on-checkin', {
         body: {
@@ -677,6 +714,7 @@ export default function CheckInFlow() {
           time_band: band,
           life_context: lifeContext.slice(0, 6),
         },
+        signal: controller.signal,
       });
       if (!error && (data as any)?.reflection) {
         const r = cleanAiText((data as any).reflection);
@@ -690,6 +728,7 @@ export default function CheckInFlow() {
     } catch {
       setReflection(fallbackReflection());
     } finally {
+      clearTimeout(timeout);
       setReflectionLoading(false);
     }
   };
@@ -878,7 +917,28 @@ export default function CheckInFlow() {
                   onContinue={() => void advance()}
                 />
               )}
-              {stepIdx === 4 && (
+              {stepIdx === 4 && resumeNotFound && (
+                <div className="space-y-6 text-center py-10">
+                  <h1
+                    className="italic px-2"
+                    style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 22, lineHeight: 1.35 }}
+                  >
+                    This check-in couldn't be found
+                  </h1>
+                  <p className="text-[14px]" style={{ color: INK_SOFT }}>
+                    The link may be out of date, or it belongs to a different check-in. Nothing was lost — you can start a fresh one.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => navigate('/check-in')}
+                    className="rounded-full px-6 py-3 text-[14px] font-medium"
+                    style={{ background: FOREST, color: '#fff' }}
+                  >
+                    Start a new check-in
+                  </button>
+                </div>
+              )}
+              {stepIdx === 4 && !resumeNotFound && (
                 <Step5
                   reflection={reflection}
                   loading={reflectionLoading}
@@ -1074,7 +1134,7 @@ function StepFollowUp({ duration, setDuration, manageability, setManageability, 
       <OptionList options={DURATION_OPTIONS} value={duration} onPick={setDuration} />
       <p className="text-[14px] mt-7 mb-2.5" style={{ color: INK }}>And how manageable does it feel?</p>
       <OptionList options={MANAGEABILITY_OPTIONS} value={manageability} onPick={setManageability} />
-      <ContinueButton onClick={onContinue} />
+      <ContinueButton onClick={onContinue} disabled={!duration || !manageability} />
     </div>
   );
 }
@@ -1142,7 +1202,7 @@ function StepWhatHelps({ selected, onToggle, custom, setCustom, onContinue }: {
         setCustom={setCustom}
         placeholder="Something else that would help…"
       />
-      <ContinueButton onClick={onContinue} />
+      <ContinueButton onClick={onContinue} disabled={selected.length === 0 && custom.trim().length === 0} />
     </div>
   );
 }
@@ -1172,7 +1232,7 @@ function StepContext({ positive, selected, onToggle, custom, setCustom, onContin
         setCustom={setCustom}
         placeholder="In your own words…"
       />
-      <ContinueButton onClick={onContinue} />
+      <ContinueButton onClick={onContinue} disabled={selected.length === 0 && custom.trim().length === 0} />
     </div>
   );
 }
@@ -1183,34 +1243,39 @@ function Header({ stepIdx, path, onExit, onBack }: { stepIdx: number; path?: num
   const dots = path && path.length ? path : [0, 1, 2, 3, 4];
   return (
     <header className="w-full px-5 pt-5 pb-3">
-      <div className="flex items-center justify-between">
-      <button
-        onClick={onBack}
-        aria-label={stepIdx === 0 ? 'Close check in' : 'Previous step'}
-        className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-black/5 tap-press"
-        style={{ color: FOREST_DEEP }}
-      >
-        <ArrowLeft className="w-5 h-5" />
-      </button>
-      <div className="flex items-center gap-2">
-        {dots.map((i) => (
-          <span
-            key={i}
-            className="w-2 h-2 rounded-full transition-colors"
-            style={{ background: i === stepIdx ? SAGE : CREAM_DEEP }}
-          />
-        ))}
-      </div>
+      {/* On the result screen, "Done for today" is the one exit that
+          matters — back/X and step dots are dropped so it stays the single,
+          prominent way out rather than competing with nav chrome. */}
+      {stepIdx !== 4 && (
+        <div className="flex items-center justify-between">
+        <button
+          onClick={onBack}
+          aria-label={stepIdx === 0 ? 'Close check in' : 'Previous step'}
+          className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-black/5 tap-press"
+          style={{ color: FOREST_DEEP }}
+        >
+          <ArrowLeft className="w-5 h-5" />
+        </button>
+        <div className="flex items-center gap-2">
+          {dots.map((i) => (
+            <span
+              key={i}
+              className="w-2 h-2 rounded-full transition-colors"
+              style={{ background: i === stepIdx ? SAGE : CREAM_DEEP }}
+            />
+          ))}
+        </div>
 
-      <button
-        onClick={onExit}
-        aria-label="Close check in"
-        className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-black/5 tap-press"
-        style={{ color: FOREST_DEEP }}
-      >
-        <X className="w-5 h-5" />
-      </button>
-      </div>
+        <button
+          onClick={onExit}
+          aria-label="Close check in"
+          className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-black/5 tap-press"
+          style={{ color: FOREST_DEEP }}
+        >
+          <X className="w-5 h-5" />
+        </button>
+        </div>
+      )}
       <div className="w-full flex justify-center pt-2">
         <CrisisSupportLink />
       </div>
