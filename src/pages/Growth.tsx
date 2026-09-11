@@ -173,6 +173,7 @@ export default function Growth() {
   const { data, isLoading } = useJourneyData();
   const { data: patterns } = useActionPatterns();
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [numbersOpen, setNumbersOpen] = useState(false);
 
   // "Something worth noticing" blends the check-in-level patterns already
   // computed by useJourneyData with the action-completion patterns (what
@@ -198,15 +199,16 @@ export default function Growth() {
 
   const firstCheckInLabel = data?.firstCheckInAt ? format(new Date(data.firstCheckInAt), 'MMMM') : null;
 
-  // Support is keyed off the current wellbeing score, so it either steadies,
-  // targets the weakest areas, or helps hold a good place.
-  const wbScore = data?.wellbeingScore ?? 0;
+  // Support copy is derived from the same trend verdict shown in the
+  // headline card above, not a separate hidden score — the two could
+  // otherwise disagree (a positive trend verdict next to "urgent help"
+  // copy keyed off a still-low absolute level the page never shows).
   const supportDesc = !data?.hasEnough
     ? 'Steps for right now, and urgent help.'
-    : wbScore < 40
+    : verdict === 'harder'
       ? 'Steadying steps for right now, and urgent help.'
-      : wbScore < 70
-        ? 'Targeted steps for the areas dragging your score.'
+      : verdict === 'same'
+        ? 'Targeted steps for what still feels hard.'
         : 'Ways to hold onto where you are.';
 
 
@@ -266,18 +268,61 @@ export default function Growth() {
                 </div>
 
                 <MoodSignalCard daily={data.daily} />
+
+                {data.becoming.length > 0 && (
+                  <div className="rounded-2xl p-5" style={CARD}>
+                    <p className="text-[11px] font-semibold uppercase tracking-wider mb-2.5" style={{ color: MUTED }}>
+                      Who you're becoming
+                    </p>
+                    <ul className="space-y-1.5">
+                      {data.becoming.map((line) => (
+                        <li key={line} className="text-[13.5px] leading-snug flex items-start gap-2" style={{ color: INK }}>
+                          <span className="mt-1.5 h-1 w-1 rounded-full shrink-0" style={{ background: FOREST_DEEP }} />
+                          {line}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
               </section>
 
               {/* 2. What's changing */}
               {movers.length > 0 && (
                 <section className="space-y-3 pt-4">
                   <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>What's changing</p>
-                  <div className="rounded-2xl p-5" style={CARD}>
-                    <div className="-mt-2.5">
+                  <div className="rounded-2xl overflow-hidden" style={CARD}>
+                    <div className="p-5 -mb-2.5">
                       {movers.map((t) => (
                         <MoverRow key={t.key} t={t} />
                       ))}
                     </div>
+                    {data.comparisons.some((c) => c.then !== null && c.now !== null) && (
+                      <div className="border-t" style={{ borderColor: '#ece9e0' }}>
+                        <button
+                          type="button"
+                          onClick={() => setNumbersOpen((o) => !o)}
+                          className="w-full flex items-center justify-between px-5 py-3 text-left"
+                          aria-expanded={numbersOpen}
+                        >
+                          <span className="text-[12.5px] font-medium" style={{ color: INK }}>See the numbers</span>
+                          <ChevronDown
+                            className="h-4 w-4 transition-transform"
+                            style={{ color: MUTED, transform: numbersOpen ? 'rotate(180deg)' : 'none' }}
+                          />
+                        </button>
+                        {numbersOpen && (
+                          <ul className="px-5 pb-4 space-y-2">
+                            {data.comparisons
+                              .filter((c) => c.then !== null && c.now !== null)
+                              .map((c) => (
+                                <li key={c.key} className="text-[13px] leading-snug" style={{ color: INK_SOFT }}>
+                                  {c.sentence}
+                                </li>
+                              ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </section>
               )}

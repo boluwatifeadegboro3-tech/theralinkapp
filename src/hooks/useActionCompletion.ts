@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
@@ -27,10 +28,12 @@ export interface LogOutcomeInput {
  * any after-rating without asking the user to rate themselves twice.
  */
 function wellbeingFromCheckIn(moodInt: number | null | undefined, stressInt: number | null | undefined): number | null {
-  if (moodInt == null && stressInt == null) return null;
-  const moodPart = moodInt ?? 5;
-  const stressPart = stressInt != null ? 10 - stressInt : 5;
-  return Math.max(1, Math.min(5, Math.round(((moodPart + stressPart) / 2 / 10) * 5)));
+  // Only compute a value when both signals are real — defaulting a missing
+  // one to a neutral midpoint would fabricate a fake baseline that dilutes
+  // the before/after lift calculation in useActionPatterns instead of
+  // correctly excluding the row.
+  if (moodInt == null || stressInt == null) return null;
+  return Math.max(1, Math.min(5, Math.round(((moodInt + (10 - stressInt)) / 2 / 10) * 5)));
 }
 
 /**
@@ -80,6 +83,10 @@ export function useActionCompletion() {
 
       if (error) {
         console.warn('[useActionCompletion] logCompletion failed', error);
+        // Best-effort background write — never block the action the user
+        // just completed, but a silent-forever failure is how this table
+        // goes quietly empty, so surface it.
+        toast.error("That didn't save to your wellbeing history — your progress on this action is still recorded.");
         return null;
       }
       return (data as any)?.id ?? null;
@@ -100,36 +107,11 @@ export function useActionCompletion() {
       .from('action_completions' as any)
       .update(patch as any)
       .eq('id', completionId);
-    if (error) console.warn('[useActionCompletion] logOutcome failed', error);
+    if (error) {
+      console.warn('[useActionCompletion] logOutcome failed', error);
+      toast.error("That feedback didn't save — please try again.");
+    }
   }, []);
 
-  /**
-   * Some surfaces (Today's Focus) ask "how did that feel?" once for the
-   * whole day's plan rather than per action. This applies that single answer
-   * to every completion logged today for the given source.
-   */
-  const logOutcomeForToday = useCallback(
-    async (actionSource: ActionSource, outcome: LogOutcomeInput) => {
-      if (!user?.id) return;
-      const patch: Record<string, unknown> = {};
-      if (outcome.foundHelpful !== undefined) patch.found_helpful = outcome.foundHelpful;
-      if (outcome.emotionalStateAfter) patch.emotional_state_after = outcome.emotionalStateAfter;
-      if (outcome.wellbeingAfter !== undefined) patch.wellbeing_after = outcome.wellbeingAfter;
-      if (Object.keys(patch).length === 0) return;
-
-      const startOfDay = new Date();
-      startOfDay.setHours(0, 0, 0, 0);
-
-      const { error } = await supabase
-        .from('action_completions' as any)
-        .update(patch as any)
-        .eq('user_id', user.id)
-        .eq('action_source', actionSource)
-        .gte('completed_at', startOfDay.toISOString());
-      if (error) console.warn('[useActionCompletion] logOutcomeForToday failed', error);
-    },
-    [user?.id],
-  );
-
-  return { logCompletion, logOutcome, logOutcomeForToday };
+  return { logCompletion, logOutcome };
 }

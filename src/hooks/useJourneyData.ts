@@ -59,29 +59,11 @@ export interface NoticeItem {
   basis: string;
 }
 
-export interface YearReport {
-  daysShownUp: number;
-  reflections: number;
-  hardMoments: number;
-  tools: number;
-  moodChange: number | null;
-  milestones: number;
-}
-
 /** One point per day, used by the range chart. */
 export interface DailyPoint {
   date: string; // yyyy-MM-dd
   mood: number | null;
   stress: number | null;
-}
-
-/** A labelled snapshot of a period, used by the Compare block. */
-export interface SnapshotItem {
-  key: string;
-  label: string;
-  mood: number | null;
-  stress: number | null;
-  checkIns: number;
 }
 
 export interface TrackProgressItem {
@@ -118,7 +100,14 @@ const DIM_LABELS: Record<string, string> = {
   reflection_consistency: 'Reflection',
 };
 
-const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+// Filters out null/undefined before averaging — a check-in with an
+// unanswered mood/stress rating must be excluded, not silently coerced to 0
+// and dragged into the sum (which is exactly what `null` does in JS numeric
+// addition).
+const avg = (xs: (number | null | undefined)[]) => {
+  const nums = xs.filter((v): v is number => v != null);
+  return nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : null;
+};
 const pct = (from: number | null, to: number | null) => {
   if (from === null || to === null || from === 0) return null;
   return Math.round(((to - from) / from) * 100);
@@ -257,57 +246,12 @@ export function useJourneyData() {
       const hasEnough = checkIns.length >= 4 && baseline.length >= 2 && recent.length >= 1;
 
 
-      // Wellbeing score out of 100.
-      const scoreFor = (mood: number | null, stress: number | null, days: number, support: number) => {
-        const moodPart = mood !== null ? (mood / 10) * 45 : 0;
-        const stressPart = stress !== null ? ((10 - stress) / 10) * 30 : 0;
-        const consistencyPart = Math.min(1, days / 20) * 15;
-        return Math.round(clamp(moodPart + stressPart + consistencyPart + support));
-      };
       const dayKeySet = (rows: any[]) =>
         new Set(rows.map((c) => format(new Date(c.created_at), 'yyyy-MM-dd'))).size;
 
       const consistencyDays = dayKeySet(
         checkIns.filter((c) => new Date(c.created_at) >= subDays(new Date(), 30)),
       );
-      const supportPart =
-        Math.min(1, (tools.length + reflections.length) / 20) * 7 + (link ? 3 : 0);
-      const wellbeingScore = scoreFor(nowMood, nowStress, consistencyDays, supportPart);
-      const startScore = scoreFor(baseMood, baseStress, dayKeySet(baseline), 0);
-
-      // Last month window (30 to 60 days ago) for a second comparison.
-      const prevMonthRows = checkIns.filter((c) => {
-        const d = new Date(c.created_at);
-        return d >= subDays(new Date(), 60) && d < subDays(new Date(), 30);
-      });
-      const prevMonthScore = prevMonthRows.length
-        ? scoreFor(
-            avg(prevMonthRows.map((c) => c.mood_int)),
-            avg(prevMonthRows.map((c) => c.stress_int)),
-            dayKeySet(prevMonthRows),
-            0,
-          )
-        : null;
-
-      const scoreSinceJoin = hasEnough && startScore > 0 ? wellbeingScore - startScore : null;
-      const scoreVsLastMonth = prevMonthScore !== null ? wellbeingScore - prevMonthScore : null;
-      const overallChange =
-        hasEnough && startScore > 0
-          ? Math.round(((wellbeingScore - startScore) / startScore) * 100)
-          : null;
-
-      let scoreMessage = 'Your score starts building after your first check-in.';
-      if (hasAnyCheckIn && !hasEnough) {
-        scoreMessage = 'Early days. Keep checking in and this will start showing movement.';
-      } else if (scoreSinceJoin !== null && scoreSinceJoin > 1) {
-        scoreMessage = `+${scoreSinceJoin} since your first check-ins. You're moving in the right direction.`;
-      } else if (scoreSinceJoin !== null && scoreSinceJoin < -1) {
-        scoreMessage = `${scoreSinceJoin} since your first check-ins. Heavier stretches happen, and noticing them is the useful part.`;
-      } else if (scoreVsLastMonth !== null && scoreVsLastMonth > 1) {
-        scoreMessage = `Higher than last month, by ${scoreVsLastMonth} points.`;
-      } else if (hasEnough) {
-        scoreMessage = 'Holding close to where you started. Steady is its own kind of progress.';
-      }
 
       // Trends
       const trends: TrendItem[] = [];
@@ -714,26 +658,6 @@ export function useJourneyData() {
         });
       }
 
-      // The single standout insight at the top of the page.
-      let headline: string;
-      if (!hasAnyCheckIn) {
-        headline = 'Your journey starts with your first check-in. Everything here builds from there.';
-      } else if (weekStreak >= 4) {
-        headline = `You've checked in ${weekStreak} weeks in a row.`;
-      } else if (baseStress !== null && nowStress !== null && baseStress - nowStress >= 0.5) {
-        headline = `Your stress is down ${Math.round(((baseStress - nowStress) / baseStress) * 100)}% since your first check-ins.`;
-      } else if (recoveryFaster !== null && recoveryFaster > 10) {
-        headline = `You're settling after hard moments about ${recoveryFaster}% faster than when you started.`;
-      } else if (baseMood !== null && nowMood !== null && nowMood - baseMood >= 0.5) {
-        headline = `Your average day has lifted from ${baseMood.toFixed(1)} to ${nowMood.toFixed(1)} out of 10.`;
-      } else if (longestRun >= 7) {
-        headline = `You've shown up ${longestRun} days in a row at your most consistent.`;
-      } else if (tools.length >= 5) {
-        headline = `${tools.length} moments you chose to look after yourself.`;
-      } else {
-        headline = `${checkIns.length} check-in${checkIns.length === 1 ? '' : 's'} in. Your story is starting to take shape.`;
-      }
-
       // ---- Daily series (one point per day) for the range chart ----
       const dailyMap = new Map<string, { mood: number[]; stress: number[] }>();
       for (const c of checkIns) {
@@ -746,26 +670,6 @@ export function useJourneyData() {
       const daily: DailyPoint[] = [...dailyMap.entries()]
         .sort((a, b) => (a[0] < b[0] ? -1 : 1))
         .map(([date, v]) => ({ date, mood: avg(v.mood), stress: avg(v.stress) }));
-
-      // ---- Compare snapshots ----
-      const windowRows = (fromDaysAgo: number, toDaysAgo: number) =>
-        checkIns.filter((c) => {
-          const d = new Date(c.created_at);
-          return d >= subDays(new Date(), fromDaysAgo) && d < subDays(new Date(), toDaysAgo);
-        });
-      const snapshotFor = (key: string, label: string, rows: any[]): SnapshotItem => ({
-        key,
-        label,
-        mood: avg(rows.map((c) => c.mood_int)),
-        stress: avg(rows.map((c) => c.stress_int)),
-        checkIns: rows.length,
-      });
-      const snapshots: SnapshotItem[] = [
-        snapshotFor('joined', 'When you joined', baseline),
-        snapshotFor('six-months', '6 months ago', windowRows(195, 165)),
-        snapshotFor('last-month', 'Last month', windowRows(37, 7)),
-        snapshotFor('now', 'Now', windowRows(7, -1)),
-      ];
 
       // ---- Track progress ----
       const totalsByTrack = new Map<string, number>();
@@ -826,32 +730,12 @@ export function useJourneyData() {
       }
 
 
-      const yearReport: YearReport | null =
-        daysSinceJoin >= 365
-          ? {
-              daysShownUp: dayKeys.length,
-              reflections: reflections.length,
-              hardMoments: spirals.length,
-              tools: tools.length,
-              moodChange:
-                baseMood !== null && nowMood !== null ? Number((nowMood - baseMood).toFixed(1)) : null,
-              milestones: milestones.filter((m) => m.earned).length,
-            }
-          : null;
-
       return {
         joinedAt,
         firstCheckInAt: hasAnyCheckIn ? firstCheckInAt.toISOString() : null,
         daysSinceJoin,
         hasEnough,
         hasAnyCheckIn,
-        headline,
-        wellbeingScore,
-        startScore,
-        scoreSinceJoin,
-        scoreVsLastMonth,
-        scoreMessage,
-        overallChange,
         nowMood,
         baseMood,
         nowStress,
@@ -870,20 +754,10 @@ export function useJourneyData() {
         comparisons,
         becoming,
         notices,
-        yearReport,
         daily,
-        snapshots,
         trackProgress,
         wins,
         therapistLinkId: link?.id ?? null,
-
-        totals: {
-          checkIns: checkIns.length,
-          reflections: reflections.length,
-          tools: tools.length,
-          days: daysSinceJoin,
-          activeDays: dayKeys.length,
-        },
       };
     },
   });
