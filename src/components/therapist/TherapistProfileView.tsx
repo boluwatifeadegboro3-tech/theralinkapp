@@ -92,6 +92,7 @@ export function TherapistProfileView({ activeClients = [] }: { activeClients?: C
   const saveIdentity = () =>
     saveSection('Public identity', {
       nickname: profile.nickname ?? null,
+      professional_title: profile.professional_title?.trim() || null,
       pronouns: profile.pronouns ?? null,
       therapist_bio: profile.therapist_bio ?? null,
       welcome_message: profile.welcome_message ?? null,
@@ -171,6 +172,17 @@ export function TherapistProfileView({ activeClients = [] }: { activeClients?: C
               <Label className="text-xs">Pronouns</Label>
               <Input value={profile.pronouns || ''} onChange={(e) => set('pronouns', e.target.value)} placeholder="she/her" />
             </div>
+          </div>
+          <div className="space-y-1.5">
+            <Label className="text-xs">Professional title</Label>
+            <Input
+              value={profile.professional_title || ''}
+              onChange={(e) => set('professional_title', e.target.value)}
+              placeholder="e.g. Counsellor, Psychotherapist, Dr"
+            />
+            <p className="text-[11px] text-muted-foreground">
+              Used in greetings and on your profile. Leave blank to show your name on its own.
+            </p>
           </div>
           <div className="space-y-1.5">
             <Label className="text-xs">Welcome message</Label>
