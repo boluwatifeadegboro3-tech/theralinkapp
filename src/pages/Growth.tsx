@@ -1,16 +1,16 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { format } from 'date-fns';
-import { ArrowDownRight, ArrowUpRight, Minus, Lock, Sparkles, ChevronDown, Lightbulb, Target, LifeBuoy, NotebookPen } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Minus, Lock, Sparkles, ChevronDown, Lightbulb, Target, LifeBuoy, NotebookPen, Eye, ThumbsUp } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useJourneyData, type TrendItem } from '@/hooks/useJourneyData';
+import { useJourneyData, type TrendItem, type DailyPoint, type NoticeItem } from '@/hooks/useJourneyData';
+import { useActionPatterns, type ActionPatternNotice } from '@/hooks/useActionPatterns';
 import { WellbeingWheel } from '@/components/growth/WellbeingWheel';
 import { JourneyMonths } from '@/components/growth/JourneyMonths';
 import { WellbeingAreasSection } from '@/components/progress/wellbeing/WellbeingAreasSection';
 
-import { WellbeingScoreCard } from '@/components/growth/WellbeingScoreCard';
 import { RecoveryCard } from '@/components/growth/RecoveryCard';
 import { WinsCard } from '@/components/growth/WinsCard';
 import { TrackProgressCard } from '@/components/growth/TrackProgressCard';
@@ -73,14 +73,116 @@ function MoverRow({ t }: { t: TrendItem }) {
   );
 }
 
+/**
+ * A 1-10 mood rating, one bar per day, over the last two weeks. A signal you
+ * can see move — never collapsed into a single "score".
+ */
+function MoodSignalCard({ daily }: { daily: DailyPoint[] }) {
+  const points = daily.filter((d) => d.mood !== null).slice(-14);
+  if (points.length < 3) return null;
+  return (
+    <div className="rounded-2xl p-5" style={CARD}>
+      <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
+        Mood, last two weeks
+      </p>
+      <p className="text-[12.5px] mt-1 mb-3 leading-snug" style={{ color: INK_SOFT }}>
+        One signal among several, not a score. Each bar is a day you rated your mood, 1 to 10.
+      </p>
+      <div className="flex items-end gap-1 h-14">
+        {points.map((d) => (
+          <div
+            key={d.date}
+            className="flex-1 rounded-t transition-all"
+            style={{
+              height: `${Math.max(8, ((d.mood ?? 0) / 10) * 100)}%`,
+              background: FOREST_DEEP,
+              opacity: 0.85,
+            }}
+            title={`${format(new Date(d.date), 'MMM d')}: ${d.mood}/10`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function NoticeCard({ n }: { n: NoticeItem | ActionPatternNotice }) {
+  const basis = 'basis' in n ? n.basis : '';
+  return (
+    <div className="rounded-2xl p-4" style={CARD}>
+      <div className="flex items-start gap-2.5">
+        <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full" style={{ background: '#eef6f1' }}>
+          <Eye className="h-3.5 w-3.5" style={{ color: FOREST_DEEP }} />
+        </span>
+        <div className="min-w-0">
+          <p className="text-[13.5px] font-semibold" style={{ color: INK }}>{n.title}</p>
+          <p className="text-[13px] leading-snug mt-0.5" style={{ color: INK_SOFT }}>{n.body}</p>
+          {basis && <p className="text-[11.5px] mt-1.5 italic" style={{ color: MUTED }}>{basis}</p>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** Recent completed actions with the before/after state and whether they helped — the evidence for "something worth noticing". */
+function RecentActionsCard({
+  recent,
+}: {
+  recent: { id: string; actionTitle: string; focusArea: string | null; completedAt: string; foundHelpful: boolean | null }[];
+}) {
+  if (recent.length === 0) {
+    return (
+      <p className="text-[13px] leading-relaxed" style={{ color: INK_SOFT }}>
+        Once you complete an action from Today's Focus, a moment, or a guided track, it will show up here — with
+        whether it helped.
+      </p>
+    );
+  }
+  return (
+    <ul className="space-y-2">
+      {recent.slice(0, 6).map((r) => (
+        <li key={r.id} className="flex items-center justify-between gap-3 py-2" style={{ borderTop: '1px solid #f0ece3' }}>
+          <div className="min-w-0">
+            <p className="text-[13px] font-medium truncate" style={{ color: INK }}>{r.actionTitle}</p>
+            <p className="text-[11.5px]" style={{ color: MUTED }}>
+              {format(new Date(r.completedAt), 'MMM d')}{r.focusArea ? ` · ${r.focusArea}` : ''}
+            </p>
+          </div>
+          {r.foundHelpful === true && (
+            <span className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-medium shrink-0" style={{ background: '#eef6f1', color: FOREST_DEEP }}>
+              <ThumbsUp className="h-3 w-3" /> Helped
+            </span>
+          )}
+          {r.foundHelpful === false && (
+            <span className="inline-flex items-center rounded-full px-2 py-1 text-[11px] font-medium shrink-0" style={{ background: '#fbf3f0', color: '#a8563f' }}>
+              Didn't help
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Growth() {
   usePageMeta({
-    title: 'Your Progress | Theralink',
+    title: 'Your Wellbeing | Theralink',
     description: 'Am I getting better? See where you stand and why.',
   });
 
   const { data, isLoading } = useJourneyData();
+  const { data: patterns } = useActionPatterns();
   const [detailsOpen, setDetailsOpen] = useState(false);
+
+  // "Something worth noticing" blends the check-in-level patterns already
+  // computed by useJourneyData with the action-completion patterns (what
+  // tends to help). Capped so this stays a handful of real observations,
+  // never a wall of cards.
+  const notices = useMemo(() => {
+    const fromJourney = (data?.notices ?? []).filter((n) => n.id !== 'early');
+    const fromActions = patterns?.notices ?? [];
+    return [...fromActions, ...fromJourney].slice(0, 4);
+  }, [data?.notices, patterns?.notices]);
 
   // Derive the headline verdict from the key movers people actually care
   // about (mood, stress, sleep, energy, anxiety) rather than a single score,
@@ -118,7 +220,7 @@ export default function Growth() {
         style={{ background: 'rgba(250,248,243,0.92)', borderColor: '#ece9e0' }}
       >
         <SmartBackButton label="" size="icon" ariaLabel="Back" />
-        <h1 className="font-semibold text-lg flex-1" style={{ color: INK }}>Your mental wellbeing journey</h1>
+        <h1 className="font-semibold text-lg flex-1" style={{ color: INK }}>Your Wellbeing</h1>
       </header>
 
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
@@ -163,24 +265,31 @@ export default function Growth() {
                   )}
                 </div>
 
-                <WellbeingScoreCard
-                  score={data.wellbeingScore}
-                  changeSinceJoin={data.scoreSinceJoin}
-                  message={data.scoreMessage}
-                  hasEnough={data.hasEnough}
-                />
+                <MoodSignalCard daily={data.daily} />
               </section>
 
-              {/* 2. What's moved */}
+              {/* 2. What's changing */}
               {movers.length > 0 && (
                 <section className="space-y-3 pt-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>What's moved</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>What's changing</p>
                   <div className="rounded-2xl p-5" style={CARD}>
                     <div className="-mt-2.5">
                       {movers.map((t) => (
                         <MoverRow key={t.key} t={t} />
                       ))}
                     </div>
+                  </div>
+                </section>
+              )}
+
+              {/* 2b. Something worth noticing */}
+              {notices.length > 0 && (
+                <section className="space-y-3 pt-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>Something worth noticing</p>
+                  <div className="space-y-2.5">
+                    {notices.map((n) => (
+                      <NoticeCard key={n.id} n={n} />
+                    ))}
                   </div>
                 </section>
               )}
@@ -224,6 +333,14 @@ export default function Growth() {
                       />
                       <WinsCard wins={data.wins} />
                       <TrackProgressCard tracks={data.trackProgress} />
+                    </div>
+
+                    {/* Actions and what's helped */}
+                    <div>
+                      <p className="text-[12.5px] font-medium mb-2" style={{ color: INK_SOFT }}>
+                        Actions you've taken, and what's helped
+                      </p>
+                      <RecentActionsCard recent={patterns?.recent ?? []} />
                     </div>
 
                     {/* Wellbeing wheel */}
@@ -286,9 +403,7 @@ export default function Growth() {
 
                     <ShareWithTherapistCard
                       therapistLinkId={data.therapistLinkId}
-                      summary={`${verdictCopy(verdict)}. Wellbeing score ${data.wellbeingScore}/100${
-                        data.scoreSinceJoin ? ` (${data.scoreSinceJoin > 0 ? '+' : ''}${data.scoreSinceJoin} since I joined)` : ''
-                      }. ${movers.slice(0, 3).map((m) => m.phrase).join(' ')}`}
+                      summary={`${verdictCopy(verdict)}. ${movers.slice(0, 3).map((m) => m.phrase).join(' ')}`}
                     />
 
                     <WeeklyFeedbackStrip />

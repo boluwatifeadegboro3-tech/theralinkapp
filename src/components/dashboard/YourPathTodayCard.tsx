@@ -1,5 +1,5 @@
 import { invokeFn } from "@/lib/invokeFn";
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, Check, Loader2, Sunrise, Sun, CloudSun, Moon, Pencil, MessageCircle, UserRound } from 'lucide-react';
@@ -9,6 +9,7 @@ import { useAuth } from '@/lib/auth';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { useFocusActionPlan, type FocusSlot, type FocusRecommendation } from '@/hooks/useFocusActionPlan';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
+import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { toast } from '@/hooks/use-toast';
 import { FeatureExplainer } from '@/components/layout/FeatureExplainer';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
@@ -287,6 +288,15 @@ const FEELING_OPTIONS: { key: FeelingKey; label: string }[] = [
   { key: 'not_sure', label: 'Not sure' },
 ];
 
+/** Whether the day's plan reads as helpful, for the shared action_completions record. */
+const FEELING_TO_HELPFUL: Record<FeelingKey, boolean | null> = {
+  helpful: true,
+  a_little: true,
+  no_different: null,
+  difficult: false,
+  not_sure: null,
+};
+
 /** Named slots first in time-of-day order, then extra_N slots numerically. */
 function slotRank(slot: FocusSlot): number {
   const base = SLOT_ORDER.indexOf(slot);
@@ -300,6 +310,24 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const { data: recs, loading: recsLoading, generating, complete, regeneratePlan } = useFocusActionPlan();
   const { ids: carryingIds, customEntries: carryingCustom } = useFocusAreas();
   const { therapistClientId, hasTherapist } = useLinkedTherapist();
+  const { logCompletion, logOutcomeForToday } = useActionCompletion();
+
+  // Marks the recommendation complete and, separately, records it in the
+  // shared wellbeing history (with the user's before-state pulled from their
+  // latest check-in) so the Your Wellbeing page can learn what tends to help.
+  const handleComplete = useCallback(
+    (r: FocusRecommendation) => {
+      complete(r.id);
+      void logCompletion({
+        actionTitle: r.title,
+        actionSource: 'focus_recommendation',
+        sourceId: r.id,
+        focusArea: r.concern ?? r.category ?? null,
+        route: r.route ?? null,
+      });
+    },
+    [complete, logCompletion],
+  );
 
   // When a check-in lands OR the user updates what they're carrying,
   // re-shape today's plan around the freshest signals.
@@ -536,7 +564,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                     <>
                       <button
                         type="button"
-                        onClick={() => complete(r.id)}
+                        onClick={() => handleComplete(r)}
                         className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-medium"
                         style={{ background: SAGE, color: '#fff' }}
                       >
@@ -546,7 +574,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                         <button
                           type="button"
                           onClick={() => {
-                            complete(r.id);
+                            handleComplete(r);
                             navigate(r.route!);
                           }}
                           className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-medium border"
@@ -602,7 +630,10 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                   <button
                     key={opt.key}
                     type="button"
-                    onClick={() => setFeeling(opt.key)}
+                    onClick={() => {
+                      setFeeling(opt.key);
+                      void logOutcomeForToday('focus_recommendation', { foundHelpful: FEELING_TO_HELPFUL[opt.key] });
+                    }}
                     className="rounded-full px-3.5 py-1.5 text-[12.5px] font-medium border"
                     style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
                   >

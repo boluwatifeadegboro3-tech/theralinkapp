@@ -5,6 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
+import { useActionCompletion } from '@/hooks/useActionCompletion';
 
 interface MomentReflectionProps {
   momentId: string;
@@ -133,6 +134,10 @@ const ACTION_POOLS: Record<string, NextAction[]> = {
 
 const DEFAULT_POOL: NextAction[] = ACTION_POOLS.spiralling;
 
+function momentLabel(momentId: string): string {
+  return momentId.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 /**
  * Optional reflection footer after a moment's primary tool.
  * "Better" ends the loop. "Same"/"worse" keep offering a fresh next action —
@@ -148,6 +153,7 @@ export function MomentReflection({
 }: MomentReflectionProps) {
   const { goBack } = useSmartBack('/dashboard');
   const { user } = useAuth();
+  const { logCompletion, logOutcome } = useActionCompletion();
   const [answered, setAnswered] = useState<Answer | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [offeredLabels, setOfferedLabels] = useState<string[]>([]);
@@ -174,6 +180,21 @@ export function MomentReflection({
           entry_data: { mood_after: answer, source: 'moment_reflection', round: rounds + 1 } as any,
         });
         triggerIntelligenceUpdate();
+      } catch {/* silent */}
+      try {
+        const completionId = await logCompletion({
+          actionTitle: momentLabel(momentId),
+          actionSource: 'moment',
+          sourceId: momentId,
+          focusArea: momentId,
+          route: `/moments/${momentId}`,
+        });
+        if (completionId) {
+          await logOutcome(completionId, {
+            emotionalStateAfter: [answer],
+            foundHelpful: answer === 'better' ? true : answer === 'worse' ? false : null,
+          });
+        }
       } catch {/* silent */}
     }
     if (answer !== 'better') {
