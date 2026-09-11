@@ -275,8 +275,44 @@ export default function Growth() {
                         ))}
                       </div>
                     </div>
+
+                    {/* Each part of your wellbeing */}
+                    <div>
+                      <p className="text-[12.5px] font-medium mb-2" style={{ color: INK_SOFT }}>
+                        Each part of your wellbeing
+                      </p>
+                      <WellbeingAreasSection />
+                    </div>
+
+                    <ShareWithTherapistCard
+                      therapistLinkId={data.therapistLinkId}
+                      summary={`${verdictCopy(verdict)}. Wellbeing score ${data.wellbeingScore}/100${
+                        data.scoreSinceJoin ? ` (${data.scoreSinceJoin > 0 ? '+' : ''}${data.scoreSinceJoin} since I joined)` : ''
+                      }. ${movers.slice(0, 3).map((m) => m.phrase).join(' ')}`}
+                    />
+
+                    <WeeklyFeedbackStrip />
                   </div>
                 )}
+              </div>
+              </section>
+
+              {/* Where to go next */}
+              <div className="grid grid-cols-2 gap-3 pt-2">
+                {[
+                  { href: '/insights', Icon: Lightbulb, title: 'Patterns', desc: 'What tends to show up together.' },
+                  { href: '/focus/goal', Icon: Target, title: 'Your focus', desc: 'One area, one starting point.' },
+                  { href: '/support', Icon: LifeBuoy, title: 'Support', desc: supportDesc },
+                  { href: '/check-in', Icon: NotebookPen, title: 'Check in', desc: 'Add today to your record.' },
+                ].map(({ href, Icon, title, desc }) => (
+                  <a key={href} href={href} className="block rounded-2xl p-4" style={{ ...CARD }}>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full mb-3" style={{ background: CREAM }}>
+                      <Icon className="h-4 w-4" style={{ color: FOREST_DEEP }} />
+                    </span>
+                    <p className="text-[15px] font-semibold leading-tight" style={{ color: INK }}>{title}</p>
+                    <p className="text-[13px] mt-1 leading-snug" style={{ color: INK_SOFT }}>{desc}</p>
+                  </a>
+                ))}
               </div>
             </>
           )}
