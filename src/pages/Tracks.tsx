@@ -27,6 +27,7 @@ import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
 import { useTheraMoment } from '@/components/feedback/TheraMoment';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { useActionCompletion } from '@/hooks/useActionCompletion';
 
 // Get the start of the current week (Monday)
 const getWeekStart = () => {
@@ -63,6 +64,7 @@ export default function Tracks() {
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
   const { trigger: triggerThera } = useTheraMoment();
   const { goBack } = useSmartBack('/dashboard');
+  const { logCompletion, logOutcome } = useActionCompletion();
   // True when the current track/module view was opened via a ?trackId= deep link,
   // so back should leave the page instead of showing the tracks list.
   const deepLinkedRef = useRef(false);
@@ -321,6 +323,21 @@ export default function Tracks() {
         module_id: selectedModule.id,
         response,
       });
+
+    try {
+      const completionId = await logCompletion({
+        actionTitle: selectedModule.title,
+        actionSource: 'track_module',
+        sourceId: selectedModule.id,
+        focusArea: selectedTrack?.name ?? null,
+        route: selectedTrack ? `/tracks?trackId=${selectedTrack.id}` : null,
+      });
+      if (completionId) {
+        await logOutcome(completionId, {
+          foundHelpful: response === 'yes' ? true : response === 'no' ? false : null,
+        });
+      }
+    } catch {/* silent */}
 
     if (response === 'yes' && selectedModule.minimum_viable_action) {
       await supabase
