@@ -5,7 +5,7 @@ import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { resolveFocusJourney } from '@/lib/focusJourney';
 import { loadDismissedKeys, recordDismissal } from '@/lib/dismissals';
 
-export type ChecklistKey = 'focus_today' | 'check_in' | 'tool';
+export type ChecklistKey = 'focus_today' | 'tone' | 'check_in' | 'everyday';
 
 export interface ChecklistItem {
   key: ChecklistKey;
@@ -36,8 +36,9 @@ export function useFirstDayChecklist() {
   const [loading, setLoading] = useState(true);
   const [done, setDone] = useState<Record<ChecklistKey, boolean>>({
     focus_today: false,
+    tone: false,
     check_in: false,
-    tool: false,
+    everyday: false,
   });
   const [dismissed, setDismissedState] = useState(false);
   const [celebrated, setCelebratedState] = useState(false);
