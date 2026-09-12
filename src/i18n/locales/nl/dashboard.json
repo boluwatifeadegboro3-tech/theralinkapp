@@ -416,5 +416,61 @@
   "feedback.submitted": "Your feedback has been submitted.",
   "feedback.error": "Error",
   "feedback.errorDescription": "Could not submit feedback.",
-  "feedback.shareFeedback": "Share your feedback"
+  "feedback.shareFeedback": "Share your feedback",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Welkom bij Theralink",
+      "heading": "Wat draag je <1>vandaag mee?</1>",
+      "subtitle": "Kies wat er vandaag in je opkomt. We bouwen de rest van de dag daaromheen.",
+      "chips": {
+        "anxiety": "Angst",
+        "stress": "Stress",
+        "burnout": "Burn-out",
+        "relationship": "Relatie",
+        "grief": "Verlies",
+        "work": "Werk",
+        "family": "Familie",
+        "loneliness": "Eenzaamheid",
+        "other": "Iets anders"
+      },
+      "customPlaceholder": "In je eigen woorden…",
+      "continue": "Doorgaan",
+      "saving": "Bezig met opslaan…",
+      "saveErrorTitle": "Kon niet opslaan",
+      "pleaseTryAgain": "Probeer het opnieuw."
+    },
+    "path": {
+      "eyebrow": "Jouw focus van vandaag",
+      "explainerTitle": "Jouw focus van vandaag",
+      "explainerWhat": "Jouw persoonlijke plan voor vandaag.",
+      "explainerDoes": "Een korte lijst met stappen die vorm krijgen op basis van wat je vandaag meedraagt, met echte leven en Theralink-tools.",
+      "explainerWhen": "Open het elke ochtend en vink acties af.",
+      "shaping": "Je dag wordt voorbereid…",
+      "defaultTitle": "Vandaag terug bij jezelf komen",
+      "safetyMessage": "Bedankt dat je iets zo zwaars hebt gedeeld. Vandaag draait alles om veiligheid en steun, niets anders.",
+      "carryingLabel": "Je draagt mee",
+      "progressLabel": "Voortgang",
+      "actionsLabel": "acties",
+      "completedCopy": "Je hebt het plan van vandaag afgerond. Tot morgen.",
+      "done": "Klaar",
+      "open": "Openen",
+      "completed": "Voltooid",
+      "didThatHelp": "Heeft dat geholpen?",
+      "yes": "Ja",
+      "notReally": "Niet echt",
+      "helpedSuffix": " · hielp",
+      "notedSuffix": " · genoteerd",
+      "doneForToday": "Klaar voor vandaag.",
+      "whatNext": "Wat wil je nu doen?",
+      "continueFocus": "Doorgaan met mijn focus",
+      "shapingNewSteps": "Nieuwe stappen worden voorbereid…",
+      "getOtherRecommendations": "Andere aanbevelingen krijgen",
+      "comeBackTomorrow": "Morgen terugkomen",
+      "talkToThera": "Praat met Thera",
+      "talkToTherapist": "Praat met je therapeut",
+      "findTherapist": "Vind een therapeut",
+      "needUrgentHelp": "Dringend hulp nodig?",
+      "changeFocusAreas": "Mijn focusgebieden wijzigen"
+    }
+  }
 }

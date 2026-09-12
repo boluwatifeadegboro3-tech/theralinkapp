@@ -417,5 +417,61 @@
   "feedback.submitted": "Your feedback has been submitted.",
   "feedback.error": "Error",
   "feedback.errorDescription": "Could not submit feedback.",
-  "feedback.shareFeedback": "Share your feedback"
+  "feedback.shareFeedback": "Share your feedback",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Theralinkへようこそ",
+      "heading": "今日、何を<1>抱えていますか?</1>",
+      "subtitle": "今日気になっていることを選んでください。それを中心に今日一日を組み立てます。",
+      "chips": {
+        "anxiety": "不安",
+        "stress": "ストレス",
+        "burnout": "燃え尽き",
+        "relationship": "人間関係",
+        "grief": "悲嘆",
+        "work": "仕事",
+        "family": "家族",
+        "loneliness": "孤独",
+        "other": "その他"
+      },
+      "customPlaceholder": "自分の言葉で…",
+      "continue": "続ける",
+      "saving": "保存中…",
+      "saveErrorTitle": "保存できませんでした",
+      "pleaseTryAgain": "もう一度お試しください。"
+    },
+    "path": {
+      "eyebrow": "今日のフォーカス",
+      "explainerTitle": "今日のフォーカス",
+      "explainerWhat": "今日のためのあなた専用のプランです。",
+      "explainerDoes": "今日あなたが抱えていることに合わせて作られた、実生活とTheralinkのツールを組み合わせた短いステップのリストです。",
+      "explainerWhen": "毎朝開いて、実行したアクションにチェックを入れてください。",
+      "shaping": "今日のプランを準備しています…",
+      "defaultTitle": "今日は自分自身に戻る",
+      "safetyMessage": "こんなに重いことを共有してくださりありがとうございます。今日はただ安全とサポートのためだけです。",
+      "carryingLabel": "抱えていること",
+      "progressLabel": "進捗",
+      "actionsLabel": "件",
+      "completedCopy": "今日のプランを完了しました。また明日。",
+      "done": "完了",
+      "open": "開く",
+      "completed": "完了",
+      "didThatHelp": "それは役に立ちましたか?",
+      "yes": "はい",
+      "notReally": "あまり",
+      "helpedSuffix": "・役立った",
+      "notedSuffix": "・記録済み",
+      "doneForToday": "今日はここまで完了です。",
+      "whatNext": "次に何をしたいですか?",
+      "continueFocus": "フォーカスを続ける",
+      "shapingNewSteps": "新しいステップを準備しています…",
+      "getOtherRecommendations": "他の提案を見る",
+      "comeBackTomorrow": "明日また来る",
+      "talkToThera": "Theraと話す",
+      "talkToTherapist": "セラピストと話す",
+      "findTherapist": "セラピストを探す",
+      "needUrgentHelp": "今すぐ助けが必要ですか?",
+      "changeFocusAreas": "フォーカスエリアを変更する"
+    }
+  }
 }

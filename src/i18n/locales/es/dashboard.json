@@ -416,5 +416,61 @@
     "recommendation": "We encourage you to reach out to someone who can help right now:",
     "crisisResources": "Crisis Resources",
     "close": "I understand"
+  },
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Bienvenido a Theralink",
+      "heading": "¿Qué estás <1>cargando?</1>",
+      "subtitle": "Elige lo que tengas en mente hoy. Construiremos el resto del día alrededor de eso.",
+      "chips": {
+        "anxiety": "Ansiedad",
+        "stress": "Estrés",
+        "burnout": "Agotamiento",
+        "relationship": "Relación",
+        "grief": "Duelo",
+        "work": "Trabajo",
+        "family": "Familia",
+        "loneliness": "Soledad",
+        "other": "Algo más"
+      },
+      "customPlaceholder": "Con tus propias palabras…",
+      "continue": "Continuar",
+      "saving": "Guardando…",
+      "saveErrorTitle": "No se pudo guardar",
+      "pleaseTryAgain": "Inténtalo de nuevo."
+    },
+    "path": {
+      "eyebrow": "Tu enfoque de hoy",
+      "explainerTitle": "Tu enfoque de hoy",
+      "explainerWhat": "Tu plan personalizado para hoy.",
+      "explainerDoes": "Una breve lista de pasos formados a partir de lo que llevas hoy, mezclando la vida real y herramientas de Theralink.",
+      "explainerWhen": "Ábrelo cada mañana y marca las acciones.",
+      "shaping": "Preparando tu día…",
+      "defaultTitle": "Volviendo a ti mismo hoy",
+      "safetyMessage": "Gracias por compartir algo tan difícil. Hoy se trata de seguridad y apoyo, nada más.",
+      "carryingLabel": "Cargando",
+      "progressLabel": "Progreso",
+      "actionsLabel": "acciones",
+      "completedCopy": "Has terminado el plan de hoy. Nos vemos mañana.",
+      "done": "Hecho",
+      "open": "Abrir",
+      "completed": "Completado",
+      "didThatHelp": "¿Te ayudó eso?",
+      "yes": "Sí",
+      "notReally": "No mucho",
+      "helpedSuffix": " · ayudó",
+      "notedSuffix": " · anotado",
+      "doneForToday": "Terminado por hoy.",
+      "whatNext": "¿Qué te gustaría hacer ahora?",
+      "continueFocus": "Continuar con mi enfoque",
+      "shapingNewSteps": "Preparando nuevos pasos…",
+      "getOtherRecommendations": "Obtener otras recomendaciones",
+      "comeBackTomorrow": "Volver mañana",
+      "talkToThera": "Hablar con Thera",
+      "talkToTherapist": "Hablar con tu terapeuta",
+      "findTherapist": "Buscar un terapeuta",
+      "needUrgentHelp": "¿Necesitas ayuda urgente?",
+      "changeFocusAreas": "Cambiar mis áreas de enfoque"
+    }
   }
 }

@@ -416,5 +416,61 @@
   "feedback.submitted": "Your feedback has been submitted.",
   "feedback.error": "Error",
   "feedback.errorDescription": "Could not submit feedback.",
-  "feedback.shareFeedback": "Share your feedback"
+  "feedback.shareFeedback": "Share your feedback",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Welcome to Theralink",
+      "heading": "What are you <1>carrying?</1>",
+      "subtitle": "Pick anything that's on your mind today. We'll build the rest of the day around it.",
+      "chips": {
+        "anxiety": "Anxiety",
+        "stress": "Stress",
+        "burnout": "Burnout",
+        "relationship": "Relationship",
+        "grief": "Grief",
+        "work": "Work",
+        "family": "Family",
+        "loneliness": "Loneliness",
+        "other": "Something else"
+      },
+      "customPlaceholder": "In your own words…",
+      "continue": "Continue",
+      "saving": "Saving…",
+      "saveErrorTitle": "Couldn't save",
+      "pleaseTryAgain": "Please try again."
+    },
+    "path": {
+      "eyebrow": "Today's Focus",
+      "explainerTitle": "Today's Focus",
+      "explainerWhat": "Your personalised plan for today.",
+      "explainerDoes": "A short list of steps shaped around what you're carrying today, mixing real life and Theralink tools.",
+      "explainerWhen": "Open it each morning and tick actions off.",
+      "shaping": "Shaping today for you…",
+      "defaultTitle": "Coming back to yourself today",
+      "safetyMessage": "Thank you for sharing something this heavy. Today is about safety and support, nothing else.",
+      "carryingLabel": "Carrying",
+      "progressLabel": "Progress",
+      "actionsLabel": "actions",
+      "completedCopy": "You've done today's plan. See you tomorrow.",
+      "done": "Done",
+      "open": "Open",
+      "completed": "Completed",
+      "didThatHelp": "Did that help?",
+      "yes": "Yes",
+      "notReally": "Not really",
+      "helpedSuffix": " · helped",
+      "notedSuffix": " · noted",
+      "doneForToday": "Done for today.",
+      "whatNext": "What would you like to do next?",
+      "continueFocus": "Continue with my focus",
+      "shapingNewSteps": "Shaping new steps…",
+      "getOtherRecommendations": "Get other recommendations",
+      "comeBackTomorrow": "Come back tomorrow",
+      "talkToThera": "Talk to Thera",
+      "talkToTherapist": "Talk to your therapist",
+      "findTherapist": "Find a therapist",
+      "needUrgentHelp": "Need urgent help?",
+      "changeFocusAreas": "Change my focus areas"
+    }
+  }
 }

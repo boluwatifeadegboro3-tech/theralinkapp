@@ -416,5 +416,61 @@
   "feedback.submitted": "Your feedback has been submitted.",
   "feedback.error": "Error",
   "feedback.errorDescription": "Could not submit feedback.",
-  "feedback.shareFeedback": "Share your feedback"
+  "feedback.shareFeedback": "Share your feedback",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Theralink'e hoş geldiniz",
+      "heading": "Bugün ne <1>taşıyorsun?</1>",
+      "subtitle": "Bugün aklında olan her şeyi seç. Günün geri kalanını bunun etrafında şekillendireceğiz.",
+      "chips": {
+        "anxiety": "Kaygı",
+        "stress": "Stres",
+        "burnout": "Tükenmişlik",
+        "relationship": "İlişki",
+        "grief": "Yas",
+        "work": "İş",
+        "family": "Aile",
+        "loneliness": "Yalnızlık",
+        "other": "Başka bir şey"
+      },
+      "customPlaceholder": "Kendi sözlerinle…",
+      "continue": "Devam et",
+      "saving": "Kaydediliyor…",
+      "saveErrorTitle": "Kaydedilemedi",
+      "pleaseTryAgain": "Lütfen tekrar deneyin."
+    },
+    "path": {
+      "eyebrow": "Bugünkü odağın",
+      "explainerTitle": "Bugünkü odağın",
+      "explainerWhat": "Bugün için kişiselleştirilmiş planın.",
+      "explainerDoes": "Bugün taşıdıklarına göre şekillenen, gerçek hayatı ve Theralink araçlarını birleştiren kısa bir adım listesi.",
+      "explainerWhen": "Her sabah açıp adımları işaretle.",
+      "shaping": "Günün hazırlanıyor…",
+      "defaultTitle": "Bugün kendine dönmek",
+      "safetyMessage": "Bu kadar ağır bir şeyi paylaştığın için teşekkürler. Bugün sadece güvenlik ve destekle ilgili, başka hiçbir şeyle değil.",
+      "carryingLabel": "Taşıdıkların",
+      "progressLabel": "İlerleme",
+      "actionsLabel": "eylem",
+      "completedCopy": "Bugünkü planı tamamladın. Yarın görüşürüz.",
+      "done": "Tamamlandı",
+      "open": "Aç",
+      "completed": "Tamamlandı",
+      "didThatHelp": "Bu yardımcı oldu mu?",
+      "yes": "Evet",
+      "notReally": "Pek değil",
+      "helpedSuffix": " · yardımcı oldu",
+      "notedSuffix": " · not edildi",
+      "doneForToday": "Bugünlük tamamlandı.",
+      "whatNext": "Şimdi ne yapmak istersin?",
+      "continueFocus": "Odağıma devam et",
+      "shapingNewSteps": "Yeni adımlar hazırlanıyor…",
+      "getOtherRecommendations": "Başka öneriler al",
+      "comeBackTomorrow": "Yarın geri dön",
+      "talkToThera": "Thera ile konuş",
+      "talkToTherapist": "Terapistinle konuş",
+      "findTherapist": "Bir terapist bul",
+      "needUrgentHelp": "Acil yardıma mı ihtiyacın var?",
+      "changeFocusAreas": "Odak alanlarımı değiştir"
+    }
+  }
 }

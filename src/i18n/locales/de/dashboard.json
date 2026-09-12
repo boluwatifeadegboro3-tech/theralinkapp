@@ -417,5 +417,61 @@
   "feedback.submitting": "Submitting...",
   "feedback.submitted": "Your feedback has been submitted.",
   "feedback.error": "Error",
-  "feedback.errorDescription": "Could not submit feedback."
+  "feedback.errorDescription": "Could not submit feedback.",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Willkommen bei Theralink",
+      "heading": "Was beschäftigt <1>Sie?</1>",
+      "subtitle": "Wählen Sie aus, was Ihnen heute durch den Kopf geht. Wir gestalten den Rest des Tages darum herum.",
+      "chips": {
+        "anxiety": "Angst",
+        "stress": "Stress",
+        "burnout": "Erschöpfung",
+        "relationship": "Beziehung",
+        "grief": "Trauer",
+        "work": "Arbeit",
+        "family": "Familie",
+        "loneliness": "Einsamkeit",
+        "other": "Etwas anderes"
+      },
+      "customPlaceholder": "In Ihren eigenen Worten…",
+      "continue": "Weiter",
+      "saving": "Wird gespeichert…",
+      "saveErrorTitle": "Konnte nicht gespeichert werden",
+      "pleaseTryAgain": "Bitte versuchen Sie es erneut."
+    },
+    "path": {
+      "eyebrow": "Ihr heutiger Fokus",
+      "explainerTitle": "Ihr heutiger Fokus",
+      "explainerWhat": "Ihr persönlicher Plan für heute.",
+      "explainerDoes": "Eine kurze Liste von Schritten, geformt aus dem, was Sie heute beschäftigt, mit echtem Leben und Theralink-Werkzeugen.",
+      "explainerWhen": "Öffnen Sie es jeden Morgen und haken Sie Schritte ab.",
+      "shaping": "Ihr Tag wird vorbereitet…",
+      "defaultTitle": "Heute zu sich selbst zurückfinden",
+      "safetyMessage": "Danke, dass Sie etwas so Schweres geteilt haben. Heute geht es nur um Sicherheit und Unterstützung, um nichts anderes.",
+      "carryingLabel": "Beschäftigt Sie",
+      "progressLabel": "Fortschritt",
+      "actionsLabel": "Aktionen",
+      "completedCopy": "Sie haben den heutigen Plan geschafft. Bis morgen.",
+      "done": "Erledigt",
+      "open": "Öffnen",
+      "completed": "Erledigt",
+      "didThatHelp": "Hat das geholfen?",
+      "yes": "Ja",
+      "notReally": "Nicht wirklich",
+      "helpedSuffix": " · hat geholfen",
+      "notedSuffix": " · notiert",
+      "doneForToday": "Für heute erledigt.",
+      "whatNext": "Was möchten Sie als Nächstes tun?",
+      "continueFocus": "Mit meinem Fokus fortfahren",
+      "shapingNewSteps": "Neue Schritte werden vorbereitet…",
+      "getOtherRecommendations": "Andere Empfehlungen erhalten",
+      "comeBackTomorrow": "Morgen wiederkommen",
+      "talkToThera": "Mit Thera sprechen",
+      "talkToTherapist": "Mit Ihrem Therapeuten sprechen",
+      "findTherapist": "Therapeuten finden",
+      "needUrgentHelp": "Brauchen Sie dringend Hilfe?",
+      "changeFocusAreas": "Meine Fokusbereiche ändern"
+    }
+  }
 }

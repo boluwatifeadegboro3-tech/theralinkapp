@@ -417,5 +417,61 @@
   "feedback.submitting": "Submitting...",
   "feedback.submitted": "Your feedback has been submitted.",
   "feedback.error": "Error",
-  "feedback.errorDescription": "Could not submit feedback."
+  "feedback.errorDescription": "Could not submit feedback.",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "欢迎使用 Theralink",
+      "heading": "今天你<1>在为什么烦恼？</1>",
+      "subtitle": "选择今天你心里想的任何事情，我们会围绕它安排今天剩下的时间。",
+      "chips": {
+        "anxiety": "焦虑",
+        "stress": "压力",
+        "burnout": "倦怠",
+        "relationship": "感情关系",
+        "grief": "悲伤",
+        "work": "工作",
+        "family": "家庭",
+        "loneliness": "孤独",
+        "other": "其他"
+      },
+      "customPlaceholder": "用你自己的话…",
+      "continue": "继续",
+      "saving": "保存中…",
+      "saveErrorTitle": "保存失败",
+      "pleaseTryAgain": "请重试。"
+    },
+    "path": {
+      "eyebrow": "今日焦点",
+      "explainerTitle": "今日焦点",
+      "explainerWhat": "为你今天量身定制的计划。",
+      "explainerDoes": "根据你今天所承受的事情量身打造的简短步骤清单，结合真实生活与 Theralink 工具。",
+      "explainerWhen": "每天早上打开它，完成后勾选。",
+      "shaping": "正在为你安排今天…",
+      "defaultTitle": "今天重新找回自己",
+      "safetyMessage": "谢谢你分享了这么沉重的事情。今天只关乎安全和支持，别无其他。",
+      "carryingLabel": "正在承受",
+      "progressLabel": "进度",
+      "actionsLabel": "项行动",
+      "completedCopy": "你已完成今天的计划，明天见。",
+      "done": "完成",
+      "open": "打开",
+      "completed": "已完成",
+      "didThatHelp": "这有帮助吗？",
+      "yes": "是的",
+      "notReally": "不太有",
+      "helpedSuffix": " · 有帮助",
+      "notedSuffix": " · 已记录",
+      "doneForToday": "今天就到这里。",
+      "whatNext": "接下来你想做什么？",
+      "continueFocus": "继续我的焦点",
+      "shapingNewSteps": "正在准备新的步骤…",
+      "getOtherRecommendations": "获取其他建议",
+      "comeBackTomorrow": "明天再来",
+      "talkToThera": "和 Thera 聊聊",
+      "talkToTherapist": "和你的治疗师聊聊",
+      "findTherapist": "寻找治疗师",
+      "needUrgentHelp": "需要紧急帮助吗？",
+      "changeFocusAreas": "更改我的关注领域"
+    }
+  }
 }

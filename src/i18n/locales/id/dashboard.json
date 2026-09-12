@@ -416,5 +416,61 @@
   "feedback.submitted": "Your feedback has been submitted.",
   "feedback.error": "Error",
   "feedback.errorDescription": "Could not submit feedback.",
-  "feedback.shareFeedback": "Share your feedback"
+  "feedback.shareFeedback": "Share your feedback",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Selamat datang di Theralink",
+      "heading": "Apa yang sedang kamu <1>pikirkan?</1>",
+      "subtitle": "Pilih apa pun yang ada di pikiranmu hari ini. Kami akan membangun sisa harimu di sekitar itu.",
+      "chips": {
+        "anxiety": "Kecemasan",
+        "stress": "Stres",
+        "burnout": "Kelelahan",
+        "relationship": "Hubungan",
+        "grief": "Duka",
+        "work": "Pekerjaan",
+        "family": "Keluarga",
+        "loneliness": "Kesepian",
+        "other": "Hal lain"
+      },
+      "customPlaceholder": "Dengan kata-katamu sendiri…",
+      "continue": "Lanjutkan",
+      "saving": "Menyimpan…",
+      "saveErrorTitle": "Tidak dapat menyimpan",
+      "pleaseTryAgain": "Silakan coba lagi."
+    },
+    "path": {
+      "eyebrow": "Fokus hari ini",
+      "explainerTitle": "Fokus hari ini",
+      "explainerWhat": "Rencana personalmu untuk hari ini.",
+      "explainerDoes": "Daftar langkah singkat yang dibentuk dari apa yang kamu pikirkan hari ini, memadukan kehidupan nyata dan alat Theralink.",
+      "explainerWhen": "Buka setiap pagi dan centang tindakan yang selesai.",
+      "shaping": "Menyiapkan harimu…",
+      "defaultTitle": "Kembali pada dirimu sendiri hari ini",
+      "safetyMessage": "Terima kasih sudah berbagi sesuatu yang berat. Hari ini hanya tentang keamanan dan dukungan, tidak ada yang lain.",
+      "carryingLabel": "Sedang dipikirkan",
+      "progressLabel": "Kemajuan",
+      "actionsLabel": "tindakan",
+      "completedCopy": "Kamu telah menyelesaikan rencana hari ini. Sampai jumpa besok.",
+      "done": "Selesai",
+      "open": "Buka",
+      "completed": "Selesai",
+      "didThatHelp": "Apakah itu membantu?",
+      "yes": "Ya",
+      "notReally": "Tidak juga",
+      "helpedSuffix": " · membantu",
+      "notedSuffix": " · dicatat",
+      "doneForToday": "Selesai untuk hari ini.",
+      "whatNext": "Apa yang ingin kamu lakukan selanjutnya?",
+      "continueFocus": "Lanjutkan fokusku",
+      "shapingNewSteps": "Menyiapkan langkah baru…",
+      "getOtherRecommendations": "Dapatkan rekomendasi lain",
+      "comeBackTomorrow": "Kembali besok",
+      "talkToThera": "Bicara dengan Thera",
+      "talkToTherapist": "Bicara dengan terapismu",
+      "findTherapist": "Temukan terapis",
+      "needUrgentHelp": "Butuh bantuan segera?",
+      "changeFocusAreas": "Ubah area fokusku"
+    }
+  }
 }

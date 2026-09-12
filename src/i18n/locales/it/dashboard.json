@@ -416,5 +416,61 @@
   "feedback.submitted": "Your feedback has been submitted.",
   "feedback.error": "Error",
   "feedback.errorDescription": "Could not submit feedback.",
-  "feedback.shareFeedback": "Share your feedback"
+  "feedback.shareFeedback": "Share your feedback",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Benvenuto su Theralink",
+      "heading": "Cosa stai <1>portando?</1>",
+      "subtitle": "Scegli qualsiasi cosa tu abbia in mente oggi. Costruiremo il resto della giornata attorno a questo.",
+      "chips": {
+        "anxiety": "Ansia",
+        "stress": "Stress",
+        "burnout": "Esaurimento",
+        "relationship": "Relazione",
+        "grief": "Lutto",
+        "work": "Lavoro",
+        "family": "Famiglia",
+        "loneliness": "Solitudine",
+        "other": "Qualcos'altro"
+      },
+      "customPlaceholder": "Con parole tue…",
+      "continue": "Continua",
+      "saving": "Salvataggio…",
+      "saveErrorTitle": "Impossibile salvare",
+      "pleaseTryAgain": "Riprova."
+    },
+    "path": {
+      "eyebrow": "Il tuo focus di oggi",
+      "explainerTitle": "Il tuo focus di oggi",
+      "explainerWhat": "Il tuo piano personalizzato per oggi.",
+      "explainerDoes": "Un breve elenco di passi costruiti attorno a ciò che stai portando oggi, unendo vita reale e strumenti Theralink.",
+      "explainerWhen": "Aprilo ogni mattina e spunta le azioni.",
+      "shaping": "Sto preparando la tua giornata…",
+      "defaultTitle": "Tornare a te stesso oggi",
+      "safetyMessage": "Grazie per aver condiviso qualcosa di così pesante. Oggi si tratta solo di sicurezza e supporto, nient'altro.",
+      "carryingLabel": "Stai portando",
+      "progressLabel": "Progresso",
+      "actionsLabel": "azioni",
+      "completedCopy": "Hai completato il piano di oggi. Ci vediamo domani.",
+      "done": "Fatto",
+      "open": "Apri",
+      "completed": "Completato",
+      "didThatHelp": "Ti ha aiutato?",
+      "yes": "Sì",
+      "notReally": "Non proprio",
+      "helpedSuffix": " · ha aiutato",
+      "notedSuffix": " · annotato",
+      "doneForToday": "Fatto per oggi.",
+      "whatNext": "Cosa vorresti fare adesso?",
+      "continueFocus": "Continua il mio focus",
+      "shapingNewSteps": "Sto preparando nuovi passi…",
+      "getOtherRecommendations": "Ottieni altre raccomandazioni",
+      "comeBackTomorrow": "Torna domani",
+      "talkToThera": "Parla con Thera",
+      "talkToTherapist": "Parla con il tuo terapeuta",
+      "findTherapist": "Trova un terapeuta",
+      "needUrgentHelp": "Hai bisogno di aiuto urgente?",
+      "changeFocusAreas": "Cambia le mie aree di focus"
+    }
+  }
 }

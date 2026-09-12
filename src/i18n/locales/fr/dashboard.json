@@ -416,5 +416,61 @@
     "recommendation": "We encourage you to reach out to someone who can help right now:",
     "crisisResources": "Crisis Resources",
     "close": "I understand"
+  },
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Bienvenue sur Theralink",
+      "heading": "Qu'est-ce que vous <1>portez ?</1>",
+      "subtitle": "Choisissez ce que vous avez en tête aujourd'hui. Nous construirons le reste de la journée autour de cela.",
+      "chips": {
+        "anxiety": "Anxiété",
+        "stress": "Stress",
+        "burnout": "Épuisement",
+        "relationship": "Relation",
+        "grief": "Deuil",
+        "work": "Travail",
+        "family": "Famille",
+        "loneliness": "Solitude",
+        "other": "Autre chose"
+      },
+      "customPlaceholder": "Avec vos propres mots…",
+      "continue": "Continuer",
+      "saving": "Enregistrement…",
+      "saveErrorTitle": "Impossible d'enregistrer",
+      "pleaseTryAgain": "Veuillez réessayer."
+    },
+    "path": {
+      "eyebrow": "Votre focus du jour",
+      "explainerTitle": "Votre focus du jour",
+      "explainerWhat": "Votre plan personnalisé pour aujourd'hui.",
+      "explainerDoes": "Une courte liste d'étapes façonnées autour de ce que vous portez aujourd'hui, mêlant vie réelle et outils Theralink.",
+      "explainerWhen": "Ouvrez-le chaque matin et cochez les actions.",
+      "shaping": "Préparation de votre journée…",
+      "defaultTitle": "Revenir à vous-même aujourd'hui",
+      "safetyMessage": "Merci d'avoir partagé quelque chose d'aussi lourd. Aujourd'hui, il s'agit de sécurité et de soutien, rien d'autre.",
+      "carryingLabel": "Vous portez",
+      "progressLabel": "Progression",
+      "actionsLabel": "actions",
+      "completedCopy": "Vous avez terminé le plan d'aujourd'hui. À demain.",
+      "done": "Fait",
+      "open": "Ouvrir",
+      "completed": "Terminé",
+      "didThatHelp": "Est-ce que ça a aidé ?",
+      "yes": "Oui",
+      "notReally": "Pas vraiment",
+      "helpedSuffix": " · a aidé",
+      "notedSuffix": " · noté",
+      "doneForToday": "Terminé pour aujourd'hui.",
+      "whatNext": "Que souhaitez-vous faire ensuite ?",
+      "continueFocus": "Continuer mon focus",
+      "shapingNewSteps": "Préparation de nouvelles étapes…",
+      "getOtherRecommendations": "Obtenir d'autres recommandations",
+      "comeBackTomorrow": "Revenir demain",
+      "talkToThera": "Parler à Thera",
+      "talkToTherapist": "Parler à votre thérapeute",
+      "findTherapist": "Trouver un thérapeute",
+      "needUrgentHelp": "Besoin d'aide urgente ?",
+      "changeFocusAreas": "Changer mes domaines de focus"
+    }
   }
 }

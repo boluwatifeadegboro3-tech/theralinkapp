@@ -416,5 +416,61 @@
   "feedback.submitting": "Submitting...",
   "feedback.submitted": "Your feedback has been submitted.",
   "feedback.error": "Error",
-  "feedback.errorDescription": "Could not submit feedback."
+  "feedback.errorDescription": "Could not submit feedback.",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "مرحبًا بك في Theralink",
+      "heading": "بماذا <1>تشعر اليوم؟</1>",
+      "subtitle": "اختر أي شيء يشغل بالك اليوم. سنبني بقية يومك حول ذلك.",
+      "chips": {
+        "anxiety": "القلق",
+        "stress": "التوتر",
+        "burnout": "الإرهاق",
+        "relationship": "علاقة",
+        "grief": "الحزن",
+        "work": "العمل",
+        "family": "العائلة",
+        "loneliness": "الوحدة",
+        "other": "شيء آخر"
+      },
+      "customPlaceholder": "بكلماتك الخاصة…",
+      "continue": "متابعة",
+      "saving": "جارٍ الحفظ…",
+      "saveErrorTitle": "تعذّر الحفظ",
+      "pleaseTryAgain": "يرجى المحاولة مرة أخرى."
+    },
+    "path": {
+      "eyebrow": "تركيزك اليوم",
+      "explainerTitle": "تركيزك اليوم",
+      "explainerWhat": "خطتك الشخصية لهذا اليوم.",
+      "explainerDoes": "قائمة قصيرة من الخطوات مصمّمة حول ما تحمله اليوم، تمزج بين الحياة الواقعية وأدوات Theralink.",
+      "explainerWhen": "افتحها كل صباح وحدد الإجراءات المنجزة.",
+      "shaping": "جارٍ تجهيز يومك…",
+      "defaultTitle": "العودة إلى نفسك اليوم",
+      "safetyMessage": "شكرًا لمشاركتك شيئًا بهذا الثقل. اليوم يتعلق بالسلامة والدعم فقط، لا شيء آخر.",
+      "carryingLabel": "تحمل",
+      "progressLabel": "التقدم",
+      "actionsLabel": "إجراءات",
+      "completedCopy": "لقد أنجزت خطة اليوم. أراك غدًا.",
+      "done": "تم",
+      "open": "فتح",
+      "completed": "مكتمل",
+      "didThatHelp": "هل ساعد ذلك؟",
+      "yes": "نعم",
+      "notReally": "ليس تمامًا",
+      "helpedSuffix": " · ساعد",
+      "notedSuffix": " · مُسجَّل",
+      "doneForToday": "انتهيت لهذا اليوم.",
+      "whatNext": "ماذا تود أن تفعل الآن؟",
+      "continueFocus": "متابعة تركيزي",
+      "shapingNewSteps": "جارٍ تجهيز خطوات جديدة…",
+      "getOtherRecommendations": "الحصول على توصيات أخرى",
+      "comeBackTomorrow": "العودة غدًا",
+      "talkToThera": "التحدث مع Thera",
+      "talkToTherapist": "التحدث مع معالجك",
+      "findTherapist": "إيجاد معالج",
+      "needUrgentHelp": "بحاجة إلى مساعدة عاجلة؟",
+      "changeFocusAreas": "تغيير مجالات تركيزي"
+    }
+  }
 }

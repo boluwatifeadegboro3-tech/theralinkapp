@@ -416,5 +416,61 @@
   "feedback.submitted": "Your feedback has been submitted.",
   "feedback.error": "Error",
   "feedback.errorDescription": "Could not submit feedback.",
-  "feedback.shareFeedback": "Share your feedback"
+  "feedback.shareFeedback": "Share your feedback",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Добро пожаловать в Theralink",
+      "heading": "Что вас <1>беспокоит?</1>",
+      "subtitle": "Выберите то, что у вас на уме сегодня. Мы построим остаток дня вокруг этого.",
+      "chips": {
+        "anxiety": "Тревога",
+        "stress": "Стресс",
+        "burnout": "Выгорание",
+        "relationship": "Отношения",
+        "grief": "Горе",
+        "work": "Работа",
+        "family": "Семья",
+        "loneliness": "Одиночество",
+        "other": "Что-то другое"
+      },
+      "customPlaceholder": "Своими словами…",
+      "continue": "Продолжить",
+      "saving": "Сохранение…",
+      "saveErrorTitle": "Не удалось сохранить",
+      "pleaseTryAgain": "Пожалуйста, попробуйте снова."
+    },
+    "path": {
+      "eyebrow": "Ваш фокус на сегодня",
+      "explainerTitle": "Ваш фокус на сегодня",
+      "explainerWhat": "Ваш персональный план на сегодня.",
+      "explainerDoes": "Короткий список шагов, сформированных вокруг того, что вас сегодня беспокоит, сочетая реальную жизнь и инструменты Theralink.",
+      "explainerWhen": "Открывайте каждое утро и отмечайте выполненные действия.",
+      "shaping": "Готовим ваш день…",
+      "defaultTitle": "Возвращение к себе сегодня",
+      "safetyMessage": "Спасибо, что поделились чем-то настолько тяжёлым. Сегодня речь только о безопасности и поддержке, ни о чём другом.",
+      "carryingLabel": "Вас беспокоит",
+      "progressLabel": "Прогресс",
+      "actionsLabel": "действий",
+      "completedCopy": "Вы выполнили сегодняшний план. До завтра.",
+      "done": "Готово",
+      "open": "Открыть",
+      "completed": "Выполнено",
+      "didThatHelp": "Это помогло?",
+      "yes": "Да",
+      "notReally": "Не особо",
+      "helpedSuffix": " · помогло",
+      "notedSuffix": " · отмечено",
+      "doneForToday": "Готово на сегодня.",
+      "whatNext": "Что бы вы хотели сделать дальше?",
+      "continueFocus": "Продолжить мой фокус",
+      "shapingNewSteps": "Готовим новые шаги…",
+      "getOtherRecommendations": "Получить другие рекомендации",
+      "comeBackTomorrow": "Вернуться завтра",
+      "talkToThera": "Поговорить с Thera",
+      "talkToTherapist": "Поговорить со своим терапевтом",
+      "findTherapist": "Найти терапевта",
+      "needUrgentHelp": "Нужна срочная помощь?",
+      "changeFocusAreas": "Изменить мои области фокуса"
+    }
+  }
 }
