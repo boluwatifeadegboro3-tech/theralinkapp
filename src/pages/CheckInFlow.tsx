@@ -746,7 +746,7 @@ export default function CheckInFlow() {
               check_in_id: data.id,
               user_id: user.id,
               category: d.category,
-              data: d.data,
+              data: d.data as any,
               source: d.source ?? 'user_direct',
             })),
           ))
