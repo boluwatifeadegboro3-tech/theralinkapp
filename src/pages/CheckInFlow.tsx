@@ -1308,10 +1308,29 @@ export default function CheckInFlow() {
 
 
                   onPickStep={(step) => {
+                    const persistCompletion = () => {
+                      // Persist focus action completions so Progress/Themes
+                      // can pick them up — not just localStorage.
+                      const focusArea = nextPlan?.theme ?? 'general';
+                      void supabase
+                        .from('user_tool_entries')
+                        .insert({
+                          user_id: user.id,
+                          tool_type: 'focus_action',
+                          entry_data: {
+                            focus_area: focusArea,
+                            step_id: step.id,
+                            step_title: step.title,
+                            source: 'focus_action',
+                          },
+                        })
+                        .then(() => undefined);
+                    };
                     // Real-life steps happen away from the app: mark them done
                     // in place instead of navigating anywhere.
                     if (step.tool === 'real_life' || !step.route) {
                       setDoneRealLifeIds((prev) => (prev.includes(step.id) ? prev : [...prev, step.id]));
+                      persistCompletion();
                       return;
                     }
                     // Mark it done the moment it's opened, so coming back
@@ -1320,6 +1339,7 @@ export default function CheckInFlow() {
                       setCheckInReturn(savedRowId, step.id);
                       markCheckInStepDone(savedRowId, step.id);
                       setCompletedStepIds((prev) => (prev.includes(step.id) ? prev : [...prev, step.id]));
+                      persistCompletion();
                     }
                     navigate(step.route);
                   }}
