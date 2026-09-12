@@ -125,6 +125,11 @@ export const SessionNotesEditor = ({ therapistId, clientId, onSave }: SessionNot
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Failed to generate draft');
 
+      if (data.declined) {
+        toast.error(data.message || 'This client has turned off AI sharing with their therapist.');
+        return;
+      }
+
       if (noteMode === 'soap' && data.soap) {
         setSoapS(data.soap.subjective || '');
         setSoapO(data.soap.objective || '');
