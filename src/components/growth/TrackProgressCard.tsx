@@ -2,11 +2,11 @@ import { useNavigate } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import type { TrackProgressItem } from '@/hooks/useJourneyData';
 
-const INK = '#1a1a14';
-const INK_SOFT = '#5a564e';
-const MUTED = '#9e9889';
-const FOREST = '#2d4a3e';
-const CARD = { background: '#fff', border: '1px solid #ece9e0' };
+const INK = 'hsl(var(--ink))';
+const INK_SOFT = 'hsl(var(--ink-soft))';
+const MUTED = 'hsl(var(--ink-muted))';
+const FOREST = 'hsl(var(--forest))';
+const CARD = { background: 'hsl(var(--card))', border: '1px solid hsl(var(--card-border))' };
 
 /** Guided-track progress, with a direct way back into the track. */
 export function TrackProgressCard({ tracks }: { tracks: TrackProgressItem[] }) {

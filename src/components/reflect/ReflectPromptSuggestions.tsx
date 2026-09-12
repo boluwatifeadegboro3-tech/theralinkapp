@@ -4,7 +4,7 @@ import { useAuth } from '@/lib/auth';
 import { useMemoryFacts } from '@/hooks/useMemoryFacts';
 
 const ACCENT = 'hsl(var(--sage))';
-const MUTED = '#9e9889';
+const MUTED = 'hsl(var(--ink-muted))';
 const DISMISS_KEY = 'theralink:reflect-suggestions-dismissed';
 
 type Suggestion = { id: string; text: string };

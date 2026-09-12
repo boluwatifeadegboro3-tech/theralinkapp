@@ -22,10 +22,10 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 
-const CREAM = '#f4f1ea';
+const CREAM = 'hsl(var(--cream))';
 const BORDER = '#e8e3d8';
-const INK = '#1e1e18';
-const MUTED = '#9e9889';
+const INK = 'hsl(var(--ink))';
+const MUTED = 'hsl(var(--ink-muted))';
 
 interface Row {
   id: string;

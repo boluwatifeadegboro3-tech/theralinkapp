@@ -19,7 +19,7 @@ import type { TheralinkNotice } from '@/hooks/useTheralinkNotices';
  */
 
 const CREAM = 'hsl(var(--cream))';
-const FOREST = '#2d4a3e';
+const FOREST = 'hsl(var(--forest))';
 const SAGE = 'hsl(var(--sage))';
 const SAGE_BG = 'hsl(var(--sage-pale))';
 const INK = 'hsl(var(--ink))';

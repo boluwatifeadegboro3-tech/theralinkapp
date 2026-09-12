@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { invokeFn } from '@/lib/invokeFn';
 
 const BORDER = '#e8e3d8';
-const MUTED = '#9e9889';
+const MUTED = 'hsl(var(--ink-muted))';
 const ACCENT = 'hsl(var(--sage))';
 
 /**

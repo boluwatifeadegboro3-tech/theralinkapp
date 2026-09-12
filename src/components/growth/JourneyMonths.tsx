@@ -1,9 +1,9 @@
 import { format, parseISO } from 'date-fns';
 import type { TimelineEvent } from '@/hooks/useJourneyData';
 
-const INK = '#1a1a14';
-const INK_SOFT = '#5a564e';
-const MUTED = '#9e9889';
+const INK = 'hsl(var(--ink))';
+const INK_SOFT = 'hsl(var(--ink-soft))';
+const MUTED = 'hsl(var(--ink-muted))';
 const ACCENT = 'hsl(var(--sage))';
 
 interface Props {

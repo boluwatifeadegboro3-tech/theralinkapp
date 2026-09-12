@@ -16,11 +16,11 @@ import { MemoryJournalPrompts } from '@/components/journal/MemoryJournalPrompts'
 import { TheraWritingSuggestion } from '@/components/journal/TheraWritingSuggestion';
 
 // No character limit on journal body — write as much as you want.
-const CREAM = '#f4f1ea';
+const CREAM = 'hsl(var(--cream))';
 const BORDER = '#e8e3d8';
-const INK = '#1e1e18';
-const MUTED = '#9e9889';
-const FOREST = '#2d4a3e';
+const INK = 'hsl(var(--ink))';
+const MUTED = 'hsl(var(--ink-muted))';
+const FOREST = 'hsl(var(--forest))';
 
 export default function JournalNewEntry() {
   usePageMeta(PAGE_META.journal);

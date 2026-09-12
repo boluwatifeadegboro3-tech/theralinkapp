@@ -9,10 +9,10 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 
 const FOREST_DEEP = 'hsl(var(--sage))';
-const FOREST = '#5f8f7b';
+const FOREST = 'hsl(var(--sage))';
 const CREAM = 'hsl(var(--cream))';
-const INK = '#3a3a3a';
-const INK_SOFT = '#6c6c6c';
+const INK = 'hsl(var(--ink))';
+const INK_SOFT = 'hsl(var(--ink-soft))';
 
 const TOOL_KEYS = [
   'behavioral_activation',

@@ -4,7 +4,7 @@ import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { getTimeBand } from '@/lib/todaysFocusAnchor';
 
 const ACCENT = 'hsl(var(--sage))';
-const MUTED = '#9e9889';
+const MUTED = 'hsl(var(--ink-muted))';
 
 const TIME_PROMPTS: Record<string, string[]> = {
   morning: [

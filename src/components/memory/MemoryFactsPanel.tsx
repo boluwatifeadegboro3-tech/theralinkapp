@@ -4,9 +4,9 @@ import { Pin, PinOff, Trash2, AlertCircle } from 'lucide-react';
 import { useMemoryFacts, type MemoryFact } from '@/hooks/useMemoryFacts';
 
 const ACCENT = 'hsl(var(--sage))';
-const INK = '#1a1a14';
-const INK_SOFT = '#5a564e';
-const MUTED = '#9e9889';
+const INK = 'hsl(var(--ink))';
+const INK_SOFT = 'hsl(var(--ink-soft))';
+const MUTED = 'hsl(var(--ink-muted))';
 
 const KIND_LABEL: Record<string, string> = {
   person: 'People',

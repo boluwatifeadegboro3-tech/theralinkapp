@@ -20,9 +20,9 @@ interface Entry {
 
 const SAGE = 'hsl(var(--sage))';
 const FOREST = 'hsl(var(--forest))';
-const INK_SOFT = '#5a5648';
-const MUTED = '#9e9889';
-const CARD_BG = '#ffffff';
+const INK_SOFT = 'hsl(var(--ink-soft))';
+const MUTED = 'hsl(var(--ink-muted))';
+const CARD_BG = 'hsl(var(--card))';
 const SOFT_BORDER = 'rgba(74,124,106,0.18)';
 
 /** Soft mood word from a 1-10 score. Clinical, not cheerful. */

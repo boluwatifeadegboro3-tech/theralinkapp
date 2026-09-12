@@ -2,8 +2,8 @@ import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { directionLabel, directionStyle, type AreaSummary } from '@/hooks/useWellbeingAreas';
 
-const INK = '#1a1a14';
-const INK_SOFT = '#5a564e';
+const INK = 'hsl(var(--ink))';
+const INK_SOFT = 'hsl(var(--ink-soft))';
 
 /** One tracked area, tappable through to its detail screen. */
 export function AreaRow({ area }: { area: AreaSummary }) {
