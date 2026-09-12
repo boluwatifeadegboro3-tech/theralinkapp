@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   X, ChevronRight, ChevronLeft, CheckCircle2, Home, Users, Flag, UserPlus, Inbox,
@@ -42,6 +43,7 @@ interface Step {
 }
 
 export function AppTour() {
+  const { t } = useTranslation('dashboard');
   const { profile, userRole } = useAuth();
   const navigate = useNavigate();
   const [visible, setVisible] = useState(false);
@@ -54,270 +56,272 @@ export function AppTour() {
 
   const steps: Step[] = useMemo(() => {
 
+    const tt = (key: string) => t(`appTour.therapist.${key}`);
     if (isTherapist) {
       return [
         {
           showLogo: true,
-          title: 'Welcome to TheraLink',
-          body: 'A full walkthrough of your console: clients, requests, sessions, notes, assignments, insights and getting discovered. About two minutes.',
-          cta: 'Start the tour',
+          title: tt('welcome.title'),
+          body: tt('welcome.body'),
+          cta: tt('welcome.cta'),
         },
         {
           icon: Home,
-          title: '1. Your workspace',
-          body: 'The home of your practice: clients needing attention, today’s sessions, new requests and unread messages. On desktop and tablet the side menu keeps every area one click away; on phones use the bottom bar.',
-          cta: 'Next',
+          title: tt('workspace.title'),
+          body: tt('workspace.body'),
+          cta: tt('next'),
           spotlight: 'therapist-dashboard',
         },
         {
           icon: Users,
-          title: '2. Clients',
-          body: 'Every connected client in one list, ordered by who needs you most. Open a client for their timeline, check-ins, shared reflections, assessments, notes and assignments.',
-          cta: 'Next',
+          title: tt('clients.title'),
+          body: tt('clients.body'),
+          cta: tt('next'),
           spotlight: 'therapist-clients',
         },
         {
           icon: Flag,
-          title: '3. Priority flags',
-          body: 'Green means steady, amber means watch, red means act soon. Flags come from mood drops, missed check-ins, risk language and rising assessment scores — never from a single bad day alone.',
-          cta: 'Next',
+          title: tt('priorityFlags.title'),
+          body: tt('priorityFlags.body'),
+          cta: tt('next'),
         },
         {
           icon: UserPlus,
-          title: '4. Adding clients',
+          title: tt('addingClients.title'),
           body: (
             <ul className="text-left space-y-2 text-sm text-muted-foreground">
-              <li>• <strong className="text-foreground">Invite link</strong> — reusable, share it with anyone.</li>
-              <li>• <strong className="text-foreground">Email invite</strong> — existing users get it in-app; new users get a sign-up link that auto-connects them.</li>
-              <li>• <strong className="text-foreground">External clients</strong> — people not on TheraLink, still tracked with notes and assignments.</li>
+              <li>• <strong className="text-foreground">{tt('addingClients.inviteLink')}</strong> — {tt('addingClients.inviteLinkDesc')}</li>
+              <li>• <strong className="text-foreground">{tt('addingClients.emailInvite')}</strong> — {tt('addingClients.emailInviteDesc')}</li>
+              <li>• <strong className="text-foreground">{tt('addingClients.externalClients')}</strong> — {tt('addingClients.externalClientsDesc')}</li>
             </ul>
           ),
-          cta: 'Next',
+          cta: tt('next'),
           spotlight: 'therapist-invite',
-          action: { label: 'Invite a client now', onClick: () => navigate('/therapist?tab=clients') },
+          action: { label: tt('addingClients.actionLabel'), onClick: () => navigate('/therapist?tab=clients') },
         },
         {
           icon: Inbox,
-          title: '5. Requests',
-          body: 'Connection requests from clients and session requests both land in Requests. Accept or decline; accepting a session puts it straight into your schedule and tells the client it’s approved.',
-          cta: 'Next',
+          title: tt('requests.title'),
+          body: tt('requests.body'),
+          cta: tt('next'),
         },
         {
           icon: Calendar,
-          title: '6. Sessions',
-          body: 'Today, Upcoming and Past in one place. Schedule sessions, run them by secure video from inside TheraLink, and reschedule or cancel with the client notified automatically.',
-          cta: 'Next',
+          title: tt('sessions.title'),
+          body: tt('sessions.body'),
+          cta: tt('next'),
         },
         {
           icon: Clock,
-          title: '7. Session prep',
-          body: 'Before each session you get a digest: what changed since you last met, mood and stress movement, tools used, homework completed and anything flagged. Read it in under a minute.',
-          cta: 'Next',
+          title: tt('sessionPrep.title'),
+          body: tt('sessionPrep.body'),
+          cta: tt('next'),
         },
         {
           icon: FileText,
-          title: '8. Notes',
-          body: 'SOAP-style notes attached to the client record, with templates so you’re not starting from a blank page. Notes are yours — clients never see them.',
-          cta: 'Next',
+          title: tt('notes.title'),
+          body: tt('notes.body'),
+          cta: tt('next'),
         },
         {
           icon: ClipboardCheck,
-          title: '9. Assignments and assessments',
-          body: 'Send a specific tool, guided track lesson or clinical assessment (PHQ-9, GAD-7, WHO-5 and more). It lands in the client’s saved work with a direct link, and results come back to you scored.',
-          cta: 'Next',
+          title: tt('assignments.title'),
+          body: tt('assignments.body'),
+          cta: tt('next'),
         },
         {
           icon: MessageCircle,
-          title: '10. Messaging',
-          body: 'Secure in-app messages with each client, for brief between-session contact. Unread counts show on your workspace and in the bell.',
-          cta: 'Next',
+          title: tt('messaging.title'),
+          body: tt('messaging.body'),
+          cta: tt('next'),
         },
         {
           icon: BarChart3,
-          title: '11. Insights and analytics',
-          body: 'Trends across your caseload: who is improving, who is stalling, engagement levels, and outcome movement over time. Useful for supervision and reviews.',
-          cta: 'Next',
+          title: tt('insights.title'),
+          body: tt('insights.body'),
+          cta: tt('next'),
         },
         {
           icon: CalendarClock,
-          title: '12. Availability',
-          body: 'Set your weekly hours and whether you’re accepting new clients. This drives what people see on your public profile and when they can request a session — clients can’t book you at all until this is set.',
-          cta: 'Next',
-          action: { label: 'Set my availability now', onClick: () => navigate('/therapist?tab=settings') },
+          title: tt('availability.title'),
+          body: tt('availability.body'),
+          cta: tt('next'),
+          action: { label: tt('availability.actionLabel'), onClick: () => navigate('/therapist?tab=settings') },
         },
         {
           icon: UserIcon,
-          title: '13. Public profile',
-          body: 'How you work, modalities, specialties, fees, languages and reviews. Everything is editable and saves as you type. Changes to credentials are reviewed by an admin, usually within 24 hours.',
-          cta: 'Next',
+          title: tt('publicProfile.title'),
+          body: tt('publicProfile.body'),
+          cta: tt('next'),
           spotlight: 'therapist-profile',
-          action: { label: 'Edit my profile now', onClick: () => navigate('/therapist?tab=profile') },
+          action: { label: tt('publicProfile.actionLabel'), onClick: () => navigate('/therapist?tab=profile') },
         },
         {
           icon: BadgeCheck,
-          title: '14. Discoverability',
-          body: 'Turn on “List me on Find a Therapist” to appear in the public directory. Turn it off any time — existing clients stay connected either way.',
-          cta: 'Next',
+          title: tt('discoverability.title'),
+          body: tt('discoverability.body'),
+          cta: tt('next'),
         },
         {
           icon: CreditCard,
-          title: '15. Billing and plan',
-          body: 'Clients are always free; you pay. Your plan sets how many connected clients you can hold, and you can change it any time from Billing & Plan.',
-          cta: 'Next',
+          title: tt('billing.title'),
+          body: tt('billing.body'),
+          cta: tt('next'),
         },
         {
           icon: Settings,
-          title: '16. Settings and notifications',
-          body: 'Choose what you’re emailed and notified about: new connection requests, session requests, messages and client alerts. Everything is off or on per type.',
-          cta: 'Next',
+          title: tt('settingsNotifications.title'),
+          body: tt('settingsNotifications.body'),
+          cta: tt('next'),
         },
         {
           icon: CheckCircle2,
-          title: 'You’re set up',
-          body: 'Complete your profile so clients can find you. You can replay this tour any time from your profile settings.',
-          cta: 'Open my profile',
+          title: tt('youreSetUp.title'),
+          body: tt('youreSetUp.body'),
+          cta: tt('youreSetUp.cta'),
           onCta: () => navigate('/therapist?tab=profile'),
         },
       ];
     }
+    const ct = (key: string) => t(`appTour.client.${key}`);
     return [
       {
         showLogo: true,
-        title: 'Welcome to TheraLink',
-        body: 'A private space to track how you’re doing, get support in hard moments, and improve over time — with or without a therapist. Here’s everything, briefly.',
-        cta: 'Start the tour',
+        title: ct('welcome.title'),
+        body: ct('welcome.body'),
+        cta: ct('welcome.cta'),
       },
       {
         icon: Home,
-        title: '1. Home',
-        body: 'Your starting point each day: a quick check-in, one personalised plan, a Right now row for sudden moments, and anything waiting for you.',
-        cta: 'Next',
+        title: ct('home.title'),
+        body: ct('home.body'),
+        cta: ct('next'),
         spotlight: 'nav-home',
       },
       {
         icon: ClipboardCheck,
-        title: '2. Quick check-in',
-        body: 'Seconds long: how you feel, and optionally what’s on your mind. You can add your own topics. Everything else in TheraLink learns from these.',
-        cta: 'Next',
+        title: ct('quickCheckIn.title'),
+        body: ct('quickCheckIn.body'),
+        cta: ct('next'),
       },
       {
         icon: ClipboardList,
-        title: '3. Full check-in',
-        body: 'Tap “More detail” for sleep, energy, what happened and a short reflection. Use it when you have a minute and something to say.',
-        cta: 'Next',
+        title: ct('fullCheckIn.title'),
+        body: ct('fullCheckIn.body'),
+        cta: ct('next'),
       },
       {
         icon: ListChecks,
-        title: '4. Today’s Focus',
-        body: 'One short plan built from what you’ve told us — usually something in the app and something in real life. Tick things off; it adapts to your day, your mood and the time.',
-        cta: 'Next',
+        title: ct('todaysFocus.title'),
+        body: ct('todaysFocus.body'),
+        cta: ct('next'),
       },
       {
         icon: Zap,
-        title: '5. Right now',
-        body: 'Overwhelmed, anxious, overthinking, can’t sleep, numb, lonely, panicky, grieving. Tap one and a guided step starts immediately — a new option each time until you feel steadier.',
-        cta: 'Next',
+        title: ct('rightNow.title'),
+        body: ct('rightNow.body'),
+        cta: ct('next'),
       },
       {
         icon: MessageCircle,
-        title: '6. Thera, your companion',
-        body: 'An AI companion that remembers what matters to you and picks up where you left off. Think something through, or just get it off your chest. Thera is support, not a clinician.',
-        cta: 'Next',
+        title: ct('thera.title'),
+        body: ct('thera.body'),
+        cta: ct('next'),
       },
       {
         icon: Brain,
-        title: '7. What Thera remembers',
-        body: 'Thera keeps a short memory of the things you’ve said matter — people, pressures, what helps. You can see and clear it any time under Memory.',
-        cta: 'Next',
+        title: ct('theraMemory.title'),
+        body: ct('theraMemory.body'),
+        cta: ct('next'),
       },
       {
         icon: PenLine,
-        title: '8. Journal and reflections',
-        body: 'Write freely, or use a prompt matched to the time of day and how you’re feeling. Past entries and check-ins live together in your history.',
-        cta: 'Next',
+        title: ct('journal.title'),
+        body: ct('journal.body'),
+        cta: ct('next'),
       },
       {
         icon: Wrench,
-        title: '9. The toolkit',
-        body: 'Practical exercises grouped by what they’re for: grounding, thought challenging, TIPP, cold reset, sleep, worry time, self-compassion and more. Each one guides you step by step.',
-        cta: 'Next',
+        title: ct('toolkit.title'),
+        body: ct('toolkit.body'),
+        cta: ct('next'),
       },
       {
         icon: Route,
-        title: '10. Guided tracks',
-        body: 'Structured programmes for anxiety, low mood, trauma, burnout, life transitions and more. Short lessons with a practice each time — plus a low-energy option for hard days.',
-        cta: 'Next',
+        title: ct('guidedTracks.title'),
+        body: ct('guidedTracks.body'),
+        cta: ct('next'),
       },
       {
         icon: Sun,
-        title: '11. Everyday support',
-        body: 'Small things between the big ones: companions to read, an evening ritual to close the day, and gentle nudges when you’ve gone quiet.',
-        cta: 'Next',
+        title: ct('everydaySupport.title'),
+        body: ct('everydaySupport.body'),
+        cta: ct('next'),
       },
       {
         icon: Bookmark,
-        title: '12. Saved work',
-        body: 'Anything unfinished — a tool you started, a track lesson, work your therapist assigned — waits here with a link straight back to it. Mark it done and it goes.',
-        cta: 'Next',
+        title: ct('savedWork.title'),
+        body: ct('savedWork.body'),
+        cta: ct('next'),
       },
       {
         icon: TrendingUp,
-        title: '13. Progress',
-        body: 'A plain-English answer to “am I getting better?”, then your story: mood and stress over 7, 30 or 90 days, then-and-now comparisons, recovery times, wins and track progress.',
-        cta: 'Next',
+        title: ct('progress.title'),
+        body: ct('progress.body'),
+        cta: ct('next'),
       },
       {
         icon: Gauge,
-        title: '14. Your wellbeing score',
-        body: 'One number out of 100 built from consistency, mood, recovery and the areas you’ve told us matter. It always explains why it moved — it’s not a diagnosis.',
-        cta: 'Next',
+        title: ct('wellbeingScore.title'),
+        body: ct('wellbeingScore.body'),
+        cta: ct('next'),
       },
       {
         icon: FileBarChart,
-        title: '15. Assessments',
-        body: 'Recognised questionnaires (PHQ-9, GAD-7, WHO-5 and others) you can take whenever you like. Scores are explained in plain English and tracked over time.',
-        cta: 'Next',
+        title: ct('assessments.title'),
+        body: ct('assessments.body'),
+        cta: ct('next'),
       },
       {
         icon: Users,
-        title: '16. Peer circles',
-        body: 'Small moderated groups around a shared experience. Join a waitlist, get placed in a circle, and take part as much or as little as you want.',
-        cta: 'Next',
+        title: ct('peerCircles.title'),
+        body: ct('peerCircles.body'),
+        cta: ct('next'),
       },
       {
         icon: Stethoscope,
-        title: '17. Working with a therapist',
-        body: 'Find one in the directory, or connect using an invite from yours. You choose what they see, and you can disconnect at any time — access ends immediately.',
-        cta: 'Next',
+        title: ct('workingWithTherapist.title'),
+        body: ct('workingWithTherapist.body'),
+        cta: ct('next'),
       },
       {
         icon: Bell,
-        title: '18. Notifications and requests',
-        body: 'The bell holds updates; Requests holds anything needing a yes or no — connection invites and session times. Nothing is ever decided for you.',
-        cta: 'Next',
+        title: ct('notificationsRequests.title'),
+        body: ct('notificationsRequests.body'),
+        cta: ct('next'),
       },
       {
         icon: ShieldCheck,
-        title: '19. Privacy and safety',
-        body: 'TheraLink is private to you. Encrypted, never used to train AI, and nothing reaches a therapist unless you share it. TheraLink is not an emergency service — in a crisis, use Get help.',
-        cta: 'Next',
+        title: ct('privacySafety.title'),
+        body: ct('privacySafety.body'),
+        cta: ct('next'),
       },
       {
         icon: Settings,
-        title: '20. Settings',
-        body: 'Your focus areas, reminders, language, and “How Thera speaks to you” — pronouns and tone, so the words fit you. You can also delete your account and all data.',
-        cta: 'Next',
-        action: { label: 'Open Settings now', onClick: () => navigate('/settings') },
+        title: ct('settings.title'),
+        body: ct('settings.body'),
+        cta: ct('next'),
+        action: { label: ct('settings.actionLabel'), onClick: () => navigate('/settings') },
       },
       {
         icon: CheckCircle2,
-        title: 'You’re ready',
-        body: 'Start with a check-in — less than a minute. You can replay this tour any time from Settings.',
-        cta: 'Start my first check-in',
+        title: ct('youreReady.title'),
+        body: ct('youreReady.body'),
+        cta: ct('youreReady.cta'),
         onCta: () => navigate('/check-in'),
       },
     ];
-  }, [isTherapist, navigate]);
+  }, [isTherapist, navigate, t]);
 
   useEffect(() => {
     if (!profile?.id) return;
@@ -431,12 +435,12 @@ export function AppTour() {
               <div className="px-5 pt-5 pb-0">
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-[11.5px] font-medium text-muted-foreground">
-                    Step {step + 1} of {steps.length}
+                    {t('appTour.chrome.stepOf', { current: step + 1, total: steps.length })}
                   </span>
                   <button
                     onClick={dismiss}
                     className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-md"
-                    aria-label="Close tour"
+                    aria-label={t('appTour.chrome.closeTour')}
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -496,7 +500,7 @@ export function AppTour() {
                 )}
                 <div className="flex items-center gap-2">
                   {step > 0 && (
-                    <Button variant="outline" size="icon" onClick={back} aria-label="Previous step">
+                    <Button variant="outline" size="icon" onClick={back} aria-label={t('appTour.chrome.previousStep')}>
                       <ChevronLeft className="w-4 h-4" />
                     </Button>
                   )}
@@ -505,7 +509,7 @@ export function AppTour() {
                     variant={isLast ? 'hero' : current.action ? 'outline' : 'default'}
                     onClick={next}
                   >
-                    {current.action ? 'Continue the tour' : current.cta}
+                    {current.action ? t('appTour.chrome.continueTour') : current.cta}
                     {isLast ? <CheckCircle2 className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
                   </Button>
                 </div>
@@ -515,7 +519,7 @@ export function AppTour() {
                     onClick={dismiss}
                     className="w-full text-xs text-muted-foreground hover:text-foreground transition-colors py-1"
                   >
-                    Skip tour
+                    {t('appTour.chrome.skipTour')}
                   </button>
                 )}
               </div>
