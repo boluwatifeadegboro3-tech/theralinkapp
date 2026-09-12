@@ -7315,6 +7315,14 @@ export type Database = {
         Args: { p_client_ids: string[] }
         Returns: undefined
       }
+      therapist_update_client_insight: {
+        Args: {
+          p_acted_on?: boolean
+          p_dismissed?: boolean
+          p_insight_id: string
+        }
+        Returns: undefined
+      }
       user_is_active_member_of_circle: {
         Args: { _circle_id: string; _user_id: string }
         Returns: boolean
