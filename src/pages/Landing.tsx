@@ -34,7 +34,9 @@ function ClientView() {
   const { t } = useTranslation('landing');
   return (
     <>
-      <WhatItIs />
+      <div id="features" style={{ scrollMarginTop: '4rem' }}>
+        <WhatItIs />
+      </div>
       <HowItWorksClient />
       <PrivacySection />
       
@@ -45,6 +47,15 @@ function ClientView() {
         )}
         attribution={t('quoteBandClient.attr', 'What clients tell us')}
       />
+
+      <section id="faq" style={{ background: 'var(--ll-cream)', scrollMarginTop: '4rem' }}>
+        <LazySection minHeight={400}>
+          <Suspense fallback={<div className="h-96" aria-hidden="true" />}>
+            <LandingFAQ />
+          </Suspense>
+        </LazySection>
+      </section>
+
       <FinalCtaClient />
     </>
   );
