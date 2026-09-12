@@ -102,6 +102,15 @@ type CheckInAnalysis = {
   tone: 'anxious' | 'low' | 'angry' | 'tired' | 'positive' | 'mixed';
 };
 
+// Matches checkin-adaptive-followup's FollowUp output shape.
+type AdaptiveFollowUp = {
+  text: string;
+  question_key: string;
+  kind: 'scale' | 'buttons' | 'chips';
+  options?: { label: string; value?: string }[];
+  scale?: { min: number; max: number; low: string; high: string };
+};
+
 const unique = <T,>(items: T[]) => Array.from(new Set(items));
 
 function clampScore(n: number) {
@@ -271,7 +280,7 @@ async function transcribeAudio(blob: Blob): Promise<string | null> {
 // 0 opening · 1 feeling words · 5 vitals (wellbeing/energy/stress/sleep)
 // 6 what's taking up space · 7 duration + manageability · 8 what would help
 // 2 body · 3 sentence stem · 4 result ("Here's what we noticed")
-type StepIdx = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+type StepIdx = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 
 const CONTEXT_OPTIONS_HARD = [
   'Something that happened',
@@ -328,6 +337,22 @@ const FUNCTIONING_AREAS: { id: string; label: string }[] = [
   { id: 'relationships', label: 'Relationships' },
   { id: 'social_activity', label: 'Being around people' },
   { id: 'hobbies', label: 'Things you enjoy' },
+];
+
+// Category 10 (behaviour & coping) — understanding what the person is
+// already doing about it, not surveillance. Substance use is one plain
+// option among others, handled the same non-judgmental, non-branching way
+// PHQ-9's self-harm item is: shown without comment, never risk-flagged by
+// mention alone.
+const COPING_OPTIONS = [
+  'Pushed through it',
+  'Took a step back',
+  'Talked to someone',
+  'Moved my body / went outside',
+  'Tried to relax or rest',
+  'Avoided it for now',
+  'Used alcohol or something else to cope',
+  'Not sure yet',
 ];
 
 /** Picks 2-3 contextually relevant functioning areas rather than asking about all 6. */
@@ -415,6 +440,22 @@ export default function CheckInFlow() {
   const [helpCustom, setHelpCustom] = useState('');
   // Category 6 (functioning impact) — 1-5 per contextually-picked area.
   const [functioningAnswers, setFunctioningAnswers] = useState<Record<string, number>>({});
+  // Category 10 (behaviour & coping) — only asked when distressed.
+  const [copingAnswers, setCopingAnswers] = useState<string[]>([]);
+  const [copingCustom, setCopingCustom] = useState('');
+  // AI-generated adaptive follow-up (checkin-adaptive-followup edge
+  // function) — rendered as an overlay on top of the normal step flow
+  // rather than a fixed StepIdx, since which category triggers it (and
+  // whether one triggers at all) is decided live from signals, not by the
+  // frozen path. At most one per session for this initial wiring.
+  const [adaptiveFollowUp, setAdaptiveFollowUp] = useState<AdaptiveFollowUp | null>(null);
+  const [adaptiveFollowUpCategory, setAdaptiveFollowUpCategory] = useState<string | null>(null);
+  const [adaptiveFollowUpLoading, setAdaptiveFollowUpLoading] = useState(false);
+  const [adaptiveFollowUpAsked, setAdaptiveFollowUpAsked] = useState(false);
+  const [pendingNextStep, setPendingNextStep] = useState<StepIdx | null>(null);
+  const [adaptiveFollowUpResults, setAdaptiveFollowUpResults] = useState<
+    { category: string; question_key: string; answer: string }[]
+  >([]);
   const contextAnswer =
     [...contextAnswers, contextCustom.trim()].filter(Boolean).join(', ') || null;
   const wouldHelp =
@@ -548,7 +589,7 @@ export default function CheckInFlow() {
     // pickFunctioningAreas), never all of them.
     const steps: StepIdx[] = [0, 1, 5, 6, 9];
     if (needsFollowUp) steps.push(7);
-    if (opts.distressed) steps.push(2);
+    if (opts.distressed) steps.push(2, 10);
     if (opts.sentence) steps.push(3);
     steps.push(8, 4);
     return steps;
@@ -655,7 +696,7 @@ export default function CheckInFlow() {
     // row, read back as a time series per (user_id, category), never
     // collapsed into a single number.
     if (data?.id) {
-      const dims: { category: string; data: Record<string, unknown> }[] = [];
+      const dims: { category: string; data: Record<string, unknown>; source?: string }[] = [];
       if (wellbeing !== null || stress !== null || energy !== null || sleep !== null) {
         dims.push({
           category: 'core_wellbeing',
@@ -677,6 +718,19 @@ export default function CheckInFlow() {
       if (zones.length) {
         dims.push({ category: 'physical', data: { zones, note: null } });
       }
+      if (copingAnswers.length || copingCustom.trim()) {
+        dims.push({
+          category: 'coping_behaviour',
+          data: { actions: copingAnswers, note: copingCustom.trim() || null },
+        });
+      }
+      for (const r of adaptiveFollowUpResults) {
+        dims.push({
+          category: r.category,
+          data: { question_key: r.question_key, answer: r.answer },
+          source: 'adaptive_followup',
+        });
+      }
       if (dims.length) {
         // Updating an existing row (e.g. quick check-in -> "more detail" ->
         // full flow saves the same row twice) would otherwise duplicate
@@ -684,7 +738,13 @@ export default function CheckInFlow() {
         // first so re-saving stays idempotent.
         void supabase.from('check_in_dimensions').delete().eq('check_in_id', data.id)
           .then(() => supabase.from('check_in_dimensions').insert(
-            dims.map((d) => ({ check_in_id: data.id, user_id: user.id, category: d.category, data: d.data, source: 'user_direct' })),
+            dims.map((d) => ({
+              check_in_id: data.id,
+              user_id: user.id,
+              category: d.category,
+              data: d.data,
+              source: d.source ?? 'user_direct',
+            })),
           ))
           .then(({ error: dimError }: { error: unknown }) => {
             if (dimError) console.error('check_in_dimensions insert failed', dimError);
@@ -906,6 +966,41 @@ export default function CheckInFlow() {
 
       const pos = nextPath.indexOf(stepIdx);
       const next = (pos >= 0 ? nextPath[pos + 1] : 4) ?? 4;
+
+      // Contextual follow-up trigger: leaving vitals with low energy is the
+      // one rule-based signal wired up so far ("overwhelmed + low energy"
+      // from the brief's own example) — this decides WHETHER to probe;
+      // the edge function only decides HOW to phrase it. At most one per
+      // session for now.
+      if (stepIdx === 5 && !adaptiveFollowUpAsked && energy !== null && energy <= 2) {
+        setAdaptiveFollowUpAsked(true);
+        setAdaptiveFollowUpLoading(true);
+        setPendingNextStep(next);
+        try {
+          const { data: sessionData } = await supabase.auth.getSession();
+          if (sessionData.session) {
+            const { data: fu } = await supabase.functions.invoke('checkin-adaptive-followup', {
+              body: {
+                category: 'energy_activation',
+                signals: { moods: allMoods, contextTags: contextAnswers, openingText: openingAnswer },
+                step: 0,
+              },
+            });
+            if (fu?.followUp) {
+              setAdaptiveFollowUp(fu.followUp as AdaptiveFollowUp);
+              setAdaptiveFollowUpCategory('energy_activation');
+              setAdaptiveFollowUpLoading(false);
+              return;
+            }
+          }
+        } catch (e) {
+          console.error('checkin-adaptive-followup failed', e);
+        }
+        setAdaptiveFollowUpLoading(false);
+        setPendingNextStep(null);
+        // Fall through to the normal advance below if nothing came back.
+      }
+
       if (next === 4) {
         const { id, plan, analysis: a } = await saveCheckIn();
         if (!id) return;
@@ -924,6 +1019,23 @@ export default function CheckInFlow() {
     } finally {
       setAdvancing(false);
     }
+  };
+
+  // Answers (or a skip) resolve the overlay, then continue exactly where
+  // the flow was headed before the follow-up interrupted it.
+  const resolveAdaptiveFollowUp = (answerLabel: string | null) => {
+    if (answerLabel && adaptiveFollowUp && adaptiveFollowUpCategory) {
+      setAdaptiveFollowUpResults((prev) => [
+        ...prev,
+        { category: adaptiveFollowUpCategory, question_key: adaptiveFollowUp.question_key, answer: answerLabel },
+      ]);
+    }
+    setAdaptiveFollowUp(null);
+    setAdaptiveFollowUpCategory(null);
+    const dest = pendingNextStep ?? 4;
+    setPendingNextStep(null);
+    if (dest === 4) void advance();
+    else setStepIdx(dest);
   };
 
   const skip = () => {
@@ -997,7 +1109,13 @@ export default function CheckInFlow() {
                   onContinue={() => void advance()}
                 />
               )}
-              {stepIdx === 5 && (
+              {stepIdx === 5 && (adaptiveFollowUpLoading || adaptiveFollowUp) ? (
+                <AdaptiveFollowUpOverlay
+                  loading={adaptiveFollowUpLoading}
+                  followUp={adaptiveFollowUp}
+                  onAnswer={resolveAdaptiveFollowUp}
+                />
+              ) : stepIdx === 5 && (
                 <StepVitals
                   wellbeing={wellbeing}
                   setWellbeing={setWellbeing}
@@ -1029,6 +1147,23 @@ export default function CheckInFlow() {
                   onChange={(areaId, v) => setFunctioningAnswers((prev) => ({ ...prev, [areaId]: v }))}
                   onContinue={() => void advance()}
                 />
+              )}
+              {stepIdx === 10 && (
+                <div>
+                  <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
+                    What have you been doing about it?
+                  </h2>
+                  <MultiOptionList
+                    options={COPING_OPTIONS}
+                    selected={copingAnswers}
+                    onToggle={(v) => setCopingAnswers((prev) =>
+                      prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v])}
+                    custom={copingCustom}
+                    setCustom={setCopingCustom}
+                    placeholder="Something else"
+                  />
+                  <ContinueButton onClick={() => void advance()} />
+                </div>
               )}
               {stepIdx === 7 && (
                 <StepFollowUp
@@ -1233,6 +1368,69 @@ function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSlee
         )}
       </div>
       <ContinueButton onClick={onContinue} />
+    </div>
+  );
+}
+
+// --- AI-generated adaptive follow-up overlay -----------------------------
+// Rendering logic modeled on TheraPulseCard's follow-up controls: scale ->
+// numbered buttons, chips/buttons -> pills, always with a "something else"
+// escape hatch so the user isn't boxed into the offered options.
+function AdaptiveFollowUpOverlay({ loading, followUp, onAnswer }: {
+  loading: boolean;
+  followUp: AdaptiveFollowUp | null;
+  onAnswer: (answerLabel: string | null) => void;
+}) {
+  if (loading) {
+    return (
+      <div className="py-10 text-center">
+        <p className="text-[14px] italic" style={{ color: INK_SOFT }}>Thinking with you…</p>
+      </div>
+    );
+  }
+  if (!followUp) return null;
+  return (
+    <div>
+      <h2 className="font-display text-[24px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
+        {followUp.text}
+      </h2>
+      {followUp.kind === 'scale' && followUp.scale ? (
+        <div className="grid grid-cols-5 gap-1.5 mb-4">
+          {Array.from({ length: followUp.scale.max - followUp.scale.min + 1 }, (_, i) => followUp.scale!.min + i).map((v) => (
+            <button
+              key={v}
+              type="button"
+              onClick={() => onAnswer(String(v))}
+              className="rounded-xl py-3 text-[14px] transition-colors"
+              style={{ border: `1px solid ${CREAM_DEEP}`, color: INK }}
+            >
+              {v}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="grid gap-2 mb-4">
+          {(followUp.options ?? []).map((opt) => (
+            <button
+              key={opt.label}
+              type="button"
+              onClick={() => onAnswer(opt.label)}
+              className="rounded-xl px-4 py-3.5 text-[14px] text-left transition-colors"
+              style={{ border: `1px solid ${CREAM_DEEP}`, color: INK }}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <button
+        type="button"
+        onClick={() => onAnswer(null)}
+        className="text-[13px] underline"
+        style={{ color: INK_SOFT }}
+      >
+        Skip this
+      </button>
     </div>
   );
 }
