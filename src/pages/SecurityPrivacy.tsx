@@ -148,10 +148,11 @@ export default function SecurityPrivacy() {
                   password, or Google sign-in.</li>
                 <li><strong className="text-foreground">Session control:</strong> You can sign out
                   of all other devices at any time from the security section of your Profile page.</li>
-                <li><strong className="text-foreground">Per-entry sharing:</strong> Reflections,
-                  journal entries and check ins are private by default. Clients explicitly opt in
-                  to share specific entries with their therapist. there is no all-or-nothing
-                  switch.</li>
+                <li><strong className="text-foreground">Sharing with a therapist:</strong> Everything
+                  you write is private to you until you connect a therapist. When you accept a
+                  therapist, your check ins become visible to that therapist so they have context
+                  from the start. Journal entries and reflections stay private unless you share them
+                  one by one, and ending the connection stops the sharing.</li>
                 <li><strong className="text-foreground">Inactive-account retention:</strong>
                   Accounts that are inactive for 24 months are soft-deleted, with a 30-day grace
                   period before permanent removal. Clients are emailed before either step.</li>

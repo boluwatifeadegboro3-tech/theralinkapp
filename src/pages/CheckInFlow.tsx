@@ -326,7 +326,7 @@ const NEED_SLUG_TO_HELP_OPTION: Record<string, string> = Object.fromEntries(
   Object.entries(HELP_OPTION_TO_NEED_SLUG).map(([label, slug]) => [slug, label]),
 );
 const NONE_FEELING = 'None of these feel right';
-const FEEL_NOW_OPTIONS = ['Better', 'A little better', 'Same', 'Worse'];
+const FEEL_NOW_OPTIONS = ['Helpful', 'A little helpful', 'No different', 'Difficult', 'Not sure'];
 
 // Category 6 (functioning impact) — "how is this affecting your life," not
 // just "how do you feel." Only 2-3 of these are ever asked in one session
@@ -511,11 +511,11 @@ export default function CheckInFlow() {
   // True when a ?resume=<id> link points at a check-in that no longer
   // exists or isn't ours — shows an explicit way out instead of a blank Step 5.
   const [resumeNotFound, setResumeNotFound] = useState(false);
-  // "How do you feel now?" after an action — feeds wellbeing data.
+  // "How did that feel?" after an action — feeds wellbeing data.
   const [actionFeedback, setActionFeedback] = useState<string | null>(null);
   const recordActionFeedback = async (value: string) => {
     setActionFeedback(value);
-    const sameOrWorse = value === 'Same' || value === 'Worse';
+    const sameOrWorse = value === 'No different' || value === 'Difficult';
     setSameWorseCount((prev) => (sameOrWorse ? prev + 1 : 0));
     if (sameOrWorse) {
       // Fresh, different suggestions each time. Crisis support is only
@@ -525,10 +525,11 @@ export default function CheckInFlow() {
     const rowId = savedRowId ?? resumeId;
     if (!rowId) return;
     const map: Record<string, string> = {
-      'Better': 'yes',
-      'A little better': 'somewhat',
-      'Same': 'no',
-      'Worse': 'no',
+      'Helpful': 'yes',
+      'A little helpful': 'somewhat',
+      'No different': 'no',
+      'Difficult': 'no',
+      'Not sure': 'somewhat',
     };
     try {
       await supabase
@@ -2327,7 +2328,8 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
 
       {showFeedback && (
         <div className="rounded-2xl p-4 text-left" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
-          <p className="eyebrow mb-3" style={{ color: FOREST }}>How do you feel now?</p>
+          <p className="eyebrow mb-1" style={{ color: FOREST }}>Done for today.</p>
+          <p className="text-[14px] mb-3" style={{ color: INK, fontFamily: "'Outfit', sans-serif" }}>How did that feel?</p>
           <div className="grid grid-cols-2 gap-2">
             {FEEL_NOW_OPTIONS.map((opt) => {
               const active = feedback === opt;
