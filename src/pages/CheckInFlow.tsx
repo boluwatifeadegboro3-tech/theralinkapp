@@ -13,11 +13,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useClinicalAssessments } from '@/hooks/useClinicalAssessments';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { buildNextStepsPlan, type NextStepsPlan, type NextStep } from '@/lib/checkin/nextSteps';
 import { cleanAiText } from '@/lib/text/cleanAiText';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
+import { scanForCrisisLanguage } from '@/lib/riskDetection';
 
 
 // --- Design tokens (cream/forest/sage) -----------------------------------
@@ -81,13 +83,15 @@ function needsSentenceStep(distressed: boolean, analysis: CheckInAnalysis | null
 
 
 // --- Body zones ----------------------------------------------------------
+// Neutral, non-causal phrasing — physical sensations are described, never
+// interpreted as having a psychological cause.
 const BODY_ZONES = [
-  { id: 'head', label: 'Head', prompt: 'A busy head. Has it been like this all day?' },
-  { id: 'throat_chest', label: 'Throat / chest', prompt: 'The chest holds a lot. Is it tight or heavy?' },
-  { id: 'stomach', label: 'Stomach', prompt: "Stomach tension usually means something's unresolved." },
-  { id: 'shoulders', label: 'Shoulders / upper back', prompt: 'Shoulders carry the weeks. Yours might need to drop.' },
-  { id: 'hands', label: 'Hands', prompt: 'Restless hands often mean restless thoughts.' },
-  { id: 'legs', label: 'Legs / feet', prompt: 'Heavy legs ask for stillness or a slow walk.' },
+  { id: 'head', label: 'Head', prompt: 'Anything to notice about your head today — tension, a headache, fog?' },
+  { id: 'throat_chest', label: 'Throat / chest', prompt: 'What are you noticing in your throat or chest?' },
+  { id: 'stomach', label: 'Stomach', prompt: "What's it like in your stomach right now?" },
+  { id: 'shoulders', label: 'Shoulders / upper back', prompt: 'How are your shoulders and upper back feeling?' },
+  { id: 'hands', label: 'Hands', prompt: 'Anything to notice in your hands — tension, restlessness, stillness?' },
+  { id: 'legs', label: 'Legs / feet', prompt: 'How do your legs and feet feel right now?' },
 ];
 
 type CheckInAnalysis = {
@@ -97,6 +101,15 @@ type CheckInAnalysis = {
   stressInt: number | null;
   themes: string[];
   tone: 'anxious' | 'low' | 'angry' | 'tired' | 'positive' | 'mixed';
+};
+
+// Matches checkin-adaptive-followup's FollowUp output shape.
+type AdaptiveFollowUp = {
+  text: string;
+  question_key: string;
+  kind: 'scale' | 'buttons' | 'chips';
+  options?: { label: string; value?: string }[];
+  scale?: { min: number; max: number; low: string; high: string };
 };
 
 const unique = <T,>(items: T[]) => Array.from(new Set(items));
@@ -268,7 +281,7 @@ async function transcribeAudio(blob: Blob): Promise<string | null> {
 // 0 opening · 1 feeling words · 5 vitals (wellbeing/energy/stress/sleep)
 // 6 what's taking up space · 7 duration + manageability · 8 what would help
 // 2 body · 3 sentence stem · 4 result ("Here's what we noticed")
-type StepIdx = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+type StepIdx = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 
 const CONTEXT_OPTIONS_HARD = [
   'Something that happened',
@@ -297,8 +310,66 @@ const HELP_OPTIONS = [
   'Rest, nothing demanding',
   "I don't know yet",
 ];
+// Maps this step's existing options to the same slugs QuickCheckInCard
+// writes to needs_help_now (category 12), so "what would help" already
+// doubles as "what do you need right now" — no separate step needed for
+// what's already being asked here.
+const HELP_OPTION_TO_NEED_SLUG: Record<string, string> = {
+  'Something to calm me down': 'calm_down',
+  'Help thinking it through': 'think_it_through',
+  'A small step I can do': 'small_step',
+  'To feel less alone': 'talk_to_someone',
+  'Rest, nothing demanding': 'rest',
+  "I don't know yet": 'not_sure',
+};
+const NEED_SLUG_TO_HELP_OPTION: Record<string, string> = Object.fromEntries(
+  Object.entries(HELP_OPTION_TO_NEED_SLUG).map(([label, slug]) => [slug, label]),
+);
 const NONE_FEELING = 'None of these feel right';
 const FEEL_NOW_OPTIONS = ['Better', 'A little better', 'Same', 'Worse'];
+
+// Category 6 (functioning impact) — "how is this affecting your life," not
+// just "how do you feel." Only 2-3 of these are ever asked in one session
+// (see pickFunctioningAreas below), never all of them.
+const FUNCTIONING_AREAS: { id: string; label: string }[] = [
+  { id: 'work', label: 'Work or study' },
+  { id: 'household', label: 'Everyday tasks' },
+  { id: 'self_care', label: 'Looking after yourself' },
+  { id: 'relationships', label: 'Relationships' },
+  { id: 'social_activity', label: 'Being around people' },
+  { id: 'hobbies', label: 'Things you enjoy' },
+];
+
+// Category 10 (behaviour & coping) — understanding what the person is
+// already doing about it, not surveillance. Substance use is one plain
+// option among others, handled the same non-judgmental, non-branching way
+// PHQ-9's self-harm item is: shown without comment, never risk-flagged by
+// mention alone.
+const COPING_OPTIONS = [
+  'Pushed through it',
+  'Took a step back',
+  'Talked to someone',
+  'Moved my body / went outside',
+  'Tried to relax or rest',
+  'Avoided it for now',
+  'Used alcohol or something else to cope',
+  'Not sure yet',
+];
+
+/** Picks 2-3 contextually relevant functioning areas rather than asking about all 6. */
+function pickFunctioningAreas(moods: string[], contextAnswers: string[]): string[] {
+  const lowerContext = contextAnswers.join(' ').toLowerCase();
+  const lowerMoods = moods.join(' ').toLowerCase();
+  const picked: string[] = [];
+  const consider = (id: string, test: boolean) => { if (test && !picked.includes(id)) picked.push(id); };
+  consider('work', lowerContext.includes('work') || lowerContext.includes('study'));
+  consider('relationships', lowerContext.includes('relationship') || lowerContext.includes('people'));
+  consider('social_activity', lowerMoods.includes('lonely') || lowerContext.includes('people'));
+  consider('self_care', lowerMoods.includes('exhausted') || lowerMoods.includes('tired') || lowerMoods.includes('overwhelmed'));
+  if (picked.length < 2) consider('household', true);
+  if (picked.length < 2) consider('hobbies', true);
+  return picked.slice(0, 3);
+}
 
 
 
@@ -316,6 +387,7 @@ export default function CheckInFlow() {
   const prefillSleep = Number(searchParams.get('s'));
   const prefillEnergy = Number(searchParams.get('e'));
   const prefillTags = (searchParams.get('tags') || '').split(',').map((t) => t.trim()).filter(Boolean);
+  const prefillNeed = searchParams.get('need') || '';
 
   const [stepIdx, setStepIdx] = useState<StepIdx>(resumeId ? 4 : 0);
   const [completedStepIds, setCompletedStepIds] = useState<string[]>(
@@ -331,6 +403,18 @@ export default function CheckInFlow() {
   // Step 1
   const [openingAnswer, setOpeningAnswer] = useState('');
   const [voiceUsed, setVoiceUsed] = useState(false);
+  // Deterministic crisis-keyword pre-check, purely a client-side UI nudge —
+  // the actual risk_flags write happens server-side in saveCheckIn(). Only
+  // pops the support dialog once per newly-seen phrase, never repeatedly.
+  const [crisisSignal, setCrisisSignal] = useState(0);
+  const seenCrisisTermsRef = useRef<Set<string>>(new Set());
+  const checkFreeTextForCrisisLanguage = useCallback((text: string) => {
+    const { flagged, terms } = scanForCrisisLanguage(text);
+    if (!flagged) return;
+    const unseen = terms.some((t) => !seenCrisisTermsRef.current.has(t));
+    terms.forEach((t) => seenCrisisTermsRef.current.add(t));
+    if (unseen) setCrisisSignal((n) => n + 1);
+  }, []);
   // Step 2
   const [moods, setMoods] = useState<string[]>(prefillTags.slice(0, 6).map((t) => t.toLowerCase()));
   const [moodCustom, setMoodCustom] = useState('');
@@ -351,8 +435,28 @@ export default function CheckInFlow() {
   const [stress, setStress] = useState<number | null>(null);
   const [duration, setDuration] = useState<string | null>(null);
   const [manageability, setManageability] = useState<string | null>(null);
-  const [wouldHelpAnswers, setWouldHelpAnswers] = useState<string[]>([]);
+  const [wouldHelpAnswers, setWouldHelpAnswers] = useState<string[]>(
+    prefillNeed && NEED_SLUG_TO_HELP_OPTION[prefillNeed] ? [NEED_SLUG_TO_HELP_OPTION[prefillNeed]] : [],
+  );
   const [helpCustom, setHelpCustom] = useState('');
+  // Category 6 (functioning impact) — 1-5 per contextually-picked area.
+  const [functioningAnswers, setFunctioningAnswers] = useState<Record<string, number>>({});
+  // Category 10 (behaviour & coping) — only asked when distressed.
+  const [copingAnswers, setCopingAnswers] = useState<string[]>([]);
+  const [copingCustom, setCopingCustom] = useState('');
+  // AI-generated adaptive follow-up (checkin-adaptive-followup edge
+  // function) — rendered as an overlay on top of the normal step flow
+  // rather than a fixed StepIdx, since which category triggers it (and
+  // whether one triggers at all) is decided live from signals, not by the
+  // frozen path. At most one per session for this initial wiring.
+  const [adaptiveFollowUp, setAdaptiveFollowUp] = useState<AdaptiveFollowUp | null>(null);
+  const [adaptiveFollowUpCategory, setAdaptiveFollowUpCategory] = useState<string | null>(null);
+  const [adaptiveFollowUpLoading, setAdaptiveFollowUpLoading] = useState(false);
+  const [adaptiveFollowUpAsked, setAdaptiveFollowUpAsked] = useState(false);
+  const [pendingNextStep, setPendingNextStep] = useState<StepIdx | null>(null);
+  const [adaptiveFollowUpResults, setAdaptiveFollowUpResults] = useState<
+    { category: string; question_key: string; answer: string }[]
+  >([]);
   const contextAnswer =
     [...contextAnswers, contextCustom.trim()].filter(Boolean).join(', ') || null;
   const wouldHelp =
@@ -401,6 +505,9 @@ export default function CheckInFlow() {
   const [reflection, setReflection] = useState<string>('');
   const [reflectionLoading, setReflectionLoading] = useState(false);
   const [savedRowId, setSavedRowId] = useState<string | null>(null);
+  const [patternNote, setPatternNote] = useState<string | null>(null);
+  const { isDueForAssessment, loading: assessmentsLoading } = useClinicalAssessments();
+  const who5Due = !assessmentsLoading && isDueForAssessment('who5', 2);
   // True when a ?resume=<id> link points at a check-in that no longer
   // exists or isn't ours — shows an explicit way out instead of a blank Step 5.
   const [resumeNotFound, setResumeNotFound] = useState(false);
@@ -480,9 +587,13 @@ export default function CheckInFlow() {
   }): StepIdx[] => {
     const needsFollowUp =
       opts.distressed || (opts.stress !== null && opts.stress >= 4) || (opts.wellbeing !== null && opts.wellbeing <= 2);
-    const steps: StepIdx[] = [0, 1, 5, 6];
+    // Functioning impact ("how is this affecting your life") is treated as
+    // essential rather than purely opportunistic — it always appears, but
+    // only asks about 2-3 contextually-relevant areas (see
+    // pickFunctioningAreas), never all of them.
+    const steps: StepIdx[] = [0, 1, 5, 6, 9];
     if (needsFollowUp) steps.push(7);
-    if (opts.distressed) steps.push(2);
+    if (opts.distressed) steps.push(2, 10);
     if (opts.sentence) steps.push(3);
     steps.push(8, 4);
     return steps;
@@ -494,6 +605,10 @@ export default function CheckInFlow() {
   );
   const path = flowPath ?? computedPath;
   const wordChoices = useMemo(() => moodWordsFor(analysis), [analysis]);
+  // Frozen the same way flowPath is (see advance()) — computed once, right
+  // before the functioning step is shown, from the moods/context known at
+  // that point, so it doesn't shift under the user mid-flow.
+  const [functioningAreas, setFunctioningAreas] = useState<string[]>([]);
 
   // Plain-language summary of what this check-in recorded, shown on the result.
   const noticedSummary = useMemo(() => {
@@ -551,6 +666,9 @@ export default function CheckInFlow() {
       free_text: openingAnswer || null,
       reflection_text: openingAnswer || oneSentence || null,
       next_steps: initialPlan,
+      needs_help_now: wouldHelpAnswers.length
+        ? wouldHelpAnswers.map((h) => HELP_OPTION_TO_NEED_SLUG[h]).filter(Boolean)
+        : null,
       additional_notes: {
         source: 'conversational_checkin_v2',
         analysis: currentAnalysis,
@@ -576,6 +694,84 @@ export default function CheckInFlow() {
       window.dispatchEvent(new CustomEvent('theralink:check-in-saved', {
         detail: { id: data?.id, customText: [openingAnswer, oneSentence].filter(Boolean).join(' ') },
       }));
+    }
+    // Longitudinal dimension rows — this is what "stored as dimensions, not
+    // one score" actually means: each category gets its own timestamped
+    // row, read back as a time series per (user_id, category), never
+    // collapsed into a single number.
+    if (data?.id) {
+      const dims: { category: string; data: Record<string, unknown>; source?: string }[] = [];
+      if (wellbeing !== null || stress !== null || energy !== null || sleep !== null) {
+        dims.push({
+          category: 'core_wellbeing',
+          data: { wellbeing, stress, energy, sleep },
+        });
+      }
+      if (allMoods.length) {
+        dims.push({ category: 'emotional_state', data: { words: allMoods, custom: moodCustom.trim() || null } });
+      }
+      if (contextAnswers.length || contextCustom.trim()) {
+        dims.push({
+          category: 'life_context',
+          data: { tags: contextAnswers, note: contextCustom.trim() || null },
+        });
+      }
+      if (Object.keys(functioningAnswers).length) {
+        dims.push({ category: 'functioning', data: { ...functioningAnswers, note: null } });
+      }
+      if (zones.length) {
+        dims.push({ category: 'physical', data: { zones, note: null } });
+      }
+      if (copingAnswers.length || copingCustom.trim()) {
+        dims.push({
+          category: 'coping_behaviour',
+          data: { actions: copingAnswers, note: copingCustom.trim() || null },
+        });
+      }
+      for (const r of adaptiveFollowUpResults) {
+        dims.push({
+          category: r.category,
+          data: { question_key: r.question_key, answer: r.answer },
+          source: 'adaptive_followup',
+        });
+      }
+      if (dims.length) {
+        // Updating an existing row (e.g. quick check-in -> "more detail" ->
+        // full flow saves the same row twice) would otherwise duplicate
+        // each category's dimension row — clear this check-in's own rows
+        // first so re-saving stays idempotent.
+        void supabase.from('check_in_dimensions').delete().eq('check_in_id', data.id)
+          .then(() => supabase.from('check_in_dimensions').insert(
+            dims.map((d) => ({
+              check_in_id: data.id,
+              user_id: user.id,
+              category: d.category,
+              data: d.data,
+              source: d.source ?? 'user_direct',
+            })),
+          ))
+          .then(({ error: dimError }: { error: unknown }) => {
+            if (dimError) console.error('check_in_dimensions insert failed', dimError);
+          });
+      }
+    }
+    // Deterministic-only risk scan of every free-text field on this row.
+    // This is the actual safety-critical write: it reaches the existing
+    // risk_flags -> therapist-notification pipeline. Never gated on or
+    // replaced by an AI judgment call.
+    if (data?.id) {
+      const riskScan = scanForCrisisLanguage(
+        [openingAnswer, moodCustom, oneSentence, contextCustom, helpCustom].filter(Boolean).join('\n'),
+      );
+      if (riskScan.flagged) {
+        void supabase.rpc('flag_checkin_risk', {
+          p_check_in_id: data.id,
+          p_terms: riskScan.terms,
+          p_reason: null,
+        }).then(({ error: flagError }) => {
+          if (flagError) console.error('flag_checkin_risk failed', flagError);
+        });
+      }
     }
     // Activation funnel: first check-in ever.
     void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
@@ -697,6 +893,29 @@ export default function CheckInFlow() {
 
 
 
+  // Repeated-pattern detection (adaptive engine, section 3.2): deterministic
+  // only — counts recent core_wellbeing dimension rows, never an LLM call.
+  // The AI's job is phrasing one follow-up question well; deciding whether
+  // a pattern exists at all stays a plain count against a threshold.
+  useEffect(() => {
+    if (!savedRowId || !user) return;
+    (async () => {
+      const { data } = await supabase
+        .from('check_in_dimensions')
+        .select('data, created_at')
+        .eq('user_id', user.id)
+        .eq('category', 'core_wellbeing')
+        .order('created_at', { ascending: false })
+        .limit(5);
+      const rows = (data ?? []) as { data: { energy?: number | null; sleep?: number | null } }[];
+      if (rows.length < 3) return;
+      const lowBoth = rows.filter((r) => (r.data?.energy ?? 99) <= 2 && (r.data?.sleep ?? 99) <= 2).length;
+      if (lowBoth >= 3) {
+        setPatternNote("You've mentioned low energy and poor sleep several times recently — worth keeping an eye on how they're connected for you.");
+      }
+    })();
+  }, [savedRowId, user]);
+
   const generateReflection = async (rowId: string | null) => {
     setReflectionLoading(true);
     // The reflection screen waits on this call before feeling "done" — never
@@ -747,6 +966,9 @@ export default function CheckInFlow() {
     if (stepIdx === 4 || advancing) return;
     setAdvancing(true);
     try {
+      checkFreeTextForCrisisLanguage(
+        [openingAnswer, moodCustom, oneSentence, contextCustom, helpCustom].filter(Boolean).join('\n'),
+      );
       let nextPath = path;
       if (stepIdx === 0) {
         const nextAnalysis = analyzeCheckInText(openingAnswer);
@@ -765,9 +987,47 @@ export default function CheckInFlow() {
         nextPath = buildPath({ distressed: d, sentence: s, stress, wellbeing });
         setFlowPath(nextPath);
       }
+      if (stepIdx === 6) {
+        setFunctioningAreas(pickFunctioningAreas(allMoods, [...contextAnswers, contextCustom]));
+      }
 
       const pos = nextPath.indexOf(stepIdx);
       const next = (pos >= 0 ? nextPath[pos + 1] : 4) ?? 4;
+
+      // Contextual follow-up trigger: leaving vitals with low energy is the
+      // one rule-based signal wired up so far ("overwhelmed + low energy"
+      // from the brief's own example) — this decides WHETHER to probe;
+      // the edge function only decides HOW to phrase it. At most one per
+      // session for now.
+      if (stepIdx === 5 && !adaptiveFollowUpAsked && energy !== null && energy <= 2) {
+        setAdaptiveFollowUpAsked(true);
+        setAdaptiveFollowUpLoading(true);
+        setPendingNextStep(next);
+        try {
+          const { data: sessionData } = await supabase.auth.getSession();
+          if (sessionData.session) {
+            const { data: fu } = await supabase.functions.invoke('checkin-adaptive-followup', {
+              body: {
+                category: 'energy_activation',
+                signals: { moods: allMoods, contextTags: contextAnswers, openingText: openingAnswer },
+                step: 0,
+              },
+            });
+            if (fu?.followUp) {
+              setAdaptiveFollowUp(fu.followUp as AdaptiveFollowUp);
+              setAdaptiveFollowUpCategory('energy_activation');
+              setAdaptiveFollowUpLoading(false);
+              return;
+            }
+          }
+        } catch (e) {
+          console.error('checkin-adaptive-followup failed', e);
+        }
+        setAdaptiveFollowUpLoading(false);
+        setPendingNextStep(null);
+        // Fall through to the normal advance below if nothing came back.
+      }
+
       if (next === 4) {
         const { id, plan, analysis: a } = await saveCheckIn();
         if (!id) return;
@@ -788,6 +1048,23 @@ export default function CheckInFlow() {
     }
   };
 
+  // Answers (or a skip) resolve the overlay, then continue exactly where
+  // the flow was headed before the follow-up interrupted it.
+  const resolveAdaptiveFollowUp = (answerLabel: string | null) => {
+    if (answerLabel && adaptiveFollowUp && adaptiveFollowUpCategory) {
+      setAdaptiveFollowUpResults((prev) => [
+        ...prev,
+        { category: adaptiveFollowUpCategory, question_key: adaptiveFollowUp.question_key, answer: answerLabel },
+      ]);
+    }
+    setAdaptiveFollowUp(null);
+    setAdaptiveFollowUpCategory(null);
+    const dest = pendingNextStep ?? 4;
+    setPendingNextStep(null);
+    if (dest === 4) void advance();
+    else setStepIdx(dest);
+  };
+
   const skip = () => {
     if (stepIdx === 1) return; // not skippable
     void advance();
@@ -796,6 +1073,9 @@ export default function CheckInFlow() {
   const exit = async () => {
     // Save partial if user has typed anything.
     if (openingAnswer || moods.length || zones.length || oneSentence) {
+      checkFreeTextForCrisisLanguage(
+        [openingAnswer, moodCustom, oneSentence, contextCustom, helpCustom].filter(Boolean).join('\n'),
+      );
       await saveCheckIn();
     }
     navigate('/dashboard');
@@ -815,7 +1095,7 @@ export default function CheckInFlow() {
   // --- Render ------------------------------------------------------------
   return (
     <div className="min-h-screen flex flex-col" style={{ background: CREAM, color: INK }}>
-      <Header stepIdx={stepIdx} path={path} onExit={exit} onBack={back} />
+      <Header stepIdx={stepIdx} path={path} onExit={exit} onBack={back} crisisSignal={crisisSignal} />
 
       <main className="flex-1 flex items-center justify-center px-6 pb-12">
         <div className="w-full max-w-xl">
@@ -856,7 +1136,13 @@ export default function CheckInFlow() {
                   onContinue={() => void advance()}
                 />
               )}
-              {stepIdx === 5 && (
+              {stepIdx === 5 && (adaptiveFollowUpLoading || adaptiveFollowUp) ? (
+                <AdaptiveFollowUpOverlay
+                  loading={adaptiveFollowUpLoading}
+                  followUp={adaptiveFollowUp}
+                  onAnswer={resolveAdaptiveFollowUp}
+                />
+              ) : stepIdx === 5 && (
                 <StepVitals
                   wellbeing={wellbeing}
                   setWellbeing={setWellbeing}
@@ -880,6 +1166,31 @@ export default function CheckInFlow() {
                   setCustom={setContextCustom}
                   onContinue={() => void advance()}
                 />
+              )}
+              {stepIdx === 9 && (
+                <StepFunctioning
+                  areas={functioningAreas}
+                  values={functioningAnswers}
+                  onChange={(areaId, v) => setFunctioningAnswers((prev) => ({ ...prev, [areaId]: v }))}
+                  onContinue={() => void advance()}
+                />
+              )}
+              {stepIdx === 10 && (
+                <div>
+                  <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
+                    What have you been doing about it?
+                  </h2>
+                  <MultiOptionList
+                    options={COPING_OPTIONS}
+                    selected={copingAnswers}
+                    onToggle={(v) => setCopingAnswers((prev) =>
+                      prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v])}
+                    custom={copingCustom}
+                    setCustom={setCopingCustom}
+                    placeholder="Something else"
+                  />
+                  <ContinueButton onClick={() => void advance()} />
+                </div>
               )}
               {stepIdx === 7 && (
                 <StepFollowUp
@@ -953,6 +1264,9 @@ export default function CheckInFlow() {
                   loadingAlternatives={loadingAlternatives}
                   showCrisis={sameWorseCount >= 3}
                   onGetHelp={() => navigate('/get-help')}
+                  patternNote={patternNote}
+                  who5Due={who5Due}
+                  onOfferWho5={() => navigate('/assessment/who5?from=checkin')}
 
 
                   onPickStep={(step) => {
@@ -1082,6 +1396,105 @@ function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSlee
             onChange={(v) => setSleep(v === 1 ? 2 : v === 2 ? 3 : 5)}
           />
         )}
+      </div>
+      <ContinueButton onClick={onContinue} />
+    </div>
+  );
+}
+
+// --- AI-generated adaptive follow-up overlay -----------------------------
+// Rendering logic modeled on TheraPulseCard's follow-up controls: scale ->
+// numbered buttons, chips/buttons -> pills, always with a "something else"
+// escape hatch so the user isn't boxed into the offered options.
+function AdaptiveFollowUpOverlay({ loading, followUp, onAnswer }: {
+  loading: boolean;
+  followUp: AdaptiveFollowUp | null;
+  onAnswer: (answerLabel: string | null) => void;
+}) {
+  if (loading) {
+    return (
+      <div className="py-10 text-center">
+        <p className="text-[14px] italic" style={{ color: INK_SOFT }}>Thinking with you…</p>
+      </div>
+    );
+  }
+  if (!followUp) return null;
+  return (
+    <div>
+      <h2 className="font-display text-[24px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
+        {followUp.text}
+      </h2>
+      {followUp.kind === 'scale' && followUp.scale ? (
+        <div className="grid grid-cols-5 gap-1.5 mb-4">
+          {Array.from({ length: followUp.scale.max - followUp.scale.min + 1 }, (_, i) => followUp.scale!.min + i).map((v) => (
+            <button
+              key={v}
+              type="button"
+              onClick={() => onAnswer(String(v))}
+              className="rounded-xl py-3 text-[14px] transition-colors"
+              style={{ border: `1px solid ${CREAM_DEEP}`, color: INK }}
+            >
+              {v}
+            </button>
+          ))}
+        </div>
+      ) : (
+        <div className="grid gap-2 mb-4">
+          {(followUp.options ?? []).map((opt) => (
+            <button
+              key={opt.label}
+              type="button"
+              onClick={() => onAnswer(opt.label)}
+              className="rounded-xl px-4 py-3.5 text-[14px] text-left transition-colors"
+              style={{ border: `1px solid ${CREAM_DEEP}`, color: INK }}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <button
+        type="button"
+        onClick={() => onAnswer(null)}
+        className="text-[13px] underline"
+        style={{ color: INK_SOFT }}
+      >
+        Skip this
+      </button>
+    </div>
+  );
+}
+
+const FUNCTIONING_SCALE = ['Not at all', 'A little', 'Somewhat', 'A lot', 'Severely'];
+
+// --- Step: functioning impact (category 6) — "how is this affecting your
+// life," not just "how do you feel." Only asks about 2-3 areas, picked
+// contextually by pickFunctioningAreas, never all of them.
+function StepFunctioning({ areas, values, onChange, onContinue }: {
+  areas: string[];
+  values: Record<string, number>;
+  onChange: (areaId: string, v: number) => void;
+  onContinue: () => void;
+}) {
+  const labelFor = (id: string) => FUNCTIONING_AREAS.find((a) => a.id === id)?.label ?? id;
+  return (
+    <div>
+      <h2 className="font-display text-[26px] leading-tight mb-2" style={{ color: FOREST_DEEP }}>
+        How much has this been getting in the way?
+      </h2>
+      <p className="text-[13px] mb-6" style={{ color: INK_SOFT }}>
+        Not whether you feel okay — just how much it's affecting these, if at all.
+      </p>
+      <div className="space-y-6">
+        {areas.map((id) => (
+          <PickRow
+            key={id}
+            label={labelFor(id)}
+            options={FUNCTIONING_SCALE}
+            value={values[id] ?? null}
+            onChange={(v) => onChange(id, v)}
+          />
+        ))}
       </div>
       <ContinueButton onClick={onContinue} />
     </div>
@@ -1239,7 +1652,7 @@ function StepContext({ positive, selected, onToggle, custom, setCustom, onContin
 
 
 // --- Header --------------------------------------------------------------
-function Header({ stepIdx, path, onExit, onBack }: { stepIdx: number; path?: number[]; onExit: () => void; onBack: () => void }) {
+function Header({ stepIdx, path, onExit, onBack, crisisSignal }: { stepIdx: number; path?: number[]; onExit: () => void; onBack: () => void; crisisSignal?: number }) {
   const dots = path && path.length ? path : [0, 1, 2, 3, 4];
   return (
     <header className="w-full px-5 pt-5 pb-3">
@@ -1277,7 +1690,7 @@ function Header({ stepIdx, path, onExit, onBack }: { stepIdx: number; path?: num
         </div>
       )}
       <div className="w-full flex justify-center pt-2">
-        <CrisisSupportLink />
+        <CrisisSupportLink openSignal={crisisSignal} />
       </div>
     </header>
   );
@@ -1722,7 +2135,7 @@ function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
 }
 
 // --- Step 5 --------------------------------------------------------------
-function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis, onGetHelp }: {
+function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis, onGetHelp, patternNote, who5Due, onOfferWho5 }: {
   reflection: string;
   loading: boolean;
   plan: NextStepsPlan | null;
@@ -1739,6 +2152,13 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
   loadingAlternatives?: boolean;
   showCrisis?: boolean;
   onGetHelp?: () => void;
+  /** Repeated-pattern detection (category 3.2 of the adaptive engine) — a
+   * plain-language note when the same signal has shown up several times
+   * recently. Never forces anything; onOfferWho5 is a separate, optional
+   * offer for the same moment. */
+  patternNote?: string | null;
+  who5Due?: boolean;
+  onOfferWho5?: () => void;
 }) {
 
   return (
@@ -1776,6 +2196,30 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {patternNote && (
+        <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
+          <p className="eyebrow mb-2" style={{ color: FOREST }}>A pattern worth naming</p>
+          <p className="text-[13.5px]" style={{ color: INK }}>{patternNote}</p>
+        </div>
+      )}
+
+      {who5Due && onOfferWho5 && (
+        <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
+          <p className="eyebrow mb-2" style={{ color: FOREST }}>A validated wellbeing check</p>
+          <p className="text-[13.5px] mb-3" style={{ color: INK }}>
+            It's been a couple of weeks — want to do the WHO-5, a short, validated wellbeing measure? It's separate from today's check-in.
+          </p>
+          <button
+            type="button"
+            onClick={onOfferWho5}
+            className="text-[13px] font-medium underline"
+            style={{ color: FOREST }}
+          >
+            Take the WHO-5 (5 questions)
+          </button>
         </div>
       )}
 

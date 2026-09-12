@@ -8,6 +8,7 @@ import { requireAiConsent } from "../_shared/ai-consent.ts";
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildTonePrompt } from "../_shared/tone.ts";
+import { keywordRisk } from "../_shared/risk-keywords.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -316,36 +317,8 @@ Return ONLY compact JSON: {"inferred_tags": string[], "categories": string[]}.
 // ─── Severity model ──────────────────────────────────────────────────────────
 // 1 general wellbeing · 2 emotional difficulty · 3 high distress · 4 high risk.
 
-// Only language that indicates an ACTIVE, ongoing threat or intent right now.
-// Past-tense disclosures ("I was abused", "I was raped years ago") describe
-// something the person is carrying, not an emergency, and must never on their
-// own produce "get somewhere safe" style steps.
-const RISK_KEYWORDS = [
-  "suicide", "suicidal", "kill myself", "end my life", "end it all", "want to die",
-  "wanna die", "better off dead", "no reason to live", "self-harm", "self harm",
-  "selfharm", "cut myself", "hurt myself", "overdose",
-  "abusing me", "he hits me", "she hits me", "beats me", "beating me",
-  "not safe at home", "not safe right now", "i am in danger", "i'm in danger",
-  "threatened to kill", "going to hurt me", "he is here", "she is here",
-];
-
-// Past-tense / historical phrasing that must NOT be treated as current danger.
-const HISTORICAL_MARKERS = [
-  "was raped", "was assaulted", "was abused", "used to", "years ago", "when i was a child",
-  "as a child", "happened to me", "survivor of", "in the past", "growing up",
-];
-
-function keywordRisk(text: string): boolean {
-  const lower = (text || "").toLowerCase();
-  if (!lower.trim()) return false;
-  if (HISTORICAL_MARKERS.some((m) => lower.includes(m))) {
-    // Historical context: only self-harm / suicide intent still counts as acute.
-    return ["suicide", "suicidal", "kill myself", "end my life", "want to die", "hurt myself", "overdose"]
-      .some((k) => lower.includes(k));
-  }
-  return RISK_KEYWORDS.some((k) => lower.includes(k));
-}
-
+// keywordRisk() (deterministic keyword + historical-context-aware scan) now
+// lives in ../_shared/risk-keywords.ts, shared with check-in risk scanning.
 
 const TITLE_BY_TRIGGER: Record<string, string> = {
   anxiety: "Finding steady ground",
