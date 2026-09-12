@@ -153,6 +153,8 @@ export function MomentReflection({
   accentColor = 'hsl(var(--sage))',
 }: MomentReflectionProps) {
   const { goBack } = useSmartBack('/dashboard');
+  const navigate = useNavigate();
+  const [savingReflection, setSavingReflection] = useState(false);
   const { user } = useAuth();
   const { logCompletion, logOutcome } = useActionCompletion();
   const [answered, setAnswered] = useState<Answer | null>(null);
