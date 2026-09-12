@@ -190,19 +190,38 @@ idle(() => {
       }, 30 * 60 * 1000);
 
       // A new service worker took control, which means a genuinely new build
-      // is live. Never reload underneath the user: offer it instead.
+      // is live. Never reload underneath the user: offer it instead. Each new
+      // version bumps a generation counter; dismissing the prompt records the
+      // current generation so the same version never nags again, while the
+      // next version can offer once more.
       let offered = false;
       navigator.serviceWorker?.addEventListener("controllerchange", async () => {
         if (offered) return;
         offered = true;
+        let gen = 1;
+        try {
+          gen = Number(localStorage.getItem("theralink:sw-gen") ?? "0") + 1;
+          localStorage.setItem("theralink:sw-gen", String(gen));
+          if (localStorage.getItem("theralink:sw-update-dismissed") === String(gen)) return;
+        } catch {
+          /* storage unavailable; still offer */
+        }
         try {
           const { toast } = await import("sonner");
+          const markDismissed = () => {
+            try { localStorage.setItem("theralink:sw-update-dismissed", String(gen)); } catch { /* ignore */ }
+          };
           toast("A new version of Theralink is ready", {
             description: "Refresh when you're ready — nothing will be lost.",
             duration: Infinity,
+            onDismiss: markDismissed,
+            onAutoClose: markDismissed,
             action: {
               label: "Refresh",
-              onClick: () => window.location.reload(),
+              onClick: () => {
+                markDismissed();
+                window.location.reload();
+              },
             },
           });
         } catch {
