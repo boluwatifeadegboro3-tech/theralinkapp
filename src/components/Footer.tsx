@@ -54,11 +54,6 @@ export function Footer() {
                   {t('footer.linkTherapistPage', 'Therapist page')}
                 </Link>
               </li>
-              <li>
-                <Link to="/auth" className={linkClass}>
-                  {t('footer.linkEarlyAccess', 'Early access')}
-                </Link>
-              </li>
             </ul>
           </div>
 
