@@ -39,6 +39,10 @@ const SAGE = 'hsl(var(--sage))';
 
 const INITIAL_PAGE = 10;
 const PAGE_SIZE = 20;
+const DB_FETCH_BATCH = 500;
+
+const HISTORY_COLUMNS =
+  'id, entry_type, title, mood_int, stress_int, reflection_text, feeling_tags, mood_words, body_zones, opening_question, opening_answer, one_sentence, voice_used, time_band, reflection, additional_notes, created_at, mode';
 
 type Bucket = 'today' | 'yesterday' | 'week' | 'earlier';
 const BUCKET_LABELS: Record<Bucket, string> = {
@@ -83,6 +87,12 @@ export default function History() {
   const [loading, setLoading] = useState(true);
   const [visibleCount, setVisibleCount] = useState(INITIAL_PAGE);
   const [selected, setSelected] = useState<JournalEntryRow | null>(null);
+  // Older than the initial DB_FETCH_BATCH rows previously had no way to be
+  // reached at all — "View all entries" only paged through what was already
+  // in memory. hasMoreInDb tracks whether the last fetch filled a full
+  // batch (meaning there may be older rows still unfetched).
+  const [hasMoreInDb, setHasMoreInDb] = useState(false);
+  const [fetchingMore, setFetchingMore] = useState(false);
 
   useEffect(() => {
     if (!authLoading && !user) navigate('/auth');
@@ -102,14 +112,38 @@ export default function History() {
       setLoading(true);
       const { data } = await supabase
         .from('check_ins')
-        .select('id, entry_type, title, mood_int, stress_int, reflection_text, feeling_tags, mood_words, body_zones, opening_question, opening_answer, one_sentence, voice_used, time_band, reflection, additional_notes, created_at, mode')
+        .select(HISTORY_COLUMNS)
         .eq('user_id', user.id)
         .order('created_at', { ascending: false })
-        .limit(500);
-      if (data) setRows(data as Row[]);
+        .range(0, DB_FETCH_BATCH - 1);
+      if (data) {
+        setRows(data as Row[]);
+        setHasMoreInDb(data.length === DB_FETCH_BATCH);
+      }
       setLoading(false);
     })();
   }, [user]);
+
+  const loadMore = async () => {
+    const nextVisible = visibleCount + PAGE_SIZE;
+    // Only hit the database once the next page would need rows we haven't
+    // fetched yet — otherwise this is just paging through what's in memory.
+    if (nextVisible > filtered.length && hasMoreInDb && user && !fetchingMore) {
+      setFetchingMore(true);
+      const { data } = await supabase
+        .from('check_ins')
+        .select(HISTORY_COLUMNS)
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false })
+        .range(rows.length, rows.length + DB_FETCH_BATCH - 1);
+      if (data) {
+        setRows((prev) => [...prev, ...(data as Row[])]);
+        setHasMoreInDb(data.length === DB_FETCH_BATCH);
+      }
+      setFetchingMore(false);
+    }
+    setVisibleCount(nextVisible);
+  };
 
   const filtered = useMemo(() => {
     if (filter === 'journal') return rows.filter((r) => r.entry_type === 'journal');
@@ -118,7 +152,9 @@ export default function History() {
 
   const visible = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
   const grouped = useMemo(() => groupByBucket(visible), [visible]);
-  const hasMore = filtered.length > visibleCount;
+  // Also offer "load more" when the current filter has run out locally but
+  // there may be further-back rows in the database that still match it.
+  const hasMore = filtered.length > visibleCount || hasMoreInDb;
 
   const isCheckinRow = (r: Row) => r.entry_type !== 'journal';
 
@@ -324,12 +360,13 @@ export default function History() {
               <div style={{ marginTop: 8, textAlign: 'center' }}>
                 <button
                   type="button"
-                  onClick={() => setVisibleCount((v) => v + PAGE_SIZE)}
+                  onClick={loadMore}
+                  disabled={fetchingMore}
                   style={{
                     background: 'none',
                     border: 'none',
                     padding: '8px 16px',
-                    cursor: 'pointer',
+                    cursor: fetchingMore ? 'default' : 'pointer',
                     fontSize: 13,
                     color: MUTED,
                     fontFamily: 'inherit',
@@ -337,7 +374,7 @@ export default function History() {
                     textUnderlineOffset: 4,
                   }}
                 >
-                  View all entries
+                  {fetchingMore ? 'Loading…' : 'View all entries'}
                 </button>
               </div>
             )}
