@@ -41,6 +41,9 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
+  const { country } = useCrisisCountry();
+  const crisisCountry = findCrisisCountry(country);
+
   const isClient = viewerRole === 'client';
   // Only block when billing is paused (status.reason === 'billing_locked').
   // Therapist's per-client messaging toggle no longer blocks the UI.
