@@ -898,6 +898,51 @@ export default function CheckInFlow() {
     }
   };
 
+  // "Continue with my focus" — generate fresh actions for the same focus
+  // area, keeping the theme the person chose or wrote about.
+  const continueWithFocus = async () => {
+    const current = nextPlan;
+    if (!current) return;
+    const tried = unique([...triedStepIds, ...completedStepIds, ...current.steps.map((s) => s.id)]);
+    setTriedStepIds(tried);
+    setPlanPersonalizing(true);
+    try {
+      const a = analysis ?? analyzeCheckInText([openingAnswer, oneSentence, allMoods.join(' ')].filter(Boolean).join(' '));
+      const { data, error } = await supabase.functions.invoke('personalize-checkin-next-steps', {
+        body: {
+          theme: current.theme,
+          steps: current.steps,
+          exclude_ids: tried,
+          feeling_state: distressed ? 'struggling' : 'okay',
+          signals: {
+            openingText: [openingAnswer, contextAnswer, wouldHelp].filter(Boolean).join('. '),
+            oneSentence,
+            moodWords: allMoods,
+            bodyZones: unique([...a.bodyZones, ...zones]),
+            moodInt: a.moodInt,
+            stressInt: a.stressInt,
+          },
+        },
+      });
+      if (!error && (data as any)?.steps?.length) {
+        const next: NextStepsPlan = { theme: (data as any).theme ?? current.theme, steps: (data as any).steps };
+        setNextPlan(next);
+        setActionFeedback(null);
+        setCompletedStepIds([]);
+        setDoneRealLifeIds([]);
+        const rowId = savedRowId ?? resumeId;
+        if (rowId) {
+          await supabase.from('check_ins').update({ next_steps: next as any }).eq('id', rowId);
+        }
+      }
+    } catch (e) {
+      console.warn('continue with focus failed', e);
+    } finally {
+      setPlanPersonalizing(false);
+    }
+  };
+
+
   // Resume: if landing on /check-in?resume=<id>, hydrate Step 5 from the saved row.
   useEffect(() => {
     if (!resumeId || !user) return;
