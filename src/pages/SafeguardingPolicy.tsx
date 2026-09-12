@@ -64,7 +64,7 @@ function generatePDF() {
   heading('4. Therapist Responsibilities');
   write('Therapists using Theralink retain full clinical responsibility for their clients. Specifically:', 9);
   write('• Review risk flags promptly when notified', 9);
-  write('• Maintain their own safeguarding procedures in accordance with their professional body and jurisdiction (for example BACP, UKCP or BPS in the UK; APA, NASW or state licensing boards in the US; equivalent regulators elsewhere)', 9);
+  write('• Maintain their own safeguarding procedures in accordance with the professional body and regulator that applies where they practise', 9);
   write('• Escalate concerns through their own clinical governance framework', 9);
   write('• Document safeguarding actions within their own professional records', 9);
   y += 4;
@@ -93,14 +93,24 @@ function generatePDF() {
   y += 4;
 
   heading('8. Children and Young People');
-  write('Theralink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with the safeguarding legislation that applies in their country, and UK safeguarding legislation where the user is in the UK.', 9);
+  write('Theralink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with the safeguarding legislation that applies in the user\'s country.', 9);
   y += 4;
 
-  heading('9. Review');
-  write('This policy is reviewed annually and updated as needed to reflect changes in legislation, platform capabilities, or best practice guidance from the ICO and relevant professional bodies.', 9);
+  heading('9. United Kingdom');
+  write('This section applies to users and therapists in the United Kingdom. Everywhere else, the general sections above apply and your own national services, regulators and legislation take their place.', 9);
+  write('• Emergency services: 999. NHS non-emergency medical help: 111.', 9);
+  write('• Samaritans: call 116 123, free, 24 hours a day, every day.', 9);
+  write('• Shout: text SHOUT to 85258 for free, 24-hour text support.', 9);
+  write('• UK therapists are expected to follow the safeguarding requirements of their professional body, such as the BACP, UKCP or BPS.', 9);
+  write('• UK safeguarding legislation, including the Children Act 1989 and 2004 and the Care Act 2014, applies to concerns raised about users in the UK.', 9);
+  write('• Data protection concerns in the UK can be raised with the Information Commissioner\'s Office (ICO).', 9);
   y += 4;
 
-  heading('10. Contact');
+  heading('10. Review');
+  write('This policy is reviewed annually and updated as needed to reflect changes in legislation, platform capabilities, or best practice guidance from the relevant regulators and professional bodies.', 9);
+  y += 4;
+
+  heading('11. Contact');
   write('Safeguarding concerns: info@theralinkapp.me', 9);
   write('Location: United Kingdom', 9);
 
@@ -179,7 +189,7 @@ export default function SafeguardingPolicy() {
               <p className="text-muted-foreground leading-relaxed">Therapists using Theralink retain <strong>full clinical responsibility</strong> for their clients:</p>
               <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
                 <li>Review risk flags promptly when notified</li>
-                <li>Maintain their own safeguarding procedures in accordance with their professional body and jurisdiction (for example BACP, UKCP or BPS in the UK; APA, NASW or state licensing boards in the US; equivalent regulators elsewhere)</li>
+                <li>Maintain their own safeguarding procedures in accordance with the professional body and regulator that applies where they practise</li>
                 <li>Escalate concerns through their own clinical governance framework</li>
                 <li>Document safeguarding actions within their own professional records</li>
               </ul>
@@ -219,16 +229,30 @@ export default function SafeguardingPolicy() {
 
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">8. Children and Young People</h2>
-              <p className="text-muted-foreground leading-relaxed">Theralink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with the safeguarding legislation that applies in their country, and UK safeguarding legislation where the user is in the UK.</p>
+              <p className="text-muted-foreground leading-relaxed">Theralink is not intended for users under 18. If we become aware a user is under 18, their account will be suspended and appropriate steps taken in accordance with the safeguarding legislation that applies in the user's country.</p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">9. Review</h2>
-              <p className="text-muted-foreground leading-relaxed">This policy is reviewed annually and updated as needed to reflect changes in legislation, platform capabilities, or best practice guidance from the ICO and relevant professional bodies.</p>
+              <h2 className="text-xl font-semibold text-foreground">9. United Kingdom</h2>
+              <p className="text-muted-foreground leading-relaxed">This section applies to users and therapists in the United Kingdom. Everywhere else, the general sections above apply and your own national services, regulators and legislation take their place.</p>
+              <ul className="list-disc pl-6 space-y-1.5 text-muted-foreground">
+                <li>Emergency services: 999. NHS non-emergency medical help: 111.</li>
+                <li>Samaritans: call 116 123, free, 24 hours a day, every day.</li>
+                <li>Shout: text SHOUT to 85258 for free, 24-hour text support.</li>
+                <li>UK therapists are expected to follow the safeguarding requirements of their professional body, such as the BACP, UKCP or BPS.</li>
+                <li>UK safeguarding legislation, including the Children Act 1989 and 2004 and the Care Act 2014, applies to concerns raised about users in the UK.</li>
+                <li>Data protection concerns in the UK can be raised with the Information Commissioner's Office (ICO).</li>
+              </ul>
+              <p className="text-muted-foreground leading-relaxed">If you are outside the UK, use the country selector above to see the crisis lines that apply where you are.</p>
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-xl font-semibold text-foreground">10. Contact</h2>
+              <h2 className="text-xl font-semibold text-foreground">10. Review</h2>
+              <p className="text-muted-foreground leading-relaxed">This policy is reviewed annually and updated as needed to reflect changes in legislation, platform capabilities, or best practice guidance from the relevant regulators and professional bodies.</p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl font-semibold text-foreground">11. Contact</h2>
               <ul className="list-none pl-0 space-y-1.5 text-muted-foreground">
                 <li>Email: <a href="mailto:info@theralinkapp.me" className="text-primary hover:underline">info@theralinkapp.me</a></li>
                 <li>Location: United Kingdom</li>

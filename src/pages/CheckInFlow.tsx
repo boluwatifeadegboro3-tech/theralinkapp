@@ -343,7 +343,7 @@ const NEED_SLUG_TO_HELP_OPTION: Record<string, string> = Object.fromEntries(
   Object.entries(HELP_OPTION_TO_NEED_SLUG).map(([label, slug]) => [slug, label]),
 );
 const NONE_FEELING = 'None of these feel right';
-const FEEL_NOW_OPTIONS = ['Better', 'A little better', 'Same', 'Worse'];
+const FEEL_NOW_OPTIONS = ['Helpful', 'A little helpful', 'No different', 'Difficult', 'Not sure'];
 
 // Category 6 (functioning impact) — "how is this affecting your life," not
 // just "how do you feel." Only 2-3 of these are ever asked in one session
@@ -528,11 +528,11 @@ export default function CheckInFlow() {
   // True when a ?resume=<id> link points at a check-in that no longer
   // exists or isn't ours — shows an explicit way out instead of a blank Step 5.
   const [resumeNotFound, setResumeNotFound] = useState(false);
-  // "How do you feel now?" after an action — feeds wellbeing data.
+  // "How did that feel?" after an action — feeds wellbeing data.
   const [actionFeedback, setActionFeedback] = useState<string | null>(null);
   const recordActionFeedback = async (value: string) => {
     setActionFeedback(value);
-    const sameOrWorse = value === 'Same' || value === 'Worse';
+    const sameOrWorse = value === 'No different' || value === 'Difficult';
     setSameWorseCount((prev) => (sameOrWorse ? prev + 1 : 0));
     if (sameOrWorse) {
       // Fresh, different suggestions each time. Crisis support is only
@@ -542,10 +542,11 @@ export default function CheckInFlow() {
     const rowId = savedRowId ?? resumeId;
     if (!rowId) return;
     const map: Record<string, string> = {
-      'Better': 'yes',
-      'A little better': 'somewhat',
-      'Same': 'no',
-      'Worse': 'no',
+      'Helpful': 'yes',
+      'A little helpful': 'somewhat',
+      'No different': 'no',
+      'Difficult': 'no',
+      'Not sure': 'somewhat',
     };
     try {
       await supabase
@@ -913,6 +914,51 @@ export default function CheckInFlow() {
       setLoadingAlternatives(false);
     }
   };
+
+  // "Continue with my focus" — generate fresh actions for the same focus
+  // area, keeping the theme the person chose or wrote about.
+  const continueWithFocus = async () => {
+    const current = nextPlan;
+    if (!current) return;
+    const tried = unique([...triedStepIds, ...completedStepIds, ...current.steps.map((s) => s.id)]);
+    setTriedStepIds(tried);
+    setPlanPersonalizing(true);
+    try {
+      const a = analysis ?? analyzeCheckInText([openingAnswer, oneSentence, allMoods.join(' ')].filter(Boolean).join(' '));
+      const { data, error } = await supabase.functions.invoke('personalize-checkin-next-steps', {
+        body: {
+          theme: current.theme,
+          steps: current.steps,
+          exclude_ids: tried,
+          feeling_state: distressed ? 'struggling' : 'okay',
+          signals: {
+            openingText: [openingAnswer, contextAnswer, wouldHelp].filter(Boolean).join('. '),
+            oneSentence,
+            moodWords: allMoods,
+            bodyZones: unique([...a.bodyZones, ...zones]),
+            moodInt: a.moodInt,
+            stressInt: a.stressInt,
+          },
+        },
+      });
+      if (!error && (data as any)?.steps?.length) {
+        const next: NextStepsPlan = { theme: (data as any).theme ?? current.theme, steps: (data as any).steps };
+        setNextPlan(next);
+        setActionFeedback(null);
+        setCompletedStepIds([]);
+        setDoneRealLifeIds([]);
+        const rowId = savedRowId ?? resumeId;
+        if (rowId) {
+          await supabase.from('check_ins').update({ next_steps: next as any }).eq('id', rowId);
+        }
+      }
+    } catch (e) {
+      console.warn('continue with focus failed', e);
+    } finally {
+      setPlanPersonalizing(false);
+    }
+  };
+
 
   // Resume: if landing on /check-in?resume=<id>, hydrate Step 5 from the saved row.
   useEffect(() => {
@@ -1324,10 +1370,29 @@ export default function CheckInFlow() {
 
 
                   onPickStep={(step) => {
+                    const persistCompletion = () => {
+                      // Persist focus action completions so Progress/Themes
+                      // can pick them up — not just localStorage.
+                      const focusArea = nextPlan?.theme ?? 'general';
+                      void supabase
+                        .from('user_tool_entries')
+                        .insert({
+                          user_id: user.id,
+                          tool_type: 'focus_action',
+                          entry_data: {
+                            focus_area: focusArea,
+                            step_id: step.id,
+                            step_title: step.title,
+                            source: 'focus_action',
+                          },
+                        })
+                        .then(() => undefined);
+                    };
                     // Real-life steps happen away from the app: mark them done
                     // in place instead of navigating anywhere.
                     if (step.tool === 'real_life' || !step.route) {
                       setDoneRealLifeIds((prev) => (prev.includes(step.id) ? prev : [...prev, step.id]));
+                      persistCompletion();
                       return;
                     }
                     // Mark it done the moment it's opened, so coming back
@@ -1336,6 +1401,7 @@ export default function CheckInFlow() {
                       setCheckInReturn(savedRowId, step.id);
                       markCheckInStepDone(savedRowId, step.id);
                       setCompletedStepIds((prev) => (prev.includes(step.id) ? prev : [...prev, step.id]));
+                      persistCompletion();
                     }
                     navigate(step.route);
                   }}
@@ -2193,7 +2259,7 @@ function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
 }
 
 // --- Step 5 --------------------------------------------------------------
-function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis, onGetHelp, patternNote, who5Due, onOfferWho5 }: {
+function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis, onGetHelp, patternNote, who5Due, onOfferWho5, onContinueWithFocus, onGetOtherRecommendation, sameWorse }: {
   reflection: string;
   loading: boolean;
   plan: NextStepsPlan | null;
@@ -2217,6 +2283,12 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
   patternNote?: string | null;
   who5Due?: boolean;
   onOfferWho5?: () => void;
+  /** Generate fresh actions for the same focus area. */
+  onContinueWithFocus?: () => void;
+  /** Fetch different alternatives (only offered when feeling same/worse). */
+  onGetOtherRecommendation?: () => void;
+  /** True when the last feedback was "No different" or "Difficult". */
+  sameWorse?: boolean;
 }) {
 
   return (
@@ -2348,7 +2420,8 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
 
       {showFeedback && (
         <div className="rounded-2xl p-4 text-left" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
-          <p className="eyebrow mb-3" style={{ color: FOREST }}>How do you feel now?</p>
+          <p className="eyebrow mb-1" style={{ color: FOREST }}>Done for today.</p>
+          <p className="text-[14px] mb-3" style={{ color: INK, fontFamily: "'Outfit', sans-serif" }}>How did that feel?</p>
           <div className="grid grid-cols-2 gap-2">
             {FEEL_NOW_OPTIONS.map((opt) => {
               const active = feedback === opt;

@@ -12,6 +12,8 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter,
 } from '@/components/ui/dialog';
 import { Link } from 'react-router-dom';
+import { useCrisisCountry } from '@/hooks/useCrisisCountry';
+import { findCrisisCountry } from '@/config/crisisResources';
 
 function formatDateSeparator(date: Date): string {
   if (isToday(date)) return 'Today';
@@ -38,6 +40,9 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
   const [showCrisisModal, setShowCrisisModal] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
+
+  const { country } = useCrisisCountry();
+  const crisisCountry = findCrisisCountry(country);
 
   const isClient = viewerRole === 'client';
   // Only block when billing is paused (status.reason === 'billing_locked').
@@ -135,10 +140,29 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
           <div className="flex gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
             <p>
-              Theralink isn’t for urgent support. If you’re in crisis, contact{' '}
-              <a className="underline font-medium" href="tel:116123">Samaritans 116 123</a>,{' '}
-              <a className="underline font-medium" href="sms:85258&body=SHOUT">Shout (text 85258)</a>, or{' '}
-              <a className="underline font-medium" href="tel:999">999</a>. Your therapist may not see your message until your next session.
+              Theralink isn’t for urgent support. If you’re in crisis,{' '}
+              {crisisCountry ? (
+                <>
+                  contact{' '}
+                  {crisisCountry.lines[0]?.call && (
+                    <>
+                      <a className="underline font-medium" href={`tel:${crisisCountry.lines[0].call}`}>
+                        {crisisCountry.lines[0].name} {crisisCountry.lines[0].call}
+                      </a>{' '}
+                      or{' '}
+                    </>
+                  )}
+                  <a className="underline font-medium" href={`tel:${crisisCountry.emergencyNumber}`}>
+                    {crisisCountry.emergencyNumber}
+                  </a>
+                </>
+              ) : (
+                <>
+                  see{' '}
+                  <Link to="/get-help" className="underline font-medium">crisis support for your country</Link>
+                </>
+              )}
+              . Your therapist may not see your message until your next session.
             </p>
           </div>
         </div>
@@ -155,7 +179,15 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
               Your therapist's account is on hold. Existing chat history is still visible.
               For urgent support, see{' '}
               <Link to="/get-help" className="underline text-primary">Get help</Link>{' '}
-              or contact <a className="underline" href="tel:116123">Samaritans 116 123</a>.
+              {crisisCountry && (
+                <>
+                  {' '}or call{' '}
+                  <a className="underline" href={`tel:${crisisCountry.emergencyNumber}`}>
+                    {crisisCountry.emergencyNumber}
+                  </a>
+                </>
+              )}
+              .
             </p>
           </div>
         ) : (
@@ -174,6 +206,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                 onClick={handleSend}
                 disabled={!newMessage.trim() || sending}
                 size="icon"
+                aria-label="Send message"
                 className="shrink-0"
               >
                 {sending ? (
@@ -203,18 +236,40 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2">
-            <a href="tel:116123" className="flex items-center gap-3 rounded-md border border-border p-3 hover:bg-muted">
-              <Phone className="h-4 w-4 text-primary" />
-              <div className="text-sm"><strong>Samaritans</strong> · 116 123 · 24/7</div>
-            </a>
-            <a href="sms:85258&body=SHOUT" className="flex items-center gap-3 rounded-md border border-border p-3 hover:bg-muted">
-              <MessageSquare className="h-4 w-4 text-primary" />
-              <div className="text-sm"><strong>Shout</strong> · Text 85258 · 24/7</div>
-            </a>
-            <a href="tel:999" className="flex items-center gap-3 rounded-md border border-destructive/30 bg-destructive/5 p-3 hover:bg-destructive/10">
-              <Phone className="h-4 w-4 text-destructive" />
-              <div className="text-sm"><strong>999</strong> · Immediate emergency</div>
-            </a>
+            {crisisCountry ? (
+              <>
+                {crisisCountry.lines.map((line) => (
+                  <a
+                    key={line.name}
+                    href={line.call ? `tel:${line.call}` : line.text ? `sms:${line.text}` : line.chatUrl}
+                    className="flex items-center gap-3 rounded-md border border-border p-3 hover:bg-muted"
+                  >
+                    {line.call ? (
+                      <Phone className="h-4 w-4 text-primary" />
+                    ) : (
+                      <MessageSquare className="h-4 w-4 text-primary" />
+                    )}
+                    <div className="text-sm">
+                      <strong>{line.name}</strong>
+                      {line.call ? ` · ${line.call}` : line.text ? ` · Text ${line.text}` : ''} · {line.hours}
+                    </div>
+                  </a>
+                ))}
+                <a
+                  href={`tel:${crisisCountry.emergencyNumber}`}
+                  className="flex items-center gap-3 rounded-md border border-destructive/30 bg-destructive/5 p-3 hover:bg-destructive/10"
+                >
+                  <Phone className="h-4 w-4 text-destructive" />
+                  <div className="text-sm">
+                    <strong>{crisisCountry.emergencyNumber}</strong> · {crisisCountry.emergencyLabel}
+                  </div>
+                </a>
+              </>
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                Choose your country on the support page to see verified crisis lines where you are.
+              </p>
+            )}
           </div>
           <DialogFooter>
             <Button asChild variant="outline">
