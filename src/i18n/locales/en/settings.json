@@ -54,6 +54,28 @@
     "current": "Current language",
     "select": "Select language"
   },
+  "tone": {
+    "title": "How Thera speaks to you",
+    "description": "Thera and your daily plans follow these. Change them any time.",
+    "saving": "Saving",
+    "saved": "Saved",
+    "nameLabel": "What should we call you?",
+    "namePlaceholder": "Your name, a nickname, anything",
+    "pronounsLabel": "Your pronouns",
+    "pronounsCustomPlaceholder": "Or type your own",
+    "preferNotToSay": "Prefer not to say",
+    "languagePrefsLabel": "Language preferences",
+    "languagePrefsHint": "Pick as many as fit. Leave blank if you have no preference.",
+    "options": {
+      "plain_language": { "label": "Plain language", "hint": "No clinical or therapy jargon." },
+      "gender_neutral": { "label": "Gender-neutral wording", "hint": "Avoid gendered words entirely." },
+      "no_toxic_positivity": { "label": "Skip the cheerleading", "hint": "No \"you've got this\" or forced brightness." },
+      "direct": { "label": "Be direct with me", "hint": "Say the thing. Fewer soft openings." },
+      "no_diagnosis_language": { "label": "Avoid diagnosis words", "hint": "Describe experiences, not labels." },
+      "shorter_replies": { "label": "Keep replies short", "hint": "A few sentences, not paragraphs." },
+      "tough_love": { "label": "I'm okay with tough love", "hint": "Thera can be blunt when calling out a pattern will help more than comfort. Never during a safety conversation." }
+    }
+  },
   "circles": {
     "title": "My Circles",
     "description": "Manage your circle memberships"

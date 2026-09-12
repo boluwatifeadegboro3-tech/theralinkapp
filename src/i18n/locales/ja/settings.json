@@ -85,5 +85,48 @@
     "description": "元に戻せないアカウント操作",
     "deleteAccount": "アカウントを削除",
     "deleteWarning": "この操作は元に戻せません。すべてのデータが完全に削除されます。"
+  },
+  "tone": {
+    "title": "Theraのあなたへの話し方",
+    "description": "Theraと毎日のプランはこれに従います。いつでも変更できます。",
+    "saving": "保存中",
+    "saved": "保存済み",
+    "nameLabel": "何とお呼びすればよいですか?",
+    "namePlaceholder": "お名前、ニックネーム、何でも",
+    "pronounsLabel": "あなたの代名詞",
+    "pronounsCustomPlaceholder": "または自分で入力",
+    "preferNotToSay": "言いたくない",
+    "languagePrefsLabel": "言葉づかいの希望",
+    "languagePrefsHint": "好きなだけ選んでください。特に希望がなければ空欄のままで構いません。",
+    "options": {
+      "plain_language": {
+        "label": "平易な言葉",
+        "hint": "臨床用語やセラピー用語を使いません。"
+      },
+      "gender_neutral": {
+        "label": "ジェンダーニュートラルな表現",
+        "hint": "性別を示す言葉を完全に避けます。"
+      },
+      "no_toxic_positivity": {
+        "label": "無理なポジティブさを避ける",
+        "hint": "「あなたならできる」といった無理な励ましはしません。"
+      },
+      "direct": {
+        "label": "率直に話してほしい",
+        "hint": "最初の一文で本題を言います。柔らかい前置きは少なめに。"
+      },
+      "no_diagnosis_language": {
+        "label": "診断的な言葉を避ける",
+        "hint": "レッテルではなく、体験として説明します。"
+      },
+      "shorter_replies": {
+        "label": "返信を短くする",
+        "hint": "段落ではなく、数文で。"
+      },
+      "tough_love": {
+        "label": "必要なときは厳しい本音でも構わない",
+        "hint": "パターンを指摘することが慰めより役立つときは、Theraは率直に、時には厳しく伝えることがあります。安全に関わる話題では決してそうしません。"
+      }
+    }
   }
 }

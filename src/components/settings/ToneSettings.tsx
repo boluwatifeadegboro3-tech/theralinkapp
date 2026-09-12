@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { MessageCircleHeart, Check, Loader2 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -13,6 +14,11 @@ import { useProfileAutosave } from '@/hooks/useProfileAutosave';
  * option is optional. Saved automatically.
  */
 
+// Pronoun values are stored and compared as literal English tokens (the
+// backend prompt in supabase/functions/_shared/tone.ts checks against
+// "prefer not to say" verbatim) — only the "prefer not to say" option's
+// displayed label is translated; the pronoun tokens themselves stay in
+// English since they're forwarded as-is to the AI regardless of UI language.
 const PRONOUN_OPTIONS = [
   'she/her',
   'he/him',
@@ -22,45 +28,18 @@ const PRONOUN_OPTIONS = [
   'Prefer not to say',
 ];
 
-export const TONE_OPTIONS: { key: string; label: string; hint: string }[] = [
-  {
-    key: 'plain_language',
-    label: 'Plain language',
-    hint: 'No clinical or therapy jargon.',
-  },
-  {
-    key: 'gender_neutral',
-    label: 'Gender-neutral wording',
-    hint: 'Avoid gendered words entirely.',
-  },
-  {
-    key: 'no_toxic_positivity',
-    label: 'Skip the cheerleading',
-    hint: 'No "you\'ve got this" or forced brightness.',
-  },
-  {
-    key: 'direct',
-    label: 'Be direct with me',
-    hint: 'Say the thing. Fewer soft openings.',
-  },
-  {
-    key: 'no_diagnosis_language',
-    label: 'Avoid diagnosis words',
-    hint: 'Describe experiences, not labels.',
-  },
-  {
-    key: 'shorter_replies',
-    label: 'Keep replies short',
-    hint: 'A few sentences, not paragraphs.',
-  },
-  {
-    key: 'tough_love',
-    label: "I'm okay with tough love",
-    hint: 'Thera can be blunt when calling out a pattern will help more than comfort. Never during a safety conversation.',
-  },
-];
+export const TONE_OPTION_KEYS = [
+  'plain_language',
+  'gender_neutral',
+  'no_toxic_positivity',
+  'direct',
+  'no_diagnosis_language',
+  'shorter_replies',
+  'tough_love',
+] as const;
 
 export function ToneSettings() {
+  const { t } = useTranslation('settings');
   const { user, profile, refreshProfile } = useAuth();
   const [pronouns, setPronouns] = useState('');
   const [nameToUse, setNameToUse] = useState('');
@@ -101,10 +80,10 @@ export function ToneSettings() {
           <div>
             <CardTitle className="flex items-center gap-2">
               <MessageCircleHeart className="h-5 w-5 text-primary" />
-              How Thera speaks to you
+              {t('tone.title')}
             </CardTitle>
             <CardDescription className="mt-1">
-              Thera and your daily plans follow these. Change them any time.
+              {t('tone.description')}
             </CardDescription>
           </div>
           {status !== 'idle' && (
@@ -114,11 +93,11 @@ export function ToneSettings() {
             >
               {status === 'saving' ? (
                 <>
-                  <Loader2 className="h-3 w-3 animate-spin" /> Saving
+                  <Loader2 className="h-3 w-3 animate-spin" /> {t('tone.saving')}
                 </>
               ) : (
                 <>
-                  <Check className="h-3 w-3 text-primary" /> Saved
+                  <Check className="h-3 w-3 text-primary" /> {t('tone.saved')}
                 </>
               )}
             </span>
@@ -128,21 +107,22 @@ export function ToneSettings() {
 
       <CardContent className="space-y-6">
         <div className="space-y-2">
-          <Label htmlFor="tone-name">What should we call you?</Label>
+          <Label htmlFor="tone-name">{t('tone.nameLabel')}</Label>
           <Input
             id="tone-name"
             value={nameToUse}
             onChange={(e) => setNameToUse(e.target.value)}
-            placeholder="Your name, a nickname, anything"
+            placeholder={t('tone.namePlaceholder')}
             maxLength={50}
           />
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="tone-pronouns">Your pronouns</Label>
+          <Label htmlFor="tone-pronouns">{t('tone.pronounsLabel')}</Label>
           <div className="flex flex-wrap gap-2">
             {PRONOUN_OPTIONS.map((p) => {
               const active = pronouns === p;
+              const displayLabel = p === 'Prefer not to say' ? t('tone.preferNotToSay') : p;
               return (
                 <button
                   key={p}
@@ -156,7 +136,7 @@ export function ToneSettings() {
                       : 'border-border text-muted-foreground hover:border-primary/40 hover:text-foreground',
                   )}
                 >
-                  {p}
+                  {displayLabel}
                 </button>
               );
             })}
@@ -165,7 +145,7 @@ export function ToneSettings() {
             id="tone-pronouns"
             value={PRONOUN_OPTIONS.includes(pronouns) ? '' : pronouns}
             onChange={(e) => setPronouns(e.target.value)}
-            placeholder="Or type your own"
+            placeholder={t('tone.pronounsCustomPlaceholder')}
             maxLength={40}
             className="mt-2"
           />
@@ -173,13 +153,13 @@ export function ToneSettings() {
 
         <div className="space-y-3">
           <div>
-            <Label>Language preferences</Label>
+            <Label>{t('tone.languagePrefsLabel')}</Label>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Pick as many as fit. Leave blank if you have no preference.
+              {t('tone.languagePrefsHint')}
             </p>
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
-            {TONE_OPTIONS.map(({ key, label, hint }) => {
+            {TONE_OPTION_KEYS.map((key) => {
               const active = tones.includes(key);
               return (
                 <button
@@ -195,10 +175,10 @@ export function ToneSettings() {
                   )}
                 >
                   <span className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-medium text-foreground">{label}</span>
+                    <span className="text-sm font-medium text-foreground">{t(`tone.options.${key}.label`)}</span>
                     {active && <Check className="h-4 w-4 shrink-0 text-primary" />}
                   </span>
-                  <span className="mt-0.5 block text-xs text-muted-foreground">{hint}</span>
+                  <span className="mt-0.5 block text-xs text-muted-foreground">{t(`tone.options.${key}.hint`)}</span>
                 </button>
               );
             })}

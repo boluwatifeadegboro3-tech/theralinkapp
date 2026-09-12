@@ -85,5 +85,48 @@
     "therapistPortal": "Therapist Portal",
     "moderatorConsole": "Moderator Console",
     "adminConsole": "Admin Console"
+  },
+  "tone": {
+    "title": "Comment Thera vous parle",
+    "description": "Thera et vos plans quotidiens suivent ces préférences. Modifiez-les à tout moment.",
+    "saving": "Enregistrement",
+    "saved": "Enregistré",
+    "nameLabel": "Comment devrions-nous vous appeler ?",
+    "namePlaceholder": "Votre nom, un surnom, n'importe quoi",
+    "pronounsLabel": "Vos pronoms",
+    "pronounsCustomPlaceholder": "Ou saisissez le vôtre",
+    "preferNotToSay": "Je préfère ne pas le dire",
+    "languagePrefsLabel": "Préférences de langage",
+    "languagePrefsHint": "Choisissez-en autant que vous voulez. Laissez vide si vous n'avez pas de préférence.",
+    "options": {
+      "plain_language": {
+        "label": "Langage simple",
+        "hint": "Aucun jargon clinique ou thérapeutique."
+      },
+      "gender_neutral": {
+        "label": "Formulation neutre",
+        "hint": "Éviter entièrement les mots genrés."
+      },
+      "no_toxic_positivity": {
+        "label": "Pas de positivité forcée",
+        "hint": "Pas de \"vous allez y arriver\" ni d'optimisme forcé."
+      },
+      "direct": {
+        "label": "Soyez direct avec moi",
+        "hint": "Dites les choses directement. Moins d'introductions douces."
+      },
+      "no_diagnosis_language": {
+        "label": "Éviter les mots de diagnostic",
+        "hint": "Décrire les expériences, pas des étiquettes."
+      },
+      "shorter_replies": {
+        "label": "Réponses plus courtes",
+        "hint": "Quelques phrases, pas des paragraphes."
+      },
+      "tough_love": {
+        "label": "Je suis d'accord avec la franchise si nécessaire",
+        "hint": "Thera peut être direct, voire brut, pour nommer un schéma quand cela aide plus que le réconfort. Jamais lors d'une conversation liée à la sécurité."
+      }
+    }
   }
 }

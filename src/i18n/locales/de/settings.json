@@ -85,5 +85,48 @@
     "description": "Irreversible Kontoaktionen",
     "deleteAccount": "Konto löschen",
     "deleteWarning": "Diese Aktion kann nicht rückgängig gemacht werden. Alle Ihre Daten werden dauerhaft gelöscht."
+  },
+  "tone": {
+    "title": "Wie Thera mit Ihnen spricht",
+    "description": "Thera und Ihre täglichen Pläne richten sich danach. Ändern Sie dies jederzeit.",
+    "saving": "Wird gespeichert",
+    "saved": "Gespeichert",
+    "nameLabel": "Wie sollen wir Sie nennen?",
+    "namePlaceholder": "Ihr Name, ein Spitzname, was auch immer",
+    "pronounsLabel": "Ihre Pronomen",
+    "pronounsCustomPlaceholder": "Oder geben Sie Ihr eigenes ein",
+    "preferNotToSay": "Möchte ich nicht angeben",
+    "languagePrefsLabel": "Sprachliche Präferenzen",
+    "languagePrefsHint": "Wählen Sie so viele wie passend. Leer lassen, wenn Sie keine Präferenz haben.",
+    "options": {
+      "plain_language": {
+        "label": "Einfache Sprache",
+        "hint": "Kein klinischer oder therapeutischer Fachjargon."
+      },
+      "gender_neutral": {
+        "label": "Geschlechtsneutrale Sprache",
+        "hint": "Geschlechtsspezifische Wörter vollständig vermeiden."
+      },
+      "no_toxic_positivity": {
+        "label": "Keine erzwungene Positivität",
+        "hint": "Kein \"Du schaffst das\" oder erzwungener Optimismus."
+      },
+      "direct": {
+        "label": "Sprechen Sie direkt mit mir",
+        "hint": "Kommen Sie gleich zur Sache. Weniger sanfte Einleitungen."
+      },
+      "no_diagnosis_language": {
+        "label": "Diagnosewörter vermeiden",
+        "hint": "Erlebtes beschreiben, keine Etiketten."
+      },
+      "shorter_replies": {
+        "label": "Kürzere Antworten",
+        "hint": "Ein paar Sätze, keine Absätze."
+      },
+      "tough_love": {
+        "label": "Ich bin mit deutlicher Ehrlichkeit einverstanden",
+        "hint": "Thera darf direkt und unverblümt sein, wenn das Benennen eines Musters mehr hilft als Trost. Niemals bei sicherheitsrelevanten Themen."
+      }
+    }
   }
 }

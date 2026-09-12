@@ -85,5 +85,48 @@
     "description": "Azioni irreversibili sull'account",
     "deleteAccount": "Elimina account",
     "deleteWarning": "Questa azione non può essere annullata. Tutti i tuoi dati verranno eliminati permanentemente."
+  },
+  "tone": {
+    "title": "Come Thera ti parla",
+    "description": "Thera e i tuoi piani quotidiani seguono queste preferenze. Cambiale quando vuoi.",
+    "saving": "Salvataggio",
+    "saved": "Salvato",
+    "nameLabel": "Come dovremmo chiamarti?",
+    "namePlaceholder": "Il tuo nome, un soprannome, qualsiasi cosa",
+    "pronounsLabel": "I tuoi pronomi",
+    "pronounsCustomPlaceholder": "Oppure scrivi il tuo",
+    "preferNotToSay": "Preferisco non dirlo",
+    "languagePrefsLabel": "Preferenze linguistiche",
+    "languagePrefsHint": "Scegline quante vuoi. Lascia vuoto se non hai preferenze.",
+    "options": {
+      "plain_language": {
+        "label": "Linguaggio semplice",
+        "hint": "Niente gergo clinico o terapeutico."
+      },
+      "gender_neutral": {
+        "label": "Linguaggio neutro rispetto al genere",
+        "hint": "Evitare del tutto le parole di genere."
+      },
+      "no_toxic_positivity": {
+        "label": "Niente positività forzata",
+        "hint": "Niente \"ce la puoi fare\" o ottimismo forzato."
+      },
+      "direct": {
+        "label": "Sii diretto con me",
+        "hint": "Vai dritto al punto. Meno introduzioni morbide."
+      },
+      "no_diagnosis_language": {
+        "label": "Evitare parole diagnostiche",
+        "hint": "Descrivere le esperienze, non le etichette."
+      },
+      "shorter_replies": {
+        "label": "Risposte più brevi",
+        "hint": "Poche frasi, non paragrafi."
+      },
+      "tough_love": {
+        "label": "Va bene se sei duro quando serve",
+        "hint": "Thera può essere diretta, anche brusca, quando serve nominare uno schema più di quanto serva consolare. Mai in una conversazione sulla sicurezza."
+      }
+    }
   }
 }

@@ -85,5 +85,48 @@
     "description": "Onomkeerbare accountacties",
     "deleteAccount": "Account Verwijderen",
     "deleteWarning": "Deze actie kan niet ongedaan worden gemaakt. Al uw gegevens worden permanent verwijderd."
+  },
+  "tone": {
+    "title": "Hoe Thera met je praat",
+    "description": "Thera en je dagelijkse plannen volgen dit. Wijzig het op elk moment.",
+    "saving": "Bezig met opslaan",
+    "saved": "Opgeslagen",
+    "nameLabel": "Hoe moeten we je noemen?",
+    "namePlaceholder": "Je naam, een bijnaam, wat dan ook",
+    "pronounsLabel": "Jouw voornaamwoorden",
+    "pronounsCustomPlaceholder": "Of typ je eigen",
+    "preferNotToSay": "Zeg ik liever niet",
+    "languagePrefsLabel": "Taalvoorkeuren",
+    "languagePrefsHint": "Kies er zoveel als je wilt. Laat leeg als je geen voorkeur hebt.",
+    "options": {
+      "plain_language": {
+        "label": "Eenvoudige taal",
+        "hint": "Geen klinisch of therapeutisch jargon."
+      },
+      "gender_neutral": {
+        "label": "Genderneutraal taalgebruik",
+        "hint": "Vermijd genderspecifieke woorden helemaal."
+      },
+      "no_toxic_positivity": {
+        "label": "Geen geforceerde positiviteit",
+        "hint": "Geen \"je kan dit\" of geforceerd optimisme."
+      },
+      "direct": {
+        "label": "Wees direct tegen mij",
+        "hint": "Zeg het meteen. Minder zachte inleidingen."
+      },
+      "no_diagnosis_language": {
+        "label": "Vermijd diagnosewoorden",
+        "hint": "Beschrijf ervaringen, geen labels."
+      },
+      "shorter_replies": {
+        "label": "Houd antwoorden kort",
+        "hint": "Een paar zinnen, geen alinea's."
+      },
+      "tough_love": {
+        "label": "Ik vind harde eerlijkheid oké als het nodig is",
+        "hint": "Thera mag direct, zelfs bot zijn als het benoemen van een patroon meer helpt dan troost. Nooit tijdens een gesprek over veiligheid."
+      }
+    }
   }
 }

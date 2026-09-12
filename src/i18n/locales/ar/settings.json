@@ -85,5 +85,48 @@
     "therapistPortal": "Therapist Portal",
     "moderatorConsole": "Moderator Console",
     "adminConsole": "Admin Console"
+  },
+  "tone": {
+    "title": "كيف تتحدث Thera معك",
+    "description": "تتبع Thera وخططك اليومية هذه التفضيلات. غيّرها في أي وقت.",
+    "saving": "جارٍ الحفظ",
+    "saved": "تم الحفظ",
+    "nameLabel": "كيف يجب أن نناديك؟",
+    "namePlaceholder": "اسمك، لقب، أي شيء",
+    "pronounsLabel": "ضمائرك",
+    "pronounsCustomPlaceholder": "أو اكتب ضمائرك الخاصة",
+    "preferNotToSay": "أفضل عدم الإفصاح",
+    "languagePrefsLabel": "تفضيلات اللغة",
+    "languagePrefsHint": "اختر ما يناسبك. اتركه فارغًا إذا لم يكن لديك تفضيل.",
+    "options": {
+      "plain_language": {
+        "label": "لغة بسيطة",
+        "hint": "دون مصطلحات سريرية أو علاجية."
+      },
+      "gender_neutral": {
+        "label": "صياغة محايدة جندريًا",
+        "hint": "تجنّب الكلمات المرتبطة بالجنس تمامًا."
+      },
+      "no_toxic_positivity": {
+        "label": "بلا إيجابية مصطنعة",
+        "hint": "لا \"أنت قادر على ذلك\" ولا تفاؤل مصطنع."
+      },
+      "direct": {
+        "label": "كن مباشرًا معي",
+        "hint": "قل الأمر مباشرة. مقدمات ألطف أقل."
+      },
+      "no_diagnosis_language": {
+        "label": "تجنّب مصطلحات التشخيص",
+        "hint": "وصف التجربة لا وصمها بتسميات."
+      },
+      "shorter_replies": {
+        "label": "ردود أقصر",
+        "hint": "بضع جمل، لا فقرات."
+      },
+      "tough_love": {
+        "label": "لا مانع لدي من الصراحة القاسية عند الحاجة",
+        "hint": "يمكن لـ Thera أن تكون مباشرة، حتى قاسية، عند تسمية نمط ما إذا كان ذلك أكثر فائدة من المواساة. لا يحدث هذا أبدًا في أي محادثة تتعلق بالسلامة."
+      }
+    }
   }
 }
