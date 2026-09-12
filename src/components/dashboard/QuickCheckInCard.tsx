@@ -23,6 +23,18 @@ const FACES = [
 
 const DEFAULT_TOPICS = ['Work', 'Sleep', 'People', 'Money', 'Health', 'Nothing specific'];
 const CUSTOM_KEY = 'theralink:checkin_topics';
+
+// "What would help right now?" (category 12) — the one thing added beyond
+// mood/topics/sleep/energy, because it directly connects measurement to an
+// action rather than just describing how someone feels. Single-select and
+// optional, in service of staying fast.
+const NEED_OPTIONS: { value: string; label: string }[] = [
+  { value: 'calm_down', label: 'Calm down' },
+  { value: 'think_it_through', label: 'Think it through' },
+  { value: 'rest', label: 'Rest' },
+  { value: 'talk_to_someone', label: 'Talk to someone' },
+  { value: 'not_sure', label: 'Not sure' },
+];
 /** Compact 1-5 scale used for sleep and energy, with a direction hint. */
 function ScaleRow({
   label,
@@ -83,6 +95,7 @@ export function QuickCheckInCard() {
   const [sleep, setSleep] = useState<number | null>(null);
   const [energy, setEnergy] = useState<number | null>(null);
   const [tags, setTags] = useState<string[]>([]);
+  const [need, setNeed] = useState<string | null>(null);
 
   const [custom, setCustom] = useState<string[]>([]);
   const [adding, setAdding] = useState(false);
@@ -179,10 +192,23 @@ export function QuickCheckInCard() {
         sleep_quality_int: sleep,
         energy_level_int: energy,
         free_text: tags.filter((tag) => tag !== 'Nothing specific').join(', ') || null,
-        additional_notes: { source: 'dashboard_quick_checkin' },
+        needs_help_now: need ? [need] : null,
+        additional_notes: { source: 'dashboard_quick_checkin', needs_help_now: need },
       } as any).select('id').single();
       if (error) throw error;
-      setTodayId((data as any)?.id ?? null);
+      const newId = (data as any)?.id ?? null;
+      // What's on your mind is also this check-in's life-context signal —
+      // no separate step, same tap.
+      if (newId && tags.some((t) => t !== 'Nothing specific')) {
+        void supabase.from('check_in_dimensions').insert({
+          check_in_id: newId,
+          user_id: user.id,
+          category: 'life_context',
+          data: { tags: normalised, note: null },
+          source: 'user_direct',
+        });
+      }
+      setTodayId(newId);
       setTodayMood(mood);
       setTodayTags(normalised);
       setSaved(true);
@@ -377,8 +403,33 @@ export function QuickCheckInCard() {
         />
       </div>
 
-
-
+      {/* 4. What would help */}
+      <div className="mt-6 pt-4 border-t border-card-border/70">
+        <p className="text-[13px] font-medium" style={{ color: INK }}>What would help right now?</p>
+        <div className="flex flex-wrap gap-1.5 mt-2.5">
+          {NEED_OPTIONS.map((opt) => {
+            const active = need === opt.value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => setNeed((prev) => (prev === opt.value ? null : opt.value))}
+                aria-pressed={active}
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[12.5px] transition-colors"
+                style={{
+                  background: active ? FOREST : 'transparent',
+                  color: active ? '#fff' : INK_SOFT,
+                  border: `1px solid ${active ? FOREST : 'rgba(0,0,0,0.10)'}`,
+                  fontWeight: active ? 600 : 400,
+                }}
+              >
+                {active && <Check className="h-3.5 w-3.5 shrink-0" />}
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       {/* 3. Log */}
       <div className="mt-5 flex items-center justify-between gap-3">
@@ -401,6 +452,7 @@ export function QuickCheckInCard() {
             if (sleep !== null) p.set('s', String(sleep));
             if (energy !== null) p.set('e', String(energy));
             if (tags.length) p.set('tags', tags.join(','));
+            if (need) p.set('need', need);
             // If today's row is already known (an earlier save this session),
             // pass it along so the full flow updates it instead of creating
             // a second row for the same day.
