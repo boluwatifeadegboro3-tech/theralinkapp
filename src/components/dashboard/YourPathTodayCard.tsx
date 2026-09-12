@@ -169,21 +169,13 @@ function CarryingStage({
 
       // Regenerate before switching stages so the path opens with actions
       // shaped around the new carrying tags, not yesterday's cached plan.
-      await Promise.allSettled([
-        invokeFn('generate-todays-focus', {
-            force: true,
-            preserve_header: false,
-            life_experiences: experienceIds,
-            custom_focus_areas: customs,
-        }),
-        invokeFn('generate-focus-plan', {
-            force: true,
-            local_hour: new Date().getHours(),
-            custom_text: customs[0],
-            life_experiences: experienceIds,
-            custom_focus_areas: customs,
-        }),
-      ]);
+      await invokeFn('generate-focus-plan', {
+          force: true,
+          local_hour: new Date().getHours(),
+          custom_text: customs[0],
+          life_experiences: experienceIds,
+          custom_focus_areas: customs,
+      });
       // Refresh the shared intelligence profile so downstream surfaces see
       // the updated carrying snapshot immediately.
       supabase.functions

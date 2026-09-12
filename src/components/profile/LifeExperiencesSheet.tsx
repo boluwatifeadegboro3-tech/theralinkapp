@@ -35,6 +35,7 @@ export function LifeExperiencesSheet({ open, onOpenChange }: Props) {
       .update({
         life_experiences: value as any,
         life_experiences_prompted_at: new Date().toISOString(),
+        focus_areas_updated_at: new Date().toISOString(),
       })
       .eq('id', user.id);
     if (error) {
@@ -45,11 +46,13 @@ export function LifeExperiencesSheet({ open, onOpenChange }: Props) {
     await refreshProfile();
     // Notify Today's Focus + related surfaces to re-generate silently so
     // the dashboard reflects the latest emotional context without a reload.
+    // The dirty flag also covers the case where the dashboard card isn't
+    // mounted right now to catch the event below.
     try {
       if (typeof window !== 'undefined') {
+        localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
         window.dispatchEvent(new CustomEvent('theralink:life-context-saved'));
       }
-      await supabase.functions.invoke('generate-todays-focus', { body: { force: true } });
     } catch (err) {
       console.warn('Focus regeneration failed after carrying update', err);
     }
