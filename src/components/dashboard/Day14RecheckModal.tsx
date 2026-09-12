@@ -10,12 +10,15 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Sparkles } from 'lucide-react';
+import { OVERLAY_PRIORITY, useOverlaySlot } from '@/lib/overlayQueue';
 
 export function Day14RecheckModal() {
   const { show, dismiss, complete } = useDay14Recheck();
   const navigate = useNavigate();
+  // Wait its turn if another prompt is already on screen.
+  const canShow = useOverlaySlot('day14-recheck', OVERLAY_PRIORITY.day14, show);
 
-  if (!show) return null;
+  if (!canShow) return null;
 
   const onRetune = async () => {
     await complete();
