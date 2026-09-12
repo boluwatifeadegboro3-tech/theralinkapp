@@ -255,11 +255,14 @@ export default function History() {
         <div
           role="tablist"
           aria-label="Filter entries"
-          style={{ display: 'flex', gap: 18, marginBottom: 24 }}
+          style={{ display: 'flex', gap: 18, marginBottom: 24, flexWrap: 'wrap' }}
         >
           {([
-            { id: 'journal', label: 'Journal' },
+            { id: 'all', label: 'Everything' },
             { id: 'checkins', label: 'Check ins' },
+            { id: 'journal', label: 'Journal' },
+            { id: 'reflections', label: 'Reflections' },
+            { id: 'ritual', label: 'Evening ritual' },
           ] as { id: Filter; label: string }[]).map((f) => {
             const active = filter === f.id;
             return (
