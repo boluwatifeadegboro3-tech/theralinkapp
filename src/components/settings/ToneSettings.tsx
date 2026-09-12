@@ -53,6 +53,11 @@ export const TONE_OPTIONS: { key: string; label: string; hint: string }[] = [
     label: 'Keep replies short',
     hint: 'A few sentences, not paragraphs.',
   },
+  {
+    key: 'tough_love',
+    label: "I'm okay with tough love",
+    hint: 'Thera can be blunt when calling out a pattern will help more than comfort. Never during a safety conversation.',
+  },
 ];
 
 export function ToneSettings() {

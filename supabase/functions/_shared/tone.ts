@@ -1,6 +1,7 @@
 /**
- * Inclusive language preferences chosen by the person in Settings ->
- * "How we speak to you". These only shape *voice*, never capability.
+ * Language and emotional-register preferences chosen by the person in
+ * Settings -> "How Thera speaks to you". These only shape *voice*, never
+ * capability, and never override the safety rules in the calling prompt.
  *
  * Keep the keys in sync with TONE_OPTIONS in
  * src/components/settings/ToneSettings.tsx.
@@ -19,6 +20,8 @@ const TONE_RULES: Record<string, string> = {
     "Avoid diagnostic labels ('depression', 'anxiety disorder', 'trauma response'). Describe the lived experience instead.",
   shorter_replies:
     "Keep replies short — a few sentences at most unless they ask for more.",
+  tough_love:
+    "This person has said they're okay with tough love. When a pattern, an excuse, or avoidance is worth naming plainly, you may be direct and unflinching about it — even blunt — instead of softening it. This is still care, not harshness for its own sake: land the point, then stay with them. This NEVER applies to anything touching safety, self-harm, suicide, or crisis — in those moments always default to warm, gentle, and supportive regardless of this preference.",
 };
 
 export function buildTonePrompt(profile: {
