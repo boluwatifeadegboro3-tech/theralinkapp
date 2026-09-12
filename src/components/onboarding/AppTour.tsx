@@ -39,6 +39,8 @@ export function AppTour() {
   const { profile, userRole } = useAuth();
   const navigate = useNavigate();
   const [visible, setVisible] = useState(false);
+  // The tour outranks every other prompt, so nothing appears on top of it.
+  const canShow = useOverlaySlot('app-tour', OVERLAY_PRIORITY.tour, visible);
   const [step, setStep] = useState(0);
 
   const isTherapist = userRole === 'therapist' || userRole === 'admin';

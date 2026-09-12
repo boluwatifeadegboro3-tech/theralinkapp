@@ -19,6 +19,8 @@ export function Week4ReflectionModal() {
   const [open, setOpen] = useState(false);
   const [answer, setAnswer] = useState<Answer | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  // Never stack on top of another prompt.
+  const canShow = useOverlaySlot('week4-reflection', OVERLAY_PRIORITY.week4, open);
 
   useEffect(() => {
     if (!user || !profile) return;
