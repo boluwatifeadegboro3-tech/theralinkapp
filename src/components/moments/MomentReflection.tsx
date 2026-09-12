@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 import { ArrowRight, Sparkles, LifeBuoy } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -152,6 +153,8 @@ export function MomentReflection({
   accentColor = 'hsl(var(--sage))',
 }: MomentReflectionProps) {
   const { goBack } = useSmartBack('/dashboard');
+  const navigate = useNavigate();
+  const [savingReflection, setSavingReflection] = useState(false);
   const { user } = useAuth();
   const { logCompletion, logOutcome } = useActionCompletion();
   const [answered, setAnswered] = useState<Answer | null>(null);
@@ -178,7 +181,10 @@ export function MomentReflection({
           user_id: user.id,
           tool_type: `moment_${momentId}`,
           entry_data: { mood_after: answer, source: 'moment_reflection', round: rounds + 1 } as any,
-        });
+          // This moment has been worked through and rated, so it is finished —
+          // it must not reappear under "Your saved work".
+          completed_at: new Date().toISOString(),
+        } as any);
         triggerIntelligenceUpdate();
       } catch {/* silent */}
       try {
@@ -210,6 +216,33 @@ export function MomentReflection({
     setAnswered(null);
   };
 
+  /**
+   * Keep the win. Saves a short reflection into the same history everything
+   * else lands in, then offers the person a way to read it back.
+   */
+  const saveAsReflection = async () => {
+    if (!user?.id || savingReflection) return;
+    setSavingReflection(true);
+    const label = momentLabel(momentId);
+    const body = `${label} helped today. I felt better afterwards.`;
+    const { error } = await (supabase as any).from('check_ins').insert({
+      user_id: user.id,
+      mode: 'reflection',
+      title: label,
+      reflection_text: body,
+      free_text: body,
+      feeling_tags: [momentId],
+    });
+    setSavingReflection(false);
+    if (error) {
+      toast.error('Could not save that reflection');
+      return;
+    }
+    toast.success('Saved to your history', {
+      action: { label: 'View', onClick: () => navigate('/history?tab=reflections') },
+    });
+  };
+
   if (answered === 'better') {
     return (
       <div className="mt-10 mb-2 max-w-md mx-auto px-4 animate-in fade-in duration-500">
@@ -226,14 +259,16 @@ export function MomentReflection({
           </p>
           <p className="text-sm opacity-80 mb-4">Tiny wins land in the nervous system. Want to capture it?</p>
           <div className="flex flex-col gap-2">
-            <Link
-              to="/reflections"
-              className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
+            <button
+              type="button"
+              disabled={savingReflection}
+              onClick={saveAsReflection}
+              className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors disabled:opacity-70"
               style={{ background: accentColor, color: 'hsl(var(--cream))' }}
             >
-              <span>Save as a reflection</span>
+              <span>{savingReflection ? 'Saving…' : 'Save as a reflection'}</span>
               <ArrowRight className="h-4 w-4" />
-            </Link>
+            </button>
             <Link
               to="/dashboard"
               className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"

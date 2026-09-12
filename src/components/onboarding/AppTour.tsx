@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import theralinkLogo from '@/assets/theralink-logo.webp';
+import { OVERLAY_PRIORITY, useOverlaySlot } from '@/lib/overlayQueue';
 
 const CLIENT_KEY = 'theralink_tour_client_seen';
 const THERAPIST_KEY = 'theralink_tour_therapist_seen';
@@ -39,6 +40,8 @@ export function AppTour() {
   const { profile, userRole } = useAuth();
   const navigate = useNavigate();
   const [visible, setVisible] = useState(false);
+  // The tour outranks every other prompt, so nothing appears on top of it.
+  const canShow = useOverlaySlot('app-tour', OVERLAY_PRIORITY.tour, visible);
   const [step, setStep] = useState(0);
 
   const isTherapist = userRole === 'therapist' || userRole === 'admin';
@@ -393,7 +396,7 @@ export function AppTour() {
 
   return (
     <AnimatePresence>
-      {visible && (
+      {canShow && (
         <>
           <motion.div
             initial={{ opacity: 0 }}

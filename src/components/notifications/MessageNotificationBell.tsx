@@ -34,7 +34,7 @@ function getMeta(type: string) {
 function getRoute(type: NotificationType, userRole: string | null): string {
   const isTherapist = userRole === 'therapist' || userRole === 'admin';
   switch (type) {
-    case 'therapist_client': return isTherapist ? '/therapist' : '/my-therapist';
+    case 'therapist_client': return isTherapist ? '/therapist?tab=messages' : '/my-therapist?chat=1';
     case 'session_request':  return isTherapist ? '/therapist' : '/my-therapist';
     case 'session_response': return isTherapist ? '/therapist' : '/my-therapist';
     case 'new_assignment':   return isTherapist ? '/therapist' : '/my-therapist';

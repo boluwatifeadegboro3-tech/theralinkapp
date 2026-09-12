@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Loader2, Sparkles, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft } from 'lucide-react';
 
@@ -66,6 +66,15 @@ export default function MyTherapist() {
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [loading, setLoading] = useState(true);
   const [chatOpen, setChatOpen] = useState(false);
+  /**
+   * Deep links from the therapist's public profile and from message
+   * notifications say which therapist to show and whether to open the
+   * conversation straight away.
+   */
+  const [searchParams] = useSearchParams();
+  const wantedTherapistId = searchParams.get('therapist');
+  const wantedConnectionId = searchParams.get('connection');
+  const wantsChat = searchParams.get('chat') === '1' || searchParams.get('tab') === 'messages';
 
 
   // Availability / request session state
@@ -174,11 +183,17 @@ export default function MyTherapist() {
     }
     setPendingInvite(null);
 
-    const connData = rows.find((r) => r.id === selectedId) ?? rows[0];
+    const connData =
+      rows.find((r) => r.id === selectedId) ??
+      rows.find((r) => r.id === wantedConnectionId) ??
+      rows.find((r) => r.therapist_user_id === wantedTherapistId) ??
+      rows[0];
+    if (!selectedId) setSelectedId(connData.id);
+    if (wantsChat) setChatOpen(true);
 
     const { data: profile } = await supabase
       .from('therapist_profiles_public')
-      .select('id, nickname, therapist_bio, therapist_avatar_url, therapist_specialties, timezone')
+      .select('id, nickname, therapist_bio, therapist_avatar_url, therapist_specialties')
       .eq('id', connData.therapist_user_id)
       .maybeSingle();
 

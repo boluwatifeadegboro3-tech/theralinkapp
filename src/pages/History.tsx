@@ -27,7 +27,16 @@ interface Row extends JournalEntryRow {
   additional_notes?: any;
 }
 
-type Filter = 'journal' | 'checkins';
+type Filter = 'all' | 'checkins' | 'journal' | 'reflections' | 'ritual';
+
+/** Which group of the history an entry belongs to. */
+function categoryFor(r: Row): Exclude<Filter, 'all'> {
+  if (r.entry_type === 'journal') return 'journal';
+  const mode = (r.mode ?? '').toLowerCase();
+  if (mode === 'evening_ritual') return 'ritual';
+  if (mode === 'reflection' || mode === 'tool_reflection') return 'reflections';
+  return 'checkins';
+}
 
 const CREAM = 'hsl(var(--cream))';
 const SOFT_BORDER = 'rgba(74,124,106,0.18)';
@@ -78,9 +87,11 @@ export default function History() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { goBack } = useSmartBack('/dashboard');
 
+  const tabParam = searchParams.get('tab');
   const initialFilter: Filter =
-    searchParams.get('tab') === 'journal' ? 'journal'
-    : 'checkins';
+    tabParam === 'journal' || tabParam === 'checkins' || tabParam === 'reflections' || tabParam === 'ritual'
+      ? tabParam
+      : 'all';
 
   const [filter, setFilter] = useState<Filter>(initialFilter);
   const [rows, setRows] = useState<Row[]>([]);
@@ -146,8 +157,8 @@ export default function History() {
   };
 
   const filtered = useMemo(() => {
-    if (filter === 'journal') return rows.filter((r) => r.entry_type === 'journal');
-    return rows.filter((r) => r.entry_type === 'check_in');
+    if (filter === 'all') return rows;
+    return rows.filter((r) => categoryFor(r) === filter);
   }, [rows, filter]);
 
   const visible = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
@@ -244,11 +255,14 @@ export default function History() {
         <div
           role="tablist"
           aria-label="Filter entries"
-          style={{ display: 'flex', gap: 18, marginBottom: 24 }}
+          style={{ display: 'flex', gap: 18, marginBottom: 24, flexWrap: 'wrap' }}
         >
           {([
-            { id: 'journal', label: 'Journal' },
+            { id: 'all', label: 'Everything' },
             { id: 'checkins', label: 'Check ins' },
+            { id: 'journal', label: 'Journal' },
+            { id: 'reflections', label: 'Reflections' },
+            { id: 'ritual', label: 'Evening ritual' },
           ] as { id: Filter; label: string }[]).map((f) => {
             const active = filter === f.id;
             return (

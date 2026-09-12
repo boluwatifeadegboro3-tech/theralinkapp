@@ -100,11 +100,16 @@ export default function JournalEntryPage() {
     typeof entry?.energy_level_int === 'number' ? `Energy ${entry.energy_level_int}/5` : null,
   ].filter(Boolean) as string[];
 
-  const heading =
-    entry?.title?.trim() ||
-    (entry?.mode === 'evening_ritual' || entry?.feeling_tags?.includes('evening_ritual')
-      ? 'Closing the day'
-      : 'Journal entry');
+  // What kind of entry this is, so a check-in never reads as a journal entry.
+  const kindLabel = (() => {
+    if (!entry) return 'Entry';
+    if (entry.mode === 'evening_ritual' || entry.feeling_tags?.includes('evening_ritual')) return 'Closing the day';
+    if (entry.mode === 'reflection' || entry.mode === 'tool_reflection') return 'Reflection';
+    if ((entry as any).entry_type === 'journal') return 'Journal entry';
+    return 'Check in';
+  })();
+
+  const heading = entry?.title?.trim() || kindLabel;
 
   return (
     <div
@@ -173,7 +178,7 @@ export default function JournalEntryPage() {
         ) : (
           <>
             <p style={{ fontSize: 11, color: MUTED, letterSpacing: '0.08em', textTransform: 'uppercase', margin: 0 }}>
-              {date} · {time}
+              {kindLabel} · {date} · {time}
             </p>
             <h1
               style={{

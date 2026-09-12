@@ -248,7 +248,13 @@ export default function TherapistProfilePage() {
               <Check className="w-5 h-5" />
               <span className="text-sm">You're connected with {displayName}</span>
             </div>
-            <Button variant="outline" size="sm" onClick={() => navigate('/therapist')}>Open chat</Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => navigate(`/my-therapist?therapist=${id}&chat=1`)}
+            >
+              Open chat
+            </Button>
           </div>
         ) : connectionStatus === 'pending' ? (
           <div className="space-y-3">

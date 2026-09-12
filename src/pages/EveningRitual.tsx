@@ -77,6 +77,7 @@ export default function EveningRitual() {
       toast.error('Could not save tonight\'s reflection');
       return;
     }
+    toast.success('Saved to your history');
     setDone(true);
     setTimeout(() => navigate('/dashboard'), 2200);
   };
