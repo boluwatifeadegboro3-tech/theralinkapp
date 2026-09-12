@@ -48,7 +48,7 @@ export function TherapistProfileView({
   activeClients = [],
   onNavigate,
 }: { activeClients?: Client[]; onNavigate?: (view: TherapistView) => void } = {}) {
-  const { user } = useAuth();
+  const { user, refreshProfile } = useAuth();
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<string | null>(null);
@@ -89,8 +89,16 @@ export function TherapistProfileView({
     setSaving(label);
     const { error } = await supabase.from('profiles').update(payload as any).eq('id', user.id);
     setSaving(null);
-    if (error) toast({ title: 'Save failed', description: error.message, variant: 'destructive' });
-    else toast({ title: 'Saved', description: `${label} updated.` });
+    if (error) {
+      toast({ title: 'Save failed', description: error.message, variant: 'destructive' });
+    } else {
+      toast({ title: 'Saved', description: `${label} updated.` });
+      // The dashboard greeting and other shared UI read profile from the
+      // auth context, not this component's own local copy — without this,
+      // a saved change (e.g. professional title) only shows up after a
+      // full reload.
+      void refreshProfile();
+    }
   };
 
   const saveIdentity = () =>
