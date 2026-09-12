@@ -179,7 +179,15 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
               Your therapist's account is on hold. Existing chat history is still visible.
               For urgent support, see{' '}
               <Link to="/get-help" className="underline text-primary">Get help</Link>{' '}
-              or contact <a className="underline" href="tel:116123">Samaritans 116 123</a>.
+              {crisisCountry && (
+                <>
+                  {' '}or call{' '}
+                  <a className="underline" href={`tel:${crisisCountry.emergencyNumber}`}>
+                    {crisisCountry.emergencyNumber}
+                  </a>
+                </>
+              )}
+              .
             </p>
           </div>
         ) : (
