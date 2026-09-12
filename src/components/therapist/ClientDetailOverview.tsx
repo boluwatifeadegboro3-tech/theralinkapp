@@ -60,6 +60,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
   const [nextSession, setNextSession] = useState<{ scheduled_at: string } | null>(null);
   const [loading, setLoading] = useState(true);
   const [markingFlagId, setMarkingFlagId] = useState<string | null>(null);
+  const [focusAreas, setFocusAreas] = useState<string[]>([]);
 
   const effectiveClientId = client.client_user_id || client.external_client_id || client.id;
   const isExternal = client.is_external;
@@ -109,13 +110,37 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
             p_client_id: effectiveClientId,
           });
 
-      const [checkInsRes, assignmentsRes, allAssignmentsRes, sessionsRes, flagsRes] = await Promise.all([
+      // Focus areas and life experiences, so a newly connected therapist sees
+      // what the client is working on from the first visit.
+      const profilePromise = isExternal
+        ? Promise.resolve({ data: null })
+        : supabase.rpc('get_client_profile_for_therapist', {
+            p_therapist_id: user.id,
+            p_client_id: effectiveClientId,
+          });
+
+      const [checkInsRes, assignmentsRes, allAssignmentsRes, sessionsRes, flagsRes, profileRes] = await Promise.all([
         checkInsPromise,
         assignmentsPromise,
         allAssignmentsPromise,
         sessionsPromise,
         flagsPromise,
+        profilePromise,
       ]);
+
+      const prof = (profileRes.data as any[])?.[0];
+      if (prof) {
+        const areas: string[] = [
+          ...(Array.isArray(prof.custom_focus_areas) ? prof.custom_focus_areas : []),
+          ...(Array.isArray(prof.support_goals) ? prof.support_goals : []),
+          ...(Array.isArray(prof.life_experiences)
+            ? prof.life_experiences.map((v: any) => (typeof v === 'string' ? v : v?.label ?? v?.id ?? ''))
+            : []),
+        ]
+          .map((s) => String(s).replace(/[_-]+/g, ' ').trim())
+          .filter(Boolean);
+        setFocusAreas([...new Set(areas)].slice(0, 10));
+      }
 
       setCheckIns((checkInsRes.data as CheckIn[]) || []);
       setAssignments((assignmentsRes.data as any[]) || []);
