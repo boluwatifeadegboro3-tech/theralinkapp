@@ -377,6 +377,7 @@ export default function Onboarding() {
                   <InviteCodeRedeemer
                     label="Invite link or code"
                     helper="Your therapist can share an invite link (or short code) from inside their Theralink account. You can also add it later from Settings."
+                    onCodeChange={setInviteCode}
                     onConnected={() => {
                       setInviteConnected(true);
                       setInviteCode('');

@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useSubscription } from '@/hooks/useSubscription';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { toast } from 'sonner';
 
 import {
   ModuleFeedback,
@@ -253,12 +254,16 @@ export default function Tracks() {
     ).length;
     const oldProgress = Math.round((oldCompletedCount / trackModules.length) * 100);
 
-    await supabase
+    const { error: completionError } = await supabase
       .from('module_completions')
       .upsert({
         user_id: user.id,
         module_id: moduleId
       });
+    if (completionError) {
+      toast.error('Could not save your progress. Please try again.');
+      return;
+    }
 
     const newCompletions = [...completions, { module_id: moduleId }];
     setCompletions(newCompletions);
@@ -316,13 +321,16 @@ export default function Tracks() {
   const handleModuleFeedback = async (response: 'yes' | 'somewhat' | 'no') => {
     if (!user || !selectedModule) return;
 
-    await supabase
+    const { error: feedbackError } = await supabase
       .from('module_feedback')
       .insert({
         user_id: user.id,
         module_id: selectedModule.id,
         response,
       });
+    if (feedbackError) {
+      toast.error('Could not save your feedback, but your progress is still recorded.');
+    }
 
     try {
       const completionId = await logCompletion({

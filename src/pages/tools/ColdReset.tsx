@@ -58,15 +58,16 @@ export default function ColdReset() {
   const logCompletion = async () => {
     if (!user || !selected) return;
     try {
-      await (supabase as any).from('user_tool_entries').insert({
+      const { error } = await (supabase as any).from('user_tool_entries').insert({
         user_id: user.id,
         tool_type: 'cold_reset',
         entry_data: { option: selected.id, seconds: selected.seconds },
       });
+      if (error) throw error;
       triggerIntelligenceUpdate();
       toast.success('Logged');
     } catch {
-      /* best-effort */
+      toast.error('Could not log this — your reset still counts, but we could not save it');
     }
     void logActionCompletion({
       actionTitle: `Cold reset · ${selected.label}`,

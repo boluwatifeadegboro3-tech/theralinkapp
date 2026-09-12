@@ -10,6 +10,17 @@ import { cleanAiText } from '@/lib/text/cleanAiText';
 import { visibleTags } from '@/lib/checkin/tagLabels';
 import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 
 const CREAM = '#f4f1ea';
 const BORDER = '#e8e3d8';
@@ -127,14 +138,29 @@ export default function JournalEntryPage() {
             <ArrowLeft size={18} /> Journal
           </button>
           {entry && (
-            <button
-              type="button"
-              onClick={remove}
-              aria-label="Delete entry"
-              style={{ color: '#b08a7a', background: 'transparent', border: 'none', cursor: 'pointer', padding: 4 }}
-            >
-              <Trash2 size={17} />
-            </button>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <button
+                  type="button"
+                  aria-label="Delete entry"
+                  style={{ color: '#b08a7a', background: 'transparent', border: 'none', cursor: 'pointer', padding: 4 }}
+                >
+                  <Trash2 size={17} />
+                </button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Delete this entry?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This can't be undone — the entry will be permanently deleted.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction onClick={remove}>Delete</AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           )}
         </div>
       </header>

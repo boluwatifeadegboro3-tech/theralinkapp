@@ -294,12 +294,15 @@ export default function MyTherapist() {
     }
   };
 
-  const getStartPath = (type: string): string | null => {
-    switch (type) {
+  const getStartPath = (assignment: Assignment): string | null => {
+    switch (assignment.assignment_type) {
       case 'track': return '/tracks';
       case 'module': return '/tracks';
-      case 'skill': return '/skills';
-      case 'journal_prompt': return '/journal';
+      case 'skill': return '/skill-library';
+      case 'journal_prompt':
+        return assignment.instructions
+          ? `/journal/new?prompt=${encodeURIComponent(assignment.instructions)}`
+          : '/journal/new';
       default: return null;
     }
   };
@@ -647,7 +650,7 @@ export default function MyTherapist() {
               </Card>
             ) : (
               assignments.map(a => {
-                const startPath = getStartPath(a.assignment_type);
+                const startPath = getStartPath(a);
                 const isPending = a.status !== 'completed';
                 return (
                   <Card key={a.id} className={`border-border/50 ${isPending ? 'border-primary/20' : ''}`}>

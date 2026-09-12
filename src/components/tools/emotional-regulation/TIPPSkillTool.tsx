@@ -136,7 +136,7 @@ export function TIPPSkillTool() {
     if (!user || !selected) return;
     setSaving(true);
     try {
-      await supabase.from('user_tool_entries').insert({
+      const { error } = await supabase.from('user_tool_entries').insert({
         user_id: user.id,
         tool_type: 'tipp_skill',
         entry_data: {
@@ -146,6 +146,7 @@ export function TIPPSkillTool() {
           reduction: preRating - postRating,
         },
       });
+      if (error) throw error;
       toast.success('TIPP session saved');
       setPhase('saved');
     } catch {
