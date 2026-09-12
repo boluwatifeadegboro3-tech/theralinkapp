@@ -183,7 +183,13 @@ export default function MyTherapist() {
     }
     setPendingInvite(null);
 
-    const connData = rows.find((r) => r.id === selectedId) ?? rows[0];
+    const connData =
+      rows.find((r) => r.id === selectedId) ??
+      rows.find((r) => r.id === wantedConnectionId) ??
+      rows.find((r) => r.therapist_user_id === wantedTherapistId) ??
+      rows[0];
+    if (!selectedId) setSelectedId(connData.id);
+    if (wantsChat) setChatOpen(true);
 
     const { data: profile } = await supabase
       .from('therapist_profiles_public')
