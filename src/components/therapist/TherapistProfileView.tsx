@@ -153,13 +153,13 @@ export function TherapistProfileView({
           <UserCircle className="h-5 w-5 text-primary" /> Professional profile
         </h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Edit what clients see. Credential and licence changes are handled by admins under <span className="font-medium text-foreground">Verification</span>.
+          Edit what clients see. Clients see your years of experience, never your licence details.
         </p>
-        <div className="mt-3">
-          <Badge variant={profile.therapist_verified ? 'default' : 'outline'}>
-            {profile.therapist_verified ? 'Verified' : 'Verification pending'}
-          </Badge>
-        </div>
+        {profile.therapist_verified && (
+          <div className="mt-3">
+            <Badge variant="default">Verified</Badge>
+          </div>
+        )}
       </header>
 
       {/* Directory listing is controlled in Settings → Public profile. */}

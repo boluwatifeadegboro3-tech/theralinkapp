@@ -76,10 +76,8 @@ export default function ResponsibleDisclosure() {
             <section className="space-y-3">
               <h2 className="text-xl font-semibold text-foreground">Machine-readable policy</h2>
               <p className="text-muted-foreground leading-relaxed">
-                The same contact details are published at{' '}
-                <a className="text-primary hover:underline" href="/.well-known/security.txt" target="_blank" rel="noopener noreferrer">
-                  /.well-known/security.txt
-                </a>
+                The same contact details are published in our machine-readable security file at{' '}
+                <span className="font-mono text-foreground">/.well-known/security.txt</span>
                 . Our full incident handling process is in the{' '}
                 <Link to="/security/incident-response" className="text-primary hover:underline">
                   Incident Response Policy
