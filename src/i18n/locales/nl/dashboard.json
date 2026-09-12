@@ -472,5 +472,293 @@
       "needUrgentHelp": "Dringend hulp nodig?",
       "changeFocusAreas": "Mijn focusgebieden wijzigen"
     }
+  },
+  "checkInFlow": {
+    "moodWords": {
+      "settled": "rustig",
+      "heavy": "zwaar",
+      "anxious": "angstig",
+      "flat": "vlak",
+      "okay": "oké",
+      "tired": "moe",
+      "lighter": "lichter",
+      "raw": "rauw",
+      "restless": "rusteloos",
+      "grateful": "dankbaar",
+      "tense": "gespannen",
+      "onEdge": "op scherp",
+      "wired": "opgejaagd",
+      "low": "somber",
+      "numb": "verdoofd",
+      "angry": "boos",
+      "frustrated": "gefrustreerd",
+      "irritable": "prikkelbaar",
+      "exhausted": "uitgeput",
+      "drained": "leeg",
+      "content": "tevreden",
+      "hopeful": "hoopvol",
+      "mixed": "gemengd",
+      "unsure": "onzeker"
+    },
+    "optionLabels": {
+      "somethingHappened": "Er is iets gebeurd",
+      "somethingWorried": "Iets waar ik me zorgen over maak",
+      "workOrStudy": "Werk of studie",
+      "relationships": "Relaties",
+      "myThoughts": "Mijn gedachten",
+      "notSureContext": "Ik weet het niet zeker",
+      "restOrSleep": "Rust of slaap",
+      "peopleAroundMe": "Mensen om me heen",
+      "somethingIDid": "Iets wat ik heb gedaan",
+      "movementOutside": "Bewegen of naar buiten gaan",
+      "workWentWell": "Het werk ging goed",
+      "justToday": "Alleen vandaag",
+      "aFewDays": "Een paar dagen",
+      "coupleWeeks": "Een paar weken",
+      "longerThanThat": "Langer dan dat",
+      "notManageable": "Niet hanteerbaar",
+      "hardToManage": "Moeilijk te hanteren",
+      "manageable": "Hanteerbaar",
+      "fineRightNow": "Nu prima",
+      "calmMeDown": "Iets om me te kalmeren",
+      "thinkThrough": "Hulp om erover na te denken",
+      "smallStep": "Een kleine stap die ik kan zetten",
+      "feelLessAlone": "Me minder alleen voelen",
+      "restNothing": "Rust, niets veeleisends",
+      "dontKnowYet": "Ik weet het nog niet",
+      "everydayTasks": "Dagelijkse taken",
+      "lookingAfterYourself": "Voor jezelf zorgen",
+      "beingAroundPeople": "Onder de mensen zijn",
+      "thingsYouEnjoy": "Dingen die je leuk vindt",
+      "pushedThrough": "Ik heb doorgezet",
+      "tookStepBack": "Ik heb een stap terug gedaan",
+      "talkedToSomeone": "Ik heb met iemand gepraat",
+      "movedBody": "Ik heb bewogen / ben naar buiten gegaan",
+      "triedRelax": "Ik heb geprobeerd te ontspannen of rusten",
+      "avoidedForNow": "Ik heb het voorlopig vermeden",
+      "usedSubstance": "Ik heb alcohol of iets anders gebruikt om ermee om te gaan",
+      "notSureYet": "Nog niet zeker",
+      "noneOfTheseRight": "Geen van deze voelt goed",
+      "helpful": "Hielp",
+      "aLittleHelpful": "Hielp een beetje",
+      "noDifferent": "Geen verschil",
+      "difficult": "Moeilijk",
+      "notSureFeeling": "Niet zeker"
+    },
+    "bodyZones": {
+      "head": "Iets om op te merken aan je hoofd vandaag — spanning, hoofdpijn, mist?",
+      "throat_chest": "Wat merk je op in je keel of borst?",
+      "stomach": "Hoe voelt je maag nu?",
+      "shoulders": "Hoe voelen je schouders en bovenrug?",
+      "hands": "Iets om op te merken aan je handen — spanning, rusteloosheid, stilte?",
+      "legs": "Hoe voelen je benen en voeten nu?"
+    },
+    "openingQuestions": {
+      "griefMorning": "Hoe kom je vandaag aan, met alles wat je met je meedraagt?",
+      "griefAfternoon": "Wat is er de hele dag bij je gebleven?",
+      "griefLateNight": "Wat houdt je vanavond bezig?",
+      "griefDefault": "Wat is er vandaag bij je gebleven?",
+      "burnoutMorning": "Hoe kom je vandaag aan?",
+      "burnoutEveningLateNight": "Hoe zwaar voelde vandaag?",
+      "burnoutDefault": "Hoeveel van vandaag voelt al als te veel?",
+      "anxietyLateNight": "Wat is de gedachte die vanavond blijft terugkomen?",
+      "anxietyMorning": "Waarmee loop je vandaag de dag in?",
+      "anxietyDefault": "Wat trekt er nu aan je?",
+      "relationshipAfternoonEvening": "Hoe ben je vandaag geweest met andere mensen?",
+      "relationshipDefault": "Wat houdt je bezig over de mensen in je leven?",
+      "workMorning": "Hoe loop je vandaag het werk in?",
+      "workDefault": "Hoe voelde het werk vandaag?",
+      "noneMorning": "Hoe kom je vandaag aan?",
+      "noneLateNight": "Wat houdt je vanavond bezig?",
+      "noneEvening": "Hoe landde de dag van vandaag voor je?",
+      "noneDefault": "Wat houdt je nu bezig?"
+    },
+    "sentenceStems": {
+      "anxiousTone": "Maak deze zin af: de gedachte die maar blijft rondcirkelen is…",
+      "tiredTone": "Maak deze zin af: wat mijn lichaam nodig heeft is…",
+      "angryTone": "Maak deze zin af: het deel dat oneerlijk aanvoelt is…",
+      "lowTone": "Maak deze zin af: wat het zwaarst voelt is…",
+      "heavyOrRaw": "Maak deze zin af: wat me nu het meest bezighoudt is…",
+      "lighterOrGrateful": "Maak deze zin af: wat vandaag anders aanvoelde is…",
+      "anxiousOrRestless": "Maak deze zin af: waar ik me het meest zorgen over maak is…",
+      "default": "Maak deze zin af: vandaag voel ik me…"
+    },
+    "fallbackReflection": {
+      "heavy": "Je kwam vandaag met een last aan. Die benoemen is al een kleine daad van zorg. Laat deze avond wat zachter zijn.",
+      "lighter": "Er is vandaag iets verschoven — dat is het opmerken waard. Probeer nog even bij die lichtheid te blijven.",
+      "small": "Bedankt dat je hier bent gekomen. Ook een kleine check-in telt. Jouw dag is gezien."
+    },
+    "toasts": {
+      "saveFailedTitle": "Kon niet opslaan",
+      "saveFailedDesc": "Probeer het opnieuw.",
+      "continueFailedTitle": "Kon niet doorgaan",
+      "continueFailedDesc": "Je antwoorden staan er nog. Probeer het opnieuw."
+    },
+    "step1": {
+      "placeholder": "Schrijf zoveel of zo weinig als je wilt."
+    },
+    "step2": {
+      "heading": "Welk woord voelt nu waar?",
+      "helper": "Kies er maximaal drie. Je kunt elke suggestie van Theralink aanpassen.",
+      "showCustom": "Geen van deze voelt goed",
+      "customPlaceholder": "In je eigen woorden…"
+    },
+    "step3": {
+      "heading": "Waar merk je dit gevoel in je lichaam?",
+      "defaultPrompt": "Tik waar je het voelt.",
+      "ariaBodyOutline": "Lichaamscontour",
+      "ariaChest": "borst",
+      "ariaStomach": "maag",
+      "ariaShoulders": "schouders"
+    },
+    "step4": {
+      "placeholder": "Eén zin is genoeg."
+    },
+    "vitals": {
+      "heading": "Een paar korte vragen",
+      "overallLabel": "Hoe gaat het vandaag over het geheel genomen?",
+      "overallOptions": [
+        "Ik worstel echt",
+        "Worstelend",
+        "Oké",
+        "Best goed",
+        "Goed"
+      ],
+      "energyLabel": "Energie nu",
+      "energyOptions": [
+        "Heel laag",
+        "Laag",
+        "Gemiddeld",
+        "Hoog",
+        "Heel hoog"
+      ],
+      "stressLabel": "Hoe gestrest voel je je?",
+      "stressOptions": [
+        "Helemaal niet",
+        "Een beetje",
+        "Matig",
+        "Hoog",
+        "Heel hoog"
+      ],
+      "sleepLabel": "Hoe heb je geslapen?",
+      "sleepOptions": [
+        "Heel slecht",
+        "Slecht",
+        "Oké",
+        "Goed",
+        "Heel goed"
+      ]
+    },
+    "adaptiveFollowUp": {
+      "thinking": "Ik denk met je mee…",
+      "skip": "Dit overslaan"
+    },
+    "context": {
+      "headingPositive": "Wat denk je dat je geholpen heeft om je zo te voelen?",
+      "headingNegative": "Wat neemt nu de meeste ruimte in?",
+      "chooseAsManyAsFit": "Kies er zoveel als passend zijn.",
+      "customPlaceholder": "In je eigen woorden…"
+    },
+    "functioning": {
+      "scale": [
+        "Helemaal niet",
+        "Een beetje",
+        "Enigszins",
+        "Veel",
+        "Ernstig"
+      ],
+      "heading": "Hoeveel hindert dit je?",
+      "helper": "Niet of je je goed voelt — alleen hoeveel dit deze dingen beïnvloedt, als dat al zo is."
+    },
+    "followUp": {
+      "durationHeading": "Hoe lang speelt dit al?",
+      "manageabilityLabel": "En hoe hanteerbaar voelt het?"
+    },
+    "whatHelps": {
+      "heading": "Wat zou je vandaag helpen?",
+      "helper": "Kies er zoveel als passend zijn.",
+      "customPlaceholder": "Iets anders dat zou helpen…"
+    },
+    "copingStep": {
+      "heading": "Wat heb je eraan gedaan?",
+      "customPlaceholder": "Iets anders"
+    },
+    "skipLink": "Deze overslaan",
+    "notFound": {
+      "heading": "Deze check-in kon niet worden gevonden",
+      "body": "De link is mogelijk verouderd, of hoort bij een andere check-in. Er is niets verloren gegaan — je kunt een nieuwe beginnen.",
+      "startNew": "Nieuwe check-in beginnen"
+    },
+    "patternNote": "Je hebt de laatste tijd meerdere keren weinig energie en slechte slaap genoemd — het is de moeite waard om in de gaten te houden hoe die voor jou samenhangen.",
+    "result": {
+      "whatWeHeard": "Wat we hoorden",
+      "oneMoment": "een moment…",
+      "whatWeNoticed": "Dit merkten we op",
+      "patternWorthNaming": "Een patroon dat het benoemen waard is",
+      "validatedTitle": "Een gevalideerde welzijnscheck",
+      "validatedBody": "Het is een paar weken geleden — wil je de WHO-5 doen, een korte, gevalideerde welzijnsmeting? Dat staat los van de check-in van vandaag.",
+      "takeWho5": "Doe de WHO-5 (5 vragen)",
+      "doingOkay": "Het gaat vandaag goed met je. Blijf inchecken.",
+      "shapingNextSteps": "Je volgende stappen worden voorbereid…",
+      "findingDifferent": "Op zoek naar iets anders…",
+      "whatMightHelpNext": "Wat verder zou kunnen helpen",
+      "done": "Klaar",
+      "doItAgain": "Doe het opnieuw",
+      "doneForTodayEyebrow": "Klaar voor vandaag.",
+      "howDidThatFeel": "Hoe voelde dat?",
+      "notShiftingHeading": "Het lijkt niet te veranderen",
+      "notShiftingBody": "Je hebt een paar dingen geprobeerd en voelt je nog steeds hetzelfde of slechter. Je verdient hulp die je snel kan bereiken — overweeg contact op te nemen met een crisislijn of iemand die je vertrouwt.",
+      "seeSupportOptions": "Bekijk hulpopties",
+      "talkToTheraAboutThis": "Praat hierover met Thera",
+      "viewMyWellbeing": "Dit is je startpunt → Bekijk mijn welzijn",
+      "doneForTodayButton": "Klaar voor vandaag"
+    },
+    "noticedLabels": {
+      "overall": "Over het geheel",
+      "feelings": "Gevoelens",
+      "stress": "Stress",
+      "energy": "Energie",
+      "sleep": "Slaap",
+      "manageability": "Hanteerbaarheid",
+      "goingOnFor": "Speelt al",
+      "onYourMind": "Houdt je bezig",
+      "whatMightHelp": "Wat zou kunnen helpen",
+      "energyLow": "Laag",
+      "energyMedium": "Gemiddeld",
+      "energyHigh": "Hoog",
+      "sleepPoor": "Slecht",
+      "sleepOkay": "Oké",
+      "sleepWell": "Goed"
+    },
+    "wellbeingScale": [
+      "Ik worstel echt",
+      "Worstelend",
+      "Oké",
+      "Best goed",
+      "Goed"
+    ],
+    "stressScale": [
+      "Helemaal niet",
+      "Een beetje",
+      "Matig",
+      "Hoog",
+      "Heel hoog"
+    ],
+    "header": {
+      "closeCheckIn": "Check-in sluiten",
+      "previousStep": "Vorige stap"
+    },
+    "voice": {
+      "micUnsupported": "Opnemen is niet beschikbaar in deze browser.",
+      "emptyRecording": "Ik kon niets horen. Probeer het nog eens.",
+      "tooShort": "Dat was te kort om te transcriberen. Tik, spreek, tik dan opnieuw.",
+      "transcriptionFailed": "Ik kon dat niet transcriberen. Je kunt het opnieuw proberen of typen.",
+      "permissionDenied": "Microfoontoegang is geblokkeerd. Sta de microfoon toe of typ in plaats daarvan.",
+      "startRecording": "Opname starten",
+      "stopRecording": "Opname stoppen",
+      "transcribing": "bezig met transcriberen…",
+      "recordingCaption": "aan het opnemen… tik op het vierkant als je klaar bent"
+    },
+    "continueButton": "Doorgaan"
   }
 }

@@ -472,5 +472,293 @@
       "needUrgentHelp": "긴급한 도움이 필요하신가요?",
       "changeFocusAreas": "포커스 영역 변경하기"
     }
+  },
+  "checkInFlow": {
+    "moodWords": {
+      "settled": "차분함",
+      "heavy": "무거움",
+      "anxious": "불안함",
+      "flat": "무기력함",
+      "okay": "괜찮음",
+      "tired": "피곤함",
+      "lighter": "조금 가벼움",
+      "raw": "예민함",
+      "restless": "안절부절함",
+      "grateful": "감사함",
+      "tense": "긴장됨",
+      "onEdge": "날카로움",
+      "wired": "과흥분됨",
+      "low": "가라앉음",
+      "numb": "무감각함",
+      "angry": "화남",
+      "frustrated": "답답함",
+      "irritable": "짜증남",
+      "exhausted": "지침",
+      "drained": "소진됨",
+      "content": "만족함",
+      "hopeful": "희망적임",
+      "mixed": "복잡함",
+      "unsure": "확신 없음"
+    },
+    "optionLabels": {
+      "somethingHappened": "어떤 일이 있었어요",
+      "somethingWorried": "걱정되는 무언가",
+      "workOrStudy": "일이나 공부",
+      "relationships": "관계",
+      "myThoughts": "내 생각들",
+      "notSureContext": "잘 모르겠어요",
+      "restOrSleep": "휴식이나 수면",
+      "peopleAroundMe": "주변 사람들",
+      "somethingIDid": "제가 한 일",
+      "movementOutside": "움직이거나 밖에 나가는 것",
+      "workWentWell": "일이 잘 됐어요",
+      "justToday": "오늘만",
+      "aFewDays": "며칠",
+      "coupleWeeks": "몇 주 정도",
+      "longerThanThat": "그보다 더 오래",
+      "notManageable": "감당할 수 없음",
+      "hardToManage": "감당하기 어려움",
+      "manageable": "감당할 수 있음",
+      "fineRightNow": "지금은 괜찮음",
+      "calmMeDown": "마음을 진정시킬 무언가",
+      "thinkThrough": "생각을 정리하는 데 도움",
+      "smallStep": "내가 할 수 있는 작은 한 걸음",
+      "feelLessAlone": "덜 외롭게 느끼는 것",
+      "restNothing": "아무것도 요구하지 않는 휴식",
+      "dontKnowYet": "아직 모르겠어요",
+      "everydayTasks": "일상적인 일들",
+      "lookingAfterYourself": "자신을 돌보는 것",
+      "beingAroundPeople": "사람들과 함께 있는 것",
+      "thingsYouEnjoy": "즐기는 것들",
+      "pushedThrough": "버텨냈어요",
+      "tookStepBack": "한 발 물러섰어요",
+      "talkedToSomeone": "누군가와 이야기했어요",
+      "movedBody": "몸을 움직였어요 / 밖에 나갔어요",
+      "triedRelax": "쉬거나 편안해지려고 했어요",
+      "avoidedForNow": "일단 피했어요",
+      "usedSubstance": "대처하려고 술이나 다른 것을 사용했어요",
+      "notSureYet": "아직 잘 모르겠어요",
+      "noneOfTheseRight": "이 중 맞는 게 없어요",
+      "helpful": "도움이 됐어요",
+      "aLittleHelpful": "조금 도움이 됐어요",
+      "noDifferent": "별 차이 없었어요",
+      "difficult": "힘들었어요",
+      "notSureFeeling": "잘 모르겠어요"
+    },
+    "bodyZones": {
+      "head": "오늘 머리에서 느껴지는 것이 있나요 — 긴장, 두통, 멍한 느낌?",
+      "throat_chest": "목이나 가슴에서 무엇이 느껴지나요?",
+      "stomach": "지금 위장은 어떤 느낌인가요?",
+      "shoulders": "어깨와 등 윗부분은 어떤 느낌인가요?",
+      "hands": "손에서 느껴지는 것이 있나요 — 긴장, 불안, 혹은 가만히 있는 느낌?",
+      "legs": "지금 다리와 발은 어떤 느낌인가요?"
+    },
+    "openingQuestions": {
+      "griefMorning": "짊어지고 있는 모든 것과 함께, 오늘을 어떻게 맞이하고 있나요?",
+      "griefAfternoon": "하루 동안 계속 남아 있던 것은 무엇인가요?",
+      "griefLateNight": "오늘 밤 마음에 남아 있는 것은 무엇인가요?",
+      "griefDefault": "오늘 마음에 남아 있던 것은 무엇인가요?",
+      "burnoutMorning": "오늘을 어떻게 맞이하고 있나요?",
+      "burnoutEveningLateNight": "오늘이 얼마나 무겁게 느껴졌나요?",
+      "burnoutDefault": "오늘 중 얼마나 이미 벅차게 느껴지나요?",
+      "anxietyLateNight": "오늘 밤 계속 떠오르는 생각은 무엇인가요?",
+      "anxietyMorning": "무엇을 안고 오늘을 시작하나요?",
+      "anxietyDefault": "지금 무엇이 당신을 잡아끌고 있나요?",
+      "relationshipAfternoonEvening": "오늘 사람들과 어떻게 지냈나요?",
+      "relationshipDefault": "삶 속 사람들에 대해 어떤 생각이 드나요?",
+      "workMorning": "오늘 일을 어떻게 시작하나요?",
+      "workDefault": "오늘 일은 어땠나요?",
+      "noneMorning": "오늘을 어떻게 맞이하고 있나요?",
+      "noneLateNight": "오늘 밤 무슨 생각을 하고 있나요?",
+      "noneEvening": "오늘 하루가 당신에게 어떻게 다가왔나요?",
+      "noneDefault": "지금 무슨 생각을 하고 있나요?"
+    },
+    "sentenceStems": {
+      "anxiousTone": "다음을 완성하세요: 계속 맴도는 생각은…",
+      "tiredTone": "다음을 완성하세요: 내 몸이 원하는 것은…",
+      "angryTone": "다음을 완성하세요: 불공평하게 느껴지는 부분은…",
+      "lowTone": "다음을 완성하세요: 가장 무겁게 느껴지는 것은…",
+      "heavyOrRaw": "다음을 완성하세요: 지금 가장 신경 쓰이는 것은…",
+      "lighterOrGrateful": "다음을 완성하세요: 오늘 달라졌다고 느낀 것은…",
+      "anxiousOrRestless": "다음을 완성하세요: 가장 걱정되는 것은…",
+      "default": "다음을 완성하세요: 오늘 나는…라고 느낀다"
+    },
+    "fallbackReflection": {
+      "heavy": "오늘 무거운 마음으로 오셨네요. 그것을 말로 표현하는 것 자체가 이미 작은 자기 돌봄이에요. 오늘 저녁은 조금 더 부드럽게 흘러가길 바라요.",
+      "lighter": "오늘 무언가 달라졌네요 — 알아차릴 가치가 있어요. 그 가벼움과 조금 더 함께 있어 보세요.",
+      "small": "여기까지 와주셔서 고마워요. 작은 체크인도 의미가 있어요. 당신의 하루는 누군가에게 보였어요."
+    },
+    "toasts": {
+      "saveFailedTitle": "저장하지 못했습니다",
+      "saveFailedDesc": "다시 시도해 주세요.",
+      "continueFailedTitle": "계속할 수 없습니다",
+      "continueFailedDesc": "답변은 아직 여기 있습니다. 다시 시도해 주세요."
+    },
+    "step1": {
+      "placeholder": "원하는 만큼 적거나 많이 적어보세요."
+    },
+    "step2": {
+      "heading": "지금 어떤 단어가 맞다고 느껴지나요?",
+      "helper": "최대 세 개까지 선택하세요. Theralink가 제안한 것은 언제든 바꿀 수 있어요.",
+      "showCustom": "이 중 맞는 게 없어요",
+      "customPlaceholder": "직접 입력해 주세요…"
+    },
+    "step3": {
+      "heading": "이 느낌을 몸 어디에서 느끼나요?",
+      "defaultPrompt": "느껴지는 곳을 눌러주세요.",
+      "ariaBodyOutline": "몸 윤곽",
+      "ariaChest": "가슴",
+      "ariaStomach": "위장",
+      "ariaShoulders": "어깨"
+    },
+    "step4": {
+      "placeholder": "한 문장이면 충분해요."
+    },
+    "vitals": {
+      "heading": "몇 가지 간단한 질문",
+      "overallLabel": "전반적으로 오늘 어떻게 지내고 있나요?",
+      "overallOptions": [
+        "정말 힘들어요",
+        "힘들어요",
+        "괜찮아요",
+        "꽤 좋아요",
+        "좋아요"
+      ],
+      "energyLabel": "지금의 에너지",
+      "energyOptions": [
+        "매우 낮음",
+        "낮음",
+        "보통",
+        "높음",
+        "매우 높음"
+      ],
+      "stressLabel": "얼마나 스트레스를 느끼나요?",
+      "stressOptions": [
+        "전혀 아님",
+        "조금",
+        "보통",
+        "높음",
+        "매우 높음"
+      ],
+      "sleepLabel": "어떻게 주무셨나요?",
+      "sleepOptions": [
+        "매우 나쁨",
+        "나쁨",
+        "괜찮음",
+        "좋음",
+        "매우 좋음"
+      ]
+    },
+    "adaptiveFollowUp": {
+      "thinking": "함께 생각하고 있어요…",
+      "skip": "이거 건너뛰기"
+    },
+    "context": {
+      "headingPositive": "이렇게 느끼는 데 무엇이 도움이 되었다고 생각하나요?",
+      "headingNegative": "지금 가장 많은 공간을 차지하고 있는 것은 무엇인가요?",
+      "chooseAsManyAsFit": "해당하는 만큼 선택하세요.",
+      "customPlaceholder": "직접 입력해 주세요…"
+    },
+    "functioning": {
+      "scale": [
+        "전혀 아님",
+        "조금",
+        "어느 정도",
+        "많이",
+        "심하게"
+      ],
+      "heading": "이것이 얼마나 방해가 되었나요?",
+      "helper": "기분이 괜찮은지가 아니라 — 이런 부분들에 얼마나 영향을 주고 있는지에 대한 거예요."
+    },
+    "followUp": {
+      "durationHeading": "이 일이 얼마나 계속되고 있나요?",
+      "manageabilityLabel": "그리고 얼마나 감당할 수 있다고 느끼나요?"
+    },
+    "whatHelps": {
+      "heading": "오늘 무엇이 도움이 될까요?",
+      "helper": "해당하는 만큼 선택하세요.",
+      "customPlaceholder": "도움이 될 만한 다른 것…"
+    },
+    "copingStep": {
+      "heading": "그것에 대해 무엇을 해왔나요?",
+      "customPlaceholder": "다른 것"
+    },
+    "skipLink": "이것 건너뛰기",
+    "notFound": {
+      "heading": "이 체크인을 찾을 수 없습니다",
+      "body": "링크가 오래되었거나 다른 체크인의 것일 수 있어요. 아무것도 잃지 않았어요 — 새로 시작할 수 있어요.",
+      "startNew": "새 체크인 시작하기"
+    },
+    "patternNote": "최근 여러 번 낮은 에너지와 나쁜 수면을 언급하셨네요 — 이 둘이 어떻게 연결되어 있는지 지켜볼 가치가 있어요.",
+    "result": {
+      "whatWeHeard": "우리가 들은 것",
+      "oneMoment": "잠시만요…",
+      "whatWeNoticed": "우리가 알아차린 것",
+      "patternWorthNaming": "이름 붙일 가치가 있는 패턴",
+      "validatedTitle": "검증된 웰빙 체크",
+      "validatedBody": "몇 주가 지났네요 — 짧고 검증된 웰빙 측정 도구인 WHO-5를 해보시겠어요? 오늘의 체크인과는 별개예요.",
+      "takeWho5": "WHO-5 하기 (5문항)",
+      "doingOkay": "오늘 잘 지내고 계세요. 계속 체크인해 주세요.",
+      "shapingNextSteps": "다음 단계를 준비하고 있어요…",
+      "findingDifferent": "다른 것을 찾고 있어요…",
+      "whatMightHelpNext": "다음에 도움이 될 만한 것",
+      "done": "완료",
+      "doItAgain": "다시 하기",
+      "doneForTodayEyebrow": "오늘은 여기까지예요.",
+      "howDidThatFeel": "그건 어떤 느낌이었나요?",
+      "notShiftingHeading": "상황이 변하지 않는 것 같아요",
+      "notShiftingBody": "몇 가지를 시도했지만 여전히 같거나 더 나빠졌네요. 빠르게 닿을 수 있는 지원을 받을 자격이 있어요 — 위기 상담 전화나 믿을 수 있는 사람에게 연락하는 것을 고려해 보세요.",
+      "seeSupportOptions": "지원 옵션 보기",
+      "talkToTheraAboutThis": "이것에 대해 Thera와 이야기하기",
+      "viewMyWellbeing": "이것이 당신의 출발점이에요 → 내 웰빙 보기",
+      "doneForTodayButton": "오늘은 여기까지"
+    },
+    "noticedLabels": {
+      "overall": "전반적으로",
+      "feelings": "기분",
+      "stress": "스트레스",
+      "energy": "에너지",
+      "sleep": "수면",
+      "manageability": "감당 가능성",
+      "goingOnFor": "지속 기간",
+      "onYourMind": "마음에 있는 것",
+      "whatMightHelp": "도움이 될 만한 것",
+      "energyLow": "낮음",
+      "energyMedium": "보통",
+      "energyHigh": "높음",
+      "sleepPoor": "나쁨",
+      "sleepOkay": "괜찮음",
+      "sleepWell": "좋음"
+    },
+    "wellbeingScale": [
+      "정말 힘들어요",
+      "힘들어요",
+      "괜찮아요",
+      "꽤 좋아요",
+      "좋아요"
+    ],
+    "stressScale": [
+      "전혀 아님",
+      "조금",
+      "보통",
+      "높음",
+      "매우 높음"
+    ],
+    "header": {
+      "closeCheckIn": "체크인 닫기",
+      "previousStep": "이전 단계"
+    },
+    "voice": {
+      "micUnsupported": "이 브라우저에서는 녹음을 사용할 수 없습니다.",
+      "emptyRecording": "아무 소리도 듣지 못했어요. 다시 시도해 주세요.",
+      "tooShort": "받아쓰기에는 너무 짧았어요. 눌러서 말하고 다시 눌러주세요.",
+      "transcriptionFailed": "받아쓰기를 할 수 없었어요. 다시 시도하거나 직접 입력해 주세요.",
+      "permissionDenied": "마이크 접근이 차단되었어요. 마이크를 허용하거나 대신 입력해 주세요.",
+      "startRecording": "녹음 시작",
+      "stopRecording": "녹음 중지",
+      "transcribing": "받아쓰는 중…",
+      "recordingCaption": "녹음 중… 끝나면 네모를 눌러주세요"
+    },
+    "continueButton": "계속하기"
   }
 }

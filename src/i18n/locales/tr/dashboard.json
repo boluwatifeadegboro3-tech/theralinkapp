@@ -472,5 +472,293 @@
       "needUrgentHelp": "Acil yardıma mı ihtiyacın var?",
       "changeFocusAreas": "Odak alanlarımı değiştir"
     }
+  },
+  "checkInFlow": {
+    "moodWords": {
+      "settled": "sakin",
+      "heavy": "ağır",
+      "anxious": "kaygılı",
+      "flat": "donuk",
+      "okay": "idare eder",
+      "tired": "yorgun",
+      "lighter": "daha hafif",
+      "raw": "savunmasız",
+      "restless": "huzursuz",
+      "grateful": "minnettar",
+      "tense": "gergin",
+      "onEdge": "tetikte",
+      "wired": "aşırı enerjik",
+      "low": "düşük",
+      "numb": "hissiz",
+      "angry": "kızgın",
+      "frustrated": "hayal kırıklığına uğramış",
+      "irritable": "asabi",
+      "exhausted": "tükenmiş",
+      "drained": "bitkin",
+      "content": "tatmin olmuş",
+      "hopeful": "umutlu",
+      "mixed": "karışık",
+      "unsure": "emin değil"
+    },
+    "optionLabels": {
+      "somethingHappened": "Bir şey oldu",
+      "somethingWorried": "Endişelendiğim bir şey",
+      "workOrStudy": "İş veya okul",
+      "relationships": "İlişkiler",
+      "myThoughts": "Düşüncelerim",
+      "notSureContext": "Emin değilim",
+      "restOrSleep": "Dinlenme veya uyku",
+      "peopleAroundMe": "Etrafımdaki insanlar",
+      "somethingIDid": "Yaptığım bir şey",
+      "movementOutside": "Hareket etmek veya dışarı çıkmak",
+      "workWentWell": "İş iyi geçti",
+      "justToday": "Sadece bugün",
+      "aFewDays": "Birkaç gün",
+      "coupleWeeks": "Birkaç hafta",
+      "longerThanThat": "Bundan daha uzun süredir",
+      "notManageable": "Baş edilemez",
+      "hardToManage": "Baş etmesi zor",
+      "manageable": "Baş edilebilir",
+      "fineRightNow": "Şu an iyi",
+      "calmMeDown": "Beni sakinleştirecek bir şey",
+      "thinkThrough": "Düşünmeme yardım",
+      "smallStep": "Atabileceğim küçük bir adım",
+      "feelLessAlone": "Daha az yalnız hissetmek",
+      "restNothing": "Dinlenmek, zorlayıcı olmayan bir şey",
+      "dontKnowYet": "Henüz bilmiyorum",
+      "everydayTasks": "Günlük işler",
+      "lookingAfterYourself": "Kendine bakmak",
+      "beingAroundPeople": "İnsanların arasında olmak",
+      "thingsYouEnjoy": "Keyif aldığın şeyler",
+      "pushedThrough": "Zorlayarak devam ettim",
+      "tookStepBack": "Bir adım geri attım",
+      "talkedToSomeone": "Biriyle konuştum",
+      "movedBody": "Hareket ettim / dışarı çıktım",
+      "triedRelax": "Rahatlamayı veya dinlenmeyi denedim",
+      "avoidedForNow": "Şimdilik kaçındım",
+      "usedSubstance": "Baş etmek için alkol veya başka bir şey kullandım",
+      "notSureYet": "Henüz emin değilim",
+      "noneOfTheseRight": "Bunlardan hiçbiri doğru gelmiyor",
+      "helpful": "Yardımcı oldu",
+      "aLittleHelpful": "Biraz yardımcı oldu",
+      "noDifferent": "Fark etmedi",
+      "difficult": "Zor",
+      "notSureFeeling": "Emin değilim"
+    },
+    "bodyZones": {
+      "head": "Bugün başında fark ettiğin bir şey var mı — gerginlik, baş ağrısı, sis gibi bir his?",
+      "throat_chest": "Boğazında ya da göğsünde neyi fark ediyorsun?",
+      "stomach": "Midende şu an nasıl bir his var?",
+      "shoulders": "Omuzların ve sırtının üst kısmı nasıl hissediyor?",
+      "hands": "Ellerinde fark ettiğin bir şey var mı — gerginlik, huzursuzluk, durgunluk?",
+      "legs": "Bacakların ve ayakların şu an nasıl hissediyor?"
+    },
+    "openingQuestions": {
+      "griefMorning": "Taşıdığın her şeyle birlikte bugüne nasıl başlıyorsun?",
+      "griefAfternoon": "Gün boyunca seninle kalan ne oldu?",
+      "griefLateNight": "Bu gece seninle kalan ne?",
+      "griefDefault": "Bugün seninle kalan ne oldu?",
+      "burnoutMorning": "Bugüne nasıl başlıyorsun?",
+      "burnoutEveningLateNight": "Bugün ne kadar ağır geçti?",
+      "burnoutDefault": "Günün ne kadarı şimdiden fazla gibi hissettiriyor?",
+      "anxietyLateNight": "Bu gece sürekli geri gelen düşünce ne?",
+      "anxietyMorning": "Bugüne neyle giriyorsun?",
+      "anxietyDefault": "Şu anda seni ne çekiyor?",
+      "relationshipAfternoonEvening": "Bugün insanlarla nasıldın?",
+      "relationshipDefault": "Hayatındaki insanlar hakkında aklında ne var?",
+      "workMorning": "Bugün işe nasıl giriyorsun?",
+      "workDefault": "Bugün iş senin için nasıl geçti?",
+      "noneMorning": "Bugüne nasıl başlıyorsun?",
+      "noneLateNight": "Bu gece aklında ne var?",
+      "noneEvening": "Bugün senin için nasıl geçti?",
+      "noneDefault": "Şu anda aklında ne var?"
+    },
+    "sentenceStems": {
+      "anxiousTone": "Şunu tamamla: sürekli dönüp duran düşünce şu…",
+      "tiredTone": "Şunu tamamla: bedenimin istediği şey şu…",
+      "angryTone": "Şunu tamamla: haksız gelen kısım şu…",
+      "lowTone": "Şunu tamamla: en ağır gelen şey şu…",
+      "heavyOrRaw": "Şunu tamamla: şu anda aklımı en çok meşgul eden şey şu…",
+      "lighterOrGrateful": "Şunu tamamla: bugün farklı hissettiren şey şu…",
+      "anxiousOrRestless": "Şunu tamamla: en çok endişelendiğim şey şu…",
+      "default": "Şunu tamamla: bugün şöyle hissediyorum…"
+    },
+    "fallbackReflection": {
+      "heavy": "Bugün bir ağırlıkla geldin. Onu adlandırmak zaten küçük bir öz-bakım eylemi. Bu akşam biraz daha yumuşak olsun.",
+      "lighter": "Bugün bir şey değişti — bunu fark etmeye değer. O hafifliğin yanında biraz daha kalmayı dene.",
+      "small": "Buraya kadar geldiğin için teşekkürler. Küçük bir check-in bile önemli. Bugünün görüldü."
+    },
+    "toasts": {
+      "saveFailedTitle": "Kaydedilemedi",
+      "saveFailedDesc": "Lütfen tekrar deneyin.",
+      "continueFailedTitle": "Devam edilemedi",
+      "continueFailedDesc": "Cevapların hâlâ burada. Lütfen tekrar deneyin."
+    },
+    "step1": {
+      "placeholder": "İstediğin kadar az ya da çok yaz."
+    },
+    "step2": {
+      "heading": "Şu anda hangi kelime doğru hissettiriyor?",
+      "helper": "En fazla üç tane seç. Theralink'in önerdiği herhangi bir şeyi değiştirebilirsin.",
+      "showCustom": "Bunlardan hiçbiri doğru gelmiyor",
+      "customPlaceholder": "Kendi sözlerinle…"
+    },
+    "step3": {
+      "heading": "Bu hissi bedeninde nerede fark ediyorsun?",
+      "defaultPrompt": "Hissettiğin yere dokun.",
+      "ariaBodyOutline": "Beden taslağı",
+      "ariaChest": "göğüs",
+      "ariaStomach": "mide",
+      "ariaShoulders": "omuzlar"
+    },
+    "step4": {
+      "placeholder": "Bir cümle yeterli."
+    },
+    "vitals": {
+      "heading": "Birkaç hızlı soru",
+      "overallLabel": "Genel olarak bugün nasılsın?",
+      "overallOptions": [
+        "Gerçekten zorlanıyorum",
+        "Zorlanıyorum",
+        "İyiyim",
+        "Oldukça iyi",
+        "İyi"
+      ],
+      "energyLabel": "Şu anki enerjin",
+      "energyOptions": [
+        "Çok düşük",
+        "Düşük",
+        "Orta",
+        "Yüksek",
+        "Çok yüksek"
+      ],
+      "stressLabel": "Ne kadar stresli hissediyorsun?",
+      "stressOptions": [
+        "Hiç değil",
+        "Biraz",
+        "Orta düzey",
+        "Yüksek",
+        "Çok yüksek"
+      ],
+      "sleepLabel": "Nasıl uyudun?",
+      "sleepOptions": [
+        "Çok kötü",
+        "Kötü",
+        "İyi",
+        "İyi",
+        "Çok iyi"
+      ]
+    },
+    "adaptiveFollowUp": {
+      "thinking": "Seninle birlikte düşünüyorum…",
+      "skip": "Bunu atla"
+    },
+    "context": {
+      "headingPositive": "Böyle hissetmene neyin yardımcı olduğunu düşünüyorsun?",
+      "headingNegative": "Şu anda en çok yer kaplayan ne?",
+      "chooseAsManyAsFit": "Uygun olduğu kadar seç.",
+      "customPlaceholder": "Kendi sözlerinle…"
+    },
+    "functioning": {
+      "scale": [
+        "Hiç değil",
+        "Biraz",
+        "Bir miktar",
+        "Çok",
+        "Ciddi şekilde"
+      ],
+      "heading": "Bu ne kadar engel oluyor?",
+      "helper": "İyi hissedip hissetmediğin değil — sadece bunun bu alanları ne kadar etkilediği, eğer etkiliyorsa."
+    },
+    "followUp": {
+      "durationHeading": "Bu ne zamandır sürüyor?",
+      "manageabilityLabel": "Peki ne kadar baş edilebilir hissettiriyor?"
+    },
+    "whatHelps": {
+      "heading": "Bugün sana ne yardımcı olur?",
+      "helper": "Uygun olduğu kadar seç.",
+      "customPlaceholder": "Yardımcı olacak başka bir şey…"
+    },
+    "copingStep": {
+      "heading": "Bununla ilgili ne yapıyordun?",
+      "customPlaceholder": "Başka bir şey"
+    },
+    "skipLink": "Bunu atla",
+    "notFound": {
+      "heading": "Bu check-in bulunamadı",
+      "body": "Bağlantı güncel olmayabilir ya da başka bir check-in'e ait olabilir. Hiçbir şey kaybolmadı — yeni bir tane başlatabilirsin.",
+      "startNew": "Yeni bir check-in başlat"
+    },
+    "patternNote": "Son zamanlarda birkaç kez düşük enerji ve kötü uyku belirttin — bunların senin için nasıl bağlantılı olduğunu takip etmeye değer.",
+    "result": {
+      "whatWeHeard": "Duyduklarımız",
+      "oneMoment": "bir dakika…",
+      "whatWeNoticed": "İşte fark ettiklerimiz",
+      "patternWorthNaming": "Adlandırmaya değer bir örüntü",
+      "validatedTitle": "Doğrulanmış bir iyi oluş kontrolü",
+      "validatedBody": "Birkaç hafta oldu — kısa, doğrulanmış bir iyi oluş ölçümü olan WHO-5'i yapmak ister misin? Bugünkü check-in'den ayrı.",
+      "takeWho5": "WHO-5'i yap (5 soru)",
+      "doingOkay": "Bugün iyi gidiyorsun. Check-in yapmaya devam et.",
+      "shapingNextSteps": "Sonraki adımların hazırlanıyor…",
+      "findingDifferent": "Farklı bir şey bulunuyor…",
+      "whatMightHelpNext": "Sırada ne yardımcı olabilir",
+      "done": "Tamamlandı",
+      "doItAgain": "Tekrar yap",
+      "doneForTodayEyebrow": "Bugünlük tamamlandı.",
+      "howDidThatFeel": "Bu nasıl hissettirdi?",
+      "notShiftingHeading": "Bir şeyler değişmiyor gibi görünüyor",
+      "notShiftingBody": "Birkaç şey denedin ve hâlâ aynı ya da daha kötü hissediyorsun. Sana hızlıca ulaşabilecek bir desteği hak ediyorsun — bir kriz hattına ya da güvendiğin birine ulaşmayı düşün.",
+      "seeSupportOptions": "Destek seçeneklerini gör",
+      "talkToTheraAboutThis": "Bunu Thera ile konuş",
+      "viewMyWellbeing": "Bu senin başlangıç noktan → İyi oluşumu görüntüle",
+      "doneForTodayButton": "Bugünlük tamamlandı"
+    },
+    "noticedLabels": {
+      "overall": "Genel",
+      "feelings": "Duygular",
+      "stress": "Stres",
+      "energy": "Enerji",
+      "sleep": "Uyku",
+      "manageability": "Baş edilebilirlik",
+      "goingOnFor": "Süredir devam ediyor",
+      "onYourMind": "Aklında olan",
+      "whatMightHelp": "Ne yardımcı olabilir",
+      "energyLow": "Düşük",
+      "energyMedium": "Orta",
+      "energyHigh": "Yüksek",
+      "sleepPoor": "Kötü",
+      "sleepOkay": "İyi",
+      "sleepWell": "Çok iyi"
+    },
+    "wellbeingScale": [
+      "Gerçekten zorlanıyorum",
+      "Zorlanıyorum",
+      "İyiyim",
+      "Oldukça iyi",
+      "İyi"
+    ],
+    "stressScale": [
+      "Hiç değil",
+      "Biraz",
+      "Orta düzey",
+      "Yüksek",
+      "Çok yüksek"
+    ],
+    "header": {
+      "closeCheckIn": "Check-in'i kapat",
+      "previousStep": "Önceki adım"
+    },
+    "voice": {
+      "micUnsupported": "Kayıt bu tarayıcıda kullanılamıyor.",
+      "emptyRecording": "Hiçbir şey duyamadım. Bir kez daha dene.",
+      "tooShort": "Bu, deşifre edilemeyecek kadar kısaydı. Dokun, konuş, sonra tekrar dokun.",
+      "transcriptionFailed": "Bunu deşifre edemedim. Tekrar deneyebilir ya da yazabilirsin.",
+      "permissionDenied": "Mikrofon erişimi engellendi. Mikrofona izin ver ya da bunun yerine yaz.",
+      "startRecording": "Kaydı başlat",
+      "stopRecording": "Kaydı durdur",
+      "transcribing": "deşifre ediliyor…",
+      "recordingCaption": "kaydediliyor… bitirdiğinde kareye dokun"
+    },
+    "continueButton": "Devam et"
   }
 }

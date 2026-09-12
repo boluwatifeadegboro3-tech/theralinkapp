@@ -472,5 +472,293 @@
       "needUrgentHelp": "Besoin d'aide urgente ?",
       "changeFocusAreas": "Changer mes domaines de focus"
     }
+  },
+  "checkInFlow": {
+    "moodWords": {
+      "settled": "apaisé",
+      "heavy": "lourd",
+      "anxious": "anxieux",
+      "flat": "éteint",
+      "okay": "ça va",
+      "tired": "fatigué",
+      "lighter": "plus léger",
+      "raw": "à vif",
+      "restless": "agité",
+      "grateful": "reconnaissant",
+      "tense": "tendu",
+      "onEdge": "à cran",
+      "wired": "survolté",
+      "low": "bas",
+      "numb": "engourdi",
+      "angry": "en colère",
+      "frustrated": "frustré",
+      "irritable": "irritable",
+      "exhausted": "épuisé",
+      "drained": "vidé",
+      "content": "satisfait",
+      "hopeful": "plein d'espoir",
+      "mixed": "partagé",
+      "unsure": "incertain"
+    },
+    "optionLabels": {
+      "somethingHappened": "Quelque chose qui s'est passé",
+      "somethingWorried": "Quelque chose qui m'inquiète",
+      "workOrStudy": "Travail ou études",
+      "relationships": "Relations",
+      "myThoughts": "Mes pensées",
+      "notSureContext": "Je ne sais pas trop",
+      "restOrSleep": "Repos ou sommeil",
+      "peopleAroundMe": "Les gens autour de moi",
+      "somethingIDid": "Quelque chose que j'ai fait",
+      "movementOutside": "Mouvement ou sortie à l'extérieur",
+      "workWentWell": "Le travail s'est bien passé",
+      "justToday": "Juste aujourd'hui",
+      "aFewDays": "Quelques jours",
+      "coupleWeeks": "Une couple de semaines",
+      "longerThanThat": "Plus longtemps que ça",
+      "notManageable": "Ingérable",
+      "hardToManage": "Difficile à gérer",
+      "manageable": "Gérable",
+      "fineRightNow": "Ça va pour l'instant",
+      "calmMeDown": "Quelque chose pour me calmer",
+      "thinkThrough": "De l'aide pour y réfléchir",
+      "smallStep": "Un petit pas que je peux faire",
+      "feelLessAlone": "Me sentir moins seul",
+      "restNothing": "Du repos, rien d'exigeant",
+      "dontKnowYet": "Je ne sais pas encore",
+      "everydayTasks": "Tâches quotidiennes",
+      "lookingAfterYourself": "Prendre soin de soi",
+      "beingAroundPeople": "Être entouré",
+      "thingsYouEnjoy": "Ce que vous aimez faire",
+      "pushedThrough": "J'ai persévéré",
+      "tookStepBack": "J'ai pris du recul",
+      "talkedToSomeone": "J'ai parlé à quelqu'un",
+      "movedBody": "J'ai bougé / je suis sorti",
+      "triedRelax": "J'ai essayé de me détendre ou me reposer",
+      "avoidedForNow": "Je l'ai évité pour l'instant",
+      "usedSubstance": "J'ai utilisé de l'alcool ou autre chose pour gérer",
+      "notSureYet": "Pas encore sûr",
+      "noneOfTheseRight": "Aucune de ces options ne convient",
+      "helpful": "Utile",
+      "aLittleHelpful": "Un peu utile",
+      "noDifferent": "Pas de différence",
+      "difficult": "Difficile",
+      "notSureFeeling": "Pas sûr"
+    },
+    "bodyZones": {
+      "head": "Quelque chose à noter au niveau de la tête aujourd'hui — tension, mal de tête, brouillard ?",
+      "throat_chest": "Que remarquez-vous au niveau de la gorge ou de la poitrine ?",
+      "stomach": "Comment va votre estomac en ce moment ?",
+      "shoulders": "Comment se sentent vos épaules et le haut de votre dos ?",
+      "hands": "Quelque chose à noter au niveau des mains — tension, agitation, immobilité ?",
+      "legs": "Comment se sentent vos jambes et vos pieds en ce moment ?"
+    },
+    "openingQuestions": {
+      "griefMorning": "Comment abordez-vous aujourd'hui, avec tout ce que vous portez ?",
+      "griefAfternoon": "Qu'est-ce qui vous a accompagné tout au long de la journée ?",
+      "griefLateNight": "Qu'est-ce qui vous habite ce soir ?",
+      "griefDefault": "Qu'est-ce qui vous a habité aujourd'hui ?",
+      "burnoutMorning": "Comment abordez-vous aujourd'hui ?",
+      "burnoutEveningLateNight": "À quel point la journée a-t-elle été lourde ?",
+      "burnoutDefault": "Quelle part de la journée semble déjà être de trop ?",
+      "anxietyLateNight": "Quelle est la pensée qui revient sans cesse ce soir ?",
+      "anxietyMorning": "Avec quoi abordez-vous la journée ?",
+      "anxietyDefault": "Qu'est-ce qui vous tire en ce moment ?",
+      "relationshipAfternoonEvening": "Comment avez-vous été avec les autres aujourd'hui ?",
+      "relationshipDefault": "Qu'avez-vous en tête à propos des gens dans votre vie ?",
+      "workMorning": "Comment abordez-vous le travail aujourd'hui ?",
+      "workDefault": "Comment le travail s'est-il passé aujourd'hui ?",
+      "noneMorning": "Comment abordez-vous aujourd'hui ?",
+      "noneLateNight": "Qu'avez-vous en tête ce soir ?",
+      "noneEvening": "Comment la journée a-t-elle atterri pour vous ?",
+      "noneDefault": "Qu'avez-vous en tête en ce moment ?"
+    },
+    "sentenceStems": {
+      "anxiousTone": "Terminez ceci : la pensée qui tourne en boucle est…",
+      "tiredTone": "Terminez ceci : ce que mon corps réclame, c'est…",
+      "angryTone": "Terminez ceci : la partie qui semble injuste, c'est…",
+      "lowTone": "Terminez ceci : ce qui pèse le plus, c'est…",
+      "heavyOrRaw": "Terminez ceci : ce qui occupe le plus mes pensées en ce moment, c'est…",
+      "lighterOrGrateful": "Terminez ceci : ce qui a semblé différent aujourd'hui, c'est…",
+      "anxiousOrRestless": "Terminez ceci : ce qui m'inquiète le plus, c'est…",
+      "default": "Terminez ceci : aujourd'hui je me sens…"
+    },
+    "fallbackReflection": {
+      "heavy": "Vous êtes arrivé avec du poids aujourd'hui. Le nommer est déjà un petit acte de soin. Que cette soirée soit un peu plus douce.",
+      "lighter": "Quelque chose a changé aujourd'hui — cela mérite d'être remarqué. Essayez de rester avec cette légèreté encore un instant.",
+      "small": "Merci d'être venu jusqu'ici. Même un petit bilan compte. Votre journée a été vue."
+    },
+    "toasts": {
+      "saveFailedTitle": "Impossible d'enregistrer",
+      "saveFailedDesc": "Veuillez réessayer.",
+      "continueFailedTitle": "Impossible de continuer",
+      "continueFailedDesc": "Vos réponses sont toujours là. Veuillez réessayer."
+    },
+    "step1": {
+      "placeholder": "Écrivez autant ou aussi peu que vous voulez."
+    },
+    "step2": {
+      "heading": "Quel mot semble juste en ce moment ?",
+      "helper": "Choisissez-en jusqu'à trois. Vous pouvez modifier toute suggestion de Theralink.",
+      "showCustom": "Aucune de ces options ne convient",
+      "customPlaceholder": "Avec vos propres mots…"
+    },
+    "step3": {
+      "heading": "Où ressentez-vous cela dans votre corps ?",
+      "defaultPrompt": "Touchez là où vous le ressentez.",
+      "ariaBodyOutline": "Silhouette du corps",
+      "ariaChest": "poitrine",
+      "ariaStomach": "estomac",
+      "ariaShoulders": "épaules"
+    },
+    "step4": {
+      "placeholder": "Une phrase suffit."
+    },
+    "vitals": {
+      "heading": "Quelques questions rapides",
+      "overallLabel": "Globalement, comment allez-vous aujourd'hui ?",
+      "overallOptions": [
+        "Ça va vraiment mal",
+        "Difficile",
+        "Ça va",
+        "Plutôt bien",
+        "Bien"
+      ],
+      "energyLabel": "Énergie en ce moment",
+      "energyOptions": [
+        "Très basse",
+        "Basse",
+        "Moyenne",
+        "Haute",
+        "Très haute"
+      ],
+      "stressLabel": "À quel point vous sentez-vous stressé ?",
+      "stressOptions": [
+        "Pas du tout",
+        "Un peu",
+        "Modéré",
+        "Élevé",
+        "Très élevé"
+      ],
+      "sleepLabel": "Comment avez-vous dormi ?",
+      "sleepOptions": [
+        "Très mal",
+        "Mal",
+        "Ça va",
+        "Bien",
+        "Très bien"
+      ]
+    },
+    "adaptiveFollowUp": {
+      "thinking": "Je réfléchis avec vous…",
+      "skip": "Passer"
+    },
+    "context": {
+      "headingPositive": "Qu'est-ce qui, selon vous, vous a aidé à vous sentir ainsi ?",
+      "headingNegative": "Qu'est-ce qui occupe le plus de place en ce moment ?",
+      "chooseAsManyAsFit": "Choisissez-en autant que vous voulez.",
+      "customPlaceholder": "Avec vos propres mots…"
+    },
+    "functioning": {
+      "scale": [
+        "Pas du tout",
+        "Un peu",
+        "Un peu plus",
+        "Beaucoup",
+        "Sévèrement"
+      ],
+      "heading": "À quel point cela vous gêne-t-il ?",
+      "helper": "Pas si vous vous sentez bien — juste à quel point cela affecte ces domaines, le cas échéant."
+    },
+    "followUp": {
+      "durationHeading": "Depuis combien de temps est-ce que cela dure ?",
+      "manageabilityLabel": "Et à quel point est-ce gérable ?"
+    },
+    "whatHelps": {
+      "heading": "Qu'est-ce qui vous aiderait aujourd'hui ?",
+      "helper": "Choisissez-en autant que vous voulez.",
+      "customPlaceholder": "Autre chose qui aiderait…"
+    },
+    "copingStep": {
+      "heading": "Qu'avez-vous fait à ce sujet ?",
+      "customPlaceholder": "Autre chose"
+    },
+    "skipLink": "Passer celui-ci",
+    "notFound": {
+      "heading": "Ce bilan est introuvable",
+      "body": "Le lien est peut-être obsolète, ou appartient à un autre bilan. Rien n'a été perdu — vous pouvez en commencer un nouveau.",
+      "startNew": "Commencer un nouveau bilan"
+    },
+    "patternNote": "Vous avez mentionné un manque d'énergie et un sommeil de mauvaise qualité plusieurs fois récemment — cela vaut la peine de surveiller comment ces éléments sont liés pour vous.",
+    "result": {
+      "whatWeHeard": "Ce que nous avons entendu",
+      "oneMoment": "un instant…",
+      "whatWeNoticed": "Voici ce que nous avons remarqué",
+      "patternWorthNaming": "Un schéma qui mérite d'être nommé",
+      "validatedTitle": "Un bilan de bien-être validé",
+      "validatedBody": "Cela fait quelques semaines — voulez-vous faire le WHO-5, une courte mesure de bien-être validée ? C'est distinct du bilan d'aujourd'hui.",
+      "takeWho5": "Faire le WHO-5 (5 questions)",
+      "doingOkay": "Vous vous en sortez bien aujourd'hui. Continuez à faire vos bilans.",
+      "shapingNextSteps": "Préparation de vos prochaines étapes…",
+      "findingDifferent": "Recherche de quelque chose de différent…",
+      "whatMightHelpNext": "Ce qui pourrait aider ensuite",
+      "done": "Fait",
+      "doItAgain": "Refaire",
+      "doneForTodayEyebrow": "Terminé pour aujourd'hui.",
+      "howDidThatFeel": "Comment cela s'est-il senti ?",
+      "notShiftingHeading": "Les choses ne semblent pas évoluer",
+      "notShiftingBody": "Vous avez essayé plusieurs choses et vous vous sentez toujours pareil ou pire. Vous méritez un soutien qui peut vous atteindre rapidement — envisagez de contacter une ligne de crise ou une personne de confiance.",
+      "seeSupportOptions": "Voir les options de soutien",
+      "talkToTheraAboutThis": "Parler à Thera de cela",
+      "viewMyWellbeing": "C'est votre point de départ → Voir mon bien-être",
+      "doneForTodayButton": "Terminé pour aujourd'hui"
+    },
+    "noticedLabels": {
+      "overall": "Globalement",
+      "feelings": "Sentiments",
+      "stress": "Stress",
+      "energy": "Énergie",
+      "sleep": "Sommeil",
+      "manageability": "Gérabilité",
+      "goingOnFor": "Dure depuis",
+      "onYourMind": "En tête",
+      "whatMightHelp": "Ce qui pourrait aider",
+      "energyLow": "Basse",
+      "energyMedium": "Moyenne",
+      "energyHigh": "Haute",
+      "sleepPoor": "Mauvais",
+      "sleepOkay": "Bien",
+      "sleepWell": "Très bien"
+    },
+    "wellbeingScale": [
+      "Ça va vraiment mal",
+      "Difficile",
+      "Ça va",
+      "Plutôt bien",
+      "Bien"
+    ],
+    "stressScale": [
+      "Pas du tout",
+      "Un peu",
+      "Modéré",
+      "Élevé",
+      "Très élevé"
+    ],
+    "header": {
+      "closeCheckIn": "Fermer le bilan",
+      "previousStep": "Étape précédente"
+    },
+    "voice": {
+      "micUnsupported": "L'enregistrement n'est pas disponible sur ce navigateur.",
+      "emptyRecording": "Je n'ai rien entendu. Réessayez.",
+      "tooShort": "C'était trop court pour être transcrit. Appuyez, parlez, puis appuyez à nouveau.",
+      "transcriptionFailed": "Je n'ai pas pu transcrire cela. Vous pouvez réessayer ou taper.",
+      "permissionDenied": "L'accès au micro a été bloqué. Autorisez le micro ou tapez à la place.",
+      "startRecording": "Démarrer l'enregistrement",
+      "stopRecording": "Arrêter l'enregistrement",
+      "transcribing": "transcription…",
+      "recordingCaption": "enregistrement… appuyez sur le carré quand vous avez terminé"
+    },
+    "continueButton": "Continuer"
   }
 }

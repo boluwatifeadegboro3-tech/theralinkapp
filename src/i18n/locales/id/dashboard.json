@@ -472,5 +472,293 @@
       "needUrgentHelp": "Butuh bantuan segera?",
       "changeFocusAreas": "Ubah area fokusku"
     }
+  },
+  "checkInFlow": {
+    "moodWords": {
+      "settled": "tenang",
+      "heavy": "berat",
+      "anxious": "cemas",
+      "flat": "datar",
+      "okay": "baik-baik saja",
+      "tired": "lelah",
+      "lighter": "lebih ringan",
+      "raw": "rentan",
+      "restless": "gelisah",
+      "grateful": "bersyukur",
+      "tense": "tegang",
+      "onEdge": "gelisah berlebih",
+      "wired": "terlalu bersemangat",
+      "low": "lesu",
+      "numb": "mati rasa",
+      "angry": "marah",
+      "frustrated": "frustrasi",
+      "irritable": "mudah tersinggung",
+      "exhausted": "kelelahan",
+      "drained": "terkuras",
+      "content": "puas",
+      "hopeful": "penuh harap",
+      "mixed": "campur aduk",
+      "unsure": "tidak yakin"
+    },
+    "optionLabels": {
+      "somethingHappened": "Sesuatu yang terjadi",
+      "somethingWorried": "Sesuatu yang aku khawatirkan",
+      "workOrStudy": "Pekerjaan atau sekolah",
+      "relationships": "Hubungan",
+      "myThoughts": "Pikiranku",
+      "notSureContext": "Aku tidak yakin",
+      "restOrSleep": "Istirahat atau tidur",
+      "peopleAroundMe": "Orang-orang di sekitarku",
+      "somethingIDid": "Sesuatu yang aku lakukan",
+      "movementOutside": "Bergerak atau berada di luar",
+      "workWentWell": "Pekerjaan berjalan lancar",
+      "justToday": "Hanya hari ini",
+      "aFewDays": "Beberapa hari",
+      "coupleWeeks": "Beberapa minggu",
+      "longerThanThat": "Lebih lama dari itu",
+      "notManageable": "Tidak bisa diatasi",
+      "hardToManage": "Sulit diatasi",
+      "manageable": "Bisa diatasi",
+      "fineRightNow": "Baik untuk saat ini",
+      "calmMeDown": "Sesuatu untuk menenangkanku",
+      "thinkThrough": "Bantuan untuk memikirkannya",
+      "smallStep": "Langkah kecil yang bisa aku lakukan",
+      "feelLessAlone": "Merasa tidak terlalu sendirian",
+      "restNothing": "Istirahat, tidak menuntut apa pun",
+      "dontKnowYet": "Belum tahu",
+      "everydayTasks": "Tugas sehari-hari",
+      "lookingAfterYourself": "Merawat diri sendiri",
+      "beingAroundPeople": "Berada di antara orang lain",
+      "thingsYouEnjoy": "Hal-hal yang kamu nikmati",
+      "pushedThrough": "Aku terus maju",
+      "tookStepBack": "Aku mundur selangkah",
+      "talkedToSomeone": "Aku bicara dengan seseorang",
+      "movedBody": "Aku bergerak / keluar rumah",
+      "triedRelax": "Aku mencoba bersantai atau beristirahat",
+      "avoidedForNow": "Aku menghindarinya untuk saat ini",
+      "usedSubstance": "Aku menggunakan alkohol atau hal lain untuk mengatasinya",
+      "notSureYet": "Belum yakin",
+      "noneOfTheseRight": "Tidak ada satu pun yang terasa tepat",
+      "helpful": "Membantu",
+      "aLittleHelpful": "Sedikit membantu",
+      "noDifferent": "Tidak ada bedanya",
+      "difficult": "Sulit",
+      "notSureFeeling": "Tidak yakin"
+    },
+    "bodyZones": {
+      "head": "Ada yang terasa di kepalamu hari ini — tegang, sakit kepala, pikiran buram?",
+      "throat_chest": "Apa yang kamu rasakan di tenggorokan atau dadamu?",
+      "stomach": "Bagaimana perutmu terasa sekarang?",
+      "shoulders": "Bagaimana bahu dan punggung atasmu terasa?",
+      "hands": "Ada yang terasa di tanganmu — tegang, gelisah, atau diam?",
+      "legs": "Bagaimana kaki dan telapak kakimu terasa sekarang?"
+    },
+    "openingQuestions": {
+      "griefMorning": "Bagaimana kamu memulai hari ini, dengan semua yang kamu bawa?",
+      "griefAfternoon": "Apa yang masih terasa sepanjang hari?",
+      "griefLateNight": "Apa yang masih terasa malam ini?",
+      "griefDefault": "Apa yang masih terasa hari ini?",
+      "burnoutMorning": "Bagaimana kamu memulai hari ini?",
+      "burnoutEveningLateNight": "Seberapa berat hari ini terasa?",
+      "burnoutDefault": "Seberapa banyak dari hari ini sudah terasa berlebihan?",
+      "anxietyLateNight": "Apa pikiran yang terus muncul kembali malam ini?",
+      "anxietyMorning": "Dengan apa kamu memulai hari ini?",
+      "anxietyDefault": "Apa yang sedang menarik perhatianmu sekarang?",
+      "relationshipAfternoonEvening": "Bagaimana kamu bersama orang lain hari ini?",
+      "relationshipDefault": "Apa yang ada di pikiranmu tentang orang-orang dalam hidupmu?",
+      "workMorning": "Bagaimana kamu memulai pekerjaan hari ini?",
+      "workDefault": "Bagaimana pekerjaan terasa untukmu hari ini?",
+      "noneMorning": "Bagaimana kamu memulai hari ini?",
+      "noneLateNight": "Apa yang ada di pikiranmu malam ini?",
+      "noneEvening": "Bagaimana hari ini terasa bagimu?",
+      "noneDefault": "Apa yang ada di pikiranmu sekarang?"
+    },
+    "sentenceStems": {
+      "anxiousTone": "Lengkapi ini: pikiran yang terus berputar adalah…",
+      "tiredTone": "Lengkapi ini: yang diminta tubuhku adalah…",
+      "angryTone": "Lengkapi ini: bagian yang terasa tidak adil adalah…",
+      "lowTone": "Lengkapi ini: yang terasa paling berat adalah…",
+      "heavyOrRaw": "Lengkapi ini: yang paling ada di pikiranku sekarang adalah…",
+      "lighterOrGrateful": "Lengkapi ini: yang terasa berbeda hari ini adalah…",
+      "anxiousOrRestless": "Lengkapi ini: yang paling aku khawatirkan adalah…",
+      "default": "Lengkapi ini: hari ini aku merasa…"
+    },
+    "fallbackReflection": {
+      "heavy": "Kamu datang dengan beban hari ini. Menyebutkannya saja sudah menjadi bentuk kepedulian kecil. Semoga malam ini terasa sedikit lebih lembut.",
+      "lighter": "Ada yang berubah hari ini — itu patut diperhatikan. Coba tetap dengan rasa ringan itu sebentar lagi.",
+      "small": "Terima kasih sudah berusaha sejauh ini. Bahkan check-in kecil pun berarti. Harimu telah dilihat."
+    },
+    "toasts": {
+      "saveFailedTitle": "Tidak dapat menyimpan",
+      "saveFailedDesc": "Silakan coba lagi.",
+      "continueFailedTitle": "Tidak dapat melanjutkan",
+      "continueFailedDesc": "Jawabanmu masih ada di sini. Silakan coba lagi."
+    },
+    "step1": {
+      "placeholder": "Tulis sebanyak atau sesedikit yang kamu mau."
+    },
+    "step2": {
+      "heading": "Kata mana yang terasa benar sekarang?",
+      "helper": "Pilih hingga tiga. Kamu bisa mengubah saran apa pun dari Theralink.",
+      "showCustom": "Tidak ada satu pun yang terasa tepat",
+      "customPlaceholder": "Dengan kata-katamu sendiri…"
+    },
+    "step3": {
+      "heading": "Di mana kamu merasakan ini di tubuhmu?",
+      "defaultPrompt": "Sentuh di mana kamu merasakannya.",
+      "ariaBodyOutline": "Garis tubuh",
+      "ariaChest": "dada",
+      "ariaStomach": "perut",
+      "ariaShoulders": "bahu"
+    },
+    "step4": {
+      "placeholder": "Satu kalimat sudah cukup."
+    },
+    "vitals": {
+      "heading": "Beberapa pertanyaan singkat",
+      "overallLabel": "Secara keseluruhan, bagaimana keadaanmu hari ini?",
+      "overallOptions": [
+        "Sangat berjuang",
+        "Berjuang",
+        "Baik-baik saja",
+        "Cukup baik",
+        "Baik"
+      ],
+      "energyLabel": "Energi saat ini",
+      "energyOptions": [
+        "Sangat rendah",
+        "Rendah",
+        "Sedang",
+        "Tinggi",
+        "Sangat tinggi"
+      ],
+      "stressLabel": "Seberapa stres kamu merasa?",
+      "stressOptions": [
+        "Sama sekali tidak",
+        "Sedikit",
+        "Sedang",
+        "Tinggi",
+        "Sangat tinggi"
+      ],
+      "sleepLabel": "Bagaimana tidurmu?",
+      "sleepOptions": [
+        "Sangat buruk",
+        "Buruk",
+        "Baik-baik saja",
+        "Baik",
+        "Sangat baik"
+      ]
+    },
+    "adaptiveFollowUp": {
+      "thinking": "Sedang memikirkannya bersamamu…",
+      "skip": "Lewati ini"
+    },
+    "context": {
+      "headingPositive": "Menurutmu apa yang membantumu merasa seperti ini?",
+      "headingNegative": "Apa yang paling memenuhi pikiranmu sekarang?",
+      "chooseAsManyAsFit": "Pilih sebanyak yang sesuai.",
+      "customPlaceholder": "Dengan kata-katamu sendiri…"
+    },
+    "functioning": {
+      "scale": [
+        "Sama sekali tidak",
+        "Sedikit",
+        "Agak",
+        "Banyak",
+        "Sangat parah"
+      ],
+      "heading": "Seberapa besar ini mengganggu?",
+      "helper": "Bukan soal apakah kamu merasa baik — tapi seberapa besar ini memengaruhi hal-hal ini, jika memang ada."
+    },
+    "followUp": {
+      "durationHeading": "Sudah berapa lama ini terjadi?",
+      "manageabilityLabel": "Dan seberapa bisa diatasi rasanya?"
+    },
+    "whatHelps": {
+      "heading": "Apa yang akan membantumu hari ini?",
+      "helper": "Pilih sebanyak yang sesuai.",
+      "customPlaceholder": "Hal lain yang akan membantu…"
+    },
+    "copingStep": {
+      "heading": "Apa yang sudah kamu lakukan tentang ini?",
+      "customPlaceholder": "Hal lain"
+    },
+    "skipLink": "Lewati ini",
+    "notFound": {
+      "heading": "Check-in ini tidak dapat ditemukan",
+      "body": "Tautan mungkin sudah usang, atau milik check-in lain. Tidak ada yang hilang — kamu bisa memulai yang baru.",
+      "startNew": "Mulai check-in baru"
+    },
+    "patternNote": "Kamu telah menyebutkan energi rendah dan tidur buruk beberapa kali belakangan ini — layak untuk diperhatikan bagaimana keduanya terhubung bagimu.",
+    "result": {
+      "whatWeHeard": "Apa yang kami dengar",
+      "oneMoment": "sebentar…",
+      "whatWeNoticed": "Ini yang kami perhatikan",
+      "patternWorthNaming": "Pola yang layak disebutkan",
+      "validatedTitle": "Pemeriksaan kesejahteraan tervalidasi",
+      "validatedBody": "Sudah beberapa minggu — ingin melakukan WHO-5, pengukuran kesejahteraan singkat yang tervalidasi? Ini terpisah dari check-in hari ini.",
+      "takeWho5": "Lakukan WHO-5 (5 pertanyaan)",
+      "doingOkay": "Kamu baik-baik saja hari ini. Terus lakukan check-in.",
+      "shapingNextSteps": "Menyiapkan langkah selanjutnya…",
+      "findingDifferent": "Mencari sesuatu yang berbeda…",
+      "whatMightHelpNext": "Apa yang mungkin membantu selanjutnya",
+      "done": "Selesai",
+      "doItAgain": "Lakukan lagi",
+      "doneForTodayEyebrow": "Selesai untuk hari ini.",
+      "howDidThatFeel": "Bagaimana rasanya itu?",
+      "notShiftingHeading": "Sepertinya belum ada perubahan",
+      "notShiftingBody": "Kamu sudah mencoba beberapa hal dan masih merasa sama atau lebih buruk. Kamu pantas mendapatkan dukungan yang bisa menjangkaumu dengan cepat — pertimbangkan untuk menghubungi layanan krisis atau seseorang yang kamu percaya.",
+      "seeSupportOptions": "Lihat opsi dukungan",
+      "talkToTheraAboutThis": "Bicarakan ini dengan Thera",
+      "viewMyWellbeing": "Ini titik awalmu → Lihat kesejahteraanku",
+      "doneForTodayButton": "Selesai untuk hari ini"
+    },
+    "noticedLabels": {
+      "overall": "Secara keseluruhan",
+      "feelings": "Perasaan",
+      "stress": "Stres",
+      "energy": "Energi",
+      "sleep": "Tidur",
+      "manageability": "Kemampuan mengatasi",
+      "goingOnFor": "Sudah berlangsung",
+      "onYourMind": "Ada di pikiran",
+      "whatMightHelp": "Apa yang mungkin membantu",
+      "energyLow": "Rendah",
+      "energyMedium": "Sedang",
+      "energyHigh": "Tinggi",
+      "sleepPoor": "Buruk",
+      "sleepOkay": "Baik-baik saja",
+      "sleepWell": "Baik"
+    },
+    "wellbeingScale": [
+      "Sangat berjuang",
+      "Berjuang",
+      "Baik-baik saja",
+      "Cukup baik",
+      "Baik"
+    ],
+    "stressScale": [
+      "Sama sekali tidak",
+      "Sedikit",
+      "Sedang",
+      "Tinggi",
+      "Sangat tinggi"
+    ],
+    "header": {
+      "closeCheckIn": "Tutup check-in",
+      "previousStep": "Langkah sebelumnya"
+    },
+    "voice": {
+      "micUnsupported": "Perekaman tidak tersedia di browser ini.",
+      "emptyRecording": "Aku tidak bisa mendengar apa pun. Coba sekali lagi.",
+      "tooShort": "Itu terlalu singkat untuk ditranskrip. Ketuk, bicara, lalu ketuk lagi.",
+      "transcriptionFailed": "Aku tidak bisa mentranskrip itu. Kamu bisa coba lagi atau mengetiknya.",
+      "permissionDenied": "Akses mikrofon diblokir. Izinkan mikrofon atau ketik saja.",
+      "startRecording": "Mulai merekam",
+      "stopRecording": "Hentikan rekaman",
+      "transcribing": "mentranskrip…",
+      "recordingCaption": "merekam… ketuk kotak saat kamu selesai"
+    },
+    "continueButton": "Lanjutkan"
   }
 }
