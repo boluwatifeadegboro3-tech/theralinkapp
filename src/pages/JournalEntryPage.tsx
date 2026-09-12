@@ -178,7 +178,7 @@ export default function JournalEntryPage() {
         ) : (
           <>
             <p style={{ fontSize: 11, color: MUTED, letterSpacing: '0.08em', textTransform: 'uppercase', margin: 0 }}>
-              {date} · {time}
+              {kindLabel} · {date} · {time}
             </p>
             <h1
               style={{
