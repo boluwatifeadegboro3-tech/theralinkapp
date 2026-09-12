@@ -40,9 +40,20 @@ const MOOD_WORDS = [
 
 // Words that signal distress vs. steadiness. Used to decide whether the
 // body-location and sentence-stem steps are worth asking.
-const DISTRESS_WORDS = [
-  'anxious', 'overwhelmed', 'heavy', 'restless', 'raw', 'exhausted', 'tense',
-  'low', 'numb', 'angry', 'flat', 'tired', 'panicky', 'stressed', 'sad',
+//
+// Split into two tiers on purpose: "tired" and "stressed" are among the
+// most commonly picked everyday mood words (BASE_WORDS below puts them
+// front and centre), and picking one on an otherwise fine day must not by
+// itself explode a 6-step check-in into 10+ steps. Only words that read as
+// acutely heightened trigger the fuller flow alone; the common, milder
+// words only do so in combination (see distressSignal below) — someone
+// stacking several of them together is a genuine signal worth a deeper
+// check, a single common pick is not.
+const ACUTE_DISTRESS_WORDS = [
+  'anxious', 'overwhelmed', 'restless', 'raw', 'tense', 'numb', 'panicky',
+];
+const MILD_NEGATIVE_WORDS = [
+  'heavy', 'low', 'angry', 'flat', 'tired', 'stressed', 'sad', 'exhausted',
 ];
 const STEADY_WORDS = [
   'grateful', 'settled', 'okay', 'lighter', 'happy', 'content', 'calm', 'steady', 'hopeful',
@@ -68,17 +79,23 @@ function moodWordsFor(analysis: CheckInAnalysis | null): string[] {
 /** True when the answers so far read as emotional or physical distress. */
 function distressSignal(words: string[], analysis: CheckInAnalysis | null): boolean {
   const lower = words.map((w) => w.toLowerCase().trim());
-  if (lower.some((w) => DISTRESS_WORDS.some((d) => w.includes(d)))) return true;
   if (lower.some((w) => STEADY_WORDS.some((s) => w.includes(s)))) return false;
+  if (lower.some((w) => ACUTE_DISTRESS_WORDS.some((d) => w.includes(d)))) return true;
+  // A single common, mild word (e.g. "tired") isn't itself a signal — but
+  // two or more stacked together is worth a gentle deeper check.
+  const mildHits = lower.filter((w) => MILD_NEGATIVE_WORDS.some((d) => w.includes(d)));
+  if (new Set(mildHits).size >= 2) return true;
   if (!analysis) return false;
-  return ['anxious', 'low', 'angry', 'tired'].includes(analysis.tone);
+  return analysis.tone === 'anxious';
 }
 
 /** The sentence stem is only worth asking when there is something to unpack. */
 function needsSentenceStep(distressed: boolean, analysis: CheckInAnalysis | null, openingText: string): boolean {
   if (distressed) return true;
   if (analysis?.tone === 'mixed') return true;
-  return openingText.trim().length < 60;
+  // Only when there's essentially nothing to go on yet — a normal short
+  // answer ("tired, long day") shouldn't itself force another step.
+  return openingText.trim().length < 12;
 }
 
 
