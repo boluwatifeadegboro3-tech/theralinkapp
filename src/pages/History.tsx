@@ -27,7 +27,16 @@ interface Row extends JournalEntryRow {
   additional_notes?: any;
 }
 
-type Filter = 'journal' | 'checkins';
+type Filter = 'all' | 'checkins' | 'journal' | 'reflections' | 'ritual';
+
+/** Which group of the history an entry belongs to. */
+function categoryFor(r: Row): Exclude<Filter, 'all'> {
+  if (r.entry_type === 'journal') return 'journal';
+  const mode = (r.mode ?? '').toLowerCase();
+  if (mode === 'evening_ritual') return 'ritual';
+  if (mode === 'reflection' || mode === 'tool_reflection') return 'reflections';
+  return 'checkins';
+}
 
 const CREAM = 'hsl(var(--cream))';
 const SOFT_BORDER = 'rgba(74,124,106,0.18)';
