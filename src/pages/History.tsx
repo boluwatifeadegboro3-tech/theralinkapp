@@ -87,9 +87,11 @@ export default function History() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { goBack } = useSmartBack('/dashboard');
 
+  const tabParam = searchParams.get('tab');
   const initialFilter: Filter =
-    searchParams.get('tab') === 'journal' ? 'journal'
-    : 'checkins';
+    tabParam === 'journal' || tabParam === 'checkins' || tabParam === 'reflections' || tabParam === 'ritual'
+      ? tabParam
+      : 'all';
 
   const [filter, setFilter] = useState<Filter>(initialFilter);
   const [rows, setRows] = useState<Row[]>([]);
@@ -155,8 +157,8 @@ export default function History() {
   };
 
   const filtered = useMemo(() => {
-    if (filter === 'journal') return rows.filter((r) => r.entry_type === 'journal');
-    return rows.filter((r) => r.entry_type === 'check_in');
+    if (filter === 'all') return rows;
+    return rows.filter((r) => categoryFor(r) === filter);
   }, [rows, filter]);
 
   const visible = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
