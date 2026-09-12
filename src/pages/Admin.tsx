@@ -206,8 +206,11 @@ export default function Admin() {
 
   const handleRoleChange = async (userId: string, newRole: string) => {
     try {
-      await supabase.from('user_roles').delete().eq('user_id', userId);
-      await supabase.from('user_roles').insert({ user_id: userId, role: newRole as any });
+      const { error } = await supabase.rpc('admin_set_user_role', {
+        p_user_id: userId,
+        p_role: newRole as any,
+      });
+      if (error) throw error;
       await fetchData();
       toast({ title: 'Role updated', description: `User role changed to ${newRole}.` });
     } catch (error: any) {

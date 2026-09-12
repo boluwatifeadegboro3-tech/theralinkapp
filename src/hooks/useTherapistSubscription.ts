@@ -99,6 +99,11 @@ export function useTherapistSubscription() {
       return;
     }
 
+    // Open the tab synchronously, inside the click handler's gesture window
+    // — opening it after the await below is outside that window and many
+    // browsers silently block it, leaving "Redirecting…" with no checkout.
+    const popup = window.open('', '_blank');
+
     try {
       setCheckoutLoading(true);
 
@@ -114,10 +119,19 @@ export function useTherapistSubscription() {
         throw new Error(data.error);
       }
 
-      if (data.url) {
+      if (data.updated) {
+        // An active subscription was updated in place rather than a new
+        // Checkout Session created (avoids double-billing on an upgrade).
+        popup?.close();
+        toast({ title: 'Plan updated', description: 'Your subscription has been changed.' });
+        await checkSubscription();
+      } else if (data.url && popup) {
+        popup.location.href = data.url;
+      } else if (data.url) {
         window.open(data.url, '_blank');
       }
     } catch (err) {
+      popup?.close();
       const message = err instanceof Error ? err.message : 'Failed to create checkout';
       toast({
         title: 'Checkout Error',
@@ -128,10 +142,12 @@ export function useTherapistSubscription() {
     } finally {
       setCheckoutLoading(false);
     }
-  }, [user]);
+  }, [user, checkSubscription]);
 
   const openCustomerPortal = useCallback(async () => {
     if (!user) return;
+
+    const popup = window.open('', '_blank');
 
     try {
       const { data, error: fnError } = await supabase.functions.invoke('customer-portal');
@@ -144,10 +160,13 @@ export function useTherapistSubscription() {
         throw new Error(data.error);
       }
 
-      if (data.url) {
+      if (data.url && popup) {
+        popup.location.href = data.url;
+      } else if (data.url) {
         window.open(data.url, '_blank');
       }
     } catch (err) {
+      popup?.close();
       const message = err instanceof Error ? err.message : 'Failed to open portal';
       toast({
         title: 'Portal Error',

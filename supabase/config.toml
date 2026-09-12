@@ -77,6 +77,8 @@ project_id = "wkhdtaxhbsfuwvyofesz"
     verify_jwt = false
   [functions.spiral-support]
     verify_jwt = false
+  [functions.stripe-webhook]
+    verify_jwt = false
   [functions.support-chat]
     verify_jwt = false
   [functions.text-to-speech]

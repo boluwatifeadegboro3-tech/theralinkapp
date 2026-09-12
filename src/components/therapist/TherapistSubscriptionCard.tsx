@@ -43,7 +43,10 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
   if (!status) return null;
 
   const isPaid = status.tier !== 'free';
-  const clientLimitDisplay = status.clientLimit === Infinity ? 'Unlimited' : status.clientLimit;
+  // The backend sends 999999 as its "unlimited" sentinel (Infinity isn't
+  // JSON-serializable), not the JS value Infinity.
+  const isUnlimited = status.clientLimit >= 999999;
+  const clientLimitDisplay = isUnlimited ? 'Unlimited' : status.clientLimit;
 
   // Compact status display
   if (compact) {
@@ -108,7 +111,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
                 {status.currentClientCount} / {clientLimitDisplay}
               </span>
             </div>
-            {status.clientLimit !== Infinity && (
+            {!isUnlimited && (
               <Progress 
                 value={usagePercentage} 
                 className={isNearLimit ? '[&>div]:bg-amber-500' : ''}

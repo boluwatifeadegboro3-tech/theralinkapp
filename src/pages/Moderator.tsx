@@ -139,16 +139,11 @@ export default function Moderator() {
   const handleResolveFlag = async (flagId: string) => {
     setLoading(true);
     try {
-      const { error } = await supabase.from('risk_flags').update({ resolved: true }).eq('id', flagId);
+      const { error } = await supabase.rpc('moderator_resolve_risk_flag', {
+        p_flag_id: flagId,
+        p_notes: resolveNotes.trim() || null,
+      });
       if (error) throw error;
-
-      if (resolveNotes.trim()) {
-        await supabase.from('moderation_logs').insert({
-          moderator_user_id: user?.id,
-          incident_type: 'other',
-          notes: `Risk flag resolved: ${resolveNotes}`,
-        });
-      }
 
       setRiskFlags(prev => prev.filter(f => f.id !== flagId));
       setResolvingFlagId(null);
@@ -164,22 +159,14 @@ export default function Moderator() {
   const handleAddStrike = async (userId: string) => {
     setLoading(true);
     try {
-      const userProfile = usersWithStrikes.find(u => u.id === userId);
-      const currentStrikes = userProfile?.strikes_count || 0;
-
-      const { error } = await supabase.from('profiles').update({ strikes_count: currentStrikes + 1 }).eq('id', userId);
-      if (error) throw error;
-
-      await supabase.from('moderation_logs').insert({
-        moderator_user_id: user?.id,
-        user_id: userId,
-        incident_type: 'other',
-        notes: `Strike added. Total strikes: ${currentStrikes + 1}`,
+      const { data: newCount, error } = await supabase.rpc('moderator_add_strike', {
+        p_user_id: userId,
       });
+      if (error) throw error;
 
       setAddingStrikeUserId(null);
       await fetchData();
-      toast({ title: 'Strike added', description: `User now has ${currentStrikes + 1} strike(s).` });
+      toast({ title: 'Strike added', description: `User now has ${newCount} strike(s).` });
     } catch (error: any) {
       toast({ title: 'Error', description: error.message || 'Failed to add strike.', variant: 'destructive' });
     } finally {

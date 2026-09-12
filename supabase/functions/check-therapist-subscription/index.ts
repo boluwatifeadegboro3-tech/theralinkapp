@@ -75,7 +75,32 @@ serve(async (req) => {
     logStep("Current client count", { currentClientCount });
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
-    const customers = await stripe.customers.list({ email: userEmail, limit: 1 });
+
+    // Prefer the customer ID already stored from a prior check — email
+    // lookup alone breaks silently for a subscriber who has since changed
+    // their account email (they'd be treated as free tier, which for a
+    // therapist can wrongly trigger enforce_therapist_billing_lock on
+    // their real clients).
+    const { data: existingSub } = await supabaseClient
+      .from('therapist_subscriptions')
+      .select('stripe_customer_id')
+      .eq('therapist_id', userId)
+      .maybeSingle();
+
+    let resolvedCustomerId: string | null = null;
+    if (existingSub?.stripe_customer_id) {
+      try {
+        const existingCustomer = await stripe.customers.retrieve(existingSub.stripe_customer_id);
+        if (!existingCustomer.deleted) resolvedCustomerId = existingCustomer.id;
+      } catch {
+        // Stored ID no longer resolves (e.g. test/live key mismatch); fall
+        // through to the email lookup below.
+      }
+    }
+
+    const customers = resolvedCustomerId
+      ? { data: [{ id: resolvedCustomerId } as Stripe.Customer] }
+      : await stripe.customers.list({ email: userEmail, limit: 1 });
 
     if (customers.data.length === 0) {
       logStep("No Stripe customer found, returning free tier");
