@@ -1,4 +1,5 @@
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { WinItem } from '@/hooks/useJourneyData';
 
 const INK = 'hsl(var(--ink))';
@@ -8,11 +9,12 @@ const CARD = { background: 'hsl(var(--card))', border: '1px solid hsl(var(--card
 
 /** Things that actually happened, phrased as the person's own doing. */
 export function WinsCard({ wins }: { wins: WinItem[] }) {
+  const { t } = useTranslation('dashboard');
   if (wins.length === 0) return null;
   return (
     <div className="rounded-2xl p-5" style={CARD}>
       <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-        Wins worth counting
+        {t('progress.wins.title')}
       </p>
       <ul className="mt-3 space-y-2.5">
         {wins.slice(0, 6).map((w) => (

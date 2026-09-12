@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { directionLabel, directionStyle, type AreaSummary } from '@/hooks/useWellbeingAreas';
 
 const INK = 'hsl(var(--ink))';
@@ -7,6 +8,7 @@ const INK_SOFT = 'hsl(var(--ink-soft))';
 
 /** One tracked area, tappable through to its detail screen. */
 export function AreaRow({ area }: { area: AreaSummary }) {
+  const { t } = useTranslation('dashboard');
   const style = directionStyle(area.direction);
   return (
     <Link
@@ -24,7 +26,7 @@ export function AreaRow({ area }: { area: AreaSummary }) {
         className="shrink-0 rounded-full px-2.5 py-1 text-[11.5px] font-medium"
         style={style}
       >
-        {directionLabel(area.direction)}
+        {directionLabel(t, area.direction)}
       </span>
       <ChevronRight className="h-4 w-4 shrink-0" style={{ color: '#9e9889' }} />
     </Link>

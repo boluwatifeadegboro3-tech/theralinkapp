@@ -760,5 +760,230 @@
       "recordingCaption": "recording… tap the square when you are done"
     },
     "continueButton": "Continue"
+  },
+  "progress": {
+    "header": "Your Wellbeing",
+    "subtitle": "A plain-language view of how you have felt, what has changed, and what may be shaping your wellbeing.",
+    "whereYouAreNow": "Where you are now",
+    "amIGettingBetter": "Am I getting better?",
+    "verdict": {
+      "easier": "Things are easier than they were",
+      "harder": "It's been harder lately",
+      "same": "About the same",
+      "unknown": "Not enough check-ins yet to compare"
+    },
+    "comparedWithFirst": "Compared with your first check-ins in {{month}}.",
+    "needMoreCheckIns": "Four check-ins, including at least two earlier check-ins, are needed before we compare change.",
+    "whoYoureBecoming": "Who you're becoming",
+    "whatsChanging": "What's changing",
+    "seeTheNumbers": "See the numbers",
+    "somethingWorthNoticing": "Something worth noticing",
+    "yourMonths": "Your months",
+    "deeperDetail": "Deeper detail",
+    "seeTheDetail": "See the detail",
+    "actionsTaken": "Actions you've taken, and what's helped",
+    "wheelCaption": "How each part of life feels right now, compared with where you started.",
+    "biggestGrowth": "Biggest growth: {{areas}}.",
+    "wheelFillsIn": "This fills in once you have a handful of check-ins.",
+    "momentsWorthKeeping": "Moments worth keeping",
+    "eachPartOfWellbeing": "Each part of your wellbeing",
+    "nextLinks": {
+      "patternsTitle": "Patterns",
+      "patternsDesc": "What tends to show up together.",
+      "focusTitle": "Your focus",
+      "focusDesc": "One area, one starting point.",
+      "supportTitle": "Support",
+      "checkInTitle": "Check in",
+      "checkInDesc": "Add today to your record."
+    },
+    "supportDesc": {
+      "notEnough": "Steps for right now, and urgent help.",
+      "harder": "Steadying steps for right now, and urgent help.",
+      "same": "Targeted steps for what still feels hard.",
+      "easier": "Ways to hold onto where you are."
+    },
+    "moodSignal": {
+      "title": "Mood, last two weeks",
+      "subtitle": "One signal among several, not a score. Each bar is a day you rated your mood, 1 to 10."
+    },
+    "recentActions": {
+      "empty": "Once you complete an action from Today's Focus, a moment, or a guided track, it will show up here — with whether it helped.",
+      "helped": "Helped",
+      "didntHelp": "Didn't help"
+    },
+    "emptyState": {
+      "title": "Your progress starts with one check-in",
+      "body": "There is nothing to show yet, and that is completely fine. Once you have a few check-ins, this page fills in on its own: how your mood and stress move, what tends to help you, and how far you have come.",
+      "cta": "Do your first check-in"
+    },
+    "recovery": {
+      "title": "Recovery time",
+      "subtitle": "How long it takes you to settle after a hard moment.",
+      "whenStarted": "When you started",
+      "now": "Now",
+      "minutes": "{{count}} min",
+      "faster": "You are settling about {{percent}}% faster than when you started.",
+      "longer": "Hard moments are taking a bit longer to settle lately. That happens in heavier stretches.",
+      "steady": "Your recovery time is holding roughly steady."
+    },
+    "wins": {
+      "title": "Wins worth counting"
+    },
+    "tracks": {
+      "title": "Your guided tracks",
+      "active": "Active",
+      "lessonsDone": "{{completed}} of {{total}} lessons done"
+    },
+    "share": {
+      "title": "Share with your therapist",
+      "body": "Send a short summary of where you are right now, so your next session starts in the right place.",
+      "sentToast": "Sent to your therapist",
+      "errorToast": "That didn't send. Please try again in a moment.",
+      "shared": "Shared",
+      "sending": "Sending…",
+      "shareButton": "Share this snapshot"
+    },
+    "monthInReview": {
+      "title": "Your month in review",
+      "checkIns": "Check-ins",
+      "longestStreak": "Longest streak",
+      "day": "{{count}} day",
+      "days": "{{count}} days",
+      "avgMood": "Average mood",
+      "avgStress": "Average stress",
+      "mostPresent": "Most present:",
+      "downloaded": "Downloaded",
+      "downloadedDesc": "Your month in review was saved to your device.",
+      "couldNotShare": "Could not share",
+      "tryScreenshot": "Try taking a screenshot instead.",
+      "preparing": "Preparing…",
+      "shareMonth": "Share this month",
+      "downloadImage": "Download as image"
+    },
+    "weeklyFeedback": {
+      "thanks": "Thank you — that helps us make Theralink better.",
+      "question": "Did Theralink help you this week?",
+      "saveFailedTitle": "Could not save",
+      "saveFailedDesc": "Please try again.",
+      "ariaLabel": "Weekly feedback",
+      "dismissAria": "Dismiss",
+      "responses": {
+        "yes": "Yes",
+        "somewhat": "Somewhat",
+        "no": "No"
+      }
+    },
+    "wheel": {
+      "ariaLabel": "Wellbeing wheel",
+      "today": "Today",
+      "whenYouStarted": "When you started",
+      "caption": "Centre = struggling (0). Outer edge = thriving (100). A wider shape means more areas feel supported."
+    },
+    "journeyMonths": {
+      "title": "Your story so far"
+    },
+    "themes": {
+      "title": "Themes you're working through",
+      "time": "{{count}} time",
+      "times": "{{count}} times",
+      "recently": "{{count}} recently"
+    },
+    "wellbeingAreas": {
+      "overallWellbeing": "Overall wellbeing",
+      "basedOn": "Based on {{count}} check-ins in the last {{label}}.",
+      "basedOnWithPrevious": "Based on {{count}} check-ins in the last {{label}}, compared with {{previousCount}} before that.",
+      "lowDataNote": "Based on {{count}} check-ins — this may not yet show a reliable trend.",
+      "improving": "Improving",
+      "needsAttention": "Needs attention",
+      "stable": "Stable",
+      "footNote": "Days without a check-in are shown as \"No check-in recorded\" — never as zero. Every area uses the same 0-10 scale where higher is better, including stress.",
+      "comparing": "Comparing the last {{label}} with {{previousLabel}}.",
+      "overallSentence": {
+        "improving": "Things are moving in a better direction than {{previousLabel}}.",
+        "needsAttention": "Some areas have been harder than {{previousLabel}}.",
+        "mixed": "Some areas are up, others are down.",
+        "stable": "Holding steady compared with {{previousLabel}}.",
+        "default": "Keep checking in — a few more days and we can show you a real comparison."
+      }
+    },
+    "timeframes": {
+      "choose": "Choose a timeframe",
+      "7d": {
+        "label": "7 days",
+        "job": "What's happening now",
+        "previousLabel": "the 7 days before"
+      },
+      "30d": {
+        "label": "30 days",
+        "job": "Am I progressing",
+        "previousLabel": "the 30 days before"
+      },
+      "90d": {
+        "label": "90 days",
+        "job": "Is the change lasting",
+        "previousLabel": "the 90 days before"
+      },
+      "6m": {
+        "label": "6 months",
+        "job": "What have I learned",
+        "previousLabel": "the 6 months before"
+      }
+    },
+    "areaMeta": {
+      "overall": {
+        "label": "Overall wellbeing",
+        "meaning": "How your whole picture is moving, taking every area together.",
+        "source": "The average of every area you logged on each day, compared with the period before."
+      },
+      "mood": {
+        "label": "Mood",
+        "meaning": "How you have felt in yourself day to day.",
+        "source": "The mood you record in each check-in, on a 1-10 scale."
+      },
+      "stress": {
+        "label": "Stress",
+        "meaning": "How much pressure you have been carrying.",
+        "source": "Your stress rating, flipped so a higher score always means less stress."
+      },
+      "energy": {
+        "label": "Energy",
+        "meaning": "How much you had in the tank.",
+        "source": "The 1-5 energy answer in your check-in, scaled to 0-10."
+      },
+      "sleep": {
+        "label": "Sleep",
+        "meaning": "How well you have been sleeping.",
+        "source": "The 1-5 sleep answer in your check-in, scaled to 0-10."
+      },
+      "manageability": {
+        "label": "Manageability",
+        "meaning": "Whether what you are carrying feels doable.",
+        "source": "Your answer to \"how manageable does it feel?\" in the check-in."
+      },
+      "emotional": {
+        "label": "Emotional wellbeing",
+        "meaning": "The balance of the feelings you named.",
+        "source": "The mix of steadying and difficult feelings you selected in your check-ins."
+      },
+      "connection": {
+        "label": "Connection",
+        "meaning": "How connected or alone you have felt.",
+        "source": "Feelings you named that relate to being supported, or to being lonely or shut off."
+      }
+    },
+    "direction": {
+      "improving": "Improving",
+      "stable": "Stable",
+      "mixed": "Mixed",
+      "needsAttention": "Needs attention",
+      "stillLearning": "Still learning"
+    },
+    "changeSentence": {
+      "notEnough": "Not enough check-ins yet to compare.",
+      "firstPeriod": "First period recorded for {{area}} — nothing to compare with yet.",
+      "aboutTheSame": "About the same as {{previousLabel}}.",
+      "better": "{{amount}} better than {{previousLabel}}.",
+      "harder": "{{amount}} harder than {{previousLabel}}."
+    }
   }
 }

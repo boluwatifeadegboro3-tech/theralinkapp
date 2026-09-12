@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Send } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
@@ -20,6 +21,7 @@ interface Props {
  * therapist as a message. Nothing is shared unless they press the button.
  */
 export function ShareWithTherapistCard({ therapistLinkId, summary }: Props) {
+  const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -37,9 +39,9 @@ export function ShareWithTherapistCard({ therapistLinkId, summary }: Props) {
       });
       if (error) throw error;
       setSent(true);
-      toast.success('Sent to your therapist');
+      toast.success(t('progress.share.sentToast'));
     } catch {
-      toast.error("That didn't send. Please try again in a moment.");
+      toast.error(t('progress.share.errorToast'));
     } finally {
       setSending(false);
     }
@@ -48,10 +50,10 @@ export function ShareWithTherapistCard({ therapistLinkId, summary }: Props) {
   return (
     <div className="rounded-2xl p-5" style={CARD}>
       <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-        Share with your therapist
+        {t('progress.share.title')}
       </p>
       <p className="text-[13.5px] mt-1.5 leading-snug" style={{ color: INK }}>
-        Send a short summary of where you are right now, so your next session starts in the right place.
+        {t('progress.share.body')}
       </p>
       <p className="text-[12.5px] mt-2 leading-snug rounded-xl p-3" style={{ background: 'hsl(var(--cream))', color: INK_SOFT }}>
         {summary}
@@ -64,7 +66,7 @@ export function ShareWithTherapistCard({ therapistLinkId, summary }: Props) {
         style={{ background: FOREST, color: '#fff' }}
       >
         <Send className="h-3.5 w-3.5" />
-        {sent ? 'Shared' : sending ? 'Sending…' : 'Share this snapshot'}
+        {sent ? t('progress.share.shared') : sending ? t('progress.share.sending') : t('progress.share.shareButton')}
       </button>
     </div>
   );

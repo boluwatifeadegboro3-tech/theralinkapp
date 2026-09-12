@@ -761,5 +761,230 @@
       "recordingCaption": "正在录音…完成后点击方块"
     },
     "continueButton": "继续"
+  },
+  "progress": {
+    "header": "你的健康状况",
+    "subtitle": "用简单的语言展示你的感受、发生的变化，以及可能影响你健康状况的因素。",
+    "whereYouAreNow": "你现在的状态",
+    "amIGettingBetter": "我在变好吗？",
+    "verdict": {
+      "easier": "情况比以前更轻松了",
+      "harder": "最近一直比较艰难",
+      "same": "大致相同",
+      "unknown": "打卡记录还不够，暂时无法比较"
+    },
+    "comparedWithFirst": "与你在{{month}}的最初打卡记录相比。",
+    "needMoreCheckIns": "在比较变化之前，需要四次打卡记录，其中至少包括两次较早的记录。",
+    "whoYoureBecoming": "你正在成为的样子",
+    "whatsChanging": "正在发生的变化",
+    "seeTheNumbers": "查看数字",
+    "somethingWorthNoticing": "值得注意的事情",
+    "yourMonths": "你的这些月份",
+    "deeperDetail": "更深入的细节",
+    "seeTheDetail": "查看详情",
+    "actionsTaken": "你采取的行动，以及哪些有帮助",
+    "wheelCaption": "与你刚开始时相比，生活的每个方面现在感觉如何。",
+    "biggestGrowth": "最大的成长：{{areas}}。",
+    "wheelFillsIn": "一旦你有了一些打卡记录，这里就会填充。",
+    "momentsWorthKeeping": "值得记住的时刻",
+    "eachPartOfWellbeing": "你健康状况的每个方面",
+    "nextLinks": {
+      "patternsTitle": "规律",
+      "patternsDesc": "哪些事情倾向于一起出现。",
+      "focusTitle": "你的焦点",
+      "focusDesc": "一个领域，一个起点。",
+      "supportTitle": "支持",
+      "checkInTitle": "打卡",
+      "checkInDesc": "把今天加入你的记录。"
+    },
+    "supportDesc": {
+      "notEnough": "当下的步骤，以及紧急帮助。",
+      "harder": "当下用于稳定情绪的步骤，以及紧急帮助。",
+      "same": "针对仍然感觉困难的事情的针对性步骤。",
+      "easier": "保持现状的方法。"
+    },
+    "moodSignal": {
+      "title": "情绪，最近两周",
+      "subtitle": "众多信号中的一个，不是分数。每根柱子代表你对当天情绪打分（1到10分）的一天。"
+    },
+    "recentActions": {
+      "empty": "一旦你完成今日焦点、某个时刻或引导课程中的一项行动，它就会出现在这里——并注明是否有帮助。",
+      "helped": "有帮助",
+      "didntHelp": "没有帮助"
+    },
+    "emptyState": {
+      "title": "你的进展从一次打卡开始",
+      "body": "现在还没有什么可以展示的，这完全没问题。等你有了几次打卡记录后，这个页面会自动填充：你的情绪和压力如何变化，什么通常对你有帮助，以及你已经走了多远。",
+      "cta": "进行你的第一次打卡"
+    },
+    "recovery": {
+      "title": "恢复时间",
+      "subtitle": "你在经历困难时刻后平静下来所需的时间。",
+      "whenStarted": "刚开始时",
+      "now": "现在",
+      "minutes": "{{count}} 分钟",
+      "faster": "你平静下来的速度比刚开始时快了约{{percent}}%。",
+      "longer": "最近困难时刻需要更长一点时间才能平静下来，这在压力较大的阶段是常见的。",
+      "steady": "你的恢复时间大致保持稳定。"
+    },
+    "wins": {
+      "title": "值得记下的收获"
+    },
+    "tracks": {
+      "title": "你的引导课程",
+      "active": "进行中",
+      "lessonsDone": "已完成 {{total}} 课中的 {{completed}} 课"
+    },
+    "share": {
+      "title": "与你的治疗师分享",
+      "body": "发送一份关于你目前状况的简短总结，这样你的下一次会谈就能从正确的地方开始。",
+      "sentToast": "已发送给你的治疗师",
+      "errorToast": "发送失败，请稍后再试。",
+      "shared": "已分享",
+      "sending": "发送中…",
+      "shareButton": "分享这份摘要"
+    },
+    "monthInReview": {
+      "title": "你的月度回顾",
+      "checkIns": "打卡次数",
+      "longestStreak": "最长连续记录",
+      "day": "{{count}} 天",
+      "days": "{{count}} 天",
+      "avgMood": "平均情绪",
+      "avgStress": "平均压力",
+      "mostPresent": "最常出现：",
+      "downloaded": "已下载",
+      "downloadedDesc": "你的月度回顾已保存到设备。",
+      "couldNotShare": "无法分享",
+      "tryScreenshot": "请尝试截图代替。",
+      "preparing": "准备中…",
+      "shareMonth": "分享本月",
+      "downloadImage": "下载为图片"
+    },
+    "weeklyFeedback": {
+      "thanks": "谢谢——这有助于我们改进 Theralink。",
+      "question": "Theralink 这周对你有帮助吗？",
+      "saveFailedTitle": "保存失败",
+      "saveFailedDesc": "请重试。",
+      "ariaLabel": "每周反馈",
+      "dismissAria": "关闭",
+      "responses": {
+        "yes": "是",
+        "somewhat": "有一点",
+        "no": "否"
+      }
+    },
+    "wheel": {
+      "ariaLabel": "健康之轮",
+      "today": "今天",
+      "whenYouStarted": "刚开始时",
+      "caption": "中心 = 挣扎（0）。外缘 = 蓬勃发展（100）。形状越宽，表示越多领域感觉得到支持。"
+    },
+    "journeyMonths": {
+      "title": "你目前为止的故事"
+    },
+    "themes": {
+      "title": "你正在处理的主题",
+      "time": "{{count}} 次",
+      "times": "{{count}} 次",
+      "recently": "最近 {{count}} 次"
+    },
+    "wellbeingAreas": {
+      "overallWellbeing": "整体健康状况",
+      "basedOn": "基于最近{{label}}内的 {{count}} 次打卡。",
+      "basedOnWithPrevious": "基于最近{{label}}内的 {{count}} 次打卡，与之前的 {{previousCount}} 次相比。",
+      "lowDataNote": "基于 {{count}} 次打卡——这可能还无法显示可靠的趋势。",
+      "improving": "正在改善",
+      "needsAttention": "需要关注",
+      "stable": "稳定",
+      "footNote": "没有打卡的日子会显示为\"无打卡记录\"——从不显示为零。每个领域都使用相同的 0-10 分制，分数越高越好，压力方面也是如此。",
+      "comparing": "比较最近{{label}}与{{previousLabel}}。",
+      "overallSentence": {
+        "improving": "情况正朝着比{{previousLabel}}更好的方向发展。",
+        "needsAttention": "有些方面比{{previousLabel}}更艰难。",
+        "mixed": "有些方面在上升，有些在下降。",
+        "stable": "与{{previousLabel}}相比保持稳定。",
+        "default": "继续打卡吧——再过几天，我们就能为你展示真正的对比。"
+      }
+    },
+    "timeframes": {
+      "choose": "选择时间范围",
+      "7d": {
+        "label": "7 天",
+        "job": "现在正在发生什么",
+        "previousLabel": "之前的 7 天"
+      },
+      "30d": {
+        "label": "30 天",
+        "job": "我在进步吗",
+        "previousLabel": "之前的 30 天"
+      },
+      "90d": {
+        "label": "90 天",
+        "job": "变化是否持久",
+        "previousLabel": "之前的 90 天"
+      },
+      "6m": {
+        "label": "6 个月",
+        "job": "我学到了什么",
+        "previousLabel": "之前的 6 个月"
+      }
+    },
+    "areaMeta": {
+      "overall": {
+        "label": "整体健康状况",
+        "meaning": "综合所有领域，你的整体状况如何变化。",
+        "source": "你每天记录的各个领域的平均值，与之前的时期相比。"
+      },
+      "mood": {
+        "label": "情绪",
+        "meaning": "你日常的自我感受如何。",
+        "source": "你在每次打卡中记录的情绪，1-10 分制。"
+      },
+      "stress": {
+        "label": "压力",
+        "meaning": "你承受了多大的压力。",
+        "source": "你的压力评分，经过反转，使更高的分数始终代表更少的压力。"
+      },
+      "energy": {
+        "label": "精力",
+        "meaning": "你还剩多少精力。",
+        "source": "你打卡中的 1-5 分精力答案，换算为 0-10。"
+      },
+      "sleep": {
+        "label": "睡眠",
+        "meaning": "你睡得有多好。",
+        "source": "你打卡中的 1-5 分睡眠答案，换算为 0-10。"
+      },
+      "manageability": {
+        "label": "可控程度",
+        "meaning": "你所承受的事情是否感觉可以应对。",
+        "source": "你在打卡中对\"感觉有多可控？\"的回答。"
+      },
+      "emotional": {
+        "label": "情绪健康",
+        "meaning": "你所提到的感受之间的平衡。",
+        "source": "你在打卡中选择的稳定情绪和困难情绪的组合。"
+      },
+      "connection": {
+        "label": "联结感",
+        "meaning": "你感到多么有联结或孤独。",
+        "source": "你提到的与感到被支持，或感到孤独或疏离相关的情绪。"
+      }
+    },
+    "direction": {
+      "improving": "正在改善",
+      "stable": "稳定",
+      "mixed": "喜忧参半",
+      "needsAttention": "需要关注",
+      "stillLearning": "仍在了解中"
+    },
+    "changeSentence": {
+      "notEnough": "打卡记录还不够，暂时无法比较。",
+      "firstPeriod": "这是{{area}}记录的第一个时期——目前还没有可比较的数据。",
+      "aboutTheSame": "与{{previousLabel}}大致相同。",
+      "better": "比{{previousLabel}}好{{amount}}。",
+      "harder": "比{{previousLabel}}更难{{amount}}。"
+    }
   }
 }

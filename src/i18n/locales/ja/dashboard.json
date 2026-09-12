@@ -761,5 +761,230 @@
       "recordingCaption": "録音中…終わったら四角をタップしてください"
     },
     "continueButton": "続ける"
+  },
+  "progress": {
+    "header": "あなたのウェルビーイング",
+    "subtitle": "あなたがどう感じてきたか、何が変わったか、そして何があなたのウェルビーイングに影響しているかを分かりやすく表示します。",
+    "whereYouAreNow": "今のあなたの状態",
+    "amIGettingBetter": "良くなっていますか?",
+    "verdict": {
+      "easier": "以前より楽になっています",
+      "harder": "最近は大変でした",
+      "same": "だいたい同じです",
+      "unknown": "比較するにはまだチェックインが足りません"
+    },
+    "comparedWithFirst": "{{month}}の最初のチェックインと比較。",
+    "needMoreCheckIns": "変化を比較するには、少なくとも2回の以前のチェックインを含む4回のチェックインが必要です。",
+    "whoYoureBecoming": "あなたがなりつつある姿",
+    "whatsChanging": "変化していること",
+    "seeTheNumbers": "数字を見る",
+    "somethingWorthNoticing": "気づく価値のあること",
+    "yourMonths": "あなたの月々",
+    "deeperDetail": "詳細",
+    "seeTheDetail": "詳細を見る",
+    "actionsTaken": "取った行動と、何が役立ったか",
+    "wheelCaption": "始めた頃と比べて、今生活の各部分がどう感じられるか。",
+    "biggestGrowth": "最大の成長: {{areas}}。",
+    "wheelFillsIn": "いくつかチェックインすると、これが埋まっていきます。",
+    "momentsWorthKeeping": "残しておきたい瞬間",
+    "eachPartOfWellbeing": "ウェルビーイングの各部分",
+    "nextLinks": {
+      "patternsTitle": "パターン",
+      "patternsDesc": "一緒に現れやすいもの。",
+      "focusTitle": "あなたのフォーカス",
+      "focusDesc": "1つの領域、1つの出発点。",
+      "supportTitle": "サポート",
+      "checkInTitle": "チェックイン",
+      "checkInDesc": "今日を記録に追加。"
+    },
+    "supportDesc": {
+      "notEnough": "今のためのステップと、緊急支援。",
+      "harder": "今のための安定させるステップと、緊急支援。",
+      "same": "まだつらいことに向けた的を絞ったステップ。",
+      "easier": "今の状態を維持する方法。"
+    },
+    "moodSignal": {
+      "title": "気分、直近2週間",
+      "subtitle": "複数あるうちの一つのシグナルで、スコアではありません。各バーは、あなたが気分を1から10で評価した日を表します。"
+    },
+    "recentActions": {
+      "empty": "今日のフォーカス、モーメント、ガイド付きトラックからのアクションを完了すると、役立ったかどうかとともにここに表示されます。",
+      "helped": "役立った",
+      "didntHelp": "役立たなかった"
+    },
+    "emptyState": {
+      "title": "あなたの進捗は1回のチェックインから始まります",
+      "body": "まだ表示するものはありませんが、それは全く問題ありません。いくつかチェックインすると、このページは自動的に埋まっていきます: 気分やストレスの動き、何が助けになる傾向があるか、そしてどれだけ進歩したか。",
+      "cta": "最初のチェックインをする"
+    },
+    "recovery": {
+      "title": "回復時間",
+      "subtitle": "つらい瞬間の後に落ち着くまでにかかる時間。",
+      "whenStarted": "始めたとき",
+      "now": "今",
+      "minutes": "{{count}}分",
+      "faster": "始めたときより約{{percent}}%速く落ち着けるようになっています。",
+      "longer": "最近、つらい瞬間が落ち着くまでに少し時間がかかっています。それはより重い時期に起こることです。",
+      "steady": "回復時間はほぼ安定しています。"
+    },
+    "wins": {
+      "title": "数える価値のある成功"
+    },
+    "tracks": {
+      "title": "あなたのガイド付きトラック",
+      "active": "進行中",
+      "lessonsDone": "{{total}}レッスン中{{completed}}完了"
+    },
+    "share": {
+      "title": "セラピストと共有する",
+      "body": "今の状況の簡単な要約を送って、次のセッションが適切な場所から始まるようにしましょう。",
+      "sentToast": "セラピストに送信しました",
+      "errorToast": "送信できませんでした。少し時間をおいてもう一度お試しください。",
+      "shared": "共有済み",
+      "sending": "送信中…",
+      "shareButton": "このスナップショットを共有"
+    },
+    "monthInReview": {
+      "title": "今月の振り返り",
+      "checkIns": "チェックイン",
+      "longestStreak": "最長連続記録",
+      "day": "{{count}}日",
+      "days": "{{count}}日",
+      "avgMood": "平均気分",
+      "avgStress": "平均ストレス",
+      "mostPresent": "最も多かったもの:",
+      "downloaded": "ダウンロード済み",
+      "downloadedDesc": "今月の振り返りがデバイスに保存されました。",
+      "couldNotShare": "共有できませんでした",
+      "tryScreenshot": "代わりにスクリーンショットを試してください。",
+      "preparing": "準備中…",
+      "shareMonth": "今月をシェア",
+      "downloadImage": "画像としてダウンロード"
+    },
+    "weeklyFeedback": {
+      "thanks": "ありがとうございます — Theralinkの改善に役立ちます。",
+      "question": "今週Theralinkは役に立ちましたか?",
+      "saveFailedTitle": "保存できませんでした",
+      "saveFailedDesc": "もう一度お試しください。",
+      "ariaLabel": "週次フィードバック",
+      "dismissAria": "閉じる",
+      "responses": {
+        "yes": "はい",
+        "somewhat": "まあまあ",
+        "no": "いいえ"
+      }
+    },
+    "wheel": {
+      "ariaLabel": "ウェルビーイングホイール",
+      "today": "今日",
+      "whenYouStarted": "始めたとき",
+      "caption": "中心 = 苦しんでいる(0)。外周 = 充実している(100)。形が広いほど、より多くの領域がサポートされていると感じています。"
+    },
+    "journeyMonths": {
+      "title": "これまでのあなたの物語"
+    },
+    "themes": {
+      "title": "取り組んでいるテーマ",
+      "time": "{{count}}回",
+      "times": "{{count}}回",
+      "recently": "最近{{count}}回"
+    },
+    "wellbeingAreas": {
+      "overallWellbeing": "全体的なウェルビーイング",
+      "basedOn": "直近{{label}}の{{count}}回のチェックインに基づく。",
+      "basedOnWithPrevious": "直近{{label}}の{{count}}回のチェックインに基づく（それ以前の{{previousCount}}回と比較）。",
+      "lowDataNote": "{{count}}回のチェックインに基づいています — まだ信頼できる傾向を示していない可能性があります。",
+      "improving": "改善中",
+      "needsAttention": "注意が必要",
+      "stable": "安定",
+      "footNote": "チェックインのない日は「チェックインの記録なし」として表示され、ゼロとしては表示されません。すべての領域は、ストレスを含め、高いほど良いという同じ0-10のスケールを使用します。",
+      "comparing": "直近{{label}}と{{previousLabel}}を比較。",
+      "overallSentence": {
+        "improving": "{{previousLabel}}よりも良い方向に進んでいます。",
+        "needsAttention": "一部の領域は{{previousLabel}}よりも大変でした。",
+        "mixed": "上がっている領域もあれば、下がっている領域もあります。",
+        "stable": "{{previousLabel}}と比べて安定を保っています。",
+        "default": "チェックインを続けてください — あと数日で本当の比較をお見せできます。"
+      }
+    },
+    "timeframes": {
+      "choose": "期間を選択",
+      "7d": {
+        "label": "7日間",
+        "job": "今何が起きているか",
+        "previousLabel": "その前の7日間"
+      },
+      "30d": {
+        "label": "30日間",
+        "job": "進歩しているか",
+        "previousLabel": "その前の30日間"
+      },
+      "90d": {
+        "label": "90日間",
+        "job": "変化は続いているか",
+        "previousLabel": "その前の90日間"
+      },
+      "6m": {
+        "label": "6か月",
+        "job": "何を学んだか",
+        "previousLabel": "その前の6か月"
+      }
+    },
+    "areaMeta": {
+      "overall": {
+        "label": "全体的なウェルビーイング",
+        "meaning": "すべての領域をまとめて、全体像がどう動いているか。",
+        "source": "毎日記録した各領域の平均を、前の期間と比較したもの。"
+      },
+      "mood": {
+        "label": "気分",
+        "meaning": "日々自分自身をどう感じてきたか。",
+        "source": "各チェックインで記録する気分、1〜10のスケール。"
+      },
+      "stress": {
+        "label": "ストレス",
+        "meaning": "どれくらいの重圧を抱えてきたか。",
+        "source": "ストレス評価を反転させたもので、スコアが高いほど常にストレスが少ないことを意味します。"
+      },
+      "energy": {
+        "label": "エネルギー",
+        "meaning": "どれくらいのエネルギーがあったか。",
+        "source": "チェックインでの1〜5のエネルギーの回答を0〜10にスケール変換。"
+      },
+      "sleep": {
+        "label": "睡眠",
+        "meaning": "どれくらいよく眠れているか。",
+        "source": "チェックインでの1〜5の睡眠の回答を0〜10にスケール変換。"
+      },
+      "manageability": {
+        "label": "対処のしやすさ",
+        "meaning": "抱えていることが対処可能に感じられるか。",
+        "source": "チェックインでの「どれくらい対処できると感じるか?」への回答。"
+      },
+      "emotional": {
+        "label": "感情的な健康",
+        "meaning": "名付けた感情のバランス。",
+        "source": "チェックインで選んだ、安定させる感情と難しい感情の組み合わせ。"
+      },
+      "connection": {
+        "label": "つながり",
+        "meaning": "どれくらいつながりや孤独を感じてきたか。",
+        "source": "サポートされていると感じること、または孤独や孤立に関連して名付けた感情。"
+      }
+    },
+    "direction": {
+      "improving": "改善中",
+      "stable": "安定",
+      "mixed": "混在",
+      "needsAttention": "注意が必要",
+      "stillLearning": "まだ学習中"
+    },
+    "changeSentence": {
+      "notEnough": "比較するにはまだチェックインが足りません。",
+      "firstPeriod": "{{area}}の最初の記録期間 — まだ比較するものがありません。",
+      "aboutTheSame": "{{previousLabel}}とだいたい同じです。",
+      "better": "{{previousLabel}}より{{amount}}良いです。",
+      "harder": "{{previousLabel}}より{{amount}}大変です。"
+    }
   }
 }

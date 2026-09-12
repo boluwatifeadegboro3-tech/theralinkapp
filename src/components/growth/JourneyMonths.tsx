@@ -1,4 +1,5 @@
 import { format, parseISO } from 'date-fns';
+import { useTranslation } from 'react-i18next';
 import type { TimelineEvent } from '@/hooks/useJourneyData';
 
 const INK = 'hsl(var(--ink))';
@@ -15,6 +16,7 @@ interface Props {
  * Plain English, no charts — the numbers live in "See the detail".
  */
 export function JourneyMonths({ events }: Props) {
+  const { t } = useTranslation('dashboard');
   if (!events || events.length === 0) return null;
 
   // Group newest-first by calendar month.
@@ -40,7 +42,7 @@ export function JourneyMonths({ events }: Props) {
   return (
     <section className="rounded-2xl p-5" style={{ background: '#fff', border: '1px solid #ece9e0' }}>
       <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-        Your story so far
+        {t('progress.journeyMonths.title')}
       </p>
 
       <div className="mt-4 space-y-6">

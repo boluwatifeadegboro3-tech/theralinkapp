@@ -760,5 +760,230 @@
       "recordingCaption": "aan het opnemen… tik op het vierkant als je klaar bent"
     },
     "continueButton": "Doorgaan"
+  },
+  "progress": {
+    "header": "Jouw welzijn",
+    "subtitle": "Een overzicht in eenvoudige taal van hoe je je hebt gevoeld, wat er is veranderd en wat je welzijn zou kunnen beïnvloeden.",
+    "whereYouAreNow": "Waar je nu staat",
+    "amIGettingBetter": "Gaat het beter met me?",
+    "verdict": {
+      "easier": "Het gaat makkelijker dan voorheen",
+      "harder": "Het was de laatste tijd moeilijker",
+      "same": "Ongeveer hetzelfde",
+      "unknown": "Nog niet genoeg check-ins om te vergelijken"
+    },
+    "comparedWithFirst": "Vergeleken met je eerste check-ins in {{month}}.",
+    "needMoreCheckIns": "Er zijn vier check-ins nodig, waarvan minstens twee eerdere, voordat we verandering kunnen vergelijken.",
+    "whoYoureBecoming": "Wie je aan het worden bent",
+    "whatsChanging": "Wat er verandert",
+    "seeTheNumbers": "Bekijk de cijfers",
+    "somethingWorthNoticing": "Iets om op te merken",
+    "yourMonths": "Jouw maanden",
+    "deeperDetail": "Diepere details",
+    "seeTheDetail": "Bekijk het detail",
+    "actionsTaken": "Acties die je hebt ondernomen, en wat hielp",
+    "wheelCaption": "Hoe elk deel van je leven er nu voor staat, vergeleken met waar je begon.",
+    "biggestGrowth": "Grootste groei: {{areas}}.",
+    "wheelFillsIn": "Dit vult zich zodra je een paar check-ins hebt.",
+    "momentsWorthKeeping": "Momenten om te bewaren",
+    "eachPartOfWellbeing": "Elk onderdeel van je welzijn",
+    "nextLinks": {
+      "patternsTitle": "Patronen",
+      "patternsDesc": "Wat vaak samen voorkomt.",
+      "focusTitle": "Jouw focus",
+      "focusDesc": "Eén gebied, één beginpunt.",
+      "supportTitle": "Ondersteuning",
+      "checkInTitle": "Check-in",
+      "checkInDesc": "Voeg vandaag toe aan je overzicht."
+    },
+    "supportDesc": {
+      "notEnough": "Stappen voor nu, en dringende hulp.",
+      "harder": "Stabiliserende stappen voor nu, en dringende hulp.",
+      "same": "Gerichte stappen voor wat nog moeilijk voelt.",
+      "easier": "Manieren om vast te houden waar je bent."
+    },
+    "moodSignal": {
+      "title": "Stemming, laatste twee weken",
+      "subtitle": "Eén signaal van meerdere, geen score. Elke balk is een dag waarop je je stemming van 1 tot 10 beoordeelde."
+    },
+    "recentActions": {
+      "empty": "Zodra je een actie uit je focus van vandaag, een moment of een begeleid traject voltooit, verschijnt het hier — met of het hielp.",
+      "helped": "Hielp",
+      "didntHelp": "Hielp niet"
+    },
+    "emptyState": {
+      "title": "Jouw voortgang begint met één check-in",
+      "body": "Er is nog niets te laten zien, en dat is helemaal prima. Zodra je een paar check-ins hebt, vult deze pagina zich vanzelf: hoe je stemming en stress bewegen, wat je vaak helpt, en hoe ver je bent gekomen.",
+      "cta": "Doe je eerste check-in"
+    },
+    "recovery": {
+      "title": "Hersteltijd",
+      "subtitle": "Hoe lang het duurt voordat je tot rust komt na een moeilijk moment.",
+      "whenStarted": "Toen je begon",
+      "now": "Nu",
+      "minutes": "{{count}} min",
+      "faster": "Je komt ongeveer {{percent}}% sneller tot rust dan toen je begon.",
+      "longer": "Moeilijke momenten kosten de laatste tijd wat langer om tot rust te komen. Dat gebeurt in zwaardere periodes.",
+      "steady": "Je hersteltijd blijft redelijk stabiel."
+    },
+    "wins": {
+      "title": "Overwinningen die tellen"
+    },
+    "tracks": {
+      "title": "Jouw begeleide trajecten",
+      "active": "Actief",
+      "lessonsDone": "{{completed}} van {{total}} lessen voltooid"
+    },
+    "share": {
+      "title": "Delen met je therapeut",
+      "body": "Stuur een korte samenvatting van waar je nu staat, zodat je volgende sessie op de juiste plek begint.",
+      "sentToast": "Verzonden naar je therapeut",
+      "errorToast": "Dat is niet verzonden. Probeer het over een moment opnieuw.",
+      "shared": "Gedeeld",
+      "sending": "Verzenden…",
+      "shareButton": "Deel deze momentopname"
+    },
+    "monthInReview": {
+      "title": "Jouw maand in beeld",
+      "checkIns": "Check-ins",
+      "longestStreak": "Langste reeks",
+      "day": "{{count}} dag",
+      "days": "{{count}} dagen",
+      "avgMood": "Gemiddelde stemming",
+      "avgStress": "Gemiddelde stress",
+      "mostPresent": "Meest aanwezig:",
+      "downloaded": "Gedownload",
+      "downloadedDesc": "Jouw maandoverzicht is opgeslagen op je apparaat.",
+      "couldNotShare": "Kon niet delen",
+      "tryScreenshot": "Probeer in plaats daarvan een schermafbeelding.",
+      "preparing": "Voorbereiden…",
+      "shareMonth": "Deel deze maand",
+      "downloadImage": "Downloaden als afbeelding"
+    },
+    "weeklyFeedback": {
+      "thanks": "Bedankt — dat helpt ons Theralink te verbeteren.",
+      "question": "Heeft Theralink je deze week geholpen?",
+      "saveFailedTitle": "Kon niet opslaan",
+      "saveFailedDesc": "Probeer het opnieuw.",
+      "ariaLabel": "Wekelijkse feedback",
+      "dismissAria": "Sluiten",
+      "responses": {
+        "yes": "Ja",
+        "somewhat": "Een beetje",
+        "no": "Nee"
+      }
+    },
+    "wheel": {
+      "ariaLabel": "Welzijnswiel",
+      "today": "Vandaag",
+      "whenYouStarted": "Toen je begon",
+      "caption": "Midden = worstelend (0). Buitenrand = bloeiend (100). Een bredere vorm betekent dat meer gebieden zich gesteund voelen."
+    },
+    "journeyMonths": {
+      "title": "Jouw verhaal tot nu toe"
+    },
+    "themes": {
+      "title": "Thema's waar je aan werkt",
+      "time": "{{count}} keer",
+      "times": "{{count}} keer",
+      "recently": "{{count}} recent"
+    },
+    "wellbeingAreas": {
+      "overallWellbeing": "Algeheel welzijn",
+      "basedOn": "Gebaseerd op {{count}} check-ins in de afgelopen {{label}}.",
+      "basedOnWithPrevious": "Gebaseerd op {{count}} check-ins in de afgelopen {{label}}, vergeleken met {{previousCount}} daarvoor.",
+      "lowDataNote": "Gebaseerd op {{count}} check-ins — dit laat mogelijk nog geen betrouwbare trend zien.",
+      "improving": "Verbetert",
+      "needsAttention": "Heeft aandacht nodig",
+      "stable": "Stabiel",
+      "footNote": "Dagen zonder check-in worden getoond als \"Geen check-in geregistreerd\" — nooit als nul. Elk gebied gebruikt dezelfde schaal van 0-10 waarbij hoger beter is, inclusief stress.",
+      "comparing": "Vergelijking van de afgelopen {{label}} met {{previousLabel}}.",
+      "overallSentence": {
+        "improving": "Dingen bewegen in een betere richting dan {{previousLabel}}.",
+        "needsAttention": "Sommige gebieden waren moeilijker dan {{previousLabel}}.",
+        "mixed": "Sommige gebieden gaan omhoog, andere omlaag.",
+        "stable": "Stabiel vergeleken met {{previousLabel}}.",
+        "default": "Blijf inchecken — nog een paar dagen en we kunnen je een echte vergelijking laten zien."
+      }
+    },
+    "timeframes": {
+      "choose": "Kies een periode",
+      "7d": {
+        "label": "7 dagen",
+        "job": "Wat er nu gebeurt",
+        "previousLabel": "de 7 dagen ervoor"
+      },
+      "30d": {
+        "label": "30 dagen",
+        "job": "Boek ik vooruitgang",
+        "previousLabel": "de 30 dagen ervoor"
+      },
+      "90d": {
+        "label": "90 dagen",
+        "job": "Houdt de verandering aan",
+        "previousLabel": "de 90 dagen ervoor"
+      },
+      "6m": {
+        "label": "6 maanden",
+        "job": "Wat heb ik geleerd",
+        "previousLabel": "de 6 maanden ervoor"
+      }
+    },
+    "areaMeta": {
+      "overall": {
+        "label": "Algeheel welzijn",
+        "meaning": "Hoe je hele beeld beweegt, met alle gebieden samen genomen.",
+        "source": "Het gemiddelde van elk gebied dat je elke dag hebt geregistreerd, vergeleken met de vorige periode."
+      },
+      "mood": {
+        "label": "Stemming",
+        "meaning": "Hoe je je van dag tot dag hebt gevoeld.",
+        "source": "De stemming die je bij elke check-in registreert, op een schaal van 1-10."
+      },
+      "stress": {
+        "label": "Stress",
+        "meaning": "Hoeveel druk je hebt gedragen.",
+        "source": "Jouw stressscore, omgekeerd zodat een hogere score altijd minder stress betekent."
+      },
+      "energy": {
+        "label": "Energie",
+        "meaning": "Hoeveel je in de tank had.",
+        "source": "Het 1-5 energieantwoord in je check-in, geschaald naar 0-10."
+      },
+      "sleep": {
+        "label": "Slaap",
+        "meaning": "Hoe goed je hebt geslapen.",
+        "source": "Het 1-5 slaapantwoord in je check-in, geschaald naar 0-10."
+      },
+      "manageability": {
+        "label": "Hanteerbaarheid",
+        "meaning": "Of wat je draagt haalbaar aanvoelt.",
+        "source": "Jouw antwoord op \"hoe hanteerbaar voelt het?\" in de check-in."
+      },
+      "emotional": {
+        "label": "Emotioneel welzijn",
+        "meaning": "De balans van de gevoelens die je benoemde.",
+        "source": "De mix van stabiliserende en moeilijke gevoelens die je in je check-ins selecteerde."
+      },
+      "connection": {
+        "label": "Verbinding",
+        "meaning": "Hoe verbonden of alleen je je hebt gevoeld.",
+        "source": "Gevoelens die je benoemde die te maken hebben met gesteund voelen, of met eenzaam of afgesloten voelen."
+      }
+    },
+    "direction": {
+      "improving": "Verbetert",
+      "stable": "Stabiel",
+      "mixed": "Gemengd",
+      "needsAttention": "Heeft aandacht nodig",
+      "stillLearning": "Nog aan het leren"
+    },
+    "changeSentence": {
+      "notEnough": "Nog niet genoeg check-ins om te vergelijken.",
+      "firstPeriod": "Eerste periode geregistreerd voor {{area}} — nog niets om mee te vergelijken.",
+      "aboutTheSame": "Ongeveer hetzelfde als {{previousLabel}}.",
+      "better": "{{amount}} beter dan {{previousLabel}}.",
+      "harder": "{{amount}} moeilijker dan {{previousLabel}}."
+    }
   }
 }

@@ -1,4 +1,5 @@
-import { TIMEFRAMES, timeframeMeta, type Timeframe } from '@/hooks/useWellbeingAreas';
+import { useTranslation } from 'react-i18next';
+import { timeframeList, timeframeMeta, type Timeframe } from '@/hooks/useWellbeingAreas';
 
 const FOREST = 'hsl(var(--forest))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
@@ -12,23 +13,24 @@ export function TimeframeTabs({
   value: Timeframe;
   onChange: (t: Timeframe) => void;
 }) {
-  const meta = timeframeMeta(value);
+  const { t } = useTranslation('dashboard');
+  const meta = timeframeMeta(t, value);
   return (
     <div>
       <div
         role="group"
-        aria-label="Choose a timeframe"
+        aria-label={t('progress.timeframes.choose')}
         className="flex gap-1 rounded-full p-1"
         style={{ background: '#f2efe8', border: '1px solid #ece9e0' }}
       >
-        {TIMEFRAMES.map((t) => {
-          const active = t.key === value;
+        {timeframeList(t).map((tf) => {
+          const active = tf.key === value;
           return (
             <button
-              key={t.key}
+              key={tf.key}
               type="button"
               aria-pressed={active}
-              onClick={() => onChange(t.key)}
+              onClick={() => onChange(tf.key)}
               className="flex-1 rounded-full px-2 py-1.5 text-[12.5px] font-medium transition-colors"
               style={{
                 background: active ? '#fff' : 'transparent',
@@ -36,7 +38,7 @@ export function TimeframeTabs({
                 boxShadow: active ? '0 1px 2px rgba(26,26,20,0.08)' : 'none',
               }}
             >
-              {t.label}
+              {tf.label}
             </button>
           );
         })}

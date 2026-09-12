@@ -760,5 +760,230 @@
       "recordingCaption": "grabando… toca el cuadrado cuando termines"
     },
     "continueButton": "Continuar"
+  },
+  "progress": {
+    "header": "Tu bienestar",
+    "subtitle": "Una visión en lenguaje sencillo de cómo te has sentido, qué ha cambiado y qué puede estar influyendo en tu bienestar.",
+    "whereYouAreNow": "Dónde estás ahora",
+    "amIGettingBetter": "¿Estoy mejorando?",
+    "verdict": {
+      "easier": "Las cosas están más fáciles que antes",
+      "harder": "Ha sido más difícil últimamente",
+      "same": "Más o menos igual",
+      "unknown": "Aún no hay suficientes registros para comparar"
+    },
+    "comparedWithFirst": "Comparado con tus primeros registros en {{month}}.",
+    "needMoreCheckIns": "Se necesitan cuatro registros, incluyendo al menos dos anteriores, antes de comparar el cambio.",
+    "whoYoureBecoming": "En quién te estás convirtiendo",
+    "whatsChanging": "Qué está cambiando",
+    "seeTheNumbers": "Ver los números",
+    "somethingWorthNoticing": "Algo que vale la pena notar",
+    "yourMonths": "Tus meses",
+    "deeperDetail": "Detalle más profundo",
+    "seeTheDetail": "Ver el detalle",
+    "actionsTaken": "Acciones que has tomado, y qué ha ayudado",
+    "wheelCaption": "Cómo se siente cada parte de tu vida ahora mismo, comparado con cómo empezaste.",
+    "biggestGrowth": "Mayor crecimiento: {{areas}}.",
+    "wheelFillsIn": "Esto se completa una vez que tengas varios registros.",
+    "momentsWorthKeeping": "Momentos que vale la pena guardar",
+    "eachPartOfWellbeing": "Cada parte de tu bienestar",
+    "nextLinks": {
+      "patternsTitle": "Patrones",
+      "patternsDesc": "Qué tiende a aparecer junto.",
+      "focusTitle": "Tu enfoque",
+      "focusDesc": "Un área, un punto de partida.",
+      "supportTitle": "Apoyo",
+      "checkInTitle": "Registro",
+      "checkInDesc": "Añade hoy a tu registro."
+    },
+    "supportDesc": {
+      "notEnough": "Pasos para ahora mismo, y ayuda urgente.",
+      "harder": "Pasos estabilizadores para ahora mismo, y ayuda urgente.",
+      "same": "Pasos concretos para lo que aún se siente difícil.",
+      "easier": "Formas de mantener dónde estás."
+    },
+    "moodSignal": {
+      "title": "Estado de ánimo, últimas dos semanas",
+      "subtitle": "Una señal entre varias, no una puntuación. Cada barra es un día en que calificaste tu ánimo, del 1 al 10."
+    },
+    "recentActions": {
+      "empty": "Una vez que completes una acción de Tu enfoque de hoy, un momento o una ruta guiada, aparecerá aquí — junto con si ayudó.",
+      "helped": "Ayudó",
+      "didntHelp": "No ayudó"
+    },
+    "emptyState": {
+      "title": "Tu progreso empieza con un registro",
+      "body": "Todavía no hay nada que mostrar, y eso está completamente bien. Una vez que tengas algunos registros, esta página se completa sola: cómo se mueven tu ánimo y estrés, qué tiende a ayudarte y cuánto has avanzado.",
+      "cta": "Haz tu primer registro"
+    },
+    "recovery": {
+      "title": "Tiempo de recuperación",
+      "subtitle": "Cuánto tardas en calmarte después de un momento difícil.",
+      "whenStarted": "Cuando empezaste",
+      "now": "Ahora",
+      "minutes": "{{count}} min",
+      "faster": "Te estás calmando alrededor de un {{percent}}% más rápido que cuando empezaste.",
+      "longer": "Los momentos difíciles están tardando un poco más en calmarse últimamente. Eso pasa en periodos más pesados.",
+      "steady": "Tu tiempo de recuperación se mantiene bastante estable."
+    },
+    "wins": {
+      "title": "Logros que vale la pena contar"
+    },
+    "tracks": {
+      "title": "Tus rutas guiadas",
+      "active": "Activa",
+      "lessonsDone": "{{completed}} de {{total}} lecciones completadas"
+    },
+    "share": {
+      "title": "Compartir con tu terapeuta",
+      "body": "Envía un breve resumen de dónde estás ahora, para que tu próxima sesión empiece en el lugar correcto.",
+      "sentToast": "Enviado a tu terapeuta",
+      "errorToast": "Eso no se envió. Inténtalo de nuevo en un momento.",
+      "shared": "Compartido",
+      "sending": "Enviando…",
+      "shareButton": "Compartir este resumen"
+    },
+    "monthInReview": {
+      "title": "Tu mes en resumen",
+      "checkIns": "Registros",
+      "longestStreak": "Racha más larga",
+      "day": "{{count}} día",
+      "days": "{{count}} días",
+      "avgMood": "Ánimo promedio",
+      "avgStress": "Estrés promedio",
+      "mostPresent": "Más presente:",
+      "downloaded": "Descargado",
+      "downloadedDesc": "Tu resumen mensual se guardó en tu dispositivo.",
+      "couldNotShare": "No se pudo compartir",
+      "tryScreenshot": "Intenta tomar una captura de pantalla en su lugar.",
+      "preparing": "Preparando…",
+      "shareMonth": "Compartir este mes",
+      "downloadImage": "Descargar como imagen"
+    },
+    "weeklyFeedback": {
+      "thanks": "Gracias — eso nos ayuda a mejorar Theralink.",
+      "question": "¿Te ayudó Theralink esta semana?",
+      "saveFailedTitle": "No se pudo guardar",
+      "saveFailedDesc": "Inténtalo de nuevo.",
+      "ariaLabel": "Comentarios semanales",
+      "dismissAria": "Descartar",
+      "responses": {
+        "yes": "Sí",
+        "somewhat": "Algo",
+        "no": "No"
+      }
+    },
+    "wheel": {
+      "ariaLabel": "Rueda de bienestar",
+      "today": "Hoy",
+      "whenYouStarted": "Cuando empezaste",
+      "caption": "Centro = luchando (0). Borde exterior = prosperando (100). Una forma más ancha significa que más áreas se sienten apoyadas."
+    },
+    "journeyMonths": {
+      "title": "Tu historia hasta ahora"
+    },
+    "themes": {
+      "title": "Temas en los que estás trabajando",
+      "time": "{{count}} vez",
+      "times": "{{count}} veces",
+      "recently": "{{count}} recientemente"
+    },
+    "wellbeingAreas": {
+      "overallWellbeing": "Bienestar general",
+      "basedOn": "Basado en {{count}} registros en los últimos {{label}}.",
+      "basedOnWithPrevious": "Basado en {{count}} registros en los últimos {{label}}, comparado con {{previousCount}} antes de eso.",
+      "lowDataNote": "Basado en {{count}} registros — esto puede no mostrar todavía una tendencia confiable.",
+      "improving": "Mejorando",
+      "needsAttention": "Necesita atención",
+      "stable": "Estable",
+      "footNote": "Los días sin registro se muestran como \"Sin registro\" — nunca como cero. Cada área usa la misma escala de 0 a 10 donde más alto es mejor, incluido el estrés.",
+      "comparing": "Comparando los últimos {{label}} con {{previousLabel}}.",
+      "overallSentence": {
+        "improving": "Las cosas se están moviendo en una mejor dirección que {{previousLabel}}.",
+        "needsAttention": "Algunas áreas han sido más difíciles que {{previousLabel}}.",
+        "mixed": "Algunas áreas están subiendo, otras bajando.",
+        "stable": "Manteniéndose estable en comparación con {{previousLabel}}.",
+        "default": "Sigue registrándote — unos días más y podremos mostrarte una comparación real."
+      }
+    },
+    "timeframes": {
+      "choose": "Elige un período",
+      "7d": {
+        "label": "7 días",
+        "job": "Qué está pasando ahora",
+        "previousLabel": "los 7 días anteriores"
+      },
+      "30d": {
+        "label": "30 días",
+        "job": "¿Estoy progresando?",
+        "previousLabel": "los 30 días anteriores"
+      },
+      "90d": {
+        "label": "90 días",
+        "job": "¿El cambio perdura?",
+        "previousLabel": "los 90 días anteriores"
+      },
+      "6m": {
+        "label": "6 meses",
+        "job": "Qué he aprendido",
+        "previousLabel": "los 6 meses anteriores"
+      }
+    },
+    "areaMeta": {
+      "overall": {
+        "label": "Bienestar general",
+        "meaning": "Cómo se mueve todo tu panorama, tomando cada área en conjunto.",
+        "source": "El promedio de cada área que registraste cada día, comparado con el período anterior."
+      },
+      "mood": {
+        "label": "Ánimo",
+        "meaning": "Cómo te has sentido contigo mismo día a día.",
+        "source": "El ánimo que registras en cada check-in, en una escala del 1 al 10."
+      },
+      "stress": {
+        "label": "Estrés",
+        "meaning": "Cuánta presión has estado cargando.",
+        "source": "Tu calificación de estrés, invertida para que una puntuación más alta siempre signifique menos estrés."
+      },
+      "energy": {
+        "label": "Energía",
+        "meaning": "Cuánto tenías en el tanque.",
+        "source": "La respuesta de energía del 1 al 5 en tu check-in, escalada de 0 a 10."
+      },
+      "sleep": {
+        "label": "Sueño",
+        "meaning": "Qué tan bien has estado durmiendo.",
+        "source": "La respuesta de sueño del 1 al 5 en tu check-in, escalada de 0 a 10."
+      },
+      "manageability": {
+        "label": "Manejabilidad",
+        "meaning": "Si lo que llevas se siente manejable.",
+        "source": "Tu respuesta a \"¿qué tan manejable se siente?\" en el check-in."
+      },
+      "emotional": {
+        "label": "Bienestar emocional",
+        "meaning": "El equilibrio de los sentimientos que nombraste.",
+        "source": "La mezcla de sentimientos estabilizadores y difíciles que seleccionaste en tus check-ins."
+      },
+      "connection": {
+        "label": "Conexión",
+        "meaning": "Qué tan conectado o solo te has sentido.",
+        "source": "Sentimientos que nombraste relacionados con sentirte apoyado, o con sentirte solo o desconectado."
+      }
+    },
+    "direction": {
+      "improving": "Mejorando",
+      "stable": "Estable",
+      "mixed": "Mixto",
+      "needsAttention": "Necesita atención",
+      "stillLearning": "Aún aprendiendo"
+    },
+    "changeSentence": {
+      "notEnough": "Aún no hay suficientes registros para comparar.",
+      "firstPeriod": "Primer período registrado para {{area}} — nada con qué comparar todavía.",
+      "aboutTheSame": "Más o menos igual que {{previousLabel}}.",
+      "better": "{{amount}} mejor que {{previousLabel}}.",
+      "harder": "{{amount}} más difícil que {{previousLabel}}."
+    }
   }
 }

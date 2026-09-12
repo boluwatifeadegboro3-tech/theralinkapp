@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useParams, Navigate } from 'react-router-dom';
 import { format, parseISO } from 'date-fns';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -27,6 +28,10 @@ const FOREST = 'hsl(var(--forest))';
 const VALID: AreaKey[] = ['overall', 'mood', 'stress', 'energy', 'sleep', 'emotional'];
 
 export default function WellbeingAreaDetail() {
+  // Note: this drill-down page is not yet part of the i18n pass (still
+  // hardcoded English below) — only using `t` here to satisfy the shared
+  // directionLabel()/timeframeMeta() signatures, which now require it.
+  const { t } = useTranslation('dashboard');
   const { key } = useParams<{ key: string }>();
   const areaKey = (key ?? '') as AreaKey;
   const [timeframe, setTimeframe] = useState<Timeframe>('30d');
@@ -42,7 +47,7 @@ export default function WellbeingAreaDetail() {
   if (!VALID.includes(areaKey)) return <Navigate to="/progress" replace />;
 
   const area = data?.byKey[areaKey];
-  const tf = timeframeMeta(timeframe);
+  const tf = timeframeMeta(t, timeframe);
   const chartPoints = (area?.points ?? []).map((p) => ({
     label: format(parseISO(p.date), 'd MMM'),
     value: p.value,
@@ -72,7 +77,7 @@ export default function WellbeingAreaDetail() {
               <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ opacity: 0.75 }}>
                 Right now
               </p>
-              <p className="text-[22px] font-semibold leading-tight mt-1">{directionLabel(area.direction)}</p>
+              <p className="text-[22px] font-semibold leading-tight mt-1">{directionLabel(t, area.direction)}</p>
               <p className="text-[13.5px] mt-1.5" style={{ opacity: 0.9 }}>{area.changeText}</p>
             </div>
 
