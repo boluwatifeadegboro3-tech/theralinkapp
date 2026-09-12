@@ -115,6 +115,37 @@ export function QuickCheckInCard() {
     } catch { /* ignore */ }
   }, []);
 
+  // In-progress answers survive leaving for "More detail" and coming back
+  // without saving — the card must reappear exactly as it was left, not reset.
+  const DRAFT_KEY = user ? `theralink:quick-checkin-draft:${user.id}` : null;
+  const restored = useState(false);
+  useEffect(() => {
+    if (!DRAFT_KEY || restored[0]) return;
+    restored[1](true);
+    try {
+      const raw = sessionStorage.getItem(DRAFT_KEY);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      if (typeof d.mood === 'number') setMood(d.mood);
+      if (typeof d.sleep === 'number') setSleep(d.sleep);
+      if (typeof d.energy === 'number') setEnergy(d.energy);
+      if (Array.isArray(d.tags)) setTags(d.tags);
+      if (typeof d.need === 'string' || d.need === null) setNeed(d.need);
+    } catch { /* ignore */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [DRAFT_KEY]);
+  useEffect(() => {
+    if (!DRAFT_KEY || !restored[0]) return;
+    try {
+      if (mood === null && tags.length === 0 && sleep === null && energy === null && !need) {
+        sessionStorage.removeItem(DRAFT_KEY);
+      } else {
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ mood, sleep, energy, tags, need }));
+      }
+    } catch { /* ignore */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [DRAFT_KEY, mood, sleep, energy, tags, need]);
+
   // A check-in already logged today keeps the card in its "logged" state for
   // the rest of the day, even across refreshes and navigation.
   useEffect(() => {
@@ -212,6 +243,7 @@ export function QuickCheckInCard() {
       setTodayMood(mood);
       setTodayTags(normalised);
       setSaved(true);
+      try { if (DRAFT_KEY) sessionStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
       try {
         localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
         window.dispatchEvent(new CustomEvent('theralink:check-in-saved', {

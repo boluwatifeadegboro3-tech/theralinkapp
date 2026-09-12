@@ -7041,9 +7041,11 @@ export type Database = {
         Returns: {
           coping_patterns: string[]
           country: string
+          custom_focus_areas: string[]
           energy_level: string
           id: string
           intensity_level: string
+          life_experiences: Json
           nickname: string
           support_goals: string[]
           timezone: string

@@ -18,10 +18,15 @@ const premiumFeatures = [
   { icon: Sparkles, text: 'Priority access to new features' },
 ];
 
+import { OVERLAY_PRIORITY, useOverlaySlot } from '@/lib/overlayQueue';
+
 export function SubscriptionSuccessModal() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
+  // Take its turn behind higher-priority overlays (e.g. the welcome tour)
+  // instead of stacking on top of them.
+  const canShow = useOverlaySlot('subscription-success', OVERLAY_PRIORITY.subscriptionSuccess, isOpen);
 
   const triggerConfetti = useCallback(() => {
     // Dynamic import to avoid SSR issues
@@ -58,7 +63,7 @@ export function SubscriptionSuccessModal() {
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog open={isOpen && canShow} onOpenChange={setIsOpen}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-center">
