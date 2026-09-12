@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { LifeBuoy } from 'lucide-react';
 import {
   Dialog,
@@ -12,14 +12,25 @@ import { CrisisSupport } from '@/components/shared/CrisisSupport';
 interface Props {
   label?: string;
   className?: string;
+  /**
+   * Bump this to a new, higher number to force the dialog open once (e.g.
+   * when a deterministic crisis-keyword scan finds something new). This is
+   * a surfacing aid only — it never gates or replaces the always-available
+   * manual trigger below.
+   */
+  openSignal?: number;
 }
 
 /**
  * A quiet, always-available way to reach crisis support from any surface.
  * Never gated behind product logic — real emergencies must never depend on it.
  */
-export function CrisisSupportLink({ label = 'Need urgent help?', className = '' }: Props) {
+export function CrisisSupportLink({ label = 'Need urgent help?', className = '', openSignal }: Props) {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (openSignal) setOpen(true);
+  }, [openSignal]);
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>

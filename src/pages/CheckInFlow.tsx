@@ -18,6 +18,7 @@ import { PAGE_META } from '@/config/pageMeta';
 import { buildNextStepsPlan, type NextStepsPlan, type NextStep } from '@/lib/checkin/nextSteps';
 import { cleanAiText } from '@/lib/text/cleanAiText';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
+import { scanForCrisisLanguage } from '@/lib/riskDetection';
 
 
 // --- Design tokens (cream/forest/sage) -----------------------------------
@@ -331,6 +332,18 @@ export default function CheckInFlow() {
   // Step 1
   const [openingAnswer, setOpeningAnswer] = useState('');
   const [voiceUsed, setVoiceUsed] = useState(false);
+  // Deterministic crisis-keyword pre-check, purely a client-side UI nudge —
+  // the actual risk_flags write happens server-side in saveCheckIn(). Only
+  // pops the support dialog once per newly-seen phrase, never repeatedly.
+  const [crisisSignal, setCrisisSignal] = useState(0);
+  const seenCrisisTermsRef = useRef<Set<string>>(new Set());
+  const checkFreeTextForCrisisLanguage = useCallback((text: string) => {
+    const { flagged, terms } = scanForCrisisLanguage(text);
+    if (!flagged) return;
+    const unseen = terms.some((t) => !seenCrisisTermsRef.current.has(t));
+    terms.forEach((t) => seenCrisisTermsRef.current.add(t));
+    if (unseen) setCrisisSignal((n) => n + 1);
+  }, []);
   // Step 2
   const [moods, setMoods] = useState<string[]>(prefillTags.slice(0, 6).map((t) => t.toLowerCase()));
   const [moodCustom, setMoodCustom] = useState('');
@@ -577,6 +590,24 @@ export default function CheckInFlow() {
         detail: { id: data?.id, customText: [openingAnswer, oneSentence].filter(Boolean).join(' ') },
       }));
     }
+    // Deterministic-only risk scan of every free-text field on this row.
+    // This is the actual safety-critical write: it reaches the existing
+    // risk_flags -> therapist-notification pipeline. Never gated on or
+    // replaced by an AI judgment call.
+    if (data?.id) {
+      const riskScan = scanForCrisisLanguage(
+        [openingAnswer, moodCustom, oneSentence, contextCustom, helpCustom].filter(Boolean).join('\n'),
+      );
+      if (riskScan.flagged) {
+        void supabase.rpc('flag_checkin_risk', {
+          p_check_in_id: data.id,
+          p_terms: riskScan.terms,
+          p_reason: null,
+        }).then(({ error: flagError }) => {
+          if (flagError) console.error('flag_checkin_risk failed', flagError);
+        });
+      }
+    }
     // Activation funnel: first check-in ever.
     void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
       fireActivation('first_check_in', user?.id, { source: 'conversational' }),
@@ -747,6 +778,9 @@ export default function CheckInFlow() {
     if (stepIdx === 4 || advancing) return;
     setAdvancing(true);
     try {
+      checkFreeTextForCrisisLanguage(
+        [openingAnswer, moodCustom, oneSentence, contextCustom, helpCustom].filter(Boolean).join('\n'),
+      );
       let nextPath = path;
       if (stepIdx === 0) {
         const nextAnalysis = analyzeCheckInText(openingAnswer);
@@ -796,6 +830,9 @@ export default function CheckInFlow() {
   const exit = async () => {
     // Save partial if user has typed anything.
     if (openingAnswer || moods.length || zones.length || oneSentence) {
+      checkFreeTextForCrisisLanguage(
+        [openingAnswer, moodCustom, oneSentence, contextCustom, helpCustom].filter(Boolean).join('\n'),
+      );
       await saveCheckIn();
     }
     navigate('/dashboard');
@@ -815,7 +852,7 @@ export default function CheckInFlow() {
   // --- Render ------------------------------------------------------------
   return (
     <div className="min-h-screen flex flex-col" style={{ background: CREAM, color: INK }}>
-      <Header stepIdx={stepIdx} path={path} onExit={exit} onBack={back} />
+      <Header stepIdx={stepIdx} path={path} onExit={exit} onBack={back} crisisSignal={crisisSignal} />
 
       <main className="flex-1 flex items-center justify-center px-6 pb-12">
         <div className="w-full max-w-xl">
@@ -1239,7 +1276,7 @@ function StepContext({ positive, selected, onToggle, custom, setCustom, onContin
 
 
 // --- Header --------------------------------------------------------------
-function Header({ stepIdx, path, onExit, onBack }: { stepIdx: number; path?: number[]; onExit: () => void; onBack: () => void }) {
+function Header({ stepIdx, path, onExit, onBack, crisisSignal }: { stepIdx: number; path?: number[]; onExit: () => void; onBack: () => void; crisisSignal?: number }) {
   const dots = path && path.length ? path : [0, 1, 2, 3, 4];
   return (
     <header className="w-full px-5 pt-5 pb-3">
@@ -1277,7 +1314,7 @@ function Header({ stepIdx, path, onExit, onBack }: { stepIdx: number; path?: num
         </div>
       )}
       <div className="w-full flex justify-center pt-2">
-        <CrisisSupportLink />
+        <CrisisSupportLink openSignal={crisisSignal} />
       </div>
     </header>
   );
