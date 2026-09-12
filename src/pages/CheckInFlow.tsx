@@ -82,13 +82,15 @@ function needsSentenceStep(distressed: boolean, analysis: CheckInAnalysis | null
 
 
 // --- Body zones ----------------------------------------------------------
+// Neutral, non-causal phrasing — physical sensations are described, never
+// interpreted as having a psychological cause.
 const BODY_ZONES = [
-  { id: 'head', label: 'Head', prompt: 'A busy head. Has it been like this all day?' },
-  { id: 'throat_chest', label: 'Throat / chest', prompt: 'The chest holds a lot. Is it tight or heavy?' },
-  { id: 'stomach', label: 'Stomach', prompt: "Stomach tension usually means something's unresolved." },
-  { id: 'shoulders', label: 'Shoulders / upper back', prompt: 'Shoulders carry the weeks. Yours might need to drop.' },
-  { id: 'hands', label: 'Hands', prompt: 'Restless hands often mean restless thoughts.' },
-  { id: 'legs', label: 'Legs / feet', prompt: 'Heavy legs ask for stillness or a slow walk.' },
+  { id: 'head', label: 'Head', prompt: 'Anything to notice about your head today — tension, a headache, fog?' },
+  { id: 'throat_chest', label: 'Throat / chest', prompt: 'What are you noticing in your throat or chest?' },
+  { id: 'stomach', label: 'Stomach', prompt: "What's it like in your stomach right now?" },
+  { id: 'shoulders', label: 'Shoulders / upper back', prompt: 'How are your shoulders and upper back feeling?' },
+  { id: 'hands', label: 'Hands', prompt: 'Anything to notice in your hands — tension, restlessness, stillness?' },
+  { id: 'legs', label: 'Legs / feet', prompt: 'How do your legs and feet feel right now?' },
 ];
 
 type CheckInAnalysis = {
@@ -269,7 +271,7 @@ async function transcribeAudio(blob: Blob): Promise<string | null> {
 // 0 opening · 1 feeling words · 5 vitals (wellbeing/energy/stress/sleep)
 // 6 what's taking up space · 7 duration + manageability · 8 what would help
 // 2 body · 3 sentence stem · 4 result ("Here's what we noticed")
-type StepIdx = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+type StepIdx = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
 const CONTEXT_OPTIONS_HARD = [
   'Something that happened',
@@ -298,8 +300,50 @@ const HELP_OPTIONS = [
   'Rest, nothing demanding',
   "I don't know yet",
 ];
+// Maps this step's existing options to the same slugs QuickCheckInCard
+// writes to needs_help_now (category 12), so "what would help" already
+// doubles as "what do you need right now" — no separate step needed for
+// what's already being asked here.
+const HELP_OPTION_TO_NEED_SLUG: Record<string, string> = {
+  'Something to calm me down': 'calm_down',
+  'Help thinking it through': 'think_it_through',
+  'A small step I can do': 'small_step',
+  'To feel less alone': 'talk_to_someone',
+  'Rest, nothing demanding': 'rest',
+  "I don't know yet": 'not_sure',
+};
+const NEED_SLUG_TO_HELP_OPTION: Record<string, string> = Object.fromEntries(
+  Object.entries(HELP_OPTION_TO_NEED_SLUG).map(([label, slug]) => [slug, label]),
+);
 const NONE_FEELING = 'None of these feel right';
 const FEEL_NOW_OPTIONS = ['Better', 'A little better', 'Same', 'Worse'];
+
+// Category 6 (functioning impact) — "how is this affecting your life," not
+// just "how do you feel." Only 2-3 of these are ever asked in one session
+// (see pickFunctioningAreas below), never all of them.
+const FUNCTIONING_AREAS: { id: string; label: string }[] = [
+  { id: 'work', label: 'Work or study' },
+  { id: 'household', label: 'Everyday tasks' },
+  { id: 'self_care', label: 'Looking after yourself' },
+  { id: 'relationships', label: 'Relationships' },
+  { id: 'social_activity', label: 'Being around people' },
+  { id: 'hobbies', label: 'Things you enjoy' },
+];
+
+/** Picks 2-3 contextually relevant functioning areas rather than asking about all 6. */
+function pickFunctioningAreas(moods: string[], contextAnswers: string[]): string[] {
+  const lowerContext = contextAnswers.join(' ').toLowerCase();
+  const lowerMoods = moods.join(' ').toLowerCase();
+  const picked: string[] = [];
+  const consider = (id: string, test: boolean) => { if (test && !picked.includes(id)) picked.push(id); };
+  consider('work', lowerContext.includes('work') || lowerContext.includes('study'));
+  consider('relationships', lowerContext.includes('relationship') || lowerContext.includes('people'));
+  consider('social_activity', lowerMoods.includes('lonely') || lowerContext.includes('people'));
+  consider('self_care', lowerMoods.includes('exhausted') || lowerMoods.includes('tired') || lowerMoods.includes('overwhelmed'));
+  if (picked.length < 2) consider('household', true);
+  if (picked.length < 2) consider('hobbies', true);
+  return picked.slice(0, 3);
+}
 
 
 
@@ -317,6 +361,7 @@ export default function CheckInFlow() {
   const prefillSleep = Number(searchParams.get('s'));
   const prefillEnergy = Number(searchParams.get('e'));
   const prefillTags = (searchParams.get('tags') || '').split(',').map((t) => t.trim()).filter(Boolean);
+  const prefillNeed = searchParams.get('need') || '';
 
   const [stepIdx, setStepIdx] = useState<StepIdx>(resumeId ? 4 : 0);
   const [completedStepIds, setCompletedStepIds] = useState<string[]>(
@@ -364,8 +409,12 @@ export default function CheckInFlow() {
   const [stress, setStress] = useState<number | null>(null);
   const [duration, setDuration] = useState<string | null>(null);
   const [manageability, setManageability] = useState<string | null>(null);
-  const [wouldHelpAnswers, setWouldHelpAnswers] = useState<string[]>([]);
+  const [wouldHelpAnswers, setWouldHelpAnswers] = useState<string[]>(
+    prefillNeed && NEED_SLUG_TO_HELP_OPTION[prefillNeed] ? [NEED_SLUG_TO_HELP_OPTION[prefillNeed]] : [],
+  );
   const [helpCustom, setHelpCustom] = useState('');
+  // Category 6 (functioning impact) — 1-5 per contextually-picked area.
+  const [functioningAnswers, setFunctioningAnswers] = useState<Record<string, number>>({});
   const contextAnswer =
     [...contextAnswers, contextCustom.trim()].filter(Boolean).join(', ') || null;
   const wouldHelp =
@@ -493,7 +542,11 @@ export default function CheckInFlow() {
   }): StepIdx[] => {
     const needsFollowUp =
       opts.distressed || (opts.stress !== null && opts.stress >= 4) || (opts.wellbeing !== null && opts.wellbeing <= 2);
-    const steps: StepIdx[] = [0, 1, 5, 6];
+    // Functioning impact ("how is this affecting your life") is treated as
+    // essential rather than purely opportunistic — it always appears, but
+    // only asks about 2-3 contextually-relevant areas (see
+    // pickFunctioningAreas), never all of them.
+    const steps: StepIdx[] = [0, 1, 5, 6, 9];
     if (needsFollowUp) steps.push(7);
     if (opts.distressed) steps.push(2);
     if (opts.sentence) steps.push(3);
@@ -507,6 +560,10 @@ export default function CheckInFlow() {
   );
   const path = flowPath ?? computedPath;
   const wordChoices = useMemo(() => moodWordsFor(analysis), [analysis]);
+  // Frozen the same way flowPath is (see advance()) — computed once, right
+  // before the functioning step is shown, from the moods/context known at
+  // that point, so it doesn't shift under the user mid-flow.
+  const [functioningAreas, setFunctioningAreas] = useState<string[]>([]);
 
   // Plain-language summary of what this check-in recorded, shown on the result.
   const noticedSummary = useMemo(() => {
@@ -564,6 +621,9 @@ export default function CheckInFlow() {
       free_text: openingAnswer || null,
       reflection_text: openingAnswer || oneSentence || null,
       next_steps: initialPlan,
+      needs_help_now: wouldHelpAnswers.length
+        ? wouldHelpAnswers.map((h) => HELP_OPTION_TO_NEED_SLUG[h]).filter(Boolean)
+        : null,
       additional_notes: {
         source: 'conversational_checkin_v2',
         analysis: currentAnalysis,
@@ -589,6 +649,47 @@ export default function CheckInFlow() {
       window.dispatchEvent(new CustomEvent('theralink:check-in-saved', {
         detail: { id: data?.id, customText: [openingAnswer, oneSentence].filter(Boolean).join(' ') },
       }));
+    }
+    // Longitudinal dimension rows — this is what "stored as dimensions, not
+    // one score" actually means: each category gets its own timestamped
+    // row, read back as a time series per (user_id, category), never
+    // collapsed into a single number.
+    if (data?.id) {
+      const dims: { category: string; data: Record<string, unknown> }[] = [];
+      if (wellbeing !== null || stress !== null || energy !== null || sleep !== null) {
+        dims.push({
+          category: 'core_wellbeing',
+          data: { wellbeing, stress, energy, sleep },
+        });
+      }
+      if (allMoods.length) {
+        dims.push({ category: 'emotional_state', data: { words: allMoods, custom: moodCustom.trim() || null } });
+      }
+      if (contextAnswers.length || contextCustom.trim()) {
+        dims.push({
+          category: 'life_context',
+          data: { tags: contextAnswers, note: contextCustom.trim() || null },
+        });
+      }
+      if (Object.keys(functioningAnswers).length) {
+        dims.push({ category: 'functioning', data: { ...functioningAnswers, note: null } });
+      }
+      if (zones.length) {
+        dims.push({ category: 'physical', data: { zones, note: null } });
+      }
+      if (dims.length) {
+        // Updating an existing row (e.g. quick check-in -> "more detail" ->
+        // full flow saves the same row twice) would otherwise duplicate
+        // each category's dimension row — clear this check-in's own rows
+        // first so re-saving stays idempotent.
+        void supabase.from('check_in_dimensions').delete().eq('check_in_id', data.id)
+          .then(() => supabase.from('check_in_dimensions').insert(
+            dims.map((d) => ({ check_in_id: data.id, user_id: user.id, category: d.category, data: d.data, source: 'user_direct' })),
+          ))
+          .then(({ error: dimError }: { error: unknown }) => {
+            if (dimError) console.error('check_in_dimensions insert failed', dimError);
+          });
+      }
     }
     // Deterministic-only risk scan of every free-text field on this row.
     // This is the actual safety-critical write: it reaches the existing
@@ -799,6 +900,9 @@ export default function CheckInFlow() {
         nextPath = buildPath({ distressed: d, sentence: s, stress, wellbeing });
         setFlowPath(nextPath);
       }
+      if (stepIdx === 6) {
+        setFunctioningAreas(pickFunctioningAreas(allMoods, [...contextAnswers, contextCustom]));
+      }
 
       const pos = nextPath.indexOf(stepIdx);
       const next = (pos >= 0 ? nextPath[pos + 1] : 4) ?? 4;
@@ -915,6 +1019,14 @@ export default function CheckInFlow() {
                     prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v])}
                   custom={contextCustom}
                   setCustom={setContextCustom}
+                  onContinue={() => void advance()}
+                />
+              )}
+              {stepIdx === 9 && (
+                <StepFunctioning
+                  areas={functioningAreas}
+                  values={functioningAnswers}
+                  onChange={(areaId, v) => setFunctioningAnswers((prev) => ({ ...prev, [areaId]: v }))}
                   onContinue={() => void advance()}
                 />
               )}
@@ -1119,6 +1231,42 @@ function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSlee
             onChange={(v) => setSleep(v === 1 ? 2 : v === 2 ? 3 : 5)}
           />
         )}
+      </div>
+      <ContinueButton onClick={onContinue} />
+    </div>
+  );
+}
+
+const FUNCTIONING_SCALE = ['Not at all', 'A little', 'Somewhat', 'A lot', 'Severely'];
+
+// --- Step: functioning impact (category 6) — "how is this affecting your
+// life," not just "how do you feel." Only asks about 2-3 areas, picked
+// contextually by pickFunctioningAreas, never all of them.
+function StepFunctioning({ areas, values, onChange, onContinue }: {
+  areas: string[];
+  values: Record<string, number>;
+  onChange: (areaId: string, v: number) => void;
+  onContinue: () => void;
+}) {
+  const labelFor = (id: string) => FUNCTIONING_AREAS.find((a) => a.id === id)?.label ?? id;
+  return (
+    <div>
+      <h2 className="font-display text-[26px] leading-tight mb-2" style={{ color: FOREST_DEEP }}>
+        How much has this been getting in the way?
+      </h2>
+      <p className="text-[13px] mb-6" style={{ color: INK_SOFT }}>
+        Not whether you feel okay — just how much it's affecting these, if at all.
+      </p>
+      <div className="space-y-6">
+        {areas.map((id) => (
+          <PickRow
+            key={id}
+            label={labelFor(id)}
+            options={FUNCTIONING_SCALE}
+            value={values[id] ?? null}
+            onChange={(v) => onChange(id, v)}
+          />
+        ))}
       </div>
       <ContinueButton onClick={onContinue} />
     </div>
