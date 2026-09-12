@@ -416,5 +416,349 @@
   "feedback.submitted": "Your feedback has been submitted.",
   "feedback.error": "Error",
   "feedback.errorDescription": "Could not submit feedback.",
-  "feedback.shareFeedback": "Share your feedback"
+  "feedback.shareFeedback": "Share your feedback",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Benvenuto su Theralink",
+      "heading": "Cosa stai <1>portando?</1>",
+      "subtitle": "Scegli qualsiasi cosa tu abbia in mente oggi. Costruiremo il resto della giornata attorno a questo.",
+      "chips": {
+        "anxiety": "Ansia",
+        "stress": "Stress",
+        "burnout": "Esaurimento",
+        "relationship": "Relazione",
+        "grief": "Lutto",
+        "work": "Lavoro",
+        "family": "Famiglia",
+        "loneliness": "Solitudine",
+        "other": "Qualcos'altro"
+      },
+      "customPlaceholder": "Con parole tue…",
+      "continue": "Continua",
+      "saving": "Salvataggio…",
+      "saveErrorTitle": "Impossibile salvare",
+      "pleaseTryAgain": "Riprova."
+    },
+    "path": {
+      "eyebrow": "Il tuo focus di oggi",
+      "explainerTitle": "Il tuo focus di oggi",
+      "explainerWhat": "Il tuo piano personalizzato per oggi.",
+      "explainerDoes": "Un breve elenco di passi costruiti attorno a ciò che stai portando oggi, unendo vita reale e strumenti Theralink.",
+      "explainerWhen": "Aprilo ogni mattina e spunta le azioni.",
+      "shaping": "Sto preparando la tua giornata…",
+      "defaultTitle": "Tornare a te stesso oggi",
+      "safetyMessage": "Grazie per aver condiviso qualcosa di così pesante. Oggi si tratta solo di sicurezza e supporto, nient'altro.",
+      "carryingLabel": "Stai portando",
+      "progressLabel": "Progresso",
+      "actionsLabel": "azioni",
+      "completedCopy": "Hai completato il piano di oggi. Ci vediamo domani.",
+      "done": "Fatto",
+      "open": "Apri",
+      "completed": "Completato",
+      "didThatHelp": "Ti ha aiutato?",
+      "yes": "Sì",
+      "notReally": "Non proprio",
+      "helpedSuffix": " · ha aiutato",
+      "notedSuffix": " · annotato",
+      "doneForToday": "Fatto per oggi.",
+      "whatNext": "Cosa vorresti fare adesso?",
+      "continueFocus": "Continua il mio focus",
+      "shapingNewSteps": "Sto preparando nuovi passi…",
+      "getOtherRecommendations": "Ottieni altre raccomandazioni",
+      "comeBackTomorrow": "Torna domani",
+      "talkToThera": "Parla con Thera",
+      "talkToTherapist": "Parla con il tuo terapeuta",
+      "findTherapist": "Trova un terapeuta",
+      "needUrgentHelp": "Hai bisogno di aiuto urgente?",
+      "changeFocusAreas": "Cambia le mie aree di focus"
+    }
+  },
+  "checkInFlow": {
+    "moodWords": {
+      "settled": "tranquillo",
+      "heavy": "pesante",
+      "anxious": "ansioso",
+      "flat": "spento",
+      "okay": "ok",
+      "tired": "stanco",
+      "lighter": "più leggero",
+      "raw": "a fior di pelle",
+      "restless": "agitato",
+      "grateful": "grato",
+      "tense": "teso",
+      "onEdge": "sul filo",
+      "wired": "agitato per l'energia",
+      "low": "giù",
+      "numb": "intorpidito",
+      "angry": "arrabbiato",
+      "frustrated": "frustrato",
+      "irritable": "irritabile",
+      "exhausted": "esausto",
+      "drained": "svuotato",
+      "content": "appagato",
+      "hopeful": "speranzoso",
+      "mixed": "contrastato",
+      "unsure": "incerto"
+    },
+    "optionLabels": {
+      "somethingHappened": "Qualcosa che è successo",
+      "somethingWorried": "Qualcosa che mi preoccupa",
+      "workOrStudy": "Lavoro o studio",
+      "relationships": "Relazioni",
+      "myThoughts": "I miei pensieri",
+      "notSureContext": "Non sono sicuro",
+      "restOrSleep": "Riposo o sonno",
+      "peopleAroundMe": "Le persone intorno a me",
+      "somethingIDid": "Qualcosa che ho fatto",
+      "movementOutside": "Movimento o stare all'aperto",
+      "workWentWell": "Il lavoro è andato bene",
+      "justToday": "Solo oggi",
+      "aFewDays": "Alcuni giorni",
+      "coupleWeeks": "Un paio di settimane",
+      "longerThanThat": "Più a lungo di così",
+      "notManageable": "Non gestibile",
+      "hardToManage": "Difficile da gestire",
+      "manageable": "Gestibile",
+      "fineRightNow": "Va bene per ora",
+      "calmMeDown": "Qualcosa per calmarmi",
+      "thinkThrough": "Aiuto per rifletterci",
+      "smallStep": "Un piccolo passo che posso fare",
+      "feelLessAlone": "Sentirmi meno solo",
+      "restNothing": "Riposo, niente di impegnativo",
+      "dontKnowYet": "Non lo so ancora",
+      "everydayTasks": "Compiti quotidiani",
+      "lookingAfterYourself": "Prendersi cura di sé",
+      "beingAroundPeople": "Stare tra la gente",
+      "thingsYouEnjoy": "Cose che ti piacciono",
+      "pushedThrough": "Ho tirato avanti",
+      "tookStepBack": "Ho fatto un passo indietro",
+      "talkedToSomeone": "Ho parlato con qualcuno",
+      "movedBody": "Ho mosso il corpo / sono uscito",
+      "triedRelax": "Ho provato a rilassarmi o riposare",
+      "avoidedForNow": "L'ho evitato per ora",
+      "usedSubstance": "Ho usato alcol o altro per gestirlo",
+      "notSureYet": "Non ancora sicuro",
+      "noneOfTheseRight": "Nessuna di queste sembra giusta",
+      "helpful": "Utile",
+      "aLittleHelpful": "Un po' utile",
+      "noDifferent": "Nessuna differenza",
+      "difficult": "Difficile",
+      "notSureFeeling": "Non sono sicuro"
+    },
+    "bodyZones": {
+      "head": "Qualcosa da notare sulla testa oggi — tensione, mal di testa, nebbia?",
+      "throat_chest": "Cosa noti a livello di gola o petto?",
+      "stomach": "Come sta il tuo stomaco in questo momento?",
+      "shoulders": "Come si sentono le tue spalle e la parte alta della schiena?",
+      "hands": "Qualcosa da notare alle mani — tensione, irrequietezza, immobilità?",
+      "legs": "Come si sentono le tue gambe e i tuoi piedi in questo momento?"
+    },
+    "openingQuestions": {
+      "griefMorning": "Come stai arrivando a oggi, con tutto ciò che porti?",
+      "griefAfternoon": "Cosa ti è rimasto addosso durante la giornata?",
+      "griefLateNight": "Cosa ti accompagna stasera?",
+      "griefDefault": "Cosa ti è rimasto addosso oggi?",
+      "burnoutMorning": "Come stai arrivando a oggi?",
+      "burnoutEveningLateNight": "Quanto è stata pesante la giornata di oggi?",
+      "burnoutDefault": "Quanto della giornata sembra già troppo?",
+      "anxietyLateNight": "Qual è il pensiero che continua a tornare stasera?",
+      "anxietyMorning": "Con cosa stai affrontando la giornata?",
+      "anxietyDefault": "Cosa ti sta tirando in questo momento?",
+      "relationshipAfternoonEvening": "Come sei stato con le persone oggi?",
+      "relationshipDefault": "Cosa hai in mente riguardo alle persone nella tua vita?",
+      "workMorning": "Come stai affrontando il lavoro oggi?",
+      "workDefault": "Com'è andato il lavoro oggi per te?",
+      "noneMorning": "Come stai arrivando a oggi?",
+      "noneLateNight": "Cosa hai in mente stasera?",
+      "noneEvening": "Come è atterrata la giornata di oggi per te?",
+      "noneDefault": "Cosa hai in mente in questo momento?"
+    },
+    "sentenceStems": {
+      "anxiousTone": "Completa questa frase: il pensiero che continua a girare è…",
+      "tiredTone": "Completa questa frase: quello che il mio corpo sta chiedendo è…",
+      "angryTone": "Completa questa frase: la parte che sembra ingiusta è…",
+      "lowTone": "Completa questa frase: quello che pesa di più è…",
+      "heavyOrRaw": "Completa questa frase: quello che occupa di più la mia mente ora è…",
+      "lighterOrGrateful": "Completa questa frase: quello che è sembrato diverso oggi è…",
+      "anxiousOrRestless": "Completa questa frase: ciò di cui mi preoccupo di più è…",
+      "default": "Completa questa frase: oggi mi sento…"
+    },
+    "fallbackReflection": {
+      "heavy": "Oggi sei arrivato con un peso. Nominarlo è già un piccolo atto di cura. Che questa sera sia un po' più dolce.",
+      "lighter": "Qualcosa è cambiato oggi — vale la pena notarlo. Prova a restare con quella leggerezza ancora un momento.",
+      "small": "Grazie per essere arrivato fin qui. Anche un piccolo check-in conta. La tua giornata è stata vista."
+    },
+    "toasts": {
+      "saveFailedTitle": "Impossibile salvare",
+      "saveFailedDesc": "Riprova.",
+      "continueFailedTitle": "Impossibile continuare",
+      "continueFailedDesc": "Le tue risposte sono ancora qui. Riprova."
+    },
+    "step1": {
+      "placeholder": "Scrivi quanto vuoi, poco o tanto."
+    },
+    "step2": {
+      "heading": "Quale parola sembra vera in questo momento?",
+      "helper": "Scegline fino a tre. Puoi cambiare qualsiasi suggerimento di Theralink.",
+      "showCustom": "Nessuna di queste sembra giusta",
+      "customPlaceholder": "Con parole tue…"
+    },
+    "step3": {
+      "heading": "Dove noti questa sensazione nel tuo corpo?",
+      "defaultPrompt": "Tocca dove la senti.",
+      "ariaBodyOutline": "Sagoma del corpo",
+      "ariaChest": "petto",
+      "ariaStomach": "stomaco",
+      "ariaShoulders": "spalle"
+    },
+    "step4": {
+      "placeholder": "Una frase è sufficiente."
+    },
+    "vitals": {
+      "heading": "Un paio di domande veloci",
+      "overallLabel": "In generale, come stai andando oggi?",
+      "overallOptions": [
+        "Sto lottando molto",
+        "In difficoltà",
+        "Ok",
+        "Abbastanza bene",
+        "Bene"
+      ],
+      "energyLabel": "Energia in questo momento",
+      "energyOptions": [
+        "Molto bassa",
+        "Bassa",
+        "Media",
+        "Alta",
+        "Molto alta"
+      ],
+      "stressLabel": "Quanto ti senti stressato?",
+      "stressOptions": [
+        "Per niente",
+        "Un po'",
+        "Moderato",
+        "Alto",
+        "Molto alto"
+      ],
+      "sleepLabel": "Come hai dormito?",
+      "sleepOptions": [
+        "Molto male",
+        "Male",
+        "Ok",
+        "Bene",
+        "Molto bene"
+      ]
+    },
+    "adaptiveFollowUp": {
+      "thinking": "Ci sto pensando con te…",
+      "skip": "Salta questo"
+    },
+    "context": {
+      "headingPositive": "Cosa pensi ti abbia aiutato a sentirti così?",
+      "headingNegative": "Cosa sta occupando più spazio in questo momento?",
+      "chooseAsManyAsFit": "Scegline quante vuoi.",
+      "customPlaceholder": "Con parole tue…"
+    },
+    "functioning": {
+      "scale": [
+        "Per niente",
+        "Un po'",
+        "Abbastanza",
+        "Molto",
+        "Gravemente"
+      ],
+      "heading": "Quanto ti sta ostacolando questo?",
+      "helper": "Non se ti senti bene — solo quanto questo sta influenzando questi ambiti, se lo fa."
+    },
+    "followUp": {
+      "durationHeading": "Da quanto tempo va avanti questa cosa?",
+      "manageabilityLabel": "E quanto ti sembra gestibile?"
+    },
+    "whatHelps": {
+      "heading": "Cosa ti aiuterebbe oggi?",
+      "helper": "Scegline quante vuoi.",
+      "customPlaceholder": "Qualcos'altro che aiuterebbe…"
+    },
+    "copingStep": {
+      "heading": "Cosa hai fatto a riguardo?",
+      "customPlaceholder": "Qualcos'altro"
+    },
+    "skipLink": "Salta questo",
+    "notFound": {
+      "heading": "Questo check-in non è stato trovato",
+      "body": "Il link potrebbe essere obsoleto o appartenere a un altro check-in. Non è andato perso nulla — puoi iniziarne uno nuovo.",
+      "startNew": "Inizia un nuovo check-in"
+    },
+    "patternNote": "Hai menzionato più volte poca energia e sonno scarso di recente — vale la pena tenere d'occhio come si collegano per te.",
+    "result": {
+      "whatWeHeard": "Quello che abbiamo sentito",
+      "oneMoment": "un momento…",
+      "whatWeNoticed": "Ecco cosa abbiamo notato",
+      "patternWorthNaming": "Uno schema che vale la pena nominare",
+      "validatedTitle": "Un controllo del benessere validato",
+      "validatedBody": "Sono passate un paio di settimane — vuoi fare il WHO-5, una breve misura del benessere validata? È separato dal check-in di oggi.",
+      "takeWho5": "Fai il WHO-5 (5 domande)",
+      "doingOkay": "Oggi te la stai cavando bene. Continua a fare check-in.",
+      "shapingNextSteps": "Preparazione dei prossimi passi…",
+      "findingDifferent": "Ricerca di qualcosa di diverso…",
+      "whatMightHelpNext": "Cosa potrebbe aiutare dopo",
+      "done": "Fatto",
+      "doItAgain": "Rifallo",
+      "doneForTodayEyebrow": "Fatto per oggi.",
+      "howDidThatFeel": "Come ti sei sentito?",
+      "notShiftingHeading": "Le cose non sembrano cambiare",
+      "notShiftingBody": "Hai provato alcune cose e ti senti ancora uguale o peggio. Meriti un supporto che possa raggiungerti rapidamente — considera di contattare una linea di crisi o qualcuno di cui ti fidi.",
+      "seeSupportOptions": "Vedi le opzioni di supporto",
+      "talkToTheraAboutThis": "Parla con Thera di questo",
+      "viewMyWellbeing": "Questo è il tuo punto di partenza → Vedi il mio benessere",
+      "doneForTodayButton": "Fatto per oggi"
+    },
+    "noticedLabels": {
+      "overall": "In generale",
+      "feelings": "Sentimenti",
+      "stress": "Stress",
+      "energy": "Energia",
+      "sleep": "Sonno",
+      "manageability": "Gestibilità",
+      "goingOnFor": "Va avanti da",
+      "onYourMind": "In mente",
+      "whatMightHelp": "Cosa potrebbe aiutare",
+      "energyLow": "Bassa",
+      "energyMedium": "Media",
+      "energyHigh": "Alta",
+      "sleepPoor": "Male",
+      "sleepOkay": "Ok",
+      "sleepWell": "Bene"
+    },
+    "wellbeingScale": [
+      "Sto lottando molto",
+      "In difficoltà",
+      "Ok",
+      "Abbastanza bene",
+      "Bene"
+    ],
+    "stressScale": [
+      "Per niente",
+      "Un po'",
+      "Moderato",
+      "Alto",
+      "Molto alto"
+    ],
+    "header": {
+      "closeCheckIn": "Chiudi check-in",
+      "previousStep": "Passo precedente"
+    },
+    "voice": {
+      "micUnsupported": "La registrazione non è disponibile in questo browser.",
+      "emptyRecording": "Non ho sentito nulla. Riprova.",
+      "tooShort": "Era troppo breve per essere trascritto. Tocca, parla, poi tocca di nuovo.",
+      "transcriptionFailed": "Non sono riuscito a trascriverlo. Puoi riprovare o digitarlo.",
+      "permissionDenied": "L'accesso al microfono è stato bloccato. Consenti il microfono o digita invece.",
+      "startRecording": "Avvia registrazione",
+      "stopRecording": "Ferma registrazione",
+      "transcribing": "trascrizione in corso…",
+      "recordingCaption": "registrazione in corso… tocca il quadrato quando hai finito"
+    },
+    "continueButton": "Continua"
+  }
 }

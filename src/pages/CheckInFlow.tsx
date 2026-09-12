@@ -20,6 +20,7 @@ import { buildNextStepsPlan, type NextStepsPlan, type NextStep } from '@/lib/che
 import { cleanAiText } from '@/lib/text/cleanAiText';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 import { scanForCrisisLanguage } from '@/lib/riskDetection';
+import { useTranslation, type TFunction } from 'react-i18next';
 
 
 // --- Design tokens (cream/forest/sage) -----------------------------------
@@ -87,6 +88,76 @@ function distressSignal(words: string[], analysis: CheckInAnalysis | null): bool
   if (new Set(mildHits).size >= 2) return true;
   if (!analysis) return false;
   return analysis.tone === 'anxious';
+}
+
+// --- Display-layer translation helpers ------------------------------------
+// The arrays above (MOOD_WORDS, WORD_SETS, and every option list further
+// down) are the canonical values: they're what's stored in the database and
+// what internal logic compares against (e.g. HELP_OPTION_TO_NEED_SLUG,
+// distressSignal, coping/tag labels read back on the History detail page).
+// Changing them would ripple into stored data and cross-file comparisons, so
+// they stay in English. These helpers translate only what's *displayed*,
+// the same pattern used for the CHIPS labels in YourPathTodayCard.tsx.
+const MOOD_WORD_KEYS: Record<string, string> = {
+  settled: 'settled', heavy: 'heavy', anxious: 'anxious', flat: 'flat', okay: 'okay',
+  tired: 'tired', lighter: 'lighter', raw: 'raw', restless: 'restless', grateful: 'grateful',
+  tense: 'tense', 'on edge': 'onEdge', wired: 'wired', low: 'low', numb: 'numb',
+  angry: 'angry', frustrated: 'frustrated', irritable: 'irritable', exhausted: 'exhausted',
+  drained: 'drained', content: 'content', hopeful: 'hopeful', mixed: 'mixed', unsure: 'unsure',
+};
+function moodWordLabel(t: TFunction, word: string): string {
+  const slug = MOOD_WORD_KEYS[word];
+  return slug ? t(`checkInFlow.moodWords.${slug}`) : word;
+}
+
+const OPTION_LABEL_KEYS: Record<string, string> = {
+  'Something that happened': 'somethingHappened',
+  "Something I'm worried about": 'somethingWorried',
+  'Work or study': 'workOrStudy',
+  'Relationships': 'relationships',
+  'My thoughts': 'myThoughts',
+  "I'm not sure": 'notSureContext',
+  'Rest or sleep': 'restOrSleep',
+  'People around me': 'peopleAroundMe',
+  'Something I did': 'somethingIDid',
+  'Movement or being outside': 'movementOutside',
+  'Work went well': 'workWentWell',
+  'Just today': 'justToday',
+  'A few days': 'aFewDays',
+  'A couple of weeks': 'coupleWeeks',
+  'Longer than that': 'longerThanThat',
+  'Not manageable': 'notManageable',
+  'Hard to manage': 'hardToManage',
+  'Manageable': 'manageable',
+  'Fine right now': 'fineRightNow',
+  'Something to calm me down': 'calmMeDown',
+  'Help thinking it through': 'thinkThrough',
+  'A small step I can do': 'smallStep',
+  'To feel less alone': 'feelLessAlone',
+  'Rest, nothing demanding': 'restNothing',
+  "I don't know yet": 'dontKnowYet',
+  'Everyday tasks': 'everydayTasks',
+  'Looking after yourself': 'lookingAfterYourself',
+  'Being around people': 'beingAroundPeople',
+  'Things you enjoy': 'thingsYouEnjoy',
+  'Pushed through it': 'pushedThrough',
+  'Took a step back': 'tookStepBack',
+  'Talked to someone': 'talkedToSomeone',
+  'Moved my body / went outside': 'movedBody',
+  'Tried to relax or rest': 'triedRelax',
+  'Avoided it for now': 'avoidedForNow',
+  'Used alcohol or something else to cope': 'usedSubstance',
+  'Not sure yet': 'notSureYet',
+  'None of these feel right': 'noneOfTheseRight',
+  'Helpful': 'helpful',
+  'A little helpful': 'aLittleHelpful',
+  'No different': 'noDifferent',
+  'Difficult': 'difficult',
+  'Not sure': 'notSureFeeling',
+};
+function optionLabel(t: TFunction, text: string): string {
+  const slug = OPTION_LABEL_KEYS[text];
+  return slug ? t(`checkInFlow.optionLabels.${slug}`) : text;
 }
 
 /** The sentence stem is only worth asking when there is something to unpack. */
@@ -213,56 +284,58 @@ function getTimeBand(): TimeBand {
 }
 
 // --- Adaptive opening question ------------------------------------------
-function openingQuestionFor(lifeContext: string[], band: TimeBand): string {
+function openingQuestionFor(t: TFunction, lifeContext: string[], band: TimeBand): string {
   const ctx = lifeContext.map((s) => s.toLowerCase()).join(' ');
   const has = (kw: string[]) => kw.some((k) => ctx.includes(k));
+  const q = (key: string) => t(`checkInFlow.openingQuestions.${key}`);
 
   if (has(['grief', 'loss', 'bereave', 'missing'])) {
-    if (band === 'morning') return 'How are you arriving at today, with everything you carry?';
-    if (band === 'afternoon') return "What's stayed with you through today so far?";
-    if (band === 'late_night') return "What's sitting with you tonight?";
-    return "What's been sitting with you today?";
+    if (band === 'morning') return q('griefMorning');
+    if (band === 'afternoon') return q('griefAfternoon');
+    if (band === 'late_night') return q('griefLateNight');
+    return q('griefDefault');
   }
   if (has(['burnout', 'exhaust', 'overwhelm', 'tired'])) {
-    if (band === 'morning') return 'How are you arriving at today?';
-    if (band === 'evening' || band === 'late_night') return 'How heavy did today feel?';
-    return "How much of today already feels like a lot?";
+    if (band === 'morning') return q('burnoutMorning');
+    if (band === 'evening' || band === 'late_night') return q('burnoutEveningLateNight');
+    return q('burnoutDefault');
   }
   if (has(['anxiet', 'panic', 'worry', 'scared', 'fear'])) {
-    if (band === 'late_night') return "What's the thought that keeps coming back tonight?";
-    if (band === 'morning') return "What are you walking into today with?";
-    return "What's pulling at you right now?";
+    if (band === 'late_night') return q('anxietyLateNight');
+    if (band === 'morning') return q('anxietyMorning');
+    return q('anxietyDefault');
   }
   if (has(['relationship', 'family', 'partner', 'lonely', 'friend'])) {
-    if (band === 'afternoon' || band === 'evening') return 'How have you been around people today?';
-    return "What's on your mind about the people in your life?";
+    if (band === 'afternoon' || band === 'evening') return q('relationshipAfternoonEvening');
+    return q('relationshipDefault');
   }
   if (has(['work', 'career', 'job'])) {
-    if (band === 'morning') return 'How are you walking into work today?';
-    return 'How did work sit with you today?';
+    if (band === 'morning') return q('workMorning');
+    return q('workDefault');
   }
   // No life context
-  if (band === 'morning') return 'How are you arriving at today?';
-  if (band === 'late_night') return "What's on your mind tonight?";
-  if (band === 'evening') return 'How did today land for you?';
-  return "What's on your mind right now?";
+  if (band === 'morning') return q('noneMorning');
+  if (band === 'late_night') return q('noneLateNight');
+  if (band === 'evening') return q('noneEvening');
+  return q('noneDefault');
 }
 
-function sentenceStem(moods: string[], analysis?: CheckInAnalysis | null): string {
-  if (analysis?.tone === 'anxious') return 'Finish this: the thought that keeps circling is…';
-  if (analysis?.tone === 'tired') return 'Finish this: what my body is asking for is…';
-  if (analysis?.tone === 'angry') return 'Finish this: the part that feels unfair is…';
-  if (analysis?.tone === 'low') return 'Finish this: what feels heaviest is…';
+function sentenceStem(t: TFunction, moods: string[], analysis?: CheckInAnalysis | null): string {
+  const s = (key: string) => t(`checkInFlow.sentenceStems.${key}`);
+  if (analysis?.tone === 'anxious') return s('anxiousTone');
+  if (analysis?.tone === 'tired') return s('tiredTone');
+  if (analysis?.tone === 'angry') return s('angryTone');
+  if (analysis?.tone === 'low') return s('lowTone');
   if (moods.some((m) => ['heavy', 'raw'].includes(m))) {
-    return 'Finish this: the thing most on my mind right now is…';
+    return s('heavyOrRaw');
   }
   if (moods.some((m) => ['lighter', 'grateful'].includes(m))) {
-    return "Finish this: what's felt different today is…";
+    return s('lighterOrGrateful');
   }
   if (moods.some((m) => ['anxious', 'restless'].includes(m))) {
-    return "Finish this: what I'm most worried about is…";
+    return s('anxiousOrRestless');
   }
-  return 'Finish this: today I feel…';
+  return s('default');
 }
 
 // --- Voice transcription via edge function ------------------------------
@@ -392,6 +465,7 @@ function pickFunctioningAreas(moods: string[], contextAnswers: string[]): string
 
 export default function CheckInFlow() {
   usePageMeta(PAGE_META.checkIn);
+  const { t } = useTranslation('dashboard');
   const { user, profile } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -584,7 +658,7 @@ export default function CheckInFlow() {
     return out.filter(Boolean);
   }, [profile]);
 
-  const baseQuestion = useMemo(() => openingQuestionFor(lifeContext, band), [lifeContext, band]);
+  const baseQuestion = useMemo(() => openingQuestionFor(t, lifeContext, band), [t, lifeContext, band]);
   // An AI-written opening question, shaped by focus areas and how recent
   // check-ins have been going, cached for the day so it stays stable if the
   // person comes back. The deterministic question stands in until (or if) it
@@ -620,7 +694,7 @@ export default function CheckInFlow() {
 
   const openingQuestion = aiQuestion ?? baseQuestion;
   const allMoods = useMemo(() => (moodCustom.trim() ? [...moods, moodCustom.trim()] : moods), [moods, moodCustom]);
-  const step4Stem = useMemo(() => sentenceStem(allMoods, analysis), [allMoods, analysis]);
+  const step4Stem = useMemo(() => sentenceStem(t, allMoods, analysis), [t, allMoods, analysis]);
 
   // Adaptive path. Everyone gets: opening, feelings, vitals, what's taking up
   // space, what would help and the result. Extra steps are added when the
@@ -665,22 +739,23 @@ export default function CheckInFlow() {
   // Plain-language summary of what this check-in recorded, shown on the result.
   const noticedSummary = useMemo(() => {
     const out: { label: string; value: string }[] = [];
-    const wellbeingWords = ['Really struggling', 'Struggling', 'Okay', 'Pretty good', 'Good'];
-    const stressWords = ['Not at all', 'A little', 'Moderate', 'High', 'Very high'];
-    if (wellbeing !== null) out.push({ label: 'Overall', value: wellbeingWords[wellbeing - 1] ?? '—' });
-    if (allMoods.length) out.push({ label: 'Feelings', value: allMoods.join(', ') });
-    if (stress !== null) out.push({ label: 'Stress', value: stressWords[stress - 1] ?? '—' });
-    if (energy !== null) out.push({ label: 'Energy', value: energy <= 2 ? 'Low' : energy === 3 ? 'Medium' : 'High' });
-    if (sleep !== null) out.push({ label: 'Sleep', value: sleep <= 2 ? 'Poor' : sleep === 3 ? 'Okay' : 'Well' });
-    if (manageability) out.push({ label: 'Manageability', value: manageability });
-    if (duration) out.push({ label: 'Going on for', value: duration });
+    const wellbeingWords = t('checkInFlow.wellbeingScale', { returnObjects: true }) as string[];
+    const stressWords = t('checkInFlow.stressScale', { returnObjects: true }) as string[];
+    const nl = (key: string) => t(`checkInFlow.noticedLabels.${key}`);
+    if (wellbeing !== null) out.push({ label: nl('overall'), value: wellbeingWords[wellbeing - 1] ?? '—' });
+    if (allMoods.length) out.push({ label: nl('feelings'), value: allMoods.map((m) => moodWordLabel(t, m)).join(', ') });
+    if (stress !== null) out.push({ label: nl('stress'), value: stressWords[stress - 1] ?? '—' });
+    if (energy !== null) out.push({ label: nl('energy'), value: energy <= 2 ? nl('energyLow') : energy === 3 ? nl('energyMedium') : nl('energyHigh') });
+    if (sleep !== null) out.push({ label: nl('sleep'), value: sleep <= 2 ? nl('sleepPoor') : sleep === 3 ? nl('sleepOkay') : nl('sleepWell') });
+    if (manageability) out.push({ label: nl('manageability'), value: optionLabel(t, manageability) });
+    if (duration) out.push({ label: nl('goingOnFor'), value: optionLabel(t, duration) });
     // Neutral label: whatever the person wrote here is simply what they said
     // is on their mind. Calling it "what's affecting you" reads a good thing
     // ("work went well") back as a burden.
-    if (contextAnswer) out.push({ label: 'On your mind', value: contextAnswer });
-    if (wouldHelp) out.push({ label: 'What might help', value: wouldHelp });
+    if (contextAnswer) out.push({ label: nl('onYourMind'), value: optionLabel(t, contextAnswer) });
+    if (wouldHelp) out.push({ label: nl('whatMightHelp'), value: optionLabel(t, wouldHelp) });
     return out;
-  }, [wellbeing, allMoods, stress, energy, sleep, manageability, duration, contextAnswer, wouldHelp]);
+  }, [t, wellbeing, allMoods, stress, energy, sleep, manageability, duration, contextAnswer, wouldHelp]);
 
 
 
@@ -741,7 +816,7 @@ export default function CheckInFlow() {
     const { data, error } = await q;
     if (error) {
       console.error('save check-in failed', error);
-      toast({ title: 'Could not save', description: 'Please try again.', variant: 'destructive' });
+      toast({ title: t('checkInFlow.toasts.saveFailedTitle'), description: t('checkInFlow.toasts.saveFailedDesc'), variant: 'destructive' });
       return { id: null, plan: initialPlan, analysis: currentAnalysis };
     }
     if (typeof window !== 'undefined') {
@@ -1011,10 +1086,10 @@ export default function CheckInFlow() {
       if (rows.length < 3) return;
       const lowBoth = rows.filter((r) => (r.data?.energy ?? 99) <= 2 && (r.data?.sleep ?? 99) <= 2).length;
       if (lowBoth >= 3) {
-        setPatternNote("You've mentioned low energy and poor sleep several times recently — worth keeping an eye on how they're connected for you.");
+        setPatternNote(t('checkInFlow.patternNote'));
       }
     })();
-  }, [savedRowId, user]);
+  }, [savedRowId, user, t]);
 
   const generateReflection = async (rowId: string | null) => {
     setReflectionLoading(true);
@@ -1054,12 +1129,12 @@ export default function CheckInFlow() {
 
   const fallbackReflection = () => {
     if (allMoods.includes('heavy') || allMoods.includes('raw')) {
-      return 'You arrived with weight today. Naming it is already a small act of care. Let this evening be a little softer.';
+      return t('checkInFlow.fallbackReflection.heavy');
     }
     if (allMoods.includes('lighter') || allMoods.includes('grateful')) {
-      return "Something shifted today. that's worth noticing. Try to stay with the lightness for a moment longer.";
+      return t('checkInFlow.fallbackReflection.lighter');
     }
-    return 'Thank you for showing up to this. Even a small check in counts. Your day has been seen.';
+    return t('checkInFlow.fallbackReflection.small');
   };
 
   const advance = async () => {
@@ -1142,7 +1217,7 @@ export default function CheckInFlow() {
       setStepIdx(next);
     } catch (error) {
       console.error('check-in advance failed', error);
-      toast({ title: 'Could not continue', description: 'Your answers are still here. Please try again.', variant: 'destructive' });
+      toast({ title: t('checkInFlow.toasts.continueFailedTitle'), description: t('checkInFlow.toasts.continueFailedDesc'), variant: 'destructive' });
     } finally {
       setAdvancing(false);
     }
@@ -1278,7 +1353,7 @@ export default function CheckInFlow() {
               {stepIdx === 10 && (
                 <div>
                   <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
-                    What have you been doing about it?
+                    {t('checkInFlow.copingStep.heading')}
                   </h2>
                   <MultiOptionList
                     options={COPING_OPTIONS}
@@ -1287,7 +1362,8 @@ export default function CheckInFlow() {
                       prev.includes(v) ? prev.filter((x) => x !== v) : [...prev, v])}
                     custom={copingCustom}
                     setCustom={setCopingCustom}
-                    placeholder="Something else"
+                    placeholder={t('checkInFlow.copingStep.customPlaceholder')}
+                    labelFor={(opt) => optionLabel(t, opt)}
                   />
                   <ContinueButton onClick={() => void advance()} />
                 </div>
@@ -1334,10 +1410,10 @@ export default function CheckInFlow() {
                     className="italic px-2"
                     style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 22, lineHeight: 1.35 }}
                   >
-                    This check-in couldn't be found
+                    {t('checkInFlow.notFound.heading')}
                   </h1>
                   <p className="text-[14px]" style={{ color: INK_SOFT }}>
-                    The link may be out of date, or it belongs to a different check-in. Nothing was lost — you can start a fresh one.
+                    {t('checkInFlow.notFound.body')}
                   </p>
                   <button
                     type="button"
@@ -1345,7 +1421,7 @@ export default function CheckInFlow() {
                     className="rounded-full px-6 py-3 text-[14px] font-medium"
                     style={{ background: FOREST, color: '#fff' }}
                   >
-                    Start a new check-in
+                    {t('checkInFlow.notFound.startNew')}
                   </button>
                 </div>
               )}
@@ -1429,7 +1505,7 @@ export default function CheckInFlow() {
                 className="text-[13px] underline-offset-4 hover:underline"
                 style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
               >
-                Skip this one
+                {t('checkInFlow.skipLink')}
               </button>
             </div>
           )}
@@ -1488,34 +1564,35 @@ function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSlee
   askSleep: boolean;
   onContinue: () => void;
 }) {
+  const { t } = useTranslation('dashboard');
   return (
     <div>
       <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
-        A couple of quick ones
+        {t('checkInFlow.vitals.heading')}
       </h2>
       <div className="space-y-6">
         <PickRow
-          label="Overall, how are you doing today?"
-          options={['Really struggling', 'Struggling', 'Okay', 'Pretty good', 'Good']}
+          label={t('checkInFlow.vitals.overallLabel')}
+          options={t('checkInFlow.vitals.overallOptions', { returnObjects: true }) as string[]}
           value={wellbeing}
           onChange={setWellbeing}
         />
         <PickRow
-          label="Energy right now"
-          options={['Very low', 'Low', 'Medium', 'High', 'Very high']}
+          label={t('checkInFlow.vitals.energyLabel')}
+          options={t('checkInFlow.vitals.energyOptions', { returnObjects: true }) as string[]}
           value={energy}
           onChange={setEnergy}
         />
         <PickRow
-          label="How stressed do you feel?"
-          options={['Not at all', 'A little', 'Moderate', 'High', 'Very high']}
+          label={t('checkInFlow.vitals.stressLabel')}
+          options={t('checkInFlow.vitals.stressOptions', { returnObjects: true }) as string[]}
           value={stress}
           onChange={setStress}
         />
         {askSleep && (
           <PickRow
-            label="How did you sleep?"
-            options={['Very poorly', 'Poorly', 'Okay', 'Well', 'Very well']}
+            label={t('checkInFlow.vitals.sleepLabel')}
+            options={t('checkInFlow.vitals.sleepOptions', { returnObjects: true }) as string[]}
             value={sleep}
             onChange={setSleep}
           />
@@ -1535,10 +1612,11 @@ function AdaptiveFollowUpOverlay({ loading, followUp, onAnswer }: {
   followUp: AdaptiveFollowUp | null;
   onAnswer: (answerLabel: string | null) => void;
 }) {
+  const { t } = useTranslation('dashboard');
   if (loading) {
     return (
       <div className="py-10 text-center">
-        <p className="text-[14px] italic" style={{ color: INK_SOFT }}>Thinking with you…</p>
+        <p className="text-[14px] italic" style={{ color: INK_SOFT }}>{t('checkInFlow.adaptiveFollowUp.thinking')}</p>
       </div>
     );
   }
@@ -1583,7 +1661,7 @@ function AdaptiveFollowUpOverlay({ loading, followUp, onAnswer }: {
         className="text-[13px] underline"
         style={{ color: INK_SOFT }}
       >
-        Skip this
+        {t('checkInFlow.adaptiveFollowUp.skip')}
       </button>
     </div>
   );
@@ -1600,21 +1678,26 @@ function StepFunctioning({ areas, values, onChange, onContinue }: {
   onChange: (areaId: string, v: number) => void;
   onContinue: () => void;
 }) {
-  const labelFor = (id: string) => FUNCTIONING_AREAS.find((a) => a.id === id)?.label ?? id;
+  const { t } = useTranslation('dashboard');
+  const labelFor = (id: string) => {
+    const area = FUNCTIONING_AREAS.find((a) => a.id === id);
+    return area ? optionLabel(t, area.label) : id;
+  };
+  const scale = t('checkInFlow.functioning.scale', { returnObjects: true }) as string[];
   return (
     <div>
       <h2 className="font-display text-[26px] leading-tight mb-2" style={{ color: FOREST_DEEP }}>
-        How much has this been getting in the way?
+        {t('checkInFlow.functioning.heading')}
       </h2>
       <p className="text-[13px] mb-6" style={{ color: INK_SOFT }}>
-        Not whether you feel okay — just how much it's affecting these, if at all.
+        {t('checkInFlow.functioning.helper')}
       </p>
       <div className="space-y-6">
         {areas.map((id) => (
           <PickRow
             key={id}
             label={labelFor(id)}
-            options={FUNCTIONING_SCALE}
+            options={scale}
             value={values[id] ?? null}
             onChange={(v) => onChange(id, v)}
           />
@@ -1626,10 +1709,11 @@ function StepFunctioning({ areas, values, onChange, onContinue }: {
 }
 
 // --- Step: how long, and how manageable ----------------------------------
-function OptionList({ options, value, onPick }: {
+function OptionList({ options, value, onPick, labelFor }: {
   options: string[];
   value: string | null;
   onPick: (v: string) => void;
+  labelFor?: (opt: string) => string;
 }) {
   return (
     <div className="grid gap-2">
@@ -1648,7 +1732,7 @@ function OptionList({ options, value, onPick }: {
               border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
             }}
           >
-            {opt}
+            {labelFor ? labelFor(opt) : opt}
           </button>
         );
       })}
@@ -1663,14 +1747,16 @@ function StepFollowUp({ duration, setDuration, manageability, setManageability, 
   setManageability: (v: string) => void;
   onContinue: () => void;
 }) {
+  const { t } = useTranslation('dashboard');
+  const labelFor = (opt: string) => optionLabel(t, opt);
   return (
     <div>
       <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
-        How long has this been going on?
+        {t('checkInFlow.followUp.durationHeading')}
       </h2>
-      <OptionList options={DURATION_OPTIONS} value={duration} onPick={setDuration} />
-      <p className="text-[14px] mt-7 mb-2.5" style={{ color: INK }}>And how manageable does it feel?</p>
-      <OptionList options={MANAGEABILITY_OPTIONS} value={manageability} onPick={setManageability} />
+      <OptionList options={DURATION_OPTIONS} value={duration} onPick={setDuration} labelFor={labelFor} />
+      <p className="text-[14px] mt-7 mb-2.5" style={{ color: INK }}>{t('checkInFlow.followUp.manageabilityLabel')}</p>
+      <OptionList options={MANAGEABILITY_OPTIONS} value={manageability} onPick={setManageability} labelFor={labelFor} />
       <ContinueButton onClick={onContinue} disabled={!duration || !manageability} />
     </div>
   );
@@ -1684,6 +1770,7 @@ function MultiOptionList({ options, selected, onToggle, custom, setCustom, place
   custom: string;
   setCustom: (v: string) => void;
   placeholder: string;
+  labelFor?: (opt: string) => string;
 }) {
   return (
     <div className="grid gap-2">
@@ -1702,7 +1789,7 @@ function MultiOptionList({ options, selected, onToggle, custom, setCustom, place
               border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
             }}
           >
-            {active ? '✓ ' : ''}{opt}
+            {active ? '✓ ' : ''}{labelFor ? labelFor(opt) : opt}
           </button>
         );
       })}
@@ -1725,19 +1812,21 @@ function StepWhatHelps({ selected, onToggle, custom, setCustom, onContinue }: {
   setCustom: (v: string) => void;
   onContinue: () => void;
 }) {
+  const { t } = useTranslation('dashboard');
   return (
     <div>
       <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
-        What would help you today?
+        {t('checkInFlow.whatHelps.heading')}
       </h2>
-      <p className="text-[13px] mb-3" style={{ color: INK_SOFT }}>Choose as many as fit.</p>
+      <p className="text-[13px] mb-3" style={{ color: INK_SOFT }}>{t('checkInFlow.whatHelps.helper')}</p>
       <MultiOptionList
         options={HELP_OPTIONS}
         selected={selected}
         onToggle={onToggle}
         custom={custom}
         setCustom={setCustom}
-        placeholder="Something else that would help…"
+        placeholder={t('checkInFlow.whatHelps.customPlaceholder')}
+        labelFor={(opt) => optionLabel(t, opt)}
       />
       <ContinueButton onClick={onContinue} disabled={selected.length === 0 && custom.trim().length === 0} />
     </div>
@@ -1754,20 +1843,22 @@ function StepContext({ positive, selected, onToggle, custom, setCustom, onContin
   setCustom: (v: string) => void;
   onContinue: () => void;
 }) {
+  const { t } = useTranslation('dashboard');
   const options = positive ? CONTEXT_OPTIONS_GOOD : CONTEXT_OPTIONS_HARD;
   return (
     <div>
       <h2 className="font-display text-[26px] leading-tight mb-6" style={{ color: FOREST_DEEP }}>
-        {positive ? 'What do you think helped you feel this way?' : "What's taking up the most space right now?"}
+        {positive ? t('checkInFlow.context.headingPositive') : t('checkInFlow.context.headingNegative')}
       </h2>
-      <p className="text-[13px] mb-3" style={{ color: INK_SOFT }}>Choose as many as fit.</p>
+      <p className="text-[13px] mb-3" style={{ color: INK_SOFT }}>{t('checkInFlow.context.chooseAsManyAsFit')}</p>
       <MultiOptionList
         options={options}
         selected={selected}
         onToggle={onToggle}
         custom={custom}
         setCustom={setCustom}
-        placeholder="In your own words…"
+        placeholder={t('checkInFlow.context.customPlaceholder')}
+        labelFor={(opt) => optionLabel(t, opt)}
       />
       <ContinueButton onClick={onContinue} disabled={selected.length === 0 && custom.trim().length === 0} />
     </div>
@@ -1777,6 +1868,7 @@ function StepContext({ positive, selected, onToggle, custom, setCustom, onContin
 
 // --- Header --------------------------------------------------------------
 function Header({ stepIdx, path, onExit, onBack, crisisSignal }: { stepIdx: number; path?: number[]; onExit: () => void; onBack: () => void; crisisSignal?: number }) {
+  const { t } = useTranslation('dashboard');
   const dots = path && path.length ? path : [0, 1, 2, 3, 4];
   return (
     <header className="w-full px-5 pt-5 pb-3">
@@ -1787,7 +1879,7 @@ function Header({ stepIdx, path, onExit, onBack, crisisSignal }: { stepIdx: numb
         <div className="flex items-center justify-between">
         <button
           onClick={onBack}
-          aria-label={stepIdx === 0 ? 'Close check in' : 'Previous step'}
+          aria-label={stepIdx === 0 ? t('checkInFlow.header.closeCheckIn') : t('checkInFlow.header.previousStep')}
           className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-black/5 tap-press"
           style={{ color: FOREST_DEEP }}
         >
@@ -1805,7 +1897,7 @@ function Header({ stepIdx, path, onExit, onBack, crisisSignal }: { stepIdx: numb
 
         <button
           onClick={onExit}
-          aria-label="Close check in"
+          aria-label={t('checkInFlow.header.closeCheckIn')}
           className="w-10 h-10 rounded-full flex items-center justify-center transition-colors hover:bg-black/5 tap-press"
           style={{ color: FOREST_DEEP }}
         >
@@ -1831,6 +1923,7 @@ function TextWithVoice({
   rows?: number;
   onSubmit?: () => void;
 }) {
+  const { t } = useTranslation('dashboard');
   const [recording, setRecording] = useState(false);
   const [busy, setBusy] = useState(false);
   const [micMessage, setMicMessage] = useState<string | null>(null);
@@ -1859,7 +1952,7 @@ function TextWithVoice({
     setMicMessage(null);
     try {
       if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-        setMicMessage('Recording is not available in this browser.');
+        setMicMessage(t('checkInFlow.voice.micUnsupported'));
         return;
       }
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -1874,13 +1967,13 @@ function TextWithVoice({
         setRecording(false);
         if (!chunksRef.current.length) {
           setBusy(false);
-          setMicMessage('I could not hear anything. Try once more.');
+          setMicMessage(t('checkInFlow.voice.emptyRecording'));
           return;
         }
         const blob = new Blob(chunksRef.current, { type: mime || rec.mimeType || 'audio/webm' });
         if (blob.size < 1500) {
           setBusy(false);
-          setMicMessage('That was too short to transcribe. Tap, speak, then tap again.');
+          setMicMessage(t('checkInFlow.voice.tooShort'));
           return;
         }
         setBusy(true);
@@ -1889,7 +1982,7 @@ function TextWithVoice({
           onVoiceFilled(text.trim());
           setMicMessage(null);
         } else {
-          setMicMessage('I could not transcribe that. You can try again or type it.');
+          setMicMessage(t('checkInFlow.voice.transcriptionFailed'));
         }
         setBusy(false);
       };
@@ -1900,7 +1993,7 @@ function TextWithVoice({
       setRecording(false);
       setBusy(false);
       stopTracks();
-      setMicMessage('Microphone access was blocked. Allow the mic or type instead.');
+      setMicMessage(t('checkInFlow.voice.permissionDenied'));
     }
   };
 
@@ -1955,7 +2048,7 @@ function TextWithVoice({
           type="button"
           onClick={toggleRecording}
           disabled={busy}
-          aria-label={recording ? 'Stop recording' : 'Start recording'}
+          aria-label={recording ? t('checkInFlow.voice.stopRecording') : t('checkInFlow.voice.startRecording')}
           className="absolute bottom-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-colors"
           style={{ background: recording ? SAGE : SAGE_PALE, color: recording ? '#ffffff' : FOREST_DEEP }}
         >
@@ -1964,12 +2057,12 @@ function TextWithVoice({
       </div>
       {busy && (
         <p className="text-[12px] text-center italic" style={{ color: INK_SOFT, fontFamily: "'Cormorant Garamond', serif" }}>
-          transcribing…
+          {t('checkInFlow.voice.transcribing')}
         </p>
       )}
       {recording && !busy && (
         <p className="text-[12px] text-center italic" style={{ color: SAGE, fontFamily: "'Cormorant Garamond', serif" }}>
-          recording… tap the square when you are done
+          {t('checkInFlow.voice.recordingCaption')}
         </p>
       )}
       {micMessage && !busy && !recording && (
@@ -1982,7 +2075,8 @@ function TextWithVoice({
 }
 
 // --- Continue button -----------------------------------------------------
-function ContinueButton({ onClick, disabled, label = 'Continue' }: { onClick: () => void; disabled?: boolean; label?: string }) {
+function ContinueButton({ onClick, disabled, label }: { onClick: () => void; disabled?: boolean; label?: string }) {
+  const { t } = useTranslation('dashboard');
   return (
     <button
       onClick={onClick}
@@ -1996,7 +2090,7 @@ function ContinueButton({ onClick, disabled, label = 'Continue' }: { onClick: ()
         letterSpacing: 0.3,
       }}
     >
-      <span>{label}</span>
+      <span>{label ?? t('checkInFlow.continueButton')}</span>
       <ArrowRight className="w-4 h-4" />
     </button>
   );
@@ -2010,6 +2104,7 @@ function Step1({ question, value, onChange, onVoiceFilled, onContinue }: {
   onVoiceFilled: (s: string) => void;
   onContinue: () => void;
 }) {
+  const { t } = useTranslation('dashboard');
   return (
     <div className="space-y-8 text-center">
       <h1
@@ -2028,7 +2123,7 @@ function Step1({ question, value, onChange, onVoiceFilled, onContinue }: {
           value={value}
           onChange={onChange}
           onVoiceFilled={onVoiceFilled}
-          placeholder="Write as much or as little as you want."
+          placeholder={t('checkInFlow.step1.placeholder')}
           rows={5}
           onSubmit={onContinue}
         />
@@ -2054,15 +2149,16 @@ function Step2({
   setCustom: (s: string) => void;
   onContinue: () => void;
 }) {
+  const { t } = useTranslation('dashboard');
   const canContinue = selected.length > 0 || custom.trim().length > 0;
   const options = words && words.length ? words : MOOD_WORDS;
   return (
     <div className="space-y-8 text-center">
       <h1 className="italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 22 }}>
-        Which word feels true right now?
+        {t('checkInFlow.step2.heading')}
       </h1>
       <p className="text-[13px]" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
-        Pick up to three. You can change anything Theralink suggested.
+        {t('checkInFlow.step2.helper')}
       </p>
 
       <div className="flex flex-wrap justify-center gap-2">
@@ -2082,7 +2178,7 @@ function Step2({
                 fontFamily: "'Outfit', sans-serif",
               }}
             >
-              {isOn ? '✓ ' : isSuggested ? '• ' : ''}{w}
+              {isOn ? '✓ ' : isSuggested ? '• ' : ''}{moodWordLabel(t, w)}
             </button>
           );
         })}
@@ -2094,14 +2190,14 @@ function Step2({
           className="text-[13px] underline-offset-4 hover:underline"
           style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
         >
-          None of these feel right
+          {t('checkInFlow.step2.showCustom')}
         </button>
       ) : (
         <div className="max-w-sm mx-auto">
           <input
             value={custom}
             onChange={(e) => setCustom(e.target.value)}
-            placeholder="In your own words…"
+            placeholder={t('checkInFlow.step2.customPlaceholder')}
             className="w-full px-4 py-3 rounded-full border text-center"
             style={{
               background: '#ffffff',
@@ -2127,15 +2223,17 @@ function Step3({ selected, onToggle, onContinue }: {
   onToggle: (id: string) => void;
   onContinue: () => void;
 }) {
+  const { t } = useTranslation('dashboard');
   const activePrompt = useMemo(() => {
     const last = selected[selected.length - 1];
-    return BODY_ZONES.find((z) => z.id === last)?.prompt ?? "Tap where you're feeling it.";
-  }, [selected]);
+    const zone = BODY_ZONES.find((z) => z.id === last);
+    return zone ? t(`checkInFlow.bodyZones.${zone.id}`) : t('checkInFlow.step3.defaultPrompt');
+  }, [selected, t]);
 
   return (
     <div className="space-y-8 text-center">
       <h1 className="italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 22 }}>
-        Where do you notice this feeling in your body?
+        {t('checkInFlow.step3.heading')}
       </h1>
 
       <div className="flex justify-center">
@@ -2154,13 +2252,14 @@ function Step3({ selected, onToggle, onContinue }: {
 }
 
 function BodyOutline({ selected, onToggle }: { selected: string[]; onToggle: (id: string) => void }) {
+  const { t } = useTranslation('dashboard');
   const isOn = (id: string) => selected.includes(id);
   const stroke = FOREST_DEEP;
   const fillOn = SAGE_PALE;
   const fillOff = 'transparent';
 
   return (
-    <svg viewBox="0 0 200 360" width={200} height={360} aria-label="Body outline">
+    <svg viewBox="0 0 200 360" width={200} height={360} aria-label={t('checkInFlow.step3.ariaBodyOutline')}>
       {/* Outline silhouette (very minimal) */}
       <g fill="none" stroke={stroke} strokeWidth={1.2}>
         {/* Head */}
@@ -2186,8 +2285,8 @@ function BodyOutline({ selected, onToggle }: { selected: string[]; onToggle: (id
       {/* Tappable zones */}
       <ZoneCircle cx={100} cy={40} r={22} on={isOn('head')} onClick={() => onToggle('head')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} />
       <ZoneShoulders on={isOn('shoulders')} onClick={() => onToggle('shoulders')} fillOn={fillOn} fillOff="transparent" stroke={SAGE} />
-      <ZoneCircle cx={100} cy={110} r={22} on={isOn('throat_chest')} onClick={() => onToggle('throat_chest')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} label="chest" />
-      <ZoneCircle cx={100} cy={170} r={20} on={isOn('stomach')} onClick={() => onToggle('stomach')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} label="stomach" />
+      <ZoneCircle cx={100} cy={110} r={22} on={isOn('throat_chest')} onClick={() => onToggle('throat_chest')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} label={t('checkInFlow.step3.ariaChest')} />
+      <ZoneCircle cx={100} cy={170} r={20} on={isOn('stomach')} onClick={() => onToggle('stomach')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} label={t('checkInFlow.step3.ariaStomach')} />
       <ZoneCircle cx={38} cy={180} r={14} on={isOn('hands')} onClick={() => onToggle('hands')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} />
       <ZoneCircle cx={162} cy={180} r={14} on={isOn('hands')} onClick={() => onToggle('hands')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} />
       <ZoneCircle cx={100} cy={280} r={36} on={isOn('legs')} onClick={() => onToggle('legs')} fillOn={fillOn} fillOff={fillOff} stroke={SAGE} />
@@ -2198,8 +2297,9 @@ function BodyOutline({ selected, onToggle }: { selected: string[]; onToggle: (id
 function ZoneShoulders({ on, onClick, fillOn, fillOff, stroke }: {
   on: boolean; onClick: () => void; fillOn: string; fillOff: string; stroke: string;
 }) {
+  const { t } = useTranslation('dashboard');
   return (
-    <g style={{ cursor: 'pointer' }} onClick={onClick} aria-label="shoulders">
+    <g style={{ cursor: 'pointer' }} onClick={onClick} aria-label={t('checkInFlow.step3.ariaShoulders')}>
       <ellipse cx={72} cy={91} rx={18} ry={12} fill={on ? fillOn : fillOff} stroke={on ? stroke : 'transparent'} strokeWidth={1.5} strokeDasharray="3,3" opacity={on ? 0.85 : 1} />
       <ellipse cx={128} cy={91} rx={18} ry={12} fill={on ? fillOn : fillOff} stroke={on ? stroke : 'transparent'} strokeWidth={1.5} strokeDasharray="3,3" opacity={on ? 0.85 : 1} />
       <ellipse cx={72} cy={91} rx={24} ry={18} fill="transparent" />
@@ -2236,6 +2336,7 @@ function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
   onVoiceFilled: (s: string) => void;
   onContinue: () => void;
 }) {
+  const { t } = useTranslation('dashboard');
   return (
     <div className="space-y-8 text-center">
       <h1 className="italic px-2" style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 22 }}>
@@ -2246,7 +2347,7 @@ function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
           value={value}
           onChange={onChange}
           onVoiceFilled={onVoiceFilled}
-          placeholder="One sentence is enough."
+          placeholder={t('checkInFlow.step4.placeholder')}
           rows={3}
           onSubmit={onContinue}
         />
@@ -2290,14 +2391,15 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
   /** True when the last feedback was "No different" or "Difficult". */
   sameWorse?: boolean;
 }) {
+  const { t } = useTranslation('dashboard');
 
   return (
     <div className="space-y-8 text-center">
-      <p className="eyebrow" style={{ color: FOREST }}>What we heard</p>
+      <p className="eyebrow" style={{ color: FOREST }}>{t('checkInFlow.result.whatWeHeard')}</p>
 
       {loading ? (
         <p className="italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: INK_SOFT, fontSize: 18 }}>
-          one moment…
+          {t('checkInFlow.result.oneMoment')}
         </p>
       ) : (
         <p
@@ -2317,7 +2419,7 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
 
       {noticed && noticed.length > 0 && (
         <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
-          <p className="eyebrow mb-3" style={{ color: FOREST }}>Here's what we noticed</p>
+          <p className="eyebrow mb-3" style={{ color: FOREST }}>{t('checkInFlow.result.whatWeNoticed')}</p>
           <div className="space-y-1.5">
             {noticed.map((n) => (
               <div key={n.label} className="flex items-baseline justify-between gap-4">
@@ -2331,16 +2433,16 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
 
       {patternNote && (
         <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
-          <p className="eyebrow mb-2" style={{ color: FOREST }}>A pattern worth naming</p>
+          <p className="eyebrow mb-2" style={{ color: FOREST }}>{t('checkInFlow.result.patternWorthNaming')}</p>
           <p className="text-[13.5px]" style={{ color: INK }}>{patternNote}</p>
         </div>
       )}
 
       {who5Due && onOfferWho5 && (
         <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
-          <p className="eyebrow mb-2" style={{ color: FOREST }}>A validated wellbeing check</p>
+          <p className="eyebrow mb-2" style={{ color: FOREST }}>{t('checkInFlow.result.validatedTitle')}</p>
           <p className="text-[13.5px] mb-3" style={{ color: INK }}>
-            It's been a couple of weeks — want to do the WHO-5, a short, validated wellbeing measure? It's separate from today's check-in.
+            {t('checkInFlow.result.validatedBody')}
           </p>
           <button
             type="button"
@@ -2348,14 +2450,14 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
             className="text-[13px] font-medium underline"
             style={{ color: FOREST }}
           >
-            Take the WHO-5 (5 questions)
+            {t('checkInFlow.result.takeWho5')}
           </button>
         </div>
       )}
 
       {!loading && (!plan || plan.steps.length === 0) && (
         <p className="text-[14px]" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
-          You're doing okay today. Keep checking in.
+          {t('checkInFlow.result.doingOkay')}
         </p>
       )}
 
@@ -2367,10 +2469,10 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
             style={{ color: FOREST, opacity: personalizing || loadingAlternatives ? 0.6 : 1 }}
           >
             {personalizing
-              ? 'Shaping your next steps…'
+              ? t('checkInFlow.result.shapingNextSteps')
               : loadingAlternatives
-                ? 'Finding something different…'
-                : (plan.theme || 'What might help next')}
+                ? t('checkInFlow.result.findingDifferent')
+                : (plan.theme || t('checkInFlow.result.whatMightHelpNext'))}
           </p>
           {[...plan.steps]
             .sort((a, b) => Number(completedStepIds.includes(a.id)) - Number(completedStepIds.includes(b.id)))
@@ -2391,7 +2493,7 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
                 className="text-[11px] uppercase tracking-wider mb-1"
                 style={{ color: SAGE, fontFamily: "'Outfit', sans-serif", letterSpacing: 1 }}
               >
-                {done ? 'Done' : s.when}
+                {done ? t('checkInFlow.result.done') : s.when}
               </p>
               <p
                 className="text-[15px] mb-1"
@@ -2409,7 +2511,7 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
                 className="inline-flex items-center gap-1.5 text-[13px]"
                 style={{ color: FOREST_DEEP, fontFamily: "'Outfit', sans-serif" }}
               >
-                {done ? 'Do it again' : s.cta}
+                {done ? t('checkInFlow.result.doItAgain') : s.cta}
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </button>
@@ -2420,8 +2522,8 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
 
       {showFeedback && (
         <div className="rounded-2xl p-4 text-left" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
-          <p className="eyebrow mb-1" style={{ color: FOREST }}>Done for today.</p>
-          <p className="text-[14px] mb-3" style={{ color: INK, fontFamily: "'Outfit', sans-serif" }}>How did that feel?</p>
+          <p className="eyebrow mb-1" style={{ color: FOREST }}>{t('checkInFlow.result.doneForTodayEyebrow')}</p>
+          <p className="text-[14px] mb-3" style={{ color: INK, fontFamily: "'Outfit', sans-serif" }}>{t('checkInFlow.result.howDidThatFeel')}</p>
           <div className="grid grid-cols-2 gap-2">
             {FEEL_NOW_OPTIONS.map((opt) => {
               const active = feedback === opt;
@@ -2438,7 +2540,7 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
                     border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
                   }}
                 >
-                  {opt}
+                  {optionLabel(t, opt)}
                 </button>
               );
             })}
@@ -2449,11 +2551,10 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
       {showCrisis && (
         <div className="rounded-2xl p-4 text-left space-y-2" style={{ border: '1px solid hsl(var(--destructive) / 0.3)', background: 'hsl(var(--destructive) / 0.05)' }}>
           <p className="text-[14px] font-medium" style={{ color: 'hsl(var(--destructive))', fontFamily: "'Outfit', sans-serif" }}>
-            Things don't seem to be shifting
+            {t('checkInFlow.result.notShiftingHeading')}
           </p>
           <p className="text-[13px] leading-relaxed" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
-            You've tried a few things and still feel the same or worse. You deserve support that can
-            reach you quickly — please consider reaching out to a crisis line or someone you trust.
+            {t('checkInFlow.result.notShiftingBody')}
           </p>
           <button
             type="button"
@@ -2461,7 +2562,7 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
             className="text-[13px] underline underline-offset-4"
             style={{ color: 'hsl(var(--destructive))', fontFamily: "'Outfit', sans-serif" }}
           >
-            See support options
+            {t('checkInFlow.result.seeSupportOptions')}
           </button>
         </div>
       )}
@@ -2478,21 +2579,21 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
             fontSize: 14,
           }}
         >
-          Talk to Thera about this
+          {t('checkInFlow.result.talkToTheraAboutThis')}
         </button>
         <button
           onClick={onViewWellbeing}
           className="text-[13px] underline-offset-4 hover:underline"
           style={{ color: FOREST, fontFamily: "'Outfit', sans-serif" }}
         >
-          This is your starting point → View my wellbeing
+          {t('checkInFlow.result.viewMyWellbeing')}
         </button>
         <button
           onClick={onDone}
           className="text-[14px] underline-offset-4 hover:underline"
           style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
         >
-          Done for today
+          {t('checkInFlow.result.doneForTodayButton')}
         </button>
       </div>
 

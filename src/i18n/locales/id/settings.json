@@ -85,5 +85,48 @@
     "description": "Tindakan akun yang tidak dapat diubah",
     "deleteAccount": "Hapus Akun",
     "deleteWarning": "Tindakan ini tidak dapat dibatalkan. Semua data Anda akan dihapus secara permanen."
+  },
+  "tone": {
+    "title": "Bagaimana Thera berbicara denganmu",
+    "description": "Thera dan rencana harianmu mengikuti ini. Ubah kapan saja.",
+    "saving": "Menyimpan",
+    "saved": "Tersimpan",
+    "nameLabel": "Bagaimana kami harus memanggilmu?",
+    "namePlaceholder": "Namamu, sebuah panggilan, apa saja",
+    "pronounsLabel": "Kata gantimu",
+    "pronounsCustomPlaceholder": "Atau ketik milikmu sendiri",
+    "preferNotToSay": "Lebih baik tidak disebutkan",
+    "languagePrefsLabel": "Preferensi bahasa",
+    "languagePrefsHint": "Pilih sebanyak yang cocok. Biarkan kosong jika tidak ada preferensi.",
+    "options": {
+      "plain_language": {
+        "label": "Bahasa sederhana",
+        "hint": "Tanpa jargon klinis atau terapi."
+      },
+      "gender_neutral": {
+        "label": "Bahasa netral gender",
+        "hint": "Hindari sepenuhnya kata-kata bergender."
+      },
+      "no_toxic_positivity": {
+        "label": "Tanpa positivitas berlebihan",
+        "hint": "Tidak ada \"kamu pasti bisa\" atau optimisme yang dipaksakan."
+      },
+      "direct": {
+        "label": "Bersikaplah langsung denganku",
+        "hint": "Katakan intinya. Lebih sedikit pembukaan lembut."
+      },
+      "no_diagnosis_language": {
+        "label": "Hindari kata-kata diagnosis",
+        "hint": "Jelaskan pengalaman, bukan label."
+      },
+      "shorter_replies": {
+        "label": "Buat jawaban lebih singkat",
+        "hint": "Beberapa kalimat, bukan paragraf."
+      },
+      "tough_love": {
+        "label": "Aku tidak masalah dengan ketegasan bila diperlukan",
+        "hint": "Thera boleh berterus terang, bahkan tegas, saat menyebut suatu pola lebih membantu daripada penghiburan. Tidak pernah dalam percakapan tentang keselamatan."
+      }
+    }
   }
 }

@@ -416,5 +416,349 @@
   "feedback.submitting": "Submitting...",
   "feedback.submitted": "Your feedback has been submitted.",
   "feedback.error": "Error",
-  "feedback.errorDescription": "Could not submit feedback."
+  "feedback.errorDescription": "Could not submit feedback.",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "مرحبًا بك في Theralink",
+      "heading": "بماذا <1>تشعر اليوم؟</1>",
+      "subtitle": "اختر أي شيء يشغل بالك اليوم. سنبني بقية يومك حول ذلك.",
+      "chips": {
+        "anxiety": "القلق",
+        "stress": "التوتر",
+        "burnout": "الإرهاق",
+        "relationship": "علاقة",
+        "grief": "الحزن",
+        "work": "العمل",
+        "family": "العائلة",
+        "loneliness": "الوحدة",
+        "other": "شيء آخر"
+      },
+      "customPlaceholder": "بكلماتك الخاصة…",
+      "continue": "متابعة",
+      "saving": "جارٍ الحفظ…",
+      "saveErrorTitle": "تعذّر الحفظ",
+      "pleaseTryAgain": "يرجى المحاولة مرة أخرى."
+    },
+    "path": {
+      "eyebrow": "تركيزك اليوم",
+      "explainerTitle": "تركيزك اليوم",
+      "explainerWhat": "خطتك الشخصية لهذا اليوم.",
+      "explainerDoes": "قائمة قصيرة من الخطوات مصمّمة حول ما تحمله اليوم، تمزج بين الحياة الواقعية وأدوات Theralink.",
+      "explainerWhen": "افتحها كل صباح وحدد الإجراءات المنجزة.",
+      "shaping": "جارٍ تجهيز يومك…",
+      "defaultTitle": "العودة إلى نفسك اليوم",
+      "safetyMessage": "شكرًا لمشاركتك شيئًا بهذا الثقل. اليوم يتعلق بالسلامة والدعم فقط، لا شيء آخر.",
+      "carryingLabel": "تحمل",
+      "progressLabel": "التقدم",
+      "actionsLabel": "إجراءات",
+      "completedCopy": "لقد أنجزت خطة اليوم. أراك غدًا.",
+      "done": "تم",
+      "open": "فتح",
+      "completed": "مكتمل",
+      "didThatHelp": "هل ساعد ذلك؟",
+      "yes": "نعم",
+      "notReally": "ليس تمامًا",
+      "helpedSuffix": " · ساعد",
+      "notedSuffix": " · مُسجَّل",
+      "doneForToday": "انتهيت لهذا اليوم.",
+      "whatNext": "ماذا تود أن تفعل الآن؟",
+      "continueFocus": "متابعة تركيزي",
+      "shapingNewSteps": "جارٍ تجهيز خطوات جديدة…",
+      "getOtherRecommendations": "الحصول على توصيات أخرى",
+      "comeBackTomorrow": "العودة غدًا",
+      "talkToThera": "التحدث مع Thera",
+      "talkToTherapist": "التحدث مع معالجك",
+      "findTherapist": "إيجاد معالج",
+      "needUrgentHelp": "بحاجة إلى مساعدة عاجلة؟",
+      "changeFocusAreas": "تغيير مجالات تركيزي"
+    }
+  },
+  "checkInFlow": {
+    "moodWords": {
+      "settled": "مطمئن",
+      "heavy": "ثقيل",
+      "anxious": "قلق",
+      "flat": "بلا مشاعر",
+      "okay": "بخير",
+      "tired": "متعب",
+      "lighter": "أخف",
+      "raw": "حساس جدًا",
+      "restless": "متوتر الحركة",
+      "grateful": "ممتن",
+      "tense": "متوتر",
+      "onEdge": "على الحافة",
+      "wired": "مفرط النشاط",
+      "low": "منخفض المعنويات",
+      "numb": "مخدر المشاعر",
+      "angry": "غاضب",
+      "frustrated": "محبط",
+      "irritable": "سريع الانفعال",
+      "exhausted": "منهك",
+      "drained": "مستنزف",
+      "content": "راضٍ",
+      "hopeful": "متفائل",
+      "mixed": "مشاعر مختلطة",
+      "unsure": "غير متأكد"
+    },
+    "optionLabels": {
+      "somethingHappened": "شيء ما حدث",
+      "somethingWorried": "شيء يقلقني",
+      "workOrStudy": "العمل أو الدراسة",
+      "relationships": "العلاقات",
+      "myThoughts": "أفكاري",
+      "notSureContext": "لست متأكدًا",
+      "restOrSleep": "الراحة أو النوم",
+      "peopleAroundMe": "الأشخاص من حولي",
+      "somethingIDid": "شيء قمت به",
+      "movementOutside": "الحركة أو الخروج في الهواء الطلق",
+      "workWentWell": "سار العمل بشكل جيد",
+      "justToday": "اليوم فقط",
+      "aFewDays": "بضعة أيام",
+      "coupleWeeks": "أسبوعين تقريبًا",
+      "longerThanThat": "أطول من ذلك",
+      "notManageable": "غير قابل للتحكم",
+      "hardToManage": "صعب التحكم به",
+      "manageable": "يمكن التحكم به",
+      "fineRightNow": "بخير الآن",
+      "calmMeDown": "شيء يهدئني",
+      "thinkThrough": "مساعدة للتفكير في الأمر",
+      "smallStep": "خطوة صغيرة يمكنني اتخاذها",
+      "feelLessAlone": "الشعور بوحدة أقل",
+      "restNothing": "راحة، دون أي مجهود",
+      "dontKnowYet": "لا أعرف بعد",
+      "everydayTasks": "المهام اليومية",
+      "lookingAfterYourself": "الاعتناء بنفسك",
+      "beingAroundPeople": "التواجد مع الآخرين",
+      "thingsYouEnjoy": "أشياء تستمتع بها",
+      "pushedThrough": "واصلت رغم الصعوبة",
+      "tookStepBack": "تراجعت خطوة",
+      "talkedToSomeone": "تحدثت إلى شخص ما",
+      "movedBody": "تحركت / خرجت",
+      "triedRelax": "حاولت الاسترخاء أو الراحة",
+      "avoidedForNow": "تجنبته حاليًا",
+      "usedSubstance": "استخدمت الكحول أو شيئًا آخر للتأقلم",
+      "notSureYet": "لست متأكدًا بعد",
+      "noneOfTheseRight": "لا شيء من هذا يبدو مناسبًا",
+      "helpful": "مفيد",
+      "aLittleHelpful": "مفيد قليلاً",
+      "noDifferent": "لا فرق",
+      "difficult": "صعب",
+      "notSureFeeling": "غير متأكد"
+    },
+    "bodyZones": {
+      "head": "هل هناك ما تلاحظه في رأسك اليوم — توتر، صداع، ضبابية؟",
+      "throat_chest": "ماذا تلاحظ في حلقك أو صدرك؟",
+      "stomach": "كيف تشعر معدتك الآن؟",
+      "shoulders": "كيف تشعر أكتافك وأعلى ظهرك؟",
+      "hands": "هل هناك ما تلاحظه في يديك — توتر، تململ، سكون؟",
+      "legs": "كيف تشعر ساقاك وقدماك الآن؟"
+    },
+    "openingQuestions": {
+      "griefMorning": "كيف تستقبل اليوم بكل ما تحمله؟",
+      "griefAfternoon": "ما الذي بقي معك طوال اليوم؟",
+      "griefLateNight": "ما الذي يرافقك الليلة؟",
+      "griefDefault": "ما الذي بقي معك اليوم؟",
+      "burnoutMorning": "كيف تستقبل اليوم؟",
+      "burnoutEveningLateNight": "كم كان اليوم ثقيلاً؟",
+      "burnoutDefault": "كم من اليوم يبدو بالفعل مرهقًا؟",
+      "anxietyLateNight": "ما الفكرة التي تعود باستمرار الليلة؟",
+      "anxietyMorning": "بماذا تدخل يومك اليوم؟",
+      "anxietyDefault": "ما الذي يشغلك الآن؟",
+      "relationshipAfternoonEvening": "كيف كنت مع الآخرين اليوم؟",
+      "relationshipDefault": "ما الذي يشغل بالك بشأن أشخاص حياتك؟",
+      "workMorning": "كيف تدخل عملك اليوم؟",
+      "workDefault": "كيف كان العمل بالنسبة لك اليوم؟",
+      "noneMorning": "كيف تستقبل اليوم؟",
+      "noneLateNight": "ما الذي يشغل بالك الليلة؟",
+      "noneEvening": "كيف انتهى بك اليوم؟",
+      "noneDefault": "ما الذي يشغل بالك الآن؟"
+    },
+    "sentenceStems": {
+      "anxiousTone": "أكمل هذه الجملة: الفكرة التي تستمر بالدوران هي…",
+      "tiredTone": "أكمل هذه الجملة: ما يطلبه جسدي هو…",
+      "angryTone": "أكمل هذه الجملة: الجزء الذي يبدو ظالمًا هو…",
+      "lowTone": "أكمل هذه الجملة: أثقل ما أشعر به هو…",
+      "heavyOrRaw": "أكمل هذه الجملة: أكثر ما يشغل بالي الآن هو…",
+      "lighterOrGrateful": "أكمل هذه الجملة: ما شعرت أنه مختلف اليوم هو…",
+      "anxiousOrRestless": "أكمل هذه الجملة: أكثر ما يقلقني هو…",
+      "default": "أكمل هذه الجملة: اليوم أشعر…"
+    },
+    "fallbackReflection": {
+      "heavy": "أتيت اليوم وأنت تحمل ثقلاً. تسميته هو بالفعل عمل رعاية صغير. فلتكن هذه الأمسية أكثر لطفًا قليلاً.",
+      "lighter": "تغيّر شيء ما اليوم — يستحق ذلك أن يُلاحظ. حاول البقاء مع هذه الخفة للحظة أطول.",
+      "small": "شكرًا لوصولك إلى هنا. حتى أصغر تسجيل حالة له قيمته. لقد رُئي يومك."
+    },
+    "toasts": {
+      "saveFailedTitle": "تعذّر الحفظ",
+      "saveFailedDesc": "يرجى المحاولة مرة أخرى.",
+      "continueFailedTitle": "تعذّرت المتابعة",
+      "continueFailedDesc": "إجاباتك ما زالت هنا. يرجى المحاولة مرة أخرى."
+    },
+    "step1": {
+      "placeholder": "اكتب بقدر ما تشاء، قليلاً أو كثيرًا."
+    },
+    "step2": {
+      "heading": "أي كلمة تبدو صحيحة الآن؟",
+      "helper": "اختر حتى ثلاث كلمات. يمكنك تغيير أي اقتراح من Theralink.",
+      "showCustom": "لا شيء من هذا يبدو مناسبًا",
+      "customPlaceholder": "بكلماتك الخاصة…"
+    },
+    "step3": {
+      "heading": "أين تلاحظ هذا الشعور في جسدك؟",
+      "defaultPrompt": "المس المكان الذي تشعر فيه بذلك.",
+      "ariaBodyOutline": "مخطط الجسم",
+      "ariaChest": "الصدر",
+      "ariaStomach": "المعدة",
+      "ariaShoulders": "الأكتاف"
+    },
+    "step4": {
+      "placeholder": "جملة واحدة تكفي."
+    },
+    "vitals": {
+      "heading": "بضعة أسئلة سريعة",
+      "overallLabel": "بشكل عام، كيف حالك اليوم؟",
+      "overallOptions": [
+        "أعاني كثيرًا",
+        "أعاني",
+        "بخير",
+        "جيد جدًا",
+        "جيد"
+      ],
+      "energyLabel": "الطاقة الآن",
+      "energyOptions": [
+        "منخفضة جدًا",
+        "منخفضة",
+        "متوسطة",
+        "عالية",
+        "عالية جدًا"
+      ],
+      "stressLabel": "ما مدى شعورك بالتوتر؟",
+      "stressOptions": [
+        "أبدًا",
+        "قليلاً",
+        "معتدل",
+        "مرتفع",
+        "مرتفع جدًا"
+      ],
+      "sleepLabel": "كيف كان نومك؟",
+      "sleepOptions": [
+        "سيئ جدًا",
+        "سيئ",
+        "جيد",
+        "جيد",
+        "جيد جدًا"
+      ]
+    },
+    "adaptiveFollowUp": {
+      "thinking": "أفكر معك…",
+      "skip": "تخطَّ هذا"
+    },
+    "context": {
+      "headingPositive": "ما الذي تعتقد أنه ساعدك على الشعور بهذا؟",
+      "headingNegative": "ما الذي يشغل أكبر حيز الآن؟",
+      "chooseAsManyAsFit": "اختر ما يناسبك.",
+      "customPlaceholder": "بكلماتك الخاصة…"
+    },
+    "functioning": {
+      "scale": [
+        "أبدًا",
+        "قليلاً",
+        "إلى حد ما",
+        "كثيرًا",
+        "بشدة"
+      ],
+      "heading": "إلى أي مدى كان هذا يعيقك؟",
+      "helper": "ليس إن كنت تشعر أنك بخير — فقط إلى أي مدى يؤثر هذا على هذه الجوانب، إن كان يؤثر أصلاً."
+    },
+    "followUp": {
+      "durationHeading": "منذ متى وهذا مستمر؟",
+      "manageabilityLabel": "وإلى أي مدى تبدو قابلة للتحكم؟"
+    },
+    "whatHelps": {
+      "heading": "ما الذي قد يساعدك اليوم؟",
+      "helper": "اختر ما يناسبك.",
+      "customPlaceholder": "شيء آخر قد يساعد…"
+    },
+    "copingStep": {
+      "heading": "ماذا كنت تفعل حيال ذلك؟",
+      "customPlaceholder": "شيء آخر"
+    },
+    "skipLink": "تخطَّ هذا",
+    "notFound": {
+      "heading": "تعذّر العثور على هذا التسجيل",
+      "body": "قد يكون الرابط قديمًا، أو ينتمي إلى تسجيل آخر. لم يُفقد شيء — يمكنك بدء تسجيل جديد.",
+      "startNew": "بدء تسجيل جديد"
+    },
+    "patternNote": "لقد ذكرت انخفاض الطاقة وسوء النوم عدة مرات مؤخرًا — يستحق الأمر متابعة كيفية ارتباط هذين الأمرين بالنسبة لك.",
+    "result": {
+      "whatWeHeard": "ما سمعناه",
+      "oneMoment": "لحظة واحدة…",
+      "whatWeNoticed": "إليك ما لاحظناه",
+      "patternWorthNaming": "نمط يستحق أن يُسمّى",
+      "validatedTitle": "فحص معتمد للرفاهية",
+      "validatedBody": "لقد مرّ أسبوعان تقريبًا — هل تود إجراء WHO-5، وهو مقياس رفاهية قصير ومعتمد؟ إنه منفصل عن تسجيل اليوم.",
+      "takeWho5": "إجراء WHO-5 (5 أسئلة)",
+      "doingOkay": "أنت بخير اليوم. استمر في التسجيل.",
+      "shapingNextSteps": "جارٍ تجهيز خطواتك التالية…",
+      "findingDifferent": "جارٍ إيجاد شيء مختلف…",
+      "whatMightHelpNext": "ما قد يساعد بعد ذلك",
+      "done": "تم",
+      "doItAgain": "افعلها مرة أخرى",
+      "doneForTodayEyebrow": "انتهيت لهذا اليوم.",
+      "howDidThatFeel": "كيف كان شعورك بذلك؟",
+      "notShiftingHeading": "يبدو أن الأمور لا تتغيّر",
+      "notShiftingBody": "لقد جربت بعض الأشياء وما زلت تشعر بنفس الشعور أو أسوأ. أنت تستحق دعمًا يمكنه الوصول إليك بسرعة — فكّر في التواصل مع خط أزمات أو شخص تثق به.",
+      "seeSupportOptions": "عرض خيارات الدعم",
+      "talkToTheraAboutThis": "تحدّث مع Thera حول هذا",
+      "viewMyWellbeing": "هذه نقطة انطلاقك ← عرض رفاهيتي",
+      "doneForTodayButton": "انتهيت لهذا اليوم"
+    },
+    "noticedLabels": {
+      "overall": "عام",
+      "feelings": "المشاعر",
+      "stress": "التوتر",
+      "energy": "الطاقة",
+      "sleep": "النوم",
+      "manageability": "إمكانية التحكم",
+      "goingOnFor": "مستمر منذ",
+      "onYourMind": "يشغل بالك",
+      "whatMightHelp": "ما قد يساعد",
+      "energyLow": "منخفضة",
+      "energyMedium": "متوسطة",
+      "energyHigh": "عالية",
+      "sleepPoor": "سيئ",
+      "sleepOkay": "جيد",
+      "sleepWell": "جيد جدًا"
+    },
+    "wellbeingScale": [
+      "أعاني كثيرًا",
+      "أعاني",
+      "بخير",
+      "جيد جدًا",
+      "جيد"
+    ],
+    "stressScale": [
+      "أبدًا",
+      "قليلاً",
+      "معتدل",
+      "مرتفع",
+      "مرتفع جدًا"
+    ],
+    "header": {
+      "closeCheckIn": "إغلاق التسجيل",
+      "previousStep": "الخطوة السابقة"
+    },
+    "voice": {
+      "micUnsupported": "التسجيل الصوتي غير متاح في هذا المتصفح.",
+      "emptyRecording": "لم أسمع شيئًا. حاول مرة أخرى.",
+      "tooShort": "كان ذلك قصيرًا جدًا لتفريغه. المس، تحدث، ثم المس مرة أخرى.",
+      "transcriptionFailed": "لم أتمكن من تفريغ ذلك. يمكنك المحاولة مرة أخرى أو الكتابة.",
+      "permissionDenied": "تم حظر الوصول إلى الميكروفون. اسمح بالميكروفون أو اكتب بدلاً من ذلك.",
+      "startRecording": "بدء التسجيل",
+      "stopRecording": "إيقاف التسجيل",
+      "transcribing": "جارٍ التفريغ…",
+      "recordingCaption": "جارٍ التسجيل… المس المربع عند الانتهاء"
+    },
+    "continueButton": "متابعة"
+  }
 }

@@ -416,5 +416,349 @@
   "feedback.submitted": "Your feedback has been submitted.",
   "feedback.error": "Error",
   "feedback.errorDescription": "Could not submit feedback.",
-  "feedback.shareFeedback": "Share your feedback"
+  "feedback.shareFeedback": "Share your feedback",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Welcome to Theralink",
+      "heading": "What are you <1>carrying?</1>",
+      "subtitle": "Pick anything that's on your mind today. We'll build the rest of the day around it.",
+      "chips": {
+        "anxiety": "Anxiety",
+        "stress": "Stress",
+        "burnout": "Burnout",
+        "relationship": "Relationship",
+        "grief": "Grief",
+        "work": "Work",
+        "family": "Family",
+        "loneliness": "Loneliness",
+        "other": "Something else"
+      },
+      "customPlaceholder": "In your own words…",
+      "continue": "Continue",
+      "saving": "Saving…",
+      "saveErrorTitle": "Couldn't save",
+      "pleaseTryAgain": "Please try again."
+    },
+    "path": {
+      "eyebrow": "Today's Focus",
+      "explainerTitle": "Today's Focus",
+      "explainerWhat": "Your personalised plan for today.",
+      "explainerDoes": "A short list of steps shaped around what you're carrying today, mixing real life and Theralink tools.",
+      "explainerWhen": "Open it each morning and tick actions off.",
+      "shaping": "Shaping today for you…",
+      "defaultTitle": "Coming back to yourself today",
+      "safetyMessage": "Thank you for sharing something this heavy. Today is about safety and support, nothing else.",
+      "carryingLabel": "Carrying",
+      "progressLabel": "Progress",
+      "actionsLabel": "actions",
+      "completedCopy": "You've done today's plan. See you tomorrow.",
+      "done": "Done",
+      "open": "Open",
+      "completed": "Completed",
+      "didThatHelp": "Did that help?",
+      "yes": "Yes",
+      "notReally": "Not really",
+      "helpedSuffix": " · helped",
+      "notedSuffix": " · noted",
+      "doneForToday": "Done for today.",
+      "whatNext": "What would you like to do next?",
+      "continueFocus": "Continue with my focus",
+      "shapingNewSteps": "Shaping new steps…",
+      "getOtherRecommendations": "Get other recommendations",
+      "comeBackTomorrow": "Come back tomorrow",
+      "talkToThera": "Talk to Thera",
+      "talkToTherapist": "Talk to your therapist",
+      "findTherapist": "Find a therapist",
+      "needUrgentHelp": "Need urgent help?",
+      "changeFocusAreas": "Change my focus areas"
+    }
+  },
+  "checkInFlow": {
+    "moodWords": {
+      "settled": "settled",
+      "heavy": "heavy",
+      "anxious": "anxious",
+      "flat": "flat",
+      "okay": "okay",
+      "tired": "tired",
+      "lighter": "lighter",
+      "raw": "raw",
+      "restless": "restless",
+      "grateful": "grateful",
+      "tense": "tense",
+      "onEdge": "on edge",
+      "wired": "wired",
+      "low": "low",
+      "numb": "numb",
+      "angry": "angry",
+      "frustrated": "frustrated",
+      "irritable": "irritable",
+      "exhausted": "exhausted",
+      "drained": "drained",
+      "content": "content",
+      "hopeful": "hopeful",
+      "mixed": "mixed",
+      "unsure": "unsure"
+    },
+    "optionLabels": {
+      "somethingHappened": "Something that happened",
+      "somethingWorried": "Something I'm worried about",
+      "workOrStudy": "Work or study",
+      "relationships": "Relationships",
+      "myThoughts": "My thoughts",
+      "notSureContext": "I'm not sure",
+      "restOrSleep": "Rest or sleep",
+      "peopleAroundMe": "People around me",
+      "somethingIDid": "Something I did",
+      "movementOutside": "Movement or being outside",
+      "workWentWell": "Work went well",
+      "justToday": "Just today",
+      "aFewDays": "A few days",
+      "coupleWeeks": "A couple of weeks",
+      "longerThanThat": "Longer than that",
+      "notManageable": "Not manageable",
+      "hardToManage": "Hard to manage",
+      "manageable": "Manageable",
+      "fineRightNow": "Fine right now",
+      "calmMeDown": "Something to calm me down",
+      "thinkThrough": "Help thinking it through",
+      "smallStep": "A small step I can do",
+      "feelLessAlone": "To feel less alone",
+      "restNothing": "Rest, nothing demanding",
+      "dontKnowYet": "I don't know yet",
+      "everydayTasks": "Everyday tasks",
+      "lookingAfterYourself": "Looking after yourself",
+      "beingAroundPeople": "Being around people",
+      "thingsYouEnjoy": "Things you enjoy",
+      "pushedThrough": "Pushed through it",
+      "tookStepBack": "Took a step back",
+      "talkedToSomeone": "Talked to someone",
+      "movedBody": "Moved my body / went outside",
+      "triedRelax": "Tried to relax or rest",
+      "avoidedForNow": "Avoided it for now",
+      "usedSubstance": "Used alcohol or something else to cope",
+      "notSureYet": "Not sure yet",
+      "noneOfTheseRight": "None of these feel right",
+      "helpful": "Helpful",
+      "aLittleHelpful": "A little helpful",
+      "noDifferent": "No different",
+      "difficult": "Difficult",
+      "notSureFeeling": "Not sure"
+    },
+    "bodyZones": {
+      "head": "Anything to notice about your head today — tension, a headache, fog?",
+      "throat_chest": "What are you noticing in your throat or chest?",
+      "stomach": "What's it like in your stomach right now?",
+      "shoulders": "How are your shoulders and upper back feeling?",
+      "hands": "Anything to notice in your hands — tension, restlessness, stillness?",
+      "legs": "How do your legs and feet feel right now?"
+    },
+    "openingQuestions": {
+      "griefMorning": "How are you arriving at today, with everything you carry?",
+      "griefAfternoon": "What's stayed with you through today so far?",
+      "griefLateNight": "What's sitting with you tonight?",
+      "griefDefault": "What's been sitting with you today?",
+      "burnoutMorning": "How are you arriving at today?",
+      "burnoutEveningLateNight": "How heavy did today feel?",
+      "burnoutDefault": "How much of today already feels like a lot?",
+      "anxietyLateNight": "What's the thought that keeps coming back tonight?",
+      "anxietyMorning": "What are you walking into today with?",
+      "anxietyDefault": "What's pulling at you right now?",
+      "relationshipAfternoonEvening": "How have you been around people today?",
+      "relationshipDefault": "What's on your mind about the people in your life?",
+      "workMorning": "How are you walking into work today?",
+      "workDefault": "How did work sit with you today?",
+      "noneMorning": "How are you arriving at today?",
+      "noneLateNight": "What's on your mind tonight?",
+      "noneEvening": "How did today land for you?",
+      "noneDefault": "What's on your mind right now?"
+    },
+    "sentenceStems": {
+      "anxiousTone": "Finish this: the thought that keeps circling is…",
+      "tiredTone": "Finish this: what my body is asking for is…",
+      "angryTone": "Finish this: the part that feels unfair is…",
+      "lowTone": "Finish this: what feels heaviest is…",
+      "heavyOrRaw": "Finish this: the thing most on my mind right now is…",
+      "lighterOrGrateful": "Finish this: what's felt different today is…",
+      "anxiousOrRestless": "Finish this: what I'm most worried about is…",
+      "default": "Finish this: today I feel…"
+    },
+    "fallbackReflection": {
+      "heavy": "You arrived with weight today. Naming it is already a small act of care. Let this evening be a little softer.",
+      "lighter": "Something shifted today — that's worth noticing. Try to stay with the lightness for a moment longer.",
+      "small": "Thank you for showing up to this. Even a small check in counts. Your day has been seen."
+    },
+    "toasts": {
+      "saveFailedTitle": "Could not save",
+      "saveFailedDesc": "Please try again.",
+      "continueFailedTitle": "Could not continue",
+      "continueFailedDesc": "Your answers are still here. Please try again."
+    },
+    "step1": {
+      "placeholder": "Write as much or as little as you want."
+    },
+    "step2": {
+      "heading": "Which word feels true right now?",
+      "helper": "Pick up to three. You can change anything Theralink suggested.",
+      "showCustom": "None of these feel right",
+      "customPlaceholder": "In your own words…"
+    },
+    "step3": {
+      "heading": "Where do you notice this feeling in your body?",
+      "defaultPrompt": "Tap where you're feeling it.",
+      "ariaBodyOutline": "Body outline",
+      "ariaChest": "chest",
+      "ariaStomach": "stomach",
+      "ariaShoulders": "shoulders"
+    },
+    "step4": {
+      "placeholder": "One sentence is enough."
+    },
+    "vitals": {
+      "heading": "A couple of quick ones",
+      "overallLabel": "Overall, how are you doing today?",
+      "overallOptions": [
+        "Really struggling",
+        "Struggling",
+        "Okay",
+        "Pretty good",
+        "Good"
+      ],
+      "energyLabel": "Energy right now",
+      "energyOptions": [
+        "Very low",
+        "Low",
+        "Medium",
+        "High",
+        "Very high"
+      ],
+      "stressLabel": "How stressed do you feel?",
+      "stressOptions": [
+        "Not at all",
+        "A little",
+        "Moderate",
+        "High",
+        "Very high"
+      ],
+      "sleepLabel": "How did you sleep?",
+      "sleepOptions": [
+        "Very poorly",
+        "Poorly",
+        "Okay",
+        "Well",
+        "Very well"
+      ]
+    },
+    "adaptiveFollowUp": {
+      "thinking": "Thinking with you…",
+      "skip": "Skip this"
+    },
+    "context": {
+      "headingPositive": "What do you think helped you feel this way?",
+      "headingNegative": "What's taking up the most space right now?",
+      "chooseAsManyAsFit": "Choose as many as fit.",
+      "customPlaceholder": "In your own words…"
+    },
+    "functioning": {
+      "scale": [
+        "Not at all",
+        "A little",
+        "Somewhat",
+        "A lot",
+        "Severely"
+      ],
+      "heading": "How much has this been getting in the way?",
+      "helper": "Not whether you feel okay — just how much it's affecting these, if at all."
+    },
+    "followUp": {
+      "durationHeading": "How long has this been going on?",
+      "manageabilityLabel": "And how manageable does it feel?"
+    },
+    "whatHelps": {
+      "heading": "What would help you today?",
+      "helper": "Choose as many as fit.",
+      "customPlaceholder": "Something else that would help…"
+    },
+    "copingStep": {
+      "heading": "What have you been doing about it?",
+      "customPlaceholder": "Something else"
+    },
+    "skipLink": "Skip this one",
+    "notFound": {
+      "heading": "This check-in couldn't be found",
+      "body": "The link may be out of date, or it belongs to a different check-in. Nothing was lost — you can start a fresh one.",
+      "startNew": "Start a new check-in"
+    },
+    "patternNote": "You've mentioned low energy and poor sleep several times recently — worth keeping an eye on how they're connected for you.",
+    "result": {
+      "whatWeHeard": "What we heard",
+      "oneMoment": "one moment…",
+      "whatWeNoticed": "Here's what we noticed",
+      "patternWorthNaming": "A pattern worth naming",
+      "validatedTitle": "A validated wellbeing check",
+      "validatedBody": "It's been a couple of weeks — want to do the WHO-5, a short, validated wellbeing measure? It's separate from today's check-in.",
+      "takeWho5": "Take the WHO-5 (5 questions)",
+      "doingOkay": "You're doing okay today. Keep checking in.",
+      "shapingNextSteps": "Shaping your next steps…",
+      "findingDifferent": "Finding something different…",
+      "whatMightHelpNext": "What might help next",
+      "done": "Done",
+      "doItAgain": "Do it again",
+      "doneForTodayEyebrow": "Done for today.",
+      "howDidThatFeel": "How did that feel?",
+      "notShiftingHeading": "Things don't seem to be shifting",
+      "notShiftingBody": "You've tried a few things and still feel the same or worse. You deserve support that can reach you quickly — please consider reaching out to a crisis line or someone you trust.",
+      "seeSupportOptions": "See support options",
+      "talkToTheraAboutThis": "Talk to Thera about this",
+      "viewMyWellbeing": "This is your starting point → View my wellbeing",
+      "doneForTodayButton": "Done for today"
+    },
+    "noticedLabels": {
+      "overall": "Overall",
+      "feelings": "Feelings",
+      "stress": "Stress",
+      "energy": "Energy",
+      "sleep": "Sleep",
+      "manageability": "Manageability",
+      "goingOnFor": "Going on for",
+      "onYourMind": "On your mind",
+      "whatMightHelp": "What might help",
+      "energyLow": "Low",
+      "energyMedium": "Medium",
+      "energyHigh": "High",
+      "sleepPoor": "Poor",
+      "sleepOkay": "Okay",
+      "sleepWell": "Well"
+    },
+    "wellbeingScale": [
+      "Really struggling",
+      "Struggling",
+      "Okay",
+      "Pretty good",
+      "Good"
+    ],
+    "stressScale": [
+      "Not at all",
+      "A little",
+      "Moderate",
+      "High",
+      "Very high"
+    ],
+    "header": {
+      "closeCheckIn": "Close check in",
+      "previousStep": "Previous step"
+    },
+    "voice": {
+      "micUnsupported": "Recording is not available in this browser.",
+      "emptyRecording": "I could not hear anything. Try once more.",
+      "tooShort": "That was too short to transcribe. Tap, speak, then tap again.",
+      "transcriptionFailed": "I could not transcribe that. You can try again or type it.",
+      "permissionDenied": "Microphone access was blocked. Allow the mic or type instead.",
+      "startRecording": "Start recording",
+      "stopRecording": "Stop recording",
+      "transcribing": "transcribing…",
+      "recordingCaption": "recording… tap the square when you are done"
+    },
+    "continueButton": "Continue"
+  }
 }

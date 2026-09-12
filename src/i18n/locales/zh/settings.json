@@ -85,5 +85,48 @@
     "description": "不可逆的账户操作",
     "deleteAccount": "删除账户",
     "deleteWarning": "此操作无法撤消。您的所有数据将被永久删除。"
+  },
+  "tone": {
+    "title": "Thera 与你交流的方式",
+    "description": "Thera 和你的每日计划都会遵循这些设置。随时可以更改。",
+    "saving": "保存中",
+    "saved": "已保存",
+    "nameLabel": "我们该怎么称呼你？",
+    "namePlaceholder": "你的名字、昵称，随便什么都行",
+    "pronounsLabel": "你的代词",
+    "pronounsCustomPlaceholder": "或输入你自己的",
+    "preferNotToSay": "不想说",
+    "languagePrefsLabel": "语言偏好",
+    "languagePrefsHint": "选择任意数量。如果没有偏好可以留空。",
+    "options": {
+      "plain_language": {
+        "label": "简单直白的语言",
+        "hint": "不使用临床或治疗术语。"
+      },
+      "gender_neutral": {
+        "label": "性别中立的措辞",
+        "hint": "完全避免带有性别色彩的词语。"
+      },
+      "no_toxic_positivity": {
+        "label": "不做虚假的积极鼓励",
+        "hint": "不说\"你可以的\"之类的强行乐观。"
+      },
+      "direct": {
+        "label": "对我直接一点",
+        "hint": "开门见山。少一些委婉的铺垫。"
+      },
+      "no_diagnosis_language": {
+        "label": "避免诊断性词语",
+        "hint": "描述真实感受，而不是贴标签。"
+      },
+      "shorter_replies": {
+        "label": "回复简短一些",
+        "hint": "几句话就好，不要长篇大论。"
+      },
+      "tough_love": {
+        "label": "必要时我可以接受直言不讳",
+        "hint": "当指出某个模式比安慰更有帮助时，Thera 可以直接甚至坦率地表达。涉及安全的对话中绝不会这样做。"
+      }
+    }
   }
 }

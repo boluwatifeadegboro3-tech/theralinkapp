@@ -85,5 +85,48 @@
     "description": "Geri alınamaz hesap işlemleri",
     "deleteAccount": "Hesabı Sil",
     "deleteWarning": "Bu işlem geri alınamaz. Tüm verileriniz kalıcı olarak silinecektir."
+  },
+  "tone": {
+    "title": "Thera seninle nasıl konuşuyor",
+    "description": "Thera ve günlük planların bunlara göre şekillenir. İstediğin zaman değiştirebilirsin.",
+    "saving": "Kaydediliyor",
+    "saved": "Kaydedildi",
+    "nameLabel": "Sana nasıl hitap etmeliyiz?",
+    "namePlaceholder": "Adın, bir takma ad, ne olursa",
+    "pronounsLabel": "Zamirlerin",
+    "pronounsCustomPlaceholder": "Ya da kendi zamirini yaz",
+    "preferNotToSay": "Belirtmek istemiyorum",
+    "languagePrefsLabel": "Dil tercihleri",
+    "languagePrefsHint": "İstediğin kadarını seç. Tercihin yoksa boş bırak.",
+    "options": {
+      "plain_language": {
+        "label": "Sade dil",
+        "hint": "Klinik veya terapi jargonu yok."
+      },
+      "gender_neutral": {
+        "label": "Cinsiyetsiz ifadeler",
+        "hint": "Cinsiyet içeren kelimelerden tamamen kaçın."
+      },
+      "no_toxic_positivity": {
+        "label": "Zorlama pozitiflik yok",
+        "hint": "\"Sen bunu yaparsın\" ya da zorlama iyimserlik yok."
+      },
+      "direct": {
+        "label": "Benimle doğrudan konuş",
+        "hint": "Konuya direkt gir. Daha az yumuşak giriş."
+      },
+      "no_diagnosis_language": {
+        "label": "Tanı kelimelerinden kaçın",
+        "hint": "Deneyimleri anlat, etiketleri değil."
+      },
+      "shorter_replies": {
+        "label": "Yanıtları kısa tut",
+        "hint": "Birkaç cümle, paragraflar değil."
+      },
+      "tough_love": {
+        "label": "Gerektiğinde sert dürüstlüğe açığım",
+        "hint": "Bir örüntüyü adlandırmak tesellinden daha yardımcı olacaksa Thera doğrudan, hatta sert olabilir. Güvenlikle ilgili bir konuşmada asla."
+      }
+    }
   }
 }

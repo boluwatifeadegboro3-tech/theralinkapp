@@ -85,5 +85,48 @@
     "description": "되돌릴 수 없는 계정 작업",
     "deleteAccount": "계정 삭제",
     "deleteWarning": "이 작업은 취소할 수 없습니다. 모든 데이터가 영구적으로 삭제됩니다."
+  },
+  "tone": {
+    "title": "Thera가 당신에게 말하는 방식",
+    "description": "Thera와 매일의 계획은 이 설정을 따릅니다. 언제든지 바꿀 수 있어요.",
+    "saving": "저장 중",
+    "saved": "저장됨",
+    "nameLabel": "무엇이라고 불러드릴까요?",
+    "namePlaceholder": "이름, 별명, 무엇이든",
+    "pronounsLabel": "당신의 대명사",
+    "pronounsCustomPlaceholder": "또는 직접 입력하세요",
+    "preferNotToSay": "말하지 않을게요",
+    "languagePrefsLabel": "언어 선호도",
+    "languagePrefsHint": "원하는 만큼 선택하세요. 선호가 없다면 비워 두세요.",
+    "options": {
+      "plain_language": {
+        "label": "쉬운 말",
+        "hint": "임상 용어나 치료 전문 용어를 쓰지 않아요."
+      },
+      "gender_neutral": {
+        "label": "성 중립적인 표현",
+        "hint": "성별이 드러나는 단어를 완전히 피해요."
+      },
+      "no_toxic_positivity": {
+        "label": "억지 긍정 표현 없음",
+        "hint": "\"넌 할 수 있어\" 같은 억지 낙관은 하지 않아요."
+      },
+      "direct": {
+        "label": "직설적으로 말해줘요",
+        "hint": "바로 본론을 말해요. 부드러운 서두는 줄여요."
+      },
+      "no_diagnosis_language": {
+        "label": "진단명 사용 피하기",
+        "hint": "낙인 대신 경험 자체를 설명해요."
+      },
+      "shorter_replies": {
+        "label": "답변을 짧게",
+        "hint": "문단이 아니라 몇 문장으로."
+      },
+      "tough_love": {
+        "label": "필요할 땐 냉정한 솔직함도 괜찮아요",
+        "hint": "패턴을 짚어주는 것이 위로보다 도움이 될 때, Thera는 직설적이고 때로는 단호할 수 있어요. 안전과 관련된 대화에서는 절대 그러지 않아요."
+      }
+    }
   }
 }

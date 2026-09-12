@@ -417,5 +417,349 @@
   "feedback.submitting": "Submitting...",
   "feedback.submitted": "Your feedback has been submitted.",
   "feedback.error": "Error",
-  "feedback.errorDescription": "Could not submit feedback."
+  "feedback.errorDescription": "Could not submit feedback.",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "欢迎使用 Theralink",
+      "heading": "今天你<1>在为什么烦恼？</1>",
+      "subtitle": "选择今天你心里想的任何事情，我们会围绕它安排今天剩下的时间。",
+      "chips": {
+        "anxiety": "焦虑",
+        "stress": "压力",
+        "burnout": "倦怠",
+        "relationship": "感情关系",
+        "grief": "悲伤",
+        "work": "工作",
+        "family": "家庭",
+        "loneliness": "孤独",
+        "other": "其他"
+      },
+      "customPlaceholder": "用你自己的话…",
+      "continue": "继续",
+      "saving": "保存中…",
+      "saveErrorTitle": "保存失败",
+      "pleaseTryAgain": "请重试。"
+    },
+    "path": {
+      "eyebrow": "今日焦点",
+      "explainerTitle": "今日焦点",
+      "explainerWhat": "为你今天量身定制的计划。",
+      "explainerDoes": "根据你今天所承受的事情量身打造的简短步骤清单，结合真实生活与 Theralink 工具。",
+      "explainerWhen": "每天早上打开它，完成后勾选。",
+      "shaping": "正在为你安排今天…",
+      "defaultTitle": "今天重新找回自己",
+      "safetyMessage": "谢谢你分享了这么沉重的事情。今天只关乎安全和支持，别无其他。",
+      "carryingLabel": "正在承受",
+      "progressLabel": "进度",
+      "actionsLabel": "项行动",
+      "completedCopy": "你已完成今天的计划，明天见。",
+      "done": "完成",
+      "open": "打开",
+      "completed": "已完成",
+      "didThatHelp": "这有帮助吗？",
+      "yes": "是的",
+      "notReally": "不太有",
+      "helpedSuffix": " · 有帮助",
+      "notedSuffix": " · 已记录",
+      "doneForToday": "今天就到这里。",
+      "whatNext": "接下来你想做什么？",
+      "continueFocus": "继续我的焦点",
+      "shapingNewSteps": "正在准备新的步骤…",
+      "getOtherRecommendations": "获取其他建议",
+      "comeBackTomorrow": "明天再来",
+      "talkToThera": "和 Thera 聊聊",
+      "talkToTherapist": "和你的治疗师聊聊",
+      "findTherapist": "寻找治疗师",
+      "needUrgentHelp": "需要紧急帮助吗？",
+      "changeFocusAreas": "更改我的关注领域"
+    }
+  },
+  "checkInFlow": {
+    "moodWords": {
+      "settled": "平静",
+      "heavy": "沉重",
+      "anxious": "焦虑",
+      "flat": "没有情绪",
+      "okay": "还好",
+      "tired": "疲惫",
+      "lighter": "更轻松",
+      "raw": "敏感脆弱",
+      "restless": "不安",
+      "grateful": "感恩",
+      "tense": "紧张",
+      "onEdge": "心烦意乱",
+      "wired": "过度兴奋",
+      "low": "低落",
+      "numb": "麻木",
+      "angry": "生气",
+      "frustrated": "沮丧",
+      "irritable": "易怒",
+      "exhausted": "精疲力竭",
+      "drained": "耗尽",
+      "content": "满足",
+      "hopeful": "充满希望",
+      "mixed": "复杂",
+      "unsure": "不确定"
+    },
+    "optionLabels": {
+      "somethingHappened": "发生了一些事",
+      "somethingWorried": "让我担心的事",
+      "workOrStudy": "工作或学习",
+      "relationships": "人际关系",
+      "myThoughts": "我的想法",
+      "notSureContext": "我不太确定",
+      "restOrSleep": "休息或睡眠",
+      "peopleAroundMe": "我身边的人",
+      "somethingIDid": "我做过的事",
+      "movementOutside": "运动或外出",
+      "workWentWell": "工作进展顺利",
+      "justToday": "只是今天",
+      "aFewDays": "几天",
+      "coupleWeeks": "几周",
+      "longerThanThat": "比这更久",
+      "notManageable": "无法应对",
+      "hardToManage": "难以应对",
+      "manageable": "可以应对",
+      "fineRightNow": "目前还好",
+      "calmMeDown": "能让我平静下来的东西",
+      "thinkThrough": "帮助我理清思路",
+      "smallStep": "我能迈出的一小步",
+      "feelLessAlone": "感觉不那么孤单",
+      "restNothing": "休息，不用做任何事",
+      "dontKnowYet": "还不知道",
+      "everydayTasks": "日常事务",
+      "lookingAfterYourself": "照顾好自己",
+      "beingAroundPeople": "和人在一起",
+      "thingsYouEnjoy": "你喜欢的事情",
+      "pushedThrough": "硬撑过去了",
+      "tookStepBack": "退后了一步",
+      "talkedToSomeone": "和某人聊过了",
+      "movedBody": "活动了身体 / 出门了",
+      "triedRelax": "试着放松或休息",
+      "avoidedForNow": "暂时回避了",
+      "usedSubstance": "用酒精或其他方式来应对",
+      "notSureYet": "还不确定",
+      "noneOfTheseRight": "这些都不太对",
+      "helpful": "有帮助",
+      "aLittleHelpful": "有点帮助",
+      "noDifferent": "没什么不同",
+      "difficult": "很困难",
+      "notSureFeeling": "不确定"
+    },
+    "bodyZones": {
+      "head": "今天头部有什么需要注意的吗——紧绷、头痛、头脑发蒙？",
+      "throat_chest": "你在喉咙或胸部感觉到了什么？",
+      "stomach": "你现在的胃是什么感觉？",
+      "shoulders": "你的肩膀和上背部感觉如何？",
+      "hands": "你的手有什么需要注意的吗——紧绷、不安、还是静止不动？",
+      "legs": "你现在的腿和脚感觉如何？"
+    },
+    "openingQuestions": {
+      "griefMorning": "带着你所承受的一切，你今天是如何开始的？",
+      "griefAfternoon": "一整天里，什么一直萦绕在你心头？",
+      "griefLateNight": "今晚有什么一直陪伴着你？",
+      "griefDefault": "今天有什么一直萦绕在你心头？",
+      "burnoutMorning": "你今天是如何开始的？",
+      "burnoutEveningLateNight": "今天感觉有多沉重？",
+      "burnoutDefault": "今天已经有多少让你觉得吃不消了？",
+      "anxietyLateNight": "今晚一直回来的那个想法是什么？",
+      "anxietyMorning": "你带着什么进入今天？",
+      "anxietyDefault": "现在有什么在牵动着你？",
+      "relationshipAfternoonEvening": "今天你和别人相处得怎么样？",
+      "relationshipDefault": "关于生活中的人，你心里在想什么？",
+      "workMorning": "你今天是怎么开始工作的？",
+      "workDefault": "今天工作对你来说怎么样？",
+      "noneMorning": "你今天是如何开始的？",
+      "noneLateNight": "今晚你在想什么？",
+      "noneEvening": "今天这一天对你来说是怎样落幕的？",
+      "noneDefault": "你现在在想什么？"
+    },
+    "sentenceStems": {
+      "anxiousTone": "完成这句话：一直在脑海中打转的想法是……",
+      "tiredTone": "完成这句话：我的身体在渴求的是……",
+      "angryTone": "完成这句话：感觉不公平的部分是……",
+      "lowTone": "完成这句话：感觉最沉重的是……",
+      "heavyOrRaw": "完成这句话：现在我脑海中最挂念的是……",
+      "lighterOrGrateful": "完成这句话：今天感觉不一样的是……",
+      "anxiousOrRestless": "完成这句话：我最担心的是……",
+      "default": "完成这句话：今天我感觉……"
+    },
+    "fallbackReflection": {
+      "heavy": "你今天带着沉重而来。把它说出来已经是一种小小的关怀。愿今晚能柔和一些。",
+      "lighter": "今天有些东西发生了变化——这值得被注意到。试着再多停留在这份轻松里一会儿。",
+      "small": "谢谢你走到这一步。即使是很小的记录也很重要。你的这一天被看见了。"
+    },
+    "toasts": {
+      "saveFailedTitle": "保存失败",
+      "saveFailedDesc": "请再试一次。",
+      "continueFailedTitle": "无法继续",
+      "continueFailedDesc": "你的回答仍然保留在这里。请再试一次。"
+    },
+    "step1": {
+      "placeholder": "想写多少就写多少。"
+    },
+    "step2": {
+      "heading": "现在哪个词最真实？",
+      "helper": "最多选三个。你可以更改 Theralink 建议的任何内容。",
+      "showCustom": "这些都不太对",
+      "customPlaceholder": "用你自己的话说…"
+    },
+    "step3": {
+      "heading": "你在身体的哪个部位感觉到这种情绪？",
+      "defaultPrompt": "点击你感觉到的位置。",
+      "ariaBodyOutline": "身体轮廓",
+      "ariaChest": "胸部",
+      "ariaStomach": "胃部",
+      "ariaShoulders": "肩膀"
+    },
+    "step4": {
+      "placeholder": "一句话就够了。"
+    },
+    "vitals": {
+      "heading": "几个简单的问题",
+      "overallLabel": "总的来说，你今天感觉怎么样？",
+      "overallOptions": [
+        "真的很挣扎",
+        "有些挣扎",
+        "还好",
+        "相当不错",
+        "很好"
+      ],
+      "energyLabel": "现在的精力",
+      "energyOptions": [
+        "很低",
+        "低",
+        "中等",
+        "高",
+        "很高"
+      ],
+      "stressLabel": "你感觉压力有多大？",
+      "stressOptions": [
+        "完全没有",
+        "有一点",
+        "中等",
+        "较高",
+        "非常高"
+      ],
+      "sleepLabel": "你睡得怎么样？",
+      "sleepOptions": [
+        "很差",
+        "差",
+        "还好",
+        "好",
+        "很好"
+      ]
+    },
+    "adaptiveFollowUp": {
+      "thinking": "正在和你一起思考…",
+      "skip": "跳过这个"
+    },
+    "context": {
+      "headingPositive": "你觉得是什么帮助你有这种感觉的？",
+      "headingNegative": "现在什么占据了你最多的心思？",
+      "chooseAsManyAsFit": "选择所有符合的选项。",
+      "customPlaceholder": "用你自己的话说…"
+    },
+    "functioning": {
+      "scale": [
+        "完全没有",
+        "有一点",
+        "有些",
+        "很多",
+        "严重"
+      ],
+      "heading": "这件事对你的影响有多大？",
+      "helper": "不是问你感觉是否良好——只是问这在多大程度上影响了这些方面，如果有的话。"
+    },
+    "followUp": {
+      "durationHeading": "这种情况持续多久了？",
+      "manageabilityLabel": "这种感觉有多可控？"
+    },
+    "whatHelps": {
+      "heading": "今天什么能帮到你？",
+      "helper": "选择所有符合的选项。",
+      "customPlaceholder": "其他可能有帮助的事…"
+    },
+    "copingStep": {
+      "heading": "关于这件事你一直在做什么？",
+      "customPlaceholder": "其他"
+    },
+    "skipLink": "跳过这个",
+    "notFound": {
+      "heading": "找不到这次记录",
+      "body": "链接可能已过期，或属于另一次记录。什么都没有丢失——你可以重新开始一次。",
+      "startNew": "开始新的记录"
+    },
+    "patternNote": "你最近多次提到精力不足和睡眠不佳——值得留意一下这两者对你来说是如何关联的。",
+    "result": {
+      "whatWeHeard": "我们听到的",
+      "oneMoment": "稍等片刻…",
+      "whatWeNoticed": "我们注意到的",
+      "patternWorthNaming": "一个值得说出的规律",
+      "validatedTitle": "一次经过验证的健康状况检测",
+      "validatedBody": "已经过去几周了——要不要做一下 WHO-5，一个简短、经过验证的健康状况测量？这与今天的记录是分开的。",
+      "takeWho5": "进行 WHO-5（5 个问题）",
+      "doingOkay": "你今天状态不错。继续保持记录的习惯吧。",
+      "shapingNextSteps": "正在为你准备接下来的步骤…",
+      "findingDifferent": "正在寻找不同的方式…",
+      "whatMightHelpNext": "接下来什么可能有帮助",
+      "done": "已完成",
+      "doItAgain": "再做一次",
+      "doneForTodayEyebrow": "今天就到这里了。",
+      "howDidThatFeel": "那感觉怎么样？",
+      "notShiftingHeading": "情况似乎没有变化",
+      "notShiftingBody": "你已经尝试了一些方法，但仍然感觉一样甚至更糟。你值得获得能迅速联系到你的支持——考虑联系危机热线或你信任的人。",
+      "seeSupportOptions": "查看支持选项",
+      "talkToTheraAboutThis": "和 Thera 聊聊这件事",
+      "viewMyWellbeing": "这是你的起点 → 查看我的健康状况",
+      "doneForTodayButton": "今天就到这里"
+    },
+    "noticedLabels": {
+      "overall": "总体",
+      "feelings": "感受",
+      "stress": "压力",
+      "energy": "精力",
+      "sleep": "睡眠",
+      "manageability": "可控程度",
+      "goingOnFor": "已持续",
+      "onYourMind": "心中所想",
+      "whatMightHelp": "可能有帮助的",
+      "energyLow": "低",
+      "energyMedium": "中等",
+      "energyHigh": "高",
+      "sleepPoor": "差",
+      "sleepOkay": "还好",
+      "sleepWell": "好"
+    },
+    "wellbeingScale": [
+      "真的很挣扎",
+      "有些挣扎",
+      "还好",
+      "相当不错",
+      "很好"
+    ],
+    "stressScale": [
+      "完全没有",
+      "有一点",
+      "中等",
+      "较高",
+      "非常高"
+    ],
+    "header": {
+      "closeCheckIn": "关闭记录",
+      "previousStep": "上一步"
+    },
+    "voice": {
+      "micUnsupported": "此浏览器不支持录音。",
+      "emptyRecording": "我什么都没听到，请再试一次。",
+      "tooShort": "太短了，无法转写。点击、说话，然后再次点击。",
+      "transcriptionFailed": "我无法转写这段内容。你可以重试或直接输入。",
+      "permissionDenied": "麦克风访问被阻止。请允许麦克风权限，或改为输入文字。",
+      "startRecording": "开始录音",
+      "stopRecording": "停止录音",
+      "transcribing": "正在转写…",
+      "recordingCaption": "正在录音…完成后点击方块"
+    },
+    "continueButton": "继续"
+  }
 }

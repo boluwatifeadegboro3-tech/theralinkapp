@@ -417,5 +417,349 @@
   "feedback.submitted": "Your feedback has been submitted.",
   "feedback.error": "Error",
   "feedback.errorDescription": "Could not submit feedback.",
-  "feedback.shareFeedback": "Share your feedback"
+  "feedback.shareFeedback": "Share your feedback",
+  "todaysFocus": {
+    "carrying": {
+      "eyebrow": "Theralinkへようこそ",
+      "heading": "今日、何を<1>抱えていますか?</1>",
+      "subtitle": "今日気になっていることを選んでください。それを中心に今日一日を組み立てます。",
+      "chips": {
+        "anxiety": "不安",
+        "stress": "ストレス",
+        "burnout": "燃え尽き",
+        "relationship": "人間関係",
+        "grief": "悲嘆",
+        "work": "仕事",
+        "family": "家族",
+        "loneliness": "孤独",
+        "other": "その他"
+      },
+      "customPlaceholder": "自分の言葉で…",
+      "continue": "続ける",
+      "saving": "保存中…",
+      "saveErrorTitle": "保存できませんでした",
+      "pleaseTryAgain": "もう一度お試しください。"
+    },
+    "path": {
+      "eyebrow": "今日のフォーカス",
+      "explainerTitle": "今日のフォーカス",
+      "explainerWhat": "今日のためのあなた専用のプランです。",
+      "explainerDoes": "今日あなたが抱えていることに合わせて作られた、実生活とTheralinkのツールを組み合わせた短いステップのリストです。",
+      "explainerWhen": "毎朝開いて、実行したアクションにチェックを入れてください。",
+      "shaping": "今日のプランを準備しています…",
+      "defaultTitle": "今日は自分自身に戻る",
+      "safetyMessage": "こんなに重いことを共有してくださりありがとうございます。今日はただ安全とサポートのためだけです。",
+      "carryingLabel": "抱えていること",
+      "progressLabel": "進捗",
+      "actionsLabel": "件",
+      "completedCopy": "今日のプランを完了しました。また明日。",
+      "done": "完了",
+      "open": "開く",
+      "completed": "完了",
+      "didThatHelp": "それは役に立ちましたか?",
+      "yes": "はい",
+      "notReally": "あまり",
+      "helpedSuffix": "・役立った",
+      "notedSuffix": "・記録済み",
+      "doneForToday": "今日はここまで完了です。",
+      "whatNext": "次に何をしたいですか?",
+      "continueFocus": "フォーカスを続ける",
+      "shapingNewSteps": "新しいステップを準備しています…",
+      "getOtherRecommendations": "他の提案を見る",
+      "comeBackTomorrow": "明日また来る",
+      "talkToThera": "Theraと話す",
+      "talkToTherapist": "セラピストと話す",
+      "findTherapist": "セラピストを探す",
+      "needUrgentHelp": "今すぐ助けが必要ですか?",
+      "changeFocusAreas": "フォーカスエリアを変更する"
+    }
+  },
+  "checkInFlow": {
+    "moodWords": {
+      "settled": "落ち着いている",
+      "heavy": "重い",
+      "anxious": "不安",
+      "flat": "無気力",
+      "okay": "大丈夫",
+      "tired": "疲れている",
+      "lighter": "少し軽い",
+      "raw": "敏感",
+      "restless": "落ち着かない",
+      "grateful": "感謝している",
+      "tense": "緊張している",
+      "onEdge": "ピリピリしている",
+      "wired": "興奮している",
+      "low": "落ち込んでいる",
+      "numb": "無感覚",
+      "angry": "怒っている",
+      "frustrated": "苛立っている",
+      "irritable": "イライラしている",
+      "exhausted": "疲れ果てている",
+      "drained": "すり減っている",
+      "content": "満足している",
+      "hopeful": "希望を持っている",
+      "mixed": "複雑な気持ち",
+      "unsure": "よくわからない"
+    },
+    "optionLabels": {
+      "somethingHappened": "何かが起きた",
+      "somethingWorried": "心配していること",
+      "workOrStudy": "仕事や勉強",
+      "relationships": "人間関係",
+      "myThoughts": "自分の考え",
+      "notSureContext": "よくわからない",
+      "restOrSleep": "休息や睡眠",
+      "peopleAroundMe": "周りの人",
+      "somethingIDid": "自分がしたこと",
+      "movementOutside": "体を動かす、外に出る",
+      "workWentWell": "仕事がうまくいった",
+      "justToday": "今日だけ",
+      "aFewDays": "数日",
+      "coupleWeeks": "2週間ほど",
+      "longerThanThat": "それより長く",
+      "notManageable": "手に負えない",
+      "hardToManage": "対処が難しい",
+      "manageable": "対処できる",
+      "fineRightNow": "今は大丈夫",
+      "calmMeDown": "落ち着くための何か",
+      "thinkThrough": "考えを整理する助け",
+      "smallStep": "できる小さな一歩",
+      "feelLessAlone": "孤独感を減らすこと",
+      "restNothing": "何も求められない休息",
+      "dontKnowYet": "まだわからない",
+      "everydayTasks": "日々のこと",
+      "lookingAfterYourself": "自分を大切にすること",
+      "beingAroundPeople": "人と一緒にいること",
+      "thingsYouEnjoy": "楽しめること",
+      "pushedThrough": "無理をして乗り切った",
+      "tookStepBack": "一歩下がった",
+      "talkedToSomeone": "誰かに話した",
+      "movedBody": "体を動かした・外に出た",
+      "triedRelax": "リラックスや休息を試みた",
+      "avoidedForNow": "今のところ避けた",
+      "usedSubstance": "対処のためにお酒などを使った",
+      "notSureYet": "まだわからない",
+      "noneOfTheseRight": "どれもしっくりこない",
+      "helpful": "役に立った",
+      "aLittleHelpful": "少し役に立った",
+      "noDifferent": "変わらなかった",
+      "difficult": "難しかった",
+      "notSureFeeling": "わからない"
+    },
+    "bodyZones": {
+      "head": "今日、頭に何か気になることは — 緊張、頭痛、頭の中の霧など？",
+      "throat_chest": "喉や胸に何を感じますか？",
+      "stomach": "今、胃はどんな感じですか？",
+      "shoulders": "肩や背中の上部はどんな感じですか？",
+      "hands": "手に何か気になることは — 緊張、そわそわ、動かない感じなど？",
+      "legs": "今、脚や足はどんな感じですか？"
+    },
+    "openingQuestions": {
+      "griefMorning": "抱えているすべてとともに、今日をどう迎えていますか？",
+      "griefAfternoon": "一日を通して何が心に残っていますか？",
+      "griefLateNight": "今夜、何が心に残っていますか？",
+      "griefDefault": "今日、何が心に残っていますか？",
+      "burnoutMorning": "今日をどう迎えていますか？",
+      "burnoutEveningLateNight": "今日はどれくらい重く感じましたか？",
+      "burnoutDefault": "今日はすでにどれくらい負担が大きく感じますか？",
+      "anxietyLateNight": "今夜、繰り返し戻ってくる考えは何ですか？",
+      "anxietyMorning": "何を抱えて今日に向かっていますか？",
+      "anxietyDefault": "今、何があなたを引っ張っていますか？",
+      "relationshipAfternoonEvening": "今日、人とはどう過ごしましたか？",
+      "relationshipDefault": "人生の中の人たちについて、何を考えていますか？",
+      "workMorning": "今日、仕事にどう向かっていますか？",
+      "workDefault": "今日、仕事はどうでしたか？",
+      "noneMorning": "今日をどう迎えていますか？",
+      "noneLateNight": "今夜、何を考えていますか？",
+      "noneEvening": "今日という日はどんな感じで終わりましたか？",
+      "noneDefault": "今、何を考えていますか？"
+    },
+    "sentenceStems": {
+      "anxiousTone": "次を完成させてください：ずっと頭の中を巡っている考えは…",
+      "tiredTone": "次を完成させてください：体が求めているものは…",
+      "angryTone": "次を完成させてください：不公平だと感じる部分は…",
+      "lowTone": "次を完成させてください：一番重く感じるのは…",
+      "heavyOrRaw": "次を完成させてください：今一番気になっていることは…",
+      "lighterOrGrateful": "次を完成させてください：今日違うと感じたのは…",
+      "anxiousOrRestless": "次を完成させてください：一番心配していることは…",
+      "default": "次を完成させてください：今日私は…と感じています"
+    },
+    "fallbackReflection": {
+      "heavy": "今日は重さを抱えてやってきましたね。それを言葉にすることは、すでに小さな思いやりの行為です。今夜が少し柔らかいものになりますように。",
+      "lighter": "今日、何かが変わりました — それは気づく価値のあることです。その軽さともう少し一緒にいてみてください。",
+      "small": "ここまで来てくださってありがとうございます。小さなチェックインでも意味があります。あなたの一日は見てもらえました。"
+    },
+    "toasts": {
+      "saveFailedTitle": "保存できませんでした",
+      "saveFailedDesc": "もう一度お試しください。",
+      "continueFailedTitle": "続行できませんでした",
+      "continueFailedDesc": "あなたの回答はまだここにあります。もう一度お試しください。"
+    },
+    "step1": {
+      "placeholder": "好きなだけ、少なくても多くても書いてください。"
+    },
+    "step2": {
+      "heading": "今、どの言葉がしっくりきますか？",
+      "helper": "最大3つまで選んでください。Theralinkの提案は自由に変更できます。",
+      "showCustom": "どれもしっくりこない",
+      "customPlaceholder": "自分の言葉で…"
+    },
+    "step3": {
+      "heading": "この感覚を体のどこで感じますか？",
+      "defaultPrompt": "感じる場所をタップしてください。",
+      "ariaBodyOutline": "体の輪郭",
+      "ariaChest": "胸",
+      "ariaStomach": "胃",
+      "ariaShoulders": "肩"
+    },
+    "step4": {
+      "placeholder": "一文で十分です。"
+    },
+    "vitals": {
+      "heading": "いくつか簡単な質問です",
+      "overallLabel": "全体的に、今日の調子はどうですか？",
+      "overallOptions": [
+        "本当に苦しい",
+        "苦しい",
+        "まあまあ",
+        "かなり良い",
+        "良い"
+      ],
+      "energyLabel": "今のエネルギー",
+      "energyOptions": [
+        "とても低い",
+        "低い",
+        "普通",
+        "高い",
+        "とても高い"
+      ],
+      "stressLabel": "どれくらいストレスを感じていますか？",
+      "stressOptions": [
+        "全くない",
+        "少し",
+        "中程度",
+        "高い",
+        "とても高い"
+      ],
+      "sleepLabel": "睡眠はどうでしたか？",
+      "sleepOptions": [
+        "とても悪い",
+        "悪い",
+        "まあまあ",
+        "良い",
+        "とても良い"
+      ]
+    },
+    "adaptiveFollowUp": {
+      "thinking": "一緒に考えています…",
+      "skip": "これをスキップ"
+    },
+    "context": {
+      "headingPositive": "何がそう感じる助けになったと思いますか？",
+      "headingNegative": "今、一番心を占めているものは何ですか？",
+      "chooseAsManyAsFit": "当てはまるものをいくつでも選んでください。",
+      "customPlaceholder": "自分の言葉で…"
+    },
+    "functioning": {
+      "scale": [
+        "全くない",
+        "少し",
+        "やや",
+        "かなり",
+        "非常に"
+      ],
+      "heading": "これはどれくらい支障をきたしていますか？",
+      "helper": "気分が良いかどうかではなく、これらにどれくらい影響しているか、もしあれば、です。"
+    },
+    "followUp": {
+      "durationHeading": "これはどれくらい続いていますか？",
+      "manageabilityLabel": "そして、それはどれくらい対処できると感じますか？"
+    },
+    "whatHelps": {
+      "heading": "今日、何が助けになりますか？",
+      "helper": "当てはまるものをいくつでも選んでください。",
+      "customPlaceholder": "他に助けになりそうなこと…"
+    },
+    "copingStep": {
+      "heading": "それについて何をしてきましたか？",
+      "customPlaceholder": "その他"
+    },
+    "skipLink": "これをスキップ",
+    "notFound": {
+      "heading": "このチェックインが見つかりませんでした",
+      "body": "リンクが古いか、別のチェックインのものかもしれません。何も失われていません — 新しく始めることができます。",
+      "startNew": "新しいチェックインを始める"
+    },
+    "patternNote": "最近、エネルギー不足と睡眠不足について何度か触れていますね — それらがどう関連しているか、注意しておく価値があります。",
+    "result": {
+      "whatWeHeard": "私たちが聞いたこと",
+      "oneMoment": "少々お待ちください…",
+      "whatWeNoticed": "気づいたこと",
+      "patternWorthNaming": "名付ける価値のあるパターン",
+      "validatedTitle": "検証済みのウェルビーイングチェック",
+      "validatedBody": "2週間ほど経ちました — WHO-5、短くて検証済みのウェルビーイング測定をしてみませんか？今日のチェックインとは別のものです。",
+      "takeWho5": "WHO-5を行う（5つの質問）",
+      "doingOkay": "今日はうまくやっています。チェックインを続けましょう。",
+      "shapingNextSteps": "次のステップを準備しています…",
+      "findingDifferent": "別のものを探しています…",
+      "whatMightHelpNext": "次に助けになりそうなこと",
+      "done": "完了",
+      "doItAgain": "もう一度やる",
+      "doneForTodayEyebrow": "今日は終わりです。",
+      "howDidThatFeel": "それはどんな感じでしたか？",
+      "notShiftingHeading": "状況が変わっていないようです",
+      "notShiftingBody": "いくつか試してみても、まだ同じか悪化していますね。すぐに手を差し伸べてくれるサポートを受ける価値があります — 危機ラインや信頼できる人に連絡することを検討してください。",
+      "seeSupportOptions": "サポートの選択肢を見る",
+      "talkToTheraAboutThis": "このことについてTheraと話す",
+      "viewMyWellbeing": "これがあなたの出発点です → 自分のウェルビーイングを見る",
+      "doneForTodayButton": "今日は終わり"
+    },
+    "noticedLabels": {
+      "overall": "全体的に",
+      "feelings": "気持ち",
+      "stress": "ストレス",
+      "energy": "エネルギー",
+      "sleep": "睡眠",
+      "manageability": "対処のしやすさ",
+      "goingOnFor": "続いている期間",
+      "onYourMind": "気になっていること",
+      "whatMightHelp": "助けになりそうなこと",
+      "energyLow": "低い",
+      "energyMedium": "普通",
+      "energyHigh": "高い",
+      "sleepPoor": "悪い",
+      "sleepOkay": "まあまあ",
+      "sleepWell": "良い"
+    },
+    "wellbeingScale": [
+      "本当に苦しい",
+      "苦しい",
+      "まあまあ",
+      "かなり良い",
+      "良い"
+    ],
+    "stressScale": [
+      "全くない",
+      "少し",
+      "中程度",
+      "高い",
+      "とても高い"
+    ],
+    "header": {
+      "closeCheckIn": "チェックインを閉じる",
+      "previousStep": "前のステップ"
+    },
+    "voice": {
+      "micUnsupported": "このブラウザでは録音は利用できません。",
+      "emptyRecording": "何も聞き取れませんでした。もう一度お試しください。",
+      "tooShort": "文字起こしするには短すぎました。タップして話し、また止めてください。",
+      "transcriptionFailed": "文字起こしできませんでした。もう一度試すか、入力してください。",
+      "permissionDenied": "マイクへのアクセスがブロックされました。マイクを許可するか、代わりに入力してください。",
+      "startRecording": "録音を開始",
+      "stopRecording": "録音を停止",
+      "transcribing": "文字起こし中…",
+      "recordingCaption": "録音中…終わったら四角をタップしてください"
+    },
+    "continueButton": "続ける"
+  }
 }
