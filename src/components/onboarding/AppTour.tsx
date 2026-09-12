@@ -393,7 +393,7 @@ export function AppTour() {
 
   return (
     <AnimatePresence>
-      {visible && (
+      {canShow && (
         <>
           <motion.div
             initial={{ opacity: 0 }}

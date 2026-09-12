@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } f
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { OVERLAY_PRIORITY, useOverlaySlot } from '@/lib/overlayQueue';
 
 type Answer = 'helping' | 'figuring_out' | 'instead_of_reaching_out';
 
@@ -56,7 +57,7 @@ export function Week4ReflectionModal() {
   };
 
   return (
-    <Dialog open={open} onOpenChange={(o) => { if (!o) close(); }}>
+    <Dialog open={canShow} onOpenChange={(o) => { if (!o) close(); }}>
       <DialogContent className="max-w-md">
         {answer !== 'instead_of_reaching_out' ? (
           <>
