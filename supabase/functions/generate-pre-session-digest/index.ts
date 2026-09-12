@@ -68,7 +68,7 @@ Deno.serve(async (req) => {
       const since = new Date(now.getTime() - 14 * 24 * 3600 * 1000).toISOString();
 
       const [profileRes, checkInsRes, themesRes, alertsRes] = await Promise.all([
-        supabase.from('profiles').select('nickname, life_experiences').eq('user_id', tc.client_user_id).maybeSingle(),
+        supabase.from('profiles').select('nickname, life_experiences').eq('id', tc.client_user_id).maybeSingle(),
         supabase.from('check_ins')
           .select('created_at, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, reflection_text, free_text')
           .eq('user_id', tc.client_user_id)

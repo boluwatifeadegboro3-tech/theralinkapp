@@ -55,16 +55,16 @@ export async function checkRateLimit(
     const now = new Date();
     const bucket = new Date(Math.floor(now.getTime() / (windowSeconds * 1000)) * windowSeconds * 1000);
 
-    // Atomic upsert+increment via RPC would be ideal; do it in two steps.
-    const { data: existing } = await client
-      .from("rate_limit")
-      .select("count")
-      .eq("key", key)
-      .eq("window_start", bucket.toISOString())
-      .maybeSingle();
+    // Atomic read-and-increment via RPC (INSERT .. ON CONFLICT DO UPDATE
+    // under a row lock) — a plain select-then-upsert would let concurrent
+    // requests all read the same stale count before any write landed.
+    const { data: newCount, error } = await client.rpc("increment_rate_limit", {
+      p_key: key,
+      p_window_start: bucket.toISOString(),
+    });
+    if (error) throw error;
 
-    const current = existing?.count ?? 0;
-    if (current >= max) {
+    if (newCount > max) {
       const retryAfter = Math.max(
         1,
         Math.ceil((bucket.getTime() + windowSeconds * 1000 - now.getTime()) / 1000),
@@ -72,12 +72,7 @@ export async function checkRateLimit(
       return { allowed: false, remaining: 0, retryAfter };
     }
 
-    await client.from("rate_limit").upsert(
-      { key, window_start: bucket.toISOString(), count: current + 1 },
-      { onConflict: "key,window_start" },
-    );
-
-    return { allowed: true, remaining: max - current - 1, retryAfter: 0 };
+    return { allowed: true, remaining: max - newCount, retryAfter: 0 };
   } catch (err) {
     // Fail open — never block legitimate traffic on infra errors.
     console.error("[rate-limit] error, failing open:", err);

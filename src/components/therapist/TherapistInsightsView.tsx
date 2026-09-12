@@ -217,23 +217,35 @@ function InsightRow({
     }
     const noteContent = `Thera noticed: ${title}\n\n${description}`.trim();
     const { error } = await supabase.from('therapist_session_notes').insert({
-      therapist_user_id: user.id,
-      client_user_id: clientUserId,
-      therapist_client_id: therapistClientId,
+      therapist_id: user.id,
+      client_id: clientUserId,
       note_type: 'observation',
-      content: noteContent,
+      note_content: noteContent,
     } as any);
     if (error) {
       toast({ title: 'Could not save note', description: error.message, variant: 'destructive' });
       return;
     }
-    await supabase.from('ai_insights').update({ acted_on: true }).eq('id', insight.id);
+    const { error: markError } = await supabase.rpc('therapist_update_client_insight', {
+      p_insight_id: insight.id,
+      p_acted_on: true,
+    });
+    if (markError) {
+      console.warn('Failed to mark insight acted_on', markError);
+    }
     toast({ title: 'Filed as a private note' });
     onChange();
   });
 
   const [dismiss, dismissing] = useAsyncAction(async () => {
-    await supabase.from('ai_insights').update({ dismissed: true }).eq('id', insight.id);
+    const { error } = await supabase.rpc('therapist_update_client_insight', {
+      p_insight_id: insight.id,
+      p_dismissed: true,
+    });
+    if (error) {
+      toast({ title: 'Could not dismiss', description: error.message, variant: 'destructive' });
+      return;
+    }
     onChange();
   });
 

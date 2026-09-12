@@ -181,6 +181,29 @@ export default function Profile() {
     return () => clearTimeout(t);
   }, [nickname, user, profile, toast, refreshProfile]);
 
+  // Autosave country/timezone — like nickname, there is no Save button on
+  // this page for client settings; these previously only ever wrote via the
+  // now-unused handleSave, so edits here looked applied but were never
+  // persisted, including the timezone used to route crisis resources.
+  useEffect(() => {
+    if (!user || !profile) return;
+    const profileCountry = profile.country || '';
+    const profileTimezone = profile.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (profileCountry === country && profileTimezone === timezone) return;
+    const t = setTimeout(async () => {
+      const { error } = await supabase
+        .from('profiles')
+        .update({ country, timezone })
+        .eq('id', user.id);
+      if (error) {
+        toast({ title: 'Could not save location', description: error.message, variant: 'destructive' });
+      } else {
+        refreshProfile();
+      }
+    }, 600);
+    return () => clearTimeout(t);
+  }, [country, timezone, user, profile, toast, refreshProfile]);
+
   useEffect(() => {
     const fetchPreferences = async () => {
       if (!user) return;

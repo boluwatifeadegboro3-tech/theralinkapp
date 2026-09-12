@@ -110,7 +110,7 @@ export function UrgeSurfingTimer() {
     if (!user) return;
     setSaving(true);
     try {
-      await supabase.from('user_tool_entries').insert({
+      const { error } = await supabase.from('user_tool_entries').insert({
         user_id: user.id,
         tool_type: 'urge_surfing',
         entry_data: {
@@ -121,6 +121,7 @@ export function UrgeSurfingTimer() {
           reduction: preIntensity - postIntensity,
         },
       });
+      if (error) throw error;
       toast.success('Session saved. well done');
       setPhase('saved');
     } catch {

@@ -100,12 +100,15 @@ export const TherapistAssignmentsCard = ({ userId }: TherapistAssignmentsCardPro
     }
   };
 
-  const getStartPath = (type: string): string | null => {
-    switch (type) {
+  const getStartPath = (assignment: { assignment_type: string; instructions: string | null }): string | null => {
+    switch (assignment.assignment_type) {
       case 'track': return '/tracks';
       case 'module': return '/tracks';
-      case 'skill': return '/skills';
-      case 'journal_prompt': return '/journal';
+      case 'skill': return '/skill-library';
+      case 'journal_prompt':
+        return assignment.instructions
+          ? `/journal/new?prompt=${encodeURIComponent(assignment.instructions)}`
+          : '/journal/new';
       default: return null;
     }
   };
@@ -172,12 +175,12 @@ export const TherapistAssignmentsCard = ({ userId }: TherapistAssignmentsCardPro
                 </div>
               </div>
               <div className="flex items-center gap-2 shrink-0">
-                {getStartPath(assignment.assignment_type) && (
+                {getStartPath(assignment) && (
                   <Button
                     size="sm"
                     variant="soft"
                     className="h-8 px-3 text-xs gap-1"
-                    onClick={() => navigate(getStartPath(assignment.assignment_type)!)}
+                    onClick={() => navigate(getStartPath(assignment)!)}
                   >
                     <ExternalLink className="h-3 w-3" />
                     Start

@@ -55,6 +55,7 @@ export function TherapistWorkspace({ activeClients, onNavigate }: TherapistWorks
   const { toast } = useToast();
   const { t } = useTranslation('therapist');
   const [selectedClientId, setSelectedClientId] = useState<string>(activeClients[0]?.client_user_id || '');
+  const [notesRefreshTrigger, setNotesRefreshTrigger] = useState(0);
   const [selectedTCId, setSelectedTCId] = useState<string>(activeClients[0]?.therapistClientId || '');
   const [workspace, setWorkspace] = useState<WorkspaceData>({ goals: [], milestones: [], observations: '' });
   const [newGoal, setNewGoal] = useState('');
@@ -371,8 +372,16 @@ export function TherapistWorkspace({ activeClients, onNavigate }: TherapistWorks
       {/* Session Notes */}
       {activeTab === 'clinical' && selectedClientId && user && (
         <div className="space-y-4">
-          <SessionNotesEditor therapistId={user.id} clientId={selectedClientId} />
-          <SessionNotesHistory therapistId={user.id} clientId={selectedClientId} />
+          <SessionNotesEditor
+            therapistId={user.id}
+            clientId={selectedClientId}
+            onSave={() => setNotesRefreshTrigger((n) => n + 1)}
+          />
+          <SessionNotesHistory
+            therapistId={user.id}
+            clientId={selectedClientId}
+            refreshTrigger={notesRefreshTrigger}
+          />
         </div>
       )}
 

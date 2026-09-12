@@ -98,21 +98,6 @@ serve(async (req) => {
       );
     }
 
-    // Check if user was already referred
-    const { data: existingReferral } = await supabase
-      .from('referrals')
-      .select('id')
-      .eq('referred_id', referredUserId)
-      .single();
-
-    if (existingReferral) {
-      logStep('User already referred', { referredUserId });
-      return new Response(
-        JSON.stringify({ error: 'User has already been referred' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
-
     // Check referrer's total bonus days (cap at 90)
     const { data: existingRewards } = await supabase
       .from('referral_rewards')
@@ -144,6 +129,15 @@ serve(async (req) => {
       });
 
     if (referralInsertError) {
+      // Unique-violation on the partial index over referred_id means someone
+      // else's concurrent request already claimed this referral first.
+      if (referralInsertError.code === '23505') {
+        logStep('User already referred (race)', { referredUserId });
+        return new Response(
+          JSON.stringify({ error: 'User has already been referred' }),
+          { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        );
+      }
       logStep('Failed to create referral', { error: referralInsertError });
       throw referralInsertError;
     }

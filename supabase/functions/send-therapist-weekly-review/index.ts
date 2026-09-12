@@ -54,10 +54,9 @@ Deno.serve(async (req) => {
       // Profile + email
       const { data: tProfile } = await supabase
         .from('profiles')
-        .select('nickname, email_unsubscribed')
-        .eq('user_id', therapistId)
+        .select('nickname')
+        .eq('id', therapistId)
         .maybeSingle();
-      if ((tProfile as any)?.email_unsubscribed) continue;
 
       const { data: { user: authUser } } = await supabase.auth.admin.getUserById(therapistId);
       const email = authUser?.email;
@@ -91,7 +90,7 @@ Deno.serve(async (req) => {
         const [{ data: cIns }, { data: alerts }, { data: cProf }] = await Promise.all([
           supabase.from('check_ins').select('mood_int').eq('user_id', cid).gte('created_at', since),
           supabase.from('safeguarding_alerts').select('id').eq('client_user_id', cid).gte('created_at', since),
-          supabase.from('profiles').select('nickname').eq('user_id', cid).maybeSingle(),
+          supabase.from('profiles').select('nickname').eq('id', cid).maybeSingle(),
         ]);
         const moods = (cIns || []).map((r: any) => r.mood_int).filter((n: any) => typeof n === 'number');
         const avg = moods.length ? moods.reduce((s: number, n: number) => s + n, 0) / moods.length : null;

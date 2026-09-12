@@ -116,11 +116,12 @@ export function FocusBlockScheduler() {
         focus_rating: focusRating,
         completed_output: completed,
       };
-      await supabase.from('user_tool_entries').insert({
+      const { error } = await supabase.from('user_tool_entries').insert({
         user_id: user.id,
         tool_type: 'focus_block',
         entry_data: entryData as unknown as import('@/integrations/supabase/types').Json,
       });
+      if (error) throw error;
       toast.success('Focus block saved');
       // Reset
       setPhase('setup');

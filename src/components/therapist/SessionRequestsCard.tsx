@@ -259,11 +259,24 @@ export function SessionRequestsCard() {
   const respondClientSession = async (row: Row, action: 'confirmed' | 'declined') => {
     if (!user) return;
     setBusy(row.id);
-    const { error } = await (supabase as any).from('session_requests')
-      .update({ status: action }).eq('id', row.raw.id);
+    // Gate on the request still being pending and read back which rows were
+    // actually changed: a double-click, retry, or a second open tab racing
+    // this same call would otherwise both pass and each book their own
+    // video session for the one request.
+    const { data: updated, error } = await (supabase as any).from('session_requests')
+      .update({ status: action })
+      .eq('id', row.raw.id)
+      .eq('status', 'pending')
+      .select('id');
     if (error) {
       setBusy(null);
       toast({ title: 'Error', description: 'Could not update request.', variant: 'destructive' });
+      return;
+    }
+    if (!updated || updated.length === 0) {
+      setBusy(null);
+      toast({ title: 'Already handled', description: 'This request was already responded to.' });
+      load();
       return;
     }
 

@@ -36,6 +36,7 @@ export function InviteCodeRedeemer({
   helper = 'Your therapist can share an invite link or short code from inside their Theralink account.',
   onConnected,
   onSkip,
+  onCodeChange,
   skipLabel = 'Skip for now',
   className,
   autoFocus = false,
@@ -44,6 +45,8 @@ export function InviteCodeRedeemer({
   helper?: string;
   onConnected?: (therapistName: string | null) => void;
   onSkip?: () => void;
+  /** Reports the live-typed value so a parent step can tell "empty" from "typed but not yet submitted." */
+  onCodeChange?: (code: string) => void;
   skipLabel?: string;
   className?: string;
   autoFocus?: boolean;
@@ -80,6 +83,7 @@ export function InviteCodeRedeemer({
   const tryAgain = () => {
     setError(null);
     setCode('');
+    onCodeChange?.('');
     inputRef.current?.focus();
   };
 
@@ -111,6 +115,7 @@ export function InviteCodeRedeemer({
           autoFocus={autoFocus}
           onChange={(e) => {
             setCode(e.target.value);
+            onCodeChange?.(e.target.value);
             if (error) setError(null);
           }}
           onKeyDown={(e) => {

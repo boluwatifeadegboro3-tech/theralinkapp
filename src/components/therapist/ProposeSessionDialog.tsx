@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { format } from 'date-fns';
+import { format, startOfDay } from 'date-fns';
 import { Calendar as CalendarIcon, Clock, MessageSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -75,7 +75,7 @@ function SlotPicker({ slot, onChange, label, required }: {
               mode="single"
               selected={slot.date}
               onSelect={(d) => onChange({ ...slot, date: d })}
-              disabled={(d) => d < new Date()}
+              disabled={(d) => d < startOfDay(new Date())}
               initialFocus
               className={cn('p-3 pointer-events-auto')}
             />

@@ -42,13 +42,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [userRole, setUserRole] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
+  // Tracks whose profile is currently "current" so a slow fetchProfile that
+  // resolves after logout (or after a different user has signed in on the
+  // same tab) can't repopulate state with the wrong person's data.
+  const currentUserIdRef = useRef<string | null>(null);
+
   const fetchProfile = async (userId: string) => {
     const { data: profileData } = await supabase
       .from('profiles')
       .select('*')
       .eq('id', userId)
       .single();
-    
+
+    if (currentUserIdRef.current !== userId) return;
     if (profileData) {
       setProfile(profileData as Profile);
     }
@@ -58,7 +64,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .select('role')
       .eq('user_id', userId)
       .single();
-    
+
+    if (currentUserIdRef.current !== userId) return;
     setUserRole(roleData?.role ?? 'client');
 
     // Load language preference from user_preferences
@@ -67,7 +74,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .select('language')
       .eq('user_id', userId)
       .maybeSingle();
-    
+
+    if (currentUserIdRef.current !== userId) return;
     if (prefsData?.language && prefsData.language !== i18n.language) {
       i18n.changeLanguage(prefsData.language);
     }
@@ -89,6 +97,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         if (!isMounted) return;
         setSession(session);
         setUser(session?.user ?? null);
+        currentUserIdRef.current = session?.user?.id ?? null;
 
         if (session?.user) {
           // Background refresh — loading is already false at this point
@@ -122,7 +131,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!isMounted) return;
       setSession(session);
       setUser(session?.user ?? null);
-      
+      currentUserIdRef.current = session?.user?.id ?? null;
+
       if (session?.user) {
         await fetchProfile(session.user.id);
         // Track user activity for re-engagement emails (fire and forget)
