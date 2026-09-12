@@ -12,6 +12,8 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter,
 } from '@/components/ui/dialog';
 import { Link } from 'react-router-dom';
+import { useCrisisCountry } from '@/hooks/useCrisisCountry';
+import { findCrisisCountry } from '@/config/crisisResources';
 
 function formatDateSeparator(date: Date): string {
   if (isToday(date)) return 'Today';
