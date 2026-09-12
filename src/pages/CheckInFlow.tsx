@@ -13,6 +13,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useClinicalAssessments } from '@/hooks/useClinicalAssessments';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { buildNextStepsPlan, type NextStepsPlan, type NextStep } from '@/lib/checkin/nextSteps';
@@ -504,6 +505,9 @@ export default function CheckInFlow() {
   const [reflection, setReflection] = useState<string>('');
   const [reflectionLoading, setReflectionLoading] = useState(false);
   const [savedRowId, setSavedRowId] = useState<string | null>(null);
+  const [patternNote, setPatternNote] = useState<string | null>(null);
+  const { isDueForAssessment, loading: assessmentsLoading } = useClinicalAssessments();
+  const who5Due = !assessmentsLoading && isDueForAssessment('who5', 2);
   // True when a ?resume=<id> link points at a check-in that no longer
   // exists or isn't ours — shows an explicit way out instead of a blank Step 5.
   const [resumeNotFound, setResumeNotFound] = useState(false);
@@ -889,6 +893,29 @@ export default function CheckInFlow() {
 
 
 
+  // Repeated-pattern detection (adaptive engine, section 3.2): deterministic
+  // only — counts recent core_wellbeing dimension rows, never an LLM call.
+  // The AI's job is phrasing one follow-up question well; deciding whether
+  // a pattern exists at all stays a plain count against a threshold.
+  useEffect(() => {
+    if (!savedRowId || !user) return;
+    (async () => {
+      const { data } = await supabase
+        .from('check_in_dimensions')
+        .select('data, created_at')
+        .eq('user_id', user.id)
+        .eq('category', 'core_wellbeing')
+        .order('created_at', { ascending: false })
+        .limit(5);
+      const rows = (data ?? []) as { data: { energy?: number | null; sleep?: number | null } }[];
+      if (rows.length < 3) return;
+      const lowBoth = rows.filter((r) => (r.data?.energy ?? 99) <= 2 && (r.data?.sleep ?? 99) <= 2).length;
+      if (lowBoth >= 3) {
+        setPatternNote("You've mentioned low energy and poor sleep several times recently — worth keeping an eye on how they're connected for you.");
+      }
+    })();
+  }, [savedRowId, user]);
+
   const generateReflection = async (rowId: string | null) => {
     setReflectionLoading(true);
     // The reflection screen waits on this call before feeling "done" — never
@@ -1237,6 +1264,9 @@ export default function CheckInFlow() {
                   loadingAlternatives={loadingAlternatives}
                   showCrisis={sameWorseCount >= 3}
                   onGetHelp={() => navigate('/get-help')}
+                  patternNote={patternNote}
+                  who5Due={who5Due}
+                  onOfferWho5={() => navigate('/assessment/who5?from=checkin')}
 
 
                   onPickStep={(step) => {
@@ -2105,7 +2135,7 @@ function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
 }
 
 // --- Step 5 --------------------------------------------------------------
-function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis, onGetHelp }: {
+function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis, onGetHelp, patternNote, who5Due, onOfferWho5 }: {
   reflection: string;
   loading: boolean;
   plan: NextStepsPlan | null;
@@ -2122,6 +2152,13 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
   loadingAlternatives?: boolean;
   showCrisis?: boolean;
   onGetHelp?: () => void;
+  /** Repeated-pattern detection (category 3.2 of the adaptive engine) — a
+   * plain-language note when the same signal has shown up several times
+   * recently. Never forces anything; onOfferWho5 is a separate, optional
+   * offer for the same moment. */
+  patternNote?: string | null;
+  who5Due?: boolean;
+  onOfferWho5?: () => void;
 }) {
 
   return (
@@ -2159,6 +2196,30 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {patternNote && (
+        <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
+          <p className="eyebrow mb-2" style={{ color: FOREST }}>A pattern worth naming</p>
+          <p className="text-[13.5px]" style={{ color: INK }}>{patternNote}</p>
+        </div>
+      )}
+
+      {who5Due && onOfferWho5 && (
+        <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
+          <p className="eyebrow mb-2" style={{ color: FOREST }}>A validated wellbeing check</p>
+          <p className="text-[13.5px] mb-3" style={{ color: INK }}>
+            It's been a couple of weeks — want to do the WHO-5, a short, validated wellbeing measure? It's separate from today's check-in.
+          </p>
+          <button
+            type="button"
+            onClick={onOfferWho5}
+            className="text-[13px] font-medium underline"
+            style={{ color: FOREST }}
+          >
+            Take the WHO-5 (5 questions)
+          </button>
         </div>
       )}
 
