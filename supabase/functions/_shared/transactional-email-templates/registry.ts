@@ -23,6 +23,11 @@ import { template as therapistNewSessionRequest } from './therapist-new-session-
 import { template as therapistNewConnectionRequest } from './therapist-new-connection-request.tsx'
 import { template as clientSessionRequestAccepted } from './client-session-request-accepted.tsx'
 import { template as clientSessionRequestDeclined } from './client-session-request-declined.tsx'
+import { template as therapistExistingClientSessionRequest } from './therapist-existing-client-session-request.tsx'
+import { template as clientExistingSessionRequestAccepted } from './client-existing-session-request-accepted.tsx'
+import { template as clientExistingSessionRequestDeclined } from './client-existing-session-request-declined.tsx'
+import { template as clientConnectionRequestAccepted } from './client-connection-request-accepted.tsx'
+import { template as clientConnectionRequestDeclined } from './client-connection-request-declined.tsx'
 import { template as externalClientInvite } from './external-client-invite.tsx'
 import { template as therapistClientInvite } from './therapist-client-invite.tsx'
 import { template as clientInvitesTherapist } from './client-invites-therapist.tsx'
@@ -45,6 +50,11 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'therapist-new-connection-request': therapistNewConnectionRequest,
   'client-session-request-accepted': clientSessionRequestAccepted,
   'client-session-request-declined': clientSessionRequestDeclined,
+  'therapist-existing-client-session-request': therapistExistingClientSessionRequest,
+  'client-existing-session-request-accepted': clientExistingSessionRequestAccepted,
+  'client-existing-session-request-declined': clientExistingSessionRequestDeclined,
+  'client-connection-request-accepted': clientConnectionRequestAccepted,
+  'client-connection-request-declined': clientConnectionRequestDeclined,
   'external-client-invite': externalClientInvite,
   'therapist-client-invite': therapistClientInvite,
   'client-invites-therapist': clientInvitesTherapist,

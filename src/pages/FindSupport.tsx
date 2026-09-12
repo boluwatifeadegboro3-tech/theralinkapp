@@ -51,13 +51,13 @@ const requestSchema = z.object({
   preferred_times: z.string().trim().max(300).optional().or(z.literal('')),
 });
 
-const FOREST = '#3a5a4a';
-const FOREST_DEEP = '#2d4a3a';
-const SAGE = '#a8c0a0';
+const FOREST = 'hsl(var(--forest-soft))';
+const FOREST_DEEP = 'hsl(var(--forest))';
+const SAGE = 'hsl(var(--sage-soft))';
 const CREAM = 'hsl(var(--cream))';
-const SAGE_PALE = '#e8efe8';
-const INK = '#2d2d2d';
-const INK_SOFT = '#5a5a5a';
+const SAGE_PALE = 'hsl(var(--sage-pale))';
+const INK = 'hsl(var(--ink))';
+const INK_SOFT = 'hsl(var(--ink-soft))';
 
 function Initials({ name }: { name: string }) {
   const initial = (name || '?').trim().charAt(0).toUpperCase();

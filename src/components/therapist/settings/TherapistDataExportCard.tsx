@@ -26,7 +26,7 @@ export function TherapistDataExportCard() {
         grab('therapist_session_notes', 'therapist_user_id'),
         grab('therapist_client_video_sessions', 'therapist_user_id'),
         grab('therapist_availability_slots', 'therapist_user_id'),
-        grab('therapist_subscriptions', 'user_id').maybeSingle(),
+        grab('therapist_subscriptions', 'therapist_id').maybeSingle(),
       ]);
 
       const doc = new jsPDF({ unit: 'mm', format: 'a4' });

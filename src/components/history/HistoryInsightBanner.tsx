@@ -10,7 +10,7 @@ interface Props {
   actionIcon?: ReactNode;
 }
 
-const FOREST = '#2d4a3e';
+const FOREST = 'hsl(var(--forest))';
 const BORDER = '#e3ddce';
 
 export function HistoryInsightBanner({ icon, title, subtitle, actionLabel, actionTo, actionIcon }: Props) {

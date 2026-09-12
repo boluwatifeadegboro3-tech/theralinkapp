@@ -158,6 +158,7 @@ export function QuickCheckInCard() {
         .from('check_ins')
         .select('id, mood_int, feeling_tags, created_at')
         .eq('user_id', user.id)
+        .eq('entry_type', 'check_in')
         .gte('created_at', start.toISOString())
         .order('created_at', { ascending: false })
         .limit(1)

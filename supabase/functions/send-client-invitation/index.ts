@@ -83,10 +83,10 @@ Deno.serve(async (req) => {
     if (!resendInvitationId) {
       const { data: sub } = await admin
         .from('therapist_subscriptions')
-        .select('plan, client_limit, status')
-        .eq('user_id', user.id)
+        .select('tier, client_limit, status')
+        .eq('therapist_id', user.id)
         .maybeSingle()
-      const plan = ((sub as any)?.plan as string) || 'free'
+      const plan = ((sub as any)?.tier as string) || 'free'
       const rawLimit =
         typeof (sub as any)?.client_limit === 'number'
           ? (sub as any).client_limit

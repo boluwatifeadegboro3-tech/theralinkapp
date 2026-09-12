@@ -116,7 +116,7 @@ export function OrgWellnessDashboard({ analytics, memberCount, organizationName 
           <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mx-auto mb-4">
             <BarChart3 className="h-8 w-8 text-muted-foreground" />
           </div>
-          <h3 className="font-semibold text-lg mb-2">Wellness insights coming soon</h3>
+          <h3 className="font-semibold text-lg mb-2">Not enough members yet for team insights</h3>
           <p className="text-muted-foreground text-sm max-w-sm mx-auto">
             Analytics become available once your team reaches 5 active members with check in data to ensure privacy.
           </p>

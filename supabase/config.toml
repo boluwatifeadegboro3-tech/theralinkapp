@@ -77,6 +77,8 @@ project_id = "wkhdtaxhbsfuwvyofesz"
     verify_jwt = false
   [functions.spiral-support]
     verify_jwt = false
+  [functions.stripe-webhook]
+    verify_jwt = false
   [functions.support-chat]
     verify_jwt = false
   [functions.text-to-speech]
@@ -92,6 +94,12 @@ project_id = "wkhdtaxhbsfuwvyofesz"
   [functions.notify-therapist-session-request]
     verify_jwt = false
   [functions.respond-session-request]
+    verify_jwt = false
+  [functions.notify-therapist-of-session-request]
+    verify_jwt = false
+  [functions.notify-client-of-session-response]
+    verify_jwt = false
+  [functions.notify-client-of-connection-response]
     verify_jwt = false
 
   [functions.send-external-client-invite]

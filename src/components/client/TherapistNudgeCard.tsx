@@ -9,10 +9,10 @@ interface Nudge {
   therapist_name: string | null;
 }
 
-const CREAM = '#f0ede6';
-const CREAM_BORDER = '#ddd8ce';
-const FOREST = '#2d4a3e';
-const MUTED = '#8a8a7a';
+const CREAM = 'hsl(var(--card))';
+const CREAM_BORDER = 'hsl(var(--card-border))';
+const FOREST = 'hsl(var(--forest))';
+const MUTED = 'hsl(var(--ink-muted))';
 
 /**
  * A calm inline note from the client's therapist. Never styled as an alert.

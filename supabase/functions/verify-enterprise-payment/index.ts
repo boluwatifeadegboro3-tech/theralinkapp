@@ -113,7 +113,10 @@ serve(async (req) => {
     if (orgError) throw new Error(`Failed to create organization: ${orgError.message}`);
     logStep("Organization created", { organizationId: org.id });
 
-    // Add user as admin member
+    // Add user as admin member. A partial unique index on
+    // (user_id) WHERE role='admin' makes this the atomicity boundary: a
+    // concurrent duplicate call (double-tap, reloaded success page) will
+    // fail here with a unique violation instead of creating a second org.
     const { error: memberError } = await supabaseAdmin
       .from("organization_members")
       .insert({
@@ -122,7 +125,27 @@ serve(async (req) => {
         role: "admin",
       });
 
-    if (memberError) throw new Error(`Failed to add admin member: ${memberError.message}`);
+    if (memberError) {
+      if (memberError.code === "23505") {
+        logStep("Concurrent request already created an org for this user; cleaning up duplicate", { orphanedOrgId: org.id });
+        await supabaseAdmin.from("organizations").delete().eq("id", org.id);
+        const { data: winner } = await supabaseAdmin
+          .from("organization_members")
+          .select("organization_id")
+          .eq("user_id", user.id)
+          .eq("role", "admin")
+          .single();
+        return new Response(JSON.stringify({
+          success: true,
+          organizationId: winner?.organization_id,
+          message: "Organization already exists",
+        }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 200,
+        });
+      }
+      throw new Error(`Failed to add admin member: ${memberError.message}`);
+    }
     logStep("Admin member added");
 
     // Update user profile with organization

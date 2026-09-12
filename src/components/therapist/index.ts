@@ -1,5 +1,4 @@
 export { TherapistConnectionBanner } from './TherapistConnectionBanner';
-export { TherapistAssignmentsCard } from './TherapistAssignmentsCard';
 export { SessionNotesEditor } from './SessionNotesEditor';
 export { SessionNotesHistory } from './SessionNotesHistory';
 export { ClientEngagementScore } from './ClientEngagementScore';
@@ -36,7 +35,6 @@ export { ClientDetailSheet } from './ClientDetailSheet';
 export { TherapistWorkspace } from './TherapistWorkspace';
 export { ProposeSessionDialog } from './ProposeSessionDialog';
 export { SessionSlotPicker } from './SessionSlotPicker';
-export { TherapistOnboardingTour } from './TherapistOnboardingTour';
 export { ClientTriageList } from './ClientTriageList';
 export { ClientPatternDetection } from './ClientPatternDetection';
 export { ClientListTable } from './ClientListTable';

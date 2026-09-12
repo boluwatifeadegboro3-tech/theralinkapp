@@ -7,7 +7,7 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useSmartBack } from '@/hooks/useSmartBack';
-import { EntryDetailDialog, type JournalEntryRow } from '@/components/journal';
+import { type JournalEntryRow } from '@/components/journal';
 import { JournalCard } from '@/components/history/JournalCard';
 import { CheckinCard } from '@/components/history/CheckinCard';
 
@@ -40,9 +40,9 @@ function categoryFor(r: Row): Exclude<Filter, 'all'> {
 
 const CREAM = 'hsl(var(--cream))';
 const SOFT_BORDER = 'rgba(74,124,106,0.18)';
-const INK = '#1e1e18';
-const INK_SOFT = '#5a5648';
-const MUTED = '#9e9889';
+const INK = 'hsl(var(--ink))';
+const INK_SOFT = 'hsl(var(--ink-soft))';
+const MUTED = 'hsl(var(--ink-muted))';
 const FOREST = 'hsl(var(--forest))';
 const SAGE = 'hsl(var(--sage))';
 
@@ -97,7 +97,6 @@ export default function History() {
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
   const [visibleCount, setVisibleCount] = useState(INITIAL_PAGE);
-  const [selected, setSelected] = useState<JournalEntryRow | null>(null);
   // Older than the initial DB_FETCH_BATCH rows previously had no way to be
   // reached at all — "View all entries" only paged through what was already
   // in memory. hasMoreInDb tracks whether the last fetch filled a full
@@ -395,14 +394,6 @@ export default function History() {
           </>
         )}
       </main>
-
-      <EntryDetailDialog
-        entry={selected}
-        open={!!selected}
-        isCheckin={selected ? (rows.find((r) => r.id === selected.id)?.entry_type !== 'journal') : false}
-        onOpenChange={(o) => !o && setSelected(null)}
-        onDeleted={(id) => setRows((prev) => prev.filter((r) => r.id !== id))}
-      />
 
       <MobileBottomNav />
     </div>

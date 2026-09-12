@@ -63,6 +63,7 @@ export function UrgeSurfingTimer() {
   const [urgeDescription, setUrgeDescription] = useState('');
   const [preIntensity, setPreIntensity] = useState(6);
   const [postIntensity, setPostIntensity] = useState(6);
+  const [postIntensityTouched, setPostIntensityTouched] = useState(false);
   const [running, setRunning] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [currentPromptIndex, setCurrentPromptIndex] = useState(0);
@@ -77,6 +78,8 @@ export function UrgeSurfingTimer() {
           const next = e + 1;
           if (next >= TOTAL_SECONDS) {
             setRunning(false);
+            setPostIntensity(preIntensity);
+            setPostIntensityTouched(false);
             setPhase('post-rate');
             return TOTAL_SECONDS;
           }
@@ -91,7 +94,7 @@ export function UrgeSurfingTimer() {
       }, 1000);
     }
     return () => { if (intervalRef.current) clearInterval(intervalRef.current); };
-  }, [running, currentPromptIndex]);
+  }, [running, currentPromptIndex, preIntensity]);
 
   const startSurfing = () => {
     setElapsed(0);
@@ -103,6 +106,8 @@ export function UrgeSurfingTimer() {
 
   const endEarly = () => {
     setRunning(false);
+    setPostIntensity(preIntensity);
+    setPostIntensityTouched(false);
     setPhase('post-rate');
   };
 
@@ -136,6 +141,7 @@ export function UrgeSurfingTimer() {
     setUrgeDescription('');
     setPreIntensity(6);
     setPostIntensity(6);
+    setPostIntensityTouched(false);
     setElapsed(0);
   };
 
@@ -178,10 +184,20 @@ export function UrgeSurfingTimer() {
             <div className="flex justify-between text-sm text-muted-foreground">
               <span>0. Gone</span><span>10. Overwhelming</span>
             </div>
-            <Slider value={[postIntensity]} onValueChange={([v]) => setPostIntensity(v)} min={0} max={10} step={1} className="py-2" />
+            <Slider
+              value={[postIntensity]}
+              onValueChange={([v]) => { setPostIntensity(v); setPostIntensityTouched(true); }}
+              min={0}
+              max={10}
+              step={1}
+              className="py-2"
+            />
             <div className="text-center text-3xl font-bold text-foreground">{postIntensity}</div>
+            {!postIntensityTouched && (
+              <p className="text-xs text-center text-muted-foreground">Move the slider to rate how it feels now.</p>
+            )}
           </div>
-          <Button onClick={handleSave} disabled={saving} className="w-full">
+          <Button onClick={handleSave} disabled={saving || !postIntensityTouched} className="w-full">
             {saving ? 'Saving…' : 'Save & finish'}
           </Button>
         </CardContent>

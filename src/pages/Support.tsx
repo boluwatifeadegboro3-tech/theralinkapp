@@ -16,11 +16,11 @@ import { useWellbeingAreas, type AreaKey } from '@/hooks/useWellbeingAreas';
 import { useActiveGoal, goalAreaLabel } from '@/hooks/useWellbeingGoal';
 import { useLinkedTherapist } from '@/hooks/useLinkedTherapist';
 
-const INK = '#1a1a14';
-const INK_SOFT = '#5a564e';
-const MUTED = '#9e9889';
-const BG = '#faf8f3';
-const CARD = { background: '#fff', border: '1px solid #ece9e0' };
+const INK = 'hsl(var(--ink))';
+const INK_SOFT = 'hsl(var(--ink-soft))';
+const MUTED = 'hsl(var(--ink-muted))';
+const BG = 'hsl(var(--cream))';
+const CARD = { background: 'hsl(var(--card))', border: '1px solid hsl(var(--card-border))' };
 
 interface SelfRoute {
   key: string;

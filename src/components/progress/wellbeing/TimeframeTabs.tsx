@@ -1,8 +1,8 @@
 import { TIMEFRAMES, timeframeMeta, type Timeframe } from '@/hooks/useWellbeingAreas';
 
-const FOREST = '#2d6a4e';
-const INK_SOFT = '#5a564e';
-const MUTED = '#9e9889';
+const FOREST = 'hsl(var(--forest))';
+const INK_SOFT = 'hsl(var(--ink-soft))';
+const MUTED = 'hsl(var(--ink-muted))';
 
 /** 7 days / 30 days / 90 days / 6 months — each with its own job. */
 export function TimeframeTabs({

@@ -17,13 +17,13 @@ import { UKDirectoriesSection } from '@/components/findSupport/UKDirectoriesSect
 import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 
 // Match Find Support palette so both surfaces feel like one product.
-const FOREST = '#3a5a4a';
-const FOREST_DEEP = '#2d4a3a';
-const SAGE = '#a8c0a0';
+const FOREST = 'hsl(var(--forest-soft))';
+const FOREST_DEEP = 'hsl(var(--forest))';
+const SAGE = 'hsl(var(--sage-soft))';
 const CREAM = 'hsl(var(--cream))';
-const SAGE_PALE = '#e8efe8';
-const INK = '#2d2d2d';
-const INK_SOFT = '#5a5a5a';
+const SAGE_PALE = 'hsl(var(--sage-pale))';
+const INK = 'hsl(var(--ink))';
+const INK_SOFT = 'hsl(var(--ink-soft))';
 
 const AVATAR_COLORS = ['#7ec8a4', '#a4b8c4', '#c4a4b8', '#c4b8a4', '#a4c4b0', '#b8a4c4'];
 function avatarColorFor(id: string) {

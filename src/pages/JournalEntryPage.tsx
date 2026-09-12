@@ -7,7 +7,8 @@ import { useSmartBack } from '@/hooks/useSmartBack';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { cleanAiText } from '@/lib/text/cleanAiText';
-import { visibleTags } from '@/lib/checkin/tagLabels';
+import { visibleTags, needSlugLabel, functioningAreaLabel, functioningScoreLabel, copingActionLabel } from '@/lib/checkin/tagLabels';
+import { describeFocusAreas } from '@/lib/lifeExperiences';
 import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import {
@@ -22,10 +23,10 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 
-const CREAM = '#f4f1ea';
+const CREAM = 'hsl(var(--cream))';
 const BORDER = '#e8e3d8';
-const INK = '#1e1e18';
-const MUTED = '#9e9889';
+const INK = 'hsl(var(--ink))';
+const MUTED = 'hsl(var(--ink-muted))';
 
 interface Row {
   id: string;
@@ -39,7 +40,23 @@ interface Row {
   free_text?: string | null;
   feeling_tags?: string[] | null;
   mode?: string | null;
+  body_zones?: string[] | null;
+  needs_help_now?: string[] | null;
 }
+
+interface Dimension {
+  category: string;
+  data: Record<string, any>;
+}
+
+const BODY_ZONE_LABELS: Record<string, string> = {
+  head: 'Head',
+  throat_chest: 'Throat / chest',
+  stomach: 'Stomach',
+  shoulders: 'Shoulders / upper back',
+  hands: 'Hands',
+  legs: 'Legs / feet',
+};
 
 /** Full-page, notepad-style reading view for a single journal entry. */
 export default function JournalEntryPage() {
@@ -50,6 +67,7 @@ export default function JournalEntryPage() {
   const { goBack } = useSmartBack('/journal');
   const { toast } = useToast();
   const [entry, setEntry] = useState<Row | null>(null);
+  const [dimensions, setDimensions] = useState<Dimension[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -60,16 +78,39 @@ export default function JournalEntryPage() {
     if (!user || !id) return;
     (async () => {
       setLoading(true);
-      const { data } = await supabase
-        .from('check_ins')
-        .select('*')
-        .eq('id', id)
-        .eq('user_id', user.id)
-        .maybeSingle();
+      const [{ data }, { data: dims }] = await Promise.all([
+        supabase
+          .from('check_ins')
+          .select('*')
+          .eq('id', id)
+          .eq('user_id', user.id)
+          .maybeSingle(),
+        supabase
+          .from('check_in_dimensions')
+          .select('category, data')
+          .eq('check_in_id', id)
+          .eq('user_id', user.id),
+      ]);
       setEntry((data as Row) ?? null);
+      setDimensions((dims as Dimension[]) ?? []);
       setLoading(false);
     })();
   }, [user, id]);
+
+  const dimensionFor = (category: string) => dimensions.find((d) => d.category === category)?.data;
+  const lifeContext = dimensionFor('life_context');
+  const functioning = dimensionFor('functioning');
+  const coping = dimensionFor('coping_behaviour');
+  const adaptiveAnswers = dimensions.filter((d) => d.category !== 'life_context' && d.category !== 'functioning' && d.category !== 'coping_behaviour' && d.category !== 'core_wellbeing' && d.category !== 'emotional_state' && d.category !== 'physical');
+
+  const bodyZoneLabels = (entry?.body_zones || []).map((z) => BODY_ZONE_LABELS[z] || z.replace(/_/g, ' '));
+  const needsHelpLabels = (entry?.needs_help_now || []).map(needSlugLabel);
+  const functioningEntries = functioning
+    ? Object.entries(functioning).filter(([k, v]) => k !== 'note' && typeof v === 'number')
+    : [];
+  const lifeContextSummary = lifeContext?.tags?.length || lifeContext?.note
+    ? describeFocusAreas(lifeContext.tags || [], lifeContext.note ? [lifeContext.note] : [])
+    : '';
 
   const remove = async () => {
     if (!entry) return;
@@ -225,11 +266,48 @@ export default function JournalEntryPage() {
                 )}
               </div>
             )}
+
+            {(bodyZoneLabels.length > 0 || lifeContextSummary || functioningEntries.length > 0 || coping || needsHelpLabels.length > 0 || adaptiveAnswers.length > 0) && (
+              <div style={{ marginTop: 28, paddingTop: 16, borderTop: `1px solid ${BORDER}`, display: 'flex', flexDirection: 'column', gap: 14 }}>
+                {bodyZoneLabels.length > 0 && (
+                  <DetailRow label="Noticed in the body" value={bodyZoneLabels.join(', ')} />
+                )}
+                {lifeContextSummary && (
+                  <DetailRow label="What's going on" value={lifeContextSummary} />
+                )}
+                {functioningEntries.length > 0 && (
+                  <DetailRow
+                    label="How it's affecting things"
+                    value={functioningEntries.map(([area, score]) => `${functioningAreaLabel(area)} — ${functioningScoreLabel(score as number)}`).join('; ')}
+                  />
+                )}
+                {coping?.actions?.length > 0 && (
+                  <DetailRow label="How you were coping" value={coping.actions.map(copingActionLabel).join(', ')} />
+                )}
+                {needsHelpLabels.length > 0 && (
+                  <DetailRow label="What would help" value={needsHelpLabels.join(', ')} />
+                )}
+                {adaptiveAnswers.map((d, i) => (
+                  d.data?.answer ? <DetailRow key={i} label="You also told us" value={String(d.data.answer)} /> : null
+                ))}
+              </div>
+            )}
           </>
         )}
       </main>
 
       <MobileBottomNav />
+    </div>
+  );
+}
+
+function DetailRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div>
+      <p style={{ fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase', color: MUTED, margin: '0 0 3px' }}>
+        {label}
+      </p>
+      <p style={{ fontSize: 13.5, color: INK, margin: 0, lineHeight: 1.5 }}>{value}</p>
     </div>
   );
 }

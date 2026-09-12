@@ -1,9 +1,9 @@
 import { useNavigate } from 'react-router-dom';
 
-const INK = '#1a1a14';
-const INK_SOFT = '#5a564e';
-const FOREST = '#2d4a3e';
-const CARD = { background: '#fff', border: '1px solid #ece9e0' };
+const INK = 'hsl(var(--ink))';
+const INK_SOFT = 'hsl(var(--ink-soft))';
+const FOREST = 'hsl(var(--forest))';
+const CARD = { background: 'hsl(var(--card))', border: '1px solid hsl(var(--card-border))' };
 
 /**
  * What a brand-new person sees. No fake numbers, no empty charts — just the

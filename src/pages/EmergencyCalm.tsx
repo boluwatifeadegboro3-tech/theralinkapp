@@ -64,17 +64,20 @@ export default function EmergencyCalm() {
   const [completed, setCompleted] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState(0);
 
-  // Auto-start sequence if ?start=... is passed (smart-routed from Moments)
+  // Auto-start sequence if ?start=... is passed (smart-routed from Moments).
+  // Keyed on the param value itself, not just mount: navigating here again
+  // with a different ?start= while the page is already mounted (React
+  // Router doesn't remount for a same-path query change) must still
+  // re-trigger the new sequence.
+  const startParam = searchParams.get('start');
   useEffect(() => {
-    const start = searchParams.get('start');
-    if (start === 'breathing' || start === 'grounding' || start === 'body-scan') {
-      setSelectedSequence(start);
+    if (startParam === 'breathing' || startParam === 'grounding' || startParam === 'body-scan') {
+      setSelectedSequence(startParam);
       setCurrentStep(0);
       setIsPlaying(true);
       setCompleted(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [startParam]);
 
   const sequence = selectedSequence ? SEQUENCES[selectedSequence] : null;
   const step = sequence && currentStep < sequence.length ? sequence[currentStep] : null;

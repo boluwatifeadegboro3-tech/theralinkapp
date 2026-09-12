@@ -39,15 +39,25 @@ export interface RiskScanResult {
   terms: string[];
 }
 
+// The historical-marker check runs per sentence, not over the whole text:
+// a past-tense disclosure ("I was abused as a child") must not suppress
+// detection of an unrelated, present-tense danger phrase elsewhere in the
+// same message ("...he hits me and I'm scared") — matches
+// _shared/risk-keywords.ts's scanForCrisisLanguage.
 export function scanForCrisisLanguage(text: string): RiskScanResult {
   if (!text) return { flagged: false, terms: [] };
   const lower = text.toLowerCase();
 
-  if (HISTORICAL_MARKERS.some((m) => lower.includes(m))) {
-    const hits = ACUTE_OVERRIDE_KEYWORDS.filter((k) => lower.includes(k));
-    return { flagged: hits.length > 0, terms: hits };
-  }
+  const segments = lower.split(/[.!?\n]+/).map((s) => s.trim()).filter(Boolean);
+  if (segments.length === 0) segments.push(lower);
 
-  const hits = CRISIS_KEYWORDS.filter((kw) => lower.includes(kw));
-  return { flagged: hits.length > 0, terms: hits };
+  const hits = new Set<string>();
+  for (const segment of segments) {
+    const isHistorical = HISTORICAL_MARKERS.some((m) => segment.includes(m));
+    const pool = isHistorical ? ACUTE_OVERRIDE_KEYWORDS : CRISIS_KEYWORDS;
+    for (const k of pool) {
+      if (segment.includes(k)) hits.add(k);
+    }
+  }
+  return { flagged: hits.size > 0, terms: Array.from(hits) };
 }

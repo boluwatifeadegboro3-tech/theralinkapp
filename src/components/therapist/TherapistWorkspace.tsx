@@ -218,9 +218,14 @@ export function TherapistWorkspace({ activeClients, onNavigate }: TherapistWorks
   };
 
   const handleMarkComplete = async (sessionId: string) => {
-    await updateSessionStatus(sessionId, 'completed');
-    toast({ title: t('workspace.sessions.markComplete'), description: 'Add session notes below.' });
-    setActiveTab('clinical');
+    try {
+      await updateSessionStatus(sessionId, 'completed');
+      toast({ title: t('workspace.sessions.markComplete'), description: 'Add session notes below.' });
+      setActiveTab('clinical');
+    } catch (error) {
+      console.error('Failed to mark session complete:', error);
+      toast({ title: 'Error', description: 'Could not update the session. Please try again.', variant: 'destructive' });
+    }
   };
 
   const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);

@@ -24,13 +24,13 @@ import { scanForCrisisLanguage } from '@/lib/riskDetection';
 
 // --- Design tokens (cream/forest/sage) -----------------------------------
 const CREAM = 'hsl(var(--cream))';
-const CREAM_DEEP = '#e8e1d4';
+const CREAM_DEEP = 'hsl(var(--cream-deep))';
 const FOREST = 'hsl(152 45% 38%)';
-const FOREST_DEEP = '#1f3d33';
-const SAGE = '#7fa593';
-const SAGE_PALE = '#e3ecdf';
-const INK = '#2d2d2d';
-const INK_SOFT = '#6f6a63';
+const FOREST_DEEP = 'hsl(var(--forest))';
+const SAGE = 'hsl(var(--sage-soft))';
+const SAGE_PALE = 'hsl(var(--sage-pale))';
+const INK = 'hsl(var(--ink))';
+const INK_SOFT = 'hsl(var(--ink-soft))';
 
 // --- Mood words ----------------------------------------------------------
 const MOOD_WORDS = [
@@ -40,9 +40,20 @@ const MOOD_WORDS = [
 
 // Words that signal distress vs. steadiness. Used to decide whether the
 // body-location and sentence-stem steps are worth asking.
-const DISTRESS_WORDS = [
-  'anxious', 'overwhelmed', 'heavy', 'restless', 'raw', 'exhausted', 'tense',
-  'low', 'numb', 'angry', 'flat', 'tired', 'panicky', 'stressed', 'sad',
+//
+// Split into two tiers on purpose: "tired" and "stressed" are among the
+// most commonly picked everyday mood words (BASE_WORDS below puts them
+// front and centre), and picking one on an otherwise fine day must not by
+// itself explode a 6-step check-in into 10+ steps. Only words that read as
+// acutely heightened trigger the fuller flow alone; the common, milder
+// words only do so in combination (see distressSignal below) — someone
+// stacking several of them together is a genuine signal worth a deeper
+// check, a single common pick is not.
+const ACUTE_DISTRESS_WORDS = [
+  'anxious', 'overwhelmed', 'restless', 'raw', 'tense', 'numb', 'panicky',
+];
+const MILD_NEGATIVE_WORDS = [
+  'heavy', 'low', 'angry', 'flat', 'tired', 'stressed', 'sad', 'exhausted',
 ];
 const STEADY_WORDS = [
   'grateful', 'settled', 'okay', 'lighter', 'happy', 'content', 'calm', 'steady', 'hopeful',
@@ -68,17 +79,23 @@ function moodWordsFor(analysis: CheckInAnalysis | null): string[] {
 /** True when the answers so far read as emotional or physical distress. */
 function distressSignal(words: string[], analysis: CheckInAnalysis | null): boolean {
   const lower = words.map((w) => w.toLowerCase().trim());
-  if (lower.some((w) => DISTRESS_WORDS.some((d) => w.includes(d)))) return true;
   if (lower.some((w) => STEADY_WORDS.some((s) => w.includes(s)))) return false;
+  if (lower.some((w) => ACUTE_DISTRESS_WORDS.some((d) => w.includes(d)))) return true;
+  // A single common, mild word (e.g. "tired") isn't itself a signal — but
+  // two or more stacked together is worth a gentle deeper check.
+  const mildHits = lower.filter((w) => MILD_NEGATIVE_WORDS.some((d) => w.includes(d)));
+  if (new Set(mildHits).size >= 2) return true;
   if (!analysis) return false;
-  return ['anxious', 'low', 'angry', 'tired'].includes(analysis.tone);
+  return analysis.tone === 'anxious';
 }
 
 /** The sentence stem is only worth asking when there is something to unpack. */
 function needsSentenceStep(distressed: boolean, analysis: CheckInAnalysis | null, openingText: string): boolean {
   if (distressed) return true;
   if (analysis?.tone === 'mixed') return true;
-  return openingText.trim().length < 60;
+  // Only when there's essentially nothing to go on yet — a normal short
+  // answer ("tired, long day") shouldn't itself force another step.
+  return openingText.trim().length < 12;
 }
 
 
@@ -1400,8 +1417,12 @@ export default function CheckInFlow() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Skip link. hidden on Step 2 (required) and Step 5 (landing). */}
-          {stepIdx !== 1 && stepIdx !== 4 && (
+          {/* Skip link. hidden on Step 2 (required), Step 5 (landing), and
+              while the adaptive follow-up overlay is showing (it has its own
+              "Skip this" control wired to resolveAdaptiveFollowUp — this
+              link called advance() instead, which left stale overlay state
+              behind and could get the overlay stuck on Back). */}
+          {stepIdx !== 1 && stepIdx !== 4 && !(stepIdx === 5 && (adaptiveFollowUpLoading || adaptiveFollowUp)) && (
             <div className="text-center mt-10">
               <button
                 onClick={skip}
@@ -1481,9 +1502,9 @@ function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSlee
         />
         <PickRow
           label="Energy right now"
-          options={['Low', 'Medium', 'High']}
-          value={energy === null ? null : energy <= 2 ? 1 : energy === 3 ? 2 : 3}
-          onChange={(v) => setEnergy(v === 1 ? 2 : v === 2 ? 3 : 5)}
+          options={['Very low', 'Low', 'Medium', 'High', 'Very high']}
+          value={energy}
+          onChange={setEnergy}
         />
         <PickRow
           label="How stressed do you feel?"
@@ -1494,9 +1515,9 @@ function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSlee
         {askSleep && (
           <PickRow
             label="How did you sleep?"
-            options={['Poorly', 'Okay', 'Well']}
-            value={sleep === null ? null : sleep <= 2 ? 1 : sleep === 3 ? 2 : 3}
-            onChange={(v) => setSleep(v === 1 ? 2 : v === 2 ? 3 : 5)}
+            options={['Very poorly', 'Poorly', 'Okay', 'Well', 'Very well']}
+            value={sleep}
+            onChange={setSleep}
           />
         )}
       </div>

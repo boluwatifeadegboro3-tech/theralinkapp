@@ -9,7 +9,7 @@ import { toast } from '@/hooks/use-toast';
 import { ReflectPromptSuggestions } from '@/components/reflect/ReflectPromptSuggestions';
 
 const CREAM = 'hsl(var(--cream))';
-const FOREST = '#2d4a3e';
+const FOREST = 'hsl(var(--forest))';
 const SAGE = 'hsl(var(--sage))';
 const INK = 'hsl(var(--ink))';
 const INK_MUTED = 'hsl(var(--ink-muted))';

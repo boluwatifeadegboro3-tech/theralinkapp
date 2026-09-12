@@ -27,7 +27,7 @@ interface Row {
   note: string | null;         // client message
   createdAt: string;
   raw: any;                    // original row for action handlers
-  source: 'client_requests' | 'session_requests' | 'public_session_requests' | 'client_invitations';
+  source: 'client_requests' | 'session_requests' | 'public_session_requests' | 'client_invitations' | 'session_slot_proposals';
 }
 
 const STATUS_STYLE: Record<Status, string> = {
@@ -83,17 +83,35 @@ export function SessionRequestsCard() {
       .eq('status', 'active');
     const tcRows = (tcs || []) as { id: string; client_user_id: string }[];
     let clientSessionReqs: any[] = [];
+    let slotProposals: Array<{
+      id: string;
+      therapist_client_id: string;
+      slot_1: string;
+      slot_2: string | null;
+      slot_3: string | null;
+      duration_minutes: number;
+      message: string | null;
+      status: string;
+      accepted_slot_index: number | null;
+      created_at: string;
+      clientName: string;
+    }> = [];
     let userNameMap = new Map<string, string>();
     if (tcRows.length > 0) {
       const tcIds = tcRows.map(r => r.id);
       const userIds = tcRows.map(r => r.client_user_id);
-      const [{ data: reqRows }, { data: profs }] = await Promise.all([
+      const [{ data: reqRows }, { data: profs }, { data: proposalRows }] = await Promise.all([
         (supabase as any).from('session_requests')
           .select('id, therapist_client_id, proposed_time, client_note, status, created_at')
           .in('therapist_client_id', tcIds)
           .order('created_at', { ascending: false })
           .limit(50),
         supabase.from('profiles').select('id, nickname, public_display_name').in('id', userIds),
+        supabase.from('session_slot_proposals')
+          .select('id, therapist_client_id, slot_1, slot_2, slot_3, duration_minutes, message, status, accepted_slot_index, created_at')
+          .in('therapist_client_id', tcIds)
+          .order('created_at', { ascending: false })
+          .limit(50),
       ]);
       clientSessionReqs = reqRows || [];
       userNameMap = new Map(
@@ -101,6 +119,10 @@ export function SessionRequestsCard() {
       );
       const userByTc = new Map(tcRows.map(r => [r.id, r.client_user_id]));
       clientSessionReqs = clientSessionReqs.map(r => ({
+        ...r,
+        clientName: userNameMap.get(userByTc.get(r.therapist_client_id) || '') || 'Client',
+      }));
+      slotProposals = (proposalRows || []).map((r) => ({
         ...r,
         clientName: userNameMap.get(userByTc.get(r.therapist_client_id) || '') || 'Client',
       }));
@@ -185,6 +207,27 @@ export function SessionRequestsCard() {
       });
     }
 
+    for (const r of slotProposals) {
+      const slotCount = [r.slot_1, r.slot_2, r.slot_3].filter(Boolean).length;
+      const acceptedTime = r.status === 'accepted' && r.accepted_slot_index
+        ? [r.slot_1, r.slot_2, r.slot_3][r.accepted_slot_index - 1]
+        : null;
+      flat.push({
+        id: `sp-${r.id}`,
+        kind: 'session',
+        direction: 'sent',
+        status: (r.status === 'pending' ? 'pending' : r.status) as Status,
+        displayName: r.clientName,
+        meta: acceptedTime
+          ? new Date(acceptedTime).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+          : `${slotCount} time${slotCount === 1 ? '' : 's'} proposed`,
+        note: r.message,
+        createdAt: r.created_at,
+        raw: r,
+        source: 'session_slot_proposals',
+      });
+    }
+
     for (const r of (publicReqs || []) as any[]) {
       flat.push({
         id: `pr-${r.id}`,
@@ -216,6 +259,7 @@ export function SessionRequestsCard() {
       .on('postgres_changes', { event: '*', schema: 'public', table: 'client_invitations', filter: `therapist_user_id=eq.${user.id}` }, debounced)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'therapist_clients', filter: `therapist_user_id=eq.${user.id}` }, debounced)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'session_requests' }, debounced)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'session_slot_proposals' }, debounced)
       .subscribe();
     return () => { clearTimeout(t); supabase.removeChannel(channel); };
     /* eslint-disable-next-line */
@@ -253,6 +297,9 @@ export function SessionRequestsCard() {
         ? 'They can now message you securely in Theralink.'
         : 'They have been told, kindly, and can keep looking.',
     });
+    supabase.functions
+      .invoke('notify-client-of-connection-response', { body: { requestId: row.raw.id, action } })
+      .catch((e) => console.warn('Could not notify client of connection response', e));
     load();
   };
 
@@ -319,6 +366,9 @@ export function SessionRequestsCard() {
     } else {
       toast({ title: 'Request declined' });
     }
+    supabase.functions
+      .invoke('notify-client-of-session-response', { body: { requestId: row.raw.id, action } })
+      .catch((e) => console.warn('Could not notify client of session response', e));
     setBusy(null);
     load();
   };
@@ -365,6 +415,19 @@ export function SessionRequestsCard() {
     if (error) { toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
     toast({ title: action === 'accept' ? 'Accepted' : 'Declined' });
     setDeclineFor(null); setDeclineNote('');
+    load();
+  };
+
+  const cancelProposal = async (row: Row) => {
+    setBusy(row.id);
+    const { error } = await supabase
+      .from('session_slot_proposals')
+      .update({ status: 'cancelled' })
+      .eq('id', row.raw.id)
+      .eq('status', 'pending');
+    setBusy(null);
+    if (error) { toast({ title: 'Error', description: 'Could not cancel proposal.', variant: 'destructive' }); return; }
+    toast({ title: 'Proposal cancelled' });
     load();
   };
 
@@ -416,6 +479,7 @@ export function SessionRequestsCard() {
       onDeclinePublicOpen={() => setDeclineFor(row)}
       onCancelInvite={() => cancelInvite(row)}
       onCancelSession={() => cancelClientSession(row)}
+      onCancelProposal={() => cancelProposal(row)}
       onCopyInvite={() => copyInviteLink(row)}
       onPreview={() => setPreviewId(row.raw.id)}
       onMessage={() => openChat(row)}
@@ -557,6 +621,7 @@ interface RowProps {
   onDeclinePublicOpen: () => void;
   onCancelInvite: () => void;
   onCancelSession: () => void;
+  onCancelProposal: () => void;
   onCopyInvite: () => void;
   onPreview: () => void;
   onMessage: () => void;
@@ -658,6 +723,14 @@ function RequestRow(p: RowProps) {
           </Button>
           <Button size="sm" variant="ghost" onClick={p.onCancelInvite} disabled={p.busy}>
             <X className="h-4 w-4 mr-1" /> Cancel
+          </Button>
+        </div>
+      )}
+
+      {isPending && row.direction === 'sent' && row.source === 'session_slot_proposals' && (
+        <div className="flex gap-2 pt-1 flex-wrap">
+          <Button size="sm" variant="ghost" onClick={p.onCancelProposal} disabled={p.busy}>
+            <X className="h-4 w-4 mr-1" /> Cancel proposal
           </Button>
         </div>
       )}

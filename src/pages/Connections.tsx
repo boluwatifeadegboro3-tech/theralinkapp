@@ -221,7 +221,7 @@ export default function Connections() {
 
       <main className="max-w-3xl mx-auto px-4 pt-3 pb-6">
         <Tabs value={tab} onValueChange={(v) => { setTab(v); setParams({ tab: v }); }}>
-          <TabsList className="grid grid-cols-4 w-full">
+          <TabsList className="grid grid-cols-2 sm:grid-cols-4 w-full h-auto">
             <TabsTrigger value="pending">
               Pending {pendingCount > 0 && <Badge className="ml-2" variant="secondary">{pendingCount}</Badge>}
             </TabsTrigger>

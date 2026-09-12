@@ -1,7 +1,7 @@
 import type { WheelPoint } from '@/hooks/useJourneyData';
 
-const FOREST = '#2d4a3e';
-const SAGE = '#7ea892';
+const FOREST = 'hsl(var(--forest))';
+const SAGE = 'hsl(var(--sage-soft))';
 
 /**
  * Wellbeing wheel. A radar showing where each area sits today, with a faint

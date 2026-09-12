@@ -69,7 +69,7 @@ serve(async (req) => {
     logStep("Price ID resolved", { priceKey, priceId });
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
-    
+
     // Check for existing Stripe customer
     const customers = await stripe.customers.list({ email: user.email, limit: 1 });
     let customerId: string | undefined;
@@ -81,6 +81,44 @@ serve(async (req) => {
     }
 
     const clientLimit = TIER_LIMITS[tier] || 10;
+
+    // Changing plan while already subscribed must update the existing
+    // subscription in place, never create a second Checkout Session — a
+    // "subscription" mode Checkout always creates a brand new subscription,
+    // which previously left a therapist billed for both the old and new
+    // plan simultaneously.
+    if (customerId) {
+      const therapistPriceIds = new Set(Object.values(PRICE_IDS));
+      const existingSubs = await stripe.subscriptions.list({
+        customer: customerId,
+        status: "active",
+        limit: 10,
+      });
+      const existingSub = existingSubs.data.find((s) =>
+        therapistPriceIds.has(s.items.data[0]?.price?.id ?? "")
+      );
+
+      if (existingSub) {
+        logStep("Existing active therapist subscription found, updating in place", {
+          subscriptionId: existingSub.id,
+        });
+        await stripe.subscriptions.update(existingSub.id, {
+          items: [{ id: existingSub.items.data[0].id, price: priceId }],
+          proration_behavior: "create_prorations",
+          metadata: {
+            user_id: user.id,
+            tier,
+            client_limit: clientLimit.toString(),
+            subscription_type: "therapist",
+          },
+        });
+
+        return new Response(JSON.stringify({ updated: true, url: null }), {
+          headers: { ...corsHeaders, "Content-Type": "application/json" },
+          status: 200,
+        });
+      }
+    }
 
     const ALLOWED_ORIGINS = new Set(["https://theralinkapp.me", "https://www.theralinkapp.me", "https://theralinkapp.lovable.app"]);
     const reqOrigin = req.headers.get("origin") ?? "";

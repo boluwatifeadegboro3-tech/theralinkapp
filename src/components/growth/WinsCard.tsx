@@ -1,10 +1,10 @@
 import { Check } from 'lucide-react';
 import type { WinItem } from '@/hooks/useJourneyData';
 
-const INK = '#1a1a14';
-const MUTED = '#9e9889';
-const FOREST = '#2d6a4e';
-const CARD = { background: '#fff', border: '1px solid #ece9e0' };
+const INK = 'hsl(var(--ink))';
+const MUTED = 'hsl(var(--ink-muted))';
+const FOREST = 'hsl(var(--forest))';
+const CARD = { background: 'hsl(var(--card))', border: '1px solid hsl(var(--card-border))' };
 
 /** Things that actually happened, phrased as the person's own doing. */
 export function WinsCard({ wins }: { wins: WinItem[] }) {

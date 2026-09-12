@@ -14,12 +14,12 @@ import {
   useCreateGoal,
 } from '@/hooks/useWellbeingGoal';
 
-const INK = '#1a1a14';
-const INK_SOFT = '#5a564e';
-const MUTED = '#9e9889';
-const FOREST = '#2d6a4e';
-const BG = '#faf8f3';
-const CARD = { background: '#fff', border: '1px solid #ece9e0' };
+const INK = 'hsl(var(--ink))';
+const INK_SOFT = 'hsl(var(--ink-soft))';
+const MUTED = 'hsl(var(--ink-muted))';
+const FOREST = 'hsl(var(--forest))';
+const BG = 'hsl(var(--cream))';
+const CARD = { background: 'hsl(var(--card))', border: '1px solid hsl(var(--card-border))' };
 
 /** Phase 6 — choose one wellbeing area to focus on, with a recorded starting point. */
 export default function WellbeingGoalNew() {

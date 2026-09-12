@@ -1,7 +1,7 @@
 import type { ProgressRange } from '@/hooks/useProgressMetrics';
 
-const FOREST = '#2d6a4e';
-const INK_SOFT = '#5a564e';
+const FOREST = 'hsl(var(--forest))';
+const INK_SOFT = 'hsl(var(--ink-soft))';
 
 const OPTIONS: { key: ProgressRange; label: string }[] = [
   { key: 'week', label: 'Week' },

@@ -4,11 +4,11 @@ interface Props {
   audience?: 'therapist' | 'client';
 }
 
-const FOREST = '#2d4a3e';
+const FOREST = 'hsl(var(--forest))';
 const SAGE = 'hsl(var(--sage))';
 const INK = 'hsl(var(--ink))';
 const INK_2 = '#3a3830';
-const MUTED = '#9a9390';
+const MUTED = 'hsl(var(--ink-muted))';
 
 export function HeroPreviewCards({ variant = 'floating', audience = 'therapist' }: Props) {
   const wrapperClass =

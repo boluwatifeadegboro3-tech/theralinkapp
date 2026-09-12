@@ -6,7 +6,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { useVideoSessions } from '@/hooks/useVideoSessions';
 import { toast } from 'sonner';
 
 interface SlotProposal {
@@ -29,7 +28,6 @@ interface SessionSlotPickerProps {
 export function SessionSlotPicker({ therapistClientId, therapistName }: SessionSlotPickerProps) {
   const { user } = useAuth();
   const { t } = useTranslation('therapist');
-  const { createSession } = useVideoSessions({ therapistClientId });
   const [proposals, setProposals] = useState<SlotProposal[]>([]);
   const [loading, setLoading] = useState(true);
   const [actioning, setActioning] = useState<string | null>(null);
@@ -51,19 +49,24 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
     fetchProposals();
   }, [therapistClientId, user]);
 
-  const handleAccept = async (proposal: SlotProposal, slotIndex: 1 | 2 | 3, slotTime: string) => {
+  const handleAccept = async (proposal: SlotProposal, slotIndex: 1 | 2 | 3) => {
     setActioning(proposal.id);
     try {
-      await (supabase as any)
-        .from('session_slot_proposals')
-        .update({ status: 'accepted', accepted_slot_index: slotIndex })
-        .eq('id', proposal.id);
-
-      await createSession({
-        therapistClientId,
-        scheduledFor: new Date(slotTime),
-        durationMinutes: proposal.duration_minutes,
+      const { data: sessionId, error } = await supabase.rpc('accept_session_slot_proposal', {
+        p_proposal_id: proposal.id,
+        p_slot_index: slotIndex,
       });
+      if (error) throw error;
+
+      if (sessionId) {
+        try {
+          await supabase.functions.invoke('sync-video-session-integrations', {
+            body: { video_session_id: sessionId, action: 'create' },
+          });
+        } catch (integrationErr) {
+          console.error('Session integration sync failed', integrationErr);
+        }
+      }
 
       toast.success(t('scheduling.slotAccepted'));
       await fetchProposals();
@@ -138,7 +141,7 @@ export function SessionSlotPicker({ therapistClientId, therapistName }: SessionS
                         size="sm"
                         className="h-7 text-xs gap-1"
                         disabled={actioning === proposal.id}
-                        onClick={() => handleAccept(proposal, index, time)}
+                        onClick={() => handleAccept(proposal, index)}
                       >
                         <CalendarCheck className="h-3 w-3" />
                         {t('scheduling.acceptSlot')}

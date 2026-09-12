@@ -11,10 +11,10 @@ import {
 import { TimeframeTabs } from './TimeframeTabs';
 import { AreaRow } from './AreaRow';
 
-const INK = '#1a1a14';
-const INK_SOFT = '#5a564e';
-const MUTED = '#9e9889';
-const CARD = { background: '#fff', border: '1px solid #ece9e0' };
+const INK = 'hsl(var(--ink))';
+const INK_SOFT = 'hsl(var(--ink-soft))';
+const MUTED = 'hsl(var(--ink-muted))';
+const CARD = { background: 'hsl(var(--card))', border: '1px solid hsl(var(--card-border))' };
 
 function overallSentence(area: AreaSummary, previousLabel: string) {
   switch (area.direction) {

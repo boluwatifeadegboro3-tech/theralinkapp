@@ -415,6 +415,8 @@ export default function Tracks() {
     if (otherTracks.length > 0) {
       const unstarted = otherTracks.filter(t => getTrackProgress(t.id) === 0);
       setRecommendedTrack(unstarted.length > 0 ? unstarted[0] : otherTracks[0]);
+    } else {
+      setRecommendedTrack(null);
     }
   };
 

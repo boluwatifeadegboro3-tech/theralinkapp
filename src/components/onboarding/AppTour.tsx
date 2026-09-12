@@ -34,6 +34,11 @@ interface Step {
   showLogo?: boolean;
   spotlight?: string; // data-tour selector
   icon?: LucideIcon;
+  /** A concrete "go do this now" action shown alongside Next — for steps
+   * that are actual setup tasks (availability, profile, invites), not just
+   * things to read about. Navigates and ends the tour, since it takes the
+   * person to a different screen. */
+  action?: { label: string; onClick: () => void };
 }
 
 export function AppTour() {
@@ -89,6 +94,7 @@ export function AppTour() {
           ),
           cta: 'Next',
           spotlight: 'therapist-invite',
+          action: { label: 'Invite a client now', onClick: () => navigate('/therapist?tab=clients') },
         },
         {
           icon: Inbox,
@@ -135,8 +141,9 @@ export function AppTour() {
         {
           icon: CalendarClock,
           title: '12. Availability',
-          body: 'Set your weekly hours and whether you’re accepting new clients. This drives what people see on your public profile and when they can request a session.',
+          body: 'Set your weekly hours and whether you’re accepting new clients. This drives what people see on your public profile and when they can request a session — clients can’t book you at all until this is set.',
           cta: 'Next',
+          action: { label: 'Set my availability now', onClick: () => navigate('/therapist?tab=settings') },
         },
         {
           icon: UserIcon,
@@ -144,6 +151,7 @@ export function AppTour() {
           body: 'How you work, modalities, specialties, fees, languages and reviews. Everything is editable and saves as you type. Changes to credentials are reviewed by an admin, usually within 24 hours.',
           cta: 'Next',
           spotlight: 'therapist-profile',
+          action: { label: 'Edit my profile now', onClick: () => navigate('/therapist?tab=profile') },
         },
         {
           icon: BadgeCheck,
@@ -299,6 +307,7 @@ export function AppTour() {
         title: '20. Settings',
         body: 'Your focus areas, reminders, language, and “How Thera speaks to you” — pronouns and tone, so the words fit you. You can also delete your account and all data.',
         cta: 'Next',
+        action: { label: 'Open Settings now', onClick: () => navigate('/settings') },
       },
       {
         icon: CheckCircle2,
@@ -476,14 +485,27 @@ export function AppTour() {
                     </div>
                   </motion.div>
                 </AnimatePresence>
+                {current.action && (
+                  <Button
+                    className="w-full gap-2"
+                    onClick={() => { current.action!.onClick(); dismiss(); }}
+                  >
+                    {current.action.label}
+                    <ChevronRight className="w-4 h-4" />
+                  </Button>
+                )}
                 <div className="flex items-center gap-2">
                   {step > 0 && (
                     <Button variant="outline" size="icon" onClick={back} aria-label="Previous step">
                       <ChevronLeft className="w-4 h-4" />
                     </Button>
                   )}
-                  <Button className="flex-1 gap-2" variant={isLast ? 'hero' : 'default'} onClick={next}>
-                    {current.cta}
+                  <Button
+                    className="flex-1 gap-2"
+                    variant={isLast ? 'hero' : current.action ? 'outline' : 'default'}
+                    onClick={next}
+                  >
+                    {current.action ? 'Continue the tour' : current.cta}
                     {isLast ? <CheckCircle2 className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
                   </Button>
                 </div>
