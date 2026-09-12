@@ -178,7 +178,7 @@ export default function MyTherapist() {
 
     const { data: profile } = await supabase
       .from('therapist_profiles_public')
-      .select('id, nickname, therapist_bio, therapist_avatar_url, therapist_specialties, timezone')
+      .select('id, nickname, therapist_bio, therapist_avatar_url, therapist_specialties')
       .eq('id', connData.therapist_user_id)
       .maybeSingle();
 
