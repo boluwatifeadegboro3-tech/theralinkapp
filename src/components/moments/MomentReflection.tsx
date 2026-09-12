@@ -181,7 +181,10 @@ export function MomentReflection({
           user_id: user.id,
           tool_type: `moment_${momentId}`,
           entry_data: { mood_after: answer, source: 'moment_reflection', round: rounds + 1 } as any,
-        });
+          // This moment has been worked through and rated, so it is finished —
+          // it must not reappear under "Your saved work".
+          completed_at: new Date().toISOString(),
+        } as any);
         triggerIntelligenceUpdate();
       } catch {/* silent */}
       try {
