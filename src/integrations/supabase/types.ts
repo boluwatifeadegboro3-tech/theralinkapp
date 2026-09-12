@@ -459,6 +459,47 @@ export type Database = {
           },
         ]
       }
+      check_in_dimensions: {
+        Row: {
+          category: string
+          check_in_id: string | null
+          created_at: string
+          data: Json
+          id: string
+          source: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          category: string
+          check_in_id?: string | null
+          created_at?: string
+          data?: Json
+          id?: string
+          source?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          check_in_id?: string | null
+          created_at?: string
+          data?: Json
+          id?: string
+          source?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "check_in_dimensions_check_in_id_fkey"
+            columns: ["check_in_id"]
+            isOneToOne: false
+            referencedRelation: "check_ins"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       check_in_metadata: {
         Row: {
           age_range: string | null
@@ -6919,6 +6960,10 @@ export type Database = {
         Returns: number
       }
       ensure_own_profile: { Args: never; Returns: undefined }
+      flag_checkin_risk: {
+        Args: { p_check_in_id: string; p_reason?: string; p_terms?: string[] }
+        Returns: string
+      }
       flag_client_message_risk: {
         Args: { p_message_id: string; p_terms: string[] }
         Returns: undefined
