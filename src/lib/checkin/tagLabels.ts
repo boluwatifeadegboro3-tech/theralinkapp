@@ -53,3 +53,53 @@ export function isSystemTag(tag: string): boolean {
 export function visibleTags(tags?: string[] | null): string[] {
   return (tags ?? []).filter((t) => !isSystemTag(t)).map(formatFeelingTag);
 }
+
+// Mirrors CheckInFlow.tsx's HELP_OPTION_TO_NEED_SLUG — kept as a separate,
+// display-only mapping here since this file (not CheckInFlow's internal
+// step state) is where every other read-only surface gets its labels.
+const NEED_SLUG_LABELS: Record<string, string> = {
+  calm_down: 'Something to calm down',
+  think_it_through: 'Help thinking it through',
+  small_step: 'A small step to take',
+  talk_to_someone: 'To feel less alone',
+  rest: 'Rest, nothing demanding',
+  not_sure: "Didn't know yet",
+};
+
+export function needSlugLabel(slug: string): string {
+  return NEED_SLUG_LABELS[slug] ?? formatFeelingTag(slug);
+}
+
+const FUNCTIONING_AREA_LABELS: Record<string, string> = {
+  work: 'Work or study',
+  household: 'Everyday tasks',
+  self_care: 'Looking after yourself',
+  relationships: 'Relationships',
+  social_activity: 'Being around people',
+  hobbies: 'Things you enjoy',
+};
+
+export function functioningAreaLabel(id: string): string {
+  return FUNCTIONING_AREA_LABELS[id] ?? formatFeelingTag(id);
+}
+
+const FUNCTIONING_SCALE_LABELS = ['Not at all', 'A little', 'Somewhat', 'A lot', 'Severely'];
+
+export function functioningScoreLabel(score: number): string {
+  return FUNCTIONING_SCALE_LABELS[score - 1] ?? String(score);
+}
+
+const COPING_ACTION_LABELS: Record<string, string> = {
+  'Pushed through it': 'Pushed through it',
+  'Took a step back': 'Took a step back',
+  'Talked to someone': 'Talked to someone',
+  'Moved my body / went outside': 'Moved my body or went outside',
+  'Tried to relax or rest': 'Tried to relax or rest',
+  'Avoided it for now': 'Avoided it for now',
+  'Used alcohol or something else to cope': 'Used alcohol or something else to cope',
+  'Not sure yet': 'Not sure yet',
+};
+
+export function copingActionLabel(action: string): string {
+  return COPING_ACTION_LABELS[action] ?? action;
+}
