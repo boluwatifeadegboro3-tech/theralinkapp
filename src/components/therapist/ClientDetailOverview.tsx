@@ -254,6 +254,25 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
         <ClientOverviewInsights clientId={effectiveClientId} />
       )}
 
+      {/* What the client is working on */}
+      {!isExternal && focusAreas.length > 0 && (
+        <Card>
+          <CardHeader className="pb-2 pt-4 px-4">
+            <CardTitle className="text-sm flex items-center gap-2">
+              <Activity className="h-4 w-4 text-primary" />
+              What they're working on
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="px-4 pb-4">
+            <div className="flex flex-wrap gap-1.5">
+              {focusAreas.map((a) => (
+                <Badge key={a} variant="secondary" className="text-[11px] capitalize">{a}</Badge>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
       <ClientNudgeCard client={client} checkIns={checkIns} />
 
 
