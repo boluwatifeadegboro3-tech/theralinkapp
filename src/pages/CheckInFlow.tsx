@@ -566,7 +566,41 @@ export default function CheckInFlow() {
     return out.filter(Boolean);
   }, [profile]);
 
-  const openingQuestion = useMemo(() => openingQuestionFor(lifeContext, band), [lifeContext, band]);
+  const baseQuestion = useMemo(() => openingQuestionFor(lifeContext, band), [lifeContext, band]);
+  // An AI-written opening question, shaped by focus areas and how recent
+  // check-ins have been going, cached for the day so it stays stable if the
+  // person comes back. The deterministic question stands in until (or if) it
+  // arrives, so the check-in never waits on it.
+  const [aiQuestion, setAiQuestion] = useState<string | null>(null);
+  useEffect(() => {
+    if (!user?.id) return;
+    const dayKey = `theralink_checkin_q_${user.id}_${new Date().toDateString()}_${band}`;
+    try {
+      const cached = localStorage.getItem(dayKey);
+      if (cached) {
+        setAiQuestion(cached);
+        return;
+      }
+    } catch { /* storage unavailable */ }
+    let cancelled = false;
+    (async () => {
+      try {
+        const { data } = await supabase.functions.invoke('generate-checkin-question', {
+          body: { time_band: band },
+        });
+        const q = (data as any)?.question;
+        if (!cancelled && typeof q === 'string' && q.trim()) {
+          setAiQuestion(q);
+          try { localStorage.setItem(dayKey, q); } catch { /* ignore */ }
+        }
+      } catch (e) {
+        console.warn('adaptive check-in question unavailable', e);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [user?.id, band]);
+
+  const openingQuestion = aiQuestion ?? baseQuestion;
   const allMoods = useMemo(() => (moodCustom.trim() ? [...moods, moodCustom.trim()] : moods), [moods, moodCustom]);
   const step4Stem = useMemo(() => sentenceStem(allMoods, analysis), [allMoods, analysis]);
 
