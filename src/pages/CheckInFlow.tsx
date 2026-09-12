@@ -2328,7 +2328,8 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
 
       {showFeedback && (
         <div className="rounded-2xl p-4 text-left" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
-          <p className="eyebrow mb-3" style={{ color: FOREST }}>How do you feel now?</p>
+          <p className="eyebrow mb-1" style={{ color: FOREST }}>Done for today.</p>
+          <p className="text-[14px] mb-3" style={{ color: INK, fontFamily: "'Outfit', sans-serif" }}>How did that feel?</p>
           <div className="grid grid-cols-2 gap-2">
             {FEEL_NOW_OPTIONS.map((opt) => {
               const active = feedback === opt;
