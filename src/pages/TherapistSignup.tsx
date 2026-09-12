@@ -777,9 +777,13 @@ export default function TherapistSignup() {
                     </div>
                   ))}
                   <div className="flex justify-between pt-2">
-                    <Button variant="outline" onClick={() => setStep(user ? 1 : 1)}>
-                      <ArrowLeft className="h-4 w-4 mr-2" /> Back
-                    </Button>
+                    {user ? (
+                      <div />
+                    ) : (
+                      <Button variant="outline" onClick={() => setStep(1)}>
+                        <ArrowLeft className="h-4 w-4 mr-2" /> Back
+                      </Button>
+                    )}
                     <Button onClick={() => setStep(3)} disabled={!allSafetyChecked}>
                       Next <ArrowRight className="h-4 w-4 ml-2" />
                     </Button>

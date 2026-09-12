@@ -37,16 +37,16 @@ export function FirstClientGuide({
   const { user } = useAuth();
   const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
-  const [note, setNote] = useState(
-    "Hi. I'd love to invite you onto Theralink so we can stay connected between sessions.",
-  );
+  const defaultNote = "Hi. I'd love to invite you onto Theralink so we can stay connected between sessions.";
+  const [note, setNote] = useState(defaultNote);
 
   useEffect(() => {
     if (!open) {
       setFirstName('');
       setEmail('');
+      setNote(defaultNote);
     }
-  }, [open]);
+  }, [open, defaultNote]);
 
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 

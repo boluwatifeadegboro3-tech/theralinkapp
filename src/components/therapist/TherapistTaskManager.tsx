@@ -4,6 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import type { Client } from './types';
 import { useTranslation } from 'react-i18next';
+import { useAuth } from '@/lib/auth';
 
 interface Task {
   id: string;
@@ -15,25 +16,34 @@ interface TherapistTaskManagerProps {
   clients: Client[];
 }
 
-const STORAGE_KEY = 'theralink-therapist-tasks';
+// Namespaced per therapist so a shared/clinic computer never mixes one
+// therapist's private task list into another's (was a single global key).
+const storageKey = (userId: string) => `theralink-therapist-tasks-${userId}`;
 
-function loadTasks(): Task[] {
+function loadTasks(userId: string): Task[] {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(storageKey(userId));
     return raw ? JSON.parse(raw) : [];
   } catch { return []; }
 }
 
-function saveTasks(tasks: Task[]) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+function saveTasks(userId: string, tasks: Task[]) {
+  localStorage.setItem(storageKey(userId), JSON.stringify(tasks));
 }
 
 export function TherapistTaskManager({ clients }: TherapistTaskManagerProps) {
   const { t } = useTranslation('therapist');
-  const [tasks, setTasks] = useState<Task[]>(loadTasks);
+  const { user } = useAuth();
+  const [tasks, setTasks] = useState<Task[]>([]);
   const [newTask, setNewTask] = useState('');
 
-  useEffect(() => { saveTasks(tasks); }, [tasks]);
+  useEffect(() => {
+    if (user) setTasks(loadTasks(user.id));
+  }, [user]);
+
+  useEffect(() => {
+    if (user) saveTasks(user.id, tasks);
+  }, [user, tasks]);
 
   // Auto-generated suggestions
   const suggestions: string[] = [];

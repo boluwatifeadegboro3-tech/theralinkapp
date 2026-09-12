@@ -201,18 +201,29 @@ export function ModerationTab() {
     return days[day] || '';
   };
 
-  const getNextSessionDate = (dayOfWeek: number | null) => {
+  const getNextSessionDate = (dayOfWeek: number | null, startTime: string | null) => {
     if (dayOfWeek === null) return null;
     const today = new Date();
     const todayDay = today.getDay();
     let daysUntil = dayOfWeek - todayDay;
     if (daysUntil < 0) daysUntil += 7;
-    if (daysUntil === 0) return today;
+    if (daysUntil === 0) {
+      // "Today" only holds until the scheduled time actually passes —
+      // otherwise this kept reading "Today at 9:00 AM" all evening after
+      // a 9am circle had already met.
+      if (startTime) {
+        const [h, m] = startTime.split(':').map((n) => parseInt(n, 10));
+        const scheduled = new Date(today);
+        scheduled.setHours(h, m, 0, 0);
+        if (scheduled.getTime() <= today.getTime()) daysUntil = 7;
+      }
+      if (daysUntil === 0) return today;
+    }
     return addDays(today, daysUntil);
   };
 
   const formatNextSession = (dayOfWeek: number | null, startTime: string | null) => {
-    const nextDate = getNextSessionDate(dayOfWeek);
+    const nextDate = getNextSessionDate(dayOfWeek, startTime);
     if (!nextDate) return t('moderation.scheduleNotSet');
     
     let result = '';
