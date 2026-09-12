@@ -243,6 +243,7 @@ export function QuickCheckInCard() {
       setTodayMood(mood);
       setTodayTags(normalised);
       setSaved(true);
+      try { if (DRAFT_KEY) sessionStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
       try {
         localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
         window.dispatchEvent(new CustomEvent('theralink:check-in-saved', {
