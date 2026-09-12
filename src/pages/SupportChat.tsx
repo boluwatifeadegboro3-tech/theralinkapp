@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Shield } from 'lucide-react';
+import { Loader2, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SupportChatContainer } from '@/components/support';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
@@ -22,7 +22,12 @@ export default function SupportChat() {
   }, [user, loading, navigate]);
 
   if (loading) {
-    return <div className="h-[100dvh] bg-background" aria-hidden="true" />;
+    return (
+      <div className="h-[100dvh] bg-background flex items-center justify-center" role="status">
+        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+        <span className="sr-only">Loading…</span>
+      </div>
+    );
   }
 
   if (!user) return null;

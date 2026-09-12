@@ -24,13 +24,13 @@ import { scanForCrisisLanguage } from '@/lib/riskDetection';
 
 // --- Design tokens (cream/forest/sage) -----------------------------------
 const CREAM = 'hsl(var(--cream))';
-const CREAM_DEEP = '#e8e1d4';
+const CREAM_DEEP = 'hsl(var(--cream-deep))';
 const FOREST = 'hsl(152 45% 38%)';
-const FOREST_DEEP = '#1f3d33';
-const SAGE = '#7fa593';
-const SAGE_PALE = '#e3ecdf';
-const INK = '#2d2d2d';
-const INK_SOFT = '#6f6a63';
+const FOREST_DEEP = 'hsl(var(--forest))';
+const SAGE = 'hsl(var(--sage-soft))';
+const SAGE_PALE = 'hsl(var(--sage-pale))';
+const INK = 'hsl(var(--ink))';
+const INK_SOFT = 'hsl(var(--ink-soft))';
 
 // --- Mood words ----------------------------------------------------------
 const MOOD_WORDS = [
@@ -1331,8 +1331,12 @@ export default function CheckInFlow() {
             </motion.div>
           </AnimatePresence>
 
-          {/* Skip link. hidden on Step 2 (required) and Step 5 (landing). */}
-          {stepIdx !== 1 && stepIdx !== 4 && (
+          {/* Skip link. hidden on Step 2 (required), Step 5 (landing), and
+              while the adaptive follow-up overlay is showing (it has its own
+              "Skip this" control wired to resolveAdaptiveFollowUp — this
+              link called advance() instead, which left stale overlay state
+              behind and could get the overlay stuck on Back). */}
+          {stepIdx !== 1 && stepIdx !== 4 && !(stepIdx === 5 && (adaptiveFollowUpLoading || adaptiveFollowUp)) && (
             <div className="text-center mt-10">
               <button
                 onClick={skip}
@@ -1412,9 +1416,9 @@ function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSlee
         />
         <PickRow
           label="Energy right now"
-          options={['Low', 'Medium', 'High']}
-          value={energy === null ? null : energy <= 2 ? 1 : energy === 3 ? 2 : 3}
-          onChange={(v) => setEnergy(v === 1 ? 2 : v === 2 ? 3 : 5)}
+          options={['Very low', 'Low', 'Medium', 'High', 'Very high']}
+          value={energy}
+          onChange={setEnergy}
         />
         <PickRow
           label="How stressed do you feel?"
@@ -1425,9 +1429,9 @@ function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, setSlee
         {askSleep && (
           <PickRow
             label="How did you sleep?"
-            options={['Poorly', 'Okay', 'Well']}
-            value={sleep === null ? null : sleep <= 2 ? 1 : sleep === 3 ? 2 : 3}
-            onChange={(v) => setSleep(v === 1 ? 2 : v === 2 ? 3 : 5)}
+            options={['Very poorly', 'Poorly', 'Okay', 'Well', 'Very well']}
+            value={sleep}
+            onChange={setSleep}
           />
         )}
       </div>

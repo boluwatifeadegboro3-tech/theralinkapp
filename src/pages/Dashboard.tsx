@@ -45,7 +45,6 @@ import { TherapistSuggestionCard } from '@/components/dashboard/TherapistSuggest
 import { Day14RecheckModal } from '@/components/dashboard/Day14RecheckModal';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { EmergencyRegulationButton } from '@/components/emergency';
-import { SpiralSessionModal } from '@/components/emergency/spiral-v2/SpiralSessionModal';
 import { TherapistConnectionBanner } from '@/components/therapist';
 import { PendingInvitationsCard } from '@/components/client/PendingInvitationsCard';
 import { ConnectionsCard } from '@/components/dashboard/ConnectionsCard';
@@ -62,7 +61,6 @@ export default function Dashboard() {
   const { user, profile, userRole, loading: authLoading, signOut } = useAuth();
   const navigate = useNavigate();
   const { trigger: triggerThera } = useTheraMoment();
-  const [spiralOpen, setSpiralOpen] = useState(false);
 
   const { data: dashboardData } = useDashboardData();
   const checkIns = dashboardData?.checkIns || [];
@@ -333,8 +331,7 @@ export default function Dashboard() {
       <FirstVisitWalkthrough />
       <AppTour />
       <MobileBottomNav />
-      
-      <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />
+
       <InstallPrompt />
       <AppFooter />
       

@@ -152,19 +152,8 @@ export function ProposeSessionDialog({ open, onOpenChange, therapistClientId, cl
         });
       if (error) throw error;
 
-      // Notify client
-      await (supabase as any)
-        .from('message_notifications')
-        .insert({
-          user_id: (await (supabase as any)
-            .from('therapist_clients')
-            .select('client_user_id')
-            .eq('id', therapistClientId)
-            .single()
-          ).data?.client_user_id,
-          message_type: 'session_proposal',
-          reference_id: therapistClientId,
-        });
+      // The client is notified server-side by a DB trigger on
+      // session_slot_proposals inserts (see notify_client_of_session_proposal).
 
       toast.success(t('scheduling.proposalSent'));
       handleClose();

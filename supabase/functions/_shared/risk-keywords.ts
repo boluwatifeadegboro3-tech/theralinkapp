@@ -51,18 +51,28 @@ export interface RiskScanResult {
  * Deterministic keyword scan with historical-context awareness. Returns
  * every matched term (for audit trail / risk_flags.reason), not just a
  * boolean, so callers can log what triggered the flag.
+ *
+ * The historical-marker check runs per sentence, not over the whole text:
+ * a past-tense disclosure ("I was abused as a child") must not suppress
+ * detection of an unrelated, present-tense danger phrase elsewhere in the
+ * same message ("...he hits me and I'm scared").
  */
 export function scanForCrisisLanguage(text: string | null | undefined): RiskScanResult {
   const lower = (text || "").toLowerCase();
   if (!lower.trim()) return { flagged: false, terms: [] };
 
-  if (HISTORICAL_MARKERS.some((m) => lower.includes(m))) {
-    const hits = ACUTE_OVERRIDE_KEYWORDS.filter((k) => lower.includes(k));
-    return { flagged: hits.length > 0, terms: hits };
-  }
+  const segments = lower.split(/[.!?\n]+/).map((s) => s.trim()).filter(Boolean);
+  if (segments.length === 0) segments.push(lower);
 
-  const hits = RISK_KEYWORDS.filter((k) => lower.includes(k));
-  return { flagged: hits.length > 0, terms: hits };
+  const hits = new Set<string>();
+  for (const segment of segments) {
+    const isHistorical = HISTORICAL_MARKERS.some((m) => segment.includes(m));
+    const pool = isHistorical ? ACUTE_OVERRIDE_KEYWORDS : RISK_KEYWORDS;
+    for (const k of pool) {
+      if (segment.includes(k)) hits.add(k);
+    }
+  }
+  return { flagged: hits.size > 0, terms: Array.from(hits) };
 }
 
 /** Convenience boolean form, matching generate-focus-plan's existing call shape. */
