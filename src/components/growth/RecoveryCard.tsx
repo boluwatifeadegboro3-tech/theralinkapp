@@ -1,3 +1,5 @@
+import { useTranslation } from 'react-i18next';
+
 const INK = 'hsl(var(--ink))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
 const MUTED = 'hsl(var(--ink-muted))';
@@ -15,42 +17,43 @@ interface Props {
  * there are enough completed hard-moment sessions to say something honest.
  */
 export function RecoveryCard({ start, now, faster }: Props) {
+  const { t } = useTranslation('dashboard');
   if (start === null || now === null) return null;
 
   return (
     <div className="rounded-2xl p-5" style={CARD}>
       <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-        Recovery time
+        {t('progress.recovery.title')}
       </p>
       <p className="text-[13px] mt-1 leading-snug" style={{ color: INK_SOFT }}>
-        How long it takes you to settle after a hard moment.
+        {t('progress.recovery.subtitle')}
       </p>
 
       <div className="grid grid-cols-2 gap-3 mt-4">
         <div className="rounded-xl p-3.5" style={{ background: 'hsl(var(--cream))' }}>
           <p className="text-[11.5px]" style={{ color: MUTED }}>
-            When you started
+            {t('progress.recovery.whenStarted')}
           </p>
           <p className="text-[22px] font-semibold mt-0.5" style={{ color: INK }}>
-            {start} min
+            {t('progress.recovery.minutes', { count: start })}
           </p>
         </div>
         <div className="rounded-xl p-3.5" style={{ background: '#eef6f1' }}>
           <p className="text-[11.5px]" style={{ color: '#4a7a63' }}>
-            Now
+            {t('progress.recovery.now')}
           </p>
           <p className="text-[22px] font-semibold mt-0.5" style={{ color: FOREST }}>
-            {now} min
+            {t('progress.recovery.minutes', { count: now })}
           </p>
         </div>
       </div>
 
       <p className="text-[13.5px] mt-3 leading-snug" style={{ color: INK }}>
         {faster !== null && faster > 5
-          ? `You are settling about ${faster}% faster than when you started.`
+          ? t('progress.recovery.faster', { percent: faster })
           : faster !== null && faster < -5
-            ? 'Hard moments are taking a bit longer to settle lately. That happens in heavier stretches.'
-            : 'Your recovery time is holding roughly steady.'}
+            ? t('progress.recovery.longer')
+            : t('progress.recovery.steady')}
       </p>
     </div>
   );

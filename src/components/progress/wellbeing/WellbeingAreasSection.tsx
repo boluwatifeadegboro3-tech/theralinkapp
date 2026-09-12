@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import {
   useWellbeingAreas,
   timeframeMeta,
@@ -16,18 +18,18 @@ const INK_SOFT = 'hsl(var(--ink-soft))';
 const MUTED = 'hsl(var(--ink-muted))';
 const CARD = { background: 'hsl(var(--card))', border: '1px solid hsl(var(--card-border))' };
 
-function overallSentence(area: AreaSummary, previousLabel: string) {
+function overallSentence(t: TFunction, area: AreaSummary, previousLabel: string) {
   switch (area.direction) {
     case 'improving':
-      return `Things are moving in a better direction than ${previousLabel}.`;
+      return t('progress.wellbeingAreas.overallSentence.improving', { previousLabel });
     case 'needs_attention':
-      return `Some areas have been harder than ${previousLabel}.`;
+      return t('progress.wellbeingAreas.overallSentence.needsAttention', { previousLabel });
     case 'mixed':
-      return 'Some areas are up, others are down.';
+      return t('progress.wellbeingAreas.overallSentence.mixed');
     case 'stable':
-      return `Holding steady compared with ${previousLabel}.`;
+      return t('progress.wellbeingAreas.overallSentence.stable', { previousLabel });
     default:
-      return 'Keep checking in — a few more days and we can show you a real comparison.';
+      return t('progress.wellbeingAreas.overallSentence.default');
   }
 }
 
@@ -36,9 +38,10 @@ function overallSentence(area: AreaSummary, previousLabel: string) {
  * grouped by what they are doing, each opening its own detail screen.
  */
 export function WellbeingAreasSection() {
+  const { t } = useTranslation('dashboard');
   const [timeframe, setTimeframe] = useState<Timeframe>('30d');
   const { data, isLoading } = useWellbeingAreas(timeframe);
-  const meta = timeframeMeta(timeframe);
+  const meta = timeframeMeta(t, timeframe);
 
   const groups = {
     improving: [] as AreaSummary[],
@@ -61,33 +64,33 @@ export function WellbeingAreasSection() {
         <>
           <div className="rounded-2xl p-5" style={directionStyle(data.overall.direction)}>
             <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ opacity: 0.75 }}>
-              Overall wellbeing
+              {t('progress.wellbeingAreas.overallWellbeing')}
             </p>
             <p className="text-[22px] font-semibold leading-tight mt-1">
-              {directionLabel(data.overall.direction)}
+              {directionLabel(t, data.overall.direction)}
             </p>
             <p className="text-[13.5px] mt-1.5 leading-snug" style={{ opacity: 0.9 }}>
-              {overallSentence(data.overall, meta.previousLabel)}
+              {overallSentence(t, data.overall, meta.previousLabel)}
             </p>
             <p className="text-[12px] mt-2" style={{ opacity: 0.75 }}>
-              Based on {data.checkInCount} check-in{data.checkInCount === 1 ? '' : 's'} in the last {meta.label}
-              {data.previousCheckInCount > 0 ? `, compared with ${data.previousCheckInCount} before that` : ''}.
+              {data.previousCheckInCount > 0
+                ? t('progress.wellbeingAreas.basedOnWithPrevious', { count: data.checkInCount, label: meta.label, previousCount: data.previousCheckInCount })
+                : t('progress.wellbeingAreas.basedOn', { count: data.checkInCount, label: meta.label })}
             </p>
           </div>
 
           {data.lowData && (
             <div className="rounded-2xl p-4" style={{ background: 'hsl(var(--cream))', border: '1px solid #ece9e0' }}>
               <p className="text-[13px] leading-snug" style={{ color: INK_SOFT }}>
-                Based on {data.checkInCount} check-in{data.checkInCount === 1 ? '' : 's'} — this may not yet show a
-                reliable trend.
+                {t('progress.wellbeingAreas.lowDataNote', { count: data.checkInCount })}
               </p>
             </div>
           )}
 
           {([
-            ['Improving', groups.improving],
-            ['Needs attention', groups.attention],
-            ['Stable', groups.stable],
+            [t('progress.wellbeingAreas.improving'), groups.improving],
+            [t('progress.wellbeingAreas.needsAttention'), groups.attention],
+            [t('progress.wellbeingAreas.stable'), groups.stable],
           ] as const).map(([title, list]) =>
             list.length ? (
               <div key={title} className="rounded-2xl overflow-hidden" style={CARD}>
@@ -105,11 +108,10 @@ export function WellbeingAreasSection() {
           )}
 
           <p className="text-[12px] px-1 leading-snug" style={{ color: MUTED }}>
-            Days without a check-in are shown as "No check-in recorded" — never as zero. Every area uses the same
-            0-10 scale where higher is better, including stress.
+            {t('progress.wellbeingAreas.footNote')}
           </p>
           <p className="text-[12px] px-1" style={{ color: INK }}>
-            Comparing the last {meta.label} with {meta.previousLabel}.
+            {t('progress.wellbeingAreas.comparing', { label: meta.label, previousLabel: meta.previousLabel })}
           </p>
         </>
       )}

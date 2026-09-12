@@ -760,5 +760,230 @@
       "recordingCaption": "merekam… ketuk kotak saat kamu selesai"
     },
     "continueButton": "Lanjutkan"
+  },
+  "progress": {
+    "header": "Kesejahteraanmu",
+    "subtitle": "Gambaran dalam bahasa sederhana tentang bagaimana perasaanmu, apa yang berubah, dan apa yang mungkin memengaruhi kesejahteraanmu.",
+    "whereYouAreNow": "Di mana kamu sekarang",
+    "amIGettingBetter": "Apakah aku semakin membaik?",
+    "verdict": {
+      "easier": "Semuanya lebih mudah dari sebelumnya",
+      "harder": "Akhir-akhir ini terasa lebih berat",
+      "same": "Kira-kira sama",
+      "unknown": "Belum cukup check-in untuk dibandingkan"
+    },
+    "comparedWithFirst": "Dibandingkan dengan check-in pertamamu di {{month}}.",
+    "needMoreCheckIns": "Empat check-in, termasuk setidaknya dua yang lebih awal, diperlukan sebelum kami bisa membandingkan perubahan.",
+    "whoYoureBecoming": "Kamu sedang menjadi seperti apa",
+    "whatsChanging": "Apa yang berubah",
+    "seeTheNumbers": "Lihat angkanya",
+    "somethingWorthNoticing": "Sesuatu yang patut diperhatikan",
+    "yourMonths": "Bulan-bulanmu",
+    "deeperDetail": "Detail lebih dalam",
+    "seeTheDetail": "Lihat detailnya",
+    "actionsTaken": "Tindakan yang sudah kamu ambil, dan apa yang membantu",
+    "wheelCaption": "Bagaimana setiap bagian hidup terasa sekarang, dibandingkan dengan awal mulanya.",
+    "biggestGrowth": "Pertumbuhan terbesar: {{areas}}.",
+    "wheelFillsIn": "Ini akan terisi setelah kamu memiliki beberapa check-in.",
+    "momentsWorthKeeping": "Momen yang layak disimpan",
+    "eachPartOfWellbeing": "Setiap bagian dari kesejahteraanmu",
+    "nextLinks": {
+      "patternsTitle": "Pola",
+      "patternsDesc": "Apa yang cenderung muncul bersamaan.",
+      "focusTitle": "Fokusmu",
+      "focusDesc": "Satu area, satu titik awal.",
+      "supportTitle": "Dukungan",
+      "checkInTitle": "Check-in",
+      "checkInDesc": "Tambahkan hari ini ke catatanmu."
+    },
+    "supportDesc": {
+      "notEnough": "Langkah untuk sekarang, dan bantuan darurat.",
+      "harder": "Langkah penstabil untuk sekarang, dan bantuan darurat.",
+      "same": "Langkah tertarget untuk apa yang masih terasa sulit.",
+      "easier": "Cara untuk mempertahankan posisimu sekarang."
+    },
+    "moodSignal": {
+      "title": "Suasana hati, dua minggu terakhir",
+      "subtitle": "Satu sinyal di antara beberapa, bukan skor. Setiap batang adalah hari kamu menilai suasana hatimu, 1 sampai 10."
+    },
+    "recentActions": {
+      "empty": "Setelah kamu menyelesaikan tindakan dari Fokus Hari Ini, sebuah momen, atau jalur terpandu, itu akan muncul di sini — beserta apakah itu membantu.",
+      "helped": "Membantu",
+      "didntHelp": "Tidak membantu"
+    },
+    "emptyState": {
+      "title": "Kemajuanmu dimulai dengan satu check-in",
+      "body": "Belum ada yang bisa ditampilkan, dan itu sepenuhnya tidak apa-apa. Setelah kamu memiliki beberapa check-in, halaman ini akan terisi dengan sendirinya: bagaimana suasana hati dan stresmu bergerak, apa yang cenderung membantumu, dan seberapa jauh kamu telah melangkah.",
+      "cta": "Lakukan check-in pertamamu"
+    },
+    "recovery": {
+      "title": "Waktu pemulihan",
+      "subtitle": "Berapa lama waktu yang kamu butuhkan untuk tenang setelah momen sulit.",
+      "whenStarted": "Saat kamu mulai",
+      "now": "Sekarang",
+      "minutes": "{{count}} menit",
+      "faster": "Kamu menjadi tenang sekitar {{percent}}% lebih cepat dibandingkan saat kamu mulai.",
+      "longer": "Momen sulit belakangan ini membutuhkan sedikit lebih lama untuk mereda. Itu terjadi pada periode yang lebih berat.",
+      "steady": "Waktu pemulihanmu tetap relatif stabil."
+    },
+    "wins": {
+      "title": "Pencapaian yang patut dihitung"
+    },
+    "tracks": {
+      "title": "Jalur terpandu milikmu",
+      "active": "Aktif",
+      "lessonsDone": "{{completed}} dari {{total}} pelajaran selesai"
+    },
+    "share": {
+      "title": "Bagikan dengan terapismu",
+      "body": "Kirim ringkasan singkat tentang di mana posisimu sekarang, agar sesi berikutnya dimulai dari tempat yang tepat.",
+      "sentToast": "Terkirim ke terapismu",
+      "errorToast": "Itu tidak terkirim. Coba lagi sebentar lagi.",
+      "shared": "Dibagikan",
+      "sending": "Mengirim…",
+      "shareButton": "Bagikan ringkasan ini"
+    },
+    "monthInReview": {
+      "title": "Ulasan bulananmu",
+      "checkIns": "Check-in",
+      "longestStreak": "Rentetan terpanjang",
+      "day": "{{count}} hari",
+      "days": "{{count}} hari",
+      "avgMood": "Rata-rata suasana hati",
+      "avgStress": "Rata-rata stres",
+      "mostPresent": "Paling sering muncul:",
+      "downloaded": "Terunduh",
+      "downloadedDesc": "Ulasan bulananmu disimpan ke perangkatmu.",
+      "couldNotShare": "Tidak dapat membagikan",
+      "tryScreenshot": "Coba ambil tangkapan layar sebagai gantinya.",
+      "preparing": "Menyiapkan…",
+      "shareMonth": "Bagikan bulan ini",
+      "downloadImage": "Unduh sebagai gambar"
+    },
+    "weeklyFeedback": {
+      "thanks": "Terima kasih — itu membantu kami membuat Theralink lebih baik.",
+      "question": "Apakah Theralink membantumu minggu ini?",
+      "saveFailedTitle": "Tidak dapat menyimpan",
+      "saveFailedDesc": "Silakan coba lagi.",
+      "ariaLabel": "Masukan mingguan",
+      "dismissAria": "Tutup",
+      "responses": {
+        "yes": "Ya",
+        "somewhat": "Agak",
+        "no": "Tidak"
+      }
+    },
+    "wheel": {
+      "ariaLabel": "Roda kesejahteraan",
+      "today": "Hari ini",
+      "whenYouStarted": "Saat kamu mulai",
+      "caption": "Pusat = berjuang (0). Tepi luar = berkembang (100). Bentuk yang lebih lebar berarti lebih banyak area merasa didukung."
+    },
+    "journeyMonths": {
+      "title": "Kisahmu sejauh ini"
+    },
+    "themes": {
+      "title": "Tema yang sedang kamu jalani",
+      "time": "{{count}} kali",
+      "times": "{{count}} kali",
+      "recently": "{{count}} baru-baru ini"
+    },
+    "wellbeingAreas": {
+      "overallWellbeing": "Kesejahteraan secara keseluruhan",
+      "basedOn": "Berdasarkan {{count}} check-in dalam {{label}} terakhir.",
+      "basedOnWithPrevious": "Berdasarkan {{count}} check-in dalam {{label}} terakhir, dibandingkan dengan {{previousCount}} sebelum itu.",
+      "lowDataNote": "Berdasarkan {{count}} check-in — ini mungkin belum menunjukkan tren yang dapat diandalkan.",
+      "improving": "Membaik",
+      "needsAttention": "Perlu perhatian",
+      "stable": "Stabil",
+      "footNote": "Hari tanpa check-in ditampilkan sebagai \"Tidak ada check-in tercatat\" — tidak pernah sebagai nol. Setiap area menggunakan skala 0-10 yang sama di mana lebih tinggi lebih baik, termasuk stres.",
+      "comparing": "Membandingkan {{label}} terakhir dengan {{previousLabel}}.",
+      "overallSentence": {
+        "improving": "Keadaan bergerak ke arah yang lebih baik dibandingkan {{previousLabel}}.",
+        "needsAttention": "Beberapa area lebih sulit dibandingkan {{previousLabel}}.",
+        "mixed": "Beberapa area naik, yang lain turun.",
+        "stable": "Tetap stabil dibandingkan dengan {{previousLabel}}.",
+        "default": "Teruslah check-in — beberapa hari lagi dan kami dapat menunjukkan perbandingan yang nyata."
+      }
+    },
+    "timeframes": {
+      "choose": "Pilih rentang waktu",
+      "7d": {
+        "label": "7 hari",
+        "job": "Apa yang terjadi sekarang",
+        "previousLabel": "7 hari sebelumnya"
+      },
+      "30d": {
+        "label": "30 hari",
+        "job": "Apakah aku berkembang",
+        "previousLabel": "30 hari sebelumnya"
+      },
+      "90d": {
+        "label": "90 hari",
+        "job": "Apakah perubahannya bertahan",
+        "previousLabel": "90 hari sebelumnya"
+      },
+      "6m": {
+        "label": "6 bulan",
+        "job": "Apa yang telah aku pelajari",
+        "previousLabel": "6 bulan sebelumnya"
+      }
+    },
+    "areaMeta": {
+      "overall": {
+        "label": "Kesejahteraan secara keseluruhan",
+        "meaning": "Bagaimana keseluruhan gambaranmu bergerak, dengan mempertimbangkan semua area bersama-sama.",
+        "source": "Rata-rata setiap area yang kamu catat setiap hari, dibandingkan dengan periode sebelumnya."
+      },
+      "mood": {
+        "label": "Suasana hati",
+        "meaning": "Bagaimana perasaanmu dari hari ke hari.",
+        "source": "Suasana hati yang kamu catat di setiap check-in, dalam skala 1-10."
+      },
+      "stress": {
+        "label": "Stres",
+        "meaning": "Berapa banyak tekanan yang kamu bawa.",
+        "source": "Penilaian stresmu, dibalik sehingga skor yang lebih tinggi selalu berarti stres yang lebih rendah."
+      },
+      "energy": {
+        "label": "Energi",
+        "meaning": "Berapa banyak yang kamu miliki.",
+        "source": "Jawaban energi 1-5 di check-in-mu, diskalakan ke 0-10."
+      },
+      "sleep": {
+        "label": "Tidur",
+        "meaning": "Seberapa baik kamu tidur.",
+        "source": "Jawaban tidur 1-5 di check-in-mu, diskalakan ke 0-10."
+      },
+      "manageability": {
+        "label": "Kemampuan mengatasi",
+        "meaning": "Apakah apa yang kamu bawa terasa bisa dijalani.",
+        "source": "Jawabanmu untuk \"seberapa bisa diatasi rasanya?\" di check-in."
+      },
+      "emotional": {
+        "label": "Kesejahteraan emosional",
+        "meaning": "Keseimbangan perasaan yang kamu sebutkan.",
+        "source": "Campuran perasaan menstabilkan dan sulit yang kamu pilih di check-in-mu."
+      },
+      "connection": {
+        "label": "Koneksi",
+        "meaning": "Seberapa terhubung atau sendiri perasaanmu.",
+        "source": "Perasaan yang kamu sebutkan yang berkaitan dengan merasa didukung, atau merasa kesepian atau terputus."
+      }
+    },
+    "direction": {
+      "improving": "Membaik",
+      "stable": "Stabil",
+      "mixed": "Campuran",
+      "needsAttention": "Perlu perhatian",
+      "stillLearning": "Masih mempelajari"
+    },
+    "changeSentence": {
+      "notEnough": "Belum cukup check-in untuk dibandingkan.",
+      "firstPeriod": "Periode pertama tercatat untuk {{area}} — belum ada yang bisa dibandingkan.",
+      "aboutTheSame": "Kira-kira sama dengan {{previousLabel}}.",
+      "better": "{{amount}} lebih baik dibandingkan {{previousLabel}}.",
+      "harder": "{{amount}} lebih sulit dibandingkan {{previousLabel}}."
+    }
   }
 }

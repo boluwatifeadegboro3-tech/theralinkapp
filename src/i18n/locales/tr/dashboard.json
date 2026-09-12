@@ -760,5 +760,230 @@
       "recordingCaption": "kaydediliyor… bitirdiğinde kareye dokun"
     },
     "continueButton": "Devam et"
+  },
+  "progress": {
+    "header": "Senin İyi Oluşun",
+    "subtitle": "Nasıl hissettiğinin, neyin değiştiğinin ve iyi oluşunu neyin şekillendirebileceğinin sade bir dille görünümü.",
+    "whereYouAreNow": "Şu anda neredesin",
+    "amIGettingBetter": "Daha mı iyiye gidiyorum?",
+    "verdict": {
+      "easier": "Her şey eskisinden daha kolay",
+      "harder": "Son zamanlarda daha zor geçti",
+      "same": "Aşağı yukarı aynı",
+      "unknown": "Karşılaştırmak için henüz yeterli check-in yok"
+    },
+    "comparedWithFirst": "{{month}} ayındaki ilk check-in'lerinle karşılaştırıldığında.",
+    "needMoreCheckIns": "Değişimi karşılaştırmadan önce, en az ikisi önceki tarihli olmak üzere dört check-in gerekiyor.",
+    "whoYoureBecoming": "Kim olmaya doğru gidiyorsun",
+    "whatsChanging": "Neler değişiyor",
+    "seeTheNumbers": "Sayılara bak",
+    "somethingWorthNoticing": "Fark edilmeye değer bir şey",
+    "yourMonths": "Ayların",
+    "deeperDetail": "Daha derin ayrıntı",
+    "seeTheDetail": "Ayrıntıya bak",
+    "actionsTaken": "Attığın adımlar ve neyin yardımcı olduğu",
+    "wheelCaption": "Hayatının her bir parçası başladığın yere kıyasla şu anda nasıl hissettiriyor.",
+    "biggestGrowth": "En büyük gelişim: {{areas}}.",
+    "wheelFillsIn": "Bu, birkaç check-in yaptığında dolmaya başlayacak.",
+    "momentsWorthKeeping": "Saklamaya değer anlar",
+    "eachPartOfWellbeing": "İyi oluşunun her bir parçası",
+    "nextLinks": {
+      "patternsTitle": "Örüntüler",
+      "patternsDesc": "Neyin birlikte ortaya çıkma eğiliminde olduğu.",
+      "focusTitle": "Odağın",
+      "focusDesc": "Bir alan, bir başlangıç noktası.",
+      "supportTitle": "Destek",
+      "checkInTitle": "Check-in",
+      "checkInDesc": "Bugünü kaydına ekle."
+    },
+    "supportDesc": {
+      "notEnough": "Şu an için adımlar ve acil yardım.",
+      "harder": "Şu an için dengeleyici adımlar ve acil yardım.",
+      "same": "Hâlâ zor gelen şeyler için hedefli adımlar.",
+      "easier": "Bulunduğun yeri korumanın yolları."
+    },
+    "moodSignal": {
+      "title": "Ruh hali, son iki hafta",
+      "subtitle": "Birçok sinyalden biri, bir puan değil. Her çubuk, ruh halini 1'den 10'a değerlendirdiğin bir gün."
+    },
+    "recentActions": {
+      "empty": "Bugünkü odağından, bir andan veya rehberli bir parkurdan bir eylemi tamamladığında burada görünecek — yardımcı olup olmadığıyla birlikte.",
+      "helped": "Yardımcı oldu",
+      "didntHelp": "Yardımcı olmadı"
+    },
+    "emptyState": {
+      "title": "İlerlemen bir check-in ile başlar",
+      "body": "Henüz gösterecek bir şey yok, ve bu tamamen normal. Birkaç check-in yaptığında bu sayfa kendiliğinden dolacak: ruh halin ve stresinin nasıl değiştiği, neyin sana yardımcı olma eğiliminde olduğu ve ne kadar yol kat ettiğin.",
+      "cta": "İlk check-in'ini yap"
+    },
+    "recovery": {
+      "title": "Toparlanma süresi",
+      "subtitle": "Zor bir anın ardından sakinleşmen ne kadar sürüyor.",
+      "whenStarted": "Başladığında",
+      "now": "Şimdi",
+      "minutes": "{{count}} dk",
+      "faster": "Başladığın zamana göre yaklaşık %{{percent}} daha hızlı sakinleşiyorsun.",
+      "longer": "Son zamanlarda zor anların sakinleşmesi biraz daha uzun sürüyor. Bu, daha ağır dönemlerde olur.",
+      "steady": "Toparlanma süren kabaca sabit kalıyor."
+    },
+    "wins": {
+      "title": "Saymaya değer başarılar"
+    },
+    "tracks": {
+      "title": "Rehberli parkurların",
+      "active": "Aktif",
+      "lessonsDone": "{{total}} dersten {{completed}} tanesi tamamlandı"
+    },
+    "share": {
+      "title": "Terapistinle paylaş",
+      "body": "Şu anda nerede olduğuna dair kısa bir özet gönder, böylece bir sonraki seansın doğru yerden başlasın.",
+      "sentToast": "Terapistine gönderildi",
+      "errorToast": "Bu gönderilemedi. Lütfen bir dakika sonra tekrar dene.",
+      "shared": "Paylaşıldı",
+      "sending": "Gönderiliyor…",
+      "shareButton": "Bu özeti paylaş"
+    },
+    "monthInReview": {
+      "title": "Ayın özeti",
+      "checkIns": "Check-in'ler",
+      "longestStreak": "En uzun seri",
+      "day": "{{count}} gün",
+      "days": "{{count}} gün",
+      "avgMood": "Ortalama ruh hali",
+      "avgStress": "Ortalama stres",
+      "mostPresent": "En çok görülen:",
+      "downloaded": "İndirildi",
+      "downloadedDesc": "Ay özetin cihazına kaydedildi.",
+      "couldNotShare": "Paylaşılamadı",
+      "tryScreenshot": "Bunun yerine ekran görüntüsü almayı dene.",
+      "preparing": "Hazırlanıyor…",
+      "shareMonth": "Bu ayı paylaş",
+      "downloadImage": "Görsel olarak indir"
+    },
+    "weeklyFeedback": {
+      "thanks": "Teşekkürler — bu, Theralink'i geliştirmemize yardımcı oluyor.",
+      "question": "Theralink bu hafta sana yardımcı oldu mu?",
+      "saveFailedTitle": "Kaydedilemedi",
+      "saveFailedDesc": "Lütfen tekrar deneyin.",
+      "ariaLabel": "Haftalık geri bildirim",
+      "dismissAria": "Kapat",
+      "responses": {
+        "yes": "Evet",
+        "somewhat": "Biraz",
+        "no": "Hayır"
+      }
+    },
+    "wheel": {
+      "ariaLabel": "İyi oluş çarkı",
+      "today": "Bugün",
+      "whenYouStarted": "Başladığında",
+      "caption": "Merkez = zorlanıyor (0). Dış kenar = gelişiyor (100). Daha geniş bir şekil, daha fazla alanın desteklendiğini hissettiği anlamına gelir."
+    },
+    "journeyMonths": {
+      "title": "Şu ana kadarki hikayen"
+    },
+    "themes": {
+      "title": "Üzerinde çalıştığın konular",
+      "time": "{{count}} kez",
+      "times": "{{count}} kez",
+      "recently": "son zamanlarda {{count}} kez"
+    },
+    "wellbeingAreas": {
+      "overallWellbeing": "Genel iyi oluş",
+      "basedOn": "Son {{label}} içindeki {{count}} check-in'e dayanıyor.",
+      "basedOnWithPrevious": "Son {{label}} içindeki {{count}} check-in'e dayanıyor, öncesindeki {{previousCount}} ile karşılaştırıldığında.",
+      "lowDataNote": "{{count}} check-in'e dayanıyor — bu henüz güvenilir bir eğilim göstermeyebilir.",
+      "improving": "İyileşiyor",
+      "needsAttention": "Dikkat gerektiriyor",
+      "stable": "Sabit",
+      "footNote": "Check-in yapılmayan günler \"Check-in kaydedilmedi\" olarak gösterilir — asla sıfır olarak değil. Her alan, stres dahil, yüksek olanın daha iyi olduğu aynı 0-10 ölçeğini kullanır.",
+      "comparing": "Son {{label}} ile {{previousLabel}} karşılaştırılıyor.",
+      "overallSentence": {
+        "improving": "İşler {{previousLabel}} döneminden daha iyi bir yöne gidiyor.",
+        "needsAttention": "Bazı alanlar {{previousLabel}} döneminden daha zor oldu.",
+        "mixed": "Bazı alanlar yükseliyor, bazıları düşüyor.",
+        "stable": "{{previousLabel}} ile karşılaştırıldığında sabit kalıyor.",
+        "default": "Check-in yapmaya devam et — birkaç gün daha ve sana gerçek bir karşılaştırma gösterebiliriz."
+      }
+    },
+    "timeframes": {
+      "choose": "Bir zaman aralığı seç",
+      "7d": {
+        "label": "7 gün",
+        "job": "Şu anda neler oluyor",
+        "previousLabel": "önceki 7 gün"
+      },
+      "30d": {
+        "label": "30 gün",
+        "job": "İlerliyor muyum",
+        "previousLabel": "önceki 30 gün"
+      },
+      "90d": {
+        "label": "90 gün",
+        "job": "Değişim kalıcı mı",
+        "previousLabel": "önceki 90 gün"
+      },
+      "6m": {
+        "label": "6 ay",
+        "job": "Ne öğrendim",
+        "previousLabel": "önceki 6 ay"
+      }
+    },
+    "areaMeta": {
+      "overall": {
+        "label": "Genel iyi oluş",
+        "meaning": "Tüm alanları birlikte ele alarak genel tablonun nasıl ilerlediği.",
+        "source": "Her gün kaydettiğin her alanın ortalaması, önceki dönemle karşılaştırıldığında."
+      },
+      "mood": {
+        "label": "Ruh hali",
+        "meaning": "Günden güne kendini nasıl hissettiğin.",
+        "source": "Her check-in'de kaydettiğin ruh hali, 1-10 ölçeğinde."
+      },
+      "stress": {
+        "label": "Stres",
+        "meaning": "Ne kadar baskı taşıdığın.",
+        "source": "Stres puanın, daha yüksek puanın her zaman daha az stres anlamına gelmesi için tersine çevrildi."
+      },
+      "energy": {
+        "label": "Enerji",
+        "meaning": "Depoda ne kadar olduğu.",
+        "source": "Check-in'indeki 1-5 enerji cevabı, 0-10'a ölçeklendi."
+      },
+      "sleep": {
+        "label": "Uyku",
+        "meaning": "Ne kadar iyi uyuduğun.",
+        "source": "Check-in'indeki 1-5 uyku cevabı, 0-10'a ölçeklendi."
+      },
+      "manageability": {
+        "label": "Baş edilebilirlik",
+        "meaning": "Taşıdığın şeyin yapılabilir hissettirip hissettirmediği.",
+        "source": "Check-in'deki \"ne kadar baş edilebilir hissettiriyor?\" sorusuna verdiğin cevap."
+      },
+      "emotional": {
+        "label": "Duygusal iyi oluş",
+        "meaning": "Adlandırdığın duyguların dengesi.",
+        "source": "Check-in'lerinde seçtiğin dengeleyici ve zor duyguların karışımı."
+      },
+      "connection": {
+        "label": "Bağlantı",
+        "meaning": "Ne kadar bağlı ya da yalnız hissettiğin.",
+        "source": "Desteklenmiş hissetmekle, ya da yalnız veya kopuk hissetmekle ilgili adlandırdığın duygular."
+      }
+    },
+    "direction": {
+      "improving": "İyileşiyor",
+      "stable": "Sabit",
+      "mixed": "Karışık",
+      "needsAttention": "Dikkat gerektiriyor",
+      "stillLearning": "Hâlâ öğreniyor"
+    },
+    "changeSentence": {
+      "notEnough": "Karşılaştırmak için henüz yeterli check-in yok.",
+      "firstPeriod": "{{area}} için kaydedilen ilk dönem — henüz karşılaştıracak bir şey yok.",
+      "aboutTheSame": "{{previousLabel}} ile aşağı yukarı aynı.",
+      "better": "{{previousLabel}} döneminden {{amount}} daha iyi.",
+      "harder": "{{previousLabel}} döneminden {{amount}} daha zor."
+    }
   }
 }

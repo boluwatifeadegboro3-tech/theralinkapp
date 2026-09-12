@@ -760,5 +760,230 @@
       "recordingCaption": "enregistrement… appuyez sur le carré quand vous avez terminé"
     },
     "continueButton": "Continuer"
+  },
+  "progress": {
+    "header": "Votre bien-être",
+    "subtitle": "Une vue en langage simple de ce que vous avez ressenti, de ce qui a changé et de ce qui pourrait influencer votre bien-être.",
+    "whereYouAreNow": "Où vous en êtes",
+    "amIGettingBetter": "Est-ce que je vais mieux ?",
+    "verdict": {
+      "easier": "Les choses sont plus faciles qu'avant",
+      "harder": "Cela a été plus difficile dernièrement",
+      "same": "À peu près pareil",
+      "unknown": "Pas encore assez de bilans pour comparer"
+    },
+    "comparedWithFirst": "Comparé à vos premiers bilans en {{month}}.",
+    "needMoreCheckIns": "Quatre bilans, dont au moins deux antérieurs, sont nécessaires avant de pouvoir comparer l'évolution.",
+    "whoYoureBecoming": "En qui vous devenez",
+    "whatsChanging": "Ce qui change",
+    "seeTheNumbers": "Voir les chiffres",
+    "somethingWorthNoticing": "Quelque chose qui mérite d'être remarqué",
+    "yourMonths": "Vos mois",
+    "deeperDetail": "Détails approfondis",
+    "seeTheDetail": "Voir le détail",
+    "actionsTaken": "Actions que vous avez entreprises, et ce qui a aidé",
+    "wheelCaption": "Comment chaque aspect de votre vie se sent en ce moment, comparé à vos débuts.",
+    "biggestGrowth": "Plus grande progression : {{areas}}.",
+    "wheelFillsIn": "Cela se remplit une fois que vous avez quelques bilans.",
+    "momentsWorthKeeping": "Moments à retenir",
+    "eachPartOfWellbeing": "Chaque aspect de votre bien-être",
+    "nextLinks": {
+      "patternsTitle": "Tendances",
+      "patternsDesc": "Ce qui a tendance à apparaître ensemble.",
+      "focusTitle": "Votre focus",
+      "focusDesc": "Un domaine, un point de départ.",
+      "supportTitle": "Soutien",
+      "checkInTitle": "Bilan",
+      "checkInDesc": "Ajoutez aujourd'hui à votre dossier."
+    },
+    "supportDesc": {
+      "notEnough": "Des étapes pour maintenant, et de l'aide urgente.",
+      "harder": "Des étapes stabilisantes pour maintenant, et de l'aide urgente.",
+      "same": "Des étapes ciblées pour ce qui semble encore difficile.",
+      "easier": "Des façons de préserver où vous en êtes."
+    },
+    "moodSignal": {
+      "title": "Humeur, deux dernières semaines",
+      "subtitle": "Un signal parmi d'autres, pas un score. Chaque barre est un jour où vous avez évalué votre humeur, de 1 à 10."
+    },
+    "recentActions": {
+      "empty": "Une fois que vous aurez terminé une action de votre focus du jour, un moment ou un parcours guidé, cela apparaîtra ici — avec si cela a aidé ou non.",
+      "helped": "A aidé",
+      "didntHelp": "N'a pas aidé"
+    },
+    "emptyState": {
+      "title": "Vos progrès commencent par un bilan",
+      "body": "Il n'y a encore rien à montrer, et c'est tout à fait normal. Une fois que vous aurez quelques bilans, cette page se remplira d'elle-même : comment évoluent votre humeur et votre stress, ce qui a tendance à vous aider, et le chemin parcouru.",
+      "cta": "Faites votre premier bilan"
+    },
+    "recovery": {
+      "title": "Temps de récupération",
+      "subtitle": "Combien de temps il vous faut pour vous apaiser après un moment difficile.",
+      "whenStarted": "Au début",
+      "now": "Maintenant",
+      "minutes": "{{count}} min",
+      "faster": "Vous vous apaisez environ {{percent}} % plus vite qu'au début.",
+      "longer": "Les moments difficiles mettent un peu plus de temps à s'apaiser ces derniers temps. Cela arrive dans les périodes plus lourdes.",
+      "steady": "Votre temps de récupération reste globalement stable."
+    },
+    "wins": {
+      "title": "Des réussites qui comptent"
+    },
+    "tracks": {
+      "title": "Vos parcours guidés",
+      "active": "Actif",
+      "lessonsDone": "{{completed}} leçons sur {{total}} terminées"
+    },
+    "share": {
+      "title": "Partager avec votre thérapeute",
+      "body": "Envoyez un court résumé de votre situation actuelle, pour que votre prochaine séance commence au bon endroit.",
+      "sentToast": "Envoyé à votre thérapeute",
+      "errorToast": "Cela n'a pas été envoyé. Réessayez dans un instant.",
+      "shared": "Partagé",
+      "sending": "Envoi…",
+      "shareButton": "Partager ce résumé"
+    },
+    "monthInReview": {
+      "title": "Votre mois en résumé",
+      "checkIns": "Bilans",
+      "longestStreak": "Plus longue série",
+      "day": "{{count}} jour",
+      "days": "{{count}} jours",
+      "avgMood": "Humeur moyenne",
+      "avgStress": "Stress moyen",
+      "mostPresent": "Le plus présent :",
+      "downloaded": "Téléchargé",
+      "downloadedDesc": "Votre résumé mensuel a été enregistré sur votre appareil.",
+      "couldNotShare": "Impossible de partager",
+      "tryScreenshot": "Essayez plutôt une capture d'écran.",
+      "preparing": "Préparation…",
+      "shareMonth": "Partager ce mois",
+      "downloadImage": "Télécharger comme image"
+    },
+    "weeklyFeedback": {
+      "thanks": "Merci — cela nous aide à améliorer Theralink.",
+      "question": "Theralink vous a-t-il aidé cette semaine ?",
+      "saveFailedTitle": "Impossible d'enregistrer",
+      "saveFailedDesc": "Veuillez réessayer.",
+      "ariaLabel": "Retour hebdomadaire",
+      "dismissAria": "Ignorer",
+      "responses": {
+        "yes": "Oui",
+        "somewhat": "Un peu",
+        "no": "Non"
+      }
+    },
+    "wheel": {
+      "ariaLabel": "Roue du bien-être",
+      "today": "Aujourd'hui",
+      "whenYouStarted": "À vos débuts",
+      "caption": "Centre = en difficulté (0). Bord extérieur = épanoui (100). Une forme plus large signifie que plus de domaines se sentent soutenus."
+    },
+    "journeyMonths": {
+      "title": "Votre histoire jusqu'ici"
+    },
+    "themes": {
+      "title": "Sujets sur lesquels vous travaillez",
+      "time": "{{count}} fois",
+      "times": "{{count}} fois",
+      "recently": "{{count}} récemment"
+    },
+    "wellbeingAreas": {
+      "overallWellbeing": "Bien-être général",
+      "basedOn": "Basé sur {{count}} bilans au cours des {{label}}.",
+      "basedOnWithPrevious": "Basé sur {{count}} bilans au cours des {{label}}, comparé à {{previousCount}} avant cela.",
+      "lowDataNote": "Basé sur {{count}} bilans — cela peut ne pas encore montrer une tendance fiable.",
+      "improving": "En amélioration",
+      "needsAttention": "Nécessite de l'attention",
+      "stable": "Stable",
+      "footNote": "Les jours sans bilan sont affichés comme \"Aucun bilan enregistré\" — jamais comme zéro. Chaque domaine utilise la même échelle de 0 à 10 où plus haut est meilleur, y compris le stress.",
+      "comparing": "Comparaison des {{label}} avec {{previousLabel}}.",
+      "overallSentence": {
+        "improving": "Les choses évoluent dans une meilleure direction que {{previousLabel}}.",
+        "needsAttention": "Certains domaines ont été plus difficiles que {{previousLabel}}.",
+        "mixed": "Certains domaines montent, d'autres descendent.",
+        "stable": "Stable par rapport à {{previousLabel}}.",
+        "default": "Continuez à faire vos bilans — encore quelques jours et nous pourrons vous montrer une vraie comparaison."
+      }
+    },
+    "timeframes": {
+      "choose": "Choisir une période",
+      "7d": {
+        "label": "7 jours",
+        "job": "Ce qui se passe maintenant",
+        "previousLabel": "les 7 jours précédents"
+      },
+      "30d": {
+        "label": "30 jours",
+        "job": "Est-ce que je progresse",
+        "previousLabel": "les 30 jours précédents"
+      },
+      "90d": {
+        "label": "90 jours",
+        "job": "Le changement dure-t-il",
+        "previousLabel": "les 90 jours précédents"
+      },
+      "6m": {
+        "label": "6 mois",
+        "job": "Qu'ai-je appris",
+        "previousLabel": "les 6 mois précédents"
+      }
+    },
+    "areaMeta": {
+      "overall": {
+        "label": "Bien-être général",
+        "meaning": "Comment évolue votre situation globale, en prenant en compte tous les domaines ensemble.",
+        "source": "La moyenne de chaque domaine enregistré chaque jour, comparée à la période précédente."
+      },
+      "mood": {
+        "label": "Humeur",
+        "meaning": "Comment vous vous êtes senti au quotidien.",
+        "source": "L'humeur que vous enregistrez à chaque bilan, sur une échelle de 1 à 10."
+      },
+      "stress": {
+        "label": "Stress",
+        "meaning": "Combien de pression vous avez porté.",
+        "source": "Votre niveau de stress, inversé pour qu'un score plus élevé signifie toujours moins de stress."
+      },
+      "energy": {
+        "label": "Énergie",
+        "meaning": "Combien d'énergie il vous restait.",
+        "source": "La réponse énergie de 1 à 5 dans votre bilan, mise à l'échelle de 0 à 10."
+      },
+      "sleep": {
+        "label": "Sommeil",
+        "meaning": "Comment vous avez dormi.",
+        "source": "La réponse sommeil de 1 à 5 dans votre bilan, mise à l'échelle de 0 à 10."
+      },
+      "manageability": {
+        "label": "Gérabilité",
+        "meaning": "Si ce que vous portez semble faisable.",
+        "source": "Votre réponse à \"à quel point est-ce gérable ?\" dans le bilan."
+      },
+      "emotional": {
+        "label": "Bien-être émotionnel",
+        "meaning": "L'équilibre des émotions que vous avez nommées.",
+        "source": "Le mélange d'émotions stabilisantes et difficiles que vous avez sélectionnées dans vos bilans."
+      },
+      "connection": {
+        "label": "Connexion",
+        "meaning": "À quel point vous vous êtes senti connecté ou seul.",
+        "source": "Émotions nommées liées au fait de se sentir soutenu, ou seul ou coupé des autres."
+      }
+    },
+    "direction": {
+      "improving": "En amélioration",
+      "stable": "Stable",
+      "mixed": "Mitigé",
+      "needsAttention": "Nécessite de l'attention",
+      "stillLearning": "Encore en apprentissage"
+    },
+    "changeSentence": {
+      "notEnough": "Pas encore assez de bilans pour comparer.",
+      "firstPeriod": "Première période enregistrée pour {{area}} — rien à comparer pour l'instant.",
+      "aboutTheSame": "À peu près pareil que {{previousLabel}}.",
+      "better": "{{amount}} mieux que {{previousLabel}}.",
+      "harder": "{{amount}} plus difficile que {{previousLabel}}."
+    }
   }
 }

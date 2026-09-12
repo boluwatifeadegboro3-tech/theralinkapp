@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
@@ -10,23 +11,36 @@ import { useAuth } from '@/lib/auth';
  * Overall wellbeing is expressed as a direction, never a score out of 100.
  */
 
+import type { TFunction } from 'i18next';
+
 export type Timeframe = '7d' | '30d' | '90d' | '6m';
 
-export const TIMEFRAMES: {
+// Canonical timeframe data — day counts never change with language. Labels
+// are translated via timeframeMeta(t, key)/timeframeList(t) below, which
+// look up dashboard:progress.timeframes.<key>.* by this same key.
+const TIMEFRAME_DAYS: Record<Timeframe, number> = { '7d': 7, '30d': 30, '90d': 90, '6m': 182 };
+export const TIMEFRAME_KEYS: Timeframe[] = ['7d', '30d', '90d', '6m'];
+
+export interface TimeframeMeta {
   key: Timeframe;
   label: string;
   days: number;
   job: string;
   previousLabel: string;
-}[] = [
-  { key: '7d', label: '7 days', days: 7, job: "What's happening now", previousLabel: 'the 7 days before' },
-  { key: '30d', label: '30 days', days: 30, job: 'Am I progressing', previousLabel: 'the 30 days before' },
-  { key: '90d', label: '90 days', days: 90, job: 'Is the change lasting', previousLabel: 'the 90 days before' },
-  { key: '6m', label: '6 months', days: 182, job: 'What have I learned', previousLabel: 'the 6 months before' },
-];
+}
 
-export function timeframeMeta(t: Timeframe) {
-  return TIMEFRAMES.find((x) => x.key === t) ?? TIMEFRAMES[1];
+export function timeframeList(t: TFunction): TimeframeMeta[] {
+  return TIMEFRAME_KEYS.map((key) => ({
+    key,
+    days: TIMEFRAME_DAYS[key],
+    label: t(`progress.timeframes.${key}.label`),
+    job: t(`progress.timeframes.${key}.job`),
+    previousLabel: t(`progress.timeframes.${key}.previousLabel`),
+  }));
+}
+
+export function timeframeMeta(t: TFunction, key: Timeframe): TimeframeMeta {
+  return timeframeList(t).find((x) => x.key === key) ?? timeframeList(t)[1];
 }
 
 export type AreaKey =
@@ -50,6 +64,9 @@ export interface AreaMeta {
   source: string;
 }
 
+// Static English fallback — still consumed as-is by useWellbeingGoal.ts,
+// WellbeingGoalNew.tsx and WellbeingAreaDetail.tsx (not yet part of this i18n
+// pass's scope). New call sites should prefer areaMeta(t, key) below.
 export const AREA_META: Record<AreaKey, AreaMeta> = {
   overall: {
     key: 'overall',
@@ -100,6 +117,16 @@ export const AREA_META: Record<AreaKey, AreaMeta> = {
     source: 'Feelings you named that relate to being supported, or to being lonely or shut off.',
   },
 };
+
+/** Translated per-area label/meaning/source, looked up by the same AreaKey. */
+export function areaMeta(t: TFunction, key: AreaKey): AreaMeta {
+  return {
+    key,
+    label: t(`progress.areaMeta.${key}.label`),
+    meaning: t(`progress.areaMeta.${key}.meaning`),
+    source: t(`progress.areaMeta.${key}.source`),
+  };
+}
 
 export const AREA_ORDER: AreaKey[] = [
   'mood',
@@ -239,21 +266,23 @@ function directionFor(
 }
 
 function changeSentence(
+  t: TFunction,
   label: string,
   direction: AreaDirection,
   delta: number | null,
   previousLabel: string,
 ): string {
-  if (direction === 'still_learning') return 'Not enough check-ins yet to compare.';
-  if (delta == null) return `First period recorded for ${label.toLowerCase()} — nothing to compare with yet.`;
+  if (direction === 'still_learning') return t('progress.changeSentence.notEnough');
+  if (delta == null) return t('progress.changeSentence.firstPeriod', { area: label.toLowerCase() });
   const abs = Math.abs(Math.round(delta * 10) / 10);
-  if (abs < 0.5) return `About the same as ${previousLabel}.`;
+  if (abs < 0.5) return t('progress.changeSentence.aboutTheSame', { previousLabel });
   return delta > 0
-    ? `${abs} better than ${previousLabel}.`
-    : `${abs} harder than ${previousLabel}.`;
+    ? t('progress.changeSentence.better', { amount: abs, previousLabel })
+    : t('progress.changeSentence.harder', { amount: abs, previousLabel });
 }
 
 function buildArea(
+  t: TFunction,
   key: AreaKey,
   dayValues: Map<string, number>,
   prevValues: number[],
@@ -274,9 +303,10 @@ function buildArea(
     values.length,
     values.length ? difficultDays / values.length : 0,
   );
+  const label = areaMeta(t, key).label;
   return {
     key,
-    label: AREA_META[key].label,
+    label,
     direction,
     current,
     previous,
@@ -286,19 +316,20 @@ function buildArea(
     betterDays,
     middleDays,
     difficultDays,
-    changeText: changeSentence(AREA_META[key].label, direction, delta, previousLabel),
+    changeText: changeSentence(t, label, direction, delta, previousLabel),
   };
 }
 
 export function useWellbeingAreas(timeframe: Timeframe) {
   const { user } = useAuth();
+  const { t } = useTranslation('dashboard');
 
   return useQuery<WellbeingAreasData>({
-    queryKey: ['wellbeing-areas', user?.id, timeframe],
+    queryKey: ['wellbeing-areas', user?.id, timeframe, t],
     enabled: !!user?.id,
     staleTime: 60 * 1000,
     queryFn: async () => {
-      const meta = timeframeMeta(timeframe);
+      const meta = timeframeMeta(t, timeframe);
       const days = meta.days;
       const now = new Date();
       const start = new Date(now);
@@ -351,7 +382,7 @@ export function useWellbeingAreas(timeframe: Timeframe) {
           .map((r) => valueFor(key, r))
           .filter((v): v is number => v != null);
 
-        return buildArea(key, dayValues, prevValues, dayKeys, meta.previousLabel);
+        return buildArea(t, key, dayValues, prevValues, dayKeys, meta.previousLabel);
       });
 
       // Overall: mean of the areas available on each day.
@@ -367,7 +398,7 @@ export function useWellbeingAreas(timeframe: Timeframe) {
         const vals = keys.map((k) => valueFor(k, r)).filter((v): v is number => v != null);
         if (vals.length) overallPrev.push(avg(vals) as number);
       });
-      const overall = buildArea('overall', overallDayValues, overallPrev, dayKeys, meta.previousLabel);
+      const overall = buildArea(t, 'overall', overallDayValues, overallPrev, dayKeys, meta.previousLabel);
 
       const byKey = {} as Record<AreaKey, AreaSummary>;
       summaries.forEach((s) => {
@@ -392,18 +423,18 @@ export function useWellbeingAreas(timeframe: Timeframe) {
   });
 }
 
-export function directionLabel(d: AreaDirection): string {
+export function directionLabel(t: TFunction, d: AreaDirection): string {
   switch (d) {
     case 'improving':
-      return 'Improving';
+      return t('progress.direction.improving');
     case 'stable':
-      return 'Stable';
+      return t('progress.direction.stable');
     case 'mixed':
-      return 'Mixed';
+      return t('progress.direction.mixed');
     case 'needs_attention':
-      return 'Needs attention';
+      return t('progress.direction.needsAttention');
     default:
-      return 'Still learning';
+      return t('progress.direction.stillLearning');
   }
 }
 

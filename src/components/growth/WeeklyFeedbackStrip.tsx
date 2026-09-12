@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -14,6 +15,7 @@ const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
  * Never a modal; dismissible; answers persist to weekly_feedback.
  */
 export function WeeklyFeedbackStrip() {
+  const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const { toast } = useToast();
   const [visible, setVisible] = useState(false);
@@ -47,7 +49,7 @@ export function WeeklyFeedbackStrip() {
     if (!user) return;
     const { error } = await supabase.from('weekly_feedback').insert({ user_id: user.id, response });
     if (error) {
-      toast({ title: 'Could not save', description: 'Please try again.', variant: 'destructive' });
+      toast({ title: t('progress.weeklyFeedback.saveFailedTitle'), description: t('progress.weeklyFeedback.saveFailedDesc'), variant: 'destructive' });
       return;
     }
     setAnswered(true);
@@ -61,16 +63,16 @@ export function WeeklyFeedbackStrip() {
       className="rounded-2xl p-4 flex items-center gap-3"
       style={{ background: 'hsl(var(--card))', border: '1px solid hsl(var(--cream-deep))' }}
       role="region"
-      aria-label="Weekly feedback"
+      aria-label={t('progress.weeklyFeedback.ariaLabel')}
     >
       {answered ? (
         <p className="text-[13px] flex-1" style={{ color: 'hsl(var(--forest))' }}>
-          Thank you — that helps us make Theralink better.
+          {t('progress.weeklyFeedback.thanks')}
         </p>
       ) : (
         <>
           <p className="text-[13px] flex-1" style={{ color: 'hsl(var(--ink))' }}>
-            Did Theralink help you this week?
+            {t('progress.weeklyFeedback.question')}
           </p>
           <div className="flex items-center gap-1.5">
             {(['yes', 'somewhat', 'no'] as Response[]).map((r) => (
@@ -81,7 +83,7 @@ export function WeeklyFeedbackStrip() {
                 className="rounded-full px-3 py-1.5 text-[12.5px] capitalize transition-colors"
                 style={{ border: '1px solid hsl(var(--cream-deep))', color: 'hsl(var(--forest))', background: 'hsl(var(--cream))' }}
               >
-                {r}
+                {t(`progress.weeklyFeedback.responses.${r}`)}
               </button>
             ))}
           </div>
@@ -90,7 +92,7 @@ export function WeeklyFeedbackStrip() {
       <button
         type="button"
         onClick={dismiss}
-        aria-label="Dismiss"
+        aria-label={t('progress.weeklyFeedback.dismissAria')}
         className="shrink-0 p-1 rounded-full hover:opacity-70"
         style={{ color: 'hsl(var(--ink-muted))' }}
       >

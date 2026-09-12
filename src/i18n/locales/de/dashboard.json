@@ -761,5 +761,230 @@
       "recordingCaption": "Aufnahme läuft… tippen Sie auf das Quadrat, wenn Sie fertig sind"
     },
     "continueButton": "Weiter"
+  },
+  "progress": {
+    "header": "Ihr Wohlbefinden",
+    "subtitle": "Ein Überblick in einfacher Sprache darüber, wie Sie sich gefühlt haben, was sich verändert hat und was Ihr Wohlbefinden beeinflussen könnte.",
+    "whereYouAreNow": "Wo Sie jetzt stehen",
+    "amIGettingBetter": "Geht es mir besser?",
+    "verdict": {
+      "easier": "Es ist leichter als vorher",
+      "harder": "Es war zuletzt schwerer",
+      "same": "Etwa gleich",
+      "unknown": "Noch nicht genug Check-ins zum Vergleichen"
+    },
+    "comparedWithFirst": "Verglichen mit Ihren ersten Check-ins im {{month}}.",
+    "needMoreCheckIns": "Vier Check-ins, davon mindestens zwei frühere, werden benötigt, bevor wir Veränderungen vergleichen können.",
+    "whoYoureBecoming": "Wer Sie werden",
+    "whatsChanging": "Was sich verändert",
+    "seeTheNumbers": "Zahlen ansehen",
+    "somethingWorthNoticing": "Etwas, das es wert ist, bemerkt zu werden",
+    "yourMonths": "Ihre Monate",
+    "deeperDetail": "Tiefere Details",
+    "seeTheDetail": "Details ansehen",
+    "actionsTaken": "Maßnahmen, die Sie ergriffen haben, und was geholfen hat",
+    "wheelCaption": "Wie sich jeder Lebensbereich gerade anfühlt, verglichen mit Ihrem Ausgangspunkt.",
+    "biggestGrowth": "Größtes Wachstum: {{areas}}.",
+    "wheelFillsIn": "Dies füllt sich, sobald Sie ein paar Check-ins haben.",
+    "momentsWorthKeeping": "Momente, die es wert sind, festgehalten zu werden",
+    "eachPartOfWellbeing": "Jeder Teil Ihres Wohlbefindens",
+    "nextLinks": {
+      "patternsTitle": "Muster",
+      "patternsDesc": "Was tendenziell zusammen auftritt.",
+      "focusTitle": "Ihr Fokus",
+      "focusDesc": "Ein Bereich, ein Ausgangspunkt.",
+      "supportTitle": "Unterstützung",
+      "checkInTitle": "Check-in",
+      "checkInDesc": "Fügen Sie heute Ihrem Verlauf hinzu."
+    },
+    "supportDesc": {
+      "notEnough": "Schritte für jetzt und dringende Hilfe.",
+      "harder": "Stabilisierende Schritte für jetzt und dringende Hilfe.",
+      "same": "Gezielte Schritte für das, was noch schwerfällt.",
+      "easier": "Wege, um zu halten, wo Sie stehen."
+    },
+    "moodSignal": {
+      "title": "Stimmung, letzte zwei Wochen",
+      "subtitle": "Ein Signal unter mehreren, kein Wert. Jeder Balken ist ein Tag, an dem Sie Ihre Stimmung von 1 bis 10 bewertet haben."
+    },
+    "recentActions": {
+      "empty": "Sobald Sie eine Aktion aus Ihrem heutigen Fokus, einem Moment oder einem geführten Kurs abschließen, erscheint sie hier — mit der Info, ob sie geholfen hat.",
+      "helped": "Hat geholfen",
+      "didntHelp": "Hat nicht geholfen"
+    },
+    "emptyState": {
+      "title": "Ihr Fortschritt beginnt mit einem Check-in",
+      "body": "Es gibt noch nichts zu zeigen, und das ist völlig in Ordnung. Sobald Sie ein paar Check-ins haben, füllt sich diese Seite von selbst: wie sich Ihre Stimmung und Ihr Stress verändern, was Ihnen tendenziell hilft, und wie weit Sie gekommen sind.",
+      "cta": "Machen Sie Ihren ersten Check-in"
+    },
+    "recovery": {
+      "title": "Erholungszeit",
+      "subtitle": "Wie lange es dauert, bis Sie sich nach einem schwierigen Moment beruhigen.",
+      "whenStarted": "Zu Beginn",
+      "now": "Jetzt",
+      "minutes": "{{count}} Min",
+      "faster": "Sie beruhigen sich etwa {{percent}} % schneller als zu Beginn.",
+      "longer": "Schwierige Momente brauchen zuletzt etwas länger, um sich zu legen. Das passiert in schwereren Phasen.",
+      "steady": "Ihre Erholungszeit bleibt ungefähr stabil."
+    },
+    "wins": {
+      "title": "Erfolge, die zählen"
+    },
+    "tracks": {
+      "title": "Ihre geführten Kurse",
+      "active": "Aktiv",
+      "lessonsDone": "{{completed}} von {{total}} Lektionen abgeschlossen"
+    },
+    "share": {
+      "title": "Mit Ihrem Therapeuten teilen",
+      "body": "Senden Sie eine kurze Zusammenfassung Ihrer aktuellen Situation, damit Ihre nächste Sitzung an der richtigen Stelle beginnt.",
+      "sentToast": "An Ihren Therapeuten gesendet",
+      "errorToast": "Das wurde nicht gesendet. Bitte versuchen Sie es gleich noch einmal.",
+      "shared": "Geteilt",
+      "sending": "Wird gesendet…",
+      "shareButton": "Diese Momentaufnahme teilen"
+    },
+    "monthInReview": {
+      "title": "Ihr Monatsrückblick",
+      "checkIns": "Check-ins",
+      "longestStreak": "Längste Serie",
+      "day": "{{count}} Tag",
+      "days": "{{count}} Tage",
+      "avgMood": "Durchschnittliche Stimmung",
+      "avgStress": "Durchschnittlicher Stress",
+      "mostPresent": "Am häufigsten:",
+      "downloaded": "Heruntergeladen",
+      "downloadedDesc": "Ihr Monatsrückblick wurde auf Ihrem Gerät gespeichert.",
+      "couldNotShare": "Konnte nicht geteilt werden",
+      "tryScreenshot": "Versuchen Sie stattdessen einen Screenshot.",
+      "preparing": "Wird vorbereitet…",
+      "shareMonth": "Diesen Monat teilen",
+      "downloadImage": "Als Bild herunterladen"
+    },
+    "weeklyFeedback": {
+      "thanks": "Danke — das hilft uns, Theralink zu verbessern.",
+      "question": "Hat Theralink Ihnen diese Woche geholfen?",
+      "saveFailedTitle": "Konnte nicht gespeichert werden",
+      "saveFailedDesc": "Bitte versuchen Sie es erneut.",
+      "ariaLabel": "Wöchentliches Feedback",
+      "dismissAria": "Schließen",
+      "responses": {
+        "yes": "Ja",
+        "somewhat": "Etwas",
+        "no": "Nein"
+      }
+    },
+    "wheel": {
+      "ariaLabel": "Wohlbefindensrad",
+      "today": "Heute",
+      "whenYouStarted": "Zu Beginn",
+      "caption": "Mitte = kämpfend (0). Äußerer Rand = aufblühend (100). Eine breitere Form bedeutet, dass sich mehr Bereiche unterstützt fühlen."
+    },
+    "journeyMonths": {
+      "title": "Ihre bisherige Geschichte"
+    },
+    "themes": {
+      "title": "Themen, an denen Sie arbeiten",
+      "time": "{{count}} Mal",
+      "times": "{{count}} Mal",
+      "recently": "{{count}} kürzlich"
+    },
+    "wellbeingAreas": {
+      "overallWellbeing": "Allgemeines Wohlbefinden",
+      "basedOn": "Basierend auf {{count}} Check-ins in den letzten {{label}}.",
+      "basedOnWithPrevious": "Basierend auf {{count}} Check-ins in den letzten {{label}}, verglichen mit {{previousCount}} davor.",
+      "lowDataNote": "Basierend auf {{count}} Check-ins — dies zeigt möglicherweise noch keinen verlässlichen Trend.",
+      "improving": "Verbessert sich",
+      "needsAttention": "Braucht Aufmerksamkeit",
+      "stable": "Stabil",
+      "footNote": "Tage ohne Check-in werden als \"Kein Check-in erfasst\" angezeigt — nie als null. Jeder Bereich verwendet dieselbe 0-10-Skala, bei der höher besser ist, auch beim Stress.",
+      "comparing": "Vergleich der letzten {{label}} mit {{previousLabel}}.",
+      "overallSentence": {
+        "improving": "Die Dinge entwickeln sich in eine bessere Richtung als {{previousLabel}}.",
+        "needsAttention": "Manche Bereiche waren schwerer als {{previousLabel}}.",
+        "mixed": "Manche Bereiche steigen, andere sinken.",
+        "stable": "Stabil im Vergleich zu {{previousLabel}}.",
+        "default": "Machen Sie weiter Check-ins — noch ein paar Tage, dann können wir Ihnen einen echten Vergleich zeigen."
+      }
+    },
+    "timeframes": {
+      "choose": "Zeitraum wählen",
+      "7d": {
+        "label": "7 Tage",
+        "job": "Was gerade passiert",
+        "previousLabel": "die 7 Tage davor"
+      },
+      "30d": {
+        "label": "30 Tage",
+        "job": "Mache ich Fortschritte",
+        "previousLabel": "die 30 Tage davor"
+      },
+      "90d": {
+        "label": "90 Tage",
+        "job": "Hält die Veränderung an",
+        "previousLabel": "die 90 Tage davor"
+      },
+      "6m": {
+        "label": "6 Monate",
+        "job": "Was habe ich gelernt",
+        "previousLabel": "die 6 Monate davor"
+      }
+    },
+    "areaMeta": {
+      "overall": {
+        "label": "Allgemeines Wohlbefinden",
+        "meaning": "Wie sich Ihr Gesamtbild entwickelt, unter Berücksichtigung aller Bereiche zusammen.",
+        "source": "Der Durchschnitt jedes Bereichs, den Sie an jedem Tag erfasst haben, verglichen mit dem vorherigen Zeitraum."
+      },
+      "mood": {
+        "label": "Stimmung",
+        "meaning": "Wie Sie sich Tag für Tag gefühlt haben.",
+        "source": "Die Stimmung, die Sie bei jedem Check-in auf einer Skala von 1-10 erfassen."
+      },
+      "stress": {
+        "label": "Stress",
+        "meaning": "Wie viel Druck Sie getragen haben.",
+        "source": "Ihre Stressbewertung, umgekehrt, sodass ein höherer Wert immer weniger Stress bedeutet."
+      },
+      "energy": {
+        "label": "Energie",
+        "meaning": "Wie viel Sie im Tank hatten.",
+        "source": "Die 1-5-Energieantwort in Ihrem Check-in, skaliert auf 0-10."
+      },
+      "sleep": {
+        "label": "Schlaf",
+        "meaning": "Wie gut Sie geschlafen haben.",
+        "source": "Die 1-5-Schlafantwort in Ihrem Check-in, skaliert auf 0-10."
+      },
+      "manageability": {
+        "label": "Bewältigbarkeit",
+        "meaning": "Ob sich das, was Sie tragen, machbar anfühlt.",
+        "source": "Ihre Antwort auf \"wie bewältigbar fühlt es sich an?\" im Check-in."
+      },
+      "emotional": {
+        "label": "Emotionales Wohlbefinden",
+        "meaning": "Die Balance der Gefühle, die Sie benannt haben.",
+        "source": "Die Mischung aus stabilisierenden und schwierigen Gefühlen, die Sie in Ihren Check-ins ausgewählt haben."
+      },
+      "connection": {
+        "label": "Verbindung",
+        "meaning": "Wie verbunden oder allein Sie sich gefühlt haben.",
+        "source": "Von Ihnen genannte Gefühle, die mit Unterstützung oder mit Einsamkeit oder Abgeschnittensein zu tun haben."
+      }
+    },
+    "direction": {
+      "improving": "Verbessert sich",
+      "stable": "Stabil",
+      "mixed": "Gemischt",
+      "needsAttention": "Braucht Aufmerksamkeit",
+      "stillLearning": "Noch am Lernen"
+    },
+    "changeSentence": {
+      "notEnough": "Noch nicht genug Check-ins zum Vergleichen.",
+      "firstPeriod": "Erster erfasster Zeitraum für {{area}} — noch nichts zum Vergleichen.",
+      "aboutTheSame": "Etwa gleich wie {{previousLabel}}.",
+      "better": "{{amount}} besser als {{previousLabel}}.",
+      "harder": "{{amount}} schwerer als {{previousLabel}}."
+    }
   }
 }

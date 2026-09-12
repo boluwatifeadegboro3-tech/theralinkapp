@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
 import { ArrowDownRight, ArrowUpRight, Minus, Lock, Sparkles, ChevronDown, Lightbulb, Target, LifeBuoy, NotebookPen, Eye, ThumbsUp } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
@@ -35,16 +36,16 @@ const KEY_MOVER_LABELS = ['Mood', 'Stress', 'Sleep', 'Energy', 'Anxiety'];
 
 type Verdict = 'easier' | 'same' | 'harder' | 'unknown';
 
-function verdictCopy(v: Verdict) {
+function verdictCopy(t: (key: string) => string, v: Verdict) {
   switch (v) {
     case 'easier':
-      return 'Things are easier than they were';
+      return t('progress.verdict.easier');
     case 'harder':
-      return "It's been harder lately";
+      return t('progress.verdict.harder');
     case 'same':
-      return 'About the same';
+      return t('progress.verdict.same');
     default:
-      return 'Not enough check-ins yet to compare';
+      return t('progress.verdict.unknown');
   }
 }
 
@@ -79,15 +80,16 @@ function MoverRow({ t }: { t: TrendItem }) {
  * can see move — never collapsed into a single "score".
  */
 function MoodSignalCard({ daily }: { daily: DailyPoint[] }) {
+  const { t } = useTranslation('dashboard');
   const points = daily.filter((d) => d.mood !== null).slice(-14);
   if (points.length < 3) return null;
   return (
     <div className="rounded-2xl p-5" style={CARD}>
       <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-        Mood, last two weeks
+        {t('progress.moodSignal.title')}
       </p>
       <p className="text-[12.5px] mt-1 mb-3 leading-snug" style={{ color: INK_SOFT }}>
-        One signal among several, not a score. Each bar is a day you rated your mood, 1 to 10.
+        {t('progress.moodSignal.subtitle')}
       </p>
       <div className="flex items-end gap-1 h-14">
         {points.map((d) => (
@@ -131,11 +133,11 @@ function RecentActionsCard({
 }: {
   recent: { id: string; actionTitle: string; focusArea: string | null; completedAt: string; foundHelpful: boolean | null }[];
 }) {
+  const { t } = useTranslation('dashboard');
   if (recent.length === 0) {
     return (
       <p className="text-[13px] leading-relaxed" style={{ color: INK_SOFT }}>
-        Once you complete an action from Today's Focus, a moment, or a guided track, it will show up here — with
-        whether it helped.
+        {t('progress.recentActions.empty')}
       </p>
     );
   }
@@ -151,12 +153,12 @@ function RecentActionsCard({
           </div>
           {r.foundHelpful === true && (
             <span className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-medium shrink-0" style={{ background: '#eef6f1', color: FOREST_DEEP }}>
-              <ThumbsUp className="h-3 w-3" /> Helped
+              <ThumbsUp className="h-3 w-3" /> {t('progress.recentActions.helped')}
             </span>
           )}
           {r.foundHelpful === false && (
             <span className="inline-flex items-center rounded-full px-2 py-1 text-[11px] font-medium shrink-0" style={{ background: '#fbf3f0', color: '#a8563f' }}>
-              Didn't help
+              {t('progress.recentActions.didntHelp')}
             </span>
           )}
         </li>
@@ -166,6 +168,7 @@ function RecentActionsCard({
 }
 
 export default function Growth() {
+  const { t } = useTranslation('dashboard');
   usePageMeta({
     title: 'Your Wellbeing | Theralink',
     description: 'Am I getting better? See where you stand and why.',
@@ -192,9 +195,9 @@ export default function Growth() {
   let verdict: Verdict = 'unknown';
   let movers: TrendItem[] = [];
   if (data?.hasEnough) {
-    movers = data.trends.filter((t) => KEY_MOVER_LABELS.includes(t.label));
+    movers = data.trends.filter((tr) => KEY_MOVER_LABELS.includes(tr.label));
     if (movers.length === 0) movers = data.trends.slice(0, 5);
-    const score = movers.reduce((sum, t) => sum + (t.direction === 'flat' ? 0 : t.good ? 1 : -1), 0);
+    const score = movers.reduce((sum, tr) => sum + (tr.direction === 'flat' ? 0 : tr.good ? 1 : -1), 0);
     verdict = score > 0 ? 'easier' : score < 0 ? 'harder' : 'same';
   }
 
@@ -205,12 +208,12 @@ export default function Growth() {
   // otherwise disagree (a positive trend verdict next to "urgent help"
   // copy keyed off a still-low absolute level the page never shows).
   const supportDesc = !data?.hasEnough
-    ? 'Steps for right now, and urgent help.'
+    ? t('progress.supportDesc.notEnough')
     : verdict === 'harder'
-      ? 'Steadying steps for right now, and urgent help.'
+      ? t('progress.supportDesc.harder')
       : verdict === 'same'
-        ? 'Targeted steps for what still feels hard.'
-        : 'Ways to hold onto where you are.';
+        ? t('progress.supportDesc.same')
+        : t('progress.supportDesc.easier');
 
 
   return (
@@ -223,7 +226,7 @@ export default function Growth() {
         style={{ background: 'rgba(250,248,243,0.92)', borderColor: '#ece9e0' }}
       >
         <SmartBackButton label="" size="icon" ariaLabel="Back" />
-        <h1 className="font-semibold text-lg flex-1" style={{ color: INK }}>Your Wellbeing</h1>
+        <h1 className="font-semibold text-lg flex-1" style={{ color: INK }}>{t('progress.header')}</h1>
       </header>
 
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
@@ -231,7 +234,7 @@ export default function Growth() {
           <NextSessionPill className="w-full" />
           <PrivacyNote />
           <p className="text-[14px] leading-relaxed" style={{ color: INK_SOFT }}>
-            A plain-language view of how you have felt, what has changed, and what may be shaping your wellbeing.
+            {t('progress.subtitle')}
           </p>
 
 
@@ -247,23 +250,23 @@ export default function Growth() {
             <>
               {/* 1. Where you are now */}
               <section className="space-y-4">
-                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>Where you are now</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>{t('progress.whereYouAreNow')}</p>
 
                 <div className="rounded-2xl p-6" style={verdictStyle(verdict)}>
                   <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'inherit', opacity: 0.75 }}>
-                    Am I getting better?
+                    {t('progress.amIGettingBetter')}
                   </p>
                   <p className="text-[24px] font-semibold leading-tight mt-1" style={{ color: verdict === 'same' ? INK : 'inherit' }}>
-                    {verdictCopy(verdict)}
+                    {verdictCopy(t, verdict)}
                   </p>
                   {verdict !== 'unknown' && firstCheckInLabel && (
                     <p className="text-[13.5px] mt-2" style={{ color: verdict === 'same' ? INK_SOFT : 'inherit', opacity: verdict === 'same' ? 1 : 0.85 }}>
-                      Compared with your first check-ins in {firstCheckInLabel}.
+                      {t('progress.comparedWithFirst', { month: firstCheckInLabel })}
                     </p>
                   )}
                   {verdict === 'unknown' && (
                     <p className="text-[13.5px] mt-2" style={{ color: INK_SOFT }}>
-                      Four check-ins, including at least two earlier check-ins, are needed before we compare change.
+                      {t('progress.needMoreCheckIns')}
                     </p>
                   )}
                 </div>
@@ -273,7 +276,7 @@ export default function Growth() {
                 {data.becoming.length > 0 && (
                   <div className="rounded-2xl p-5" style={CARD}>
                     <p className="text-[11px] font-semibold uppercase tracking-wider mb-2.5" style={{ color: MUTED }}>
-                      Who you're becoming
+                      {t('progress.whoYoureBecoming')}
                     </p>
                     <ul className="space-y-1.5">
                       {data.becoming.map((line) => (
@@ -290,11 +293,11 @@ export default function Growth() {
               {/* 2. What's changing */}
               {movers.length > 0 && (
                 <section className="space-y-3 pt-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>What's changing</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>{t('progress.whatsChanging')}</p>
                   <div className="rounded-2xl overflow-hidden" style={CARD}>
                     <div className="p-5 -mb-2.5">
-                      {movers.map((t) => (
-                        <MoverRow key={t.key} t={t} />
+                      {movers.map((mv) => (
+                        <MoverRow key={mv.key} t={mv} />
                       ))}
                     </div>
                     {data.comparisons.some((c) => c.then !== null && c.now !== null) && (
@@ -305,7 +308,7 @@ export default function Growth() {
                           className="w-full flex items-center justify-between px-5 py-3 text-left"
                           aria-expanded={numbersOpen}
                         >
-                          <span className="text-[12.5px] font-medium" style={{ color: INK }}>See the numbers</span>
+                          <span className="text-[12.5px] font-medium" style={{ color: INK }}>{t('progress.seeTheNumbers')}</span>
                           <ChevronDown
                             className="h-4 w-4 transition-transform"
                             style={{ color: MUTED, transform: numbersOpen ? 'rotate(180deg)' : 'none' }}
@@ -331,7 +334,7 @@ export default function Growth() {
               {/* 2b. Something worth noticing */}
               {notices.length > 0 && (
                 <section className="space-y-3 pt-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>Something worth noticing</p>
+                  <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>{t('progress.somethingWorthNoticing')}</p>
                   <div className="space-y-2.5">
                     {notices.map((n) => (
                       <NoticeCard key={n.id} n={n} />
@@ -345,14 +348,14 @@ export default function Growth() {
 
               {/* 3. Your months */}
               <section className="space-y-4 pt-4">
-                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>Your months</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>{t('progress.yourMonths')}</p>
                 <JourneyMonths events={data.events} />
                 <MonthInReview />
               </section>
 
               {/* 4. Deeper detail, collapsed by default */}
               <section className="space-y-3 pt-4">
-                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>Deeper detail</p>
+                <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>{t('progress.deeperDetail')}</p>
 
 
               <div className="rounded-2xl overflow-hidden" style={CARD}>
@@ -364,7 +367,7 @@ export default function Growth() {
                   aria-expanded={detailsOpen}
                 >
                   <span className="text-[13.5px] font-semibold" style={{ color: INK }}>
-                    See the detail
+                    {t('progress.seeTheDetail')}
                   </span>
                   <ChevronDown
                     className="h-4 w-4 transition-transform"
@@ -387,7 +390,7 @@ export default function Growth() {
                     {/* Actions and what's helped */}
                     <div>
                       <p className="text-[12.5px] font-medium mb-2" style={{ color: INK_SOFT }}>
-                        Actions you've taken, and what's helped
+                        {t('progress.actionsTaken')}
                       </p>
                       <RecentActionsCard recent={patterns?.recent ?? []} />
                     </div>
@@ -395,20 +398,20 @@ export default function Growth() {
                     {/* Wellbeing wheel */}
                     <div>
                       <p className="text-[12.5px] font-medium mb-2" style={{ color: INK_SOFT }}>
-                        How each part of life feels right now, compared with where you started.
+                        {t('progress.wheelCaption')}
                       </p>
                       {data.wheelReady ? (
                         <>
                           <WellbeingWheel points={data.wheel} />
                           {data.wheelGrown.length > 0 && (
                             <p className="text-[12.5px] mt-3 text-center leading-snug" style={{ color: INK }}>
-                              Biggest growth: <strong>{data.wheelGrown.join(' and ')}</strong>.
+                              {t('progress.biggestGrowth', { areas: data.wheelGrown.join(' and ') })}
                             </p>
                           )}
                         </>
                       ) : (
                         <p className="text-[13px] py-6 text-center leading-relaxed" style={{ color: INK_SOFT }}>
-                          This fills in once you have a handful of check-ins.
+                          {t('progress.wheelFillsIn')}
                         </p>
                       )}
                     </div>
@@ -416,7 +419,7 @@ export default function Growth() {
                     {/* Milestones */}
                     <div>
                       <p className="text-[12.5px] font-medium mb-2" style={{ color: INK_SOFT }}>
-                        Moments worth keeping
+                        {t('progress.momentsWorthKeeping')}
                       </p>
                       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                         {data.milestones.map((m) => (
@@ -445,14 +448,14 @@ export default function Growth() {
                     {/* Each part of your wellbeing */}
                     <div>
                       <p className="text-[12.5px] font-medium mb-2" style={{ color: INK_SOFT }}>
-                        Each part of your wellbeing
+                        {t('progress.eachPartOfWellbeing')}
                       </p>
                       <WellbeingAreasSection />
                     </div>
 
                     <ShareWithTherapistCard
                       therapistLinkId={data.therapistLinkId}
-                      summary={`${verdictCopy(verdict)}. ${movers.slice(0, 3).map((m) => m.phrase).join(' ')}`}
+                      summary={`${verdictCopy(t, verdict)}. ${movers.slice(0, 3).map((m) => m.phrase).join(' ')}`}
                     />
 
                     <WeeklyFeedbackStrip />
@@ -464,10 +467,10 @@ export default function Growth() {
               {/* Where to go next */}
               <div className="grid grid-cols-2 gap-3 pt-2">
                 {[
-                  { href: '/insights', Icon: Lightbulb, title: 'Patterns', desc: 'What tends to show up together.' },
-                  { href: '/focus/goal', Icon: Target, title: 'Your focus', desc: 'One area, one starting point.' },
-                  { href: '/support', Icon: LifeBuoy, title: 'Support', desc: supportDesc },
-                  { href: '/check-in', Icon: NotebookPen, title: 'Check in', desc: 'Add today to your record.' },
+                  { href: '/insights', Icon: Lightbulb, title: t('progress.nextLinks.patternsTitle'), desc: t('progress.nextLinks.patternsDesc') },
+                  { href: '/focus/goal', Icon: Target, title: t('progress.nextLinks.focusTitle'), desc: t('progress.nextLinks.focusDesc') },
+                  { href: '/support', Icon: LifeBuoy, title: t('progress.nextLinks.supportTitle'), desc: supportDesc },
+                  { href: '/check-in', Icon: NotebookPen, title: t('progress.nextLinks.checkInTitle'), desc: t('progress.nextLinks.checkInDesc') },
                 ].map(({ href, Icon, title, desc }) => (
                   <a key={href} href={href} className="block rounded-2xl p-4" style={{ ...CARD }}>
                     <span className="flex h-9 w-9 items-center justify-center rounded-full mb-3" style={{ background: CREAM }}>

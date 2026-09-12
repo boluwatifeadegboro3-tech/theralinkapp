@@ -760,5 +760,230 @@
       "recordingCaption": "녹음 중… 끝나면 네모를 눌러주세요"
     },
     "continueButton": "계속하기"
+  },
+  "progress": {
+    "header": "당신의 웰빙",
+    "subtitle": "당신이 어떻게 느껴왔는지, 무엇이 변했는지, 그리고 웰빙에 영향을 줄 수 있는 것을 쉬운 말로 보여줍니다.",
+    "whereYouAreNow": "지금 당신의 상태",
+    "amIGettingBetter": "나아지고 있나요?",
+    "verdict": {
+      "easier": "예전보다 수월해졌어요",
+      "harder": "최근 더 힘들었어요",
+      "same": "거의 비슷해요",
+      "unknown": "비교하기엔 아직 체크인이 부족해요"
+    },
+    "comparedWithFirst": "{{month}}의 첫 체크인과 비교했어요.",
+    "needMoreCheckIns": "변화를 비교하려면 이전 기록 최소 2개를 포함해 4개의 체크인이 필요해요.",
+    "whoYoureBecoming": "당신이 되어가고 있는 모습",
+    "whatsChanging": "변화하고 있는 것",
+    "seeTheNumbers": "숫자 보기",
+    "somethingWorthNoticing": "주목할 만한 것",
+    "yourMonths": "당신의 지난 달들",
+    "deeperDetail": "더 깊은 세부 정보",
+    "seeTheDetail": "세부 정보 보기",
+    "actionsTaken": "당신이 취한 행동, 그리고 무엇이 도움이 되었는지",
+    "wheelCaption": "삶의 각 부분이 시작했을 때와 비교해 지금 어떻게 느껴지는지.",
+    "biggestGrowth": "가장 큰 성장: {{areas}}.",
+    "wheelFillsIn": "체크인을 몇 번 하면 이 부분이 채워질 거예요.",
+    "momentsWorthKeeping": "간직할 만한 순간들",
+    "eachPartOfWellbeing": "웰빙의 각 부분",
+    "nextLinks": {
+      "patternsTitle": "패턴",
+      "patternsDesc": "함께 나타나는 경향이 있는 것.",
+      "focusTitle": "당신의 포커스",
+      "focusDesc": "한 영역, 한 시작점.",
+      "supportTitle": "지원",
+      "checkInTitle": "체크인",
+      "checkInDesc": "오늘을 기록에 추가하세요."
+    },
+    "supportDesc": {
+      "notEnough": "지금을 위한 단계, 그리고 긴급 도움.",
+      "harder": "지금을 위한 안정화 단계, 그리고 긴급 도움.",
+      "same": "여전히 힘든 부분을 위한 맞춤 단계.",
+      "easier": "지금 상태를 유지하는 방법."
+    },
+    "moodSignal": {
+      "title": "기분, 지난 2주",
+      "subtitle": "여러 신호 중 하나일 뿐, 점수가 아니에요. 각 막대는 1부터 10까지 기분을 평가한 날이에요."
+    },
+    "recentActions": {
+      "empty": "오늘의 포커스, 모먼트, 가이드 트랙에서 행동을 완료하면 도움이 되었는지와 함께 여기에 표시돼요.",
+      "helped": "도움이 됐어요",
+      "didntHelp": "도움이 안 됐어요"
+    },
+    "emptyState": {
+      "title": "당신의 진행 상황은 체크인 하나로 시작해요",
+      "body": "아직 보여드릴 게 없지만, 그건 전혀 문제 없어요. 체크인을 몇 번 하면 이 페이지가 저절로 채워져요: 기분과 스트레스가 어떻게 움직이는지, 무엇이 도움이 되는 경향이 있는지, 그리고 얼마나 멀리 왔는지.",
+      "cta": "첫 체크인 하기"
+    },
+    "recovery": {
+      "title": "회복 시간",
+      "subtitle": "힘든 순간 이후 진정되기까지 걸리는 시간.",
+      "whenStarted": "시작했을 때",
+      "now": "지금",
+      "minutes": "{{count}}분",
+      "faster": "시작했을 때보다 약 {{percent}}% 더 빠르게 진정되고 있어요.",
+      "longer": "최근 힘든 순간이 진정되기까지 조금 더 오래 걸리고 있어요. 더 힘든 시기에 일어나는 일이에요.",
+      "steady": "회복 시간이 대체로 안정적으로 유지되고 있어요."
+    },
+    "wins": {
+      "title": "셀 만한 성취들"
+    },
+    "tracks": {
+      "title": "당신의 가이드 트랙",
+      "active": "진행 중",
+      "lessonsDone": "{{total}}개 중 {{completed}}개 레슨 완료"
+    },
+    "share": {
+      "title": "치료사와 공유하기",
+      "body": "지금 상태에 대한 짧은 요약을 보내서 다음 세션이 올바른 지점에서 시작되도록 하세요.",
+      "sentToast": "치료사에게 전송됨",
+      "errorToast": "전송되지 않았어요. 잠시 후 다시 시도해 주세요.",
+      "shared": "공유됨",
+      "sending": "전송 중…",
+      "shareButton": "이 스냅샷 공유하기"
+    },
+    "monthInReview": {
+      "title": "이번 달 돌아보기",
+      "checkIns": "체크인",
+      "longestStreak": "최장 연속 기록",
+      "day": "{{count}}일",
+      "days": "{{count}}일",
+      "avgMood": "평균 기분",
+      "avgStress": "평균 스트레스",
+      "mostPresent": "가장 많이 나타난 것:",
+      "downloaded": "다운로드됨",
+      "downloadedDesc": "이번 달 요약이 기기에 저장되었어요.",
+      "couldNotShare": "공유할 수 없었어요",
+      "tryScreenshot": "대신 스크린샷을 찍어보세요.",
+      "preparing": "준비 중…",
+      "shareMonth": "이번 달 공유하기",
+      "downloadImage": "이미지로 다운로드"
+    },
+    "weeklyFeedback": {
+      "thanks": "감사해요 — Theralink를 개선하는 데 도움이 돼요.",
+      "question": "이번 주 Theralink가 도움이 되었나요?",
+      "saveFailedTitle": "저장하지 못했습니다",
+      "saveFailedDesc": "다시 시도해 주세요.",
+      "ariaLabel": "주간 피드백",
+      "dismissAria": "닫기",
+      "responses": {
+        "yes": "네",
+        "somewhat": "어느 정도",
+        "no": "아니요"
+      }
+    },
+    "wheel": {
+      "ariaLabel": "웰빙 휠",
+      "today": "오늘",
+      "whenYouStarted": "시작했을 때",
+      "caption": "중심 = 힘든 상태(0). 바깥쪽 가장자리 = 번영하는 상태(100). 형태가 넓을수록 더 많은 영역이 지지받는다고 느껴요."
+    },
+    "journeyMonths": {
+      "title": "지금까지의 이야기"
+    },
+    "themes": {
+      "title": "당신이 다루고 있는 주제들",
+      "time": "{{count}}번",
+      "times": "{{count}}번",
+      "recently": "최근 {{count}}번"
+    },
+    "wellbeingAreas": {
+      "overallWellbeing": "전반적인 웰빙",
+      "basedOn": "지난 {{label}} 동안의 {{count}}개 체크인 기준.",
+      "basedOnWithPrevious": "지난 {{label}} 동안의 {{count}}개 체크인 기준, 그 이전 {{previousCount}}개와 비교.",
+      "lowDataNote": "{{count}}개 체크인 기준 — 아직 신뢰할 만한 추세를 보여주지 못할 수 있어요.",
+      "improving": "개선 중",
+      "needsAttention": "주의가 필요해요",
+      "stable": "안정적",
+      "footNote": "체크인이 없는 날은 \"체크인 기록 없음\"으로 표시되며, 0으로 표시되지 않아요. 모든 영역은 스트레스를 포함해 높을수록 좋은 동일한 0-10 척도를 사용해요.",
+      "comparing": "지난 {{label}}과 {{previousLabel}} 비교.",
+      "overallSentence": {
+        "improving": "{{previousLabel}}보다 더 나은 방향으로 움직이고 있어요.",
+        "needsAttention": "일부 영역이 {{previousLabel}}보다 더 힘들었어요.",
+        "mixed": "일부 영역은 오르고, 일부는 내려가고 있어요.",
+        "stable": "{{previousLabel}}과 비교해 안정적으로 유지되고 있어요.",
+        "default": "계속 체크인해 주세요 — 며칠만 더 지나면 실제 비교를 보여드릴 수 있어요."
+      }
+    },
+    "timeframes": {
+      "choose": "기간 선택",
+      "7d": {
+        "label": "7일",
+        "job": "지금 무슨 일이 일어나고 있는지",
+        "previousLabel": "이전 7일"
+      },
+      "30d": {
+        "label": "30일",
+        "job": "진전이 있는지",
+        "previousLabel": "이전 30일"
+      },
+      "90d": {
+        "label": "90일",
+        "job": "변화가 지속되는지",
+        "previousLabel": "이전 90일"
+      },
+      "6m": {
+        "label": "6개월",
+        "job": "무엇을 배웠는지",
+        "previousLabel": "이전 6개월"
+      }
+    },
+    "areaMeta": {
+      "overall": {
+        "label": "전반적인 웰빙",
+        "meaning": "모든 영역을 함께 고려했을 때 전체적인 그림이 어떻게 움직이는지.",
+        "source": "매일 기록한 각 영역의 평균을, 이전 기간과 비교한 것."
+      },
+      "mood": {
+        "label": "기분",
+        "meaning": "매일매일 스스로 어떻게 느껴왔는지.",
+        "source": "각 체크인에서 기록하는 기분, 1-10 척도."
+      },
+      "stress": {
+        "label": "스트레스",
+        "meaning": "얼마나 많은 압박을 견뎌왔는지.",
+        "source": "스트레스 점수를 뒤집어서 점수가 높을수록 항상 스트레스가 적다는 의미가 되도록 한 것."
+      },
+      "energy": {
+        "label": "에너지",
+        "meaning": "얼마나 여유가 있었는지.",
+        "source": "체크인의 1-5 에너지 응답을 0-10으로 환산."
+      },
+      "sleep": {
+        "label": "수면",
+        "meaning": "얼마나 잘 자고 있는지.",
+        "source": "체크인의 1-5 수면 응답을 0-10으로 환산."
+      },
+      "manageability": {
+        "label": "감당 가능성",
+        "meaning": "짊어진 것이 감당할 만하게 느껴지는지.",
+        "source": "체크인에서 \"얼마나 감당할 수 있다고 느끼나요?\"에 대한 답변."
+      },
+      "emotional": {
+        "label": "정서적 웰빙",
+        "meaning": "당신이 이름 붙인 감정들의 균형.",
+        "source": "체크인에서 선택한 안정시키는 감정과 힘든 감정의 조합."
+      },
+      "connection": {
+        "label": "연결감",
+        "meaning": "얼마나 연결되어 있다고 느꼈는지 혹은 외로웠는지.",
+        "source": "지지받는다고 느끼는 것, 또는 외롭거나 단절된 느낌과 관련해 이름 붙인 감정들."
+      }
+    },
+    "direction": {
+      "improving": "개선 중",
+      "stable": "안정적",
+      "mixed": "혼재",
+      "needsAttention": "주의가 필요해요",
+      "stillLearning": "아직 파악 중"
+    },
+    "changeSentence": {
+      "notEnough": "비교하기엔 아직 체크인이 부족해요.",
+      "firstPeriod": "{{area}}에 대한 첫 기록 기간이에요 — 아직 비교할 것이 없어요.",
+      "aboutTheSame": "{{previousLabel}}과 거의 비슷해요.",
+      "better": "{{previousLabel}}보다 {{amount}} 나아요.",
+      "harder": "{{previousLabel}}보다 {{amount}} 힘들어요."
+    }
   }
 }

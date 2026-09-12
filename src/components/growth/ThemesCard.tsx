@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { subDays } from 'date-fns';
 import { Tags } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
@@ -51,6 +52,7 @@ const TOOL_TYPE_THEME: Record<string, string> = {
  * not just mood scores.
  */
 export function ThemesCard() {
+  const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const [themes, setThemes] = useState<ThemeCount[]>([]);
   const [loading, setLoading] = useState(true);
@@ -133,22 +135,22 @@ export function ThemesCard() {
     <section className="rounded-2xl border border-card-border bg-card p-5 space-y-4">
       <div className="flex items-center gap-2">
         <Tags className="h-4 w-4 text-primary" />
-        <h2 className="font-display text-lg text-foreground">Themes you're working through</h2>
+        <h2 className="font-display text-lg text-foreground">{t('progress.themes.title')}</h2>
       </div>
       <div className="space-y-3">
-        {themes.map((t) => (
-          <div key={t.theme} className="space-y-1">
+        {themes.map((theme) => (
+          <div key={theme.theme} className="space-y-1">
             <div className="flex items-center justify-between text-sm">
-              <span className="text-foreground">{formatFeelingTagWithEmoji(t.theme)}</span>
+              <span className="text-foreground">{formatFeelingTagWithEmoji(theme.theme)}</span>
               <span className="text-xs text-muted-foreground">
-                {t.count} {t.count === 1 ? 'time' : 'times'}
-                {t.recent > 0 && ` · ${t.recent} recently`}
+                {theme.count === 1 ? t('progress.themes.time', { count: theme.count }) : t('progress.themes.times', { count: theme.count })}
+                {theme.recent > 0 && ` · ${t('progress.themes.recently', { count: theme.recent })}`}
               </span>
             </div>
             <div className="h-1.5 rounded-full bg-muted overflow-hidden">
               <div
                 className="h-full rounded-full bg-primary transition-all"
-                style={{ width: `${Math.max(8, Math.round((t.count / max) * 100))}%` }}
+                style={{ width: `${Math.max(8, Math.round((theme.count / max) * 100))}%` }}
               />
             </div>
           </div>

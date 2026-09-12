@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import type { WheelPoint } from '@/hooks/useJourneyData';
 
 const FOREST = 'hsl(var(--forest))';
@@ -8,6 +9,7 @@ const SAGE = 'hsl(var(--sage-soft))';
  * outline of where the person started so growth is visible at a glance.
  */
 export function WellbeingWheel({ points }: { points: WheelPoint[] }) {
+  const { t } = useTranslation('dashboard');
   const size = 260;
   const cx = size / 2;
   const cy = size / 2;
@@ -30,7 +32,7 @@ export function WellbeingWheel({ points }: { points: WheelPoint[] }) {
 
   return (
     <div className="flex flex-col items-center">
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label="Wellbeing wheel">
+      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="img" aria-label={t('progress.wheel.ariaLabel')}>
         {[0.25, 0.5, 0.75, 1].map((f) => (
           <circle key={f} cx={cx} cy={cy} r={r * f} fill="none" stroke="#e5e0d5" strokeWidth="1" />
         ))}
@@ -59,14 +61,14 @@ export function WellbeingWheel({ points }: { points: WheelPoint[] }) {
       </svg>
       <div className="flex items-center gap-4 mt-2 text-[11px]" style={{ color: '#5a564e' }}>
         <span className="flex items-center gap-1.5">
-          <span className="inline-block w-4 h-0.5" style={{ background: FOREST }} /> Today
+          <span className="inline-block w-4 h-0.5" style={{ background: FOREST }} /> {t('progress.wheel.today')}
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="inline-block w-4 border-t border-dashed" style={{ borderColor: SAGE }} /> When you started
+          <span className="inline-block w-4 border-t border-dashed" style={{ borderColor: SAGE }} /> {t('progress.wheel.whenYouStarted')}
         </span>
       </div>
       <p className="text-[10.5px] mt-1 text-center" style={{ color: '#9e9889' }}>
-        Centre = struggling (0). Outer edge = thriving (100). A wider shape means more areas feel supported.
+        {t('progress.wheel.caption')}
       </p>
     </div>
   );

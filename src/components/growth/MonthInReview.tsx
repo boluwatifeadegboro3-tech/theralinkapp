@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { endOfMonth, format, startOfMonth, subMonths } from 'date-fns';
 import { CalendarHeart, Download, Loader2, Share2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -20,6 +21,7 @@ interface MonthStats {
  * free text the user wrote.
  */
 export function MonthInReview() {
+  const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const { toast } = useToast();
   const cardRef = useRef<HTMLDivElement>(null);
@@ -92,12 +94,12 @@ export function MonthInReview() {
           a.download = file.name;
           a.click();
           URL.revokeObjectURL(url);
-          toast({ title: 'Downloaded', description: 'Your month in review was saved to your device.' });
+          toast({ title: t('progress.monthInReview.downloaded'), description: t('progress.monthInReview.downloadedDesc') });
         }
         setSharing(false);
       }, 'image/png');
     } catch {
-      toast({ title: 'Could not share', description: 'Try taking a screenshot instead.', variant: 'destructive' });
+      toast({ title: t('progress.monthInReview.couldNotShare'), description: t('progress.monthInReview.tryScreenshot'), variant: 'destructive' });
       setSharing(false);
     }
   };
@@ -107,7 +109,7 @@ export function MonthInReview() {
   return (
     <div className="space-y-3">
       <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: '#9e9889' }}>
-        Your month in review
+        {t('progress.monthInReview.title')}
       </p>
       <div
         ref={cardRef}
@@ -119,14 +121,14 @@ export function MonthInReview() {
           <p className="text-[15px] font-semibold" style={{ color: '#1a1a14' }}>{stats.label}</p>
         </div>
         <div className="grid grid-cols-2 gap-3">
-          <Cell label="Check-ins" value={String(stats.checkIns)} />
-          <Cell label="Longest streak" value={`${stats.bestStreak} day${stats.bestStreak === 1 ? '' : 's'}`} />
-          <Cell label="Average mood" value={stats.avgMood !== null ? `${stats.avgMood.toFixed(1)}/10` : '—'} />
-          <Cell label="Average stress" value={stats.avgStress !== null ? `${stats.avgStress.toFixed(1)}/10` : '—'} />
+          <Cell label={t('progress.monthInReview.checkIns')} value={String(stats.checkIns)} />
+          <Cell label={t('progress.monthInReview.longestStreak')} value={stats.bestStreak === 1 ? t('progress.monthInReview.day', { count: stats.bestStreak }) : t('progress.monthInReview.days', { count: stats.bestStreak })} />
+          <Cell label={t('progress.monthInReview.avgMood')} value={stats.avgMood !== null ? `${stats.avgMood.toFixed(1)}/10` : '—'} />
+          <Cell label={t('progress.monthInReview.avgStress')} value={stats.avgStress !== null ? `${stats.avgStress.toFixed(1)}/10` : '—'} />
         </div>
         {stats.topTags.length > 0 && (
           <p className="text-[12.5px] mt-4" style={{ color: '#5a564e' }}>
-            Most present: <strong style={{ color: '#2d4a3e' }}>{stats.topTags.join(', ')}</strong>
+            {t('progress.monthInReview.mostPresent')} <strong style={{ color: '#2d4a3e' }}>{stats.topTags.join(', ')}</strong>
           </p>
         )}
         <p className="text-[10px] mt-4 text-center" style={{ color: '#9e9889' }}>theralinkapp.me</p>
@@ -139,7 +141,7 @@ export function MonthInReview() {
         style={{ color: '#2d4a3e' }}
       >
         {sharing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : navigator.share ? <Share2 className="h-3.5 w-3.5" /> : <Download className="h-3.5 w-3.5" />}
-        {sharing ? 'Preparing…' : navigator.share ? 'Share this month' : 'Download as image'}
+        {sharing ? t('progress.monthInReview.preparing') : navigator.share ? t('progress.monthInReview.shareMonth') : t('progress.monthInReview.downloadImage')}
       </button>
     </div>
   );
