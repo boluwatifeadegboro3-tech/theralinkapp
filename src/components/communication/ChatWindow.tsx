@@ -206,6 +206,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                 onClick={handleSend}
                 disabled={!newMessage.trim() || sending}
                 size="icon"
+                aria-label="Send message"
                 className="shrink-0"
               >
                 {sending ? (
