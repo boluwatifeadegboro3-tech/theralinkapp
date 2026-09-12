@@ -5,7 +5,7 @@ import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { resolveFocusJourney } from '@/lib/focusJourney';
 import { loadDismissedKeys, recordDismissal } from '@/lib/dismissals';
 
-export type ChecklistKey = 'focus_today' | 'check_in' | 'tool';
+export type ChecklistKey = 'focus_today' | 'tone' | 'check_in' | 'everyday';
 
 export interface ChecklistItem {
   key: ChecklistKey;
@@ -36,8 +36,9 @@ export function useFirstDayChecklist() {
   const [loading, setLoading] = useState(true);
   const [done, setDone] = useState<Record<ChecklistKey, boolean>>({
     focus_today: false,
+    tone: false,
     check_in: false,
-    tool: false,
+    everyday: false,
   });
   const [dismissed, setDismissedState] = useState(false);
   const [celebrated, setCelebratedState] = useState(false);
@@ -56,13 +57,15 @@ export function useFirstDayChecklist() {
     setLoading(true);
 
     const sb = supabase as any;
-    const [{ count: checkInCount }, { data: tools }, marks] = await Promise.all([
+    const [{ count: checkInCount }, { data: tools }, { data: prof }, marks] = await Promise.all([
       sb.from('check_ins').select('id', { count: 'exact', head: true }).eq('user_id', user.id),
       sb.from('user_tool_entries').select('tool_type').eq('user_id', user.id).limit(20),
+      sb.from('profiles').select('tone_preferences').eq('id', user.id).maybeSingle(),
       loadDismissedKeys('first_journey'),
     ]);
 
     const hasTool = ((tools ?? []) as any[]).length > 0;
+    const toneSet = Array.isArray(prof?.tone_preferences) && prof.tone_preferences.length > 0;
 
     if (marks.has(CARD_KEY)) {
       setDismissedState(true);
@@ -71,8 +74,9 @@ export function useFirstDayChecklist() {
 
     setDone({
       focus_today: marks.has('focus_today'),
+      tone: toneSet || marks.has('tone'),
       check_in: (checkInCount ?? 0) > 0,
-      tool: hasTool || marks.has('tool'),
+      everyday: hasTool || marks.has('everyday') || marks.has('tool'),
     });
     setLoading(false);
   }, [user?.id, idsKey]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -97,11 +101,18 @@ export function useFirstDayChecklist() {
   const items: ChecklistItem[] = [
     {
       key: 'focus_today',
-      label: "Go through today's focus",
+      label: "Set today's focus",
       description:
         "Practical steps to settle what you told us is on your mind. Start at the top and work down.",
       to: '/dashboard#todays-focus',
       done: done.focus_today,
+    },
+    {
+      key: 'tone',
+      label: 'Set how Thera speaks to you',
+      description: 'Choose the tone that feels right — gentle, direct, or somewhere between.',
+      to: '/settings#tone',
+      done: done.tone,
     },
     {
       key: 'check_in',
@@ -112,11 +123,11 @@ export function useFirstDayChecklist() {
       done: done.check_in,
     },
     {
-      key: 'tool',
-      label: journey.skill.label,
-      description: `${journey.skill.description} Chosen because you mentioned ${journey.builtAround}.`,
-      to: journey.skill.route,
-      done: done.tool,
+      key: 'everyday',
+      label: 'Go through Everyday support',
+      description: 'Short, guided pieces for the moments between check-ins.',
+      to: '/dashboard#everyday-support',
+      done: done.everyday,
     },
   ];
   const completed = items.filter((i) => i.done).length;

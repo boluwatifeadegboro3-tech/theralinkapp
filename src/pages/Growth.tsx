@@ -18,6 +18,7 @@ import { ShareWithTherapistCard } from '@/components/growth/ShareWithTherapistCa
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { MonthInReview } from '@/components/growth/MonthInReview';
 import { WeeklyFeedbackStrip } from '@/components/growth/WeeklyFeedbackStrip';
+import { ThemesCard } from '@/components/growth/ThemesCard';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 
 
@@ -338,6 +339,9 @@ export default function Growth() {
                   </div>
                 </section>
               )}
+
+              {/* 2c. Themes you're working through */}
+              <ThemesCard />
 
               {/* 3. Your months */}
               <section className="space-y-4 pt-4">

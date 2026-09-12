@@ -656,7 +656,10 @@ export default function CheckInFlow() {
     if (sleep !== null) out.push({ label: 'Sleep', value: sleep <= 2 ? 'Poor' : sleep === 3 ? 'Okay' : 'Well' });
     if (manageability) out.push({ label: 'Manageability', value: manageability });
     if (duration) out.push({ label: 'Going on for', value: duration });
-    if (contextAnswer) out.push({ label: "What's affecting you", value: contextAnswer });
+    // Neutral label: whatever the person wrote here is simply what they said
+    // is on their mind. Calling it "what's affecting you" reads a good thing
+    // ("work went well") back as a burden.
+    if (contextAnswer) out.push({ label: 'On your mind', value: contextAnswer });
     if (wouldHelp) out.push({ label: 'What might help', value: wouldHelp });
     return out;
   }, [wellbeing, allMoods, stress, energy, sleep, manageability, duration, contextAnswer, wouldHelp]);

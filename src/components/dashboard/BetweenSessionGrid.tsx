@@ -96,7 +96,7 @@ interface BetweenSessionGridProps {
 export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSessionGridProps = {}) {
   const visible = typeof limit === 'number' ? TILES.slice(0, limit) : TILES;
   return (
-    <section>
+    <section id="everyday-support" style={{ scrollMarginTop: '80px' }}>
       {!hideHeader && <p className="eyebrow mb-4">Everyday support</p>}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
         {visible.map((t) => {
