@@ -2238,7 +2238,7 @@ function Step4({ stem, value, onChange, onVoiceFilled, onContinue }: {
 }
 
 // --- Step 5 --------------------------------------------------------------
-function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis, onGetHelp, patternNote, who5Due, onOfferWho5 }: {
+function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis, onGetHelp, patternNote, who5Due, onOfferWho5, onContinueWithFocus, onGetOtherRecommendation, sameWorse }: {
   reflection: string;
   loading: boolean;
   plan: NextStepsPlan | null;
@@ -2262,6 +2262,12 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
   patternNote?: string | null;
   who5Due?: boolean;
   onOfferWho5?: () => void;
+  /** Generate fresh actions for the same focus area. */
+  onContinueWithFocus?: () => void;
+  /** Fetch different alternatives (only offered when feeling same/worse). */
+  onGetOtherRecommendation?: () => void;
+  /** True when the last feedback was "No different" or "Difficult". */
+  sameWorse?: boolean;
 }) {
 
   return (
