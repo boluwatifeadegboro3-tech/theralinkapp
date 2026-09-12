@@ -985,5 +985,193 @@
       "better": "{{amount}} better than {{previousLabel}}.",
       "harder": "{{amount}} harder than {{previousLabel}}."
     }
+  },
+  "appTour": {
+    "chrome": {
+      "stepOf": "Step {{current}} of {{total}}",
+      "closeTour": "Close tour",
+      "previousStep": "Previous step",
+      "continueTour": "Continue the tour",
+      "skipTour": "Skip tour"
+    },
+    "therapist": {
+      "next": "Next",
+      "welcome": {
+        "title": "Welcome to TheraLink",
+        "body": "A full walkthrough of your console: clients, requests, sessions, notes, assignments, insights and getting discovered. About two minutes.",
+        "cta": "Start the tour"
+      },
+      "workspace": {
+        "title": "1. Your workspace",
+        "body": "The home of your practice: clients needing attention, today’s sessions, new requests and unread messages. On desktop and tablet the side menu keeps every area one click away; on phones use the bottom bar."
+      },
+      "clients": {
+        "title": "2. Clients",
+        "body": "Every connected client in one list, ordered by who needs you most. Open a client for their timeline, check-ins, shared reflections, assessments, notes and assignments."
+      },
+      "priorityFlags": {
+        "title": "3. Priority flags",
+        "body": "Green means steady, amber means watch, red means act soon. Flags come from mood drops, missed check-ins, risk language and rising assessment scores — never from a single bad day alone."
+      },
+      "addingClients": {
+        "title": "4. Adding clients",
+        "inviteLink": "Invite link",
+        "inviteLinkDesc": "reusable, share it with anyone.",
+        "emailInvite": "Email invite",
+        "emailInviteDesc": "existing users get it in-app; new users get a sign-up link that auto-connects them.",
+        "externalClients": "External clients",
+        "externalClientsDesc": "people not on TheraLink, still tracked with notes and assignments.",
+        "actionLabel": "Invite a client now"
+      },
+      "requests": {
+        "title": "5. Requests",
+        "body": "Connection requests from clients and session requests both land in Requests. Accept or decline; accepting a session puts it straight into your schedule and tells the client it’s approved."
+      },
+      "sessions": {
+        "title": "6. Sessions",
+        "body": "Today, Upcoming and Past in one place. Schedule sessions, run them by secure video from inside TheraLink, and reschedule or cancel with the client notified automatically."
+      },
+      "sessionPrep": {
+        "title": "7. Session prep",
+        "body": "Before each session you get a digest: what changed since you last met, mood and stress movement, tools used, homework completed and anything flagged. Read it in under a minute."
+      },
+      "notes": {
+        "title": "8. Notes",
+        "body": "SOAP-style notes attached to the client record, with templates so you’re not starting from a blank page. Notes are yours — clients never see them."
+      },
+      "assignments": {
+        "title": "9. Assignments and assessments",
+        "body": "Send a specific tool, guided track lesson or clinical assessment (PHQ-9, GAD-7, WHO-5 and more). It lands in the client’s saved work with a direct link, and results come back to you scored."
+      },
+      "messaging": {
+        "title": "10. Messaging",
+        "body": "Secure in-app messages with each client, for brief between-session contact. Unread counts show on your workspace and in the bell."
+      },
+      "insights": {
+        "title": "11. Insights and analytics",
+        "body": "Trends across your caseload: who is improving, who is stalling, engagement levels, and outcome movement over time. Useful for supervision and reviews."
+      },
+      "availability": {
+        "title": "12. Availability",
+        "body": "Set your weekly hours and whether you’re accepting new clients. This drives what people see on your public profile and when they can request a session — clients can’t book you at all until this is set.",
+        "actionLabel": "Set my availability now"
+      },
+      "publicProfile": {
+        "title": "13. Public profile",
+        "body": "How you work, modalities, specialties, fees, languages and reviews. Everything is editable and saves as you type. Changes to credentials are reviewed by an admin, usually within 24 hours.",
+        "actionLabel": "Edit my profile now"
+      },
+      "discoverability": {
+        "title": "14. Discoverability",
+        "body": "Turn on “List me on Find a Therapist” to appear in the public directory. Turn it off any time — existing clients stay connected either way."
+      },
+      "billing": {
+        "title": "15. Billing and plan",
+        "body": "Clients are always free; you pay. Your plan sets how many connected clients you can hold, and you can change it any time from Billing & Plan."
+      },
+      "settingsNotifications": {
+        "title": "16. Settings and notifications",
+        "body": "Choose what you’re emailed and notified about: new connection requests, session requests, messages and client alerts. Everything is off or on per type."
+      },
+      "youreSetUp": {
+        "title": "You’re set up",
+        "body": "Complete your profile so clients can find you. You can replay this tour any time from your profile settings.",
+        "cta": "Open my profile"
+      }
+    },
+    "client": {
+      "next": "Next",
+      "welcome": {
+        "title": "Welcome to TheraLink",
+        "body": "A private space to track how you’re doing, get support in hard moments, and improve over time — with or without a therapist. Here’s everything, briefly.",
+        "cta": "Start the tour"
+      },
+      "home": {
+        "title": "1. Home",
+        "body": "Your starting point each day: a quick check-in, one personalised plan, a Right now row for sudden moments, and anything waiting for you."
+      },
+      "quickCheckIn": {
+        "title": "2. Quick check-in",
+        "body": "Seconds long: how you feel, and optionally what’s on your mind. You can add your own topics. Everything else in TheraLink learns from these."
+      },
+      "fullCheckIn": {
+        "title": "3. Full check-in",
+        "body": "Tap “More detail” for sleep, energy, what happened and a short reflection. Use it when you have a minute and something to say."
+      },
+      "todaysFocus": {
+        "title": "4. Today’s Focus",
+        "body": "One short plan built from what you’ve told us — usually something in the app and something in real life. Tick things off; it adapts to your day, your mood and the time."
+      },
+      "rightNow": {
+        "title": "5. Right now",
+        "body": "Overwhelmed, anxious, overthinking, can’t sleep, numb, lonely, panicky, grieving. Tap one and a guided step starts immediately — a new option each time until you feel steadier."
+      },
+      "thera": {
+        "title": "6. Thera, your companion",
+        "body": "An AI companion that remembers what matters to you and picks up where you left off. Think something through, or just get it off your chest. Thera is support, not a clinician."
+      },
+      "theraMemory": {
+        "title": "7. What Thera remembers",
+        "body": "Thera keeps a short memory of the things you’ve said matter — people, pressures, what helps. You can see and clear it any time under Memory."
+      },
+      "journal": {
+        "title": "8. Journal and reflections",
+        "body": "Write freely, or use a prompt matched to the time of day and how you’re feeling. Past entries and check-ins live together in your history."
+      },
+      "toolkit": {
+        "title": "9. The toolkit",
+        "body": "Practical exercises grouped by what they’re for: grounding, thought challenging, TIPP, cold reset, sleep, worry time, self-compassion and more. Each one guides you step by step."
+      },
+      "guidedTracks": {
+        "title": "10. Guided tracks",
+        "body": "Structured programmes for anxiety, low mood, trauma, burnout, life transitions and more. Short lessons with a practice each time — plus a low-energy option for hard days."
+      },
+      "everydaySupport": {
+        "title": "11. Everyday support",
+        "body": "Small things between the big ones: companions to read, an evening ritual to close the day, and gentle nudges when you’ve gone quiet."
+      },
+      "savedWork": {
+        "title": "12. Saved work",
+        "body": "Anything unfinished — a tool you started, a track lesson, work your therapist assigned — waits here with a link straight back to it. Mark it done and it goes."
+      },
+      "progress": {
+        "title": "13. Progress",
+        "body": "A plain-English answer to “am I getting better?”, then your story: mood and stress over 7, 30 or 90 days, then-and-now comparisons, recovery times, wins and track progress."
+      },
+      "wellbeingScore": {
+        "title": "14. Your wellbeing score",
+        "body": "One number out of 100 built from consistency, mood, recovery and the areas you’ve told us matter. It always explains why it moved — it’s not a diagnosis."
+      },
+      "assessments": {
+        "title": "15. Assessments",
+        "body": "Recognised questionnaires (PHQ-9, GAD-7, WHO-5 and others) you can take whenever you like. Scores are explained in plain English and tracked over time."
+      },
+      "peerCircles": {
+        "title": "16. Peer circles",
+        "body": "Small moderated groups around a shared experience. Join a waitlist, get placed in a circle, and take part as much or as little as you want."
+      },
+      "workingWithTherapist": {
+        "title": "17. Working with a therapist",
+        "body": "Find one in the directory, or connect using an invite from yours. You choose what they see, and you can disconnect at any time — access ends immediately."
+      },
+      "notificationsRequests": {
+        "title": "18. Notifications and requests",
+        "body": "The bell holds updates; Requests holds anything needing a yes or no — connection invites and session times. Nothing is ever decided for you."
+      },
+      "privacySafety": {
+        "title": "19. Privacy and safety",
+        "body": "TheraLink is private to you. Encrypted, never used to train AI, and nothing reaches a therapist unless you share it. TheraLink is not an emergency service — in a crisis, use Get help."
+      },
+      "settings": {
+        "title": "20. Settings",
+        "body": "Your focus areas, reminders, language, and “How Thera speaks to you” — pronouns and tone, so the words fit you. You can also delete your account and all data.",
+        "actionLabel": "Open Settings now"
+      },
+      "youreReady": {
+        "title": "You’re ready",
+        "body": "Start with a check-in — less than a minute. You can replay this tour any time from Settings.",
+        "cta": "Start my first check-in"
+      }
+    }
   }
 }

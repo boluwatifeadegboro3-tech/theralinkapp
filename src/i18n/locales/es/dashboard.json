@@ -985,5 +985,193 @@
       "better": "{{amount}} mejor que {{previousLabel}}.",
       "harder": "{{amount}} más difícil que {{previousLabel}}."
     }
+  },
+  "appTour": {
+    "chrome": {
+      "stepOf": "Paso {{current}} de {{total}}",
+      "closeTour": "Cerrar el recorrido",
+      "previousStep": "Paso anterior",
+      "continueTour": "Continuar el recorrido",
+      "skipTour": "Omitir el recorrido"
+    },
+    "therapist": {
+      "next": "Siguiente",
+      "welcome": {
+        "title": "Bienvenido/a a TheraLink",
+        "body": "Un recorrido completo por tu panel: clientes, solicitudes, sesiones, notas, tareas, información y visibilidad. Unos dos minutos.",
+        "cta": "Iniciar el recorrido"
+      },
+      "workspace": {
+        "title": "1. Tu espacio de trabajo",
+        "body": "El centro de tu consulta: clientes que necesitan atención, sesiones de hoy, nuevas solicitudes y mensajes sin leer. En escritorio y tablet, el menú lateral mantiene cada área a un clic; en el móvil, usa la barra inferior."
+      },
+      "clients": {
+        "title": "2. Clientes",
+        "body": "Todos los clientes conectados en una sola lista, ordenados según quién te necesita más. Abre un cliente para ver su cronología, check-ins, reflexiones compartidas, evaluaciones, notas y tareas."
+      },
+      "priorityFlags": {
+        "title": "3. Señales de prioridad",
+        "body": "Verde significa estable, ámbar significa vigilar, rojo significa actuar pronto. Las señales surgen de caídas de ánimo, check-ins perdidos, lenguaje de riesgo y puntuaciones de evaluación en aumento — nunca de un solo mal día."
+      },
+      "addingClients": {
+        "title": "4. Añadir clientes",
+        "inviteLink": "Enlace de invitación",
+        "inviteLinkDesc": "reutilizable, compártelo con cualquiera.",
+        "emailInvite": "Invitación por correo",
+        "emailInviteDesc": "los usuarios existentes la reciben dentro de la app; los nuevos reciben un enlace de registro que los conecta automáticamente.",
+        "externalClients": "Clientes externos",
+        "externalClientsDesc": "personas que no están en TheraLink, pero se les sigue con notas y tareas.",
+        "actionLabel": "Invitar a un cliente ahora"
+      },
+      "requests": {
+        "title": "5. Solicitudes",
+        "body": "Las solicitudes de conexión de clientes y las de sesión llegan ambas a Solicitudes. Acepta o rechaza; aceptar una sesión la coloca directamente en tu agenda y avisa al cliente automáticamente de que está aprobada."
+      },
+      "sessions": {
+        "title": "6. Sesiones",
+        "body": "Hoy, Próximas y Pasadas en un solo lugar. Programa sesiones, realízalas por videollamada segura desde dentro de TheraLink, y reprograma o cancela con el cliente notificado automáticamente."
+      },
+      "sessionPrep": {
+        "title": "7. Preparación de sesión",
+        "body": "Antes de cada sesión recibes un resumen: qué ha cambiado desde el último encuentro, movimiento de ánimo y estrés, herramientas usadas, tareas completadas y cualquier alerta. Léelo en menos de un minuto."
+      },
+      "notes": {
+        "title": "8. Notas",
+        "body": "Notas estilo SOAP vinculadas al historial del cliente, con plantillas para no empezar desde cero. Las notas son tuyas — los clientes nunca las ven."
+      },
+      "assignments": {
+        "title": "9. Tareas y evaluaciones",
+        "body": "Envía una herramienta específica, una lección de un programa guiado o una evaluación clínica (PHQ-9, GAD-7, WHO-5 y más). Llega al trabajo guardado del cliente con un enlace directo, y los resultados te vuelven ya puntuados."
+      },
+      "messaging": {
+        "title": "10. Mensajería",
+        "body": "Mensajes seguros dentro de la app con cada cliente, para contacto breve entre sesiones. Los recuentos de mensajes sin leer aparecen en tu espacio de trabajo y en la campana."
+      },
+      "insights": {
+        "title": "11. Información y análisis",
+        "body": "Tendencias en toda tu cartera de clientes: quién está mejorando, quién se estanca, niveles de participación y evolución de resultados en el tiempo. Útil para supervisión y revisiones."
+      },
+      "availability": {
+        "title": "12. Disponibilidad",
+        "body": "Establece tus horas semanales y si aceptas clientes nuevos. Esto determina lo que la gente ve en tu perfil público y cuándo puede solicitar una sesión — los clientes no pueden reservarte hasta que esto esté configurado.",
+        "actionLabel": "Configurar mi disponibilidad ahora"
+      },
+      "publicProfile": {
+        "title": "13. Perfil público",
+        "body": "Cómo trabajas, modalidades, especialidades, tarifas, idiomas y reseñas. Todo es editable y se guarda mientras escribes. Los cambios en credenciales son revisados por un administrador, normalmente en 24 horas.",
+        "actionLabel": "Editar mi perfil ahora"
+      },
+      "discoverability": {
+        "title": "14. Visibilidad",
+        "body": "Activa \"Aparecer en Buscar terapeuta\" para figurar en el directorio público. Desactívalo cuando quieras — los clientes existentes seguirán conectados de todas formas."
+      },
+      "billing": {
+        "title": "15. Facturación y plan",
+        "body": "Los clientes siempre son gratis; tú pagas. Tu plan determina cuántos clientes conectados puedes tener, y puedes cambiarlo cuando quieras desde Facturación y plan."
+      },
+      "settingsNotifications": {
+        "title": "16. Ajustes y notificaciones",
+        "body": "Elige de qué te avisan por correo y notificación: nuevas solicitudes de conexión, solicitudes de sesión, mensajes y alertas de clientes. Todo se activa o desactiva por tipo."
+      },
+      "youreSetUp": {
+        "title": "Ya estás listo/a",
+        "body": "Completa tu perfil para que los clientes puedan encontrarte. Puedes volver a ver este recorrido cuando quieras desde los ajustes de tu perfil.",
+        "cta": "Abrir mi perfil"
+      }
+    },
+    "client": {
+      "next": "Siguiente",
+      "welcome": {
+        "title": "Bienvenido/a a TheraLink",
+        "body": "Un espacio privado para seguir cómo te va, recibir apoyo en momentos difíciles y mejorar con el tiempo — con o sin terapeuta. Aquí tienes todo, en breve.",
+        "cta": "Iniciar el recorrido"
+      },
+      "home": {
+        "title": "1. Inicio",
+        "body": "Tu punto de partida cada día: un check-in rápido, un plan personalizado, una fila de \"Ahora mismo\" para momentos repentinos, y cualquier cosa que te espere."
+      },
+      "quickCheckIn": {
+        "title": "2. Check-in rápido",
+        "body": "Dura segundos: cómo te sientes y, opcionalmente, qué tienes en mente. Puedes añadir tus propios temas. Todo lo demás en TheraLink aprende de esto."
+      },
+      "fullCheckIn": {
+        "title": "3. Check-in completo",
+        "body": "Toca \"Más detalle\" para sueño, energía, qué pasó y una breve reflexión. Úsalo cuando tengas un minuto y algo que contar."
+      },
+      "todaysFocus": {
+        "title": "4. Enfoque de hoy",
+        "body": "Un plan breve construido a partir de lo que nos has contado — normalmente algo en la app y algo en la vida real. Marca las cosas hechas; se adapta a tu día, tu ánimo y la hora."
+      },
+      "rightNow": {
+        "title": "5. Ahora mismo",
+        "body": "Abrumado/a, ansioso/a, dándole vueltas a todo, no puedes dormir, entumecido/a, solo/a, con pánico, de duelo. Toca uno y un paso guiado empieza al instante — una opción nueva cada vez hasta que te sientas más estable."
+      },
+      "thera": {
+        "title": "6. Thera, tu acompañante",
+        "body": "Un acompañante de IA que recuerda lo que te importa y retoma donde lo dejaste. Piensa algo en voz alta, o simplemente desahógate. Thera es apoyo, no un clínico."
+      },
+      "theraMemory": {
+        "title": "7. Lo que Thera recuerda",
+        "body": "Thera guarda una memoria breve de las cosas que has dicho que importan — personas, presiones, qué te ayuda. Puedes verla y borrarla cuando quieras en Memoria."
+      },
+      "journal": {
+        "title": "8. Diario y reflexiones",
+        "body": "Escribe libremente, o usa un estímulo ajustado a la hora del día y cómo te sientes. Las entradas pasadas y los check-ins conviven en tu historial."
+      },
+      "toolkit": {
+        "title": "9. El kit de herramientas",
+        "body": "Ejercicios prácticos agrupados por su propósito: enraizamiento, cuestionar pensamientos, TIPP, reinicio con frío, sueño, tiempo de preocupación, autocompasión y más. Cada uno te guía paso a paso."
+      },
+      "guidedTracks": {
+        "title": "10. Programas guiados",
+        "body": "Programas estructurados para ansiedad, ánimo bajo, trauma, agotamiento, transiciones vitales y más. Lecciones breves con una práctica cada vez — más una opción de baja energía para los días difíciles."
+      },
+      "everydaySupport": {
+        "title": "11. Apoyo diario",
+        "body": "Cosas pequeñas entre las grandes: compañeros de lectura, un ritual nocturno para cerrar el día, y empujoncitos amables cuando llevas tiempo callado/a."
+      },
+      "savedWork": {
+        "title": "12. Trabajo guardado",
+        "body": "Cualquier cosa sin terminar — una herramienta que empezaste, una lección de un programa, trabajo que te asignó tu terapeuta — espera aquí con un enlace directo para volver. Márcalo como hecho y desaparece."
+      },
+      "progress": {
+        "title": "13. Progreso",
+        "body": "Una respuesta clara a \"¿estoy mejorando?\", y luego tu historia: ánimo y estrés a lo largo de 7, 30 o 90 días, comparaciones de antes y ahora, tiempos de recuperación, logros y avance en los programas."
+      },
+      "wellbeingScore": {
+        "title": "14. Tu puntuación de bienestar",
+        "body": "Un número sobre 100 construido a partir de la constancia, el ánimo, la recuperación y las áreas que nos has dicho que te importan. Siempre explica por qué cambió — no es un diagnóstico."
+      },
+      "assessments": {
+        "title": "15. Evaluaciones",
+        "body": "Cuestionarios reconocidos (PHQ-9, GAD-7, WHO-5 y otros) que puedes hacer cuando quieras. Las puntuaciones se explican en lenguaje sencillo y se siguen en el tiempo."
+      },
+      "peerCircles": {
+        "title": "16. Círculos de apoyo entre pares",
+        "body": "Grupos pequeños y moderados en torno a una experiencia compartida. Únete a una lista de espera, entra en un círculo, y participa tanto como quieras."
+      },
+      "workingWithTherapist": {
+        "title": "17. Trabajar con un terapeuta",
+        "body": "Encuentra uno en el directorio, o conéctate con una invitación del tuyo. Tú eliges qué ve, y puedes desconectarte en cualquier momento — el acceso termina de inmediato."
+      },
+      "notificationsRequests": {
+        "title": "18. Notificaciones y solicitudes",
+        "body": "La campana guarda actualizaciones; Solicitudes guarda todo lo que necesita un sí o un no — invitaciones de conexión y horarios de sesión. Nada se decide nunca por ti."
+      },
+      "privacySafety": {
+        "title": "19. Privacidad y seguridad",
+        "body": "TheraLink es privado para ti. Cifrado, nunca usado para entrenar IA, y nada llega a un terapeuta a menos que tú lo compartas. TheraLink no es un servicio de emergencias — en una crisis, usa Obtener ayuda."
+      },
+      "settings": {
+        "title": "20. Ajustes",
+        "body": "Tus áreas de enfoque, recordatorios, idioma, y \"Cómo te habla Thera\" — pronombres y tono, para que las palabras encajen contigo. También puedes eliminar tu cuenta y todos tus datos.",
+        "actionLabel": "Abrir ajustes ahora"
+      },
+      "youreReady": {
+        "title": "Ya estás listo/a",
+        "body": "Empieza con un check-in — menos de un minuto. Puedes volver a ver este recorrido cuando quieras desde Ajustes.",
+        "cta": "Iniciar mi primer check-in"
+      }
+    }
   }
 }
