@@ -405,6 +405,11 @@ export default function MyTherapist() {
         .single();
       if (error) throw error;
       if (inserted) setPendingRequests(prev => [...prev, inserted as any]);
+      if (inserted?.id) {
+        supabase.functions
+          .invoke('notify-therapist-of-session-request', { body: { requestId: inserted.id } })
+          .catch((e) => console.warn('Could not notify therapist of session request', e));
+      }
       toast({
         title: tT('availability.requests.pending'),
         description: 'Your therapist will confirm soon.',

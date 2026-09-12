@@ -95,6 +95,12 @@ project_id = "wkhdtaxhbsfuwvyofesz"
     verify_jwt = false
   [functions.respond-session-request]
     verify_jwt = false
+  [functions.notify-therapist-of-session-request]
+    verify_jwt = false
+  [functions.notify-client-of-session-response]
+    verify_jwt = false
+  [functions.notify-client-of-connection-response]
+    verify_jwt = false
 
   [functions.send-external-client-invite]
     verify_jwt = true

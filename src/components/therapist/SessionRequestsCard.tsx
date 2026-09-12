@@ -297,6 +297,9 @@ export function SessionRequestsCard() {
         ? 'They can now message you securely in Theralink.'
         : 'They have been told, kindly, and can keep looking.',
     });
+    supabase.functions
+      .invoke('notify-client-of-connection-response', { body: { requestId: row.raw.id, action } })
+      .catch((e) => console.warn('Could not notify client of connection response', e));
     load();
   };
 
@@ -363,6 +366,9 @@ export function SessionRequestsCard() {
     } else {
       toast({ title: 'Request declined' });
     }
+    supabase.functions
+      .invoke('notify-client-of-session-response', { body: { requestId: row.raw.id, action } })
+      .catch((e) => console.warn('Could not notify client of session response', e));
     setBusy(null);
     load();
   };
