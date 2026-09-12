@@ -42,7 +42,7 @@ export function Week4ReflectionModal() {
       await (supabase as any)
         .from('profiles')
         .update({ week4_reflection_answered_at: new Date().toISOString() })
-        .eq('user_id', user.id);
+        .eq('id', user.id);
     } catch {
       // Non-blocking. UX continues regardless.
     }

@@ -13,6 +13,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { zonedWallTimeToUtc } from '@/lib/timezone';
 import { ChatDrawer, VideoSessionCard } from '@/components/communication';
 import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { useToast } from '@/hooks/use-toast';
@@ -28,6 +29,7 @@ interface TherapistConnection {
   therapistAvatar: string | null;
   therapistBio: string | null;
   therapistSpecialties: string[] | null;
+  therapistTimezone: string | null;
   connectedAt: string | null;
 }
 
@@ -176,7 +178,7 @@ export default function MyTherapist() {
 
     const { data: profile } = await supabase
       .from('therapist_profiles_public')
-      .select('id, nickname, therapist_bio, therapist_avatar_url, therapist_specialties')
+      .select('id, nickname, therapist_bio, therapist_avatar_url, therapist_specialties, timezone')
       .eq('id', connData.therapist_user_id)
       .maybeSingle();
 
@@ -218,6 +220,7 @@ export default function MyTherapist() {
       therapistAvatar: display?.avatar_url || profile?.therapist_avatar_url || null,
       therapistBio: profile?.therapist_bio || null,
       therapistSpecialties: profile?.therapist_specialties || null,
+      therapistTimezone: (profile as any)?.timezone || null,
       connectedAt: connData.connected_at,
     });
 
@@ -350,10 +353,19 @@ export default function MyTherapist() {
   };
 
   const handleRequestSession = (slotDate: Date, slot: AvailabilitySlot) => {
-    // Combine date + start_time into ISO string
+    // The slot's HH:mm is the THERAPIST's local wall-clock time, not the
+    // viewer's — interpreting it in the browser's own timezone silently
+    // shifted the booked instant whenever client and therapist differ.
     const [hh, mm] = slot.start_time.split(':');
-    const proposed = new Date(slotDate);
-    proposed.setHours(parseInt(hh), parseInt(mm), 0, 0);
+    const hours = parseInt(hh, 10);
+    const minutes = parseInt(mm, 10);
+    const proposed = connection?.therapistTimezone
+      ? zonedWallTimeToUtc(slotDate, hours, minutes, connection.therapistTimezone)
+      : (() => {
+          const d = new Date(slotDate);
+          d.setHours(hours, minutes, 0, 0);
+          return d;
+        })();
     setSelectedSlotTime(proposed.toISOString());
     setRequestDialogOpen(true);
   };

@@ -1,26 +1,17 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { verifyJwt } from '../_shared/auth.ts';
 
 const FOUNDER_EMAIL = 'boluwatifeadegboro3@gmail.com';
-
-function decodeJwt(token: string): any | null {
-  try {
-    const payload = token.split('.')[1];
-    return JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
-  } catch {
-    return null;
-  }
-}
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
 
   try {
     const auth = req.headers.get('Authorization') || '';
-    const token = auth.replace('Bearer ', '');
-    const claims = decodeJwt(token);
-    const email = String(claims?.email || '').toLowerCase();
-    if (!claims?.sub || email !== FOUNDER_EMAIL) {
+    const { data: { user }, error: authError } = await verifyJwt(auth);
+    const email = String(user?.email || '').toLowerCase();
+    if (authError || !user?.id || email !== FOUNDER_EMAIL) {
       return new Response(JSON.stringify({ error: 'Not authorised' }), {
         status: 403,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
@@ -90,7 +81,7 @@ Deno.serve(async (req) => {
     });
   } catch (e) {
     console.error('founder-copilot-briefing error', e);
-    return new Response(JSON.stringify({ error: (e as Error).message }), {
+    return new Response(JSON.stringify({ error: 'Could not generate the briefing' }), {
       status: 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
