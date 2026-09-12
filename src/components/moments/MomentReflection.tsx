@@ -213,6 +213,33 @@ export function MomentReflection({
     setAnswered(null);
   };
 
+  /**
+   * Keep the win. Saves a short reflection into the same history everything
+   * else lands in, then offers the person a way to read it back.
+   */
+  const saveAsReflection = async () => {
+    if (!user?.id || savingReflection) return;
+    setSavingReflection(true);
+    const label = momentLabel(momentId);
+    const body = `${label} helped today. I felt better afterwards.`;
+    const { error } = await (supabase as any).from('check_ins').insert({
+      user_id: user.id,
+      mode: 'reflection',
+      title: label,
+      reflection_text: body,
+      free_text: body,
+      feeling_tags: [momentId],
+    });
+    setSavingReflection(false);
+    if (error) {
+      toast.error('Could not save that reflection');
+      return;
+    }
+    toast.success('Saved to your history', {
+      action: { label: 'View', onClick: () => navigate('/history?tab=reflections') },
+    });
+  };
+
   if (answered === 'better') {
     return (
       <div className="mt-10 mb-2 max-w-md mx-auto px-4 animate-in fade-in duration-500">
