@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { AlertTriangle, MessageCircle } from 'lucide-react';
-import { differenceInDays, formatDistanceToNow } from 'date-fns';
+import { differenceInDays } from 'date-fns';
+import { formatDistanceToNow } from '@/lib/dateFormat';
 import { Button } from '@/components/ui/button';
 import type { Client } from './types';
 

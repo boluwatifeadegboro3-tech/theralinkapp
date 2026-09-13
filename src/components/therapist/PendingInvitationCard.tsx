@@ -3,7 +3,8 @@ import { Mail, X, Send } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { format, isPast } from 'date-fns';
+import { isPast } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 

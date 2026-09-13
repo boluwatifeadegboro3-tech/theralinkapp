@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { differenceInDays, format, subDays, subMonths } from 'date-fns';
-
+import { differenceInDays, subDays, subMonths } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 export interface TrendItem {
   key: string;
   label: string;
@@ -80,25 +82,29 @@ export interface WinItem {
 }
 
 
-const DIM_LABELS: Record<string, string> = {
-  anxiety: 'Anxiety',
-  stress: 'Stress',
-  mood: 'Mood',
-  emotional_regulation: 'Calm',
-  confidence: 'Confidence',
-  self_esteem: 'Self-esteem',
-  motivation: 'Motivation',
-  energy: 'Energy',
-  sleep: 'Sleep',
-  social_connection: 'Social',
-  burnout: 'Burnout',
-  overthinking: 'Overthinking',
-  relationships: 'Relationships',
-  work_study_stress: 'Work / study',
-  recovery: 'Recovery',
-  coping_usage: 'Coping tools',
-  reflection_consistency: 'Reflection',
+const DIM_LABEL_KEYS: Record<string, string> = {
+  anxiety: 'anxiety',
+  stress: 'stress',
+  mood: 'mood',
+  emotional_regulation: 'calm',
+  confidence: 'confidence',
+  self_esteem: 'selfEsteem',
+  motivation: 'motivation',
+  energy: 'energy',
+  sleep: 'sleep',
+  social_connection: 'social',
+  burnout: 'burnout',
+  overthinking: 'overthinking',
+  relationships: 'relationships',
+  work_study_stress: 'workStudy',
+  recovery: 'recovery',
+  coping_usage: 'copingTools',
+  reflection_consistency: 'reflection',
 };
+function dimLabel(t: TFunction, dimension: string): string {
+  const slug = DIM_LABEL_KEYS[dimension];
+  return slug ? t(`progress.journeyData.dimLabels.${slug}`) : dimension;
+}
 
 // Filters out null/undefined before averaging — a check-in with an
 // unanswered mood/stress rating must be excluded, not silently coerced to 0
@@ -116,6 +122,7 @@ const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
 
 export function useJourneyData() {
   const { user } = useAuth();
+  const { t, i18n } = useTranslation('dashboard');
 
   const queryClient = useQueryClient();
 
@@ -134,7 +141,7 @@ export function useJourneyData() {
   }, [user?.id, queryClient]);
 
   return useQuery({
-    queryKey: ['journey-data', user?.id],
+    queryKey: ['journey-data', user?.id, i18n.language],
     refetchOnMount: 'always',
     enabled: !!user,
     staleTime: 60_000,
@@ -278,36 +285,36 @@ export function useJourneyData() {
           detail,
         });
       };
-      pushTrend('mood', 'Mood', baseMood, nowMood, true, 'How you rate your days, compared with your first two weeks', {
-        better: 'Mood improving',
-        worse: 'Mood dipping',
-        flat: 'Mood holding steady',
+      pushTrend('mood', t('progress.journeyData.trends.mood.label'), baseMood, nowMood, true, t('progress.journeyData.trends.mood.detail'), {
+        better: t('progress.journeyData.trends.mood.better'),
+        worse: t('progress.journeyData.trends.mood.worse'),
+        flat: t('progress.journeyData.trends.mood.flat'),
       });
-      pushTrend('stress', 'Stress', baseStress, nowStress, false, 'How much pressure you report, compared with your first two weeks', {
-        better: 'Stress reducing',
-        worse: 'Stress rising',
-        flat: 'Stress holding steady',
+      pushTrend('stress', t('progress.journeyData.trends.stress.label'), baseStress, nowStress, false, t('progress.journeyData.trends.stress.detail'), {
+        better: t('progress.journeyData.trends.stress.better'),
+        worse: t('progress.journeyData.trends.stress.worse'),
+        flat: t('progress.journeyData.trends.stress.flat'),
       });
 
       const baseReflections = reflections.filter((r) => new Date(r.created_at) <= baselineCutoff).length;
       const recentReflections = reflections.filter((r) => new Date(r.created_at) >= subDays(new Date(), 14)).length;
-      pushTrend('reflection', 'Reflection', baseReflections || null, recentReflections || null, true, 'How often you write things down, last 14 days vs your first two weeks', {
-        better: 'Reflection becoming more consistent',
-        worse: 'Reflecting less often',
-        flat: 'Reflection holding steady',
+      pushTrend('reflection', t('progress.journeyData.trends.reflection.label'), baseReflections || null, recentReflections || null, true, t('progress.journeyData.trends.reflection.detail'), {
+        better: t('progress.journeyData.trends.reflection.better'),
+        worse: t('progress.journeyData.trends.reflection.worse'),
+        flat: t('progress.journeyData.trends.reflection.flat'),
       });
 
-      const baseTools = tools.filter((t) => new Date(t.created_at) <= baselineCutoff).length;
-      const recentTools = tools.filter((t) => new Date(t.created_at) >= subDays(new Date(), 14)).length;
-      pushTrend('coping', 'Coping tools', baseTools || null, recentTools || null, true, 'How often you reach for a tool when things get hard', {
-        better: 'Coping skills increasing',
-        worse: 'Using tools less often',
-        flat: 'Tool use holding steady',
+      const baseTools = tools.filter((tl) => new Date(tl.created_at) <= baselineCutoff).length;
+      const recentTools = tools.filter((tl) => new Date(tl.created_at) >= subDays(new Date(), 14)).length;
+      pushTrend('coping', t('progress.journeyData.trends.coping.label'), baseTools || null, recentTools || null, true, t('progress.journeyData.trends.coping.detail'), {
+        better: t('progress.journeyData.trends.coping.better'),
+        worse: t('progress.journeyData.trends.coping.worse'),
+        flat: t('progress.journeyData.trends.coping.flat'),
       });
 
       for (const d of dims) {
-        const label = DIM_LABELS[d.dimension] ?? d.dimension;
-        if (trends.some((t) => t.label === label)) continue;
+        const label = dimLabel(t, d.dimension);
+        if (trends.some((tr) => tr.label === label)) continue;
         const dir = d.direction === 'improving' ? 'up' : d.direction === 'worsening' ? 'down' : 'flat';
         trends.push({
           key: `dim-${d.dimension}`,
@@ -315,8 +322,12 @@ export function useJourneyData() {
           direction: dir as any,
           good: dir !== 'down',
           percent: null,
-          phrase: dir === 'up' ? `${label} improving` : dir === 'down' ? `${label} needs attention` : `${label} holding steady`,
-          detail: 'Based on what you have shared',
+          phrase: dir === 'up'
+            ? t('progress.journeyData.trends.dim.improving', { label })
+            : dir === 'down'
+              ? t('progress.journeyData.trends.dim.needsAttention', { label })
+              : t('progress.journeyData.trends.dim.steady', { label }),
+          detail: t('progress.journeyData.trends.dim.detail'),
         });
       }
 
@@ -324,16 +335,16 @@ export function useJourneyData() {
       const wheel: WheelPoint[] = dims.length
         ? dims.slice(0, 9).map((d) => ({
             key: d.dimension,
-            label: DIM_LABELS[d.dimension] ?? d.dimension,
+            label: dimLabel(t, d.dimension),
             now: clamp(Number(d.status_score) || 0),
             start: clamp((Number(d.status_score) || 0) - (d.direction === 'improving' ? 12 : d.direction === 'worsening' ? -8 : 2)),
           }))
         : [
-            { key: 'mood', label: 'Mood', now: clamp((nowMood ?? 0) * 10), start: clamp((baseMood ?? 0) * 10) },
-            { key: 'calm', label: 'Calm', now: clamp(100 - (nowStress ?? 0) * 10), start: clamp(100 - (baseStress ?? 0) * 10) },
-            { key: 'reflection', label: 'Reflection', now: clamp(recentReflections * 12), start: clamp(baseReflections * 12) },
-            { key: 'coping', label: 'Coping', now: clamp(recentTools * 12), start: clamp(baseTools * 12) },
-            { key: 'consistency', label: 'Consistency', now: clamp(consistencyDays * 5), start: clamp(baseline.length * 5) },
+            { key: 'mood', label: t('progress.journeyData.dimLabels.mood'), now: clamp((nowMood ?? 0) * 10), start: clamp((baseMood ?? 0) * 10) },
+            { key: 'calm', label: t('progress.journeyData.dimLabels.calm'), now: clamp(100 - (nowStress ?? 0) * 10), start: clamp(100 - (baseStress ?? 0) * 10) },
+            { key: 'reflection', label: t('progress.journeyData.dimLabels.reflection'), now: clamp(recentReflections * 12), start: clamp(baseReflections * 12) },
+            { key: 'coping', label: t('progress.journeyData.dimLabels.copingTools'), now: clamp(recentTools * 12), start: clamp(baseTools * 12) },
+            { key: 'consistency', label: t('progress.journeyData.wheelLabels.consistency'), now: clamp(consistencyDays * 5), start: clamp(baseline.length * 5) },
           ];
       const wheelReady = hasEnough;
       const wheelGrown = [...wheel]
@@ -381,63 +392,63 @@ export function useJourneyData() {
       events.push({
         id: 'join',
         date: joinedAt,
-        title: 'You joined Theralink',
-        body: 'The first step. You decided to pay attention to how you feel.',
+        title: t('progress.journeyData.timeline.join.title'),
+        body: t('progress.journeyData.timeline.join.body'),
       });
       if (checkIns[0]) {
         events.push({
           id: 'first-checkin',
           date: checkIns[0].created_at,
-          title: 'Your first check-in',
-          body: `You said how you felt for the first time. Mood ${checkIns[0].mood_int}/10.`,
+          title: t('progress.journeyData.timeline.firstCheckin.title'),
+          body: t('progress.journeyData.timeline.firstCheckin.body', { mood: checkIns[0].mood_int }),
         });
       }
       if (reflections[0]) {
         events.push({
           id: 'first-reflection',
           date: reflections[0].created_at,
-          title: 'You put your thoughts into words',
-          body: 'Your first reflection. You named something instead of carrying it alone.',
+          title: t('progress.journeyData.timeline.firstReflection.title'),
+          body: t('progress.journeyData.timeline.firstReflection.body'),
         });
       }
       if (tools[0]) {
         events.push({
           id: 'first-tool',
           date: tools[0].created_at,
-          title: 'You reached for support',
-          body: 'A hard moment, and you chose something that helps.',
+          title: t('progress.journeyData.timeline.firstTool.title'),
+          body: t('progress.journeyData.timeline.firstTool.body'),
         });
       }
       if (streakDate) {
         events.push({
           id: 'streak7',
           date: new Date(streakDate).toISOString(),
-          title: 'Seven days in a row',
-          body: 'Showing up became a habit, not an effort.',
+          title: t('progress.journeyData.timeline.streak7.title'),
+          body: t('progress.journeyData.timeline.streak7.body'),
         });
       }
       if (link) {
         events.push({
           id: 'therapist',
           date: link.created_at,
-          title: 'You connected with a therapist',
-          body: 'Your reflections now travel with you into your sessions.',
+          title: t('progress.journeyData.timeline.therapist.title'),
+          body: t('progress.journeyData.timeline.therapist.body'),
         });
       }
       if (hasEnough && nowMood !== null && baseMood !== null && nowMood > baseMood + 0.5) {
         events.push({
           id: 'mood-up',
           date: new Date().toISOString(),
-          title: 'Your mood is lifting',
-          body: `Your average day went from ${baseMood.toFixed(1)} to ${nowMood.toFixed(1)} out of 10.`,
+          title: t('progress.journeyData.timeline.moodUp.title'),
+          body: t('progress.journeyData.timeline.moodUp.body', { base: baseMood.toFixed(1), now: nowMood.toFixed(1) }),
         });
       }
       if (hasEnough && nowStress !== null && baseStress !== null && nowStress < baseStress - 0.5) {
         events.push({
           id: 'stress-down',
           date: new Date().toISOString(),
-          title: 'Stress is easing',
-          body: `From ${baseStress.toFixed(1)} down to ${nowStress.toFixed(1)} out of 10.`,
+          title: t('progress.journeyData.timeline.stressDown.title'),
+          body: t('progress.journeyData.timeline.stressDown.body', { base: baseStress.toFixed(1), now: nowStress.toFixed(1) }),
         });
       }
       events.sort((a, b) => (a.date < b.date ? -1 : 1));
@@ -446,50 +457,50 @@ export function useJourneyData() {
       const milestones: MilestoneItem[] = [
         {
           id: 'first-reflection',
-          title: 'You found the words',
-          body: 'You put your thoughts into writing for the first time.',
+          title: t('progress.journeyData.milestones.firstReflection.title'),
+          body: t('progress.journeyData.milestones.firstReflection.body'),
           earned: reflections.length > 0,
         },
         {
           id: 'first-week',
-          title: 'A full week of showing up',
-          body: 'Seven days in a row of paying attention to yourself.',
+          title: t('progress.journeyData.milestones.firstWeek.title'),
+          body: t('progress.journeyData.milestones.firstWeek.body'),
           earned: !!streakDate,
         },
         {
           id: 'fifty-checkins',
-          title: 'Fifty honest moments',
-          body: 'Fifty times you told the truth about how you felt.',
+          title: t('progress.journeyData.milestones.fiftyCheckins.title'),
+          body: t('progress.journeyData.milestones.fiftyCheckins.body'),
           earned: checkIns.length >= 50,
         },
         {
           id: 'hundred-reflections',
-          title: 'A hundred reflections',
-          body: 'A hundred times you chose to think it through.',
+          title: t('progress.journeyData.milestones.hundredReflections.title'),
+          body: t('progress.journeyData.milestones.hundredReflections.body'),
           earned: reflections.length >= 100,
         },
         {
           id: 'therapist',
-          title: 'You let someone in',
-          body: 'You connected your journey with a therapist.',
+          title: t('progress.journeyData.milestones.therapist.title'),
+          body: t('progress.journeyData.milestones.therapist.body'),
           earned: !!link,
         },
         {
           id: 'tool-user',
-          title: 'Ten moments of self-care',
-          body: 'Ten times you chose to look after yourself.',
+          title: t('progress.journeyData.milestones.toolUser.title'),
+          body: t('progress.journeyData.milestones.toolUser.body'),
           earned: tools.length >= 10,
         },
         {
           id: 'calmest',
-          title: 'Lighter than before',
-          body: 'Your stress is lower now than when you started.',
+          title: t('progress.journeyData.milestones.calmest.title'),
+          body: t('progress.journeyData.milestones.calmest.body'),
           earned: !!(baseStress && nowStress && nowStress < baseStress),
         },
         {
           id: 'happiest',
-          title: 'Brighter than before',
-          body: 'Your mood is higher now than when you started.',
+          title: t('progress.journeyData.milestones.happiest.title'),
+          body: t('progress.journeyData.milestones.happiest.body'),
           earned: !!(baseMood && nowMood && nowMood > baseMood),
         },
       ];
@@ -512,16 +523,21 @@ export function useJourneyData() {
           direction = Math.abs(diff) < 0.2 ? 'flat' : diff > 0 ? 'up' : 'down';
           good = direction === 'flat' ? null : betterWhen === 'higher' ? diff > 0 : diff < 0;
         }
-        const fmt = (n: number | null) => (n === null ? 'no data' : Number.isInteger(n) ? String(n) : n.toFixed(1));
+        const fmt = (n: number | null) => (n === null ? t('progress.journeyData.comparisons.noData') : Number.isInteger(n) ? String(n) : n.toFixed(1));
         let sentence: string;
         if (then === null || now === null) {
-          sentence = `Not enough check-ins yet to compare ${measure.toLowerCase()}.`;
+          sentence = t('progress.journeyData.comparisons.notEnough', { measure: measure.toLowerCase() });
         } else if (direction === 'flat') {
-          sentence = `${measure} is about the same as ${thenLabel.toLowerCase()}.`;
+          sentence = t('progress.journeyData.comparisons.same', { measure, thenLabel: thenLabel.toLowerCase() });
         } else {
-          sentence = `${measure} went from ${fmt(then)} ${thenLabel.toLowerCase()} to ${fmt(now)} ${nowLabel.toLowerCase()}. ${
-            good ? 'That is the direction you want.' : `${betterWhen === 'higher' ? 'Lower' : 'Higher'} than before, which is worth noticing.`
-          }`;
+          const tail = good
+            ? t('progress.journeyData.comparisons.goodDirection')
+            : t('progress.journeyData.comparisons.worthNoticing', {
+                direction: betterWhen === 'higher' ? t('progress.journeyData.comparisons.lower') : t('progress.journeyData.comparisons.higher'),
+              });
+          sentence = t('progress.journeyData.comparisons.changed', {
+            measure, then: fmt(then), thenLabel: thenLabel.toLowerCase(), now: fmt(now), nowLabel: nowLabel.toLowerCase(), tail,
+          });
         }
         return { key, measure, scale, betterWhen, then, now, thenLabel, nowLabel, direction, good, sentence };
       };
@@ -533,40 +549,40 @@ export function useJourneyData() {
       const lastWeekRows = checkIns.filter((c) => new Date(c.created_at) >= subDays(new Date(), 7));
 
       const comparisons: ComparisonRow[] = [
-        rowFor('mood', 'Mood', 'out of 10, higher is better', 'higher', baseMood, nowMood, 'when you joined', 'now'),
-        rowFor('stress', 'Stress', 'out of 10, lower is better', 'lower', baseStress, nowStress, 'when you joined', 'now'),
+        rowFor('mood', t('progress.journeyData.comparisons.measures.mood'), t('progress.journeyData.comparisons.scales.outOf10Higher'), 'higher', baseMood, nowMood, t('progress.journeyData.comparisons.labels.whenJoined'), t('progress.journeyData.comparisons.labels.now')),
+        rowFor('stress', t('progress.journeyData.comparisons.measures.stress'), t('progress.journeyData.comparisons.scales.outOf10Lower'), 'lower', baseStress, nowStress, t('progress.journeyData.comparisons.labels.whenJoined'), t('progress.journeyData.comparisons.labels.now')),
         rowFor(
           'checkins',
-          'Check-ins',
-          'days you showed up',
+          t('progress.journeyData.comparisons.measures.checkins'),
+          t('progress.journeyData.comparisons.scales.daysShowedUp'),
           'higher',
           monthAgoRows.length || null,
           lastWeekRows.length || null,
-          'earlier this month',
-          'in the last 7 days',
+          t('progress.journeyData.comparisons.labels.earlierThisMonth'),
+          t('progress.journeyData.comparisons.labels.last7Days'),
         ),
         rowFor(
           'reflections',
-          'Reflections written',
-          'entries in the period',
+          t('progress.journeyData.comparisons.measures.reflections'),
+          t('progress.journeyData.comparisons.scales.entriesInPeriod'),
           'higher',
           baseReflections || null,
           recentReflections || null,
-          'in your first two weeks',
-          'in the last 14 days',
+          t('progress.journeyData.comparisons.labels.first2Weeks'),
+          t('progress.journeyData.comparisons.labels.last14Days'),
         ),
       ];
 
       // Who you're becoming. No numbers, only supported statements.
       const becoming: string[] = [];
-      if (checkIns.length >= 10) becoming.push("You're becoming more self-aware.");
-      if (tools.length >= 5) becoming.push('You pause and reach for something that helps before things escalate.');
-      if (link) becoming.push("You're asking for help sooner.");
-      if (recoveryFaster !== null && recoveryFaster > 5) becoming.push("You're recovering from difficult days faster.");
-      if (weekStreak >= 3 || longestRun >= 7) becoming.push("You're building habits that support your wellbeing.");
-      if (reflections.length >= 5) becoming.push("You're putting feelings into words instead of carrying them silently.");
+      if (checkIns.length >= 10) becoming.push(t('progress.journeyData.becoming.selfAware'));
+      if (tools.length >= 5) becoming.push(t('progress.journeyData.becoming.pauseAndReach'));
+      if (link) becoming.push(t('progress.journeyData.becoming.askForHelp'));
+      if (recoveryFaster !== null && recoveryFaster > 5) becoming.push(t('progress.journeyData.becoming.recoveringFaster'));
+      if (weekStreak >= 3 || longestRun >= 7) becoming.push(t('progress.journeyData.becoming.buildingHabits'));
+      if (reflections.length >= 5) becoming.push(t('progress.journeyData.becoming.puttingIntoWords'));
       if (nowStress !== null && baseStress !== null && nowStress < baseStress) {
-        becoming.push("You're carrying less pressure than you used to.");
+        becoming.push(t('progress.journeyData.becoming.lessPressure'));
       }
 
       // What we notice. Interpretations, not counts.
@@ -589,9 +605,9 @@ export function useJourneyData() {
           notices.push({
             id: 'reflection-mood',
             kind: 'pattern',
-            title: 'Pattern detected',
-            body: `Your mood tends to lift after you write a reflection. On those days you rate your mood around ${a.toFixed(1)}, compared with ${b.toFixed(1)} otherwise.`,
-            basis: 'Based on your reflections and the check-ins around them.',
+            title: t('progress.journeyData.notices.reflectionMood.title'),
+            body: t('progress.journeyData.notices.reflectionMood.body', { a: a.toFixed(1), b: b.toFixed(1) }),
+            basis: t('progress.journeyData.notices.reflectionMood.basis'),
           });
         }
       }
@@ -612,9 +628,9 @@ export function useJourneyData() {
           notices.push({
             id: 'tool-stress',
             kind: 'prediction',
-            title: 'What usually helps you',
-            body: 'The day after you use a grounding or calming tool, your stress is usually lower. It is a reliable move for you.',
-            basis: 'Based on your tool use and the next day check-in.',
+            title: t('progress.journeyData.notices.toolStress.title'),
+            body: t('progress.journeyData.notices.toolStress.body'),
+            basis: t('progress.journeyData.notices.toolStress.basis'),
           });
         }
       }
@@ -624,9 +640,9 @@ export function useJourneyData() {
         notices.push({
           id: 'strength-tools',
           kind: 'strength',
-          title: 'Your biggest strength',
-          body: 'You keep using coping tools even during stressful weeks. Most people stop exactly when they need them most.',
-          basis: 'Based on your tool use during your higher-stress days.',
+          title: t('progress.journeyData.notices.strengthTools.title'),
+          body: t('progress.journeyData.notices.strengthTools.body'),
+          basis: t('progress.journeyData.notices.strengthTools.basis'),
         });
       }
 
@@ -634,27 +650,27 @@ export function useJourneyData() {
         notices.push({
           id: 'consistency',
           kind: 'observation',
-          title: 'You show up',
-          body: `You checked in on ${consistencyDays} different days in the last month. That consistency is what makes patterns visible in the first place.`,
-          basis: 'Based on your check-ins in the last 30 days.',
+          title: t('progress.journeyData.notices.consistency.title'),
+          body: t('progress.journeyData.notices.consistency.body', { count: consistencyDays }),
+          basis: t('progress.journeyData.notices.consistency.basis'),
         });
       }
       if (link) {
         notices.push({
           id: 'therapist',
           kind: 'observation',
-          title: 'You are not doing this alone',
-          body: 'Your therapist sees what you choose to share, so sessions start where you actually are.',
-          basis: 'Based on your therapist connection.',
+          title: t('progress.journeyData.notices.therapist.title'),
+          body: t('progress.journeyData.notices.therapist.body'),
+          basis: t('progress.journeyData.notices.therapist.basis'),
         });
       }
       if (notices.length === 0) {
         notices.push({
           id: 'early',
           kind: 'observation',
-          title: 'Your story is still forming',
-          body: 'There is not enough history yet to see a pattern. A few more check-ins and this section starts filling in on its own.',
-          basis: 'Based on the data you have shared so far.',
+          title: t('progress.journeyData.notices.early.title'),
+          body: t('progress.journeyData.notices.early.body'),
+          basis: t('progress.journeyData.notices.early.basis'),
         });
       }
 
@@ -686,7 +702,7 @@ export function useJourneyData() {
       const trackProgress: TrackProgressItem[] = trackRows
         .map((r) => ({
           trackId: r.track_id,
-          name: r.tracks?.name ?? 'Guided track',
+          name: r.tracks?.name ?? t('progress.journeyData.guidedTrackFallback'),
           completed: doneByTrack.get(r.track_id) ?? 0,
           total: totalsByTrack.get(r.track_id) ?? 0,
           active: !!r.is_active,
@@ -700,33 +716,33 @@ export function useJourneyData() {
       if (last30CheckIns.length > 0) {
         wins.push({
           id: 'showed-up',
-          text: `You checked in on ${consistencyDays} day${consistencyDays === 1 ? '' : 's'} this month.`,
+          text: t('progress.journeyData.wins.showedUp', { count: consistencyDays }),
         });
       }
       if (recentReflections > 0) {
         wins.push({
           id: 'reflected',
-          text: `You wrote ${recentReflections} reflection${recentReflections === 1 ? '' : 's'} in the last two weeks.`,
+          text: t('progress.journeyData.wins.reflected', { count: recentReflections }),
         });
       }
       if (recentTools > 0) {
         wins.push({
           id: 'tools',
-          text: `You reached for a tool ${recentTools} time${recentTools === 1 ? '' : 's'} recently instead of pushing through alone.`,
+          text: t('progress.journeyData.wins.tools', { count: recentTools }),
         });
       }
       const completedModulesRecently = completionRows.length;
       if (completedModulesRecently > 0) {
         wins.push({
           id: 'modules',
-          text: `You've finished ${completedModulesRecently} guided-track lesson${completedModulesRecently === 1 ? '' : 's'}.`,
+          text: t('progress.journeyData.wins.modules', { count: completedModulesRecently }),
         });
       }
       if (spirals.some((s) => s.state_stabilised)) {
-        wins.push({ id: 'settled', text: 'You brought yourself back down from a hard moment.' });
+        wins.push({ id: 'settled', text: t('progress.journeyData.wins.settled') });
       }
       if (longestRun >= 3) {
-        wins.push({ id: 'run', text: `Your longest run of showing up is ${longestRun} days in a row.` });
+        wins.push({ id: 'run', text: t('progress.journeyData.wins.run', { count: longestRun }) });
       }
 
 

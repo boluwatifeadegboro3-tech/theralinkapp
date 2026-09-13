@@ -841,7 +841,8 @@
       "errorToast": "전송되지 않았어요. 잠시 후 다시 시도해 주세요.",
       "shared": "공유됨",
       "sending": "전송 중…",
-      "shareButton": "이 스냅샷 공유하기"
+      "shareButton": "이 스냅샷 공유하기",
+      "messageContent": "공유하고 싶은 진행 상황 요약이에요:\n\n{{summary}}"
     },
     "monthInReview": {
       "title": "이번 달 돌아보기",
@@ -984,6 +985,243 @@
       "aboutTheSame": "{{previousLabel}}과 거의 비슷해요.",
       "better": "{{previousLabel}}보다 {{amount}} 나아요.",
       "harder": "{{previousLabel}}보다 {{amount}} 힘들어요."
+    },
+    "journeyData": {
+      "dimLabels": {
+        "anxiety": "불안",
+        "stress": "스트레스",
+        "mood": "기분",
+        "calm": "평온함",
+        "confidence": "자신감",
+        "selfEsteem": "자존감",
+        "motivation": "동기부여",
+        "energy": "에너지",
+        "sleep": "수면",
+        "social": "사회적 관계",
+        "burnout": "번아웃",
+        "overthinking": "과잉 사고",
+        "relationships": "인간관계",
+        "workStudy": "직장 / 학업",
+        "recovery": "회복",
+        "copingTools": "대처 도구",
+        "reflection": "성찰"
+      },
+      "wheelLabels": {
+        "consistency": "꾸준함"
+      },
+      "guidedTrackFallback": "가이드 트랙",
+      "trends": {
+        "mood": {
+          "label": "기분",
+          "better": "기분이 좋아지고 있어요",
+          "worse": "기분이 가라앉고 있어요",
+          "flat": "기분이 안정적이에요",
+          "detail": "처음 2주와 비교한 하루하루에 대한 평가"
+        },
+        "stress": {
+          "label": "스트레스",
+          "better": "스트레스가 줄어들고 있어요",
+          "worse": "스트레스가 늘어나고 있어요",
+          "flat": "스트레스가 안정적이에요",
+          "detail": "처음 2주와 비교한 압박감의 정도"
+        },
+        "reflection": {
+          "label": "성찰",
+          "better": "성찰이 더 꾸준해지고 있어요",
+          "worse": "성찰 빈도가 줄어들고 있어요",
+          "flat": "성찰이 안정적이에요",
+          "detail": "처음 2주와 비교한 최근 14일간 기록 빈도"
+        },
+        "coping": {
+          "label": "대처 도구",
+          "better": "대처 능력이 향상되고 있어요",
+          "worse": "도구 사용 빈도가 줄어들고 있어요",
+          "flat": "도구 사용이 안정적이에요",
+          "detail": "힘들 때 도구를 찾는 빈도"
+        },
+        "dim": {
+          "improving": "{{label}}이(가) 개선되고 있어요",
+          "needsAttention": "{{label}}에 관심이 필요해요",
+          "steady": "{{label}}이(가) 안정적이에요",
+          "detail": "공유해주신 내용을 기반으로 해요"
+        }
+      },
+      "timeline": {
+        "join": {
+          "title": "Theralink에 가입했어요",
+          "body": "첫걸음이에요. 자신의 기분에 관심을 기울이기로 결정했어요."
+        },
+        "firstCheckin": {
+          "title": "첫 체크인",
+          "body": "처음으로 기분을 이야기했어요. 기분 {{mood}}/10."
+        },
+        "firstReflection": {
+          "title": "생각을 말로 표현했어요",
+          "body": "첫 번째 성찰이에요. 혼자 짊어지는 대신 이름을 붙였어요."
+        },
+        "firstTool": {
+          "title": "도움을 구했어요",
+          "body": "힘든 순간에 도움이 되는 것을 선택했어요."
+        },
+        "streak7": {
+          "title": "7일 연속",
+          "body": "꾸준함이 노력이 아닌 습관이 되었어요."
+        },
+        "therapist": {
+          "title": "치료사와 연결되었어요",
+          "body": "이제 당신의 성찰이 세션에도 함께해요."
+        },
+        "moodUp": {
+          "title": "기분이 나아지고 있어요",
+          "body": "평균적인 하루 기분이 {{base}}에서 {{now}}(10점 만점)로 바뀌었어요."
+        },
+        "stressDown": {
+          "title": "스트레스가 줄어들고 있어요",
+          "body": "{{base}}에서 {{now}}(10점 만점)로 낮아졌어요."
+        }
+      },
+      "milestones": {
+        "firstReflection": {
+          "title": "말을 찾았어요",
+          "body": "처음으로 생각을 글로 옮겼어요."
+        },
+        "firstWeek": {
+          "title": "일주일 내내 함께했어요",
+          "body": "7일 연속으로 자신에게 관심을 기울였어요."
+        },
+        "fiftyCheckins": {
+          "title": "50번의 솔직한 순간",
+          "body": "50번, 자신의 기분을 솔직하게 이야기했어요."
+        },
+        "hundredReflections": {
+          "title": "100번의 성찰",
+          "body": "100번, 곰곰이 생각해보기를 선택했어요."
+        },
+        "therapist": {
+          "title": "누군가를 받아들였어요",
+          "body": "당신의 여정을 치료사와 연결했어요."
+        },
+        "toolUser": {
+          "title": "10번의 자기 돌봄",
+          "body": "10번, 자신을 돌보기로 선택했어요."
+        },
+        "calmest": {
+          "title": "예전보다 가벼워졌어요",
+          "body": "시작했을 때보다 스트레스가 낮아졌어요."
+        },
+        "happiest": {
+          "title": "예전보다 밝아졌어요",
+          "body": "시작했을 때보다 기분이 좋아졌어요."
+        }
+      },
+      "comparisons": {
+        "noData": "데이터 없음",
+        "notEnough": "{{measure}}을(를) 비교하기에는 아직 체크인이 부족해요.",
+        "same": "{{measure}}은(는) {{thenLabel}}과 거의 비슷해요.",
+        "changed": "{{measure}}이(가) {{thenLabel}}의 {{then}}에서 {{nowLabel}}의 {{now}}로 변했어요. {{tail}}",
+        "goodDirection": "원하는 방향이에요.",
+        "worthNoticing": "이전보다 {{direction}} 편이라 주목할 만해요.",
+        "lower": "낮음",
+        "higher": "높음",
+        "measures": {
+          "mood": "기분",
+          "stress": "스트레스",
+          "checkins": "체크인",
+          "reflections": "작성한 성찰"
+        },
+        "scales": {
+          "outOf10Higher": "10점 만점, 높을수록 좋음",
+          "outOf10Lower": "10점 만점, 낮을수록 좋음",
+          "daysShowedUp": "함께한 일수",
+          "entriesInPeriod": "해당 기간의 기록 수"
+        },
+        "labels": {
+          "whenJoined": "가입했을 때",
+          "now": "지금",
+          "earlierThisMonth": "이번 달 초",
+          "last7Days": "지난 7일간",
+          "first2Weeks": "처음 2주간",
+          "last14Days": "지난 14일간"
+        }
+      },
+      "becoming": {
+        "selfAware": "자기 인식이 높아지고 있어요.",
+        "pauseAndReach": "상황이 악화되기 전에 잠시 멈추고 도움이 되는 것을 찾고 있어요.",
+        "askForHelp": "더 빨리 도움을 요청하고 있어요.",
+        "recoveringFaster": "힘든 날에서 더 빨리 회복하고 있어요.",
+        "buildingHabits": "행복을 뒷받침하는 습관을 만들어가고 있어요.",
+        "puttingIntoWords": "감정을 조용히 짊어지는 대신 말로 표현하고 있어요.",
+        "lessPressure": "예전보다 부담을 덜 짊어지고 있어요."
+      },
+      "notices": {
+        "reflectionMood": {
+          "title": "패턴이 발견되었어요",
+          "body": "성찰을 작성한 후 기분이 좋아지는 경향이 있어요. 그런 날에는 기분을 약 {{a}}로 평가하고, 그렇지 않은 날에는 {{b}}로 평가해요.",
+          "basis": "당신의 성찰과 그 전후 체크인을 기반으로 해요."
+        },
+        "toolStress": {
+          "title": "당신에게 보통 도움이 되는 것",
+          "body": "그라운딩이나 진정 도구를 사용한 다음 날에는 보통 스트레스가 낮아져요. 당신에게 믿을 만한 방법이에요.",
+          "basis": "당신의 도구 사용과 다음 날 체크인을 기반으로 해요."
+        },
+        "strengthTools": {
+          "title": "당신의 가장 큰 강점",
+          "body": "스트레스가 많은 주에도 대처 도구를 계속 사용하고 있어요. 대부분의 사람들은 가장 필요할 때 멈추곤 해요.",
+          "basis": "스트레스가 높은 날의 도구 사용을 기반으로 해요."
+        },
+        "consistency": {
+          "title": "꾸준히 함께하고 있어요",
+          "body": "지난 한 달 동안 {{count}}일 체크인했어요. 이런 꾸준함이 패턴을 보이게 만드는 첫걸음이에요.",
+          "basis": "지난 30일간의 체크인을 기반으로 해요."
+        },
+        "therapist": {
+          "title": "당신은 혼자가 아니에요",
+          "body": "치료사가 당신이 공유하기로 한 것을 보고 있어서, 세션은 실제 당신의 상황에서 시작돼요.",
+          "basis": "치료사와의 연결을 기반으로 해요."
+        },
+        "early": {
+          "title": "당신의 이야기는 아직 만들어지는 중이에요",
+          "body": "패턴을 보기에는 아직 기록이 충분하지 않아요. 체크인을 몇 번 더 하면 이 섹션이 저절로 채워지기 시작할 거예요.",
+          "basis": "지금까지 공유한 데이터를 기반으로 해요."
+        }
+      },
+      "wins": {
+        "showedUp_one": "이번 달 {{count}}일 체크인했어요.",
+        "showedUp_other": "이번 달 {{count}}일 체크인했어요.",
+        "reflected_one": "지난 2주 동안 {{count}}개의 성찰을 작성했어요.",
+        "reflected_other": "지난 2주 동안 {{count}}개의 성찰을 작성했어요.",
+        "tools_one": "최근 혼자 버티는 대신 도구를 {{count}}번 사용했어요.",
+        "tools_other": "최근 혼자 버티는 대신 도구를 {{count}}번 사용했어요.",
+        "modules_one": "가이드 트랙 레슨을 {{count}}개 완료했어요.",
+        "modules_other": "가이드 트랙 레슨을 {{count}}개 완료했어요.",
+        "settled": "힘든 순간에서 스스로를 진정시켰어요.",
+        "run": "가장 긴 연속 기록은 {{count}}일이에요."
+      }
+    },
+    "areaDetail": {
+      "wellbeingFallback": "웰빙",
+      "metaDescriptionFallback": "당신의 웰빙 중 이 부분이 어떻게 변화하고 있는지예요.",
+      "rightNow": "지금",
+      "trend": "추세",
+      "higherIsBetter": "항상 높을수록 좋아요",
+      "avg": "평균",
+      "needTwoOrMore": "이 기간에 체크인이 2회 이상이면 여기에 선이 그려져요.",
+      "noCheckInRecorded": "기록된 체크인이 없어요",
+      "daysRecorded_one": "{{total}}일 중 {{count}}일 기록됨. 빈 칸은 0이 아니라 \"기록된 체크인 없음\"을 의미해요.",
+      "daysRecorded_other": "{{total}}일 중 {{count}}일 기록됨. 빈 칸은 0이 아니라 \"기록된 체크인 없음\"을 의미해요.",
+      "whatChanged": "무엇이 바뀌었나요",
+      "nowLine": "지금: 지난 {{label}} 동안 평균 {{value}}.",
+      "beforeLine": "이전: {{label}} 동안 {{value}}.",
+      "notEnoughData": "데이터 부족",
+      "noRecord": "기록 없음",
+      "yourDays": "당신의 하루하루",
+      "betterDays": "좋은 날",
+      "inBetween": "보통인 날",
+      "difficultDays": "힘든 날",
+      "howWeCalculated": "이렇게 계산했어요",
+      "scaleExplainer": "모든 값은 0~10 척도에 배치되며 높을수록 좋아요. 그래서 스트레스는 반전되고, 1~5 응답은 두 배가 돼요. 같은 날 여러 번 체크인하면 평균을 내어 한 지점으로 합쳐요.",
+      "directionExplainer": "추세는 지난 {{label}}을(를) {{previousLabel}}과 비교해요. 0.5점 이상의 변화는 움직임으로 간주되고, 그보다 작으면 안정적인 것으로 처리돼요. 기록된 날이 3일 미만이면 추측 대신 \"아직 학습 중\"으로 표시돼요.",
+      "dayScoreExplainer": "좋은 날은 7점 이상, 힘든 날은 4점 미만이에요."
     }
   },
   "appTour": {
@@ -1172,6 +1410,82 @@
         "body": "체크인으로 시작해보세요 — 1분도 채 걸리지 않습니다. 이 투어는 설정에서 언제든지 다시 볼 수 있습니다.",
         "cta": "첫 체크인 시작하기"
       }
+    }
+  },
+  "focusGoal": {
+    "outcomes": {
+      "feelSteadier": "매일 더 안정된 기분 느끼기",
+      "fewerDifficultDays": "힘든 날 줄이기",
+      "handleBetter": "닥쳤을 때 더 잘 대처하기",
+      "understandTrigger": "무엇이 원인인지 이해하기"
+    },
+    "timeframeOptions": {
+      "days14": {
+        "label": "14일",
+        "blurb": "짧은 실험"
+      },
+      "days30": {
+        "label": "30일",
+        "blurb": "실질적인 변화를 보기에 충분한 시간"
+      },
+      "days90": {
+        "label": "90일",
+        "blurb": "천천히 변화하는 것을 위해"
+      }
+    },
+    "suggestStatementTemplate": "{{area}}에 대해 {{outcome}}하고 싶어요.",
+    "new": {
+      "title": "집중할 영역 선택",
+      "description": "기간과 시작점을 정해 집중할 웰빙 영역을 하나 선택하세요.",
+      "saved": "집중 영역이 설정되었어요",
+      "saveFailed": "저장할 수 없었어요. 다시 시도해주세요.",
+      "intro": "한 번에 한 영역씩. 오늘의 출발점을 기록해서, 마지막에 실제로 무엇이 바뀌었는지 볼 수 있게 해요.",
+      "step1": "1. 무엇을 개선하고 싶나요?",
+      "suggestedFromCheckIns": "최근 체크인을 바탕으로 제안돼요.",
+      "suggested": "추천",
+      "step2": "2. 나아진 모습은 어떤 걸까요?",
+      "step3": "3. 당신의 말로 표현한 목표",
+      "leaveBlank": "빈칸으로 두면 제안을 사용해요.",
+      "step4": "4. 기간은 얼마나?",
+      "startingPoint": "당신의 출발점",
+      "baselineKnown": "{{area}}은(는) 지난 30일 동안 10점 만점에 {{value}}점이에요. 이걸 기준으로 비교할 거예요.",
+      "baselineUnknown": "{{area}}의 출발점을 정하기에는 아직 체크인이 부족해요 — 체크인하는 즉시 기록할게요.",
+      "settingFocus": "집중 영역 설정 중…",
+      "startFocus": "이 목표 시작하기"
+    },
+    "active": {
+      "title": "당신의 집중 목표",
+      "description": "선택한 웰빙 영역 하나를 추적해요.",
+      "extended": "목표 기간이 연장되었어요",
+      "closed": "목표가 종료되었어요. 언제든 새로운 목표를 선택할 수 있어요.",
+      "nothingInFocus": "현재 진행 중인 목표가 없어요",
+      "nothingInFocusBody": "개선할 웰빙 영역을 하나 선택하세요. 출발점을 기록하고 나서 어떻게 변화하는지 보여드릴게요.",
+      "chooseYourFocus": "집중할 영역 선택",
+      "dayOf": "{{total}}일 중 {{day}}일째",
+      "timeframeUp": "기간이 끝났어요 — 되돌아볼 시간이에요.",
+      "daysToGo_one": "{{count}}일 남았어요.",
+      "daysToGo_other": "{{count}}일 남았어요.",
+      "againstStartingPoint": "출발점과 비교",
+      "notEnoughToCompare": "비교하기에는 아직 체크인이 부족해요. 계속 체크인하면 자동으로 채워져요.",
+      "nowVsStarted": "{{area}}: 시작 시 {{started}}, 지금 {{now}}",
+      "aboutTheSame": "지금까지는 거의 비슷해요 — 초반에는 흔한 일이에요.",
+      "better": "시작했을 때보다 {{amount}} 나아졌어요.",
+      "harder": "시작했을 때보다 {{amount}} 힘들어졌어요.",
+      "seeTheDetail": "자세히 보기",
+      "whatWeAreLearning": "알게 된 것",
+      "allYourInsights": "모든 인사이트",
+      "todaysSupport": "오늘의 지원",
+      "todaysSupportBody": "당신의 일일 집중 목표는 이미 그동안의 상태에 맞춰 단계를 선택해요. 여기서 완료하는 모든 것이 이 목표에 반영돼요.",
+      "goToTodaysFocus": "오늘의 집중 목표로 이동",
+      "yourReview": "당신의 리뷰",
+      "endThisEarly": "일찍 종료하기",
+      "howDidItGo": "어떻게 진행됐나요? 여기 적는 내용은 당신만 볼 수 있어요.",
+      "reviewPlaceholder": "무엇이 바뀌었나요? 무엇이 도움이 되었나요?",
+      "keepGoing": "계속하기",
+      "newFocus": "새 목표",
+      "takeABreak": "잠시 쉬기",
+      "earlierFocuses": "이전 목표들",
+      "earlierFocusMeta": "{{area}} · {{started}} ~ {{ended}}"
     }
   }
 }

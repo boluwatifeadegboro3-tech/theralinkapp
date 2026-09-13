@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow } from '@/lib/dateFormat';
 import { ArrowLeft, BookmarkCheck, Check, ChevronRight, X } from 'lucide-react';
 import { useSavedWork } from '@/hooks/useSavedWork';
 import { usePageMeta } from '@/hooks/usePageMeta';

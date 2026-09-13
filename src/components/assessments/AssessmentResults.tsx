@@ -1,4 +1,4 @@
-import { format } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { TrendingDown, TrendingUp, Minus, AlertCircle, CheckCircle, Info } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';

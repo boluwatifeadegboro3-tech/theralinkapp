@@ -19,7 +19,8 @@ import { SessionNotesEditor, SessionNotesHistory, ClientEngagementScore, Feeling
 import { ClientOverviewInsights } from '@/components/therapist/ClientOverviewInsights';
 import { AssessmentHistory, AssessmentTrendChart } from '@/components/assessments';
 import { useClinicalAssessments } from '@/hooks/useClinicalAssessments';
-import { format, subDays, differenceInDays } from 'date-fns';
+import { subDays, differenceInDays } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { ChatWindow, ScheduleVideoModal, VideoSessionCard } from '@/components/communication';
 import { VideoSession, useVideoSessions } from '@/hooks/useVideoSessions';

@@ -4,7 +4,7 @@ import { ArrowLeft, Activity, Brain, FileText, ClipboardList, Calendar, MessageC
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Badge } from '@/components/ui/badge';
-import { formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow } from '@/lib/dateFormat';
 import { TrendingUp, TrendingDown, Minus, AlertTriangle } from 'lucide-react';
 import { ClientDetailOverview } from './ClientDetailOverview';
 import { SessionPrepTab } from './SessionPrepTab';

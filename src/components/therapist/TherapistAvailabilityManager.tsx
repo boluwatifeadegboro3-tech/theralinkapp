@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import { Calendar, Plus, Trash2, Clock, Loader2, Inbox } from 'lucide-react';
-import { format } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import type { Client } from './types';
 import type { TherapistView } from './TherapistSidebar';
 

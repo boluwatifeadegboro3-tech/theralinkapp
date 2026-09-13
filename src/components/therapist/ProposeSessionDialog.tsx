@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { format, startOfDay } from 'date-fns';
+import { startOfDay } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { Calendar as CalendarIcon, Clock, MessageSquare } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';

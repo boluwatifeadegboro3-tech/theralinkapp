@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { MessageCircle, ArrowLeft } from 'lucide-react';
-import { formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { ChatWindow } from '@/components/communication';

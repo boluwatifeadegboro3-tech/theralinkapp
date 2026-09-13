@@ -1,4 +1,5 @@
-import { format, formatDistanceToNow, isPast, isFuture, addMinutes } from 'date-fns';
+import { isPast, isFuture, addMinutes } from 'date-fns';
+import { format, formatDistanceToNow } from '@/lib/dateFormat';
 import { Video, Calendar, Clock, ExternalLink, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';

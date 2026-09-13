@@ -1,8 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { startOfWeek, differenceInDays, endOfWeek, format } from 'date-fns';
-
+import { startOfWeek, differenceInDays, endOfWeek } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 function getISOWeekStart() {
   return format(startOfWeek(new Date(), { weekStartsOn: 1 }), 'yyyy-MM-dd');
 }

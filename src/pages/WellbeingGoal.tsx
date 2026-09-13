@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -31,9 +32,10 @@ function todayIso() {
  * when the timeframe runs out.
  */
 export default function WellbeingGoal() {
+  const { t } = useTranslation('dashboard');
   usePageMeta({
-    title: 'Your focus | Theralink',
-    description: 'Track the one wellbeing area you chose to work on.',
+    title: `${t('focusGoal.active.title')} | Theralink`,
+    description: t('focusGoal.active.description'),
   });
 
   const navigate = useNavigate();
@@ -78,11 +80,11 @@ export default function WellbeingGoal() {
         id: goal.id,
         patch: { ends_on: next.toISOString().slice(0, 10) },
       });
-      toast.success('Focus extended');
+      toast.success(t('focusGoal.active.extended'));
     } else if (outcome === 'new') {
       navigate('/focus/new');
     } else {
-      toast.success('Focus closed. You can pick a new one whenever you want.');
+      toast.success(t('focusGoal.active.closed'));
     }
   };
 
@@ -91,7 +93,7 @@ export default function WellbeingGoal() {
       className="min-h-screen pb-28 md:pb-0"
       style={{ background: BG, color: INK, fontFamily: "'Outfit', sans-serif" }}
     >
-      <PageHeader title="Your focus" />
+      <PageHeader title={t('focusGoal.active.title')} />
 
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
         <div className="w-full max-w-2xl mx-auto space-y-5">
@@ -100,53 +102,52 @@ export default function WellbeingGoal() {
           ) : !goal ? (
             <div className="rounded-2xl p-6 text-center" style={CARD}>
               <p className="text-[16px] font-semibold" style={{ color: INK }}>
-                Nothing in focus right now
+                {t('focusGoal.active.nothingInFocus')}
               </p>
               <p className="text-[13.5px] leading-relaxed mt-2" style={{ color: INK_SOFT }}>
-                Pick one area of your wellbeing to work on. We will record where you are starting from,
-                then show you what changes.
+                {t('focusGoal.active.nothingInFocusBody')}
               </p>
               <Link
                 to="/focus/new"
                 className="inline-block mt-4 rounded-full px-5 py-2.5 text-[13.5px] font-semibold"
-                style={{ background: FOREST, color: '#fff' }}
+                style={{ background: FOREST, color: 'hsl(var(--card))' }}
               >
-                Choose your focus
+                {t('focusGoal.active.chooseYourFocus')}
               </Link>
             </div>
           ) : (
             <>
               <section className="rounded-2xl p-6" style={{ background: 'var(--positive-bg)', border: '1px solid var(--positive-border)' }}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: FOREST }}>
-                  Day {dayNumber} of {goal.timeframe_days}
+                  {t('focusGoal.active.dayOf', { day: dayNumber, total: goal.timeframe_days })}
                 </p>
                 <p className="text-[20px] font-semibold leading-tight mt-1" style={{ color: INK }}>
                   {goal.statement}
                 </p>
                 <p className="text-[13px] mt-2" style={{ color: INK_SOFT }}>
-                  {due ? 'Your timeframe is up — time to look back.' : `${daysLeft} day${daysLeft === 1 ? '' : 's'} to go.`}
+                  {due ? t('focusGoal.active.timeframeUp') : t('focusGoal.active.daysToGo', { count: daysLeft })}
                 </p>
               </section>
 
               <section className="rounded-2xl p-5" style={CARD}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                  Against your starting point
+                  {t('focusGoal.active.againstStartingPoint')}
                 </p>
                 {goal.baseline_value == null || current == null ? (
                   <p className="text-[13.5px] mt-2" style={{ color: INK_SOFT }}>
-                    Not enough check-ins yet to compare. Keep checking in and this fills itself in.
+                    {t('focusGoal.active.notEnoughToCompare')}
                   </p>
                 ) : (
                   <>
                     <p className="text-[15px] font-semibold mt-1.5" style={{ color: INK }}>
-                      {goalAreaLabel(goal.area_key)}: {current} now, {Number(goal.baseline_value)} when you started
+                      {t('focusGoal.active.nowVsStarted', { area: goalAreaLabel(t, goal.area_key), now: current, started: Number(goal.baseline_value) })}
                     </p>
                     <p className="text-[13.5px] mt-1" style={{ color: INK_SOFT }}>
                       {movement != null && Math.abs(movement) < 0.5
-                        ? 'About the same so far — that is normal early on.'
+                        ? t('focusGoal.active.aboutTheSame')
                         : movement != null && movement > 0
-                          ? `${movement} better than when you started.`
-                          : `${Math.abs(movement ?? 0)} harder than when you started.`}
+                          ? t('focusGoal.active.better', { amount: movement })
+                          : t('focusGoal.active.harder', { amount: Math.abs(movement ?? 0) })}
                     </p>
                   </>
                 )}
@@ -155,14 +156,14 @@ export default function WellbeingGoal() {
                   className="inline-block mt-3 text-[12.5px] font-medium"
                   style={{ color: FOREST }}
                 >
-                  See the detail
+                  {t('focusGoal.active.seeTheDetail')}
                 </Link>
               </section>
 
               {learning.length > 0 && (
                 <section className="rounded-2xl p-5 space-y-2" style={CARD}>
                   <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                    What we are learning
+                    {t('focusGoal.active.whatWeAreLearning')}
                   </p>
                   {learning.map((i) => (
                     <div key={i.id}>
@@ -171,41 +172,40 @@ export default function WellbeingGoal() {
                     </div>
                   ))}
                   <Link to="/insights" className="inline-block text-[12.5px] font-medium" style={{ color: FOREST }}>
-                    All your insights
+                    {t('focusGoal.active.allYourInsights')}
                   </Link>
                 </section>
               )}
 
               <section className="rounded-2xl p-5" style={CARD}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                  Today's support
+                  {t('focusGoal.active.todaysSupport')}
                 </p>
                 <p className="text-[13.5px] mt-2" style={{ color: INK_SOFT }}>
-                  Your daily focus already picks steps based on how you have been. Anything you finish here
-                  counts towards this goal.
+                  {t('focusGoal.active.todaysSupportBody')}
                 </p>
                 <Link
                   to="/dashboard"
                   className="inline-block mt-3 rounded-full px-4 py-2 text-[13px] font-semibold"
-                  style={{ background: FOREST, color: '#fff' }}
+                  style={{ background: FOREST, color: 'hsl(var(--card))' }}
                 >
-                  Go to today's focus
+                  {t('focusGoal.active.goToTodaysFocus')}
                 </Link>
               </section>
 
               <section className="rounded-2xl p-5 space-y-3" style={CARD}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                  {due ? 'Your review' : 'End this early'}
+                  {due ? t('focusGoal.active.yourReview') : t('focusGoal.active.endThisEarly')}
                 </p>
                 {due && (
                   <p className="text-[13.5px]" style={{ color: INK_SOFT }}>
-                    How did it go? Anything you write here stays private to you.
+                    {t('focusGoal.active.howDidItGo')}
                   </p>
                 )}
                 <textarea
                   value={reviewNote}
                   onChange={(e) => setReviewNote(e.target.value.slice(0, 500))}
-                  placeholder="What changed? What helped?"
+                  placeholder={t('focusGoal.active.reviewPlaceholder')}
                   rows={3}
                   className="w-full rounded-xl p-3 text-[13.5px] outline-none"
                   style={{ background: 'var(--neutral-paper)', border: '1px solid var(--neutral-divider)', color: INK }}
@@ -215,9 +215,9 @@ export default function WellbeingGoal() {
                     type="button"
                     onClick={() => finish('continue')}
                     className="rounded-full px-4 py-2 text-[13px] font-semibold"
-                    style={{ background: FOREST, color: '#fff' }}
+                    style={{ background: FOREST, color: 'hsl(var(--card))' }}
                   >
-                    Keep going
+                    {t('focusGoal.active.keepGoing')}
                   </button>
                   <button
                     type="button"
@@ -225,7 +225,7 @@ export default function WellbeingGoal() {
                     className="rounded-full px-4 py-2 text-[13px] font-semibold"
                     style={{ background: '#f2efe8', color: INK }}
                   >
-                    New focus
+                    {t('focusGoal.active.newFocus')}
                   </button>
                   <button
                     type="button"
@@ -233,7 +233,7 @@ export default function WellbeingGoal() {
                     className="rounded-full px-4 py-2 text-[13px] font-semibold"
                     style={{ background: '#f2efe8', color: INK_SOFT }}
                   >
-                    Take a break
+                    {t('focusGoal.active.takeABreak')}
                   </button>
                 </div>
               </section>
@@ -243,13 +243,13 @@ export default function WellbeingGoal() {
           {past && past.length > 0 && (
             <section className="rounded-2xl p-5 space-y-2" style={CARD}>
               <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                Earlier focuses
+                {t('focusGoal.active.earlierFocuses')}
               </p>
               {past.map((g) => (
                 <div key={g.id} className="py-1.5" style={{ borderTop: '1px solid var(--neutral-skeleton)' }}>
                   <p className="text-[13.5px] font-semibold" style={{ color: INK }}>{g.statement}</p>
                   <p className="text-[12.5px]" style={{ color: MUTED }}>
-                    {goalAreaLabel(g.area_key)} · {g.started_on} to {g.ends_on}
+                    {t('focusGoal.active.earlierFocusMeta', { area: goalAreaLabel(t, g.area_key), started: g.started_on, ended: g.ends_on })}
                   </p>
                 </div>
               ))}

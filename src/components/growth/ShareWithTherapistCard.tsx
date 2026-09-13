@@ -35,7 +35,7 @@ export function ShareWithTherapistCard({ therapistLinkId, summary }: Props) {
       const { error } = await supabase.from('therapist_client_messages').insert({
         therapist_client_id: therapistLinkId,
         sender_id: user.id,
-        content: `Progress snapshot I wanted to share:\n\n${summary}`,
+        content: t('progress.share.messageContent', { summary }),
       });
       if (error) throw error;
       setSent(true);

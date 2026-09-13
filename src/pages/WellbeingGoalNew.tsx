@@ -1,14 +1,16 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { useWellbeingAreas, AREA_META, type AreaKey } from '@/hooks/useWellbeingAreas';
+import { useWellbeingAreas, areaMeta, type AreaKey } from '@/hooks/useWellbeingAreas';
 import {
   GOAL_AREAS,
   OUTCOME_OPTIONS,
-  TIMEFRAME_OPTIONS,
+  outcomeLabel,
+  timeframeOptions,
   goalAreaLabel,
   suggestStatement,
   useCreateGoal,
@@ -23,9 +25,10 @@ const CARD = { background: 'hsl(var(--card))', border: '1px solid hsl(var(--card
 
 /** Phase 6 — choose one wellbeing area to focus on, with a recorded starting point. */
 export default function WellbeingGoalNew() {
+  const { t } = useTranslation('dashboard');
   usePageMeta({
-    title: 'Choose your focus | Theralink',
-    description: 'Pick one area of wellbeing to work on, with a timeframe and a starting point.',
+    title: `${t('focusGoal.new.title')} | Theralink`,
+    description: t('focusGoal.new.description'),
   });
 
   const navigate = useNavigate();
@@ -48,7 +51,7 @@ export default function WellbeingGoalNew() {
   }, [areas]);
 
   const baseline = areaKey ? areas?.byKey[areaKey as AreaKey]?.current ?? null : null;
-  const effectiveStatement = statement.trim() || (areaKey ? suggestStatement(areaKey, outcome) : '');
+  const effectiveStatement = statement.trim() || (areaKey ? suggestStatement(t, areaKey, outcome) : '');
 
   const submit = async () => {
     if (!areaKey) return;
@@ -60,10 +63,10 @@ export default function WellbeingGoalNew() {
         timeframeDays: timeframe,
         baseline,
       });
-      toast.success('Your focus is set');
+      toast.success(t('focusGoal.new.saved'));
       navigate('/focus/goal', { replace: true });
     } catch {
-      toast.error("We couldn't save that. Please try again.");
+      toast.error(t('focusGoal.new.saveFailed'));
     }
   };
 
@@ -72,28 +75,27 @@ export default function WellbeingGoalNew() {
       className="min-h-screen pb-28 md:pb-0"
       style={{ background: BG, color: INK, fontFamily: "'Outfit', sans-serif" }}
     >
-      <PageHeader title="Choose your focus" />
+      <PageHeader title={t('focusGoal.new.title')} />
 
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
         <div className="w-full max-w-2xl mx-auto space-y-5">
           <p className="text-[13.5px] leading-relaxed" style={{ color: INK_SOFT }}>
-            One area at a time. We record where you are starting from today so that, at the end, you can
-            see what actually changed.
+            {t('focusGoal.new.intro')}
           </p>
 
           <section className="rounded-2xl p-5 space-y-3" style={CARD}>
             <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-              1. What do you want to work on?
+              {t('focusGoal.new.step1')}
             </p>
             {recommended.length > 0 && (
               <p className="text-[12.5px]" style={{ color: MUTED }}>
-                Suggested from your recent check-ins.
+                {t('focusGoal.new.suggestedFromCheckIns')}
               </p>
             )}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {[...recommended, ...GOAL_AREAS.filter((k) => !recommended.includes(k))].map((key) => {
                 const active = key === areaKey;
-                const meta = AREA_META[key as AreaKey];
+                const meta = areaMeta(t, key as AreaKey);
                 return (
                   <button
                     key={key}
@@ -110,7 +112,7 @@ export default function WellbeingGoalNew() {
                       {meta?.label ?? key}
                       {recommended.includes(key) && (
                         <span className="ml-2 text-[10.5px] font-semibold" style={{ color: FOREST }}>
-                          suggested
+                          {t('focusGoal.new.suggested')}
                         </span>
                       )}
                     </span>
@@ -127,7 +129,7 @@ export default function WellbeingGoalNew() {
             <>
               <section className="rounded-2xl p-5 space-y-3" style={CARD}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                  2. What would better look like?
+                  {t('focusGoal.new.step2')}
                 </p>
                 <div className="space-y-2">
                   {OUTCOME_OPTIONS.map((o) => (
@@ -143,7 +145,7 @@ export default function WellbeingGoalNew() {
                         color: INK,
                       }}
                     >
-                      {o}
+                      {outcomeLabel(t, o)}
                     </button>
                   ))}
                 </div>
@@ -151,40 +153,40 @@ export default function WellbeingGoalNew() {
 
               <section className="rounded-2xl p-5 space-y-3" style={CARD}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                  3. Your goal, in your words
+                  {t('focusGoal.new.step3')}
                 </p>
                 <textarea
                   value={statement}
                   onChange={(e) => setStatement(e.target.value.slice(0, 200))}
-                  placeholder={suggestStatement(areaKey, outcome)}
+                  placeholder={suggestStatement(t, areaKey, outcome)}
                   rows={3}
                   className="w-full rounded-xl p-3 text-[13.5px] outline-none"
                   style={{ background: 'var(--neutral-paper)', border: '1px solid var(--neutral-divider)', color: INK }}
                 />
                 <p className="text-[12px]" style={{ color: MUTED }}>
-                  Leave it blank to use the suggestion.
+                  {t('focusGoal.new.leaveBlank')}
                 </p>
               </section>
 
               <section className="rounded-2xl p-5 space-y-3" style={CARD}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                  4. How long?
+                  {t('focusGoal.new.step4')}
                 </p>
                 <div className="grid grid-cols-3 gap-2">
-                  {TIMEFRAME_OPTIONS.map((t) => (
+                  {timeframeOptions(t).map((tf) => (
                     <button
-                      key={t.days}
+                      key={tf.days}
                       type="button"
-                      onClick={() => setTimeframe(t.days)}
-                      aria-pressed={t.days === timeframe}
+                      onClick={() => setTimeframe(tf.days)}
+                      aria-pressed={tf.days === timeframe}
                       className="rounded-xl p-3 text-left"
                       style={{
-                        background: t.days === timeframe ? 'var(--positive-bg)' : 'var(--neutral-paper)',
-                        border: `1px solid ${t.days === timeframe ? 'var(--positive-border)' : 'var(--neutral-divider)'}`,
+                        background: tf.days === timeframe ? 'var(--positive-bg)' : 'var(--neutral-paper)',
+                        border: `1px solid ${tf.days === timeframe ? 'var(--positive-border)' : 'var(--neutral-divider)'}`,
                       }}
                     >
-                      <span className="text-[13.5px] font-semibold block" style={{ color: INK }}>{t.label}</span>
-                      <span className="text-[11.5px] block mt-0.5" style={{ color: INK_SOFT }}>{t.blurb}</span>
+                      <span className="text-[13.5px] font-semibold block" style={{ color: INK }}>{tf.label}</span>
+                      <span className="text-[11.5px] block mt-0.5" style={{ color: INK_SOFT }}>{tf.blurb}</span>
                     </button>
                   ))}
                 </div>
@@ -192,12 +194,12 @@ export default function WellbeingGoalNew() {
 
               <section className="rounded-2xl p-5" style={CARD}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                  Your starting point
+                  {t('focusGoal.new.startingPoint')}
                 </p>
                 <p className="text-[13.5px] mt-2" style={{ color: INK_SOFT }}>
                   {baseline != null
-                    ? `${goalAreaLabel(areaKey)} is sitting at ${baseline} out of 10 over the last 30 days. That is what we will compare against.`
-                    : `We do not have enough check-ins to set a starting point for ${goalAreaLabel(areaKey).toLowerCase()} yet — we will record one as soon as you check in.`}
+                    ? t('focusGoal.new.baselineKnown', { area: goalAreaLabel(t, areaKey), value: baseline })
+                    : t('focusGoal.new.baselineUnknown', { area: goalAreaLabel(t, areaKey).toLowerCase() })}
                 </p>
               </section>
 
@@ -208,7 +210,7 @@ export default function WellbeingGoalNew() {
                 className="w-full rounded-full px-5 py-3 text-[14px] font-semibold disabled:opacity-60"
                 style={{ background: FOREST, color: 'hsl(var(--card))' }}
               >
-                {create.isPending ? 'Setting your focus…' : 'Start this focus'}
+                {create.isPending ? t('focusGoal.new.settingFocus') : t('focusGoal.new.startFocus')}
               </button>
             </>
           )}

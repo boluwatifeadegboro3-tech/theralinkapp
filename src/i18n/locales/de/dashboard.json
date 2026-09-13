@@ -842,7 +842,8 @@
       "errorToast": "Das wurde nicht gesendet. Bitte versuchen Sie es gleich noch einmal.",
       "shared": "Geteilt",
       "sending": "Wird gesendet…",
-      "shareButton": "Diese Momentaufnahme teilen"
+      "shareButton": "Diese Momentaufnahme teilen",
+      "messageContent": "Fortschritts-Schnappschuss, den ich teilen wollte:\n\n{{summary}}"
     },
     "monthInReview": {
       "title": "Ihr Monatsrückblick",
@@ -985,6 +986,243 @@
       "aboutTheSame": "Etwa gleich wie {{previousLabel}}.",
       "better": "{{amount}} besser als {{previousLabel}}.",
       "harder": "{{amount}} schwerer als {{previousLabel}}."
+    },
+    "journeyData": {
+      "dimLabels": {
+        "anxiety": "Angst",
+        "stress": "Stress",
+        "mood": "Stimmung",
+        "calm": "Ruhe",
+        "confidence": "Zuversicht",
+        "selfEsteem": "Selbstwertgefühl",
+        "motivation": "Motivation",
+        "energy": "Energie",
+        "sleep": "Schlaf",
+        "social": "Soziales",
+        "burnout": "Burnout",
+        "overthinking": "Grübeln",
+        "relationships": "Beziehungen",
+        "workStudy": "Arbeit / Studium",
+        "recovery": "Erholung",
+        "copingTools": "Bewältigungswerkzeuge",
+        "reflection": "Reflexion"
+      },
+      "wheelLabels": {
+        "consistency": "Beständigkeit"
+      },
+      "guidedTrackFallback": "Geführtes Programm",
+      "trends": {
+        "mood": {
+          "label": "Stimmung",
+          "better": "Stimmung verbessert sich",
+          "worse": "Stimmung sinkt",
+          "flat": "Stimmung bleibt stabil",
+          "detail": "Wie du deine Tage bewertest, im Vergleich zu deinen ersten zwei Wochen"
+        },
+        "stress": {
+          "label": "Stress",
+          "better": "Stress nimmt ab",
+          "worse": "Stress steigt",
+          "flat": "Stress bleibt stabil",
+          "detail": "Wie viel Druck du berichtest, im Vergleich zu deinen ersten zwei Wochen"
+        },
+        "reflection": {
+          "label": "Reflexion",
+          "better": "Reflexion wird regelmäßiger",
+          "worse": "Seltener reflektiert",
+          "flat": "Reflexion bleibt stabil",
+          "detail": "Wie oft du Dinge aufschreibst, letzte 14 Tage im Vergleich zu deinen ersten zwei Wochen"
+        },
+        "coping": {
+          "label": "Bewältigungswerkzeuge",
+          "better": "Bewältigungsfähigkeiten nehmen zu",
+          "worse": "Werkzeuge seltener genutzt",
+          "flat": "Werkzeugnutzung bleibt stabil",
+          "detail": "Wie oft du zu einem Werkzeug greifst, wenn es schwierig wird"
+        },
+        "dim": {
+          "improving": "{{label}} verbessert sich",
+          "needsAttention": "{{label}} braucht Aufmerksamkeit",
+          "steady": "{{label}} bleibt stabil",
+          "detail": "Basierend auf dem, was du geteilt hast"
+        }
+      },
+      "timeline": {
+        "join": {
+          "title": "Du bist TheraLink beigetreten",
+          "body": "Der erste Schritt. Du hast beschlossen, auf dein Befinden zu achten."
+        },
+        "firstCheckin": {
+          "title": "Dein erster Check-in",
+          "body": "Du hast zum ersten Mal gesagt, wie du dich fühlst. Stimmung {{mood}}/10."
+        },
+        "firstReflection": {
+          "title": "Du hast deine Gedanken in Worte gefasst",
+          "body": "Deine erste Reflexion. Du hast etwas benannt, statt es allein zu tragen."
+        },
+        "firstTool": {
+          "title": "Du hast Unterstützung gesucht",
+          "body": "Ein schwieriger Moment, und du hast dich für etwas Hilfreiches entschieden."
+        },
+        "streak7": {
+          "title": "Sieben Tage in Folge",
+          "body": "Dranbleiben wurde zur Gewohnheit, nicht zur Anstrengung."
+        },
+        "therapist": {
+          "title": "Du hast dich mit einem Therapeuten verbunden",
+          "body": "Deine Reflexionen begleiten dich jetzt in deine Sitzungen."
+        },
+        "moodUp": {
+          "title": "Deine Stimmung hebt sich",
+          "body": "Dein durchschnittlicher Tag stieg von {{base}} auf {{now}} von 10."
+        },
+        "stressDown": {
+          "title": "Der Stress lässt nach",
+          "body": "Von {{base}} auf {{now}} von 10."
+        }
+      },
+      "milestones": {
+        "firstReflection": {
+          "title": "Du hast die Worte gefunden",
+          "body": "Du hast deine Gedanken zum ersten Mal aufgeschrieben."
+        },
+        "firstWeek": {
+          "title": "Eine ganze Woche dranbleiben",
+          "body": "Sieben Tage in Folge, in denen du auf dich geachtet hast."
+        },
+        "fiftyCheckins": {
+          "title": "Fünfzig ehrliche Momente",
+          "body": "Fünfzig Mal hast du die Wahrheit darüber gesagt, wie du dich fühlst."
+        },
+        "hundredReflections": {
+          "title": "Hundert Reflexionen",
+          "body": "Hundert Mal hast du dich entschieden, gründlich nachzudenken."
+        },
+        "therapist": {
+          "title": "Du hast jemanden reingelassen",
+          "body": "Du hast deine Reise mit einem Therapeuten verbunden."
+        },
+        "toolUser": {
+          "title": "Zehn Momente der Selbstfürsorge",
+          "body": "Zehn Mal hast du dich entschieden, auf dich zu achten."
+        },
+        "calmest": {
+          "title": "Leichter als zuvor",
+          "body": "Dein Stress ist jetzt geringer als zu Beginn."
+        },
+        "happiest": {
+          "title": "Heller als zuvor",
+          "body": "Deine Stimmung ist jetzt besser als zu Beginn."
+        }
+      },
+      "comparisons": {
+        "noData": "keine Daten",
+        "notEnough": "Noch nicht genug Check-ins, um {{measure}} zu vergleichen.",
+        "same": "{{measure}} ist etwa gleich geblieben wie {{thenLabel}}.",
+        "changed": "{{measure}} ging von {{then}} {{thenLabel}} auf {{now}} {{nowLabel}}. {{tail}}",
+        "goodDirection": "Das ist die Richtung, die du willst.",
+        "worthNoticing": "{{direction}} als zuvor — das ist bemerkenswert.",
+        "lower": "Niedriger",
+        "higher": "Höher",
+        "measures": {
+          "mood": "Stimmung",
+          "stress": "Stress",
+          "checkins": "Check-ins",
+          "reflections": "Geschriebene Reflexionen"
+        },
+        "scales": {
+          "outOf10Higher": "von 10, höher ist besser",
+          "outOf10Lower": "von 10, niedriger ist besser",
+          "daysShowedUp": "Tage, an denen du da warst",
+          "entriesInPeriod": "Einträge im Zeitraum"
+        },
+        "labels": {
+          "whenJoined": "beim Beitritt",
+          "now": "jetzt",
+          "earlierThisMonth": "früher in diesem Monat",
+          "last7Days": "in den letzten 7 Tagen",
+          "first2Weeks": "in deinen ersten zwei Wochen",
+          "last14Days": "in den letzten 14 Tagen"
+        }
+      },
+      "becoming": {
+        "selfAware": "Du wirst dir deiner selbst bewusster.",
+        "pauseAndReach": "Du hältst inne und greifst zu etwas Hilfreichem, bevor die Dinge eskalieren.",
+        "askForHelp": "Du bittest früher um Hilfe.",
+        "recoveringFaster": "Du erholst dich schneller von schwierigen Tagen.",
+        "buildingHabits": "Du baust Gewohnheiten auf, die dein Wohlbefinden unterstützen.",
+        "puttingIntoWords": "Du drückst Gefühle in Worten aus, statt sie schweigend zu tragen.",
+        "lessPressure": "Du trägst weniger Druck als früher."
+      },
+      "notices": {
+        "reflectionMood": {
+          "title": "Muster erkannt",
+          "body": "Deine Stimmung neigt dazu, sich nach dem Schreiben einer Reflexion zu heben. An diesen Tagen bewertest du deine Stimmung mit etwa {{a}}, verglichen mit {{b}} an anderen Tagen.",
+          "basis": "Basierend auf deinen Reflexionen und den Check-ins darum herum."
+        },
+        "toolStress": {
+          "title": "Was dir normalerweise hilft",
+          "body": "Am Tag nach der Nutzung eines Erdungs- oder Beruhigungswerkzeugs ist dein Stress meist niedriger. Das ist ein verlässlicher Schritt für dich.",
+          "basis": "Basierend auf deiner Werkzeugnutzung und dem Check-in am nächsten Tag."
+        },
+        "strengthTools": {
+          "title": "Deine größte Stärke",
+          "body": "Du nutzt weiterhin Bewältigungswerkzeuge, selbst in stressigen Wochen. Die meisten Menschen hören genau dann auf, wenn sie sie am meisten brauchen.",
+          "basis": "Basierend auf deiner Werkzeugnutzung an deinen stressreicheren Tagen."
+        },
+        "consistency": {
+          "title": "Du bleibst dabei",
+          "body": "Du hast dich im letzten Monat an {{count}} verschiedenen Tagen eingecheckt. Diese Beständigkeit macht Muster überhaupt erst sichtbar.",
+          "basis": "Basierend auf deinen Check-ins in den letzten 30 Tagen."
+        },
+        "therapist": {
+          "title": "Du bist damit nicht allein",
+          "body": "Dein Therapeut sieht, was du zu teilen entscheidest, sodass die Sitzungen dort beginnen, wo du wirklich stehst.",
+          "basis": "Basierend auf deiner Therapeutenverbindung."
+        },
+        "early": {
+          "title": "Deine Geschichte formt sich noch",
+          "body": "Es gibt noch nicht genug Verlauf, um ein Muster zu erkennen. Ein paar weitere Check-ins, und dieser Bereich füllt sich von selbst.",
+          "basis": "Basierend auf den Daten, die du bisher geteilt hast."
+        }
+      },
+      "wins": {
+        "showedUp_one": "Du hast dich diesen Monat an {{count}} Tag eingecheckt.",
+        "showedUp_other": "Du hast dich diesen Monat an {{count}} Tagen eingecheckt.",
+        "reflected_one": "Du hast in den letzten zwei Wochen {{count}} Reflexion geschrieben.",
+        "reflected_other": "Du hast in den letzten zwei Wochen {{count}} Reflexionen geschrieben.",
+        "tools_one": "Du hast kürzlich {{count}} Mal zu einem Werkzeug gegriffen, statt allein durchzuhalten.",
+        "tools_other": "Du hast kürzlich {{count}} Mal zu einem Werkzeug gegriffen, statt allein durchzuhalten.",
+        "modules_one": "Du hast {{count}} Lektion eines geführten Programms abgeschlossen.",
+        "modules_other": "Du hast {{count}} Lektionen eines geführten Programms abgeschlossen.",
+        "settled": "Du hast dich nach einem schwierigen Moment wieder beruhigt.",
+        "run": "Deine längste Serie am Stück ist {{count}} Tage."
+      }
+    },
+    "areaDetail": {
+      "wellbeingFallback": "Wohlbefinden",
+      "metaDescriptionFallback": "Wie sich dieser Teil deines Wohlbefindens verändert.",
+      "rightNow": "Gerade jetzt",
+      "trend": "Trend",
+      "higherIsBetter": "Höher ist immer besser",
+      "avg": "Durchschnitt",
+      "needTwoOrMore": "Zwei oder mehr Check-ins in diesem Zeitraum zeichnen hier die Linie.",
+      "noCheckInRecorded": "Kein Check-in erfasst",
+      "daysRecorded_one": "{{count}} Tag von {{total}} erfasst. Lücken bedeuten \"Kein Check-in erfasst\", nicht null.",
+      "daysRecorded_other": "{{count}} Tage von {{total}} erfasst. Lücken bedeuten \"Kein Check-in erfasst\", nicht null.",
+      "whatChanged": "Was sich verändert hat",
+      "nowLine": "Jetzt: {{value}} im Durchschnitt über die letzten {{label}}.",
+      "beforeLine": "Vorher: {{value}} über {{label}}.",
+      "notEnoughData": "nicht genug Daten",
+      "noRecord": "kein Eintrag",
+      "yourDays": "Deine Tage",
+      "betterDays": "Bessere Tage",
+      "inBetween": "Dazwischen",
+      "difficultDays": "Schwierige Tage",
+      "howWeCalculated": "Wie wir das berechnet haben",
+      "scaleExplainer": "Alles wird auf eine Skala von 0-10 gesetzt, bei der höher besser ist, daher wird Stress umgekehrt und die 1-5-Antworten werden verdoppelt. Mehrere Check-ins am selben Tag werden zu einem Punkt gemittelt.",
+      "directionExplainer": "Die Richtung vergleicht die letzten {{label}} mit {{previousLabel}}. Eine Änderung von einem halben Punkt oder mehr zählt als Bewegung; alles Kleinere gilt als stabil. Weniger als drei erfasste Tage zeigen \"Noch im Aufbau\" statt einer Vermutung.",
+      "dayScoreExplainer": "Bessere Tage erreichen 7 oder mehr, schwierige Tage liegen unter 4."
     }
   },
   "appTour": {
@@ -1173,6 +1411,82 @@
         "body": "Beginne mit einem Check-in — weniger als eine Minute. Du kannst diese Tour jederzeit über die Einstellungen erneut abspielen.",
         "cta": "Meinen ersten Check-in starten"
       }
+    }
+  },
+  "focusGoal": {
+    "outcomes": {
+      "feelSteadier": "Sich Tag für Tag stabiler fühlen",
+      "fewerDifficultDays": "Weniger schwierige Tage haben",
+      "handleBetter": "Besser damit umgehen, wenn es passiert",
+      "understandTrigger": "Verstehen, was es auslöst"
+    },
+    "timeframeOptions": {
+      "days14": {
+        "label": "14 Tage",
+        "blurb": "Ein kurzes Experiment"
+      },
+      "days30": {
+        "label": "30 Tage",
+        "blurb": "Genug Zeit, um echte Veränderung zu sehen"
+      },
+      "days90": {
+        "label": "90 Tage",
+        "blurb": "Für etwas, das sich langsam verändert"
+      }
+    },
+    "suggestStatementTemplate": "Ich möchte {{outcome}} bei meinem Thema {{area}}.",
+    "new": {
+      "title": "Wähle deinen Fokus",
+      "description": "Wähle einen Bereich deines Wohlbefindens, an dem du arbeiten möchtest, mit Zeitrahmen und Ausgangspunkt.",
+      "saved": "Dein Fokus ist festgelegt",
+      "saveFailed": "Das konnten wir nicht speichern. Bitte versuche es erneut.",
+      "intro": "Ein Bereich nach dem anderen. Wir erfassen, wo du heute stehst, damit du am Ende sehen kannst, was sich wirklich verändert hat.",
+      "step1": "1. Woran möchtest du arbeiten?",
+      "suggestedFromCheckIns": "Vorgeschlagen basierend auf deinen letzten Check-ins.",
+      "suggested": "vorgeschlagen",
+      "step2": "2. Wie würde besser aussehen?",
+      "step3": "3. Dein Ziel, in deinen eigenen Worten",
+      "leaveBlank": "Leer lassen, um den Vorschlag zu verwenden.",
+      "step4": "4. Wie lange?",
+      "startingPoint": "Dein Ausgangspunkt",
+      "baselineKnown": "{{area}} liegt bei {{value}} von 10 über die letzten 30 Tage. Damit werden wir vergleichen.",
+      "baselineUnknown": "Wir haben noch nicht genug Check-ins, um einen Ausgangspunkt für {{area}} festzulegen — wir erfassen einen, sobald du dich eincheckst.",
+      "settingFocus": "Dein Fokus wird festgelegt…",
+      "startFocus": "Diesen Fokus starten"
+    },
+    "active": {
+      "title": "Dein Fokus",
+      "description": "Verfolge den einen Wohlbefindensbereich, an dem du arbeiten wolltest.",
+      "extended": "Fokus verlängert",
+      "closed": "Fokus geschlossen. Du kannst jederzeit einen neuen wählen.",
+      "nothingInFocus": "Gerade liegt kein Fokus vor",
+      "nothingInFocusBody": "Wähle einen Bereich deines Wohlbefindens, an dem du arbeiten möchtest. Wir erfassen, wo du startest, und zeigen dir dann, was sich verändert.",
+      "chooseYourFocus": "Wähle deinen Fokus",
+      "dayOf": "Tag {{day}} von {{total}}",
+      "timeframeUp": "Dein Zeitrahmen ist abgelaufen — Zeit für einen Rückblick.",
+      "daysToGo_one": "Noch {{count}} Tag.",
+      "daysToGo_other": "Noch {{count}} Tage.",
+      "againstStartingPoint": "Im Vergleich zu deinem Ausgangspunkt",
+      "notEnoughToCompare": "Noch nicht genug Check-ins zum Vergleichen. Checke weiter ein, dann füllt sich das von selbst.",
+      "nowVsStarted": "{{area}}: jetzt {{now}}, {{started}} beim Start",
+      "aboutTheSame": "Bisher etwa gleich geblieben — das ist am Anfang normal.",
+      "better": "{{amount}} besser als zu Beginn.",
+      "harder": "{{amount}} schwerer als zu Beginn.",
+      "seeTheDetail": "Details ansehen",
+      "whatWeAreLearning": "Was wir lernen",
+      "allYourInsights": "Alle deine Erkenntnisse",
+      "todaysSupport": "Heutige Unterstützung",
+      "todaysSupportBody": "Dein täglicher Fokus wählt bereits Schritte basierend darauf, wie es dir ging. Alles, was du hier abschließt, zählt zu diesem Ziel.",
+      "goToTodaysFocus": "Zum heutigen Fokus",
+      "yourReview": "Dein Rückblick",
+      "endThisEarly": "Vorzeitig beenden",
+      "howDidItGo": "Wie ist es gelaufen? Alles, was du hier schreibst, bleibt privat für dich.",
+      "reviewPlaceholder": "Was hat sich verändert? Was hat geholfen?",
+      "keepGoing": "Weitermachen",
+      "newFocus": "Neuer Fokus",
+      "takeABreak": "Eine Pause einlegen",
+      "earlierFocuses": "Frühere Fokusse",
+      "earlierFocusMeta": "{{area}} · {{started}} bis {{ended}}"
     }
   }
 }

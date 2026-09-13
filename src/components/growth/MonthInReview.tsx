@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { endOfMonth, format, startOfMonth, subMonths } from 'date-fns';
+import { endOfMonth, startOfMonth, subMonths } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { CalendarHeart, Download, Loader2, Share2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';

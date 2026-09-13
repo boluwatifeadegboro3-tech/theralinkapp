@@ -841,7 +841,8 @@
       "errorToast": "Bu gönderilemedi. Lütfen bir dakika sonra tekrar dene.",
       "shared": "Paylaşıldı",
       "sending": "Gönderiliyor…",
-      "shareButton": "Bu özeti paylaş"
+      "shareButton": "Bu özeti paylaş",
+      "messageContent": "Paylaşmak istediğim bir ilerleme özeti:\n\n{{summary}}"
     },
     "monthInReview": {
       "title": "Ayın özeti",
@@ -984,6 +985,243 @@
       "aboutTheSame": "{{previousLabel}} ile aşağı yukarı aynı.",
       "better": "{{previousLabel}} döneminden {{amount}} daha iyi.",
       "harder": "{{previousLabel}} döneminden {{amount}} daha zor."
+    },
+    "journeyData": {
+      "dimLabels": {
+        "anxiety": "Kaygı",
+        "stress": "Stres",
+        "mood": "Ruh hali",
+        "calm": "Sakinlik",
+        "confidence": "Özgüven",
+        "selfEsteem": "Özsaygı",
+        "motivation": "Motivasyon",
+        "energy": "Enerji",
+        "sleep": "Uyku",
+        "social": "Sosyal",
+        "burnout": "Tükenmişlik",
+        "overthinking": "Aşırı düşünme",
+        "relationships": "İlişkiler",
+        "workStudy": "İş / okul",
+        "recovery": "İyileşme",
+        "copingTools": "Başa çıkma araçları",
+        "reflection": "Yansıma"
+      },
+      "wheelLabels": {
+        "consistency": "Tutarlılık"
+      },
+      "guidedTrackFallback": "Rehberli parkur",
+      "trends": {
+        "mood": {
+          "label": "Ruh hali",
+          "better": "Ruh hali iyileşiyor",
+          "worse": "Ruh hali düşüyor",
+          "flat": "Ruh hali sabit",
+          "detail": "İlk iki haftanla karşılaştırıldığında günlerini nasıl değerlendirdiğin"
+        },
+        "stress": {
+          "label": "Stres",
+          "better": "Stres azalıyor",
+          "worse": "Stres artıyor",
+          "flat": "Stres sabit",
+          "detail": "İlk iki haftanla karşılaştırıldığında ne kadar baskı bildirdiğin"
+        },
+        "reflection": {
+          "label": "Yansıma",
+          "better": "Yansıma daha tutarlı hale geliyor",
+          "worse": "Daha az sıklıkla yansıtıyorsun",
+          "flat": "Yansıma sabit",
+          "detail": "Son 14 günde, ilk iki haftana kıyasla ne sıklıkla yazdığın"
+        },
+        "coping": {
+          "label": "Başa çıkma araçları",
+          "better": "Başa çıkma becerileri artıyor",
+          "worse": "Araçları daha az sıklıkla kullanıyorsun",
+          "flat": "Araç kullanımı sabit",
+          "detail": "İşler zorlaştığında bir araca ne sıklıkla başvurduğun"
+        },
+        "dim": {
+          "improving": "{{label}} iyileşiyor",
+          "needsAttention": "{{label}} dikkat gerektiriyor",
+          "steady": "{{label}} sabit",
+          "detail": "Paylaştıklarına dayanarak"
+        }
+      },
+      "timeline": {
+        "join": {
+          "title": "Theralink'e katıldın",
+          "body": "İlk adım. Nasıl hissettiğine dikkat etmeye karar verdin."
+        },
+        "firstCheckin": {
+          "title": "İlk check-in'in",
+          "body": "İlk kez nasıl hissettiğini söyledin. Ruh hali {{mood}}/10."
+        },
+        "firstReflection": {
+          "title": "Düşüncelerini kelimelere döktün",
+          "body": "İlk yansıman. Tek başına taşımak yerine bir şeye isim verdin."
+        },
+        "firstTool": {
+          "title": "Destek aradın",
+          "body": "Zor bir andı ve yardımcı olan bir şeyi seçtin."
+        },
+        "streak7": {
+          "title": "Art arda yedi gün",
+          "body": "Var olmak bir çaba değil, bir alışkanlık haline geldi."
+        },
+        "therapist": {
+          "title": "Bir terapistle bağlantı kurdun",
+          "body": "Yansımaların artık seanslarına da eşlik ediyor."
+        },
+        "moodUp": {
+          "title": "Ruh halin yükseliyor",
+          "body": "Ortalama günün 10 üzerinden {{base}}'den {{now}}'a çıktı."
+        },
+        "stressDown": {
+          "title": "Stres azalıyor",
+          "body": "10 üzerinden {{base}}'den {{now}}'a düştü."
+        }
+      },
+      "milestones": {
+        "firstReflection": {
+          "title": "Kelimeleri buldun",
+          "body": "Düşüncelerini ilk kez yazıya döktün."
+        },
+        "firstWeek": {
+          "title": "Tam bir hafta boyunca var oldun",
+          "body": "Art arda yedi gün kendine dikkat ettin."
+        },
+        "fiftyCheckins": {
+          "title": "Elli dürüst an",
+          "body": "Elli kez nasıl hissettiğin konusunda gerçeği söyledin."
+        },
+        "hundredReflections": {
+          "title": "Yüz yansıma",
+          "body": "Yüz kez bunu düşünmeyi seçtin."
+        },
+        "therapist": {
+          "title": "Birini içeri aldın",
+          "body": "Yolculuğunu bir terapistle birleştirdin."
+        },
+        "toolUser": {
+          "title": "On öz bakım anı",
+          "body": "On kez kendine bakmayı seçtin."
+        },
+        "calmest": {
+          "title": "Öncekinden daha hafif",
+          "body": "Stresin başladığın zamana göre şimdi daha düşük."
+        },
+        "happiest": {
+          "title": "Öncekinden daha parlak",
+          "body": "Ruh halin başladığın zamana göre şimdi daha yüksek."
+        }
+      },
+      "comparisons": {
+        "noData": "veri yok",
+        "notEnough": "{{measure}} karşılaştırmak için henüz yeterli check-in yok.",
+        "same": "{{measure}}, {{thenLabel}} ile hemen hemen aynı.",
+        "changed": "{{measure}}, {{thenLabel}} döneminde {{then}} iken {{nowLabel}} döneminde {{now}} oldu. {{tail}}",
+        "goodDirection": "Bu, istediğin yön.",
+        "worthNoticing": "Öncekinden {{direction}}, bu da fark edilmeye değer.",
+        "lower": "Daha düşük",
+        "higher": "Daha yüksek",
+        "measures": {
+          "mood": "Ruh hali",
+          "stress": "Stres",
+          "checkins": "Check-in'ler",
+          "reflections": "Yazılan yansımalar"
+        },
+        "scales": {
+          "outOf10Higher": "10 üzerinden, yüksek olan daha iyi",
+          "outOf10Lower": "10 üzerinden, düşük olan daha iyi",
+          "daysShowedUp": "var olduğun günler",
+          "entriesInPeriod": "dönemdeki kayıtlar"
+        },
+        "labels": {
+          "whenJoined": "katıldığında",
+          "now": "şimdi",
+          "earlierThisMonth": "bu ayın başında",
+          "last7Days": "son 7 günde",
+          "first2Weeks": "ilk iki haftanda",
+          "last14Days": "son 14 günde"
+        }
+      },
+      "becoming": {
+        "selfAware": "Kendini daha çok fark ediyorsun.",
+        "pauseAndReach": "İşler kötüleşmeden önce duraklayıp yardımcı olan bir şeye uzanıyorsun.",
+        "askForHelp": "Yardım istemeyi daha erken yapıyorsun.",
+        "recoveringFaster": "Zor günlerden daha hızlı toparlanıyorsun.",
+        "buildingHabits": "İyi oluşunu destekleyen alışkanlıklar inşa ediyorsun.",
+        "puttingIntoWords": "Duyguları sessizce taşımak yerine kelimelere döküyorsun.",
+        "lessPressure": "Eskisinden daha az baskı taşıyorsun."
+      },
+      "notices": {
+        "reflectionMood": {
+          "title": "Bir örüntü tespit edildi",
+          "body": "Bir yansıma yazdıktan sonra ruh halin genellikle yükseliyor. O günlerde ruh halini yaklaşık {{a}} olarak değerlendirirken, diğer günlerde {{b}} civarında.",
+          "basis": "Yansımaların ve etraflarındaki check-in'lere dayanarak."
+        },
+        "toolStress": {
+          "title": "Sana genellikle ne yardımcı oluyor",
+          "body": "Bir topraklama veya sakinleştirme aracı kullandığın günün ertesinde stresin genellikle daha düşük oluyor. Bu senin için güvenilir bir hamle.",
+          "basis": "Araç kullanımına ve ertesi günkü check-in'e dayanarak."
+        },
+        "strengthTools": {
+          "title": "En büyük gücün",
+          "body": "Stresli haftalarda bile başa çıkma araçlarını kullanmaya devam ediyorsun. Çoğu insan tam da en çok ihtiyaç duyduğu anda bırakıyor.",
+          "basis": "Daha yüksek stresli günlerindeki araç kullanımına dayanarak."
+        },
+        "consistency": {
+          "title": "Var oluyorsun",
+          "body": "Geçen ay {{count}} farklı günde check-in yaptın. Örüntüleri görünür kılan da bu tutarlılık.",
+          "basis": "Son 30 gündeki check-in'lerine dayanarak."
+        },
+        "therapist": {
+          "title": "Bunu tek başına yapmıyorsun",
+          "body": "Terapistin paylaşmayı seçtiğin şeyleri görüyor, böylece seanslar gerçekten bulunduğun yerden başlıyor.",
+          "basis": "Terapist bağlantına dayanarak."
+        },
+        "early": {
+          "title": "Hikayen hâlâ şekilleniyor",
+          "body": "Bir örüntü görmek için henüz yeterli geçmiş yok. Birkaç check-in daha yapınca bu bölüm kendiliğinden dolmaya başlayacak.",
+          "basis": "Şimdiye kadar paylaştığın verilere dayanarak."
+        }
+      },
+      "wins": {
+        "showedUp_one": "Bu ay {{count}} gün check-in yaptın.",
+        "showedUp_other": "Bu ay {{count}} gün check-in yaptın.",
+        "reflected_one": "Son iki haftada {{count}} yansıma yazdın.",
+        "reflected_other": "Son iki haftada {{count}} yansıma yazdın.",
+        "tools_one": "Son zamanlarda tek başına zorlamak yerine {{count}} kez bir araca başvurdun.",
+        "tools_other": "Son zamanlarda tek başına zorlamak yerine {{count}} kez bir araca başvurdun.",
+        "modules_one": "Rehberli parkurdan {{count}} ders tamamladın.",
+        "modules_other": "Rehberli parkurdan {{count}} ders tamamladın.",
+        "settled": "Zor bir andan kendini tekrar sakinleştirdin.",
+        "run": "En uzun var olma serin art arda {{count}} gün."
+      }
+    },
+    "areaDetail": {
+      "wellbeingFallback": "İyi oluş",
+      "metaDescriptionFallback": "İyi oluşunun bu bölümü nasıl değişiyor.",
+      "rightNow": "Şu anda",
+      "trend": "Eğilim",
+      "higherIsBetter": "Yüksek olan her zaman daha iyidir",
+      "avg": "ort.",
+      "needTwoOrMore": "Bu dönemde iki veya daha fazla check-in burada çizgiyi çizecek.",
+      "noCheckInRecorded": "Check-in kaydedilmedi",
+      "daysRecorded_one": "{{total}} günden {{count}} gün kaydedildi. Boşluklar sıfır değil, \"Check-in kaydedilmedi\" anlamına gelir.",
+      "daysRecorded_other": "{{total}} günden {{count}} gün kaydedildi. Boşluklar sıfır değil, \"Check-in kaydedilmedi\" anlamına gelir.",
+      "whatChanged": "Ne değişti",
+      "nowLine": "Şimdi: son {{label}} boyunca ortalama {{value}}.",
+      "beforeLine": "Önce: {{label}} boyunca {{value}}.",
+      "notEnoughData": "yeterli veri yok",
+      "noRecord": "kayıt yok",
+      "yourDays": "Günlerin",
+      "betterDays": "Daha iyi günler",
+      "inBetween": "Arada",
+      "difficultDays": "Zor günler",
+      "howWeCalculated": "Bunu nasıl hesapladık",
+      "scaleExplainer": "Her şey, yüksek olanın daha iyi olduğu 0-10 ölçeğine yerleştirilir, bu yüzden stres ters çevrilir ve 1-5 cevaplar iki katına çıkarılır. Aynı gündeki birden fazla check-in tek bir noktaya ortalanır.",
+      "directionExplainer": "Eğilim, son {{label}}'i {{previousLabel}} ile karşılaştırır. Yarım puan veya daha fazla değişim hareket olarak sayılır; daha küçük her şey sabit kabul edilir. Üçten az kayıtlı gün, tahmin yerine \"Hâlâ öğreniliyor\" gösterir.",
+      "dayScoreExplainer": "Daha iyi günler 7 veya üzeri puan alır, zor günler 4'ün altında puan alır."
     }
   },
   "appTour": {
@@ -1172,6 +1410,82 @@
         "body": "Bir check-in ile başlayın — bir dakikadan az sürer. Bu turu istediğiniz zaman Ayarlar'dan tekrar oynatabilirsiniz.",
         "cta": "İlk check-in'imi başlat"
       }
+    }
+  },
+  "focusGoal": {
+    "outcomes": {
+      "feelSteadier": "Günden güne daha istikrarlı hissetmek",
+      "fewerDifficultDays": "Daha az zor gün geçirmek",
+      "handleBetter": "Yaşandığında daha iyi başa çıkmak",
+      "understandTrigger": "Neyin tetiklediğini anlamak"
+    },
+    "timeframeOptions": {
+      "days14": {
+        "label": "14 gün",
+        "blurb": "Kısa bir deneme"
+      },
+      "days30": {
+        "label": "30 gün",
+        "blurb": "Gerçek değişimi görmeye yetecek kadar zaman"
+      },
+      "days90": {
+        "label": "90 gün",
+        "blurb": "Yavaş ilerleyen bir şey için"
+      }
+    },
+    "suggestStatementTemplate": "{{area}} konusunda {{outcome}} istiyorum.",
+    "new": {
+      "title": "Odağını seç",
+      "description": "Bir zaman dilimi ve bir başlangıç noktasıyla, üzerinde çalışacağın bir iyi oluş alanı seç.",
+      "saved": "Odağın ayarlandı",
+      "saveFailed": "Bunu kaydedemedik. Lütfen tekrar dene.",
+      "intro": "Bir seferde bir alan. Sonunda gerçekten neyin değiştiğini görebilmen için bugün nereden başladığını kaydediyoruz.",
+      "step1": "1. Üzerinde ne çalışmak istiyorsun?",
+      "suggestedFromCheckIns": "Son check-in'lerinden önerildi.",
+      "suggested": "önerilen",
+      "step2": "2. Daha iyi nasıl görünür?",
+      "step3": "3. Kendi kelimelerinle hedefin",
+      "leaveBlank": "Öneriyi kullanmak için boş bırak.",
+      "step4": "4. Ne kadar süre?",
+      "startingPoint": "Başlangıç noktan",
+      "baselineKnown": "{{area}} son 30 günde 10 üzerinden {{value}} seviyesinde. Karşılaştırma yapacağımız şey bu.",
+      "baselineUnknown": "{{area}} için bir başlangıç noktası belirlemek için henüz yeterli check-in yok — check-in yapar yapmaz bir tanesini kaydedeceğiz.",
+      "settingFocus": "Odağın ayarlanıyor…",
+      "startFocus": "Bu odağı başlat"
+    },
+    "active": {
+      "title": "Odağın",
+      "description": "Üzerinde çalışmayı seçtiğin tek iyi oluş alanını takip et.",
+      "extended": "Odak uzatıldı",
+      "closed": "Odak kapatıldı. İstediğin zaman yeni bir tane seçebilirsin.",
+      "nothingInFocus": "Şu anda odaklanılan bir şey yok",
+      "nothingInFocusBody": "Üzerinde çalışmak için iyi oluşunun bir alanını seç. Nereden başladığını kaydedeceğiz, ardından neyin değiştiğini göstereceğiz.",
+      "chooseYourFocus": "Odağını seç",
+      "dayOf": "{{total}} günün {{day}}. günü",
+      "timeframeUp": "Zaman dilimin doldu — geriye bakma zamanı.",
+      "daysToGo_one": "{{count}} gün kaldı.",
+      "daysToGo_other": "{{count}} gün kaldı.",
+      "againstStartingPoint": "Başlangıç noktana göre",
+      "notEnoughToCompare": "Karşılaştırmak için henüz yeterli check-in yok. Check-in yapmaya devam et, bu kendiliğinden dolacak.",
+      "nowVsStarted": "{{area}}: şimdi {{now}}, başladığında {{started}}",
+      "aboutTheSame": "Şimdiye kadar hemen hemen aynı — bu, başlangıçta normal.",
+      "better": "Başladığından {{amount}} daha iyi.",
+      "harder": "Başladığından {{amount}} daha zor.",
+      "seeTheDetail": "Ayrıntıyı gör",
+      "whatWeAreLearning": "Neler öğreniyoruz",
+      "allYourInsights": "Tüm içgörülerin",
+      "todaysSupport": "Bugünün desteği",
+      "todaysSupportBody": "Günlük odağın, nasıl olduğuna bağlı olarak adımları zaten seçiyor. Burada tamamladığın her şey bu hedefe sayılır.",
+      "goToTodaysFocus": "Bugünün odağına git",
+      "yourReview": "Değerlendirmen",
+      "endThisEarly": "Bunu erken sonlandır",
+      "howDidItGo": "Nasıl geçti? Buraya yazdığın her şey sana özel ve gizli kalır.",
+      "reviewPlaceholder": "Ne değişti? Ne yardımcı oldu?",
+      "keepGoing": "Devam et",
+      "newFocus": "Yeni odak",
+      "takeABreak": "Bir mola ver",
+      "earlierFocuses": "Önceki odaklar",
+      "earlierFocusMeta": "{{area}} · {{started}} - {{ended}}"
     }
   }
 }

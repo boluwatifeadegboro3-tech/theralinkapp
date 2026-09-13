@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useParams, Navigate } from 'react-router-dom';
-import { format, parseISO } from 'date-fns';
+import { parseISO } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { ChevronDown } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
@@ -13,7 +14,7 @@ import {
   timeframeMeta,
   directionLabel,
   directionStyle,
-  AREA_META,
+  areaMeta,
   type AreaKey,
   type Timeframe,
 } from '@/hooks/useWellbeingAreas';
@@ -28,20 +29,17 @@ const FOREST = 'hsl(var(--forest))';
 const VALID: AreaKey[] = ['overall', 'mood', 'stress', 'energy', 'sleep', 'emotional'];
 
 export default function WellbeingAreaDetail() {
-  // Note: this drill-down page is not yet part of the i18n pass (still
-  // hardcoded English below) — only using `t` here to satisfy the shared
-  // directionLabel()/timeframeMeta() signatures, which now require it.
   const { t } = useTranslation('dashboard');
   const { key } = useParams<{ key: string }>();
   const areaKey = (key ?? '') as AreaKey;
   const [timeframe, setTimeframe] = useState<Timeframe>('30d');
   const { data, isLoading } = useWellbeingAreas(timeframe);
   const [howOpen, setHowOpen] = useState(false);
-  const meta = VALID.includes(areaKey) ? AREA_META[areaKey] : null;
+  const meta = VALID.includes(areaKey) ? areaMeta(t, areaKey) : null;
 
   usePageMeta({
-    title: `${meta?.label ?? 'Wellbeing'} | Theralink`,
-    description: meta?.meaning ?? 'How this part of your wellbeing is changing.',
+    title: `${meta?.label ?? t('progress.areaDetail.wellbeingFallback')} | Theralink`,
+    description: meta?.meaning ?? t('progress.areaDetail.metaDescriptionFallback'),
   });
 
   if (!VALID.includes(areaKey)) return <Navigate to="/progress" replace />;
@@ -69,7 +67,7 @@ export default function WellbeingAreaDetail() {
           <>
             <div className="rounded-2xl p-5" style={directionStyle(area.direction)}>
               <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ opacity: 0.75 }}>
-                Right now
+                {t('progress.areaDetail.rightNow')}
               </p>
               <p className="text-[22px] font-semibold leading-tight mt-1">{directionLabel(t, area.direction)}</p>
               <p className="text-[13.5px] mt-1.5" style={{ opacity: 0.9 }}>{area.changeText}</p>
@@ -79,19 +77,19 @@ export default function WellbeingAreaDetail() {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                    Trend
+                    {t('progress.areaDetail.trend')}
                   </p>
-                  <p className="text-[11px] mt-0.5" style={{ color: MUTED }}>Higher is always better</p>
+                  <p className="text-[11px] mt-0.5" style={{ color: MUTED }}>{t('progress.areaDetail.higherIsBetter')}</p>
                 </div>
                 <p className="text-[22px] font-semibold leading-none" style={{ color: INK }}>
                   {area.current ?? '—'}
-                  <span className="text-[13px] font-normal" style={{ color: MUTED }}> avg</span>
+                  <span className="text-[13px] font-normal" style={{ color: MUTED }}> {t('progress.areaDetail.avg')}</span>
                 </p>
               </div>
 
               {recorded < 2 ? (
                 <p className="text-[13px] py-6 leading-relaxed" style={{ color: INK_SOFT }}>
-                  Two or more check-ins in this period will draw the line here.
+                  {t('progress.areaDetail.needTwoOrMore')}
                 </p>
               ) : (
                 <div className="mt-3 h-40 w-full">
@@ -108,7 +106,7 @@ export default function WellbeingAreaDetail() {
                       <YAxis domain={[0, 10]} tick={{ fontSize: 10, fill: MUTED }} axisLine={false} tickLine={false} width={34} />
                       <Tooltip
                         contentStyle={{ borderRadius: 12, border: '1px solid var(--neutral-divider)', fontSize: 12, color: INK }}
-                        formatter={(v: any) => [v == null ? 'No check-in recorded' : v, meta?.label ?? '']}
+                        formatter={(v: any) => [v == null ? t('progress.areaDetail.noCheckInRecorded') : v, meta?.label ?? '']}
                       />
                       <Area type="monotone" dataKey="value" stroke={FOREST} strokeWidth={2} fill="url(#area-fill)" connectNulls={false} />
                     </AreaChart>
@@ -116,31 +114,30 @@ export default function WellbeingAreaDetail() {
                 </div>
               )}
               <p className="text-[12px] mt-2" style={{ color: MUTED }}>
-                {recorded} day{recorded === 1 ? '' : 's'} recorded out of {area.points.length}. Gaps mean
-                "No check-in recorded", not zero.
+                {t('progress.areaDetail.daysRecorded', { count: recorded, total: area.points.length })}
               </p>
             </div>
 
             <div className="rounded-2xl p-5" style={CARD}>
               <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                What changed
+                {t('progress.areaDetail.whatChanged')}
               </p>
               <div className="mt-2 space-y-1.5 text-[13.5px]" style={{ color: INK }}>
-                <p>Now: <strong>{area.current ?? 'not enough data'}</strong> average over the last {tf.label}.</p>
-                <p>Before: <strong>{area.previous ?? 'no record'}</strong> across {tf.previousLabel}.</p>
+                <p>{t('progress.areaDetail.nowLine', { value: area.current ?? t('progress.areaDetail.notEnoughData'), label: tf.label })}</p>
+                <p>{t('progress.areaDetail.beforeLine', { value: area.previous ?? t('progress.areaDetail.noRecord'), label: tf.previousLabel })}</p>
                 <p style={{ color: INK_SOFT }}>{area.changeText}</p>
               </div>
             </div>
 
             <div className="rounded-2xl p-5" style={CARD}>
               <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                Your days
+                {t('progress.areaDetail.yourDays')}
               </p>
               <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                 {[
-                  ['Better days', area.betterDays, 'var(--positive-bg)'],
-                  ['In between', area.middleDays, 'hsl(var(--cream))'],
-                  ['Difficult days', area.difficultDays, 'var(--negative-bg)'],
+                  [t('progress.areaDetail.betterDays'), area.betterDays, 'var(--positive-bg)'],
+                  [t('progress.areaDetail.inBetween'), area.middleDays, 'hsl(var(--cream))'],
+                  [t('progress.areaDetail.difficultDays'), area.difficultDays, 'var(--negative-bg)'],
                 ].map(([label, value, bg]) => (
                   <div key={label as string} className="rounded-xl py-3" style={{ background: bg as string, border: '1px solid var(--neutral-divider)' }}>
                     <p className="text-[20px] font-semibold" style={{ color: INK }}>{value as number}</p>
@@ -157,22 +154,15 @@ export default function WellbeingAreaDetail() {
                 aria-expanded={howOpen}
                 className="w-full flex items-center justify-between p-4 text-left"
               >
-                <span className="text-[13.5px] font-semibold" style={{ color: INK }}>How we calculated this</span>
+                <span className="text-[13.5px] font-semibold" style={{ color: INK }}>{t('progress.areaDetail.howWeCalculated')}</span>
                 <ChevronDown className="h-4 w-4 transition-transform" style={{ color: MUTED, transform: howOpen ? 'rotate(180deg)' : 'none' }} />
               </button>
               {howOpen && (
                 <div className="px-4 pb-4 text-[13px] leading-relaxed space-y-2 border-t" style={{ borderColor: 'var(--neutral-divider)', color: INK_SOFT }}>
                   <p className="pt-3">{meta?.source}</p>
-                  <p>
-                    Everything is placed on a 0-10 scale where higher is better, so stress is flipped and the 1-5
-                    answers are doubled. Several check-ins on the same day are averaged into one point.
-                  </p>
-                  <p>
-                    The direction compares the last {tf.label} with {tf.previousLabel}. A change of half a point or
-                    more counts as movement; anything smaller is treated as stable. Fewer than three recorded days
-                    shows "Still learning" rather than a guess.
-                  </p>
-                  <p>Better days score 7 or above, difficult days score below 4.</p>
+                  <p>{t('progress.areaDetail.scaleExplainer')}</p>
+                  <p>{t('progress.areaDetail.directionExplainer', { label: tf.label, previousLabel: tf.previousLabel })}</p>
+                  <p>{t('progress.areaDetail.dayScoreExplainer')}</p>
                 </div>
               )}
             </div>
