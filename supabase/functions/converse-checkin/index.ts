@@ -77,7 +77,7 @@ Deno.serve(async (req) => {
         .select("mood_int, feeling_tags, reflection_text, created_at")
         .eq("user_id", user.id)
         .order("created_at", { ascending: false })
-        .limit(7),
+        .limit(5),
     ]);
 
     const profile = (profileRes.data ?? {}) as any;
@@ -139,12 +139,15 @@ Return ONLY JSON:
       method: "POST",
       headers: { "Content-Type": "application/json", "Lovable-API-Key": key },
       body: JSON.stringify({
-        model: "google/gemini-3.8-flash",
+        // Lite model: this is a short, tightly-scoped JSON reply and the
+        // person is waiting on it between every question.
+        model: "google/gemini-3.1-flash-lite",
         messages: [
           { role: "system", content: system },
           { role: "user", content: context.join("\n") },
         ],
         temperature: 0.7,
+        max_tokens: 400,
         response_format: { type: "json_object" },
       }),
     });
