@@ -5,7 +5,7 @@ import { CREAM_DEEP, FEEL_NOW_OPTIONS, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE,
 import { optionLabel } from '../logic';
 
 // --- Step 5 --------------------------------------------------------------
-export function Step5({ reflection, loading, plan, personalizing, completedStepIds, showFeedback, feedback, onFeedback, onViewEntry, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis, onGetHelp, who5Due, onOfferWho5, onContinueWithFocus, onGetOtherRecommendation, sameWorse }: {
+export function Step5({ reflection, loading, plan, personalizing, completedStepIds, showFeedback, feedback, onFeedback, onViewEntry, onPickStep, onTalkToThera, onTalkToTherapist, onDone, loadingAlternatives, showCrisis, onGetHelp, who5Due, onOfferWho5, onContinueWithFocus, onGetOtherRecommendation, sameWorse }: {
   reflection: string;
   loading: boolean;
   plan: NextStepsPlan | null;
@@ -17,6 +17,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
   onViewEntry: () => void;
   onPickStep: (step: NextStep) => void;
   onTalkToThera: () => void;
+  onTalkToTherapist: () => void;
   onDone: () => void;
   loadingAlternatives?: boolean;
   showCrisis?: boolean;
@@ -97,7 +98,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
               ? t('checkInFlow.result.shapingNextSteps')
               : loadingAlternatives
                 ? t('checkInFlow.result.findingDifferent')
-                : 'What may help now'}
+                : 'Chosen for what you shared'}
           </p>
           {[...plan.steps]
             .sort((a, b) => Number(completedStepIds.includes(a.id)) - Number(completedStepIds.includes(b.id)))
@@ -145,6 +146,11 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
               >
                 {s.detail}
               </p>
+              {s.concern && (
+                <p className="mb-3 text-[12px] text-muted-foreground">
+                  Why this fits: it supports the part about {s.concern.replace(/_/g, ' ')}.
+                </p>
+              )}
               <span
                 className="inline-flex items-center gap-1.5 text-[13px]"
                 style={{ color: FOREST_DEEP, fontFamily: "'Outfit', sans-serif" }}
@@ -263,6 +269,13 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
           }}
         >
           {t('checkInFlow.result.talkToTheraAboutThis')}
+        </button>
+        <button
+          type="button"
+          onClick={onTalkToTherapist}
+          className="px-6 py-2 text-[14px] font-medium text-primary underline underline-offset-4"
+        >
+          Talk with a therapist
         </button>
         <button
           onClick={onDone}

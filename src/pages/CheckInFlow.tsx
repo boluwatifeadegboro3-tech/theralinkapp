@@ -7,6 +7,7 @@ import {
   getCompletedCheckInSteps,
   clearCompletedCheckInSteps,
   markCheckInStepDone,
+  finishCheckInPlan,
 } from '@/lib/checkin/planReturn';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/lib/auth';
@@ -227,7 +228,7 @@ export default function CheckInFlow() {
       setSuggestions([]);
       setThinking(false);
     };
-    const timer = window.setTimeout(showFallback, forIndex === 0 ? 0 : 2200);
+    const timer = window.setTimeout(showFallback, forIndex === 0 ? 900 : 2200);
     const stillOnThisQuestion = () => turnsLenRef.current === forIndex;
 
     try {
@@ -256,7 +257,7 @@ export default function CheckInFlow() {
       }
       // Only swap the question in if they have not already answered the one
       // showing — otherwise this is a late reply to a question now behind us.
-      if (stillOnThisQuestion()) {
+      if (stillOnThisQuestion() && !showedFallback) {
         setCurrentQuestion(String(d.question));
         setSuggestions(Array.isArray(d.suggestions) ? d.suggestions : []);
       }
@@ -850,10 +851,20 @@ export default function CheckInFlow() {
                     navigate(step.route);
                   }}
                   onTalkToThera={() => navigate(savedRowId ? `/thera?context=checkin:${savedRowId}` : '/thera')}
+                   onTalkToTherapist={async () => {
+                     if (!user) return;
+                     const { data } = await supabase
+                       .from('therapist_clients')
+                       .select('id')
+                       .eq('client_user_id', user.id)
+                       .eq('status', 'active')
+                       .order('connected_at', { ascending: true })
+                       .limit(1)
+                       .maybeSingle();
+                     navigate(data?.id ? `/my-therapist?connection=${encodeURIComponent(data.id)}&chat=1` : '/find-therapist');
+                   }}
                   onDone={() => {
-                    clearCheckInReturn();
-                    if (savedRowId) clearCompletedCheckInSteps(savedRowId);
-                    clearActiveCheckInPlan();
+                     finishCheckInPlan(savedRowId ?? resumeId);
                     navigate('/dashboard');
                   }}
                 />
