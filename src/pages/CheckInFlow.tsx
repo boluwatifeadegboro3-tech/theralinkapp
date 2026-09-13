@@ -299,30 +299,68 @@ export default function CheckInFlow() {
     () => needsSentenceStep(distressed, analysis, openingAnswer),
     [distressed, analysis, openingAnswer],
   );
-  const asksSleep = sleep === null;
+  /** Everything the person has typed this session, for signal detection. */
+  const writtenText = useMemo(
+    () => [openingAnswer, oneSentence, moodCustom, contextCustom].filter(Boolean).join(' ').toLowerCase(),
+    [openingAnswer, oneSentence, moodCustom, contextCustom],
+  );
+  // Tiredness signal: only then is sleep worth asking about again today.
+  const tirednessSignal = useMemo(
+    () =>
+      (energy !== null && energy <= 2) ||
+      allMoods.some((m) => ['tired', 'flat', 'drained', 'exhausted'].includes(m)) ||
+      /tired|exhaust|drain|no sleep|couldn'?t sleep|insomnia|awake all/.test(writtenText),
+    [energy, allMoods, writtenText],
+  );
+  // Body/tension step only appears when tension actually came up.
+  const tensionSignal = useMemo(
+    () =>
+      (analysis?.bodyZones.length ?? 0) > 0 ||
+      allMoods.some((m) => ['tense', 'restless', 'anxious', 'raw'].includes(m)) ||
+      /tense|tension|tight|clench|knot|shoulders|jaw|headache|stomach|chest/.test(writtenText),
+    [analysis, allMoods, writtenText],
+  );
+  const asksSleep = sleep === null && (tirednessSignal || !sleepLoggedToday);
+
   const buildPath = (opts: {
     distressed: boolean;
     sentence: boolean;
     stress: number | null;
     wellbeing: number | null;
+    tension: boolean;
+    moodsKnown: boolean;
   }): StepIdx[] => {
+    const doingWell = !opts.distressed && opts.wellbeing !== null && opts.wellbeing >= 4;
     const needsFollowUp =
-      opts.distressed || (opts.stress !== null && opts.stress >= 4) || (opts.wellbeing !== null && opts.wellbeing <= 2);
-    // Functioning impact ("how is this affecting your life") is treated as
-    // essential rather than purely opportunistic — it always appears, but
-    // only asks about 2-3 contextually-relevant areas (see
-    // pickFunctioningAreas), never all of them.
-    const steps: StepIdx[] = [0, 1, 5, 6, 9];
+      !doingWell &&
+      (opts.distressed || (opts.stress !== null && opts.stress >= 4) || (opts.wellbeing !== null && opts.wellbeing <= 2));
+
+    const steps: StepIdx[] = [0];
+    // Feelings are skipped when the quick card already captured them.
+    if (!opts.moodsKnown) steps.push(1);
+    steps.push(5, 6);
+    // How this is affecting day-to-day life is only worth asking when the
+    // day is not already going well.
+    if (!doingWell) steps.push(9);
     if (needsFollowUp) steps.push(7);
-    if (opts.distressed) steps.push(2, 10);
+    if (opts.tension) steps.push(2);
+    if (opts.distressed) steps.push(10);
     if (opts.sentence) steps.push(3);
     steps.push(8, 4);
     return steps;
   };
   const computedPath = useMemo<StepIdx[]>(
-    () => buildPath({ distressed, sentence: wantsSentence, stress, wellbeing }),
+    () =>
+      buildPath({
+        distressed,
+        sentence: wantsSentence,
+        stress,
+        wellbeing,
+        tension: tensionSignal,
+        moodsKnown: prefillTags.length > 0 && moods.length > 0,
+      }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [distressed, wantsSentence, stress, wellbeing],
+    [distressed, wantsSentence, stress, wellbeing, tensionSignal, moods.length],
   );
   const path = flowPath ?? computedPath;
   const wordChoices = useMemo(() => moodWordsFor(analysis), [analysis]);
