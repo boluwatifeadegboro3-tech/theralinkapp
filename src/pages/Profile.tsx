@@ -19,7 +19,6 @@ import {
   PrivacySettings,
   SecuritySettings,
   DangerZone,
-  GoalSettings,
   ToneSettings,
   AiConsentSettings
 } from '@/components/settings';
@@ -115,7 +114,6 @@ export default function Profile() {
   const [nickname, setNickname] = useState('');
   const [country, setCountry] = useState('');
   const [timezone, setTimezone] = useState('');
-  const [currentGoals, setCurrentGoals] = useState<string[]>([]);
   const [preferences, setPreferences] = useState<UserPreferences>(defaultPreferences);
   const [loading, setLoading] = useState(false);
   const [hasChanges, setHasChanges] = useState(false);
@@ -173,7 +171,6 @@ export default function Profile() {
       setNickname(profile.nickname || '');
       setCountry(profile.country || '');
       setTimezone(profile.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone);
-      setCurrentGoals(profile.onboarding_goals || []);
     }
   }, [profile]);
 

@@ -6,6 +6,5 @@ export { CircleMemberships } from './CircleMemberships';
 export { PrivacySettings } from './PrivacySettings';
 export { SecuritySettings } from './SecuritySettings';
 export { DangerZone } from './DangerZone';
-export { GoalSettings } from './GoalSettings';
 export { ToneSettings, TONE_OPTION_KEYS } from './ToneSettings';
 export { AiConsentSettings } from './AiConsentSettings';
