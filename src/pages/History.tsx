@@ -115,7 +115,7 @@ export default function History() {
     setSearchParams(next, { replace: true });
     setVisibleCount(INITIAL_PAGE);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter]);
+  }, [filter, query]);
 
   useEffect(() => {
     if (!user) return;
