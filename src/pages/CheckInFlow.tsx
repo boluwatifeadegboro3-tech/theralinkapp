@@ -541,6 +541,8 @@ export default function CheckInFlow() {
           feeling_state: mode === 'alternatives' ? 'struggling' : (distressed ? 'struggling' : 'okay'),
           concerns: aiConcerns,
           local_hour: new Date().getHours(),
+          track_eligible: trackEligibleRef.current,
+
           signals: {
             openingText: transcriptText,
             oneSentence: laterAnswers,
