@@ -14,7 +14,7 @@ export function AreaRow({ area }: { area: AreaSummary }) {
     <Link
       to={`/progress/area/${area.key}`}
       className="flex items-center gap-3 px-4 py-3.5 hover:opacity-90 transition-opacity"
-      style={{ borderTop: '1px solid #f0ece3' }}
+      style={{ borderTop: '1px solid var(--neutral-skeleton)' }}
     >
       <div className="min-w-0 flex-1">
         <p className="text-[14px] font-semibold" style={{ color: INK }}>{area.label}</p>
@@ -28,7 +28,7 @@ export function AreaRow({ area }: { area: AreaSummary }) {
       >
         {directionLabel(t, area.direction)}
       </span>
-      <ChevronRight className="h-4 w-4 shrink-0" style={{ color: '#9e9889' }} />
+      <ChevronRight className="h-4 w-4 shrink-0" style={{ color: 'var(--neutral-caption)' }} />
     </Link>
   );
 }

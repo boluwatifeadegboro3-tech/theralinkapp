@@ -148,7 +148,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                 <div className="mt-5">
                   <p
                     className="text-[10px] font-semibold mb-2"
-                    style={{ color: '#9e9889', letterSpacing: '0.08em' }}
+                    style={{ color: 'var(--neutral-caption)', letterSpacing: '0.08em' }}
                   >
                     WHAT'S GOING ON
                   </p>
@@ -195,21 +195,21 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
               <div className="mt-5">
                 <p
                   className="text-[10px] font-semibold mb-2"
-                  style={{ color: '#9e9889', letterSpacing: '0.08em' }}
+                  style={{ color: 'var(--neutral-caption)', letterSpacing: '0.08em' }}
                 >
                   YOUR NOTE
                 </p>
                 <div
                   className="rounded-xl p-3.5 text-sm leading-relaxed"
                   style={{
-                    background: '#fff',
+                    background: 'hsl(var(--card))',
                     border: '1px solid #ece6d6',
                     color: '#3a3830',
                     whiteSpace: 'pre-wrap',
                     minHeight: 60,
                   }}
                 >
-                  {cleanAiText(entry.reflection || entry.reflection_text) || <span className="italic" style={{ color: '#9e9889' }}>No note on this entry.</span>}
+                  {cleanAiText(entry.reflection || entry.reflection_text) || <span className="italic" style={{ color: 'var(--neutral-caption)' }}>No note on this entry.</span>}
                 </div>
               </div>
 
@@ -358,13 +358,13 @@ function StatTile({ value, suffix, label }: { value: string; suffix?: string; la
   return (
     <div
       className="rounded-xl px-3 py-3 text-center"
-      style={{ background: '#fff', border: '1px solid #ece6d6' }}
+      style={{ background: 'hsl(var(--card))', border: '1px solid #ece6d6' }}
     >
       <div className="leading-none" style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: 28, fontWeight: 600, color: '#1e1e18', letterSpacing: '-0.01em' }}>
         {value}
-        {suffix && <span className="text-sm font-normal align-baseline" style={{ color: '#9e9889' }}>{suffix}</span>}
+        {suffix && <span className="text-sm font-normal align-baseline" style={{ color: 'var(--neutral-caption)' }}>{suffix}</span>}
       </div>
-      <div className="text-[10px] font-semibold mt-1.5" style={{ color: '#9e9889', letterSpacing: '0.08em' }}>
+      <div className="text-[10px] font-semibold mt-1.5" style={{ color: 'var(--neutral-caption)', letterSpacing: '0.08em' }}>
         {label.toUpperCase()}
       </div>
     </div>
@@ -375,9 +375,9 @@ function DetailTile({ label, value }: { label: string; value: string }) {
   return (
     <div
       className="rounded-xl px-3 py-3"
-      style={{ background: '#fff', border: '1px solid #ece6d6' }}
+      style={{ background: 'hsl(var(--card))', border: '1px solid #ece6d6' }}
     >
-      <div className="text-[10px] font-semibold mb-1" style={{ color: '#9e9889', letterSpacing: '0.08em' }}>
+      <div className="text-[10px] font-semibold mb-1" style={{ color: 'var(--neutral-caption)', letterSpacing: '0.08em' }}>
         {label.toUpperCase()}
       </div>
       <div className="text-sm capitalize" style={{ color: '#3a3830', lineHeight: 1.4 }}>
@@ -392,14 +392,14 @@ function TextBlock({ label, value }: { label: string; value: string }) {
     <div>
       <p
         className="text-[10px] font-semibold mb-2"
-        style={{ color: '#9e9889', letterSpacing: '0.08em' }}
+        style={{ color: 'var(--neutral-caption)', letterSpacing: '0.08em' }}
       >
         {label.toUpperCase()}
       </p>
       <div
         className="rounded-xl p-3.5 text-sm leading-relaxed"
         style={{
-          background: '#fff',
+          background: 'hsl(var(--card))',
           border: '1px solid #ece6d6',
           color: '#3a3830',
           whiteSpace: 'pre-wrap',

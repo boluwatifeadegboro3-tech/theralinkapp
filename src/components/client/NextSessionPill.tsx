@@ -64,7 +64,7 @@ export function NextSessionPill({ className = '' }: { className?: string }) {
     <Link
       to="/my-therapist"
       className={`inline-flex items-center gap-2.5 rounded-2xl px-4 py-2.5 text-sm font-medium transition-colors hover:opacity-90 ${className}`}
-      style={{ background: '#eef6f1', color: '#2d4a3e', border: '1px solid #c8e0d4' }}
+      style={{ background: 'var(--positive-bg)', color: '#2d4a3e', border: '1px solid var(--positive-border)' }}
     >
       <CalendarDays className="h-4 w-4 shrink-0" />
       <span className="truncate">{label}</span>

@@ -40,7 +40,7 @@ export function JourneyMonths({ events }: Props) {
   }
 
   return (
-    <section className="rounded-2xl p-5" style={{ background: '#fff', border: '1px solid #ece9e0' }}>
+    <section className="rounded-2xl p-5" style={{ background: '#fff', border: '1px solid var(--neutral-divider)' }}>
       <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
         {t('progress.journeyMonths.title')}
       </p>

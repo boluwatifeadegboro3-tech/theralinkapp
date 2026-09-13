@@ -69,7 +69,7 @@ function Tag({ label }: { label: string }) {
   return (
     <span
       className="text-[11px] font-medium rounded-full px-2.5 py-1"
-      style={{ background: '#f0ece3', border: '1px solid #e4dfd6', color: '#5a564e' }}
+      style={{ background: 'var(--neutral-skeleton)', border: '1px solid #e4dfd6', color: '#5a564e' }}
     >
       {label}
     </span>
@@ -98,7 +98,7 @@ function Card({
   return (
     <div
       className="rounded-[20px] p-5 transition-shadow hover:shadow-md"
-      style={{ background: '#fff', border: '1px solid #ece9e0' }}
+      style={{ background: '#fff', border: '1px solid var(--neutral-divider)' }}
     >
       <button
         type="button"
@@ -145,7 +145,7 @@ function Card({
         <div className="grid grid-cols-2 gap-2">
           <div
             className="text-[13px] font-semibold rounded-full py-2.5 text-center"
-            style={{ background: '#eef6f1', color: '#4a7a65', border: '1px solid #c8e0d4' }}
+            style={{ background: 'var(--positive-bg)', color: '#4a7a65', border: '1px solid var(--positive-border)' }}
           >
             Requested ✓
           </div>
@@ -166,7 +166,7 @@ function Card({
           className="w-full text-[13px] font-semibold rounded-full py-2.5 transition-all"
           style={
             requested
-              ? { background: '#eef6f1', color: '#4a7a65', border: '1px solid #c8e0d4' }
+              ? { background: 'var(--positive-bg)', color: '#4a7a65', border: '1px solid var(--positive-border)' }
               : { background: FOREST_DEEP, color: 'hsl(var(--cream))', border: '1px solid transparent' }
           }
         >
