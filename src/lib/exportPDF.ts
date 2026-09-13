@@ -1,5 +1,3 @@
-import jsPDF from 'jspdf';
-
 interface Goal {
   id: string;
   text: string;
@@ -24,14 +22,15 @@ interface ExportWorkspacePDFOptions {
   sessionNotes: SessionNote[];
 }
 
-export function exportWorkspacePDF({
+export async function exportWorkspacePDF({
   clientName,
   connectionDate,
   goals,
   milestones,
   observations,
   sessionNotes,
-}: ExportWorkspacePDFOptions): void {
+}: ExportWorkspacePDFOptions): Promise<void> {
+  const { default: jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const pageW = doc.internal.pageSize.getWidth();
   const margin = 20;

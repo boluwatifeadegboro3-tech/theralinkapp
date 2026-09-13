@@ -62,9 +62,14 @@ export function TherapistMessagesView({ activeClients }: TherapistMessagesViewPr
   useEffect(() => {
     if (!user) return;
     load();
+    // therapist_client_messages has no therapist_id column directly — scope by
+    // the set of this therapist's own relationship ids instead of subscribing
+    // unfiltered to every therapist's messages.
+    const tcIds = activeClients.map((c) => c.therapistClientId).filter((id): id is string => !!id);
+    if (tcIds.length === 0) return;
     const channel = supabase
       .channel(`therapist-messages-inbox-${user.id}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'therapist_client_messages' }, () => load())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'therapist_client_messages', filter: `therapist_client_id=in.(${tcIds.join(',')})` }, () => load())
       .subscribe();
     return () => {
       supabase.removeChannel(channel);
