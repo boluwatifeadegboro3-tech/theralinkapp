@@ -48,15 +48,28 @@ interface SessionNote {
 interface TherapistWorkspaceProps {
   activeClients: Client[];
   onNavigate?: (view: TherapistView) => void;
+  /** Pre-select this client (e.g. arriving via a "?tab=workspace&client=" deep link) instead of defaulting to the first active client. */
+  initialClientId?: string | null;
+  /** Jump to the real AI session-prep view (Clients tab → this client → Prep) for the given client. */
+  onOpenSessionPrep?: (clientId: string) => void;
 }
 
-export function TherapistWorkspace({ activeClients, onNavigate }: TherapistWorkspaceProps) {
+export function TherapistWorkspace({ activeClients, onNavigate, initialClientId, onOpenSessionPrep }: TherapistWorkspaceProps) {
   const { user } = useAuth();
   const { toast } = useToast();
   const { t } = useTranslation('therapist');
   const [selectedClientId, setSelectedClientId] = useState<string>(activeClients[0]?.client_user_id || '');
   const [notesRefreshTrigger, setNotesRefreshTrigger] = useState(0);
   const [selectedTCId, setSelectedTCId] = useState<string>(activeClients[0]?.therapistClientId || '');
+
+  useEffect(() => {
+    if (!initialClientId) return;
+    const match = activeClients.find((c) => c.client_user_id === initialClientId);
+    if (match) {
+      setSelectedClientId(match.client_user_id);
+      setSelectedTCId(match.therapistClientId || '');
+    }
+  }, [initialClientId, activeClients]);
   const [workspace, setWorkspace] = useState<WorkspaceData>({ goals: [], milestones: [], observations: '' });
   const [newGoal, setNewGoal] = useState('');
   const [newMilestone, setNewMilestone] = useState('');
@@ -344,7 +357,8 @@ export function TherapistWorkspace({ activeClients, onNavigate }: TherapistWorks
             size="sm"
             variant="outline"
             className="gap-1.5"
-            onClick={() => setActiveTab('clinical')}
+            onClick={() => onOpenSessionPrep?.(selectedClientId)}
+            disabled={!selectedClientId || !onOpenSessionPrep}
           >
             <Notebook className="h-3.5 w-3.5" />
             Session prep
