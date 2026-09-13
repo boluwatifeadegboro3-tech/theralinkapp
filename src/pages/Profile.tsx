@@ -127,6 +127,22 @@ export default function Profile() {
   const { theme, setTheme } = useTheme();
   const isSettingsPage = location.pathname === '/settings';
 
+  // What the Focus Areas screen actually saves: chosen experiences plus any
+  // typed in by hand. The old count read onboarding goals and always said 1.
+  const focusAreaCount = useMemo(() => {
+    const groups = (profile as any)?.life_experiences;
+    let n = 0;
+    if (Array.isArray(groups)) {
+      for (const g of groups) {
+        if (typeof g === 'string') n += 1;
+        else if (Array.isArray(g?.items)) n += g.items.length;
+      }
+    }
+    const custom = (profile as any)?.custom_focus_areas;
+    if (Array.isArray(custom)) n += custom.filter(Boolean).length;
+    return n;
+  }, [profile]);
+
   useEffect(() => {
     if (!authLoading && !user) {
       navigate('/auth');
