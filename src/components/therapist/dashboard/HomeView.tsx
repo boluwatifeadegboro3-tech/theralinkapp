@@ -290,7 +290,7 @@ export function HomeView({
 
       {pendingRequests > 0 && (
         <Link
-          to="/therapist?view=requests"
+          to="/therapist?tab=requests"
           className="flex items-center justify-between gap-3 rounded-[18px] border-[1.5px] border-primary/35 bg-primary/5 px-4 py-3.5 hover:bg-primary/10 transition-colors"
         >
           <span className="flex items-center gap-3 min-w-0">

@@ -105,6 +105,39 @@ export function ClientsTab({
     { key: 'stable', label: t('clients.filterStable'), icon: <Minus className="h-3 w-3" /> },
   ];
 
+  // Pending invitations/direct-invites strip — shown regardless of whether
+  // the therapist already has active clients. Previously this only rendered
+  // inside the "zero clients at all" empty state, so a pending invite became
+  // invisible the moment a therapist had one active client.
+  const pendingStrip = (pendingInvitations.length > 0 || pendingClients.length > 0) && (
+    <div className="rounded-xl border border-border bg-muted/30 overflow-hidden">
+      <button
+        type="button"
+        onClick={() => setInvitesOpen((o) => !o)}
+        aria-expanded={invitesOpen}
+        className="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-muted/50 transition-colors"
+      >
+        <span className="text-sm text-muted-foreground">
+          {pendingInvitations.length + pendingClients.length} invitation
+          {pendingInvitations.length + pendingClients.length > 1 ? 's' : ''} awaiting a response
+        </span>
+        <ChevronDown
+          className={`h-4 w-4 text-muted-foreground transition-transform ${invitesOpen ? 'rotate-180' : ''}`}
+        />
+      </button>
+      {invitesOpen && (
+        <div className="p-3 pt-0 space-y-2">
+          {pendingInvitations.map((inv) => (
+            <PendingInvitationCard key={inv.id} invitation={inv} onChanged={onRefresh} />
+          ))}
+          {pendingClients.map((client) => (
+            <PendingClientCard key={client.id} client={client} onCancelled={onRefresh} />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
   // If a client is selected, show inline detail panel
   if (detailClient) {
     return (
@@ -130,43 +163,16 @@ export function ClientsTab({
       <div className="space-y-4">
         <TherapistInviteLinkCard />
 
-      {/* Pending invitations live in one quiet, foldable strip so the client
-          list stays a list of actual clients. */}
-      {(pendingInvitations.length > 0 || pendingClients.length > 0) && (
-        <div className="rounded-xl border border-border bg-muted/30 overflow-hidden">
-          <button
-            type="button"
-            onClick={() => setInvitesOpen((o) => !o)}
-            aria-expanded={invitesOpen}
-            className="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-muted/50 transition-colors"
-          >
-            <span className="text-sm text-muted-foreground">
-              {pendingInvitations.length + pendingClients.length} invitation
-              {pendingInvitations.length + pendingClients.length > 1 ? 's' : ''} awaiting a response
-            </span>
-            <ChevronDown
-              className={`h-4 w-4 text-muted-foreground transition-transform ${invitesOpen ? 'rotate-180' : ''}`}
-            />
-          </button>
-          {invitesOpen && (
-            <div className="p-3 pt-0 space-y-2">
-              {pendingInvitations.map((inv) => (
-                <PendingInvitationCard key={inv.id} invitation={inv} onChanged={onRefresh} />
-              ))}
-              {pendingClients.map((client) => (
-                <PendingClientCard key={client.id} client={client} onCancelled={onRefresh} />
-              ))}
-            </div>
-          )}
-        </div>
-      )}
+        {/* Pending invitations live in one quiet, foldable strip so the client
+            list stays a list of actual clients. */}
+        {pendingStrip}
         <Card>
           <CardContent className="p-8 text-center">
             <Users className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-semibold mb-2">Your client workspace</h3>
             <p className="text-muted-foreground mb-4">
-              You can use Theralink to organise your practice even without connected clients. 
-              Notes, pre-session digest templates, tasks, and availability all work standalone. 
+              You can use Theralink to organise your practice even without connected clients.
+              Notes, tasks, and availability all work standalone.
               Invite clients when you're ready.
             </p>
             <Button onClick={onInviteClick}>
@@ -189,6 +195,7 @@ export function ClientsTab({
         </Button>
       </div>
       <TherapistInviteLinkCard />
+      {pendingStrip}
 
       {/* Triage list — clients needing review */}
       {activeClients.length > 0 && moodFilter === 'all' && !search && (

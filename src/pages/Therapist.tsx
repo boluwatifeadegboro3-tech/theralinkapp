@@ -84,6 +84,7 @@ export default function Therapist() {
 
   // Session prep state
   const [prepClientId, setPrepClientId] = useState<string | null>(null);
+  const [workspaceClientId, setWorkspaceClientId] = useState<string | null>(null);
   const [sessionPrep, setSessionPrep] = useState<string | null>(null);
   const [prepLoading, setPrepLoading] = useState(false);
   const [prepGeneratedAt, setPrepGeneratedAt] = useState<Date | null>(null);
@@ -132,8 +133,10 @@ export default function Therapist() {
       navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}${window.location.hash}`, { replace: true });
     } else if (tabParam && validViews.includes(tabParam as TherapistView)) {
       setActiveView(tabParam as TherapistView);
+      if (tabParam === 'workspace' && clientParam) setWorkspaceClientId(clientParam);
       const newParams = new URLSearchParams(searchParams);
       newParams.delete('tab');
+      newParams.delete('client');
       navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}${window.location.hash}`, { replace: true });
     }
   }, [searchParams, navigate]);
@@ -608,8 +611,8 @@ export default function Therapist() {
         );
       });
     } catch (err) {
-      console.error('Error generating pre-session digest:', err);
-      toast({ title: "Error", description: "Failed to generate pre-session digest.", variant: "destructive" });
+      console.error('Error generating session prep:', err);
+      toast({ title: "Error", description: "Failed to generate session prep.", variant: "destructive" });
     } finally {
       setPrepLoading(false);
     }
@@ -771,7 +774,12 @@ export default function Therapist() {
       case 'workspace':
         return (
           <div className="p-4 sm:p-6">
-            <TherapistWorkspace activeClients={activeClients} onNavigate={setActiveView} />
+            <TherapistWorkspace
+              activeClients={activeClients}
+              onNavigate={setActiveView}
+              initialClientId={workspaceClientId}
+              onOpenSessionPrep={(clientId) => { setActiveView('clients'); handleSessionPrepClientSelect(clientId); }}
+            />
           </div>
         );
 

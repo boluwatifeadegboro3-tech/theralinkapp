@@ -37,7 +37,7 @@ export interface TherapistTierConfig {
 const SHARED_FEATURES = [
   'Full dashboard & tools',
   'Assign tools & track progress',
-  'Full analytics & pre-session digest',
+  'Full analytics & AI session prep',
 ];
 
 export const THERAPIST_TIERS: Record<TherapistTier, TherapistTierConfig> = {
