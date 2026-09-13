@@ -489,6 +489,10 @@ export default function CheckInFlow() {
           feeling_state: distressed ? 'struggling' : 'okay',
           concerns: aiConcerns,
           local_hour: new Date().getHours(),
+          // Guided tracks are weeks of work, so only offer them when a theme
+          // keeps coming back across recent check-ins.
+          track_eligible: (history?.recurringMoodWords?.length ?? 0) > 0,
+
           signals: {
             openingText: transcriptText,
             oneSentence: laterAnswers,
