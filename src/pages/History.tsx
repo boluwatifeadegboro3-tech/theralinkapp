@@ -13,6 +13,7 @@ import { CheckinCard } from '@/components/history/CheckinCard';
 import { RitualCard } from '@/components/history/RitualCard';
 import { ReflectionCard } from '@/components/history/ReflectionCard';
 import { historyEntryKind } from '@/lib/historyEntry';
+import { HistorySummary } from '@/components/history/HistorySummary';
 
 interface Row extends JournalEntryRow {
   entry_type: 'journal' | 'check_in';
@@ -254,6 +255,8 @@ export default function History() {
             A quiet record of what you noticed.
           </h1>
         </div>
+
+        {!loading && <HistorySummary rows={rows as any} />}
 
         {/* Search across everything written */}
         <label style={{ display: 'block', marginBottom: 14 }}>

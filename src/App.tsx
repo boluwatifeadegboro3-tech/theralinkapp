@@ -29,7 +29,7 @@ const Progress = lazy(() => import("./pages/Progress"));
 const GetHelp = lazy(() => import("./pages/GetHelp"));
 const Profile = lazy(() => import("./pages/Profile"));
 const History = lazy(() => import("./pages/History"));
-const TherapeuticTools = lazy(() => import("./pages/TherapeuticTools"));
+const Toolkit = lazy(() => import("./pages/Toolkit"));
 const SupportChat = lazy(() => import("./pages/SupportChat"));
 const Timeline = lazy(() => import("./pages/Timeline"));
 const WellbeingAreaDetail = lazy(() => import("./pages/WellbeingAreaDetail"));
@@ -52,7 +52,6 @@ const MomentOverthinking = lazy(() => import("./pages/moments/Overthinking"));
 const MomentLow = lazy(() => import("./pages/moments/Low"));
 const MomentLonely = lazy(() => import("./pages/moments/Lonely"));
 const MomentPanicky = lazy(() => import("./pages/moments/Panicky"));
-const SkillLibrary = lazy(() => import("./pages/SkillLibrary"));
 const Tracks = lazy(() => import("./pages/Tracks"));
 
 // Lazy load infrequently visited pages
@@ -259,7 +258,8 @@ const router = createBrowserRouter(
         { path: "/support-chat", element: <SupportChat /> },
         { path: "/thera", element: <SupportChat /> },
         { path: "/chat", element: <SupportChat /> },
-        { path: "/skill-library", element: <SkillLibrary /> },
+        { path: "/skill-library", element: <Navigate to="/toolkit?view=practise" replace /> },
+        { path: "/toolkit", element: <Toolkit /> },
         { path: "/therapist", element: <Therapist /> },
         { path: "/therapist/welcome", element: <TherapistWelcome /> },
         { path: "/therapist/demo-client", element: <TherapistDemoClient /> },
@@ -275,7 +275,7 @@ const router = createBrowserRouter(
         { path: "/assessment/:type", element: <Assessment /> },
         { path: "/assessment", element: <Assessment /> },
         { path: "/guide", element: <AppGuide /> },
-        { path: "/tools", element: <TherapeuticTools /> },
+        { path: "/tools", element: <Toolkit /> },
         { path: "/privacy-policy", element: <PrivacyPolicy /> },
         { path: "/history", element: <History /> },
         { path: "/journal", element: <Navigate to="/history" replace /> },
