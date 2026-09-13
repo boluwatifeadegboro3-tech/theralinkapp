@@ -265,7 +265,11 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
           <div className="max-w-2xl mx-auto">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs text-primary font-medium">
-                {totalCount} selected {saving && <Loader2 className="inline h-3 w-3 animate-spin ml-1" />}
+                {totalCount} selected ·{' '}
+                <span className="text-muted-foreground font-normal">
+                  {saving ? 'Saving…' : 'Saved automatically'}
+                </span>
+                {saving && <Loader2 className="inline h-3 w-3 animate-spin ml-1" />}
               </span>
               <button
                 type="button"
@@ -275,9 +279,15 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
                 I'd rather not say right now
               </button>
             </div>
-            <Button onClick={handleDone} className="w-full" size="lg">
-              {mode === 'onboarding' ? 'Continue' : 'Save changes'}
-            </Button>
+            {mode === 'onboarding' ? (
+              <Button onClick={handleDone} className="w-full" size="lg">
+                Continue
+              </Button>
+            ) : (
+              <Button onClick={handleDone} variant="outline" className="w-full" size="lg">
+                Done
+              </Button>
+            )}
           </div>
         </div>
       )}
