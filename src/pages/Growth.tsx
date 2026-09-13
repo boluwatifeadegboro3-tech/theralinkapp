@@ -50,20 +50,20 @@ function verdictCopy(t: (key: string) => string, v: Verdict) {
 }
 
 function verdictStyle(v: Verdict) {
-  if (v === 'easier') return { background: '#eef6f1', border: '1px solid #c8e0d4', color: FOREST_DEEP };
-  if (v === 'harder') return { background: '#fbf3f0', border: '1px solid #f0d9cd', color: '#a8563f' };
-  if (v === 'same') return { background: CREAM, border: '1px solid #ece9e0', color: INK };
-  return { background: CREAM, border: '1px solid #ece9e0', color: INK_SOFT };
+  if (v === 'easier') return { background: 'var(--positive-bg)', border: '1px solid var(--positive-border)', color: FOREST_DEEP };
+  if (v === 'harder') return { background: 'var(--negative-bg)', border: '1px solid var(--negative-border)', color: 'var(--negative-fg)' };
+  if (v === 'same') return { background: CREAM, border: '1px solid var(--neutral-divider)', color: INK };
+  return { background: CREAM, border: '1px solid var(--neutral-divider)', color: INK_SOFT };
 }
 
 function MoverRow({ t }: { t: TrendItem }) {
   const Icon = t.direction === 'up' ? ArrowUpRight : t.direction === 'down' ? ArrowDownRight : Minus;
-  const color = t.direction === 'flat' ? INK_SOFT : t.good ? '#2d6a4e' : '#a8563f';
+  const color = t.direction === 'flat' ? INK_SOFT : t.good ? 'var(--positive-fg)' : 'var(--negative-fg)';
   return (
-    <div className="flex items-start gap-3 py-2.5" style={{ borderTop: '1px solid #f0ece3' }}>
+    <div className="flex items-start gap-3 py-2.5" style={{ borderTop: '1px solid var(--neutral-skeleton)' }}>
       <span
         className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full"
-        style={{ background: t.direction === 'flat' ? '#f0ece3' : t.good ? '#e2f0e8' : '#f7e9e4' }}
+        style={{ background: t.direction === 'flat' ? 'var(--neutral-skeleton)' : t.good ? '#e2f0e8' : '#f7e9e4' }}
       >
         <Icon className="h-3.5 w-3.5" style={{ color }} />
       </span>
@@ -114,7 +114,7 @@ function NoticeCard({ n }: { n: NoticeItem | ActionPatternNotice }) {
   return (
     <div className="rounded-2xl p-4" style={CARD}>
       <div className="flex items-start gap-2.5">
-        <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full" style={{ background: '#eef6f1' }}>
+        <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full" style={{ background: 'var(--positive-bg)' }}>
           <Eye className="h-3.5 w-3.5" style={{ color: FOREST_DEEP }} />
         </span>
         <div className="min-w-0">
@@ -144,7 +144,7 @@ function RecentActionsCard({
   return (
     <ul className="space-y-2">
       {recent.slice(0, 6).map((r) => (
-        <li key={r.id} className="flex items-center justify-between gap-3 py-2" style={{ borderTop: '1px solid #f0ece3' }}>
+        <li key={r.id} className="flex items-center justify-between gap-3 py-2" style={{ borderTop: '1px solid var(--neutral-skeleton)' }}>
           <div className="min-w-0">
             <p className="text-[13px] font-medium truncate" style={{ color: INK }}>{r.actionTitle}</p>
             <p className="text-[11.5px]" style={{ color: MUTED }}>
@@ -152,12 +152,12 @@ function RecentActionsCard({
             </p>
           </div>
           {r.foundHelpful === true && (
-            <span className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-medium shrink-0" style={{ background: '#eef6f1', color: FOREST_DEEP }}>
+            <span className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-medium shrink-0" style={{ background: 'var(--positive-bg)', color: FOREST_DEEP }}>
               <ThumbsUp className="h-3 w-3" /> {t('progress.recentActions.helped')}
             </span>
           )}
           {r.foundHelpful === false && (
-            <span className="inline-flex items-center rounded-full px-2 py-1 text-[11px] font-medium shrink-0" style={{ background: '#fbf3f0', color: '#a8563f' }}>
+            <span className="inline-flex items-center rounded-full px-2 py-1 text-[11px] font-medium shrink-0" style={{ background: 'var(--negative-bg)', color: 'var(--negative-fg)' }}>
               {t('progress.recentActions.didntHelp')}
             </span>
           )}
@@ -235,7 +235,7 @@ export default function Growth() {
           {isLoading || !data ? (
             <div className="space-y-4">
               {[0, 1].map((i) => (
-                <div key={i} className="h-28 rounded-2xl animate-pulse" style={{ background: '#f0ece3' }} />
+                <div key={i} className="h-28 rounded-2xl animate-pulse" style={{ background: 'var(--neutral-skeleton)' }} />
               ))}
             </div>
           ) : !data.hasAnyCheckIn ? (
@@ -295,7 +295,7 @@ export default function Growth() {
                       ))}
                     </div>
                     {data.comparisons.some((c) => c.then !== null && c.now !== null) && (
-                      <div className="border-t" style={{ borderColor: '#ece9e0' }}>
+                      <div className="border-t" style={{ borderColor: 'var(--neutral-divider)' }}>
                         <button
                           type="button"
                           onClick={() => setNumbersOpen((o) => !o)}
@@ -370,7 +370,7 @@ export default function Growth() {
                 </button>
 
                 {detailsOpen && (
-                  <div className="px-4 pb-5 space-y-6 border-t" style={{ borderColor: '#ece9e0' }}>
+                  <div className="px-4 pb-5 space-y-6 border-t" style={{ borderColor: 'var(--neutral-divider)' }}>
                     <div className="pt-4 space-y-4">
                       <RecoveryCard
                         start={data.recoveryStart}
@@ -421,8 +421,8 @@ export default function Growth() {
                             key={m.id}
                             className="rounded-xl p-3"
                             style={{
-                              background: m.earned ? '#eef6f1' : CREAM,
-                              border: `1px solid ${m.earned ? '#c8e0d4' : '#ece9e0'}`,
+                              background: m.earned ? 'var(--positive-bg)' : CREAM,
+                              border: `1px solid ${m.earned ? 'var(--positive-border)' : 'var(--neutral-divider)'}`,
                               opacity: m.earned ? 1 : 0.6,
                             }}
                           >

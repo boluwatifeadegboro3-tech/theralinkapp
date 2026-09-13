@@ -10,7 +10,7 @@ const CARD = { background: 'hsl(var(--card))', border: '1px solid hsl(var(--card
 function cellStyle(mood: number | null, checkedIn: boolean) {
   if (!checkedIn) return { background: '#f4f1ea', border: '1px solid #ece9e0' };
   if (mood == null) return { background: '#e6e2d8', border: '1px solid #ddd8cc' };
-  if (mood >= 8) return { background: '#2d6a4e', border: '1px solid #2d6a4e' };
+  if (mood >= 8) return { background: 'var(--positive-fg)', border: '1px solid var(--positive-fg)' };
   if (mood >= 6) return { background: '#6aa584', border: '1px solid #6aa584' };
   if (mood >= 4) return { background: '#c3d9c9', border: '1px solid #b6cfbe' };
   return { background: '#e6bfae', border: '1px solid #dcb2a0' };
@@ -42,7 +42,7 @@ export function CheckInGridCard({
       </div>
 
       <div className="mt-3 h-1.5 w-full rounded-full" style={{ background: '#f0ece3' }}>
-        <div className="h-1.5 rounded-full" style={{ width: `${pct}%`, background: '#2d6a4e' }} />
+        <div className="h-1.5 rounded-full" style={{ width: `${pct}%`, background: 'var(--positive-fg)' }} />
       </div>
 
       <div className="mt-4 flex flex-wrap gap-1.5">
@@ -59,7 +59,7 @@ export function CheckInGridCard({
       <div className="mt-3 flex items-center gap-3 flex-wrap">
         <span className="text-[11.5px]" style={{ color: MUTED }}>Lower mood</span>
         <div className="flex gap-1">
-          {['#e6bfae', '#c3d9c9', '#6aa584', '#2d6a4e'].map((c) => (
+          {['#e6bfae', '#c3d9c9', '#6aa584', 'var(--positive-fg)'].map((c) => (
             <span key={c} className="h-3 w-3 rounded-[4px]" style={{ background: c }} />
           ))}
         </div>

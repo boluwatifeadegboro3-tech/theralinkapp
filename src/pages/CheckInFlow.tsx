@@ -32,6 +32,7 @@ const SAGE = 'hsl(var(--sage-soft))';
 const SAGE_PALE = 'hsl(var(--sage-pale))';
 const INK = 'hsl(var(--ink))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
+const WHITE = 'hsl(var(--card))';
 
 // --- Mood words ----------------------------------------------------------
 const MOOD_WORDS = [
@@ -1419,7 +1420,7 @@ export default function CheckInFlow() {
                     type="button"
                     onClick={() => navigate('/check-in')}
                     className="rounded-full px-6 py-3 text-[14px] font-medium"
-                    style={{ background: FOREST, color: '#fff' }}
+                    style={{ background: FOREST, color: WHITE }}
                   >
                     {t('checkInFlow.notFound.startNew')}
                   </button>
@@ -1538,7 +1539,7 @@ function PickRow({ label, options, value, onChange }: {
               className="rounded-xl px-1 py-3 text-[12px] transition-colors"
               style={{
                 background: active ? FOREST : 'transparent',
-                color: active ? '#fff' : INK_SOFT,
+                color: active ? WHITE : INK_SOFT,
                 border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
                 fontWeight: active ? 600 : 400,
               }}
@@ -1728,7 +1729,7 @@ function OptionList({ options, value, onPick, labelFor }: {
             className="rounded-xl px-4 py-3.5 text-[14px] text-left transition-colors"
             style={{
               background: active ? FOREST : 'transparent',
-              color: active ? '#fff' : INK,
+              color: active ? WHITE : INK,
               border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
             }}
           >
@@ -1785,7 +1786,7 @@ function MultiOptionList({ options, selected, onToggle, custom, setCustom, place
             className="rounded-xl px-4 py-3.5 text-[14px] text-left transition-colors"
             style={{
               background: active ? FOREST : 'transparent',
-              color: active ? '#fff' : INK,
+              color: active ? WHITE : INK,
               border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
             }}
           >
@@ -1798,7 +1799,7 @@ function MultiOptionList({ options, selected, onToggle, custom, setCustom, place
         onChange={(e) => setCustom(e.target.value)}
         placeholder={placeholder}
         className="rounded-xl px-4 py-3.5 text-[14px]"
-        style={{ background: '#fff', color: INK, border: `1px solid ${CREAM_DEEP}` }}
+        style={{ background: WHITE, color: INK, border: `1px solid ${CREAM_DEEP}` }}
       />
     </div>
   );
@@ -2036,7 +2037,7 @@ function TextWithVoice({
           }}
           className="w-full px-4 py-3 pr-12 rounded-2xl border focus:outline-none focus:ring-2 transition-shadow resize-none overflow-hidden"
           style={{
-            background: '#ffffff',
+            background: WHITE,
             borderColor: `${SAGE}55`,
             color: INK,
             fontFamily: "'Outfit', sans-serif",
@@ -2050,7 +2051,7 @@ function TextWithVoice({
           disabled={busy}
           aria-label={recording ? t('checkInFlow.voice.stopRecording') : t('checkInFlow.voice.startRecording')}
           className="absolute bottom-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-colors"
-          style={{ background: recording ? SAGE : SAGE_PALE, color: recording ? '#ffffff' : FOREST_DEEP }}
+          style={{ background: recording ? SAGE : SAGE_PALE, color: recording ? WHITE : FOREST_DEEP }}
         >
           {recording ? <Square className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
         </button>
@@ -2172,7 +2173,7 @@ function Step2({
               onClick={() => onToggle(w)}
               className="px-4 py-2 rounded-full text-[14px] transition-colors"
               style={{
-                background: isOn ? SAGE_PALE : '#ffffff',
+                background: isOn ? SAGE_PALE : WHITE,
                 border: `1px solid ${isOn ? SAGE : isSuggested ? `${SAGE}88` : CREAM_DEEP}`,
                 color: isOn ? FOREST_DEEP : INK_SOFT,
                 fontFamily: "'Outfit', sans-serif",
@@ -2200,7 +2201,7 @@ function Step2({
             placeholder={t('checkInFlow.step2.customPlaceholder')}
             className="w-full px-4 py-3 rounded-full border text-center"
             style={{
-              background: '#ffffff',
+              background: WHITE,
               borderColor: `${SAGE}55`,
               color: INK,
               fontFamily: "'Outfit', sans-serif",
@@ -2418,7 +2419,7 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
       )}
 
       {noticed && noticed.length > 0 && (
-        <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
+        <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: WHITE }}>
           <p className="eyebrow mb-3" style={{ color: FOREST }}>{t('checkInFlow.result.whatWeNoticed')}</p>
           <div className="space-y-1.5">
             {noticed.map((n) => (
@@ -2432,14 +2433,14 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
       )}
 
       {patternNote && (
-        <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
+        <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: WHITE }}>
           <p className="eyebrow mb-2" style={{ color: FOREST }}>{t('checkInFlow.result.patternWorthNaming')}</p>
           <p className="text-[13.5px]" style={{ color: INK }}>{patternNote}</p>
         </div>
       )}
 
       {who5Due && onOfferWho5 && (
-        <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
+        <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: WHITE }}>
           <p className="eyebrow mb-2" style={{ color: FOREST }}>{t('checkInFlow.result.validatedTitle')}</p>
           <p className="text-[13.5px] mb-3" style={{ color: INK }}>
             {t('checkInFlow.result.validatedBody')}
@@ -2521,7 +2522,7 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
       )}
 
       {showFeedback && (
-        <div className="rounded-2xl p-4 text-left" style={{ border: `1px solid ${SAGE}33`, background: '#fff' }}>
+        <div className="rounded-2xl p-4 text-left" style={{ border: `1px solid ${SAGE}33`, background: WHITE }}>
           <p className="eyebrow mb-1" style={{ color: FOREST }}>{t('checkInFlow.result.doneForTodayEyebrow')}</p>
           <p className="text-[14px] mb-3" style={{ color: INK, fontFamily: "'Outfit', sans-serif" }}>{t('checkInFlow.result.howDidThatFeel')}</p>
           <div className="grid grid-cols-2 gap-2">
@@ -2536,7 +2537,7 @@ function Step5({ reflection, loading, plan, personalizing, completedStepIds, not
                   className="rounded-xl px-3 py-3 text-[13px] transition-colors"
                   style={{
                     background: active ? FOREST : 'transparent',
-                    color: active ? '#fff' : INK,
+                    color: active ? WHITE : INK,
                     border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
                   }}
                 >
