@@ -22,8 +22,8 @@ const primary = [
 ];
 
 const quickAccess = [
-  { to: '/journal/new', icon: NotebookPen, label: 'New journal entry' },
-  { to: '/thera', icon: Sparkles, label: 'Thera AI' },
+  { to: '/journal/new', icon: NotebookPen, label: 'New journal entry', tourId: 'nav-journal' },
+  { to: '/thera', icon: Sparkles, label: 'Thera AI', tourId: 'nav-thera' },
   { to: '/find-support', icon: Heart, label: 'Find support' },
   { to: '/profile/focus-areas', icon: Compass, label: 'Focus areas' },
 ];
@@ -75,10 +75,11 @@ export function ClientSidebar() {
           Quick access
         </p>
         <nav className="flex flex-col gap-0.5">
-          {quickAccess.map(({ to, icon: Icon, label }) => (
+          {quickAccess.map(({ to, icon: Icon, label, tourId }) => (
             <NavLink
               key={to}
               to={to}
+              data-tour={tourId}
               className={({ isActive }) =>
                 cn(
                   'flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors',

@@ -151,6 +151,7 @@ export function AppTour() {
           title: tt('availability.title'),
           body: tt('availability.body'),
           cta: tt('next'),
+          spotlight: 'therapist-settings',
           action: { label: tt('availability.actionLabel'), onClick: () => navigate('/therapist?tab=settings') },
         },
         {
@@ -237,6 +238,7 @@ export function AppTour() {
         title: ct('thera.title'),
         body: ct('thera.body'),
         cta: ct('next'),
+        spotlight: 'nav-thera',
       },
       {
         icon: Brain,
@@ -249,6 +251,7 @@ export function AppTour() {
         title: ct('journal.title'),
         body: ct('journal.body'),
         cta: ct('next'),
+        spotlight: 'nav-journal',
       },
       {
         icon: Wrench,
@@ -543,6 +546,7 @@ function SpotlightStep({
         className="fixed inset-0 z-[60] cursor-default bg-transparent"
       />
       <motion.div
+        data-testid="tour-spotlight-highlight"
         className="fixed z-[61] rounded-2xl pointer-events-none"
         style={{ boxShadow: '0 0 0 9999px rgba(10, 20, 16, 0.62)' }}
         initial={{ opacity: 0 }}
