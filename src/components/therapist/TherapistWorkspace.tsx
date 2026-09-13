@@ -12,7 +12,6 @@ import { SessionNotesEditor } from './SessionNotesEditor';
 import { SessionNotesHistory } from './SessionNotesHistory';
 import { VideoSessionCard, ScheduleVideoModal, ChatWindow } from '@/components/communication';
 import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
-import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { TherapistFeatureGate } from './TherapistFeatureGate';
 import type { TherapistView } from './TherapistSidebar';
 import {
@@ -623,10 +622,14 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
         </div>
       )}
 
-      {/* Availability */}
+      {/* Availability — links out to Profile (the canonical place to manage it)
+          instead of duplicating the full editor for every client selected here. */}
       {activeTab === 'sessions' && (
         <div className="pt-2">
-          <TherapistAvailabilityManager activeClients={activeClients} onNavigate={onNavigate} />
+          <Button size="sm" variant="outline" className="gap-1.5" onClick={() => onNavigate?.('profile')} disabled={!onNavigate}>
+            <CalendarClock className="h-3.5 w-3.5" />
+            Manage weekly availability in Profile
+          </Button>
         </div>
       )}
 

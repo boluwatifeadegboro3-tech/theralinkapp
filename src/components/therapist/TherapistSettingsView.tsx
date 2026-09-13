@@ -20,7 +20,6 @@ import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCar
 import { BugReportCard } from '@/components/settings/BugReportCard';
 import { TourReplayCard } from '@/components/settings/TourReplayCard';
 
-import { TherapistAvailabilityManager } from './TherapistAvailabilityManager';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import type { Client } from './types';
 import type { TherapistView } from './TherapistSidebar';
@@ -116,10 +115,15 @@ export function TherapistSettingsView({
 
 
         <SettingsSection value="availability" icon={CalendarDays} title="Weekly availability">
-          <TherapistAvailabilityManager activeClients={activeClients} onNavigate={onNavigate} />
+          <p className="text-sm text-muted-foreground mb-3">
+            Set the times you're available for new sessions from your profile.
+          </p>
+          <Button size="sm" variant="outline" onClick={() => onNavigate?.('profile')} disabled={!onNavigate}>
+            Manage availability in Profile
+          </Button>
         </SettingsSection>
 
-        {/* Practice profile now lives in the dedicated Profile view. */}
+        {/* Practice profile now lives in the dedicated Profile view — availability lives there too. */}
 
         <SettingsSection value="discoverability" icon={Globe} title="Public profile and discoverability">
           <DiscoverabilitySection />
