@@ -36,23 +36,23 @@ interface TherapistSidebarProps {
   onViewChange: (view: TherapistView) => void;
 }
 
-const mainItems: { key: TherapistView; label: string; icon: typeof LayoutDashboard }[] = [
-  { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { key: 'clients', label: 'Clients', icon: Users },
+const mainItems: { key: TherapistView; label: string; icon: typeof LayoutDashboard; tourId?: string }[] = [
+  { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, tourId: 'therapist-dashboard' },
+  { key: 'clients', label: 'Clients', icon: Users, tourId: 'therapist-clients' },
   { key: 'tasks', label: 'Tasks', icon: CheckSquare },
-  { key: 'requests', label: 'Requests', icon: Inbox },
-  { key: 'messages', label: 'Messages', icon: MessageCircle },
-  { key: 'sessions', label: 'Sessions', icon: CalendarDays },
+  { key: 'requests', label: 'Requests', icon: Inbox, tourId: 'therapist-requests' },
+  { key: 'messages', label: 'Messages', icon: MessageCircle, tourId: 'therapist-messages' },
+  { key: 'sessions', label: 'Sessions', icon: CalendarDays, tourId: 'therapist-sessions' },
   { key: 'workspace', label: 'Workspace', icon: ClipboardEdit },
-  { key: 'insights', label: 'Thera Insights', icon: Sparkles },
+  { key: 'insights', label: 'Thera Insights', icon: Sparkles, tourId: 'therapist-insights' },
   { key: 'notifications', label: 'Notifications', icon: Bell },
   { key: 'analytics', label: 'Analytics', icon: BarChart3 },
 ];
 
-const manageItems: { key: TherapistView; label: string; icon: typeof LayoutDashboard }[] = [
-  { key: 'profile', label: 'Profile', icon: UserCircle },
-  { key: 'admin', label: 'Billing & Plan', icon: CreditCard },
-  { key: 'settings', label: 'Settings', icon: Settings },
+const manageItems: { key: TherapistView; label: string; icon: typeof LayoutDashboard; tourId?: string }[] = [
+  { key: 'profile', label: 'Profile', icon: UserCircle, tourId: 'therapist-profile' },
+  { key: 'admin', label: 'Billing & Plan', icon: CreditCard, tourId: 'therapist-billing' },
+  { key: 'settings', label: 'Settings', icon: Settings, tourId: 'therapist-settings' },
 ];
 
 export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarProps) {
@@ -62,7 +62,7 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
   const unreadMessageCount = useTherapistUnreadMessageCount();
   const { unreadCount } = useNotifications();
 
-  const renderItem = (item: { key: TherapistView; label: string; icon: typeof LayoutDashboard }) => {
+  const renderItem = (item: { key: TherapistView; label: string; icon: typeof LayoutDashboard; tourId?: string }) => {
     const isActive = activeView === item.key;
     const badge =
       item.key === 'requests' ? requestCount
@@ -73,6 +73,7 @@ export function TherapistSidebar({ activeView, onViewChange }: TherapistSidebarP
       <SidebarMenuItem key={item.key}>
         <SidebarMenuButton
           aria-label={badge > 0 ? `${item.label}, ${badge} needing attention` : item.label}
+          data-tour={item.tourId}
           onClick={() => {
             onViewChange(item.key);
             setOpenMobile(false);

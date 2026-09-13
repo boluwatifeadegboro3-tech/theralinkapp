@@ -14,14 +14,16 @@ interface NavItem {
   icon: LucideIcon;
   labelKey: string;
   navId?: string;
+  /** Anchor for the app tour's spotlight (see TourSpotlight). */
+  tourId?: string;
 }
 
 const baseNavItems: NavItem[] = [
-  { to: '/dashboard', icon: Home, labelKey: 'nav.home' },
+  { to: '/dashboard', icon: Home, labelKey: 'nav.home', tourId: 'nav-home' },
   { to: '/history', icon: BookOpen, labelKey: 'nav.reflections' },
-  { to: '/progress', icon: BarChart2, labelKey: 'nav.progress' },
-  { to: '/get-help', icon: AlertTriangle, labelKey: 'nav.getHelp' },
-  { to: '/profile', icon: User, labelKey: 'nav.profile' },
+  { to: '/progress', icon: BarChart2, labelKey: 'nav.progress', tourId: 'nav-progress' },
+  { to: '/get-help', icon: AlertTriangle, labelKey: 'nav.getHelp', tourId: 'nav-get-help' },
+  { to: '/profile', icon: User, labelKey: 'nav.profile', tourId: 'nav-profile' },
 ];
 
 const THRESHOLD = 32;
@@ -144,11 +146,12 @@ export const MobileBottomNav = forwardRef<HTMLElement>(function MobileBottomNav(
       role="navigation"
     >
       <div className="flex items-stretch justify-around py-2.5 px-[max(0.25rem,env(safe-area-inset-left))] pr-[max(0.25rem,env(safe-area-inset-right))] w-full overflow-hidden" role="menubar">
-        {navItems.map(({ to, icon: Icon, labelKey, navId }) => (
+        {navItems.map(({ to, icon: Icon, labelKey, navId, tourId }) => (
           <NavLink
             key={to}
             to={to}
             id={navId}
+            data-tour={tourId}
             aria-label={`Navigate to ${t(labelKey)}`}
             role="menuitem"
             className={({ isActive }) =>

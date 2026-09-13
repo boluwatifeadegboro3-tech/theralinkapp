@@ -233,7 +233,9 @@ export default function Dashboard() {
 
 
               <PageErrorBoundary>
-                <QuickCheckInCard />
+                <div data-tour="checkin-quick">
+                  <QuickCheckInCard />
+                </div>
               </PageErrorBoundary>
 
 
@@ -259,7 +261,9 @@ export default function Dashboard() {
                 </PageErrorBoundary>
 
                 <PageErrorBoundary>
-                  <YourPathTodayCard />
+                  <div data-tour="focus-today">
+                    <YourPathTodayCard />
+                  </div>
                 </PageErrorBoundary>
 
               </div>
@@ -348,7 +352,7 @@ function RightNowSection() {
   const total = ((MomentsGrid as any).total as number) - EXCLUDE.length;
   const canToggle = total > 6;
   return (
-    <section>
+    <section data-tour="right-now">
       <SectionHeader
         label="Right now"
         subtitle="It's okay to just tap."

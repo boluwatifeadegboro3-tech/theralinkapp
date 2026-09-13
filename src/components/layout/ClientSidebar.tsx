@@ -15,10 +15,10 @@ import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
 
 const primary = [
-  { to: '/dashboard', icon: Home, key: 'nav.home', fallback: 'Home' },
+  { to: '/dashboard', icon: Home, key: 'nav.home', fallback: 'Home', tourId: 'nav-home' },
   { to: '/history', icon: BookOpen, key: 'nav.reflections', fallback: 'History' },
-  { to: '/progress', icon: BarChart2, key: 'nav.progress', fallback: 'Progress' },
-  { to: '/profile', icon: User, key: 'nav.profile', fallback: 'Profile' },
+  { to: '/progress', icon: BarChart2, key: 'nav.progress', fallback: 'Progress', tourId: 'nav-progress' },
+  { to: '/profile', icon: User, key: 'nav.profile', fallback: 'Profile', tourId: 'nav-profile' },
 ];
 
 const quickAccess = [
@@ -49,11 +49,12 @@ export function ClientSidebar() {
       </NavLink>
 
       <nav className="flex flex-col gap-0.5">
-        {primary.map(({ to, icon: Icon, key, fallback }) => (
+        {primary.map(({ to, icon: Icon, key, fallback, tourId }) => (
           <NavLink
             key={to}
             to={to}
             end={to === '/dashboard'}
+            data-tour={tourId}
             className={({ isActive }) =>
               cn(
                 'flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors',
@@ -96,6 +97,7 @@ export function ClientSidebar() {
 
       <NavLink
         to="/get-help"
+        data-tour="nav-get-help"
         className="mt-auto flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-destructive hover:bg-destructive/10 transition-colors"
       >
         <AlertTriangle className="h-4 w-4 shrink-0" strokeWidth={1.75} />

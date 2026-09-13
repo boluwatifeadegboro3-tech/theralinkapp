@@ -1,7 +1,8 @@
 import { lazy, Suspense, useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createBrowserRouter, RouterProvider, Outlet, Navigate } from "react-router-dom";
+import { createBrowserRouter, RouterProvider, Outlet, Navigate, useLocation } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
 import { SplashScreen } from "@/components/SplashScreen";
@@ -136,9 +137,12 @@ const queryClient = new QueryClient({
 // Neutral cream surface for in-app route transitions — prevents the
 // full Theralink splash from flashing on every lazy navigation. The
 // initial-load splash (inline HTML in index.html) is the only branded loader.
+// Fades in on a short delay rather than popping in instantly, so a route
+// whose chunk is already warm never shows it at all, and one that genuinely
+// has to wait doesn't look like a broken blank frame appearing out of nowhere.
 const PageLoader = () => (
   <div
-    className="route-frame"
+    className="route-frame tl-page-loader"
     style={{ backgroundColor: "hsl(var(--cream))", overflow: "hidden" }}
     aria-hidden="true"
   />
@@ -168,11 +172,28 @@ const useIdlePrefetch = () => {
 };
 
 const RouteTransition = () => {
+  const location = useLocation();
+  const reduceMotion = useReducedMotion();
   return (
     <div className="route-frame relative z-10">
       <Suspense fallback={<PageLoader />}>
         <NavigationTracker />
-        <Outlet />
+        {/* Keyed by pathname and reset per route: an error in one page's
+            render never takes the rest of the app (auth, query cache, the
+            router itself) down with it — navigating away and back retries. */}
+        <ErrorBoundary key={location.pathname}>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={location.pathname}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduceMotion ? 0 : 0.16, ease: "easeOut" }}
+            >
+              <Outlet />
+            </motion.div>
+          </AnimatePresence>
+        </ErrorBoundary>
       </Suspense>
     </div>
   );
@@ -328,7 +349,11 @@ const App = () => (
   <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
       <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
-        <RouterProvider router={router} />
+        {/* v7_startTransition: wraps route-state updates in React.startTransition
+            so an already-rendered page stays on screen (instead of snapping to
+            the Suspense fallback) while the next route's chunk resolves — most
+            navigations then read as a smooth crossfade rather than a blank flash. */}
+        <RouterProvider router={router} future={{ v7_startTransition: true }} />
       </ThemeProvider>
     </QueryClientProvider>
   </ErrorBoundary>
