@@ -93,7 +93,17 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
 
 
 
+  // A pending debounce must never be lost by leaving the screen.
+  const pendingRef = useRef<{ next: Set<string>; customs: string[] } | null>(null);
+  useEffect(() => () => {
+    if (saveTimer.current) {
+      window.clearTimeout(saveTimer.current);
+      if (pendingRef.current) void persist(pendingRef.current.next, pendingRef.current.customs);
+    }
+  }, [persist]);
+
   const scheduleSave = useCallback((next: Set<string>, customs: string[]) => {
+    pendingRef.current = { next, customs };
     if (saveTimer.current) window.clearTimeout(saveTimer.current);
     saveTimer.current = window.setTimeout(() => persist(next, customs), 400);
   }, [persist]);
