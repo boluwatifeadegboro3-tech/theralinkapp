@@ -11,11 +11,9 @@ import { useToast } from '@/hooks/use-toast';
 import { AppTour } from '@/components/onboarding/AppTour';
 import {
   TherapistLayout,
-  TherapistStatsGrid,
   SubscriptionStatusBanner,
   AddClientDialog,
   CreateAssignmentDialog,
-  ClientListTable,
   ClientsTab,
   CaseloadHealth,
   TherapistTaskManager,
@@ -756,7 +754,6 @@ export default function Therapist() {
               onPrepClientSelect={handleSessionPrepClientSelect}
               onGenerateSessionPrep={handleGenerateSessionPrep}
             />
-            <AddClientDialog open={inviteOpen} onOpenChange={setInviteOpen} onAdd={handleAddClient} isInviting={inviting} />
           </div>
         );
 

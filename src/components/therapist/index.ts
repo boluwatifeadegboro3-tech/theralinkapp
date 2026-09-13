@@ -14,7 +14,6 @@ export { TherapistSidebar } from './TherapistSidebar';
 export { TherapistLayout } from './TherapistLayout';
 
 // Dashboard components
-export { TherapistStatsGrid } from './TherapistStatsGrid';
 export { SubscriptionStatusBanner } from './SubscriptionStatusBanner';
 export { AddClientDialog } from './AddClientDialog';
 export { CreateAssignmentDialog } from './CreateAssignmentDialog';
@@ -31,7 +30,6 @@ export { ProposeSessionDialog } from './ProposeSessionDialog';
 export { SessionSlotPicker } from './SessionSlotPicker';
 export { ClientTriageList } from './ClientTriageList';
 export { ClientPatternDetection } from './ClientPatternDetection';
-export { ClientListTable } from './ClientListTable';
 export { CaseloadHealth } from './CaseloadHealth';
 
 // New command center components

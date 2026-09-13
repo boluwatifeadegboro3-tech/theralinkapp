@@ -11,7 +11,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
 import { useToast } from '@/hooks/use-toast';
-import { PreSessionDigest } from './PreSessionDigest';
 import type { Client } from './types';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
 import { ClientOverviewInsights } from './ClientOverviewInsights';
