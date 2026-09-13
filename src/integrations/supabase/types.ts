@@ -3839,7 +3839,10 @@ export type Database = {
           created_at: string | null
           id: string
           reason: string
+          resolution_notes: string | null
           resolved: boolean | null
+          resolved_at: string | null
+          resolved_by: string | null
           user_id: string
         }
         Insert: {
@@ -3847,7 +3850,10 @@ export type Database = {
           created_at?: string | null
           id?: string
           reason: string
+          resolution_notes?: string | null
           resolved?: boolean | null
+          resolved_at?: string | null
+          resolved_by?: string | null
           user_id: string
         }
         Update: {
@@ -3855,7 +3861,10 @@ export type Database = {
           created_at?: string | null
           id?: string
           reason?: string
+          resolution_notes?: string | null
           resolved?: boolean | null
+          resolved_at?: string | null
+          resolved_by?: string | null
           user_id?: string
         }
         Relationships: [
@@ -6837,12 +6846,23 @@ export type Database = {
         Returns: Json
       }
       accept_invite_token: { Args: { p_token: string }; Returns: string }
+      accept_session_slot_proposal: {
+        Args: { p_proposal_id: string; p_slot_index: number }
+        Returns: string
+      }
       account_exists_for_email: { Args: { _email: string }; Returns: boolean }
       admin_set_user_moderation: {
         Args: {
           p_action: string
           p_duration_hours?: number
           p_reason?: string
+          p_user_id: string
+        }
+        Returns: undefined
+      }
+      admin_set_user_role: {
+        Args: {
+          p_role: Database["public"]["Enums"]["app_role"]
           p_user_id: string
         }
         Returns: undefined
@@ -7304,9 +7324,14 @@ export type Database = {
           nickname: string
         }[]
       }
+      moderator_add_strike: { Args: { p_user_id: string }; Returns: number }
       moderator_can_view_profile: {
         Args: { _moderator_id: string; _profile_id: string }
         Returns: boolean
+      }
+      moderator_resolve_risk_flag: {
+        Args: { p_flag_id: string; p_notes?: string }
+        Returns: undefined
       }
       move_to_dlq: {
         Args: {
