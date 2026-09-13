@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { Shield, ArrowLeft, Download } from 'lucide-react';
+import { Shield, Download } from 'lucide-react';
+import { BackToHomeLink } from '@/components/layout/BackToHomeLink';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -131,9 +131,7 @@ export default function SafeguardingPolicy() {
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-8 max-w-3xl">
         <div className="mb-6 flex items-center justify-between">
-          <Button variant="ghost" size="sm" asChild>
-            <Link to="/"><ArrowLeft className="h-4 w-4 mr-1" />Back to Home</Link>
-          </Button>
+          <BackToHomeLink />
           <Button variant="outline" size="sm" onClick={generatePDF}>
             <Download className="h-4 w-4 mr-1" />Download PDF
           </Button>

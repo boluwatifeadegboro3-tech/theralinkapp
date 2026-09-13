@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Sparkles } from 'lucide-react';
-import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -79,13 +79,7 @@ export default function Insights() {
       className="min-h-screen pb-28 md:pb-0"
       style={{ background: BG, color: INK, fontFamily: "'Outfit', sans-serif" }}
     >
-      <header
-        className="sticky top-0 z-10 backdrop-blur-sm border-b px-4 py-3 flex items-center gap-3"
-        style={{ background: 'rgba(250,248,243,0.92)', borderColor: '#ece9e0' }}
-      >
-        <SmartBackButton label="" size="icon" ariaLabel="Back" />
-        <h1 className="font-semibold text-lg flex-1" style={{ color: INK }}>Your insights</h1>
-      </header>
+      <PageHeader title="Your insights" />
 
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
         <div className="w-full max-w-2xl mx-auto space-y-5">

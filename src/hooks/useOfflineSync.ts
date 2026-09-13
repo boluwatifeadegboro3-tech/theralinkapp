@@ -183,8 +183,6 @@ export function useOfflineSync() {
       if (checkIns) {
         await cacheCheckIns(checkIns);
       }
-
-      console.log('Offline data prefetched successfully');
     } catch (err) {
       console.error('Failed to prefetch offline data:', err);
     }

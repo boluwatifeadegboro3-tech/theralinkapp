@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
 import { ArrowDownRight, ArrowUpRight, Minus, Lock, Sparkles, ChevronDown, Lightbulb, Target, LifeBuoy, NotebookPen, Eye, ThumbsUp } from 'lucide-react';
-import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -221,13 +221,7 @@ export default function Growth() {
       className="min-h-screen pb-28 md:pb-0"
       style={{ background: BG, color: INK, fontFamily: "'Outfit', sans-serif" }}
     >
-      <header
-        className="sticky top-0 z-10 backdrop-blur-sm border-b px-4 py-3 flex items-center gap-3"
-        style={{ background: 'rgba(250,248,243,0.92)', borderColor: '#ece9e0' }}
-      >
-        <SmartBackButton label="" size="icon" ariaLabel="Back" />
-        <h1 className="font-semibold text-lg flex-1" style={{ color: INK }}>{t('progress.header')}</h1>
-      </header>
+      <PageHeader title={t('progress.header')} />
 
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
         <div className="w-full max-w-2xl mx-auto space-y-6">

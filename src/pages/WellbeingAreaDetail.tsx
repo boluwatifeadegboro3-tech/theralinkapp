@@ -4,7 +4,7 @@ import { useParams, Navigate } from 'react-router-dom';
 import { format, parseISO } from 'date-fns';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { ChevronDown } from 'lucide-react';
-import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { TimeframeTabs } from '@/components/progress/wellbeing/TimeframeTabs';
@@ -56,13 +56,7 @@ export default function WellbeingAreaDetail() {
 
   return (
     <div className="min-h-screen pb-28 md:pb-0" style={{ background: BG, color: INK, fontFamily: "'Outfit', sans-serif" }}>
-      <header
-        className="sticky top-0 z-10 backdrop-blur-sm border-b px-4 py-3 flex items-center gap-3"
-        style={{ background: 'rgba(250,248,243,0.92)', borderColor: '#ece9e0' }}
-      >
-        <SmartBackButton label="" size="icon" ariaLabel="Back" />
-        <h1 className="font-semibold text-lg flex-1">{meta?.label}</h1>
-      </header>
+      <PageHeader title={meta?.label} />
 
       <main className="w-full max-w-2xl mx-auto px-4 py-6 space-y-5">
         <p className="text-[13.5px] leading-snug" style={{ color: INK_SOFT }}>{meta?.meaning}</p>

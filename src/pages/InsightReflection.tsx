@@ -8,6 +8,7 @@ import { fireMilestone } from '@/lib/milestones';
 import { fireActivation } from '@/lib/activationAnalytics';
 import { toast } from '@/hooks/use-toast';
 import type { TheralinkNotice } from '@/hooks/useTheralinkNotices';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 /**
  * Contextual reflection page opened from a Theralink notice card.
@@ -99,6 +100,7 @@ function questionsFor(notice: TheralinkNotice | null): { why: string; questions:
 
 export default function InsightReflection() {
   const navigate = useNavigate();
+  const { goBack } = useSmartBack('/dashboard');
   const { user } = useAuth();
   const { noticeKey } = useParams<{ noticeKey: string }>();
   const location = useLocation();
@@ -299,7 +301,7 @@ export default function InsightReflection() {
       <div style={{ maxWidth: 640, margin: '0 auto' }}>
         <button
           type="button"
-          onClick={() => navigate(-1)}
+          onClick={() => goBack()}
           aria-label="Back"
           style={{
             background: 'none',
@@ -435,7 +437,7 @@ export default function InsightReflection() {
         <div style={{ marginTop: 24, display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
           <button
             type="button"
-            onClick={() => navigate(-1)}
+            onClick={() => goBack()}
             style={{
               background: 'none',
               border: 'none',
