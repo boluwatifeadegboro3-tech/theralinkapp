@@ -174,7 +174,6 @@ export default function History() {
   // there may be further-back rows in the database that still match it.
   const hasMore = filtered.length > visibleCount || hasMoreInDb;
 
-  const isCheckinRow = (r: Row) => r.entry_type !== 'journal';
 
   if (authLoading) {
     return <div className="route-frame" style={{ background: CREAM }} aria-hidden />;
