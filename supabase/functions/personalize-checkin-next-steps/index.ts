@@ -123,9 +123,14 @@ Rules for ADDED real-life steps:
 - A real-life step has: "id": "real_<short_slug>", "when": "Right now" | "Today" | "Tonight", "tool": "real_life", "route": "", "cta": "Mark as done".
 - If feeling_state is "okay", steps should MAINTAIN their wellbeing (protect the routine, savour what worked, rest), not fix problems.
 - Respect local_hour. Do not suggest daylight, waking, going outside alone, contacting someone who may be asleep, exercise, caffeine, or errands at an unsuitable hour. Use an immediate indoor alternative when needed.
-${isAlternativeRound ? `- The user already tried these step ids and feels the same or worse: ${excludeIds.join(", ")}. Do NOT return any of them. Generate 3-5 FRESH, meaningfully different ideas (mix real-life and in-app). Always include one in-app step with id "talk_to_thera", tool "thera", route "/thera", cta "Open Thera", when "When you are ready".` : ""}
-- "theme" may be rewritten in under 6 words.
-- Return strictly valid JSON, no markdown, no commentary.`;
+
+Rules for ADDED Theralink steps:
+- You also receive "theralink_catalogue": every place inside Theralink you may send them, each with a "key", what it is "for", its "kind" and rough "minutes".
+- You may add up to 2 steps from that catalogue when one genuinely fits a concern that the given steps do not already cover well.
+- Such a step has: "id": "app_<key>", "catalog_key": the key copied exactly, "when": "Right now" | "Today" | "Tonight" | "When you are ready", plus your own "title" and "detail". Never write your own route.
+- Only offer a "track" kind for something the person keeps returning to, never as a fix for this moment. Prefer short kinds when they are in distress right now.
+${isAlternativeRound ? `- The user already tried these step ids and feels the same or worse: ${excludeIds.join(", ")}. Do NOT return any of them. Generate 3-5 FRESH, meaningfully different ideas (mix real-life, catalogue and in-app). Always include one in-app step with id "talk_to_thera", tool "thera", route "/thera", cta "Open Thera", when "When you are ready".` : ""}
+
 
     const userPayload = {
       theme,
