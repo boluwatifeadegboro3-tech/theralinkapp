@@ -7,7 +7,8 @@ import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
 /**
  * MomentsGrid — the new spine of the between sessions experience.
  *
- * Six clinically-distinct acute states. One tap, immediate tool. Zero friction.
+ * Distinct acute states, each with its own dedicated screen, palette and
+ * tools (see src/pages/moments/). One tap, immediate tool. Zero friction.
  *
  * Adaptive: the user's `onboarding_goals` (focus areas) re-order the grid so
  * the moment most relevant to what they're actually working on shows first,
@@ -33,7 +34,6 @@ const MOMENTS: Moment[] = [
   { id: 'far-away', icon: Wind, label: 'I feel far away', to: '/moments/faraway', focusAffinity: ['not_feeling_like_myself', 'sexuality_or_gender', 'lost_about_direction'] },
   { id: 'angry', icon: Flame, label: "I'm angry", to: '/moments/anger', focusAffinity: ['anger_dont_know', 'conflict_with_family', 'toxic_workplace'] },
   { id: 'grieving', icon: HeartCrack, label: "I'm grieving", to: '/moments/grief', focusAffinity: ['grieving_someone', 'pregnancy_loss', 'parent_ageing_or_dying', 'breakup_or_divorce'] },
-  // Each of these now has its own dedicated screen, palette and tools.
   { id: 'anxious', icon: HeartPulse, label: "I'm feeling anxious", to: '/moments/anxious', focusAffinity: ['mind_wont_switch_off'] },
   { id: 'overthinking', icon: Brain, label: "I'm overthinking", to: '/moments/overthinking', focusAffinity: ['mind_wont_switch_off'] },
   { id: 'cant-sleep', icon: MoonStar, label: "I can't sleep", to: '/moments/cant-sleep', focusAffinity: ['everything_heavier'], nightFirst: true },
