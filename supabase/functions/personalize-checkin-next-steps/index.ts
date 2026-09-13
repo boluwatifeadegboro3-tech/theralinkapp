@@ -6,6 +6,13 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import {
+  THERALINK_DESTINATIONS,
+  DESTINATIONS_BY_KEY,
+  catalogueForPrompt,
+  isKnownRoute,
+} from "../_shared/theralinkDestinations.ts";
+
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -14,25 +21,13 @@ const corsHeaders = {
 
 const WATCHDOG_MS = 9000;
 
-// Routes the AI may point an in-app step at. Anything else is discarded.
-const ALLOWED_ROUTES: Record<string, string> = {
-  breathe: "/emergency-calm?start=breathing",
-  ground: "/moments/ground",
-  spiralling: "/moments/spiralling",
-  overthinking: "/moments/overthinking",
-  grief: "/moments/grief",
-  faraway: "/moments/faraway",
-  panicky: "/moments/panicky",
-  anxious: "/moments/anxious",
-  numb: "/moments/numb",
-  lonely: "/moments/lonely",
-  cold_reset: "/tools/cold-reset",
-  tipp: "/tools/tipp",
-  journal: "/journal/new",
-  evening_ritual: "/ritual/evening",
-  thera: "/thera",
-  tools: "/tools",
-};
+// Routes the AI may point an in-app step at come from one shared catalogue
+// (toolkit tools, skills, guided tracks, library reads and core surfaces).
+// Anything not in it is discarded, so a suggestion can never lead nowhere.
+const ALLOWED_ROUTES: Record<string, string> = Object.fromEntries(
+  THERALINK_DESTINATIONS.map((d) => [d.key, d.route]),
+);
+
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
@@ -98,6 +93,11 @@ serve(async (req) => {
           }))
       : [];
     const localHour = Number.isFinite(Number(body?.local_hour)) ? Math.max(0, Math.min(23, Number(body.local_hour))) : null;
+    // Guided tracks are weeks of work, so they are only offered when the theme
+    // keeps coming back — the client decides that from recurring themes.
+    const trackEligible = body?.track_eligible === true;
+    const catalogue = catalogueForPrompt({ allowTrack: trackEligible });
+
 
     const sys = `You are Theralink, a calm clinical voice writing next-step cards a user sees right after their check in.
 You will receive a JSON object with:
@@ -123,9 +123,16 @@ Rules for ADDED real-life steps:
 - A real-life step has: "id": "real_<short_slug>", "when": "Right now" | "Today" | "Tonight", "tool": "real_life", "route": "", "cta": "Mark as done".
 - If feeling_state is "okay", steps should MAINTAIN their wellbeing (protect the routine, savour what worked, rest), not fix problems.
 - Respect local_hour. Do not suggest daylight, waking, going outside alone, contacting someone who may be asleep, exercise, caffeine, or errands at an unsuitable hour. Use an immediate indoor alternative when needed.
-${isAlternativeRound ? `- The user already tried these step ids and feels the same or worse: ${excludeIds.join(", ")}. Do NOT return any of them. Generate 3-5 FRESH, meaningfully different ideas (mix real-life and in-app). Always include one in-app step with id "talk_to_thera", tool "thera", route "/thera", cta "Open Thera", when "When you are ready".` : ""}
+
+Rules for ADDED Theralink steps:
+- You also receive "theralink_catalogue": every place inside Theralink you may send them, each with a "key", what it is "for", its "kind" and rough "minutes".
+- You may add up to 2 steps from that catalogue when one genuinely fits a concern that the given steps do not already cover well.
+- Such a step has: "id": "app_<key>", "catalog_key": the key copied exactly, "when": "Right now" | "Today" | "Tonight" | "When you are ready", plus your own "title" and "detail". Never write your own route.
+- Only offer a "track" kind for something the person keeps returning to, never as a fix for this moment. Prefer short kinds when they are in distress right now.
+${isAlternativeRound ? `- The user already tried these step ids and feels the same or worse: ${excludeIds.join(", ")}. Do NOT return any of them. Generate 3-5 FRESH, meaningfully different ideas (mix real-life, catalogue and in-app). Always include one in-app step with id "talk_to_thera", tool "thera", route "/thera", cta "Open Thera", when "When you are ready".` : ""}
 - "theme" may be rewritten in under 6 words.
 - Return strictly valid JSON, no markdown, no commentary.`;
+
 
     const userPayload = {
       theme,
@@ -134,6 +141,8 @@ ${isAlternativeRound ? `- The user already tried these step ids and feels the sa
       exclude_ids: excludeIds,
       local_hour: localHour,
       concerns: concernList,
+      theralink_catalogue: catalogue,
+
       signals: { openingText, oneSentence, moodWords, bodyZones, moodInt, stressInt, recentHelpful, recentUnhelpful, recurringMoodWords },
     };
 
@@ -188,12 +197,31 @@ ${isAlternativeRound ? `- The user already tried these step ids and feels the sa
           concern: typeof s.concern === "string" ? s.concern.slice(0, 60) : undefined,
         };
       }
+      // Catalogue step: the key decides the route, never the model.
+      const key = typeof s.catalog_key === "string" ? s.catalog_key : "";
+      const dest = key ? DESTINATIONS_BY_KEY[key] : undefined;
+      if (dest) {
+        if (dest.kind === "track" && !trackEligible) return null;
+        if (!s.title || !s.detail) return null;
+        return {
+          id: String(s.id ?? `app_${dest.key}`),
+          when: ["Right now", "Today", "Tonight", "When you are ready"].includes(s.when) ? s.when : "When you are ready",
+          title: String(s.title).slice(0, 80),
+          detail: String(s.detail).slice(0, 200),
+          cta: dest.kind === "read" ? "Open" : "Start",
+          route: dest.route,
+          tool: dest.key,
+          durationMin: dest.durationMin,
+          concern: typeof s.concern === "string" ? s.concern.slice(0, 60) : undefined,
+        };
+      }
       // In-app step: route must be allowed.
       const route = typeof s.route === "string" ? s.route : "";
-      const allowed = route === "" || Object.values(ALLOWED_ROUTES).includes(route) || route.startsWith("/moments/") || route.startsWith("/tools/");
+      const allowed = route === "" || isKnownRoute(route);
       if (!allowed) return null;
       return s;
     };
+
 
     if (isAlternativeRound) {
       // Return a fresh set: only sanitized steps that were not tried before.

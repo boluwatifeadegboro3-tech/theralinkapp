@@ -9,6 +9,8 @@ import { requireAiConsent } from "../_shared/ai-consent.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildTonePrompt } from "../_shared/tone.ts";
 import { keywordRisk } from "../_shared/risk-keywords.ts";
+import { THERALINK_DESTINATIONS, isKnownRoute } from "../_shared/theralinkDestinations.ts";
+
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -701,13 +703,17 @@ Theralink candidates: ${JSON.stringify(args.candidates)}`;
       if (!title || !body) continue;
       const id = typeof raw?.action_id === "string" && byId.has(raw.action_id) ? raw.action_id : null;
       const known = id ? byId.get(id)! : null;
-      const route = typeof raw?.route === "string" && raw.route.startsWith("/")
-        ? raw.route
-        : known?.route ?? null;
+      const rawRoute = typeof raw?.route === "string" && raw.route.startsWith("/") ? raw.route : null;
+      const candidateRoute = rawRoute && isKnownRoute(rawRoute) ? rawRoute : null;
+      const route = candidateRoute ?? known?.route ?? null;
+      // Shared-catalogue candidates are not library rows, so their id must not
+      // be written to the action_id foreign key.
+      const isLibraryId = !!id && /^[0-9a-f-]{36}$/i.test(id);
+
       out.push({
         title: title.slice(0, 90),
         body: body.slice(0, 240),
-        action_id: id,
+        action_id: isLibraryId ? id : null,
         route,
         category: known?.category ?? (typeof raw?.category === "string" ? raw.category.slice(0, 40) : null),
         concern: typeof raw?.concern === "string" && raw.concern.trim() ? raw.concern.trim().slice(0, 60) : null,
@@ -1085,7 +1091,21 @@ Deno.serve(async (req) => {
       ).values(),
     )
       .slice(0, 60)
-      .map((a) => ({ id: a.id, title: a.title, body: a.body, category: a.category, route: a.route }));
+      .map((a) => ({ id: a.id, title: a.title, body: a.body, category: a.category, route: a.route }))
+      // The same shared catalogue the check-in recommends from, so Today's
+      // Focus and the check-in steps point at one set of destinations.
+      .concat(
+        THERALINK_DESTINATIONS
+          .filter((d) => (d.kind === "track" ? carrying.length > 0 : true))
+          .map((d) => ({
+            id: `tl_${d.key}`,
+            title: d.label,
+            body: `For ${d.purpose}.${d.durationMin ? ` About ${d.durationMin} minutes.` : ""}`,
+            category: d.kind,
+            route: d.route,
+          })),
+      );
+
 
     const feelingSameOrWorse =
       (mood !== null && mood <= 5) ||

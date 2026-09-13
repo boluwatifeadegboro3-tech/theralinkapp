@@ -474,13 +474,20 @@ export default function CheckInFlow() {
     return { id: data?.id ?? null, plan: initialPlan, analysis: currentAnalysis, recentHelpful, recentUnhelpful, recurringMoodWords };
   };
 
+  // Whether a theme keeps coming back, so later rounds can keep offering
+  // guided tracks without refetching the history signals.
+  const trackEligibleRef = useRef(false);
+
   const personalizePlan = async (
+
     rowId: string | null,
     plan: NextStepsPlan,
     currentAnalysis: CheckInAnalysis,
     history?: { recentHelpful: string[]; recentUnhelpful: string[]; recurringMoodWords: string[] },
   ) => {
+    trackEligibleRef.current = (history?.recurringMoodWords?.length ?? 0) > 0;
     setPlanPersonalizing(true);
+
     try {
       const { data, error } = await supabase.functions.invoke('personalize-checkin-next-steps', {
         body: {
@@ -489,6 +496,10 @@ export default function CheckInFlow() {
           feeling_state: distressed ? 'struggling' : 'okay',
           concerns: aiConcerns,
           local_hour: new Date().getHours(),
+          // Guided tracks are weeks of work, so only offer them when a theme
+          // keeps coming back across recent check-ins.
+          track_eligible: (history?.recurringMoodWords?.length ?? 0) > 0,
+
           signals: {
             openingText: transcriptText,
             oneSentence: laterAnswers,
@@ -530,6 +541,8 @@ export default function CheckInFlow() {
           feeling_state: mode === 'alternatives' ? 'struggling' : (distressed ? 'struggling' : 'okay'),
           concerns: aiConcerns,
           local_hour: new Date().getHours(),
+          track_eligible: trackEligibleRef.current,
+
           signals: {
             openingText: transcriptText,
             oneSentence: laterAnswers,
