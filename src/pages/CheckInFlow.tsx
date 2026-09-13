@@ -147,6 +147,13 @@ export default function CheckInFlow() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id, resumeId, entryId]);
 
+  // Decided once, when the quick questions first appear.
+  useEffect(() => {
+    if (phase !== 'scale') return;
+    setAskSleep((prev) => prev || (sleep === null && !sleepLoggedToday));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase]);
+
   // --- Result state -------------------------------------------------------
   const [reflection, setReflection] = useState<string>('');
   const [reflectionLoading, setReflectionLoading] = useState(false);
