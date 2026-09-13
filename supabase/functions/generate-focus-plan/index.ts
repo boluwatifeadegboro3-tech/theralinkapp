@@ -9,6 +9,8 @@ import { requireAiConsent } from "../_shared/ai-consent.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
 import { buildTonePrompt } from "../_shared/tone.ts";
 import { keywordRisk } from "../_shared/risk-keywords.ts";
+import { THERALINK_DESTINATIONS, isKnownRoute } from "../_shared/theralinkDestinations.ts";
+
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
