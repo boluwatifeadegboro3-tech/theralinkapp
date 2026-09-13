@@ -474,7 +474,12 @@ export default function CheckInFlow() {
     return { id: data?.id ?? null, plan: initialPlan, analysis: currentAnalysis, recentHelpful, recentUnhelpful, recurringMoodWords };
   };
 
+  // Whether a theme keeps coming back, so later rounds can keep offering
+  // guided tracks without refetching the history signals.
+  const trackEligibleRef = useRef(false);
+
   const personalizePlan = async (
+
     rowId: string | null,
     plan: NextStepsPlan,
     currentAnalysis: CheckInAnalysis,
