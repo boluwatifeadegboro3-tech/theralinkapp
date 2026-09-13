@@ -64,6 +64,14 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
         </p>
       )}
 
+      {progressLine && (
+        <p className="text-[13.5px]" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
+          {progressLine}
+        </p>
+      )}
+
+
+
       {noticed && noticed.length > 0 && (
         <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: WHITE }}>
           <p className="eyebrow mb-3" style={{ color: FOREST }}>{t('checkInFlow.result.whatWeNoticed')}</p>
