@@ -856,7 +856,15 @@ export default function CheckInFlow() {
         const combined = analyzeCheckInText([openingAnswer, allMoods.join(' ')].filter(Boolean).join(' '));
         const d = distressSignal(allMoods, analysis ?? combined);
         const s = needsSentenceStep(d, analysis ?? combined, openingAnswer);
-        nextPath = buildPath({ distressed: d, sentence: s, stress, wellbeing });
+        nextPath = buildPath({
+          distressed: d,
+          sentence: s,
+          stress,
+          wellbeing,
+          tension: tensionSignal || (analysis ?? combined).bodyZones.length > 0,
+          // Never drop the step the person is standing on.
+          moodsKnown: stepIdx !== 1 && prefillTags.length > 0 && moods.length > 0,
+        });
         setFlowPath(nextPath);
       }
       if (stepIdx === 6) {
