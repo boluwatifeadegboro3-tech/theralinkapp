@@ -23,7 +23,7 @@ export function CredentialReverificationBanner() {
     (supabase as any)
       .from('therapist_credentials')
       .select('status, reverification_requested_at')
-      .eq('therapist_id', user.id)
+      .eq('therapist_user_id', user.id)
       .maybeSingle()
       .then(({ data }: { data: any }) => {
         if (cancelled || !data) return;

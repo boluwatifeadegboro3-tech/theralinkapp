@@ -142,11 +142,11 @@ Deno.serve(async (req) => {
       admin.from("profiles").select("life_experiences, custom_focus_areas, pronouns, tone_preferences").eq("id", user.id).maybeSingle(),
       admin.from("check_ins").select("mood_int, feeling_tags, reflection_text, created_at")
         .eq("user_id", user.id).order("created_at", { ascending: false }).limit(1).maybeSingle(),
-      admin.from("daily_focus").select("theme, custom_text").eq("user_id", user.id)
+      admin.from("daily_focus").select("category, prompt").eq("user_id", user.id)
         .order("focus_date", { ascending: false }).limit(1).maybeSingle(),
-      admin.from("wellbeing_dimensions").select("dimension, direction, score, updated_at")
+      admin.from("wellbeing_dimensions").select("dimension, direction, status_score, updated_at")
         .eq("user_id", user.id).order("updated_at", { ascending: false }).limit(10),
-      admin.from("user_intelligence_profile").select("dominant_themes, current_struggle")
+      admin.from("user_intelligence_profile").select("dominant_tags_30d")
         .eq("user_id", user.id).maybeSingle(),
     ]);
 
@@ -161,11 +161,13 @@ Deno.serve(async (req) => {
     const mood: number | null = typeof checkin?.mood_int === "number" ? checkin.mood_int : null;
     const feelingTags: string[] = Array.isArray(checkin?.feeling_tags) ? checkin.feeling_tags : [];
     const recentReflection: string | null = typeof checkin?.reflection_text === "string" ? checkin.reflection_text : null;
-    const focusTheme: string | null = focus?.theme ?? null;
-    const customText: string | null = focus?.custom_text ?? null;
+    const focusTheme: string | null = focus?.category ?? null;
+    const customText: string | null = focus?.prompt ?? null;
 
     const worseningDim = dims.find((d) => d?.direction === "worsening")?.dimension ?? null;
-    const dominantThemes: string[] = Array.isArray(intel?.dominant_themes) ? intel.dominant_themes : [];
+    const dominantThemes: string[] = Array.isArray(intel?.dominant_tags_30d)
+      ? intel.dominant_tags_30d.map((t: any) => t?.tag).filter((t: unknown): t is string => typeof t === "string")
+      : [];
 
     const ctx = {
       carrying,

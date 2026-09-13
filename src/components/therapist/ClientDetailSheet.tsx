@@ -56,7 +56,7 @@ interface SessionNote {
 
 interface VideoSession {
   id: string;
-  scheduled_at: string;
+  scheduled_for: string;
   status: string;
 }
 
@@ -127,11 +127,11 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
           .limit(3),
         (supabase as any)
           .from('therapist_client_video_sessions')
-          .select('id, scheduled_at, status')
+          .select('id, scheduled_for, status')
           .eq('therapist_client_id', client.therapistClientId)
           .eq('status', 'scheduled')
-          .gte('scheduled_at', new Date().toISOString())
-          .order('scheduled_at', { ascending: true })
+          .gte('scheduled_for', new Date().toISOString())
+          .order('scheduled_for', { ascending: true })
           .limit(1),
         supabase.rpc('get_client_risk_flags_for_therapist', {
           p_therapist_id: user.id,
@@ -285,7 +285,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
                     <div>
                       <p className="text-xs font-medium text-foreground">{t('workspace.sessions.upcoming')}</p>
                       <p className="text-sm text-muted-foreground">
-                        {format(new Date(nextSession.scheduled_at), 'MMM d, yyyy · h:mm a')}
+                        {format(new Date(nextSession.scheduled_for), 'MMM d, yyyy · h:mm a')}
                       </p>
                     </div>
                   </CardContent>

@@ -57,7 +57,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [allAssignments, setAllAssignments] = useState<Assignment[]>([]);
   const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
-  const [nextSession, setNextSession] = useState<{ scheduled_at: string } | null>(null);
+  const [nextSession, setNextSession] = useState<{ scheduled_for: string } | null>(null);
   const [loading, setLoading] = useState(true);
   const [markingFlagId, setMarkingFlagId] = useState<string | null>(null);
   const [focusAreas, setFocusAreas] = useState<string[]>([]);
@@ -96,11 +96,11 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
 
       const sessionsPromise = (supabase as any)
         .from('therapist_client_video_sessions')
-        .select('id, scheduled_at, status')
+        .select('id, scheduled_for, status')
         .eq('therapist_client_id', client.therapistClientId)
         .eq('status', 'scheduled')
-        .gte('scheduled_at', new Date().toISOString())
-        .order('scheduled_at', { ascending: true })
+        .gte('scheduled_for', new Date().toISOString())
+        .order('scheduled_for', { ascending: true })
         .limit(1);
 
       const flagsPromise = isExternal
@@ -184,7 +184,7 @@ export function ClientDetailOverview({ client }: ClientDetailOverviewProps) {
             <div>
               <p className="text-xs font-medium text-foreground">Next Session</p>
               <p className="text-sm text-muted-foreground">
-                {format(new Date(nextSession.scheduled_at), 'MMM d, yyyy · h:mm a')}
+                {format(new Date(nextSession.scheduled_for), 'MMM d, yyyy · h:mm a')}
               </p>
             </div>
           </CardContent>

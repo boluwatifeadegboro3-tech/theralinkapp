@@ -161,7 +161,7 @@ export function useDailyPlan() {
           .order('created_at', { ascending: false })
           .limit(1),
         sb.from('spiral_sessions')
-          .select('id,resolved_at,created_at')
+          .select('id,completed_at,created_at')
           .eq('user_id', user.id)
           .gte('created_at', since24h)
           .order('created_at', { ascending: false })
@@ -181,7 +181,7 @@ export function useDailyPlan() {
       const highStress = latest && typeof latest.stress_int === 'number' && latest.stress_int >= 8;
 
       const spiral = spiralRes?.data?.[0];
-      const unresolvedSpiral = spiral && !spiral.resolved_at;
+      const unresolvedSpiral = spiral && !spiral.completed_at;
 
       const pathRow = pathRes?.data?.[0];
       const ed = (pathRow?.entry_data ?? {}) as any;
@@ -243,7 +243,7 @@ export function useDailyPlan() {
           .order('created_at', { ascending: false })
           .limit(30),
         sb.from('spiral_sessions')
-          .select('id,resolved_at')
+          .select('id,completed_at')
           .eq('user_id', user.id)
           .gte('created_at', since24h)
           .limit(1),
@@ -262,7 +262,7 @@ export function useDailyPlan() {
         }
       }
       const recentTags = [...tagFreq.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k);
-      const recentSpiral = (spiralRes?.data ?? []).some((s: any) => !s.resolved_at);
+      const recentSpiral = (spiralRes?.data ?? []).some((s: any) => !s.completed_at);
       const focusAreas = (focusRes?.data ?? []).map((f: any) => String(f.focus_area_id || ''));
 
       const selection = pickJourney({

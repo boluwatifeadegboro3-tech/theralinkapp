@@ -20,10 +20,10 @@ export interface MoodPoint {
 }
 
 export interface MemoryFact {
-  key: string;
-  value: string;
-  category: string | null;
-  confidence: number | null;
+  subject: string;
+  detail: string | null;
+  kind: string;
+  certainty: string | null;
 }
 
 export interface JournalTheme {
@@ -94,22 +94,22 @@ export async function buildUserContext(
       .maybeSingle(),
     supabase
       .from("check_ins")
-      .select("mood_int, stress_int, sleep_hours, energy_int, feeling_tags, created_at")
+      .select("mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, created_at")
       .eq("user_id", userId)
       .gte("created_at", iso7)
       .order("created_at", { ascending: false })
       .limit(7),
     supabase
       .from("reflections")
-      .select("id, title, created_at, source")
+      .select("id, title, created_at")
       .eq("user_id", userId)
       .order("created_at", { ascending: false })
       .limit(5),
     supabase
       .from("user_memory_facts")
-      .select("key, value, category, confidence")
+      .select("subject, detail, kind, certainty, mention_count")
       .eq("user_id", userId)
-      .order("confidence", { ascending: false })
+      .order("mention_count", { ascending: false })
       .limit(5),
     opts.seedNoticeKey
       ? supabase
@@ -130,8 +130,8 @@ export async function buildUserContext(
     at: c.created_at,
     mood: c.mood_int ?? null,
     stress: c.stress_int ?? null,
-    sleep: c.sleep_hours ?? null,
-    energy: c.energy_int ?? null,
+    sleep: c.sleep_quality_int ?? null,
+    energy: c.energy_level_int ?? null,
     tags: Array.isArray(c.feeling_tags) ? c.feeling_tags : [],
   }));
 
@@ -139,14 +139,14 @@ export async function buildUserContext(
     id: r.id,
     title: r.title ?? null,
     at: r.created_at,
-    source: r.source ?? null,
+    source: null,
   }));
 
   const memory_facts: MemoryFact[] = (memoryRes.data ?? []).map((m: any) => ({
-    key: m.key,
-    value: m.value,
-    category: m.category ?? null,
-    confidence: typeof m.confidence === "number" ? m.confidence : null,
+    subject: m.subject,
+    detail: m.detail ?? null,
+    kind: m.kind,
+    certainty: m.certainty ?? null,
   }));
 
   const origin = (noticeRes as any)?.data ?? null;
@@ -222,7 +222,7 @@ export function renderContextForPrompt(ctx: UserContextPayload): string {
 
   if (ctx.memory_facts.length) {
     lines.push(
-      `Known about them: ${ctx.memory_facts.map((f) => `${f.key}=${f.value}`).join("; ")}.`,
+      `Known about them: ${ctx.memory_facts.map((f) => `${f.subject}=${f.detail ?? f.kind}`).join("; ")}.`,
     );
   }
 

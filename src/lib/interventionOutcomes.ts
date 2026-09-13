@@ -52,7 +52,7 @@ function scoreFor(dimension: string | null, checkin: any): number | null {
   if (!checkin) return null;
   const mood = typeof checkin.mood_int === "number" ? checkin.mood_int : null;
   const stress = typeof checkin.stress_int === "number" ? checkin.stress_int : null;
-  const sleep = typeof checkin.sleep_hours === "number" ? checkin.sleep_hours : null;
+  const sleep = typeof checkin.sleep_quality_int === "number" ? checkin.sleep_quality_int : null;
   switch (dimension) {
     case "stress":
     case "anxiety":
@@ -60,7 +60,8 @@ function scoreFor(dimension: string | null, checkin: any): number | null {
     case "burnout":
       return stress != null ? (10 - stress) * 10 : null;
     case "sleep":
-      return sleep != null ? Math.max(0, 100 - Math.abs(sleep - 7.5) * 15) : null;
+      // sleep_quality_int is a 1-5 rating, not hours — map linearly onto 0-100.
+      return sleep != null ? ((sleep - 1) / 4) * 100 : null;
     case "mood":
     case "emotional_regulation":
     case "self_esteem":
@@ -85,7 +86,7 @@ export async function logInterventionOutcome(interventionKey: string, userId: st
   const [beforeRes, afterRes] = await Promise.all([
     supabase
       .from("check_ins")
-      .select("mood_int, stress_int, sleep_hours, created_at")
+      .select("mood_int, stress_int, sleep_quality_int, created_at")
       .eq("user_id", userId)
       .lt("created_at", anchorTime)
       .order("created_at", { ascending: false })
@@ -93,7 +94,7 @@ export async function logInterventionOutcome(interventionKey: string, userId: st
       .maybeSingle(),
     supabase
       .from("check_ins")
-      .select("mood_int, stress_int, sleep_hours, created_at")
+      .select("mood_int, stress_int, sleep_quality_int, created_at")
       .eq("user_id", userId)
       .gte("created_at", anchorTime)
       .order("created_at", { ascending: false })
