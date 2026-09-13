@@ -22,8 +22,8 @@ interface CheckIn {
   id?: string;
   mood_int: number | null;
   stress_int: number | null;
-  sleep_hours: number | null;
-  energy_int: number | null;
+  sleep_quality_int: number | null;
+  energy_level_int: number | null;
   feeling_tags: string[] | null;
   created_at: string;
 }
@@ -422,7 +422,7 @@ async function aggregate(supabase: any, userId: string, existing: any) {
   const [checkInsRes, profileRes, recsRes, skillRes, reflectionsRes, toolsRes] = await Promise.all([
     supabase
       .from("check_ins")
-      .select("mood_int, stress_int, sleep_hours, energy_int, feeling_tags, created_at")
+      .select("mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, created_at")
       .eq("user_id", userId)
       .gte("created_at", iso30)
       .order("created_at", { ascending: false }),
@@ -438,9 +438,9 @@ async function aggregate(supabase: any, userId: string, existing: any) {
       .gte("created_at", iso14),
     supabase
       .from("skill_practice_log")
-      .select("skill_slug, created_at")
+      .select("skill_id, practiced_at, skill_library(name)")
       .eq("user_id", userId)
-      .order("created_at", { ascending: false })
+      .order("practiced_at", { ascending: false })
       .limit(100),
     supabase
       .from("reflections")
@@ -465,15 +465,15 @@ async function aggregate(supabase: any, userId: string, existing: any) {
 
   const avgMood = avg(checkIns.map((c) => c.mood_int ?? NaN).filter((n) => !isNaN(n)));
   const avgStress = avg(checkIns.map((c) => c.stress_int ?? NaN).filter((n) => !isNaN(n)));
-  const avgSleep = avg(checkIns.map((c) => c.sleep_hours ?? NaN).filter((n) => !isNaN(n)));
-  const avgEnergy = avg(checkIns.map((c) => c.energy_int ?? NaN).filter((n) => !isNaN(n)));
+  const avgSleep = avg(checkIns.map((c) => c.sleep_quality_int ?? NaN).filter((n) => !isNaN(n)));
+  const avgEnergy = avg(checkIns.map((c) => c.energy_level_int ?? NaN).filter((n) => !isNaN(n)));
 
   const moodRecent = avg(recent7.map((c) => c.mood_int ?? NaN).filter((n) => !isNaN(n)));
   const moodOlder = avg(older7.map((c) => c.mood_int ?? NaN).filter((n) => !isNaN(n)));
   const stressRecent = avg(recent7.map((c) => c.stress_int ?? NaN).filter((n) => !isNaN(n)));
   const stressOlder = avg(older7.map((c) => c.stress_int ?? NaN).filter((n) => !isNaN(n)));
-  const sleepRecent = avg(recent3.map((c) => c.sleep_hours ?? NaN).filter((n) => !isNaN(n)));
-  const sleepOlder = avg(older7Sleep.map((c) => c.sleep_hours ?? NaN).filter((n) => !isNaN(n)));
+  const sleepRecent = avg(recent3.map((c) => c.sleep_quality_int ?? NaN).filter((n) => !isNaN(n)));
+  const sleepOlder = avg(older7Sleep.map((c) => c.sleep_quality_int ?? NaN).filter((n) => !isNaN(n)));
 
   const moodDelta = moodRecent != null && moodOlder != null ? Number((moodRecent - moodOlder).toFixed(2)) : null;
   const stressDelta = stressRecent != null && stressOlder != null ? Number((stressRecent - stressOlder).toFixed(2)) : null;
@@ -505,11 +505,16 @@ async function aggregate(supabase: any, userId: string, existing: any) {
       if (!prev || r.created_at > prev) categoryLastUsed.set(r.category, r.created_at);
     }
   }
-  const skills = (skillRes.data ?? []) as { skill_slug: string; created_at: string }[];
+  const skills = (skillRes.data ?? []) as {
+    skill_id: string;
+    practiced_at: string;
+    skill_library: { name: string } | null;
+  }[];
   const skillLastUsed = new Map<string, string>();
   for (const s of skills) {
-    const prev = skillLastUsed.get(s.skill_slug);
-    if (!prev || s.created_at > prev) skillLastUsed.set(s.skill_slug, s.created_at);
+    const key = s.skill_library?.name ?? s.skill_id;
+    const prev = skillLastUsed.get(key);
+    if (!prev || s.practiced_at > prev) skillLastUsed.set(key, s.practiced_at);
   }
   const cutoff10d = new Date(now.getTime() - 10 * 864e5).toISOString();
   const unused: { key: string; kind: string; last_used: string }[] = [];

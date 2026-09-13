@@ -107,6 +107,7 @@ const ResponsibleDisclosure = lazy(() => import("./pages/ResponsibleDisclosure")
 const DPIA = lazy(() => import("./pages/DPIA"));
 const Library = lazy(() => import("./pages/Library"));
 const Saved = lazy(() => import("./pages/Saved"));
+const Subscription = lazy(() => import("./pages/Subscription"));
 const Sit = lazy(() => import("./pages/Sit"));
 const FindSupport = lazy(() => import("./pages/FindSupport"));
 const AdminModeration = lazy(() => import("./pages/AdminModeration"));
@@ -322,6 +323,7 @@ const router = createBrowserRouter(
         { path: "/ritual/evening", element: <EveningRitual /> },
         { path: "/library", element: <Library /> },
         { path: "/saved", element: <Saved /> },
+        { path: "/subscription", element: <Subscription /> },
         { path: "/sit", element: <Sit /> },
         { path: "/find-support", element: <FindSupport /> },
         { path: "/admin/moderation", element: <AdminModeration /> },

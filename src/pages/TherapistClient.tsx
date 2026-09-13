@@ -445,12 +445,21 @@ export default function TherapistClient() {
     // Fetch recent Thera insights for this client
     const { data: insightsData } = await supabase
       .from('ai_insights')
-      .select('id, title, description, created_at')
+      .select('id, insight_data, created_at')
       .eq('user_id', clientId)
       .eq('dismissed', false)
       .order('created_at', { ascending: false })
       .limit(5);
-    if (insightsData) setTheraInsights(insightsData as any);
+    if (insightsData) {
+      setTheraInsights(
+        insightsData.map((row: any) => ({
+          id: row.id,
+          title: row.insight_data?.title ?? 'Insight',
+          description: row.insight_data?.description ?? null,
+          created_at: row.created_at,
+        })),
+      );
+    }
 
     // Fetch assignments
     const { data: assignmentsData } = await supabase

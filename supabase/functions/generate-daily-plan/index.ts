@@ -322,7 +322,7 @@ Deno.serve(async (req) => {
       supabase.from("check_ins").select("mood_int,stress_int,created_at").eq("user_id", userId).gte("created_at", `${today}T00:00:00`).order("created_at", { ascending: false }).limit(1),
       supabase.from("check_ins").select("feeling_tags,created_at").eq("user_id", userId).gte("created_at", since7dIso).order("created_at", { ascending: false }).limit(30),
       supabase.from("check_ins").select("stress_int").eq("user_id", userId).gte("created_at", since3dIso),
-      supabase.from("spiral_sessions").select("id,resolved_at").eq("user_id", userId).gte("created_at", since24h).limit(1),
+      supabase.from("spiral_sessions").select("id,completed_at").eq("user_id", userId).gte("created_at", since24h).limit(1),
       supabase.from("user_focus_areas").select("focus_area_id").eq("user_id", userId),
     ]);
 
@@ -335,7 +335,7 @@ Deno.serve(async (req) => {
       }
     }
     const recentTags = [...tagFreq.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k);
-    const recentSpiral = (spirals ?? []).some((s: any) => !s.resolved_at);
+    const recentSpiral = (spirals ?? []).some((s: any) => !s.completed_at);
     const focusAreas = (focus ?? []).map((f: any) => String(f.focus_area_id || "").toLowerCase());
     const stressVals = (stress3d ?? []).map((r: any) => r.stress_int).filter((n: any) => typeof n === "number");
     const stressAvg3d = stressVals.length ? stressVals.reduce((a: number, b: number) => a + b, 0) / stressVals.length : null;
