@@ -118,6 +118,9 @@ export default function CheckInFlow() {
   const [loadingAlternatives, setLoadingAlternatives] = useState(false);
   const [existingRowId, setExistingRowId] = useState<string | null>(entryId);
   const [sleepLoggedToday, setSleepLoggedToday] = useState(false);
+  // Once the sleep question is on screen it stays on screen. Deciding this
+  // from `sleep === null` made the question vanish the moment it was answered.
+  const [askSleep, setAskSleep] = useState(false);
   const [saving, setSaving] = useState(false);
 
   // Continue today's entry rather than silently creating a second row.
@@ -791,7 +794,7 @@ export default function CheckInFlow() {
                   setSleep={setSleep}
                   stress={stress}
                   setStress={setStress}
-                  askSleep={sleep === null && !sleepLoggedToday}
+                  askSleep={askSleep}
                   onContinue={() => void finishAndSave()}
                 />
               )}
