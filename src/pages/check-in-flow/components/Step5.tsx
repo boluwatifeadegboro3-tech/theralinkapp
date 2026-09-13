@@ -135,10 +135,18 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
               }}
             >
               <p
-                className="text-[11px] uppercase tracking-wider mb-1"
+                className="flex items-center gap-2 text-[11px] uppercase tracking-wider mb-1"
                 style={{ color: SAGE, fontFamily: "'Outfit', sans-serif", letterSpacing: 1 }}
               >
-                {done ? t('checkInFlow.result.done') : s.when}
+                <span>{done ? t('checkInFlow.result.done') : s.when}</span>
+                {!done && s.durationMin != null && (
+                  <span
+                    className="lowercase tracking-normal rounded-full px-2 py-0.5"
+                    style={{ border: `1px solid ${SAGE}55`, letterSpacing: 0 }}
+                  >
+                    {t('checkInFlow.result.durationMin', { minutes: s.durationMin })}
+                  </span>
+                )}
               </p>
               <p
                 className="text-[15px] mb-1"

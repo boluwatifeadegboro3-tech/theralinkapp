@@ -712,7 +712,8 @@
       "seeSupportOptions": "Unterstützungsoptionen ansehen",
       "talkToTheraAboutThis": "Mit Thera darüber sprechen",
       "viewMyWellbeing": "Das ist Ihr Ausgangspunkt → Mein Wohlbefinden ansehen",
-      "doneForTodayButton": "Für heute erledigt"
+      "doneForTodayButton": "Für heute erledigt",
+      "durationMin": "{{minutes}} Min."
     },
     "noticedLabels": {
       "overall": "Insgesamt",
@@ -760,7 +761,8 @@
       "transcribing": "wird transkribiert…",
       "recordingCaption": "Aufnahme läuft… tippen Sie auf das Quadrat, wenn Sie fertig sind"
     },
-    "continueButton": "Weiter"
+    "continueButton": "Weiter",
+    "recurringMoodNote": "Du hast in letzter Zeit mehrmals erwähnt, dich {{words}} zu fühlen."
   },
   "progress": {
     "header": "Ihr Wohlbefinden",

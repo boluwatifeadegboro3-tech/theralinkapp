@@ -712,7 +712,8 @@
       "seeSupportOptions": "सहायता विकल्प देखें",
       "talkToTheraAboutThis": "इस बारे में Thera से बात करें",
       "viewMyWellbeing": "यह आपका शुरुआती बिंदु है → मेरा वेलबीइंग देखें",
-      "doneForTodayButton": "आज के लिए पूर्ण"
+      "doneForTodayButton": "आज के लिए पूर्ण",
+      "durationMin": "{{minutes}} मिनट"
     },
     "noticedLabels": {
       "overall": "कुल मिलाकर",
@@ -760,7 +761,8 @@
       "transcribing": "ट्रांसक्राइब हो रहा है…",
       "recordingCaption": "रिकॉर्ड हो रहा है… पूरा होने पर वर्ग पर टैप करें"
     },
-    "continueButton": "जारी रखें"
+    "continueButton": "जारी रखें",
+    "recurringMoodNote": "आपने हाल ही में कई बार {{words}} महसूस करने का ज़िक्र किया है।"
   },
   "progress": {
     "header": "आपकी सेहत",

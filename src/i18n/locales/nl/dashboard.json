@@ -711,7 +711,8 @@
       "seeSupportOptions": "Bekijk hulpopties",
       "talkToTheraAboutThis": "Praat hierover met Thera",
       "viewMyWellbeing": "Dit is je startpunt → Bekijk mijn welzijn",
-      "doneForTodayButton": "Klaar voor vandaag"
+      "doneForTodayButton": "Klaar voor vandaag",
+      "durationMin": "{{minutes}} min"
     },
     "noticedLabels": {
       "overall": "Over het geheel",
@@ -759,7 +760,8 @@
       "transcribing": "bezig met transcriberen…",
       "recordingCaption": "aan het opnemen… tik op het vierkant als je klaar bent"
     },
-    "continueButton": "Doorgaan"
+    "continueButton": "Doorgaan",
+    "recurringMoodNote": "Je hebt de laatste tijd meerdere keren genoemd dat je je {{words}} voelt."
   },
   "progress": {
     "header": "Jouw welzijn",

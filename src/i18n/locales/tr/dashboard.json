@@ -711,7 +711,8 @@
       "seeSupportOptions": "Destek seçeneklerini gör",
       "talkToTheraAboutThis": "Bunu Thera ile konuş",
       "viewMyWellbeing": "Bu senin başlangıç noktan → İyi oluşumu görüntüle",
-      "doneForTodayButton": "Bugünlük tamamlandı"
+      "doneForTodayButton": "Bugünlük tamamlandı",
+      "durationMin": "{{minutes}} dk"
     },
     "noticedLabels": {
       "overall": "Genel",
@@ -759,7 +760,8 @@
       "transcribing": "deşifre ediliyor…",
       "recordingCaption": "kaydediliyor… bitirdiğinde kareye dokun"
     },
-    "continueButton": "Devam et"
+    "continueButton": "Devam et",
+    "recurringMoodNote": "Son zamanlarda birkaç kez {{words}} hissettiğini belirttin."
   },
   "progress": {
     "header": "Senin İyi Oluşun",

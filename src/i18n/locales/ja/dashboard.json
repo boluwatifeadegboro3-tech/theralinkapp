@@ -712,7 +712,8 @@
       "seeSupportOptions": "サポートの選択肢を見る",
       "talkToTheraAboutThis": "このことについてTheraと話す",
       "viewMyWellbeing": "これがあなたの出発点です → 自分のウェルビーイングを見る",
-      "doneForTodayButton": "今日は終わり"
+      "doneForTodayButton": "今日は終わり",
+      "durationMin": "{{minutes}}分"
     },
     "noticedLabels": {
       "overall": "全体的に",
@@ -760,7 +761,8 @@
       "transcribing": "文字起こし中…",
       "recordingCaption": "録音中…終わったら四角をタップしてください"
     },
-    "continueButton": "続ける"
+    "continueButton": "続ける",
+    "recurringMoodNote": "最近、{{words}}と感じることを何度か口にしていますね。"
   },
   "progress": {
     "header": "あなたのウェルビーイング",
