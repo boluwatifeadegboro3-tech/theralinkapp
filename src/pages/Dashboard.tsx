@@ -277,7 +277,7 @@ export default function Dashboard() {
               </PageErrorBoundary>
 
               <div className="space-y-3">
-                <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>If you're in crisis</p>
+                <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Spiraling?</p>
                 <PageErrorBoundary>
                   <EmergencyRegulationButton variant="inline" />
                 </PageErrorBoundary>
