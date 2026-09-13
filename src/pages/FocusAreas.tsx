@@ -18,12 +18,7 @@ import {
 import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
 
-interface FocusAreasPageProps {
-  mode?: 'settings' | 'onboarding';
-  onComplete?: () => void;
-}
-
-export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreasPageProps) {
+export default function FocusAreas() {
   const { user, refreshProfile } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -155,13 +150,9 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
       window.clearTimeout(saveTimer.current);
       await persist(selected, customEntries);
     }
-    if (mode === 'onboarding' && onComplete) {
-      onComplete();
-    } else {
-      toast({ title: 'Saved', description: 'Theralink will use this to shape what you see.' });
-      const returnTo = searchParams.get('returnTo');
-      navigate(returnTo?.startsWith('/') ? returnTo : '/dashboard');
-    }
+    toast({ title: 'Saved', description: 'Theralink will use this to shape what you see.' });
+    const returnTo = searchParams.get('returnTo');
+    navigate(returnTo?.startsWith('/') ? returnTo : '/dashboard');
   };
 
 
@@ -172,15 +163,13 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
       {/* head handled at app level */}
 
       <div className="w-full max-w-screen-2xl mx-auto px-5 lg:px-8 pt-5">
-        {mode === 'settings' && (
-          <button
-            type="button"
-            onClick={() => goBack()}
-            className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-4"
-          >
-            <ArrowLeft className="h-4 w-4" /> Back
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => goBack()}
+          className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-4"
+        >
+          <ArrowLeft className="h-4 w-4" /> Back
+        </button>
 
         <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">Focus Areas</h1>
         <p className="font-display italic text-foreground/75 text-base leading-relaxed mb-6">
@@ -298,15 +287,9 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
                 I'd rather not say right now
               </button>
             </div>
-            {mode === 'onboarding' ? (
-              <Button onClick={handleDone} className="w-full" size="lg">
-                Continue
-              </Button>
-            ) : (
-              <Button onClick={handleDone} variant="outline" className="w-full" size="lg">
-                Done
-              </Button>
-            )}
+            <Button onClick={handleDone} variant="outline" className="w-full" size="lg">
+              Done
+            </Button>
           </div>
         </div>
       )}
