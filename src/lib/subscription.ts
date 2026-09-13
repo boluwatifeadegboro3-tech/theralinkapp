@@ -3,19 +3,18 @@ export const SUBSCRIPTION_TIERS = {
   free: {
     name: 'Free',
     dailyAIChatLimit: 3,
-    dailySpiralLimit: 1,
+    dailySpiralLimit: Infinity,
     dailyCalmNowLimit: 2,
     features: [
       '3 Thera check ins per day',
       'Core grounding & breathing tools',
       'Breath pacing exercises',
       'Mental health resource library',
-      '1 Spiral Interruption per day',
+      'Unlimited Spiral Interruption, anytime',
       '2 Calm-Now sessions per day',
     ],
     lockedFeatures: [
       'Unlimited Thera. your AI companion remembers you',
-      'Instant Spiral Interruption. anytime, unlimited',
       'Guided recovery tracks',
       'Peer support circles',
       'Personalised regulation paths',
