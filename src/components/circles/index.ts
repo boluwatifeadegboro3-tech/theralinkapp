@@ -1,4 +1,3 @@
-export { SessionNotes } from './SessionNotes';
 
 // Refactored components
 export { CirclesHeader } from './CirclesHeader';
