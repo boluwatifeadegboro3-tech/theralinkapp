@@ -123,6 +123,80 @@ export type Database = {
         }
         Relationships: []
       }
+      action_completions: {
+        Row: {
+          action_source: string
+          action_title: string
+          checkin_id: string | null
+          completed_at: string
+          emotional_state_after: string[] | null
+          emotional_state_before: string[]
+          energy_before: number | null
+          focus_area: string | null
+          found_helpful: boolean | null
+          id: string
+          mood_before: number | null
+          response_text: string | null
+          route: string | null
+          source_id: string | null
+          stress_before: number | null
+          updated_at: string
+          user_id: string
+          wellbeing_after: number | null
+          wellbeing_before: number | null
+        }
+        Insert: {
+          action_source: string
+          action_title: string
+          checkin_id?: string | null
+          completed_at?: string
+          emotional_state_after?: string[] | null
+          emotional_state_before?: string[]
+          energy_before?: number | null
+          focus_area?: string | null
+          found_helpful?: boolean | null
+          id?: string
+          mood_before?: number | null
+          response_text?: string | null
+          route?: string | null
+          source_id?: string | null
+          stress_before?: number | null
+          updated_at?: string
+          user_id: string
+          wellbeing_after?: number | null
+          wellbeing_before?: number | null
+        }
+        Update: {
+          action_source?: string
+          action_title?: string
+          checkin_id?: string | null
+          completed_at?: string
+          emotional_state_after?: string[] | null
+          emotional_state_before?: string[]
+          energy_before?: number | null
+          focus_area?: string | null
+          found_helpful?: boolean | null
+          id?: string
+          mood_before?: number | null
+          response_text?: string | null
+          route?: string | null
+          source_id?: string | null
+          stress_before?: number | null
+          updated_at?: string
+          user_id?: string
+          wellbeing_after?: number | null
+          wellbeing_before?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "action_completions_checkin_id_fkey"
+            columns: ["checkin_id"]
+            isOneToOne: false
+            referencedRelation: "check_ins"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       admin_settings: {
         Row: {
           admin_email: string
