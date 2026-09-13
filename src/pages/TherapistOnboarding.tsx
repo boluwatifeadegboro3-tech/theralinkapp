@@ -30,7 +30,10 @@ import { SplashScreen } from '@/components/SplashScreen';
 
 // ────────────────────────────── options ──────────────────────────────
 const TITLES = ['Dr', 'Mr', 'Ms', 'Mx', 'Other'];
-const MODALITIES = ['CBT', 'Psychotherapy', 'Counselling', 'Coaching', 'Other'];
+// Same clinical vocabulary as TherapistSignup.tsx's MODALITIES — this form
+// asks for a single "primary" modality rather than a multi-select, but the
+// options offered should be the same recognized terms either way.
+const MODALITIES = ['CBT', 'DBT', 'ACT', 'EMDR', 'Psychodynamic', 'Person-centred', 'Integrative', 'Trauma-informed', 'Other'];
 const CHALLENGES = ['Admin & notes', 'Tracking client progress', 'Client engagement', 'Session prep', 'Other'];
 const REFERRAL_SOURCES = ['Search', 'Social media', 'Colleague', 'Conference', 'Other'];
 const SESSION_FORMATS: { v: 'in_person' | 'online' | 'both'; l: string }[] = [
