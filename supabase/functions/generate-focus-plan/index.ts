@@ -713,7 +713,7 @@ Theralink candidates: ${JSON.stringify(args.candidates)}`;
       out.push({
         title: title.slice(0, 90),
         body: body.slice(0, 240),
-        action_id: id,
+        action_id: isLibraryId ? id : null,
         route,
         category: known?.category ?? (typeof raw?.category === "string" ? raw.category.slice(0, 40) : null),
         concern: typeof raw?.concern === "string" && raw.concern.trim() ? raw.concern.trim().slice(0, 60) : null,
