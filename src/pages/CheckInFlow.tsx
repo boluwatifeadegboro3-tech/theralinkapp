@@ -1018,6 +1018,9 @@ export default function CheckInFlow() {
                   patternNote={patternNote}
                   who5Due={who5Due}
                   onOfferWho5={() => navigate('/assessment/who5?from=checkin')}
+                  onContinueWithFocus={() => void continueWithFocus()}
+                  onGetOtherRecommendation={() => void fetchAlternatives()}
+                  sameWorse={actionFeedback === 'No different' || actionFeedback === 'Difficult'}
 
 
                   onPickStep={(step) => {

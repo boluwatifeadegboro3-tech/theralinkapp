@@ -190,6 +190,51 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
               );
             })}
           </div>
+
+          {feedback && (
+            <div className="mt-5 pt-4" style={{ borderTop: `1px solid ${CREAM_DEEP}` }}>
+              <p className="text-[14px] mb-3" style={{ color: INK, fontFamily: "'Outfit', sans-serif", fontWeight: 500 }}>
+                {t('checkInFlow.result.whatNext', 'What would you like to do next?')}
+              </p>
+              <div className="space-y-2">
+                {onContinueWithFocus && (
+                  <button
+                    type="button"
+                    onClick={onContinueWithFocus}
+                    disabled={personalizing || loadingAlternatives}
+                    className="w-full inline-flex items-center justify-between rounded-xl px-4 py-3 text-[13.5px] disabled:opacity-50"
+                    style={{ background: FOREST, color: WHITE, fontFamily: "'Outfit', sans-serif" }}
+                  >
+                    {personalizing
+                      ? t('checkInFlow.result.shapingNextSteps')
+                      : t('checkInFlow.result.continueWithFocus', 'Continue with my focus')}
+                    <ArrowRight className="w-4 h-4" />
+                  </button>
+                )}
+                {sameWorse && onGetOtherRecommendation && (
+                  <button
+                    type="button"
+                    onClick={onGetOtherRecommendation}
+                    disabled={loadingAlternatives || personalizing}
+                    className="w-full rounded-xl px-4 py-3 text-[13.5px] disabled:opacity-50"
+                    style={{ border: `1px solid ${CREAM_DEEP}`, color: INK, fontFamily: "'Outfit', sans-serif" }}
+                  >
+                    {loadingAlternatives
+                      ? t('checkInFlow.result.findingDifferent')
+                      : t('checkInFlow.result.getOtherRecommendation', 'Get other recommendation')}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={onDone}
+                  className="w-full rounded-xl px-4 py-3 text-[13.5px]"
+                  style={{ border: `1px solid ${CREAM_DEEP}`, color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
+                >
+                  {t('checkInFlow.result.comeBackTomorrow', 'Come back tomorrow')}
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
