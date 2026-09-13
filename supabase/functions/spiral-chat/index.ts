@@ -153,6 +153,24 @@ serve(async (req) => {
       );
     }
 
+    // Daily per-user ceiling. Spiral support is unlimited for genuine crisis
+    // use (no per-day cap in the UI), but the per-minute window above is not
+    // itself a cost control against a script sustaining it 24/7 — this bounds
+    // worst-case spend without ever affecting a real person's crisis flow.
+    const scRlDaily = await checkRateLimit(`spiral-chat:daily:${authenticatedUserId}`, 100, 86400);
+    if (!scRlDaily.allowed) {
+      return new Response(
+        JSON.stringify({ error: 'Daily limit reached. Please try again tomorrow, or reach a crisis line if you need help right now.' }),
+        {
+          status: 429,
+          headers: {
+            ...corsHeaders, 'Content-Type': 'application/json',
+            'Retry-After': String(scRlDaily.retryAfter),
+          },
+        },
+      );
+    }
+
     
     const { message, history, mode } = await req.json();
 
