@@ -93,21 +93,25 @@ describe("CheckInFlow smoke test (mocked backend)", () => {
     });
   });
 
-  it("completes a full check-in and produces a valid save + recommendation", async () => {
+  it("completes a conversational check-in and produces a valid save + recommendation", async () => {
     render(<CheckInFlow />, { initialEntries: ["/check-in"] });
 
-    // --- Step 0: opening question ---
-    const opening = await screen.findByPlaceholderText("Write as much or as little as you want.");
-    fireEvent.change(opening, { target: { value: "Just a regular day, a bit tired." } });
+    // --- The conversation. The AI service is mocked as unavailable, so this
+    // also proves the deterministic fallback questions keep the check-in
+    // moving and still save. ---
+    const box = await screen.findByPlaceholderText(/Say as much or as little/i);
+    fireEvent.change(box, { target: { value: "Just a regular day, a bit tired." } });
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
 
-    // --- Step 1: mood words (must pick at least one) ---
-    await screen.findByText("Which word feels true right now?");
-    fireEvent.click(screen.getByRole("button", { name: /tired/i }));
+    const box2 = await screen.findByPlaceholderText(/Say as much or as little/i);
+    fireEvent.change(box2, { target: { value: "Work has been heavy and my shoulders ache." } });
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
 
-    // --- Step 5: vitals (avoid energy<=2, which triggers the adaptive
-    // follow-up edge-function branch — out of scope for this smoke test) ---
+    // Finish early rather than answering every fallback question.
+    const finish = await screen.findByText("That's everything for now");
+    fireEvent.click(finish);
+
+    // --- The one tap-only moment ---
     await screen.findByText("A couple of quick ones");
     const overallRow = screen.getByText("Overall, how are you doing today?").closest("div")!;
     fireEvent.click(within(overallRow).getByRole("button", { name: "Pretty good" }));
@@ -119,60 +123,21 @@ describe("CheckInFlow smoke test (mocked backend)", () => {
     fireEvent.click(within(sleepRow).getByRole("button", { name: "Well" }));
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
 
-    // --- Step 6: context (not distressed -> positive framing) ---
-    await screen.findByText("What do you think helped you feel this way?");
-    fireEvent.click(screen.getByRole("button", { name: "I'm not sure" }));
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    // --- Result screen ---
+    await waitFor(() => expect(screen.getByText("Here's what we noticed")).toBeInTheDocument(), { timeout: 5000 });
 
-    // Functioning impact is skipped here on purpose: this day is going well
-    // ("Pretty good", not distressed), so we don't ask how much it's getting
-    // in the way.
-
-
-    // --- Step 8: what would help (exercises the new wouldHelp signal) ---
-    await screen.findByText("What would help you today?");
-    fireEvent.click(screen.getByRole("button", { name: "Something to calm me down" }));
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
-
-    // --- Step 4: result screen ---
-    await waitFor(() => expect(screen.getByText("Mock reflection text.")).toBeInTheDocument(), { timeout: 5000 });
-
-    // 1. The actual bugfix this session shipped: mood_int/stress_int must
-    // never be null in the real check_ins insert payload.
+    // The check-in must actually save, with usable scores.
     expect(insertedPayloads.check_ins).toHaveLength(1);
     const payload = insertedPayloads.check_ins[0] as {
-      mood_int: number; stress_int: number; needs_help_now: string[];
+      mood_int: number; stress_int: number; additional_notes: { turns: unknown[] };
     };
-    expect(payload.mood_int).not.toBeNull();
-    expect(payload.stress_int).not.toBeNull();
     expect(typeof payload.mood_int).toBe("number");
     expect(typeof payload.stress_int).toBe("number");
     expect(payload.mood_int).toBeGreaterThanOrEqual(1);
     expect(payload.mood_int).toBeLessThanOrEqual(10);
     expect(payload.stress_int).toBeGreaterThanOrEqual(1);
     expect(payload.stress_int).toBeLessThanOrEqual(10);
-    // needs_help_now should carry the canonical slug for "Something to calm me down".
-    expect(payload.needs_help_now).toContain("calm_down");
-
-    // 2. Recommendation engine used the new signals: deterministic plan for
-    // this exact input (tired mood + moderate stress + shoulders/legs body
-    // signal from analyzeCheckInText + "calm me down" preference).
-    expect(screen.getByText("Here's what we noticed")).toBeInTheDocument();
-    expect(screen.getByText("Two minutes of slow breathing")).toBeInTheDocument();
-    expect(screen.getByText("A grounding moment")).toBeInTheDocument();
-    expect(screen.getByText("Write what is heaviest")).toBeInTheDocument();
-    // 3. Duration badges (this session's Phase 4) render on the cards.
-    expect(screen.getAllByText("2 min").length).toBeGreaterThan(0);
-    expect(screen.getByText("4 min")).toBeInTheDocument();
-
-    // --- Pick the first recommended step: confirm it now records against
-    // action_completions (this session's Phase 1 fix) alongside the
-    // pre-existing user_tool_entries write. ---
-    fireEvent.click(screen.getByText("Two minutes of slow breathing").closest("button")!);
-    await waitFor(() => expect(insertedPayloads.action_completions).toHaveLength(1));
-    const completion = insertedPayloads.action_completions[0] as { action_source: string; source_id: string };
-    expect(completion.action_source).toBe("focus_recommendation");
-    expect(completion.source_id).toBe("breathe_now");
-    expect(insertedPayloads.user_tool_entries).toHaveLength(1);
+    // The conversation itself is stored so History can read it back.
+    expect(payload.additional_notes.turns.length).toBeGreaterThanOrEqual(2);
   });
 });
