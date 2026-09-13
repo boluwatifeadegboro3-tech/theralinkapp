@@ -93,6 +93,11 @@ serve(async (req) => {
           }))
       : [];
     const localHour = Number.isFinite(Number(body?.local_hour)) ? Math.max(0, Math.min(23, Number(body.local_hour))) : null;
+    // Guided tracks are weeks of work, so they are only offered when the theme
+    // keeps coming back — the client decides that from recurring themes.
+    const trackEligible = body?.track_eligible === true;
+    const catalogue = catalogueForPrompt({ allowTrack: trackEligible });
+
 
     const sys = `You are Theralink, a calm clinical voice writing next-step cards a user sees right after their check in.
 You will receive a JSON object with:
