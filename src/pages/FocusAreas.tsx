@@ -16,6 +16,7 @@ import {
   type LifeExperienceGroup,
 } from '@/lib/lifeExperiences';
 import { cn } from '@/lib/utils';
+import { useQueryClient } from '@tanstack/react-query';
 
 interface FocusAreasPageProps {
   mode?: 'settings' | 'onboarding';
@@ -23,10 +24,11 @@ interface FocusAreasPageProps {
 }
 
 export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreasPageProps) {
-  const { user } = useAuth();
+  const { user, refreshProfile } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const queryClient = useQueryClient();
   const { goBack } = useSmartBack('/settings');
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [customEntries, setCustomEntries] = useState<string[]>([]);
@@ -75,6 +77,11 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
       toast({ title: "Couldn't save", description: error.message, variant: 'destructive' });
       return;
     }
+    await refreshProfile();
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['dashboard-data'] }),
+      queryClient.invalidateQueries({ queryKey: ['progress-story'] }),
+    ]);
     // Regenerate today's focus plan so the actions immediately reflect the
     // CURRENT selection only — anything removed here stops influencing it.
     try {
@@ -90,7 +97,7 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
         },
       })
       .catch(() => {});
-  }, [user?.id, toast]);
+  }, [user?.id, toast, refreshProfile, queryClient]);
 
 
 

@@ -26,7 +26,7 @@ import {
   HELP_OPTION_TO_NEED_SLUG, NEED_SLUG_TO_HELP_OPTION, type CheckInAnalysis,
 } from './check-in-flow/constants';
 import {
-  analyzeCheckInText, distressSignal, getTimeBand, moodWordLabel, openingQuestionFor, unique,
+  analyzeCheckInText, distressSignal, getTimeBand, openingQuestionFor, unique,
 } from './check-in-flow/logic';
 import { Header } from './check-in-flow/components/shared';
 import { StepVitals } from './check-in-flow/components/Steps';
@@ -46,7 +46,7 @@ const FALLBACK_QUESTIONS = [
 export default function CheckInFlow() {
   usePageMeta(PAGE_META.checkIn);
   const { t } = useTranslation('dashboard');
-  const { user, profile } = useAuth();
+  const { user, profile, refreshProfile } = useAuth();
   const { toast } = useToast();
   const { logCompletion, logOutcome } = useActionCompletion();
   const navigate = useNavigate();
@@ -69,7 +69,8 @@ export default function CheckInFlow() {
   useEffect(() => {
     clearCheckInReturn();
     if (resumeId) setCompletedStepIds(getCompletedCheckInSteps(resumeId));
-  }, [resumeId]);
+    void refreshProfile();
+  }, [resumeId, refreshProfile]);
 
   // --- Conversation state -------------------------------------------------
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -530,6 +531,8 @@ export default function CheckInFlow() {
           steps: current.steps,
           exclude_ids: tried,
           feeling_state: mode === 'alternatives' ? 'struggling' : (distressed ? 'struggling' : 'okay'),
+          concerns: aiConcerns,
+          local_hour: new Date().getHours(),
           signals: {
             openingText: transcriptText,
             oneSentence: laterAnswers,

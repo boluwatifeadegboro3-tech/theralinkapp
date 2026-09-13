@@ -71,6 +71,13 @@ export default function EveningRitual() {
       stress_int: null,
       sleep_quality_int: null,
       energy_level_int: null,
+      additional_notes: {
+        source: 'evening_ritual',
+        prompts: STEPS.map((item, index) => ({
+          question: item.title,
+          answer: answers[index]?.trim() || '',
+        })),
+      },
     });
     setSaving(false);
     if (error) {
