@@ -711,7 +711,8 @@
       "seeSupportOptions": "Посмотреть варианты поддержки",
       "talkToTheraAboutThis": "Поговорить об этом с Thera",
       "viewMyWellbeing": "Это ваша отправная точка → Посмотреть моё благополучие",
-      "doneForTodayButton": "Готово на сегодня"
+      "doneForTodayButton": "Готово на сегодня",
+      "durationMin": "{{minutes}} мин"
     },
     "noticedLabels": {
       "overall": "В целом",
@@ -759,7 +760,8 @@
       "transcribing": "расшифровка…",
       "recordingCaption": "идёт запись… нажмите на квадрат, когда закончите"
     },
-    "continueButton": "Продолжить"
+    "continueButton": "Продолжить",
+    "recurringMoodNote": "В последнее время вы несколько раз упоминали, что чувствуете себя {{words}}."
   },
   "progress": {
     "header": "Ваше самочувствие",

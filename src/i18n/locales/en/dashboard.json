@@ -690,9 +690,11 @@
       "startNew": "Start a new check-in"
     },
     "patternNote": "You've mentioned low energy and poor sleep several times recently — worth keeping an eye on how they're connected for you.",
+    "recurringMoodNote": "You've mentioned feeling {{words}} several times recently.",
     "result": {
       "whatWeHeard": "What we heard",
       "oneMoment": "one moment…",
+      "durationMin": "{{minutes}} min",
       "whatWeNoticed": "Here's what we noticed",
       "patternWorthNaming": "A pattern worth naming",
       "validatedTitle": "A validated wellbeing check",

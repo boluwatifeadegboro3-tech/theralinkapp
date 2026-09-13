@@ -16,8 +16,10 @@ import { useClinicalAssessments } from '@/hooks/useClinicalAssessments';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { buildNextStepsPlan, type NextStepsPlan } from '@/lib/checkin/nextSteps';
+import { analyzePatterns } from '@/lib/patternAnalysis';
 import { cleanAiText } from '@/lib/text/cleanAiText';
 import { scanForCrisisLanguage } from '@/lib/riskDetection';
+import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { useTranslation } from 'react-i18next';
 import {
   CREAM, FOREST, FOREST_DEEP, INK, INK_SOFT, WHITE, COPING_OPTIONS, HELP_OPTION_TO_NEED_SLUG,
@@ -39,6 +41,7 @@ export default function CheckInFlow() {
   const { t } = useTranslation('dashboard');
   const { user, profile } = useAuth();
   const { toast } = useToast();
+  const { logCompletion, logOutcome } = useActionCompletion();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const resumeId = searchParams.get('resume');
@@ -175,6 +178,10 @@ export default function CheckInFlow() {
   const [resumeNotFound, setResumeNotFound] = useState(false);
   // "How did that feel?" after an action — feeds wellbeing data.
   const [actionFeedback, setActionFeedback] = useState<string | null>(null);
+  // action_completions row id per step id, so the outcome recorded below can
+  // be linked back to the specific step(s) picked this session — this is
+  // what lets a future check-in's recommendation know "did this help before".
+  const [pickedStepCompletionIds, setPickedStepCompletionIds] = useState<Record<string, string>>({});
   const recordActionFeedback = async (value: string) => {
     setActionFeedback(value);
     const sameOrWorse = value === 'No different' || value === 'Difficult';
@@ -183,6 +190,18 @@ export default function CheckInFlow() {
       // Fresh, different suggestions each time. Crisis support is only
       // surfaced after three consecutive same/worse answers (handled in Step5).
       void fetchAlternatives();
+    }
+    // 'Not sure' is left unrecorded rather than guessed at — a genuine "I
+    // don't know" shouldn't count as a helpful or unhelpful data point for
+    // future recommendations.
+    const foundHelpful =
+      value === 'Helpful' || value === 'A little helpful' ? true
+        : value === 'No different' || value === 'Difficult' ? false
+          : undefined;
+    if (foundHelpful !== undefined) {
+      for (const completionId of Object.values(pickedStepCompletionIds)) {
+        void logOutcome(completionId, { foundHelpful });
+      }
     }
     const rowId = savedRowId ?? resumeId;
     if (!rowId) return;
@@ -333,8 +352,34 @@ export default function CheckInFlow() {
 
   // Save check-in (when reaching step 5)
   const saveCheckIn = async () => {
-    if (!user) return { id: null as string | null, plan: null as NextStepsPlan | null, analysis: null as CheckInAnalysis | null };
+    if (!user) return {
+      id: null as string | null, plan: null as NextStepsPlan | null, analysis: null as CheckInAnalysis | null,
+      recentHelpful: [] as string[], recentUnhelpful: [] as string[], recurringMoodWords: [] as string[],
+    };
     const currentAnalysis = analyzeCheckInText([openingAnswer, oneSentence, allMoods.join(' '), moodCustom].filter(Boolean).join(' '));
+    // Recent-history signals for the recommendation engine: what this user
+    // has found helpful/unhelpful before (action_completions, matched by the
+    // stable rule-engine id rather than the AI-personalized title), and
+    // which feelings keep recurring across recent check-ins (reusing the
+    // same pattern detection the Progress page already relies on).
+    const { data: recentCompletions } = await supabase
+      .from('action_completions' as any)
+      .select('source_id, found_helpful')
+      .eq('user_id', user.id)
+      .eq('action_source', 'focus_recommendation')
+      .not('found_helpful', 'is', null)
+      .order('completed_at', { ascending: false })
+      .limit(10);
+    const completionRows = (recentCompletions ?? []) as unknown as { source_id: string | null; found_helpful: boolean | null }[];
+    const recentHelpful = unique(completionRows.filter((c) => c.found_helpful && c.source_id).map((c) => c.source_id as string));
+    const recentUnhelpful = unique(completionRows.filter((c) => c.found_helpful === false && c.source_id).map((c) => c.source_id as string));
+    const { data: recentCheckInsForPatterns } = await supabase
+      .from('check_ins')
+      .select('mood_int, stress_int, feeling_tags, created_at')
+      .eq('user_id', user.id)
+      .order('created_at', { ascending: false })
+      .limit(10);
+    const recurringMoodWords = analyzePatterns(recentCheckInsForPatterns ?? []).recurringFeelings;
     const initialPlan = buildNextStepsPlan({
       moodInt: currentAnalysis.moodInt,
       stressInt: currentAnalysis.stressInt,
@@ -345,6 +390,15 @@ export default function CheckInFlow() {
       openingText: openingAnswer,
       oneSentence,
       lifeContext,
+      wouldHelp,
+      functioningAnswers,
+      copingAnswers,
+      duration,
+      manageability,
+      contextTags: contextAnswers,
+      recurringMoodWords,
+      recentHelpful,
+      recentUnhelpful,
     });
     const payload: any = {
       user_id: user.id,
@@ -392,7 +446,7 @@ export default function CheckInFlow() {
     if (error) {
       console.error('save check-in failed', error);
       toast({ title: t('checkInFlow.toasts.saveFailedTitle'), description: t('checkInFlow.toasts.saveFailedDesc'), variant: 'destructive' });
-      return { id: null, plan: initialPlan, analysis: currentAnalysis };
+      return { id: null, plan: initialPlan, analysis: currentAnalysis, recentHelpful, recentUnhelpful, recurringMoodWords };
     }
     if (typeof window !== 'undefined') {
       localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
@@ -488,10 +542,15 @@ export default function CheckInFlow() {
         rememberFromText({ text: memText, source_type: 'check_in', source_id: data?.id ?? undefined })
       );
     }
-    return { id: data?.id ?? null, plan: initialPlan, analysis: currentAnalysis };
+    return { id: data?.id ?? null, plan: initialPlan, analysis: currentAnalysis, recentHelpful, recentUnhelpful, recurringMoodWords };
   };
 
-  const personalizePlan = async (rowId: string | null, plan: NextStepsPlan, currentAnalysis: CheckInAnalysis) => {
+  const personalizePlan = async (
+    rowId: string | null,
+    plan: NextStepsPlan,
+    currentAnalysis: CheckInAnalysis,
+    history?: { recentHelpful: string[]; recentUnhelpful: string[]; recurringMoodWords: string[] },
+  ) => {
     setPlanPersonalizing(true);
     try {
       const { data, error } = await supabase.functions.invoke('personalize-checkin-next-steps', {
@@ -506,6 +565,9 @@ export default function CheckInFlow() {
             bodyZones: unique([...currentAnalysis.bodyZones, ...zones]),
             moodInt: currentAnalysis.moodInt,
             stressInt: currentAnalysis.stressInt,
+            recentHelpful: history?.recentHelpful ?? [],
+            recentUnhelpful: history?.recentUnhelpful ?? [],
+            recurringMoodWords: history?.recurringMoodWords ?? [],
           },
         },
       });
@@ -658,10 +720,27 @@ export default function CheckInFlow() {
         .order('created_at', { ascending: false })
         .limit(5);
       const rows = (data ?? []) as { data: { energy?: number | null; sleep?: number | null } }[];
-      if (rows.length < 3) return;
-      const lowBoth = rows.filter((r) => (r.data?.energy ?? 99) <= 2 && (r.data?.sleep ?? 99) <= 2).length;
-      if (lowBoth >= 3) {
-        setPatternNote(t('checkInFlow.patternNote'));
+      if (rows.length >= 3) {
+        const lowBoth = rows.filter((r) => (r.data?.energy ?? 99) <= 2 && (r.data?.sleep ?? 99) <= 2).length;
+        if (lowBoth >= 3) {
+          setPatternNote(t('checkInFlow.patternNote'));
+          return;
+        }
+      }
+      // Recurring mood words across recent check-ins — reuses the same
+      // deterministic detection the Progress page already relies on
+      // (analyzePatterns.recurringFeelings, count >= 3), surfaced here too
+      // so the person sees it right when it is relevant, not only later.
+      const { data: recentCheckIns } = await supabase
+        .from('check_ins')
+        .select('mood_int, stress_int, feeling_tags, created_at')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false })
+        .limit(10);
+      const recurring = analyzePatterns(recentCheckIns ?? []).recurringFeelings;
+      if (recurring.length > 0) {
+        const words = recurring.slice(0, 2).map((w) => moodWordLabel(t, w)).join(', ');
+        setPatternNote(t('checkInFlow.recurringMoodNote', { words }));
       }
     })();
   }, [savedRowId, user, t]);
@@ -779,14 +858,14 @@ export default function CheckInFlow() {
       }
 
       if (next === 4) {
-        const { id, plan, analysis: a } = await saveCheckIn();
+        const { id, plan, analysis: a, recentHelpful, recentUnhelpful, recurringMoodWords } = await saveCheckIn();
         if (!id) return;
         setSavedRowId(id);
         if (plan) setNextPlan(plan);
         setStepIdx(4);
         setActiveCheckInPlan(id);
         void generateReflection(id);
-        if (plan && a) void personalizePlan(id, plan, a);
+        if (plan && a) void personalizePlan(id, plan, a, { recentHelpful, recentUnhelpful, recurringMoodWords });
         return;
       }
       setStepIdx(next);
@@ -1041,6 +1120,21 @@ export default function CheckInFlow() {
                           },
                         })
                         .then(() => undefined);
+                      // Also record it against action_completions — the
+                      // table future recommendations read to learn "what
+                      // tends to help this person" (see recordActionFeedback
+                      // above, which closes the loop with the outcome).
+                      void logCompletion({
+                        actionTitle: step.title,
+                        actionSource: 'focus_recommendation',
+                        sourceId: step.id,
+                        focusArea,
+                        route: step.route || null,
+                      }).then((completionId) => {
+                        if (completionId) {
+                          setPickedStepCompletionIds((prev) => ({ ...prev, [step.id]: completionId }));
+                        }
+                      });
                     };
                     // Real-life steps happen away from the app: mark them done
                     // in place instead of navigating anywhere.

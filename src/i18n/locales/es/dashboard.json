@@ -711,7 +711,8 @@
       "seeSupportOptions": "Ver opciones de apoyo",
       "talkToTheraAboutThis": "Habla con Thera sobre esto",
       "viewMyWellbeing": "Este es tu punto de partida → Ver mi bienestar",
-      "doneForTodayButton": "Terminado por hoy"
+      "doneForTodayButton": "Terminado por hoy",
+      "durationMin": "{{minutes}} min"
     },
     "noticedLabels": {
       "overall": "En general",
@@ -759,7 +760,8 @@
       "transcribing": "transcribiendo…",
       "recordingCaption": "grabando… toca el cuadrado cuando termines"
     },
-    "continueButton": "Continuar"
+    "continueButton": "Continuar",
+    "recurringMoodNote": "Has mencionado sentirte {{words}} varias veces recientemente."
   },
   "progress": {
     "header": "Tu bienestar",

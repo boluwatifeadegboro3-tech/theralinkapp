@@ -711,7 +711,8 @@
       "seeSupportOptions": "عرض خيارات الدعم",
       "talkToTheraAboutThis": "تحدّث مع Thera حول هذا",
       "viewMyWellbeing": "هذه نقطة انطلاقك ← عرض رفاهيتي",
-      "doneForTodayButton": "انتهيت لهذا اليوم"
+      "doneForTodayButton": "انتهيت لهذا اليوم",
+      "durationMin": "{{minutes}} د"
     },
     "noticedLabels": {
       "overall": "عام",
@@ -759,7 +760,8 @@
       "transcribing": "جارٍ التفريغ…",
       "recordingCaption": "جارٍ التسجيل… المس المربع عند الانتهاء"
     },
-    "continueButton": "متابعة"
+    "continueButton": "متابعة",
+    "recurringMoodNote": "لقد ذكرت شعورك بـ {{words}} عدة مرات مؤخرًا."
   },
   "progress": {
     "header": "رفاهيتك",

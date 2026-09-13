@@ -712,7 +712,8 @@
       "seeSupportOptions": "查看支持选项",
       "talkToTheraAboutThis": "和 Thera 聊聊这件事",
       "viewMyWellbeing": "这是你的起点 → 查看我的健康状况",
-      "doneForTodayButton": "今天就到这里"
+      "doneForTodayButton": "今天就到这里",
+      "durationMin": "{{minutes}} 分钟"
     },
     "noticedLabels": {
       "overall": "总体",
@@ -760,7 +761,8 @@
       "transcribing": "正在转写…",
       "recordingCaption": "正在录音…完成后点击方块"
     },
-    "continueButton": "继续"
+    "continueButton": "继续",
+    "recurringMoodNote": "你最近多次提到感觉{{words}}。"
   },
   "progress": {
     "header": "你的健康状况",

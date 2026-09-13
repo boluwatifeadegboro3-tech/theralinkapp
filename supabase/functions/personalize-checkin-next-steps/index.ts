@@ -79,21 +79,30 @@ serve(async (req) => {
     const bodyZones = Array.isArray(signals?.bodyZones) ? signals.bodyZones.slice(0, 4) : [];
     const moodInt = signals?.moodInt ?? null;
     const stressInt = signals?.stressInt ?? null;
+    // Ids of steps this user has previously marked helpful/unhelpful
+    // (action_completions.found_helpful, matched by the stable rule-engine
+    // id, never the personalized title), and mood words recurring across
+    // recent check-ins — both computed client-side, never invented here.
+    const recentHelpful = Array.isArray(signals?.recentHelpful) ? signals.recentHelpful.slice(0, 10) : [];
+    const recentUnhelpful = Array.isArray(signals?.recentUnhelpful) ? signals.recentUnhelpful.slice(0, 10) : [];
+    const recurringMoodWords = Array.isArray(signals?.recurringMoodWords) ? signals.recurringMoodWords.slice(0, 5) : [];
     const isAlternativeRound = excludeIds.length > 0;
 
     const sys = `You are Theralink, a calm clinical voice writing next-step cards a user sees right after their check in.
 You will receive a JSON object with:
 - "theme": short overall theme
-- "steps": in-app cards, each with id, when, title, detail, cta, route, tool
-- "signals": the user's check in (their own words, mood words, body zones, mood and stress scores)
+- "steps": in-app cards, each with id, when, title, detail, cta, route, tool, and optionally durationMin
+- "signals": the user's check in (their own words, mood words, body zones, mood and stress scores, plus recentHelpful/recentUnhelpful step ids and recurringMoodWords — see rules below)
 - "feeling_state": "struggling" or "okay"
 - "exclude_ids": step ids already tried that did not help (only when the user said they feel the same or worse)
 Return ONLY JSON: { "theme": string, "steps": [...] }.
 
 Rules for the in-app steps you were given:
-- Keep every "id", "cta", "route", "tool", "when" EXACTLY as given. Only rewrite "title" and "detail".
+- Keep every "id", "cta", "route", "tool", "when", "durationMin" EXACTLY as given (durationMin is deterministic, never write your own). Only rewrite "title" and "detail".
 - Title: under 7 words, verb-led, plain English, no hyphens.
 - Detail: ONE sentence, under 22 words, written like a calm therapist who just read the check in. Reference what the user actually said when it fits. Never invent facts. No emojis. No hype. No questions.
+- If a step's id appears in signals.recentHelpful, the detail may plainly note this has helped before (e.g. "This has helped before"). Never claim this for a step not in that list.
+- If signals.recurringMoodWords is non-empty, at most one step's detail may open by naming the pattern plainly (e.g. "You've mentioned feeling overwhelmed a few times recently") — still bound by the "never invent facts" rule above; only name words actually present in that list, and never frame it as a diagnosis.
 
 Rules for ADDED real-life steps:
 - Add 1-3 extra steps for things the user can do in real life, away from the app, that directly address what they wrote (e.g. a short walk, texting one person, drinking water, stepping away from a screen, writing a list on paper, going to bed earlier).
@@ -109,7 +118,7 @@ ${isAlternativeRound ? `- The user already tried these step ids and feels the sa
       steps,
       feeling_state: feelingState,
       exclude_ids: excludeIds,
-      signals: { openingText, oneSentence, moodWords, bodyZones, moodInt, stressInt },
+      signals: { openingText, oneSentence, moodWords, bodyZones, moodInt, stressInt, recentHelpful, recentUnhelpful, recurringMoodWords },
     };
 
     const controller = new AbortController();

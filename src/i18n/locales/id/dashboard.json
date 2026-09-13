@@ -711,7 +711,8 @@
       "seeSupportOptions": "Lihat opsi dukungan",
       "talkToTheraAboutThis": "Bicarakan ini dengan Thera",
       "viewMyWellbeing": "Ini titik awalmu → Lihat kesejahteraanku",
-      "doneForTodayButton": "Selesai untuk hari ini"
+      "doneForTodayButton": "Selesai untuk hari ini",
+      "durationMin": "{{minutes}} mnt"
     },
     "noticedLabels": {
       "overall": "Secara keseluruhan",
@@ -759,7 +760,8 @@
       "transcribing": "mentranskrip…",
       "recordingCaption": "merekam… ketuk kotak saat kamu selesai"
     },
-    "continueButton": "Lanjutkan"
+    "continueButton": "Lanjutkan",
+    "recurringMoodNote": "Kamu sudah beberapa kali menyebutkan merasa {{words}} akhir-akhir ini."
   },
   "progress": {
     "header": "Kesejahteraanmu",

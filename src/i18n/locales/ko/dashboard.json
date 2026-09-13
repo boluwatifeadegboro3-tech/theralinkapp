@@ -711,7 +711,8 @@
       "seeSupportOptions": "지원 옵션 보기",
       "talkToTheraAboutThis": "이것에 대해 Thera와 이야기하기",
       "viewMyWellbeing": "이것이 당신의 출발점이에요 → 내 웰빙 보기",
-      "doneForTodayButton": "오늘은 여기까지"
+      "doneForTodayButton": "오늘은 여기까지",
+      "durationMin": "{{minutes}}분"
     },
     "noticedLabels": {
       "overall": "전반적으로",
@@ -759,7 +760,8 @@
       "transcribing": "받아쓰는 중…",
       "recordingCaption": "녹음 중… 끝나면 네모를 눌러주세요"
     },
-    "continueButton": "계속하기"
+    "continueButton": "계속하기",
+    "recurringMoodNote": "최근 {{words}}한 기분을 여러 번 언급하셨어요."
   },
   "progress": {
     "header": "당신의 웰빙",
