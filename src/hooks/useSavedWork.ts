@@ -70,12 +70,14 @@ export function useSavedWork(limit = 50) {
       merged.push({
         id: `tool-${row.id}`,
         kind: 'tool',
-        label: info.label,
+        label: row.tool_type === 'saved_recommendation' && typeof row.entry_data?.title === 'string' ? row.entry_data.title : info.label,
         preview,
         source: `From: ${info.section}`,
         createdAt: row.created_at,
         // Deep link straight back to this entry, not just the tool.
-        route: info.route.includes('?')
+        route: row.tool_type === 'saved_recommendation' && typeof row.entry_data?.route === 'string'
+          ? row.entry_data.route
+          : info.route.includes('?')
           ? `${info.route}&entryId=${row.id}`
           : `${info.route}?entryId=${row.id}`,
       });

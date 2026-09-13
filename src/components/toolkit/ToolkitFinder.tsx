@@ -44,7 +44,7 @@ export function ToolkitFinder({ onExplore }: { onExplore?: () => void }) {
     const { error } = await supabase.from('user_tool_entries').insert({
       user_id: user.id,
       tool_type: 'saved_recommendation',
-      entry_data: { item_id: item.id, title: item.title, route: item.route, kind: item.kind, need: cleanNeed, source: 'toolkit_finder' },
+      entry_data: { item_id: item.id, title: item.title, purpose: item.purpose, route: item.route, kind: item.kind, need: cleanNeed, source: 'toolkit_finder' },
     });
     if (error) {
       toast({ title: 'Could not save this yet', variant: 'destructive' });

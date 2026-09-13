@@ -34,6 +34,7 @@ const MAP: Record<string, ToolRouteInfo> = {
   relapse_prevention: { label: 'Relapse prevention plan', route: '/tools?tool=relapse-prevention', section: 'Therapeutic tools › Safety planning', isTool: true },
   session_prep: { label: 'Session prep', route: '/tools?tool=session-prep', section: 'Therapeutic tools › Safety planning', isTool: true },
   weekly_reflection: { label: 'Weekly reflection', route: '/tools?tool=weekly-reflection', section: 'Therapeutic tools › Safety planning', isTool: true },
+  saved_recommendation: { label: 'Saved recommendation', route: '/tools', section: 'Your toolkit', isTool: true },
   worry_time: { label: 'Worry time', route: '/tools?tool=worry-time', section: 'Therapeutic tools › Thinking', isTool: true },
   change_readiness: { label: 'Change readiness', route: '/tools?tool=change-readiness', section: 'Therapeutic tools › Transitions', isTool: true },
   communication_templates: { label: 'Saying the hard thing', route: '/tools?tool=communication-templates', section: 'Therapeutic tools › Relationships', isTool: true },
@@ -71,6 +72,12 @@ export function toolEntryPreview(toolType: string | null | undefined, data: any)
   if (typeof d.mood_after === 'string' && MOOD_LABELS[d.mood_after]) return MOOD_LABELS[d.mood_after];
 
   switch (type) {
+    case 'saved_recommendation':
+      return typeof d.purpose === 'string' && d.purpose.trim()
+        ? d.purpose.trim()
+        : typeof d.need === 'string' && d.need.trim()
+          ? `Chosen for: ${d.need.trim()}`
+          : 'Saved to try later';
     case 'moment_ground_complete':
       return 'Completed the grounding sequence';
     case 'behavioral_activation':

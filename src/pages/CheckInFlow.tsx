@@ -860,7 +860,7 @@ export default function CheckInFlow() {
                        .order('connected_at', { ascending: true })
                        .limit(1)
                        .maybeSingle();
-                     navigate(data?.id ? `/my-therapist?connection=${encodeURIComponent(data.id)}&chat=1` : '/find-therapist');
+                      navigate(data?.id ? `/my-therapist?connection=${encodeURIComponent(data.id)}&chat=1` : '/find-support');
                    }}
                   onDone={() => {
                      finishCheckInPlan(savedRowId ?? resumeId);
