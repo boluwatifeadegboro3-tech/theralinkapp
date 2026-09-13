@@ -148,7 +148,6 @@ export function MonthInReview() {
         type="button"
         onClick={handleShare}
         disabled={sharing}
-        className="inline-flex items-center gap-2 text-[13px] underline-offset-4 hover:underline disabled:opacity-50"
         className="inline-flex items-center gap-2 text-[13px] text-primary underline-offset-4 hover:underline disabled:opacity-50"
       >
         {sharing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : navigator.share ? <Share2 className="h-3.5 w-3.5" /> : <Download className="h-3.5 w-3.5" />}
