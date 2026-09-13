@@ -96,6 +96,9 @@ describe("CheckInFlow smoke test (mocked backend)", () => {
   it("completes a conversational check-in and produces a valid save + recommendation", async () => {
     render(<CheckInFlow />, { initialEntries: ["/check-in"] });
 
+    // No saved focus in this fixture: begin with free writing.
+    fireEvent.click(await screen.findByRole('button', { name: 'Write what is on my mind' }));
+
     // --- The conversation. The AI service is mocked as unavailable, so this
     // also proves the deterministic fallback questions keep the check-in
     // moving and still save. ---

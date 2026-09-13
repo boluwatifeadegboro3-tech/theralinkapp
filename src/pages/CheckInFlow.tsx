@@ -23,7 +23,7 @@ import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { useTranslation } from 'react-i18next';
 import {
   CREAM, FOREST, FOREST_DEEP, INK, INK_SOFT, WHITE,
-  HELP_OPTION_TO_NEED_SLUG, NEED_SLUG_TO_HELP_OPTION, type CheckInAnalysis,
+  NEED_SLUG_TO_HELP_OPTION, type CheckInAnalysis,
 } from './check-in-flow/constants';
 import {
   analyzeCheckInText, distressSignal, getTimeBand, openingQuestionFor, unique,
