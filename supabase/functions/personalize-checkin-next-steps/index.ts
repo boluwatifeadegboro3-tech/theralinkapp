@@ -56,7 +56,7 @@ serve(async (req) => {
     }
 
     const body = await req.json();
-    const { theme, steps, signals, exclude_ids, feeling_state } = body || {};
+    const { theme, steps, signals, exclude_ids, feeling_state, concerns } = body || {};
     const excludeIds: string[] = Array.isArray(exclude_ids) ? exclude_ids.map(String) : [];
     const feelingState = feeling_state === "okay" ? "okay" : "struggling";
 
@@ -87,6 +87,17 @@ serve(async (req) => {
     const recentUnhelpful = Array.isArray(signals?.recentUnhelpful) ? signals.recentUnhelpful.slice(0, 10) : [];
     const recurringMoodWords = Array.isArray(signals?.recurringMoodWords) ? signals.recurringMoodWords.slice(0, 5) : [];
     const isAlternativeRound = excludeIds.length > 0;
+    const concernList = Array.isArray(concerns)
+      ? concerns
+          .filter((item: any) => item && typeof item.label === "string")
+          .slice(0, 12)
+          .map((item: any, index: number) => ({
+            id: String(item.id || `concern_${index + 1}`).slice(0, 60),
+            label: String(item.label).slice(0, 80),
+            evidence: String(item.evidence || "").slice(0, 220),
+          }))
+      : [];
+    const localHour = Number.isFinite(Number(body?.local_hour)) ? Math.max(0, Math.min(23, Number(body.local_hour))) : null;
 
     const sys = `You are Theralink, a calm clinical voice writing next-step cards a user sees right after their check in.
 You will receive a JSON object with:
@@ -95,6 +106,8 @@ You will receive a JSON object with:
 - "signals": the user's check in (their own words, mood words, body zones, mood and stress scores, plus recentHelpful/recentUnhelpful step ids and recurringMoodWords — see rules below)
 - "feeling_state": "struggling" or "okay"
 - "exclude_ids": step ids already tried that did not help (only when the user said they feel the same or worse)
+- "concerns": every distinct concern identified in this check in
+- "local_hour": the person's current local hour
 Return ONLY JSON: { "theme": string, "steps": [...] }.
 
 Rules for the in-app steps you were given:
@@ -106,9 +119,10 @@ Rules for the in-app steps you were given:
 
 Rules for ADDED real-life steps:
 - Add 1-3 extra steps for things the user can do in real life, away from the app, that directly address what they wrote (e.g. a short walk, texting one person, drinking water, stepping away from a screen, writing a list on paper, going to bed earlier).
-- Everything the user wrote about must be covered by at least one step (in-app or real-life).
+- Every concern must be covered by at least one step. Put that concern's id in the step's "concern" field. Add as many steps as needed for complete coverage; do not silently drop a concern.
 - A real-life step has: "id": "real_<short_slug>", "when": "Right now" | "Today" | "Tonight", "tool": "real_life", "route": "", "cta": "Mark as done".
 - If feeling_state is "okay", steps should MAINTAIN their wellbeing (protect the routine, savour what worked, rest), not fix problems.
+- Respect local_hour. Do not suggest daylight, waking, going outside alone, contacting someone who may be asleep, exercise, caffeine, or errands at an unsuitable hour. Use an immediate indoor alternative when needed.
 ${isAlternativeRound ? `- The user already tried these step ids and feels the same or worse: ${excludeIds.join(", ")}. Do NOT return any of them. Generate 3-5 FRESH, meaningfully different ideas (mix real-life and in-app). Always include one in-app step with id "talk_to_thera", tool "thera", route "/thera", cta "Open Thera", when "When you are ready".` : ""}
 - "theme" may be rewritten in under 6 words.
 - Return strictly valid JSON, no markdown, no commentary.`;
@@ -118,6 +132,8 @@ ${isAlternativeRound ? `- The user already tried these step ids and feels the sa
       steps,
       feeling_state: feelingState,
       exclude_ids: excludeIds,
+      local_hour: localHour,
+      concerns: concernList,
       signals: { openingText, oneSentence, moodWords, bodyZones, moodInt, stressInt, recentHelpful, recentUnhelpful, recurringMoodWords },
     };
 
@@ -169,6 +185,7 @@ ${isAlternativeRound ? `- The user already tried these step ids and feels the sa
           cta: "Mark as done",
           route: "",
           tool: "real_life",
+          concern: typeof s.concern === "string" ? s.concern.slice(0, 60) : undefined,
         };
       }
       // In-app step: route must be allowed.
@@ -203,7 +220,7 @@ ${isAlternativeRound ? `- The user already tried these step ids and feels the sa
       const themeOut =
         personalized && typeof personalized.theme === "string" && personalized.theme.trim()
           ? personalized.theme.trim() : "A few different things to try";
-      return new Response(JSON.stringify({ theme: themeOut, steps: fresh.slice(0, 5) }), {
+      return new Response(JSON.stringify({ theme: themeOut, steps: fresh.slice(0, Math.max(5, concernList.length)) }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
@@ -229,13 +246,31 @@ ${isAlternativeRound ? `- The user already tried these step ids and feels the sa
         ...s,
         title: typeof p?.title === "string" && p.title.trim() ? p.title.trim() : s.title,
         detail: typeof p?.detail === "string" && p.detail.trim() ? p.detail.trim() : s.detail,
+        concern: typeof p?.concern === "string" ? p.concern : undefined,
       };
     });
     const themeOut =
       personalized && typeof personalized.theme === "string" && personalized.theme.trim()
         ? personalized.theme.trim() : theme;
 
-    return new Response(JSON.stringify({ theme: themeOut, steps: [...merged, ...extraRealLife.slice(0, 3)] }), {
+    const combined = [...merged, ...extraRealLife];
+    const covered = new Set(combined.map((step) => step.concern).filter(Boolean));
+    for (const concern of concernList) {
+      if (covered.has(concern.id)) continue;
+      combined.push({
+        id: `real_${concern.id}`,
+        when: localHour != null && (localHour >= 22 || localHour < 6) ? "Right now" : "Today",
+        title: `Make space for ${concern.label}`.slice(0, 80),
+        detail: concern.evidence
+          ? `Choose one small, safe action that responds to “${concern.evidence}”.`.slice(0, 200)
+          : `Choose one small, safe action that directly supports ${concern.label}.`.slice(0, 200),
+        cta: "Mark as done",
+        route: "",
+        tool: "real_life",
+        concern: concern.id,
+      });
+    }
+    return new Response(JSON.stringify({ theme: themeOut, steps: combined }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (e) {
