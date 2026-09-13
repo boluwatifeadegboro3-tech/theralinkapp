@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Check, X, ArrowLeft, Plus, Loader2 } from 'lucide-react';
 import { useSmartBack } from '@/hooks/useSmartBack';
 
@@ -26,6 +26,7 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { goBack } = useSmartBack('/settings');
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [customEntries, setCustomEntries] = useState<string[]>([]);
@@ -151,7 +152,8 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
       onComplete();
     } else {
       toast({ title: 'Saved', description: 'Theralink will use this to shape what you see.' });
-      navigate('/dashboard');
+      const returnTo = searchParams.get('returnTo');
+      navigate(returnTo?.startsWith('/') ? returnTo : '/dashboard');
     }
   };
 
