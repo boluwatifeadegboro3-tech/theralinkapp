@@ -141,6 +141,8 @@ ${isAlternativeRound ? `- The user already tried these step ids and feels the sa
       exclude_ids: excludeIds,
       local_hour: localHour,
       concerns: concernList,
+      theralink_catalogue: catalogue,
+
       signals: { openingText, oneSentence, moodWords, bodyZones, moodInt, stressInt, recentHelpful, recentUnhelpful, recurringMoodWords },
     };
 
