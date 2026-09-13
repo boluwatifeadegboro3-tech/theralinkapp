@@ -315,10 +315,9 @@ export default function CheckInFlow() {
   // Body/tension step only appears when tension actually came up.
   const tensionSignal = useMemo(
     () =>
-      (analysis?.bodyZones.length ?? 0) > 0 ||
-      allMoods.some((m) => ['tense', 'restless', 'anxious', 'raw'].includes(m)) ||
-      /tense|tension|tight|clench|knot|shoulders|jaw|headache|stomach|chest/.test(writtenText),
-    [analysis, allMoods, writtenText],
+      allMoods.some((m) => ['tense', 'restless'].includes(m)) ||
+      /tense|tension|tight|clench|knot|jaw|headache|butterflies|churn|racing heart|can'?t breathe/.test(writtenText),
+    [allMoods, writtenText],
   );
   const asksSleep = sleep === null && (tirednessSignal || !sleepLoggedToday);
 
