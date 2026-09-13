@@ -265,13 +265,6 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
           {t('checkInFlow.result.talkToTheraAboutThis')}
         </button>
         <button
-          onClick={onViewWellbeing}
-          className="text-[13px] underline-offset-4 hover:underline"
-          style={{ color: FOREST, fontFamily: "'Outfit', sans-serif" }}
-        >
-          {t('checkInFlow.result.viewMyWellbeing')}
-        </button>
-        <button
           onClick={onDone}
           className="text-[14px] underline-offset-4 hover:underline"
           style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
