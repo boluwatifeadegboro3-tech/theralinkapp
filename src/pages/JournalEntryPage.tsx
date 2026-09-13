@@ -65,7 +65,7 @@ export default function JournalEntryPage() {
     let cancelled = false;
     void supabase.from('check_ins').select('*').eq('id', id).eq('user_id', user.id).maybeSingle().then(({ data }) => {
       if (!cancelled) {
-        setEntry((data as Entry) ?? null);
+        setEntry((data as unknown as Entry) ?? null);
         setLoading(false);
       }
     });
