@@ -108,6 +108,8 @@ export function useSupportChat() {
       const summary = buildCheckInSummary(data);
       if (!summary) return true;
       setCheckInContext({ id: checkInId, summary });
+      const mainConcern = String(data.opening_answer || data.one_sentence || '').replace(/\s+/g, ' ').trim().slice(0, 150);
+      const feeling = (Array.isArray(data.mood_words) && data.mood_words[0]) || (Array.isArray(data.feeling_tags) && data.feeling_tags[0]);
       setMessages(prev => {
         if (prev.some((m) => m.id === `checkin-context-${checkInId}`)) return prev;
         return [
@@ -115,9 +117,9 @@ export function useSupportChat() {
           {
             id: `checkin-context-${checkInId}`,
             role: 'assistant',
-            content: `I have your check in here, so you do not need to repeat it.\n\n${summary}\n\nWhere should we start with this?`,
+            content: `I'm here with you${feeling ? ` in feeling ${feeling}` : ''}. I have what you shared${mainConcern ? ` about “${mainConcern}”` : ''}, so you don't need to explain it all again. What feels most important to stay with first?`,
             timestamp: new Date(),
-            chips: ['Sit with it', 'What stands out?', 'Help me unpack it'],
+            chips: ['Help me understand it', 'Help me feel steadier', 'Just listen for a moment'],
           },
         ];
       });
