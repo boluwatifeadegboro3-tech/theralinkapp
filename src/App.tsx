@@ -52,7 +52,6 @@ const MomentOverthinking = lazy(() => import("./pages/moments/Overthinking"));
 const MomentLow = lazy(() => import("./pages/moments/Low"));
 const MomentLonely = lazy(() => import("./pages/moments/Lonely"));
 const MomentPanicky = lazy(() => import("./pages/moments/Panicky"));
-const SkillLibrary = lazy(() => import("./pages/SkillLibrary"));
 const Tracks = lazy(() => import("./pages/Tracks"));
 
 // Lazy load infrequently visited pages
