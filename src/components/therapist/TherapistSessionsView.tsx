@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { CalendarDays, Inbox, Clock3 } from 'lucide-react';
+import { CalendarDays, Inbox, Clock3, CheckCircle2, Pencil } from 'lucide-react';
 import { addMinutes, isSameDay, parseISO } from 'date-fns';
 import { format } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { Button } from '@/components/ui/button';
 import { VideoSessionCard } from '@/components/communication';
 import type { VideoSession } from '@/hooks/useVideoSessions';
 import type { Client } from './types';
@@ -14,6 +15,8 @@ interface TherapistSessionsViewProps {
   activeClients: Client[];
   /** Lets this view link out to Requests / Availability instead of duplicating them. */
   onNavigate?: (view: TherapistView) => void;
+  /** Jump to Workspace's Notes tab for this client, after marking a session complete. */
+  onOpenSessionNotes?: (clientId: string) => void;
 }
 
 type Bucket = 'today' | 'upcoming' | 'past';
@@ -28,7 +31,7 @@ const TABS: { key: Bucket; label: string }[] = [
  * Every session across the whole caseload — today, upcoming and past —
  * with the join link opening 10 minutes before the start time.
  */
-export function TherapistSessionsView({ activeClients, onNavigate }: TherapistSessionsViewProps) {
+export function TherapistSessionsView({ activeClients, onNavigate, onOpenSessionNotes }: TherapistSessionsViewProps) {
   const { user } = useAuth();
   const { toast } = useToast();
   const [sessions, setSessions] = useState<VideoSession[]>([]);
@@ -126,6 +129,26 @@ export function TherapistSessionsView({ activeClients, onNavigate }: TherapistSe
     load();
   };
 
+  const clientIdFor = (tcId: string) =>
+    activeClients.find((c) => c.therapistClientId === tcId)?.client_user_id;
+
+  const markComplete = async (session: VideoSession, openNotes: boolean) => {
+    const { error } = await supabase
+      .from('therapist_client_video_sessions')
+      .update({ status: 'completed' })
+      .eq('id', session.id);
+    if (error) {
+      toast({ title: 'Error', description: 'Could not update the session. Please try again.', variant: 'destructive' });
+      return;
+    }
+    toast({ title: 'Session marked complete', description: openNotes ? 'Add session notes in Workspace.' : undefined });
+    load();
+    if (openNotes) {
+      const clientId = clientIdFor(session.therapist_client_id);
+      if (clientId) onOpenSessionNotes?.(clientId);
+    }
+  };
+
   const list = buckets[tab];
 
 
@@ -199,6 +222,26 @@ export function TherapistSessionsView({ activeClients, onNavigate }: TherapistSe
                 onCancel={cancelSession}
                 showCancelButton={tab !== 'past'}
               />
+              {tab === 'past' && s.status === 'scheduled' && (
+                <div className="flex gap-2 px-1">
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    className="gap-1.5 text-xs"
+                    onClick={() => markComplete(s, false)}
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5" /> Mark complete
+                  </Button>
+                  <Button
+                    size="sm"
+                    className="gap-1.5 text-xs"
+                    onClick={() => markComplete(s, true)}
+                    disabled={!onOpenSessionNotes || !clientIdFor(s.therapist_client_id)}
+                  >
+                    <Pencil className="h-3.5 w-3.5" /> Complete & add notes
+                  </Button>
+                </div>
+              )}
             </div>
           ))}
         </div>
