@@ -28,6 +28,8 @@ interface Row extends JournalEntryRow {
   time_band?: string | null;
   reflection?: string | null;
   additional_notes?: any;
+  next_steps?: any;
+  helped_response?: string | null;
 }
 
 type Filter = 'all' | 'checkins' | 'journal' | 'reflections' | 'ritual';

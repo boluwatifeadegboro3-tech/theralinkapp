@@ -150,7 +150,7 @@ ${isAlternativeRound ? `- The user already tried these step ids and feels the sa
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          model: "google/gemini-2.5-flash-lite",
+          model: "google/gemini-3.1-flash-lite",
           messages: [
             { role: "system", content: sys },
             { role: "user", content: JSON.stringify(userPayload) },
@@ -260,10 +260,10 @@ ${isAlternativeRound ? `- The user already tried these step ids and feels the sa
       combined.push({
         id: `real_${concern.id}`,
         when: localHour != null && (localHour >= 22 || localHour < 6) ? "Right now" : "Today",
-        title: `Make space for ${concern.label}`.slice(0, 80),
-        detail: concern.evidence
-          ? `Choose one small, safe action that responds to “${concern.evidence}”.`.slice(0, 200)
-          : `Choose one small, safe action that directly supports ${concern.label}.`.slice(0, 200),
+         title: localHour != null && (localHour >= 22 || localHour < 6) ? `Set ${concern.label} down for tonight`.slice(0, 80) : `Take one step with ${concern.label}`.slice(0, 80),
+         detail: localHour != null && (localHour >= 22 || localHour < 6)
+           ? `Write the next smallest step on paper, then give yourself permission to leave it until morning.`
+           : `Write one thing you can influence, then spend five minutes doing only that.`.slice(0, 200),
         cta: "Mark as done",
         route: "",
         tool: "real_life",

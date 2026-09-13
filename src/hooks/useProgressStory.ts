@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { flattenItemIds } from '@/lib/lifeExperiences';
 import { historyEntryKind, HISTORY_KIND_LABEL, type HistoryEntryKind } from '@/lib/historyEntry';
+import { formatFeelingTag } from '@/lib/checkin/tagLabels';
 
 export type StoryRange = '7d' | '30d' | '90d' | '1y';
 export const STORY_RANGE_DAYS: Record<StoryRange, number> = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 };
@@ -26,7 +27,7 @@ const MEASURES = [
 const PERIOD_WORD: Record<StoryRange, string> = { '7d': 'the week before', '30d': 'the month before', '90d': 'the three months before', '1y': 'the year before' };
 const mean = (values: number[]) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
 const dayKey = (value: Date) => `${value.getFullYear()}-${`${value.getMonth() + 1}`.padStart(2, '0')}-${`${value.getDate()}`.padStart(2, '0')}`;
-const readable = (value: unknown) => typeof value === 'string' ? value.replace(/[_-]+/g, ' ').trim().toLowerCase() : '';
+const readable = (value: unknown) => typeof value === 'string' ? formatFeelingTag(value).trim() : '';
 
 export function useProgressStory(range: StoryRange) {
   const { user } = useAuth();
