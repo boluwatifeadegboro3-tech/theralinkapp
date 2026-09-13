@@ -133,8 +133,6 @@ export default defineConfig(({ mode }) => ({
           ],
           // Lucide icons isolated so they cache independently of feature code
           'vendor-icons': ['lucide-react'],
-          // Heavy libraries that should be lazy-loaded
-          'vendor-charts': ['recharts'],
           'vendor-motion': ['framer-motion'],
           // Supabase
           'vendor-supabase': ['@supabase/supabase-js'],
@@ -144,8 +142,17 @@ export default defineConfig(({ mode }) => ({
           'vendor-date': ['date-fns'],
           // Form handling
           'vendor-forms': ['react-hook-form', '@hookform/resolvers', 'zod'],
-          // PDF/Report generation (used infrequently)
-          'vendor-pdf': ['jspdf', 'html2canvas'],
+          // recharts and jspdf/html2canvas are deliberately NOT manually
+          // chunked. Verified (via a diagnostic build with manualChunks
+          // disabled entirely) that Rollup's automatic chunking already
+          // splits each into its own chunk, reachable only from the pages
+          // that actually import it. Putting them in manualChunks instead
+          // made Vite's modulePreload polyfill treat them as always-needed
+          // vendor dependencies: every route ended up with a forced static
+          // import of the whole chunk, and index.html modulepreloaded it
+          // unconditionally — the exact "everyone downloads 618KB of PDF
+          // code on every page load" problem manual chunking was meant to
+          // avoid, just for a different reason.
         },
       },
     },
