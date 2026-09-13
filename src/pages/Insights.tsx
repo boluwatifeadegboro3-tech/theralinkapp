@@ -101,7 +101,7 @@ export default function Insights() {
           {isLoading || !data ? (
             <div className="space-y-4">
               {[0, 1, 2].map((i) => (
-                <div key={i} className="h-24 rounded-2xl animate-pulse" style={{ background: '#f0ece3' }} />
+                <div key={i} className="h-24 rounded-2xl animate-pulse" style={{ background: 'var(--neutral-skeleton)' }} />
               ))}
             </div>
           ) : data.stage === 'none' ? (

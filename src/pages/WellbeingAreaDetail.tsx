@@ -64,7 +64,7 @@ export default function WellbeingAreaDetail() {
         <TimeframeTabs value={timeframe} onChange={setTimeframe} />
 
         {isLoading || !area ? (
-          <div className="h-56 rounded-2xl animate-pulse" style={{ background: '#f0ece3' }} />
+          <div className="h-56 rounded-2xl animate-pulse" style={{ background: 'var(--neutral-skeleton)' }} />
         ) : (
           <>
             <div className="rounded-2xl p-5" style={directionStyle(area.direction)}>
@@ -103,11 +103,11 @@ export default function WellbeingAreaDetail() {
                           <stop offset="100%" stopColor={FOREST} stopOpacity={0} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid stroke="#f0ece3" vertical={false} />
+                      <CartesianGrid stroke="var(--neutral-skeleton)" vertical={false} />
                       <XAxis dataKey="label" tick={{ fontSize: 10, fill: MUTED }} axisLine={false} tickLine={false} minTickGap={28} />
                       <YAxis domain={[0, 10]} tick={{ fontSize: 10, fill: MUTED }} axisLine={false} tickLine={false} width={34} />
                       <Tooltip
-                        contentStyle={{ borderRadius: 12, border: '1px solid #ece9e0', fontSize: 12, color: INK }}
+                        contentStyle={{ borderRadius: 12, border: '1px solid var(--neutral-divider)', fontSize: 12, color: INK }}
                         formatter={(v: any) => [v == null ? 'No check-in recorded' : v, meta?.label ?? '']}
                       />
                       <Area type="monotone" dataKey="value" stroke={FOREST} strokeWidth={2} fill="url(#area-fill)" connectNulls={false} />
@@ -138,11 +138,11 @@ export default function WellbeingAreaDetail() {
               </p>
               <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                 {[
-                  ['Better days', area.betterDays, '#eef6f1'],
+                  ['Better days', area.betterDays, 'var(--positive-bg)'],
                   ['In between', area.middleDays, 'hsl(var(--cream))'],
-                  ['Difficult days', area.difficultDays, '#fbf3f0'],
+                  ['Difficult days', area.difficultDays, 'var(--negative-bg)'],
                 ].map(([label, value, bg]) => (
-                  <div key={label as string} className="rounded-xl py-3" style={{ background: bg as string, border: '1px solid #ece9e0' }}>
+                  <div key={label as string} className="rounded-xl py-3" style={{ background: bg as string, border: '1px solid var(--neutral-divider)' }}>
                     <p className="text-[20px] font-semibold" style={{ color: INK }}>{value as number}</p>
                     <p className="text-[11.5px] mt-0.5" style={{ color: INK_SOFT }}>{label as string}</p>
                   </div>
@@ -161,7 +161,7 @@ export default function WellbeingAreaDetail() {
                 <ChevronDown className="h-4 w-4 transition-transform" style={{ color: MUTED, transform: howOpen ? 'rotate(180deg)' : 'none' }} />
               </button>
               {howOpen && (
-                <div className="px-4 pb-4 text-[13px] leading-relaxed space-y-2 border-t" style={{ borderColor: '#ece9e0', color: INK_SOFT }}>
+                <div className="px-4 pb-4 text-[13px] leading-relaxed space-y-2 border-t" style={{ borderColor: 'var(--neutral-divider)', color: INK_SOFT }}>
                   <p className="pt-3">{meta?.source}</p>
                   <p>
                     Everything is placed on a 0-10 scale where higher is better, so stress is flipped and the 1-5

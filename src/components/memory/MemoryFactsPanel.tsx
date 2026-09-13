@@ -51,13 +51,13 @@ export function MemoryFactsPanel() {
 
   if (loading) {
     return (
-      <section className="rounded-2xl p-5 animate-pulse" style={{ background: '#fff', border: '1px solid #ece9e0', height: 180 }} />
+      <section className="rounded-2xl p-5 animate-pulse" style={{ background: 'hsl(var(--card))', border: '1px solid var(--neutral-divider)', height: 180 }} />
     );
   }
 
   if (facts.length === 0) {
     return (
-      <section className="rounded-2xl p-5" style={{ background: '#fff', border: '1px solid #ece9e0' }}>
+      <section className="rounded-2xl p-5" style={{ background: 'hsl(var(--card))', border: '1px solid var(--neutral-divider)' }}>
         <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: ACCENT }}>What Thera remembers</p>
         <p className="text-[13px] mt-2" style={{ color: INK_SOFT }}>
           Nothing yet. As you journal and reflect, Thera will quietly note the people, events and patterns that matter. and show them here so you can edit or forget anything.
@@ -69,7 +69,7 @@ export function MemoryFactsPanel() {
   const visibleKinds = filter === 'all' ? kinds : kinds.filter((k) => k === filter);
 
   return (
-    <section className="rounded-2xl p-5" style={{ background: '#fff', border: '1px solid #ece9e0' }}>
+    <section className="rounded-2xl p-5" style={{ background: 'hsl(var(--card))', border: '1px solid var(--neutral-divider)' }}>
       <div className="flex items-baseline justify-between gap-3">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: ACCENT }}>What Thera remembers</p>
@@ -97,7 +97,7 @@ export function MemoryFactsPanel() {
                 <li
                   key={f.id}
                   className="flex items-start gap-2 rounded-lg px-3 py-2"
-                  style={{ background: f.user_pinned ? '#f0f6f3' : '#faf8f3', border: '1px solid #ece9e0' }}
+                  style={{ background: f.user_pinned ? '#f0f6f3' : 'var(--neutral-paper)', border: '1px solid var(--neutral-divider)' }}
                 >
                   <div className="min-w-0 flex-1">
                     <p className="text-[13px] font-medium leading-snug" style={{ color: INK }}>{f.subject}</p>
@@ -147,7 +147,7 @@ export function MemoryFactsPanel() {
         ))}
       </div>
 
-      <div className="mt-4 flex items-start gap-2 rounded-lg px-3 py-2" style={{ background: '#faf8f3', border: '1px solid #ece9e0' }}>
+      <div className="mt-4 flex items-start gap-2 rounded-lg px-3 py-2" style={{ background: 'var(--neutral-paper)', border: '1px solid var(--neutral-divider)' }}>
         <AlertCircle className="h-3.5 w-3.5 mt-0.5 shrink-0" style={{ color: MUTED }} />
         <p className="text-[11px] leading-relaxed" style={{ color: INK_SOFT }}>
           Memory is built only from your own words. Nothing here is shared with your therapist unless you choose to.
@@ -164,9 +164,9 @@ function FilterPill({ active, onClick, children }: { active: boolean; onClick: (
       onClick={onClick}
       className="px-2.5 py-1 rounded-full text-[11px] font-medium transition-colors"
       style={{
-        background: active ? ACCENT : '#fff',
-        color: active ? '#fff' : INK_SOFT,
-        border: `1px solid ${active ? ACCENT : '#ece9e0'}`,
+        background: active ? ACCENT : 'hsl(var(--card))',
+        color: active ? 'hsl(var(--card))' : INK_SOFT,
+        border: `1px solid ${active ? ACCENT : 'var(--neutral-divider)'}`,
       }}
     >
       {children}

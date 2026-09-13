@@ -21,7 +21,7 @@ export function TimeframeTabs({
         role="group"
         aria-label={t('progress.timeframes.choose')}
         className="flex gap-1 rounded-full p-1"
-        style={{ background: '#f2efe8', border: '1px solid #ece9e0' }}
+        style={{ background: '#f2efe8', border: '1px solid var(--neutral-divider)' }}
       >
         {timeframeList(t).map((tf) => {
           const active = tf.key === value;

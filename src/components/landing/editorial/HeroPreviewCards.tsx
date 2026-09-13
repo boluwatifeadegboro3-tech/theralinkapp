@@ -61,7 +61,7 @@ function TherapistMock({ wrapperClass, variant }: { wrapperClass: string; varian
           {stats.map((s) => (
             <div
               key={s.label}
-              style={{ background: '#fff', border: '1px solid #ece9e0', borderRadius: 14, padding: '10px 12px' }}
+              style={{ background: '#fff', border: '1px solid var(--neutral-divider)', borderRadius: 14, padding: '10px 12px' }}
             >
               <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 500 }}>{s.label}</div>
               <div style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 22, fontWeight: 600, color: INK, lineHeight: 1.1, marginTop: 2 }}>
@@ -191,7 +191,7 @@ function ClientMock({ wrapperClass, variant }: { wrapperClass: string; variant: 
                   fontWeight: 500,
                   background: done.includes(i) ? FOREST : '#fbfaf6',
                   color: done.includes(i) ? '#fff' : MUTED,
-                  border: i === todayIdx ? `1.5px solid ${SAGE}` : '1px solid #ece9e0',
+                  border: i === todayIdx ? `1.5px solid ${SAGE}` : '1px solid var(--neutral-divider)',
                 }}
               >
                 {d}
@@ -205,7 +205,7 @@ function ClientMock({ wrapperClass, variant }: { wrapperClass: string; variant: 
           <div
             style={{
               background: '#fff',
-              border: '1px solid #ece9e0',
+              border: '1px solid var(--neutral-divider)',
               borderRadius: 16,
               padding: '14px 14px 16px',
             }}
@@ -224,7 +224,7 @@ function ClientMock({ wrapperClass, variant }: { wrapperClass: string; variant: 
                     padding: '9px 2px',
                     textAlign: 'center',
                     background: i === 3 ? 'rgba(45,74,62,0.07)' : '#fbfaf6',
-                    border: i === 3 ? `1.5px solid ${FOREST}` : '1px solid #ece9e0',
+                    border: i === 3 ? `1.5px solid ${FOREST}` : '1px solid var(--neutral-divider)',
                   }}
                 >
                   <div style={{ fontSize: 18, lineHeight: 1.2 }}>{f.e}</div>

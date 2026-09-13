@@ -96,7 +96,7 @@ export default function WellbeingGoal() {
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
         <div className="w-full max-w-2xl mx-auto space-y-5">
           {isLoading ? (
-            <div className="h-40 rounded-2xl animate-pulse" style={{ background: '#f0ece3' }} />
+            <div className="h-40 rounded-2xl animate-pulse" style={{ background: 'var(--neutral-skeleton)' }} />
           ) : !goal ? (
             <div className="rounded-2xl p-6 text-center" style={CARD}>
               <p className="text-[16px] font-semibold" style={{ color: INK }}>
@@ -116,7 +116,7 @@ export default function WellbeingGoal() {
             </div>
           ) : (
             <>
-              <section className="rounded-2xl p-6" style={{ background: '#eef6f1', border: '1px solid #c8e0d4' }}>
+              <section className="rounded-2xl p-6" style={{ background: 'var(--positive-bg)', border: '1px solid var(--positive-border)' }}>
                 <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: FOREST }}>
                   Day {dayNumber} of {goal.timeframe_days}
                 </p>
@@ -208,7 +208,7 @@ export default function WellbeingGoal() {
                   placeholder="What changed? What helped?"
                   rows={3}
                   className="w-full rounded-xl p-3 text-[13.5px] outline-none"
-                  style={{ background: '#faf8f3', border: '1px solid #ece9e0', color: INK }}
+                  style={{ background: 'var(--neutral-paper)', border: '1px solid var(--neutral-divider)', color: INK }}
                 />
                 <div className="flex flex-wrap gap-2">
                   <button
@@ -246,7 +246,7 @@ export default function WellbeingGoal() {
                 Earlier focuses
               </p>
               {past.map((g) => (
-                <div key={g.id} className="py-1.5" style={{ borderTop: '1px solid #f0ece3' }}>
+                <div key={g.id} className="py-1.5" style={{ borderTop: '1px solid var(--neutral-skeleton)' }}>
                   <p className="text-[13.5px] font-semibold" style={{ color: INK }}>{g.statement}</p>
                   <p className="text-[12.5px]" style={{ color: MUTED }}>
                     {goalAreaLabel(g.area_key)} · {g.started_on} to {g.ends_on}

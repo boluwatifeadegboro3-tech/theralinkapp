@@ -38,7 +38,7 @@ export function RecoveryCard({ start, now, faster }: Props) {
             {t('progress.recovery.minutes', { count: start })}
           </p>
         </div>
-        <div className="rounded-xl p-3.5" style={{ background: '#eef6f1' }}>
+        <div className="rounded-xl p-3.5" style={{ background: 'var(--positive-bg)' }}>
           <p className="text-[11.5px]" style={{ color: '#4a7a63' }}>
             {t('progress.recovery.now')}
           </p>

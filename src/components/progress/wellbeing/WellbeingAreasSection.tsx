@@ -57,7 +57,7 @@ export function WellbeingAreasSection() {
       {isLoading || !data ? (
         <div className="space-y-4">
           {[0, 1].map((i) => (
-            <div key={i} className="h-32 rounded-2xl animate-pulse" style={{ background: '#f0ece3' }} />
+            <div key={i} className="h-32 rounded-2xl animate-pulse" style={{ background: 'var(--neutral-skeleton)' }} />
           ))}
         </div>
       ) : (
@@ -80,7 +80,7 @@ export function WellbeingAreasSection() {
           </div>
 
           {data.lowData && (
-            <div className="rounded-2xl p-4" style={{ background: 'hsl(var(--cream))', border: '1px solid #ece9e0' }}>
+            <div className="rounded-2xl p-4" style={{ background: 'hsl(var(--cream))', border: '1px solid var(--neutral-divider)' }}>
               <p className="text-[13px] leading-snug" style={{ color: INK_SOFT }}>
                 {t('progress.wellbeingAreas.lowDataNote', { count: data.checkInCount })}
               </p>

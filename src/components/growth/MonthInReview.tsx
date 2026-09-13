@@ -81,7 +81,7 @@ export function MonthInReview() {
     setSharing(true);
     try {
       const html2canvas = (await import('html2canvas')).default;
-      const canvas = await html2canvas(cardRef.current, { scale: 2, backgroundColor: '#faf8f3', logging: false });
+      const canvas = await html2canvas(cardRef.current, { scale: 2, backgroundColor: 'var(--neutral-paper)', logging: false });
       canvas.toBlob(async (blob) => {
         if (!blob) { setSharing(false); return; }
         const file = new File([blob], `theralink-${stats.label.replace(' ', '-').toLowerCase()}.png`, { type: 'image/png' });
@@ -108,13 +108,13 @@ export function MonthInReview() {
 
   return (
     <div className="space-y-3">
-      <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: '#9e9889' }}>
+      <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--neutral-caption)' }}>
         {t('progress.monthInReview.title')}
       </p>
       <div
         ref={cardRef}
         className="rounded-2xl p-6"
-        style={{ background: '#fff', border: '1px solid #ece9e0', fontFamily: "'Outfit', sans-serif" }}
+        style={{ background: '#fff', border: '1px solid var(--neutral-divider)', fontFamily: "'Outfit', sans-serif" }}
       >
         <div className="flex items-center gap-2 mb-4">
           <CalendarHeart className="h-4 w-4" style={{ color: '#2d4a3e' }} />
@@ -131,7 +131,7 @@ export function MonthInReview() {
             {t('progress.monthInReview.mostPresent')} <strong style={{ color: '#2d4a3e' }}>{stats.topTags.join(', ')}</strong>
           </p>
         )}
-        <p className="text-[10px] mt-4 text-center" style={{ color: '#9e9889' }}>theralinkapp.me</p>
+        <p className="text-[10px] mt-4 text-center" style={{ color: 'var(--neutral-caption)' }}>theralinkapp.me</p>
       </div>
       <button
         type="button"
@@ -149,8 +149,8 @@ export function MonthInReview() {
 
 function Cell({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl p-3" style={{ background: '#faf8f3', border: '1px solid #ece9e0' }}>
-      <p className="text-[10.5px] uppercase tracking-wider" style={{ color: '#9e9889' }}>{label}</p>
+    <div className="rounded-xl p-3" style={{ background: 'var(--neutral-paper)', border: '1px solid var(--neutral-divider)' }}>
+      <p className="text-[10.5px] uppercase tracking-wider" style={{ color: 'var(--neutral-caption)' }}>{label}</p>
       <p className="text-[17px] font-semibold mt-0.5" style={{ color: '#1a1a14' }}>{value}</p>
     </div>
   );

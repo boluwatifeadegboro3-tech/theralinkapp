@@ -102,8 +102,8 @@ export default function WellbeingGoalNew() {
                     aria-pressed={active}
                     className="rounded-xl p-3 text-left transition-colors"
                     style={{
-                      background: active ? '#eef6f1' : '#faf8f3',
-                      border: `1px solid ${active ? '#c8e0d4' : '#ece9e0'}`,
+                      background: active ? 'var(--positive-bg)' : 'var(--neutral-paper)',
+                      border: `1px solid ${active ? 'var(--positive-border)' : 'var(--neutral-divider)'}`,
                     }}
                   >
                     <span className="text-[13.5px] font-semibold block" style={{ color: INK }}>
@@ -138,8 +138,8 @@ export default function WellbeingGoalNew() {
                       aria-pressed={o === outcome}
                       className="w-full rounded-xl p-3 text-left text-[13.5px]"
                       style={{
-                        background: o === outcome ? '#eef6f1' : '#faf8f3',
-                        border: `1px solid ${o === outcome ? '#c8e0d4' : '#ece9e0'}`,
+                        background: o === outcome ? 'var(--positive-bg)' : 'var(--neutral-paper)',
+                        border: `1px solid ${o === outcome ? 'var(--positive-border)' : 'var(--neutral-divider)'}`,
                         color: INK,
                       }}
                     >
@@ -159,7 +159,7 @@ export default function WellbeingGoalNew() {
                   placeholder={suggestStatement(areaKey, outcome)}
                   rows={3}
                   className="w-full rounded-xl p-3 text-[13.5px] outline-none"
-                  style={{ background: '#faf8f3', border: '1px solid #ece9e0', color: INK }}
+                  style={{ background: 'var(--neutral-paper)', border: '1px solid var(--neutral-divider)', color: INK }}
                 />
                 <p className="text-[12px]" style={{ color: MUTED }}>
                   Leave it blank to use the suggestion.
@@ -179,8 +179,8 @@ export default function WellbeingGoalNew() {
                       aria-pressed={t.days === timeframe}
                       className="rounded-xl p-3 text-left"
                       style={{
-                        background: t.days === timeframe ? '#eef6f1' : '#faf8f3',
-                        border: `1px solid ${t.days === timeframe ? '#c8e0d4' : '#ece9e0'}`,
+                        background: t.days === timeframe ? 'var(--positive-bg)' : 'var(--neutral-paper)',
+                        border: `1px solid ${t.days === timeframe ? 'var(--positive-border)' : 'var(--neutral-divider)'}`,
                       }}
                     >
                       <span className="text-[13.5px] font-semibold block" style={{ color: INK }}>{t.label}</span>
@@ -206,7 +206,7 @@ export default function WellbeingGoalNew() {
                 onClick={submit}
                 disabled={create.isPending}
                 className="w-full rounded-full px-5 py-3 text-[14px] font-semibold disabled:opacity-60"
-                style={{ background: FOREST, color: '#fff' }}
+                style={{ background: FOREST, color: 'hsl(var(--card))' }}
               >
                 {create.isPending ? 'Setting your focus…' : 'Start this focus'}
               </button>
