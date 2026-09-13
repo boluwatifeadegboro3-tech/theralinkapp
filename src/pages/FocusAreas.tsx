@@ -77,7 +77,7 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
       toast({ title: "Couldn't save", description: error.message, variant: 'destructive' });
       return;
     }
-    await refreshProfile();
+    if (typeof refreshProfile === 'function') await refreshProfile();
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: ['dashboard-data'] }),
       queryClient.invalidateQueries({ queryKey: ['progress-story'] }),

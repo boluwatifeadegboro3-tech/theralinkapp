@@ -124,7 +124,7 @@ describe("CheckInFlow smoke test (mocked backend)", () => {
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
 
     // --- Result screen ---
-    await waitFor(() => expect(screen.getByText("Here's what we noticed")).toBeInTheDocument(), { timeout: 5000 });
+    await waitFor(() => expect(screen.getByText('What I heard')).toBeInTheDocument(), { timeout: 5000 });
 
     // The check-in must actually save, with usable scores.
     expect(insertedPayloads.check_ins).toHaveLength(1);

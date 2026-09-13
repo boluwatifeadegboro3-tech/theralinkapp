@@ -69,7 +69,7 @@ export default function CheckInFlow() {
   useEffect(() => {
     clearCheckInReturn();
     if (resumeId) setCompletedStepIds(getCompletedCheckInSteps(resumeId));
-    void refreshProfile();
+    if (typeof refreshProfile === 'function') void refreshProfile();
   }, [resumeId, refreshProfile]);
 
   // --- Conversation state -------------------------------------------------
@@ -393,9 +393,6 @@ export default function CheckInFlow() {
       reflection_text: transcriptText || null,
       reflection: aiSummary,
       next_steps: initialPlan,
-      needs_help_now: wouldHelpAnswers.length
-        ? wouldHelpAnswers.map((h) => HELP_OPTION_TO_NEED_SLUG[h]).filter(Boolean)
-        : null,
       additional_notes: {
         source: 'conversational_checkin_v3',
         analysis: currentAnalysis,
