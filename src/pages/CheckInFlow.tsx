@@ -860,7 +860,7 @@ export default function CheckInFlow() {
           sentence: s,
           stress,
           wellbeing,
-          tension: tensionSignal || (analysis ?? combined).bodyZones.length > 0,
+          tension: tensionSignal,
           // Never drop the step the person is standing on.
           moodsKnown: stepIdx !== 1 && prefillTags.length > 0 && moods.length > 0,
         });
