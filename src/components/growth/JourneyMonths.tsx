@@ -1,4 +1,5 @@
-import { format, parseISO } from 'date-fns';
+import { parseISO } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
 import type { TimelineEvent } from '@/hooks/useJourneyData';
 

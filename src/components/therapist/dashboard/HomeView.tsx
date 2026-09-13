@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { format, parseISO, startOfDay, endOfDay, subDays, differenceInMinutes } from 'date-fns';
+import { parseISO, startOfDay, endOfDay, subDays, differenceInMinutes } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { AlertTriangle, Video, FileText, Clock, ClipboardEdit, ChevronRight, MessageCircle } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';

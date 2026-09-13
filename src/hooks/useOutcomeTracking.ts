@@ -3,8 +3,8 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
-import { startOfWeek, format } from 'date-fns';
-
+import { startOfWeek } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 export type OutcomeCheckin = {
   id: string;
   week_of: string;

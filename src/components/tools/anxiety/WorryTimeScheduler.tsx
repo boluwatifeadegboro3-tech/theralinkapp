@@ -10,7 +10,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from '@/hooks/use-toast';
-import { format } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
 
 type WorryEntry = {

@@ -6,7 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { UserPlus, Loader2, Clock, Inbox, CheckCircle2, XCircle, Ban } from 'lucide-react';
-import { formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow } from '@/lib/dateFormat';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 interface Row {

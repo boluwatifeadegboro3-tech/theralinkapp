@@ -12,8 +12,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from 'sonner';
-import { format, isToday, isTomorrow, addDays } from 'date-fns';
-
+import { isToday, isTomorrow, addDays } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 interface Assignment {
   id: string;
   circle_id: string;

@@ -842,7 +842,8 @@
       "errorToast": "送信できませんでした。少し時間をおいてもう一度お試しください。",
       "shared": "共有済み",
       "sending": "送信中…",
-      "shareButton": "このスナップショットを共有"
+      "shareButton": "このスナップショットを共有",
+      "messageContent": "共有したい進捗のスナップショットです:\n\n{{summary}}"
     },
     "monthInReview": {
       "title": "今月の振り返り",
@@ -985,6 +986,243 @@
       "aboutTheSame": "{{previousLabel}}とだいたい同じです。",
       "better": "{{previousLabel}}より{{amount}}良いです。",
       "harder": "{{previousLabel}}より{{amount}}大変です。"
+    },
+    "journeyData": {
+      "dimLabels": {
+        "anxiety": "不安",
+        "stress": "ストレス",
+        "mood": "気分",
+        "calm": "落ち着き",
+        "confidence": "自信",
+        "selfEsteem": "自己肯定感",
+        "motivation": "やる気",
+        "energy": "エネルギー",
+        "sleep": "睡眠",
+        "social": "対人関係",
+        "burnout": "燃え尽き",
+        "overthinking": "考えすぎ",
+        "relationships": "人間関係",
+        "workStudy": "仕事・勉強",
+        "recovery": "回復",
+        "copingTools": "対処ツール",
+        "reflection": "振り返り"
+      },
+      "wheelLabels": {
+        "consistency": "継続性"
+      },
+      "guidedTrackFallback": "ガイド付きトラック",
+      "trends": {
+        "mood": {
+          "label": "気分",
+          "better": "気分が改善しています",
+          "worse": "気分が落ち込んでいます",
+          "flat": "気分は安定しています",
+          "detail": "最初の2週間と比べた、日々の気分の評価"
+        },
+        "stress": {
+          "label": "ストレス",
+          "better": "ストレスが軽減しています",
+          "worse": "ストレスが増加しています",
+          "flat": "ストレスは安定しています",
+          "detail": "最初の2週間と比べた、報告されたプレッシャーの度合い"
+        },
+        "reflection": {
+          "label": "振り返り",
+          "better": "振り返りがより継続的になっています",
+          "worse": "振り返りの頻度が減っています",
+          "flat": "振り返りは安定しています",
+          "detail": "最初の2週間と比べた、直近14日間の記録頻度"
+        },
+        "coping": {
+          "label": "対処ツール",
+          "better": "対処スキルが向上しています",
+          "worse": "ツールの使用頻度が減っています",
+          "flat": "ツールの使用は安定しています",
+          "detail": "つらい時にツールを使う頻度"
+        },
+        "dim": {
+          "improving": "{{label}}が改善しています",
+          "needsAttention": "{{label}}に注意が必要です",
+          "steady": "{{label}}は安定しています",
+          "detail": "あなたが共有した内容に基づいています"
+        }
+      },
+      "timeline": {
+        "join": {
+          "title": "Theralinkに参加しました",
+          "body": "最初の一歩です。自分の気持ちに目を向けることを決めました。"
+        },
+        "firstCheckin": {
+          "title": "初めてのチェックイン",
+          "body": "初めて自分の気持ちを伝えました。気分 {{mood}}/10。"
+        },
+        "firstReflection": {
+          "title": "考えを言葉にしました",
+          "body": "初めての振り返りです。一人で抱え込む代わりに、名前を付けました。"
+        },
+        "firstTool": {
+          "title": "支えを求めました",
+          "body": "つらい瞬間に、役立つものを選びました。"
+        },
+        "streak7": {
+          "title": "7日連続",
+          "body": "取り組みが努力ではなく習慣になりました。"
+        },
+        "therapist": {
+          "title": "セラピストとつながりました",
+          "body": "あなたの振り返りが、セッションにも活かされるようになりました。"
+        },
+        "moodUp": {
+          "title": "気分が上向いています",
+          "body": "平均的な一日の気分が {{base}} から {{now}} (10点満点) に変わりました。"
+        },
+        "stressDown": {
+          "title": "ストレスが和らいでいます",
+          "body": "{{base}} から {{now}} (10点満点) に下がりました。"
+        }
+      },
+      "milestones": {
+        "firstReflection": {
+          "title": "言葉を見つけました",
+          "body": "初めて自分の考えを文章にしました。"
+        },
+        "firstWeek": {
+          "title": "1週間続けて取り組みました",
+          "body": "7日連続で自分自身に目を向けました。"
+        },
+        "fiftyCheckins": {
+          "title": "50回の正直な瞬間",
+          "body": "50回、本当の気持ちを伝えました。"
+        },
+        "hundredReflections": {
+          "title": "100回の振り返り",
+          "body": "100回、じっくり考えることを選びました。"
+        },
+        "therapist": {
+          "title": "誰かを迎え入れました",
+          "body": "あなたの歩みをセラピストとつなげました。"
+        },
+        "toolUser": {
+          "title": "10回のセルフケア",
+          "body": "10回、自分自身を大切にすることを選びました。"
+        },
+        "calmest": {
+          "title": "以前より軽やかに",
+          "body": "始めた頃よりもストレスが下がっています。"
+        },
+        "happiest": {
+          "title": "以前より明るく",
+          "body": "始めた頃よりも気分が良くなっています。"
+        }
+      },
+      "comparisons": {
+        "noData": "データなし",
+        "notEnough": "{{measure}}を比較するにはまだチェックインが不足しています。",
+        "same": "{{measure}}は{{thenLabel}}とほぼ同じです。",
+        "changed": "{{measure}}は{{thenLabel}}の{{then}}から{{nowLabel}}の{{now}}に変わりました。{{tail}}",
+        "goodDirection": "それはあなたが望む方向です。",
+        "worthNoticing": "以前より{{direction}}で、注目に値します。",
+        "lower": "低い",
+        "higher": "高い",
+        "measures": {
+          "mood": "気分",
+          "stress": "ストレス",
+          "checkins": "チェックイン",
+          "reflections": "書いた振り返り"
+        },
+        "scales": {
+          "outOf10Higher": "10点満点、高いほど良い",
+          "outOf10Lower": "10点満点、低いほど良い",
+          "daysShowedUp": "取り組んだ日数",
+          "entriesInPeriod": "この期間の記録数"
+        },
+        "labels": {
+          "whenJoined": "参加した時",
+          "now": "現在",
+          "earlierThisMonth": "今月の初め",
+          "last7Days": "直近7日間",
+          "first2Weeks": "最初の2週間",
+          "last14Days": "直近14日間"
+        }
+      },
+      "becoming": {
+        "selfAware": "自分自身への理解が深まっています。",
+        "pauseAndReach": "物事が悪化する前に、一呼吸おいて役立つものに手を伸ばしています。",
+        "askForHelp": "以前より早く助けを求められるようになっています。",
+        "recoveringFaster": "つらい日から立ち直るのが早くなっています。",
+        "buildingHabits": "健やかさを支える習慣を築いています。",
+        "puttingIntoWords": "気持ちを黙って抱え込む代わりに、言葉にしています。",
+        "lessPressure": "以前より抱えるプレッシャーが減っています。"
+      },
+      "notices": {
+        "reflectionMood": {
+          "title": "パターンを検出しました",
+          "body": "振り返りを書いた後、気分が上向く傾向があります。その日は気分を{{a}}前後と評価する一方、それ以外は{{b}}前後です。",
+          "basis": "あなたの振り返りと、その前後のチェックインに基づいています。"
+        },
+        "toolStress": {
+          "title": "普段あなたを助けているもの",
+          "body": "グラウンディングや落ち着かせるツールを使った翌日は、通常ストレスが低くなります。これはあなたにとって信頼できる方法です。",
+          "basis": "あなたのツール使用と翌日のチェックインに基づいています。"
+        },
+        "strengthTools": {
+          "title": "あなたの最大の強み",
+          "body": "ストレスの多い週でも対処ツールを使い続けています。多くの人は、最も必要な時にやめてしまいます。",
+          "basis": "ストレスが高い日のツール使用に基づいています。"
+        },
+        "consistency": {
+          "title": "あなたは取り組み続けています",
+          "body": "先月、{{count}}日間チェックインしました。この継続性こそが、パターンを見えるようにする要因です。",
+          "basis": "直近30日間のチェックインに基づいています。"
+        },
+        "therapist": {
+          "title": "あなたは一人ではありません",
+          "body": "あなたが共有することをセラピストが見ているので、セッションは実際の状況から始まります。",
+          "basis": "あなたのセラピストとのつながりに基づいています。"
+        },
+        "early": {
+          "title": "あなたの物語はまだ形成中です",
+          "body": "パターンを見るにはまだ十分な履歴がありません。もう少しチェックインを重ねると、このセクションは自然と埋まっていきます。",
+          "basis": "これまでに共有されたデータに基づいています。"
+        }
+      },
+      "wins": {
+        "showedUp_one": "今月{{count}}日チェックインしました。",
+        "showedUp_other": "今月{{count}}日チェックインしました。",
+        "reflected_one": "直近2週間で{{count}}件の振り返りを書きました。",
+        "reflected_other": "直近2週間で{{count}}件の振り返りを書きました。",
+        "tools_one": "最近、一人で抱え込む代わりに{{count}}回ツールを使いました。",
+        "tools_other": "最近、一人で抱え込む代わりに{{count}}回ツールを使いました。",
+        "modules_one": "ガイド付きトラックのレッスンを{{count}}件終えました。",
+        "modules_other": "ガイド付きトラックのレッスンを{{count}}件終えました。",
+        "settled": "つらい瞬間から自分を落ち着かせることができました。",
+        "run": "最長連続記録は{{count}}日間です。"
+      }
+    },
+    "areaDetail": {
+      "wellbeingFallback": "ウェルビーイング",
+      "metaDescriptionFallback": "あなたのウェルビーイングのこの部分がどう変化しているか。",
+      "rightNow": "現在",
+      "trend": "傾向",
+      "higherIsBetter": "高いほど常に良い",
+      "avg": "平均",
+      "needTwoOrMore": "この期間に2回以上チェックインすると、ここに線が引かれます。",
+      "noCheckInRecorded": "チェックインの記録がありません",
+      "daysRecorded_one": "{{total}}日中{{count}}日記録されています。空白は「チェックインの記録がありません」を意味し、0ではありません。",
+      "daysRecorded_other": "{{total}}日中{{count}}日記録されています。空白は「チェックインの記録がありません」を意味し、0ではありません。",
+      "whatChanged": "何が変わったか",
+      "nowLine": "現在: 直近{{label}}の平均は{{value}}です。",
+      "beforeLine": "以前: {{label}}にわたり{{value}}でした。",
+      "notEnoughData": "データが不足しています",
+      "noRecord": "記録なし",
+      "yourDays": "あなたの日々",
+      "betterDays": "良い日",
+      "inBetween": "その中間",
+      "difficultDays": "つらい日",
+      "howWeCalculated": "計算方法について",
+      "scaleExplainer": "すべて0〜10のスケールで表され、高いほど良いとされます。そのためストレスは反転し、1〜5の回答は2倍にされます。同じ日に複数のチェックインがある場合は平均されて1つのポイントになります。",
+      "directionExplainer": "傾向は直近{{label}}と{{previousLabel}}を比較します。0.5ポイント以上の変化は「変動あり」とみなされ、それより小さい変化は「安定」として扱われます。記録日数が3日未満の場合は、推測ではなく「学習中」と表示されます。",
+      "dayScoreExplainer": "良い日は7以上、つらい日は4未満のスコアです。"
     }
   },
   "appTour": {
@@ -1173,6 +1411,82 @@
         "body": "チェックインから始めましょう — 1分もかかりません。このツアーは設定からいつでも再生できます。",
         "cta": "最初のチェックインを始める"
       }
+    }
+  },
+  "focusGoal": {
+    "outcomes": {
+      "feelSteadier": "日々もっと安定した気持ちでいる",
+      "fewerDifficultDays": "つらい日を減らす",
+      "handleBetter": "起きた時にうまく対処する",
+      "understandTrigger": "何が引き金になっているかを理解する"
+    },
+    "timeframeOptions": {
+      "days14": {
+        "label": "14日間",
+        "blurb": "短い実験期間"
+      },
+      "days30": {
+        "label": "30日間",
+        "blurb": "実際の変化を見るのに十分な期間"
+      },
+      "days90": {
+        "label": "90日間",
+        "blurb": "ゆっくり進むもの向け"
+      }
+    },
+    "suggestStatementTemplate": "{{area}}について{{outcome}}たいです。",
+    "new": {
+      "title": "フォーカスを選ぶ",
+      "description": "取り組むウェルビーイングの領域を1つ選び、期間と出発点を設定します。",
+      "saved": "フォーカスが設定されました",
+      "saveFailed": "保存できませんでした。もう一度お試しください。",
+      "intro": "一度に1つの領域に取り組みます。今日の出発点を記録することで、最後に実際に何が変わったかを確認できます。",
+      "step1": "1. 何に取り組みたいですか?",
+      "suggestedFromCheckIns": "最近のチェックインから提案されています。",
+      "suggested": "提案",
+      "step2": "2. 「良くなった」とはどんな状態ですか?",
+      "step3": "3. あなたの言葉で目標を書いてください",
+      "leaveBlank": "空欄のままにすると提案が使われます。",
+      "step4": "4. 期間はどれくらいですか?",
+      "startingPoint": "あなたの出発点",
+      "baselineKnown": "{{area}}は直近30日間で10点中{{value}}です。これを基準に比較します。",
+      "baselineUnknown": "{{area}}の出発点を設定するには、まだチェックインが不足しています — チェックインするとすぐに記録します。",
+      "settingFocus": "フォーカスを設定中…",
+      "startFocus": "このフォーカスを始める"
+    },
+    "active": {
+      "title": "あなたのフォーカス",
+      "description": "取り組むと決めた1つのウェルビーイング領域を追跡します。",
+      "extended": "フォーカスが延長されました",
+      "closed": "フォーカスを終了しました。いつでも新しいものを選べます。",
+      "nothingInFocus": "現在フォーカスしているものはありません",
+      "nothingInFocusBody": "取り組むウェルビーイングの領域を1つ選んでください。出発点を記録し、その後の変化をお見せします。",
+      "chooseYourFocus": "フォーカスを選ぶ",
+      "dayOf": "{{total}}日中{{day}}日目",
+      "timeframeUp": "期間が終了しました — 振り返る時です。",
+      "daysToGo_one": "あと{{count}}日です。",
+      "daysToGo_other": "あと{{count}}日です。",
+      "againstStartingPoint": "出発点との比較",
+      "notEnoughToCompare": "比較するにはまだチェックインが不足しています。チェックインを続けると自動的に埋まっていきます。",
+      "nowVsStarted": "{{area}}: 現在{{now}}、開始時{{started}}",
+      "aboutTheSame": "今のところほぼ同じです — 初期はよくあることです。",
+      "better": "開始時より{{amount}}良くなっています。",
+      "harder": "開始時より{{amount}}つらくなっています。",
+      "seeTheDetail": "詳細を見る",
+      "whatWeAreLearning": "わかってきたこと",
+      "allYourInsights": "すべてのインサイト",
+      "todaysSupport": "今日のサポート",
+      "todaysSupportBody": "あなたの日々のフォーカスは、これまでの状態に応じてすでにステップを選んでいます。ここで完了したものはすべてこの目標に加算されます。",
+      "goToTodaysFocus": "今日のフォーカスへ移動",
+      "yourReview": "あなたの振り返り",
+      "endThisEarly": "早めに終了する",
+      "howDidItGo": "どうでしたか? ここに書いた内容はあなただけの非公開情報です。",
+      "reviewPlaceholder": "何が変わりましたか? 何が役立ちましたか?",
+      "keepGoing": "続ける",
+      "newFocus": "新しいフォーカス",
+      "takeABreak": "休憩する",
+      "earlierFocuses": "過去のフォーカス",
+      "earlierFocusMeta": "{{area}} · {{started}} 〜 {{ended}}"
     }
   }
 }

@@ -8,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { TherapistCredential } from '@/hooks/useTherapistCredentials';
 import { useAuth } from '@/lib/auth';
-import { format } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
 
 interface CredentialReviewModalProps {

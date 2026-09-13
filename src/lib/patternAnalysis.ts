@@ -1,5 +1,5 @@
-import { format, parseISO, getDay, getHours } from 'date-fns';
-
+import { parseISO, getDay, getHours } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 interface CheckIn {
   mood_int: number | null;
   stress_int: number | null;

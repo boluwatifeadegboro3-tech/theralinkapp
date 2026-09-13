@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { format } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { BadgeCheck, CalendarClock, FileDown, Loader2, PoundSterling, Sparkles } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';

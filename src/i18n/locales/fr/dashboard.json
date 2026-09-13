@@ -841,7 +841,8 @@
       "errorToast": "Cela n'a pas été envoyé. Réessayez dans un instant.",
       "shared": "Partagé",
       "sending": "Envoi…",
-      "shareButton": "Partager ce résumé"
+      "shareButton": "Partager ce résumé",
+      "messageContent": "Aperçu de progrès que je voulais partager :\n\n{{summary}}"
     },
     "monthInReview": {
       "title": "Votre mois en résumé",
@@ -984,6 +985,243 @@
       "aboutTheSame": "À peu près pareil que {{previousLabel}}.",
       "better": "{{amount}} mieux que {{previousLabel}}.",
       "harder": "{{amount}} plus difficile que {{previousLabel}}."
+    },
+    "journeyData": {
+      "dimLabels": {
+        "anxiety": "Anxiété",
+        "stress": "Stress",
+        "mood": "Humeur",
+        "calm": "Calme",
+        "confidence": "Confiance",
+        "selfEsteem": "Estime de soi",
+        "motivation": "Motivation",
+        "energy": "Énergie",
+        "sleep": "Sommeil",
+        "social": "Social",
+        "burnout": "Épuisement",
+        "overthinking": "Rumination",
+        "relationships": "Relations",
+        "workStudy": "Travail / études",
+        "recovery": "Récupération",
+        "copingTools": "Outils d'adaptation",
+        "reflection": "Réflexion"
+      },
+      "wheelLabels": {
+        "consistency": "Régularité"
+      },
+      "guidedTrackFallback": "Programme guidé",
+      "trends": {
+        "mood": {
+          "label": "Humeur",
+          "better": "L'humeur s'améliore",
+          "worse": "L'humeur baisse",
+          "flat": "L'humeur reste stable",
+          "detail": "Comment vous évaluez vos journées, comparé à vos deux premières semaines"
+        },
+        "stress": {
+          "label": "Stress",
+          "better": "Le stress diminue",
+          "worse": "Le stress augmente",
+          "flat": "Le stress reste stable",
+          "detail": "Le niveau de pression que vous ressentez, comparé à vos deux premières semaines"
+        },
+        "reflection": {
+          "label": "Réflexion",
+          "better": "La réflexion devient plus régulière",
+          "worse": "Vous réfléchissez moins souvent",
+          "flat": "La réflexion reste stable",
+          "detail": "À quelle fréquence vous notez vos pensées, ces 14 derniers jours par rapport à vos deux premières semaines"
+        },
+        "coping": {
+          "label": "Outils d'adaptation",
+          "better": "Les compétences d'adaptation augmentent",
+          "worse": "Vous utilisez les outils moins souvent",
+          "flat": "L'utilisation des outils reste stable",
+          "detail": "À quelle fréquence vous utilisez un outil quand les choses se compliquent"
+        },
+        "dim": {
+          "improving": "{{label}} s'améliore",
+          "needsAttention": "{{label}} a besoin d'attention",
+          "steady": "{{label}} stable",
+          "detail": "Basé sur ce que vous avez partagé"
+        }
+      },
+      "timeline": {
+        "join": {
+          "title": "Vous avez rejoint TheraLink",
+          "body": "Le premier pas. Vous avez décidé de prêter attention à ce que vous ressentez."
+        },
+        "firstCheckin": {
+          "title": "Votre premier check-in",
+          "body": "Vous avez dit comment vous vous sentiez pour la première fois. Humeur {{mood}}/10."
+        },
+        "firstReflection": {
+          "title": "Vous avez mis vos pensées en mots",
+          "body": "Votre première réflexion. Vous avez nommé quelque chose au lieu de le porter seul(e)."
+        },
+        "firstTool": {
+          "title": "Vous avez cherché du soutien",
+          "body": "Un moment difficile, et vous avez choisi quelque chose qui aide."
+        },
+        "streak7": {
+          "title": "Sept jours d'affilée",
+          "body": "Être présent(e) est devenu une habitude, pas un effort."
+        },
+        "therapist": {
+          "title": "Vous vous êtes connecté(e) à un thérapeute",
+          "body": "Vos réflexions vous accompagnent maintenant dans vos séances."
+        },
+        "moodUp": {
+          "title": "Votre humeur remonte",
+          "body": "Votre journée moyenne est passée de {{base}} à {{now}} sur 10."
+        },
+        "stressDown": {
+          "title": "Le stress s'apaise",
+          "body": "De {{base}} à {{now}} sur 10."
+        }
+      },
+      "milestones": {
+        "firstReflection": {
+          "title": "Vous avez trouvé les mots",
+          "body": "Vous avez mis vos pensées par écrit pour la première fois."
+        },
+        "firstWeek": {
+          "title": "Une semaine complète de présence",
+          "body": "Sept jours d'affilée à faire attention à vous-même."
+        },
+        "fiftyCheckins": {
+          "title": "Cinquante moments sincères",
+          "body": "Cinquante fois où vous avez dit la vérité sur ce que vous ressentiez."
+        },
+        "hundredReflections": {
+          "title": "Cent réflexions",
+          "body": "Cent fois où vous avez choisi de bien y réfléchir."
+        },
+        "therapist": {
+          "title": "Vous avez laissé quelqu'un entrer",
+          "body": "Vous avez connecté votre parcours à un thérapeute."
+        },
+        "toolUser": {
+          "title": "Dix moments de soin personnel",
+          "body": "Dix fois où vous avez choisi de prendre soin de vous."
+        },
+        "calmest": {
+          "title": "Plus léger qu'avant",
+          "body": "Votre stress est plus bas maintenant qu'à vos débuts."
+        },
+        "happiest": {
+          "title": "Plus lumineux qu'avant",
+          "body": "Votre humeur est meilleure maintenant qu'à vos débuts."
+        }
+      },
+      "comparisons": {
+        "noData": "aucune donnée",
+        "notEnough": "Pas encore assez de check-ins pour comparer {{measure}}.",
+        "same": "{{measure}} est à peu près la même chose que {{thenLabel}}.",
+        "changed": "{{measure}} est passé de {{then}} {{thenLabel}} à {{now}} {{nowLabel}}. {{tail}}",
+        "goodDirection": "C'est la direction que vous voulez.",
+        "worthNoticing": "{{direction}} qu'avant, ce qui mérite d'être noté.",
+        "lower": "Plus bas",
+        "higher": "Plus haut",
+        "measures": {
+          "mood": "Humeur",
+          "stress": "Stress",
+          "checkins": "Check-ins",
+          "reflections": "Réflexions écrites"
+        },
+        "scales": {
+          "outOf10Higher": "sur 10, plus haut est mieux",
+          "outOf10Lower": "sur 10, plus bas est mieux",
+          "daysShowedUp": "jours de présence",
+          "entriesInPeriod": "entrées sur la période"
+        },
+        "labels": {
+          "whenJoined": "lors de votre inscription",
+          "now": "maintenant",
+          "earlierThisMonth": "plus tôt ce mois-ci",
+          "last7Days": "au cours des 7 derniers jours",
+          "first2Weeks": "lors de vos deux premières semaines",
+          "last14Days": "au cours des 14 derniers jours"
+        }
+      },
+      "becoming": {
+        "selfAware": "Vous devenez plus conscient(e) de vous-même.",
+        "pauseAndReach": "Vous faites une pause et cherchez quelque chose qui aide avant que les choses ne s'aggravent.",
+        "askForHelp": "Vous demandez de l'aide plus tôt.",
+        "recoveringFaster": "Vous vous remettez plus vite des journées difficiles.",
+        "buildingHabits": "Vous construisez des habitudes qui soutiennent votre bien-être.",
+        "puttingIntoWords": "Vous mettez des mots sur vos sentiments au lieu de les porter en silence.",
+        "lessPressure": "Vous portez moins de pression qu'avant."
+      },
+      "notices": {
+        "reflectionMood": {
+          "title": "Schéma détecté",
+          "body": "Votre humeur a tendance à remonter après avoir écrit une réflexion. Ces jours-là, vous évaluez votre humeur autour de {{a}}, contre {{b}} les autres jours.",
+          "basis": "Basé sur vos réflexions et les check-ins qui les entourent."
+        },
+        "toolStress": {
+          "title": "Ce qui vous aide habituellement",
+          "body": "Le lendemain de l'utilisation d'un outil d'ancrage ou d'apaisement, votre stress est généralement plus bas. C'est un geste fiable pour vous.",
+          "basis": "Basé sur votre utilisation des outils et le check-in du lendemain."
+        },
+        "strengthTools": {
+          "title": "Votre plus grande force",
+          "body": "Vous continuez à utiliser des outils d'adaptation même pendant les semaines stressantes. La plupart des gens arrêtent justement quand ils en ont le plus besoin.",
+          "basis": "Basé sur votre utilisation des outils pendant vos journées les plus stressantes."
+        },
+        "consistency": {
+          "title": "Vous êtes présent(e)",
+          "body": "Vous vous êtes enregistré(e) {{count}} jours différents le mois dernier. Cette régularité est ce qui rend les schémas visibles en premier lieu.",
+          "basis": "Basé sur vos check-ins des 30 derniers jours."
+        },
+        "therapist": {
+          "title": "Vous ne faites pas cela seul(e)",
+          "body": "Votre thérapeute voit ce que vous choisissez de partager, donc les séances commencent là où vous en êtes réellement.",
+          "basis": "Basé sur votre connexion avec votre thérapeute."
+        },
+        "early": {
+          "title": "Votre histoire est encore en train de se former",
+          "body": "Il n'y a pas encore assez d'historique pour voir un schéma. Encore quelques check-ins et cette section commencera à se remplir d'elle-même.",
+          "basis": "Basé sur les données que vous avez partagées jusqu'à présent."
+        }
+      },
+      "wins": {
+        "showedUp_one": "Vous vous êtes enregistré(e) {{count}} jour ce mois-ci.",
+        "showedUp_other": "Vous vous êtes enregistré(e) {{count}} jours ce mois-ci.",
+        "reflected_one": "Vous avez écrit {{count}} réflexion au cours des deux dernières semaines.",
+        "reflected_other": "Vous avez écrit {{count}} réflexions au cours des deux dernières semaines.",
+        "tools_one": "Vous avez utilisé un outil {{count}} fois récemment au lieu de tenir seul(e).",
+        "tools_other": "Vous avez utilisé un outil {{count}} fois récemment au lieu de tenir seul(e).",
+        "modules_one": "Vous avez terminé {{count}} leçon d'un programme guidé.",
+        "modules_other": "Vous avez terminé {{count}} leçons d'un programme guidé.",
+        "settled": "Vous vous êtes recentré(e) après un moment difficile.",
+        "run": "Votre plus longue série de présence est de {{count}} jours d'affilée."
+      }
+    },
+    "areaDetail": {
+      "wellbeingFallback": "Bien-être",
+      "metaDescriptionFallback": "Comment cette partie de votre bien-être évolue.",
+      "rightNow": "Là, maintenant",
+      "trend": "Tendance",
+      "higherIsBetter": "Plus haut est toujours mieux",
+      "avg": "moy.",
+      "needTwoOrMore": "Deux check-ins ou plus sur cette période tracent la ligne ici.",
+      "noCheckInRecorded": "Aucun check-in enregistré",
+      "daysRecorded_one": "{{count}} jour enregistré sur {{total}}. Les écarts signifient \"Aucun check-in enregistré\", pas zéro.",
+      "daysRecorded_other": "{{count}} jours enregistrés sur {{total}}. Les écarts signifient \"Aucun check-in enregistré\", pas zéro.",
+      "whatChanged": "Ce qui a changé",
+      "nowLine": "Maintenant : {{value}} en moyenne sur les derniers {{label}}.",
+      "beforeLine": "Avant : {{value}} sur {{label}}.",
+      "notEnoughData": "pas assez de données",
+      "noRecord": "aucun relevé",
+      "yourDays": "Vos journées",
+      "betterDays": "Meilleures journées",
+      "inBetween": "Entre les deux",
+      "difficultDays": "Journées difficiles",
+      "howWeCalculated": "Comment nous avons calculé cela",
+      "scaleExplainer": "Tout est placé sur une échelle de 0 à 10 où plus haut est mieux, donc le stress est inversé et les réponses de 1 à 5 sont doublées. Plusieurs check-ins le même jour sont moyennés en un seul point.",
+      "directionExplainer": "La direction compare les derniers {{label}} avec {{previousLabel}}. Un changement d'un demi-point ou plus compte comme un mouvement ; tout changement plus petit est traité comme stable. Moins de trois jours enregistrés affiche \"Encore en apprentissage\" plutôt qu'une supposition.",
+      "dayScoreExplainer": "Les meilleures journées obtiennent 7 ou plus, les journées difficiles obtiennent moins de 4."
     }
   },
   "appTour": {
@@ -1172,6 +1410,82 @@
         "body": "Commencez par un check-in — moins d'une minute. Vous pouvez revoir cette visite à tout moment depuis les paramètres.",
         "cta": "Démarrer mon premier check-in"
       }
+    }
+  },
+  "focusGoal": {
+    "outcomes": {
+      "feelSteadier": "Se sentir plus stable au quotidien",
+      "fewerDifficultDays": "Avoir moins de journées difficiles",
+      "handleBetter": "Mieux gérer quand ça arrive",
+      "understandTrigger": "Comprendre ce qui déclenche cela"
+    },
+    "timeframeOptions": {
+      "days14": {
+        "label": "14 jours",
+        "blurb": "Une courte expérience"
+      },
+      "days30": {
+        "label": "30 jours",
+        "blurb": "Assez de temps pour voir un vrai changement"
+      },
+      "days90": {
+        "label": "90 jours",
+        "blurb": "Pour quelque chose qui évolue lentement"
+      }
+    },
+    "suggestStatementTemplate": "Je veux {{outcome}} concernant mon/ma {{area}}.",
+    "new": {
+      "title": "Choisissez votre priorité",
+      "description": "Choisissez un domaine de bien-être sur lequel travailler, avec un délai et un point de départ.",
+      "saved": "Votre priorité est définie",
+      "saveFailed": "Nous n'avons pas pu enregistrer cela. Veuillez réessayer.",
+      "intro": "Un domaine à la fois. Nous enregistrons d'où vous partez aujourd'hui afin que, à la fin, vous puissiez voir ce qui a vraiment changé.",
+      "step1": "1. Sur quoi voulez-vous travailler ?",
+      "suggestedFromCheckIns": "Suggéré à partir de vos check-ins récents.",
+      "suggested": "suggéré",
+      "step2": "2. À quoi ressemblerait le mieux ?",
+      "step3": "3. Votre objectif, dans vos propres mots",
+      "leaveBlank": "Laissez vide pour utiliser la suggestion.",
+      "step4": "4. Pendant combien de temps ?",
+      "startingPoint": "Votre point de départ",
+      "baselineKnown": "{{area}} se situe à {{value}} sur 10 au cours des 30 derniers jours. C'est à cela que nous comparerons.",
+      "baselineUnknown": "Nous n'avons pas encore assez de check-ins pour établir un point de départ pour {{area}} — nous en enregistrerons un dès que vous ferez un check-in.",
+      "settingFocus": "Définition de votre priorité…",
+      "startFocus": "Démarrer cette priorité"
+    },
+    "active": {
+      "title": "Votre priorité",
+      "description": "Suivez le domaine de bien-être que vous avez choisi de travailler.",
+      "extended": "Priorité prolongée",
+      "closed": "Priorité clôturée. Vous pouvez en choisir une nouvelle quand vous voulez.",
+      "nothingInFocus": "Rien en priorité pour le moment",
+      "nothingInFocusBody": "Choisissez un domaine de votre bien-être sur lequel travailler. Nous enregistrerons d'où vous partez, puis vous montrerons ce qui change.",
+      "chooseYourFocus": "Choisissez votre priorité",
+      "dayOf": "Jour {{day}} sur {{total}}",
+      "timeframeUp": "Votre délai est écoulé — le moment de faire le bilan.",
+      "daysToGo_one": "Encore {{count}} jour.",
+      "daysToGo_other": "Encore {{count}} jours.",
+      "againstStartingPoint": "Par rapport à votre point de départ",
+      "notEnoughToCompare": "Pas encore assez de check-ins pour comparer. Continuez à vous enregistrer et cela se remplira tout seul.",
+      "nowVsStarted": "{{area}} : {{now}} maintenant, {{started}} à vos débuts",
+      "aboutTheSame": "À peu près pareil pour l'instant — c'est normal au début.",
+      "better": "{{amount}} mieux qu'à vos débuts.",
+      "harder": "{{amount}} plus difficile qu'à vos débuts.",
+      "seeTheDetail": "Voir le détail",
+      "whatWeAreLearning": "Ce que nous apprenons",
+      "allYourInsights": "Toutes vos analyses",
+      "todaysSupport": "Soutien du jour",
+      "todaysSupportBody": "Votre priorité quotidienne choisit déjà des étapes selon comment vous allez. Tout ce que vous terminez ici compte pour cet objectif.",
+      "goToTodaysFocus": "Aller à la priorité du jour",
+      "yourReview": "Votre bilan",
+      "endThisEarly": "Terminer cela plus tôt",
+      "howDidItGo": "Comment ça s'est passé ? Tout ce que vous écrivez ici reste privé.",
+      "reviewPlaceholder": "Qu'est-ce qui a changé ? Qu'est-ce qui a aidé ?",
+      "keepGoing": "Continuer",
+      "newFocus": "Nouvelle priorité",
+      "takeABreak": "Faire une pause",
+      "earlierFocuses": "Priorités précédentes",
+      "earlierFocusMeta": "{{area}} · du {{started}} au {{ended}}"
     }
   }
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow } from '@/lib/dateFormat';
 import { BookmarkCheck, Check, ChevronDown, ChevronRight, X } from 'lucide-react';
 import { useSavedWork } from '@/hooks/useSavedWork';
 

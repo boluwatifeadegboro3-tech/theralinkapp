@@ -20,8 +20,8 @@ import { useToast } from '@/hooks/use-toast';
 import { SessionSlotPicker } from '@/components/therapist/SessionSlotPicker';
 import { RateTherapistCard } from '@/components/client/RateTherapistCard';
 
-import { format, addDays, startOfWeek } from 'date-fns';
-
+import { addDays, startOfWeek } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 interface TherapistConnection {
   connectionId: string;
   therapistUserId: string;

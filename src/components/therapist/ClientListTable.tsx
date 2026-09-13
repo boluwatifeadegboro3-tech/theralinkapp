@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Search, TrendingUp, TrendingDown, Minus, ChevronRight, MessageCircle } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow } from '@/lib/dateFormat';
 import type { Client } from './types';
 import { useTranslation } from 'react-i18next';
 

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { subDays, format } from 'date-fns';
+import { subDays } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { Activity, Brain, TrendingDown, Tag, Zap, Moon, Battery } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';

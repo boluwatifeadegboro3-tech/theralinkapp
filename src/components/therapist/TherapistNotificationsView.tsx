@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { formatDistanceToNow, isToday, isYesterday, differenceInDays } from 'date-fns';
+import { isToday, isYesterday, differenceInDays } from 'date-fns';
+import { formatDistanceToNow } from '@/lib/dateFormat';
 import { Bell, Inbox } from 'lucide-react';
 import { useNotifications, type NotificationRow } from '@/hooks/useNotifications';
 import { Button } from '@/components/ui/button';

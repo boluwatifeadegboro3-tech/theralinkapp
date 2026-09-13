@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo } from 'react';
-import { formatDistanceToNow, differenceInDays, format } from 'date-fns';
+import { differenceInDays } from 'date-fns';
+import { formatDistanceToNow, format } from '@/lib/dateFormat';
 import { Activity, Brain, Moon, Battery, TrendingUp, TrendingDown, Minus, Sparkles, Quote } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';

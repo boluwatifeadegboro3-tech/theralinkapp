@@ -1,4 +1,5 @@
-import { format, isToday, isYesterday, subDays, isAfter } from 'date-fns';
+import { isToday, isYesterday, subDays, isAfter } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { motion } from 'framer-motion';
 import { MessageSquare, Trash2, Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';

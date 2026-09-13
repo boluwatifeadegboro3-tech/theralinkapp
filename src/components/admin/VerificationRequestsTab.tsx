@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAdminCredentials, TherapistCredential } from '@/hooks/useTherapistCredentials';
 import { CredentialReviewModal } from './CredentialReviewModal';
-import { format } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
 
 type StatusFilter = 'all' | 'pending' | 'approved' | 'rejected';

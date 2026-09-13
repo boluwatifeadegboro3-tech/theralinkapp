@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { startOfDay, subDays, format, startOfWeek, endOfWeek } from 'date-fns';
-
+import { startOfDay, subDays, startOfWeek, endOfWeek } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 export interface DailyMetric {
   date: string;
   count: number;

@@ -6,8 +6,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { UserPlus, Loader2, Clock, Inbox } from 'lucide-react';
-import { formatDistanceToNow } from 'date-fns';
-
+import { formatDistanceToNow } from '@/lib/dateFormat';
 interface InvitationRow {
   id: string;
   token: string;

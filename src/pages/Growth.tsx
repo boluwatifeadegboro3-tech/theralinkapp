@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { format } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { ArrowDownRight, ArrowUpRight, Minus, Lock, Sparkles, ChevronDown, Lightbulb, Target, LifeBuoy, NotebookPen, Eye, ThumbsUp } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';

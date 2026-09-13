@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
-import { startOfWeek, addDays, format, isSameDay } from 'date-fns';
+import { startOfWeek, addDays, isSameDay } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 
 interface CheckInLite { created_at: string; mood_int?: number | null }

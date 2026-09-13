@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
-import { subDays, format } from 'date-fns';
+import { subDays } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Activity, TrendingUp, TrendingDown, Minus, Shield, AlertTriangle } from 'lucide-react';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';

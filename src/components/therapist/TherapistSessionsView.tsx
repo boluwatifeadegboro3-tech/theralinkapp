@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { CalendarDays, Inbox, Clock3 } from 'lucide-react';
-import { addMinutes, format, isSameDay, parseISO } from 'date-fns';
+import { addMinutes, isSameDay, parseISO } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';

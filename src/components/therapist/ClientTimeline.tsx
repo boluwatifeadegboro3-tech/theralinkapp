@@ -2,8 +2,7 @@ import { useMemo } from 'react';
 import { Clock, CheckCircle2, AlertTriangle, BookOpen, UserPlus, Flag } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { format } from 'date-fns';
-
+import { format } from '@/lib/dateFormat';
 interface TimelineEvent {
   id: string;
   type: 'joined' | 'track_started' | 'track_completed' | 'module_completed' | 'risk_flag' | 'milestone';

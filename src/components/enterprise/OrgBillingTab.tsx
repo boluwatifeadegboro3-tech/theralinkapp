@@ -6,8 +6,7 @@ import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { format } from 'date-fns';
-
+import { format } from '@/lib/dateFormat';
 interface OrganizationLicense {
   id: string;
   seat_count: number;

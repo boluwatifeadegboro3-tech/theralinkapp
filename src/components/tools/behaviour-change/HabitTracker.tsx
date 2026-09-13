@@ -6,7 +6,8 @@ import { Plus, X, Check } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
-import { format, startOfWeek, addDays, isSameDay } from 'date-fns';
+import { startOfWeek, addDays, isSameDay } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { useTranslation } from 'react-i18next';
 
 interface Habit {

@@ -1,4 +1,4 @@
-import { format } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { Check, CheckCheck } from 'lucide-react';
 import { cn } from '@/lib/utils';
 

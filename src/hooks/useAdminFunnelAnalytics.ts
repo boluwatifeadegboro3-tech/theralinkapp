@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { subDays, format, startOfDay, endOfDay } from 'date-fns';
-
+import { subDays, startOfDay, endOfDay } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 export interface FunnelStep {
   name: string;
   count: number;

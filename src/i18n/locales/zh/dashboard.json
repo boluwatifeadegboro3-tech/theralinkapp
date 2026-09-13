@@ -842,7 +842,8 @@
       "errorToast": "发送失败，请稍后再试。",
       "shared": "已分享",
       "sending": "发送中…",
-      "shareButton": "分享这份摘要"
+      "shareButton": "分享这份摘要",
+      "messageContent": "我想分享的进展快照：\n\n{{summary}}"
     },
     "monthInReview": {
       "title": "你的月度回顾",
@@ -985,6 +986,243 @@
       "aboutTheSame": "与{{previousLabel}}大致相同。",
       "better": "比{{previousLabel}}好{{amount}}。",
       "harder": "比{{previousLabel}}更难{{amount}}。"
+    },
+    "journeyData": {
+      "dimLabels": {
+        "anxiety": "焦虑",
+        "stress": "压力",
+        "mood": "情绪",
+        "calm": "平静",
+        "confidence": "自信",
+        "selfEsteem": "自尊",
+        "motivation": "动力",
+        "energy": "精力",
+        "sleep": "睡眠",
+        "social": "社交",
+        "burnout": "倦怠",
+        "overthinking": "过度思虑",
+        "relationships": "人际关系",
+        "workStudy": "工作 / 学习",
+        "recovery": "恢复",
+        "copingTools": "应对工具",
+        "reflection": "反思"
+      },
+      "wheelLabels": {
+        "consistency": "持续性"
+      },
+      "guidedTrackFallback": "引导课程",
+      "trends": {
+        "mood": {
+          "label": "情绪",
+          "better": "情绪正在改善",
+          "worse": "情绪有所下降",
+          "flat": "情绪保持稳定",
+          "detail": "与最初两周相比，你对每天的评分情况"
+        },
+        "stress": {
+          "label": "压力",
+          "better": "压力正在减轻",
+          "worse": "压力正在上升",
+          "flat": "压力保持稳定",
+          "detail": "与最初两周相比，你所反映的压力大小"
+        },
+        "reflection": {
+          "label": "反思",
+          "better": "反思变得更加持续",
+          "worse": "反思的频率有所降低",
+          "flat": "反思保持稳定",
+          "detail": "最近14天与最初两周相比，你记录想法的频率"
+        },
+        "coping": {
+          "label": "应对工具",
+          "better": "应对技巧正在提升",
+          "worse": "使用工具的频率有所降低",
+          "flat": "工具使用保持稳定",
+          "detail": "当事情变得艰难时，你使用工具的频率"
+        },
+        "dim": {
+          "improving": "{{label}}正在改善",
+          "needsAttention": "{{label}}需要关注",
+          "steady": "{{label}}保持稳定",
+          "detail": "基于你分享的内容"
+        }
+      },
+      "timeline": {
+        "join": {
+          "title": "你加入了Theralink",
+          "body": "第一步。你决定关注自己的感受。"
+        },
+        "firstCheckin": {
+          "title": "你的第一次签到",
+          "body": "你第一次说出了自己的感受。情绪 {{mood}}/10。"
+        },
+        "firstReflection": {
+          "title": "你把想法化为文字",
+          "body": "你的第一次反思。你为某件事命了名，而不是独自承受。"
+        },
+        "firstTool": {
+          "title": "你寻求了支持",
+          "body": "一个艰难的时刻，你选择了有帮助的东西。"
+        },
+        "streak7": {
+          "title": "连续七天",
+          "body": "坚持出现已成为一种习惯，而不是一种努力。"
+        },
+        "therapist": {
+          "title": "你与治疗师建立了联系",
+          "body": "你的反思现在会伴随你走进治疗会谈。"
+        },
+        "moodUp": {
+          "title": "你的情绪正在提升",
+          "body": "你的平均每日评分从10分中的{{base}}分变成了{{now}}分。"
+        },
+        "stressDown": {
+          "title": "压力正在缓解",
+          "body": "从10分中的{{base}}分降到了{{now}}分。"
+        }
+      },
+      "milestones": {
+        "firstReflection": {
+          "title": "你找到了合适的话语",
+          "body": "你第一次把想法写了下来。"
+        },
+        "firstWeek": {
+          "title": "坚持了完整的一周",
+          "body": "连续七天关注自己。"
+        },
+        "fiftyCheckins": {
+          "title": "五十个真实的时刻",
+          "body": "五十次，你说出了自己感受的真相。"
+        },
+        "hundredReflections": {
+          "title": "一百次反思",
+          "body": "一百次，你选择了好好思考。"
+        },
+        "therapist": {
+          "title": "你让别人走了进来",
+          "body": "你将自己的历程与一位治疗师连接了起来。"
+        },
+        "toolUser": {
+          "title": "十次自我关怀",
+          "body": "十次，你选择了照顾自己。"
+        },
+        "calmest": {
+          "title": "比以前更轻松",
+          "body": "你现在的压力比开始时更低。"
+        },
+        "happiest": {
+          "title": "比以前更明亮",
+          "body": "你现在的情绪比开始时更好。"
+        }
+      },
+      "comparisons": {
+        "noData": "暂无数据",
+        "notEnough": "目前还没有足够的签到数据来比较{{measure}}。",
+        "same": "{{measure}}与{{thenLabel}}大致相同。",
+        "changed": "{{measure}}从{{thenLabel}}的{{then}}变为{{nowLabel}}的{{now}}。{{tail}}",
+        "goodDirection": "这是你希望看到的方向。",
+        "worthNoticing": "比之前{{direction}}，值得注意。",
+        "lower": "更低",
+        "higher": "更高",
+        "measures": {
+          "mood": "情绪",
+          "stress": "压力",
+          "checkins": "签到",
+          "reflections": "撰写的反思"
+        },
+        "scales": {
+          "outOf10Higher": "满分10分，越高越好",
+          "outOf10Lower": "满分10分，越低越好",
+          "daysShowedUp": "坚持出现的天数",
+          "entriesInPeriod": "该时段内的记录数"
+        },
+        "labels": {
+          "whenJoined": "加入时",
+          "now": "现在",
+          "earlierThisMonth": "本月早些时候",
+          "last7Days": "过去7天",
+          "first2Weeks": "最初两周",
+          "last14Days": "过去14天"
+        }
+      },
+      "becoming": {
+        "selfAware": "你正在变得更有自我觉察力。",
+        "pauseAndReach": "在事情升级之前，你会停下来寻求有帮助的东西。",
+        "askForHelp": "你正在更早地寻求帮助。",
+        "recoveringFaster": "你从艰难的日子中恢复得更快了。",
+        "buildingHabits": "你正在建立支持自身幸福感的习惯。",
+        "puttingIntoWords": "你正在把感受化为文字，而不是默默承受。",
+        "lessPressure": "你所承受的压力比以前更少了。"
+      },
+      "notices": {
+        "reflectionMood": {
+          "title": "发现了一种模式",
+          "body": "写完反思后，你的情绪往往会有所提升。在那些日子里，你给情绪的评分大约是{{a}}，而其他时候则约为{{b}}。",
+          "basis": "基于你的反思以及前后的签到情况。"
+        },
+        "toolStress": {
+          "title": "通常能帮助你的方法",
+          "body": "使用接地或安抚工具的第二天，你的压力通常会更低。这对你来说是一个可靠的方法。",
+          "basis": "基于你使用工具的情况以及第二天的签到。"
+        },
+        "strengthTools": {
+          "title": "你最大的优势",
+          "body": "即使在压力很大的几周里，你依然坚持使用应对工具。大多数人恰恰在最需要的时候放弃了。",
+          "basis": "基于你在压力较大的日子里使用工具的情况。"
+        },
+        "consistency": {
+          "title": "你坚持了下来",
+          "body": "上个月，你在{{count}}个不同的日子里进行了签到。正是这种持续性让模式变得可见。",
+          "basis": "基于你过去30天的签到情况。"
+        },
+        "therapist": {
+          "title": "你并非孤军奋战",
+          "body": "你的治疗师能看到你选择分享的内容，因此治疗会谈会从你真实的状态出发。",
+          "basis": "基于你与治疗师的联系。"
+        },
+        "early": {
+          "title": "你的故事仍在形成中",
+          "body": "目前还没有足够的历史记录来发现模式。再多签到几次，这一部分就会自动开始填充。",
+          "basis": "基于你目前分享的数据。"
+        }
+      },
+      "wins": {
+        "showedUp_one": "本月你签到了{{count}}天。",
+        "showedUp_other": "本月你签到了{{count}}天。",
+        "reflected_one": "过去两周你写了{{count}}篇反思。",
+        "reflected_other": "过去两周你写了{{count}}篇反思。",
+        "tools_one": "最近你使用了{{count}}次工具，而不是独自硬撑。",
+        "tools_other": "最近你使用了{{count}}次工具，而不是独自硬撑。",
+        "modules_one": "你完成了{{count}}节引导课程。",
+        "modules_other": "你完成了{{count}}节引导课程。",
+        "settled": "你在一个艰难的时刻让自己平静了下来。",
+        "run": "你最长的连续坚持记录是{{count}}天。"
+      }
+    },
+    "areaDetail": {
+      "wellbeingFallback": "幸福感",
+      "metaDescriptionFallback": "你幸福感的这一部分正在如何变化。",
+      "rightNow": "此刻",
+      "trend": "趋势",
+      "higherIsBetter": "始终是越高越好",
+      "avg": "平均",
+      "needTwoOrMore": "在此时段内有两次或以上签到，才会在此处绘制曲线。",
+      "noCheckInRecorded": "未记录签到",
+      "daysRecorded_one": "共{{total}}天中记录了{{count}}天。空白表示\"未记录签到\"，而非零。",
+      "daysRecorded_other": "共{{total}}天中记录了{{count}}天。空白表示\"未记录签到\"，而非零。",
+      "whatChanged": "发生了什么变化",
+      "nowLine": "现在：过去{{label}}的平均值为{{value}}。",
+      "beforeLine": "之前：{{label}}内为{{value}}。",
+      "notEnoughData": "数据不足",
+      "noRecord": "无记录",
+      "yourDays": "你的日常",
+      "betterDays": "较好的日子",
+      "inBetween": "中间状态",
+      "difficultDays": "艰难的日子",
+      "howWeCalculated": "我们是如何计算的",
+      "scaleExplainer": "所有数值都被置于0到10分的量表上，分数越高越好，因此压力值会被反转，而1到5分的答案会被加倍。同一天的多次签到会被平均为一个数据点。",
+      "directionExplainer": "趋势比较的是过去{{label}}与{{previousLabel}}。变化达到半分或以上被视为有变动；小于此的变化被视为稳定。记录不足三天时会显示\"数据积累中\"，而非猜测。",
+      "dayScoreExplainer": "较好的日子得分为7分及以上，艰难的日子得分低于4分。"
     }
   },
   "appTour": {
@@ -1173,6 +1411,82 @@
         "body": "从一次打卡开始——不到一分钟即可完成。您可以随时在设置中重新观看此导览。",
         "cta": "开始我的第一次打卡"
       }
+    }
+  },
+  "focusGoal": {
+    "outcomes": {
+      "feelSteadier": "每天感觉更稳定",
+      "fewerDifficultDays": "减少艰难的日子",
+      "handleBetter": "在情况发生时更好地应对",
+      "understandTrigger": "了解是什么引发了它"
+    },
+    "timeframeOptions": {
+      "days14": {
+        "label": "14天",
+        "blurb": "一次短期尝试"
+      },
+      "days30": {
+        "label": "30天",
+        "blurb": "足够看到真正变化的时间"
+      },
+      "days90": {
+        "label": "90天",
+        "blurb": "适用于变化缓慢的事情"
+      }
+    },
+    "suggestStatementTemplate": "我想在{{area}}方面{{outcome}}。",
+    "new": {
+      "title": "选择你的重点",
+      "description": "选择一个想要努力改善的幸福感领域，并设定时间范围和起点。",
+      "saved": "你的重点已设定",
+      "saveFailed": "我们无法保存该内容，请重试。",
+      "intro": "一次专注一个领域。我们会记录你今天的起点，这样到最后你就能看到究竟发生了什么变化。",
+      "step1": "1. 你想在哪方面努力？",
+      "suggestedFromCheckIns": "根据你最近的签到情况建议。",
+      "suggested": "建议",
+      "step2": "2. 变得更好会是什么样子？",
+      "step3": "3. 用你自己的话说出你的目标",
+      "leaveBlank": "留空即使用建议内容。",
+      "step4": "4. 多长时间？",
+      "startingPoint": "你的起点",
+      "baselineKnown": "过去30天里，{{area}}的评分为10分中的{{value}}分。这就是我们将用来比较的基准。",
+      "baselineUnknown": "我们目前还没有足够的签到数据来为{{area}}设定起点——一旦你签到，我们就会记录一个起点。",
+      "settingFocus": "正在设定你的重点…",
+      "startFocus": "开始这个重点目标"
+    },
+    "active": {
+      "title": "你的重点目标",
+      "description": "追踪你选择努力改善的这一个幸福感领域。",
+      "extended": "重点目标已延期",
+      "closed": "重点目标已结束。你可以随时选择一个新的目标。",
+      "nothingInFocus": "目前没有正在进行的重点目标",
+      "nothingInFocusBody": "选择一个你想要努力改善的幸福感领域。我们会记录你的起点，然后为你展示发生的变化。",
+      "chooseYourFocus": "选择你的重点",
+      "dayOf": "第{{day}}天，共{{total}}天",
+      "timeframeUp": "你的时间范围已结束——是时候回顾一下了。",
+      "daysToGo_one": "还剩{{count}}天。",
+      "daysToGo_other": "还剩{{count}}天。",
+      "againstStartingPoint": "与你的起点相比",
+      "notEnoughToCompare": "目前还没有足够的签到数据可以比较。继续签到，这里会自动填充。",
+      "nowVsStarted": "{{area}}：现在为{{now}}，开始时为{{started}}",
+      "aboutTheSame": "目前为止大致相同——这在初期是正常的。",
+      "better": "比开始时好了{{amount}}。",
+      "harder": "比开始时更难了{{amount}}。",
+      "seeTheDetail": "查看详情",
+      "whatWeAreLearning": "我们正在了解的内容",
+      "allYourInsights": "你的全部洞察",
+      "todaysSupport": "今天的支持",
+      "todaysSupportBody": "你的每日重点已经根据你的近况选定了具体步骤。你在此完成的任何内容都会计入这个目标。",
+      "goToTodaysFocus": "前往今天的重点",
+      "yourReview": "你的回顾",
+      "endThisEarly": "提前结束",
+      "howDidItGo": "进展如何？你在这里写下的任何内容都只对你自己保密。",
+      "reviewPlaceholder": "发生了什么变化？什么起到了帮助？",
+      "keepGoing": "继续坚持",
+      "newFocus": "新的重点目标",
+      "takeABreak": "休息一下",
+      "earlierFocuses": "过往的重点目标",
+      "earlierFocusMeta": "{{area}} · {{started}} 至 {{ended}}"
     }
   }
 }

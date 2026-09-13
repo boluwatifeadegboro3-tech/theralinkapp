@@ -18,8 +18,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { format } from 'date-fns';
-
+import { format } from '@/lib/dateFormat';
 interface SessionNote {
   id: string;
   session_date: string;

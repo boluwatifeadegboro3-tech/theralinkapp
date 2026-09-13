@@ -841,7 +841,8 @@
       "errorToast": "Itu tidak terkirim. Coba lagi sebentar lagi.",
       "shared": "Dibagikan",
       "sending": "Mengirim…",
-      "shareButton": "Bagikan ringkasan ini"
+      "shareButton": "Bagikan ringkasan ini",
+      "messageContent": "Ringkasan kemajuan yang ingin saya bagikan:\n\n{{summary}}"
     },
     "monthInReview": {
       "title": "Ulasan bulananmu",
@@ -984,6 +985,243 @@
       "aboutTheSame": "Kira-kira sama dengan {{previousLabel}}.",
       "better": "{{amount}} lebih baik dibandingkan {{previousLabel}}.",
       "harder": "{{amount}} lebih sulit dibandingkan {{previousLabel}}."
+    },
+    "journeyData": {
+      "dimLabels": {
+        "anxiety": "Kecemasan",
+        "stress": "Stres",
+        "mood": "Suasana hati",
+        "calm": "Ketenangan",
+        "confidence": "Kepercayaan diri",
+        "selfEsteem": "Harga diri",
+        "motivation": "Motivasi",
+        "energy": "Energi",
+        "sleep": "Tidur",
+        "social": "Sosial",
+        "burnout": "Kelelahan",
+        "overthinking": "Terlalu banyak berpikir",
+        "relationships": "Hubungan",
+        "workStudy": "Kerja / studi",
+        "recovery": "Pemulihan",
+        "copingTools": "Alat mengatasi masalah",
+        "reflection": "Refleksi"
+      },
+      "wheelLabels": {
+        "consistency": "Konsistensi"
+      },
+      "guidedTrackFallback": "Program terpandu",
+      "trends": {
+        "mood": {
+          "label": "Suasana hati",
+          "better": "Suasana hati membaik",
+          "worse": "Suasana hati menurun",
+          "flat": "Suasana hati stabil",
+          "detail": "Bagaimana Anda menilai hari-hari Anda, dibandingkan dengan dua minggu pertama Anda"
+        },
+        "stress": {
+          "label": "Stres",
+          "better": "Stres berkurang",
+          "worse": "Stres meningkat",
+          "flat": "Stres stabil",
+          "detail": "Seberapa besar tekanan yang Anda laporkan, dibandingkan dengan dua minggu pertama Anda"
+        },
+        "reflection": {
+          "label": "Refleksi",
+          "better": "Refleksi menjadi lebih konsisten",
+          "worse": "Lebih jarang merefleksikan diri",
+          "flat": "Refleksi stabil",
+          "detail": "Seberapa sering Anda menuliskan sesuatu, 14 hari terakhir vs dua minggu pertama Anda"
+        },
+        "coping": {
+          "label": "Alat mengatasi masalah",
+          "better": "Kemampuan mengatasi masalah meningkat",
+          "worse": "Lebih jarang menggunakan alat",
+          "flat": "Penggunaan alat stabil",
+          "detail": "Seberapa sering Anda menggunakan alat saat keadaan sulit"
+        },
+        "dim": {
+          "improving": "{{label}} membaik",
+          "needsAttention": "{{label}} perlu perhatian",
+          "steady": "{{label}} stabil",
+          "detail": "Berdasarkan apa yang telah Anda bagikan"
+        }
+      },
+      "timeline": {
+        "join": {
+          "title": "Anda bergabung dengan TheraLink",
+          "body": "Langkah pertama. Anda memutuskan untuk memperhatikan perasaan Anda."
+        },
+        "firstCheckin": {
+          "title": "Check-in pertama Anda",
+          "body": "Anda mengatakan perasaan Anda untuk pertama kalinya. Suasana hati {{mood}}/10."
+        },
+        "firstReflection": {
+          "title": "Anda menuangkan pikiran Anda menjadi kata-kata",
+          "body": "Refleksi pertama Anda. Anda menamai sesuatu alih-alih memikulnya sendirian."
+        },
+        "firstTool": {
+          "title": "Anda mencari dukungan",
+          "body": "Momen yang sulit, dan Anda memilih sesuatu yang membantu."
+        },
+        "streak7": {
+          "title": "Tujuh hari berturut-turut",
+          "body": "Hadir menjadi kebiasaan, bukan usaha."
+        },
+        "therapist": {
+          "title": "Anda terhubung dengan terapis",
+          "body": "Refleksi Anda kini menyertai Anda ke sesi Anda."
+        },
+        "moodUp": {
+          "title": "Suasana hati Anda membaik",
+          "body": "Rata-rata hari Anda naik dari {{base}} menjadi {{now}} dari 10."
+        },
+        "stressDown": {
+          "title": "Stres mereda",
+          "body": "Dari {{base}} turun menjadi {{now}} dari 10."
+        }
+      },
+      "milestones": {
+        "firstReflection": {
+          "title": "Anda menemukan kata-katanya",
+          "body": "Anda menuliskan pikiran Anda untuk pertama kalinya."
+        },
+        "firstWeek": {
+          "title": "Seminggu penuh hadir",
+          "body": "Tujuh hari berturut-turut memperhatikan diri sendiri."
+        },
+        "fiftyCheckins": {
+          "title": "Lima puluh momen jujur",
+          "body": "Lima puluh kali Anda mengatakan yang sebenarnya tentang perasaan Anda."
+        },
+        "hundredReflections": {
+          "title": "Seratus refleksi",
+          "body": "Seratus kali Anda memilih untuk memikirkannya dengan matang."
+        },
+        "therapist": {
+          "title": "Anda membiarkan seseorang masuk",
+          "body": "Anda menghubungkan perjalanan Anda dengan seorang terapis."
+        },
+        "toolUser": {
+          "title": "Sepuluh momen perawatan diri",
+          "body": "Sepuluh kali Anda memilih untuk merawat diri sendiri."
+        },
+        "calmest": {
+          "title": "Lebih ringan dari sebelumnya",
+          "body": "Stres Anda sekarang lebih rendah dibanding saat Anda memulai."
+        },
+        "happiest": {
+          "title": "Lebih cerah dari sebelumnya",
+          "body": "Suasana hati Anda sekarang lebih baik dibanding saat Anda memulai."
+        }
+      },
+      "comparisons": {
+        "noData": "tidak ada data",
+        "notEnough": "Belum cukup check-in untuk membandingkan {{measure}}.",
+        "same": "{{measure}} kurang lebih sama seperti {{thenLabel}}.",
+        "changed": "{{measure}} berubah dari {{then}} {{thenLabel}} menjadi {{now}} {{nowLabel}}. {{tail}}",
+        "goodDirection": "Itu arah yang Anda inginkan.",
+        "worthNoticing": "{{direction}} dari sebelumnya, yang patut diperhatikan.",
+        "lower": "Lebih rendah",
+        "higher": "Lebih tinggi",
+        "measures": {
+          "mood": "Suasana hati",
+          "stress": "Stres",
+          "checkins": "Check-in",
+          "reflections": "Refleksi yang ditulis"
+        },
+        "scales": {
+          "outOf10Higher": "dari 10, lebih tinggi lebih baik",
+          "outOf10Lower": "dari 10, lebih rendah lebih baik",
+          "daysShowedUp": "hari Anda hadir",
+          "entriesInPeriod": "entri dalam periode"
+        },
+        "labels": {
+          "whenJoined": "saat Anda bergabung",
+          "now": "sekarang",
+          "earlierThisMonth": "lebih awal bulan ini",
+          "last7Days": "dalam 7 hari terakhir",
+          "first2Weeks": "dalam dua minggu pertama Anda",
+          "last14Days": "dalam 14 hari terakhir"
+        }
+      },
+      "becoming": {
+        "selfAware": "Anda menjadi lebih sadar diri.",
+        "pauseAndReach": "Anda berhenti sejenak dan mencari sesuatu yang membantu sebelum keadaan memburuk.",
+        "askForHelp": "Anda meminta bantuan lebih cepat.",
+        "recoveringFaster": "Anda pulih lebih cepat dari hari-hari sulit.",
+        "buildingHabits": "Anda membangun kebiasaan yang mendukung kesejahteraan Anda.",
+        "puttingIntoWords": "Anda menuangkan perasaan ke dalam kata-kata alih-alih memendamnya diam-diam.",
+        "lessPressure": "Anda memikul tekanan yang lebih sedikit dari sebelumnya."
+      },
+      "notices": {
+        "reflectionMood": {
+          "title": "Pola terdeteksi",
+          "body": "Suasana hati Anda cenderung membaik setelah menulis refleksi. Pada hari-hari itu Anda menilai suasana hati Anda sekitar {{a}}, dibandingkan dengan {{b}} pada hari lainnya.",
+          "basis": "Berdasarkan refleksi Anda dan check-in di sekitarnya."
+        },
+        "toolStress": {
+          "title": "Apa yang biasanya membantu Anda",
+          "body": "Sehari setelah Anda menggunakan alat grounding atau menenangkan, stres Anda biasanya lebih rendah. Ini langkah yang bisa diandalkan untuk Anda.",
+          "basis": "Berdasarkan penggunaan alat Anda dan check-in keesokan harinya."
+        },
+        "strengthTools": {
+          "title": "Kekuatan terbesar Anda",
+          "body": "Anda terus menggunakan alat mengatasi masalah bahkan selama minggu-minggu yang penuh tekanan. Kebanyakan orang berhenti justru saat mereka paling membutuhkannya.",
+          "basis": "Berdasarkan penggunaan alat Anda selama hari-hari dengan stres lebih tinggi."
+        },
+        "consistency": {
+          "title": "Anda hadir",
+          "body": "Anda check-in pada {{count}} hari berbeda bulan lalu. Konsistensi itulah yang membuat pola terlihat sejak awal.",
+          "basis": "Berdasarkan check-in Anda dalam 30 hari terakhir."
+        },
+        "therapist": {
+          "title": "Anda tidak melakukan ini sendirian",
+          "body": "Terapis Anda melihat apa yang Anda pilih untuk dibagikan, sehingga sesi dimulai dari kondisi Anda yang sebenarnya.",
+          "basis": "Berdasarkan koneksi terapis Anda."
+        },
+        "early": {
+          "title": "Kisah Anda masih terbentuk",
+          "body": "Belum cukup riwayat untuk melihat pola. Beberapa check-in lagi dan bagian ini akan mulai terisi dengan sendirinya.",
+          "basis": "Berdasarkan data yang telah Anda bagikan sejauh ini."
+        }
+      },
+      "wins": {
+        "showedUp_one": "Anda check-in {{count}} hari bulan ini.",
+        "showedUp_other": "Anda check-in {{count}} hari bulan ini.",
+        "reflected_one": "Anda menulis {{count}} refleksi dalam dua minggu terakhir.",
+        "reflected_other": "Anda menulis {{count}} refleksi dalam dua minggu terakhir.",
+        "tools_one": "Anda menggunakan alat {{count}} kali baru-baru ini alih-alih memaksakan diri sendirian.",
+        "tools_other": "Anda menggunakan alat {{count}} kali baru-baru ini alih-alih memaksakan diri sendirian.",
+        "modules_one": "Anda telah menyelesaikan {{count}} pelajaran program terpandu.",
+        "modules_other": "Anda telah menyelesaikan {{count}} pelajaran program terpandu.",
+        "settled": "Anda menenangkan diri kembali setelah momen yang sulit.",
+        "run": "Rangkaian hadir terpanjang Anda adalah {{count}} hari berturut-turut."
+      }
+    },
+    "areaDetail": {
+      "wellbeingFallback": "Kesejahteraan",
+      "metaDescriptionFallback": "Bagaimana bagian kesejahteraan ini berubah.",
+      "rightNow": "Saat ini",
+      "trend": "Tren",
+      "higherIsBetter": "Lebih tinggi selalu lebih baik",
+      "avg": "rata-rata",
+      "needTwoOrMore": "Dua check-in atau lebih dalam periode ini akan menggambar garis di sini.",
+      "noCheckInRecorded": "Tidak ada check-in tercatat",
+      "daysRecorded_one": "{{count}} hari tercatat dari {{total}}. Celah berarti \"Tidak ada check-in tercatat\", bukan nol.",
+      "daysRecorded_other": "{{count}} hari tercatat dari {{total}}. Celah berarti \"Tidak ada check-in tercatat\", bukan nol.",
+      "whatChanged": "Apa yang berubah",
+      "nowLine": "Sekarang: rata-rata {{value}} selama {{label}} terakhir.",
+      "beforeLine": "Sebelumnya: {{value}} selama {{label}}.",
+      "notEnoughData": "data tidak cukup",
+      "noRecord": "tidak ada catatan",
+      "yourDays": "Hari-hari Anda",
+      "betterDays": "Hari yang lebih baik",
+      "inBetween": "Di antaranya",
+      "difficultDays": "Hari yang sulit",
+      "howWeCalculated": "Bagaimana kami menghitung ini",
+      "scaleExplainer": "Semuanya ditempatkan pada skala 0-10 di mana lebih tinggi lebih baik, sehingga stres dibalik dan jawaban 1-5 digandakan. Beberapa check-in pada hari yang sama dirata-ratakan menjadi satu titik.",
+      "directionExplainer": "Arah membandingkan {{label}} terakhir dengan {{previousLabel}}. Perubahan setengah poin atau lebih dihitung sebagai pergerakan; perubahan yang lebih kecil dianggap stabil. Kurang dari tiga hari tercatat menampilkan \"Masih belajar\" alih-alih menebak.",
+      "dayScoreExplainer": "Hari yang lebih baik mendapat skor 7 atau lebih, hari yang sulit mendapat skor di bawah 4."
     }
   },
   "appTour": {
@@ -1172,6 +1410,82 @@
         "body": "Mulailah dengan check-in — kurang dari satu menit. Anda bisa memutar ulang tur ini kapan saja dari Pengaturan.",
         "cta": "Mulai check-in pertama saya"
       }
+    }
+  },
+  "focusGoal": {
+    "outcomes": {
+      "feelSteadier": "Merasa lebih stabil dari hari ke hari",
+      "fewerDifficultDays": "Memiliki lebih sedikit hari sulit",
+      "handleBetter": "Menanganinya dengan lebih baik saat terjadi",
+      "understandTrigger": "Memahami apa yang memicunya"
+    },
+    "timeframeOptions": {
+      "days14": {
+        "label": "14 hari",
+        "blurb": "Eksperimen singkat"
+      },
+      "days30": {
+        "label": "30 hari",
+        "blurb": "Cukup waktu untuk melihat perubahan nyata"
+      },
+      "days90": {
+        "label": "90 hari",
+        "blurb": "Untuk sesuatu yang bergerak lambat"
+      }
+    },
+    "suggestStatementTemplate": "Saya ingin {{outcome}} terkait {{area}} saya.",
+    "new": {
+      "title": "Pilih fokus Anda",
+      "description": "Pilih satu area kesejahteraan untuk dikerjakan, dengan jangka waktu dan titik awal.",
+      "saved": "Fokus Anda telah ditetapkan",
+      "saveFailed": "Kami tidak dapat menyimpannya. Silakan coba lagi.",
+      "intro": "Satu area pada satu waktu. Kami mencatat dari mana Anda memulai hari ini sehingga, pada akhirnya, Anda dapat melihat apa yang benar-benar berubah.",
+      "step1": "1. Apa yang ingin Anda kerjakan?",
+      "suggestedFromCheckIns": "Disarankan berdasarkan check-in terbaru Anda.",
+      "suggested": "disarankan",
+      "step2": "2. Seperti apa keadaan yang lebih baik?",
+      "step3": "3. Tujuan Anda, dengan kata-kata Anda sendiri",
+      "leaveBlank": "Biarkan kosong untuk menggunakan saran.",
+      "step4": "4. Berapa lama?",
+      "startingPoint": "Titik awal Anda",
+      "baselineKnown": "{{area}} berada di {{value}} dari 10 selama 30 hari terakhir. Itulah yang akan kami bandingkan.",
+      "baselineUnknown": "Kami belum memiliki cukup check-in untuk menetapkan titik awal untuk {{area}} — kami akan mencatatnya segera setelah Anda check-in.",
+      "settingFocus": "Menetapkan fokus Anda…",
+      "startFocus": "Mulai fokus ini"
+    },
+    "active": {
+      "title": "Fokus Anda",
+      "description": "Lacak satu area kesejahteraan yang Anda pilih untuk dikerjakan.",
+      "extended": "Fokus diperpanjang",
+      "closed": "Fokus ditutup. Anda dapat memilih yang baru kapan saja.",
+      "nothingInFocus": "Tidak ada yang sedang difokuskan sekarang",
+      "nothingInFocusBody": "Pilih satu area kesejahteraan Anda untuk dikerjakan. Kami akan mencatat dari mana Anda memulai, lalu menunjukkan apa yang berubah.",
+      "chooseYourFocus": "Pilih fokus Anda",
+      "dayOf": "Hari {{day}} dari {{total}}",
+      "timeframeUp": "Jangka waktu Anda telah habis — saatnya melihat ke belakang.",
+      "daysToGo_one": "{{count}} hari lagi.",
+      "daysToGo_other": "{{count}} hari lagi.",
+      "againstStartingPoint": "Dibandingkan dengan titik awal Anda",
+      "notEnoughToCompare": "Belum cukup check-in untuk dibandingkan. Terus check-in dan ini akan terisi dengan sendirinya.",
+      "nowVsStarted": "{{area}}: {{now}} sekarang, {{started}} saat Anda memulai",
+      "aboutTheSame": "Kurang lebih sama sejauh ini — itu normal di awal.",
+      "better": "{{amount}} lebih baik dibanding saat Anda memulai.",
+      "harder": "{{amount}} lebih sulit dibanding saat Anda memulai.",
+      "seeTheDetail": "Lihat detailnya",
+      "whatWeAreLearning": "Apa yang kami pelajari",
+      "allYourInsights": "Semua wawasan Anda",
+      "todaysSupport": "Dukungan hari ini",
+      "todaysSupportBody": "Fokus harian Anda sudah memilih langkah berdasarkan bagaimana keadaan Anda. Apa pun yang Anda selesaikan di sini terhitung untuk tujuan ini.",
+      "goToTodaysFocus": "Ke fokus hari ini",
+      "yourReview": "Ulasan Anda",
+      "endThisEarly": "Akhiri ini lebih awal",
+      "howDidItGo": "Bagaimana hasilnya? Apa pun yang Anda tulis di sini tetap pribadi untuk Anda.",
+      "reviewPlaceholder": "Apa yang berubah? Apa yang membantu?",
+      "keepGoing": "Terus lanjutkan",
+      "newFocus": "Fokus baru",
+      "takeABreak": "Istirahat sejenak",
+      "earlierFocuses": "Fokus sebelumnya",
+      "earlierFocusMeta": "{{area}} · {{started}} hingga {{ended}}"
     }
   }
 }

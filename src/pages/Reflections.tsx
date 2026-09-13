@@ -18,8 +18,7 @@ import { EntryDetailDialog, type JournalEntryRow } from '@/components/journal';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useToast } from '@/hooks/use-toast';
-import { format } from 'date-fns';
-
+import { format } from '@/lib/dateFormat';
 interface ReflectionEntry {
   id: string;
   mood_int: number;

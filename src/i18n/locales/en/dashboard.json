@@ -841,7 +841,8 @@
       "errorToast": "That didn't send. Please try again in a moment.",
       "shared": "Shared",
       "sending": "Sending…",
-      "shareButton": "Share this snapshot"
+      "shareButton": "Share this snapshot",
+      "messageContent": "Progress snapshot I wanted to share:\n\n{{summary}}"
     },
     "monthInReview": {
       "title": "Your month in review",
@@ -984,6 +985,243 @@
       "aboutTheSame": "About the same as {{previousLabel}}.",
       "better": "{{amount}} better than {{previousLabel}}.",
       "harder": "{{amount}} harder than {{previousLabel}}."
+    },
+    "journeyData": {
+      "dimLabels": {
+        "anxiety": "Anxiety",
+        "stress": "Stress",
+        "mood": "Mood",
+        "calm": "Calm",
+        "confidence": "Confidence",
+        "selfEsteem": "Self-esteem",
+        "motivation": "Motivation",
+        "energy": "Energy",
+        "sleep": "Sleep",
+        "social": "Social",
+        "burnout": "Burnout",
+        "overthinking": "Overthinking",
+        "relationships": "Relationships",
+        "workStudy": "Work / study",
+        "recovery": "Recovery",
+        "copingTools": "Coping tools",
+        "reflection": "Reflection"
+      },
+      "wheelLabels": {
+        "consistency": "Consistency"
+      },
+      "guidedTrackFallback": "Guided track",
+      "trends": {
+        "mood": {
+          "label": "Mood",
+          "better": "Mood improving",
+          "worse": "Mood dipping",
+          "flat": "Mood holding steady",
+          "detail": "How you rate your days, compared with your first two weeks"
+        },
+        "stress": {
+          "label": "Stress",
+          "better": "Stress reducing",
+          "worse": "Stress rising",
+          "flat": "Stress holding steady",
+          "detail": "How much pressure you report, compared with your first two weeks"
+        },
+        "reflection": {
+          "label": "Reflection",
+          "better": "Reflection becoming more consistent",
+          "worse": "Reflecting less often",
+          "flat": "Reflection holding steady",
+          "detail": "How often you write things down, last 14 days vs your first two weeks"
+        },
+        "coping": {
+          "label": "Coping tools",
+          "better": "Coping skills increasing",
+          "worse": "Using tools less often",
+          "flat": "Tool use holding steady",
+          "detail": "How often you reach for a tool when things get hard"
+        },
+        "dim": {
+          "improving": "{{label}} improving",
+          "needsAttention": "{{label}} needs attention",
+          "steady": "{{label}} holding steady",
+          "detail": "Based on what you have shared"
+        }
+      },
+      "timeline": {
+        "join": {
+          "title": "You joined Theralink",
+          "body": "The first step. You decided to pay attention to how you feel."
+        },
+        "firstCheckin": {
+          "title": "Your first check-in",
+          "body": "You said how you felt for the first time. Mood {{mood}}/10."
+        },
+        "firstReflection": {
+          "title": "You put your thoughts into words",
+          "body": "Your first reflection. You named something instead of carrying it alone."
+        },
+        "firstTool": {
+          "title": "You reached for support",
+          "body": "A hard moment, and you chose something that helps."
+        },
+        "streak7": {
+          "title": "Seven days in a row",
+          "body": "Showing up became a habit, not an effort."
+        },
+        "therapist": {
+          "title": "You connected with a therapist",
+          "body": "Your reflections now travel with you into your sessions."
+        },
+        "moodUp": {
+          "title": "Your mood is lifting",
+          "body": "Your average day went from {{base}} to {{now}} out of 10."
+        },
+        "stressDown": {
+          "title": "Stress is easing",
+          "body": "From {{base}} down to {{now}} out of 10."
+        }
+      },
+      "milestones": {
+        "firstReflection": {
+          "title": "You found the words",
+          "body": "You put your thoughts into writing for the first time."
+        },
+        "firstWeek": {
+          "title": "A full week of showing up",
+          "body": "Seven days in a row of paying attention to yourself."
+        },
+        "fiftyCheckins": {
+          "title": "Fifty honest moments",
+          "body": "Fifty times you told the truth about how you felt."
+        },
+        "hundredReflections": {
+          "title": "A hundred reflections",
+          "body": "A hundred times you chose to think it through."
+        },
+        "therapist": {
+          "title": "You let someone in",
+          "body": "You connected your journey with a therapist."
+        },
+        "toolUser": {
+          "title": "Ten moments of self-care",
+          "body": "Ten times you chose to look after yourself."
+        },
+        "calmest": {
+          "title": "Lighter than before",
+          "body": "Your stress is lower now than when you started."
+        },
+        "happiest": {
+          "title": "Brighter than before",
+          "body": "Your mood is higher now than when you started."
+        }
+      },
+      "comparisons": {
+        "noData": "no data",
+        "notEnough": "Not enough check-ins yet to compare {{measure}}.",
+        "same": "{{measure}} is about the same as {{thenLabel}}.",
+        "changed": "{{measure}} went from {{then}} {{thenLabel}} to {{now}} {{nowLabel}}. {{tail}}",
+        "goodDirection": "That is the direction you want.",
+        "worthNoticing": "{{direction}} than before, which is worth noticing.",
+        "lower": "Lower",
+        "higher": "Higher",
+        "measures": {
+          "mood": "Mood",
+          "stress": "Stress",
+          "checkins": "Check-ins",
+          "reflections": "Reflections written"
+        },
+        "scales": {
+          "outOf10Higher": "out of 10, higher is better",
+          "outOf10Lower": "out of 10, lower is better",
+          "daysShowedUp": "days you showed up",
+          "entriesInPeriod": "entries in the period"
+        },
+        "labels": {
+          "whenJoined": "when you joined",
+          "now": "now",
+          "earlierThisMonth": "earlier this month",
+          "last7Days": "in the last 7 days",
+          "first2Weeks": "in your first two weeks",
+          "last14Days": "in the last 14 days"
+        }
+      },
+      "becoming": {
+        "selfAware": "You're becoming more self-aware.",
+        "pauseAndReach": "You pause and reach for something that helps before things escalate.",
+        "askForHelp": "You're asking for help sooner.",
+        "recoveringFaster": "You're recovering from difficult days faster.",
+        "buildingHabits": "You're building habits that support your wellbeing.",
+        "puttingIntoWords": "You're putting feelings into words instead of carrying them silently.",
+        "lessPressure": "You're carrying less pressure than you used to."
+      },
+      "notices": {
+        "reflectionMood": {
+          "title": "Pattern detected",
+          "body": "Your mood tends to lift after you write a reflection. On those days you rate your mood around {{a}}, compared with {{b}} otherwise.",
+          "basis": "Based on your reflections and the check-ins around them."
+        },
+        "toolStress": {
+          "title": "What usually helps you",
+          "body": "The day after you use a grounding or calming tool, your stress is usually lower. It is a reliable move for you.",
+          "basis": "Based on your tool use and the next day check-in."
+        },
+        "strengthTools": {
+          "title": "Your biggest strength",
+          "body": "You keep using coping tools even during stressful weeks. Most people stop exactly when they need them most.",
+          "basis": "Based on your tool use during your higher-stress days."
+        },
+        "consistency": {
+          "title": "You show up",
+          "body": "You checked in on {{count}} different days in the last month. That consistency is what makes patterns visible in the first place.",
+          "basis": "Based on your check-ins in the last 30 days."
+        },
+        "therapist": {
+          "title": "You are not doing this alone",
+          "body": "Your therapist sees what you choose to share, so sessions start where you actually are.",
+          "basis": "Based on your therapist connection."
+        },
+        "early": {
+          "title": "Your story is still forming",
+          "body": "There is not enough history yet to see a pattern. A few more check-ins and this section starts filling in on its own.",
+          "basis": "Based on the data you have shared so far."
+        }
+      },
+      "wins": {
+        "showedUp_one": "You checked in on {{count}} day this month.",
+        "showedUp_other": "You checked in on {{count}} days this month.",
+        "reflected_one": "You wrote {{count}} reflection in the last two weeks.",
+        "reflected_other": "You wrote {{count}} reflections in the last two weeks.",
+        "tools_one": "You reached for a tool {{count}} time recently instead of pushing through alone.",
+        "tools_other": "You reached for a tool {{count}} times recently instead of pushing through alone.",
+        "modules_one": "You've finished {{count}} guided-track lesson.",
+        "modules_other": "You've finished {{count}} guided-track lessons.",
+        "settled": "You brought yourself back down from a hard moment.",
+        "run": "Your longest run of showing up is {{count}} days in a row."
+      }
+    },
+    "areaDetail": {
+      "wellbeingFallback": "Wellbeing",
+      "metaDescriptionFallback": "How this part of your wellbeing is changing.",
+      "rightNow": "Right now",
+      "trend": "Trend",
+      "higherIsBetter": "Higher is always better",
+      "avg": "avg",
+      "needTwoOrMore": "Two or more check-ins in this period will draw the line here.",
+      "noCheckInRecorded": "No check-in recorded",
+      "daysRecorded_one": "{{count}} day recorded out of {{total}}. Gaps mean \"No check-in recorded\", not zero.",
+      "daysRecorded_other": "{{count}} days recorded out of {{total}}. Gaps mean \"No check-in recorded\", not zero.",
+      "whatChanged": "What changed",
+      "nowLine": "Now: {{value}} average over the last {{label}}.",
+      "beforeLine": "Before: {{value}} across {{label}}.",
+      "notEnoughData": "not enough data",
+      "noRecord": "no record",
+      "yourDays": "Your days",
+      "betterDays": "Better days",
+      "inBetween": "In between",
+      "difficultDays": "Difficult days",
+      "howWeCalculated": "How we calculated this",
+      "scaleExplainer": "Everything is placed on a 0-10 scale where higher is better, so stress is flipped and the 1-5 answers are doubled. Several check-ins on the same day are averaged into one point.",
+      "directionExplainer": "The direction compares the last {{label}} with {{previousLabel}}. A change of half a point or more counts as movement; anything smaller is treated as stable. Fewer than three recorded days shows \"Still learning\" rather than a guess.",
+      "dayScoreExplainer": "Better days score 7 or above, difficult days score below 4."
     }
   },
   "appTour": {
@@ -1172,6 +1410,82 @@
         "body": "Start with a check-in — less than a minute. You can replay this tour any time from Settings.",
         "cta": "Start my first check-in"
       }
+    }
+  },
+  "focusGoal": {
+    "outcomes": {
+      "feelSteadier": "Feel steadier day to day",
+      "fewerDifficultDays": "Have fewer difficult days",
+      "handleBetter": "Handle it better when it hits",
+      "understandTrigger": "Understand what sets it off"
+    },
+    "timeframeOptions": {
+      "days14": {
+        "label": "14 days",
+        "blurb": "A short experiment"
+      },
+      "days30": {
+        "label": "30 days",
+        "blurb": "Enough time to see real change"
+      },
+      "days90": {
+        "label": "90 days",
+        "blurb": "For something that moves slowly"
+      }
+    },
+    "suggestStatementTemplate": "I want to {{outcome}} with my {{area}}.",
+    "new": {
+      "title": "Choose your focus",
+      "description": "Pick one area of wellbeing to work on, with a timeframe and a starting point.",
+      "saved": "Your focus is set",
+      "saveFailed": "We couldn't save that. Please try again.",
+      "intro": "One area at a time. We record where you are starting from today so that, at the end, you can see what actually changed.",
+      "step1": "1. What do you want to work on?",
+      "suggestedFromCheckIns": "Suggested from your recent check-ins.",
+      "suggested": "suggested",
+      "step2": "2. What would better look like?",
+      "step3": "3. Your goal, in your words",
+      "leaveBlank": "Leave it blank to use the suggestion.",
+      "step4": "4. How long?",
+      "startingPoint": "Your starting point",
+      "baselineKnown": "{{area}} is sitting at {{value}} out of 10 over the last 30 days. That is what we will compare against.",
+      "baselineUnknown": "We do not have enough check-ins to set a starting point for {{area}} yet — we will record one as soon as you check in.",
+      "settingFocus": "Setting your focus…",
+      "startFocus": "Start this focus"
+    },
+    "active": {
+      "title": "Your focus",
+      "description": "Track the one wellbeing area you chose to work on.",
+      "extended": "Focus extended",
+      "closed": "Focus closed. You can pick a new one whenever you want.",
+      "nothingInFocus": "Nothing in focus right now",
+      "nothingInFocusBody": "Pick one area of your wellbeing to work on. We will record where you are starting from, then show you what changes.",
+      "chooseYourFocus": "Choose your focus",
+      "dayOf": "Day {{day}} of {{total}}",
+      "timeframeUp": "Your timeframe is up — time to look back.",
+      "daysToGo_one": "{{count}} day to go.",
+      "daysToGo_other": "{{count}} days to go.",
+      "againstStartingPoint": "Against your starting point",
+      "notEnoughToCompare": "Not enough check-ins yet to compare. Keep checking in and this fills itself in.",
+      "nowVsStarted": "{{area}}: {{now}} now, {{started}} when you started",
+      "aboutTheSame": "About the same so far — that is normal early on.",
+      "better": "{{amount}} better than when you started.",
+      "harder": "{{amount}} harder than when you started.",
+      "seeTheDetail": "See the detail",
+      "whatWeAreLearning": "What we are learning",
+      "allYourInsights": "All your insights",
+      "todaysSupport": "Today's support",
+      "todaysSupportBody": "Your daily focus already picks steps based on how you have been. Anything you finish here counts towards this goal.",
+      "goToTodaysFocus": "Go to today's focus",
+      "yourReview": "Your review",
+      "endThisEarly": "End this early",
+      "howDidItGo": "How did it go? Anything you write here stays private to you.",
+      "reviewPlaceholder": "What changed? What helped?",
+      "keepGoing": "Keep going",
+      "newFocus": "New focus",
+      "takeABreak": "Take a break",
+      "earlierFocuses": "Earlier focuses",
+      "earlierFocusMeta": "{{area}} · {{started}} to {{ended}}"
     }
   }
 }

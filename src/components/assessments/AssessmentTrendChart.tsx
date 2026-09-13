@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { format } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import {
   LineChart,
   Line,

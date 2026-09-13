@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { format } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import { Lock, Unlock, Trash2, X } from 'lucide-react';
 import {
   Dialog,

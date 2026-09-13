@@ -1,8 +1,8 @@
 import { useState, useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { startOfDay, subDays, format, differenceInDays } from 'date-fns';
-
+import { startOfDay, subDays, differenceInDays } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 export interface ReportData {
   period: {
     start: Date;

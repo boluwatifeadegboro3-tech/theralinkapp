@@ -841,7 +841,8 @@
       "errorToast": "Dat is niet verzonden. Probeer het over een moment opnieuw.",
       "shared": "Gedeeld",
       "sending": "Verzenden…",
-      "shareButton": "Deel deze momentopname"
+      "shareButton": "Deel deze momentopname",
+      "messageContent": "Voortgangsoverzicht dat ik wilde delen:\n\n{{summary}}"
     },
     "monthInReview": {
       "title": "Jouw maand in beeld",
@@ -984,6 +985,243 @@
       "aboutTheSame": "Ongeveer hetzelfde als {{previousLabel}}.",
       "better": "{{amount}} beter dan {{previousLabel}}.",
       "harder": "{{amount}} moeilijker dan {{previousLabel}}."
+    },
+    "journeyData": {
+      "dimLabels": {
+        "anxiety": "Angst",
+        "stress": "Stress",
+        "mood": "Stemming",
+        "calm": "Kalmte",
+        "confidence": "Zelfvertrouwen",
+        "selfEsteem": "Eigenwaarde",
+        "motivation": "Motivatie",
+        "energy": "Energie",
+        "sleep": "Slaap",
+        "social": "Sociaal",
+        "burnout": "Burn-out",
+        "overthinking": "Piekeren",
+        "relationships": "Relaties",
+        "workStudy": "Werk / studie",
+        "recovery": "Herstel",
+        "copingTools": "Copingtools",
+        "reflection": "Reflectie"
+      },
+      "wheelLabels": {
+        "consistency": "Consistentie"
+      },
+      "guidedTrackFallback": "Begeleid traject",
+      "trends": {
+        "mood": {
+          "label": "Stemming",
+          "better": "Stemming verbetert",
+          "worse": "Stemming daalt",
+          "flat": "Stemming blijft stabiel",
+          "detail": "Hoe je je dagen beoordeelt, vergeleken met je eerste twee weken"
+        },
+        "stress": {
+          "label": "Stress",
+          "better": "Stress neemt af",
+          "worse": "Stress neemt toe",
+          "flat": "Stress blijft stabiel",
+          "detail": "Hoeveel druk je ervaart, vergeleken met je eerste twee weken"
+        },
+        "reflection": {
+          "label": "Reflectie",
+          "better": "Reflectie wordt consistenter",
+          "worse": "Je reflecteert minder vaak",
+          "flat": "Reflectie blijft stabiel",
+          "detail": "Hoe vaak je dingen opschrijft, laatste 14 dagen versus je eerste twee weken"
+        },
+        "coping": {
+          "label": "Copingtools",
+          "better": "Copingvaardigheden nemen toe",
+          "worse": "Je gebruikt tools minder vaak",
+          "flat": "Gebruik van tools blijft stabiel",
+          "detail": "Hoe vaak je naar een tool grijpt als het moeilijk wordt"
+        },
+        "dim": {
+          "improving": "{{label}} verbetert",
+          "needsAttention": "{{label}} heeft aandacht nodig",
+          "steady": "{{label}} blijft stabiel",
+          "detail": "Gebaseerd op wat je hebt gedeeld"
+        }
+      },
+      "timeline": {
+        "join": {
+          "title": "Je bent lid geworden van Theralink",
+          "body": "De eerste stap. Je besloot aandacht te besteden aan hoe je je voelt."
+        },
+        "firstCheckin": {
+          "title": "Je eerste check-in",
+          "body": "Je vertelde voor het eerst hoe je je voelde. Stemming {{mood}}/10."
+        },
+        "firstReflection": {
+          "title": "Je zette je gedachten in woorden",
+          "body": "Je eerste reflectie. Je gaf iets een naam in plaats van het alleen te dragen."
+        },
+        "firstTool": {
+          "title": "Je zocht steun",
+          "body": "Een moeilijk moment, en je koos iets dat helpt."
+        },
+        "streak7": {
+          "title": "Zeven dagen op rij",
+          "body": "Erbij blijven werd een gewoonte in plaats van een inspanning."
+        },
+        "therapist": {
+          "title": "Je hebt contact gemaakt met een therapeut",
+          "body": "Je reflecties gaan nu mee naar je sessies."
+        },
+        "moodUp": {
+          "title": "Je stemming verbetert",
+          "body": "Je gemiddelde dag ging van {{base}} naar {{now}} op een schaal van 10."
+        },
+        "stressDown": {
+          "title": "Stress neemt af",
+          "body": "Van {{base}} naar {{now}} op een schaal van 10."
+        }
+      },
+      "milestones": {
+        "firstReflection": {
+          "title": "Je vond de woorden",
+          "body": "Je zette je gedachten voor het eerst op papier."
+        },
+        "firstWeek": {
+          "title": "Een volle week erbij blijven",
+          "body": "Zeven dagen op rij aandacht besteden aan jezelf."
+        },
+        "fiftyCheckins": {
+          "title": "Vijftig eerlijke momenten",
+          "body": "Vijftig keer vertelde je de waarheid over hoe je je voelde."
+        },
+        "hundredReflections": {
+          "title": "Honderd reflecties",
+          "body": "Honderd keer koos je ervoor om erover na te denken."
+        },
+        "therapist": {
+          "title": "Je liet iemand binnen",
+          "body": "Je verbond je traject met een therapeut."
+        },
+        "toolUser": {
+          "title": "Tien momenten van zelfzorg",
+          "body": "Tien keer koos je ervoor om voor jezelf te zorgen."
+        },
+        "calmest": {
+          "title": "Lichter dan voorheen",
+          "body": "Je stress is nu lager dan toen je begon."
+        },
+        "happiest": {
+          "title": "Vrolijker dan voorheen",
+          "body": "Je stemming is nu hoger dan toen je begon."
+        }
+      },
+      "comparisons": {
+        "noData": "geen gegevens",
+        "notEnough": "Nog niet genoeg check-ins om {{measure}} te vergelijken.",
+        "same": "{{measure}} is ongeveer hetzelfde als {{thenLabel}}.",
+        "changed": "{{measure}} ging van {{then}} {{thenLabel}} naar {{now}} {{nowLabel}}. {{tail}}",
+        "goodDirection": "Dat is de richting die je wilt.",
+        "worthNoticing": "{{direction}} dan voorheen, wat het opmerken waard is.",
+        "lower": "Lager",
+        "higher": "Hoger",
+        "measures": {
+          "mood": "Stemming",
+          "stress": "Stress",
+          "checkins": "Check-ins",
+          "reflections": "Geschreven reflecties"
+        },
+        "scales": {
+          "outOf10Higher": "op 10, hoger is beter",
+          "outOf10Lower": "op 10, lager is beter",
+          "daysShowedUp": "dagen dat je erbij was",
+          "entriesInPeriod": "invoeren in de periode"
+        },
+        "labels": {
+          "whenJoined": "toen je je aanmeldde",
+          "now": "nu",
+          "earlierThisMonth": "eerder deze maand",
+          "last7Days": "in de afgelopen 7 dagen",
+          "first2Weeks": "in je eerste twee weken",
+          "last14Days": "in de afgelopen 14 dagen"
+        }
+      },
+      "becoming": {
+        "selfAware": "Je wordt je meer bewust van jezelf.",
+        "pauseAndReach": "Je pauzeert en zoekt iets wat helpt voordat dingen escaleren.",
+        "askForHelp": "Je vraagt eerder om hulp.",
+        "recoveringFaster": "Je herstelt sneller van moeilijke dagen.",
+        "buildingHabits": "Je bouwt gewoontes op die je welzijn ondersteunen.",
+        "puttingIntoWords": "Je zet gevoelens in woorden in plaats van ze stilzwijgend te dragen.",
+        "lessPressure": "Je draagt minder druk dan voorheen."
+      },
+      "notices": {
+        "reflectionMood": {
+          "title": "Patroon gedetecteerd",
+          "body": "Je stemming verbetert meestal nadat je een reflectie schrijft. Op die dagen beoordeel je je stemming rond {{a}}, vergeleken met {{b}} op andere dagen.",
+          "basis": "Gebaseerd op je reflecties en de check-ins eromheen."
+        },
+        "toolStress": {
+          "title": "Wat je meestal helpt",
+          "body": "De dag nadat je een grounding- of kalmerende tool gebruikt, is je stress meestal lager. Het is een betrouwbare stap voor jou.",
+          "basis": "Gebaseerd op je gebruik van tools en de check-in de volgende dag."
+        },
+        "strengthTools": {
+          "title": "Je grootste kracht",
+          "body": "Je blijft copingtools gebruiken, zelfs tijdens stressvolle weken. De meeste mensen stoppen precies wanneer ze ze het hardst nodig hebben.",
+          "basis": "Gebaseerd op je gebruik van tools tijdens je stressvollere dagen."
+        },
+        "consistency": {
+          "title": "Je blijft erbij",
+          "body": "Je hebt de afgelopen maand op {{count}} verschillende dagen ingecheckt. Die consistentie maakt patronen überhaupt zichtbaar.",
+          "basis": "Gebaseerd op je check-ins in de afgelopen 30 dagen."
+        },
+        "therapist": {
+          "title": "Je doet dit niet alleen",
+          "body": "Je therapeut ziet wat je kiest te delen, zodat sessies beginnen waar je daadwerkelijk bent.",
+          "basis": "Gebaseerd op je verbinding met je therapeut."
+        },
+        "early": {
+          "title": "Je verhaal wordt nog gevormd",
+          "body": "Er is nog niet genoeg geschiedenis om een patroon te zien. Nog een paar check-ins en deze sectie begint vanzelf te vullen.",
+          "basis": "Gebaseerd op de gegevens die je tot nu toe hebt gedeeld."
+        }
+      },
+      "wins": {
+        "showedUp_one": "Je hebt {{count}} dag deze maand ingecheckt.",
+        "showedUp_other": "Je hebt {{count}} dagen deze maand ingecheckt.",
+        "reflected_one": "Je schreef {{count}} reflectie in de afgelopen twee weken.",
+        "reflected_other": "Je schreef {{count}} reflecties in de afgelopen twee weken.",
+        "tools_one": "Je greep de afgelopen tijd {{count}} keer naar een tool in plaats van er alleen doorheen te ploeteren.",
+        "tools_other": "Je greep de afgelopen tijd {{count}} keer naar een tool in plaats van er alleen doorheen te ploeteren.",
+        "modules_one": "Je hebt {{count}} les van het begeleide traject afgerond.",
+        "modules_other": "Je hebt {{count}} lessen van het begeleide traject afgerond.",
+        "settled": "Je bracht jezelf terug tot rust na een moeilijk moment.",
+        "run": "Je langste reeks van erbij blijven is {{count}} dagen op rij."
+      }
+    },
+    "areaDetail": {
+      "wellbeingFallback": "Welzijn",
+      "metaDescriptionFallback": "Hoe dit deel van je welzijn verandert.",
+      "rightNow": "Op dit moment",
+      "trend": "Trend",
+      "higherIsBetter": "Hoger is altijd beter",
+      "avg": "gem.",
+      "needTwoOrMore": "Twee of meer check-ins in deze periode zullen hier de lijn tekenen.",
+      "noCheckInRecorded": "Geen check-in geregistreerd",
+      "daysRecorded_one": "{{count}} dag geregistreerd van de {{total}}. Hiaten betekenen \"Geen check-in geregistreerd\", niet nul.",
+      "daysRecorded_other": "{{count}} dagen geregistreerd van de {{total}}. Hiaten betekenen \"Geen check-in geregistreerd\", niet nul.",
+      "whatChanged": "Wat er veranderde",
+      "nowLine": "Nu: {{value}} gemiddeld over de afgelopen {{label}}.",
+      "beforeLine": "Voorheen: {{value}} over {{label}}.",
+      "notEnoughData": "onvoldoende gegevens",
+      "noRecord": "geen record",
+      "yourDays": "Jouw dagen",
+      "betterDays": "Betere dagen",
+      "inBetween": "Ertussenin",
+      "difficultDays": "Moeilijke dagen",
+      "howWeCalculated": "Hoe we dit berekend hebben",
+      "scaleExplainer": "Alles wordt op een schaal van 0-10 geplaatst waarbij hoger beter is, dus stress wordt omgekeerd en de antwoorden van 1-5 worden verdubbeld. Meerdere check-ins op dezelfde dag worden gemiddeld tot één punt.",
+      "directionExplainer": "De richting vergelijkt de afgelopen {{label}} met {{previousLabel}}. Een verandering van een half punt of meer telt als beweging; alles kleiner wordt als stabiel beschouwd. Minder dan drie geregistreerde dagen toont \"Nog aan het leren\" in plaats van een gok.",
+      "dayScoreExplainer": "Betere dagen scoren 7 of hoger, moeilijke dagen scoren onder 4."
     }
   },
   "appTour": {
@@ -1172,6 +1410,82 @@
         "body": "Begin met een check-in — minder dan een minuut. Je kunt deze rondleiding op elk moment opnieuw bekijken via Instellingen.",
         "cta": "Start mijn eerste check-in"
       }
+    }
+  },
+  "focusGoal": {
+    "outcomes": {
+      "feelSteadier": "Me van dag tot dag stabieler voelen",
+      "fewerDifficultDays": "Minder moeilijke dagen hebben",
+      "handleBetter": "Het beter aankunnen als het gebeurt",
+      "understandTrigger": "Begrijpen wat het veroorzaakt"
+    },
+    "timeframeOptions": {
+      "days14": {
+        "label": "14 dagen",
+        "blurb": "Een kort experiment"
+      },
+      "days30": {
+        "label": "30 dagen",
+        "blurb": "Genoeg tijd om echte verandering te zien"
+      },
+      "days90": {
+        "label": "90 dagen",
+        "blurb": "Voor iets dat langzaam verandert"
+      }
+    },
+    "suggestStatementTemplate": "Ik wil {{outcome}} met mijn {{area}}.",
+    "new": {
+      "title": "Kies je focus",
+      "description": "Kies één welzijnsgebied om aan te werken, met een tijdsbestek en een startpunt.",
+      "saved": "Je focus is ingesteld",
+      "saveFailed": "We konden dit niet opslaan. Probeer het opnieuw.",
+      "intro": "Eén gebied tegelijk. We noteren waar je vandaag begint, zodat je aan het einde kunt zien wat er echt is veranderd.",
+      "step1": "1. Waaraan wil je werken?",
+      "suggestedFromCheckIns": "Voorgesteld op basis van je recente check-ins.",
+      "suggested": "voorgesteld",
+      "step2": "2. Hoe zou beter eruitzien?",
+      "step3": "3. Jouw doel, in je eigen woorden",
+      "leaveBlank": "Laat leeg om de suggestie te gebruiken.",
+      "step4": "4. Hoe lang?",
+      "startingPoint": "Jouw startpunt",
+      "baselineKnown": "{{area}} staat op {{value}} van de 10 over de afgelopen 30 dagen. Daarmee vergelijken we.",
+      "baselineUnknown": "We hebben nog niet genoeg check-ins om een startpunt voor {{area}} vast te stellen — we noteren er een zodra je incheckt.",
+      "settingFocus": "Je focus wordt ingesteld…",
+      "startFocus": "Start deze focus"
+    },
+    "active": {
+      "title": "Jouw focus",
+      "description": "Volg het ene welzijnsgebied dat je koos om aan te werken.",
+      "extended": "Focus verlengd",
+      "closed": "Focus afgesloten. Je kunt wanneer je wilt een nieuwe kiezen.",
+      "nothingInFocus": "Op dit moment niets in focus",
+      "nothingInFocusBody": "Kies één gebied van je welzijn om aan te werken. We noteren waar je begint en laten je dan zien wat er verandert.",
+      "chooseYourFocus": "Kies je focus",
+      "dayOf": "Dag {{day}} van {{total}}",
+      "timeframeUp": "Je tijdsbestek is voorbij — tijd om terug te kijken.",
+      "daysToGo_one": "Nog {{count}} dag te gaan.",
+      "daysToGo_other": "Nog {{count}} dagen te gaan.",
+      "againstStartingPoint": "Tegenover je startpunt",
+      "notEnoughToCompare": "Nog niet genoeg check-ins om te vergelijken. Blijf inchecken en dit vult zichzelf aan.",
+      "nowVsStarted": "{{area}}: nu {{now}}, {{started}} toen je begon",
+      "aboutTheSame": "Tot nu toe ongeveer hetzelfde — dat is normaal in het begin.",
+      "better": "{{amount}} beter dan toen je begon.",
+      "harder": "{{amount}} moeilijker dan toen je begon.",
+      "seeTheDetail": "Bekijk de details",
+      "whatWeAreLearning": "Wat we leren",
+      "allYourInsights": "Al je inzichten",
+      "todaysSupport": "Steun van vandaag",
+      "todaysSupportBody": "Je dagelijkse focus kiest al stappen op basis van hoe het met je gaat. Alles wat je hier afrondt telt mee voor dit doel.",
+      "goToTodaysFocus": "Ga naar de focus van vandaag",
+      "yourReview": "Jouw terugblik",
+      "endThisEarly": "Vroegtijdig beëindigen",
+      "howDidItGo": "Hoe ging het? Alles wat je hier schrijft blijft privé voor jou.",
+      "reviewPlaceholder": "Wat is er veranderd? Wat heeft geholpen?",
+      "keepGoing": "Ga zo door",
+      "newFocus": "Nieuwe focus",
+      "takeABreak": "Neem een pauze",
+      "earlierFocuses": "Eerdere focussen",
+      "earlierFocusMeta": "{{area}} · {{started}} tot {{ended}}"
     }
   }
 }

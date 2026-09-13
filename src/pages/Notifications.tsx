@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow } from '@/lib/dateFormat';
 import {
   ArrowLeft, X, Bell, Calendar, MessageCircle, UserPlus,
   CheckCircle2, Share2, Megaphone, AlarmClock,

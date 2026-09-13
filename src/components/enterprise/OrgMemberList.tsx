@@ -21,8 +21,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { format } from 'date-fns';
-
+import { format } from '@/lib/dateFormat';
 interface Member {
   id: string;
   user_id: string;

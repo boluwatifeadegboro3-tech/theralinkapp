@@ -7,7 +7,8 @@ import { ChatBubble } from './ChatBubble';
 import { useTherapistClientChat } from '@/hooks/useTherapistClientChat';
 import { useAuth } from '@/lib/auth';
 import { Skeleton } from '@/components/ui/skeleton';
-import { isSameDay, isToday, isYesterday, format, differenceInDays } from 'date-fns';
+import { isSameDay, isToday, isYesterday, differenceInDays } from 'date-fns';
+import { format } from '@/lib/dateFormat';
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter,
 } from '@/components/ui/dialog';
