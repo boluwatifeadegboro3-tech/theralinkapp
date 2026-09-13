@@ -350,8 +350,12 @@ export default function CheckInFlow() {
       user_id: user.id,
       mode: 'flow_v1',
       entry_type: 'check_in',
-      mood_int: wellbeing !== null ? wellbeing * 2 : currentAnalysis.moodInt,
-      stress_int: stress !== null ? stress * 2 : currentAnalysis.stressInt,
+      // check_ins.mood_int/stress_int are NOT NULL with a 1-10 CHECK
+      // constraint. analyzeCheckInText() can return null (no free text to
+      // score at all), so fall back to the scale midpoint rather than ever
+      // sending null and failing the whole save.
+      mood_int: wellbeing !== null ? wellbeing * 2 : (currentAnalysis.moodInt ?? 5),
+      stress_int: stress !== null ? stress * 2 : (currentAnalysis.stressInt ?? 5),
       sleep_quality_int: sleep,
       energy_level_int: energy,
       time_band: band,
