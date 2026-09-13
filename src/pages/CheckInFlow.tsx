@@ -480,7 +480,9 @@ export default function CheckInFlow() {
     currentAnalysis: CheckInAnalysis,
     history?: { recentHelpful: string[]; recentUnhelpful: string[]; recurringMoodWords: string[] },
   ) => {
+    trackEligibleRef.current = (history?.recurringMoodWords?.length ?? 0) > 0;
     setPlanPersonalizing(true);
+
     try {
       const { data, error } = await supabase.functions.invoke('personalize-checkin-next-steps', {
         body: {
