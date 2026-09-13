@@ -94,6 +94,7 @@ export default function History() {
       : 'all';
 
   const [filter, setFilter] = useState<Filter>(initialFilter);
+  const [query, setQuery] = useState('');
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
   const [visibleCount, setVisibleCount] = useState(INITIAL_PAGE);
@@ -114,7 +115,7 @@ export default function History() {
     setSearchParams(next, { replace: true });
     setVisibleCount(INITIAL_PAGE);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter]);
+  }, [filter, query]);
 
   useEffect(() => {
     if (!user) return;
@@ -156,9 +157,14 @@ export default function History() {
   };
 
   const filtered = useMemo(() => {
-    if (filter === 'all') return rows;
-    return rows.filter((r) => categoryFor(r) === filter);
-  }, [rows, filter]);
+    const byType = filter === 'all' ? rows : rows.filter((r) => categoryFor(r) === filter);
+    const q = query.trim().toLowerCase();
+    if (!q) return byType;
+    return byType.filter((r) =>
+      [r.title, r.reflection_text, r.one_sentence, r.opening_answer, r.opening_question, r.reflection]
+        .some((v) => typeof v === 'string' && v.toLowerCase().includes(q)),
+    );
+  }, [rows, filter, query]);
 
   const visible = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
   const grouped = useMemo(() => groupByBucket(visible), [visible]);
@@ -250,15 +256,37 @@ export default function History() {
           </h1>
         </div>
 
-        {/* Text filter chips (no pill backgrounds) */}
+        {/* Search across everything written */}
+        <label style={{ display: 'block', marginBottom: 14 }}>
+          <span className="sr-only">Search your entries</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search what you've written"
+            style={{
+              width: '100%',
+              borderRadius: 999,
+              border: `1px solid ${SOFT_BORDER}`,
+              background: 'hsl(var(--card))',
+              padding: '10px 16px',
+              fontSize: 13.5,
+              color: INK,
+              fontFamily: 'inherit',
+              outline: 'none',
+            }}
+          />
+        </label>
+
+        {/* One compact filter control */}
         <div
           role="tablist"
           aria-label="Filter entries"
-          style={{ display: 'flex', gap: 18, marginBottom: 24, flexWrap: 'wrap' }}
+          style={{ display: 'flex', gap: 6, marginBottom: 24, flexWrap: 'wrap' }}
         >
           {([
-            { id: 'all', label: 'Everything' },
-            { id: 'checkins', label: 'Check ins' },
+            { id: 'all', label: 'All' },
+            { id: 'checkins', label: 'Check-ins' },
             { id: 'journal', label: 'Journal' },
             { id: 'reflections', label: 'Reflections' },
             { id: 'ritual', label: 'Evening ritual' },
@@ -271,14 +299,14 @@ export default function History() {
                 aria-selected={active}
                 onClick={() => setFilter(f.id)}
                 style={{
-                  background: 'none',
-                  border: 'none',
-                  padding: '4px 0',
+                  border: active ? `1px solid ${SAGE}` : `1px solid ${SOFT_BORDER}`,
+                  background: active ? SAGE : 'transparent',
+                  color: active ? 'hsl(var(--card))' : MUTED,
+                  borderRadius: 999,
+                  padding: '6px 12px',
                   cursor: 'pointer',
-                  fontSize: 13,
+                  fontSize: 12.5,
                   fontWeight: active ? 600 : 400,
-                  color: active ? SAGE : MUTED,
-                  borderBottom: active ? `2px solid ${SAGE}` : '2px solid transparent',
                   fontFamily: 'inherit',
                   transition: 'all 0.15s',
                 }}

@@ -124,13 +124,10 @@ describe("CheckInFlow smoke test (mocked backend)", () => {
     fireEvent.click(screen.getByRole("button", { name: "I'm not sure" }));
     fireEvent.click(screen.getByRole("button", { name: "Continue" }));
 
-    // --- Step 9: functioning impact (fallback picks 'household' + 'hobbies'
-    // when nothing more specific matched) ---
-    await screen.findByText("How much has this been getting in the way?");
-    const rows = screen.getAllByText("A little");
-    expect(rows.length).toBeGreaterThanOrEqual(2); // one PickRow per functioning area shown
-    rows.forEach((el) => fireEvent.click(el.closest("button")!));
-    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+    // Functioning impact is skipped here on purpose: this day is going well
+    // ("Pretty good", not distressed), so we don't ask how much it's getting
+    // in the way.
+
 
     // --- Step 8: what would help (exercises the new wouldHelp signal) ---
     await screen.findByText("What would help you today?");
