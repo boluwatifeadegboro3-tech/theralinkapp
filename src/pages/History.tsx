@@ -256,6 +256,8 @@ export default function History() {
           </h1>
         </div>
 
+        {!loading && <HistorySummary rows={rows as any} />}
+
         {/* Search across everything written */}
         <label style={{ display: 'block', marginBottom: 14 }}>
           <span className="sr-only">Search your entries</span>
