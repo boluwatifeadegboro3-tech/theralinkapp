@@ -14,25 +14,13 @@ const corsHeaders = {
 
 const WATCHDOG_MS = 9000;
 
-// Routes the AI may point an in-app step at. Anything else is discarded.
-const ALLOWED_ROUTES: Record<string, string> = {
-  breathe: "/emergency-calm?start=breathing",
-  ground: "/moments/ground",
-  spiralling: "/moments/spiralling",
-  overthinking: "/moments/overthinking",
-  grief: "/moments/grief",
-  faraway: "/moments/faraway",
-  panicky: "/moments/panicky",
-  anxious: "/moments/anxious",
-  numb: "/moments/numb",
-  lonely: "/moments/lonely",
-  cold_reset: "/tools/cold-reset",
-  tipp: "/tools/tipp",
-  journal: "/journal/new",
-  evening_ritual: "/ritual/evening",
-  thera: "/thera",
-  tools: "/tools",
-};
+// Routes the AI may point an in-app step at come from one shared catalogue
+// (toolkit tools, skills, guided tracks, library reads and core surfaces).
+// Anything not in it is discarded, so a suggestion can never lead nowhere.
+const ALLOWED_ROUTES: Record<string, string> = Object.fromEntries(
+  THERALINK_DESTINATIONS.map((d) => [d.key, d.route]),
+);
+
 
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: corsHeaders });
