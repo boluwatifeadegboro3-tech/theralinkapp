@@ -86,6 +86,21 @@ serve(async (req) => {
       });
     }
 
+    // Daily per-user ceiling. Spiral support is unlimited for genuine crisis
+    // use (no per-day cap in the UI), but the per-minute window above is not
+    // itself a cost control against a script sustaining it 24/7 — this bounds
+    // worst-case spend without ever affecting a real person's crisis flow.
+    const ssRlDaily = await checkRateLimit(`spiral-support:daily:${userData.user.id}`, 100, 86400);
+    if (!ssRlDaily.allowed) {
+      return new Response(JSON.stringify({ error: "Daily limit reached. Please try again tomorrow, or reach a crisis line if you need help right now." }), {
+        status: 429,
+        headers: {
+          ...corsHeaders, "Content-Type": "application/json",
+          "Retry-After": String(ssRlDaily.retryAfter),
+        },
+      });
+    }
+
     const systemPrompt = `You are a crisis-trained companion helping someone who just completed a spiral interruption exercise. They have already done ${technique || 'breathing/grounding'} work.
 
 CONTEXT: The user was spiraling and has just completed a forced regulation technique. Their nervous system is settling. They shared what was on their mind.
