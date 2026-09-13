@@ -52,6 +52,16 @@ export function clearCheckInReturn() {
   } catch {}
 }
 
+/** Clears every transient marker for a plan after the person finishes it. */
+export function finishCheckInPlan(checkInId?: string | null) {
+  clearCheckInReturn();
+  if (checkInId) clearCompletedCheckInSteps(checkInId);
+  try {
+    sessionStorage.removeItem('theralink:active_checkin_plan');
+    window.dispatchEvent(new CustomEvent('theralink:active-checkin-plan-change'));
+  } catch {}
+}
+
 export function markCheckInStepDone(checkInId: string, stepId: string) {
   try {
     const current = getCompletedCheckInSteps(checkInId);

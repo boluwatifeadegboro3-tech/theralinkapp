@@ -5,6 +5,7 @@ import { AllToolsHub } from '@/components/tools/AllToolsHub';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { PagePurpose } from '@/components/layout/PagePurpose';
 import { NextStepFooter } from '@/components/layout/NextStepFooter';
+import { ToolkitFinder } from '@/components/toolkit/ToolkitFinder';
 
 export default function TherapeuticTools() {
   const navigate = useNavigate();
@@ -21,6 +22,7 @@ export default function TherapeuticTools() {
 
       <main id="main-content" className="flex-1 container mx-auto px-4 py-4" role="main" aria-label="Therapeutic tools">
         <PagePurpose>Practical exercises for difficult moments. short tools to steady the body and shift state.</PagePurpose>
+        <ToolkitFinder />
         <AllToolsHub />
         <NextStepFooter currentPage="skill" prefer={['check-in', 'journal', 'circle']} />
       </main>

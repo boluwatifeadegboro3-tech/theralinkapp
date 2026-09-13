@@ -14,6 +14,9 @@ interface MonthStats {
   avgStress: number | null;
   bestStreak: number;
   topTags: string[];
+  steadierDays: number;
+  harderDays: number;
+  direction: string;
 }
 
 /**
@@ -72,6 +75,11 @@ export function MonthInReview() {
         avgStress: stress.length ? stress.reduce((a, b) => a + b, 0) / stress.length : null,
         bestStreak,
         topTags,
+        steadierDays: moods.filter((m) => m >= 7).length,
+        harderDays: moods.filter((m) => m < 5).length,
+        direction: moods.length >= 4 && moods.slice(-Math.ceil(moods.length / 2)).reduce((a, b) => a + b, 0) / Math.ceil(moods.length / 2) > moods.slice(0, Math.floor(moods.length / 2)).reduce((a, b) => a + b, 0) / Math.floor(moods.length / 2) + .4
+          ? 'The later part of the month felt a little steadier.'
+          : 'The month held a mix of lighter and harder moments.',
       });
     };
     load();
@@ -114,22 +122,24 @@ export function MonthInReview() {
       </p>
       <div
         ref={cardRef}
-        className="rounded-2xl p-6"
-        style={{ background: '#fff', border: '1px solid var(--neutral-divider)', fontFamily: "'Outfit', sans-serif" }}
+        className="rounded-lg border border-border bg-card p-6"
       >
         <div className="flex items-center gap-2 mb-4">
-          <CalendarHeart className="h-4 w-4" style={{ color: '#2d4a3e' }} />
-          <p className="text-[15px] font-semibold" style={{ color: '#1a1a14' }}>{stats.label}</p>
+          <CalendarHeart className="h-4 w-4 text-primary" />
+          <p className="text-[15px] font-semibold text-foreground">{stats.label}</p>
         </div>
+        <p className="mb-4 text-sm leading-6 text-muted-foreground">{stats.direction}</p>
         <div className="grid grid-cols-2 gap-3">
           <Cell label={t('progress.monthInReview.checkIns')} value={String(stats.checkIns)} />
           <Cell label={t('progress.monthInReview.longestStreak')} value={stats.bestStreak === 1 ? t('progress.monthInReview.day', { count: stats.bestStreak }) : t('progress.monthInReview.days', { count: stats.bestStreak })} />
           <Cell label={t('progress.monthInReview.avgMood')} value={stats.avgMood !== null ? `${stats.avgMood.toFixed(1)}/10` : '—'} />
           <Cell label={t('progress.monthInReview.avgStress')} value={stats.avgStress !== null ? `${stats.avgStress.toFixed(1)}/10` : '—'} />
+          <Cell label="Steadier check-ins" value={String(stats.steadierDays)} />
+          <Cell label="Harder check-ins" value={String(stats.harderDays)} />
         </div>
         {stats.topTags.length > 0 && (
           <p className="text-[12.5px] mt-4" style={{ color: '#5a564e' }}>
-            {t('progress.monthInReview.mostPresent')} <strong style={{ color: '#2d4a3e' }}>{stats.topTags.join(', ')}</strong>
+            {t('progress.monthInReview.mostPresent')} <strong className="text-foreground">{stats.topTags.join(', ')}</strong>
           </p>
         )}
         <p className="text-[10px] mt-4 text-center" style={{ color: 'var(--neutral-caption)' }}>theralinkapp.me</p>
@@ -138,8 +148,7 @@ export function MonthInReview() {
         type="button"
         onClick={handleShare}
         disabled={sharing}
-        className="inline-flex items-center gap-2 text-[13px] underline-offset-4 hover:underline disabled:opacity-50"
-        style={{ color: '#2d4a3e' }}
+        className="inline-flex items-center gap-2 text-[13px] text-primary underline-offset-4 hover:underline disabled:opacity-50"
       >
         {sharing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : navigator.share ? <Share2 className="h-3.5 w-3.5" /> : <Download className="h-3.5 w-3.5" />}
         {sharing ? t('progress.monthInReview.preparing') : navigator.share ? t('progress.monthInReview.shareMonth') : t('progress.monthInReview.downloadImage')}
@@ -150,9 +159,9 @@ export function MonthInReview() {
 
 function Cell({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl p-3" style={{ background: 'var(--neutral-paper)', border: '1px solid var(--neutral-divider)' }}>
+    <div className="rounded-lg border border-border bg-muted/40 p-3">
       <p className="text-[10.5px] uppercase tracking-wider" style={{ color: 'var(--neutral-caption)' }}>{label}</p>
-      <p className="text-[17px] font-semibold mt-0.5" style={{ color: '#1a1a14' }}>{value}</p>
+      <p className="mt-0.5 text-[17px] font-semibold text-foreground">{value}</p>
     </div>
   );
 }

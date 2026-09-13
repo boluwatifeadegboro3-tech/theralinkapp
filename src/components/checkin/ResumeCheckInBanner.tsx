@@ -71,14 +71,9 @@ export function ResumeCheckInBanner() {
       <button
         type="button"
         onClick={() => navigate(`/check-in?resume=${encodeURIComponent(plan.checkInId)}`)}
-        className="pointer-events-auto inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] shadow-md hover:shadow-lg transition-shadow"
-        style={{
-          background: '#1f3d33',
-          color: 'hsl(var(--cream))',
-          fontFamily: "'Outfit', sans-serif",
-        }}
+        className="pointer-events-auto inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2 text-[13px] text-background shadow-md transition-shadow hover:shadow-lg"
       >
-        Back to your check in plan
+        Back to your check-in plan
         <ArrowRight className="w-3.5 h-3.5" />
       </button>
     </div>

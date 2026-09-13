@@ -18,7 +18,9 @@ const RANGES: { value: StoryRange; label: string }[] = [
 
 function Rhythm({ daily }: { daily: DayPoint[] }) {
   const days = useMemo(() => daily.length > 42 ? daily.slice(-42) : daily, [daily]);
-  return <div className="mt-6"><div className="flex flex-wrap gap-1.5" role="img" aria-label="Days with saved wellbeing entries">{days.map((day) => <span key={day.date} title={`${day.date}: ${day.entries ? `${day.entries} saved` : 'nothing saved'}`} className={`h-3.5 w-3.5 rounded-[3px] ${day.entries ? 'bg-primary' : 'border border-border'}`} style={{ opacity: day.entries ? day.value == null ? .35 : .25 + ((11 - day.value) / 11) * .65 : 1 }} />)}</div><p className="mt-2 text-[11px] text-muted-foreground">Each mark is a day you saved something. Darker marks reflect heavier check-ins.</p></div>;
+  const styles: Record<DayPoint['state'], string> = { steady: 'bg-emerald-600', mixed: 'bg-amber-400', hard: 'bg-destructive', activity: 'bg-muted-foreground/45', empty: 'border border-border' };
+  const labels: Record<DayPoint['state'], string> = { steady: 'steady day', mixed: 'mixed day', hard: 'harder day', activity: 'saved activity', empty: 'nothing saved' };
+  return <div className="mt-6"><div className="flex flex-wrap gap-1.5" role="img" aria-label="Your saved wellbeing rhythm">{days.map((day) => <span key={day.date} title={`${day.date}: ${labels[day.state]}`} aria-label={`${day.date}: ${labels[day.state]}`} className={`h-3.5 w-3.5 rounded-[3px] ${styles[day.state]}`} />)}</div><div className="mt-3 flex flex-wrap gap-3 text-[11px] text-muted-foreground"><span><i className="mr-1 inline-block h-2 w-2 rounded-sm bg-emerald-600" />Steady</span><span><i className="mr-1 inline-block h-2 w-2 rounded-sm bg-amber-400" />Mixed</span><span><i className="mr-1 inline-block h-2 w-2 rounded-sm bg-destructive" />Harder</span><span><i className="mr-1 inline-block h-2 w-2 rounded-sm bg-muted-foreground/45" />Saved activity</span></div></div>;
 }
 
 function ChangeRow({ item }: { item: ChangeItem }) {

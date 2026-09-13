@@ -3,6 +3,7 @@ import { ArrowRight, Layers } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { ToolkitFinder } from '@/components/toolkit/ToolkitFinder';
 
 /**
  * /library — On-demand reading. Companions first (short, emotionally-specific),
@@ -28,6 +29,7 @@ export default function Library() {
       </header>
 
       <main className="flex-1 w-full md:max-w-none max-w-xl mx-auto md:mx-0 px-5 md:px-10 py-6 space-y-6">
+        <ToolkitFinder />
         <p className="text-sm text-muted-foreground leading-relaxed">
           A place to return to. not a syllabus. Nothing here needs to be finished.
           Tap what helps right now.

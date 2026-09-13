@@ -531,6 +531,10 @@ export function AllToolsHub() {
     setSearchParams(next, { replace: true });
   }, [requestedTool]);
 
+  useEffect(() => {
+    if (activeSectionId || activeToolId) window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [activeSectionId, activeToolId]);
+
   const activeSection = SECTIONS.find((s) => s.id === activeSectionId);
   const activeTool = activeSection?.tools.find((t) => t.id === activeToolId);
 
