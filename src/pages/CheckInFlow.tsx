@@ -202,11 +202,36 @@ export default function CheckInFlow() {
   }, [t, wellbeing, allMoods, stress, energy, sleep, aiThemes]);
 
   // --- Conversation -------------------------------------------------------
+  // How many answers have been given, read inside async callbacks so a slow
+  // AI reply can never overwrite a question the person has already answered.
+  const turnsLenRef = useRef(0);
+  useEffect(() => { turnsLenRef.current = turns.length; }, [turns.length]);
+
   const askThera = useCallback(async (
     history: Turn[],
     opts?: { finish?: boolean },
   ): Promise<void> => {
+    const forIndex = history.length;
     setThinking(true);
+
+    // Nobody should sit looking at "One moment…". A sensible question goes up
+    // straight away (instantly for the opener, after a short wait later on),
+    // and the AI one quietly replaces it if it still arrives in time.
+    let showedFallback = false;
+    const showFallback = () => {
+      if (opts?.finish) return;
+      const q = forIndex === 0
+        ? openingQuestionFor(t, lifeContext, band)
+        : FALLBACK_QUESTIONS[forIndex - 1];
+      if (!q) return;
+      showedFallback = true;
+      setCurrentQuestion(q);
+      setSuggestions([]);
+      setThinking(false);
+    };
+    const timer = window.setTimeout(showFallback, forIndex === 0 ? 0 : 2200);
+    const stillOnThisQuestion = () => turnsLenRef.current === forIndex;
+
     try {
       const { data, error } = await supabase.functions.invoke('converse-checkin', {
         body: { turns: history, time_band: band, finish: opts?.finish === true },
