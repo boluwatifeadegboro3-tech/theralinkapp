@@ -38,7 +38,7 @@ export function TrackProgressCard({ tracks }: { tracks: TrackProgressItem[] }) {
                 {track.active && (
                   <span
                     className="rounded-full px-2 py-0.5 text-[10.5px] font-medium"
-                    style={{ background: '#e2f0e8', color: '#2d6a4e' }}
+                    style={{ background: '#e2f0e8', color: 'var(--positive-fg)' }}
                   >
                     {t('progress.tracks.active')}
                   </span>

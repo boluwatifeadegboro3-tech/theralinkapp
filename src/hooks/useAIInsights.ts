@@ -123,7 +123,6 @@ export function useAIInsights(): UseAIInsightsReturn {
 
       if (!response.ok) {
         if (response.status === 429) {
-          console.log('Rate limited, will try again later');
           return;
         }
         throw new Error('Failed to generate insights');

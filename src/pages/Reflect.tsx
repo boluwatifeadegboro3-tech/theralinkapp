@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { fireMilestone } from '@/lib/milestones';
 import { toast } from '@/hooks/use-toast';
 import { ReflectPromptSuggestions } from '@/components/reflect/ReflectPromptSuggestions';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 const CREAM = 'hsl(var(--cream))';
 const FOREST = 'hsl(var(--forest))';
@@ -16,6 +17,7 @@ const INK_MUTED = 'hsl(var(--ink-muted))';
 
 export default function Reflect() {
   const navigate = useNavigate();
+  const { goBack } = useSmartBack('/dashboard');
   const { user } = useAuth();
   const [q1, setQ1] = useState('');
   const [a1, setA1] = useState('');
@@ -107,7 +109,7 @@ export default function Reflect() {
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 32 }}>
         <button
           type="button"
-          onClick={() => navigate(-1)}
+          onClick={() => goBack()}
           aria-label="Back"
           style={{
             background: 'none',

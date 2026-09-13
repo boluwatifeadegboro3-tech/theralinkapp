@@ -62,6 +62,19 @@
     --warning: 36 36% 54%;               /* gold */
     --warning-foreground: 36 14% 14%;
 
+    /* Status tints — soft pastel backgrounds for "this got easier/harder"
+       verdict badges and outcome pills (Growth/Progress). Kept as plain
+       hex (not HSL triples) since they're consumed directly via var(),
+       not wrapped in hsl(). */
+    --positive-bg: #eef6f1;
+    --positive-border: #c8e0d4;
+    --positive-fg: #2d6a4e;
+    --negative-bg: #fbf3f0;
+    --negative-border: #f0d9cd;
+    --negative-fg: #a8563f;
+    --neutral-divider: #ece9e0;
+    --neutral-skeleton: #f0ece3;
+
     --gold: 36 36% 54%;                  /* #b8975a */
     --rust: 16 53% 49%;                  /* #c4623a */
     --ink: 36 14% 14%;                   /* hsl(var(--ink)) */

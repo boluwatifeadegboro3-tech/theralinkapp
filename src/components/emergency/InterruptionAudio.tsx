@@ -75,7 +75,6 @@ export function InterruptionAudio({ onComplete }: InterruptionAudioProps) {
   // Fallback if audio fails - just show text and wait for minimum time
   useEffect(() => {
     if (error) {
-      console.log('Audio failed, falling back to text-only');
       // Show full text immediately if audio fails
       setDisplayedText(selectedMessage);
     }

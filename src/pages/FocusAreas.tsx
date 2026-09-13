@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Check, X, ArrowLeft, Plus, Loader2 } from 'lucide-react';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -25,6 +26,7 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const { goBack } = useSmartBack('/settings');
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [customEntries, setCustomEntries] = useState<string[]>([]);
   const [customDraft, setCustomDraft] = useState('');
@@ -154,7 +156,7 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
         {mode === 'settings' && (
           <button
             type="button"
-            onClick={() => navigate(-1)}
+            onClick={() => goBack()}
             className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-4"
           >
             <ArrowLeft className="h-4 w-4" /> Back

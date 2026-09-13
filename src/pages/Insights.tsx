@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Sparkles } from 'lucide-react';
-import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -45,7 +45,7 @@ function InsightCard({ insight }: { insight: Insight }) {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         className="mt-2 flex items-center gap-1 text-[12.5px] font-medium"
-        style={{ color: '#2d6a4e' }}
+        style={{ color: 'var(--positive-fg)' }}
       >
         How we know
         <ChevronDown
@@ -79,19 +79,13 @@ export default function Insights() {
       className="min-h-screen pb-28 md:pb-0"
       style={{ background: BG, color: INK, fontFamily: "'Outfit', sans-serif" }}
     >
-      <header
-        className="sticky top-0 z-10 backdrop-blur-sm border-b px-4 py-3 flex items-center gap-3"
-        style={{ background: 'rgba(250,248,243,0.92)', borderColor: '#ece9e0' }}
-      >
-        <SmartBackButton label="" size="icon" ariaLabel="Back" />
-        <h1 className="font-semibold text-lg flex-1" style={{ color: INK }}>Your insights</h1>
-      </header>
+      <PageHeader title="Your insights" />
 
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
         <div className="w-full max-w-2xl mx-auto space-y-5">
           <div className="rounded-2xl p-5" style={CARD}>
             <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4" style={{ color: '#2d6a4e' }} />
+              <Sparkles className="h-4 w-4" style={{ color: 'var(--positive-fg)' }} />
               <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
                 What we can see
               </p>
@@ -122,7 +116,7 @@ export default function Insights() {
               <Link
                 to="/check-in"
                 className="inline-block mt-4 rounded-full px-5 py-2.5 text-[13.5px] font-semibold"
-                style={{ background: '#2d6a4e', color: '#fff' }}
+                style={{ background: 'var(--positive-fg)', color: '#fff' }}
               >
                 Check in now
               </Link>
@@ -165,7 +159,7 @@ export default function Insights() {
               <Link
                 to="/progress"
                 className="block rounded-2xl p-4 text-center text-[13.5px] font-medium"
-                style={{ ...CARD, color: '#2d6a4e' }}
+                style={{ ...CARD, color: 'var(--positive-fg)' }}
               >
                 See how you are changing over time
               </Link>
