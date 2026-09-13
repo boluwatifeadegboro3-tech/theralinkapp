@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   Wind,
   NotebookPen,
@@ -144,6 +145,7 @@ function RouteCard({ route }: { route: SelfRoute }) {
 }
 
 export default function Support() {
+  const { t } = useTranslation('dashboard');
   usePageMeta({
     title: 'Support | Theralink',
     description:
@@ -221,7 +223,7 @@ export default function Support() {
     if (stress !== null && stress <= 4.5) add(ROUTES.ground);
     add(
       goal
-        ? { ...ROUTES.focus, reason: `Chosen around your focus on ${goalAreaLabel(goal.area_key).toLowerCase()}` }
+        ? { ...ROUTES.focus, reason: `Chosen around your focus on ${goalAreaLabel(t, goal.area_key).toLowerCase()}` }
         : ROUTES.focus,
     );
     add(ROUTES.journal);
