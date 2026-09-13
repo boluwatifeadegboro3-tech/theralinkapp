@@ -44,6 +44,8 @@ export interface NextStep {
   tool: 'breathe' | 'ground' | 'moment' | 'journal' | 'thera' | 'skill' | 'reflect' | 'real_life';
   /** Rough minutes to complete — deterministic, never AI-authored (see personalize-checkin-next-steps). Absent for open-ended steps like talking to Thera. */
   durationMin?: number;
+  /** The concern from this check-in that this action supports. */
+  concern?: string;
 }
 
 export interface NextStepsPlan {

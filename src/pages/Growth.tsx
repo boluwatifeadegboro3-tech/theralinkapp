@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
+import { ArrowRight, CheckCircle2, Circle, Compass, ListChecks } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { NextSessionPill } from '@/components/client';
@@ -9,231 +10,51 @@ import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { MonthInReview } from '@/components/growth/MonthInReview';
 import { WeeklyFeedbackStrip } from '@/components/growth/WeeklyFeedbackStrip';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
-import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
-
-const FOREST = 'hsl(var(--forest))';
-const FOREST_DEEP = 'hsl(var(--forest-deep))';
-const INK = 'hsl(var(--ink))';
-const INK_SOFT = 'hsl(var(--ink-soft))';
-const MUTED = 'hsl(var(--ink-muted))';
-const CREAM = 'hsl(var(--cream))';
-const CARD = { background: 'hsl(var(--card))', border: '1px solid hsl(var(--card-border))' };
 
 const RANGES: { value: StoryRange; label: string }[] = [
-  { value: '7d', label: '7 days' },
-  { value: '30d', label: '30 days' },
-  { value: '90d', label: '90 days' },
-  { value: '1y', label: '1 year' },
+  { value: '7d', label: '7 days' }, { value: '30d', label: '30 days' },
+  { value: '90d', label: '90 days' }, { value: '1y', label: '1 year' },
 ];
 
-/**
- * Each day in the period as one soft mark: darker when the day sat heavier,
- * hollow when nothing was written. Readable at a glance, no axes, no score.
- */
 function Rhythm({ daily }: { daily: DayPoint[] }) {
-  const days = useMemo(() => (daily.length > 42 ? daily.slice(-42) : daily), [daily]);
-  if (!days.length) return null;
-
-  const label = (d: DayPoint) =>
-    d.value == null
-      ? `${d.date}: nothing written`
-      : `${d.date}: ${d.value} out of 10`;
-
-  return (
-    <div className="mt-5">
-      <div className="flex flex-wrap gap-1.5" role="img" aria-label="Your days in this period">
-        {days.map((d) => {
-          const v = d.value;
-          const filled = v != null;
-          // 1 (heavy) -> strong tint, 10 (light) -> faint tint.
-          const weight = filled ? Math.min(1, Math.max(0.18, (11 - (v as number)) / 11)) : 0;
-          return (
-            <span
-              key={d.date}
-              title={label(d)}
-              className="h-3.5 w-3.5 rounded-[4px]"
-              style={
-                filled
-                  ? { background: FOREST, opacity: 0.25 + weight * 0.7 }
-                  : { border: '1px solid var(--neutral-skeleton)' }
-              }
-            />
-          );
-        })}
-      </div>
-      <div className="mt-2.5 flex items-center gap-3 text-[11px]" style={{ color: MUTED }}>
-        <span>Lighter days</span>
-        <span className="flex items-center gap-1">
-          {[0.25, 0.45, 0.65, 0.85].map((o) => (
-            <span key={o} className="h-2 w-2 rounded-[3px]" style={{ background: FOREST, opacity: o }} />
-          ))}
-        </span>
-        <span>Heavier days</span>
-      </div>
-    </div>
-  );
+  const days = useMemo(() => daily.length > 42 ? daily.slice(-42) : daily, [daily]);
+  return <div className="mt-6"><div className="flex flex-wrap gap-1.5" role="img" aria-label="Days with saved wellbeing entries">{days.map((day) => <span key={day.date} title={`${day.date}: ${day.entries ? `${day.entries} saved` : 'nothing saved'}`} className={`h-3.5 w-3.5 rounded-[3px] ${day.entries ? 'bg-primary' : 'border border-border'}`} style={{ opacity: day.entries ? day.value == null ? .35 : .25 + ((11 - day.value) / 11) * .65 : 1 }} />)}</div><p className="mt-2 text-[11px] text-muted-foreground">Each mark is a day you saved something. Darker marks reflect heavier check-ins.</p></div>;
 }
 
 function ChangeRow({ item }: { item: ChangeItem }) {
-  const tone =
-    item.direction === 'flat'
-      ? { dot: 'var(--neutral-caption)', word: 'Holding' }
-      : item.good
-        ? { dot: 'var(--positive-fg)', word: 'Easing' }
-        : { dot: 'var(--negative-fg)', word: 'Watch' };
-  return (
-    <div className="flex items-start gap-3 py-3.5" style={{ borderTop: '1px solid var(--neutral-skeleton)' }}>
-      <span className="mt-[7px] h-2 w-2 shrink-0 rounded-full" style={{ background: tone.dot }} />
-      <div className="min-w-0">
-        <p className="text-[14px] leading-snug" style={{ color: INK }}>{item.sentence}</p>
-        <p className="text-[11.5px] mt-0.5" style={{ color: MUTED }}>{tone.word}</p>
-      </div>
-    </div>
-  );
+  return <div className="flex gap-3 border-t border-border py-3.5 first:border-0"><span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${item.direction === 'flat' ? 'bg-muted-foreground' : item.good ? 'bg-primary' : 'bg-destructive'}`} /><div><p className="text-sm leading-6">{item.sentence}</p><p className="text-xs text-muted-foreground">{item.direction === 'flat' ? 'Holding steady' : item.good ? 'Moving gently' : 'Worth noticing'}</p></div></div>;
 }
 
 export default function Growth() {
-  const { t } = useTranslation('dashboard');
-  usePageMeta({
-    title: 'Your Wellbeing | Theralink',
-    description: 'How you have been, what is changing, and what seems to help.',
-  });
-
+  usePageMeta({ title: 'Your Wellbeing | Theralink', description: 'How you have been, what is changing, and what seems to help.' });
   const [range, setRange] = useState<StoryRange>('30d');
   const { data, isLoading } = useProgressStory(range);
-  const rangeLabel = RANGES.find((r) => r.value === range)?.label.toLowerCase() ?? '';
+  const rangeLabel = RANGES.find((item) => item.value === range)?.label.toLowerCase() ?? '';
 
-  return (
-    <div className="min-h-screen pb-28 md:pb-0" style={{ background: CREAM, color: INK, fontFamily: "'Outfit', sans-serif" }}>
-      <PageHeader title={t('progress.header')} />
+  return <div className="min-h-screen bg-background pb-28 text-foreground md:pb-0">
+    <PageHeader title="Progress" />
+    <main className="mx-auto w-full max-w-screen-2xl px-4 py-6 lg:px-8"><div className="mx-auto max-w-3xl space-y-10">
+      <NextSessionPill className="w-full" />
+      <div><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Your mental wellbeing</p><h1 className="mt-2 font-display text-3xl">A clearer view of how you have been</h1><p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">Built from what you save, what you try, and what you say helped. Never compared with anyone else.</p></div>
+      <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label="Time range">{RANGES.map((item) => <button key={item.value} type="button" role="tab" aria-selected={range === item.value} onClick={() => setRange(item.value)} className={`rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</button>)}</div>
+      {isLoading || !data ? <div className="space-y-3">{[0,1,2].map((item) => <div key={item} className="h-28 animate-pulse rounded-lg bg-muted" />)}</div> : !data.hasAnyCheckIn ? <EmptyProgressState /> : <>
+        <section className="border-b border-border pb-9"><p className="text-xs font-medium text-muted-foreground">Last {rangeLabel}</p><p className="mt-3 max-w-2xl font-display text-2xl leading-9">{data.summary}</p><Rhythm daily={data.daily} /><p className="mt-4 text-xs text-muted-foreground">{data.checkInCount} saved {data.checkInCount === 1 ? 'entry' : 'entries'} in this period</p></section>
 
-      <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
-        <div className="w-full max-w-2xl mx-auto space-y-8">
-          <NextSessionPill className="w-full" />
+        <section><SectionHeading number="01" title="What's changing" subtitle="This period compared only with your own previous period." />{data.changes.length ? <div className="mt-4 border-y border-border">{data.changes.map((item) => <ChangeRow key={item.key} item={item} />)}</div> : <Learning text="A few more check-ins with mood, sleep, stress or energy will make changes visible here." />}</section>
 
-          <div className="flex gap-1.5" role="tablist" aria-label="Time range">
-            {RANGES.map((r) => {
-              const active = r.value === range;
-              return (
-                <button
-                  key={r.value}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setRange(r.value)}
-                  className="flex-1 rounded-full px-3 py-2 text-[12.5px] font-medium transition-colors"
-                  style={
-                    active
-                      ? { background: FOREST, color: 'hsl(var(--card))' }
-                      : { background: 'hsl(var(--card))', border: '1px solid hsl(var(--card-border))', color: INK_SOFT }
-                  }
-                >
-                  {r.label}
-                </button>
-              );
-            })}
-          </div>
+        <section><SectionHeading number="02" title="Patterns" subtitle="Feelings, situations and body signals that return in what you save." />{data.patterns.length ? <div className="mt-5 grid gap-3 sm:grid-cols-2">{data.patterns.map((item) => <div key={item.label} className="rounded-lg border border-border bg-card p-4"><div className="flex items-center justify-between gap-3"><p className="font-medium capitalize">{item.label}</p><span className="text-xs text-muted-foreground">{item.count} times</span></div><p className="mt-2 text-xs text-muted-foreground">{item.confidence === 'pattern' ? 'A recurring pattern in this period' : 'An early observation, not a conclusion'}</p></div>)}</div> : <Learning text="Recurring themes will appear after the same thing shows up more than once." />}</section>
 
-          {isLoading || !data ? (
-            <div className="space-y-4">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="h-28 rounded-2xl animate-pulse" style={{ background: 'var(--neutral-skeleton)' }} />
-              ))}
-            </div>
-          ) : !data.hasAnyCheckIn ? (
-            <EmptyProgressState />
-          ) : (
-            <>
-              {/* The headline: one sentence, in plain words, then the days behind it. */}
-              <section className="rounded-3xl p-6" style={CARD}>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em]" style={{ color: MUTED }}>
-                  Last {rangeLabel}
-                </p>
-                <p
-                  className="mt-2 text-[21px] leading-snug"
-                  style={{ color: FOREST_DEEP, fontFamily: "'Cormorant Garamond', serif" }}
-                >
-                  {data.summary}
-                </p>
-                <Rhythm daily={data.daily} />
-              </section>
+        <section><SectionHeading number="03" title="What helps" subtitle="Based on actions you completed and the feedback you gave afterwards." />{data.helps.length ? <div className="mt-5 divide-y divide-border border-y border-border">{data.helps.map((item) => <div key={item.label} className="flex gap-3 py-4">{item.status === 'helped before' ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> : <Circle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />}<div><p className="text-sm font-medium">{item.label}</p><p className="mt-1 text-sm leading-6 text-muted-foreground">{item.sentence}</p></div></div>)}</div> : <Learning text="Complete an action and say how it felt. Theralink will only call something helpful when your feedback supports it." />}</section>
 
-              {data.changes.length > 0 && (
-                <section>
-                  <h2 className="text-[15px] font-semibold mb-2 px-1" style={{ color: INK }}>
-                    What&rsquo;s changing
-                  </h2>
-                  <div className="rounded-3xl px-5 py-1.5" style={CARD}>
-                    {data.changes.map((c) => (
-                      <ChangeRow key={c.key} item={c} />
-                    ))}
-                  </div>
-                  <p className="text-[12px] px-1 pt-2 leading-snug" style={{ color: MUTED }}>
-                    Compared only with your own {rangeLabel} before this.
-                  </p>
-                </section>
-              )}
+        <section><SectionHeading number="04" title="Your current focus" subtitle="Only the areas you currently have saved shape your next check-in." />{data.focusAreas.length ? <div className="mt-4 flex flex-wrap gap-2">{data.focusAreas.map((item) => <span key={item} className="rounded-md border border-border bg-card px-3 py-2 text-sm capitalize">{item}</span>)}</div> : <Learning text="Choose what you are working through so future check-ins can begin in the right place." />}<Link to="/profile/focus-areas" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary">Update focus areas <ArrowRight className="h-4 w-4" /></Link></section>
 
-              {data.themes.length > 0 && (
-                <section>
-                  <h2 className="text-[15px] font-semibold mb-2 px-1" style={{ color: INK }}>
-                    What you keep coming back to
-                  </h2>
-                  <div className="rounded-3xl p-5" style={CARD}>
-                    <div className="flex flex-wrap gap-2">
-                      {data.themes.map((theme, i) => (
-                        <span
-                          key={theme.theme}
-                          className="rounded-full px-3.5 py-1.5"
-                          style={{
-                            background: 'hsl(var(--cream))',
-                            border: '1px solid var(--neutral-divider)',
-                            color: i === 0 ? FOREST_DEEP : INK_SOFT,
-                            fontSize: i === 0 ? 15 : i < 3 ? 13.5 : 12.5,
-                            fontWeight: i === 0 ? 600 : 500,
-                          }}
-                        >
-                          {formatFeelingTagWithEmoji(theme.theme)}
-                          <span className="ml-1.5 text-[11px]" style={{ color: MUTED }}>
-                            ×{theme.count}
-                          </span>
-                        </span>
-                      ))}
-                    </div>
-                    <p className="text-[12px] mt-4 leading-snug" style={{ color: MUTED }}>
-                      Drawn from your own words, the tools you opened and what you did afterwards.
-                    </p>
-                  </div>
-                </section>
-              )}
+        <section><SectionHeading number="05" title="Your journey" subtitle="Check-ins, journal entries, rituals, reflections and completed actions in one timeline." /><div className="mt-5 divide-y divide-border border-y border-border">{data.journey.slice(0, 12).map((item) => { const content = <div className="flex items-start gap-3 py-4"><span className="mt-0.5 text-muted-foreground">{item.kind === 'action' ? <ListChecks className="h-4 w-4" /> : <Compass className="h-4 w-4" />}</span><div className="min-w-0 flex-1"><div className="flex items-baseline justify-between gap-3"><p className="truncate text-sm font-medium">{item.label}</p><time className="shrink-0 text-[11px] text-muted-foreground">{new Date(item.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</time></div>{item.detail && <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground">{item.detail}</p>}</div></div>; return item.href ? <Link key={item.id} to={item.href}>{content}</Link> : <div key={item.id}>{content}</div>; })}</div><Link to="/journal" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary">See all saved history <ArrowRight className="h-4 w-4" /></Link></section>
 
-              {data.helps.length > 0 && (
-                <section>
-                  <h2 className="text-[15px] font-semibold mb-2 px-1" style={{ color: INK }}>
-                    What seems to help
-                  </h2>
-                  <div className="rounded-3xl p-5 space-y-4" style={CARD}>
-                    {data.helps.map((h) => (
-                      <div key={h.label}>
-                        <p className="text-[14px] leading-snug" style={{ color: INK }}>{h.sentence}</p>
-                        <p className="text-[11.5px] mt-1" style={{ color: MUTED }}>
-                          Noticed {h.occurrences} times. Something to notice, not a rule.
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
-
-              <MonthInReview />
-              <WeeklyFeedbackStrip />
-              <PrivacyNote />
-            </>
-          )}
-        </div>
-      </main>
-
-      <MobileBottomNav />
-    </div>
-  );
+        <MonthInReview /><WeeklyFeedbackStrip /><PrivacyNote />
+      </>}
+    </div></main><MobileBottomNav />
+  </div>;
 }
+
+function SectionHeading({ number, title, subtitle }: { number: string; title: string; subtitle: string }) { return <div className="grid grid-cols-[32px_1fr] gap-3"><p className="pt-1 text-xs text-muted-foreground">{number}</p><div><h2 className="font-display text-2xl">{title}</h2><p className="mt-1 text-sm leading-6 text-muted-foreground">{subtitle}</p></div></div>; }
+function Learning({ text }: { text: string }) { return <p className="mt-4 rounded-lg border border-dashed border-border px-4 py-4 text-sm leading-6 text-muted-foreground">{text}</p>; }

@@ -19,6 +19,7 @@ const corsHeaders = {
 };
 
 type Turn = { question: string; answer: string };
+type Concern = { id: string; label: string; evidence: string; covered: boolean };
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -69,7 +70,7 @@ Deno.serve(async (req) => {
     const [profileRes, checkinRes] = await Promise.all([
       admin
         .from("profiles")
-        .select("nickname, life_experiences, custom_focus_areas, onboarding_goals, pronouns, tone_preferences")
+        .select("nickname, life_experiences, custom_focus_areas, focus_areas_updated_at, pronouns, tone_preferences")
         .eq("id", user.id)
         .maybeSingle(),
       admin
@@ -83,14 +84,18 @@ Deno.serve(async (req) => {
     const profile = (profileRes.data ?? {}) as any;
     const recent = ((checkinRes.data as any[]) ?? []).filter(Boolean);
 
-    const focusAreas: string[] = [
-      ...(Array.isArray(profile?.life_experiences) ? profile.life_experiences : []),
-      ...(Array.isArray(profile?.onboarding_goals) ? profile.onboarding_goals : []),
-      ...(Array.isArray(profile?.custom_focus_areas) ? profile.custom_focus_areas : []),
-    ]
-      .map((v) => (typeof v === "string" ? v : v?.id ?? ""))
+    const selectedFocus = (Array.isArray(profile?.life_experiences) ? profile.life_experiences : [])
+      .flatMap((group: any) => {
+        if (typeof group === "string") return [group];
+        if (Array.isArray(group?.items)) {
+          return group.items.map((item: any) => typeof item === "string" ? item : item?.id ?? "");
+        }
+        return typeof group?.id === "string" ? [group.id] : [];
+      });
+    const focusAreas: string[] = [...selectedFocus, ...(Array.isArray(profile?.custom_focus_areas) ? profile.custom_focus_areas : [])]
+      .map((value) => String(value).trim())
       .filter(Boolean)
-      .slice(0, 8);
+      .slice(0, 16);
 
     const moods = recent.map((r) => r.mood_int).filter((m): m is number => typeof m === "number");
     const trend = trendOf(moods);
@@ -102,6 +107,7 @@ Deno.serve(async (req) => {
     if (focusAreas.length) {
       context.push(`What they are working on: ${focusAreas.map((f) => String(f).replace(/[_-]+/g, " ")).join(", ")}.`);
     }
+    if (profile?.focus_areas_updated_at) context.push(`Their focus areas were last updated at ${profile.focus_areas_updated_at}.`);
     if (trend) context.push(`Mood across recent check-ins: ${trend}.`);
     if (tags.length) context.push(`Feelings they have recorded lately: ${tags.join(", ")}.`);
     if (lastWords) context.push(`Last thing they wrote: "${String(lastWords).slice(0, 220)}".`);
@@ -118,22 +124,26 @@ Your job on each call: either ask ONE next question, or finish.
 
 Asking:
 - The question must follow what they actually just said. If they mention their sister, ask about that. If they mention not sleeping, ask about sleep. Never ask something they already answered.
+- Treat what they say today as the strongest signal. Saved focus areas are starting context, not assumptions.
+- Track every distinct concern they mention. Before finishing, make sure each concern has been acknowledged and understood enough to offer one relevant next step. Ask about an uncovered concern before asking for more detail on an already-covered one.
 - 5-18 words, second person, plain warm English, ends with a question mark. No jargon, no emojis, no quotation marks, no lists.
 - If nothing has been said yet, open with a question shaped by what they are working on and the time of day.
 - Offer up to 4 very short tappable answers (2-5 words each) that a person might realistically give. Never offer them for the very first question.
 
 Finishing:
-- Finish after 3 to 5 exchanges, or sooner if they are clearly done or giving very short answers.
-- The summary is 2-3 sentences saying back what you heard, in their own words. No advice, no diagnosis, no severity, no prediction, no questions.
+- Usually finish after 3 to 5 exchanges, but continue when a distinct concern remains uncovered. Finish sooner if they are clearly done.
+- The summary is 2-3 sentences saying back what you heard. Name the situation, how it feels, and what they appear to need, but only when their words support it. Do not infer childhood causes, attachment, self-worth, diagnoses, severity, or hidden motives. No advice, prediction, or questions.
 
 Also estimate, from what they said:
 - mood_int and stress_int on a 1-10 scale (mood: 10 is good; stress: 10 is very stressed)
 - feeling_tags: 1-5 single lower-case feeling words they expressed
 - themes: 1-4 short lower-case topic words (e.g. work, sleep, grief)
 - body_zones: any of head, throat_chest, stomach, shoulders, hands, legs that they mentioned
+- concerns: every distinct issue they selected or wrote about. Each item has a stable lower-case id, a plain label, a short verbatim-or-close evidence phrase, and covered=true only when the conversation understood its emotional impact or immediate need.
+- uncovered_concerns: ids of concerns that still need one follow-up question
 
 Return ONLY JSON:
-{"done":boolean,"question":string|null,"suggestions":string[],"summary":string|null,"mood_int":number|null,"stress_int":number|null,"feeling_tags":string[],"themes":string[],"body_zones":string[]}${buildTonePrompt(profile)}`;
+{"done":boolean,"question":string|null,"suggestions":string[],"summary":string|null,"mood_int":number|null,"stress_int":number|null,"feeling_tags":string[],"themes":string[],"body_zones":string[],"concerns":[{"id":string,"label":string,"evidence":string,"covered":boolean}],"uncovered_concerns":string[]}${buildTonePrompt(profile)}`;
 
     const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -178,7 +188,16 @@ Return ONLY JSON:
     };
 
     const question = clean(parsed.question);
-    const done = parsed.done === true || forceFinish || !question;
+    const concerns: Concern[] = Array.isArray(parsed.concerns)
+      ? parsed.concerns.map((item: any, index: number) => ({
+          id: clean(item?.id).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || `concern_${index + 1}`,
+          label: clean(item?.label).slice(0, 60),
+          evidence: clean(item?.evidence).slice(0, 180),
+          covered: item?.covered === true,
+        })).filter((item: Concern) => item.label).slice(0, 12)
+      : [];
+    const uncovered = strArr(parsed.uncovered_concerns, 12);
+    const done = forceFinish || ((parsed.done === true || !question) && uncovered.length === 0);
 
     return json({
       source: "ai",
@@ -194,6 +213,10 @@ Return ONLY JSON:
       stress_int: num(parsed.stress_int),
       feeling_tags: strArr(parsed.feeling_tags, 5),
       themes: strArr(parsed.themes, 4),
+      concerns,
+      uncovered_concerns: uncovered,
+      focus_areas: focusAreas,
+      focus_areas_updated_at: profile?.focus_areas_updated_at ?? null,
       body_zones: strArr(parsed.body_zones, 6).filter((z: string) =>
         ["head", "throat_chest", "stomach", "shoulders", "hands", "legs"].includes(z)
       ),

@@ -1,314 +1,122 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
+import { flattenItemIds } from '@/lib/lifeExperiences';
+import { historyEntryKind, HISTORY_KIND_LABEL, type HistoryEntryKind } from '@/lib/historyEntry';
 
 export type StoryRange = '7d' | '30d' | '90d' | '1y';
-
-export const STORY_RANGE_DAYS: Record<StoryRange, number> = {
-  '7d': 7,
-  '30d': 30,
-  '90d': 90,
-  '1y': 365,
-};
-
-export interface DayPoint {
-  date: string;
-  value: number | null;
-}
-
-export interface ChangeItem {
-  key: string;
-  label: string;
-  sentence: string;
-  direction: 'up' | 'down' | 'flat';
-  /** Whether the direction is a good thing for this measure. */
-  good: boolean;
-}
-
-export interface ThemeItem {
-  theme: string;
-  count: number;
-  recent: number;
-}
-
-export interface HelpItem {
-  label: string;
-  occurrences: number;
-  sentence: string;
-}
-
+export const STORY_RANGE_DAYS: Record<StoryRange, number> = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 };
+export interface DayPoint { date: string; value: number | null; entries: number }
+export interface ChangeItem { key: string; label: string; sentence: string; direction: 'up' | 'down' | 'flat'; good: boolean }
+export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern' }
+export interface HelpItem { label: string; occurrences: number; status: 'helped before' | 'worth trying again' | 'not enough evidence yet'; sentence: string }
+export interface JourneyItem { id: string; date: string; kind: HistoryEntryKind | 'action'; label: string; detail: string; href: string | null }
 export interface ProgressStory {
-  hasAnyCheckIn: boolean;
-  checkInCount: number;
-  previousCheckInCount: number;
-  /** Plain sentence answering "how have I been lately". */
-  summary: string;
-  daily: DayPoint[];
-  changes: ChangeItem[];
-  themes: ThemeItem[];
-  helps: HelpItem[];
+  hasAnyCheckIn: boolean; checkInCount: number; previousCheckInCount: number; summary: string;
+  daily: DayPoint[]; changes: ChangeItem[]; patterns: PatternItem[]; helps: HelpItem[];
+  focusAreas: string[]; journey: JourneyItem[];
 }
 
-/** Maps a tool type to the thing a person is working through. */
-const TOOL_TYPE_THEME: Record<string, string> = {
-  cold_reset: 'stress',
-  trigger_tracker: 'anxiety',
-  urge_surfing: 'cravings',
-  crisis_coping_plan: 'crisis',
-  relapse_prevention: 'recovery',
-  rumination_timer: 'overthinking',
-  worry_scheduler: 'anxiety',
-  worry_tree: 'anxiety',
-  inner_critic_translator: 'self esteem',
-  self_soothing_kit: 'emotional regulation',
-  safe_place: 'safety',
-  tipp_skill: 'emotional regulation',
-  boundary_builder: 'relationships',
-  communication_template_favorite: 'relationships',
-  social_confidence: 'social connection',
-  behavioral_activation: 'motivation',
-  habit_tracker: 'routine',
-  micro_goals: 'motivation',
-  change_readiness: 'motivation',
-  session_prep: 'therapy prep',
-  weekly_reflection: 'reflection',
-  focus_block: 'focus',
-  focus_path: 'focus',
-  moment_ground_complete: 'grounding',
-  moment_low: 'low mood',
-  focus_action: 'focus',
-};
-
-/** A readable name for a tool entry, used in "what helps you". */
-function toolLabel(toolType: string, entry: any): string {
-  const explicit = entry?.step_title ?? entry?.title ?? entry?.name;
-  if (typeof explicit === 'string' && explicit.trim() && explicit.length < 60) return explicit.trim();
-  const words = toolType.replace(/[_-]+/g, ' ').trim();
-  // moment_numb -> "the numb moment", so the sentence reads naturally.
-  if (toolType.startsWith('moment_')) return `the ${words.replace(/^moment /, '')} moment`;
-  return words;
-}
-
-function localDate(d: Date) {
-  const y = d.getFullYear();
-  const m = `${d.getMonth() + 1}`.padStart(2, '0');
-  const day = `${d.getDate()}`.padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
-function mean(values: number[]): number | null {
-  if (!values.length) return null;
-  return values.reduce((a, b) => a + b, 0) / values.length;
-}
-
-/** The measures we compare, and whether going up is a good thing. */
-const MEASURES: { key: 'mood' | 'stress' | 'sleep' | 'energy'; column: string; label: string; upIsGood: boolean }[] = [
+const MEASURES = [
   { key: 'mood', column: 'mood_int', label: 'Mood', upIsGood: true },
   { key: 'stress', column: 'stress_int', label: 'Stress', upIsGood: false },
   { key: 'sleep', column: 'sleep_quality_int', label: 'Sleep', upIsGood: true },
   { key: 'energy', column: 'energy_level_int', label: 'Energy', upIsGood: true },
-];
+] as const;
+const PERIOD_WORD: Record<StoryRange, string> = { '7d': 'the week before', '30d': 'the month before', '90d': 'the three months before', '1y': 'the year before' };
+const mean = (values: number[]) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
+const dayKey = (value: Date) => `${value.getFullYear()}-${`${value.getMonth() + 1}`.padStart(2, '0')}-${`${value.getDate()}`.padStart(2, '0')}`;
+const readable = (value: unknown) => typeof value === 'string' ? value.replace(/[_-]+/g, ' ').trim().toLowerCase() : '';
 
-const PERIOD_WORD: Record<StoryRange, string> = {
-  '7d': 'the week before',
-  '30d': 'the month before',
-  '90d': 'the three months before',
-  '1y': 'the year before',
-};
-
-/**
- * One read of everything a person has logged, turned into the four things the
- * Progress page answers: how they have been, what is changing, what they keep
- * coming back to, and what seems to help. Every sentence here is built from
- * the person's own entries and compared only against their own earlier period.
- */
 export function useProgressStory(range: StoryRange) {
   const { user } = useAuth();
-
   return useQuery<ProgressStory>({
-    queryKey: ['progress-story', user?.id, range],
-    enabled: !!user?.id,
-    staleTime: 60_000,
+    queryKey: ['progress-story', user?.id, range], enabled: !!user?.id, staleTime: 30_000,
     queryFn: async () => {
       const days = STORY_RANGE_DAYS[range];
       const now = new Date();
-      const start = new Date(now);
-      start.setDate(start.getDate() - (days - 1));
-      start.setHours(0, 0, 0, 0);
-      const prevStart = new Date(start);
-      prevStart.setDate(prevStart.getDate() - days);
-
-      const [checkInsRes, toolsRes] = await Promise.all([
-        supabase
-          .from('check_ins')
-          .select('created_at, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags')
-          .eq('user_id', user!.id)
-          .gte('created_at', prevStart.toISOString())
-          .order('created_at', { ascending: true })
-          .limit(1000),
-        supabase
-          .from('user_tool_entries')
-          .select('tool_type, entry_data, created_at')
-          .eq('user_id', user!.id)
-          .gte('created_at', prevStart.toISOString())
-          .order('created_at', { ascending: true })
-          .limit(500),
+      const start = new Date(now); start.setDate(start.getDate() - (days - 1)); start.setHours(0, 0, 0, 0);
+      const previousStart = new Date(start); previousStart.setDate(previousStart.getDate() - days);
+      const [entriesRes, dimensionsRes, toolsRes, actionsRes, profileRes] = await Promise.all([
+        supabase.from('check_ins').select('id, created_at, entry_type, mode, title, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, body_zones, opening_answer, one_sentence, reflection_text, reflection, additional_notes').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
+        supabase.from('check_in_dimensions').select('created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
+        supabase.from('user_tool_entries').select('id, tool_type, entry_data, created_at').eq('user_id', user!.id).gte('created_at', start.toISOString()).order('created_at', { ascending: false }).limit(600),
+        supabase.from('action_completions' as any).select('id, action_title, focus_area, found_helpful, completed_at').eq('user_id', user!.id).gte('completed_at', start.toISOString()).order('completed_at', { ascending: false }).limit(600),
+        supabase.from('profiles').select('life_experiences, custom_focus_areas').eq('id', user!.id).maybeSingle(),
       ]);
+      const all = (entriesRes.data ?? []) as any[];
+      const current = all.filter((row) => row.created_at >= start.toISOString());
+      const previous = all.filter((row) => row.created_at < start.toISOString());
+      const dimensions = (dimensionsRes.data ?? []) as any[];
+      const tools = (toolsRes.data ?? []) as any[];
+      const actions = (actionsRes.data ?? []) as any[];
 
-      const rows = (checkInsRes.data as any[]) ?? [];
-      const tools = (toolsRes.data as any[]) ?? [];
-      const startIso = start.toISOString();
-      const current = rows.filter((r) => r.created_at >= startIso);
-      const previous = rows.filter((r) => r.created_at < startIso);
-
-      if (rows.length === 0) {
-        const { count } = await supabase
-          .from('check_ins')
-          .select('id', { count: 'exact', head: true })
-          .eq('user_id', user!.id);
-        return {
-          hasAnyCheckIn: (count ?? 0) > 0,
-          checkInCount: 0,
-          previousCheckInCount: 0,
-          summary: 'There are no check-ins in this period yet.',
-          daily: [],
-          changes: [],
-          themes: [],
-          helps: [],
-        };
-      }
-
-      // --- 1. How have you been lately -------------------------------------
-      const dayBuckets = new Map<string, number[]>();
-      for (const r of current) {
-        if (r.mood_int == null) continue;
-        const key = localDate(new Date(r.created_at));
-        dayBuckets.set(key, [...(dayBuckets.get(key) ?? []), r.mood_int]);
+      const byDay = new Map<string, { moods: number[]; entries: number }>();
+      for (const row of current) {
+        const key = dayKey(new Date(row.created_at));
+        const item = byDay.get(key) ?? { moods: [], entries: 0 };
+        item.entries += 1;
+        if (typeof row.mood_int === 'number') item.moods.push(row.mood_int);
+        byDay.set(key, item);
       }
       const daily: DayPoint[] = [];
-      for (let i = days - 1; i >= 0; i--) {
-        const d = new Date(now);
-        d.setDate(d.getDate() - i);
-        const key = localDate(d);
-        const vals = dayBuckets.get(key);
-        daily.push({ date: key, value: vals ? Number((mean(vals) as number).toFixed(1)) : null });
+      for (let offset = days - 1; offset >= 0; offset--) {
+        const date = new Date(now); date.setDate(date.getDate() - offset);
+        const key = dayKey(date); const bucket = byDay.get(key);
+        daily.push({ date: key, value: bucket?.moods.length ? mean(bucket.moods) : null, entries: bucket?.entries ?? 0 });
       }
 
-      const moodNow = mean(current.map((r) => r.mood_int).filter((v): v is number => v != null));
-      const moodThen = mean(previous.map((r) => r.mood_int).filter((v): v is number => v != null));
+      const moodNow = mean(current.map((row) => row.mood_int).filter((value): value is number => typeof value === 'number'));
+      const moodThen = mean(previous.map((row) => row.mood_int).filter((value): value is number => typeof value === 'number'));
+      const summary = current.length < 3
+        ? current.length ? `You have ${current.length} saved ${current.length === 1 ? 'entry' : 'entries'} here. A clearer picture will grow as you keep checking in.` : 'Nothing has been saved in this period yet.'
+        : moodNow == null ? `You saved ${current.length} moments in this period.`
+        : `${moodNow >= 7 ? 'Things have felt mostly steady' : moodNow >= 5 ? 'Your days have moved between lighter and harder moments' : 'This has been a heavier stretch'}${moodThen == null ? '.' : moodNow - moodThen >= .5 ? ', with some easing compared with before.' : moodThen - moodNow >= .5 ? ', and it has felt heavier than before.' : ', broadly similar to before.'}`;
 
-      let summary: string;
-      if (current.length < 3) {
-        summary = `You've checked in ${current.length} ${current.length === 1 ? 'time' : 'times'} in this period. A few more and a picture starts to form.`;
-      } else if (moodNow == null) {
-        summary = `You've checked in ${current.length} times in this period.`;
-      } else {
-        const band = moodNow >= 7 ? 'mostly steady' : moodNow >= 5 ? 'up and down' : 'a heavier stretch';
-        const shift =
-          moodThen == null
-            ? ''
-            : moodNow - moodThen >= 0.5
-              ? ' It looks a little lighter than before.'
-              : moodThen - moodNow >= 0.5
-                ? ' It looks heavier than it did before.'
-                : ' It looks broadly similar to before.';
-        summary = `Across ${current.length} check-ins, this has been ${band} for you.${shift}`;
-      }
+      const changes: ChangeItem[] = MEASURES.flatMap((measure) => {
+        const aValues = current.map((row) => row[measure.column]).filter((value): value is number => typeof value === 'number');
+        const bValues = previous.map((row) => row[measure.column]).filter((value): value is number => typeof value === 'number');
+        if (aValues.length < 3 || bValues.length < 3) return [];
+        const difference = (mean(aValues) as number) - (mean(bValues) as number);
+        const direction = Math.abs(difference) < .4 ? 'flat' : difference > 0 ? 'up' : 'down';
+        const good = direction === 'flat' || (direction === 'up') === measure.upIsGood;
+        const phrase = direction === 'flat' ? 'has stayed similar to' : good ? 'has been easing compared with' : 'has felt harder than';
+        return [{ key: measure.key, label: measure.label, direction, good, sentence: `${measure.label} ${phrase} ${PERIOD_WORD[range]}.` }];
+      });
 
-      // --- 2. What's changing ----------------------------------------------
-      const changes: ChangeItem[] = [];
-      for (const m of MEASURES) {
-        const nowVals = current.map((r) => r[m.column]).filter((v: any): v is number => v != null);
-        const thenVals = previous.map((r) => r[m.column]).filter((v: any): v is number => v != null);
-        if (nowVals.length < 3 || thenVals.length < 3) continue;
-        const a = mean(nowVals) as number;
-        const b = mean(thenVals) as number;
-        const diff = a - b;
-        const direction = Math.abs(diff) < 0.4 ? 'flat' : diff > 0 ? 'up' : 'down';
-        const good = direction === 'flat' ? true : (direction === 'up') === m.upIsGood;
-        const word =
-          direction === 'flat'
-            ? 'is holding about the same as'
-            : direction === 'up'
-              ? 'is higher than'
-              : 'is lower than';
-        changes.push({
-          key: m.key,
-          label: m.label,
-          direction,
-          good,
-          sentence: `${m.label} ${word} ${PERIOD_WORD[range]}.`,
-        });
+      const counts = new Map<string, number>();
+      const bump = (raw: unknown) => { const value = readable(raw); if (value && value.length <= 50 && value !== 'evening ritual') counts.set(value, (counts.get(value) ?? 0) + 1); };
+      for (const row of current) {
+        (row.feeling_tags ?? []).forEach(bump); (row.body_zones ?? []).forEach(bump);
+        (row.additional_notes?.themes ?? []).forEach(bump); (row.additional_notes?.concerns ?? []).forEach((item: any) => bump(item?.label));
       }
+      for (const row of dimensions) { (row.data?.tags ?? []).forEach(bump); (row.data?.words ?? []).forEach(bump); }
+      for (const row of tools) { bump(row.entry_data?.theme); bump(row.entry_data?.focus_area); bump(row.entry_data?.emotion); }
+      const patterns = [...counts.entries()].filter(([, count]) => count >= 2).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([label, count]) => ({ label, count, confidence: count >= 3 ? 'pattern' as const : 'early observation' as const }));
 
-      // --- 3. What you keep coming back to ---------------------------------
-      const recentSince = new Date(now);
-      recentSince.setDate(recentSince.getDate() - 14);
-      const recentIso = recentSince.toISOString();
-      const themeCounts = new Map<string, ThemeItem>();
-      const bump = (raw: unknown, createdAt: string) => {
-        if (typeof raw !== 'string') return;
-        const theme = raw.replace(/[_-]+/g, ' ').trim().toLowerCase();
-        if (!theme || theme.length > 40) return;
-        const entry = themeCounts.get(theme) ?? { theme, count: 0, recent: 0 };
-        entry.count += 1;
-        if (createdAt >= recentIso) entry.recent += 1;
-        themeCounts.set(theme, entry);
-      };
-      for (const r of current) {
-        for (const tag of Array.isArray(r.feeling_tags) ? r.feeling_tags : []) bump(tag, r.created_at);
+      const actionGroups = new Map<string, { total: number; helpful: number }>();
+      for (const action of actions) {
+        const label = String(action.action_title || 'An action');
+        const item = actionGroups.get(label) ?? { total: 0, helpful: 0 };
+        item.total += 1; if (action.found_helpful === true) item.helpful += 1; actionGroups.set(label, item);
       }
-      for (const r of tools) {
-        if (r.created_at < startIso) continue;
-        const data = r.entry_data ?? {};
-        for (const tag of Array.isArray(data.feeling_tags) ? data.feeling_tags : []) bump(tag, r.created_at);
-        bump(data.theme, r.created_at);
-        bump(data.focus_area, r.created_at);
-        bump(TOOL_TYPE_THEME[r.tool_type], r.created_at);
-      }
-      const themes = [...themeCounts.values()].sort((a, b) => b.count - a.count).slice(0, 6);
+      const helps = [...actionGroups.entries()].sort((a, b) => b[1].helpful - a[1].helpful || b[1].total - a[1].total).slice(0, 6).map(([label, value]) => {
+        const ratio = value.helpful / value.total;
+        const status: HelpItem['status'] = value.total >= 3 && ratio >= .6 ? 'helped before' : value.helpful > 0 ? 'worth trying again' : 'not enough evidence yet';
+        return { label, occurrences: value.total, status, sentence: status === 'helped before' ? `You have marked ${label} helpful more than once.` : status === 'worth trying again' ? `${label} helped at least once.` : `You tried ${label}; Theralink is still learning how it fits.` };
+      });
 
-      // --- 4. What helps you ------------------------------------------------
-      // For each tool or action, look at the next check-in within a day and
-      // see whether mood sat above this person's own average. Cautious by
-      // design: it needs at least three occurrences before it is shown.
-      const baseline = mean(rows.map((r) => r.mood_int).filter((v): v is number => v != null));
-      const moodEvents = rows
-        .filter((r) => r.mood_int != null)
-        .map((r) => ({ at: new Date(r.created_at).getTime(), mood: r.mood_int as number }));
-      const helpCounts = new Map<string, { label: string; lifted: number; total: number }>();
-      if (baseline != null) {
-        for (const r of tools) {
-          const label = toolLabel(r.tool_type, r.entry_data ?? {});
-          const at = new Date(r.created_at).getTime();
-          const after = moodEvents.find((m) => m.at > at && m.at - at <= 24 * 3600 * 1000);
-          if (!after) continue;
-          const entry = helpCounts.get(label) ?? { label, lifted: 0, total: 0 };
-          entry.total += 1;
-          if (after.mood > baseline) entry.lifted += 1;
-          helpCounts.set(label, entry);
-        }
-      }
-      const helps: HelpItem[] = [...helpCounts.values()]
-        .filter((h) => h.total >= 3 && h.lifted / h.total >= 0.6)
-        .sort((a, b) => b.lifted / b.total - a.lifted / a.total || b.total - a.total)
-        .slice(0, 4)
-        .map((h) => ({
-          label: h.label,
-          occurrences: h.total,
-          sentence: `After ${h.label}, you've often checked in feeling a little better than usual.`,
-        }));
+      const profile = profileRes.data as any;
+      const focusAreas = [...flattenItemIds(profile?.life_experiences), ...((profile?.custom_focus_areas as string[] | null) ?? [])].map(readable).filter(Boolean);
+      const entryJourney: JourneyItem[] = current.slice().reverse().slice(0, 24).map((row) => { const kind = historyEntryKind(row); return { id: row.id, date: row.created_at, kind, label: row.title || HISTORY_KIND_LABEL[kind], detail: cleanDetail(row.opening_answer || row.reflection_text || row.reflection || row.one_sentence), href: `/journal/entry/${row.id}` }; });
+      const actionJourney: JourneyItem[] = actions.slice(0, 12).map((row) => ({ id: `action-${row.id}`, date: row.completed_at, kind: 'action', label: row.action_title, detail: row.found_helpful === true ? 'Marked helpful' : row.found_helpful === false ? 'Did not feel different' : 'Completed', href: null }));
+      const journey = [...entryJourney, ...actionJourney].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
 
-      return {
-        hasAnyCheckIn: true,
-        checkInCount: current.length,
-        previousCheckInCount: previous.length,
-        summary,
-        daily,
-        changes,
-        themes,
-        helps,
-      };
+      return { hasAnyCheckIn: all.length > 0, checkInCount: current.length, previousCheckInCount: previous.length, summary, daily, changes, patterns, helps, focusAreas, journey };
     },
   });
+}
+
+function cleanDetail(value: unknown) {
+  return typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, 110) : '';
 }

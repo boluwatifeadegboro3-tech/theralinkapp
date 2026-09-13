@@ -5,30 +5,22 @@ import { CREAM_DEEP, FEEL_NOW_OPTIONS, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE,
 import { optionLabel } from '../logic';
 
 // --- Step 5 --------------------------------------------------------------
-export function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis, onGetHelp, patternNote, progressLine, who5Due, onOfferWho5, onContinueWithFocus, onGetOtherRecommendation, sameWorse }: {
+export function Step5({ reflection, loading, plan, personalizing, completedStepIds, showFeedback, feedback, onFeedback, onViewEntry, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis, onGetHelp, who5Due, onOfferWho5, onContinueWithFocus, onGetOtherRecommendation, sameWorse }: {
   reflection: string;
   loading: boolean;
   plan: NextStepsPlan | null;
   personalizing: boolean;
   completedStepIds: string[];
-  noticed?: { label: string; value: string }[];
   showFeedback: boolean;
   feedback: string | null;
   onFeedback: (v: string) => void;
-  onViewWellbeing: () => void;
+  onViewEntry: () => void;
   onPickStep: (step: NextStep) => void;
   onTalkToThera: () => void;
   onDone: () => void;
   loadingAlternatives?: boolean;
   showCrisis?: boolean;
   onGetHelp?: () => void;
-  /** Repeated-pattern detection (category 3.2 of the adaptive engine) — a
-   * plain-language note when the same signal has shown up several times
-   * recently. Never forces anything; onOfferWho5 is a separate, optional
-   * offer for the same moment. */
-  patternNote?: string | null;
-  /** One cautious line comparing today with recent days. */
-  progressLine?: string | null;
   who5Due?: boolean;
   onOfferWho5?: () => void;
   /** Generate fresh actions for the same focus area. */
@@ -42,7 +34,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
 
   return (
     <div className="space-y-8 text-center">
-      <p className="eyebrow" style={{ color: FOREST }}>{t('checkInFlow.result.whatWeHeard')}</p>
+      <p className="eyebrow" style={{ color: FOREST }}>What I heard</p>
 
       {loading ? (
         <p className="italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: INK_SOFT, fontSize: 18 }}>
@@ -64,34 +56,12 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
         </p>
       )}
 
-      {progressLine && (
-        <p className="text-[13.5px]" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
-          {progressLine}
-        </p>
-      )}
-
-
-
-      {noticed && noticed.length > 0 && (
-        <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: WHITE }}>
-          <p className="eyebrow mb-3" style={{ color: FOREST }}>{t('checkInFlow.result.whatWeNoticed')}</p>
-          <div className="space-y-1.5">
-            {noticed.map((n) => (
-              <div key={n.label} className="flex items-baseline justify-between gap-4">
-                <span className="text-[13px]" style={{ color: INK_SOFT }}>{n.label}</span>
-                <span className="text-[13px] text-right" style={{ color: FOREST_DEEP, fontWeight: 500 }}>{n.value}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {patternNote && (
-        <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: WHITE }}>
-          <p className="eyebrow mb-2" style={{ color: FOREST }}>{t('checkInFlow.result.patternWorthNaming')}</p>
-          <p className="text-[13.5px]" style={{ color: INK }}>{patternNote}</p>
-        </div>
-      )}
+      <div className="rounded-2xl px-4 py-3 text-left" style={{ border: `1px solid ${SAGE}33`, background: WHITE }}>
+        <p className="text-[13px] font-medium" style={{ color: FOREST_DEEP }}>Your check-in is saved</p>
+        <button type="button" onClick={onViewEntry} className="mt-1 text-[12.5px] underline underline-offset-4" style={{ color: INK_SOFT }}>
+          Read the full conversation
+        </button>
+      </div>
 
       {who5Due && onOfferWho5 && (
         <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: WHITE }}>
@@ -127,7 +97,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
               ? t('checkInFlow.result.shapingNextSteps')
               : loadingAlternatives
                 ? t('checkInFlow.result.findingDifferent')
-                : (plan.theme || t('checkInFlow.result.whatMightHelpNext'))}
+                : 'What may help now'}
           </p>
           {[...plan.steps]
             .sort((a, b) => Number(completedStepIds.includes(a.id)) - Number(completedStepIds.includes(b.id)))
@@ -144,6 +114,11 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
                 opacity: done ? 0.6 : 1,
               }}
             >
+              {s.concern && (
+                <p className="text-[10px] uppercase mb-1" style={{ color: SAGE, letterSpacing: 1 }}>
+                  For {s.concern.replace(/_/g, ' ')}
+                </p>
+              )}
               <p
                 className="flex items-center gap-2 text-[11px] uppercase tracking-wider mb-1"
                 style={{ color: SAGE, fontFamily: "'Outfit', sans-serif", letterSpacing: 1 }}
@@ -288,13 +263,6 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
           }}
         >
           {t('checkInFlow.result.talkToTheraAboutThis')}
-        </button>
-        <button
-          onClick={onViewWellbeing}
-          className="text-[13px] underline-offset-4 hover:underline"
-          style={{ color: FOREST, fontFamily: "'Outfit', sans-serif" }}
-        >
-          {t('checkInFlow.result.viewMyWellbeing')}
         </button>
         <button
           onClick={onDone}

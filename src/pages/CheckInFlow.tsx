@@ -23,10 +23,10 @@ import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { useTranslation } from 'react-i18next';
 import {
   CREAM, FOREST, FOREST_DEEP, INK, INK_SOFT, WHITE,
-  HELP_OPTION_TO_NEED_SLUG, NEED_SLUG_TO_HELP_OPTION, type CheckInAnalysis,
+  NEED_SLUG_TO_HELP_OPTION, type CheckInAnalysis,
 } from './check-in-flow/constants';
 import {
-  analyzeCheckInText, distressSignal, getTimeBand, moodWordLabel, openingQuestionFor, unique,
+  analyzeCheckInText, distressSignal, getTimeBand, openingQuestionFor, unique,
 } from './check-in-flow/logic';
 import { Header } from './check-in-flow/components/shared';
 import { StepVitals } from './check-in-flow/components/Steps';
@@ -34,6 +34,7 @@ import { Conversation, type Turn } from './check-in-flow/components/Conversation
 import { Step5 } from './check-in-flow/components/Step5';
 
 type Phase = 'chat' | 'scale' | 'result';
+type Concern = { id: string; label: string; evidence: string; covered: boolean };
 
 /** Used only when the conversation service is unavailable. */
 const FALLBACK_QUESTIONS = [
@@ -45,7 +46,7 @@ const FALLBACK_QUESTIONS = [
 export default function CheckInFlow() {
   usePageMeta(PAGE_META.checkIn);
   const { t } = useTranslation('dashboard');
-  const { user, profile } = useAuth();
+  const { user, profile, refreshProfile } = useAuth();
   const { toast } = useToast();
   const { logCompletion, logOutcome } = useActionCompletion();
   const navigate = useNavigate();
@@ -68,7 +69,8 @@ export default function CheckInFlow() {
   useEffect(() => {
     clearCheckInReturn();
     if (resumeId) setCompletedStepIds(getCompletedCheckInSteps(resumeId));
-  }, [resumeId]);
+    if (typeof refreshProfile === 'function') void refreshProfile();
+  }, [resumeId, refreshProfile]);
 
   // --- Conversation state -------------------------------------------------
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -83,6 +85,8 @@ export default function CheckInFlow() {
   const [aiZones, setAiZones] = useState<string[]>([]);
   const [aiMoodInt, setAiMoodInt] = useState<number | null>(null);
   const [aiStressInt, setAiStressInt] = useState<number | null>(null);
+  const [aiConcerns, setAiConcerns] = useState<Concern[]>([]);
+  const [focusGateDismissed, setFocusGateDismissed] = useState(searchParams.get('focus') === 'updated');
   const startedRef = useRef(false);
 
   // Deterministic crisis-keyword pre-check (UI nudge only; the safety-critical
@@ -158,8 +162,6 @@ export default function CheckInFlow() {
   const [reflection, setReflection] = useState<string>('');
   const [reflectionLoading, setReflectionLoading] = useState(false);
   const [savedRowId, setSavedRowId] = useState<string | null>(null);
-  const [patternNote, setPatternNote] = useState<string | null>(null);
-  const [progressLine, setProgressLine] = useState<string | null>(null);
   const { isDueForAssessment, loading: assessmentsLoading } = useClinicalAssessments();
   const who5Due = !assessmentsLoading && isDueForAssessment('who5', 2);
   const [resumeNotFound, setResumeNotFound] = useState(false);
@@ -196,20 +198,6 @@ export default function CheckInFlow() {
   const allMoods = useMemo(() => unique(aiTags.filter(Boolean)), [aiTags]);
   const distressed = useMemo(() => distressSignal(allMoods, analysis), [allMoods, analysis]);
   const wouldHelp = wouldHelpAnswers.join(', ') || null;
-
-  const noticedSummary = useMemo(() => {
-    const out: { label: string; value: string }[] = [];
-    const wellbeingWords = t('checkInFlow.wellbeingScale', { returnObjects: true }) as string[];
-    const stressWords = t('checkInFlow.stressScale', { returnObjects: true }) as string[];
-    const nl = (key: string) => t(`checkInFlow.noticedLabels.${key}`);
-    if (wellbeing !== null) out.push({ label: nl('overall'), value: wellbeingWords[wellbeing - 1] ?? '—' });
-    if (allMoods.length) out.push({ label: nl('feelings'), value: allMoods.map((m) => moodWordLabel(t, m)).join(', ') });
-    if (stress !== null) out.push({ label: nl('stress'), value: stressWords[stress - 1] ?? '—' });
-    if (energy !== null) out.push({ label: nl('energy'), value: energy <= 2 ? nl('energyLow') : energy === 3 ? nl('energyMedium') : nl('energyHigh') });
-    if (sleep !== null) out.push({ label: nl('sleep'), value: sleep <= 2 ? nl('sleepPoor') : sleep === 3 ? nl('sleepOkay') : nl('sleepWell') });
-    if (aiThemes.length) out.push({ label: nl('onYourMind'), value: aiThemes.join(', ') });
-    return out;
-  }, [t, wellbeing, allMoods, stress, energy, sleep, aiThemes]);
 
   // --- Conversation -------------------------------------------------------
   // How many answers have been given, read inside async callbacks so a slow
@@ -254,6 +242,7 @@ export default function CheckInFlow() {
       }
       if (Array.isArray(d.themes) && d.themes.length) setAiThemes(d.themes);
       if (Array.isArray(d.body_zones) && d.body_zones.length) setAiZones(d.body_zones);
+      if (Array.isArray(d.concerns)) setAiConcerns(d.concerns);
       if (typeof d.mood_int === 'number') setAiMoodInt(d.mood_int);
       if (typeof d.stress_int === 'number') setAiStressInt(d.stress_int);
 
@@ -296,10 +285,10 @@ export default function CheckInFlow() {
 
   // Open the conversation once.
   useEffect(() => {
-    if (!user || resumeId || startedRef.current) return;
+    if (!user || resumeId || startedRef.current || (lifeContext.length === 0 && !focusGateDismissed)) return;
     startedRef.current = true;
     void askThera([]);
-  }, [user, resumeId, askThera]);
+  }, [user, resumeId, askThera, lifeContext.length, focusGateDismissed]);
 
   const sendAnswer = (answerOverride?: string) => {
     if (thinking) return;
@@ -362,19 +351,6 @@ export default function CheckInFlow() {
       .limit(10);
     const recurringMoodWords = analyzePatterns(recentCheckInsForPatterns ?? []).recurringFeelings;
 
-    // How today sits against recent days — cautious wording, no score.
-    const previousMoods = (recentCheckInsForPatterns ?? [])
-      .map((r: any) => r.mood_int)
-      .filter((m: unknown): m is number => typeof m === 'number')
-      .slice(0, 7);
-    const todayMood = wellbeing !== null ? wellbeing * 2 : (currentAnalysis.moodInt ?? 5);
-    if (previousMoods.length >= 3) {
-      const avg = previousMoods.reduce((a, b) => a + b, 0) / previousMoods.length;
-      if (todayMood >= avg + 1.5) setProgressLine(t('checkInFlow.progressLine.lighter', 'Lighter than most of your recent days.'));
-      else if (todayMood <= avg - 1.5) setProgressLine(t('checkInFlow.progressLine.heavier', 'Heavier than most of your recent days — worth noticing.'));
-      else setProgressLine(t('checkInFlow.progressLine.similar', 'About where you have been sitting lately.'));
-    }
-
     const initialPlan = buildNextStepsPlan({
       moodInt: currentAnalysis.moodInt,
       stressInt: currentAnalysis.stressInt,
@@ -417,15 +393,13 @@ export default function CheckInFlow() {
       reflection_text: transcriptText || null,
       reflection: aiSummary,
       next_steps: initialPlan,
-      needs_help_now: wouldHelpAnswers.length
-        ? wouldHelpAnswers.map((h) => HELP_OPTION_TO_NEED_SLUG[h]).filter(Boolean)
-        : null,
       additional_notes: {
         source: 'conversational_checkin_v3',
         analysis: currentAnalysis,
         // The conversation itself, so History can read it back as it happened.
         turns,
         themes: aiThemes,
+        concerns: aiConcerns,
         stress_level: stress,
       },
     };
@@ -513,6 +487,8 @@ export default function CheckInFlow() {
           theme: plan.theme,
           steps: plan.steps,
           feeling_state: distressed ? 'struggling' : 'okay',
+          concerns: aiConcerns,
+          local_hour: new Date().getHours(),
           signals: {
             openingText: transcriptText,
             oneSentence: laterAnswers,
@@ -552,6 +528,8 @@ export default function CheckInFlow() {
           steps: current.steps,
           exclude_ids: tried,
           feeling_state: mode === 'alternatives' ? 'struggling' : (distressed ? 'struggling' : 'okay'),
+          concerns: aiConcerns,
+          local_hour: new Date().getHours(),
           signals: {
             openingText: transcriptText,
             oneSentence: laterAnswers,
@@ -647,39 +625,6 @@ export default function CheckInFlow() {
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resumeId, user?.id]);
-
-  // Repeated-pattern detection — deterministic counts only.
-  useEffect(() => {
-    if (!savedRowId || !user) return;
-    (async () => {
-      const { data } = await supabase
-        .from('check_in_dimensions')
-        .select('data, created_at')
-        .eq('user_id', user.id)
-        .eq('category', 'core_wellbeing')
-        .order('created_at', { ascending: false })
-        .limit(5);
-      const rows = (data ?? []) as { data: { energy?: number | null; sleep?: number | null } }[];
-      if (rows.length >= 3) {
-        const lowBoth = rows.filter((r) => (r.data?.energy ?? 99) <= 2 && (r.data?.sleep ?? 99) <= 2).length;
-        if (lowBoth >= 3) {
-          setPatternNote(t('checkInFlow.patternNote'));
-          return;
-        }
-      }
-      const { data: recentCheckIns } = await supabase
-        .from('check_ins')
-        .select('mood_int, stress_int, feeling_tags, created_at')
-        .eq('user_id', user.id)
-        .order('created_at', { ascending: false })
-        .limit(10);
-      const recurring = analyzePatterns(recentCheckIns ?? []).recurringFeelings;
-      if (recurring.length > 0) {
-        const words = recurring.slice(0, 2).map((w) => moodWordLabel(t, w)).join(', ');
-        setPatternNote(t('checkInFlow.recurringMoodNote', { words }));
-      }
-    })();
-  }, [savedRowId, user, t]);
 
   const fallbackReflection = () => {
     if (allMoods.includes('heavy') || allMoods.includes('raw')) return t('checkInFlow.fallbackReflection.heavy');
@@ -777,7 +722,21 @@ export default function CheckInFlow() {
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.4, ease: [0.22, 0.61, 0.36, 1] }}
             >
-              {phase === 'chat' && (
+              {phase === 'chat' && lifeContext.length === 0 && !focusGateDismissed && (
+                <div className="space-y-6 text-center">
+                  <p className="eyebrow" style={{ color: FOREST }}>Before we begin</p>
+                  <h1 className="italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 25, lineHeight: 1.35 }}>
+                    What would you like Thera to understand about you right now?
+                  </h1>
+                  <p className="text-[14px]" style={{ color: INK_SOFT }}>Choose the areas you are working on, or start with what is on your mind today.</p>
+                  <div className="space-y-2">
+                    <button type="button" onClick={() => navigate('/profile/focus-areas?returnTo=/check-in?focus=updated')} className="w-full rounded-xl px-4 py-3 text-[14px]" style={{ background: FOREST, color: WHITE }}>Choose focus areas</button>
+                    <button type="button" onClick={() => setFocusGateDismissed(true)} className="w-full rounded-xl px-4 py-3 text-[14px]" style={{ border: `1px solid ${FOREST}`, color: FOREST }}>Write what is on my mind</button>
+                  </div>
+                </div>
+              )}
+
+              {phase === 'chat' && (lifeContext.length > 0 || focusGateDismissed) && (
                 <Conversation
                   turns={turns}
                   question={currentQuestion}
@@ -834,17 +793,14 @@ export default function CheckInFlow() {
                   loading={reflectionLoading}
                   plan={nextPlan}
                   personalizing={planPersonalizing}
-                  noticed={noticedSummary}
                   showFeedback={completedStepIds.length > 0 || doneRealLifeIds.length > 0}
                   feedback={actionFeedback}
                   onFeedback={recordActionFeedback}
-                  onViewWellbeing={() => navigate('/progress')}
+                   onViewEntry={() => savedRowId && navigate(`/journal/entry/${savedRowId}`)}
                   completedStepIds={unique([...completedStepIds, ...doneRealLifeIds])}
                   loadingAlternatives={loadingAlternatives}
                   showCrisis={sameWorseCount >= 3}
                   onGetHelp={() => navigate('/get-help')}
-                  patternNote={patternNote}
-                  progressLine={progressLine}
                   who5Due={who5Due}
                   onOfferWho5={() => navigate('/assessment/who5?from=checkin')}
                   onContinueWithFocus={() => void requestSteps('continue')}

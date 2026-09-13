@@ -12,6 +12,7 @@ import { JournalCard } from '@/components/history/JournalCard';
 import { CheckinCard } from '@/components/history/CheckinCard';
 import { RitualCard } from '@/components/history/RitualCard';
 import { ReflectionCard } from '@/components/history/ReflectionCard';
+import { historyEntryKind } from '@/lib/historyEntry';
 
 interface Row extends JournalEntryRow {
   entry_type: 'journal' | 'check_in';
@@ -33,10 +34,10 @@ type Filter = 'all' | 'checkins' | 'journal' | 'reflections' | 'ritual';
 
 /** Which group of the history an entry belongs to. */
 function categoryFor(r: Row): Exclude<Filter, 'all'> {
-  if (r.entry_type === 'journal') return 'journal';
-  const mode = (r.mode ?? '').toLowerCase();
-  if (mode === 'evening_ritual') return 'ritual';
-  if (mode === 'reflection' || mode === 'tool_reflection') return 'reflections';
+  const kind = historyEntryKind(r);
+  if (kind === 'journal') return 'journal';
+  if (kind === 'evening_ritual') return 'ritual';
+  if (kind === 'reflection') return 'reflections';
   return 'checkins';
 }
 
