@@ -41,7 +41,7 @@ export function JourneyMonths({ events }: Props) {
   }
 
   return (
-    <section className="rounded-2xl p-5" style={{ background: '#fff', border: '1px solid var(--neutral-divider)' }}>
+    <section className="rounded-2xl p-5" style={{ background: 'hsl(var(--card))', border: '1px solid var(--neutral-divider)' }}>
       <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
         {t('progress.journeyMonths.title')}
       </p>
@@ -63,7 +63,7 @@ export function JourneyMonths({ events }: Props) {
                   <span
                     aria-hidden="true"
                     className="absolute left-0 top-1.5 h-2.5 w-2.5 rounded-full"
-                    style={{ background: '#fff', border: `2px solid ${ACCENT}` }}
+                    style={{ background: 'hsl(var(--card))', border: `2px solid ${ACCENT}` }}
                   />
                   <p className="text-[13.5px] font-semibold leading-snug" style={{ color: INK }}>
                     {e.title}

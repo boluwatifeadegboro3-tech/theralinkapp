@@ -98,7 +98,7 @@ function Card({
   return (
     <div
       className="rounded-[20px] p-5 transition-shadow hover:shadow-md"
-      style={{ background: '#fff', border: '1px solid var(--neutral-divider)' }}
+      style={{ background: 'hsl(var(--card))', border: '1px solid var(--neutral-divider)' }}
     >
       <button
         type="button"

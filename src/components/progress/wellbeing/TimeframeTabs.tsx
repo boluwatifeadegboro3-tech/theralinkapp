@@ -33,7 +33,7 @@ export function TimeframeTabs({
               onClick={() => onChange(tf.key)}
               className="flex-1 rounded-full px-2 py-1.5 text-[12.5px] font-medium transition-colors"
               style={{
-                background: active ? '#fff' : 'transparent',
+                background: active ? 'hsl(var(--card))' : 'transparent',
                 color: active ? FOREST : INK_SOFT,
                 boxShadow: active ? '0 1px 2px rgba(26,26,20,0.08)' : 'none',
               }}

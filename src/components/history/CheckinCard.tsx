@@ -154,7 +154,7 @@ const scoreBadge: CSSProperties = {
   fontSize: 13,
   fontWeight: 700,
   color: FOREST,
-  background: '#ffffff',
+  background: 'hsl(var(--card))',
   border: `1px solid ${SOFT_BORDER}`,
   borderRadius: 8,
   padding: '2px 7px',

@@ -61,7 +61,7 @@ function TherapistMock({ wrapperClass, variant }: { wrapperClass: string; varian
           {stats.map((s) => (
             <div
               key={s.label}
-              style={{ background: '#fff', border: '1px solid var(--neutral-divider)', borderRadius: 14, padding: '10px 12px' }}
+              style={{ background: 'hsl(var(--card))', border: '1px solid var(--neutral-divider)', borderRadius: 14, padding: '10px 12px' }}
             >
               <div style={{ fontSize: 10, color: MUTED, letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 500 }}>{s.label}</div>
               <div style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 22, fontWeight: 600, color: INK, lineHeight: 1.1, marginTop: 2 }}>
@@ -204,7 +204,7 @@ function ClientMock({ wrapperClass, variant }: { wrapperClass: string; variant: 
         <div style={{ padding: 16 }}>
           <div
             style={{
-              background: '#fff',
+              background: 'hsl(var(--card))',
               border: '1px solid var(--neutral-divider)',
               borderRadius: 16,
               padding: '14px 14px 16px',
