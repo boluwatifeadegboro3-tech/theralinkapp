@@ -1,0 +1,202 @@
+// converse-checkin
+// Thera's side of the check-in conversation.
+//
+// Given the turns so far (plus this person's focus areas, recent check-ins and
+// mood trend), it returns the NEXT question to ask — written from what they
+// actually just said — or, when it has enough, a short "what we heard"
+// summary with the structured signals the check-in needs to save.
+//
+// The caller always has a deterministic fallback, so a gateway failure never
+// stalls or loses a check-in.
+
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { buildTonePrompt } from "../_shared/tone.ts";
+import { verifyJwt } from "../_shared/auth.ts";
+
+const corsHeaders = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+};
+
+type Turn = { question: string; answer: string };
+
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
+
+function trendOf(moods: number[]): "improving" | "worsening" | "steady" | null {
+  if (moods.length < 4) return null;
+  const half = Math.ceil(moods.length / 2);
+  const avg = (xs: number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+  const diff = avg(moods.slice(0, half)) - avg(moods.slice(half));
+  if (diff >= 1) return "improving";
+  if (diff <= -1) return "worsening";
+  return "steady";
+}
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
+
+  try {
+    const { data: userData, error: userErr } = await verifyJwt(req.headers.get("Authorization"));
+    if (userErr || !userData?.user) return json({ error: "unauthorized" }, 401);
+    const user = userData.user;
+
+    const body = await req.json().catch(() => ({}));
+    const rawTurns = Array.isArray(body?.turns) ? body.turns : [];
+    const turns: Turn[] = rawTurns
+      .filter((t: any) => t && typeof t.question === "string" && typeof t.answer === "string")
+      .slice(0, 10)
+      .map((t: any) => ({
+        question: String(t.question).slice(0, 300),
+        answer: String(t.answer).slice(0, 1500),
+      }));
+    const band = ["morning", "afternoon", "evening", "late_night"].includes(body?.time_band)
+      ? body.time_band
+      : "afternoon";
+    const forceFinish = body?.finish === true || turns.length >= 6;
+
+    const key = Deno.env.get("LOVABLE_API_KEY");
+    if (!key) return json({ source: "no_key" });
+
+    const admin = createClient(
+      Deno.env.get("SUPABASE_URL")!,
+      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!,
+    );
+
+    const [profileRes, checkinRes] = await Promise.all([
+      admin
+        .from("profiles")
+        .select("nickname, life_experiences, custom_focus_areas, onboarding_goals, pronouns, tone_preferences")
+        .eq("id", user.id)
+        .maybeSingle(),
+      admin
+        .from("check_ins")
+        .select("mood_int, feeling_tags, reflection_text, created_at")
+        .eq("user_id", user.id)
+        .order("created_at", { ascending: false })
+        .limit(7),
+    ]);
+
+    const profile = (profileRes.data ?? {}) as any;
+    const recent = ((checkinRes.data as any[]) ?? []).filter(Boolean);
+
+    const focusAreas: string[] = [
+      ...(Array.isArray(profile?.life_experiences) ? profile.life_experiences : []),
+      ...(Array.isArray(profile?.onboarding_goals) ? profile.onboarding_goals : []),
+      ...(Array.isArray(profile?.custom_focus_areas) ? profile.custom_focus_areas : []),
+    ]
+      .map((v) => (typeof v === "string" ? v : v?.id ?? ""))
+      .filter(Boolean)
+      .slice(0, 8);
+
+    const moods = recent.map((r) => r.mood_int).filter((m): m is number => typeof m === "number");
+    const trend = trendOf(moods);
+    const tags = [...new Set(recent.flatMap((r) => (Array.isArray(r.feeling_tags) ? r.feeling_tags : [])))].slice(0, 8);
+    const lastWords = recent.find((r) => typeof r.reflection_text === "string" && r.reflection_text.trim())?.reflection_text ?? null;
+
+    const context: string[] = [`Time of day: ${String(band).replace("_", " ")}.`];
+    if (profile?.nickname) context.push(`They go by: ${profile.nickname}.`);
+    if (focusAreas.length) {
+      context.push(`What they are working on: ${focusAreas.map((f) => String(f).replace(/[_-]+/g, " ")).join(", ")}.`);
+    }
+    if (trend) context.push(`Mood across recent check-ins: ${trend}.`);
+    if (tags.length) context.push(`Feelings they have recorded lately: ${tags.join(", ")}.`);
+    if (lastWords) context.push(`Last thing they wrote: "${String(lastWords).slice(0, 220)}".`);
+    context.push(
+      turns.length
+        ? `Conversation so far:\n${turns.map((t) => `Q: ${t.question}\nA: ${t.answer}`).join("\n")}`
+        : "The conversation has not started yet.",
+    );
+    if (forceFinish) context.push("You have enough now. Finish this check-in.");
+
+    const system = `You are Thera, running a short daily mental-health check-in as a conversation.
+
+Your job on each call: either ask ONE next question, or finish.
+
+Asking:
+- The question must follow what they actually just said. If they mention their sister, ask about that. If they mention not sleeping, ask about sleep. Never ask something they already answered.
+- 5-18 words, second person, plain warm English, ends with a question mark. No jargon, no emojis, no quotation marks, no lists.
+- If nothing has been said yet, open with a question shaped by what they are working on and the time of day.
+- Offer up to 4 very short tappable answers (2-5 words each) that a person might realistically give. Never offer them for the very first question.
+
+Finishing:
+- Finish after 3 to 5 exchanges, or sooner if they are clearly done or giving very short answers.
+- The summary is 2-3 sentences saying back what you heard, in their own words. No advice, no diagnosis, no severity, no prediction, no questions.
+
+Also estimate, from what they said:
+- mood_int and stress_int on a 1-10 scale (mood: 10 is good; stress: 10 is very stressed)
+- feeling_tags: 1-5 single lower-case feeling words they expressed
+- themes: 1-4 short lower-case topic words (e.g. work, sleep, grief)
+- body_zones: any of head, throat_chest, stomach, shoulders, hands, legs that they mentioned
+
+Return ONLY JSON:
+{"done":boolean,"question":string|null,"suggestions":string[],"summary":string|null,"mood_int":number|null,"stress_int":number|null,"feeling_tags":string[],"themes":string[],"body_zones":string[]}${buildTonePrompt(profile)}`;
+
+    const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Lovable-API-Key": key },
+      body: JSON.stringify({
+        model: "google/gemini-3.8-flash",
+        messages: [
+          { role: "system", content: system },
+          { role: "user", content: context.join("\n") },
+        ],
+        temperature: 0.7,
+        response_format: { type: "json_object" },
+      }),
+    });
+
+    if (!res.ok) {
+      console.warn("converse-checkin gateway", res.status, await res.text().catch(() => ""));
+      return json({ source: res.status === 429 ? "rate_limited" : "gateway_error" }, res.status === 402 ? 402 : 200);
+    }
+
+    const data = await res.json();
+    const raw = data?.choices?.[0]?.message?.content ?? "{}";
+    let parsed: any = {};
+    try {
+      parsed = JSON.parse(String(raw).replace(/^```(?:json)?|```$/g, "").trim());
+    } catch {
+      return json({ source: "unparseable" });
+    }
+
+    const clean = (s: unknown) =>
+      typeof s === "string" ? s.trim().replace(/^["'“”]+|["'“”]+$/g, "").trim() : "";
+    const strArr = (v: unknown, max: number) =>
+      Array.isArray(v)
+        ? v.map((x) => clean(x).toLowerCase()).filter((x) => x && x.length <= 40).slice(0, max)
+        : [];
+    const num = (v: unknown) => {
+      const n = Number(v);
+      return Number.isFinite(n) ? Math.max(1, Math.min(10, Math.round(n))) : null;
+    };
+
+    const question = clean(parsed.question);
+    const done = parsed.done === true || forceFinish || !question;
+
+    return json({
+      source: "ai",
+      done,
+      question: done ? null : question,
+      suggestions: done
+        ? []
+        : (Array.isArray(parsed.suggestions)
+          ? parsed.suggestions.map((s: unknown) => clean(s)).filter((s: string) => s && s.length <= 40).slice(0, 4)
+          : []),
+      summary: done ? clean(parsed.summary) || null : null,
+      mood_int: num(parsed.mood_int),
+      stress_int: num(parsed.stress_int),
+      feeling_tags: strArr(parsed.feeling_tags, 5),
+      themes: strArr(parsed.themes, 4),
+      body_zones: strArr(parsed.body_zones, 6).filter((z: string) =>
+        ["head", "throat_chest", "stomach", "shoulders", "hands", "legs"].includes(z)
+      ),
+    });
+  } catch (e) {
+    console.error("converse-checkin error", e);
+    return json({ source: "error" });
+  }
+});
