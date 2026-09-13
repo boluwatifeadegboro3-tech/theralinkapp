@@ -197,12 +197,31 @@ ${isAlternativeRound ? `- The user already tried these step ids and feels the sa
           concern: typeof s.concern === "string" ? s.concern.slice(0, 60) : undefined,
         };
       }
+      // Catalogue step: the key decides the route, never the model.
+      const key = typeof s.catalog_key === "string" ? s.catalog_key : "";
+      const dest = key ? DESTINATIONS_BY_KEY[key] : undefined;
+      if (dest) {
+        if (dest.kind === "track" && !trackEligible) return null;
+        if (!s.title || !s.detail) return null;
+        return {
+          id: String(s.id ?? `app_${dest.key}`),
+          when: ["Right now", "Today", "Tonight", "When you are ready"].includes(s.when) ? s.when : "When you are ready",
+          title: String(s.title).slice(0, 80),
+          detail: String(s.detail).slice(0, 200),
+          cta: dest.kind === "read" ? "Open" : "Start",
+          route: dest.route,
+          tool: dest.key,
+          durationMin: dest.durationMin,
+          concern: typeof s.concern === "string" ? s.concern.slice(0, 60) : undefined,
+        };
+      }
       // In-app step: route must be allowed.
       const route = typeof s.route === "string" ? s.route : "";
-      const allowed = route === "" || Object.values(ALLOWED_ROUTES).includes(route) || route.startsWith("/moments/") || route.startsWith("/tools/");
+      const allowed = route === "" || isKnownRoute(route);
       if (!allowed) return null;
       return s;
     };
+
 
     if (isAlternativeRound) {
       // Return a fresh set: only sanitized steps that were not tried before.
