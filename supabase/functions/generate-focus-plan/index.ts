@@ -1087,7 +1087,21 @@ Deno.serve(async (req) => {
       ).values(),
     )
       .slice(0, 60)
-      .map((a) => ({ id: a.id, title: a.title, body: a.body, category: a.category, route: a.route }));
+      .map((a) => ({ id: a.id, title: a.title, body: a.body, category: a.category, route: a.route }))
+      // The same shared catalogue the check-in recommends from, so Today's
+      // Focus and the check-in steps point at one set of destinations.
+      .concat(
+        THERALINK_DESTINATIONS
+          .filter((d) => (d.kind === "track" ? carrying.length > 0 : true))
+          .map((d) => ({
+            id: `tl_${d.key}`,
+            title: d.label,
+            body: `For ${d.purpose}.${d.durationMin ? ` About ${d.durationMin} minutes.` : ""}`,
+            category: d.kind,
+            route: d.route,
+          })),
+      );
+
 
     const feelingSameOrWorse =
       (mood !== null && mood <= 5) ||
