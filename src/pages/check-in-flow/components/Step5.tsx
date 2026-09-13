@@ -5,7 +5,7 @@ import { CREAM_DEEP, FEEL_NOW_OPTIONS, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE,
 import { optionLabel } from '../logic';
 
 // --- Step 5 --------------------------------------------------------------
-export function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis, onGetHelp, patternNote, who5Due, onOfferWho5, onContinueWithFocus, onGetOtherRecommendation, sameWorse }: {
+export function Step5({ reflection, loading, plan, personalizing, completedStepIds, noticed, showFeedback, feedback, onFeedback, onViewWellbeing, onPickStep, onTalkToThera, onDone, loadingAlternatives, showCrisis, onGetHelp, patternNote, progressLine, who5Due, onOfferWho5, onContinueWithFocus, onGetOtherRecommendation, sameWorse }: {
   reflection: string;
   loading: boolean;
   plan: NextStepsPlan | null;
@@ -27,6 +27,8 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
    * recently. Never forces anything; onOfferWho5 is a separate, optional
    * offer for the same moment. */
   patternNote?: string | null;
+  /** One cautious line comparing today with recent days. */
+  progressLine?: string | null;
   who5Due?: boolean;
   onOfferWho5?: () => void;
   /** Generate fresh actions for the same focus area. */
