@@ -1,5 +1,3 @@
-import jsPDF from 'jspdf';
-
 interface CheckInData {
   id: string;
   created_at: string;
@@ -23,13 +21,14 @@ interface ExportClientProgressPDFOptions {
   sessionCount: number;
 }
 
-export function exportClientProgressPDF({
+export async function exportClientProgressPDF({
   clientName,
   periodLabel,
   checkIns,
   assignments,
   sessionCount,
-}: ExportClientProgressPDFOptions): void {
+}: ExportClientProgressPDFOptions): Promise<void> {
+  const { default: jsPDF } = await import('jspdf');
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const pageW = doc.internal.pageSize.getWidth();
   const pageH = doc.internal.pageSize.getHeight();

@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
 export interface TherapistSuggestion {
@@ -16,25 +16,29 @@ export interface TherapistSuggestion {
   therapist_name?: string;
 }
 
+/**
+ * Cached via react-query so the two places this renders (the desktop right
+ * rail and its <xl inline fallback — only one is ever visually shown, but
+ * both are mounted in the DOM) share one fetch instead of firing it twice.
+ */
 export function useTherapistSuggestions(userId?: string | null) {
-  const [suggestions, setSuggestions] = useState<TherapistSuggestion[]>([]);
-  const [loading, setLoading] = useState(true);
+  const queryClient = useQueryClient();
+  const queryKey = ['therapist-suggestions', userId];
 
-  const load = useCallback(async () => {
-    if (!userId) {
-      setLoading(false);
-      return;
-    }
-    const { data } = await supabase
-      .from('therapist_assignments')
-      .select('*')
-      .eq('client_id', userId)
-      .not('suggestion_type', 'is', null)
-      .in('status', ['pending', 'in_progress'])
-      .order('created_at', { ascending: false })
-      .limit(3);
+  const { data, isLoading } = useQuery({
+    queryKey,
+    queryFn: async (): Promise<TherapistSuggestion[]> => {
+      const { data } = await supabase
+        .from('therapist_assignments')
+        .select('*')
+        .eq('client_id', userId!)
+        .not('suggestion_type', 'is', null)
+        .in('status', ['pending', 'in_progress'])
+        .order('created_at', { ascending: false })
+        .limit(3);
 
-    if (data && data.length) {
+      if (!data || !data.length) return [];
+
       const therapistIds = Array.from(new Set(data.map((d: any) => d.therapist_id)));
       const { data: profiles } = await supabase
         .from('profiles')
@@ -43,29 +47,30 @@ export function useTherapistSuggestions(userId?: string | null) {
       const nameMap = new Map(
         (profiles || []).map((p: any) => [p.id, p.public_display_name || p.nickname || 'your therapist'])
       );
-      setSuggestions(
-        data.map((d: any) => ({ ...d, therapist_name: nameMap.get(d.therapist_id) }))
-      );
-    } else {
-      setSuggestions([]);
-    }
-    setLoading(false);
-  }, [userId]);
+      return data.map((d: any) => ({ ...d, therapist_name: nameMap.get(d.therapist_id) }));
+    },
+    enabled: !!userId,
+  });
 
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  const markDone = useCallback(
-    async (id: string) => {
+  const markDoneMutation = useMutation({
+    mutationFn: async (id: string) => {
       await supabase
         .from('therapist_assignments')
         .update({ status: 'completed', completed_at: new Date().toISOString() })
         .eq('id', id);
-      setSuggestions((prev) => prev.filter((s) => s.id !== id));
+      return id;
     },
-    []
-  );
+    onSuccess: (id) => {
+      queryClient.setQueryData<TherapistSuggestion[]>(queryKey, (prev) =>
+        (prev ?? []).filter((s) => s.id !== id)
+      );
+    },
+  });
 
-  return { suggestions, loading, markDone, reload: load };
+  return {
+    suggestions: data ?? [],
+    loading: isLoading,
+    markDone: (id: string) => markDoneMutation.mutate(id),
+    reload: () => queryClient.invalidateQueries({ queryKey }),
+  };
 }

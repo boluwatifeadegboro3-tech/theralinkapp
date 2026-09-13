@@ -62,7 +62,10 @@ export function SessionRequestsCard() {
   const [pastOpen, setPastOpen] = useState(false);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const [chat, setChat] = useState<{ id: string; name: string } | null>(null);
-
+  // This therapist's own therapist_clients ids — session_requests and
+  // session_slot_proposals have no direct therapist_id column, so realtime
+  // subscriptions to them are scoped by this list instead of left unfiltered.
+  const [clientTcIds, setClientTcIds] = useState<string[]>([]);
 
   const load = async () => {
     if (!user) return;
@@ -81,6 +84,7 @@ export function SessionRequestsCard() {
       .eq('therapist_user_id', user.id)
       .eq('status', 'active');
     const tcRows = (tcs || []) as { id: string; client_user_id: string }[];
+    setClientTcIds(tcRows.map(r => r.id));
     let clientSessionReqs: any[] = [];
     let slotProposals: Array<{
       id: string;
@@ -251,18 +255,22 @@ export function SessionRequestsCard() {
     // Realtime: reload when any request-related row for this therapist changes.
     let t: any;
     const debounced = () => { clearTimeout(t); t = setTimeout(load, 250); };
-    const channel = supabase
+    let channel = supabase
       .channel(`requests-inbox-${user.id}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'client_requests', filter: `therapist_user_id=eq.${user.id}` }, debounced)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'public_session_requests', filter: `therapist_user_id=eq.${user.id}` }, debounced)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'client_invitations', filter: `therapist_user_id=eq.${user.id}` }, debounced)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'therapist_clients', filter: `therapist_user_id=eq.${user.id}` }, debounced)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'session_requests' }, debounced)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'session_slot_proposals' }, debounced)
-      .subscribe();
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'therapist_clients', filter: `therapist_user_id=eq.${user.id}` }, debounced);
+    if (clientTcIds.length > 0) {
+      const tcFilter = `therapist_client_id=in.(${clientTcIds.join(',')})`;
+      channel = channel
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'session_requests', filter: tcFilter }, debounced)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'session_slot_proposals', filter: tcFilter }, debounced);
+    }
+    channel.subscribe();
     return () => { clearTimeout(t); supabase.removeChannel(channel); };
     /* eslint-disable-next-line */
-  }, [user]);
+  }, [user, clientTcIds.join(',')]);
 
   const filtered = useMemo(() => {
     return rows.filter(r => {

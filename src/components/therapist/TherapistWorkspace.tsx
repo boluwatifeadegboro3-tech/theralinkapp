@@ -200,7 +200,7 @@ export function TherapistWorkspace({ activeClients, onNavigate }: TherapistWorks
         .eq('id', selectedTCId)
         .single();
 
-      exportWorkspacePDF({
+      await exportWorkspacePDF({
         clientName,
         connectionDate: connData?.connected_at || null,
         goals: workspace.goals,
