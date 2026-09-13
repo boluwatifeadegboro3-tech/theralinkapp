@@ -89,7 +89,7 @@ export function ReflectPromptSuggestions({ onPick }: { onPick: (prompt: string) 
               padding: '6px 10px',
               borderRadius: 999,
               border: `1px solid ${ACCENT}33`,
-              background: '#fff',
+              background: 'hsl(var(--card))',
               color: ACCENT,
               cursor: 'pointer',
               fontFamily: 'inherit',

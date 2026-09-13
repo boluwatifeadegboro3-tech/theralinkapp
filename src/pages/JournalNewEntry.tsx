@@ -247,7 +247,7 @@ export default function JournalNewEntry() {
               alignItems: 'center',
               fontSize: 12,
               color: MUTED,
-              background: '#fff',
+              background: 'hsl(var(--card))',
               border: `1px solid ${BORDER}`,
               borderRadius: 10,
               padding: '8px 12px',

@@ -53,7 +53,7 @@ export function TheraWritingSuggestion({
       style={{
         marginTop: 16,
         border: `1px solid ${BORDER}`,
-        background: '#fff',
+        background: 'hsl(var(--card))',
         borderRadius: 12,
         padding: '12px 14px',
       }}
