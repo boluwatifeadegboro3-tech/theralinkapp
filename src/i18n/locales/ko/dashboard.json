@@ -470,7 +470,9 @@
       "talkToTherapist": "치료사와 대화하기",
       "findTherapist": "치료사 찾기",
       "needUrgentHelp": "긴급한 도움이 필요하신가요?",
-      "changeFocusAreas": "포커스 영역 변경하기"
+      "changeFocusAreas": "포커스 영역 변경하기",
+      "talkThroughSomething": "구체적인 이야기 나누기",
+      "setLongerGoal": "장기 목표 설정하기"
     }
   },
   "checkInFlow": {

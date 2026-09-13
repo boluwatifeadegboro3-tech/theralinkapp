@@ -470,7 +470,9 @@
       "talkToTherapist": "Talk to your therapist",
       "findTherapist": "Find a therapist",
       "needUrgentHelp": "Need urgent help?",
-      "changeFocusAreas": "Change my focus areas"
+      "changeFocusAreas": "Change my focus areas",
+      "talkThroughSomething": "Talk through something specific",
+      "setLongerGoal": "Set a longer-term goal"
     }
   },
   "checkInFlow": {

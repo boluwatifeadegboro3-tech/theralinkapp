@@ -471,7 +471,9 @@
       "talkToTherapist": "Mit Ihrem Therapeuten sprechen",
       "findTherapist": "Therapeuten finden",
       "needUrgentHelp": "Brauchen Sie dringend Hilfe?",
-      "changeFocusAreas": "Meine Fokusbereiche ändern"
+      "changeFocusAreas": "Meine Fokusbereiche ändern",
+      "talkThroughSomething": "Über etwas Bestimmtes sprechen",
+      "setLongerGoal": "Ein langfristiges Ziel setzen"
     }
   },
   "checkInFlow": {

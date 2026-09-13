@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Check, Loader2, Sunrise, Sun, CloudSun, Moon, Pencil, MessageCircle, UserRound } from 'lucide-react';
+import { ArrowRight, Check, Loader2, Sunrise, Sun, CloudSun, Moon, Pencil, MessageCircle, UserRound, Compass, TrendingUp } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -719,14 +719,32 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <CrisisSupportLink label={t('todaysFocus.path.needUrgentHelp')} />
-        <button
-          type="button"
-          onClick={() => navigate('/profile/focus-areas')}
-          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
-          style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: SAGE }}
-        >
-          <Pencil className="h-3.5 w-3.5" /> {t('todaysFocus.path.changeFocusAreas')}
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => navigate('/focus/path')}
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
+            style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: SAGE }}
+          >
+            <Compass className="h-3.5 w-3.5" /> {t('todaysFocus.path.talkThroughSomething')}
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('/focus/goal')}
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
+            style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: SAGE }}
+          >
+            <TrendingUp className="h-3.5 w-3.5" /> {t('todaysFocus.path.setLongerGoal')}
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate('/profile/focus-areas')}
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
+            style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: SAGE }}
+          >
+            <Pencil className="h-3.5 w-3.5" /> {t('todaysFocus.path.changeFocusAreas')}
+          </button>
+        </div>
       </div>
 
     </motion.div>

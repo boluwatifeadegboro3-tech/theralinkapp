@@ -470,7 +470,9 @@
       "talkToTherapist": "Terapistinle konuş",
       "findTherapist": "Bir terapist bul",
       "needUrgentHelp": "Acil yardıma mı ihtiyacın var?",
-      "changeFocusAreas": "Odak alanlarımı değiştir"
+      "changeFocusAreas": "Odak alanlarımı değiştir",
+      "talkThroughSomething": "Belirli bir konuyu konuş",
+      "setLongerGoal": "Uzun vadeli bir hedef belirle"
     }
   },
   "checkInFlow": {
