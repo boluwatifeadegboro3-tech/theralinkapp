@@ -16,6 +16,9 @@ interface Entry {
   time_band?: string | null;
   mode?: string | null;
   created_at: string;
+  additional_notes?: { concerns?: Array<{ label?: string; evidence?: string }>; turns?: Array<{ question?: string; answer?: string }> } | null;
+  next_steps?: { steps?: Array<{ title?: string }> } | null;
+  helped_response?: string | null;
 }
 
 const SAGE = 'hsl(var(--sage))';
@@ -81,10 +84,12 @@ export function CheckinCard({ entry, onOpen }: { entry: Entry; onOpen: () => voi
   const rawWords = entry.mood_words?.length ? entry.mood_words : entry.feeling_tags;
   const words = visibleTags(rawWords);
   const zones = (entry.body_zones || []).map((zone) => BODY_ZONE_LABELS[zone] || zone.replace(/_/g, ' '));
-  const preview = (entry.reflection_text || entry.reflection || entry.opening_answer || entry.one_sentence || '').trim()
+  const concerns = (entry.additional_notes?.concerns ?? []).map((item) => item.label).filter((value): value is string => Boolean(value));
+  const suggested = (entry.next_steps?.steps ?? []).map((item) => item.title).filter((value): value is string => Boolean(value));
+  const preview = (entry.reflection || entry.opening_answer || entry.one_sentence || entry.reflection_text || '').trim()
     || (words.length ? words.join(' · ') : '');
   const stats = [scoreLabel('Mood', entry.mood_int), scoreLabel('Stress', entry.stress_int), entry.voice_used ? 'Voice' : null].filter(Boolean) as string[];
-  const title = evening ? 'Closing the day' : moodWord(entry.mood_int, entry.stress_int);
+  const title = evening ? 'Closing the day' : concerns[0] || words[0] || moodWord(entry.mood_int, entry.stress_int);
 
   return (
     <button type="button" onClick={onOpen} style={cardStyle}>
@@ -106,6 +111,8 @@ export function CheckinCard({ entry, onOpen }: { entry: Entry; onOpen: () => voi
       )}
       {zones.length > 0 && <p style={zonesStyle}>Felt in {zones.join(', ')}</p>}
       {preview && <p style={previewStyle}>{preview}</p>}
+      {suggested.length > 0 && <p style={zonesStyle}>Suggested · {suggested.slice(0, 2).join(' · ')}</p>}
+      {entry.helped_response && <p style={statsStyle}>{entry.helped_response === 'yes' ? 'Helped' : entry.helped_response === 'no' ? 'No different yet' : 'A little helpful'}</p>}
     </button>
   );
 }

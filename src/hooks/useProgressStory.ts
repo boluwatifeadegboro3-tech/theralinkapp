@@ -6,7 +6,7 @@ import { historyEntryKind, HISTORY_KIND_LABEL, type HistoryEntryKind } from '@/l
 
 export type StoryRange = '7d' | '30d' | '90d' | '1y';
 export const STORY_RANGE_DAYS: Record<StoryRange, number> = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 };
-export interface DayPoint { date: string; value: number | null; entries: number }
+export interface DayPoint { date: string; value: number | null; entries: number; state: 'steady' | 'mixed' | 'hard' | 'activity' | 'empty' }
 export interface ChangeItem { key: string; label: string; sentence: string; direction: 'up' | 'down' | 'flat'; good: boolean }
 export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern' }
 export interface HelpItem { label: string; occurrences: number; status: 'helped before' | 'worth trying again' | 'not enough evidence yet'; sentence: string }
@@ -63,7 +63,10 @@ export function useProgressStory(range: StoryRange) {
       for (let offset = days - 1; offset >= 0; offset--) {
         const date = new Date(now); date.setDate(date.getDate() - offset);
         const key = dayKey(date); const bucket = byDay.get(key);
-        daily.push({ date: key, value: bucket?.moods.length ? mean(bucket.moods) : null, entries: bucket?.entries ?? 0 });
+        const value = bucket?.moods.length ? mean(bucket.moods) : null;
+        const entries = bucket?.entries ?? 0;
+        const state: DayPoint['state'] = entries === 0 ? 'empty' : value == null ? 'activity' : value >= 7 ? 'steady' : value >= 5 ? 'mixed' : 'hard';
+        daily.push({ date: key, value, entries, state });
       }
 
       const moodNow = mean(current.map((row) => row.mood_int).filter((value): value is number => typeof value === 'number'));

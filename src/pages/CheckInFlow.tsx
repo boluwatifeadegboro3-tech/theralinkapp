@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { setActiveCheckInPlan, clearActiveCheckInPlan } from '@/components/checkin/ResumeCheckInBanner';
+import { setActiveCheckInPlan } from '@/components/checkin/ResumeCheckInBanner';
 import {
   setCheckInReturn,
   clearCheckInReturn,
   getCompletedCheckInSteps,
-  clearCompletedCheckInSteps,
   markCheckInStepDone,
   finishCheckInPlan,
 } from '@/lib/checkin/planReturn';
