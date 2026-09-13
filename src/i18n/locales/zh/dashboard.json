@@ -471,7 +471,9 @@
       "talkToTherapist": "和你的治疗师聊聊",
       "findTherapist": "寻找治疗师",
       "needUrgentHelp": "需要紧急帮助吗？",
-      "changeFocusAreas": "更改我的关注领域"
+      "changeFocusAreas": "更改我的关注领域",
+      "talkThroughSomething": "谈谈具体的事情",
+      "setLongerGoal": "设定一个长期目标"
     }
   },
   "checkInFlow": {

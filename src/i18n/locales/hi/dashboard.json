@@ -471,7 +471,9 @@
       "talkToTherapist": "अपने थेरेपिस्ट से बात करें",
       "findTherapist": "एक थेरेपिस्ट खोजें",
       "needUrgentHelp": "तुरंत मदद चाहिए?",
-      "changeFocusAreas": "अपने फोकस क्षेत्र बदलें"
+      "changeFocusAreas": "अपने फोकस क्षेत्र बदलें",
+      "talkThroughSomething": "किसी खास बात पर बात करें",
+      "setLongerGoal": "एक दीर्घकालिक लक्ष्य निर्धारित करें"
     }
   },
   "checkInFlow": {

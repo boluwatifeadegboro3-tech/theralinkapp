@@ -470,7 +470,9 @@
       "talkToTherapist": "Praat met je therapeut",
       "findTherapist": "Vind een therapeut",
       "needUrgentHelp": "Dringend hulp nodig?",
-      "changeFocusAreas": "Mijn focusgebieden wijzigen"
+      "changeFocusAreas": "Mijn focusgebieden wijzigen",
+      "talkThroughSomething": "Praat over iets specifieks",
+      "setLongerGoal": "Stel een langetermijndoel in"
     }
   },
   "checkInFlow": {

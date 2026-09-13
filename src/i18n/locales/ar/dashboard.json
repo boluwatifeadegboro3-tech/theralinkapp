@@ -470,7 +470,9 @@
       "talkToTherapist": "التحدث مع معالجك",
       "findTherapist": "إيجاد معالج",
       "needUrgentHelp": "بحاجة إلى مساعدة عاجلة؟",
-      "changeFocusAreas": "تغيير مجالات تركيزي"
+      "changeFocusAreas": "تغيير مجالات تركيزي",
+      "talkThroughSomething": "تحدث عن أمر محدد",
+      "setLongerGoal": "حدد هدفًا طويل المدى"
     }
   },
   "checkInFlow": {

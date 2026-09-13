@@ -470,7 +470,9 @@
       "talkToTherapist": "Bicara dengan terapismu",
       "findTherapist": "Temukan terapis",
       "needUrgentHelp": "Butuh bantuan segera?",
-      "changeFocusAreas": "Ubah area fokusku"
+      "changeFocusAreas": "Ubah area fokusku",
+      "talkThroughSomething": "Bicarakan hal tertentu",
+      "setLongerGoal": "Tetapkan tujuan jangka panjang"
     }
   },
   "checkInFlow": {

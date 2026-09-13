@@ -470,7 +470,9 @@
       "talkToTherapist": "Поговорить со своим терапевтом",
       "findTherapist": "Найти терапевта",
       "needUrgentHelp": "Нужна срочная помощь?",
-      "changeFocusAreas": "Изменить мои области фокуса"
+      "changeFocusAreas": "Изменить мои области фокуса",
+      "talkThroughSomething": "Обсудить что-то конкретное",
+      "setLongerGoal": "Поставить долгосрочную цель"
     }
   },
   "checkInFlow": {
