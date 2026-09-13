@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Wind, MessageCircle, Wrench, Search, Users, Book, Layers, ClipboardCheck, History, Moon, Snowflake, NotebookPen } from 'lucide-react';
+import { Wind, MessageCircle, Wrench, Search, Users, Book, Layers, ClipboardCheck, History, Moon, Snowflake, NotebookPen, Brain } from 'lucide-react';
 
 const TILES = [
   {
@@ -50,6 +50,13 @@ const TILES = [
     label: 'Chat with Thera',
     description: '24/7 AI companion',
     to: '/support-chat',
+  },
+  {
+    id: 'memory',
+    icon: Brain,
+    label: 'What Thera remembers',
+    description: 'Themes and moments carried across your check-ins',
+    to: '/memory',
   },
   {
     id: 'tools',

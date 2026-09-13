@@ -222,6 +222,16 @@ export default function Dashboard() {
                 <PrivacyNote className="mt-2" />
               </PageErrorBoundary>
 
+              {/* Support should never require scrolling past onboarding
+                  prompts and cards to find — this is the first thing after
+                  the greeting, not buried further down the page. */}
+              <div className="space-y-3">
+                <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Spiraling?</p>
+                <PageErrorBoundary>
+                  <EmergencyRegulationButton variant="inline" />
+                </PageErrorBoundary>
+              </div>
+
               <PageErrorBoundary>
                 <FirstJourneyCard />
               </PageErrorBoundary>
@@ -274,13 +284,6 @@ export default function Dashboard() {
               <PageErrorBoundary>
                 <MyTherapistCard />
               </PageErrorBoundary>
-
-              <div className="space-y-3">
-                <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Spiraling?</p>
-                <PageErrorBoundary>
-                  <EmergencyRegulationButton variant="inline" />
-                </PageErrorBoundary>
-              </div>
 
               <PageErrorBoundary>
                 <RightNowSection />
