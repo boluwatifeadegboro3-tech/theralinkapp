@@ -29,10 +29,10 @@ export function Conversation({
   const endRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    // Optional chaining on the ref alone isn't enough — jsdom (unit tests)
-    // doesn't implement scrollIntoView at all, so the property is undefined
-    // there even when the ref is set.
-    endRef.current?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+    const el = endRef.current;
+    if (el && typeof el.scrollIntoView === 'function') {
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   }, [turns.length, question, thinking]);
 
   return (

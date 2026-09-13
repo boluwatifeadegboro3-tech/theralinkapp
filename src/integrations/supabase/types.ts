@@ -578,6 +578,7 @@ export type Database = {
           body_location: string[] | null
           body_zones: string[] | null
           created_at: string | null
+          dimensions_version: number
           energy_level_int: number | null
           entry_type: string
           feeling_tags: string[] | null
@@ -591,6 +592,7 @@ export type Database = {
           mood_int: number | null
           mood_word_custom: string | null
           mood_words: string[] | null
+          needs_help_now: string[] | null
           next_steps: Json | null
           one_sentence: string | null
           opening_answer: string | null
@@ -614,6 +616,7 @@ export type Database = {
           body_location?: string[] | null
           body_zones?: string[] | null
           created_at?: string | null
+          dimensions_version?: number
           energy_level_int?: number | null
           entry_type?: string
           feeling_tags?: string[] | null
@@ -627,6 +630,7 @@ export type Database = {
           mood_int?: number | null
           mood_word_custom?: string | null
           mood_words?: string[] | null
+          needs_help_now?: string[] | null
           next_steps?: Json | null
           one_sentence?: string | null
           opening_answer?: string | null
@@ -650,6 +654,7 @@ export type Database = {
           body_location?: string[] | null
           body_zones?: string[] | null
           created_at?: string | null
+          dimensions_version?: number
           energy_level_int?: number | null
           entry_type?: string
           feeling_tags?: string[] | null
@@ -663,6 +668,7 @@ export type Database = {
           mood_int?: number | null
           mood_word_custom?: string | null
           mood_words?: string[] | null
+          needs_help_now?: string[] | null
           next_steps?: Json | null
           one_sentence?: string | null
           opening_answer?: string | null
@@ -6876,6 +6882,7 @@ export type Database = {
           body_location: string[] | null
           body_zones: string[] | null
           created_at: string | null
+          dimensions_version: number
           energy_level_int: number | null
           entry_type: string
           feeling_tags: string[] | null
@@ -6889,6 +6896,7 @@ export type Database = {
           mood_int: number | null
           mood_word_custom: string | null
           mood_words: string[] | null
+          needs_help_now: string[] | null
           next_steps: Json | null
           one_sentence: string | null
           opening_answer: string | null

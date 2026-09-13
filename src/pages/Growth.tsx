@@ -1,6 +1,5 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { NextSessionPill } from '@/components/client';
@@ -13,6 +12,7 @@ import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { formatFeelingTagWithEmoji } from '@/lib/checkin/tagLabels';
 
 const FOREST = 'hsl(var(--forest))';
+const FOREST_DEEP = 'hsl(var(--forest-deep))';
 const INK = 'hsl(var(--ink))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
 const MUTED = 'hsl(var(--ink-muted))';
@@ -26,73 +26,68 @@ const RANGES: { value: StoryRange; label: string }[] = [
   { value: '1y', label: '1 year' },
 ];
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="space-y-3">
-      <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-        {title}
-      </p>
-      {children}
-    </section>
-  );
-}
-
 /**
- * One quiet line of wellbeing over the period. Supporting evidence for the
- * sentence above it — never the headline.
+ * Each day in the period as one soft mark: darker when the day sat heavier,
+ * hollow when nothing was written. Readable at a glance, no axes, no score.
  */
-function QuietLine({ daily }: { daily: DayPoint[] }) {
-  const points = daily.filter((d) => d.value != null) as { date: string; value: number }[];
-  if (points.length < 3) return null;
+function Rhythm({ daily }: { daily: DayPoint[] }) {
+  const days = useMemo(() => (daily.length > 42 ? daily.slice(-42) : daily), [daily]);
+  if (!days.length) return null;
 
-  const w = 100;
-  const h = 28;
-  const firstIndex = daily.findIndex((d) => d.value != null);
-  const span = Math.max(1, daily.length - 1 - firstIndex);
-  const coords = daily
-    .map((d, i) => ({ d, i }))
-    .filter(({ d }) => d.value != null)
-    .map(({ d, i }) => {
-      const x = ((i - firstIndex) / span) * w;
-      const y = h - ((d.value as number) / 10) * h;
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(' ');
+  const label = (d: DayPoint) =>
+    d.value == null
+      ? `${d.date}: nothing written`
+      : `${d.date}: ${d.value} out of 10`;
 
   return (
-    <svg
-      viewBox={`0 0 ${w} ${h}`}
-      preserveAspectRatio="none"
-      className="mt-4 h-16 w-full"
-      role="img"
-      aria-label="How you have been over this period"
-    >
-      <polyline
-        points={coords}
-        fill="none"
-        stroke={FOREST}
-        strokeWidth={1}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        vectorEffect="non-scaling-stroke"
-        opacity={0.75}
-      />
-    </svg>
+    <div className="mt-5">
+      <div className="flex flex-wrap gap-1.5" role="img" aria-label="Your days in this period">
+        {days.map((d) => {
+          const v = d.value;
+          const filled = v != null;
+          // 1 (heavy) -> strong tint, 10 (light) -> faint tint.
+          const weight = filled ? Math.min(1, Math.max(0.18, (11 - (v as number)) / 11)) : 0;
+          return (
+            <span
+              key={d.date}
+              title={label(d)}
+              className="h-3.5 w-3.5 rounded-[4px]"
+              style={
+                filled
+                  ? { background: FOREST, opacity: 0.25 + weight * 0.7 }
+                  : { border: '1px solid var(--neutral-skeleton)' }
+              }
+            />
+          );
+        })}
+      </div>
+      <div className="mt-2.5 flex items-center gap-3 text-[11px]" style={{ color: MUTED }}>
+        <span>Lighter days</span>
+        <span className="flex items-center gap-1">
+          {[0.25, 0.45, 0.65, 0.85].map((o) => (
+            <span key={o} className="h-2 w-2 rounded-[3px]" style={{ background: FOREST, opacity: o }} />
+          ))}
+        </span>
+        <span>Heavier days</span>
+      </div>
+    </div>
   );
 }
 
 function ChangeRow({ item }: { item: ChangeItem }) {
-  const Icon = item.direction === 'up' ? ArrowUpRight : item.direction === 'down' ? ArrowDownRight : Minus;
-  const color = item.direction === 'flat' ? INK_SOFT : item.good ? 'var(--positive-fg)' : 'var(--negative-fg)';
-  const bg = item.direction === 'flat' ? 'var(--neutral-skeleton)' : item.good ? 'var(--positive-bg)' : 'var(--negative-bg)';
+  const tone =
+    item.direction === 'flat'
+      ? { dot: 'var(--neutral-caption)', word: 'Holding' }
+      : item.good
+        ? { dot: 'var(--positive-fg)', word: 'Easing' }
+        : { dot: 'var(--negative-fg)', word: 'Watch' };
   return (
-    <div className="flex items-start gap-3 py-3" style={{ borderTop: '1px solid var(--neutral-skeleton)' }}>
-      <span className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full" style={{ background: bg }}>
-        <Icon className="h-3.5 w-3.5" style={{ color }} />
-      </span>
-      <p className="text-[13.5px] leading-snug" style={{ color: INK }}>
-        {item.sentence}
-      </p>
+    <div className="flex items-start gap-3 py-3.5" style={{ borderTop: '1px solid var(--neutral-skeleton)' }}>
+      <span className="mt-[7px] h-2 w-2 shrink-0 rounded-full" style={{ background: tone.dot }} />
+      <div className="min-w-0">
+        <p className="text-[14px] leading-snug" style={{ color: INK }}>{item.sentence}</p>
+        <p className="text-[11.5px] mt-0.5" style={{ color: MUTED }}>{tone.word}</p>
+      </div>
     </div>
   );
 }
@@ -106,17 +101,16 @@ export default function Growth() {
 
   const [range, setRange] = useState<StoryRange>('30d');
   const { data, isLoading } = useProgressStory(range);
+  const rangeLabel = RANGES.find((r) => r.value === range)?.label.toLowerCase() ?? '';
 
   return (
     <div className="min-h-screen pb-28 md:pb-0" style={{ background: CREAM, color: INK, fontFamily: "'Outfit', sans-serif" }}>
       <PageHeader title={t('progress.header')} />
 
       <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
-        <div className="w-full max-w-2xl mx-auto space-y-7">
+        <div className="w-full max-w-2xl mx-auto space-y-8">
           <NextSessionPill className="w-full" />
-          <PrivacyNote />
 
-          {/* Range */}
           <div className="flex gap-1.5" role="tablist" aria-label="Time range">
             {RANGES.map((r) => {
               const active = r.value === range;
@@ -150,79 +144,90 @@ export default function Growth() {
             <EmptyProgressState />
           ) : (
             <>
-              {/* 1. How have you been lately */}
-              <Section title="How you've been lately">
-                <div className="rounded-2xl p-6" style={CARD}>
-                  <p className="text-[18px] leading-snug font-medium" style={{ color: INK }}>
-                    {data.summary}
-                  </p>
-                  <QuietLine daily={data.daily} />
-                </div>
-              </Section>
+              {/* The headline: one sentence, in plain words, then the days behind it. */}
+              <section className="rounded-3xl p-6" style={CARD}>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.18em]" style={{ color: MUTED }}>
+                  Last {rangeLabel}
+                </p>
+                <p
+                  className="mt-2 text-[21px] leading-snug"
+                  style={{ color: FOREST_DEEP, fontFamily: "'Cormorant Garamond', serif" }}
+                >
+                  {data.summary}
+                </p>
+                <Rhythm daily={data.daily} />
+              </section>
 
-              {/* 2. What's changing */}
               {data.changes.length > 0 && (
-                <Section title="What's changing">
-                  <div className="rounded-2xl px-5 py-2" style={CARD}>
+                <section>
+                  <h2 className="text-[15px] font-semibold mb-2 px-1" style={{ color: INK }}>
+                    What&rsquo;s changing
+                  </h2>
+                  <div className="rounded-3xl px-5 py-1.5" style={CARD}>
                     {data.changes.map((c) => (
                       <ChangeRow key={c.key} item={c} />
                     ))}
                   </div>
-                  <p className="text-[12px] px-1 leading-snug" style={{ color: MUTED }}>
-                    Compared with your own {RANGES.find((r) => r.value === range)?.label.toLowerCase()} before this.
+                  <p className="text-[12px] px-1 pt-2 leading-snug" style={{ color: MUTED }}>
+                    Compared only with your own {rangeLabel} before this.
                   </p>
-                </Section>
+                </section>
               )}
 
-              {/* 3. What you keep coming back to */}
               {data.themes.length > 0 && (
-                <Section title="What you keep coming back to">
-                  <div className="rounded-2xl p-5 space-y-3" style={CARD}>
-                    {data.themes.map((theme) => (
-                      <div key={theme.theme} className="space-y-1.5">
-                        <div className="flex items-center justify-between text-[13.5px]">
-                          <span style={{ color: INK }}>{formatFeelingTagWithEmoji(theme.theme)}</span>
-                          <span className="text-[11.5px]" style={{ color: MUTED }}>
-                            {theme.count === 1 ? '1 time' : `${theme.count} times`}
-                            {theme.recent > 0 ? ` · ${theme.recent} recently` : ''}
+                <section>
+                  <h2 className="text-[15px] font-semibold mb-2 px-1" style={{ color: INK }}>
+                    What you keep coming back to
+                  </h2>
+                  <div className="rounded-3xl p-5" style={CARD}>
+                    <div className="flex flex-wrap gap-2">
+                      {data.themes.map((theme, i) => (
+                        <span
+                          key={theme.theme}
+                          className="rounded-full px-3.5 py-1.5"
+                          style={{
+                            background: 'hsl(var(--cream))',
+                            border: '1px solid var(--neutral-divider)',
+                            color: i === 0 ? FOREST_DEEP : INK_SOFT,
+                            fontSize: i === 0 ? 15 : i < 3 ? 13.5 : 12.5,
+                            fontWeight: i === 0 ? 600 : 500,
+                          }}
+                        >
+                          {formatFeelingTagWithEmoji(theme.theme)}
+                          <span className="ml-1.5 text-[11px]" style={{ color: MUTED }}>
+                            ×{theme.count}
                           </span>
-                        </div>
-                        <div className="h-1 rounded-full" style={{ background: 'var(--neutral-skeleton)' }}>
-                          <div
-                            className="h-1 rounded-full"
-                            style={{
-                              width: `${Math.max(6, (theme.count / data.themes[0].count) * 100)}%`,
-                              background: FOREST,
-                              opacity: 0.75,
-                            }}
-                          />
-                        </div>
-                      </div>
-                    ))}
+                        </span>
+                      ))}
+                    </div>
+                    <p className="text-[12px] mt-4 leading-snug" style={{ color: MUTED }}>
+                      Drawn from your own words, the tools you opened and what you did afterwards.
+                    </p>
                   </div>
-                </Section>
+                </section>
               )}
 
-              {/* 4. What helps you */}
               {data.helps.length > 0 && (
-                <Section title="What helps you">
-                  <div className="rounded-2xl p-5 space-y-3" style={CARD}>
+                <section>
+                  <h2 className="text-[15px] font-semibold mb-2 px-1" style={{ color: INK }}>
+                    What seems to help
+                  </h2>
+                  <div className="rounded-3xl p-5 space-y-4" style={CARD}>
                     {data.helps.map((h) => (
                       <div key={h.label}>
-                        <p className="text-[13.5px] leading-snug" style={{ color: INK }}>
-                          {h.sentence}
-                        </p>
-                        <p className="text-[11.5px] mt-0.5" style={{ color: MUTED }}>
-                          Noticed {h.occurrences} times. It's an observation, not a rule.
+                        <p className="text-[14px] leading-snug" style={{ color: INK }}>{h.sentence}</p>
+                        <p className="text-[11.5px] mt-1" style={{ color: MUTED }}>
+                          Noticed {h.occurrences} times. Something to notice, not a rule.
                         </p>
                       </div>
                     ))}
                   </div>
-                </Section>
+                </section>
               )}
 
               <MonthInReview />
               <WeeklyFeedbackStrip />
+              <PrivacyNote />
             </>
           )}
         </div>

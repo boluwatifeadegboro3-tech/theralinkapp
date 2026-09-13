@@ -118,6 +118,9 @@ export default function CheckInFlow() {
   const [loadingAlternatives, setLoadingAlternatives] = useState(false);
   const [existingRowId, setExistingRowId] = useState<string | null>(entryId);
   const [sleepLoggedToday, setSleepLoggedToday] = useState(false);
+  // Once the sleep question is on screen it stays on screen. Deciding this
+  // from `sleep === null` made the question vanish the moment it was answered.
+  const [askSleep, setAskSleep] = useState(false);
   const [saving, setSaving] = useState(false);
 
   // Continue today's entry rather than silently creating a second row.
@@ -143,6 +146,13 @@ export default function CheckInFlow() {
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id, resumeId, entryId]);
+
+  // Decided once, when the quick questions first appear.
+  useEffect(() => {
+    if (phase !== 'scale') return;
+    setAskSleep((prev) => prev || (sleep === null && !sleepLoggedToday));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase]);
 
   // --- Result state -------------------------------------------------------
   const [reflection, setReflection] = useState<string>('');
@@ -202,11 +212,36 @@ export default function CheckInFlow() {
   }, [t, wellbeing, allMoods, stress, energy, sleep, aiThemes]);
 
   // --- Conversation -------------------------------------------------------
+  // How many answers have been given, read inside async callbacks so a slow
+  // AI reply can never overwrite a question the person has already answered.
+  const turnsLenRef = useRef(0);
+  useEffect(() => { turnsLenRef.current = turns.length; }, [turns.length]);
+
   const askThera = useCallback(async (
     history: Turn[],
     opts?: { finish?: boolean },
   ): Promise<void> => {
+    const forIndex = history.length;
     setThinking(true);
+
+    // Nobody should sit looking at "One moment…". A sensible question goes up
+    // straight away (instantly for the opener, after a short wait later on),
+    // and the AI one quietly replaces it if it still arrives in time.
+    let showedFallback = false;
+    const showFallback = () => {
+      if (opts?.finish) return;
+      const q = forIndex === 0
+        ? openingQuestionFor(t, lifeContext, band)
+        : FALLBACK_QUESTIONS[forIndex - 1];
+      if (!q) return;
+      showedFallback = true;
+      setCurrentQuestion(q);
+      setSuggestions([]);
+      setThinking(false);
+    };
+    const timer = window.setTimeout(showFallback, forIndex === 0 ? 0 : 2200);
+    const stillOnThisQuestion = () => turnsLenRef.current === forIndex;
+
     try {
       const { data, error } = await supabase.functions.invoke('converse-checkin', {
         body: { turns: history, time_band: band, finish: opts?.finish === true },
@@ -224,14 +259,21 @@ export default function CheckInFlow() {
 
       if (d.done) {
         if (d.summary) setAiSummary(cleanAiText(String(d.summary)));
-        setSuggestions([]);
-        setPhase('scale');
+        if (opts?.finish || stillOnThisQuestion()) {
+          setSuggestions([]);
+          setPhase('scale');
+        }
         return;
       }
-      setCurrentQuestion(String(d.question));
-      setSuggestions(Array.isArray(d.suggestions) ? d.suggestions : []);
+      // Only swap the question in if they have not already answered the one
+      // showing — otherwise this is a late reply to a question now behind us.
+      if (stillOnThisQuestion()) {
+        setCurrentQuestion(String(d.question));
+        setSuggestions(Array.isArray(d.suggestions) ? d.suggestions : []);
+      }
     } catch {
       // Deterministic fallback so the check-in never dead-ends.
+      if (showedFallback) return;
       if (opts?.finish || history.length >= FALLBACK_QUESTIONS.length + 1) {
         setSuggestions([]);
         setPhase('scale');
@@ -247,6 +289,7 @@ export default function CheckInFlow() {
       setCurrentQuestion(next);
       setSuggestions([]);
     } finally {
+      window.clearTimeout(timer);
       setThinking(false);
     }
   }, [band, lifeContext, t]);
@@ -758,7 +801,7 @@ export default function CheckInFlow() {
                   setSleep={setSleep}
                   stress={stress}
                   setStress={setStress}
-                  askSleep={sleep === null && !sleepLoggedToday}
+                  askSleep={askSleep}
                   onContinue={() => void finishAndSave()}
                 />
               )}
