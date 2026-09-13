@@ -10,7 +10,6 @@ type Prefs = {
   push_session_request: boolean;
   push_new_connection: boolean;
   push_messages: boolean;
-  push_pre_session_digest: boolean;
   push_system_updates: boolean;
   email_client_requests: boolean;
   email_client_messages: boolean;
@@ -20,7 +19,6 @@ const DEFAULTS: Prefs = {
   push_session_request: true,
   push_new_connection: true,
   push_messages: true,
-  push_pre_session_digest: true,
   push_system_updates: true,
   email_client_requests: true,
   email_client_messages: true,
@@ -30,7 +28,6 @@ const ROWS: { key: keyof Prefs; label: string; desc: string }[] = [
   // Session requests live in the Requests inbox (with its own badge), not here.
   { key: 'push_new_connection', label: 'Client activity', desc: 'Invitation accepted/declined, new connections.' },
   { key: 'push_messages', label: 'Messages', desc: 'Between-session messages from active clients.' },
-  { key: 'push_pre_session_digest', label: 'Pre-session digest', desc: 'Hourly summary of clients you have a session with soon.' },
   { key: 'push_system_updates', label: 'System updates', desc: 'Product changes, policy updates, maintenance notices.' },
 ];
 
@@ -49,7 +46,7 @@ export function TherapistNotificationPreferencesCard() {
     if (!user) return;
     supabase
       .from('notification_preferences')
-      .select('push_session_request, push_new_connection, push_messages, push_pre_session_digest, push_system_updates, email_client_requests, email_client_messages')
+      .select('push_session_request, push_new_connection, push_messages, push_system_updates, email_client_requests, email_client_messages')
       .eq('user_id', user.id)
       .maybeSingle()
       .then(({ data }) => {

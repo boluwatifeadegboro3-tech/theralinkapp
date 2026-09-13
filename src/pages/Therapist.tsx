@@ -767,7 +767,13 @@ export default function Therapist() {
         return <TherapistRequestsView />;
 
       case 'sessions':
-        return <TherapistSessionsView activeClients={activeClients} onNavigate={setActiveView} />;
+        return (
+          <TherapistSessionsView
+            activeClients={activeClients}
+            onNavigate={setActiveView}
+            onOpenSessionNotes={(clientId) => { setWorkspaceClientId(clientId); setActiveView('workspace'); }}
+          />
+        );
       case 'messages':
         return <TherapistMessagesView activeClients={activeClients} />;
 
