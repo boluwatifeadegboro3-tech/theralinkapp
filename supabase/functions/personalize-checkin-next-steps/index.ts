@@ -130,6 +130,8 @@ Rules for ADDED Theralink steps:
 - Such a step has: "id": "app_<key>", "catalog_key": the key copied exactly, "when": "Right now" | "Today" | "Tonight" | "When you are ready", plus your own "title" and "detail". Never write your own route.
 - Only offer a "track" kind for something the person keeps returning to, never as a fix for this moment. Prefer short kinds when they are in distress right now.
 ${isAlternativeRound ? `- The user already tried these step ids and feels the same or worse: ${excludeIds.join(", ")}. Do NOT return any of them. Generate 3-5 FRESH, meaningfully different ideas (mix real-life, catalogue and in-app). Always include one in-app step with id "talk_to_thera", tool "thera", route "/thera", cta "Open Thera", when "When you are ready".` : ""}
+- "theme" may be rewritten in under 6 words.
+- Return strictly valid JSON, no markdown, no commentary.`;
 
 
     const userPayload = {
