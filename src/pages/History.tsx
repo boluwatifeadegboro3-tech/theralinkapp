@@ -94,6 +94,7 @@ export default function History() {
       : 'all';
 
   const [filter, setFilter] = useState<Filter>(initialFilter);
+  const [query, setQuery] = useState('');
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
   const [visibleCount, setVisibleCount] = useState(INITIAL_PAGE);
