@@ -156,9 +156,14 @@ export default function History() {
   };
 
   const filtered = useMemo(() => {
-    if (filter === 'all') return rows;
-    return rows.filter((r) => categoryFor(r) === filter);
-  }, [rows, filter]);
+    const byType = filter === 'all' ? rows : rows.filter((r) => categoryFor(r) === filter);
+    const q = query.trim().toLowerCase();
+    if (!q) return byType;
+    return byType.filter((r) =>
+      [r.title, r.reflection_text, r.one_sentence, r.opening_answer, r.opening_question, r.reflection]
+        .some((v) => typeof v === 'string' && v.toLowerCase().includes(q)),
+    );
+  }, [rows, filter, query]);
 
   const visible = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
   const grouped = useMemo(() => groupByBucket(visible), [visible]);
