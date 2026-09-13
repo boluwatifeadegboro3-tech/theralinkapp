@@ -249,14 +249,21 @@ export default function CheckInFlow() {
 
       if (d.done) {
         if (d.summary) setAiSummary(cleanAiText(String(d.summary)));
-        setSuggestions([]);
-        setPhase('scale');
+        if (opts?.finish || stillOnThisQuestion()) {
+          setSuggestions([]);
+          setPhase('scale');
+        }
         return;
       }
-      setCurrentQuestion(String(d.question));
-      setSuggestions(Array.isArray(d.suggestions) ? d.suggestions : []);
+      // Only swap the question in if they have not already answered the one
+      // showing — otherwise this is a late reply to a question now behind us.
+      if (stillOnThisQuestion()) {
+        setCurrentQuestion(String(d.question));
+        setSuggestions(Array.isArray(d.suggestions) ? d.suggestions : []);
+      }
     } catch {
       // Deterministic fallback so the check-in never dead-ends.
+      if (showedFallback) return;
       if (opts?.finish || history.length >= FALLBACK_QUESTIONS.length + 1) {
         setSuggestions([]);
         setPhase('scale');
@@ -272,6 +279,7 @@ export default function CheckInFlow() {
       setCurrentQuestion(next);
       setSuggestions([]);
     } finally {
+      window.clearTimeout(timer);
       setThinking(false);
     }
   }, [band, lifeContext, t]);
