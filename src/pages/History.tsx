@@ -10,6 +10,8 @@ import { useSmartBack } from '@/hooks/useSmartBack';
 import { type JournalEntryRow } from '@/components/journal';
 import { JournalCard } from '@/components/history/JournalCard';
 import { CheckinCard } from '@/components/history/CheckinCard';
+import { RitualCard } from '@/components/history/RitualCard';
+import { ReflectionCard } from '@/components/history/ReflectionCard';
 
 interface Row extends JournalEntryRow {
   entry_type: 'journal' | 'check_in';
@@ -172,7 +174,6 @@ export default function History() {
   // there may be further-back rows in the database that still match it.
   const hasMore = filtered.length > visibleCount || hasMoreInDb;
 
-  const isCheckinRow = (r: Row) => r.entry_type !== 'journal';
 
   if (authLoading) {
     return <div className="route-frame" style={{ background: CREAM }} aria-hidden />;
@@ -386,11 +387,17 @@ export default function History() {
                       key={r.id}
                       style={{ animation: `hFade 0.2s ease ${(gi * 0.05) + (i * 0.02)}s both` }}
                     >
-                      {isCheckinRow(r) ? (
-                        <CheckinCard entry={r} onOpen={() => navigate(`/journal/entry/${r.id}`)} />
-                      ) : (
-                        <JournalCard entry={r} onOpen={() => navigate(`/journal/entry/${r.id}`)} />
-                      )}
+                      {(() => {
+                        const open = () => navigate(`/journal/entry/${r.id}`);
+                        // Each kind of entry reads as itself, not as one card
+                        // with a different label on top.
+                        switch (categoryFor(r)) {
+                          case 'journal': return <JournalCard entry={r} onOpen={open} />;
+                          case 'ritual': return <RitualCard entry={r} onOpen={open} />;
+                          case 'reflections': return <ReflectionCard entry={r} onOpen={open} />;
+                          default: return <CheckinCard entry={r} onOpen={open} />;
+                        }
+                      })()}
                     </li>
                   ))}
                 </ul>

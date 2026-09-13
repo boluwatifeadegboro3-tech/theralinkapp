@@ -93,7 +93,17 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
 
 
 
+  // A pending debounce must never be lost by leaving the screen.
+  const pendingRef = useRef<{ next: Set<string>; customs: string[] } | null>(null);
+  useEffect(() => () => {
+    if (saveTimer.current) {
+      window.clearTimeout(saveTimer.current);
+      if (pendingRef.current) void persist(pendingRef.current.next, pendingRef.current.customs);
+    }
+  }, [persist]);
+
   const scheduleSave = useCallback((next: Set<string>, customs: string[]) => {
+    pendingRef.current = { next, customs };
     if (saveTimer.current) window.clearTimeout(saveTimer.current);
     saveTimer.current = window.setTimeout(() => persist(next, customs), 400);
   }, [persist]);
@@ -265,7 +275,11 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
           <div className="max-w-2xl mx-auto">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs text-primary font-medium">
-                {totalCount} selected {saving && <Loader2 className="inline h-3 w-3 animate-spin ml-1" />}
+                {totalCount} selected ·{' '}
+                <span className="text-muted-foreground font-normal">
+                  {saving ? 'Saving…' : 'Saved automatically'}
+                </span>
+                {saving && <Loader2 className="inline h-3 w-3 animate-spin ml-1" />}
               </span>
               <button
                 type="button"
@@ -275,9 +289,15 @@ export default function FocusAreas({ mode = 'settings', onComplete }: FocusAreas
                 I'd rather not say right now
               </button>
             </div>
-            <Button onClick={handleDone} className="w-full" size="lg">
-              {mode === 'onboarding' ? 'Continue' : 'Save changes'}
-            </Button>
+            {mode === 'onboarding' ? (
+              <Button onClick={handleDone} className="w-full" size="lg">
+                Continue
+              </Button>
+            ) : (
+              <Button onClick={handleDone} variant="outline" className="w-full" size="lg">
+                Done
+              </Button>
+            )}
           </div>
         </div>
       )}

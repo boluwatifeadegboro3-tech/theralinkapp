@@ -52,7 +52,7 @@ function eyebrow(e: Entry): string {
   if (isEvening(e)) return 'EVENING RITUAL';
   if (mode === 'reflect') return 'REFLECT';
   if (mode === 'dump') return 'JOURNAL';
-  return 'MOOD CHECK IN';
+  return 'CHECK-IN';
 }
 
 function fmtCorner(iso: string): string {

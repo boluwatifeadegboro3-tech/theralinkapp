@@ -255,12 +255,14 @@ export function PickRow({ label, options, value, onChange }: {
               type="button"
               onClick={() => onChange(v)}
               aria-pressed={active}
-              className="rounded-xl px-1 py-3 text-[12px] transition-colors"
+              className="rounded-xl px-0.5 py-3 text-[12px] leading-tight transition-colors hyphens-none break-words"
               style={{
                 background: active ? FOREST : 'transparent',
                 color: active ? WHITE : INK_SOFT,
                 border: `1px solid ${active ? FOREST : CREAM_DEEP}`,
                 fontWeight: active ? 600 : 400,
+                wordBreak: 'keep-all',
+                overflowWrap: 'break-word',
               }}
             >
               {opt}

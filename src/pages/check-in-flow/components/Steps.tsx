@@ -242,7 +242,12 @@ export function StepVitals({ wellbeing, setWellbeing, energy, setEnergy, sleep, 
           />
         )}
       </div>
-      <ContinueButton onClick={onContinue} />
+      {wellbeing === null && (
+        <p className="mt-6 text-center text-[12.5px]" style={{ color: INK_SOFT }}>
+          {t('checkInFlow.vitals.needOverall', 'Pick how you are doing to carry on.')}
+        </p>
+      )}
+      <ContinueButton onClick={onContinue} disabled={wellbeing === null} />
     </div>
   );
 }
