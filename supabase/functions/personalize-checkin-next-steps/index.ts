@@ -6,6 +6,13 @@
 
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import {
+  THERALINK_DESTINATIONS,
+  DESTINATIONS_BY_KEY,
+  catalogueForPrompt,
+  isKnownRoute,
+} from "../_shared/theralinkDestinations.ts";
+
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
