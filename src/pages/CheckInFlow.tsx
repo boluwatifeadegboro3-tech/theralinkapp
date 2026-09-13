@@ -135,6 +135,9 @@ export default function CheckInFlow() {
   // never remove the step the person is standing on (the old "quick ones" hang).
   const [flowPath, setFlowPath] = useState<StepIdx[] | null>(null);
   const [existingRowId, setExistingRowId] = useState<string | null>(entryId);
+  // Sleep is only worth asking about once a day — if today's earlier entry
+  // already recorded it, the question drops out of the flow.
+  const [sleepLoggedToday, setSleepLoggedToday] = useState(false);
 
   // No explicit resume/entry link, but a check-in already exists for today
   // (e.g. a quick check-in logged earlier, or the user simply came back to
@@ -149,14 +152,16 @@ export default function CheckInFlow() {
       start.setHours(0, 0, 0, 0);
       const { data } = await supabase
         .from('check_ins')
-        .select('id')
+        .select('id, sleep_quality_int')
         .eq('user_id', user.id)
         .eq('entry_type', 'check_in')
         .gte('created_at', start.toISOString())
         .order('created_at', { ascending: false })
         .limit(1)
         .maybeSingle();
-      if (!cancelled && data?.id) setExistingRowId(data.id);
+      if (cancelled || !data?.id) return;
+      setExistingRowId(data.id);
+      if (data.sleep_quality_int != null) setSleepLoggedToday(true);
     })();
     return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
