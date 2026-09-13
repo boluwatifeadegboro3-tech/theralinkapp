@@ -16,6 +16,7 @@ import { AchievementUnlockModal } from '@/components/achievements';
 import { useTranslation } from 'react-i18next';
 import { LensToggle, useLensToggle } from '@/components/common/LensToggle';
 import { NextStepFooter } from '@/components/layout/NextStepFooter';
+import { ToolkitFinder } from '@/components/toolkit/ToolkitFinder';
 
 // Skill category → focus-area groups it best supports
 const SKILL_CATEGORY_TO_GROUPS: Record<string, string[]> = {
@@ -133,6 +134,7 @@ export default function SkillLibrary() {
       </header>
 
       <main className="max-w-4xl mx-auto px-4 py-6 pb-24 md:pb-8">
+        <ToolkitFinder />
         {/* Title */}
         <div className="mb-6 flex items-start justify-between gap-3">
           <div>

@@ -27,7 +27,7 @@ export function ToolkitFinder({ onExplore }: { onExplore?: () => void }) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
-  const [mode, setMode] = useState<'choose' | 'find' | 'results'>('choose');
+  const [mode, setMode] = useState<'choose' | 'find' | 'results' | 'explore'>('choose');
   const [need, setNeed] = useState('');
   const [saved, setSaved] = useState<string[]>([]);
 
@@ -60,10 +60,12 @@ export function ToolkitFinder({ onExplore }: { onExplore?: () => void }) {
       <h2 id="toolkit-start" className="mt-1 font-display text-2xl">What would be useful right now?</h2>
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <Button variant="outline" className="h-auto justify-start gap-3 p-4 text-left" onClick={() => setMode('find')}><Sparkles className="h-5 w-5 text-primary" /><span><strong className="block">Help me find something</strong><span className="text-xs font-normal text-muted-foreground">Describe what is happening</span></span></Button>
-        <Button variant="outline" className="h-auto justify-start gap-3 p-4 text-left" onClick={() => { setMode('find'); onExplore?.(); }}><Compass className="h-5 w-5 text-primary" /><span><strong className="block">Explore everything</strong><span className="text-xs font-normal text-muted-foreground">Browse without answering</span></span></Button>
+        <Button variant="outline" className="h-auto justify-start gap-3 p-4 text-left" onClick={() => { setMode('explore'); onExplore?.(); }}><Compass className="h-5 w-5 text-primary" /><span><strong className="block">Explore everything</strong><span className="text-xs font-normal text-muted-foreground">Browse without answering</span></span></Button>
       </div>
     </section>
   );
+
+  if (mode === 'explore') return null;
 
   return (
     <section className="mb-7 border-b border-border pb-7" aria-labelledby="toolkit-find">
