@@ -1,6 +1,6 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion, type Transition } from 'framer-motion';
 import {
   X, ChevronRight, ChevronLeft, CheckCircle2, Home, Users, Flag, UserPlus, Inbox,
   Calendar, Clock, FileText, ClipboardCheck, ClipboardList, MessageCircle, BarChart3,
@@ -16,6 +16,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 import { OVERLAY_PRIORITY, useOverlaySlot } from '@/lib/overlayQueue';
+import { useSpotlightTarget, type SpotlightRect } from './TourSpotlight';
 
 const CLIENT_KEY = 'theralink_tour_client_seen';
 const THERAPIST_KEY = 'theralink_tour_therapist_seen';
@@ -96,7 +97,7 @@ export function AppTour() {
             </ul>
           ),
           cta: tt('next'),
-          spotlight: 'therapist-invite',
+          spotlight: 'therapist-clients',
           action: { label: tt('addingClients.actionLabel'), onClick: () => navigate('/therapist?tab=clients') },
         },
         {
@@ -104,12 +105,14 @@ export function AppTour() {
           title: tt('requests.title'),
           body: tt('requests.body'),
           cta: tt('next'),
+          spotlight: 'therapist-requests',
         },
         {
           icon: Calendar,
           title: tt('sessions.title'),
           body: tt('sessions.body'),
           cta: tt('next'),
+          spotlight: 'therapist-sessions',
         },
         {
           icon: Clock,
@@ -134,12 +137,14 @@ export function AppTour() {
           title: tt('messaging.title'),
           body: tt('messaging.body'),
           cta: tt('next'),
+          spotlight: 'therapist-messages',
         },
         {
           icon: BarChart3,
           title: tt('insights.title'),
           body: tt('insights.body'),
           cta: tt('next'),
+          spotlight: 'therapist-insights',
         },
         {
           icon: CalendarClock,
@@ -167,12 +172,14 @@ export function AppTour() {
           title: tt('billing.title'),
           body: tt('billing.body'),
           cta: tt('next'),
+          spotlight: 'therapist-billing',
         },
         {
           icon: Settings,
           title: tt('settingsNotifications.title'),
           body: tt('settingsNotifications.body'),
           cta: tt('next'),
+          spotlight: 'therapist-settings',
         },
         {
           icon: CheckCircle2,
@@ -203,6 +210,7 @@ export function AppTour() {
         title: ct('quickCheckIn.title'),
         body: ct('quickCheckIn.body'),
         cta: ct('next'),
+        spotlight: 'checkin-quick',
       },
       {
         icon: ClipboardList,
@@ -215,12 +223,14 @@ export function AppTour() {
         title: ct('todaysFocus.title'),
         body: ct('todaysFocus.body'),
         cta: ct('next'),
+        spotlight: 'focus-today',
       },
       {
         icon: Zap,
         title: ct('rightNow.title'),
         body: ct('rightNow.body'),
         cta: ct('next'),
+        spotlight: 'right-now',
       },
       {
         icon: MessageCircle,
@@ -311,6 +321,7 @@ export function AppTour() {
         title: ct('settings.title'),
         body: ct('settings.body'),
         cta: ct('next'),
+        spotlight: 'nav-profile',
         action: { label: ct('settings.actionLabel'), onClick: () => navigate('/settings') },
       },
       {
@@ -406,127 +417,282 @@ export function AppTour() {
   };
   const back = () => setStep((s) => Math.max(0, s - 1));
 
+  // Only found once the real element it names is actually on screen — a
+  // step whose feature lives on a page the person isn't currently viewing
+  // falls back to the plain centered card below, same as before this pass.
+  const targetRect = useSpotlightTarget(current?.spotlight, canShow);
+  const reduceMotion = useReducedMotion();
+  const springTransition: Transition = reduceMotion
+    ? { duration: 0 }
+    : { type: 'spring', stiffness: 300, damping: 30 };
+
+  if (!current) return null;
 
   return (
     <AnimatePresence>
       {canShow && (
-        <>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-[60]"
-            onClick={dismiss}
-          />
-          <motion.div
-            initial={{ opacity: 0, scale: 0.94, y: 24 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.94, y: 24 }}
-            transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-            className="fixed inset-0 z-[61] flex items-center justify-center p-4 pointer-events-none"
-            style={{
-              paddingLeft: 'max(1rem, env(safe-area-inset-left))',
-              paddingRight: 'max(1rem, env(safe-area-inset-right))',
-              paddingTop: 'max(1rem, env(safe-area-inset-top))',
-              paddingBottom: 'max(1rem, env(safe-area-inset-bottom))',
-            }}
+        targetRect ? (
+          <SpotlightStep
+            key="spotlight"
+            rect={targetRect}
+            springTransition={springTransition}
+            onDismiss={dismiss}
           >
-            <div className="bg-card border border-border rounded-2xl shadow-2xl w-full max-w-sm mx-auto pointer-events-auto overflow-hidden">
-              <div className="px-5 pt-5 pb-0">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-[11.5px] font-medium text-muted-foreground">
-                    {t('appTour.chrome.stepOf', { current: step + 1, total: steps.length })}
-                  </span>
-                  <button
-                    onClick={dismiss}
-                    className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-md"
-                    aria-label={t('appTour.chrome.closeTour')}
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                </div>
-                <div className="mt-2 h-1.5 w-full rounded-full bg-muted overflow-hidden">
-                  <div
-                    className={cn('h-full rounded-full bg-primary transition-all duration-300')}
-                    style={{ width: `${((step + 1) / steps.length) * 100}%` }}
-                  />
-                </div>
-              </div>
-              <div className="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={step}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    transition={{ duration: 0.18 }}
-                    className="space-y-4"
-                  >
-                    {current.showLogo ? (
-                      <img
-                        src={theralinkLogo}
-                        alt="TheraLink"
-                        width={72}
-                        height={72}
-                        className="w-16 h-16 object-contain mx-auto"
-                      />
-                    ) : (
-                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
-                        {current.icon ? (
-                          <current.icon className="w-6 h-6 text-primary" strokeWidth={1.7} />
-                        ) : (
-                          <span className="block w-5 h-1 rounded-full bg-primary" />
-                        )}
-                      </div>
-                    )}
-                    <div className="text-center space-y-2">
-                      <h2 className="text-lg font-bold text-foreground leading-snug">{current.title}</h2>
-                      {typeof current.body === 'string' ? (
-                        <p className="text-sm text-muted-foreground leading-relaxed">{current.body}</p>
-                      ) : (
-                        current.body
-                      )}
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
-                {current.action && (
-                  <Button
-                    className="w-full gap-2"
-                    onClick={() => { current.action!.onClick(); dismiss(); }}
-                  >
-                    {current.action.label}
-                    <ChevronRight className="w-4 h-4" />
-                  </Button>
-                )}
-                <div className="flex items-center gap-2">
-                  {step > 0 && (
-                    <Button variant="outline" size="icon" onClick={back} aria-label={t('appTour.chrome.previousStep')}>
-                      <ChevronLeft className="w-4 h-4" />
-                    </Button>
-                  )}
-                  <Button
-                    className="flex-1 gap-2"
-                    variant={isLast ? 'hero' : current.action ? 'outline' : 'default'}
-                    onClick={next}
-                  >
-                    {current.action ? t('appTour.chrome.continueTour') : current.cta}
-                    {isLast ? <CheckCircle2 className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-                  </Button>
-                </div>
-
-                {!isLast && (
-                  <button
-                    onClick={dismiss}
-                    className="w-full text-xs text-muted-foreground hover:text-foreground transition-colors py-1"
-                  >
-                    {t('appTour.chrome.skipTour')}
-                  </button>
-                )}
-              </div>
-            </div>
-          </motion.div>
-        </>
+            <TourCardBody
+              t={t}
+              step={step}
+              totalSteps={steps.length}
+              current={current}
+              isLast={isLast}
+              onNext={next}
+              onBack={back}
+              onDismiss={dismiss}
+            />
+          </SpotlightStep>
+        ) : (
+          <CenteredStep key="centered" onDismiss={dismiss}>
+            <TourCardBody
+              t={t}
+              step={step}
+              totalSteps={steps.length}
+              current={current}
+              isLast={isLast}
+              onNext={next}
+              onBack={back}
+              onDismiss={dismiss}
+            />
+          </CenteredStep>
+        )
       )}
     </AnimatePresence>
+  );
+}
+
+/** Plain centered card + full dim backdrop — for steps with no on-screen anchor. */
+function CenteredStep({ children, onDismiss }: { children: ReactNode; onDismiss: () => void }) {
+  return (
+    <>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 bg-black/55 backdrop-blur-[2px] z-[60]"
+        onClick={onDismiss}
+      />
+      <motion.div
+        initial={{ opacity: 0, scale: 0.94, y: 24 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.94, y: 24 }}
+        transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+        className="fixed inset-0 z-[61] flex items-center justify-center p-4 pointer-events-none"
+        style={{
+          paddingLeft: 'max(1rem, env(safe-area-inset-left))',
+          paddingRight: 'max(1rem, env(safe-area-inset-right))',
+          paddingTop: 'max(1rem, env(safe-area-inset-top))',
+          paddingBottom: 'max(1rem, env(safe-area-inset-bottom))',
+        }}
+      >
+        <div className="bg-card border border-border rounded-2xl shadow-2xl w-full max-w-sm mx-auto pointer-events-auto overflow-hidden">
+          {children}
+        </div>
+      </motion.div>
+    </>
+  );
+}
+
+const SPOTLIGHT_PAD = 8;
+const CARD_GAP = 16;
+const CARD_WIDTH = 340;
+
+/**
+ * Highlights the real element the current step points at: a transparent
+ * "hole" (via an oversized box-shadow, no SVG mask needed) that dims
+ * everything else, a soft glowing ring around it, and the card positioned
+ * just above or below it — whichever side has room — instead of dead
+ * center. The highlight animates smoothly from wherever the previous step
+ * pointed to, following scroll/resize live via `rect`.
+ */
+function SpotlightStep({
+  rect, springTransition, onDismiss, children,
+}: {
+  rect: SpotlightRect;
+  springTransition: Transition;
+  onDismiss: () => void;
+  children: ReactNode;
+}) {
+  const viewportH = typeof window !== 'undefined' ? window.innerHeight : 800;
+  const viewportW = typeof window !== 'undefined' ? window.innerWidth : 400;
+  const placeBelow = rect.top < viewportH * 0.55;
+  const cardWidth = Math.min(CARD_WIDTH, viewportW - 32);
+  const left = Math.min(
+    Math.max(rect.left + rect.width / 2 - cardWidth / 2, 16),
+    viewportW - cardWidth - 16,
+  );
+  // Always animate the same {top, left} pair (never switch to a `bottom`
+  // key) so framer-motion has a stable "from" value to spring between
+  // steps; the "above" placement is achieved with a transform flip instead,
+  // which needs no advance knowledge of the card's rendered height.
+  const top = placeBelow ? rect.top + rect.height + SPOTLIGHT_PAD + CARD_GAP : rect.top - SPOTLIGHT_PAD - CARD_GAP;
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-label="Close tour"
+        onClick={onDismiss}
+        className="fixed inset-0 z-[60] cursor-default bg-transparent"
+      />
+      <motion.div
+        className="fixed z-[61] rounded-2xl pointer-events-none"
+        style={{ boxShadow: '0 0 0 9999px rgba(10, 20, 16, 0.62)' }}
+        initial={{ opacity: 0 }}
+        animate={{
+          opacity: 1,
+          top: rect.top - SPOTLIGHT_PAD,
+          left: rect.left - SPOTLIGHT_PAD,
+          width: rect.width + SPOTLIGHT_PAD * 2,
+          height: rect.height + SPOTLIGHT_PAD * 2,
+        }}
+        exit={{ opacity: 0 }}
+        transition={springTransition}
+      />
+      <motion.div
+        className="fixed z-[62] rounded-2xl pointer-events-none"
+        style={{ border: '2px solid hsl(var(--sage))', boxShadow: '0 0 0 5px rgba(122,169,150,0.22)' }}
+        initial={{ opacity: 0 }}
+        animate={{
+          opacity: 1,
+          top: rect.top - SPOTLIGHT_PAD,
+          left: rect.left - SPOTLIGHT_PAD,
+          width: rect.width + SPOTLIGHT_PAD * 2,
+          height: rect.height + SPOTLIGHT_PAD * 2,
+        }}
+        exit={{ opacity: 0 }}
+        transition={springTransition}
+      />
+      <motion.div
+        className="fixed z-[63] pointer-events-auto"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1, top, left, y: placeBelow ? '0%' : '-100%' }}
+        exit={{ opacity: 0 }}
+        transition={springTransition}
+        style={{ width: cardWidth }}
+      >
+        <div className="bg-card border border-border rounded-2xl shadow-2xl overflow-hidden">
+          {children}
+        </div>
+      </motion.div>
+    </>
+  );
+}
+
+interface TourCardBodyProps {
+  t: (key: string, opts?: Record<string, unknown>) => string;
+  step: number;
+  totalSteps: number;
+  current: Step;
+  isLast: boolean;
+  onNext: () => void;
+  onBack: () => void;
+  onDismiss: () => void;
+}
+
+/** Progress header + icon/title/body + actions — identical whether the step
+ * renders as a spotlight tooltip or a plain centered card. */
+function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, onDismiss }: TourCardBodyProps) {
+  return (
+    <>
+      <div className="px-5 pt-5 pb-0">
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-[11.5px] font-medium text-muted-foreground">
+            {t('appTour.chrome.stepOf', { current: step + 1, total: totalSteps })}
+          </span>
+          <button
+            onClick={onDismiss}
+            className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-md"
+            aria-label={t('appTour.chrome.closeTour')}
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+        <div className="mt-2 h-1.5 w-full rounded-full bg-muted overflow-hidden">
+          <div
+            className={cn('h-full rounded-full bg-primary transition-all duration-300')}
+            style={{ width: `${((step + 1) / totalSteps) * 100}%` }}
+          />
+        </div>
+      </div>
+      <div className="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={step}
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -20 }}
+            transition={{ duration: 0.18 }}
+            className="space-y-4"
+          >
+            {current.showLogo ? (
+              <img
+                src={theralinkLogo}
+                alt="TheraLink"
+                width={72}
+                height={72}
+                className="w-16 h-16 object-contain mx-auto"
+              />
+            ) : (
+              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+                {current.icon ? (
+                  <current.icon className="w-6 h-6 text-primary" strokeWidth={1.7} />
+                ) : (
+                  <span className="block w-5 h-1 rounded-full bg-primary" />
+                )}
+              </div>
+            )}
+            <div className="text-center space-y-2">
+              <h2 className="text-lg font-bold text-foreground leading-snug">{current.title}</h2>
+              {typeof current.body === 'string' ? (
+                <p className="text-sm text-muted-foreground leading-relaxed">{current.body}</p>
+              ) : (
+                current.body
+              )}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+        {current.action && (
+          <Button
+            className="w-full gap-2"
+            onClick={() => { current.action!.onClick(); onDismiss(); }}
+          >
+            {current.action.label}
+            <ChevronRight className="w-4 h-4" />
+          </Button>
+        )}
+        <div className="flex items-center gap-2">
+          {step > 0 && (
+            <Button variant="outline" size="icon" onClick={onBack} aria-label={t('appTour.chrome.previousStep')}>
+              <ChevronLeft className="w-4 h-4" />
+            </Button>
+          )}
+          <Button
+            className="flex-1 gap-2"
+            variant={isLast ? 'hero' : current.action ? 'outline' : 'default'}
+            onClick={onNext}
+          >
+            {current.action ? t('appTour.chrome.continueTour') : current.cta}
+            {isLast ? <CheckCircle2 className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+          </Button>
+        </div>
+
+        {!isLast && (
+          <button
+            onClick={onDismiss}
+            className="w-full text-xs text-muted-foreground hover:text-foreground transition-colors py-1"
+          >
+            {t('appTour.chrome.skipTour')}
+          </button>
+        )}
+      </div>
+    </>
   );
 }

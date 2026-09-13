@@ -255,6 +255,21 @@
     background-color: hsl(var(--cream));
   }
 
+  /* Suspense fallback for a lazy route whose chunk isn't warm yet. Starts
+     invisible and fades in only after a short delay, so a fast/cached
+     navigation never shows it at all and a genuinely slow one eases in
+     instead of popping onto the screen as a blank frame. */
+  .tl-page-loader {
+    opacity: 0;
+    animation: tl-page-loader-in 220ms ease-out 150ms forwards;
+  }
+  @keyframes tl-page-loader-in {
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tl-page-loader { animation: none; opacity: 1; }
+  }
+
   /* Immediate tap feedback for primary tappable surfaces. */
   .tap {
     transition: transform 60ms ease-out;
