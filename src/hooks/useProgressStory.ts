@@ -83,7 +83,10 @@ const TOOL_TYPE_THEME: Record<string, string> = {
 function toolLabel(toolType: string, entry: any): string {
   const explicit = entry?.step_title ?? entry?.title ?? entry?.name;
   if (typeof explicit === 'string' && explicit.trim() && explicit.length < 60) return explicit.trim();
-  return toolType.replace(/[_-]+/g, ' ').trim();
+  const words = toolType.replace(/[_-]+/g, ' ').trim();
+  // moment_numb -> "the numb moment", so the sentence reads naturally.
+  if (toolType.startsWith('moment_')) return `the ${words.replace(/^moment /, '')} moment`;
+  return words;
 }
 
 function localDate(d: Date) {
