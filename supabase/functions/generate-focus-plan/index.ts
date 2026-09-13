@@ -703,9 +703,13 @@ Theralink candidates: ${JSON.stringify(args.candidates)}`;
       if (!title || !body) continue;
       const id = typeof raw?.action_id === "string" && byId.has(raw.action_id) ? raw.action_id : null;
       const known = id ? byId.get(id)! : null;
-      const route = typeof raw?.route === "string" && raw.route.startsWith("/")
-        ? raw.route
-        : known?.route ?? null;
+      const rawRoute = typeof raw?.route === "string" && raw.route.startsWith("/") ? raw.route : null;
+      const candidateRoute = rawRoute && isKnownRoute(rawRoute) ? rawRoute : null;
+      const route = candidateRoute ?? known?.route ?? null;
+      // Shared-catalogue candidates are not library rows, so their id must not
+      // be written to the action_id foreign key.
+      const isLibraryId = !!id && /^[0-9a-f-]{36}$/i.test(id);
+
       out.push({
         title: title.slice(0, 90),
         body: body.slice(0, 240),
