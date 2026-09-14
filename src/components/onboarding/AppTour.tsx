@@ -2,11 +2,8 @@ import { useState, useEffect, useMemo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence, useReducedMotion, type Transition } from 'framer-motion';
 import {
-  X, ChevronRight, ChevronLeft, CheckCircle2, Home, Users, Flag, UserPlus, Inbox,
-  Calendar, Clock, FileText, ClipboardCheck, ClipboardList, MessageCircle, BarChart3,
-  CalendarClock, User as UserIcon, BadgeCheck, CreditCard, Settings, ListChecks, Zap,
-  Brain, PenLine, Wrench, Route, Sun, Bookmark, TrendingUp, Gauge, FileBarChart,
-  Stethoscope, Bell, ShieldCheck,
+  X, ChevronRight, ChevronLeft, CheckCircle2, Users, Inbox, Calendar,
+  ClipboardCheck, User as UserIcon, ListChecks, Wrench, TrendingUp,
   type LucideIcon,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
