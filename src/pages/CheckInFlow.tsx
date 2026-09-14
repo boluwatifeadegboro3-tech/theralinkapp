@@ -705,6 +705,10 @@ export default function CheckInFlow() {
 
   const back = () => {
     if (phase === 'scale') {
+      setPhase('closing');
+      return;
+    }
+    if (phase === 'closing') {
       setPhase('chat');
       return;
     }
