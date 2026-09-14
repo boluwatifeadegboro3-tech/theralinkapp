@@ -376,10 +376,15 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
   // Today's Focus is a plain ordered list of actions. Time-of-day labels were
   // removed, and the plan is no longer capped at one action per slot.
-  const actions = useMemo(
+  const allActions = useMemo(
     () => [...recs].sort((a, b) => slotRank(a.slot) - slotRank(b.slot)),
     [recs],
   );
+  // Long plans (several focus areas) stay readable: first four, then the rest
+  // behind a "Show more" — nothing is dropped.
+  const [showAllActions, setShowAllActions] = useState(false);
+  const actions = showAllActions ? allActions : allActions.slice(0, 4);
+  const hiddenActionCount = allActions.length - actions.length;
 
   const planTitle = recs.find((r) => r.plan_title)?.plan_title ?? null;
   const planSummary = recs.find((r) => r.plan_summary)?.plan_summary ?? null;
