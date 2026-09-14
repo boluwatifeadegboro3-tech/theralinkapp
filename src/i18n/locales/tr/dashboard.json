@@ -1236,91 +1236,6 @@
       "continueTour": "Tura devam et",
       "skipTour": "Turu atla"
     },
-    "therapist": {
-      "next": "İleri",
-      "welcome": {
-        "title": "TheraLink'e hoş geldiniz",
-        "body": "Panelinizin tam bir turu: danışanlar, istekler, seanslar, notlar, ödevler, içgörüler ve bulunabilirlik. Yaklaşık iki dakika.",
-        "cta": "Turu başlat"
-      },
-      "workspace": {
-        "title": "1. Çalışma alanınız",
-        "body": "Uygulamanızın merkezi: ilgi bekleyen danışanlar, bugünkü seanslar, yeni istekler ve okunmamış mesajlar. Masaüstü ve tablette yan menü her alanı bir tık uzağınızda tutar; telefonda alt çubuğu kullanın."
-      },
-      "clients": {
-        "title": "2. Danışanlar",
-        "body": "Bağlı tüm danışanlar tek bir listede, size en çok ihtiyaç duyana göre sıralanır. Bir danışanı açarak zaman çizelgesini, check-in'lerini, paylaşılan yansımalarını, değerlendirmelerini, notlarını ve ödevlerini görebilirsiniz."
-      },
-      "priorityFlags": {
-        "title": "3. Öncelik bayrakları",
-        "body": "Yeşil kararlı demek, sarı gözlemleyin demek, kırmızı yakında harekete geçin demektir. Bayraklar ruh hali düşüşlerinden, kaçırılan check-in'lerden, risk içeren ifadelerden ve yükselen değerlendirme puanlarından gelir — asla tek bir kötü günden değil."
-      },
-      "addingClients": {
-        "title": "4. Danışan ekleme",
-        "inviteLink": "Davet bağlantısı",
-        "inviteLinkDesc": "yeniden kullanılabilir, herkesle paylaşabilirsiniz.",
-        "emailInvite": "E-posta daveti",
-        "emailInviteDesc": "mevcut kullanıcılar bunu uygulama içinde alır; yeni kullanıcılar ise onları otomatik olarak bağlayan bir kayıt bağlantısı alır.",
-        "externalClients": "Harici danışanlar",
-        "externalClientsDesc": "TheraLink'te olmayan, ancak yine de notlar ve ödevlerle takip edilen kişiler.",
-        "actionLabel": "Şimdi bir danışan davet edin"
-      },
-      "requests": {
-        "title": "5. İstekler",
-        "body": "Danışanlardan gelen bağlantı istekleri ve seans istekleri İstekler bölümüne düşer. Kabul edin veya reddedin; bir seansı kabul etmek onu doğrudan programınıza yerleştirir ve danışana otomatik olarak onaylandığını bildirir."
-      },
-      "sessions": {
-        "title": "6. Seanslar",
-        "body": "Bugün, Yaklaşan ve Geçmiş, tek bir yerde. Seansları planlayın, TheraLink içinden güvenli video ile yürütün, danışan otomatik olarak bilgilendirilerek yeniden planlayın veya iptal edin."
-      },
-      "sessionPrep": {
-        "title": "7. Seans hazırlığı",
-        "body": "Her seanstan önce bir özet alırsınız: son görüşmenizden bu yana ne değişti, ruh hali ve stres hareketi, kullanılan araçlar, tamamlanan ödevler ve işaretlenen her şey. Bir dakikadan kısa sürede okunur."
-      },
-      "notes": {
-        "title": "8. Notlar",
-        "body": "Danışan kaydına eklenen SOAP tarzı notlar, boş bir sayfadan başlamamanız için şablonlarla birlikte gelir. Notlar sadece size aittir — danışanlar bunları asla görmez."
-      },
-      "assignments": {
-        "title": "9. Ödevler ve değerlendirmeler",
-        "body": "Belirli bir aracı, rehberli bir programın dersini veya klinik bir değerlendirmeyi (PHQ-9, GAD-7, WHO-5 ve daha fazlası) gönderin. Doğrudan bir bağlantıyla danışanın kayıtlı çalışmasına ulaşır ve sonuçlar size puanlanmış olarak geri döner."
-      },
-      "messaging": {
-        "title": "10. Mesajlaşma",
-        "body": "Seanslar arasında kısa temas için her danışanla güvenli, uygulama içi mesajlaşma. Okunmamış mesaj sayıları çalışma alanınızda ve zil simgesinde görünür."
-      },
-      "insights": {
-        "title": "11. İçgörüler ve analizler",
-        "body": "Tüm danışan portföyünüzdeki eğilimler: kim iyileşiyor, kim ilerleme kaydetmiyor, katılım düzeyleri ve sonuçların zaman içindeki hareketi. Süpervizyon ve değerlendirmeler için faydalıdır."
-      },
-      "availability": {
-        "title": "12. Müsaitlik",
-        "body": "Haftalık saatlerinizi ve yeni danışan kabul edip etmediğinizi ayarlayın. Bu, insanların herkese açık profilinizde ne göreceğini ve ne zaman seans isteyebileceklerini belirler — bu ayarlanmadan danışanlar sizi hiç rezerve edemez.",
-        "actionLabel": "Müsaitliğimi şimdi ayarla"
-      },
-      "publicProfile": {
-        "title": "13. Herkese açık profil",
-        "body": "Nasıl çalıştığınız, yöntemleriniz, uzmanlık alanlarınız, ücretleriniz, dilleriniz ve değerlendirmeleriniz. Her şey düzenlenebilir ve yazarken kaydedilir. Yeterlilik değişiklikleri bir yönetici tarafından incelenir, genellikle 24 saat içinde.",
-        "actionLabel": "Profilimi şimdi düzenle"
-      },
-      "discoverability": {
-        "title": "14. Bulunabilirlik",
-        "body": "Herkese açık dizinde görünmek için \"Beni Terapist Bul'da listele\"yi açın. İstediğiniz zaman kapatabilirsiniz — mevcut danışanlar her iki durumda da bağlı kalır."
-      },
-      "billing": {
-        "title": "15. Faturalandırma ve plan",
-        "body": "Danışanlar her zaman ücretsizdir; ödeyen sizsiniz. Planınız kaç bağlı danışan tutabileceğinizi belirler ve bunu istediğiniz zaman Faturalandırma ve Plan'dan değiştirebilirsiniz."
-      },
-      "settingsNotifications": {
-        "title": "16. Ayarlar ve bildirimler",
-        "body": "E-posta ve bildirimle ne hakkında bilgilendirileceğinizi seçin: yeni bağlantı istekleri, seans istekleri, mesajlar ve danışan uyarıları. Her tür ayrı ayrı açılıp kapatılabilir."
-      },
-      "youreSetUp": {
-        "title": "Kurulumunuz tamamlandı",
-        "body": "Danışanların sizi bulabilmesi için profilinizi tamamlayın. Bu turu istediğiniz zaman profil ayarlarınızdan tekrar oynatabilirsiniz.",
-        "cta": "Profilimi aç"
-      }
-    },
     "client": {
       "next": "İleri",
       "welcome": {
@@ -1328,91 +1243,63 @@
         "body": "Nasıl olduğunuzu takip etmek, zor anlarda destek almak ve zamanla iyileşmek için özel bir alan — terapistiniz olsun ya da olmasın. İşte her şey, kısaca.",
         "cta": "Turu başlat"
       },
-      "home": {
-        "title": "1. Ana sayfa",
-        "body": "Her gün başlangıç noktanız: hızlı bir check-in, size özel tek bir plan, ani anlar için bir \"Şu anda\" satırı ve sizi bekleyen her şey."
-      },
       "quickCheckIn": {
-        "title": "2. Hızlı check-in",
-        "body": "Sadece birkaç saniye: nasıl hissettiğiniz ve isteğe bağlı olarak aklınızda ne olduğu. Kendi konularınızı ekleyebilirsiniz. TheraLink'teki her şey buradan öğrenir."
-      },
-      "fullCheckIn": {
-        "title": "3. Tam check-in",
-        "body": "Uyku, enerji, ne olduğu ve kısa bir yansıma için \"Daha fazla ayrıntı\"ya dokunun. Bir dakikanız olduğunda ve söyleyecek bir şeyiniz olduğunda kullanın."
+        "title": "Hızlı check-in",
+        "body": "Sadece birkaç saniye: nasıl hissettiğiniz ve isteğe bağlı olarak aklınızda ne olduğu. Kendi konularınızı ekleyebilirsiniz. TheraLink'teki her şey buradan öğrenir.",
+        "actionLabel": "Open the check-in"
       },
       "todaysFocus": {
-        "title": "4. Bugünün odağı",
-        "body": "Bize anlattıklarınızdan oluşturulan kısa bir plan — genellikle uygulamada bir şey ve gerçek hayatta bir şey. Yapılanları işaretleyin; gününüze, ruh halinize ve saate göre uyum sağlar."
-      },
-      "rightNow": {
-        "title": "5. Şu anda",
-        "body": "Bunalmış, kaygılı, aşırı düşünen, uyuyamayan, hissizleşmiş, yalnız, panik içinde, yas tutan. Birine dokunun ve hemen rehberli bir adım başlar — daha dengeli hissedene kadar her seferinde yeni bir seçenek."
-      },
-      "thera": {
-        "title": "6. Yol arkadaşınız Thera",
-        "body": "Sizin için önemli olan şeyleri hatırlayan ve kaldığınız yerden devam eden bir yapay zeka yol arkadaşı. Bir şeyi düşünüp taşının, ya da sadece içinizi dökün. Thera destektir, klinisyen değildir."
-      },
-      "theraMemory": {
-        "title": "7. Thera'nın hatırladıkları",
-        "body": "Thera, önemli olduğunu söylediğiniz şeylerin — insanlar, baskılar, neyin yardımcı olduğu — kısa bir hafızasını tutar. Bunu istediğiniz zaman Hafıza altında görebilir ve temizleyebilirsiniz."
-      },
-      "journal": {
-        "title": "8. Günlük ve yansımalar",
-        "body": "Serbestçe yazın veya günün saatine ve nasıl hissettiğinize uygun bir ipucu kullanın. Geçmiş girdiler ve check-in'ler geçmişinizde birlikte yaşar."
+        "title": "Bugünün odağı",
+        "body": "Bize anlattıklarınızdan oluşturulan kısa bir plan — genellikle uygulamada bir şey ve gerçek hayatta bir şey. Yapılanları işaretleyin; gününüze, ruh halinize ve saate göre uyum sağlar.",
+        "actionLabel": "Show me my focus"
       },
       "toolkit": {
-        "title": "9. Araç seti",
-        "body": "Amaçlarına göre gruplandırılmış pratik alıştırmalar: topraklama, düşünceleri sorgulama, TIPP, soğuk sıfırlama, uyku, endişe zamanı, öz-şefkat ve daha fazlası. Her biri sizi adım adım yönlendirir."
-      },
-      "guidedTracks": {
-        "title": "10. Rehberli programlar",
-        "body": "Kaygı, düşük ruh hali, travma, tükenmişlik, yaşam geçişleri ve daha fazlası için yapılandırılmış programlar. Her seferinde bir pratikle kısa dersler — artı zor günler için düşük enerjili bir seçenek."
-      },
-      "everydaySupport": {
-        "title": "11. Günlük destek",
-        "body": "Büyük şeyler arasındaki küçük şeyler: okumak için yol arkadaşları, günü kapatmak için bir akşam ritüeli ve bir süre sessiz kaldığınızda gelen nazik dürtmeler."
-      },
-      "savedWork": {
-        "title": "12. Kaydedilen çalışma",
-        "body": "Başladığınız bir araç, bir program dersi, terapistinizin verdiği bir ödev gibi tamamlanmamış her şey, doğrudan geri dönmenizi sağlayan bir bağlantıyla burada bekler. Tamamlandı olarak işaretleyin, kaybolur."
+        "title": "Araç seti",
+        "body": "Amaçlarına göre gruplandırılmış pratik alıştırmalar: topraklama, düşünceleri sorgulama, TIPP, soğuk sıfırlama, uyku, endişe zamanı, öz-şefkat ve daha fazlası. Her biri sizi adım adım yönlendirir.",
+        "actionLabel": "Open the toolkit"
       },
       "progress": {
-        "title": "13. İlerleme",
-        "body": "\"Daha iyiye mi gidiyorum?\" sorusuna açık bir cevap, ardından hikayeniz: 7, 30 veya 90 gün boyunca ruh hali ve stres, o zaman ile şimdi karşılaştırmaları, toparlanma süreleri, kazanımlar ve program ilerlemesi."
-      },
-      "wellbeingScore": {
-        "title": "14. İyi oluş puanınız",
-        "body": "Tutarlılık, ruh hali, toparlanma ve önemli olduğunu söylediğiniz alanlardan oluşturulan 100 üzerinden bir sayı. Neden değiştiğini her zaman açıklar — bu bir tanı değildir."
-      },
-      "assessments": {
-        "title": "15. Değerlendirmeler",
-        "body": "İstediğiniz zaman yapabileceğiniz, tanınmış anketler (PHQ-9, GAD-7, WHO-5 ve diğerleri). Puanlar sade bir dille açıklanır ve zaman içinde takip edilir."
-      },
-      "peerCircles": {
-        "title": "16. Akran çemberleri",
-        "body": "Ortak bir deneyim etrafında toplanan küçük, moderasyonlu gruplar. Bir bekleme listesine katılın, bir çembere yerleştirilin ve istediğiniz kadar katılın."
-      },
-      "workingWithTherapist": {
-        "title": "17. Bir terapistle çalışmak",
-        "body": "Dizinde birini bulun veya kendi terapistinizden gelen bir davetle bağlanın. Ne göreceklerini siz seçersiniz ve istediğiniz zaman bağlantıyı kesebilirsiniz — erişim anında sona erer."
-      },
-      "notificationsRequests": {
-        "title": "18. Bildirimler ve istekler",
-        "body": "Zil güncellemeleri tutar; İstekler evet ya da hayır gerektiren her şeyi tutar — bağlantı davetleri ve seans saatleri. Sizin adınıza asla hiçbir şeye karar verilmez."
-      },
-      "privacySafety": {
-        "title": "19. Gizlilik ve güvenlik",
-        "body": "TheraLink yalnızca size özeldir. Şifrelidir, asla yapay zeka eğitmek için kullanılmaz ve siz paylaşmadıkça hiçbir şey bir terapiste ulaşmaz. TheraLink bir acil durum hizmeti değildir — bir kriz anında Yardım Al'ı kullanın."
-      },
-      "settings": {
-        "title": "20. Ayarlar",
-        "body": "Odak alanlarınız, hatırlatıcılar, dil ve \"Thera sizinle nasıl konuşur\" — zamirler ve ton, kelimelerin size uymasını sağlamak için. Ayrıca hesabınızı ve tüm verilerinizi silebilirsiniz.",
-        "actionLabel": "Ayarları şimdi aç"
+        "title": "İlerleme",
+        "body": "\"Daha iyiye mi gidiyorum?\" sorusuna açık bir cevap, ardından hikayeniz: 7, 30 veya 90 gün boyunca ruh hali ve stres, o zaman ile şimdi karşılaştırmaları, toparlanma süreleri, kazanımlar ve program ilerlemesi.",
+        "actionLabel": "See my progress"
       },
       "youreReady": {
         "title": "Hazırsınız",
         "body": "Bir check-in ile başlayın — bir dakikadan az sürer. Bu turu istediğiniz zaman Ayarlar'dan tekrar oynatabilirsiniz.",
         "cta": "İlk check-in'imi başlat"
+      }
+    },
+    "therapist": {
+      "next": "İleri",
+      "welcome": {
+        "title": "TheraLink'e hoş geldiniz",
+        "body": "Panelinizin tam bir turu: danışanlar, istekler, seanslar, notlar, ödevler, içgörüler ve bulunabilirlik. Yaklaşık iki dakika.",
+        "cta": "Turu başlat"
+      },
+      "clients": {
+        "title": "Danışanlar",
+        "body": "Bağlı tüm danışanlar tek bir listede, size en çok ihtiyaç duyana göre sıralanır. Bir danışanı açarak zaman çizelgesini, check-in'lerini, paylaşılan yansımalarını, değerlendirmelerini, notlarını ve ödevlerini görebilirsiniz.",
+        "actionLabel": "Open my clients"
+      },
+      "requests": {
+        "title": "İstekler",
+        "body": "Danışanlardan gelen bağlantı istekleri ve seans istekleri İstekler bölümüne düşer. Kabul edin veya reddedin; bir seansı kabul etmek onu doğrudan programınıza yerleştirir ve danışana otomatik olarak onaylandığını bildirir.",
+        "actionLabel": "Open requests"
+      },
+      "sessions": {
+        "title": "Seanslar",
+        "body": "Bugün, Yaklaşan ve Geçmiş, tek bir yerde. Seansları planlayın, TheraLink içinden güvenli video ile yürütün, danışan otomatik olarak bilgilendirilerek yeniden planlayın veya iptal edin.",
+        "actionLabel": "Open my sessions"
+      },
+      "publicProfile": {
+        "title": "Herkese açık profil",
+        "body": "Nasıl çalıştığınız, yöntemleriniz, uzmanlık alanlarınız, ücretleriniz, dilleriniz ve değerlendirmeleriniz. Her şey düzenlenebilir ve yazarken kaydedilir. Yeterlilik değişiklikleri bir yönetici tarafından incelenir, genellikle 24 saat içinde.",
+        "actionLabel": "Profilimi şimdi düzenle"
+      },
+      "youreSetUp": {
+        "title": "Kurulumunuz tamamlandı",
+        "body": "Danışanların sizi bulabilmesi için profilinizi tamamlayın. Bu turu istediğiniz zaman profil ayarlarınızdan tekrar oynatabilirsiniz.",
+        "cta": "Profilimi aç"
       }
     }
   },
