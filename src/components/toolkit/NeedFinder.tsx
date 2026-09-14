@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { Search } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Check, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 
@@ -8,6 +8,8 @@ export type FinderItem = {
   title: string;
   detail: string;
   meta?: string;
+  /** "Exercise" or "Skill" — shown so it is obvious which half it belongs to. */
+  kind?: string;
   text: string;
 };
 
@@ -59,7 +61,7 @@ function tokens(text: string): string[] {
   return Array.from(new Set(expanded));
 }
 
-export function matchItems<T extends FinderItem>(items: T[], need: string, limit = 4): T[] {
+export function matchItems<T extends FinderItem>(items: T[], need: string, limit = 5): T[] {
   const words = tokens(need);
   if (!words.length) return [];
   return items
@@ -74,6 +76,24 @@ export function matchItems<T extends FinderItem>(items: T[], need: string, limit
     .map((entry) => entry.item);
 }
 
+type Saved = { need: string; submitted: string; opened: string[] };
+
+function readSaved(key: string | undefined): Saved {
+  if (!key) return { need: '', submitted: '', opened: [] };
+  try {
+    const raw = sessionStorage.getItem(key);
+    const parsed = raw ? (JSON.parse(raw) as Saved) : null;
+    if (!parsed) return { need: '', submitted: '', opened: [] };
+    return {
+      need: typeof parsed.need === 'string' ? parsed.need : '',
+      submitted: typeof parsed.submitted === 'string' ? parsed.submitted : '',
+      opened: Array.isArray(parsed.opened) ? parsed.opened.filter((v) => typeof v === 'string') : [],
+    };
+  } catch {
+    return { need: '', submitted: '', opened: [] };
+  }
+}
+
 type Props = {
   heading: string;
   placeholder: string;
@@ -81,16 +101,33 @@ type Props = {
   emptyText: string;
   onOpen: (item: FinderItem) => void;
   openLabel?: string;
+  /**
+   * When set, what was written, what came back and what has already been
+   * opened survive leaving the page and coming back, so the next suggestion
+   * can be started straight away.
+   */
+  storageKey?: string;
 };
 
 /**
  * One text box. The person writes what they are going through and gets back
  * only the things that actually match — no quiz, no categories, no filler.
  */
-export function NeedFinder({ heading, placeholder, items, emptyText, onOpen, openLabel = 'Open' }: Props) {
-  const [need, setNeed] = useState('');
-  const [submitted, setSubmitted] = useState('');
+export function NeedFinder({ heading, placeholder, items, emptyText, onOpen, openLabel = 'Open', storageKey }: Props) {
+  const initial = useMemo(() => readSaved(storageKey), [storageKey]);
+  const [need, setNeed] = useState(initial.need);
+  const [submitted, setSubmitted] = useState(initial.submitted);
+  const [opened, setOpened] = useState<string[]>(initial.opened);
   const results = useMemo(() => matchItems(items, submitted), [items, submitted]);
+
+  useEffect(() => {
+    if (!storageKey) return;
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify({ need, submitted, opened }));
+    } catch {
+      /* storage full or blocked — the finder still works for this visit */
+    }
+  }, [storageKey, need, submitted, opened]);
 
   return (
     <section className="rounded-xl border border-border bg-card p-4 sm:p-5" aria-labelledby="need-finder-heading">
@@ -100,6 +137,7 @@ export function NeedFinder({ heading, placeholder, items, emptyText, onOpen, ope
         onSubmit={(event) => {
           event.preventDefault();
           setSubmitted(need.trim().slice(0, 300));
+          setOpened([]);
         }}
       >
         <div className="relative flex-1">
@@ -121,18 +159,40 @@ export function NeedFinder({ heading, placeholder, items, emptyText, onOpen, ope
           {results.length === 0 ? (
             <p className="text-sm text-muted-foreground">{emptyText}</p>
           ) : (
-            results.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onOpen(item)}
-                className="w-full rounded-lg border border-border bg-background p-3.5 text-left transition-colors hover:border-primary/40"
-              >
-                <p className="text-sm font-semibold">{item.title}</p>
-                <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{item.detail}</p>
-                <p className="mt-1.5 text-xs text-primary">{item.meta ? `${item.meta} · ${openLabel}` : openLabel}</p>
-              </button>
-            ))
+            <>
+              <p className="text-xs text-muted-foreground">
+                Based on what you wrote. These stay here while you work through them.
+              </p>
+              {results.map((item) => {
+                const done = opened.includes(item.id);
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      setOpened((prev) => (prev.includes(item.id) ? prev : [...prev, item.id]));
+                      onOpen(item);
+                    }}
+                    className="w-full rounded-lg border border-border bg-background p-3.5 text-left transition-colors hover:border-primary/40"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <p className="text-sm font-semibold">{item.title}</p>
+                      {item.kind && (
+                        <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] text-muted-foreground">
+                          {item.kind}
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 text-xs leading-5 text-muted-foreground">{item.detail}</p>
+                    <p className="mt-1.5 flex items-center gap-1 text-xs text-primary">
+                      {done && <Check className="h-3.5 w-3.5" />}
+                      {item.meta ? `${item.meta} · ` : ''}
+                      {done ? 'Opened — start again' : openLabel}
+                    </p>
+                  </button>
+                );
+              })}
+            </>
           )}
         </div>
       )}
