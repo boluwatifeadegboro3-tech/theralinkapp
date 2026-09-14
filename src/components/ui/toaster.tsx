@@ -24,4 +24,5 @@ export const Toaster = React.forwardRef<HTMLDivElement>((_props, _ref) => {
       <ToastViewport aria-live="polite" aria-atomic="true" />
     </ToastProvider>
   );
-}
+});
+Toaster.displayName = "Toaster";
