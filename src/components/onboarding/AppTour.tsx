@@ -131,7 +131,7 @@ export function AppTour() {
         body: ct('todaysFocus.body'),
         cta: ct('next'),
         spotlight: 'focus-today',
-        action: { label: ct('todaysFocus.actionLabel'), onClick: () => navigate('/settings?section=focus') },
+        action: { label: ct('todaysFocus.actionLabel'), onClick: () => navigate('/profile/focus-areas') },
       },
       {
         icon: Wrench,
