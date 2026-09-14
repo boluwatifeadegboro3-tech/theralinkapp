@@ -98,8 +98,8 @@ describe("AppTour", () => {
     authAs("client");
     render(
       <>
-        {/* Matches the client tour's second step (spotlight: 'nav-home'). */}
-        <div data-tour="nav-home">Home</div>
+        {/* Matches the client tour's second step (spotlight: 'checkin-quick'). */}
+        <div data-tour="checkin-quick">Home</div>
         <AppTour />
       </>,
       { initialEntries: ["/dashboard"] },
@@ -110,7 +110,7 @@ describe("AppTour", () => {
     await waitFor(() => expect(screen.getByText("Welcome to TheraLink")).toBeInTheDocument(), { timeout: 2000 });
     expect(screen.queryByTestId("tour-spotlight-highlight")).not.toBeInTheDocument();
 
-    // Step 1 ("home") points at the real `nav-home` element rendered above,
+    // Step 1 ("check-in") points at the real `checkin-quick` element rendered above,
     // which the jsdom geometry stub reports as on-screen — the spotlight
     // should now render instead of the centered card.
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
