@@ -55,8 +55,9 @@ export function AppTour() {
   const isTherapist = userRole === 'therapist' || userRole === 'admin';
   const storageKey = isTherapist ? THERAPIST_KEY : CLIENT_KEY;
 
+  // Short on purpose. One step at a time, each one opening the real screen
+  // it describes, rather than a long read-only slideshow.
   const steps: Step[] = useMemo(() => {
-
     const tt = (key: string) => t(`appTour.therapist.${key}`);
     if (isTherapist) {
       return [
@@ -67,38 +68,12 @@ export function AppTour() {
           cta: tt('welcome.cta'),
         },
         {
-          icon: Home,
-          title: tt('workspace.title'),
-          body: tt('workspace.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-dashboard',
-        },
-        {
           icon: Users,
           title: tt('clients.title'),
           body: tt('clients.body'),
           cta: tt('next'),
           spotlight: 'therapist-clients',
-        },
-        {
-          icon: Flag,
-          title: tt('priorityFlags.title'),
-          body: tt('priorityFlags.body'),
-          cta: tt('next'),
-        },
-        {
-          icon: UserPlus,
-          title: tt('addingClients.title'),
-          body: (
-            <ul className="text-left space-y-2 text-sm text-muted-foreground">
-              <li>• <strong className="text-foreground">{tt('addingClients.inviteLink')}</strong> — {tt('addingClients.inviteLinkDesc')}</li>
-              <li>• <strong className="text-foreground">{tt('addingClients.emailInvite')}</strong> — {tt('addingClients.emailInviteDesc')}</li>
-              <li>• <strong className="text-foreground">{tt('addingClients.externalClients')}</strong> — {tt('addingClients.externalClientsDesc')}</li>
-            </ul>
-          ),
-          cta: tt('next'),
-          spotlight: 'therapist-clients',
-          action: { label: tt('addingClients.actionLabel'), onClick: () => navigate('/therapist?tab=clients') },
+          action: { label: tt('clients.actionLabel'), onClick: () => navigate('/therapist?tab=clients') },
         },
         {
           icon: Inbox,
@@ -106,6 +81,7 @@ export function AppTour() {
           body: tt('requests.body'),
           cta: tt('next'),
           spotlight: 'therapist-requests',
+          action: { label: tt('requests.actionLabel'), onClick: () => navigate('/therapist?tab=requests') },
         },
         {
           icon: Calendar,
@@ -113,46 +89,7 @@ export function AppTour() {
           body: tt('sessions.body'),
           cta: tt('next'),
           spotlight: 'therapist-sessions',
-        },
-        {
-          icon: Clock,
-          title: tt('sessionPrep.title'),
-          body: tt('sessionPrep.body'),
-          cta: tt('next'),
-        },
-        {
-          icon: FileText,
-          title: tt('notes.title'),
-          body: tt('notes.body'),
-          cta: tt('next'),
-        },
-        {
-          icon: ClipboardCheck,
-          title: tt('assignments.title'),
-          body: tt('assignments.body'),
-          cta: tt('next'),
-        },
-        {
-          icon: MessageCircle,
-          title: tt('messaging.title'),
-          body: tt('messaging.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-messages',
-        },
-        {
-          icon: BarChart3,
-          title: tt('insights.title'),
-          body: tt('insights.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-insights',
-        },
-        {
-          icon: CalendarClock,
-          title: tt('availability.title'),
-          body: tt('availability.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-settings',
-          action: { label: tt('availability.actionLabel'), onClick: () => navigate('/therapist?tab=settings') },
+          action: { label: tt('sessions.actionLabel'), onClick: () => navigate('/therapist?tab=sessions') },
         },
         {
           icon: UserIcon,
@@ -163,26 +100,6 @@ export function AppTour() {
           action: { label: tt('publicProfile.actionLabel'), onClick: () => navigate('/therapist?tab=profile') },
         },
         {
-          icon: BadgeCheck,
-          title: tt('discoverability.title'),
-          body: tt('discoverability.body'),
-          cta: tt('next'),
-        },
-        {
-          icon: CreditCard,
-          title: tt('billing.title'),
-          body: tt('billing.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-billing',
-        },
-        {
-          icon: Settings,
-          title: tt('settingsNotifications.title'),
-          body: tt('settingsNotifications.body'),
-          cta: tt('next'),
-          spotlight: 'therapist-settings',
-        },
-        {
           icon: CheckCircle2,
           title: tt('youreSetUp.title'),
           body: tt('youreSetUp.body'),
@@ -191,6 +108,7 @@ export function AppTour() {
         },
       ];
     }
+
     const ct = (key: string) => t(`appTour.client.${key}`);
     return [
       {
@@ -200,24 +118,12 @@ export function AppTour() {
         cta: ct('welcome.cta'),
       },
       {
-        icon: Home,
-        title: ct('home.title'),
-        body: ct('home.body'),
-        cta: ct('next'),
-        spotlight: 'nav-home',
-      },
-      {
         icon: ClipboardCheck,
         title: ct('quickCheckIn.title'),
         body: ct('quickCheckIn.body'),
         cta: ct('next'),
         spotlight: 'checkin-quick',
-      },
-      {
-        icon: ClipboardList,
-        title: ct('fullCheckIn.title'),
-        body: ct('fullCheckIn.body'),
-        cta: ct('next'),
+        action: { label: ct('quickCheckIn.actionLabel'), onClick: () => navigate('/check-in') },
       },
       {
         icon: ListChecks,
@@ -225,107 +131,21 @@ export function AppTour() {
         body: ct('todaysFocus.body'),
         cta: ct('next'),
         spotlight: 'focus-today',
-      },
-      {
-        icon: Zap,
-        title: ct('rightNow.title'),
-        body: ct('rightNow.body'),
-        cta: ct('next'),
-        spotlight: 'right-now',
-      },
-      {
-        icon: MessageCircle,
-        title: ct('thera.title'),
-        body: ct('thera.body'),
-        cta: ct('next'),
-        spotlight: 'nav-thera',
-      },
-      {
-        icon: Brain,
-        title: ct('theraMemory.title'),
-        body: ct('theraMemory.body'),
-        cta: ct('next'),
-      },
-      {
-        icon: PenLine,
-        title: ct('journal.title'),
-        body: ct('journal.body'),
-        cta: ct('next'),
-        spotlight: 'nav-journal',
+        action: { label: ct('todaysFocus.actionLabel'), onClick: () => navigate('/settings?section=focus') },
       },
       {
         icon: Wrench,
         title: ct('toolkit.title'),
         body: ct('toolkit.body'),
         cta: ct('next'),
-      },
-      {
-        icon: Route,
-        title: ct('guidedTracks.title'),
-        body: ct('guidedTracks.body'),
-        cta: ct('next'),
-      },
-      {
-        icon: Sun,
-        title: ct('everydaySupport.title'),
-        body: ct('everydaySupport.body'),
-        cta: ct('next'),
-      },
-      {
-        icon: Bookmark,
-        title: ct('savedWork.title'),
-        body: ct('savedWork.body'),
-        cta: ct('next'),
+        action: { label: ct('toolkit.actionLabel'), onClick: () => navigate('/toolkit') },
       },
       {
         icon: TrendingUp,
         title: ct('progress.title'),
         body: ct('progress.body'),
         cta: ct('next'),
-      },
-      {
-        icon: Gauge,
-        title: ct('wellbeingScore.title'),
-        body: ct('wellbeingScore.body'),
-        cta: ct('next'),
-      },
-      {
-        icon: FileBarChart,
-        title: ct('assessments.title'),
-        body: ct('assessments.body'),
-        cta: ct('next'),
-      },
-      {
-        icon: Users,
-        title: ct('peerCircles.title'),
-        body: ct('peerCircles.body'),
-        cta: ct('next'),
-      },
-      {
-        icon: Stethoscope,
-        title: ct('workingWithTherapist.title'),
-        body: ct('workingWithTherapist.body'),
-        cta: ct('next'),
-      },
-      {
-        icon: Bell,
-        title: ct('notificationsRequests.title'),
-        body: ct('notificationsRequests.body'),
-        cta: ct('next'),
-      },
-      {
-        icon: ShieldCheck,
-        title: ct('privacySafety.title'),
-        body: ct('privacySafety.body'),
-        cta: ct('next'),
-      },
-      {
-        icon: Settings,
-        title: ct('settings.title'),
-        body: ct('settings.body'),
-        cta: ct('next'),
-        spotlight: 'nav-profile',
-        action: { label: ct('settings.actionLabel'), onClick: () => navigate('/settings') },
+        action: { label: ct('progress.actionLabel'), onClick: () => navigate('/progress') },
       },
       {
         icon: CheckCircle2,
