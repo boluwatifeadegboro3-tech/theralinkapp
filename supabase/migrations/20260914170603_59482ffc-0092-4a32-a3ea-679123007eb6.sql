@@ -1,0 +1,1 @@
+REVOKE ALL ON FUNCTION public.prevent_circle_member_self_status_change() FROM PUBLIC, anon, authenticated;
