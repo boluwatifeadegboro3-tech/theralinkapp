@@ -325,7 +325,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
   const allAreas = [...new Set([
     ...primaryGoals.map(g => getGoalLabel(g)),
     ...primaryStruggles,
-  ])].slice(0, 4);
+  ])];
 
   // Calculate weekly progress percentage (out of 7 days)
   const weeklyProgress = weeklyStats ? Math.min(100, (weeklyStats.checkInCount / 7) * 100) : 0;
