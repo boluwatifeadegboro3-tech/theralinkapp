@@ -33,7 +33,7 @@ import { StepVitals } from './check-in-flow/components/Steps';
 import { Conversation, type Turn } from './check-in-flow/components/Conversation';
 import { Step5 } from './check-in-flow/components/Step5';
 
-type Phase = 'chat' | 'scale' | 'result';
+type Phase = 'chat' | 'closing' | 'scale' | 'result';
 type Concern = { id: string; label: string; evidence: string; covered: boolean };
 
 /** Used only when the conversation service is unavailable. */
@@ -705,6 +705,10 @@ export default function CheckInFlow() {
 
   const back = () => {
     if (phase === 'scale') {
+      setPhase('closing');
+      return;
+    }
+    if (phase === 'closing') {
       setPhase('chat');
       return;
     }
@@ -718,7 +722,7 @@ export default function CheckInFlow() {
     exit();
   };
 
-  const stepIdx = phase === 'result' ? 4 : phase === 'scale' ? 1 : 0;
+  const stepIdx = phase === 'result' ? 4 : phase === 'scale' || phase === 'closing' ? 1 : 0;
 
   // --- Render --------------------------------------------------------------
   return (
@@ -761,6 +765,36 @@ export default function CheckInFlow() {
                   onSend={sendAnswer}
                   onFinish={finishConversation}
                 />
+              )}
+
+              {phase === 'closing' && (
+                <div className="space-y-6 text-center">
+                  <p className="eyebrow" style={{ color: FOREST }}>I hear you</p>
+                  <p
+                    className="italic px-2"
+                    style={{
+                      fontFamily: "'Cormorant Garamond', serif",
+                      color: FOREST_DEEP,
+                      fontSize: 22,
+                      lineHeight: 1.5,
+                      maxWidth: 520,
+                      margin: '0 auto',
+                    }}
+                  >
+                    {aiSummary || "Thank you for staying with that. I've got what you shared, and I'm keeping all of it."}
+                  </p>
+                  <p className="text-[14px]" style={{ color: INK_SOFT }}>
+                    Two quick ones left, then I'll suggest what might help right now.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setPhase('scale')}
+                    className="rounded-full px-6 py-3 text-[14px] font-medium"
+                    style={{ background: FOREST, color: WHITE }}
+                  >
+                    Continue
+                  </button>
+                </div>
               )}
 
               {phase === 'scale' && (

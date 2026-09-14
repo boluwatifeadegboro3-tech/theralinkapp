@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -25,11 +25,15 @@ const CATEGORY_LABEL: Record<string, string> = {
  * The "practise again" half of the Toolkit: repeatable skills you build up
  * over time, as opposed to the one-off tools you open in a hard moment.
  */
-export function SkillsPanel() {
+export function SkillsPanel({ initialSearch = '' }: { initialSearch?: string } = {}) {
   const { user } = useAuth();
   const { skills, streak, isLoading, logPractice, getSkillPracticeCount, getSkillConfidence } = useSkillPractice();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(initialSearch);
+
+  useEffect(() => {
+    if (initialSearch) setSearch(initialSearch);
+  }, [initialSearch]);
   const [category, setCategory] = useState<string>('all');
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
