@@ -8,7 +8,6 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { useProgressStory, type StoryRange, type DayPoint, type ChangeItem } from '@/hooks/useProgressStory';
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { MonthInReview } from '@/components/growth/MonthInReview';
-import { WeeklyFeedbackStrip } from '@/components/growth/WeeklyFeedbackStrip';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 
 const RANGES: { value: StoryRange; label: string }[] = [
