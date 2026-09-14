@@ -70,25 +70,19 @@ export function ModuleView({
         )}
 
         <Card className="animate-scale-in">
-          <CardHeader>
-            <div className="flex items-center justify-between mb-2">
-              <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                <span>{track.name}</span>
-                <span>•</span>
-                <span>Module {currentIndex + 1} of {trackModules.length}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                {module.time_anchor && (
-                  <TimeAnchorBadge anchor={module.time_anchor} />
-                )}
-                <BookmarkButton
-                  moduleId={module.id}
-                  isBookmarked={bookmarkedModules.has(module.id)}
-                  onToggle={onBookmarkToggle}
-                />
-              </div>
+          <CardHeader className="space-y-3">
+            <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
+              {track.name} · Lesson {currentIndex + 1} of {trackModules.length}
+            </p>
+            <CardTitle className="text-2xl leading-snug">{module.title}</CardTitle>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              {module.time_anchor && <TimeAnchorBadge anchor={module.time_anchor} />}
+              <BookmarkButton
+                moduleId={module.id}
+                isBookmarked={bookmarkedModules.has(module.id)}
+                onToggle={onBookmarkToggle}
+              />
             </div>
-            <CardTitle className="text-2xl">{module.title}</CardTitle>
           </CardHeader>
           <CardContent>
             {/* Education + Solution module content structure */}
