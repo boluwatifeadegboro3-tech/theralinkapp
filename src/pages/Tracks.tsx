@@ -614,18 +614,14 @@ export default function Tracks() {
             </p>
           </div>
 
-          {/* Directional helper */}
-          <Card className="mb-6 border-primary/20 bg-primary/5 cursor-pointer hover:bg-primary/10 transition-colors" onClick={() => navigate('/guide')}>
-            <CardContent className="py-3 flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                <Compass className="h-4 w-4 text-primary" />
-              </div>
-              <div className="flex-1">
-                <p className="text-sm font-medium text-foreground">Not sure where to start?</p>
-                <p className="text-xs text-muted-foreground">Take our guide to find the right track for your goals</p>
-              </div>
-            </CardContent>
-          </Card>
+          <TrackFinder
+            tracks={tracks}
+            onSelect={(trackId) => {
+              const track = tracks.find((item) => item.id === trackId);
+              if (track) handleSelectTrack(track);
+            }}
+          />
+
 
           {hasRiskFlag && (
             <div className="mb-6 p-4 bg-destructive/10 border border-destructive/30 rounded-lg">
