@@ -1236,91 +1236,6 @@
       "continueTour": "Lanjutkan tur",
       "skipTour": "Lewati tur"
     },
-    "therapist": {
-      "next": "Berikutnya",
-      "welcome": {
-        "title": "Selamat datang di TheraLink",
-        "body": "Tur lengkap konsol Anda: klien, permintaan, sesi, catatan, tugas, wawasan, dan cara agar mudah ditemukan. Sekitar dua menit.",
-        "cta": "Mulai tur"
-      },
-      "workspace": {
-        "title": "1. Ruang kerja Anda",
-        "body": "Pusat praktik Anda: klien yang membutuhkan perhatian, sesi hari ini, permintaan baru, dan pesan yang belum dibaca. Di desktop dan tablet, menu samping membuat setiap area hanya sejauh satu klik; di ponsel, gunakan bilah bawah."
-      },
-      "clients": {
-        "title": "2. Klien",
-        "body": "Semua klien yang terhubung dalam satu daftar, diurutkan berdasarkan siapa yang paling membutuhkan Anda. Buka seorang klien untuk melihat linimasa, check-in, refleksi bersama, asesmen, catatan, dan tugas mereka."
-      },
-      "priorityFlags": {
-        "title": "3. Tanda prioritas",
-        "body": "Hijau berarti stabil, kuning berarti perlu diamati, merah berarti segera bertindak. Tanda muncul dari penurunan suasana hati, check-in yang terlewat, bahasa berisiko, dan skor asesmen yang meningkat — tidak pernah dari satu hari buruk saja."
-      },
-      "addingClients": {
-        "title": "4. Menambahkan klien",
-        "inviteLink": "Tautan undangan",
-        "inviteLinkDesc": "dapat digunakan berulang kali, bagikan ke siapa saja.",
-        "emailInvite": "Undangan email",
-        "emailInviteDesc": "pengguna yang sudah ada menerimanya di dalam aplikasi; pengguna baru mendapatkan tautan pendaftaran yang otomatis menghubungkan mereka.",
-        "externalClients": "Klien eksternal",
-        "externalClientsDesc": "orang yang tidak menggunakan TheraLink, tetap dilacak dengan catatan dan tugas.",
-        "actionLabel": "Undang klien sekarang"
-      },
-      "requests": {
-        "title": "5. Permintaan",
-        "body": "Permintaan koneksi dari klien dan permintaan sesi sama-sama masuk ke Permintaan. Terima atau tolak; menerima sesi langsung menempatkannya di jadwal Anda dan memberi tahu klien secara otomatis bahwa sesi disetujui."
-      },
-      "sessions": {
-        "title": "6. Sesi",
-        "body": "Hari Ini, Mendatang, dan Lalu dalam satu tempat. Jadwalkan sesi, jalankan lewat video aman langsung dari TheraLink, dan jadwalkan ulang atau batalkan dengan klien yang diberi tahu secara otomatis."
-      },
-      "sessionPrep": {
-        "title": "7. Persiapan sesi",
-        "body": "Sebelum setiap sesi Anda mendapatkan ringkasan: apa yang berubah sejak pertemuan terakhir, pergerakan suasana hati dan stres, alat yang digunakan, tugas yang selesai, dan apa pun yang ditandai. Baca dalam waktu kurang dari satu menit."
-      },
-      "notes": {
-        "title": "8. Catatan",
-        "body": "Catatan bergaya SOAP yang melekat pada rekam klien, dengan templat agar Anda tidak mulai dari halaman kosong. Catatan adalah milik Anda — klien tidak pernah melihatnya."
-      },
-      "assignments": {
-        "title": "9. Tugas dan asesmen",
-        "body": "Kirim alat tertentu, pelajaran dari program terpandu, atau asesmen klinis (PHQ-9, GAD-7, WHO-5, dan lainnya). Ini masuk ke pekerjaan tersimpan klien dengan tautan langsung, dan hasilnya kembali ke Anda sudah dinilai."
-      },
-      "messaging": {
-        "title": "10. Perpesanan",
-        "body": "Pesan aman dalam aplikasi dengan setiap klien, untuk kontak singkat antar sesi. Jumlah pesan yang belum dibaca muncul di ruang kerja Anda dan di lonceng."
-      },
-      "insights": {
-        "title": "11. Wawasan dan analitik",
-        "body": "Tren di seluruh daftar klien Anda: siapa yang membaik, siapa yang mandek, tingkat keterlibatan, dan pergerakan hasil dari waktu ke waktu. Berguna untuk supervisi dan tinjauan."
-      },
-      "availability": {
-        "title": "12. Ketersediaan",
-        "body": "Atur jam mingguan Anda dan apakah Anda menerima klien baru. Ini menentukan apa yang orang lihat di profil publik Anda dan kapan mereka bisa meminta sesi — klien sama sekali tidak bisa memesan Anda sampai ini diatur.",
-        "actionLabel": "Atur ketersediaan saya sekarang"
-      },
-      "publicProfile": {
-        "title": "13. Profil publik",
-        "body": "Cara Anda bekerja, modalitas, spesialisasi, biaya, bahasa, dan ulasan. Semuanya dapat diedit dan tersimpan saat Anda mengetik. Perubahan pada kredensial ditinjau oleh admin, biasanya dalam 24 jam.",
-        "actionLabel": "Edit profil saya sekarang"
-      },
-      "discoverability": {
-        "title": "14. Kemudahan ditemukan",
-        "body": "Aktifkan \"Cantumkan saya di Cari Terapis\" agar muncul di direktori publik. Matikan kapan saja — klien yang sudah ada tetap terhubung baik dinyalakan atau tidak."
-      },
-      "billing": {
-        "title": "15. Tagihan dan paket",
-        "body": "Klien selalu gratis; Anda yang membayar. Paket Anda menentukan berapa banyak klien terhubung yang bisa Anda tampung, dan Anda bisa menggantinya kapan saja dari Tagihan & Paket."
-      },
-      "settingsNotifications": {
-        "title": "16. Pengaturan dan notifikasi",
-        "body": "Pilih apa yang Anda dapatkan lewat email dan notifikasi: permintaan koneksi baru, permintaan sesi, pesan, dan peringatan klien. Semua bisa dinyalakan atau dimatikan per jenis."
-      },
-      "youreSetUp": {
-        "title": "Anda sudah siap",
-        "body": "Lengkapi profil Anda agar klien bisa menemukan Anda. Anda bisa memutar ulang tur ini kapan saja dari pengaturan profil Anda.",
-        "cta": "Buka profil saya"
-      }
-    },
     "client": {
       "next": "Berikutnya",
       "welcome": {
@@ -1328,91 +1243,63 @@
         "body": "Ruang pribadi untuk memantau keadaan Anda, mendapatkan dukungan di saat sulit, dan membaik seiring waktu — dengan atau tanpa terapis. Berikut semuanya, secara singkat.",
         "cta": "Mulai tur"
       },
-      "home": {
-        "title": "1. Beranda",
-        "body": "Titik awal Anda setiap hari: check-in cepat, satu rencana yang dipersonalisasi, baris \"Saat ini\" untuk momen mendadak, dan apa pun yang menunggu Anda."
-      },
       "quickCheckIn": {
-        "title": "2. Check-in cepat",
-        "body": "Hanya beberapa detik: bagaimana perasaan Anda, dan opsional apa yang ada di pikiran Anda. Anda bisa menambahkan topik Anda sendiri. Semua hal lain di TheraLink belajar dari ini."
-      },
-      "fullCheckIn": {
-        "title": "3. Check-in lengkap",
-        "body": "Ketuk \"Lebih detail\" untuk tidur, energi, apa yang terjadi, dan refleksi singkat. Gunakan saat Anda punya waktu semenit dan ada sesuatu yang ingin dikatakan."
+        "title": "Check-in cepat",
+        "body": "Hanya beberapa detik: bagaimana perasaan Anda, dan opsional apa yang ada di pikiran Anda. Anda bisa menambahkan topik Anda sendiri. Semua hal lain di TheraLink belajar dari ini.",
+        "actionLabel": "Open the check-in"
       },
       "todaysFocus": {
-        "title": "4. Fokus Hari Ini",
-        "body": "Rencana singkat yang dibangun dari apa yang telah Anda ceritakan — biasanya sesuatu di dalam aplikasi dan sesuatu di kehidupan nyata. Centang hal-hal yang selesai; ini menyesuaikan dengan hari Anda, suasana hati Anda, dan waktu."
-      },
-      "rightNow": {
-        "title": "5. Saat ini",
-        "body": "Kewalahan, cemas, terlalu banyak berpikir, tidak bisa tidur, mati rasa, kesepian, panik, berduka. Ketuk salah satu dan langkah terpandu langsung dimulai — opsi baru setiap kali sampai Anda merasa lebih stabil."
-      },
-      "thera": {
-        "title": "6. Thera, teman Anda",
-        "body": "Teman AI yang mengingat apa yang penting bagi Anda dan melanjutkan dari tempat Anda berhenti. Pikirkan sesuatu, atau sekadar keluarkan isi hati Anda. Thera adalah dukungan, bukan klinisi."
-      },
-      "theraMemory": {
-        "title": "7. Apa yang diingat Thera",
-        "body": "Thera menyimpan ingatan singkat tentang hal-hal yang Anda katakan penting — orang, tekanan, apa yang membantu. Anda bisa melihat dan menghapusnya kapan saja di bawah Memori."
-      },
-      "journal": {
-        "title": "8. Jurnal dan refleksi",
-        "body": "Tulis bebas, atau gunakan petunjuk yang disesuaikan dengan waktu hari dan perasaan Anda. Entri lama dan check-in hidup bersama dalam riwayat Anda."
+        "title": "Fokus Hari Ini",
+        "body": "Rencana singkat yang dibangun dari apa yang telah Anda ceritakan — biasanya sesuatu di dalam aplikasi dan sesuatu di kehidupan nyata. Centang hal-hal yang selesai; ini menyesuaikan dengan hari Anda, suasana hati Anda, dan waktu.",
+        "actionLabel": "Show me my focus"
       },
       "toolkit": {
-        "title": "9. Perangkat alat",
-        "body": "Latihan praktis yang dikelompokkan berdasarkan tujuannya: grounding, menantang pikiran, TIPP, cold reset, tidur, waktu khawatir, self-compassion, dan lainnya. Setiap alat memandu Anda langkah demi langkah."
-      },
-      "guidedTracks": {
-        "title": "10. Program terpandu",
-        "body": "Program terstruktur untuk kecemasan, suasana hati rendah, trauma, kelelahan, transisi hidup, dan lainnya. Pelajaran singkat dengan satu praktik setiap kali — plus opsi energi rendah untuk hari-hari berat."
-      },
-      "everydaySupport": {
-        "title": "11. Dukungan sehari-hari",
-        "body": "Hal-hal kecil di antara yang besar: pendamping untuk dibaca, ritual malam untuk menutup hari, dan dorongan lembut ketika Anda lama diam."
-      },
-      "savedWork": {
-        "title": "12. Pekerjaan tersimpan",
-        "body": "Apa pun yang belum selesai — alat yang Anda mulai, pelajaran dari program, tugas yang diberikan terapis Anda — menunggu di sini dengan tautan langsung untuk kembali. Tandai selesai dan itu akan hilang."
+        "title": "Perangkat alat",
+        "body": "Latihan praktis yang dikelompokkan berdasarkan tujuannya: grounding, menantang pikiran, TIPP, cold reset, tidur, waktu khawatir, self-compassion, dan lainnya. Setiap alat memandu Anda langkah demi langkah.",
+        "actionLabel": "Open the toolkit"
       },
       "progress": {
-        "title": "13. Kemajuan",
-        "body": "Jawaban jelas untuk \"apakah saya membaik?\", lalu kisah Anda: suasana hati dan stres selama 7, 30, atau 90 hari, perbandingan dulu-dan-sekarang, waktu pemulihan, pencapaian, dan kemajuan program."
-      },
-      "wellbeingScore": {
-        "title": "14. Skor kesejahteraan Anda",
-        "body": "Satu angka dari 100 yang dibangun dari konsistensi, suasana hati, pemulihan, dan area yang Anda katakan penting. Selalu menjelaskan mengapa berubah — ini bukan diagnosis."
-      },
-      "assessments": {
-        "title": "15. Asesmen",
-        "body": "Kuesioner yang diakui (PHQ-9, GAD-7, WHO-5, dan lainnya) yang bisa Anda isi kapan saja. Skor dijelaskan dalam bahasa sederhana dan dilacak dari waktu ke waktu."
-      },
-      "peerCircles": {
-        "title": "16. Lingkaran sebaya",
-        "body": "Kelompok kecil yang dimoderasi seputar pengalaman bersama. Bergabung dengan daftar tunggu, ditempatkan dalam sebuah lingkaran, dan ikut serta sebanyak atau sesedikit yang Anda mau."
-      },
-      "workingWithTherapist": {
-        "title": "17. Bekerja dengan terapis",
-        "body": "Temukan satu di direktori, atau terhubung menggunakan undangan dari terapis Anda. Anda memilih apa yang mereka lihat, dan Anda bisa memutuskan koneksi kapan saja — akses berakhir seketika."
-      },
-      "notificationsRequests": {
-        "title": "18. Notifikasi dan permintaan",
-        "body": "Lonceng menyimpan pembaruan; Permintaan menyimpan apa pun yang butuh ya atau tidak — undangan koneksi dan waktu sesi. Tidak ada yang pernah diputuskan untuk Anda."
-      },
-      "privacySafety": {
-        "title": "19. Privasi dan keamanan",
-        "body": "TheraLink bersifat pribadi untuk Anda. Terenkripsi, tidak pernah digunakan untuk melatih AI, dan tidak ada yang sampai ke terapis kecuali Anda membagikannya. TheraLink bukan layanan darurat — dalam krisis, gunakan Dapatkan bantuan."
-      },
-      "settings": {
-        "title": "20. Pengaturan",
-        "body": "Area fokus Anda, pengingat, bahasa, dan \"Bagaimana Thera berbicara kepada Anda\" — kata ganti dan nada bicara, agar kata-katanya sesuai dengan Anda. Anda juga bisa menghapus akun dan semua data Anda.",
-        "actionLabel": "Buka Pengaturan sekarang"
+        "title": "Kemajuan",
+        "body": "Jawaban jelas untuk \"apakah saya membaik?\", lalu kisah Anda: suasana hati dan stres selama 7, 30, atau 90 hari, perbandingan dulu-dan-sekarang, waktu pemulihan, pencapaian, dan kemajuan program.",
+        "actionLabel": "See my progress"
       },
       "youreReady": {
         "title": "Anda siap",
         "body": "Mulailah dengan check-in — kurang dari satu menit. Anda bisa memutar ulang tur ini kapan saja dari Pengaturan.",
         "cta": "Mulai check-in pertama saya"
+      }
+    },
+    "therapist": {
+      "next": "Berikutnya",
+      "welcome": {
+        "title": "Selamat datang di TheraLink",
+        "body": "Tur lengkap konsol Anda: klien, permintaan, sesi, catatan, tugas, wawasan, dan cara agar mudah ditemukan. Sekitar dua menit.",
+        "cta": "Mulai tur"
+      },
+      "clients": {
+        "title": "Klien",
+        "body": "Semua klien yang terhubung dalam satu daftar, diurutkan berdasarkan siapa yang paling membutuhkan Anda. Buka seorang klien untuk melihat linimasa, check-in, refleksi bersama, asesmen, catatan, dan tugas mereka.",
+        "actionLabel": "Open my clients"
+      },
+      "requests": {
+        "title": "Permintaan",
+        "body": "Permintaan koneksi dari klien dan permintaan sesi sama-sama masuk ke Permintaan. Terima atau tolak; menerima sesi langsung menempatkannya di jadwal Anda dan memberi tahu klien secara otomatis bahwa sesi disetujui.",
+        "actionLabel": "Open requests"
+      },
+      "sessions": {
+        "title": "Sesi",
+        "body": "Hari Ini, Mendatang, dan Lalu dalam satu tempat. Jadwalkan sesi, jalankan lewat video aman langsung dari TheraLink, dan jadwalkan ulang atau batalkan dengan klien yang diberi tahu secara otomatis.",
+        "actionLabel": "Open my sessions"
+      },
+      "publicProfile": {
+        "title": "Profil publik",
+        "body": "Cara Anda bekerja, modalitas, spesialisasi, biaya, bahasa, dan ulasan. Semuanya dapat diedit dan tersimpan saat Anda mengetik. Perubahan pada kredensial ditinjau oleh admin, biasanya dalam 24 jam.",
+        "actionLabel": "Edit profil saya sekarang"
+      },
+      "youreSetUp": {
+        "title": "Anda sudah siap",
+        "body": "Lengkapi profil Anda agar klien bisa menemukan Anda. Anda bisa memutar ulang tur ini kapan saja dari pengaturan profil Anda.",
+        "cta": "Buka profil saya"
       }
     }
   },

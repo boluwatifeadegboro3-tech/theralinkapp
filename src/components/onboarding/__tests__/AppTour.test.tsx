@@ -75,11 +75,11 @@ describe("AppTour", () => {
     await waitFor(() => expect(screen.getByText("Welcome to TheraLink")).toBeInTheDocument(), { timeout: 2000 });
 
     // Body copy is role-specific even though the title is shared wording.
-    expect(screen.getByText(/track how you.re doing, get support in hard moments/i)).toBeInTheDocument();
-    expect(screen.queryByText(/full walkthrough of your console/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/so you know where everything lives/i)).toBeInTheDocument();
+    expect(screen.queryByText(/quick steps around your console/i)).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Start the tour" }));
-    await waitFor(() => expect(screen.getByText("1. Home")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Show me" }));
+    await waitFor(() => expect(screen.getByText("Start with a check-in")).toBeInTheDocument());
   });
 
   it("shows the therapist walkthrough for a therapist, not the client one", async () => {
@@ -87,19 +87,19 @@ describe("AppTour", () => {
     render(<AppTour />, { initialEntries: ["/therapist"] });
 
     await waitFor(() => expect(screen.getByText("Welcome to TheraLink")).toBeInTheDocument(), { timeout: 2000 });
-    expect(screen.getByText(/full walkthrough of your console/i)).toBeInTheDocument();
-    expect(screen.queryByText(/track how you.re doing, get support in hard moments/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/quick steps around your console/i)).toBeInTheDocument();
+    expect(screen.queryByText(/so you know where everything lives/i)).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Start the tour" }));
-    await waitFor(() => expect(screen.getByText("1. Your workspace")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Show me" }));
+    await waitFor(() => expect(screen.getByText("Clients")).toBeInTheDocument());
   });
 
   it("highlights the real element when one exists, and falls back to a centered card when it doesn't", async () => {
     authAs("client");
     render(
       <>
-        {/* Matches the client tour's second step (spotlight: 'nav-home'). */}
-        <div data-tour="nav-home">Home</div>
+        {/* Matches the client tour's second step (spotlight: 'checkin-quick'). */}
+        <div data-tour="checkin-quick">Home</div>
         <AppTour />
       </>,
       { initialEntries: ["/dashboard"] },
@@ -110,11 +110,11 @@ describe("AppTour", () => {
     await waitFor(() => expect(screen.getByText("Welcome to TheraLink")).toBeInTheDocument(), { timeout: 2000 });
     expect(screen.queryByTestId("tour-spotlight-highlight")).not.toBeInTheDocument();
 
-    // Step 1 ("home") points at the real `nav-home` element rendered above,
+    // Step 1 ("check-in") points at the real `checkin-quick` element rendered above,
     // which the jsdom geometry stub reports as on-screen — the spotlight
     // should now render instead of the centered card.
-    fireEvent.click(screen.getByRole("button", { name: "Start the tour" }));
-    await waitFor(() => expect(screen.getByText("1. Home")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Show me" }));
+    await waitFor(() => expect(screen.getByText("Start with a check-in")).toBeInTheDocument());
     await waitFor(() => expect(screen.getByTestId("tour-spotlight-highlight")).toBeInTheDocument());
   });
 });
