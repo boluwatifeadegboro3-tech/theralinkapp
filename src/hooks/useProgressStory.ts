@@ -9,7 +9,7 @@ export type StoryRange = '7d' | '30d' | '90d' | '1y';
 export const STORY_RANGE_DAYS: Record<StoryRange, number> = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 };
 export interface DayPoint { date: string; value: number | null; entries: number; state: 'steady' | 'mixed' | 'hard' | 'activity' | 'empty' }
 export interface ChangeItem { key: string; label: string; sentence: string; direction: 'up' | 'down' | 'flat'; good: boolean }
-export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern' }
+export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern'; when: string | null }
 export interface HelpItem { label: string; occurrences: number; status: 'helped before' | 'worth trying again' | 'not enough evidence yet'; sentence: string }
 export interface JourneyItem { id: string; date: string; kind: HistoryEntryKind | 'action'; label: string; detail: string; href: string | null }
 export interface ProgressStory {
