@@ -767,6 +767,36 @@ export default function CheckInFlow() {
                 />
               )}
 
+              {phase === 'closing' && (
+                <div className="space-y-6 text-center">
+                  <p className="eyebrow" style={{ color: FOREST }}>I hear you</p>
+                  <p
+                    className="italic px-2"
+                    style={{
+                      fontFamily: "'Cormorant Garamond', serif",
+                      color: FOREST_DEEP,
+                      fontSize: 22,
+                      lineHeight: 1.5,
+                      maxWidth: 520,
+                      margin: '0 auto',
+                    }}
+                  >
+                    {aiSummary || "Thank you for staying with that. I've got what you shared, and I'm keeping all of it."}
+                  </p>
+                  <p className="text-[14px]" style={{ color: INK_SOFT }}>
+                    Two quick ones left, then I'll suggest what might help right now.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setPhase('scale')}
+                    className="rounded-full px-6 py-3 text-[14px] font-medium"
+                    style={{ background: FOREST, color: WHITE }}
+                  >
+                    Continue
+                  </button>
+                </div>
+              )}
+
               {phase === 'scale' && (
                 <StepVitals
                   wellbeing={wellbeing}
