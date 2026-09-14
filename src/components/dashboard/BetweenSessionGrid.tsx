@@ -59,11 +59,11 @@ const TILES = [
     to: '/memory',
   },
   {
-    id: 'tools',
+    id: 'toolkit',
     icon: Wrench,
-    label: 'Toolkit · Tools',
-    description: 'Evidence-based exercises',
-    to: '/tools',
+    label: 'Toolkit',
+    description: 'Evidence-based exercises and coping skills',
+    to: '/toolkit',
   },
   {
     id: 'find-therapist',
@@ -78,13 +78,6 @@ const TILES = [
     label: 'Support Circles',
     description: 'Connect with others going through the same thing',
     to: '/circles',
-  },
-  {
-    id: 'skills',
-    icon: Book,
-    label: 'Toolkit · Skills',
-    description: 'Bite-sized coping skills',
-    to: '/skill-library',
   },
   {
     id: 'library',
