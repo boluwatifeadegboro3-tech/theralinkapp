@@ -46,15 +46,16 @@ export function useScrollRestoration(_el?: HTMLElement | null) {
     // trying to return to, which is what made the dashboard snap to the top.
     let restoring = false;
 
-    // A saved offset means the user has been on this screen before in this
-    // session, so coming back to it should land where they left off — whether
-    // that was a browser back, an in-app back button or a nav tap.
+    // Only a *return* restores the old offset: a browser back, an in-app back
+    // button, or a nav tap explicitly flagged as a return. Opening a screen
+    // fresh must always start at the top, even if it was visited earlier in
+    // this session.
     const raw = sessionStorage.getItem(key);
     const stored = raw ? parseInt(raw, 10) : NaN;
     const y = Number.isNaN(stored) ? memoryOffsets.get(key) ?? 0 : stored;
     const hasSaved = y > 0;
 
-    if (navType === 'POP' || flagged || hasSaved) {
+    if (navType === 'POP' || flagged) {
       if (hasSaved) {
         restoring = true;
         const start = Date.now();
