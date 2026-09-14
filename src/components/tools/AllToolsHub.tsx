@@ -484,6 +484,21 @@ function TherapistAssignedSection({ onOpen }: { onOpen: (assignment: Assignment)
   );
 }
 
+/**
+ * A flat, searchable index of every evidence-based exercise, used by the
+ * Toolkit finder so a person can describe what is happening and get only
+ * the exercises that match.
+ */
+export const TOOL_INDEX = SECTIONS.flatMap((section) =>
+  section.tools.map((tool) => ({
+    id: tool.id,
+    title: tool.title,
+    detail: tool.description,
+    meta: `${tool.time} · ${section.label}`,
+    text: `${tool.title} ${tool.description} ${section.label} ${section.subtitle} ${section.info}`,
+  })),
+);
+
 // ─── Tool card ───────────────────────────────────────────────────────────────
 function ToolCard({ tool, onClick }: { tool: ToolDef; onClick: () => void }) {
   return (
