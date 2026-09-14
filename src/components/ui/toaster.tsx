@@ -1,7 +1,10 @@
+import * as React from "react";
 import { useToast } from "@/hooks/use-toast";
 import { Toast, ToastClose, ToastDescription, ToastProvider, ToastTitle, ToastViewport } from "@/components/ui/toast";
 
-export function Toaster() {
+// forwardRef so a parent handing this a ref never triggers React's
+// "function components cannot be given refs" warning.
+export const Toaster = React.forwardRef<HTMLDivElement>((_props, _ref) => {
   const { toasts } = useToast();
 
   return (

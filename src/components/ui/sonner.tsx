@@ -26,6 +26,7 @@ const Toaster = React.forwardRef<HTMLElement, ToasterProps>(({ ...props }, _ref)
       {...props}
     />
   );
-};
+});
+Toaster.displayName = "Toaster";
 
 export { Toaster, toast };
