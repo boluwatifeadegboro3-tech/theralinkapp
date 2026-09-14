@@ -1,8 +1,7 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Compass } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
+import { TrackFinder } from '@/components/tracks/TrackFinder';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useSubscription } from '@/hooks/useSubscription';
