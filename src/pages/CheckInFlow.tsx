@@ -722,7 +722,7 @@ export default function CheckInFlow() {
     exit();
   };
 
-  const stepIdx = phase === 'result' ? 4 : phase === 'scale' ? 1 : 0;
+  const stepIdx = phase === 'result' ? 4 : phase === 'scale' || phase === 'closing' ? 1 : 0;
 
   // --- Render --------------------------------------------------------------
   return (
