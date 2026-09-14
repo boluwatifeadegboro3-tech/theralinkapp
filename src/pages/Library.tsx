@@ -1,16 +1,15 @@
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Layers } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { usePageMeta } from '@/hooks/usePageMeta';
-import { ToolkitFinder } from '@/components/toolkit/ToolkitFinder';
+import { TrackFinder } from '@/components/tracks/TrackFinder';
+import { supabase } from '@/integrations/supabase/client';
 
 /**
- * /library — On-demand reading. Companions first (short, emotionally-specific),
- * then Programs (longer, structured).
- *
- * Framing: a place to return to, not a syllabus. No completion percentages,
- * no "module 1 of 8" pressure. Tap what helps right now.
+ * /library — On-demand reading. Describe what you are looking for and the
+ * right reads are offered; otherwise browse the programmes.
  */
 export default function Library() {
   usePageMeta({
@@ -18,6 +17,15 @@ export default function Library() {
     description: 'On-demand reads and longer programs. No course pressure. Tap what helps right now.',
   });
   const navigate = useNavigate();
+  const [tracks, setTracks] = useState<{ id: string; name: string; description: string | null }[]>([]);
+
+  useEffect(() => {
+    supabase
+      .from('tracks')
+      .select('id, name, description')
+      .order('name')
+      .then(({ data }) => setTracks(data ?? []));
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
@@ -29,13 +37,12 @@ export default function Library() {
       </header>
 
       <main className="flex-1 w-full md:max-w-none max-w-xl mx-auto md:mx-0 px-5 md:px-10 py-6 space-y-6">
-        <ToolkitFinder />
+        <TrackFinder tracks={tracks} onSelect={(trackId) => navigate(`/tracks?trackId=${trackId}`)} />
+
         <p className="text-sm text-muted-foreground leading-relaxed">
-          A place to return to. not a syllabus. Nothing here needs to be finished.
-          Tap what helps right now.
+          A place to return to, not a syllabus. Nothing here needs to be finished. Tap what helps right now.
         </p>
 
-        {/* Programs. longer, structured */}
         <button
           type="button"
           onClick={() => navigate('/tracks')}

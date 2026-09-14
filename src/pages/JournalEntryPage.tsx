@@ -137,16 +137,35 @@ function JournalReader({ entry, body, tags }: { entry: Entry; body: string; tags
   </article>;
 }
 
+/** What the person actually did after this check-in, and how it felt. */
+function useCheckInCompletions(checkInId: string) {
+  const [rows, setRows] = useState<{ id: string; action_title: string; found_helpful: boolean | null; response_text: string | null }[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    void supabase
+      .from('action_completions')
+      .select('id, action_title, found_helpful, response_text')
+      .eq('checkin_id', checkInId)
+      .order('completed_at', { ascending: true })
+      .then(({ data }) => { if (!cancelled) setRows(data ?? []); });
+    return () => { cancelled = true; };
+  }, [checkInId]);
+  return rows;
+}
+
 function CheckInReader({ entry, turns, tags }: { entry: Entry; turns: Turn[]; tags: string[] }) {
   const steps = entry.next_steps?.steps ?? [];
+  const completions = useCheckInCompletions(entry.id);
   return <article className="mt-4 space-y-9">
     <div><h1 className="font-display text-3xl">Your check-in</h1><p className="mt-2 text-sm text-muted-foreground">The conversation as it happened.</p></div>
     {turns.length > 0 ? <section className="space-y-5" aria-label="Check-in conversation">{turns.map((turn, index) => <div key={`${index}-${turn.question}`} className="border-l-2 border-primary/25 pl-4"><p className="text-sm text-muted-foreground">Thera · {turn.question}</p><p className="mt-2 whitespace-pre-wrap text-[16px] leading-7">{turn.answer}</p></div>)}</section> : <p className="whitespace-pre-wrap text-[16px] leading-7">{entry.free_text || entry.reflection_text || 'No conversation was saved for this older check-in.'}</p>}
     {entry.reflection && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>What I heard</p><p className="mt-3 font-display text-xl italic leading-8">{cleanAiText(entry.reflection)}</p></section>}
     {(tags.length > 0 || entry.mood_int != null || entry.stress_int != null) && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">How it felt</p><p className="mt-3 text-sm">{tags.join(' · ')}{tags.length > 0 && (entry.mood_int != null || entry.stress_int != null) ? ' · ' : ''}{entry.mood_int != null ? `Mood ${entry.mood_int}/10` : ''}{entry.mood_int != null && entry.stress_int != null ? ' · ' : ''}{entry.stress_int != null ? `Stress ${entry.stress_int}/10` : ''}</p></section>}
     {steps.length > 0 && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">What was suggested</p><div className="mt-3 divide-y divide-border">{steps.map((step) => <div key={step.id} className="py-3"><p className="font-medium">{step.title}</p><p className="mt-1 text-sm text-muted-foreground">{step.detail}</p></div>)}</div>{entry.helped_response && <p className="mt-3 text-sm" style={{ color: MUTED }}>You marked this as {entry.helped_response === 'yes' ? 'helpful' : entry.helped_response === 'no' ? 'not different' : 'a little helpful'}.</p>}</section>}
+    {completions.length > 0 && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">What you did</p><div className="mt-3 divide-y divide-border">{completions.map((item) => <div key={item.id} className="py-3"><p className="font-medium">{item.action_title}</p><p className="mt-1 text-sm text-muted-foreground">{item.found_helpful === true ? 'You said this helped.' : item.found_helpful === false ? 'You said this did not change much.' : 'Completed.'}{item.response_text ? ` “${item.response_text}”` : ''}</p></div>)}</div></section>}
   </article>;
 }
+
 
 function RitualReader({ entry }: { entry: Entry }) {
   const prompts = entry.additional_notes?.prompts?.filter((item) => item.answer) ?? [];

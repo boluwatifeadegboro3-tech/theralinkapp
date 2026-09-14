@@ -9,7 +9,7 @@ export type StoryRange = '7d' | '30d' | '90d' | '1y';
 export const STORY_RANGE_DAYS: Record<StoryRange, number> = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 };
 export interface DayPoint { date: string; value: number | null; entries: number; state: 'steady' | 'mixed' | 'hard' | 'activity' | 'empty' }
 export interface ChangeItem { key: string; label: string; sentence: string; direction: 'up' | 'down' | 'flat'; good: boolean }
-export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern' }
+export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern'; when: string | null }
 export interface HelpItem { label: string; occurrences: number; status: 'helped before' | 'worth trying again' | 'not enough evidence yet'; sentence: string }
 export interface JourneyItem { id: string; date: string; kind: HistoryEntryKind | 'action'; label: string; detail: string; href: string | null }
 export interface ProgressStory {
@@ -89,14 +89,48 @@ export function useProgressStory(range: StoryRange) {
       });
 
       const counts = new Map<string, number>();
-      const bump = (raw: unknown) => { const value = readable(raw); if (value && value.length <= 50 && value !== 'evening ritual') counts.set(value, (counts.get(value) ?? 0) + 1); };
+      // When each theme tends to show up, taken from the hour it was saved.
+      const bands = new Map<string, Map<string, number>>();
+      const bandOf = (iso: unknown) => {
+        const hour = typeof iso === 'string' ? new Date(iso).getHours() : NaN;
+        if (Number.isNaN(hour)) return null;
+        if (hour < 12) return 'mornings';
+        if (hour < 17) return 'afternoons';
+        if (hour < 22) return 'evenings';
+        return 'late at night';
+      };
+      const bump = (raw: unknown, at?: unknown) => {
+        const value = readable(raw);
+        if (!value || value.length > 50 || value === 'evening ritual') return;
+        counts.set(value, (counts.get(value) ?? 0) + 1);
+        const band = bandOf(at);
+        if (!band) return;
+        const inner = bands.get(value) ?? new Map<string, number>();
+        inner.set(band, (inner.get(band) ?? 0) + 1);
+        bands.set(value, inner);
+      };
       for (const row of current) {
-        (row.feeling_tags ?? []).forEach(bump); (row.body_zones ?? []).forEach(bump);
-        (row.additional_notes?.themes ?? []).forEach(bump); (row.additional_notes?.concerns ?? []).forEach((item: any) => bump(item?.label));
+        (row.feeling_tags ?? []).forEach((item: unknown) => bump(item, row.created_at));
+        (row.body_zones ?? []).forEach((item: unknown) => bump(item, row.created_at));
+        (row.additional_notes?.themes ?? []).forEach((item: unknown) => bump(item, row.created_at));
+        (row.additional_notes?.concerns ?? []).forEach((item: any) => bump(item?.label, row.created_at));
       }
-      for (const row of dimensions) { (row.data?.tags ?? []).forEach(bump); (row.data?.words ?? []).forEach(bump); }
-      for (const row of tools) { bump(row.entry_data?.theme); bump(row.entry_data?.focus_area); bump(row.entry_data?.emotion); }
-      const patterns = [...counts.entries()].filter(([, count]) => count >= 2).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([label, count]) => ({ label, count, confidence: count >= 3 ? 'pattern' as const : 'early observation' as const }));
+      for (const row of dimensions) {
+        (row.data?.tags ?? []).forEach((item: unknown) => bump(item, row.created_at));
+        (row.data?.words ?? []).forEach((item: unknown) => bump(item, row.created_at));
+      }
+      for (const row of tools) {
+        bump(row.entry_data?.theme, row.created_at);
+        bump(row.entry_data?.focus_area, row.created_at);
+        bump(row.entry_data?.emotion, row.created_at);
+      }
+      const patterns: PatternItem[] = [...counts.entries()].filter(([, count]) => count >= 2).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([label, count]) => {
+        const inner = [...(bands.get(label)?.entries() ?? [])].sort((a, b) => b[1] - a[1]);
+        const top = inner[0];
+        // Only claim a time of day when most of the mentions actually cluster there.
+        const when = top && top[1] >= 2 && top[1] / count >= 0.6 ? top[0] : null;
+        return { label, count, confidence: count >= 3 ? 'pattern' as const : 'early observation' as const, when };
+      });
 
       const actionGroups = new Map<string, { total: number; helpful: number }>();
       for (const action of actions) {

@@ -376,10 +376,15 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
 
   // Today's Focus is a plain ordered list of actions. Time-of-day labels were
   // removed, and the plan is no longer capped at one action per slot.
-  const actions = useMemo(
+  const allActions = useMemo(
     () => [...recs].sort((a, b) => slotRank(a.slot) - slotRank(b.slot)),
     [recs],
   );
+  // Long plans (several focus areas) stay readable: first four, then the rest
+  // behind a "Show more" — nothing is dropped.
+  const [showAllActions, setShowAllActions] = useState(false);
+  const actions = showAllActions ? allActions : allActions.slice(0, 4);
+  const hiddenActionCount = allActions.length - actions.length;
 
   const planTitle = recs.find((r) => r.plan_title)?.plan_title ?? null;
   const planSummary = recs.find((r) => r.plan_summary)?.plan_summary ?? null;
@@ -631,6 +636,30 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           })}
         </AnimatePresence>
 
+        {hiddenActionCount > 0 && (
+          <li>
+            <button
+              type="button"
+              onClick={() => setShowAllActions(true)}
+              className="w-full rounded-xl px-3 py-2.5 text-[12.5px] font-medium"
+              style={{ background: 'rgba(74,124,106,0.06)', border: '1px solid rgba(74,124,106,0.18)', color: SAGE }}
+            >
+              Show {hiddenActionCount} more
+            </button>
+          </li>
+        )}
+        {showAllActions && allActions.length > 4 && (
+          <li>
+            <button
+              type="button"
+              onClick={() => setShowAllActions(false)}
+              className="w-full rounded-xl px-3 py-2.5 text-[12.5px] font-medium text-muted-foreground"
+            >
+              Show fewer
+            </button>
+          </li>
+        )}
+
         {recsLoading && actions.length === 0 && (
           <>
             {[0, 1, 2, 3].map((i) => (
@@ -720,14 +749,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
         <CrisisSupportLink label={t('todaysFocus.path.needUrgentHelp')} />
         <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => navigate('/focus/path')}
-            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
-            style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: SAGE }}
-          >
-            <Compass className="h-3.5 w-3.5" /> {t('todaysFocus.path.talkThroughSomething')}
-          </button>
           <button
             type="button"
             onClick={() => navigate('/focus/goal')}
