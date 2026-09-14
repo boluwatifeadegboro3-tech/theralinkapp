@@ -137,8 +137,25 @@ function JournalReader({ entry, body, tags }: { entry: Entry; body: string; tags
   </article>;
 }
 
+/** What the person actually did after this check-in, and how it felt. */
+function useCheckInCompletions(checkInId: string) {
+  const [rows, setRows] = useState<{ id: string; action_title: string; found_helpful: boolean | null; response_text: string | null }[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    void supabase
+      .from('action_completions')
+      .select('id, action_title, found_helpful, response_text')
+      .eq('checkin_id', checkInId)
+      .order('completed_at', { ascending: true })
+      .then(({ data }) => { if (!cancelled) setRows(data ?? []); });
+    return () => { cancelled = true; };
+  }, [checkInId]);
+  return rows;
+}
+
 function CheckInReader({ entry, turns, tags }: { entry: Entry; turns: Turn[]; tags: string[] }) {
   const steps = entry.next_steps?.steps ?? [];
+  const completions = useCheckInCompletions(entry.id);
   return <article className="mt-4 space-y-9">
     <div><h1 className="font-display text-3xl">Your check-in</h1><p className="mt-2 text-sm text-muted-foreground">The conversation as it happened.</p></div>
     {turns.length > 0 ? <section className="space-y-5" aria-label="Check-in conversation">{turns.map((turn, index) => <div key={`${index}-${turn.question}`} className="border-l-2 border-primary/25 pl-4"><p className="text-sm text-muted-foreground">Thera · {turn.question}</p><p className="mt-2 whitespace-pre-wrap text-[16px] leading-7">{turn.answer}</p></div>)}</section> : <p className="whitespace-pre-wrap text-[16px] leading-7">{entry.free_text || entry.reflection_text || 'No conversation was saved for this older check-in.'}</p>}
