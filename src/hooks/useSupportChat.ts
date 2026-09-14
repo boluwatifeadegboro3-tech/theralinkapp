@@ -119,7 +119,7 @@ export function useSupportChat() {
             role: 'assistant',
             content: `I'm right here${feeling ? `, and ${feeling} sounds heavy to be carrying` : ''}. I've got what you already said${mainConcern ? ` about “${mainConcern}”` : ''}, so nothing needs explaining twice. Say as much or as little as you want — I'm listening.`,
             timestamp: new Date(),
-            chips: ['There's more to it', 'I just need to vent', 'Sit with me for a bit'],
+            chips: ["There's more to it", 'I just need to vent', 'Sit with me for a bit'],
           },
         ];
       });
