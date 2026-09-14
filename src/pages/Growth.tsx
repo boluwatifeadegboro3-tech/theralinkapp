@@ -50,7 +50,7 @@ export default function Growth() {
 
         <section><SectionHeading number="04" title="Your journey" subtitle="Check-ins, journal entries, rituals, reflections and completed actions in one timeline." /><div className="mt-5 divide-y divide-border border-y border-border">{data.journey.slice(0, 12).map((item) => { const content = <div className="flex items-start gap-3 py-4"><span className="mt-0.5 text-muted-foreground">{item.kind === 'action' ? <ListChecks className="h-4 w-4" /> : <Compass className="h-4 w-4" />}</span><div className="min-w-0 flex-1"><div className="flex items-baseline justify-between gap-3"><p className="truncate text-sm font-medium">{item.label}</p><time className="shrink-0 text-[11px] text-muted-foreground">{new Date(item.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</time></div>{item.detail && <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground">{item.detail}</p>}</div></div>; return item.href ? <Link key={item.id} to={item.href}>{content}</Link> : <div key={item.id}>{content}</div>; })}</div><Link to="/journal" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary">See all saved history <ArrowRight className="h-4 w-4" /></Link></section>
 
-        <MonthInReview /><WeeklyFeedbackStrip /><PrivacyNote />
+        <MonthInReview /><PrivacyNote />
       </>}
     </div></main><MobileBottomNav />
   </div>;
