@@ -524,7 +524,7 @@ function ToolCard({ tool, onClick }: { tool: ToolDef; onClick: () => void }) {
 }
 
 // ─── Main hub ────────────────────────────────────────────────────────────────
-export function AllToolsHub() {
+export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: boolean) => void } = {}) {
   const { t } = useTranslation('tools');
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -549,6 +549,12 @@ export function AllToolsHub() {
   useEffect(() => {
     if (activeSectionId || activeToolId) window.scrollTo({ top: 0, behavior: 'auto' });
   }, [activeSectionId, activeToolId]);
+
+  // Let the page around the hub know a tool is open, so the finder and the
+  // section switcher can step out of the way instead of sitting above it.
+  useEffect(() => {
+    onActiveChange?.(Boolean(activeToolId || therapistAssignment));
+  }, [activeToolId, therapistAssignment, onActiveChange]);
 
   const activeSection = SECTIONS.find((s) => s.id === activeSectionId);
   const activeTool = activeSection?.tools.find((t) => t.id === activeToolId);
@@ -596,7 +602,6 @@ export function AllToolsHub() {
           <ArrowLeft className="h-3.5 w-3.5 mr-1" /> {activeSection.label}
         </Button>
         {activeTool.component}
-        <ToolNextStep />
       </div>
     );
   }
