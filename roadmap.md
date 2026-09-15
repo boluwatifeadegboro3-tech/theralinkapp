@@ -18,4 +18,4 @@
 - [x] Enforce two-step verification during sign-in
 - [x] End other-device sessions immediately when an account is deleted
 - [x] Fix connected-client therapist rating updates
-- [ ] Validate dark mode, transitions, tour, ratings, and security flows
+- [x] Validate dark mode, transitions, tour, ratings, and security flows
