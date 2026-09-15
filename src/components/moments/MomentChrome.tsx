@@ -66,12 +66,12 @@ export function MomentChrome({
       </div>
 
       {/* Body */}
-      <main className="flex-1 flex flex-col w-full max-w-md mx-auto px-5 pb-24 relative z-10">
+      <main className="flex-1 flex flex-col w-full max-w-md mx-auto px-5 pb-8 relative z-10">
         {children}
       </main>
 
       {/* Crisis link */}
-      <div className="fixed bottom-4 left-0 right-0 text-center pointer-events-none z-20">
+      <div className="shrink-0 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] text-center pointer-events-none relative z-20">
         <Link
           to="/get-help"
           className="pointer-events-auto inline-block text-[11px] tracking-wide underline-offset-4 hover:underline transition-opacity"
