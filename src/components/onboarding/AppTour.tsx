@@ -14,6 +14,7 @@ import { supabase } from '@/integrations/supabase/client';
 import theralinkLogo from '@/assets/theralink-logo.webp';
 import { OVERLAY_PRIORITY, useOverlaySlot } from '@/lib/overlayQueue';
 import { useSpotlightTarget, type SpotlightRect } from './TourSpotlight';
+import { THERAPIST_SETUP_SAVED_EVENT } from '@/lib/tourEvents';
 
 const CLIENT_KEY = 'theralink_tour_client_seen';
 const THERAPIST_KEY = 'theralink_tour_therapist_seen';
@@ -35,9 +36,14 @@ interface Step {
   icon?: LucideIcon;
   /** A concrete "go do this now" action shown alongside Next — for steps
    * that are actual setup tasks (availability, profile, invites), not just
-   * things to read about. Navigates and ends the tour, since it takes the
-   * person to a different screen. */
+   * things to read about. Navigates the person to a different screen. */
   action?: { label: string; onClick: () => void };
+  /** For a necessary-setup step: instead of ending the tour when `action`
+   * is clicked, hide it and wait for this window event (fired once the
+   * person actually saves on the screen `action` sent them to) before
+   * resuming automatically at the next step. Without this, `action`
+   * behaves as before and ends the tour on click. */
+  pausesTourFor?: string;
 }
 
 export function AppTour() {
@@ -48,6 +54,10 @@ export function AppTour() {
   // The tour outranks every other prompt, so nothing appears on top of it.
   const canShow = useOverlaySlot('app-tour', OVERLAY_PRIORITY.tour, visible);
   const [step, setStep] = useState(0);
+  // Set while a necessary-setup step's action has sent the person to another
+  // screen: the tour is hidden (not ended) until that event fires, then it
+  // resumes at the next step on its own.
+  const [awaitingResume, setAwaitingResume] = useState<string | null>(null);
 
   const isTherapist = userRole === 'therapist' || userRole === 'admin';
   const storageKey = isTherapist ? THERAPIST_KEY : CLIENT_KEY;
@@ -95,6 +105,7 @@ export function AppTour() {
           cta: tt('next'),
           spotlight: 'therapist-profile',
           action: { label: tt('publicProfile.actionLabel'), onClick: () => navigate('/therapist?tab=profile') },
+          pausesTourFor: THERAPIST_SETUP_SAVED_EVENT,
         },
         {
           icon: CheckCircle2,
@@ -207,6 +218,18 @@ export function AppTour() {
     return () => window.removeEventListener(TOUR_EVENT, onStart);
   }, []);
 
+  // Resume a paused necessary-setup step once its screen reports a save.
+  useEffect(() => {
+    if (!awaitingResume) return;
+    const onSaved = () => {
+      setAwaitingResume(null);
+      setStep((s) => Math.min(s + 1, steps.length - 1));
+      setVisible(true);
+    };
+    window.addEventListener(awaitingResume, onSaved);
+    return () => window.removeEventListener(awaitingResume, onSaved);
+  }, [awaitingResume, steps.length]);
+
   // Replay via URL flag (?tour=1) so Settings can link here from another screen.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -236,6 +259,18 @@ export function AppTour() {
     }
   };
   const back = () => setStep((s) => Math.max(0, s - 1));
+
+  const runAction = () => {
+    current.action?.onClick();
+    if (current.pausesTourFor) {
+      // Hide (not end) — the effect above resumes at the next step once
+      // the destination screen reports the person actually saved.
+      setAwaitingResume(current.pausesTourFor);
+      setVisible(false);
+    } else {
+      dismiss();
+    }
+  };
 
   // Only found once the real element it names is actually on screen — a
   // step whose feature lives on a page the person isn't currently viewing
@@ -267,6 +302,7 @@ export function AppTour() {
               onNext={next}
               onBack={back}
               onDismiss={dismiss}
+              onAction={runAction}
             />
           </SpotlightStep>
         ) : (
@@ -280,6 +316,7 @@ export function AppTour() {
               onNext={next}
               onBack={back}
               onDismiss={dismiss}
+              onAction={runAction}
             />
           </CenteredStep>
         )
@@ -416,11 +453,12 @@ interface TourCardBodyProps {
   onNext: () => void;
   onBack: () => void;
   onDismiss: () => void;
+  onAction: () => void;
 }
 
 /** Progress header + icon/title/body + actions — identical whether the step
  * renders as a spotlight tooltip or a plain centered card. */
-function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, onDismiss }: TourCardBodyProps) {
+function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, onDismiss, onAction }: TourCardBodyProps) {
   return (
     <>
       <div className="px-5 pt-5 pb-0">
@@ -483,7 +521,7 @@ function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, on
         {current.action && (
           <Button
             className="w-full gap-2"
-            onClick={() => { current.action!.onClick(); onDismiss(); }}
+            onClick={onAction}
           >
             {current.action.label}
             <ChevronRight className="w-4 h-4" />

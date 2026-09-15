@@ -12,6 +12,7 @@ import { Calendar, Plus, Trash2, Clock, Loader2, Inbox } from 'lucide-react';
 import { format } from '@/lib/dateFormat';
 import type { Client } from './types';
 import type { TherapistView } from './TherapistSidebar';
+import { announceTherapistSetupSaved } from '@/lib/tourEvents';
 
 interface AvailabilitySlot {
   id: string;
@@ -126,6 +127,7 @@ export function TherapistAvailabilityManager({ activeClients, onNavigate }: Ther
     } else {
       toast({ title: t('availability.saved'), description: '' });
       fetchSlots();
+      announceTherapistSetupSaved();
     }
     setSavingSlot(false);
   };

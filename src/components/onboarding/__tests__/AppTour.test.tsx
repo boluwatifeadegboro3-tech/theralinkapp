@@ -52,6 +52,7 @@ vi.mock("@/integrations/supabase/client", () => ({ supabase: mockSupabase }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => mockUseAuth() }));
 
 import { AppTour } from "@/components/onboarding/AppTour";
+import { announceTherapistSetupSaved } from "@/lib/tourEvents";
 
 function authAs(role: "client" | "therapist", id = "user-1") {
   mockUseAuth.mockReturnValue({
@@ -116,5 +117,35 @@ describe("AppTour", () => {
     fireEvent.click(screen.getByRole("button", { name: "Show me" }));
     await waitFor(() => expect(screen.getByText("Start with a check-in")).toBeInTheDocument());
     await waitFor(() => expect(screen.getByTestId("tour-spotlight-highlight")).toBeInTheDocument());
+  });
+
+  it("hides (not ends) the tour on the profile/availability setup step, then resumes at the next step once saved", async () => {
+    authAs("therapist");
+    render(<AppTour />, { initialEntries: ["/therapist"] });
+
+    await waitFor(() => expect(screen.getByText("Welcome to TheraLink")).toBeInTheDocument(), { timeout: 2000 });
+    fireEvent.click(screen.getByRole("button", { name: "Show me" }));
+
+    // Step through Clients / Requests / Sessions via "Continue the tour"
+    // (the secondary button next to each step's own action) to reach the
+    // profile/availability setup step without navigating anywhere.
+    await waitFor(() => expect(screen.getByText("Clients")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
+    await waitFor(() => expect(screen.getByText("Requests")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
+    await waitFor(() => expect(screen.getByText("Sessions")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
+    await waitFor(() => expect(screen.getByText("Your public profile")).toBeInTheDocument());
+
+    // Clicking the step's real action ("Edit my profile") sends the person
+    // to the profile tab and hides the tour — it must not vanish for good.
+    fireEvent.click(screen.getByRole("button", { name: /edit my profile/i }));
+    await waitFor(() => expect(screen.queryByText("Your public profile")).not.toBeInTheDocument());
+    expect(screen.queryByText("You're set up")).not.toBeInTheDocument();
+
+    // Only once the profile/availability screen reports an actual save does
+    // the tour resume, landing on the next step.
+    announceTherapistSetupSaved();
+    await waitFor(() => expect(screen.getByText("You're set up")).toBeInTheDocument());
   });
 });
