@@ -11,26 +11,54 @@ import { useAuth } from '@/lib/auth';
 export function useTherapistUnreadMessageCount(): number {
   const { user } = useAuth();
   const [count, setCount] = useState(0);
+  const [activeClientIds, setActiveClientIds] = useState<string[]>([]);
 
+  // therapist_clients is inherently therapist-scoped, so this list can be
+  // kept fresh with a direct eq. filter, independent of the message count
+  // itself — refreshing it is what lets the message subscription below
+  // pick up a newly added or removed client.
   useEffect(() => {
     if (!user) {
+      setActiveClientIds([]);
+      return;
+    }
+    let cancelled = false;
+
+    const loadIds = async () => {
+      const { data } = await supabase
+        .from('therapist_clients')
+        .select('id')
+        .eq('therapist_user_id', user.id)
+        .eq('status', 'active');
+      if (!cancelled) setActiveClientIds((data ?? []).map((c) => c.id));
+    };
+    loadIds();
+
+    const channel = supabase
+      .channel(`unread-message-count-clients-${user.id}`)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'therapist_clients', filter: `therapist_user_id=eq.${user.id}` },
+        loadIds,
+      )
+      .subscribe();
+
+    return () => {
+      cancelled = true;
+      supabase.removeChannel(channel);
+    };
+  }, [user]);
+
+  const activeClientIdsKey = activeClientIds.join(',');
+
+  useEffect(() => {
+    if (!user || activeClientIds.length === 0) {
       setCount(0);
       return;
     }
     let cancelled = false;
 
     const load = async () => {
-      const { data: activeClients } = await supabase
-        .from('therapist_clients')
-        .select('id')
-        .eq('therapist_user_id', user.id)
-        .eq('status', 'active');
-      const activeClientIds = (activeClients ?? []).map((c) => c.id);
-      if (activeClientIds.length === 0) {
-        if (!cancelled) setCount(0);
-        return;
-      }
-
       const { count: c } = await supabase
         .from('therapist_client_messages')
         .select('id', { count: 'exact', head: true })
@@ -50,7 +78,11 @@ export function useTherapistUnreadMessageCount(): number {
     };
     const channel = supabase
       .channel(`unread-message-count-${user.id}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'therapist_client_messages' }, debounced)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'therapist_client_messages', filter: `therapist_client_id=in.(${activeClientIdsKey})` },
+        debounced,
+      )
       .subscribe();
 
     return () => {
@@ -58,7 +90,8 @@ export function useTherapistUnreadMessageCount(): number {
       clearTimeout(t);
       supabase.removeChannel(channel);
     };
-  }, [user]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user, activeClientIdsKey]);
 
   return count;
 }
