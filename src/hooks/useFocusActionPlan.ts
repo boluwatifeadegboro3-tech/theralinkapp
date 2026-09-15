@@ -48,6 +48,11 @@ interface State {
 /* Module-level cache so returning to the dashboard renders instantly from
  * the last-known plan instead of showing a loading gap while we re-fetch. */
 const planCache = new Map<string, FocusRecommendation[]>();
+/* When each cached plan was last read from the server. Coming back to the
+ * dashboard within a minute renders the cached plan and skips the refetch,
+ * so the card never flickers or briefly empties. */
+const planFetchedAt = new Map<string, number>();
+const PLAN_FRESH_MS = 60_000;
 const FOCUS_DIRTY_KEY = 'theralink:focus-plan-dirty';
 function planCacheKey(userId: string, date: string) {
   return `${userId}:${date}`;
@@ -92,6 +97,8 @@ export function useFocusActionPlan() {
     // Cache hit — render instantly, refresh quietly in the background.
     if (hit && !dirty) {
       setState({ data: hit, loading: false, generating: false });
+      const fetchedAt = planFetchedAt.get(planCacheKey(user.id, today)) ?? 0;
+      if (Date.now() - fetchedAt < PLAN_FRESH_MS) return;
     } else {
       setState((s) => ({ ...s, loading: true }));
     }
@@ -106,16 +113,20 @@ export function useFocusActionPlan() {
     if (rows.length >= SLOT_ORDER.length && !dirty) {
       const sorted = sortRecs(rows);
       planCache.set(planCacheKey(user.id, today), sorted);
+      planFetchedAt.set(planCacheKey(user.id, today), Date.now());
       setState({ data: sorted, loading: false, generating: false });
       return;
     }
 
     // Ask edge function to generate today's plan
-    setState((s) => ({ data: sortRecs(rows), loading: false, generating: true }));
+    // Keep whatever is already on screen while a fresh plan is generated —
+    // replacing it with a shorter list is what made the card jump.
+    setState((s) => ({ data: rows.length ? sortRecs(rows) : s.data, loading: false, generating: true }));
     try {
       const { data: fnData } = await invokeFn("generate-focus-plan", { local_hour: new Date().getHours() });
       const fresh = sortRecs(((fnData as any)?.recommendations ?? []) as FocusRecommendation[]);
       planCache.set(planCacheKey(user.id, today), fresh);
+      planFetchedAt.set(planCacheKey(user.id, today), Date.now());
       setState({ data: fresh, loading: false, generating: false });
       if (typeof window !== 'undefined') localStorage.removeItem(FOCUS_DIRTY_KEY);
     } catch (e) {
