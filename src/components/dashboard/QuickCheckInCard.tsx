@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Plus, X } from 'lucide-react';
+import { Check, Plus, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -425,42 +425,42 @@ export function QuickCheckInCard() {
       {/* 4. Log and full check-in */}
       <div className="mt-5">
         <div className="flex items-center justify-start">
-        <button
-          type="button"
-          onClick={save}
-          disabled={!canSave}
-          className="rounded-full px-5 py-2.5 text-[13px] font-medium disabled:opacity-50"
-          style={{ background: FOREST, color: '#fff' }}
-        >
-          {saving ? 'Saving…' : 'Log it'}
-        </button>
+          <button
+            type="button"
+            onClick={save}
+            disabled={!canSave}
+            className="rounded-full px-5 py-2.5 text-[13px] font-medium disabled:opacity-50"
+            style={{ background: FOREST, color: '#fff' }}
+          >
+            {saving ? 'Saving…' : 'Log it'}
+          </button>
         </div>
         <div className="mt-5 border-t border-card-border/70 pt-4">
           <p className="text-[13px] font-medium" style={{ color: INK }}>Want to explore this further?</p>
           <p className="mt-1 text-[12.5px] leading-relaxed" style={{ color: INK_SOFT }}>
             A full check-in gathers more detail and gives your Progress a clearer picture over time.
           </p>
-        <button
-          type="button"
-          onClick={() => {
-            // Carry everything already chosen into the full check-in so
-            // nothing has to be answered twice.
-            const p = new URLSearchParams();
-            if (mood !== null) p.set('m', String(mood));
-            if (sleep !== null) p.set('s', String(sleep));
-            if (energy !== null) p.set('e', String(energy));
-            if (tags.length) p.set('tags', tags.join(','));
-            // If today's row is already known (an earlier save this session),
-            // pass it along so the full flow updates it instead of creating
-            // a second row for the same day.
-            if (todayId) p.set('entry', todayId);
-            navigate(`/check-in${p.toString() ? `?${p}` : ''}`);
-          }}
-          className="mt-3 w-full rounded-full px-5 py-2.5 text-[13px] font-medium"
-          style={{ background: 'transparent', color: FOREST, border: `1px solid ${FOREST}` }}
-        >
-          Start full check-in
-        </button>
+          <button
+            type="button"
+            onClick={() => {
+              // Carry everything already chosen into the full check-in so
+              // nothing has to be answered twice.
+              const p = new URLSearchParams();
+              if (mood !== null) p.set('m', String(mood));
+              if (sleep !== null) p.set('s', String(sleep));
+              if (energy !== null) p.set('e', String(energy));
+              if (tags.length) p.set('tags', tags.join(','));
+              // If today's row is already known (an earlier save this session),
+              // pass it along so the full flow updates it instead of creating
+              // a second row for the same day.
+              if (todayId) p.set('entry', todayId);
+              navigate(`/check-in${p.toString() ? `?${p}` : ''}`);
+            }}
+            className="mt-3 w-full rounded-full px-5 py-2.5 text-[13px] font-medium"
+            style={{ background: 'transparent', color: FOREST, border: `1px solid ${FOREST}` }}
+          >
+            Start full check-in
+          </button>
         </div>
       </div>
 
