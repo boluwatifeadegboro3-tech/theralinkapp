@@ -83,6 +83,6 @@ describe("ClientsTab", () => {
     renderWithRouter(
       <ClientsTab {...defaultProps} activeClients={riskFlagClients} pendingClients={[]} />
     );
-    expect(screen.getByText("Crisis Alerts")).toBeInTheDocument();
+    expect(screen.getByText("Needs attention")).toBeInTheDocument();
   });
 });

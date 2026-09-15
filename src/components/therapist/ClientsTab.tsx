@@ -256,7 +256,7 @@ export function ClientsTab({
         </Card>
       )}
 
-      {/* Crisis Alerts panel */}
+      {/* Needs attention panel */}
       {riskFlagClients.length > 0 && (
         <div className="mb-4 rounded-xl border border-destructive/40 bg-destructive/5 overflow-hidden">
           <div className="flex items-center gap-2.5 px-4 py-3 bg-destructive/10 border-b border-destructive/20">

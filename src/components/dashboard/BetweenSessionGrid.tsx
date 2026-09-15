@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Wind, MessageCircle, Wrench, Search, Users, Book, Layers, ClipboardCheck, History, Moon, Snowflake, NotebookPen, Brain } from 'lucide-react';
+import { Wind, MessageCircle, Wrench, Search, Users, Layers, ClipboardCheck, History, Moon, Snowflake, NotebookPen, Brain } from 'lucide-react';
 
 const TILES = [
   {

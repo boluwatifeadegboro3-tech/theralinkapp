@@ -1,10 +1,12 @@
--- Connect Focus Area actions to check-ins: one shared record per completed
--- action, capturing the emotional/wellbeing state before (auto-filled from
--- the user's most recent check-in) and, optionally, after — plus whether the
--- user found it helpful. This is the "what tends to help this person" table
--- that the check-in, focus, tools/tracks and wellbeing pages all read from.
+-- This migration is byte-identical to 20260911142949_4e71b4c3-0c03-4f4d-a275-1b0d7c3f6824.sql
+-- (same table, indexes, RLS policies and trigger, created twice by mistake).
+-- Rewritten to be fully idempotent rather than deleted, since a fresh
+-- environment or CI run may have already recorded this migration as
+-- applied — this way it's a safe no-op wherever the earlier migration
+-- already ran, and still creates everything correctly if it somehow
+-- didn't.
 
-CREATE TABLE public.action_completions (
+CREATE TABLE IF NOT EXISTS public.action_completions (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
 
@@ -34,18 +36,20 @@ CREATE TABLE public.action_completions (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
-CREATE INDEX idx_action_completions_user_completed ON public.action_completions (user_id, completed_at DESC);
-CREATE INDEX idx_action_completions_user_focus_area ON public.action_completions (user_id, focus_area);
-CREATE INDEX idx_action_completions_user_title ON public.action_completions (user_id, action_title);
+CREATE INDEX IF NOT EXISTS idx_action_completions_user_completed ON public.action_completions (user_id, completed_at DESC);
+CREATE INDEX IF NOT EXISTS idx_action_completions_user_focus_area ON public.action_completions (user_id, focus_area);
+CREATE INDEX IF NOT EXISTS idx_action_completions_user_title ON public.action_completions (user_id, action_title);
 
 ALTER TABLE public.action_completions ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "Users can manage own action completions" ON public.action_completions;
 CREATE POLICY "Users can manage own action completions"
   ON public.action_completions
   FOR ALL
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
 
+DROP POLICY IF EXISTS "Therapists can view connected client action completions" ON public.action_completions;
 CREATE POLICY "Therapists can view connected client action completions"
   ON public.action_completions
   FOR SELECT
@@ -58,6 +62,7 @@ CREATE POLICY "Therapists can view connected client action completions"
     )
   );
 
+DROP TRIGGER IF EXISTS set_action_completions_updated_at ON public.action_completions;
 CREATE TRIGGER set_action_completions_updated_at
   BEFORE UPDATE ON public.action_completions
   FOR EACH ROW

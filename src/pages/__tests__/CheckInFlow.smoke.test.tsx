@@ -114,6 +114,10 @@ describe("CheckInFlow smoke test (mocked backend)", () => {
     const finish = await screen.findByText("That's everything for now");
     fireEvent.click(finish);
 
+    // --- The closing recap screen, before the vitals questions ---
+    await screen.findByText("I hear you");
+    fireEvent.click(screen.getByRole("button", { name: "Continue" }));
+
     // --- The one tap-only moment ---
     await screen.findByText("A couple of quick ones");
     const overallRow = screen.getByText("Overall, how are you doing today?").closest("div")!;
