@@ -1,8 +1,7 @@
 import { useEffect, useState, useMemo } from 'react';
-import { Inbox, Check, X, CalendarClock, UserPlus, Mail, Send, Copy, ChevronDown, Eye, MessageCircle } from 'lucide-react';
+import { Check, X, CalendarClock, UserPlus, Mail, Send, Copy, ChevronDown, Eye, MessageCircle } from 'lucide-react';
 import { ClientRequestPreviewDialog } from './ClientRequestPreviewDialog';
 import { ChatDrawer } from '@/components/communication/ChatDrawer';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -499,14 +498,8 @@ export function SessionRequestsCard() {
   const pastRows = rows.filter((r) => !isOpen(r));
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2">
-          <Inbox className="h-5 w-5 text-primary" /> Requests
-          {openCount > 0 && <Badge>{openCount} new</Badge>}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-6">
+    <div className="space-y-6">
+      {openCount > 0 && <Badge variant="secondary">{openCount} waiting</Badge>}
         {/* Connection requests — a separate, clearly-labelled block */}
         <section className="space-y-2">
           <div className="flex items-center gap-2">
@@ -575,9 +568,6 @@ export function SessionRequestsCard() {
             )}
           </div>
         )}
-      </CardContent>
-
-
       <ClientRequestPreviewDialog
         requestId={previewId}
         onOpenChange={(o) => !o && setPreviewId(null)}
@@ -613,7 +603,7 @@ export function SessionRequestsCard() {
           </div>
         </DialogContent>
       </Dialog>
-    </Card>
+    </div>
   );
 }
 

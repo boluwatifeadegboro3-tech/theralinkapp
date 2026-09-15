@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Settings, User, MessageCircle, Lock, CalendarDays, Bell, Puzzle, Download, HelpCircle, Trash2, Globe, Bug } from 'lucide-react';
+import { Settings, User, MessageCircle, Lock, CalendarDays, Bell, Puzzle, Download, HelpCircle, Trash2, Globe, Bug, Compass } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -18,7 +18,7 @@ import { TherapistIntegrationsCard } from './settings/TherapistIntegrationsCard'
 import { TherapistHelpSupportCard } from './settings/TherapistHelpSupportCard';
 import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCard';
 import { BugReportCard } from '@/components/settings/BugReportCard';
-import { TourReplayCard } from '@/components/settings/TourReplayCard';
+import { useNavigate } from 'react-router-dom';
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import type { Client } from './types';
@@ -48,6 +48,7 @@ export function TherapistSettingsView({
 }) {
   const { user } = useAuth();
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   
   const [allowMessaging, setAllowMessaging] = useState(false);
@@ -161,8 +162,14 @@ export function TherapistSettingsView({
           <TherapistDataExportCard />
         </SettingsSection>
 
+        <SettingsSection value="tour" icon={Compass} title="Product tour">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+            <p className="text-sm text-muted-foreground flex-1">Walk through clients, requests, sessions, notes, assignments and your public profile.</p>
+            <Button variant="outline" onClick={() => navigate('/therapist?tour=1')}>Take the tour again</Button>
+          </div>
+        </SettingsSection>
+
         <SettingsSection value="support" icon={HelpCircle} title="Help and support">
-          <TourReplayCard audience="therapist" />
           <TherapistHelpSupportCard />
         </SettingsSection>
 

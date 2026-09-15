@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves, HeartPulse, Brain, MoonStar, CloudRain, Snowflake, UserRound, Zap } from 'lucide-react';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { fireMilestone } from '@/lib/milestones';
@@ -60,8 +60,7 @@ interface MomentsGridProps {
 }
 
 export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridProps = {}) {
-  const navigate = useNavigate();
-  const { ids } = useFocusAreas();
+  const { ids, loading } = useFocusAreas();
   const { recordUse, sortByUse } = useAdaptiveOrder('moments');
   const excludeSet = new Set(exclude || []);
   // Focus areas set the baseline order; real usage then pulls the moments this
@@ -87,28 +86,30 @@ export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridP
           <p className="text-xs text-muted-foreground">It's okay to just tap.</p>
         </div>
       )}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-        {visible.map((m) => {
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3 items-stretch">
+        {loading && Array.from({ length: limit ?? 6 }).map((_, index) => (
+          <div key={`moment-loading-${index}`} className="min-h-[116px] rounded-[18px] bg-muted/40 animate-pulse" />
+        ))}
+        {!loading && visible.map((m) => {
           const Icon = m.icon;
           return (
-            <button
+            <Link
               key={m.id}
-              type="button"
+              to={`${m.to}${m.to.includes('?') ? '&' : '?'}from=moment_${m.id}`}
               onClick={() => {
                 recordUse(m.id);
                 void fireMilestone('first_moment');
-                navigate(`${m.to}${m.to.includes('?') ? '&' : '?'}from=moment_${m.id}`);
               }}
-              className="tap group relative rounded-[18px] bg-card border-[1.5px] border-card-border p-4 text-left transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md overflow-hidden"
+              className="tap group relative flex min-h-[116px] flex-col rounded-[18px] bg-card border-[1.5px] border-card-border p-4 text-left transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md overflow-hidden touch-manipulation"
             >
               <span className="absolute inset-x-0 top-0 h-px bg-primary opacity-0 group-hover:opacity-100 transition-opacity" />
               <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-3 group-hover:bg-primary/20 transition-colors">
                 <Icon className="h-4 w-4" />
               </div>
-              <p className="font-display text-base font-normal text-foreground leading-tight">
+              <p className="mt-auto min-h-[40px] font-display text-base font-normal text-foreground leading-tight break-words">
                 {m.label}
               </p>
-            </button>
+            </Link>
           );
         })}
       </div>

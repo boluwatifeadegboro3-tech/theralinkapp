@@ -82,12 +82,13 @@ export function TherapistNotificationsView() {
               <h2 className="text-[11px] uppercase tracking-wider text-muted-foreground mb-2 px-1">
                 {g.label}
               </h2>
-              <div className="rounded-2xl border bg-card divide-y divide-border overflow-hidden">
+               <div className="border-y bg-card divide-y divide-border overflow-hidden">
                 {g.items.map((n) => (
                   <div
                     key={n.id}
-                    className={`px-4 py-3 sm:flex sm:items-start sm:gap-3 ${!n.read_at ? 'bg-primary/[0.03]' : ''}`}
+                    className={`relative px-4 py-3 sm:flex sm:items-start sm:gap-3 ${!n.read_at ? 'bg-primary/[0.03] pl-6' : ''}`}
                   >
+                    {!n.read_at && <span className="absolute left-3 top-5 h-2 w-2 rounded-full bg-primary" aria-hidden="true" />}
                     <button
                       type="button"
                       onClick={() => {

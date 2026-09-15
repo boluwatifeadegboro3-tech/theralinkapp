@@ -9,7 +9,6 @@ import { ClientCard } from './ClientCard';
 import { RiskFlagClientCard } from './RiskFlagClientCard';
 import { PendingClientCard } from './PendingClientCard';
 import { PendingInvitationCard, type PendingInvitationRow } from './PendingInvitationCard';
-import { ClientTriageList } from './ClientTriageList';
 import { ClientDetailPanel } from './ClientDetailPanel';
 import { TherapistInviteLinkCard } from './TherapistInviteLinkCard';
 import type { Client, Assignment } from './types';
@@ -197,11 +196,6 @@ export function ClientsTab({
       <TherapistInviteLinkCard />
       {pendingStrip}
 
-      {/* Triage list — clients needing review */}
-      {activeClients.length > 0 && moodFilter === 'all' && !search && (
-        <ClientTriageList clients={activeClients} onSelectClient={handleViewDetail} />
-      )}
-
       {/* Search + filters */}
       {activeClients.length > 0 && (
         <div className="space-y-2">
@@ -270,9 +264,9 @@ export function ClientsTab({
               <AlertTriangle className="h-4 w-4 text-destructive" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-destructive">Crisis Alerts</p>
+            <p className="text-sm font-semibold text-destructive">Needs attention</p>
               <p className="text-xs text-destructive/70">
-                {riskFlagClients.length} client{riskFlagClients.length > 1 ? 's' : ''} with active risk flags. review and follow up
+                {riskFlagClients.length} client{riskFlagClients.length > 1 ? 's' : ''} with a current safety signal to review
               </p>
             </div>
             <Badge variant="destructive" className="text-xs shrink-0">{riskFlagClients.length}</Badge>
