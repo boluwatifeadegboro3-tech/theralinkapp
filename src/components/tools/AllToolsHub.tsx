@@ -25,7 +25,6 @@ import { AnxietyCycleExplainer, CognitiveDistortionsGuide, StressResponseExplain
 import { HabitTracker, MicroTaskGoals } from './behaviour-change';
 import { CrisisCopingPlan, RelapsePreventionPlan } from './safety';
 import { useTranslation } from 'react-i18next';
-import { ToolNextStep } from './ToolNextStep';
 
 interface ToolDef {
   id: string;
