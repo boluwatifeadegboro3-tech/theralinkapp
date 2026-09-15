@@ -316,7 +316,7 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
 
       {/* Quick clinical actions for the selected client */}
       {selectedClient && (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 rounded-xl border border-border bg-card p-3">
           <Button
             size="sm"
             variant="outline"

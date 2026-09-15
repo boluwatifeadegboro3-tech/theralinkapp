@@ -1,9 +1,8 @@
-import { useEffect, useMemo } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Repeat, Zap } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
-import { NextStepFooter } from '@/components/layout/NextStepFooter';
 import { AllToolsHub, TOOL_INDEX } from '@/components/tools/AllToolsHub';
 import { SkillsPanel } from '@/components/toolkit/SkillsPanel';
 import { NeedFinder, type FinderItem } from '@/components/toolkit/NeedFinder';
@@ -18,7 +17,7 @@ type View = 'exercises' | 'skills';
  * One Toolkit. Exercises you open in a difficult moment and Skills you
  * practise repeatedly live here together, but only one is shown at a time so
  * it is always clear what you are looking at. The finder at the top searches
- * both and says which is which.
+ * both, and opening a suggestion starts it straight away.
  */
 export default function Toolkit() {
   usePageMeta({
@@ -29,16 +28,19 @@ export default function Toolkit() {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const { skills } = useSkillPractice();
+  const [toolOpen, setToolOpen] = useState(false);
 
   const rawView = params.get('view');
   const view: View = rawView === 'skills' || rawView === 'practise' ? 'skills' : 'exercises';
   const skillSearch = params.get('skill') ?? '';
+  const openSkillId = params.get('openSkill');
 
   const setView = (next: View) => {
     const updated = new URLSearchParams(params);
     if (next === 'exercises') updated.delete('view');
     else updated.set('view', 'skills');
     updated.delete('skill');
+    updated.delete('openSkill');
     setParams(updated, { replace: true });
   };
 
@@ -53,6 +55,17 @@ export default function Toolkit() {
     next.set('view', 'skills');
     setParams(next, { replace: true });
   }, [params, setParams]);
+
+  const clearOpenSkill = useCallback(() => {
+    setParams(
+      (current) => {
+        const next = new URLSearchParams(current);
+        next.delete('openSkill');
+        return next;
+      },
+      { replace: true },
+    );
+  }, [setParams]);
 
   const finderItems = useMemo<FinderItem[]>(() => {
     const exercises = TOOL_INDEX.map((item) => ({ ...item, kind: 'Exercise' }));
@@ -80,67 +93,77 @@ export default function Toolkit() {
       </header>
 
       <main id="main-content" className="container mx-auto flex-1 px-4 py-5" role="main" aria-label="Toolkit">
-        <p className="mb-5 max-w-xl text-sm leading-6 text-muted-foreground">
-          Everything practical in one place. Describe what you're going through and we'll point you to the right one.
-        </p>
+        {!toolOpen && (
+          <>
+            <p className="mb-5 max-w-xl text-sm leading-6 text-muted-foreground">
+              Everything practical in one place. Describe what you're going through and we'll open the right one.
+            </p>
 
-        <NeedFinder
-          heading="Tell us what you're going through"
-          placeholder="For example: I can't stop thinking about work"
-          items={finderItems}
-          storageKey="theralink:toolkit-finder"
-          emptyText="Nothing matched those words yet. Try describing the feeling itself, like overwhelmed, angry or can't sleep."
-          openLabel="Start"
-          onOpen={(item) => {
-            if (item.id.startsWith('skill:')) {
-              const next = new URLSearchParams(params);
-              next.set('view', 'skills');
-              next.set('skill', item.title);
-              setParams(next, { replace: true });
-              return;
-            }
-            navigate(`/toolkit?tool=${item.id}`);
-          }}
-        />
+            <NeedFinder
+              heading="Tell us what you're going through"
+              placeholder="For example: I can't stop thinking about work"
+              items={finderItems}
+              storageKey="theralink:toolkit-finder"
+              emptyText="Nothing matched those words yet. Try describing the feeling itself, like overwhelmed, angry or can't sleep."
+              openLabel="Start"
+              onOpen={(item) => {
+                if (item.id.startsWith('skill:')) {
+                  const next = new URLSearchParams(params);
+                  next.set('view', 'skills');
+                  next.set('openSkill', item.id.slice('skill:'.length));
+                  next.delete('skill');
+                  setParams(next, { replace: true });
+                  return;
+                }
+                const next = new URLSearchParams(params);
+                next.delete('view');
+                next.set('tool', item.id);
+                setParams(next, { replace: true });
+              }}
+            />
 
-        <div
-          className="mt-8 grid grid-cols-2 gap-2 rounded-xl border border-border bg-card p-1.5"
-          role="tablist"
-          aria-label="Toolkit sections"
-        >
-          {([
-            { id: 'exercises' as View, icon: Zap, label: 'Exercises' },
-            { id: 'skills' as View, icon: Repeat, label: 'Skills' },
-          ]).map((tab) => {
-            const Icon = tab.icon;
-            const active = view === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setView(tab.id)}
-                className={cn(
-                  'flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
-                  active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
-                )}
-              >
-                <Icon className="h-4 w-4" />
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+            <div
+              className="mt-8 grid grid-cols-2 gap-2 rounded-xl border border-border bg-card p-1.5"
+              role="tablist"
+              aria-label="Toolkit sections"
+            >
+              {([
+                { id: 'exercises' as View, icon: Zap, label: 'Exercises' },
+                { id: 'skills' as View, icon: Repeat, label: 'Skills' },
+              ]).map((tab) => {
+                const Icon = tab.icon;
+                const active = view === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setView(tab.id)}
+                    className={cn(
+                      'flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors',
+                      active ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
+                    )}
+                  >
+                    <Icon className="h-4 w-4" />
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
 
         {view === 'exercises' ? (
-          <section className="mt-5" aria-labelledby="toolkit-exercises">
+          <section className={toolOpen ? '' : 'mt-5'} aria-labelledby="toolkit-exercises">
             <h2 id="toolkit-exercises" className="sr-only">Exercises</h2>
-            <p className="mb-4 max-w-xl text-sm leading-6 text-muted-foreground">
-              One-off exercises for a moment that is hard right now. You open one, do it, and feel the difference in a
-              few minutes.
-            </p>
-            <AllToolsHub />
+            {!toolOpen && (
+              <p className="mb-4 max-w-xl text-sm leading-6 text-muted-foreground">
+                One-off exercises for a moment that is hard right now. You open one, do it, and feel the difference in a
+                few minutes.
+              </p>
+            )}
+            <AllToolsHub onActiveChange={setToolOpen} />
           </section>
         ) : (
           <section className="mt-5" aria-labelledby="toolkit-skills">
@@ -149,11 +172,9 @@ export default function Toolkit() {
               Things you practise more than once. They take repetition rather than a single go, and they get easier each
               time you come back.
             </p>
-            <SkillsPanel initialSearch={skillSearch} />
+            <SkillsPanel initialSearch={skillSearch} openSkillId={openSkillId} onOpened={clearOpenSkill} />
           </section>
         )}
-
-        <NextStepFooter currentPage="skill" prefer={['check-in', 'journal', 'circle']} />
       </main>
 
       <MobileBottomNav />

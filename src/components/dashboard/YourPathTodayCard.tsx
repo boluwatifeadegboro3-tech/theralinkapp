@@ -751,14 +751,6 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => navigate('/focus/goal')}
-            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
-            style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: SAGE }}
-          >
-            <TrendingUp className="h-3.5 w-3.5" /> {t('todaysFocus.path.setLongerGoal')}
-          </button>
-          <button
-            type="button"
             onClick={() => navigate('/profile/focus-areas')}
             className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors"
             style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: SAGE }}

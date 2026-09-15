@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Circle, Compass, ListChecks } from 'lucide-react';
+import { CheckCircle2, Circle } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { NextSessionPill } from '@/components/client';
@@ -47,7 +47,6 @@ export default function Growth() {
 
         <section><SectionHeading number="03" title="What helps" subtitle="Based on actions you completed and the feedback you gave afterwards." />{data.helps.length ? <div className="mt-5 divide-y divide-border border-y border-border">{data.helps.map((item) => <div key={item.label} className="flex gap-3 py-4">{item.status === 'helped before' ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" /> : <Circle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />}<div><p className="text-sm font-medium">{item.label}</p><p className="mt-1 text-sm leading-6 text-muted-foreground">{item.sentence}</p></div></div>)}</div> : <Learning text="Complete an action and say how it felt. Theralink will only call something helpful when your feedback supports it." />}</section>
 
-        <section><SectionHeading number="04" title="Your journey" subtitle="Check-ins, journal entries, rituals, reflections and completed actions in one timeline." /><div className="mt-5 divide-y divide-border border-y border-border">{data.journey.slice(0, 12).map((item) => { const content = <div className="flex items-start gap-3 py-4"><span className="mt-0.5 text-muted-foreground">{item.kind === 'action' ? <ListChecks className="h-4 w-4" /> : <Compass className="h-4 w-4" />}</span><div className="min-w-0 flex-1"><div className="flex items-baseline justify-between gap-3"><p className="truncate text-sm font-medium">{item.label}</p><time className="shrink-0 text-[11px] text-muted-foreground">{new Date(item.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</time></div>{item.detail && <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground">{item.detail}</p>}</div></div>; return item.href ? <Link key={item.id} to={item.href}>{content}</Link> : <div key={item.id}>{content}</div>; })}</div><Link to="/journal" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary">See all saved history <ArrowRight className="h-4 w-4" /></Link></section>
 
         <MonthInReview /><PrivacyNote />
       </>}

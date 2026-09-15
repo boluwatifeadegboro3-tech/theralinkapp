@@ -25,7 +25,7 @@ const CATEGORY_LABEL: Record<string, string> = {
  * The "practise again" half of the Toolkit: repeatable skills you build up
  * over time, as opposed to the one-off tools you open in a hard moment.
  */
-export function SkillsPanel({ initialSearch = '' }: { initialSearch?: string } = {}) {
+export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }: { initialSearch?: string; openSkillId?: string | null; onOpened?: () => void } = {}) {
   const { user } = useAuth();
   const { skills, streak, isLoading, logPractice, getSkillPracticeCount, getSkillConfidence } = useSkillPractice();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
@@ -37,6 +37,17 @@ export function SkillsPanel({ initialSearch = '' }: { initialSearch?: string } =
   const [category, setCategory] = useState<string>('all');
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  // Opening a skill straight from the finder: start the practice itself
+  // rather than dropping the person into a filtered list.
+  useEffect(() => {
+    if (!openSkillId) return;
+    const match = skills.find((skill) => skill.id === openSkillId);
+    if (!match) return;
+    setSelectedSkill(match);
+    setIsModalOpen(true);
+    onOpened?.();
+  }, [openSkillId, skills, onOpened]);
 
   const filtered = skills.filter((skill) => {
     const query = search.trim().toLowerCase();

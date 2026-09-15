@@ -14,7 +14,6 @@ import { useTheraMoment } from '@/components/feedback/TheraMoment';
 
 import { DashboardHeader } from '@/components/dashboard';
 import { AppScrollContainer } from '@/components/layout/AppScrollContainer';
-import { Week4ReflectionModal } from '@/components/dashboard/Week4ReflectionModal';
 import { AppTour } from '@/components/onboarding/AppTour';
 
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
@@ -328,7 +327,6 @@ export default function Dashboard() {
 
 
       {/* Modals & overlays */}
-      <Week4ReflectionModal />
 
       <AppTour />
       <MobileBottomNav />
