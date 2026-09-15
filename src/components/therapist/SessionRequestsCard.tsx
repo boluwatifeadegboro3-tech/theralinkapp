@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
-import { Inbox, Check, X, CalendarClock, UserPlus, Mail, Send, Copy, ChevronDown, Eye, MessageCircle } from 'lucide-react';
+import { Check, X, CalendarClock, UserPlus, Mail, Send, Copy, ChevronDown, Eye, MessageCircle } from 'lucide-react';
 import { ClientRequestPreviewDialog } from './ClientRequestPreviewDialog';
 import { ChatDrawer } from '@/components/communication/ChatDrawer';
 import { Button } from '@/components/ui/button';

@@ -88,7 +88,7 @@ export function TherapistNotificationsView() {
                     key={n.id}
                     className={`relative px-4 py-3 sm:flex sm:items-start sm:gap-3 ${!n.read_at ? 'bg-primary/[0.03] pl-6' : ''}`}
                   >
-                    {!n.read_at && <span className="absolute left-3 top-5 h-2 w-2 rounded-full bg-primary" aria-label="Unread" />}
+                    {!n.read_at && <span className="absolute left-3 top-5 h-2 w-2 rounded-full bg-primary" aria-hidden="true" />}
                     <button
                       type="button"
                       onClick={() => {
