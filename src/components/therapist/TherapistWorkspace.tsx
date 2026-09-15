@@ -249,9 +249,17 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
   }, []);
 
   useEffect(() => {
+    const rail = railRef.current;
     updateRailOverflow();
+    const frame = window.requestAnimationFrame(updateRailOverflow);
+    const observer = rail ? new ResizeObserver(updateRailOverflow) : null;
+    if (rail && observer) observer.observe(rail);
     window.addEventListener('resize', updateRailOverflow);
-    return () => window.removeEventListener('resize', updateRailOverflow);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener('resize', updateRailOverflow);
+    };
   }, [updateRailOverflow, selectedClientId]);
 
   const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
@@ -361,7 +369,7 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
           </Button>
         </div>
         {canScrollRight && (
-          <Button type="button" variant="outline" size="icon" aria-label="Show more workspace options" onClick={() => railRef.current?.scrollBy({ left: 180, behavior: 'smooth' })} className="absolute right-1 top-1 h-8 w-8 rounded-full shadow-sm">
+          <Button type="button" variant="outline" size="icon" aria-label="Show more workspace options" onClick={() => railRef.current?.scrollBy({ left: 180, behavior: 'smooth' })} className="absolute right-1 top-1 h-8 w-8 rounded-full border-primary/30 bg-background shadow-sm">
             <ChevronRight className="h-4 w-4" />
           </Button>
         )}
