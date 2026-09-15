@@ -148,7 +148,7 @@ export function AppTour() {
         title: ct('toolkit.title'),
         body: ct('toolkit.body'),
         cta: ct('next'),
-          spotlight: 'toolkit',
+        spotlight: 'toolkit',
         action: { label: ct('toolkit.actionLabel'), onClick: () => navigate('/toolkit') },
       },
       {
@@ -156,7 +156,7 @@ export function AppTour() {
         title: ct('progress.title'),
         body: ct('progress.body'),
         cta: ct('next'),
-          spotlight: 'nav-progress',
+        spotlight: 'nav-progress',
         action: { label: ct('progress.actionLabel'), onClick: () => navigate('/progress') },
       },
       {

@@ -76,6 +76,7 @@ export default function Auth() {
   const [referralCode, setReferralCode] = useState('');
   const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
   const [mfaCode, setMfaCode] = useState('');
+  const [checkingMfa, setCheckingMfa] = useState(false);
 
   const { signIn, signUp, verifyMfa, user, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -117,7 +118,7 @@ export default function Auth() {
   // (signup guardrails removed — normal signup flow)
 
   useEffect(() => {
-    if (!authLoading && user && !mfaFactorId && mode !== 'update-password') {
+    if (!authLoading && user && !checkingMfa && !mfaFactorId && mode !== 'update-password') {
       if (profile !== null) {
         const storedRef = localStorage.getItem(REFERRAL_CODE_KEY);
         if (storedRef && !profile.onboarding_completed) processReferralCode(user.id);
@@ -166,7 +167,7 @@ export default function Auth() {
         })();
       }
     }
-  }, [user, profile, authLoading, navigate, mode, searchParams, mfaFactorId]);
+  }, [user, profile, authLoading, navigate, mode, searchParams, checkingMfa, mfaFactorId]);
 
   const validateForm = () => {
     try {
@@ -281,6 +282,7 @@ export default function Auth() {
           toast({ title: t('signup.success.title', { defaultValue: 'Account created' }), description: t('signup.success.message', { defaultValue: 'Welcome to Theralink.' }) });
         }
       } else {
+        setCheckingMfa(true);
         const { error, mfaRequired, factorId } = await signIn(email, password);
         if (error) {
           // Distinguish "you have no account yet" from a genuinely wrong password.
@@ -306,6 +308,7 @@ export default function Auth() {
           if (!rememberMe) sessionStorage.setItem('theralink_session_only', 'true');
           else sessionStorage.removeItem('theralink_session_only');
         }
+        setCheckingMfa(false);
       }
     } finally {
       setLoading(false);
