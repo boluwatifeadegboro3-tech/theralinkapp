@@ -127,8 +127,9 @@ export default function Anxious() {
                   : "Then let's meet it with a slower body. Four slow breaths."}
               </p>
               <motion.div
+                key={breathPhase}
                 className="mx-auto rounded-full flex items-center justify-center"
-                initial={{ scale: 0.82 }}
+                initial={{ scale: breathPhase === 'inhale' ? 0.82 : 1.12 }}
                 animate={{ scale: breathPhase === 'inhale' ? 1.12 : 0.82 }}
                 transition={{ duration: reduceMotion ? 0 : 4, ease: 'easeInOut' }}
                 style={{
