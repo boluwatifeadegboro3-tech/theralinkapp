@@ -15,6 +15,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { 
   OrgDashboard, OrgMemberList, OrgInviteManager, OrgAnalytics,
   OrgWellnessDashboard, OrgSettingsTab, OrgBillingTab, OrgDepartmentsTab 
@@ -76,6 +77,7 @@ export default function Enterprise() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
+      <DesktopShell className="flex flex-col flex-1">
       {/* Header */}
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2">
@@ -251,6 +253,7 @@ export default function Enterprise() {
           </TabsContent>
         </Tabs>
       </main>
+      </DesktopShell>
 
       <MobileBottomNav />
     </div>

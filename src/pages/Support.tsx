@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useWellbeingAreas, type AreaKey } from '@/hooks/useWellbeingAreas';
@@ -245,7 +246,8 @@ export default function Support() {
 
   return (
     <div className="min-h-screen pb-28" style={{ background: BG }}>
-      <div className="max-w-2xl mx-auto px-4 pt-4">
+      <DesktopShell>
+      <div className="max-w-2xl mx-auto lg:mx-0 px-4 pt-4">
         <SmartBackButton />
 
         <header className="mt-3 mb-7">
@@ -369,6 +371,7 @@ export default function Support() {
 
         <PrivacyNote />
       </div>
+      </DesktopShell>
       <MobileBottomNav />
     </div>
   );

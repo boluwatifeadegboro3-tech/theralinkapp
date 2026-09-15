@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Layers } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { TrackFinder } from '@/components/tracks/TrackFinder';
 import { supabase } from '@/integrations/supabase/client';
@@ -29,6 +30,7 @@ export default function Library() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
+      <DesktopShell className="flex flex-col flex-1">
       <header className="sticky top-0 z-20 bg-background/80 backdrop-blur border-b border-border/50">
         <div className="container mx-auto px-4 h-14 flex items-center gap-3">
           <SmartBackButton label="" size="icon" ariaLabel="Back" className="h-9 w-9 text-muted-foreground" />
@@ -36,7 +38,7 @@ export default function Library() {
         </div>
       </header>
 
-      <main className="flex-1 w-full md:max-w-none max-w-xl mx-auto md:mx-0 px-5 md:px-10 py-6 space-y-6">
+      <main className="flex-1 w-full max-w-xl mx-auto md:mx-0 px-5 md:px-10 py-6 space-y-6">
         <TrackFinder tracks={tracks} onSelect={(trackId) => navigate(`/tracks?trackId=${trackId}`)} />
 
         <p className="text-sm text-muted-foreground leading-relaxed">
@@ -67,6 +69,7 @@ export default function Library() {
           You're allowed to skip today.
         </p>
       </main>
+      </DesktopShell>
 
       <MobileBottomNav />
     </div>

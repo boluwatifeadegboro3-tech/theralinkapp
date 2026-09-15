@@ -6,6 +6,7 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useSubscription } from '@/hooks/useSubscription';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { toast } from 'sonner';
 
 import {
@@ -602,6 +603,7 @@ export default function Tracks() {
   // Tracks List View
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <DesktopShell className="flex flex-col flex-1">
       <TracksHeader />
 
       <main className="flex-1 container mx-auto px-4 py-8 pb-36 md:pb-8">
@@ -639,6 +641,7 @@ export default function Tracks() {
           />
         </div>
       </main>
+      </DesktopShell>
 
       <MobileBottomNav />
 

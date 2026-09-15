@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
@@ -110,6 +111,7 @@ export default function Memory() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
+      <DesktopShell>
       <header className="sticky top-0 z-20 bg-background/80 backdrop-blur border-b border-border/50">
         <div className="container mx-auto px-4 h-14 flex items-center gap-3">
           <SmartBackButton label="" size="icon" ariaLabel="Back" />
@@ -232,6 +234,7 @@ export default function Memory() {
         </section>
       </main>
 
+      </DesktopShell>
       <MobileBottomNav />
     </div>
   );

@@ -18,7 +18,7 @@ export function markScrollRestoreFor(pathname: string) {
  * that was flagged as a return. Content loads asynchronously, so we retry the
  * restore for a short window until the page is tall enough.
  */
-export function useScrollRestoration(_el?: HTMLElement | null) {
+export function useScrollRestoration() {
   const location = useLocation();
   const navType = useNavigationType();
 

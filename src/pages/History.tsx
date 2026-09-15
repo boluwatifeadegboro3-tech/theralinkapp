@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { useSmartBack } from '@/hooks/useSmartBack';
@@ -193,6 +194,7 @@ export default function History() {
         color: INK,
       }}
     >
+      <DesktopShell>
       {/* Header */}
       <header
         style={{
@@ -204,7 +206,7 @@ export default function History() {
         }}
       >
         <div
-          className="w-full max-w-screen-md mx-auto"
+          className="w-full max-w-screen-md mx-auto lg:max-w-none lg:mx-0"
           style={{ display: 'flex', alignItems: 'center', gap: 10 }}
         >
           <button
@@ -225,7 +227,7 @@ export default function History() {
         </div>
       </header>
 
-      <main className="w-full max-w-screen-md mx-auto" style={{ padding: '0 20px' }}>
+      <main className="w-full max-w-screen-md mx-auto xl:max-w-3xl xl:mx-0" style={{ padding: '0 20px' }}>
         {/* Quiet title */}
         <div style={{ marginTop: 8, marginBottom: 28 }}>
           <p
@@ -430,6 +432,7 @@ export default function History() {
           </>
         )}
       </main>
+      </DesktopShell>
 
       <MobileBottomNav />
     </div>

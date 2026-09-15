@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Repeat, Zap } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { AllToolsHub, TOOL_INDEX } from '@/components/tools/AllToolsHub';
 import { SkillsPanel } from '@/components/toolkit/SkillsPanel';
 import { NeedFinder, type FinderItem } from '@/components/toolkit/NeedFinder';
@@ -85,6 +86,7 @@ export default function Toolkit() {
 
   return (
     <div className="flex min-h-screen flex-col bg-background pb-28 md:pb-0">
+      <DesktopShell className="flex flex-col flex-1">
       <header className="sticky top-0 z-20 border-b border-border/50 bg-background/80 backdrop-blur">
         <div className="container mx-auto flex h-14 items-center gap-3 px-4">
           <SmartBackButton label="" size="icon" ariaLabel="Back" className="shrink-0" />
@@ -92,7 +94,7 @@ export default function Toolkit() {
         </div>
       </header>
 
-      <main id="main-content" className="container mx-auto flex-1 px-4 py-5" role="main" aria-label="Toolkit">
+      <main id="main-content" className="w-full max-w-4xl flex-1 px-4 py-5" role="main" aria-label="Toolkit">
         {!toolOpen && (
           <>
             <p className="mb-5 max-w-xl text-sm leading-6 text-muted-foreground">
@@ -176,6 +178,7 @@ export default function Toolkit() {
           </section>
         )}
       </main>
+      </DesktopShell>
 
       <MobileBottomNav />
     </div>

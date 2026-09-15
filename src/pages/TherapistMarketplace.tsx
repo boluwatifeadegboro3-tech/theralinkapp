@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useAuth } from '@/lib/auth';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { NextSessionPill } from '@/components/client';
 import {
   TherapistDiscoveryPanel,
@@ -272,6 +273,7 @@ export default function TherapistMarketplace() {
       className="min-h-screen flex flex-col pb-28 md:pb-0"
       style={{ background: SAGE_PALE, color: INK, fontFamily: "'Outfit', sans-serif" }}
     >
+      <DesktopShell className="flex flex-col flex-1">
       <header
         className="border-b sticky top-0 z-40"
         style={{ borderColor: `${SAGE}66`, background: CREAM }}
@@ -372,6 +374,7 @@ export default function TherapistMarketplace() {
           </Link>
         </div>
       )}
+      </DesktopShell>
 
       <MobileBottomNav />
     </div>

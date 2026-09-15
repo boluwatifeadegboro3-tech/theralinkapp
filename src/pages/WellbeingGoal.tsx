@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useWellbeingAreas, type AreaKey } from '@/hooks/useWellbeingAreas';
 import { usePersonalInsights } from '@/hooks/usePersonalInsights';
@@ -95,8 +96,8 @@ export default function WellbeingGoal() {
     >
       <PageHeader title={t('focusGoal.active.title')} />
 
-      <main className="w-full max-w-screen-2xl mx-auto px-4 lg:px-8 py-6">
-        <div className="w-full max-w-2xl mx-auto space-y-5">
+      <DesktopShell><main className="w-full px-4 py-6">
+        <div className="w-full max-w-2xl mx-auto lg:mx-0 space-y-5">
           {isLoading ? (
             <div className="h-40 rounded-2xl animate-pulse" style={{ background: 'var(--neutral-skeleton)' }} />
           ) : !goal ? (
@@ -257,6 +258,8 @@ export default function WellbeingGoal() {
           )}
         </div>
       </main>
+
+      </DesktopShell>
 
       <MobileBottomNav />
     </div>

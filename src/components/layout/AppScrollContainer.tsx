@@ -1,6 +1,5 @@
-import { forwardRef, useEffect, useRef, useState, type ReactNode } from 'react';
+import { forwardRef, useEffect, useRef, type ReactNode } from 'react';
 import { registerAppScrollEl } from '@/hooks/useAppScroll';
-import { useScrollRestoration } from '@/hooks/useScrollRestoration';
 import { cn } from '@/lib/utils';
 
 interface AppScrollContainerProps {
@@ -19,7 +18,6 @@ interface AppScrollContainerProps {
 export const AppScrollContainer = forwardRef<HTMLElement, AppScrollContainerProps>(
   function AppScrollContainer({ children, className, padBottomNav = true, id = 'app-scroll' }, externalRef) {
     const innerRef = useRef<HTMLElement | null>(null);
-    const [el, setEl] = useState<HTMLElement | null>(null);
 
     // Document is the scroll surface now (see index.css). We intentionally
     // do NOT register this element with useAppScroll so subscribers (bottom
@@ -29,15 +27,14 @@ export const AppScrollContainer = forwardRef<HTMLElement, AppScrollContainerProp
       return () => registerAppScrollEl(null);
     }, []);
 
-    // Restore scroll offset on POP (back) navigations, reset on PUSH.
-    useScrollRestoration(el);
+    // Scroll restoration is owned globally by NavigationTracker (mounted once
+    // in RootLayout) so every route behaves the same way, not just this one.
 
     return (
       <main
         id={id}
         ref={(node) => {
           innerRef.current = node;
-          setEl(node);
           if (typeof externalRef === 'function') externalRef(node);
           else if (externalRef) (externalRef as React.MutableRefObject<HTMLElement | null>).current = node;
         }}
