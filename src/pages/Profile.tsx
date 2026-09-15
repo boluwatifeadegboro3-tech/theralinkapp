@@ -33,6 +33,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { FOUNDER_EMAIL } from '@/config/founder';
 
 import { FeedbackCard } from '@/components/FeedbackButton';
 import { BugReportCard } from '@/components/settings/BugReportCard';
@@ -647,7 +648,7 @@ export default function Profile() {
           {isSettingsPage && <DangerZone userId={user.id} />}
 
           {/* Founder-only private link */}
-          {user.email?.toLowerCase() === 'boluwatifeadegboro3@gmail.com' && (
+          {user.email?.toLowerCase() === FOUNDER_EMAIL && (
             <div className="pt-4 text-center">
               <Link
                 to="/founder"
