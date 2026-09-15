@@ -6,3 +6,8 @@
 - [x] Simplify Clients and remove duplicate priority displays
 - [x] Simplify Requests and Alerts
 - [x] Validate phone and desktop layouts and interactions
+
+- [x] Contain the Overthinking rings and prevent short-screen overlap
+- [x] Make the anxiety breathing animation move immediately and count four full breaths
+- [x] Replace the quick check-in ending with a full check-in invitation
+- [x] Validate the updated moments and quick check-in flows

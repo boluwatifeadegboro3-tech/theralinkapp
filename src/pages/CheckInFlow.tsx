@@ -23,7 +23,7 @@ import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { useTranslation } from 'react-i18next';
 import {
   CREAM, FOREST, FOREST_DEEP, INK, INK_SOFT, WHITE,
-  NEED_SLUG_TO_HELP_OPTION, type CheckInAnalysis,
+  type CheckInAnalysis,
 } from './check-in-flow/constants';
 import {
   analyzeCheckInText, distressSignal, getTimeBand, openingQuestionFor, unique,
@@ -59,7 +59,6 @@ export default function CheckInFlow() {
   const prefillSleep = Number(searchParams.get('s'));
   const prefillEnergy = Number(searchParams.get('e'));
   const prefillTags = (searchParams.get('tags') || '').split(',').map((x) => x.trim()).filter(Boolean);
-  const prefillNeed = searchParams.get('need') || '';
 
   const [phase, setPhase] = useState<Phase>(resumeId ? 'result' : 'chat');
   const [completedStepIds, setCompletedStepIds] = useState<string[]>(
@@ -112,9 +111,7 @@ export default function CheckInFlow() {
     Number.isFinite(prefillEnergy) && prefillEnergy > 0 ? prefillEnergy : null,
   );
   const [stress, setStress] = useState<number | null>(null);
-  const [wouldHelpAnswers] = useState<string[]>(
-    prefillNeed && NEED_SLUG_TO_HELP_OPTION[prefillNeed] ? [NEED_SLUG_TO_HELP_OPTION[prefillNeed]] : [],
-  );
+  const [wouldHelpAnswers] = useState<string[]>([]);
 
   const [sameWorseCount, setSameWorseCount] = useState(0);
   const [triedStepIds, setTriedStepIds] = useState<string[]>([]);

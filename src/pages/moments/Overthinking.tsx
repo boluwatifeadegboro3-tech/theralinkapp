@@ -46,15 +46,15 @@ export default function Overthinking() {
       darkText
       background="linear-gradient(180deg, #3a2413 0%, #4d3118 55%, #35210f 100%)"
     >
-      {/* Expanding rings — the loop, visualised */}
-      <div className="pointer-events-none fixed inset-0 flex items-center justify-center z-0" aria-hidden>
+      {/* Expanding rings — contained above the form so they never cross controls. */}
+      <div className="pointer-events-none absolute inset-x-0 top-16 h-36 overflow-hidden flex items-center justify-center z-0 opacity-50" aria-hidden>
         {[0, 1, 2].map((i) => (
           <span
             key={i}
             className="absolute rounded-full"
             style={{
-              width: 200,
-              height: 200,
+              width: 132,
+              height: 132,
               border: '1px solid rgba(214,158,84,0.28)',
               animation: `theralink-loop 7s ease-out ${i * 2.3}s infinite`,
             }}
@@ -64,7 +64,7 @@ export default function Overthinking() {
       </div>
 
       {phase === 'capture' && (
-        <div className="pt-4">
+        <div className="pt-4 pb-10">
           <h1 className="text-[26px] leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
             Your brain is looping. <em>Let's interrupt the cycle.</em>
           </h1>
@@ -98,11 +98,11 @@ export default function Overthinking() {
             </span>
           </button>
 
-          <div className="flex items-center justify-center gap-3 mt-6">
-            <button type="button" onClick={() => navigate('/thera?from=moment_overthinking')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
+          <div className="flex flex-col min-[360px]:flex-row items-stretch min-[360px]:items-center justify-center gap-3 mt-6">
+            <button type="button" onClick={() => navigate('/thera?from=moment_overthinking')} className="min-h-11 px-5 py-2.5 rounded-full text-[13px] whitespace-nowrap" style={pill}>
               Talk to Thera
             </button>
-            <button type="button" onClick={() => navigate('/journal/new')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
+            <button type="button" onClick={() => navigate('/journal/new')} className="min-h-11 px-5 py-2.5 rounded-full text-[13px] whitespace-nowrap" style={pill}>
               What's underneath?
             </button>
           </div>

@@ -176,10 +176,6 @@ export const HELP_OPTIONS = [
   'Rest, nothing demanding',
   "I don't know yet",
 ];
-// Maps this step's existing options to the same slugs QuickCheckInCard
-// writes to needs_help_now (category 12), so "what would help" already
-// doubles as "what do you need right now" — no separate step needed for
-// what's already being asked here.
 export const HELP_OPTION_TO_NEED_SLUG: Record<string, string> = {
   'Something to calm me down': 'calm_down',
   'Help thinking it through': 'think_it_through',
@@ -188,9 +184,6 @@ export const HELP_OPTION_TO_NEED_SLUG: Record<string, string> = {
   'Rest, nothing demanding': 'rest',
   "I don't know yet": 'not_sure',
 };
-export const NEED_SLUG_TO_HELP_OPTION: Record<string, string> = Object.fromEntries(
-  Object.entries(HELP_OPTION_TO_NEED_SLUG).map(([label, slug]) => [slug, label]),
-);
 export const NONE_FEELING = 'None of these feel right';
 export const FEEL_NOW_OPTIONS = ['Helpful', 'A little helpful', 'No different', 'Difficult', 'Not sure'];
 

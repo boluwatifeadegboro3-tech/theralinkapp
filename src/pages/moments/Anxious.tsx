@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -14,19 +15,30 @@ export default function Anxious() {
   const [step, setStep] = useState(0);
   const [what, setWhat] = useState('');
   const [timing, setTiming] = useState<'now' | 'later' | null>(null);
-  const [breaths, setBreaths] = useState(0);
+  const [breathPhase, setBreathPhase] = useState<'inhale' | 'exhale'>('inhale');
+  const [completedBreaths, setCompletedBreaths] = useState(0);
   const [done, setDone] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (step !== 2 || done) return;
-    const id = setInterval(() => {
-      setBreaths((b) => {
-        if (b >= 3) { clearInterval(id); setDone(true); return b; }
-        return b + 1;
-      });
-    }, 8000);
-    return () => clearInterval(id);
-  }, [step, done]);
+    const id = window.setTimeout(() => {
+      if (breathPhase === 'inhale') {
+        setBreathPhase('exhale');
+        return;
+      }
+
+      const nextCompleted = completedBreaths + 1;
+      if (nextCompleted >= 4) {
+        setCompletedBreaths(4);
+        setDone(true);
+        return;
+      }
+      setCompletedBreaths(nextCompleted);
+      setBreathPhase('inhale');
+    }, 4000);
+    return () => window.clearTimeout(id);
+  }, [step, done, breathPhase, completedBreaths]);
 
   const pill = {
     background: 'rgba(223,235,245,0.1)',
@@ -115,6 +127,7 @@ export default function Anxious() {
                   : "Then let's meet it with a slower body. Four slow breaths."}
               </p>
               <div
+                key={breathPhase}
                 className="mx-auto rounded-full flex items-center justify-center"
                 style={{
                   width: 150,
@@ -122,16 +135,22 @@ export default function Anxious() {
                   background: 'radial-gradient(circle, rgba(200,222,240,0.24) 0%, rgba(200,222,240,0) 70%)',
                   border: '1px solid rgba(200,222,240,0.32)',
                   color: CREAM,
-                  transform: `scale(${breaths % 2 === 0 ? 1.12 : 0.82})`,
-                  transition: 'transform 4s ease-in-out',
+                  animation: reduceMotion
+                    ? 'none'
+                    : `${breathPhase === 'inhale' ? 'theralink-breathe-in' : 'theralink-breathe-out'} 4s ease-in-out forwards`,
+                  transform: reduceMotion ? (breathPhase === 'inhale' ? 'scale(1.12)' : 'scale(0.82)') : undefined,
                 }}
               >
                 <span className="text-[13px] italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                  {breaths % 2 === 0 ? 'breathe in' : 'breathe out'}
+                  {breathPhase === 'inhale' ? 'breathe in' : 'breathe out'}
                 </span>
               </div>
+              <style>{`
+                @keyframes theralink-breathe-in { from { transform: scale(.82); } to { transform: scale(1.12); } }
+                @keyframes theralink-breathe-out { from { transform: scale(1.12); } to { transform: scale(.82); } }
+              `}</style>
               <p className="text-[12px] mt-6" style={{ color: SOFT, letterSpacing: '1px' }}>
-                breath {Math.min(breaths + 1, 4)} of 4
+                breath {Math.min(completedBreaths + 1, 4)} of 4
               </p>
               <button type="button" onClick={() => setDone(true)} className="mt-4 text-[12.5px] underline" style={{ color: SOFT }}>
                 that's enough
