@@ -1,5 +1,5 @@
 import { SplashScreen } from '@/components/SplashScreen';
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useEffect, useState, useCallback, useRef, useMemo } from 'react';
 import { useNavigate, useSearchParams, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { startOfWeek, endOfWeek } from 'date-fns';
@@ -374,32 +374,51 @@ export default function Therapist() {
   }, [user, userRole, fetchData]);
 
   // Realtime: refresh when therapist-scoped tables change so the dashboard
-  // updates without requiring a browser refresh.
+  // updates without requiring a browser refresh. Filtered per table to the
+  // therapist's own rows — an unfiltered subscription still only delivers
+  // what RLS allows, but it makes Postgres evaluate that RLS check against
+  // every insert/update/delete platform-wide for every open dashboard.
+  const tcIds = useMemo(() => clients.map((c) => c.therapistClientId).filter(Boolean), [clients]);
+  const clientUserIds = useMemo(
+    () => clients.map((c) => c.client_user_id).filter((id): id is string => !!id),
+    [clients],
+  );
+  const tcIdsKey = tcIds.join(',');
+  const clientUserIdsKey = clientUserIds.join(',');
+
   useEffect(() => {
     if (!user || (userRole !== 'therapist' && userRole !== 'admin')) return;
-    const tables = [
-      'therapist_clients',
-      'client_invitations',
-      'session_requests',
-      'therapist_assignments',
-      'therapist_session_notes',
-      'risk_flags',
-      'therapist_client_messages',
-    ];
-    const channels = tables.map((tbl) =>
-      supabase
-        .channel(`therapist-${tbl}-${user.id}`)
-        .on(
-          'postgres_changes',
-          { event: '*', schema: 'public', table: tbl },
-          () => fetchData(),
-        )
-        .subscribe(),
-    );
+    const channels: ReturnType<typeof supabase.channel>[] = [];
+    const subscribe = (tbl: string, filter?: string) => {
+      let channel = supabase.channel(`therapist-${tbl}-${user.id}`);
+      channel = channel.on(
+        'postgres_changes',
+        filter ? { event: '*', schema: 'public', table: tbl, filter } : { event: '*', schema: 'public', table: tbl },
+        () => fetchData(),
+      );
+      channels.push(channel.subscribe());
+    };
+
+    subscribe('therapist_clients', `therapist_user_id=eq.${user.id}`);
+    subscribe('client_invitations', `therapist_user_id=eq.${user.id}`);
+    subscribe('therapist_assignments', `therapist_id=eq.${user.id}`);
+    subscribe('therapist_session_notes', `therapist_id=eq.${user.id}`);
+    // These three depend on the caseload being loaded first (they filter by
+    // therapist_client_id / client_user_id, not a direct therapist column) —
+    // skipped until there's something to scope to, then re-subscribed
+    // whenever the caseload changes.
+    if (tcIdsKey) {
+      subscribe('session_requests', `therapist_client_id=in.(${tcIdsKey})`);
+      subscribe('therapist_client_messages', `therapist_client_id=in.(${tcIdsKey})`);
+    }
+    if (clientUserIdsKey) {
+      subscribe('risk_flags', `user_id=in.(${clientUserIdsKey})`);
+    }
+
     return () => {
       channels.forEach((c) => supabase.removeChannel(c));
     };
-  }, [user, userRole, fetchData]);
+  }, [user, userRole, fetchData, tcIdsKey, clientUserIdsKey]);
 
   // Unified add-client flow: one form, backend routes to existing user vs external.
   const handleAddClient = async (payload: { name: string; email: string; note?: string }) => {
