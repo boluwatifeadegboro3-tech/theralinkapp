@@ -242,6 +242,18 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
     }
   };
 
+  const updateRailOverflow = useCallback(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    setCanScrollRight(rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateRailOverflow();
+    window.addEventListener('resize', updateRailOverflow);
+    return () => window.removeEventListener('resize', updateRailOverflow);
+  }, [updateRailOverflow, selectedClientId]);
+
   const selectedClient = activeClients.find(c => c.client_user_id === selectedClientId);
 
   if (activeClients.length === 0) {
@@ -278,18 +290,6 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
     { id: 'plan', label: t('workspace.tabs.goals'), icon: Target },
     { id: 'messages', label: 'Messages', icon: MessageCircle },
   ];
-
-  const updateRailOverflow = useCallback(() => {
-    const rail = railRef.current;
-    if (!rail) return;
-    setCanScrollRight(rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 4);
-  }, []);
-
-  useEffect(() => {
-    updateRailOverflow();
-    window.addEventListener('resize', updateRailOverflow);
-    return () => window.removeEventListener('resize', updateRailOverflow);
-  }, [updateRailOverflow, selectedClientId]);
 
 
   return (
