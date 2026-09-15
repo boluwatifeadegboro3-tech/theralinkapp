@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -17,7 +17,7 @@ import type { TherapistView } from './TherapistSidebar';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
   Target, BookOpen, Notebook, Video, Download, CalendarPlus, Loader2, Pencil, CalendarClock,
-  MessageCircle
+   MessageCircle, ChevronRight
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { exportWorkspacePDF } from '@/lib/exportPDF';
@@ -77,6 +77,8 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
   const [activeTab, setActiveTab] = useState<'clinical' | 'plan' | 'sessions' | 'messages'>('clinical');
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const saveDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollRight, setCanScrollRight] = useState(false);
 
   const { sessions, loading: sessionsLoading, cancelSession, updateSessionStatus, getJoinUrl, refetch: refetchSessions } = useVideoSessions({
     therapistClientId: selectedTCId || undefined,
@@ -274,9 +276,20 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
   const tabs = [
     { id: 'clinical', label: t('workspace.tabs.notes'), icon: Notebook },
     { id: 'plan', label: t('workspace.tabs.goals'), icon: Target },
-    { id: 'sessions', label: t('workspace.tabs.sessions'), icon: Video },
     { id: 'messages', label: 'Messages', icon: MessageCircle },
   ];
+
+  const updateRailOverflow = useCallback(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    setCanScrollRight(rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    updateRailOverflow();
+    window.addEventListener('resize', updateRailOverflow);
+    return () => window.removeEventListener('resize', updateRailOverflow);
+  }, [updateRailOverflow, selectedClientId]);
 
 
   return (
@@ -314,65 +327,16 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
         </Button>
       </div>
 
-      {/* Quick clinical actions for the selected client */}
-      {selectedClient && (
-        <div className="flex flex-wrap gap-2 rounded-xl border border-border bg-card p-3">
-          <Button
-            size="sm"
-            variant="outline"
-            className="gap-1.5"
-            onClick={() => setActiveTab('messages')}
-            disabled={!selectedTCId}
-          >
-            <MessageCircle className="h-3.5 w-3.5" />
-            Message
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            className="gap-1.5"
-            onClick={() => {
-              if (!joinableSession) return;
-              const url = getJoinUrl(joinableSession);
-              if (url) window.open(url, '_blank', 'noopener,noreferrer');
-            }}
-            disabled={!joinableSession}
-            title={joinableSession ? 'Join the video room' : 'Available 10 minutes before a scheduled session'}
-          >
-            <Video className="h-3.5 w-3.5" />
-            Video call
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            className="gap-1.5"
-            onClick={() => setScheduleOpen(true)}
-            disabled={!selectedTCId}
-          >
-            <CalendarPlus className="h-3.5 w-3.5" />
-            Schedule session
-          </Button>
-          <Button
-            size="sm"
-            variant="outline"
-            className="gap-1.5"
-            onClick={() => onOpenSessionPrep?.(selectedClientId)}
-            disabled={!selectedClientId || !onOpenSessionPrep}
-          >
-            <Notebook className="h-3.5 w-3.5" />
-            Session prep
-          </Button>
-        </div>
-      )}
-
-      {/* Sub-nav */}
+      {/* One stable navigation and action rail for the selected client. */}
       <div className="relative -mx-1">
-        <div className="flex gap-1 border-b border-border overflow-x-auto scrollbar-hide px-1">
+        <div ref={railRef} onScroll={updateRailOverflow} className="flex gap-1 border-b border-border overflow-x-auto scrollbar-hide px-1 pr-9 scroll-smooth">
           {tabs.map((tab) => (
-            <button
+            <Button
               key={tab.id}
+              type="button"
+              variant="ghost"
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
-              className={`flex items-center gap-1.5 px-3 py-2 text-sm font-medium border-b-2 transition-colors -mb-px whitespace-nowrap shrink-0 ${
+              className={`h-10 min-w-[132px] rounded-none flex items-center gap-1.5 px-3 py-2 text-sm font-medium border-b-2 transition-colors -mb-px whitespace-nowrap shrink-0 ${
                 activeTab === tab.id
                   ? 'border-primary text-primary'
                   : 'border-transparent text-muted-foreground hover:text-foreground'
@@ -380,10 +344,27 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
             >
               <tab.icon className="h-3.5 w-3.5 shrink-0" />
               {tab.label}
-            </button>
+            </Button>
           ))}
+          <Button type="button" variant="ghost" className="h-10 min-w-[148px] rounded-none shrink-0 gap-1.5 text-muted-foreground" onClick={() => setScheduleOpen(true)} disabled={!selectedTCId}>
+            <CalendarPlus className="h-3.5 w-3.5" /> Schedule session
+          </Button>
+          <Button type="button" variant="ghost" className="h-10 min-w-[132px] rounded-none shrink-0 gap-1.5 text-muted-foreground" onClick={() => onOpenSessionPrep?.(selectedClientId)} disabled={!selectedClientId || !onOpenSessionPrep}>
+            <Notebook className="h-3.5 w-3.5" /> Session prep
+          </Button>
+          <Button type="button" variant="ghost" className="h-10 min-w-[120px] rounded-none shrink-0 gap-1.5 text-muted-foreground" onClick={() => {
+            if (!joinableSession) return;
+            const url = getJoinUrl(joinableSession);
+            if (url) window.open(url, '_blank', 'noopener,noreferrer');
+          }} disabled={!joinableSession} title={joinableSession ? 'Join the video room' : 'Available 10 minutes before a scheduled session'}>
+            <Video className="h-3.5 w-3.5" /> Video call
+          </Button>
         </div>
-        <div className="pointer-events-none absolute right-0 top-0 bottom-px w-6 bg-gradient-to-l from-background to-transparent sm:hidden" />
+        {canScrollRight && (
+          <Button type="button" variant="outline" size="icon" aria-label="Show more workspace options" onClick={() => railRef.current?.scrollBy({ left: 180, behavior: 'smooth' })} className="absolute right-1 top-1 h-8 w-8 rounded-full shadow-sm">
+            <ChevronRight className="h-4 w-4" />
+          </Button>
+        )}
       </div>
 
 
