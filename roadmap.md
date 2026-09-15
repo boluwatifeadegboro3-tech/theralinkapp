@@ -5,4 +5,4 @@
 - [x] Give therapist tour replay its own settings section
 - [x] Simplify Clients and remove duplicate priority displays
 - [x] Simplify Requests and Alerts
-- [ ] Validate phone and desktop layouts and interactions
+- [x] Validate phone and desktop layouts and interactions
