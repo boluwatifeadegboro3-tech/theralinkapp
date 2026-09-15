@@ -15,6 +15,7 @@ import { TherapistDeleteAccountCard } from './settings/TherapistDeleteAccountCar
 import { LgbtqAffirmingBadge } from './LgbtqAffirmingBadge';
 import type { Client } from './types';
 import type { TherapistView } from './TherapistSidebar';
+import { announceTherapistSetupSaved } from '@/lib/tourEvents';
 
 const CLIENT_TYPES = ['Adults', 'Teenagers', 'Children', 'Couples', 'Families', 'Students', 'Professionals', 'Older adults'];
 const STYLE_DESCRIPTORS = ['Collaborative', 'Compassionate', 'Practical', 'Reflective', 'Structured', 'Warm', 'Direct', 'Playful'];
@@ -98,6 +99,9 @@ export function TherapistProfileView({
       // a saved change (e.g. professional title) only shows up after a
       // full reload.
       void refreshProfile();
+      // Lets a paused app tour (the "set up how you'll work with Theralink"
+      // step) resume automatically instead of staying dismissed.
+      announceTherapistSetupSaved();
     }
   };
 
