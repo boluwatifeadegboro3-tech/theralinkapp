@@ -81,6 +81,17 @@ Deno.serve(async (req) => {
       // Never block deletion on email delivery.
     }
 
+    // Revoke every active session before removing personal data so other
+    // devices lose access immediately instead of waiting for token expiry.
+    const accessToken = authHeader.replace(/^Bearer\s+/i, '');
+    const { error: signOutError } = await adminClient.auth.admin.signOut(accessToken, 'global');
+    if (signOutError) {
+      return new Response(JSON.stringify({ error: "Could not securely end all sessions" }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     // Clean up all user data from tables without FK cascade
     await adminClient.rpc('cleanup_user_data', { target_user_id: userId });
 

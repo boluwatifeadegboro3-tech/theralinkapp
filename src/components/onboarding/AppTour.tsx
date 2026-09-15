@@ -6,7 +6,7 @@ import {
   ClipboardCheck, User as UserIcon, ListChecks, Wrench, TrendingUp,
   type LucideIcon,
 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/lib/auth';
@@ -18,6 +18,7 @@ import { THERAPIST_SETUP_SAVED_EVENT } from '@/lib/tourEvents';
 
 const CLIENT_KEY = 'theralink_tour_client_seen';
 const THERAPIST_KEY = 'theralink_tour_therapist_seen';
+const TOUR_RESUME_KEY = 'theralink:tour-resume';
 export const TOUR_EVENT = 'theralink:start-tour';
 
 /** Replay the walkthrough from anywhere (e.g. a Settings link). */
@@ -50,6 +51,7 @@ export function AppTour() {
   const { t } = useTranslation('dashboard');
   const { profile, userRole } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [visible, setVisible] = useState(false);
   // The tour outranks every other prompt, so nothing appears on top of it.
   const canShow = useOverlaySlot('app-tour', OVERLAY_PRIORITY.tour, visible);
@@ -146,6 +148,7 @@ export function AppTour() {
         title: ct('toolkit.title'),
         body: ct('toolkit.body'),
         cta: ct('next'),
+        spotlight: 'toolkit',
         action: { label: ct('toolkit.actionLabel'), onClick: () => navigate('/toolkit') },
       },
       {
@@ -153,6 +156,7 @@ export function AppTour() {
         title: ct('progress.title'),
         body: ct('progress.body'),
         cta: ct('next'),
+        spotlight: 'nav-progress',
         action: { label: ct('progress.actionLabel'), onClick: () => navigate('/progress') },
       },
       {
@@ -164,6 +168,19 @@ export function AppTour() {
       },
     ];
   }, [isTherapist, navigate, t]);
+
+  useEffect(() => {
+    if (!profile?.id) return;
+    try {
+      const raw = sessionStorage.getItem(TOUR_RESUME_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw) as { profileId?: string; step?: number; role?: string; origin?: string };
+      if (saved.profileId !== profile.id || saved.role !== storageKey || saved.origin !== location.pathname) return;
+      if (typeof saved.step === 'number') setStep(Math.max(0, Math.min(saved.step, steps.length - 1)));
+      setVisible(true);
+      sessionStorage.removeItem(TOUR_RESUME_KEY);
+    } catch { /* storage unavailable */ }
+  }, [location.pathname, profile?.id, steps.length, storageKey]);
 
   useEffect(() => {
     if (!profile?.id) return;
@@ -246,7 +263,10 @@ export function AppTour() {
   }, []);
 
 
-  const dismiss = () => setVisible(false);
+  const dismiss = () => {
+    setVisible(false);
+    try { sessionStorage.removeItem(TOUR_RESUME_KEY); } catch { /* storage unavailable */ }
+  };
   const current = steps[step];
   const isLast = step === steps.length - 1;
 
@@ -261,6 +281,14 @@ export function AppTour() {
   const back = () => setStep((s) => Math.max(0, s - 1));
 
   const runAction = () => {
+    try {
+      sessionStorage.setItem(TOUR_RESUME_KEY, JSON.stringify({
+        profileId: profile?.id,
+        role: storageKey,
+        step,
+        origin: isTherapist ? '/therapist' : '/dashboard',
+      }));
+    } catch { /* storage unavailable */ }
     current.action?.onClick();
     if (current.pausesTourFor) {
       // Hide (not end) — the effect above resumes at the next step once
@@ -268,7 +296,7 @@ export function AppTour() {
       setAwaitingResume(current.pausesTourFor);
       setVisible(false);
     } else {
-      dismiss();
+      setVisible(false);
     }
   };
 
@@ -359,7 +387,7 @@ function CenteredStep({ children, onDismiss }: { children: ReactNode; onDismiss:
 
 const SPOTLIGHT_PAD = 8;
 const CARD_GAP = 16;
-const CARD_WIDTH = 340;
+const CARD_WIDTH = 316;
 
 /**
  * Highlights the real element the current step points at: a transparent
@@ -461,7 +489,7 @@ interface TourCardBodyProps {
 function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, onDismiss, onAction }: TourCardBodyProps) {
   return (
     <>
-      <div className="px-5 pt-5 pb-0">
+      <div className="px-4 pt-4 pb-0">
         <div className="flex items-center justify-between gap-3">
           <span className="text-[11.5px] font-medium text-muted-foreground">
             {t('appTour.chrome.stepOf', { current: step + 1, total: totalSteps })}
@@ -474,14 +502,14 @@ function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, on
             <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="mt-2 h-1.5 w-full rounded-full bg-muted overflow-hidden">
+        <div className="mt-2 h-1 w-full rounded-full bg-muted overflow-hidden">
           <div
             className={cn('h-full rounded-full bg-primary transition-all duration-300')}
             style={{ width: `${((step + 1) / totalSteps) * 100}%` }}
           />
         </div>
       </div>
-      <div className="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
+      <div className="p-4 space-y-3 max-h-[70vh] overflow-y-auto">
         <AnimatePresence mode="wait">
           <motion.div
             key={step}
@@ -489,7 +517,7 @@ function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, on
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.18 }}
-            className="space-y-4"
+            className="space-y-3"
           >
             {current.showLogo ? (
               <img
@@ -500,9 +528,9 @@ function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, on
                 className="w-16 h-16 object-contain mx-auto"
               />
             ) : (
-              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
+              <div className="w-9 h-9 rounded-full bg-primary/10 flex items-center justify-center mx-auto">
                 {current.icon ? (
-                  <current.icon className="w-6 h-6 text-primary" strokeWidth={1.7} />
+                  <current.icon className="w-5 h-5 text-primary" strokeWidth={1.7} />
                 ) : (
                   <span className="block w-5 h-1 rounded-full bg-primary" />
                 )}

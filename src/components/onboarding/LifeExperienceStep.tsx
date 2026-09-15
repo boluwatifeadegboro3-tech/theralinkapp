@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Check, Plus } from 'lucide-react';
+import { Check, ChevronDown, Plus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
   LIFE_EXPERIENCE_GROUPS,
@@ -62,6 +62,7 @@ export function LifeExperienceStep({ value, onChange }: Props) {
 }
 
 function GroupBlock({ group, byGroup, toggle }: any) {
+  const [open, setOpen] = useState(false);
   const [custom, setCustom] = useState('');
   const items = byGroup.get(group.id);
   const customItems: string[] = Array.from(items ?? []).filter((id: any) => String(id).startsWith('custom:')) as string[];
@@ -72,11 +73,20 @@ function GroupBlock({ group, byGroup, toggle }: any) {
     setCustom('');
   };
   return (
-    <div className="space-y-2">
-      <div>
-        <p className="text-sm font-medium text-foreground">{group.title}</p>
-        <p className="text-[11px] text-muted-foreground">{group.subtitle}</p>
-      </div>
+    <div className="rounded-xl border border-card-border bg-card px-3">
+      <button
+        type="button"
+        onClick={() => setOpen((value) => !value)}
+        className="flex w-full items-center justify-between gap-3 py-3 text-left"
+        aria-expanded={open}
+      >
+        <span>
+          <span className="block text-sm font-medium text-foreground">{group.title}</span>
+          <span className="block text-[11px] text-muted-foreground">{group.subtitle}</span>
+        </span>
+        <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} />
+      </button>
+      {open && <div className="space-y-2 pb-3">
       <div className="flex flex-wrap gap-2">
         {group.items.map((item: any) => {
           const active = byGroup.get(group.id)?.has(item.id) ?? false;
@@ -126,6 +136,7 @@ function GroupBlock({ group, byGroup, toggle }: any) {
           <Plus className="h-3 w-3" /> Add
         </button>
       </div>
+      </div>}
     </div>
   );
 }

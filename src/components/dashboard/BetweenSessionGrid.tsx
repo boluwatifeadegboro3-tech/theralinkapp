@@ -105,6 +105,7 @@ export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSession
             <Link
               key={t.id}
               to={t.to}
+              data-tour={t.id === 'toolkit' ? 'toolkit' : undefined}
               className="group relative rounded-[18px] bg-card border-[1.5px] border-card-border p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md overflow-hidden"
             >
               {/* Top edge accent on hover */}
