@@ -57,8 +57,8 @@ function ScaleRow({
               className="rounded-xl px-1 py-2.5 text-[11.5px] transition-colors"
               style={{
                 background: active ? FOREST : 'transparent',
-                color: active ? '#fff' : INK_SOFT,
-                border: `1px solid ${active ? FOREST : 'rgba(0,0,0,0.10)'}`,
+                color: active ? 'hsl(var(--primary-foreground))' : INK_SOFT,
+                border: `1px solid ${active ? FOREST : 'hsl(var(--border))'}`,
                 fontWeight: active ? 600 : 400,
               }}
             >
@@ -282,7 +282,7 @@ export function QuickCheckInCard() {
             className="flex flex-col items-center justify-center gap-1 rounded-xl py-3 min-h-[64px] transition-colors"
             style={{
               background: mood === f.mood ? 'rgba(74,124,106,0.12)' : 'transparent',
-              border: `1px solid ${mood === f.mood ? 'rgba(74,124,106,0.45)' : 'rgba(0,0,0,0.07)'}`,
+              border: `1px solid ${mood === f.mood ? 'hsl(var(--primary) / 0.45)' : 'hsl(var(--border))'}`,
             }}
           >
             <span className="text-2xl leading-none">{f.emoji}</span>
@@ -328,8 +328,8 @@ export function QuickCheckInCard() {
                   className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[12.5px] transition-colors truncate"
                   style={{
                     background: active ? FOREST : 'transparent',
-                    color: active ? '#fff' : INK_SOFT,
-                    border: `1px solid ${active ? FOREST : 'rgba(0,0,0,0.10)'}`,
+                    color: active ? 'hsl(var(--primary-foreground))' : INK_SOFT,
+                    border: `1px solid ${active ? FOREST : 'hsl(var(--border))'}`,
                     fontWeight: active ? 600 : 400,
                   }}
                 >
@@ -362,8 +362,8 @@ export function QuickCheckInCard() {
                 className="w-full inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-2.5 text-[12.5px] transition-colors"
                 style={{
                   background: active ? FOREST : 'transparent',
-                  color: active ? '#fff' : INK_SOFT,
-                  border: `1px solid ${active ? FOREST : 'rgba(0,0,0,0.06)'}`,
+                  color: active ? 'hsl(var(--primary-foreground))' : INK_SOFT,
+                  border: `1px solid ${active ? FOREST : 'hsl(var(--border))'}`,
                   fontWeight: active ? 600 : 400,
                 }}
               >
@@ -431,7 +431,7 @@ export function QuickCheckInCard() {
             onClick={save}
             disabled={!canSave}
             className="rounded-full px-5 py-2.5 text-[13px] font-medium disabled:opacity-50"
-            style={{ background: FOREST, color: '#fff' }}
+            style={{ background: FOREST, color: 'hsl(var(--primary-foreground))' }}
           >
             {saving ? 'Saving…' : 'Log it'}
           </button>

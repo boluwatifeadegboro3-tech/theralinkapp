@@ -26,6 +26,7 @@ const quickAccess = [
   { to: '/thera', icon: Sparkles, label: 'Thera AI', tourId: 'nav-thera' },
   { to: '/find-support', icon: Heart, label: 'Find support' },
   { to: '/profile/focus-areas', icon: Compass, label: 'Focus areas' },
+  { to: '/toolkit', icon: Sparkles, label: 'Toolkit', tourId: 'toolkit' },
 ];
 
 /**
