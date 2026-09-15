@@ -6,6 +6,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { PageSkeleton } from "@/components/skeletons/PageSkeleton";
+import { SmartBackButton } from "@/components/navigation/SmartBackButton";
+import { MobileBottomNav } from "@/components/MobileBottomNav";
+import { DesktopShell } from "@/components/layout/DesktopShell";
 import { format, isToday, isYesterday } from "date-fns";
 import {
   Activity,
@@ -264,8 +267,10 @@ export default function Timeline() {
   if (loading) return <PageSkeleton lines={6} />;
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-6 space-y-5">
+    <div className="min-h-screen pb-28 md:pb-0">
+      <DesktopShell><div className="w-full max-w-2xl mx-auto lg:mx-0 px-4 py-6 space-y-5">
       <header className="space-y-1">
+        <SmartBackButton label="" size="icon" ariaLabel="Back" className="-ml-2 mb-1" />
         <h1 className="text-2xl font-semibold tracking-tight">Between-session timeline</h1>
         <p className="text-sm text-muted-foreground">
           Everything that happened between sessions — check-ins, reflections, tools, moments and Thera — in one story.
@@ -332,6 +337,8 @@ export default function Timeline() {
           ))}
         </div>
       )}
+      </div></DesktopShell>
+      <MobileBottomNav />
     </div>
   );
 }

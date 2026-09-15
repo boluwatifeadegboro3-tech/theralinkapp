@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { FeelingPathways } from '@/components/guide/FeelingPathways';
 
 const allFeatures = [
@@ -196,6 +197,7 @@ export default function AppGuide() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
+      <DesktopShell className="flex flex-col flex-1">
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-10">
         <div className="container mx-auto px-4 py-3 flex items-center gap-3">
           <SmartBackButton label="" size="icon" ariaLabel="Back" iconClassName="h-5 w-5" />
@@ -306,6 +308,7 @@ export default function AppGuide() {
           </Card>
         </section>
       </main>
+      </DesktopShell>
 
       <MobileBottomNav />
     </div>

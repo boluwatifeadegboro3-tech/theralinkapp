@@ -10,6 +10,7 @@ import { cleanAiText } from '@/lib/text/cleanAiText';
 import { visibleTags } from '@/lib/checkin/tagLabels';
 import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { historyEntryKind, HISTORY_KIND_LABEL, type HistoryEntryKind } from '@/lib/historyEntry';
 import type { NextStepsPlan } from '@/lib/checkin/nextSteps';
 import {
@@ -96,6 +97,7 @@ export default function JournalEntryPage() {
 
   return (
     <div className="min-h-screen bg-background pb-28 text-foreground">
+      <DesktopShell>
       <header className="sticky top-0 z-20 border-b border-border bg-background/95 px-4 py-3 backdrop-blur">
         <div className="mx-auto flex max-w-2xl items-center justify-between">
           <button type="button" onClick={() => goBack()} aria-label="Back to History" className="inline-flex items-center gap-2 text-sm text-muted-foreground">
@@ -124,6 +126,7 @@ export default function JournalEntryPage() {
           </>
         )}
       </main>
+      </DesktopShell>
       <MobileBottomNav />
     </div>
   );

@@ -3,11 +3,13 @@ import { ShieldCheck, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 
 export default function AITransparency() {
   const navigate = useNavigate();
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
+      <DesktopShell>
       <header className="sticky top-0 z-20 bg-background/80 backdrop-blur border-b border-border/50">
         <div className="container mx-auto px-4 h-14 flex items-center gap-3">
           <SmartBackButton label="" size="icon" ariaLabel="Back" />
@@ -136,6 +138,7 @@ export default function AITransparency() {
 
       </main>
 
+      </DesktopShell>
       <MobileBottomNav />
     </div>
   );

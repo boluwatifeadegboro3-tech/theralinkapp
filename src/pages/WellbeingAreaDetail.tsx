@@ -7,6 +7,7 @@ import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YA
 import { ChevronDown } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { TimeframeTabs } from '@/components/progress/wellbeing/TimeframeTabs';
 import {
@@ -56,7 +57,7 @@ export default function WellbeingAreaDetail() {
     <div className="min-h-screen pb-28 md:pb-0" style={{ background: BG, color: INK, fontFamily: "'Outfit', sans-serif" }}>
       <PageHeader title={meta?.label} />
 
-      <main className="w-full max-w-2xl mx-auto px-4 py-6 space-y-5">
+      <DesktopShell><main className="w-full max-w-2xl mx-auto lg:mx-0 px-4 py-6 space-y-5">
         <p className="text-[13.5px] leading-snug" style={{ color: INK_SOFT }}>{meta?.meaning}</p>
 
         <TimeframeTabs value={timeframe} onChange={setTimeframe} />
@@ -168,7 +169,7 @@ export default function WellbeingAreaDetail() {
             </div>
           </>
         )}
-      </main>
+      </main></DesktopShell>
       <MobileBottomNav />
     </div>
   );

@@ -8,6 +8,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useSubscription } from '@/hooks/useSubscription';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { PagePurpose } from '@/components/layout/PagePurpose';
 import { NextStepFooter } from '@/components/layout/NextStepFooter';
 import { markCircleVisited } from '@/hooks/useFirstDayChecklist';
@@ -527,6 +528,7 @@ export default function Circles() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
+      <DesktopShell className="flex flex-col flex-1">
       <CirclesHeader />
 
       <main className="flex-1 container mx-auto px-4 py-8 pb-24 md:pb-8">
@@ -663,6 +665,7 @@ export default function Circles() {
           <NextStepFooter currentPage="circle" prefer={['check-in', 'journal', 'skill']} />
         </div>
       </main>
+      </DesktopShell>
 
       <MobileBottomNav />
 

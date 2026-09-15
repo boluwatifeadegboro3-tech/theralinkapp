@@ -11,6 +11,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Textarea } from '@/components/ui/textarea';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { notifyTherapistOfConnectionRequest } from '@/lib/notifyConnectionRequest';
@@ -309,6 +310,7 @@ export default function TherapistProfilePage() {
 
   return (
     <div className="min-h-dvh flex flex-col bg-background pb-28 md:pb-0">
+      <DesktopShell className="flex flex-col flex-1">
       <header className="border-b border-border bg-card/60 backdrop-blur-sm sticky top-0 z-40">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between">
           <Link to="/dashboard" className="flex items-center gap-2">
@@ -615,6 +617,7 @@ export default function TherapistProfilePage() {
           </aside>
         </div>
       </main>
+      </DesktopShell>
 
       <MobileBottomNav />
     </div>

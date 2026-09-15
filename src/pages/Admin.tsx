@@ -320,8 +320,8 @@ export default function Admin() {
     <div className="min-h-screen flex flex-col bg-background">
       <AdminHeader loading={loading} onRefresh={fetchData} />
 
-      <main className="flex-1 container mx-auto px-4 py-8 pb-24 md:pb-8">
-        <div className="max-w-5xl mx-auto">
+      <main className="flex-1 w-full px-4 py-8 pb-24 md:pb-8">
+        <div className="max-w-5xl mx-auto xl:max-w-7xl">
           <div className="mb-8">
             <h1 className="text-2xl font-bold text-foreground mb-1">Admin Console</h1>
             <p className="text-muted-foreground">Full platform management and oversight.</p>

@@ -251,8 +251,8 @@ export default function Moderator() {
     <div className="min-h-screen flex flex-col bg-background">
       <ModeratorHeader />
 
-      <main className="flex-1 container mx-auto px-4 py-8 pb-24 md:pb-8">
-        <div className="max-w-4xl mx-auto">
+      <main className="flex-1 w-full px-4 py-8 pb-24 md:pb-8">
+        <div className="max-w-4xl mx-auto xl:max-w-6xl">
           <div className="mb-8">
             <h1 className="text-2xl font-bold text-foreground mb-1">Moderator Console</h1>
             <p className="text-muted-foreground">Manage circles, review flags, and keep the community safe.</p>

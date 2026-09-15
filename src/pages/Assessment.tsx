@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import {
   AssessmentQuestionnaire,
   AssessmentResults,
@@ -115,6 +116,7 @@ export default function Assessment() {
   if (isHistoryView) {
     return (
       <div className="min-h-screen bg-background pb-28 md:pb-8">
+        <DesktopShell>
         <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
           <div className="container mx-auto px-4 h-16 flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -131,6 +133,7 @@ export default function Assessment() {
         <main className="container mx-auto px-4 py-6">
           <AssessmentHistory assessments={assessments} />
         </main>
+        </DesktopShell>
         <MobileBottomNav />
       </div>
     );
@@ -140,6 +143,7 @@ export default function Assessment() {
   if (!assessmentType) {
     return (
       <div className="min-h-screen bg-background pb-28 md:pb-8">
+        <DesktopShell>
         <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
           <div className="container mx-auto px-4 h-16 flex items-center justify-between">
             <div className="flex items-center gap-4">
@@ -205,6 +209,7 @@ export default function Assessment() {
             </div>
           </div>
         </main>
+        </DesktopShell>
 
         <MobileBottomNav />
       </div>
@@ -229,6 +234,7 @@ export default function Assessment() {
 
   return (
     <div className="min-h-screen bg-background pb-28 md:pb-8">
+      <DesktopShell>
       <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-4">
@@ -323,6 +329,7 @@ export default function Assessment() {
           </div>
         )}
       </main>
+      </DesktopShell>
 
       <MobileBottomNav />
     </div>

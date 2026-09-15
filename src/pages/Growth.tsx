@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, Circle } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { NextSessionPill } from '@/components/client';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { useProgressStory, type StoryRange, type DayPoint, type ChangeItem } from '@/hooks/useProgressStory';
@@ -34,7 +35,7 @@ export default function Growth() {
 
   return <div className="min-h-screen bg-background pb-28 text-foreground md:pb-0">
     <PageHeader title="Progress" />
-    <main className="mx-auto w-full max-w-screen-2xl px-4 py-6 lg:px-8"><div className="mx-auto max-w-3xl space-y-10">
+    <DesktopShell><main className="w-full px-4 py-6 lg:px-0"><div className="mx-auto max-w-3xl lg:mx-0 space-y-10">
       <NextSessionPill className="w-full" />
       <div><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Your mental wellbeing</p><h1 className="mt-2 font-display text-3xl">A clearer view of how you have been</h1><p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">Built from what you save, what you try, and what you say helped. Never compared with anyone else.</p></div>
       <div className="grid grid-cols-4 gap-1 rounded-lg bg-muted p-1" role="tablist" aria-label="Time range">{RANGES.map((item) => <button key={item.value} type="button" role="tab" aria-selected={range === item.value} onClick={() => setRange(item.value)} className={`rounded-md px-2 py-2 text-xs font-medium ${range === item.value ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>{item.label}</button>)}</div>
@@ -50,7 +51,7 @@ export default function Growth() {
 
         <MonthInReview /><PrivacyNote />
       </>}
-    </div></main><MobileBottomNav />
+    </div></main></DesktopShell><MobileBottomNav />
   </div>;
 }
 

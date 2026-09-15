@@ -28,6 +28,7 @@ import { ConnectTherapistCard } from '@/components/settings/ConnectTherapistCard
 
 import { AchievementsList } from '@/components/achievements/AchievementsList';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { DesktopShell } from '@/components/layout/DesktopShell';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -335,6 +336,7 @@ export default function Profile() {
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
+      <DesktopShell className="flex flex-col flex-1">
       <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-40">
         <div className="w-full max-w-screen-2xl mx-auto px-3 sm:px-4 lg:px-8 py-3 flex items-center justify-between gap-2">
           <Link to="/dashboard" className="flex items-center gap-2 shrink-0">
@@ -657,6 +659,7 @@ export default function Profile() {
           )}
         </div>
       </main>
+      </DesktopShell>
 
       <MobileBottomNav />
     </div>
