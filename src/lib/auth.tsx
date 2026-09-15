@@ -56,16 +56,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .maybeSingle();
 
     if (currentUserIdRef.current !== userId) return;
-    if (!profileData) {
-      await supabase.auth.signOut({ scope: 'local' });
-      currentUserIdRef.current = null;
-      setUser(null);
-      setSession(null);
-      setProfile(null);
-      setUserRole(null);
-      return;
-    }
-    setProfile(profileData as Profile);
+    if (profileData) setProfile(profileData as Profile);
 
     const { data: roleData } = await supabase
       .from('user_roles')
