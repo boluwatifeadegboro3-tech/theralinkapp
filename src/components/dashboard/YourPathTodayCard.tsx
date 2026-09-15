@@ -372,6 +372,8 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     for (const c of carryingCustom) if (c) labels.push(c);
     return Array.from(new Set(labels));
   }, [carryingIds, carryingCustom, t]);
+  const visibleCarryingLabels = carryingLabels.slice(0, 3);
+  const hiddenCarryingCount = Math.max(0, carryingLabels.length - visibleCarryingLabels.length);
 
 
   // Today's Focus is a plain ordered list of actions. Time-of-day labels were
@@ -481,7 +483,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           <span className="text-[11px] uppercase tracking-wider font-semibold mr-1" style={{ color: SAGE }}>
             {t('todaysFocus.path.carryingLabel')}
           </span>
-          {carryingLabels.map((label) => (
+           {visibleCarryingLabels.map((label) => (
             <span
               key={label}
               className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11.5px]"
@@ -490,6 +492,11 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               {label}
             </span>
           ))}
+           {hiddenCarryingCount > 0 && (
+             <span className="inline-flex items-center rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11.5px] text-muted-foreground">
+               +{hiddenCarryingCount} more
+             </span>
+           )}
         </button>
       )}
 

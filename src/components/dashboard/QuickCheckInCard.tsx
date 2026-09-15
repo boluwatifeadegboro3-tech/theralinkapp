@@ -93,6 +93,7 @@ export function QuickCheckInCard() {
   const [todayMood, setTodayMood] = useState<number | null>(null);
   const [todayTags, setTodayTags] = useState<string[]>([]);
   const [checking, setChecking] = useState(true);
+  const [expanded, setExpanded] = useState(false);
 
   // The user's own topics are remembered and shown first next time.
   useEffect(() => {
@@ -275,7 +276,7 @@ export function QuickCheckInCard() {
           <button
             key={f.mood}
             type="button"
-            onClick={() => setMood(f.mood)}
+            onClick={() => { setMood(f.mood); setExpanded(true); }}
             aria-label={f.label}
             aria-pressed={mood === f.mood}
             className="flex flex-col items-center justify-center gap-1 rounded-xl py-3 min-h-[64px] transition-colors"
@@ -297,7 +298,7 @@ export function QuickCheckInCard() {
 
       {/* Everything below stays folded until a mood is chosen. */}
       <AnimatePresence initial={false}>
-        {mood !== null && (
+        {mood !== null && expanded && (
       <motion.div
         key="rest"
         initial={{ opacity: 0, height: 0 }}

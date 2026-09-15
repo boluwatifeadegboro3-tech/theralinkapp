@@ -46,23 +46,6 @@ export default function Overthinking() {
       darkText
       background="linear-gradient(180deg, #3a2413 0%, #4d3118 55%, #35210f 100%)"
     >
-      {/* Expanding rings — contained above the form so they never cross controls. */}
-      <div className="pointer-events-none absolute inset-x-0 top-16 h-36 overflow-hidden flex items-center justify-center z-0 opacity-50" aria-hidden>
-        {[0, 1, 2].map((i) => (
-          <span
-            key={i}
-            className="absolute rounded-full"
-            style={{
-              width: 132,
-              height: 132,
-              border: '1px solid rgba(214,158,84,0.28)',
-              animation: `theralink-loop 7s ease-out ${i * 2.3}s infinite`,
-            }}
-          />
-        ))}
-        <style>{`@keyframes theralink-loop{0%{transform:scale(.35);opacity:.5}100%{transform:scale(2.1);opacity:0}}`}</style>
-      </div>
-
       {phase === 'capture' && (
         <div className="pt-4 pb-10">
           <h1 className="text-[26px] leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
@@ -88,8 +71,8 @@ export default function Overthinking() {
           />
           <button
             type="button"
-            onClick={() => setPhase('break')}
-            className="mt-4 w-full rounded-2xl px-4 py-4 text-left"
+            onClick={() => { setSecs(60); setPhase('break'); }}
+            className="relative z-10 mt-4 w-full rounded-2xl px-4 py-4 text-left active:scale-[0.99] transition-transform"
             style={pill}
           >
             <span className="block text-[14px]">Circuit break — 60 seconds</span>

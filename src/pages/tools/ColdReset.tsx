@@ -80,10 +80,7 @@ export default function ColdReset() {
   };
 
   return (
-    <div
-      className="min-h-screen flex flex-col"
-      style={{ background: 'linear-gradient(180deg, #e8f0f5 0%, #d6e6ef 100%)' }}
-    >
+    <div className="min-h-screen flex flex-col bg-background">
       <header className="px-5 pt-4 pb-2">
         <SmartBackButton label="Back" />
       </header>
@@ -91,7 +88,7 @@ export default function ColdReset() {
       <main className="flex-1 flex flex-col items-center justify-center px-6 max-w-md mx-auto w-full pb-28">
         <div
           aria-hidden
-          className="h-14 w-14 rounded-full bg-white/70 flex items-center justify-center mb-5 text-sky-700"
+          className="h-14 w-14 rounded-full bg-primary/10 flex items-center justify-center mb-5 text-primary"
         >
           <Snowflake className="h-7 w-7" />
         </div>
@@ -108,7 +105,7 @@ export default function ColdReset() {
                   key={o.id}
                   type="button"
                   onClick={() => setSelected(o)}
-                  className="w-full rounded-2xl bg-white/80 border border-sky-200/60 px-4 py-3.5 hover:border-sky-400 transition-all"
+                  className="w-full rounded-2xl bg-card border border-border px-4 py-3.5 hover:border-primary/50 transition-colors"
                 >
                   <p className="font-medium text-foreground">{o.label}</p>
                   <p className="text-xs text-muted-foreground mt-0.5">{o.detail}</p>
@@ -121,7 +118,7 @@ export default function ColdReset() {
         {selected && !done && (
           <div className="w-full text-center space-y-5">
             <p className="text-xs uppercase tracking-wider text-muted-foreground">{selected.label}</p>
-            <div className="text-7xl font-display tabular-nums text-sky-800">{remaining}</div>
+            <div className="text-7xl font-display tabular-nums text-primary">{remaining}</div>
             <p className="text-sm text-muted-foreground">{selected.detail}</p>
             <button
               type="button"
@@ -138,7 +135,7 @@ export default function ColdReset() {
 
         {done && (
           <div className="w-full text-center space-y-5">
-            <CheckCircle2 className="h-10 w-10 text-sky-700 mx-auto" />
+            <CheckCircle2 className="h-10 w-10 text-primary mx-auto" />
             <h2 className="font-display text-xl text-foreground">Done.</h2>
             <p className="text-sm text-muted-foreground">
               Notice your breath. Anything shift, even slightly?

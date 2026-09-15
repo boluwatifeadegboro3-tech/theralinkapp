@@ -19,7 +19,6 @@ import { AppTour } from '@/components/onboarding/AppTour';
 import { HeroGreeting } from '@/components/dashboard/HeroGreeting';
 import { PrivacyNote } from '@/components/common/PrivacyNote';
 import { QuickCheckInCard } from '@/components/dashboard/QuickCheckInCard';
-import { FirstJourneyCard } from '@/components/dashboard/FirstJourneyCard';
 import { PushPermissionPrompt } from '@/components/dashboard/PushPermissionPrompt';
 
 
@@ -230,10 +229,6 @@ export default function Dashboard() {
                   <EmergencyRegulationButton variant="inline" />
                 </PageErrorBoundary>
               </div>
-
-              <PageErrorBoundary>
-                <FirstJourneyCard />
-              </PageErrorBoundary>
 
               <PageErrorBoundary>
                 <PushPermissionPrompt />
