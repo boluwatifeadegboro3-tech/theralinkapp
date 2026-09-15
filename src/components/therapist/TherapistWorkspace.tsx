@@ -10,13 +10,13 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { SessionNotesEditor } from './SessionNotesEditor';
 import { SessionNotesHistory } from './SessionNotesHistory';
-import { VideoSessionCard, ScheduleVideoModal, ChatWindow } from '@/components/communication';
+import { ScheduleVideoModal, ChatWindow } from '@/components/communication';
 import { useVideoSessions, VideoSession } from '@/hooks/useVideoSessions';
 import { TherapistFeatureGate } from './TherapistFeatureGate';
 import type { TherapistView } from './TherapistSidebar';
 import {
   ClipboardList, Plus, CheckCircle2, Circle, Trash2,
-  Target, BookOpen, Notebook, Video, Download, CalendarPlus, Loader2, Pencil, CalendarClock,
+  Target, BookOpen, Notebook, Video, Download, CalendarPlus, Loader2,
    MessageCircle, ChevronRight
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -74,13 +74,13 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
   const [newMilestone, setNewMilestone] = useState('');
   const [saving, setSaving] = useState(false);
   const [exporting, setExporting] = useState(false);
-  const [activeTab, setActiveTab] = useState<'clinical' | 'plan' | 'sessions' | 'messages'>('clinical');
+  const [activeTab, setActiveTab] = useState<'clinical' | 'plan' | 'messages'>('clinical');
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const saveDebounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const railRef = useRef<HTMLDivElement | null>(null);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
-  const { sessions, loading: sessionsLoading, cancelSession, updateSessionStatus, getJoinUrl, refetch: refetchSessions } = useVideoSessions({
+  const { sessions, getJoinUrl, refetch: refetchSessions } = useVideoSessions({
     therapistClientId: selectedTCId || undefined,
   });
 
@@ -231,17 +231,6 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
     }
   };
 
-  const handleMarkComplete = async (sessionId: string) => {
-    try {
-      await updateSessionStatus(sessionId, 'completed');
-      toast({ title: t('workspace.sessions.markComplete'), description: 'Add session notes below.' });
-      setActiveTab('clinical');
-    } catch (error) {
-      console.error('Failed to mark session complete:', error);
-      toast({ title: 'Error', description: 'Could not update the session. Please try again.', variant: 'destructive' });
-    }
-  };
-
   const updateRailOverflow = useCallback(() => {
     const rail = railRef.current;
     if (!rail) return;
@@ -276,15 +265,6 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
     );
   }
 
-  const now = new Date();
-  const pastSessions = sessions.filter(s =>
-    s.status !== 'cancelled' &&
-    new Date(s.scheduled_for) < now
-  );
-  const upcomingSessions = sessions.filter(s =>
-    s.status === 'scheduled' &&
-    new Date(s.scheduled_for) >= now
-  );
   // Join link opens 10 minutes before the start and stays open for 2 hours.
   const joinableSession = sessions.find((s) => {
     if (s.status === 'cancelled') return false;
@@ -517,110 +497,6 @@ export function TherapistWorkspace({ activeClients, onNavigate, initialClientId,
         </Card>
       )}
 
-      {/* Video Sessions */}
-      {activeTab === 'sessions' && (
-        <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h4 className="font-medium text-foreground text-sm">
-              {t('workspace.sessions.title', { name: selectedClient?.profile.nickname || 'this client' })}
-            </h4>
-            <Button
-              size="sm"
-              variant="outline"
-              className="gap-2"
-              onClick={() => setScheduleOpen(true)}
-              disabled={!selectedTCId}
-            >
-              <CalendarPlus className="h-4 w-4" />
-              {t('workspace.sessions.scheduleBtn')}
-            </Button>
-          </div>
-
-          {sessionsLoading ? (
-            <div className="flex items-center justify-center py-8">
-              <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-            </div>
-          ) : sessions.length === 0 ? (
-            <Card className="border-dashed">
-              <CardContent className="p-8 text-center">
-                <Video className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
-                <p className="text-sm text-muted-foreground">{t('workspace.sessions.noSessions')}</p>
-                <Button size="sm" className="mt-4 gap-2" onClick={() => setScheduleOpen(true)}>
-                  <CalendarPlus className="h-4 w-4" />
-                  {t('workspace.sessions.scheduleFirst')}
-                </Button>
-              </CardContent>
-            </Card>
-          ) : (
-            <div className="space-y-4">
-              {upcomingSessions.length > 0 && (
-                <div>
-                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">{t('workspace.sessions.upcoming')}</p>
-                  <div className="space-y-2">
-                    {upcomingSessions.map(session => (
-                      <VideoSessionCard
-                        key={session.id}
-                        session={session}
-                        onJoin={(session) => window.open(getJoinUrl(session), '_blank')}
-                        onCancel={cancelSession}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {pastSessions.length > 0 && (
-                <div>
-                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-2">{t('workspace.sessions.past')}</p>
-                  <div className="space-y-2">
-                    {pastSessions.map(session => (
-                      <div key={session.id} className="space-y-2">
-                        <VideoSessionCard
-                          session={session}
-                          onJoin={(session) => window.open(getJoinUrl(session), '_blank')}
-                          showCancelButton={false}
-                        />
-                        {session.status === 'scheduled' && (
-                          <div className="flex gap-2 ml-1">
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              className="gap-2 text-xs"
-                              onClick={() => handleMarkComplete(session.id)}
-                            >
-                              <CheckCircle2 className="h-3.5 w-3.5" />
-                              {t('workspace.sessions.markComplete')}
-                            </Button>
-                            <Button
-                              size="sm"
-                              className="gap-2 text-xs"
-                              onClick={() => { handleMarkComplete(session.id); setActiveTab('clinical'); }}
-                            >
-                              <Pencil className="h-3.5 w-3.5" />
-                              {t('workspace.sessions.completeAndNotes')}
-                            </Button>
-                          </div>
-                        )}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Availability — links out to Profile (the canonical place to manage it)
-          instead of duplicating the full editor for every client selected here. */}
-      {activeTab === 'sessions' && (
-        <div className="pt-2">
-          <Button size="sm" variant="outline" className="gap-1.5" onClick={() => onNavigate?.('profile')} disabled={!onNavigate}>
-            <CalendarClock className="h-3.5 w-3.5" />
-            Manage weekly availability in Profile
-          </Button>
-        </div>
-      )}
 
       {/* Messages */}
       {activeTab === 'messages' && (

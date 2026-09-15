@@ -247,7 +247,7 @@ export default function CheckInFlow() {
         if (d.summary) setAiSummary(cleanAiText(String(d.summary)));
         if (opts?.finish || stillOnThisQuestion()) {
           setSuggestions([]);
-          setPhase('scale');
+          setPhase('closing');
         }
         return;
       }
@@ -262,14 +262,14 @@ export default function CheckInFlow() {
       if (showedFallback) return;
       if (opts?.finish || history.length >= FALLBACK_QUESTIONS.length + 1) {
         setSuggestions([]);
-        setPhase('scale');
+        setPhase('closing');
         return;
       }
       const next = history.length === 0
         ? openingQuestionFor(t, lifeContext, band)
         : FALLBACK_QUESTIONS[history.length - 1];
       if (!next) {
-        setPhase('scale');
+        setPhase('closing');
         return;
       }
       setCurrentQuestion(next);

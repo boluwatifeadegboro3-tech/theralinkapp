@@ -57,6 +57,29 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
         </p>
       )}
 
+      <div className="rounded-2xl px-4 py-3 text-left" style={{ border: `1px solid ${SAGE}33`, background: WHITE }}>
+        <p className="text-[13px] font-medium" style={{ color: FOREST_DEEP }}>Your check-in is saved</p>
+        <button type="button" onClick={onViewEntry} className="mt-1 text-[12.5px] underline underline-offset-4" style={{ color: INK_SOFT }}>
+          Read the full conversation
+        </button>
+      </div>
+
+      {who5Due && onOfferWho5 && (
+        <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: WHITE }}>
+          <p className="eyebrow mb-2" style={{ color: FOREST }}>{t('checkInFlow.result.validatedTitle')}</p>
+          <p className="text-[13.5px] mb-3" style={{ color: INK }}>
+            {t('checkInFlow.result.validatedBody')}
+          </p>
+          <button
+            type="button"
+            onClick={onOfferWho5}
+            className="text-[13px] font-medium underline"
+            style={{ color: FOREST }}
+          >
+            {t('checkInFlow.result.takeWho5')}
+          </button>
+        </div>
+      )}
 
       {!loading && (!plan || plan.steps.length === 0) && (
         <p className="text-[14px]" style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
