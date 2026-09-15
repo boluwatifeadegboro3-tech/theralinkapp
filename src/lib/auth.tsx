@@ -28,7 +28,8 @@ interface AuthContextType {
   userRole: string | null;
   loading: boolean;
   signUp: (email: string, password: string) => Promise<{ error: Error | null; data?: { user?: { id: string } | null } }>;
-  signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
+  signIn: (email: string, password: string) => Promise<{ error: Error | null; mfaRequired?: boolean; factorId?: string }>;
+  verifyMfa: (factorId: string, code: string) => Promise<{ error: Error | null }>;
   signOut: () => Promise<void>;
   refreshProfile: () => Promise<void>;
 }
@@ -244,7 +245,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       email,
       password
     });
-    
+
+    if (error) return { error };
+    const { data: assurance, error: assuranceError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (assuranceError) return { error: assuranceError };
+    if (assurance.nextLevel === 'aal2' && assurance.currentLevel !== 'aal2') {
+      const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors();
+      if (factorsError) return { error: factorsError };
+      const factor = factors.totp.find((item) => item.status === 'verified');
+      if (!factor) return { error: new Error('Your two-step verification method could not be found.') };
+      return { error: null, mfaRequired: true, factorId: factor.id };
+    }
+    return { error: null };
+  };
+
+  const verifyMfa = async (factorId: string, code: string) => {
+    const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId });
+    if (challengeError) return { error: challengeError };
+    const { error } = await supabase.auth.mfa.verify({ factorId, challengeId: challenge.id, code });
     return { error };
   };
 
@@ -306,6 +324,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       loading,
       signUp,
       signIn,
+      verifyMfa,
       signOut,
       refreshProfile,
     }}>
