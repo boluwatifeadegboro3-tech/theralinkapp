@@ -173,7 +173,7 @@ export function TherapistProfileView({
       {/* Directory listing is controlled in Settings → Public profile. */}
 
 
-      <Accordion type="single" collapsible defaultValue="identity" className="space-y-3">
+      <Accordion type="single" collapsible className="space-y-3">
         <Section value="identity" icon={UserCircle} title="Public identity" subtitle="How clients see you in search and on your profile.">
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">

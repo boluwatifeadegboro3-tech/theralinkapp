@@ -10,7 +10,6 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
-import { WorkingWithTherapistPanel } from './WorkingWithTherapistPanel';
 import type { TherapistBoundaries } from '@/lib/therapistBoundaries';
 
 
@@ -222,7 +221,7 @@ export function MyTherapistCard() {
               {therapist.status === 'active' && (
                 <Button onClick={() => navigate('/my-therapist')} className="flex-1 gap-2" size="sm">
                   <MessageCircle className="h-4 w-4" />
-                  {t('myTherapist.viewDashboard')}
+                  {t('myTherapist.messageTherapist', 'Message your therapist')}
                 </Button>
               )}
             </div>
