@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -126,24 +126,29 @@ export default function Anxious() {
                   ? "Then it isn't here yet. Take four slow breaths, then come back to it."
                   : "Then let's meet it with a slower body. Four slow breaths."}
               </p>
-              <motion.div
+              <div
                 key={breathPhase}
                 className="mx-auto rounded-full flex items-center justify-center"
-                initial={{ scale: breathPhase === 'inhale' ? 0.82 : 1.12 }}
-                animate={{ scale: breathPhase === 'inhale' ? 1.12 : 0.82 }}
-                transition={{ duration: reduceMotion ? 0 : 4, ease: 'easeInOut' }}
                 style={{
                   width: 150,
                   height: 150,
                   background: 'radial-gradient(circle, rgba(200,222,240,0.24) 0%, rgba(200,222,240,0) 70%)',
                   border: '1px solid rgba(200,222,240,0.32)',
                   color: CREAM,
+                  animation: reduceMotion
+                    ? 'none'
+                    : `${breathPhase === 'inhale' ? 'theralink-breathe-in' : 'theralink-breathe-out'} 4s ease-in-out forwards`,
+                  transform: reduceMotion ? (breathPhase === 'inhale' ? 'scale(1.12)' : 'scale(0.82)') : undefined,
                 }}
               >
                 <span className="text-[13px] italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
                   {breathPhase === 'inhale' ? 'breathe in' : 'breathe out'}
                 </span>
-              </motion.div>
+              </div>
+              <style>{`
+                @keyframes theralink-breathe-in { from { transform: scale(.82); } to { transform: scale(1.12); } }
+                @keyframes theralink-breathe-out { from { transform: scale(1.12); } to { transform: scale(.82); } }
+              `}</style>
               <p className="text-[12px] mt-6" style={{ color: SOFT, letterSpacing: '1px' }}>
                 breath {Math.min(completedBreaths + 1, 4)} of 4
               </p>

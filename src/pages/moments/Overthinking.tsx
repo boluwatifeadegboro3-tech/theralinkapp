@@ -47,14 +47,14 @@ export default function Overthinking() {
       background="linear-gradient(180deg, #3a2413 0%, #4d3118 55%, #35210f 100%)"
     >
       {/* Expanding rings — contained above the form so they never cross controls. */}
-      <div className="pointer-events-none absolute inset-x-0 top-20 h-52 overflow-hidden flex items-center justify-center z-0 opacity-60" aria-hidden>
+      <div className="pointer-events-none absolute inset-x-0 top-16 h-36 overflow-hidden flex items-center justify-center z-0 opacity-50" aria-hidden>
         {[0, 1, 2].map((i) => (
           <span
             key={i}
             className="absolute rounded-full"
             style={{
-              width: 200,
-              height: 200,
+              width: 132,
+              height: 132,
               border: '1px solid rgba(214,158,84,0.28)',
               animation: `theralink-loop 7s ease-out ${i * 2.3}s infinite`,
             }}
