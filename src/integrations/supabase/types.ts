@@ -7465,6 +7465,10 @@ export type Database = {
         Args: { client_uuid: string; therapist_uuid: string }
         Returns: boolean
       }
+      therapist_credentials_approved: {
+        Args: { _user_id: string }
+        Returns: boolean
+      }
       therapist_set_active_clients: {
         Args: { p_client_ids: string[] }
         Returns: undefined
