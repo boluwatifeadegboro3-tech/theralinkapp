@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Check, Plus, X } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -24,17 +24,6 @@ const FACES = [
 const DEFAULT_TOPICS = ['Work', 'Sleep', 'People', 'Money', 'Health', 'Nothing specific'];
 const CUSTOM_KEY = 'theralink:checkin_topics';
 
-// "What would help right now?" (category 12) — the one thing added beyond
-// mood/topics/sleep/energy, because it directly connects measurement to an
-// action rather than just describing how someone feels. Single-select and
-// optional, in service of staying fast.
-const NEED_OPTIONS: { value: string; label: string }[] = [
-  { value: 'calm_down', label: 'Calm down' },
-  { value: 'think_it_through', label: 'Think it through' },
-  { value: 'rest', label: 'Rest' },
-  { value: 'talk_to_someone', label: 'Talk to someone' },
-  { value: 'not_sure', label: 'Not sure' },
-];
 /** Compact 1-5 scale used for sleep and energy, with a direction hint. */
 function ScaleRow({
   label,
@@ -95,8 +84,6 @@ export function QuickCheckInCard() {
   const [sleep, setSleep] = useState<number | null>(null);
   const [energy, setEnergy] = useState<number | null>(null);
   const [tags, setTags] = useState<string[]>([]);
-  const [need, setNeed] = useState<string | null>(null);
-
   const [custom, setCustom] = useState<string[]>([]);
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState('');
@@ -115,7 +102,7 @@ export function QuickCheckInCard() {
     } catch { /* ignore */ }
   }, []);
 
-  // In-progress answers survive leaving for "More detail" and coming back
+  // In-progress answers survive leaving for the full check-in and coming back
   // without saving — the card must reappear exactly as it was left, not reset.
   const DRAFT_KEY = user ? `theralink:quick-checkin-draft:${user.id}` : null;
   const restored = useState(false);
@@ -130,21 +117,20 @@ export function QuickCheckInCard() {
       if (typeof d.sleep === 'number') setSleep(d.sleep);
       if (typeof d.energy === 'number') setEnergy(d.energy);
       if (Array.isArray(d.tags)) setTags(d.tags);
-      if (typeof d.need === 'string' || d.need === null) setNeed(d.need);
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [DRAFT_KEY]);
   useEffect(() => {
     if (!DRAFT_KEY || !restored[0]) return;
     try {
-      if (mood === null && tags.length === 0 && sleep === null && energy === null && !need) {
+      if (mood === null && tags.length === 0 && sleep === null && energy === null) {
         sessionStorage.removeItem(DRAFT_KEY);
       } else {
-        sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ mood, sleep, energy, tags, need }));
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ mood, sleep, energy, tags }));
       }
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [DRAFT_KEY, mood, sleep, energy, tags, need]);
+  }, [DRAFT_KEY, mood, sleep, energy, tags]);
 
   // A check-in already logged today keeps the card in its "logged" state for
   // the rest of the day, even across refreshes and navigation.
@@ -224,8 +210,8 @@ export function QuickCheckInCard() {
         sleep_quality_int: sleep,
         energy_level_int: energy,
         free_text: tags.filter((tag) => tag !== 'Nothing specific').join(', ') || null,
-        needs_help_now: need ? [need] : null,
-        additional_notes: { source: 'dashboard_quick_checkin', needs_help_now: need },
+        needs_help_now: null,
+        additional_notes: { source: 'dashboard_quick_checkin' },
       } as any).select('id').single();
       if (error) throw error;
       const newId = (data as any)?.id ?? null;
@@ -436,36 +422,9 @@ export function QuickCheckInCard() {
         />
       </div>
 
-      {/* 4. What would help */}
-      <div className="mt-6 pt-4 border-t border-card-border/70">
-        <p className="text-[13px] font-medium" style={{ color: INK }}>What would help right now?</p>
-        <div className="flex flex-wrap gap-1.5 mt-2.5">
-          {NEED_OPTIONS.map((opt) => {
-            const active = need === opt.value;
-            return (
-              <button
-                key={opt.value}
-                type="button"
-                onClick={() => setNeed((prev) => (prev === opt.value ? null : opt.value))}
-                aria-pressed={active}
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-[12.5px] transition-colors"
-                style={{
-                  background: active ? FOREST : 'transparent',
-                  color: active ? '#fff' : INK_SOFT,
-                  border: `1px solid ${active ? FOREST : 'rgba(0,0,0,0.10)'}`,
-                  fontWeight: active ? 600 : 400,
-                }}
-              >
-                {active && <Check className="h-3.5 w-3.5 shrink-0" />}
-                {opt.label}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* 3. Log */}
-      <div className="mt-5 flex items-center justify-between gap-3">
+      {/* 4. Log and full check-in */}
+      <div className="mt-5">
+        <div className="flex items-center justify-start">
         <button
           type="button"
           onClick={save}
@@ -475,6 +434,12 @@ export function QuickCheckInCard() {
         >
           {saving ? 'Saving…' : 'Log it'}
         </button>
+        </div>
+        <div className="mt-5 border-t border-card-border/70 pt-4">
+          <p className="text-[13px] font-medium" style={{ color: INK }}>Want to explore this further?</p>
+          <p className="mt-1 text-[12.5px] leading-relaxed" style={{ color: INK_SOFT }}>
+            A full check-in gathers more detail and gives your Progress a clearer picture over time.
+          </p>
         <button
           type="button"
           onClick={() => {
@@ -485,18 +450,18 @@ export function QuickCheckInCard() {
             if (sleep !== null) p.set('s', String(sleep));
             if (energy !== null) p.set('e', String(energy));
             if (tags.length) p.set('tags', tags.join(','));
-            if (need) p.set('need', need);
             // If today's row is already known (an earlier save this session),
             // pass it along so the full flow updates it instead of creating
             // a second row for the same day.
             if (todayId) p.set('entry', todayId);
             navigate(`/check-in${p.toString() ? `?${p}` : ''}`);
           }}
-          className="text-[12.5px] underline"
-          style={{ color: INK_SOFT }}
+          className="mt-3 w-full rounded-full px-5 py-2.5 text-[13px] font-medium"
+          style={{ background: 'transparent', color: FOREST, border: `1px solid ${FOREST}` }}
         >
-          More detail
+          Start full check-in
         </button>
+        </div>
       </div>
 
       <PrivacyNote className="mt-3" />
