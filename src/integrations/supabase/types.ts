@@ -68,13 +68,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "accountability_partners_user_a_fkey"
-            columns: ["user_a"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
-            referencedColumns: ["id"]
-          },
-          {
             foreignKeyName: "accountability_partners_user_b_fkey"
             columns: ["user_b"]
             isOneToOne: false
@@ -93,13 +86,6 @@ export type Database = {
             columns: ["user_b"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "accountability_partners_user_b_fkey"
-            columns: ["user_b"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
             referencedColumns: ["id"]
           },
         ]
@@ -352,13 +338,6 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "ai_insights_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
             referencedColumns: ["id"]
           },
         ]
@@ -895,13 +874,6 @@ export type Database = {
             columns: ["therapist_user_id"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "circle_moderator_assignments_therapist_user_id_fkey"
-            columns: ["therapist_user_id"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
             referencedColumns: ["id"]
           },
         ]
@@ -1598,13 +1570,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "encouragement_messages_from_user_fkey"
-            columns: ["from_user"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
-            referencedColumns: ["id"]
-          },
-          {
             foreignKeyName: "encouragement_messages_partnership_id_fkey"
             columns: ["partnership_id"]
             isOneToOne: false
@@ -1630,13 +1595,6 @@ export type Database = {
             columns: ["to_user"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "encouragement_messages_to_user_fkey"
-            columns: ["to_user"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
             referencedColumns: ["id"]
           },
         ]
@@ -2173,13 +2131,6 @@ export type Database = {
             referencedRelation: "therapist_profiles_public"
             referencedColumns: ["id"]
           },
-          {
-            foreignKeyName: "moderator_payouts_therapist_user_id_fkey"
-            columns: ["therapist_user_id"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
-            referencedColumns: ["id"]
-          },
         ]
       }
       moderator_sessions: {
@@ -2251,13 +2202,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "moderator_sessions_approved_by_fkey"
-            columns: ["approved_by"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
-            referencedColumns: ["id"]
-          },
-          {
             foreignKeyName: "moderator_sessions_assignment_id_fkey"
             columns: ["assignment_id"]
             isOneToOne: false
@@ -2297,13 +2241,6 @@ export type Database = {
             columns: ["therapist_user_id"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "moderator_sessions_therapist_user_id_fkey"
-            columns: ["therapist_user_id"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
             referencedColumns: ["id"]
           },
         ]
@@ -2708,13 +2645,6 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "organization_members_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
             referencedColumns: ["id"]
           },
         ]
@@ -3517,13 +3447,6 @@ export type Database = {
             referencedRelation: "therapist_profiles_public"
             referencedColumns: ["id"]
           },
-          {
-            foreignKeyName: "progress_cards_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
-            referencedColumns: ["id"]
-          },
         ]
       }
       public_session_requests: {
@@ -3586,13 +3509,6 @@ export type Database = {
             columns: ["therapist_user_id"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "public_session_requests_therapist_user_id_fkey"
-            columns: ["therapist_user_id"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
             referencedColumns: ["id"]
           },
         ]
@@ -4541,13 +4457,6 @@ export type Database = {
             referencedRelation: "therapist_profiles_public"
             referencedColumns: ["id"]
           },
-          {
-            foreignKeyName: "spiral_sessions_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
-            referencedColumns: ["id"]
-          },
         ]
       }
       stability_sprint_progress: {
@@ -4595,13 +4504,6 @@ export type Database = {
             columns: ["user_id"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "stability_sprint_progress_user_id_fkey"
-            columns: ["user_id"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
             referencedColumns: ["id"]
           },
         ]
@@ -5029,13 +4931,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "therapist_assignments_client_id_fkey"
-            columns: ["client_id"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
-            referencedColumns: ["id"]
-          },
-          {
             foreignKeyName: "therapist_assignments_therapist_id_fkey"
             columns: ["therapist_id"]
             isOneToOne: false
@@ -5054,13 +4949,6 @@ export type Database = {
             columns: ["therapist_id"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "therapist_assignments_therapist_id_fkey"
-            columns: ["therapist_id"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
             referencedColumns: ["id"]
           },
         ]
@@ -5276,13 +5164,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "therapist_clients_client_user_id_fkey"
-            columns: ["client_user_id"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
-            referencedColumns: ["id"]
-          },
-          {
             foreignKeyName: "therapist_clients_external_client_id_fkey"
             columns: ["external_client_id"]
             isOneToOne: false
@@ -5308,13 +5189,6 @@ export type Database = {
             columns: ["therapist_user_id"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "therapist_clients_therapist_user_id_fkey"
-            columns: ["therapist_user_id"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
             referencedColumns: ["id"]
           },
         ]
@@ -5406,13 +5280,6 @@ export type Database = {
             columns: ["therapist_user_id"]
             isOneToOne: true
             referencedRelation: "therapist_profiles_public"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "therapist_credentials_therapist_user_id_fkey"
-            columns: ["therapist_user_id"]
-            isOneToOne: true
-            referencedRelation: "therapist_public_directory"
             referencedColumns: ["id"]
           },
         ]
@@ -5600,13 +5467,6 @@ export type Database = {
             referencedColumns: ["id"]
           },
           {
-            foreignKeyName: "therapist_reviews_reviewer_user_id_fkey"
-            columns: ["reviewer_user_id"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
-            referencedColumns: ["id"]
-          },
-          {
             foreignKeyName: "therapist_reviews_therapist_user_id_fkey"
             columns: ["therapist_user_id"]
             isOneToOne: false
@@ -5625,13 +5485,6 @@ export type Database = {
             columns: ["therapist_user_id"]
             isOneToOne: false
             referencedRelation: "therapist_profiles_public"
-            referencedColumns: ["id"]
-          },
-          {
-            foreignKeyName: "therapist_reviews_therapist_user_id_fkey"
-            columns: ["therapist_user_id"]
-            isOneToOne: false
-            referencedRelation: "therapist_public_directory"
             referencedColumns: ["id"]
           },
         ]
@@ -6998,13 +6851,6 @@ export type Database = {
             referencedRelation: "therapist_profiles_public"
             referencedColumns: ["id"]
           },
-          {
-            foreignKeyName: "therapist_credentials_therapist_user_id_fkey"
-            columns: ["therapist_user_id"]
-            isOneToOne: true
-            referencedRelation: "therapist_public_directory"
-            referencedColumns: ["id"]
-          },
         ]
       }
       therapist_profiles_public: {
@@ -7058,120 +6904,6 @@ export type Database = {
           therapist_modalities?: string[] | null
           therapist_specialties?: string[] | null
           therapist_verified?: boolean | null
-        }
-        Relationships: []
-      }
-      therapist_public_directory: {
-        Row: {
-          accepted_client_countries: string[] | null
-          availability_windows: Json | null
-          client_location_note: string | null
-          id: string | null
-          intro_video_url: string | null
-          lgbtq_affirming: boolean | null
-          professional_title: string | null
-          public_accepting_clients: boolean | null
-          public_bio: string | null
-          public_city: string | null
-          public_client_types: string[] | null
-          public_country: string | null
-          public_display_name: string | null
-          public_focus_areas: string[] | null
-          public_good_fit_if: string[] | null
-          public_languages: string[] | null
-          public_modality: string | null
-          public_photo_url: string | null
-          public_qualifications: string[] | null
-          public_region: string | null
-          public_session_format: string | null
-          public_style_descriptors: string[] | null
-          public_what_to_expect: string | null
-          public_years_experience: number | null
-          response_time_hours: number | null
-          session_formats: string[] | null
-          session_length_minutes: number | null
-          therapist_currency: string | null
-          therapist_fees_note: string | null
-          therapist_hourly_rate: number | null
-          therapist_how_i_work: string | null
-          therapist_modalities: string[] | null
-          therapist_specialties: string[] | null
-          therapist_verified: boolean | null
-          timezone: string | null
-        }
-        Insert: {
-          accepted_client_countries?: string[] | null
-          availability_windows?: Json | null
-          client_location_note?: string | null
-          id?: string | null
-          intro_video_url?: string | null
-          lgbtq_affirming?: never
-          professional_title?: string | null
-          public_accepting_clients?: never
-          public_bio?: never
-          public_city?: string | null
-          public_client_types?: string[] | null
-          public_country?: never
-          public_display_name?: never
-          public_focus_areas?: never
-          public_good_fit_if?: string[] | null
-          public_languages?: string[] | null
-          public_modality?: string | null
-          public_photo_url?: never
-          public_qualifications?: string[] | null
-          public_region?: string | null
-          public_session_format?: string | null
-          public_style_descriptors?: string[] | null
-          public_what_to_expect?: string | null
-          public_years_experience?: never
-          response_time_hours?: number | null
-          session_formats?: string[] | null
-          session_length_minutes?: number | null
-          therapist_currency?: string | null
-          therapist_fees_note?: string | null
-          therapist_hourly_rate?: number | null
-          therapist_how_i_work?: string | null
-          therapist_modalities?: string[] | null
-          therapist_specialties?: string[] | null
-          therapist_verified?: boolean | null
-          timezone?: string | null
-        }
-        Update: {
-          accepted_client_countries?: string[] | null
-          availability_windows?: Json | null
-          client_location_note?: string | null
-          id?: string | null
-          intro_video_url?: string | null
-          lgbtq_affirming?: never
-          professional_title?: string | null
-          public_accepting_clients?: never
-          public_bio?: never
-          public_city?: string | null
-          public_client_types?: string[] | null
-          public_country?: never
-          public_display_name?: never
-          public_focus_areas?: never
-          public_good_fit_if?: string[] | null
-          public_languages?: string[] | null
-          public_modality?: string | null
-          public_photo_url?: never
-          public_qualifications?: string[] | null
-          public_region?: string | null
-          public_session_format?: string | null
-          public_style_descriptors?: string[] | null
-          public_what_to_expect?: string | null
-          public_years_experience?: never
-          response_time_hours?: number | null
-          session_formats?: string[] | null
-          session_length_minutes?: number | null
-          therapist_currency?: string | null
-          therapist_fees_note?: string | null
-          therapist_hourly_rate?: number | null
-          therapist_how_i_work?: string | null
-          therapist_modalities?: string[] | null
-          therapist_specialties?: string[] | null
-          therapist_verified?: boolean | null
-          timezone?: string | null
         }
         Relationships: []
       }
