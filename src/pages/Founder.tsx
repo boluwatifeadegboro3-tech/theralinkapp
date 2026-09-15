@@ -9,10 +9,7 @@ import { FounderCopilot } from "@/components/founder/FounderCopilot";
 import { FounderLiveUsers } from "@/components/founder/FounderLiveUsers";
 
 import { FounderPlatformAnalytics } from "@/components/founder/FounderPlatformAnalytics";
-
-
-
-const FOUNDER_EMAIL = "boluwatifeadegboro3@gmail.com";
+import { FOUNDER_EMAIL } from "@/config/founder";
 
 // ============== Palette ==============
 const cream = "#FAF6EF";

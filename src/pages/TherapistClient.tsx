@@ -14,7 +14,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { TherapistBottomNav } from '@/components/therapist/TherapistBottomNav';
 import { SessionNotesEditor, SessionNotesHistory, ClientEngagementScore, FeelingTagCloud, ClientTimeline } from '@/components/therapist';
 import { ClientOverviewInsights } from '@/components/therapist/ClientOverviewInsights';
 import { AssessmentHistory, AssessmentTrendChart } from '@/components/assessments';
@@ -683,7 +683,7 @@ export default function TherapistClient() {
           </div>
           <Button onClick={handleGenerateSessionPrep} disabled={prepLoading}>
             <Brain className="h-4 w-4 mr-2" />
-            {prepLoading ? 'Generating...' : 'Pre-Session Digest'}
+            {prepLoading ? 'Generating...' : 'Session Prep'}
           </Button>
         </div>
       </header>
@@ -708,7 +708,7 @@ export default function TherapistClient() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Brain className="h-5 w-5 text-primary" />
-                Pre-Session Digest
+                Session Prep
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -1249,7 +1249,10 @@ export default function TherapistClient() {
         />
       )}
 
-      <MobileBottomNav />
+      <TherapistBottomNav
+        activeView="clients"
+        onViewChange={(view) => navigate(`/therapist?tab=${view}`)}
+      />
     </div>
   );
 }
