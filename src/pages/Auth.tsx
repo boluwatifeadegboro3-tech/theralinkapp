@@ -74,8 +74,10 @@ export default function Auth() {
   const [errors, setErrors] = useState<{ email?: string; password?: string; confirmPassword?: string }>({});
   const [rememberMe, setRememberMe] = useState(true);
   const [referralCode, setReferralCode] = useState('');
+  const [mfaFactorId, setMfaFactorId] = useState<string | null>(null);
+  const [mfaCode, setMfaCode] = useState('');
 
-  const { signIn, signUp, user, profile, loading: authLoading } = useAuth();
+  const { signIn, signUp, verifyMfa, user, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   const { track } = useAnalytics();
@@ -115,7 +117,7 @@ export default function Auth() {
   // (signup guardrails removed — normal signup flow)
 
   useEffect(() => {
-    if (!authLoading && user && mode !== 'update-password') {
+    if (!authLoading && user && !mfaFactorId && mode !== 'update-password') {
       if (profile !== null) {
         const storedRef = localStorage.getItem(REFERRAL_CODE_KEY);
         if (storedRef && !profile.onboarding_completed) processReferralCode(user.id);
@@ -164,7 +166,7 @@ export default function Auth() {
         })();
       }
     }
-  }, [user, profile, authLoading, navigate, mode, searchParams]);
+  }, [user, profile, authLoading, navigate, mode, searchParams, mfaFactorId]);
 
   const validateForm = () => {
     try {
@@ -224,6 +226,21 @@ export default function Auth() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (mfaFactorId) {
+      if (!/^\d{6}$/.test(mfaCode)) {
+        toast({ title: 'Enter your six-digit code', variant: 'destructive' });
+        return;
+      }
+      setLoading(true);
+      const { error } = await verifyMfa(mfaFactorId, mfaCode);
+      setLoading(false);
+      if (error) {
+        toast({ title: 'That code was not accepted', description: 'Check your authenticator app and try again.', variant: 'destructive' });
+      } else {
+        setMfaFactorId(null);
+      }
+      return;
+    }
     if (!validateForm()) return;
     setLoading(true);
     try {
@@ -264,7 +281,7 @@ export default function Auth() {
           toast({ title: t('signup.success.title', { defaultValue: 'Account created' }), description: t('signup.success.message', { defaultValue: 'Welcome to Theralink.' }) });
         }
       } else {
-        const { error } = await signIn(email, password);
+        const { error, mfaRequired, factorId } = await signIn(email, password);
         if (error) {
           // Distinguish "you have no account yet" from a genuinely wrong password.
           let hasAccount = true;
@@ -282,6 +299,9 @@ export default function Auth() {
           } else {
             toast({ title: t('errors.invalidCredentials'), description: t('errors.invalidCredentials'), variant: 'destructive' });
           }
+        } else if (mfaRequired && factorId) {
+          setMfaFactorId(factorId);
+          setMfaCode('');
         } else {
           if (!rememberMe) sessionStorage.setItem('theralink_session_only', 'true');
           else sessionStorage.removeItem('theralink_session_only');
@@ -443,7 +463,7 @@ export default function Auth() {
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
-            {mode !== 'update-password' && (
+            {mode !== 'update-password' && !mfaFactorId && (
               <div className="space-y-2">
                 <Label htmlFor="email">{t('login.email')}</Label>
                 <div className="relative">
@@ -462,7 +482,7 @@ export default function Auth() {
               </div>
             )}
 
-            {(mode === 'login' || mode === 'signup' || mode === 'update-password') && (
+            {!mfaFactorId && (mode === 'login' || mode === 'signup' || mode === 'update-password') && (
               <div className="space-y-2">
                 <Label htmlFor="password">
                   {mode === 'update-password' ? t('updatePassword.password') : t('login.password')}
@@ -490,6 +510,25 @@ export default function Auth() {
               </div>
             )}
 
+            {mfaFactorId && (
+              <div className="space-y-2">
+                <Label htmlFor="mfa-code">Verification code</Label>
+                <Input
+                  id="mfa-code"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  maxLength={6}
+                  value={mfaCode}
+                  onChange={(event) => setMfaCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
+                  placeholder="000000"
+                  className="text-center text-lg tracking-[0.35em]"
+                  autoFocus
+                  required
+                />
+                <p className="text-sm text-muted-foreground">Enter the code from your authenticator app.</p>
+              </div>
+            )}
+
             {mode === 'update-password' && (
               <div className="space-y-2">
                 <Label htmlFor="confirmPassword">{t('updatePassword.confirmPassword')}</Label>
@@ -512,7 +551,7 @@ export default function Auth() {
 
 
 
-            {mode === 'login' && (
+            {mode === 'login' && !mfaFactorId && (
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
                   <Checkbox
@@ -539,6 +578,7 @@ export default function Auth() {
                 ? t('loading', { ns: 'common', defaultValue: 'Please wait...' })
                 : mode === 'update-password' ? t('updatePassword.submit')
                 : mode === 'reset' ? t('reset.submit')
+                : mfaFactorId ? 'Verify and continue'
                 : mode === 'signup' ? t('signup.submit')
                 : t('login.submit')}
               <ArrowRight className="h-4 w-4" />
