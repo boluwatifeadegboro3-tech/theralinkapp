@@ -5,7 +5,7 @@ interface ErrorFallbackProps {
   error?: Error | string;
   homeHref?: string;
   homeLabel?: string;
-  onRetry: () => void;
+  onRetry?: () => void;
   onGoHome: () => void;
 }
 
@@ -27,10 +27,12 @@ export function ErrorFallback({ error, homeLabel = 'Go to Dashboard', onRetry, o
           </div>
         )}
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Button onClick={onRetry} variant="outline" className="gap-2">
-            <RotateCcw className="h-4 w-4" />
-            Try Again
-          </Button>
+          {onRetry && (
+            <Button onClick={onRetry} variant="outline" className="gap-2">
+              <RotateCcw className="h-4 w-4" />
+              Try Again
+            </Button>
+          )}
           <Button onClick={onGoHome} className="gap-2">
             <Home className="h-4 w-4" />
             {homeLabel}

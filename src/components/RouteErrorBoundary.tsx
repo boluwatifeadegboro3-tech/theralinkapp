@@ -1,4 +1,4 @@
-import { isRouteErrorResponse, useNavigate, useRouteError } from 'react-router-dom';
+import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
 import { ErrorFallback } from '@/components/ErrorFallback';
 
 /**
@@ -12,7 +12,6 @@ import { ErrorFallback } from '@/components/ErrorFallback';
  */
 export function RouteErrorBoundary() {
   const error = useRouteError();
-  const navigate = useNavigate();
   console.error('RouteErrorBoundary caught an error:', error);
 
   const message = isRouteErrorResponse(error)
@@ -25,7 +24,6 @@ export function RouteErrorBoundary() {
     <ErrorFallback
       error={message}
       homeLabel="Go to Home"
-      onRetry={() => navigate(0)}
       onGoHome={() => { window.location.href = '/'; }}
     />
   );

@@ -1,9 +1,10 @@
-import { lazy, ReactNode, Suspense } from "react";
+import { ReactNode, Suspense } from "react";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/lib/auth";
 import { SubscriptionProvider } from "@/lib/subscription-context";
+import { lazyWithRetry } from "@/lib/lazyWithRetry";
 
-const AppShellAdornments = lazy(() => import("./AppShellAdornments"));
+const AppShellAdornments = lazyWithRetry(() => import("./AppShellAdornments"));
 
 /**
  * App shell. Lightweight providers (Auth, Subscription, Tooltip) are always

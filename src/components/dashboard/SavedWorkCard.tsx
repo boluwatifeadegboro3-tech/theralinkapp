@@ -70,10 +70,7 @@ export function SavedWorkCard() {
                     )}
                     <p className="mt-1 truncate text-[11px] text-muted-foreground/80">{item.source}</p>
                   </div>
-                  <div className="flex items-center gap-1.5 shrink-0">
-                    <span className="text-[11px] text-muted-foreground hidden sm:inline">
-                      {formatDistanceToNow(new Date(item.createdAt), { addSuffix: true })}
-                    </span>
+                  <div className="flex shrink-0 items-center gap-1.5">
                     <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
                   </div>
                 </Button>
