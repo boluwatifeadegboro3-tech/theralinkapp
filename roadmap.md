@@ -5,4 +5,4 @@
 - [x] Rebuild dashboard and full-page Saved Work layouts
 - [x] Make app updates silent without refreshing active sessions
 - [x] Harden lazy page loading and error recovery
-- [ ] Validate the requested flows on phone and desktop
+- [x] Validate the requested flows on phone and desktop
