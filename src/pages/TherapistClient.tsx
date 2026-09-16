@@ -649,7 +649,13 @@ export default function TherapistClient() {
             </p>
             <div className="flex flex-col gap-2">
               <Button onClick={() => navigate('/therapist')}>Back to my console</Button>
-              <Button variant="ghost" onClick={() => window.location.reload()}>
+              <Button
+                variant="ghost"
+                onClick={() => {
+                  setLoadError(null);
+                  void fetchClientData();
+                }}
+              >
                 Try again
               </Button>
             </div>
