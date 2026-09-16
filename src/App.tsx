@@ -4,6 +4,7 @@ import { createBrowserRouter, RouterProvider, Outlet, Navigate, useLocation } fr
 import { ThemeProvider } from "next-themes";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { RouteErrorBoundary } from "@/components/RouteErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
 import { SplashScreen } from "@/components/SplashScreen";
 import { NavigationTracker } from "@/components/navigation/NavigationTracker";
@@ -220,6 +221,7 @@ const router = createBrowserRouter(
   [
     {
       element: <RootLayout />,
+      errorElement: <RouteErrorBoundary />,
       children: [
         { path: "/", element: <AuthenticatedRedirect><Landing /></AuthenticatedRedirect> },
         { path: "/auth", element: <AuthenticatedRedirect><Auth /></AuthenticatedRedirect> },

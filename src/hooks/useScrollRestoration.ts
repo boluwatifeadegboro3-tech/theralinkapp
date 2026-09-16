@@ -50,7 +50,8 @@ export function useScrollRestoration() {
     // button, or a nav tap explicitly flagged as a return. Opening a screen
     // fresh must always start at the top, even if it was visited earlier in
     // this session.
-    const raw = sessionStorage.getItem(key);
+    let raw: string | null = null;
+    try { raw = sessionStorage.getItem(key); } catch { /* ignore */ }
     const stored = raw ? parseInt(raw, 10) : NaN;
     const y = Number.isNaN(stored) ? memoryOffsets.get(key) ?? 0 : stored;
     const hasSaved = y > 0;
