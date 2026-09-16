@@ -3,6 +3,7 @@ import { formatDistanceToNow } from '@/lib/dateFormat';
 import { ArrowLeft, BookmarkCheck, Check, ChevronRight, X } from 'lucide-react';
 import { useSavedWork } from '@/hooks/useSavedWork';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { Button } from '@/components/ui/button';
 
 /** Everything the user started and can come back to, deep-linked to where it lives. */
 export default function Saved() {
@@ -17,12 +18,13 @@ export default function Saved() {
   return (
     <div className="min-h-screen bg-background pb-24">
       <div className="max-w-2xl mx-auto px-4 pt-6">
-        <button
+        <Button
+          variant="ghost"
           onClick={() => navigate('/dashboard')}
-          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-4"
+          className="mb-4 h-auto gap-1.5 px-0 text-sm text-muted-foreground hover:bg-transparent hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" /> Back to dashboard
-        </button>
+        </Button>
 
         <h1 className="text-xl font-semibold text-foreground flex items-center gap-2 mb-1">
           <BookmarkCheck className="h-5 w-5 text-primary" />
@@ -46,11 +48,12 @@ export default function Saved() {
           {items.map((item) => (
             <li
               key={`${item.kind}-${item.id}`}
-              className="flex items-center gap-1 bg-card border border-border/50 rounded-xl px-2 hover:bg-muted/40 transition-colors"
+              className="rounded-xl border border-border/60 bg-card p-4 shadow-sm transition-colors hover:bg-muted/30"
             >
-              <button
+              <Button
+                variant="ghost"
                 onClick={() => navigate(item.route)}
-                className="flex-1 min-w-0 text-left flex items-center justify-between gap-3 px-2 py-3"
+                className="h-auto w-full justify-between gap-3 p-0 text-left hover:bg-transparent"
               >
                 <div className="min-w-0">
                   <p className="text-sm text-foreground truncate">{item.label}</p>
@@ -65,27 +68,20 @@ export default function Saved() {
                   </span>
                   <ChevronRight className="h-4 w-4 text-muted-foreground" />
                 </div>
-              </button>
-              <button
-                type="button"
-                onClick={() => markDone(item)}
-                aria-label={`Mark ${item.label} as done`}
-                title="Mark as done"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium text-muted-foreground hover:text-primary hover:bg-background transition-colors"
-              >
-                <Check className="h-4 w-4" />
-                Done
-              </button>
-
-              <button
-                type="button"
-                onClick={() => remove(item)}
-                aria-label={`Remove ${item.label} from saved work`}
-                title="Remove from saved work"
-                className="p-2 rounded-md text-muted-foreground hover:text-destructive hover:bg-background transition-colors"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              </Button>
+              <div className="mt-3 flex items-center justify-between border-t border-border/50 pt-3">
+                <span className="text-[11px] text-muted-foreground sm:hidden">
+                  {formatDistanceToNow(new Date(item.createdAt), { addSuffix: true })}
+                </span>
+                <div className="ml-auto flex items-center gap-1">
+                  <Button variant="outline" size="sm" onClick={() => markDone(item)} className="h-8 gap-1.5 px-3 text-xs">
+                    <Check className="h-3.5 w-3.5" /> Done
+                  </Button>
+                  <Button variant="ghost" size="icon" onClick={() => remove(item)} aria-label={`Remove ${item.label} from saved work`} title="Remove from saved work" className="h-8 w-8 text-muted-foreground hover:text-destructive">
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
             </li>
           ))}
         </ul>

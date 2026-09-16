@@ -5,7 +5,7 @@ import { CREAM_DEEP, FEEL_NOW_OPTIONS, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE,
 import { optionLabel } from '../logic';
 
 // --- Step 5 --------------------------------------------------------------
-export function Step5({ reflection, loading, plan, personalizing, completedStepIds, showFeedback, feedback, onFeedback, onViewEntry, onPickStep, onTalkToThera, onTalkToTherapist, onDone, loadingAlternatives, showCrisis, onGetHelp, who5Due, onOfferWho5, onContinueWithFocus, onGetOtherRecommendation, sameWorse }: {
+export function Step5({ reflection, loading, plan, personalizing, completedStepIds, showFeedback, feedback, onFeedback, onPickStep, onTalkToThera, onTalkToTherapist, onDone, loadingAlternatives, showCrisis, onGetHelp, onContinueWithFocus, onGetOtherRecommendation, sameWorse }: {
   reflection: string;
   loading: boolean;
   plan: NextStepsPlan | null;
@@ -14,7 +14,6 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
   showFeedback: boolean;
   feedback: string | null;
   onFeedback: (v: string) => void;
-  onViewEntry: () => void;
   onPickStep: (step: NextStep) => void;
   onTalkToThera: () => void;
   onTalkToTherapist: () => void;
@@ -22,8 +21,6 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
   loadingAlternatives?: boolean;
   showCrisis?: boolean;
   onGetHelp?: () => void;
-  who5Due?: boolean;
-  onOfferWho5?: () => void;
   /** Generate fresh actions for the same focus area. */
   onContinueWithFocus?: () => void;
   /** Fetch different alternatives (only offered when feeling same/worse). */
@@ -55,30 +52,6 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
         >
           {reflection}
         </p>
-      )}
-
-      <div className="rounded-2xl px-4 py-3 text-left" style={{ border: `1px solid ${SAGE}33`, background: WHITE }}>
-        <p className="text-[13px] font-medium" style={{ color: FOREST_DEEP }}>Your check-in is saved</p>
-        <button type="button" onClick={onViewEntry} className="mt-1 text-[12.5px] underline underline-offset-4" style={{ color: INK_SOFT }}>
-          Read the full conversation
-        </button>
-      </div>
-
-      {who5Due && onOfferWho5 && (
-        <div className="text-left rounded-2xl p-4" style={{ border: `1px solid ${SAGE}33`, background: WHITE }}>
-          <p className="eyebrow mb-2" style={{ color: FOREST }}>{t('checkInFlow.result.validatedTitle')}</p>
-          <p className="text-[13.5px] mb-3" style={{ color: INK }}>
-            {t('checkInFlow.result.validatedBody')}
-          </p>
-          <button
-            type="button"
-            onClick={onOfferWho5}
-            className="text-[13px] font-medium underline"
-            style={{ color: FOREST }}
-          >
-            {t('checkInFlow.result.takeWho5')}
-          </button>
-        </div>
       )}
 
       {!loading && (!plan || plan.steps.length === 0) && (

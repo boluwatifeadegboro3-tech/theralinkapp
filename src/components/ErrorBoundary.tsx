@@ -27,16 +27,15 @@ export class ErrorBoundary extends Component<Props, State> {
     window.location.href = '/dashboard';
   };
 
-  private handleRefresh = () => {
+  private handleRetry = () => {
     this.setState({ hasError: false, error: undefined });
-    window.location.reload();
   };
 
   public render() {
     if (this.state.hasError) {
       return (
         this.props.fallback || (
-          <ErrorFallback error={this.state.error} onRefresh={this.handleRefresh} onGoHome={this.handleReset} />
+          <ErrorFallback error={this.state.error} onRetry={this.handleRetry} onGoHome={this.handleReset} />
         )
       );
     }

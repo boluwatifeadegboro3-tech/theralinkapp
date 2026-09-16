@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import { BookmarkCheck, Check, ChevronDown, ChevronRight, X } from 'lucide-react';
 import { useSavedWork } from '@/hooks/useSavedWork';
+import { Button } from '@/components/ui/button';
 
 const OPEN_KEY = 'theralink:saved_work_open';
 
@@ -27,43 +28,47 @@ export function SavedWorkCard() {
   if (loading || items.length === 0) return null;
 
   return (
-    <section className="bg-card border border-border/50 rounded-xl">
-      <button
+    <section className="rounded-xl border border-border/60 bg-card p-4 shadow-sm">
+      <Button
         type="button"
+        variant="ghost"
         onClick={toggle}
         aria-expanded={open}
-        className="w-full flex items-center justify-between gap-3 p-4 text-left"
+        className="h-auto w-full justify-between gap-3 p-0 text-left hover:bg-transparent"
       >
-        <span className="text-sm font-semibold text-foreground flex items-center gap-2">
-          <BookmarkCheck className="h-4 w-4 text-primary" />
-          Your saved work
-          <span className="text-xs font-normal text-muted-foreground">
-            {items.length} {items.length === 1 ? 'item' : 'items'} waiting
+        <span className="flex min-w-0 items-center gap-3">
+          <BookmarkCheck className="h-5 w-5 shrink-0 text-primary" />
+          <span className="min-w-0">
+            <span className="block text-[15px] font-semibold text-foreground">Your saved work</span>
+            <span className="block text-xs font-normal text-muted-foreground">
+              {items.length} {items.length === 1 ? 'item' : 'items'} waiting
+            </span>
           </span>
         </span>
         <ChevronDown
           className={`h-4 w-4 text-muted-foreground transition-transform ${open ? 'rotate-180' : ''}`}
         />
-      </button>
+      </Button>
 
       {open && (
-        <div className="px-4 pb-4">
-          <ul className="space-y-1.5">
+        <div className="pt-4">
+          <ul className="space-y-2">
             {items.map((item) => (
               <li
                 key={`${item.kind}-${item.id}`}
-                className="flex items-center gap-1 rounded-lg px-1 hover:bg-muted/60 transition-colors"
+                className="rounded-xl border border-border/50 bg-muted/30 p-3 transition-colors hover:bg-muted/50"
               >
-                <button
+                <Button
+                  variant="ghost"
                   onClick={() => navigate(item.route)}
-                  className="flex-1 min-w-0 text-left flex items-center justify-between gap-3 rounded-lg px-1.5 py-2"
+                  className="h-auto w-full justify-between gap-3 p-0 text-left hover:bg-transparent"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm text-foreground truncate">{item.label}</p>
+                    <p className="truncate text-sm font-medium text-foreground">{item.label}</p>
                     {item.preview && (
-                      <p className="text-xs text-muted-foreground truncate">{item.preview}</p>
+                      <p className="mt-0.5 truncate text-xs text-muted-foreground">{item.preview}</p>
                     )}
-                    <p className="text-[11px] text-muted-foreground/80 truncate">{item.source}</p>
+                    <p className="mt-1 truncate text-[11px] text-muted-foreground/80">{item.source}</p>
                   </div>
                   <div className="flex items-center gap-1.5 shrink-0">
                     <span className="text-[11px] text-muted-foreground hidden sm:inline">
@@ -71,36 +76,31 @@ export function SavedWorkCard() {
                     </span>
                     <ChevronRight className="h-3.5 w-3.5 text-muted-foreground" />
                   </div>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => markDone(item)}
-                  aria-label={`Mark ${item.label} as done`}
-                  title="Mark as done"
-                  className="inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11.5px] font-medium text-muted-foreground hover:text-primary hover:bg-background transition-colors"
-                >
-                  <Check className="h-3.5 w-3.5" />
-                  Done
-                </button>
-                <button
-                  type="button"
-                  onClick={() => remove(item)}
-                  aria-label={`Remove ${item.label} from saved work`}
-                  title="Remove from saved work"
-                  className="p-1.5 rounded-md text-muted-foreground hover:text-destructive hover:bg-background transition-colors"
-                >
-                  <X className="h-3.5 w-3.5" />
-                </button>
+                </Button>
+                <div className="mt-3 flex items-center justify-between border-t border-border/50 pt-2.5">
+                  <span className="text-[11px] text-muted-foreground">
+                    {formatDistanceToNow(new Date(item.createdAt), { addSuffix: true })}
+                  </span>
+                  <div className="flex items-center gap-1">
+                    <Button variant="outline" size="sm" onClick={() => markDone(item)} className="h-8 gap-1.5 px-3 text-xs">
+                      <Check className="h-3.5 w-3.5" /> Done
+                    </Button>
+                    <Button variant="ghost" size="icon" onClick={() => remove(item)} aria-label={`Remove ${item.label} from saved work`} title="Remove from saved work" className="h-8 w-8 text-muted-foreground hover:text-destructive">
+                      <X className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
               </li>
             ))}
           </ul>
 
-          <button
+          <Button
+            variant="link"
             onClick={() => navigate('/saved')}
-            className="mt-3 text-xs text-primary hover:underline"
+            className="mt-2 h-auto px-0 py-1 text-xs text-primary"
           >
             See all
-          </button>
+          </Button>
         </div>
       )}
     </section>

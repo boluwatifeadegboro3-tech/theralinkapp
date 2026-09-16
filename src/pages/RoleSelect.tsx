@@ -96,7 +96,7 @@ export default function RoleSelect() {
                   Client
                 </p>
                 <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
-                  I want support between sessions and tools to feel better.
+                  I want to understand how I feel and find support that fits me.
                 </p>
               </div>
               <ArrowRight className="h-5 w-5 text-muted-foreground shrink-0 mt-1" />
@@ -104,9 +104,6 @@ export default function RoleSelect() {
           </motion.button>
         </div>
 
-        <p className="text-xs text-muted-foreground text-center mt-8">
-          You can't change this later without emailing <a href="mailto:info@theralinkapp.me?subject=Change%20my%20account%20role" className="font-medium text-primary underline underline-offset-4 hover:text-primary/80">info@theralinkapp.me</a>.
-        </p>
       </div>
     </div>
   );

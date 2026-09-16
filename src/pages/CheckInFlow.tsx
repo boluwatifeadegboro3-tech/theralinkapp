@@ -840,13 +840,10 @@ export default function CheckInFlow() {
                   showFeedback={completedStepIds.length > 0 || doneRealLifeIds.length > 0}
                   feedback={actionFeedback}
                   onFeedback={recordActionFeedback}
-                   onViewEntry={() => savedRowId && navigate(`/journal/entry/${savedRowId}`)}
                   completedStepIds={unique([...completedStepIds, ...doneRealLifeIds])}
                   loadingAlternatives={loadingAlternatives}
                   showCrisis={sameWorseCount >= 3}
                   onGetHelp={() => navigate('/get-help')}
-                  who5Due={who5Due}
-                  onOfferWho5={() => navigate('/assessment/who5?from=checkin')}
                   onContinueWithFocus={() => void requestSteps('continue')}
                   onGetOtherRecommendation={() => void requestSteps('alternatives')}
                   sameWorse={actionFeedback === 'No different' || actionFeedback === 'Difficult'}
