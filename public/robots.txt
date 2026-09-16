@@ -3,15 +3,9 @@
 
 User-agent: Googlebot
 Allow: /
-Disallow: /questionnaire
-Disallow: /incident-response
-Disallow: /security/incident-response
 
 User-agent: Bingbot
 Allow: /
-Disallow: /questionnaire
-Disallow: /incident-response
-Disallow: /security/incident-response
 
 User-agent: Twitterbot
 Allow: /
@@ -21,9 +15,6 @@ Allow: /
 
 User-agent: *
 Allow: /
-Disallow: /questionnaire
-Disallow: /incident-response
-Disallow: /security/incident-response
 
 # Sitemap location
 Sitemap: https://theralinkapp.me/sitemap.xml
