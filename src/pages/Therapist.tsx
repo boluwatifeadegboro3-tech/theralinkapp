@@ -40,6 +40,36 @@ import type { TherapistView } from '@/components/therapist/TherapistSidebar';
 import { useTherapistSubscription } from '@/hooks/useTherapistSubscription';
 import { ChatDrawer, ScheduleVideoModal } from '@/components/communication';
 
+// Row shapes returned by the batched get_client_*_for_therapist_batch RPCs
+// (not yet in the generated Supabase types — these functions are new).
+interface BatchProfileRow {
+  id: string;
+  nickname: string | null;
+}
+interface BatchCheckInRow {
+  client_id: string;
+  id: string;
+  mood_int: number;
+  stress_int: number | null;
+  sleep_quality_int: number | null;
+  energy_level_int: number | null;
+  feeling_tags: string[] | null;
+  reflection_text: string | null;
+  created_at: string;
+}
+interface BatchRiskFlagRow {
+  client_id: string;
+  id: string;
+  reason: string | null;
+  resolved: boolean;
+  created_at: string;
+}
+interface BatchAssignmentRow {
+  client_id: string;
+  id: string;
+  status: string;
+}
+
 export default function Therapist() {
   const { user, userRole, profile, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -200,112 +230,143 @@ export default function Therapist() {
         }
       }
 
-      const enrichedClients: Client[] = (await Promise.all(
-        clientsData.map(async (client, idx) => {
-          const isExternal = !!client.external_client_id && !client.client_user_id;
-          const lookupId = isExternal ? client.external_client_id! : client.client_user_id!;
+      // Batched instead of one RPC round trip per client (was ~4 calls ×
+      // client count on every load and every realtime refresh).
+      const allLookupIds = clientsData.map((c) =>
+        (!!c.external_client_id && !c.client_user_id) ? c.external_client_id! : c.client_user_id!,
+      );
+      const activeNonExternalUserIds = clientsData
+        .filter((c) => c.status === 'active' && !(!!c.external_client_id && !c.client_user_id))
+        .map((c) => c.client_user_id!)
+        .filter(Boolean);
 
-          const { data: profileData } = await supabase.rpc('get_client_profile_for_therapist', {
-            p_therapist_id: user.id,
-            p_client_id: lookupId
-          });
-
-          const fallbackName = `Client ${idx + 1}`;
-          const customLabel = (client.settings as any)?.custom_label as string | null;
-          const resolvedNickname = customLabel || profileData?.[0]?.nickname || fallbackName;
-          const clientProfile = { nickname: resolvedNickname };
-
-          if (client.status !== 'active') {
-            return { ...client, client_user_id: lookupId, external_client_id: client.external_client_id, is_external: isExternal, profile: clientProfile, therapistClientId: client.id, isLockedByBilling: !!(client as any).is_locked_by_billing };
-          }
-
-          // External clients don't have platform data. skip clinical fetches
-          if (isExternal) {
-            return {
-              ...client,
-              client_user_id: lookupId,
-              external_client_id: client.external_client_id,
-              is_external: true,
-              profile: clientProfile,
-              therapistClientId: client.id,
-              engagementLevel: 'medium' as const,
-              unreadMessages: 0,
-              isLockedByBilling: !!(client as any).is_locked_by_billing,
-            };
-          }
-
-
-          const [checkInsResult, flagsResult, assignmentsResult] = await Promise.all([
-            supabase.rpc('get_client_checkins_for_therapist', {
+      const [profilesResult, checkInsResult, flagsResult, assignmentsResult] = await Promise.all([
+        supabase.rpc('get_client_profiles_for_therapist_batch' as never, {
+          p_therapist_id: user.id,
+          p_client_ids: allLookupIds,
+        } as never) as unknown as Promise<{ data: BatchProfileRow[] | null }>,
+        activeNonExternalUserIds.length > 0
+          ? (supabase.rpc('get_client_checkins_for_therapist_batch' as never, {
               p_therapist_id: user.id,
-              p_client_id: lookupId,
-              p_limit: 7
-            }),
-            supabase.rpc('get_client_risk_flags_for_therapist', {
+              p_client_ids: activeNonExternalUserIds,
+              p_limit: 7,
+            } as never) as unknown as Promise<{ data: BatchCheckInRow[] | null }>)
+          : Promise.resolve({ data: [] as BatchCheckInRow[] }),
+        activeNonExternalUserIds.length > 0
+          ? (supabase.rpc('get_client_risk_flags_for_therapist_batch' as never, {
               p_therapist_id: user.id,
-              p_client_id: lookupId
-            }),
-            supabase
+              p_client_ids: activeNonExternalUserIds,
+            } as never) as unknown as Promise<{ data: BatchRiskFlagRow[] | null }>)
+          : Promise.resolve({ data: [] as BatchRiskFlagRow[] }),
+        activeNonExternalUserIds.length > 0
+          ? supabase
               .from('therapist_assignments')
-              .select('id, status')
-              .eq('client_id', lookupId)
-              .eq('therapist_id', user.id),
-          ]);
+              .select('id, status, client_id')
+              .eq('therapist_id', user.id)
+              .in('client_id', activeNonExternalUserIds)
+          : Promise.resolve({ data: [] as BatchAssignmentRow[] }),
+      ]);
 
-          const checkInData = checkInsResult.data;
-          const flagData = flagsResult.data;
-          const assignmentData = assignmentsResult.data;
+      const profileById = new Map<string, BatchProfileRow>((profilesResult.data ?? []).map((p) => [p.id, p]));
+      const checkInsByClientId = new Map<string, BatchCheckInRow[]>();
+      for (const row of checkInsResult.data ?? []) {
+        const list = checkInsByClientId.get(row.client_id) ?? [];
+        list.push(row);
+        checkInsByClientId.set(row.client_id, list);
+      }
+      const flagsByClientId = new Map<string, BatchRiskFlagRow[]>();
+      for (const row of flagsResult.data ?? []) {
+        const list = flagsByClientId.get(row.client_id) ?? [];
+        list.push(row);
+        flagsByClientId.set(row.client_id, list);
+      }
+      const assignmentsByClientId = new Map<string, BatchAssignmentRow[]>();
+      for (const row of (assignmentsResult.data ?? []) as BatchAssignmentRow[]) {
+        const list = assignmentsByClientId.get(row.client_id) ?? [];
+        list.push(row);
+        assignmentsByClientId.set(row.client_id, list);
+      }
 
-          let lastCheckIn = null;
-          let moodTrend: 'up' | 'down' | 'stable' = 'stable';
+      const enrichedClients: Client[] = clientsData.map((client, idx) => {
+        const isExternal = !!client.external_client_id && !client.client_user_id;
+        const lookupId = isExternal ? client.external_client_id! : client.client_user_id!;
 
-          if (checkInData && checkInData.length > 0) {
-            lastCheckIn = checkInData[0];
-            if (checkInData.length >= 3) {
-              const recentAvg = checkInData.slice(0, 3).reduce((a: number, b: any) => a + b.mood_int, 0) / 3;
-              const olderAvg = checkInData.slice(-3).reduce((a: number, b: any) => a + b.mood_int, 0) / Math.min(3, checkInData.length);
-              if (recentAvg - olderAvg > 0.5) moodTrend = 'up';
-              else if (olderAvg - recentAvg > 0.5) moodTrend = 'down';
-            }
-          }
+        const fallbackName = `Client ${idx + 1}`;
+        const customLabel = (client.settings as any)?.custom_label as string | null;
+        const resolvedNickname = customLabel || profileById.get(lookupId)?.nickname || fallbackName;
+        const clientProfile = { nickname: resolvedNickname };
 
-          const now = new Date();
-          const fourteenDaysAgo = new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000);
-          const checkInCount14Days = checkInData
-            ? checkInData.filter((c: any) => new Date(c.created_at) >= fourteenDaysAgo).length
-            : 0;
-          const daysSinceLastCheckIn = lastCheckIn
-            ? Math.floor((now.getTime() - new Date(lastCheckIn.created_at).getTime()) / (1000 * 60 * 60 * 24))
-            : null;
-          const totalAssignments = assignmentData?.length || 0;
-          const completedAssignments = assignmentData?.filter((a: any) => a.status === 'completed').length || 0;
-          const { level: engagementLevel } = computeEngagement({
-            checkInCount14Days,
-            completedAssignments,
-            totalAssignments,
-            daysSinceLastCheckIn,
-          });
+        if (client.status !== 'active') {
+          return { ...client, client_user_id: lookupId, external_client_id: client.external_client_id, is_external: isExternal, profile: clientProfile, therapistClientId: client.id, isLockedByBilling: !!(client as any).is_locked_by_billing };
+        }
 
+        // External clients don't have platform data. skip clinical fetches
+        if (isExternal) {
           return {
             ...client,
             client_user_id: lookupId,
             external_client_id: client.external_client_id,
-            is_external: isExternal,
+            is_external: true,
             profile: clientProfile,
-            lastCheckIn,
-            moodTrend,
-            hasRiskFlag: flagData && flagData.some((f: any) => !f.resolved),
-            assignmentCount: totalAssignments,
-            pendingAssignments: assignmentData?.filter((a: any) => a.status !== 'completed').length || 0,
             therapistClientId: client.id,
-            unreadMessages: unreadByClientId[client.id] || 0,
-            checkInCount14Days,
-            engagementLevel,
+            engagementLevel: 'medium' as const,
+            unreadMessages: 0,
             isLockedByBilling: !!(client as any).is_locked_by_billing,
           };
-        })
+        }
 
-      )).filter(Boolean) as Client[];
+        const checkInData = checkInsByClientId.get(lookupId) ?? null;
+        const flagData = flagsByClientId.get(lookupId) ?? null;
+        const assignmentData = assignmentsByClientId.get(lookupId) ?? null;
+
+        let lastCheckIn = null;
+        let moodTrend: 'up' | 'down' | 'stable' = 'stable';
+
+        if (checkInData && checkInData.length > 0) {
+          lastCheckIn = checkInData[0];
+          if (checkInData.length >= 3) {
+            const recentAvg = checkInData.slice(0, 3).reduce((a, b) => a + b.mood_int, 0) / 3;
+            const olderAvg = checkInData.slice(-3).reduce((a, b) => a + b.mood_int, 0) / Math.min(3, checkInData.length);
+            if (recentAvg - olderAvg > 0.5) moodTrend = 'up';
+            else if (olderAvg - recentAvg > 0.5) moodTrend = 'down';
+          }
+        }
+
+        const now = new Date();
+        const fourteenDaysAgo = new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000);
+        const checkInCount14Days = checkInData
+          ? checkInData.filter((c) => new Date(c.created_at) >= fourteenDaysAgo).length
+          : 0;
+        const daysSinceLastCheckIn = lastCheckIn
+          ? Math.floor((now.getTime() - new Date(lastCheckIn.created_at).getTime()) / (1000 * 60 * 60 * 24))
+          : null;
+        const totalAssignments = assignmentData?.length || 0;
+        const completedAssignments = assignmentData?.filter((a) => a.status === 'completed').length || 0;
+        const { level: engagementLevel } = computeEngagement({
+          checkInCount14Days,
+          completedAssignments,
+          totalAssignments,
+          daysSinceLastCheckIn,
+        });
+
+        return {
+          ...client,
+          client_user_id: lookupId,
+          external_client_id: client.external_client_id,
+          is_external: isExternal,
+          profile: clientProfile,
+          lastCheckIn,
+          moodTrend,
+          hasRiskFlag: flagData && flagData.some((f) => !f.resolved),
+          assignmentCount: totalAssignments,
+          pendingAssignments: assignmentData?.filter((a) => a.status !== 'completed').length || 0,
+          therapistClientId: client.id,
+          unreadMessages: unreadByClientId[client.id] || 0,
+          checkInCount14Days,
+          engagementLevel,
+          isLockedByBilling: !!(client as any).is_locked_by_billing,
+        };
+      }).filter(Boolean) as Client[];
 
       setClients(enrichedClients);
     } else {
