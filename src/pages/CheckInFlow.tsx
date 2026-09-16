@@ -12,7 +12,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { useClinicalAssessments } from '@/hooks/useClinicalAssessments';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { buildNextStepsPlan, type NextStepsPlan } from '@/lib/checkin/nextSteps';
@@ -159,8 +158,6 @@ export default function CheckInFlow() {
   const [reflection, setReflection] = useState<string>('');
   const [reflectionLoading, setReflectionLoading] = useState(false);
   const [savedRowId, setSavedRowId] = useState<string | null>(null);
-  const { isDueForAssessment, loading: assessmentsLoading } = useClinicalAssessments();
-  const who5Due = !assessmentsLoading && isDueForAssessment('who5', 2);
   const [resumeNotFound, setResumeNotFound] = useState(false);
   const [actionFeedback, setActionFeedback] = useState<string | null>(null);
   const [pickedStepCompletionIds, setPickedStepCompletionIds] = useState<Record<string, string>>({});
@@ -840,13 +837,10 @@ export default function CheckInFlow() {
                   showFeedback={completedStepIds.length > 0 || doneRealLifeIds.length > 0}
                   feedback={actionFeedback}
                   onFeedback={recordActionFeedback}
-                   onViewEntry={() => savedRowId && navigate(`/journal/entry/${savedRowId}`)}
                   completedStepIds={unique([...completedStepIds, ...doneRealLifeIds])}
                   loadingAlternatives={loadingAlternatives}
                   showCrisis={sameWorseCount >= 3}
                   onGetHelp={() => navigate('/get-help')}
-                  who5Due={who5Due}
-                  onOfferWho5={() => navigate('/assessment/who5?from=checkin')}
                   onContinueWithFocus={() => void requestSteps('continue')}
                   onGetOtherRecommendation={() => void requestSteps('alternatives')}
                   sameWorse={actionFeedback === 'No different' || actionFeedback === 'Difficult'}

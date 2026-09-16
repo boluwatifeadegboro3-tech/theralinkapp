@@ -38,8 +38,10 @@ export default defineConfig(({ mode }) => ({
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff,woff2}"],
         importScripts: ["/sw-push.js"],
-        skipWaiting: true,
-        clientsClaim: true,
+        // Let open sessions keep the worker and assets they started with.
+        // The waiting update becomes active after the last old tab closes.
+        skipWaiting: false,
+        clientsClaim: false,
         navigateFallback: "/index.html",
         navigateFallbackAllowlist: [/^\/(?!api\/).*/],
         navigateFallbackDenylist: [/^\/~oauth/, /^\/\.well-known\//, /\.txt$/, /\.xml$/],

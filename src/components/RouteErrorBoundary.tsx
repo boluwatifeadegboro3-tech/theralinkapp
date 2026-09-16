@@ -24,7 +24,6 @@ export function RouteErrorBoundary() {
     <ErrorFallback
       error={message}
       homeLabel="Go to Home"
-      onRefresh={() => window.location.reload()}
       onGoHome={() => { window.location.href = '/'; }}
     />
   );
