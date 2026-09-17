@@ -34,6 +34,9 @@ interface AuthContextType {
   refreshProfile: () => Promise<void>;
 }
 
+/** Set while the sign-in screen is asking for a two-step code. */
+export const MFA_PENDING_KEY = 'theralink:mfa-pending';
+
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
