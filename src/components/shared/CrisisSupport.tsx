@@ -22,9 +22,21 @@ interface Props {
  */
 export function CrisisSupport({ compact = false, className = '' }: Props) {
   const { country, setCountry, suggestion, ready } = useCrisisCountry();
-  const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState('');
   const resolved = findCrisisCountry(country);
   const suggested = findCrisisCountry(suggestion);
+
+  // A plain scrollable list inside the panel. A floating popover list was
+  // unusable on touch here: it opened over the sheet and swallowed scrolling.
+  const matches = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const list = q
+      ? ALL_COUNTRIES.filter(
+          (c) => c.name.toLowerCase().includes(q) || c.code.toLowerCase().startsWith(q),
+        )
+      : ALL_COUNTRIES;
+    return list.slice(0, 300);
+  }, [search]);
 
   return (
     <section
