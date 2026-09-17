@@ -140,7 +140,9 @@ export function AppTour() {
         title: ct('todaysFocus.title'),
         body: ct('todaysFocus.body'),
         cta: ct('next'),
-        spotlight: 'focus-today',
+        // Only the top of the card — highlighting the whole card swallowed
+        // the screen once the day's steps were listed beneath it.
+        spotlight: 'focus-today-head',
         action: { label: ct('todaysFocus.actionLabel'), onClick: () => navigate('/profile/focus-areas') },
       },
       {
@@ -570,12 +572,16 @@ function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, on
             </div>
           </motion.div>
       </AnimatePresence>
-      <div className="flex flex-wrap items-center justify-center gap-1.5">
-        {current.action && (
+      {/* The screen action sits on its own row so it can't be mis-tapped
+          for "Continue tour" directly beneath it. */}
+      {current.action && (
+        <div className="flex justify-center pt-1">
           <Button type="button" size="sm" className="h-8 gap-1 px-3 text-xs" onClick={onAction}>
             {current.action.label}<ChevronRight className="w-3.5 h-3.5" />
           </Button>
-        )}
+        </div>
+      )}
+      <div className="flex flex-wrap items-center justify-center gap-2 pt-2 mt-1 border-t border-border/60">
           {step > 0 && (
             <Button type="button" variant="outline" size="icon" className="h-8 w-8" onClick={onBack} aria-label={t('appTour.chrome.previousStep')}>
               <ChevronLeft className="w-3.5 h-3.5" />
@@ -590,7 +596,7 @@ function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, on
         {!isLast && (
           <button
             onClick={onDismiss}
-            className="w-full text-[11px] text-muted-foreground hover:text-foreground transition-colors"
+            className="w-full pt-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors"
           >
             {t('appTour.chrome.skipTour')}
           </button>
