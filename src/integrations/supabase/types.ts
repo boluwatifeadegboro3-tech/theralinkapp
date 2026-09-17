@@ -651,6 +651,8 @@ export type Database = {
           audio_transcript: string | null
           body_location: string[] | null
           body_zones: string[] | null
+          carrying_tag: string | null
+          carrying_tag_source: string | null
           created_at: string | null
           dimensions_version: number
           energy_level_int: number | null
@@ -689,6 +691,8 @@ export type Database = {
           audio_transcript?: string | null
           body_location?: string[] | null
           body_zones?: string[] | null
+          carrying_tag?: string | null
+          carrying_tag_source?: string | null
           created_at?: string | null
           dimensions_version?: number
           energy_level_int?: number | null
@@ -727,6 +731,8 @@ export type Database = {
           audio_transcript?: string | null
           body_location?: string[] | null
           body_zones?: string[] | null
+          carrying_tag?: string | null
+          carrying_tag_source?: string | null
           created_at?: string | null
           dimensions_version?: number
           energy_level_int?: number | null
@@ -6955,6 +6961,8 @@ export type Database = {
           audio_transcript: string | null
           body_location: string[] | null
           body_zones: string[] | null
+          carrying_tag: string | null
+          carrying_tag_source: string | null
           created_at: string | null
           dimensions_version: number
           energy_level_int: number | null

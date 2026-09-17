@@ -96,6 +96,7 @@ export default function Therapist() {
     expires_at: string;
     created_at: string;
     message: string | null;
+    token?: string | null;
   }>>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [tracks, setTracks] = useState<Track[]>([]);
@@ -376,7 +377,7 @@ export default function Therapist() {
     // Pending client_invitations for this therapist
     const { data: invitesData } = await supabase
       .from('client_invitations')
-      .select('id, invited_email, status, expires_at, created_at, message')
+      .select('id, invited_email, status, expires_at, created_at, message, token')
       .eq('therapist_user_id', user.id)
       .order('created_at', { ascending: false })
       .limit(20);

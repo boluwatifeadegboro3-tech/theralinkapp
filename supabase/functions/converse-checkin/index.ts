@@ -141,9 +141,10 @@ Also estimate, from what they said:
 - body_zones: any of head, throat_chest, stomach, shoulders, hands, legs that they mentioned
 - concerns: every distinct issue they selected or wrote about. Each item has a stable lower-case id, a plain label, a short verbatim-or-close evidence phrase, and covered=true only when the conversation understood its emotional impact or immediate need.
 - uncovered_concerns: ids of concerns that still need one follow-up question
+- carrying_tag: which ONE of their saved focus areas today's check-in is mostly about. Use the exact string from the list of what they are working on, or null when none of them fits what they said. Never invent a new one.
 
 Return ONLY JSON:
-{"done":boolean,"question":string|null,"suggestions":string[],"summary":string|null,"mood_int":number|null,"stress_int":number|null,"feeling_tags":string[],"themes":string[],"body_zones":string[],"concerns":[{"id":string,"label":string,"evidence":string,"covered":boolean}],"uncovered_concerns":string[]}${buildTonePrompt(profile)}`;
+{"done":boolean,"question":string|null,"suggestions":string[],"summary":string|null,"mood_int":number|null,"stress_int":number|null,"feeling_tags":string[],"themes":string[],"body_zones":string[],"concerns":[{"id":string,"label":string,"evidence":string,"covered":boolean}],"uncovered_concerns":string[],"carrying_tag":string|null}${buildTonePrompt(profile)}`;
 
     const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -197,6 +198,11 @@ Return ONLY JSON:
         })).filter((item: Concern) => item.label).slice(0, 12)
       : [];
     const uncovered = strArr(parsed.uncovered_concerns, 12);
+    // Only ever a focus area the person actually saved — never a new label.
+    const rawCarrying = clean(parsed.carrying_tag);
+    const carryingTag = focusAreas.find(
+      (f) => f.toLowerCase() === rawCarrying.toLowerCase(),
+    ) ?? null;
     const done = forceFinish || ((parsed.done === true || !question) && uncovered.length === 0);
 
     return json({
@@ -215,6 +221,7 @@ Return ONLY JSON:
       themes: strArr(parsed.themes, 4),
       concerns,
       uncovered_concerns: uncovered,
+      carrying_tag: carryingTag,
       focus_areas: focusAreas,
       focus_areas_updated_at: profile?.focus_areas_updated_at ?? null,
       body_zones: strArr(parsed.body_zones, 6).filter((z: string) =>

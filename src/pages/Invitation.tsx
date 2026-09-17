@@ -34,6 +34,7 @@ type UI =
   | { kind: 'cancelled'; invite: VerifyRow }
   | { kind: 'login-required'; invite: VerifyRow }
   | { kind: 'email-mismatch'; invite: VerifyRow }
+  | { kind: 'sender-view'; invite: VerifyRow }
   | { kind: 'ready'; invite: VerifyRow }
   | { kind: 'busy'; invite: VerifyRow }
   | { kind: 'accepted'; invite: VerifyRow }
@@ -118,6 +119,13 @@ export default function Invitation() {
       if (invite.status === 'expired') { setUi({ kind: 'expired', invite }); return; }
 
       if (!user) { setUi({ kind: 'login-required', invite }); return; }
+
+      // The therapist who sent this invite opened their own link — show them
+      // the invitation they sent, not a mismatch warning.
+      if (user.id === invite.therapist_user_id) {
+        clearPendingInvite();
+        setUi({ kind: 'sender-view', invite }); return;
+      }
 
       if (user.email?.toLowerCase() !== invite.invited_email.toLowerCase()) {
         setUi({ kind: 'email-mismatch', invite }); return;
@@ -288,14 +296,45 @@ export default function Invitation() {
             </InviteHeader>
           )}
 
+          {ui.kind === 'sender-view' && (
+            <div className="space-y-4 text-center">
+              <Mail className="h-9 w-9 text-primary mx-auto" />
+              <div className="space-y-1">
+                <p className="text-sm text-muted-foreground">This is the invitation you sent to</p>
+                <p className="font-medium break-all">{ui.invite.invited_email}</p>
+                <p className="text-xs text-muted-foreground">
+                  {ui.invite.status === 'pending' ? 'Awaiting their response' : ui.invite.status}
+                </p>
+              </div>
+              <div className="space-y-2">
+                <Button
+                  className="w-full"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(window.location.href);
+                      toast({ title: 'Invite link copied', description: 'Share it with them directly.' });
+                    } catch {
+                      toast({ title: 'Could not copy the link', variant: 'destructive' });
+                    }
+                  }}
+                >
+                  Copy invite link
+                </Button>
+                <Button variant="outline" className="w-full" onClick={() => navigate('/therapist?view=clients')}>
+                  Back to my clients
+                </Button>
+              </div>
+            </div>
+          )}
+
           {ui.kind === 'email-mismatch' && (
             <InviteHeader invite={ui.invite}>
-              <div className="flex items-start gap-2 p-3 rounded-lg bg-destructive/10 border border-destructive/30">
-                <Mail className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
+              <div className="flex items-start gap-2 p-3 rounded-lg bg-muted/50 border border-border">
+                <Mail className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
                 <p className="text-xs text-foreground">
-                  This invitation was sent to <span className="font-mono">{ui.invite.invited_email}</span>,
-                  but you're signed in as <span className="font-mono">{user?.email}</span>.
-                  Sign out and sign in with the invited email to accept.
+                  This invitation was sent to <span className="font-mono">{ui.invite.invited_email}</span>.
+                  You're signed in as <span className="font-mono">{user?.email}</span>, so we just need you
+                  to sign in with the invited address.
                 </p>
               </div>
               <Button
