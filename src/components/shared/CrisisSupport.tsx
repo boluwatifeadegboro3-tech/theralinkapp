@@ -1,21 +1,11 @@
-import { useState } from 'react';
-import { AlertTriangle, ExternalLink, MessageSquare, Phone, Globe, Check, ChevronsUpDown } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { AlertTriangle, ExternalLink, MessageSquare, Phone, Globe, Check, Search } from 'lucide-react';
 import {
   CRISIS_DIRECTORY,
   findCrisisCountry,
 } from '@/config/crisisResources';
 import { ALL_COUNTRIES, countryName } from '@/config/countries';
 import { useCrisisCountry } from '@/hooks/useCrisisCountry';
-import { Button } from '@/components/ui/button';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from '@/components/ui/command';
 
 const DISCLAIMER =
   'Theralink is not an emergency or crisis service and is not monitored continuously. If you may be in immediate danger, contact your local emergency services now.';
