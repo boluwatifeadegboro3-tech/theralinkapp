@@ -787,6 +787,57 @@ export default function CheckInFlow() {
                   >
                     {aiSummary || "Thank you for staying with that. I've got what you shared, and I'm keeping all of it."}
                   </p>
+                  {lifeContext.length > 0 && (
+                    <div className="text-[13px]" style={{ color: INK_SOFT }}>
+                      {!editingCarrying ? (
+                        <p>
+                          {carryingTag
+                            ? <>This felt mostly about <span style={{ color: FOREST_DEEP, fontWeight: 500 }}>{carryingTag.replace(/[_-]+/g, ' ')}</span>. </>
+                            : <>Not sure which area this belongs to. </>}
+                          <button
+                            type="button"
+                            className="underline underline-offset-2"
+                            onClick={() => setEditingCarrying(true)}
+                          >
+                            {carryingTag ? 'Change' : 'Choose one'}
+                          </button>
+                        </p>
+                      ) : (
+                        <div className="flex flex-wrap justify-center gap-1.5">
+                          {lifeContext.slice(0, 12).map((area) => (
+                            <button
+                              key={area}
+                              type="button"
+                              onClick={() => {
+                                setCarryingTag(area);
+                                setCarryingSource('user');
+                                setEditingCarrying(false);
+                              }}
+                              className="rounded-full border px-3 py-1.5 text-[12px]"
+                              style={{
+                                borderColor: area === carryingTag ? FOREST : 'hsl(var(--border))',
+                                color: area === carryingTag ? FOREST : INK_SOFT,
+                              }}
+                            >
+                              {area.replace(/[_-]+/g, ' ')}
+                            </button>
+                          ))}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCarryingTag(null);
+                              setCarryingSource('user');
+                              setEditingCarrying(false);
+                            }}
+                            className="rounded-full border px-3 py-1.5 text-[12px]"
+                            style={{ borderColor: 'hsl(var(--border))', color: INK_SOFT }}
+                          >
+                            None of these
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  )}
                   <p className="text-[14px]" style={{ color: INK_SOFT }}>
                     Two quick ones left, then I'll suggest what might help right now.
                   </p>
