@@ -406,8 +406,32 @@ function SpotlightStep({
   onDismiss: () => void;
   children: ReactNode;
 }) {
-  const viewportH = typeof window !== 'undefined' ? window.innerHeight : 800;
-  const viewportW = typeof window !== 'undefined' ? window.innerWidth : 400;
+  const cardRef = useRef<HTMLDivElement | null>(null);
+  const [cardHeight, setCardHeight] = useState(CARD_ESTIMATED_HEIGHT);
+  const [viewport, setViewport] = useState(() => ({
+    w: typeof window !== 'undefined' ? window.innerWidth : 400,
+    h: typeof window !== 'undefined' ? window.innerHeight : 800,
+  }));
+
+  useEffect(() => {
+    const onResize = () => setViewport({ w: window.innerWidth, h: window.innerHeight });
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  // Measure the card itself so it is never clipped off-screen, whatever the
+  // step's text length or the phone's height.
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => setCardHeight(el.offsetHeight || CARD_ESTIMATED_HEIGHT));
+    ro.observe(el);
+    setCardHeight(el.offsetHeight || CARD_ESTIMATED_HEIGHT);
+    return () => ro.disconnect();
+  }, [children]);
+
+  const viewportH = viewport.h;
+  const viewportW = viewport.w;
   const placeBelow = rect.top < viewportH * 0.55;
   const cardWidth = Math.min(CARD_WIDTH, viewportW - 32);
   const left = Math.min(
