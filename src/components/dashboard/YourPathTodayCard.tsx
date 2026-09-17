@@ -666,6 +666,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                   )}
                 </div>
               </motion.li>
+              </>
             );
           })}
         </AnimatePresence>
