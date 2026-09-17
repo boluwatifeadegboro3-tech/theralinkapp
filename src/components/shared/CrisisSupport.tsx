@@ -6,6 +6,7 @@ import {
 } from '@/config/crisisResources';
 import { ALL_COUNTRIES, countryName } from '@/config/countries';
 import { useCrisisCountry } from '@/hooks/useCrisisCountry';
+import { Button } from '@/components/ui/button';
 
 const DISCLAIMER =
   'Theralink is not an emergency or crisis service and is not monitored continuously. If you may be in immediate danger, contact your local emergency services now.';
