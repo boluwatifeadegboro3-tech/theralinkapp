@@ -53,46 +53,47 @@ export function CrisisSupport({ compact = false, className = '' }: Props) {
         <label htmlFor="crisis-country" className="text-sm font-medium text-foreground">
           Choose your country to see relevant support
         </label>
-        <Popover open={open} onOpenChange={setOpen}>
-          <PopoverTrigger asChild>
-            <Button
+        <div className="rounded-lg border border-border bg-background">
+          <div className="flex items-center gap-2 border-b border-border px-3">
+            <Search className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+            <input
               id="crisis-country"
-              variant="outline"
-              role="combobox"
-              aria-expanded={open}
-              className="w-full justify-between font-normal"
-            >
-              {country ? countryName(country) : 'Select a country'}
-              <ChevronsUpDown className="ml-2 h-4 w-4 opacity-50" aria-hidden />
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
-            <Command>
-              <CommandInput placeholder="Search countries..." />
-              <CommandList className="max-h-64">
-                <CommandEmpty>No country found.</CommandEmpty>
-                <CommandGroup>
-                  {ALL_COUNTRIES.map((c) => (
-                    <CommandItem
-                      key={c.code}
-                      value={`${c.name} ${c.code}`}
-                      onSelect={() => {
-                        setCountry(c.code);
-                        setOpen(false);
-                      }}
-                    >
-                      <Check
-                        className={`mr-2 h-4 w-4 ${country === c.code ? 'opacity-100' : 'opacity-0'}`}
-                        aria-hidden
-                      />
-                      {c.name}
-                    </CommandItem>
-                  ))}
-                </CommandGroup>
-              </CommandList>
-            </Command>
-          </PopoverContent>
-        </Popover>
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search countries"
+              className="h-10 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+            />
+          </div>
+          <ul
+            className="max-h-56 overflow-y-auto overscroll-contain py-1"
+            style={{ WebkitOverflowScrolling: 'touch' }}
+          >
+            {matches.length === 0 && (
+              <li className="px-3 py-3 text-sm text-muted-foreground">No country found.</li>
+            )}
+            {matches.map((c) => {
+              const active = country === c.code;
+              return (
+                <li key={c.code}>
+                  <button
+                    type="button"
+                    onClick={() => setCountry(c.code)}
+                    className={`flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm ${
+                      active ? 'text-foreground font-medium bg-muted' : 'text-foreground/90'
+                    }`}
+                  >
+                    <Check className={`h-4 w-4 shrink-0 ${active ? 'opacity-100' : 'opacity-0'}`} aria-hidden />
+                    {c.name}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+        {country && (
+          <p className="text-xs text-muted-foreground">Showing support for {countryName(country)}.</p>
+        )}
 
         {ready && !country && suggested && (
           <p className="text-xs text-muted-foreground">
