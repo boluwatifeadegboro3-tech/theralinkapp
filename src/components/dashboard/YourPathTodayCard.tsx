@@ -201,12 +201,7 @@ function CarryingStage({
 
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -6 }}
-      transition={{ duration: 0.25 }}
-    >
+    <div>
       <div className="flex items-center gap-3 mb-3">
         <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
           <TheralinkLogo size="sm" />
@@ -266,7 +261,7 @@ function CarryingStage({
         <span>{saving ? t('todaysFocus.carrying.saving') : t('todaysFocus.carrying.continue')}</span>
         {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
       </button>
-    </motion.div>
+    </div>
   );
 }
 
@@ -430,12 +425,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -6 }}
-      transition={{ duration: 0.25 }}
-    >
+    <div>
       {/* Header: theme + compassionate opener */}
       <div className="flex items-start gap-3 mb-3">
         <div
@@ -538,7 +528,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               <motion.li
                 key={r.id}
                 layout
-                initial={{ opacity: 0, y: 4 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2 }}
@@ -594,10 +584,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                       {r.route && (
                         <button
                           type="button"
-                          onClick={() => {
-                            handleComplete(r);
-                            navigate(r.route!);
-                          }}
+                          onClick={() => navigate(r.route!)}
                           className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-medium border"
                           style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
                         >
@@ -767,7 +754,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </div>
       </div>
 
-    </motion.div>
+    </div>
   );
 }
 
