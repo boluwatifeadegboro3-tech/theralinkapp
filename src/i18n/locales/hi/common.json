@@ -26,7 +26,8 @@
     "resources": "Resources",
     "console": "Console",
     "applyTherapist": "Apply to be a Therapist",
-    "reflections": "Reflections"
+    "reflections": "Reflections",
+    "history": "इतिहास"
   },
   "actions": {
     "save": "सहेजें",
