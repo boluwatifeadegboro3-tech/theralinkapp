@@ -116,6 +116,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             }, 0);
           }
 
+          // Two-step verification is enforced for the whole app, not just the
+          // sign-in screen: a session that still owes a code is ended unless
+          // the sign-in screen is actively asking for one.
+          setTimeout(async () => {
+            try {
+              const pending = sessionStorage.getItem(MFA_PENDING_KEY) === '1';
+              const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+              if (aal?.nextLevel === 'aal2' && aal.currentLevel !== 'aal2') {
+                if (!pending) await supabase.auth.signOut();
+              } else {
+                sessionStorage.removeItem(MFA_PENDING_KEY);
+              }
+            } catch { /* never block sign-in on this check */ }
+          }, 0);
+
           // New-device sign-in email disabled per product decision.
         } else {
           inviteAttachedRef.current = false;
