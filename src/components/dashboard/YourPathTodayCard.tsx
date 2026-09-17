@@ -14,6 +14,8 @@ import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { toast } from '@/hooks/use-toast';
 import { FeatureExplainer } from '@/components/layout/FeatureExplainer';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
+import { CarryingManagerDialog } from '@/components/dashboard/CarryingManagerDialog';
+import { focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
 
 
 
