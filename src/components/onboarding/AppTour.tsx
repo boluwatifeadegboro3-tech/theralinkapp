@@ -490,7 +490,7 @@ function SpotlightStep({
         transition={springTransition}
         style={{ width: cardWidth }}
       >
-        <div className="bg-background/95 rounded-lg overflow-hidden">
+        <div ref={cardRef} className="bg-background/95 rounded-lg overflow-hidden">
           {children}
         </div>
       </motion.div>
