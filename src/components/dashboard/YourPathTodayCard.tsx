@@ -1,5 +1,5 @@
 import { invokeFn } from "@/lib/invokeFn";
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -557,9 +557,9 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
             const groupLabel =
               showAllActions && r.concern && r.concern !== actions[idx - 1]?.concern ? r.concern : null;
             return (
-              <>
+              <Fragment key={r.id}>
               {groupLabel && (
-                <li key={`g-${r.id}`} className="pt-2 first:pt-0">
+                <li className="pt-2 first:pt-0">
                   <p className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
                     {groupLabel}
                   </p>
@@ -666,7 +666,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                   )}
                 </div>
               </motion.li>
-              </>
+              </Fragment>
             );
           })}
         </AnimatePresence>
