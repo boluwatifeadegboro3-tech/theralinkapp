@@ -443,7 +443,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   return (
     <div>
       {/* Header: theme + compassionate opener */}
-      <div className="flex items-start gap-3 mb-3">
+      <div data-tour="focus-today-head" className="flex items-start gap-3 mb-3">
         <div
           className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
           style={{ background: 'rgba(74,124,106,0.10)' }}
