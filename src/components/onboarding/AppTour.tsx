@@ -444,8 +444,8 @@ function SpotlightStep({
   // which needs no advance knowledge of the card's rendered height.
   const desiredTop = placeBelow
     ? rect.top + rect.height + SPOTLIGHT_PAD + CARD_GAP
-    : rect.top - SPOTLIGHT_PAD - CARD_GAP - CARD_ESTIMATED_HEIGHT;
-  const top = Math.min(Math.max(desiredTop, 16), Math.max(16, viewportH - CARD_ESTIMATED_HEIGHT - 16));
+    : rect.top - SPOTLIGHT_PAD - CARD_GAP - cardHeight;
+  const top = Math.min(Math.max(desiredTop, 16), Math.max(16, viewportH - cardHeight - 16));
 
   return (
     <>
