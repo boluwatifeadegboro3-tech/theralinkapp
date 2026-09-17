@@ -32,14 +32,13 @@ interface Row extends JournalEntryRow {
   helped_response?: string | null;
 }
 
-type Filter = 'all' | 'checkins' | 'journal' | 'reflections' | 'ritual';
+type Filter = 'all' | 'checkins' | 'journal' | 'ritual';
 
 /** Which group of the history an entry belongs to. */
 function categoryFor(r: Row): Exclude<Filter, 'all'> {
   const kind = historyEntryKind(r);
   if (kind === 'journal') return 'journal';
   if (kind === 'evening_ritual') return 'ritual';
-  if (kind === 'reflection') return 'reflections';
   return 'checkins';
 }
 
@@ -94,7 +93,7 @@ export default function History() {
 
   const tabParam = searchParams.get('tab');
   const initialFilter: Filter =
-    tabParam === 'journal' || tabParam === 'checkins' || tabParam === 'reflections' || tabParam === 'ritual'
+    tabParam === 'journal' || tabParam === 'checkins' || tabParam === 'ritual'
       ? tabParam
       : 'all';
 
@@ -256,8 +255,6 @@ export default function History() {
           </h1>
         </div>
 
-        {!loading && <HistorySummary rows={rows as any} />}
-
         {/* Search across everything written */}
         <label style={{ display: 'block', marginBottom: 14 }}>
           <span className="sr-only">Search your entries</span>
@@ -290,7 +287,6 @@ export default function History() {
             { id: 'all', label: 'All' },
             { id: 'checkins', label: 'Check-ins' },
             { id: 'journal', label: 'Journal' },
-            { id: 'reflections', label: 'Reflections' },
             { id: 'ritual', label: 'Evening ritual' },
           ] as { id: Filter; label: string }[]).map((f) => {
             const active = filter === f.id;
@@ -395,7 +391,6 @@ export default function History() {
                         switch (categoryFor(r)) {
                           case 'journal': return <JournalCard entry={r} onOpen={open} />;
                           case 'ritual': return <RitualCard entry={r} onOpen={open} />;
-                          case 'reflections': return <ReflectionCard entry={r} onOpen={open} />;
                           default: return <CheckinCard entry={r} onOpen={open} />;
                         }
                       })()}
