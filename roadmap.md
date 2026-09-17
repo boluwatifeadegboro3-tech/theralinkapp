@@ -11,4 +11,4 @@
 - [x] Remove the visible “What Thera remembers” feature
 - [x] Fold therapist account security by default
 - [x] Keep Today’s Focus stable after opening and returning from an activity
-- [ ] Validate the updated landing, tour, settings, memory, and dashboard flows
+- [x] Validate the updated landing, tour, settings, memory, and dashboard flows
