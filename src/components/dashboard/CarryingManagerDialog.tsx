@@ -72,8 +72,10 @@ export function CarryingManagerDialog({ open, onOpenChange, ids, customEntries, 
       try {
         localStorage.setItem('theralink:focus-plan-dirty', new Date().toISOString().slice(0, 10));
       } catch { /* ignore */ }
-      await onSaved({ ids: workingIds, customEntries: workingCustom });
+      // Close as soon as the list is saved. Rebuilding the day's steps is an
+      // AI call that can take a while — it happens quietly behind the card.
       onOpenChange(false);
+      void Promise.resolve(onSaved({ ids: workingIds, customEntries: workingCustom })).catch(() => undefined);
     } catch (e: any) {
       toast({
         variant: 'destructive',

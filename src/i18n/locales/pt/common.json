@@ -26,7 +26,8 @@
     "applyTherapist": "Candidatar-se a Terapeuta",
     "growth": "Meu Progresso",
     "progress": "Progresso",
-    "reflections": "Reflections"
+    "reflections": "Reflections",
+    "history": "Histórico"
   },
   "actions": {
     "save": "Salvar",
