@@ -201,12 +201,7 @@ function CarryingStage({
 
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -6 }}
-      transition={{ duration: 0.25 }}
-    >
+    <div>
       <div className="flex items-center gap-3 mb-3">
         <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
           <TheralinkLogo size="sm" />
@@ -538,7 +533,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               <motion.li
                 key={r.id}
                 layout
-                initial={{ opacity: 0, y: 4 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2 }}
@@ -764,7 +759,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </div>
       </div>
 
-    </motion.div>
+    </div>
   );
 }
 
