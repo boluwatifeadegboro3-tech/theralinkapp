@@ -257,21 +257,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signIn = async (email: string, password: string) => {
+    // Claim the code window before the session event fires, so the global
+    // guard above doesn't end a session we are about to challenge.
+    try { sessionStorage.setItem(MFA_PENDING_KEY, '1'); } catch { /* ignore */ }
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password
     });
 
-    if (error) return { error };
+    const clearPending = () => { try { sessionStorage.removeItem(MFA_PENDING_KEY); } catch { /* ignore */ } };
+    if (error) { clearPending(); return { error }; }
     const { data: assurance, error: assuranceError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (assuranceError) return { error: assuranceError };
+    if (assuranceError) { clearPending(); return { error: assuranceError }; }
     if (assurance.nextLevel === 'aal2' && assurance.currentLevel !== 'aal2') {
       const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors();
-      if (factorsError) return { error: factorsError };
+      if (factorsError) { clearPending(); return { error: factorsError }; }
       const factor = factors.totp.find((item) => item.status === 'verified');
-      if (!factor) return { error: new Error('Your two-step verification method could not be found.') };
+      if (!factor) { clearPending(); return { error: new Error('Your two-step verification method could not be found.') }; }
       return { error: null, mfaRequired: true, factorId: factor.id };
     }
+    clearPending();
     return { error: null };
   };
 
@@ -279,6 +284,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId });
     if (challengeError) return { error: challengeError };
     const { error } = await supabase.auth.mfa.verify({ factorId, challengeId: challenge.id, code });
+    if (!error) { try { sessionStorage.removeItem(MFA_PENDING_KEY); } catch { /* ignore */ } }
     return { error };
   };
 
