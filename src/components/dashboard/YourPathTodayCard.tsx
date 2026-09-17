@@ -298,7 +298,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { data: recs, loading: recsLoading, generating, complete, regeneratePlan } = useFocusActionPlan();
-  const { ids: carryingIds, customEntries: carryingCustom } = useFocusAreas();
+  const { ids: carryingIds, customEntries: carryingCustom, refresh: refreshCarrying } = useFocusAreas();
   const { therapistClientId, hasTherapist } = useLinkedTherapist();
   const { logCompletion, logOutcome } = useActionCompletion();
 
