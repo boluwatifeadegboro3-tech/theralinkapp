@@ -34,6 +34,7 @@ type UI =
   | { kind: 'cancelled'; invite: VerifyRow }
   | { kind: 'login-required'; invite: VerifyRow }
   | { kind: 'email-mismatch'; invite: VerifyRow }
+  | { kind: 'sender-view'; invite: VerifyRow }
   | { kind: 'ready'; invite: VerifyRow }
   | { kind: 'busy'; invite: VerifyRow }
   | { kind: 'accepted'; invite: VerifyRow }
