@@ -357,18 +357,20 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   }, [regeneratePlan]);
 
 
+  // Only ids that still exist in the taxonomy are shown — legacy ids left on
+  // old profiles were being counted too, which is what produced "+89 more".
   const carryingLabels = useMemo(() => {
     const labels: string[] = [];
     for (const id of carryingIds) {
       const chip = CHIPS.find((c) => c.experienceId === id);
       if (chip) labels.push(t(`todaysFocus.carrying.chips.${chip.key}`));
-      else labels.push(id.replace(/_/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase()));
+      else if (isKnownExperienceId(id)) labels.push(focusAreaLabel(id));
     }
     for (const c of carryingCustom) if (c) labels.push(c);
     return Array.from(new Set(labels));
   }, [carryingIds, carryingCustom, t]);
   const visibleCarryingLabels = carryingLabels.slice(0, 3);
-  const hiddenCarryingCount = Math.max(0, carryingLabels.length - visibleCarryingLabels.length);
+  const [carryingOpen, setCarryingOpen] = useState(false);
 
 
   // Today's Focus is a plain ordered list of actions. Time-of-day labels were
