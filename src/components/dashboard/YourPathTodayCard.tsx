@@ -679,7 +679,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               className="w-full rounded-xl px-3 py-2.5 text-[12.5px] font-medium"
               style={{ background: 'rgba(74,124,106,0.06)', border: '1px solid rgba(74,124,106,0.18)', color: SAGE }}
             >
-              Show {hiddenActionCount} more
+              View {hiddenActionCount} more steps
             </button>
           </li>
         )}
@@ -690,7 +690,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               onClick={() => setShowAllActions(false)}
               className="w-full rounded-xl px-3 py-2.5 text-[12.5px] font-medium text-muted-foreground"
             >
-              Show fewer
+              View fewer
             </button>
           </li>
         )}
