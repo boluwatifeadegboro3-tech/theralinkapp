@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X, Plus, Share } from 'lucide-react';
 import { useStandalone } from '@/hooks/useStandalone';
 import { useBackToClose } from '@/hooks/useBackToClose';
@@ -38,6 +38,33 @@ export function AddToHomeBanner() {
   const [show, setShow] = useState(false);
   const [iosHint, setIosHint] = useState(false);
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
+  const bannerRef = useRef<HTMLDivElement>(null);
+
+  // Reserve the banner's footprint as bottom padding on #root (via a CSS
+  // var) instead of letting it float over page content — otherwise, on a
+  // page with no bottom nav (e.g. the logged-out landing page), it can sit
+  // directly on top of whatever's last on screen, like the hero CTA.
+  useEffect(() => {
+    if (!show) {
+      document.documentElement.style.setProperty('--a2hs-banner-height', '0px');
+      return;
+    }
+    const el = bannerRef.current;
+    if (!el) return;
+    const update = () => {
+      const height = Math.max(0, window.innerHeight - el.getBoundingClientRect().top);
+      document.documentElement.style.setProperty('--a2hs-banner-height', `${height}px`);
+    };
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    window.addEventListener('resize', update);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', update);
+      document.documentElement.style.setProperty('--a2hs-banner-height', '0px');
+    };
+  }, [show, iosHint, deferred]);
 
   // Track visit count once per session
   useEffect(() => {
@@ -132,6 +159,7 @@ export function AddToHomeBanner() {
 
   return (
     <div
+      ref={bannerRef}
       className="fixed left-0 right-0 z-40 px-3 pointer-events-none"
       style={{
         bottom: 'calc(var(--bottom-nav-height) + 8px + env(safe-area-inset-bottom))',
