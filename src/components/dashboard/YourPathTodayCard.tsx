@@ -554,7 +554,17 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         <AnimatePresence initial={false}>
           {actions.map((r, idx) => {
             const done = r.status === 'completed';
+            const groupLabel =
+              showAllActions && r.concern && r.concern !== actions[idx - 1]?.concern ? r.concern : null;
             return (
+              <>
+              {groupLabel && (
+                <li key={`g-${r.id}`} className="pt-2 first:pt-0">
+                  <p className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
+                    {groupLabel}
+                  </p>
+                </li>
+              )}
               <motion.li
                 key={r.id}
                 layout
