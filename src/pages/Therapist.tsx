@@ -96,6 +96,7 @@ export default function Therapist() {
     expires_at: string;
     created_at: string;
     message: string | null;
+    token?: string | null;
   }>>([]);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [tracks, setTracks] = useState<Track[]>([]);
