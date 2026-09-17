@@ -261,7 +261,7 @@ function CarryingStage({
         <span>{saving ? t('todaysFocus.carrying.saving') : t('todaysFocus.carrying.continue')}</span>
         {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
       </button>
-    </motion.div>
+    </div>
   );
 }
 
@@ -425,12 +425,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -6 }}
-      transition={{ duration: 0.25 }}
-    >
+    <div>
       {/* Header: theme + compassionate opener */}
       <div className="flex items-start gap-3 mb-3">
         <div
