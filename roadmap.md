@@ -6,3 +6,9 @@
 - [x] Make app updates silent without refreshing active sessions
 - [x] Harden lazy page loading and error recovery
 - [x] Validate the requested flows on phone and desktop
+- [ ] Stabilise the landing audience selector
+- [ ] Make tour guidance compact and non-intrusive
+- [ ] Remove the visible “What Thera remembers” feature
+- [ ] Fold therapist account security by default
+- [ ] Keep Today’s Focus stable after opening and returning from an activity
+- [ ] Validate the updated landing, tour, settings, memory, and dashboard flows

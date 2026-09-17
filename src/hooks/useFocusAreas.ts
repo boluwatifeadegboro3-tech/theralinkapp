@@ -17,6 +17,9 @@ export interface FocusAreasState {
   refresh: () => Promise<void>;
 }
 
+type CachedFocusAreas = Pick<FocusAreasState, 'ids' | 'grouped' | 'customEntries' | 'updatedAt'>;
+const focusAreasCache = new Map<string, CachedFocusAreas>();
+
 /**
  * Single source of truth for the user's current Focus Areas.
  * Returns flat v2 ids + custom "Something else" entries + updatedAt
@@ -24,11 +27,12 @@ export interface FocusAreasState {
  */
 export function useFocusAreas(): FocusAreasState {
   const { user } = useAuth();
-  const [ids, setIds] = useState<string[]>([]);
-  const [grouped, setGrouped] = useState<UserLifeExperience[]>([]);
-  const [customEntries, setCustomEntries] = useState<string[]>([]);
-  const [updatedAt, setUpdatedAt] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const cached = user?.id ? focusAreasCache.get(user.id) : undefined;
+  const [ids, setIds] = useState<string[]>(cached?.ids ?? []);
+  const [grouped, setGrouped] = useState<UserLifeExperience[]>(cached?.grouped ?? []);
+  const [customEntries, setCustomEntries] = useState<string[]>(cached?.customEntries ?? []);
+  const [updatedAt, setUpdatedAt] = useState<string | null>(cached?.updatedAt ?? null);
+  const [loading, setLoading] = useState(!cached);
 
   const load = useCallback(async () => {
     if (!user?.id) {
@@ -38,7 +42,8 @@ export function useFocusAreas(): FocusAreasState {
       setLoading(false);
       return;
     }
-    setLoading(true);
+    const existing = focusAreasCache.get(user.id);
+    if (!existing) setLoading(true);
     const { data } = await supabase
       .from('profiles')
       .select('life_experiences, custom_focus_areas, focus_areas_updated_at, life_experiences_prompted_at, onboarding_goals')
@@ -55,10 +60,17 @@ export function useFocusAreas(): FocusAreasState {
     if (flat.length === 0 && !promptedAt && customs.length === 0 && Array.isArray(data?.onboarding_goals)) {
       flat = flattenItemIds(data.onboarding_goals);
     }
-    setIds(flat);
-    setGrouped(normalised);
-    setCustomEntries(customs);
-    setUpdatedAt((data?.focus_areas_updated_at as string | null) ?? null);
+    const next = {
+      ids: flat,
+      grouped: normalised,
+      customEntries: customs,
+      updatedAt: (data?.focus_areas_updated_at as string | null) ?? null,
+    };
+    focusAreasCache.set(user.id, next);
+    setIds(next.ids);
+    setGrouped(next.grouped);
+    setCustomEntries(next.customEntries);
+    setUpdatedAt(next.updatedAt);
     setLoading(false);
 
   }, [user?.id]);

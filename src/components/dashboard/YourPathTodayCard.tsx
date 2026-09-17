@@ -594,10 +594,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                       {r.route && (
                         <button
                           type="button"
-                          onClick={() => {
-                            handleComplete(r);
-                            navigate(r.route!);
-                          }}
+                          onClick={() => navigate(r.route!)}
                           className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[12px] font-medium border"
                           style={{ borderColor: 'rgba(74,124,106,0.35)', color: SAGE, background: 'transparent' }}
                         >

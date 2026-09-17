@@ -112,7 +112,7 @@ export function TherapistSettingsView({
         <p className="text-sm text-muted-foreground mt-1">Manage your profile, availability, and notification preferences.</p>
       </div>
 
-      <Accordion type="multiple" defaultValue={['security', 'danger']} className="space-y-3">
+      <Accordion type="multiple" defaultValue={['danger']} className="space-y-3">
 
 
         <SettingsSection value="availability" icon={CalendarDays} title="Weekly availability">
