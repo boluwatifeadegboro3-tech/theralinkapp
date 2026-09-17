@@ -296,14 +296,45 @@ export default function Invitation() {
             </InviteHeader>
           )}
 
+          {ui.kind === 'sender-view' && (
+            <div className="space-y-4 text-center">
+              <Mail className="h-9 w-9 text-primary mx-auto" />
+              <div className="space-y-1">
+                <p className="text-sm text-muted-foreground">This is the invitation you sent to</p>
+                <p className="font-medium break-all">{ui.invite.invited_email}</p>
+                <p className="text-xs text-muted-foreground">
+                  {ui.invite.status === 'pending' ? 'Awaiting their response' : ui.invite.status}
+                </p>
+              </div>
+              <div className="space-y-2">
+                <Button
+                  className="w-full"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(window.location.href);
+                      toast({ title: 'Invite link copied', description: 'Share it with them directly.' });
+                    } catch {
+                      toast({ title: 'Could not copy the link', variant: 'destructive' });
+                    }
+                  }}
+                >
+                  Copy invite link
+                </Button>
+                <Button variant="outline" className="w-full" onClick={() => navigate('/therapist?view=clients')}>
+                  Back to my clients
+                </Button>
+              </div>
+            </div>
+          )}
+
           {ui.kind === 'email-mismatch' && (
             <InviteHeader invite={ui.invite}>
-              <div className="flex items-start gap-2 p-3 rounded-lg bg-destructive/10 border border-destructive/30">
-                <Mail className="h-4 w-4 text-destructive mt-0.5 shrink-0" />
+              <div className="flex items-start gap-2 p-3 rounded-lg bg-muted/50 border border-border">
+                <Mail className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
                 <p className="text-xs text-foreground">
-                  This invitation was sent to <span className="font-mono">{ui.invite.invited_email}</span>,
-                  but you're signed in as <span className="font-mono">{user?.email}</span>.
-                  Sign out and sign in with the invited email to accept.
+                  This invitation was sent to <span className="font-mono">{ui.invite.invited_email}</span>.
+                  You're signed in as <span className="font-mono">{user?.email}</span>, so we just need you
+                  to sign in with the invited address.
                 </p>
               </div>
               <Button
