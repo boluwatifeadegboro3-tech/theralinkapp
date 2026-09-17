@@ -327,6 +327,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Also clear sessionStorage sensitive data
     try {
       sessionStorage.removeItem('theralink_session_only');
+      sessionStorage.removeItem(MFA_PENDING_KEY);
     } catch (e) {
       console.warn('Failed to clear sessionStorage');
     }
