@@ -20,7 +20,7 @@ interface NavItem {
 
 const baseNavItems: NavItem[] = [
   { to: '/dashboard', icon: Home, labelKey: 'nav.home', tourId: 'nav-home' },
-  { to: '/history', icon: BookOpen, labelKey: 'nav.reflections' },
+  { to: '/history', icon: BookOpen, labelKey: 'nav.history' },
   { to: '/progress', icon: BarChart2, labelKey: 'nav.progress', tourId: 'nav-progress' },
   { to: '/get-help', icon: AlertTriangle, labelKey: 'nav.getHelp', tourId: 'nav-get-help' },
   { to: '/profile', icon: User, labelKey: 'nav.profile', tourId: 'nav-profile' },
