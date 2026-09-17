@@ -466,33 +466,47 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </div>
       </div>
 
-      {/* Carrying chips (editable) */}
+      {/* Carrying chips — first three, then the full list behind "View all" */}
       {carryingLabels.length > 0 && (
-        <button
-          type="button"
-          onClick={onEditLifeContext}
-          className="w-full flex flex-wrap items-center gap-1.5 mb-3 rounded-lg px-2 py-1.5 -mx-2 text-left transition-colors"
-          aria-label={t('todaysFocus.path.carryingLabel')}
-        >
+        <div className="w-full flex flex-wrap items-center gap-1.5 mb-3 px-2 py-1.5 -mx-2">
           <span className="text-[11px] uppercase tracking-wider font-semibold mr-1" style={{ color: SAGE }}>
             {t('todaysFocus.path.carryingLabel')}
           </span>
-           {visibleCarryingLabels.map((label) => (
-            <span
+          {visibleCarryingLabels.map((label) => (
+            <button
               key={label}
+              type="button"
+              onClick={onEditLifeContext}
               className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11.5px]"
               style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: 'hsl(var(--forest))' }}
             >
               {label}
-            </span>
+            </button>
           ))}
-           {hiddenCarryingCount > 0 && (
-             <span className="inline-flex items-center rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11.5px] text-muted-foreground">
-               +{hiddenCarryingCount} more
-             </span>
-           )}
-        </button>
+          <button
+            type="button"
+            onClick={() => setCarryingOpen(true)}
+            className="inline-flex items-center rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11.5px] font-medium text-foreground/80"
+          >
+            View all
+          </button>
+        </div>
       )}
+
+      <CarryingManagerDialog
+        open={carryingOpen}
+        onOpenChange={setCarryingOpen}
+        ids={carryingIds}
+        customEntries={carryingCustom}
+        onSaved={async ({ ids, customEntries }) => {
+          await refreshCarrying();
+          await regeneratePlan({
+            lifeExperienceIds: ids,
+            customEntries,
+            customText: customEntries[0],
+          });
+        }}
+      />
 
 
 
