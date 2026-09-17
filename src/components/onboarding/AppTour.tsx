@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import theralinkLogo from '@/assets/theralink-logo.webp';
@@ -432,7 +433,6 @@ function SpotlightStep({
       />
       <motion.div
         data-testid="tour-spotlight-highlight"
-        className="fixed z-[61] rounded-2xl pointer-events-none"
         className="fixed z-[61] rounded-xl pointer-events-none shadow-[0_0_0_9999px_hsl(var(--foreground)/0.58)]"
         initial={{ opacity: 0 }}
         animate={{
@@ -510,7 +510,6 @@ function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, on
           />
         </div>
       </div>
-      </div>
       <AnimatePresence mode="wait">
           <motion.div
             key={step}
@@ -549,19 +548,19 @@ function TourCardBody({ t, step, totalSteps, current, isLast, onNext, onBack, on
       </AnimatePresence>
       <div className="flex flex-wrap items-center justify-center gap-1.5">
         {current.action && (
-          <button type="button" className="inline-flex h-8 items-center gap-1 rounded-full bg-primary px-3 text-xs font-semibold text-primary-foreground" onClick={onAction}>
+          <Button type="button" size="sm" className="h-8 gap-1 px-3 text-xs" onClick={onAction}>
             {current.action.label}<ChevronRight className="w-3.5 h-3.5" />
-          </button>
+          </Button>
         )}
           {step > 0 && (
-            <button type="button" className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border text-foreground" onClick={onBack} aria-label={t('appTour.chrome.previousStep')}>
+            <Button type="button" variant="outline" size="icon" className="h-8 w-8" onClick={onBack} aria-label={t('appTour.chrome.previousStep')}>
               <ChevronLeft className="w-3.5 h-3.5" />
-            </button>
+            </Button>
           )}
-          <button type="button" className={cn('inline-flex h-8 items-center gap-1 rounded-full px-3 text-xs font-semibold', current.action ? 'border border-border text-foreground' : 'bg-primary text-primary-foreground')} onClick={onNext}>
+          <Button type="button" variant={current.action ? 'outline' : 'default'} size="sm" className="h-8 gap-1 px-3 text-xs" onClick={onNext}>
             {current.action ? t('appTour.chrome.continueTour') : current.cta}
             {isLast ? <CheckCircle2 className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
-          </button>
+          </Button>
       </div>
 
         {!isLast && (
