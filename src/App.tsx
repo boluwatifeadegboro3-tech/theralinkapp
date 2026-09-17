@@ -142,16 +142,10 @@ const queryClient = new QueryClient({
 // Fades in on a short delay rather than popping in instantly, so a route
 // whose chunk is already warm never shows it at all, and one that genuinely
 // has to wait doesn't look like a broken blank frame appearing out of nowhere.
-const PageLoader = () => (
-  <div
-    className="route-frame tl-page-loader"
-    style={{ backgroundColor: "hsl(var(--cream))", overflow: "hidden" }}
-    aria-hidden="true"
-  />
-);
-// After the inline branded loader in index.html plays through and fades,
-// we never re-show the branded splash — subsequent Suspense boundaries use
-// the neutral cream frame so the wordmark doesn't flash on lazy loads.
+// One loading state everywhere: the Theralink wordmark with the line
+// sweeping beneath it. Every Suspense boundary uses it, so loading never
+// changes character between screens.
+const PageLoader = () => <SplashScreen />;
 const InitialLoader = () => <PageLoader />;
 
 // Warm up the most likely next routes during browser idle time.
@@ -187,10 +181,10 @@ const RouteTransition = () => {
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={location.pathname}
-              initial={{ opacity: 0, y: reduceMotion ? 0 : 6 }}
+              initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.26, ease: [0.25, 0.1, 0.25, 1] }}
+              transition={{ duration: reduceMotion ? 0 : 0.32, ease: [0.22, 0.61, 0.36, 1] }}
             >
               <Outlet />
             </motion.div>

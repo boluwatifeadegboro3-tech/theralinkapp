@@ -194,6 +194,20 @@ export const getGroupDef = (id: LifeExperienceGroup) =>
 export const getItemLabel = (groupId: LifeExperienceGroup, itemId: string) =>
   getGroupDef(groupId)?.items.find((i) => i.id === itemId)?.label ?? itemId;
 
+// Flat id -> label for every item in the taxonomy, built once.
+const ITEM_LABELS: Record<string, string> = (() => {
+  const map: Record<string, string> = {};
+  LIFE_EXPERIENCE_GROUPS.forEach((g) => g.items.forEach((i) => { map[i.id] = i.label; }));
+  return map;
+})();
+
+/** Is this id part of the current taxonomy? Legacy ids should not be shown. */
+export const isKnownExperienceId = (id: string) => Boolean(ITEM_LABELS[id]);
+
+/** Plain label for a focus-area id, falling back to a readable version of the id. */
+export const focusAreaLabel = (id: string) =>
+  ITEM_LABELS[id] ?? id.replace(/_/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase());
+
 // Reverse lookup: itemId -> group, built once
 const ITEM_TO_GROUP: Record<string, LifeExperienceGroup> = (() => {
   const map: Record<string, LifeExperienceGroup> = {};

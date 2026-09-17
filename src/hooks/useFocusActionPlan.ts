@@ -110,7 +110,10 @@ export function useFocusActionPlan() {
       .eq("focus_date", today);
 
     const rows = ((data as any) ?? []) as FocusRecommendation[];
-    if (rows.length >= SLOT_ORDER.length && !dirty) {
+    // Any persisted plan for today is the plan. Plans are now sized by how
+    // many focus areas the user carries, so a count test caused needless
+    // regeneration (and the card briefly emptying) on short plans.
+    if (rows.length > 0 && !dirty) {
       const sorted = sortRecs(rows);
       planCache.set(planCacheKey(user.id, today), sorted);
       planFetchedAt.set(planCacheKey(user.id, today), Date.now());

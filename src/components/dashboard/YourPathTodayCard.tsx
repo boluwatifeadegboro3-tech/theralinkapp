@@ -1,5 +1,5 @@
 import { invokeFn } from "@/lib/invokeFn";
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -14,6 +14,8 @@ import { useActionCompletion } from '@/hooks/useActionCompletion';
 import { toast } from '@/hooks/use-toast';
 import { FeatureExplainer } from '@/components/layout/FeatureExplainer';
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
+import { CarryingManagerDialog } from '@/components/dashboard/CarryingManagerDialog';
+import { focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
 
 
 
@@ -296,7 +298,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { data: recs, loading: recsLoading, generating, complete, regeneratePlan } = useFocusActionPlan();
-  const { ids: carryingIds, customEntries: carryingCustom } = useFocusAreas();
+  const { ids: carryingIds, customEntries: carryingCustom, refresh: refreshCarrying } = useFocusAreas();
   const { therapistClientId, hasTherapist } = useLinkedTherapist();
   const { logCompletion, logOutcome } = useActionCompletion();
 
@@ -357,26 +359,40 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   }, [regeneratePlan]);
 
 
+  // Only ids that still exist in the taxonomy are shown — legacy ids left on
+  // old profiles were being counted too, which is what produced "+89 more".
   const carryingLabels = useMemo(() => {
     const labels: string[] = [];
     for (const id of carryingIds) {
       const chip = CHIPS.find((c) => c.experienceId === id);
       if (chip) labels.push(t(`todaysFocus.carrying.chips.${chip.key}`));
-      else labels.push(id.replace(/_/g, ' ').replace(/\b\w/g, (m) => m.toUpperCase()));
+      else if (isKnownExperienceId(id)) labels.push(focusAreaLabel(id));
     }
     for (const c of carryingCustom) if (c) labels.push(c);
     return Array.from(new Set(labels));
   }, [carryingIds, carryingCustom, t]);
   const visibleCarryingLabels = carryingLabels.slice(0, 3);
-  const hiddenCarryingCount = Math.max(0, carryingLabels.length - visibleCarryingLabels.length);
+  const [carryingOpen, setCarryingOpen] = useState(false);
 
 
   // Today's Focus is a plain ordered list of actions. Time-of-day labels were
   // removed, and the plan is no longer capped at one action per slot.
-  const allActions = useMemo(
-    () => [...recs].sort((a, b) => slotRank(a.slot) - slotRank(b.slot)),
-    [recs],
-  );
+  // Steps are grouped by the focus area they belong to, so the expanded list
+  // reads as "this area → its steps" rather than one undifferentiated pile.
+  const allActions = useMemo(() => {
+    const order = new Map<string, number>();
+    [...recs]
+      .sort((a, b) => slotRank(a.slot) - slotRank(b.slot))
+      .forEach((r) => {
+        const key = r.concern ?? '';
+        if (!order.has(key)) order.set(key, order.size);
+      });
+    return [...recs].sort(
+      (a, b) =>
+        (order.get(a.concern ?? '') ?? 99) - (order.get(b.concern ?? '') ?? 99) ||
+        slotRank(a.slot) - slotRank(b.slot),
+    );
+  }, [recs]);
   // Long plans (several focus areas) stay readable: first four, then the rest
   // behind a "Show more" — nothing is dropped.
   const [showAllActions, setShowAllActions] = useState(false);
@@ -427,7 +443,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
   return (
     <div>
       {/* Header: theme + compassionate opener */}
-      <div className="flex items-start gap-3 mb-3">
+      <div data-tour="focus-today-head" className="flex items-start gap-3 mb-3">
         <div
           className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
           style={{ background: 'rgba(74,124,106,0.10)' }}
@@ -462,33 +478,47 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </div>
       </div>
 
-      {/* Carrying chips (editable) */}
+      {/* Carrying chips — first three, then the full list behind "View all" */}
       {carryingLabels.length > 0 && (
-        <button
-          type="button"
-          onClick={onEditLifeContext}
-          className="w-full flex flex-wrap items-center gap-1.5 mb-3 rounded-lg px-2 py-1.5 -mx-2 text-left transition-colors"
-          aria-label={t('todaysFocus.path.carryingLabel')}
-        >
+        <div className="w-full flex flex-wrap items-center gap-1.5 mb-3 px-2 py-1.5 -mx-2">
           <span className="text-[11px] uppercase tracking-wider font-semibold mr-1" style={{ color: SAGE }}>
             {t('todaysFocus.path.carryingLabel')}
           </span>
-           {visibleCarryingLabels.map((label) => (
-            <span
+          {visibleCarryingLabels.map((label) => (
+            <button
               key={label}
+              type="button"
+              onClick={onEditLifeContext}
               className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11.5px]"
               style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)', color: 'hsl(var(--forest))' }}
             >
               {label}
-            </span>
+            </button>
           ))}
-           {hiddenCarryingCount > 0 && (
-             <span className="inline-flex items-center rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11.5px] text-muted-foreground">
-               +{hiddenCarryingCount} more
-             </span>
-           )}
-        </button>
+          <button
+            type="button"
+            onClick={() => setCarryingOpen(true)}
+            className="inline-flex items-center rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11.5px] font-medium text-foreground/80"
+          >
+            View all
+          </button>
+        </div>
       )}
+
+      <CarryingManagerDialog
+        open={carryingOpen}
+        onOpenChange={setCarryingOpen}
+        ids={carryingIds}
+        customEntries={carryingCustom}
+        onSaved={async ({ ids, customEntries }) => {
+          await refreshCarrying();
+          await regeneratePlan({
+            lifeExperienceIds: ids,
+            customEntries,
+            customText: customEntries[0],
+          });
+        }}
+      />
 
 
 
@@ -524,7 +554,17 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         <AnimatePresence initial={false}>
           {actions.map((r, idx) => {
             const done = r.status === 'completed';
+            const groupLabel =
+              showAllActions && r.concern && r.concern !== actions[idx - 1]?.concern ? r.concern : null;
             return (
+              <Fragment key={r.id}>
+              {groupLabel && (
+                <li className="pt-2 first:pt-0">
+                  <p className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: SAGE }}>
+                    {groupLabel}
+                  </p>
+                </li>
+              )}
               <motion.li
                 key={r.id}
                 layout
@@ -626,6 +666,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
                   )}
                 </div>
               </motion.li>
+              </Fragment>
             );
           })}
         </AnimatePresence>
@@ -638,7 +679,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               className="w-full rounded-xl px-3 py-2.5 text-[12.5px] font-medium"
               style={{ background: 'rgba(74,124,106,0.06)', border: '1px solid rgba(74,124,106,0.18)', color: SAGE }}
             >
-              Show {hiddenActionCount} more
+              View {hiddenActionCount} more steps
             </button>
           </li>
         )}
@@ -649,7 +690,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               onClick={() => setShowAllActions(false)}
               className="w-full rounded-xl px-3 py-2.5 text-[12.5px] font-medium text-muted-foreground"
             >
-              Show fewer
+              View fewer
             </button>
           </li>
         )}

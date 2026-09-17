@@ -34,6 +34,9 @@ interface AuthContextType {
   refreshProfile: () => Promise<void>;
 }
 
+/** Set while the sign-in screen is asking for a two-step code. */
+export const MFA_PENDING_KEY = 'theralink:mfa-pending';
+
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -115,6 +118,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
               });
             }, 0);
           }
+
+          // Two-step verification is enforced for the whole app, not just the
+          // sign-in screen: a session that still owes a code is ended unless
+          // the sign-in screen is actively asking for one.
+          setTimeout(async () => {
+            try {
+              const pending = sessionStorage.getItem(MFA_PENDING_KEY) === '1';
+              const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+              if (aal?.nextLevel === 'aal2' && aal.currentLevel !== 'aal2') {
+                if (!pending) await supabase.auth.signOut();
+              } else {
+                sessionStorage.removeItem(MFA_PENDING_KEY);
+              }
+            } catch { /* never block sign-in on this check */ }
+          }, 0);
 
           // New-device sign-in email disabled per product decision.
         } else {
@@ -239,21 +257,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const signIn = async (email: string, password: string) => {
+    // Claim the code window before the session event fires, so the global
+    // guard above doesn't end a session we are about to challenge.
+    try { sessionStorage.setItem(MFA_PENDING_KEY, '1'); } catch { /* ignore */ }
     const { error } = await supabase.auth.signInWithPassword({
       email,
       password
     });
 
-    if (error) return { error };
+    const clearPending = () => { try { sessionStorage.removeItem(MFA_PENDING_KEY); } catch { /* ignore */ } };
+    if (error) { clearPending(); return { error }; }
     const { data: assurance, error: assuranceError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (assuranceError) return { error: assuranceError };
+    if (assuranceError) { clearPending(); return { error: assuranceError }; }
     if (assurance.nextLevel === 'aal2' && assurance.currentLevel !== 'aal2') {
       const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors();
-      if (factorsError) return { error: factorsError };
+      if (factorsError) { clearPending(); return { error: factorsError }; }
       const factor = factors.totp.find((item) => item.status === 'verified');
-      if (!factor) return { error: new Error('Your two-step verification method could not be found.') };
+      if (!factor) { clearPending(); return { error: new Error('Your two-step verification method could not be found.') }; }
       return { error: null, mfaRequired: true, factorId: factor.id };
     }
+    clearPending();
     return { error: null };
   };
 
@@ -261,6 +284,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data: challenge, error: challengeError } = await supabase.auth.mfa.challenge({ factorId });
     if (challengeError) return { error: challengeError };
     const { error } = await supabase.auth.mfa.verify({ factorId, challengeId: challenge.id, code });
+    if (!error) { try { sessionStorage.removeItem(MFA_PENDING_KEY); } catch { /* ignore */ } }
     return { error };
   };
 
@@ -303,6 +327,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Also clear sessionStorage sensitive data
     try {
       sessionStorage.removeItem('theralink_session_only');
+      sessionStorage.removeItem(MFA_PENDING_KEY);
     } catch (e) {
       console.warn('Failed to clear sessionStorage');
     }
