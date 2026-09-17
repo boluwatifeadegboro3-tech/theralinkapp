@@ -120,6 +120,13 @@ export default function Invitation() {
 
       if (!user) { setUi({ kind: 'login-required', invite }); return; }
 
+      // The therapist who sent this invite opened their own link — show them
+      // the invitation they sent, not a mismatch warning.
+      if (user.id === invite.therapist_user_id) {
+        clearPendingInvite();
+        setUi({ kind: 'sender-view', invite }); return;
+      }
+
       if (user.email?.toLowerCase() !== invite.invited_email.toLowerCase()) {
         setUi({ kind: 'email-mismatch', invite }); return;
       }
