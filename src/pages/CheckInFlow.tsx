@@ -84,6 +84,11 @@ export default function CheckInFlow() {
   const [aiMoodInt, setAiMoodInt] = useState<number | null>(null);
   const [aiStressInt, setAiStressInt] = useState<number | null>(null);
   const [aiConcerns, setAiConcerns] = useState<Concern[]>([]);
+  // Which of their saved focus areas this check-in is about: Thera infers it,
+  // the person can correct it before it is saved.
+  const [carryingTag, setCarryingTag] = useState<string | null>(null);
+  const [carryingSource, setCarryingSource] = useState<'inferred' | 'user'>('inferred');
+  const [editingCarrying, setEditingCarrying] = useState(false);
   const [focusGateDismissed, setFocusGateDismissed] = useState(searchParams.get('focus') === 'updated');
   const startedRef = useRef(false);
 
@@ -237,6 +242,9 @@ export default function CheckInFlow() {
       if (Array.isArray(d.themes) && d.themes.length) setAiThemes(d.themes);
       if (Array.isArray(d.body_zones) && d.body_zones.length) setAiZones(d.body_zones);
       if (Array.isArray(d.concerns)) setAiConcerns(d.concerns);
+      if (typeof d.carrying_tag === 'string' && d.carrying_tag && carryingSource !== 'user') {
+        setCarryingTag(d.carrying_tag);
+      }
       if (typeof d.mood_int === 'number') setAiMoodInt(d.mood_int);
       if (typeof d.stress_int === 'number') setAiStressInt(d.stress_int);
 
@@ -386,6 +394,8 @@ export default function CheckInFlow() {
       free_text: transcriptText || null,
       reflection_text: transcriptText || null,
       reflection: aiSummary,
+      carrying_tag: carryingTag,
+      carrying_tag_source: carryingTag ? carryingSource : null,
       next_steps: initialPlan,
       additional_notes: {
         source: 'conversational_checkin_v3',
