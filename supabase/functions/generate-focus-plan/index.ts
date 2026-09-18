@@ -973,7 +973,16 @@ Deno.serve(async (req) => {
 
     // Extract every distinct concern, rank them, then blend the plan so each
     // concern is addressed at least once before any concern gets a second slot.
-    const concerns = await extractConcerns(situationText, concernSources, triggers, allCategories, mood, stress);
+    // When the person has chosen focus areas, only those become concerns.
+    // What they wrote today still shapes tone, but adds no new focus area.
+    const concerns = await extractConcerns(
+      selectedAreas.length > 0 ? "" : situationText,
+      concernSources,
+      triggers,
+      allCategories,
+      mood,
+      stress,
+    );
     const acknowledgement = buildAcknowledgement(concerns);
 
     // One action per selected concern, most urgent first. Plans with more
