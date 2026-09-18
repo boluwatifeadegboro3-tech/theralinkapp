@@ -1,6 +1,6 @@
 import { useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { canGoBackInApp } from '@/lib/navStack';
+import { canGoBackInApp, isRouteGone } from '@/lib/navStack';
 import { consumeCheckInReturn } from '@/lib/checkin/planReturn';
 
 /**
