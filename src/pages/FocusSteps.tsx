@@ -1,0 +1,107 @@
+import { useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ArrowRight, Check } from 'lucide-react';
+import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { useFocusActionPlan, type FocusRecommendation } from '@/hooks/useFocusActionPlan';
+
+/**
+ * The full list of today's steps, grouped under the focus area each one
+ * belongs to. Opened from "View more steps" on Today's Focus.
+ */
+export default function FocusSteps() {
+  const navigate = useNavigate();
+  const { data, loading, complete } = useFocusActionPlan();
+
+  const groups = useMemo(() => {
+    const map = new Map<string, FocusRecommendation[]>();
+    for (const rec of data) {
+      const key = rec.concern?.trim() || 'Steady steps';
+      const list = map.get(key) ?? [];
+      list.push(rec);
+      map.set(key, list);
+    }
+    return Array.from(map.entries());
+  }, [data]);
+
+  return (
+    <div className="min-h-screen bg-background pb-24">
+      <div className="mx-auto w-full max-w-2xl px-4 pt-4">
+        <SmartBackButton fallback="/dashboard" label="Back" className="-ml-2 mb-2" />
+        <h1 className="font-serif text-2xl text-foreground">Today's steps</h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Everything on your plan today, grouped under what it's for.
+        </p>
+
+        {loading && data.length === 0 && (
+          <p className="mt-8 text-sm text-muted-foreground">Loading your steps…</p>
+        )}
+
+        {!loading && data.length === 0 && (
+          <p className="mt-8 text-sm text-muted-foreground">No steps yet for today.</p>
+        )}
+
+        <div className="mt-6 space-y-7">
+          {groups.map(([label, recs]) => (
+            <section key={label}>
+              <h2 className="text-[11px] font-semibold uppercase tracking-wider text-primary">{label}</h2>
+              <ul className="mt-2 space-y-2">
+                {recs.map((rec) => {
+                  const done = rec.status === 'completed';
+                  return (
+                    <li
+                      key={rec.id}
+                      className="rounded-xl border border-border bg-card px-3 py-3"
+                    >
+                      <p
+                        className={`text-sm font-medium leading-snug text-foreground ${
+                          done ? 'line-through opacity-60' : ''
+                        }`}
+                      >
+                        {rec.title}
+                      </p>
+                      {rec.body && !done && (
+                        <p className="mt-0.5 text-[12.5px] leading-snug text-foreground/75">{rec.body}</p>
+                      )}
+                      {rec.reason && !done && (
+                        <p className="mt-1 text-[11.5px] italic leading-snug text-muted-foreground">
+                          {rec.reason}
+                        </p>
+                      )}
+                      <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                        {!done && (
+                          <>
+                            <button
+                              type="button"
+                              onClick={() => complete(rec.id)}
+                              className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-[12px] font-medium text-primary-foreground"
+                            >
+                              <Check className="h-3 w-3" /> Done
+                            </button>
+                            {rec.route && (
+                              <button
+                                type="button"
+                                onClick={() => navigate(rec.route!)}
+                                className="inline-flex items-center gap-1 rounded-full border border-primary/35 px-3 py-1.5 text-[12px] font-medium text-primary"
+                              >
+                                Open <ArrowRight className="h-3 w-3" />
+                              </button>
+                            )}
+                          </>
+                        )}
+                        {done && (
+                          <span className="inline-flex items-center gap-1 text-[12px] text-primary">
+                            <Check className="h-3 w-3" /> Completed
+                          </span>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

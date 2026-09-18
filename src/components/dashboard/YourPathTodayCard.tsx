@@ -495,13 +495,15 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               {label}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={() => setCarryingOpen(true)}
-            className="inline-flex items-center rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11.5px] font-medium text-foreground/80"
-          >
-            View all
-          </button>
+          {carryingLabels.length > 3 && (
+            <button
+              type="button"
+              onClick={() => setCarryingOpen(true)}
+              className="inline-flex items-center rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11.5px] font-medium text-foreground/80"
+            >
+              View all
+            </button>
+          )}
         </div>
       )}
 
@@ -675,22 +677,11 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
           <li>
             <button
               type="button"
-              onClick={() => setShowAllActions(true)}
+              onClick={() => navigate('/focus/steps')}
               className="w-full rounded-xl px-3 py-2.5 text-[12.5px] font-medium"
               style={{ background: 'rgba(74,124,106,0.06)', border: '1px solid rgba(74,124,106,0.18)', color: SAGE }}
             >
               View {hiddenActionCount} more steps
-            </button>
-          </li>
-        )}
-        {showAllActions && allActions.length > 4 && (
-          <li>
-            <button
-              type="button"
-              onClick={() => setShowAllActions(false)}
-              className="w-full rounded-xl px-3 py-2.5 text-[12.5px] font-medium text-muted-foreground"
-            >
-              View fewer
             </button>
           </li>
         )}

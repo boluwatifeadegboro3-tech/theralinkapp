@@ -33,6 +33,17 @@ export default function CantSleep() {
   const navigate = useNavigate();
   const [tool, setTool] = useState<ToolId | null>(null);
   const [done, setDone] = useState(false);
+  // "How are you feeling now?" only comes after all three things are done.
+  // Finishing one returns to the list and points at the next one.
+  const [completed, setCompleted] = useState<ToolId[]>([]);
+  const nextTool = TOOLS.find((t) => !completed.includes(t.id)) ?? null;
+
+  const finishTool = (id: ToolId) => {
+    const next = completed.includes(id) ? completed : [...completed, id];
+    setCompleted(next);
+    setTool(null);
+    if (next.length >= TOOLS.length) setDone(true);
+  };
 
   const stars = useMemo(
     () => Array.from({ length: 26 }, (_, i) => ({
@@ -101,9 +112,17 @@ export default function CantSleep() {
             “Put the thoughts down here. The night doesn't need you to solve anything.”
           </p>
 
+          {completed.length > 0 && nextTool && (
+            <p className="text-center text-[13px] mb-3" style={{ color: SOFT }}>
+              That's {completed.length} of {TOOLS.length}. Next: {nextTool.label.toLowerCase()}.
+            </p>
+          )}
+
           <div className="flex flex-col gap-2.5">
             {TOOLS.map((t) => {
               const Icon = t.icon;
+              const isDone = completed.includes(t.id);
+              const isNext = nextTool?.id === t.id && completed.length > 0;
               return (
                 <button
                   key={t.id}
@@ -111,14 +130,17 @@ export default function CantSleep() {
                   onClick={() => setTool(t.id)}
                   className="flex items-start gap-3 text-left rounded-2xl px-4 py-3.5 transition-colors"
                   style={{
-                    background: 'rgba(223,231,245,0.06)',
-                    border: '1px solid rgba(223,231,245,0.14)',
+                    background: isNext ? 'rgba(223,231,245,0.14)' : 'rgba(223,231,245,0.06)',
+                    border: `1px solid rgba(223,231,245,${isNext ? 0.34 : 0.14})`,
                     color: CREAM,
+                    opacity: isDone ? 0.55 : 1,
                   }}
                 >
                   <Icon className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.5} />
                   <span>
-                    <span className="block text-[14px]">{t.label}</span>
+                    <span className="block text-[14px]">
+                      {t.label}{isDone ? ' · done' : ''}
+                    </span>
                     <span className="block text-[12.5px]" style={{ color: SOFT }}>{t.body}</span>
                   </span>
                 </button>
@@ -147,9 +169,9 @@ export default function CantSleep() {
         </div>
       )}
 
-      {tool === 'breath' && !done && <SleepBreath onDone={() => setDone(true)} />}
-      {tool === 'dump' && !done && <BrainDump onDone={() => setDone(true)} />}
-      {tool === 'scan' && !done && <BodyScan onDone={() => setDone(true)} />}
+      {tool === 'breath' && !done && <SleepBreath onDone={() => finishTool('breath')} />}
+      {tool === 'dump' && !done && <BrainDump onDone={() => finishTool('dump')} />}
+      {tool === 'scan' && !done && <BodyScan onDone={() => finishTool('scan')} />}
 
       {done && (
         <div className="flex-1 flex flex-col items-center justify-center pt-8">

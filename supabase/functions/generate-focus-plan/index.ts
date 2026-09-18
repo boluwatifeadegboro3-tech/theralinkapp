@@ -847,7 +847,19 @@ Deno.serve(async (req) => {
       typeof notes.manageability === "string" ? `It feels ${notes.manageability}.` : null,
       typeof notes.would_help === "string" ? `What may help: ${notes.would_help}.` : null,
     ].filter((value): value is string => typeof value === "string" && value.trim().length > 0).join(" ").slice(0, 1600);
-    const concernSources: string[] = [...feelingTags, ...carrying, ...(checkInText ? [checkInText] : [])];
+    // Concerns come STRICTLY from what the person has selected or written as
+    // their focus areas. Today's check-in colours the wording (it is passed as
+    // context further down) but must never add a focus area of its own — that
+    // is what produced steps for "overwhelmed / burnt out / feeling down" when
+    // only "I'm not feeling like myself" was selected.
+    const selectedCustomAreas: string[] = (bodyCustomFocusAreas ??
+      ((profile as any)?.custom_focus_areas ?? [])) as string[];
+    const selectedAreas: string[] = [...carrying, ...selectedCustomAreas].filter(
+      (v) => typeof v === "string" && v.trim().length > 0,
+    );
+    const concernSources: string[] = selectedAreas.length > 0
+      ? selectedAreas
+      : [...feelingTags, ...(checkInText ? [checkInText] : [])];
 
 
     // Load library early so we know the category set for the classifier
@@ -961,7 +973,16 @@ Deno.serve(async (req) => {
 
     // Extract every distinct concern, rank them, then blend the plan so each
     // concern is addressed at least once before any concern gets a second slot.
-    const concerns = await extractConcerns(situationText, concernSources, triggers, allCategories, mood, stress);
+    // When the person has chosen focus areas, only those become concerns.
+    // What they wrote today still shapes tone, but adds no new focus area.
+    const concerns = await extractConcerns(
+      selectedAreas.length > 0 ? "" : situationText,
+      concernSources,
+      triggers,
+      allCategories,
+      mood,
+      stress,
+    );
     const acknowledgement = buildAcknowledgement(concerns);
 
     // One action per selected concern, most urgent first. Plans with more
