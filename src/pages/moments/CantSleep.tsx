@@ -169,9 +169,9 @@ export default function CantSleep() {
         </div>
       )}
 
-      {tool === 'breath' && !done && <SleepBreath onDone={() => setDone(true)} />}
-      {tool === 'dump' && !done && <BrainDump onDone={() => setDone(true)} />}
-      {tool === 'scan' && !done && <BodyScan onDone={() => setDone(true)} />}
+      {tool === 'breath' && !done && <SleepBreath onDone={() => finishTool('breath')} />}
+      {tool === 'dump' && !done && <BrainDump onDone={() => finishTool('dump')} />}
+      {tool === 'scan' && !done && <BodyScan onDone={() => finishTool('scan')} />}
 
       {done && (
         <div className="flex-1 flex flex-col items-center justify-center pt-8">
