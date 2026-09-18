@@ -62,3 +62,34 @@ export function readScrollFor(key: string): { win: number; main: number } | null
   const map = readScroll();
   return map[key] ?? null;
 }
+
+/* ------------------------------------------------------------------ *
+ * Screens that no longer exist (deleted entry, removed focus area,
+ * finished flow). Back skips over these and lands on the nearest
+ * screen that is still there.
+ * ------------------------------------------------------------------ */
+
+const GONE_KEY = 'tl_nav_gone';
+
+function readGone(): string[] {
+  try {
+    const v = sessionStorage.getItem(GONE_KEY);
+    return v ? (JSON.parse(v) as string[]) : [];
+  } catch { return []; }
+}
+
+/** Mark a route (pathname) as no longer reachable, so back skips it. */
+export function markRouteGone(path: string) {
+  if (!path) return;
+  try {
+    const list = readGone().filter((p) => p !== path);
+    list.push(path);
+    sessionStorage.setItem(GONE_KEY, JSON.stringify(list.slice(-30)));
+  } catch {}
+}
+
+/** True when the given pathname points at something that has been removed. */
+export function isRouteGone(path: string): boolean {
+  if (!path) return false;
+  return readGone().includes(path);
+}
