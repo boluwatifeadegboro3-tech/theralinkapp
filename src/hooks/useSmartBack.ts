@@ -22,6 +22,22 @@ export function useSmartBack(defaultFallback: string = '/dashboard') {
     }
     if (canGoBackInApp()) {
       navigate(-1);
+      // Skip over screens for things that no longer exist (deleted entry,
+      // removed focus area, finished flow) and land on the nearest one
+      // that is still there.
+      let hops = 0;
+      const skip = () => {
+        if (hops >= 5) return;
+        if (!isRouteGone(window.location.pathname)) return;
+        hops += 1;
+        if (canGoBackInApp()) {
+          navigate(-1);
+          window.setTimeout(skip, 60);
+        } else {
+          navigate(fallback ?? defaultFallback, { replace: true });
+        }
+      };
+      window.setTimeout(skip, 60);
     } else {
       navigate(fallback ?? defaultFallback, { replace: true });
     }
