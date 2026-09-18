@@ -495,13 +495,15 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
               {label}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={() => setCarryingOpen(true)}
-            className="inline-flex items-center rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11.5px] font-medium text-foreground/80"
-          >
-            View all
-          </button>
+          {carryingLabels.length > 3 && (
+            <button
+              type="button"
+              onClick={() => setCarryingOpen(true)}
+              className="inline-flex items-center rounded-full border border-border bg-muted px-2.5 py-0.5 text-[11.5px] font-medium text-foreground/80"
+            >
+              View all
+            </button>
+          )}
         </div>
       )}
 
