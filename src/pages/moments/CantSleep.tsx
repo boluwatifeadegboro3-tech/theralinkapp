@@ -33,6 +33,17 @@ export default function CantSleep() {
   const navigate = useNavigate();
   const [tool, setTool] = useState<ToolId | null>(null);
   const [done, setDone] = useState(false);
+  // "How are you feeling now?" only comes after all three things are done.
+  // Finishing one returns to the list and points at the next one.
+  const [completed, setCompleted] = useState<ToolId[]>([]);
+  const nextTool = TOOLS.find((t) => !completed.includes(t.id)) ?? null;
+
+  const finishTool = (id: ToolId) => {
+    const next = completed.includes(id) ? completed : [...completed, id];
+    setCompleted(next);
+    setTool(null);
+    if (next.length >= TOOLS.length) setDone(true);
+  };
 
   const stars = useMemo(
     () => Array.from({ length: 26 }, (_, i) => ({
