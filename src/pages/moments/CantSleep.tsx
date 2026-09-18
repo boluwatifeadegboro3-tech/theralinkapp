@@ -112,9 +112,17 @@ export default function CantSleep() {
             “Put the thoughts down here. The night doesn't need you to solve anything.”
           </p>
 
+          {completed.length > 0 && nextTool && (
+            <p className="text-center text-[13px] mb-3" style={{ color: SOFT }}>
+              That's {completed.length} of {TOOLS.length}. Next: {nextTool.label.toLowerCase()}.
+            </p>
+          )}
+
           <div className="flex flex-col gap-2.5">
             {TOOLS.map((t) => {
               const Icon = t.icon;
+              const isDone = completed.includes(t.id);
+              const isNext = nextTool?.id === t.id && completed.length > 0;
               return (
                 <button
                   key={t.id}
@@ -122,14 +130,17 @@ export default function CantSleep() {
                   onClick={() => setTool(t.id)}
                   className="flex items-start gap-3 text-left rounded-2xl px-4 py-3.5 transition-colors"
                   style={{
-                    background: 'rgba(223,231,245,0.06)',
-                    border: '1px solid rgba(223,231,245,0.14)',
+                    background: isNext ? 'rgba(223,231,245,0.14)' : 'rgba(223,231,245,0.06)',
+                    border: `1px solid rgba(223,231,245,${isNext ? 0.34 : 0.14})`,
                     color: CREAM,
+                    opacity: isDone ? 0.55 : 1,
                   }}
                 >
                   <Icon className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.5} />
                   <span>
-                    <span className="block text-[14px]">{t.label}</span>
+                    <span className="block text-[14px]">
+                      {t.label}{isDone ? ' · done' : ''}
+                    </span>
                     <span className="block text-[12.5px]" style={{ color: SOFT }}>{t.body}</span>
                   </span>
                 </button>
