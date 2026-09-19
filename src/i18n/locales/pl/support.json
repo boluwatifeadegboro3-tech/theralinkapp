@@ -1,0 +1,45 @@
+{
+  "header": {
+    "title": "Porozmawiaj z Therą",
+    "backToDashboard": "Panel"
+  },
+  "chat": {
+    "placeholder": "Napisz do Thery...",
+    "limitReachedPlaceholder": "Osiągnięto dzienny limit - przejdź na wyższy plan, aby kontynuować",
+    "send": "Wyślij",
+    "typing": "Thera pisze...",
+    "newConversation": "Nowa rozmowa",
+    "conversations": "Rozmowy",
+    "noConversations": "Nie masz jeszcze żadnych rozmów",
+    "startChat": "Rozpocznij rozmowę",
+    "welcomeTitle": "Jak mogę Ci dziś pomóc?"
+  },
+  "messages": {
+    "welcome": "Cześć! Jestem Thera i jestem tu dla Ciebie. Jak się dziś czujesz?",
+    "error": "Przepraszamy, coś poszło nie tak. Spróbuj ponownie.",
+    "limit": "Osiągnąłeś/aś swój dzienny limit wiadomości.",
+    "limitReached": "Osiągnięto dzienny limit",
+    "upgradePrompt": "Przejdź na Premium, aby rozmawiać ze mną bez ograniczeń."
+  },
+  "suggestions": {
+    "title": "Sugerowane tematy",
+    "anxiety": "Odczuwam lęk przed nadchodzącą sytuacją",
+    "moodPatterns": "Pomóż mi zrozumieć wzorce mojego nastroju",
+    "groundingTechniques": "Jakie są techniki uziemienia?",
+    "stressManagement": "Jak mogę lepiej radzić sobie ze stresem?",
+    "stress": "Stresuję się pracą",
+    "sleep": "Nie mogę dobrze spać",
+    "mood": "Mój nastrój jest ostatnio niski",
+    "relationships": "Mam problemy w relacjach"
+  },
+  "disclaimer": {
+    "title": "Zastrzeżenie dotyczące wsparcia AI",
+    "text": "Thera oferuje wspierającą rozmowę, ale nie zastępuje profesjonalnej opieki zdrowia psychicznego. Jeśli przeżywasz kryzys, skontaktuj się ze specjalistą zdrowia psychicznego lub służbami ratunkowymi."
+  },
+  "feedback": {
+    "helpful": "Czy to było pomocne?",
+    "yes": "Tak",
+    "no": "Nie",
+    "thankYou": "Dziękujemy za opinię"
+  }
+}

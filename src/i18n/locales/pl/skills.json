@@ -1,0 +1,82 @@
+{
+  "description": "Twój osobisty zestaw {{count}} umiejętności terapeutycznych. Każda umiejętność to praktyczne ćwiczenie, z którego możesz skorzystać w każdej chwili, by radzić sobie ze stresem, regulować emocje i budować odporność psychiczną. Dotknij dowolnej umiejętności, by dowiedzieć się więcej i zacząć ćwiczyć.",
+  "header": {
+    "title": "Twoja biblioteka umiejętności",
+    "backToDashboard": "Panel"
+  },
+  "search": {
+    "placeholder": "Szukaj po nazwie umiejętności, kategorii lub temacie, w którym potrzebujesz pomocy...",
+    "noResults": "Nie znaleźliśmy umiejętności pasujących do Twojego wyszukiwania. Spróbuj innego słowa kluczowego lub przeglądaj kategorie powyżej.",
+    "clearSearch": "Wyczyść wyszukiwanie"
+  },
+  "list": {
+    "allSkills": "Wszystkie umiejętności",
+    "favorites": "Ulubione",
+    "practiced": "Ostatnio ćwiczone",
+    "recommended": "Polecane"
+  },
+  "card": {
+    "practice": "Zacznij ćwiczyć",
+    "duration": "{{minutes}} min",
+    "practiced": "Ćwiczyłeś/aś to {{count}} razy",
+    "lastPracticed": "Ostatnio ćwiczone {{date}}",
+    "confidence": "Pewność: {{level}}/5"
+  },
+  "practice": {
+    "start": "Rozpocznij ćwiczenie",
+    "pause": "Wstrzymaj",
+    "resume": "Wznów",
+    "complete": "Zakończ",
+    "skip": "Pomiń",
+    "instructions": "Instrukcje krok po kroku",
+    "listenAloud": "Odsłuchaj na głos",
+    "stopAudio": "Zatrzymaj dźwięk",
+    "beginPractice": "Jestem gotowy/a. Zaczynam ćwiczenie",
+    "quickReference": "Przewodnik krok po kroku (podążaj za nim)",
+    "donePracticing": "Skończyłem/am. Zakończ ćwiczenie",
+    "niceWork": "Świetna robota, ukończyłeś/aś swoje ćwiczenie!",
+    "practicedFor": "Poświęciłeś/aś na tę umiejętność {{time}}. każda chwila liczy się w budowaniu odporności psychicznej.",
+    "confidenceQuestion": "W skali od 1 do 5, jak bardzo jesteś pewny/a, że użyjesz tej umiejętności samodzielnie następnym razem?",
+    "reflectionsQuestion": "Poświęć chwilę na refleksję. co zauważyłeś/aś podczas tego ćwiczenia?",
+    "reflectionsPlaceholder": "Na przykład: Jak czuło się Twoje ciało? Pojawiły się jakieś myśli? Czy coś było zaskakujące lub trudne?",
+    "logPractice": "Zapisz to ćwiczenie",
+    "introHint": "Przeczytaj poniższe instrukcje, a następnie dotknij Zacznij, gdy będziesz gotowy/a. Nie ma pośpiechu. rób to we własnym tempie.",
+    "timerHint": "Stoper służy tylko do śledzenia czasu. poświęć tyle czasu, ile potrzebujesz. Możesz wstrzymać w każdej chwili."
+  },
+  "confidence": {
+    "title": "Jak bardzo jesteś pewny/a siebie?",
+    "notConfident": "Niepewny/a",
+    "somewhat": "Częściowo pewny/a",
+    "confident": "Pewny/a",
+    "veryConfident": "Bardzo pewny/a"
+  },
+  "streak": {
+    "title": "Seria ćwiczeń",
+    "days": "{{count}} dni",
+    "day": "dni z rzędu",
+    "keepGoing": "Idzie Ci świetnie. utrzymaj swoją serię!",
+    "startStreak": "Poćwicz umiejętność dziś, by rozpocząć swoją serię!"
+  },
+  "categories": {
+    "breathing": "Oddychanie",
+    "grounding": "Uziemienie",
+    "mindfulness": "Uważność",
+    "relaxation": "Relaksacja",
+    "cognitive": "Poznawcze",
+    "emotional": "Regulacja emocji",
+    "behavioral": "Behawioralne",
+    "social": "Społeczne",
+    "all": "Wszystkie kategorie",
+    "description": "Filtruj umiejętności według kategorii, by znaleźć to, co działa najlepiej dla Twoich obecnych potrzeb"
+  },
+  "difficulty": {
+    "beginner": "Początkujący",
+    "intermediate": "Średnio zaawansowany",
+    "advanced": "Zaawansowany"
+  },
+  "daily": {
+    "title": "Dzisiejsza sugerowana umiejętność",
+    "basedOn": "Na podstawie Twoich ostatnich check-inów",
+    "tryThis": "Wypróbuj to"
+  }
+}

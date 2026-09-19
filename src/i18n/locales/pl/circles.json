@@ -1,0 +1,69 @@
+{
+  "header": {
+    "title": "Kręgi wsparcia rówieśniczego",
+    "backToDashboard": "Panel"
+  },
+  "list": {
+    "myCircles": "Moje kręgi",
+    "availableCircles": "Dostępne kręgi",
+    "noCircles": "Brak dostępnych kręgów",
+    "joinWaitlist": "Dołącz do listy oczekujących"
+  },
+  "card": {
+    "members": "{{count}} członków",
+    "maxSize": "Maks. {{count}}",
+    "spotsLeft": "Pozostało miejsc: {{count}}",
+    "full": "Komplet",
+    "join": "Dołącz do kręgu",
+    "leave": "Opuść krąg",
+    "joined": "Dołączono",
+    "waitlisted": "Na liście oczekujących",
+    "nextSession": "Następna sesja",
+    "schedule": "Harmonogram"
+  },
+  "session": {
+    "notes": "Notatki z sesji",
+    "keyTakeaways": "Kluczowe wnioski",
+    "actionItems": "Zadania do wykonania",
+    "saveNotes": "Zapisz notatki",
+    "noNotes": "Brak notatek"
+  },
+  "agenda": {
+    "title": "Agenda sesji",
+    "objective": "Cel",
+    "steps": "Kroki dyskusji",
+    "exercise": "Ćwiczenie prowadzone"
+  },
+  "rules": {
+    "title": "Zasady społeczności",
+    "respectful": "Bądź uważny/a i wspierający/a",
+    "confidential": "Zachowaj poufność dyskusji",
+    "noAdvice": "Dziel się doświadczeniami, nie radami",
+    "safeSpace": "To jest bezpieczna przestrzeń"
+  },
+  "waitlist": {
+    "invited": "Zostałeś/aś zaproszony/a!",
+    "spotAvailable": "Jest wolne miejsce",
+    "acceptInvite": "Zaakceptuj zaproszenie",
+    "declineInvite": "Odrzuć",
+    "expiresIn": "Wygasa za {{hours}} godz."
+  },
+  "topics": {
+    "anxiety": "Lęk",
+    "depression": "Depresja",
+    "burnout": "Wypalenie",
+    "relationships": "Relacje",
+    "self-worth": "Poczucie własnej wartości",
+    "overthinking": "Nadmierne rozmyślanie",
+    "general": "Wsparcie ogólne"
+  },
+  "days": {
+    "sunday": "Niedziela",
+    "monday": "Poniedziałek",
+    "tuesday": "Wtorek",
+    "wednesday": "Środa",
+    "thursday": "Czwartek",
+    "friday": "Piątek",
+    "saturday": "Sobota"
+  }
+}

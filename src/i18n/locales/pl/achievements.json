@@ -1,0 +1,49 @@
+{
+  "title": "Osiągnięcia",
+  "subtitle": "Śledź swoje postępy i zdobywaj odznaki",
+  "unlocked": "Odblokowano!",
+  "locked": "Zablokowane",
+  "unlockedAt": "Odblokowano {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Odblokowano osiągnięcie!",
+    "congratulations": "Gratulacje!",
+    "youEarned": "Zdobyłeś/aś odznakę",
+    "badge": "odznaka",
+    "continue": "Kontynuuj"
+  },
+  "categories": {
+    "checkins": "Check-iny",
+    "tracks": "Ścieżki",
+    "circles": "Kręgi",
+    "skills": "Umiejętności",
+    "streaks": "Serie",
+    "special": "Specjalne"
+  },
+  "badges": {
+    "first_checkin": "Pierwszy check-in",
+    "checkin_streak_7": "Wojownik tygodnia",
+    "checkin_streak_30": "Mistrz miesiąca",
+    "morning_checkin": "Ranny ptaszek",
+    "evening_checkin": "Nocny marek",
+    "first_track": "Rozpoczęta ścieżka",
+    "track_complete": "Ukończona ścieżka",
+    "all_tracks": "Mistrz ścieżek",
+    "first_circle": "Dołączenie do kręgu",
+    "skill_master": "Mistrz umiejętności",
+    "first_skill": "Pierwsza praktyka"
+  },
+  "descriptions": {
+    "first_checkin": "Uzupełnij swój pierwszy dzienny check-in",
+    "checkin_streak_7": "Rób check-in przez 7 dni z rzędu",
+    "checkin_streak_30": "Rób check-in przez 30 dni z rzędu",
+    "morning_checkin": "Zrób check-in przed 9:00",
+    "evening_checkin": "Zrób check-in po 20:00",
+    "first_track": "Rozpocznij swoją pierwszą ścieżkę prowadzoną",
+    "track_complete": "Ukończ ścieżkę prowadzoną",
+    "all_tracks": "Ukończ wszystkie ścieżki prowadzone",
+    "first_circle": "Dołącz do swojego pierwszego kręgu wsparcia",
+    "skill_master": "Poćwicz 10 różnych umiejętności",
+    "first_skill": "Poćwicz swoją pierwszą umiejętność"
+  }
+}

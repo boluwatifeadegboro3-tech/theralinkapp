@@ -30,6 +30,10 @@ const lazyLocaleLoaders: Record<string, () => Promise<{ default: any }>> = {
   it: () => import('./resources/it'),
   nl: () => import('./resources/nl'),
   id: () => import('./resources/id'),
+  vi: () => import('./resources/vi'),
+  th: () => import('./resources/th'),
+  pl: () => import('./resources/pl'),
+  uk: () => import('./resources/uk'),
 };
 
 const loadedLocales = new Set<string>(['en']);

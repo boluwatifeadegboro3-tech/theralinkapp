@@ -1,0 +1,54 @@
+{
+  "title": "Oceny kliniczne",
+  "subtitle": "Badania przesiewowe zdrowia psychicznego oparte na dowodach",
+  "backToDashboard": "Panel",
+  "types": {
+    "phq9": "PHQ-9 Depresja",
+    "gad7": "GAD-7 Lęk",
+    "burnout": "Ocena wypalenia"
+  },
+  "start": "Rozpocznij ocenę",
+  "continue": "Kontynuuj ocenę",
+  "retake": "Powtórz ocenę",
+  "lastTaken": "Ostatnio wykonano {{date}}",
+  "questions": {
+    "instructions": "Jak często w ciągu ostatnich 2 tygodni dokuczało Ci którekolwiek z poniższych?",
+    "previous": "Poprzednie",
+    "next": "Dalej",
+    "submit": "Wyślij",
+    "questionOf": "Pytanie {{current}} z {{total}}"
+  },
+  "options": {
+    "notAtAll": "Wcale",
+    "severalDays": "Kilka dni",
+    "moreThanHalf": "Więcej niż połowę dni",
+    "nearlyEveryDay": "Niemal codziennie"
+  },
+  "results": {
+    "title": "Twoje wyniki",
+    "score": "Wynik",
+    "severity": "Poziom nasilenia",
+    "minimal": "Minimalny",
+    "mild": "Łagodny",
+    "moderate": "Umiarkowany",
+    "moderatelySevere": "Umiarkowanie ciężki",
+    "severe": "Ciężki",
+    "recommendations": "Rekomendacje",
+    "history": "Historia ocen",
+    "trends": "Trend w czasie",
+    "improvement": "Poprawa",
+    "decline": "Pogorszenie",
+    "noChange": "Bez zmian"
+  },
+  "reminder": {
+    "title": "Przypomnienie o ocenie",
+    "message": "Minęło {{days}} dni od Twojej ostatniej oceny",
+    "takeNow": "Zrób teraz",
+    "later": "Przypomnij później",
+    "disable": "Wyłącz przypomnienia"
+  },
+  "disclaimer": {
+    "title": "Ważna informacja",
+    "text": "Te oceny służą wyłącznie do badań przesiewowych i nie stanowią diagnozy medycznej. Skonsultuj się z pracownikiem służby zdrowia w celu prawidłowej oceny."
+  }
+}

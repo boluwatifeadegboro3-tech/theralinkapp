@@ -1,0 +1,283 @@
+{
+  "nav": {
+    "home": "Trang chủ",
+    "dashboard": "Bảng điều khiển",
+    "tracks": "Lộ trình",
+    "circles": "Vòng tròn",
+    "skills": "Kỹ năng",
+    "getHelp": "Nhận trợ giúp",
+    "profile": "Hồ sơ",
+    "logout": "Đăng xuất",
+    "login": "Đăng nhập",
+    "signup": "Đăng ký",
+    "findTherapist": "Tìm nhà trị liệu",
+    "therapistPortal": "Cổng nhà trị liệu",
+    "moderation": "Kiểm duyệt",
+    "admin": "Quản trị",
+    "enterprise": "Doanh nghiệp",
+    "checkIn": "Điểm danh",
+    "clients": "Khách hàng",
+    "org": "Tổ chức",
+    "moderate": "Kiểm duyệt",
+    "back": "Quay lại",
+    "crisis": "Khủng hoảng",
+    "resources": "Tài nguyên",
+    "console": "Bảng điều khiển",
+    "applyTherapist": "Đăng ký làm nhà trị liệu",
+    "growth": "Tiến trình của tôi",
+    "reflections": "Chiêm nghiệm",
+    "progress": "Tiến trình",
+    "history": "Lịch sử"
+  },
+  "myTherapist": {
+    "title": "Nhà trị liệu của tôi",
+    "connected": "Đã kết nối",
+    "invitePending": "Lời mời đang chờ",
+    "connectionRequest": "Yêu cầu kết nối từ nhà trị liệu",
+    "wantsToConnect": "{{name}} muốn kết nối với bạn",
+    "aTherapist": "Một nhà trị liệu",
+    "accept": "Chấp nhận",
+    "decline": "Từ chối",
+    "acceptInvite": "Chấp nhận lời mời",
+    "connectionAccepted": "Đã chấp nhận kết nối với nhà trị liệu!",
+    "inviteDeclined": "Đã từ chối lời mời",
+    "inviteReceived": "Đã nhận lời mời từ nhà trị liệu",
+    "inviteDesc": "{{name}} đã mời bạn kết nối. Chấp nhận để bắt đầu hành trình trị liệu của bạn.",
+    "viewDashboard": "Xem bảng điều khiển nhà trị liệu",
+    "messageBtn": "Nhắn tin cho nhà trị liệu",
+    "exercises": "Bài tập của tôi",
+    "sessions": "Buổi trị liệu",
+    "noExercises": "Chưa có bài tập nào được giao",
+    "noSessions": "Chưa có buổi video nào được lên lịch",
+    "backToDashboard": "Quay lại bảng điều khiển",
+    "noConnection": "Chưa kết nối với nhà trị liệu",
+    "noConnectionDesc": "Bạn chưa có kết nối nào với nhà trị liệu. Hãy chấp nhận lời mời từ bảng điều khiển của bạn.",
+    "defaultName": "Nhà trị liệu của bạn",
+    "connectedSince": "Đã kết nối từ {{date}}",
+    "dueDate": "Hạn {{date}}",
+    "statusCompleted": "Đã hoàn thành",
+    "statusInProgress": "Đang thực hiện",
+    "statusPending": "Đang chờ"
+  },
+  "actions": {
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "continue": "Tiếp tục",
+    "back": "Quay lại",
+    "next": "Tiếp theo",
+    "submit": "Gửi",
+    "close": "Đóng",
+    "edit": "Chỉnh sửa",
+    "delete": "Xóa",
+    "loading": "Đang tải...",
+    "tryAgain": "Thử lại"
+  },
+  "errors": {
+    "generic": "Đã có lỗi xảy ra",
+    "networkError": "Lỗi mạng. Vui lòng kiểm tra kết nối của bạn.",
+    "unauthorized": "Bạn không có quyền thực hiện hành động này."
+  },
+  "time": {
+    "today": "Hôm nay",
+    "yesterday": "Hôm qua",
+    "daysAgo": "{{count}} ngày trước",
+    "weeksAgo": "{{count}} tuần trước",
+    "monthsAgo": "{{count}} tháng trước"
+  },
+  "disclaimer": {
+    "title": "Lưu ý quan trọng",
+    "text": "Theralink không thay thế cho điều trị sức khỏe tâm thần chuyên nghiệp. Nếu bạn đang gặp khủng hoảng, vui lòng tìm kiếm trợ giúp ngay lập tức."
+  },
+  "footer": {
+    "brandTagline": "Đồng hành giữa các buổi trị liệu",
+    "colClients": "Dành cho khách hàng",
+    "colTherapists": "Dành cho nhà trị liệu",
+    "colLegal": "Pháp lý",
+    "linkHowItWorks": "Cách hoạt động",
+    "linkPrivacy": "Quyền riêng tư",
+    "linkGetStarted": "Bắt đầu",
+    "linkTherapistPage": "Trang nhà trị liệu",
+    "linkEarlyAccess": "Truy cập sớm",
+    "linkPrivacyPolicy": "Chính sách quyền riêng tư",
+    "linkTerms": "Điều khoản sử dụng",
+    "linkGdpr": "Tuyên bố GDPR",
+    "builtFor": "Được xây dựng cho nhà trị liệu và khách hàng của họ · Vương quốc Anh",
+    "badgeGdpr": "GDPR",
+    "badgeUk": "UK"
+  },
+  "questionnaire": {
+    "somethingElse": "Điều gì khác...",
+    "tellUsMore": "Hãy chia sẻ thêm...",
+    "selectAllThatApply": "Chọn tất cả những gì phù hợp",
+    "continueToSignUp": "Tiếp tục đăng ký",
+    "applyAsTherapist": "Đăng ký làm nhà trị liệu",
+    "continue": "Tiếp tục",
+    "skip": "Bỏ qua",
+    "stepOf": "{{current}}/{{total}}",
+    "professionalPath": "🌿 Bạn đang đi theo lộ trình chuyên môn. Chúng tôi sẽ thiết lập tài khoản của bạn như một nhà trị liệu",
+    "alreadyHaveAccount": "Đã có tài khoản? Đăng nhập",
+    "charCount": "{{current}}/{{max}}"
+  },
+  "aria": {
+    "sendFeedback": "Gửi phản hồi",
+    "dismissInstallPrompt": "Đóng lời nhắc cài đặt",
+    "mainNavigation": "Điều hướng chính",
+    "circleActions": "Hành động vòng tròn",
+    "reportCircle": "Báo cáo vấn đề với vòng tròn này",
+    "theralinkHome": "Trang chủ Theralink",
+    "userActions": "Hành động người dùng",
+    "settings": "Cài đặt",
+    "dashboardInsights": "Thông tin chi tiết bảng điều khiển",
+    "dismiss": "Đóng",
+    "dismissBanner": "Đóng biểu ngữ",
+    "notificationList": "Danh sách thông báo",
+    "toggleMenu": "Bật/tắt menu",
+    "featureInfo": "Thông tin tính năng",
+    "toggleSidebar": "Bật/tắt thanh bên",
+    "pagination": "phân trang",
+    "previousPage": "Đến trang trước",
+    "nextPage": "Đến trang sau",
+    "breadcrumb": "đường dẫn điều hướng"
+  },
+  "seo": {
+    "landing": {
+      "title": "Theralink - hệ điều hành cho trị liệu tâm lý hiện đại",
+      "description": "Một nơi trú ẩn riêng tư cho cá nhân và một hệ thống quản lý khách hàng hiệu suất cao cho nhà trị liệu, hợp nhất trong một nền tảng mạnh mẽ."
+    },
+    "auth": {
+      "title": "Đăng nhập hoặc tạo tài khoản",
+      "description": "Đăng nhập vào tài khoản Theralink của bạn hoặc tạo tài khoản mới để bắt đầu hành trình hướng tới sự điều hòa cảm xúc và sự minh mẫn tinh thần."
+    },
+    "dashboard": {
+      "title": "Bảng điều khiển của bạn",
+      "description": "Theo dõi tiến trình, truy cập các lộ trình hướng dẫn và quản lý hành trình sức khỏe tinh thần của bạn với các gợi ý cá nhân hóa."
+    },
+    "checkIn": {
+      "title": "Điểm danh hằng ngày",
+      "description": "Dành 60 giây để nhìn lại cảm giác của bạn. Theo dõi tâm trạng, mức độ căng thẳng và xây dựng sự tự nhận thức theo thời gian."
+    },
+    "tracks": {
+      "title": "Lộ trình hướng dẫn",
+      "description": "Khám phá 12 lộ trình tự trợ giúp có cấu trúc về lo âu, trầm cảm, kiệt sức, các mối quan hệ và điều hòa cảm xúc."
+    },
+    "circles": {
+      "title": "Vòng tròn hỗ trợ đồng đẳng",
+      "description": "Tham gia các nhóm hỗ trợ đồng đẳng được kiểm duyệt để kết nối với những người có hành trình tương tự. An toàn, có cấu trúc và đầy hỗ trợ."
+    },
+    "skillLibrary": {
+      "title": "Thư viện kỹ năng",
+      "description": "Duyệt và luyện tập các kỹ năng ứng phó về hơi thở, giữ vững tinh thần, điều hòa cảm xúc và tái cấu trúc nhận thức."
+    },
+    "getHelp": {
+      "title": "Nhận trợ giúp ngay",
+      "description": "Truy cập các nguồn hỗ trợ khủng hoảng, liên hệ khẩn cấp và các kỹ thuật giữ vững tinh thần ngay khi bạn cần."
+    },
+    "emergencyCalm": {
+      "title": "Bình tĩnh khẩn cấp",
+      "description": "Các bài tập thở, giữ vững tinh thần và quét cơ thể có hướng dẫn giúp bạn điều hòa trong những khoảnh khắc căng thẳng."
+    },
+    "supportChat": {
+      "title": "Trò chuyện hỗ trợ AI",
+      "description": "Chia sẻ những điều đang trăn trở cùng người bạn đồng hành AI của chúng tôi. Nhận hướng dẫn và chiến lược ứng phó phù hợp với bạn."
+    },
+    "profile": {
+      "title": "Hồ sơ & Cài đặt của bạn",
+      "description": "Quản lý cài đặt tài khoản, tùy chọn, mục tiêu và các lựa chọn về quyền riêng tư."
+    },
+    "questionnaire": {
+      "title": "Để chúng tôi hiểu bạn hơn",
+      "description": "Trả lời một vài câu hỏi để giúp chúng tôi cá nhân hóa trải nghiệm Theralink của bạn."
+    },
+    "onboarding": {
+      "title": "Chào mừng đến với Theralink",
+      "description": "Hoàn tất thiết lập để bắt đầu hành trình sức khỏe tinh thần được cá nhân hóa của bạn."
+    },
+    "journal": {
+      "title": "Nhật ký của bạn",
+      "description": "Nhìn lại hành trình của bạn qua các ghi chú cá nhân, lịch sử theo dõi tâm trạng và những nhận thức theo thời gian."
+    },
+    "reflections": {
+      "title": "Chiêm nghiệm của tôi",
+      "description": "Xem và viết những chiêm nghiệm cá nhân từ các lần điểm danh hằng ngày của bạn. Một không gian cho sự tự nhận thức và trưởng thành."
+    },
+    "activity": {
+      "title": "Hoạt động & Chuỗi ngày liên tục",
+      "description": "Xem toàn bộ lịch sử hoạt động và theo dõi chuỗi ngày liên tục của bạn qua các lần điểm danh, kỹ năng, chiêm nghiệm và hơn thế nữa."
+    },
+    "notFound": {
+      "title": "Không tìm thấy trang",
+      "description": "Trang bạn đang tìm không tồn tại. Quay lại trang chủ để tiếp tục."
+    },
+    "dpa": {
+      "title": "Thỏa thuận xử lý dữ liệu",
+      "description": "Cách Theralink xử lý dữ liệu cá nhân thay mặt cho nhà trị liệu, tuân thủ GDPR của Vương quốc Anh và Đạo luật Bảo vệ Dữ liệu 2018."
+    },
+    "safeguarding": {
+      "title": "Chính sách bảo vệ người dùng",
+      "description": "Cách tiếp cận của Theralink trong việc bảo vệ người dùng có nguy cơ gặp nguy hiểm, bao gồm phát hiện khủng hoảng, quy trình xử lý và nghĩa vụ chăm sóc."
+    },
+    "therapistAgreement": {
+      "title": "Thỏa thuận nhà trị liệu",
+      "description": "Các điều khoản chi phối mối quan hệ chuyên môn giữa nhà trị liệu và nền tảng Theralink."
+    },
+    "acceptableUse": {
+      "title": "Chính sách sử dụng chấp nhận được",
+      "description": "Quy tắc và kỳ vọng của nền tảng dành cho tất cả người dùng Theralink, bao gồm các hành vi bị cấm và việc thực thi."
+    },
+    "progress": {
+      "title": "Tiến trình & Thông tin chi tiết",
+      "description": "Xem xu hướng tâm trạng, mức độ đều đặn khi điểm danh và những thông tin chi tiết được cá nhân hóa từ các chiêm nghiệm hằng ngày. Tiến trình sức khỏe riêng tư của bạn theo thời gian."
+    }
+  },
+  "questionnaireQuestions": {
+    "intent": {
+      "question": "Điều gì mô tả đúng nhất về bạn?",
+      "therapist": "Tôi là nhà trị liệu hoặc bác sĩ lâm sàng",
+      "counsellor": "Tôi là chuyên viên tư vấn hoặc nhà tâm lý học",
+      "coach": "Tôi là huấn luyện viên hoặc chuyên gia sức khỏe",
+      "client": "Tôi là khách hàng đang tìm kiếm sự hỗ trợ",
+      "organisation": "Tôi đại diện cho một phòng khám hoặc tổ chức",
+      "exploring": "Chỉ đang tìm hiểu về Theralink"
+    },
+    "clientGoals": {
+      "question": "Điều gì đưa bạn đến với Theralink?",
+      "anxiety": "Lo âu & lo lắng",
+      "stress": "Căng thẳng & kiệt sức",
+      "depression": "Tâm trạng thấp hoặc trầm cảm",
+      "relationships": "Thách thức trong các mối quan hệ",
+      "self_worth": "Giá trị bản thân & sự tự tin",
+      "trauma": "Sang chấn & những sự kiện đã qua",
+      "life_change": "Chuyển giao & thay đổi trong cuộc sống",
+      "general": "Sức khỏe tinh thần nói chung"
+    },
+    "clientPreference": {
+      "question": "Bạn đang tìm kiếm loại hỗ trợ nào?",
+      "therapist": "Làm việc với nhà trị liệu hoặc chuyên viên tư vấn",
+      "self_guided": "Công cụ & bài tập tự hướng dẫn",
+      "peer_support": "Hỗ trợ đồng đẳng & vòng tròn nhóm",
+      "ai_companion": "Điểm danh & trò chuyện hỗ trợ bằng AI",
+      "not_sure": "Chưa chắc chắn. Tôi đang tìm hiểu"
+    },
+    "therapistGoals": {
+      "question": "Bạn hy vọng Theralink sẽ giúp gì cho bạn?",
+      "client_engagement": "Cải thiện sự gắn kết và kết quả của khách hàng",
+      "session_prep": "Chuẩn bị buổi trị liệu và ghi chú nhanh hơn",
+      "emotional_support": "Cung cấp công cụ điều hòa cảm xúc cho khách hàng",
+      "between_sessions": "Hỗ trợ khách hàng giữa các buổi trị liệu",
+      "group_work": "Điều hành trị liệu nhóm hoặc vòng tròn",
+      "marketplace": "Tiếp cận khách hàng mới qua chợ dịch vụ"
+    },
+    "therapistPreference": {
+      "question": "Bạn chủ yếu làm việc theo hình thức nào?",
+      "solo": "Hành nghề tư nhân độc lập",
+      "clinic": "Phòng khám hoặc nhóm hành nghề",
+      "organisation": "Tổ chức hoặc chăm sóc sức khỏe nhân viên",
+      "remote": "Hoàn toàn từ xa / khám chữa bệnh trực tuyến"
+    },
+    "context": {
+      "question": "Có điều gì bạn muốn chúng tôi biết trước khi bắt đầu không?",
+      "placeholder": "Không bắt buộc. Chia sẻ bất cứ điều gì giúp chúng tôi cá nhân hóa trải nghiệm của bạn.",
+      "therapistPlaceholder": "Không bắt buộc. Hãy cho chúng tôi biết về hoạt động hành nghề, đối tượng khách hàng hoặc mục tiêu của bạn."
+    }
+  }
+}

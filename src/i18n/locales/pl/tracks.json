@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "Ścieżki prowadzone",
+    "backToDashboard": "Panel"
+  },
+  "list": {
+    "recommended": "Polecane dla Ciebie",
+    "allTracks": "Wszystkie ścieżki",
+    "progress": "Ukończono {{percent}}%",
+    "modules": "{{count}} modułów",
+    "estimatedTime": "{{minutes}} min"
+  },
+  "module": {
+    "complete": "Ukończ moduł",
+    "markComplete": "Oznacz jako ukończone",
+    "next": "Następny moduł",
+    "previous": "Poprzedni",
+    "practice": "Ćwicz teraz",
+    "exercise": "Ćwiczenie",
+    "content": "Treść",
+    "bookmark": "Dodaj do zakładek",
+    "bookmarked": "W zakładkach",
+    "silentMode": "Tryb cichy",
+    "lowEnergy": "Opcja dla niskiej energii",
+    "minimumAction": "Minimalne wykonalne działanie"
+  },
+  "premium": {
+    "locked": "Treść Premium",
+    "upgrade": "Przejdź na wyższy plan, aby uzyskać dostęp",
+    "unlockAll": "Odblokuj wszystkie ścieżki"
+  },
+  "completion": {
+    "congratulations": "Gratulacje!",
+    "trackComplete": "Ukończyłeś/aś tę ścieżkę",
+    "nextSteps": "Co dalej?",
+    "exploreMore": "Odkryj więcej ścieżek",
+    "returnToDashboard": "Wróć do panelu"
+  },
+  "intro": {
+    "startTrack": "Rozpocznij ścieżkę",
+    "continueTrack": "Kontynuuj ścieżkę",
+    "about": "O tej ścieżce",
+    "whatYouWillLearn": "Czego się nauczysz",
+    "duration": "Czas trwania",
+    "difficulty": "Poziom trudności"
+  },
+  "feedback": {
+    "howWasIt": "Jak podobał Ci się ten moduł?",
+    "helpful": "Pomocny",
+    "notHelpful": "Niepomocny",
+    "neutral": "Neutralny",
+    "thankYou": "Dziękujemy za opinię!"
+  },
+  "pacing": {
+    "adaptive": "Tempo dostosowane",
+    "adjustedForYou": "Dostosowane do Twojego poziomu energii",
+    "capacity": "Aktualna wydolność"
+  },
+  "names": {
+    "managing-anxiety": "Radzenie sobie z lękiem",
+    "overcoming-depression": "Pokonywanie depresji",
+    "building-self-worth": "Budowanie poczucia własnej wartości",
+    "healing-relationships": "Naprawianie relacji",
+    "beating-burnout": "Pokonywanie wypalenia",
+    "stopping-overthinking": "Koniec z nadmiernym rozmyślaniem"
+  }
+}
