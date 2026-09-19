@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -15,6 +15,7 @@ const CYCLE_SECS = PHASES.reduce((s, p) => s + p.secs, 0); // 19s
 export default function Spiralling() {
   usePageMeta({ title: 'A moment to slow down. Theralink', description: '' });
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [phaseIdx, setPhaseIdx] = useState(0);
   const [count, setCount] = useState<number>(PHASES[0].secs);
   const [round, setRound] = useState(1);
@@ -40,6 +41,13 @@ export default function Spiralling() {
   useEffect(() => {
     doneRef.current = done;
   }, [done]);
+
+  // Returning here from a feature this moment sent the user to (e.g. the
+  // cold reset tool) — skip straight back to "how are you now" instead of
+  // restarting the breathing pacer.
+  useEffect(() => {
+    if (searchParams.get('reflect') === '1') setDone(true);
+  }, [searchParams]);
 
   useEffect(() => {
     const raf1 = requestAnimationFrame(() => setAnimateIn(true));
