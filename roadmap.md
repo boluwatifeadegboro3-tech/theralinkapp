@@ -12,3 +12,9 @@
 - [x] Fold therapist account security by default
 - [x] Keep Today’s Focus stable after opening and returning from an activity
 - [x] Validate the updated landing, tour, settings, memory, and dashboard flows
+- [x] Carrying list saves and closes immediately
+- [x] History reads as questions asked with answers and steps
+- [x] Today's Focus: View all only past three, steps per selected area, no self-refresh
+- [x] Full "View more steps" page grouped by focus area
+- [x] Right Now sequences all activities before asking how it felt
+- [x] Smart back skips deleted screens
