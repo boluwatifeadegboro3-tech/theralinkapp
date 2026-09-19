@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Circle, ArrowRight, Play } from 'lucide-react';
+import { CheckCircle2, Circle, ArrowRight, Play, ChevronDown } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
@@ -65,14 +65,29 @@ const PATTERN_DOT: Record<PatternItem['signal'], string> = {
 };
 
 function PatternCard({ item }: { item: PatternItem }) {
+  const [expanded, setExpanded] = useState(false);
+  const canExpand = item.occurredOn.length > 0;
+
   return (
     <div className="rounded-lg border border-border bg-card p-4">
-      <div className="flex items-center gap-2.5">
+      <button
+        type="button"
+        onClick={() => canExpand && setExpanded((value) => !value)}
+        aria-expanded={canExpand ? expanded : undefined}
+        className={`flex w-full items-center gap-2.5 text-left ${canExpand ? 'cursor-pointer' : 'cursor-default'}`}
+      >
         <span className={`h-2 w-2 shrink-0 rounded-full ${PATTERN_DOT[item.signal]}`} />
         <p className="flex-1 font-medium capitalize">{item.label}</p>
         <span className="shrink-0 text-xs text-muted-foreground">{item.count} times</span>
-      </div>
+        {canExpand && <ChevronDown className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />}
+      </button>
       <p className="mt-2 text-xs leading-5 text-muted-foreground">{item.why}</p>
+      {expanded && canExpand && (
+        <div className="mt-3 border-t border-border pt-3">
+          <p className="text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">Mentioned on</p>
+          <p className="mt-1.5 text-xs leading-5 text-foreground">{item.occurredOn.join(' · ')}</p>
+        </div>
+      )}
     </div>
   );
 }
@@ -116,7 +131,7 @@ export default function Growth() {
         <section>
           <SectionHeading number="02" title="Patterns" subtitle="What keeps coming up when you check in — including what tends to come right before a harder day." />
           {data.patterns.length ? <>
-            <div className="mt-5 space-y-2.5">{data.patterns.map((item) => <PatternCard key={item.label} item={item} />)}</div>
+            <div className="mt-5 space-y-3">{data.patterns.map((item) => <PatternCard key={item.label} item={item} />)}</div>
             <div className="mt-4 flex flex-wrap gap-4 text-[11px] text-muted-foreground">
               <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-amber-500" />Worth noticing</span>
               <span><i className="mr-1.5 inline-block h-2 w-2 rounded-full bg-primary" />Recurring</span>

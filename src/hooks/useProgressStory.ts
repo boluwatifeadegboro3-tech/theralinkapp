@@ -4,12 +4,13 @@ import { useAuth } from '@/lib/auth';
 import { flattenItemIds } from '@/lib/lifeExperiences';
 import { historyEntryKind, HISTORY_KIND_LABEL, type HistoryEntryKind } from '@/lib/historyEntry';
 import { formatFeelingTag } from '@/lib/checkin/tagLabels';
+import { format } from '@/lib/dateFormat';
 
 export type StoryRange = '7d' | '30d' | '90d' | '1y';
 export const STORY_RANGE_DAYS: Record<StoryRange, number> = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 };
 export interface DayPoint { date: string; value: number | null; entries: number; state: 'steady' | 'mixed' | 'hard' | 'activity' | 'empty' }
 export interface ChangeItem { key: string; label: string; sentence: string; direction: 'up' | 'down' | 'flat'; good: boolean }
-export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern'; when: string | null; signal: 'notice' | 'steady' | 'early'; why: string }
+export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern'; when: string | null; signal: 'notice' | 'steady' | 'early'; why: string; occurredOn: string[] }
 export interface HelpItem { label: string; occurrences: number; status: 'helped before' | 'worth trying again' | 'not enough evidence yet'; sentence: string; href: string | null }
 export interface JourneyItem { id: string; date: string; kind: HistoryEntryKind | 'action'; label: string; detail: string; href: string | null }
 export interface ProgressStory {
@@ -125,6 +126,7 @@ export function useProgressStory(range: StoryRange) {
       // or a high-stress one (stress >= 8) — the signal that turns "this
       // keeps coming up" into "this tends to come before things get harder."
       const correlation = new Map<string, { withMoodData: number; hardDay: number; highStress: number }>();
+      const occurrences = new Map<string, string[]>();
       const bandOf = (iso: unknown) => {
         const hour = typeof iso === 'string' ? new Date(iso).getHours() : NaN;
         if (Number.isNaN(hour)) return null;
@@ -135,13 +137,24 @@ export function useProgressStory(range: StoryRange) {
       };
       const bump = (raw: unknown, at?: unknown, mood?: number | null, stress?: number | null) => {
         const value = readable(raw);
-        if (!value || value.length > 50 || value === 'evening ritual') return;
+        // A pattern tag should read like a tag, not a sentence — this is
+        // what keeps an AI-extracted concern like "My relationship with my
+        // girlfriend" (from additional_notes.concerns, a free-text summary,
+        // not a controlled vocabulary) out of a list meant to be scannable
+        // at a glance.
+        const wordCount = value.split(/\s+/).filter(Boolean).length;
+        if (!value || value.length > 50 || wordCount > 3 || value === 'evening ritual') return;
         counts.set(value, (counts.get(value) ?? 0) + 1);
         const band = bandOf(at);
         if (band) {
           const inner = bands.get(value) ?? new Map<string, number>();
           inner.set(band, (inner.get(band) ?? 0) + 1);
           bands.set(value, inner);
+        }
+        if (typeof at === 'string') {
+          const list = occurrences.get(value) ?? [];
+          list.push(at);
+          occurrences.set(value, list);
         }
         if (typeof mood === 'number' || typeof stress === 'number') {
           const corr = correlation.get(value) ?? { withMoodData: 0, hardDay: 0, highStress: 0 };
@@ -190,7 +203,12 @@ export function useProgressStory(range: StoryRange) {
           ? `Mentioned ${timesText}, most often alongside your highest stress ratings.`
           : `Mentioned ${timesText} this period${when ? `, mostly ${when}` : ''}.`;
 
-        return { label, count, confidence, when, signal, why };
+        const occurredOn = [...new Set(occurrences.get(label) ?? [])]
+          .sort((a, b) => b.localeCompare(a))
+          .slice(0, 10)
+          .map((iso) => format(new Date(iso), 'MMM d'));
+
+        return { label, count, confidence, when, signal, why, occurredOn };
       });
 
       const actionGroups = new Map<string, { total: number; helpful: number; route: string | null }>();

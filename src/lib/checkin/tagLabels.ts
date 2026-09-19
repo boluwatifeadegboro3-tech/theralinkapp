@@ -19,6 +19,15 @@ const KNOWN: Record<string, { label: string; emoji?: string }> = {
   lonely: { label: 'Lonely', emoji: '🌙' },
   numb: { label: 'Numb / disconnected', emoji: '🌫️' },
   evening_ritual: { label: 'Evening ritual', emoji: '🌆' },
+  // Body-scan zones (src/pages/check-in-flow/constants.ts) — without these,
+  // the generic snake_case fallback below mangles e.g. throat_chest into
+  // "Throat chest" instead of the zone's real label, "Throat / chest".
+  head: { label: 'Head' },
+  throat_chest: { label: 'Throat / chest' },
+  stomach: { label: 'Stomach' },
+  shoulders: { label: 'Shoulders / upper back' },
+  hands: { label: 'Hands' },
+  legs: { label: 'Legs / feet' },
 };
 
 export function formatFeelingTag(tag: string): string {
