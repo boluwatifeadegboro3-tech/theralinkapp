@@ -6,6 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 const STEPS = [
   {
@@ -33,6 +34,7 @@ const STEPS = [
 
 export default function EveningRitual() {
   const navigate = useNavigate();
+  const { goBack } = useSmartBack('/dashboard');
   const { user } = useAuth();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<string[]>(['', '', '']);
@@ -95,7 +97,10 @@ export default function EveningRitual() {
     setTimeout(() => navigate('/dashboard'), 2200);
   };
 
-  const back = () => (step > 0 ? setStep(step - 1) : navigate('/dashboard'));
+  // Backing out of the first step is a cancel, not just a step-back — if this
+  // ritual was opened from a check-in's recommended steps, goBack() returns
+  // to that step list instead of dumping them on the dashboard and losing it.
+  const back = () => (step > 0 ? setStep(step - 1) : goBack());
 
   if (done) {
     return (
