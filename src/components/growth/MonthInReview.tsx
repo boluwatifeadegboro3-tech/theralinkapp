@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { endOfMonth, startOfMonth, subMonths } from 'date-fns';
 import { format } from '@/lib/dateFormat';
-import { CalendarHeart, Download, Loader2, Share2 } from 'lucide-react';
+import { Download, Loader2, Share2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
+import { wellbeingScoreFor } from '@/hooks/useProgressStory';
 
 interface MonthStats {
   label: string;
   checkIns: number;
-  avgMood: number | null;
-  avgStress: number | null;
+  wellbeingScore: number | null;
+  previousWellbeingScore: number | null;
   bestStreak: number;
   topTags: string[];
   steadierDays: number;
@@ -19,16 +20,22 @@ interface MonthStats {
   direction: string;
 }
 
+const CHECK_IN_FIELDS = 'mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, created_at';
+
 /**
  * "Your month in review" — a shareable graphic summarising the last full
- * calendar month. The rendered image contains only aggregate stats, never
- * free text the user wrote.
+ * calendar month. The card visible in the app (with the "most present"
+ * feeling tags) is never what gets captured for sharing: a second, visually
+ * hidden copy — stripped of those tags and carrying a plain "search
+ * theralinkapp.me" prompt instead — is rendered off-screen purely so
+ * html2canvas has something private-by-default to capture when the user
+ * actually chooses to share or download it.
  */
 export function MonthInReview() {
   const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const { toast } = useToast();
-  const cardRef = useRef<HTMLDivElement>(null);
+  const shareCardRef = useRef<HTMLDivElement>(null);
   const [stats, setStats] = useState<MonthStats | null>(null);
   const [sharing, setSharing] = useState(false);
 
@@ -38,19 +45,19 @@ export function MonthInReview() {
       const lastMonth = subMonths(new Date(), 1);
       const start = startOfMonth(lastMonth);
       const end = endOfMonth(lastMonth);
+      const prevStart = startOfMonth(subMonths(lastMonth, 1));
 
-      const { data } = await supabase
-        .from('check_ins')
-        .select('mood_int, stress_int, feeling_tags, created_at')
-        .eq('user_id', user.id)
-        .gte('created_at', start.toISOString())
-        .lte('created_at', end.toISOString())
-        .order('created_at', { ascending: true });
+      const [{ data }, { data: prevData }] = await Promise.all([
+        supabase.from('check_ins').select(CHECK_IN_FIELDS).eq('user_id', user.id)
+          .gte('created_at', start.toISOString()).lte('created_at', end.toISOString())
+          .order('created_at', { ascending: true }),
+        supabase.from('check_ins').select(CHECK_IN_FIELDS).eq('user_id', user.id)
+          .gte('created_at', prevStart.toISOString()).lt('created_at', start.toISOString()),
+      ]);
 
       if (!data || data.length < 3) return; // not enough to summarise
 
       const moods = data.map((c) => c.mood_int).filter((m): m is number => typeof m === 'number');
-      const stress = data.map((c) => c.stress_int).filter((s): s is number => typeof s === 'number');
 
       // Longest run of consecutive days with a check-in
       const days = new Set(data.map((c) => c.created_at.slice(0, 10)));
@@ -58,21 +65,21 @@ export function MonthInReview() {
       let run = 0;
       let prev: number | null = null;
       [...days].sort().forEach((d) => {
-        const t = new Date(d + 'T00:00:00Z').getTime();
-        run = prev !== null && t - prev === 86400000 ? run + 1 : 1;
-        prev = t;
+        const time = new Date(d + 'T00:00:00Z').getTime();
+        run = prev !== null && time - prev === 86400000 ? run + 1 : 1;
+        prev = time;
         bestStreak = Math.max(bestStreak, run);
       });
 
       const tagCounts = new Map<string, number>();
-      data.forEach((c) => (c.feeling_tags || []).forEach((t: string) => tagCounts.set(t, (tagCounts.get(t) || 0) + 1)));
-      const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t]) => t);
+      data.forEach((c) => (c.feeling_tags || []).forEach((tag: string) => tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1)));
+      const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([tag]) => tag);
 
       setStats({
         label: format(lastMonth, 'MMMM yyyy'),
         checkIns: data.length,
-        avgMood: moods.length ? moods.reduce((a, b) => a + b, 0) / moods.length : null,
-        avgStress: stress.length ? stress.reduce((a, b) => a + b, 0) / stress.length : null,
+        wellbeingScore: wellbeingScoreFor(data),
+        previousWellbeingScore: prevData ? wellbeingScoreFor(prevData) : null,
         bestStreak,
         topTags,
         steadierDays: moods.filter((m) => m >= 7).length,
@@ -86,11 +93,11 @@ export function MonthInReview() {
   }, [user]);
 
   const handleShare = async () => {
-    if (!cardRef.current || !stats) return;
+    if (!shareCardRef.current || !stats) return;
     setSharing(true);
     try {
       const html2canvas = (await import('html2canvas')).default;
-      const canvas = await html2canvas(cardRef.current, { scale: 2, backgroundColor: 'var(--neutral-paper)', logging: false });
+      const canvas = await html2canvas(shareCardRef.current, { scale: 2, backgroundColor: '#1c3327', logging: false });
       canvas.toBlob(async (blob) => {
         if (!blob) { setSharing(false); return; }
         const file = new File([blob], `theralink-${stats.label.replace(' ', '-').toLowerCase()}.png`, { type: 'image/png' });
@@ -115,35 +122,26 @@ export function MonthInReview() {
 
   if (!stats) return null;
 
+  const delta = stats.wellbeingScore !== null && stats.previousWellbeingScore !== null
+    ? stats.wellbeingScore - stats.previousWellbeingScore
+    : null;
+
   return (
     <div className="space-y-3">
       <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: 'var(--neutral-caption)' }}>
         {t('progress.monthInReview.title')}
       </p>
-      <div
-        ref={cardRef}
-        className="rounded-lg border border-border bg-card p-6"
-      >
-        <div className="flex items-center gap-2 mb-4">
-          <CalendarHeart className="h-4 w-4 text-primary" />
-          <p className="text-[15px] font-semibold text-foreground">{stats.label}</p>
-        </div>
-        <p className="mb-4 text-sm leading-6 text-muted-foreground">{stats.direction}</p>
-        <div className="grid grid-cols-2 gap-3">
-          <Cell label={t('progress.monthInReview.checkIns')} value={String(stats.checkIns)} />
-          <Cell label={t('progress.monthInReview.longestStreak')} value={stats.bestStreak === 1 ? t('progress.monthInReview.day', { count: stats.bestStreak }) : t('progress.monthInReview.days', { count: stats.bestStreak })} />
-          <Cell label={t('progress.monthInReview.avgMood')} value={stats.avgMood !== null ? `${stats.avgMood.toFixed(1)}/10` : '—'} />
-          <Cell label={t('progress.monthInReview.avgStress')} value={stats.avgStress !== null ? `${stats.avgStress.toFixed(1)}/10` : '—'} />
-          <Cell label="Steadier check-ins" value={String(stats.steadierDays)} />
-          <Cell label="Harder check-ins" value={String(stats.harderDays)} />
-        </div>
-        {stats.topTags.length > 0 && (
-          <p className="text-[12.5px] mt-4" style={{ color: '#5a564e' }}>
-            {t('progress.monthInReview.mostPresent')} <strong className="text-foreground">{stats.topTags.join(', ')}</strong>
-          </p>
-        )}
-        <p className="text-[10px] mt-4 text-center" style={{ color: 'var(--neutral-caption)' }}>theralinkapp.me</p>
+      <p className="text-xs text-muted-foreground">{t('progress.monthInReview.subtitle')}</p>
+
+      {/* In-app view: full detail for the person's own reflection, never captured for sharing. */}
+      <MonthCard stats={stats} delta={delta} t={t} showTags showCta={false} />
+
+      {/* Off-screen twin used only for the exported image — stripped of feeling
+          tags, with a search prompt in place of the "most present" line. */}
+      <div ref={shareCardRef} aria-hidden="true" className="pointer-events-none absolute -left-[9999px] top-0 w-[380px]">
+        <MonthCard stats={stats} delta={delta} t={t} showTags={false} showCta />
       </div>
+
       <button
         type="button"
         onClick={handleShare}
@@ -157,11 +155,73 @@ export function MonthInReview() {
   );
 }
 
-function Cell({ label, value }: { label: string; value: string }) {
+interface MonthCardProps {
+  stats: MonthStats;
+  delta: number | null;
+  t: (key: string, options?: Record<string, unknown>) => string;
+  showTags: boolean;
+  showCta: boolean;
+}
+
+function MonthCard({ stats, delta, t, showTags, showCta }: MonthCardProps) {
   return (
-    <div className="rounded-lg border border-border bg-muted/40 p-3">
-      <p className="text-[10.5px] uppercase tracking-wider" style={{ color: 'var(--neutral-caption)' }}>{label}</p>
-      <p className="mt-0.5 text-[17px] font-semibold text-foreground">{value}</p>
+    <div
+      className="rounded-2xl px-6 py-6 text-[#f4efe4]"
+      style={{ background: 'linear-gradient(172deg, #234534 0%, #16281f 100%)', boxShadow: '0 18px 34px -18px rgba(20,30,24,0.5)' }}
+    >
+      <div className="flex items-center justify-between">
+        <span className="font-display text-[17px] tracking-wide">
+          Thera<span style={{ color: '#a9cbb9' }}>link</span>
+        </span>
+        <span className="text-[10.5px]" style={{ color: '#a7bcae' }}>{stats.label}</span>
+      </div>
+
+      <h3 className="font-display mt-4 max-w-[23em] text-[22px] leading-snug">{stats.direction}</h3>
+
+      <div className="mt-5 flex items-baseline gap-2.5">
+        <span className="font-display text-[52px] leading-none">{stats.wellbeingScore ?? '—'}</span>
+        {delta !== null && delta !== 0 && (
+          <span className="rounded-full px-2.5 py-1 text-xs font-semibold" style={{ background: 'rgba(255,255,255,0.09)', color: '#bcd9c6' }}>
+            {delta > 0 ? '▲' : '▼'} {delta > 0 ? 'up' : 'down'} from {stats.previousWellbeingScore}
+          </span>
+        )}
+      </div>
+      <p className="mt-0.5 text-[10.5px] uppercase tracking-wider" style={{ color: '#a7bcae' }}>{t('progress.monthInReview.wellbeingScore')}</p>
+      <p className="mt-1.5 max-w-[22em] text-[10.5px] leading-relaxed" style={{ color: '#8ba598' }}>ⓘ {t('progress.monthInReview.scoreInfo')}</p>
+
+      <div className="mt-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.14)' }}>
+        <StatRow label={t('progress.monthInReview.checkIns')} value={String(stats.checkIns)} />
+        <StatRow label={t('progress.monthInReview.longestStreak')} value={stats.bestStreak === 1 ? t('progress.monthInReview.day', { count: stats.bestStreak }) : t('progress.monthInReview.days', { count: stats.bestStreak })} />
+        <StatRow label={t('progress.monthInReview.steadierDays')} value={String(stats.steadierDays)} />
+        <StatRow label={t('progress.monthInReview.harderDays')} value={String(stats.harderDays)} />
+      </div>
+
+      {showTags && stats.topTags.length > 0 && (
+        <p className="mt-4 text-[12px] leading-relaxed" style={{ color: '#cfe0d6' }}>
+          <span className="mb-1 block text-[10.5px] uppercase tracking-wider" style={{ color: '#a7bcae' }}>{t('progress.monthInReview.mostPresent')}</span>
+          {stats.topTags.map((tag, index) => (
+            <span key={tag}>
+              {index > 0 && ', '}
+              <strong className="font-semibold text-white">{tag}</strong>
+            </span>
+          ))}
+        </p>
+      )}
+
+      {showCta && (
+        <div className="mt-5 rounded-xl py-3.5 text-center" style={{ background: '#f4efe4' }}>
+          <span className="text-[13px] font-bold" style={{ color: 'hsl(var(--forest))', letterSpacing: '0.02em' }}>{t('progress.monthInReview.searchCta')}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function StatRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-baseline justify-between border-b py-2.5" style={{ borderColor: 'rgba(255,255,255,0.14)' }}>
+      <span className="text-[12.5px]" style={{ color: '#cfe0d6' }}>{label}</span>
+      <span className="font-display text-[17px]">{value}</span>
     </div>
   );
 }

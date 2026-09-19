@@ -9,13 +9,43 @@ export type StoryRange = '7d' | '30d' | '90d' | '1y';
 export const STORY_RANGE_DAYS: Record<StoryRange, number> = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 };
 export interface DayPoint { date: string; value: number | null; entries: number; state: 'steady' | 'mixed' | 'hard' | 'activity' | 'empty' }
 export interface ChangeItem { key: string; label: string; sentence: string; direction: 'up' | 'down' | 'flat'; good: boolean }
-export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern'; when: string | null }
-export interface HelpItem { label: string; occurrences: number; status: 'helped before' | 'worth trying again' | 'not enough evidence yet'; sentence: string }
+export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern'; when: string | null; signal: 'notice' | 'steady' | 'early'; why: string }
+export interface HelpItem { label: string; occurrences: number; status: 'helped before' | 'worth trying again' | 'not enough evidence yet'; sentence: string; href: string | null }
 export interface JourneyItem { id: string; date: string; kind: HistoryEntryKind | 'action'; label: string; detail: string; href: string | null }
 export interface ProgressStory {
   hasAnyCheckIn: boolean; checkInCount: number; previousCheckInCount: number; summary: string;
   daily: DayPoint[]; changes: ChangeItem[]; patterns: PatternItem[]; helps: HelpItem[];
   focusAreas: string[]; journey: JourneyItem[];
+  wellbeingScore: number | null; previousWellbeingScore: number | null;
+}
+
+/**
+ * A single 0-100 read of mood, stress (inverted), sleep and energy, each
+ * kept on their native 1-10 scale and averaged with equal weight over
+ * whichever of the four a check-in actually captured — a mood-only entry
+ * still counts, it just doesn't drag sleep/energy into the average. Needs
+ * at least 3 check-ins with a mood rating to avoid a score built on noise.
+ */
+interface WellbeingRow {
+  mood_int?: number | null;
+  stress_int?: number | null;
+  sleep_quality_int?: number | null;
+  energy_level_int?: number | null;
+}
+
+export function wellbeingScoreFor(rows: WellbeingRow[]): number | null {
+  const perEntry: number[] = [];
+  for (const row of rows) {
+    const parts: number[] = [];
+    if (typeof row.mood_int === 'number') parts.push(row.mood_int);
+    if (typeof row.stress_int === 'number') parts.push(11 - row.stress_int);
+    if (typeof row.sleep_quality_int === 'number') parts.push(row.sleep_quality_int);
+    if (typeof row.energy_level_int === 'number') parts.push(row.energy_level_int);
+    if (parts.length) perEntry.push(parts.reduce((sum, value) => sum + value, 0) / parts.length);
+  }
+  if (perEntry.length < 3) return null;
+  const avg = perEntry.reduce((sum, value) => sum + value, 0) / perEntry.length;
+  return Math.round(((avg - 1) / 9) * 100);
 }
 
 const MEASURES = [
@@ -42,7 +72,7 @@ export function useProgressStory(range: StoryRange) {
         supabase.from('check_ins').select('id, created_at, entry_type, mode, title, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, body_zones, opening_answer, one_sentence, reflection_text, reflection, additional_notes').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
         supabase.from('check_in_dimensions').select('created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
         supabase.from('user_tool_entries').select('id, tool_type, entry_data, created_at').eq('user_id', user!.id).gte('created_at', start.toISOString()).order('created_at', { ascending: false }).limit(600),
-        supabase.from('action_completions' as any).select('id, action_title, focus_area, found_helpful, completed_at').eq('user_id', user!.id).gte('completed_at', start.toISOString()).order('completed_at', { ascending: false }).limit(600),
+        supabase.from('action_completions' as any).select('id, action_title, focus_area, found_helpful, completed_at, route').eq('user_id', user!.id).gte('completed_at', start.toISOString()).order('completed_at', { ascending: false }).limit(600),
         supabase.from('profiles').select('life_experiences, custom_focus_areas').eq('id', user!.id).maybeSingle(),
       ]);
       const all = (entriesRes.data ?? []) as any[];
@@ -91,6 +121,10 @@ export function useProgressStory(range: StoryRange) {
       const counts = new Map<string, number>();
       // When each theme tends to show up, taken from the hour it was saved.
       const bands = new Map<string, Map<string, number>>();
+      // How often each theme's own check-in was also a harder day (mood < 5)
+      // or a high-stress one (stress >= 8) — the signal that turns "this
+      // keeps coming up" into "this tends to come before things get harder."
+      const correlation = new Map<string, { withMoodData: number; hardDay: number; highStress: number }>();
       const bandOf = (iso: unknown) => {
         const hour = typeof iso === 'string' ? new Date(iso).getHours() : NaN;
         if (Number.isNaN(hour)) return null;
@@ -99,21 +133,31 @@ export function useProgressStory(range: StoryRange) {
         if (hour < 22) return 'evenings';
         return 'late at night';
       };
-      const bump = (raw: unknown, at?: unknown) => {
+      const bump = (raw: unknown, at?: unknown, mood?: number | null, stress?: number | null) => {
         const value = readable(raw);
         if (!value || value.length > 50 || value === 'evening ritual') return;
         counts.set(value, (counts.get(value) ?? 0) + 1);
         const band = bandOf(at);
-        if (!band) return;
-        const inner = bands.get(value) ?? new Map<string, number>();
-        inner.set(band, (inner.get(band) ?? 0) + 1);
-        bands.set(value, inner);
+        if (band) {
+          const inner = bands.get(value) ?? new Map<string, number>();
+          inner.set(band, (inner.get(band) ?? 0) + 1);
+          bands.set(value, inner);
+        }
+        if (typeof mood === 'number' || typeof stress === 'number') {
+          const corr = correlation.get(value) ?? { withMoodData: 0, hardDay: 0, highStress: 0 };
+          corr.withMoodData += 1;
+          if (typeof mood === 'number' && mood < 5) corr.hardDay += 1;
+          if (typeof stress === 'number' && stress >= 8) corr.highStress += 1;
+          correlation.set(value, corr);
+        }
       };
       for (const row of current) {
-        (row.feeling_tags ?? []).forEach((item: unknown) => bump(item, row.created_at));
-        (row.body_zones ?? []).forEach((item: unknown) => bump(item, row.created_at));
-        (row.additional_notes?.themes ?? []).forEach((item: unknown) => bump(item, row.created_at));
-        (row.additional_notes?.concerns ?? []).forEach((item: any) => bump(item?.label, row.created_at));
+        const mood = typeof row.mood_int === 'number' ? row.mood_int : null;
+        const stress = typeof row.stress_int === 'number' ? row.stress_int : null;
+        (row.feeling_tags ?? []).forEach((item: unknown) => bump(item, row.created_at, mood, stress));
+        (row.body_zones ?? []).forEach((item: unknown) => bump(item, row.created_at, mood, stress));
+        (row.additional_notes?.themes ?? []).forEach((item: unknown) => bump(item, row.created_at, mood, stress));
+        (row.additional_notes?.concerns ?? []).forEach((item: any) => bump(item?.label, row.created_at, mood, stress));
       }
       for (const row of dimensions) {
         (row.data?.tags ?? []).forEach((item: unknown) => bump(item, row.created_at));
@@ -129,19 +173,44 @@ export function useProgressStory(range: StoryRange) {
         const top = inner[0];
         // Only claim a time of day when most of the mentions actually cluster there.
         const when = top && top[1] >= 2 && top[1] / count >= 0.6 ? top[0] : null;
-        return { label, count, confidence: count >= 3 ? 'pattern' as const : 'early observation' as const, when };
+        const confidence = count >= 3 ? 'pattern' as const : 'early observation' as const;
+
+        const corr = correlation.get(label);
+        const hardRatio = corr && corr.withMoodData >= 2 ? corr.hardDay / corr.withMoodData : 0;
+        const stressRatio = corr && corr.withMoodData >= 2 ? corr.highStress / corr.withMoodData : 0;
+        const notices = confidence === 'pattern' && (hardRatio >= 0.6 || stressRatio >= 0.6);
+        const signal: PatternItem['signal'] = confidence === 'early observation' ? 'early' : notices ? 'notice' : 'steady';
+
+        const timesText = `${count} time${count === 1 ? '' : 's'}`;
+        const why = signal === 'early'
+          ? `Mentioned ${timesText} so far${when ? `, ${when}` : ''}. Not enough yet to call a pattern — Theralink will keep watching.`
+          : signal === 'notice' && hardRatio >= 0.6
+          ? `Mentioned in ${count} of your ${current.length} entries this period — and ${corr!.hardDay} of those were also marked a harder day. Often an early sign a day is turning.`
+          : signal === 'notice'
+          ? `Mentioned ${timesText}, most often alongside your highest stress ratings.`
+          : `Mentioned ${timesText} this period${when ? `, mostly ${when}` : ''}.`;
+
+        return { label, count, confidence, when, signal, why };
       });
 
-      const actionGroups = new Map<string, { total: number; helpful: number }>();
+      const actionGroups = new Map<string, { total: number; helpful: number; route: string | null }>();
       for (const action of actions) {
         const label = String(action.action_title || 'An action');
-        const item = actionGroups.get(label) ?? { total: 0, helpful: 0 };
-        item.total += 1; if (action.found_helpful === true) item.helpful += 1; actionGroups.set(label, item);
+        const item = actionGroups.get(label) ?? { total: 0, helpful: 0, route: null };
+        item.total += 1;
+        if (action.found_helpful === true) item.helpful += 1;
+        // Most recent completion's route wins — actions are iterated newest-first.
+        if (!item.route && action.route) item.route = action.route;
+        actionGroups.set(label, item);
       }
       const helps = [...actionGroups.entries()].sort((a, b) => b[1].helpful - a[1].helpful || b[1].total - a[1].total).slice(0, 6).map(([label, value]) => {
         const ratio = value.helpful / value.total;
         const status: HelpItem['status'] = value.total >= 3 && ratio >= .6 ? 'helped before' : value.helpful > 0 ? 'worth trying again' : 'not enough evidence yet';
-        return { label, occurrences: value.total, status, sentence: status === 'helped before' ? `You have marked ${label} helpful more than once.` : status === 'worth trying again' ? `${label} helped at least once.` : `You tried ${label}; Theralink is still learning how it fits.` };
+        const sentence = status === 'helped before'
+          ? `Helped ${value.helpful} of the last ${value.total} times you tried it.`
+          : status === 'worth trying again' ? `${label} helped at least once.`
+          : `You tried ${label}; Theralink is still learning how it fits.`;
+        return { label, occurrences: value.total, status, sentence, href: value.route };
       });
 
       const profile = profileRes.data as any;
@@ -150,7 +219,10 @@ export function useProgressStory(range: StoryRange) {
       const actionJourney: JourneyItem[] = actions.slice(0, 12).map((row) => ({ id: `action-${row.id}`, date: row.completed_at, kind: 'action', label: row.action_title, detail: row.found_helpful === true ? 'Marked helpful' : row.found_helpful === false ? 'Did not feel different' : 'Completed', href: null }));
       const journey = [...entryJourney, ...actionJourney].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 30);
 
-      return { hasAnyCheckIn: all.length > 0, checkInCount: current.length, previousCheckInCount: previous.length, summary, daily, changes, patterns, helps, focusAreas, journey };
+      const wellbeingScore = wellbeingScoreFor(current);
+      const previousWellbeingScore = wellbeingScoreFor(previous);
+
+      return { hasAnyCheckIn: all.length > 0, checkInCount: current.length, previousCheckInCount: previous.length, summary, daily, changes, patterns, helps, focusAreas, journey, wellbeingScore, previousWellbeingScore };
     },
   });
 }
