@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 type SequenceType = 'breathing' | 'grounding' | 'body-scan';
 
@@ -57,6 +58,7 @@ const SEQUENCES: Record<SequenceType, SequenceStep[]> = {
 export default function EmergencyCalm() {
   usePageMeta(PAGE_META.emergencyCalm);
   const navigate = useNavigate();
+  const { goBack } = useSmartBack('/dashboard');
   const [searchParams] = useSearchParams();
   const [selectedSequence, setSelectedSequence] = useState<SequenceType | null>(null);
   const [currentStep, setCurrentStep] = useState(0);
@@ -115,7 +117,11 @@ export default function EmergencyCalm() {
   };
 
   const handleExit = () => {
-    navigate(-1);
+    // Not a plain navigate(-1): when this page was opened from a check-in's
+    // recommended steps, goBack() returns to that step list instead of
+    // wherever browser history happens to land (often the start of the
+    // check-in, forcing it to restart from scratch).
+    goBack();
   };
 
   const resetAndChoose = () => {
