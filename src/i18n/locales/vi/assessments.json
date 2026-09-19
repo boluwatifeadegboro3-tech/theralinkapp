@@ -1,0 +1,54 @@
+{
+  "title": "Đánh giá lâm sàng",
+  "subtitle": "Sàng lọc sức khỏe tâm thần dựa trên bằng chứng",
+  "backToDashboard": "Bảng điều khiển",
+  "types": {
+    "phq9": "PHQ-9 Trầm cảm",
+    "gad7": "GAD-7 Lo âu",
+    "burnout": "Đánh giá kiệt sức"
+  },
+  "start": "Bắt đầu đánh giá",
+  "continue": "Tiếp tục đánh giá",
+  "retake": "Làm lại đánh giá",
+  "lastTaken": "Lần gần nhất {{date}}",
+  "questions": {
+    "instructions": "Trong 2 tuần qua, bạn có thường xuyên gặp phải những điều sau đây không?",
+    "previous": "Trước đó",
+    "next": "Tiếp theo",
+    "submit": "Gửi",
+    "questionOf": "Câu hỏi {{current}}/{{total}}"
+  },
+  "options": {
+    "notAtAll": "Hoàn toàn không",
+    "severalDays": "Vài ngày",
+    "moreThanHalf": "Hơn một nửa số ngày",
+    "nearlyEveryDay": "Gần như mỗi ngày"
+  },
+  "results": {
+    "title": "Kết quả của bạn",
+    "score": "Điểm số",
+    "severity": "Mức độ nghiêm trọng",
+    "minimal": "Tối thiểu",
+    "mild": "Nhẹ",
+    "moderate": "Trung bình",
+    "moderatelySevere": "Khá nghiêm trọng",
+    "severe": "Nghiêm trọng",
+    "recommendations": "Khuyến nghị",
+    "history": "Lịch sử đánh giá",
+    "trends": "Xu hướng theo thời gian",
+    "improvement": "Cải thiện",
+    "decline": "Suy giảm",
+    "noChange": "Không thay đổi"
+  },
+  "reminder": {
+    "title": "Nhắc nhở đánh giá",
+    "message": "Đã {{days}} ngày kể từ lần đánh giá gần nhất của bạn",
+    "takeNow": "Làm ngay",
+    "later": "Nhắc lại sau",
+    "disable": "Tắt nhắc nhở"
+  },
+  "disclaimer": {
+    "title": "Lưu ý quan trọng",
+    "text": "Các đánh giá này chỉ nhằm mục đích sàng lọc và không phải là chẩn đoán y khoa. Vui lòng tham khảo ý kiến chuyên gia y tế để được đánh giá đúng cách."
+  }
+}

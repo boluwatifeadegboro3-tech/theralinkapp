@@ -1,0 +1,85 @@
+{
+  "header": {
+    "title": "Portal dla organizacji",
+    "backToDashboard": "Panel"
+  },
+  "tabs": {
+    "dashboard": "Panel",
+    "members": "Członkowie",
+    "departments": "Działy",
+    "invite": "Zapraszanie",
+    "analytics": "Analityka",
+    "billing": "Rozliczenia",
+    "settings": "Ustawienia"
+  },
+  "stats": {
+    "totalMembers": "Łączna liczba członków",
+    "activeThisWeek": "Aktywni w tym tygodniu",
+    "avgEngagement": "Śred. zaangażowanie",
+    "seatsUsed": "Wykorzystane miejsca"
+  },
+  "dashboard": {
+    "title": "Przegląd organizacji",
+    "welcome": "Witamy w {{orgName}}",
+    "quickStats": "Szybkie statystyki",
+    "recentActivity": "Ostatnia aktywność"
+  },
+  "members": {
+    "title": "Zarządzanie członkami",
+    "search": "Szukaj członków...",
+    "viewProfile": "Zobacz profil",
+    "remove": "Usuń członka",
+    "changeDepartment": "Zmień dział",
+    "lastActive": "Ostatnia aktywność",
+    "joined": "Dołączył/a",
+    "department": "Dział"
+  },
+  "departments": {
+    "title": "Zarządzanie działami",
+    "create": "Utwórz dział",
+    "edit": "Edytuj dział",
+    "delete": "Usuń dział",
+    "name": "Nazwa działu",
+    "description": "Opis",
+    "members": "Członkowie",
+    "noDepartments": "Nie utworzono żadnych działów"
+  },
+  "invite": {
+    "title": "Zaproś członków",
+    "email": "Zaproś e-mailem",
+    "code": "Kod zaproszenia",
+    "generateCode": "Wygeneruj kod",
+    "copyCode": "Skopiuj kod",
+    "codeCopied": "Kod skopiowany!",
+    "send": "Wyślij zaproszenie",
+    "seatsAvailable": "Dostępnych miejsc: {{count}}"
+  },
+  "analytics": {
+    "title": "Analityka organizacji",
+    "engagement": "Wskaźniki zaangażowania",
+    "usage": "Korzystanie z platformy",
+    "trends": "Trendy",
+    "export": "Eksportuj raport"
+  },
+  "billing": {
+    "title": "Rozliczenia i subskrypcja",
+    "currentPlan": "Aktualny plan",
+    "seats": "Miejsca",
+    "renewalDate": "Data odnowienia",
+    "managePayment": "Zarządzaj płatnością",
+    "addSeats": "Dodaj miejsca",
+    "viewInvoices": "Zobacz faktury"
+  },
+  "settings": {
+    "title": "Ustawienia organizacji",
+    "name": "Nazwa organizacji",
+    "logo": "Logo organizacji",
+    "type": "Typ organizacji",
+    "save": "Zapisz zmiany"
+  },
+  "license": {
+    "standard": "Standardowa",
+    "premium": "Premium",
+    "enterprise": "Enterprise"
+  }
+}

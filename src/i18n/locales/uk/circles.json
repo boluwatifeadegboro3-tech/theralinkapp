@@ -1,0 +1,69 @@
+{
+  "header": {
+    "title": "Кола підтримки однолітків",
+    "backToDashboard": "Панель"
+  },
+  "list": {
+    "myCircles": "Мої кола",
+    "availableCircles": "Доступні кола",
+    "noCircles": "Немає доступних кіл",
+    "joinWaitlist": "Приєднатися до списку очікування"
+  },
+  "card": {
+    "members": "{{count}} учасників",
+    "maxSize": "Максимум {{count}}",
+    "spotsLeft": "Залишилося {{count}} місць",
+    "full": "Заповнено",
+    "join": "Приєднатися до кола",
+    "leave": "Покинути коло",
+    "joined": "Приєднано",
+    "waitlisted": "У списку очікування",
+    "nextSession": "Наступна сесія",
+    "schedule": "Розклад"
+  },
+  "session": {
+    "notes": "Нотатки сесії",
+    "keyTakeaways": "Ключові висновки",
+    "actionItems": "Пункти дій",
+    "saveNotes": "Зберегти нотатки",
+    "noNotes": "Ще немає нотаток"
+  },
+  "agenda": {
+    "title": "Порядок денний сесії",
+    "objective": "Мета",
+    "steps": "Кроки обговорення",
+    "exercise": "Керована вправа"
+  },
+  "rules": {
+    "title": "Правила спільноти",
+    "respectful": "Будь шанобливим(-ою) та підтримуй інших",
+    "confidential": "Зберігай конфіденційність обговорень",
+    "noAdvice": "Ділися досвідом, а не порадами",
+    "safeSpace": "Це безпечний простір"
+  },
+  "waitlist": {
+    "invited": "Тебе запрошено!",
+    "spotAvailable": "З'явилося вільне місце",
+    "acceptInvite": "Прийняти запрошення",
+    "declineInvite": "Відхилити",
+    "expiresIn": "Закінчується через {{hours}} год"
+  },
+  "topics": {
+    "anxiety": "Тривожність",
+    "depression": "Депресія",
+    "burnout": "Вигорання",
+    "relationships": "Стосунки",
+    "self-worth": "Самооцінка",
+    "overthinking": "Надмірні роздуми",
+    "general": "Загальна підтримка"
+  },
+  "days": {
+    "sunday": "Неділя",
+    "monday": "Понеділок",
+    "tuesday": "Вівторок",
+    "wednesday": "Середа",
+    "thursday": "Четвер",
+    "friday": "П'ятниця",
+    "saturday": "Субота"
+  }
+}

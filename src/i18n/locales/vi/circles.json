@@ -1,0 +1,69 @@
+{
+  "header": {
+    "title": "Vòng tròn hỗ trợ đồng đẳng",
+    "backToDashboard": "Bảng điều khiển"
+  },
+  "list": {
+    "myCircles": "Vòng tròn của tôi",
+    "availableCircles": "Vòng tròn khả dụng",
+    "noCircles": "Không có vòng tròn nào khả dụng",
+    "joinWaitlist": "Tham gia danh sách chờ"
+  },
+  "card": {
+    "members": "{{count}} thành viên",
+    "maxSize": "Tối đa {{count}}",
+    "spotsLeft": "Còn {{count}} chỗ trống",
+    "full": "Đã đầy",
+    "join": "Tham gia vòng tròn",
+    "leave": "Rời vòng tròn",
+    "joined": "Đã tham gia",
+    "waitlisted": "Trong danh sách chờ",
+    "nextSession": "Buổi tiếp theo",
+    "schedule": "Lịch trình"
+  },
+  "session": {
+    "notes": "Ghi chú buổi",
+    "keyTakeaways": "Điểm chính rút ra",
+    "actionItems": "Việc cần làm",
+    "saveNotes": "Lưu ghi chú",
+    "noNotes": "Chưa có ghi chú nào"
+  },
+  "agenda": {
+    "title": "Chương trình buổi",
+    "objective": "Mục tiêu",
+    "steps": "Các bước thảo luận",
+    "exercise": "Bài tập có hướng dẫn"
+  },
+  "rules": {
+    "title": "Quy tắc cộng đồng",
+    "respectful": "Tôn trọng và hỗ trợ lẫn nhau",
+    "confidential": "Giữ bí mật các cuộc thảo luận",
+    "noAdvice": "Chia sẻ trải nghiệm, không đưa ra lời khuyên",
+    "safeSpace": "Đây là một không gian an toàn"
+  },
+  "waitlist": {
+    "invited": "Bạn được mời!",
+    "spotAvailable": "Có một chỗ trống",
+    "acceptInvite": "Chấp nhận lời mời",
+    "declineInvite": "Từ chối",
+    "expiresIn": "Hết hạn sau {{hours}} giờ"
+  },
+  "topics": {
+    "anxiety": "Lo âu",
+    "depression": "Trầm cảm",
+    "burnout": "Kiệt sức",
+    "relationships": "Các mối quan hệ",
+    "self-worth": "Giá trị bản thân",
+    "overthinking": "Suy nghĩ quá mức",
+    "general": "Hỗ trợ chung"
+  },
+  "days": {
+    "sunday": "Chủ nhật",
+    "monday": "Thứ Hai",
+    "tuesday": "Thứ Ba",
+    "wednesday": "Thứ Tư",
+    "thursday": "Thứ Năm",
+    "friday": "Thứ Sáu",
+    "saturday": "Thứ Bảy"
+  }
+}

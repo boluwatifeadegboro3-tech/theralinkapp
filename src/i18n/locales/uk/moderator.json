@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "Панель модерації",
+    "backToDashboard": "Панель"
+  },
+  "tabs": {
+    "flags": "Позначки ризику",
+    "circles": "Мої кола",
+    "strikes": "Попередження",
+    "logs": "Журнали"
+  },
+  "stats": {
+    "openFlags": "Відкриті позначки",
+    "assignedCircles": "Призначені кола",
+    "totalStrikes": "Всього попереджень",
+    "resolvedToday": "Вирішено сьогодні"
+  },
+  "flags": {
+    "title": "Черга позначок ризику",
+    "noFlags": "Немає відкритих позначок",
+    "priority": "Пріоритет",
+    "high": "Високий",
+    "medium": "Середній",
+    "low": "Низький",
+    "review": "Перевірити",
+    "resolve": "Вирішити",
+    "escalate": "Ескалувати до адміністратора",
+    "user": "Користувач",
+    "reason": "Причина",
+    "createdAt": "Позначено о"
+  },
+  "circles": {
+    "title": "Призначені кола",
+    "noCircles": "Немає призначених кіл",
+    "nextSession": "Наступна сесія",
+    "members": "Учасники",
+    "observe": "Спостерігати",
+    "notes": "Нотатки сесії"
+  },
+  "strikes": {
+    "title": "Попередження користувачам",
+    "issueStrike": "Видати попередження",
+    "reason": "Причина",
+    "violationType": "Тип порушення",
+    "user": "Користувач",
+    "issuedBy": "Видав(-ла)",
+    "issuedAt": "Видано о",
+    "noStrikes": "Попередження не видавалися"
+  },
+  "logs": {
+    "title": "Журнали модерації",
+    "noLogs": "Немає журналів",
+    "action": "Дія",
+    "moderator": "Модератор",
+    "timestamp": "Час",
+    "details": "Деталі"
+  },
+  "violations": {
+    "harassment": "Переслідування",
+    "spam": "Спам",
+    "inappropriateContent": "Неприйнятний контент",
+    "privacyViolation": "Порушення приватності",
+    "other": "Інше"
+  }
+}

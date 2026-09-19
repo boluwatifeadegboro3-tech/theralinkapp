@@ -1,0 +1,106 @@
+{
+  "containment": {
+    "messages": [
+      "Jestem tu z Tobą.",
+      "Spowolnijmy to razem.",
+      "Jesteś tu bezpieczny/a."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Moje myśli nie chcą się zatrzymać",
+    "emotionally-overwhelmed": "Czuję się emocjonalnie przytłoczony/a",
+    "panicky-body": "Czuję panikę w ciele",
+    "numb-detached": "Czuję się odrętwiały/a lub oderwany/a",
+    "everything-wrong": "Nie jestem pewien/pewna. wszystko wydaje się nie tak"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Spowolnijmy Twoje myśli.",
+      "regulation": "Teraz po prostu zauważ, gdzie jesteś. Poczuj swoje dłonie. Powietrze wokół Ciebie. Twoje myśli pędzą, ale nie musisz za nimi podążać."
+    },
+    "emotionally-overwhelmed": {
+      "title": "To w porządku, że czujesz tak wiele.",
+      "regulation": "Nie musisz teraz tego wszystkiego rozumieć. Wystarczy, że pozwolisz temu tu być. Oddychaj. Ta fala wzniesie się i minie."
+    },
+    "panicky-body": {
+      "title": "Twoje ciało mówi głośno.",
+      "regulation": "Wciśnij stopy w podłogę. Naciśnij mocno. Poczuj ten nacisk. Teraz jeden długi wydech. Daj swojemu ciału znać, że jesteś bezpieczny/a.",
+      "cue": "Wydychaj powoli, teraz..."
+    },
+    "numb-detached": {
+      "title": "Wciąż tu jesteś.",
+      "regulation": "Dotknij czegoś w pobliżu. Zauważ fakturę. Temperaturę. Wracasz. Powoli. Nie ma pośpiechu."
+    },
+    "everything-wrong": {
+      "title": "To w porządku.",
+      "regulation": "Kiedy wszystko wydaje się nie tak, zacznij tutaj: jeden wdech, jeden wydech. To wystarczy na tę chwilę.",
+      "cue": "Oddychaj razem ze mną..."
+    }
+  },
+  "orientation": {
+    "title": "Co się teraz dzieje?",
+    "subtitle": "Nie musisz wszystkiego wyjaśniać. Po prostu wybierz to, co jest najbliższe."
+  },
+  "deceleration": {
+    "breatheIn": "Wdech...",
+    "holdBreath": "Zatrzymaj...",
+    "breatheOut": "Wypuść powietrze...",
+    "instruction": "Podążaj za oddechem. Nic innego teraz się nie liczy."
+  },
+  "stabilization": {
+    "title": "Udało Ci się przez to przejść.",
+    "message": "To wymagało odwagi. Cokolwiek czułeś/aś, było prawdziwe, i wytrwałeś/aś przy tym.",
+    "talkToThera": "Porozmawiaj z Therą",
+    "returnToDashboard": "Wróć do panelu",
+    "practiceSkill": "Poćwicz umiejętność"
+  },
+  "calmNow.title": "Jak się czujesz?",
+  "calmNow.personalizedGuide": "Twój spersonalizowany przewodnik",
+  "calmNow.dailyLimit": "Osiągnięto dzienny limit",
+  "calmNow.remainingUses": "Pozostało dzisiaj użyć: {{count}}",
+  "calmNow.tapFeeling": "Dotknij tego, co czujesz, albo opisz to poniżej:",
+  "calmNow.orDescribe": "lub opisz to",
+  "calmNow.placeholder": "np. nie mogę przestać martwić się o jutro...",
+  "calmNow.getHelp": "Uzyskaj spersonalizowaną pomoc",
+  "calmNow.findingTechnique": "Szukam odpowiedniej dla Ciebie techniki...",
+  "calmNow.tryDifferent": "Wypróbuj inną",
+  "calmNow.startExercise": "Rozpocznij ćwiczenie prowadzone",
+  "calmNow.unableToProcess": "Nie udało się przetworzyć Twojego żądania. Spróbuj ponownie.",
+  "calmNow.panicking": "Panikuję",
+  "calmNow.overwhelmed": "Jestem przytłoczony/a",
+  "calmNow.anxious": "Odczuwam lęk",
+  "calmNow.sad": "Jest mi smutno",
+  "calmNow.angry": "Jestem zły/a",
+  "calmNow.cantFocus": "Nie mogę się skupić",
+  "cognitive.stuckOn": "Na czym utknął Twój umysł?",
+  "cognitive.oneSentence": "Tylko jedno zdanie. To pomaga to uwolnić.",
+  "cognitive.placeholder": "Stres w pracy, rozmowa, niepewność co do...",
+  "cognitive.charsLeft": "Pozostało znaków: {{count}}",
+  "cognitive.shareWithAI": "Podziel się z AI",
+  "cognitive.skipStep": "Pomiń ten krok",
+  "cognitive.justForYou": "To tylko dla Ciebie. Pomaga Twojemu mózgowi odpuścić.",
+  "spiraling.button": "Wpadam w spiralę",
+  "dump.writeDown": "Zapisz, co się stało.",
+  "dump.getItOut": "Wyrzuć to z głowy. Zachowaj to prywatnie albo podziel się z Therą, żeby o tym porozmawiać.",
+  "dump.contained": "Zamknięte",
+  "dump.justStartTyping": "Po prostu zacznij pisać...",
+  "dump.lockAway": "Zamknij to",
+  "dump.shareWithThera": "Podziel się z Therą",
+  "dump.nothingToSay": "Nie mam nic do powiedzenia",
+  "analysis.talkWithThera": "Porozmawiaj z Therą",
+  "analysis.connectionIssues": "Problemy z połączeniem. odpowiedzi mogą być ograniczone",
+  "analysis.feelingBetter": "Czuję się już lepiej",
+  "analysis.typePlaceholder": "Napisz wiadomość...",
+  "situational.whatsHappening": "Co się teraz dzieje?",
+  "situational.helpsGuide": "To pomaga nam poprowadzić Cię przez odpowiednie kroki.",
+  "situational.describePlaceholder": "Opisz, co się dzieje...",
+  "situational.back": "Wstecz",
+  "situational.continue": "Kontynuuj",
+  "situational.describeOwn": "Opisz swoją sytuację własnymi słowami",
+  "tagExit.whatTriggered": "Co to wywołało?",
+  "tagExit.selectAny": "Wybierz wszystkie, które pasują, albo opisz własnymi słowami.",
+  "tagExit.describeTrigger": "Lub opisz, co to wywołało...",
+  "tagExit.continue": "Kontynuuj",
+  "spiralChat.okayForNow": "Na razie jest ze mną OK",
+  "spiralChat.shareMind": "Podziel się tym, co masz na myśli..."
+}

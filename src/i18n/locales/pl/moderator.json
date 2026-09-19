@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "Panel moderacji",
+    "backToDashboard": "Panel"
+  },
+  "tabs": {
+    "flags": "Zgłoszenia ryzyka",
+    "circles": "Moje kręgi",
+    "strikes": "Ostrzeżenia",
+    "logs": "Dziennik"
+  },
+  "stats": {
+    "openFlags": "Otwarte zgłoszenia",
+    "assignedCircles": "Przypisane kręgi",
+    "totalStrikes": "Łączna liczba ostrzeżeń",
+    "resolvedToday": "Rozwiązane dzisiaj"
+  },
+  "flags": {
+    "title": "Kolejka zgłoszeń ryzyka",
+    "noFlags": "Brak otwartych zgłoszeń",
+    "priority": "Priorytet",
+    "high": "Wysoki",
+    "medium": "Średni",
+    "low": "Niski",
+    "review": "Przejrzyj",
+    "resolve": "Rozwiąż",
+    "escalate": "Eskaluj do administratora",
+    "user": "Użytkownik",
+    "reason": "Powód",
+    "createdAt": "Zgłoszono"
+  },
+  "circles": {
+    "title": "Przypisane kręgi",
+    "noCircles": "Brak przypisanych kręgów",
+    "nextSession": "Następna sesja",
+    "members": "Członkowie",
+    "observe": "Obserwuj",
+    "notes": "Notatki z sesji"
+  },
+  "strikes": {
+    "title": "Ostrzeżenia użytkowników",
+    "issueStrike": "Wydaj ostrzeżenie",
+    "reason": "Powód",
+    "violationType": "Rodzaj naruszenia",
+    "user": "Użytkownik",
+    "issuedBy": "Wydane przez",
+    "issuedAt": "Data wydania",
+    "noStrikes": "Nie wydano żadnych ostrzeżeń"
+  },
+  "logs": {
+    "title": "Dziennik moderacji",
+    "noLogs": "Brak wpisów",
+    "action": "Działanie",
+    "moderator": "Moderator",
+    "timestamp": "Znacznik czasu",
+    "details": "Szczegóły"
+  },
+  "violations": {
+    "harassment": "Nękanie",
+    "spam": "Spam",
+    "inappropriateContent": "Niewłaściwa treść",
+    "privacyViolation": "Naruszenie prywatności",
+    "other": "Inne"
+  }
+}

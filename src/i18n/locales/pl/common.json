@@ -1,0 +1,283 @@
+{
+  "nav": {
+    "home": "Strona główna",
+    "dashboard": "Panel",
+    "tracks": "Ścieżki",
+    "circles": "Kręgi",
+    "skills": "Umiejętności",
+    "getHelp": "Uzyskaj pomoc",
+    "profile": "Profil",
+    "logout": "Wyloguj",
+    "login": "Zaloguj się",
+    "signup": "Zarejestruj się",
+    "findTherapist": "Znajdź terapeutę",
+    "therapistPortal": "Portal terapeuty",
+    "moderation": "Moderacja",
+    "admin": "Administrator",
+    "enterprise": "Organizacja",
+    "checkIn": "Check-in",
+    "clients": "Klienci",
+    "org": "Organizacja",
+    "moderate": "Moderuj",
+    "back": "Wstecz",
+    "crisis": "Kryzys",
+    "resources": "Zasoby",
+    "console": "Panel",
+    "applyTherapist": "Zgłoś się jako terapeuta",
+    "growth": "Moje postępy",
+    "reflections": "Refleksje",
+    "progress": "Postępy",
+    "history": "Historia"
+  },
+  "myTherapist": {
+    "title": "Mój terapeuta",
+    "connected": "Połączono",
+    "invitePending": "Zaproszenie oczekuje",
+    "connectionRequest": "Prośba o połączenie z terapeutą",
+    "wantsToConnect": "{{name}} chce się z Tobą połączyć",
+    "aTherapist": "Terapeuta",
+    "accept": "Zaakceptuj",
+    "decline": "Odrzuć",
+    "acceptInvite": "Zaakceptuj zaproszenie",
+    "connectionAccepted": "Połączenie z terapeutą zaakceptowane!",
+    "inviteDeclined": "Zaproszenie odrzucone",
+    "inviteReceived": "Otrzymano zaproszenie od terapeuty",
+    "inviteDesc": "{{name}} zaprosił/a Cię do połączenia. Zaakceptuj, aby rozpocząć swoją drogę terapeutyczną.",
+    "viewDashboard": "Zobacz panel terapeuty",
+    "messageBtn": "Napisz do terapeuty",
+    "exercises": "Moje ćwiczenia",
+    "sessions": "Sesje",
+    "noExercises": "Nie przypisano jeszcze żadnych ćwiczeń",
+    "noSessions": "Brak zaplanowanych sesji wideo",
+    "backToDashboard": "Wróć do panelu",
+    "noConnection": "Brak połączenia z terapeutą",
+    "noConnectionDesc": "Nie masz aktywnego połączenia z terapeutą. Zaakceptuj zaproszenie ze swojego panelu.",
+    "defaultName": "Twój terapeuta",
+    "connectedSince": "Połączono od {{date}}",
+    "dueDate": "Termin: {{date}}",
+    "statusCompleted": "Ukończone",
+    "statusInProgress": "W trakcie",
+    "statusPending": "Oczekujące"
+  },
+  "actions": {
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "continue": "Kontynuuj",
+    "back": "Wstecz",
+    "next": "Dalej",
+    "submit": "Wyślij",
+    "close": "Zamknij",
+    "edit": "Edytuj",
+    "delete": "Usuń",
+    "loading": "Ładowanie...",
+    "tryAgain": "Spróbuj ponownie"
+  },
+  "errors": {
+    "generic": "Coś poszło nie tak",
+    "networkError": "Błąd sieci. Sprawdź swoje połączenie.",
+    "unauthorized": "Nie masz uprawnień do wykonania tej czynności."
+  },
+  "time": {
+    "today": "Dzisiaj",
+    "yesterday": "Wczoraj",
+    "daysAgo": "{{count}} dni temu",
+    "weeksAgo": "{{count}} tygodni temu",
+    "monthsAgo": "{{count}} miesięcy temu"
+  },
+  "disclaimer": {
+    "title": "Ważna informacja",
+    "text": "Theralink nie zastępuje profesjonalnego leczenia zdrowia psychicznego. Jeśli przeżywasz kryzys, poszukaj natychmiastowej pomocy."
+  },
+  "footer": {
+    "brandTagline": "Wsparcie między sesjami",
+    "colClients": "Dla klientów",
+    "colTherapists": "Dla terapeutów",
+    "colLegal": "Informacje prawne",
+    "linkHowItWorks": "Jak to działa",
+    "linkPrivacy": "Prywatność",
+    "linkGetStarted": "Zacznij teraz",
+    "linkTherapistPage": "Strona dla terapeutów",
+    "linkEarlyAccess": "Wcześniejszy dostęp",
+    "linkPrivacyPolicy": "Polityka prywatności",
+    "linkTerms": "Regulamin",
+    "linkGdpr": "Oświadczenie RODO",
+    "builtFor": "Stworzone dla terapeutów i ich klientów · Wielka Brytania",
+    "badgeGdpr": "RODO",
+    "badgeUk": "UK"
+  },
+  "questionnaire": {
+    "somethingElse": "Coś innego...",
+    "tellUsMore": "Powiedz nam więcej...",
+    "selectAllThatApply": "Zaznacz wszystkie, które pasują",
+    "continueToSignUp": "Przejdź do rejestracji",
+    "applyAsTherapist": "Zgłoś się jako terapeuta",
+    "continue": "Kontynuuj",
+    "skip": "Pomiń",
+    "stepOf": "{{current}} z {{total}}",
+    "professionalPath": "🌿 Jesteś na ścieżce profesjonalnej. skonfigurujemy Cię jako terapeutę",
+    "alreadyHaveAccount": "Masz już konto? Zaloguj się",
+    "charCount": "{{current}}/{{max}}"
+  },
+  "aria": {
+    "sendFeedback": "Wyślij opinię",
+    "dismissInstallPrompt": "Zamknij monit o instalację",
+    "mainNavigation": "Nawigacja główna",
+    "circleActions": "Działania kręgu",
+    "reportCircle": "Zgłoś problem z tym kręgiem",
+    "theralinkHome": "Strona główna Theralink",
+    "userActions": "Działania użytkownika",
+    "settings": "Ustawienia",
+    "dashboardInsights": "Statystyki panelu",
+    "dismiss": "Zamknij",
+    "dismissBanner": "Zamknij baner",
+    "notificationList": "Lista powiadomień",
+    "toggleMenu": "Przełącz menu",
+    "featureInfo": "Informacje o funkcji",
+    "toggleSidebar": "Przełącz pasek boczny",
+    "pagination": "paginacja",
+    "previousPage": "Przejdź do poprzedniej strony",
+    "nextPage": "Przejdź do następnej strony",
+    "breadcrumb": "ścieżka nawigacji"
+  },
+  "seo": {
+    "landing": {
+      "title": "Theralink - system operacyjny dla nowoczesnej terapii",
+      "description": "Prywatne schronienie dla osób indywidualnych i wydajny system zarządzania klientami dla terapeutów, połączone w jednej potężnej platformie."
+    },
+    "auth": {
+      "title": "Zaloguj się lub załóż konto",
+      "description": "Zaloguj się do swojego konta Theralink lub załóż nowe, aby rozpocząć drogę do regulacji emocjonalnej i klarowności umysłu."
+    },
+    "dashboard": {
+      "title": "Twój panel",
+      "description": "Śledź swoje postępy, korzystaj ze ścieżek prowadzonych i zarządzaj swoją drogą do dobrostanu emocjonalnego dzięki spersonalizowanym rekomendacjom."
+    },
+    "checkIn": {
+      "title": "Codzienny check-in",
+      "description": "Poświęć 60 sekund, by zastanowić się, jak się czujesz. Śledź swój nastrój, poziom stresu i buduj samoświadomość w czasie."
+    },
+    "tracks": {
+      "title": "Ścieżki prowadzone",
+      "description": "Odkryj 12 uporządkowanych ścieżek samopomocy dotyczących lęku, depresji, wypalenia, relacji i regulacji emocji."
+    },
+    "circles": {
+      "title": "Kręgi wsparcia rówieśniczego",
+      "description": "Dołącz do moderowanych grup wsparcia rówieśniczego, by połączyć się z innymi na podobnej drodze. Bezpiecznie, w sposób ustrukturyzowany i wspierający."
+    },
+    "skillLibrary": {
+      "title": "Biblioteka umiejętności",
+      "description": "Przeglądaj i ćwicz umiejętności radzenia sobie: oddychanie, uziemienie, regulację emocji i przeformułowanie poznawcze."
+    },
+    "getHelp": {
+      "title": "Uzyskaj pomoc teraz",
+      "description": "Skorzystaj z zasobów kryzysowych, kontaktów awaryjnych i natychmiastowych technik uziemienia, gdy potrzebujesz wsparcia od razu."
+    },
+    "emergencyCalm": {
+      "title": "Doraźne uspokojenie",
+      "description": "Prowadzone ćwiczenia oddechowe, uziemienia i skanowania ciała, które pomagają się uregulować w chwilach trudności."
+    },
+    "supportChat": {
+      "title": "Czat wsparcia AI",
+      "description": "Porozmawiaj o tym, co Cię zaprząta, z naszym wspierającym towarzyszem AI. Uzyskaj spersonalizowane wskazówki i strategie radzenia sobie."
+    },
+    "profile": {
+      "title": "Twój profil i ustawienia",
+      "description": "Zarządzaj ustawieniami konta, preferencjami, celami i opcjami prywatności."
+    },
+    "questionnaire": {
+      "title": "Poznajmy się",
+      "description": "Odpowiedz na kilka pytań, by pomóc nam dostosować Twoje doświadczenie z Theralink."
+    },
+    "onboarding": {
+      "title": "Witamy w Theralink",
+      "description": "Dokończ konfigurację, by rozpocząć swoją spersonalizowaną drogę do dobrostanu emocjonalnego."
+    },
+    "journal": {
+      "title": "Twój dziennik",
+      "description": "Zastanów się nad swoją drogą dzięki osobistym notatkom, historii śledzenia nastroju i spostrzeżeniom w czasie."
+    },
+    "reflections": {
+      "title": "Moje refleksje",
+      "description": "Przeglądaj i pisz osobiste refleksje ze swoich codziennych check-inów. Przestrzeń dla samoświadomości i rozwoju."
+    },
+    "activity": {
+      "title": "Aktywność i seria",
+      "description": "Zobacz pełną historię swojej aktywności i śledź swoją codzienną serię check-inów, umiejętności, refleksji i innych."
+    },
+    "notFound": {
+      "title": "Strona nie znaleziona",
+      "description": "Strona, której szukasz, nie istnieje. Wróć na stronę główną, aby kontynuować."
+    },
+    "dpa": {
+      "title": "Umowa powierzenia przetwarzania danych",
+      "description": "Jak Theralink przetwarza dane osobowe w imieniu terapeutów, zgodnie z brytyjskim RODO i Data Protection Act 2018."
+    },
+    "safeguarding": {
+      "title": "Polityka ochrony",
+      "description": "Podejście Theralink do ochrony użytkowników zagrożonych krzywdą, w tym wykrywanie kryzysów, procedury eskalacji i obowiązek opieki."
+    },
+    "therapistAgreement": {
+      "title": "Umowa dla terapeutów",
+      "description": "Zasady regulujące relację zawodową między terapeutami a platformą Theralink."
+    },
+    "acceptableUse": {
+      "title": "Polityka akceptowalnego użytkowania",
+      "description": "Zasady platformy i oczekiwania wobec wszystkich użytkowników Theralink, w tym zabronione zachowania i egzekwowanie zasad."
+    },
+    "progress": {
+      "title": "Postępy i spostrzeżenia",
+      "description": "Zobacz trendy nastroju, regularność check-inów i spersonalizowane spostrzeżenia z codziennych refleksji. Twoje prywatne postępy w dobrostanie w czasie."
+    }
+  },
+  "questionnaireQuestions": {
+    "intent": {
+      "question": "Co najlepiej Cię opisuje?",
+      "therapist": "Jestem terapeutą lub klinicystą",
+      "counsellor": "Jestem doradcą lub psychologiem",
+      "coach": "Jestem coachem lub specjalistą ds. dobrostanu",
+      "client": "Jestem klientem szukającym wsparcia",
+      "organisation": "Reprezentuję klinikę lub organizację",
+      "exploring": "Po prostu poznaję Theralink"
+    },
+    "clientGoals": {
+      "question": "Co sprowadza Cię do Theralink?",
+      "anxiety": "Lęk i zamartwianie się",
+      "stress": "Stres i wypalenie",
+      "depression": "Obniżony nastrój lub depresja",
+      "relationships": "Wyzwania w relacjach",
+      "self_worth": "Poczucie własnej wartości i pewność siebie",
+      "trauma": "Trauma i przeszłe wydarzenia",
+      "life_change": "Zmiany i przejścia życiowe",
+      "general": "Ogólny dobrostan psychiczny"
+    },
+    "clientPreference": {
+      "question": "Jakiego rodzaju wsparcia szukasz?",
+      "therapist": "Praca z terapeutą lub doradcą",
+      "self_guided": "Narzędzia i ćwiczenia samopomocowe",
+      "peer_support": "Wsparcie rówieśnicze i kręgi grupowe",
+      "ai_companion": "Check-iny i wsparcie w czacie z AI",
+      "not_sure": "Jeszcze nie wiem. rozglądam się"
+    },
+    "therapistGoals": {
+      "question": "W czym ma Ci pomóc Theralink?",
+      "client_engagement": "Poprawa zaangażowania i wyników klientów",
+      "session_prep": "Szybsze przygotowanie do sesji i notatki",
+      "emotional_support": "Zapewnienie klientom narzędzi do regulacji emocji",
+      "between_sessions": "Wspieranie klientów między sesjami",
+      "group_work": "Prowadzenie terapii grupowej lub kręgów",
+      "marketplace": "Docieranie do nowych klientów poprzez rynek terapeutów"
+    },
+    "therapistPreference": {
+      "question": "Jak głównie pracujesz?",
+      "solo": "Prywatna praktyka indywidualna",
+      "clinic": "Klinika lub praktyka grupowa",
+      "organisation": "Organizacja lub dobrostan pracowników",
+      "remote": "W pełni zdalnie / telezdrowie"
+    },
+    "context": {
+      "question": "Czy chcesz nam coś powiedzieć, zanim zaczniesz?",
+      "placeholder": "Opcjonalnie. podziel się czymkolwiek, co pomoże nam spersonalizować Twoje doświadczenie.",
+      "therapistPlaceholder": "Opcjonalnie. opowiedz nam o swojej praktyce, bazie klientów lub celach."
+    }
+  }
+}

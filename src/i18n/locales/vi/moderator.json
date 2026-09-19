@@ -1,0 +1,65 @@
+{
+  "header": {
+    "title": "Bảng điều khiển kiểm duyệt",
+    "backToDashboard": "Bảng điều khiển"
+  },
+  "tabs": {
+    "flags": "Cờ cảnh báo rủi ro",
+    "circles": "Vòng tròn của tôi",
+    "strikes": "Cảnh cáo",
+    "logs": "Nhật ký"
+  },
+  "stats": {
+    "openFlags": "Cờ cảnh báo đang mở",
+    "assignedCircles": "Vòng tròn được phân công",
+    "totalStrikes": "Tổng số cảnh cáo",
+    "resolvedToday": "Đã giải quyết hôm nay"
+  },
+  "flags": {
+    "title": "Hàng chờ cờ cảnh báo rủi ro",
+    "noFlags": "Không có cờ cảnh báo nào đang mở",
+    "priority": "Mức độ ưu tiên",
+    "high": "Cao",
+    "medium": "Trung bình",
+    "low": "Thấp",
+    "review": "Xem xét",
+    "resolve": "Giải quyết",
+    "escalate": "Chuyển lên quản trị viên",
+    "user": "Người dùng",
+    "reason": "Lý do",
+    "createdAt": "Thời điểm gắn cờ"
+  },
+  "circles": {
+    "title": "Vòng tròn được phân công",
+    "noCircles": "Không có vòng tròn nào được phân công",
+    "nextSession": "Buổi tiếp theo",
+    "members": "Thành viên",
+    "observe": "Quan sát",
+    "notes": "Ghi chú buổi"
+  },
+  "strikes": {
+    "title": "Cảnh cáo người dùng",
+    "issueStrike": "Ban hành cảnh cáo",
+    "reason": "Lý do",
+    "violationType": "Loại vi phạm",
+    "user": "Người dùng",
+    "issuedBy": "Ban hành bởi",
+    "issuedAt": "Ban hành lúc",
+    "noStrikes": "Không có cảnh cáo nào được ban hành"
+  },
+  "logs": {
+    "title": "Nhật ký kiểm duyệt",
+    "noLogs": "Không có nhật ký",
+    "action": "Hành động",
+    "moderator": "Kiểm duyệt viên",
+    "timestamp": "Thời gian",
+    "details": "Chi tiết"
+  },
+  "violations": {
+    "harassment": "Quấy rối",
+    "spam": "Thư rác",
+    "inappropriateContent": "Nội dung không phù hợp",
+    "privacyViolation": "Vi phạm quyền riêng tư",
+    "other": "Khác"
+  }
+}

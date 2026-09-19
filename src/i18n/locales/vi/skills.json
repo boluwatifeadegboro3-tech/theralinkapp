@@ -1,0 +1,82 @@
+{
+  "description": "Bộ công cụ cá nhân của bạn với {{count}} kỹ năng trị liệu. Mỗi kỹ năng là một bài tập thực tế bạn có thể sử dụng bất cứ lúc nào để quản lý căng thẳng, điều hòa cảm xúc và xây dựng khả năng phục hồi. Chạm vào bất kỳ kỹ năng nào để tìm hiểu thêm và bắt đầu luyện tập.",
+  "header": {
+    "title": "Thư viện kỹ năng của bạn",
+    "backToDashboard": "Bảng điều khiển"
+  },
+  "search": {
+    "placeholder": "Tìm theo tên kỹ năng, danh mục, hoặc điều bạn cần trợ giúp...",
+    "noResults": "Chúng tôi không tìm thấy kỹ năng nào phù hợp với tìm kiếm của bạn. Hãy thử từ khóa khác hoặc duyệt theo danh mục ở trên.",
+    "clearSearch": "Xóa tìm kiếm"
+  },
+  "list": {
+    "allSkills": "Tất cả kỹ năng",
+    "favorites": "Yêu thích",
+    "practiced": "Đã luyện gần đây",
+    "recommended": "Đề xuất"
+  },
+  "card": {
+    "practice": "Bắt đầu luyện tập",
+    "duration": "{{minutes}} phút",
+    "practiced": "Bạn đã luyện kỹ năng này {{count}} lần",
+    "lastPracticed": "Lần luyện gần nhất {{date}}",
+    "confidence": "Sự tự tin: {{level}}/5"
+  },
+  "practice": {
+    "start": "Bắt đầu luyện tập",
+    "pause": "Tạm dừng",
+    "resume": "Tiếp tục",
+    "complete": "Hoàn thành",
+    "skip": "Bỏ qua",
+    "instructions": "Hướng dẫn từng bước",
+    "listenAloud": "Nghe đọc to",
+    "stopAudio": "Dừng âm thanh",
+    "beginPractice": "Tôi đã sẵn sàng. Bắt đầu luyện tập",
+    "quickReference": "Hướng dẫn từng bước (làm theo)",
+    "donePracticing": "Tôi đã xong. Kết thúc luyện tập",
+    "niceWork": "Làm tốt lắm, bạn đã hoàn thành phần luyện tập của mình!",
+    "practicedFor": "Bạn đã dành {{time}} cho kỹ năng này — mỗi khoảnh khắc đều góp phần xây dựng khả năng phục hồi.",
+    "confidenceQuestion": "Trên thang điểm từ 1 đến 5, bạn cảm thấy tự tin đến mức nào khi tự sử dụng kỹ năng này vào lần tới?",
+    "reflectionsQuestion": "Hãy dành một chút thời gian để chiêm nghiệm. Bạn nhận thấy điều gì trong lúc luyện tập này?",
+    "reflectionsPlaceholder": "Ví dụ: Cơ thể bạn cảm thấy thế nào? Có suy nghĩ nào xuất hiện không? Có điều gì bất ngờ hoặc khó khăn không?",
+    "logPractice": "Lưu và ghi lại phần luyện tập này",
+    "introHint": "Đọc qua hướng dẫn bên dưới, sau đó chạm vào bắt đầu khi bạn sẵn sàng. Không cần vội — hãy đi theo nhịp độ của riêng bạn.",
+    "timerHint": "Bộ đếm giờ chỉ để theo dõi thôi — hãy dành bao nhiêu thời gian bạn cần. Tạm dừng bất cứ lúc nào."
+  },
+  "confidence": {
+    "title": "Bạn cảm thấy tự tin đến mức nào?",
+    "notConfident": "Không tự tin",
+    "somewhat": "Phần nào",
+    "confident": "Tự tin",
+    "veryConfident": "Rất tự tin"
+  },
+  "streak": {
+    "title": "Chuỗi ngày luyện tập",
+    "days": "{{count}} ngày",
+    "day": "ngày liên tục",
+    "keepGoing": "Bạn đang có phong độ rất tốt. Hãy tiếp tục duy trì chuỗi ngày của mình!",
+    "startStreak": "Luyện tập một kỹ năng hôm nay để bắt đầu chuỗi ngày của bạn!"
+  },
+  "categories": {
+    "breathing": "Hơi thở",
+    "grounding": "Giữ vững tinh thần",
+    "mindfulness": "Chánh niệm",
+    "relaxation": "Thư giãn",
+    "cognitive": "Nhận thức",
+    "emotional": "Điều hòa cảm xúc",
+    "behavioral": "Hành vi",
+    "social": "Xã hội",
+    "all": "Tất cả danh mục",
+    "description": "Lọc kỹ năng theo danh mục để tìm những gì phù hợp nhất với nhu cầu hiện tại của bạn"
+  },
+  "difficulty": {
+    "beginner": "Người mới bắt đầu",
+    "intermediate": "Trung cấp",
+    "advanced": "Nâng cao"
+  },
+  "daily": {
+    "title": "Kỹ năng đề xuất hôm nay",
+    "basedOn": "Dựa trên các lần điểm danh gần đây của bạn",
+    "tryThis": "Thử ngay"
+  }
+}

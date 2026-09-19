@@ -1,0 +1,86 @@
+{
+  "header": {
+    "title": "Bảng điều khiển quản trị",
+    "backToDashboard": "Bảng điều khiển"
+  },
+  "tabs": {
+    "users": "Người dùng",
+    "circles": "Vòng tròn",
+    "tracks": "Lộ trình",
+    "agendas": "Chương trình",
+    "riskFlags": "Cờ cảnh báo rủi ro",
+    "moderators": "Kiểm duyệt viên",
+    "verifications": "Xác minh",
+    "analytics": "Phân tích"
+  },
+  "stats": {
+    "totalUsers": "Tổng số người dùng",
+    "activeToday": "Hoạt động hôm nay",
+    "premiumUsers": "Người dùng Premium",
+    "openRiskFlags": "Cờ cảnh báo rủi ro đang mở",
+    "pendingVerifications": "Xác minh đang chờ"
+  },
+  "users": {
+    "title": "Quản lý người dùng",
+    "search": "Tìm người dùng...",
+    "filter": "Lọc theo vai trò",
+    "allRoles": "Tất cả vai trò",
+    "viewProfile": "Xem hồ sơ",
+    "editRole": "Chỉnh sửa vai trò",
+    "suspend": "Tạm ngưng người dùng",
+    "delete": "Xóa người dùng",
+    "lastActive": "Hoạt động gần nhất",
+    "joined": "Tham gia",
+    "role": "Vai trò"
+  },
+  "roles": {
+    "user": "Người dùng",
+    "therapist": "Nhà trị liệu",
+    "moderator": "Kiểm duyệt viên",
+    "admin": "Quản trị viên",
+    "enterprise_admin": "Quản trị viên doanh nghiệp"
+  },
+  "circles": {
+    "title": "Quản lý vòng tròn",
+    "create": "Tạo vòng tròn",
+    "edit": "Chỉnh sửa vòng tròn",
+    "delete": "Xóa vòng tròn",
+    "assignModerator": "Phân công kiểm duyệt viên",
+    "viewMembers": "Xem thành viên"
+  },
+  "tracks": {
+    "title": "Quản lý lộ trình",
+    "create": "Tạo lộ trình",
+    "edit": "Chỉnh sửa lộ trình",
+    "publish": "Xuất bản",
+    "unpublish": "Ngừng xuất bản",
+    "modules": "Bài học"
+  },
+  "riskFlags": {
+    "title": "Quản lý cờ cảnh báo rủi ro",
+    "open": "Đang mở",
+    "resolved": "Đã giải quyết",
+    "review": "Xem xét",
+    "resolve": "Đánh dấu đã giải quyết",
+    "escalate": "Chuyển cấp cao hơn",
+    "reason": "Lý do",
+    "createdAt": "Đã tạo"
+  },
+  "verifications": {
+    "title": "Xác minh thông tin xác nhận",
+    "pending": "Đang chờ",
+    "approved": "Đã duyệt",
+    "rejected": "Đã từ chối",
+    "review": "Xem xét thông tin xác nhận",
+    "approve": "Duyệt",
+    "reject": "Từ chối"
+  },
+  "analytics": {
+    "title": "Phân tích nền tảng",
+    "userGrowth": "Tăng trưởng người dùng",
+    "engagement": "Chỉ số gắn kết",
+    "circleAnalytics": "Phân tích vòng tròn",
+    "trackPopularity": "Mức độ phổ biến của lộ trình",
+    "funnelAnalysis": "Phân tích phễu chuyển đổi"
+  }
+}

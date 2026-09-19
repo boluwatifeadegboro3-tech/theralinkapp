@@ -1,0 +1,68 @@
+{
+  "plans": {
+    "free": "Miễn phí",
+    "premium": "Premium",
+    "premiumAnnual": "Premium hằng năm"
+  },
+  "features": {
+    "basicCheckins": "3 lần điểm danh với Thera mỗi ngày",
+    "basicGrounding": "Công cụ giữ vững tinh thần & hơi thở cơ bản",
+    "breathPacing": "Bài tập điều tiết nhịp thở",
+    "readOnlyContent": "Thư viện tài nguyên sức khỏe tâm thần",
+    "limitedSpiral": "1 lần Chặn vòng xoáy cảm xúc mỗi ngày",
+    "limitedCalmNow": "2 phiên Bình tĩnh ngay mỗi ngày",
+    "unlimitedAI": "Thera không giới hạn — người bạn đồng hành AI ghi nhớ bạn",
+    "fullSpiral": "Chặn vòng xoáy cảm xúc tức thì — bất cứ lúc nào, không giới hạn",
+    "unlimitedCalmNow": "Bình tĩnh ngay theo yêu cầu — không giới hạn hằng ngày",
+    "personalizedRegulation": "Điều hòa cá nhân hóa — phù hợp với những gì hiệu quả cho bạn",
+    "contextAware": "Phản hồi nhận biết ngữ cảnh, học hỏi từ bạn",
+    "nightMode": "Hỗ trợ ban đêm — luôn ở đó khi khó khăn nhất",
+    "humanCoaching": "Quyền truy cập huấn luyện 1-1 với con người",
+    "prioritySupport": "Hỗ trợ ưu tiên & truy cập sớm các tính năng mới",
+    "fourMonthsFree": "Miễn phí 4 tháng — giá trị tốt nhất"
+  },
+  "upgrade": {
+    "title": "Nâng cấp lên Premium",
+    "subtitle": "Mở khóa toàn bộ bộ công cụ sức khỏe tinh thần của bạn",
+    "monthly": "Hằng tháng",
+    "yearly": "Hằng năm",
+    "save": "Tiết kiệm {{percent}}%",
+    "perMonth": "/tháng",
+    "perYear": "/năm",
+    "subscribe": "Đăng ký",
+    "currentPlan": "Gói hiện tại",
+    "earlyBird": "Giá ưu đãi đăng ký sớm"
+  },
+  "gate": {
+    "title": "Tính năng Premium",
+    "description": "Tính năng này yêu cầu gói đăng ký Premium",
+    "unlock": "Mở khóa với Premium",
+    "learnMore": "Tìm hiểu thêm"
+  },
+  "limit": {
+    "title": "Đã đạt giới hạn sử dụng",
+    "aiMessages": "Bạn đã dùng hết lượt điểm danh với Thera cho hôm nay",
+    "spiral": "Bạn đã đạt giới hạn Chặn vòng xoáy cảm xúc hằng ngày",
+    "calmNow": "Bạn đã đạt giới hạn Bình tĩnh ngay hằng ngày",
+    "upgradePrompt": "Nâng cấp để có quyền truy cập không giới hạn"
+  },
+  "manage": {
+    "title": "Quản lý gói đăng ký",
+    "currentPlan": "Gói hiện tại",
+    "nextBilling": "Ngày thanh toán tiếp theo",
+    "cancel": "Hủy gói đăng ký",
+    "resume": "Tiếp tục gói đăng ký",
+    "updatePayment": "Cập nhật phương thức thanh toán"
+  },
+  "referral": {
+    "title": "Giới thiệu bạn bè",
+    "description": "Nhận {{days}} ngày miễn phí cho mỗi người bạn đăng ký",
+    "yourCode": "Mã giới thiệu của bạn",
+    "copy": "Sao chép mã",
+    "copied": "Đã sao chép!",
+    "share": "Chia sẻ",
+    "referrals": "Người bạn đã giới thiệu",
+    "pending": "Đang chờ",
+    "converted": "Đã chuyển đổi"
+  }
+}

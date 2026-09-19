@@ -1,0 +1,86 @@
+{
+  "header": {
+    "title": "คอนโซลผู้ดูแลระบบ",
+    "backToDashboard": "แดชบอร์ด"
+  },
+  "tabs": {
+    "users": "ผู้ใช้",
+    "circles": "กลุ่ม",
+    "tracks": "คอร์สฝึก",
+    "agendas": "กำหนดการ",
+    "riskFlags": "สัญญาณความเสี่ยง",
+    "moderators": "ผู้กลั่นกรอง",
+    "verifications": "การยืนยันตัวตน",
+    "analytics": "การวิเคราะห์ข้อมูล"
+  },
+  "stats": {
+    "totalUsers": "ผู้ใช้ทั้งหมด",
+    "activeToday": "ใช้งานวันนี้",
+    "premiumUsers": "ผู้ใช้พรีเมียม",
+    "openRiskFlags": "สัญญาณความเสี่ยงที่เปิดอยู่",
+    "pendingVerifications": "การยืนยันตัวตนที่รอดำเนินการ"
+  },
+  "users": {
+    "title": "การจัดการผู้ใช้",
+    "search": "ค้นหาผู้ใช้...",
+    "filter": "กรองตามบทบาท",
+    "allRoles": "บทบาททั้งหมด",
+    "viewProfile": "ดูโปรไฟล์",
+    "editRole": "แก้ไขบทบาท",
+    "suspend": "ระงับผู้ใช้",
+    "delete": "ลบผู้ใช้",
+    "lastActive": "ใช้งานล่าสุด",
+    "joined": "เข้าร่วมเมื่อ",
+    "role": "บทบาท"
+  },
+  "roles": {
+    "user": "ผู้ใช้",
+    "therapist": "นักบำบัด",
+    "moderator": "ผู้กลั่นกรอง",
+    "admin": "ผู้ดูแลระบบ",
+    "enterprise_admin": "ผู้ดูแลระบบองค์กร"
+  },
+  "circles": {
+    "title": "การจัดการกลุ่ม",
+    "create": "สร้างกลุ่ม",
+    "edit": "แก้ไขกลุ่ม",
+    "delete": "ลบกลุ่ม",
+    "assignModerator": "มอบหมายผู้กลั่นกรอง",
+    "viewMembers": "ดูสมาชิก"
+  },
+  "tracks": {
+    "title": "การจัดการคอร์สฝึก",
+    "create": "สร้างคอร์สฝึก",
+    "edit": "แก้ไขคอร์สฝึก",
+    "publish": "เผยแพร่",
+    "unpublish": "ยกเลิกการเผยแพร่",
+    "modules": "โมดูล"
+  },
+  "riskFlags": {
+    "title": "การจัดการสัญญาณความเสี่ยง",
+    "open": "เปิดอยู่",
+    "resolved": "แก้ไขแล้ว",
+    "review": "ตรวจสอบ",
+    "resolve": "ทำเครื่องหมายว่าแก้ไขแล้ว",
+    "escalate": "ส่งต่อระดับสูงขึ้น",
+    "reason": "เหตุผล",
+    "createdAt": "สร้างเมื่อ"
+  },
+  "verifications": {
+    "title": "การยืนยันเอกสารรับรอง",
+    "pending": "รอดำเนินการ",
+    "approved": "อนุมัติแล้ว",
+    "rejected": "ถูกปฏิเสธ",
+    "review": "ตรวจสอบเอกสารรับรอง",
+    "approve": "อนุมัติ",
+    "reject": "ปฏิเสธ"
+  },
+  "analytics": {
+    "title": "การวิเคราะห์ข้อมูลแพลตฟอร์ม",
+    "userGrowth": "การเติบโตของผู้ใช้",
+    "engagement": "ตัวชี้วัดการมีส่วนร่วม",
+    "circleAnalytics": "การวิเคราะห์ข้อมูลกลุ่ม",
+    "trackPopularity": "ความนิยมของคอร์สฝึก",
+    "funnelAnalysis": "การวิเคราะห์ขั้นตอนการใช้งาน"
+  }
+}

@@ -1,0 +1,408 @@
+{
+  "allToolsHub": {
+    "title": "Tất cả công cụ",
+    "subtitle": "Công cụ trị liệu dựa trên bằng chứng",
+    "search": "Tìm công cụ...",
+    "categories": "Danh mục",
+    "favorites": "Yêu thích",
+    "noFavorites": "Chưa có mục yêu thích nào",
+    "noResults": "Không có công cụ nào khớp với tìm kiếm của bạn",
+    "recentlyUsed": "Đã dùng gần đây",
+    "back": "Quay lại"
+  },
+  "habitTracker": {
+    "title": "Theo dõi thói quen",
+    "description": "Xây dựng thói quen hằng ngày đều đặn. Đánh dấu mỗi ngày để xem tiến trình hằng tuần của bạn.",
+    "addPlaceholder": "ví dụ: Uống thuốc, Đi bộ 15 phút...",
+    "emptyState": "Thêm thói quen đầu tiên của bạn ở trên để bắt đầu theo dõi",
+    "habitColumn": "Thói quen",
+    "habitAdded": "Đã thêm thói quen",
+    "habitRemoved": "Đã xóa thói quen"
+  },
+  "microTaskGoals": {
+    "title": "Mục tiêu nhiệm vụ nhỏ",
+    "description": "Đặt một mục tiêu, chia nhỏ thành các bước nhỏ. Những chiến thắng nhỏ tạo nên đà tiến.",
+    "goalPlaceholder": "ví dụ: Cải thiện thói quen ngủ",
+    "taskPlaceholder": "Thêm một nhiệm vụ nhỏ...",
+    "emptyState": "Tạo mục tiêu đầu tiên của bạn để bắt đầu",
+    "goalCompleted": "🎉 Đã hoàn thành mục tiêu!"
+  },
+  "exposureLadder": {
+    "title": "Thang phơi nhiễm",
+    "description": "Dần dần đối mặt với những tình huống đáng sợ, bắt đầu từ ít đến nhiều gây lo âu nhất.",
+    "addStep": "Thêm bước",
+    "placeholder": "Mô tả tình huống đáng sợ...",
+    "intensityLabel": "Cường độ",
+    "markSuccess": "Đánh dấu là lần thử thành công",
+    "recordAttempt": "Ghi lại lần thử",
+    "emptyState": "Chưa có mục nào. Thêm nỗi sợ đầu tiên của bạn để bắt đầu.",
+    "overallProgress": "Tiến trình tổng thể",
+    "leastScary": "Ít đáng sợ nhất",
+    "mostScary": "Đáng sợ nhất",
+    "howToUse": "Cách sử dụng:",
+    "added": "Đã thêm vào thang của bạn",
+    "greatProgress": "Tiến bộ tuyệt vời! 🎉",
+    "everyAttempt": "Mỗi lần thử đều xây dựng sức mạnh",
+    "cancel": "Hủy"
+  },
+  "thoughtChallenger": {
+    "title": "Thử thách suy nghĩ",
+    "description": "Thử thách các mẫu suy nghĩ không hữu ích bằng kỹ thuật CBT.",
+    "emotionPlaceholder": "Hoặc nhập cảm xúc của riêng bạn...",
+    "evidenceForPlaceholder": "Sự thật hoặc trải nghiệm nào ủng hộ suy nghĩ này? Hãy trung thực...",
+    "evidenceAgainstPlaceholder": "Bằng chứng nào mâu thuẫn với suy nghĩ này? Hãy cân nhắc...",
+    "balancedPlaceholder": "Viết một phiên bản cân bằng và thực tế hơn của suy nghĩ này...",
+    "prev": "Trước đó",
+    "next": "Tiếp theo",
+    "history": "Thử thách trước đây",
+    "guidingQuestions": "Câu hỏi định hướng",
+    "saved": "Đã lưu thử thách suy nghĩ!",
+    "newChallenge": "Thử thách mới",
+    "saveComplete": "Lưu & Hoàn thành",
+    "howItWorks": "Cách hoạt động"
+  },
+  "worryTimeScheduler": {
+    "title": "Lên lịch thời gian lo lắng",
+    "description": "Gác lại những lo lắng của bạn ở đây và xử lý chúng trong thời gian lo lắng đã lên lịch.",
+    "worryPlaceholder": "Điều gì đang khiến bạn lo lắng?",
+    "processPlaceholder": "Lo lắng này có thể hành động được không? Bạn có thể làm gì về nó?",
+    "worryParked": "Đã gác lại lo lắng!",
+    "worryParkedDesc": "Bạn có thể xử lý nó trong thời gian lo lắng đã lên lịch.",
+    "worryProcessed": "Đã xử lý lo lắng!",
+    "worryProcessedDesc": "Làm tốt lắm khi đã vượt qua nó.",
+    "parkedWorries": "Những lo lắng đã gác lại",
+    "scheduleTime": "Lên lịch thời gian lo lắng",
+    "process": "Xử lý",
+    "park": "Gác lại lo lắng này",
+    "addWorry": "Thêm một lo lắng để xử lý sau",
+    "processTitle": "Xử lý lo lắng này",
+    "whatDecided": "Bạn đã quyết định/nhận ra điều gì?",
+    "markProcessed": "Đánh dấu là đã xử lý"
+  },
+  "energyAudit": {
+    "title": "Kiểm tra năng lượng",
+    "description": "Theo dõi những gì làm cạn kiệt và bổ sung năng lượng của bạn trong suốt cả ngày.",
+    "drains": "Nguồn hao hụt năng lượng",
+    "gains": "Nguồn bổ sung năng lượng",
+    "customDrainPlaceholder": "Nguồn hao hụt tùy chỉnh...",
+    "customGainPlaceholder": "Nguồn bổ sung tùy chỉnh...",
+    "saved": "Đã lưu kiểm tra năng lượng!",
+    "savedDesc": "Theo dõi các mẫu hình của bạn theo thời gian.",
+    "cognitiveLoad": "Tải trọng nhận thức",
+    "decisions": "Quyết định đã đưa ra"
+  },
+  "behavioralActivation": {
+    "title": "Nhật ký kích hoạt hành vi",
+    "description": "Lên lịch và theo dõi các hoạt động nâng cao tâm trạng để chống lại trầm cảm.",
+    "activityPlaceholder": "Hoặc thêm hoạt động của riêng bạn...",
+    "activityAdded": "Đã thêm hoạt động!",
+    "activityAddedDesc": "Hoàn thành nó và đánh giá cảm giác của bạn.",
+    "niceWork": "Làm tốt lắm!",
+    "activityLogged": "Đã ghi lại hoạt động.",
+    "pleasureRating": "Niềm vui",
+    "masteryRating": "Sự thành thạo",
+    "suggested": "Hoạt động được đề xuất"
+  },
+  "focusBlock": {
+    "title": "Lên lịch khối tập trung",
+    "description": "Cấu trúc các phiên tập trung với thời gian nghỉ tích hợp để quản lý sự chú ý.",
+    "completedPlaceholder": "Mô tả những gì bạn đã hoàn thành…",
+    "distractionPlaceholder": "Điều gì đang khiến bạn mất tập trung?",
+    "start": "Bắt đầu tập trung",
+    "pause": "Tạm dừng",
+    "resume": "Tiếp tục",
+    "reset": "Đặt lại",
+    "focusTime": "Thời gian tập trung",
+    "breakTime": "Thời gian nghỉ",
+    "distractions": "Yếu tố gây xao nhãng"
+  },
+  "ruminationTimer": {
+    "title": "Bộ đếm giờ suy nghĩ lặp lại",
+    "description": "Đặt giới hạn thời gian cho lo lắng, sau đó luyện tập buông bỏ.",
+    "timesUp": "Hết giờ!",
+    "timesUpDesc": "Thời gian lo lắng dành riêng của bạn đã kết thúc.",
+    "addTopic": "Thêm một chủ đề",
+    "addTopicDesc": "Bạn muốn suy nghĩ về điều gì trong khoảng thời gian này?",
+    "sessionSaved": "Đã lưu phiên!",
+    "sessionSavedDesc": "Bạn đang xây dựng những mẫu tư duy lành mạnh hơn.",
+    "insightPlaceholder": "Bạn có nhận ra điều gì không? Lo lắng này có thể hành động được không?",
+    "thoughtPlaceholder": "Viết ra những gì đang trong tâm trí bạn..."
+  },
+  "worryTree": {
+    "title": "Cây lo lắng",
+    "description": "Một cây quyết định giúp bạn xử lý lo lắng một cách hiệu quả.",
+    "worryPlaceholder": "Tôi đang lo lắng về...",
+    "actionableMessage": "Bạn đã lập được một kế hoạch. Bây giờ hãy thực hiện bước nhỏ đầu tiên đó.",
+    "releaseMessage": "Bạn đã chọn buông bỏ những gì mình không thể kiểm soát. Điều đó đòi hỏi sức mạnh.",
+    "isActionable": "Điều này có thể hành động được không?",
+    "yes": "Có",
+    "no": "Không",
+    "whatCanYouDo": "Bạn có thể làm gì về nó?",
+    "startOver": "Bắt đầu lại"
+  },
+  "anxietyCycle": {
+    "title": "Vòng lặp lo âu",
+    "description": "Hiểu cách lo âu tự duy trì thông qua sự né tránh.",
+    "steps": {
+      "trigger": {
+        "label": "Yếu tố kích hoạt",
+        "description": "Một sự kiện hoặc tình huống — có thật hoặc tưởng tượng"
+      },
+      "anxiousThought": {
+        "label": "Suy nghĩ lo âu",
+        "description": "\"Nếu điều tồi tệ xảy ra thì sao?\" — cách diễn giải thảm họa hóa"
+      },
+      "physicalResponse": {
+        "label": "Phản ứng thể chất",
+        "description": "Tim đập nhanh, đổ mồ hôi, căng thẳng — hệ thống báo động của cơ thể"
+      },
+      "avoidance": {
+        "label": "Né tránh",
+        "description": "Trốn tránh hoặc né tránh tình huống đáng sợ"
+      },
+      "reinforcement": {
+        "label": "Củng cố",
+        "description": "Não bộ học được: \"Né tránh = an toàn\" — lo âu ngày càng mạnh hơn"
+      }
+    },
+    "breakCycle": "Phá vỡ vòng lặp",
+    "tryTool": "Thử một công cụ"
+  },
+  "cognitiveDistortions": {
+    "title": "Hướng dẫn về các bóp méo nhận thức",
+    "description": "Học cách nhận diện những cái bẫy tư duy phổ biến.",
+    "distortions": [
+      {
+        "name": "Tư duy tất cả hoặc không có gì",
+        "example": "\"Nếu tôi không hoàn hảo, tôi hoàn toàn thất bại.\"",
+        "fix": "Tìm điểm ở giữa. Hầu hết mọi thứ đều tồn tại trên một phổ."
+      },
+      {
+        "name": "Thảm họa hóa",
+        "example": "\"Tôi đã mắc lỗi ở công việc. Chắc chắn tôi sẽ bị sa thải.\"",
+        "fix": "Hãy tự hỏi: \"Kết quả có khả năng xảy ra nhất là gì?\" chứ không phải kết quả tồi tệ nhất."
+      },
+      {
+        "name": "Đọc suy nghĩ người khác",
+        "example": "\"Họ nghĩ tôi nhàm chán và kỳ quặc.\"",
+        "fix": "Bạn không thể đọc được suy nghĩ của người khác. Hãy kiểm tra bằng chứng."
+      },
+      {
+        "name": "Đoán trước tương lai",
+        "example": "\"Chuyện này chắc chắn sẽ đi sai hướng.\"",
+        "fix": "Dự đoán không phải là sự thật. Điều gì đã xảy ra trong những tình huống tương tự trước đây?"
+      },
+      {
+        "name": "Suy luận theo cảm xúc",
+        "example": "\"Tôi cảm thấy lo lắng, vậy chắc chắn có điều gì đó nguy hiểm.\"",
+        "fix": "Cảm xúc không phải là sự thật. Lo âu có thể xuất hiện mà không có nguy hiểm thực sự."
+      },
+      {
+        "name": "Những câu \"nên\"",
+        "example": "\"Đáng lẽ tôi nên vượt qua chuyện này rồi.\"",
+        "fix": "Thay \"nên\" bằng \"tôi muốn\" — nhẹ nhàng hơn và thực tế hơn."
+      },
+      {
+        "name": "Dán nhãn",
+        "example": "\"Tôi thật là một kẻ ngốc.\"",
+        "fix": "Mô tả hành vi, không phải con người: \"Tôi đã mắc một lỗi.\""
+      },
+      {
+        "name": "Xem nhẹ điều tích cực",
+        "example": "\"Lời khen đó không đáng tính. Họ chỉ đang tử tế thôi.\"",
+        "fix": "Bạn có gạt bỏ thành tựu của một người bạn theo cách tương tự không?"
+      },
+      {
+        "name": "Cá nhân hóa",
+        "example": "\"Bạn tôi đã hủy hẹn. Chắc chắn là vì tôi.\"",
+        "fix": "Cân nhắc tất cả các lời giải thích có thể, không chỉ tự trách bản thân."
+      }
+    ]
+  },
+  "boundaryBuilder": {
+    "title": "Xây dựng ranh giới",
+    "description": "Xác định và thực hành các ranh giới lành mạnh trong các mối quan hệ.",
+    "examples": [
+      {
+        "area": "Công việc",
+        "boundary": "Không email công việc sau 7 giờ tối",
+        "response": "Tôi sẽ phản hồi bạn vào sáng sớm mai."
+      },
+      {
+        "area": "Gia đình",
+        "boundary": "Cần báo trước khi đến thăm",
+        "response": "Tôi rất muốn gặp bạn! Chúng ta có thể sắp xếp vào tuần tới không?"
+      },
+      {
+        "area": "Chăm sóc bản thân",
+        "boundary": "Thói quen buổi sáng được bảo vệ",
+        "response": "Tôi có việc bận đến 9 giờ sáng. Chúng ta có thể gặp nhau sau đó không?"
+      }
+    ],
+    "boundaryPlaceholder": "Bạn đang đặt ra giới hạn gì?",
+    "responsePlaceholder": "Bạn sẽ nói gì khi ranh giới này bị thử thách?",
+    "boundaryAdded": "Đã thêm ranh giới!",
+    "boundaryAddedDesc": "Bạn đang xây dựng những giới hạn lành mạnh hơn.",
+    "enforced": "Làm tốt lắm!",
+    "enforcedDesc": "Đã thực thi ranh giới.",
+    "area": "Lĩnh vực",
+    "addBoundary": "Thêm ranh giới"
+  },
+  "communicationTemplates": {
+    "title": "Mẫu giao tiếp",
+    "description": "Kịch bản sẵn sàng sử dụng cho những cuộc trò chuyện khó khăn.",
+    "customizePlaceholder": "Tùy chỉnh kịch bản của bạn...",
+    "copied": "Đã sao chép vào bộ nhớ tạm!",
+    "customize": "Tùy chỉnh",
+    "templates": {
+      "sayingNo": {
+        "title": "Từ chối một cách khéo léo",
+        "script": "Cảm ơn bạn đã nghĩ đến tôi. Hiện tại tôi không thể [yêu cầu]. Tôi rất trân trọng sự thông cảm của bạn."
+      },
+      "askingForHelp": {
+        "title": "Yêu cầu giúp đỡ",
+        "script": "Tôi đang gặp khó khăn với [tình huống] và thực sự cần một chút hỗ trợ. Bạn có thể giúp tôi với [yêu cầu cụ thể] không? Điều đó có ý nghĩa rất lớn với tôi."
+      },
+      "feedback": {
+        "title": "Đưa ra phản hồi mang tính xây dựng",
+        "script": "Tôi nhận thấy [hành vi cụ thể] và tôi muốn chia sẻ góc nhìn của mình. Tôi nghĩ [quan sát/tác động]. Bạn nghĩ sao về điều này? Tôi rất sẵn lòng lắng nghe quan điểm của bạn."
+      },
+      "apology": {
+        "title": "Xin lỗi chân thành",
+        "script": "Tôi muốn xin lỗi vì [hành động cụ thể]. Tôi thấy được điều đó đã ảnh hưởng đến bạn thế nào, và tôi nhận trách nhiệm về phần của mình. Tôi cam kết [thay đổi cụ thể]. Chúng ta có thể nói chuyện về cách tiến về phía trước không?"
+      },
+      "difficultConversation": {
+        "title": "Bắt đầu một cuộc trò chuyện khó khăn",
+        "script": "Có một điều tôi đã muốn nói ra. Tôi cảm thấy [cảm xúc] vì tôi cần thêm [nhu cầu]. Bạn có sẵn lòng [yêu cầu cụ thể] không?"
+      }
+    }
+  },
+  "crisisCopingPlan": {
+    "title": "Kế hoạch ứng phó khủng hoảng",
+    "description": "Tạo một kế hoạch an toàn cá nhân hóa cho những khoảnh khắc khó khăn.",
+    "warningSigns": "Dấu hiệu cảnh báo",
+    "copingStrategies": "Chiến lược ứng phó",
+    "trustedContacts": "Liên hệ tin cậy",
+    "professionals": "Chuyên gia",
+    "safeEnvironment": "Môi trường an toàn",
+    "reasonsToLive": "Lý do để sống",
+    "namePlaceholder": "Tên",
+    "phonePlaceholder": "Số điện thoại",
+    "serviceNamePlaceholder": "Tên / Dịch vụ",
+    "safeEnvironmentPlaceholder": "Các bước bạn có thể thực hiện để làm cho môi trường của mình an toàn hơn...",
+    "reasonsPlaceholder": "Điều gì quan trọng nhất với bạn — con người, mục tiêu, giá trị...",
+    "saved": "Đã lưu kế hoạch!",
+    "savedDesc": "Kế hoạch ứng phó khủng hoảng của bạn đã được cập nhật."
+  },
+  "innerCriticTranslator": {
+    "title": "Bộ chuyển đổi lời tự phê phán",
+    "description": "Biến đổi lời tự nói khắc nghiệt thành ngôn ngữ đầy lòng trắc ẩn.",
+    "criticPlaceholder": "Viết ra điều khắc nghiệt bạn đang tự nói với mình...",
+    "compassionatePlaceholder": "Viết lại với sự tử tế và thấu hiểu...",
+    "guidingPrompts": [
+      "Bạn sẽ nói gì với một người bạn trong tình huống này?",
+      "Nỗi sợ hãi hoặc nhu cầu nào ẩn sau lời phê phán này?",
+      "Bạn có thể thêm bối cảnh hoặc ghi nhận sự khó khăn không?"
+    ],
+    "examples": [
+      {
+        "critic": "Bạn thật lười biếng.",
+        "compassionate": "Bạn đang cảm thấy mệt mỏi và khó tìm được động lực. Không sao cả — ai cũng có những ngày thiếu năng lượng."
+      },
+      {
+        "critic": "Bạn là một kẻ thất bại.",
+        "compassionate": "Bạn đang đối mặt với những thử thách ngay lúc này. Sự khó khăn không định nghĩa giá trị của bạn."
+      },
+      {
+        "critic": "Không ai thích bạn cả.",
+        "compassionate": "Bạn đang cảm thấy cô đơn và tách biệt. Việc chủ động kết nối đòi hỏi sự can đảm."
+      }
+    ],
+    "saved": "Đã lưu bản chuyển đổi!",
+    "journal": "Nhật ký"
+  },
+  "sessionPrep": {
+    "title": "Chuẩn bị buổi trị liệu",
+    "description": "Chuẩn bị cho buổi trị liệu của bạn với các gợi ý có hướng dẫn.",
+    "weekHighlights": "Điểm nổi bật trong tuần",
+    "weekHighlightsPlaceholder": "Những sự kiện, tình huống hoặc khoảnh khắc quan trọng đã xảy ra…",
+    "emotionalTone": "Sắc thái cảm xúc",
+    "emotionalTonePlaceholder": "Sắc thái cảm xúc trong tuần. ví dụ: lo âu, hy vọng hơn, kiệt sức…",
+    "topicToExplore": "Chủ đề muốn khám phá",
+    "topicToExplorePlaceholder": "Chủ đề, đề tài hoặc cảm xúc bạn muốn khám phá nhất…",
+    "questionsForTherapist": "Câu hỏi cho nhà trị liệu",
+    "questionsPlaceholder": "Bất cứ điều gì bạn đang thắc mắc hoặc muốn hỏi…",
+    "save": "Lưu",
+    "saved": "Đã lưu bản chuẩn bị buổi trị liệu!"
+  },
+  "triggerTracker": {
+    "title": "Theo dõi yếu tố kích hoạt",
+    "description": "Xác định các mẫu hình trong những gì kích hoạt cảm xúc mạnh mẽ.",
+    "emotionPlaceholder": "Hoặc nhập cảm xúc của riêng bạn...",
+    "addTrigger": "Thêm yếu tố kích hoạt",
+    "situation": "Tình huống",
+    "emotion": "Cảm xúc",
+    "intensity": "Cường độ",
+    "copingUsed": "Cách ứng phó đã dùng",
+    "emptyState": "Chưa có yếu tố kích hoạt nào được theo dõi"
+  },
+  "weeklyReflection": {
+    "title": "Chiêm nghiệm hằng tuần",
+    "description": "Chiêm nghiệm về tuần của bạn để xây dựng sự tự nhận thức.",
+    "winsLabel": "Thành công & Tiến bộ",
+    "winsPlaceholder": "Ngay cả những thành công nhỏ cũng đáng tính — một cuộc trò chuyện tốt, duy trì một thói quen, cảm thấy tự hào…",
+    "challengesLabel": "Thử thách",
+    "challengesPlaceholder": "Những tình huống, cảm xúc hoặc mẫu hình khó khăn…",
+    "learningLabel": "Bài học chính",
+    "learningPlaceholder": "Không phải tự phê phán — chỉ là một bài học chân thật…",
+    "save": "Lưu",
+    "saved": "Đã lưu chiêm nghiệm!"
+  },
+  "socialConfidence": {
+    "title": "Theo dõi sự tự tin xã hội",
+    "description": "Theo dõi và xây dựng sự tự tin trong các tình huống xã hội.",
+    "challengePlaceholder": "Mô tả thử thách xã hội của bạn…",
+    "reflectionPlaceholder": "Điều gì đã xảy ra? Bạn nhận thấy điều gì?",
+    "addChallenge": "Thêm thử thách",
+    "completed": "Đã hoàn thành",
+    "skipped": "Đã bỏ qua",
+    "pending": "Đang chờ",
+    "emptyState": "Chưa có thử thách nào được theo dõi"
+  },
+  "changeReadiness": {
+    "title": "Bảng đánh giá sự sẵn sàng thay đổi",
+    "description": "Đánh giá bạn đang ở đâu trong quá trình thay đổi.",
+    "stages": {
+      "precontemplation": {
+        "name": "Chưa nghĩ đến thay đổi",
+        "description": "Chưa nghĩ đến việc thay đổi — hoặc cảm thấy thay đổi là không thể."
+      },
+      "contemplation": {
+        "name": "Đang cân nhắc",
+        "description": "Nhận thức rằng có thể cần thay đổi — nhưng còn phân vân hoặc chưa cam kết."
+      },
+      "preparation": {
+        "name": "Chuẩn bị",
+        "description": "Đang chuẩn bị — xây dựng động lực và lên kế hoạch cho các bước đầu tiên."
+      },
+      "action": {
+        "name": "Hành động",
+        "description": "Đang tích cực thực hiện thay đổi — nỗ lực cao, hỗ trợ là yếu tố then chốt."
+      },
+      "maintenance": {
+        "name": "Duy trì",
+        "description": "Duy trì tiến trình — quản lý những trở ngại và củng cố các mẫu hình mới."
+      }
+    },
+    "save": "Lưu",
+    "saved": "Đã lưu bảng đánh giá!",
+    "history": "Lịch sử"
+  },
+  "common": {
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "back": "Quay lại",
+    "next": "Tiếp theo",
+    "delete": "Xóa"
+  }
+}

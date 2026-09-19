@@ -1,0 +1,86 @@
+{
+  "header": {
+    "title": "Panel administratora",
+    "backToDashboard": "Panel"
+  },
+  "tabs": {
+    "users": "Użytkownicy",
+    "circles": "Kręgi",
+    "tracks": "Ścieżki",
+    "agendas": "Agendy",
+    "riskFlags": "Zgłoszenia ryzyka",
+    "moderators": "Moderatorzy",
+    "verifications": "Weryfikacje",
+    "analytics": "Analityka"
+  },
+  "stats": {
+    "totalUsers": "Łączna liczba użytkowników",
+    "activeToday": "Aktywni dzisiaj",
+    "premiumUsers": "Użytkownicy Premium",
+    "openRiskFlags": "Otwarte zgłoszenia ryzyka",
+    "pendingVerifications": "Oczekujące weryfikacje"
+  },
+  "users": {
+    "title": "Zarządzanie użytkownikami",
+    "search": "Szukaj użytkowników...",
+    "filter": "Filtruj według roli",
+    "allRoles": "Wszystkie role",
+    "viewProfile": "Zobacz profil",
+    "editRole": "Edytuj rolę",
+    "suspend": "Zawieś użytkownika",
+    "delete": "Usuń użytkownika",
+    "lastActive": "Ostatnia aktywność",
+    "joined": "Dołączył/a",
+    "role": "Rola"
+  },
+  "roles": {
+    "user": "Użytkownik",
+    "therapist": "Terapeuta",
+    "moderator": "Moderator",
+    "admin": "Administrator",
+    "enterprise_admin": "Administrator organizacji"
+  },
+  "circles": {
+    "title": "Zarządzanie kręgami",
+    "create": "Utwórz krąg",
+    "edit": "Edytuj krąg",
+    "delete": "Usuń krąg",
+    "assignModerator": "Przypisz moderatora",
+    "viewMembers": "Zobacz członków"
+  },
+  "tracks": {
+    "title": "Zarządzanie ścieżkami",
+    "create": "Utwórz ścieżkę",
+    "edit": "Edytuj ścieżkę",
+    "publish": "Opublikuj",
+    "unpublish": "Cofnij publikację",
+    "modules": "Moduły"
+  },
+  "riskFlags": {
+    "title": "Zarządzanie zgłoszeniami ryzyka",
+    "open": "Otwarte",
+    "resolved": "Rozwiązane",
+    "review": "Przegląd",
+    "resolve": "Oznacz jako rozwiązane",
+    "escalate": "Eskaluj",
+    "reason": "Powód",
+    "createdAt": "Utworzono"
+  },
+  "verifications": {
+    "title": "Weryfikacje kwalifikacji",
+    "pending": "Oczekujące",
+    "approved": "Zatwierdzone",
+    "rejected": "Odrzucone",
+    "review": "Sprawdź kwalifikacje",
+    "approve": "Zatwierdź",
+    "reject": "Odrzuć"
+  },
+  "analytics": {
+    "title": "Analityka platformy",
+    "userGrowth": "Wzrost liczby użytkowników",
+    "engagement": "Wskaźniki zaangażowania",
+    "circleAnalytics": "Analityka kręgów",
+    "trackPopularity": "Popularność ścieżek",
+    "funnelAnalysis": "Analiza lejka"
+  }
+}

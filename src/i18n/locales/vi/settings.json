@@ -1,0 +1,111 @@
+{
+  "title": "Cài đặt",
+  "save": "Lưu thay đổi",
+  "saving": "Đang lưu...",
+  "saved": "Đã lưu thay đổi thành công",
+  "profile": {
+    "title": "Hồ sơ của bạn",
+    "description": "Quản lý tài khoản và tùy chọn của bạn.",
+    "email": "Email",
+    "nickname": "Biệt danh",
+    "nicknamePlaceholder": "Chúng tôi nên gọi bạn là gì?",
+    "memberSince": "Thành viên từ {{date}}",
+    "stats": {
+      "checkIns": "Lần điểm danh",
+      "modules": "Bài học",
+      "circles": "Vòng tròn"
+    }
+  },
+  "subscription": {
+    "title": "Gói đăng ký",
+    "description": "Quản lý gói đăng ký Theralink của bạn"
+  },
+  "goals": {
+    "title": "Cài đặt mục tiêu",
+    "description": "Cập nhật các lĩnh vực trọng tâm và mục tiêu của bạn"
+  },
+  "location": {
+    "title": "Vị trí & Múi giờ",
+    "country": "Quốc gia",
+    "timezone": "Múi giờ"
+  },
+  "notifications": {
+    "title": "Thông báo",
+    "description": "Quản lý cách thức và thời điểm bạn nhận thông báo",
+    "checkInReminder": "Nhắc điểm danh hằng ngày",
+    "checkInTime": "Thời gian nhắc",
+    "circleReminders": "Nhắc buổi vòng tròn",
+    "weeklySummary": "Tóm tắt tiến trình hằng tuần",
+    "milestones": "Thông báo thành tựu"
+  },
+  "appearance": {
+    "title": "Giao diện",
+    "description": "Tùy chỉnh giao diện của Theralink",
+    "theme": "Chủ đề",
+    "themeLight": "Sáng",
+    "themeDark": "Tối",
+    "themeSystem": "Theo hệ thống",
+    "voice": "Giọng nói",
+    "voiceDescription": "Chọn giọng đọc cho nội dung đọc to"
+  },
+  "language": {
+    "title": "Ngôn ngữ",
+    "description": "Chọn ngôn ngữ ưa thích của bạn",
+    "current": "Ngôn ngữ hiện tại",
+    "select": "Chọn ngôn ngữ"
+  },
+  "tone": {
+    "title": "Cách Thera trò chuyện với bạn",
+    "description": "Thera và các kế hoạch hằng ngày của bạn sẽ tuân theo những điều này. Bạn có thể thay đổi bất cứ lúc nào.",
+    "saving": "Đang lưu",
+    "saved": "Đã lưu",
+    "nameLabel": "Chúng tôi nên gọi bạn là gì?",
+    "namePlaceholder": "Tên bạn, biệt danh, bất cứ điều gì",
+    "pronounsLabel": "Đại từ nhân xưng của bạn",
+    "pronounsCustomPlaceholder": "Hoặc tự nhập",
+    "preferNotToSay": "Không muốn tiết lộ",
+    "languagePrefsLabel": "Tùy chọn về cách diễn đạt",
+    "languagePrefsHint": "Chọn bao nhiêu tùy ý. Để trống nếu bạn không có yêu cầu gì.",
+    "options": {
+      "plain_language": { "label": "Ngôn ngữ đơn giản", "hint": "Không dùng thuật ngữ lâm sàng hay trị liệu." },
+      "gender_neutral": { "label": "Cách diễn đạt trung tính về giới", "hint": "Tránh hoàn toàn các từ ngữ mang tính giới tính." },
+      "no_toxic_positivity": { "label": "Bỏ qua kiểu cổ vũ sáo rỗng", "hint": "Không nói kiểu \"bạn làm được mà\" hay sự lạc quan gượng ép." },
+      "direct": { "label": "Hãy nói thẳng với tôi", "hint": "Nói thẳng vào vấn đề. Ít lời mở đầu nhẹ nhàng hơn." },
+      "no_diagnosis_language": { "label": "Tránh từ ngữ chẩn đoán", "hint": "Mô tả trải nghiệm, không dán nhãn." },
+      "shorter_replies": { "label": "Giữ câu trả lời ngắn gọn", "hint": "Vài câu, không phải đoạn văn dài." },
+      "tough_love": { "label": "Tôi ổn với sự thẳng thắn nghiêm khắc", "hint": "Thera có thể thẳng thắn khi việc chỉ ra một mẫu hình sẽ hữu ích hơn là an ủi. Không bao giờ trong một cuộc trò chuyện liên quan đến an toàn." }
+    }
+  },
+  "circles": {
+    "title": "Vòng tròn của tôi",
+    "description": "Quản lý các vòng tròn bạn tham gia"
+  },
+  "privacy": {
+    "title": "Quyền riêng tư & Dữ liệu",
+    "description": "Kiểm soát dữ liệu và cài đặt quyền riêng tư của bạn"
+  },
+  "security": {
+    "title": "Bảo mật",
+    "description": "Mật khẩu và bảo mật tài khoản",
+    "changePassword": "Đổi mật khẩu"
+  },
+  "moreFeatures": {
+    "title": "Thêm tính năng",
+    "description": "Khám phá thêm các lựa chọn hỗ trợ",
+    "findTherapist": "Tìm nhà trị liệu",
+    "enterprisePortal": "Cổng doanh nghiệp"
+  },
+  "consoleAccess": {
+    "title": "Quyền truy cập bảng điều khiển",
+    "description": "Bạn có quyền truy cập chuyên môn trên nền tảng này.",
+    "therapistPortal": "Cổng nhà trị liệu",
+    "moderatorConsole": "Bảng điều khiển kiểm duyệt viên",
+    "adminConsole": "Bảng điều khiển quản trị"
+  },
+  "dangerZone": {
+    "title": "Vùng nguy hiểm",
+    "description": "Các hành động không thể hoàn tác đối với tài khoản",
+    "deleteAccount": "Xóa tài khoản",
+    "deleteWarning": "Hành động này không thể hoàn tác. Tất cả dữ liệu của bạn sẽ bị xóa vĩnh viễn."
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "title": "Досягнення",
+  "subtitle": "Відстежуй свій прогрес і заробляй нагороди",
+  "unlocked": "Розблоковано!",
+  "locked": "Заблоковано",
+  "unlockedAt": "Розблоковано {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Досягнення розблоковано!",
+    "congratulations": "Вітаємо!",
+    "youEarned": "Ти отримав(-ла)",
+    "badge": "нагороду",
+    "continue": "Продовжити"
+  },
+  "categories": {
+    "checkins": "Чек-іни",
+    "tracks": "Треки",
+    "circles": "Кола",
+    "skills": "Навички",
+    "streaks": "Серії",
+    "special": "Особливі"
+  },
+  "badges": {
+    "first_checkin": "Перший чек-ін",
+    "checkin_streak_7": "Тижневий воїн",
+    "checkin_streak_30": "Місячний майстер",
+    "morning_checkin": "Рання пташка",
+    "evening_checkin": "Нічна сова",
+    "first_track": "Початок треку",
+    "track_complete": "Завершувач треку",
+    "all_tracks": "Чемпіон треків",
+    "first_circle": "Учасник кола",
+    "skill_master": "Майстер навичок",
+    "first_skill": "Перша практика"
+  },
+  "descriptions": {
+    "first_checkin": "Заверши свій перший щоденний чек-ін",
+    "checkin_streak_7": "Роби чек-ін 7 днів поспіль",
+    "checkin_streak_30": "Роби чек-ін 30 днів поспіль",
+    "morning_checkin": "Зроби чек-ін до 9 ранку",
+    "evening_checkin": "Зроби чек-ін після 20:00",
+    "first_track": "Почни свій перший керований трек",
+    "track_complete": "Заверши керований трек",
+    "all_tracks": "Заверши всі керовані треки",
+    "first_circle": "Приєднайся до свого першого кола однолітків",
+    "skill_master": "Практикуй 10 різних навичок",
+    "first_skill": "Практикуй свою першу навичку"
+  }
+}

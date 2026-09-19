@@ -1,0 +1,213 @@
+{
+  "hero": {
+    "tagline": "Theralink",
+    "osTagline": "System operacyjny dla nowoczesnej opieki psychicznej",
+    "toggleTherapist": "Jestem terapeutą",
+    "toggleClient": "Jestem klientem",
+    "headline": "System operacyjny dla nowoczesnej opieki psychicznej",
+    "subheadline": "Ogranicz formalności, zarządzaj swoimi klientami, wspieraj ich między sesjami i rozwijaj swoją praktykę. wszystko na jednej platformie.",
+    "cta": "Zacznij korzystać z Theralink",
+    "loginCta": "Zaloguj się",
+    "trustLine": "Stworzone dzięki informacjom zwrotnym od terapeutów."
+  },
+  "heroCards": {
+    "therapist": {
+      "todayEyebrow": "Dzisiaj · 4 sesje",
+      "row1Name": "Amara O.",
+      "row1Time": "14:00",
+      "row2Name": "James K.",
+      "row2Time": "15:30",
+      "row3Name": "Priya S.",
+      "row3Time": "17:00",
+      "prepEyebrow": "Przygotowanie do sesji · Amara O.",
+      "checkinsLabel": "check-inów od ostatniej sesji",
+      "reflectionsLine": "Zapisane refleksje · 3 wpisy nastroju",
+      "flag": "Wysoki stres zgłoszony we wtorek"
+    },
+    "client": {
+      "heading": "Jak się teraz czujesz?",
+      "tag1": "zaniepokojony/a",
+      "tag2": "zmęczony/a",
+      "tag3": "pełen/pełna nadziei",
+      "note": "Zapisane prywatnie. Twój terapeuta zobaczy to przed Waszą następną sesją."
+    }
+  },
+  "problem": {
+    "title": "Terapia nie kończy się wraz z zakończeniem sesji.",
+    "subtitle": "Większość wyzwań terapeutycznych ma miejsce między sesjami:",
+    "painPoints": {
+      "regulation": "Klienci zmagają się z regulacją emocjonalną",
+      "insights": "Ważne spostrzeżenia są zapominane między sesjami",
+      "homework": "Zadania domowe nie zawsze są realizowane",
+      "context": "Sesje zaczynają się bez kontekstu",
+      "visibility": "Terapeutom brakuje wglądu między spotkaniami"
+    },
+    "closing": "Theralink pomaga wypełnić tę lukę."
+  },
+  "solution": {
+    "title": "Zaprojektowane, by wspierać prawdziwą pracę terapeutyczną",
+    "blocks": {
+      "emotional": {
+        "title": "Wsparcie regulacji emocjonalnej",
+        "description": "Klienci mają dostęp do ustrukturyzowanych narzędzi, które pomagają im radzić sobie w trudnych chwilach między sesjami."
+      },
+      "insights": {
+        "title": "Narzędzia wglądu dla terapeutów",
+        "description": "Terapeuci mogą zobaczyć wzorce zaangażowania i refleksje, by lepiej zrozumieć postępy."
+      },
+      "sessions": {
+        "title": "Lepiej przygotowane sesje",
+        "description": "Klienci przychodzą bardziej świadomi i zaangażowani, co umożliwia głębszą pracę terapeutyczną."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Jak terapeuci korzystają z Theralink",
+    "steps": {
+      "invite": {
+        "title": "Zapraszają klientów",
+        "description": "Terapeuci wybierają odpowiednich klientów, którzy mogą skorzystać ze wsparcia między sesjami."
+      },
+      "engage": {
+        "title": "Klienci angażują się między sesjami",
+        "description": "Klienci korzystają z narzędzi regulacji emocjonalnej i prowadzonych refleksji."
+      },
+      "prepare": {
+        "title": "Przygotowują się skuteczniej",
+        "description": "Terapeuci przeglądają proste spostrzeżenia przed sesjami."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Stworzone, by wspierać Twoją pracę kliniczną",
+    "subtitle": "Theralink pomaga terapeutom:",
+    "items": [
+      "Zwiększyć zaangażowanie klientów między sesjami",
+      "Wspierać regulację emocjonalną między sesjami",
+      "Skrócić czas nadrabiania zaległości na sesji",
+      "Wzmocnić ciągłość terapii",
+      "Wspierać postępy terapeutyczne poza sesjami"
+    ]
+  },
+  "trust": {
+    "title": "Zaprojektowane z myślą o odpowiedzialności klinicznej",
+    "items": [
+      "Klienci kontrolują, czym się dzielą",
+      "Brak nagrań sesji terapeutycznych",
+      "Nie zastępuje terapii",
+      "Projekt skoncentrowany na prywatności",
+      "Rozwój z uwzględnieniem RODO"
+    ]
+  },
+  "socialProof": {
+    "counter": "Dołącz do ponad {{count}} terapeutów odkrywających Theralink",
+    "quotesHeading": "Co mówią pierwsi testerzy"
+  },
+  "finalCta": {
+    "title": "Uczyń terapię bardziej skuteczną między sesjami.",
+    "subtitle": "Theralink powstał, by pomóc terapeutom rozszerzyć swój wpływ poza gabinet terapeutyczny.",
+    "button": "Zacznij korzystać z Theralink",
+    "secondary": "Odkryj narzędzia dla terapeutów",
+    "trustLine": "Dla terapeutów wspierających prawdziwą zmianę."
+  },
+  "founder": {
+    "title": "Dlaczego stworzyłem Theralink",
+    "text": "Stworzyłem Theralink po tym, jak zobaczyłem, ile pracy terapeutycznej odbywa się poza gabinetem. Mój cel jest prosty: pomóc terapeutom wspierać klientów między sesjami bez zwiększania ich obciążenia pracą.",
+    "attribution": "Sam Tife, założyciel"
+  },
+  "emailCapture": {
+    "placeholder": "Twój adres e-mail",
+    "button": "Uzyskaj wcześniejszy dostęp",
+    "success": "Jesteś na liście. skontaktujemy się z Tobą.",
+    "duplicate": "Jesteś już na liście. dziękujemy!",
+    "error": "Coś poszło nie tak. Spróbuj ponownie."
+  },
+  "faq": {
+    "heading": "Często zadawane pytania",
+    "subheading": "Wszystko, o co pytają terapeuci przed rozpoczęciem.",
+    "q1": {
+      "question": "Czy Theralink jest zgodny z RODO i brytyjską ustawą o ochronie danych?",
+      "answer": "Dane klientów są chronione szyfrowaniem podczas przesyłania i przechowywania, a kontrola dostępu ogranicza, kto może je zobaczyć. Przeczytaj naszą pełną <privacy>politykę prywatności</privacy>, by poznać szczegóły dotyczące lokalizacji i przechowywania danych."
+    },
+    "q2": {
+      "question": "Czy Theralink jest zgodny ze standardami HIPAA?",
+      "answer": "Theralink jest projektowany zgodnie ze standardami HIPAA (szyfrowanie, kontrola dostępu, rejestrowanie zdarzeń). Obecnie nie podpisujemy umów Business Associate Agreement, więc amerykańskie podmioty objęte HIPAA powinny przeanalizować własne wymagania dotyczące zgodności przed użyciem klinicznym."
+    },
+    "q3": {
+      "question": "Jak zapraszam swoich klientów?",
+      "answer": "Ze swojej konsoli terapeuty wysyłasz osobiste zaproszenie e-mailem. Twój klient rejestruje się w mniej niż minutę i dołącza do Twojej listy klientów. całkowicie za darmo dla niego."
+    },
+    "q4": {
+      "question": "Czy to naprawdę jest darmowe dla moich klientów?",
+      "answer": "Tak. Theralink działa w modelu, w którym płaci terapeuta. Twoi klienci nigdy nie płacą ani grosza. Zobacz <pricing>cennik dla terapeutów</pricing>."
+    },
+    "q5": {
+      "question": "Co dzieje się z danymi klienta, jeśli zrezygnuję?",
+      "answer": "Twoi klienci zachowują swoje osobiste konto i historię. Ty tracisz dostęp do panelu terapeuty. Przechowywanie danych odbywa się zgodnie z naszą umową powierzenia przetwarzania danych. klienci mogą w każdej chwili wyeksportować lub usunąć swoje dane."
+    },
+    "q6": {
+      "question": "Czy Theralink to serwis kryzysowy?",
+      "answer": "Nie. Theralink wspiera klientów między sesjami, ale nie zastępuje terapii ani opieki doraźnej. Jeśli Ty lub Twój klient przeżywacie kryzys, skorzystajcie z <help>lokalnych zasobów pomocy doraźnej</help>."
+    }
+  },
+  "footer": {
+    "tagline": "System operacyjny dla nowoczesnej opieki psychicznej."
+  },
+  "clientHero": {
+    "headlineA": "Nie musisz",
+    "headlineEm": "czekać",
+    "headlineB": "do przyszłego tygodnia",
+    "sub": "Theralink to łagodna przestrzeń, by się odnaleźć, zastanowić się i poczuć wsparcie między sesjami. niezależnie od tego, czy masz teraz terapeutę.",
+    "cta": "Zacznij →"
+  },
+  "whatItIs": {
+    "eyebrow": "Czym jest Theralink",
+    "headline": "Cicha przestrzeń między sesjami.",
+    "body1": "Theralink to niewielka, spokojna przestrzeń, by sprawdzić, co u Ciebie. gdy coś jest ciężkie, gdy zauważyłeś/aś zmianę, albo po prostu gdy potrzebujesz chwili, by złapać grunt pod nogami.",
+    "body2": "To nie jest serwis kryzysowy i nie zastępuje terapii. To ta chwila pomiędzy. czwartkowy wieczór, długi weekend, luka przed Twoją następną wizytą.",
+    "body3": "Działa niezależnie od tego, czy masz terapeutę w Theralink. Jeśli tak, to, co napiszesz, może dać mu łagodny kontekst. Jeśli nie, to po prostu tylko Twoje. prywatne miejsce, by odłożyć rzeczy na chwilę."
+  },
+  "howItWorksClient": {
+    "eyebrow": "Jak to działa",
+    "headline": "Małe kroki, w dniach, kiedy ich potrzebujesz.",
+    "steps": {
+      "1": {
+        "title": "Śledź",
+        "body": "Kiedy robi się głośno, dwie minuty, jedno dotknięcie i to wychodzi z Twojej głowy, zamiast tam utykać. Nie musisz nic pisać."
+      },
+      "2": {
+        "title": "Zarządzaj",
+        "body": "Theralink zamienia to, co właśnie nazwałeś/aś, w kilka małych kroków, dopasowanych do dnia, który naprawdę masz, a nie do tego, który zaplanowałeś/aś."
+      },
+      "3": {
+        "title": "Rozwijaj się",
+        "body": "Wzorce, których nie widziałeś/aś z perspektywy pojedynczego dnia. Postępy, a w końcu słowa, by je opisać. Twoje, by zachować, Twoje, by podzielić się tylko wtedy, gdy zechcesz."
+      },
+      "4": {
+        "title": "Poczuj się lepiej",
+        "body": "Nie od razu i nie każdego dnia. Ale stopniowo to, co niesiesz, staje się łatwiejsze do udźwignięcia, a czasem, w pełni lżejsze."
+      }
+    }
+  },
+  "privacy": {
+    "eyebrow": "Prywatność od podstaw",
+    "headlineA": "To, co piszesz,",
+    "headlineB": "zostaje Twoje.",
+    "items": {
+      "1": "Chronione szyfrowaniem i kontrolą dostępu.",
+      "2": "Domyślnie prywatne. Ty decydujesz, czym dzielisz się z połączonym terapeutą.",
+      "3": "Zarządzaj, eksportuj i usuwaj swoje informacje w Ustawieniach. Szczegóły dotyczące przechowywania danych znajdziesz w naszej Polityce prywatności."
+    }
+  },
+  "quoteBandClient": {
+    "text": "„Miejsce, żeby to odłożyć. nawet gdy nikt jeszcze nie jest gotowy słuchać.”",
+    "attr": "Co mówią nam klienci"
+  },
+  "finalCtaClient": {
+    "headlineA": "Nie musisz",
+    "headlineB": "dźwigać tego wszystkiego sam/a.",
+    "sub": "Rozpocznij swoją prywatną przestrzeń. zajmuje to mniej niż dwie minuty.",
+    "cta": "Zacznij →",
+    "trustLine": "Za darmo dla klientów · Bez karty kredytowej · Z siedzibą w Wielkiej Brytanii"
+  }
+}
