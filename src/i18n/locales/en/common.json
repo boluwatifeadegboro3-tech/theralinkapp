@@ -279,5 +279,14 @@
       "placeholder": "Optional. share anything that would help us personalise your experience.",
       "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
     }
+  },
+  "lensToggle": {
+    "ariaLabel": "Filter by what you're focused on",
+    "focused": "Focused",
+    "all": "All"
+  },
+  "privacyNote": {
+    "short": "Private to you.",
+    "full": "Theralink is private to you."
   }
 }

@@ -1,4 +1,5 @@
 import { ArrowLeft } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { cn } from '@/lib/utils';
@@ -21,25 +22,27 @@ interface SmartBackButtonProps {
  */
 export function SmartBackButton({
   fallback = '/dashboard',
-  label = 'Back',
+  label,
   variant = 'ghost',
   size = 'sm',
   className,
   ariaLabel,
   iconClassName,
 }: SmartBackButtonProps) {
+  const { t } = useTranslation('common');
   const { goBack } = useSmartBack(fallback);
+  const resolvedLabel = label ?? t('actions.back');
   return (
     <Button
       type="button"
       variant={variant}
       size={size}
       onClick={() => goBack(fallback)}
-      aria-label={ariaLabel ?? label ?? 'Back'}
+      aria-label={ariaLabel ?? resolvedLabel}
       className={cn('font-sans', className)}
     >
-      <ArrowLeft className={cn('h-4 w-4', label ? 'mr-2' : '', iconClassName)} aria-hidden="true" />
-      {label}
+      <ArrowLeft className={cn('h-4 w-4', resolvedLabel ? 'mr-2' : '', iconClassName)} aria-hidden="true" />
+      {resolvedLabel}
     </Button>
   );
 }
