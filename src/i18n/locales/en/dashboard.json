@@ -1382,5 +1382,11 @@
       "earlierFocuses": "Earlier focuses",
       "earlierFocusMeta": "{{area}} · {{started}} to {{ended}}"
     }
+  },
+  "therapistSuggestionCard": {
+    "defaultTherapistName": "Your therapist",
+    "suggestedForYou": "suggested this for you",
+    "open": "Open",
+    "markDone": "Mark done"
   }
 }

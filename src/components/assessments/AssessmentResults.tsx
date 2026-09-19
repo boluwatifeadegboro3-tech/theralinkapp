@@ -1,5 +1,6 @@
 import { format } from '@/lib/dateFormat';
 import { TrendingDown, TrendingUp, Minus, AlertCircle, CheckCircle, Info } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -42,6 +43,7 @@ export function AssessmentResults({
   onRetake,
   showDetails = true,
 }: AssessmentResultsProps) {
+  const { t } = useTranslation('assessments');
   const info = getAssessmentInfo(assessment.assessment_type);
   const isWho5 = assessment.assessment_type === 'who5';
   const isDASS21 = assessment.assessment_type === 'dass21';
@@ -140,18 +142,18 @@ export function AssessmentResults({
         <div className="flex items-center justify-between">
           <div>
             <CardTitle className="flex items-center gap-2 text-base font-bold">
-              {info.name} Results
+              {t('results.resultsTitle', { name: info.name })}
               <Badge className={getSeverityBgColor(assessment.severity, isWho5)}>
                 {getSeverityLabel(assessment.severity, isWho5)}
               </Badge>
             </CardTitle>
             <CardDescription>
-              Completed {format(new Date(assessment.created_at), 'MMMM d, yyyy')}
+              {t('results.completed', { date: format(new Date(assessment.created_at), 'MMMM d, yyyy') })}
             </CardDescription>
           </div>
           {onRetake && (
             <Button variant="outline" size="sm" onClick={onRetake}>
-              Retake
+              {t('results.retake')}
             </Button>
           )}
         </div>

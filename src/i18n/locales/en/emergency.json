@@ -102,5 +102,80 @@
   "tagExit.describeTrigger": "Or describe what triggered this...",
   "tagExit.continue": "Continue",
   "spiralChat.okayForNow": "I'm okay for now",
-  "spiralChat.shareMind": "Share what's on your mind..."
+  "spiralChat.shareMind": "Share what's on your mind...",
+  "crisisEscalation": {
+    "notAlone": "You're not alone",
+    "subtitle": "What you're feeling matters. Please talk to someone who can help. right now.",
+    "resources": {
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "Free, 24/7, confidential",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Crisis Text Line",
+        "description": "Text support, 24/7",
+        "display": "Text SHOUT to 85258"
+      },
+      "emergencyServices": {
+        "name": "Emergency Services",
+        "description": "Immediate danger",
+        "display": "999"
+      }
+    },
+    "viewAllResources": "View all crisis resources",
+    "continueWithTools": "Continue with support tools"
+  },
+  "customSituationAI": {
+    "analysing": "Analysing your situation...",
+    "hereIsWhatISee": "Here's what I see",
+    "talkToThera": "Talk to Thera about this",
+    "continue": "Continue",
+    "fallbackAnalysis": "I can see you're going through something difficult. Here's what might help right now:\n\n1. **Ground yourself**. Place both feet flat on the floor, take three slow breaths\n2. **Name what you feel**. Say it out loud: \"I'm feeling...\"\n3. **One small action**. Drink water, step outside, or text someone you trust\n\nYou don't have to figure it all out right now."
+  },
+  "followUpScheduler": {
+    "checkInMessage": "We'll check in with you in 2 hours",
+    "checkInLaterTitle": "Check in later?",
+    "checkInLaterDesc": "We can send you a gentle reminder in 2 hours to see how you're feeling.",
+    "scheduling": "Scheduling...",
+    "yesRemindMe": "Yes, remind me",
+    "skip": "Skip"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "This is a spiral.",
+    "youAreHere": "You are here."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Quick reflection",
+    "whatDidYouLearn": "What did you learn?",
+    "almostDone": "Almost done",
+    "whatHelpedMost": "What helped most?",
+    "learningOptions": {
+      "handle": "I can handle it",
+      "support": "I need support",
+      "rest": "I need rest",
+      "pass": "It will pass"
+    },
+    "helpfulOptions": {
+      "breathing": "Breathing",
+      "naming": "Naming it",
+      "reframing": "Reframing",
+      "action": "The action step",
+      "thera": "Talking to Thera"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Breathe in",
+    "hold": "Hold",
+    "breatheOut": "Breathe out"
+  },
+  "situationProtocol": {
+    "stageLabel": "{{name}}. Stage {{current}}/{{total}}",
+    "ready": "Ready",
+    "next": "Next →",
+    "continue": "Continue"
+  },
+  "spiralSessionModal": {
+    "title": "Spiral Interruption"
+  }
 }
