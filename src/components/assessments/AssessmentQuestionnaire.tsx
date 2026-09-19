@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { ChevronLeft, ChevronRight, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -20,6 +21,7 @@ interface AssessmentQuestionnaireProps {
 }
 
 export function AssessmentQuestionnaire({ type, onComplete, onCancel }: AssessmentQuestionnaireProps) {
+  const { t } = useTranslation(['assessments', 'common']);
   const info = getAssessmentInfo(type);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [responses, setResponses] = useState<(number | null)[]>(
@@ -68,8 +70,8 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
     } catch (err: any) {
       console.error('Failed to submit assessment:', err);
       toast({
-        title: "Couldn't save your answers",
-        description: err?.message || 'Something went wrong saving this assessment. Please try again.',
+        title: t('questionnaire.saveErrorTitle'),
+        description: err?.message || t('questionnaire.saveErrorDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -84,12 +86,12 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
 
   // Intro text varies by assessment type
   const introText = isWho5
-    ? 'Over the last 2 weeks, how much of the time...'
+    ? t('questionnaire.introWho5')
     : type === 'dass21'
-    ? 'Over the past week, please rate how much each statement applied to you:'
+    ? t('questionnaire.introDass21')
     : type === 'core10'
-    ? 'Over the last week, how true were the following for you?'
-    : 'Over the last 2 weeks, how often have you been bothered by:';
+    ? t('questionnaire.introCore10')
+    : t('questionnaire.introDefault');
 
   return (
     <div className="max-w-2xl mx-auto">
@@ -101,12 +103,12 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
               <CardDescription>{info.fullName}</CardDescription>
             </div>
             <Button variant="ghost" size="sm" onClick={onCancel}>
-              Cancel
+              {t('common:actions.cancel')}
             </Button>
           </div>
           <Progress value={progress} className="mt-4" />
           <p className="text-sm text-muted-foreground mt-2">
-            Question {currentQuestion + 1} of {info.questions.length}
+            {t('questions.questionOf', { current: currentQuestion + 1, total: info.questions.length })}
           </p>
         </CardHeader>
 
@@ -132,12 +134,10 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
                     <AlertTriangle className="h-5 w-5 text-amber-600 mt-0.5 flex-shrink-0" />
                     <div className="text-sm">
                       <p className="font-medium text-amber-800 dark:text-amber-200">
-                        Important Question
+                        {t('questionnaire.importantQuestion')}
                       </p>
                       <p className="text-amber-700 dark:text-amber-300 mt-1">
-                        If you're having thoughts of self-harm, please reach out for support. 
-                        You can talk to a crisis counselor by calling or texting 988 (US) or 
-                        contacting your local emergency services.
+                        {t('questionnaire.selfHarmNotice')}
                       </p>
                     </div>
                   </div>
@@ -169,7 +169,7 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
                         {option.label}
                       </Label>
                       <span className="text-sm text-muted-foreground">
-                        {option.value} {option.value === 1 ? 'point' : 'points'}
+                        {t('questionnaire.point', { count: option.value })}
                       </span>
                     </div>
                   ))}
@@ -185,7 +185,7 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
               disabled={currentQuestion === 0}
             >
               <ChevronLeft className="h-4 w-4 mr-2" />
-              Back
+              {t('common:actions.back')}
             </Button>
 
             <Button
@@ -193,12 +193,12 @@ export function AssessmentQuestionnaire({ type, onComplete, onCancel }: Assessme
               disabled={!canProceed || submitting}
             >
               {submitting ? (
-                'Submitting...'
+                t('questionnaire.submitting')
               ) : isLastQuestion ? (
-                'Complete Assessment'
+                t('questionnaire.completeAssessment')
               ) : (
                 <>
-                  Next
+                  {t('questions.next')}
                   <ChevronRight className="h-4 w-4 ml-2" />
                 </>
               )}

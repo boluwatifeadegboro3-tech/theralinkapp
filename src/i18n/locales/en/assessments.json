@@ -50,5 +50,26 @@
   "disclaimer": {
     "title": "Important Notice",
     "text": "These assessments are for screening purposes only and do not constitute a medical diagnosis. Please consult a healthcare professional for proper evaluation."
+  },
+  "history": {
+    "cardTitle": "Assessment History",
+    "countLabel": "{{count}} {{name}} assessments",
+    "noneYet": "No {{name}} assessments yet",
+    "takeFirst": "Take Your First Assessment",
+    "scoreLabel": "Score: {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "Over the last 2 weeks, how much of the time...",
+    "introDass21": "Over the past week, please rate how much each statement applied to you:",
+    "introCore10": "Over the last week, how true were the following for you?",
+    "introDefault": "Over the last 2 weeks, how often have you been bothered by:",
+    "importantQuestion": "Important Question",
+    "selfHarmNotice": "If you're having thoughts of self-harm, please reach out for support. You can talk to a crisis counselor by calling or texting 988 (US) or contacting your local emergency services.",
+    "point_one": "{{count}} point",
+    "point_other": "{{count}} points",
+    "submitting": "Submitting...",
+    "completeAssessment": "Complete Assessment",
+    "saveErrorTitle": "Couldn't save your answers",
+    "saveErrorDescription": "Something went wrong saving this assessment. Please try again."
   }
 }
