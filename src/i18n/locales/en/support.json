@@ -41,5 +41,31 @@
     "yes": "Yes",
     "no": "No",
     "thankYou": "Thank you for your feedback"
+  },
+  "crisisSupport": {
+    "disclaimer": "Theralink is not an emergency or crisis service and is not monitored continuously. If you may be in immediate danger, contact your local emergency services now.",
+    "ariaLabel": "Crisis support",
+    "chooseCountry": "Choose your country to see relevant support",
+    "searchCountries": "Search countries",
+    "noCountryFound": "No country found.",
+    "showingSupportFor": "Showing support for {{country}}.",
+    "browserSuggests": "Your browser suggests {{country}}.",
+    "useCountry": "Use {{country}}",
+    "immediateDangerTitle": "If you may be in immediate danger",
+    "callNumber": "Call {{number}} — {{label}}",
+    "callLine": "Call {{number}}",
+    "textLine": "Text {{number}}",
+    "chatOnline": "Chat online (opens {{hostname}})",
+    "sourceLine": "Source: {{source}} · Last verified {{lastVerified}} · Next review {{nextReview}}",
+    "verifiedElsewhere": "Verified helplines for {{country}} are listed in our partner directory.",
+    "contactLocalEmergency": "Contact your local emergency number if you may be in immediate danger, or open the directory below for helplines in {{country}}.",
+    "openDirectory": "Open {{name}} (leaves Theralink)"
+  },
+  "crisisSupportLink": {
+    "defaultLabel": "Need urgent help?",
+    "dialogTitle": "Urgent support"
+  },
+  "supportLink": {
+    "defaultLabel": "contact the Theralink team"
   }
 }

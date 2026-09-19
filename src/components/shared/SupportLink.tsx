@@ -1,4 +1,5 @@
 import { Mail } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
 export const SUPPORT_EMAIL = 'info@theralinkapp.me';
@@ -16,6 +17,7 @@ interface Props {
  * path is always the same, obvious, and one-tap on mobile.
  */
 export function SupportLink({ children, subject, className, withIcon }: Props) {
+  const { t } = useTranslation('support');
   const href = subject
     ? `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent(subject)}`
     : `mailto:${SUPPORT_EMAIL}`;
@@ -28,7 +30,7 @@ export function SupportLink({ children, subject, className, withIcon }: Props) {
       )}
     >
       {withIcon && <Mail className="h-3.5 w-3.5" />}
-      {children ?? 'contact the Theralink team'}
+      {children ?? t('supportLink.defaultLabel')}
     </a>
   );
 }
