@@ -1,0 +1,85 @@
+{
+  "header": {
+    "title": "Cổng doanh nghiệp",
+    "backToDashboard": "Bảng điều khiển"
+  },
+  "tabs": {
+    "dashboard": "Bảng điều khiển",
+    "members": "Thành viên",
+    "departments": "Phòng ban",
+    "invite": "Mời",
+    "analytics": "Phân tích",
+    "billing": "Thanh toán",
+    "settings": "Cài đặt"
+  },
+  "stats": {
+    "totalMembers": "Tổng số thành viên",
+    "activeThisWeek": "Hoạt động tuần này",
+    "avgEngagement": "Mức gắn kết TB",
+    "seatsUsed": "Số chỗ đã dùng"
+  },
+  "dashboard": {
+    "title": "Tổng quan tổ chức",
+    "welcome": "Chào mừng đến với {{orgName}}",
+    "quickStats": "Thống kê nhanh",
+    "recentActivity": "Hoạt động gần đây"
+  },
+  "members": {
+    "title": "Quản lý thành viên",
+    "search": "Tìm thành viên...",
+    "viewProfile": "Xem hồ sơ",
+    "remove": "Xóa thành viên",
+    "changeDepartment": "Đổi phòng ban",
+    "lastActive": "Hoạt động gần nhất",
+    "joined": "Tham gia",
+    "department": "Phòng ban"
+  },
+  "departments": {
+    "title": "Quản lý phòng ban",
+    "create": "Tạo phòng ban",
+    "edit": "Chỉnh sửa phòng ban",
+    "delete": "Xóa phòng ban",
+    "name": "Tên phòng ban",
+    "description": "Mô tả",
+    "members": "Thành viên",
+    "noDepartments": "Chưa có phòng ban nào được tạo"
+  },
+  "invite": {
+    "title": "Mời thành viên",
+    "email": "Mời qua email",
+    "code": "Mã mời",
+    "generateCode": "Tạo mã",
+    "copyCode": "Sao chép mã",
+    "codeCopied": "Đã sao chép mã!",
+    "send": "Gửi lời mời",
+    "seatsAvailable": "Còn {{count}} chỗ trống"
+  },
+  "analytics": {
+    "title": "Phân tích tổ chức",
+    "engagement": "Chỉ số gắn kết",
+    "usage": "Mức sử dụng nền tảng",
+    "trends": "Xu hướng",
+    "export": "Xuất báo cáo"
+  },
+  "billing": {
+    "title": "Thanh toán & Gói đăng ký",
+    "currentPlan": "Gói hiện tại",
+    "seats": "Số chỗ",
+    "renewalDate": "Ngày gia hạn",
+    "managePayment": "Quản lý thanh toán",
+    "addSeats": "Thêm chỗ",
+    "viewInvoices": "Xem hóa đơn"
+  },
+  "settings": {
+    "title": "Cài đặt tổ chức",
+    "name": "Tên tổ chức",
+    "logo": "Logo tổ chức",
+    "type": "Loại tổ chức",
+    "save": "Lưu thay đổi"
+  },
+  "license": {
+    "standard": "Tiêu chuẩn",
+    "premium": "Premium",
+    "enterprise": "Doanh nghiệp"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "containment": {
+    "messages": [
+      "Tôi ở đây với bạn.",
+      "Hãy cùng nhau chậm lại.",
+      "Bạn an toàn ở đây."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Suy nghĩ của tôi không dừng lại được",
+    "emotionally-overwhelmed": "Tôi cảm thấy quá tải về cảm xúc",
+    "panicky-body": "Cơ thể tôi đang hoảng loạn",
+    "numb-detached": "Tôi cảm thấy tê liệt hoặc tách rời",
+    "everything-wrong": "Tôi không chắc nữa. Mọi thứ đều cảm thấy sai"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Hãy cùng làm chậm suy nghĩ của bạn lại.",
+      "regulation": "Ngay bây giờ, chỉ cần nhận biết bạn đang ở đâu. Cảm nhận đôi tay của bạn. Không khí xung quanh bạn. Suy nghĩ của bạn đang di chuyển nhanh, nhưng bạn không cần phải chạy theo chúng."
+    },
+    "emotionally-overwhelmed": {
+      "title": "Cảm thấy nhiều như vậy cũng không sao cả.",
+      "regulation": "Bạn không cần phải hiểu hết mọi thứ ngay lúc này. Bạn chỉ cần để nó ở đó. Hít thở. Cơn sóng này sẽ dâng lên rồi qua đi."
+    },
+    "panicky-body": {
+      "title": "Cơ thể bạn đang lên tiếng thật mạnh mẽ.",
+      "regulation": "Ấn bàn chân của bạn xuống mặt đất. Ấn xuống. Cảm nhận áp lực. Bây giờ, một hơi thở ra thật dài. Hãy để cơ thể biết rằng bạn đang an toàn.",
+      "cue": "Bây giờ hãy thở ra chậm rãi..."
+    },
+    "numb-detached": {
+      "title": "Bạn vẫn ở đây.",
+      "regulation": "Chạm vào thứ gì đó gần bạn. Nhận biết kết cấu của nó. Nhiệt độ của nó. Bạn đang trở lại. Từ từ thôi. Không cần vội."
+    },
+    "everything-wrong": {
+      "title": "Không sao cả.",
+      "regulation": "Khi mọi thứ đều cảm thấy sai, hãy bắt đầu từ đây: một hơi thở vào, một hơi thở ra. Như vậy là đủ cho khoảnh khắc này.",
+      "cue": "Hãy thở cùng tôi..."
+    }
+  },
+  "orientation": {
+    "title": "Điều gì đang xảy ra ngay bây giờ?",
+    "subtitle": "Bạn không cần phải giải thích tất cả. Chỉ cần chọn điều gần nhất với bạn."
+  },
+  "deceleration": {
+    "breatheIn": "Hít vào...",
+    "holdBreath": "Giữ...",
+    "breatheOut": "Thở ra...",
+    "instruction": "Theo dõi hơi thở. Không có gì khác quan trọng lúc này."
+  },
+  "stabilization": {
+    "title": "Bạn đã vượt qua được rồi.",
+    "message": "Điều đó cần rất nhiều can đảm. Bất cứ điều gì bạn đang cảm nhận đều có thật, và bạn đã ở lại cùng nó.",
+    "talkToThera": "Nói chuyện với Thera",
+    "returnToDashboard": "Quay lại bảng điều khiển",
+    "practiceSkill": "Luyện tập một kỹ năng"
+  },
+  "calmNow.title": "Bạn đang cảm thấy thế nào?",
+  "calmNow.personalizedGuide": "Hướng dẫn cá nhân hóa của bạn",
+  "calmNow.dailyLimit": "Đã đạt giới hạn hằng ngày",
+  "calmNow.remainingUses": "Còn {{count}} lượt sử dụng hôm nay",
+  "calmNow.tapFeeling": "Chạm vào cảm giác của bạn, hoặc mô tả bên dưới:",
+  "calmNow.orDescribe": "hoặc mô tả nó",
+  "calmNow.placeholder": "ví dụ: Tôi không thể ngừng lo lắng về ngày mai...",
+  "calmNow.getHelp": "Nhận trợ giúp cá nhân hóa",
+  "calmNow.findingTechnique": "Đang tìm kỹ thuật phù hợp với bạn...",
+  "calmNow.tryDifferent": "Thử cái khác",
+  "calmNow.startExercise": "Bắt đầu bài tập có hướng dẫn",
+  "calmNow.unableToProcess": "Không thể xử lý yêu cầu của bạn. Vui lòng thử lại.",
+  "calmNow.panicking": "Đang hoảng loạn",
+  "calmNow.overwhelmed": "Quá tải",
+  "calmNow.anxious": "Lo âu",
+  "calmNow.sad": "Buồn",
+  "calmNow.angry": "Giận dữ",
+  "calmNow.cantFocus": "Không thể tập trung",
+  "cognitive.stuckOn": "Tâm trí bạn đang mắc kẹt ở điều gì?",
+  "cognitive.oneSentence": "Chỉ một câu thôi. Điều này giúp giải phóng nó.",
+  "cognitive.placeholder": "Căng thẳng công việc, một cuộc trò chuyện, sự không chắc chắn về...",
+  "cognitive.charsLeft": "Còn {{count}} ký tự",
+  "cognitive.shareWithAI": "Chia sẻ với AI",
+  "cognitive.skipStep": "Bỏ qua bước này",
+  "cognitive.justForYou": "Điều này chỉ dành cho bạn. Nó giúp não bộ của bạn buông bỏ.",
+  "spiraling.button": "Tôi đang rơi vào vòng xoáy cảm xúc",
+  "dump.writeDown": "Viết ra những gì đã xảy ra.",
+  "dump.getItOut": "Đưa nó ra khỏi đầu bạn. Giữ riêng tư, hoặc chia sẻ với Thera để cùng trò chuyện.",
+  "dump.contained": "Đã chứa đựng",
+  "dump.justStartTyping": "Chỉ cần bắt đầu gõ...",
+  "dump.lockAway": "Khóa nó lại",
+  "dump.shareWithThera": "Chia sẻ với Thera",
+  "dump.nothingToSay": "Không có gì để nói",
+  "analysis.talkWithThera": "Nói chuyện với Thera",
+  "analysis.connectionIssues": "Sự cố kết nối. Phản hồi có thể bị hạn chế",
+  "analysis.feelingBetter": "Tôi cảm thấy khá hơn rồi",
+  "analysis.typePlaceholder": "Nhập tin nhắn...",
+  "situational.whatsHappening": "Điều gì đang xảy ra ngay bây giờ?",
+  "situational.helpsGuide": "Điều này giúp chúng tôi hướng dẫn bạn qua các bước phù hợp.",
+  "situational.describePlaceholder": "Mô tả những gì đang xảy ra...",
+  "situational.back": "Quay lại",
+  "situational.continue": "Tiếp tục",
+  "situational.describeOwn": "Mô tả tình huống của bạn theo cách của riêng bạn",
+  "tagExit.whatTriggered": "Điều gì đã kích hoạt điều này?",
+  "tagExit.selectAny": "Chọn bất kỳ điều nào phù hợp, hoặc mô tả theo cách của riêng bạn.",
+  "tagExit.describeTrigger": "Hoặc mô tả điều gì đã kích hoạt điều này...",
+  "tagExit.continue": "Tiếp tục",
+  "spiralChat.okayForNow": "Tôi tạm ổn rồi",
+  "spiralChat.shareMind": "Chia sẻ những gì đang trong tâm trí bạn..."
+}

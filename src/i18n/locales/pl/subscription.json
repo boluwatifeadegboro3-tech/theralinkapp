@@ -1,0 +1,68 @@
+{
+  "plans": {
+    "free": "Darmowy",
+    "premium": "Premium",
+    "premiumAnnual": "Premium roczny"
+  },
+  "features": {
+    "basicCheckins": "3 check-iny z Therą dziennie",
+    "basicGrounding": "Podstawowe narzędzia uziemienia i oddychania",
+    "breathPacing": "Ćwiczenia oddechowe z tempem",
+    "readOnlyContent": "Biblioteka zasobów o zdrowiu psychicznym",
+    "limitedSpiral": "1 przerwanie spirali dziennie",
+    "limitedCalmNow": "2 sesje Uspokój się teraz dziennie",
+    "unlimitedAI": "Nieograniczona Thera. Twój towarzysz AI, który Cię pamięta",
+    "fullSpiral": "Natychmiastowe przerwanie spirali. w każdej chwili, bez limitu",
+    "unlimitedCalmNow": "Uspokój się teraz na żądanie. bez dziennych limitów",
+    "personalizedRegulation": "Spersonalizowana regulacja. dopasowana do tego, co u Ciebie działa",
+    "contextAware": "Odpowiedzi uwzględniające kontekst, które uczą się na podstawie Ciebie",
+    "nightMode": "Wsparcie nocne. zawsze dostępne, gdy jest najtrudniej",
+    "humanCoaching": "Dostęp do coachingu 1 na 1 z człowiekiem",
+    "prioritySupport": "Priorytetowe wsparcie i wcześniejszy dostęp do nowych funkcji",
+    "fourMonthsFree": "4 miesiące gratis. najlepsza wartość"
+  },
+  "upgrade": {
+    "title": "Przejdź na Premium",
+    "subtitle": "Odblokuj pełny zestaw narzędzi dla zdrowia psychicznego",
+    "monthly": "Miesięcznie",
+    "yearly": "Rocznie",
+    "save": "Oszczędź {{percent}}%",
+    "perMonth": "/miesiąc",
+    "perYear": "/rok",
+    "subscribe": "Subskrybuj",
+    "currentPlan": "Aktualny plan",
+    "earlyBird": "Cena promocyjna"
+  },
+  "gate": {
+    "title": "Funkcja Premium",
+    "description": "Ta funkcja wymaga subskrypcji Premium",
+    "unlock": "Odblokuj z Premium",
+    "learnMore": "Dowiedz się więcej"
+  },
+  "limit": {
+    "title": "Osiągnięto limit korzystania",
+    "aiMessages": "Wykorzystałeś/aś swoje dzisiejsze check-iny z Therą",
+    "spiral": "Osiągnąłeś/aś swój dzienny limit przerwań spirali",
+    "calmNow": "Osiągnąłeś/aś swój dzienny limit Uspokój się teraz",
+    "upgradePrompt": "Przejdź na wyższy plan, aby uzyskać nieograniczony dostęp"
+  },
+  "manage": {
+    "title": "Zarządzaj subskrypcją",
+    "currentPlan": "Aktualny plan",
+    "nextBilling": "Data następnego rozliczenia",
+    "cancel": "Anuluj subskrypcję",
+    "resume": "Wznów subskrypcję",
+    "updatePayment": "Zaktualizuj metodę płatności"
+  },
+  "referral": {
+    "title": "Poleć znajomemu",
+    "description": "Zdobądź {{days}} dni za darmo za każdego znajomego, który się zarejestruje",
+    "yourCode": "Twój kod polecający",
+    "copy": "Skopiuj kod",
+    "copied": "Skopiowano!",
+    "share": "Udostępnij",
+    "referrals": "Twoje polecenia",
+    "pending": "Oczekujące",
+    "converted": "Zrealizowane"
+  }
+}

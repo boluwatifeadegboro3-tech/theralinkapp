@@ -1,0 +1,49 @@
+{
+  "title": "Thành tựu",
+  "subtitle": "Theo dõi tiến trình và giành huy hiệu",
+  "unlocked": "Đã mở khóa!",
+  "locked": "Đã khóa",
+  "unlockedAt": "Mở khóa vào {{date}}",
+  "progress": "{{current}}/{{total}}",
+  "modal": {
+    "title": "Đã mở khóa thành tựu!",
+    "congratulations": "Chúc mừng bạn!",
+    "youEarned": "Bạn đã đạt được huy hiệu",
+    "badge": "huy hiệu",
+    "continue": "Tiếp tục"
+  },
+  "categories": {
+    "checkins": "Điểm danh",
+    "tracks": "Lộ trình",
+    "circles": "Vòng tròn",
+    "skills": "Kỹ năng",
+    "streaks": "Chuỗi ngày",
+    "special": "Đặc biệt"
+  },
+  "badges": {
+    "first_checkin": "Điểm danh đầu tiên",
+    "checkin_streak_7": "Chiến binh tuần lễ",
+    "checkin_streak_30": "Bậc thầy hằng tháng",
+    "morning_checkin": "Dậy sớm",
+    "evening_checkin": "Cú đêm",
+    "first_track": "Người khởi động lộ trình",
+    "track_complete": "Người hoàn thành lộ trình",
+    "all_tracks": "Nhà vô địch lộ trình",
+    "first_circle": "Người tham gia vòng tròn",
+    "skill_master": "Bậc thầy kỹ năng",
+    "first_skill": "Lần luyện tập đầu tiên"
+  },
+  "descriptions": {
+    "first_checkin": "Hoàn thành lần điểm danh hằng ngày đầu tiên của bạn",
+    "checkin_streak_7": "Điểm danh 7 ngày liên tiếp",
+    "checkin_streak_30": "Điểm danh 30 ngày liên tiếp",
+    "morning_checkin": "Điểm danh trước 9 giờ sáng",
+    "evening_checkin": "Điểm danh sau 8 giờ tối",
+    "first_track": "Bắt đầu lộ trình hướng dẫn đầu tiên của bạn",
+    "track_complete": "Hoàn thành một lộ trình hướng dẫn",
+    "all_tracks": "Hoàn thành tất cả lộ trình hướng dẫn",
+    "first_circle": "Tham gia vòng tròn đồng đẳng đầu tiên của bạn",
+    "skill_master": "Luyện tập 10 kỹ năng khác nhau",
+    "first_skill": "Luyện tập kỹ năng đầu tiên của bạn"
+  }
+}

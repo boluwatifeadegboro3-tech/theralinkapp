@@ -1,0 +1,106 @@
+{
+  "containment": {
+    "messages": [
+      "ฉันอยู่เคียงข้างคุณ",
+      "มาช่วยกันชะลอสิ่งนี้ลง",
+      "คุณปลอดภัยที่นี่"
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "ความคิดของฉันหยุดไม่ได้",
+    "emotionally-overwhelmed": "ฉันรู้สึกท่วมท้นทางอารมณ์",
+    "panicky-body": "ร่างกายฉันรู้สึกตื่นตระหนก",
+    "numb-detached": "ฉันรู้สึกชาหรือแยกตัวออกจากทุกอย่าง",
+    "everything-wrong": "ฉันไม่แน่ใจ ทุกอย่างรู้สึกผิดปกติไปหมด"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "มาช่วยกันชะลอความคิดของคุณลง",
+      "regulation": "ตอนนี้ แค่สังเกตว่าคุณอยู่ที่ไหน รู้สึกถึงมือของคุณ อากาศรอบตัวคุณ ความคิดของคุณกำลังเคลื่อนที่เร็ว แต่คุณไม่จำเป็นต้องตามมันไป"
+    },
+    "emotionally-overwhelmed": {
+      "title": "ไม่เป็นไรที่จะรู้สึกมากมายขนาดนี้",
+      "regulation": "คุณไม่จำเป็นต้องเข้าใจทุกอย่างตอนนี้ แค่ปล่อยให้มันอยู่ตรงนั้นก็พอ หายใจ คลื่นนี้จะขึ้นถึงจุดสูงสุดแล้วก็จะผ่านไป"
+    },
+    "panicky-body": {
+      "title": "ร่างกายของคุณกำลังส่งเสียงดัง",
+      "regulation": "กดเท้าของคุณลงกับพื้น ดันลง รู้สึกถึงแรงกด จากนั้นหายใจออกยาวๆ หนึ่งครั้ง ให้ร่างกายของคุณรู้ว่าคุณปลอดภัย",
+      "cue": "หายใจออกช้าๆ ตอนนี้..."
+    },
+    "numb-detached": {
+      "title": "คุณยังอยู่ตรงนี้",
+      "regulation": "สัมผัสสิ่งของใกล้ตัวคุณ สังเกตพื้นผิว อุณหภูมิ คุณกำลังกลับมา ช้าๆ ไม่ต้องรีบ"
+    },
+    "everything-wrong": {
+      "title": "ไม่เป็นไรนะ",
+      "regulation": "เมื่อทุกอย่างรู้สึกผิดปกติไปหมด เริ่มจากตรงนี้: หายใจเข้าหนึ่งครั้ง หายใจออกหนึ่งครั้ง แค่นั้นก็พอสำหรับช่วงเวลานี้แล้ว",
+      "cue": "หายใจไปพร้อมกับฉัน..."
+    }
+  },
+  "orientation": {
+    "title": "ตอนนี้เกิดอะไรขึ้น?",
+    "subtitle": "คุณไม่จำเป็นต้องอธิบายทุกอย่าง แค่เลือกสิ่งที่ใกล้เคียงที่สุด"
+  },
+  "deceleration": {
+    "breatheIn": "หายใจเข้า...",
+    "holdBreath": "กลั้นไว้...",
+    "breatheOut": "ปล่อยมันออกไป...",
+    "instruction": "ตามลมหายใจไป ตอนนี้ไม่มีอะไรสำคัญไปกว่านี้"
+  },
+  "stabilization": {
+    "title": "คุณผ่านมันมาได้แล้ว",
+    "message": "นั่นต้องใช้ความกล้าหาญ ไม่ว่าคุณจะรู้สึกอะไรอยู่ก็เป็นเรื่องจริง และคุณก็อยู่กับมันมาได้",
+    "talkToThera": "พูดคุยกับ Thera",
+    "returnToDashboard": "กลับสู่แดชบอร์ด",
+    "practiceSkill": "ฝึกฝนทักษะ"
+  },
+  "calmNow.title": "ตอนนี้คุณรู้สึกอย่างไร?",
+  "calmNow.personalizedGuide": "คำแนะนำเฉพาะสำหรับคุณ",
+  "calmNow.dailyLimit": "ถึงขีดจำกัดรายวันแล้ว",
+  "calmNow.remainingUses": "เหลือสิทธิ์ใช้งานวันนี้ {{count}} ครั้ง",
+  "calmNow.tapFeeling": "แตะเลือกความรู้สึกของคุณ หรืออธิบายด้านล่าง:",
+  "calmNow.orDescribe": "หรืออธิบาย",
+  "calmNow.placeholder": "เช่น ฉันหยุดกังวลเรื่องพรุ่งนี้ไม่ได้เลย...",
+  "calmNow.getHelp": "รับความช่วยเหลือเฉพาะบุคคล",
+  "calmNow.findingTechnique": "กำลังค้นหาเทคนิคที่เหมาะกับคุณ...",
+  "calmNow.tryDifferent": "ลองแบบอื่น",
+  "calmNow.startExercise": "เริ่มแบบฝึกหัดแบบมีไกด์",
+  "calmNow.unableToProcess": "ไม่สามารถประมวลผลคำขอของคุณได้ กรุณาลองอีกครั้ง",
+  "calmNow.panicking": "ตื่นตระหนก",
+  "calmNow.overwhelmed": "ท่วมท้น",
+  "calmNow.anxious": "วิตกกังวล",
+  "calmNow.sad": "เศร้า",
+  "calmNow.angry": "โกรธ",
+  "calmNow.cantFocus": "จดจ่อไม่ได้",
+  "cognitive.stuckOn": "ใจของคุณกำลังจมอยู่กับอะไร?",
+  "cognitive.oneSentence": "แค่หนึ่งประโยค สิ่งนี้ช่วยให้ปล่อยวางได้",
+  "cognitive.placeholder": "ความเครียดจากงาน บทสนทนาหนึ่ง ความไม่แน่นอนเกี่ยวกับ...",
+  "cognitive.charsLeft": "เหลือ {{count}} ตัวอักษร",
+  "cognitive.shareWithAI": "แชร์กับ AI",
+  "cognitive.skipStep": "ข้ามขั้นตอนนี้",
+  "cognitive.justForYou": "สิ่งนี้มีไว้สำหรับคุณเท่านั้น มันช่วยให้สมองของคุณปล่อยวางได้",
+  "spiraling.button": "ฉันกำลังจมดิ่ง",
+  "dump.writeDown": "เขียนสิ่งที่เกิดขึ้นลงไป",
+  "dump.getItOut": "ปล่อยมันออกจากหัวคุณ เก็บไว้เป็นความลับ หรือแชร์กับ Thera เพื่อพูดคุยก็ได้",
+  "dump.contained": "เก็บไว้แล้ว",
+  "dump.justStartTyping": "เริ่มพิมพ์ได้เลย...",
+  "dump.lockAway": "เก็บมันไว้",
+  "dump.shareWithThera": "แชร์กับ Thera",
+  "dump.nothingToSay": "ไม่มีอะไรจะพูด",
+  "analysis.talkWithThera": "พูดคุยกับ Thera",
+  "analysis.connectionIssues": "มีปัญหาการเชื่อมต่อ การตอบกลับอาจมีจำกัด",
+  "analysis.feelingBetter": "ตอนนี้ฉันรู้สึกดีขึ้นแล้ว",
+  "analysis.typePlaceholder": "พิมพ์ข้อความ...",
+  "situational.whatsHappening": "ตอนนี้เกิดอะไรขึ้น?",
+  "situational.helpsGuide": "สิ่งนี้ช่วยให้เราแนะนำขั้นตอนที่เหมาะกับคุณ",
+  "situational.describePlaceholder": "อธิบายสิ่งที่กำลังเกิดขึ้น...",
+  "situational.back": "ย้อนกลับ",
+  "situational.continue": "ดำเนินการต่อ",
+  "situational.describeOwn": "อธิบายสถานการณ์ของคุณด้วยคำพูดของคุณเอง",
+  "tagExit.whatTriggered": "อะไรเป็นตัวกระตุ้นสิ่งนี้?",
+  "tagExit.selectAny": "เลือกได้มากกว่าหนึ่งข้อ หรืออธิบายด้วยคำพูดของคุณเอง",
+  "tagExit.describeTrigger": "หรืออธิบายสิ่งที่กระตุ้นเรื่องนี้...",
+  "tagExit.continue": "ดำเนินการต่อ",
+  "spiralChat.okayForNow": "ตอนนี้ฉันโอเคแล้ว",
+  "spiralChat.shareMind": "แชร์สิ่งที่อยู่ในใจคุณ..."
+}

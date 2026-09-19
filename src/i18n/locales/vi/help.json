@@ -1,0 +1,80 @@
+{
+  "header": {
+    "title": "Nhận trợ giúp ngay",
+    "backToDashboard": "Bảng điều khiển"
+  },
+  "emergency": {
+    "title": "Dịch vụ khẩn cấp",
+    "description": "Gọi số khẩn cấp tại địa phương của bạn để được trợ giúp ngay lập tức trong các tình huống nguy hiểm đến tính mạng.",
+    "call": "Gọi",
+    "police": "Cảnh sát",
+    "ambulance": "Cấp cứu",
+    "fire": "Cứu hỏa",
+    "crisis": "Đường dây khủng hoảng",
+    "international": "Quốc tế",
+    "usCanada": "Hoa Kỳ & Canada",
+    "uk": "Vương quốc Anh",
+    "australia": "Úc",
+    "worksInEU": "Hoạt động trong EU và nhiều quốc gia khác",
+    "policeFireMedical": "Cảnh sát, Cứu hỏa, Y tế",
+    "emergencyServices": "Dịch vụ khẩn cấp",
+    "tapToCall": "Chạm vào một số để gọi. Nếu bạn không chắc nên dùng số nào, hãy thử 112 (hoạt động ở nhiều quốc gia)."
+  },
+  "crisis": {
+    "title": "Hỗ trợ khủng hoảng",
+    "subtitle": "Nếu bạn đang gặp nguy hiểm ngay lập tức, hãy gọi dịch vụ khẩn cấp",
+    "hotlines": "Đường dây nóng khủng hoảng",
+    "text": "Hỗ trợ qua tin nhắn",
+    "chat": "Trò chuyện trực tuyến",
+    "emergencyNotice": "Nếu bạn cảm thấy không an toàn, đang nghĩ đến việc tự làm hại bản thân, hoặc có thể làm hại người khác, hãy liên hệ ngay số khẩn cấp tại địa phương của bạn. Theralink không thể cung cấp dịch vụ khẩn cấp."
+  },
+  "grounding": {
+    "title": "Kỹ thuật giữ vững tinh thần",
+    "subtitle": "Hãy thử những kỹ thuật đơn giản này để giúp làm dịu hệ thần kinh của bạn ngay bây giờ.",
+    "tip1": "Thở chậm: hít vào 4 giây, thở ra 6 giây (lặp lại 5 lần).",
+    "tip2": "Gọi tên 5 thứ bạn nhìn thấy, 4 thứ bạn cảm nhận, 3 thứ bạn nghe thấy.",
+    "tip3": "Di chuyển đến một nơi an toàn hơn, sáng sủa hơn nếu có thể.",
+    "breathing": "Thở hộp",
+    "breathingDesc": "Hít vào 4 giây, giữ 4 giây, thở ra 4 giây, giữ 4 giây",
+    "fiveSenses": "Kỹ thuật 5-4-3-2-1",
+    "fiveSensesDesc": "Nhận biết 5 thứ bạn nhìn thấy, 4 thứ bạn nghe thấy, 3 thứ bạn cảm nhận, 2 thứ bạn ngửi thấy, 1 thứ bạn nếm thấy",
+    "coldWater": "Nước lạnh",
+    "coldWaterDesc": "Rửa mặt bằng nước lạnh hoặc cầm đá lạnh"
+  },
+  "resources": {
+    "title": "Tài nguyên hữu ích",
+    "articles": "Bài viết",
+    "videos": "Video",
+    "apps": "Ứng dụng được đề xuất",
+    "inCountry": "Tài nguyên tại {{country}}",
+    "globalResources": "Tài nguyên toàn cầu",
+    "byCountry": "Tài nguyên theo quốc gia",
+    "visitWebsite": "Truy cập trang web",
+    "varyByCountry": "Dịch vụ khẩn cấp khác nhau tùy theo quốc gia.",
+    "noResourcesNotice": "Nếu bạn đang gặp nguy hiểm ngay lập tức, hãy liên hệ số khẩn cấp tại địa phương của bạn. Chúng tôi chưa có tài nguyên khủng hoảng cụ thể cho {{country}}.",
+    "howToFind": "Cách tìm trợ giúp tại địa phương:",
+    "searchTip": "Tìm kiếm \"đường dây nóng khủng hoảng [quốc gia của bạn]\" hoặc \"đường dây hỗ trợ sức khỏe tâm thần\"",
+    "hospitalTip": "Liên hệ bệnh viện hoặc cơ sở y tế tại địa phương để được hỗ trợ sức khỏe tâm thần khẩn cấp",
+    "generalEmergencyTip": "Tại nhiều quốc gia, dịch vụ khẩn cấp chung (như 911, 999, hoặc 112) có thể giúp đỡ",
+    "findHelpline": "Tìm đường dây hỗ trợ (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Bình tĩnh ngay",
+    "subtitle": "Công cụ điều hòa khẩn cấp",
+    "startExercise": "Bắt đầu bài tập",
+    "breathe": "Hít thở cùng tôi",
+    "youAreSafe": "Bạn đang an toàn"
+  },
+  "professional": {
+    "title": "Hỗ trợ chuyên nghiệp",
+    "findTherapist": "Tìm nhà trị liệu",
+    "talkToSomeone": "Nói chuyện với ai đó",
+    "scheduleSession": "Đặt lịch buổi trị liệu"
+  },
+  "safety": {
+    "title": "Lập kế hoạch an toàn",
+    "warningSigns": "Dấu hiệu cảnh báo",
+    "copingStrategies": "Chiến lược ứng phó",
+    "supportContacts": "Liên hệ hỗ trợ"
+  }
+}

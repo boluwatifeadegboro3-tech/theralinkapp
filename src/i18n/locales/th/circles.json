@@ -1,0 +1,69 @@
+{
+  "header": {
+    "title": "กลุ่มเพื่อนช่วยเพื่อน",
+    "backToDashboard": "แดชบอร์ด"
+  },
+  "list": {
+    "myCircles": "กลุ่มของฉัน",
+    "availableCircles": "กลุ่มที่เปิดรับสมาชิก",
+    "noCircles": "ยังไม่มีกลุ่มที่เปิดให้เข้าร่วม",
+    "joinWaitlist": "เข้าร่วมรายชื่อรอ"
+  },
+  "card": {
+    "members": "สมาชิก {{count}} คน",
+    "maxSize": "สูงสุด {{count}} คน",
+    "spotsLeft": "เหลือ {{count}} ที่นั่ง",
+    "full": "เต็มแล้ว",
+    "join": "เข้าร่วมกลุ่ม",
+    "leave": "ออกจากกลุ่ม",
+    "joined": "เข้าร่วมแล้ว",
+    "waitlisted": "อยู่ในรายชื่อรอ",
+    "nextSession": "เซสชันถัดไป",
+    "schedule": "ตารางเวลา"
+  },
+  "session": {
+    "notes": "บันทึกเซสชัน",
+    "keyTakeaways": "ประเด็นสำคัญที่ได้",
+    "actionItems": "สิ่งที่ต้องทำต่อ",
+    "saveNotes": "บันทึก",
+    "noNotes": "ยังไม่มีบันทึก"
+  },
+  "agenda": {
+    "title": "กำหนดการเซสชัน",
+    "objective": "เป้าหมาย",
+    "steps": "ขั้นตอนการพูดคุย",
+    "exercise": "แบบฝึกหัดแบบมีไกด์"
+  },
+  "rules": {
+    "title": "แนวทางของชุมชน",
+    "respectful": "เคารพและให้กำลังใจซึ่งกันและกัน",
+    "confidential": "เก็บบทสนทนาไว้เป็นความลับ",
+    "noAdvice": "แชร์ประสบการณ์ ไม่ใช่การให้คำแนะนำ",
+    "safeSpace": "นี่คือพื้นที่ปลอดภัย"
+  },
+  "waitlist": {
+    "invited": "คุณได้รับเชิญแล้ว!",
+    "spotAvailable": "มีที่นั่งว่างแล้ว",
+    "acceptInvite": "ยอมรับคำเชิญ",
+    "declineInvite": "ปฏิเสธ",
+    "expiresIn": "หมดอายุใน {{hours}} ชั่วโมง"
+  },
+  "topics": {
+    "anxiety": "ความวิตกกังวล",
+    "depression": "ภาวะซึมเศร้า",
+    "burnout": "ภาวะหมดไฟ",
+    "relationships": "ความสัมพันธ์",
+    "self-worth": "คุณค่าในตนเอง",
+    "overthinking": "คิดมากเกินไป",
+    "general": "การสนับสนุนทั่วไป"
+  },
+  "days": {
+    "sunday": "วันอาทิตย์",
+    "monday": "วันจันทร์",
+    "tuesday": "วันอังคาร",
+    "wednesday": "วันพุธ",
+    "thursday": "วันพฤหัสบดี",
+    "friday": "วันศุกร์",
+    "saturday": "วันเสาร์"
+  }
+}

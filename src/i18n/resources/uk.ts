@@ -1,0 +1,21 @@
+import common from '../locales/uk/common.json';
+import landing from '../locales/uk/landing.json';
+import auth from '../locales/uk/auth.json';
+import dashboard from '../locales/uk/dashboard.json';
+import settings from '../locales/uk/settings.json';
+import tracks from '../locales/uk/tracks.json';
+import circles from '../locales/uk/circles.json';
+import skills from '../locales/uk/skills.json';
+import help from '../locales/uk/help.json';
+import therapist from '../locales/uk/therapist.json';
+import admin from '../locales/uk/admin.json';
+import moderator from '../locales/uk/moderator.json';
+import enterprise from '../locales/uk/enterprise.json';
+import subscription from '../locales/uk/subscription.json';
+import achievements from '../locales/uk/achievements.json';
+import assessments from '../locales/uk/assessments.json';
+import emergency from '../locales/uk/emergency.json';
+import tools from '../locales/uk/tools.json';
+import support from '../locales/uk/support.json';
+
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools };

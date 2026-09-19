@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "คอร์สฝึกแบบมีไกด์",
+    "backToDashboard": "แดชบอร์ด"
+  },
+  "list": {
+    "recommended": "แนะนำสำหรับคุณ",
+    "allTracks": "คอร์สฝึกทั้งหมด",
+    "progress": "{{percent}}% เสร็จสิ้น",
+    "modules": "{{count}} โมดูล",
+    "estimatedTime": "{{minutes}} นาที"
+  },
+  "module": {
+    "complete": "จบโมดูล",
+    "markComplete": "ทำเครื่องหมายว่าเสร็จสิ้น",
+    "next": "โมดูลถัดไป",
+    "previous": "ก่อนหน้า",
+    "practice": "ฝึกฝนตอนนี้",
+    "exercise": "แบบฝึกหัด",
+    "content": "เนื้อหา",
+    "bookmark": "บันทึกไว้อ่านภายหลัง",
+    "bookmarked": "บันทึกไว้แล้ว",
+    "silentMode": "โหมดเงียบ",
+    "lowEnergy": "ตัวเลือกสำหรับวันพลังงานต่ำ",
+    "minimumAction": "การกระทำขั้นต่ำที่ทำได้"
+  },
+  "premium": {
+    "locked": "เนื้อหาพรีเมียม",
+    "upgrade": "อัปเกรดเพื่อเข้าถึง",
+    "unlockAll": "ปลดล็อกคอร์สฝึกทั้งหมด"
+  },
+  "completion": {
+    "congratulations": "ยินดีด้วย!",
+    "trackComplete": "คุณจบคอร์สฝึกนี้แล้ว",
+    "nextSteps": "ขั้นตอนต่อไปคืออะไร?",
+    "exploreMore": "สำรวจคอร์สฝึกเพิ่มเติม",
+    "returnToDashboard": "กลับสู่แดชบอร์ด"
+  },
+  "intro": {
+    "startTrack": "เริ่มคอร์สฝึก",
+    "continueTrack": "ดำเนินคอร์สฝึกต่อ",
+    "about": "เกี่ยวกับคอร์สฝึกนี้",
+    "whatYouWillLearn": "สิ่งที่คุณจะได้เรียนรู้",
+    "duration": "ระยะเวลา",
+    "difficulty": "ระดับความยาก"
+  },
+  "feedback": {
+    "howWasIt": "โมดูลนี้เป็นอย่างไรบ้าง?",
+    "helpful": "มีประโยชน์",
+    "notHelpful": "ไม่มีประโยชน์",
+    "neutral": "เฉยๆ",
+    "thankYou": "ขอบคุณสำหรับความคิดเห็นของคุณ!"
+  },
+  "pacing": {
+    "adaptive": "จังหวะที่ปรับตามคุณ",
+    "adjustedForYou": "ปรับตามระดับพลังงานของคุณ",
+    "capacity": "ความพร้อมในตอนนี้"
+  },
+  "names": {
+    "managing-anxiety": "จัดการความวิตกกังวล",
+    "overcoming-depression": "ก้าวผ่านภาวะซึมเศร้า",
+    "building-self-worth": "สร้างคุณค่าในตนเอง",
+    "healing-relationships": "เยียวยาความสัมพันธ์",
+    "beating-burnout": "เอาชนะภาวะหมดไฟ",
+    "stopping-overthinking": "หยุดคิดมากเกินไป"
+  }
+}

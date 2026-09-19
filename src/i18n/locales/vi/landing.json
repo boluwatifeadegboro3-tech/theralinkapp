@@ -1,0 +1,213 @@
+{
+  "hero": {
+    "tagline": "Theralink",
+    "osTagline": "Hệ điều hành cho chăm sóc sức khỏe tâm thần hiện đại",
+    "toggleTherapist": "Tôi là nhà trị liệu",
+    "toggleClient": "Tôi là khách hàng",
+    "headline": "Hệ điều hành cho chăm sóc sức khỏe tâm thần hiện đại",
+    "subheadline": "Giảm bớt việc giấy tờ, quản lý danh sách khách hàng, hỗ trợ khách hàng giữa các buổi trị liệu và phát triển hoạt động hành nghề của bạn. Tất cả trong một nền tảng.",
+    "cta": "Bắt đầu sử dụng Theralink",
+    "loginCta": "Đăng nhập",
+    "trustLine": "Được xây dựng dựa trên phản hồi của các nhà trị liệu."
+  },
+  "heroCards": {
+    "therapist": {
+      "todayEyebrow": "Hôm nay · 4 buổi trị liệu",
+      "row1Name": "Amara O.",
+      "row1Time": "14:00",
+      "row2Name": "James K.",
+      "row2Time": "15:30",
+      "row3Name": "Priya S.",
+      "row3Time": "17:00",
+      "prepEyebrow": "Chuẩn bị buổi trị liệu · Amara O.",
+      "checkinsLabel": "lần điểm danh kể từ buổi trước",
+      "reflectionsLine": "Chiêm nghiệm đã ghi · 3 lần ghi tâm trạng",
+      "flag": "Căng thẳng cao được gắn cờ vào thứ Ba"
+    },
+    "client": {
+      "heading": "Bạn đang cảm thấy thế nào ngay lúc này?",
+      "tag1": "lo lắng",
+      "tag2": "mệt mỏi",
+      "tag3": "hy vọng",
+      "note": "Được lưu riêng tư. Nhà trị liệu của bạn sẽ thấy điều này trước buổi trị liệu tiếp theo."
+    }
+  },
+  "problem": {
+    "title": "Trị liệu không dừng lại khi buổi trị liệu kết thúc.",
+    "subtitle": "Hầu hết các thách thức trị liệu xảy ra giữa các buổi:",
+    "painPoints": {
+      "regulation": "Khách hàng gặp khó khăn trong việc điều hòa cảm xúc",
+      "insights": "Những nhận thức quan trọng bị quên lãng giữa các buổi",
+      "homework": "Bài tập về nhà không phải lúc nào cũng được thực hiện",
+      "context": "Các buổi trị liệu bắt đầu mà thiếu bối cảnh",
+      "visibility": "Nhà trị liệu thiếu khả năng theo dõi giữa các cuộc hẹn"
+    },
+    "closing": "Theralink giúp thu hẹp khoảng cách này."
+  },
+  "solution": {
+    "title": "Được thiết kế để hỗ trợ công việc trị liệu thực sự",
+    "blocks": {
+      "emotional": {
+        "title": "Hỗ trợ điều hòa cảm xúc",
+        "description": "Khách hàng tiếp cận các công cụ có cấu trúc để giúp họ vượt qua những khoảnh khắc khó khăn giữa các buổi trị liệu."
+      },
+      "insights": {
+        "title": "Công cụ thông tin chi tiết cho nhà trị liệu",
+        "description": "Nhà trị liệu có thể xem các mẫu hình gắn kết và chiêm nghiệm để hiểu rõ hơn về tiến trình."
+      },
+      "sessions": {
+        "title": "Các buổi trị liệu được chuẩn bị tốt hơn",
+        "description": "Khách hàng đến buổi trị liệu với sự nhận thức và gắn kết cao hơn, cho phép công việc trị liệu sâu sắc hơn."
+      }
+    }
+  },
+  "howItWorks": {
+    "title": "Cách nhà trị liệu sử dụng Theralink",
+    "steps": {
+      "invite": {
+        "title": "Mời khách hàng",
+        "description": "Nhà trị liệu chọn những khách hàng phù hợp có thể hưởng lợi từ hỗ trợ giữa các buổi trị liệu."
+      },
+      "engage": {
+        "title": "Khách hàng gắn kết giữa các buổi trị liệu",
+        "description": "Khách hàng sử dụng các công cụ điều hòa cảm xúc và chiêm nghiệm có hướng dẫn."
+      },
+      "prepare": {
+        "title": "Chuẩn bị hiệu quả hơn",
+        "description": "Nhà trị liệu xem lại những thông tin chi tiết đơn giản trước buổi trị liệu."
+      }
+    }
+  },
+  "benefits": {
+    "title": "Được xây dựng để hỗ trợ công việc lâm sàng của bạn",
+    "subtitle": "Theralink giúp nhà trị liệu:",
+    "items": [
+      "Cải thiện sự gắn kết của khách hàng giữa các buổi trị liệu",
+      "Hỗ trợ điều hòa cảm xúc giữa các buổi trị liệu",
+      "Giảm thời gian cập nhật tình hình khi vào buổi",
+      "Tăng cường tính liên tục của trị liệu",
+      "Hỗ trợ tiến trình trị liệu ngoài giờ buổi trị liệu"
+    ]
+  },
+  "trust": {
+    "title": "Được thiết kế với trách nhiệm lâm sàng",
+    "items": [
+      "Khách hàng kiểm soát những gì họ chia sẻ",
+      "Không ghi âm các buổi trị liệu",
+      "Không thay thế cho trị liệu",
+      "Thiết kế tập trung vào quyền riêng tư",
+      "Phát triển có ý thức về GDPR"
+    ]
+  },
+  "socialProof": {
+    "counter": "Tham gia cùng hơn {{count}} nhà trị liệu đang khám phá Theralink",
+    "quotesHeading": "Những người dùng thử sớm nói gì"
+  },
+  "finalCta": {
+    "title": "Làm cho trị liệu hiệu quả hơn giữa các buổi.",
+    "subtitle": "Theralink được xây dựng để giúp nhà trị liệu mở rộng tác động của mình ra ngoài phòng trị liệu.",
+    "button": "Bắt đầu với Theralink",
+    "secondary": "Khám phá công cụ dành cho nhà trị liệu",
+    "trustLine": "Dành cho nhà trị liệu đang hỗ trợ sự thay đổi thực sự."
+  },
+  "founder": {
+    "title": "Vì sao tôi xây dựng Theralink",
+    "text": "Tôi xây dựng Theralink sau khi chứng kiến có bao nhiêu công việc trị liệu diễn ra bên ngoài phòng trị liệu. Mục tiêu của tôi rất đơn giản: giúp nhà trị liệu hỗ trợ khách hàng giữa các buổi trị liệu mà không làm tăng khối lượng công việc.",
+    "attribution": "Sam Tife, Nhà sáng lập"
+  },
+  "emailCapture": {
+    "placeholder": "Địa chỉ email của bạn",
+    "button": "Nhận quyền truy cập sớm",
+    "success": "Bạn đã có trong danh sách. Chúng tôi sẽ liên hệ sớm.",
+    "duplicate": "Bạn đã có trong danh sách rồi. Cảm ơn bạn!",
+    "error": "Đã có lỗi xảy ra. Vui lòng thử lại."
+  },
+  "faq": {
+    "heading": "Câu hỏi thường gặp",
+    "subheading": "Mọi điều nhà trị liệu hỏi trước khi bắt đầu.",
+    "q1": {
+      "question": "Theralink có tuân thủ GDPR và Đạo luật Bảo vệ Dữ liệu của Anh (UK-DPA) không?",
+      "answer": "Dữ liệu khách hàng được bảo vệ bằng mã hóa trong quá trình truyền và lưu trữ, và các biện pháp kiểm soát truy cập giới hạn ai có thể xem dữ liệu đó. Đọc <privacy>chính sách quyền riêng tư</privacy> đầy đủ của chúng tôi để biết chi tiết về vị trí lưu trữ dữ liệu và thời gian lưu giữ."
+    },
+    "q2": {
+      "question": "Theralink có phù hợp với tiêu chuẩn HIPAA không?",
+      "answer": "Theralink được thiết kế theo các tiêu chuẩn phù hợp với HIPAA (mã hóa, kiểm soát truy cập, ghi nhật ký kiểm toán). Hiện tại chúng tôi chưa ký Thỏa thuận đối tác kinh doanh (BAA), vì vậy các tổ chức thuộc phạm vi điều chỉnh của Hoa Kỳ nên xem xét nhu cầu tuân thủ riêng trước khi sử dụng cho mục đích lâm sàng."
+    },
+    "q3": {
+      "question": "Làm thế nào để tôi mời khách hàng của mình?",
+      "answer": "Từ bảng điều khiển nhà trị liệu, bạn gửi lời mời qua email cá nhân. Khách hàng của bạn đăng ký trong chưa đầy một phút và tham gia vào danh sách khách hàng của bạn — hoàn toàn miễn phí cho họ."
+    },
+    "q4": {
+      "question": "Có thực sự miễn phí cho khách hàng của tôi không?",
+      "answer": "Đúng vậy. Theralink sử dụng mô hình nhà trị liệu trả phí — khách hàng của bạn không bao giờ phải trả một xu nào. Xem <pricing>bảng giá dành cho nhà trị liệu</pricing>."
+    },
+    "q5": {
+      "question": "Điều gì sẽ xảy ra với dữ liệu khách hàng nếu tôi hủy?",
+      "answer": "Khách hàng của bạn vẫn giữ tài khoản cá nhân và lịch sử của họ. Bạn sẽ mất quyền truy cập vào bảng điều khiển nhà trị liệu. Việc lưu giữ dữ liệu tuân theo Thỏa thuận xử lý dữ liệu (DPA) của chúng tôi — khách hàng có thể xuất hoặc xóa dữ liệu của họ bất cứ lúc nào."
+    },
+    "q6": {
+      "question": "Theralink có phải là dịch vụ khủng hoảng không?",
+      "answer": "Không. Theralink hỗ trợ khách hàng giữa các buổi trị liệu nhưng không thay thế cho trị liệu hoặc chăm sóc khẩn cấp. Nếu bạn hoặc khách hàng đang gặp khủng hoảng, vui lòng sử dụng <help>các nguồn hỗ trợ khẩn cấp tại địa phương</help>."
+    }
+  },
+  "footer": {
+    "tagline": "Hệ điều hành cho chăm sóc sức khỏe tâm thần hiện đại."
+  },
+  "clientHero": {
+    "headlineA": "Bạn không cần phải",
+    "headlineEm": "chờ đợi",
+    "headlineB": "đến tuần sau",
+    "sub": "Theralink là một không gian nhẹ nhàng để điểm danh, chiêm nghiệm và cảm thấy được hỗ trợ giữa các buổi trị liệu — dù bạn có nhà trị liệu ngay lúc này hay không.",
+    "cta": "Bắt đầu →"
+  },
+  "whatItIs": {
+    "eyebrow": "Theralink là gì",
+    "headline": "Một không gian yên tĩnh giữa các buổi trị liệu.",
+    "body1": "Theralink là một không gian nhỏ, bình yên để bạn kiểm tra lại chính mình — khi có điều gì đó nặng nề, khi bạn nhận thấy một sự thay đổi, hoặc đơn giản là khi bạn cần một khoảnh khắc để lắng lại.",
+    "body2": "Đây không phải là dịch vụ khủng hoảng, và cũng không thay thế cho trị liệu. Đây là khoảng giữa — buổi tối thứ Năm, kỳ nghỉ cuối tuần dài, khoảng trống trước cuộc hẹn tiếp theo của bạn.",
+    "body3": "Nó hoạt động dù bạn có nhà trị liệu trên Theralink hay không. Nếu có, những gì bạn viết có thể mang lại bối cảnh nhẹ nhàng cho họ. Nếu không, đó đơn giản là của riêng bạn — một nơi riêng tư để đặt mọi thứ xuống."
+  },
+  "howItWorksClient": {
+    "eyebrow": "Cách hoạt động",
+    "headline": "Những bước nhỏ, vào những ngày bạn cần chúng.",
+    "steps": {
+      "1": {
+        "title": "Ghi lại",
+        "body": "Bất cứ khi nào mọi thứ trở nên ồn ào, hai phút, một cú chạm, và nó thoát ra khỏi đầu bạn thay vì mắc kẹt ở đó. Không cần viết lách gì cả."
+      },
+      "2": {
+        "title": "Quản lý",
+        "body": "Theralink biến những gì bạn vừa gọi tên thành vài bước nhỏ, vừa vặn với ngày bạn đang thực sự trải qua, không phải ngày bạn đã lên kế hoạch."
+      },
+      "3": {
+        "title": "Cải thiện",
+        "body": "Những mẫu hình bạn không thể nhìn thấy từ bên trong một ngày đơn lẻ. Tiến trình, và cuối cùng, có từ ngữ cho nó. Của bạn để giữ, của bạn để chia sẻ chỉ khi bạn chọn."
+      },
+      "4": {
+        "title": "Cảm thấy tốt hơn",
+        "body": "Không phải sau một đêm, và không phải mỗi ngày. Nhưng dần dần, những gì bạn đang mang theo trở nên dễ chịu hơn, có những ngày nhẹ nhõm hoàn toàn."
+      }
+    }
+  },
+  "privacy": {
+    "eyebrow": "Riêng tư theo thiết kế",
+    "headlineA": "Những gì bạn viết",
+    "headlineB": "vẫn là của bạn.",
+    "items": {
+      "1": "Được bảo vệ bằng mã hóa và các biện pháp kiểm soát truy cập.",
+      "2": "Riêng tư theo mặc định. Bạn chọn những gì muốn chia sẻ với nhà trị liệu đã kết nối.",
+      "3": "Quản lý, xuất và xóa thông tin của bạn từ Cài đặt. Xem Chính sách quyền riêng tư của chúng tôi để biết chi tiết về thời gian lưu giữ."
+    }
+  },
+  "quoteBandClient": {
+    "text": "“Một nơi để đặt nó xuống. Ngay cả khi chưa có ai ở đó để lắng nghe.”",
+    "attr": "Những gì khách hàng nói với chúng tôi"
+  },
+  "finalCtaClient": {
+    "headlineA": "Bạn không cần phải",
+    "headlineB": "một mình gánh vác tất cả.",
+    "sub": "Bắt đầu không gian riêng tư của bạn. Chỉ mất chưa đầy hai phút.",
+    "cta": "Bắt đầu →",
+    "trustLine": "Miễn phí cho khách hàng · Không cần thẻ tín dụng · Có trụ sở tại Anh"
+  }
+}

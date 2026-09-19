@@ -1,0 +1,111 @@
+{
+  "title": "Ustawienia",
+  "save": "Zapisz zmiany",
+  "saving": "Zapisywanie...",
+  "saved": "Zmiany zostały zapisane",
+  "profile": {
+    "title": "Twój profil",
+    "description": "Zarządzaj swoim kontem i preferencjami.",
+    "email": "E-mail",
+    "nickname": "Pseudonim",
+    "nicknamePlaceholder": "Jak mamy się do Ciebie zwracać?",
+    "memberSince": "Członek od {{date}}",
+    "stats": {
+      "checkIns": "Check-iny",
+      "modules": "Moduły",
+      "circles": "Kręgi"
+    }
+  },
+  "subscription": {
+    "title": "Subskrypcja",
+    "description": "Zarządzaj swoją subskrypcją Theralink"
+  },
+  "goals": {
+    "title": "Ustawienia celów",
+    "description": "Zaktualizuj swoje obszary skupienia i cele"
+  },
+  "location": {
+    "title": "Lokalizacja i strefa czasowa",
+    "country": "Kraj",
+    "timezone": "Strefa czasowa"
+  },
+  "notifications": {
+    "title": "Powiadomienia",
+    "description": "Zarządzaj sposobem i czasem otrzymywania powiadomień",
+    "checkInReminder": "Przypomnienie o codziennym check-inie",
+    "checkInTime": "Godzina przypomnienia",
+    "circleReminders": "Przypomnienia o sesjach kręgu",
+    "weeklySummary": "Cotygodniowe podsumowanie postępów",
+    "milestones": "Powiadomienia o osiągnięciach"
+  },
+  "appearance": {
+    "title": "Wygląd",
+    "description": "Dostosuj wygląd Theralink",
+    "theme": "Motyw",
+    "themeLight": "Jasny",
+    "themeDark": "Ciemny",
+    "themeSystem": "Systemowy",
+    "voice": "Głos",
+    "voiceDescription": "Wybierz głos do odczytywania treści"
+  },
+  "language": {
+    "title": "Język",
+    "description": "Wybierz preferowany język",
+    "current": "Aktualny język",
+    "select": "Wybierz język"
+  },
+  "tone": {
+    "title": "Jak Thera się do Ciebie zwraca",
+    "description": "Thera i Twoje codzienne plany kierują się tymi ustawieniami. Możesz je zmienić w każdej chwili.",
+    "saving": "Zapisywanie",
+    "saved": "Zapisano",
+    "nameLabel": "Jak mamy się do Ciebie zwracać?",
+    "namePlaceholder": "Twoje imię, pseudonim, cokolwiek",
+    "pronounsLabel": "Twoje zaimki",
+    "pronounsCustomPlaceholder": "Albo wpisz własne",
+    "preferNotToSay": "Wolę nie podawać",
+    "languagePrefsLabel": "Preferencje językowe",
+    "languagePrefsHint": "Wybierz tyle, ile pasuje. Zostaw puste, jeśli nie masz preferencji.",
+    "options": {
+      "plain_language": { "label": "Prosty język", "hint": "Bez klinicznego czy terapeutycznego żargonu." },
+      "gender_neutral": { "label": "Sformułowania neutralne płciowo", "hint": "Całkowite unikanie słów wskazujących na płeć." },
+      "no_toxic_positivity": { "label": "Bez dopingowania na siłę", "hint": "Żadnego „dasz radę” ani wymuszonej pogody ducha." },
+      "direct": { "label": "Bądź ze mną bezpośrednia", "hint": "Mów wprost. Mniej łagodnych wstępów." },
+      "no_diagnosis_language": { "label": "Unikaj słów diagnostycznych", "hint": "Opisuj doświadczenia, nie etykiety." },
+      "shorter_replies": { "label": "Krótkie odpowiedzi", "hint": "Kilka zdań, nie akapity." },
+      "tough_love": { "label": "Może być twardo, dam radę", "hint": "Thera może być bezpośrednia, gdy nazwanie wzorca pomoże bardziej niż pocieszenie. Nigdy podczas rozmowy o bezpieczeństwie." }
+    }
+  },
+  "circles": {
+    "title": "Moje kręgi",
+    "description": "Zarządzaj swoim członkostwem w kręgach"
+  },
+  "privacy": {
+    "title": "Prywatność i dane",
+    "description": "Kontroluj ustawienia dotyczące danych i prywatności"
+  },
+  "security": {
+    "title": "Bezpieczeństwo",
+    "description": "Hasło i bezpieczeństwo konta",
+    "changePassword": "Zmień hasło"
+  },
+  "moreFeatures": {
+    "title": "Więcej funkcji",
+    "description": "Odkryj dodatkowe opcje wsparcia",
+    "findTherapist": "Znajdź terapeutę",
+    "enterprisePortal": "Portal dla organizacji"
+  },
+  "consoleAccess": {
+    "title": "Dostęp do panelu",
+    "description": "Masz dostęp profesjonalny na tej platformie.",
+    "therapistPortal": "Portal terapeuty",
+    "moderatorConsole": "Panel moderatora",
+    "adminConsole": "Panel administratora"
+  },
+  "dangerZone": {
+    "title": "Strefa zagrożenia",
+    "description": "Nieodwracalne działania na koncie",
+    "deleteAccount": "Usuń konto",
+    "deleteWarning": "Tej czynności nie można cofnąć. Wszystkie Twoje dane zostaną trwale usunięte."
+  }
+}

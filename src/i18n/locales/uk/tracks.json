@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "Керовані треки",
+    "backToDashboard": "Панель"
+  },
+  "list": {
+    "recommended": "Рекомендовано для тебе",
+    "allTracks": "Усі треки",
+    "progress": "{{percent}}% виконано",
+    "modules": "{{count}} модулів",
+    "estimatedTime": "{{minutes}} хв"
+  },
+  "module": {
+    "complete": "Завершити модуль",
+    "markComplete": "Позначити як виконане",
+    "next": "Наступний модуль",
+    "previous": "Попередній",
+    "practice": "Практикувати зараз",
+    "exercise": "Вправа",
+    "content": "Зміст",
+    "bookmark": "Додати в закладки",
+    "bookmarked": "У закладках",
+    "silentMode": "Тихий режим",
+    "lowEnergy": "Варіант з низькою енергією",
+    "minimumAction": "Мінімально необхідна дія"
+  },
+  "premium": {
+    "locked": "Преміум-контент",
+    "upgrade": "Оновити для доступу",
+    "unlockAll": "Розблокувати всі треки"
+  },
+  "completion": {
+    "congratulations": "Вітаємо!",
+    "trackComplete": "Ти завершив(-ла) цей трек",
+    "nextSteps": "Що далі?",
+    "exploreMore": "Досліджувати більше треків",
+    "returnToDashboard": "Повернутися до панелі"
+  },
+  "intro": {
+    "startTrack": "Почати трек",
+    "continueTrack": "Продовжити трек",
+    "about": "Про цей трек",
+    "whatYouWillLearn": "Чого ти навчишся",
+    "duration": "Тривалість",
+    "difficulty": "Складність"
+  },
+  "feedback": {
+    "howWasIt": "Як тобі цей модуль?",
+    "helpful": "Корисно",
+    "notHelpful": "Не корисно",
+    "neutral": "Нейтрально",
+    "thankYou": "Дякуємо за твій відгук!"
+  },
+  "pacing": {
+    "adaptive": "Адаптивний темп",
+    "adjustedForYou": "Налаштовано відповідно до твого рівня енергії",
+    "capacity": "Поточна спроможність"
+  },
+  "names": {
+    "managing-anxiety": "Керування тривожністю",
+    "overcoming-depression": "Подолання депресії",
+    "building-self-worth": "Формування самооцінки",
+    "healing-relationships": "Зцілення стосунків",
+    "beating-burnout": "Подолання вигорання",
+    "stopping-overthinking": "Зупинка надмірних роздумів"
+  }
+}

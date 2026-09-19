@@ -1,0 +1,408 @@
+{
+  "allToolsHub": {
+    "title": "Wszystkie narzędzia",
+    "subtitle": "Narzędzia terapeutyczne oparte na dowodach",
+    "search": "Szukaj narzędzi...",
+    "categories": "Kategorie",
+    "favorites": "Ulubione",
+    "noFavorites": "Brak ulubionych",
+    "noResults": "Żadne narzędzie nie pasuje do Twojego wyszukiwania",
+    "recentlyUsed": "Ostatnio używane",
+    "back": "Wstecz"
+  },
+  "habitTracker": {
+    "title": "Śledzenie nawyków",
+    "description": "Buduj spójne, codzienne nawyki. Odhaczaj każdy dzień, by zobaczyć swoje tygodniowe postępy.",
+    "addPlaceholder": "np. Weź leki, Spaceruj 15 min...",
+    "emptyState": "Dodaj swój pierwszy nawyk powyżej, by zacząć śledzenie",
+    "habitColumn": "Nawyk",
+    "habitAdded": "Nawyk dodany",
+    "habitRemoved": "Nawyk usunięty"
+  },
+  "microTaskGoals": {
+    "title": "Cele w mikro-zadaniach",
+    "description": "Ustaw cel, podziel go na małe kroki. Małe zwycięstwa budują rozpęd.",
+    "goalPlaceholder": "np. Poprawić rutynę snu",
+    "taskPlaceholder": "Dodaj mikro-zadanie...",
+    "emptyState": "Stwórz swój pierwszy cel, by zacząć",
+    "goalCompleted": "🎉 Cel ukończony!"
+  },
+  "exposureLadder": {
+    "title": "Drabina ekspozycji",
+    "description": "Stopniowo stawiaj czoła sytuacjom, których się obawiasz, zaczynając od najmniej do najbardziej wywołujących lęk.",
+    "addStep": "Dodaj krok",
+    "placeholder": "Opisz sytuację, której się obawiasz...",
+    "intensityLabel": "Intensywność",
+    "markSuccess": "Oznacz jako udaną próbę",
+    "recordAttempt": "Zapisz próbę",
+    "emptyState": "Brak pozycji. Dodaj swój pierwszy lęk, by zacząć.",
+    "overallProgress": "Ogólny postęp",
+    "leastScary": "Najmniej straszne",
+    "mostScary": "Najbardziej straszne",
+    "howToUse": "Jak korzystać:",
+    "added": "Dodano do Twojej drabiny",
+    "greatProgress": "Świetny postęp! 🎉",
+    "everyAttempt": "Każda próba buduje siłę",
+    "cancel": "Anuluj"
+  },
+  "thoughtChallenger": {
+    "title": "Konfrontacja z myślami",
+    "description": "Kwestionuj niepomocne wzorce myślowe za pomocą technik CBT.",
+    "emotionPlaceholder": "Albo wpisz własną emocję...",
+    "evidenceForPlaceholder": "Jakie fakty lub doświadczenia potwierdzają tę myśl? Bądź szczery/a...",
+    "evidenceAgainstPlaceholder": "Jakie dowody przeczą tej myśli? Rozważ...",
+    "balancedPlaceholder": "Napisz bardziej wyważoną, realistyczną wersję tej myśli...",
+    "prev": "Poprzednie",
+    "next": "Dalej",
+    "history": "Poprzednie konfrontacje",
+    "guidingQuestions": "Pytania pomocnicze",
+    "saved": "Konfrontacja z myślą zapisana!",
+    "newChallenge": "Nowa konfrontacja",
+    "saveComplete": "Zapisz i zakończ",
+    "howItWorks": "Jak to działa"
+  },
+  "worryTimeScheduler": {
+    "title": "Planer czasu na zmartwienia",
+    "description": "Odłóż tu swoje zmartwienia i zajmij się nimi podczas zaplanowanego czasu na zmartwienia.",
+    "worryPlaceholder": "Co Cię martwi?",
+    "processPlaceholder": "Czy to zmartwienie jest możliwe do rozwiązania? Co możesz z tym zrobić?",
+    "worryParked": "Zmartwienie odłożone!",
+    "worryParkedDesc": "Możesz się nim zająć podczas swojego zaplanowanego czasu na zmartwienia.",
+    "worryProcessed": "Zmartwienie przetworzone!",
+    "worryProcessedDesc": "Świetna robota, że się nim zajmujesz/łaś.",
+    "parkedWorries": "Odłożone zmartwienia",
+    "scheduleTime": "Zaplanuj czas na zmartwienia",
+    "process": "Przetwórz",
+    "park": "Odłóż to zmartwienie",
+    "addWorry": "Dodaj zmartwienie do przetworzenia później",
+    "processTitle": "Przetwórz to zmartwienie",
+    "whatDecided": "Co ustaliłeś/aś lub uświadomiłeś/aś sobie?",
+    "markProcessed": "Oznacz jako przetworzone"
+  },
+  "energyAudit": {
+    "title": "Audyt energii",
+    "description": "Śledź, co wyczerpuje, a co odnawia Twoją energię w ciągu dnia.",
+    "drains": "Co wyczerpuje energię",
+    "gains": "Co dodaje energii",
+    "customDrainPlaceholder": "Własne źródło wyczerpania...",
+    "customGainPlaceholder": "Własne źródło energii...",
+    "saved": "Audyt energii zapisany!",
+    "savedDesc": "Sprawdzaj swoje wzorce w czasie.",
+    "cognitiveLoad": "Obciążenie poznawcze",
+    "decisions": "Podjęte decyzje"
+  },
+  "behavioralActivation": {
+    "title": "Dziennik aktywacji behawioralnej",
+    "description": "Planuj i śledź aktywności poprawiające nastrój, by walczyć z depresją.",
+    "activityPlaceholder": "Albo dodaj własną...",
+    "activityAdded": "Aktywność dodana!",
+    "activityAddedDesc": "Wykonaj ją i oceń, jak się z nią czułeś/aś.",
+    "niceWork": "Świetna robota!",
+    "activityLogged": "Aktywność zapisana.",
+    "pleasureRating": "Przyjemność",
+    "masteryRating": "Poczucie sprawczości",
+    "suggested": "Sugerowane aktywności"
+  },
+  "focusBlock": {
+    "title": "Planer bloków skupienia",
+    "description": "Ustrukturyzuj sesje skupienia z wbudowanymi przerwami, by zarządzać uwagą.",
+    "completedPlaceholder": "Opisz, co ukończyłeś/aś…",
+    "distractionPlaceholder": "Co Cię rozprasza?",
+    "start": "Rozpocznij skupienie",
+    "pause": "Wstrzymaj",
+    "resume": "Wznów",
+    "reset": "Resetuj",
+    "focusTime": "Czas skupienia",
+    "breakTime": "Czas przerwy",
+    "distractions": "Rozproszenia"
+  },
+  "ruminationTimer": {
+    "title": "Stoper rozmyślań",
+    "description": "Ustaw limit czasu na zmartwienia, a potem poćwicz puszczanie ich.",
+    "timesUp": "Czas minął!",
+    "timesUpDesc": "Twój wyznaczony czas na zmartwienia dobiegł końca.",
+    "addTopic": "Dodaj temat",
+    "addTopicDesc": "O czym chcesz myśleć w tym czasie?",
+    "sessionSaved": "Sesja zapisana!",
+    "sessionSavedDesc": "Budujesz zdrowsze wzorce myślenia.",
+    "insightPlaceholder": "Zyskałeś/aś jakieś spostrzeżenia? Czy to zmartwienie jest możliwe do rozwiązania?",
+    "thoughtPlaceholder": "Zapisz, co masz na myśli..."
+  },
+  "worryTree": {
+    "title": "Drzewo zmartwień",
+    "description": "Drzewo decyzyjne, które pomaga skutecznie przetwarzać zmartwienia.",
+    "worryPlaceholder": "Martwię się o...",
+    "actionableMessage": "Stworzyłeś/aś plan. Teraz zrób ten pierwszy mały krok.",
+    "releaseMessage": "Zdecydowałeś/aś się uwolnić to, na co nie masz wpływu. To wymaga siły.",
+    "isActionable": "Czy da się coś z tym zrobić?",
+    "yes": "Tak",
+    "no": "Nie",
+    "whatCanYouDo": "Co możesz z tym zrobić?",
+    "startOver": "Zacznij od nowa"
+  },
+  "anxietyCycle": {
+    "title": "Cykl lęku",
+    "description": "Zrozum, jak lęk podtrzymuje się poprzez unikanie.",
+    "steps": {
+      "trigger": {
+        "label": "Wyzwalacz",
+        "description": "Wydarzenie lub sytuacja. prawdziwa lub wyobrażona"
+      },
+      "anxiousThought": {
+        "label": "Lękowa myśl",
+        "description": "„A jeśli stanie się coś złego?”. katastroficzna interpretacja"
+      },
+      "physicalResponse": {
+        "label": "Reakcja fizyczna",
+        "description": "Przyspieszone bicie serca, pocenie się, napięcie. system alarmowy ciała"
+      },
+      "avoidance": {
+        "label": "Unikanie",
+        "description": "Ucieczka od sytuacji, której się obawiasz, lub jej unikanie"
+      },
+      "reinforcement": {
+        "label": "Wzmocnienie",
+        "description": "Mózg uczy się: „Unikanie = bezpieczeństwo”. lęk staje się silniejszy"
+      }
+    },
+    "breakCycle": "Przerwij cykl",
+    "tryTool": "Wypróbuj narzędzie"
+  },
+  "cognitiveDistortions": {
+    "title": "Przewodnik po zniekształceniach poznawczych",
+    "description": "Naucz się rozpoznawać typowe pułapki myślowe.",
+    "distortions": [
+      {
+        "name": "Myślenie czarno-białe",
+        "example": "„Jeśli nie jestem idealny/a, jestem totalną porażką.”",
+        "fix": "Szukaj złotego środka. większość rzeczy istnieje na pewnym spektrum."
+      },
+      {
+        "name": "Katastrofizowanie",
+        "example": "„Popełniłem/am błąd w pracy. na pewno mnie zwolnią.”",
+        "fix": "Zapytaj: „Jaki jest najbardziej prawdopodobny wynik?”, a nie najgorszy."
+      },
+      {
+        "name": "Czytanie w myślach",
+        "example": "„Oni myślą, że jestem nudny/a i dziwny/a.”",
+        "fix": "Nie potrafisz czytać w myślach. Sprawdź dowody."
+      },
+      {
+        "name": "Wróżenie z fusów",
+        "example": "„To na pewno pójdzie źle.”",
+        "fix": "Przewidywania to nie fakty. Co działo się w podobnych sytuacjach wcześniej?"
+      },
+      {
+        "name": "Rozumowanie emocjonalne",
+        "example": "„Czuję lęk, więc coś musi być niebezpieczne.”",
+        "fix": "Uczucia to nie fakty. Lęk może się pojawić bez realnego zagrożenia."
+      },
+      {
+        "name": "Stwierdzenia typu „powinienem”",
+        "example": "„Powinienem/am już to przeboleć.”",
+        "fix": "Zamień „powinienem/am” na „chciałbym/chciałabym”. jest łagodniejsze i bardziej realistyczne."
+      },
+      {
+        "name": "Etykietowanie",
+        "example": "„Jestem takim idiotą.”",
+        "fix": "Opisz zachowanie, nie osobę: „Popełniłem/am błąd.”"
+      },
+      {
+        "name": "Pomniejszanie pozytywów",
+        "example": "„Ten komplement się nie liczy. po prostu byli mili.”",
+        "fix": "Czy w ten sam sposób odrzuciłbyś/odrzuciłabyś osiągnięcie przyjaciela?"
+      },
+      {
+        "name": "Personalizacja",
+        "example": "„Mój przyjaciel odwołał spotkanie. to musi być przeze mnie.”",
+        "fix": "Rozważ wszystkie możliwe wyjaśnienia, nie tylko obwinianie siebie."
+      }
+    ]
+  },
+  "boundaryBuilder": {
+    "title": "Budowniczy granic",
+    "description": "Definiuj i ćwicz zdrowe granice w relacjach.",
+    "examples": [
+      {
+        "area": "Praca",
+        "boundary": "Brak maili służbowych po 19:00",
+        "response": "Odezwę się pierwszą rzeczą jutro rano."
+      },
+      {
+        "area": "Rodzina",
+        "boundary": "Potrzebuję informacji z wyprzedzeniem przed wizytą",
+        "response": "Chętnie się zobaczymy! Możemy zaplanować to na przyszły tydzień?"
+      },
+      {
+        "area": "Samoopieka",
+        "boundary": "Chroniona poranna rutyna",
+        "response": "Mam zajęcie do 9:00. Możemy się spotkać potem?"
+      }
+    ],
+    "boundaryPlaceholder": "Jaką granicę wyznaczasz?",
+    "responsePlaceholder": "Co powiesz, gdy ta granica zostanie wystawiona na próbę?",
+    "boundaryAdded": "Granica dodana!",
+    "boundaryAddedDesc": "Budujesz zdrowsze granice.",
+    "enforced": "Świetna robota!",
+    "enforcedDesc": "Granica wyegzekwowana.",
+    "area": "Obszar",
+    "addBoundary": "Dodaj granicę"
+  },
+  "communicationTemplates": {
+    "title": "Szablony komunikacji",
+    "description": "Gotowe do użycia scenariusze na trudne rozmowy.",
+    "customizePlaceholder": "Dostosuj swój scenariusz...",
+    "copied": "Skopiowano do schowka!",
+    "customize": "Dostosuj",
+    "templates": {
+      "sayingNo": {
+        "title": "Odmawianie z gracją",
+        "script": "Dziękuję, że o mnie pomyślałeś/aś. Nie jestem teraz w stanie [prośba]. Doceniam Twoje zrozumienie."
+      },
+      "askingForHelp": {
+        "title": "Proszenie o pomoc",
+        "script": "Zmagam się z [sytuacja] i naprawdę przydałoby mi się wsparcie. Czy mógłbyś/mogłabyś pomóc mi z [konkretna prośba]? Wiele by to dla mnie znaczyło."
+      },
+      "feedback": {
+        "title": "Udzielanie konstruktywnej informacji zwrotnej",
+        "script": "Zauważyłem/am [konkretne zachowanie] i chciałem/am podzielić się swoją perspektywą. Myślę, że [obserwacja/wpływ]. Jak Ty to widzisz? Jestem otwarty/a na wysłuchanie Twojego zdania."
+      },
+      "apology": {
+        "title": "Szczere przeprosiny",
+        "script": "Chcę przeprosić za [konkretne działanie]. Widzę, jak to na Ciebie wpłynęło, i biorę odpowiedzialność za swoją część. Zobowiązuję się do [konkretna zmiana]. Czy możemy porozmawiać o tym, jak iść dalej?"
+      },
+      "difficultConversation": {
+        "title": "Rozpoczęcie trudnej rozmowy",
+        "script": "Jest coś, o czym chciałem/am porozmawiać. Czuję [emocja], ponieważ potrzebuję więcej [potrzeba]. Czy byłbyś/byłabyś otwarty/a na [konkretna prośba]?"
+      }
+    }
+  },
+  "crisisCopingPlan": {
+    "title": "Kryzysowy plan radzenia sobie",
+    "description": "Stwórz spersonalizowany plan bezpieczeństwa na trudne chwile.",
+    "warningSigns": "Sygnały ostrzegawcze",
+    "copingStrategies": "Strategie radzenia sobie",
+    "trustedContacts": "Zaufane kontakty",
+    "professionals": "Specjaliści",
+    "safeEnvironment": "Bezpieczne otoczenie",
+    "reasonsToLive": "Powody, dla których warto żyć",
+    "namePlaceholder": "Imię",
+    "phonePlaceholder": "Telefon",
+    "serviceNamePlaceholder": "Nazwa / Usługa",
+    "safeEnvironmentPlaceholder": "Kroki, które możesz podjąć, by Twoje otoczenie było bezpieczniejsze...",
+    "reasonsPlaceholder": "Co jest dla Ciebie najważniejsze. ludzie, cele, wartości...",
+    "saved": "Plan zapisany!",
+    "savedDesc": "Twój kryzysowy plan radzenia sobie został zaktualizowany."
+  },
+  "innerCriticTranslator": {
+    "title": "Tłumacz wewnętrznego krytyka",
+    "description": "Przekształć surowy dialog wewnętrzny w język pełen współczucia.",
+    "criticPlaceholder": "Zapisz surową rzecz, którą sobie mówisz...",
+    "compassionatePlaceholder": "Przeformułuj z życzliwością i zrozumieniem...",
+    "guidingPrompts": [
+      "Co powiedziałbyś/powiedziałabyś przyjacielowi w tej sytuacji?",
+      "Jaki jest lęk lub potrzeba stojące za tą krytyką?",
+      "Czy możesz dodać kontekst lub uznać trudność?"
+    ],
+    "examples": [
+      {
+        "critic": "Jesteś taki leniwy/taka leniwa.",
+        "compassionate": "Czujesz się zmęczony/a i masz trudności z motywacją. To w porządku. każdy ma dni o niskiej energii."
+      },
+      {
+        "critic": "Jesteś porażką.",
+        "compassionate": "Mierzysz się teraz z wyzwaniami. Trudności nie definiują Twojej wartości."
+      },
+      {
+        "critic": "Nikt Cię nie lubi.",
+        "compassionate": "Czujesz się samotny/a i odizolowany/a. Sięganie po pomoc wymaga odwagi."
+      }
+    ],
+    "saved": "Tłumaczenie zapisane!",
+    "journal": "Dziennik"
+  },
+  "sessionPrep": {
+    "title": "Przygotowanie do sesji",
+    "description": "Przygotuj się do sesji terapeutycznej za pomocą prowadzonych podpowiedzi.",
+    "weekHighlights": "Najważniejsze wydarzenia tygodnia",
+    "weekHighlightsPlaceholder": "Kluczowe wydarzenia, sytuacje lub chwile, które się wyróżniły…",
+    "emotionalTone": "Ton emocjonalny",
+    "emotionalTonePlaceholder": "Ton emocjonalny tygodnia. np. lękowy, bardziej pełen nadziei, wyczerpany…",
+    "topicToExplore": "Temat do zgłębienia",
+    "topicToExplorePlaceholder": "Temat, wątek lub uczucie, które najbardziej chcesz zgłębić…",
+    "questionsForTherapist": "Pytania dla terapeuty",
+    "questionsPlaceholder": "Cokolwiek, nad czym się zastanawiałeś/aś lub o co chcesz zapytać…",
+    "save": "Zapisz",
+    "saved": "Przygotowanie do sesji zapisane!"
+  },
+  "triggerTracker": {
+    "title": "Śledzenie wyzwalaczy",
+    "description": "Rozpoznawaj wzorce w tym, co wywołuje silne emocje.",
+    "emotionPlaceholder": "Albo wpisz własną emocję...",
+    "addTrigger": "Dodaj wyzwalacz",
+    "situation": "Sytuacja",
+    "emotion": "Emocja",
+    "intensity": "Intensywność",
+    "copingUsed": "Zastosowany sposób radzenia sobie",
+    "emptyState": "Brak jeszcze śledzonych wyzwalaczy"
+  },
+  "weeklyReflection": {
+    "title": "Cotygodniowa refleksja",
+    "description": "Zastanów się nad swoim tygodniem, by budować samoświadomość.",
+    "winsLabel": "Sukcesy i postępy",
+    "winsPlaceholder": "Nawet małe sukcesy się liczą. dobra rozmowa, utrzymanie nawyku, poczucie dumy…",
+    "challengesLabel": "Wyzwania",
+    "challengesPlaceholder": "Sytuacje, emocje lub wzorce, które były trudne…",
+    "learningLabel": "Kluczowa lekcja",
+    "learningPlaceholder": "Nie samokrytyka. tylko jedna szczera lekcja…",
+    "save": "Zapisz",
+    "saved": "Refleksja zapisana!"
+  },
+  "socialConfidence": {
+    "title": "Śledzenie pewności społecznej",
+    "description": "Śledź i buduj pewność siebie w sytuacjach społecznych.",
+    "challengePlaceholder": "Opisz swoje wyzwanie społeczne…",
+    "reflectionPlaceholder": "Co się wydarzyło? Co zauważyłeś/aś?",
+    "addChallenge": "Dodaj wyzwanie",
+    "completed": "Ukończone",
+    "skipped": "Pominięte",
+    "pending": "Oczekujące",
+    "emptyState": "Brak jeszcze śledzonych wyzwań"
+  },
+  "changeReadiness": {
+    "title": "Arkusz gotowości do zmiany",
+    "description": "Oceń, na jakim etapie procesu zmiany się znajdujesz.",
+    "stages": {
+      "precontemplation": {
+        "name": "Faza przedrefleksyjna",
+        "description": "Jeszcze nie myślisz o zmianie. albo czujesz, że zmiana nie jest możliwa."
+      },
+      "contemplation": {
+        "name": "Faza refleksji",
+        "description": "Świadomość, że zmiana może być potrzebna. ale z ambiwalencją lub bez jeszcze podjętej decyzji."
+      },
+      "preparation": {
+        "name": "Faza przygotowania",
+        "description": "Przygotowywanie się. budowanie motywacji i planowanie pierwszych kroków."
+      },
+      "action": {
+        "name": "Faza działania",
+        "description": "Aktywne wprowadzanie zmian. wysiłek jest duży, wsparcie ma kluczowe znaczenie."
+      },
+      "maintenance": {
+        "name": "Faza utrzymania",
+        "description": "Podtrzymywanie postępów. radzenie sobie z nawrotami i utrwalanie nowych wzorców."
+      }
+    },
+    "save": "Zapisz",
+    "saved": "Arkusz zapisany!",
+    "history": "Historia"
+  },
+  "common": {
+    "cancel": "Anuluj",
+    "save": "Zapisz",
+    "back": "Wstecz",
+    "next": "Dalej",
+    "delete": "Usuń"
+  }
+}

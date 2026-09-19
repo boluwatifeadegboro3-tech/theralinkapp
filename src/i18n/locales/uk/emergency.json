@@ -1,0 +1,106 @@
+{
+  "containment": {
+    "messages": [
+      "Я поруч з тобою.",
+      "Давай сповільнимося разом.",
+      "Тут ти в безпеці."
+    ]
+  },
+  "feelings": {
+    "racing-thoughts": "Мої думки не зупиняються",
+    "emotionally-overwhelmed": "Я емоційно перевантажений(-а)",
+    "panicky-body": "Я відчуваю паніку в тілі",
+    "numb-detached": "Я відчуваю оніміння або відстороненість",
+    "everything-wrong": "Я не впевнений(-а). Все здається не так"
+  },
+  "matched": {
+    "racing-thoughts": {
+      "title": "Давай сповільнимо твої думки.",
+      "regulation": "Просто зараз поміть, де ти. Відчуй свої руки. Повітря навколо тебе. Твої думки рухаються швидко, але тобі не обов'язково слідувати за ними."
+    },
+    "emotionally-overwhelmed": {
+      "title": "Це нормально — відчувати так сильно.",
+      "regulation": "Тобі не обов'язково все зрозуміти прямо зараз. Просто дозволь цьому бути тут. Дихай. Ця хвиля підніметься і мине."
+    },
+    "panicky-body": {
+      "title": "Твоє тіло голосно говорить.",
+      "regulation": "Впри стопи в підлогу. Натисни вниз. Відчуй тиск. Тепер — один довгий видих. Дай тілу знати, що ти в безпеці.",
+      "cue": "Видихни повільно зараз..."
+    },
+    "numb-detached": {
+      "title": "Ти все ще тут.",
+      "regulation": "Доторкнися до чогось поруч. Поміть текстуру. Температуру. Ти повертаєшся. Поступово. Немає поспіху."
+    },
+    "everything-wrong": {
+      "title": "Це нормально.",
+      "regulation": "Коли все здається не так, почни звідси: один вдих, один видих. Цього достатньо для цієї миті.",
+      "cue": "Дихай зі мною..."
+    }
+  },
+  "orientation": {
+    "title": "Що відбувається прямо зараз?",
+    "subtitle": "Тобі не обов'язково пояснювати все. Просто обери те, що найближче."
+  },
+  "deceleration": {
+    "breatheIn": "Вдихни...",
+    "holdBreath": "Затримай...",
+    "breatheOut": "Відпусти...",
+    "instruction": "Слідуй за диханням. Зараз більше нічого не має значення."
+  },
+  "stabilization": {
+    "title": "Ти впорався(-лася).",
+    "message": "Це вимагало сміливості. Що б ти не відчував(-ла), це було справжнім, і ти залишився(-лася) з цим.",
+    "talkToThera": "Поговорити з Thera",
+    "returnToDashboard": "Повернутися до панелі",
+    "practiceSkill": "Практикувати навичку"
+  },
+  "calmNow.title": "Як ти почуваєшся?",
+  "calmNow.personalizedGuide": "Твій персоналізований гід",
+  "calmNow.dailyLimit": "Досягнуто денного ліміту",
+  "calmNow.remainingUses": "Залишилося використань сьогодні: {{count}}",
+  "calmNow.tapFeeling": "Натисни на те, що відчуваєш, або опиши нижче:",
+  "calmNow.orDescribe": "або опиши",
+  "calmNow.placeholder": "напр., Я не можу перестати хвилюватися через завтрашній день...",
+  "calmNow.getHelp": "Отримати персоналізовану допомогу",
+  "calmNow.findingTechnique": "Підбираємо потрібну техніку для тебе...",
+  "calmNow.tryDifferent": "Спробувати інше",
+  "calmNow.startExercise": "Почати керовану вправу",
+  "calmNow.unableToProcess": "Не вдалося обробити твій запит. Спробуй ще раз.",
+  "calmNow.panicking": "Паніка",
+  "calmNow.overwhelmed": "Перевантаження",
+  "calmNow.anxious": "Тривога",
+  "calmNow.sad": "Смуток",
+  "calmNow.angry": "Злість",
+  "calmNow.cantFocus": "Не можу зосередитися",
+  "cognitive.stuckOn": "На чому застрягли твої думки?",
+  "cognitive.oneSentence": "Лише одне речення. Це допомагає відпустити це.",
+  "cognitive.placeholder": "Робочий стрес, розмова, невизначеність щодо...",
+  "cognitive.charsLeft": "Залишилося символів: {{count}}",
+  "cognitive.shareWithAI": "Поділитися з ШІ",
+  "cognitive.skipStep": "Пропустити цей крок",
+  "cognitive.justForYou": "Це лише для тебе. Це допомагає твоєму мозку відпустити.",
+  "spiraling.button": "Я втрачаю контроль",
+  "dump.writeDown": "Запиши, що трапилося.",
+  "dump.getItOut": "Вивільни це з голови. Тримай це приватним, або поділися з Thera, щоб обговорити.",
+  "dump.contained": "Стримано",
+  "dump.justStartTyping": "Просто почни писати...",
+  "dump.lockAway": "Замкни це",
+  "dump.shareWithThera": "Поділитися з Thera",
+  "dump.nothingToSay": "Нема чого сказати",
+  "analysis.talkWithThera": "Поговорити з Thera",
+  "analysis.connectionIssues": "Проблеми зі з'єднанням. відповіді можуть бути обмежені",
+  "analysis.feelingBetter": "Мені вже краще",
+  "analysis.typePlaceholder": "Напиши повідомлення...",
+  "situational.whatsHappening": "Що відбувається прямо зараз?",
+  "situational.helpsGuide": "Це допомагає нам провести тебе через правильні кроки.",
+  "situational.describePlaceholder": "Опиши, що відбувається...",
+  "situational.back": "Назад",
+  "situational.continue": "Продовжити",
+  "situational.describeOwn": "Опиши свою ситуацію своїми словами",
+  "tagExit.whatTriggered": "Що це спровокувало?",
+  "tagExit.selectAny": "Обери будь-які, що підходять, або опиши своїми словами.",
+  "tagExit.describeTrigger": "Або опиши, що це спровокувало...",
+  "tagExit.continue": "Продовжити",
+  "spiralChat.okayForNow": "Зараз мені вже нормально",
+  "spiralChat.shareMind": "Поділися тим, що на думці..."
+}

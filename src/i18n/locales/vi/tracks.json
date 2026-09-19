@@ -1,0 +1,67 @@
+{
+  "header": {
+    "title": "Lộ trình hướng dẫn",
+    "backToDashboard": "Bảng điều khiển"
+  },
+  "list": {
+    "recommended": "Đề xuất cho bạn",
+    "allTracks": "Tất cả lộ trình",
+    "progress": "Hoàn thành {{percent}}%",
+    "modules": "{{count}} bài học",
+    "estimatedTime": "{{minutes}} phút"
+  },
+  "module": {
+    "complete": "Hoàn thành bài học",
+    "markComplete": "Đánh dấu hoàn thành",
+    "next": "Bài học tiếp theo",
+    "previous": "Trước đó",
+    "practice": "Luyện tập ngay",
+    "exercise": "Bài tập",
+    "content": "Nội dung",
+    "bookmark": "Đánh dấu",
+    "bookmarked": "Đã đánh dấu",
+    "silentMode": "Chế độ im lặng",
+    "lowEnergy": "Tùy chọn năng lượng thấp",
+    "minimumAction": "Hành động tối thiểu khả thi"
+  },
+  "premium": {
+    "locked": "Nội dung Premium",
+    "upgrade": "Nâng cấp để truy cập",
+    "unlockAll": "Mở khóa tất cả lộ trình"
+  },
+  "completion": {
+    "congratulations": "Chúc mừng bạn!",
+    "trackComplete": "Bạn đã hoàn thành lộ trình này",
+    "nextSteps": "Bước tiếp theo là gì?",
+    "exploreMore": "Khám phá thêm lộ trình",
+    "returnToDashboard": "Quay lại bảng điều khiển"
+  },
+  "intro": {
+    "startTrack": "Bắt đầu lộ trình",
+    "continueTrack": "Tiếp tục lộ trình",
+    "about": "Về lộ trình này",
+    "whatYouWillLearn": "Bạn sẽ học được gì",
+    "duration": "Thời lượng",
+    "difficulty": "Độ khó"
+  },
+  "feedback": {
+    "howWasIt": "Bài học này thế nào?",
+    "helpful": "Hữu ích",
+    "notHelpful": "Không hữu ích",
+    "neutral": "Bình thường",
+    "thankYou": "Cảm ơn bạn đã phản hồi!"
+  },
+  "pacing": {
+    "adaptive": "Nhịp độ thích ứng",
+    "adjustedForYou": "Được điều chỉnh theo mức năng lượng của bạn",
+    "capacity": "Khả năng hiện tại"
+  },
+  "names": {
+    "managing-anxiety": "Quản lý lo âu",
+    "overcoming-depression": "Vượt qua trầm cảm",
+    "building-self-worth": "Xây dựng giá trị bản thân",
+    "healing-relationships": "Hàn gắn các mối quan hệ",
+    "beating-burnout": "Đánh bại kiệt sức",
+    "stopping-overthinking": "Dừng suy nghĩ quá mức"
+  }
+}

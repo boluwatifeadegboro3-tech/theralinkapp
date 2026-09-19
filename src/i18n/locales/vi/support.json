@@ -1,0 +1,45 @@
+{
+  "header": {
+    "title": "Trò chuyện với Thera",
+    "backToDashboard": "Bảng điều khiển"
+  },
+  "chat": {
+    "placeholder": "Nhắn tin cho Thera...",
+    "limitReachedPlaceholder": "Đã đạt giới hạn hằng ngày - nâng cấp để tiếp tục",
+    "send": "Gửi",
+    "typing": "Thera đang nhập...",
+    "newConversation": "Cuộc trò chuyện mới",
+    "conversations": "Cuộc trò chuyện",
+    "noConversations": "Chưa có cuộc trò chuyện nào",
+    "startChat": "Bắt đầu một cuộc trò chuyện",
+    "welcomeTitle": "Tôi có thể giúp gì cho bạn hôm nay?"
+  },
+  "messages": {
+    "welcome": "Chào bạn! Tôi là Thera, và tôi ở đây vì bạn. Hôm nay bạn cảm thấy thế nào?",
+    "error": "Xin lỗi, đã có lỗi xảy ra. Vui lòng thử lại.",
+    "limit": "Bạn đã đạt giới hạn tin nhắn hằng ngày.",
+    "limitReached": "Đã đạt giới hạn hằng ngày",
+    "upgradePrompt": "Nâng cấp lên Premium để trò chuyện không giới hạn với tôi."
+  },
+  "suggestions": {
+    "title": "Chủ đề gợi ý",
+    "anxiety": "Tôi đang lo lắng về một tình huống sắp tới",
+    "moodPatterns": "Giúp tôi hiểu các mẫu tâm trạng của mình",
+    "groundingTechniques": "Có kỹ thuật giữ vững tinh thần nào không?",
+    "stressManagement": "Làm sao để tôi quản lý căng thẳng tốt hơn?",
+    "stress": "Tôi đang căng thẳng vì công việc",
+    "sleep": "Tôi ngủ không ngon",
+    "mood": "Tâm trạng của tôi dạo này không tốt",
+    "relationships": "Tôi đang gặp vấn đề trong mối quan hệ"
+  },
+  "disclaimer": {
+    "title": "Tuyên bố miễn trừ trách nhiệm hỗ trợ AI",
+    "text": "Thera cung cấp cuộc trò chuyện hỗ trợ nhưng không thay thế cho chăm sóc sức khỏe tâm thần chuyên nghiệp. Nếu bạn đang gặp khủng hoảng, vui lòng liên hệ chuyên gia sức khỏe tâm thần hoặc dịch vụ khẩn cấp."
+  },
+  "feedback": {
+    "helpful": "Điều này có hữu ích không?",
+    "yes": "Có",
+    "no": "Không",
+    "thankYou": "Cảm ơn bạn đã phản hồi"
+  }
+}

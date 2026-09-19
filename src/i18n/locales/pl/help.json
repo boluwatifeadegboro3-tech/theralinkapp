@@ -1,0 +1,80 @@
+{
+  "header": {
+    "title": "Uzyskaj pomoc teraz",
+    "backToDashboard": "Panel"
+  },
+  "emergency": {
+    "title": "Służby ratunkowe",
+    "description": "Zadzwoń pod lokalny numer alarmowy, aby uzyskać natychmiastową pomoc w sytuacjach zagrażających życiu.",
+    "call": "Zadzwoń",
+    "police": "Policja",
+    "ambulance": "Pogotowie",
+    "fire": "Straż pożarna",
+    "crisis": "Telefon zaufania",
+    "international": "Międzynarodowy",
+    "usCanada": "Stany Zjednoczone i Kanada",
+    "uk": "Wielka Brytania",
+    "australia": "Australia",
+    "worksInEU": "Działa w UE i wielu innych krajach",
+    "policeFireMedical": "Policja, straż pożarna, pogotowie",
+    "emergencyServices": "Służby ratunkowe",
+    "tapToCall": "Dotknij numeru, aby zadzwonić. Jeśli nie wiesz, którego użyć, spróbuj 112 (działa w wielu krajach)."
+  },
+  "crisis": {
+    "title": "Wsparcie kryzysowe",
+    "subtitle": "Jeśli jesteś w bezpośrednim niebezpieczeństwie, zadzwoń pod numer alarmowy",
+    "hotlines": "Telefony zaufania",
+    "text": "Wsparcie przez SMS",
+    "chat": "Czat online",
+    "emergencyNotice": "Jeśli czujesz się niebezpiecznie, myślisz o samookaleczeniu lub możesz skrzywdzić kogoś innego, natychmiast skontaktuj się z lokalnym numerem alarmowym. Theralink nie może świadczyć usług ratunkowych."
+  },
+  "grounding": {
+    "title": "Techniki uziemienia",
+    "subtitle": "Wypróbuj te proste techniki, aby pomóc uspokoić swój układ nerwowy już teraz.",
+    "tip1": "Oddychaj powoli: wdech 4 sekundy, wydech 6 sekund (powtórz 5 razy).",
+    "tip2": "Nazwij 5 rzeczy, które widzisz, 4, które czujesz, 3, które słyszysz.",
+    "tip3": "Jeśli to możliwe, przejdź do bezpieczniejszego, jaśniejszego miejsca.",
+    "breathing": "Oddychanie pudełkowe",
+    "breathingDesc": "Wdech 4 s, wstrzymaj 4 s, wydech 4 s, wstrzymaj 4 s",
+    "fiveSenses": "Technika 5-4-3-2-1",
+    "fiveSensesDesc": "Zauważ 5 rzeczy, które widzisz, 4, które słyszysz, 3, które czujesz, 2, które wąchasz, 1, którą smakujesz",
+    "coldWater": "Zimna woda",
+    "coldWaterDesc": "Spryskaj twarz zimną wodą lub przytrzymaj lód"
+  },
+  "resources": {
+    "title": "Przydatne zasoby",
+    "articles": "Artykuły",
+    "videos": "Filmy",
+    "apps": "Polecane aplikacje",
+    "inCountry": "Zasoby w kraju: {{country}}",
+    "globalResources": "Zasoby globalne",
+    "byCountry": "Zasoby według kraju",
+    "visitWebsite": "Odwiedź stronę",
+    "varyByCountry": "Służby ratunkowe różnią się w zależności od kraju.",
+    "noResourcesNotice": "Jeśli jesteś w bezpośrednim niebezpieczeństwie, skontaktuj się z lokalnym numerem alarmowym. Nie mamy jeszcze konkretnych zasobów kryzysowych dla kraju: {{country}}.",
+    "howToFind": "Jak znaleźć lokalną pomoc:",
+    "searchTip": "Wyszukaj „telefon zaufania [Twój kraj]” lub „infolinia zdrowia psychicznego”",
+    "hospitalTip": "Skontaktuj się z lokalnymi szpitalami lub placówkami zdrowia w sprawie doraźnego wsparcia zdrowia psychicznego",
+    "generalEmergencyTip": "W wielu krajach mogą pomóc ogólne numery alarmowe (np. 112 lub lokalny odpowiednik)",
+    "findHelpline": "Znajdź infolinię (findahelpline.com)"
+  },
+  "calm": {
+    "title": "Uspokój się teraz",
+    "subtitle": "Narzędzia regulacji w nagłych sytuacjach",
+    "startExercise": "Rozpocznij ćwiczenie",
+    "breathe": "Oddychaj razem ze mną",
+    "youAreSafe": "Jesteś bezpieczny/a"
+  },
+  "professional": {
+    "title": "Pomoc specjalisty",
+    "findTherapist": "Znajdź terapeutę",
+    "talkToSomeone": "Porozmawiaj z kimś",
+    "scheduleSession": "Umów sesję"
+  },
+  "safety": {
+    "title": "Plan bezpieczeństwa",
+    "warningSigns": "Sygnały ostrzegawcze",
+    "copingStrategies": "Strategie radzenia sobie",
+    "supportContacts": "Kontakty wsparcia"
+  }
+}

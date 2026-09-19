@@ -1,0 +1,85 @@
+{
+  "header": {
+    "title": "พอร์ทัลองค์กร",
+    "backToDashboard": "แดชบอร์ด"
+  },
+  "tabs": {
+    "dashboard": "แดชบอร์ด",
+    "members": "สมาชิก",
+    "departments": "แผนก",
+    "invite": "เชิญสมาชิก",
+    "analytics": "การวิเคราะห์ข้อมูล",
+    "billing": "การเรียกเก็บเงิน",
+    "settings": "การตั้งค่า"
+  },
+  "stats": {
+    "totalMembers": "สมาชิกทั้งหมด",
+    "activeThisWeek": "ใช้งานสัปดาห์นี้",
+    "avgEngagement": "การมีส่วนร่วมเฉลี่ย",
+    "seatsUsed": "จำนวนสิทธิ์ที่ใช้ไป"
+  },
+  "dashboard": {
+    "title": "ภาพรวมองค์กร",
+    "welcome": "ยินดีต้อนรับสู่ {{orgName}}",
+    "quickStats": "สถิติโดยสรุป",
+    "recentActivity": "กิจกรรมล่าสุด"
+  },
+  "members": {
+    "title": "การจัดการสมาชิก",
+    "search": "ค้นหาสมาชิก...",
+    "viewProfile": "ดูโปรไฟล์",
+    "remove": "นำสมาชิกออก",
+    "changeDepartment": "เปลี่ยนแผนก",
+    "lastActive": "ใช้งานล่าสุด",
+    "joined": "เข้าร่วมเมื่อ",
+    "department": "แผนก"
+  },
+  "departments": {
+    "title": "การจัดการแผนก",
+    "create": "สร้างแผนก",
+    "edit": "แก้ไขแผนก",
+    "delete": "ลบแผนก",
+    "name": "ชื่อแผนก",
+    "description": "คำอธิบาย",
+    "members": "สมาชิก",
+    "noDepartments": "ยังไม่มีการสร้างแผนก"
+  },
+  "invite": {
+    "title": "เชิญสมาชิก",
+    "email": "เชิญด้วยอีเมล",
+    "code": "รหัสเชิญ",
+    "generateCode": "สร้างรหัส",
+    "copyCode": "คัดลอกรหัส",
+    "codeCopied": "คัดลอกรหัสแล้ว!",
+    "send": "ส่งคำเชิญ",
+    "seatsAvailable": "เหลือสิทธิ์เข้าใช้งาน {{count}} ที่"
+  },
+  "analytics": {
+    "title": "การวิเคราะห์ข้อมูลองค์กร",
+    "engagement": "ตัวชี้วัดการมีส่วนร่วม",
+    "usage": "การใช้งานแพลตฟอร์ม",
+    "trends": "แนวโน้ม",
+    "export": "ส่งออกรายงาน"
+  },
+  "billing": {
+    "title": "การเรียกเก็บเงินและการสมัครสมาชิก",
+    "currentPlan": "แผนปัจจุบัน",
+    "seats": "จำนวนสิทธิ์",
+    "renewalDate": "วันที่ต่ออายุ",
+    "managePayment": "จัดการการชำระเงิน",
+    "addSeats": "เพิ่มสิทธิ์เข้าใช้งาน",
+    "viewInvoices": "ดูใบแจ้งหนี้"
+  },
+  "settings": {
+    "title": "การตั้งค่าองค์กร",
+    "name": "ชื่อองค์กร",
+    "logo": "โลโก้องค์กร",
+    "type": "ประเภทองค์กร",
+    "save": "บันทึกการเปลี่ยนแปลง"
+  },
+  "license": {
+    "standard": "มาตรฐาน",
+    "premium": "พรีเมียม",
+    "enterprise": "องค์กร"
+  }
+}
