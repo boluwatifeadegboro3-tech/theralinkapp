@@ -4,6 +4,7 @@ import { ArrowLeft, Check, Moon, Trash2 } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useSmartBack } from '@/hooks/useSmartBack';
+import { markRouteGone } from '@/lib/navStack';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { cleanAiText } from '@/lib/text/cleanAiText';
