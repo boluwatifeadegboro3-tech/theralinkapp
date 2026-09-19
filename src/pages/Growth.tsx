@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Circle, ArrowRight, Play, ChevronDown } from 'lucide-react';
+import { CheckCircle2, Circle, Play, ChevronDown } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
@@ -26,15 +26,7 @@ function Rhythm({ daily }: { daily: DayPoint[] }) {
 
   return (
     <div className="mt-6 rounded-lg border border-border bg-card p-4">
-      {/* States its own direction and start date in words, before a single square has to be read. */}
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold text-foreground">{startLabel}</span>
-        <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-          <ArrowRight className="h-3 w-3" aria-hidden="true" />{days.length} days
-        </span>
-        <span className="text-xs font-bold text-primary">Today</span>
-      </div>
-      <div className="mt-3 flex flex-wrap gap-1" role="img" aria-label={`Your saved wellbeing rhythm, from ${startLabel} to today`}>
+      <div className="flex flex-wrap gap-1" role="img" aria-label={`Your saved wellbeing rhythm, from ${startLabel} to today`}>
         {days.map((day, index) => (
           <span
             key={day.date}
@@ -85,7 +77,18 @@ function PatternCard({ item }: { item: PatternItem }) {
       {expanded && canExpand && (
         <div className="mt-3 border-t border-border pt-3">
           <p className="text-[10.5px] font-semibold uppercase tracking-wider text-muted-foreground">Mentioned on</p>
-          <p className="mt-1.5 text-xs leading-5 text-foreground">{item.occurredOn.join(' · ')}</p>
+          <p className="mt-1.5 flex flex-wrap gap-x-1.5 gap-y-1 text-xs leading-5 text-foreground">
+            {item.occurredOn.map((occurrence, index) => (
+              <span key={`${occurrence.date}-${index}`}>
+                {occurrence.href ? (
+                  <Link to={occurrence.href} className="underline decoration-dotted underline-offset-2 hover:text-primary">
+                    {occurrence.date}
+                  </Link>
+                ) : occurrence.date}
+                {index < item.occurredOn.length - 1 && <span className="text-muted-foreground"> · </span>}
+              </span>
+            ))}
+          </p>
         </div>
       )}
     </div>

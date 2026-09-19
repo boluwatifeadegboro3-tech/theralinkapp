@@ -10,7 +10,8 @@ export type StoryRange = '7d' | '30d' | '90d' | '1y';
 export const STORY_RANGE_DAYS: Record<StoryRange, number> = { '7d': 7, '30d': 30, '90d': 90, '1y': 365 };
 export interface DayPoint { date: string; value: number | null; entries: number; state: 'steady' | 'mixed' | 'hard' | 'activity' | 'empty' }
 export interface ChangeItem { key: string; label: string; sentence: string; direction: 'up' | 'down' | 'flat'; good: boolean }
-export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern'; when: string | null; signal: 'notice' | 'steady' | 'early'; why: string; occurredOn: string[] }
+export interface PatternOccurrence { date: string; href: string | null }
+export interface PatternItem { label: string; count: number; confidence: 'early observation' | 'pattern'; when: string | null; signal: 'notice' | 'steady' | 'early'; why: string; occurredOn: PatternOccurrence[] }
 export interface HelpItem { label: string; occurrences: number; status: 'helped before' | 'worth trying again' | 'not enough evidence yet'; sentence: string; href: string | null }
 export interface JourneyItem { id: string; date: string; kind: HistoryEntryKind | 'action'; label: string; detail: string; href: string | null }
 export interface ProgressStory {
@@ -70,7 +71,7 @@ export function useProgressStory(range: StoryRange) {
       const start = new Date(now); start.setDate(start.getDate() - (days - 1)); start.setHours(0, 0, 0, 0);
       const previousStart = new Date(start); previousStart.setDate(previousStart.getDate() - days);
       const [entriesRes, dimensionsRes, toolsRes, actionsRes, profileRes] = await Promise.all([
-        supabase.from('check_ins').select('id, created_at, entry_type, mode, title, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, body_zones, opening_answer, one_sentence, reflection_text, reflection, additional_notes').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
+        supabase.from('check_ins').select('id, created_at, entry_type, mode, title, mood_int, stress_int, sleep_quality_int, energy_level_int, feeling_tags, opening_answer, one_sentence, reflection_text, reflection, additional_notes').eq('user_id', user!.id).gte('created_at', previousStart.toISOString()).order('created_at', { ascending: true }).limit(1200),
         supabase.from('check_in_dimensions').select('created_at, category, data').eq('user_id', user!.id).gte('created_at', start.toISOString()).limit(1200),
         supabase.from('user_tool_entries').select('id, tool_type, entry_data, created_at').eq('user_id', user!.id).gte('created_at', start.toISOString()).order('created_at', { ascending: false }).limit(600),
         supabase.from('action_completions' as any).select('id, action_title, focus_area, found_helpful, completed_at, route').eq('user_id', user!.id).gte('completed_at', start.toISOString()).order('completed_at', { ascending: false }).limit(600),
@@ -119,6 +120,48 @@ export function useProgressStory(range: StoryRange) {
         return [{ key: measure.key, label: measure.label, direction, good, sentence: `${measure.label} ${phrase} ${PERIOD_WORD[range]}.` }];
       });
 
+      // What's changing shouldn't stop at the four numeric measures — the
+      // real-life things a person keeps naming (a relationship, work, a
+      // specific worry) matter just as much. Track how often each one comes
+      // up now vs. the period before, the same comparative logic as above,
+      // just applied to what they're actually saying instead of a 1-10 scale.
+      const tallyTopics = (rows: any[]) => {
+        const map = new Map<string, number>();
+        for (const row of rows) {
+          const items: unknown[] = [...(row.feeling_tags ?? []), ...((row.additional_notes?.concerns ?? []).map((c: any) => c?.label))];
+          for (const raw of items) {
+            const value = readable(raw);
+            const wordCount = value.split(/\s+/).filter(Boolean).length;
+            if (!value || value.length > 50 || wordCount > 3 || value === 'evening ritual') continue;
+            map.set(value, (map.get(value) ?? 0) + 1);
+          }
+        }
+        return map;
+      };
+      const topicChanges: ChangeItem[] = [];
+      if (current.length >= 3 && previous.length >= 3) {
+        const currentTopics = tallyTopics(current);
+        const previousTopics = tallyTopics(previous);
+        for (const [topic, prevCount] of previousTopics.entries()) {
+          if (prevCount < 2) continue; // must have been a real theme before, not a one-off
+          const curCount = currentTopics.get(topic) ?? 0;
+          if (curCount === 0) {
+            topicChanges.push({ key: `topic-${topic}`, label: topic, direction: 'down', good: true, sentence: `${topic} hasn't come up in what you've saved this period, after being mentioned ${prevCount} times before — worth noticing if that's easing.` });
+          } else if (prevCount - curCount >= 2 && curCount / prevCount <= 0.5) {
+            topicChanges.push({ key: `topic-${topic}`, label: topic, direction: 'down', good: true, sentence: `${topic} has come up less than before — ${prevCount} mentions before this period, ${curCount} now.` });
+          }
+        }
+        for (const [topic, curCount] of currentTopics.entries()) {
+          const prevCount = previousTopics.get(topic) ?? 0;
+          if (curCount >= 3 && curCount - prevCount >= 2) {
+            topicChanges.push({ key: `topic-${topic}-up`, label: topic, direction: 'up', good: false, sentence: `${topic} has come up more than before — ${curCount} times this period, worth noticing.` });
+          }
+        }
+      }
+      // Cap it so the section stays scannable — a handful of the clearest
+      // shifts, not every tag that moved by one mention.
+      changes.push(...topicChanges.slice(0, 3));
+
       const counts = new Map<string, number>();
       // When each theme tends to show up, taken from the hour it was saved.
       const bands = new Map<string, Map<string, number>>();
@@ -126,7 +169,10 @@ export function useProgressStory(range: StoryRange) {
       // or a high-stress one (stress >= 8) — the signal that turns "this
       // keeps coming up" into "this tends to come before things get harder."
       const correlation = new Map<string, { withMoodData: number; hardDay: number; highStress: number }>();
-      const occurrences = new Map<string, string[]>();
+      // Entry id alongside each occurrence (when known) so "mentioned on"
+      // can link straight back to the entry where it was said, not just
+      // show an inert date.
+      const occurrences = new Map<string, { iso: string; entryId: string | null }[]>();
       const bandOf = (iso: unknown) => {
         const hour = typeof iso === 'string' ? new Date(iso).getHours() : NaN;
         if (Number.isNaN(hour)) return null;
@@ -135,7 +181,7 @@ export function useProgressStory(range: StoryRange) {
         if (hour < 22) return 'evenings';
         return 'late at night';
       };
-      const bump = (raw: unknown, at?: unknown, mood?: number | null, stress?: number | null) => {
+      const bump = (raw: unknown, at?: unknown, mood?: number | null, stress?: number | null, entryId?: string | null) => {
         const value = readable(raw);
         // A pattern tag should read like a tag, not a sentence — this is
         // what keeps an AI-extracted concern like "My relationship with my
@@ -153,7 +199,7 @@ export function useProgressStory(range: StoryRange) {
         }
         if (typeof at === 'string') {
           const list = occurrences.get(value) ?? [];
-          list.push(at);
+          list.push({ iso: at, entryId: entryId ?? null });
           occurrences.set(value, list);
         }
         if (typeof mood === 'number' || typeof stress === 'number') {
@@ -167,10 +213,12 @@ export function useProgressStory(range: StoryRange) {
       for (const row of current) {
         const mood = typeof row.mood_int === 'number' ? row.mood_int : null;
         const stress = typeof row.stress_int === 'number' ? row.stress_int : null;
-        (row.feeling_tags ?? []).forEach((item: unknown) => bump(item, row.created_at, mood, stress));
-        (row.body_zones ?? []).forEach((item: unknown) => bump(item, row.created_at, mood, stress));
-        (row.additional_notes?.themes ?? []).forEach((item: unknown) => bump(item, row.created_at, mood, stress));
-        (row.additional_notes?.concerns ?? []).forEach((item: any) => bump(item?.label, row.created_at, mood, stress));
+        // body_zones (e.g. "throat/chest") are physical sensations, not a
+        // recurring emotional/situational theme — they don't belong next to
+        // "keeps mentioning work stress" in a patterns list.
+        (row.feeling_tags ?? []).forEach((item: unknown) => bump(item, row.created_at, mood, stress, row.id));
+        (row.additional_notes?.themes ?? []).forEach((item: unknown) => bump(item, row.created_at, mood, stress, row.id));
+        (row.additional_notes?.concerns ?? []).forEach((item: any) => bump(item?.label, row.created_at, mood, stress, row.id));
       }
       for (const row of dimensions) {
         (row.data?.tags ?? []).forEach((item: unknown) => bump(item, row.created_at));
@@ -203,10 +251,12 @@ export function useProgressStory(range: StoryRange) {
           ? `Mentioned ${timesText}, most often alongside your highest stress ratings.`
           : `Mentioned ${timesText} this period${when ? `, mostly ${when}` : ''}.`;
 
-        const occurredOn = [...new Set(occurrences.get(label) ?? [])]
-          .sort((a, b) => b.localeCompare(a))
+        const seenIso = new Set<string>();
+        const occurredOn: PatternOccurrence[] = (occurrences.get(label) ?? [])
+          .filter((o) => (seenIso.has(o.iso) ? false : (seenIso.add(o.iso), true)))
+          .sort((a, b) => b.iso.localeCompare(a.iso))
           .slice(0, 10)
-          .map((iso) => format(new Date(iso), 'MMM d'));
+          .map((o) => ({ date: format(new Date(o.iso), 'MMM d'), href: o.entryId ? `/journal/entry/${o.entryId}` : null }));
 
         return { label, count, confidence, when, signal, why, occurredOn };
       });

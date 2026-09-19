@@ -51,13 +51,19 @@ export default function EveningRitual() {
       return;
     }
     if (!user) return;
-    setSaving(true);
     // Store the person's own words, not the questions. Short labels keep the
     // entry readable in history without turning it into a transcript.
     const LABELS = ['What landed', 'Being softer', 'Tomorrow'];
     const composed = STEPS.map((_, i) => (answers[i]?.trim() ? `${LABELS[i]}: ${answers[i].trim()}` : null))
       .filter(Boolean)
       .join('\n\n');
+    if (!composed) {
+      // Nothing written across all three steps — there's nothing to save.
+      setDone(true);
+      setTimeout(() => navigate('/dashboard'), 2200);
+      return;
+    }
+    setSaving(true);
     const { error } = await (supabase as any).from('check_ins').insert({
       user_id: user.id,
       mode: 'evening_ritual',

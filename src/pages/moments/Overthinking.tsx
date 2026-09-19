@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -19,9 +19,14 @@ const BREAK_STEPS = [
 export default function Overthinking() {
   usePageMeta({ title: 'Overthinking. Theralink', description: '' });
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [thought, setThought] = useState('');
   const [phase, setPhase] = useState<'capture' | 'break' | 'done'>('capture');
   const [secs, setSecs] = useState(60);
+
+  useEffect(() => {
+    if (searchParams.get('reflect') === '1') setPhase('done');
+  }, [searchParams]);
 
   useEffect(() => {
     if (phase !== 'break') return;
@@ -85,7 +90,12 @@ export default function Overthinking() {
             <button type="button" onClick={() => navigate('/thera?from=moment_overthinking')} className="min-h-11 px-5 py-2.5 rounded-full text-[13px] whitespace-nowrap" style={pill}>
               Talk to Thera
             </button>
-            <button type="button" onClick={() => navigate('/journal/new')} className="min-h-11 px-5 py-2.5 rounded-full text-[13px] whitespace-nowrap" style={pill}>
+            <button
+              type="button"
+              onClick={() => navigate(`/journal/new?returnTo=${encodeURIComponent('/moments/overthinking?reflect=1')}`)}
+              className="min-h-11 px-5 py-2.5 rounded-full text-[13px] whitespace-nowrap"
+              style={pill}
+            >
               What's underneath?
             </button>
           </div>

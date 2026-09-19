@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Eye, Hand, Music } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -18,9 +18,14 @@ const PROMPTS = [
 export default function Numb() {
   usePageMeta({ title: 'Feeling numb. Theralink', description: '' });
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [seen, setSeen] = useState<number[]>([]);
   const [note, setNote] = useState('');
   const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    if (searchParams.get('reflect') === '1') setDone(true);
+  }, [searchParams]);
 
   const toggle = (i: number) =>
     setSeen((prev) => (prev.includes(i) ? prev.filter((x) => x !== i) : [...prev, i]));

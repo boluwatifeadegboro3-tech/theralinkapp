@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -12,6 +12,7 @@ const SOFT = 'rgba(238,243,248,0.62)';
 export default function Anxious() {
   usePageMeta({ title: 'Feeling anxious. Theralink', description: '' });
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const [step, setStep] = useState(0);
   const [what, setWhat] = useState('');
   const [timing, setTiming] = useState<'now' | 'later' | null>(null);
@@ -19,6 +20,12 @@ export default function Anxious() {
   const [completedBreaths, setCompletedBreaths] = useState(0);
   const [done, setDone] = useState(false);
   const reduceMotion = useReducedMotion();
+
+  // Returning here from a feature this moment sent the user to (e.g. journaling)
+  // — skip straight back to "how are you now" instead of restarting the flow.
+  useEffect(() => {
+    if (searchParams.get('reflect') === '1') setDone(true);
+  }, [searchParams]);
 
   useEffect(() => {
     if (step !== 2 || done) return;
