@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Plus, ArrowLeft, Loader2 } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -17,6 +17,7 @@ export default function Overwhelmed() {
   usePageMeta({ title: 'Put some things down. Theralink', description: '' });
   const navigate = useNavigate();
   const { user } = useAuth();
+  const [searchParams] = useSearchParams();
 
   const [step, setStep] = useState<Step>('settle');
   const [items, setItems] = useState<string[]>(['']);
@@ -25,6 +26,10 @@ export default function Overwhelmed() {
   const [phase, setPhase] = useState<'in' | 'hold' | 'out'>('in');
   const [animateIn, setAnimateIn] = useState(false);
   const startedAt = useRef<number>(Date.now());
+
+  useEffect(() => {
+    if (searchParams.get('reflect') === '1') setStep('parked');
+  }, [searchParams]);
 
   // Kick the circle from its resting size to the "in" size on the very next
   // paint so it's visibly animating the instant the screen opens.
@@ -277,7 +282,8 @@ export default function Overwhelmed() {
               type="button"
               onClick={() => {
                 void persist('overwhelm_write_link', plan.pick);
-                navigate(`/journal/new?prompt=${encodeURIComponent(plan.pick || plan.step)}`);
+                const returnTo = encodeURIComponent('/moments/overwhelmed?reflect=1');
+                navigate(`/journal/new?prompt=${encodeURIComponent(plan.pick || plan.step)}&returnTo=${returnTo}`);
               }}
               className="text-[13px] underline-offset-4 hover:underline"
               style={{ color: 'hsl(var(--ink-soft))' }}

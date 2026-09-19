@@ -118,7 +118,8 @@ export default function JournalNewEntry() {
       rememberFromText({ text: `${finalTitle}\n\n${trimmed}`, source_type: 'journal' });
       triggerIntelligenceUpdate();
       toast({ title: priorCount && priorCount > 0 ? '✨ Put down. Well done.' : '✨ Nice start.' });
-      navigate('/history');
+      const returnTo = searchParams.get('returnTo');
+      navigate(returnTo || '/history');
     } catch (err: any) {
       toast({ title: 'Could not save', description: err.message, variant: 'destructive' });
     } finally {

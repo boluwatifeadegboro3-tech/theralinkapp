@@ -5,7 +5,6 @@ import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
-import { SpiralSessionModal } from '@/components/emergency/spiral-v2';
 
 type SequenceType = 'breathing' | 'grounding' | 'body-scan';
 
@@ -64,7 +63,6 @@ export default function EmergencyCalm() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState(0);
-  const [spiralOpen, setSpiralOpen] = useState(false);
 
   // Auto-start sequence if ?start=... is passed (smart-routed from Moments).
   // Keyed on the param value itself, not just mount: navigating here again
@@ -175,15 +173,13 @@ export default function EmergencyCalm() {
           </div>
 
           <button
-            onClick={() => setSpiralOpen(true)}
+            onClick={() => navigate('/thera?from=emergency_calm')}
             className="w-full flex items-center justify-center gap-2 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-md py-1"
           >
             <MessageCircle className="h-4 w-4" />
             Want to talk it through instead?
           </button>
         </div>
-
-        <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />
       </div>
     );
   }
@@ -224,7 +220,7 @@ export default function EmergencyCalm() {
               I'm Feeling Better
             </Button>
             <button
-              onClick={() => setSpiralOpen(true)}
+              onClick={() => navigate('/thera?from=emergency_calm')}
               className="w-full flex items-center justify-center gap-2 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-md py-1"
             >
               <MessageCircle className="h-4 w-4" />
@@ -232,8 +228,6 @@ export default function EmergencyCalm() {
             </button>
           </div>
         </div>
-
-        <SpiralSessionModal open={spiralOpen} onOpenChange={setSpiralOpen} />
       </div>
     );
   }

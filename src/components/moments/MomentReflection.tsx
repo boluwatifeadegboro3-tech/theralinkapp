@@ -139,6 +139,26 @@ function momentLabel(momentId: string): string {
   return momentId.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+// First-person phrasing for the saved-reflection sentence. momentId names the
+// feeling/state (e.g. "anxious"), not an action, so "Anxious helped today"
+// reads as nonsense — this makes the sentence grammatical: "This helped when
+// I felt anxious."
+const REFLECTION_PHRASE: Record<string, string> = {
+  spiralling: 'when I was spiralling',
+  overwhelmed: 'when I felt overwhelmed',
+  ground: 'grounding myself',
+  faraway: 'when I felt far away',
+  anger: 'when I felt angry',
+  grief: 'sitting with grief',
+  cant_sleep: "when I couldn't sleep",
+  numb: 'when I felt numb',
+  anxious: 'when I felt anxious',
+  overthinking: 'when I was overthinking',
+  low: 'when I felt low',
+  lonely: 'when I felt lonely',
+  panicky: 'when I felt panicky',
+};
+
 /**
  * Optional reflection footer after a moment's primary tool.
  * "Better" ends the loop. "Same"/"worse" keep offering a fresh next action —
@@ -224,7 +244,8 @@ export function MomentReflection({
     if (!user?.id || savingReflection) return;
     setSavingReflection(true);
     const label = momentLabel(momentId);
-    const body = `${label} helped today. I felt better afterwards.`;
+    const phrase = REFLECTION_PHRASE[momentId] ?? label.toLowerCase();
+    const body = `This helped ${phrase}. I felt better afterwards.`;
     const { error } = await (supabase as any).from('check_ins').insert({
       user_id: user.id,
       mode: 'reflection',
@@ -316,7 +337,14 @@ export function MomentReflection({
           <div className="flex flex-col gap-2">
             {currentAction.to && (
               <Link
-                to={currentAction.to}
+                to={
+                  // Journaling is a genuinely separate feature — once they save
+                  // there, bring them back here and ask "how are you now"
+                  // instead of stranding them in the journal.
+                  currentAction.to.startsWith('/journal/new')
+                    ? `${currentAction.to}${currentAction.to.includes('?') ? '&' : '?'}returnTo=${encodeURIComponent(`/moments/${momentId}?reflect=1`)}`
+                    : currentAction.to
+                }
                 className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
                 style={{ background: accentColor, color: 'hsl(var(--cream))' }}
               >

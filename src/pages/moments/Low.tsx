@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Flame, Sprout, Pencil } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -15,12 +15,17 @@ const SOFT = 'rgba(236,234,246,0.62)';
 export default function Low() {
   usePageMeta({ title: 'Feeling low. Theralink', description: '' });
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
   const { user } = useAuth();
   const [weight, setWeight] = useState('');
   const [care, setCare] = useState<string | null>(null);
   const [helps, setHelps] = useState('');
   const [done, setDone] = useState(false);
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (searchParams.get('reflect') === '1') setDone(true);
+  }, [searchParams]);
 
   const finish = async () => {
     if (saving) return;

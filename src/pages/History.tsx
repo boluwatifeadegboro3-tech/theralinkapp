@@ -328,7 +328,7 @@ export default function History() {
         ) : (
           <>
             {grouped.map((group, gi) => (
-              <section key={group.bucket} style={{ marginBottom: 32 }}>
+              <section key={group.key} style={{ marginBottom: 32 }}>
                 <div
                   style={{
                     display: 'flex',

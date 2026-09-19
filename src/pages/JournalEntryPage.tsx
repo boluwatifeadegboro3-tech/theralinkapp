@@ -121,7 +121,10 @@ export default function JournalEntryPage() {
       <main className="mx-auto max-w-2xl px-5 py-8">
         {loading ? <p className="text-sm text-muted-foreground">Opening…</p> : !entry ? <p className="text-sm text-muted-foreground">This entry is no longer here.</p> : (
           <>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{HISTORY_KIND_LABEL[kind]} · {date} · {time}</p>
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>{HISTORY_KIND_LABEL[kind]}</p>
+              <p className="mt-1 text-sm text-muted-foreground">{date} <span aria-hidden="true">·</span> {time}</p>
+            </div>
             {kind === 'journal' && <JournalReader entry={entry} body={body} tags={tags} />}
             {kind === 'check_in' && <CheckInReader entry={entry} turns={turns} tags={tags} />}
             {kind === 'evening_ritual' && <RitualReader entry={entry} />}
