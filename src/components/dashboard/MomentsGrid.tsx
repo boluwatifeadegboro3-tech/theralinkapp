@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Wind, Anchor, Cloud, Flame, HeartCrack, Waves, HeartPulse, Brain, MoonStar, CloudRain, Snowflake, UserRound, Zap } from 'lucide-react';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { fireMilestone } from '@/lib/milestones';
@@ -19,7 +20,8 @@ import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
 interface Moment {
   id: string;
   icon: React.ElementType;
-  label: string;
+  /** Key into moments:grid.<labelKey> */
+  labelKey: string;
   to: string;
   /** Focus-area ids that should pin this moment to the top. */
   focusAffinity?: string[];
@@ -28,19 +30,19 @@ interface Moment {
 }
 
 const MOMENTS: Moment[] = [
-  { id: 'spiralling', icon: Waves, label: "I'm spiralling", to: '/moments/spiralling', focusAffinity: ['mind_wont_switch_off'] },
-  { id: 'overwhelmed', icon: Cloud, label: "I'm overwhelmed", to: '/moments/overwhelmed', focusAffinity: ['everything_heavier', 'burnt_out', 'new_baby', 'caring_for_someone'] },
-  { id: 'ground', icon: Anchor, label: 'I need to ground myself', to: '/moments/ground', focusAffinity: ['specific_event_unhealed', 'childhood_still_affects'] },
-  { id: 'far-away', icon: Wind, label: 'I feel far away', to: '/moments/faraway', focusAffinity: ['not_feeling_like_myself', 'sexuality_or_gender', 'lost_about_direction'] },
-  { id: 'angry', icon: Flame, label: "I'm angry", to: '/moments/anger', focusAffinity: ['anger_dont_know', 'conflict_with_family', 'toxic_workplace'] },
-  { id: 'grieving', icon: HeartCrack, label: "I'm grieving", to: '/moments/grief', focusAffinity: ['grieving_someone', 'pregnancy_loss', 'parent_ageing_or_dying', 'breakup_or_divorce'] },
-  { id: 'anxious', icon: HeartPulse, label: "I'm feeling anxious", to: '/moments/anxious', focusAffinity: ['mind_wont_switch_off'] },
-  { id: 'overthinking', icon: Brain, label: "I'm overthinking", to: '/moments/overthinking', focusAffinity: ['mind_wont_switch_off'] },
-  { id: 'cant-sleep', icon: MoonStar, label: "I can't sleep", to: '/moments/cant-sleep', focusAffinity: ['everything_heavier'], nightFirst: true },
-  { id: 'low', icon: CloudRain, label: "I'm feeling low", to: '/moments/low', focusAffinity: ['everything_heavier', 'not_feeling_like_myself'] },
-  { id: 'numb', icon: Snowflake, label: 'I feel numb', to: '/moments/numb', focusAffinity: ['not_feeling_like_myself'] },
-  { id: 'lonely', icon: UserRound, label: "I'm lonely", to: '/moments/lonely', focusAffinity: ['breakup_or_divorce', 'lost_about_direction'] },
-  { id: 'panicky', icon: Zap, label: 'My body feels panicky', to: '/moments/panicky', focusAffinity: ['mind_wont_switch_off'] },
+  { id: 'spiralling', icon: Waves, labelKey: 'tileSpiralling', to: '/moments/spiralling', focusAffinity: ['mind_wont_switch_off'] },
+  { id: 'overwhelmed', icon: Cloud, labelKey: 'tileOverwhelmed', to: '/moments/overwhelmed', focusAffinity: ['everything_heavier', 'burnt_out', 'new_baby', 'caring_for_someone'] },
+  { id: 'ground', icon: Anchor, labelKey: 'tileGround', to: '/moments/ground', focusAffinity: ['specific_event_unhealed', 'childhood_still_affects'] },
+  { id: 'far-away', icon: Wind, labelKey: 'tileFaraway', to: '/moments/faraway', focusAffinity: ['not_feeling_like_myself', 'sexuality_or_gender', 'lost_about_direction'] },
+  { id: 'angry', icon: Flame, labelKey: 'tileAngry', to: '/moments/anger', focusAffinity: ['anger_dont_know', 'conflict_with_family', 'toxic_workplace'] },
+  { id: 'grieving', icon: HeartCrack, labelKey: 'tileGrieving', to: '/moments/grief', focusAffinity: ['grieving_someone', 'pregnancy_loss', 'parent_ageing_or_dying', 'breakup_or_divorce'] },
+  { id: 'anxious', icon: HeartPulse, labelKey: 'tileAnxious', to: '/moments/anxious', focusAffinity: ['mind_wont_switch_off'] },
+  { id: 'overthinking', icon: Brain, labelKey: 'tileOverthinking', to: '/moments/overthinking', focusAffinity: ['mind_wont_switch_off'] },
+  { id: 'cant-sleep', icon: MoonStar, labelKey: 'tileCantSleep', to: '/moments/cant-sleep', focusAffinity: ['everything_heavier'], nightFirst: true },
+  { id: 'low', icon: CloudRain, labelKey: 'tileLow', to: '/moments/low', focusAffinity: ['everything_heavier', 'not_feeling_like_myself'] },
+  { id: 'numb', icon: Snowflake, labelKey: 'tileNumb', to: '/moments/numb', focusAffinity: ['not_feeling_like_myself'] },
+  { id: 'lonely', icon: UserRound, labelKey: 'tileLonely', to: '/moments/lonely', focusAffinity: ['breakup_or_divorce', 'lost_about_direction'] },
+  { id: 'panicky', icon: Zap, labelKey: 'tilePanicky', to: '/moments/panicky', focusAffinity: ['mind_wont_switch_off'] },
 ];
 
 function orderForFocus(ids: string[]): Moment[] {
@@ -60,6 +62,7 @@ interface MomentsGridProps {
 }
 
 export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridProps = {}) {
+  const { t } = useTranslation('moments');
   const { ids, loading } = useFocusAreas();
   const { recordUse, sortByUse } = useAdaptiveOrder('moments');
   const excludeSet = new Set(exclude || []);
@@ -82,8 +85,8 @@ export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridP
     <section aria-label="Right now">
       {!hideHeader && (
         <div className="mb-3 flex items-baseline justify-between">
-          <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Right now</p>
-          <p className="text-xs text-muted-foreground">It's okay to just tap.</p>
+          <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{t('grid.eyebrow')}</p>
+          <p className="text-xs text-muted-foreground">{t('grid.subtitle')}</p>
         </div>
       )}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3 items-stretch">
@@ -107,7 +110,7 @@ export function MomentsGrid({ limit, hideHeader = false, exclude }: MomentsGridP
                 <Icon className="h-4 w-4" />
               </div>
               <p className="mt-auto min-h-[40px] font-display text-base font-normal text-foreground leading-tight break-words">
-                {m.label}
+                {t(`grid.${m.labelKey}`)}
               </p>
             </Link>
           );

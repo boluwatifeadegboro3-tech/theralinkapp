@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Mail, Users, MessageCircleHeart } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -11,6 +12,7 @@ const SOFT = 'rgba(58,44,29,0.62)';
 /** 06 · I'm lonely — warm cream-amber. The unsent letter is the primary tool. */
 export default function Lonely() {
   usePageMeta({ title: 'Feeling lonely. Theralink', description: '' });
+  const { t } = useTranslation('moments');
   const navigate = useNavigate();
   const [letter, setLetter] = useState('');
   const [writing, setWriting] = useState(false);
@@ -30,16 +32,16 @@ export default function Lonely() {
       {!done ? (
         <div className="pt-4">
           <h1 className="text-[26px] leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", color: INK }}>
-            Lonely is a real ache. <em>Let's not pretend it away.</em>
+            {t('lonely.headingPlain')} <em>{t('lonely.headingEmphasis')}</em>
           </h1>
           <p className="text-[13.5px] mt-2" style={{ color: SOFT }}>
-            Missing someone means the connection mattered.
+            {t('lonely.subtitle')}
           </p>
           <p
             className="text-[14px] italic mt-5 mb-6"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(58,44,29,0.8)' }}
           >
-            “You don't need a room full of people. Just one honest thing said out loud.”
+            “{t('lonely.quote')}”
           </p>
 
           {!writing ? (
@@ -51,21 +53,21 @@ export default function Lonely() {
             >
               <Mail className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.5} />
               <span>
-                <span className="block text-[14px]">Write the unsent letter</span>
+                <span className="block text-[14px]">{t('lonely.writeLetterTitle')}</span>
                 <span className="block text-[12.5px]" style={{ color: SOFT }}>
-                  To whoever you're actually missing. It never has to be sent.
+                  {t('lonely.writeLetterBody')}
                 </span>
               </span>
             </button>
           ) : (
             <div className="rounded-2xl p-4" style={card}>
-              <p className="text-[13px] mb-2" style={{ color: SOFT }}>Dear…</p>
+              <p className="text-[13px] mb-2" style={{ color: SOFT }}>{t('lonely.dearPrefix')}</p>
               <textarea
                 autoFocus
                 value={letter}
                 onChange={(e) => setLetter(e.target.value)}
                 rows={8}
-                placeholder="What you'd say if there were no consequences."
+                placeholder={t('lonely.letterPlaceholder')}
                 className="w-full rounded-xl p-3 text-[14px] bg-transparent outline-none resize-none"
                 style={{ border: '1px solid rgba(58,44,29,0.16)', color: INK }}
               />
@@ -75,7 +77,7 @@ export default function Lonely() {
                 className="mt-3 w-full rounded-full py-2.5 text-[13px]"
                 style={{ background: 'rgba(58,44,29,0.1)', border: '1px solid rgba(58,44,29,0.18)', color: INK }}
               >
-                Keep it here, unsent
+                {t('lonely.keepItUnsent')}
               </button>
             </div>
           )}
@@ -83,9 +85,9 @@ export default function Lonely() {
           <div className="rounded-2xl px-4 py-4 mt-2.5 flex items-start gap-3" style={card}>
             <Users className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.5} />
             <div>
-              <p className="text-[14px]">One small connection, in real life</p>
+              <p className="text-[14px]">{t('lonely.connectionTitle')}</p>
               <p className="text-[12.5px]" style={{ color: SOFT }}>
-                Send one message to someone you haven't spoken to in a while. No agenda. Two lines is plenty.
+                {t('lonely.connectionBody')}
               </p>
               <button
                 type="button"
@@ -93,7 +95,7 @@ export default function Lonely() {
                 className="mt-2 text-[12.5px] underline"
                 style={{ color: '#8a5a20' }}
               >
-                Or sit with other people in a Circle
+                {t('lonely.sitInCircle')}
               </button>
             </div>
           </div>
@@ -106,21 +108,21 @@ export default function Lonely() {
           >
             <MessageCircleHeart className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.5} />
             <span>
-              <span className="block text-[14px]">Talk to Thera</span>
+              <span className="block text-[14px]">{t('lonely.talkToThera')}</span>
               <span className="block text-[12.5px]" style={{ color: SOFT }}>
-                Not a replacement for real connection. Just a presence right now.
+                {t('lonely.talkToTheraBody')}
               </span>
             </span>
           </button>
 
           <button type="button" onClick={() => setDone(true)} className="w-full mt-5 text-[12.5px] underline" style={{ color: SOFT }}>
-            that's enough for now
+            {t('lonely.enoughForNow')}
           </button>
         </div>
       ) : (
         <div className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
           <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: INK }}>
-            You said it somewhere. That's not nothing.
+            {t('lonely.done')}
           </p>
           <MomentReflection
             momentId="lonely"

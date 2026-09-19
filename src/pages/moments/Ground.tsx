@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -7,20 +8,21 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 
-const SENSES = [
-  { n: 5, name: 'things you can see', hint: 'name them out loud if you can' },
-  { n: 4, name: 'things you can touch', hint: 'feel each one slowly' },
-  { n: 3, name: 'things you can hear', hint: 'near sounds, far sounds' },
-  { n: 2, name: 'things you can smell', hint: 'or remember a smell' },
-  { n: 1, name: 'thing you can taste', hint: 'one breath, one taste' },
-];
-
 export default function Ground() {
   usePageMeta({ title: 'Come back to your body. Theralink', description: '' });
+  const { t } = useTranslation('moments');
   const navigate = useNavigate();
   const { user } = useAuth();
   const [active, setActive] = useState(0);
-  const done = active >= SENSES.length;
+  const done = active >= 5;
+
+  const SENSES = [
+    { n: 5, name: t('ground.sense5Name'), hint: t('ground.sense5Hint') },
+    { n: 4, name: t('ground.sense4Name'), hint: t('ground.sense4Hint') },
+    { n: 3, name: t('ground.sense3Name'), hint: t('ground.sense3Hint') },
+    { n: 2, name: t('ground.sense2Name'), hint: t('ground.sense2Hint') },
+    { n: 1, name: t('ground.sense1Name'), hint: t('ground.sense1Hint') },
+  ];
 
   // Mark the journey "skill" step as done as soon as the user finishes the
   // 5-4-3-2-1 sequence — independent of the optional reflection.
@@ -53,13 +55,13 @@ export default function Ground() {
           className="text-[30px] font-medium leading-[1.1] tracking-tight"
           style={{ fontFamily: "'Cormorant Garamond', serif", color: '#5c2018' }}
         >
-          Come back to your <em style={{ color: '#a85a3e' }}>body</em>
+          {t('ground.headingPlain')} <em style={{ color: '#a85a3e' }}>{t('ground.headingEmphasis')}</em>
         </h1>
         <p
           className="text-[14px] mt-2"
           style={{ color: '#6b3a2a', fontFamily: "'DM Mono', monospace", letterSpacing: '1px' }}
         >
-          5. 4. 3. 2. 1. slow as you need.
+          {t('ground.countdown')}
         </p>
       </div>
 
@@ -119,7 +121,7 @@ export default function Ground() {
                       letterSpacing: '0.5px',
                     }}
                   >
-                    Tap when ready ›
+                    {t('ground.tapWhenReady')}
                   </span>
                 )}
               </button>
@@ -129,7 +131,7 @@ export default function Ground() {
             className="text-center text-[12px] mt-3 font-medium"
             style={{ color: '#a85a3e', letterSpacing: '0.5px', opacity: 0.85 }}
           >
-            tap the highlighted card to continue
+            {t('ground.tapToContinue')}
           </p>
         </div>
       ) : (
@@ -138,7 +140,7 @@ export default function Ground() {
             className="text-[22px] italic mb-2"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: '#5c2018' }}
           >
-            You're here.
+            {t('ground.done')}
           </p>
           <MomentReflection
             momentId="ground"
@@ -163,7 +165,7 @@ export default function Ground() {
               color: '#5c2018',
             }}
           >
-            Cold water
+            {t('ground.coldWater')}
           </button>
           <button
             type="button"
@@ -175,7 +177,7 @@ export default function Ground() {
               color: '#5c2018',
             }}
           >
-            Talk to Thera
+            {t('ground.talkToThera')}
           </button>
         </div>
       )}

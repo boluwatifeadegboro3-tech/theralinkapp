@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -14,6 +15,7 @@ const CYCLE_SECS = PHASES.reduce((s, p) => s + p.secs, 0); // 19s
 
 export default function Spiralling() {
   usePageMeta({ title: 'A moment to slow down. Theralink', description: '' });
+  const { t } = useTranslation('moments');
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [phaseIdx, setPhaseIdx] = useState(0);
@@ -92,6 +94,7 @@ export default function Spiralling() {
   }, []);
 
   const phase = PHASES[phaseIdx];
+  const phaseLabel = phaseIdx === 0 ? t('spiralling.breatheIn') : phaseIdx === 1 ? t('spiralling.hold') : t('spiralling.breatheOut');
   const transitionDur = `${phase.secs}s`;
   const liveScale = animateIn ? phase.scale : 1;
 
@@ -105,7 +108,7 @@ export default function Spiralling() {
           className="text-[26px] italic font-medium leading-tight"
           style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
         >
-          Let's slow this down together
+          {t('spiralling.heading')}
         </h1>
       </div>
 
@@ -131,7 +134,7 @@ export default function Spiralling() {
             <button
               type="button"
               onClick={() => setTarget((t) => t + 4)}
-              aria-label="Extend by four rounds"
+              aria-label={t('spiralling.extendAria')}
               className="rounded-full flex flex-col items-center justify-center text-center"
               style={{
                 width: 160,
@@ -148,7 +151,7 @@ export default function Spiralling() {
                 className="text-[13px] italic mb-1"
                 style={{ fontFamily: "'Cormorant Garamond', serif", letterSpacing: '0.5px' }}
               >
-                {phase.name}
+                {phaseLabel}
               </span>
               <span
                 className="text-[28px] font-medium"
@@ -163,7 +166,7 @@ export default function Spiralling() {
             className="text-center text-[12px] mt-2 mb-6"
             style={{ color: 'rgba(247,244,239,0.55)', letterSpacing: '1px' }}
           >
-            round {round} of {target}. tap circle for more
+            {t('spiralling.roundLabel', { round, target })}
           </p>
 
           <div className="flex items-center justify-center gap-3 pb-2">
@@ -177,7 +180,7 @@ export default function Spiralling() {
                 color: 'hsl(var(--cream))',
               }}
             >
-              Try grounding instead
+              {t('spiralling.tryGrounding')}
             </button>
             <button
               type="button"
@@ -189,7 +192,7 @@ export default function Spiralling() {
                 color: 'hsl(var(--cream))',
               }}
             >
-              Talk to Thera
+              {t('spiralling.talkToThera')}
             </button>
           </div>
         </>
@@ -199,10 +202,10 @@ export default function Spiralling() {
             className="text-[22px] italic text-center mb-2"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
           >
-            That's {target} rounds.
+            {t('spiralling.done', { target })}
           </p>
           <p className="text-[13px] text-center" style={{ color: 'rgba(247,244,239,0.65)' }}>
-            Notice your shoulders. Notice your jaw.
+            {t('spiralling.doneBody')}
           </p>
           <MomentReflection
             momentId="spiralling"

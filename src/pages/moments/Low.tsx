@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Flame, Sprout, Pencil } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -14,6 +15,7 @@ const SOFT = 'rgba(236,234,246,0.62)';
 /** 05 · I'm feeling low — deep indigo, witnessing before action. */
 export default function Low() {
   usePageMeta({ title: 'Feeling low. Theralink', description: '' });
+  const { t } = useTranslation('moments');
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { user } = useAuth();
@@ -26,6 +28,8 @@ export default function Low() {
   useEffect(() => {
     if (searchParams.get('reflect') === '1') setDone(true);
   }, [searchParams]);
+
+  const CARE_OPTIONS = [t('low.careWater'), t('low.careWarm'), t('low.careWalk'), t('low.careLieDown')];
 
   const finish = async () => {
     if (saving) return;
@@ -76,31 +80,31 @@ export default function Low() {
       {!done ? (
         <div className="pt-4">
           <h1 className="text-[26px] leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
-            Low is allowed. <em>Let's just be here for a moment.</em>
+            {t('low.headingPlain')} <em>{t('low.headingEmphasis')}</em>
           </h1>
           <p className="text-[13.5px] mt-2" style={{ color: SOFT }}>
-            You don't have to feel better right now. Just a little less alone.
+            {t('low.subtitle')}
           </p>
           <p
             className="text-[14px] italic mt-5 mb-6"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(236,234,246,0.82)' }}
           >
-            “Low doesn't mean wrong. It means something has been heavy and your body knows it.”
+            “{t('low.quote')}”
           </p>
 
           <div className="rounded-2xl p-4" style={pill}>
             <div className="flex items-center gap-2.5 mb-2">
               <Flame className="h-4 w-4" strokeWidth={1.5} />
               <div>
-                <p className="text-[14px]">Name today's weight</p>
-                <p className="text-[12.5px]" style={{ color: SOFT }}>One word. You don't have to explain.</p>
+                <p className="text-[14px]">{t('low.weightLabel')}</p>
+                <p className="text-[12.5px]" style={{ color: SOFT }}>{t('low.weightHint')}</p>
               </div>
             </div>
             <input
               value={weight}
               onChange={(e) => setWeight(e.target.value)}
               maxLength={30}
-              placeholder="one word"
+              placeholder={t('low.weightPlaceholder')}
               className="w-full rounded-xl px-3.5 py-2.5 text-[14px] bg-transparent outline-none"
               style={{ border: '1px solid rgba(236,234,246,0.2)', color: CREAM }}
             />
@@ -110,12 +114,12 @@ export default function Low() {
             <div className="flex items-center gap-2.5 mb-2">
               <Sprout className="h-4 w-4" strokeWidth={1.5} />
               <div>
-                <p className="text-[14px]">One small act of care</p>
-                <p className="text-[12.5px]" style={{ color: SOFT }}>Water, warmth, a short walk. Just one.</p>
+                <p className="text-[14px]">{t('low.careLabel')}</p>
+                <p className="text-[12.5px]" style={{ color: SOFT }}>{t('low.careHint')}</p>
               </div>
             </div>
             <div className="flex flex-wrap gap-2">
-              {['A glass of water', 'Something warm', 'A short walk', 'Lie down for ten'].map((c) => (
+              {CARE_OPTIONS.map((c) => (
                 <button
                   key={c}
                   type="button"
@@ -138,8 +142,8 @@ export default function Low() {
             <div className="flex items-center gap-2.5 mb-2">
               <Pencil className="h-4 w-4" strokeWidth={1.5} />
               <div>
-                <p className="text-[14px]">Write what would help right now</p>
-                <p className="text-[12.5px]" style={{ color: SOFT }}>Even if it's just “I don't know.”</p>
+                <p className="text-[14px]">{t('low.helpsLabel')}</p>
+                <p className="text-[12.5px]" style={{ color: SOFT }}>{t('low.helpsHint')}</p>
               </div>
             </div>
             <textarea
@@ -155,53 +159,53 @@ export default function Low() {
             className="text-[15px] italic text-center mt-7"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(236,234,246,0.88)' }}
           >
-            “Low days pass. You don't have to hurry them.”
+            “{t('low.closingQuote')}”
           </p>
 
           <div className="flex items-center justify-center gap-3 mt-5">
             <button type="button" onClick={() => navigate('/thera?from=moment_low')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
-              Talk to Thera
+              {t('low.talkToThera')}
             </button>
             <button type="button" onClick={finish} disabled={saving} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
-              {saving ? 'Saving…' : 'Save and sit here'}
+              {saving ? t('low.saving') : t('low.saveAndSit')}
             </button>
           </div>
         </div>
       ) : (
         <div className="flex-1 flex flex-col pt-8">
           <p className="text-[22px] italic text-center" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
-            Low days pass. You don't have to hurry them.
+            {t('low.closingQuote')}
           </p>
 
           {(weight.trim() || care || helps.trim()) && (
             <div className="rounded-2xl p-4 mt-6" style={pill}>
-              <p className="text-[12px] uppercase tracking-[0.08em]" style={{ color: SOFT }}>What you said</p>
+              <p className="text-[12px] uppercase tracking-[0.08em]" style={{ color: SOFT }}>{t('low.whatYouSaid')}</p>
               <div className="mt-2 space-y-1.5">
                 {weight.trim() && (
                   <p className="text-[14px]">
-                    Today felt <em className="not-italic" style={{ color: '#fff' }}>{weight.trim()}</em>. That's been carried, and it's now written down.
+                    {t('low.todayFelt', { weight: weight.trim() })}
                   </p>
                 )}
-                {care && <p className="text-[14px]">Your one act of care: {care}. Small counts today.</p>}
+                {care && <p className="text-[14px]">{t('low.careSaid', { care })}</p>}
                 {helps.trim() && (
                   <p className="text-[14px]" style={{ color: SOFT }}>“{helps.trim()}”</p>
                 )}
               </div>
               <p className="text-[12.5px] mt-3" style={{ color: SOFT }}>
-                Saved to your journal, so this day is part of what Theralink tracks for you.
+                {t('low.savedNote')}
               </p>
             </div>
           )}
 
           <div className="flex flex-wrap items-center justify-center gap-2.5 mt-5">
             <button type="button" onClick={() => navigate('/tools/tipp')} className="px-4 py-2.5 rounded-full text-[13px]" style={pill}>
-              A two minute reset
+              {t('low.twoMinuteReset')}
             </button>
             <button type="button" onClick={() => navigate('/thera?from=moment_low')} className="px-4 py-2.5 rounded-full text-[13px]" style={pill}>
-              Talk to Thera
+              {t('low.talkToThera')}
             </button>
             <button type="button" onClick={() => navigate('/history')} className="px-4 py-2.5 rounded-full text-[13px]" style={pill}>
-              See your journal
+              {t('low.seeJournal')}
             </button>
           </div>
 
