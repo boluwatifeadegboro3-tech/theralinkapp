@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Snowflake, CheckCircle2 } from 'lucide-react';
-import { SmartBackButton } from '@/components/navigation/SmartBackButton';
+import { useNavigate, useSearchParams } from 'react-router-dom';
+import { ArrowLeft, Snowflake, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -9,6 +8,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { toast } from 'sonner';
 import { triggerIntelligenceUpdate } from '@/lib/intelligence';
 import { useActionCompletion } from '@/hooks/useActionCompletion';
+import { useSmartBack } from '@/hooks/useSmartBack';
 
 type Option = { id: string; label: string; detail: string; seconds: number };
 
@@ -30,6 +30,9 @@ export default function ColdReset() {
     description: 'A 30-second physiological reset using cold.',
   });
   const navigate = useNavigate();
+  const { goBack } = useSmartBack('/dashboard');
+  const [searchParams] = useSearchParams();
+  const returnTo = searchParams.get('returnTo');
   const { user } = useAuth();
   const { logCompletion: logActionCompletion } = useActionCompletion();
   const [selected, setSelected] = useState<Option | null>(null);
@@ -76,13 +79,24 @@ export default function ColdReset() {
       focusArea: 'Emotional regulation',
       route: '/tools/cold-reset',
     });
-    navigate('/dashboard');
+    // Sent here from a moment's "same/worse" screen — go back to it and ask
+    // "how are you now" instead of dropping onto the dashboard.
+    navigate(returnTo || '/dashboard');
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <header className="px-5 pt-4 pb-2">
-        <SmartBackButton label="Back" />
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          onClick={() => (returnTo ? navigate(returnTo) : goBack())}
+          className="font-sans"
+        >
+          <ArrowLeft className="h-4 w-4 mr-2" aria-hidden="true" />
+          Back
+        </Button>
       </header>
 
       <main className="flex-1 flex flex-col items-center justify-center px-6 max-w-md mx-auto w-full pb-28">

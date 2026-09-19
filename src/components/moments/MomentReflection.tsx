@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { ArrowRight, Sparkles, LifeBuoy } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -139,6 +139,11 @@ function momentLabel(momentId: string): string {
   return momentId.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+/** True when a suggested action's destination is the page already on screen. */
+function isSelfLink(to: string, currentPathname: string): boolean {
+  return to.split('?')[0] === currentPathname;
+}
+
 // First-person phrasing for the saved-reflection sentence. momentId names the
 // feeling/state (e.g. "anxious"), not an action, so "Anxious helped today"
 // reads as nonsense — this makes the sentence grammatical: "This helped when
@@ -174,6 +179,7 @@ export function MomentReflection({
 }: MomentReflectionProps) {
   const { goBack } = useSmartBack('/dashboard');
   const navigate = useNavigate();
+  const location = useLocation();
   const [savingReflection, setSavingReflection] = useState(false);
   const { user } = useAuth();
   const { logCompletion, logOutcome } = useActionCompletion();
@@ -336,21 +342,38 @@ export function MomentReflection({
           </div>
           <div className="flex flex-col gap-2">
             {currentAction.to && (
-              <Link
-                to={
-                  // Journaling is a genuinely separate feature — once they save
-                  // there, bring them back here and ask "how are you now"
-                  // instead of stranding them in the journal.
-                  currentAction.to.startsWith('/journal/new')
-                    ? `${currentAction.to}${currentAction.to.includes('?') ? '&' : '?'}returnTo=${encodeURIComponent(`/moments/${momentId}?reflect=1`)}`
-                    : currentAction.to
-                }
-                className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
-                style={{ background: accentColor, color: 'hsl(var(--cream))' }}
-              >
-                <span>{currentAction.label}</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              isSelfLink(currentAction.to, location.pathname) ? (
+                // A same-page "do it again" action (e.g. "Ask: now, or
+                // might-happen?" while already on /moments/anxious) — a
+                // <Link> to the exact current URL is a no-op in React
+                // Router, so it silently did nothing when tapped. A full
+                // reload genuinely restarts the moment from its first step.
+                <button
+                  type="button"
+                  onClick={() => { window.location.href = currentAction.to!; }}
+                  className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
+                  style={{ background: accentColor, color: 'hsl(var(--cream))' }}
+                >
+                  <span>{currentAction.label}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              ) : (
+                <Link
+                  to={
+                    // Journaling and Cold Reset are genuinely separate features
+                    // — once they finish there, bring them back here and ask
+                    // "how are you now" instead of stranding them there.
+                    currentAction.to.startsWith('/journal/new') || currentAction.to.startsWith('/tools/cold-reset')
+                      ? `${currentAction.to}${currentAction.to.includes('?') ? '&' : '?'}returnTo=${encodeURIComponent(`/moments/${momentId}?reflect=1`)}`
+                      : currentAction.to
+                  }
+                  className="inline-flex items-center justify-between gap-2 rounded-full px-4 py-2.5 text-sm transition-colors"
+                  style={{ background: accentColor, color: 'hsl(var(--cream))' }}
+                >
+                  <span>{currentAction.label}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              )
             )}
             <button
               type="button"

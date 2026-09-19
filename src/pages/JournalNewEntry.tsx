@@ -168,7 +168,15 @@ export default function JournalNewEntry() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <button
               type="button"
-              onClick={() => goBack()}
+              onClick={() => {
+                // Cancelling out must return to whatever sent us here (a moment's
+                // "how are you now" screen) just like saving does — not fall
+                // through to plain browser-history back, which can land on a
+                // freshly remounted page with none of that state.
+                const returnTo = searchParams.get('returnTo');
+                if (returnTo) navigate(returnTo);
+                else goBack();
+              }}
               aria-label="Back"
               style={{
                 color: '#6b6558',
