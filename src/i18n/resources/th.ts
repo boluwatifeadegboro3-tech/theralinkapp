@@ -17,5 +17,6 @@ import assessments from '../locales/th/assessments.json';
 import emergency from '../locales/th/emergency.json';
 import tools from '../locales/th/tools.json';
 import support from '../locales/th/support.json';
+import moments from '../locales/th/moments.json';
 
-export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools };
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments };
