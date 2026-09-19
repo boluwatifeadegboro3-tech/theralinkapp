@@ -159,14 +159,42 @@ function useCheckInCompletions(checkInId: string) {
   return rows;
 }
 
+/** Words that make a 1-10 number readable without inventing a score. */
+function scaleWord(value: number, kind: 'mood' | 'stress'): string {
+  if (kind === 'mood') return value <= 3 ? 'low' : value <= 6 ? 'mixed' : 'steady';
+  return value <= 3 ? 'low' : value <= 6 ? 'noticeable' : 'high';
+}
+
+/** The same question asked twice in one check-in reads once, with both answers. */
+function mergeTurns(turns: Turn[]): { question: string; answers: string[] }[] {
+  const out: { question: string; answers: string[] }[] = [];
+  for (const turn of turns) {
+    const last = out.find((item) => item.question.trim() === turn.question.trim());
+    if (last) last.answers.push(turn.answer);
+    else out.push({ question: turn.question, answers: [turn.answer] });
+  }
+  return out;
+}
+
 function CheckInReader({ entry, turns, tags }: { entry: Entry; turns: Turn[]; tags: string[] }) {
   const steps = entry.next_steps?.steps ?? [];
   const completions = useCheckInCompletions(entry.id);
+  const merged = mergeTurns(turns);
   return <article className="mt-4 space-y-9">
     <div><h1 className="font-display text-3xl">Your check-in</h1><p className="mt-2 text-sm text-muted-foreground">The conversation as it happened.</p></div>
-    {turns.length > 0 ? <section className="space-y-5" aria-label="Check-in conversation">{turns.map((turn, index) => <div key={`${index}-${turn.question}`} className="border-l-2 border-primary/25 pl-4"><p className="text-sm text-muted-foreground">Thera · {turn.question}</p><p className="mt-2 whitespace-pre-wrap text-[16px] leading-7">{turn.answer}</p></div>)}</section> : <p className="whitespace-pre-wrap text-[16px] leading-7">{entry.free_text || entry.reflection_text || 'No conversation was saved for this older check-in.'}</p>}
+    {merged.length > 0 ? <section className="space-y-7" aria-label="Check-in conversation">{merged.map((item, index) => <div key={`${index}-${item.question}`}>
+      <p className="text-[19px] font-semibold leading-7 tracking-[-0.01em]" style={{ color: FOREST }}>{item.question}</p>
+      {item.answers.map((answer, ai) => <p key={ai} className="mt-2 whitespace-pre-wrap pl-3 text-[16px] leading-7 text-foreground/85" style={{ borderLeft: `2px solid ${BORDER}` }}>{answer}</p>)}
+    </div>)}</section> : <p className="whitespace-pre-wrap text-[16px] leading-7">{entry.free_text || entry.reflection_text || 'No conversation was saved for this older check-in.'}</p>}
     {entry.reflection && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>What I heard</p><p className="mt-3 font-display text-xl italic leading-8">{cleanAiText(entry.reflection)}</p></section>}
-    {(tags.length > 0 || entry.mood_int != null || entry.stress_int != null) && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">How it felt</p><p className="mt-3 text-sm">{tags.join(' · ')}{tags.length > 0 && (entry.mood_int != null || entry.stress_int != null) ? ' · ' : ''}{entry.mood_int != null ? `Mood ${entry.mood_int}/10` : ''}{entry.mood_int != null && entry.stress_int != null ? ' · ' : ''}{entry.stress_int != null ? `Stress ${entry.stress_int}/10` : ''}</p></section>}
+    {(tags.length > 0 || entry.mood_int != null || entry.stress_int != null) && <section className="border-t border-border pt-6">
+      <p className="text-[13px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>How it felt</p>
+      <div className="mt-3 space-y-2">
+        {entry.mood_int != null && <p className="text-[16px] leading-7"><span className="font-semibold">Mood</span> · {scaleWord(entry.mood_int, 'mood')} <span className="text-muted-foreground">({entry.mood_int} out of 10)</span></p>}
+        {entry.stress_int != null && <p className="text-[16px] leading-7"><span className="font-semibold">Stress</span> · {scaleWord(entry.stress_int, 'stress')} <span className="text-muted-foreground">({entry.stress_int} out of 10)</span></p>}
+      </div>
+      {tags.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{tags.map((tag) => <span key={tag} className="rounded-full bg-muted px-3 py-1 text-xs font-medium">{tag}</span>)}</div>}
+    </section>}
     {steps.length > 0 && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">What was suggested</p><div className="mt-3 divide-y divide-border">{steps.map((step) => <div key={step.id} className="py-3"><p className="font-medium">{step.title}</p><p className="mt-1 text-sm text-muted-foreground">{step.detail}</p></div>)}</div>{entry.helped_response && <p className="mt-3 text-sm" style={{ color: MUTED }}>You marked this as {entry.helped_response === 'yes' ? 'helpful' : entry.helped_response === 'no' ? 'not different' : 'a little helpful'}.</p>}</section>}
     {completions.length > 0 && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">What you did</p><div className="mt-3 divide-y divide-border">{completions.map((item) => <div key={item.id} className="py-3"><p className="font-medium">{item.action_title}</p><p className="mt-1 text-sm text-muted-foreground">{item.found_helpful === true ? 'You said this helped.' : item.found_helpful === false ? 'You said this did not change much.' : 'Completed.'}{item.response_text ? ` “${item.response_text}”` : ''}</p></div>)}</div></section>}
   </article>;

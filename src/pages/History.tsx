@@ -57,31 +57,38 @@ const DB_FETCH_BATCH = 500;
 const HISTORY_COLUMNS =
   'id, entry_type, title, mood_int, stress_int, reflection_text, feeling_tags, mood_words, body_zones, opening_question, opening_answer, one_sentence, voice_used, time_band, reflection, additional_notes, next_steps, helped_response, created_at, mode';
 
-type Bucket = 'today' | 'yesterday' | 'week' | 'earlier';
-const BUCKET_LABELS: Record<Bucket, string> = {
-  today: 'TODAY',
-  yesterday: 'YESTERDAY',
-  week: 'THIS WEEK',
-  earlier: 'EARLIER',
-};
-
-function bucketFor(d: Date, now: Date): Bucket {
-  const today = new Date(now); today.setHours(0, 0, 0, 0);
-  const dStart = new Date(d); dStart.setHours(0, 0, 0, 0);
-  const diff = (today.getTime() - dStart.getTime()) / 86400000;
-  if (diff <= 0) return 'today';
-  if (diff === 1) return 'yesterday';
-  if (diff < 7) return 'week';
-  return 'earlier';
+function dayKey(d: Date): string {
+  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 }
 
-function groupByBucket(rows: Row[]) {
+/** Today, Yesterday, then the real date — never a vague bucket. */
+function dayLabel(d: Date, now: Date): string {
+  const a = new Date(now); a.setHours(0, 0, 0, 0);
+  const b = new Date(d); b.setHours(0, 0, 0, 0);
+  const diff = Math.round((a.getTime() - b.getTime()) / 86400000);
+  if (diff <= 0) return 'TODAY';
+  if (diff === 1) return 'YESTERDAY';
+  const opts: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long' };
+  if (d.getFullYear() !== now.getFullYear()) opts.year = 'numeric';
+  return d.toLocaleDateString(undefined, opts).toUpperCase();
+}
+
+function groupByDay(rows: Row[]) {
   const now = new Date();
-  const groups: Record<Bucket, Row[]> = { today: [], yesterday: [], week: [], earlier: [] };
-  for (const r of rows) groups[bucketFor(new Date(r.created_at), now)].push(r);
-  return (['today', 'yesterday', 'week', 'earlier'] as Bucket[])
-    .filter((b) => groups[b].length > 0)
-    .map((b) => ({ bucket: b, label: BUCKET_LABELS[b], items: groups[b] }));
+  const order: string[] = [];
+  const map = new Map<string, Row[]>();
+  const sorted = [...rows].sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+  );
+  for (const r of sorted) {
+    const key = dayKey(new Date(r.created_at));
+    if (!map.has(key)) { map.set(key, []); order.push(key); }
+    map.get(key)!.push(r);
+  }
+  return order.map((key) => {
+    const items = map.get(key)!;
+    return { key, label: dayLabel(new Date(items[0].created_at), now), items };
+  });
 }
 
 export default function History() {
