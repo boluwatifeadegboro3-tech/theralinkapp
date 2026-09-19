@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { format } from '@/lib/dateFormat';
+import { useTranslation } from 'react-i18next';
 import {
   LineChart,
   Line,
@@ -27,6 +28,7 @@ interface AssessmentTrendChartProps {
 }
 
 export function AssessmentTrendChart({ assessments, type, className }: AssessmentTrendChartProps) {
+  const { t } = useTranslation('assessments');
   const info = getAssessmentInfo(type);
   const isInverted = type === 'who5'; // WHO-5: higher = better
 
@@ -46,14 +48,14 @@ export function AssessmentTrendChart({ assessments, type, className }: Assessmen
     return (
       <Card className={className}>
         <CardHeader>
-          <CardTitle>{info.name} Trend</CardTitle>
+          <CardTitle>{t('trend.trendTitle', { name: info.name })}</CardTitle>
           <CardDescription>
-            Complete at least 2 assessments to see your trend
+            {t('trend.needMoreData')}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="h-48 flex items-center justify-center text-muted-foreground">
-            Not enough data to show trend
+            {t('trend.notEnoughData')}
           </div>
         </CardContent>
       </Card>
@@ -63,24 +65,24 @@ export function AssessmentTrendChart({ assessments, type, className }: Assessmen
   // Define severity zones for the chart
   const severityZones = type === 'phq9'
     ? [
-        { y1: 0, y2: 4, fill: 'rgba(34, 197, 94, 0.1)', label: 'Minimal' },
-        { y1: 4, y2: 9, fill: 'rgba(234, 179, 8, 0.1)', label: 'Mild' },
-        { y1: 9, y2: 14, fill: 'rgba(249, 115, 22, 0.1)', label: 'Moderate' },
-        { y1: 14, y2: 19, fill: 'rgba(239, 68, 68, 0.1)', label: 'Mod. Severe' },
-        { y1: 19, y2: 27, fill: 'rgba(185, 28, 28, 0.1)', label: 'Severe' },
+        { y1: 0, y2: 4, fill: 'rgba(34, 197, 94, 0.1)', label: t('trend.zoneMinimal') },
+        { y1: 4, y2: 9, fill: 'rgba(234, 179, 8, 0.1)', label: t('trend.zoneMild') },
+        { y1: 9, y2: 14, fill: 'rgba(249, 115, 22, 0.1)', label: t('trend.zoneModerate') },
+        { y1: 14, y2: 19, fill: 'rgba(239, 68, 68, 0.1)', label: t('trend.zoneModSevere') },
+        { y1: 19, y2: 27, fill: 'rgba(185, 28, 28, 0.1)', label: t('trend.zoneSevere') },
       ]
     : type === 'who5'
     ? [
         // WHO-5: Higher is better, so colors are inverted
-        { y1: 0, y2: 7, fill: 'rgba(239, 68, 68, 0.1)', label: 'Low' },
-        { y1: 7, y2: 13, fill: 'rgba(249, 115, 22, 0.1)', label: 'Moderate' },
-        { y1: 13, y2: 25, fill: 'rgba(34, 197, 94, 0.1)', label: 'Good' },
+        { y1: 0, y2: 7, fill: 'rgba(239, 68, 68, 0.1)', label: t('trend.zoneLow') },
+        { y1: 7, y2: 13, fill: 'rgba(249, 115, 22, 0.1)', label: t('trend.zoneModerate') },
+        { y1: 13, y2: 25, fill: 'rgba(34, 197, 94, 0.1)', label: t('trend.zoneGood') },
       ]
     : [
-        { y1: 0, y2: 4, fill: 'rgba(34, 197, 94, 0.1)', label: 'Minimal' },
-        { y1: 4, y2: 9, fill: 'rgba(234, 179, 8, 0.1)', label: 'Mild' },
-        { y1: 9, y2: 14, fill: 'rgba(249, 115, 22, 0.1)', label: 'Moderate' },
-        { y1: 14, y2: 21, fill: 'rgba(239, 68, 68, 0.1)', label: 'Severe' },
+        { y1: 0, y2: 4, fill: 'rgba(34, 197, 94, 0.1)', label: t('trend.zoneMinimal') },
+        { y1: 4, y2: 9, fill: 'rgba(234, 179, 8, 0.1)', label: t('trend.zoneMild') },
+        { y1: 9, y2: 14, fill: 'rgba(249, 115, 22, 0.1)', label: t('trend.zoneModerate') },
+        { y1: 14, y2: 21, fill: 'rgba(239, 68, 68, 0.1)', label: t('trend.zoneSevere') },
       ];
 
   const latestScore = chartData[chartData.length - 1]?.score ?? 0;
@@ -94,9 +96,9 @@ export function AssessmentTrendChart({ assessments, type, className }: Assessmen
       <CardHeader>
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle>{info.name} Trend</CardTitle>
+            <CardTitle>{t('trend.trendTitle', { name: info.name })}</CardTitle>
             <CardDescription>
-              Your {info.name.toLowerCase()} scores over time
+              {t('trend.scoresOverTime', { name: info.name.toLowerCase() })}
             </CardDescription>
           </div>
           {improvement !== 0 && (
@@ -107,7 +109,7 @@ export function AssessmentTrendChart({ assessments, type, className }: Assessmen
                   : 'bg-red-100 text-red-800'
               }
             >
-              {improvement > 0 ? '↓' : '↑'} {Math.abs(improvement)} points
+              {t('trend.pointsChange', { arrow: improvement > 0 ? '↓' : '↑', amount: Math.abs(improvement) })}
             </Badge>
           )}
         </div>
@@ -148,7 +150,7 @@ export function AssessmentTrendChart({ assessments, type, className }: Assessmen
                     <div className="bg-background border rounded-lg p-3 shadow-lg">
                       <p className="font-medium">{data.fullDate}</p>
                       <p className="text-sm">
-                        Score: <strong>{data.score}</strong> / {info.maxScore}
+                        {t('trend.scoreTooltip', { score: data.score, max: info.maxScore })}
                       </p>
                       <p className="text-sm text-muted-foreground">
                         {data.severity}

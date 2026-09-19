@@ -71,5 +71,20 @@
     "completeAssessment": "Complete Assessment",
     "saveErrorTitle": "Couldn't save your answers",
     "saveErrorDescription": "Something went wrong saving this assessment. Please try again."
+  },
+  "trend": {
+    "trendTitle": "{{name}} Trend",
+    "needMoreData": "Complete at least 2 assessments to see your trend",
+    "notEnoughData": "Not enough data to show trend",
+    "scoresOverTime": "Your {{name}} scores over time",
+    "pointsChange": "{{arrow}} {{amount}} points",
+    "scoreTooltip": "Score: {{score}} / {{max}}",
+    "zoneMinimal": "Minimal",
+    "zoneMild": "Mild",
+    "zoneModerate": "Moderate",
+    "zoneModSevere": "Mod. Severe",
+    "zoneSevere": "Severe",
+    "zoneLow": "Low",
+    "zoneGood": "Good"
   }
 }
