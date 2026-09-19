@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Quyền riêng tư",
+    "terms": "Điều khoản",
+    "contact": "Liên hệ",
+    "getHelp": "Nhận trợ giúp"
+  },
+  "backToHome": "Quay lại trang chủ",
+  "secondaryContent": "Nội dung phụ",
+  "featureExplainer": {
+    "whatIsX": "{{title}} là gì?",
+    "whatItIs": "Nó là gì",
+    "whatItDoes": "Nó làm gì",
+    "whenToUseIt": "Khi nào nên sử dụng"
+  },
+  "nextStep": {
+    "eyebrow": "Bước tiếp theo",
+    "defaultPrompt": "Bạn muốn làm gì tiếp theo?",
+    "checkIn": "Kiểm tra",
+    "journal": "Viết về điều này",
+    "skill": "Thử một kỹ năng",
+    "circle": "Khám phá một Circle",
+    "dashboard": "Quay lại bảng điều khiển"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Trang này dùng để làm gì"
+  }
+}

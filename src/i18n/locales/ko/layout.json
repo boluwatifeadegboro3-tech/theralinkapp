@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "개인정보 보호",
+    "terms": "이용약관",
+    "contact": "문의하기",
+    "getHelp": "도움 받기"
+  },
+  "backToHome": "홈으로 돌아가기",
+  "secondaryContent": "보조 콘텐츠",
+  "featureExplainer": {
+    "whatIsX": "{{title}}이(가) 무엇인가요?",
+    "whatItIs": "무엇인지",
+    "whatItDoes": "무엇을 하는지",
+    "whenToUseIt": "언제 사용하는지"
+  },
+  "nextStep": {
+    "eyebrow": "다음 단계",
+    "defaultPrompt": "다음에 무엇을 하고 싶으세요?",
+    "checkIn": "체크인하기",
+    "journal": "이것에 대해 써보기",
+    "skill": "기술 하나 시도해보기",
+    "circle": "서클 둘러보기",
+    "dashboard": "대시보드로 돌아가기"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "이 페이지의 용도"
+  }
+}

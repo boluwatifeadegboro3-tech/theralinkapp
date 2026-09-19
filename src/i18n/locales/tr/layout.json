@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Gizlilik",
+    "terms": "Koşullar",
+    "contact": "İletişim",
+    "getHelp": "Yardım al"
+  },
+  "backToHome": "Ana sayfaya dön",
+  "secondaryContent": "İkincil içerik",
+  "featureExplainer": {
+    "whatIsX": "{{title}} nedir?",
+    "whatItIs": "Ne olduğu",
+    "whatItDoes": "Ne yaptığı",
+    "whenToUseIt": "Ne zaman kullanılır"
+  },
+  "nextStep": {
+    "eyebrow": "Sonraki adım",
+    "defaultPrompt": "Şimdi ne yapmak istersin?",
+    "checkIn": "Check-in yap",
+    "journal": "Bunun hakkında yaz",
+    "skill": "Bir beceri dene",
+    "circle": "Bir Circle keşfet",
+    "dashboard": "Panele dön"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Bu ne işe yarar"
+  }
+}

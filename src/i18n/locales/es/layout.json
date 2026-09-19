@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "contact": "Contacto",
+    "getHelp": "Obtener ayuda"
+  },
+  "backToHome": "Volver al inicio",
+  "secondaryContent": "Contenido secundario",
+  "featureExplainer": {
+    "whatIsX": "¿Qué es {{title}}?",
+    "whatItIs": "Qué es",
+    "whatItDoes": "Qué hace",
+    "whenToUseIt": "Cuándo usarlo"
+  },
+  "nextStep": {
+    "eyebrow": "Siguiente paso",
+    "defaultPrompt": "¿Qué te gustaría hacer ahora?",
+    "checkIn": "Registrarse",
+    "journal": "Escribir sobre esto",
+    "skill": "Probar una habilidad",
+    "circle": "Explorar un Círculo",
+    "dashboard": "Volver al panel"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Para qué sirve esto"
+  }
+}

@@ -1,4 +1,5 @@
 import { Info } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 
 interface FeatureExplainerProps {
@@ -28,12 +29,13 @@ export function FeatureExplainer({
   bullets,
   className,
 }: FeatureExplainerProps) {
+  const { t } = useTranslation('layout');
   return (
     <Popover>
       <PopoverTrigger asChild>
         <button
           type="button"
-          aria-label={`What is ${title}?`}
+          aria-label={t('featureExplainer.whatIsX', { title })}
           className={`inline-flex items-center justify-center w-6 h-6 rounded-full text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors ${className ?? ''}`}
         >
           <Info className="h-3.5 w-3.5" />
@@ -50,9 +52,9 @@ export function FeatureExplainer({
           <p className="font-semibold text-foreground text-[15px] leading-tight">{title}</p>
         </div>
         <div className="divide-y divide-border/60">
-          <Row label="What it is" body={what} />
-          <Row label="What it does" body={does} bullets={bullets} />
-          {when && <Row label="When to use it" body={when} />}
+          <Row label={t('featureExplainer.whatItIs')} body={what} />
+          <Row label={t('featureExplainer.whatItDoes')} body={does} bullets={bullets} />
+          {when && <Row label={t('featureExplainer.whenToUseIt')} body={when} />}
         </div>
       </PopoverContent>
     </Popover>

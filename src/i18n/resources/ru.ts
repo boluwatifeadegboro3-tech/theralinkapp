@@ -18,5 +18,6 @@ import emergency from '../locales/ru/emergency.json';
 import tools from '../locales/ru/tools.json';
 import support from '../locales/ru/support.json';
 import moments from '../locales/ru/moments.json';
+import layout from '../locales/ru/layout.json';
 
-export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments };
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout };

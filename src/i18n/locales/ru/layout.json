@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Конфиденциальность",
+    "terms": "Условия",
+    "contact": "Контакты",
+    "getHelp": "Получить помощь"
+  },
+  "backToHome": "Вернуться на главную",
+  "secondaryContent": "Дополнительный контент",
+  "featureExplainer": {
+    "whatIsX": "Что такое {{title}}?",
+    "whatItIs": "Что это",
+    "whatItDoes": "Что это делает",
+    "whenToUseIt": "Когда это использовать"
+  },
+  "nextStep": {
+    "eyebrow": "Следующий шаг",
+    "defaultPrompt": "Что вы хотите сделать дальше?",
+    "checkIn": "Отметиться",
+    "journal": "Написать об этом",
+    "skill": "Попробовать навык",
+    "circle": "Изучить Круг",
+    "dashboard": "Назад на главную"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Для чего это"
+  }
+}

@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ClientSidebar } from './ClientSidebar';
 import { cn } from '@/lib/utils';
 
@@ -21,6 +22,7 @@ interface DesktopShellProps {
  * the page composition for large viewports per the full-width desktop layout spec.
  */
 export function DesktopShell({ children, rightRail, className }: DesktopShellProps) {
+  const { t } = useTranslation('layout');
   return (
     <div className="lg:flex lg:items-start lg:gap-6 lg:px-6 xl:px-8">
       <ClientSidebar />
@@ -35,7 +37,7 @@ export function DesktopShell({ children, rightRail, className }: DesktopShellPro
       {rightRail && (
         <aside
           className="hidden xl:block w-[320px] shrink-0 sticky top-4 self-start max-h-[calc(100dvh-2rem)] overflow-y-auto pr-1 space-y-4"
-          aria-label="Secondary content"
+          aria-label={t('secondaryContent')}
         >
           {rightRail}
         </aside>

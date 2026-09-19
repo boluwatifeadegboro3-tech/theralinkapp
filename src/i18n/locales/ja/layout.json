@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "プライバシー",
+    "terms": "利用規約",
+    "contact": "お問い合わせ",
+    "getHelp": "ヘルプを受ける"
+  },
+  "backToHome": "ホームに戻る",
+  "secondaryContent": "副次的なコンテンツ",
+  "featureExplainer": {
+    "whatIsX": "{{title}}とは？",
+    "whatItIs": "それは何か",
+    "whatItDoes": "それは何をするか",
+    "whenToUseIt": "いつ使うか"
+  },
+  "nextStep": {
+    "eyebrow": "次のステップ",
+    "defaultPrompt": "次に何をしますか？",
+    "checkIn": "チェックインする",
+    "journal": "これについて書く",
+    "skill": "スキルを試す",
+    "circle": "サークルを探す",
+    "dashboard": "ダッシュボードに戻る"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "このページの目的"
+  }
+}

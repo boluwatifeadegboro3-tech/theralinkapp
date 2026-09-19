@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "隐私",
+    "terms": "条款",
+    "contact": "联系我们",
+    "getHelp": "获取帮助"
+  },
+  "backToHome": "返回首页",
+  "secondaryContent": "次要内容",
+  "featureExplainer": {
+    "whatIsX": "{{title}}是什么？",
+    "whatItIs": "这是什么",
+    "whatItDoes": "它能做什么",
+    "whenToUseIt": "何时使用"
+  },
+  "nextStep": {
+    "eyebrow": "下一步",
+    "defaultPrompt": "接下来你想做什么？",
+    "checkIn": "签到",
+    "journal": "写下这件事",
+    "skill": "尝试一项技巧",
+    "circle": "探索一个圈子",
+    "dashboard": "返回仪表盘"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "此页面的用途"
+  }
+}
