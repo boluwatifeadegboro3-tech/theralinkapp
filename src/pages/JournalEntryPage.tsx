@@ -92,6 +92,8 @@ export default function JournalEntryPage() {
       return;
     }
     toast({ title: 'Entry deleted' });
+    // Register this screen as gone so back skips over it.
+    markRouteGone(window.location.pathname);
     navigate('/journal', { replace: true });
   };
 
