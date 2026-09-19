@@ -393,10 +393,33 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         slotRank(a.slot) - slotRank(b.slot),
     );
   }, [recs]);
+  // The collapsed preview interleaves one step per focus area at a time
+  // (round-robin) instead of exhausting one area's steps before the next
+  // area shows up at all — otherwise, with several focus areas selected,
+  // only the first one would be visible until "view more" was tapped.
+  const previewActions = useMemo(() => {
+    const groups = new Map<string, FocusRecommendation[]>();
+    const groupOrder: string[] = [];
+    for (const r of allActions) {
+      const key = r.concern ?? '';
+      if (!groups.has(key)) { groups.set(key, []); groupOrder.push(key); }
+      groups.get(key)!.push(r);
+    }
+    const out: FocusRecommendation[] = [];
+    for (let i = 0; out.length < allActions.length; i++) {
+      let addedAny = false;
+      for (const key of groupOrder) {
+        const item = groups.get(key)![i];
+        if (item) { out.push(item); addedAny = true; }
+      }
+      if (!addedAny) break;
+    }
+    return out;
+  }, [allActions]);
   // Long plans (several focus areas) stay readable: first four, then the rest
   // behind a "Show more" — nothing is dropped.
   const [showAllActions, setShowAllActions] = useState(false);
-  const actions = showAllActions ? allActions : allActions.slice(0, 4);
+  const actions = showAllActions ? allActions : previewActions.slice(0, 4);
   const hiddenActionCount = allActions.length - actions.length;
 
   const planTitle = recs.find((r) => r.plan_title)?.plan_title ?? null;
