@@ -178,16 +178,22 @@ function MonthCard({ stats, delta, t, showTags, showCta }: MonthCardProps) {
 
       <h3 className="font-display mt-4 max-w-[23em] text-[22px] leading-snug">{stats.direction}</h3>
 
-      <div className="mt-5 flex items-baseline gap-2.5">
-        <span className="font-display text-[52px] leading-none">{stats.wellbeingScore ?? '—'}</span>
-        {delta !== null && delta !== 0 && (
-          <span className="rounded-full px-2.5 py-1 text-xs font-semibold" style={{ background: 'rgba(255,255,255,0.09)', color: '#bcd9c6' }}>
-            {delta > 0 ? '▲' : '▼'} {delta > 0 ? 'up' : 'down'} from {stats.previousWellbeingScore}
-          </span>
-        )}
+      <div className="mt-6">
+        {/* The number sits on its own line, in a line box tall enough for the
+            serif digits' full descent — stacking the delta/label below (not
+            baseline-aligned beside it) is what keeps a 52px numeral from
+            visually colliding with whatever follows. */}
+        <span className="font-display block text-[52px] leading-[1.15]">{stats.wellbeingScore ?? '—'}</span>
+        <div className="mt-2.5 flex flex-wrap items-center gap-2">
+          <p className="text-[10.5px] font-semibold uppercase tracking-wider" style={{ color: '#a7bcae' }}>{t('progress.monthInReview.wellbeingScore')}</p>
+          {delta !== null && delta !== 0 && (
+            <span className="rounded-full px-2.5 py-1 text-[11px] font-semibold" style={{ background: 'rgba(255,255,255,0.09)', color: '#bcd9c6' }}>
+              {delta > 0 ? '▲' : '▼'} {delta > 0 ? 'up' : 'down'} from {stats.previousWellbeingScore}
+            </span>
+          )}
+        </div>
       </div>
-      <p className="mt-0.5 text-[10.5px] uppercase tracking-wider" style={{ color: '#a7bcae' }}>{t('progress.monthInReview.wellbeingScore')}</p>
-      <p className="mt-1.5 max-w-[22em] text-[10.5px] leading-relaxed" style={{ color: '#8ba598' }}>ⓘ {t('progress.monthInReview.scoreInfo')}</p>
+      <p className="mt-3 max-w-[22em] text-[10.5px] leading-relaxed" style={{ color: '#8ba598' }}>ⓘ {t('progress.monthInReview.scoreInfo')}</p>
 
       <div className="mt-4 border-t" style={{ borderColor: 'rgba(255,255,255,0.14)' }}>
         <StatRow label={t('progress.monthInReview.checkIns')} value={String(stats.checkIns)} />
