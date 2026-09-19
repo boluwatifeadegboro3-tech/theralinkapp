@@ -105,7 +105,6 @@ export default function History() {
       : 'all';
 
   const [filter, setFilter] = useState<Filter>(initialFilter);
-  const [query, setQuery] = useState('');
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
   const [visibleCount, setVisibleCount] = useState(INITIAL_PAGE);
@@ -126,7 +125,7 @@ export default function History() {
     setSearchParams(next, { replace: true });
     setVisibleCount(INITIAL_PAGE);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter, query]);
+  }, [filter]);
 
   useEffect(() => {
     if (!user) return;
@@ -167,18 +166,13 @@ export default function History() {
     setVisibleCount(nextVisible);
   };
 
-  const filtered = useMemo(() => {
-    const byType = filter === 'all' ? rows : rows.filter((r) => categoryFor(r) === filter);
-    const q = query.trim().toLowerCase();
-    if (!q) return byType;
-    return byType.filter((r) =>
-      [r.title, r.reflection_text, r.one_sentence, r.opening_answer, r.opening_question, r.reflection]
-        .some((v) => typeof v === 'string' && v.toLowerCase().includes(q)),
-    );
-  }, [rows, filter, query]);
+  const filtered = useMemo(
+    () => (filter === 'all' ? rows : rows.filter((r) => categoryFor(r) === filter)),
+    [rows, filter],
+  );
 
   const visible = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
-  const grouped = useMemo(() => groupByBucket(visible), [visible]);
+  const grouped = useMemo(() => groupByDay(visible), [visible]);
   // Also offer "load more" when the current filter has run out locally but
   // there may be further-back rows in the database that still match it.
   const hasMore = filtered.length > visibleCount || hasMoreInDb;
@@ -262,27 +256,6 @@ export default function History() {
           </h1>
         </div>
 
-        {/* Search across everything written */}
-        <label style={{ display: 'block', marginBottom: 14 }}>
-          <span className="sr-only">Search your entries</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search what you've written"
-            style={{
-              width: '100%',
-              borderRadius: 999,
-              border: `1px solid ${SOFT_BORDER}`,
-              background: 'hsl(var(--card))',
-              padding: '10px 16px',
-              fontSize: 13.5,
-              color: INK,
-              fontFamily: 'inherit',
-              outline: 'none',
-            }}
-          />
-        </label>
 
         {/* One compact filter control */}
         <div
