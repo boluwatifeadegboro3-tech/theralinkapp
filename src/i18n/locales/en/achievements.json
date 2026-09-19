@@ -10,7 +10,8 @@
     "congratulations": "Congratulations!",
     "youEarned": "You've earned the",
     "badge": "badge",
-    "continue": "Continue"
+    "continue": "Continue",
+    "awesome": "Awesome!"
   },
   "categories": {
     "checkins": "Check-ins",
@@ -45,5 +46,11 @@
     "first_circle": "Join your first peer circle",
     "skill_master": "Practice 10 different skills",
     "first_skill": "Practice your first skill"
+  },
+  "list": {
+    "loading": "Loading achievements...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "No achievements unlocked yet.",
+    "keepGoing": "Keep going to earn your first badge!"
   }
 }

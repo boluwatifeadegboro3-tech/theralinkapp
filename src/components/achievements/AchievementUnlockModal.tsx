@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { AchievementBadge } from './AchievementBadge';
@@ -19,6 +20,7 @@ interface AchievementUnlockModalProps {
 }
 
 export function AchievementUnlockModal({ achievement, onClose }: AchievementUnlockModalProps) {
+  const { t } = useTranslation('achievements');
   // Auto-close after 5 seconds
   useEffect(() => {
     if (achievement) {
@@ -41,7 +43,7 @@ export function AchievementUnlockModal({ achievement, onClose }: AchievementUnlo
               {/* Celebration header */}
               <div className="flex items-center justify-center gap-2 mb-4">
                 <Sparkles className="h-6 w-6 text-primary animate-pulse" />
-                <h2 className="text-xl font-bold text-foreground">Achievement Unlocked!</h2>
+                <h2 className="text-xl font-bold text-foreground">{t('modal.title')}</h2>
                 <Sparkles className="h-6 w-6 text-primary animate-pulse" />
               </div>
 
@@ -92,7 +94,7 @@ export function AchievementUnlockModal({ achievement, onClose }: AchievementUnlo
               </div>
 
               <Button onClick={onClose} variant="hero" className="mt-4">
-                Awesome!
+                {t('modal.awesome')}
               </Button>
             </motion.div>
           )}
