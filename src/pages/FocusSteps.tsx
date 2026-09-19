@@ -1,16 +1,27 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, Pencil } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { useFocusActionPlan, type FocusRecommendation } from '@/hooks/useFocusActionPlan';
+import { useFocusAreas } from '@/hooks/useFocusAreas';
+import { focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
 
 /**
  * The full list of today's steps, grouped under the focus area each one
- * belongs to. Opened from "View more steps" on Today's Focus.
+ * belongs to. Opened from "View more steps" on Today's Focus. What the
+ * person actually selected or wrote is shown first, so the steps below
+ * always read as "for this" rather than floating on their own.
  */
 export default function FocusSteps() {
   const navigate = useNavigate();
   const { data, loading, complete } = useFocusActionPlan();
+  const { ids, customEntries } = useFocusAreas();
+
+  const focusLabels = useMemo(() => {
+    const labels = ids.filter(isKnownExperienceId).map(focusAreaLabel);
+    for (const c of customEntries) if (c) labels.push(c);
+    return Array.from(new Set(labels));
+  }, [ids, customEntries]);
 
   const groups = useMemo(() => {
     const map = new Map<string, FocusRecommendation[]>();
@@ -31,6 +42,29 @@ export default function FocusSteps() {
         <p className="mt-1 text-sm text-muted-foreground">
           Everything on your plan today, grouped under what it's for.
         </p>
+
+        {focusLabels.length > 0 && (
+          <div className="mt-4 rounded-xl border border-primary/20 bg-primary/5 p-3.5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">What you told us</p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {focusLabels.map((label) => (
+                <span
+                  key={label}
+                  className="inline-flex items-center rounded-full border border-primary/25 bg-background px-2.5 py-1 text-[12px] text-foreground"
+                >
+                  {label}
+                </span>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/profile/focus-areas')}
+              className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-medium text-primary underline-offset-4 hover:underline"
+            >
+              <Pencil className="h-3 w-3" /> Change focus areas
+            </button>
+          </div>
+        )}
 
         {loading && data.length === 0 && (
           <p className="mt-8 text-sm text-muted-foreground">Loading your steps…</p>
