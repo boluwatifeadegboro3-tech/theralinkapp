@@ -57,31 +57,38 @@ const DB_FETCH_BATCH = 500;
 const HISTORY_COLUMNS =
   'id, entry_type, title, mood_int, stress_int, reflection_text, feeling_tags, mood_words, body_zones, opening_question, opening_answer, one_sentence, voice_used, time_band, reflection, additional_notes, next_steps, helped_response, created_at, mode';
 
-type Bucket = 'today' | 'yesterday' | 'week' | 'earlier';
-const BUCKET_LABELS: Record<Bucket, string> = {
-  today: 'TODAY',
-  yesterday: 'YESTERDAY',
-  week: 'THIS WEEK',
-  earlier: 'EARLIER',
-};
-
-function bucketFor(d: Date, now: Date): Bucket {
-  const today = new Date(now); today.setHours(0, 0, 0, 0);
-  const dStart = new Date(d); dStart.setHours(0, 0, 0, 0);
-  const diff = (today.getTime() - dStart.getTime()) / 86400000;
-  if (diff <= 0) return 'today';
-  if (diff === 1) return 'yesterday';
-  if (diff < 7) return 'week';
-  return 'earlier';
+function dayKey(d: Date): string {
+  return `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
 }
 
-function groupByBucket(rows: Row[]) {
+/** Today, Yesterday, then the real date — never a vague bucket. */
+function dayLabel(d: Date, now: Date): string {
+  const a = new Date(now); a.setHours(0, 0, 0, 0);
+  const b = new Date(d); b.setHours(0, 0, 0, 0);
+  const diff = Math.round((a.getTime() - b.getTime()) / 86400000);
+  if (diff <= 0) return 'TODAY';
+  if (diff === 1) return 'YESTERDAY';
+  const opts: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long' };
+  if (d.getFullYear() !== now.getFullYear()) opts.year = 'numeric';
+  return d.toLocaleDateString(undefined, opts).toUpperCase();
+}
+
+function groupByDay(rows: Row[]) {
   const now = new Date();
-  const groups: Record<Bucket, Row[]> = { today: [], yesterday: [], week: [], earlier: [] };
-  for (const r of rows) groups[bucketFor(new Date(r.created_at), now)].push(r);
-  return (['today', 'yesterday', 'week', 'earlier'] as Bucket[])
-    .filter((b) => groups[b].length > 0)
-    .map((b) => ({ bucket: b, label: BUCKET_LABELS[b], items: groups[b] }));
+  const order: string[] = [];
+  const map = new Map<string, Row[]>();
+  const sorted = [...rows].sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+  );
+  for (const r of sorted) {
+    const key = dayKey(new Date(r.created_at));
+    if (!map.has(key)) { map.set(key, []); order.push(key); }
+    map.get(key)!.push(r);
+  }
+  return order.map((key) => {
+    const items = map.get(key)!;
+    return { key, label: dayLabel(new Date(items[0].created_at), now), items };
+  });
 }
 
 export default function History() {
@@ -98,7 +105,6 @@ export default function History() {
       : 'all';
 
   const [filter, setFilter] = useState<Filter>(initialFilter);
-  const [query, setQuery] = useState('');
   const [rows, setRows] = useState<Row[]>([]);
   const [loading, setLoading] = useState(true);
   const [visibleCount, setVisibleCount] = useState(INITIAL_PAGE);
@@ -119,7 +125,7 @@ export default function History() {
     setSearchParams(next, { replace: true });
     setVisibleCount(INITIAL_PAGE);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filter, query]);
+  }, [filter]);
 
   useEffect(() => {
     if (!user) return;
@@ -160,18 +166,13 @@ export default function History() {
     setVisibleCount(nextVisible);
   };
 
-  const filtered = useMemo(() => {
-    const byType = filter === 'all' ? rows : rows.filter((r) => categoryFor(r) === filter);
-    const q = query.trim().toLowerCase();
-    if (!q) return byType;
-    return byType.filter((r) =>
-      [r.title, r.reflection_text, r.one_sentence, r.opening_answer, r.opening_question, r.reflection]
-        .some((v) => typeof v === 'string' && v.toLowerCase().includes(q)),
-    );
-  }, [rows, filter, query]);
+  const filtered = useMemo(
+    () => (filter === 'all' ? rows : rows.filter((r) => categoryFor(r) === filter)),
+    [rows, filter],
+  );
 
   const visible = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
-  const grouped = useMemo(() => groupByBucket(visible), [visible]);
+  const grouped = useMemo(() => groupByDay(visible), [visible]);
   // Also offer "load more" when the current filter has run out locally but
   // there may be further-back rows in the database that still match it.
   const hasMore = filtered.length > visibleCount || hasMoreInDb;
@@ -255,27 +256,6 @@ export default function History() {
           </h1>
         </div>
 
-        {/* Search across everything written */}
-        <label style={{ display: 'block', marginBottom: 14 }}>
-          <span className="sr-only">Search your entries</span>
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search what you've written"
-            style={{
-              width: '100%',
-              borderRadius: 999,
-              border: `1px solid ${SOFT_BORDER}`,
-              background: 'hsl(var(--card))',
-              padding: '10px 16px',
-              fontSize: 13.5,
-              color: INK,
-              fontFamily: 'inherit',
-              outline: 'none',
-            }}
-          />
-        </label>
 
         {/* One compact filter control */}
         <div
