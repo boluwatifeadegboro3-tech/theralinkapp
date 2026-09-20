@@ -47,7 +47,7 @@ export default function Reflect() {
         setLoadingQ1(false);
       }
     })();
-  }, [user]);
+  }, [user, t]);
 
   const handleDoneQ1 = async () => {
     if (!a1.trim()) return;

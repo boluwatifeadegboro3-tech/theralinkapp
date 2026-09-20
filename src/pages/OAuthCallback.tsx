@@ -55,7 +55,7 @@ export default function OAuthCallback() {
     return () => {
       cancelled = true
     }
-  }, [provider, searchParams, navigate])
+  }, [provider, searchParams, navigate, t])
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-6">

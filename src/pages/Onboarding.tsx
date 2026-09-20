@@ -123,7 +123,7 @@ export default function Onboarding() {
       setHasTherapist('yes');
     })();
     return () => { cancelled = true; };
-  }, [user]);
+  }, [user, t]);
 
   const toggleGoal = (id: string) => {
     setGoals((prev) => prev.includes(id) ? prev.filter((g) => g !== id) : [...prev, id]);

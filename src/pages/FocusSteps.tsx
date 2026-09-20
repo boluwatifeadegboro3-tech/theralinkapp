@@ -34,7 +34,7 @@ export default function FocusSteps() {
       map.set(key, list);
     }
     return Array.from(map.entries());
-  }, [data]);
+  }, [data, t]);
 
   return (
     <div className="min-h-screen bg-background pb-24">
