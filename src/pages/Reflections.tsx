@@ -1,6 +1,7 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Search, Pencil, BookOpen, Lock, Unlock } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { Button } from '@/components/ui/button';
@@ -42,6 +43,7 @@ const moodEmoji = (mood: number) => {
 
 export default function Reflections() {
   usePageMeta(PAGE_META.reflections);
+  const { t } = useTranslation('dashboard');
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -104,14 +106,14 @@ export default function Reflections() {
       setEntries((prev) =>
         prev.map((e) => (e.id === entry.id ? { ...e, is_shared_with_therapist: !next } : e))
       );
-      toast({ title: 'Could not update sharing', description: error.message, variant: 'destructive' });
+      toast({ title: t('reflectionsPage.couldNotUpdateSharing'), description: error.message, variant: 'destructive' });
       return;
     }
     toast({
-      title: next ? 'Shared with your therapist' : 'Made private',
+      title: next ? t('reflectionsPage.sharedTitle') : t('reflectionsPage.madePrivateTitle'),
       description: next
-        ? 'Your therapist can now see this reflection.'
-        : 'This reflection is private to you again.',
+        ? t('reflectionsPage.sharedDescription')
+        : t('reflectionsPage.madePrivateDescription'),
     });
   };
 
@@ -146,17 +148,17 @@ export default function Reflections() {
 
           <Button size="sm" onClick={() => setWriterOpen(true)} className="gap-1.5">
             <Pencil className="h-3.5 w-3.5" />
-            Write reflection
+            {t('reflectionsPage.writeReflection')}
           </Button>
         </div>
       </header>
 
       <main className="max-w-3xl mx-auto px-4 py-6 pb-24 md:pb-8">
-        <PagePurpose>Longer-form notes to make sense of what you're going through.</PagePurpose>
+        <PagePurpose>{t('reflectionsPage.purpose')}</PagePurpose>
         <div className="mb-6">
-          <h1 className="text-2xl font-semibold mb-1">My Reflections</h1>
+          <h1 className="text-2xl font-semibold mb-1">{t('reflectionsPage.heading')}</h1>
           <p className="text-muted-foreground text-sm">
-            {entries.length} reflection{entries.length !== 1 ? 's' : ''} written
+            {t('reflectionsPage.reflectionCount', { count: entries.length })}
           </p>
         </div>
 
@@ -164,13 +166,13 @@ export default function Reflections() {
           <div className="mb-5 rounded-lg border border-primary/20 bg-primary/5 p-4 flex items-start gap-3">
             <Lock className="h-4 w-4 text-primary mt-0.5 shrink-0" />
             <div className="flex-1 text-sm">
-              <p className="font-medium text-foreground">Your reflections are private by default</p>
+              <p className="font-medium text-foreground">{t('reflectionsPage.privacyDefaultTitle')}</p>
               <p className="text-muted-foreground mt-1">
-                Tap the lock on any entry to share it with your therapist. Locked entries stay only with you.
+                {t('reflectionsPage.privacyDefaultBody')}
               </p>
             </div>
             <Button variant="ghost" size="sm" onClick={dismissPrivacyBanner}>
-              Got it
+              {t('reflectionsPage.gotIt')}
             </Button>
           </div>
         )}
@@ -180,7 +182,7 @@ export default function Reflections() {
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input
-              placeholder="Search reflections..."
+              placeholder={t('reflectionsPage.searchPlaceholder')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-9"
@@ -191,10 +193,10 @@ export default function Reflections() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="7">Last 7 days</SelectItem>
-              <SelectItem value="30">Last 30 days</SelectItem>
-              <SelectItem value="90">Last 90 days</SelectItem>
-              <SelectItem value="all">All time</SelectItem>
+              <SelectItem value="7">{t('reflectionsPage.last7Days')}</SelectItem>
+              <SelectItem value="30">{t('reflectionsPage.last30Days')}</SelectItem>
+              <SelectItem value="90">{t('reflectionsPage.last90Days')}</SelectItem>
+              <SelectItem value="all">{t('reflectionsPage.allTime')}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -216,23 +218,23 @@ export default function Reflections() {
             <BookOpen className="h-12 w-12 text-muted-foreground/40 mx-auto" />
             <div>
               <p className="text-muted-foreground font-medium">
-                {search ? 'Nothing matches that search yet.' : 'Understand what today is trying to tell you.'}
+                {search ? t('reflectionsPage.noMatch') : t('reflectionsPage.emptyHeading')}
               </p>
               <p className="text-muted-foreground text-sm mt-1">
                 {search
-                  ? 'Try a shorter phrase or a different feeling.'
-                  : 'A reflection is a short note to yourself after a check-in \u2014 what you noticed, what shifted.'}
+                  ? t('reflectionsPage.tryShorter')
+                  : t('reflectionsPage.emptyDescription')}
               </p>
             </div>
             {!search && (
               <Button size="sm" onClick={() => setWriterOpen(true)} className="gap-1.5">
                 <Pencil className="h-3.5 w-3.5" />
-                Write your first reflection
+                {t('reflectionsPage.writeFirstReflection')}
               </Button>
             )}
             {search && (
               <Button variant="ghost" size="sm" onClick={() => setSearch('')}>
-                Clear search
+                {t('reflectionsPage.clearSearch')}
               </Button>
             )}
           </div>
@@ -268,24 +270,24 @@ export default function Reflections() {
                       onClick={(e) => { e.stopPropagation(); toggleSharing(entry); }}
                       aria-label={
                         entry.is_shared_with_therapist
-                          ? 'Make private'
-                          : 'Share with therapist'
+                          ? t('reflectionsPage.makePrivate')
+                          : t('reflectionsPage.shareWithTherapist')
                       }
                       title={
                         entry.is_shared_with_therapist
-                          ? 'Shared with therapist. tap to make private'
-                          : 'Private. tap to share with therapist'
+                          ? t('reflectionsPage.sharedTapToMakePrivate')
+                          : t('reflectionsPage.privateTapToShare')
                       }
                     >
                       {entry.is_shared_with_therapist ? (
                         <>
                           <Unlock className="h-3.5 w-3.5 text-primary" />
-                          <span className="text-xs text-primary">Shared</span>
+                          <span className="text-xs text-primary">{t('reflectionsPage.shared')}</span>
                         </>
                       ) : (
                         <>
                           <Lock className="h-3.5 w-3.5 text-muted-foreground" />
-                          <span className="text-xs text-muted-foreground">Private</span>
+                          <span className="text-xs text-muted-foreground">{t('reflectionsPage.private')}</span>
                         </>
                       )}
                     </Button>

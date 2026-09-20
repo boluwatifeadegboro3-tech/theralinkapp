@@ -1,6 +1,7 @@
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -24,6 +25,7 @@ const FOREST = 'hsl(var(--forest))';
 
 export default function JournalNewEntry() {
   usePageMeta(PAGE_META.journal);
+  const { t } = useTranslation('dashboard');
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/history');
@@ -83,7 +85,7 @@ export default function JournalNewEntry() {
     if (!user) return;
     const trimmed = body.trim();
     if (!trimmed) {
-      toast({ title: 'Nothing to save', description: 'Write something first.', variant: 'destructive' });
+      toast({ title: t('journalNewEntryPage.nothingToSave'), description: t('journalNewEntryPage.writeSomethingFirst'), variant: 'destructive' });
       return;
     }
     setSaving(true);
@@ -91,7 +93,7 @@ export default function JournalNewEntry() {
       const finalTitle =
         title.trim() ||
         trimmed.split('\n').find((l) => l.trim())?.trim() ||
-        'Untitled entry';
+        t('journalNewEntryPage.untitledEntry');
 
       // Detect first-ever journal entry for a subtle delight toast.
       const { count: priorCount } = await supabase
@@ -117,11 +119,11 @@ export default function JournalNewEntry() {
       try { window.dispatchEvent(new CustomEvent('theralink:journal-saved')); } catch {}
       rememberFromText({ text: `${finalTitle}\n\n${trimmed}`, source_type: 'journal' });
       triggerIntelligenceUpdate();
-      toast({ title: priorCount && priorCount > 0 ? '✨ Put down. Well done.' : '✨ Nice start.' });
+      toast({ title: priorCount && priorCount > 0 ? t('journalNewEntryPage.putDownWellDone') : t('journalNewEntryPage.niceStart') });
       const returnTo = searchParams.get('returnTo');
       navigate(returnTo || '/history');
     } catch (err: any) {
-      toast({ title: 'Could not save', description: err.message, variant: 'destructive' });
+      toast({ title: t('journalNewEntryPage.couldNotSave'), description: err.message, variant: 'destructive' });
     } finally {
       setSaving(false);
     }
@@ -130,7 +132,7 @@ export default function JournalNewEntry() {
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center" style={{ background: CREAM }}>
-        <div className="animate-pulse" style={{ color: MUTED }}>Opening your journal…</div>
+        <div className="animate-pulse" style={{ color: MUTED }}>{t('journalNewEntryPage.openingJournal')}</div>
       </div>
     );
   }
@@ -177,7 +179,7 @@ export default function JournalNewEntry() {
                 if (returnTo) navigate(returnTo);
                 else goBack();
               }}
-              aria-label="Back"
+              aria-label={t('journalNewEntryPage.backAriaLabel')}
               style={{
                 color: '#6b6558',
                 display: 'inline-flex',
@@ -189,7 +191,7 @@ export default function JournalNewEntry() {
             >
               <ArrowLeft size={18} />
             </button>
-            <span style={{ fontSize: 17, fontWeight: 500, letterSpacing: '-0.01em' }}>New journal entry</span>
+            <span style={{ fontSize: 17, fontWeight: 500, letterSpacing: '-0.01em' }}>{t('journalNewEntryPage.newJournalEntry')}</span>
           </div>
           <button
             type="button"
@@ -207,7 +209,7 @@ export default function JournalNewEntry() {
               fontFamily: 'inherit',
             }}
           >
-            {saving ? 'Saving…' : 'Save'}
+            {saving ? t('journalNewEntryPage.saving') : t('journalNewEntryPage.save')}
           </button>
         </div>
       </header>
@@ -225,7 +227,7 @@ export default function JournalNewEntry() {
           ref={titleRef}
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder="Title (optional)"
+          placeholder={t('journalNewEntryPage.titlePlaceholder')}
           rows={1}
           style={{
             display: 'block',
@@ -262,13 +264,13 @@ export default function JournalNewEntry() {
               padding: '8px 12px',
             }}
           >
-            <span>Picked up where you left off.</span>
+            <span>{t('journalNewEntryPage.pickedUpWhereYouLeftOff')}</span>
             <button
               type="button"
               onClick={() => { draft.discard(); titleDraft.discard(); }}
               style={{ background: 'transparent', border: 'none', color: '#6b6558', cursor: 'pointer', textDecoration: 'underline' }}
             >
-              Discard
+              {t('journalNewEntryPage.discard')}
             </button>
           </div>
         )}
@@ -278,7 +280,7 @@ export default function JournalNewEntry() {
           ref={textRef}
           value={body}
           onChange={(e) => setBody(e.target.value)}
-          placeholder="Write whatever's on your mind…"
+          placeholder={t('journalNewEntryPage.bodyPlaceholder')}
           style={{
             display: 'block',
             width: '100%',

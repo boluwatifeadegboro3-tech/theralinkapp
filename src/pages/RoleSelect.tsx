@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Stethoscope, Heart, ArrowRight } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -10,7 +11,8 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 const ROLE_KEY = 'theralink_role_intent';
 
 export default function RoleSelect() {
-  usePageMeta({ title: 'Welcome to Theralink', description: 'Choose how you want to use Theralink.' });
+  const { t } = useTranslation('auth');
+  usePageMeta({ title: t('roleSelect.pageTitle'), description: t('roleSelect.pageDescription') });
   const { user, profile, loading: authLoading, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const [saving, setSaving] = useState<'therapist' | 'client' | null>(null);
@@ -50,10 +52,10 @@ export default function RoleSelect() {
       <div className="w-full max-w-md mx-auto flex-1 flex flex-col">
         <div className="mb-8 text-center">
           <h1 className="font-display font-light text-3xl md:text-4xl text-foreground tracking-tight leading-tight">
-            I am joining as<em className="text-gold not-italic italic">…</em>
+            {t('roleSelect.heading')}<em className="text-gold not-italic italic">…</em>
           </h1>
           <p className="text-muted-foreground mt-2 text-sm">
-            This shapes the next few questions and your home screen.
+            {t('roleSelect.subheading')}
           </p>
         </div>
 
@@ -70,10 +72,10 @@ export default function RoleSelect() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-display text-xl text-foreground leading-tight">
-                  Therapist
+                  {t('roleSelect.therapist')}
                 </p>
                 <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
-                  I'm a clinician. set up my console and connect with clients.
+                  {t('roleSelect.therapistDescription')}
                 </p>
               </div>
               <ArrowRight className="h-5 w-5 text-muted-foreground shrink-0 mt-1" />
@@ -93,10 +95,10 @@ export default function RoleSelect() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-display text-xl text-foreground leading-tight">
-                  Client
+                  {t('roleSelect.client')}
                 </p>
                 <p className="text-sm text-muted-foreground mt-1 leading-relaxed">
-                  I want to understand how I feel and find support that fits me.
+                  {t('roleSelect.clientDescription')}
                 </p>
               </div>
               <ArrowRight className="h-5 w-5 text-muted-foreground shrink-0 mt-1" />

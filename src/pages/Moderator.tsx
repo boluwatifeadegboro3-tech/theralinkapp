@@ -1,6 +1,7 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -23,6 +24,7 @@ import type {
 } from '@/components/moderator';
 
 export default function Moderator() {
+  const { t } = useTranslation('moderator');
   const [riskFlags, setRiskFlags] = useState<RiskFlag[]>([]);
   const [logs, setLogs] = useState<ModerationLog[]>([]);
   const [circles, setCircles] = useState<CircleWithMembers[]>([]);
@@ -66,8 +68,8 @@ export default function Moderator() {
     if (!error) return;
     console.error(`[moderator] ${what}`, error);
     toast({
-      title: `Could not load ${what}`,
-      description: (error as { message?: string })?.message ?? 'Please try again.',
+      title: t('moderatorPage.couldNotLoad', { what }),
+      description: (error as { message?: string })?.message ?? t('moderatorPage.tryAgain'),
       variant: 'destructive',
     });
   };
@@ -80,7 +82,7 @@ export default function Moderator() {
       .order('created_at', { ascending: false })
       .limit(20);
 
-    reportError('risk flags', flagError);
+    reportError(t('moderatorPage.riskFlagsLoadLabel'), flagError);
     if (flagData) setRiskFlags(flagData);
 
     const { data: logData, error: logError } = await supabase
@@ -89,14 +91,14 @@ export default function Moderator() {
       .order('created_at', { ascending: false })
       .limit(20);
 
-    reportError('moderation logs', logError);
+    reportError(t('moderatorPage.moderationLogsLoadLabel'), logError);
     if (logData) setLogs(logData);
 
     const { data: circleData, error: circleError } = await supabase
       .from('circles_public')
       .select('id, title, topic, circle_label');
 
-    reportError('circles', circleError);
+    reportError(t('moderatorPage.circlesLoadLabel'), circleError);
 
 
     if (circleData) {
@@ -148,9 +150,9 @@ export default function Moderator() {
       setRiskFlags(prev => prev.filter(f => f.id !== flagId));
       setResolvingFlagId(null);
       setResolveNotes('');
-      toast({ title: 'Flag resolved', description: 'The risk flag has been marked as resolved.' });
+      toast({ title: t('moderatorPage.flagResolved'), description: t('moderatorPage.flagResolvedDescription') });
     } catch (error: any) {
-      toast({ title: 'Error', description: error.message || 'Failed to resolve flag.', variant: 'destructive' });
+      toast({ title: t('moderatorPage.genericError'), description: error.message || t('moderatorPage.failedToResolveFlag'), variant: 'destructive' });
     } finally {
       setLoading(false);
     }
@@ -166,9 +168,9 @@ export default function Moderator() {
 
       setAddingStrikeUserId(null);
       await fetchData();
-      toast({ title: 'Strike added', description: `User now has ${newCount} strike(s).` });
+      toast({ title: t('moderatorPage.strikeAdded'), description: t('moderatorPage.strikeCount', { count: newCount }) });
     } catch (error: any) {
-      toast({ title: 'Error', description: error.message || 'Failed to add strike.', variant: 'destructive' });
+      toast({ title: t('moderatorPage.genericError'), description: error.message || t('moderatorPage.failedToAddStrike'), variant: 'destructive' });
     } finally {
       setLoading(false);
     }
@@ -186,7 +188,7 @@ export default function Moderator() {
 
       if (existing) {
         if (existing.status === 'observer') {
-          toast({ title: 'Already observing', description: 'You are already an observer in this circle.' });
+          toast({ title: t('moderatorPage.alreadyObserving'), description: t('moderatorPage.alreadyObservingDescription') });
           setJoiningCircleId(null);
           return;
         }
@@ -202,9 +204,9 @@ export default function Moderator() {
       }
 
       await fetchData();
-      toast({ title: 'Joined as observer', description: "You can now access this circle's meeting link." });
+      toast({ title: t('moderatorPage.joinedAsObserver'), description: t('moderatorPage.joinedAsObserverDescription') });
     } catch (error: any) {
-      toast({ title: 'Error', description: error.message || 'Failed to join as observer.', variant: 'destructive' });
+      toast({ title: t('moderatorPage.genericError'), description: error.message || t('moderatorPage.failedToJoinObserver'), variant: 'destructive' });
     } finally {
       setJoiningCircleId(null);
     }
@@ -222,9 +224,9 @@ export default function Moderator() {
 
       if (error) throw error;
       await fetchData();
-      toast({ title: 'Left circle', description: 'You are no longer observing this circle.' });
+      toast({ title: t('moderatorPage.leftCircle'), description: t('moderatorPage.leftCircleDescription') });
     } catch (error: any) {
-      toast({ title: 'Error', description: error.message || 'Failed to leave circle.', variant: 'destructive' });
+      toast({ title: t('moderatorPage.genericError'), description: error.message || t('moderatorPage.failedToLeaveCircle'), variant: 'destructive' });
     } finally {
       setLeavingCircleId(null);
     }
@@ -235,7 +237,7 @@ export default function Moderator() {
     if (data) {
       window.open(data, '_blank');
     } else {
-      toast({ title: 'No meeting link', description: 'Meeting link is not available for this circle.', variant: 'destructive' });
+      toast({ title: t('moderatorPage.noMeetingLink'), description: t('moderatorPage.noMeetingLinkDescription'), variant: 'destructive' });
     }
   };
 
@@ -254,8 +256,8 @@ export default function Moderator() {
       <main className="flex-1 w-full px-4 py-8 pb-24 md:pb-8">
         <div className="max-w-4xl mx-auto xl:max-w-6xl">
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-foreground mb-1">Moderator Console</h1>
-            <p className="text-muted-foreground">Manage circles, review flags, and keep the community safe.</p>
+            <h1 className="text-2xl font-bold text-foreground mb-1">{t('moderatorPage.heading')}</h1>
+            <p className="text-muted-foreground">{t('moderatorPage.description')}</p>
           </div>
 
           <ModeratorStatsGrid stats={stats} />
@@ -264,12 +266,12 @@ export default function Moderator() {
             <div className="overflow-x-auto -mx-4 px-4 pb-2">
               <TabsList className="inline-flex w-max min-w-full sm:w-auto sm:grid sm:grid-cols-4 gap-0.5">
                 <TabsTrigger value="flags" className="text-xs sm:text-sm px-2 sm:px-3">
-                  <span className="hidden sm:inline">Risk Flags</span>
-                  <span className="sm:hidden">Flags</span>
+                  <span className="hidden sm:inline">{t('moderatorPage.flagsFull')}</span>
+                  <span className="sm:hidden">{t('moderatorPage.flagsShort')}</span>
                 </TabsTrigger>
-                <TabsTrigger value="circles" className="text-xs sm:text-sm px-2 sm:px-3">Circles</TabsTrigger>
-                <TabsTrigger value="strikes" className="text-xs sm:text-sm px-2 sm:px-3">Strikes</TabsTrigger>
-                <TabsTrigger value="logs" className="text-xs sm:text-sm px-2 sm:px-3">Logs</TabsTrigger>
+                <TabsTrigger value="circles" className="text-xs sm:text-sm px-2 sm:px-3">{t('moderatorPage.circles')}</TabsTrigger>
+                <TabsTrigger value="strikes" className="text-xs sm:text-sm px-2 sm:px-3">{t('moderatorPage.strikes')}</TabsTrigger>
+                <TabsTrigger value="logs" className="text-xs sm:text-sm px-2 sm:px-3">{t('moderatorPage.logs')}</TabsTrigger>
               </TabsList>
             </div>
 

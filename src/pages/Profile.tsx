@@ -182,19 +182,19 @@ export default function Profile() {
     if ((profile.nickname || '') === nickname) return;
     const sanitized = nickname.trim().slice(0, 50) || null;
     if (sanitized && !/^[\p{L}\p{N}\s\-_]+$/u.test(sanitized)) return;
-    const t = setTimeout(async () => {
+    const timeoutId = setTimeout(async () => {
       const { error } = await supabase
         .from('profiles')
         .update({ nickname: sanitized } as any)
         .eq('id', user.id);
       if (error) {
-        toast({ title: 'Could not save nickname', description: error.message, variant: 'destructive' });
+        toast({ title: t('settings:profilePage.couldNotSaveNickname'), description: error.message, variant: 'destructive' });
       } else {
         refreshProfile();
       }
     }, 600);
-    return () => clearTimeout(t);
-  }, [nickname, user, profile, toast, refreshProfile]);
+    return () => clearTimeout(timeoutId);
+  }, [nickname, user, profile, toast, refreshProfile, t]);
 
   // Autosave country/timezone — like nickname, there is no Save button on
   // this page for client settings; these previously only ever wrote via the
@@ -205,19 +205,19 @@ export default function Profile() {
     const profileCountry = profile.country || '';
     const profileTimezone = profile.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone;
     if (profileCountry === country && profileTimezone === timezone) return;
-    const t = setTimeout(async () => {
+    const timeoutId = setTimeout(async () => {
       const { error } = await supabase
         .from('profiles')
         .update({ country, timezone })
         .eq('id', user.id);
       if (error) {
-        toast({ title: 'Could not save location', description: error.message, variant: 'destructive' });
+        toast({ title: t('settings:profilePage.couldNotSaveLocation'), description: error.message, variant: 'destructive' });
       } else {
         refreshProfile();
       }
     }, 600);
-    return () => clearTimeout(t);
-  }, [country, timezone, user, profile, toast, refreshProfile]);
+    return () => clearTimeout(timeoutId);
+  }, [country, timezone, user, profile, toast, refreshProfile, t]);
 
   useEffect(() => {
     const fetchPreferences = async () => {
@@ -263,7 +263,7 @@ export default function Profile() {
       .upsert(patch as any, { onConflict: 'user_id' })
       .then(({ error }) => {
         if (error) {
-          toast({ title: 'Could not save', description: error.message, variant: 'destructive' });
+          toast({ title: t('settings:profilePage.couldNotSave'), description: error.message, variant: 'destructive' });
         }
       });
   };
@@ -275,8 +275,8 @@ export default function Profile() {
     
     if (sanitizedNickname && !/^[\p{L}\p{N}\s\-_]+$/u.test(sanitizedNickname)) {
       toast({
-        title: 'Invalid nickname',
-        description: 'Nickname can only contain letters, numbers, spaces, hyphens, and underscores.',
+        title: t('settings:profilePage.invalidNickname'),
+        description: t('settings:profilePage.invalidNicknameDescription'),
         variant: 'destructive',
       });
       return;
@@ -313,13 +313,13 @@ export default function Profile() {
       setHasChanges(false);
       
       toast({
-        title: 'Settings saved',
-        description: 'Your changes have been saved.',
+        title: t('settings:profilePage.settingsSaved'),
+        description: t('settings:profilePage.settingsSavedDescription'),
       });
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Something went wrong.',
+        title: t('settings:profilePage.genericError'),
+        description: error.message || t('settings:profilePage.genericErrorDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -371,10 +371,10 @@ export default function Profile() {
         <div className="w-full max-w-3xl mx-auto lg:max-w-none lg:mx-0 space-y-6">
           <div>
             <h1 className="font-display font-light text-3xl md:text-4xl text-foreground leading-tight tracking-tight mb-1">
-              {isSettingsPage ? t('settings:title') : 'Profile'}
+              {isSettingsPage ? t('settings:title') : t('settings:profilePage.title')}
             </h1>
             <p className="font-sans text-muted-foreground">
-              {isSettingsPage ? t('settings:profile.description', 'Manage your account and preferences.') : 'Your Theralink identity and progress.'}
+              {isSettingsPage ? t('settings:profile.description', 'Manage your account and preferences.') : t('settings:profilePage.description')}
             </p>
           </div>
 
@@ -387,11 +387,11 @@ export default function Profile() {
                 onClick={() => window.location.assign('/profile/focus-areas')}
                 className="w-full text-left rounded-xl border border-border bg-card p-4 hover:border-primary/50 transition-colors"
               >
-                <div className="font-display italic text-lg text-foreground">Focus Areas</div>
+                <div className="font-display italic text-lg text-foreground">{t('settings:profilePage.focusAreas')}</div>
                 <div className="text-sm text-muted-foreground mt-1">
                   {focusAreaCount > 0
-                    ? `${focusAreaCount} selected. Tap to update.`
-                    : "Tell Theralink what you're carrying right now."}
+                    ? t('settings:profilePage.focusAreasSelected', { count: focusAreaCount })
+                    : t('settings:profilePage.focusAreasEmpty')}
                 </div>
               </button>
             )}
@@ -414,9 +414,9 @@ export default function Profile() {
                 className="w-full text-left rounded-xl border border-border bg-card p-4 hover:border-primary/50 transition-colors flex items-center justify-between"
               >
                 <div>
-                  <div className="font-display italic text-lg text-foreground">Settings</div>
+                  <div className="font-display italic text-lg text-foreground">{t('settings:profilePage.settingsLinkTitle')}</div>
                   <div className="text-sm text-muted-foreground mt-1">
-                    Preferences, notifications, privacy, security and more.
+                    {t('settings:profilePage.settingsLinkDescription')}
                   </div>
                 </div>
                 <span className="text-muted-foreground">→</span>
@@ -456,7 +456,7 @@ export default function Profile() {
 
                 {/* Connect to a therapist. collapsible */}
                 <CollapsibleSection
-                  title="Connect to a therapist"
+                  title={t('settings:profilePage.connectTherapist')}
                   icon={<span className="h-5 w-5 text-primary">🤝</span>}
                 >
                   <ConnectTherapistCard />
@@ -465,7 +465,7 @@ export default function Profile() {
                 {/* How Thera speaks to you. collapsible */}
                 <div id="tone" style={{ scrollMarginTop: '80px' }}>
                   <CollapsibleSection
-                    title="How Thera speaks to you"
+                    title={t('settings:profilePage.theraTone')}
                     icon={<span className="h-5 w-5 text-primary">💬</span>}
                     defaultOpen={typeof window !== 'undefined' && window.location.hash === '#tone'}
                   >
@@ -648,7 +648,7 @@ export default function Profile() {
                 to="/founder"
                 className="text-xs text-muted-foreground/50 hover:text-muted-foreground transition-colors"
               >
-                Founder view →
+                {t('settings:profilePage.founderView')}
               </Link>
             </div>
           )}

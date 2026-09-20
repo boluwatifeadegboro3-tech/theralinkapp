@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowRight, Layers } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -13,9 +14,10 @@ import { supabase } from '@/integrations/supabase/client';
  * right reads are offered; otherwise browse the programmes.
  */
 export default function Library() {
+  const { t } = useTranslation('tracks');
   usePageMeta({
-    title: 'Library · Theralink',
-    description: 'On-demand reads and longer programs. No course pressure. Tap what helps right now.',
+    title: t('libraryPage.pageTitle'),
+    description: t('libraryPage.pageDescription'),
   });
   const navigate = useNavigate();
   const [tracks, setTracks] = useState<{ id: string; name: string; description: string | null }[]>([]);
@@ -33,8 +35,8 @@ export default function Library() {
       <DesktopShell className="flex flex-col flex-1">
       <header className="sticky top-0 z-20 bg-background/80 backdrop-blur border-b border-border/50">
         <div className="container mx-auto px-4 h-14 flex items-center gap-3">
-          <SmartBackButton label="" size="icon" ariaLabel="Back" className="h-9 w-9 text-muted-foreground" />
-          <h1 className="font-display text-lg">Library</h1>
+          <SmartBackButton label="" size="icon" ariaLabel={t('libraryPage.backAriaLabel')} className="h-9 w-9 text-muted-foreground" />
+          <h1 className="font-display text-lg">{t('libraryPage.heading')}</h1>
         </div>
       </header>
 
@@ -42,7 +44,7 @@ export default function Library() {
         <TrackFinder tracks={tracks} onSelect={(trackId) => navigate(`/tracks?trackId=${trackId}`)} />
 
         <p className="text-sm text-muted-foreground leading-relaxed">
-          A place to return to, not a syllabus. Nothing here needs to be finished. Tap what helps right now.
+          {t('libraryPage.description')}
         </p>
 
         <button
@@ -55,10 +57,9 @@ export default function Library() {
               <Layers className="h-5 w-5" />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="font-display text-lg text-foreground">Programs</p>
+              <p className="font-display text-lg text-foreground">{t('libraryPage.programsTitle')}</p>
               <p className="text-sm text-muted-foreground mt-1 leading-snug">
-                Longer arcs through anxiety, low mood, emotional regulation, and more.
-                Read in any order. No streak to lose.
+                {t('libraryPage.programsDescription')}
               </p>
             </div>
             <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0 mt-1" />
@@ -66,7 +67,7 @@ export default function Library() {
         </button>
 
         <p className="text-xs text-muted-foreground text-center pt-2">
-          You're allowed to skip today.
+          {t('libraryPage.footer')}
         </p>
       </main>
       </DesktopShell>

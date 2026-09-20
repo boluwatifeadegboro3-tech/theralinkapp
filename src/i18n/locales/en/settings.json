@@ -16,6 +16,27 @@
       "circles": "Circles"
     }
   },
+  "profilePage": {
+    "title": "Profile",
+    "description": "Your Theralink identity and progress.",
+    "focusAreas": "Focus Areas",
+    "focusAreasSelected": "{{count}} selected. Tap to update.",
+    "focusAreasEmpty": "Tell Theralink what you're carrying right now.",
+    "settingsLinkTitle": "Settings",
+    "settingsLinkDescription": "Preferences, notifications, privacy, security and more.",
+    "connectTherapist": "Connect to a therapist",
+    "theraTone": "How Thera speaks to you",
+    "founderView": "Founder view →",
+    "couldNotSaveNickname": "Could not save nickname",
+    "couldNotSaveLocation": "Could not save location",
+    "couldNotSave": "Could not save",
+    "invalidNickname": "Invalid nickname",
+    "invalidNicknameDescription": "Nickname can only contain letters, numbers, spaces, hyphens, and underscores.",
+    "settingsSaved": "Settings saved",
+    "settingsSavedDescription": "Your changes have been saved.",
+    "genericError": "Error",
+    "genericErrorDescription": "Something went wrong."
+  },
   "subscription": {
     "title": "Subscription",
     "description": "Manage your Theralink subscription"
@@ -37,6 +58,13 @@
     "circleReminders": "Circle session reminders",
     "weeklySummary": "Weekly progress summary",
     "milestones": "Achievement notifications"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "Notification settings · Theralink",
+    "pageDescription": "Manage your notification preferences.",
+    "heading": "Notification settings",
+    "subheading": "Control the reminders, nudges, and emails Theralink sends you.",
+    "couldNotSave": "Could not save"
   },
   "appearance": {
     "title": "Appearance",

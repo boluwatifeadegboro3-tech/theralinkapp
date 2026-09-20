@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ChevronDown, Sparkles } from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
@@ -21,6 +22,7 @@ const BG = 'hsl(var(--cream))';
 const CARD = { background: 'hsl(var(--card))', border: '1px solid hsl(var(--card-border))' };
 
 function InsightCard({ insight }: { insight: Insight }) {
+  const { t } = useTranslation('dashboard');
   const [open, setOpen] = useState(false);
   return (
     <div className="rounded-2xl p-4" style={CARD}>
@@ -39,7 +41,7 @@ function InsightCard({ insight }: { insight: Insight }) {
         {insight.body}
       </p>
       <p className="text-[12px] mt-2" style={{ color: MUTED }}>
-        Based on {insight.basedOn} check-in{insight.basedOn === 1 ? '' : 's'}
+        {t('insightsPage.basedOn', { count: insight.basedOn })}
       </p>
       <button
         type="button"
@@ -48,7 +50,7 @@ function InsightCard({ insight }: { insight: Insight }) {
         className="mt-2 flex items-center gap-1 text-[12.5px] font-medium"
         style={{ color: 'var(--positive-fg)' }}
       >
-        How we know
+        {t('insightsPage.howWeKnow')}
         <ChevronDown
           className="h-3.5 w-3.5 transition-transform"
           style={{ transform: open ? 'rotate(180deg)' : 'none' }}
@@ -68,9 +70,10 @@ function InsightCard({ insight }: { insight: Insight }) {
  * "how am I changing", this page answers "what can I see".
  */
 export default function Insights() {
+  const { t } = useTranslation('dashboard');
   usePageMeta({
-    title: 'Your Insights | Theralink',
-    description: 'Patterns Theralink has noticed in your own check-ins.',
+    title: t('insightsPage.pageTitle'),
+    description: t('insightsPage.pageDescription'),
   });
 
   const { data, isLoading } = usePersonalInsights();
@@ -80,7 +83,7 @@ export default function Insights() {
       className="min-h-screen pb-28 md:pb-0"
       style={{ background: BG, color: INK, fontFamily: "'Outfit', sans-serif" }}
     >
-      <PageHeader title="Your insights" />
+      <PageHeader title={t('insightsPage.heading')} />
 
       <DesktopShell><main className="w-full px-4 py-6">
         <div className="w-full max-w-2xl mx-auto lg:mx-0 space-y-5">
@@ -88,12 +91,11 @@ export default function Insights() {
             <div className="flex items-center gap-2">
               <Sparkles className="h-4 w-4" style={{ color: 'var(--positive-fg)' }} />
               <p className="text-[11px] font-semibold uppercase tracking-wider" style={{ color: MUTED }}>
-                What we can see
+                {t('insightsPage.whatWeCanSee')}
               </p>
             </div>
             <p className="text-[13.5px] leading-relaxed mt-2" style={{ color: INK_SOFT }}>
-              Everything here comes from your own check-ins. Nothing is guessed, and we never draw
-              medical conclusions — these are patterns, not diagnoses.
+              {t('insightsPage.intro')}
             </p>
           </div>
 
@@ -108,34 +110,31 @@ export default function Insights() {
           ) : data.stage === 'none' ? (
             <div className="rounded-2xl p-6 text-center" style={CARD}>
               <p className="text-[15px] font-semibold" style={{ color: INK }}>
-                Not enough to go on yet
+                {t('insightsPage.notEnoughYet')}
               </p>
               <p className="text-[13.5px] leading-relaxed mt-2" style={{ color: INK_SOFT }}>
-                You have {data.checkInCount} check-in{data.checkInCount === 1 ? '' : 's'} so far. After a
-                few more, we can start describing what we see — and after a couple of weeks, real patterns.
+                {t('insightsPage.notEnoughDescription', { count: data.checkInCount })}
               </p>
               <Link
                 to="/check-in"
                 className="inline-block mt-4 rounded-full px-5 py-2.5 text-[13.5px] font-semibold"
                 style={{ background: 'var(--positive-fg)', color: '#fff' }}
               >
-                Check in now
+                {t('insightsPage.checkInNow')}
               </Link>
             </div>
           ) : data.insights.length === 0 ? (
             <div className="rounded-2xl p-6" style={CARD}>
-              <p className="text-[15px] font-semibold" style={{ color: INK }}>Nothing new to report</p>
+              <p className="text-[15px] font-semibold" style={{ color: INK }}>{t('insightsPage.nothingNewTitle')}</p>
               <p className="text-[13.5px] leading-relaxed mt-2" style={{ color: INK_SOFT }}>
-                Nothing stood out this time, and that is a fine result. We would rather say nothing than
-                make something up.
+                {t('insightsPage.nothingNewDescription')}
               </p>
             </div>
           ) : (
             <>
               {data.stage === 'simple' && (
                 <p className="text-[12.5px]" style={{ color: MUTED }}>
-                  Early days — these are simple descriptions rather than patterns. Patterns start showing
-                  after about seven check-ins.
+                  {t('insightsPage.earlyDays')}
                 </p>
               )}
               {GROUP_ORDER.map((group) => {
@@ -162,7 +161,7 @@ export default function Insights() {
                 className="block rounded-2xl p-4 text-center text-[13.5px] font-medium"
                 style={{ ...CARD, color: 'var(--positive-fg)' }}
               >
-                See how you are changing over time
+                {t('insightsPage.seeChanges')}
               </Link>
             </>
           )}

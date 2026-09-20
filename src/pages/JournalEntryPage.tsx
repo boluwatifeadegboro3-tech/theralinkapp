@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { ArrowLeft, Check, Moon, Trash2 } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -50,6 +52,7 @@ const FOREST = 'hsl(var(--forest))';
 
 export default function JournalEntryPage() {
   usePageMeta(PAGE_META.journal);
+  const { t } = useTranslation('dashboard');
   const { id } = useParams<{ id: string }>();
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -89,10 +92,10 @@ export default function JournalEntryPage() {
     if (!entry) return;
     const { error } = await supabase.from('check_ins').delete().eq('id', entry.id).eq('user_id', user?.id ?? '');
     if (error) {
-      toast({ title: 'Could not delete', description: error.message, variant: 'destructive' });
+      toast({ title: t('journalEntryPage.couldNotDelete'), description: error.message, variant: 'destructive' });
       return;
     }
-    toast({ title: 'Entry deleted' });
+    toast({ title: t('journalEntryPage.entryDeleted') });
     // Register this screen as gone so back skips over it.
     markRouteGone(window.location.pathname);
     navigate('/journal', { replace: true });
@@ -103,15 +106,15 @@ export default function JournalEntryPage() {
       <DesktopShell>
       <header className="sticky top-0 z-20 border-b border-border bg-background/95 px-4 py-3 backdrop-blur">
         <div className="mx-auto flex max-w-2xl items-center justify-between">
-          <button type="button" onClick={() => goBack()} aria-label="Back to History" className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-            <ArrowLeft className="h-4 w-4" /> History
+          <button type="button" onClick={() => goBack()} aria-label={t('journalEntryPage.backToHistory')} className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+            <ArrowLeft className="h-4 w-4" /> {t('journalEntryPage.backToHistory')}
           </button>
           {entry && (
             <AlertDialog>
-              <AlertDialogTrigger asChild><button type="button" aria-label="Delete entry" className="p-2 text-muted-foreground"><Trash2 className="h-4 w-4" /></button></AlertDialogTrigger>
+              <AlertDialogTrigger asChild><button type="button" aria-label={t('journalEntryPage.deleteEntryAriaLabel')} className="p-2 text-muted-foreground"><Trash2 className="h-4 w-4" /></button></AlertDialogTrigger>
               <AlertDialogContent>
-                <AlertDialogHeader><AlertDialogTitle>Delete this entry?</AlertDialogTitle><AlertDialogDescription>This cannot be undone.</AlertDialogDescription></AlertDialogHeader>
-                <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={remove}>Delete</AlertDialogAction></AlertDialogFooter>
+                <AlertDialogHeader><AlertDialogTitle>{t('journalEntryPage.deleteThisEntry')}</AlertDialogTitle><AlertDialogDescription>{t('journalEntryPage.cannotBeUndone')}</AlertDialogDescription></AlertDialogHeader>
+                <AlertDialogFooter><AlertDialogCancel>{t('journalEntryPage.cancel')}</AlertDialogCancel><AlertDialogAction onClick={remove}>{t('journalEntryPage.delete')}</AlertDialogAction></AlertDialogFooter>
               </AlertDialogContent>
             </AlertDialog>
           )}
@@ -119,16 +122,16 @@ export default function JournalEntryPage() {
       </header>
 
       <main className="mx-auto max-w-2xl px-5 py-8">
-        {loading ? <p className="text-sm text-muted-foreground">Opening…</p> : !entry ? <p className="text-sm text-muted-foreground">This entry is no longer here.</p> : (
+        {loading ? <p className="text-sm text-muted-foreground">{t('journalEntryPage.opening')}</p> : !entry ? <p className="text-sm text-muted-foreground">{t('journalEntryPage.entryGone')}</p> : (
           <>
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>{HISTORY_KIND_LABEL[kind]}</p>
               <p className="mt-1 text-sm text-muted-foreground">{date} <span aria-hidden="true">·</span> {time}</p>
             </div>
-            {kind === 'journal' && <JournalReader entry={entry} body={body} tags={tags} />}
-            {kind === 'check_in' && <CheckInReader entry={entry} turns={turns} tags={tags} />}
-            {kind === 'evening_ritual' && <RitualReader entry={entry} />}
-            {kind === 'reflection' && <ReflectionReader entry={entry} body={body} />}
+            {kind === 'journal' && <JournalReader entry={entry} body={body} tags={tags} t={t} />}
+            {kind === 'check_in' && <CheckInReader entry={entry} turns={turns} tags={tags} t={t} />}
+            {kind === 'evening_ritual' && <RitualReader entry={entry} t={t} />}
+            {kind === 'reflection' && <ReflectionReader entry={entry} body={body} t={t} />}
           </>
         )}
       </main>
@@ -138,10 +141,10 @@ export default function JournalEntryPage() {
   );
 }
 
-function JournalReader({ entry, body, tags }: { entry: Entry; body: string; tags: string[] }) {
+function JournalReader({ entry, body, tags, t }: { entry: Entry; body: string; tags: string[]; t: TFunction }) {
   return <article className="mt-4">
-    <h1 className="font-display text-3xl">{entry.title?.trim() || 'Journal entry'}</h1>
-    <p className="mt-8 whitespace-pre-wrap text-[17px] leading-8">{body || 'Nothing was written on this entry.'}</p>
+    <h1 className="font-display text-3xl">{entry.title?.trim() || t('journalEntryPage.journalEntryDefaultTitle')}</h1>
+    <p className="mt-8 whitespace-pre-wrap text-[17px] leading-8">{body || t('journalEntryPage.nothingWritten')}</p>
     {tags.length > 0 && <div className="mt-8 flex flex-wrap gap-2 border-t border-border pt-5">{tags.map((tag) => <span key={tag} className="rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground">{tag}</span>)}</div>}
   </article>;
 }
@@ -163,9 +166,11 @@ function useCheckInCompletions(checkInId: string) {
 }
 
 /** Words that make a 1-10 number readable without inventing a score. */
-function scaleWord(value: number, kind: 'mood' | 'stress'): string {
-  if (kind === 'mood') return value <= 3 ? 'low' : value <= 6 ? 'mixed' : 'steady';
-  return value <= 3 ? 'low' : value <= 6 ? 'noticeable' : 'high';
+function scaleWord(value: number, kind: 'mood' | 'stress', t: TFunction): string {
+  if (kind === 'mood') {
+    return value <= 3 ? t('journalEntryPage.moodLow') : value <= 6 ? t('journalEntryPage.moodMixed') : t('journalEntryPage.moodSteady');
+  }
+  return value <= 3 ? t('journalEntryPage.stressLow') : value <= 6 ? t('journalEntryPage.stressNoticeable') : t('journalEntryPage.stressHigh');
 }
 
 /** The same question asked twice in one check-in reads once, with both answers. */
@@ -179,37 +184,42 @@ function mergeTurns(turns: Turn[]): { question: string; answers: string[] }[] {
   return out;
 }
 
-function CheckInReader({ entry, turns, tags }: { entry: Entry; turns: Turn[]; tags: string[] }) {
+function CheckInReader({ entry, turns, tags, t }: { entry: Entry; turns: Turn[]; tags: string[]; t: TFunction }) {
   const steps = entry.next_steps?.steps ?? [];
   const completions = useCheckInCompletions(entry.id);
   const merged = mergeTurns(turns);
+  const helpedLabel = entry.helped_response === 'yes'
+    ? t('journalEntryPage.helpfulOutcome')
+    : entry.helped_response === 'no'
+      ? t('journalEntryPage.notDifferentOutcome')
+      : t('journalEntryPage.aLittleHelpfulOutcome');
   return <article className="mt-4 space-y-9">
-    <div><h1 className="font-display text-3xl">Your check-in</h1><p className="mt-2 text-sm text-muted-foreground">The conversation as it happened.</p></div>
+    <div><h1 className="font-display text-3xl">{t('journalEntryPage.yourCheckIn')}</h1><p className="mt-2 text-sm text-muted-foreground">{t('journalEntryPage.conversationAsItHappened')}</p></div>
     {merged.length > 0 ? <section className="space-y-7" aria-label="Check-in conversation">{merged.map((item, index) => <div key={`${index}-${item.question}`}>
       <p className="text-[19px] font-semibold leading-7 tracking-[-0.01em]" style={{ color: FOREST }}>{item.question}</p>
       {item.answers.map((answer, ai) => <p key={ai} className="mt-2 whitespace-pre-wrap pl-3 text-[16px] leading-7 text-foreground/85" style={{ borderLeft: `2px solid ${BORDER}` }}>{answer}</p>)}
-    </div>)}</section> : <p className="whitespace-pre-wrap text-[16px] leading-7">{entry.free_text || entry.reflection_text || 'No conversation was saved for this older check-in.'}</p>}
-    {entry.reflection && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>What I heard</p><p className="mt-3 font-display text-xl italic leading-8">{cleanAiText(entry.reflection)}</p></section>}
+    </div>)}</section> : <p className="whitespace-pre-wrap text-[16px] leading-7">{entry.free_text || entry.reflection_text || t('journalEntryPage.noConversationSaved')}</p>}
+    {entry.reflection && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>{t('journalEntryPage.whatIHeard')}</p><p className="mt-3 font-display text-xl italic leading-8">{cleanAiText(entry.reflection)}</p></section>}
     {(tags.length > 0 || entry.mood_int != null || entry.stress_int != null) && <section className="border-t border-border pt-6">
-      <p className="text-[13px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>How it felt</p>
+      <p className="text-[13px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>{t('journalEntryPage.howItFelt')}</p>
       <div className="mt-3 space-y-2">
-        {entry.mood_int != null && <p className="text-[16px] leading-7"><span className="font-semibold">Mood</span> · {scaleWord(entry.mood_int, 'mood')} <span className="text-muted-foreground">({entry.mood_int} out of 10)</span></p>}
-        {entry.stress_int != null && <p className="text-[16px] leading-7"><span className="font-semibold">Stress</span> · {scaleWord(entry.stress_int, 'stress')} <span className="text-muted-foreground">({entry.stress_int} out of 10)</span></p>}
+        {entry.mood_int != null && <p className="text-[16px] leading-7"><span className="font-semibold">{t('journalEntryPage.mood')}</span> · {scaleWord(entry.mood_int, 'mood', t)} <span className="text-muted-foreground">({entry.mood_int} {t('journalEntryPage.outOf10')})</span></p>}
+        {entry.stress_int != null && <p className="text-[16px] leading-7"><span className="font-semibold">{t('journalEntryPage.stress')}</span> · {scaleWord(entry.stress_int, 'stress', t)} <span className="text-muted-foreground">({entry.stress_int} {t('journalEntryPage.outOf10')})</span></p>}
       </div>
       {tags.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{tags.map((tag) => <span key={tag} className="rounded-full bg-muted px-3 py-1 text-xs font-medium">{tag}</span>)}</div>}
     </section>}
-    {steps.length > 0 && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">What was suggested</p><div className="mt-3 divide-y divide-border">{steps.map((step) => <div key={step.id} className="py-3"><p className="font-medium">{step.title}</p><p className="mt-1 text-sm text-muted-foreground">{step.detail}</p></div>)}</div>{entry.helped_response && <p className="mt-3 text-sm" style={{ color: MUTED }}>You marked this as {entry.helped_response === 'yes' ? 'helpful' : entry.helped_response === 'no' ? 'not different' : 'a little helpful'}.</p>}</section>}
-    {completions.length > 0 && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">What you did</p><div className="mt-3 divide-y divide-border">{completions.map((item) => <div key={item.id} className="py-3"><p className="font-medium">{item.action_title}</p><p className="mt-1 text-sm text-muted-foreground">{item.found_helpful === true ? 'You said this helped.' : item.found_helpful === false ? 'You said this did not change much.' : 'Completed.'}{item.response_text ? ` “${item.response_text}”` : ''}</p></div>)}</div></section>}
+    {steps.length > 0 && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t('journalEntryPage.whatWasSuggested')}</p><div className="mt-3 divide-y divide-border">{steps.map((step) => <div key={step.id} className="py-3"><p className="font-medium">{step.title}</p><p className="mt-1 text-sm text-muted-foreground">{step.detail}</p></div>)}</div>{entry.helped_response && <p className="mt-3 text-sm" style={{ color: MUTED }}>{t('journalEntryPage.markedHelpful', { outcome: helpedLabel })}</p>}</section>}
+    {completions.length > 0 && <section className="border-t border-border pt-6"><p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">{t('journalEntryPage.whatYouDid')}</p><div className="mt-3 divide-y divide-border">{completions.map((item) => <div key={item.id} className="py-3"><p className="font-medium">{item.action_title}</p><p className="mt-1 text-sm text-muted-foreground">{item.found_helpful === true ? t('journalEntryPage.saidThisHelped') : item.found_helpful === false ? t('journalEntryPage.saidNotMuchChange') : t('journalEntryPage.completed')}{item.response_text ? ` “${item.response_text}”` : ''}</p></div>)}</div></section>}
   </article>;
 }
 
 
-function RitualReader({ entry }: { entry: Entry }) {
+function RitualReader({ entry, t }: { entry: Entry; t: TFunction }) {
   const prompts = entry.additional_notes?.prompts?.filter((item) => item.answer) ?? [];
-  return <article className="mt-4 space-y-8"><div className="flex items-center gap-3"><Moon className="h-5 w-5 text-primary" /><h1 className="font-display text-3xl">Closing the day</h1></div>{prompts.length > 0 ? prompts.map((item) => <section key={item.question} className="border-b border-border pb-6"><p className="text-sm text-muted-foreground">{item.question}</p><p className="mt-2 whitespace-pre-wrap text-[17px] leading-7">{item.answer}</p></section>) : <p className="whitespace-pre-wrap text-[17px] leading-8">{entry.reflection_text || 'No answers were saved for this older ritual.'}</p>}</article>;
+  return <article className="mt-4 space-y-8"><div className="flex items-center gap-3"><Moon className="h-5 w-5 text-primary" /><h1 className="font-display text-3xl">{t('journalEntryPage.closingTheDay')}</h1></div>{prompts.length > 0 ? prompts.map((item) => <section key={item.question} className="border-b border-border pb-6"><p className="text-sm text-muted-foreground">{item.question}</p><p className="mt-2 whitespace-pre-wrap text-[17px] leading-7">{item.answer}</p></section>) : <p className="whitespace-pre-wrap text-[17px] leading-8">{entry.reflection_text || t('journalEntryPage.noAnswersSaved')}</p>}</article>;
 }
 
-function ReflectionReader({ entry, body }: { entry: Entry; body: string }) {
-  const source = entry.mode === 'tool_reflection' ? 'Saved from a Theralink tool' : 'A moment you chose to keep';
-  return <article className="mt-4"><div className="flex items-center gap-3"><Check className="h-5 w-5 text-primary" /><div><h1 className="font-display text-3xl">{entry.title || 'Reflection'}</h1><p className="mt-1 text-sm text-muted-foreground">{source}</p></div></div><blockquote className="mt-8 border-l-2 border-primary/30 pl-5 font-display text-2xl italic leading-9">{body || entry.reflection || 'Nothing was written on this reflection.'}</blockquote></article>;
+function ReflectionReader({ entry, body, t }: { entry: Entry; body: string; t: TFunction }) {
+  const source = entry.mode === 'tool_reflection' ? t('journalEntryPage.savedFromTool') : t('journalEntryPage.momentYouChose');
+  return <article className="mt-4"><div className="flex items-center gap-3"><Check className="h-5 w-5 text-primary" /><div><h1 className="font-display text-3xl">{entry.title || t('journalEntryPage.reflectionDefaultTitle')}</h1><p className="mt-1 text-sm text-muted-foreground">{source}</p></div></div><blockquote className="mt-8 border-l-2 border-primary/30 pl-5 font-display text-2xl italic leading-9">{body || entry.reflection || t('journalEntryPage.nothingWrittenReflection')}</blockquote></article>;
 }

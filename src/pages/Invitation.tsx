@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { useTranslation, Trans } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -56,7 +57,8 @@ function firstRow<T>(value: T | T[] | null | undefined): T | null {
  * "invalid invite" bug where the previous flow marked the token used on load.
  */
 export default function Invitation() {
-  usePageMeta({ title: 'Therapist invitation · Theralink', description: 'Accept or decline your therapist invitation.' });
+  const { t } = useTranslation('therapist');
+  usePageMeta({ title: t('invitationPage.pageTitle'), description: t('invitationPage.pageDescription') });
   const { token = '' } = useParams<{ token: string }>();
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -107,7 +109,7 @@ export default function Invitation() {
           return;
         }
         clearPendingInvite();
-        toast({ title: 'Connected', description: 'You are now connected with your therapist.' });
+        toast({ title: t('invitationPage.connectedToastTitle'), description: t('invitationPage.connectedToastDescription') });
         navigate('/my-therapist', { replace: true });
         return;
       }
@@ -145,7 +147,7 @@ export default function Invitation() {
           void import('@/lib/activationAnalytics').then(({ fireActivation }) =>
             fireActivation('therapist_invite_accepted', user?.id, { auto: true }),
           );
-          toast({ title: 'Connected', description: 'You are now connected with your therapist.' });
+          toast({ title: t('invitationPage.connectedToastTitle'), description: t('invitationPage.connectedToastDescription') });
           navigate('/my-therapist', { replace: true });
           return;
         }
@@ -158,7 +160,7 @@ export default function Invitation() {
     return {
       invitation_id: 'legacy',
       therapist_user_id: row.therapist_user_id,
-      therapist_display_name: 'your therapist',
+      therapist_display_name: t('invitationPage.yourTherapistLower'),
       therapist_photo_url: null,
       therapist_modality: null,
       invited_email: user?.email || '',
@@ -176,17 +178,17 @@ export default function Invitation() {
     const result = (data ?? {}) as { ok?: boolean; error?: string };
     if (error || !result.ok) {
       const descByCode: Record<string, string> = {
-        expired: 'This invite has expired. Please ask your therapist for a new one.',
-        email_mismatch: 'This invite was sent to a different email address.',
-        inviter_not_therapist: 'The person who sent this invitation is not registered as a therapist yet.',
-        inviter_not_verified_therapist: 'The person who sent this invitation is not registered as a therapist yet.',
-        not_found: 'This invitation link is no longer valid.',
-        unauthenticated: 'Please sign in to accept this invitation.',
+        expired: t('invitationPage.errorExpired'),
+        email_mismatch: t('invitationPage.errorEmailMismatch'),
+        inviter_not_therapist: t('invitationPage.errorNotTherapist'),
+        inviter_not_verified_therapist: t('invitationPage.errorNotTherapist'),
+        not_found: t('invitationPage.errorNotFound'),
+        unauthenticated: t('invitationPage.errorUnauthenticated'),
       };
       const code = result.error || (error as any)?.message || '';
       toast({
-        title: 'Could not accept invitation',
-        description: descByCode[result.error ?? ''] || (code ? `Something went wrong (${code}). Please try again.` : 'Something went wrong. Please try again.'),
+        title: t('invitationPage.couldNotAcceptTitle'),
+        description: descByCode[result.error ?? ''] || (code ? t('invitationPage.somethingWentWrongWithCode', { code }) : t('invitationPage.somethingWentWrong')),
         variant: 'destructive',
       });
       setUi({ kind: 'ready', invite });
@@ -210,8 +212,8 @@ export default function Invitation() {
     if (error || !result.ok) {
       const code = result.error || (error as any)?.message || '';
       toast({
-        title: 'Could not decline',
-        description: code ? `Please try again (${code}).` : 'Please try again.',
+        title: t('invitationPage.couldNotDeclineTitle'),
+        description: code ? t('invitationPage.tryAgainWithCode', { code }) : t('invitationPage.tryAgain'),
         variant: 'destructive',
       });
       setUi({ kind: 'ready', invite });
@@ -229,52 +231,63 @@ export default function Invitation() {
           {ui.kind === 'loading' && (
             <div className="text-center space-y-3">
               <Loader2 className="h-10 w-10 animate-spin text-primary mx-auto" />
-              <p className="text-muted-foreground text-sm">Verifying invitation…</p>
+              <p className="text-muted-foreground text-sm">{t('invitationPage.verifying')}</p>
             </div>
           )}
 
           {ui.kind === 'not-found' && (
             <ErrorState
               icon={<AlertTriangle className="h-10 w-10 text-destructive mx-auto" />}
-              title="This invitation link isn't valid"
-              body={<>The link may be mistyped. If you think that's a mistake, <SupportLink subject="Invite link issue">contact support</SupportLink>.</>}
-              cta={<Button onClick={() => navigate('/')} variant="outline" className="w-full">Go to home</Button>}
+              title={t('invitationPage.notFoundTitle')}
+              body={
+                <Trans i18nKey="invitationPage.notFoundBody" t={t}>
+                  The link may be mistyped. If you think that's a mistake, <SupportLink subject="Invite link issue">contact support</SupportLink>.
+                </Trans>
+              }
+              cta={<Button onClick={() => navigate('/')} variant="outline" className="w-full">{t('invitationPage.goToHome')}</Button>}
             />
           )}
 
           {ui.kind === 'expired' && (
             <ErrorState
               icon={<Clock className="h-10 w-10 text-[hsl(38_92%_50%)] mx-auto" />}
-              title="This invitation has expired"
-              body={<>Ask <strong>{ui.invite.therapist_display_name}</strong> to send a fresh invite.</>}
-              cta={<Button variant="outline" onClick={() => navigate('/')} className="w-full">Go to home</Button>}
+              title={t('invitationPage.expiredTitle')}
+              body={
+                <Trans
+                  i18nKey="invitationPage.expiredBody"
+                  t={t}
+                  values={{ name: ui.invite.therapist_display_name }}
+                  components={{ 1: <strong /> }}
+                />
+              }
+              cta={<Button variant="outline" onClick={() => navigate('/')} className="w-full">{t('invitationPage.goToHome')}</Button>}
             />
           )}
 
           {ui.kind === 'already-accepted' && (
             <ErrorState
               icon={<CheckCircle2 className="h-10 w-10 text-primary mx-auto" />}
-              title="You've already accepted this invitation"
-              body={<>You're connected with <strong>{ui.invite.therapist_display_name}</strong>.</>}
-              cta={<Button onClick={() => navigate('/my-therapist')} className="w-full">Open my therapist</Button>}
+              title={t('invitationPage.alreadyAcceptedTitle')}
+              body={<Trans i18nKey="invitationPage.alreadyAcceptedBody" t={t} values={{ name: ui.invite.therapist_display_name }} components={{ 1: <strong /> }} />}
+              cta={<Button onClick={() => navigate('/my-therapist')} className="w-full">{t('invitationPage.openMyTherapist')}</Button>}
             />
           )}
 
           {ui.kind === 'already-declined' && (
             <ErrorState
               icon={<XCircle className="h-10 w-10 text-muted-foreground mx-auto" />}
-              title="You declined this invitation"
-              body={<>If you changed your mind, ask <strong>{ui.invite.therapist_display_name}</strong> to send a new one.</>}
-              cta={<Button variant="outline" onClick={() => navigate('/')} className="w-full">Go to home</Button>}
+              title={t('invitationPage.alreadyDeclinedTitle')}
+              body={<Trans i18nKey="invitationPage.alreadyDeclinedBody" t={t} values={{ name: ui.invite.therapist_display_name }} components={{ 1: <strong /> }} />}
+              cta={<Button variant="outline" onClick={() => navigate('/')} className="w-full">{t('invitationPage.goToHome')}</Button>}
             />
           )}
 
           {ui.kind === 'cancelled' && (
             <ErrorState
               icon={<Ban className="h-10 w-10 text-muted-foreground mx-auto" />}
-              title="This invitation was cancelled"
-              body={<>The therapist cancelled the invite before it was accepted.</>}
-              cta={<Button variant="outline" onClick={() => navigate('/')} className="w-full">Go to home</Button>}
+              title={t('invitationPage.cancelledTitle')}
+              body={<>{t('invitationPage.cancelledBody')}</>}
+              cta={<Button variant="outline" onClick={() => navigate('/')} className="w-full">{t('invitationPage.goToHome')}</Button>}
             />
           )}
 
@@ -282,16 +295,18 @@ export default function Invitation() {
             <InviteHeader invite={ui.invite}>
               <p className="text-sm text-muted-foreground text-center">
                 {ui.invite.invited_email ? (
-                  <>
-                    Sign in or create a free Theralink account with{' '}
-                    <span className="font-medium text-foreground">{ui.invite.invited_email}</span> to accept.
-                  </>
+                  <Trans
+                    i18nKey="invitationPage.signInPrompt"
+                    t={t}
+                    values={{ email: ui.invite.invited_email }}
+                    components={{ 1: <span className="font-medium text-foreground" /> }}
+                  />
                 ) : (
-                  <>Sign in or create a free Theralink account to accept.</>
+                  <>{t('invitationPage.signInPromptNoEmail')}</>
                 )}
               </p>
                 <Button className="w-full" onClick={() => navigate(`/auth?mode=signup&redirect=/invite/${token}?auto=1`)}>
-                  Create account or sign in
+                  {t('invitationPage.createAccountOrSignIn')}
               </Button>
             </InviteHeader>
           )}
@@ -300,10 +315,10 @@ export default function Invitation() {
             <div className="space-y-4 text-center">
               <Mail className="h-9 w-9 text-primary mx-auto" />
               <div className="space-y-1">
-                <p className="text-sm text-muted-foreground">This is the invitation you sent to</p>
+                <p className="text-sm text-muted-foreground">{t('invitationPage.senderViewSentTo')}</p>
                 <p className="font-medium break-all">{ui.invite.invited_email}</p>
                 <p className="text-xs text-muted-foreground">
-                  {ui.invite.status === 'pending' ? 'Awaiting their response' : ui.invite.status}
+                  {ui.invite.status === 'pending' ? t('invitationPage.senderViewAwaiting') : ui.invite.status}
                 </p>
               </div>
               <div className="space-y-2">
@@ -312,16 +327,16 @@ export default function Invitation() {
                   onClick={async () => {
                     try {
                       await navigator.clipboard.writeText(window.location.href);
-                      toast({ title: 'Invite link copied', description: 'Share it with them directly.' });
+                      toast({ title: t('invitationPage.inviteLinkCopied'), description: t('invitationPage.shareDirectly') });
                     } catch {
-                      toast({ title: 'Could not copy the link', variant: 'destructive' });
+                      toast({ title: t('invitationPage.couldNotCopyLink'), variant: 'destructive' });
                     }
                   }}
                 >
-                  Copy invite link
+                  {t('invitationPage.copyInviteLink')}
                 </Button>
                 <Button variant="outline" className="w-full" onClick={() => navigate('/therapist?view=clients')}>
-                  Back to my clients
+                  {t('invitationPage.backToClients')}
                 </Button>
               </div>
             </div>
@@ -332,9 +347,12 @@ export default function Invitation() {
               <div className="flex items-start gap-2 p-3 rounded-lg bg-muted/50 border border-border">
                 <Mail className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
                 <p className="text-xs text-foreground">
-                  This invitation was sent to <span className="font-mono">{ui.invite.invited_email}</span>.
-                  You're signed in as <span className="font-mono">{user?.email}</span>, so we just need you
-                  to sign in with the invited address.
+                  <Trans
+                    i18nKey="invitationPage.emailMismatchBody"
+                    t={t}
+                    values={{ invitedEmail: ui.invite.invited_email, currentEmail: user?.email }}
+                    components={{ 1: <span className="font-mono" />, 3: <span className="font-mono" /> }}
+                  />
                 </p>
               </div>
               <Button
@@ -346,9 +364,9 @@ export default function Invitation() {
                   navigate(`/auth?mode=signin&email=${encodeURIComponent(ui.invite.invited_email)}&redirect=${encodeURIComponent(`/invite/${token}?auto=1`)}`, { replace: true });
                 }}
               >
-                Sign out &amp; continue as {ui.invite.invited_email}
+                {t('invitationPage.signOutAndContinueAs', { email: ui.invite.invited_email })}
               </Button>
-              <Button variant="ghost" onClick={() => navigate('/')} className="w-full">Go to home</Button>
+              <Button variant="ghost" onClick={() => navigate('/')} className="w-full">{t('invitationPage.goToHome')}</Button>
             </InviteHeader>
           )}
 
@@ -357,19 +375,19 @@ export default function Invitation() {
             <InviteHeader invite={ui.invite}>
               {ui.invite.message && (
                 <div className="rounded-lg bg-muted/40 border border-border p-3">
-                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">Personal message</p>
+                  <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">{t('invitationPage.personalMessage')}</p>
                   <p className="text-sm text-foreground italic">"{ui.invite.message}"</p>
                 </div>
               )}
               <p className="text-xs text-muted-foreground text-center">
-                Accepting connects your Theralink account to your therapist. You can end the connection anytime from Settings.
+                {t('invitationPage.acceptDisclaimer')}
               </p>
               <div className="flex flex-col sm:flex-row gap-2">
                 <Button onClick={handleAccept} disabled={ui.kind === 'busy'} className="flex-1">
-                  {ui.kind === 'busy' ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Working…</> : 'Accept invitation'}
+                  {ui.kind === 'busy' ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> {t('invitationPage.working')}</> : t('invitationPage.acceptInvitation')}
                 </Button>
                 <Button onClick={handleDecline} disabled={ui.kind === 'busy'} variant="outline" className="flex-1">
-                  Decline
+                  {t('invitationPage.decline')}
                 </Button>
               </div>
             </InviteHeader>
@@ -378,19 +396,19 @@ export default function Invitation() {
           {ui.kind === 'accepted' && (
             <div className="text-center space-y-3">
               <CheckCircle2 className="h-10 w-10 text-primary mx-auto" />
-              <h2 className="text-lg font-semibold">You're connected</h2>
-              <p className="text-sm text-muted-foreground">Taking you to your therapist…</p>
+              <h2 className="text-lg font-semibold">{t('invitationPage.connectedTitle')}</h2>
+              <p className="text-sm text-muted-foreground">{t('invitationPage.connectedBody')}</p>
             </div>
           )}
 
           {ui.kind === 'declined' && (
             <div className="text-center space-y-3">
               <XCircle className="h-10 w-10 text-muted-foreground mx-auto" />
-              <h2 className="text-lg font-semibold">Invitation declined</h2>
+              <h2 className="text-lg font-semibold">{t('invitationPage.declinedTitle')}</h2>
               <p className="text-sm text-muted-foreground">
-                We've let {ui.invite.therapist_display_name} know.
+                {t('invitationPage.declinedBody', { name: ui.invite.therapist_display_name })}
               </p>
-              <Button variant="outline" onClick={() => navigate('/')} className="w-full">Go to home</Button>
+              <Button variant="outline" onClick={() => navigate('/')} className="w-full">{t('invitationPage.goToHome')}</Button>
             </div>
           )}
         </CardContent>
