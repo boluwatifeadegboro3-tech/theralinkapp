@@ -1,5 +1,6 @@
 import "@testing-library/jest-dom";
 import { vi } from "vitest";
+import "@/i18n"; // real i18next init so t() resolves real English copy, not raw keys
 
 // Mock window.matchMedia
 Object.defineProperty(window, "matchMedia", {
@@ -16,19 +17,19 @@ Object.defineProperty(window, "matchMedia", {
   }),
 });
 
-// Mock ResizeObserver
-global.ResizeObserver = vi.fn().mockImplementation(() => ({
-  observe: vi.fn(),
-  unobserve: vi.fn(),
-  disconnect: vi.fn(),
-}));
+// Mock ResizeObserver (class, not an arrow-function mockImplementation, so `new` works)
+global.ResizeObserver = class {
+  observe = vi.fn();
+  unobserve = vi.fn();
+  disconnect = vi.fn();
+};
 
-// Mock IntersectionObserver
-global.IntersectionObserver = vi.fn().mockImplementation(() => ({
-  observe: vi.fn(),
-  unobserve: vi.fn(),
-  disconnect: vi.fn(),
-}));
+// Mock IntersectionObserver (class, not an arrow-function mockImplementation, so `new` works)
+global.IntersectionObserver = class {
+  observe = vi.fn();
+  unobserve = vi.fn();
+  disconnect = vi.fn();
+} as unknown as typeof IntersectionObserver;
 
 // Mock crypto.randomUUID
 Object.defineProperty(global, "crypto", {
