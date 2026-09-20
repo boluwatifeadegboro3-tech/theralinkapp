@@ -1,4 +1,6 @@
 import { useNavigate } from 'react-router-dom';
+import { Trans, useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { useAuth } from '@/lib/auth';
 import {
   BookOpen, Users, BarChart3, Heart, Brain,
@@ -13,11 +15,11 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { FeelingPathways } from '@/components/guide/FeelingPathways';
 
-const allFeatures = [
+const getAllFeatures = (t: TFunction) => [
   {
     icon: BarChart3,
-    title: 'Daily Check in',
-    description: 'Log your mood and stress in under a minute. Track your emotional patterns over time.',
+    title: t('appGuidePage.features.dailyCheckIn.title'),
+    description: t('appGuidePage.features.dailyCheckIn.description'),
     link: '/check-in',
     color: 'text-blue-500',
     bg: 'bg-blue-500/10',
@@ -25,8 +27,8 @@ const allFeatures = [
   },
   {
     icon: MessageCircle,
-    title: 'Talk to Thera',
-    description: 'Your AI companion available 24/7 for emotional support, reflection, and guidance.',
+    title: t('appGuidePage.features.talkToThera.title'),
+    description: t('appGuidePage.features.talkToThera.description'),
     link: '/support-chat',
     color: 'text-pink-500',
     bg: 'bg-pink-500/10',
@@ -34,8 +36,8 @@ const allFeatures = [
   },
   {
     icon: Brain,
-    title: 'Skill Library',
-    description: 'Evidence-based grounding, breathing, and cognitive reframing exercises. anytime.',
+    title: t('appGuidePage.features.skillLibrary.title'),
+    description: t('appGuidePage.features.skillLibrary.description'),
     link: '/skill-library',
     color: 'text-orange-500',
     bg: 'bg-orange-500/10',
@@ -43,8 +45,8 @@ const allFeatures = [
   },
   {
     icon: BookOpen,
-    title: 'Guided Tracks',
-    description: 'Step by step therapeutic modules on anxiety, burnout, resilience, and more.',
+    title: t('appGuidePage.features.guidedTracks.title'),
+    description: t('appGuidePage.features.guidedTracks.description'),
     link: '/tracks',
     color: 'text-emerald-500',
     bg: 'bg-emerald-500/10',
@@ -52,8 +54,8 @@ const allFeatures = [
   },
   {
     icon: Users,
-    title: 'Peer Circles',
-    description: 'Join small, moderated support groups with others on a similar journey.',
+    title: t('appGuidePage.features.peerCircles.title'),
+    description: t('appGuidePage.features.peerCircles.description'),
     link: '/circles',
     color: 'text-purple-500',
     bg: 'bg-purple-500/10',
@@ -61,8 +63,8 @@ const allFeatures = [
   },
   {
     icon: Heart,
-    title: 'Emergency Calm',
-    description: 'Instant grounding tools and crisis resources for overwhelming moments.',
+    title: t('appGuidePage.features.emergencyCalm.title'),
+    description: t('appGuidePage.features.emergencyCalm.description'),
     link: '/emergency-calm',
     color: 'text-red-500',
     bg: 'bg-red-500/10',
@@ -70,8 +72,8 @@ const allFeatures = [
   },
   {
     icon: BookMarked,
-    title: 'Journal',
-    description: 'Write freely and privately. Guided prompts to help you process and reflect.',
+    title: t('appGuidePage.features.journal.title'),
+    description: t('appGuidePage.features.journal.description'),
     link: '/journal',
     color: 'text-sky-500',
     bg: 'bg-sky-500/10',
@@ -79,8 +81,8 @@ const allFeatures = [
   },
   {
     icon: TrendingUp,
-    title: 'My Progress',
-    description: 'Visualise your emotional journey. streaks, mood trends, and milestones.',
+    title: t('appGuidePage.features.myProgress.title'),
+    description: t('appGuidePage.features.myProgress.description'),
     link: '/progress',
     color: 'text-green-500',
     bg: 'bg-green-500/10',
@@ -88,8 +90,8 @@ const allFeatures = [
   },
   {
     icon: FileText,
-    title: 'Reflections',
-    description: 'Review your past reflections and identify recurring themes in your thinking.',
+    title: t('appGuidePage.features.reflections.title'),
+    description: t('appGuidePage.features.reflections.description'),
     link: '/reflections',
     color: 'text-indigo-500',
     bg: 'bg-indigo-500/10',
@@ -97,8 +99,8 @@ const allFeatures = [
   },
   {
     icon: Search,
-    title: 'Find a Therapist',
-    description: 'Connect with a verified therapist for professional, ongoing support.',
+    title: t('appGuidePage.features.findTherapist.title'),
+    description: t('appGuidePage.features.findTherapist.description'),
     link: '/therapists',
     color: 'text-teal-500',
     bg: 'bg-teal-500/10',
@@ -106,8 +108,8 @@ const allFeatures = [
   },
   {
     icon: Zap,
-    title: 'Stability Sprint',
-    description: 'A focused 7-day programme to rebuild stability and daily healthy habits.',
+    title: t('appGuidePage.features.stabilitySprint.title'),
+    description: t('appGuidePage.features.stabilitySprint.description'),
     link: '/stability-sprint',
     color: 'text-yellow-500',
     bg: 'bg-yellow-500/10',
@@ -115,8 +117,8 @@ const allFeatures = [
   },
   {
     icon: Shield,
-    title: 'Get Help',
-    description: 'Crisis resources, helplines, and emergency contacts available worldwide.',
+    title: t('appGuidePage.features.getHelp.title'),
+    description: t('appGuidePage.features.getHelp.description'),
     link: '/get-help',
     color: 'text-rose-500',
     bg: 'bg-rose-500/10',
@@ -124,8 +126,8 @@ const allFeatures = [
   },
   {
     icon: Wind,
-    title: 'Breathing Exercises',
-    description: 'Guided breathing patterns to reduce anxiety and regulate your nervous system.',
+    title: t('appGuidePage.features.breathingExercises.title'),
+    description: t('appGuidePage.features.breathingExercises.description'),
     link: '/skill-library',
     color: 'text-cyan-500',
     bg: 'bg-cyan-500/10',
@@ -133,8 +135,8 @@ const allFeatures = [
   },
   {
     icon: Activity,
-    title: 'Mood Insights',
-    description: 'AI-powered insights based on your check in patterns and emotional data.',
+    title: t('appGuidePage.features.moodInsights.title'),
+    description: t('appGuidePage.features.moodInsights.description'),
     link: '/insights',
     color: 'text-violet-500',
     bg: 'bg-violet-500/10',
@@ -142,40 +144,40 @@ const allFeatures = [
   },
 ];
 
-const goalMapping: Record<string, { description: string; features: string[] }> = {
+const getGoalMapping = (t: TFunction): Record<string, { description: string; features: string[] }> => ({
   'manage_anxiety': {
-    description: 'Work through anxiety triggers, build grounding skills, and gradually expand your comfort zone.',
-    features: ['Guided Tracks', 'Skill Library', 'Daily Check in'],
+    description: t('appGuidePage.goals.manageAnxiety'),
+    features: [t('appGuidePage.features.guidedTracks.title'), t('appGuidePage.features.skillLibrary.title'), t('appGuidePage.features.dailyCheckIn.title')],
   },
   'reduce_stress': {
-    description: 'Learn to identify stress signals early and develop sustainable recovery practices.',
-    features: ['Daily Check in', 'Skill Library', 'Emergency Calm'],
+    description: t('appGuidePage.goals.reduceStress'),
+    features: [t('appGuidePage.features.dailyCheckIn.title'), t('appGuidePage.features.skillLibrary.title'), t('appGuidePage.features.emergencyCalm.title')],
   },
   'improve_mood': {
-    description: 'Track emotional patterns, build positive habits, and cultivate daily moments of wellbeing.',
-    features: ['Daily Check in', 'Guided Tracks', 'Talk to Thera'],
+    description: t('appGuidePage.goals.improveMood'),
+    features: [t('appGuidePage.features.dailyCheckIn.title'), t('appGuidePage.features.guidedTracks.title'), t('appGuidePage.features.talkToThera.title')],
   },
   'build_resilience': {
-    description: 'Strengthen your ability to bounce back from setbacks with evidence-based techniques.',
-    features: ['Guided Tracks', 'Skill Library', 'Peer Circles'],
+    description: t('appGuidePage.goals.buildResilience'),
+    features: [t('appGuidePage.features.guidedTracks.title'), t('appGuidePage.features.skillLibrary.title'), t('appGuidePage.features.peerCircles.title')],
   },
   'better_sleep': {
-    description: 'Develop calming routines and address the thoughts that keep you up at night.',
-    features: ['Skill Library', 'Daily Check in', 'Emergency Calm'],
+    description: t('appGuidePage.goals.betterSleep'),
+    features: [t('appGuidePage.features.skillLibrary.title'), t('appGuidePage.features.dailyCheckIn.title'), t('appGuidePage.features.emergencyCalm.title')],
   },
   'handle_burnout': {
-    description: 'Recognise burnout patterns, protect your energy, and rebuild meaningful engagement.',
-    features: ['Guided Tracks', 'Daily Check in', 'Peer Circles'],
+    description: t('appGuidePage.goals.handleBurnout'),
+    features: [t('appGuidePage.features.guidedTracks.title'), t('appGuidePage.features.dailyCheckIn.title'), t('appGuidePage.features.peerCircles.title')],
   },
   'process_emotions': {
-    description: 'Learn to sit with difficult feelings, name them, and move through them with more ease.',
-    features: ['Talk to Thera', 'Daily Check in', 'Skill Library'],
+    description: t('appGuidePage.goals.processEmotions'),
+    features: [t('appGuidePage.features.talkToThera.title'), t('appGuidePage.features.dailyCheckIn.title'), t('appGuidePage.features.skillLibrary.title')],
   },
   'connect_with_others': {
-    description: 'Find belonging in a safe community where vulnerability is strength.',
-    features: ['Peer Circles', 'Talk to Thera', 'Guided Tracks'],
+    description: t('appGuidePage.goals.connectWithOthers'),
+    features: [t('appGuidePage.features.peerCircles.title'), t('appGuidePage.features.talkToThera.title'), t('appGuidePage.features.guidedTracks.title')],
   },
-};
+});
 
 const tagColors: Record<string, string> = {
   Core: 'bg-primary/10 text-primary',
@@ -190,10 +192,24 @@ const tagColors: Record<string, string> = {
 };
 
 export default function AppGuide() {
+  const { t } = useTranslation('common');
   const { profile } = useAuth();
   const navigate = useNavigate();
 
   const userGoals = profile?.onboarding_goals || [];
+  const allFeatures = getAllFeatures(t);
+  const goalMapping = getGoalMapping(t);
+  const tagLabels: Record<string, string> = {
+    Core: t('appGuidePage.tags.core'),
+    AI: t('appGuidePage.tags.ai'),
+    Tools: t('appGuidePage.tags.tools'),
+    Community: t('appGuidePage.tags.community'),
+    Crisis: t('appGuidePage.tags.crisis'),
+    Reflect: t('appGuidePage.tags.reflect'),
+    Insights: t('appGuidePage.tags.insights'),
+    Professional: t('appGuidePage.tags.professional'),
+    Programme: t('appGuidePage.tags.programme'),
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-background pb-28 md:pb-0">
@@ -203,8 +219,8 @@ export default function AppGuide() {
           <SmartBackButton label="" size="icon" ariaLabel="Back" iconClassName="h-5 w-5" />
 
           <div>
-            <h1 className="text-lg font-semibold text-foreground">Explore Theralink</h1>
-            <p className="text-xs text-muted-foreground">Everything available to support you</p>
+            <h1 className="text-lg font-semibold text-foreground">{t('appGuidePage.title')}</h1>
+            <p className="text-xs text-muted-foreground">{t('appGuidePage.subtitle')}</p>
           </div>
         </div>
       </header>
@@ -215,7 +231,7 @@ export default function AppGuide() {
         <section>
           <div className="flex items-center gap-2 mb-5">
             <Sparkles className="h-5 w-5 text-primary" />
-            <h2 className="text-xl font-semibold text-foreground">Everything Available to You</h2>
+            <h2 className="text-xl font-semibold text-foreground">{t('appGuidePage.everythingAvailable')}</h2>
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             {allFeatures.map((feature) => (
@@ -235,7 +251,7 @@ export default function AppGuide() {
                           {feature.title}
                         </h3>
                         <span className={`text-[10px] font-medium px-1.5 py-0.5 rounded-full ${tagColors[feature.tag] || 'bg-muted text-muted-foreground'}`}>
-                          {feature.tag}
+                          {tagLabels[feature.tag] || feature.tag}
                         </span>
                       </div>
                       <p className="text-xs text-muted-foreground leading-relaxed">{feature.description}</p>
@@ -251,9 +267,9 @@ export default function AppGuide() {
         <section>
           <div className="flex items-center gap-2 mb-2">
             <Compass className="h-5 w-5 text-primary" />
-            <h2 className="text-xl font-semibold text-foreground">Not sure where to start?</h2>
+            <h2 className="text-xl font-semibold text-foreground">{t('appGuidePage.notSureWhereToStart')}</h2>
           </div>
-          <p className="text-sm text-muted-foreground mb-4">Go by how you feel right now.</p>
+          <p className="text-sm text-muted-foreground mb-4">{t('appGuidePage.goByHowYouFeel')}</p>
           <FeelingPathways />
         </section>
 
@@ -262,7 +278,7 @@ export default function AppGuide() {
           <section>
             <div className="flex items-center gap-2 mb-4">
               <Target className="h-5 w-5 text-primary" />
-              <h2 className="text-xl font-semibold text-foreground">Tailored for Your Goals</h2>
+              <h2 className="text-xl font-semibold text-foreground">{t('appGuidePage.tailoredForGoals')}</h2>
             </div>
             <div className="space-y-3">
               {userGoals.map((goal) => {
@@ -296,14 +312,14 @@ export default function AppGuide() {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Heart className="h-4 w-4 text-primary" />
-                Tips for Your Journey
+                {t('appGuidePage.tipsTitle')}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2 text-sm text-muted-foreground">
-              <p>• <strong>Consistency over intensity</strong>. A 2-minute daily check in is more valuable than an hour once a month.</p>
-              <p>• <strong>Start small</strong>. Pick one track or one skill and give it a proper try before exploring others.</p>
-              <p>• <strong>Be honest</strong>. Your check ins are private. The more authentic your data, the better insights you'll receive.</p>
-              <p>• <strong>Ask for help</strong>. Use the emergency calm tools whenever you need them. There's no threshold for "bad enough."</p>
+              <p>• <Trans t={t} i18nKey="appGuidePage.tips.consistency" components={{ strong: <strong /> }} /></p>
+              <p>• <Trans t={t} i18nKey="appGuidePage.tips.startSmall" components={{ strong: <strong /> }} /></p>
+              <p>• <Trans t={t} i18nKey="appGuidePage.tips.beHonest" components={{ strong: <strong /> }} /></p>
+              <p>• <Trans t={t} i18nKey="appGuidePage.tips.askForHelp" components={{ strong: <strong /> }} /></p>
             </CardContent>
           </Card>
         </section>

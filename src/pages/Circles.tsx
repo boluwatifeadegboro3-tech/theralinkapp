@@ -1,6 +1,7 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { Trans, useTranslation } from 'react-i18next';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { useAuth } from '@/lib/auth';
@@ -30,6 +31,7 @@ import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
 
 export default function Circles() {
+  const { t } = useTranslation('circles');
   usePageMeta(PAGE_META.circles);
   useEffect(() => { markCircleVisited(); }, []);
   const [circles, setCircles] = useState<Circle[]>([]);
@@ -153,8 +155,8 @@ export default function Circles() {
     } catch (error) {
       console.error('Failed to load circles data:', error);
       toast({
-        title: "Couldn't load circles",
-        description: 'Pull to refresh or try again later.',
+        title: t('circlesPage.toasts.couldNotLoadTitle'),
+        description: t('circlesPage.toasts.couldNotLoadDesc'),
         variant: 'destructive',
       });
     }
@@ -228,13 +230,13 @@ export default function Circles() {
         await fetchData();
         
         toast({
-          title: "You're on the waitlist",
-          description: "We'll notify you when a spot opens or another session is scheduled.",
+          title: t('circlesPage.toasts.onWaitlistTitle'),
+          description: t('circlesPage.toasts.onWaitlistDesc'),
         });
       } catch (error: any) {
         toast({
-          title: 'Error',
-          description: error.message || 'Something went wrong.',
+          title: t('circlesPage.toasts.errorTitle'),
+          description: error.message || t('circlesPage.toasts.somethingWentWrong'),
           variant: 'destructive',
         });
       } finally {
@@ -248,12 +250,12 @@ export default function Circles() {
     if (!isStaff && hasActiveCircle()) {
       const activeMembership = memberships.find(m => m.status === 'active');
       const activeCircle = circles.find(c => c.id === activeMembership?.circle_id);
-      const circleDisplayName = activeCircle 
-        ? `${activeCircle.title} ${activeCircle.circle_label}` 
-        : 'another circle';
+      const circleDisplayName = activeCircle
+        ? `${activeCircle.title} ${activeCircle.circle_label}`
+        : t('circlesPage.anotherCircle');
       toast({
-        title: 'Already in a circle',
-        description: `You're a member of ${circleDisplayName}. Leave it first to join another.`,
+        title: t('circlesPage.toasts.alreadyInCircleTitle'),
+        description: t('circlesPage.toasts.alreadyInCircleDesc', { circle: circleDisplayName }),
         variant: 'destructive',
       });
       return;
@@ -272,8 +274,8 @@ export default function Circles() {
         if (existingMembership.status === 'active') {
           setLoading(false);
           toast({
-            title: 'Already a member',
-            description: 'You are already an active member of this circle.',
+            title: t('circlesPage.toasts.alreadyMemberTitle'),
+            description: t('circlesPage.toasts.alreadyMemberDesc'),
           });
           return;
         }
@@ -310,13 +312,13 @@ export default function Circles() {
       });
       
       toast({
-        title: 'Joined circle',
-        description: 'Welcome to the circle! Check the schedule for upcoming sessions.',
+        title: t('circlesPage.toasts.joinedCircleTitle'),
+        description: t('circlesPage.toasts.joinedCircleDesc'),
       });
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Something went wrong.',
+        title: t('circlesPage.toasts.errorTitle'),
+        description: error.message || t('circlesPage.toasts.somethingWentWrong'),
         variant: 'destructive',
       });
     } finally {
@@ -347,13 +349,13 @@ export default function Circles() {
       await fetchData();
       
       toast({
-        title: 'Left circle',
-        description: 'You have left the circle.',
+        title: t('circlesPage.toasts.leftCircleTitle'),
+        description: t('circlesPage.toasts.leftCircleDesc'),
       });
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Something went wrong.',
+        title: t('circlesPage.toasts.errorTitle'),
+        description: error.message || t('circlesPage.toasts.somethingWentWrong'),
         variant: 'destructive',
       });
     } finally {
@@ -390,8 +392,8 @@ export default function Circles() {
     
     if (!isStaff && hasActiveCircle()) {
       toast({
-        title: 'Already in a circle',
-        description: 'You can only be active in one circle at a time. Leave your current circle first.',
+        title: t('circlesPage.toasts.alreadyInCircleTitle'),
+        description: t('circlesPage.toasts.oneCircleAtATime'),
         variant: 'destructive',
       });
       return;
@@ -413,13 +415,13 @@ export default function Circles() {
       await fetchData();
       
       toast({
-        title: 'Welcome to the circle!',
-        description: 'You are now an active member. Check the schedule for upcoming sessions.',
+        title: t('circlesPage.toasts.welcomeToCircleTitle'),
+        description: t('circlesPage.toasts.welcomeToCircleDesc'),
       });
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Something went wrong.',
+        title: t('circlesPage.toasts.errorTitle'),
+        description: error.message || t('circlesPage.toasts.somethingWentWrong'),
         variant: 'destructive',
       });
     } finally {
@@ -448,13 +450,13 @@ export default function Circles() {
       await fetchData();
       
       toast({
-        title: 'Invite declined',
-        description: 'You have been removed from the waitlist.',
+        title: t('circlesPage.toasts.inviteDeclinedTitle'),
+        description: t('circlesPage.toasts.inviteDeclinedDesc'),
       });
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Something went wrong.',
+        title: t('circlesPage.toasts.errorTitle'),
+        description: error.message || t('circlesPage.toasts.somethingWentWrong'),
         variant: 'destructive',
       });
     } finally {
@@ -486,13 +488,13 @@ export default function Circles() {
       setReportingCircle(null);
 
       toast({
-        title: 'Report submitted',
-        description: 'Thank you for helping keep our community safe.',
+        title: t('circlesPage.toasts.reportSubmittedTitle'),
+        description: t('circlesPage.toasts.reportSubmittedDesc'),
       });
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Something went wrong.',
+        title: t('circlesPage.toasts.errorTitle'),
+        description: error.message || t('circlesPage.toasts.somethingWentWrong'),
         variant: 'destructive',
       });
     } finally {
@@ -512,14 +514,9 @@ export default function Circles() {
   if (!isPremium) {
     return (
       <PremiumGateView
-        title="Peer Circles are a Premium Feature"
-        description="Connect with others on similar journeys in moderated, safe group sessions."
-        features={[
-          '11 topic-based support groups',
-          'Weekly live sessions',
-          'Professional moderation',
-          'Structured agendas',
-        ]}
+        title={t('circlesPage.premiumGate.title')}
+        description={t('circlesPage.premiumGate.description')}
+        features={t('circlesPage.premiumGate.features', { returnObjects: true }) as string[]}
       />
     );
   }
@@ -533,11 +530,11 @@ export default function Circles() {
 
       <main className="flex-1 container mx-auto px-4 py-8 pb-24 md:pb-8">
         <div className="max-w-3xl mx-auto">
-          <PagePurpose>Explore experiences similar to yours in small, moderated peer groups.</PagePurpose>
+          <PagePurpose>{t('circlesPage.pagePurpose')}</PagePurpose>
           <div className="mb-8">
-            <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Peer Circles</h1>
+            <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">{t('circlesPage.title')}</h1>
             <p className="text-muted-foreground">
-              Moderated group support sessions. No private messaging. Safe boundaries.
+              {t('circlesPage.subtitle')}
             </p>
           </div>
 
@@ -557,7 +554,7 @@ export default function Circles() {
                 <span className="text-base">🛡</span>
               </div>
               <p className="text-xs text-muted-foreground">
-                Circles are live, moderator-led group sessions. A trained moderator starts and guides each meeting. You'll see the join link once you're a member.
+                {t('circlesPage.explainer')}
               </p>
             </CardContent>
           </Card>
@@ -565,8 +562,11 @@ export default function Circles() {
           {hasRiskFlag && (
             <div className="mb-6 p-4 bg-destructive/10 border border-destructive/30 rounded-lg">
               <p className="text-sm text-destructive">
-                Access to circles is temporarily limited. Please visit the{' '}
-                <Link to="/get-help" className="underline">Get Help page</Link>.
+                <Trans
+                  t={t}
+                  i18nKey="circlesPage.riskFlagNotice"
+                  components={{ link: <Link to="/get-help" className="underline" /> }}
+                />
               </p>
             </div>
           )}
@@ -589,14 +589,14 @@ export default function Circles() {
               <Card className="border-muted bg-muted/30">
                 <CardContent className="py-6 text-center space-y-3">
                   <p className="text-sm text-muted-foreground">
-                    We could not load the circles just now. Your connection or our end may have hiccupped.
+                    {t('circlesPage.couldNotLoadCircles')}
                   </p>
                   <button
                     type="button"
                     onClick={() => fetchData()}
                     className="text-sm font-medium text-primary hover:underline"
                   >
-                    Try again
+                    {t('circlesPage.tryAgain')}
                   </button>
                 </CardContent>
               </Card>
@@ -610,15 +610,15 @@ export default function Circles() {
                   <div className="flex items-center justify-between">
                     <h2 className="text-xl font-semibold text-foreground">{group.topicLabel}</h2>
                     {allFull && (
-                      <Badge variant="secondary" className="text-xs">All sessions full</Badge>
+                      <Badge variant="secondary" className="text-xs">{t('circlesPage.allSessionsFull')}</Badge>
                     )}
                   </div>
-                  
+
                   {allFull && (
                     <Card className="border-muted bg-muted/30">
                       <CardContent className="py-4">
                         <p className="text-sm text-muted-foreground">
-                          All circles for this topic are currently full. Join the waitlist to be notified when a spot opens or a new circle is created.
+                          {t('circlesPage.allCirclesFullNotice')}
                         </p>
                       </CardContent>
                     </Card>

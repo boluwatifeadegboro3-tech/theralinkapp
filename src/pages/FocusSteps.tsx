@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowRight, Check, Pencil } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { useFocusActionPlan, type FocusRecommendation } from '@/hooks/useFocusActionPlan';
@@ -13,6 +14,7 @@ import { focusAreaLabel, isKnownExperienceId } from '@/lib/lifeExperiences';
  * always read as "for this" rather than floating on their own.
  */
 export default function FocusSteps() {
+  const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { data, loading, complete } = useFocusActionPlan();
   const { ids, customEntries } = useFocusAreas();
@@ -26,7 +28,7 @@ export default function FocusSteps() {
   const groups = useMemo(() => {
     const map = new Map<string, FocusRecommendation[]>();
     for (const rec of data) {
-      const key = rec.concern?.trim() || 'Steady steps';
+      const key = rec.concern?.trim() || t('focusStepsPage.steadySteps');
       const list = map.get(key) ?? [];
       list.push(rec);
       map.set(key, list);
@@ -37,15 +39,15 @@ export default function FocusSteps() {
   return (
     <div className="min-h-screen bg-background pb-24">
       <div className="mx-auto w-full max-w-2xl px-4 pt-4">
-        <SmartBackButton fallback="/dashboard" label="Back" className="-ml-2 mb-2" />
-        <h1 className="font-serif text-2xl text-foreground">Today's steps</h1>
+        <SmartBackButton fallback="/dashboard" label={t('focusStepsPage.back')} className="-ml-2 mb-2" />
+        <h1 className="font-serif text-2xl text-foreground">{t('focusStepsPage.title')}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Everything on your plan today, grouped under what it's for.
+          {t('focusStepsPage.subtitle')}
         </p>
 
         {focusLabels.length > 0 && (
           <div className="mt-4 rounded-xl border border-primary/20 bg-primary/5 p-3.5">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">What you told us</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-primary">{t('focusStepsPage.whatYouToldUs')}</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {focusLabels.map((label) => (
                 <span
@@ -61,17 +63,17 @@ export default function FocusSteps() {
               onClick={() => navigate('/profile/focus-areas')}
               className="mt-2.5 inline-flex items-center gap-1.5 text-[12px] font-medium text-primary underline-offset-4 hover:underline"
             >
-              <Pencil className="h-3 w-3" /> Change focus areas
+              <Pencil className="h-3 w-3" /> {t('focusStepsPage.changeFocusAreas')}
             </button>
           </div>
         )}
 
         {loading && data.length === 0 && (
-          <p className="mt-8 text-sm text-muted-foreground">Loading your steps…</p>
+          <p className="mt-8 text-sm text-muted-foreground">{t('focusStepsPage.loading')}</p>
         )}
 
         {!loading && data.length === 0 && (
-          <p className="mt-8 text-sm text-muted-foreground">No steps yet for today.</p>
+          <p className="mt-8 text-sm text-muted-foreground">{t('focusStepsPage.noSteps')}</p>
         )}
 
         <div className="mt-6 space-y-7">
@@ -109,7 +111,7 @@ export default function FocusSteps() {
                               onClick={() => complete(rec.id)}
                               className="inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-[12px] font-medium text-primary-foreground"
                             >
-                              <Check className="h-3 w-3" /> Done
+                              <Check className="h-3 w-3" /> {t('focusStepsPage.done')}
                             </button>
                             {rec.route && (
                               <button
@@ -117,14 +119,14 @@ export default function FocusSteps() {
                                 onClick={() => navigate(rec.route!)}
                                 className="inline-flex items-center gap-1 rounded-full border border-primary/35 px-3 py-1.5 text-[12px] font-medium text-primary"
                               >
-                                Open <ArrowRight className="h-3 w-3" />
+                                {t('focusStepsPage.open')} <ArrowRight className="h-3 w-3" />
                               </button>
                             )}
                           </>
                         )}
                         {done && (
                           <span className="inline-flex items-center gap-1 text-[12px] text-primary">
-                            <Check className="h-3 w-3" /> Completed
+                            <Check className="h-3 w-3" /> {t('focusStepsPage.completed')}
                           </span>
                         )}
                       </div>

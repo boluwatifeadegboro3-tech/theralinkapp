@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { Building2, ArrowRight, ArrowLeft, Check, CreditCard, Loader2, Shield, Mail } from 'lucide-react';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { Button } from '@/components/ui/button';
@@ -12,22 +14,22 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
-const ORGANIZATION_TYPES = [
-  { value: 'company', label: 'Company / Corporation' },
-  { value: 'nhs', label: 'NHS Trust / Healthcare' },
-  { value: 'university', label: 'University / Education' },
-  { value: 'nonprofit', label: 'Non-Profit / Charity' },
-  { value: 'government', label: 'Government Agency' },
+const getOrganizationTypes = (t: TFunction) => [
+  { value: 'company', label: t('setupPage.orgTypes.company') },
+  { value: 'nhs', label: t('setupPage.orgTypes.nhs') },
+  { value: 'university', label: t('setupPage.orgTypes.university') },
+  { value: 'nonprofit', label: t('setupPage.orgTypes.nonprofit') },
+  { value: 'government', label: t('setupPage.orgTypes.government') },
 ];
 
-const SEAT_OPTIONS: Array<{ value: number | 'custom' | 'contact'; label: string; price: number | null }> = [
-  { value: 10, label: '10 seats', price: 99 },
-  { value: 25, label: '25 seats', price: 199 },
-  { value: 50, label: '50 seats', price: 349 },
-  { value: 100, label: '100 seats', price: 599 },
-  { value: 250, label: '250 seats', price: 1299 },
-  { value: 'custom', label: 'Custom (300+)', price: null },
-  { value: 'contact', label: 'Need more? Contact us', price: null },
+const getSeatOptions = (t: TFunction): Array<{ value: number | 'custom' | 'contact'; label: string; price: number | null }> => [
+  { value: 10, label: t('setupPage.seats', { count: 10 }), price: 99 },
+  { value: 25, label: t('setupPage.seats', { count: 25 }), price: 199 },
+  { value: 50, label: t('setupPage.seats', { count: 50 }), price: 349 },
+  { value: 100, label: t('setupPage.seats', { count: 100 }), price: 599 },
+  { value: 250, label: t('setupPage.seats', { count: 250 }), price: 1299 },
+  { value: 'custom', label: t('setupPage.customSeats'), price: null },
+  { value: 'contact', label: t('setupPage.needMoreContactUs'), price: null },
 ];
 
 const MIN_CUSTOM_SEATS = 300;
@@ -37,12 +39,15 @@ const PER_SEAT_RATE = 5.5; // £5.50 per seat
 const calculateCustomPrice = (seats: number) => Math.ceil(seats * PER_SEAT_RATE);
 
 export default function EnterpriseSetup() {
+  const { t } = useTranslation('enterprise');
   const { user, loading: authLoading, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
   const [searchParams] = useSearchParams();
   const handledPaymentCallbackRef = useRef(false);
-  
+  const ORGANIZATION_TYPES = getOrganizationTypes(t);
+  const SEAT_OPTIONS = getSeatOptions(t);
+
   const [step, setStep] = useState(1);
   const [orgName, setOrgName] = useState('');
   const [orgType, setOrgType] = useState('');
@@ -128,8 +133,8 @@ export default function EnterpriseSetup() {
     if (canceled === 'true') {
       handledPaymentCallbackRef.current = true;
       toast({
-        title: 'Payment Cancelled',
-        description: 'Your organization setup was cancelled. You can try again.',
+        title: t('setupPage.paymentCancelledTitle'),
+        description: t('setupPage.paymentCancelledDesc'),
         variant: 'destructive',
       });
       // Clear URL params safely
@@ -141,7 +146,7 @@ export default function EnterpriseSetup() {
       handledPaymentCallbackRef.current = true;
       verifyPaymentAndCreateOrg(sessionId);
     }
-  }, [searchParams, toast, navigate]);
+  }, [searchParams, toast, navigate, t]);
 
   const verifyPaymentAndCreateOrg = async (sessionId: string) => {
     if (!user) return;
@@ -159,8 +164,8 @@ export default function EnterpriseSetup() {
 
       if (data?.success) {
         toast({
-          title: 'Organization Created!',
-          description: 'Your payment was successful and your organization is ready.',
+          title: t('setupPage.organizationCreatedTitle'),
+          description: t('setupPage.paymentSuccessDesc'),
         });
         // Navigate with state to prevent redirect loop; also clears URL params via `replace`.
         navigate('/enterprise', { replace: true, state: { justCreated: true } });
@@ -170,8 +175,8 @@ export default function EnterpriseSetup() {
     } catch (error: any) {
       console.error('Payment verification error:', error);
       toast({
-        title: 'Verification Error',
-        description: (error.message || 'Failed to verify payment.') + ' Email info@theralinkapp.me for help.',
+        title: t('setupPage.verificationErrorTitle'),
+        description: (error.message || t('setupPage.failedToVerifyPayment')) + ' ' + t('setupPage.emailForHelp'),
         variant: 'destructive',
       });
       // Clear URL params safely (prevents callback loop)
@@ -202,8 +207,8 @@ export default function EnterpriseSetup() {
 
       if (data?.success) {
         toast({
-          title: 'Organization Created!',
-          description: 'Your free organization is ready.',
+          title: t('setupPage.organizationCreatedTitle'),
+          description: t('setupPage.freeOrgReadyDesc'),
         });
         navigate('/enterprise', { state: { justCreated: true } });
       } else {
@@ -211,8 +216,8 @@ export default function EnterpriseSetup() {
       }
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Failed to create organization.',
+        title: t('setupPage.errorTitle'),
+        description: error.message || t('setupPage.failedToCreateOrg'),
         variant: 'destructive',
       });
     } finally {
@@ -255,8 +260,8 @@ export default function EnterpriseSetup() {
     } catch (error: any) {
       checkoutWindow?.close();
       toast({
-        title: 'Error',
-        description: error.message || 'Failed to start checkout.',
+        title: t('setupPage.errorTitle'),
+        description: error.message || t('setupPage.failedToStartCheckout'),
         variant: 'destructive',
       });
     } finally {
@@ -275,13 +280,13 @@ export default function EnterpriseSetup() {
 
       if (error) {
         // Extract readable message from Postgres RPC error
-        const msg = error.message?.replace(/^.*RAISE EXCEPTION:\s*/, '') || 'Failed to join organization.';
+        const msg = error.message?.replace(/^.*RAISE EXCEPTION:\s*/, '') || t('setupPage.failedToJoinOrg');
         throw new Error(msg);
       }
 
       toast({
-        title: 'Welcome!',
-        description: 'You have joined the organization.',
+        title: t('setupPage.welcomeTitle'),
+        description: t('setupPage.joinedOrgDesc'),
       });
 
       // Refresh profile so subscription-context picks up the new organization_id immediately
@@ -290,8 +295,8 @@ export default function EnterpriseSetup() {
       navigate('/enterprise', { state: { justCreated: true } });
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Failed to join organization.',
+        title: t('setupPage.errorTitle'),
+        description: error.message || t('setupPage.failedToJoinOrg'),
         variant: 'destructive',
       });
     } finally {
@@ -304,7 +309,7 @@ export default function EnterpriseSetup() {
       <div className="min-h-screen flex flex-col items-center justify-center bg-background gap-4">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
         <p className="text-muted-foreground">
-          {verifyingPayment ? 'Setting up your organization...' : 'Loading...'}
+          {verifyingPayment ? t('setupPage.settingUpOrg') : t('setupPage.loading')}
         </p>
       </div>
     );
@@ -324,9 +329,9 @@ export default function EnterpriseSetup() {
               <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-4">
                 <Building2 className="h-6 w-6 text-primary" />
               </div>
-              <CardTitle>Enterprise Setup</CardTitle>
+              <CardTitle>{t('setupPage.enterpriseSetupTitle')}</CardTitle>
               <CardDescription>
-                Set up your organization for team wellness programs.
+                {t('setupPage.setUpOrgDesc')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -337,7 +342,7 @@ export default function EnterpriseSetup() {
                   onClick={() => setStep(2)}
                 >
                   <Building2 className="h-6 w-6" />
-                  <span>Create New Organization</span>
+                  <span>{t('setupPage.createNewOrg')}</span>
                 </Button>
                 <Button
                   variant="outline"
@@ -345,14 +350,14 @@ export default function EnterpriseSetup() {
                   onClick={() => setStep(4)}
                 >
                   <Check className="h-6 w-6" />
-                  <span>Join with Invite Code</span>
+                  <span>{t('setupPage.joinWithInviteCode')}</span>
                 </Button>
               </div>
 
               <Link to="/dashboard">
                 <Button variant="ghost" className="w-full">
                   <ArrowLeft className="h-4 w-4 mr-2" />
-                  Back to Dashboard
+                  {t('header.backToDashboard')}
                 </Button>
               </Link>
             </CardContent>
@@ -362,26 +367,26 @@ export default function EnterpriseSetup() {
         {step === 2 && (
           <Card className="animate-scale-in">
             <CardHeader>
-              <CardTitle>Organization Details</CardTitle>
+              <CardTitle>{t('setupPage.orgDetailsTitle')}</CardTitle>
               <CardDescription>
-                Tell us about your organization.
+                {t('setupPage.tellUsAboutOrg')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-2">
-                <Label>Organization Name</Label>
+                <Label>{t('settings.name')}</Label>
                 <Input
-                  placeholder="Enter organization name"
+                  placeholder={t('setupPage.enterOrgName')}
                   value={orgName}
                   onChange={(e) => setOrgName(e.target.value)}
                 />
               </div>
 
               <div className="space-y-2">
-                <Label>Organization Type</Label>
+                <Label>{t('settings.type')}</Label>
                 <Select value={orgType} onValueChange={setOrgType}>
                   <SelectTrigger>
-                    <SelectValue placeholder="Select type" />
+                    <SelectValue placeholder={t('setupPage.selectType')} />
                   </SelectTrigger>
                   <SelectContent>
                     {ORGANIZATION_TYPES.map((type) => (
@@ -396,7 +401,7 @@ export default function EnterpriseSetup() {
               <div className="flex gap-3">
                 <Button variant="outline" onClick={() => setStep(1)}>
                   <ArrowLeft className="h-4 w-4" />
-                  Back
+                  {t('setupPage.back')}
                 </Button>
                 <Button
                   variant="hero"
@@ -404,7 +409,7 @@ export default function EnterpriseSetup() {
                   disabled={!orgName.trim() || !orgType}
                   onClick={() => setStep(3)}
                 >
-                  Continue
+                  {t('setupPage.continue')}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </div>
@@ -416,18 +421,18 @@ export default function EnterpriseSetup() {
           <Card className="animate-scale-in">
             <CardHeader>
               <div className="flex items-center justify-between">
-                <CardTitle>Choose Your Plan</CardTitle>
+                <CardTitle>{t('setupPage.chooseYourPlan')}</CardTitle>
                 {isAdmin && (
                   <Badge variant="secondary" className="gap-1">
                     <Shield className="h-3 w-3" />
-                    Admin - Free Access
+                    {t('setupPage.adminFreeAccess')}
                   </Badge>
                 )}
               </div>
               <CardDescription>
-                {isAdmin 
-                  ? 'As an admin, you can create organizations for free.'
-                  : 'Select the number of seats for your team.'
+                {isAdmin
+                  ? t('setupPage.adminCanCreateFree')
+                  : t('setupPage.selectSeatsForTeam')
                 }
               </CardDescription>
             </CardHeader>
@@ -445,9 +450,9 @@ export default function EnterpriseSetup() {
                   >
                     <span className="font-medium">{option.label}</span>
                     <span className={isAdmin ? 'text-primary font-medium' : 'text-muted-foreground'}>
-                      {option.value === 'custom' 
-                        ? (isAdmin ? 'Free' : 'Dynamic pricing')
-                        : (isAdmin ? 'Free' : `£${option.price}/month`)
+                      {option.value === 'custom'
+                        ? (isAdmin ? t('setupPage.free') : t('setupPage.dynamicPricing'))
+                        : (isAdmin ? t('setupPage.free') : t('setupPage.pricePerMonth', { price: option.price }))
                       }
                     </span>
                   </button>
@@ -458,7 +463,7 @@ export default function EnterpriseSetup() {
               {seatCount === 'custom' && (
                 <div className="p-4 bg-muted/50 rounded-lg border border-border space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="customSeats">Number of Seats</Label>
+                    <Label htmlFor="customSeats">{t('setupPage.numberOfSeats')}</Label>
                     <div className="flex items-center gap-3">
                       <Input
                         id="customSeats"
@@ -474,14 +479,14 @@ export default function EnterpriseSetup() {
                         }}
                         className="w-32 text-center"
                       />
-                      <span className="text-muted-foreground">seats</span>
+                      <span className="text-muted-foreground">{t('setupPage.seatsWord')}</span>
                       <span className="ml-auto text-lg font-semibold text-primary">
-                        {isAdmin ? 'Free' : `£${calculateCustomPrice(customSeatCount).toLocaleString()}/month`}
+                        {isAdmin ? t('setupPage.free') : t('setupPage.customPricePerMonth', { price: calculateCustomPrice(customSeatCount).toLocaleString() })}
                       </span>
                     </div>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    Enter any number of seats • £{PER_SEAT_RATE.toFixed(2)}/seat/month
+                    {t('setupPage.enterAnyNumberOfSeats', { rate: PER_SEAT_RATE.toFixed(2) })}
                   </p>
                 </div>
               )}
@@ -491,19 +496,19 @@ export default function EnterpriseSetup() {
                 <Card className="border-primary/20 bg-primary/5">
                   <CardContent className="p-6 space-y-4">
                     <p className="text-foreground">
-                      Need a customized enterprise solution or have special requirements?
+                      {t('setupPage.customSolutionQuestion')}
                     </p>
-                    <a 
+                    <a
                       href="mailto:info@theralinkapp.me?subject=Custom Enterprise Inquiry"
                       className="block"
                     >
                       <Button variant="hero" className="w-full">
                         <Mail className="h-4 w-4 mr-2" />
-                        Contact Theralink Team
+                        {t('setupPage.contactTheralinkTeam')}
                       </Button>
                     </a>
                     <p className="text-sm text-muted-foreground text-center">
-                      We'll get back to you within 24 hours
+                      {t('setupPage.getBackWithin24Hours')}
                     </p>
                   </CardContent>
                 </Card>
@@ -511,14 +516,14 @@ export default function EnterpriseSetup() {
 
               {!isAdmin && seatCount !== 'custom' && seatCount !== 'contact' && (
                 <p className="text-sm text-muted-foreground text-center">
-                  Need more seats? Select "Custom" for teams of {MIN_CUSTOM_SEATS}+ members.
+                  {t('setupPage.needMoreSeatsSelectCustom', { min: MIN_CUSTOM_SEATS })}
                 </p>
               )}
 
               {isAdmin && (
                 <div className="p-3 bg-primary/10 border border-primary/20 rounded-lg">
                   <p className="text-sm text-primary text-center">
-                    🎉 Admin privilege: Organization will be created at no cost
+                    {t('setupPage.adminPrivilegeNotice')}
                   </p>
                 </div>
               )}
@@ -527,7 +532,7 @@ export default function EnterpriseSetup() {
                 <div className="flex gap-3">
                   <Button variant="outline" onClick={() => setStep(2)}>
                     <ArrowLeft className="h-4 w-4" />
-                    Back
+                    {t('setupPage.back')}
                   </Button>
                   <Button
                     variant="hero"
@@ -538,27 +543,27 @@ export default function EnterpriseSetup() {
                     {loading ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                        {isAdmin ? 'Creating...' : 'Processing...'}
+                        {isAdmin ? t('setupPage.creating') : t('setupPage.processing')}
                       </>
                     ) : isAdmin ? (
                       <>
                         <Shield className="h-4 w-4 mr-2" />
-                        Create Free Organization
+                        {t('setupPage.createFreeOrg')}
                       </>
                     ) : (
                       <>
                         <CreditCard className="h-4 w-4 mr-2" />
-                        Continue to Payment
+                        {t('setupPage.continueToPayment')}
                       </>
                     )}
                   </Button>
                 </div>
               )}
-              
+
               {seatCount === 'contact' && (
                 <Button variant="outline" onClick={() => setStep(2)} className="w-full">
                   <ArrowLeft className="h-4 w-4 mr-2" />
-                  Back
+                  {t('setupPage.back')}
                 </Button>
               )}
             </CardContent>
@@ -568,16 +573,16 @@ export default function EnterpriseSetup() {
         {step === 4 && (
           <Card className="animate-scale-in">
             <CardHeader>
-              <CardTitle>Join Organization</CardTitle>
+              <CardTitle>{t('setupPage.joinOrgTitle')}</CardTitle>
               <CardDescription>
-                Enter the invite code you received.
+                {t('setupPage.enterInviteCodeDesc')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-2">
-                <Label>Invite Code</Label>
+                <Label>{t('setupPage.inviteCodeLabel')}</Label>
                 <Input
-                  placeholder="Enter invite code"
+                  placeholder={t('setupPage.enterInviteCode')}
                   value={inviteCode}
                   onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
                   className="text-center text-lg tracking-widest"
@@ -588,7 +593,7 @@ export default function EnterpriseSetup() {
               <div className="flex gap-3">
                 <Button variant="outline" onClick={() => setStep(1)}>
                   <ArrowLeft className="h-4 w-4" />
-                  Back
+                  {t('setupPage.back')}
                 </Button>
                 <Button
                   variant="hero"
@@ -596,7 +601,7 @@ export default function EnterpriseSetup() {
                   disabled={!inviteCode.trim() || loading}
                   onClick={handleJoinWithCode}
                 >
-                  {loading ? 'Joining...' : 'Join Organization'}
+                  {loading ? t('setupPage.joining') : t('setupPage.joinOrgButton')}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </div>

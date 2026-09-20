@@ -109,9 +109,21 @@
     "viewAllResources": "View all crisis resources",
     "continueWithTools": "Continue with support tools",
     "resources": {
-      "samaritans": { "name": "Samaritans", "description": "Free, 24/7, confidential", "display": "116 123" },
-      "crisisTextLine": { "name": "Crisis Text Line", "description": "Text support, 24/7", "display": "Text SHOUT to 85258" },
-      "emergencyServices": { "name": "Emergency Services", "description": "Immediate danger", "display": "999" }
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "Free, 24/7, confidential",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Crisis Text Line",
+        "description": "Text support, 24/7",
+        "display": "Text SHOUT to 85258"
+      },
+      "emergencyServices": {
+        "name": "Emergency Services",
+        "description": "Immediate danger",
+        "display": "999"
+      }
     }
   },
   "customSituationAI": {
@@ -165,5 +177,48 @@
   },
   "spiralSessionModal": {
     "dialogTitle": "Spiral Interruption"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Breathe in slowly...",
+      "hold": "Hold...",
+      "breatheOut": "Breathe out slowly...",
+      "safeHere": "You are safe. You are here."
+    },
+    "grounding": {
+      "see": "Look around. Name 5 things you can see.",
+      "touch": "Touch something near you. Notice 4 textures.",
+      "listen": "Listen. Notice 3 sounds around you.",
+      "smell": "Notice 2 things you can smell.",
+      "taste": "Notice 1 thing you can taste.",
+      "groundedPresent": "You are grounded. You are present."
+    },
+    "bodyScan": {
+      "feet": "Feel your feet on the ground.",
+      "legs": "Relax your legs. Let them be heavy.",
+      "belly": "Soften your belly. Release tension.",
+      "shoulders": "Drop your shoulders down.",
+      "jaw": "Unclench your jaw.",
+      "forehead": "Relax your forehead.",
+      "settling": "Your body is settling."
+    },
+    "exitCalmingExercise": "Exit calming exercise",
+    "safeHereTitle": "You're safe here",
+    "chooseWhatFeelsRight": "Choose what feels right for you now.",
+    "startBreathingAria": "Start Breathing Reset: 60 seconds of paced breathing",
+    "breathingResetTitle": "Breathing Reset",
+    "breathingResetDesc": "60 seconds of paced breathing",
+    "startGroundingAria": "Start 5-4-3-2-1 Grounding: sensory awareness exercise",
+    "groundingTitle": "5-4-3-2-1 Grounding",
+    "groundingDesc": "Sensory awareness exercise",
+    "startBodyScanAria": "Start Quick Body Scan: release tension in 45 seconds",
+    "bodyScanTitle": "Quick Body Scan",
+    "bodyScanDesc": "Release tension in 45 seconds",
+    "wantToTalkInstead": "Want to talk it through instead?",
+    "youDidIt": "You did it",
+    "takeAMoment": "Take a moment. You are here. You are okay.",
+    "tryAnotherExercise": "Try Another Exercise",
+    "feelingBetter": "I'm Feeling Better",
+    "stillStrugglingTalk": "Still struggling? Talk it through"
   }
 }

@@ -57,6 +57,51 @@
     "overthinking": "Overthinking",
     "general": "General Support"
   },
+  "circlesPage": {
+    "title": "Peer Circles",
+    "subtitle": "Moderated group support sessions. No private messaging. Safe boundaries.",
+    "pagePurpose": "Explore experiences similar to yours in small, moderated peer groups.",
+    "explainer": "Circles are live, moderator-led group sessions. A trained moderator starts and guides each meeting. You'll see the join link once you're a member.",
+    "riskFlagNotice": "Access to circles is temporarily limited. Please visit the <link>Get Help page</link>.",
+    "couldNotLoadCircles": "We could not load the circles just now. Your connection or our end may have hiccupped.",
+    "tryAgain": "Try again",
+    "allSessionsFull": "All sessions full",
+    "allCirclesFullNotice": "All circles for this topic are currently full. Join the waitlist to be notified when a spot opens or a new circle is created.",
+    "anotherCircle": "another circle",
+    "premiumGate": {
+      "title": "Peer Circles are a Premium Feature",
+      "description": "Connect with others on similar journeys in moderated, safe group sessions.",
+      "features": [
+        "11 topic-based support groups",
+        "Weekly live sessions",
+        "Professional moderation",
+        "Structured agendas"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Couldn't load circles",
+      "couldNotLoadDesc": "Pull to refresh or try again later.",
+      "errorTitle": "Error",
+      "somethingWentWrong": "Something went wrong.",
+      "onWaitlistTitle": "You're on the waitlist",
+      "onWaitlistDesc": "We'll notify you when a spot opens or another session is scheduled.",
+      "alreadyInCircleTitle": "Already in a circle",
+      "alreadyInCircleDesc": "You're a member of {{circle}}. Leave it first to join another.",
+      "oneCircleAtATime": "You can only be active in one circle at a time. Leave your current circle first.",
+      "alreadyMemberTitle": "Already a member",
+      "alreadyMemberDesc": "You are already an active member of this circle.",
+      "joinedCircleTitle": "Joined circle",
+      "joinedCircleDesc": "Welcome to the circle! Check the schedule for upcoming sessions.",
+      "leftCircleTitle": "Left circle",
+      "leftCircleDesc": "You have left the circle.",
+      "welcomeToCircleTitle": "Welcome to the circle!",
+      "welcomeToCircleDesc": "You are now an active member. Check the schedule for upcoming sessions.",
+      "inviteDeclinedTitle": "Invite declined",
+      "inviteDeclinedDesc": "You have been removed from the waitlist.",
+      "reportSubmittedTitle": "Report submitted",
+      "reportSubmittedDesc": "Thank you for helping keep our community safe."
+    }
+  },
   "days": {
     "sunday": "Sunday",
     "monday": "Monday",

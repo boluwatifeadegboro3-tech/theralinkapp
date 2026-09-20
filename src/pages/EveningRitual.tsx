@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -8,34 +10,36 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { useSmartBack } from '@/hooks/useSmartBack';
 
-const STEPS = [
+const getSteps = (t: TFunction) => [
   {
     id: 'arrived',
-    eyebrow: 'Step 1 of 3 · about a minute',
-    title: 'What landed today?',
-    helper: 'One thing. small or big. that you\'re carrying out of today.',
-    placeholder: 'A meeting that drained me. A laugh I needed. Something a friend said…',
+    eyebrow: t('eveningRitualPage.steps.arrived.eyebrow'),
+    title: t('eveningRitualPage.steps.arrived.title'),
+    helper: t('eveningRitualPage.steps.arrived.helper'),
+    placeholder: t('eveningRitualPage.steps.arrived.placeholder'),
   },
   {
     id: 'soft',
-    eyebrow: 'Step 2 of 3',
-    title: 'Where can you be a little softer with yourself tonight?',
-    helper: 'Not a fix. Just a small kindness.',
-    placeholder: 'Skip the dishes. Phone in another room. Earlier bed.',
+    eyebrow: t('eveningRitualPage.steps.soft.eyebrow'),
+    title: t('eveningRitualPage.steps.soft.title'),
+    helper: t('eveningRitualPage.steps.soft.helper'),
+    placeholder: t('eveningRitualPage.steps.soft.placeholder'),
   },
   {
     id: 'tomorrow',
-    eyebrow: 'Step 3 of 3',
-    title: 'What\'s the smallest next thing tomorrow?',
-    helper: 'One sentence. Not the whole list.',
-    placeholder: 'Reply to that one email. Drink water before coffee.',
+    eyebrow: t('eveningRitualPage.steps.tomorrow.eyebrow'),
+    title: t('eveningRitualPage.steps.tomorrow.title'),
+    helper: t('eveningRitualPage.steps.tomorrow.helper'),
+    placeholder: t('eveningRitualPage.steps.tomorrow.placeholder'),
   },
 ];
 
 export default function EveningRitual() {
+  const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
   const { user } = useAuth();
+  const STEPS = getSteps(t);
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<string[]>(['', '', '']);
   const [saving, setSaving] = useState(false);
@@ -55,7 +59,11 @@ export default function EveningRitual() {
     if (!user) return;
     // Store the person's own words, not the questions. Short labels keep the
     // entry readable in history without turning it into a transcript.
-    const LABELS = ['What landed', 'Being softer', 'Tomorrow'];
+    const LABELS = [
+      t('eveningRitualPage.labels.arrived'),
+      t('eveningRitualPage.labels.soft'),
+      t('eveningRitualPage.labels.tomorrow'),
+    ];
     const composed = STEPS.map((_, i) => (answers[i]?.trim() ? `${LABELS[i]}: ${answers[i].trim()}` : null))
       .filter(Boolean)
       .join('\n\n');
@@ -89,10 +97,10 @@ export default function EveningRitual() {
     });
     setSaving(false);
     if (error) {
-      toast.error('Could not save tonight\'s reflection');
+      toast.error(t('eveningRitualPage.saveFailed'));
       return;
     }
-    toast.success('Saved to your history');
+    toast.success(t('eveningRitualPage.saved'));
     setDone(true);
     setTimeout(() => navigate('/dashboard'), 2200);
   };
@@ -110,10 +118,10 @@ export default function EveningRitual() {
             <Check className="h-6 w-6" />
           </div>
           <h2 className="font-display font-light text-2xl text-foreground mb-3">
-            That's enough for tonight.
+            {t('eveningRitualPage.doneTitle')}
           </h2>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            You closed the day. Sleep when you can.
+            {t('eveningRitualPage.doneBody')}
           </p>
         </div>
       </div>
@@ -125,7 +133,7 @@ export default function EveningRitual() {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <header className="px-4 h-14 flex items-center">
-        <Button variant="ghost" size="icon" onClick={back} aria-label="Back">
+        <Button variant="ghost" size="icon" onClick={back} aria-label={t('eveningRitualPage.back')}>
           <ArrowLeft className="h-4 w-4" />
         </Button>
       </header>
@@ -152,10 +160,10 @@ export default function EveningRitual() {
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
               disabled={saving}
             >
-              Skip
+              {t('eveningRitualPage.skip')}
             </button>
             <Button onClick={next} disabled={saving} className="rounded-full px-6">
-              {step === STEPS.length - 1 ? (saving ? 'Closing…' : 'Close the day') : 'Next'}
+              {step === STEPS.length - 1 ? (saving ? t('eveningRitualPage.closing') : t('eveningRitualPage.closeTheDay')) : t('eveningRitualPage.next')}
               {step < STEPS.length - 1 && <ArrowRight className="h-4 w-4 ml-1.5" />}
             </Button>
           </div>

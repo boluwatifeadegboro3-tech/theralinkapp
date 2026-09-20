@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,13 +19,14 @@ type State =
   | { kind: "error"; message: string };
 
 const EmailUnsubscribe = () => {
+  const { t } = useTranslation('common');
   const [params] = useSearchParams();
   const token = params.get("token") ?? "";
   const [state, setState] = useState<State>({ kind: "validating" });
 
   useEffect(() => {
     if (!token) {
-      setState({ kind: "invalid", message: "No unsubscribe token provided." });
+      setState({ kind: "invalid", message: t('unsubscribePage.noToken') });
       return;
     }
     (async () => {
@@ -35,7 +37,7 @@ const EmailUnsubscribe = () => {
         );
         const data = await res.json();
         if (!res.ok) {
-          setState({ kind: "invalid", message: data.error ?? "Invalid token." });
+          setState({ kind: "invalid", message: data.error ?? t('unsubscribePage.invalidToken') });
           return;
         }
         if (data.valid === false && data.reason === "already_unsubscribed") {
@@ -43,12 +45,13 @@ const EmailUnsubscribe = () => {
         } else if (data.valid) {
           setState({ kind: "valid" });
         } else {
-          setState({ kind: "invalid", message: "Invalid or expired link." });
+          setState({ kind: "invalid", message: t('unsubscribePage.invalidOrExpired') });
         }
       } catch (e) {
-        setState({ kind: "invalid", message: "Could not validate link." });
+        setState({ kind: "invalid", message: t('unsubscribePage.couldNotValidate') });
       }
     })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
 
   const confirm = async () => {
@@ -63,7 +66,7 @@ const EmailUnsubscribe = () => {
     if (data?.success || data?.reason === "already_unsubscribed") {
       setState({ kind: "success" });
     } else {
-      setState({ kind: "error", message: data?.error ?? "Something went wrong." });
+      setState({ kind: "error", message: data?.error ?? t('unsubscribePage.somethingWentWrong') });
     }
   };
 
@@ -79,40 +82,40 @@ const EmailUnsubscribe = () => {
       <Card className="w-full max-w-md mx-auto shadow-sm">
 
         <CardHeader>
-          <CardTitle>Unsubscribe from Theralink emails</CardTitle>
-          <CardDescription>Manage your email preferences</CardDescription>
+          <CardTitle>{t('unsubscribePage.title')}</CardTitle>
+          <CardDescription>{t('unsubscribePage.subtitle')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           {state.kind === "validating" && (
             <div className="flex items-center gap-2 text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin" /> Validating link…
+              <Loader2 className="h-4 w-4 animate-spin" /> {t('unsubscribePage.validatingLink')}
             </div>
           )}
           {state.kind === "valid" && (
             <>
               <p className="text-sm text-muted-foreground">
-                Click below to confirm you no longer want to receive these emails.
+                {t('unsubscribePage.confirmPrompt')}
               </p>
               <Button onClick={confirm} className="w-full">
-                Confirm unsubscribe
+                {t('unsubscribePage.confirmButton')}
               </Button>
             </>
           )}
           {state.kind === "submitting" && (
             <div className="flex items-center gap-2 text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin" /> Processing…
+              <Loader2 className="h-4 w-4 animate-spin" /> {t('unsubscribePage.processing')}
             </div>
           )}
           {state.kind === "success" && (
             <div className="flex items-start gap-2 text-foreground">
               <CheckCircle2 className="h-5 w-5 text-primary mt-0.5" />
-              <p className="text-sm">You've been unsubscribed. We won't email you again.</p>
+              <p className="text-sm">{t('unsubscribePage.successMessage')}</p>
             </div>
           )}
           {state.kind === "already" && (
             <div className="flex items-start gap-2 text-foreground">
               <CheckCircle2 className="h-5 w-5 text-primary mt-0.5" />
-              <p className="text-sm">You're already unsubscribed.</p>
+              <p className="text-sm">{t('unsubscribePage.alreadyMessage')}</p>
             </div>
           )}
           {(state.kind === "invalid" || state.kind === "error") && (

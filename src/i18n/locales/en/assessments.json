@@ -86,5 +86,42 @@
     "zoneSevere": "Severe",
     "zoneLow": "Low",
     "zoneGood": "Good"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Assessment History",
+    "assessmentMetaTitle": "{{name}} Assessment",
+    "metaDescription": "Track your mental health with validated clinical screening tools",
+    "intro": "Evidence-based screening tools. Results are private and only shared with your connected therapist.",
+    "lastScore": "Last score:",
+    "viewAllHistory": "View all history",
+    "viewAllHistoryDesc": "Review past assessments and track your progress over time",
+    "viewHistory": "View History",
+    "takesAbout": "This assessment takes about {{minutes}} minutes.",
+    "questionsCount": "{{count}} questions",
+    "scoredRange": "each scored 0–{{max}}, max {{maxScore}}.",
+    "higherScoresBetter": "Higher scores indicate better wellbeing.",
+    "threeSubscales": "Three subscales: Depression, Anxiety, and Stress.",
+    "core10Range": "Mean score of ≤1.0 is within healthy range.",
+    "privacyNote": "Your responses are private and only visible to you and any therapist you're connected with.",
+    "previousResult": "Previous result",
+    "cancel": "Cancel",
+    "badges": {
+      "depression": "Depression",
+      "anxiety": "Anxiety",
+      "wellbeing": "Wellbeing",
+      "dass21": "Depression · Anxiety · Stress",
+      "core10": "Psychological distress",
+      "ors": "Session outcome",
+      "srs": "Therapeutic alliance"
+    },
+    "descriptions": {
+      "phq9": "Patient Health Questionnaire-9. Gold-standard depression screening",
+      "gad7": "Generalized Anxiety Disorder-7. Validated anxiety severity measure",
+      "who5": "WHO Wellbeing Index. Positive psychological wellbeing",
+      "dass21": "DASS-21. Three validated subscales in one comprehensive assessment",
+      "core10": "CORE-10. BACP-aligned distress measure widely used in UK therapy",
+      "ors": "ORS. Quick 4-item outcome measure for the start of each session",
+      "srs": "SRS. Quick 4-item alliance measure for the end of each session"
+    }
   }
 }
