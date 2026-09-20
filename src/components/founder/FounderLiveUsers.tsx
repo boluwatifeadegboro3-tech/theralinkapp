@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Search, RefreshCw } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { formatRegion } from '@/lib/regionLabels';
@@ -35,19 +36,19 @@ interface Counts {
 }
 
 /** "Now", "18 seconds ago", "2m 13s ago", "2h 14m ago", "Yesterday", "5 days ago". */
-export function relativeLastActive(iso: string | null): string {
-  if (!iso) return 'Never';
+export function relativeLastActive(iso: string | null, t: (key: string, opts?: any) => string): string {
+  if (!iso) return t('founderLiveUsers.never');
   const then = new Date(iso).getTime();
   const secs = Math.max(0, Math.floor((Date.now() - then) / 1000));
-  if (secs < 10) return 'Now';
-  if (secs < 60) return `${secs} seconds ago`;
+  if (secs < 10) return t('founderLiveUsers.now');
+  if (secs < 60) return t('founderLiveUsers.secondsAgo', { count: secs });
   const mins = Math.floor(secs / 60);
-  if (mins < 60) return `${mins}m ${secs % 60}s ago`;
+  if (mins < 60) return t('founderLiveUsers.minutesSecondsAgo', { minutes: mins, seconds: secs % 60 });
   const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return `${hrs}h ${mins % 60}m ago`;
+  if (hrs < 24) return t('founderLiveUsers.hoursMinutesAgo', { hours: hrs, minutes: mins % 60 });
   const days = Math.floor(hrs / 24);
-  if (days === 1) return 'Yesterday';
-  if (days < 30) return `${days} days ago`;
+  if (days === 1) return t('founderLiveUsers.yesterday');
+  if (days < 30) return t('founderLiveUsers.daysAgo', { count: days });
   return new Date(iso).toLocaleDateString();
 }
 
@@ -62,6 +63,7 @@ function exactStamp(iso: string | null): string {
  * re-renders relative times every second so "last active" is genuinely live.
  */
 export function FounderLiveUsers() {
+  const { t } = useTranslation('admin');
   const [users, setUsers] = useState<LiveUser[]>([]);
   const [counts, setCounts] = useState<Counts | null>(null);
   const [search, setSearch] = useState('');
@@ -103,27 +105,27 @@ export function FounderLiveUsers() {
 
   const cards = useMemo(
     () => [
-      { label: 'Online now', value: counts?.online_now ?? 0 },
-      { label: 'Active today', value: counts?.active_today ?? 0 },
-      { label: 'Active this week', value: counts?.active_week ?? 0 },
-      { label: 'Active this month', value: counts?.active_month ?? 0 },
-      { label: 'Total users', value: counts?.total_users ?? 0 },
+      { label: t('founderLiveUsers.onlineNow'), value: counts?.online_now ?? 0 },
+      { label: t('founderLiveUsers.activeToday'), value: counts?.active_today ?? 0 },
+      { label: t('founderLiveUsers.activeThisWeek'), value: counts?.active_week ?? 0 },
+      { label: t('founderLiveUsers.activeThisMonth'), value: counts?.active_month ?? 0 },
+      { label: t('founderLiveUsers.totalUsers'), value: counts?.total_users ?? 0 },
     ],
-    [counts],
+    [counts, t],
   );
 
   return (
     <div className="mb-10">
       <div className="flex items-center justify-between gap-4 mb-3">
         <h2 className="text-[11px] uppercase tracking-[0.2em] font-medium" style={{ color: taupe }}>
-          Live presence
+          {t('founderLiveUsers.livePresence')}
         </h2>
         <button
           onClick={() => void load()}
           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs"
           style={{ border: `1px solid ${taupeBorder}`, color: forest }}
         >
-          <RefreshCw className="w-3 h-3" /> Refresh
+          <RefreshCw className="w-3 h-3" /> {t('founderLiveUsers.refresh')}
         </button>
       </div>
 
@@ -142,7 +144,7 @@ export function FounderLiveUsers() {
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by name or email"
+            placeholder={t('founderLiveUsers.searchPlaceholder')}
             className="w-full pl-9 pr-3 py-2 rounded-md text-sm bg-transparent outline-none"
             style={{ border: `1px solid ${taupeBorder}`, color: forest }}
           />
@@ -150,14 +152,26 @@ export function FounderLiveUsers() {
       </div>
 
       {error && <p className="text-sm" style={{ color: '#B85A3E' }}>{error}</p>}
-      {loading && <p className="text-sm" style={{ color: taupe }}>Loading users…</p>}
+      {loading && <p className="text-sm" style={{ color: taupe }}>{t('founderLiveUsers.loadingUsers')}</p>}
 
       {!loading && (
         <div className="overflow-x-auto rounded-md" style={{ border: `1px solid ${taupeBorder}` }}>
           <table className="w-full text-sm">
             <thead>
               <tr style={{ background: cream, color: taupe }} className="text-[10px] uppercase tracking-[0.12em]">
-                {['User', 'Signed up from', 'Role', 'Region', 'Therapist', 'Check-ins', 'Journals', 'AI', 'Streak', 'Last active', 'Last seen'].map((h) => (
+                {[
+                  t('founderLiveUsers.columns.user'),
+                  t('founderLiveUsers.columns.signedUpFrom'),
+                  t('founderLiveUsers.columns.role'),
+                  t('founderLiveUsers.columns.region'),
+                  t('founderLiveUsers.columns.therapist'),
+                  t('founderLiveUsers.columns.checkIns'),
+                  t('founderLiveUsers.columns.journals'),
+                  t('founderLiveUsers.columns.ai'),
+                  t('founderLiveUsers.columns.streak'),
+                  t('founderLiveUsers.columns.lastActive'),
+                  t('founderLiveUsers.columns.lastSeen'),
+                ].map((h) => (
                   <th key={h} className="text-left font-medium px-3 py-2 whitespace-nowrap">{h}</th>
                 ))}
               </tr>
@@ -171,10 +185,10 @@ export function FounderLiveUsers() {
                       <div className="font-medium">{u.name}</div>
                       <div className="text-xs" style={{ color: taupe }}>{u.email ?? '—'}</div>
                     </td>
-                    <td className="px-3 py-2 capitalize">{u.signup_source || 'Direct'}</td>
-                    <td className="px-3 py-2">{u.is_therapist ? 'Therapist' : 'Client'}</td>
+                    <td className="px-3 py-2 capitalize">{u.signup_source || t('founderLiveUsers.direct')}</td>
+                    <td className="px-3 py-2">{u.is_therapist ? t('founderLiveUsers.therapistLabel') : t('founderLiveUsers.client')}</td>
                     <td className="px-3 py-2">{formatRegion(u.country)}</td>
-                    <td className="px-3 py-2">{u.therapist_connected ? 'Connected' : '—'}</td>
+                    <td className="px-3 py-2">{u.therapist_connected ? t('founderLiveUsers.connected') : '—'}</td>
                     <td className="px-3 py-2">{u.check_ins}</td>
                     <td className="px-3 py-2">{u.reflections}</td>
                     <td className="px-3 py-2">{u.ai_chats}</td>
@@ -185,7 +199,7 @@ export function FounderLiveUsers() {
                           className="inline-block w-1.5 h-1.5 rounded-full"
                           style={{ background: online ? '#3F8F65' : taupeBorder }}
                         />
-                        {online ? 'Online' : relativeLastActive(u.last_active_at)}
+                        {online ? t('founderLiveUsers.online') : relativeLastActive(u.last_active_at, t)}
                       </span>
                     </td>
                     <td className="px-3 py-2 whitespace-nowrap text-xs" style={{ color: taupe }}>
@@ -197,7 +211,7 @@ export function FounderLiveUsers() {
               {users.length === 0 && (
                 <tr>
                   <td colSpan={11} className="px-3 py-6 text-center text-sm" style={{ color: taupe }}>
-                    No users match that search.
+                    {t('founderLiveUsers.noUsersMatch')}
                   </td>
                 </tr>
               )}

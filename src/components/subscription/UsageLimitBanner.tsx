@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { MessageSquare, Sparkles, Lock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -11,6 +12,7 @@ interface UsageLimitBannerProps {
 }
 
 export function UsageLimitBanner({ onUpgradeClick }: UsageLimitBannerProps) {
+  const { t } = useTranslation('subscription');
   const { usage, limit, remaining, canSend, loading } = useAIChatUsage();
   const { isPremium, createCheckout } = useSubscription();
 
@@ -33,17 +35,17 @@ export function UsageLimitBanner({ onUpgradeClick }: UsageLimitBannerProps) {
             <Lock className="w-5 h-5 text-destructive" />
           </div>
           <div className="flex-1">
-            <h4 className="font-semibold text-foreground">Daily limit reached</h4>
+            <h4 className="font-semibold text-foreground">{t('usageLimitBanner.dailyLimitReached')}</h4>
             <p className="text-sm text-muted-foreground mt-1">
-              You've used all {limit} free AI messages for today. Upgrade to Premium for unlimited conversations.
+              {t('usageLimitBanner.usedAllMessages', { limit })}
             </p>
-            <Button 
-              size="sm" 
+            <Button
+              size="sm"
               className="mt-3"
               onClick={() => onUpgradeClick ? onUpgradeClick() : createCheckout('monthly')}
             >
               <Sparkles className="w-4 h-4 mr-2" />
-              Upgrade to Premium
+              {t('usageLimitBanner.upgradeToPremium')}
             </Button>
           </div>
         </div>
@@ -62,17 +64,17 @@ export function UsageLimitBanner({ onUpgradeClick }: UsageLimitBannerProps) {
           <div className="flex items-center gap-2">
             <MessageSquare className="w-4 h-4 text-warning" />
             <span className="text-sm font-medium">
-              {remaining} message{remaining === 1 ? '' : 's'} left today
+              {t('usageLimitBanner.messagesLeft', { count: remaining as number })}
             </span>
           </div>
-          <Button 
-            size="sm" 
+          <Button
+            size="sm"
             variant="outline"
             className="h-7 text-xs"
             onClick={() => onUpgradeClick ? onUpgradeClick() : createCheckout('monthly')}
           >
             <Sparkles className="w-3 h-3 mr-1" />
-            Upgrade
+            {t('usageLimitBanner.upgrade')}
           </Button>
         </div>
         <Progress value={usagePercent} className="mt-2 h-1.5" />

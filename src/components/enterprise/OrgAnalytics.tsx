@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { BarChart3, TrendingUp, Users, Target, Heart, Brain } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -24,17 +25,19 @@ interface OrgAnalyticsProps {
 }
 
 export function OrgAnalytics({ analytics, memberCount }: OrgAnalyticsProps) {
+  const { t } = useTranslation('enterprise');
+
   if (!analytics || memberCount < 5) {
     return (
       <Card>
         <CardContent className="p-8 text-center">
           <BarChart3 className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-          <h3 className="font-semibold text-lg mb-2">More Data Needed</h3>
+          <h3 className="font-semibold text-lg mb-2">{t('orgAnalytics.moreDataNeeded')}</h3>
           <p className="text-muted-foreground">
-            Analytics require at least 5 active members with check in data.
+            {t('orgAnalytics.moreDataNeededBody')}
             {memberCount > 0 && (
               <span className="block mt-2">
-                Currently: {memberCount} member{memberCount !== 1 ? 's' : ''}
+                {t('orgAnalytics.currentlyMembers', { count: memberCount })}
               </span>
             )}
           </p>
@@ -50,36 +53,36 @@ export function OrgAnalytics({ analytics, memberCount }: OrgAnalyticsProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Target className="h-5 w-5" />
-            Engagement Metrics
+            {t('orgAnalytics.engagementMetrics')}
           </CardTitle>
           <CardDescription>
-            How actively your team is using the platform
+            {t('orgAnalytics.engagementMetricsDesc')}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="space-y-3">
             <div className="flex justify-between items-center">
-              <span className="text-sm font-medium">Weekly Active Rate</span>
+              <span className="text-sm font-medium">{t('orgAnalytics.weeklyActiveRate')}</span>
               <span className="text-sm text-muted-foreground">
                 {Math.round(analytics.engagementRate)}%
               </span>
             </div>
             <Progress value={analytics.engagementRate} className="h-2" />
             <p className="text-xs text-muted-foreground">
-              Percentage of members who checked in this week
+              {t('orgAnalytics.weeklyActiveRateDesc')}
             </p>
           </div>
 
           <div className="space-y-3">
             <div className="flex justify-between items-center">
-              <span className="text-sm font-medium">Assessment Completion</span>
+              <span className="text-sm font-medium">{t('orgAnalytics.assessmentCompletion')}</span>
               <span className="text-sm text-muted-foreground">
                 {Math.round(analytics.assessmentCompletionRate)}%
               </span>
             </div>
             <Progress value={analytics.assessmentCompletionRate} className="h-2" />
             <p className="text-xs text-muted-foreground">
-              Members who have completed at least one clinical assessment
+              {t('orgAnalytics.assessmentCompletionDesc')}
             </p>
           </div>
         </CardContent>
@@ -90,10 +93,10 @@ export function OrgAnalytics({ analytics, memberCount }: OrgAnalyticsProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <TrendingUp className="h-5 w-5" />
-            Wellness Trends
+            {t('orgAnalytics.wellnessTrends')}
           </CardTitle>
           <CardDescription>
-            Aggregated, anonymous wellness indicators
+            {t('orgAnalytics.wellnessTrendsDesc')}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -105,11 +108,11 @@ export function OrgAnalytics({ analytics, memberCount }: OrgAnalyticsProps) {
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{analytics.averageMoodScore.toFixed(1)}</p>
-                  <p className="text-sm text-muted-foreground">Average Mood Score</p>
+                  <p className="text-sm text-muted-foreground">{t('orgAnalytics.averageMoodScore')}</p>
                 </div>
               </div>
               <p className="text-xs text-muted-foreground">
-                Scale of 1-10, where 10 is excellent
+                {t('orgAnalytics.averageMoodScoreDesc')}
               </p>
             </div>
 
@@ -120,11 +123,11 @@ export function OrgAnalytics({ analytics, memberCount }: OrgAnalyticsProps) {
                 </div>
                 <div>
                   <p className="text-2xl font-bold">{analytics.averageStressScore.toFixed(1)}</p>
-                  <p className="text-sm text-muted-foreground">Average Stress Level</p>
+                  <p className="text-sm text-muted-foreground">{t('orgAnalytics.averageStressLevel')}</p>
                 </div>
               </div>
               <p className="text-xs text-muted-foreground">
-                Scale of 1-10, where 1 is minimal stress
+                {t('orgAnalytics.averageStressLevelDesc')}
               </p>
             </div>
           </div>
@@ -134,21 +137,21 @@ export function OrgAnalytics({ analytics, memberCount }: OrgAnalyticsProps) {
       {/* Wellbeing Breakdown */}
       <Card>
         <CardHeader>
-          <CardTitle>Wellbeing Distribution</CardTitle>
+          <CardTitle>{t('orgAnalytics.wellbeingDistribution')}</CardTitle>
           <CardDescription>
-            Based on WHO-5 Wellbeing Index scores
+            {t('orgAnalytics.wellbeingDistributionDesc')}
           </CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-4">
             <div>
               <div className="flex justify-between mb-1">
-                <span className="text-sm font-medium text-success">Good Wellbeing (50%+)</span>
+                <span className="text-sm font-medium text-success">{t('orgAnalytics.goodWellbeing')}</span>
                 <span className="text-sm">{Math.round(analytics.wellBeingDistribution.good)}%</span>
               </div>
               <div className="h-8 bg-muted rounded-lg overflow-hidden">
-                <div 
-                  className="h-full bg-success transition-all" 
+                <div
+                  className="h-full bg-success transition-all"
                   style={{ width: `${analytics.wellBeingDistribution.good}%` }}
                 />
               </div>
@@ -156,12 +159,12 @@ export function OrgAnalytics({ analytics, memberCount }: OrgAnalyticsProps) {
 
             <div>
               <div className="flex justify-between mb-1">
-                <span className="text-sm font-medium text-warning">Moderate (29-50%)</span>
+                <span className="text-sm font-medium text-warning">{t('orgAnalytics.moderateWellbeing')}</span>
                 <span className="text-sm">{Math.round(analytics.wellBeingDistribution.moderate)}%</span>
               </div>
               <div className="h-8 bg-muted rounded-lg overflow-hidden">
-                <div 
-                  className="h-full bg-warning transition-all" 
+                <div
+                  className="h-full bg-warning transition-all"
                   style={{ width: `${analytics.wellBeingDistribution.moderate}%` }}
                 />
               </div>
@@ -169,12 +172,12 @@ export function OrgAnalytics({ analytics, memberCount }: OrgAnalyticsProps) {
 
             <div>
               <div className="flex justify-between mb-1">
-                <span className="text-sm font-medium text-destructive">Low Wellbeing (&lt;29%)</span>
+                <span className="text-sm font-medium text-destructive">{t('orgAnalytics.lowWellbeing')}</span>
                 <span className="text-sm">{Math.round(analytics.wellBeingDistribution.low)}%</span>
               </div>
               <div className="h-8 bg-muted rounded-lg overflow-hidden">
-                <div 
-                  className="h-full bg-destructive transition-all" 
+                <div
+                  className="h-full bg-destructive transition-all"
                   style={{ width: `${analytics.wellBeingDistribution.low}%` }}
                 />
               </div>
@@ -182,7 +185,7 @@ export function OrgAnalytics({ analytics, memberCount }: OrgAnalyticsProps) {
           </div>
 
           <p className="text-xs text-muted-foreground mt-4">
-            WHO recommends intervention when wellbeing scores fall below 50%.
+            {t('orgAnalytics.whoRecommendation')}
           </p>
         </CardContent>
       </Card>
@@ -192,18 +195,18 @@ export function OrgAnalytics({ analytics, memberCount }: OrgAnalyticsProps) {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Users className="h-5 w-5" />
-            Weekly Activity Summary
+            {t('orgAnalytics.weeklyActivitySummary')}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <div className="grid grid-cols-2 gap-4">
             <div className="text-center p-4 bg-muted/50 rounded-lg">
               <p className="text-3xl font-bold text-primary">{analytics.checkInsThisWeek}</p>
-              <p className="text-sm text-muted-foreground">Check-ins This Week</p>
+              <p className="text-sm text-muted-foreground">{t('orgAnalytics.checkInsThisWeek')}</p>
             </div>
             <div className="text-center p-4 bg-muted/50 rounded-lg">
               <p className="text-3xl font-bold text-primary">{analytics.modulesCompletedThisWeek}</p>
-              <p className="text-sm text-muted-foreground">Modules Completed</p>
+              <p className="text-sm text-muted-foreground">{t('orgAnalytics.modulesCompleted')}</p>
             </div>
           </div>
         </CardContent>

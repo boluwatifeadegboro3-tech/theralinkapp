@@ -410,9 +410,18 @@
     "description": "A 2-3 minute assessment to understand your current burnout risk.",
     "introListLabel": "This assessment evaluates three burnout dimensions:",
     "dimensions": {
-      "overload": { "label": "Overload", "desc": "Too much demand, too little capacity" },
-      "underRecovery": { "label": "Under-recovery", "desc": "Insufficient rest and restoration" },
-      "meaningErosion": { "label": "Meaning erosion", "desc": "Disconnection from purpose" }
+      "overload": {
+        "label": "Overload",
+        "desc": "Too much demand, too little capacity"
+      },
+      "underRecovery": {
+        "label": "Under-recovery",
+        "desc": "Insufficient rest and restoration"
+      },
+      "meaningErosion": {
+        "label": "Meaning erosion",
+        "desc": "Disconnection from purpose"
+      }
     },
     "historyMeaningShort": "Meaning",
     "startAssessment": "Start Assessment",
@@ -427,15 +436,33 @@
     "seeResults": "See Results",
     "saveFailed": "Failed to save assessment",
     "questions": {
-      "q1": { "text": "I feel like I have too many responsibilities right now." },
-      "q2": { "text": "I struggle to complete tasks that used to feel manageable." },
-      "q3": { "text": "I feel overwhelmed by my to-do list." },
-      "q4": { "text": "I don't have enough time for rest or hobbies." },
-      "q5": { "text": "Even after sleeping, I still feel tired." },
-      "q6": { "text": "I can't remember the last time I felt truly relaxed." },
-      "q7": { "text": "My work feels meaningless or pointless." },
-      "q8": { "text": "I feel disconnected from why I started doing what I do." },
-      "q9": { "text": "I go through the motions without feeling engaged." }
+      "q1": {
+        "text": "I feel like I have too many responsibilities right now."
+      },
+      "q2": {
+        "text": "I struggle to complete tasks that used to feel manageable."
+      },
+      "q3": {
+        "text": "I feel overwhelmed by my to-do list."
+      },
+      "q4": {
+        "text": "I don't have enough time for rest or hobbies."
+      },
+      "q5": {
+        "text": "Even after sleeping, I still feel tired."
+      },
+      "q6": {
+        "text": "I can't remember the last time I felt truly relaxed."
+      },
+      "q7": {
+        "text": "My work feels meaningless or pointless."
+      },
+      "q8": {
+        "text": "I feel disconnected from why I started doing what I do."
+      },
+      "q9": {
+        "text": "I go through the motions without feeling engaged."
+      }
     },
     "responseOptions": {
       "notAtAll": "Not at all",
@@ -551,22 +578,42 @@
       "secure": {
         "name": "Secure",
         "core": "Comfortable with closeness and independence",
-        "traits": ["Trusts others and themselves", "Communicates needs openly", "Handles conflict constructively", "Can be alone without anxiety"]
+        "traits": [
+          "Trusts others and themselves",
+          "Communicates needs openly",
+          "Handles conflict constructively",
+          "Can be alone without anxiety"
+        ]
       },
       "anxious": {
         "name": "Anxious",
         "core": "Craves closeness but fears rejection",
-        "traits": ["Needs frequent reassurance", "Hyper-aware of partner's mood", "Fear of abandonment", "May become clingy under stress"]
+        "traits": [
+          "Needs frequent reassurance",
+          "Hyper-aware of partner's mood",
+          "Fear of abandonment",
+          "May become clingy under stress"
+        ]
       },
       "avoidant": {
         "name": "Avoidant",
         "core": "Values independence, uncomfortable with vulnerability",
-        "traits": ["Withdraws when things get close", "Difficulty expressing emotions", "Values self-reliance highly", "May seem distant or dismissive"]
+        "traits": [
+          "Withdraws when things get close",
+          "Difficulty expressing emotions",
+          "Values self-reliance highly",
+          "May seem distant or dismissive"
+        ]
       },
       "disorganised": {
         "name": "Disorganised",
         "core": "Wants closeness but fears it. push-pull dynamic",
-        "traits": ["Unpredictable in relationships", "Difficulty trusting others", "May swing between anxious and avoidant", "Often linked to early trauma"]
+        "traits": [
+          "Unpredictable in relationships",
+          "Difficulty trusting others",
+          "May swing between anxious and avoidant",
+          "Often linked to early trauma"
+        ]
       }
     }
   },
@@ -581,22 +628,42 @@
       "fight": {
         "name": "Fight",
         "description": "Confrontation, anger, aggression, feeling the need to control",
-        "signs": ["Clenched jaw or fists", "Raised voice", "Urge to argue", "Feeling \"fired up\""]
+        "signs": [
+          "Clenched jaw or fists",
+          "Raised voice",
+          "Urge to argue",
+          "Feeling \"fired up\""
+        ]
       },
       "flight": {
         "name": "Flight",
         "description": "Escape, avoidance, restlessness, urge to leave",
-        "signs": ["Restless legs", "Difficulty sitting still", "Urge to run away", "Avoiding situations"]
+        "signs": [
+          "Restless legs",
+          "Difficulty sitting still",
+          "Urge to run away",
+          "Avoiding situations"
+        ]
       },
       "freeze": {
         "name": "Freeze",
         "description": "Shutdown, numbness, dissociation, feeling stuck",
-        "signs": ["Feeling \"blank\"", "Unable to move or speak", "Zoning out", "Feeling detached"]
+        "signs": [
+          "Feeling \"blank\"",
+          "Unable to move or speak",
+          "Zoning out",
+          "Feeling detached"
+        ]
       },
       "fawn": {
         "name": "Fawn",
         "description": "People-pleasing, over-accommodating, suppressing own needs",
-        "signs": ["Agreeing to avoid conflict", "Difficulty saying no", "Prioritising others' feelings", "Losing sense of self"]
+        "signs": [
+          "Agreeing to avoid conflict",
+          "Difficulty saying no",
+          "Prioritising others' feelings",
+          "Losing sense of self"
+        ]
       }
     }
   },
@@ -611,21 +678,36 @@
         "name": "Hyperarousal",
         "position": "Above the window",
         "description": "Too activated. fight/flight mode",
-        "signs": ["Anxiety, panic, rage", "Racing thoughts", "Hypervigilance", "Difficulty sleeping"],
+        "signs": [
+          "Anxiety, panic, rage",
+          "Racing thoughts",
+          "Hypervigilance",
+          "Difficulty sleeping"
+        ],
         "regulation": "Grounding, slow breathing, cold water (TIPP)"
       },
       "windowOfTolerance": {
         "name": "Window of Tolerance",
         "position": "Optimal zone",
         "description": "Regulated. able to think, feel, and function",
-        "signs": ["Can process emotions", "Thinking clearly", "Connected to body", "Present in the moment"],
+        "signs": [
+          "Can process emotions",
+          "Thinking clearly",
+          "Connected to body",
+          "Present in the moment"
+        ],
         "regulation": "This is where you want to be. the goal of regulation skills"
       },
       "hypoarousal": {
         "name": "Hypoarousal",
         "position": "Below the window",
         "description": "Shutdown. freeze/collapse mode",
-        "signs": ["Numbness, flatness", "Disconnection, dissociation", "Feeling \"foggy\"", "Lack of energy or motivation"],
+        "signs": [
+          "Numbness, flatness",
+          "Disconnection, dissociation",
+          "Feeling \"foggy\"",
+          "Lack of energy or motivation"
+        ],
         "regulation": "Movement, sensory stimulation, temperature change"
       }
     }
@@ -676,10 +758,32 @@
     "toastSavedTitle": "Plan saved",
     "toastSavedDesc": "Your relapse prevention plan has been updated.",
     "sections": {
-      "triggers": { "title": "My triggers", "subtitle": "Situations, people, or feelings that could lead to a setback", "placeholder": "e.g., Stress at work, being alone on weekends..." },
-      "earlyWarningSignals": { "title": "Early warning signs", "subtitle": "How would you know you're starting to slip?", "placeholder": "e.g., Skipping meals, isolating from friends..." },
-      "copingStrategies": { "title": "My coping strategies", "subtitle": "What has helped you before? What will you do instead?", "placeholder": "e.g., Call a friend, go for a walk, use breathing exercises..." },
-      "supportContacts": { "title": "My support network", "subtitle": "People who can help when things get tough", "placeholder": "e.g., My therapist, my best friend Sarah..." }
+      "triggers": {
+        "title": "My triggers",
+        "subtitle": "Situations, people, or feelings that could lead to a setback",
+        "placeholder": "e.g., Stress at work, being alone on weekends..."
+      },
+      "earlyWarningSignals": {
+        "title": "Early warning signs",
+        "subtitle": "How would you know you're starting to slip?",
+        "placeholder": "e.g., Skipping meals, isolating from friends..."
+      },
+      "copingStrategies": {
+        "title": "My coping strategies",
+        "subtitle": "What has helped you before? What will you do instead?",
+        "placeholder": "e.g., Call a friend, go for a walk, use breathing exercises..."
+      },
+      "supportContacts": {
+        "title": "My support network",
+        "subtitle": "People who can help when things get tough",
+        "placeholder": "e.g., My therapist, my best friend Sarah..."
+      }
     }
+  },
+  "needFinder": {
+    "showMe": "Show me",
+    "basedOnWhatYouWrote": "Based on what you wrote. These stay here while you work through them.",
+    "openAgain": "Opened — start again",
+    "open": "Open"
   }
 }

@@ -64,5 +64,62 @@
     "referrals": "Your Referrals",
     "pending": "Pending",
     "converted": "Converted"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": { "title": "Spiral Interruption", "benefit": "Unlimited crisis support when you need it most" },
+      "calmNow": { "title": "Calm-Now", "benefit": "Unlimited personalized calming techniques" },
+      "aiChat": { "title": "AI Check-ins", "benefit": "Unlimited conversations with your AI companion" }
+    },
+    "dailyLimitReached": "Daily Limit Reached",
+    "usedAllowance": "You've used your daily {{feature}} allowance.",
+    "resetsIn_one": "Resets in {{count}} hour",
+    "resetsIn_other": "Resets in {{count}} hours",
+    "upgradeToPremium": "Upgrade to Premium",
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "perYear": "/yr",
+    "maybeLater": "Maybe later"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Error",
+    "checkoutErrorDesc": "Failed to start checkout. Please try again.",
+    "manageErrorDesc": "Failed to open subscription management.",
+    "premiumActive": "Premium Active",
+    "renewsOn": "Renews on {{date}}",
+    "manageSubscription": "Manage Subscription",
+    "upgradeToPremium": "Upgrade to Premium",
+    "unlimitedAiChat": "Unlimited AI chat & more",
+    "upgrade": "Upgrade",
+    "premium": "Premium",
+    "monthly": "Monthly",
+    "annual": "Annual",
+    "perMonth": "/month",
+    "perYear": "/year",
+    "subscribeMonthly": "Subscribe Monthly",
+    "subscribeAnnually": "Subscribe Annually"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Unlimited AI coaching with memory",
+      "unlimitedSpiralCalmNow": "Unlimited Spiral Interruption & Calm-Now",
+      "contextAware": "Context-aware personalized responses",
+      "nightMode": "Night-time mode",
+      "priorityAccess": "Priority access to new features"
+    },
+    "welcomeTitle": "Welcome to Premium! 🎉",
+    "thankYou": "Thank you for subscribing! You now have access to all premium features.",
+    "unlockedFeatures": "Your unlocked features:",
+    "receiptNotice": "A receipt has been sent to your email from Stripe.",
+    "tryAiCoaching": "Try AI Coaching Now",
+    "continueToDashboard": "Continue to Dashboard"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Daily limit reached",
+    "usedAllMessages": "You've used all {{limit}} free AI messages for today. Upgrade to Premium for unlimited conversations.",
+    "upgradeToPremium": "Upgrade to Premium",
+    "messagesLeft_one": "{{count}} message left today",
+    "messagesLeft_other": "{{count}} messages left today",
+    "upgrade": "Upgrade"
   }
 }

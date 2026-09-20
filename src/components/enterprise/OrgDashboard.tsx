@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { TrendingUp, TrendingDown, Minus, Users, Heart, Brain, Activity } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
@@ -33,7 +34,8 @@ interface OrgDashboardProps {
 }
 
 export function OrgDashboard({ organization, analytics, memberCount, license }: OrgDashboardProps) {
-  const TrendIcon = analytics?.moodTrend === 'up' 
+  const { t } = useTranslation('enterprise');
+  const TrendIcon = analytics?.moodTrend === 'up'
     ? TrendingUp 
     : analytics?.moodTrend === 'down' 
     ? TrendingDown 
@@ -57,7 +59,7 @@ export function OrgDashboard({ organization, analytics, memberCount, license }: 
               </div>
               <div>
                 <p className="text-2xl font-bold">{memberCount}</p>
-                <p className="text-sm text-muted-foreground">Active Members</p>
+                <p className="text-sm text-muted-foreground">{t('orgDashboard.activeMembers')}</p>
               </div>
             </div>
           </CardContent>
@@ -76,7 +78,7 @@ export function OrgDashboard({ organization, analytics, memberCount, license }: 
                   </p>
                   <TrendIcon className={`w-4 h-4 ${trendColor}`} />
                 </div>
-                <p className="text-sm text-muted-foreground">Avg Mood (1-10)</p>
+                <p className="text-sm text-muted-foreground">{t('orgDashboard.avgMood')}</p>
               </div>
             </div>
           </CardContent>
@@ -92,7 +94,7 @@ export function OrgDashboard({ organization, analytics, memberCount, license }: 
                 <p className="text-2xl font-bold">
                   {analytics?.averageStressScore?.toFixed(1) || '-'}
                 </p>
-                <p className="text-sm text-muted-foreground">Avg Stress (1-10)</p>
+                <p className="text-sm text-muted-foreground">{t('orgDashboard.avgStress')}</p>
               </div>
             </div>
           </CardContent>
@@ -108,7 +110,7 @@ export function OrgDashboard({ organization, analytics, memberCount, license }: 
                 <p className="text-2xl font-bold">
                   {analytics?.engagementRate ? `${Math.round(analytics.engagementRate)}%` : '-'}
                 </p>
-                <p className="text-sm text-muted-foreground">Engagement Rate</p>
+                <p className="text-sm text-muted-foreground">{t('orgDashboard.engagementRate')}</p>
               </div>
             </div>
           </CardContent>
@@ -118,16 +120,16 @@ export function OrgDashboard({ organization, analytics, memberCount, license }: 
       {/* Wellbeing Distribution */}
       <Card>
         <CardHeader>
-          <CardTitle>Team Wellbeing Distribution</CardTitle>
+          <CardTitle>{t('orgDashboard.teamWellbeingDistribution')}</CardTitle>
           <CardDescription>
-            Anonymized aggregate view of wellbeing across your organization
+            {t('orgDashboard.teamWellbeingDistributionDesc')}
           </CardDescription>
         </CardHeader>
         <CardContent>
           {analytics?.wellBeingDistribution ? (
             <div className="space-y-4">
               <div className="flex items-center gap-4">
-                <div className="w-20 text-sm font-medium text-success">Good</div>
+                <div className="w-20 text-sm font-medium text-success">{t('orgDashboard.good')}</div>
                 <div className="flex-1">
                   <Progress value={analytics.wellBeingDistribution.good} className="h-3" />
                 </div>
@@ -136,7 +138,7 @@ export function OrgDashboard({ organization, analytics, memberCount, license }: 
                 </div>
               </div>
               <div className="flex items-center gap-4">
-                <div className="w-20 text-sm font-medium text-warning">Moderate</div>
+                <div className="w-20 text-sm font-medium text-warning">{t('orgDashboard.moderate')}</div>
                 <div className="flex-1">
                   <Progress value={analytics.wellBeingDistribution.moderate} className="h-3" />
                 </div>
@@ -145,7 +147,7 @@ export function OrgDashboard({ organization, analytics, memberCount, license }: 
                 </div>
               </div>
               <div className="flex items-center gap-4">
-                <div className="w-20 text-sm font-medium text-destructive">Low</div>
+                <div className="w-20 text-sm font-medium text-destructive">{t('orgDashboard.low')}</div>
                 <div className="flex-1">
                   <Progress value={analytics.wellBeingDistribution.low} className="h-3" />
                 </div>
@@ -156,7 +158,7 @@ export function OrgDashboard({ organization, analytics, memberCount, license }: 
             </div>
           ) : (
             <p className="text-muted-foreground text-center py-8">
-              Not enough data yet. Encourage team members to complete check ins.
+              {t('orgDashboard.notEnoughData')}
             </p>
           )}
         </CardContent>
@@ -166,23 +168,23 @@ export function OrgDashboard({ organization, analytics, memberCount, license }: 
       <div className="grid md:grid-cols-2 gap-4">
         <Card>
           <CardHeader>
-            <CardTitle>This Week's Activity</CardTitle>
+            <CardTitle>{t('orgDashboard.thisWeeksActivity')}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-4">
               <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Check-ins completed</span>
+                <span className="text-muted-foreground">{t('orgDashboard.checkInsCompleted')}</span>
                 <span className="font-semibold">{analytics?.checkInsThisWeek || 0}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Modules completed</span>
+                <span className="text-muted-foreground">{t('orgDashboard.modulesCompleted')}</span>
                 <span className="font-semibold">{analytics?.modulesCompletedThisWeek || 0}</span>
               </div>
               <div className="flex justify-between items-center">
-                <span className="text-muted-foreground">Assessment completion</span>
+                <span className="text-muted-foreground">{t('orgDashboard.assessmentCompletion')}</span>
                 <span className="font-semibold">
-                  {analytics?.assessmentCompletionRate 
-                    ? `${Math.round(analytics.assessmentCompletionRate)}%` 
+                  {analytics?.assessmentCompletionRate
+                    ? `${Math.round(analytics.assessmentCompletionRate)}%`
                     : '-'}
                 </span>
               </div>
@@ -192,13 +194,11 @@ export function OrgDashboard({ organization, analytics, memberCount, license }: 
 
         <Card>
           <CardHeader>
-            <CardTitle>Privacy Notice</CardTitle>
+            <CardTitle>{t('orgDashboard.privacyNotice')}</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-sm text-muted-foreground">
-              All data shown here is aggregated and anonymized. Individual member data 
-              is never visible to organization admins. Members control their own privacy 
-              settings and can opt out of aggregate analytics at any time.
+              {t('orgDashboard.privacyNoticeBody')}
             </p>
           </CardContent>
         </Card>

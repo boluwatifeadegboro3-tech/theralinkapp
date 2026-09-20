@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { format } from '@/lib/dateFormat';
 import { Lock, Unlock, Trash2, X } from 'lucide-react';
 import {
@@ -58,54 +59,58 @@ const MOOD_EMOJIS: Record<number, string> = {
   6: '😊', 7: '😄', 8: '😁', 9: '🤩', 10: '🥳',
 };
 
-const BODY_ZONE_LABELS: Record<string, string> = {
-  head: 'Head',
-  throat_chest: 'Throat / chest',
-  stomach: 'Stomach',
-  shoulders: 'Shoulders / upper back',
-  hands: 'Hands',
-  legs: 'Legs / feet',
-};
+function bodyZoneLabels(t: (key: string, opts?: any) => string): Record<string, string> {
+  return {
+    head: t('entryDetailDialog.bodyZones.head'),
+    throat_chest: t('entryDetailDialog.bodyZones.throatChest'),
+    stomach: t('entryDetailDialog.bodyZones.stomach'),
+    shoulders: t('entryDetailDialog.bodyZones.shoulders'),
+    hands: t('entryDetailDialog.bodyZones.hands'),
+    legs: t('entryDetailDialog.bodyZones.legs'),
+  };
+}
 
-function moodLabelForCheckin(m?: number | null): string {
-  if (m == null) return 'Logged';
-  if (m >= 9) return 'Joyful';
-  if (m >= 8) return 'Calm';
-  if (m >= 7) return 'Hopeful';
-  if (m >= 6) return 'Steady';
-  if (m === 5) return 'Neutral';
-  if (m === 4) return 'Frustrated';
-  if (m === 3) return 'Overwhelmed';
-  if (m === 2) return 'Low';
-  return 'Heavy';
+function moodLabelForCheckin(m: number | null | undefined, t: (key: string, opts?: any) => string): string {
+  if (m == null) return t('entryDetailDialog.logged');
+  if (m >= 9) return t('entryDetailDialog.joyful');
+  if (m >= 8) return t('entryDetailDialog.calm');
+  if (m >= 7) return t('entryDetailDialog.hopeful');
+  if (m >= 6) return t('entryDetailDialog.steady');
+  if (m === 5) return t('entryDetailDialog.neutral');
+  if (m === 4) return t('entryDetailDialog.frustrated');
+  if (m === 3) return t('entryDetailDialog.overwhelmed');
+  if (m === 2) return t('entryDetailDialog.low');
+  return t('entryDetailDialog.heavy');
 }
 
 export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange, onToggleShare, onDeleted }: Props) {
+  const { t } = useTranslation('dashboard');
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const { toast } = useToast();
 
   if (!entry) return null;
   const date = new Date(entry.created_at);
+  const BODY_ZONE_LABELS = bodyZoneLabels(t);
 
   const handleDelete = async () => {
     setDeleting(true);
     try {
       const { error } = await supabase.from('check_ins').delete().eq('id', entry.id);
       if (error) throw error;
-      toast({ title: 'Entry deleted', description: 'This entry has been removed.' });
+      toast({ title: t('entryDetailDialog.entryDeletedTitle'), description: t('entryDetailDialog.entryDeletedDesc') });
       onDeleted?.(entry.id);
       setConfirmOpen(false);
       onOpenChange(false);
     } catch (err: any) {
-      toast({ title: 'Could not delete', description: err.message || 'Try again.', variant: 'destructive' });
+      toast({ title: t('entryDetailDialog.couldNotDeleteTitle'), description: err.message || t('entryDetailDialog.tryAgain'), variant: 'destructive' });
     } finally {
       setDeleting(false);
     }
   };
 
   if (isCheckin) {
-    const label = moodLabelForCheckin(entry.mood_int);
+    const label = moodLabelForCheckin(entry.mood_int, t);
     const words = visibleTags(entry.mood_words?.length ? entry.mood_words : entry.feeling_tags);
     const zones = (entry.body_zones || []).map((zone) => BODY_ZONE_LABELS[zone] || zone.replace(/_/g, ' '));
     const analysis = entry.additional_notes?.analysis;
@@ -138,9 +143,9 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                 className="grid grid-cols-2 gap-2 mt-5"
                 style={{ gridTemplateColumns: typeof entry.stress_int === 'number' ? '1fr 1fr' : '1fr' }}
               >
-                <StatTile value={typeof entry.mood_int === 'number' ? `${entry.mood_int}` : '.'} suffix={typeof entry.mood_int === 'number' ? '/10' : undefined} label="Mood" />
+                <StatTile value={typeof entry.mood_int === 'number' ? `${entry.mood_int}` : '.'} suffix={typeof entry.mood_int === 'number' ? '/10' : undefined} label={t('entryDetailDialog.mood')} />
                 {typeof entry.stress_int === 'number' && (
-                  <StatTile value={`${entry.stress_int}`} suffix="/10" label="Stress" />
+                  <StatTile value={`${entry.stress_int}`} suffix="/10" label={t('entryDetailDialog.stress')} />
                 )}
               </div>
 
@@ -150,7 +155,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                     className="text-[10px] font-semibold mb-2"
                     style={{ color: 'var(--neutral-caption)', letterSpacing: '0.08em' }}
                   >
-                    WHAT'S GOING ON
+                    {t('entryDetailDialog.whatsGoingOn')}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {words.map((tag) => (
@@ -168,10 +173,10 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
 
               {(zones.length > 0 || entry.voice_used || entry.time_band || themes.length > 0) && (
                 <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {zones.length > 0 && <DetailTile label="Body" value={zones.join(', ')} />}
-                  {entry.voice_used && <DetailTile label="Input" value="Voice recording used" />}
-                  {entry.time_band && <DetailTile label="Time" value={entry.time_band.replace(/_/g, ' ')} />}
-                  {themes.length > 0 && <DetailTile label="Themes" value={themes.join(', ')} />}
+                  {zones.length > 0 && <DetailTile label={t('entryDetailDialog.body')} value={zones.join(', ')} />}
+                  {entry.voice_used && <DetailTile label={t('entryDetailDialog.input')} value={t('entryDetailDialog.voiceRecordingUsed')} />}
+                  {entry.time_band && <DetailTile label={t('entryDetailDialog.time')} value={entry.time_band.replace(/_/g, ' ')} />}
+                  {themes.length > 0 && <DetailTile label={t('entryDetailDialog.themes')} value={themes.join(', ')} />}
                 </div>
               )}
 
@@ -179,13 +184,13 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                 <div className="mt-5 space-y-3">
                   {entry.opening_answer && (
                     <TextBlock
-                      label={entry.opening_question || 'What was on your mind'}
+                      label={entry.opening_question || t('entryDetailDialog.whatWasOnYourMind')}
                       value={entry.opening_answer}
                     />
                   )}
                   {entry.one_sentence && (
                     <TextBlock
-                      label="Your sentence"
+                      label={t('entryDetailDialog.yourSentence')}
                       value={entry.one_sentence}
                     />
                   )}
@@ -197,7 +202,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                   className="text-[10px] font-semibold mb-2"
                   style={{ color: 'var(--neutral-caption)', letterSpacing: '0.08em' }}
                 >
-                  YOUR NOTE
+                  {t('entryDetailDialog.yourNote')}
                 </p>
                 <div
                   className="rounded-xl p-3.5 text-sm leading-relaxed"
@@ -209,7 +214,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                     minHeight: 60,
                   }}
                 >
-                  {cleanAiText(entry.reflection || entry.reflection_text) || <span className="italic" style={{ color: 'var(--neutral-caption)' }}>No note on this entry.</span>}
+                  {cleanAiText(entry.reflection || entry.reflection_text) || <span className="italic" style={{ color: 'var(--neutral-caption)' }}>{t('entryDetailDialog.noNote')}</span>}
                 </div>
               </div>
 
@@ -221,7 +226,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                   onClick={() => setConfirmOpen(true)}
                 >
                   <Trash2 className="h-3.5 w-3.5" />
-                  <span className="text-xs">Delete entry</span>
+                  <span className="text-xs">{t('entryDetailDialog.deleteEntry')}</span>
                 </Button>
               </div>
             </div>
@@ -231,19 +236,19 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
         <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Delete this entry?</AlertDialogTitle>
+              <AlertDialogTitle>{t('entryDetailDialog.deleteThisEntry')}</AlertDialogTitle>
               <AlertDialogDescription>
-                This will permanently remove the check in and any reflection text. This action cannot be undone.
+                {t('entryDetailDialog.deleteConfirmBody')}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+              <AlertDialogCancel disabled={deleting}>{t('entryDetailDialog.cancel')}</AlertDialogCancel>
               <AlertDialogAction
                 onClick={(e) => { e.preventDefault(); handleDelete(); }}
                 disabled={deleting}
                 className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
               >
-                {deleting ? 'Deleting…' : 'Delete'}
+                {deleting ? t('entryDetailDialog.deleting') : t('entryDetailDialog.delete')}
               </AlertDialogAction>
             </AlertDialogFooter>
           </AlertDialogContent>
@@ -267,11 +272,11 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
           <div className="space-y-4">
             <div className="flex items-center gap-4 text-sm">
               <span className="text-muted-foreground">
-                Mood <span className="text-foreground font-medium">{typeof entry.mood_int === 'number' ? `${entry.mood_int}/10` : '.'}</span>
+                {t('entryDetailDialog.mood')} <span className="text-foreground font-medium">{typeof entry.mood_int === 'number' ? `${entry.mood_int}/10` : '.'}</span>
               </span>
               {typeof entry.stress_int === 'number' && (
                 <span className="text-muted-foreground">
-                  Stress <span className="text-foreground font-medium">{entry.stress_int}/10</span>
+                  {t('entryDetailDialog.stress')} <span className="text-foreground font-medium">{entry.stress_int}/10</span>
                 </span>
               )}
             </div>
@@ -289,7 +294,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                 {cleanAiText(entry.reflection_text)}
               </p>
             ) : (
-              <p className="text-sm text-muted-foreground italic">No written reflection on this entry.</p>
+              <p className="text-sm text-muted-foreground italic">{t('entryDetailDialog.noWrittenReflection')}</p>
             )}
 
             {onToggleShare && (
@@ -303,12 +308,12 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                   {entry.is_shared_with_therapist ? (
                     <>
                       <Unlock className="h-3.5 w-3.5 text-primary" />
-                      <span className="text-xs text-primary">Shared with therapist. tap to make private</span>
+                      <span className="text-xs text-primary">{t('entryDetailDialog.sharedWithTherapist')}</span>
                     </>
                   ) : (
                     <>
                       <Lock className="h-3.5 w-3.5 text-muted-foreground" />
-                      <span className="text-xs text-muted-foreground">Private. tap to share with therapist</span>
+                      <span className="text-xs text-muted-foreground">{t('entryDetailDialog.privateShareToggle')}</span>
                     </>
                   )}
                 </Button>
@@ -323,7 +328,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
                 onClick={() => setConfirmOpen(true)}
               >
                 <Trash2 className="h-3.5 w-3.5" />
-                <span className="text-xs">Delete entry</span>
+                <span className="text-xs">{t('entryDetailDialog.deleteEntry')}</span>
               </Button>
             </div>
           </div>
@@ -333,19 +338,19 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
       <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete this entry?</AlertDialogTitle>
+            <AlertDialogTitle>{t('entryDetailDialog.deleteThisEntry')}</AlertDialogTitle>
             <AlertDialogDescription>
-              This will permanently remove the check in and any reflection text. This action cannot be undone.
+              {t('entryDetailDialog.deleteConfirmBody')}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={deleting}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={deleting}>{t('entryDetailDialog.cancel')}</AlertDialogCancel>
             <AlertDialogAction
               onClick={(e) => { e.preventDefault(); handleDelete(); }}
               disabled={deleting}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {deleting ? 'Deleting…' : 'Delete'}
+              {deleting ? t('entryDetailDialog.deleting') : t('entryDetailDialog.delete')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
