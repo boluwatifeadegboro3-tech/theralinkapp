@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -13,6 +14,7 @@ interface DangerZoneProps {
 }
 
 export function DangerZone({ userId }: DangerZoneProps) {
+  const { t } = useTranslation(['settings', 'common']);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const { signOut } = useAuth();
@@ -24,7 +26,7 @@ export function DangerZone({ userId }: DangerZoneProps) {
     try {
       const { data: sessionData } = await supabase.auth.getSession();
       const token = sessionData?.session?.access_token;
-      if (!token) throw new Error('Not authenticated');
+      if (!token) throw new Error(t('dangerZoneCard.notAuthenticatedError'));
 
       const { data, error } = await supabase.functions.invoke('self-delete-account', {
         headers: { Authorization: `Bearer ${token}` },
@@ -46,16 +48,16 @@ export function DangerZone({ userId }: DangerZoneProps) {
       await signOut();
 
       toast({
-        title: 'Account deleted',
-        description: 'Your account has been permanently deleted.',
+        title: t('dangerZoneCard.toasts.deletedTitle'),
+        description: t('dangerZoneCard.toasts.deletedDescription'),
       });
 
       // Hard replace to sign-up so the user never lands on a blank frame.
       window.location.replace('/auth?mode=signup');
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Something went wrong.',
+        title: t('dangerZoneCard.toasts.errorTitle'),
+        description: error.message || t('dangerZoneCard.genericError'),
         variant: 'destructive',
       });
     } finally {
@@ -68,37 +70,36 @@ export function DangerZone({ userId }: DangerZoneProps) {
       <CardHeader>
         <CardTitle className="text-destructive flex items-center gap-2">
           <Trash2 className="h-5 w-5" />
-          Danger Zone
+          {t('dangerZoneCard.title')}
         </CardTitle>
       </CardHeader>
       <CardContent>
         <p className="text-sm text-muted-foreground mb-4">
-          Deleting your account will anonymize your data. Safety-related logs may be retained.
+          {t('dangerZoneCard.description')}
         </p>
         <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
           <DialogTrigger asChild>
             <Button variant="destructive" size="sm">
-              Delete Account
+              {t('dangerZoneCard.deleteAccount')}
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Delete Account?</DialogTitle>
+              <DialogTitle>{t('dangerZoneCard.dialog.title')}</DialogTitle>
               <DialogDescription>
-                This action cannot be undone. Your profile data will be anonymized, 
-                but safety-related logs may be retained for compliance.
+                {t('dangerZoneCard.dialog.description')}
               </DialogDescription>
             </DialogHeader>
             <div className="flex gap-3 justify-end">
               <Button variant="outline" onClick={() => setDeleteDialogOpen(false)}>
-                Cancel
+                {t('common:actions.cancel')}
               </Button>
-              <Button 
-                variant="destructive" 
+              <Button
+                variant="destructive"
                 onClick={handleDeleteAccount}
                 disabled={loading}
               >
-                {loading ? 'Deleting...' : 'Yes, Delete My Account'}
+                {loading ? t('dangerZoneCard.dialog.deleting') : t('dangerZoneCard.dialog.confirm')}
               </Button>
             </div>
           </DialogContent>

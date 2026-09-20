@@ -1,4 +1,5 @@
 import { Bell } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -20,15 +21,16 @@ interface NotificationSettingsProps {
 }
 
 export function NotificationSettings({ preferences, onPreferenceChange }: NotificationSettingsProps) {
+  const { t } = useTranslation('settings');
   return (
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Bell className="h-5 w-5 text-primary" />
-          Notifications
+          {t('notificationSettingsCard.title')}
         </CardTitle>
         <CardDescription>
-          Choose what updates you'd like to receive.
+          {t('notificationSettingsCard.description')}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
@@ -36,9 +38,9 @@ export function NotificationSettings({ preferences, onPreferenceChange }: Notifi
 
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
-            <Label htmlFor="daily-quote">Daily Inspirational Quote</Label>
+            <Label htmlFor="daily-quote">{t('notificationSettingsCard.dailyQuote.label')}</Label>
             <p className="text-sm text-muted-foreground">
-              Receive a personalized motivational quote each day
+              {t('notificationSettingsCard.dailyQuote.description')}
             </p>
           </div>
           <Switch
@@ -50,9 +52,9 @@ export function NotificationSettings({ preferences, onPreferenceChange }: Notifi
 
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
-            <Label htmlFor="circle-reminders">Circle Session Reminders</Label>
+            <Label htmlFor="circle-reminders">{t('notificationSettingsCard.circleReminders.label')}</Label>
             <p className="text-sm text-muted-foreground">
-              Get notified before your peer circle sessions
+              {t('notificationSettingsCard.circleReminders.description')}
             </p>
           </div>
           <Switch
@@ -64,9 +66,9 @@ export function NotificationSettings({ preferences, onPreferenceChange }: Notifi
 
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
-            <Label htmlFor="weekly-summary">Weekly Progress Summary</Label>
+            <Label htmlFor="weekly-summary">{t('notificationSettingsCard.weeklySummary.label')}</Label>
             <p className="text-sm text-muted-foreground">
-              Receive a weekly summary of your wellness journey
+              {t('notificationSettingsCard.weeklySummary.description')}
             </p>
           </div>
           <Switch
@@ -78,9 +80,9 @@ export function NotificationSettings({ preferences, onPreferenceChange }: Notifi
 
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
-            <Label htmlFor="milestones">Milestone Achievements</Label>
+            <Label htmlFor="milestones">{t('notificationSettingsCard.milestones.label')}</Label>
             <p className="text-sm text-muted-foreground">
-              Celebrate when you reach new milestones
+              {t('notificationSettingsCard.milestones.description')}
             </p>
           </div>
           <Switch
@@ -92,9 +94,9 @@ export function NotificationSettings({ preferences, onPreferenceChange }: Notifi
 
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
-            <Label htmlFor="checkin-reminder">Daily Check-in Reminder</Label>
+            <Label htmlFor="checkin-reminder">{t('notificationSettingsCard.checkinReminder.label')}</Label>
             <p className="text-sm text-muted-foreground">
-              A gentle nudge to complete your daily check in
+              {t('notificationSettingsCard.checkinReminder.description')}
             </p>
           </div>
           <Switch

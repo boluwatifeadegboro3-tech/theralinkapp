@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BellRing } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -15,6 +16,7 @@ import { usePushNotifications } from '@/hooks/usePushNotifications';
 import { usePushPreferences, REMINDER_HOURS, formatHour } from '@/hooks/usePushPreferences';
 
 export function PushNotificationCard() {
+  const { t } = useTranslation('settings');
   const { isSupported, permission, subscribe, unsubscribe, loading: pushLoading } =
     usePushNotifications();
   const { prefs, loading, update } = usePushPreferences();
@@ -30,21 +32,21 @@ export function PushNotificationCard() {
         const ok = await subscribe();
         if (!ok) {
           toast({
-            title: 'Notifications not enabled',
+            title: t('pushNotificationCard.toasts.notEnabledTitle'),
             description:
               permission === 'denied'
-                ? 'Your browser is blocking notifications for Theralink. You can allow them in your browser settings.'
-                : 'We could not turn notifications on just now.',
+                ? t('pushNotificationCard.toasts.blockedDescription')
+                : t('pushNotificationCard.toasts.genericFailDescription'),
             variant: 'destructive',
           });
           return;
         }
         await update({ push_enabled: true });
-        toast({ title: 'Notifications on', description: 'We will only send what you choose below.' });
+        toast({ title: t('pushNotificationCard.toasts.onTitle'), description: t('pushNotificationCard.toasts.onDescription') });
       } else {
         await unsubscribe();
         await update({ push_enabled: false });
-        toast({ title: 'Notifications off' });
+        toast({ title: t('pushNotificationCard.toasts.offTitle') });
       }
     } finally {
       setBusy(false);
@@ -57,11 +59,10 @@ export function PushNotificationCard() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <BellRing className="h-5 w-5 text-primary" />
-            Reminders
+            {t('pushNotificationCard.title')}
           </CardTitle>
           <CardDescription>
-            This device or browser does not support notifications. You can still use Theralink
-            normally — nothing depends on reminders.
+            {t('pushNotificationCard.unsupportedDescription')}
           </CardDescription>
         </CardHeader>
       </Card>
@@ -73,21 +74,20 @@ export function PushNotificationCard() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <BellRing className="h-5 w-5 text-primary" />
-          Reminders
+          {t('pushNotificationCard.title')}
         </CardTitle>
         <CardDescription>
-          Gentle nudges on this device. You choose the time, and you can turn everything off in one
-          switch.
+          {t('pushNotificationCard.supportedDescription')}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
-            <Label htmlFor="push-master">Notifications</Label>
+            <Label htmlFor="push-master">{t('pushNotificationCard.master.label')}</Label>
             <p className="text-sm text-muted-foreground">
               {blocked
-                ? 'Blocked by your browser. Allow notifications for Theralink in your browser settings to turn these on.'
-                : 'Turn reminders on for this device.'}
+                ? t('pushNotificationCard.master.blockedDescription')
+                : t('pushNotificationCard.master.enabledDescription')}
             </p>
           </div>
           <Switch
@@ -102,9 +102,9 @@ export function PushNotificationCard() {
           <>
             <div className="flex items-center justify-between gap-4">
               <div className="space-y-0.5">
-                <Label>Daily check-in reminder</Label>
+                <Label>{t('pushNotificationCard.dailyReminder.label')}</Label>
                 <p className="text-sm text-muted-foreground">
-                  Only sent if you have not already checked in.
+                  {t('pushNotificationCard.dailyReminder.description')}
                 </p>
               </div>
               <Switch
@@ -115,8 +115,8 @@ export function PushNotificationCard() {
 
             <div className="flex items-center justify-between gap-4">
               <div className="space-y-0.5">
-                <Label>Reminder time</Label>
-                <p className="text-sm text-muted-foreground">Sent in your local time.</p>
+                <Label>{t('pushNotificationCard.reminderTime.label')}</Label>
+                <p className="text-sm text-muted-foreground">{t('pushNotificationCard.reminderTime.description')}</p>
               </div>
               <Select
                 value={String(prefs.push_reminder_hour)}
@@ -137,9 +137,9 @@ export function PushNotificationCard() {
 
             <div className="flex items-center justify-between gap-4">
               <div className="space-y-0.5">
-                <Label>Weekly progress</Label>
+                <Label>{t('pushNotificationCard.weeklyProgress.label')}</Label>
                 <p className="text-sm text-muted-foreground">
-                  A Sunday morning look at how your week went.
+                  {t('pushNotificationCard.weeklyProgress.description')}
                 </p>
               </div>
               <Switch
@@ -150,9 +150,9 @@ export function PushNotificationCard() {
 
             <div className="flex items-center justify-between gap-4">
               <div className="space-y-0.5">
-                <Label>Focus reminders</Label>
+                <Label>{t('pushNotificationCard.focusReminders.label')}</Label>
                 <p className="text-sm text-muted-foreground">
-                  When the focus you chose reaches the end of its timeframe.
+                  {t('pushNotificationCard.focusReminders.description')}
                 </p>
               </div>
               <Switch
