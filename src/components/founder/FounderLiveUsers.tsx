@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Search, RefreshCw } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { formatRegion } from '@/lib/regionLabels';
+import type { TFunction } from 'i18next';
 
 const cream = '#FAF7F2';
 const forest = '#2F4F3E';
@@ -36,7 +37,7 @@ interface Counts {
 }
 
 /** "Now", "18 seconds ago", "2m 13s ago", "2h 14m ago", "Yesterday", "5 days ago". */
-export function relativeLastActive(iso: string | null, t: (key: string, opts?: any) => string): string {
+export function relativeLastActive(iso: string | null, t: TFunction): string {
   if (!iso) return t('founderLiveUsers.never');
   const then = new Date(iso).getTime();
   const secs = Math.max(0, Math.floor((Date.now() - then) / 1000));

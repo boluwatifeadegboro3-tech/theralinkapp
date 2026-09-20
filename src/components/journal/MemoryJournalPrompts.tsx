@@ -3,11 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { useMemoryFacts } from '@/hooks/useMemoryFacts';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { getTimeBand } from '@/lib/todaysFocusAnchor';
+import type { TFunction } from 'i18next';
 
 const ACCENT = 'hsl(var(--sage))';
 const MUTED = 'hsl(var(--ink-muted))';
 
-function timePrompts(t: (key: string, opts?: any) => string): Record<string, string[]> {
+function timePrompts(t: TFunction): Record<string, string[]> {
   return {
     morning: [
       t('memoryJournalPrompts.timePrompts.morning1'),
@@ -28,7 +29,7 @@ function timePrompts(t: (key: string, opts?: any) => string): Record<string, str
   };
 }
 
-function focusPrompts(t: (key: string, opts?: any) => string): Array<{ test: RegExp; prompt: string }> {
+function focusPrompts(t: TFunction): Array<{ test: RegExp; prompt: string }> {
   return [
     { test: /(anx|panic|worry)/, prompt: t('memoryJournalPrompts.focusPrompts.anxiety') },
     { test: /(burn|exhaust|tired|energy)/, prompt: t('memoryJournalPrompts.focusPrompts.burnout') },

@@ -9,10 +9,11 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
+import type { TFunction } from 'i18next';
 
 const CATEGORIES = ['all', 'breathing', 'grounding', 'cognitive', 'behavioral', 'emotional', 'social'] as const;
 
-function categoryLabel(t: (key: string, opts?: any) => string): Record<string, string> {
+function categoryLabel(t: TFunction): Record<string, string> {
   return {
     all: t('skillsPanel.categories.all'),
     breathing: t('skillsPanel.categories.breathing'),

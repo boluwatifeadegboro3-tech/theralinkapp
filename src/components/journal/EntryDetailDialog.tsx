@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { format } from '@/lib/dateFormat';
 import { Lock, Unlock, Trash2, X } from 'lucide-react';
+import type { TFunction } from 'i18next';
 import {
   Dialog,
   DialogContent,
@@ -59,7 +60,7 @@ const MOOD_EMOJIS: Record<number, string> = {
   6: '😊', 7: '😄', 8: '😁', 9: '🤩', 10: '🥳',
 };
 
-function bodyZoneLabels(t: (key: string, opts?: any) => string): Record<string, string> {
+function bodyZoneLabels(t: TFunction): Record<string, string> {
   return {
     head: t('entryDetailDialog.bodyZones.head'),
     throat_chest: t('entryDetailDialog.bodyZones.throatChest'),
@@ -70,7 +71,7 @@ function bodyZoneLabels(t: (key: string, opts?: any) => string): Record<string, 
   };
 }
 
-function moodLabelForCheckin(m: number | null | undefined, t: (key: string, opts?: any) => string): string {
+function moodLabelForCheckin(m: number | null | undefined, t: TFunction): string {
   if (m == null) return t('entryDetailDialog.logged');
   if (m >= 9) return t('entryDetailDialog.joyful');
   if (m >= 8) return t('entryDetailDialog.calm');

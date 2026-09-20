@@ -4,6 +4,7 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import { Check, Sparkles, MessageCircle, Infinity, Moon, Brain } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import type { TFunction } from 'i18next';
 import {
   Dialog,
   DialogContent,
@@ -11,7 +12,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 
-function premiumFeatures(t: (key: string, opts?: any) => string) {
+function premiumFeatures(t: TFunction) {
   return [
     { icon: MessageCircle, text: t('subscriptionSuccessModal.features.unlimitedCoaching') },
     { icon: Infinity, text: t('subscriptionSuccessModal.features.unlimitedSpiralCalmNow') },

@@ -3,13 +3,14 @@ import { Lock, Clock, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PRICING } from '@/lib/subscription';
 import { useNavigate } from 'react-router-dom';
+import type { TFunction } from 'i18next';
 
 interface FeatureLimitOverlayProps {
   feature: 'spiral' | 'calm_now' | 'ai_chat';
   onDismiss?: () => void;
 }
 
-function featureDescriptions(t: (key: string, opts?: any) => string): Record<string, { title: string; benefit: string }> {
+function featureDescriptions(t: TFunction): Record<string, { title: string; benefit: string }> {
   return {
     spiral: {
       title: t('featureLimitOverlay.features.spiral.title'),

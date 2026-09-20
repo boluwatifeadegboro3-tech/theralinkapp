@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 interface Entry {
   id: string;
@@ -18,14 +19,14 @@ const MUTED = 'hsl(var(--ink-muted))';
 const CARD_BG = 'hsl(var(--card))';
 const SOFT_BORDER = 'rgba(74,124,106,0.18)';
 
-function deriveTitle(e: Entry, t: (key: string, opts?: any) => string): string {
+function deriveTitle(e: Entry, t: TFunction): string {
   if (e.title?.trim()) return e.title.trim();
   const text = (e.reflection_text || '').replace(/^Your thoughts:\s*/i, '').trim();
   const first = text.split('\n').find((l) => l.trim()) || '';
   return first.slice(0, 60) || t('journalCard.untitledEntry');
 }
 
-function eyebrow(e: Entry, t: (key: string, opts?: any) => string): string {
+function eyebrow(e: Entry, t: TFunction): string {
   const m = (e.mode || '').toLowerCase();
   if (m === 'guided') return t('journalCard.guidedJournal');
   if (m === 'reflect') return t('journalCard.reflect');

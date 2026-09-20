@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshCw, ArrowUp, ArrowDown, Minus } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import type { TFunction } from 'i18next';
 
 const cream = '#FAF7F2';
 const forest = '#2F4F3E';
@@ -61,7 +62,7 @@ const SECTION_KEYS: Record<Section, string> = {
   'Health': 'health',
 };
 
-function Stat({ label, value, t }: { label: string; value: unknown; t: (key: string, opts?: any) => string }) {
+function Stat({ label, value, t }: { label: string; value: unknown; t: TFunction }) {
   return (
     <div className="rounded-md px-4 py-3" style={{ background: cream, border: `1px solid ${taupeBorder}` }}>
       <p className="text-[10px] uppercase tracking-[0.14em]" style={{ color: taupe }}>{label}</p>
@@ -72,7 +73,7 @@ function Stat({ label, value, t }: { label: string; value: unknown; t: (key: str
   );
 }
 
-function Stats({ entries, t }: { entries: [string, unknown][]; t: (key: string, opts?: any) => string }) {
+function Stats({ entries, t }: { entries: [string, unknown][]; t: TFunction }) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
       {entries.map(([label, value]) => (
@@ -82,7 +83,7 @@ function Stats({ entries, t }: { entries: [string, unknown][]; t: (key: string, 
   );
 }
 
-function Bars({ title, rows, valueKey = 'count', t }: { title: string; rows: Row[]; valueKey?: keyof Row; t: (key: string, opts?: any) => string }) {
+function Bars({ title, rows, valueKey = 'count', t }: { title: string; rows: Row[]; valueKey?: keyof Row; t: TFunction }) {
   const max = Math.max(1, ...rows.map((r) => Number(r[valueKey] ?? 0)));
   return (
     <div className="mt-5">
@@ -108,7 +109,7 @@ function Bars({ title, rows, valueKey = 'count', t }: { title: string; rows: Row
   );
 }
 
-function Delta({ label, today, yesterday, t }: { label: string; today: number; yesterday: number; t: (key: string, opts?: any) => string }) {
+function Delta({ label, today, yesterday, t }: { label: string; today: number; yesterday: number; t: TFunction }) {
   const diff = today - yesterday;
   const Icon = diff > 0 ? ArrowUp : diff < 0 ? ArrowDown : Minus;
   const colour = diff > 0 ? '#3F8F65' : diff < 0 ? '#B85A3E' : taupe;

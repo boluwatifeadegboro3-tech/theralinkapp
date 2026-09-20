@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 interface Turn { question?: string | null; answer?: string | null }
 
@@ -31,7 +32,7 @@ function isEvening(e: Entry): boolean {
   return mode === 'evening' || mode === 'evening_ritual' || !!e.feeling_tags?.includes('evening_ritual');
 }
 
-function eyebrow(e: Entry, t: (key: string, opts?: any) => string): string {
+function eyebrow(e: Entry, t: TFunction): string {
   const mode = (e.mode || '').toLowerCase();
   if (isEvening(e)) return t('checkinCard.eveningRitual');
   if (mode === 'dump') return t('checkinCard.journal');
@@ -47,7 +48,7 @@ function fmtTime(iso: string): string {
  * underneath, then the steps that followed. Nothing else — a check-in reads
  * back exactly as it happened.
  */
-export function buildTurns(entry: Entry, t: (key: string, opts?: any) => string): Turn[] {
+export function buildTurns(entry: Entry, t: TFunction): Turn[] {
   const stored = (entry.additional_notes?.turns ?? []).filter(
     (t) => (t?.question || '').trim() || (t?.answer || '').trim(),
   );
