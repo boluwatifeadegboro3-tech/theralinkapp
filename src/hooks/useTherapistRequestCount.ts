@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { channelId } from '@/lib/realtime';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
@@ -62,7 +63,7 @@ export function useTherapistRequestCount(): number {
       t = setTimeout(load, 300);
     };
     const channel = supabase
-      .channel(`request-count-${user.id}`)
+      .channel(`request-count-${user.id}-${channelId()}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'client_requests', filter: `therapist_user_id=eq.${user.id}` }, debounced)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'public_session_requests', filter: `therapist_user_id=eq.${user.id}` }, debounced)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'session_requests' }, debounced)

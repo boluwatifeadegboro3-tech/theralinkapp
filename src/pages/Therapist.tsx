@@ -1,4 +1,5 @@
 import { SplashScreen } from '@/components/SplashScreen';
+import { channelId } from '@/lib/realtime';
 import { useEffect, useState, useCallback, useRef, useMemo } from 'react';
 import { useNavigate, useSearchParams, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -452,7 +453,7 @@ export default function Therapist() {
     if (!user || (userRole !== 'therapist' && userRole !== 'admin')) return;
     const channels: ReturnType<typeof supabase.channel>[] = [];
     const subscribe = (tbl: string, filter?: string) => {
-      let channel = supabase.channel(`therapist-${tbl}-${user.id}`);
+      let channel = supabase.channel(`therapist-${tbl}-${user.id}-${channelId()}`);
       channel = channel.on(
         'postgres_changes',
         filter ? { event: '*', schema: 'public', table: tbl, filter } : { event: '*', schema: 'public', table: tbl },

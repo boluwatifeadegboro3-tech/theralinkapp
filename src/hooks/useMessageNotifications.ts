@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { channelId } from '@/lib/realtime';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
@@ -88,7 +89,7 @@ export function useMessageNotifications() {
     if (!user) return;
 
     const channel = supabase
-      .channel(`message_notifications:${user.id}`)
+      .channel(`message_notifications:${user.id}-${channelId()}`)
       .on(
         'postgres_changes',
         {

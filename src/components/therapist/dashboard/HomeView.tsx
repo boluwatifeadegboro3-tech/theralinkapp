@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { channelId } from '@/lib/realtime';
 import { parseISO, startOfDay, endOfDay, subDays, differenceInMinutes } from 'date-fns';
 import { format } from '@/lib/dateFormat';
 import { AlertTriangle, Video, FileText, Clock, ClipboardEdit, ChevronRight, MessageCircle } from 'lucide-react';
@@ -105,7 +106,7 @@ export function HomeView({
     };
     load();
     const channel = supabase
-      .channel(`home-requests-${user.id}`)
+      .channel(`home-requests-${user.id}-${channelId()}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'client_requests', filter: `therapist_user_id=eq.${user.id}` }, load)
       .subscribe();
     return () => { cancelled = true; supabase.removeChannel(channel); };

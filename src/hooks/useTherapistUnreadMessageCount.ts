@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { channelId } from '@/lib/realtime';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
@@ -35,7 +36,7 @@ export function useTherapistUnreadMessageCount(): number {
     loadIds();
 
     const channel = supabase
-      .channel(`unread-message-count-clients-${user.id}`)
+      .channel(`unread-message-count-clients-${user.id}-${channelId()}`)
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'therapist_clients', filter: `therapist_user_id=eq.${user.id}` },
@@ -77,7 +78,7 @@ export function useTherapistUnreadMessageCount(): number {
       t = setTimeout(load, 300);
     };
     const channel = supabase
-      .channel(`unread-message-count-${user.id}`)
+      .channel(`unread-message-count-${user.id}-${channelId()}`)
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'therapist_client_messages', filter: `therapist_client_id=in.(${activeClientIdsKey})` },
