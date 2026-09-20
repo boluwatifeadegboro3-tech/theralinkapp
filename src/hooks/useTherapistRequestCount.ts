@@ -62,17 +62,23 @@ export function useTherapistRequestCount(): number {
       clearTimeout(t);
       t = setTimeout(load, 300);
     };
-    const channel = supabase
-      .channel(`request-count-${user.id}-${channelId()}`)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'client_requests', filter: `therapist_user_id=eq.${user.id}` }, debounced)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'public_session_requests', filter: `therapist_user_id=eq.${user.id}` }, debounced)
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'session_requests' }, debounced)
-      .subscribe();
+    let channel: ReturnType<typeof supabase.channel> | null = null;
+    try {
+      channel = supabase
+        .channel(`request-count-${user.id}-${channelId()}`)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'client_requests', filter: `therapist_user_id=eq.${user.id}` }, debounced)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'public_session_requests', filter: `therapist_user_id=eq.${user.id}` }, debounced)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'session_requests' }, debounced);
+      channel.subscribe();
+    } catch (err) {
+      // Live updates are a nicety: the count still loads and refreshes normally.
+      console.warn('[requests] live updates unavailable', err);
+    }
 
     return () => {
       cancelled = true;
       clearTimeout(t);
-      supabase.removeChannel(channel);
+      if (channel) supabase.removeChannel(channel);
     };
   }, [user]);
 
