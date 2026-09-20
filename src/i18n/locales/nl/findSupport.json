@@ -1,0 +1,53 @@
+{
+  "directoriesSection": {
+    "heading": "Therapeutenregisters wereldwijd",
+    "subtitle": "Betrouwbare openbare registers en gidsen, per regio.",
+    "footer": "Als je via een van deze registers een therapeut vindt, kun je hem of haar uitnodigen voor Theralink, zodat ze je ook hier tussen sessies door kunnen ondersteunen.",
+    "regions": {
+      "uk": {
+        "label": "Verenigd Koninkrijk",
+        "bacp": "De grootste beroepsorganisatie in het VK voor counselors en psychotherapeuten.",
+        "ukcp": "Vind een geregistreerde psychotherapeut of psychotherapeutisch counselor.",
+        "babcp": "De beroepsorganisatie voor CGT-therapeuten in het VK.",
+        "hcpc": "Statutaire toezichthouder voor klinisch en counseling psychologen."
+      },
+      "us": {
+        "label": "Verenigde Staten",
+        "psychologyToday": "De meest gebruikte Amerikaanse gids. Filter op verzekering, specialiteit en identiteit.",
+        "apaLocator": "Vind een gelicentieerde psycholoog bij jou in de buurt in de VS.",
+        "goodTherapy": "Gescreende Amerikaanse therapeuten die zich inzetten voor ethische, samenwerkende zorg.",
+        "inclusiveTherapists": "Cultureel sensitieve, op sociale rechtvaardigheid gerichte zorg."
+      },
+      "ca": {
+        "label": "Canada",
+        "ccpa": "Vind een gecertificeerde Canadese counselor (CCC) bij jou in de buurt.",
+        "crpo": "Openbaar register van gereguleerde psychotherapeuten in Ontario."
+      },
+      "au": {
+        "label": "Australië en Nieuw-Zeeland",
+        "aps": "Vind overal in Australië een geregistreerde psycholoog.",
+        "pacfa": "Geregistreerde counselors en psychotherapeuten in Australië.",
+        "nzac": "Vind een geregistreerde counselor in Nieuw-Zeeland."
+      },
+      "ie": {
+        "label": "Ierland",
+        "iacp": "De grootste beroepsorganisatie van Ierland voor counselors en psychotherapeuten.",
+        "psi": "Vind een bevoegde psycholoog die geregistreerd is bij PSI."
+      },
+      "eu": {
+        "label": "Europa",
+        "efpa": "Nationale psychologieverenigingen in heel Europa.",
+        "bptk": "Duitse federale kamer van psychotherapeuten. geregistreerde beoefenaars.",
+        "ffpp": "Gids van de Franse federatie van geregistreerde psychologen.",
+        "itsComplicated": "Gescreende Europese therapeuten die online sessies aanbieden in veel talen."
+      },
+      "global": {
+        "label": "Wereldwijd en online",
+        "therapyRoute": "Zoek therapeuten in meer dan 150 landen. persoonlijk en online.",
+        "inclusiveTherapistsGlobal": "Cultureel sensitieve zorg beschikbaar in meerdere regio's.",
+        "psychologyTodayWorldwide": "Regiokiezers voor VK, VS, Canada, Australië, Ierland en meer.",
+        "findAHelpline": "Gratis, vertrouwelijke hulplijnen in meer dan 130 landen."
+      }
+    }
+  }
+}

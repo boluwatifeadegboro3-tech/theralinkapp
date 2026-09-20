@@ -1,0 +1,53 @@
+{
+  "directoriesSection": {
+    "heading": "Direktori terapis di seluruh dunia",
+    "subtitle": "Register dan direktori publik tepercaya, berdasarkan wilayah.",
+    "footer": "Jika Anda menemukan terapis melalui salah satu direktori ini, Anda dapat mengundang mereka ke Theralink agar mereka juga dapat mendukung Anda di antara sesi di sini.",
+    "regions": {
+      "uk": {
+        "label": "Inggris Raya",
+        "bacp": "Badan profesional terbesar di Inggris Raya untuk konselor dan psikoterapis.",
+        "ukcp": "Temukan psikoterapis atau konselor psikoterapeutik terdaftar.",
+        "babcp": "Badan profesional untuk terapis CBT di Inggris Raya.",
+        "hcpc": "Regulator resmi untuk psikolog klinis dan konseling."
+      },
+      "us": {
+        "label": "Amerika Serikat",
+        "psychologyToday": "Direktori yang paling banyak digunakan di AS. Filter berdasarkan asuransi, spesialisasi, dan identitas.",
+        "apaLocator": "Temukan psikolog berlisensi di dekat Anda di AS.",
+        "goodTherapy": "Terapis AS yang telah diverifikasi dan berkomitmen pada perawatan yang etis dan kolaboratif.",
+        "inclusiveTherapists": "Perawatan yang peka budaya dan berorientasi keadilan sosial."
+      },
+      "ca": {
+        "label": "Kanada",
+        "ccpa": "Temukan Konselor Bersertifikat Kanada (CCC) di dekat Anda.",
+        "crpo": "Register publik psikoterapis teregulasi di Ontario."
+      },
+      "au": {
+        "label": "Australia & Selandia Baru",
+        "aps": "Temukan psikolog terdaftar di mana saja di Australia.",
+        "pacfa": "Konselor dan psikoterapis terdaftar di Australia.",
+        "nzac": "Temukan konselor terdaftar di Selandia Baru."
+      },
+      "ie": {
+        "label": "Irlandia",
+        "iacp": "Badan profesional terbesar Irlandia untuk konselor dan psikoterapis.",
+        "psi": "Temukan psikolog bersertifikat yang terdaftar di PSI."
+      },
+      "eu": {
+        "label": "Eropa",
+        "efpa": "Asosiasi psikologi nasional di seluruh Eropa.",
+        "bptk": "Kamar federal psikoterapis Jerman. praktisi terdaftar.",
+        "ffpp": "Direktori federasi psikolog terdaftar Prancis.",
+        "itsComplicated": "Terapis Eropa yang telah diverifikasi menawarkan sesi online dalam banyak bahasa."
+      },
+      "global": {
+        "label": "Seluruh dunia & online",
+        "therapyRoute": "Cari terapis di lebih dari 150 negara. tatap muka dan online.",
+        "inclusiveTherapistsGlobal": "Perawatan yang peka budaya tersedia di berbagai wilayah.",
+        "psychologyTodayWorldwide": "Pemilih wilayah untuk Inggris Raya, AS, Kanada, Australia, Irlandia, dan lainnya.",
+        "findAHelpline": "Saluran bantuan gratis dan rahasia di lebih dari 130 negara."
+      }
+    }
+  }
+}

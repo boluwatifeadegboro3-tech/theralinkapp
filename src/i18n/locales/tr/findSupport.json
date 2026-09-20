@@ -1,0 +1,53 @@
+{
+  "directoriesSection": {
+    "heading": "Dünya çapında terapist dizinleri",
+    "subtitle": "Bölgeye göre güvenilir kamu kayıtları ve dizinler.",
+    "footer": "Bu dizinlerden biri aracılığıyla bir terapist bulursanız, seanslar arasında sizi burada da destekleyebilmesi için onu Theralink'e davet edebilirsiniz.",
+    "regions": {
+      "uk": {
+        "label": "Birleşik Krallık",
+        "bacp": "Birleşik Krallık'ta danışmanlar ve psikoterapistler için en büyük meslek kuruluşu.",
+        "ukcp": "Kayıtlı bir psikoterapist veya psikoterapötik danışman bulun.",
+        "babcp": "Birleşik Krallık'ta BDT terapistleri için meslek kuruluşu.",
+        "hcpc": "Klinik ve danışmanlık psikologları için yasal düzenleyici."
+      },
+      "us": {
+        "label": "Amerika Birleşik Devletleri",
+        "psychologyToday": "ABD'de en çok kullanılan dizin. Sigorta, uzmanlık ve kimliğe göre filtreleyin.",
+        "apaLocator": "ABD'de yakınınızda lisanslı bir psikolog bulun.",
+        "goodTherapy": "Etik, iş birlikçi bakıma bağlı, denetlenmiş ABD terapistleri.",
+        "inclusiveTherapists": "Kültürel olarak duyarlı, sosyal adalet odaklı bakım."
+      },
+      "ca": {
+        "label": "Kanada",
+        "ccpa": "Yakınınızda sertifikalı bir Kanadalı danışman (CCC) bulun.",
+        "crpo": "Ontario'da düzenlenmiş psikoterapistlerin kamu kaydı."
+      },
+      "au": {
+        "label": "Avustralya ve Yeni Zelanda",
+        "aps": "Avustralya'nın her yerinde kayıtlı bir psikolog bulun.",
+        "pacfa": "Avustralya'da kayıtlı danışmanlar ve psikoterapistler.",
+        "nzac": "Yeni Zelanda'da kayıtlı bir danışman bulun."
+      },
+      "ie": {
+        "label": "İrlanda",
+        "iacp": "İrlanda'nın danışmanlar ve psikoterapistler için en büyük meslek kuruluşu.",
+        "psi": "PSI'ye kayıtlı ruhsatlı bir psikolog bulun."
+      },
+      "eu": {
+        "label": "Avrupa",
+        "efpa": "Avrupa genelinde ulusal psikoloji dernekleri.",
+        "bptk": "Alman federal psikoterapistler odası. kayıtlı uygulayıcılar.",
+        "ffpp": "Fransız kayıtlı psikologlar federasyonu dizini.",
+        "itsComplicated": "Birçok dilde çevrimiçi seanslar sunan denetlenmiş Avrupalı terapistler."
+      },
+      "global": {
+        "label": "Dünya çapında ve çevrimiçi",
+        "therapyRoute": "150'den fazla ülkede terapist arayın. yüz yüze ve çevrimiçi.",
+        "inclusiveTherapistsGlobal": "Birçok bölgede kültürel olarak duyarlı bakım mevcuttur.",
+        "psychologyTodayWorldwide": "Birleşik Krallık, ABD, Kanada, Avustralya, İrlanda ve daha fazlası için bölge seçiciler.",
+        "findAHelpline": "130'dan fazla ülkede ücretsiz, gizli destek hatları."
+      }
+    }
+  }
+}

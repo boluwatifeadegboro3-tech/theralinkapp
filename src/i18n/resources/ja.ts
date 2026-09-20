@@ -20,5 +20,6 @@ import support from '../locales/ja/support.json';
 import moments from '../locales/ja/moments.json';
 import layout from '../locales/ja/layout.json';
 import communication from '../locales/ja/communication.json';
+import findSupport from '../locales/ja/findSupport.json';
 
-export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout, communication };
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout, communication, findSupport };

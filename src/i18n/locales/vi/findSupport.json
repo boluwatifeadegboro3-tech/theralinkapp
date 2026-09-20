@@ -1,0 +1,53 @@
+{
+  "directoriesSection": {
+    "heading": "Danh bạ nhà trị liệu trên toàn thế giới",
+    "subtitle": "Các cơ quan đăng ký và danh bạ công khai đáng tin cậy, theo khu vực.",
+    "footer": "Nếu bạn tìm thấy một nhà trị liệu thông qua một trong các danh bạ này, bạn có thể mời họ tham gia Theralink để họ cũng có thể hỗ trợ bạn giữa các buổi trị liệu ở đây.",
+    "regions": {
+      "uk": {
+        "label": "Vương quốc Anh",
+        "bacp": "Tổ chức nghề nghiệp lớn nhất của Vương quốc Anh dành cho các cố vấn và nhà trị liệu tâm lý.",
+        "ukcp": "Tìm một nhà trị liệu tâm lý hoặc cố vấn trị liệu tâm lý đã đăng ký.",
+        "babcp": "Tổ chức nghề nghiệp dành cho các nhà trị liệu CBT tại Vương quốc Anh.",
+        "hcpc": "Cơ quan quản lý theo luật định đối với các nhà tâm lý học lâm sàng và tư vấn."
+      },
+      "us": {
+        "label": "Hoa Kỳ",
+        "psychologyToday": "Danh bạ được sử dụng nhiều nhất tại Hoa Kỳ. Lọc theo bảo hiểm, chuyên môn và bản sắc.",
+        "apaLocator": "Tìm một nhà tâm lý học được cấp phép gần bạn tại Hoa Kỳ.",
+        "goodTherapy": "Các nhà trị liệu Hoa Kỳ đã qua kiểm duyệt, cam kết chăm sóc có đạo đức, hợp tác.",
+        "inclusiveTherapists": "Chăm sóc nhạy cảm về văn hóa, hướng đến công bằng xã hội."
+      },
+      "ca": {
+        "label": "Canada",
+        "ccpa": "Tìm một cố vấn được chứng nhận của Canada (CCC) gần bạn.",
+        "crpo": "Đăng ký công khai các nhà trị liệu tâm lý được quản lý tại Ontario."
+      },
+      "au": {
+        "label": "Úc và New Zealand",
+        "aps": "Tìm một nhà tâm lý học đã đăng ký ở bất kỳ đâu tại Úc.",
+        "pacfa": "Các cố vấn và nhà trị liệu tâm lý đã đăng ký tại Úc.",
+        "nzac": "Tìm một cố vấn đã đăng ký tại New Zealand."
+      },
+      "ie": {
+        "label": "Ireland",
+        "iacp": "Tổ chức nghề nghiệp lớn nhất của Ireland dành cho các cố vấn và nhà trị liệu tâm lý.",
+        "psi": "Tìm một nhà tâm lý học được cấp phép đăng ký với PSI."
+      },
+      "eu": {
+        "label": "Châu Âu",
+        "efpa": "Các hiệp hội tâm lý học quốc gia trên khắp Châu Âu.",
+        "bptk": "Phòng liên bang các nhà trị liệu tâm lý Đức. các học viên đã đăng ký.",
+        "ffpp": "Danh bạ liên đoàn các nhà tâm lý học đã đăng ký của Pháp.",
+        "itsComplicated": "Các nhà trị liệu Châu Âu đã qua kiểm duyệt, cung cấp các buổi trực tuyến bằng nhiều ngôn ngữ."
+      },
+      "global": {
+        "label": "Toàn cầu và trực tuyến",
+        "therapyRoute": "Tìm kiếm nhà trị liệu tại hơn 150 quốc gia. trực tiếp và trực tuyến.",
+        "inclusiveTherapistsGlobal": "Chăm sóc nhạy cảm về văn hóa có sẵn tại nhiều khu vực.",
+        "psychologyTodayWorldwide": "Bộ chọn khu vực cho Vương quốc Anh, Hoa Kỳ, Canada, Úc, Ireland và hơn thế nữa.",
+        "findAHelpline": "Đường dây hỗ trợ miễn phí, bảo mật tại hơn 130 quốc gia."
+      }
+    }
+  }
+}

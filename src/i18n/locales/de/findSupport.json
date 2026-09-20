@@ -1,0 +1,53 @@
+{
+  "directoriesSection": {
+    "heading": "Therapeutenverzeichnisse weltweit",
+    "subtitle": "Vertrauenswürdige öffentliche Register und Verzeichnisse, nach Region.",
+    "footer": "Wenn du über eines dieser Verzeichnisse einen Therapeuten findest, kannst du ihn zu Theralink einladen, damit er dich auch hier zwischen den Sitzungen unterstützen kann.",
+    "regions": {
+      "uk": {
+        "label": "Vereinigtes Königreich",
+        "bacp": "Die größte Berufsorganisation für Berater und Psychotherapeuten im Vereinigten Königreich.",
+        "ukcp": "Finde einen registrierten Psychotherapeuten oder psychotherapeutischen Berater.",
+        "babcp": "Die Berufsorganisation für KVT-Therapeuten im Vereinigten Königreich.",
+        "hcpc": "Gesetzlicher Regulierer für klinische und Beratungspsychologen."
+      },
+      "us": {
+        "label": "Vereinigte Staaten",
+        "psychologyToday": "Das meistgenutzte US-Verzeichnis. Filtern nach Versicherung, Fachgebiet und Identität.",
+        "apaLocator": "Finde einen approbierten Psychologen in deiner Nähe in den USA.",
+        "goodTherapy": "Geprüfte US-Therapeuten, die sich ethischer, kollaborativer Versorgung verschrieben haben.",
+        "inclusiveTherapists": "Kulturell sensible, sozial gerechtigkeitsorientierte Versorgung."
+      },
+      "ca": {
+        "label": "Kanada",
+        "ccpa": "Finde einen zertifizierten kanadischen Berater (CCC) in deiner Nähe.",
+        "crpo": "Öffentliches Register regulierter Psychotherapeuten in Ontario."
+      },
+      "au": {
+        "label": "Australien und Neuseeland",
+        "aps": "Finde einen registrierten Psychologen überall in Australien.",
+        "pacfa": "Registrierte Berater und Psychotherapeuten in Australien.",
+        "nzac": "Finde einen registrierten Berater in Neuseeland."
+      },
+      "ie": {
+        "label": "Irland",
+        "iacp": "Die größte Berufsorganisation Irlands für Berater und Psychotherapeuten.",
+        "psi": "Finde einen zugelassenen Psychologen, der bei PSI registriert ist."
+      },
+      "eu": {
+        "label": "Europa",
+        "efpa": "Nationale Psychologenverbände in ganz Europa.",
+        "bptk": "Deutsche Bundespsychotherapeutenkammer. registrierte Praktiker.",
+        "ffpp": "Verzeichnis des französischen Verbands registrierter Psychologen.",
+        "itsComplicated": "Geprüfte europäische Therapeuten mit Online-Sitzungen in vielen Sprachen."
+      },
+      "global": {
+        "label": "Weltweit und online",
+        "therapyRoute": "Suche Therapeuten in über 150 Ländern. persönlich und online.",
+        "inclusiveTherapistsGlobal": "Kulturell sensible Versorgung in mehreren Regionen verfügbar.",
+        "psychologyTodayWorldwide": "Regionsauswahl für Großbritannien, USA, Kanada, Australien, Irland und mehr.",
+        "findAHelpline": "Kostenlose, vertrauliche Hilfetelefone in über 130 Ländern."
+      }
+    }
+  }
+}
