@@ -1,4 +1,5 @@
 import { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { LayoutDashboard } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
@@ -20,6 +21,7 @@ interface TherapistLayoutProps {
  *     handles navigation (unchanged behaviour).
  */
 export function TherapistLayout({ activeView, onViewChange, children }: TherapistLayoutProps) {
+  const { t } = useTranslation('therapist');
   return (
     <SidebarProvider defaultOpen>
       <div className="min-h-screen flex w-full bg-background">
@@ -40,10 +42,10 @@ export function TherapistLayout({ activeView, onViewChange, children }: Therapis
               to="/dashboard?as=client"
               onClick={() => { try { sessionStorage.setItem('therapist_preview_client', '1'); } catch {} }}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-border text-xs font-medium text-foreground hover:bg-muted transition-colors"
-              aria-label="Open client dashboard"
+              aria-label={t('therapistLayout.clientDashboardAria')}
             >
               <LayoutDashboard className="w-3.5 h-3.5" />
-              <span>Client dashboard</span>
+              <span>{t('therapistLayout.clientDashboard')}</span>
             </Link>
 
           </header>

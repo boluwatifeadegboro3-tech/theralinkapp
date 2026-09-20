@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Crown, Users, Check, Zap, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -13,6 +14,7 @@ interface TherapistSubscriptionCardProps {
 }
 
 export function TherapistSubscriptionCard({ compact = false }: TherapistSubscriptionCardProps) {
+  const { t } = useTranslation('therapist');
   const {
     status,
     loading,
@@ -23,7 +25,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
     createCheckout,
     openCustomerPortal,
   } = useTherapistSubscription();
-  
+
   const [billingInterval, setBillingInterval] = useState<'monthly' | 'annual'>('monthly');
 
   if (loading) {
@@ -46,7 +48,6 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
   // The backend sends 999999 as its "unlimited" sentinel (Infinity isn't
   // JSON-serializable), not the JS value Infinity.
   const isUnlimited = status.clientLimit >= 999999;
-  const clientLimitDisplay = isUnlimited ? 'Unlimited' : status.clientLimit;
 
   // Compact status display
   if (compact) {
@@ -59,7 +60,10 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
               <div>
                 <p className="font-medium">{tierConfig.name}</p>
                 <p className="text-sm text-muted-foreground">
-                  {status.currentClientCount}/{clientLimitDisplay} clients
+                  {t('therapistSubscriptionCard.clientsCount', {
+                    current: status.currentClientCount,
+                    limit: isUnlimited ? t('therapistSubscriptionCard.unlimited') : status.clientLimit,
+                  })}
                 </p>
               </div>
             </div>
@@ -67,11 +71,11 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
               <Progress value={usagePercentage} className="w-24" />
               {isPaid ? (
                 <Button variant="outline" size="sm" onClick={openCustomerPortal}>
-                  Manage
+                  {t('therapistSubscriptionCard.manage')}
                 </Button>
               ) : (
                 <Button size="sm" onClick={() => createCheckout('starter', 'monthly')}>
-                  Upgrade
+                  {t('therapistSubscriptionCard.upgrade')}
                 </Button>
               )}
             </div>
@@ -89,14 +93,14 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Crown className="h-5 w-5 text-primary" />
-              <CardTitle>{tierConfig.name} Plan</CardTitle>
+              <CardTitle>{tierConfig.name} {t('therapistSubscriptionCard.planSuffix')}</CardTitle>
             </div>
-            <Badge variant="default">Active</Badge>
+            <Badge variant="default">{t('therapistSubscriptionCard.active')}</Badge>
           </div>
           <CardDescription>
-            {status.subscriptionEnd 
-              ? `Renews ${new Date(status.subscriptionEnd).toLocaleDateString()}`
-              : 'Active subscription'
+            {status.subscriptionEnd
+              ? t('therapistSubscriptionCard.renews', { date: new Date(status.subscriptionEnd).toLocaleDateString() })
+              : t('therapistSubscriptionCard.activeSubscription')
             }
           </CardDescription>
         </CardHeader>
@@ -105,37 +109,37 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
             <div className="flex justify-between text-sm mb-2">
               <span className="flex items-center gap-1">
                 <Users className="h-4 w-4" />
-                Client Usage
+                {t('therapistSubscriptionCard.clientUsage')}
               </span>
               <span className={isNearLimit ? 'text-amber-600 font-medium' : ''}>
-                {status.currentClientCount} / {clientLimitDisplay}
+                {status.currentClientCount} / {isUnlimited ? t('therapistSubscriptionCard.unlimited') : status.clientLimit}
               </span>
             </div>
             {!isUnlimited && (
-              <Progress 
-                value={usagePercentage} 
+              <Progress
+                value={usagePercentage}
                 className={isNearLimit ? '[&>div]:bg-amber-500' : ''}
               />
             )}
             {isNearLimit && (
               <p className="text-sm text-amber-600 mt-2">
-                You're approaching your client limit. Consider upgrading for more capacity.
+                {t('therapistSubscriptionCard.nearLimitWarning')}
               </p>
             )}
           </div>
 
           <div className="flex gap-2">
             <Button variant="outline" className="flex-1" onClick={openCustomerPortal}>
-              Manage Subscription
+              {t('therapistSubscriptionCard.manageSubscription')}
             </Button>
             {status.tier === 'starter' && (
-              <Button 
-                className="flex-1" 
+              <Button
+                className="flex-1"
                 onClick={() => createCheckout('pro', billingInterval)}
                 disabled={checkoutLoading}
               >
                 <Zap className="h-4 w-4 mr-1" />
-                Upgrade to Pro
+                {t('therapistSubscriptionCard.upgradeToPro')}
               </Button>
             )}
           </div>
@@ -153,10 +157,10 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
             <Users className="h-5 w-5 text-amber-600 mt-0.5" />
             <div>
               <p className="font-medium text-amber-800 dark:text-amber-200">
-                Free (Early Access): {status.currentClientCount}/{status.clientLimit} clients
+                {t('therapistSubscriptionCard.freeEarlyAccess', { current: status.currentClientCount, limit: status.clientLimit })}
               </p>
               <p className="text-sm text-amber-700 dark:text-amber-300 mt-1">
-                Upgrade to add more clients and unlock advanced features.
+                {t('therapistSubscriptionCard.upgradeUnlock')}
               </p>
               <Progress value={usagePercentage} className="mt-2 [&>div]:bg-amber-500" />
             </div>
@@ -170,15 +174,15 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
           size="sm"
           onClick={() => setBillingInterval('monthly')}
         >
-          Monthly
+          {t('therapistSubscriptionCard.monthly')}
         </Button>
         <Button
           variant={billingInterval === 'annual' ? 'default' : 'outline'}
           size="sm"
           onClick={() => setBillingInterval('annual')}
         >
-          Annual
-          <Badge variant="secondary" className="ml-1 text-xs">Save up to 30%</Badge>
+          {t('therapistSubscriptionCard.annual')}
+          <Badge variant="secondary" className="ml-1 text-xs">{t('therapistSubscriptionCard.saveUpTo')}</Badge>
         </Button>
       </div>
 
@@ -186,8 +190,8 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
         {/* Free Plan */}
         <Card className="border-2 border-border">
           <CardHeader>
-            <CardTitle>Free</CardTitle>
-            <CardDescription>Start with the essentials</CardDescription>
+            <CardTitle>{t('therapistSubscriptionCard.free')}</CardTitle>
+            <CardDescription>{t('therapistSubscriptionCard.freeDesc')}</CardDescription>
             <div className="pt-2">
               <span className="text-3xl font-bold">£0</span>
               <span className="text-muted-foreground">/mo</span>
@@ -203,7 +207,7 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
               ))}
             </ul>
             <Button className="w-full" variant="outline" disabled>
-              Current Plan
+              {t('therapistSubscriptionCard.currentPlan')}
             </Button>
           </CardContent>
         </Card>
@@ -211,12 +215,12 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
         {/* Starter Plan */}
         <Card className="relative overflow-hidden border-2 hover:border-primary/50 transition-colors">
           <CardHeader>
-            <CardTitle>Starter</CardTitle>
-            <CardDescription>More room to grow</CardDescription>
+            <CardTitle>{t('therapistSubscriptionCard.starter')}</CardTitle>
+            <CardDescription>{t('therapistSubscriptionCard.starterDesc')}</CardDescription>
             <div className="pt-2">
               <span className="text-3xl font-bold">
-                £{billingInterval === 'monthly' 
-                  ? THERAPIST_PRICING.starter_monthly.amount 
+                £{billingInterval === 'monthly'
+                  ? THERAPIST_PRICING.starter_monthly.amount
                   : THERAPIST_PRICING.starter_annual.amount}
               </span>
               <span className="text-muted-foreground">/{billingInterval === 'monthly' ? 'mo' : 'yr'}</span>
@@ -234,12 +238,12 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
                 </li>
               ))}
             </ul>
-            <Button 
-              className="w-full" 
+            <Button
+              className="w-full"
               onClick={() => createCheckout('starter', billingInterval)}
               disabled={checkoutLoading}
             >
-              {checkoutLoading ? 'Loading...' : 'Get Started'}
+              {checkoutLoading ? t('therapistSubscriptionCard.loadingEllipsis') : t('therapistSubscriptionCard.getStarted')}
               <ArrowRight className="h-4 w-4 ml-1" />
             </Button>
           </CardContent>
@@ -248,19 +252,19 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
         {/* Pro Plan */}
         <Card className="relative overflow-hidden border-2 border-primary bg-primary/5 sm:col-span-2 xl:col-span-1">
           <div className="absolute top-0 right-0 bg-primary text-primary-foreground px-3 py-1 text-xs font-medium rounded-bl-lg">
-            Best Value
+            {t('therapistSubscriptionCard.bestValue')}
           </div>
 
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Crown className="h-5 w-5 text-primary" />
-              Pro
+              {t('therapistSubscriptionCard.pro')}
             </CardTitle>
-            <CardDescription>No client limits</CardDescription>
+            <CardDescription>{t('therapistSubscriptionCard.proDesc')}</CardDescription>
             <div className="pt-2">
               <span className="text-3xl font-bold">
-                £{billingInterval === 'monthly' 
-                  ? THERAPIST_PRICING.pro_monthly.amount 
+                £{billingInterval === 'monthly'
+                  ? THERAPIST_PRICING.pro_monthly.amount
                   : THERAPIST_PRICING.pro_annual.amount}
               </span>
               <span className="text-muted-foreground">/{billingInterval === 'monthly' ? 'mo' : 'yr'}</span>
@@ -278,13 +282,13 @@ export function TherapistSubscriptionCard({ compact = false }: TherapistSubscrip
                 </li>
               ))}
             </ul>
-            <Button 
-              className="w-full" 
+            <Button
+              className="w-full"
               variant="default"
               onClick={() => createCheckout('pro', billingInterval)}
               disabled={checkoutLoading}
             >
-              {checkoutLoading ? 'Loading...' : 'Upgrade to Pro'}
+              {checkoutLoading ? t('therapistSubscriptionCard.loadingEllipsis') : t('therapistSubscriptionCard.upgradeToPro')}
               <Zap className="h-4 w-4 ml-1" />
             </Button>
           </CardContent>

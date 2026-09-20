@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Copy, Check, RefreshCw, Share2, Link2, Loader2, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -16,6 +17,7 @@ interface Props {
 }
 
 export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Props) {
+  const { t } = useTranslation('therapist');
   const { toast } = useToast();
   const [token, setToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -29,7 +31,7 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
       if (cancelled) return;
       if (error) {
         toast({
-          title: "Couldn't load your invite link",
+          title: t('therapistInviteLinkCard.loadFailedTitle'),
           description: error.message,
           variant: 'destructive',
         });
@@ -39,7 +41,7 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
       setLoading(false);
     })();
     return () => { cancelled = true; };
-  }, [toast]);
+  }, [toast, t]);
 
   const link = token ? `${INVITE_BASE}/${token}` : '';
   const shortCode = token ? token.slice(-8).toUpperCase() : '';
@@ -49,9 +51,9 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
       await navigator.clipboard.writeText(value);
       setCopied(kind);
       setTimeout(() => setCopied(null), 1500);
-      toast({ title: kind === 'link' ? 'Link copied' : 'Code copied' });
+      toast({ title: kind === 'link' ? t('therapistInviteLinkCard.linkCopied') : t('therapistInviteLinkCard.codeCopied') });
     } catch {
-      toast({ title: 'Copy failed', variant: 'destructive' });
+      toast({ title: t('therapistInviteLinkCard.copyFailed'), variant: 'destructive' });
     }
   };
 
@@ -60,8 +62,8 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
     if (typeof navigator !== 'undefined' && (navigator as any).share) {
       try {
         await (navigator as any).share({
-          title: 'Join me on Theralink',
-          text: 'Use this private link to connect with me on Theralink.',
+          title: t('therapistInviteLinkCard.shareTitle'),
+          text: t('therapistInviteLinkCard.shareText'),
           url: link,
         });
       } catch {
@@ -77,29 +79,27 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
     const { data, error } = await supabase.rpc('rotate_invite_token');
     setRotating(false);
     if (error) {
-      toast({ title: "Couldn't refresh link", description: error.message, variant: 'destructive' });
+      toast({ title: t('therapistInviteLinkCard.refreshFailedTitle'), description: error.message, variant: 'destructive' });
       return;
     }
     setToken(String(data));
-    toast({ title: 'New invite link generated', description: 'Any previous link is now inactive.' });
+    toast({ title: t('therapistInviteLinkCard.newLinkTitle'), description: t('therapistInviteLinkCard.newLinkDesc') });
   };
 
   const body = (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground">
-        Share this with a client. When they sign up on Theralink and paste it at step 3,
-        you'll be connected automatically. This link doesn't expire — once a client uses it,
-        a fresh link is generated automatically so it can't be reused by anyone else.
+        {t('therapistInviteLinkCard.body')}
       </p>
 
       <div className="space-y-2">
         <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          Shareable link
+          {t('therapistInviteLinkCard.shareableLink')}
         </label>
         <div className="flex gap-2">
           <Input
             readOnly
-            value={loading ? 'Loading…' : link}
+            value={loading ? t('therapistInviteLinkCard.loading') : link}
             className="font-mono text-xs"
             onFocus={(e) => e.currentTarget.select()}
           />
@@ -109,7 +109,7 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
             size="icon"
             onClick={() => link && copy(link, 'link')}
             disabled={!link}
-            aria-label="Copy link"
+            aria-label={t('therapistInviteLinkCard.copyLinkAria')}
           >
             {copied === 'link' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           </Button>
@@ -118,12 +118,12 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
 
       <div className="space-y-2">
         <label className="text-xs font-medium text-muted-foreground uppercase tracking-wide">
-          Short code (if they can't paste a link)
+          {t('therapistInviteLinkCard.shortCode')}
         </label>
         <div className="flex gap-2">
           <Input
             readOnly
-            value={loading ? '…' : shortCode}
+            value={loading ? t('therapistInviteLinkCard.shortCodeLoading') : shortCode}
             className="font-mono text-base tracking-widest"
             onFocus={(e) => e.currentTarget.select()}
           />
@@ -133,7 +133,7 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
             size="icon"
             onClick={() => shortCode && copy(shortCode, 'code')}
             disabled={!shortCode}
-            aria-label="Copy code"
+            aria-label={t('therapistInviteLinkCard.copyCodeAria')}
           >
             {copied === 'code' ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
           </Button>
@@ -142,11 +142,11 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
 
       <div className="flex flex-wrap gap-2 pt-1">
         <Button type="button" onClick={share} disabled={!link} size="sm">
-          <Share2 className="h-4 w-4 mr-2" /> Share
+          <Share2 className="h-4 w-4 mr-2" /> {t('therapistInviteLinkCard.share')}
         </Button>
         <Button type="button" variant="outline" onClick={rotate} disabled={rotating || loading} size="sm">
           {rotating ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <RefreshCw className="h-4 w-4 mr-2" />}
-          Generate new link
+          {t('therapistInviteLinkCard.generateNewLink')}
         </Button>
       </div>
     </div>
@@ -166,11 +166,11 @@ export function TherapistInviteLinkCard({ variant = 'card', className = '' }: Pr
         onOpenChange={(v) => { try { localStorage.setItem(OPEN_KEY, v ? '1' : '0'); } catch {} }}
       >
         <CollapsibleTrigger asChild>
-          <button type="button" className="w-full text-left" aria-label="Toggle invite link">
+          <button type="button" className="w-full text-left" aria-label={t('therapistInviteLinkCard.toggleAria')}>
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-base">
                 <Link2 className="h-4 w-4 text-primary" />
-                <span className="flex-1">Your client invite link</span>
+                <span className="flex-1">{t('therapistInviteLinkCard.cardTitle')}</span>
                 <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform data-[state=open]:rotate-180" />
               </CardTitle>
             </CardHeader>

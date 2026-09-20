@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth';
@@ -6,6 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
 export function TherapistDataExportCard() {
+  const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const { toast } = useToast();
   const [busy, setBusy] = useState(false);
@@ -70,7 +72,7 @@ export function TherapistDataExportCard() {
       const writeSection = (title: string, value: any) => {
         writeHeading(title);
         if (value == null || (Array.isArray(value) && value.length === 0)) {
-          writeBody('No records.');
+          writeBody(t('therapistDataExportCard.pdf.noRecords'));
         } else {
           writeBody(JSON.stringify(value, null, 2));
         }
@@ -81,31 +83,31 @@ export function TherapistDataExportCard() {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(18);
       doc.setTextColor(20, 20, 20);
-      doc.text('Theralink. Data Export', margin, y);
+      doc.text(t('therapistDataExportCard.pdf.title'), margin, y);
       y += 8;
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(9);
       doc.setTextColor(120);
-      doc.text(`Exported ${new Date().toLocaleString()}`, margin, y);
+      doc.text(t('therapistDataExportCard.pdf.exported', { date: new Date().toLocaleString() }), margin, y);
       y += 4;
-      doc.text(`Account: ${user.email ?? user.id}`, margin, y);
+      doc.text(t('therapistDataExportCard.pdf.account', { account: user.email ?? user.id }), margin, y);
       y += 8;
 
-      writeSection('Profile', profile.data);
-      writeSection('Therapist Application', application.data);
-      writeSection('Credentials', credentials.data);
-      writeSection('Clients', clients.data);
-      writeSection('Client Invitations', invitations.data);
-      writeSection('Session Notes', notes.data);
-      writeSection('Video Sessions', sessions.data);
-      writeSection('Availability Slots', availability.data);
-      writeSection('Subscription', subscription.data);
+      writeSection(t('therapistDataExportCard.pdf.sections.profile'), profile.data);
+      writeSection(t('therapistDataExportCard.pdf.sections.application'), application.data);
+      writeSection(t('therapistDataExportCard.pdf.sections.credentials'), credentials.data);
+      writeSection(t('therapistDataExportCard.pdf.sections.clients'), clients.data);
+      writeSection(t('therapistDataExportCard.pdf.sections.invitations'), invitations.data);
+      writeSection(t('therapistDataExportCard.pdf.sections.sessionNotes'), notes.data);
+      writeSection(t('therapistDataExportCard.pdf.sections.videoSessions'), sessions.data);
+      writeSection(t('therapistDataExportCard.pdf.sections.availability'), availability.data);
+      writeSection(t('therapistDataExportCard.pdf.sections.subscription'), subscription.data);
 
       doc.save(`theralink-data-${new Date().toISOString().split('T')[0]}.pdf`);
 
-      toast({ title: 'Export ready', description: 'Your data has been downloaded as PDF.' });
+      toast({ title: t('therapistDataExportCard.exportReadyTitle'), description: t('therapistDataExportCard.exportReadyDesc') });
     } catch (e: any) {
-      toast({ title: 'Export failed', description: e.message ?? 'Please try again.', variant: 'destructive' });
+      toast({ title: t('therapistDataExportCard.exportFailedTitle'), description: e.message ?? t('therapistDataExportCard.exportFailedDesc'), variant: 'destructive' });
     } finally {
       setBusy(false);
     }
@@ -114,13 +116,13 @@ export function TherapistDataExportCard() {
   return (
     <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
       <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-        <Download className="h-4 w-4 text-primary" /> Download my data
+        <Download className="h-4 w-4 text-primary" /> {t('therapistDataExportCard.downloadMyData')}
       </h3>
       <p className="text-xs text-muted-foreground">
-        A human-readable PDF export of your profile, credentials, clients, invitations, session notes, video sessions, availability, and subscription.
+        {t('therapistDataExportCard.description')}
       </p>
       <Button size="sm" variant="outline" onClick={handleExport} disabled={busy}>
-        {busy ? 'Preparing…' : 'Download PDF'}
+        {busy ? t('therapistDataExportCard.preparing') : t('therapistDataExportCard.downloadPdf')}
       </Button>
     </div>
   );

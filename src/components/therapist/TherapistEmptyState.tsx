@@ -1,4 +1,5 @@
 import { UserPlus } from 'lucide-react';
+import { Trans, useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 
 interface TherapistEmptyStateProps {
@@ -14,6 +15,7 @@ export function TherapistEmptyState({
   onAddFirstClient,
   onBrowseAnyway,
 }: TherapistEmptyStateProps) {
+  const { t } = useTranslation('therapist');
   return (
     <div className="px-5 md:px-8 py-10 max-w-2xl mx-auto md:mx-0">
       <div
@@ -28,15 +30,13 @@ export function TherapistEmptyState({
         </div>
 
         <h2 className="font-display font-light text-2xl sm:text-[28px] leading-tight text-foreground">
-          Add your first client to see{' '}
-          <em className="font-display italic text-primary not-italic font-normal">
-            Theralink
-          </em>{' '}
-          work.
+          <Trans i18nKey="therapistEmptyState.heading" t={t}>
+            {'Add your first client to see '}<em className="font-display italic text-primary not-italic font-normal">Theralink</em>{' work.'}
+          </Trans>
         </h2>
 
         <p className="mt-3 text-sm text-muted-foreground max-w-sm mx-auto">
-          Your dashboard fills in the moment a client checks in. One step.
+          {t('therapistEmptyState.subtitle')}
         </p>
 
         <Button
@@ -44,7 +44,7 @@ export function TherapistEmptyState({
           size="lg"
           className="mt-6 rounded-full h-11 px-6"
         >
-          Add your first client
+          {t('therapistEmptyState.addFirstClient')}
         </Button>
 
         <button
@@ -52,10 +52,9 @@ export function TherapistEmptyState({
           onClick={onBrowseAnyway}
           className="block mx-auto mt-4 text-xs text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
         >
-          Browse the console anyway
+          {t('therapistEmptyState.browseAnyway')}
         </button>
       </div>
     </div>
   );
 }
-

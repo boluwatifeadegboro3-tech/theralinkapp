@@ -2,6 +2,7 @@ import { createPortal } from 'react-dom';
 import { CalendarDays, Home, Users, Inbox, MoreHorizontal, Sparkles, Bell, BarChart3, CheckSquare, ClipboardEdit, UserCircle, CreditCard, Settings, MessageCircle } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import type { TherapistView } from './TherapistSidebar';
 import { useTherapistRequestCount } from '@/hooks/useTherapistRequestCount';
@@ -10,31 +11,31 @@ import { useNotifications } from '@/hooks/useNotifications';
 
 interface NavItem {
   key: TherapistView;
-  label: string;
+  labelKey: string;
   icon: LucideIcon;
 }
 
 // Primary tabs kept visible in the bottom bar (must stay ≤ 5 including More).
 const PRIMARY_ITEMS: NavItem[] = [
-  { key: 'dashboard', label: 'Home', icon: Home },
-  { key: 'clients', label: 'Clients', icon: Users },
-  { key: 'requests', label: 'Requests', icon: Inbox },
-  { key: 'notifications', label: 'Alerts', icon: Bell },
+  { key: 'dashboard', labelKey: 'therapistBottomNav.items.home', icon: Home },
+  { key: 'clients', labelKey: 'therapistBottomNav.items.clients', icon: Users },
+  { key: 'requests', labelKey: 'therapistBottomNav.items.requests', icon: Inbox },
+  { key: 'notifications', labelKey: 'therapistBottomNav.items.alerts', icon: Bell },
 ];
 
 // Everything else the sidebar exposes on desktop — surfaced via a "More" sheet
 // so mobile / tablet users can still reach Insights, Notifications, Analytics
 // and workspace/settings/billing without opening the sidebar.
 const MORE_ITEMS: NavItem[] = [
-  { key: 'messages', label: 'Messages', icon: MessageCircle },
-  { key: 'sessions', label: 'Sessions', icon: CalendarDays },
-  { key: 'insights', label: 'Thera Insights', icon: Sparkles },
-  { key: 'profile', label: 'Profile', icon: UserCircle },
-  { key: 'analytics', label: 'Analytics', icon: BarChart3 },
-  { key: 'tasks', label: 'Tasks', icon: CheckSquare },
-  { key: 'workspace', label: 'Workspace', icon: ClipboardEdit },
-  { key: 'admin', label: 'Billing & Plan', icon: CreditCard },
-  { key: 'settings', label: 'Settings', icon: Settings },
+  { key: 'messages', labelKey: 'therapistBottomNav.items.messages', icon: MessageCircle },
+  { key: 'sessions', labelKey: 'therapistBottomNav.items.sessions', icon: CalendarDays },
+  { key: 'insights', labelKey: 'therapistBottomNav.items.insights', icon: Sparkles },
+  { key: 'profile', labelKey: 'therapistBottomNav.items.profile', icon: UserCircle },
+  { key: 'analytics', labelKey: 'therapistBottomNav.items.analytics', icon: BarChart3 },
+  { key: 'tasks', labelKey: 'therapistBottomNav.items.tasks', icon: CheckSquare },
+  { key: 'workspace', labelKey: 'therapistBottomNav.items.workspace', icon: ClipboardEdit },
+  { key: 'admin', labelKey: 'therapistBottomNav.items.admin', icon: CreditCard },
+  { key: 'settings', labelKey: 'therapistBottomNav.items.settings', icon: Settings },
 ];
 
 interface TherapistBottomNavProps {
@@ -43,6 +44,7 @@ interface TherapistBottomNavProps {
 }
 
 export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottomNavProps) {
+  const { t } = useTranslation('therapist');
   const [isBelowLg, setIsBelowLg] = useState<boolean>(() =>
     typeof window === 'undefined' ? true : window.innerWidth < 1024,
   );
@@ -70,6 +72,7 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
     const isActive = activeView === item.key;
     const badge =
       item.key === 'requests' ? requestCount : item.key === 'notifications' ? unreadCount : 0;
+    const label = t(item.labelKey);
     return (
       <button
         key={item.key}
@@ -77,7 +80,11 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
         onClick={() => onViewChange(item.key)}
         role="menuitem"
         aria-current={isActive ? 'page' : undefined}
-        aria-label={badge > 0 ? `Navigate to ${item.label}, ${badge} awaiting you` : `Navigate to ${item.label}`}
+        aria-label={
+          badge > 0
+            ? t('therapistBottomNav.navigateToWithBadge', { label, count: badge })
+            : t('therapistBottomNav.navigateTo', { label })
+        }
         className={`relative flex flex-col items-center gap-0.5 min-w-[56px] min-h-[48px] px-2 py-1.5 transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:ring-offset-2 rounded-lg ${
           isActive ? 'text-primary' : 'text-ink-muted hover:text-foreground'
         }`}
@@ -90,7 +97,7 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
             </span>
           )}
         </span>
-        <span className="text-[10px] font-sans font-medium tracking-wide">{item.label}</span>
+        <span className="text-[10px] font-sans font-medium tracking-wide">{label}</span>
         {isActive && (
           <span
             className="absolute -top-0.5 left-1/2 -translate-x-1/2 h-0.5 w-8 rounded-full bg-primary"
@@ -105,7 +112,7 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
     <nav
       className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur-xl border-t border-card-border"
       style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
-      aria-label="Therapist navigation"
+      aria-label={t('therapistBottomNav.navAriaLabel')}
       role="navigation"
     >
       <div className="flex items-center justify-around py-2.5" role="menubar">
@@ -116,7 +123,7 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
             <button
               type="button"
               role="menuitem"
-              aria-label="More"
+              aria-label={t('therapistBottomNav.more')}
               className={`relative flex flex-col items-center gap-0.5 min-w-[56px] min-h-[48px] px-2 py-1.5 transition-all active:scale-95 rounded-lg ${
                 isMoreActive ? 'text-primary' : 'text-ink-muted hover:text-foreground'
               }`}
@@ -127,7 +134,7 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
                   <span className="absolute -top-1 -right-1.5 h-2.5 w-2.5 rounded-full bg-destructive" aria-hidden="true" />
                 )}
               </span>
-              <span className="text-[10px] font-sans font-medium tracking-wide">More</span>
+              <span className="text-[10px] font-sans font-medium tracking-wide">{t('therapistBottomNav.more')}</span>
               {isMoreActive && (
                 <span
                   className="absolute -top-0.5 left-1/2 -translate-x-1/2 h-0.5 w-8 rounded-full bg-primary"
@@ -138,13 +145,14 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
           </SheetTrigger>
           <SheetContent side="bottom" className="rounded-t-2xl max-h-[80vh]">
             <SheetHeader>
-              <SheetTitle>More</SheetTitle>
+              <SheetTitle>{t('therapistBottomNav.more')}</SheetTitle>
             </SheetHeader>
             <div className="grid grid-cols-2 gap-2 mt-4 pb-4">
               {MORE_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeView === item.key;
                 const badge = moreItemBadge(item.key);
+                const label = t(item.labelKey);
                 return (
                   <button
                     key={item.key}
@@ -160,7 +168,7 @@ export function TherapistBottomNav({ activeView, onViewChange }: TherapistBottom
                     }`}
                   >
                     <Icon className="h-4 w-4 shrink-0" />
-                    <span className="text-sm font-medium flex-1">{item.label}</span>
+                    <span className="text-sm font-medium flex-1">{label}</span>
                     {badge > 0 && (
                       <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-destructive text-destructive-foreground text-[10px] font-semibold leading-[18px] text-center">
                         {badge > 9 ? '9+' : badge}

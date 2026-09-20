@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { UserCircle, Stethoscope, CalendarClock, Sparkles, Loader2, Trash2, Globe } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -17,8 +18,31 @@ import type { Client } from './types';
 import type { TherapistView } from './TherapistSidebar';
 import { announceTherapistSetupSaved } from '@/lib/tourEvents';
 
-const CLIENT_TYPES = ['Adults', 'Teenagers', 'Children', 'Couples', 'Families', 'Students', 'Professionals', 'Older adults'];
-const STYLE_DESCRIPTORS = ['Collaborative', 'Compassionate', 'Practical', 'Reflective', 'Structured', 'Warm', 'Direct', 'Playful'];
+const CLIENT_TYPES: { value: string; labelKey: string }[] = [
+  { value: 'Adults', labelKey: 'therapistProfileView.clientTypes.adults' },
+  { value: 'Teenagers', labelKey: 'therapistProfileView.clientTypes.teenagers' },
+  { value: 'Children', labelKey: 'therapistProfileView.clientTypes.children' },
+  { value: 'Couples', labelKey: 'therapistProfileView.clientTypes.couples' },
+  { value: 'Families', labelKey: 'therapistProfileView.clientTypes.families' },
+  { value: 'Students', labelKey: 'therapistProfileView.clientTypes.students' },
+  { value: 'Professionals', labelKey: 'therapistProfileView.clientTypes.professionals' },
+  { value: 'Older adults', labelKey: 'therapistProfileView.clientTypes.olderAdults' },
+];
+const STYLE_DESCRIPTORS: { value: string; labelKey: string }[] = [
+  { value: 'Collaborative', labelKey: 'therapistProfileView.styleDescriptors.collaborative' },
+  { value: 'Compassionate', labelKey: 'therapistProfileView.styleDescriptors.compassionate' },
+  { value: 'Practical', labelKey: 'therapistProfileView.styleDescriptors.practical' },
+  { value: 'Reflective', labelKey: 'therapistProfileView.styleDescriptors.reflective' },
+  { value: 'Structured', labelKey: 'therapistProfileView.styleDescriptors.structured' },
+  { value: 'Warm', labelKey: 'therapistProfileView.styleDescriptors.warm' },
+  { value: 'Direct', labelKey: 'therapistProfileView.styleDescriptors.direct' },
+  { value: 'Playful', labelKey: 'therapistProfileView.styleDescriptors.playful' },
+];
+const SESSION_FORMATS: { value: string; labelKey: string }[] = [
+  { value: 'Online', labelKey: 'therapistProfileView.sessionFormatOptions.online' },
+  { value: 'In person', labelKey: 'therapistProfileView.sessionFormatOptions.inPerson' },
+  { value: 'Hybrid', labelKey: 'therapistProfileView.sessionFormatOptions.hybrid' },
+];
 
 type ProfileRow = Record<string, any>;
 
@@ -49,6 +73,7 @@ export function TherapistProfileView({
   activeClients = [],
   onNavigate,
 }: { activeClients?: Client[]; onNavigate?: (view: TherapistView) => void } = {}) {
+  const { t } = useTranslation('therapist');
   const { user, refreshProfile } = useAuth();
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);
@@ -85,15 +110,18 @@ export function TherapistProfileView({
     return [];
   };
 
-  const saveSection = async (label: string, payload: Record<string, any>) => {
+  const saveSection = async (sectionKey: string, payload: Record<string, any>) => {
     if (!user) return;
-    setSaving(label);
+    setSaving(sectionKey);
     const { error } = await supabase.from('profiles').update(payload as any).eq('id', user.id);
     setSaving(null);
     if (error) {
-      toast({ title: 'Save failed', description: error.message, variant: 'destructive' });
+      toast({ title: t('therapistProfileView.saveFailedTitle'), description: error.message, variant: 'destructive' });
     } else {
-      toast({ title: 'Saved', description: `${label} updated.` });
+      toast({
+        title: t('therapistProfileView.savedTitle'),
+        description: t('therapistProfileView.sectionSavedDesc', { label: t(`therapistProfileView.sections.${sectionKey}.title`) }),
+      });
       // The dashboard greeting and other shared UI read profile from the
       // auth context, not this component's own local copy — without this,
       // a saved change (e.g. professional title) only shows up after a
@@ -106,7 +134,7 @@ export function TherapistProfileView({
   };
 
   const saveIdentity = () =>
-    saveSection('Public identity', {
+    saveSection('identity', {
       nickname: profile.nickname ?? null,
       professional_title: profile.professional_title?.trim() || null,
       pronouns: profile.pronouns ?? null,
@@ -117,7 +145,7 @@ export function TherapistProfileView({
     });
 
   const saveClinical = () =>
-    saveSection('Clinical practice', {
+    saveSection('clinical', {
       therapist_specialties: toArr(profile.therapist_specialties),
       therapy_types: toArr(profile.therapy_types),
       therapist_modalities: toArr(profile.therapist_modalities),
@@ -130,7 +158,7 @@ export function TherapistProfileView({
     });
 
   const saveFees = () =>
-    saveSection('Rates & availability', {
+    saveSection('fees', {
       therapist_hourly_rate: profile.therapist_hourly_rate ?? null,
       therapist_currency: profile.therapist_currency ?? null,
       therapist_fees_note: profile.therapist_fees_note?.trim() || null,
@@ -142,7 +170,7 @@ export function TherapistProfileView({
     });
 
   const saveFit = () =>
-    saveSection('Fit & style', {
+    saveSection('fit', {
       public_client_types: Array.isArray(profile.public_client_types) ? profile.public_client_types : [],
       public_style_descriptors: Array.isArray(profile.public_style_descriptors) ? profile.public_style_descriptors : [],
       public_what_to_expect: profile.public_what_to_expect ?? null,
@@ -158,18 +186,20 @@ export function TherapistProfileView({
 
   if (loading) return <div className="p-8 flex justify-center"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>;
 
+  const saveLabel = (sectionKey: string) => (saving === sectionKey ? t('therapistProfileView.saving') : t('therapistProfileView.save'));
+
   return (
     <div className="p-4 sm:p-6 space-y-6 max-w-3xl">
       <header>
         <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-          <UserCircle className="h-5 w-5 text-primary" /> Professional profile
+          <UserCircle className="h-5 w-5 text-primary" /> {t('therapistProfileView.title')}
         </h2>
         <p className="text-sm text-muted-foreground mt-1">
-          Edit what clients see. Clients see your years of experience, never your licence details.
+          {t('therapistProfileView.subtitle')}
         </p>
         {profile.therapist_verified && (
           <div className="mt-3">
-            <Badge variant="default">Verified</Badge>
+            <Badge variant="default">{t('therapistProfileView.verified')}</Badge>
           </div>
         )}
       </header>
@@ -178,134 +208,134 @@ export function TherapistProfileView({
 
 
       <Accordion type="single" collapsible className="space-y-3">
-        <Section value="identity" icon={UserCircle} title="Public identity" subtitle="How clients see you in search and on your profile.">
+        <Section value="identity" icon={UserCircle} title={t('therapistProfileView.sections.identity.title')} subtitle={t('therapistProfileView.sections.identity.subtitle')}>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label className="text-xs">Display name</Label>
+              <Label className="text-xs">{t('therapistProfileView.fields.displayName')}</Label>
               <Input value={profile.nickname || ''} onChange={(e) => set('nickname', e.target.value)} />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs">Pronouns</Label>
-              <Input value={profile.pronouns || ''} onChange={(e) => set('pronouns', e.target.value)} placeholder="she/her" />
+              <Label className="text-xs">{t('therapistProfileView.fields.pronouns')}</Label>
+              <Input value={profile.pronouns || ''} onChange={(e) => set('pronouns', e.target.value)} placeholder={t('therapistProfileView.fields.pronounsPlaceholder')} />
             </div>
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">Professional title</Label>
+            <Label className="text-xs">{t('therapistProfileView.fields.professionalTitle')}</Label>
             <Input
               value={profile.professional_title || ''}
               onChange={(e) => set('professional_title', e.target.value)}
-              placeholder="e.g. Counsellor, Psychotherapist, Dr"
+              placeholder={t('therapistProfileView.fields.professionalTitlePlaceholder')}
             />
             <p className="text-[11px] text-muted-foreground">
-              Used in greetings and on your profile. Leave blank to show your name on its own.
+              {t('therapistProfileView.fields.professionalTitleHelp')}
             </p>
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">Welcome message</Label>
-            <Textarea rows={2} value={profile.welcome_message || ''} onChange={(e) => set('welcome_message', e.target.value)} placeholder="A short message clients see when they open your profile." />
+            <Label className="text-xs">{t('therapistProfileView.fields.welcomeMessage')}</Label>
+            <Textarea rows={2} value={profile.welcome_message || ''} onChange={(e) => set('welcome_message', e.target.value)} placeholder={t('therapistProfileView.fields.welcomeMessagePlaceholder')} />
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">Bio</Label>
+            <Label className="text-xs">{t('therapistProfileView.fields.bio')}</Label>
             <Textarea rows={4} value={profile.therapist_bio || ''} onChange={(e) => set('therapist_bio', e.target.value)} />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label className="text-xs">Banner image URL</Label>
+              <Label className="text-xs">{t('therapistProfileView.fields.bannerUrl')}</Label>
               <Input value={profile.banner_url || ''} onChange={(e) => set('banner_url', e.target.value)} />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs">Intro video URL</Label>
-              <Input value={profile.intro_video_url || ''} onChange={(e) => set('intro_video_url', e.target.value)} placeholder="https://..." />
+              <Label className="text-xs">{t('therapistProfileView.fields.introVideoUrl')}</Label>
+              <Input value={profile.intro_video_url || ''} onChange={(e) => set('intro_video_url', e.target.value)} placeholder={t('therapistProfileView.fields.introVideoUrlPlaceholder')} />
             </div>
           </div>
-          <Button size="sm" onClick={saveIdentity} disabled={saving === 'Public identity'}>
-            {saving === 'Public identity' ? 'Saving…' : 'Save'}
+          <Button size="sm" onClick={saveIdentity} disabled={saving === 'identity'}>
+            {saveLabel('identity')}
           </Button>
         </Section>
 
-        <Section value="clinical" icon={Stethoscope} title="How I work" subtitle="Approach, modalities, specialities and languages. One entry per line if it contains a comma.">
+        <Section value="clinical" icon={Stethoscope} title={t('therapistProfileView.sections.clinical.title')} subtitle={t('therapistProfileView.sections.clinical.subtitle')}>
           <div className="space-y-1.5">
-            <Label className="text-xs">How I work</Label>
+            <Label className="text-xs">{t('therapistProfileView.fields.howIWork')}</Label>
             <Textarea
               rows={4}
               value={profile.therapist_how_i_work || ''}
               onChange={(e) => set('therapist_how_i_work', e.target.value)}
-              placeholder="Describe your therapeutic approach and what a typical session looks like."
+              placeholder={t('therapistProfileView.fields.howIWorkPlaceholder')}
             />
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">Modalities (one per line)</Label>
+            <Label className="text-xs">{t('therapistProfileView.fields.modalities')}</Label>
             <Textarea rows={2} value={(profile.therapist_modalities || []).join('\n')} onChange={(e) => set('therapist_modalities', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} placeholder={'CBT\nDBT\nEMDR'} />
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">Specialties (one per line)</Label>
+            <Label className="text-xs">{t('therapistProfileView.fields.specialties')}</Label>
             <Textarea rows={3} value={(profile.therapist_specialties || []).join('\n')} onChange={(e) => set('therapist_specialties', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} />
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">Therapy types (one per line)</Label>
+            <Label className="text-xs">{t('therapistProfileView.fields.therapyTypes')}</Label>
             <Textarea rows={2} value={(profile.therapy_types || []).join('\n')} onChange={(e) => set('therapy_types', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} placeholder={'Individual\nCouples\nFamily'} />
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">Languages (one per line)</Label>
+            <Label className="text-xs">{t('therapistProfileView.fields.languages')}</Label>
             <Textarea rows={2} value={(profile.therapist_languages || []).join('\n')} onChange={(e) => set('therapist_languages', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))} />
           </div>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label className="text-xs">Years licensed</Label>
+              <Label className="text-xs">{t('therapistProfileView.fields.yearsLicensed')}</Label>
               <Input type="number" value={profile.years_licensed || ''} onChange={(e) => set('years_licensed', parseInt(e.target.value) || null)} />
             </div>
             <div className="space-y-1.5 flex flex-col justify-end">
-              <Label className="text-xs">Sliding scale</Label>
+              <Label className="text-xs">{t('therapistProfileView.fields.slidingScale')}</Label>
               <Switch checked={!!profile.sliding_scale} onCheckedChange={(v) => set('sliding_scale', v)} />
             </div>
           </div>
           <div className="space-y-1.5">
-            <Label className="text-xs">Accessibility notes</Label>
-            <Textarea rows={2} value={profile.accessibility_notes || ''} onChange={(e) => set('accessibility_notes', e.target.value)} placeholder="Wheelchair accessible, hearing-loop supported, etc." />
+            <Label className="text-xs">{t('therapistProfileView.fields.accessibilityNotes')}</Label>
+            <Textarea rows={2} value={profile.accessibility_notes || ''} onChange={(e) => set('accessibility_notes', e.target.value)} placeholder={t('therapistProfileView.fields.accessibilityNotesPlaceholder')} />
           </div>
           <div className="flex items-start justify-between gap-3 rounded-lg border border-border p-3">
             <div className="space-y-1">
-              <Label className="text-xs">LGBTQ+ affirming practice</Label>
-              <p className="text-xs text-muted-foreground">Displayed as a badge on your public profile.</p>
+              <Label className="text-xs">{t('therapistProfileView.fields.lgbtqAffirming')}</Label>
+              <p className="text-xs text-muted-foreground">{t('therapistProfileView.fields.lgbtqAffirmingHelp')}</p>
               {profile.lgbtq_affirming && <LgbtqAffirmingBadge className="mt-1" />}
             </div>
             <Switch checked={!!profile.lgbtq_affirming} onCheckedChange={(v) => set('lgbtq_affirming', v)} />
           </div>
-          <Button size="sm" onClick={saveClinical} disabled={saving === 'Clinical practice'}>
-            {saving === 'Clinical practice' ? 'Saving…' : 'Save'}
+          <Button size="sm" onClick={saveClinical} disabled={saving === 'clinical'}>
+            {saveLabel('clinical')}
           </Button>
         </Section>
 
-        <Section value="fees" icon={CalendarClock} title="Fees & session details" subtitle="Rate, sliding-scale note, formats, and typical response time.">
+        <Section value="fees" icon={CalendarClock} title={t('therapistProfileView.sections.fees.title')} subtitle={t('therapistProfileView.sections.fees.subtitle')}>
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="space-y-1.5">
-              <Label className="text-xs">Hourly rate</Label>
+              <Label className="text-xs">{t('therapistProfileView.fields.hourlyRate')}</Label>
               <Input type="number" value={profile.therapist_hourly_rate || ''} onChange={(e) => set('therapist_hourly_rate', parseInt(e.target.value) || null)} />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs">Currency</Label>
-              <Input value={profile.therapist_currency || ''} onChange={(e) => set('therapist_currency', e.target.value.toUpperCase())} placeholder="USD" />
+              <Label className="text-xs">{t('therapistProfileView.fields.currency')}</Label>
+              <Input value={profile.therapist_currency || ''} onChange={(e) => set('therapist_currency', e.target.value.toUpperCase())} placeholder={t('therapistProfileView.fields.currencyPlaceholder')} />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs">Session length (min)</Label>
+              <Label className="text-xs">{t('therapistProfileView.fields.sessionLengthMinutes')}</Label>
               <Input type="number" value={profile.session_length_minutes || ''} onChange={(e) => set('session_length_minutes', parseInt(e.target.value) || null)} placeholder="50" />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs">Fees note</Label>
+            <Label className="text-xs">{t('therapistProfileView.fields.feesNote')}</Label>
             <Textarea
               rows={3}
               value={profile.therapist_fees_note || ''}
               onChange={(e) => set('therapist_fees_note', e.target.value)}
-              placeholder="Explain sliding-scale availability, insurance accepted, first-session pricing, cancellation policy, etc."
+              placeholder={t('therapistProfileView.fields.feesNotePlaceholder')}
             />
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs">Session formats</Label>
+            <Label className="text-xs">{t('therapistProfileView.fields.sessionFormats')}</Label>
             <div className="flex flex-wrap gap-2">
-              {['Online', 'In person', 'Hybrid'].map((fmt) => {
+              {SESSION_FORMATS.map(({ value: fmt, labelKey }) => {
                 const active = Array.isArray(profile.session_formats) && profile.session_formats.includes(fmt);
                 return (
                   <button
@@ -314,7 +344,7 @@ export function TherapistProfileView({
                     onClick={() => toggleInArr('session_formats', fmt)}
                     className={`px-3 py-1.5 rounded-full text-xs border transition-colors ${active ? 'bg-primary text-primary-foreground border-primary' : 'bg-background text-foreground border-border hover:bg-muted'}`}
                   >
-                    {fmt}
+                    {t(labelKey)}
                   </button>
                 );
               })}
@@ -323,80 +353,80 @@ export function TherapistProfileView({
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label className="text-xs">Time zone</Label>
-              <Input value={profile.timezone || ''} onChange={(e) => set('timezone', e.target.value)} placeholder="Europe/London" />
+              <Label className="text-xs">{t('therapistProfileView.fields.timeZone')}</Label>
+              <Input value={profile.timezone || ''} onChange={(e) => set('timezone', e.target.value)} placeholder={t('therapistProfileView.fields.timeZonePlaceholder')} />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs">Typical response time</Label>
+              <Label className="text-xs">{t('therapistProfileView.fields.responseTime')}</Label>
               <select
                 className="h-9 rounded-md border border-input bg-background px-3 text-sm"
                 value={profile.response_time_hours ?? ''}
                 onChange={(e) => set('response_time_hours', e.target.value === '' ? null : parseInt(e.target.value))}
               >
-                <option value="">Select…</option>
-                <option value="2">Within a few hours</option>
-                <option value="12">Same day</option>
-                <option value="24">Within 24 hours</option>
-                <option value="48">Within 48 hours</option>
+                <option value="">{t('therapistProfileView.fields.responseTimeSelect')}</option>
+                <option value="2">{t('therapistProfileView.fields.responseTimeFewHours')}</option>
+                <option value="12">{t('therapistProfileView.fields.responseTimeSameDay')}</option>
+                <option value="24">{t('therapistProfileView.fields.responseTime24h')}</option>
+                <option value="48">{t('therapistProfileView.fields.responseTime48h')}</option>
               </select>
             </div>
           </div>
 
-          <Button size="sm" onClick={saveFees} disabled={saving === 'Rates & availability'}>
-            {saving === 'Rates & availability' ? 'Saving…' : 'Save'}
+          <Button size="sm" onClick={saveFees} disabled={saving === 'fees'}>
+            {saveLabel('fees')}
           </Button>
         </Section>
 
-        <Section value="availability" icon={CalendarClock} title="Weekly availability" subtitle="Set the times you're available for new sessions.">
+        <Section value="availability" icon={CalendarClock} title={t('therapistProfileView.sections.availability.title')} subtitle={t('therapistProfileView.sections.availability.subtitle')}>
           <TherapistAvailabilityManager activeClients={activeClients} onNavigate={onNavigate} />
         </Section>
 
-        <Section value="fit" icon={Sparkles} title="Fit & style" subtitle="Help clients decide if you're the right therapist for them.">
+        <Section value="fit" icon={Sparkles} title={t('therapistProfileView.sections.fit.title')} subtitle={t('therapistProfileView.sections.fit.subtitle')}>
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="space-y-1.5">
-              <Label className="text-xs">Years of experience</Label>
+              <Label className="text-xs">{t('therapistProfileView.fields.yearsOfExperience')}</Label>
               <Input type="number" value={profile.public_years_experience || ''} onChange={(e) => set('public_years_experience', parseInt(e.target.value) || null)} />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs">City</Label>
-              <Input value={profile.public_city || ''} onChange={(e) => set('public_city', e.target.value)} placeholder="London" />
+              <Label className="text-xs">{t('therapistProfileView.fields.city')}</Label>
+              <Input value={profile.public_city || ''} onChange={(e) => set('public_city', e.target.value)} placeholder={t('therapistProfileView.fields.cityPlaceholder')} />
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs">Country</Label>
-              <Input value={profile.public_country || ''} onChange={(e) => set('public_country', e.target.value)} placeholder="United Kingdom" />
+              <Label className="text-xs">{t('therapistProfileView.fields.country')}</Label>
+              <Input value={profile.public_country || ''} onChange={(e) => set('public_country', e.target.value)} placeholder={t('therapistProfileView.fields.countryPlaceholder')} />
             </div>
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs flex items-center gap-1.5"><Globe className="h-3.5 w-3.5" /> Countries / regions where you accept clients</Label>
+            <Label className="text-xs flex items-center gap-1.5"><Globe className="h-3.5 w-3.5" /> {t('therapistProfileView.fields.acceptedCountries')}</Label>
             <Textarea
               rows={3}
               value={(profile.accepted_client_countries || []).join('\n')}
               onChange={(e) => set('accepted_client_countries', e.target.value.split(/[\n;]+/).map((s: string) => s.trim()).filter(Boolean))}
               placeholder={'United Kingdom\nIreland\nUnited States\nWorldwide online'}
             />
-            <p className="text-xs text-muted-foreground">Clients will see this on your public profile and can filter by country.</p>
+            <p className="text-xs text-muted-foreground">{t('therapistProfileView.fields.acceptedCountriesHelp')}</p>
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs">Client location note</Label>
+            <Label className="text-xs">{t('therapistProfileView.fields.clientLocationNote')}</Label>
             <Textarea
               rows={2}
               value={profile.client_location_note || ''}
               onChange={(e) => set('client_location_note', e.target.value)}
-              placeholder="e.g. I work online with adults in the UK and Ireland, and internationally where local rules allow."
+              placeholder={t('therapistProfileView.fields.clientLocationNotePlaceholder')}
             />
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs">Who you work with</Label>
+            <Label className="text-xs">{t('therapistProfileView.fields.whoYouWorkWith')}</Label>
             <div className="flex flex-wrap gap-2">
-              {CLIENT_TYPES.map((ct) => {
+              {CLIENT_TYPES.map(({ value: ct, labelKey }) => {
                 const active = Array.isArray(profile.public_client_types) && profile.public_client_types.includes(ct);
                 return (
                   <button key={ct} type="button" onClick={() => toggleInArr('public_client_types', ct)}
                     className={`px-3 py-1.5 rounded-full text-xs border transition-colors ${active ? 'bg-primary text-primary-foreground border-primary' : 'bg-background text-foreground border-border hover:bg-muted'}`}>
-                    {ct}
+                    {t(labelKey)}
                   </button>
                 );
               })}
@@ -404,14 +434,14 @@ export function TherapistProfileView({
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs">Therapeutic style</Label>
+            <Label className="text-xs">{t('therapistProfileView.fields.therapeuticStyle')}</Label>
             <div className="flex flex-wrap gap-2">
-              {STYLE_DESCRIPTORS.map((s) => {
+              {STYLE_DESCRIPTORS.map(({ value: s, labelKey }) => {
                 const active = Array.isArray(profile.public_style_descriptors) && profile.public_style_descriptors.includes(s);
                 return (
                   <button key={s} type="button" onClick={() => toggleInArr('public_style_descriptors', s)}
                     className={`px-3 py-1.5 rounded-full text-xs border transition-colors ${active ? 'bg-primary text-primary-foreground border-primary' : 'bg-background text-foreground border-border hover:bg-muted'}`}>
-                    {s}
+                    {t(labelKey)}
                   </button>
                 );
               })}
@@ -419,12 +449,12 @@ export function TherapistProfileView({
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs">What to expect from the first session</Label>
-            <Textarea rows={3} value={profile.public_what_to_expect || ''} onChange={(e) => set('public_what_to_expect', e.target.value)} placeholder="Describe what a first session with you looks like." />
+            <Label className="text-xs">{t('therapistProfileView.fields.whatToExpect')}</Label>
+            <Textarea rows={3} value={profile.public_what_to_expect || ''} onChange={(e) => set('public_what_to_expect', e.target.value)} placeholder={t('therapistProfileView.fields.whatToExpectPlaceholder')} />
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs">Good fit if… (one per line)</Label>
+            <Label className="text-xs">{t('therapistProfileView.fields.goodFitIf')}</Label>
             <Textarea
               rows={3}
               value={(profile.public_good_fit_if || []).join('\n')}
@@ -434,7 +464,7 @@ export function TherapistProfileView({
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-xs">Qualifications (one per line)</Label>
+            <Label className="text-xs">{t('therapistProfileView.fields.qualifications')}</Label>
             <Textarea
               rows={3}
               value={(profile.public_qualifications || []).join('\n')}
@@ -443,12 +473,12 @@ export function TherapistProfileView({
             />
           </div>
 
-          <Button size="sm" onClick={saveFit} disabled={saving === 'Fit & style'}>
-            {saving === 'Fit & style' ? 'Saving…' : 'Save'}
+          <Button size="sm" onClick={saveFit} disabled={saving === 'fit'}>
+            {saveLabel('fit')}
           </Button>
         </Section>
 
-        <Section value="delete" icon={Trash2} title="Delete profile" subtitle="Permanently remove your therapist account and all associated data.">
+        <Section value="delete" icon={Trash2} title={t('therapistProfileView.sections.delete.title')} subtitle={t('therapistProfileView.sections.delete.subtitle')}>
           <TherapistDeleteAccountCard />
         </Section>
       </Accordion>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Settings, User, MessageCircle, Lock, CalendarDays, Bell, Puzzle, Download, HelpCircle, Trash2, Globe, Bug, Compass } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
@@ -46,11 +47,12 @@ export function TherapistSettingsView({
   activeClients?: Client[];
   onNavigate?: (view: TherapistView) => void;
 }) {
+  const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
 
-  
+
   const [allowMessaging, setAllowMessaging] = useState(false);
   const [bio, setBio] = useState('');
   const [specialties, setSpecialties] = useState('');
@@ -61,7 +63,7 @@ export function TherapistSettingsView({
     if (!user) return;
     supabase.from('profiles').select('therapist_available, therapist_bio, therapist_specialties, allow_client_messaging').eq('id', user.id).single().then(({ data }) => {
       if (data) {
-        
+
         setAllowMessaging((data as any).allow_client_messaging ?? false);
         setBio((data as any).therapist_bio ?? '');
         setSpecialties(((data as any).therapist_specialties ?? []).join(', '));
@@ -75,14 +77,14 @@ export function TherapistSettingsView({
     if (!user) return;
     const { error } = await supabase.from('profiles').update({ allow_client_messaging: value } as any).eq('id', user.id);
     if (error) {
-      toast({ title: 'Error', description: 'Failed to update messaging setting.', variant: 'destructive' });
+      toast({ title: t('therapistSettingsView.messagingUpdateFailedTitle'), description: t('therapistSettingsView.messagingUpdateFailedDesc'), variant: 'destructive' });
       setAllowMessaging(!value);
     } else {
       toast({
-        title: value ? 'Between-session messaging on' : 'Between-session messaging off',
+        title: value ? t('therapistSettingsView.messagingOnTitle') : t('therapistSettingsView.messagingOffTitle'),
         description: value
-          ? 'Clients can now message you between sessions. Messages appear when you open Theralink. no in real time notifications.'
-          : 'Clients see a notice that you communicate inside sessions only.',
+          ? t('therapistSettingsView.messagingOnDesc')
+          : t('therapistSettingsView.messagingOffDesc'),
       });
     }
   };
@@ -96,47 +98,48 @@ export function TherapistSettingsView({
       therapist_specialties: specialties.split(',').map(s => s.trim()).filter(Boolean),
     }).eq('id', user.id);
     if (error) {
-      toast({ title: 'Error', description: 'Failed to save profile.', variant: 'destructive' });
+      toast({ title: t('therapistSettingsView.saveFailedTitle'), description: t('therapistSettingsView.saveFailedDesc'), variant: 'destructive' });
     } else {
-      toast({ title: 'Saved', description: 'Profile updated successfully.' });
+      toast({ title: t('therapistSettingsView.savedTitle'), description: t('therapistSettingsView.savedDesc') });
     }
     setSaving(false);
   };
+  void handleSaveProfile;
 
   return (
     <div className="p-4 sm:p-6 space-y-6 max-w-3xl">
       <div>
         <h2 className="text-lg font-semibold text-foreground flex items-center gap-2">
-          <Settings className="h-5 w-5 text-primary" /> Settings
+          <Settings className="h-5 w-5 text-primary" /> {t('therapistSettingsView.title')}
         </h2>
-        <p className="text-sm text-muted-foreground mt-1">Manage your profile, availability, and notification preferences.</p>
+        <p className="text-sm text-muted-foreground mt-1">{t('therapistSettingsView.subtitle')}</p>
       </div>
 
       <Accordion type="multiple" defaultValue={['danger']} className="space-y-3">
 
 
-        <SettingsSection value="availability" icon={CalendarDays} title="Weekly availability">
+        <SettingsSection value="availability" icon={CalendarDays} title={t('therapistSettingsView.sections.availability')}>
           <p className="text-sm text-muted-foreground mb-3">
-            Set the times you're available for new sessions from your profile.
+            {t('therapistSettingsView.availabilityDesc')}
           </p>
           <Button size="sm" variant="outline" onClick={() => onNavigate?.('profile')} disabled={!onNavigate}>
-            Manage availability in Profile
+            {t('therapistSettingsView.manageAvailabilityInProfile')}
           </Button>
         </SettingsSection>
 
         {/* Practice profile now lives in the dedicated Profile view — availability lives there too. */}
 
-        <SettingsSection value="discoverability" icon={Globe} title="Public profile and discoverability">
+        <SettingsSection value="discoverability" icon={Globe} title={t('therapistSettingsView.sections.discoverability')}>
           <DiscoverabilitySection />
         </SettingsSection>
 
-        <SettingsSection value="messaging" icon={MessageCircle} title="Messaging and boundaries">
+        <SettingsSection value="messaging" icon={MessageCircle} title={t('therapistSettingsView.sections.messaging')}>
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-4 rounded-lg border border-border p-3">
               <div>
-                <Label className="text-sm">Allow clients to message me between sessions</Label>
+                <Label className="text-sm">{t('therapistSettingsView.allowMessagingLabel')}</Label>
                 <p className="text-xs text-muted-foreground">
-                  Messages appear when you open Theralink. Crisis-language alerts always break through.
+                  {t('therapistSettingsView.allowMessagingDesc')}
                 </p>
               </div>
               <Switch checked={allowMessaging} onCheckedChange={handleToggleMessaging} />
@@ -146,38 +149,38 @@ export function TherapistSettingsView({
           </div>
         </SettingsSection>
 
-        <SettingsSection value="notifications" icon={Bell} title="Notifications">
+        <SettingsSection value="notifications" icon={Bell} title={t('therapistSettingsView.sections.notifications')}>
           <TherapistNotificationPreferencesCard />
         </SettingsSection>
 
-        <SettingsSection value="integrations" icon={Puzzle} title="Integrations">
+        <SettingsSection value="integrations" icon={Puzzle} title={t('therapistSettingsView.sections.integrations')}>
           <TherapistIntegrationsCard />
         </SettingsSection>
 
-        <SettingsSection value="security" icon={Lock} title="Account security">
+        <SettingsSection value="security" icon={Lock} title={t('therapistSettingsView.sections.security')}>
           <SecuritySettings />
         </SettingsSection>
 
-        <SettingsSection value="data" icon={Download} title="Data and privacy">
+        <SettingsSection value="data" icon={Download} title={t('therapistSettingsView.sections.data')}>
           <TherapistDataExportCard />
         </SettingsSection>
 
-        <SettingsSection value="tour" icon={Compass} title="Product tour">
+        <SettingsSection value="tour" icon={Compass} title={t('therapistSettingsView.sections.tour')}>
           <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-            <p className="text-sm text-muted-foreground flex-1">Walk through clients, requests, sessions, notes, assignments and your public profile.</p>
-            <Button variant="outline" onClick={() => navigate('/therapist?tour=1')}>Take the tour again</Button>
+            <p className="text-sm text-muted-foreground flex-1">{t('therapistSettingsView.tourDesc')}</p>
+            <Button variant="outline" onClick={() => navigate('/therapist?tour=1')}>{t('therapistSettingsView.takeTourAgain')}</Button>
           </div>
         </SettingsSection>
 
-        <SettingsSection value="support" icon={HelpCircle} title="Help and support">
+        <SettingsSection value="support" icon={HelpCircle} title={t('therapistSettingsView.sections.support')}>
           <TherapistHelpSupportCard />
         </SettingsSection>
 
-        <SettingsSection value="bug" icon={Bug} title="Report a bug">
+        <SettingsSection value="bug" icon={Bug} title={t('therapistSettingsView.sections.bug')}>
           <BugReportCard />
         </SettingsSection>
 
-        <SettingsSection value="danger" icon={Trash2} title="Danger zone">
+        <SettingsSection value="danger" icon={Trash2} title={t('therapistSettingsView.sections.danger')}>
           <TherapistDeleteAccountCard />
         </SettingsSection>
       </Accordion>
