@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 import { startOfWeek, addDays, isSameDay } from 'date-fns';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { format } from '@/lib/dateFormat';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 
@@ -10,55 +12,57 @@ interface HeroGreetingProps {
   checkIns: CheckInLite[];
 }
 
-// Focus-area-aware subline. Soft acknowledgement, no clinical label.
-const FOCUS_SUBLINES: Record<string, string> = {
-  grieving_someone: 'Take this slowly today.',
-  pregnancy_loss: 'Take this slowly today.',
-  parent_ageing_or_dying: 'Take this slowly today.',
-  burnt_out: "We don't have to do much today.",
-  everything_heavier: 'However today lands, just being here counts.',
-  anger_dont_know: "However today lands, you don't have to push.",
-  mind_wont_switch_off: "We can let things slow down here.",
-  not_feeling_like_myself: "Whatever today is, you're allowed to be here.",
-  sleep_stopped_working: 'Go gently. rest counts too.',
-  caring_for_someone: "Even five quiet minutes today is enough.",
-  new_baby: "Even five quiet minutes today is enough.",
-  breakup_or_divorce: 'Take this slowly today.',
-  toxic_workplace: "However work feels today, you can put it down here.",
-  childhood_still_affects: "You're allowed to take this gently.",
-  specific_event_unhealed: "You're allowed to take this gently.",
-};
+// Focus-area ids that have a soft, acknowledgement-only subline (no clinical
+// label). The translated copy lives under dashboard:heroGreeting.focusSublines.
+const FOCUS_SUBLINE_IDS = [
+  'grieving_someone',
+  'pregnancy_loss',
+  'parent_ageing_or_dying',
+  'burnt_out',
+  'everything_heavier',
+  'anger_dont_know',
+  'mind_wont_switch_off',
+  'not_feeling_like_myself',
+  'sleep_stopped_working',
+  'caring_for_someone',
+  'new_baby',
+  'breakup_or_divorce',
+  'toxic_workplace',
+  'childhood_still_affects',
+  'specific_event_unhealed',
+];
 
-function adaptiveSubline(checkIns: CheckInLite[], focusIds: string[]): string | null {
+function adaptiveSubline(checkIns: CheckInLite[], focusIds: string[], t: TFunction): string | null {
   // Focus-area subline wins when present
   for (const id of focusIds) {
-    if (FOCUS_SUBLINES[id]) return FOCUS_SUBLINES[id];
+    if (FOCUS_SUBLINE_IDS.includes(id)) return t(`heroGreeting.focusSublines.${id}`);
   }
-  if (!checkIns?.length) return "We'll meet you wherever today is.";
+  if (!checkIns?.length) return t('heroGreeting.noCheckInsYet');
   const sorted = [...checkIns].sort((a, b) => +new Date(b.created_at) - +new Date(a.created_at));
   const latest = sorted[0];
   const ageHrs = (Date.now() - +new Date(latest.created_at)) / 3_600_000;
-  if (ageHrs > 36) return "It's been a few days. No pressure. just glad you're here.";
+  if (ageHrs > 36) return t('heroGreeting.fewDaysSince');
   // Only colour the greeting from TODAY's mood. Yesterday's number is not
   // a signal about today.
   const isToday = new Date(latest.created_at).toDateString() === new Date().toDateString();
   if (!isToday) return null;
   const m = latest.mood_int;
   if (m == null) return null;
-  if (m <= 3) return "Today sounds heavy. Go gently with yourself.";
-  if (m <= 5) return "A wobblier day. We'll keep things small.";
-  if (m <= 7) return "A steady kind of day.";
-  return "A lighter day. worth noticing.";
+  if (m <= 3) return t('heroGreeting.moodLow');
+  if (m <= 5) return t('heroGreeting.moodMidLow');
+  if (m <= 7) return t('heroGreeting.moodMid');
+  return t('heroGreeting.moodHigh');
 }
 
-function greetingFor(): string {
+function greetingFor(t: TFunction): string {
   const h = new Date().getHours();
-  if (h < 12) return 'Good morning';
-  if (h < 18) return 'Good afternoon';
-  return 'Good evening';
+  if (h < 12) return t('heroGreeting.goodMorning');
+  if (h < 18) return t('heroGreeting.goodAfternoon');
+  return t('heroGreeting.goodEvening');
 }
 
 export function HeroGreeting({ nickname, checkIns }: HeroGreetingProps) {
+  const { t } = useTranslation('dashboard');
   const { ids: focusIds } = useFocusAreas();
   const today = new Date();
   const weekStart = startOfWeek(today, { weekStartsOn: 1 }); // Monday
@@ -74,7 +78,7 @@ export function HeroGreeting({ nickname, checkIns }: HeroGreetingProps) {
   }, [weekStart, checkIns, today]);
 
   const weekCount = days.filter((d) => d.checked).length;
-  const labels = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+  const labels = t('heroGreeting.dayLabels', { returnObjects: true }) as string[];
 
   return (
     <section
@@ -87,8 +91,8 @@ export function HeroGreeting({ nickname, checkIns }: HeroGreetingProps) {
         <p className="eyebrow mb-3">{format(today, 'EEEE · MMMM d')}</p>
 
         <h1 className="font-display font-light text-3xl md:text-[32px] leading-[1.1] tracking-tight text-foreground">
-          <span className="sr-only">Your wellness dashboard. </span>
-          {greetingFor()},
+          <span className="sr-only">{t('heroGreeting.srDashboard')}</span>
+          {greetingFor(t)},
           {nickname && (
             <>
               <br />
@@ -100,15 +104,15 @@ export function HeroGreeting({ nickname, checkIns }: HeroGreetingProps) {
         </h1>
 
         {(() => {
-          const sub = adaptiveSubline(checkIns, focusIds);
+          const sub = adaptiveSubline(checkIns, focusIds, t);
           return sub ? (
             <p className="mt-3 text-sm text-foreground/80 font-display italic">{sub}</p>
           ) : null;
         })()}
 
         <p className="mt-2 text-xs text-muted-foreground font-sans">
-          You've checked in <span className="text-foreground font-medium">{weekCount}</span>{' '}
-          {weekCount === 1 ? 'time' : 'times'} this week
+          {t('heroGreeting.checkedInPrefix')} <span className="text-foreground font-medium">{weekCount}</span>{' '}
+          {t('heroGreeting.timeUnit', { count: weekCount })} {t('heroGreeting.thisWeek')}
         </p>
 
         {/* Streak strip */}

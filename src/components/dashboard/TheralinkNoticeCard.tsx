@@ -1,5 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { useTheralinkNotices, type TheralinkNotice } from '@/hooks/useTheralinkNotices';
 import { useInsightActions } from '@/hooks/useInsightActions';
 import { mapNoticeToDimension } from '@/lib/insightMapping';
@@ -20,33 +22,33 @@ const CREAM = 'hsl(var(--cream))';
 const INK_MUTED = 'hsl(var(--ink-muted))';
 const FOREST = 'hsl(var(--forest))';
 
-const MEANING: Record<TheralinkNotice['kind'], string> = {
-  emotional: 'That kind of shift is sometimes worth sitting with.',
-  journaling: "Habits like this tend to compound quietly.",
-  moment: 'That kind of shift is sometimes worth sitting with.',
-  positive: "That's worth noticing.",
-  consistency: 'Habits like this tend to compound quietly.',
+const MEANING_KEY: Record<TheralinkNotice['kind'], string> = {
+  emotional: 'sittingWith',
+  journaling: 'compoundQuietly',
+  moment: 'sittingWith',
+  positive: 'worthNoticing',
+  consistency: 'compoundQuietly',
 };
 
-function fallbackCta(notice: TheralinkNotice): { label: string; to: string; useReflection?: boolean } {
+function fallbackCta(notice: TheralinkNotice, t: TFunction): { label: string; to: string; useReflection?: boolean } {
   switch (notice.kind) {
     case 'emotional':
       return {
-        label: 'Explore this with Thera',
+        label: t('theralinkNoticeCard.fallbackCta.exploreWithThera'),
         to: `/thera?from=insight&ref=${encodeURIComponent(notice.body)}`,
       };
     case 'moment':
       return {
-        label: 'Open this moment',
+        label: t('theralinkNoticeCard.fallbackCta.openMoment'),
         to: notice.momentId ? `/moments/${notice.momentId}` : `/reflect/insight/${notice.key}`,
         useReflection: !notice.momentId,
       };
     case 'positive':
-      return { label: 'Reflect on this', to: `/reflect/insight/${notice.key}`, useReflection: true };
+      return { label: t('theralinkNoticeCard.fallbackCta.reflectOnThis'), to: `/reflect/insight/${notice.key}`, useReflection: true };
     case 'consistency':
     case 'journaling':
     default:
-      return { label: 'Write about this', to: `/reflect/insight/${notice.key}`, useReflection: true };
+      return { label: t('theralinkNoticeCard.fallbackCta.writeAboutThis'), to: `/reflect/insight/${notice.key}`, useReflection: true };
   }
 }
 
@@ -74,6 +76,7 @@ const secondaryBtn: React.CSSProperties = {
 };
 
 export function TheralinkNoticeCard() {
+  const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { notice, dismiss } = useTheralinkNotices();
 
@@ -94,7 +97,7 @@ export function TheralinkNoticeCard() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
-          aria-label="Theralink observation"
+          aria-label={t('theralinkNoticeCard.ariaLabel')}
           style={{
             background: SAGE_BG,
             borderLeft: `3px solid ${SAGE}`,
@@ -114,7 +117,7 @@ export function TheralinkNoticeCard() {
               marginBottom: 10,
             }}
           >
-            I've noticed something
+            {t('theralinkNoticeCard.noticedSomething')}
           </p>
 
           <p
@@ -128,7 +131,7 @@ export function TheralinkNoticeCard() {
               marginBottom: 16,
             }}
           >
-            {notice.body} {MEANING[notice.kind]}
+            {notice.body} {t(`theralinkNoticeCard.meanings.${MEANING_KEY[notice.kind]}`)}
           </p>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
@@ -144,7 +147,7 @@ export function TheralinkNoticeCard() {
                 </button>
               ))
             ) : (() => {
-              const cta = fallbackCta(notice);
+              const cta = fallbackCta(notice, t);
               return (
                 <button
                   type="button"
@@ -170,7 +173,7 @@ export function TheralinkNoticeCard() {
                 textUnderlineOffset: 3,
               }}
             >
-              Not now
+              {t('theralinkNoticeCard.notNow')}
             </button>
           </div>
         </motion.section>
