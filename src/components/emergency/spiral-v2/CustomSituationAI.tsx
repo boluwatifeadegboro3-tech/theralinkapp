@@ -49,7 +49,7 @@ export function CustomSituationAI({ customSituation, onContinue, onTalkToThera }
     };
 
     fetchAnalysis();
-  }, [customSituation]);
+  }, [customSituation, t]);
 
   if (loading) {
     return (
