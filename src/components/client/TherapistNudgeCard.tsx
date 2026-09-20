@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
@@ -18,6 +19,7 @@ const MUTED = 'hsl(var(--ink-muted))';
  * A calm inline note from the client's therapist. Never styled as an alert.
  */
 export function TherapistNudgeCard() {
+  const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const [nudge, setNudge] = useState<Nudge | null>(null);
 
@@ -94,7 +96,7 @@ export function TherapistNudgeCard() {
           margin: 0,
         }}
       >
-        A note from {nudge.therapist_name || 'your therapist'}
+        {t('therapistNudgeCard.noteFrom', { name: nudge.therapist_name || t('therapistNudgeCard.defaultTherapistName') })}
       </p>
       <p style={{ fontSize: 15, color: '#1e1e18', lineHeight: 1.55, margin: '10px 0 0' }}>{nudge.content}</p>
       <button
@@ -112,7 +114,7 @@ export function TherapistNudgeCard() {
           cursor: 'pointer',
         }}
       >
-        Got it
+        {t('therapistNudgeCard.gotIt')}
       </button>
     </div>
   );

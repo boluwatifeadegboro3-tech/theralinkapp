@@ -1388,5 +1388,35 @@
     "suggestedForYou": "suggested this for you",
     "open": "Open",
     "markDone": "Mark done"
+  },
+  "pendingInvitationsCard": {
+    "title_one": "You have a therapist invitation",
+    "title_other": "{{count}} therapist invitations",
+    "subtitle": "Review, then accept or decline.",
+    "defaultTherapistName": "A therapist",
+    "invitedYouToConnect": "Invited you to connect",
+    "expires": "Expires {{time}}",
+    "review": "Review"
+  },
+  "rateTherapistCard": {
+    "saveErrorTitle": "Could not save your rating",
+    "saveErrorDescription": "Please try again, or email info@theralinkapp.me if it keeps happening.",
+    "ratingUpdated": "Rating updated",
+    "thankYou": "Thank you for your rating",
+    "yourRating": "Your rating",
+    "rateName": "Rate {{name}}",
+    "ratingAriaLabel": "Rating out of five",
+    "star_one": "{{count}} star",
+    "star_other": "{{count}} stars",
+    "commentPlaceholder": "Anything you would like others to know? (optional)",
+    "anonymousNote": "Your name is never shown next to your rating.",
+    "saving": "Saving…",
+    "updateRating": "Update rating",
+    "submitRating": "Submit rating"
+  },
+  "therapistNudgeCard": {
+    "noteFrom": "A note from {{name}}",
+    "defaultTherapistName": "your therapist",
+    "gotIt": "Got it"
   }
 }

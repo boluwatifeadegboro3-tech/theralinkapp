@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Star } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -17,6 +18,7 @@ interface RateTherapistCardProps {
  * client per therapist, editable afterwards — it feeds the public profile score.
  */
 export function RateTherapistCard({ therapistUserId, therapistName }: RateTherapistCardProps) {
+  const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const { toast } = useToast();
   const [rating, setRating] = useState(0);
@@ -58,13 +60,13 @@ export function RateTherapistCard({ therapistUserId, therapistName }: RateTherap
 
     if (error) {
       toast({
-        title: 'Could not save your rating',
-        description: 'Please try again, or email info@theralinkapp.me if it keeps happening.',
+        title: t('rateTherapistCard.saveErrorTitle'),
+        description: t('rateTherapistCard.saveErrorDescription'),
         variant: 'destructive',
       });
       return;
     }
-    toast({ title: existingId ? 'Rating updated' : 'Thank you for your rating' });
+    toast({ title: existingId ? t('rateTherapistCard.ratingUpdated') : t('rateTherapistCard.thankYou') });
     void load();
   };
 
@@ -73,18 +75,18 @@ export function RateTherapistCard({ therapistUserId, therapistName }: RateTherap
       <CardHeader className="pb-3">
         <CardTitle className="text-sm flex items-center gap-2">
           <Star className="h-4 w-4 text-primary" />
-          {existingId ? 'Your rating' : `Rate ${therapistName}`}
+          {existingId ? t('rateTherapistCard.yourRating') : t('rateTherapistCard.rateName', { name: therapistName })}
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <div className="flex items-center gap-1" role="radiogroup" aria-label="Rating out of five">
+        <div className="flex items-center gap-1" role="radiogroup" aria-label={t('rateTherapistCard.ratingAriaLabel')}>
           {[1, 2, 3, 4, 5].map((value) => (
             <button
               key={value}
               type="button"
               role="radio"
               aria-checked={rating === value}
-              aria-label={`${value} star${value === 1 ? '' : 's'}`}
+              aria-label={t('rateTherapistCard.star', { count: value })}
               onClick={() => setRating(value)}
               onMouseEnter={() => setHover(value)}
               onMouseLeave={() => setHover(0)}
@@ -104,16 +106,16 @@ export function RateTherapistCard({ therapistUserId, therapistName }: RateTherap
           onChange={(e) => setText(e.target.value)}
           maxLength={600}
           rows={3}
-          placeholder="Anything you would like others to know? (optional)"
+          placeholder={t('rateTherapistCard.commentPlaceholder')}
           className="resize-none"
         />
 
         <div className="flex items-center justify-between gap-3">
           <p className="text-xs text-muted-foreground">
-            Your name is never shown next to your rating.
+            {t('rateTherapistCard.anonymousNote')}
           </p>
           <Button size="sm" onClick={save} disabled={saving || rating < 1}>
-            {saving ? 'Saving…' : existingId ? 'Update rating' : 'Submit rating'}
+            {saving ? t('rateTherapistCard.saving') : existingId ? t('rateTherapistCard.updateRating') : t('rateTherapistCard.submitRating')}
           </Button>
         </div>
       </CardContent>
