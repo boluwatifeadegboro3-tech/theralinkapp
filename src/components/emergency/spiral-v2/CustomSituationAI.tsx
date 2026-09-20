@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, MessageCircle, ArrowRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import ReactMarkdown from 'react-markdown';
@@ -12,6 +13,7 @@ interface CustomSituationAIProps {
 }
 
 export function CustomSituationAI({ customSituation, onContinue, onTalkToThera }: CustomSituationAIProps) {
+  const { t } = useTranslation('emergency');
   const [analysis, setAnalysis] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
@@ -40,7 +42,7 @@ export function CustomSituationAI({ customSituation, onContinue, onTalkToThera }
       } catch (err) {
         console.error('Custom situation AI failed:', err);
         setError(true);
-        setAnalysis("I can see you're going through something difficult. Here's what might help right now:\n\n1. **Ground yourself**. Place both feet flat on the floor, take three slow breaths\n2. **Name what you feel**. Say it out loud: \"I'm feeling...\"\n3. **One small action**. Drink water, step outside, or text someone you trust\n\nYou don't have to figure it all out right now.");
+        setAnalysis(t('customSituationAI.fallbackAnalysis', "I can see you're going through something difficult. Here's what might help right now:\n\n1. **Ground yourself**. Place both feet flat on the floor, take three slow breaths\n2. **Name what you feel**. Say it out loud: \"I'm feeling...\"\n3. **One small action**. Drink water, step outside, or text someone you trust\n\nYou don't have to figure it all out right now."));
       } finally {
         setLoading(false);
       }
@@ -67,7 +69,7 @@ export function CustomSituationAI({ customSituation, onContinue, onTalkToThera }
             />
           ))}
         </motion.div>
-        <p className="text-sm text-muted-foreground">Analysing your situation...</p>
+        <p className="text-sm text-muted-foreground">{t('customSituationAI.analysing', 'Analysing your situation...')}</p>
       </div>
     );
   }
@@ -80,7 +82,7 @@ export function CustomSituationAI({ customSituation, onContinue, onTalkToThera }
         className="flex items-center gap-2 mb-4"
       >
         <Sparkles className="h-5 w-5 text-primary" />
-        <span className="text-lg text-foreground font-light">Here's what I see</span>
+        <span className="text-lg text-foreground font-light">{t('customSituationAI.hereIsWhatISee', "Here's what I see")}</span>
       </motion.div>
 
       <motion.div
@@ -97,11 +99,11 @@ export function CustomSituationAI({ customSituation, onContinue, onTalkToThera }
       <div className="mt-auto flex flex-col gap-2">
         <Button onClick={onTalkToThera} className="w-full gap-2">
           <MessageCircle className="h-4 w-4" />
-          Talk to Thera about this
+          {t('customSituationAI.talkToThera', 'Talk to Thera about this')}
         </Button>
         <Button variant="ghost" onClick={onContinue} className="w-full text-muted-foreground gap-2">
           <ArrowRight className="h-4 w-4" />
-          Continue
+          {t('customSituationAI.continue', 'Continue')}
         </Button>
       </div>
     </div>

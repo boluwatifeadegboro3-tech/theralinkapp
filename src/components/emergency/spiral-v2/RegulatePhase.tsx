@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { haptics } from '@/utils/haptics';
 
 interface RegulatePhaseProps {
@@ -15,6 +16,7 @@ const TOTAL_CYCLES = 5;
 type BreathState = 'inhale' | 'hold' | 'exhale';
 
 export function RegulatePhase({ onComplete }: RegulatePhaseProps) {
+  const { t } = useTranslation('emergency');
   const [cycle, setCycle] = useState(0);
   const [breathState, setBreathState] = useState<BreathState>('inhale');
   const [elapsed, setElapsed] = useState(0);
@@ -61,9 +63,9 @@ export function RegulatePhase({ onComplete }: RegulatePhaseProps) {
 
   const getInstruction = () => {
     switch (breathState) {
-      case 'inhale': return 'Breathe in';
-      case 'hold': return 'Hold';
-      case 'exhale': return 'Breathe out';
+      case 'inhale': return t('regulatePhase.breatheIn', 'Breathe in');
+      case 'hold': return t('regulatePhase.hold', 'Hold');
+      case 'exhale': return t('regulatePhase.breatheOut', 'Breathe out');
     }
   };
 

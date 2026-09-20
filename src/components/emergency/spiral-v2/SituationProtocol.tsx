@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { haptics } from '@/utils/haptics';
 import { SITUATION_PROTOCOLS, type SituationType } from './types';
@@ -10,6 +11,7 @@ interface SituationProtocolProps {
 }
 
 export function SituationProtocol({ situationType, onComplete }: SituationProtocolProps) {
+  const { t } = useTranslation('emergency');
   const protocol = SITUATION_PROTOCOLS[situationType];
   const [stageIndex, setStageIndex] = useState(0);
   const [timeLeft, setTimeLeft] = useState(protocol.stages[0].durationSeconds);
@@ -59,7 +61,7 @@ export function SituationProtocol({ situationType, onComplete }: SituationProtoc
 
       {/* Protocol name */}
       <p className="text-xs text-muted-foreground uppercase tracking-wider mb-2">
-        {protocol.name}. Stage {stageIndex + 1}/{protocol.stages.length}
+        {t('situationProtocol.stageProgress', '{{name}}. Stage {{current}}/{{total}}', { name: protocol.name, current: stageIndex + 1, total: protocol.stages.length })}
       </p>
 
       {/* Stage content */}
@@ -82,14 +84,14 @@ export function SituationProtocol({ situationType, onComplete }: SituationProtoc
       {/* Timer + Next */}
       <div className="flex items-center justify-between mt-6">
         <span className="text-sm text-muted-foreground tabular-nums">
-          {timeLeft > 0 ? `${timeLeft}s` : 'Ready'}
+          {timeLeft > 0 ? `${timeLeft}s` : t('situationProtocol.ready', 'Ready')}
         </span>
         <Button
           onClick={handleNext}
           variant={timeLeft === 0 ? 'default' : 'ghost'}
           size="sm"
         >
-          {stageIndex < protocol.stages.length - 1 ? 'Next →' : 'Continue'}
+          {stageIndex < protocol.stages.length - 1 ? t('situationProtocol.next', 'Next →') : t('situationProtocol.continue', 'Continue')}
         </Button>
       </div>
     </div>

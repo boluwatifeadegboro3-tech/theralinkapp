@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 import { haptics } from '@/utils/haptics';
 
 interface InterruptPhaseProps {
@@ -7,6 +8,7 @@ interface InterruptPhaseProps {
 }
 
 export function InterruptPhase({ onComplete }: InterruptPhaseProps) {
+  const { t } = useTranslation('emergency');
   const [count, setCount] = useState(5);
 
   useEffect(() => {
@@ -52,7 +54,7 @@ export function InterruptPhase({ onComplete }: InterruptPhaseProps) {
         transition={{ delay: 0.5, duration: 1 }}
         className="text-lg text-muted-foreground text-center font-light tracking-wide"
       >
-        This is a spiral.
+        {t('interruptPhase.thisIsASpiral', 'This is a spiral.')}
       </motion.p>
 
       <motion.p
@@ -61,7 +63,7 @@ export function InterruptPhase({ onComplete }: InterruptPhaseProps) {
         transition={{ delay: 2, duration: 1 }}
         className="text-sm text-muted-foreground/60 text-center mt-2"
       >
-        You are here.
+        {t('interruptPhase.youAreHere', 'You are here.')}
       </motion.p>
     </div>
   );

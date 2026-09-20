@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Lightbulb } from 'lucide-react';
 
 const STYLES = [
   {
+    key: 'secure',
     name: 'Secure',
     emoji: '🌿',
     core: 'Comfortable with closeness and independence',
@@ -11,6 +13,7 @@ const STYLES = [
     color: 'bg-green-50 border-green-200',
   },
   {
+    key: 'anxious',
     name: 'Anxious',
     emoji: '💓',
     core: 'Craves closeness but fears rejection',
@@ -18,6 +21,7 @@ const STYLES = [
     color: 'bg-rose-50 border-rose-200',
   },
   {
+    key: 'avoidant',
     name: 'Avoidant',
     emoji: '🛡️',
     core: 'Values independence, uncomfortable with vulnerability',
@@ -25,6 +29,7 @@ const STYLES = [
     color: 'bg-blue-50 border-blue-200',
   },
   {
+    key: 'disorganised',
     name: 'Disorganised',
     emoji: '🌀',
     core: 'Wants closeness but fears it. push-pull dynamic',
@@ -34,15 +39,16 @@ const STYLES = [
 ];
 
 export function AttachmentStylesGuide() {
+  const { t } = useTranslation('tools');
   const [activeStyle, setActiveStyle] = useState<number | null>(null);
 
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="text-base font-bold">Attachment Styles</CardTitle>
+          <CardTitle className="text-base font-bold">{t('attachmentStylesGuide.title', 'Attachment Styles')}</CardTitle>
           <p className="text-sm text-muted-foreground">
-            How you learned to connect in early life shapes your relationship patterns today. Awareness is the first step to change.
+            {t('attachmentStylesGuide.description', 'How you learned to connect in early life shapes your relationship patterns today. Awareness is the first step to change.')}
           </p>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -54,12 +60,12 @@ export function AttachmentStylesGuide() {
             >
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-lg">{s.emoji}</span>
-                <p className="text-sm font-bold text-foreground">{s.name}</p>
+                <p className="text-sm font-bold text-foreground">{t(`attachmentStylesGuide.styles.${s.key}.name`, s.name)}</p>
               </div>
-              <p className="text-xs text-muted-foreground">{s.core}</p>
+              <p className="text-xs text-muted-foreground">{t(`attachmentStylesGuide.styles.${s.key}.core`, s.core)}</p>
               {activeStyle === i && (
                 <ul className="mt-2 space-y-1">
-                  {s.traits.map((trait) => (
+                  {(t(`attachmentStylesGuide.styles.${s.key}.traits`, { returnObjects: true, defaultValue: s.traits }) as string[]).map((trait) => (
                     <li key={trait} className="text-xs text-foreground/80 flex items-start gap-1.5">
                       <span className="text-primary mt-0.5">•</span> {trait}
                     </li>
@@ -73,9 +79,9 @@ export function AttachmentStylesGuide() {
             <div className="flex items-start gap-2">
               <Lightbulb className="h-4 w-4 text-primary mt-0.5 shrink-0" />
               <div>
-                <p className="text-sm font-semibold text-foreground">Key takeaway</p>
+                <p className="text-sm font-semibold text-foreground">{t('attachmentStylesGuide.keyTakeawayLabel', 'Key takeaway')}</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Attachment styles aren't fixed. With awareness and practice. often in therapy. you can develop "earned secure" attachment over time. Most people show a mix of styles depending on context.
+                  {t('attachmentStylesGuide.keyTakeaway', 'Attachment styles aren\'t fixed. With awareness and practice. often in therapy. you can develop "earned secure" attachment over time. Most people show a mix of styles depending on context.')}
                 </p>
               </div>
             </div>
