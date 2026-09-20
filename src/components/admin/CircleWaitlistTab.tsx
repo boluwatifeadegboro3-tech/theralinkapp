@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 interface CircleRow {
   id: string;
@@ -23,6 +24,7 @@ interface WaitlistMember {
 }
 
 export function CircleWaitlistTab() {
+  const { t } = useTranslation('admin');
   const { toast } = useToast();
   const [circles, setCircles] = useState<CircleRow[]>([]);
   const [open, setOpen] = useState<string | null>(null);
@@ -65,7 +67,7 @@ export function CircleWaitlistTab() {
       .eq('status', 'waitlist')
       .order('joined_at', { ascending: true });
     if (error) {
-      toast({ title: 'Could not load waitlist', description: error.message, variant: 'destructive' });
+      toast({ title: t('circleWaitlistTab.toastLoadFailed'), description: error.message, variant: 'destructive' });
       return;
     }
     const userIds = (cm ?? []).map(m => m.user_id);
@@ -105,10 +107,10 @@ export function CircleWaitlistTab() {
     });
     setBusyMember(null);
     if (error) {
-      toast({ title: 'Could not promote', description: error.message, variant: 'destructive' });
+      toast({ title: t('circleWaitlistTab.toastPromoteFailed'), description: error.message, variant: 'destructive' });
       return;
     }
-    toast({ title: 'Promoted', description: 'Member moved into the active circle.' });
+    toast({ title: t('circleWaitlistTab.toastPromoted'), description: t('circleWaitlistTab.toastPromotedDescription') });
     await Promise.all([loadMembers(circleId), load()]);
   };
 
@@ -120,10 +122,10 @@ export function CircleWaitlistTab() {
       .eq('id', memberId);
     setBusyMember(null);
     if (error) {
-      toast({ title: 'Could not remove', description: error.message, variant: 'destructive' });
+      toast({ title: t('circleWaitlistTab.toastRemoveFailed'), description: error.message, variant: 'destructive' });
       return;
     }
-    toast({ title: 'Removed from waitlist' });
+    toast({ title: t('circleWaitlistTab.toastRemoved') });
     await Promise.all([loadMembers(circleId), load()]);
   };
 
@@ -132,17 +134,17 @@ export function CircleWaitlistTab() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <ListChecks className="h-5 w-5 text-primary" />
-          Circle Waitlists
+          {t('circleWaitlistTab.title')}
         </CardTitle>
         <CardDescription>
-          Promote waitlisted members into a circle when seats open up. Auto-promotion still happens when an active member leaves.
+          {t('circleWaitlistTab.description')}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-2">
         {loading ? (
-          <p className="text-sm text-muted-foreground py-8 text-center">Loading…</p>
+          <p className="text-sm text-muted-foreground py-8 text-center">{t('circleWaitlistTab.loading')}</p>
         ) : circles.length === 0 ? (
-          <p className="text-sm text-muted-foreground py-8 text-center">No circles yet.</p>
+          <p className="text-sm text-muted-foreground py-8 text-center">{t('circleWaitlistTab.noCircles')}</p>
         ) : (
           circles.map(c => {
             const isOpen = open === c.id;
@@ -164,9 +166,9 @@ export function CircleWaitlistTab() {
                     </div>
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
-                    <Badge variant="outline" className="text-[10px]">Active {c.active}/{max}</Badge>
+                    <Badge variant="outline" className="text-[10px]">{t('circleWaitlistTab.active', { count: c.active, max })}</Badge>
                     <Badge variant={c.waitlist > 0 ? 'default' : 'secondary'} className="text-[10px]">
-                      Waitlist {c.waitlist}
+                      {t('circleWaitlistTab.waitlist', { count: c.waitlist })}
                     </Badge>
                   </div>
                 </button>
@@ -174,21 +176,21 @@ export function CircleWaitlistTab() {
                 {isOpen && (
                   <div className="border-t border-border p-3 space-y-2 bg-muted/10">
                     {list.length === 0 ? (
-                      <p className="text-xs text-muted-foreground py-2 text-center">No one on the waitlist.</p>
+                      <p className="text-xs text-muted-foreground py-2 text-center">{t('circleWaitlistTab.noOneWaitlisted')}</p>
                     ) : (
                       <>
                         <p className="text-[11px] text-muted-foreground">
-                          {seatsLeft > 0 ? `${seatsLeft} seat${seatsLeft === 1 ? '' : 's'} available. Promote moves them straight in.` : 'Circle is full. Promote will fail until a seat frees up.'}
+                          {seatsLeft > 0 ? t('circleWaitlistTab.seatsAvailable', { count: seatsLeft }) : t('circleWaitlistTab.circleFull')}
                         </p>
                         {list.map((m, idx) => (
                           <div key={m.id} className="flex items-center justify-between gap-2 p-2 rounded-md bg-card">
                             <div className="min-w-0">
                               <p className="text-sm text-foreground truncate">
                                 <span className="text-muted-foreground mr-2">#{idx + 1}</span>
-                                {m.nickname || 'Member'}
+                                {m.nickname || t('circleWaitlistTab.defaultMember')}
                               </p>
                               <p className="text-[11px] text-muted-foreground">
-                                Joined {new Date(m.joined_at).toLocaleDateString()}
+                                {t('circleWaitlistTab.joined', { date: new Date(m.joined_at).toLocaleDateString() })}
                               </p>
                             </div>
                             <div className="flex gap-1">
@@ -199,7 +201,7 @@ export function CircleWaitlistTab() {
                                 onClick={() => promote(c.id, m.user_id, m.id)}
                               >
                                 <UserCheck className="h-3.5 w-3.5 mr-1" />
-                                Promote
+                                {t('circleWaitlistTab.promote')}
                               </Button>
                               <Button
                                 size="sm"
@@ -208,7 +210,7 @@ export function CircleWaitlistTab() {
                                 onClick={() => remove(c.id, m.id)}
                               >
                                 <UserX className="h-3.5 w-3.5 mr-1" />
-                                Remove
+                                {t('circleWaitlistTab.remove')}
                               </Button>
                             </div>
                           </div>

@@ -1,6 +1,7 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { RiskFlagCard } from './RiskFlagCard';
 import type { RiskFlag } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface ModeratorFlagsTabProps {
   riskFlags: RiskFlag[];
@@ -21,11 +22,13 @@ export function ModeratorFlagsTab({
   onSetResolvingId,
   onSetResolveNotes,
 }: ModeratorFlagsTabProps) {
+  const { t } = useTranslation('moderator');
+
   if (riskFlags.length === 0) {
     return (
       <Card>
         <CardContent className="py-8 text-center text-muted-foreground">
-          No active risk flags. Great job!
+          {t('moderatorFlagsTab.noFlags')}
         </CardContent>
       </Card>
     );

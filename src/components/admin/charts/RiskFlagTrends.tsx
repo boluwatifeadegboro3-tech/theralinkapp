@@ -5,6 +5,7 @@ import { LineChart, Line, XAxis, YAxis, ResponsiveContainer } from 'recharts';
 import { AlertTriangle, CheckCircle, Clock } from 'lucide-react';
 import { format } from '@/lib/dateFormat';
 import type { DailyMetric } from '@/hooks/useAdminAnalytics';
+import { useTranslation } from 'react-i18next';
 
 interface RiskFlagTrendsProps {
   dailyRiskFlags: DailyMetric[];
@@ -19,6 +20,8 @@ export function RiskFlagTrends({
   flagsThisWeek,
   resolvedThisWeek,
 }: RiskFlagTrendsProps) {
+  const { t } = useTranslation('admin');
+
   const chartData = useMemo(() => {
     return dailyRiskFlags.slice(-14).map(item => ({
       ...item,
@@ -28,25 +31,25 @@ export function RiskFlagTrends({
 
   const chartConfig = {
     count: {
-      label: 'Flags',
+      label: t('riskFlagTrends.chartLabelFlags'),
       color: 'hsl(var(--destructive))',
     },
   };
 
-  const resolutionRate = flagsThisWeek > 0 
-    ? (resolvedThisWeek / flagsThisWeek) * 100 
+  const resolutionRate = flagsThisWeek > 0
+    ? (resolvedThisWeek / flagsThisWeek) * 100
     : 100;
 
   const insight = unresolvedFlags === 0
-    ? `No safety flags need attention right now. ${resolvedThisWeek} of ${flagsThisWeek} this week have been handled.`
-    : `${unresolvedFlags} safety ${unresolvedFlags === 1 ? 'flag needs' : 'flags need'} attention. ${resolvedThisWeek} of ${flagsThisWeek} raised this week have been handled.`;
+    ? t('riskFlagTrends.resolvedInsight', { resolved: resolvedThisWeek, total: flagsThisWeek })
+    : t('riskFlagTrends.unresolvedInsight', { count: unresolvedFlags, resolved: resolvedThisWeek, total: flagsThisWeek });
 
   return (
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="text-base font-medium flex items-center gap-2">
           <AlertTriangle className="h-4 w-4 text-destructive" />
-          People who may need extra support
+          {t('riskFlagTrends.title')}
         </CardTitle>
         <CardDescription className="font-serif italic text-foreground/80">{insight}</CardDescription>
       </CardHeader>
@@ -55,21 +58,21 @@ export function RiskFlagTrends({
         <div className="grid grid-cols-3 gap-3 mb-4">
           <div className="text-center p-3 rounded-lg bg-destructive/10">
             <div className="text-xl font-bold text-destructive">{unresolvedFlags}</div>
-            <div className="text-xs text-muted-foreground">Still open</div>
+            <div className="text-xs text-muted-foreground">{t('riskFlagTrends.stillOpen')}</div>
           </div>
           <div className="text-center p-3 rounded-lg bg-muted/50">
             <div className="flex items-center justify-center gap-1">
               <Clock className="h-3 w-3 text-muted-foreground" />
             </div>
             <div className="text-xl font-bold">{flagsThisWeek}</div>
-            <div className="text-xs text-muted-foreground">Raised this week</div>
+            <div className="text-xs text-muted-foreground">{t('riskFlagTrends.raisedThisWeek')}</div>
           </div>
           <div className="text-center p-3 rounded-lg bg-success/10">
             <div className="flex items-center justify-center gap-1">
               <CheckCircle className="h-3 w-3 text-success" />
             </div>
             <div className="text-xl font-bold text-success">{resolutionRate.toFixed(0)}%</div>
-            <div className="text-xs text-muted-foreground">Handled</div>
+            <div className="text-xs text-muted-foreground">{t('riskFlagTrends.handled')}</div>
           </div>
         </div>
 

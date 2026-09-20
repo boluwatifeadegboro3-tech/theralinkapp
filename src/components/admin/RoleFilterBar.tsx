@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui/button';
 import type { RoleFilter, RoleCounts } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface RoleFilterBarProps {
   roleFilter: RoleFilter;
@@ -8,6 +9,8 @@ interface RoleFilterBarProps {
 }
 
 export function RoleFilterBar({ roleFilter, roleCounts, onFilterChange }: RoleFilterBarProps) {
+  const { t } = useTranslation('admin');
+
   return (
     <div className="flex gap-2 flex-wrap">
       <Button
@@ -15,21 +18,21 @@ export function RoleFilterBar({ roleFilter, roleCounts, onFilterChange }: RoleFi
         size="sm"
         onClick={() => onFilterChange('all')}
       >
-        All ({roleCounts.all})
+        {t('roleFilterBar.all', { count: roleCounts.all })}
       </Button>
       <Button
         variant={roleFilter === 'user' ? 'default' : 'outline'}
         size="sm"
         onClick={() => onFilterChange('user')}
       >
-        Users ({roleCounts.user})
+        {t('roleFilterBar.users', { count: roleCounts.user })}
       </Button>
       <Button
         variant={roleFilter === 'moderator' ? 'default' : 'outline'}
         size="sm"
         onClick={() => onFilterChange('moderator')}
       >
-        Mods ({roleCounts.moderator})
+        {t('roleFilterBar.mods', { count: roleCounts.moderator })}
       </Button>
       <Button
         variant={roleFilter === 'therapist' ? 'default' : 'outline'}
@@ -37,7 +40,7 @@ export function RoleFilterBar({ roleFilter, roleCounts, onFilterChange }: RoleFi
         onClick={() => onFilterChange('therapist')}
         className={roleFilter === 'therapist' ? 'bg-cyan-600 hover:bg-cyan-700' : ''}
       >
-        Therapists ({roleCounts.therapist})
+        {t('roleFilterBar.therapists', { count: roleCounts.therapist })}
       </Button>
       <Button
         variant={roleFilter === 'enterprise_admin' ? 'default' : 'outline'}
@@ -45,7 +48,7 @@ export function RoleFilterBar({ roleFilter, roleCounts, onFilterChange }: RoleFi
         onClick={() => onFilterChange('enterprise_admin')}
         className={roleFilter === 'enterprise_admin' ? 'bg-indigo-600 hover:bg-indigo-700' : ''}
       >
-        Enterprise ({roleCounts.enterprise_admin})
+        {t('roleFilterBar.enterprise', { count: roleCounts.enterprise_admin })}
       </Button>
       <Button
         variant={roleFilter === 'partner' ? 'default' : 'outline'}
@@ -53,14 +56,14 @@ export function RoleFilterBar({ roleFilter, roleCounts, onFilterChange }: RoleFi
         onClick={() => onFilterChange('partner')}
         className={roleFilter === 'partner' ? 'bg-purple-600 hover:bg-purple-700' : ''}
       >
-        Partners ({roleCounts.partner})
+        {t('roleFilterBar.partners', { count: roleCounts.partner })}
       </Button>
       <Button
         variant={roleFilter === 'admin' ? 'default' : 'outline'}
         size="sm"
         onClick={() => onFilterChange('admin')}
       >
-        Admins ({roleCounts.admin})
+        {t('roleFilterBar.admins', { count: roleCounts.admin })}
       </Button>
     </div>
   );

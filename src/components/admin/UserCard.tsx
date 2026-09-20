@@ -12,6 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 import { format } from '@/lib/dateFormat';
 import type { Profile } from './types';
 import { ROLE_BADGE_STYLES } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface FeatureGrant {
   id: string;
@@ -36,8 +37,17 @@ interface UserCardProps {
 export const UserCard = memo(function UserCard({
   profile, role, hasGrant, onRoleChange, onAddStrike, onDeleteAccount, onGrantPremium, onRevokePremium, onModerationChange
 }: UserCardProps) {
+  const { t } = useTranslation('admin');
   const { toast } = useToast();
   const getBadgeStyle = () => ROLE_BADGE_STYLES[role] || '';
+  const roleBadgeLabels: Record<string, string> = {
+    user: t('userCard.roleUser'),
+    moderator: t('userCard.roleModerator'),
+    therapist: t('userCard.roleTherapist'),
+    enterprise_admin: t('userCard.roleEnterpriseShort'),
+    partner: t('userCard.rolePartner'),
+    admin: t('userCard.roleAdmin'),
+  };
   const [deleting, setDeleting] = useState(false);
   const [grantNote, setGrantNote] = useState('');
   const [grantExpiry, setGrantExpiry] = useState('');
@@ -69,14 +79,14 @@ export const UserCard = memo(function UserCard({
     });
     setModerating(false);
     if (error) {
-      toast({ title: 'Failed', description: error.message, variant: 'destructive' });
+      toast({ title: t('userCard.toastFailed'), description: error.message, variant: 'destructive' });
       return;
     }
     toast({
       title:
-        action === 'ban' ? 'User banned' :
-        action === 'suspend' ? `User suspended for ${suspendDays} day${suspendDays === 1 ? '' : 's'}` :
-        'Moderation cleared',
+        action === 'ban' ? t('userCard.toastUserBanned') :
+        action === 'suspend' ? t('userCard.toastUserSuspended', { count: suspendDays }) :
+        t('userCard.toastModerationCleared'),
     });
     setModerateOpen(false);
     setModerateReason('');
@@ -105,35 +115,35 @@ export const UserCard = memo(function UserCard({
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <p className="font-medium text-foreground">
-              {profile.nickname || 'No nickname'}
+              {profile.nickname || t('userCard.noNickname')}
             </p>
-            <Badge 
+            <Badge
               variant={['admin', 'moderator', 'therapist', 'enterprise_admin', 'partner'].includes(role) ? 'default' : 'outline'}
               className={getBadgeStyle()}
             >
-              {role === 'enterprise_admin' ? 'enterprise' : role}
+              {roleBadgeLabels[role] || role}
             </Badge>
             {hasGrant && (
               <Badge variant="secondary" className="text-xs">
                 <Gift className="h-3 w-3 mr-1" />
-                Free Premium
+                {t('userCard.freePremium')}
               </Badge>
             )}
             {profile.strikes_count > 0 && (
               <Badge variant={profile.strikes_count >= 3 ? 'destructive' : 'secondary'}>
                 <AlertTriangle className="h-3 w-3 mr-1" />
-                {profile.strikes_count} strike{profile.strikes_count > 1 ? 's' : ''}
+                {t('userCard.strikeCount', { count: profile.strikes_count })}
               </Badge>
             )}
             {isBanned && (
               <Badge variant="destructive">
-                <Ban className="h-3 w-3 mr-1" /> Banned
+                <Ban className="h-3 w-3 mr-1" /> {t('userCard.banned')}
               </Badge>
             )}
             {!isBanned && isSuspended && (
               <Badge variant="destructive" className="bg-orange-600 hover:bg-orange-600">
                 <ShieldOff className="h-3 w-3 mr-1" />
-                Suspended until {format(new Date(profile.suspended_until!), 'MMM d')}
+                {t('userCard.suspendedUntil', { date: format(new Date(profile.suspended_until!), 'MMM d') })}
               </Badge>
             )}
           </div>
@@ -142,7 +152,7 @@ export const UserCard = memo(function UserCard({
           <div className="flex items-center gap-3 mt-1 text-xs text-muted-foreground">
             <span className="flex items-center gap-1">
               <Calendar className="h-3 w-3" />
-              Joined {new Date(profile.created_at).toLocaleDateString()}
+              {t('userCard.joined', { date: new Date(profile.created_at).toLocaleDateString() })}
             </span>
           </div>
         </div>
@@ -158,12 +168,12 @@ export const UserCard = memo(function UserCard({
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="user">User</SelectItem>
-            <SelectItem value="moderator">Moderator</SelectItem>
-            <SelectItem value="therapist">Therapist</SelectItem>
-            <SelectItem value="enterprise_admin">Enterprise Admin</SelectItem>
-            <SelectItem value="partner">Partner</SelectItem>
-            <SelectItem value="admin">Admin</SelectItem>
+            <SelectItem value="user">{t('userCard.selectRoleUser')}</SelectItem>
+            <SelectItem value="moderator">{t('userCard.selectRoleModerator')}</SelectItem>
+            <SelectItem value="therapist">{t('userCard.selectRoleTherapist')}</SelectItem>
+            <SelectItem value="enterprise_admin">{t('userCard.selectRoleEnterpriseAdmin')}</SelectItem>
+            <SelectItem value="partner">{t('userCard.selectRolePartner')}</SelectItem>
+            <SelectItem value="admin">{t('userCard.selectRoleAdmin')}</SelectItem>
           </SelectContent>
         </Select>
         <Button
@@ -171,7 +181,7 @@ export const UserCard = memo(function UserCard({
           size="sm"
           onClick={() => onAddStrike(profile.id, profile.strikes_count)}
         >
-          +Strike
+          {t('userCard.addStrike')}
         </Button>
 
         {/* Grant/Revoke Premium */}
@@ -183,33 +193,33 @@ export const UserCard = memo(function UserCard({
             className="text-muted-foreground"
           >
             <X className="h-3 w-3 mr-1" />
-            Revoke Premium
+            {t('userCard.revokePremium')}
           </Button>
         ) : (
           <Popover open={grantOpen} onOpenChange={setGrantOpen}>
             <PopoverTrigger asChild>
               <Button variant="outline" size="sm">
                 <Gift className="h-3 w-3 mr-1" />
-                Grant Premium
+                {t('userCard.grantPremium')}
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-72" align="start">
               <div className="space-y-3">
                 <div>
-                  <h4 className="font-medium text-sm">Grant Free Premium</h4>
-                  <p className="text-xs text-muted-foreground mt-0.5">Give this user premium features without a subscription.</p>
+                  <h4 className="font-medium text-sm">{t('userCard.grantPopoverTitle')}</h4>
+                  <p className="text-xs text-muted-foreground mt-0.5">{t('userCard.grantPopoverDescription')}</p>
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-xs">Note (optional)</Label>
+                  <Label className="text-xs">{t('userCard.noteLabel')}</Label>
                   <Input
-                    placeholder="e.g. Beta tester, Support case"
+                    placeholder={t('userCard.notePlaceholder')}
                     value={grantNote}
                     onChange={e => setGrantNote(e.target.value)}
                     className="h-8 text-sm"
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label className="text-xs">Expires on (optional)</Label>
+                  <Label className="text-xs">{t('userCard.expiresLabel')}</Label>
                   <Input
                     type="date"
                     value={grantExpiry}
@@ -219,10 +229,10 @@ export const UserCard = memo(function UserCard({
                 </div>
                 <div className="flex gap-2">
                   <Button size="sm" className="flex-1" onClick={handleGrant}>
-                    Confirm
+                    {t('userCard.confirm')}
                   </Button>
                   <Button size="sm" variant="outline" className="flex-1" onClick={() => setGrantOpen(false)}>
-                    Cancel
+                    {t('userCard.cancel')}
                   </Button>
                 </div>
               </div>
@@ -235,15 +245,15 @@ export const UserCard = memo(function UserCard({
           <PopoverTrigger asChild>
             <Button variant="outline" size="sm" className={isBanned || isSuspended ? 'text-destructive border-destructive/40' : ''}>
               {isBanned || isSuspended ? <ShieldCheck className="h-3 w-3 mr-1" /> : <ShieldOff className="h-3 w-3 mr-1" />}
-              Moderate
+              {t('userCard.moderate')}
             </Button>
           </PopoverTrigger>
           <PopoverContent className="w-80" align="start">
             <div className="space-y-3">
               <div>
-                <h4 className="font-medium text-sm">Moderate {profile.nickname || profile.email}</h4>
+                <h4 className="font-medium text-sm">{t('userCard.moderatePopoverTitle', { name: profile.nickname || profile.email })}</h4>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  Suspend temporarily or ban permanently. They'll be signed out and blocked from signing in.
+                  {t('userCard.moderatePopoverDescription')}
                 </p>
               </div>
 
@@ -256,14 +266,14 @@ export const UserCard = memo(function UserCard({
                   onClick={() => callModeration('clear')}
                 >
                   <ShieldCheck className="h-3.5 w-3.5 mr-1.5" />
-                  Lift {isBanned ? 'ban' : 'suspension'}
+                  {isBanned ? t('userCard.liftBan') : t('userCard.liftSuspension')}
                 </Button>
               )}
 
               <div className="space-y-1">
-                <Label className="text-xs">Reason (shown in logs)</Label>
+                <Label className="text-xs">{t('userCard.reasonLabel')}</Label>
                 <Input
-                  placeholder="Optional"
+                  placeholder={t('userCard.reasonPlaceholder')}
                   value={moderateReason}
                   onChange={(e) => setModerateReason(e.target.value)}
                   className="h-8 text-sm"
@@ -271,17 +281,17 @@ export const UserCard = memo(function UserCard({
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs">Suspend for</Label>
+                <Label className="text-xs">{t('userCard.suspendForLabel')}</Label>
                 <div className="grid grid-cols-3 gap-1.5">
-                  <Button size="sm" variant="outline" disabled={moderating} onClick={() => callModeration('suspend', 1)}>24h</Button>
-                  <Button size="sm" variant="outline" disabled={moderating} onClick={() => callModeration('suspend', 7)}>7d</Button>
-                  <Button size="sm" variant="outline" disabled={moderating} onClick={() => callModeration('suspend', 30)}>30d</Button>
+                  <Button size="sm" variant="outline" disabled={moderating} onClick={() => callModeration('suspend', 1)}>{t('userCard.suspend24h')}</Button>
+                  <Button size="sm" variant="outline" disabled={moderating} onClick={() => callModeration('suspend', 7)}>{t('userCard.suspend7d')}</Button>
+                  <Button size="sm" variant="outline" disabled={moderating} onClick={() => callModeration('suspend', 30)}>{t('userCard.suspend30d')}</Button>
                 </div>
                 <div className="flex gap-1.5">
                   <Input
                     type="number"
                     min={1}
-                    placeholder="Custom days"
+                    placeholder={t('userCard.customDaysPlaceholder')}
                     value={customDays}
                     onChange={(e) => setCustomDays(e.target.value)}
                     className="h-8 text-sm"
@@ -292,7 +302,7 @@ export const UserCard = memo(function UserCard({
                     disabled={moderating || !customDays || Number(customDays) < 1}
                     onClick={() => callModeration('suspend', Number(customDays))}
                   >
-                    Suspend
+                    {t('userCard.suspend')}
                   </Button>
                 </div>
               </div>
@@ -306,7 +316,7 @@ export const UserCard = memo(function UserCard({
                   onClick={() => callModeration('ban')}
                 >
                   <Ban className="h-3.5 w-3.5 mr-1.5" />
-                  Ban permanently
+                  {t('userCard.banPermanently')}
                 </Button>
               </div>
             </div>
@@ -320,20 +330,20 @@ export const UserCard = memo(function UserCard({
             <AlertDialogTrigger asChild>
               <Button variant="destructive" size="sm" disabled={deleting}>
                 <Trash2 className="h-4 w-4 mr-1" />
-                Delete
+                {t('userCard.delete')}
               </Button>
             </AlertDialogTrigger>
             <AlertDialogContent>
               <AlertDialogHeader>
-                <AlertDialogTitle>Delete User Account</AlertDialogTitle>
+                <AlertDialogTitle>{t('userCard.deleteDialogTitle')}</AlertDialogTitle>
                 <AlertDialogDescription>
-                  This will permanently delete {profile.nickname || profile.email}'s account and all their data. This action cannot be undone.
+                  {t('userCard.deleteDialogDescription', { name: profile.nickname || profile.email })}
                 </AlertDialogDescription>
               </AlertDialogHeader>
               <AlertDialogFooter>
-                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                <AlertDialogCancel>{t('userCard.cancel')}</AlertDialogCancel>
                 <AlertDialogAction onClick={handleDelete} disabled={deleting} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
-                  {deleting ? 'Deleting...' : 'Delete Account'}
+                  {deleting ? t('userCard.deleting') : t('userCard.deleteAccount')}
                 </AlertDialogAction>
               </AlertDialogFooter>
             </AlertDialogContent>

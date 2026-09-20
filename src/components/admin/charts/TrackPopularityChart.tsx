@@ -3,6 +3,7 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/
 import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Cell } from 'recharts';
 import { BookOpen } from 'lucide-react';
 import type { TrackStats } from '@/hooks/useAdminAnalytics';
+import { useTranslation } from 'react-i18next';
 
 interface TrackPopularityChartProps {
   trackStats: TrackStats[];
@@ -22,27 +23,29 @@ export function TrackPopularityChart({
   totalModulesCompleted,
   avgModulesPerUser,
 }: TrackPopularityChartProps) {
+  const { t } = useTranslation('admin');
+
   // Take top 5 tracks
   const topTracks = trackStats.slice(0, 5);
 
   const chartConfig = {
     enrollments: {
-      label: 'Enrollments',
+      label: t('trackPopularityChart.chartLabelEnrollments'),
       color: 'hsl(var(--primary))',
     },
   };
 
   const topName = topTracks[0]?.name;
   const insight = topName
-    ? `"${topName}" is the most popular learning track right now. People have finished ${totalModulesCompleted} lessons in total. about ${avgModulesPerUser.toFixed(1)} each.`
-    : `No one has started a learning track yet.`;
+    ? t('trackPopularityChart.insightWithTrack', { name: topName, total: totalModulesCompleted, avg: avgModulesPerUser.toFixed(1) })
+    : t('trackPopularityChart.noTracksStarted');
 
   return (
     <Card>
       <CardHeader className="pb-2">
         <CardTitle className="text-base font-medium flex items-center gap-2">
           <BookOpen className="h-4 w-4" />
-          What people are learning
+          {t('trackPopularityChart.title')}
         </CardTitle>
         <CardDescription className="font-serif italic text-foreground/80">{insight}</CardDescription>
       </CardHeader>
@@ -50,11 +53,11 @@ export function TrackPopularityChart({
         <div className="flex items-center justify-between mb-4">
           <div>
             <div className="text-2xl font-bold">{totalModulesCompleted}</div>
-            <div className="text-sm text-muted-foreground">Lessons finished</div>
+            <div className="text-sm text-muted-foreground">{t('trackPopularityChart.lessonsFinished')}</div>
           </div>
           <div className="text-right">
             <div className="text-lg font-medium">{avgModulesPerUser.toFixed(1)}</div>
-            <div className="text-sm text-muted-foreground">Per person</div>
+            <div className="text-sm text-muted-foreground">{t('trackPopularityChart.perPerson')}</div>
           </div>
         </div>
 
@@ -86,7 +89,7 @@ export function TrackPopularityChart({
           </ChartContainer>
         ) : (
           <div className="h-[200px] flex items-center justify-center text-muted-foreground">
-            No track data available
+            {t('trackPopularityChart.noTrackData')}
           </div>
         )}
 
@@ -96,7 +99,7 @@ export function TrackPopularityChart({
             <div key={track.trackId} className="flex items-center justify-between text-sm">
               <span className="text-muted-foreground truncate flex-1">{track.name}</span>
               <span className="font-medium ml-2">
-                {track.completionRate.toFixed(0)}% active
+                {t('trackPopularityChart.activePercent', { pct: track.completionRate.toFixed(0) })}
               </span>
             </div>
           ))}

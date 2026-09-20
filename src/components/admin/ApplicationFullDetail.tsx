@@ -4,6 +4,7 @@ import { BadgeCheck, CalendarClock, FileDown, Loader2, PoundSterling, Sparkles }
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { CURRENCY_SYMBOLS } from '@/lib/currencyUtils';
+import { useTranslation } from 'react-i18next';
 
 export interface ApplicantProfileExtras {
   licensing_body: string | null;
@@ -60,6 +61,7 @@ function Section({ title, icon, children }: { title: string; icon: React.ReactNo
 }
 
 function DocumentLinks({ paths }: { paths: string[] }) {
+  const { t } = useTranslation('admin');
   const [urls, setUrls] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
 
@@ -84,7 +86,7 @@ function DocumentLinks({ paths }: { paths: string[] }) {
   if (loading) {
     return (
       <p className="text-xs text-muted-foreground flex items-center gap-2">
-        <Loader2 className="h-3 w-3 animate-spin" /> Preparing secure links…
+        <Loader2 className="h-3 w-3 animate-spin" /> {t('applicationFullDetail.preparingLinks')}
       </p>
     );
   }
@@ -100,7 +102,7 @@ function DocumentLinks({ paths }: { paths: string[] }) {
           className="text-sm text-primary hover:underline inline-flex items-center gap-1.5"
         >
           <FileDown className="h-3.5 w-3.5" />
-          {p.split('/').pop() || `Document ${i + 1}`}
+          {p.split('/').pop() || t('applicationFullDetail.documentFallback', { index: i + 1 })}
         </a>
       ))}
     </div>
@@ -119,11 +121,13 @@ export function ApplicationFullDetail({
   extras?: ApplicantProfileExtras | null;
   credential?: ApplicantCredential | null;
 }) {
+  const { t } = useTranslation('admin');
+
   if (!extras && !credential) return null;
 
   const fee =
     extras?.public_fee_amount != null
-      ? `${CURRENCY_SYMBOLS[extras.public_fee_currency || 'GBP'] ?? ''}${extras.public_fee_amount}${extras.public_sliding_scale ? ' (sliding scale offered)' : ''}`
+      ? `${CURRENCY_SYMBOLS[extras.public_fee_currency || 'GBP'] ?? ''}${extras.public_fee_amount}${extras.public_sliding_scale ? t('applicationFullDetail.slidingScale') : ''}`
       : null;
 
   const availability =
@@ -132,12 +136,12 @@ export function ApplicationFullDetail({
   return (
     <div className="space-y-4">
       {extras && (
-        <Section title="Registration & accreditation" icon={<BadgeCheck className="h-4 w-4" />}>
-          <Row label="Registration body" value={extras.licensing_body} />
-          <Row label="Registration number" value={extras.license_number} />
-          <Row label="Years registered" value={extras.years_licensed} />
-          <Row label="Accreditation body" value={extras.accreditation_body} />
-          <Row label="Accreditation number" value={extras.accreditation_number} />
+        <Section title={t('applicationFullDetail.registrationSection')} icon={<BadgeCheck className="h-4 w-4" />}>
+          <Row label={t('applicationFullDetail.registrationBody')} value={extras.licensing_body} />
+          <Row label={t('applicationFullDetail.registrationNumber')} value={extras.license_number} />
+          <Row label={t('applicationFullDetail.yearsRegistered')} value={extras.years_licensed} />
+          <Row label={t('applicationFullDetail.accreditationBody')} value={extras.accreditation_body} />
+          <Row label={t('applicationFullDetail.accreditationNumber')} value={extras.accreditation_number} />
           {extras.public_qualifications && extras.public_qualifications.length > 0 && (
             <div className="flex flex-wrap gap-1.5 pt-1">
               {extras.public_qualifications.map((q) => (
@@ -151,7 +155,7 @@ export function ApplicationFullDetail({
       )}
 
       {extras && (extras.therapist_modalities?.length || extras.therapist_how_i_work || extras.public_bio || extras.therapist_bio) && (
-        <Section title="How they work" icon={<Sparkles className="h-4 w-4" />}>
+        <Section title={t('applicationFullDetail.howTheyWorkSection')} icon={<Sparkles className="h-4 w-4" />}>
           {extras.therapist_modalities && extras.therapist_modalities.length > 0 && (
             <div className="flex flex-wrap gap-1.5">
               {extras.therapist_modalities.map((m) => (
@@ -169,13 +173,13 @@ export function ApplicationFullDetail({
               {extras.public_bio || extras.therapist_bio}
             </p>
           )}
-          <Row label="Languages" value={extras.public_languages?.join(', ')} />
+          <Row label={t('applicationFullDetail.languages')} value={extras.public_languages?.join(', ')} />
         </Section>
       )}
 
       {extras && (fee || extras.therapist_fees_note) && (
-        <Section title="Fees" icon={<PoundSterling className="h-4 w-4" />}>
-          <Row label="Session fee" value={fee} />
+        <Section title={t('applicationFullDetail.feesSection')} icon={<PoundSterling className="h-4 w-4" />}>
+          <Row label={t('applicationFullDetail.sessionFee')} value={fee} />
           {extras.therapist_fees_note && (
             <p className="text-sm text-muted-foreground whitespace-pre-wrap">{extras.therapist_fees_note}</p>
           )}
@@ -183,28 +187,28 @@ export function ApplicationFullDetail({
       )}
 
       {extras && (availability || extras.public_session_format || extras.evening_weekend_availability) && (
-        <Section title="Availability" icon={<CalendarClock className="h-4 w-4" />}>
-          <Row label="Typical availability" value={availability} />
-          <Row label="Session format" value={extras.public_session_format?.replace('_', ' ')} />
+        <Section title={t('applicationFullDetail.availabilitySection')} icon={<CalendarClock className="h-4 w-4" />}>
+          <Row label={t('applicationFullDetail.typicalAvailability')} value={availability} />
+          <Row label={t('applicationFullDetail.sessionFormat')} value={extras.public_session_format?.replace('_', ' ')} />
           {extras.evening_weekend_availability && (
-            <Row label="Evenings & weekends" value="Yes" />
+            <Row label={t('applicationFullDetail.eveningsWeekends')} value={t('applicationFullDetail.yes')} />
           )}
         </Section>
       )}
 
       {credential && (
-        <Section title="Credential documents" icon={<FileDown className="h-4 w-4" />}>
-          <Row label="Verification status" value={credential.status} />
+        <Section title={t('applicationFullDetail.credentialDocumentsSection')} icon={<FileDown className="h-4 w-4" />}>
+          <Row label={t('applicationFullDetail.verificationStatus')} value={credential.status} />
           <Row
-            label="Submitted"
+            label={t('applicationFullDetail.submitted')}
             value={credential.submitted_at ? format(new Date(credential.submitted_at), 'MMM d, yyyy') : null}
           />
-          <Row label="Insurance" value={credential.insurance_provider} />
-          <Row label="Certifications" value={credential.additional_certifications?.join(', ')} />
+          <Row label={t('applicationFullDetail.insurance')} value={credential.insurance_provider} />
+          <Row label={t('applicationFullDetail.certifications')} value={credential.additional_certifications?.join(', ')} />
           {credential.document_urls && credential.document_urls.length > 0 ? (
             <DocumentLinks paths={credential.document_urls} />
           ) : (
-            <p className="text-xs text-muted-foreground italic">No documents uploaded.</p>
+            <p className="text-xs text-muted-foreground italic">{t('applicationFullDetail.noDocuments')}</p>
           )}
         </Section>
       )}
