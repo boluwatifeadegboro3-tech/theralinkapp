@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Activity } from 'lucide-react';
 import type { Client } from './types';
 
@@ -7,6 +8,7 @@ interface CaseloadHealthProps {
 }
 
 export function CaseloadHealth({ clients }: CaseloadHealthProps) {
+  const { t } = useTranslation('therapist');
   const buckets = useMemo(() => {
     let active = 0, improving = 0, atRisk = 0, disengaged = 0;
     for (const c of clients) {
@@ -16,12 +18,12 @@ export function CaseloadHealth({ clients }: CaseloadHealthProps) {
       else active++;
     }
     return [
-      { label: 'Active', count: active, color: 'bg-primary' },
-      { label: 'Improving', count: improving, color: 'bg-green-500' },
-      { label: 'At Risk', count: atRisk, color: 'bg-destructive' },
-      { label: 'Disengaged', count: disengaged, color: 'bg-amber-500' },
+      { label: t('caseloadHealth.active'), count: active, color: 'bg-primary' },
+      { label: t('caseloadHealth.improving'), count: improving, color: 'bg-green-500' },
+      { label: t('caseloadHealth.atRisk'), count: atRisk, color: 'bg-destructive' },
+      { label: t('caseloadHealth.disengaged'), count: disengaged, color: 'bg-amber-500' },
     ];
-  }, [clients]);
+  }, [clients, t]);
 
   const total = clients.length || 1;
 
@@ -29,7 +31,7 @@ export function CaseloadHealth({ clients }: CaseloadHealthProps) {
     <div className="rounded-2xl border bg-card p-5 space-y-4">
       <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
         <Activity className="h-4 w-4 text-primary" />
-        Caseload Health
+        {t('caseloadHealth.heading')}
       </h3>
 
       {/* Bar */}

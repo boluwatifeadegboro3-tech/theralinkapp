@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
 /**
@@ -11,6 +12,7 @@ export function LgbtqAffirmingBadge({
   className?: string;
   compact?: boolean;
 }) {
+  const { t } = useTranslation('therapist');
   return (
     <span
       className={cn('inline-block rounded-full p-[1.5px] align-middle', className)}
@@ -27,7 +29,7 @@ export function LgbtqAffirmingBadge({
           className="h-2 w-2 shrink-0 rounded-full"
           style={{ background: 'var(--gradient-pride)' }}
         />
-        LGBTQ+ affirming
+        {t('lgbtqAffirmingBadge.label')}
       </span>
     </span>
   );

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Heart, Sparkles } from 'lucide-react';
 import {
   Dialog,
@@ -32,26 +33,20 @@ interface SuggestResourceDialogProps {
 
 type SuggestionType = 'skill' | 'journal_prompt';
 
-const TOOL_OPTIONS: { id: string; label: string }[] = [
-  { id: 'cold-reset', label: 'Cold Reset (2 min)' },
-  { id: 'tipp', label: 'TIPP. body-first reset' },
-];
-
-const JOURNAL_PROMPTS = [
-  "What's been hardest to name this week?",
-  'When did you feel most like yourself recently?',
-  'What does your body know that your mind hasn\'t caught up to?',
-  'What would feel like a kindness to yourself today?',
-];
-
 export function SuggestResourceDialog({
   open,
   onOpenChange,
   clientId,
   clientName,
 }: SuggestResourceDialogProps) {
+  const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const { toast } = useToast();
+  const TOOL_OPTIONS: { id: string; label: string }[] = [
+    { id: 'cold-reset', label: t('suggestResourceDialog.coldReset') },
+    { id: 'tipp', label: t('suggestResourceDialog.tipp') },
+  ];
+  const JOURNAL_PROMPTS = t('suggestResourceDialog.journalPrompts', { returnObjects: true }) as string[];
   const [type, setType] = useState<SuggestionType>('skill');
   const [target, setTarget] = useState('');
   const [note, setNote] = useState('');
@@ -72,14 +67,14 @@ export function SuggestResourceDialog({
     let title = '';
 
     if (type === 'skill') {
-      const t = TOOL_OPTIONS.find((x) => x.id === target);
-      if (!t) return;
-      title = `Try: ${t.label}`;
+      const tool = TOOL_OPTIONS.find((x) => x.id === target);
+      if (!tool) return;
+      title = t('suggestResourceDialog.tryPrefix', { label: tool.label });
     } else if (type === 'journal_prompt') {
       const prompt = customPrompt.trim() || target;
       if (!prompt) return;
       suggestionTarget = prompt;
-      title = 'A journal prompt for you';
+      title = t('suggestResourceDialog.journalPromptTitle');
     }
 
     setSubmitting(true);
@@ -97,7 +92,7 @@ export function SuggestResourceDialog({
 
     if (error) {
       toast({
-        title: 'Could not send suggestion',
+        title: t('suggestResourceDialog.errorTitle'),
         description: error.message,
         variant: 'destructive',
       });
@@ -105,8 +100,8 @@ export function SuggestResourceDialog({
     }
 
     toast({
-      title: 'Suggestion sent',
-      description: `${clientName} will see it on their dashboard.`,
+      title: t('suggestResourceDialog.sentTitle'),
+      description: t('suggestResourceDialog.sentDesc', { name: clientName }),
     });
     reset();
     onOpenChange(false);
@@ -125,38 +120,37 @@ export function SuggestResourceDialog({
           <div className="flex items-center gap-2 mb-1">
             <Sparkles className="h-4 w-4 text-primary" />
             <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium">
-              Personal suggestion
+              {t('suggestResourceDialog.eyebrow')}
             </span>
           </div>
           <DialogTitle className="font-display text-xl">
-            Suggest something for {clientName}
+            {t('suggestResourceDialog.title', { name: clientName })}
           </DialogTitle>
           <DialogDescription className="text-sm leading-relaxed">
-            They'll see this above their dashboard with your note. A short, specific nudge
-            tends to land best.
+            {t('suggestResourceDialog.description')}
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 py-2">
           <div className="space-y-2">
-            <Label>Type of suggestion</Label>
+            <Label>{t('suggestResourceDialog.typeLabel')}</Label>
             <Select value={type} onValueChange={(v) => { setType(v as SuggestionType); setTarget(''); setCustomPrompt(''); }}>
               <SelectTrigger>
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="skill">Skill / body-first tool</SelectItem>
-                <SelectItem value="journal_prompt">Journal prompt</SelectItem>
+                <SelectItem value="skill">{t('suggestResourceDialog.typeSkill')}</SelectItem>
+                <SelectItem value="journal_prompt">{t('suggestResourceDialog.typeJournalPrompt')}</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           {type === 'skill' && (
             <div className="space-y-2">
-              <Label>Tool</Label>
+              <Label>{t('suggestResourceDialog.toolLabel')}</Label>
               <Select value={target} onValueChange={setTarget}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Choose a tool" />
+                  <SelectValue placeholder={t('suggestResourceDialog.toolPlaceholder')} />
                 </SelectTrigger>
                 <SelectContent>
                   {TOOL_OPTIONS.map((t) => (
@@ -171,10 +165,10 @@ export function SuggestResourceDialog({
 
           {type === 'journal_prompt' && (
             <div className="space-y-2">
-              <Label>Prompt</Label>
+              <Label>{t('suggestResourceDialog.promptLabel')}</Label>
               <Select value={target} onValueChange={(v) => { setTarget(v); setCustomPrompt(''); }}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Pick a starter prompt (optional)" />
+                  <SelectValue placeholder={t('suggestResourceDialog.promptPlaceholder')} />
                 </SelectTrigger>
                 <SelectContent>
                   {JOURNAL_PROMPTS.map((p) => (
@@ -183,7 +177,7 @@ export function SuggestResourceDialog({
                 </SelectContent>
               </Select>
               <Input
-                placeholder="…or write your own"
+                placeholder={t('suggestResourceDialog.customPromptPlaceholder')}
                 value={customPrompt}
                 onChange={(e) => setCustomPrompt(e.target.value.slice(0, 200))}
               />
@@ -193,10 +187,10 @@ export function SuggestResourceDialog({
           <div className="space-y-2">
             <Label className="flex items-center gap-1.5">
               <Heart className="h-3.5 w-3.5 text-primary" />
-              Personal note (optional, max 280)
+              {t('suggestResourceDialog.noteLabel')}
             </Label>
             <Textarea
-              placeholder="A short line. what made you think of this for them?"
+              placeholder={t('suggestResourceDialog.notePlaceholder')}
               value={note}
               onChange={(e) => setNote(e.target.value.slice(0, 280))}
               rows={3}
@@ -206,9 +200,9 @@ export function SuggestResourceDialog({
         </div>
 
         <DialogFooter className="gap-2 sm:gap-2">
-          <Button variant="ghost" onClick={() => onOpenChange(false)}>Cancel</Button>
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>{t('suggestResourceDialog.cancel')}</Button>
           <Button onClick={handleSubmit} disabled={!canSubmit}>
-            {submitting ? 'Sending…' : 'Send suggestion'}
+            {submitting ? t('suggestResourceDialog.sending') : t('suggestResourceDialog.sendSuggestion')}
           </Button>
         </DialogFooter>
       </DialogContent>

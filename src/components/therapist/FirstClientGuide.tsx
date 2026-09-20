@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -34,10 +35,11 @@ export function FirstClientGuide({
   onAdd,
   isInviting,
 }: FirstClientGuideProps) {
+  const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const [firstName, setFirstName] = useState('');
   const [email, setEmail] = useState('');
-  const defaultNote = "Hi. I'd love to invite you onto Theralink so we can stay connected between sessions.";
+  const defaultNote = t('firstClientGuide.defaultNote');
   const [note, setNote] = useState(defaultNote);
 
   useEffect(() => {
@@ -76,44 +78,44 @@ export function FirstClientGuide({
         <DialogHeader>
           <div className="inline-flex items-center gap-2 text-xs font-medium text-primary mb-2">
             <Sparkles className="h-3.5 w-3.5" />
-            One step to get going
+            {t('firstClientGuide.eyebrow')}
           </div>
           <DialogTitle className="text-2xl font-display font-light leading-tight">
-            Add your first client. Takes 30 seconds.
+            {t('firstClientGuide.title')}
           </DialogTitle>
           <DialogDescription>
-            We'll send them a private invite. You can change everything later.
+            {t('firstClientGuide.description')}
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 pt-2">
           <div className="space-y-1.5">
-            <Label htmlFor="fcg-first">Client first name</Label>
+            <Label htmlFor="fcg-first">{t('firstClientGuide.firstNameLabel')}</Label>
             <Input
               id="fcg-first"
               autoFocus
-              placeholder="e.g. Sarah"
+              placeholder={t('firstClientGuide.firstNamePlaceholder')}
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
             />
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="fcg-email">Client email</Label>
+            <Label htmlFor="fcg-email">{t('firstClientGuide.emailLabel')}</Label>
             <Input
               id="fcg-email"
               type="email"
-              placeholder="client@example.com"
+              placeholder={t('firstClientGuide.emailPlaceholder')}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
             <p className="text-[11px] text-muted-foreground">
-              We'll email them a private invite. they don't need a Theralink account yet.
+              {t('firstClientGuide.emailHint')}
             </p>
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="fcg-note">A short note (optional)</Label>
+            <Label htmlFor="fcg-note">{t('firstClientGuide.noteLabel')}</Label>
             <Textarea
               id="fcg-note"
               rows={3}
@@ -129,12 +131,12 @@ export function FirstClientGuide({
             className="w-full rounded-full h-11"
             size="lg"
           >
-            {isInviting ? 'Sending invite…' : 'Send invite'}
+            {isInviting ? t('firstClientGuide.sendingInvite') : t('firstClientGuide.sendInvite')}
           </Button>
 
           <div className="pt-3 border-t">
             <p className="text-xs font-medium mb-2 text-center text-muted-foreground uppercase tracking-wide">
-              Or share a link
+              {t('firstClientGuide.shareLink')}
             </p>
             <TherapistInviteLinkCard variant="plain" />
           </div>
@@ -144,7 +146,7 @@ export function FirstClientGuide({
             onClick={handleSkip}
             className="block mx-auto text-xs text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
           >
-            Skip for now
+            {t('firstClientGuide.skip')}
           </button>
         </div>
       </DialogContent>

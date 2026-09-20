@@ -1,4 +1,5 @@
 import { useEffect, useState, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Check, X, CalendarClock, UserPlus, Mail, Send, Copy, ChevronDown, Eye, MessageCircle } from 'lucide-react';
 import { ClientRequestPreviewDialog } from './ClientRequestPreviewDialog';
 import { ChatDrawer } from '@/components/communication/ChatDrawer';
@@ -37,22 +38,24 @@ const STATUS_STYLE: Record<Status, string> = {
   expired: 'bg-muted text-muted-foreground border-border',
 };
 
-const FILTERS = [
-  { key: 'all', label: 'All' },
-  { key: 'connection', label: 'Connection' },
-  { key: 'session', label: 'Session' },
-  { key: 'received', label: 'Received' },
-  { key: 'sent', label: 'Sent' },
-  { key: 'pending', label: 'Pending' },
-  { key: 'accepted', label: 'Accepted' },
-  { key: 'declined', label: 'Declined' },
-  { key: 'cancelled', label: 'Cancelled' },
-] as const;
-type FilterKey = typeof FILTERS[number]['key'];
+const FILTER_KEYS = ['all', 'connection', 'session', 'received', 'sent', 'pending', 'accepted', 'declined', 'cancelled'] as const;
+type FilterKey = typeof FILTER_KEYS[number];
 
 export function SessionRequestsCard() {
+  const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const { toast } = useToast();
+  const FILTERS: { key: FilterKey; label: string }[] = [
+    { key: 'all', label: t('sessionRequestsCard.filterAll') },
+    { key: 'connection', label: t('sessionRequestsCard.filterConnection') },
+    { key: 'session', label: t('sessionRequestsCard.filterSession') },
+    { key: 'received', label: t('sessionRequestsCard.filterReceived') },
+    { key: 'sent', label: t('sessionRequestsCard.filterSent') },
+    { key: 'pending', label: t('sessionRequestsCard.filterPending') },
+    { key: 'accepted', label: t('sessionRequestsCard.filterAccepted') },
+    { key: 'declined', label: t('sessionRequestsCard.filterDeclined') },
+    { key: 'cancelled', label: t('sessionRequestsCard.filterCancelled') },
+  ];
   const [rows, setRows] = useState<Row[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [declineFor, setDeclineFor] = useState<Row | null>(null);
@@ -167,8 +170,8 @@ export function SessionRequestsCard() {
         kind: 'connection',
         direction: 'received',
         status: (r.status === 'pending' ? 'pending' : r.status) as Status,
-        displayName: userNameMap.get(r.client_user_id) || 'Client',
-        meta: 'Wants to connect',
+        displayName: userNameMap.get(r.client_user_id) || t('sessionRequestsCard.clientFallback'),
+        meta: t('sessionRequestsCard.wantsToConnect'),
         note: r.message,
         createdAt: r.created_at,
         raw: r,
@@ -184,7 +187,7 @@ export function SessionRequestsCard() {
         direction: 'sent',
         status: isExpired ? 'expired' : (r.status as Status),
         displayName: r.invited_email,
-        meta: 'Invitation sent',
+        meta: t('sessionRequestsCard.invitationSent'),
         note: r.message,
         createdAt: r.created_at,
         raw: r,
@@ -222,7 +225,7 @@ export function SessionRequestsCard() {
         displayName: r.clientName,
         meta: acceptedTime
           ? new Date(acceptedTime).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
-          : `${slotCount} time${slotCount === 1 ? '' : 's'} proposed`,
+          : t('sessionRequestsCard.timesProposed', { count: slotCount, plural: slotCount === 1 ? '' : 's' }),
         note: r.message,
         createdAt: r.created_at,
         raw: r,
@@ -295,13 +298,13 @@ export function SessionRequestsCard() {
       .update({ status: action, responded_at: new Date().toISOString() })
       .eq('id', row.raw.id);
     setBusy(null);
-    if (error) { toast({ title: 'Error', description: 'Could not update request.', variant: 'destructive' }); return; }
+    if (error) { toast({ title: t('sessionRequestsCard.errorTitle'), description: t('sessionRequestsCard.couldNotUpdateRequest'), variant: 'destructive' }); return; }
     setPreviewId(null);
     toast({
-      title: action === 'accepted' ? 'Connection accepted' : 'Request declined',
+      title: action === 'accepted' ? t('sessionRequestsCard.connectionAccepted') : t('sessionRequestsCard.requestDeclined'),
       description: action === 'accepted'
-        ? 'They can now message you securely in Theralink.'
-        : 'They have been told, kindly, and can keep looking.',
+        ? t('sessionRequestsCard.connectionAcceptedDesc')
+        : t('sessionRequestsCard.requestDeclinedDesc'),
     });
     supabase.functions
       .invoke('notify-client-of-connection-response', { body: { requestId: row.raw.id, action } })
@@ -323,12 +326,12 @@ export function SessionRequestsCard() {
       .select('id');
     if (error) {
       setBusy(null);
-      toast({ title: 'Error', description: 'Could not update request.', variant: 'destructive' });
+      toast({ title: t('sessionRequestsCard.errorTitle'), description: t('sessionRequestsCard.couldNotUpdateRequest'), variant: 'destructive' });
       return;
     }
     if (!updated || updated.length === 0) {
       setBusy(null);
-      toast({ title: 'Already handled', description: 'This request was already responded to.' });
+      toast({ title: t('sessionRequestsCard.alreadyHandledTitle'), description: t('sessionRequestsCard.alreadyHandledDesc') });
       load();
       return;
     }
@@ -359,18 +362,18 @@ export function SessionRequestsCard() {
             .catch((e) => console.warn('session integration sync failed', e));
         }
         toast({
-          title: 'Session confirmed',
-          description: 'It is now booked under Sessions with a video link.',
+          title: t('sessionRequestsCard.sessionConfirmedTitle'),
+          description: t('sessionRequestsCard.sessionConfirmedDesc'),
         });
       } catch (e: any) {
         toast({
-          title: 'Confirmed, but not booked',
-          description: e?.message || 'Add the session manually from the client workspace.',
+          title: t('sessionRequestsCard.confirmedNotBookedTitle'),
+          description: e?.message || t('sessionRequestsCard.confirmedNotBookedDesc'),
           variant: 'destructive',
         });
       }
     } else {
-      toast({ title: 'Request declined' });
+      toast({ title: t('sessionRequestsCard.requestDeclined') });
     }
     supabase.functions
       .invoke('notify-client-of-session-response', { body: { requestId: row.raw.id, action } })
@@ -385,7 +388,7 @@ export function SessionRequestsCard() {
       .update({ status: 'cancelled' }).eq('id', row.raw.id);
     if (error) {
       setBusy(null);
-      toast({ title: "Couldn't cancel this session", description: error.message, variant: 'destructive' });
+      toast({ title: t('sessionRequestsCard.couldNotCancelSession'), description: error.message, variant: 'destructive' });
       return;
     }
     if (row.raw.proposed_time && row.raw.therapist_client_id) {
@@ -398,7 +401,7 @@ export function SessionRequestsCard() {
       if (vsError) {
         setBusy(null);
         toast({
-          title: 'Request cancelled, booking not',
+          title: t('sessionRequestsCard.requestCancelledBookingNotTitle'),
           description: vsError.message,
           variant: 'destructive',
         });
@@ -407,7 +410,7 @@ export function SessionRequestsCard() {
       }
     }
     setBusy(null);
-    toast({ title: 'Session cancelled', description: 'Your client has been updated.' });
+    toast({ title: t('sessionRequestsCard.sessionCancelledTitle'), description: t('sessionRequestsCard.sessionCancelledDesc') });
     load();
   };
 
@@ -418,8 +421,8 @@ export function SessionRequestsCard() {
       body: { requestId: row.raw.id, action, note: note || undefined },
     });
     setBusy(null);
-    if (error) { toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
-    toast({ title: action === 'accept' ? 'Accepted' : 'Declined' });
+    if (error) { toast({ title: t('sessionRequestsCard.errorTitle'), description: error.message, variant: 'destructive' }); return; }
+    toast({ title: action === 'accept' ? t('sessionRequestsCard.accept') : t('sessionRequestsCard.decline') });
     setDeclineFor(null); setDeclineNote('');
     load();
   };
@@ -432,8 +435,8 @@ export function SessionRequestsCard() {
       .eq('id', row.raw.id)
       .eq('status', 'pending');
     setBusy(null);
-    if (error) { toast({ title: 'Error', description: 'Could not cancel proposal.', variant: 'destructive' }); return; }
-    toast({ title: 'Proposal cancelled' });
+    if (error) { toast({ title: t('sessionRequestsCard.errorTitle'), description: t('sessionRequestsCard.couldNotCancelProposal'), variant: 'destructive' }); return; }
+    toast({ title: t('sessionRequestsCard.proposalCancelled') });
     load();
   };
 
@@ -443,16 +446,16 @@ export function SessionRequestsCard() {
       .update({ status: 'cancelled', responded_at: new Date().toISOString() })
       .eq('id', row.raw.id);
     setBusy(null);
-    if (error) { toast({ title: 'Error', description: 'Could not cancel invite.', variant: 'destructive' }); return; }
-    toast({ title: 'Invitation cancelled' });
+    if (error) { toast({ title: t('sessionRequestsCard.errorTitle'), description: t('sessionRequestsCard.couldNotCancelInvite'), variant: 'destructive' }); return; }
+    toast({ title: t('sessionRequestsCard.invitationCancelled') });
     load();
   };
 
   const copyInviteLink = (row: Row) => {
     const url = `https://theralinkapp.me/invite/${row.raw.token}`;
     navigator.clipboard.writeText(url).then(
-      () => toast({ title: 'Link copied' }),
-      () => toast({ title: 'Could not copy', variant: 'destructive' })
+      () => toast({ title: t('sessionRequestsCard.linkCopied') }),
+      () => toast({ title: t('sessionRequestsCard.couldNotCopy'), variant: 'destructive' })
     );
   };
 
@@ -466,7 +469,7 @@ export function SessionRequestsCard() {
       .eq('status', 'active')
       .maybeSingle();
     if (!data?.id) {
-      toast({ title: 'Not connected yet', description: 'Accept the request first.', variant: 'destructive' });
+      toast({ title: t('sessionRequestsCard.notConnectedYetTitle'), description: t('sessionRequestsCard.notConnectedYetDesc'), variant: 'destructive' });
       return;
     }
     setChat({ id: data.id, name: row.displayName });
@@ -499,17 +502,17 @@ export function SessionRequestsCard() {
 
   return (
     <div className="space-y-6">
-      {openCount > 0 && <Badge variant="secondary">{openCount} waiting</Badge>}
+      {openCount > 0 && <Badge variant="secondary">{t('sessionRequestsCard.waiting', { count: openCount })}</Badge>}
         {/* Connection requests — a separate, clearly-labelled block */}
         <section className="space-y-2">
           <div className="flex items-center gap-2">
             <UserPlus className="h-4 w-4 text-primary" />
-            <h3 className="text-sm font-semibold text-foreground">Connection requests</h3>
+            <h3 className="text-sm font-semibold text-foreground">{t('sessionRequestsCard.connectionRequestsTitle')}</h3>
             <span className="text-xs text-muted-foreground">({openConnections.length})</span>
           </div>
-          <p className="text-xs text-muted-foreground">People asking to work with you, and invitations you have sent.</p>
+          <p className="text-xs text-muted-foreground">{t('sessionRequestsCard.connectionRequestsDesc')}</p>
           {openConnections.length === 0 ? (
-            <p className="text-sm text-muted-foreground py-1">Nothing waiting on you here.</p>
+            <p className="text-sm text-muted-foreground py-1">{t('sessionRequestsCard.noConnectionRequests')}</p>
           ) : (
             <div className="space-y-2">{openConnections.map(renderRow)}</div>
           )}
@@ -521,12 +524,12 @@ export function SessionRequestsCard() {
         <section className="space-y-2">
           <div className="flex items-center gap-2">
             <CalendarClock className="h-4 w-4 text-primary" />
-            <h3 className="text-sm font-semibold text-foreground">Session requests</h3>
+            <h3 className="text-sm font-semibold text-foreground">{t('sessionRequestsCard.sessionRequestsTitle')}</h3>
             <span className="text-xs text-muted-foreground">({openSessions.length})</span>
           </div>
-          <p className="text-xs text-muted-foreground">Times clients have asked for, and sessions you have confirmed.</p>
+          <p className="text-xs text-muted-foreground">{t('sessionRequestsCard.sessionRequestsDesc')}</p>
           {openSessions.length === 0 ? (
-            <p className="text-sm text-muted-foreground py-1">No session requests waiting.</p>
+            <p className="text-sm text-muted-foreground py-1">{t('sessionRequestsCard.noSessionRequests')}</p>
           ) : (
             <div className="space-y-2">{openSessions.map(renderRow)}</div>
           )}
@@ -542,7 +545,7 @@ export function SessionRequestsCard() {
               className="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-muted/50 transition-colors"
             >
               <span className="text-sm text-muted-foreground">
-                Past requests and sessions ({pastRows.length})
+                {t('sessionRequestsCard.pastRequests', { count: pastRows.length })}
               </span>
               <ChevronDown className={`h-4 w-4 text-muted-foreground transition-transform ${pastOpen ? 'rotate-180' : ''}`} />
             </button>
@@ -594,12 +597,12 @@ export function SessionRequestsCard() {
 
       <Dialog open={!!declineFor} onOpenChange={o => !o && setDeclineFor(null)}>
         <DialogContent>
-          <DialogHeader><DialogTitle>Decline politely</DialogTitle></DialogHeader>
-          <p className="text-sm text-muted-foreground">A standard polite note will be sent. You can add a personal line if you like.</p>
+          <DialogHeader><DialogTitle>{t('sessionRequestsCard.declinePolitelyTitle')}</DialogTitle></DialogHeader>
+          <p className="text-sm text-muted-foreground">{t('sessionRequestsCard.declinePolitelyDesc')}</p>
           <Textarea value={declineNote} onChange={e => setDeclineNote(e.target.value)} rows={3} placeholder="(optional)" maxLength={500} />
           <div className="flex gap-2 justify-end">
-            <Button variant="ghost" onClick={() => setDeclineFor(null)}>Cancel</Button>
-            <Button onClick={() => declineFor && respondPublic(declineFor, 'decline', declineNote)}>Send decline</Button>
+            <Button variant="ghost" onClick={() => setDeclineFor(null)}>{t('sessionRequestsCard.cancel')}</Button>
+            <Button onClick={() => declineFor && respondPublic(declineFor, 'decline', declineNote)}>{t('sessionRequestsCard.sendDecline')}</Button>
           </div>
         </DialogContent>
       </Dialog>
@@ -625,6 +628,7 @@ interface RowProps {
 }
 
 function RequestRow(p: RowProps) {
+  const { t } = useTranslation('therapist');
   const { row } = p;
   const KindIcon = row.kind === 'connection' ? UserPlus : CalendarClock;
   const isPending = row.status === 'pending';
@@ -640,11 +644,11 @@ function RequestRow(p: RowProps) {
           <p className="text-xs text-muted-foreground flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <span className="inline-flex items-center gap-1">
               {row.direction === 'sent'
-                ? <><Send className="h-3 w-3" /> Sent</>
-                : <><Mail className="h-3 w-3" /> Received</>}
+                ? <><Send className="h-3 w-3" /> {t('sessionRequestsCard.sent')}</>
+                : <><Mail className="h-3 w-3" /> {t('sessionRequestsCard.received')}</>}
             </span>
             <span>·</span>
-            <span>{row.kind === 'connection' ? 'Connection' : 'Session'} request</span>
+            <span>{row.kind === 'connection' ? t('sessionRequestsCard.connectionLabel') : t('sessionRequestsCard.sessionLabel')} {t('sessionRequestsCard.requestSuffix')}</span>
             {row.meta && <><span>·</span><span className="truncate">{row.meta}</span></>}
             <span>·</span>
             <span>{formatDistanceToNow(new Date(row.createdAt), { addSuffix: true })}</span>
@@ -664,33 +668,33 @@ function RequestRow(p: RowProps) {
           {row.source === 'client_requests' && (
             <>
               <Button size="sm" variant="secondary" onClick={p.onPreview} disabled={p.busy}>
-                <Eye className="h-4 w-4 mr-1" /> View request
+                <Eye className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.viewRequest')}
               </Button>
               <Button size="sm" onClick={p.onAcceptConnection} disabled={p.busy}>
-                <Check className="h-4 w-4 mr-1" /> Accept
+                <Check className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.accept')}
               </Button>
               <Button size="sm" variant="outline" onClick={p.onDeclineConnection} disabled={p.busy}>
-                <X className="h-4 w-4 mr-1" /> Decline
+                <X className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.decline')}
               </Button>
             </>
           )}
           {row.source === 'session_requests' && (
             <>
               <Button size="sm" onClick={p.onConfirmSession} disabled={p.busy}>
-                <Check className="h-4 w-4 mr-1" /> Confirm
+                <Check className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.confirm')}
               </Button>
               <Button size="sm" variant="outline" onClick={p.onDeclineSession} disabled={p.busy}>
-                <X className="h-4 w-4 mr-1" /> Decline
+                <X className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.decline')}
               </Button>
             </>
           )}
           {row.source === 'public_session_requests' && (
             <>
               <Button size="sm" onClick={p.onAcceptPublic} disabled={p.busy}>
-                <Check className="h-4 w-4 mr-1" /> Accept
+                <Check className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.accept')}
               </Button>
               <Button size="sm" variant="outline" onClick={p.onDeclinePublicOpen} disabled={p.busy}>
-                <X className="h-4 w-4 mr-1" /> Decline
+                <X className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.decline')}
               </Button>
             </>
           )}
@@ -700,7 +704,7 @@ function RequestRow(p: RowProps) {
       {row.source === 'session_requests' && (row.status === 'confirmed' || row.status === 'pending') && (
         <div className="pt-1">
           <Button size="sm" variant="ghost" onClick={p.onCancelSession} disabled={p.busy}>
-            <X className="h-4 w-4 mr-1" /> Cancel session
+            <X className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.cancelSession')}
           </Button>
         </div>
       )}
@@ -708,7 +712,7 @@ function RequestRow(p: RowProps) {
       {row.source === 'client_requests' && row.status === 'accepted' && (
         <div className="pt-1">
           <Button size="sm" variant="outline" onClick={p.onMessage} disabled={p.busy}>
-            <MessageCircle className="h-4 w-4 mr-1" /> Message
+            <MessageCircle className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.message')}
           </Button>
         </div>
       )}
@@ -716,10 +720,10 @@ function RequestRow(p: RowProps) {
       {isPending && row.direction === 'sent' && row.source === 'client_invitations' && (
         <div className="flex gap-2 pt-1 flex-wrap">
           <Button size="sm" variant="outline" onClick={p.onCopyInvite} disabled={p.busy}>
-            <Copy className="h-4 w-4 mr-1" /> Copy link
+            <Copy className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.copyLink')}
           </Button>
           <Button size="sm" variant="ghost" onClick={p.onCancelInvite} disabled={p.busy}>
-            <X className="h-4 w-4 mr-1" /> Cancel
+            <X className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.cancel')}
           </Button>
         </div>
       )}
@@ -727,7 +731,7 @@ function RequestRow(p: RowProps) {
       {isPending && row.direction === 'sent' && row.source === 'session_slot_proposals' && (
         <div className="flex gap-2 pt-1 flex-wrap">
           <Button size="sm" variant="ghost" onClick={p.onCancelProposal} disabled={p.busy}>
-            <X className="h-4 w-4 mr-1" /> Cancel proposal
+            <X className="h-4 w-4 mr-1" /> {t('sessionRequestsCard.cancelProposal')}
           </Button>
         </div>
       )}

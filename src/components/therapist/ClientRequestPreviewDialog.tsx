@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Check, X, Loader2 } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -43,6 +44,7 @@ function Field({ label, value }: { label: string; value: string | null | undefin
  * Nothing sensitive: no email, no phone, no clinical notes.
  */
 export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, onDecline, busy }: Props) {
+  const { t } = useTranslation('therapist');
   const [data, setData] = useState<Preview | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -72,7 +74,7 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
     <Dialog open={!!requestId} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>{data?.display_name || 'Connection request'}</DialogTitle>
+          <DialogTitle>{data?.display_name || t('clientRequestPreviewDialog.defaultTitle')}</DialogTitle>
         </DialogHeader>
 
         {loading ? (
@@ -80,16 +82,16 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
             <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
           </div>
         ) : !data ? (
-          <p className="text-sm text-muted-foreground py-4">This request is no longer available.</p>
+          <p className="text-sm text-muted-foreground py-4">{t('clientRequestPreviewDialog.unavailable')}</p>
         ) : (
           <div className="space-y-4">
             <p className="text-xs text-muted-foreground">
-              Only what this person chose to share. No contact details are shown before you accept.
+              {t('clientRequestPreviewDialog.onlySharedNote')}
             </p>
-            <Field label="Pronouns" value={data.pronouns} />
+            <Field label={t('clientRequestPreviewDialog.pronounsLabel')} value={data.pronouns} />
             {goals.length > 0 && (
               <div className="space-y-1">
-                <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Looking for support with</p>
+                <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{t('clientRequestPreviewDialog.lookingForSupport')}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {goals.map((g) => (
                     <span key={g} className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary">{g}</span>
@@ -97,12 +99,12 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
                 </div>
               </div>
             )}
-            <Field label="Session format" value={data.session_format} />
-            <Field label="Typical availability" value={data.typical_availability} />
-            <Field label="Support preference" value={data.support_preference} />
+            <Field label={t('clientRequestPreviewDialog.sessionFormatLabel')} value={data.session_format} />
+            <Field label={t('clientRequestPreviewDialog.typicalAvailabilityLabel')} value={data.typical_availability} />
+            <Field label={t('clientRequestPreviewDialog.supportPreferenceLabel')} value={data.support_preference} />
             {data.message && (
               <div className="space-y-0.5">
-                <p className="text-[11px] uppercase tracking-wider text-muted-foreground">Their note</p>
+                <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{t('clientRequestPreviewDialog.theirNote')}</p>
                 <p className="text-sm italic text-foreground/80">"{data.message}"</p>
               </div>
             )}
@@ -110,14 +112,14 @@ export function ClientRequestPreviewDialog({ requestId, onOpenChange, onAccept, 
             {data.status === 'pending' ? (
               <div className="flex gap-2 justify-end pt-2">
                 <Button variant="outline" size="sm" onClick={onDecline} disabled={busy}>
-                  <X className="h-4 w-4 mr-1" /> Decline
+                  <X className="h-4 w-4 mr-1" /> {t('clientRequestPreviewDialog.decline')}
                 </Button>
                 <Button size="sm" onClick={onAccept} disabled={busy}>
-                  <Check className="h-4 w-4 mr-1" /> Accept
+                  <Check className="h-4 w-4 mr-1" /> {t('clientRequestPreviewDialog.accept')}
                 </Button>
               </div>
             ) : (
-              <p className="text-sm text-muted-foreground capitalize">Status: {data.status}</p>
+              <p className="text-sm text-muted-foreground capitalize">{t('clientRequestPreviewDialog.statusLabel', { status: data.status })}</p>
             )}
           </div>
         )}

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Mail, Link2, Send, X } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -32,15 +33,16 @@ function middleTruncate(email: string, max = 30) {
 }
 
 export function PendingInvitationCard({ invitation, onChanged }: Props) {
+  const { t } = useTranslation('therapist');
   const [busy, setBusy] = useState<'cancel' | 'resend' | null>(null);
   const expired = isPast(new Date(invitation.expires_at));
   const effectiveStatus = invitation.status === 'pending' && expired ? 'expired' : invitation.status;
   const statusLabel: Record<string, string> = {
-    pending: 'Awaiting response',
-    accepted: 'Accepted',
-    declined: 'Declined',
-    expired: 'Expired',
-    cancelled: 'Cancelled',
+    pending: t('pendingInvitationCard.statusPending'),
+    accepted: t('pendingInvitationCard.statusAccepted'),
+    declined: t('pendingInvitationCard.statusDeclined'),
+    expired: t('pendingInvitationCard.statusExpired'),
+    cancelled: t('pendingInvitationCard.statusCancelled'),
   };
 
   const inviteUrl = invitation.token ? `https://theralinkapp.me/invite/${invitation.token}` : null;
@@ -53,10 +55,10 @@ export function PendingInvitationCard({ invitation, onChanged }: Props) {
         .update({ status: 'cancelled', responded_at: new Date().toISOString() })
         .eq('id', invitation.id);
       if (error) throw error;
-      toast.success('Invitation cancelled');
+      toast.success(t('pendingInvitationCard.cancelledToast'));
       onChanged?.();
     } catch (e: any) {
-      toast.error(e?.message || 'Could not cancel invitation');
+      toast.error(e?.message || t('pendingInvitationCard.cancelError'));
     } finally {
       setBusy(null);
     }
@@ -66,9 +68,9 @@ export function PendingInvitationCard({ invitation, onChanged }: Props) {
     if (!inviteUrl) return;
     try {
       await navigator.clipboard.writeText(inviteUrl);
-      toast.success('Invite link copied');
+      toast.success(t('pendingInvitationCard.linkCopied'));
     } catch {
-      toast.error('Could not copy the link');
+      toast.error(t('pendingInvitationCard.copyError'));
     }
   };
 
@@ -86,16 +88,16 @@ export function PendingInvitationCard({ invitation, onChanged }: Props) {
         headers: token ? { Authorization: `Bearer ${token}` } : undefined,
       });
       if (error) throw error;
-      toast.success('Invitation resent');
+      toast.success(t('pendingInvitationCard.resentToast'));
       onChanged?.();
     } catch (e: any) {
       const msg = String(e?.message || '');
       if (/email_send_failed|502|non-2xx/i.test(msg)) {
-        toast.error('Invitation created, but the email could not be sent', {
-          description: inviteUrl ? 'Copy the invite link and share it directly.' : undefined,
+        toast.error(t('pendingInvitationCard.emailFailedTitle'), {
+          description: inviteUrl ? t('pendingInvitationCard.emailFailedDesc') : undefined,
         });
       } else {
-        toast.error(msg || 'Could not resend invitation');
+        toast.error(msg || t('pendingInvitationCard.resendError'));
       }
       onChanged?.();
     } finally {
@@ -126,20 +128,22 @@ export function PendingInvitationCard({ invitation, onChanged }: Props) {
         </div>
 
         <p className="text-xs text-muted-foreground">
-          Sent {format(new Date(invitation.created_at), 'd MMM')}
-          {expired ? ' · expired' : ` · expires ${format(new Date(invitation.expires_at), 'd MMM')}`}
+          {t('pendingInvitationCard.sentOn', { date: format(new Date(invitation.created_at), 'd MMM') })}
+          {expired
+            ? t('pendingInvitationCard.expiredSuffix')
+            : t('pendingInvitationCard.expiresSuffix', { date: format(new Date(invitation.expires_at), 'd MMM') })}
         </p>
 
         {invitation.status === 'pending' && (
           <div className="flex flex-wrap items-center gap-1">
             <Button size="sm" variant="ghost" className="h-8 px-2 text-xs" disabled={busy !== null} onClick={handleResend}>
               <Send className="h-3.5 w-3.5 mr-1.5" />
-              {busy === 'resend' ? 'Sending…' : 'Resend'}
+              {busy === 'resend' ? t('pendingInvitationCard.sending') : t('pendingInvitationCard.resend')}
             </Button>
             {inviteUrl && (
               <Button size="sm" variant="ghost" className="h-8 px-2 text-xs" onClick={handleCopy}>
                 <Link2 className="h-3.5 w-3.5 mr-1.5" />
-                Copy link
+                {t('pendingInvitationCard.copyLink')}
               </Button>
             )}
             <Button
@@ -150,7 +154,7 @@ export function PendingInvitationCard({ invitation, onChanged }: Props) {
               onClick={handleCancel}
             >
               <X className="h-3.5 w-3.5 mr-1.5" />
-              Cancel
+              {t('pendingInvitationCard.cancel')}
             </Button>
           </div>
         )}

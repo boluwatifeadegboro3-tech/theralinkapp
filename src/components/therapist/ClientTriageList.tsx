@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AlertTriangle, MessageCircle } from 'lucide-react';
 import { differenceInDays } from 'date-fns';
 import { formatDistanceToNow } from '@/lib/dateFormat';
@@ -21,13 +22,14 @@ interface ClientTriageListProps {
 }
 
 export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTriageListProps) {
+  const { t } = useTranslation('therapist');
   const triageItems = useMemo(() => {
     const items: TriageItem[] = [];
 
     const getLastActivity = (client: Client) =>
       client.lastCheckIn
         ? formatDistanceToNow(new Date(client.lastCheckIn.created_at), { addSuffix: true })
-        : 'Never';
+        : t('clientTriageList.lastActivityNever');
 
     for (const client of clients) {
       // External clients (no platform account) cannot check in — never surface
@@ -40,35 +42,35 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
       const daysConnected = connectedAt ? differenceInDays(new Date(), connectedAt) : 999;
 
       if (client.hasRiskFlag) {
-        items.push({ client, reason: 'High distress check in', lastActivity: getLastActivity(client), severity: 'critical', statusTag: 'At Risk', statusColor: 'bg-destructive/10 text-destructive' });
+        items.push({ client, reason: t('clientTriageList.reasonRiskFlag'), lastActivity: getLastActivity(client), severity: 'critical', statusTag: t('clientTriageList.statusAtRisk'), statusColor: 'bg-destructive/10 text-destructive' });
         continue;
       }
 
       if (daysConnected < 7) continue;
 
       if (client.moodTrend === 'down') {
-        items.push({ client, reason: 'Mood dropped this week', lastActivity: getLastActivity(client), severity: 'warning', statusTag: 'Low', statusColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400' });
+        items.push({ client, reason: t('clientTriageList.reasonMoodDropped'), lastActivity: getLastActivity(client), severity: 'warning', statusTag: t('clientTriageList.statusLow'), statusColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400' });
         continue;
       }
 
       if (client.lastCheckIn) {
         const daysSince = differenceInDays(new Date(), new Date(client.lastCheckIn.created_at));
         if (daysSince >= 7) {
-          items.push({ client, reason: `No activity ${daysSince} days`, lastActivity: getLastActivity(client), severity: 'warning', statusTag: 'Inactive', statusColor: 'bg-muted text-muted-foreground' });
+          items.push({ client, reason: t('clientTriageList.reasonNoActivity', { days: daysSince }), lastActivity: getLastActivity(client), severity: 'warning', statusTag: t('clientTriageList.statusInactive'), statusColor: 'bg-muted text-muted-foreground' });
           continue;
         }
       } else {
-        items.push({ client, reason: 'Never checked in', lastActivity: 'Never', severity: 'warning', statusTag: 'Inactive', statusColor: 'bg-muted text-muted-foreground' });
+        items.push({ client, reason: t('clientTriageList.reasonNeverCheckedIn'), lastActivity: t('clientTriageList.lastActivityNever'), severity: 'warning', statusTag: t('clientTriageList.statusInactive'), statusColor: 'bg-muted text-muted-foreground' });
         continue;
       }
 
       if (client.engagementLevel === 'low') {
-        items.push({ client, reason: 'Low engagement', lastActivity: getLastActivity(client), severity: 'warning', statusTag: 'Low', statusColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400' });
+        items.push({ client, reason: t('clientTriageList.reasonLowEngagement'), lastActivity: getLastActivity(client), severity: 'warning', statusTag: t('clientTriageList.statusLow'), statusColor: 'bg-amber-500/10 text-amber-600 dark:text-amber-400' });
       }
     }
 
     return items.sort((a, b) => (a.severity === 'critical' ? -1 : 1) - (b.severity === 'critical' ? -1 : 1));
-  }, [clients]);
+  }, [clients, t]);
 
   if (triageItems.length === 0) return null;
 
@@ -79,16 +81,16 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
       <div className="flex items-center justify-between mb-3">
         <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
           <AlertTriangle className="h-4 w-4 text-destructive" />
-          Requiring Attention
+          {t('clientTriageList.heading')}
         </h2>
         {triageItems.length > 5 && (
-          <span className="text-xs text-muted-foreground">+{triageItems.length - 5} more</span>
+          <span className="text-xs text-muted-foreground">{t('clientTriageList.moreCount', { count: triageItems.length - 5 })}</span>
         )}
       </div>
 
       <div className="rounded-2xl border bg-card divide-y">
         {displayed.map((item) => {
-          const name = item.client.profile.nickname || 'Client';
+          const name = item.client.profile.nickname || t('clientTriageList.clientFallback');
           const initials = name.slice(0, 2).toUpperCase();
 
           return (
@@ -109,7 +111,7 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
                     {item.statusTag}
                   </span>
                 </div>
-                <p className="text-xs text-muted-foreground mt-0.5">{item.reason} · Last activity {item.lastActivity}</p>
+                <p className="text-xs text-muted-foreground mt-0.5">{t('clientTriageList.lastActivityLine', { reason: item.reason, time: item.lastActivity })}</p>
               </div>
 
               <div className="flex items-center gap-1 shrink-0" onClick={e => e.stopPropagation()}>
@@ -129,7 +131,7 @@ export function ClientTriageList({ clients, onSelectClient, onChat }: ClientTria
                   className="text-xs h-7 rounded-full"
                   onClick={() => onSelectClient(item.client)}
                 >
-                  View
+                  {t('clientTriageList.view')}
                 </Button>
               </div>
             </div>
