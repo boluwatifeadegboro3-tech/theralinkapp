@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Play, Pause, X, Check } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
 
 interface GuidedPracticeTimerProps {
   onComplete: () => void;
@@ -11,16 +12,7 @@ interface GuidedPracticeTimerProps {
   duration?: number; // in seconds, default 120
 }
 
-const GUIDANCE_MESSAGES = [
-  { time: 0, message: "Find a comfortable position. Let your shoulders drop." },
-  { time: 15, message: "Begin to notice your breathing. No need to change it." },
-  { time: 30, message: "With each exhale, let go a little more." },
-  { time: 45, message: "You're doing great. Just be here." },
-  { time: 60, message: "Halfway there. Notice how your body feels now." },
-  { time: 75, message: "Let any thoughts pass like clouds." },
-  { time: 90, message: "Returning your attention to this moment." },
-  { time: 105, message: "Almost there. You stayed with it." },
-];
+const GUIDANCE_TIMES = [0, 15, 30, 45, 60, 75, 90, 105] as const;
 
 const MILESTONES = [30, 60, 90, 120];
 
@@ -30,9 +22,10 @@ export function GuidedPracticeTimer({
   exerciseText,
   duration = 120 
 }: GuidedPracticeTimerProps) {
+  const { t } = useTranslation(['tracks', 'common']);
   const [timeLeft, setTimeLeft] = useState(duration);
   const [isRunning, setIsRunning] = useState(true);
-  const [currentMessage, setCurrentMessage] = useState(GUIDANCE_MESSAGES[0].message);
+  const [currentMessageTime, setCurrentMessageTime] = useState<typeof GUIDANCE_TIMES[number]>(GUIDANCE_TIMES[0]);
   const [breathPhase, setBreathPhase] = useState<'inhale' | 'hold' | 'exhale'>('inhale');
   const [showCompletionPrompt, setShowCompletionPrompt] = useState(false);
 
@@ -58,12 +51,14 @@ export function GuidedPracticeTimer({
 
   // Update guidance message based on elapsed time
   useEffect(() => {
-    const applicableMessages = GUIDANCE_MESSAGES.filter(m => m.time <= elapsed);
-    if (applicableMessages.length > 0) {
-      const latestMessage = applicableMessages[applicableMessages.length - 1];
-      setCurrentMessage(latestMessage.message);
+    const applicableTimes = GUIDANCE_TIMES.filter(time => time <= elapsed);
+    if (applicableTimes.length > 0) {
+      const latestTime = applicableTimes[applicableTimes.length - 1];
+      setCurrentMessageTime(latestTime);
     }
   }, [elapsed]);
+
+  const currentMessage = t(`guidedPracticeTimer.guidance.t${currentMessageTime}`);
 
   // Breathing animation cycle (4s inhale, 2s hold, 4s exhale)
   useEffect(() => {
@@ -104,14 +99,14 @@ export function GuidedPracticeTimer({
           </motion.div>
           
           <div className="space-y-2">
-            <h3 className="text-xl font-semibold text-foreground">Practice Complete</h3>
+            <h3 className="text-xl font-semibold text-foreground">{t('guidedPracticeTimer.practiceComplete')}</h3>
             <p className="text-muted-foreground">
-              You stayed present for {Math.floor(duration / 60)} minutes. That takes strength.
+              {t('guidedPracticeTimer.stayedPresent', { minutes: Math.floor(duration / 60) })}
             </p>
           </div>
 
           <Button onClick={handleComplete} className="w-full max-w-xs">
-            Continue
+            {t('common:actions.continue')}
           </Button>
         </CardContent>
       </Card>
@@ -176,9 +171,9 @@ export function GuidedPracticeTimer({
               {formatTime(timeLeft)}
             </span>
             <span className="text-xs text-muted-foreground capitalize mt-1">
-              {breathPhase === 'inhale' ? 'Breathe in...' : 
-               breathPhase === 'hold' ? 'Hold...' : 
-               'Breathe out...'}
+              {breathPhase === 'inhale' ? t('guidedPracticeTimer.breatheIn') :
+               breathPhase === 'hold' ? t('guidedPracticeTimer.hold') :
+               t('guidedPracticeTimer.breatheOut')}
             </span>
           </div>
         </div>
@@ -235,7 +230,7 @@ export function GuidedPracticeTimer({
         </div>
         
         <p className="text-xs text-muted-foreground text-center">
-          No pressure. Close anytime.
+          {t('guidedPracticeTimer.noPressure')}
         </p>
       </CardContent>
     </Card>

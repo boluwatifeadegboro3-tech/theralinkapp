@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { NeedFinder, type FinderItem } from '@/components/toolkit/NeedFinder';
+import { useTranslation } from 'react-i18next';
 
 type TrackLike = { id: string; name: string; description?: string | null };
 
@@ -8,6 +9,7 @@ type TrackLike = { id: string; name: string; description?: string | null };
  * going through and gets back the one or two programmes that fit.
  */
 export function TrackFinder({ tracks, onSelect }: { tracks: TrackLike[]; onSelect: (trackId: string) => void }) {
+  const { t } = useTranslation('tracks');
   const items = useMemo<FinderItem[]>(
     () =>
       tracks.map((track) => ({
@@ -22,11 +24,11 @@ export function TrackFinder({ tracks, onSelect }: { tracks: TrackLike[]; onSelec
   return (
     <div className="mb-6">
       <NeedFinder
-        heading="Tell us what you're going through right now"
-        placeholder="For example: I keep waking up dreading work"
+        heading={t('trackFinder.heading')}
+        placeholder={t('trackFinder.placeholder')}
         items={items}
-        emptyText="Nothing matched those words yet. Try naming the feeling, like anxious, grieving or burnt out."
-        openLabel="Open this track"
+        emptyText={t('trackFinder.emptyText')}
+        openLabel={t('trackFinder.openLabel')}
         onOpen={(item) => onSelect(item.id)}
       />
     </div>

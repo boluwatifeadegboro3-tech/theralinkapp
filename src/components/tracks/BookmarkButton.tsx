@@ -5,6 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 interface BookmarkButtonProps {
   moduleId: string;
@@ -24,6 +25,7 @@ export function BookmarkButton({
   const [isLoading, setIsLoading] = useState(false);
   const { user } = useAuth();
   const { toast } = useToast();
+  const { t } = useTranslation(['tracks', 'common']);
 
   const handleToggle = async () => {
     if (!user || isLoading) return;
@@ -41,7 +43,7 @@ export function BookmarkButton({
         
         onToggle(false);
         toast({
-          description: 'Removed from favorites',
+          description: t('bookmarkButton.removedToast'),
           duration: 2000,
         });
       } else {
@@ -55,14 +57,14 @@ export function BookmarkButton({
         
         onToggle(true);
         toast({
-          description: 'Added to favorites',
+          description: t('bookmarkButton.addedToast'),
           duration: 2000,
         });
       }
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Something went wrong. Please try again.',
+        title: t('bookmarkButton.errorTitle'),
+        description: t('bookmarkButton.errorDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -86,7 +88,7 @@ export function BookmarkButton({
         ) : (
           <Bookmark className="h-4 w-4" />
         )}
-        <span>{isBookmarked ? 'Saved' : 'Save'}</span>
+        <span>{isBookmarked ? t('bookmarkButton.saved') : t('common:actions.save')}</span>
       </Button>
     );
   }
@@ -101,7 +103,7 @@ export function BookmarkButton({
         isBookmarked && 'text-primary',
         className
       )}
-      aria-label={isBookmarked ? 'Remove from favorites' : 'Add to favorites'}
+      aria-label={isBookmarked ? t('bookmarkButton.ariaRemove') : t('bookmarkButton.ariaAdd')}
     >
       {isLoading ? (
         <Loader2 className="h-5 w-5 animate-spin" />

@@ -3,6 +3,7 @@ import { BookOpen, Brain, Users, HeartHandshake, Heart, ChevronRight, Lock } fro
 import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card';
 import { TrackProgressBar } from './TrackProgressBar';
 import type { Track } from './types';
+import { useTranslation } from 'react-i18next';
 
 const iconMap: Record<string, any> = {
   heart: Heart,
@@ -27,6 +28,7 @@ export const TrackListView = memo(function TrackListView({
   hasRiskFlag,
   onSelectTrack,
 }: TrackListViewProps) {
+  const { t } = useTranslation('tracks');
   return (
     <div className="grid gap-4">
       {tracks.map((track, index) => {
@@ -60,7 +62,7 @@ export const TrackListView = memo(function TrackListView({
                   </div>
                 </div>
                 <div className="flex items-center gap-2 text-muted-foreground">
-                  <span className="text-sm hidden sm:inline">{moduleCount} modules</span>
+                  <span className="text-sm hidden sm:inline">{t('list.modules', { count: moduleCount })}</span>
                   <ChevronRight className="h-5 w-5" />
                 </div>
               </div>

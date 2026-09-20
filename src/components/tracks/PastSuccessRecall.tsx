@@ -1,11 +1,13 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Lightbulb } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface PastSuccessRecallProps {
   actions: string[];
 }
 
 export function PastSuccessRecall({ actions }: PastSuccessRecallProps) {
+  const { t } = useTranslation('tracks');
   if (actions.length === 0) return null;
 
   return (
@@ -14,7 +16,7 @@ export function PastSuccessRecall({ actions }: PastSuccessRecallProps) {
         <Lightbulb className="h-5 w-5 text-amber-500 shrink-0 mt-0.5" />
         <div>
           <p className="text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
-            When this was hard before, this helped
+            {t('pastSuccessRecall.helpedBefore')}
           </p>
           <ul className="space-y-1">
             {actions.slice(0, 2).map((action, index) => (
