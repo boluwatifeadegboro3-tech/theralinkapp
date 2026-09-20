@@ -745,14 +745,14 @@ export default function CheckInFlow() {
             >
               {phase === 'chat' && lifeContext.length === 0 && !focusGateDismissed && (
                 <div className="space-y-6 text-center">
-                  <p className="eyebrow" style={{ color: FOREST }}>Before we begin</p>
+                  <p className="eyebrow" style={{ color: FOREST }}>{t('checkInFlow.gate.eyebrow')}</p>
                   <h1 className="italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 25, lineHeight: 1.35 }}>
-                    What would you like Thera to understand about you right now?
+                    {t('checkInFlow.gate.heading')}
                   </h1>
-                  <p className="text-[14px]" style={{ color: INK_SOFT }}>Choose the areas you are working on, or start with what is on your mind today.</p>
+                  <p className="text-[14px]" style={{ color: INK_SOFT }}>{t('checkInFlow.gate.subtitle')}</p>
                   <div className="space-y-2">
-                    <button type="button" onClick={() => navigate('/profile/focus-areas?returnTo=/check-in?focus=updated')} className="w-full rounded-xl px-4 py-3 text-[14px]" style={{ background: FOREST, color: WHITE }}>Choose focus areas</button>
-                    <button type="button" onClick={() => setFocusGateDismissed(true)} className="w-full rounded-xl px-4 py-3 text-[14px]" style={{ border: `1px solid ${FOREST}`, color: FOREST }}>Write what is on my mind</button>
+                    <button type="button" onClick={() => navigate('/profile/focus-areas?returnTo=/check-in?focus=updated')} className="w-full rounded-xl px-4 py-3 text-[14px]" style={{ background: FOREST, color: WHITE }}>{t('checkInFlow.gate.chooseFocusAreas')}</button>
+                    <button type="button" onClick={() => setFocusGateDismissed(true)} className="w-full rounded-xl px-4 py-3 text-[14px]" style={{ border: `1px solid ${FOREST}`, color: FOREST }}>{t('checkInFlow.gate.writeWhatsOnMind')}</button>
                   </div>
                 </div>
               )}
@@ -773,7 +773,7 @@ export default function CheckInFlow() {
 
               {phase === 'closing' && (
                 <div className="space-y-6 text-center">
-                  <p className="eyebrow" style={{ color: FOREST }}>I hear you</p>
+                  <p className="eyebrow" style={{ color: FOREST }}>{t('checkInFlow.closing.eyebrow')}</p>
                   <p
                     className="italic px-2"
                     style={{
@@ -785,21 +785,21 @@ export default function CheckInFlow() {
                       margin: '0 auto',
                     }}
                   >
-                    {aiSummary || "Thank you for staying with that. I've got what you shared, and I'm keeping all of it."}
+                    {aiSummary || t('checkInFlow.closing.defaultSummary')}
                   </p>
                   {lifeContext.length > 0 && (
                     <div className="text-[13px]" style={{ color: INK_SOFT }}>
                       {!editingCarrying ? (
                         <p>
                           {carryingTag
-                            ? <>This felt mostly about <span style={{ color: FOREST_DEEP, fontWeight: 500 }}>{carryingTag.replace(/[_-]+/g, ' ')}</span>. </>
-                            : <>Not sure which area this belongs to. </>}
+                            ? <>{t('checkInFlow.closing.feltMostlyAbout')} <span style={{ color: FOREST_DEEP, fontWeight: 500 }}>{carryingTag.replace(/[_-]+/g, ' ')}</span>. </>
+                            : <>{t('checkInFlow.closing.notSureWhichArea')} </>}
                           <button
                             type="button"
                             className="underline underline-offset-2"
                             onClick={() => setEditingCarrying(true)}
                           >
-                            {carryingTag ? 'Change' : 'Choose one'}
+                            {carryingTag ? t('checkInFlow.closing.change') : t('checkInFlow.closing.chooseOne')}
                           </button>
                         </p>
                       ) : (
@@ -832,14 +832,14 @@ export default function CheckInFlow() {
                             className="rounded-full border px-3 py-1.5 text-[12px]"
                             style={{ borderColor: 'hsl(var(--border))', color: INK_SOFT }}
                           >
-                            None of these
+                            {t('checkInFlow.closing.noneOfThese')}
                           </button>
                         </div>
                       )}
                     </div>
                   )}
                   <p className="text-[14px]" style={{ color: INK_SOFT }}>
-                    Two quick ones left, then I'll suggest what might help right now.
+                    {t('checkInFlow.closing.twoQuickOnesLeft')}
                   </p>
                   <button
                     type="button"
@@ -847,7 +847,7 @@ export default function CheckInFlow() {
                     className="rounded-full px-6 py-3 text-[14px] font-medium"
                     style={{ background: FOREST, color: WHITE }}
                   >
-                    Continue
+                    {t('checkInFlow.continueButton')}
                   </button>
                 </div>
               )}

@@ -763,7 +763,24 @@
       "transcribing": "transcribing…",
       "recordingCaption": "recording… tap the square when you are done"
     },
-    "continueButton": "Continue"
+    "continueButton": "Continue",
+    "gate": {
+      "eyebrow": "Before we begin",
+      "heading": "What would you like Thera to understand about you right now?",
+      "subtitle": "Choose the areas you are working on, or start with what is on your mind today.",
+      "chooseFocusAreas": "Choose focus areas",
+      "writeWhatsOnMind": "Write what is on my mind"
+    },
+    "closing": {
+      "eyebrow": "I hear you",
+      "defaultSummary": "Thank you for staying with that. I've got what you shared, and I'm keeping all of it.",
+      "feltMostlyAbout": "This felt mostly about",
+      "notSureWhichArea": "Not sure which area this belongs to.",
+      "change": "Change",
+      "chooseOne": "Choose one",
+      "noneOfThese": "None of these",
+      "twoQuickOnesLeft": "Two quick ones left, then I'll suggest what might help right now."
+    }
   },
   "progress": {
     "header": "Your Wellbeing",
@@ -1382,5 +1399,237 @@
       "earlierFocuses": "Earlier focuses",
       "earlierFocusMeta": "{{area}} · {{started}} to {{ended}}"
     }
+  },
+  "focusStepsPage": {
+    "back": "Back",
+    "title": "Today's steps",
+    "subtitle": "Everything on your plan today, grouped under what it's for.",
+    "whatYouToldUs": "What you told us",
+    "changeFocusAreas": "Change focus areas",
+    "loading": "Loading your steps…",
+    "noSteps": "No steps yet for today.",
+    "done": "Done",
+    "open": "Open",
+    "completed": "Completed",
+    "steadySteps": "Steady steps"
+  },
+  "activityPage": {
+    "title": "Activity & Streak",
+    "back": "Back",
+    "dayStreak": "day streak",
+    "milestone": "{{milestone}} milestone",
+    "filters": {
+      "all": "All",
+      "checkIn": "Check-ins",
+      "reflection": "Reflections",
+      "skill": "Skills",
+      "spiral": "Spirals",
+      "module": "Modules",
+      "thoughtChallenge": "Challenges"
+    },
+    "dateRanges": {
+      "7d": "7d",
+      "30d": "30d",
+      "90d": "90d",
+      "all": "All"
+    },
+    "noActivities": "No activities found for this period.",
+    "moodStress": "Mood {{mood}}/10",
+    "stressLabel": "Stress {{stress}}/10",
+    "stabilised": "✅ Stabilised",
+    "inProgress": "🔄 In progress"
+  },
+  "growthPage": {
+    "title": "A clearer view of how you have been",
+    "eyebrow": "Your mental wellbeing",
+    "intro": "Built from what you save, what you try, and what you say helped. Never compared with anyone else.",
+    "ranges": {
+      "7d": "7 days",
+      "30d": "30 days",
+      "90d": "90 days",
+      "1y": "1 year"
+    },
+    "rhythmLabels": {
+      "steady": "good day",
+      "mixed": "mixed day",
+      "hard": "harder day",
+      "activity": "saved activity",
+      "empty": "nothing saved"
+    },
+    "rhythmAriaLabel": "Your saved wellbeing rhythm, from {{start}} to today",
+    "legend": {
+      "goodDay": "Good day",
+      "mixedDay": "Mixed day",
+      "hardDay": "Hard day",
+      "savedNoMood": "Saved, no mood logged",
+      "worthNoticing": "Worth noticing",
+      "recurring": "Recurring",
+      "earlyWatching": "Early — still watching"
+    },
+    "lastPeriod": "Last {{range}}",
+    "savedEntries": "{{count}} saved entries in this period",
+    "savedEntry": "{{count}} saved entry in this period",
+    "mentionedOn": "Mentioned on",
+    "timesCount": "{{count}} times",
+    "sections": {
+      "changesTitle": "What's changing",
+      "changesSubtitle": "This period compared only with your own previous period.",
+      "patternsTitle": "Patterns",
+      "patternsSubtitle": "What keeps coming up when you check in — including what tends to come right before a harder day.",
+      "helpsTitle": "What helps",
+      "helpsSubtitle": "Only what your own feedback backs up — never a generic suggestion."
+    },
+    "changeStatus": {
+      "flat": "Holding steady",
+      "good": "Moving gently",
+      "worth": "Worth noticing"
+    },
+    "learning": {
+      "changes": "A few more check-ins with mood, sleep, stress or energy will make changes visible here.",
+      "patterns": "Recurring themes will appear after the same thing shows up more than once.",
+      "helps": "Complete an action and say how it felt. Theralink will only call something helpful when your feedback supports it."
+    },
+    "doItNow": "Do it now"
+  },
+  "historyPage": {
+    "eyebrow": "History",
+    "title": "A quiet record of what you noticed.",
+    "back": "Back",
+    "filterAria": "Filter entries",
+    "filters": {
+      "all": "All",
+      "checkins": "Check-ins",
+      "journal": "Journal",
+      "ritual": "Evening ritual"
+    },
+    "gathering": "Gathering your check-ins…",
+    "emptyState": "Your story starts with a single check-in. Take a moment when you're ready.",
+    "loadingMore": "Loading…",
+    "viewAllEntries": "View all entries",
+    "today": "TODAY",
+    "yesterday": "YESTERDAY"
+  },
+  "insightReflectionPage": {
+    "defaultTitle": "A reflection",
+    "defaultWhy": "This reflection was opened from a Theralink observation.",
+    "defaultQuestions": [
+      "What is coming up for you as you read this?",
+      "When did you first notice this pattern in yourself?",
+      "What would feel supportive to try next?"
+    ],
+    "emotional": {
+      "title": "What this is weighing",
+      "why": "Theralink noticed this theme returning across recent check-ins. Sitting with it for a moment can help name what is underneath.",
+      "q1": "When you read \"{{body}}\" — what does your body do first?",
+      "q2": "What has been feeding this in your day-to-day life lately?",
+      "q3": "If a close friend told you the same thing, what would you want them to hear?"
+    },
+    "moment": {
+      "title": "Being with this moment",
+      "why": "This came from a recent moment you moved through. Reflecting can turn a passing feeling into insight.",
+      "q1": "What was happening around you when this feeling was strongest?",
+      "q2": "What did you do that helped — even a little?",
+      "q3": "What might you want to try differently next time it shows up?"
+    },
+    "positive": {
+      "title": "Noticing what is working",
+      "why": "Theralink flagged an actual shift in your entries. Naming a positive change makes it easier to keep.",
+      "q1": "\"{{body}}\" — what do you think has been contributing to that?",
+      "q2": "What has been different in your routine, sleep or relationships lately?",
+      "q3": "What is one small thing you want to protect going forward?"
+    },
+    "consistency": {
+      "title": "Your rhythm",
+      "why": "You have been showing up more consistently. That kind of quiet steadiness is worth marking.",
+      "q1": "What has made checking in easier this week?",
+      "q2": "How does it feel in your body when you do it regularly versus when you skip?",
+      "q3": "What would make it easy to keep going next week?"
+    },
+    "journaling": {
+      "title": "What comes next",
+      "why": "Theralink noticed something worth putting into words. Writing about it, even briefly, helps consolidate the shift.",
+      "q1": "\"{{body}}\" — what makes that true for you right now?",
+      "q2": "What have you been telling yourself about it?",
+      "q3": "What is one honest sentence you would want future you to read?"
+    },
+    "back": "Back",
+    "noticedLabel": "I've noticed something",
+    "defaultObservation": "This reflection is here to help you sit with a recent Theralink observation.",
+    "whyThisWasNoticed": "Why this was noticed. ",
+    "answerPlaceholder": "Take your time…",
+    "notNow": "Not now",
+    "saving": "Saving",
+    "saveReflection": "Save reflection",
+    "couldNotSave": "Couldn't save",
+    "pleaseTryAgain": "Please try again.",
+    "success": {
+      "title": "Reflection saved",
+      "timeline": "Added to your <strong>Between-Session Timeline</strong>.",
+      "thera": "Thera will use this to better understand your patterns.",
+      "progress": "Visible in your <strong>Progress</strong> and Reflections history.",
+      "therapist": "Your therapist will see this in your weekly summary.",
+      "viewTimeline": "View Timeline",
+      "continueHome": "Continue home"
+    }
+  },
+  "eveningRitualPage": {
+    "steps": {
+      "arrived": {
+        "eyebrow": "Step 1 of 3 · about a minute",
+        "title": "What landed today?",
+        "helper": "One thing. small or big. that you're carrying out of today.",
+        "placeholder": "A meeting that drained me. A laugh I needed. Something a friend said…"
+      },
+      "soft": {
+        "eyebrow": "Step 2 of 3",
+        "title": "Where can you be a little softer with yourself tonight?",
+        "helper": "Not a fix. Just a small kindness.",
+        "placeholder": "Skip the dishes. Phone in another room. Earlier bed."
+      },
+      "tomorrow": {
+        "eyebrow": "Step 3 of 3",
+        "title": "What's the smallest next thing tomorrow?",
+        "helper": "One sentence. Not the whole list.",
+        "placeholder": "Reply to that one email. Drink water before coffee."
+      }
+    },
+    "labels": {
+      "arrived": "What landed",
+      "soft": "Being softer",
+      "tomorrow": "Tomorrow"
+    },
+    "saveFailed": "Could not save tonight's reflection",
+    "saved": "Saved to your history",
+    "back": "Back",
+    "skip": "Skip",
+    "closing": "Closing…",
+    "closeTheDay": "Close the day",
+    "next": "Next",
+    "doneTitle": "That's enough for tonight.",
+    "doneBody": "You closed the day. Sleep when you can."
+  },
+  "focusAreasPage": {
+    "back": "Back",
+    "title": "Focus Areas",
+    "subtitle": "This isn't a diagnosis. It's just so Theralink knows where you're starting from. You can change this anytime.",
+    "loading": "Loading…",
+    "somethingElse": "Something else",
+    "customPlaceholder": "Type your own…",
+    "add": "Add",
+    "remove": "Remove",
+    "notRightNow": "I'd rather not say right now",
+    "done": "Done",
+    "selectedCount": "{{count}} selected",
+    "saving": "Saving…",
+    "savedAutomatically": "Saved automatically",
+    "saveFailed": "Couldn't save",
+    "saveSuccessTitle": "Saved",
+    "saveSuccessDesc": "Theralink will use this to shape what you see."
+  },
+  "dashboardPage": {
+    "spiraling": "Spiraling?",
+    "dailyReflection": "Daily reflection",
+    "rightNow": "Right now",
+    "rightNowSubtitle": "It's okay to just tap."
   }
 }

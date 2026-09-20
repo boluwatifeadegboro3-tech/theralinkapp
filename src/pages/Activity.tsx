@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { Flame, BookOpen, Brain, Wind, CheckCircle, MessageSquare, Lightbulb, Star, Clock, Tag } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -13,31 +15,32 @@ import { Button } from '@/components/ui/button';
 // Index 0 unused; indices 1–10 map to mood_int values
 const MOOD_EMOJI = ['', '😢', '😢', '😟', '😟', '😐', '😐', '🙂', '🙂', '😊', '😊'];
 
-const FILTER_TABS: { value: ActivityType | 'all'; label: string }[] = [
-  { value: 'all', label: 'All' },
-  { value: 'check-in', label: 'Check-ins' },
-  { value: 'reflection', label: 'Reflections' },
-  { value: 'skill', label: 'Skills' },
-  { value: 'spiral', label: 'Spirals' },
-  { value: 'module', label: 'Modules' },
-  { value: 'thought-challenge', label: 'Challenges' },
+const getFilterTabs = (t: TFunction): { value: ActivityType | 'all'; label: string }[] => [
+  { value: 'all', label: t('activityPage.filters.all') },
+  { value: 'check-in', label: t('activityPage.filters.checkIn') },
+  { value: 'reflection', label: t('activityPage.filters.reflection') },
+  { value: 'skill', label: t('activityPage.filters.skill') },
+  { value: 'spiral', label: t('activityPage.filters.spiral') },
+  { value: 'module', label: t('activityPage.filters.module') },
+  { value: 'thought-challenge', label: t('activityPage.filters.thoughtChallenge') },
 ];
 
-const DATE_RANGES: { value: DateRange; label: string }[] = [
-  { value: 7, label: '7d' },
-  { value: 30, label: '30d' },
-  { value: 90, label: '90d' },
-  { value: 'all', label: 'All' },
+const getDateRanges = (t: TFunction): { value: DateRange; label: string }[] => [
+  { value: 7, label: t('activityPage.dateRanges.7d') },
+  { value: 30, label: t('activityPage.dateRanges.30d') },
+  { value: 90, label: t('activityPage.dateRanges.90d') },
+  { value: 'all', label: t('activityPage.dateRanges.all') },
 ];
 
 function CheckInCard({ data }: { data: Record<string, any> }) {
+  const { t } = useTranslation('dashboard');
   return (
     <div className="flex items-center gap-3">
       <span className="text-2xl">{MOOD_EMOJI[data.mood_int] || '😐'}</span>
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-2 text-sm">
-          <span className="font-medium text-foreground">Mood {data.mood_int}/10</span>
-          <span className="text-muted-foreground">• Stress {data.stress_int}/10</span>
+          <span className="font-medium text-foreground">{t('activityPage.moodStress', { mood: data.mood_int })}</span>
+          <span className="text-muted-foreground">• {t('activityPage.stressLabel', { stress: data.stress_int })}</span>
         </div>
         {data.feeling_tags?.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-1">
@@ -86,20 +89,21 @@ function SkillCard({ data }: { data: Record<string, any> }) {
 }
 
 function SpiralCard({ data }: { data: Record<string, any> }) {
+  const { t } = useTranslation('dashboard');
   return (
     <div className="flex items-start gap-3">
       <Brain className="h-5 w-5 text-destructive mt-0.5 shrink-0" />
       <div className="min-w-0">
         {data.trigger_tags?.length > 0 && (
           <div className="flex flex-wrap gap-1 mb-1">
-            {data.trigger_tags.slice(0, 3).map((t: string) => (
-              <Badge key={t} variant="outline" className="text-xs"><Tag className="h-2.5 w-2.5 mr-0.5" />{t}</Badge>
+            {data.trigger_tags.slice(0, 3).map((tag: string) => (
+              <Badge key={tag} variant="outline" className="text-xs"><Tag className="h-2.5 w-2.5 mr-0.5" />{tag}</Badge>
             ))}
           </div>
         )}
         {data.selected_action && <p className="text-sm text-foreground">{data.selected_action}</p>}
         <span className="text-xs text-muted-foreground">
-          {data.state_stabilised ? '✅ Stabilised' : '🔄 In progress'}
+          {data.state_stabilised ? t('activityPage.stabilised') : t('activityPage.inProgress')}
         </span>
       </div>
     </div>
@@ -157,9 +161,12 @@ function ActivityCard({ item }: { item: ActivityItem }) {
 
 export default function Activity() {
   usePageMeta(PAGE_META.activity);
+  const { t } = useTranslation('dashboard');
   const [filter, setFilter] = useState<ActivityType | 'all'>('all');
   const [dateRange, setDateRange] = useState<DateRange>(30);
   const { grouped, streak, milestone, loading } = useActivityFeed(dateRange, filter);
+  const filterTabs = getFilterTabs(t);
+  const dateRanges = getDateRanges(t);
 
   return (
     <div className="min-h-screen bg-background">
@@ -167,7 +174,7 @@ export default function Activity() {
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
           <SmartBackButton label="" size="icon" ariaLabel="Back" className="shrink-0" />
-          <h1 className="text-xl font-bold text-foreground">Activity & Streak</h1>
+          <h1 className="text-xl font-bold text-foreground">{t('activityPage.title')}</h1>
         </div>
 
         {/* Streak display */}
@@ -178,17 +185,17 @@ export default function Activity() {
           <div>
             <div className="flex items-baseline gap-2">
               <span className="text-3xl font-bold text-foreground">{streak}</span>
-              <span className="text-sm text-muted-foreground">day streak</span>
+              <span className="text-sm text-muted-foreground">{t('activityPage.dayStreak')}</span>
             </div>
             {milestone && (
-              <Badge variant="secondary" className="mt-1">🏅 {milestone} milestone</Badge>
+              <Badge variant="secondary" className="mt-1">🏅 {t('activityPage.milestone', { milestone })}</Badge>
             )}
           </div>
         </div>
 
         {/* Date range selector */}
         <div className="flex items-center gap-2 mb-4">
-          {DATE_RANGES.map(r => (
+          {dateRanges.map(r => (
             <Button
               key={r.value}
               variant={dateRange === r.value ? 'default' : 'outline'}
@@ -204,7 +211,7 @@ export default function Activity() {
         {/* Filter tabs */}
         <Tabs value={filter} onValueChange={(v) => setFilter(v as ActivityType | 'all')} className="mb-6">
           <TabsList className="w-full flex-wrap h-auto gap-1 bg-transparent p-0">
-            {FILTER_TABS.map(tab => (
+            {filterTabs.map(tab => (
               <TabsTrigger key={tab.value} value={tab.value} className="text-xs data-[state=active]:bg-primary data-[state=active]:text-primary-foreground">
                 {tab.label}
               </TabsTrigger>
@@ -220,7 +227,7 @@ export default function Activity() {
         ) : Object.keys(grouped).length === 0 ? (
           <div className="text-center py-12 text-muted-foreground">
             <MessageSquare className="h-10 w-10 mx-auto mb-3 opacity-40" />
-            <p className="text-sm">No activities found for this period.</p>
+            <p className="text-sm">{t('activityPage.noActivities')}</p>
           </div>
         ) : (
           <div className="space-y-6">

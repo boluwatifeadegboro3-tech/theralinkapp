@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { CheckCircle2, X, Loader2, Send } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -27,6 +28,7 @@ interface Listing {
 }
 
 export default function AdminModeration() {
+  const { t } = useTranslation('admin');
   const { user, loading } = useAuth();
   const { toast } = useToast();
   const [isAdmin, setIsAdmin] = useState<boolean | null>(null);
@@ -72,7 +74,7 @@ export default function AdminModeration() {
         templateData: { therapistName: l.public_display_name || l.nickname || 'there', publicUrl: 'https://theralinkapp.me/find-support' },
       },
     });
-    toast({ title: 'Approved', description: `${l.public_display_name} is now live.` });
+    toast({ title: t('moderationPage.toasts.approvedTitle'), description: t('moderationPage.toasts.approvedDesc', { name: l.public_display_name }) });
     setBusy(null);
     load();
   };
@@ -89,7 +91,7 @@ export default function AdminModeration() {
         templateData: { therapistName: rejectFor.public_display_name || rejectFor.nickname || 'there', reason: rejectReason.trim(), editUrl: 'https://theralinkapp.me/profile' },
       },
     });
-    toast({ title: 'Rejected', description: 'Therapist has been notified.' });
+    toast({ title: t('moderationPage.toasts.rejectedTitle'), description: t('moderationPage.toasts.rejectedDesc') });
     setRejectFor(null);
     setRejectReason('');
     setBusy(null);
@@ -99,7 +101,7 @@ export default function AdminModeration() {
   const remove = async (l: Listing) => {
     setBusy(l.id);
     await supabase.from('profiles').update({ discoverable_status: 'pending' } as any).eq('id', l.id);
-    toast({ title: 'Removed from public page' });
+    toast({ title: t('moderationPage.toasts.removedTitle') });
     setBusy(null);
     load();
   };
@@ -120,38 +122,42 @@ export default function AdminModeration() {
     });
     setBlastBusy(false);
     if (error) {
-      toast({ title: 'Send failed', description: 'Please try again.', variant: 'destructive' });
+      toast({ title: t('moderationPage.toasts.sendFailedTitle'), description: t('moderationPage.toasts.sendFailedDesc'), variant: 'destructive' });
       return;
     }
     const queued = (data as any)?.queued ?? 0;
-    toast({ title: 'Emails queued', description: `${queued} therapist${queued === 1 ? '' : 's'} will receive the discoverability email.` });
+    toast({
+      title: t('moderationPage.toasts.emailsQueuedTitle'),
+      description: queued === 1
+        ? t('moderationPage.toasts.emailsQueuedDescOne', { count: queued })
+        : t('moderationPage.toasts.emailsQueuedDescMany', { count: queued }),
+    });
     setBlastOpen(false);
   };
 
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
-      <h1 className="text-2xl font-semibold mb-2">Moderation queue</h1>
-      <p className="text-sm text-muted-foreground mb-6"><Badge variant="outline">{pending.length} pending</Badge> · {approved.length} approved & live</p>
+      <h1 className="text-2xl font-semibold mb-2">{t('moderationPage.title')}</h1>
+      <p className="text-sm text-muted-foreground mb-6"><Badge variant="outline">{t('moderationPage.pendingCount', { count: pending.length })}</Badge> · {t('moderationPage.approvedCount', { count: approved.length })}</p>
 
       <Card className="mb-8 border-primary/20 bg-primary/5">
         <CardContent className="p-4 flex items-start gap-4">
           <div className="flex-1 min-w-0">
-            <h3 className="font-semibold text-base">Discoverability blast</h3>
+            <h3 className="font-semibold text-base">{t('moderationPage.blastTitle')}</h3>
             <p className="text-sm text-muted-foreground mt-1">
-              Email every therapist whose public listing is currently off, prompting them
-              to turn it on. Each therapist is emailed at most once.
+              {t('moderationPage.blastDescription')}
             </p>
           </div>
           <Button size="sm" onClick={openBlast}>
-            <Send className="h-4 w-4 mr-1.5" /> Send
+            <Send className="h-4 w-4 mr-1.5" /> {t('moderationPage.send')}
           </Button>
         </CardContent>
       </Card>
 
 
-      <h2 className="text-lg font-semibold mb-3">Pending</h2>
+      <h2 className="text-lg font-semibold mb-3">{t('moderationPage.pending')}</h2>
       <div className="space-y-3 mb-10">
-        {pending.length === 0 && <p className="text-sm text-muted-foreground">No pending listings.</p>}
+        {pending.length === 0 && <p className="text-sm text-muted-foreground">{t('moderationPage.noPendingListings')}</p>}
         {pending.map(l => (
           <Card key={l.id}>
             <CardContent className="p-4">
@@ -164,22 +170,22 @@ export default function AdminModeration() {
                   </div>
                   <p className="text-xs text-muted-foreground">{l.public_modality} · {l.public_region} · {(l.public_languages || []).join(', ')}</p>
                   <p className="text-sm">{l.public_bio}</p>
-                  <p className="text-xs"><strong>Accreditation:</strong> {l.accreditation_body}. {l.accreditation_number}</p>
-                  {l.discoverable_submitted_at && <p className="text-[11px] text-muted-foreground">Submitted {new Date(l.discoverable_submitted_at).toLocaleString()}</p>}
+                  <p className="text-xs"><strong>{t('moderationPage.accreditation')}:</strong> {l.accreditation_body}. {l.accreditation_number}</p>
+                  {l.discoverable_submitted_at && <p className="text-[11px] text-muted-foreground">{t('moderationPage.submitted', { date: new Date(l.discoverable_submitted_at).toLocaleString() })}</p>}
                 </div>
               </div>
               <div className="flex gap-2 mt-3">
-                <Button size="sm" onClick={() => approve(l)} disabled={busy === l.id}><CheckCircle2 className="h-4 w-4 mr-1" /> Approve</Button>
-                <Button size="sm" variant="outline" onClick={() => setRejectFor(l)} disabled={busy === l.id}><X className="h-4 w-4 mr-1" /> Reject</Button>
+                <Button size="sm" onClick={() => approve(l)} disabled={busy === l.id}><CheckCircle2 className="h-4 w-4 mr-1" /> {t('moderationPage.approve')}</Button>
+                <Button size="sm" variant="outline" onClick={() => setRejectFor(l)} disabled={busy === l.id}><X className="h-4 w-4 mr-1" /> {t('moderationPage.reject')}</Button>
               </div>
             </CardContent>
           </Card>
         ))}
       </div>
 
-      <h2 className="text-lg font-semibold mb-3">Approved & live</h2>
+      <h2 className="text-lg font-semibold mb-3">{t('moderationPage.approvedAndLive')}</h2>
       <div className="space-y-3">
-        {approved.length === 0 && <p className="text-sm text-muted-foreground">No approved listings yet.</p>}
+        {approved.length === 0 && <p className="text-sm text-muted-foreground">{t('moderationPage.noApprovedListings')}</p>}
         {approved.map(l => (
           <Card key={l.id}>
             <CardContent className="p-4 flex items-center gap-3">
@@ -188,7 +194,7 @@ export default function AdminModeration() {
                 <p className="font-medium">{l.public_display_name || l.nickname}</p>
                 <p className="text-xs text-muted-foreground">{l.public_modality} · {l.public_region}</p>
               </div>
-              <Button size="sm" variant="outline" onClick={() => remove(l)} disabled={busy === l.id}>Remove from public page</Button>
+              <Button size="sm" variant="outline" onClick={() => remove(l)} disabled={busy === l.id}>{t('moderationPage.removeFromPublicPage')}</Button>
             </CardContent>
           </Card>
         ))}
@@ -196,11 +202,11 @@ export default function AdminModeration() {
 
       <Dialog open={!!rejectFor} onOpenChange={(o) => !o && setRejectFor(null)}>
         <DialogContent>
-          <DialogHeader><DialogTitle>Tell {rejectFor?.public_display_name} why</DialogTitle></DialogHeader>
-          <Textarea value={rejectReason} onChange={e => setRejectReason(e.target.value)} rows={4} placeholder="A clear, kind reason. They'll see this in their email." maxLength={500} />
+          <DialogHeader><DialogTitle>{t('moderationPage.tellWhy', { name: rejectFor?.public_display_name })}</DialogTitle></DialogHeader>
+          <Textarea value={rejectReason} onChange={e => setRejectReason(e.target.value)} rows={4} placeholder={t('moderationPage.reasonPlaceholder')} maxLength={500} />
           <div className="flex gap-2 justify-end">
-            <Button variant="ghost" onClick={() => setRejectFor(null)}>Cancel</Button>
-            <Button onClick={reject} disabled={!rejectReason.trim() || busy === rejectFor?.id}>Send & reject</Button>
+            <Button variant="ghost" onClick={() => setRejectFor(null)}>{t('moderationPage.cancel')}</Button>
+            <Button onClick={reject} disabled={!rejectReason.trim() || busy === rejectFor?.id}>{t('moderationPage.sendAndReject')}</Button>
           </div>
         </DialogContent>
       </Dialog>
@@ -208,17 +214,19 @@ export default function AdminModeration() {
       <Dialog open={blastOpen} onOpenChange={(o) => !blastBusy && setBlastOpen(o)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Send discoverability emails?</DialogTitle>
+            <DialogTitle>{t('moderationPage.sendEmailsConfirm')}</DialogTitle>
             <DialogDescription>
               {blastEligible === null
-                ? 'Counting eligible therapists…'
-                : `${blastEligible} therapist${blastEligible === 1 ? ' has' : 's have'} discoverability off and will receive the nudge email. Each recipient is emailed at most once.`}
+                ? t('moderationPage.countingEligible')
+                : blastEligible === 1
+                  ? t('moderationPage.eligibleDescOne', { count: blastEligible })
+                  : t('moderationPage.eligibleDescMany', { count: blastEligible })}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
-            <Button variant="ghost" onClick={() => setBlastOpen(false)} disabled={blastBusy}>Cancel</Button>
+            <Button variant="ghost" onClick={() => setBlastOpen(false)} disabled={blastBusy}>{t('moderationPage.cancel')}</Button>
             <Button onClick={runBlast} disabled={blastBusy || blastEligible === null || blastEligible === 0}>
-              {blastBusy ? <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> Sending…</> : <><Send className="h-4 w-4 mr-1.5" /> Send to {blastEligible ?? '…'}</>}
+              {blastBusy ? <><Loader2 className="h-4 w-4 mr-1.5 animate-spin" /> {t('moderationPage.sending')}</> : <><Send className="h-4 w-4 mr-1.5" /> {t('moderationPage.sendTo', { value: blastEligible ?? '…' })}</>}
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams, Link } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { Mail, Lock, ArrowRight, Eye, EyeOff, ArrowLeft, CheckCircle, Gift, Heart, ShieldCheck, Users, Sparkles } from 'lucide-react';
 import { lovable } from '@/integrations/lovable/index';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -51,15 +51,14 @@ type AuthMode = 'login' | 'signup' | 'reset' | 'update-password';
 const QUESTIONNAIRE_KEY = 'theralink_presignup_responses';
 const REFERRAL_CODE_KEY = 'theralink_referral_code';
 
-const BRAND_FEATURES = [
-  { icon: Heart, title: 'Private & safe', desc: 'Your journal and reflections are only ever yours.' },
-  { icon: ShieldCheck, title: 'Evidence-based tools', desc: 'Grounded in CBT and DBT techniques that actually work.' },
-  { icon: Users, title: 'Community support', desc: 'Peer circles and therapist access when you\'re ready.' },
-];
-
 export default function Auth() {
   usePageMeta(PAGE_META.auth);
   const { t } = useTranslation('auth');
+  const BRAND_FEATURES = [
+    { icon: Heart, title: t('authPage.brandFeatures.privateSafe.title'), desc: t('authPage.brandFeatures.privateSafe.desc') },
+    { icon: ShieldCheck, title: t('authPage.brandFeatures.evidenceBased.title'), desc: t('authPage.brandFeatures.evidenceBased.desc') },
+    { icon: Users, title: t('authPage.brandFeatures.communitySupport.title'), desc: t('authPage.brandFeatures.communitySupport.desc') },
+  ];
   const [searchParams] = useSearchParams();
   const [mode, setMode] = useState<AuthMode>(
     searchParams.get('mode') === 'signup' ? 'signup' : 'login'
@@ -229,14 +228,14 @@ export default function Auth() {
     e.preventDefault();
     if (mfaFactorId) {
       if (!/^\d{6}$/.test(mfaCode)) {
-        toast({ title: 'Enter your six-digit code', variant: 'destructive' });
+        toast({ title: t('authPage.mfa.enterSixDigitCode'), variant: 'destructive' });
         return;
       }
       setLoading(true);
       const { error } = await verifyMfa(mfaFactorId, mfaCode);
       setLoading(false);
       if (error) {
-        toast({ title: 'That code was not accepted', description: 'Check your authenticator app and try again.', variant: 'destructive' });
+        toast({ title: t('authPage.mfa.codeNotAccepted'), description: t('authPage.mfa.checkAuthenticatorApp'), variant: 'destructive' });
       } else {
         setMfaFactorId(null);
       }
@@ -293,8 +292,8 @@ export default function Auth() {
           } catch { /* fall back to the generic message */ }
           if (!hasAccount) {
             toast({
-              title: 'No account found',
-              description: `We could not find a Theralink account for ${email.trim()}. Create one to get started.`,
+              title: t('authPage.noAccountFoundTitle'),
+              description: t('authPage.noAccountFoundDesc', { email: email.trim() }),
               variant: 'destructive',
             });
             setMode('signup');
@@ -411,13 +410,13 @@ export default function Auth() {
           <div className="space-y-3">
             <div className="eyebrow">
               <Sparkles className="h-3.5 w-3.5 inline-block mr-1.5 -mt-0.5" />
-              Emotional wellbeing, reimagined
+              {t('authPage.brandEyebrow')}
             </div>
             <h1 className="font-display font-light text-4xl md:text-5xl text-foreground leading-[1.05] tracking-tight">
-              Your private space to <em className="text-gold not-italic italic font-light">regulate</em>, reflect & grow.
+              <Trans t={t} i18nKey="authPage.brandHeadline" components={{ em: <em className="text-gold not-italic italic font-light" /> }} />
             </h1>
             <p className="font-sans font-light text-muted-foreground text-lg leading-relaxed">
-              Evidence-based tools for emotional regulation. available between sessions, on tough days, and whenever you need them.
+              {t('authPage.brandSubtitle')}
             </p>
           </div>
 
@@ -437,7 +436,7 @@ export default function Auth() {
         </div>
 
         <p className="text-xs text-muted-foreground">
-          Trusted by thousands on their mental wellness journey.
+          {t('authPage.trustedByThousands')}
         </p>
       </div>
 
@@ -454,14 +453,14 @@ export default function Auth() {
             <h2 className="font-display font-light text-3xl md:text-4xl text-foreground tracking-tight leading-tight">
               {mode === 'update-password' ? t('updatePassword.title')
                 : mode === 'reset' ? t('reset.title')
-                : mode === 'signup' ? <>Create your <em className="text-gold not-italic italic font-light">account</em></>
-                : <>Welcome <em className="text-gold not-italic italic font-light">back</em></>}
+                : mode === 'signup' ? <Trans t={t} i18nKey="authPage.createYourAccount" components={{ em: <em className="text-gold not-italic italic font-light" /> }} />
+                : <Trans t={t} i18nKey="authPage.welcomeBack" components={{ em: <em className="text-gold not-italic italic font-light" /> }} />}
             </h2>
             <p className="text-muted-foreground mt-1 text-sm">
               {mode === 'update-password' ? t('updatePassword.subtitle')
                 : mode === 'reset' ? t('reset.subtitle')
-                : mode === 'signup' ? 'Start your emotional wellness journey today.'
-                : 'Sign in to continue your journey.'}
+                : mode === 'signup' ? t('authPage.startJourneyToday')
+                : t('authPage.signInToContinue')}
             </p>
           </div>
 
@@ -515,7 +514,7 @@ export default function Auth() {
 
             {mfaFactorId && (
               <div className="space-y-2">
-                <Label htmlFor="mfa-code">Verification code</Label>
+                <Label htmlFor="mfa-code">{t('authPage.mfa.verificationCode')}</Label>
                 <Input
                   id="mfa-code"
                   inputMode="numeric"
@@ -528,7 +527,7 @@ export default function Auth() {
                   autoFocus
                   required
                 />
-                <p className="text-sm text-muted-foreground">Enter the code from your authenticator app.</p>
+                <p className="text-sm text-muted-foreground">{t('authPage.mfa.enterCodeFromApp')}</p>
               </div>
             )}
 
@@ -581,7 +580,7 @@ export default function Auth() {
                 ? t('loading', { ns: 'common', defaultValue: 'Please wait...' })
                 : mode === 'update-password' ? t('updatePassword.submit')
                 : mode === 'reset' ? t('reset.submit')
-                : mfaFactorId ? 'Verify and continue'
+                : mfaFactorId ? t('authPage.mfa.verifyAndContinue')
                 : mode === 'signup' ? t('signup.submit')
                 : t('login.submit')}
               <ArrowRight className="h-4 w-4" />
@@ -612,21 +611,25 @@ export default function Auth() {
                   </button>
                   {mode === 'signup' && (
                     <p className="text-xs text-muted-foreground">
-                      By signing up you agree to our{' '}
-                      <Link to="/terms" className="text-primary hover:underline">Terms of Service</Link>,{' '}
-                      <Link to="/privacy-policy" className="text-primary hover:underline">Privacy Policy</Link>,{' '}
-                      <Link to="/acceptable-use" className="text-primary hover:underline">Acceptable Use Policy</Link>
-                      {' '}and{' '}
-                      <Link to="/therapist-agreement" className="text-primary hover:underline">Therapist Agreement</Link> (if applicable).
+                      <Trans
+                        t={t}
+                        i18nKey="authPage.termsAgreement"
+                        components={{
+                          terms: <Link to="/terms" className="text-primary hover:underline" />,
+                          privacy: <Link to="/privacy-policy" className="text-primary hover:underline" />,
+                          aup: <Link to="/acceptable-use" className="text-primary hover:underline" />,
+                          therapistAgreement: <Link to="/therapist-agreement" className="text-primary hover:underline" />,
+                        }}
+                      />
                     </p>
                   )}
                   {/* Therapist sign-up link */}
                   {mode === 'signup' && (
                     <div className="pt-2 border-t border-border">
                       <p className="text-xs text-muted-foreground">
-                        Are you a therapist?{' '}
+                        {t('authPage.areYouTherapist')}{' '}
                         <Link to="/become-therapist" className="text-primary hover:underline font-medium">
-                          Apply to join as a professional →
+                          {t('authPage.applyToJoinAsProfessional')}
                         </Link>
                       </p>
                     </div>

@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { Trans, useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Loader2, Sparkles, TrendingUp } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { supabase } from '@/integrations/supabase/client';
@@ -30,75 +32,72 @@ interface LocationState {
   notice?: TheralinkNotice;
 }
 
-function questionsFor(notice: TheralinkNotice | null): { why: string; questions: string[]; title: string } {
+function questionsFor(notice: TheralinkNotice | null, t: TFunction): { why: string; questions: string[]; title: string } {
   if (!notice) {
     return {
-      title: 'A reflection',
-      why: 'This reflection was opened from a Theralink observation.',
-      questions: [
-        'What is coming up for you as you read this?',
-        'When did you first notice this pattern in yourself?',
-        'What would feel supportive to try next?',
-      ],
+      title: t('insightReflectionPage.defaultTitle'),
+      why: t('insightReflectionPage.defaultWhy'),
+      questions: t('insightReflectionPage.defaultQuestions', { returnObjects: true }) as string[],
     };
   }
   const body = notice.body;
   switch (notice.kind) {
     case 'emotional':
       return {
-        title: 'What this is weighing',
-        why: 'Theralink noticed this theme returning across recent check-ins. Sitting with it for a moment can help name what is underneath.',
+        title: t('insightReflectionPage.emotional.title'),
+        why: t('insightReflectionPage.emotional.why'),
         questions: [
-          `When you read "${body}" — what does your body do first?`,
-          'What has been feeding this in your day-to-day life lately?',
-          'If a close friend told you the same thing, what would you want them to hear?',
+          t('insightReflectionPage.emotional.q1', { body }),
+          t('insightReflectionPage.emotional.q2'),
+          t('insightReflectionPage.emotional.q3'),
         ],
       };
     case 'moment':
       return {
-        title: 'Being with this moment',
-        why: 'This came from a recent moment you moved through. Reflecting can turn a passing feeling into insight.',
+        title: t('insightReflectionPage.moment.title'),
+        why: t('insightReflectionPage.moment.why'),
         questions: [
-          'What was happening around you when this feeling was strongest?',
-          'What did you do that helped — even a little?',
-          'What might you want to try differently next time it shows up?',
+          t('insightReflectionPage.moment.q1'),
+          t('insightReflectionPage.moment.q2'),
+          t('insightReflectionPage.moment.q3'),
         ],
       };
     case 'positive':
       return {
-        title: 'Noticing what is working',
-        why: 'Theralink flagged an actual shift in your entries. Naming a positive change makes it easier to keep.',
+        title: t('insightReflectionPage.positive.title'),
+        why: t('insightReflectionPage.positive.why'),
         questions: [
-          `"${body}" — what do you think has been contributing to that?`,
-          'What has been different in your routine, sleep or relationships lately?',
-          'What is one small thing you want to protect going forward?',
+          t('insightReflectionPage.positive.q1', { body }),
+          t('insightReflectionPage.positive.q2'),
+          t('insightReflectionPage.positive.q3'),
         ],
       };
     case 'consistency':
       return {
-        title: 'Your rhythm',
-        why: 'You have been showing up more consistently. That kind of quiet steadiness is worth marking.',
+        title: t('insightReflectionPage.consistency.title'),
+        why: t('insightReflectionPage.consistency.why'),
         questions: [
-          'What has made checking in easier this week?',
-          'How does it feel in your body when you do it regularly versus when you skip?',
-          'What would make it easy to keep going next week?',
+          t('insightReflectionPage.consistency.q1'),
+          t('insightReflectionPage.consistency.q2'),
+          t('insightReflectionPage.consistency.q3'),
         ],
       };
     case 'journaling':
     default:
       return {
-        title: 'What comes next',
-        why: 'Theralink noticed something worth putting into words. Writing about it, even briefly, helps consolidate the shift.',
+        title: t('insightReflectionPage.journaling.title'),
+        why: t('insightReflectionPage.journaling.why'),
         questions: [
-          `"${body}" — what makes that true for you right now?`,
-          'What have you been telling yourself about it?',
-          'What is one honest sentence you would want future you to read?',
+          t('insightReflectionPage.journaling.q1', { body }),
+          t('insightReflectionPage.journaling.q2'),
+          t('insightReflectionPage.journaling.q3'),
         ],
       };
   }
 }
 
 export default function InsightReflection() {
+  const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
   const { user } = useAuth();
@@ -107,7 +106,7 @@ export default function InsightReflection() {
   const state = (location.state ?? {}) as LocationState;
   const notice = state.notice ?? null;
 
-  const { title, why, questions } = useMemo(() => questionsFor(notice), [notice]);
+  const { title, why, questions } = useMemo(() => questionsFor(notice, t), [notice, t]);
 
   const [answers, setAnswers] = useState<string[]>(['', '', '']);
   const [saving, setSaving] = useState(false);
@@ -198,10 +197,10 @@ export default function InsightReflection() {
         hasTherapist,
       });
     } catch (e) {
-      const message = e instanceof Error ? e.message : 'Please try again.';
+      const message = e instanceof Error ? e.message : t('insightReflectionPage.pleaseTryAgain');
       toast({
         variant: 'destructive',
-        title: "Couldn't save",
+        title: t('insightReflectionPage.couldNotSave'),
         description: message,
       });
       setSaving(false);
@@ -253,7 +252,7 @@ export default function InsightReflection() {
               textAlign: 'center',
             }}
           >
-            Reflection saved
+            {t('insightReflectionPage.success.title')}
           </h1>
           <p style={{ color: INK_MUTED, fontSize: 13, textAlign: 'center', margin: 0, marginBottom: 24 }}>
             {new Date(saved.savedAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })}
@@ -261,27 +260,27 @@ export default function InsightReflection() {
 
           <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 24px 0', display: 'flex', flexDirection: 'column', gap: 12 }}>
             <SuccessLine icon={<Clock className="h-4 w-4" />}>
-              Added to your <strong>Between-Session Timeline</strong>.
+              <Trans i18nKey="insightReflectionPage.success.timeline" ns="dashboard" components={{ strong: <strong /> }} />
             </SuccessLine>
             <SuccessLine icon={<Sparkles className="h-4 w-4" />}>
-              Thera will use this to better understand your patterns.
+              {t('insightReflectionPage.success.thera')}
             </SuccessLine>
             <SuccessLine icon={<TrendingUp className="h-4 w-4" />}>
-              Visible in your <strong>Progress</strong> and Reflections history.
+              <Trans i18nKey="insightReflectionPage.success.progress" ns="dashboard" components={{ strong: <strong /> }} />
             </SuccessLine>
             {saved.hasTherapist && (
               <SuccessLine icon={<CheckCircle2 className="h-4 w-4" />}>
-                Your therapist will see this in your weekly summary.
+                {t('insightReflectionPage.success.therapist')}
               </SuccessLine>
             )}
           </ul>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             <button type="button" onClick={() => navigate('/timeline')} style={primaryBtn}>
-              View Timeline <ArrowRight className="h-4 w-4" />
+              {t('insightReflectionPage.success.viewTimeline')} <ArrowRight className="h-4 w-4" />
             </button>
             <button type="button" onClick={() => navigate('/dashboard')} style={secondaryBtn}>
-              Continue home
+              {t('insightReflectionPage.success.continueHome')}
             </button>
           </div>
         </motion.div>
@@ -302,7 +301,7 @@ export default function InsightReflection() {
         <button
           type="button"
           onClick={() => goBack()}
-          aria-label="Back"
+          aria-label={t('insightReflectionPage.back')}
           style={{
             background: 'none',
             border: 'none',
@@ -317,7 +316,7 @@ export default function InsightReflection() {
             marginBottom: 20,
           }}
         >
-          <ArrowLeft className="h-4 w-4" /> Back
+          <ArrowLeft className="h-4 w-4" /> {t('insightReflectionPage.back')}
         </button>
 
         {/* Observation card */}
@@ -344,7 +343,7 @@ export default function InsightReflection() {
               marginBottom: 10,
             }}
           >
-            I've noticed something
+            {t('insightReflectionPage.noticedLabel')}
           </p>
           <p
             style={{
@@ -357,7 +356,7 @@ export default function InsightReflection() {
               marginBottom: notice ? 14 : 0,
             }}
           >
-            {notice?.body ?? 'This reflection is here to help you sit with a recent Theralink observation.'}
+            {notice?.body ?? t('insightReflectionPage.defaultObservation')}
           </p>
           <div
             style={{
@@ -371,7 +370,7 @@ export default function InsightReflection() {
           >
             <Sparkles className="h-3.5 w-3.5" style={{ marginTop: 2, flexShrink: 0, color: SAGE }} />
             <span>
-              <strong style={{ color: FOREST, fontWeight: 500 }}>Why this was noticed. </strong>
+              <strong style={{ color: FOREST, fontWeight: 500 }}>{t('insightReflectionPage.whyThisWasNoticed')}</strong>
               {why}
             </span>
           </div>
@@ -413,7 +412,7 @@ export default function InsightReflection() {
                   next[i] = e.target.value;
                   setAnswers(next);
                 }}
-                placeholder="Take your time…"
+                placeholder={t('insightReflectionPage.answerPlaceholder')}
                 rows={i === 0 ? 5 : 3}
                 style={{
                   width: '100%',
@@ -448,7 +447,7 @@ export default function InsightReflection() {
               padding: '10px 16px',
             }}
           >
-            Not now
+            {t('insightReflectionPage.notNow')}
           </button>
           <button
             type="button"
@@ -470,7 +469,7 @@ export default function InsightReflection() {
             }}
           >
             {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-            {saving ? 'Saving' : 'Save reflection'}
+            {saving ? t('insightReflectionPage.saving') : t('insightReflectionPage.saveReflection')}
           </button>
         </div>
       </div>

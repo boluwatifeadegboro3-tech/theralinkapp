@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -62,18 +64,18 @@ function dayKey(d: Date): string {
 }
 
 /** Today, Yesterday, then the real date — never a vague bucket. */
-function dayLabel(d: Date, now: Date): string {
+function dayLabel(d: Date, now: Date, t: TFunction): string {
   const a = new Date(now); a.setHours(0, 0, 0, 0);
   const b = new Date(d); b.setHours(0, 0, 0, 0);
   const diff = Math.round((a.getTime() - b.getTime()) / 86400000);
-  if (diff <= 0) return 'TODAY';
-  if (diff === 1) return 'YESTERDAY';
+  if (diff <= 0) return t('historyPage.today');
+  if (diff === 1) return t('historyPage.yesterday');
   const opts: Intl.DateTimeFormatOptions = { weekday: 'long', day: 'numeric', month: 'long' };
   if (d.getFullYear() !== now.getFullYear()) opts.year = 'numeric';
   return d.toLocaleDateString(undefined, opts).toUpperCase();
 }
 
-function groupByDay(rows: Row[]) {
+function groupByDay(rows: Row[], t: TFunction) {
   const now = new Date();
   const order: string[] = [];
   const map = new Map<string, Row[]>();
@@ -87,12 +89,13 @@ function groupByDay(rows: Row[]) {
   }
   return order.map((key) => {
     const items = map.get(key)!;
-    return { key, label: dayLabel(new Date(items[0].created_at), now), items };
+    return { key, label: dayLabel(new Date(items[0].created_at), now, t), items };
   });
 }
 
 export default function History() {
   usePageMeta(PAGE_META.journal);
+  const { t } = useTranslation('dashboard');
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -172,7 +175,7 @@ export default function History() {
   );
 
   const visible = useMemo(() => filtered.slice(0, visibleCount), [filtered, visibleCount]);
-  const grouped = useMemo(() => groupByDay(visible), [visible]);
+  const grouped = useMemo(() => groupByDay(visible, t), [visible, t]);
   // Also offer "load more" when the current filter has run out locally but
   // there may be further-back rows in the database that still match it.
   const hasMore = filtered.length > visibleCount || hasMoreInDb;
@@ -210,7 +213,7 @@ export default function History() {
           <button
             type="button"
             onClick={() => goBack()}
-            aria-label="Back"
+            aria-label={t('historyPage.back')}
             style={{
               color: '#6b6558',
               display: 'inline-flex',
@@ -238,7 +241,7 @@ export default function History() {
               margin: 0,
             }}
           >
-            History
+            {t('historyPage.eyebrow')}
           </p>
           <h1
             style={{
@@ -252,7 +255,7 @@ export default function History() {
               letterSpacing: '-0.01em',
             }}
           >
-            A quiet record of what you noticed.
+            {t('historyPage.title')}
           </h1>
         </div>
 
@@ -260,14 +263,14 @@ export default function History() {
         {/* One compact filter control */}
         <div
           role="tablist"
-          aria-label="Filter entries"
+          aria-label={t('historyPage.filterAria')}
           style={{ display: 'flex', gap: 6, marginBottom: 24, flexWrap: 'wrap' }}
         >
           {([
-            { id: 'all', label: 'All' },
-            { id: 'checkins', label: 'Check-ins' },
-            { id: 'journal', label: 'Journal' },
-            { id: 'ritual', label: 'Evening ritual' },
+            { id: 'all', label: t('historyPage.filters.all') },
+            { id: 'checkins', label: t('historyPage.filters.checkins') },
+            { id: 'journal', label: t('historyPage.filters.journal') },
+            { id: 'ritual', label: t('historyPage.filters.ritual') },
           ] as { id: Filter; label: string }[]).map((f) => {
             const active = filter === f.id;
             return (
@@ -308,7 +311,7 @@ export default function History() {
               margin: 0,
             }}
           >
-            Gathering your check-ins…
+            {t('historyPage.gathering')}
           </p>
         ) : filtered.length === 0 ? (
           <p
@@ -323,7 +326,7 @@ export default function History() {
               lineHeight: 1.55,
             }}
           >
-            Your story starts with a single check-in. Take a moment when you&rsquo;re ready.
+            {t('historyPage.emptyState')}
           </p>
         ) : (
           <>
@@ -398,7 +401,7 @@ export default function History() {
                     textUnderlineOffset: 4,
                   }}
                 >
-                  {fetchingMore ? 'Loading…' : 'View all entries'}
+                  {fetchingMore ? t('historyPage.loadingMore') : t('historyPage.viewAllEntries')}
                 </button>
               </div>
             )}

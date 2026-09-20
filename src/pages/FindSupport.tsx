@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ExternalLink, Phone, MessageSquare, AlertTriangle, X } from 'lucide-react';
 import { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
@@ -77,14 +78,15 @@ function Initials({ name }: { name: string }) {
 }
 
 function TherapistCard({
-  t,
+  t: therapist,
   onRequest,
 }: {
   t: DiscoverableTherapist;
   onRequest: (t: DiscoverableTherapist) => void;
 }) {
-  const name = t.nickname || 'Therapist';
-  const langs = (t.public_languages || []).filter((l) => l && l.toLowerCase() !== 'english');
+  const { t } = useTranslation('therapist');
+  const name = therapist.nickname || t('findSupportPage.therapistFallback');
+  const langs = (therapist.public_languages || []).filter((l) => l && l.toLowerCase() !== 'english');
   return (
     <article
       className="rounded-2xl p-5"
@@ -96,9 +98,9 @@ function TherapistCard({
       }}
     >
       <div className="flex gap-4 mb-3">
-        {t.therapist_avatar_url ? (
+        {therapist.therapist_avatar_url ? (
           <img
-            src={t.therapist_avatar_url}
+            src={therapist.therapist_avatar_url}
             alt={name}
             className="w-16 h-16 rounded-full object-cover shrink-0"
             loading="lazy"
@@ -116,14 +118,14 @@ function TherapistCard({
             {name}
           </h3>
           <p className="text-[13px] mt-0.5" style={{ color: INK_SOFT }}>
-            {[t.public_modality, t.public_region].filter(Boolean).join(' · ') || 'Therapist'}
+            {[therapist.public_modality, therapist.public_region].filter(Boolean).join(' · ') || t('findSupportPage.therapistFallback')}
           </p>
-          {t.public_years_experience ? (
+          {therapist.public_years_experience ? (
             <p className="text-[13px] mt-1 font-medium" style={{ color: FOREST_DEEP }}>
-              {t.public_years_experience}+ years of practice
+              {t('findSupportPage.yearsOfPractice', { count: therapist.public_years_experience })}
             </p>
           ) : null}
-          {t.lgbtq_affirming && (
+          {therapist.lgbtq_affirming && (
             <div className="mt-1.5">
               <LgbtqAffirmingBadge compact />
             </div>
@@ -131,33 +133,33 @@ function TherapistCard({
         </div>
       </div>
 
-      {t.public_bio && (
+      {therapist.public_bio && (
         <p className="text-[14px] leading-relaxed mb-3" style={{ color: INK }}>
-          {t.public_bio}
+          {therapist.public_bio}
         </p>
       )}
 
       {langs.length > 0 && (
         <p className="text-[12px] mb-4" style={{ color: INK_SOFT }}>
-          Also speaks: {langs.join(', ')}
+          {t('findSupportPage.alsoSpeaks', { languages: langs.join(', ') })}
         </p>
       )}
 
       <div className="flex items-center gap-3">
         <button
           type="button"
-          onClick={() => onRequest(t)}
+          onClick={() => onRequest(therapist)}
           className="px-4 py-2 rounded-full text-[13px] font-medium transition-opacity hover:opacity-90"
           style={{ background: FOREST, color: CREAM }}
         >
-          Request a session
+          {t('findSupportPage.requestASession')}
         </button>
         <Link
-          to={`/therapists/${t.id}`}
+          to={`/therapists/${therapist.id}`}
           className="text-[13px] underline-offset-4 hover:underline"
           style={{ color: FOREST }}
         >
-          View profile
+          {t('findSupportPage.viewProfile')}
         </Link>
       </div>
     </article>
@@ -173,6 +175,7 @@ function RequestDialog({
   open: boolean;
   onOpenChange: (v: boolean) => void;
 }) {
+  const { t } = useTranslation('therapist');
   const { toast } = useToast();
   const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState({
@@ -194,8 +197,8 @@ function RequestDialog({
     const parsed = requestSchema.safeParse(form);
     if (!parsed.success) {
       toast({
-        title: 'Check the form',
-        description: parsed.error.issues[0]?.message ?? 'Some fields need attention',
+        title: t('findSupportPage.checkTheForm'),
+        description: parsed.error.issues[0]?.message ?? t('findSupportPage.someFieldsNeedAttention'),
         variant: 'destructive',
       });
       return;
@@ -215,8 +218,8 @@ function RequestDialog({
     setSubmitting(false);
     if (error) {
       toast({
-        title: "Couldn't send",
-        description: 'Please try again in a moment.',
+        title: t('findSupportPage.couldNotSend'),
+        description: t('findSupportPage.pleaseTryAgainMoment'),
         variant: 'destructive',
       });
       return;
@@ -226,8 +229,8 @@ function RequestDialog({
       body: { requestId: newId },
     }).catch(() => {});
     toast({
-      title: 'Request sent',
-      description: `${therapist.nickname || 'The therapist'} will get back to you by email.`,
+      title: t('findSupportPage.requestSent'),
+      description: t('findSupportPage.willReplyByEmail', { name: therapist.nickname || t('findSupportPage.theTherapist') }),
     });
     onOpenChange(false);
   };
@@ -239,15 +242,15 @@ function RequestDialog({
           <DialogTitle
             style={{ fontFamily: "'Cormorant Garamond', serif", color: FOREST_DEEP, fontSize: 24 }}
           >
-            Request a session{therapist?.nickname ? ` with ${therapist.nickname}` : ''}
+            {therapist?.nickname ? t('findSupportPage.requestSessionWith', { name: therapist.nickname }) : t('findSupportPage.requestASession')}
           </DialogTitle>
           <DialogDescription style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}>
-            They'll reply by email. usually within a few days.
+            {t('findSupportPage.theyllReplyByEmail')}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-3" style={{ fontFamily: "'Outfit', sans-serif" }}>
           <div>
-            <Label htmlFor="r-name">Your name</Label>
+            <Label htmlFor="r-name">{t('findSupportPage.yourName')}</Label>
             <Input
               id="r-name"
               value={form.requester_name}
@@ -257,7 +260,7 @@ function RequestDialog({
             />
           </div>
           <div>
-            <Label htmlFor="r-email">Email</Label>
+            <Label htmlFor="r-email">{t('findSupportPage.email')}</Label>
             <Input
               id="r-email"
               type="email"
@@ -268,24 +271,24 @@ function RequestDialog({
             />
           </div>
           <div>
-            <Label htmlFor="r-ctx">A bit about what you're looking for</Label>
+            <Label htmlFor="r-ctx">{t('findSupportPage.aBitAboutLookingFor')}</Label>
             <Textarea
               id="r-ctx"
               value={form.context}
               onChange={(e) => setForm((f) => ({ ...f, context: e.target.value }))}
               maxLength={1000}
               rows={3}
-              placeholder="Optional. A few sentences is enough."
+              placeholder={t('findSupportPage.optionalFewSentences')}
             />
           </div>
           <div>
-            <Label htmlFor="r-times">Preferred days or times</Label>
+            <Label htmlFor="r-times">{t('findSupportPage.preferredDaysOrTimes')}</Label>
             <Input
               id="r-times"
               value={form.preferred_times}
               onChange={(e) => setForm((f) => ({ ...f, preferred_times: e.target.value }))}
               maxLength={300}
-              placeholder="e.g. Weekday evenings, Saturday mornings"
+              placeholder={t('findSupportPage.preferredTimesPlaceholder')}
             />
           </div>
           <div className="flex gap-2 pt-2">
@@ -295,10 +298,10 @@ function RequestDialog({
               className="flex-1"
               style={{ background: FOREST, color: CREAM }}
             >
-              {submitting ? 'Sending…' : 'Send request'}
+              {submitting ? t('findSupportPage.sending') : t('findSupportPage.sendRequest')}
             </Button>
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-              Cancel
+              {t('findSupportPage.cancel')}
             </Button>
           </div>
         </form>
@@ -308,10 +311,10 @@ function RequestDialog({
 }
 
 export default function FindSupport() {
+  const { t } = useTranslation('therapist');
   usePageMeta({
-    title: 'Looking for a therapist? | Theralink',
-    description:
-      'Find a verified therapist on Theralink, or use the official UK directories. BACP, UKCP, BABCP, HCPC.',
+    title: t('findSupportPage.metaTitle'),
+    description: t('findSupportPage.metaDescription'),
   });
 
   const [therapists, setTherapists] = useState<DiscoverableTherapist[]>([]);
@@ -361,7 +364,7 @@ export default function FindSupport() {
             </span>
           </Link>
           <Link to="/" className="text-[13px]" style={{ color: FOREST }}>
-            ← Home
+            ← {t('findSupportPage.home')}
           </Link>
         </div>
       </header>
@@ -377,7 +380,7 @@ export default function FindSupport() {
               fontSize: 'clamp(36px, 6vw, 48px)',
             }}
           >
-            Looking for <em style={{ fontStyle: 'italic' }}>a therapist?</em>
+            {t('findSupportPage.heroTitlePrefix')} <em style={{ fontStyle: 'italic' }}>{t('findSupportPage.heroTitleEmphasis')}</em>
           </h1>
           <p
             className="mb-6 italic"
@@ -387,13 +390,10 @@ export default function FindSupport() {
               fontSize: 'clamp(18px, 2.4vw, 22px)',
             }}
           >
-            You don't have to navigate this alone.
+            {t('findSupportPage.heroSubtitle')}
           </p>
           <p className="text-[15px] leading-relaxed max-w-2xl mx-auto" style={{ color: INK }}>
-            Theralink doesn't run a full therapist directory. there are organisations who do that
-            work better than we ever could. What we do is support the work that happens between
-            sessions. Below are the therapists already on Theralink who're open to new clients,
-            plus the official UK directories where you can find more.
+            {t('findSupportPage.heroBody')}
           </p>
         </section>
 
@@ -407,7 +407,7 @@ export default function FindSupport() {
               fontSize: 'clamp(26px, 3.5vw, 32px)',
             }}
           >
-            Therapists on Theralink
+            {t('findSupportPage.therapistsOnTheralink')}
           </h2>
 
           <TherapistDiscoveryPanel
@@ -453,7 +453,7 @@ export default function FindSupport() {
                 fontSize: 'clamp(22px, 3vw, 26px)',
               }}
             >
-              If you're in crisis right now
+              {t('findSupportPage.ifInCrisisNow')}
             </h2>
           </div>
           <ul className="space-y-3">
@@ -463,7 +463,7 @@ export default function FindSupport() {
                   Samaritans
                 </p>
                 <p className="text-[13px]" style={{ color: INK_SOFT }}>
-                  Free, 24/7
+                  {t('findSupportPage.free24_7')}
                 </p>
               </div>
               <a
@@ -471,7 +471,7 @@ export default function FindSupport() {
                 className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-[13px] font-medium"
                 style={{ background: FOREST, color: CREAM }}
               >
-                <Phone className="w-4 h-4" /> Call 116 123
+                <Phone className="w-4 h-4" /> {t('findSupportPage.call116123')}
               </a>
             </li>
             <li className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
@@ -480,7 +480,7 @@ export default function FindSupport() {
                   Shout
                 </p>
                 <p className="text-[13px]" style={{ color: INK_SOFT }}>
-                  Free, 24/7. text support
+                  {t('findSupportPage.free24_7TextSupport')}
                 </p>
               </div>
               <a
@@ -488,16 +488,16 @@ export default function FindSupport() {
                 className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-[13px] font-medium"
                 style={{ background: FOREST, color: CREAM }}
               >
-                <MessageSquare className="w-4 h-4" /> Text SHOUT to 85258
+                <MessageSquare className="w-4 h-4" /> {t('findSupportPage.textShoutTo85258')}
               </a>
             </li>
             <li className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4">
               <div>
                 <p className="font-medium text-[15px]" style={{ color: INK }}>
-                  If you are in immediate danger
+                  {t('findSupportPage.ifInImmediateDanger')}
                 </p>
                 <p className="text-[13px]" style={{ color: INK_SOFT }}>
-                  Emergency services
+                  {t('findSupportPage.emergencyServices')}
                 </p>
               </div>
               <a
@@ -505,7 +505,7 @@ export default function FindSupport() {
                 className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-[13px] font-medium"
                 style={{ background: '#a04040', color: CREAM }}
               >
-                <Phone className="w-4 h-4" /> Call 999
+                <Phone className="w-4 h-4" /> {t('findSupportPage.call999')}
               </a>
             </li>
           </ul>
@@ -516,9 +516,7 @@ export default function FindSupport() {
           className="text-center text-[12px] leading-relaxed pb-12 max-w-2xl mx-auto"
           style={{ color: INK_SOFT }}
         >
-          Theralink does not provide crisis support or emergency intervention. The directories
-          listed above maintain their own verification standards. We don't accept liability for
-          therapists found through external directories.
+          {t('findSupportPage.footerDisclaimer')}
         </footer>
       </main>
 
