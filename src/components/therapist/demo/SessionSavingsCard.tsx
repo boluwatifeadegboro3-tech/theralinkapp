@@ -1,3 +1,4 @@
+import { Trans, useTranslation } from 'react-i18next';
 import { Clock } from 'lucide-react';
 
 interface Props {
@@ -6,14 +7,15 @@ interface Props {
 }
 
 export function SessionSavingsCard({ minutes = 12, variant = 'hero' }: Props) {
+  const { t } = useTranslation('therapist');
   if (variant === 'footer') {
     return (
       <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 flex items-center gap-3">
         <Clock className="h-5 w-5 text-primary shrink-0" />
         <p className="text-sm text-foreground">
-          Reading this digest ={' '}
-          <span className="font-semibold">~{minutes} minutes saved</span> at the
-          start of your session.
+          <Trans i18nKey="sessionSavingsCard.footer" t={t} values={{ minutes }}>
+            {'Reading this digest = '}<span className="font-semibold">~{minutes} minutes saved</span>{' at the start of your session.'}
+          </Trans>
         </p>
       </div>
     );
@@ -23,10 +25,9 @@ export function SessionSavingsCard({ minutes = 12, variant = 'hero' }: Props) {
       <div className="flex items-start gap-3">
         <Clock className="h-5 w-5 text-primary shrink-0 mt-1" />
         <p className="text-lg leading-snug text-foreground">
-          Therapists save{' '}
-          <span className="font-semibold text-primary">~10–15 minutes</span> per
-          session by reading Theralink's before your session digest instead of asking
-          clients to recap.
+          <Trans i18nKey="sessionSavingsCard.hero" t={t}>
+            {'Therapists save '}<span className="font-semibold text-primary">~10–15 minutes</span>{" per session by reading Theralink's before your session digest instead of asking clients to recap."}
+          </Trans>
         </p>
       </div>
     </div>

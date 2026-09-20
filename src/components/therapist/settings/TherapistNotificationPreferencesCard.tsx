@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Bell } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -24,19 +25,20 @@ const DEFAULTS: Prefs = {
   email_client_messages: true,
 };
 
-const ROWS: { key: keyof Prefs; label: string; desc: string }[] = [
-  // Session requests live in the Requests inbox (with its own badge), not here.
-  { key: 'push_new_connection', label: 'Client activity', desc: 'Invitation accepted/declined, new connections.' },
-  { key: 'push_messages', label: 'Messages', desc: 'Between-session messages from active clients.' },
-  { key: 'push_system_updates', label: 'System updates', desc: 'Product changes, policy updates, maintenance notices.' },
+// Session requests live in the Requests inbox (with its own badge), not here.
+const ROWS: { key: keyof Prefs; labelKey: string; descKey: string }[] = [
+  { key: 'push_new_connection', labelKey: 'therapistNotificationPreferencesCard.rows.clientActivity.label', descKey: 'therapistNotificationPreferencesCard.rows.clientActivity.desc' },
+  { key: 'push_messages', labelKey: 'therapistNotificationPreferencesCard.rows.messages.label', descKey: 'therapistNotificationPreferencesCard.rows.messages.desc' },
+  { key: 'push_system_updates', labelKey: 'therapistNotificationPreferencesCard.rows.systemUpdates.label', descKey: 'therapistNotificationPreferencesCard.rows.systemUpdates.desc' },
 ];
 
-const EMAIL_ROWS: { key: keyof Prefs; label: string; desc: string }[] = [
-  { key: 'email_client_requests', label: 'New client requests', desc: 'Email me when someone asks to connect. Recommended.' },
-  { key: 'email_client_messages', label: 'New client messages', desc: 'Email me when an active client sends a message.' },
+const EMAIL_ROWS: { key: keyof Prefs; labelKey: string; descKey: string }[] = [
+  { key: 'email_client_requests', labelKey: 'therapistNotificationPreferencesCard.emailRows.clientRequests.label', descKey: 'therapistNotificationPreferencesCard.emailRows.clientRequests.desc' },
+  { key: 'email_client_messages', labelKey: 'therapistNotificationPreferencesCard.emailRows.clientMessages.label', descKey: 'therapistNotificationPreferencesCard.emailRows.clientMessages.desc' },
 ];
 
 export function TherapistNotificationPreferencesCard() {
+  const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const { toast } = useToast();
   const [prefs, setPrefs] = useState<Prefs>(DEFAULTS);
@@ -64,24 +66,24 @@ export function TherapistNotificationPreferencesCard() {
       .upsert({ user_id: user.id, ...next }, { onConflict: 'user_id' });
     if (error) {
       setPrefs(prefs);
-      toast({ title: 'Could not save', description: error.message, variant: 'destructive' });
+      toast({ title: t('therapistNotificationPreferencesCard.saveFailedTitle'), description: error.message, variant: 'destructive' });
     }
   };
 
   return (
     <div id="notifications" className="rounded-2xl border border-border bg-card p-5 space-y-4 scroll-mt-24">
       <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-        <Bell className="h-4 w-4 text-primary" /> Notification preferences
+        <Bell className="h-4 w-4 text-primary" /> {t('therapistNotificationPreferencesCard.title')}
       </h3>
       <p className="text-xs text-muted-foreground -mt-2">
-        Choose what you'd like to be pinged about. Crisis-language alerts always break through.
+        {t('therapistNotificationPreferencesCard.subtitle')}
       </p>
       <div className="space-y-4">
         {ROWS.map((row) => (
           <div key={row.key} className="flex items-start justify-between gap-4">
             <div className="space-y-0.5">
-              <Label className="text-sm">{row.label}</Label>
-              <p className="text-xs text-muted-foreground">{row.desc}</p>
+              <Label className="text-sm">{t(row.labelKey)}</Label>
+              <p className="text-xs text-muted-foreground">{t(row.descKey)}</p>
             </div>
             <Switch
               checked={prefs[row.key]}
@@ -93,12 +95,12 @@ export function TherapistNotificationPreferencesCard() {
       </div>
 
       <div className="pt-2 border-t border-border space-y-4">
-        <p className="text-xs font-medium text-foreground">Email</p>
+        <p className="text-xs font-medium text-foreground">{t('therapistNotificationPreferencesCard.email')}</p>
         {EMAIL_ROWS.map((row) => (
           <div key={row.key} className="flex items-start justify-between gap-4">
             <div className="space-y-0.5">
-              <Label className="text-sm">{row.label}</Label>
-              <p className="text-xs text-muted-foreground">{row.desc}</p>
+              <Label className="text-sm">{t(row.labelKey)}</Label>
+              <p className="text-xs text-muted-foreground">{t(row.descKey)}</p>
             </div>
             <Switch
               checked={prefs[row.key]}

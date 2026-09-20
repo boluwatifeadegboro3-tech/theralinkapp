@@ -1,9 +1,11 @@
+import { useTranslation } from 'react-i18next';
 import { LifeBuoy, Mail, BookOpen, MessageSquare, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/lib/auth';
 import { useNavigate } from 'react-router-dom';
 
 export function TherapistHelpSupportCard() {
+  const { t } = useTranslation('therapist');
   const { signOut } = useAuth();
   const navigate = useNavigate();
 
@@ -15,7 +17,7 @@ export function TherapistHelpSupportCard() {
   return (
     <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
       <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-        <LifeBuoy className="h-4 w-4 text-primary" /> Help &amp; support
+        <LifeBuoy className="h-4 w-4 text-primary" /> {t('therapistHelpSupportCard.title')}
       </h3>
       <div className="space-y-2">
         <a
@@ -24,8 +26,8 @@ export function TherapistHelpSupportCard() {
         >
           <Mail className="h-4 w-4 text-primary" />
           <div className="flex-1">
-            <p className="text-sm font-medium text-foreground">Email support</p>
-            <p className="text-xs text-muted-foreground">info@theralinkapp.me. we reply within one business day</p>
+            <p className="text-sm font-medium text-foreground">{t('therapistHelpSupportCard.emailSupport')}</p>
+            <p className="text-xs text-muted-foreground">{t('therapistHelpSupportCard.emailSupportDesc')}</p>
           </div>
         </a>
         <a
@@ -34,8 +36,8 @@ export function TherapistHelpSupportCard() {
         >
           <MessageSquare className="h-4 w-4 text-primary" />
           <div className="flex-1">
-            <p className="text-sm font-medium text-foreground">Contact form</p>
-            <p className="text-xs text-muted-foreground">Send us a message with attachments.</p>
+            <p className="text-sm font-medium text-foreground">{t('therapistHelpSupportCard.contactForm')}</p>
+            <p className="text-xs text-muted-foreground">{t('therapistHelpSupportCard.contactFormDesc')}</p>
           </div>
         </a>
         <a
@@ -44,14 +46,14 @@ export function TherapistHelpSupportCard() {
         >
           <BookOpen className="h-4 w-4 text-primary" />
           <div className="flex-1">
-            <p className="text-sm font-medium text-foreground">Therapist agreement</p>
-            <p className="text-xs text-muted-foreground">Your terms of practice on Theralink.</p>
+            <p className="text-sm font-medium text-foreground">{t('therapistHelpSupportCard.therapistAgreement')}</p>
+            <p className="text-xs text-muted-foreground">{t('therapistHelpSupportCard.therapistAgreementDesc')}</p>
           </div>
         </a>
       </div>
       <div className="pt-2 border-t border-border">
         <Button variant="ghost" size="sm" onClick={handleSignOut} className="text-muted-foreground">
-          <LogOut className="h-4 w-4 mr-2" /> Sign out
+          <LogOut className="h-4 w-4 mr-2" /> {t('therapistHelpSupportCard.signOut')}
         </Button>
       </div>
     </div>

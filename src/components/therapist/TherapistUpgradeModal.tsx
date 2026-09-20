@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Crown, Users, Check, Zap, AlertTriangle } from 'lucide-react';
 import {
   Dialog,
@@ -19,11 +20,12 @@ interface TherapistUpgradeModalProps {
   reason?: 'limit_reached' | 'approaching_limit' | 'upgrade';
 }
 
-export function TherapistUpgradeModal({ 
-  open, 
-  onOpenChange, 
-  reason = 'upgrade' 
+export function TherapistUpgradeModal({
+  open,
+  onOpenChange,
+  reason = 'upgrade'
 }: TherapistUpgradeModalProps) {
+  const { t } = useTranslation('therapist');
   const { status, checkoutLoading, createCheckout } = useTherapistSubscription();
   const [billingInterval, setBillingInterval] = useState<'monthly' | 'annual'>('annual');
 
@@ -33,19 +35,19 @@ export function TherapistUpgradeModal({
   const isApproachingLimit = reason === 'approaching_limit';
 
   const getTitle = () => {
-    if (isLimitReached) return 'Client Limit Reached';
-    if (isApproachingLimit) return 'Approaching Client Limit';
-    return 'Upgrade Your Plan';
+    if (isLimitReached) return t('therapistUpgradeModal.titleLimitReached');
+    if (isApproachingLimit) return t('therapistUpgradeModal.titleApproachingLimit');
+    return t('therapistUpgradeModal.titleUpgrade');
   };
 
   const getDescription = () => {
     if (isLimitReached) {
-      return `You've reached your limit of ${status.clientLimit} clients. Upgrade to add more clients to your practice.`;
+      return t('therapistUpgradeModal.descLimitReached', { limit: status.clientLimit });
     }
     if (isApproachingLimit) {
-      return `You're using ${status.currentClientCount} of ${status.clientLimit} client slots. Consider upgrading to ensure room for growth.`;
+      return t('therapistUpgradeModal.descApproachingLimit', { current: status.currentClientCount, limit: status.clientLimit });
     }
-    return 'Unlock more client slots and advanced features for your practice.';
+    return t('therapistUpgradeModal.descUpgrade');
   };
 
   const showStarterPlan = status.tier === 'free';
@@ -73,10 +75,13 @@ export function TherapistUpgradeModal({
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <Users className="h-4 w-4 text-muted-foreground" />
-                  <span className="text-sm">Current Usage</span>
+                  <span className="text-sm">{t('therapistUpgradeModal.currentUsage')}</span>
                 </div>
                 <span className="font-medium">
-                  {status.currentClientCount} / {status.clientLimit === Infinity ? 'Unlimited' : status.clientLimit} clients
+                  {t('therapistUpgradeModal.usageCount', {
+                    current: status.currentClientCount,
+                    limit: status.clientLimit === Infinity ? t('therapistUpgradeModal.unlimited') : status.clientLimit,
+                  })}
                 </span>
               </div>
             </CardContent>
@@ -89,15 +94,15 @@ export function TherapistUpgradeModal({
               size="sm"
               onClick={() => setBillingInterval('monthly')}
             >
-              Monthly
+              {t('therapistUpgradeModal.monthly')}
             </Button>
             <Button
               variant={billingInterval === 'annual' ? 'default' : 'outline'}
               size="sm"
               onClick={() => setBillingInterval('annual')}
             >
-              Annual
-              <Badge variant="secondary" className="ml-1 text-xs">Save up to 30%</Badge>
+              {t('therapistUpgradeModal.annual')}
+              <Badge variant="secondary" className="ml-1 text-xs">{t('therapistUpgradeModal.saveUpTo')}</Badge>
             </Button>
           </div>
 
@@ -107,8 +112,8 @@ export function TherapistUpgradeModal({
             <Card className="border-2 border-border opacity-75">
               <CardContent className="pt-6 space-y-4">
                 <div>
-                  <h3 className="font-semibold text-lg">Free</h3>
-                  <p className="text-sm text-muted-foreground">Current plan</p>
+                  <h3 className="font-semibold text-lg">{t('therapistUpgradeModal.free')}</h3>
+                  <p className="text-sm text-muted-foreground">{t('therapistUpgradeModal.currentPlanLabel')}</p>
                   <div className="mt-2">
                     <span className="text-2xl font-bold">£0</span>
                     <span className="text-muted-foreground">/mo</span>
@@ -123,7 +128,7 @@ export function TherapistUpgradeModal({
                   ))}
                 </ul>
                 <Button className="w-full" variant="outline" disabled>
-                  Current Plan
+                  {t('therapistUpgradeModal.currentPlan')}
                 </Button>
               </CardContent>
             </Card>
@@ -133,12 +138,12 @@ export function TherapistUpgradeModal({
               <Card className="border-2 hover:border-primary/50 transition-colors">
                 <CardContent className="pt-6 space-y-4">
                   <div>
-                    <h3 className="font-semibold text-lg">Starter</h3>
-                    <p className="text-sm text-muted-foreground">More room to grow</p>
+                    <h3 className="font-semibold text-lg">{t('therapistUpgradeModal.starter')}</h3>
+                    <p className="text-sm text-muted-foreground">{t('therapistUpgradeModal.starterDesc')}</p>
                     <div className="mt-2">
                       <span className="text-2xl font-bold">
-                        £{billingInterval === 'monthly' 
-                          ? THERAPIST_PRICING.starter_monthly.amount 
+                        £{billingInterval === 'monthly'
+                          ? THERAPIST_PRICING.starter_monthly.amount
                           : THERAPIST_PRICING.starter_annual.amount}
                       </span>
                       <span className="text-muted-foreground">/{billingInterval === 'monthly' ? 'mo' : 'yr'}</span>
@@ -152,13 +157,13 @@ export function TherapistUpgradeModal({
                       </li>
                     ))}
                   </ul>
-                  <Button 
-                    className="w-full" 
+                  <Button
+                    className="w-full"
                     variant="outline"
                     onClick={() => createCheckout('starter', billingInterval)}
                     disabled={checkoutLoading}
                   >
-                    {checkoutLoading ? 'Loading...' : 'Choose Starter'}
+                    {checkoutLoading ? t('therapistUpgradeModal.loadingEllipsis') : t('therapistUpgradeModal.chooseStarter')}
                   </Button>
                 </CardContent>
               </Card>
@@ -168,19 +173,19 @@ export function TherapistUpgradeModal({
             {showProPlan && (
               <Card className="border-2 border-primary bg-primary/5 relative">
                 <div className="absolute top-0 right-0 bg-primary text-primary-foreground px-2 py-1 text-xs font-medium rounded-bl-lg">
-                  Recommended
+                  {t('therapistUpgradeModal.recommended')}
                 </div>
                 <CardContent className="pt-6 space-y-4">
                   <div>
                     <h3 className="font-semibold text-lg flex items-center gap-2">
                       <Crown className="h-5 w-5 text-primary" />
-                      Pro
+                      {t('therapistUpgradeModal.pro')}
                     </h3>
-                    <p className="text-sm text-muted-foreground">No client limits</p>
+                    <p className="text-sm text-muted-foreground">{t('therapistUpgradeModal.proDesc')}</p>
                     <div className="mt-2">
                       <span className="text-2xl font-bold">
-                        £{billingInterval === 'monthly' 
-                          ? THERAPIST_PRICING.pro_monthly.amount 
+                        £{billingInterval === 'monthly'
+                          ? THERAPIST_PRICING.pro_monthly.amount
                           : THERAPIST_PRICING.pro_annual.amount}
                       </span>
                       <span className="text-muted-foreground">/{billingInterval === 'monthly' ? 'mo' : 'yr'}</span>
@@ -199,14 +204,14 @@ export function TherapistUpgradeModal({
                       </li>
                     ))}
                   </ul>
-                  <Button 
+                  <Button
                     className="w-full"
                     onClick={() => createCheckout('pro', billingInterval)}
                     disabled={checkoutLoading}
                   >
-                    {checkoutLoading ? 'Loading...' : (
+                    {checkoutLoading ? t('therapistUpgradeModal.loadingEllipsis') : (
                       <>
-                        Upgrade to Pro
+                        {t('therapistUpgradeModal.upgradeToPro')}
                         <Zap className="h-4 w-4 ml-1" />
                       </>
                     )}
@@ -217,7 +222,7 @@ export function TherapistUpgradeModal({
           </div>
 
           <p className="text-center text-xs text-muted-foreground">
-            Secure payment via Stripe. Cancel anytime.
+            {t('therapistUpgradeModal.securePayment')}
           </p>
         </div>
       </DialogContent>

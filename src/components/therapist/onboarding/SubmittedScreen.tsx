@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { Trans, useTranslation } from 'react-i18next';
 import { CheckCircle2, Clock, Mail, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -12,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
  */
 export function TherapistSubmittedScreen({ email }: { email?: string | null }) {
   const navigate = useNavigate();
+  const { t } = useTranslation('therapist');
 
   return (
     <main className="container mx-auto px-4 py-12 max-w-2xl">
@@ -21,32 +23,41 @@ export function TherapistSubmittedScreen({ email }: { email?: string | null }) {
             <CheckCircle2 className="h-8 w-8 text-primary" />
           </div>
           <CardTitle className="text-2xl" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
-            Your application is with our clinical review team
+            {t('submittedScreen.cardTitle')}
           </CardTitle>
           <CardDescription className="text-base mt-2">
-            Thank you for taking the time to apply. Every application is read carefully by a member of our team.
+            {t('submittedScreen.cardDescription')}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="rounded-lg border border-border bg-card p-4 space-y-3 text-sm">
-            <Row icon={<CheckCircle2 className="h-4 w-4 text-primary" />} title="Application received">
-              {email ? <>Signed in as <span className="font-mono">{email}</span></> : 'Your submission is safely on file.'}
+            <Row icon={<CheckCircle2 className="h-4 w-4 text-primary" />} title={t('submittedScreen.applicationReceived')}>
+              {email ? (
+                <Trans
+                  i18nKey="submittedScreen.signedInAs"
+                  t={t}
+                  values={{ email }}
+                  components={{ mono: <span className="font-mono" /> }}
+                />
+              ) : (
+                t('submittedScreen.submissionOnFile')
+              )}
             </Row>
-            <Row icon={<Clock className="h-4 w-4 text-muted-foreground" />} title="Typical review time">
-              usually within minutes, up to 24 hours. We prioritise care over speed. some applications take a little longer.
+            <Row icon={<Clock className="h-4 w-4 text-muted-foreground" />} title={t('submittedScreen.reviewTimeTitle')}>
+              {t('submittedScreen.reviewTimeBody')}
             </Row>
-            <Row icon={<ShieldCheck className="h-4 w-4 text-muted-foreground" />} title="What happens next">
-              A clinical reviewer verifies your credentials, then your Therapist Console unlocks automatically at next sign-in.
+            <Row icon={<ShieldCheck className="h-4 w-4 text-muted-foreground" />} title={t('submittedScreen.whatsNextTitle')}>
+              {t('submittedScreen.whatsNextBody')}
             </Row>
-            <Row icon={<Mail className="h-4 w-4 text-muted-foreground" />} title="How we'll reach you">
-              You'll receive an email decision. If we need anything else, we'll write to you directly. please don't message support to check status.
+            <Row icon={<Mail className="h-4 w-4 text-muted-foreground" />} title={t('submittedScreen.howWeReachYouTitle')}>
+              {t('submittedScreen.howWeReachYouBody')}
             </Row>
           </div>
 
           <div className="rounded-lg bg-muted/40 border border-border p-4">
-            <p className="text-sm text-foreground font-medium mb-1">While you wait</p>
+            <p className="text-sm text-foreground font-medium mb-1">{t('submittedScreen.whileYouWaitTitle')}</p>
             <p className="text-xs text-muted-foreground">
-              You're welcome to experience Theralink the way clients do. It's the fastest way to understand what your future clients will feel.
+              {t('submittedScreen.whileYouWaitBody')}
             </p>
           </div>
 
@@ -58,14 +69,25 @@ export function TherapistSubmittedScreen({ email }: { email?: string | null }) {
                 navigate('/dashboard?as=client');
               }}
             >
-              Explore Theralink while you wait
+              {t('submittedScreen.exploreWhileYouWait')}
             </Button>
             <Button variant="outline" className="flex-1" onClick={() => navigate('/contact')}>
-              <Mail className="h-4 w-4 mr-2" /> Contact support
+              <Mail className="h-4 w-4 mr-2" /> {t('submittedScreen.contactSupport')}
             </Button>
           </div>
           <p className="text-xs text-muted-foreground text-center">
-            Or email <a href="mailto:info@theralinkapp.me?subject=Therapist%20application" className="font-medium text-primary underline underline-offset-4">info@theralinkapp.me</a>
+            <Trans
+              i18nKey="submittedScreen.orEmail"
+              t={t}
+              components={{
+                mail: (
+                  <a
+                    href="mailto:info@theralinkapp.me?subject=Therapist%20application"
+                    className="font-medium text-primary underline underline-offset-4"
+                  />
+                ),
+              }}
+            />
           </p>
         </CardContent>
       </Card>
