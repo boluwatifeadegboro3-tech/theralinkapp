@@ -404,5 +404,11 @@
     "back": "Back",
     "next": "Next",
     "delete": "Delete"
+  },
+  "needFinder": {
+    "showMe": "Show me",
+    "basedOnWhatYouWrote": "Based on what you wrote. These stay here while you work through them.",
+    "openAgain": "Opened — start again",
+    "open": "Open"
   }
 }

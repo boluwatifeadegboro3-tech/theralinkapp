@@ -1382,5 +1382,108 @@
       "earlierFocuses": "Earlier focuses",
       "earlierFocusMeta": "{{area}} · {{started}} to {{ended}}"
     }
+  },
+  "checkinCard": {
+    "eveningRitual": "EVENING RITUAL",
+    "journal": "JOURNAL",
+    "checkIn": "CHECK-IN",
+    "howAreYouDoing": "How are you doing?",
+    "inOneSentence": "In one sentence",
+    "nothingWrittenDown": "Nothing was written down in this one.",
+    "moreAnswers_one": "{{count}} more answer",
+    "moreAnswers_other": "{{count}} more answers",
+    "stepsGiven": "STEPS GIVEN"
+  },
+  "journalCard": {
+    "guidedJournal": "GUIDED JOURNAL",
+    "reflect": "REFLECT",
+    "journal": "JOURNAL",
+    "untitledEntry": "Untitled entry",
+    "wordCount_one": "{{count}} word",
+    "wordCount_other": "{{count}} words"
+  },
+  "entryDetailDialog": {
+    "logged": "Logged",
+    "joyful": "Joyful",
+    "calm": "Calm",
+    "hopeful": "Hopeful",
+    "steady": "Steady",
+    "neutral": "Neutral",
+    "frustrated": "Frustrated",
+    "overwhelmed": "Overwhelmed",
+    "low": "Low",
+    "heavy": "Heavy",
+    "bodyZones": {
+      "head": "Head",
+      "throatChest": "Throat / chest",
+      "stomach": "Stomach",
+      "shoulders": "Shoulders / upper back",
+      "hands": "Hands",
+      "legs": "Legs / feet"
+    },
+    "entryDeletedTitle": "Entry deleted",
+    "entryDeletedDesc": "This entry has been removed.",
+    "couldNotDeleteTitle": "Could not delete",
+    "tryAgain": "Try again.",
+    "mood": "Mood",
+    "stress": "Stress",
+    "whatsGoingOn": "WHAT'S GOING ON",
+    "body": "Body",
+    "voiceRecordingUsed": "Voice recording used",
+    "input": "Input",
+    "time": "Time",
+    "themes": "Themes",
+    "whatWasOnYourMind": "What was on your mind",
+    "yourSentence": "Your sentence",
+    "yourNote": "YOUR NOTE",
+    "noNote": "No note on this entry.",
+    "deleteEntry": "Delete entry",
+    "deleteThisEntry": "Delete this entry?",
+    "deleteConfirmBody": "This will permanently remove the check in and any reflection text. This action cannot be undone.",
+    "cancel": "Cancel",
+    "deleting": "Deleting…",
+    "delete": "Delete",
+    "moodOutOf10": "{{value}}/10",
+    "noWrittenReflection": "No written reflection on this entry.",
+    "sharedWithTherapist": "Shared with therapist. tap to make private",
+    "privateShareToggle": "Private. tap to share with therapist"
+  },
+  "memoryJournalPrompts": {
+    "theraSuggests": "Thera suggests",
+    "timePrompts": {
+      "morning1": "What do you want today to feel like?",
+      "morning2": "What is the one thing that would make today easier?",
+      "midday1": "How has the day landed so far?",
+      "midday2": "What has taken the most out of you today?",
+      "evening1": "What are you still carrying from today?",
+      "evening2": "What went better than you expected today?",
+      "lateNight1": "What is keeping your mind busy right now?",
+      "lateNight2": "What can wait until tomorrow?"
+    },
+    "focusPrompts": {
+      "anxiety": "What is the worry underneath the worry?",
+      "burnout": "Where did your energy actually go today?",
+      "sleep": "Write down everything your mind is holding onto.",
+      "mood": "What felt even slightly lighter today?",
+      "relationships": "Who has been on your mind, and why?",
+      "work": "What part of work is taking the most from you right now?",
+      "confidence": "What did you handle today that you would not have a year ago?",
+      "grief": "What do you want to remember about them today?"
+    },
+    "factPrompts": {
+      "person": "What's the latest with {{subject}}?",
+      "event": "Reflecting on {{subject}}. what's stayed with you?",
+      "worry": "Is {{subject}} still on your mind today?",
+      "win": "{{subject}} mattered. What did it teach you?",
+      "trigger": "{{subject}} has come up before. How did it feel today?",
+      "routine": "How is {{subject}} feeling lately?",
+      "value": "Where did {{subject}} show up this week?",
+      "default": "Anything new with {{subject}}?"
+    }
+  },
+  "theraWritingSuggestion": {
+    "theraSuggests": "Thera suggests",
+    "readingWhatYouWrote": "Reading what you wrote…",
+    "openingQuestion": "What's on your mind today?"
   }
 }

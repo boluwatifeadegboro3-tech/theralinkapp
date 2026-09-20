@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Check, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -113,7 +114,9 @@ type Props = {
  * One text box. The person writes what they are going through and gets back
  * only the things that actually match — no quiz, no categories, no filler.
  */
-export function NeedFinder({ heading, placeholder, items, emptyText, onOpen, openLabel = 'Open', storageKey }: Props) {
+export function NeedFinder({ heading, placeholder, items, emptyText, onOpen, openLabel, storageKey }: Props) {
+  const { t } = useTranslation('tools');
+  const resolvedOpenLabel = openLabel ?? t('needFinder.open');
   const initial = useMemo(() => readSaved(storageKey), [storageKey]);
   const [need, setNeed] = useState(initial.need);
   const [submitted, setSubmitted] = useState(initial.submitted);
@@ -151,7 +154,7 @@ export function NeedFinder({ heading, placeholder, items, emptyText, onOpen, ope
             aria-label={heading}
           />
         </div>
-        <Button type="submit" disabled={!need.trim()}>Show me</Button>
+        <Button type="submit" disabled={!need.trim()}>{t('needFinder.showMe')}</Button>
       </form>
 
       {submitted && (
@@ -161,7 +164,7 @@ export function NeedFinder({ heading, placeholder, items, emptyText, onOpen, ope
           ) : (
             <>
               <p className="text-xs text-muted-foreground">
-                Based on what you wrote. These stay here while you work through them.
+                {t('needFinder.basedOnWhatYouWrote')}
               </p>
               {results.map((item) => {
                 const done = opened.includes(item.id);
@@ -187,7 +190,7 @@ export function NeedFinder({ heading, placeholder, items, emptyText, onOpen, ope
                     <p className="mt-1.5 flex items-center gap-1 text-xs text-primary">
                       {done && <Check className="h-3.5 w-3.5" />}
                       {item.meta ? `${item.meta} · ` : ''}
-                      {done ? 'Opened — start again' : openLabel}
+                      {done ? t('needFinder.openAgain') : resolvedOpenLabel}
                     </p>
                   </button>
                 );

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Star, Check, MapPin, Monitor, Gift, ArrowRight } from 'lucide-react';
 import { humanizeValue } from '@/lib/humanLabels';
 import { Card, CardContent } from '@/components/ui/card';
@@ -28,7 +29,8 @@ interface TherapistCardProps {
 }
 
 export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
-  const displayName = therapist.nickname || 'Therapist';
+  const { t } = useTranslation('therapist');
+  const displayName = therapist.nickname || t('therapistCard.defaultName');
   const specialties = therapist.therapist_specialties || [];
   const sessionFormat = humanizeValue(therapist.public_session_format);
 
@@ -66,7 +68,7 @@ export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
             <div className="flex items-center gap-2 mb-1 flex-wrap">
               <h3 className="font-semibold text-foreground truncate">{displayName}</h3>
               {therapist.therapist_verified && (
-                <Check className="w-4 h-4 text-success shrink-0" aria-label="Verified therapist" />
+                <Check className="w-4 h-4 text-success shrink-0" aria-label={t('therapistCard.verified')} />
               )}
               {therapist.lgbtq_affirming && <LgbtqAffirmingBadge compact />}
             </div>
@@ -77,11 +79,11 @@ export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
                 <Star className="w-4 h-4 text-warning fill-warning" />
                 <span className="text-sm font-medium">{therapist.averageRating.toFixed(1)}</span>
                 <span className="text-sm text-muted-foreground">
-                  ({therapist.reviewCount} review{therapist.reviewCount !== 1 ? 's' : ''})
+                  {t('therapistCard.review', { count: therapist.reviewCount })}
                 </span>
               </div>
             ) : (
-              <p className="text-sm text-muted-foreground mb-2">New to platform</p>
+              <p className="text-sm text-muted-foreground mb-2">{t('therapistCard.newToPlatform')}</p>
             )}
 
             {/* Specialties */}
@@ -113,7 +115,7 @@ export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
               {therapist.free_consultation && (
                 <span className="inline-flex items-center gap-1 text-success">
                   <Gift className="w-3.5 h-3.5" />
-                  Free first consultation
+                  {t('therapistCard.freeFirstConsultation')}
                 </span>
               )}
             </div>
@@ -122,22 +124,22 @@ export function TherapistCard({ therapist, onClick }: TherapistCardProps) {
             <div className="flex items-center justify-between gap-2">
               {therapist.therapist_hourly_rate ? (
                 <span className="text-sm font-medium">
-                  {formatRate(therapist.therapist_hourly_rate, therapist.therapist_currency)}/session
+                  {t('therapistCard.perSession', { amount: formatRate(therapist.therapist_hourly_rate, therapist.therapist_currency) })}
                 </span>
               ) : (
-                <span className="text-sm text-muted-foreground">Contact for pricing</span>
+                <span className="text-sm text-muted-foreground">{t('therapistCard.contactForPricing')}</span>
               )}
-              
+
               <Badge
                 variant={therapist.therapist_available ? 'default' : 'secondary'}
                 className={therapist.therapist_available ? 'bg-success text-success-foreground' : 'text-muted-foreground'}
               >
-                {therapist.therapist_available ? 'Available' : 'Not taking new clients'}
+                {therapist.therapist_available ? t('therapistCard.available') : t('therapistCard.notTakingNewClients')}
               </Badge>
             </div>
 
             <p className="mt-2 flex items-center gap-1 text-xs text-primary font-medium">
-              Tap to view full profile
+              {t('therapistCard.tapToViewProfile')}
               <ArrowRight className="w-3.5 h-3.5" />
             </p>
           </div>

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { RefreshCw, ArrowUp, ArrowDown, Minus } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -45,33 +46,48 @@ const SECTIONS = [
 
 type Section = (typeof SECTIONS)[number];
 
-function Stat({ label, value }: { label: string; value: unknown }) {
+const SECTION_KEYS: Record<Section, string> = {
+  'Overview': 'overview',
+  'Today vs yesterday': 'todayVsYesterday',
+  'Growth': 'growth',
+  'Retention': 'retention',
+  'Wellbeing': 'wellbeing',
+  'AI': 'ai',
+  'Therapists': 'therapists',
+  'Communities': 'communities',
+  'Revenue': 'revenue',
+  'Notifications': 'notifications',
+  'Feature usage': 'featureUsage',
+  'Health': 'health',
+};
+
+function Stat({ label, value, t }: { label: string; value: unknown; t: (key: string, opts?: any) => string }) {
   return (
     <div className="rounded-md px-4 py-3" style={{ background: cream, border: `1px solid ${taupeBorder}` }}>
       <p className="text-[10px] uppercase tracking-[0.14em]" style={{ color: taupe }}>{label}</p>
       <p className="text-2xl font-medium mt-1" style={{ color: forest }}>
-        {value === null || value === undefined ? 'Not tracked yet' : String(value)}
+        {value === null || value === undefined ? t('founderPlatformAnalytics.notTrackedYet') : String(value)}
       </p>
     </div>
   );
 }
 
-function Stats({ entries }: { entries: [string, unknown][] }) {
+function Stats({ entries, t }: { entries: [string, unknown][]; t: (key: string, opts?: any) => string }) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
       {entries.map(([label, value]) => (
-        <Stat key={label} label={label} value={value} />
+        <Stat key={label} label={label} value={value} t={t} />
       ))}
     </div>
   );
 }
 
-function Bars({ title, rows, valueKey = 'count' }: { title: string; rows: Row[]; valueKey?: keyof Row }) {
+function Bars({ title, rows, valueKey = 'count', t }: { title: string; rows: Row[]; valueKey?: keyof Row; t: (key: string, opts?: any) => string }) {
   const max = Math.max(1, ...rows.map((r) => Number(r[valueKey] ?? 0)));
   return (
     <div className="mt-5">
       <p className="text-[10px] uppercase tracking-[0.14em] mb-2" style={{ color: taupe }}>{title}</p>
-      {rows.length === 0 && <p className="text-sm" style={{ color: taupe }}>Nothing recorded yet.</p>}
+      {rows.length === 0 && <p className="text-sm" style={{ color: taupe }}>{t('founderPlatformAnalytics.nothingRecordedYet')}</p>}
       <div className="space-y-1.5">
         {rows.map((r) => (
           <div key={r.label ?? r.day ?? String(r.mood)} className="flex items-center gap-3">
@@ -92,7 +108,7 @@ function Bars({ title, rows, valueKey = 'count' }: { title: string; rows: Row[];
   );
 }
 
-function Delta({ label, today, yesterday }: { label: string; today: number; yesterday: number }) {
+function Delta({ label, today, yesterday, t }: { label: string; today: number; yesterday: number; t: (key: string, opts?: any) => string }) {
   const diff = today - yesterday;
   const Icon = diff > 0 ? ArrowUp : diff < 0 ? ArrowDown : Minus;
   const colour = diff > 0 ? '#3F8F65' : diff < 0 ? '#B85A3E' : taupe;
@@ -101,7 +117,7 @@ function Delta({ label, today, yesterday }: { label: string; today: number; yest
       <p className="text-[10px] uppercase tracking-[0.14em]" style={{ color: taupe }}>{label.replace(/_/g, ' ')}</p>
       <p className="text-2xl font-medium mt-1" style={{ color: forest }}>{today}</p>
       <p className="text-xs mt-1 inline-flex items-center gap-1" style={{ color: colour }}>
-        <Icon className="w-3 h-3" /> {Math.abs(diff)} vs yesterday ({yesterday})
+        <Icon className="w-3 h-3" /> {t('founderPlatformAnalytics.vsYesterday', { diff: Math.abs(diff), yesterday })}
       </p>
     </div>
   );
@@ -109,6 +125,7 @@ function Delta({ label, today, yesterday }: { label: string; today: number; yest
 
 /** Founder-only platform analytics, grouped into switchable sections. */
 export function FounderPlatformAnalytics() {
+  const { t } = useTranslation('admin');
   const [data, setData] = useState<Analytics | null>(null);
   const [section, setSection] = useState<Section>('Overview');
   const [loading, setLoading] = useState(true);
@@ -135,25 +152,25 @@ export function FounderPlatformAnalytics() {
     if (!data) return null;
     switch (section) {
       case 'Overview':
-        return <Stats entries={Object.entries(data.overview).map(([k, v]) => [k.replace(/_/g, ' '), v])} />;
+        return <Stats entries={Object.entries(data.overview).map(([k, v]) => [k.replace(/_/g, ' '), v])} t={t} />;
       case 'Today vs yesterday':
         return (
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
             {Object.entries(data.snapshot).map(([k, v]) => (
-              <Delta key={k} label={k} today={v.today} yesterday={v.yesterday} />
+              <Delta key={k} label={k} today={v.today} yesterday={v.yesterday} t={t} />
             ))}
           </div>
         );
       case 'Growth':
         return (
           <>
-            <Bars title="Signups, last 30 days" rows={data.growth.daily_signups} />
-            <Bars title="Where people signed up from" rows={data.growth.sources} />
-            <Bars title="Countries" rows={data.growth.countries} />
+            <Bars title={t('founderPlatformAnalytics.charts.signupsLast30Days')} rows={data.growth.daily_signups} t={t} />
+            <Bars title={t('founderPlatformAnalytics.charts.signupSources')} rows={data.growth.sources} t={t} />
+            <Bars title={t('founderPlatformAnalytics.charts.countries')} rows={data.growth.countries} t={t} />
           </>
         );
       case 'Retention':
-        return <Stats entries={Object.entries(data.retention).map(([k, v]) => [k.replace(/_/g, ' '), v])} />;
+        return <Stats entries={Object.entries(data.retention).map(([k, v]) => [k.replace(/_/g, ' '), v])} t={t} />;
       case 'Wellbeing':
         return (
           <>
@@ -161,16 +178,17 @@ export function FounderPlatformAnalytics() {
               entries={Object.entries(data.wellbeing)
                 .filter(([, v]) => typeof v !== 'object')
                 .map(([k, v]) => [k.replace(/_/g, ' '), v])}
+              t={t}
             />
-            <Bars title="Mood distribution, last 30 days" rows={data.wellbeing.mood_distribution} />
-            <Bars title="Weakest wellbeing dimensions" rows={data.wellbeing.dimensions} valueKey="score" />
-            <Bars title="Assessments completed" rows={data.wellbeing.assessments} />
+            <Bars title={t('founderPlatformAnalytics.charts.moodDistribution')} rows={data.wellbeing.mood_distribution} t={t} />
+            <Bars title={t('founderPlatformAnalytics.charts.weakestDimensions')} rows={data.wellbeing.dimensions} valueKey="score" t={t} />
+            <Bars title={t('founderPlatformAnalytics.charts.assessmentsCompleted')} rows={data.wellbeing.assessments} t={t} />
           </>
         );
       case 'AI':
-        return <Stats entries={Object.entries(data.ai).map(([k, v]) => [k.replace(/_/g, ' '), v])} />;
+        return <Stats entries={Object.entries(data.ai).map(([k, v]) => [k.replace(/_/g, ' '), v])} t={t} />;
       case 'Therapists':
-        return <Stats entries={Object.entries(data.therapists).map(([k, v]) => [k.replace(/_/g, ' '), v])} />;
+        return <Stats entries={Object.entries(data.therapists).map(([k, v]) => [k.replace(/_/g, ' '), v])} t={t} />;
       case 'Communities':
         return (
           <>
@@ -178,8 +196,9 @@ export function FounderPlatformAnalytics() {
               entries={Object.entries(data.community)
                 .filter(([, v]) => typeof v !== 'object')
                 .map(([k, v]) => [k.replace(/_/g, ' '), v])}
+              t={t}
             />
-            <Bars title="Largest circles" rows={data.community.top_circles} />
+            <Bars title={t('founderPlatformAnalytics.charts.largestCircles')} rows={data.community.top_circles} t={t} />
           </>
         );
       case 'Revenue':
@@ -190,51 +209,53 @@ export function FounderPlatformAnalytics() {
                 ...Object.entries(data.revenue)
                   .filter(([, v]) => typeof v !== 'object')
                   .map(([k, v]) => [k.replace(/_/g, ' '), v] as [string, unknown]),
-                ['monthly recurring revenue', null],
-                ['churn rate', null],
+                [t('founderPlatformAnalytics.revenueExtra.mrr'), null],
+                [t('founderPlatformAnalytics.revenueExtra.churnRate'), null],
               ]}
+              t={t}
             />
-            <Bars title="Therapist plans" rows={data.revenue.therapist_subscriptions} />
+            <Bars title={t('founderPlatformAnalytics.charts.therapistPlans')} rows={data.revenue.therapist_subscriptions} t={t} />
           </>
         );
       case 'Notifications':
-        return <Stats entries={Object.entries(data.notifications).map(([k, v]) => [k.replace(/_/g, ' '), v])} />;
+        return <Stats entries={Object.entries(data.notifications).map(([k, v]) => [k.replace(/_/g, ' '), v])} t={t} />;
       case 'Feature usage':
         return (
           <>
-            <Stats entries={Object.entries(data.features.core_30d).map(([k, v]) => [`${k.replace(/_/g, ' ')} (30d)`, v])} />
-            <Bars title="Features used, last 30 days" rows={data.features.feature_usage_30d} />
-            <Bars title="Therapeutic tools used, last 30 days" rows={data.features.tools_30d} />
+            <Stats entries={Object.entries(data.features.core_30d).map(([k, v]) => [`${k.replace(/_/g, ' ')} (30d)`, v])} t={t} />
+            <Bars title={t('founderPlatformAnalytics.charts.featuresUsed30d')} rows={data.features.feature_usage_30d} t={t} />
+            <Bars title={t('founderPlatformAnalytics.charts.toolsUsed30d')} rows={data.features.tools_30d} t={t} />
           </>
         );
       case 'Health':
         return (
           <Stats
             entries={[
-              ['emails failed (7d)', data.notifications.emails_failed_7d],
-              ['crash rate', null],
-              ['api error rate', null],
-              ['ai latency', null],
+              [t('founderPlatformAnalytics.health.emailsFailed7d'), data.notifications.emails_failed_7d],
+              [t('founderPlatformAnalytics.health.crashRate'), null],
+              [t('founderPlatformAnalytics.health.apiErrorRate'), null],
+              [t('founderPlatformAnalytics.health.aiLatency'), null],
             ]}
+            t={t}
           />
         );
       default:
         return null;
     }
-  }, [data, section]);
+  }, [data, section, t]);
 
   return (
     <div className="mb-10">
       <div className="flex items-center justify-between gap-4 mb-3">
         <h2 className="text-[11px] uppercase tracking-[0.2em] font-medium" style={{ color: taupe }}>
-          Platform analytics
+          {t('founderPlatformAnalytics.platformAnalytics')}
         </h2>
         <button
           onClick={() => void load()}
           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs"
           style={{ border: `1px solid ${taupeBorder}`, color: forest }}
         >
-          <RefreshCw className="w-3 h-3" /> Refresh
+          <RefreshCw className="w-3 h-3" /> {t('founderPlatformAnalytics.refresh')}
         </button>
       </div>
 
@@ -250,19 +271,18 @@ export function FounderPlatformAnalytics() {
               color: section === s ? cream : forest,
             }}
           >
-            {s}
+            {t(`founderPlatformAnalytics.sections.${SECTION_KEYS[s]}`)}
           </button>
         ))}
       </div>
 
       {error && <p className="text-sm" style={{ color: '#B85A3E' }}>{error}</p>}
-      {loading && <p className="text-sm" style={{ color: taupe }}>Loading analytics…</p>}
+      {loading && <p className="text-sm" style={{ color: taupe }}>{t('founderPlatformAnalytics.loadingAnalytics')}</p>}
       {body}
 
       {data && (
         <p className="text-[11px] mt-4" style={{ color: taupe }}>
-          Updated {new Date(data.generated_at).toLocaleTimeString()}. Metrics marked “Not tracked yet” have no source
-          of truth in the app — they will stay blank rather than show an invented number.
+          {t('founderPlatformAnalytics.updatedAt', { time: new Date(data.generated_at).toLocaleTimeString() })}
         </p>
       )}
     </div>

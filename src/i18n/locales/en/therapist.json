@@ -443,5 +443,54 @@
     "pending": "Pending Review",
     "notVerified": "Not Verified",
     "submitCredentials": "Submit Credentials"
+  },
+  "therapistCard": {
+    "defaultName": "Therapist",
+    "verified": "Verified therapist",
+    "review_one": "({{count}} review)",
+    "review_other": "({{count}} reviews)",
+    "newToPlatform": "New to platform",
+    "freeFirstConsultation": "Free first consultation",
+    "perSession": "{{amount}}/session",
+    "contactForPricing": "Contact for pricing",
+    "available": "Available",
+    "notTakingNewClients": "Not taking new clients",
+    "tapToViewProfile": "Tap to view full profile"
+  },
+  "therapistReviews": {
+    "reviews": "Reviews",
+    "noReviews": "No reviews yet.",
+    "review_one": "({{count}} review)",
+    "review_other": "({{count}} reviews)",
+    "anonymous": "Anonymous"
+  },
+  "therapistDiscoveryPanel": {
+    "searchPlaceholder": "Search by name, issue, therapy type, or language…",
+    "searchAriaLabel": "Search therapists",
+    "locationAriaLabel": "Location",
+    "anywhereWorldwide": "Anywhere worldwide",
+    "onlineRemote": "Online / remote",
+    "quickPicks": "Quick picks:",
+    "acceptingClients": "Accepting clients",
+    "moreFilters": "More filters",
+    "whatTheyHelpWith": "What they help with",
+    "modality": "Modality",
+    "languagesSpoken": "Languages spoken",
+    "sessionFormat": "Session format",
+    "any": "Any",
+    "inPerson": "In person",
+    "online": "Online",
+    "both": "Both",
+    "acceptingNewClients": "Accepting new clients",
+    "loading": "Loading…",
+    "noMatches": "No therapists match that just yet. our network is growing worldwide. You can also explore the external directories below.",
+    "quickPickOptions": {
+      "anxiety": "Anxiety",
+      "depression": "Depression",
+      "trauma": "Trauma",
+      "relationships": "Relationships",
+      "grief": "Grief",
+      "stressBurnout": "Stress & burnout"
+    }
   }
 }

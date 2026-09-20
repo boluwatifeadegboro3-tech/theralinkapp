@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Check, Sparkles, Zap, Crown, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -14,6 +15,7 @@ interface SubscriptionCardProps {
 }
 
 export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
+  const { t } = useTranslation('subscription');
   const { tier, isPremium, subscriptionEnd, loading, createCheckout, openCustomerPortal } = useSubscription();
   const [checkoutLoading, setCheckoutLoading] = useState<'monthly' | 'annual' | null>(null);
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'annual'>('monthly');
@@ -25,8 +27,8 @@ export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
       await createCheckout(priceType);
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to start checkout. Please try again.',
+        title: t('subscriptionCard.checkoutErrorTitle'),
+        description: t('subscriptionCard.checkoutErrorDesc'),
         variant: 'destructive',
       });
     } finally {
@@ -40,8 +42,8 @@ export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
       await openCustomerPortal();
     } catch (error) {
       toast({
-        title: 'Error',
-        description: 'Failed to open subscription management.',
+        title: t('subscriptionCard.checkoutErrorTitle'),
+        description: t('subscriptionCard.manageErrorDesc'),
         variant: 'destructive',
       });
     } finally {
@@ -68,7 +70,7 @@ export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Crown className="w-5 h-5 text-primary" />
-              <CardTitle className="text-lg">Premium Active</CardTitle>
+              <CardTitle className="text-lg">{t('subscriptionCard.premiumActive')}</CardTitle>
             </div>
             <Badge variant="outline" className="bg-primary/10 text-primary border-primary/30">
               {SUBSCRIPTION_TIERS[tier].name}
@@ -76,21 +78,21 @@ export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
           </div>
           {subscriptionEnd && (
             <CardDescription>
-              Renews on {new Date(subscriptionEnd).toLocaleDateString()}
+              {t('subscriptionCard.renewsOn', { date: new Date(subscriptionEnd).toLocaleDateString() })}
             </CardDescription>
           )}
         </CardHeader>
         <CardFooter>
-          <Button 
-            variant="outline" 
-            size="sm" 
+          <Button
+            variant="outline"
+            size="sm"
             onClick={handleManage}
             disabled={checkoutLoading !== null}
           >
             {checkoutLoading ? (
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
             ) : null}
-            Manage Subscription
+            {t('subscriptionCard.manageSubscription')}
           </Button>
         </CardFooter>
       </Card>
@@ -108,19 +110,19 @@ export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
             <div className="flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-primary" />
               <div>
-                <p className="font-semibold text-sm">Upgrade to Premium</p>
-                <p className="text-xs text-muted-foreground">Unlimited AI chat & more</p>
+                <p className="font-semibold text-sm">{t('subscriptionCard.upgradeToPremium')}</p>
+                <p className="text-xs text-muted-foreground">{t('subscriptionCard.unlimitedAiChat')}</p>
               </div>
             </div>
-            <Button 
-              size="sm" 
+            <Button
+              size="sm"
               onClick={() => handleSubscribe('monthly')}
               disabled={checkoutLoading !== null}
             >
               {checkoutLoading ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
-                'Upgrade'
+                t('subscriptionCard.upgrade')
               )}
             </Button>
           </div>
@@ -140,9 +142,9 @@ export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Crown className="w-5 h-5 text-primary" />
-              <CardTitle>Premium</CardTitle>
+              <CardTitle>{t('subscriptionCard.premium')}</CardTitle>
             </div>
-            <Badge className="bg-primary text-primary-foreground">Upgrade</Badge>
+            <Badge className="bg-primary text-primary-foreground">{t('subscriptionCard.upgrade')}</Badge>
           </div>
 
           {/* Billing toggle */}
@@ -156,7 +158,7 @@ export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
                   : 'text-muted-foreground hover:text-foreground'
               )}
             >
-              Monthly
+              {t('subscriptionCard.monthly')}
             </button>
             <button
               onClick={() => setBillingCycle('annual')}
@@ -167,7 +169,7 @@ export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
                   : 'text-muted-foreground hover:text-foreground'
               )}
             >
-              Annual
+              {t('subscriptionCard.annual')}
               <span className="ml-1 text-xs text-primary font-semibold">{PRICING.annual.savings}</span>
             </button>
           </div>
@@ -177,7 +179,7 @@ export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
               £{billingCycle === 'monthly' ? PRICING.monthly.amount : PRICING.annual.amount}
             </span>
             <span className="text-muted-foreground">
-              /{billingCycle === 'monthly' ? 'month' : 'year'}
+              {billingCycle === 'monthly' ? t('subscriptionCard.perMonth') : t('subscriptionCard.perYear')}
             </span>
           </div>
         </CardHeader>
@@ -198,7 +200,7 @@ export function SubscriptionCard({ compact = false }: SubscriptionCardProps) {
             {checkoutLoading ? (
               <Loader2 className="w-4 h-4 mr-2 animate-spin" />
             ) : null}
-            {billingCycle === 'monthly' ? 'Subscribe Monthly' : 'Subscribe Annually'}
+            {billingCycle === 'monthly' ? t('subscriptionCard.subscribeMonthly') : t('subscriptionCard.subscribeAnnually')}
           </Button>
         </CardFooter>
       </Card>

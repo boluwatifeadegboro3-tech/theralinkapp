@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ChevronDown, Search } from 'lucide-react';
 import { FOCUS_AREAS } from '@/lib/therapistFocusAreas';
 
@@ -93,6 +94,7 @@ interface Props {
 export function TherapistDiscoveryPanel({
   therapists, loading, renderCard, ink, inkSoft, forestDeep, sage, cream,
 }: Props) {
+  const { t } = useTranslation('therapist');
   const [query, setQuery] = useState('');
   const [debouncedQuery, setDebouncedQuery] = useState('');
   const [location, setLocation] = useState<string>(''); // '', region name, or '__online'
@@ -168,7 +170,14 @@ export function TherapistDiscoveryPanel({
   const chipOn = { background: forestDeep, color: cream, borderColor: forestDeep };
   const chipOff = { background: cream, color: ink, borderColor: `${sage}88` };
 
-  const QUICK_PICKS = ['Anxiety', 'Depression', 'Trauma', 'Relationships', 'Grief', 'Stress & burnout'];
+  const QUICK_PICKS = [
+    t('therapistDiscoveryPanel.quickPickOptions.anxiety'),
+    t('therapistDiscoveryPanel.quickPickOptions.depression'),
+    t('therapistDiscoveryPanel.quickPickOptions.trauma'),
+    t('therapistDiscoveryPanel.quickPickOptions.relationships'),
+    t('therapistDiscoveryPanel.quickPickOptions.grief'),
+    t('therapistDiscoveryPanel.quickPickOptions.stressBurnout'),
+  ];
   const countryOptions = useMemo(() => {
     const countries = new Set<string>();
     for (const t of therapists) {
@@ -190,10 +199,10 @@ export function TherapistDiscoveryPanel({
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search by name, issue, therapy type, or language…"
+            placeholder={t('therapistDiscoveryPanel.searchPlaceholder')}
             className="flex-1 bg-transparent outline-none text-[14px] placeholder:opacity-60"
             style={{ color: ink }}
-            aria-label="Search therapists"
+            aria-label={t('therapistDiscoveryPanel.searchAriaLabel')}
           />
         </div>
         <select
@@ -201,10 +210,10 @@ export function TherapistDiscoveryPanel({
           onChange={(e) => setLocation(e.target.value)}
           className="rounded-xl px-3 py-2 text-[14px] outline-none"
           style={{ background: cream, border: `1px solid ${sage}66`, color: ink }}
-          aria-label="Location"
+          aria-label={t('therapistDiscoveryPanel.locationAriaLabel')}
         >
-          <option value="">Anywhere worldwide</option>
-          <option value="__online">Online / remote</option>
+          <option value="">{t('therapistDiscoveryPanel.anywhereWorldwide')}</option>
+          <option value="__online">{t('therapistDiscoveryPanel.onlineRemote')}</option>
           {countryOptions.map((c) => <option key={c} value={c}>{c}</option>)}
           {UK_REGIONS.map((r) => <option key={r} value={r}>{r}</option>)}
         </select>
@@ -212,7 +221,7 @@ export function TherapistDiscoveryPanel({
 
       {/* Quick picks */}
       <div className="flex flex-wrap items-center gap-1.5 mb-3">
-        <span className="text-[12px] mr-1" style={{ color: inkSoft }}>Quick picks:</span>
+        <span className="text-[12px] mr-1" style={{ color: inkSoft }}>{t('therapistDiscoveryPanel.quickPicks')}</span>
         {QUICK_PICKS.map((q) => {
           const on = focusAreas.includes(q);
           return (
@@ -234,7 +243,7 @@ export function TherapistDiscoveryPanel({
           style={acceptingOnly
             ? { background: forestDeep, color: cream, borderColor: forestDeep }
             : { background: cream, color: ink, borderColor: `${sage}88` }}
-        >Accepting clients</button>
+        >{t('therapistDiscoveryPanel.acceptingClients')}</button>
       </div>
 
       {/* More filters expander */}
@@ -245,7 +254,7 @@ export function TherapistDiscoveryPanel({
         style={{ color: forestDeep }}
         aria-expanded={showMore}
       >
-        More filters
+        {t('therapistDiscoveryPanel.moreFilters')}
         <ChevronDown
           className="h-4 w-4 transition-transform"
           style={{ transform: showMore ? 'rotate(180deg)' : 'none' }}
@@ -258,7 +267,7 @@ export function TherapistDiscoveryPanel({
           style={{ background: cream, border: `1px solid ${sage}55` }}
         >
           <div>
-            <div className="text-[12px] mb-2" style={{ color: inkSoft }}>What they help with</div>
+            <div className="text-[12px] mb-2" style={{ color: inkSoft }}>{t('therapistDiscoveryPanel.whatTheyHelpWith')}</div>
             <div className="flex flex-wrap gap-1.5">
               {FOCUS_AREAS.map(f => {
                 const on = focusAreas.includes(f);
@@ -276,7 +285,7 @@ export function TherapistDiscoveryPanel({
           </div>
 
           <div>
-            <div className="text-[12px] mb-2" style={{ color: inkSoft }}>Modality</div>
+            <div className="text-[12px] mb-2" style={{ color: inkSoft }}>{t('therapistDiscoveryPanel.modality')}</div>
             <div className="flex flex-wrap gap-1.5">
               {MODALITIES.map(m => {
                 const on = modalities.includes(m);
@@ -294,7 +303,7 @@ export function TherapistDiscoveryPanel({
           </div>
 
           <div>
-            <div className="text-[12px] mb-2" style={{ color: inkSoft }}>Languages spoken</div>
+            <div className="text-[12px] mb-2" style={{ color: inkSoft }}>{t('therapistDiscoveryPanel.languagesSpoken')}</div>
             <div className="flex flex-wrap gap-1.5">
               {LANGUAGES.map(l => {
                 const on = languages.includes(l);
@@ -313,13 +322,13 @@ export function TherapistDiscoveryPanel({
 
           <div className="flex flex-wrap items-center gap-4">
             <div>
-              <div className="text-[12px] mb-2" style={{ color: inkSoft }}>Session format</div>
+              <div className="text-[12px] mb-2" style={{ color: inkSoft }}>{t('therapistDiscoveryPanel.sessionFormat')}</div>
               <div className="flex gap-1.5">
                 {[
-                  { v: '', l: 'Any' },
-                  { v: 'in_person', l: 'In person' },
-                  { v: 'online', l: 'Online' },
-                  { v: 'both', l: 'Both' },
+                  { v: '', l: t('therapistDiscoveryPanel.any') },
+                  { v: 'in_person', l: t('therapistDiscoveryPanel.inPerson') },
+                  { v: 'online', l: t('therapistDiscoveryPanel.online') },
+                  { v: 'both', l: t('therapistDiscoveryPanel.both') },
                 ].map(({ v, l }) => {
                   const on = sessionFormat === v;
                   return (
@@ -343,7 +352,7 @@ export function TherapistDiscoveryPanel({
                 className="h-4 w-4 accent-current"
                 style={{ accentColor: forestDeep }}
               />
-              Accepting new clients
+              {t('therapistDiscoveryPanel.acceptingNewClients')}
             </label>
           </div>
         </div>
@@ -352,7 +361,7 @@ export function TherapistDiscoveryPanel({
       {/* Results */}
       {loading ? (
         <div className="text-center py-12 text-[14px]" style={{ color: inkSoft, fontStyle: 'italic' }}>
-          Loading…
+          {t('therapistDiscoveryPanel.loading')}
         </div>
       ) : filtered.length === 0 ? (
         <div
@@ -363,8 +372,7 @@ export function TherapistDiscoveryPanel({
             className="text-[15px] italic leading-relaxed"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: inkSoft }}
           >
-            No therapists match that just yet. our network is growing worldwide. You can also explore
-            the external directories below.
+            {t('therapistDiscoveryPanel.noMatches')}
           </p>
         </div>
       ) : (

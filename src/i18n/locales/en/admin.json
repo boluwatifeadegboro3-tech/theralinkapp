@@ -82,5 +82,97 @@
     "circleAnalytics": "Circle Analytics",
     "trackPopularity": "Track Popularity",
     "funnelAnalysis": "Funnel Analysis"
+  },
+  "founderCopilot": {
+    "todaysBriefing": "Today's briefing",
+    "regenerate": "Regenerate",
+    "readingNumbers": "Reading the numbers…",
+    "askPlaceholder": "Ask about the numbers — e.g. why are therapists not activating?",
+    "thinking": "Thinking…",
+    "ask": "Ask",
+    "couldNotAnswer": "Could not answer: {{error}}",
+    "noAnswerReturned": "No answer returned."
+  },
+  "founderLiveUsers": {
+    "livePresence": "Live presence",
+    "refresh": "Refresh",
+    "onlineNow": "Online now",
+    "activeToday": "Active today",
+    "activeThisWeek": "Active this week",
+    "activeThisMonth": "Active this month",
+    "totalUsers": "Total users",
+    "searchPlaceholder": "Search by name or email",
+    "loadingUsers": "Loading users…",
+    "noUsersMatch": "No users match that search.",
+    "never": "Never",
+    "now": "Now",
+    "secondsAgo": "{{count}} seconds ago",
+    "minutesSecondsAgo": "{{minutes}}m {{seconds}}s ago",
+    "hoursMinutesAgo": "{{hours}}h {{minutes}}m ago",
+    "yesterday": "Yesterday",
+    "daysAgo": "{{count}} days ago",
+    "columns": {
+      "user": "User",
+      "signedUpFrom": "Signed up from",
+      "role": "Role",
+      "region": "Region",
+      "therapist": "Therapist",
+      "checkIns": "Check-ins",
+      "journals": "Journals",
+      "ai": "AI",
+      "streak": "Streak",
+      "lastActive": "Last active",
+      "lastSeen": "Last seen"
+    },
+    "direct": "Direct",
+    "therapistLabel": "Therapist",
+    "client": "Client",
+    "connected": "Connected",
+    "online": "Online"
+  },
+  "founderPlatformAnalytics": {
+    "platformAnalytics": "Platform analytics",
+    "refresh": "Refresh",
+    "loadingAnalytics": "Loading analytics…",
+    "notTrackedYet": "Not tracked yet",
+    "nothingRecordedYet": "Nothing recorded yet.",
+    "updatedAt": "Updated {{time}}. Metrics marked “Not tracked yet” have no source of truth in the app — they will stay blank rather than show an invented number.",
+    "vsYesterday": "{{diff}} vs yesterday ({{yesterday}})",
+    "sections": {
+      "overview": "Overview",
+      "todayVsYesterday": "Today vs yesterday",
+      "growth": "Growth",
+      "retention": "Retention",
+      "wellbeing": "Wellbeing",
+      "ai": "AI",
+      "therapists": "Therapists",
+      "communities": "Communities",
+      "revenue": "Revenue",
+      "notifications": "Notifications",
+      "featureUsage": "Feature usage",
+      "health": "Health"
+    },
+    "charts": {
+      "signupsLast30Days": "Signups, last 30 days",
+      "signupSources": "Where people signed up from",
+      "countries": "Countries",
+      "moodDistribution": "Mood distribution, last 30 days",
+      "weakestDimensions": "Weakest wellbeing dimensions",
+      "assessmentsCompleted": "Assessments completed",
+      "largestCircles": "Largest circles",
+      "therapistPlans": "Therapist plans",
+      "featuresUsed30d": "Features used, last 30 days",
+      "toolsUsed30d": "Therapeutic tools used, last 30 days"
+    },
+    "revenueExtra": {
+      "mrr": "monthly recurring revenue",
+      "churnRate": "churn rate"
+    },
+    "health": {
+      "emailsFailed7d": "emails failed (7d)",
+      "crashRate": "crash rate",
+      "apiErrorRate": "api error rate",
+      "aiLatency": "ai latency"
+    }
   }
 }

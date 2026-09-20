@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { CreditCard, Receipt, ArrowUpRight, Users, Calendar, Loader2, Mail } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -34,6 +35,7 @@ const SEAT_PRICING: Record<number, number> = {
 };
 
 export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTabProps) {
+  const { t } = useTranslation('enterprise');
   const { toast } = useToast();
   const [loadingPortal, setLoadingPortal] = useState(false);
 
@@ -54,8 +56,8 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
     } catch (error) {
       console.error('Error opening billing portal:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to open billing portal. Please try again.',
+        title: t('orgBilling.errorTitle'),
+        description: t('orgBilling.portalErrorDesc'),
         variant: 'destructive',
       });
     } finally {
@@ -68,7 +70,7 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
       <Card>
         <CardContent className="p-6">
           <p className="text-muted-foreground text-center">
-            No active license found for this organization.
+            {t('orgBilling.noLicense')}
           </p>
         </CardContent>
       </Card>
@@ -80,7 +82,7 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
       <Card>
         <CardContent className="p-6">
           <p className="text-muted-foreground text-center">
-            Only organization administrators can manage billing.
+            {t('orgBilling.adminOnly')}
           </p>
         </CardContent>
       </Card>
@@ -89,9 +91,9 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
 
   const seatUsagePercent = (license.used_seats / license.seat_count) * 100;
   const monthlyPrice = SEAT_PRICING[license.seat_count] || 0;
-  const nextBillingDate = license.expires_at 
+  const nextBillingDate = license.expires_at
     ? format(new Date(license.expires_at), 'MMMM d, yyyy')
-    : 'N/A';
+    : t('orgBilling.notAvailable');
   
   // Detect admin-free or free licenses
   const isFreeLicense = license.license_type === 'admin_free' || license.billing_period === 'free';
@@ -103,32 +105,32 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <CreditCard className="w-5 h-5" />
-            Current Plan
+            {t('orgBilling.currentPlan')}
           </CardTitle>
           <CardDescription>
-            Your organization's subscription details
+            {t('orgBilling.currentPlanDesc')}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-2xl font-bold">
-                {license.seat_count} Seats
+                {t('orgBilling.seatsCount', { count: license.seat_count })}
               </p>
               <p className="text-muted-foreground">
-                {license.license_type.charAt(0).toUpperCase() + license.license_type.slice(1)} License
+                {t('orgBilling.licenseType', { type: license.license_type.charAt(0).toUpperCase() + license.license_type.slice(1) })}
               </p>
             </div>
             <div className="text-right">
               {isFreeLicense ? (
                 <>
-                  <Badge className="bg-sage text-cream">Complimentary</Badge>
-                  <p className="text-sm text-muted-foreground mt-1">Admin Plan</p>
+                  <Badge className="bg-sage text-cream">{t('orgBilling.complimentary')}</Badge>
+                  <p className="text-sm text-muted-foreground mt-1">{t('orgBilling.adminPlan')}</p>
                 </>
               ) : (
                 <>
                   <p className="text-2xl font-bold">
-                    £{monthlyPrice}<span className="text-sm font-normal text-muted-foreground">/month</span>
+                    £{monthlyPrice}<span className="text-sm font-normal text-muted-foreground">{t('orgBilling.perMonth')}</span>
                   </p>
                   <Badge variant="secondary" className="capitalize">
                     {license.billing_period}
@@ -143,15 +145,15 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
             <div className="flex items-center justify-between text-sm">
               <span className="flex items-center gap-2">
                 <Users className="w-4 h-4" />
-                Seat Usage
+                {t('orgBilling.seatUsage')}
               </span>
               <span className="font-medium">
-                {license.used_seats} / {license.seat_count} (admin excluded)
+                {t('orgBilling.seatUsageValue', { used: license.used_seats, total: license.seat_count })}
               </span>
             </div>
             <Progress value={seatUsagePercent} className="h-2" />
             <p className="text-xs text-muted-foreground">
-              {license.seat_count - license.used_seats} seats available
+              {t('orgBilling.seatsAvailable', { count: license.seat_count - license.used_seats })}
             </p>
           </div>
 
@@ -160,7 +162,7 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
             <div className="flex items-center gap-3 p-3 bg-muted/50 rounded-lg">
               <Calendar className="w-5 h-5 text-muted-foreground" />
               <div>
-                <p className="text-sm font-medium">Next Billing Date</p>
+                <p className="text-sm font-medium">{t('orgBilling.nextBillingDate')}</p>
                 <p className="text-sm text-muted-foreground">{nextBillingDate}</p>
               </div>
             </div>
@@ -174,15 +176,14 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Receipt className="w-5 h-5" />
-              Plan Information
+              {t('orgBilling.planInformation')}
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="text-center py-4">
-              <Badge className="bg-sage text-cream mb-3">Complimentary Admin Plan</Badge>
+              <Badge className="bg-sage text-cream mb-3">{t('orgBilling.complimentaryAdminPlan')}</Badge>
               <p className="text-muted-foreground">
-                This organization is on a complimentary plan for platform administrators.
-                No billing management is required.
+                {t('orgBilling.complimentaryPlanBody')}
               </p>
             </div>
           </CardContent>
@@ -192,16 +193,16 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Receipt className="w-5 h-5" />
-              Billing Management
+              {t('orgBilling.billingManagement')}
             </CardTitle>
             <CardDescription>
-              Manage your subscription and payment methods
+              {t('orgBilling.billingManagementDesc')}
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 className="justify-between"
                 onClick={openBillingPortal}
                 disabled={loadingPortal}
@@ -209,18 +210,18 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
                 {loadingPortal ? (
                   <>
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Loading...
+                    {t('orgBilling.loading')}
                   </>
                 ) : (
                   <>
-                    <span>Upgrade / Downgrade Plan</span>
+                    <span>{t('orgBilling.upgradeDowngradePlan')}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </>
                 )}
               </Button>
 
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 className="justify-between"
                 onClick={openBillingPortal}
                 disabled={loadingPortal}
@@ -228,18 +229,18 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
                 {loadingPortal ? (
                   <>
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Loading...
+                    {t('orgBilling.loading')}
                   </>
                 ) : (
                   <>
-                    <span>Update Payment Method</span>
+                    <span>{t('orgBilling.updatePaymentMethod')}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </>
                 )}
               </Button>
 
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 className="justify-between"
                 onClick={openBillingPortal}
                 disabled={loadingPortal}
@@ -247,18 +248,18 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
                 {loadingPortal ? (
                   <>
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Loading...
+                    {t('orgBilling.loading')}
                   </>
                 ) : (
                   <>
-                    <span>View Invoices</span>
+                    <span>{t('orgBilling.viewInvoices')}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </>
                 )}
               </Button>
 
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 className="justify-between text-destructive hover:text-destructive"
                 onClick={openBillingPortal}
                 disabled={loadingPortal}
@@ -266,11 +267,11 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
                 {loadingPortal ? (
                   <>
                     <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                    Loading...
+                    {t('orgBilling.loading')}
                   </>
                 ) : (
                   <>
-                    <span>Cancel Subscription</span>
+                    <span>{t('orgBilling.cancelSubscription')}</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </>
                 )}
@@ -278,7 +279,7 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
             </div>
 
             <p className="text-xs text-muted-foreground">
-              You'll be redirected to our secure billing portal powered by Stripe
+              {t('orgBilling.stripeRedirectNotice')}
             </p>
           </CardContent>
         </Card>
@@ -290,16 +291,16 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
           <CardContent className="p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-medium">Need more seats?</p>
+                <p className="font-medium">{t('orgBilling.needMoreSeats')}</p>
                 <p className="text-sm text-muted-foreground">
-                  Upgrade to support your growing team
+                  {t('orgBilling.upgradeGrowingTeam')}
                 </p>
               </div>
               <Button onClick={openBillingPortal} disabled={loadingPortal}>
                 {loadingPortal ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
                 ) : (
-                  'Upgrade Now'
+                  t('orgBilling.upgradeNow')
                 )}
               </Button>
             </div>
@@ -313,15 +314,15 @@ export function OrgBillingTab({ license, isAdmin, organizationId }: OrgBillingTa
           <CardContent className="p-6">
             <div className="flex items-center justify-between flex-wrap gap-4">
               <div>
-                <p className="font-medium">Need more than {license.seat_count} seats?</p>
+                <p className="font-medium">{t('orgBilling.needMoreThanSeats', { count: license.seat_count })}</p>
                 <p className="text-sm text-muted-foreground">
-                  Contact our enterprise team for custom pricing and solutions
+                  {t('orgBilling.contactEnterpriseTeam')}
                 </p>
               </div>
               <a href="mailto:info@theralinkapp.me?subject=Enterprise Seat Upgrade Request">
                 <Button variant="outline">
                   <Mail className="w-4 h-4 mr-2" />
-                  Contact Us
+                  {t('orgBilling.contactUs')}
                 </Button>
               </a>
             </div>

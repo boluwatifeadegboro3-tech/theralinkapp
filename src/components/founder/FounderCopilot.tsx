@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Sparkles, RefreshCw, Send } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -13,6 +14,7 @@ const taupeBorder = '#E3DDD3';
  * not re-bill a generation.
  */
 export function FounderCopilot() {
+  const { t } = useTranslation('admin');
   const [briefing, setBriefing] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -60,10 +62,10 @@ export function FounderCopilot() {
     });
     setAsking(false);
     if (fnError) {
-      setAnswer(`Could not answer: ${fnError.message}`);
+      setAnswer(t('founderCopilot.couldNotAnswer', { error: fnError.message }));
       return;
     }
-    setAnswer((data as any)?.briefing || 'No answer returned.');
+    setAnswer((data as any)?.briefing || t('founderCopilot.noAnswerReturned'));
   };
 
   return (
@@ -75,7 +77,7 @@ export function FounderCopilot() {
         <div className="flex items-center gap-2">
           <Sparkles className="w-3.5 h-3.5" style={{ color: forest }} />
           <h2 className="text-[11px] uppercase tracking-[0.2em] font-medium" style={{ color: taupe }}>
-            Today's briefing
+            {t('founderCopilot.todaysBriefing')}
           </h2>
         </div>
         <button
@@ -84,12 +86,12 @@ export function FounderCopilot() {
           className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs"
           style={{ border: `1px solid ${taupeBorder}`, color: forest }}
         >
-          <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} /> Regenerate
+          <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} /> {t('founderCopilot.regenerate')}
         </button>
       </div>
 
       {error && <p className="text-sm" style={{ color: '#B85A3E' }}>{error}</p>}
-      {loading && !briefing && <p className="text-sm" style={{ color: taupe }}>Reading the numbers…</p>}
+      {loading && !briefing && <p className="text-sm" style={{ color: taupe }}>{t('founderCopilot.readingNumbers')}</p>}
       {briefing && (
         <div className="space-y-1.5 text-sm leading-relaxed" style={{ color: forest }}>
           {briefing.split('\n').filter(Boolean).map((line, i) => (
@@ -104,7 +106,7 @@ export function FounderCopilot() {
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && ask()}
-            placeholder="Ask about the numbers — e.g. why are therapists not activating?"
+            placeholder={t('founderCopilot.askPlaceholder')}
             maxLength={500}
             className="flex-1 px-3 py-2 rounded-md text-sm bg-transparent outline-none"
             style={{ border: `1px solid ${taupeBorder}`, color: forest }}
@@ -115,7 +117,7 @@ export function FounderCopilot() {
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md text-sm disabled:opacity-50"
             style={{ border: `1px solid ${taupeBorder}`, color: forest }}
           >
-            <Send className="w-3.5 h-3.5" /> {asking ? 'Thinking…' : 'Ask'}
+            <Send className="w-3.5 h-3.5" /> {asking ? t('founderCopilot.thinking') : t('founderCopilot.ask')}
           </button>
         </div>
         {answer && (

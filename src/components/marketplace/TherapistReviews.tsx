@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Star } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { format } from '@/lib/dateFormat';
@@ -17,6 +18,7 @@ interface TherapistReviewsProps {
 }
 
 export function TherapistReviews({ therapistId }: TherapistReviewsProps) {
+  const { t } = useTranslation('therapist');
   const [reviews, setReviews] = useState<Review[]>([]);
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({ average: 0, count: 0 });
@@ -65,8 +67,8 @@ export function TherapistReviews({ therapistId }: TherapistReviewsProps) {
   if (reviews.length === 0) {
     return (
       <div>
-        <h3 className="font-semibold mb-2">Reviews</h3>
-        <p className="text-sm text-muted-foreground">No reviews yet.</p>
+        <h3 className="font-semibold mb-2">{t('therapistReviews.reviews')}</h3>
+        <p className="text-sm text-muted-foreground">{t('therapistReviews.noReviews')}</p>
       </div>
     );
   }
@@ -74,12 +76,12 @@ export function TherapistReviews({ therapistId }: TherapistReviewsProps) {
   return (
     <div>
       <div className="flex items-center justify-between mb-4">
-        <h3 className="font-semibold">Reviews</h3>
+        <h3 className="font-semibold">{t('therapistReviews.reviews')}</h3>
         <div className="flex items-center gap-1">
           <Star className="w-5 h-5 text-warning fill-warning" />
           <span className="font-semibold">{stats.average.toFixed(1)}</span>
           <span className="text-muted-foreground">
-            ({stats.count} review{stats.count !== 1 ? 's' : ''})
+            {t('therapistReviews.review', { count: stats.count })}
           </span>
         </div>
       </div>
@@ -95,7 +97,7 @@ export function TherapistReviews({ therapistId }: TherapistReviewsProps) {
                   </span>
                 </div>
                 <span className="font-medium">
-                  {review.reviewer?.nickname || 'Anonymous'}
+                  {review.reviewer?.nickname || t('therapistReviews.anonymous')}
                 </span>
               </div>
               <div className="flex items-center gap-2">
