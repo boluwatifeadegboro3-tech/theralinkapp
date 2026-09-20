@@ -5,6 +5,7 @@ import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer } from 'recharts';
 import { Activity, Users, TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { format } from '@/lib/dateFormat';
 import type { DailyMetric } from '@/hooks/useAdminAnalytics';
+import { useTranslation } from 'react-i18next';
 
 interface EngagementMetricsProps {
   dailyCheckIns: DailyMetric[];
@@ -21,6 +22,8 @@ export function EngagementMetrics({
   avgCheckInsPerUser,
   checkInGrowthPercent,
 }: EngagementMetricsProps) {
+  const { t } = useTranslation('admin');
+
   const chartData = useMemo(() => {
     // Show last 14 days for better visualization
     return dailyCheckIns.slice(-14).map(item => ({
@@ -31,7 +34,7 @@ export function EngagementMetrics({
 
   const chartConfig = {
     count: {
-      label: 'Check-ins',
+      label: t('engagementMetrics.chartLabelCheckIns'),
       color: 'hsl(var(--secondary))',
     },
   };
@@ -39,13 +42,18 @@ export function EngagementMetrics({
   const TrendIcon = checkInGrowthPercent > 0 ? TrendingUp : checkInGrowthPercent < 0 ? TrendingDown : Minus;
   const trendColor = checkInGrowthPercent > 0 ? 'text-success' : checkInGrowthPercent < 0 ? 'text-destructive' : 'text-muted-foreground';
 
-  const trendWord = checkInGrowthPercent > 0 ? 'up' : checkInGrowthPercent < 0 ? 'down' : 'flat';
-  const insight = `${dailyActiveUsers} ${dailyActiveUsers === 1 ? 'person' : 'people'} used Theralink today, ${weeklyActiveUsers} this week. Check-ins are ${trendWord} ${Math.abs(checkInGrowthPercent).toFixed(0)}% vs last week.`;
+  const trendWord = checkInGrowthPercent > 0 ? t('engagementMetrics.trendUp') : checkInGrowthPercent < 0 ? t('engagementMetrics.trendDown') : t('engagementMetrics.trendFlat');
+  const insight = t('engagementMetrics.insight', {
+    count: dailyActiveUsers,
+    weekly: weeklyActiveUsers,
+    trend: trendWord,
+    percent: Math.abs(checkInGrowthPercent).toFixed(0),
+  });
 
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-base font-medium">Who's using the app</CardTitle>
+        <CardTitle className="text-base font-medium">{t('engagementMetrics.title')}</CardTitle>
         <CardDescription className="font-serif italic text-foreground/80">{insight}</CardDescription>
       </CardHeader>
       <CardContent>
@@ -56,14 +64,14 @@ export function EngagementMetrics({
               <Activity className="h-4 w-4 text-primary" />
             </div>
             <div className="text-xl font-bold">{dailyActiveUsers}</div>
-            <div className="text-xs text-muted-foreground">Active today</div>
+            <div className="text-xs text-muted-foreground">{t('engagementMetrics.activeToday')}</div>
           </div>
           <div className="text-center p-3 rounded-lg bg-muted/50">
             <div className="flex items-center justify-center gap-1 mb-1">
               <Users className="h-4 w-4 text-primary" />
             </div>
             <div className="text-xl font-bold">{weeklyActiveUsers}</div>
-            <div className="text-xs text-muted-foreground">Active this week</div>
+            <div className="text-xs text-muted-foreground">{t('engagementMetrics.activeThisWeek')}</div>
           </div>
           <div className="text-center p-3 rounded-lg bg-muted/50">
             <div className="flex items-center justify-center gap-1 mb-1">
@@ -72,12 +80,12 @@ export function EngagementMetrics({
             <div className={`text-xl font-bold ${trendColor}`}>
               {checkInGrowthPercent > 0 ? '+' : ''}{checkInGrowthPercent.toFixed(0)}%
             </div>
-            <div className="text-xs text-muted-foreground">vs last week</div>
+            <div className="text-xs text-muted-foreground">{t('engagementMetrics.vsLastWeek')}</div>
           </div>
         </div>
 
         <div className="text-sm text-muted-foreground mb-2">
-          On average, each person checks in {avgCheckInsPerUser.toFixed(1)} times.
+          {t('engagementMetrics.averageCheckIns', { avg: avgCheckInsPerUser.toFixed(1) })}
         </div>
 
         <ChartContainer config={chartConfig} className="h-[160px]">

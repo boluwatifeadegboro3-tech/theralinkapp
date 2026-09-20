@@ -3,6 +3,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type { CircleWithMembers } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface ObservableCircleCardProps {
   circle: CircleWithMembers;
@@ -21,6 +22,8 @@ export function ObservableCircleCard({
   onLeaveAsObserver,
   onGetMeetingLink,
 }: ObservableCircleCardProps) {
+  const { t } = useTranslation('moderator');
+
   return (
     <Card className={circle.is_observing ? 'border-primary/30 bg-primary/5' : ''}>
       <CardContent className="pt-4">
@@ -38,7 +41,7 @@ export function ObservableCircleCard({
               {circle.is_observing && (
                 <Badge variant="outline" className="text-xs">
                   <Eye className="h-3 w-3 mr-1" />
-                  Observing
+                  {t('observableCircleCard.observing')}
                 </Badge>
               )}
             </div>
@@ -47,7 +50,7 @@ export function ObservableCircleCard({
           <div className="flex items-center gap-2 flex-wrap justify-end">
             <Badge variant="secondary">
               <Users className="h-3 w-3 mr-1" />
-              {circle.member_count}/10
+              {t('observableCircleCard.members', { count: circle.member_count })}
             </Badge>
             {circle.is_observing ? (
               <>
@@ -57,7 +60,7 @@ export function ObservableCircleCard({
                   onClick={() => onGetMeetingLink(circle.id)}
                 >
                   <ExternalLink className="h-4 w-4 mr-1" />
-                  Join Meeting
+                  {t('observableCircleCard.joinMeeting')}
                 </Button>
                 <Button
                   variant="outline"
@@ -66,7 +69,7 @@ export function ObservableCircleCard({
                   disabled={leavingCircleId === circle.id}
                 >
                   <LogOut className="h-4 w-4 mr-1" />
-                  {leavingCircleId === circle.id ? 'Leaving...' : 'Leave'}
+                  {leavingCircleId === circle.id ? t('observableCircleCard.leaving') : t('observableCircleCard.leave')}
                 </Button>
               </>
             ) : (
@@ -77,7 +80,7 @@ export function ObservableCircleCard({
                 disabled={joiningCircleId === circle.id}
               >
                 <Eye className="h-4 w-4 mr-1" />
-                {joiningCircleId === circle.id ? 'Joining...' : 'Observe'}
+                {joiningCircleId === circle.id ? t('observableCircleCard.joining') : t('observableCircleCard.observe')}
               </Button>
             )}
           </div>

@@ -19,26 +19,7 @@ import {
   RiskFlagTrends,
   CircleAnalytics,
 } from './charts';
-
-const SOURCE_LABELS: Record<string, string> = {
-  tiktok: 'TikTok',
-  instagram: 'Instagram',
-  facebook: 'Facebook',
-  google: 'Google',
-  youtube: 'YouTube',
-  twitter: 'Twitter / X',
-  linkedin: 'LinkedIn',
-  reddit: 'Reddit',
-  search: 'Other search',
-  other: 'Other referral',
-  direct: 'Direct / typed URL',
-};
-
-const PROVIDER_LABELS: Record<string, string> = {
-  email: 'Email sign-up',
-  google: 'Google sign-in',
-  apple: 'Apple sign-in',
-};
+import { Trans, useTranslation } from 'react-i18next';
 
 function fmtPct(num: number, denom: number) {
   if (!denom) return '0%';
@@ -46,9 +27,30 @@ function fmtPct(num: number, denom: number) {
 }
 
 export function AnalyticsDashboard() {
+  const { t } = useTranslation('admin');
   const [dateRange, setDateRange] = useState(30);
   const [showAdvanced, setShowAdvanced] = useState(false);
   const { data, loading, error, refetch } = useAdminAnalytics(dateRange);
+
+  const sourceLabels: Record<string, string> = {
+    tiktok: 'TikTok',
+    instagram: 'Instagram',
+    facebook: 'Facebook',
+    google: 'Google',
+    youtube: 'YouTube',
+    twitter: 'Twitter / X',
+    linkedin: 'LinkedIn',
+    reddit: 'Reddit',
+    search: t('analyticsDashboard.sourceOtherSearch'),
+    other: t('analyticsDashboard.sourceOtherReferral'),
+    direct: t('analyticsDashboard.sourceDirect'),
+  };
+
+  const providerLabels: Record<string, string> = {
+    email: t('analyticsDashboard.providerEmail'),
+    google: t('analyticsDashboard.providerGoogle'),
+    apple: t('analyticsDashboard.providerApple'),
+  };
 
   if (loading && !data) {
     return (
@@ -65,7 +67,7 @@ export function AnalyticsDashboard() {
           <p className="text-destructive mb-4">{error}</p>
           <Button variant="outline" onClick={refetch}>
             <RefreshCw className="h-4 w-4 mr-2" />
-            Retry
+            {t('analyticsDashboard.retry')}
           </Button>
         </CardContent>
       </Card>
@@ -77,11 +79,11 @@ export function AnalyticsDashboard() {
   const totalSourceCount = data.signupSources.reduce((s, r) => s + r.count, 0);
 
   const kpis = [
-    { icon: Users, label: 'Total users', value: data.totalUsers.toLocaleString(), hint: 'Everyone who has signed up.' },
-    { icon: TrendingUp, label: 'New this week', value: data.newUsersThisWeek.toLocaleString(), hint: `${data.userGrowthPercent >= 0 ? '+' : ''}${Math.round(data.userGrowthPercent)}% vs. last week` },
-    { icon: Activity, label: 'Active this week', value: data.weeklyActiveUsers.toLocaleString(), hint: 'Users who checked in or journaled.' },
-    { icon: Briefcase, label: 'Therapists signed up', value: data.totalTherapists.toLocaleString(), hint: 'Total therapist applications.' },
-    { icon: CreditCard, label: 'Paying therapists', value: data.paidTherapists.toLocaleString(), hint: 'On Starter or Pro plan.' },
+    { icon: Users, label: t('analyticsDashboard.kpiTotalUsers'), value: data.totalUsers.toLocaleString(), hint: t('analyticsDashboard.kpiTotalUsersHint') },
+    { icon: TrendingUp, label: t('analyticsDashboard.kpiNewThisWeek'), value: data.newUsersThisWeek.toLocaleString(), hint: t('analyticsDashboard.kpiNewThisWeekHint', { sign: data.userGrowthPercent >= 0 ? '+' : '', percent: Math.round(data.userGrowthPercent) }) },
+    { icon: Activity, label: t('analyticsDashboard.kpiActiveThisWeek'), value: data.weeklyActiveUsers.toLocaleString(), hint: t('analyticsDashboard.kpiActiveThisWeekHint') },
+    { icon: Briefcase, label: t('analyticsDashboard.kpiTherapistsSignedUp'), value: data.totalTherapists.toLocaleString(), hint: t('analyticsDashboard.kpiTherapistsSignedUpHint') },
+    { icon: CreditCard, label: t('analyticsDashboard.kpiPayingTherapists'), value: data.paidTherapists.toLocaleString(), hint: t('analyticsDashboard.kpiPayingTherapistsHint') },
   ];
 
   return (
@@ -89,8 +91,8 @@ export function AnalyticsDashboard() {
       {/* Controls */}
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div>
-          <h2 className="text-lg font-semibold">Theralink growth</h2>
-          <p className="text-xs text-muted-foreground">A plain-English snapshot of how the app is doing.</p>
+          <h2 className="text-lg font-semibold">{t('analyticsDashboard.heading')}</h2>
+          <p className="text-xs text-muted-foreground">{t('analyticsDashboard.subheading')}</p>
         </div>
         <div className="flex items-center gap-2">
           <Select
@@ -101,13 +103,13 @@ export function AnalyticsDashboard() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="7">Last 7 days</SelectItem>
-              <SelectItem value="14">Last 14 days</SelectItem>
-              <SelectItem value="30">Last 30 days</SelectItem>
-              <SelectItem value="90">Last 90 days</SelectItem>
+              <SelectItem value="7">{t('analyticsDashboard.range7')}</SelectItem>
+              <SelectItem value="14">{t('analyticsDashboard.range14')}</SelectItem>
+              <SelectItem value="30">{t('analyticsDashboard.range30')}</SelectItem>
+              <SelectItem value="90">{t('analyticsDashboard.range90')}</SelectItem>
             </SelectContent>
           </Select>
-          <Button variant="outline" size="icon" onClick={refetch} disabled={loading} aria-label="Refresh">
+          <Button variant="outline" size="icon" onClick={refetch} disabled={loading} aria-label={t('analyticsDashboard.refreshAriaLabel')}>
             <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
           </Button>
         </div>
@@ -142,26 +144,29 @@ export function AnalyticsDashboard() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
             <MapPin className="h-4 w-4 text-primary" />
-            Where users come from
+            {t('analyticsDashboard.whereUsersComeFrom')}
           </CardTitle>
           <p className="text-xs text-muted-foreground">
-            Based on the link a person clicked (UTM tag), the site that referred them, and the sign-in method.
-            Tag your marketing links like <code className="text-[11px]">?utm_source=tiktok</code> for accurate counts.
+            <Trans
+              t={t}
+              i18nKey="analyticsDashboard.attributionDescription"
+              components={{ code: <code className="text-[11px]" /> }}
+            />
           </p>
         </CardHeader>
         <CardContent className="space-y-6">
           {/* Source breakdown */}
           <div>
-            <h4 className="text-sm font-medium mb-2">Channel ({totalSourceCount} new sign-ups in this period)</h4>
+            <h4 className="text-sm font-medium mb-2">{t('analyticsDashboard.channelHeading', { count: totalSourceCount })}</h4>
             {totalSourceCount === 0 ? (
               <p className="text-sm text-muted-foreground">
-                No attribution data yet. Once people sign up after clicking a tagged link, they'll show up here.
+                {t('analyticsDashboard.noAttributionData')}
               </p>
             ) : (
               <div className="space-y-2">
                 {data.signupSources.map((row) => (
                   <div key={row.label} className="flex items-center gap-3">
-                    <div className="w-32 text-sm">{SOURCE_LABELS[row.label] ?? row.label}</div>
+                    <div className="w-32 text-sm">{sourceLabels[row.label] ?? row.label}</div>
                     <div className="flex-1 h-2 rounded-full bg-muted overflow-hidden">
                       <div
                         className="h-full bg-primary"
@@ -180,11 +185,11 @@ export function AnalyticsDashboard() {
           {/* Provider breakdown */}
           {data.signupByProvider.length > 0 && (
             <div>
-              <h4 className="text-sm font-medium mb-2">Sign-in method</h4>
+              <h4 className="text-sm font-medium mb-2">{t('analyticsDashboard.signInMethod')}</h4>
               <div className="grid gap-2 sm:grid-cols-3">
                 {data.signupByProvider.map((row) => (
                   <div key={row.label} className="rounded-lg border border-border p-3">
-                    <div className="text-xs text-muted-foreground">{PROVIDER_LABELS[row.label] ?? row.label}</div>
+                    <div className="text-xs text-muted-foreground">{providerLabels[row.label] ?? row.label}</div>
                     <div className="text-xl font-semibold mt-1">{row.count}</div>
                   </div>
                 ))}
@@ -195,13 +200,13 @@ export function AnalyticsDashboard() {
           {/* Top campaigns */}
           {data.topCampaigns.length > 0 && (
             <div>
-              <h4 className="text-sm font-medium mb-2">Top campaigns</h4>
+              <h4 className="text-sm font-medium mb-2">{t('analyticsDashboard.topCampaigns')}</h4>
               <div className="rounded-lg border border-border overflow-hidden">
                 <table className="w-full text-sm">
                   <thead className="bg-muted/40 text-xs text-muted-foreground">
                     <tr>
-                      <th className="text-left px-3 py-2">utm_campaign</th>
-                      <th className="text-right px-3 py-2">Sign-ups</th>
+                      <th className="text-left px-3 py-2">{t('analyticsDashboard.utmCampaign')}</th>
+                      <th className="text-right px-3 py-2">{t('analyticsDashboard.signUps')}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -223,7 +228,7 @@ export function AnalyticsDashboard() {
       <Collapsible open={showAdvanced} onOpenChange={setShowAdvanced}>
         <CollapsibleTrigger asChild>
           <Button variant="outline" className="w-full justify-between">
-            <span>Advanced (clinical & engagement detail)</span>
+            <span>{t('analyticsDashboard.advancedToggle')}</span>
             <ChevronDown className={`h-4 w-4 transition-transform ${showAdvanced ? 'rotate-180' : ''}`} />
           </Button>
         </CollapsibleTrigger>

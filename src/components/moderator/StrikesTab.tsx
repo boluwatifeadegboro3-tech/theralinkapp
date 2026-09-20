@@ -1,6 +1,7 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { StrikeUserCard } from './StrikeUserCard';
 import type { ProfileWithStrikes } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface StrikesTabProps {
   usersWithStrikes: ProfileWithStrikes[];
@@ -17,11 +18,13 @@ export function StrikesTab({
   onAddStrike,
   onSetAddingStrikeId,
 }: StrikesTabProps) {
+  const { t } = useTranslation('moderator');
+
   if (usersWithStrikes.length === 0) {
     return (
       <Card>
         <CardContent className="py-8 text-center text-muted-foreground">
-          No users with strikes.
+          {t('strikesTab.noStrikes')}
         </CardContent>
       </Card>
     );
