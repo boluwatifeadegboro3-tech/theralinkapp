@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Activity, TrendingUp, TrendingDown, Users, ClipboardCheck, CalendarDays } from 'lucide-react';
 import type { Client, Assignment } from './types';
 import { CaseloadHealth } from './CaseloadHealth';
@@ -14,6 +15,7 @@ interface TherapistAnalyticsViewProps {
  * Composes existing CaseloadHealth with headline metrics derived from loaded data.
  */
 export function TherapistAnalyticsView({ activeClients, assignments, sessionsThisWeek }: TherapistAnalyticsViewProps) {
+  const { t } = useTranslation('therapist');
   const metrics = useMemo(() => {
     const total = activeClients.length;
     const withRisk = activeClients.filter((c) => c.hasRiskFlag).length;
@@ -40,45 +42,45 @@ export function TherapistAnalyticsView({ activeClients, assignments, sessionsThi
     <div className="p-4 sm:p-6 max-w-[1280px] mx-auto w-full space-y-6">
       <div>
         <h1 className="text-2xl font-semibold text-foreground flex items-center gap-2">
-          <Activity className="h-5 w-5 text-primary" /> Analytics
+          <Activity className="h-5 w-5 text-primary" /> {t('therapistAnalyticsView.title')}
         </h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Aggregate signals across your caseload. Individual client detail lives in the Clients view.
+          {t('therapistAnalyticsView.description')}
         </p>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <MetricCard icon={Users} label="Active clients" value={metrics.total.toString()} />
+        <MetricCard icon={Users} label={t('therapistAnalyticsView.activeClients')} value={metrics.total.toString()} />
         <MetricCard
           icon={TrendingUp}
-          label="Mood trending up"
+          label={t('therapistAnalyticsView.moodTrendingUp')}
           value={metrics.moodUp.toString()}
           hint={metrics.total > 0 ? `${Math.round((metrics.moodUp / metrics.total) * 100)}%` : undefined}
           tone="positive"
         />
         <MetricCard
           icon={TrendingDown}
-          label="Mood trending down"
+          label={t('therapistAnalyticsView.moodTrendingDown')}
           value={metrics.moodDown.toString()}
           hint={metrics.total > 0 ? `${Math.round((metrics.moodDown / metrics.total) * 100)}%` : undefined}
           tone={metrics.moodDown > 0 ? 'warning' : 'neutral'}
         />
         <MetricCard
           icon={Activity}
-          label="Risk flags"
+          label={t('therapistAnalyticsView.riskFlags')}
           value={metrics.withRisk.toString()}
           tone={metrics.withRisk > 0 ? 'alert' : 'neutral'}
         />
-        <MetricCard icon={ClipboardCheck} label="Homework completion" value={`${metrics.completionRate}%`} />
-        <MetricCard icon={CalendarDays} label="Sessions this week" value={sessionsThisWeek.toString()} />
-        <MetricCard icon={TrendingUp} label="Highly engaged" value={metrics.engagedHigh.toString()} />
-        <MetricCard icon={Activity} label="Avg latest mood" value={metrics.avgMood ?? '—'} hint="1–10 scale" />
+        <MetricCard icon={ClipboardCheck} label={t('therapistAnalyticsView.homeworkCompletion')} value={`${metrics.completionRate}%`} />
+        <MetricCard icon={CalendarDays} label={t('therapistAnalyticsView.sessionsThisWeek')} value={sessionsThisWeek.toString()} />
+        <MetricCard icon={TrendingUp} label={t('therapistAnalyticsView.highlyEngaged')} value={metrics.engagedHigh.toString()} />
+        <MetricCard icon={Activity} label={t('therapistAnalyticsView.avgLatestMood')} value={metrics.avgMood ?? '—'} hint={t('therapistAnalyticsView.scaleHint')} />
       </div>
 
       <CaseloadHealth clients={activeClients} />
 
       <div className="rounded-2xl border bg-card p-5 text-xs text-muted-foreground">
-        Aggregate view only. To dig into any single client, open their profile from the Clients view.
+        {t('therapistAnalyticsView.footerNote')}
       </div>
     </div>
   );

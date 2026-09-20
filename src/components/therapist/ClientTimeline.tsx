@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Clock, CheckCircle2, AlertTriangle, BookOpen, UserPlus, Flag } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -16,6 +17,7 @@ interface ClientTimelineProps {
 }
 
 export const ClientTimeline = ({ events }: ClientTimelineProps) => {
+  const { t } = useTranslation('therapist');
   const sortedEvents = useMemo(() => {
     return [...events].sort((a, b) => b.date.getTime() - a.date.getTime()).slice(0, 10);
   }, [events]);
@@ -59,12 +61,12 @@ export const ClientTimeline = ({ events }: ClientTimelineProps) => {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Clock className="h-5 w-5 text-primary" />
-            Client Timeline
+            {t('clientTimeline.title')}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground text-center py-4">
-            No activity yet
+            {t('clientTimeline.noActivity')}
           </p>
         </CardContent>
       </Card>
@@ -76,7 +78,7 @@ export const ClientTimeline = ({ events }: ClientTimelineProps) => {
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-2 text-lg">
           <Clock className="h-5 w-5 text-primary" />
-          Client Timeline
+          {t('clientTimeline.title')}
         </CardTitle>
       </CardHeader>
       <CardContent>

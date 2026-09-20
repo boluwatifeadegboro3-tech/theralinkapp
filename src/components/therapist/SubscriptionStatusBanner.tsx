@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Crown, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -24,11 +25,12 @@ export function SubscriptionStatusBanner({
   onUpgrade,
   onManageBilling,
 }: SubscriptionStatusBannerProps) {
+  const { t } = useTranslation('therapist');
   const tierLabels: Record<TherapistTier, string> = {
-    free: 'Free (Early Access)',
-    starter: 'Starter',
-    pro: 'Pro',
-    enterprise: 'Enterprise',
+    free: t('subscriptionStatusBanner.tierFree'),
+    starter: t('subscriptionStatusBanner.tierStarter'),
+    pro: t('subscriptionStatusBanner.tierPro'),
+    enterprise: t('subscriptionStatusBanner.tierEnterprise'),
   };
 
   if (isLapsed) {
@@ -38,13 +40,13 @@ export function SubscriptionStatusBanner({
           <AlertTriangle className="h-3 w-3 text-destructive" />
         </div>
         <div className="flex-1 min-w-0">
-          <span className="font-medium text-xs text-destructive">Payment failed. {tierLabels[tier]} paused</span>
+          <span className="font-medium text-xs text-destructive">{t('subscriptionStatusBanner.paymentFailed', { tier: tierLabels[tier] })}</span>
           <p className="text-[11px] text-muted-foreground mt-0.5">
-            Access limited to 3 of your {currentClientCount} clients. All client data is safe.
+            {t('subscriptionStatusBanner.accessLimited', { count: currentClientCount })}
           </p>
         </div>
         <Button size="sm" variant="destructive" onClick={onManageBilling ?? onUpgrade} className="h-6 text-[11px] px-2.5 rounded-full">
-          Update billing
+          {t('subscriptionStatusBanner.updateBilling')}
         </Button>
       </div>
     );
@@ -64,7 +66,7 @@ export function SubscriptionStatusBanner({
       </div>
       {tier === 'free' && (
         <Button size="sm" onClick={onUpgrade} className="h-6 text-[11px] px-2.5 rounded-full">
-          Upgrade
+          {t('subscriptionStatusBanner.upgrade')}
         </Button>
       )}
     </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { ClipboardList, CheckCircle2, Clock, AlertCircle } from 'lucide-react';
 import type { Assignment } from './types';
 
@@ -6,6 +7,7 @@ interface BetweenSessionActivityProps {
 }
 
 export function BetweenSessionActivity({ assignments }: BetweenSessionActivityProps) {
+  const { t } = useTranslation('therapist');
   const pending = assignments.filter(a => a.status === 'pending' || a.status === 'assigned');
   const completed = assignments.filter(a => a.status === 'completed');
   const overdue = assignments.filter(a => {
@@ -14,17 +16,17 @@ export function BetweenSessionActivity({ assignments }: BetweenSessionActivityPr
   });
 
   const stats = [
-    { label: 'Assigned', count: assignments.length, icon: ClipboardList, color: 'text-primary' },
-    { label: 'Completed', count: completed.length, icon: CheckCircle2, color: 'text-green-600 dark:text-green-400' },
-    { label: 'Pending', count: pending.length, icon: Clock, color: 'text-warning-foreground' },
-    { label: 'Overdue', count: overdue.length, icon: AlertCircle, color: 'text-destructive' },
+    { label: t('betweenSessionActivity.statAssigned'), count: assignments.length, icon: ClipboardList, color: 'text-primary' },
+    { label: t('betweenSessionActivity.statCompleted'), count: completed.length, icon: CheckCircle2, color: 'text-green-600 dark:text-green-400' },
+    { label: t('betweenSessionActivity.statPending'), count: pending.length, icon: Clock, color: 'text-warning-foreground' },
+    { label: t('betweenSessionActivity.statOverdue'), count: overdue.length, icon: AlertCircle, color: 'text-destructive' },
   ];
 
   return (
     <div className="p-6 space-y-6">
       <div>
-        <h2 className="text-lg font-semibold text-foreground">Between sessions Activity</h2>
-        <p className="text-sm text-muted-foreground mt-1">Track reflections, assignments, and engagement across your caseload.</p>
+        <h2 className="text-lg font-semibold text-foreground">{t('betweenSessionActivity.heading')}</h2>
+        <p className="text-sm text-muted-foreground mt-1">{t('betweenSessionActivity.subheading')}</p>
       </div>
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -40,10 +42,10 @@ export function BetweenSessionActivity({ assignments }: BetweenSessionActivityPr
       {/* Recent assignments list */}
       <div className="rounded-2xl border border-border bg-card overflow-hidden">
         <div className="px-4 py-3 border-b border-border bg-muted/30">
-          <h3 className="text-sm font-semibold text-foreground">Recent Assignments</h3>
+          <h3 className="text-sm font-semibold text-foreground">{t('betweenSessionActivity.recentAssignments')}</h3>
         </div>
         {assignments.length === 0 ? (
-          <p className="text-sm text-muted-foreground text-center py-8">No assignments yet.</p>
+          <p className="text-sm text-muted-foreground text-center py-8">{t('betweenSessionActivity.noAssignments')}</p>
         ) : (
           <div className="divide-y divide-border">
             {assignments.slice(0, 20).map(a => {
@@ -58,7 +60,7 @@ export function BetweenSessionActivity({ assignments }: BetweenSessionActivityPr
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium truncate">{a.title}</p>
                     <p className="text-[11px] text-muted-foreground">
-                      {a.client?.nickname || 'Client'} · {a.assignment_type}
+                      {a.client?.nickname || t('betweenSessionActivity.clientFallback')} · {a.assignment_type}
                     </p>
                   </div>
                   <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full capitalize ${statusColor}`}>

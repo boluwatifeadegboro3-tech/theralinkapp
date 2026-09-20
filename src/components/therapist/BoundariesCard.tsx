@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Shield, Loader2 } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -17,6 +18,7 @@ import {
 // Reusable card used inside TherapistSettingsView so therapists can update
 // their boundaries after signup.
 export function BoundariesCard() {
+  const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);
@@ -46,7 +48,7 @@ export function BoundariesCard() {
     if (!user) return;
     if (!model || !cadence) {
       toast({
-        title: 'Please choose both a between-session model and a review cadence.',
+        title: t('boundariesCard.validationError'),
         variant: 'destructive',
       });
       return;
@@ -63,9 +65,9 @@ export function BoundariesCard() {
       .eq('id', user.id);
     setSaving(false);
     if (error) {
-      toast({ title: 'Could not save boundaries', description: error.message, variant: 'destructive' });
+      toast({ title: t('boundariesCard.saveError'), description: error.message, variant: 'destructive' });
     } else {
-      toast({ title: 'Boundaries updated', description: 'Your clients will see the updated expectations.' });
+      toast({ title: t('boundariesCard.saveSuccessTitle'), description: t('boundariesCard.saveSuccessDesc') });
     }
   };
 
@@ -81,15 +83,15 @@ export function BoundariesCard() {
     <div className="rounded-2xl border border-border bg-card p-5 space-y-5">
       <div>
         <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-          <Shield className="h-4 w-4 text-primary" /> Boundaries & between-session model
+          <Shield className="h-4 w-4 text-primary" /> {t('boundariesCard.heading')}
         </h3>
         <p className="text-xs text-muted-foreground mt-1">
-          Clients see this on your profile and when they connect with you. Update it any time.
+          {t('boundariesCard.description')}
         </p>
       </div>
 
       <div className="space-y-2">
-        <Label className="text-sm">How would you like to use Theralink with your clients?</Label>
+        <Label className="text-sm">{t('boundariesCard.modelQuestion')}</Label>
         <RadioGroup value={model} onValueChange={(v) => setModel(v as BetweenSessionModel)}>
           {BETWEEN_SESSION_OPTIONS.map((opt) => (
             <label
@@ -107,7 +109,7 @@ export function BoundariesCard() {
       </div>
 
       <div className="space-y-2">
-        <Label className="text-sm">I review Theralink</Label>
+        <Label className="text-sm">{t('boundariesCard.cadenceQuestion')}</Label>
         <RadioGroup value={cadence} onValueChange={(v) => setCadence(v as ReviewCadence)}>
           {REVIEW_CADENCE_OPTIONS.map((opt) => (
             <label
@@ -126,13 +128,13 @@ export function BoundariesCard() {
 
       <div className="space-y-1.5">
         <Label htmlFor="boundaries_note" className="text-sm">
-          Public note (optional)
+          {t('boundariesCard.noteLabel')}
         </Label>
         <Textarea
           id="boundaries_note"
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder="Anything else clients should know about how you work between sessions?"
+          placeholder={t('boundariesCard.notePlaceholder')}
           rows={3}
           maxLength={500}
         />
@@ -142,10 +144,10 @@ export function BoundariesCard() {
       <Button size="sm" onClick={handleSave} disabled={saving}>
         {saving ? (
           <>
-            <Loader2 className="h-3 w-3 mr-2 animate-spin" /> Saving…
+            <Loader2 className="h-3 w-3 mr-2 animate-spin" /> {t('boundariesCard.saving')}
           </>
         ) : (
-          'Save boundaries'
+          t('boundariesCard.saveBoundaries')
         )}
       </Button>
     </div>

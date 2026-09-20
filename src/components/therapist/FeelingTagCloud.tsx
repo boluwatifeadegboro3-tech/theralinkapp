@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Cloud } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -9,6 +10,7 @@ interface FeelingTagCloudProps {
 }
 
 export const FeelingTagCloud = ({ feelingTags }: FeelingTagCloudProps) => {
+  const { t } = useTranslation('therapist');
   const tagCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     feelingTags.forEach(tag => {
@@ -44,12 +46,12 @@ export const FeelingTagCloud = ({ feelingTags }: FeelingTagCloudProps) => {
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2 text-lg">
             <Cloud className="h-5 w-5 text-primary" />
-            Feeling Patterns
+            {t('feelingTagCloud.title')}
           </CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground text-center py-4">
-            No feeling data yet
+            {t('feelingTagCloud.noData')}
           </p>
         </CardContent>
       </Card>
@@ -61,7 +63,7 @@ export const FeelingTagCloud = ({ feelingTags }: FeelingTagCloudProps) => {
       <CardHeader className="pb-2">
         <CardTitle className="flex items-center gap-2 text-lg">
           <Cloud className="h-5 w-5 text-primary" />
-          Feeling Patterns
+          {t('feelingTagCloud.title')}
         </CardTitle>
       </CardHeader>
       <CardContent>

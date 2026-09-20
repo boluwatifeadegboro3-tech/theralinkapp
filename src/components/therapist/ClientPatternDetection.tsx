@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Brain, Calendar, Tag, Zap } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -17,6 +18,7 @@ interface ClientPatternDetectionProps {
 }
 
 export function ClientPatternDetection({ checkIns, clientName }: ClientPatternDetectionProps) {
+  const { t } = useTranslation('therapist');
   const { patterns, insights } = useMemo(() => {
     const p = analyzePatterns(checkIns);
     const i = generateInsightsFromPatterns(p);
@@ -29,12 +31,12 @@ export function ClientPatternDetection({ checkIns, clientName }: ClientPatternDe
         <CardHeader className="pb-2 pt-4 px-4">
           <CardTitle className="text-sm flex items-center gap-2">
             <Brain className="h-4 w-4 text-primary" />
-            Detected Patterns
+            {t('clientPatternDetection.title')}
           </CardTitle>
         </CardHeader>
         <CardContent className="px-4 pb-4">
           <p className="text-sm text-muted-foreground">
-            Need at least 5 check ins to detect patterns. {clientName} has {checkIns.length} so far.
+            {t('clientPatternDetection.needMoreCheckins', { name: clientName, count: checkIns.length })}
           </p>
         </CardContent>
       </Card>
@@ -49,11 +51,11 @@ export function ClientPatternDetection({ checkIns, clientName }: ClientPatternDe
         <CardHeader className="pb-2 pt-4 px-4">
           <CardTitle className="text-sm flex items-center gap-2">
             <Brain className="h-4 w-4 text-primary" />
-            Detected Patterns
+            {t('clientPatternDetection.title')}
           </CardTitle>
         </CardHeader>
         <CardContent className="px-4 pb-4">
-          <p className="text-sm text-muted-foreground">No significant patterns detected yet.</p>
+          <p className="text-sm text-muted-foreground">{t('clientPatternDetection.noPatterns')}</p>
         </CardContent>
       </Card>
     );
@@ -64,7 +66,7 @@ export function ClientPatternDetection({ checkIns, clientName }: ClientPatternDe
       <CardHeader className="pb-2 pt-4 px-4">
         <CardTitle className="text-sm flex items-center gap-2">
           <Brain className="h-4 w-4 text-primary" />
-          Detected Patterns
+          {t('clientPatternDetection.title')}
         </CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-4 space-y-3">
@@ -85,7 +87,7 @@ export function ClientPatternDetection({ checkIns, clientName }: ClientPatternDe
           <div className="flex items-center gap-2 text-sm">
             <Calendar className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
             <span className="text-muted-foreground">
-              Usually checks in during the <span className="font-medium text-foreground">{patterns.preferredCheckInTime}</span>
+              {t('clientPatternDetection.preferredTimePrefix')} <span className="font-medium text-foreground">{patterns.preferredCheckInTime}</span>
             </span>
           </div>
         )}
@@ -95,7 +97,7 @@ export function ClientPatternDetection({ checkIns, clientName }: ClientPatternDe
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <Tag className="h-3.5 w-3.5 text-muted-foreground" />
-              <span className="text-xs text-muted-foreground">Recurring feelings</span>
+              <span className="text-xs text-muted-foreground">{t('clientPatternDetection.recurringFeelings')}</span>
             </div>
             <div className="flex flex-wrap gap-1">
               {patterns.recurringFeelings.map(tag => (
@@ -110,7 +112,7 @@ export function ClientPatternDetection({ checkIns, clientName }: ClientPatternDe
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               <Zap className="h-3.5 w-3.5 text-destructive" />
-              <span className="text-xs text-muted-foreground">High-stress triggers</span>
+              <span className="text-xs text-muted-foreground">{t('clientPatternDetection.highStressTriggers')}</span>
             </div>
             <div className="flex flex-wrap gap-1">
               {patterns.stressTriggers.map(tag => (

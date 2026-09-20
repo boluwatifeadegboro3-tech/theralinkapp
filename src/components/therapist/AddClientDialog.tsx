@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -33,6 +34,7 @@ interface AddClientDialogProps {
 }
 
 export function AddClientDialog({ open, onOpenChange, onAdd, isInviting }: AddClientDialogProps) {
+  const { t } = useTranslation('therapist');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [note, setNote] = useState('');
@@ -61,19 +63,18 @@ export function AddClientDialog({ open, onOpenChange, onAdd, isInviting }: AddCl
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Add a client</DialogTitle>
+          <DialogTitle>{t('addClientDialog.title')}</DialogTitle>
           <DialogDescription>
-            We'll invite them by email. If they already use Theralink, they'll see a request
-            to connect. If not, they'll get a private invite to sign up. no code needed.
+            {t('addClientDialog.description')}
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 pt-2">
           <div className="space-y-2">
-            <Label htmlFor="client-name">Their name</Label>
+            <Label htmlFor="client-name">{t('addClientDialog.nameLabel')}</Label>
             <Input
               id="client-name"
-              placeholder="e.g. Sam Taylor"
+              placeholder={t('addClientDialog.namePlaceholder')}
               value={name}
               onChange={(e) => setName(e.target.value)}
               autoComplete="off"
@@ -81,26 +82,26 @@ export function AddClientDialog({ open, onOpenChange, onAdd, isInviting }: AddCl
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="client-email">Their email</Label>
+            <Label htmlFor="client-email">{t('addClientDialog.emailLabel')}</Label>
             <Input
               id="client-email"
               type="email"
-              placeholder="client@example.com"
+              placeholder={t('addClientDialog.emailPlaceholder')}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               aria-invalid={email.length > 0 && !emailValid}
               autoComplete="off"
             />
             <p className="text-xs text-muted-foreground">
-              Required. this is how we reach them.
+              {t('addClientDialog.emailHint')}
             </p>
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="client-note">A short note (optional)</Label>
+            <Label htmlFor="client-note">{t('addClientDialog.noteLabel')}</Label>
             <Textarea
               id="client-note"
-              placeholder="A one-liner they'll see in the invitation."
+              placeholder={t('addClientDialog.notePlaceholder')}
               value={note}
               onChange={(e) => setNote(e.target.value)}
               maxLength={500}
@@ -109,17 +110,17 @@ export function AddClientDialog({ open, onOpenChange, onAdd, isInviting }: AddCl
           </div>
 
           <div className="pt-2 border-t">
-            <p className="text-sm font-medium mb-3">Or share your invite link</p>
+            <p className="text-sm font-medium mb-3">{t('addClientDialog.shareLinkLabel')}</p>
             <TherapistInviteLinkCard variant="plain" />
           </div>
         </div>
 
         <DialogFooter className="mt-2">
           <Button variant="outline" onClick={() => onOpenChange(false)}>
-            Cancel
+            {t('addClientDialog.cancel')}
           </Button>
           <Button onClick={handleSubmit} disabled={!canSubmit}>
-            {isInviting ? 'Sending…' : 'Send invitation'}
+            {isInviting ? t('addClientDialog.sending') : t('addClientDialog.sendInvitation')}
           </Button>
         </DialogFooter>
       </DialogContent>

@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AlertTriangle, TrendingUp, BarChart3, Activity, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import type { Client, Assignment } from './types';
@@ -10,6 +11,7 @@ interface PracticeInsightsGridProps {
 }
 
 export function PracticeInsightsGrid({ clients, assignments, onViewClients }: PracticeInsightsGridProps) {
+  const { t } = useTranslation('therapist');
   const insights = useMemo(() => {
     const missedCheckIns = clients.filter(c => {
       if (!c.lastCheckIn) return true;
@@ -53,18 +55,18 @@ export function PracticeInsightsGrid({ clients, assignments, onViewClients }: Pr
           <div className="w-9 h-9 rounded-xl bg-destructive/10 flex items-center justify-center">
             <AlertTriangle className="h-4 w-4 text-destructive" />
           </div>
-          <h3 className="text-sm font-semibold text-foreground">Clients Needing Attention</h3>
+          <h3 className="text-sm font-semibold text-foreground">{t('practiceInsightsGrid.attentionTitle')}</h3>
         </div>
         <p className="text-3xl font-bold text-foreground">{insights.needsAttention}</p>
         <div className="space-y-1 text-xs text-muted-foreground">
-          {insights.missedCheckIns > 0 && <p>↓ {insights.missedCheckIns} missed check ins</p>}
-          {insights.decliningMood > 0 && <p>↓ {insights.decliningMood} declining mood</p>}
-          {insights.riskFlags > 0 && <p>↓ {insights.riskFlags} risk flags</p>}
-          {insights.needsAttention === 0 && <p className="text-green-600">All clients are on track ✓</p>}
+          {insights.missedCheckIns > 0 && <p>{t('practiceInsightsGrid.missedCheckIns', { count: insights.missedCheckIns })}</p>}
+          {insights.decliningMood > 0 && <p>{t('practiceInsightsGrid.decliningMood', { count: insights.decliningMood })}</p>}
+          {insights.riskFlags > 0 && <p>{t('practiceInsightsGrid.riskFlags', { count: insights.riskFlags })}</p>}
+          {insights.needsAttention === 0 && <p className="text-green-600">{t('practiceInsightsGrid.allOnTrack')}</p>}
         </div>
         {onViewClients && insights.needsAttention > 0 && (
           <Button variant="outline" size="sm" onClick={onViewClients} className="w-full mt-1">
-            View clients
+            {t('practiceInsightsGrid.viewClients')}
           </Button>
         )}
       </div>
@@ -75,15 +77,15 @@ export function PracticeInsightsGrid({ clients, assignments, onViewClients }: Pr
           <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center">
             <TrendingUp className="h-4 w-4 text-primary" />
           </div>
-          <h3 className="text-sm font-semibold text-foreground">Engagement Health</h3>
+          <h3 className="text-sm font-semibold text-foreground">{t('practiceInsightsGrid.engagementTitle')}</h3>
         </div>
         <div className="flex items-baseline gap-2">
           <p className="text-3xl font-bold text-foreground">{insights.engagementPct}%</p>
           <span className="text-xs text-green-600 flex items-center gap-0.5">
-            <ArrowUpRight className="h-3 w-3" /> active
+            <ArrowUpRight className="h-3 w-3" /> {t('practiceInsightsGrid.active')}
           </span>
         </div>
-        <p className="text-xs text-muted-foreground">Based on recent check ins and reflection completion.</p>
+        <p className="text-xs text-muted-foreground">{t('practiceInsightsGrid.engagementHint')}</p>
       </div>
 
       {/* 3. Progress Overview */}
@@ -92,7 +94,7 @@ export function PracticeInsightsGrid({ clients, assignments, onViewClients }: Pr
           <div className="w-9 h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center">
             <BarChart3 className="h-4 w-4 text-emerald-600" />
           </div>
-          <h3 className="text-sm font-semibold text-foreground">Progress Overview</h3>
+          <h3 className="text-sm font-semibold text-foreground">{t('practiceInsightsGrid.progressTitle')}</h3>
         </div>
         <div className="flex h-3 rounded-full overflow-hidden bg-muted">
           {insights.improving > 0 && (
@@ -106,9 +108,9 @@ export function PracticeInsightsGrid({ clients, assignments, onViewClients }: Pr
           )}
         </div>
         <div className="flex justify-between text-xs text-muted-foreground">
-          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-green-500" /> Improving: {insights.improving}</span>
-          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-primary" /> Stable: {insights.stable}</span>
-          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-destructive" /> Review: {insights.needsReview}</span>
+          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-green-500" /> {t('practiceInsightsGrid.improving', { count: insights.improving })}</span>
+          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-primary" /> {t('practiceInsightsGrid.stable', { count: insights.stable })}</span>
+          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-destructive" /> {t('practiceInsightsGrid.review', { count: insights.needsReview })}</span>
         </div>
       </div>
 
@@ -118,16 +120,16 @@ export function PracticeInsightsGrid({ clients, assignments, onViewClients }: Pr
           <div className="w-9 h-9 rounded-xl bg-purple-500/10 flex items-center justify-center">
             <Activity className="h-4 w-4 text-purple-600" />
           </div>
-          <h3 className="text-sm font-semibold text-foreground">Between sessions Activity</h3>
+          <h3 className="text-sm font-semibold text-foreground">{t('practiceInsightsGrid.activityTitle')}</h3>
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
             <p className="text-2xl font-bold text-foreground">{insights.completedAssignments}</p>
-            <p className="text-[11px] text-muted-foreground">Reflections completed</p>
+            <p className="text-[11px] text-muted-foreground">{t('practiceInsightsGrid.reflectionsCompleted')}</p>
           </div>
           <div>
             <p className="text-2xl font-bold text-foreground">{insights.pendingAssignments}</p>
-            <p className="text-[11px] text-muted-foreground">Pending responses</p>
+            <p className="text-[11px] text-muted-foreground">{t('practiceInsightsGrid.pendingResponses')}</p>
           </div>
         </div>
       </div>
