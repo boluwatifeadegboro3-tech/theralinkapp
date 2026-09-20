@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Globe, CheckCircle2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
@@ -10,19 +11,16 @@ import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
-
-const MODALITY_SUGGESTIONS = ['Integrative', 'CBT', 'Psychodynamic', 'Person-centred', 'Humanistic', 'EMDR', 'Schema'];
-const LANGUAGE_OPTIONS = ['English', 'Spanish', 'French', 'German', 'Italian', 'Portuguese', 'Polish', 'Arabic', 'Urdu', 'Hindi', 'Mandarin', 'Cantonese'];
 import { FOCUS_AREAS as FOCUS_AREA_OPTIONS } from '@/lib/therapistFocusAreas';
-const SESSION_FORMATS: { v: 'in_person' | 'online' | 'both'; l: string }[] = [
-  { v: 'in_person', l: 'In person' },
-  { v: 'online', l: 'Online' },
-  { v: 'both', l: 'Both' },
-];
+
+const SESSION_FORMAT_VALUES: Array<'in_person' | 'online' | 'both'> = ['in_person', 'online', 'both'];
 
 export function DiscoverabilitySection() {
+  const { t } = useTranslation('settings');
   const { user } = useAuth();
   const { toast } = useToast();
+  const MODALITY_SUGGESTIONS = t('discoverabilitySection.modalitySuggestions', { returnObjects: true }) as unknown as string[];
+  const LANGUAGE_OPTIONS = t('discoverabilitySection.languageOptions', { returnObjects: true }) as unknown as string[];
   const [loaded, setLoaded] = useState(false);
   const [saving, setSaving] = useState(false);
   const [discoverable, setDiscoverable] = useState(false);
@@ -79,7 +77,7 @@ export function DiscoverabilitySection() {
     const { error } = await supabase.rpc('set_own_discoverability' as any, { _discoverable: next });
     if (error) {
       setSaving(false);
-      toast({ title: "Couldn't update your listing", description: error.message, variant: 'destructive' });
+      toast({ title: t('discoverabilitySection.toasts.updateFailedTitle'), description: error.message, variant: 'destructive' });
       return;
     }
     // Read the stored value back so the switch can never show a state the
@@ -95,16 +93,16 @@ export function DiscoverabilitySection() {
     setLive(isOn && (saved as any)?.discoverable_status === 'approved');
     if (isOn !== next) {
       toast({
-        title: "Your listing didn't change",
-        description: 'Please try again, or contact support at info@theralinkapp.me if it keeps happening.',
+        title: t('discoverabilitySection.toasts.notChangedTitle'),
+        description: t('discoverabilitySection.toasts.notChangedDescription'),
         variant: 'destructive',
       });
       return;
     }
     toast(
       next
-        ? { title: "You're live on Find a therapist", description: 'Add your details below so clients see a full profile.' }
-        : { title: 'Removed from public page', description: 'You will not appear on Find a therapist.' },
+        ? { title: t('discoverabilitySection.toasts.liveTitle'), description: t('discoverabilitySection.toasts.liveAddDetails') }
+        : { title: t('discoverabilitySection.toasts.removedTitle'), description: t('discoverabilitySection.toasts.removedDescription') },
     );
   };
 
@@ -112,9 +110,7 @@ export function DiscoverabilitySection() {
 
   const deletePublicProfile = async () => {
     if (!user) return;
-    const ok = window.confirm(
-      'Delete your public profile?\n\nThis removes you from Find a Therapist and clears your public listing details (photo, bio, focus areas, etc.). Your account and private data are not affected. You can re-create your listing any time.'
-    );
+    const ok = window.confirm(t('discoverabilitySection.confirmDeleteProfile'));
     if (!ok) return;
     setSaving(true);
     const { error: unlistErr } = await supabase.rpc('set_own_discoverability' as any, { _discoverable: false });
@@ -132,7 +128,7 @@ export function DiscoverabilitySection() {
     } as any).eq('id', user.id);
     setSaving(false);
     const failure = unlistErr || error;
-    if (failure) { toast({ title: 'Error', description: failure.message, variant: 'destructive' }); return; }
+    if (failure) { toast({ title: t('discoverabilitySection.toasts.errorTitle'), description: failure.message, variant: 'destructive' }); return; }
     setDiscoverable(false);
     setLive(false);
     setForm({
@@ -142,7 +138,7 @@ export function DiscoverabilitySection() {
       discoverable_show_accreditation: false,
       public_focus_areas: [], public_session_format: 'both', public_accepting_clients: true,
     });
-    toast({ title: 'Public profile deleted', description: 'You are no longer listed on Find a Therapist.' });
+    toast({ title: t('discoverabilitySection.toasts.profileDeletedTitle'), description: t('discoverabilitySection.toasts.profileDeletedDescription') });
   };
 
 
@@ -151,7 +147,7 @@ export function DiscoverabilitySection() {
     const ext = file.name.split('.').pop() || 'jpg';
     const path = `${user.id}/photo-${Date.now()}.${ext}`;
     const { error } = await supabase.storage.from('therapist-public-photos').upload(path, file, { upsert: true });
-    if (error) { toast({ title: 'Upload failed', description: error.message, variant: 'destructive' }); return; }
+    if (error) { toast({ title: t('discoverabilitySection.toasts.uploadFailedTitle'), description: error.message, variant: 'destructive' }); return; }
     const { data } = supabase.storage.from('therapist-public-photos').getPublicUrl(path);
     setForm(f => ({ ...f, public_photo_url: data.publicUrl }));
   };
@@ -163,10 +159,10 @@ export function DiscoverabilitySection() {
   const saveAndGoLive = async () => {
     if (!user) return;
     if (!form.public_display_name.trim() || !form.public_modality.trim() || !form.public_region.trim() || !form.public_bio.trim() || !form.public_photo_url || !form.accreditation_body.trim() || !form.accreditation_number.trim()) {
-      toast({ title: 'All fields required', description: 'Please complete every field before going live.', variant: 'destructive' });
+      toast({ title: t('discoverabilitySection.toasts.allFieldsRequiredTitle'), description: t('discoverabilitySection.toasts.allFieldsRequiredDescription'), variant: 'destructive' });
       return;
     }
-    if (form.public_bio.length > 280) { toast({ title: 'Bio too long', description: 'Please keep your bio under 280 characters.', variant: 'destructive' }); return; }
+    if (form.public_bio.length > 280) { toast({ title: t('discoverabilitySection.toasts.bioTooLongTitle'), description: t('discoverabilitySection.toasts.bioTooLongDescription'), variant: 'destructive' }); return; }
     setSaving(true);
     const { error } = await supabase.from('profiles').update({
       public_display_name: form.public_display_name.trim(),
@@ -182,13 +178,13 @@ export function DiscoverabilitySection() {
       public_session_format: form.public_session_format,
       public_accepting_clients: form.public_accepting_clients,
     } as any).eq('id', user.id);
-    if (error) { setSaving(false); toast({ title: 'Error', description: error.message, variant: 'destructive' }); return; }
+    if (error) { setSaving(false); toast({ title: t('discoverabilitySection.toasts.errorTitle'), description: error.message, variant: 'destructive' }); return; }
     const { error: listErr } = await supabase.rpc('set_own_discoverability' as any, { _discoverable: true });
     setSaving(false);
-    if (listErr) { toast({ title: 'Saved, but not listed', description: listErr.message, variant: 'destructive' }); return; }
+    if (listErr) { toast({ title: t('discoverabilitySection.toasts.savedNotListedTitle'), description: listErr.message, variant: 'destructive' }); return; }
     setDiscoverable(true);
     setLive(true);
-    toast({ title: "You're live on Find a therapist", description: 'Clients can now discover and message you.' });
+    toast({ title: t('discoverabilitySection.toasts.liveTitle'), description: t('discoverabilitySection.toasts.liveClientsDescription') });
   };
 
   if (!loaded) return null;
@@ -196,22 +192,22 @@ export function DiscoverabilitySection() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle className="flex items-center gap-2"><Globe className="h-5 w-5 text-primary" /> Discoverability</CardTitle>
+        <CardTitle className="flex items-center gap-2"><Globe className="h-5 w-5 text-primary" /> {t('discoverabilitySection.title')}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-5">
         <div>
-          <h3 className="text-sm font-medium">Be findable by new clients</h3>
+          <h3 className="text-sm font-medium">{t('discoverabilitySection.sectionHeading')}</h3>
           <p className="text-xs text-muted-foreground mt-1">
-            Theralink can list you on our public 'Find a therapist' page. You control whether to be listed. changes go live instantly.
+            {t('discoverabilitySection.sectionDescription')}
           </p>
         </div>
 
         <div className="flex items-center justify-between gap-4 p-3 rounded-lg border">
           <div className="flex-1">
-            <Label className="text-sm font-medium">List me on Theralink's Find a therapist page</Label>
+            <Label className="text-sm font-medium">{t('discoverabilitySection.listMeLabel')}</Label>
             {live && (
               <div className="mt-1">
-                <Badge className="bg-emerald-600 text-cream"><CheckCircle2 className="h-3 w-3 mr-1" /> Live</Badge>
+                <Badge className="bg-emerald-600 text-cream"><CheckCircle2 className="h-3 w-3 mr-1" /> {t('discoverabilitySection.liveBadge')}</Badge>
               </div>
             )}
           </div>
@@ -219,28 +215,28 @@ export function DiscoverabilitySection() {
             checked={discoverable}
             disabled={saving}
             onCheckedChange={toggleDiscoverable}
-            aria-label="List me on Theralink's Find a Therapist page"
+            aria-label={t('discoverabilitySection.listMeLabel')}
           />
         </div>
 
         {discoverable && (
           <div className="space-y-4 pt-2 border-t">
-            <p className="text-xs text-muted-foreground">All fields are required to go live. Edits save and re-publish instantly.</p>
+            <p className="text-xs text-muted-foreground">{t('discoverabilitySection.allFieldsRequired')}</p>
 
             <div className="space-y-1.5">
-              <Label htmlFor="d-name">Public display name</Label>
+              <Label htmlFor="d-name">{t('discoverabilitySection.displayNameLabel')}</Label>
               <Input id="d-name" value={form.public_display_name} onChange={e => setForm(f => ({ ...f, public_display_name: e.target.value }))} maxLength={120} />
             </div>
 
             <div className="space-y-1.5">
-              <Label>Photo</Label>
+              <Label>{t('discoverabilitySection.photoLabel')}</Label>
               {form.public_photo_url && <img src={form.public_photo_url} alt="" className="w-20 h-20 rounded-full object-cover" />}
               <Input type="file" accept="image/*" onChange={e => { const f = e.target.files?.[0]; if (f) handlePhoto(f); }} />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="d-mod">Modality</Label>
-              <Input id="d-mod" value={form.public_modality} onChange={e => setForm(f => ({ ...f, public_modality: e.target.value }))} placeholder="e.g. Integrative" />
+              <Label htmlFor="d-mod">{t('discoverabilitySection.modalityLabel')}</Label>
+              <Input id="d-mod" value={form.public_modality} onChange={e => setForm(f => ({ ...f, public_modality: e.target.value }))} placeholder={t('discoverabilitySection.modalityPlaceholder')} />
               <div className="flex flex-wrap gap-1.5">
                 {MODALITY_SUGGESTIONS.map(m => (
                   <button key={m} type="button" onClick={() => setForm(f => ({ ...f, public_modality: m }))} className="text-xs px-2 py-1 rounded-full bg-muted hover:bg-accent">{m}</button>
@@ -249,18 +245,18 @@ export function DiscoverabilitySection() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="d-region">Region or city (UK)</Label>
-              <Input id="d-region" value={form.public_region} onChange={e => setForm(f => ({ ...f, public_region: e.target.value }))} placeholder="e.g. London, Manchester" />
+              <Label htmlFor="d-region">{t('discoverabilitySection.regionLabel')}</Label>
+              <Input id="d-region" value={form.public_region} onChange={e => setForm(f => ({ ...f, public_region: e.target.value }))} placeholder={t('discoverabilitySection.regionPlaceholder')} />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="d-bio">Public bio (2 sentences, 280 char max)</Label>
+              <Label htmlFor="d-bio">{t('discoverabilitySection.bioLabel')}</Label>
               <Textarea id="d-bio" value={form.public_bio} onChange={e => setForm(f => ({ ...f, public_bio: e.target.value.slice(0, 280) }))} maxLength={280} rows={3} />
-              <p className="text-[11px] text-muted-foreground text-right">{form.public_bio.length}/280</p>
+              <p className="text-[11px] text-muted-foreground text-right">{t('discoverabilitySection.bioCounter', { count: form.public_bio.length })}</p>
             </div>
 
             <div className="space-y-1.5">
-              <Label>Languages spoken</Label>
+              <Label>{t('discoverabilitySection.languagesLabel')}</Label>
               <div className="flex flex-wrap gap-1.5">
                 {LANGUAGE_OPTIONS.map(l => (
                   <button key={l} type="button" onClick={() => toggleLang(l)} className={`text-xs px-2.5 py-1 rounded-full border ${form.public_languages.includes(l) ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'}`}>{l}</button>
@@ -270,22 +266,22 @@ export function DiscoverabilitySection() {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label htmlFor="d-acc-body">Accreditation body</Label>
-                <Input id="d-acc-body" value={form.accreditation_body} onChange={e => setForm(f => ({ ...f, accreditation_body: e.target.value }))} placeholder="e.g. BACP" />
+                <Label htmlFor="d-acc-body">{t('discoverabilitySection.accreditationBodyLabel')}</Label>
+                <Input id="d-acc-body" value={form.accreditation_body} onChange={e => setForm(f => ({ ...f, accreditation_body: e.target.value }))} placeholder={t('discoverabilitySection.accreditationBodyPlaceholder')} />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="d-acc-num">Registration number</Label>
+                <Label htmlFor="d-acc-num">{t('discoverabilitySection.accreditationNumberLabel')}</Label>
                 <Input id="d-acc-num" value={form.accreditation_number} onChange={e => setForm(f => ({ ...f, accreditation_number: e.target.value }))} />
               </div>
             </div>
 
             <div className="flex items-center justify-between gap-3 p-3 rounded-lg border">
-              <Label className="text-sm">Show my accreditation publicly</Label>
+              <Label className="text-sm">{t('discoverabilitySection.showAccreditationLabel')}</Label>
               <Switch checked={form.discoverable_show_accreditation} onCheckedChange={v => setForm(f => ({ ...f, discoverable_show_accreditation: v }))} />
             </div>
 
             <div className="space-y-1.5">
-              <Label>What I help with</Label>
+              <Label>{t('discoverabilitySection.focusAreasLabel')}</Label>
               <div className="flex flex-wrap gap-1.5">
                 {Array.from(new Set([...FOCUS_AREA_OPTIONS, ...form.public_focus_areas])).map(fa => {
                   const on = form.public_focus_areas.includes(fa);
@@ -305,7 +301,7 @@ export function DiscoverabilitySection() {
                 })}
               </div>
               <Input
-                placeholder="Add your own (e.g. Postnatal anxiety). press Enter"
+                placeholder={t('discoverabilitySection.focusAreasPlaceholder')}
                 maxLength={60}
                 className="h-9 text-sm mt-1"
                 onKeyDown={(e) => {
@@ -322,9 +318,9 @@ export function DiscoverabilitySection() {
             </div>
 
             <div className="space-y-1.5">
-              <Label>Session format</Label>
+              <Label>{t('discoverabilitySection.sessionFormatLabel')}</Label>
               <div className="flex gap-1.5">
-                {SESSION_FORMATS.map(({ v, l }) => {
+                {SESSION_FORMAT_VALUES.map((v) => {
                   const on = form.public_session_format === v;
                   return (
                     <button
@@ -332,14 +328,14 @@ export function DiscoverabilitySection() {
                       type="button"
                       onClick={() => setForm(f => ({ ...f, public_session_format: v }))}
                       className={`text-xs px-3 py-1 rounded-full border ${on ? 'bg-primary text-primary-foreground border-primary' : 'bg-background hover:bg-accent'}`}
-                    >{l}</button>
+                    >{t(`discoverabilitySection.sessionFormats.${v}`)}</button>
                   );
                 })}
               </div>
             </div>
 
             <div className="flex items-center justify-between gap-3 p-3 rounded-lg border">
-              <Label className="text-sm">Currently accepting new clients</Label>
+              <Label className="text-sm">{t('discoverabilitySection.acceptingClientsLabel')}</Label>
               <Switch
                 checked={form.public_accepting_clients}
                 onCheckedChange={v => setForm(f => ({ ...f, public_accepting_clients: v }))}
@@ -348,7 +344,7 @@ export function DiscoverabilitySection() {
 
 
             <Button onClick={saveAndGoLive} disabled={saving} className="w-full">
-              {saving ? 'Saving…' : live ? 'Save changes' : 'Save and go live'}
+              {saving ? t('discoverabilitySection.saving') : live ? t('discoverabilitySection.saveChanges') : t('discoverabilitySection.saveAndGoLive')}
             </Button>
 
             {live && (
@@ -360,10 +356,10 @@ export function DiscoverabilitySection() {
                   disabled={saving}
                   className="w-full text-destructive hover:text-destructive hover:bg-destructive/10"
                 >
-                  Delete my public profile
+                  {t('discoverabilitySection.deleteProfileButton')}
                 </Button>
                 <p className="text-[11px] text-muted-foreground mt-1 text-center">
-                  Removes you from Find a Therapist and clears your public listing details. Your account stays intact.
+                  {t('discoverabilitySection.deleteProfileHint')}
                 </p>
               </div>
             )}

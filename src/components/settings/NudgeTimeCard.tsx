@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Clock } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -7,14 +8,10 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
-const OPTIONS = [
-  { value: 'morning', label: 'Morning (around 9 AM)' },
-  { value: 'lunchtime', label: 'Lunchtime (around 1 PM)' },
-  { value: 'evening', label: 'Evening (around 7 PM)' },
-  { value: 'off', label: 'Off. don\'t nudge me' },
-];
+const OPTION_VALUES = ['morning', 'lunchtime', 'evening', 'off'] as const;
 
 export function NudgeTimeCard() {
+  const { t } = useTranslation('settings');
   const { user } = useAuth();
   const { toast } = useToast();
   const [value, setValue] = useState<string>('');
@@ -40,7 +37,7 @@ export function NudgeTimeCard() {
       .from('profiles')
       .update({ preferred_nudge_time: next } as any)
       .eq('id', user.id);
-    if (error) toast({ title: 'Could not save', description: error.message, variant: 'destructive' });
+    if (error) toast({ title: t('nudgeTimeCard.toasts.saveFailedTitle'), description: error.message, variant: 'destructive' });
   };
 
   return (
@@ -48,21 +45,21 @@ export function NudgeTimeCard() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Clock className="h-5 w-5 text-primary" />
-          Preferred nudge time
+          {t('nudgeTimeCard.title')}
         </CardTitle>
         <CardDescription>
-          When should we tap you on the shoulder? Friction kills check in rates, so we keep it to one gentle nudge a day.
+          {t('nudgeTimeCard.description')}
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <Label className="text-sm mb-2 block">Send my daily nudge in the…</Label>
+        <Label className="text-sm mb-2 block">{t('nudgeTimeCard.sendLabel')}</Label>
         <Select value={value} onValueChange={handleChange} disabled={!loaded}>
           <SelectTrigger>
-            <SelectValue placeholder="Pick a time" />
+            <SelectValue placeholder={t('nudgeTimeCard.placeholder')} />
           </SelectTrigger>
           <SelectContent>
-            {OPTIONS.map((o) => (
-              <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
+            {OPTION_VALUES.map((v) => (
+              <SelectItem key={v} value={v}>{t(`nudgeTimeCard.options.${v}`)}</SelectItem>
             ))}
           </SelectContent>
         </Select>
