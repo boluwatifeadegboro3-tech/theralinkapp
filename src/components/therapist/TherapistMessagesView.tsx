@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { channelId } from '@/lib/realtime';
 import { MessageCircle, ArrowLeft } from 'lucide-react';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
@@ -68,7 +69,7 @@ export function TherapistMessagesView({ activeClients }: TherapistMessagesViewPr
     const tcIds = activeClients.map((c) => c.therapistClientId).filter((id): id is string => !!id);
     if (tcIds.length === 0) return;
     const channel = supabase
-      .channel(`therapist-messages-inbox-${user.id}`)
+      .channel(`therapist-messages-inbox-${user.id}-${channelId()}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'therapist_client_messages', filter: `therapist_client_id=in.(${tcIds.join(',')})` }, () => load())
       .subscribe();
     return () => {

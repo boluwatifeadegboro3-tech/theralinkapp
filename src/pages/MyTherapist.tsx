@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { channelId } from '@/lib/realtime';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { MessageCircle, BookOpen, Video, CheckCircle2, Clock, AlertCircle, UserCheck, Calendar, Plus, Loader2, Sparkles, Target, ClipboardList, ExternalLink, ChevronDown, ChevronUp, ArrowLeft } from 'lucide-react';
@@ -122,7 +123,7 @@ export default function MyTherapist() {
     fetchConnection();
 
     const channel = supabase
-      .channel(`my-therapist-${user.id}`)
+      .channel(`my-therapist-${user.id}-${channelId()}`)
       .on(
         'postgres_changes',
         {

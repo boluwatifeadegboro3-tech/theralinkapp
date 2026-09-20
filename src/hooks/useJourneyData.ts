@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { channelId } from '@/lib/realtime';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
@@ -130,7 +131,7 @@ export function useJourneyData() {
   useEffect(() => {
     if (!user?.id) return;
     const channel = supabase
-      .channel(`journey-check-ins:${user.id}`)
+      .channel(`journey-check-ins:${user.id}-${channelId()}`)
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'check_ins', filter: `user_id=eq.${user.id}` },

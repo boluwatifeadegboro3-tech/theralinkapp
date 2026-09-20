@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { channelId } from '@/lib/realtime';
 import { CalendarDays, Inbox, Clock3, CheckCircle2, Pencil } from 'lucide-react';
 import { addMinutes, isSameDay, parseISO } from 'date-fns';
 import { format } from '@/lib/dateFormat';
@@ -72,7 +73,7 @@ export function TherapistSessionsView({ activeClients, onNavigate, onOpenSession
     if (!user) return;
     load();
     const channel = supabase
-      .channel(`therapist-sessions-${user.id}`)
+      .channel(`therapist-sessions-${user.id}-${channelId()}`)
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'therapist_client_video_sessions' },
