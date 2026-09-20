@@ -1,7 +1,8 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState, useMemo } from 'react';
 import { useNavigate, Link, useParams } from 'react-router-dom';
-import { 
+import { useTranslation } from 'react-i18next';
+import {
   ArrowLeft, TrendingUp, TrendingDown, Minus, Calendar,
   CheckCircle2, AlertTriangle, BookOpen, Target, Brain,
   FileText, Clock, BarChart3, StickyNote, MessageCircle, Video, Heart
@@ -95,10 +96,11 @@ function CommunicationSection({
   clientName, 
   onScheduleVideo 
 }: { 
-  therapistClientId: string | null; 
-  clientName: string; 
+  therapistClientId: string | null;
+  clientName: string;
   onScheduleVideo: () => void;
 }) {
+  const { t } = useTranslation('therapist');
   const { sessions, upcomingSessions, cancelSession, getJoinUrl, loading } = useVideoSessions({
     therapistClientId: therapistClientId || undefined,
   });
@@ -112,7 +114,7 @@ function CommunicationSection({
       <Card>
         <CardContent className="p-8 text-center">
           <MessageCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-          <p className="text-muted-foreground">Loading communication...</p>
+          <p className="text-muted-foreground">{t('clientDetail.loadingCommunication')}</p>
         </CardContent>
       </Card>
     );
@@ -125,7 +127,7 @@ function CommunicationSection({
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <MessageCircle className="h-5 w-5" />
-            Chat with {clientName}
+            {t('clientDetail.chatWith', { name: clientName })}
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
@@ -145,22 +147,22 @@ function CommunicationSection({
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2">
               <Video className="h-5 w-5" />
-              Video Sessions
+              {t('clientDetail.videoSessions')}
             </CardTitle>
             <Button size="sm" onClick={onScheduleVideo}>
-              Schedule Session
+              {t('clientDetail.scheduleSession')}
             </Button>
           </div>
         </CardHeader>
         <CardContent>
           {loading ? (
-            <p className="text-muted-foreground text-sm">Loading sessions...</p>
+            <p className="text-muted-foreground text-sm">{t('clientDetail.loadingSessions')}</p>
           ) : upcomingSessions.length === 0 ? (
             <div className="text-center py-8">
               <Video className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
-              <p className="text-muted-foreground text-sm">No upcoming sessions</p>
+              <p className="text-muted-foreground text-sm">{t('clientDetail.noUpcomingSessions')}</p>
               <Button variant="outline" size="sm" className="mt-3" onClick={onScheduleVideo}>
-                Schedule your first session
+                {t('clientDetail.scheduleFirstSession')}
               </Button>
             </div>
           ) : (
@@ -183,6 +185,7 @@ function CommunicationSection({
 
 // Client assessments section for therapist view
 function ClientAssessmentsSection({ clientId }: { clientId: string }) {
+  const { t } = useTranslation('therapist');
   const { assessments, loading, stats } = useClinicalAssessments(clientId);
 
   if (loading) {
@@ -200,9 +203,9 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
       <Card>
         <CardContent className="p-8 text-center">
           <Brain className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-          <h3 className="text-lg font-semibold mb-2">No clinical assessments yet</h3>
+          <h3 className="text-lg font-semibold mb-2">{t('clientDetail.noAssessmentsYet')}</h3>
           <p className="text-muted-foreground">
-            This client hasn't completed any PHQ-9 or GAD-7 assessments.
+            {t('clientDetail.noAssessmentsBody')}
           </p>
         </CardContent>
       </Card>
@@ -218,7 +221,7 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Heart className="h-4 w-4 text-rose-500" />
-                PHQ-9 (Depression)
+                {t('clientDetail.phq9')}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -240,9 +243,9 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
                     stats.phq9.trend.trend === 'worsening' ? 'text-red-600' :
                     'text-muted-foreground'
                   }`}>
-                    {stats.phq9.trend.trend === 'improving' ? '↓ Improving' :
-                     stats.phq9.trend.trend === 'worsening' ? '↑ Worsening' :
-                     '→ Stable'}
+                    {stats.phq9.trend.trend === 'improving' ? t('clientDetail.trend.improving') :
+                     stats.phq9.trend.trend === 'worsening' ? t('clientDetail.trend.worsening') :
+                     t('clientDetail.trend.stable')}
                   </div>
                 )}
               </div>
@@ -255,7 +258,7 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
             <CardHeader className="pb-2">
               <CardTitle className="text-base flex items-center gap-2">
                 <Brain className="h-4 w-4 text-blue-500" />
-                GAD-7 (Anxiety)
+                {t('clientDetail.gad7')}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -277,9 +280,9 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
                     stats.gad7.trend.trend === 'worsening' ? 'text-red-600' :
                     'text-muted-foreground'
                   }`}>
-                    {stats.gad7.trend.trend === 'improving' ? '↓ Improving' :
-                     stats.gad7.trend.trend === 'worsening' ? '↑ Worsening' :
-                     '→ Stable'}
+                    {stats.gad7.trend.trend === 'improving' ? t('clientDetail.trend.improving') :
+                     stats.gad7.trend.trend === 'worsening' ? t('clientDetail.trend.worsening') :
+                     t('clientDetail.trend.stable')}
                   </div>
                 )}
               </div>
@@ -301,6 +304,7 @@ function ClientAssessmentsSection({ clientId }: { clientId: string }) {
 }
 
 export default function TherapistClient() {
+  const { t } = useTranslation('therapist');
   const { clientId } = useParams<{ clientId: string }>();
   const { user, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
@@ -340,14 +344,14 @@ export default function TherapistClient() {
     if (user && !invalidId && (userRole === 'therapist' || userRole === 'admin')) {
       fetchClientData().catch((err) => {
         console.error('TherapistClient fetch failed', err);
-        setLoadError(err?.message || 'Something went wrong loading this client.');
+        setLoadError(err?.message || t('clientDetail.loadFailedFallback'));
         setLoading(false);
       });
     } else if (invalidId) {
-      setLoadError('This client link is missing an ID.');
+      setLoadError(t('clientDetail.missingIdError'));
       setLoading(false);
     }
-  }, [user, clientId, userRole]);
+  }, [user, clientId, userRole, t]);
 
 
   const fetchClientData = async () => {
@@ -386,8 +390,8 @@ export default function TherapistClient() {
 
     if (!relationship) {
       toast({
-        title: "Access denied",
-        description: "You don't have access to this client's data.",
+        title: t('clientDetail.accessDeniedTitle'),
+        description: t('clientDetail.accessDeniedDesc'),
         variant: "destructive",
       });
       navigate('/therapist');
@@ -454,7 +458,7 @@ export default function TherapistClient() {
       setTheraInsights(
         insightsData.map((row: any) => ({
           id: row.id,
-          title: row.insight_data?.title ?? 'Insight',
+          title: row.insight_data?.title ?? t('clientDetail.insightFallback'),
           description: row.insight_data?.description ?? null,
           created_at: row.created_at,
         })),
@@ -485,7 +489,7 @@ export default function TherapistClient() {
         .from('tracks')
         .select('id, name')
         .in('id', trackIds);
-      const trackMap = new Map((tracksData || []).map((t) => [t.id, t]));
+      const trackMap = new Map((tracksData || []).map((tk) => [tk.id, tk]));
       setTrackProgress(
         progressData.map((p) => ({ ...p, track: trackMap.get(p.track_id) || undefined }))
       );
@@ -544,8 +548,8 @@ export default function TherapistClient() {
       if (error) throw error;
       if (data?.declined) {
         toast({
-          title: "AI prep unavailable",
-          description: data.message || "This client has turned off AI sharing with their therapist.",
+          title: t('clientDetail.sessionPrepUnavailableTitle'),
+          description: data.message || t('clientDetail.sessionPrepUnavailableDesc'),
         });
         return;
       }
@@ -553,8 +557,8 @@ export default function TherapistClient() {
     } catch (err) {
       console.error('Error generating session prep:', err);
       toast({
-        title: "Error",
-        description: "Failed to generate session prep. Please try again.",
+        title: t('clientDetail.errorTitle'),
+        description: t('clientDetail.sessionPrepErrorDesc'),
         variant: "destructive",
       });
     } finally {
@@ -608,7 +612,7 @@ export default function TherapistClient() {
       events.push({
         id: `module-${c.module_id}-${i}`,
         type: 'module_completed',
-        title: `Completed: ${c.module?.title || 'Module'}`,
+        title: t('clientDetail.completedColonModule', { title: c.module?.title || t('clientDetail.moduleFallback') }),
         date: new Date(c.completed_at),
       });
     });
@@ -619,14 +623,14 @@ export default function TherapistClient() {
         events.push({
           id: `track-${p.track_id}-${i}`,
           type: 'track_started',
-          title: `Started: ${p.track?.name || 'Track'}`,
+          title: t('clientDetail.startedColonTrack', { name: p.track?.name || t('clientDetail.trackFallback') }),
           date: new Date(), // We don't have exact start date, use now
         });
       }
     });
 
     return events;
-  }, [completions, trackProgress]);
+  }, [completions, trackProgress, t]);
 
   if (authLoading || loading) {
     return (
@@ -642,13 +646,12 @@ export default function TherapistClient() {
         <Card className="max-w-md w-full">
           <CardContent className="p-8 text-center space-y-4">
             <AlertTriangle className="h-10 w-10 text-muted-foreground mx-auto" />
-            <h2 className="text-lg font-semibold">We can't load this client right now</h2>
+            <h2 className="text-lg font-semibold">{t('clientDetail.cantLoadClient')}</h2>
             <p className="text-sm text-muted-foreground">
-              {loadError ||
-                "You may not have access to this client, or the link is out of date."}
+              {loadError || t('clientDetail.cantLoadClientFallback')}
             </p>
             <div className="flex flex-col gap-2">
-              <Button onClick={() => navigate('/therapist')}>Back to my console</Button>
+              <Button onClick={() => navigate('/therapist')}>{t('clientDetail.backToConsole')}</Button>
               <Button
                 variant="ghost"
                 onClick={() => {
@@ -656,7 +659,7 @@ export default function TherapistClient() {
                   void fetchClientData();
                 }}
               >
-                Try again
+                {t('clientDetail.tryAgain')}
               </Button>
             </div>
           </CardContent>
@@ -674,22 +677,22 @@ export default function TherapistClient() {
           <div className="flex items-center gap-4">
             <Link to="/therapist" className="flex items-center gap-2 text-muted-foreground hover:text-foreground">
               <ArrowLeft className="h-4 w-4" />
-              Back
+              {t('clientDetail.back')}
             </Link>
             <div className="h-6 w-px bg-border" />
             <div className="flex items-center gap-2">
               <TheralinkLogo size="sm" />
               <span className="font-semibold text-foreground">
-                {client.nickname || 'Client'}
+                {client.nickname || t('clientDetail.clientFallback')}
               </span>
               {client.is_external && (
-                <Badge variant="secondary" className="text-xs">External</Badge>
+                <Badge variant="secondary" className="text-xs">{t('clientDetail.external')}</Badge>
               )}
             </div>
           </div>
           <Button onClick={handleGenerateSessionPrep} disabled={prepLoading}>
             <Brain className="h-4 w-4 mr-2" />
-            {prepLoading ? 'Generating...' : 'Session Prep'}
+            {prepLoading ? t('clientDetail.generating') : t('clientDetail.sessionPrep')}
           </Button>
         </div>
       </header>
@@ -700,9 +703,9 @@ export default function TherapistClient() {
           <div className="mb-6 p-4 bg-destructive/10 border border-destructive/30 rounded-lg flex items-start gap-3">
             <AlertTriangle className="h-5 w-5 text-destructive shrink-0 mt-0.5" />
             <div>
-              <p className="font-medium text-destructive">Active Risk Flag</p>
+              <p className="font-medium text-destructive">{t('clientDetail.activeRiskFlag')}</p>
               <p className="text-sm text-destructive/80">
-                This client has been flagged for potential risk. Review their recent activity carefully.
+                {t('clientDetail.activeRiskFlagBody')}
               </p>
             </div>
           </div>
@@ -714,7 +717,7 @@ export default function TherapistClient() {
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
                 <Brain className="h-5 w-5 text-primary" />
-                Session Prep
+                {t('clientDetail.sessionPrep')}
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -743,7 +746,7 @@ export default function TherapistClient() {
                     <p className="text-2xl font-bold">
                       {checkIns.length > 0 ? (checkIns[checkIns.length - 1].mood_int).toFixed(0) : '-'}
                     </p>
-                    <p className="text-xs text-muted-foreground">Latest Mood</p>
+                    <p className="text-xs text-muted-foreground">{t('clientDetail.stats.latestMood')}</p>
                   </div>
                 </div>
               </CardContent>
@@ -757,7 +760,7 @@ export default function TherapistClient() {
                   </div>
                   <div>
                     <p className="text-2xl font-bold">{checkIns.length}</p>
-                    <p className="text-xs text-muted-foreground">Check-ins (30d)</p>
+                    <p className="text-xs text-muted-foreground">{t('clientDetail.stats.checkInsLabel')}</p>
                   </div>
                 </div>
               </CardContent>
@@ -771,7 +774,7 @@ export default function TherapistClient() {
                   </div>
                   <div>
                     <p className="text-2xl font-bold">{completions.length}</p>
-                    <p className="text-xs text-muted-foreground">Modules Done</p>
+                    <p className="text-xs text-muted-foreground">{t('clientDetail.stats.modulesDone')}</p>
                   </div>
                 </div>
               </CardContent>
@@ -787,7 +790,7 @@ export default function TherapistClient() {
                     <p className="text-2xl font-bold">
                       {assignments.filter(a => a.status !== 'completed').length}
                     </p>
-                    <p className="text-xs text-muted-foreground">Pending Tasks</p>
+                    <p className="text-xs text-muted-foreground">{t('clientDetail.stats.pendingTasks')}</p>
                   </div>
                 </div>
               </CardContent>
@@ -800,8 +803,7 @@ export default function TherapistClient() {
           <Card className="mb-8 border-primary/20 bg-primary/5">
             <CardContent className="p-4">
               <p className="text-sm text-muted-foreground">
-                This is an external client not registered on Theralink. Session notes, assignments, and scheduling are fully available. 
-                Check-in data, mood tracking, and in-app messaging require a Theralink account.
+                {t('clientDetail.externalBanner')}
               </p>
             </CardContent>
           </Card>
@@ -810,23 +812,23 @@ export default function TherapistClient() {
         {/* Main Content Tabs */}
         <Tabs defaultValue={client.is_external ? 'notes' : 'overview'} className="space-y-6">
           <TabsList className="flex-wrap">
-            {!client.is_external && <TabsTrigger value="overview">Overview</TabsTrigger>}
+            {!client.is_external && <TabsTrigger value="overview">{t('clientDetail.tabs.overview')}</TabsTrigger>}
             {!client.is_external && (
               <TabsTrigger value="assessments" className="flex items-center gap-1">
                 <Brain className="h-3.5 w-3.5" />
-                Assessments
+                {t('clientDetail.tabs.assessments')}
               </TabsTrigger>
             )}
             {!client.is_external && (
               <TabsTrigger value="communication" className="flex items-center gap-1">
                 <MessageCircle className="h-3.5 w-3.5" />
-                Chat
+                {t('clientDetail.tabs.chat')}
               </TabsTrigger>
             )}
-            {!client.is_external && <TabsTrigger value="checkins">Check-ins</TabsTrigger>}
-            <TabsTrigger value="assignments">Assignments</TabsTrigger>
-            <TabsTrigger value="notes">Session Notes</TabsTrigger>
-            {!client.is_external && <TabsTrigger value="progress">Progress</TabsTrigger>}
+            {!client.is_external && <TabsTrigger value="checkins">{t('clientDetail.tabs.checkins')}</TabsTrigger>}
+            <TabsTrigger value="assignments">{t('clientDetail.tabs.assignments')}</TabsTrigger>
+            <TabsTrigger value="notes">{t('clientDetail.tabs.notes')}</TabsTrigger>
+            {!client.is_external && <TabsTrigger value="progress">{t('clientDetail.tabs.progress')}</TabsTrigger>}
           </TabsList>
 
           {/* Overview Tab */}
@@ -839,9 +841,9 @@ export default function TherapistClient() {
                 <CardHeader className="pb-3">
                   <CardTitle className="flex items-center gap-2 text-base">
                     <Brain className="h-4 w-4 text-primary" />
-                    Thera noticed
+                    {t('clientDetail.theraNoticed')}
                   </CardTitle>
-                  <CardDescription>Recent patterns surfaced from this client's activity.</CardDescription>
+                  <CardDescription>{t('clientDetail.theraNoticedDesc')}</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-3">
                   {theraInsights.map((i) => (
@@ -865,7 +867,7 @@ export default function TherapistClient() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <BarChart3 className="h-5 w-5" />
-                    30-Day Trend
+                    {t('clientDetail.thirtyDayTrend')}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -898,11 +900,11 @@ export default function TherapistClient() {
                   <div className="flex justify-center gap-6 mt-4">
                     <div className="flex items-center gap-2">
                       <div className="w-3 h-3 rounded-full bg-primary" />
-                      <span className="text-sm text-muted-foreground">Mood</span>
+                      <span className="text-sm text-muted-foreground">{t('clientDetail.mood')}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <div className="w-3 h-3 rounded-full bg-destructive" />
-                      <span className="text-sm text-muted-foreground">Stress</span>
+                      <span className="text-sm text-muted-foreground">{t('clientDetail.stress')}</span>
                     </div>
                   </div>
                 </CardContent>
@@ -923,12 +925,12 @@ export default function TherapistClient() {
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                       <Target className="h-5 w-5" />
-                      Focus Areas
+                      {t('clientDetail.focusAreas')}
                     </CardTitle>
                     <CardDescription>
-                      What your client has currently marked as their focus
+                      {t('clientDetail.focusAreasDesc')}
                       {client.focus_areas_updated_at
-                        ? ` — updated ${format(new Date(client.focus_areas_updated_at), 'MMM d, yyyy')}`
+                        ? t('clientDetail.focusAreasUpdated', { date: format(new Date(client.focus_areas_updated_at), 'MMM d, yyyy') })
                         : ''}.
                     </CardDescription>
                   </CardHeader>
@@ -949,9 +951,9 @@ export default function TherapistClient() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <Target className="h-5 w-5" />
-                    Client Goals
+                    {t('clientDetail.clientGoals')}
                   </CardTitle>
-                  <CardDescription>Set once at signup — may not reflect their current focus.</CardDescription>
+                  <CardDescription>{t('clientDetail.clientGoalsDesc')}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
@@ -969,9 +971,9 @@ export default function TherapistClient() {
                 <CardHeader>
                   <CardTitle className="flex items-center gap-2">
                     <CheckCircle2 className="h-5 w-5" />
-                    Recent actions
+                    {t('clientDetail.recentActions')}
                   </CardTitle>
-                  <CardDescription>What they've done between sessions, and whether it helped.</CardDescription>
+                  <CardDescription>{t('clientDetail.recentActionsDesc')}</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <ul className="space-y-2.5">
@@ -983,8 +985,8 @@ export default function TherapistClient() {
                             {format(new Date(a.completed_at), 'MMM d')}{a.focus_area ? ` · ${a.focus_area}` : ''}
                           </p>
                         </div>
-                        {a.found_helpful === true && <Badge variant="secondary" className="shrink-0">Helped</Badge>}
-                        {a.found_helpful === false && <Badge variant="outline" className="shrink-0">Didn't help</Badge>}
+                        {a.found_helpful === true && <Badge variant="secondary" className="shrink-0">{t('clientDetail.helped')}</Badge>}
+                        {a.found_helpful === false && <Badge variant="outline" className="shrink-0">{t('clientDetail.didntHelp')}</Badge>}
                       </li>
                     ))}
                   </ul>
@@ -1013,7 +1015,7 @@ export default function TherapistClient() {
             {/* Recent Activity */}
             <Card>
               <CardHeader>
-                <CardTitle>Recent Activity</CardTitle>
+                <CardTitle>{t('clientDetail.recentActivity')}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
@@ -1021,15 +1023,15 @@ export default function TherapistClient() {
                     <div key={completion.module_id} className="flex items-center gap-3">
                       <CheckCircle2 className="h-4 w-4 text-success" />
                       <div className="flex-1">
-                        <p className="text-sm font-medium">{completion.module?.title || 'Module'}</p>
+                        <p className="text-sm font-medium">{completion.module?.title || t('clientDetail.moduleFallback')}</p>
                         <p className="text-xs text-muted-foreground">
-                          Completed {format(new Date(completion.completed_at), 'MMM d, yyyy')}
+                          {t('clientDetail.completedOn', { date: format(new Date(completion.completed_at), 'MMM d, yyyy') })}
                         </p>
                       </div>
                     </div>
                   ))}
                   {completions.length === 0 && (
-                    <p className="text-sm text-muted-foreground">No recent module completions</p>
+                    <p className="text-sm text-muted-foreground">{t('clientDetail.noRecentModuleCompletions')}</p>
                   )}
                 </div>
               </CardContent>
@@ -1043,9 +1045,9 @@ export default function TherapistClient() {
 
           {/* Communication Tab */}
           <TabsContent value="communication" className="space-y-6">
-            <CommunicationSection 
+            <CommunicationSection
               therapistClientId={therapistClientId}
-              clientName={client?.nickname || 'Client'}
+              clientName={client?.nickname || t('clientDetail.clientFallback')}
               onScheduleVideo={() => setVideoModalOpen(true)}
             />
           </TabsContent>
@@ -1056,9 +1058,9 @@ export default function TherapistClient() {
               <Card>
                 <CardContent className="p-8 text-center">
                   <Calendar className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold mb-2">No check ins yet</h3>
+                  <h3 className="text-lg font-semibold mb-2">{t('clientDetail.noCheckInsYet')}</h3>
                   <p className="text-muted-foreground">
-                    This client hasn't submitted any check ins in the last 30 days.
+                    {t('clientDetail.noCheckInsBody')}
                   </p>
                 </CardContent>
               </Card>
@@ -1079,11 +1081,11 @@ export default function TherapistClient() {
                         <div className="flex gap-4 text-sm">
                           <div className="text-center">
                             <p className="text-2xl font-bold text-primary">{checkIn.mood_int}</p>
-                            <p className="text-xs text-muted-foreground">Mood</p>
+                            <p className="text-xs text-muted-foreground">{t('clientDetail.mood')}</p>
                           </div>
                           <div className="text-center">
                             <p className="text-2xl font-bold text-destructive">{checkIn.stress_int}</p>
-                            <p className="text-xs text-muted-foreground">Stress</p>
+                            <p className="text-xs text-muted-foreground">{t('clientDetail.stress')}</p>
                           </div>
                         </div>
                       </div>
@@ -1114,12 +1116,12 @@ export default function TherapistClient() {
               <Card>
                 <CardContent className="p-8 text-center">
                   <FileText className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-                  <h3 className="text-lg font-semibold mb-2">No assignments</h3>
+                  <h3 className="text-lg font-semibold mb-2">{t('clientDetail.noAssignments')}</h3>
                   <p className="text-muted-foreground">
-                    You haven't created any assignments for this client yet.
+                    {t('clientDetail.noAssignmentsBody')}
                   </p>
                   <Link to="/therapist" className="inline-block mt-4">
-                    <Button>Create Assignment</Button>
+                    <Button>{t('clientDetail.createAssignment')}</Button>
                   </Link>
                 </CardContent>
               </Card>
@@ -1148,19 +1150,19 @@ export default function TherapistClient() {
                             </p>
                           )}
                           <div className="flex gap-4 mt-2 text-xs text-muted-foreground">
-                            <span>Created: {format(new Date(assignment.created_at), 'MMM d')}</span>
+                            <span>{t('clientDetail.createdLabel', { date: format(new Date(assignment.created_at), 'MMM d') })}</span>
                             {assignment.due_date && (
-                              <span>Due: {format(new Date(assignment.due_date), 'MMM d')}</span>
+                              <span>{t('clientDetail.dueLabel', { date: format(new Date(assignment.due_date), 'MMM d') })}</span>
                             )}
                             {assignment.completed_at && (
                               <span className="text-success">
-                                Completed: {format(new Date(assignment.completed_at), 'MMM d')}
+                                {t('clientDetail.completedLabel', { date: format(new Date(assignment.completed_at), 'MMM d') })}
                               </span>
                             )}
                           </div>
                           {assignment.client_notes && (
                             <div className="mt-2 p-2 bg-muted/50 rounded text-sm">
-                              <span className="font-medium">Client notes: </span>
+                              <span className="font-medium">{t('clientDetail.clientNotesLabel')} </span>
                               {assignment.client_notes}
                             </div>
                           )}
@@ -1194,21 +1196,21 @@ export default function TherapistClient() {
           <TabsContent value="progress" className="space-y-4">
             <Card>
               <CardHeader>
-                <CardTitle>Track Progress</CardTitle>
+                <CardTitle>{t('clientDetail.trackProgress')}</CardTitle>
               </CardHeader>
               <CardContent>
                 {trackProgress.length === 0 ? (
-                  <p className="text-muted-foreground">No track progress yet</p>
+                  <p className="text-muted-foreground">{t('clientDetail.noTrackProgress')}</p>
                 ) : (
                   <div className="space-y-3">
                     {trackProgress.map((progress) => (
                       <div key={progress.track_id} className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
                         <div className="flex items-center gap-3">
                           <BookOpen className="h-5 w-5 text-primary" />
-                          <span className="font-medium">{progress.track?.name || 'Track'}</span>
+                          <span className="font-medium">{progress.track?.name || t('clientDetail.trackFallback')}</span>
                         </div>
                         <Badge variant={progress.is_active ? 'default' : 'secondary'}>
-                          {progress.is_active ? 'Active' : 'Paused'}
+                          {progress.is_active ? t('clientDetail.active') : t('clientDetail.paused')}
                         </Badge>
                       </div>
                     ))}
@@ -1219,18 +1221,18 @@ export default function TherapistClient() {
 
             <Card>
               <CardHeader>
-                <CardTitle>Module Completions</CardTitle>
+                <CardTitle>{t('clientDetail.moduleCompletions')}</CardTitle>
               </CardHeader>
               <CardContent>
                 {completions.length === 0 ? (
-                  <p className="text-muted-foreground">No modules completed yet</p>
+                  <p className="text-muted-foreground">{t('clientDetail.noModulesCompleted')}</p>
                 ) : (
                   <div className="space-y-2">
                     {completions.map((completion) => (
                       <div key={completion.module_id} className="flex items-center justify-between py-2 border-b border-border last:border-0">
                         <div className="flex items-center gap-2">
                           <CheckCircle2 className="h-4 w-4 text-success" />
-                          <span className="text-sm">{completion.module?.title || 'Module'}</span>
+                          <span className="text-sm">{completion.module?.title || t('clientDetail.moduleFallback')}</span>
                         </div>
                         <span className="text-xs text-muted-foreground">
                           {format(new Date(completion.completed_at), 'MMM d, yyyy')}
@@ -1251,7 +1253,7 @@ export default function TherapistClient() {
           open={videoModalOpen}
           onOpenChange={setVideoModalOpen}
           therapistClientId={therapistClientId}
-          clientName={client?.nickname || 'Client'}
+          clientName={client?.nickname || t('clientDetail.clientFallback')}
         />
       )}
 

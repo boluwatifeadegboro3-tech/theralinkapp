@@ -1,6 +1,7 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { TrackFinder } from '@/components/tracks/TrackFinder';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -41,6 +42,7 @@ const getWeekStart = () => {
 };
 
 export default function Tracks() {
+  const { t } = useTranslation('tracks');
   usePageMeta(PAGE_META.tracks);
   const [tracks, setTracks] = useState<Track[]>([]);
   const [modules, setModules] = useState<Module[]>([]);
@@ -261,7 +263,7 @@ export default function Tracks() {
         module_id: moduleId
       });
     if (completionError) {
-      toast.error('Could not save your progress. Please try again.');
+      toast.error(t('page.saveProgressError'));
       return;
     }
 
@@ -329,7 +331,7 @@ export default function Tracks() {
         response,
       });
     if (feedbackError) {
-      toast.error('Could not save your feedback, but your progress is still recorded.');
+      toast.error(t('page.saveFeedbackError'));
     }
 
     try {
@@ -450,14 +452,9 @@ export default function Tracks() {
   if (!isPremium) {
     return (
       <PremiumGateView
-        title="Guided Tracks are a Premium Feature"
-        description="Unlock all guided self-help tracks with structured modules to help you build lasting skills."
-        features={[
-          '6+ structured learning tracks',
-          'Expert-designed modules',
-          'Progress tracking & milestones',
-          'Personalized pacing',
-        ]}
+        title={t('page.premiumGate.title')}
+        description={t('page.premiumGate.description')}
+        features={t('page.premiumGate.features', { returnObjects: true }) as string[]}
       />
     );
   }
@@ -609,9 +606,9 @@ export default function Tracks() {
       <main className="flex-1 container mx-auto px-4 py-8 pb-36 md:pb-8">
         <div className="max-w-2xl mx-auto">
           <div className="mb-8">
-            <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">Guided Tracks</h1>
+            <h1 className="text-2xl md:text-3xl font-bold text-foreground mb-2">{t('header.title')}</h1>
             <p className="text-muted-foreground">
-              Structured self-help programs with expert-designed modules.
+              {t('page.subtitle')}
             </p>
           </div>
 
@@ -627,7 +624,7 @@ export default function Tracks() {
           {hasRiskFlag && (
             <div className="mb-6 p-4 bg-destructive/10 border border-destructive/30 rounded-lg">
               <p className="text-sm text-destructive">
-                Access to tracks is temporarily limited. Please visit the Get Help page.
+                {t('page.riskFlagNotice')}
               </p>
             </div>
           )}

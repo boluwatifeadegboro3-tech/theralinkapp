@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowLeft } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { notifyTherapistOfConnectionRequest } from '@/lib/notifyConnectionRequest';
@@ -92,10 +93,11 @@ function Card({
   onCancel: (id: string) => void;
   onOpen: (id: string) => void;
 }) {
-  const name = t.public_display_name || t.nickname || 'Therapist';
+  const { t: translate } = useTranslation('therapist');
+  const name = t.public_display_name || t.nickname || translate('marketplace.therapistFallback');
   const tags = (t.public_focus_areas || []).slice(0, 3);
   const availability =
-    t.public_accepting_clients === false ? 'Currently full' : 'Accepting new clients';
+    t.public_accepting_clients === false ? translate('marketplace.currentlyFull') : translate('marketplace.acceptingClients');
   return (
     <div
       className="rounded-[20px] p-5 transition-shadow hover:shadow-md"
@@ -116,7 +118,7 @@ function Card({
               {name}
             </h3>
             <p className="text-[12px] mt-0.5" style={{ color: INK_SOFT }}>
-              {[t.public_modality, t.public_region].filter(Boolean).join(' · ') || 'Therapist'}
+              {[t.public_modality, t.public_region].filter(Boolean).join(' · ') || translate('marketplace.therapistFallbackLabel')}
             </p>
             {t.lgbtq_affirming && (
               <div className="mt-1.5">
@@ -148,7 +150,7 @@ function Card({
             className="text-[13px] font-semibold rounded-full py-2.5 text-center"
             style={{ background: 'var(--positive-bg)', color: '#4a7a65', border: '1px solid var(--positive-border)' }}
           >
-            Requested ✓
+            {translate('marketplace.requested')}
           </div>
           <button
             type="button"
@@ -156,7 +158,7 @@ function Card({
             className="w-full text-[13px] font-semibold rounded-full py-2.5 transition-all"
             style={{ background: '#fff', color: '#8a5a5a', border: '1px solid #e4c8c8' }}
           >
-            Cancel request
+            {translate('marketplace.cancelRequest')}
           </button>
         </div>
       ) : (
@@ -171,7 +173,7 @@ function Card({
               : { background: FOREST_DEEP, color: 'hsl(var(--cream))', border: '1px solid transparent' }
           }
         >
-          {requested ? 'Connected ✓' : 'Request session'}
+          {requested ? translate('marketplace.connected') : translate('marketplace.requestSession')}
         </button>
       )}
     </div>
@@ -180,6 +182,7 @@ function Card({
 
 
 export default function TherapistMarketplace() {
+  const { t } = useTranslation('therapist');
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const [therapists, setTherapists] = useState<DiscoverableTherapist[]>([]);
@@ -291,7 +294,7 @@ export default function TherapistMarketplace() {
           <Link to="/dashboard" className="shrink-0">
             <Button variant="ghost" size="sm">
               <ArrowLeft className="h-4 w-4 mr-1.5" />
-              Back
+              {t('marketplace.back')}
             </Button>
           </Link>
         </div>
@@ -300,7 +303,7 @@ export default function TherapistMarketplace() {
             variant="secondary"
             style={{ background: `${FOREST}1a`, color: FOREST_DEEP }}
           >
-            Find a Therapist
+            {t('marketplace.badge')}
           </Badge>
         </div>
       </header>
@@ -317,10 +320,10 @@ export default function TherapistMarketplace() {
               fontSize: 'clamp(28px, 4vw, 36px)',
             }}
           >
-            Find Support
+            {t('marketplace.heading')}
           </h1>
           <p className="text-[15px]" style={{ color: INK_SOFT }}>
-            Browse vetted therapists and request a session.
+            {t('marketplace.subtitle')}
           </p>
         </div>
 
@@ -370,7 +373,7 @@ export default function TherapistMarketplace() {
             >
               {pendingIds.length}
             </span>
-            View pending requests
+            {t('marketplace.viewPendingRequests')}
           </Link>
         </div>
       )}

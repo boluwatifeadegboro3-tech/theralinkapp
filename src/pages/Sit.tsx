@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -9,9 +10,10 @@ import { usePageMeta } from '@/hooks/usePageMeta';
  * For the moments when something is moving and you can't name it yet.
  */
 export default function Sit() {
+  const { t } = useTranslation('tools');
   usePageMeta({
-    title: 'Sit with this · Theralink',
-    description: 'A held space for moments that don\'t have words yet.',
+    title: t('sit.meta.title'),
+    description: t('sit.meta.description'),
   });
   const navigate = useNavigate();
 
@@ -21,7 +23,7 @@ export default function Sit() {
       style={{ background: 'linear-gradient(180deg, #f5ede8 0%, #efe7df 100%)' }}
     >
       <header className="px-5 pt-4 pb-2">
-        <SmartBackButton label="Back" />
+        <SmartBackButton label={t('sit.back')} />
       </header>
 
       <main className="flex-1 flex items-center justify-center px-8">
@@ -35,12 +37,12 @@ export default function Sit() {
             }}
           />
           <p className="font-display text-2xl md:text-3xl leading-snug" style={{ color: '#3a3a3a' }}>
-            You don't have to do anything.
+            {t('sit.mainLine1')}
             <br />
-            I'm just here.
+            {t('sit.mainLine2')}
           </p>
           <p className="text-sm text-muted-foreground">
-            Stay as long as you need. There's no timer.
+            {t('sit.subtitle')}
           </p>
         </div>
       </main>
@@ -51,7 +53,7 @@ export default function Sit() {
           onClick={() => navigate('/dashboard')}
           className="text-xs text-muted-foreground hover:text-foreground underline-offset-4 hover:underline"
         >
-          When you're ready, return to the dashboard.
+          {t('sit.returnToDashboard')}
         </button>
       </footer>
 

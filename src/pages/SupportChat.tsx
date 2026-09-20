@@ -25,7 +25,7 @@ export default function SupportChat() {
     return (
       <div className="h-[100dvh] bg-background flex items-center justify-center" role="status">
         <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
-        <span className="sr-only">Loading…</span>
+        <span className="sr-only">{t('actions.loading')}</span>
       </div>
     );
   }

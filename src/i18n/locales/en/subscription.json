@@ -64,5 +64,13 @@
     "referrals": "Your Referrals",
     "pending": "Pending",
     "converted": "Converted"
+  },
+  "page": {
+    "meta": {
+      "title": "Subscription | Theralink",
+      "description": "Manage your Theralink subscription."
+    },
+    "backToDashboard": "Back to dashboard",
+    "heading": "Subscription"
   }
 }

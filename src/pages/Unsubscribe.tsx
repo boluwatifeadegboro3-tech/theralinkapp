@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { CheckCircle2, XCircle, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export default function Unsubscribe() {
+  const { t } = useTranslation('common');
   const [searchParams] = useSearchParams();
   const token = searchParams.get('token');
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>('loading');
@@ -25,31 +27,31 @@ export default function Unsubscribe() {
         {status === 'loading' && (
           <>
             <Loader2 className="w-12 h-12 animate-spin text-primary mx-auto" />
-            <h1 className="text-xl font-semibold text-foreground">Processing...</h1>
-            <p className="text-muted-foreground">Just a moment.</p>
+            <h1 className="text-xl font-semibold text-foreground">{t('unsubscribe.processingTitle')}</h1>
+            <p className="text-muted-foreground">{t('unsubscribe.processingBody')}</p>
           </>
         )}
         {status === 'success' && (
           <>
             <CheckCircle2 className="w-12 h-12 text-primary mx-auto" />
-            <h1 className="text-xl font-semibold text-foreground">You're unsubscribed</h1>
+            <h1 className="text-xl font-semibold text-foreground">{t('unsubscribe.successTitle')}</h1>
             <p className="text-muted-foreground">
-              You won't receive reminder emails from Theralink anymore. You can always come back whenever you're ready.
+              {t('unsubscribe.successBody')}
             </p>
             <Button asChild>
-              <Link to="/">Go to Theralink</Link>
+              <Link to="/">{t('unsubscribe.goToTheralink')}</Link>
             </Button>
           </>
         )}
         {status === 'error' && (
           <>
             <XCircle className="w-12 h-12 text-destructive mx-auto" />
-            <h1 className="text-xl font-semibold text-foreground">Invalid link</h1>
+            <h1 className="text-xl font-semibold text-foreground">{t('unsubscribe.errorTitle')}</h1>
             <p className="text-muted-foreground">
-              This unsubscribe link is invalid or has expired. Please contact us at info@theralinkapp.me if you need help.
+              {t('unsubscribe.errorBody')}
             </p>
             <Button variant="outline" asChild>
-              <Link to="/">Go to Theralink</Link>
+              <Link to="/">{t('unsubscribe.goToTheralink')}</Link>
             </Button>
           </>
         )}

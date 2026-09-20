@@ -63,5 +63,21 @@
     "healing-relationships": "Healing Relationships",
     "beating-burnout": "Beating Burnout",
     "stopping-overthinking": "Stopping Overthinking"
+  },
+  "page": {
+    "subtitle": "Structured self-help programs with expert-designed modules.",
+    "riskFlagNotice": "Access to tracks is temporarily limited. Please visit the Get Help page.",
+    "saveProgressError": "Could not save your progress. Please try again.",
+    "saveFeedbackError": "Could not save your feedback, but your progress is still recorded.",
+    "premiumGate": {
+      "title": "Guided Tracks are a Premium Feature",
+      "description": "Unlock all guided self-help tracks with structured modules to help you build lasting skills.",
+      "features": [
+        "6+ structured learning tracks",
+        "Expert-designed modules",
+        "Progress tracking & milestones",
+        "Personalized pacing"
+      ]
+    }
   }
 }

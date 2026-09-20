@@ -279,5 +279,14 @@
       "placeholder": "Optional. share anything that would help us personalise your experience.",
       "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
     }
+  },
+  "unsubscribe": {
+    "processingTitle": "Processing...",
+    "processingBody": "Just a moment.",
+    "successTitle": "You're unsubscribed",
+    "successBody": "You won't receive reminder emails from Theralink anymore. You can always come back whenever you're ready.",
+    "goToTheralink": "Go to Theralink",
+    "errorTitle": "Invalid link",
+    "errorBody": "This unsubscribe link is invalid or has expired. Please contact us at info@theralinkapp.me if you need help."
   }
 }

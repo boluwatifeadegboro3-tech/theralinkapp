@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import type { TFunction } from "i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth";
 import { Card, CardContent } from "@/components/ui/card";
@@ -47,42 +49,49 @@ interface TimelineEvent {
   negative?: boolean;
 }
 
-const KIND_META: Record<Kind, { label: string; icon: React.ComponentType<{ className?: string }>; tone: string }> = {
-  check_in: { label: "Check-in", icon: Heart, tone: "bg-primary/10 text-primary border-primary/25" },
-  reflection: { label: "Reflection", icon: Pencil, tone: "bg-emerald-500/10 text-emerald-700 border-emerald-500/25" },
-  tool: { label: "Tool", icon: Wind, tone: "bg-sky-500/10 text-sky-700 border-sky-500/25" },
-  moment: { label: "Moment", icon: Sparkles, tone: "bg-amber-500/10 text-amber-700 border-amber-500/25" },
-  chat: { label: "Thera", icon: MessageCircle, tone: "bg-violet-500/10 text-violet-700 border-violet-500/25" },
-  milestone: { label: "Milestone", icon: Flag, tone: "bg-teal-500/10 text-teal-700 border-teal-500/25" },
-};
-
-const FILTERS: { key: Kind | "all" | "positive" | "negative"; label: string }[] = [
-  { key: "all", label: "All" },
-  { key: "check_in", label: "Check-ins" },
-  { key: "reflection", label: "Reflections" },
-  { key: "tool", label: "Tools" },
-  { key: "moment", label: "Moments" },
-  { key: "chat", label: "Thera" },
-  { key: "milestone", label: "Milestones" },
-  { key: "positive", label: "Positive days" },
-  { key: "negative", label: "Hard days" },
-];
-
-function moodWord(m: number | null | undefined): string {
-  if (typeof m !== "number") return "Check-in";
-  if (m >= 8) return "Light";
-  if (m >= 6) return "Steady";
-  if (m >= 4) return "Tender";
-  return "Heavy";
+function kindMeta(t: TFunction): Record<Kind, { label: string; icon: React.ComponentType<{ className?: string }>; tone: string }> {
+  return {
+    check_in: { label: t("timeline.kindLabels.check_in"), icon: Heart, tone: "bg-primary/10 text-primary border-primary/25" },
+    reflection: { label: t("timeline.kindLabels.reflection"), icon: Pencil, tone: "bg-emerald-500/10 text-emerald-700 border-emerald-500/25" },
+    tool: { label: t("timeline.kindLabels.tool"), icon: Wind, tone: "bg-sky-500/10 text-sky-700 border-sky-500/25" },
+    moment: { label: t("timeline.kindLabels.moment"), icon: Sparkles, tone: "bg-amber-500/10 text-amber-700 border-amber-500/25" },
+    chat: { label: t("timeline.kindLabels.chat"), icon: MessageCircle, tone: "bg-violet-500/10 text-violet-700 border-violet-500/25" },
+    milestone: { label: t("timeline.kindLabels.milestone"), icon: Flag, tone: "bg-teal-500/10 text-teal-700 border-teal-500/25" },
+  };
 }
 
-function dayLabel(d: Date): string {
-  if (isToday(d)) return "Today";
-  if (isYesterday(d)) return "Yesterday";
+function buildFilters(t: TFunction): { key: Kind | "all" | "positive" | "negative"; label: string }[] {
+  return [
+    { key: "all", label: t("timeline.filters.all") },
+    { key: "check_in", label: t("timeline.filters.check_in") },
+    { key: "reflection", label: t("timeline.filters.reflection") },
+    { key: "tool", label: t("timeline.filters.tool") },
+    { key: "moment", label: t("timeline.filters.moment") },
+    { key: "chat", label: t("timeline.filters.chat") },
+    { key: "milestone", label: t("timeline.filters.milestone") },
+    { key: "positive", label: t("timeline.filters.positive") },
+    { key: "negative", label: t("timeline.filters.negative") },
+  ];
+}
+
+function moodWord(t: TFunction, m: number | null | undefined): string {
+  if (typeof m !== "number") return t("timeline.moodWord.default");
+  if (m >= 8) return t("timeline.moodWord.light");
+  if (m >= 6) return t("timeline.moodWord.steady");
+  if (m >= 4) return t("timeline.moodWord.tender");
+  return t("timeline.moodWord.heavy");
+}
+
+function dayLabel(t: TFunction, d: Date): string {
+  if (isToday(d)) return t("timeline.today");
+  if (isYesterday(d)) return t("timeline.yesterday");
   return format(d, "EEEE, MMM d");
 }
 
 export default function Timeline() {
+  const { t } = useTranslation("dashboard");
+  const KIND_META = useMemo(() => kindMeta(t), [t]);
+  const FILTERS = useMemo(() => buildFilters(t), [t]);
   const { user } = useAuth();
   const [params, setParams] = useSearchParams();
   const activeFilter = (params.get("filter") ?? "all") as (typeof FILTERS)[number]["key"];
@@ -163,11 +172,11 @@ export default function Timeline() {
           id: `ci-${row.id}`,
           kind: "check_in",
           occurredAt: row.created_at as string,
-          title: moodWord(mood),
+          title: moodWord(t, mood),
           body: (row.reflection_text as string | null) ?? (tags?.length ? tags.slice(0, 4).join(" · ") : null),
           meta: [
-            typeof mood === "number" ? `Mood ${mood}/10` : null,
-            typeof stress === "number" ? `Stress ${stress}/10` : null,
+            typeof mood === "number" ? t("timeline.moodMeta", { value: mood }) : null,
+            typeof stress === "number" ? t("timeline.stressMeta", { value: stress }) : null,
           ].filter(Boolean).join(" · "),
           positive: typeof mood === "number" && mood >= 7,
           negative: typeof mood === "number" && mood <= 3,
@@ -180,23 +189,23 @@ export default function Timeline() {
           id: `rf-${r.id}`,
           kind: "reflection",
           occurredAt: r.created_at as string,
-          title: (r.title as string) ?? "Reflection",
+          title: (r.title as string) ?? t("timeline.reflectionFallback"),
           body: (r.a1 as string | null) ?? (r.insight_body as string | null) ?? null,
-          meta: r.notice_kind ? `From "${r.notice_kind}" insight` : null,
+          meta: r.notice_kind ? t("timeline.fromInsight", { name: r.notice_kind }) : null,
           href: "/history?tab=checkins",
         });
       });
 
-      (tools ?? []).forEach((t) => {
-        const row = t as Record<string, unknown>;
+      (tools ?? []).forEach((tl) => {
+        const row = tl as Record<string, unknown>;
         const type = ((row.tool_type as string | null) || "").replace(/_/g, " ");
         merged.push({
           id: `tl-${row.id}`,
           kind: "tool",
           occurredAt: row.created_at as string,
-          title: type ? type.replace(/\b\w/g, (m: string) => m.toUpperCase()) : "Tool used",
+          title: type ? type.replace(/\b\w/g, (m: string) => m.toUpperCase()) : t("timeline.toolUsedFallback"),
           body: null,
-          meta: "Completed",
+          meta: t("timeline.toolCompleted"),
         });
       });
 
@@ -206,7 +215,7 @@ export default function Timeline() {
           id: `mm-${row.id}`,
           kind: "moment",
           occurredAt: row.created_at as string,
-          title: row.kind ? String(row.kind).replace(/_/g, " ") : "Moment",
+          title: row.kind ? String(row.kind).replace(/_/g, " ") : t("timeline.momentFallback"),
           body: (row.text as string | null) ?? null,
         });
       });
@@ -217,7 +226,7 @@ export default function Timeline() {
           id: `ch-${row.id}`,
           kind: "chat",
           occurredAt: row.created_at as string,
-          title: (row.title as string) ?? "Talked with Thera",
+          title: (row.title as string) ?? t("timeline.talkedWithThera"),
           body: null,
           href: "/thera",
         });
@@ -244,7 +253,7 @@ export default function Timeline() {
     })();
 
     return () => { cancelled = true; };
-  }, [user?.id]);
+  }, [user?.id, t]);
 
   const filtered = useMemo(() => {
     if (activeFilter === "all") return events;
@@ -270,10 +279,10 @@ export default function Timeline() {
     <div className="min-h-screen pb-28 md:pb-0">
       <DesktopShell><div className="w-full max-w-2xl mx-auto lg:mx-0 px-4 py-6 space-y-5">
       <header className="space-y-1">
-        <SmartBackButton label="" size="icon" ariaLabel="Back" className="-ml-2 mb-1" />
-        <h1 className="text-2xl font-semibold tracking-tight">Between-session timeline</h1>
+        <SmartBackButton label="" size="icon" ariaLabel={t("timeline.backAriaLabel")} className="-ml-2 mb-1" />
+        <h1 className="text-2xl font-semibold tracking-tight">{t("timeline.heading")}</h1>
         <p className="text-sm text-muted-foreground">
-          Everything that happened between sessions — check-ins, reflections, tools, moments and Thera — in one story.
+          {t("timeline.subtitle")}
         </p>
       </header>
 
@@ -308,17 +317,17 @@ export default function Timeline() {
           <CardContent className="py-12 text-center space-y-3">
             <Activity className="h-8 w-8 mx-auto text-muted-foreground/60" />
             <p className="text-sm text-muted-foreground">
-              Nothing on your timeline yet. Check in, reflect, or use a tool — everything you do will land here.
+              {t("timeline.emptyState.body")}
             </p>
             <Button asChild size="sm" variant="secondary">
-              <Link to="/check-in">Start with a check-in</Link>
+              <Link to="/check-in">{t("timeline.emptyState.cta")}</Link>
             </Button>
           </CardContent>
         </Card>
       ) : filtered.length === 0 ? (
         <Card>
           <CardContent className="py-8 text-center text-sm text-muted-foreground">
-            Nothing matches this filter yet.
+            {t("timeline.noFilterResults")}
           </CardContent>
         </Card>
       ) : (
@@ -326,11 +335,11 @@ export default function Timeline() {
           {grouped.map(([day, items]) => (
             <section key={day} className="space-y-2">
               <h2 className="text-xs font-medium uppercase tracking-wide text-muted-foreground px-1">
-                {dayLabel(new Date(day + "T00:00:00"))}
+                {dayLabel(t, new Date(day + "T00:00:00"))}
               </h2>
               <ul className="space-y-2">
                 {items.map((e) => (
-                  <TimelineRow key={e.id} event={e} />
+                  <TimelineRow key={e.id} event={e} kindMeta={KIND_META} />
                 ))}
               </ul>
             </section>
@@ -343,8 +352,8 @@ export default function Timeline() {
   );
 }
 
-function TimelineRow({ event }: { event: TimelineEvent }) {
-  const meta = KIND_META[event.kind];
+function TimelineRow({ event, kindMeta }: { event: TimelineEvent; kindMeta: Record<Kind, { label: string; icon: React.ComponentType<{ className?: string }>; tone: string }> }) {
+  const meta = kindMeta[event.kind];
   const Icon = meta.icon;
   const time = format(new Date(event.occurredAt), "h:mm a");
 

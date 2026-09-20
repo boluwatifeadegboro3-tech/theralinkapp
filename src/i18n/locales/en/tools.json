@@ -404,5 +404,72 @@
     "back": "Back",
     "next": "Next",
     "delete": "Delete"
+  },
+  "sit": {
+    "meta": {
+      "title": "Sit with this · Theralink",
+      "description": "A held space for moments that don't have words yet."
+    },
+    "back": "Back",
+    "mainLine1": "You don't have to do anything.",
+    "mainLine2": "I'm just here.",
+    "subtitle": "Stay as long as you need. There's no timer.",
+    "returnToDashboard": "When you're ready, return to the dashboard."
+  },
+  "stabilitySprint": {
+    "meta": {
+      "title": "7-Day Stability Sprint",
+      "description": "Build your mental health foundation in 7 days"
+    },
+    "dashboard": "Dashboard",
+    "back": "Back",
+    "complete": {
+      "title": "Sprint Complete!",
+      "body": "You've completed your 7-Day Stability Sprint. These skills are now part of your toolkit.",
+      "viewGrowth": "View Your Growth"
+    },
+    "intro": {
+      "title": "7-Day Stability Sprint",
+      "body": "Build your mental health foundation in 7 days. Each day takes 3–5 minutes.",
+      "begin": "Begin Day 1"
+    },
+    "dayOf": "Day {{day}} of {{total}}",
+    "cooldown": {
+      "dayComplete": "Day {{day}} complete ✓",
+      "comeBackTomorrow": "Come back tomorrow for Day {{day}}. Each day unlocks 24 hours after completing the previous one.",
+      "backToDashboard": "Back to Dashboard"
+    },
+    "toasts": {
+      "sprintCompleteTitle": "🎉 Sprint Complete!",
+      "sprintCompleteDesc": "You did it! Check your Growth page to see your progress.",
+      "dayCompleteTitle": "Day {{day}} complete!",
+      "dayCompleteDesc": "Come back tomorrow for Day {{day}}."
+    }
+  },
+  "toolkitPage": {
+    "meta": {
+      "title": "Your toolkit | Theralink",
+      "description": "Evidence-based exercises for difficult moments and skills you can practise again."
+    },
+    "backAriaLabel": "Back",
+    "heading": "Toolkit",
+    "intro": "Everything practical in one place. Describe what you're going through and we'll open the right one.",
+    "finder": {
+      "heading": "Tell us what you're going through",
+      "placeholder": "For example: I can't stop thinking about work",
+      "emptyText": "Nothing matched those words yet. Try describing the feeling itself, like overwhelmed, angry or can't sleep.",
+      "openLabel": "Start"
+    },
+    "sectionsAriaLabel": "Toolkit sections",
+    "tabs": {
+      "exercises": "Exercises",
+      "skills": "Skills"
+    },
+    "exercisesHeading": "Exercises",
+    "exercisesIntro": "One-off exercises for a moment that is hard right now. You open one, do it, and feel the difference in a few minutes.",
+    "skillsHeading": "Skills",
+    "skillsIntro": "Things you practise more than once. They take repetition rather than a single go, and they get easier each time you come back.",
+    "mainAriaLabel": "Toolkit",
+    "skillMeta": "{{duration}} min · practise again"
   }
 }

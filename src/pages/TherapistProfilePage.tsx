@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   ArrowLeft, Check, Clock, Send, Shield, Globe, MapPin, Award,
   Sparkles, Users, MessageSquare, CalendarDays, Languages as LanguagesIcon,
@@ -22,20 +23,13 @@ import { formatRate } from '@/lib/currencyUtils';
 import type { DiscoverableTherapist } from '@/components/findSupport/TherapistDiscoveryPanel';
 import { LgbtqAffirmingBadge } from '@/components/therapist/LgbtqAffirmingBadge';
 
-const DAY_LABELS: Array<[string, string]> = [
-  ['mon', 'Mon'], ['tue', 'Tue'], ['wed', 'Wed'], ['thu', 'Thu'],
-  ['fri', 'Fri'], ['sat', 'Sat'], ['sun', 'Sun'],
-];
-const WIN_LABELS: Array<[string, string]> = [
-  ['morning', 'AM'], ['afternoon', 'PM'], ['evening', 'Eve'],
-];
-
 function ResponseTimeText({ hours }: { hours?: number | null }) {
+  const { t: tr } = useTranslation('therapist');
   if (!hours) return null;
-  if (hours <= 2) return <>Usually replies within a few hours</>;
-  if (hours <= 12) return <>Usually replies the same day</>;
-  if (hours <= 24) return <>Usually replies within 24 hours</>;
-  return <>Usually replies within {hours} hours</>;
+  if (hours <= 2) return <>{tr('profilePage.responseTime.fewHours')}</>;
+  if (hours <= 12) return <>{tr('profilePage.responseTime.sameDay')}</>;
+  if (hours <= 24) return <>{tr('profilePage.responseTime.within24h')}</>;
+  return <>{tr('profilePage.responseTime.withinHours', { hours })}</>;
 }
 
 function SectionCard({ title, icon: Icon, children }: any) {
@@ -66,6 +60,7 @@ function TagRow({ items, variant = 'secondary' }: { items?: string[] | null; var
 }
 
 function IntroVideo({ url }: { url?: string | null }) {
+  const { t: tr } = useTranslation('therapist');
   if (!url) return null;
   const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]+)/);
   const vimeo = url.match(/vimeo\.com\/(\d+)/);
@@ -75,7 +70,7 @@ function IntroVideo({ url }: { url?: string | null }) {
         <iframe
           className="h-full w-full"
           src={`https://www.youtube.com/embed/${yt[1]}`}
-          title="Therapist introduction"
+          title={tr('profilePage.introVideoTitle')}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
         />
@@ -83,7 +78,7 @@ function IntroVideo({ url }: { url?: string | null }) {
         <iframe
           className="h-full w-full"
           src={`https://player.vimeo.com/video/${vimeo[1]}`}
-          title="Therapist introduction"
+          title={tr('profilePage.introVideoTitle')}
           allow="autoplay; fullscreen; picture-in-picture"
           allowFullScreen
         />
@@ -95,10 +90,22 @@ function IntroVideo({ url }: { url?: string | null }) {
 }
 
 export default function TherapistProfilePage() {
+  const { t: tr } = useTranslation('therapist');
   const { id } = useParams<{ id: string }>();
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
+
+  const DAY_LABELS: Array<[string, string]> = [
+    ['mon', tr('profilePage.dayLabels.mon')], ['tue', tr('profilePage.dayLabels.tue')],
+    ['wed', tr('profilePage.dayLabels.wed')], ['thu', tr('profilePage.dayLabels.thu')],
+    ['fri', tr('profilePage.dayLabels.fri')], ['sat', tr('profilePage.dayLabels.sat')],
+    ['sun', tr('profilePage.dayLabels.sun')],
+  ];
+  const WIN_LABELS: Array<[string, string]> = [
+    ['morning', tr('profilePage.winLabels.morning')], ['afternoon', tr('profilePage.winLabels.afternoon')],
+    ['evening', tr('profilePage.winLabels.evening')],
+  ];
 
   const [therapist, setTherapist] = useState<DiscoverableTherapist | null>(null);
   const [verified, setVerified] = useState(false);
@@ -170,10 +177,10 @@ export default function TherapistProfilePage() {
       setConnectionStatus('pending');
       setPendingRequestId((data as any)?.id ?? null);
       void notifyTherapistOfConnectionRequest((data as any)?.id);
-      toast({ title: 'Request sent', description: 'The therapist will review your request. You can track it under Connections.' });
+      toast({ title: tr('profilePage.toasts.requestSentTitle'), description: tr('profilePage.toasts.requestSentDesc') });
 
     } catch (error: any) {
-      toast({ title: 'Error', description: error.message || 'Failed to send request.', variant: 'destructive' });
+      toast({ title: tr('profilePage.toasts.errorTitle'), description: error.message || tr('profilePage.toasts.sendFailed'), variant: 'destructive' });
     } finally {
       setConnecting(false);
     }
@@ -192,9 +199,9 @@ export default function TherapistProfilePage() {
       setConnectionStatus(null);
       setPendingRequestId(null);
       setMessage('');
-      toast({ title: 'Request cancelled', description: 'You can send a new request whenever you like.' });
+      toast({ title: tr('profilePage.toasts.cancelledTitle'), description: tr('profilePage.toasts.cancelledDesc') });
     } catch (error: any) {
-      toast({ title: 'Error', description: error.message || 'Failed to cancel request.', variant: 'destructive' });
+      toast({ title: tr('profilePage.toasts.errorTitle'), description: error.message || tr('profilePage.toasts.cancelFailed'), variant: 'destructive' });
     } finally {
       setCancelling(false);
     }
@@ -213,8 +220,8 @@ export default function TherapistProfilePage() {
       <div className="min-h-dvh bg-background flex items-center justify-center">
         <Card>
           <CardContent className="p-8 text-center">
-            <p className="text-muted-foreground mb-4">Therapist not found.</p>
-            <Button variant="outline" onClick={() => navigate('/therapists')}>Back to Search</Button>
+            <p className="text-muted-foreground mb-4">{tr('profilePage.notFound')}</p>
+            <Button variant="outline" onClick={() => navigate('/therapists')}>{tr('profilePage.backToSearch')}</Button>
           </CardContent>
         </Card>
       </div>
@@ -222,7 +229,7 @@ export default function TherapistProfilePage() {
   }
 
   const t = therapist;
-  const displayName = t.public_display_name || t.nickname || 'Therapist';
+  const displayName = t.public_display_name || t.nickname || tr('profilePage.therapistFallback');
   const photo = t.public_photo_url || t.therapist_avatar_url;
   const focusAreas = t.public_focus_areas || t.therapist_specialties || [];
   const modalities = t.therapist_modalities || [];
@@ -233,9 +240,9 @@ export default function TherapistProfilePage() {
   const qualifications = t.public_qualifications || [];
   const acceptedCountries = t.accepted_client_countries || [];
   const sessionFormats = t.session_formats || (t.public_session_format ? [
-    t.public_session_format === 'in_person' ? 'In person'
-      : t.public_session_format === 'online' ? 'Online'
-      : 'Online & In person'
+    t.public_session_format === 'in_person' ? tr('profilePage.sessionFormat.inPerson')
+      : t.public_session_format === 'online' ? tr('profilePage.sessionFormat.online')
+      : tr('profilePage.sessionFormat.both')
   ] : []);
   const accepting = t.public_accepting_clients !== false;
   const location = [t.public_city, t.public_country || t.public_region].filter(Boolean).join(', ');
@@ -247,21 +254,21 @@ export default function TherapistProfilePage() {
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-success">
               <Check className="w-5 h-5" />
-              <span className="text-sm">You're connected with {displayName}</span>
+              <span className="text-sm">{tr('profilePage.request.connectedWith', { name: displayName })}</span>
             </div>
             <Button
               variant="outline"
               size="sm"
               onClick={() => navigate(`/my-therapist?therapist=${id}&chat=1`)}
             >
-              Open chat
+              {tr('profilePage.request.openChat')}
             </Button>
           </div>
         ) : connectionStatus === 'pending' ? (
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-warning">
               <Clock className="w-5 h-5" />
-              <span className="text-sm">Connection request pending</span>
+              <span className="text-sm">{tr('profilePage.request.pending')}</span>
             </div>
             <Button
               variant="outline"
@@ -271,19 +278,19 @@ export default function TherapistProfilePage() {
               disabled={cancelling || !pendingRequestId}
             >
               <X className="w-4 h-4 mr-1.5" />
-              {cancelling ? 'Cancelling…' : 'Cancel request'}
+              {cancelling ? tr('profilePage.request.cancelling') : tr('profilePage.request.cancelRequest')}
             </Button>
           </div>
         ) : (
           <div className="space-y-3">
             <div>
-              <h3 className="text-sm font-semibold text-foreground">Request a connection</h3>
+              <h3 className="text-sm font-semibold text-foreground">{tr('profilePage.request.title')}</h3>
               <p className="text-xs text-muted-foreground mt-0.5">
-                Introduce yourself and share what you're hoping to work on.
+                {tr('profilePage.request.description')}
               </p>
             </div>
             <Textarea
-              placeholder="Hi, I'd like to talk about…"
+              placeholder={tr('profilePage.request.placeholder')}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               rows={3}
@@ -294,12 +301,12 @@ export default function TherapistProfilePage() {
               onClick={handleRequestConnection}
               disabled={connecting || !accepting}
             >
-              {connecting ? 'Sending…' : 'Request connection'}
+              {connecting ? tr('profilePage.request.sending') : tr('profilePage.request.requestConnection')}
               <Send className="w-4 h-4 ml-2" />
             </Button>
             {!accepting && (
               <p className="text-xs text-muted-foreground text-center">
-                Not accepting new clients right now.
+                {tr('profilePage.request.notAccepting')}
               </p>
             )}
           </div>
@@ -319,7 +326,7 @@ export default function TherapistProfilePage() {
           </Link>
           <Button variant="ghost" size="sm" onClick={() => navigate('/therapists')}>
             <ArrowLeft className="h-4 w-4 mr-1.5" />
-            Back
+            {tr('profilePage.back')}
           </Button>
         </div>
       </header>
@@ -353,7 +360,7 @@ export default function TherapistProfilePage() {
                       <h1 className="text-2xl font-bold text-foreground leading-tight">{displayName}</h1>
                       {verified && (
                         <Badge className="bg-success text-success-foreground gap-1 mt-1">
-                          <Check className="h-3 w-3" /> Verified
+                          <Check className="h-3 w-3" /> {tr('profilePage.verifiedBadge')}
                         </Badge>
                       )}
                       {t.lgbtq_affirming && <LgbtqAffirmingBadge className="mt-1" />}
@@ -363,13 +370,13 @@ export default function TherapistProfilePage() {
                     )}
                     <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2 text-xs text-muted-foreground">
                       {t.public_years_experience ? (
-                        <span className="inline-flex items-center gap-1"><Award className="h-3.5 w-3.5" /> {t.public_years_experience}+ yrs experience</span>
+                        <span className="inline-flex items-center gap-1"><Award className="h-3.5 w-3.5" /> {tr('profilePage.yearsExperience', { years: t.public_years_experience })}</span>
                       ) : null}
                       {location && (
                         <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" /> {location}</span>
                       )}
                       {acceptedCountries.length > 0 && (
-                        <span className="inline-flex items-center gap-1"><Globe className="h-3.5 w-3.5" /> Works with clients in {acceptedCountries.slice(0, 2).join(', ')}{acceptedCountries.length > 2 ? ` +${acceptedCountries.length - 2}` : ''}</span>
+                        <span className="inline-flex items-center gap-1"><Globe className="h-3.5 w-3.5" /> {tr('profilePage.worksWithClientsIn', { list: acceptedCountries.slice(0, 2).join(', ') + (acceptedCountries.length > 2 ? ` +${acceptedCountries.length - 2}` : '') })}</span>
                       )}
                       {languages.length > 0 && (
                         <span className="inline-flex items-center gap-1"><LanguagesIcon className="h-3.5 w-3.5" /> {languages.slice(0, 2).join(', ')}{languages.length > 2 ? ` +${languages.length - 2}` : ''}</span>
@@ -383,7 +390,7 @@ export default function TherapistProfilePage() {
                     variant={accepting ? 'default' : 'secondary'}
                     className={accepting ? 'bg-success text-success-foreground' : ''}
                   >
-                    {accepting ? 'Accepting new clients' : 'Not currently accepting'}
+                    {accepting ? tr('profilePage.accepting') : tr('profilePage.notCurrentlyAccepting')}
                   </Badge>
                   {sessionFormats.map((f) => (
                     <Badge key={f} variant="outline" className="gap-1">
@@ -397,7 +404,7 @@ export default function TherapistProfilePage() {
 
             {/* 2. ABOUT */}
             {(t.public_bio || t.intro_video_url) && (
-              <SectionCard title={`About ${displayName.split(' ')[0]}`} icon={Heart}>
+              <SectionCard title={tr('profilePage.aboutName', { firstName: displayName.split(' ')[0] })} icon={Heart}>
                 {t.public_bio && (
                   <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
                     {t.public_bio}
@@ -406,7 +413,7 @@ export default function TherapistProfilePage() {
                 {t.intro_video_url && (
                   <div className="pt-2">
                     <div className="text-xs text-muted-foreground mb-2 inline-flex items-center gap-1.5">
-                      <PlayCircle className="h-3.5 w-3.5 text-primary" /> Short introduction
+                      <PlayCircle className="h-3.5 w-3.5 text-primary" /> {tr('profilePage.shortIntroduction')}
                     </div>
                     <IntroVideo url={t.intro_video_url} />
                   </div>
@@ -416,19 +423,19 @@ export default function TherapistProfilePage() {
 
             {/* 3. AREAS I CAN HELP WITH */}
             {(focusAreas.length > 0 || clientTypes.length > 0 || goodFit.length > 0) && (
-              <SectionCard title="Areas I can help with" icon={Sparkles}>
+              <SectionCard title={tr('profilePage.areasICanHelpWith')} icon={Sparkles}>
                 <TagRow items={focusAreas} variant="secondary" />
                 {clientTypes.length > 0 && (
                   <div className="pt-1">
                     <div className="text-xs text-muted-foreground mb-1.5 inline-flex items-center gap-1.5">
-                      <Users className="h-3.5 w-3.5" /> Who I work with
+                      <Users className="h-3.5 w-3.5" /> {tr('profilePage.whoIWorkWith')}
                     </div>
                     <TagRow items={clientTypes} variant="outline" />
                   </div>
                 )}
                 {goodFit.length > 0 && (
                   <div className="pt-2">
-                    <div className="text-xs text-muted-foreground mb-1.5">You may be a good fit if…</div>
+                    <div className="text-xs text-muted-foreground mb-1.5">{tr('profilePage.goodFitIf')}</div>
                     <ul className="space-y-2">
                       {goodFit.map((line) => (
                         <li key={line} className="text-sm text-foreground flex items-start gap-2">
@@ -444,7 +451,7 @@ export default function TherapistProfilePage() {
 
             {/* 4. HOW I WORK */}
             {(t.therapist_how_i_work || modalities.length > 0 || styleWords.length > 0 || t.public_what_to_expect) && (
-              <SectionCard title="How I work" icon={MessageSquare}>
+              <SectionCard title={tr('profilePage.howIWork')} icon={MessageSquare}>
                 {t.therapist_how_i_work && (
                   <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed max-w-[65ch]">
                     {t.therapist_how_i_work}
@@ -452,19 +459,19 @@ export default function TherapistProfilePage() {
                 )}
                 {modalities.length > 0 && (
                   <div className="pt-1">
-                    <div className="text-xs text-muted-foreground mb-1.5">Approaches I draw on</div>
+                    <div className="text-xs text-muted-foreground mb-1.5">{tr('profilePage.approachesIDrawOn')}</div>
                     <TagRow items={modalities} variant="outline" />
                   </div>
                 )}
                 {styleWords.length > 0 && (
                   <div className="pt-1">
-                    <div className="text-xs text-muted-foreground mb-1.5">My style</div>
+                    <div className="text-xs text-muted-foreground mb-1.5">{tr('profilePage.myStyle')}</div>
                     <TagRow items={styleWords} variant="secondary" />
                   </div>
                 )}
                 {t.public_what_to_expect && (
                   <div className="rounded-lg border-l-2 border-primary bg-muted/40 px-4 py-3 mt-2">
-                    <div className="text-xs font-medium text-foreground mb-1">What to expect</div>
+                    <div className="text-xs font-medium text-foreground mb-1">{tr('profilePage.whatToExpect')}</div>
                     <p className="text-sm text-foreground whitespace-pre-line leading-relaxed">
                       {t.public_what_to_expect}
                     </p>
@@ -475,15 +482,15 @@ export default function TherapistProfilePage() {
 
             {/* 5. EXPERIENCE */}
             {t.public_years_experience ? (
-              <SectionCard title="Experience" icon={Award}>
+              <SectionCard title={tr('profilePage.experience')} icon={Award}>
                 <div className="flex items-center gap-2 text-sm">
                   <Award className="h-4 w-4 text-primary" />
-                  <span>{t.public_years_experience}+ years of practice</span>
+                  <span>{tr('profilePage.yearsOfPractice', { years: t.public_years_experience })}</span>
                 </div>
                 {verified && (
                   <div className="flex items-center gap-2 text-sm">
                     <Check className="h-4 w-4 text-success" />
-                    <span>Verified by Theralink</span>
+                    <span>{tr('profilePage.verifiedByTheralink')}</span>
                   </div>
                 )}
               </SectionCard>
@@ -491,41 +498,41 @@ export default function TherapistProfilePage() {
 
 
             {/* 6. PRACTICAL INFORMATION */}
-            <SectionCard title="Practical information" icon={CalendarDays}>
+            <SectionCard title={tr('profilePage.practicalInformation')} icon={CalendarDays}>
               <div className="grid gap-3 sm:grid-cols-2 text-sm">
                 {t.therapist_hourly_rate ? (
                   <div>
-                    <span className="text-muted-foreground">Fee</span>
+                    <span className="text-muted-foreground">{tr('profilePage.fee')}</span>
                     <div className="font-medium text-primary">
-                      {formatRate(t.therapist_hourly_rate, t.therapist_currency ?? undefined)} <span className="text-xs font-normal text-muted-foreground">per session</span>
+                      {formatRate(t.therapist_hourly_rate, t.therapist_currency ?? undefined)} <span className="text-xs font-normal text-muted-foreground">{tr('profilePage.perSession')}</span>
                     </div>
                   </div>
                 ) : null}
                 {t.session_length_minutes ? (
-                  <div><span className="text-muted-foreground">Session length</span><div className="font-medium">{t.session_length_minutes} minutes</div></div>
+                  <div><span className="text-muted-foreground">{tr('profilePage.sessionLength')}</span><div className="font-medium">{tr('profilePage.minutesValue', { minutes: t.session_length_minutes })}</div></div>
                 ) : null}
                 {sessionFormats.length > 0 ? (
-                  <div><span className="text-muted-foreground">Formats</span><div className="font-medium">{sessionFormats.join(', ')}</div></div>
+                  <div><span className="text-muted-foreground">{tr('profilePage.formats')}</span><div className="font-medium">{sessionFormats.join(', ')}</div></div>
                 ) : null}
                 {t.timezone ? (
-                  <div><span className="text-muted-foreground">Time zone</span><div className="font-medium">{t.timezone}</div></div>
+                  <div><span className="text-muted-foreground">{tr('profilePage.timeZone')}</span><div className="font-medium">{t.timezone}</div></div>
                 ) : null}
                 {t.response_time_hours ? (
-                  <div><span className="text-muted-foreground">Response time</span><div className="font-medium"><ResponseTimeText hours={t.response_time_hours} /></div></div>
+                  <div><span className="text-muted-foreground">{tr('profilePage.responseTimeLabel')}</span><div className="font-medium"><ResponseTimeText hours={t.response_time_hours} /></div></div>
                 ) : t.avg_response_time_label ? (
-                  <div><span className="text-muted-foreground">Response time</span><div className="font-medium">{t.avg_response_time_label}</div></div>
+                  <div><span className="text-muted-foreground">{tr('profilePage.responseTimeLabel')}</span><div className="font-medium">{t.avg_response_time_label}</div></div>
                 ) : null}
                 {t.sliding_scale ? (
-                  <div><span className="text-muted-foreground">Sliding scale</span><div className="font-medium">Available on request</div></div>
+                  <div><span className="text-muted-foreground">{tr('profilePage.slidingScale')}</span><div className="font-medium">{tr('profilePage.availableOnRequest')}</div></div>
                 ) : null}
                 {languages.length > 0 ? (
-                  <div><span className="text-muted-foreground">Languages</span><div className="font-medium">{languages.join(', ')}</div></div>
+                  <div><span className="text-muted-foreground">{tr('profilePage.languages')}</span><div className="font-medium">{languages.join(', ')}</div></div>
                 ) : null}
               </div>
 
               {t.accessibility_notes && (
                 <p className="text-sm text-muted-foreground whitespace-pre-line leading-relaxed pt-1">
-                  <span className="font-medium text-foreground">Accessibility: </span>{t.accessibility_notes}
+                  <span className="font-medium text-foreground">{tr('profilePage.accessibilityLabel')} </span>{t.accessibility_notes}
                 </p>
               )}
 
@@ -538,7 +545,7 @@ export default function TherapistProfilePage() {
               {(acceptedCountries.length > 0 || t.client_location_note) && (
                 <div className="mt-4 rounded-lg border border-border bg-muted/30 p-3">
                   <div className="text-xs font-medium text-foreground flex items-center gap-1.5 mb-1">
-                    <Globe className="h-3.5 w-3.5 text-primary" /> Client locations accepted
+                    <Globe className="h-3.5 w-3.5 text-primary" /> {tr('profilePage.clientLocationsAccepted')}
                   </div>
                   {acceptedCountries.length > 0 && (
                     <p className="text-sm text-muted-foreground">{acceptedCountries.join(', ')}</p>
@@ -551,7 +558,7 @@ export default function TherapistProfilePage() {
 
               {t.availability_windows && Object.keys(t.availability_windows).length > 0 && (
                 <div className="mt-4">
-                  <div className="text-xs text-muted-foreground mb-2">Weekly availability</div>
+                  <div className="text-xs text-muted-foreground mb-2">{tr('profilePage.weeklyAvailability')}</div>
                   <div className="overflow-x-auto">
                     <table className="text-xs">
                       <thead>
@@ -583,12 +590,12 @@ export default function TherapistProfilePage() {
 
             {/* 7. INCLUSIVITY & SPECIALIST BADGES */}
             {(t.lgbtq_affirming || clientTypes.length > 0 || languages.length > 1) && (
-              <SectionCard title="Inclusivity & specialisms" icon={Shield}>
+              <SectionCard title={tr('profilePage.inclusivitySpecialisms')} icon={Shield}>
                 <div className="flex flex-wrap items-center gap-2">
                   {t.lgbtq_affirming && <LgbtqAffirmingBadge />}
                   {languages.length > 1 && (
                     <Badge variant="outline" className="rounded-full font-normal gap-1">
-                      <LanguagesIcon className="h-3 w-3" /> Works in {languages.length} languages
+                      <LanguagesIcon className="h-3 w-3" /> {tr('profilePage.worksInLanguages', { count: languages.length })}
                     </Badge>
                   )}
                   {clientTypes.map((c) => (
@@ -599,7 +606,7 @@ export default function TherapistProfilePage() {
             )}
 
             {/* CLIENT REVIEWS */}
-            <SectionCard title="Client reviews" icon={MessageSquare}>
+            <SectionCard title={tr('profilePage.clientReviews')} icon={MessageSquare}>
               <TherapistReviews therapistId={t.id} />
             </SectionCard>
 
