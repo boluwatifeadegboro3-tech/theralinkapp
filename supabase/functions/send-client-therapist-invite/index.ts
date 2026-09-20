@@ -78,13 +78,37 @@ Deno.serve(async (req) => {
 
     const admin = createClient(url, serviceKey)
 
+    // Outbound abuse guard: one client may only invite a few therapists per
+    // rolling 24 hours, and the note cannot carry links.
+    const DAILY_INVITE_CAP = 5
+    const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+    const { count: sentToday } = await admin
+      .from('client_therapist_invites')
+      .select('id', { count: 'exact', head: true })
+      .eq('client_user_id', user.id)
+      .gte('created_at', since)
+    if ((sentToday ?? 0) >= DAILY_INVITE_CAP) {
+      return new Response(
+        JSON.stringify({ error: 'daily_invite_limit_reached', limit: DAILY_INVITE_CAP }),
+        { status: 429, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
+      )
+    }
+
+    const safeNote = note
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/https?:\/\/\S+/gi, '')
+      .replace(/\bwww\.\S+/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 500)
+
     const { data: invite, error: insertErr } = await admin
       .from('client_therapist_invites')
       .insert({
         client_user_id: user.id,
         therapist_email: therapistEmail,
         therapist_name: therapistName || null,
-        note: note || null,
+        note: safeNote || null,
         status: 'sent',
       })
       .select('id, token')
@@ -108,7 +132,7 @@ Deno.serve(async (req) => {
           therapistName: therapistName || 'there',
           clientName,
           joinUrl,
-          note,
+          note: safeNote,
         },
       },
     })
