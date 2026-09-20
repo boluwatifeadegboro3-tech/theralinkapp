@@ -1,5 +1,6 @@
 import { isPast, isFuture, addMinutes } from 'date-fns';
 import { format, formatDistanceToNow } from '@/lib/dateFormat';
+import { useTranslation } from 'react-i18next';
 import { Video, Calendar, Clock, ExternalLink, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -30,6 +31,7 @@ export function VideoSessionCard({
   onCancel,
   showCancelButton = true,
 }: VideoSessionCardProps) {
+  const { t } = useTranslation('communication');
   const sessionDate = new Date(session.scheduled_for);
   const endTime = addMinutes(sessionDate, session.duration_minutes);
   // The join link opens 10 minutes before the start time and stays open until the end.
@@ -41,22 +43,22 @@ export function VideoSessionCard({
 
   const getStatusBadge = () => {
     if (session.status === 'cancelled') {
-      return <Badge variant="destructive">Cancelled</Badge>;
+      return <Badge variant="destructive">{t('videoSessionCard.cancelled')}</Badge>;
     }
     if (session.status === 'completed') {
-      return <Badge variant="secondary">Completed</Badge>;
+      return <Badge variant="secondary">{t('videoSessionCard.completed')}</Badge>;
     }
     if (isLive || session.status === 'active') {
       return (
         <Badge className="bg-primary hover:bg-primary/90">
-          {isUpcoming ? 'Starting soon' : 'Live Now'}
+          {isUpcoming ? t('videoSessionCard.startingSoon') : t('videoSessionCard.liveNow')}
         </Badge>
       );
     }
     if (isUpcoming) {
-      return <Badge variant="outline">Upcoming</Badge>;
+      return <Badge variant="outline">{t('videoSessionCard.upcoming')}</Badge>;
     }
-    return <Badge variant="secondary">Expired</Badge>;
+    return <Badge variant="secondary">{t('videoSessionCard.expired')}</Badge>;
   };
 
   return (
@@ -69,7 +71,7 @@ export function VideoSessionCard({
             </div>
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="font-medium">Video Session</span>
+                <span className="font-medium">{t('videoSessionCard.videoSession')}</span>
                 {getStatusBadge()}
               </div>
               <div className="flex items-center gap-4 text-sm text-muted-foreground">
@@ -79,19 +81,19 @@ export function VideoSessionCard({
                 </span>
                 <span className="flex items-center gap-1">
                   <Clock className="h-3.5 w-3.5" />
-                  {format(sessionDate, 'h:mm a')} ({session.duration_minutes} min)
+                  {format(sessionDate, 'h:mm a')} {t('videoSessionCard.durationMinutes', { count: session.duration_minutes })}
                 </span>
               </div>
               {isUpcoming && session.status === 'scheduled' && (
                 <p className="text-xs text-muted-foreground">
-                  Starts {formatDistanceToNow(sessionDate, { addSuffix: true })}
+                  {t('videoSessionCard.startsIn', { time: formatDistanceToNow(sessionDate, { addSuffix: true }) })}
                 </p>
               )}
               <p className="text-xs text-muted-foreground flex items-center gap-1">
                 <ExternalLink className="h-3 w-3 shrink-0" />
                 {session.join_url
-                  ? 'Zoom meeting link is ready'
-                  : 'Session takes place in your browser via Jitsi Meet. no app required'}
+                  ? t('videoSessionCard.zoomReady')
+                  : t('videoSessionCard.jitsiNote')}
               </p>
               {session.notes && (
                 <p className="text-sm text-muted-foreground mt-2">
@@ -109,7 +111,7 @@ export function VideoSessionCard({
                 className="gap-1"
               >
                 <ExternalLink className="h-4 w-4" />
-                Join in Browser
+                {t('videoSessionCard.joinInBrowser')}
               </Button>
             )}
             {showCancelButton &&
@@ -125,19 +127,18 @@ export function VideoSessionCard({
                     </AlertDialogTrigger>
                     <AlertDialogContent>
                       <AlertDialogHeader>
-                        <AlertDialogTitle>Cancel Session?</AlertDialogTitle>
+                        <AlertDialogTitle>{t('videoSessionCard.cancelSessionTitle')}</AlertDialogTitle>
                         <AlertDialogDescription>
-                          Are you sure you want to cancel this video session? This
-                          action cannot be undone.
+                          {t('videoSessionCard.cancelSessionDescription')}
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
-                        <AlertDialogCancel>Keep Session</AlertDialogCancel>
+                        <AlertDialogCancel>{t('videoSessionCard.keepSession')}</AlertDialogCancel>
                         <AlertDialogAction
                           onClick={() => onCancel(session.id)}
                           className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                         >
-                          Cancel Session
+                          {t('videoSessionCard.cancelSession')}
                         </AlertDialogAction>
                       </AlertDialogFooter>
                     </AlertDialogContent>

@@ -1,0 +1,44 @@
+{
+  "chatDrawer": {
+    "chatWith": "Chat mit {{name}}"
+  },
+  "chatWindow": {
+    "dateToday": "Heute",
+    "dateYesterday": "Gestern",
+    "noMessagesYet": "Noch keine Nachrichten.",
+    "safeguardingFlag": "Schutzhinweis",
+    "messagingPaused": "Nachrichten pausiert",
+    "messagePlaceholder": "Nachricht schreiben...",
+    "sendMessageAria": "Nachricht senden",
+    "willSeeThisNote": "Dein Therapeut sieht dies, sobald er Theralink das nächste Mal öffnet, meist vor deiner nächsten Sitzung.",
+    "crisisModalTitle": "Wenn du in einer Krise bist",
+    "crisisModalDescription": "Deine Nachricht wurde gesendet, aber dein Therapeut sieht sie möglicherweise eine Weile nicht. Wenn du jetzt Hilfe brauchst, wende dich an einen Krisendienst:",
+    "textNumber": "SMS an {{number}}",
+    "chooseCountryPrompt": "Wähle dein Land auf der Support-Seite, um verifizierte Krisenlinien vor Ort zu sehen.",
+    "moreSupportOptions": "Weitere Unterstützungsoptionen",
+    "close": "Schließen",
+    "crisisWarningWithCall": "Theralink ist nicht für dringende Unterstützung gedacht. Wenn du in einer Krise bist, kontaktiere <call>{{lineName}} {{lineNumber}}</call> oder <emergency>{{emergencyNumber}}</emergency>. Dein Therapeut sieht deine Nachricht möglicherweise erst bei der nächsten Sitzung.",
+    "crisisWarningNoCall": "Theralink ist nicht für dringende Unterstützung gedacht. Wenn du in einer Krise bist, kontaktiere <emergency>{{emergencyNumber}}</emergency>. Dein Therapeut sieht deine Nachricht möglicherweise erst bei der nächsten Sitzung.",
+    "crisisWarningNoCountry": "Theralink ist nicht für dringende Unterstützung gedacht. Wenn du in einer Krise bist, sieh dir die <helpLink>Krisenhilfe für dein Land</helpLink> an. Dein Therapeut sieht deine Nachricht möglicherweise erst bei der nächsten Sitzung.",
+    "messagingPausedBodyWithNumber": "Das Konto deines Therapeuten ist pausiert. Der bisherige Chatverlauf ist weiterhin sichtbar. Für dringende Hilfe siehe <helpLink>Hilfe erhalten</helpLink> oder rufe <emergency>{{emergencyNumber}}</emergency> an.",
+    "messagingPausedBodyNoNumber": "Das Konto deines Therapeuten ist pausiert. Der bisherige Chatverlauf ist weiterhin sichtbar. Für dringende Hilfe siehe <helpLink>Hilfe erhalten</helpLink>."
+  },
+  "videoSessionCard": {
+    "cancelled": "Abgesagt",
+    "completed": "Abgeschlossen",
+    "startingSoon": "Beginnt bald",
+    "liveNow": "Jetzt live",
+    "upcoming": "Bevorstehend",
+    "expired": "Abgelaufen",
+    "videoSession": "Videositzung",
+    "durationMinutes": "({{count}} Min.)",
+    "startsIn": "Beginnt {{time}}",
+    "zoomReady": "Der Zoom-Link ist bereit",
+    "jitsiNote": "Die Sitzung findet in deinem Browser über Jitsi Meet statt. keine App erforderlich",
+    "joinInBrowser": "Im Browser beitreten",
+    "cancelSessionTitle": "Sitzung absagen?",
+    "cancelSessionDescription": "Möchtest du diese Videositzung wirklich absagen? Dies kann nicht rückgängig gemacht werden.",
+    "keepSession": "Sitzung behalten",
+    "cancelSession": "Sitzung absagen"
+  }
+}

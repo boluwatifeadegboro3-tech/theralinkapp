@@ -1,0 +1,44 @@
+{
+  "chatDrawer": {
+    "chatWith": "Czat z {{name}}"
+  },
+  "chatWindow": {
+    "dateToday": "Dzisiaj",
+    "dateYesterday": "Wczoraj",
+    "noMessagesYet": "Brak wiadomości.",
+    "safeguardingFlag": "Zgłoszenie ochronne",
+    "messagingPaused": "Wiadomości wstrzymane",
+    "messagePlaceholder": "Napisz wiadomość...",
+    "sendMessageAria": "Wyślij wiadomość",
+    "willSeeThisNote": "Twój terapeuta zobaczy to następnym razem, gdy otworzy Theralink, zwykle przed twoją następną sesją.",
+    "crisisModalTitle": "Jeśli przeżywasz kryzys",
+    "crisisModalDescription": "Twoja wiadomość została wysłana, ale terapeuta może jej nie zobaczyć przez jakiś czas. Jeśli potrzebujesz pomocy teraz, skontaktuj się z linią kryzysową:",
+    "textNumber": "Wyślij SMS na {{number}}",
+    "chooseCountryPrompt": "Wybierz swój kraj na stronie wsparcia, aby zobaczyć zweryfikowane linie kryzysowe w twojej okolicy.",
+    "moreSupportOptions": "Więcej opcji wsparcia",
+    "close": "Zamknij",
+    "crisisWarningWithCall": "Theralink nie służy do pilnego wsparcia. Jeśli przeżywasz kryzys, skontaktuj się z <call>{{lineName}} {{lineNumber}}</call> lub <emergency>{{emergencyNumber}}</emergency>. Twój terapeuta może nie zobaczyć wiadomości do następnej sesji.",
+    "crisisWarningNoCall": "Theralink nie służy do pilnego wsparcia. Jeśli przeżywasz kryzys, skontaktuj się z <emergency>{{emergencyNumber}}</emergency>. Twój terapeuta może nie zobaczyć wiadomości do następnej sesji.",
+    "crisisWarningNoCountry": "Theralink nie służy do pilnego wsparcia. Jeśli przeżywasz kryzys, zobacz <helpLink>wsparcie kryzysowe dla swojego kraju</helpLink>. Twój terapeuta może nie zobaczyć wiadomości do następnej sesji.",
+    "messagingPausedBodyWithNumber": "Konto twojego terapeuty jest zawieszone. Historia czatu jest nadal widoczna. W razie pilnej potrzeby zobacz <helpLink>Uzyskaj pomoc</helpLink> lub zadzwoń pod <emergency>{{emergencyNumber}}</emergency>.",
+    "messagingPausedBodyNoNumber": "Konto twojego terapeuty jest zawieszone. Historia czatu jest nadal widoczna. W razie pilnej potrzeby zobacz <helpLink>Uzyskaj pomoc</helpLink>."
+  },
+  "videoSessionCard": {
+    "cancelled": "Anulowana",
+    "completed": "Zakończona",
+    "startingSoon": "Wkrótce się zacznie",
+    "liveNow": "Na żywo teraz",
+    "upcoming": "Nadchodząca",
+    "expired": "Wygasła",
+    "videoSession": "Sesja wideo",
+    "durationMinutes": "({{count}} min)",
+    "startsIn": "Zaczyna się {{time}}",
+    "zoomReady": "Link Zoom jest gotowy",
+    "jitsiNote": "Sesja odbywa się w przeglądarce przez Jitsi Meet. bez potrzeby aplikacji",
+    "joinInBrowser": "Dołącz w przeglądarce",
+    "cancelSessionTitle": "Anulować sesję?",
+    "cancelSessionDescription": "Czy na pewno chcesz anulować tę sesję wideo? Tej czynności nie można cofnąć.",
+    "keepSession": "Zachowaj sesję",
+    "cancelSession": "Anuluj sesję"
+  }
+}

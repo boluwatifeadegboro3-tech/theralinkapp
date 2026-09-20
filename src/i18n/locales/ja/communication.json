@@ -1,0 +1,44 @@
+{
+  "chatDrawer": {
+    "chatWith": "{{name}}とチャット"
+  },
+  "chatWindow": {
+    "dateToday": "今日",
+    "dateYesterday": "昨日",
+    "noMessagesYet": "メッセージはまだありません。",
+    "safeguardingFlag": "セーフガーディングフラグ",
+    "messagingPaused": "メッセージ一時停止中",
+    "messagePlaceholder": "メッセージを入力...",
+    "sendMessageAria": "メッセージを送信",
+    "willSeeThisNote": "セラピストが次にTheralinkを開いたときにこれを確認します。通常は次のセッションの前です。",
+    "crisisModalTitle": "危機的な状況にある場合",
+    "crisisModalDescription": "メッセージは送信されましたが、セラピストがしばらく確認しない場合があります。今すぐ助けが必要な場合は、危機対応サービスに連絡してください。",
+    "textNumber": "{{number}}にメッセージを送信",
+    "chooseCountryPrompt": "サポートページで国を選択すると、お住まいの地域で確認済みの危機対応窓口が表示されます。",
+    "moreSupportOptions": "その他のサポートオプション",
+    "close": "閉じる",
+    "crisisWarningWithCall": "Theralinkは緊急サポート用ではありません。危機的な状況にある場合は、<call>{{lineName}} {{lineNumber}}</call>、または<emergency>{{emergencyNumber}}</emergency>に連絡してください。セラピストは次のセッションまであなたのメッセージを見ない場合があります。",
+    "crisisWarningNoCall": "Theralinkは緊急サポート用ではありません。危機的な状況にある場合は、<emergency>{{emergencyNumber}}</emergency>に連絡してください。セラピストは次のセッションまであなたのメッセージを見ない場合があります。",
+    "crisisWarningNoCountry": "Theralinkは緊急サポート用ではありません。危機的な状況にある場合は、<helpLink>お住まいの国の危機支援</helpLink>をご覧ください。セラピストは次のセッションまであなたのメッセージを見ない場合があります。",
+    "messagingPausedBodyWithNumber": "あなたのセラピストのアカウントは保留中です。既存のチャット履歴は引き続き表示されます。緊急サポートについては、<helpLink>ヘルプを受ける</helpLink>か、<emergency>{{emergencyNumber}}</emergency>に電話してください。",
+    "messagingPausedBodyNoNumber": "あなたのセラピストのアカウントは保留中です。既存のチャット履歴は引き続き表示されます。緊急サポートについては、<helpLink>ヘルプを受ける</helpLink>をご覧ください。"
+  },
+  "videoSessionCard": {
+    "cancelled": "キャンセル済み",
+    "completed": "完了",
+    "startingSoon": "まもなく開始",
+    "liveNow": "ライブ配信中",
+    "upcoming": "予定",
+    "expired": "期限切れ",
+    "videoSession": "ビデオセッション",
+    "durationMinutes": "（{{count}}分）",
+    "startsIn": "{{time}}に開始",
+    "zoomReady": "Zoomリンクの準備ができました",
+    "jitsiNote": "セッションはJitsi Meetを介してブラウザで行われます。アプリは不要です",
+    "joinInBrowser": "ブラウザで参加",
+    "cancelSessionTitle": "セッションをキャンセルしますか？",
+    "cancelSessionDescription": "このビデオセッションを本当にキャンセルしますか？この操作は元に戻せません。",
+    "keepSession": "セッションを維持",
+    "cancelSession": "セッションをキャンセル"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "chatDrawer": {
+    "chatWith": "Chatear con {{name}}"
+  },
+  "chatWindow": {
+    "dateToday": "Hoy",
+    "dateYesterday": "Ayer",
+    "noMessagesYet": "Aún no hay mensajes.",
+    "safeguardingFlag": "Alerta de protección",
+    "messagingPaused": "Mensajería pausada",
+    "messagePlaceholder": "Escribe un mensaje...",
+    "sendMessageAria": "Enviar mensaje",
+    "willSeeThisNote": "Tu terapeuta verá esto la próxima vez que abra Theralink, normalmente antes de tu próxima sesión.",
+    "crisisModalTitle": "Si estás en crisis",
+    "crisisModalDescription": "Tu mensaje se ha enviado, pero es posible que tu terapeuta no lo vea durante un tiempo. Si necesitas ayuda ahora, contacta un servicio de crisis:",
+    "textNumber": "Envía un texto a {{number}}",
+    "chooseCountryPrompt": "Elige tu país en la página de apoyo para ver líneas de crisis verificadas donde estás.",
+    "moreSupportOptions": "Más opciones de apoyo",
+    "close": "Cerrar",
+    "crisisWarningWithCall": "Theralink no es para apoyo urgente. Si estás en crisis, contacta a <call>{{lineName}} {{lineNumber}}</call> o <emergency>{{emergencyNumber}}</emergency>. Es posible que tu terapeuta no vea tu mensaje hasta tu próxima sesión.",
+    "crisisWarningNoCall": "Theralink no es para apoyo urgente. Si estás en crisis, contacta a <emergency>{{emergencyNumber}}</emergency>. Es posible que tu terapeuta no vea tu mensaje hasta tu próxima sesión.",
+    "crisisWarningNoCountry": "Theralink no es para apoyo urgente. Si estás en crisis, consulta el <helpLink>apoyo en crisis de tu país</helpLink>. Es posible que tu terapeuta no vea tu mensaje hasta tu próxima sesión.",
+    "messagingPausedBodyWithNumber": "La cuenta de tu terapeuta está en espera. El historial de chat existente sigue visible. Para apoyo urgente, consulta <helpLink>Obtener ayuda</helpLink> o llama al <emergency>{{emergencyNumber}}</emergency>.",
+    "messagingPausedBodyNoNumber": "La cuenta de tu terapeuta está en espera. El historial de chat existente sigue visible. Para apoyo urgente, consulta <helpLink>Obtener ayuda</helpLink>."
+  },
+  "videoSessionCard": {
+    "cancelled": "Cancelada",
+    "completed": "Completada",
+    "startingSoon": "Comenzando pronto",
+    "liveNow": "En vivo ahora",
+    "upcoming": "Próxima",
+    "expired": "Expirada",
+    "videoSession": "Sesión de video",
+    "durationMinutes": "({{count}} min)",
+    "startsIn": "Comienza {{time}}",
+    "zoomReady": "El enlace de Zoom está listo",
+    "jitsiNote": "La sesión ocurre en tu navegador vía Jitsi Meet. no requiere ninguna aplicación",
+    "joinInBrowser": "Unirse en el navegador",
+    "cancelSessionTitle": "¿Cancelar sesión?",
+    "cancelSessionDescription": "¿Estás seguro de que quieres cancelar esta sesión de video? Esta acción no se puede deshacer.",
+    "keepSession": "Mantener sesión",
+    "cancelSession": "Cancelar sesión"
+  }
+}

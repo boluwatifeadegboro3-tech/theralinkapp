@@ -1,0 +1,44 @@
+{
+  "chatDrawer": {
+    "chatWith": "{{name}} के साथ चैट करें"
+  },
+  "chatWindow": {
+    "dateToday": "आज",
+    "dateYesterday": "कल",
+    "noMessagesYet": "अभी तक कोई संदेश नहीं।",
+    "safeguardingFlag": "सुरक्षा फ़्लैग",
+    "messagingPaused": "मैसेजिंग रोकी गई",
+    "messagePlaceholder": "संदेश लिखें...",
+    "sendMessageAria": "संदेश भेजें",
+    "willSeeThisNote": "आपका थेरेपिस्ट अगली बार थेरालिंक खोलने पर इसे देखेगा, आमतौर पर आपकी अगली सेशन से पहले।",
+    "crisisModalTitle": "अगर आप संकट में हैं",
+    "crisisModalDescription": "आपका संदेश भेज दिया गया है, लेकिन हो सकता है आपका थेरेपिस्ट इसे कुछ समय तक न देखे। अगर आपको अभी सहायता चाहिए, तो कृपया किसी संकट सेवा से संपर्क करें:",
+    "textNumber": "{{number}} पर टेक्स्ट करें",
+    "chooseCountryPrompt": "अपने आस-पास सत्यापित संकट लाइनें देखने के लिए सहायता पृष्ठ पर अपना देश चुनें।",
+    "moreSupportOptions": "अधिक सहायता विकल्प",
+    "close": "बंद करें",
+    "crisisWarningWithCall": "थेरालिंक तत्काल सहायता के लिए नहीं है। अगर आप संकट में हैं, तो <call>{{lineName}} {{lineNumber}}</call> या <emergency>{{emergencyNumber}}</emergency> से संपर्क करें। हो सकता है आपका थेरेपिस्ट अगली सेशन तक आपका संदेश न देखे।",
+    "crisisWarningNoCall": "थेरालिंक तत्काल सहायता के लिए नहीं है। अगर आप संकट में हैं, तो <emergency>{{emergencyNumber}}</emergency> से संपर्क करें। हो सकता है आपका थेरेपिस्ट अगली सेशन तक आपका संदेश न देखे।",
+    "crisisWarningNoCountry": "थेरालिंक तत्काल सहायता के लिए नहीं है। अगर आप संकट में हैं, तो अपने <helpLink>देश के लिए संकट सहायता</helpLink> देखें। हो सकता है आपका थेरेपिस्ट अगली सेशन तक आपका संदेश न देखे।",
+    "messagingPausedBodyWithNumber": "आपके थेरेपिस्ट का खाता होल्ड पर है। मौजूदा चैट इतिहास अभी भी दिखाई दे रहा है। तत्काल सहायता के लिए, देखें <helpLink>सहायता प्राप्त करें</helpLink> या <emergency>{{emergencyNumber}}</emergency> पर कॉल करें।",
+    "messagingPausedBodyNoNumber": "आपके थेरेपिस्ट का खाता होल्ड पर है। मौजूदा चैट इतिहास अभी भी दिखाई दे रहा है। तत्काल सहायता के लिए, देखें <helpLink>सहायता प्राप्त करें</helpLink>।"
+  },
+  "videoSessionCard": {
+    "cancelled": "रद्द",
+    "completed": "पूर्ण",
+    "startingSoon": "जल्द शुरू होगा",
+    "liveNow": "अभी लाइव",
+    "upcoming": "आगामी",
+    "expired": "समाप्त",
+    "videoSession": "वीडियो सत्र",
+    "durationMinutes": "({{count}} मिनट)",
+    "startsIn": "शुरू होता है {{time}}",
+    "zoomReady": "Zoom लिंक तैयार है",
+    "jitsiNote": "सत्र आपके ब्राउज़र में Jitsi Meet के माध्यम से होता है। किसी ऐप की आवश्यकता नहीं",
+    "joinInBrowser": "ब्राउज़र में शामिल हों",
+    "cancelSessionTitle": "सत्र रद्द करें?",
+    "cancelSessionDescription": "क्या आप वाकई इस वीडियो सत्र को रद्द करना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।",
+    "keepSession": "सत्र रखें",
+    "cancelSession": "सत्र रद्द करें"
+  }
+}

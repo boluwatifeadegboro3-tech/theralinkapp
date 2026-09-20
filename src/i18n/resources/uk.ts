@@ -19,5 +19,6 @@ import tools from '../locales/uk/tools.json';
 import support from '../locales/uk/support.json';
 import moments from '../locales/uk/moments.json';
 import layout from '../locales/uk/layout.json';
+import communication from '../locales/uk/communication.json';
 
-export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout };
+export default { common, landing, auth, dashboard, settings, tracks, circles, skills, help, therapist, admin, moderator, enterprise, subscription, achievements, assessments, emergency, support, tools, moments, layout, communication };

@@ -1,0 +1,44 @@
+{
+  "chatDrawer": {
+    "chatWith": "Chatten met {{name}}"
+  },
+  "chatWindow": {
+    "dateToday": "Vandaag",
+    "dateYesterday": "Gisteren",
+    "noMessagesYet": "Nog geen berichten.",
+    "safeguardingFlag": "Beschermingsmelding",
+    "messagingPaused": "Berichten gepauzeerd",
+    "messagePlaceholder": "Typ een bericht...",
+    "sendMessageAria": "Bericht verzenden",
+    "willSeeThisNote": "Je therapeut ziet dit de volgende keer dat hij/zij Theralink opent, meestal vóór je volgende sessie.",
+    "crisisModalTitle": "Als je in crisis bent",
+    "crisisModalDescription": "Je bericht is verzonden, maar je therapeut ziet het mogelijk pas na een tijdje. Als je nu hulp nodig hebt, neem dan contact op met een crisisdienst:",
+    "textNumber": "Sms naar {{number}}",
+    "chooseCountryPrompt": "Kies je land op de supportpagina om geverifieerde crisislijnen bij jou in de buurt te zien.",
+    "moreSupportOptions": "Meer ondersteuningsopties",
+    "close": "Sluiten",
+    "crisisWarningWithCall": "Theralink is niet bedoeld voor dringende ondersteuning. Als je in crisis bent, neem contact op met <call>{{lineName}} {{lineNumber}}</call> of <emergency>{{emergencyNumber}}</emergency>. Je therapeut ziet je bericht mogelijk pas bij je volgende sessie.",
+    "crisisWarningNoCall": "Theralink is niet bedoeld voor dringende ondersteuning. Als je in crisis bent, neem contact op met <emergency>{{emergencyNumber}}</emergency>. Je therapeut ziet je bericht mogelijk pas bij je volgende sessie.",
+    "crisisWarningNoCountry": "Theralink is niet bedoeld voor dringende ondersteuning. Als je in crisis bent, bekijk <helpLink>crisishulp voor jouw land</helpLink>. Je therapeut ziet je bericht mogelijk pas bij je volgende sessie.",
+    "messagingPausedBodyWithNumber": "Het account van je therapeut staat on hold. Bestaande chatgeschiedenis is nog zichtbaar. Voor dringende hulp, zie <helpLink>Hulp krijgen</helpLink> of bel <emergency>{{emergencyNumber}}</emergency>.",
+    "messagingPausedBodyNoNumber": "Het account van je therapeut staat on hold. Bestaande chatgeschiedenis is nog zichtbaar. Voor dringende hulp, zie <helpLink>Hulp krijgen</helpLink>."
+  },
+  "videoSessionCard": {
+    "cancelled": "Geannuleerd",
+    "completed": "Voltooid",
+    "startingSoon": "Begint binnenkort",
+    "liveNow": "Nu live",
+    "upcoming": "Aankomend",
+    "expired": "Verlopen",
+    "videoSession": "Videosessie",
+    "durationMinutes": "({{count}} min)",
+    "startsIn": "Begint {{time}}",
+    "zoomReady": "Zoom-link is klaar",
+    "jitsiNote": "De sessie vindt plaats in je browser via Jitsi Meet. geen app nodig",
+    "joinInBrowser": "Deelnemen in browser",
+    "cancelSessionTitle": "Sessie annuleren?",
+    "cancelSessionDescription": "Weet je zeker dat je deze videosessie wilt annuleren? Deze actie kan niet ongedaan worden gemaakt.",
+    "keepSession": "Sessie behouden",
+    "cancelSession": "Sessie annuleren"
+  }
+}

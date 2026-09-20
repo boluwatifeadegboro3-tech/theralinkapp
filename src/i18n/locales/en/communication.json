@@ -1,0 +1,44 @@
+{
+  "chatDrawer": {
+    "chatWith": "Chat with {{name}}"
+  },
+  "chatWindow": {
+    "dateToday": "Today",
+    "dateYesterday": "Yesterday",
+    "noMessagesYet": "No messages yet.",
+    "safeguardingFlag": "Safeguarding flag",
+    "crisisWarningWithCall": "Theralink isn’t for urgent support. If you’re in crisis, contact <call>{{lineName}} {{lineNumber}}</call> or <emergency>{{emergencyNumber}}</emergency>. Your therapist may not see your message until your next session.",
+    "crisisWarningNoCall": "Theralink isn’t for urgent support. If you’re in crisis, contact <emergency>{{emergencyNumber}}</emergency>. Your therapist may not see your message until your next session.",
+    "crisisWarningNoCountry": "Theralink isn’t for urgent support. If you’re in crisis, see <helpLink>crisis support for your country</helpLink>. Your therapist may not see your message until your next session.",
+    "messagingPaused": "Messaging paused",
+    "messagingPausedBodyWithNumber": "Your therapist's account is on hold. Existing chat history is still visible. For urgent support, see <helpLink>Get help</helpLink> or call <emergency>{{emergencyNumber}}</emergency>.",
+    "messagingPausedBodyNoNumber": "Your therapist's account is on hold. Existing chat history is still visible. For urgent support, see <helpLink>Get help</helpLink>.",
+    "messagePlaceholder": "Type a message...",
+    "sendMessageAria": "Send message",
+    "willSeeThisNote": "Your therapist will see this when they next open Theralink, typically before your next session.",
+    "crisisModalTitle": "If you’re in crisis",
+    "crisisModalDescription": "Your message has been sent, but your therapist may not see it for a while. If you need help now, please reach a crisis service:",
+    "textNumber": "Text {{number}}",
+    "chooseCountryPrompt": "Choose your country on the support page to see verified crisis lines where you are.",
+    "moreSupportOptions": "More support options",
+    "close": "Close"
+  },
+  "videoSessionCard": {
+    "cancelled": "Cancelled",
+    "completed": "Completed",
+    "startingSoon": "Starting soon",
+    "liveNow": "Live Now",
+    "upcoming": "Upcoming",
+    "expired": "Expired",
+    "videoSession": "Video Session",
+    "durationMinutes": "({{count}} min)",
+    "startsIn": "Starts {{time}}",
+    "zoomReady": "Zoom meeting link is ready",
+    "jitsiNote": "Session takes place in your browser via Jitsi Meet. no app required",
+    "joinInBrowser": "Join in Browser",
+    "cancelSessionTitle": "Cancel Session?",
+    "cancelSessionDescription": "Are you sure you want to cancel this video session? This action cannot be undone.",
+    "keepSession": "Keep Session",
+    "cancelSession": "Cancel Session"
+  }
+}

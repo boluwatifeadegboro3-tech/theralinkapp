@@ -1,0 +1,44 @@
+{
+  "chatDrawer": {
+    "chatWith": "Чат з {{name}}"
+  },
+  "chatWindow": {
+    "dateToday": "Сьогодні",
+    "dateYesterday": "Вчора",
+    "noMessagesYet": "Повідомлень ще немає.",
+    "safeguardingFlag": "Позначка безпеки",
+    "messagingPaused": "Повідомлення призупинено",
+    "messagePlaceholder": "Введіть повідомлення...",
+    "sendMessageAria": "Надіслати повідомлення",
+    "willSeeThisNote": "Ваш терапевт побачить це наступного разу, коли відкриє Theralink, зазвичай перед вашою наступною сесією.",
+    "crisisModalTitle": "Якщо ви в кризі",
+    "crisisModalDescription": "Ваше повідомлення надіслано, але терапевт може не побачити його якийсь час. Якщо вам потрібна допомога зараз, зверніться до кризової служби:",
+    "textNumber": "Напишіть SMS на {{number}}",
+    "chooseCountryPrompt": "Виберіть свою країну на сторінці підтримки, щоб побачити перевірені кризові лінії у вашому регіоні.",
+    "moreSupportOptions": "Більше варіантів підтримки",
+    "close": "Закрити",
+    "crisisWarningWithCall": "Theralink не призначений для термінової підтримки. Якщо ви в кризі, зв'яжіться з <call>{{lineName}} {{lineNumber}}</call> або <emergency>{{emergencyNumber}}</emergency>. Ваш терапевт може не побачити повідомлення до наступної сесії.",
+    "crisisWarningNoCall": "Theralink не призначений для термінової підтримки. Якщо ви в кризі, зв'яжіться з <emergency>{{emergencyNumber}}</emergency>. Ваш терапевт може не побачити повідомлення до наступної сесії.",
+    "crisisWarningNoCountry": "Theralink не призначений для термінової підтримки. Якщо ви в кризі, перегляньте <helpLink>кризову підтримку для вашої країни</helpLink>. Ваш терапевт може не побачити повідомлення до наступної сесії.",
+    "messagingPausedBodyWithNumber": "Обліковий запис вашого терапевта призупинено. Історія чату досі видима. Для термінової допомоги див. <helpLink>Отримати допомогу</helpLink> або зателефонуйте на <emergency>{{emergencyNumber}}</emergency>.",
+    "messagingPausedBodyNoNumber": "Обліковий запис вашого терапевта призупинено. Історія чату досі видима. Для термінової допомоги див. <helpLink>Отримати допомогу</helpLink>."
+  },
+  "videoSessionCard": {
+    "cancelled": "Скасовано",
+    "completed": "Завершено",
+    "startingSoon": "Скоро почнеться",
+    "liveNow": "Наживо зараз",
+    "upcoming": "Майбутня",
+    "expired": "Закінчилася",
+    "videoSession": "Відеосесія",
+    "durationMinutes": "({{count}} хв)",
+    "startsIn": "Починається {{time}}",
+    "zoomReady": "Посилання Zoom готове",
+    "jitsiNote": "Сесія відбувається у вашому браузері через Jitsi Meet. додаток не потрібен",
+    "joinInBrowser": "Приєднатися в браузері",
+    "cancelSessionTitle": "Скасувати сесію?",
+    "cancelSessionDescription": "Ви впевнені, що хочете скасувати цю відеосесію? Цю дію не можна скасувати.",
+    "keepSession": "Залишити сесію",
+    "cancelSession": "Скасувати сесію"
+  }
+}

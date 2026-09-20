@@ -1,0 +1,44 @@
+{
+  "chatDrawer": {
+    "chatWith": "与{{name}}聊天"
+  },
+  "chatWindow": {
+    "dateToday": "今天",
+    "dateYesterday": "昨天",
+    "noMessagesYet": "暂无消息。",
+    "safeguardingFlag": "安全保护标记",
+    "messagingPaused": "消息功能已暂停",
+    "messagePlaceholder": "输入消息...",
+    "sendMessageAria": "发送消息",
+    "willSeeThisNote": "您的治疗师下次打开 Theralink 时会看到此消息，通常在您的下次会面之前。",
+    "crisisModalTitle": "如果您正处于危机中",
+    "crisisModalDescription": "您的消息已发送，但您的治疗师可能需要一段时间才能看到。如果您现在需要帮助，请联系危机服务：",
+    "textNumber": "发短信至 {{number}}",
+    "chooseCountryPrompt": "在支持页面选择您的国家，查看您所在地区经过验证的危机热线。",
+    "moreSupportOptions": "更多支持选项",
+    "close": "关闭",
+    "crisisWarningWithCall": "Theralink 不用于紧急支持。如果您正处于危机中，请联系 <call>{{lineName}} {{lineNumber}}</call> 或 <emergency>{{emergencyNumber}}</emergency>。您的治疗师可能要到下次会面才能看到您的消息。",
+    "crisisWarningNoCall": "Theralink 不用于紧急支持。如果您正处于危机中，请联系 <emergency>{{emergencyNumber}}</emergency>。您的治疗师可能要到下次会面才能看到您的消息。",
+    "crisisWarningNoCountry": "Theralink 不用于紧急支持。如果您正处于危机中，请查看<helpLink>您所在国家的危机支持</helpLink>。您的治疗师可能要到下次会面才能看到您的消息。",
+    "messagingPausedBodyWithNumber": "您的治疗师账户已被暂停。现有聊天记录仍然可见。如需紧急支持，请查看<helpLink>获取帮助</helpLink>或致电 <emergency>{{emergencyNumber}}</emergency>。",
+    "messagingPausedBodyNoNumber": "您的治疗师账户已被暂停。现有聊天记录仍然可见。如需紧急支持，请查看<helpLink>获取帮助</helpLink>。"
+  },
+  "videoSessionCard": {
+    "cancelled": "已取消",
+    "completed": "已完成",
+    "startingSoon": "即将开始",
+    "liveNow": "正在进行",
+    "upcoming": "即将开始",
+    "expired": "已过期",
+    "videoSession": "视频会话",
+    "durationMinutes": "（{{count}} 分钟）",
+    "startsIn": "{{time}}开始",
+    "zoomReady": "Zoom 链接已就绪",
+    "jitsiNote": "会话通过 Jitsi Meet 在您的浏览器中进行。无需应用程序",
+    "joinInBrowser": "在浏览器中加入",
+    "cancelSessionTitle": "取消会话？",
+    "cancelSessionDescription": "您确定要取消此视频会话吗？此操作无法撤销。",
+    "keepSession": "保留会话",
+    "cancelSession": "取消会话"
+  }
+}

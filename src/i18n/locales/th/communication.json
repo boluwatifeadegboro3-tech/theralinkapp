@@ -1,0 +1,44 @@
+{
+  "chatDrawer": {
+    "chatWith": "แชทกับ {{name}}"
+  },
+  "chatWindow": {
+    "dateToday": "วันนี้",
+    "dateYesterday": "เมื่อวาน",
+    "noMessagesYet": "ยังไม่มีข้อความ",
+    "safeguardingFlag": "เครื่องหมายการปกป้อง",
+    "messagingPaused": "หยุดการส่งข้อความชั่วคราว",
+    "messagePlaceholder": "พิมพ์ข้อความ...",
+    "sendMessageAria": "ส่งข้อความ",
+    "willSeeThisNote": "นักบำบัดของคุณจะเห็นสิ่งนี้ในครั้งถัดไปที่เปิด Theralink โดยปกติจะก่อนเซสชันถัดไปของคุณ",
+    "crisisModalTitle": "หากคุณกำลังอยู่ในภาวะวิกฤต",
+    "crisisModalDescription": "ข้อความของคุณถูกส่งแล้ว แต่นักบำบัดของคุณอาจไม่เห็นสักระยะหนึ่ง หากคุณต้องการความช่วยเหลือตอนนี้ โปรดติดต่อบริการภาวะวิกฤต:",
+    "textNumber": "ส่งข้อความถึง {{number}}",
+    "chooseCountryPrompt": "เลือกประเทศของคุณในหน้าสนับสนุนเพื่อดูสายด่วนภาวะวิกฤตที่ผ่านการยืนยันในพื้นที่ของคุณ",
+    "moreSupportOptions": "ตัวเลือกการสนับสนุนเพิ่มเติม",
+    "close": "ปิด",
+    "crisisWarningWithCall": "Theralink ไม่ได้มีไว้สำหรับการสนับสนุนเร่งด่วน หากคุณกำลังอยู่ในภาวะวิกฤต ให้ติดต่อ <call>{{lineName}} {{lineNumber}}</call> หรือ <emergency>{{emergencyNumber}}</emergency> นักบำบัดของคุณอาจไม่เห็นข้อความจนกว่าจะถึงเซสชันถัดไป",
+    "crisisWarningNoCall": "Theralink ไม่ได้มีไว้สำหรับการสนับสนุนเร่งด่วน หากคุณกำลังอยู่ในภาวะวิกฤต ให้ติดต่อ <emergency>{{emergencyNumber}}</emergency> นักบำบัดของคุณอาจไม่เห็นข้อความจนกว่าจะถึงเซสชันถัดไป",
+    "crisisWarningNoCountry": "Theralink ไม่ได้มีไว้สำหรับการสนับสนุนเร่งด่วน หากคุณกำลังอยู่ในภาวะวิกฤต โปรดดู<helpLink>การสนับสนุนภาวะวิกฤตสำหรับประเทศของคุณ</helpLink> นักบำบัดของคุณอาจไม่เห็นข้อความจนกว่าจะถึงเซสชันถัดไป",
+    "messagingPausedBodyWithNumber": "บัญชีของนักบำบัดของคุณถูกระงับชั่วคราว ประวัติแชทที่มีอยู่ยังคงมองเห็นได้ สำหรับการสนับสนุนเร่งด่วน โปรดดู <helpLink>ขอความช่วยเหลือ</helpLink> หรือโทร <emergency>{{emergencyNumber}}</emergency>",
+    "messagingPausedBodyNoNumber": "บัญชีของนักบำบัดของคุณถูกระงับชั่วคราว ประวัติแชทที่มีอยู่ยังคงมองเห็นได้ สำหรับการสนับสนุนเร่งด่วน โปรดดู <helpLink>ขอความช่วยเหลือ</helpLink>"
+  },
+  "videoSessionCard": {
+    "cancelled": "ยกเลิกแล้ว",
+    "completed": "เสร็จสิ้น",
+    "startingSoon": "กำลังจะเริ่ม",
+    "liveNow": "กำลังถ่ายทอดสด",
+    "upcoming": "กำลังจะถึง",
+    "expired": "หมดอายุ",
+    "videoSession": "เซสชันวิดีโอ",
+    "durationMinutes": "({{count}} นาที)",
+    "startsIn": "เริ่ม {{time}}",
+    "zoomReady": "ลิงก์ Zoom พร้อมแล้ว",
+    "jitsiNote": "เซสชันเกิดขึ้นในเบราว์เซอร์ของคุณผ่าน Jitsi Meet ไม่ต้องใช้แอป",
+    "joinInBrowser": "เข้าร่วมในเบราว์เซอร์",
+    "cancelSessionTitle": "ยกเลิกเซสชันหรือไม่?",
+    "cancelSessionDescription": "คุณแน่ใจหรือไม่ว่าต้องการยกเลิกเซสชันวิดีโอนี้? การกระทำนี้ไม่สามารถย้อนกลับได้",
+    "keepSession": "เก็บเซสชันไว้",
+    "cancelSession": "ยกเลิกเซสชัน"
+  }
+}
