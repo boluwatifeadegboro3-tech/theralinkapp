@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useTranslation, Trans } from 'react-i18next';
 import confetti from 'canvas-confetti';
 import { ArrowRight, ArrowLeft, Lock, Heart, Check, Shield, Plus, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -24,22 +25,23 @@ const ROLE_KEY = 'theralink_role_intent';
 const TOTAL = 7;
 
 const GOAL_OPTIONS = [
-  { id: 'support_between_sessions', label: 'Support between sessions' },
-  { id: 'track_feelings', label: "Track how I'm feeling" },
-  { id: 'feel_less_alone', label: 'Feel less alone' },
-  { id: 'prepare_for_sessions', label: 'Prepare for sessions' },
-  { id: 'reflect_on_whats_happening', label: "Reflect on what I'm going through" },
-  { id: 'learn_coping_skills', label: 'Learn coping skills' },
-  { id: 'calm_my_body', label: 'Calm my body when things spike' },
-  { id: 'make_sense_of_thoughts', label: 'Make sense of my thoughts' },
-  { id: 'steadier_routine', label: 'Build a steadier routine' },
-  { id: 'process_something_hard', label: 'Process something hard' },
-  { id: 'find_a_therapist', label: 'Find a therapist' },
-  { id: 'just_exploring', label: 'Just exploring for now' },
+  { id: 'support_between_sessions', labelKey: 'onboarding.goals.supportBetweenSessions' },
+  { id: 'track_feelings', labelKey: 'onboarding.goals.trackFeelings' },
+  { id: 'feel_less_alone', labelKey: 'onboarding.goals.feelLessAlone' },
+  { id: 'prepare_for_sessions', labelKey: 'onboarding.goals.prepareForSessions' },
+  { id: 'reflect_on_whats_happening', labelKey: 'onboarding.goals.reflectOnWhatsHappening' },
+  { id: 'learn_coping_skills', labelKey: 'onboarding.goals.learnCopingSkills' },
+  { id: 'calm_my_body', labelKey: 'onboarding.goals.calmMyBody' },
+  { id: 'make_sense_of_thoughts', labelKey: 'onboarding.goals.makeSenseOfThoughts' },
+  { id: 'steadier_routine', labelKey: 'onboarding.goals.steadierRoutine' },
+  { id: 'process_something_hard', labelKey: 'onboarding.goals.processSomethingHard' },
+  { id: 'find_a_therapist', labelKey: 'onboarding.goals.findATherapist' },
+  { id: 'just_exploring', labelKey: 'onboarding.goals.justExploring' },
 ];
 
 export default function Onboarding() {
   usePageMeta(PAGE_META.onboarding);
+  const { t } = useTranslation('auth');
   const { user, profile, loading: authLoading, refreshProfile } = useAuth();
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -95,7 +97,7 @@ export default function Onboarding() {
           const { data } = await supabase.rpc('lookup_invite_token', { p_token: token });
           const row = Array.isArray(data) && data.length > 0 ? (data[0] as any) : null;
           if (!cancelled && row) {
-            setInvitedTherapistName(row.therapist_display_name || 'your therapist');
+            setInvitedTherapistName(row.therapist_display_name || t('onboarding.defaultTherapistName'));
             setHasTherapist('yes');
             return;
           }
@@ -116,7 +118,7 @@ export default function Onboarding() {
 
       if (cancelled) return;
       setInvitedTherapistName(
-        (prof as any)?.public_display_name || (prof as any)?.nickname || 'your therapist',
+        (prof as any)?.public_display_name || (prof as any)?.nickname || t('onboarding.defaultTherapistName'),
       );
       setHasTherapist('yes');
     })();
@@ -199,7 +201,7 @@ export default function Onboarding() {
       } catch { /* non-blocking */ }
       fireConfetti();
       // Welcome first, connection confirmation after.
-      toast({ title: '🌱 You\'re in', description: 'Welcome to Theralink.' });
+      toast({ title: t('onboarding.welcomeToastTitle'), description: t('onboarding.welcomeToastDescription') });
 
       // The code is normally redeemed inline on the invite step. This is the
       // safety net for anyone who typed one and pressed straight through.
@@ -208,17 +210,17 @@ export default function Onboarding() {
         const res = (data ?? {}) as { ok?: boolean; therapist_name?: string | null };
         if (res.ok) {
           toast({
-            title: 'Connected',
-            description: `You are now connected with ${res.therapist_name || 'your therapist'}.`,
+            title: t('onboarding.connectedToastTitle'),
+            description: t('onboarding.connectedToastDescription', { name: res.therapist_name || t('onboarding.defaultTherapistName') }),
           });
         } else {
           toast({
-            title: 'Code not added yet',
-            description: 'You can add your therapist\'s invite code any time from Settings.',
+            title: t('onboarding.codeNotAddedTitle'),
+            description: t('onboarding.codeNotAddedDescription'),
           });
         }
       } else if (inviteConnected) {
-        toast({ title: 'Connected', description: 'You are now connected with your therapist.' });
+        toast({ title: t('onboarding.connectedToastTitle'), description: t('onboarding.connectedGenericDescription') });
       }
 
 
@@ -233,7 +235,7 @@ export default function Onboarding() {
         }
       }, 2200);
     } catch (e: any) {
-      toast({ title: 'Error', description: e.message ?? 'Please try again.', variant: 'destructive' });
+      toast({ title: t('onboarding.genericErrorTitle'), description: e.message ?? t('onboarding.genericErrorDescription'), variant: 'destructive' });
     } finally {
       setSubmitting(false);
     }
@@ -242,7 +244,7 @@ export default function Onboarding() {
   if (authLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="animate-pulse text-muted-foreground">Loading…</div>
+        <div className="animate-pulse text-muted-foreground">{t('onboarding.loading')}</div>
       </div>
     );
   }
@@ -254,10 +256,10 @@ export default function Onboarding() {
           <TheralinkLogo size="lg" />
         </div>
         <h1 className="font-display font-light text-3xl text-foreground tracking-tight">
-          Welcome, <em className="text-gold not-italic italic">{firstName.split(' ')[0]}</em>
+          {t('onboarding.welcome')} <em className="text-gold not-italic italic">{firstName.split(' ')[0]}</em>
         </h1>
         <p className="text-muted-foreground mt-3 max-w-sm">
-          Taking you to your space…
+          {t('onboarding.takingYouToYourSpace')}
         </p>
       </div>
     );
@@ -286,7 +288,7 @@ export default function Onboarding() {
               />
             ))}
           </div>
-          <p className="text-[11px] text-muted-foreground text-center">Step {step} of {TOTAL}</p>
+          <p className="text-[11px] text-muted-foreground text-center">{t('onboarding.stepOf', { step, total: TOTAL })}</p>
         </div>
 
         <div className="rounded-3xl bg-card border-[1.5px] border-card-border p-6 md:p-7">
@@ -294,24 +296,24 @@ export default function Onboarding() {
             <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
               <Heart className="h-5 w-5 text-primary" />
             </div>
-            <p className="eyebrow">Getting to know you</p>
+            <p className="eyebrow">{t('onboarding.gettingToKnowYou')}</p>
           </div>
 
           <AnimatePresence mode="wait">
             {step === 1 && (
               <motion.div key="s1" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <h2 className="font-display font-light text-2xl text-foreground leading-tight">
-                  What's your <em className="text-gold not-italic italic">first name?</em>
+                  <Trans i18nKey="onboarding.step1.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                 </h2>
                 <div className="space-y-2">
-                  <Label>First name</Label>
-                  <Input value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder="e.g. Alex" maxLength={40} autoFocus />
-                  <p className="text-xs text-muted-foreground">This is how Theralink will greet you.</p>
+                  <Label>{t('onboarding.step1.firstNameLabel')}</Label>
+                  <Input value={firstName} onChange={(e) => setFirstName(e.target.value)} placeholder={t('onboarding.step1.firstNamePlaceholder')} maxLength={40} autoFocus />
+                  <p className="text-xs text-muted-foreground">{t('onboarding.step1.firstNameHelper')}</p>
                 </div>
                 {cameFromInvite && (
                   <div className="rounded-2xl border-[1.5px] border-primary/30 bg-primary/5 p-4">
                     <p className="text-sm text-foreground">
-                      You'll be connected to <strong>{invitedTherapistName}</strong> after you finish signing up.
+                      <Trans i18nKey="onboarding.step1.connectedAfterSignup" t={t} values={{ name: invitedTherapistName }} components={{ 1: <strong /> }} />
                     </p>
                   </div>
                 )}
@@ -321,12 +323,12 @@ export default function Onboarding() {
             {step === 2 && (
               <motion.div key="s2" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <h2 className="font-display font-light text-2xl text-foreground leading-tight">
-                  Are you currently working with a <em className="text-gold not-italic italic">therapist?</em>
+                  <Trans i18nKey="onboarding.step2.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                 </h2>
                 <div className="grid grid-cols-1 gap-2">
                   {[
-                    { id: 'yes', label: 'Yes' },
-                    { id: 'no', label: 'Not yet' },
+                    { id: 'yes', label: t('onboarding.step2.yes') },
+                    { id: 'no', label: t('onboarding.step2.notYet') },
                   ].map((opt) => (
                     <button
                       key={opt.id}
@@ -347,7 +349,7 @@ export default function Onboarding() {
             {step === 3 && hasTherapist === 'yes' && (
               <motion.div key="s3" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <h2 className="font-display font-light text-2xl text-foreground leading-tight">
-                  Connect with your <em className="text-gold not-italic italic">therapist</em>
+                  <Trans i18nKey="onboarding.step3.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                 </h2>
 
                 <div className="inline-flex items-center p-1 rounded-full border-[1.5px] border-card-border bg-muted/40" role="tablist">
@@ -359,7 +361,7 @@ export default function Onboarding() {
                       inviteMode === 'have' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'
                     )}
                   >
-                    I have an invite link
+                    {t('onboarding.step3.haveInviteLink')}
                   </button>
                   <button
                     type="button"
@@ -369,14 +371,14 @@ export default function Onboarding() {
                       inviteMode === 'invite' ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'
                     )}
                   >
-                    Invite my therapist
+                    {t('onboarding.step3.inviteMyTherapist')}
                   </button>
                 </div>
 
                 {inviteMode === 'have' ? (
                   <InviteCodeRedeemer
-                    label="Invite link or code"
-                    helper="Your therapist can share an invite link (or short code) from inside their Theralink account. You can also add it later from Settings."
+                    label={t('onboarding.step3.inviteLinkLabel')}
+                    helper={t('onboarding.step3.inviteLinkHelper')}
                     onCodeChange={setInviteCode}
                     onConnected={() => {
                       setInviteConnected(true);
@@ -389,24 +391,24 @@ export default function Onboarding() {
                   />
                 ) : invSent ? (
                   <div className="p-4 rounded-2xl border-[1.5px] border-primary/30 bg-primary/5 space-y-1">
-                    <p className="text-sm font-medium text-foreground">Invitation sent</p>
+                    <p className="text-sm font-medium text-foreground">{t('onboarding.step3.invitationSent')}</p>
                     <p className="text-xs text-muted-foreground">
-                      We've emailed {invTherapistName || 'your therapist'}. Once they join Theralink, they'll appear as a pending connection you can approve.
+                      {t('onboarding.step3.emailedTherapist', { name: invTherapistName || t('onboarding.defaultTherapistName') })}
                     </p>
                   </div>
                 ) : (
                   <div className="space-y-3">
                     <div className="space-y-2">
-                      <Label>Therapist's name</Label>
-                      <Input value={invTherapistName} onChange={(e) => setInvTherapistName(e.target.value)} placeholder="e.g. Dr. Alex Rivera" maxLength={120} />
+                      <Label>{t('onboarding.step3.therapistNameLabel')}</Label>
+                      <Input value={invTherapistName} onChange={(e) => setInvTherapistName(e.target.value)} placeholder={t('onboarding.step3.therapistNamePlaceholder')} maxLength={120} />
                     </div>
                     <div className="space-y-2">
-                      <Label>Therapist's email</Label>
-                      <Input type="email" value={invTherapistEmail} onChange={(e) => setInvTherapistEmail(e.target.value)} placeholder="therapist@example.com" maxLength={200} />
+                      <Label>{t('onboarding.step3.therapistEmailLabel')}</Label>
+                      <Input type="email" value={invTherapistEmail} onChange={(e) => setInvTherapistEmail(e.target.value)} placeholder={t('onboarding.step3.therapistEmailPlaceholder')} maxLength={200} />
                     </div>
                     <div className="space-y-2">
-                      <Label>Personal note <span className="text-muted-foreground font-normal">(optional)</span></Label>
-                      <Input value={invNote} onChange={(e) => setInvNote(e.target.value)} placeholder="A short message they'll see" maxLength={280} />
+                      <Label>{t('onboarding.step3.personalNoteLabel')} <span className="text-muted-foreground font-normal">{t('onboarding.step3.optional')}</span></Label>
+                      <Input value={invNote} onChange={(e) => setInvNote(e.target.value)} placeholder={t('onboarding.step3.personalNotePlaceholder')} maxLength={280} />
                     </div>
                     <Button
                       type="button"
@@ -419,30 +421,30 @@ export default function Onboarding() {
                             therapistName: invTherapistName.trim(),
                             therapistEmail: invTherapistEmail.trim(),
                             note: invNote.trim(),
-                            clientName: firstName.trim() || 'A client',
+                            clientName: firstName.trim() || t('onboarding.defaultClientName'),
                           });
                           if (error) throw error;
                           setInvSent(true);
                           if (data?.emailSent === false) {
                             toast({
-                              title: 'Invitation saved',
-                              description: 'We could not deliver the email right now. Share this link with your therapist: ' + (data?.joinUrl ?? ''),
+                              title: t('onboarding.step3.invitationSavedTitle'),
+                              description: t('onboarding.step3.invitationSavedDescription', { url: data?.joinUrl ?? '' }),
                             });
                           } else {
-                            toast({ title: 'Invitation sent', description: `We emailed ${invTherapistName || 'your therapist'}.` });
+                            toast({ title: t('onboarding.step3.invitationSentTitle'), description: t('onboarding.step3.invitationSentDescription', { name: invTherapistName || t('onboarding.defaultTherapistName') }) });
                           }
                         } catch (e: any) {
                           console.warn('invite therapist failed', e);
                           const status = e?.context?.status ?? e?.status;
                           const description =
                             status === 400
-                              ? 'That email address does not look right. Please check it and try again.'
+                              ? t('onboarding.step3.invalidEmailDescription')
                               : status === 401
-                                ? 'Your session expired. Please sign in again and retry.'
+                                ? t('onboarding.step3.sessionExpiredDescription')
                                 : status === 429
-                                  ? 'Too many invitations sent. Please try again a little later.'
-                                  : 'Please try again in a moment. If it keeps happening, email info@theralinkapp.me.';
-                          toast({ title: "Couldn't send invitation", description, variant: 'destructive' });
+                                  ? t('onboarding.step3.tooManyInvitesDescription')
+                                  : t('onboarding.step3.genericErrorDescription');
+                          toast({ title: t('onboarding.step3.couldNotSendTitle'), description, variant: 'destructive' });
                         } finally {
                           setInvSending(false);
                         }
@@ -450,10 +452,10 @@ export default function Onboarding() {
 
                       className="w-full"
                     >
-                      {invSending ? 'Sending…' : 'Send invitation'}
+                      {invSending ? t('onboarding.step3.sending') : t('onboarding.step3.sendInvitation')}
                     </Button>
                     <p className="text-xs text-muted-foreground">
-                      Your therapist will receive an email inviting them to create a Theralink account and connect with you. You can also skip and add them later.
+                      {t('onboarding.step3.inviteEmailHelper')}
                     </p>
                   </div>
                 )}
@@ -463,9 +465,9 @@ export default function Onboarding() {
             {step === 4 && (
               <motion.div key="s4" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-5">
                 <h2 className="font-display font-light text-2xl text-foreground leading-tight">
-                  What brings you to <em className="text-gold not-italic italic">Theralink?</em>
+                  <Trans i18nKey="onboarding.step4.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                 </h2>
-                <p className="text-xs text-muted-foreground">Pick one or more. Add your own if none fit.</p>
+                <p className="text-xs text-muted-foreground">{t('onboarding.step4.helper')}</p>
                 <div className="flex flex-wrap gap-2">
                   {GOAL_OPTIONS.map((g) => {
                     const active = goals.includes(g.id);
@@ -480,7 +482,7 @@ export default function Onboarding() {
                         )}
                       >
                         {active && <Check className="h-3.5 w-3.5 text-primary" />}
-                        {g.label}
+                        {t(g.labelKey)}
                       </button>
                     );
                   })}
@@ -494,7 +496,7 @@ export default function Onboarding() {
                       <button
                         type="button"
                         onClick={() => removeCustomGoal(v)}
-                        aria-label={`Remove ${v}`}
+                        aria-label={t('onboarding.step4.removeAria', { value: v })}
                         className="ml-1 w-6 h-6 rounded-full hover:bg-background/60 flex items-center justify-center text-muted-foreground"
                       >
                         <X className="h-3.5 w-3.5" />
@@ -503,18 +505,18 @@ export default function Onboarding() {
                   ))}
                 </div>
                 <div className="pt-2">
-                  <Label className="text-xs text-muted-foreground">Something else</Label>
+                  <Label className="text-xs text-muted-foreground">{t('onboarding.step4.somethingElse')}</Label>
                   <div className="flex gap-2 mt-1.5">
                     <Input
                       value={customGoalDraft}
                       onChange={(e) => setCustomGoalDraft(e.target.value.slice(0, 80))}
                       onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustomGoal(); } }}
-                      placeholder="Type your own…"
+                      placeholder={t('onboarding.step4.typeYourOwn')}
                       maxLength={80}
                       className="flex-1"
                     />
                     <Button type="button" variant="outline" onClick={addCustomGoal} disabled={!customGoalDraft.trim()}>
-                      <Plus className="h-4 w-4 mr-1" /> Add
+                      <Plus className="h-4 w-4 mr-1" /> {t('onboarding.step4.add')}
                     </Button>
                   </div>
                 </div>
@@ -534,57 +536,57 @@ export default function Onboarding() {
                     <Shield className="h-5 w-5 text-primary" />
                   </div>
                   <h2 className="font-display font-light text-2xl text-foreground leading-tight">
-                    A few <em className="text-gold not-italic italic">quick</em> details
+                    <Trans i18nKey="onboarding.step6.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                   </h2>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Your age range and region help Theralink give you the right support and resources. Used only for anonymised insights, never shown with your name.
+                  {t('onboarding.step6.helper')}
                 </p>
                 <div className="space-y-2">
-                  <Label>Age range <span className="text-primary">*</span></Label>
+                  <Label>{t('onboarding.step6.ageRangeLabel')} <span className="text-primary">*</span></Label>
                   <select
                     value={demoAge}
                     onChange={(e) => setDemoAge(e.target.value)}
                     className="w-full h-11 rounded-2xl border-[1.5px] border-card-border bg-card px-4 text-sm"
                   >
-                    <option value="" disabled>Select your age range</option>
-                    <option value="under_18">Under 18</option>
-                    <option value="18_24">18–24</option>
-                    <option value="25_34">25–34</option>
-                    <option value="35_44">35–44</option>
-                    <option value="45_54">45–54</option>
-                    <option value="55_plus">55+</option>
+                    <option value="" disabled>{t('onboarding.step6.ageRangePlaceholder')}</option>
+                    <option value="under_18">{t('onboarding.step6.ageUnder18')}</option>
+                    <option value="18_24">{t('onboarding.step6.age18to24')}</option>
+                    <option value="25_34">{t('onboarding.step6.age25to34')}</option>
+                    <option value="35_44">{t('onboarding.step6.age35to44')}</option>
+                    <option value="45_54">{t('onboarding.step6.age45to54')}</option>
+                    <option value="55_plus">{t('onboarding.step6.age55plus')}</option>
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <Label>Therapy type</Label>
+                  <Label>{t('onboarding.step6.therapyTypeLabel')}</Label>
                   <select
                     value={demoTherapyType}
                     onChange={(e) => setDemoTherapyType(e.target.value)}
                     className="w-full h-11 rounded-2xl border-[1.5px] border-card-border bg-card px-4 text-sm"
                   >
-                    <option value="">Prefer not to say</option>
-                    <option value="self_guided">Self-guided</option>
-                    <option value="with_therapist">Working with a therapist</option>
-                    <option value="both">Both</option>
+                    <option value="">{t('onboarding.step6.preferNotToSay')}</option>
+                    <option value="self_guided">{t('onboarding.step6.selfGuided')}</option>
+                    <option value="with_therapist">{t('onboarding.step6.workingWithTherapist')}</option>
+                    <option value="both">{t('onboarding.step6.both')}</option>
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <Label>Region <span className="text-primary">*</span></Label>
+                  <Label>{t('onboarding.step6.regionLabel')} <span className="text-primary">*</span></Label>
                   <select
                     value={demoRegion}
                     onChange={(e) => setDemoRegion(e.target.value)}
                     className="w-full h-11 rounded-2xl border-[1.5px] border-card-border bg-card px-4 text-sm"
                   >
-                    <option value="" disabled>Select your region</option>
-                    <option value="UK_IE">United Kingdom &amp; Ireland</option>
-                    <option value="US_CA">United States &amp; Canada</option>
-                    <option value="EU">Europe (other)</option>
-                    <option value="AF">Africa</option>
-                    <option value="ME">Middle East</option>
-                    <option value="AS">Asia</option>
-                    <option value="OC">Oceania</option>
-                    <option value="LATAM">Latin America</option>
+                    <option value="" disabled>{t('onboarding.step6.regionPlaceholder')}</option>
+                    <option value="UK_IE">{t('onboarding.step6.regionUkIe')}</option>
+                    <option value="US_CA">{t('onboarding.step6.regionUsCa')}</option>
+                    <option value="EU">{t('onboarding.step6.regionEu')}</option>
+                    <option value="AF">{t('onboarding.step6.regionAf')}</option>
+                    <option value="ME">{t('onboarding.step6.regionMe')}</option>
+                    <option value="AS">{t('onboarding.step6.regionAs')}</option>
+                    <option value="OC">{t('onboarding.step6.regionOc')}</option>
+                    <option value="LATAM">{t('onboarding.step6.regionLatam')}</option>
                   </select>
                 </div>
               </motion.div>
@@ -600,10 +602,10 @@ export default function Onboarding() {
                     <Lock className="h-6 w-6 text-primary" strokeWidth={2.25} />
                   </div>
                   <h2 className="font-display font-light text-2xl text-foreground leading-tight">
-                    Your space is <em className="text-gold not-italic italic">private.</em>
+                    <Trans i18nKey="onboarding.step7.heading" t={t} components={{ 1: <em className="text-gold not-italic italic" /> }} />
                   </h2>
                   <p className="text-sm text-muted-foreground mt-3 leading-relaxed">
-                    Only you and your therapist can see your check ins. We never sell your data, and your reflections are encrypted at rest.
+                    {t('onboarding.step7.body')}
                   </p>
                 </div>
 
@@ -617,7 +619,7 @@ export default function Onboarding() {
                     onCheckedChange={(c) => setEligibility(c as boolean)}
                   />
                   <Label htmlFor="eligibility" className="text-xs leading-relaxed cursor-pointer">
-                    I understand Theralink is a support tool, not a crisis service or replacement for professional care. In an emergency I will contact emergency services.
+                    {t('onboarding.step7.eligibilityLabel')}
                   </Label>
                 </div>
               </motion.div>
@@ -627,16 +629,16 @@ export default function Onboarding() {
           <div className="flex items-center gap-3 mt-7">
             {step > 1 && (
               <Button variant="outline" onClick={goBack} className="flex-1">
-                <ArrowLeft className="h-4 w-4" /> Back
+                <ArrowLeft className="h-4 w-4" /> {t('onboarding.back')}
               </Button>
             )}
             {step < TOTAL ? (
               <Button variant="hero" onClick={goNext} disabled={!canNext} className="flex-1">
-                {(step === 3 && inviteCode.trim().length === 0 && !invSent && !inviteConnected) ? 'Skip' : 'Continue'} <ArrowRight className="h-4 w-4" />
+                {(step === 3 && inviteCode.trim().length === 0 && !invSent && !inviteConnected) ? t('onboarding.skip') : t('onboarding.continue')} <ArrowRight className="h-4 w-4" />
               </Button>
             ) : (
               <Button variant="hero" onClick={handleComplete} disabled={!canNext || submitting} className="flex-1">
-                {submitting ? 'Setting up…' : 'Enter Theralink'} <ArrowRight className="h-4 w-4" />
+                {submitting ? t('onboarding.settingUp') : t('onboarding.enterTheralink')} <ArrowRight className="h-4 w-4" />
               </Button>
             )}
           </div>

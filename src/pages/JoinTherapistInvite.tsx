@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Loader2, HeartHandshake } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -23,6 +24,7 @@ interface InviteInfo {
 }
 
 export default function JoinTherapistInvite() {
+  const { t } = useTranslation('therapist');
   const [params] = useSearchParams();
   const token = params.get('invite') || params.get('token') || '';
   const { user, loading: authLoading } = useAuth();
@@ -58,18 +60,16 @@ export default function JoinTherapistInvite() {
 
     if (rpcError || !res.ok) {
       if (res.error === 'not_a_verified_therapist') {
-        setError(
-          'Your account is not an approved therapist account yet. Once your application is approved you can accept this invitation.',
-        );
+        setError(t('joinTherapistInvitePage.errorNotVerifiedTherapist'));
       } else if (res.error === 'not_found') {
-        setError('We could not find that invitation. Ask your client to send a new one.');
+        setError(t('joinTherapistInvitePage.errorNotFound'));
       } else {
-        setError('That invitation is no longer active. Ask your client to send a new one.');
+        setError(t('joinTherapistInvitePage.errorGeneric'));
       }
       return;
     }
     setDone(true);
-    toast({ title: 'Connected', description: 'They now appear in your client list.' });
+    toast({ title: t('joinTherapistInvitePage.connectedToastTitle'), description: t('joinTherapistInvitePage.connectedToastDescription') });
     setTimeout(() => navigate('/therapist?tab=clients'), 1200);
   };
 
@@ -81,7 +81,7 @@ export default function JoinTherapistInvite() {
     );
   }
 
-  const clientName = info?.client_name || 'A client';
+  const clientName = info?.client_name || t('joinTherapistInvitePage.defaultClientName');
 
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-lg items-center px-4 py-10">
@@ -89,12 +89,12 @@ export default function JoinTherapistInvite() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <HeartHandshake className="h-5 w-5 text-primary" />
-            {info?.found ? `${clientName} invited you to connect` : 'Invitation not found'}
+            {info?.found ? t('joinTherapistInvitePage.invitedYouToConnect', { name: clientName }) : t('joinTherapistInvitePage.invitationNotFound')}
           </CardTitle>
           <CardDescription>
             {info?.found
-              ? 'Theralink helps you support this person between sessions, with only what they choose to share.'
-              : 'That invitation link is not valid any more. Ask your client to send a new one.'}
+              ? t('joinTherapistInvitePage.foundDescription')
+              : t('joinTherapistInvitePage.notFoundDescription')}
           </CardDescription>
         </CardHeader>
 
@@ -107,7 +107,7 @@ export default function JoinTherapistInvite() {
             )}
 
             {done ? (
-              <p className="text-sm text-foreground">You are connected. Taking you to your client list…</p>
+              <p className="text-sm text-foreground">{t('joinTherapistInvitePage.connected')}</p>
             ) : !user ? (
               <div className="space-y-2">
                 <Button
@@ -118,7 +118,7 @@ export default function JoinTherapistInvite() {
                     )
                   }
                 >
-                  Sign in to accept
+                  {t('joinTherapistInvitePage.signInToAccept')}
                 </Button>
                 <Button
                   variant="outline"
@@ -129,24 +129,24 @@ export default function JoinTherapistInvite() {
                     )
                   }
                 >
-                  I am new to Theralink
+                  {t('joinTherapistInvitePage.newToTheralink')}
                 </Button>
               </div>
             ) : info.status === 'accepted' ? (
-              <p className="text-sm text-muted-foreground">This invitation has already been accepted.</p>
+              <p className="text-sm text-muted-foreground">{t('joinTherapistInvitePage.alreadyAccepted')}</p>
             ) : (
               <div className="space-y-2">
                 {error && <p className="text-xs text-muted-foreground">{error}</p>}
                 <Button className="w-full" onClick={accept} disabled={accepting}>
-                  {accepting ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Accept and connect'}
+                  {accepting ? <Loader2 className="h-4 w-4 animate-spin" /> : t('joinTherapistInvitePage.acceptAndConnect')}
                 </Button>
-                {error?.includes('approved therapist') && (
+                {error === t('joinTherapistInvitePage.errorNotVerifiedTherapist') && (
                   <Button variant="outline" className="w-full" onClick={() => navigate('/therapist-signup')}>
-                    Apply as a therapist
+                    {t('joinTherapistInvitePage.applyAsTherapist')}
                   </Button>
                 )}
                 <Button variant="ghost" className="w-full" onClick={() => navigate('/')}>
-                  Not now
+                  {t('joinTherapistInvitePage.notNow')}
                 </Button>
               </div>
             )}

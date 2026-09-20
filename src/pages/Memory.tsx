@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation, Trans } from 'react-i18next';
 import { Sparkles, Trash2, Bookmark } from 'lucide-react';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
 import { subDays } from 'date-fns';
@@ -31,6 +32,7 @@ interface CapturedMoment {
 }
 
 export default function Memory() {
+  const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { user, profile } = useAuth();
   const { toast } = useToast();
@@ -85,7 +87,7 @@ export default function Memory() {
     const { error } = await (supabase as any).from('captured_moments').delete().eq('id', id);
     if (error) {
       setCaptured(prev);
-      toast({ title: 'Could not delete', description: error.message, variant: 'destructive' });
+      toast({ title: t('memoryPage.couldNotDelete'), description: error.message, variant: 'destructive' });
     }
   };
 
@@ -113,17 +115,17 @@ export default function Memory() {
       <DesktopShell>
       <header className="sticky top-0 z-20 bg-background/80 backdrop-blur border-b border-border/50">
         <div className="container mx-auto px-4 h-14 flex items-center gap-3">
-          <SmartBackButton label="" size="icon" ariaLabel="Back" />
+          <SmartBackButton label="" size="icon" ariaLabel={t('memoryPage.backAriaLabel')} />
 
           <h1 className="font-display font-light text-xl tracking-tight text-foreground">
-            Your <em className="text-gold not-italic italic font-light">memory</em>
+            <Trans i18nKey="memoryPage.heading" t={t} components={{ 1: <em className="text-gold not-italic italic font-light" /> }} />
           </h1>
         </div>
       </header>
 
       <main className="flex-1 container mx-auto px-4 py-5 max-w-2xl space-y-6">
         <p className="text-sm text-muted-foreground leading-relaxed">
-          A quiet record of what you've been carrying. the themes you keep coming back to, the things you've written down, the shape of the last few weeks.
+          {t('memoryPage.intro')}
         </p>
 
         {/* Narrative */}
@@ -131,7 +133,7 @@ export default function Memory() {
           <section className="rounded-2xl p-5 border border-primary/20 bg-gradient-to-br from-primary/[0.04] to-primary/[0.02]">
             <div className="flex items-center gap-2 mb-2">
               <Sparkles className="h-4 w-4 text-primary" />
-              <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Where you are</p>
+              <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{t('memoryPage.whereYouAre')}</p>
             </div>
             <p className="text-sm text-foreground/90 leading-relaxed whitespace-pre-line">{narrative}</p>
           </section>
@@ -141,13 +143,13 @@ export default function Memory() {
         <section id="captured" className="scroll-mt-20">
           <div className="flex items-center gap-2 mb-3">
             <Bookmark className="h-3.5 w-3.5 text-primary" />
-            <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Things you captured</p>
+            <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{t('memoryPage.thingsCaptured')}</p>
           </div>
           {loading ? (
             <Skeleton className="h-24 w-full" />
           ) : captured.length === 0 ? (
             <p className="text-sm text-muted-foreground italic">
-              Anything you tap "capture" on from the dashboard will land here. No pressure to write a lot.
+              {t('memoryPage.captureEmpty')}
             </p>
           ) : (
             <div className="space-y-2">
@@ -158,7 +160,7 @@ export default function Memory() {
                 >
                   <div className="flex-1 min-w-0">
                     <p className="text-sm text-foreground/90 leading-relaxed whitespace-pre-wrap break-words">
-                      {c.text || <em className="text-muted-foreground">(empty)</em>}
+                      {c.text || <em className="text-muted-foreground">{t('memoryPage.empty')}</em>}
                     </p>
                     <p className="mt-1.5 text-[11px] text-muted-foreground">
                       {formatDistanceToNow(new Date(c.created_at), { addSuffix: true })}
@@ -167,7 +169,7 @@ export default function Memory() {
                   <button
                     type="button"
                     onClick={() => deleteCaptured(c.id)}
-                    aria-label="Delete"
+                    aria-label={t('memoryPage.deleteAriaLabel')}
                     className="opacity-0 group-hover:opacity-100 transition-opacity text-muted-foreground hover:text-destructive p-1 -mr-1"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
@@ -181,23 +183,23 @@ export default function Memory() {
 
         {experienceLabels.length > 0 && (
           <section>
-            <p className="eyebrow mb-3">What you're here for</p>
+            <p className="eyebrow mb-3">{t('memoryPage.whatYoureHereFor')}</p>
             <div className="flex flex-wrap gap-2">
               {experienceLabels.map((l) => (
                 <Badge key={l} variant="secondary" className="text-xs px-3 py-1">{l}</Badge>
               ))}
             </div>
             <button onClick={() => navigate('/profile')} className="text-xs text-muted-foreground underline mt-3">
-              Update
+              {t('memoryPage.update')}
             </button>
           </section>
         )}
 
         {/* Recurring themes */}
         <section>
-          <p className="eyebrow mb-3">Recurring themes</p>
+          <p className="eyebrow mb-3">{t('memoryPage.recurringThemes')}</p>
           {loading ? <Skeleton className="h-20 w-full" /> : topThemes.length === 0 ? (
-            <p className="text-sm text-muted-foreground italic">A few more check ins and patterns will start to appear here.</p>
+            <p className="text-sm text-muted-foreground italic">{t('memoryPage.themesEmpty')}</p>
           ) : (
             <div className="flex flex-wrap gap-2">
               {topThemes.map(([theme, n]) => (
@@ -211,9 +213,9 @@ export default function Memory() {
 
         {/* Things you've written */}
         <section>
-          <p className="eyebrow mb-3">Things you've written</p>
+          <p className="eyebrow mb-3">{t('memoryPage.thingsWritten')}</p>
           {loading ? <Skeleton className="h-32 w-full" /> : longReflections.length === 0 ? (
-            <p className="text-sm text-muted-foreground italic">Nothing here yet. Your written reflections will gather here as you check in.</p>
+            <p className="text-sm text-muted-foreground italic">{t('memoryPage.writtenEmpty')}</p>
           ) : (
             <div className="space-y-3">
               {longReflections.map((r) => (

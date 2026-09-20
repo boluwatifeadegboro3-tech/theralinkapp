@@ -147,7 +147,7 @@ export default function ResetPassword() {
       <div className="min-h-screen flex items-center justify-center bg-background p-4">
         <div className="flex items-center gap-3 text-muted-foreground">
           <Loader2 className="h-4 w-4 animate-spin" />
-          <span className="text-sm">Verifying your reset link…</span>
+          <span className="text-sm">{t('resetLink.verifying')}</span>
         </div>
       </div>
     );
@@ -170,14 +170,14 @@ export default function ResetPassword() {
                 <div className="w-16 h-16 rounded-full bg-warning/10 flex items-center justify-center mx-auto mb-4">
                   <AlertTriangle className="h-8 w-8 text-warning" />
                 </div>
-                <CardTitle className="font-display font-light text-2xl">Link expired or invalid</CardTitle>
+                <CardTitle className="font-display font-light text-2xl">{t('resetLink.invalidTitle')}</CardTitle>
                 <CardDescription>
-                  This password reset link is no longer valid. Please request a new one to continue.
+                  {t('resetLink.invalidDescription')}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-3">
                 <Button variant="hero" className="w-full" onClick={() => navigate('/auth?mode=reset', { replace: true })}>
-                  Request a new link
+                  {t('resetLink.requestNewLink')}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
                 <Button variant="outline" className="w-full" onClick={() => navigate('/auth', { replace: true })}>
@@ -214,7 +214,7 @@ export default function ResetPassword() {
               </CardHeader>
               <CardContent>
                 <Button variant="hero" className="w-full" onClick={() => navigate('/auth?mode=login', { replace: true })}>
-                  Continue to sign in
+                  {t('resetLink.continueToSignIn')}
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </CardContent>
@@ -261,7 +261,7 @@ export default function ResetPassword() {
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
                       className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      aria-label={showPassword ? t('updatePassword.hidePassword') : t('updatePassword.showPassword')}
                     >
                       {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                     </button>
@@ -291,7 +291,7 @@ export default function ResetPassword() {
                   {submitting ? (
                     <>
                       <Loader2 className="h-4 w-4 animate-spin" />
-                      Updating…
+                      {t('updatePassword.updating')}
                     </>
                   ) : (
                     <>

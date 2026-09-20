@@ -1,4 +1,21 @@
 {
+  "officialPage": {
+    "pageTitle": "Official Theralink | Verify our domain and contacts",
+    "pageDescription": "How to confirm you are using the official Theralink website and contacting a real Theralink address.",
+    "trustCentre": "← Trust Centre",
+    "heading": "Official Theralink",
+    "intro": "Theralink is a between-session mental wellbeing product. People can use it on their own to check in, reflect and notice patterns, and can choose to share selected information with a therapist where a connection exists.",
+    "officialDomainTitle": "Official domain",
+    "officialDomainBody": "Our only official website is <1>{{domain}}</1> (including <3>www.{{domain}}</3>). Check the address bar before signing in or sharing anything personal.",
+    "confirmedEmailsTitle": "Confirmed email addresses",
+    "notFromUs": "Any email that does not end in <1>@{{domain}}</1> is not from us.",
+    "neverAskTitle": "What we will never ask for",
+    "neverAskBody": "Theralink will never ask for your password or a one-time authentication code by email, message or phone. If you receive a request like that, do not respond, and report it to <1>{{email}}</1>.",
+    "beforeSharingTitle": "Before you share anything sensitive",
+    "beforeSharingBody": "Confirm the domain, confirm the sender address, and open Theralink directly rather than through a link you were sent. Official social accounts will be listed here once they are confirmed.",
+    "footerDisclaimer": "Theralink is not an emergency or crisis service and is not monitored continuously.",
+    "findCrisisSupport": "Find crisis support"
+  },
   "header": {
     "title": "Chat with Thera",
     "backToDashboard": "Dashboard"

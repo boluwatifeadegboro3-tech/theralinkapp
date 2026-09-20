@@ -1,4 +1,11 @@
 {
+  "nav": {
+    "howItWorks": "How it works",
+    "features": "Features",
+    "faq": "FAQ",
+    "signIn": "Sign in",
+    "signUp": "Sign up"
+  },
   "hero": {
     "tagline": "Theralink",
     "osTagline": "The OS for modern mental healthcare",

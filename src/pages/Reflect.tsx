@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowLeft, Loader2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { supabase } from '@/integrations/supabase/client';
@@ -16,6 +17,7 @@ const INK = 'hsl(var(--ink))';
 const INK_MUTED = 'hsl(var(--ink-muted))';
 
 export default function Reflect() {
+  const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
   const { user } = useAuth();
@@ -38,9 +40,9 @@ export default function Reflect() {
           body: { stage: 'question' },
         });
         if (error) throw error;
-        setQ1(data?.question || 'What has been sitting with you today?');
+        setQ1(data?.question || t('reflectPage.defaultQ1'));
       } catch {
-        setQ1('What has been sitting with you today?');
+        setQ1(t('reflectPage.defaultQ1'));
       } finally {
         setLoadingQ1(false);
       }
@@ -55,9 +57,9 @@ export default function Reflect() {
         body: { stage: 'followup', q1, a1 },
       });
       if (error) throw error;
-      setQ2(data?.question || 'What part of that feels most alive right now?');
+      setQ2(data?.question || t('reflectPage.defaultQ2'));
     } catch {
-      setQ2('What part of that feels most alive right now?');
+      setQ2(t('reflectPage.defaultQ2'));
     } finally {
       setLoadingQ2(false);
       setStep(2);
@@ -71,7 +73,7 @@ export default function Reflect() {
       const { data, error } = await supabase.functions.invoke('generate-reflection-prompts', {
         body: { stage: 'title', q1, a1, q2, a2 },
       });
-      const title = (error ? null : data?.title) || 'A reflection';
+      const title = (error ? null : data?.title) || t('reflectPage.defaultTitle');
 
       const { error: insertErr } = await (supabase as any)
         .from('reflections')
@@ -83,13 +85,13 @@ export default function Reflect() {
       import('@/lib/memory').then(({ rememberFromText }) =>
         rememberFromText({ text: `${q1}\n${a1}\n\n${q2}\n${a2}`, source_type: 'reflection' })
       );
-      toast({ title: 'Saved', description: 'Your reflection is in your history.' });
+      toast({ title: t('reflectPage.savedTitle'), description: t('reflectPage.savedDescription') });
       navigate('/history');
     } catch (e: any) {
       toast({
         variant: 'destructive',
-        title: "Couldn't save",
-        description: e?.message ?? 'Please try again.',
+        title: t('reflectPage.couldNotSaveTitle'),
+        description: e?.message ?? t('reflectPage.couldNotSaveDescription'),
       });
       setSaving(false);
     }
@@ -110,7 +112,7 @@ export default function Reflect() {
         <button
           type="button"
           onClick={() => goBack()}
-          aria-label="Back"
+          aria-label={t('reflectPage.backAriaLabel')}
           style={{
             background: 'none',
             border: 'none',
@@ -123,7 +125,7 @@ export default function Reflect() {
             fontFamily: 'Outfit, sans-serif',
           }}
         >
-          <ArrowLeft className="h-4 w-4" /> Back
+          <ArrowLeft className="h-4 w-4" /> {t('reflectPage.backAriaLabel')}
         </button>
         <div style={{ display: 'flex', gap: 6 }}>
           <span
@@ -178,7 +180,7 @@ export default function Reflect() {
                     onChange={(e) => setA1(e.target.value)}
                     autoFocus
                     rows={8}
-                    placeholder="Write as much or as little as you like…"
+                    placeholder={t('reflectPage.placeholder1')}
                     style={{
                       width: '100%',
                       border: 'none',
@@ -205,7 +207,7 @@ export default function Reflect() {
                           cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8,
                         }}
                       >
-                        {loadingQ2 ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Done'}
+                        {loadingQ2 ? <Loader2 className="h-4 w-4 animate-spin" /> : t('reflectPage.done')}
                       </button>
                     </div>
                   )}
@@ -239,7 +241,7 @@ export default function Reflect() {
                 onChange={(e) => setA2(e.target.value)}
                 autoFocus
                 rows={8}
-                placeholder="Take your time…"
+                placeholder={t('reflectPage.placeholder2')}
                 style={{
                   width: '100%',
                   border: 'none',
@@ -265,7 +267,7 @@ export default function Reflect() {
                       cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 8,
                     }}
                   >
-                    {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Save reflection'}
+                    {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : t('reflectPage.saveReflection')}
                   </button>
                 </div>
               )}

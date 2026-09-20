@@ -64,6 +64,7 @@ function ClientView() {
 
 export default function Landing() {
   usePageMeta(PAGE_META.landing);
+  const { t } = useTranslation('landing');
   const [searchParams] = useSearchParams();
   const [audience, setAudience] = useState<Audience>('client');
 
@@ -114,27 +115,27 @@ export default function Landing() {
         </Link>
         <div className="hidden md:flex items-center gap-9">
           <a href="#how-it-works" className="text-[14px] transition-colors hover:opacity-100" style={{ color: 'var(--ll-ink-light)' }}>
-            How it works
+            {t('nav.howItWorks')}
           </a>
           <a href="#features" className="text-[14px] transition-colors hover:opacity-100" style={{ color: 'var(--ll-ink-light)' }}>
-            Features
+            {t('nav.features')}
           </a>
           <a href="#faq" className="text-[14px] transition-colors hover:opacity-100" style={{ color: 'var(--ll-ink-light)' }}>
-            FAQ
+            {t('nav.faq')}
           </a>
           <Link
             to="/auth"
             className="inline-flex items-center justify-center h-9 px-4 rounded-full text-[14px] font-medium border transition-colors whitespace-nowrap"
             style={{ color: 'var(--ll-ink-light)', borderColor: 'var(--ll-border)' }}
           >
-            Sign in
+            {t('nav.signIn')}
           </Link>
           <Link
             to="/auth?mode=signup"
             className="inline-flex items-center justify-center h-9 px-5 rounded-full text-[14px] font-medium transition-colors whitespace-nowrap"
             style={{ background: 'var(--ll-sage)', color: 'var(--ll-cream)' }}
           >
-            Sign up
+            {t('nav.signUp')}
           </Link>
         </div>
         <div className="md:hidden flex items-center gap-2">
@@ -143,14 +144,14 @@ export default function Landing() {
             className="inline-flex items-center justify-center h-8 px-3 rounded-full text-[13px] font-medium border whitespace-nowrap"
             style={{ color: 'var(--ll-ink-light)', borderColor: 'var(--ll-border)' }}
           >
-            Sign in
+            {t('nav.signIn')}
           </Link>
           <Link
             to="/auth?mode=signup"
             className="inline-flex items-center justify-center h-8 px-3.5 rounded-full text-[13px] font-medium whitespace-nowrap"
             style={{ background: 'var(--ll-sage)', color: 'var(--ll-cream)' }}
           >
-            Sign up
+            {t('nav.signUp')}
           </Link>
         </div>
 
