@@ -365,7 +365,7 @@ export function useAdminCredentials() {
 
       const { error: profileError } = await supabase
         .from('profiles')
-        .update(promo)
+        .update(promo as never)
         .eq('id', cred.therapist_user_id);
 
       if (profileError) throw profileError;

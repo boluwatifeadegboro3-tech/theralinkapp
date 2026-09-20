@@ -60,7 +60,7 @@ export default function Overwhelmed() {
   };
   const add = () => setItems([...items, '']);
 
-  const persist = async (kind: string, text: string, meta?: Record<string, unknown>) => {
+  const persist = async (kind: string, text: string) => {
     if (!text.trim() || !user?.id) return;
     try {
       await supabase.from('captured_moments').insert({
@@ -68,7 +68,6 @@ export default function Overwhelmed() {
         kind,
         text: text.trim(),
         source: 'moment_overwhelmed',
-        ...(meta ? { metadata: meta as any } : {}),
       });
     } catch {
       // soft fail. setting it down is the medicine
