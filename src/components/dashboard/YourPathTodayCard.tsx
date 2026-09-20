@@ -530,6 +530,12 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
         </div>
       )}
 
+      {carryingLabels.length > 10 && (
+        <p className="mb-3 text-[12px] leading-5 text-muted-foreground">
+          Steps are shown for 10 things at a time. Pick your 10 most pressing in View all.
+        </p>
+      )}
+
       <CarryingManagerDialog
         open={carryingOpen}
         onOpenChange={setCarryingOpen}
