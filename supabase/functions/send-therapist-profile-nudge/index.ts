@@ -15,6 +15,7 @@ Deno.serve(async (req) => {
 
     const admin = createClient(SUPABASE_URL, SERVICE_ROLE)
 
+    let callerEmail: string | null = null
     if (!isTokenOk) {
       const { data: { user }, error: authErr } = await verifyJwt(req.headers.get('Authorization'))
       if (authErr || !user) {
@@ -22,6 +23,7 @@ Deno.serve(async (req) => {
       }
       const { data: isAdmin } = await admin.rpc('has_role', { _user_id: user.id, _role: 'admin' })
       if (!isAdmin) return json({ error: 'Forbidden' }, 403)
+      callerEmail = user.email ?? null
     }
 
     const body = await req.json().catch(() => ({}))
@@ -49,7 +51,10 @@ Deno.serve(async (req) => {
     }
 
     if (mode === 'test') {
-      const to = typeof body.to === 'string' && body.to ? body.to : 'boluwatifeadegboro3@gmail.com'
+      // The recipient is server-owned: a test send always goes to the caller's
+      // own verified address (or the founder mailbox for token-authenticated
+      // internal runs). A caller-supplied address is never honoured.
+      const to = callerEmail ?? 'boluwatifeadegboro3@gmail.com'
       const result = await send(to, 'Sam', `test-${Date.now()}`)
       return json({ mode, result })
     }

@@ -27,9 +27,12 @@ interface OrgInviteManagerProps {
 
 function generateCode(): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  // Cryptographically secure so codes cannot be guessed or enumerated.
+  const bytes = new Uint32Array(12);
+  crypto.getRandomValues(bytes);
   let code = '';
-  for (let i = 0; i < 8; i++) {
-    code += chars.charAt(Math.floor(Math.random() * chars.length));
+  for (let i = 0; i < 12; i++) {
+    code += chars.charAt(bytes[i] % chars.length);
   }
   return code;
 }
