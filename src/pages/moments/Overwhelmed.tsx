@@ -97,7 +97,7 @@ export default function Overwhelmed() {
       // deterministic fallback above already stands
     }
     setPlan(result);
-    void persist('overwhelm_next_step', result.step, { original: result.pick });
+    void persist('overwhelm_next_step', result.step);
     setStep('plan');
   };
 
