@@ -63,5 +63,222 @@
     "healing-relationships": "Healing Relationships",
     "beating-burnout": "Beating Burnout",
     "stopping-overthinking": "Stopping Overthinking"
+  },
+  "bookmarkButton": {
+    "removedToast": "Removed from favorites",
+    "addedToast": "Added to favorites",
+    "errorTitle": "Error",
+    "errorDescription": "Something went wrong. Please try again.",
+    "saved": "Saved",
+    "ariaRemove": "Remove from favorites",
+    "ariaAdd": "Add to favorites"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "Find a comfortable position. Let your shoulders drop.",
+      "t15": "Begin to notice your breathing. No need to change it.",
+      "t30": "With each exhale, let go a little more.",
+      "t45": "You're doing great. Just be here.",
+      "t60": "Halfway there. Notice how your body feels now.",
+      "t75": "Let any thoughts pass like clouds.",
+      "t90": "Returning your attention to this moment.",
+      "t105": "Almost there. You stayed with it."
+    },
+    "practiceComplete": "Practice Complete",
+    "stayedPresent": "You stayed present for {{minutes}} minutes. That takes strength.",
+    "breatheIn": "Breathe in...",
+    "hold": "Hold...",
+    "breatheOut": "Breathe out...",
+    "noPressure": "No pressure. Close anytime."
+  },
+  "lessonCard": {
+    "audioIssueTitle": "Audio playback issue",
+    "srLessonNumber": "Lesson {{number}}: ",
+    "ttsLessonIntro": "Lesson {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " Exercise: {{name}}. ",
+    "ttsPurposePrefix": "Purpose: {{purpose}}. ",
+    "ariaLoadingAudio": "Loading audio",
+    "ariaPauseAudio": "Pause audio",
+    "ariaPlayAudio": "Play audio for this lesson",
+    "exerciseLabel": "Exercise",
+    "purposeLabel": "Purpose: {{purpose}}",
+    "instructionsLabel": "Instructions"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "Morning",
+      "midday": "Midday",
+      "evening": "Evening",
+      "anytime": "Anytime"
+    },
+    "audioIssueTitle": "Audio playback issue",
+    "lessonFallbackTitle": "Lesson {{number}}",
+    "lessonProgress": "Lesson {{current}} of {{total}}",
+    "goToLesson": "Go to lesson {{number}}",
+    "previous": "Previous",
+    "next": "Next",
+    "takeYourTime": "Take your time with each lesson.",
+    "whyThisHappens": "Why this happens",
+    "whatToDo": "What to do",
+    "suggestedTime": "Suggested time: {{time}}",
+    "estimatedDuration": "~5 min",
+    "todaysAction": "Today's action",
+    "lowEnergyPrefix": "If today feels heavy, this still counts:",
+    "buildingPattern": "Each time you practice this, you're building a pattern your mind can rely on.",
+    "enoughForNow": "This is enough for now.",
+    "pause": "Pause",
+    "listen": "Listen",
+    "ttsWhyThisHappens": "Why this happens.",
+    "ttsWhatToDo": "What to do.",
+    "ttsLowEnergyPrefix": "If today feels heavy, this still counts: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "Did this help today?",
+    "subtitle": "Your honest response helps us support you better.",
+    "yes": "Yes",
+    "somewhat": "Somewhat",
+    "no": "No",
+    "skip": "Skip for now"
+  },
+  "moduleView": {
+    "backToTrack": "Back to {{trackName}}",
+    "trackLessonProgress": "{{trackName}} · Lesson {{current}} of {{total}}",
+    "practiceWithGuidance": "Practice with Guidance (2 min)",
+    "completed": "Completed",
+    "markAsComplete": "Mark as Complete"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "What this track helps with",
+      "midpoint": "Halfway there. remember why you started",
+      "completion": "You did it. here's what you worked toward"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "When this was hard before, this helped"
+  },
+  "timeAnchorBadge": {
+    "morning": "Morning anchor",
+    "midday": "Midday reset",
+    "evening": "Evening wind-down",
+    "anytime": "Anytime"
+  },
+  "trackCompletionScreen": {
+    "title": "You completed this track",
+    "showingUpCounts": "Showing up counts. You did the work.",
+    "whatNext": "What next?",
+    "repeatLater": "Repeat this track later",
+    "repeatLaterDesc": "Come back when you need it",
+    "startNext": "Start: {{trackName}}",
+    "recommendedNextStep": "Recommended next step",
+    "joinCircle": "Join {{circleName}}",
+    "circleLabel": "Circle {{label}}",
+    "circleTime": "{{day}}s at {{time}}",
+    "spotsAvailable_one": "{{count}} spot available",
+    "spotsAvailable_other": "{{count}} spots available",
+    "joinWaitlist": "Join waitlist",
+    "joinRelatedCircle": "Join a related peer circle",
+    "connectWithOthers": "Connect with others (optional)",
+    "returnToDashboard": "Return to dashboard",
+    "days": {
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday"
+    }
+  },
+  "trackFinder": {
+    "heading": "Tell us what you're going through right now",
+    "placeholder": "For example: I keep waking up dreading work",
+    "emptyText": "Nothing matched those words yet. Try naming the feeling, like anxious, grieving or burnt out.",
+    "openLabel": "Open this track"
+  },
+  "trackIntro": {
+    "helpsWith": "What this track helps with",
+    "forLabel": "For:",
+    "disclaimer": "This is self-help content, not therapy or medical care. It does not diagnose or treat conditions. If you need professional support, please seek help from a qualified provider.",
+    "defaultOutcome": "This track helps you understand what's happening and take small steps to cope better in daily life.",
+    "whoItsFor": {
+      "anxiety": "Anyone experiencing frequent worry or anxious thoughts",
+      "depression": "Anyone going through low mood or feeling disconnected",
+      "stress": "Anyone feeling overwhelmed or stretched thin",
+      "transition": "Anyone navigating major life changes or uncertainty",
+      "relationships": "Anyone working on healthier connections with others",
+      "grief": "Anyone processing loss or significant endings",
+      "selfWorth": "Anyone working on their relationship with themselves",
+      "sleep": "Anyone struggling with rest or sleep patterns",
+      "addiction": "Anyone working to regain control over addictive or compulsive patterns",
+      "default": "Anyone looking for gentle, practical support"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{completed}} of {{total}} modules"
+  },
+  "trackToolsSection": {
+    "title": "Track Tools",
+    "availableCount": "({{count}} available)",
+    "backToTools": "← Back to tools",
+    "intro": "Specialized tools to support your journey through this track.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": { "name": "Exposure Ladder", "description": "Gradually face fears step by step with tracked progress" },
+        "thoughtChallenger": { "name": "Thought Challenger", "description": "Examine and reframe anxious thoughts using CBT" },
+        "worryTime": { "name": "Worry Time Scheduler", "description": "Contain worry to a set window so it doesn't take over your day" }
+      },
+      "burnout": {
+        "burnoutDiagnostic": { "name": "Burnout Diagnostic", "description": "Measure your burnout across 3 clinical dimensions" },
+        "energyAudit": { "name": "Energy Audit", "description": "Map what drains and restores your energy each day" }
+      },
+      "depression": {
+        "behavioralActivation": { "name": "Behavioral Activation Log", "description": "Schedule activities that bring pleasure and mastery" },
+        "thoughtChallenger": { "name": "Thought Challenger", "description": "Challenge negative automatic thoughts with evidence" }
+      },
+      "overthinking": {
+        "worryTree": { "name": "Worry Tree", "description": "Decide if a worry is actionable or needs to be let go" },
+        "ruminationTimer": { "name": "Rumination Timer", "description": "Contain rumination to a 10-minute window, then redirect" },
+        "thoughtChallenger": { "name": "Thought Challenger", "description": "Break the loop by examining the evidence for your thoughts" }
+      },
+      "stress": {
+        "thoughtChallenger": { "name": "Thought Challenger", "description": "Reframe catastrophic or unhelpful stress-driven thoughts" },
+        "worryTime": { "name": "Worry Time Scheduler", "description": "Contain stress-thinking to a designated window" },
+        "energyAudit": { "name": "Energy Audit", "description": "Identify what is draining your energy and restore balance" }
+      },
+      "relationships": {
+        "communicationTemplates": { "name": "Communication Templates", "description": "Ready-made scripts for difficult conversations" },
+        "boundaryBuilder": { "name": "Boundary Builder", "description": "Define, practise, and track your personal boundaries" }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": { "name": "Inner Critic Translator", "description": "Translate harsh self-criticism into self-compassionate language" },
+        "thoughtChallenger": { "name": "Thought Challenger", "description": "Challenge the beliefs your inner critic uses against you" }
+      },
+      "emotionalRegulation": {
+        "tippSkill": { "name": "TIPP Skill", "description": "DBT physiological technique. reduce overwhelming emotions fast" },
+        "thoughtChallenger": { "name": "Thought Challenger", "description": "Examine thoughts that are driving emotional dysregulation" },
+        "ruminationTimer": { "name": "Rumination Timer", "description": "Contain looping emotional thoughts to a time-boxed window" }
+      },
+      "social": {
+        "socialConfidence": { "name": "Social Confidence Tracker", "description": "Set and track small social exposure challenges to build confidence" },
+        "innerCriticTranslator": { "name": "Inner Critic Translator", "description": "Address the self-critical voice that makes social situations harder" },
+        "communicationTemplates": { "name": "Communication Templates", "description": "Scripts for starting and maintaining conversations" }
+      },
+      "focus": {
+        "focusBlock": { "name": "Focus Block Scheduler", "description": "Pomodoro-style blocks with a distraction log to protect deep work" },
+        "ruminationTimer": { "name": "Rumination Timer", "description": "Prevent mental loops from derailing your concentration" },
+        "worryTime": { "name": "Worry Time Scheduler", "description": "Park intrusive worries so they don't interrupt focus" }
+      },
+      "transitions": {
+        "changeReadiness": { "name": "Change Readiness Worksheet", "description": "Identify your stage of change and what you need to move forward" },
+        "worryTree": { "name": "Worry Tree", "description": "Separate actionable uncertainty from things outside your control" },
+        "thoughtChallenger": { "name": "Thought Challenger", "description": "Challenge catastrophic thinking about what the change means" }
+      },
+      "addiction": {
+        "urgeSurfing": { "name": "Urge Surfing Timer", "description": "15-minute guided technique to ride out cravings without acting on them" },
+        "behavioralActivation": { "name": "Behavioral Activation Log", "description": "Replace urge-driven behaviour with positive activities" },
+        "thoughtChallenger": { "name": "Thought Challenger", "description": "Challenge the rationalising thoughts that precede a lapse" }
+      }
+    }
   }
 }

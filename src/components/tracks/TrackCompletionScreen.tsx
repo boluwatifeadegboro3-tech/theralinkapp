@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle2, RotateCcw, ArrowRight, Users, Calendar, Clock } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { getRelatedCircleTopics, getCircleTopicLabel } from '@/lib/trackCircleMapping';
+import { useTranslation } from 'react-i18next';
 
 interface Track {
   id: string;
@@ -39,6 +40,7 @@ export function TrackCompletionScreen({
   onJoinCircle,
   onClose,
 }: TrackCompletionScreenProps) {
+  const { t } = useTranslation('tracks');
   const [relatedCircle, setRelatedCircle] = useState<Circle | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -79,17 +81,20 @@ export function TrackCompletionScreen({
     }
   };
 
-  const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const dayKeys = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'] as const;
 
   const formatCircleTime = (circle: Circle) => {
     if (circle.day_of_week === null || !circle.start_time) return null;
-    
+
     const timeStr = new Date(`2000-01-01T${circle.start_time}`).toLocaleTimeString([], {
       hour: 'numeric',
       minute: '2-digit',
     });
-    
-    return `${dayNames[circle.day_of_week]}s at ${timeStr}`;
+
+    return t('trackCompletionScreen.circleTime', {
+      day: t(`trackCompletionScreen.days.${dayKeys[circle.day_of_week]}`),
+      time: timeStr,
+    });
   };
 
   const spotsLeft = relatedCircle 
@@ -103,7 +108,7 @@ export function TrackCompletionScreen({
           <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto mb-4">
             <CheckCircle2 className="h-8 w-8 text-success" />
           </div>
-          <CardTitle className="text-xl">You completed this track</CardTitle>
+          <CardTitle className="text-xl">{t('trackCompletionScreen.title')}</CardTitle>
           <p className="text-muted-foreground text-sm mt-2">
             {completedTrack.name}
           </p>
@@ -111,13 +116,13 @@ export function TrackCompletionScreen({
         <CardContent className="space-y-4">
           <div className="p-4 bg-accent/30 rounded-lg text-center">
             <p className="text-sm text-foreground">
-              Showing up counts. You did the work.
+              {t('trackCompletionScreen.showingUpCounts')}
             </p>
           </div>
 
           <div className="space-y-3">
-            <p className="text-sm font-medium text-muted-foreground">What next?</p>
-            
+            <p className="text-sm font-medium text-muted-foreground">{t('trackCompletionScreen.whatNext')}</p>
+
             <Button
               variant="outline"
               className="w-full h-auto py-4 flex items-center gap-3 justify-start"
@@ -125,8 +130,8 @@ export function TrackCompletionScreen({
             >
               <RotateCcw className="h-5 w-5 text-muted-foreground" />
               <div className="text-left">
-                <p className="font-medium">Repeat this track later</p>
-                <p className="text-sm text-muted-foreground">Come back when you need it</p>
+                <p className="font-medium">{t('trackCompletionScreen.repeatLater')}</p>
+                <p className="text-sm text-muted-foreground">{t('trackCompletionScreen.repeatLaterDesc')}</p>
               </div>
             </Button>
 
@@ -138,8 +143,8 @@ export function TrackCompletionScreen({
               >
                 <ArrowRight className="h-5 w-5 text-primary" />
                 <div className="text-left">
-                  <p className="font-medium">Start: {recommendedTrack.name}</p>
-                  <p className="text-sm text-muted-foreground">Recommended next step</p>
+                  <p className="font-medium">{t('trackCompletionScreen.startNext', { trackName: recommendedTrack.name })}</p>
+                  <p className="text-sm text-muted-foreground">{t('trackCompletionScreen.recommendedNextStep')}</p>
                 </div>
               </Button>
             )}
@@ -153,11 +158,11 @@ export function TrackCompletionScreen({
               >
                 <Users className="h-5 w-5 text-primary" />
                 <div className="text-left flex-1">
-                  <p className="font-medium">Join {relatedCircle.title}</p>
+                  <p className="font-medium">{t('trackCompletionScreen.joinCircle', { circleName: relatedCircle.title })}</p>
                   <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5">
                     {relatedCircle.circle_label && (
                       <span className="px-1.5 py-0.5 rounded bg-muted">
-                        Circle {relatedCircle.circle_label}
+                        {t('trackCompletionScreen.circleLabel', { label: relatedCircle.circle_label })}
                       </span>
                     )}
                     {formatCircleTime(relatedCircle) && (
@@ -168,7 +173,7 @@ export function TrackCompletionScreen({
                     )}
                   </div>
                   <p className="text-xs text-primary mt-1">
-                    {spotsLeft > 0 ? `${spotsLeft} spots available` : 'Join waitlist'}
+                    {spotsLeft > 0 ? t('trackCompletionScreen.spotsAvailable', { count: spotsLeft }) : t('trackCompletionScreen.joinWaitlist')}
                   </p>
                 </div>
               </Button>
@@ -180,15 +185,15 @@ export function TrackCompletionScreen({
               >
                 <Users className="h-5 w-5 text-muted-foreground" />
                 <div className="text-left">
-                  <p className="font-medium">Join a related peer circle</p>
-                  <p className="text-sm text-muted-foreground">Connect with others (optional)</p>
+                  <p className="font-medium">{t('trackCompletionScreen.joinRelatedCircle')}</p>
+                  <p className="text-sm text-muted-foreground">{t('trackCompletionScreen.connectWithOthers')}</p>
                 </div>
               </Button>
             )}
           </div>
 
           <Button variant="ghost" className="w-full" onClick={onClose}>
-            Return to dashboard
+            {t('trackCompletionScreen.returnToDashboard')}
           </Button>
         </CardContent>
       </Card>

@@ -1,4 +1,5 @@
 import { cn } from '@/lib/utils';
+import { useTranslation } from 'react-i18next';
 
 interface TrackProgressBarProps {
   progress: number;
@@ -21,6 +22,7 @@ export function TrackProgressBar({
   size = 'md',
   className,
 }: TrackProgressBarProps) {
+  const { t } = useTranslation('tracks');
   const heightClass = {
     sm: 'h-2',
     md: 'h-3',
@@ -38,7 +40,7 @@ export function TrackProgressBar({
     <div className={cn('w-full', className)}>
       {showLabel && totalModules && completedModules !== undefined && (
         <div className="flex justify-between text-xs text-muted-foreground mb-1.5">
-          <span>{completedModules} of {totalModules} modules</span>
+          <span>{t('trackProgressBar.progressLabel', { completed: completedModules, total: totalModules })}</span>
           <span className="font-medium">{progress}%</span>
         </div>
       )}

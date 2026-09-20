@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { SubscriptionCard } from '@/components/subscription/SubscriptionCard';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { useTranslation } from 'react-i18next';
 
 interface PremiumGateViewProps {
   title: string;
@@ -13,6 +14,7 @@ interface PremiumGateViewProps {
 }
 
 export function PremiumGateView({ title, description, features }: PremiumGateViewProps) {
+  const { t } = useTranslation('common');
   return (
     <div className="min-h-screen flex flex-col bg-background pb-20 md:pb-0">
       {/* Header */}
@@ -25,7 +27,7 @@ export function PremiumGateView({ title, description, features }: PremiumGateVie
           <Link to="/dashboard">
             <Button variant="ghost" size="sm">
               <ArrowLeft className="h-4 w-4 mr-2" />
-              Back
+              {t('actions.back')}
             </Button>
           </Link>
         </div>
