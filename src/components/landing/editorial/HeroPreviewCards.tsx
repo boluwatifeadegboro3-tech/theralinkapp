@@ -1,4 +1,6 @@
 // Editorial hero preview cards — Theralink product-style mocks
+import { useTranslation } from 'react-i18next';
+
 interface Props {
   variant?: 'floating' | 'stacked';
   audience?: 'therapist' | 'client';
@@ -22,18 +24,19 @@ export function HeroPreviewCards({ variant = 'floating', audience = 'therapist' 
 
 /* ───────────────── THERAPIST ───────────────── */
 function TherapistMock({ wrapperClass, variant }: { wrapperClass: string; variant: string }) {
+  const { t } = useTranslation('landing');
   const stats = [
-    { label: 'Active', value: '5', sub: 'all engaged' },
-    { label: 'Today', value: '2', sub: 'next 2:00 PM' },
-    { label: 'Check-ins', value: '14', sub: 'this week' },
-    { label: 'Avg mood', value: '5.0', sub: '↓ from last' },
+    { label: t('heroPreviewCards.therapist.statActiveLabel'), value: '5', sub: t('heroPreviewCards.therapist.statActiveSub') },
+    { label: t('heroPreviewCards.therapist.statTodayLabel'), value: '2', sub: t('heroPreviewCards.therapist.statTodaySub') },
+    { label: t('heroPreviewCards.therapist.statCheckInsLabel'), value: '14', sub: t('heroPreviewCards.therapist.statCheckInsSub') },
+    { label: t('heroPreviewCards.therapist.statAvgMoodLabel'), value: '5.0', sub: t('heroPreviewCards.therapist.statAvgMoodSub') },
   ];
   return (
     <div
       className={wrapperClass}
       style={variant === 'floating' ? { animationDelay: '0.6s' } : {}}
       role="img"
-      aria-label="Theralink therapist dashboard preview showing client roster, today's sessions, and an alert"
+      aria-label={t('heroPreviewCards.therapist.ariaLabel')}
     >
       <div
         className="rounded-[22px] overflow-hidden"
@@ -46,14 +49,14 @@ function TherapistMock({ wrapperClass, variant }: { wrapperClass: string; varian
         {/* Greeting band */}
         <div style={{ background: 'linear-gradient(160deg, #e8f0ec 0%, #f0ece0 100%)', padding: '20px 22px 18px' }}>
           <div style={{ fontSize: 10, fontWeight: 600, color: SAGE, letterSpacing: '0.14em', marginBottom: 6 }}>
-            TODAY · TUE 4 JUN
+            {t('heroPreviewCards.therapist.dateEyebrow')}
           </div>
           <div style={{ fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 24, fontWeight: 600, color: INK, lineHeight: 1.15 }}>
-            Good afternoon,
+            {t('heroPreviewCards.therapist.greeting')}
             <br />
-            <em style={{ color: SAGE, fontStyle: 'italic' }}>Dr. Reeves</em>
+            <em style={{ color: SAGE, fontStyle: 'italic' }}>{t('heroPreviewCards.therapist.name')}</em>
           </div>
-          <div style={{ fontSize: 12, color: '#5a5550', marginTop: 6 }}>2 sessions today · 1 alert</div>
+          <div style={{ fontSize: 12, color: '#5a5550', marginTop: 6 }}>{t('heroPreviewCards.therapist.sessionsAlertLine')}</div>
         </div>
 
         {/* Stats grid */}
@@ -103,8 +106,8 @@ function TherapistMock({ wrapperClass, variant }: { wrapperClass: string; varian
               AO
             </div>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: 13, fontWeight: 600, color: INK, marginBottom: 2 }}>Amara Osei</div>
-              <div style={{ fontSize: 11, color: '#c0392b' }}>⚠ High stress flagged Tuesday</div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: INK, marginBottom: 2 }}>{t('heroPreviewCards.therapist.clientName')}</div>
+              <div style={{ fontSize: 11, color: '#c0392b' }}>⚠ {t('heroPreviewCards.therapist.stressFlag')}</div>
             </div>
             <div style={{ width: 70, flexShrink: 0 }}>
               <Bar value={3} color="#c4623a" />
@@ -120,22 +123,23 @@ function TherapistMock({ wrapperClass, variant }: { wrapperClass: string; varian
 
 /* ───────────────── CLIENT ───────────────── */
 function ClientMock({ wrapperClass, variant }: { wrapperClass: string; variant: string }) {
+  const { t } = useTranslation('landing');
   const week = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
   const todayIdx = 6;
   const done = [0, 1, 3, 4];
   const faces = [
-    { e: '😞', l: 'Rough' },
-    { e: '🙁', l: 'Low' },
-    { e: '😐', l: 'Okay' },
-    { e: '🙂', l: 'Good' },
-    { e: '😄', l: 'Great' },
+    { e: '😞', l: t('heroPreviewCards.client.faceRough') },
+    { e: '🙁', l: t('heroPreviewCards.client.faceLow') },
+    { e: '😐', l: t('heroPreviewCards.client.faceOkay') },
+    { e: '🙂', l: t('heroPreviewCards.client.faceGood') },
+    { e: '😄', l: t('heroPreviewCards.client.faceGreat') },
   ];
   return (
     <div
       className={wrapperClass}
       style={variant === 'floating' ? { animationDelay: '0.6s' } : {}}
       role="img"
-      aria-label="Theralink app preview showing the morning greeting, weekly check in streak, and the quick check in mood selector"
+      aria-label={t('heroPreviewCards.client.ariaLabel')}
     >
       <div
         className="rounded-[22px] overflow-hidden"
@@ -148,7 +152,7 @@ function ClientMock({ wrapperClass, variant }: { wrapperClass: string; variant: 
         {/* Greeting header */}
         <div style={{ background: 'linear-gradient(160deg, #e9f0ea 0%, #f2efe5 100%)', padding: '18px 20px 16px' }}>
           <div style={{ fontSize: 10, fontWeight: 600, color: SAGE, letterSpacing: '0.14em', marginBottom: 6 }}>
-            SUNDAY · AUGUST 30
+            {t('heroPreviewCards.client.dateEyebrow')}
           </div>
           <div
             style={{
@@ -159,7 +163,7 @@ function ClientMock({ wrapperClass, variant }: { wrapperClass: string; variant: 
               lineHeight: 1.1,
             }}
           >
-            Good morning
+            {t('heroPreviewCards.client.greeting')}
           </div>
           <div
             style={{
@@ -170,10 +174,10 @@ function ClientMock({ wrapperClass, variant }: { wrapperClass: string; variant: 
               marginTop: 8,
             }}
           >
-            We can let things slow down here.
+            {t('heroPreviewCards.client.slowDownLine')}
           </div>
           <div style={{ fontSize: 12, color: INK_2, marginTop: 8 }}>
-            You've checked in <strong>4</strong> times this week
+            {t('heroPreviewCards.client.checkedInPrefix')} <strong>{'4'}</strong> {t('heroPreviewCards.client.checkedInSuffix')}
           </div>
 
           <div style={{ display: 'flex', justifyContent: 'space-between', gap: 5, marginTop: 12 }}>
@@ -211,9 +215,9 @@ function ClientMock({ wrapperClass, variant }: { wrapperClass: string; variant: 
             }}
           >
             <div style={{ fontSize: 10, fontWeight: 600, color: SAGE, letterSpacing: '0.12em', marginBottom: 6 }}>
-              QUICK CHECK-IN
+              {t('heroPreviewCards.client.quickCheckInEyebrow')}
             </div>
-            <div style={{ fontSize: 14, fontWeight: 600, color: INK, marginBottom: 12 }}>How are you right now?</div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: INK, marginBottom: 12 }}>{t('heroPreviewCards.client.quickCheckInQuestion')}</div>
             <div style={{ display: 'flex', gap: 6, justifyContent: 'space-between' }}>
               {faces.map((f, i) => (
                 <div
@@ -249,7 +253,7 @@ function ClientMock({ wrapperClass, variant }: { wrapperClass: string; variant: 
             }}
           >
             <span aria-hidden>🔒</span>
-            <span>Saved privately. Yours to keep, yours to share only if you choose.</span>
+            <span>{t('heroPreviewCards.client.privacyNote')}</span>
           </div>
         </div>
       </div>
