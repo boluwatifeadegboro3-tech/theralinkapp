@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { X, ArrowRight, Heart, Check } from 'lucide-react';
 import { useFirstDayChecklist } from '@/hooks/useFirstDayChecklist';
 
@@ -13,6 +14,7 @@ import { useFirstDayChecklist } from '@/hooks/useFirstDayChecklist';
  *  - Hidden if user explicitly dismisses
  */
 export function FirstJourneyCard() {
+  const { t } = useTranslation('dashboard');
   const navigate = useNavigate();
   const { items, completed, total, loading, dismissed, dismiss } = useFirstDayChecklist();
   const [expanded, setExpanded] = useState(true);
@@ -24,7 +26,7 @@ export function FirstJourneyCard() {
 
   return (
     <section
-      aria-label="Welcome to Theralink. your first journey"
+      aria-label={t('firstJourneyCard.ariaLabel')}
       className="rounded-2xl border-[1.5px] border-primary/25 p-5"
       style={{ background: 'linear-gradient(135deg, #f0faf4 0%, #f5ede8 100%)' }}
     >
@@ -34,9 +36,9 @@ export function FirstJourneyCard() {
             <Heart className="h-5 w-5 text-primary" />
           </div>
           <div className="min-w-0">
-            <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Welcome to Theralink</p>
+            <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{t('firstJourneyCard.eyebrow')}</p>
             <h3 className="font-display font-light text-lg text-foreground leading-tight">
-              Your first <em className="text-gold not-italic italic">journey</em>
+              {t('firstJourneyCard.titlePrefix')} <em className="text-gold not-italic italic">{t('firstJourneyCard.titleEmphasis')}</em>
               <span className="ml-2 text-xs font-sans text-muted-foreground">
                 {completed}/{total}
               </span>
@@ -46,7 +48,7 @@ export function FirstJourneyCard() {
         <button
           type="button"
           onClick={dismiss}
-          aria-label="Dismiss"
+          aria-label={t('firstJourneyCard.dismiss')}
           className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-background/60 transition-colors shrink-0"
         >
           <X className="h-4 w-4" />
@@ -54,8 +56,7 @@ export function FirstJourneyCard() {
       </div>
 
       <p className="text-sm text-foreground/85 leading-snug mb-4">
-        This is your private support space. Let's understand what's been weighing on
-        you lately so we can personalise your experience.
+        {t('firstJourneyCard.intro')}
       </p>
 
       {expanded && (
@@ -110,7 +111,7 @@ export function FirstJourneyCard() {
           onClick={() => next && navigate(next.to)}
           className="flex-1 inline-flex items-center justify-between gap-3 rounded-xl bg-primary text-primary-foreground px-4 py-3 text-sm font-medium hover:bg-primary/90 transition-colors"
         >
-          <span>{next ? `Continue: ${next.label}` : 'Continue journey'}</span>
+          <span>{next ? t('firstJourneyCard.continueWithLabel', { label: next.label }) : t('firstJourneyCard.continueJourney')}</span>
           <ArrowRight className="h-4 w-4" />
         </button>
         <button
@@ -118,7 +119,7 @@ export function FirstJourneyCard() {
           onClick={() => setExpanded((v) => !v)}
           className="text-xs text-muted-foreground hover:text-foreground px-2 py-2"
         >
-          {expanded ? 'Hide steps' : 'Show steps'}
+          {expanded ? t('firstJourneyCard.hideSteps') : t('firstJourneyCard.showSteps')}
         </button>
       </div>
     </section>

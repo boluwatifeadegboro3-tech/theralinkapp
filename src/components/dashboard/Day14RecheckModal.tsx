@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useDay14Recheck } from '@/hooks/useDay14Recheck';
 import {
   Dialog,
@@ -13,6 +14,7 @@ import { Sparkles } from 'lucide-react';
 import { OVERLAY_PRIORITY, useOverlaySlot } from '@/lib/overlayQueue';
 
 export function Day14RecheckModal() {
+  const { t } = useTranslation('dashboard');
   const { show, dismiss, complete } = useDay14Recheck();
   const navigate = useNavigate();
   // Wait its turn if another prompt is already on screen.
@@ -32,23 +34,22 @@ export function Day14RecheckModal() {
           <div className="flex items-center gap-2 mb-1">
             <Sparkles className="h-4 w-4 text-primary" />
             <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium">
-              Two weeks in
+              {t('day14RecheckModal.eyebrow')}
             </span>
           </div>
           <DialogTitle className="font-display text-xl">
-            What's shifted in the last two weeks?
+            {t('day14RecheckModal.title')}
           </DialogTitle>
           <DialogDescription className="text-sm leading-relaxed">
-            Your focus areas shape the support you see across Theralink. A 30-second re-tune
-            keeps it relevant.
+            {t('day14RecheckModal.description')}
           </DialogDescription>
         </DialogHeader>
 
         <DialogFooter className="gap-2 sm:gap-2">
           <Button variant="ghost" onClick={dismiss}>
-            Not now
+            {t('day14RecheckModal.notNow')}
           </Button>
-          <Button onClick={onRetune}>Re-tune my focus</Button>
+          <Button onClick={onRetune}>{t('day14RecheckModal.retune')}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

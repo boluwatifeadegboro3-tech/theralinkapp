@@ -1,82 +1,61 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Wind, MessageCircle, Wrench, Search, Users, Layers, ClipboardCheck, History, Moon, Snowflake, NotebookPen } from 'lucide-react';
 
 const TILES = [
   {
     id: 'check-in',
     icon: ClipboardCheck,
-    label: 'Check in',
-    description: 'Log how you are right now',
     to: '/check-in',
   },
   {
     id: 'check-in-history',
     icon: History,
-    label: 'Check-in history',
-    description: 'Look back at past check ins',
     to: '/journal',
   },
   {
     id: 'journal',
     icon: NotebookPen,
-    label: 'Journal',
-    description: "Write whatever's on your mind",
     to: '/journal/new',
   },
   {
     id: 'evening-ritual',
     icon: Moon,
-    label: 'Close the day',
-    description: '2-minute evening ritual',
     to: '/ritual/evening',
   },
   {
     id: 'regulate',
     icon: Wind,
-    label: 'Regulate emotions',
-    description: 'Breathing & grounding',
     to: '/emergency-calm',
   },
   {
     id: 'cold-reset',
     icon: Snowflake,
-    label: 'Cold reset',
-    description: '30-second physiological reset',
     to: '/tools/cold-reset',
   },
   {
     id: 'thera',
     icon: MessageCircle,
-    label: 'Chat with Thera',
-    description: '24/7 AI companion',
     to: '/support-chat',
   },
   {
     id: 'toolkit',
     icon: Wrench,
-    label: 'Toolkit',
-    description: 'Evidence-based exercises and coping skills',
     to: '/toolkit',
   },
   {
     id: 'find-therapist',
     icon: Search,
-    label: 'Find a Therapist',
-    description: 'Browse vetted professionals',
     to: '/therapists',
   },
   {
     id: 'circles',
     icon: Users,
-    label: 'Support Circles',
-    description: 'Connect with others going through the same thing',
     to: '/circles',
   },
   {
     id: 'library',
     icon: Layers,
-    label: 'Library',
-    description: 'Reads & longer programs, on demand.',
     to: '/library',
   },
 ];
@@ -87,18 +66,19 @@ interface BetweenSessionGridProps {
 }
 
 export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSessionGridProps = {}) {
+  const { t } = useTranslation('dashboard');
   const visible = typeof limit === 'number' ? TILES.slice(0, limit) : TILES;
   return (
     <section id="everyday-support" style={{ scrollMarginTop: '80px' }}>
-      {!hideHeader && <p className="eyebrow mb-4">Everyday support</p>}
+      {!hideHeader && <p className="eyebrow mb-4">{t('betweenSessionGrid.eyebrow')}</p>}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-        {visible.map((t) => {
-          const Icon = t.icon;
+        {visible.map((t2) => {
+          const Icon = t2.icon;
           return (
             <Link
-              key={t.id}
-              to={t.to}
-              data-tour={t.id === 'toolkit' ? 'toolkit' : undefined}
+              key={t2.id}
+              to={t2.to}
+              data-tour={t2.id === 'toolkit' ? 'toolkit' : undefined}
               className="group relative rounded-[18px] bg-card border-[1.5px] border-card-border p-4 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md overflow-hidden"
             >
               {/* Top edge accent on hover */}
@@ -107,10 +87,10 @@ export function BetweenSessionGrid({ limit, hideHeader = false }: BetweenSession
                 <Icon className="h-4 w-4" />
               </div>
               <p className="font-display text-base font-normal text-foreground leading-tight">
-                {t.label}
+                {t(`betweenSessionGrid.tiles.${t2.id}.label`)}
               </p>
               <p className="text-xs text-muted-foreground mt-1 leading-snug">
-                {t.description}
+                {t(`betweenSessionGrid.tiles.${t2.id}.description`)}
               </p>
             </Link>
           );

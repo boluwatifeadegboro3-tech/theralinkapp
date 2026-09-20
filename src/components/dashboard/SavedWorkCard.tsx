@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import { BookmarkCheck, Check, ChevronDown, ChevronRight, X } from 'lucide-react';
 import { useSavedWork } from '@/hooks/useSavedWork';
@@ -9,6 +10,7 @@ const OPEN_KEY = 'theralink:saved_work_open';
 
 /** Recent saved work from the therapeutic tools, folded away until needed. */
 export function SavedWorkCard() {
+  const { t } = useTranslation('dashboard');
   const { items, loading, markDone, remove } = useSavedWork(5);
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
@@ -39,9 +41,9 @@ export function SavedWorkCard() {
         <span className="flex min-w-0 items-center gap-3">
           <BookmarkCheck className="h-5 w-5 shrink-0 text-primary" />
           <span className="min-w-0">
-            <span className="block text-[15px] font-semibold text-foreground">Your saved work</span>
+            <span className="block text-[15px] font-semibold text-foreground">{t('savedWorkCard.title')}</span>
             <span className="block text-xs font-normal text-muted-foreground">
-              {items.length} {items.length === 1 ? 'item' : 'items'} waiting
+              {t('savedWorkCard.itemsWaiting', { count: items.length })}
             </span>
           </span>
         </span>
@@ -80,9 +82,9 @@ export function SavedWorkCard() {
                   </span>
                   <div className="flex items-center gap-1">
                     <Button variant="outline" size="sm" onClick={() => markDone(item)} className="h-8 gap-1.5 px-3 text-xs">
-                      <Check className="h-3.5 w-3.5" /> Done
+                      <Check className="h-3.5 w-3.5" /> {t('savedWorkCard.done')}
                     </Button>
-                    <Button variant="ghost" size="icon" onClick={() => remove(item)} aria-label={`Remove ${item.label} from saved work`} title="Remove from saved work" className="h-8 w-8 text-muted-foreground hover:text-destructive">
+                    <Button variant="ghost" size="icon" onClick={() => remove(item)} aria-label={t('savedWorkCard.removeAriaLabel', { label: item.label })} title={t('savedWorkCard.removeTitle')} className="h-8 w-8 text-muted-foreground hover:text-destructive">
                       <X className="h-4 w-4" />
                     </Button>
                   </div>
@@ -96,7 +98,7 @@ export function SavedWorkCard() {
             onClick={() => navigate('/saved')}
             className="mt-2 h-auto px-0 py-1 text-xs text-primary"
           >
-            See all
+            {t('savedWorkCard.seeAll')}
           </Button>
         </div>
       )}
