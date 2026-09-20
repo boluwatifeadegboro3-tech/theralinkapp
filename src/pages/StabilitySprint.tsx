@@ -1,5 +1,6 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -13,7 +14,8 @@ import confetti from 'canvas-confetti';
 import { motion } from 'framer-motion';
 
 export default function StabilitySprint() {
-  usePageMeta({ title: '7-Day Stability Sprint', description: 'Build your mental health foundation in 7 days' });
+  const { t } = useTranslation('tools');
+  usePageMeta({ title: t('stabilitySprint.meta.title'), description: t('stabilitySprint.meta.description') });
   const navigate = useNavigate();
   const { toast } = useToast();
   const {
@@ -39,19 +41,19 @@ export default function StabilitySprint() {
     return (
       <div className="min-h-screen bg-background">
         <header className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3">
-          <SmartBackButton fallback="/dashboard" label="Dashboard" />
+          <SmartBackButton fallback="/dashboard" label={t('stabilitySprint.dashboard')} />
         </header>
         <main className="container mx-auto px-4 py-8 max-w-lg">
           <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}>
             <Card className="text-center">
               <CardContent className="p-8 space-y-4">
                 <Trophy className="h-16 w-16 mx-auto text-warning" />
-                <h1 className="text-2xl font-bold text-foreground">Sprint Complete!</h1>
+                <h1 className="text-2xl font-bold text-foreground">{t('stabilitySprint.complete.title')}</h1>
                 <p className="text-muted-foreground">
-                  You've completed your 7-Day Stability Sprint. These skills are now part of your toolkit.
+                  {t('stabilitySprint.complete.body')}
                 </p>
                 <Button onClick={() => navigate('/growth')} className="w-full mt-4">
-                  View Your Growth
+                  {t('stabilitySprint.complete.viewGrowth')}
                 </Button>
               </CardContent>
             </Card>
@@ -65,9 +67,12 @@ export default function StabilitySprint() {
     await completeDay.mutateAsync({ dayNumber: currentDay, reflectionNotes });
     if (currentDay === 7) {
       confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
-      toast({ title: '🎉 Sprint Complete!', description: 'You did it! Check your Growth page to see your progress.' });
+      toast({ title: t('stabilitySprint.toasts.sprintCompleteTitle'), description: t('stabilitySprint.toasts.sprintCompleteDesc') });
     } else {
-      toast({ title: `Day ${currentDay} complete!`, description: `Come back tomorrow for Day ${currentDay + 1}.` });
+      toast({
+        title: t('stabilitySprint.toasts.dayCompleteTitle', { day: currentDay }),
+        description: t('stabilitySprint.toasts.dayCompleteDesc', { day: currentDay + 1 }),
+      });
     }
   };
 
@@ -82,13 +87,13 @@ export default function StabilitySprint() {
     return (
       <div className="min-h-screen bg-background">
         <header className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3">
-          <SmartBackButton fallback="/dashboard" label="Dashboard" />
+          <SmartBackButton fallback="/dashboard" label={t('stabilitySprint.dashboard')} />
         </header>
         <main className="container mx-auto px-4 py-8 max-w-lg">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-6">
             <div className="text-center space-y-3">
-              <h1 className="text-3xl font-bold text-foreground">7-Day Stability Sprint</h1>
-              <p className="text-muted-foreground">Build your mental health foundation in 7 days. Each day takes 3–5 minutes.</p>
+              <h1 className="text-3xl font-bold text-foreground">{t('stabilitySprint.intro.title')}</h1>
+              <p className="text-muted-foreground">{t('stabilitySprint.intro.body')}</p>
             </div>
             <div className="space-y-3">
               {SPRINT_DAYS.map(day => (
@@ -106,7 +111,7 @@ export default function StabilitySprint() {
               ))}
             </div>
             <Button onClick={handleStart} size="lg" className="w-full">
-              Begin Day 1
+              {t('stabilitySprint.intro.begin')}
             </Button>
           </motion.div>
         </main>
@@ -121,8 +126,8 @@ export default function StabilitySprint() {
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-10 bg-background/95 backdrop-blur-sm border-b border-border px-4 py-3 flex items-center justify-between">
-        <SmartBackButton fallback="/dashboard" label="Back" />
-        <span className="text-sm font-medium text-muted-foreground">Day {currentDay} of 7</span>
+        <SmartBackButton fallback="/dashboard" label={t('stabilitySprint.back')} />
+        <span className="text-sm font-medium text-muted-foreground">{t('stabilitySprint.dayOf', { day: currentDay, total: 7 })}</span>
       </header>
       <main className="container mx-auto px-4 py-6 max-w-lg space-y-6">
         <div className="flex justify-center">
@@ -132,11 +137,11 @@ export default function StabilitySprint() {
         {waitingForCooldown ? (
           <Card className="text-center">
             <CardContent className="p-8 space-y-3">
-              <p className="text-lg font-semibold text-foreground">Day {completedDayNumbers.has(currentDay) ? currentDay : currentDay - 1} complete ✓</p>
+              <p className="text-lg font-semibold text-foreground">{t('stabilitySprint.cooldown.dayComplete', { day: completedDayNumbers.has(currentDay) ? currentDay : currentDay - 1 })}</p>
               <p className="text-sm text-muted-foreground">
-                Come back tomorrow for Day {completedDayNumbers.has(currentDay) ? currentDay + 1 : currentDay}. Each day unlocks 24 hours after completing the previous one.
+                {t('stabilitySprint.cooldown.comeBackTomorrow', { day: completedDayNumbers.has(currentDay) ? currentDay + 1 : currentDay })}
               </p>
-              <Button variant="outline" onClick={() => navigate('/dashboard')}>Back to Dashboard</Button>
+              <Button variant="outline" onClick={() => navigate('/dashboard')}>{t('stabilitySprint.cooldown.backToDashboard')}</Button>
             </CardContent>
           </Card>
         ) : (

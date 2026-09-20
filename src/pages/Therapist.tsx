@@ -142,7 +142,7 @@ export default function Therapist() {
     if (chatId && clients.length > 0) {
       const client = clients.find(c => c.therapistClientId === chatId);
       if (client) {
-        setChatClient({ therapistClientId: chatId, name: client.profile.nickname || 'Client' });
+        setChatClient({ therapistClientId: chatId, name: client.profile.nickname || t('console.defaultClientFallback') });
         setChatOpen(true);
       }
       const newParams = new URLSearchParams(searchParams);
@@ -292,7 +292,7 @@ export default function Therapist() {
         const isExternal = !!client.external_client_id && !client.client_user_id;
         const lookupId = isExternal ? client.external_client_id! : client.client_user_id!;
 
-        const fallbackName = `Client ${idx + 1}`;
+        const fallbackName = t('console.defaultClientName', { number: idx + 1 });
         const customLabel = (client.settings as any)?.custom_label as string | null;
         const resolvedNickname = customLabel || profileById.get(lookupId)?.nickname || fallbackName;
         const clientProfile = { nickname: resolvedNickname };
@@ -515,20 +515,20 @@ export default function Therapist() {
         setUpgradeModalOpen(true);
         checkSubscription();
         toast({
-          title: "You've reached your plan's client limit",
-          description: 'Upgrade your plan to invite more clients.',
+          title: t('console.addClient.limitReachedTitle'),
+          description: t('console.addClient.limitReachedDesc'),
         });
         return;
       }
       if (error) {
         const friendly: Record<string, string> = {
-          already_pending: 'That person already has an open invitation from you.',
-          cannot_invite_self: 'You cannot invite your own email address.',
-          forbidden: 'Your therapist account needs to be verified before inviting clients.',
-          email_send_failed: 'The invitation was created but the email could not be sent. Share your invite link instead.',
+          already_pending: t('console.addClient.errors.already_pending'),
+          cannot_invite_self: t('console.addClient.errors.cannot_invite_self'),
+          forbidden: t('console.addClient.errors.forbidden'),
+          email_send_failed: t('console.addClient.errors.email_send_failed'),
         };
         throw new Error(
-          (serverErr && friendly[serverErr]) || serverMessage || 'Could not send the invitation. Please try again.',
+          (serverErr && friendly[serverErr]) || serverMessage || t('console.addClient.genericError'),
         );
       }
       // Activation funnel: therapist sent an invitation.
@@ -539,26 +539,28 @@ export default function Therapist() {
       if ((data as any)?.mode === 'existing_user') {
         if ((data as any).alreadyConnected) {
           toast({
-            title: 'Already in your list',
-            description: `${payload.name} is already connected to you.`,
+            title: t('console.addClient.alreadyConnectedTitle'),
+            description: t('console.addClient.alreadyConnectedDesc', { name: payload.name }),
           });
         } else if ((data as any).alreadyInvited) {
           toast({
-            title: 'Invitation already pending',
-            description: `${payload.name} has an open invitation from you. they can accept it any time.`,
+            title: t('console.addClient.alreadyInvitedTitle'),
+            description: t('console.addClient.alreadyInvitedDesc', { name: payload.name }),
           });
         } else {
           toast({
-            title: 'Invitation sent',
-            description: `${payload.name} will see the invitation in their Theralink app${(data as any).emailSent ? ' and inbox' : ''}.`,
+            title: t('console.addClient.invitationSentTitle'),
+            description: (data as any).emailSent
+              ? t('console.addClient.invitationSentDescWithEmail', { name: payload.name })
+              : t('console.addClient.invitationSentDesc', { name: payload.name }),
           });
         }
       } else if ((data as any)?.mode === 'external' || (data as any)?.mode === 'new_user') {
         toast({
-          title: (data as any).emailSent ? 'Invitation on its way' : 'Client added',
+          title: (data as any).emailSent ? t('console.addClient.emailSentTitle') : t('console.addClient.clientAddedTitle'),
           description: (data as any).emailSent
-            ? `We emailed ${payload.name} a private invite. They'll be connected to you when they accept.`
-            : `${payload.name} is added. we couldn't send the invitation, you can try again from their profile.`,
+            ? t('console.addClient.emailSentDesc', { name: payload.name })
+            : t('console.addClient.clientAddedDesc', { name: payload.name }),
           variant: (data as any).emailSent ? undefined : 'destructive',
         });
       }
@@ -566,8 +568,8 @@ export default function Therapist() {
       fetchData();
     } catch (err: any) {
       toast({
-        title: "Couldn't add client",
-        description: err?.message || 'Something went wrong. Please try again in a moment.',
+        title: t('console.addClient.failTitle'),
+        description: err?.message || t('console.addClient.failDesc'),
         variant: 'destructive',
       });
     } finally {
@@ -588,7 +590,7 @@ export default function Therapist() {
         .eq('therapist_user_id', user.id)
         .maybeSingle();
       if (fetchErr) throw fetchErr;
-      if (!row) throw new Error('Client not found');
+      if (!row) throw new Error(t('console.removeClient.notFound'));
 
       const { error } = await supabase
         .from('therapist_clients')
@@ -603,15 +605,15 @@ export default function Therapist() {
         await supabase.from('external_clients').delete().eq('id', row.external_client_id);
       }
 
-      toast({ title: 'Client removed', description: 'The client has been removed from your list.' });
+      toast({ title: t('console.removeClient.successTitle'), description: t('console.removeClient.successDesc') });
       setClients(prev => prev.filter(c =>
         (c.therapistClientId ?? c.id) !== therapistClientId,
       ));
       fetchData();
     } catch (err: any) {
-      toast({ title: 'Error', description: err.message || 'Failed to remove client.', variant: 'destructive' });
+      toast({ title: t('console.removeClient.errorTitle'), description: err.message || t('console.removeClient.errorDesc'), variant: 'destructive' });
     }
-  }, [user, toast, fetchData]);
+  }, [user, toast, fetchData, t]);
 
   const handleCreateAssignment = async (data: { clientIds: string[]; type: string; itemId: string; title: string; instructions: string; dueDate: string }) => {
     setAssigning(true);
@@ -645,7 +647,7 @@ export default function Therapist() {
         fetchData();
       }
     } catch {
-      toast({ title: "Error", description: "Failed to create assignment.", variant: "destructive" });
+      toast({ title: t('console.createAssignment.errorTitle'), description: t('console.createAssignment.errorDesc'), variant: "destructive" });
     }
     setAssigning(false);
   };
@@ -665,8 +667,8 @@ export default function Therapist() {
       if (error) throw error;
       if (data?.declined) {
         toast({
-          title: "AI prep unavailable",
-          description: data.message || "This client has turned off AI sharing with their therapist.",
+          title: t('console.sessionPrepGen.unavailableTitle'),
+          description: data.message || t('console.sessionPrepGen.unavailableDesc'),
         });
         return;
       }
@@ -693,11 +695,11 @@ export default function Therapist() {
       });
     } catch (err) {
       console.error('Error generating session prep:', err);
-      toast({ title: "Error", description: "Failed to generate session prep.", variant: "destructive" });
+      toast({ title: t('console.sessionPrepGen.errorTitle'), description: t('console.sessionPrepGen.errorDesc'), variant: "destructive" });
     } finally {
       setPrepLoading(false);
     }
-  }, [toast]);
+  }, [toast, t]);
 
   const handleSessionPrepClientSelect = useCallback((clientId: string) => {
     setPrepClientId(clientId);
@@ -742,7 +744,8 @@ export default function Therapist() {
     );
   }
 
-  const greeting = profile?.nickname ? `Good ${new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening'}, ${profile.nickname}` : 'Welcome back';
+  const timeOfDay = new Date().getHours() < 12 ? 'morning' : new Date().getHours() < 17 ? 'afternoon' : 'evening';
+  const greeting = profile?.nickname ? `${t(`dashboard.greeting.${timeOfDay}`)}, ${profile.nickname}` : t('console.welcomeBack');
 
   const renderView = () => {
     switch (activeView) {
@@ -782,12 +785,12 @@ export default function Therapist() {
                   className="w-full flex items-center justify-between gap-3 rounded-xl border border-primary/30 bg-primary/5 hover:bg-primary/10 transition-colors px-4 py-3 text-left"
                 >
                   <div>
-                    <div className="text-sm font-semibold text-foreground">You're on the Free plan</div>
+                    <div className="text-sm font-semibold text-foreground">{t('console.freePlanBanner.title')}</div>
                     <div className="text-xs text-muted-foreground mt-0.5">
-                      View Starter and Pro pricing to unlock more clients and features.
+                      {t('console.freePlanBanner.description')}
                     </div>
                   </div>
-                  <span className="text-xs text-primary font-medium shrink-0">View plans →</span>
+                  <span className="text-xs text-primary font-medium shrink-0">{t('console.freePlanBanner.cta')}</span>
                 </button>
               </div>
             )}
@@ -901,12 +904,12 @@ export default function Therapist() {
                 className="w-full flex items-center justify-between gap-3 rounded-xl border border-border bg-card hover:bg-accent transition-colors px-4 py-3 text-left"
               >
                 <div>
-                  <div className="text-sm font-semibold text-foreground">Billing & Plan</div>
+                  <div className="text-sm font-semibold text-foreground">{t('console.billingBanner.title')}</div>
                   <div className="text-xs text-muted-foreground mt-0.5">
-                    View pricing, manage your subscription, and see plan limits.
+                    {t('console.billingBanner.description')}
                   </div>
                 </div>
-                <span className="text-xs text-primary font-medium shrink-0">Open →</span>
+                <span className="text-xs text-primary font-medium shrink-0">{t('console.billingBanner.cta')}</span>
               </button>
             </div>
             <TherapistProfileView activeClients={activeClients} onNavigate={setActiveView} />

@@ -1,61 +1,70 @@
 import { Link } from 'react-router-dom';
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { ArrowLeft, ArrowRight, Lock, Brain, Bot, FileCheck } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
-const CARDS = [
-  {
-    icon: Lock,
-    emoji: '🔒',
-    title: 'Security & Privacy',
-    body: 'Learn how we protect your personal information, secure our infrastructure and safeguard your data.',
-    cta: 'Learn more',
-    to: '/security-privacy',
-  },
-  {
-    icon: Brain,
-    emoji: '🧠',
-    title: 'Clinical Evidence',
-    body: 'Learn about the research, evidence-based approaches and validated assessment tools that inform Theralink.',
-    cta: 'View evidence',
-    to: '/clinical-evidence',
-  },
-  {
-    icon: Bot,
-    emoji: '🤖',
-    title: 'AI Transparency',
-    body: 'Understand exactly how AI is used within Theralink, where human oversight exists and what AI never does.',
-    cta: 'Learn more',
-    to: '/ai-transparency',
-  },
-  {
-    icon: FileCheck,
-    emoji: '📄',
-    title: 'Privacy & Compliance',
-    body: 'How we handle privacy and data protection, with regional detail where it applies.',
-    cta: 'View compliance',
-    to: '/dpia',
-  },
-];
+function buildCards(t: TFunction) {
+  return [
+    {
+      icon: Lock,
+      emoji: '🔒',
+      title: t('trustCentre.cards.security.title'),
+      body: t('trustCentre.cards.security.body'),
+      cta: t('trustCentre.cards.security.cta'),
+      to: '/security-privacy',
+    },
+    {
+      icon: Brain,
+      emoji: '🧠',
+      title: t('trustCentre.cards.clinical.title'),
+      body: t('trustCentre.cards.clinical.body'),
+      cta: t('trustCentre.cards.clinical.cta'),
+      to: '/clinical-evidence',
+    },
+    {
+      icon: Bot,
+      emoji: '🤖',
+      title: t('trustCentre.cards.ai.title'),
+      body: t('trustCentre.cards.ai.body'),
+      cta: t('trustCentre.cards.ai.cta'),
+      to: '/ai-transparency',
+    },
+    {
+      icon: FileCheck,
+      emoji: '📄',
+      title: t('trustCentre.cards.compliance.title'),
+      body: t('trustCentre.cards.compliance.body'),
+      cta: t('trustCentre.cards.compliance.cta'),
+      to: '/dpia',
+    },
+  ];
+}
 
-const MORE_LINKS = [
-  { label: 'Official Theralink', to: '/official-theralink' },
-  { label: 'Security FAQ', to: '/security-faq' },
-  { label: 'Privacy Policy', to: '/privacy-policy' },
-  { label: 'Data Processing Agreement', to: '/dpa' },
-  { label: 'Incident Response', to: '/security/incident-response' },
-  { label: 'Safeguarding Policy', to: '/safeguarding' },
-  { label: 'Terms of Use', to: '/terms' },
-];
+function buildMoreLinks(t: TFunction) {
+  return [
+    { label: t('trustCentre.links.officialTheralink'), to: '/official-theralink' },
+    { label: t('trustCentre.links.securityFaq'), to: '/security-faq' },
+    { label: t('trustCentre.links.privacyPolicy'), to: '/privacy-policy' },
+    { label: t('trustCentre.links.dpa'), to: '/dpa' },
+    { label: t('trustCentre.links.incidentResponse'), to: '/security/incident-response' },
+    { label: t('trustCentre.links.safeguarding'), to: '/safeguarding' },
+    { label: t('trustCentre.links.terms'), to: '/terms' },
+  ];
+}
 
 export default function Trust() {
+  const { t } = useTranslation('landing');
   usePageMeta({
-    title: 'Trust Centre',
-    description:
-      'Theralink Trust Centre: security, privacy, clinical evidence, AI transparency and GDPR compliance in one place.',
+    title: t('trustCentre.meta.title'),
+    description: t('trustCentre.meta.description'),
   });
+
+  const CARDS = buildCards(t);
+  const MORE_LINKS = buildMoreLinks(t);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -68,22 +77,19 @@ export default function Trust() {
           <Button variant="ghost" size="sm" asChild>
             <Link to="/">
               <ArrowLeft className="h-4 w-4 mr-1" />
-              Back to Home
+              {t('trustCentre.backToHome')}
             </Link>
           </Button>
         </div>
 
         {/* Hero */}
         <header className="space-y-4 mb-10">
-          <h1 className="font-display text-3xl md:text-4xl font-light text-foreground">Trust Centre</h1>
+          <h1 className="font-display text-3xl md:text-4xl font-light text-foreground">{t('trustCentre.heading')}</h1>
           <p className="text-lg text-foreground/80 leading-relaxed">
-            Your privacy, security and trust are at the heart of everything we build.
+            {t('trustCentre.tagline')}
           </p>
           <p className="text-muted-foreground leading-relaxed max-w-2xl">
-            At Theralink, we understand that mental health information is among the most sensitive
-            data a person can share. Protecting that information is one of our highest priorities.
-            Everything we build is guided by privacy, transparency, security and responsible use of
-            technology.
+            {t('trustCentre.intro')}
           </p>
         </header>
 
@@ -115,7 +121,7 @@ export default function Trust() {
 
         {/* More documentation */}
         <section className="mt-12">
-          <h2 className="eyebrow mb-4">More documentation</h2>
+          <h2 className="eyebrow mb-4">{t('trustCentre.moreDocs')}</h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {MORE_LINKS.map((l) => (
               <li key={l.to}>
@@ -126,16 +132,14 @@ export default function Trust() {
             ))}
           </ul>
           <p className="text-sm text-muted-foreground mt-6">
-            Questions about privacy or security? Email{' '}
+            {t('trustCentre.questionsPrefix')}{' '}
             <a className="text-primary hover:underline" href="mailto:info@theralinkapp.me">
               info@theralinkapp.me
             </a>
             .
           </p>
           <p className="text-xs text-muted-foreground mt-4">
-            This page is maintained by the Theralink team to answer common security and privacy
-            questions about the platform. It describes our own practices and is not an independent
-            certification or audit.
+            {t('trustCentre.disclaimer')}
           </p>
         </section>
       </div>

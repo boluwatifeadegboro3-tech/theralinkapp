@@ -197,7 +197,95 @@
     "engagementLow": "Low"
   },
   "clientDetail": {
-    "openWorkspace": "Workspace"
+    "openWorkspace": "Workspace",
+    "loadingCommunication": "Loading communication...",
+    "chatWith": "Chat with {{name}}",
+    "videoSessions": "Video Sessions",
+    "scheduleSession": "Schedule Session",
+    "loadingSessions": "Loading sessions...",
+    "noUpcomingSessions": "No upcoming sessions",
+    "scheduleFirstSession": "Schedule your first session",
+    "noAssessmentsYet": "No clinical assessments yet",
+    "noAssessmentsBody": "This client hasn't completed any PHQ-9 or GAD-7 assessments.",
+    "phq9": "PHQ-9 (Depression)",
+    "gad7": "GAD-7 (Anxiety)",
+    "trend": {
+      "improving": "↓ Improving",
+      "worsening": "↑ Worsening",
+      "stable": "→ Stable"
+    },
+    "accessDeniedTitle": "Access denied",
+    "accessDeniedDesc": "You don't have access to this client's data.",
+    "insightFallback": "Insight",
+    "sessionPrepUnavailableTitle": "AI prep unavailable",
+    "sessionPrepUnavailableDesc": "This client has turned off AI sharing with their therapist.",
+    "errorTitle": "Error",
+    "sessionPrepErrorDesc": "Failed to generate session prep. Please try again.",
+    "cantLoadClient": "We can't load this client right now",
+    "cantLoadClientFallback": "You may not have access to this client, or the link is out of date.",
+    "backToConsole": "Back to my console",
+    "tryAgain": "Try again",
+    "back": "Back",
+    "clientFallback": "Client",
+    "external": "External",
+    "generating": "Generating...",
+    "sessionPrep": "Session Prep",
+    "activeRiskFlag": "Active Risk Flag",
+    "activeRiskFlagBody": "This client has been flagged for potential risk. Review their recent activity carefully.",
+    "stats": {
+      "latestMood": "Latest Mood",
+      "checkInsLabel": "Check-ins (30d)",
+      "modulesDone": "Modules Done",
+      "pendingTasks": "Pending Tasks"
+    },
+    "externalBanner": "This is an external client not registered on Theralink. Session notes, assignments, and scheduling are fully available. Check-in data, mood tracking, and in-app messaging require a Theralink account.",
+    "tabs": {
+      "overview": "Overview",
+      "assessments": "Assessments",
+      "chat": "Chat",
+      "checkins": "Check-ins",
+      "assignments": "Assignments",
+      "notes": "Session Notes",
+      "progress": "Progress"
+    },
+    "theraNoticed": "Thera noticed",
+    "theraNoticedDesc": "Recent patterns surfaced from this client's activity.",
+    "thirtyDayTrend": "30-Day Trend",
+    "mood": "Mood",
+    "stress": "Stress",
+    "focusAreas": "Focus Areas",
+    "focusAreasDesc": "What your client has currently marked as their focus",
+    "focusAreasUpdated": " — updated {{date}}",
+    "clientGoals": "Client Goals",
+    "clientGoalsDesc": "Set once at signup — may not reflect their current focus.",
+    "recentActions": "Recent actions",
+    "recentActionsDesc": "What they've done between sessions, and whether it helped.",
+    "helped": "Helped",
+    "didntHelp": "Didn't help",
+    "recentActivity": "Recent Activity",
+    "moduleFallback": "Module",
+    "completedOn": "Completed {{date}}",
+    "noRecentModuleCompletions": "No recent module completions",
+    "noCheckInsYet": "No check ins yet",
+    "noCheckInsBody": "This client hasn't submitted any check ins in the last 30 days.",
+    "noAssignments": "No assignments",
+    "noAssignmentsBody": "You haven't created any assignments for this client yet.",
+    "createAssignment": "Create Assignment",
+    "createdLabel": "Created: {{date}}",
+    "dueLabel": "Due: {{date}}",
+    "completedLabel": "Completed: {{date}}",
+    "clientNotesLabel": "Client notes:",
+    "trackProgress": "Track Progress",
+    "noTrackProgress": "No track progress yet",
+    "trackFallback": "Track",
+    "active": "Active",
+    "paused": "Paused",
+    "moduleCompletions": "Module Completions",
+    "noModulesCompleted": "No modules completed yet",
+    "completedColonModule": "Completed: {{title}}",
+    "startedColonTrack": "Started: {{name}}",
+    "loadFailedFallback": "Something went wrong loading this client.",
+    "missingIdError": "This client link is missing an ID."
   },
   "invitationsPage": {
     "pageTitle": "My invitations · Theralink",
@@ -1591,6 +1679,787 @@
         "label": "New client messages",
         "desc": "Email me when an active client sends a message."
       }
+    }
+  },
+  "console": {
+    "welcomeBack": "Welcome back",
+    "defaultClientName": "Client {{number}}",
+    "defaultClientFallback": "Client",
+    "freePlanBanner": {
+      "title": "You're on the Free plan",
+      "description": "View Starter and Pro pricing to unlock more clients and features.",
+      "cta": "View plans →"
+    },
+    "billingBanner": {
+      "title": "Billing & Plan",
+      "description": "View pricing, manage your subscription, and see plan limits.",
+      "cta": "Open →"
+    },
+    "addClient": {
+      "limitReachedTitle": "You've reached your plan's client limit",
+      "limitReachedDesc": "Upgrade your plan to invite more clients.",
+      "errors": {
+        "already_pending": "That person already has an open invitation from you.",
+        "cannot_invite_self": "You cannot invite your own email address.",
+        "forbidden": "Your therapist account needs to be verified before inviting clients.",
+        "email_send_failed": "The invitation was created but the email could not be sent. Share your invite link instead."
+      },
+      "genericError": "Could not send the invitation. Please try again.",
+      "alreadyConnectedTitle": "Already in your list",
+      "alreadyConnectedDesc": "{{name}} is already connected to you.",
+      "alreadyInvitedTitle": "Invitation already pending",
+      "alreadyInvitedDesc": "{{name}} has an open invitation from you. They can accept it any time.",
+      "invitationSentTitle": "Invitation sent",
+      "invitationSentDesc": "{{name}} will see the invitation in their Theralink app.",
+      "invitationSentDescWithEmail": "{{name}} will see the invitation in their Theralink app and inbox.",
+      "emailSentTitle": "Invitation on its way",
+      "clientAddedTitle": "Client added",
+      "emailSentDesc": "We emailed {{name}} a private invite. They'll be connected to you when they accept.",
+      "clientAddedDesc": "{{name}} is added. We couldn't send the invitation, you can try again from their profile.",
+      "failTitle": "Couldn't add client",
+      "failDesc": "Something went wrong. Please try again in a moment."
+    },
+    "removeClient": {
+      "notFound": "Client not found",
+      "successTitle": "Client removed",
+      "successDesc": "The client has been removed from your list.",
+      "errorTitle": "Error",
+      "errorDesc": "Failed to remove client."
+    },
+    "createAssignment": {
+      "errorTitle": "Error",
+      "errorDesc": "Failed to create assignment."
+    },
+    "sessionPrepGen": {
+      "unavailableTitle": "AI prep unavailable",
+      "unavailableDesc": "This client has turned off AI sharing with their therapist.",
+      "errorTitle": "Error",
+      "errorDesc": "Failed to generate session prep."
+    }
+  },
+  "welcome": {
+    "meta": {
+      "title": "Welcome to Theralink. Therapist",
+      "description": "See what Theralink helps you do."
+    },
+    "eyebrow": "Welcome to Theralink",
+    "heading": "Your console is ready.",
+    "body": "Take a moment when you're ready. Everything is set up for you.",
+    "openConsole": "Open my console"
+  },
+  "marketplace": {
+    "therapistFallback": "Therapist",
+    "therapistFallbackLabel": "Therapist",
+    "acceptingClients": "Accepting new clients",
+    "currentlyFull": "Currently full",
+    "requested": "Requested ✓",
+    "cancelRequest": "Cancel request",
+    "connected": "Connected ✓",
+    "requestSession": "Request session",
+    "back": "Back",
+    "badge": "Find a Therapist",
+    "heading": "Find Support",
+    "subtitle": "Browse vetted therapists and request a session.",
+    "viewPendingRequests": "View pending requests"
+  },
+  "pending": {
+    "signOut": "Sign out",
+    "reviewTitle": "Application under review",
+    "reviewDescription": "Thanks for applying to join Theralink as a clinician. Our team is reviewing your credentials.",
+    "received": {
+      "title": "Application received",
+      "signedInAsPrefix": "Signed in as"
+    },
+    "reviewTime": {
+      "title": "Typical review time",
+      "body": "usually within minutes, up to 24 hours. We'll email you when a decision is made."
+    },
+    "consoleUnlock": {
+      "title": "Your console unlocks once approved",
+      "body": "You'll automatically be routed to the Therapist Console at next sign-in."
+    },
+    "exploreWhileWait": {
+      "title": "Want to use the app while you wait?",
+      "body": "Try Theralink the way clients do. Check-ins, Moments, the AI companion. It's the fastest way to understand the experience your clients will have.",
+      "cta": "Explore Theralink while you wait"
+    },
+    "contactSupport": "Contact support",
+    "emailPrompt": "Or email",
+    "rejected": {
+      "title": "Application not approved",
+      "description": "We were unable to approve your application at this time.",
+      "reasonLabel": "Reason",
+      "reapply": "Re-apply"
+    }
+  },
+  "profilePage": {
+    "back": "Back",
+    "therapistFallback": "Therapist",
+    "notFound": "Therapist not found.",
+    "backToSearch": "Back to Search",
+    "responseTime": {
+      "fewHours": "Usually replies within a few hours",
+      "sameDay": "Usually replies the same day",
+      "within24h": "Usually replies within 24 hours",
+      "withinHours": "Usually replies within {{hours}} hours"
+    },
+    "dayLabels": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "winLabels": {
+      "morning": "AM",
+      "afternoon": "PM",
+      "evening": "Eve"
+    },
+    "sessionFormat": {
+      "inPerson": "In person",
+      "online": "Online",
+      "both": "Online & In person"
+    },
+    "request": {
+      "connectedWith": "You're connected with {{name}}",
+      "openChat": "Open chat",
+      "pending": "Connection request pending",
+      "cancelling": "Cancelling…",
+      "cancelRequest": "Cancel request",
+      "title": "Request a connection",
+      "description": "Introduce yourself and share what you're hoping to work on.",
+      "placeholder": "Hi, I'd like to talk about…",
+      "sending": "Sending…",
+      "requestConnection": "Request connection",
+      "notAccepting": "Not accepting new clients right now."
+    },
+    "toasts": {
+      "requestSentTitle": "Request sent",
+      "requestSentDesc": "The therapist will review your request. You can track it under Connections.",
+      "errorTitle": "Error",
+      "sendFailed": "Failed to send request.",
+      "cancelledTitle": "Request cancelled",
+      "cancelledDesc": "You can send a new request whenever you like.",
+      "cancelFailed": "Failed to cancel request."
+    },
+    "verifiedBadge": "Verified",
+    "yearsExperience": "{{years}}+ yrs experience",
+    "worksWithClientsIn": "Works with clients in {{list}}",
+    "accepting": "Accepting new clients",
+    "notCurrentlyAccepting": "Not currently accepting",
+    "aboutName": "About {{firstName}}",
+    "shortIntroduction": "Short introduction",
+    "areasICanHelpWith": "Areas I can help with",
+    "whoIWorkWith": "Who I work with",
+    "goodFitIf": "You may be a good fit if…",
+    "howIWork": "How I work",
+    "approachesIDrawOn": "Approaches I draw on",
+    "myStyle": "My style",
+    "whatToExpect": "What to expect",
+    "experience": "Experience",
+    "yearsOfPractice": "{{years}}+ years of practice",
+    "verifiedByTheralink": "Verified by Theralink",
+    "practicalInformation": "Practical information",
+    "fee": "Fee",
+    "perSession": "per session",
+    "sessionLength": "Session length",
+    "minutesValue": "{{minutes}} minutes",
+    "formats": "Formats",
+    "timeZone": "Time zone",
+    "responseTimeLabel": "Response time",
+    "slidingScale": "Sliding scale",
+    "availableOnRequest": "Available on request",
+    "languages": "Languages",
+    "accessibilityLabel": "Accessibility:",
+    "clientLocationsAccepted": "Client locations accepted",
+    "weeklyAvailability": "Weekly availability",
+    "inclusivitySpecialisms": "Inclusivity & specialisms",
+    "worksInLanguages": "Works in {{count}} languages",
+    "clientReviews": "Client reviews",
+    "introVideoTitle": "Therapist introduction"
+  },
+  "onboarding": {
+    "meta": {
+      "title": "Join Theralink · Therapist onboarding",
+      "description": "Complete your Theralink therapist profile."
+    },
+    "milestones": [
+      {
+        "label": "Professional profile",
+        "why": "So your future clients see the real practitioner behind the profile. Not a form entry."
+      },
+      {
+        "label": "Credential verification",
+        "why": "Every therapist on Theralink is verified. This step protects clients and protects your reputation."
+      },
+      {
+        "label": "Practice profile",
+        "why": "This is how new clients discover you in Find a Therapist. Warm, specific, and honest works best."
+      },
+      {
+        "label": "Education & training",
+        "why": "A richer picture of your training helps clients find the right fit."
+      },
+      {
+        "label": "Media & web",
+        "why": "A short intro video and a link to your practice site make profiles convert 3× better."
+      },
+      {
+        "label": "Practice details",
+        "why": "Session length, cancellation policy, insurance — the everyday details clients look for."
+      },
+      {
+        "label": "Client experience",
+        "why": "What clients can expect in their first session with you, and how you use Theralink between sessions."
+      },
+      {
+        "label": "Inclusivity & specialisation",
+        "why": "Cultural competence and affirming practice help clients feel safe reaching out."
+      },
+      {
+        "label": "Review & submit",
+        "why": "Final look. You're joining a small, quality-led network of clinicians."
+      }
+    ],
+    "milestoneProgress": "Milestone {{step}} of {{total}} ·",
+    "optional": "Optional",
+    "milestoneLabel": "Milestone {{step}}",
+    "whyWeAsk": "Why we ask ·",
+    "uploadFailedTitle": "Upload failed",
+    "couldNotSubmitTitle": "We couldn't submit your profile",
+    "couldNotSubmitDesc": "Please try again, or contact support if the problem continues.",
+    "applicationSavedWarningTitle": "Application saved with warning",
+    "applicationSavedWarningDescFallback": "Admins may not see this yet. Please contact support if you don't hear back.",
+    "arrays": {
+      "challenges": [
+        "Admin & notes",
+        "Tracking client progress",
+        "Client engagement",
+        "Session prep",
+        "Other"
+      ],
+      "referralSources": [
+        "Search",
+        "Social media",
+        "Colleague",
+        "Conference",
+        "Other"
+      ],
+      "sessionFormats": [
+        {
+          "v": "in_person",
+          "l": "In person"
+        },
+        {
+          "v": "online",
+          "l": "Online"
+        },
+        {
+          "v": "both",
+          "l": "Both"
+        }
+      ],
+      "availabilitySlots": [
+        "Weekday mornings",
+        "Weekday afternoons",
+        "Weekday evenings",
+        "Weekends"
+      ]
+    },
+    "step1": {
+      "titleLabel": "Title *",
+      "selectPlaceholder": "Select",
+      "fullNameLabel": "Full name *",
+      "fullNamePlaceholder": "e.g. Sarah Johnson",
+      "primaryModalityLabel": "Primary modality *",
+      "modalityOtherPlaceholder": "e.g. EMDR, Gestalt…",
+      "clientCountLabel": "Current active clients *",
+      "clientCountHint": "Helps us tailor your dashboard. Just an estimate is fine.",
+      "clientCountPlaceholder": "e.g. 12",
+      "challengeLabel": "Biggest challenge between sessions",
+      "challengeHint": "Optional. Pick one or more.",
+      "challengeOtherPlaceholder": "Tell us more",
+      "referralLabel": "How did you hear about Theralink? *"
+    },
+    "step2": {
+      "accreditationBodyLabel": "Accreditation body *",
+      "accreditationBodyHint": "Wherever you practise. Choose your local regulator or register.",
+      "accreditationBodyPlaceholder": "Select your registering body",
+      "accreditationBodyCustomPlaceholder": "Type your regulator or register",
+      "registrationNumberLabel": "Registration number *",
+      "registrationNumberPlaceholder": "e.g. 123456",
+      "showAccreditationLabel": "Show accreditation on my public profile",
+      "qualificationsLabel": "Qualifications",
+      "qualificationsHint": "Optional but recommended. Clients trust listed credentials.",
+      "qualificationsPlaceholder": "e.g. MSc Counselling Psychology",
+      "add": "Add",
+      "yearsExperienceLabel": "Years of experience",
+      "yearsExperienceHint": "Optional.",
+      "yearsExperiencePlaceholder": "e.g. 8"
+    },
+    "step3": {
+      "photoLabel": "Profile photo *",
+      "displayNameLabel": "Public display name *",
+      "pronounsLabel": "Pronouns",
+      "pronounsHint": "Optional.",
+      "pronounsPlaceholder": "e.g. she/her, they/them",
+      "titleModalityLabel": "Professional title / modality *",
+      "titleModalityPlaceholder": "e.g. Integrative Psychotherapist",
+      "bioLabel": "Short bio *",
+      "bioHint": "{{count}}/280 · A warm 1–2 sentence intro.",
+      "bioPlaceholder": "A warm 1–2 sentence intro so clients know what it's like to work with you.",
+      "locationLabel": "Location *",
+      "locationPlaceholder": "e.g. London, UK",
+      "sessionFormatLabel": "Session format *",
+      "languagesLabel": "Languages I work in *",
+      "addLanguagePlaceholder": "Add another language",
+      "focusAreasLabel": "Specialties & focus areas *",
+      "focusAreasHint": "{{count}} selected · at least 1 required. Add your own if it isn't listed.",
+      "focusAreaPlaceholder": "Add your own focus area…",
+      "feeLabel": "Session fee",
+      "optionalHint": "Optional.",
+      "feePlaceholder": "e.g. 60",
+      "slidingScaleLabel": "Sliding scale available",
+      "availabilityLabel": "Typical availability",
+      "acceptingClientsLabel": "Currently accepting new clients"
+    },
+    "step4": {
+      "educationLabel": "Education & training",
+      "educationHint": "Your degrees, training institutions, and supervision history.",
+      "educationPlaceholder": "e.g. MSc Counselling Psychology, University of Edinburgh (2016). 2-year clinical placement at NHS Lothian.",
+      "certificationsLabel": "Additional certifications",
+      "certificationsHint": "EMDR, IFS, DBT-Linehan intensive, etc.",
+      "certificationsPlaceholder": "e.g. EMDR Level 2, Certified IFS Practitioner",
+      "membershipsLabel": "Professional memberships",
+      "membershipsPlaceholder": "e.g. BACP registered member, EMDR Association UK"
+    },
+    "step5": {
+      "introVideoLabel": "Intro video URL",
+      "introVideoHint": "A 60–90 second video helps clients feel your presence before booking.",
+      "introVideoPlaceholder": "https://youtube.com/… or https://vimeo.com/…",
+      "bannerLabel": "Profile banner image URL",
+      "bannerHint": "Landscape image for the top of your public profile.",
+      "bannerPlaceholder": "https://…",
+      "websiteLabel": "Practice website",
+      "websitePlaceholder": "https://yourpractice.com",
+      "socialLinksLabel": "Social links",
+      "linkedinPlaceholder": "LinkedIn URL",
+      "instagramPlaceholder": "Instagram URL",
+      "twitterPlaceholder": "X / Twitter URL"
+    },
+    "step6": {
+      "officeAddressLabel": "Office address",
+      "officeAddressHint": "Shown only if you offer in-person sessions.",
+      "officeAddressPlaceholder": "e.g. 12 Marchmont Rd, Edinburgh EH9 1HR",
+      "insuranceLabel": "Insurance accepted",
+      "insuranceHint": "Comma-separated. Leave blank if private-pay only.",
+      "insurancePlaceholder": "e.g. AXA, Bupa, Vitality",
+      "sessionLengthLabel": "Typical session length (minutes)",
+      "sessionLengthPlaceholder": "e.g. 50",
+      "cancellationPolicyLabel": "Cancellation policy",
+      "cancellationPolicyPlaceholder": "e.g. 24 hours notice required, full fee charged for late cancellations.",
+      "accessibilityLabel": "Accessibility information",
+      "accessibilityPlaceholder": "e.g. Step-free access, hearing loop available.",
+      "responseTimeLabel": "Average response time",
+      "responseTimePlaceholder": "e.g. within 24 hours",
+      "eveningWeekendLabel": "Evening / weekend sessions available",
+      "freeConsultationLabel": "Offer a free introductory consultation"
+    },
+    "step7": {
+      "betweenSessionLabel": "How do you use Theralink between sessions? (required)",
+      "betweenSessionHint": "Your clients see this on their dashboard, so they know what to expect.",
+      "reviewCadenceLabel": "How often will you review what clients share? (required)",
+      "welcomeMessageLabel": "Welcome message",
+      "welcomeMessageHint": "The first thing prospective clients read on your profile.",
+      "welcomeMessagePlaceholder": "e.g. Thank you for taking the first step. Reaching out isn't easy — I'm glad you're here.",
+      "firstSessionLabel": "What to expect in the first session",
+      "firstSessionPlaceholder": "e.g. We'll spend most of the hour getting a picture of what's brought you here, and I'll answer any questions about how I work.",
+      "philosophyLabel": "Treatment philosophy",
+      "philosophyPlaceholder": "e.g. I believe therapy works best when it's collaborative, curious, and grounded in the body as well as the mind."
+    },
+    "step8": {
+      "lgbtqLabel": "LGBTQ+ affirming practice",
+      "lgbtqHint": "Displayed as a badge on your public profile.",
+      "faithLabel": "Faith-based / spiritually integrated",
+      "faithHint": "For clients seeking faith-informed therapy.",
+      "culturalExpertiseLabel": "Cultural expertise",
+      "culturalExpertiseHint": "Communities you have specific training or lived experience with.",
+      "culturalExpertisePlaceholder": "e.g. South Asian diaspora, first-generation immigrants, mixed-heritage families."
+    },
+    "step9": {
+      "intro": "This is exactly how you'll appear in Find a Therapist. Tap any section to edit.",
+      "yourNameFallback": "Your name",
+      "accepting": "Accepting new clients",
+      "notAccepting": "Not currently accepting",
+      "edit": "Edit",
+      "about": "About",
+      "aboutFallback": "Add a short introduction so clients know who you are.",
+      "areasICanHelpWith": "Areas I can help with",
+      "noAreasAdded": "No areas added yet.",
+      "howIWork": "How I work",
+      "howIWorkFallback": "Add how you work so clients know what to expect.",
+      "credentials": "Credentials",
+      "yearsShort": "{{years}} yrs",
+      "practicalInformation": "Practical information",
+      "perSession": "{{currency}} {{amount}} per session",
+      "slidingScaleAvailable": "Sliding scale available",
+      "minutesValue": "{{minutes}} minutes",
+      "addFeeSessionLanguages": "Add your fee, session length and languages.",
+      "inclusivitySpecialisms": "Inclusivity & specialisms",
+      "faithInformed": "Faith-informed",
+      "nothingAddedYet": "Nothing added yet.",
+      "reviewNotice": "When you submit, our clinical review team will verify your credentials. You'll receive an email decision usually within minutes, up to 24 hours."
+    },
+    "nav": {
+      "back": "Back",
+      "skipForNow": "Skip for now",
+      "continue": "Continue",
+      "submitting": "Submitting…",
+      "submitForReview": "Submit for review"
+    }
+  },
+  "signup": {
+    "arrays": {
+      "specialties": [
+        "Anxiety",
+        "Depression",
+        "Trauma & PTSD",
+        "Relationship Issues",
+        "Family Therapy",
+        "Grief & Loss",
+        "Addiction & Recovery",
+        "Eating Disorders",
+        "OCD",
+        "Stress Management",
+        "Self-Esteem",
+        "Life Transitions",
+        "LGBTQ+ Issues",
+        "Anger Management",
+        "Career Counseling",
+        "Couples Therapy",
+        "Child & Adolescent",
+        "Burnout"
+      ],
+      "languages": [
+        "English",
+        "Spanish",
+        "French",
+        "German",
+        "Arabic",
+        "Hindi",
+        "Urdu",
+        "Portuguese",
+        "Italian",
+        "Mandarin"
+      ],
+      "clientCountries": [
+        "United Kingdom",
+        "Ireland",
+        "United States",
+        "Canada",
+        "Australia",
+        "New Zealand",
+        "Nigeria",
+        "South Africa",
+        "India",
+        "Worldwide online"
+      ],
+      "sessionFormats": [
+        {
+          "value": "online",
+          "label": "Online"
+        },
+        {
+          "value": "in_person",
+          "label": "In person"
+        },
+        {
+          "value": "both",
+          "label": "Online and in person"
+        }
+      ],
+      "therapyTypes": [
+        {
+          "value": "individual",
+          "label": "Individual"
+        },
+        {
+          "value": "couples",
+          "label": "Couples"
+        },
+        {
+          "value": "family",
+          "label": "Family"
+        },
+        {
+          "value": "group",
+          "label": "Group"
+        }
+      ],
+      "safetyItems": [
+        "I understand Theralink is a support tool, not a crisis service",
+        "I accept clinical responsibility for clients I work with on this platform",
+        "I will not use the platform with high-risk clients without additional in-person support",
+        "I agree to maintain client confidentiality in line with my professional obligations",
+        "I acknowledge that Theralink may audit platform activity for safety compliance"
+      ],
+      "agreementItems": [
+        "I confirm all credentials and information provided are accurate and can be verified",
+        "I agree to the Theralink Therapist Terms of Service",
+        "I understand my profile will only be visible to clients after approval",
+        "I agree to respond to client messages within 48 hours"
+      ]
+    },
+    "schema": {
+      "invalidEmail": "Enter a valid email",
+      "passwordMin": "Password must be at least 8 characters",
+      "passwordsDontMatch": "Passwords don't match",
+      "fullNameRequired": "Full name is required",
+      "professionalTitleRequired": "Professional title is required",
+      "invalidUrl": "Enter a valid URL",
+      "licenseTypeRequired": "License type is required",
+      "licenseNumberRequired": "License number is required",
+      "licensingBodyRequired": "Licensing body is required",
+      "licenseStateRequired": "State/Region is required",
+      "degreeRequired": "Highest qualification is required",
+      "institutionRequired": "Awarding institution is required",
+      "graduationYearRequired": "Year of qualification is required",
+      "enterValidYear": "Enter a valid year",
+      "selectSpecialty": "Select at least one specialty",
+      "selectModality": "Select at least one therapeutic modality",
+      "selectTherapyType": "Select at least one therapy type",
+      "selectLanguage": "Select at least one language",
+      "selectSessionFormat": "Select at least one session format",
+      "addClientCountry": "Add at least one country or region where you can accept clients",
+      "countryRequired": "Country is required",
+      "timezoneRequired": "Timezone is required",
+      "bioMin": "Bio must be at least 150 characters",
+      "bioMax": "Max 1200 characters",
+      "whoIWorkWithRequired": "Please describe who you work best with",
+      "availabilitySummaryRequired": "Please add a short availability summary",
+      "hourlyRateRequired": "Hourly rate is required"
+    },
+    "wizardSteps": {
+      "account": "Account",
+      "safety": "Safety",
+      "aboutYou": "About You",
+      "agreement": "Agreement",
+      "submit": "Submit"
+    },
+    "header": {
+      "overview": "Overview"
+    },
+    "hero": {
+      "title": "Join as a Therapist",
+      "subtitle": "Complete all steps to submit your application for review"
+    },
+    "success": {
+      "title": "Application Submitted! 🎉",
+      "body": "Our team will review your credentials, usually within minutes, up to 24 hours. Keep an eye on your inbox — we'll notify you as soon as a decision is made.",
+      "body2": "While you wait, you're welcome to use Theralink the way clients do — try a check-in, explore the tools, see the experience from their side.",
+      "viewStatus": "View application status",
+      "exploreWhileWait": "Explore Theralink while you wait"
+    },
+    "step1": {
+      "title": "Create Your Account",
+      "subtitle": "Set up your Theralink login credentials",
+      "emailLabel": "Email address *",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "Password *",
+      "passwordPlaceholder": "Min. 8 characters",
+      "confirmPasswordLabel": "Confirm Password *",
+      "confirmPasswordPlaceholder": "Repeat your password",
+      "alreadyHaveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "next": "Next",
+      "signUpFailedTitle": "Sign up failed",
+      "signUpNoUserId": "Sign up succeeded but no user ID returned.",
+      "createYourAccount": "Create Your Account",
+      "setUpCredentials": "Set up your Theralink login credentials"
+    },
+    "step2": {
+      "title": "Clinical Safety",
+      "subtitle": "Please read and confirm each statement before continuing. All items are required.",
+      "back": "Back",
+      "next": "Next"
+    },
+    "step3": {
+      "title": "About You",
+      "subStepLabels": {
+        "1": "Personal information",
+        "2": "Identity & verification (headshot + government ID)",
+        "3": "Professional licence details",
+        "4": "Specialties, modalities & who you work with",
+        "5": "Public profile: bio, formats, availability, rate",
+        "6": "Optional details — everything below is skippable",
+        "7": "Supporting documents (optional)"
+      },
+      "headshotRequiredTitle": "Headshot required",
+      "headshotRequiredDesc": "Please upload a professional headshot to continue.",
+      "govIdRequiredTitle": "Government ID required",
+      "govIdRequiredDesc": "Please upload a government-issued ID for verification.",
+      "tooLargeTitle": "Too large",
+      "max5mb": "Max 5 MB",
+      "max10mb": "Max 10 MB",
+      "uploadFailedTitle": "Upload failed",
+      "fileTooLargeTitle": "File too large",
+      "fileTooLargeDesc": "{{name}} exceeds 5 MB",
+      "invalidTypeTitle": "Invalid type",
+      "invalidTypeDesc": "{{name}} must be PDF/JPG/PNG",
+      "sub1": {
+        "fullNameLabel": "Full Name *",
+        "fullNamePlaceholder": "Dr. Jane Smith",
+        "emailLabel": "Email",
+        "emailHint": "From your account",
+        "phoneLabel": "Phone Number",
+        "phonePlaceholder": "+1 (555) 123-4567",
+        "titleLabel": "Professional Title *",
+        "titlePlaceholder": "Licensed Clinical Psychologist",
+        "websiteLabel": "Website / LinkedIn (optional)",
+        "websitePlaceholder": "https://linkedin.com/in/yourprofile"
+      },
+      "sub2": {
+        "whyWeAsk": "Why we ask: your headshot builds trust with clients on your public profile, and a government ID is required to verify your identity before we approve your practice.",
+        "headshotLabel": "Professional headshot *",
+        "headshotHint": "This must be a clear photo of yourself, face visible, no logos, avatars or group photos.",
+        "uploading": "Uploading…",
+        "replacePhoto": "Replace photo",
+        "uploadHeadshot": "Upload headshot (JPG/PNG, max 5 MB)",
+        "govIdLabel": "Government-issued ID *",
+        "govIdReplace": "ID uploaded — click to replace",
+        "govIdUpload": "Upload passport / driver licence (PDF/JPG/PNG, max 10 MB)",
+        "govIdStorageNote": "Stored privately; only visible to Theralink admins during review."
+      },
+      "sub3": {
+        "licenseTypeLabel": "Licence Type *",
+        "licenseTypePlaceholder": "Select licence type",
+        "worldwideNote": "Practising outside the UK? You're welcome here. Theralink is used by practitioners worldwide — enter your local regulator or registration body below.",
+        "licenseNumberLabel": "Licence Number *",
+        "licenseNumberPlaceholder": "MFT-12345",
+        "licensingBodyLabel": "Licensing body *",
+        "licensingBodyPlaceholder": "e.g. BACP, HCPC, APA, PSI, AHPRA, your local regulator",
+        "licenseStateLabel": "State / Region *",
+        "licenseStatePlaceholder": "e.g. California, Ontario, Lagos, n/a",
+        "licenseExpiryLabel": "Licence Expiry",
+        "yearsExperienceLabel": "Years experience *",
+        "yearsLicensedLabel": "Years licensed *"
+      },
+      "sub4": {
+        "degreeLabel": "Highest qualification *",
+        "degreePlaceholder": "Master of Arts in Clinical Psychology",
+        "institutionLabel": "Institution *",
+        "institutionPlaceholder": "University name",
+        "graduationYearLabel": "Year qualified *",
+        "graduationYearPlaceholder": "2015",
+        "specialtiesLabel": "Specialties * (select all that apply)",
+        "addSpecialtyPlaceholder": "Add a custom specialty…",
+        "add": "Add",
+        "modalitiesLabel": "Therapeutic modalities *",
+        "therapyTypesLabel": "Therapy types offered *",
+        "minClientAgeLabel": "Minimum client age *",
+        "maxClientAgeLabel": "Maximum client age *"
+      },
+      "sub5": {
+        "bioLabel": "Professional Bio * (150–1200 characters)",
+        "bioPlaceholder": "Tell potential clients about your approach, philosophy, and what makes you unique as a therapist...",
+        "countryLabel": "Country *",
+        "countryPlaceholder": "Any country. e.g. United Kingdom, Ireland, USA, Nigeria",
+        "timezoneLabel": "Timezone *",
+        "timezonePlaceholder": "Europe/London",
+        "languagesLabel": "Languages spoken *",
+        "sessionFormatsLabel": "Session formats *",
+        "clientLocationsLabel": "Where can clients be based? *",
+        "clientLocationsHint": "Choose the locations where your licence, insurance, and professional rules allow you to accept clients.",
+        "clientLocationNotePlaceholder": "Optional note. e.g. I work online with UK and Ireland clients, and internationally where local rules allow.",
+        "whoIWorkWithLabel": "Who do you work best with? *",
+        "whoIWorkWithPlaceholder": "Describe the clients, concerns, or contexts where your work is strongest.",
+        "availabilitySummaryLabel": "Availability summary *",
+        "availabilitySummaryPlaceholder": "e.g. Weekday evenings online, Tuesday and Thursday afternoons in person.",
+        "currencyRateLabel": "Currency & Hourly Rate *",
+        "currencyPlaceholder": "Currency",
+        "ratePlaceholder": "150"
+      },
+      "sub6": {
+        "intro": "Everything here is optional. Fields you fill in will appear on your public profile and help clients decide if you're the right fit.",
+        "professionalExtras": "Professional extras",
+        "introVideoLabel": "Intro video URL",
+        "introVideoPlaceholder": "https://youtube.com/…",
+        "certificationsLabel": "Additional certifications",
+        "certificationsPlaceholder": "EMDR Level 2, Gottman Method Level 3…",
+        "membershipsLabel": "Memberships",
+        "membershipsPlaceholder": "BACP member, APA member…",
+        "awardsLabel": "Awards",
+        "publicationsLabel": "Publications",
+        "practiceDetails": "Practice details",
+        "slidingScaleLabel": "Sliding-scale pricing",
+        "slidingScaleNotePlaceholder": "Briefly describe your sliding-scale offer",
+        "insuranceLabel": "Insurance accepted (comma-separated)",
+        "insurancePlaceholder": "Aetna, BUPA, Cigna",
+        "officeAddressLabel": "Office address",
+        "cancellationPolicyLabel": "Cancellation policy",
+        "sessionLengthLabel": "Session length (min)",
+        "responseTimeLabel": "Avg response time (hrs)",
+        "eveningAvailabilityLabel": "Evening availability",
+        "weekendAvailabilityLabel": "Weekend availability",
+        "freeConsultationLabel": "Free initial consultation",
+        "accessibilityNotesLabel": "Accessibility notes",
+        "accessibilityNotesPlaceholder": "e.g. Wheelchair accessible office, captioned video sessions",
+        "personalInclusive": "Personal & inclusive details",
+        "pronounsLabel": "Pronouns",
+        "pronounsPlaceholder": "she/her, he/him, they/them",
+        "welcomeMessageLabel": "Welcome message",
+        "welcomeMessagePlaceholder": "A short greeting shown at the top of your profile",
+        "firstSessionLabel": "What to expect in the first session",
+        "philosophyLabel": "Treatment philosophy",
+        "calendarPreferencesLabel": "Calendar preferences",
+        "calendarPreferencesPlaceholder": "e.g. Booking at least 24h in advance",
+        "culturalExpertiseLabel": "Cultural expertise (comma-separated)",
+        "culturalExpertisePlaceholder": "South Asian diaspora, MENA cultures",
+        "lgbtqLabel": "LGBTQ+ affirming",
+        "faithBasedLabel": "Faith-based practice"
+      },
+      "sub7": {
+        "uploading": "Uploading…",
+        "clickToUpload": "Click to upload (PDF, JPG, PNG. max 5 MB)",
+        "documentsOptional": "Documents are optional but may speed up your review."
+      },
+      "back": "Back",
+      "next": "Next",
+      "continue": "Continue"
+    },
+    "step4": {
+      "title": "Platform Agreement",
+      "subtitle": "Please read and confirm each item. All are required to submit.",
+      "viewTerms": "View Terms →",
+      "back": "Back",
+      "next": "Next"
+    },
+    "step5": {
+      "title": "Review & Submit",
+      "subtitle": "Check your details below, then submit your application for review.",
+      "summaryTitle": "Application Summary",
+      "name": "Name",
+      "email": "Email",
+      "titleLabel": "Title",
+      "licence": "Licence",
+      "specialties": "Specialties",
+      "documents": "Documents",
+      "documentsUploaded": "{{count}} uploaded",
+      "whatHappensNext": "What happens next?",
+      "next1": "Our team reviews your application within usually within minutes, up to 24 hours",
+      "next2": "We may reach out for additional verification",
+      "next3": "You'll be notified by email once a decision is made",
+      "back": "Back",
+      "submitting": "Submitting…",
+      "submitApplication": "Submit Application"
+    },
+    "submitErrors": {
+      "genericFallback": "Something went wrong. Please try again.",
+      "duplicateKey": "You already have an application on file. Refresh and you will be routed to its status page.",
+      "malformedArray": "One of the list fields (specialties, modalities, languages, insurance, cultural expertise) contained unexpected text. Please re-open that step and re-select the items.",
+      "submissionFailedTitle": "Submission failed"
     }
   }
 }

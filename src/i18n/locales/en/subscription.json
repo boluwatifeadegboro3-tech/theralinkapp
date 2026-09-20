@@ -67,9 +67,18 @@
   },
   "featureLimitOverlay": {
     "features": {
-      "spiral": { "title": "Spiral Interruption", "benefit": "Unlimited crisis support when you need it most" },
-      "calmNow": { "title": "Calm-Now", "benefit": "Unlimited personalized calming techniques" },
-      "aiChat": { "title": "AI Check-ins", "benefit": "Unlimited conversations with your AI companion" }
+      "spiral": {
+        "title": "Spiral Interruption",
+        "benefit": "Unlimited crisis support when you need it most"
+      },
+      "calmNow": {
+        "title": "Calm-Now",
+        "benefit": "Unlimited personalized calming techniques"
+      },
+      "aiChat": {
+        "title": "AI Check-ins",
+        "benefit": "Unlimited conversations with your AI companion"
+      }
     },
     "dailyLimitReached": "Daily Limit Reached",
     "usedAllowance": "You've used your daily {{feature}} allowance.",
@@ -121,5 +130,13 @@
     "messagesLeft_one": "{{count}} message left today",
     "messagesLeft_other": "{{count}} messages left today",
     "upgrade": "Upgrade"
+  },
+  "page": {
+    "meta": {
+      "title": "Subscription | Theralink",
+      "description": "Manage your Theralink subscription."
+    },
+    "backToDashboard": "Back to dashboard",
+    "heading": "Subscription"
   }
 }

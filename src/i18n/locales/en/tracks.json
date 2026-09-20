@@ -234,61 +234,173 @@
     "intro": "Specialized tools to support your journey through this track.",
     "categories": {
       "anxiety": {
-        "exposureLadder": { "name": "Exposure Ladder", "description": "Gradually face fears step by step with tracked progress" },
-        "thoughtChallenger": { "name": "Thought Challenger", "description": "Examine and reframe anxious thoughts using CBT" },
-        "worryTime": { "name": "Worry Time Scheduler", "description": "Contain worry to a set window so it doesn't take over your day" }
+        "exposureLadder": {
+          "name": "Exposure Ladder",
+          "description": "Gradually face fears step by step with tracked progress"
+        },
+        "thoughtChallenger": {
+          "name": "Thought Challenger",
+          "description": "Examine and reframe anxious thoughts using CBT"
+        },
+        "worryTime": {
+          "name": "Worry Time Scheduler",
+          "description": "Contain worry to a set window so it doesn't take over your day"
+        }
       },
       "burnout": {
-        "burnoutDiagnostic": { "name": "Burnout Diagnostic", "description": "Measure your burnout across 3 clinical dimensions" },
-        "energyAudit": { "name": "Energy Audit", "description": "Map what drains and restores your energy each day" }
+        "burnoutDiagnostic": {
+          "name": "Burnout Diagnostic",
+          "description": "Measure your burnout across 3 clinical dimensions"
+        },
+        "energyAudit": {
+          "name": "Energy Audit",
+          "description": "Map what drains and restores your energy each day"
+        }
       },
       "depression": {
-        "behavioralActivation": { "name": "Behavioral Activation Log", "description": "Schedule activities that bring pleasure and mastery" },
-        "thoughtChallenger": { "name": "Thought Challenger", "description": "Challenge negative automatic thoughts with evidence" }
+        "behavioralActivation": {
+          "name": "Behavioral Activation Log",
+          "description": "Schedule activities that bring pleasure and mastery"
+        },
+        "thoughtChallenger": {
+          "name": "Thought Challenger",
+          "description": "Challenge negative automatic thoughts with evidence"
+        }
       },
       "overthinking": {
-        "worryTree": { "name": "Worry Tree", "description": "Decide if a worry is actionable or needs to be let go" },
-        "ruminationTimer": { "name": "Rumination Timer", "description": "Contain rumination to a 10-minute window, then redirect" },
-        "thoughtChallenger": { "name": "Thought Challenger", "description": "Break the loop by examining the evidence for your thoughts" }
+        "worryTree": {
+          "name": "Worry Tree",
+          "description": "Decide if a worry is actionable or needs to be let go"
+        },
+        "ruminationTimer": {
+          "name": "Rumination Timer",
+          "description": "Contain rumination to a 10-minute window, then redirect"
+        },
+        "thoughtChallenger": {
+          "name": "Thought Challenger",
+          "description": "Break the loop by examining the evidence for your thoughts"
+        }
       },
       "stress": {
-        "thoughtChallenger": { "name": "Thought Challenger", "description": "Reframe catastrophic or unhelpful stress-driven thoughts" },
-        "worryTime": { "name": "Worry Time Scheduler", "description": "Contain stress-thinking to a designated window" },
-        "energyAudit": { "name": "Energy Audit", "description": "Identify what is draining your energy and restore balance" }
+        "thoughtChallenger": {
+          "name": "Thought Challenger",
+          "description": "Reframe catastrophic or unhelpful stress-driven thoughts"
+        },
+        "worryTime": {
+          "name": "Worry Time Scheduler",
+          "description": "Contain stress-thinking to a designated window"
+        },
+        "energyAudit": {
+          "name": "Energy Audit",
+          "description": "Identify what is draining your energy and restore balance"
+        }
       },
       "relationships": {
-        "communicationTemplates": { "name": "Communication Templates", "description": "Ready-made scripts for difficult conversations" },
-        "boundaryBuilder": { "name": "Boundary Builder", "description": "Define, practise, and track your personal boundaries" }
+        "communicationTemplates": {
+          "name": "Communication Templates",
+          "description": "Ready-made scripts for difficult conversations"
+        },
+        "boundaryBuilder": {
+          "name": "Boundary Builder",
+          "description": "Define, practise, and track your personal boundaries"
+        }
       },
       "selfWorth": {
-        "innerCriticTranslator": { "name": "Inner Critic Translator", "description": "Translate harsh self-criticism into self-compassionate language" },
-        "thoughtChallenger": { "name": "Thought Challenger", "description": "Challenge the beliefs your inner critic uses against you" }
+        "innerCriticTranslator": {
+          "name": "Inner Critic Translator",
+          "description": "Translate harsh self-criticism into self-compassionate language"
+        },
+        "thoughtChallenger": {
+          "name": "Thought Challenger",
+          "description": "Challenge the beliefs your inner critic uses against you"
+        }
       },
       "emotionalRegulation": {
-        "tippSkill": { "name": "TIPP Skill", "description": "DBT physiological technique. reduce overwhelming emotions fast" },
-        "thoughtChallenger": { "name": "Thought Challenger", "description": "Examine thoughts that are driving emotional dysregulation" },
-        "ruminationTimer": { "name": "Rumination Timer", "description": "Contain looping emotional thoughts to a time-boxed window" }
+        "tippSkill": {
+          "name": "TIPP Skill",
+          "description": "DBT physiological technique. reduce overwhelming emotions fast"
+        },
+        "thoughtChallenger": {
+          "name": "Thought Challenger",
+          "description": "Examine thoughts that are driving emotional dysregulation"
+        },
+        "ruminationTimer": {
+          "name": "Rumination Timer",
+          "description": "Contain looping emotional thoughts to a time-boxed window"
+        }
       },
       "social": {
-        "socialConfidence": { "name": "Social Confidence Tracker", "description": "Set and track small social exposure challenges to build confidence" },
-        "innerCriticTranslator": { "name": "Inner Critic Translator", "description": "Address the self-critical voice that makes social situations harder" },
-        "communicationTemplates": { "name": "Communication Templates", "description": "Scripts for starting and maintaining conversations" }
+        "socialConfidence": {
+          "name": "Social Confidence Tracker",
+          "description": "Set and track small social exposure challenges to build confidence"
+        },
+        "innerCriticTranslator": {
+          "name": "Inner Critic Translator",
+          "description": "Address the self-critical voice that makes social situations harder"
+        },
+        "communicationTemplates": {
+          "name": "Communication Templates",
+          "description": "Scripts for starting and maintaining conversations"
+        }
       },
       "focus": {
-        "focusBlock": { "name": "Focus Block Scheduler", "description": "Pomodoro-style blocks with a distraction log to protect deep work" },
-        "ruminationTimer": { "name": "Rumination Timer", "description": "Prevent mental loops from derailing your concentration" },
-        "worryTime": { "name": "Worry Time Scheduler", "description": "Park intrusive worries so they don't interrupt focus" }
+        "focusBlock": {
+          "name": "Focus Block Scheduler",
+          "description": "Pomodoro-style blocks with a distraction log to protect deep work"
+        },
+        "ruminationTimer": {
+          "name": "Rumination Timer",
+          "description": "Prevent mental loops from derailing your concentration"
+        },
+        "worryTime": {
+          "name": "Worry Time Scheduler",
+          "description": "Park intrusive worries so they don't interrupt focus"
+        }
       },
       "transitions": {
-        "changeReadiness": { "name": "Change Readiness Worksheet", "description": "Identify your stage of change and what you need to move forward" },
-        "worryTree": { "name": "Worry Tree", "description": "Separate actionable uncertainty from things outside your control" },
-        "thoughtChallenger": { "name": "Thought Challenger", "description": "Challenge catastrophic thinking about what the change means" }
+        "changeReadiness": {
+          "name": "Change Readiness Worksheet",
+          "description": "Identify your stage of change and what you need to move forward"
+        },
+        "worryTree": {
+          "name": "Worry Tree",
+          "description": "Separate actionable uncertainty from things outside your control"
+        },
+        "thoughtChallenger": {
+          "name": "Thought Challenger",
+          "description": "Challenge catastrophic thinking about what the change means"
+        }
       },
       "addiction": {
-        "urgeSurfing": { "name": "Urge Surfing Timer", "description": "15-minute guided technique to ride out cravings without acting on them" },
-        "behavioralActivation": { "name": "Behavioral Activation Log", "description": "Replace urge-driven behaviour with positive activities" },
-        "thoughtChallenger": { "name": "Thought Challenger", "description": "Challenge the rationalising thoughts that precede a lapse" }
+        "urgeSurfing": {
+          "name": "Urge Surfing Timer",
+          "description": "15-minute guided technique to ride out cravings without acting on them"
+        },
+        "behavioralActivation": {
+          "name": "Behavioral Activation Log",
+          "description": "Replace urge-driven behaviour with positive activities"
+        },
+        "thoughtChallenger": {
+          "name": "Thought Challenger",
+          "description": "Challenge the rationalising thoughts that precede a lapse"
+        }
       }
+    }
+  },
+  "page": {
+    "subtitle": "Structured self-help programs with expert-designed modules.",
+    "riskFlagNotice": "Access to tracks is temporarily limited. Please visit the Get Help page.",
+    "saveProgressError": "Could not save your progress. Please try again.",
+    "saveFeedbackError": "Could not save your feedback, but your progress is still recorded.",
+    "premiumGate": {
+      "title": "Guided Tracks are a Premium Feature",
+      "description": "Unlock all guided self-help tracks with structured modules to help you build lasting skills.",
+      "features": [
+        "6+ structured learning tracks",
+        "Expert-designed modules",
+        "Progress tracking & milestones",
+        "Personalized pacing"
+      ]
     }
   }
 }

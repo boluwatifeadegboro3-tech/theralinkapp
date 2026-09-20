@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { Loader2, Clock, CheckCircle2, XCircle, Mail, LogOut, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -9,6 +10,7 @@ import { useAuth } from '@/lib/auth';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
 
 export default function TherapistPending() {
+  const { t } = useTranslation('therapist');
   const navigate = useNavigate();
   const { user, signOut, loading: authLoading } = useAuth();
   const { status, rejectionReason, loading, refetch } = useTherapistApplicationStatus(user?.id);
@@ -68,7 +70,7 @@ export default function TherapistPending() {
             <span className="font-semibold text-foreground">Theralink</span>
           </button>
           <Button variant="ghost" size="sm" onClick={handleSignOut}>
-            <LogOut className="h-4 w-4 mr-1" /> Sign out
+            <LogOut className="h-4 w-4 mr-1" /> {t('pending.signOut')}
           </Button>
         </div>
       </header>
@@ -80,9 +82,9 @@ export default function TherapistPending() {
               <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
                 <Clock className="h-8 w-8 text-primary" />
               </div>
-              <CardTitle className="text-2xl">Application under review</CardTitle>
+              <CardTitle className="text-2xl">{t('pending.reviewTitle')}</CardTitle>
               <CardDescription className="text-base mt-2">
-                Thanks for applying to join Theralink as a clinician. Our team is reviewing your credentials.
+                {t('pending.reviewDescription')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -90,34 +92,34 @@ export default function TherapistPending() {
                 <div className="flex items-start gap-3">
                   <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                   <div>
-                    <p className="font-medium text-foreground">Application received</p>
+                    <p className="font-medium text-foreground">{t('pending.received.title')}</p>
                     <p className="text-muted-foreground text-xs mt-0.5">
-                      Signed in as <span className="font-mono">{user?.email}</span>
+                      {t('pending.received.signedInAsPrefix')} <span className="font-mono">{user?.email}</span>
                     </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Clock className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
                   <div>
-                    <p className="font-medium text-foreground">Typical review time</p>
-                    <p className="text-muted-foreground text-xs mt-0.5">usually within minutes, up to 24 hours. We'll email you when a decision is made.</p>
+                    <p className="font-medium text-foreground">{t('pending.reviewTime.title')}</p>
+                    <p className="text-muted-foreground text-xs mt-0.5">{t('pending.reviewTime.body')}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <ShieldCheck className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
                   <div>
-                    <p className="font-medium text-foreground">Your console unlocks once approved</p>
+                    <p className="font-medium text-foreground">{t('pending.consoleUnlock.title')}</p>
                     <p className="text-muted-foreground text-xs mt-0.5">
-                      You'll automatically be routed to the Therapist Console at next sign-in.
+                      {t('pending.consoleUnlock.body')}
                     </p>
                   </div>
                 </div>
               </div>
 
               <div className="rounded-lg bg-muted/40 border border-border p-4">
-                <p className="text-sm text-foreground font-medium mb-1">Want to use the app while you wait?</p>
+                <p className="text-sm text-foreground font-medium mb-1">{t('pending.exploreWhileWait.title')}</p>
                 <p className="text-xs text-muted-foreground">
-                  Try Theralink the way clients do. check ins, Moments, the AI companion. It's the fastest way to understand the experience your clients will have.
+                  {t('pending.exploreWhileWait.body')}
                 </p>
               </div>
 
@@ -129,21 +131,21 @@ export default function TherapistPending() {
                     navigate('/dashboard?as=client');
                   }}
                 >
-                  Explore Theralink while you wait
+                  {t('pending.exploreWhileWait.cta')}
                 </Button>
                 <Button
                   variant="outline"
                   className="flex-1"
                   onClick={() => navigate('/contact')}
                 >
-                  <Mail className="h-4 w-4 mr-2" /> Contact support
+                  <Mail className="h-4 w-4 mr-2" /> {t('pending.contactSupport')}
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground text-center">
-                Or email <a href="mailto:info@theralinkapp.me?subject=Therapist%20application%20status" className="font-medium text-primary underline underline-offset-4">info@theralinkapp.me</a>
+                {t('pending.emailPrompt')} <a href="mailto:info@theralinkapp.me?subject=Therapist%20application%20status" className="font-medium text-primary underline underline-offset-4">info@theralinkapp.me</a>
               </p>
               <Button variant="ghost" size="sm" className="w-full" onClick={handleSignOut}>
-                <LogOut className="h-4 w-4 mr-2" /> Sign out
+                <LogOut className="h-4 w-4 mr-2" /> {t('pending.signOut')}
               </Button>
             </CardContent>
           </Card>
@@ -155,31 +157,31 @@ export default function TherapistPending() {
               <div className="w-16 h-16 rounded-2xl bg-destructive/10 flex items-center justify-center mx-auto mb-4">
                 <XCircle className="h-8 w-8 text-destructive" />
               </div>
-              <CardTitle className="text-2xl">Application not approved</CardTitle>
+              <CardTitle className="text-2xl">{t('pending.rejected.title')}</CardTitle>
               <CardDescription className="text-base mt-2">
-                We were unable to approve your application at this time.
+                {t('pending.rejected.description')}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               {rejectionReason && (
                 <div className="rounded-lg border border-border bg-card p-4">
-                  <p className="text-xs font-medium text-muted-foreground mb-1">Reason</p>
+                  <p className="text-xs font-medium text-muted-foreground mb-1">{t('pending.rejected.reasonLabel')}</p>
                   <p className="text-sm text-foreground">{rejectionReason}</p>
                 </div>
               )}
               <div className="flex flex-col sm:flex-row gap-2">
                 <Button className="flex-1" onClick={() => navigate('/therapist-signup')}>
-                  Re-apply
+                  {t('pending.rejected.reapply')}
                 </Button>
                 <Button variant="outline" className="flex-1" onClick={() => navigate('/contact')}>
-                  <Mail className="h-4 w-4 mr-2" /> Contact support
+                  <Mail className="h-4 w-4 mr-2" /> {t('pending.contactSupport')}
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground text-center">
-                Or email <a href="mailto:info@theralinkapp.me?subject=Application%20not%20approved" className="font-medium text-primary underline underline-offset-4">info@theralinkapp.me</a>
+                {t('pending.emailPrompt')} <a href="mailto:info@theralinkapp.me?subject=Application%20not%20approved" className="font-medium text-primary underline underline-offset-4">info@theralinkapp.me</a>
               </p>
               <Button variant="ghost" className="w-full" onClick={handleSignOut}>
-                <LogOut className="h-4 w-4 mr-2" /> Sign out
+                <LogOut className="h-4 w-4 mr-2" /> {t('pending.signOut')}
               </Button>
             </CardContent>
           </Card>

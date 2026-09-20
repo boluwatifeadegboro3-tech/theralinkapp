@@ -904,24 +904,7 @@
       "transcribing": "transcribing…",
       "recordingCaption": "recording… tap the square when you are done"
     },
-    "continueButton": "Continue",
-    "gate": {
-      "eyebrow": "Before we begin",
-      "heading": "What would you like Thera to understand about you right now?",
-      "subtitle": "Choose the areas you are working on, or start with what is on your mind today.",
-      "chooseFocusAreas": "Choose focus areas",
-      "writeWhatsOnMind": "Write what is on my mind"
-    },
-    "closing": {
-      "eyebrow": "I hear you",
-      "defaultSummary": "Thank you for staying with that. I've got what you shared, and I'm keeping all of it.",
-      "feltMostlyAbout": "This felt mostly about",
-      "notSureWhichArea": "Not sure which area this belongs to.",
-      "change": "Change",
-      "chooseOne": "Choose one",
-      "noneOfThese": "None of these",
-      "twoQuickOnesLeft": "Two quick ones left, then I'll suggest what might help right now."
-    }
+    "continueButton": "Continue"
   },
   "progress": {
     "header": "Your Wellbeing",
@@ -2145,5 +2128,161 @@
     "dailyReflection": "Daily reflection",
     "rightNow": "Right now",
     "rightNowSubtitle": "It's okay to just tap."
+  },
+  "supportPage": {
+    "meta": {
+      "title": "Support | Theralink",
+      "description": "Support that fits where you are right now — things you can do yourself, professional support, and urgent help if you need it."
+    },
+    "heading": "Support",
+    "routes": {
+      "ground": {
+        "title": "Steady yourself now",
+        "body": "A short guided reset for when everything feels like too much.",
+        "reason": "For moments of high stress"
+      },
+      "journal": {
+        "title": "Write it out",
+        "body": "Put what is going on into words, privately, with a prompt to start you off.",
+        "reason": "Helps when thoughts keep looping",
+        "reasonSteady": "Notice what has been working, so you can repeat it"
+      },
+      "thera": {
+        "title": "Talk it through with Thera",
+        "body": "A private conversation that remembers what you have been working on.",
+        "reason": "For thinking out loud"
+      },
+      "tools": {
+        "title": "Practical tools",
+        "body": "Grounding, breathing, thought challenges and more — pick what fits.",
+        "reason": "Skills you can use anytime"
+      },
+      "tracks": {
+        "title": "Guided tracks",
+        "body": "Short lessons that build one skill at a time over a few weeks.",
+        "reason": "For steady, longer-term change",
+        "reasonSteady": "A good time to build a skill while you have capacity"
+      },
+      "checkin": {
+        "title": "Check in",
+        "body": "Two minutes to record how today has been, so your support can adjust.",
+        "reason": "We learn from every check-in",
+        "reasonSteady": "Keeps the picture accurate while things are good"
+      },
+      "focus": {
+        "title": "Today's focus",
+        "body": "The small steps chosen for you today, based on what you told us.",
+        "reason": "Built from your recent check-ins",
+        "reasonMixed": "Chosen around your focus on {{area}}"
+      }
+    },
+    "band": {
+      "struggling": {
+        "eyebrow": "Right now",
+        "title": "Steadying things today",
+        "intro": "Your recent check-ins have been heavy, so these start with settling your body before anything else."
+      },
+      "mixed": {
+        "eyebrow": "Right now",
+        "title": "Lifting where it is dragging",
+        "intro": "Some parts are working and some are not. These target the areas pulling your score down."
+      },
+      "steady": {
+        "eyebrow": "Right now",
+        "title": "Holding onto where you are",
+        "intro": "Things look reasonably steady. These help you keep it that way and build a little further."
+      },
+      "unknown": {
+        "eyebrow": "Right now",
+        "title": "Things you can do yourself",
+        "intro": "A few check-ins will let Theralink shape this around you."
+      }
+    },
+    "urgentBanner": {
+      "title": "Things have looked heavy this week",
+      "body": "Your recent check-ins have been consistently low. You do not have to hold that on your own — urgent support is available any time of day.",
+      "cta": "Get urgent help now"
+    },
+    "professional": {
+      "eyebrow": "With someone",
+      "title": "Working with a professional",
+      "yourTherapist": {
+        "title": "Your therapist",
+        "body": "Send a message, share how you have been, or look at what is coming up next.",
+        "cta": "Go to your therapist"
+      },
+      "findTherapist": {
+        "title": "Find a therapist",
+        "body": "Browse verified therapists on Theralink, or search the UK professional registers. Therapy stays optional — Theralink works either way.",
+        "browseCta": "Browse therapists",
+        "otherCta": "Other ways to find support"
+      }
+    },
+    "urgentSection": {
+      "eyebrow": "If it gets urgent",
+      "title": "If you need help urgently",
+      "body": "Theralink is not an emergency service. If you are in crisis, thinking about harming yourself, or someone is at immediate risk, there are people available right now.",
+      "cta": "See urgent support options"
+    }
+  },
+  "savedWork": {
+    "meta": {
+      "title": "Your saved work | TheraLink",
+      "description": "Pick up anything you started: tools, tracks and journal drafts, all in one place."
+    },
+    "backToDashboard": "Back to dashboard",
+    "heading": "Your saved work",
+    "subtitle": "Things you started and can come back to. Finished items leave this list.",
+    "loading": "Loading…",
+    "emptyState": "Nothing waiting for you right now. Anything you start and do not finish will show up here.",
+    "done": "Done",
+    "removeAriaLabel": "Remove {{label}} from saved work",
+    "removeTitle": "Remove from saved work"
+  },
+  "timeline": {
+    "kindLabels": {
+      "check_in": "Check-in",
+      "reflection": "Reflection",
+      "tool": "Tool",
+      "moment": "Moment",
+      "chat": "Thera",
+      "milestone": "Milestone"
+    },
+    "filters": {
+      "all": "All",
+      "check_in": "Check-ins",
+      "reflection": "Reflections",
+      "tool": "Tools",
+      "moment": "Moments",
+      "chat": "Thera",
+      "milestone": "Milestones",
+      "positive": "Positive days",
+      "negative": "Hard days"
+    },
+    "moodWord": {
+      "default": "Check-in",
+      "light": "Light",
+      "steady": "Steady",
+      "tender": "Tender",
+      "heavy": "Heavy"
+    },
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "moodMeta": "Mood {{value}}/10",
+    "stressMeta": "Stress {{value}}/10",
+    "reflectionFallback": "Reflection",
+    "fromInsight": "From \"{{name}}\" insight",
+    "toolUsedFallback": "Tool used",
+    "toolCompleted": "Completed",
+    "momentFallback": "Moment",
+    "talkedWithThera": "Talked with Thera",
+    "backAriaLabel": "Back",
+    "heading": "Between-session timeline",
+    "subtitle": "Everything that happened between sessions — check-ins, reflections, tools, moments and Thera — in one story.",
+    "emptyState": {
+      "body": "Nothing on your timeline yet. Check in, reflect, or use a tool — everything you do will land here.",
+      "cta": "Start with a check-in"
+    },
+    "noFilterResults": "Nothing matches this filter yet."
   }
 }

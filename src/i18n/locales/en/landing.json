@@ -392,5 +392,49 @@
         "body": "Crisis resources for your country, there if you ever need them."
       }
     }
+  },
+  "trustCentre": {
+    "meta": {
+      "title": "Trust Centre",
+      "description": "Theralink Trust Centre: security, privacy, clinical evidence, AI transparency and GDPR compliance in one place."
+    },
+    "backToHome": "Back to Home",
+    "heading": "Trust Centre",
+    "tagline": "Your privacy, security and trust are at the heart of everything we build.",
+    "intro": "At Theralink, we understand that mental health information is among the most sensitive data a person can share. Protecting that information is one of our highest priorities. Everything we build is guided by privacy, transparency, security and responsible use of technology.",
+    "cards": {
+      "security": {
+        "title": "Security & Privacy",
+        "body": "Learn how we protect your personal information, secure our infrastructure and safeguard your data.",
+        "cta": "Learn more"
+      },
+      "clinical": {
+        "title": "Clinical Evidence",
+        "body": "Learn about the research, evidence-based approaches and validated assessment tools that inform Theralink.",
+        "cta": "View evidence"
+      },
+      "ai": {
+        "title": "AI Transparency",
+        "body": "Understand exactly how AI is used within Theralink, where human oversight exists and what AI never does.",
+        "cta": "Learn more"
+      },
+      "compliance": {
+        "title": "Privacy & Compliance",
+        "body": "How we handle privacy and data protection, with regional detail where it applies.",
+        "cta": "View compliance"
+      }
+    },
+    "moreDocs": "More documentation",
+    "links": {
+      "officialTheralink": "Official Theralink",
+      "securityFaq": "Security FAQ",
+      "privacyPolicy": "Privacy Policy",
+      "dpa": "Data Processing Agreement",
+      "incidentResponse": "Incident Response",
+      "safeguarding": "Safeguarding Policy",
+      "terms": "Terms of Use"
+    },
+    "questionsPrefix": "Questions about privacy or security? Email",
+    "disclaimer": "This page is maintained by the Theralink team to answer common security and privacy questions about the platform. It describes our own practices and is not an independent certification or audit."
   }
 }

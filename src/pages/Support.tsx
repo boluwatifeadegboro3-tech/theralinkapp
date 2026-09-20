@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import {
   Wind,
   NotebookPen,
@@ -33,64 +34,66 @@ interface SelfRoute {
   reason: string;
 }
 
-const ROUTES: Record<string, SelfRoute> = {
-  ground: {
-    key: 'ground',
-    title: 'Steady yourself now',
-    body: 'A short guided reset for when everything feels like too much.',
-    to: '/moments/overwhelmed',
-    icon: Wind,
-    reason: 'For moments of high stress',
-  },
-  journal: {
-    key: 'journal',
-    title: 'Write it out',
-    body: 'Put what is going on into words, privately, with a prompt to start you off.',
-    to: '/journal',
-    icon: NotebookPen,
-    reason: 'Helps when thoughts keep looping',
-  },
-  thera: {
-    key: 'thera',
-    title: 'Talk it through with Thera',
-    body: 'A private conversation that remembers what you have been working on.',
-    to: '/thera',
-    icon: MessageCircle,
-    reason: 'For thinking out loud',
-  },
-  tools: {
-    key: 'tools',
-    title: 'Practical tools',
-    body: 'Grounding, breathing, thought challenges and more — pick what fits.',
-    to: '/tools',
-    icon: Compass,
-    reason: 'Skills you can use anytime',
-  },
-  tracks: {
-    key: 'tracks',
-    title: 'Guided tracks',
-    body: 'Short lessons that build one skill at a time over a few weeks.',
-    to: '/tracks',
-    icon: Compass,
-    reason: 'For steady, longer-term change',
-  },
-  checkin: {
-    key: 'checkin',
-    title: 'Check in',
-    body: 'Two minutes to record how today has been, so your support can adjust.',
-    to: '/check-in',
-    icon: NotebookPen,
-    reason: 'We learn from every check-in',
-  },
-  focus: {
-    key: 'focus',
-    title: "Today's focus",
-    body: 'The small steps chosen for you today, based on what you told us.',
-    to: '/dashboard',
-    icon: Compass,
-    reason: 'Built from your recent check-ins',
-  },
-};
+function buildRoutes(t: TFunction): Record<string, SelfRoute> {
+  return {
+    ground: {
+      key: 'ground',
+      title: t('supportPage.routes.ground.title'),
+      body: t('supportPage.routes.ground.body'),
+      to: '/moments/overwhelmed',
+      icon: Wind,
+      reason: t('supportPage.routes.ground.reason'),
+    },
+    journal: {
+      key: 'journal',
+      title: t('supportPage.routes.journal.title'),
+      body: t('supportPage.routes.journal.body'),
+      to: '/journal',
+      icon: NotebookPen,
+      reason: t('supportPage.routes.journal.reason'),
+    },
+    thera: {
+      key: 'thera',
+      title: t('supportPage.routes.thera.title'),
+      body: t('supportPage.routes.thera.body'),
+      to: '/thera',
+      icon: MessageCircle,
+      reason: t('supportPage.routes.thera.reason'),
+    },
+    tools: {
+      key: 'tools',
+      title: t('supportPage.routes.tools.title'),
+      body: t('supportPage.routes.tools.body'),
+      to: '/tools',
+      icon: Compass,
+      reason: t('supportPage.routes.tools.reason'),
+    },
+    tracks: {
+      key: 'tracks',
+      title: t('supportPage.routes.tracks.title'),
+      body: t('supportPage.routes.tracks.body'),
+      to: '/tracks',
+      icon: Compass,
+      reason: t('supportPage.routes.tracks.reason'),
+    },
+    checkin: {
+      key: 'checkin',
+      title: t('supportPage.routes.checkin.title'),
+      body: t('supportPage.routes.checkin.body'),
+      to: '/check-in',
+      icon: NotebookPen,
+      reason: t('supportPage.routes.checkin.reason'),
+    },
+    focus: {
+      key: 'focus',
+      title: t('supportPage.routes.focus.title'),
+      body: t('supportPage.routes.focus.body'),
+      to: '/dashboard',
+      icon: Compass,
+      reason: t('supportPage.routes.focus.reason'),
+    },
+  };
+}
 
 function Section({
   eyebrow,
@@ -148,11 +151,11 @@ function RouteCard({ route }: { route: SelfRoute }) {
 export default function Support() {
   const { t } = useTranslation('dashboard');
   usePageMeta({
-    title: 'Support | Theralink',
-    description:
-      'Support that fits where you are right now — things you can do yourself, professional support, and urgent help if you need it.',
+    title: t('supportPage.meta.title'),
+    description: t('supportPage.meta.description'),
   });
 
+  const ROUTES = buildRoutes(t);
   const { data: areas } = useWellbeingAreas('7d');
   const { data: goal } = useActiveGoal();
   const { hasTherapist } = useLinkedTherapist();
@@ -188,24 +191,24 @@ export default function Support() {
 
   const bandCopy = {
     struggling: {
-      eyebrow: 'Right now',
-      title: 'Steadying things today',
-      intro: 'Your recent check-ins have been heavy, so these start with settling your body before anything else.',
+      eyebrow: t('supportPage.band.struggling.eyebrow'),
+      title: t('supportPage.band.struggling.title'),
+      intro: t('supportPage.band.struggling.intro'),
     },
     mixed: {
-      eyebrow: 'Right now',
-      title: 'Lifting where it is dragging',
-      intro: 'Some parts are working and some are not. These target the areas pulling your score down.',
+      eyebrow: t('supportPage.band.mixed.eyebrow'),
+      title: t('supportPage.band.mixed.title'),
+      intro: t('supportPage.band.mixed.intro'),
     },
     steady: {
-      eyebrow: 'Right now',
-      title: 'Holding onto where you are',
-      intro: 'Things look reasonably steady. These help you keep it that way and build a little further.',
+      eyebrow: t('supportPage.band.steady.eyebrow'),
+      title: t('supportPage.band.steady.title'),
+      intro: t('supportPage.band.steady.intro'),
     },
     unknown: {
-      eyebrow: 'Right now',
-      title: 'Things you can do yourself',
-      intro: 'A few check-ins will let Theralink shape this around you.',
+      eyebrow: t('supportPage.band.unknown.eyebrow'),
+      title: t('supportPage.band.unknown.title'),
+      intro: t('supportPage.band.unknown.intro'),
     },
   }[band];
 
@@ -224,7 +227,7 @@ export default function Support() {
     if (stress !== null && stress <= 4.5) add(ROUTES.ground);
     add(
       goal
-        ? { ...ROUTES.focus, reason: `Chosen around your focus on ${goalAreaLabel(t, goal.area_key).toLowerCase()}` }
+        ? { ...ROUTES.focus, reason: t('supportPage.routes.focus.reasonMixed', { area: goalAreaLabel(t, goal.area_key).toLowerCase() }) }
         : ROUTES.focus,
     );
     add(ROUTES.journal);
@@ -232,9 +235,9 @@ export default function Support() {
     add(ROUTES.tools);
     add(ROUTES.tracks);
   } else if (band === 'steady') {
-    add({ ...ROUTES.checkin, reason: 'Keeps the picture accurate while things are good' });
-    add({ ...ROUTES.tracks, reason: 'A good time to build a skill while you have capacity' });
-    add({ ...ROUTES.journal, reason: 'Notice what has been working, so you can repeat it' });
+    add({ ...ROUTES.checkin, reason: t('supportPage.routes.checkin.reasonSteady') });
+    add({ ...ROUTES.tracks, reason: t('supportPage.routes.tracks.reasonSteady') });
+    add({ ...ROUTES.journal, reason: t('supportPage.routes.journal.reasonSteady') });
     add(ROUTES.tools);
   } else {
     add(ROUTES.checkin);
@@ -255,7 +258,7 @@ export default function Support() {
             className="text-[27px] leading-tight"
             style={{ color: INK, fontFamily: "'Cormorant Garamond', serif" }}
           >
-            Support
+            {t('supportPage.heading')}
           </h1>
           <p className="text-[14px] mt-2 leading-relaxed" style={{ color: INK_SOFT }}>
             {bandCopy.intro}
@@ -268,11 +271,10 @@ export default function Support() {
             style={{ background: '#fdf1ec', border: '1px solid #f0cfc0' }}
           >
             <p className="text-[14.5px] font-semibold" style={{ color: '#8a3d20' }}>
-              Things have looked heavy this week
+              {t('supportPage.urgentBanner.title')}
             </p>
             <p className="text-[13.5px] mt-1 leading-relaxed" style={{ color: '#7a4a35' }}>
-              Your recent check-ins have been consistently low. You do not have to hold that on your
-              own — urgent support is available any time of day.
+              {t('supportPage.urgentBanner.body')}
             </p>
             <Link
               to="/get-help"
@@ -280,7 +282,7 @@ export default function Support() {
               style={{ background: '#8a3d20', color: '#fff' }}
             >
               <Phone className="w-3.5 h-3.5" />
-              Get urgent help now
+              {t('supportPage.urgentBanner.cta')}
             </Link>
           </div>
         )}
@@ -294,7 +296,7 @@ export default function Support() {
         </Section>
 
 
-        <Section eyebrow="With someone" title="Working with a professional">
+        <Section eyebrow={t('supportPage.professional.eyebrow')} title={t('supportPage.professional.title')}>
           <div className="rounded-2xl p-4" style={CARD}>
             <div className="flex items-start gap-3">
               <span
@@ -307,27 +309,26 @@ export default function Support() {
                 {hasTherapist ? (
                   <>
                     <p className="text-[14.5px] font-semibold" style={{ color: INK }}>
-                      Your therapist
+                      {t('supportPage.professional.yourTherapist.title')}
                     </p>
                     <p className="text-[13px] mt-1 leading-relaxed" style={{ color: INK_SOFT }}>
-                      Send a message, share how you have been, or look at what is coming up next.
+                      {t('supportPage.professional.yourTherapist.body')}
                     </p>
                     <Link
                       to="/my-therapist"
                       className="inline-flex items-center gap-1.5 mt-3 text-[13px] font-semibold"
                       style={{ color: '#2d4a3a' }}
                     >
-                      Go to your therapist <ArrowRight className="w-3.5 h-3.5" />
+                      {t('supportPage.professional.yourTherapist.cta')} <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
                   </>
                 ) : (
                   <>
                     <p className="text-[14.5px] font-semibold" style={{ color: INK }}>
-                      Find a therapist
+                      {t('supportPage.professional.findTherapist.title')}
                     </p>
                     <p className="text-[13px] mt-1 leading-relaxed" style={{ color: INK_SOFT }}>
-                      Browse verified therapists on Theralink, or search the UK professional
-                      registers. Therapy stays optional — Theralink works either way.
+                      {t('supportPage.professional.findTherapist.body')}
                     </p>
                     <div className="flex flex-wrap gap-3 mt-3">
                       <Link
@@ -335,14 +336,14 @@ export default function Support() {
                         className="inline-flex items-center gap-1.5 text-[13px] font-semibold"
                         style={{ color: '#2d4a3a' }}
                       >
-                        Browse therapists <ArrowRight className="w-3.5 h-3.5" />
+                        {t('supportPage.professional.findTherapist.browseCta')} <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
                       <Link
                         to="/find-support"
                         className="inline-flex items-center gap-1.5 text-[13px] font-semibold"
                         style={{ color: INK_SOFT }}
                       >
-                        Other ways to find support
+                        {t('supportPage.professional.findTherapist.otherCta')}
                       </Link>
                     </div>
                   </>
@@ -352,11 +353,10 @@ export default function Support() {
           </div>
         </Section>
 
-        <Section eyebrow="If it gets urgent" title="If you need help urgently">
+        <Section eyebrow={t('supportPage.urgentSection.eyebrow')} title={t('supportPage.urgentSection.title')}>
           <div className="rounded-2xl p-4" style={CARD}>
             <p className="text-[13.5px] leading-relaxed" style={{ color: INK_SOFT }}>
-              Theralink is not an emergency service. If you are in crisis, thinking about harming
-              yourself, or someone is at immediate risk, there are people available right now.
+              {t('supportPage.urgentSection.body')}
             </p>
             <Link
               to="/get-help"
@@ -364,7 +364,7 @@ export default function Support() {
               style={{ background: '#2d4a3a', color: '#fff' }}
             >
               <Phone className="w-3.5 h-3.5" />
-              See urgent support options
+              {t('supportPage.urgentSection.cta')}
             </Link>
           </div>
         </Section>
