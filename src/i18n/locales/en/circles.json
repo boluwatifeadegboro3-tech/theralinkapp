@@ -65,5 +65,41 @@
     "thursday": "Thursday",
     "friday": "Friday",
     "saturday": "Saturday"
+  },
+  "communityRulesCard": {
+    "title": "Community Rules",
+    "rules": [
+      "No self-harm instructions or graphic descriptions.",
+      "No diagnosis or medical advice.",
+      "Be respectful: no harassment, threats, hate, or coercion.",
+      "No solicitation, spam, or off-platform recruiting.",
+      "Follow session agendas and time limits.",
+      "Respect privacy. do not share personal details."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Session Agenda: {{title}}",
+    "objective": "Objective",
+    "sessionSteps": "Session Steps",
+    "guidedExercise": "Guided Exercise"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "A spot has opened up!",
+    "spotAvailableFor": "{{circleTitle}} has a spot available for you.",
+    "defaultCircleName": "A circle",
+    "acceptJoin": "Accept & Join",
+    "decline": "Decline",
+    "expired": "Expired",
+    "remainingHoursMinutes": "{{hours}}h {{minutes}}m remaining",
+    "remainingMinutes": "{{minutes}}m remaining"
+  },
+  "myCirclesSection": {
+    "heading": "My Circle",
+    "activeMember": "Active Member",
+    "scheduleTBC": "Schedule TBC",
+    "dayPlural": "{{day}}s",
+    "joinSession": "Join Session",
+    "noLinkYet": "No link yet",
+    "leave": "Leave"
   }
 }

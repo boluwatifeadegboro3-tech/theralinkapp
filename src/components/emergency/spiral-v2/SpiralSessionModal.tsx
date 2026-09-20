@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import { X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -30,6 +31,7 @@ interface SpiralSessionModalProps {
 }
 
 export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalProps) {
+  const { t } = useTranslation('emergency');
   const { user } = useAuth();
   const { isPremium } = useSubscription();
   const { checkCanUse, incrementUsage } = useFeatureUsage();
@@ -265,7 +267,7 @@ export function SpiralSessionModal({ open, onOpenChange }: SpiralSessionModalPro
       <DialogContent
         className="max-w-md w-[calc(100%-2rem)] sm:w-full h-[85vh] max-h-[700px] p-0 gap-0 overflow-hidden bg-background [&>button]:hidden flex flex-col"
       >
-        <DialogTitle className="sr-only">Spiral Interruption</DialogTitle>
+        <DialogTitle className="sr-only">{t('spiralSessionModal.dialogTitle', 'Spiral Interruption')}</DialogTitle>
         <div className="flex flex-col h-full relative">
           {canClose && phase !== 'limit' && phase !== 'exit' && phase !== 'followup' && (
             <Button

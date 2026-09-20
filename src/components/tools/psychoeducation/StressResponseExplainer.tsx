@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Lightbulb } from 'lucide-react';
@@ -6,6 +7,7 @@ import { useNavigate } from 'react-router-dom';
 
 const RESPONSES = [
   {
+    key: 'fight',
     name: 'Fight',
     emoji: '👊',
     description: 'Confrontation, anger, aggression, feeling the need to control',
@@ -13,6 +15,7 @@ const RESPONSES = [
     color: 'bg-red-50 border-red-200',
   },
   {
+    key: 'flight',
     name: 'Flight',
     emoji: '🏃',
     description: 'Escape, avoidance, restlessness, urge to leave',
@@ -20,6 +23,7 @@ const RESPONSES = [
     color: 'bg-orange-50 border-orange-200',
   },
   {
+    key: 'freeze',
     name: 'Freeze',
     emoji: '🧊',
     description: 'Shutdown, numbness, dissociation, feeling stuck',
@@ -27,6 +31,7 @@ const RESPONSES = [
     color: 'bg-blue-50 border-blue-200',
   },
   {
+    key: 'fawn',
     name: 'Fawn',
     emoji: '🤝',
     description: 'People-pleasing, over-accommodating, suppressing own needs',
@@ -36,6 +41,7 @@ const RESPONSES = [
 ];
 
 export function StressResponseExplainer() {
+  const { t } = useTranslation('tools');
   const navigate = useNavigate();
   const [activeResponse, setActiveResponse] = useState<number | null>(null);
 
@@ -43,9 +49,9 @@ export function StressResponseExplainer() {
     <div className="max-w-2xl mx-auto space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle className="text-base font-bold">The Stress Response</CardTitle>
+          <CardTitle className="text-base font-bold">{t('stressResponseExplainer.title', 'The Stress Response')}</CardTitle>
           <p className="text-sm text-muted-foreground">
-            Your nervous system has four automatic responses to perceived threat. None are "wrong". they're survival strategies.
+            {t('stressResponseExplainer.description', 'Your nervous system has four automatic responses to perceived threat. None are "wrong". they\'re survival strategies.')}
           </p>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -58,18 +64,20 @@ export function StressResponseExplainer() {
               >
                 <div className="flex items-center gap-2 mb-1">
                   <span className="text-lg">{r.emoji}</span>
-                  <p className="text-sm font-bold text-foreground">{r.name}</p>
+                  <p className="text-sm font-bold text-foreground">{t(`stressResponseExplainer.responses.${r.key}.name`, r.name)}</p>
                 </div>
-                <p className="text-xs text-muted-foreground leading-snug">{r.description}</p>
+                <p className="text-xs text-muted-foreground leading-snug">{t(`stressResponseExplainer.responses.${r.key}.description`, r.description)}</p>
               </button>
             ))}
           </div>
 
           {activeResponse !== null && (
             <div className="bg-muted/50 rounded-xl p-3 space-y-1.5 animate-in fade-in-0 slide-in-from-top-2">
-              <p className="text-xs font-semibold text-foreground">Signs of {RESPONSES[activeResponse].name} response:</p>
+              <p className="text-xs font-semibold text-foreground">
+                {t('stressResponseExplainer.signsOf', 'Signs of {{name}} response:', { name: t(`stressResponseExplainer.responses.${RESPONSES[activeResponse].key}.name`, RESPONSES[activeResponse].name) })}
+              </p>
               <ul className="space-y-1">
-                {RESPONSES[activeResponse].signs.map((sign) => (
+                {(t(`stressResponseExplainer.responses.${RESPONSES[activeResponse].key}.signs`, { returnObjects: true, defaultValue: RESPONSES[activeResponse].signs }) as string[]).map((sign) => (
                   <li key={sign} className="text-xs text-muted-foreground flex items-start gap-1.5">
                     <span className="text-primary mt-0.5">•</span> {sign}
                   </li>
@@ -82,16 +90,16 @@ export function StressResponseExplainer() {
             <div className="flex items-start gap-2">
               <Lightbulb className="h-4 w-4 text-primary mt-0.5 shrink-0" />
               <div>
-                <p className="text-sm font-semibold text-foreground">Key takeaway</p>
+                <p className="text-sm font-semibold text-foreground">{t('stressResponseExplainer.keyTakeawayLabel', 'Key takeaway')}</p>
                 <p className="text-xs text-muted-foreground mt-1">
-                  These responses are automatic. your body is trying to protect you. Learning to recognise which response you default to helps you choose a more intentional reaction.
+                  {t('stressResponseExplainer.keyTakeaway', 'These responses are automatic. your body is trying to protect you. Learning to recognise which response you default to helps you choose a more intentional reaction.')}
                 </p>
               </div>
             </div>
           </div>
 
           <Button variant="outline" size="sm" className="w-full" onClick={() => navigate('/tools?tool=tipp')}>
-            Try the TIPP Skill for regulation →
+            {t('stressResponseExplainer.tryTipp', 'Try the TIPP Skill for regulation →')}
           </Button>
         </CardContent>
       </Card>

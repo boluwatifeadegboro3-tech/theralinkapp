@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Phone, MessageSquare, ExternalLink, Heart } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { haptics } from '@/utils/haptics';
 import { Link } from 'react-router-dom';
@@ -10,6 +11,7 @@ interface CrisisEscalationProps {
 
 const CRISIS_RESOURCES = [
   {
+    key: 'samaritans',
     name: 'Samaritans',
     description: 'Free, 24/7, confidential',
     action: 'tel:116123',
@@ -17,6 +19,7 @@ const CRISIS_RESOURCES = [
     icon: Phone,
   },
   {
+    key: 'crisisTextLine',
     name: 'Crisis Text Line',
     description: 'Text support, 24/7',
     action: 'sms:85258?body=SHOUT',
@@ -24,6 +27,7 @@ const CRISIS_RESOURCES = [
     icon: MessageSquare,
   },
   {
+    key: 'emergencyServices',
     name: 'Emergency Services',
     description: 'Immediate danger',
     action: 'tel:999',
@@ -33,6 +37,8 @@ const CRISIS_RESOURCES = [
 ];
 
 export function CrisisEscalation({ onContinue }: CrisisEscalationProps) {
+  const { t } = useTranslation('emergency');
+
   return (
     <div className="flex flex-col px-6 py-8">
       <motion.div
@@ -41,7 +47,7 @@ export function CrisisEscalation({ onContinue }: CrisisEscalationProps) {
         className="flex items-center gap-2 mb-2"
       >
         <Heart className="h-5 w-5 text-primary fill-primary/20" />
-        <h2 className="text-xl text-foreground font-light">You're not alone</h2>
+        <h2 className="text-xl text-foreground font-light">{t('crisisEscalation.notAlone', "You're not alone")}</h2>
       </motion.div>
 
       <motion.p
@@ -50,7 +56,7 @@ export function CrisisEscalation({ onContinue }: CrisisEscalationProps) {
         transition={{ delay: 0.2 }}
         className="text-sm text-muted-foreground mb-6"
       >
-        What you're feeling matters. Please talk to someone who can help. right now.
+        {t('crisisEscalation.message', "What you're feeling matters. Please talk to someone who can help. right now.")}
       </motion.p>
 
       <div className="flex flex-col gap-3 mb-6">
@@ -66,10 +72,10 @@ export function CrisisEscalation({ onContinue }: CrisisEscalationProps) {
           >
             <resource.icon className="h-5 w-5 text-primary shrink-0" />
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-medium text-foreground">{resource.name}</p>
-              <p className="text-xs text-muted-foreground">{resource.description}</p>
+              <p className="text-sm font-medium text-foreground">{t(`crisisEscalation.resources.${resource.key}.name`, resource.name)}</p>
+              <p className="text-xs text-muted-foreground">{t(`crisisEscalation.resources.${resource.key}.description`, resource.description)}</p>
             </div>
-            <span className="text-sm font-medium text-primary shrink-0">{resource.display}</span>
+            <span className="text-sm font-medium text-primary shrink-0">{t(`crisisEscalation.resources.${resource.key}.display`, resource.display)}</span>
           </motion.a>
         ))}
       </div>
@@ -81,7 +87,7 @@ export function CrisisEscalation({ onContinue }: CrisisEscalationProps) {
       >
         <Link to="/get-help" className="flex items-center gap-2 text-sm text-primary hover:underline mb-6">
           <ExternalLink className="h-3.5 w-3.5" />
-          View all crisis resources
+          {t('crisisEscalation.viewAllResources', 'View all crisis resources')}
         </Link>
       </motion.div>
 
@@ -92,7 +98,7 @@ export function CrisisEscalation({ onContinue }: CrisisEscalationProps) {
         className="mt-auto"
       >
         <Button variant="ghost" onClick={onContinue} className="w-full text-muted-foreground">
-          Continue with support tools
+          {t('crisisEscalation.continueWithTools', 'Continue with support tools')}
         </Button>
       </motion.div>
     </div>
