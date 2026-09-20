@@ -288,5 +288,14 @@
   "privacyNote": {
     "short": "Private to you.",
     "full": "Theralink is private to you."
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "What's been",
+      "headingEmphasis": "on your mind?",
+      "subtitle": "Pick at least one thing that feels true right now. This shapes your daily focus, and you can change it any time.",
+      "customPlaceholder": "Add your own…",
+      "addButton": "Add"
+    }
   }
 }
