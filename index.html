@@ -150,6 +150,34 @@
     <script>window.__tlLoaderShownAt = Date.now();</script>
     <div id="root" style="background-color:#f7f4ef"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Stuck-boot recovery: if the app never mounts (stale cached shell from
+      // an old service worker, or a chunk that no longer exists), clear the
+      // offline cache once and reload. Guarded per tab so it can never loop.
+      (function () {
+        setTimeout(function () {
+          var root = document.getElementById('root');
+          if (root && root.childElementCount > 0) return;
+          try {
+            if (sessionStorage.getItem('tl_boot_recovered') === '1') return;
+            sessionStorage.setItem('tl_boot_recovered', '1');
+          } catch (e) {}
+          var done = function () { window.location.reload(); };
+          var tasks = [];
+          if (navigator.serviceWorker) {
+            tasks.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+              return Promise.all(rs.map(function (r) { return r.unregister(); }));
+            }).catch(function () {}));
+          }
+          if (typeof caches !== 'undefined') {
+            tasks.push(caches.keys().then(function (ks) {
+              return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+            }).catch(function () {}));
+          }
+          Promise.all(tasks).then(done, done);
+        }, 12000);
+      })();
+    </script>
   </body>
 </html>
 
