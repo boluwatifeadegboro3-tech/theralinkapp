@@ -764,7 +764,24 @@
       "recordingCaption": "録音中…終わったら四角をタップしてください"
     },
     "continueButton": "続ける",
-    "recurringMoodNote": "最近、{{words}}と感じることを何度か口にしていますね。"
+    "recurringMoodNote": "最近、{{words}}と感じることを何度か口にしていますね。",
+    "gate": {
+      "eyebrow": "始める前に",
+      "heading": "今、Theraにどんなことを知っておいてほしいですか？",
+      "subtitle": "取り組んでいる分野を選ぶか、今日気になっていることから始めてください。",
+      "chooseFocusAreas": "フォーカスエリアを選ぶ",
+      "writeWhatsOnMind": "今の気持ちを書く"
+    },
+    "closing": {
+      "eyebrow": "受け取りました",
+      "defaultSummary": "そのことと向き合ってくれてありがとうございます。共有していただいたことは、すべて大切に受け止めています。",
+      "feltMostlyAbout": "これは主に、こんなことでしたか",
+      "notSureWhichArea": "どの分野に当てはまるかよくわかりません。",
+      "change": "変更する",
+      "chooseOne": "1つ選んでください",
+      "noneOfThese": "どれも当てはまりません",
+      "twoQuickOnesLeft": "あと2つだけ簡単な質問があります。そのあと、今役立ちそうなことをご提案します。"
+    }
   },
   "progress": {
     "header": "あなたのウェルビーイング",
@@ -864,7 +881,13 @@
       "tryScreenshot": "代わりにスクリーンショットを試してください。",
       "preparing": "準備中…",
       "shareMonth": "今月をシェア",
-      "downloadImage": "画像としてダウンロード"
+      "downloadImage": "画像としてダウンロード",
+      "subtitle": "あなたが振り返るためのものです — あなたが共有を選ばない限り、この情報がアプリの外に出ることはありません。",
+      "wellbeingScore": "あなたのウェルビーイングスコア",
+      "scoreInfo": "今月記録された気分、睡眠、エネルギー、ストレスの平均を、100点満点に換算したものです。",
+      "steadierDays": "安定していた日",
+      "harderDays": "つらかった日",
+      "searchCta": "theralinkapp.meを検索"
     },
     "weeklyFeedback": {
       "thanks": "ありがとうございます — Theralinkの改善に役立ちます。",
@@ -1379,5 +1402,914 @@
       "earlierFocuses": "過去のフォーカス",
       "earlierFocusMeta": "{{area}} · {{started}} 〜 {{ended}}"
     }
+  },
+  "journalNewEntryPage": {
+    "openingJournal": "ジャーナルを開いています…",
+    "backAriaLabel": "戻る",
+    "newJournalEntry": "新しいジャーナルエントリー",
+    "saving": "保存しています…",
+    "save": "保存",
+    "titlePlaceholder": "タイトル（任意）",
+    "pickedUpWhereYouLeftOff": "前回の続きから再開しました。",
+    "discard": "破棄",
+    "bodyPlaceholder": "今、心にあることを自由に書いてください…",
+    "nothingToSave": "保存する内容がありません",
+    "writeSomethingFirst": "まず何か書いてください。",
+    "untitledEntry": "無題のエントリー",
+    "putDownWellDone": "✨ 書き留めました。よくできました。",
+    "niceStart": "✨ 良いスタートです。",
+    "couldNotSave": "保存できませんでした"
+  },
+  "journalEntryPage": {
+    "backToHistory": "履歴",
+    "deleteEntryAriaLabel": "エントリーを削除",
+    "deleteThisEntry": "このエントリーを削除しますか？",
+    "cannotBeUndone": "この操作は取り消せません。",
+    "cancel": "キャンセル",
+    "delete": "削除",
+    "couldNotDelete": "削除できませんでした",
+    "entryDeleted": "エントリーを削除しました",
+    "opening": "開いています…",
+    "entryGone": "このエントリーはもう存在しません。",
+    "journalEntryDefaultTitle": "ジャーナルエントリー",
+    "nothingWritten": "このエントリーには何も書かれていません。",
+    "yourCheckIn": "あなたのチェックイン",
+    "conversationAsItHappened": "そのときのままの会話です。",
+    "noConversationSaved": "この古いチェックインには会話が保存されていません。",
+    "whatIHeard": "受け取ったこと",
+    "howItFelt": "そのときの感覚",
+    "mood": "気分",
+    "stress": "ストレス",
+    "outOf10": "／10",
+    "moodLow": "低調",
+    "moodMixed": "複雑",
+    "moodSteady": "安定",
+    "stressLow": "低い",
+    "stressNoticeable": "やや高い",
+    "stressHigh": "高い",
+    "whatWasSuggested": "提案されたこと",
+    "markedHelpful": "「{{outcome}}」と記録しました。",
+    "helpfulOutcome": "役に立った",
+    "notDifferentOutcome": "特に変わらなかった",
+    "aLittleHelpfulOutcome": "少し役に立った",
+    "whatYouDid": "行ったこと",
+    "saidThisHelped": "これが助けになったと記録しました。",
+    "saidNotMuchChange": "あまり変わらなかったと記録しました。",
+    "completed": "完了しました。",
+    "closingTheDay": "一日を締めくくる",
+    "noAnswersSaved": "この古い習慣には回答が保存されていません。",
+    "savedFromTool": "Theralinkのツールから保存されました",
+    "momentYouChose": "あなたが残すことを選んだ瞬間",
+    "reflectionDefaultTitle": "振り返り",
+    "nothingWrittenReflection": "この振り返りには何も書かれていません。"
+  },
+  "reflectionsPage": {
+    "writeReflection": "振り返りを書く",
+    "purpose": "今起きていることを理解するための、より長い文章のメモです。",
+    "heading": "マイリフレクション",
+    "reflectionCount": "{{count}}件の振り返りを書きました",
+    "reflectionCount_plural": "{{count}}件の振り返りを書きました",
+    "privacyDefaultTitle": "あなたの振り返りは、デフォルトで非公開です",
+    "privacyDefaultBody": "エントリーの鍵アイコンをタップすると、セラピストと共有できます。鍵がかかったままのエントリーは、あなただけのものです。",
+    "gotIt": "わかりました",
+    "searchPlaceholder": "振り返りを検索...",
+    "last7Days": "過去7日間",
+    "last30Days": "過去30日間",
+    "last90Days": "過去90日間",
+    "allTime": "すべての期間",
+    "noMatch": "その検索に一致するものはまだありません。",
+    "emptyHeading": "今日が伝えようとしていることを理解しましょう。",
+    "tryShorter": "もっと短い言葉や、別の感情の言葉で試してみてください。",
+    "emptyDescription": "振り返りとは、チェックインのあとに自分自身に向けて書く短いメモです — 気づいたこと、変わったこと。",
+    "writeFirstReflection": "最初の振り返りを書く",
+    "clearSearch": "検索をクリア",
+    "makePrivate": "非公開にする",
+    "shareWithTherapist": "セラピストと共有する",
+    "sharedTapToMakePrivate": "セラピストと共有中。タップして非公開にする",
+    "privateTapToShare": "非公開。タップしてセラピストと共有する",
+    "shared": "共有中",
+    "private": "非公開",
+    "couldNotUpdateSharing": "共有設定を更新できませんでした",
+    "sharedTitle": "セラピストと共有しました",
+    "madePrivateTitle": "非公開にしました",
+    "sharedDescription": "セラピストがこの振り返りを見られるようになりました。",
+    "madePrivateDescription": "この振り返りは再びあなただけの非公開になりました。"
+  },
+  "reflectPage": {
+    "backAriaLabel": "戻る",
+    "defaultQ1": "今日、心に残っていることは何ですか？",
+    "defaultQ2": "その中で、今一番強く感じている部分はどこですか？",
+    "placeholder1": "書きたいだけ、自由に書いてください…",
+    "placeholder2": "ゆっくり考えてください…",
+    "done": "完了",
+    "saveReflection": "振り返りを保存",
+    "savedTitle": "保存しました",
+    "savedDescription": "あなたの振り返りが履歴に保存されました。",
+    "couldNotSaveTitle": "保存できませんでした",
+    "couldNotSaveDescription": "もう一度お試しください。",
+    "defaultTitle": "振り返り"
+  },
+  "memoryPage": {
+    "heading": "あなたの<1>記憶</1>",
+    "backAriaLabel": "戻る",
+    "intro": "あなたが抱えてきたものの静かな記録です。繰り返し戻ってくるテーマ、書き留めたこと、この数週間の輪郭。",
+    "whereYouAre": "今のあなた",
+    "thingsCaptured": "記録したこと",
+    "captureEmpty": "ダッシュボードで「記録する」をタップしたものは、ここに表示されます。たくさん書く必要はありません。",
+    "empty": "（空）",
+    "deleteAriaLabel": "削除",
+    "couldNotDelete": "削除できませんでした",
+    "whatYoureHereFor": "ここに来た理由",
+    "update": "更新",
+    "recurringThemes": "繰り返し現れるテーマ",
+    "themesEmpty": "もう少しチェックインを重ねると、パターンが見え始めます。",
+    "thingsWritten": "書いてきたこと",
+    "writtenEmpty": "まだ何もありません。チェックインを重ねるにつれ、書いた振り返りがここに集まります。"
+  },
+  "insightsPage": {
+    "pageTitle": "あなたの気づき | Theralink",
+    "pageDescription": "Theralinkがあなたのチェックインから気づいたパターンです。",
+    "heading": "あなたの気づき",
+    "whatWeCanSee": "私たちに見えていること",
+    "intro": "ここにあるものはすべて、あなた自身のチェックインから得られています。推測することはなく、医学的な結論を出すこともありません — これはパターンであり、診断ではありません。",
+    "basedOn": "{{count}}件のチェックインに基づいています",
+    "basedOn_plural": "{{count}}件のチェックインに基づいています",
+    "howWeKnow": "どうやってわかるのか",
+    "notEnoughYet": "まだ十分な材料がありません",
+    "notEnoughDescription": "これまでのチェックインは{{count}}件です。あと数回で、見えてきたことをお伝えできるようになり、数週間後には本当のパターンが見えてきます。",
+    "notEnoughDescription_plural": "これまでのチェックインは{{count}}件です。あと数回で、見えてきたことをお伝えできるようになり、数週間後には本当のパターンが見えてきます。",
+    "checkInNow": "今すぐチェックインする",
+    "nothingNewTitle": "今回、新しくお伝えできることはありません",
+    "nothingNewDescription": "今回は特に目立った変化はありませんでした。それも良い結果です。私たちは、何かをでっち上げるより、何も言わないことを選びます。",
+    "earlyDays": "まだ始まったばかりです — これはパターンというより、単純な描写です。パターンは7回ほどのチェックインのあとから見え始めます。",
+    "seeChanges": "時間とともにどう変化しているかを見る"
+  },
+  "therapistSuggestionCard": {
+    "defaultTherapistName": "あなたのセラピスト",
+    "suggestedForYou": "があなたにこれを提案しました",
+    "open": "開く",
+    "markDone": "完了にする"
+  },
+  "pendingInvitationsCard": {
+    "title_one": "セラピストからの招待があります",
+    "title_other": "セラピストからの招待{{count}}件",
+    "subtitle": "内容を確認して、承諾または辞退してください。",
+    "defaultTherapistName": "あるセラピスト",
+    "invitedYouToConnect": "つながりをリクエストされました",
+    "expires": "{{time}}に期限切れ",
+    "review": "確認する"
+  },
+  "rateTherapistCard": {
+    "saveErrorTitle": "評価を保存できませんでした",
+    "saveErrorDescription": "もう一度お試しください。問題が続く場合はinfo@theralinkapp.meまでメールでご連絡ください。",
+    "ratingUpdated": "評価を更新しました",
+    "thankYou": "評価いただきありがとうございます",
+    "yourRating": "あなたの評価",
+    "rateName": "{{name}}を評価する",
+    "ratingAriaLabel": "5段階評価",
+    "star_one": "{{count}}つ星",
+    "star_other": "{{count}}つ星",
+    "commentPlaceholder": "他の方に伝えたいことがあれば（任意）",
+    "anonymousNote": "あなたの名前が評価と一緒に表示されることはありません。",
+    "saving": "保存しています…",
+    "updateRating": "評価を更新",
+    "submitRating": "評価を送信"
+  },
+  "therapistNudgeCard": {
+    "noteFrom": "{{name}}からのメッセージ",
+    "defaultTherapistName": "あなたのセラピスト",
+    "gotIt": "わかりました"
+  },
+  "betweenSessionGrid": {
+    "eyebrow": "日々のサポート",
+    "tiles": {
+      "check-in": {
+        "label": "チェックイン",
+        "description": "今の状態を記録する"
+      },
+      "check-in-history": {
+        "label": "チェックイン履歴",
+        "description": "過去のチェックインを振り返る"
+      },
+      "journal": {
+        "label": "ジャーナル",
+        "description": "今の気持ちを自由に書く"
+      },
+      "evening-ritual": {
+        "label": "一日を締めくくる",
+        "description": "2分間の夜の習慣"
+      },
+      "regulate": {
+        "label": "感情を整える",
+        "description": "呼吸法とグラウンディング"
+      },
+      "cold-reset": {
+        "label": "コールドリセット",
+        "description": "30秒の生理的リセット"
+      },
+      "thera": {
+        "label": "Theraとチャットする",
+        "description": "24時間対応のAIコンパニオン"
+      },
+      "toolkit": {
+        "label": "ツールキット",
+        "description": "エビデンスに基づいたエクササイズと対処スキル"
+      },
+      "find-therapist": {
+        "label": "セラピストを探す",
+        "description": "審査済みの専門家を探す"
+      },
+      "circles": {
+        "label": "サポートサークル",
+        "description": "同じような経験をしている人たちとつながる"
+      },
+      "library": {
+        "label": "ライブラリ",
+        "description": "いつでも読める記事と、じっくり取り組むプログラム。"
+      }
+    }
+  },
+  "carryingManagerDialog": {
+    "title": "あなたが抱えていること",
+    "description": "あなたが選んだこと、書いたことのすべてです。今日のステップはこのリストをもとに組み立てられています。",
+    "emptyState": "まだ何もありません。心にあることを追加してください。",
+    "removeLabel": "{{label}}を削除",
+    "addPlaceholder": "自分の言葉で追加する",
+    "addAriaLabel": "追加",
+    "update": "更新",
+    "saveErrorTitle": "保存できませんでした",
+    "saveErrorFallback": "もう一度お試しください。"
+  },
+  "connectionsCard": {
+    "waitingOn_one": "セラピストの返答待ちです",
+    "waitingOn_other": "セラピストの返答待ちです",
+    "requestsSent_one": "まだ返答のないリクエストを1件送信しています。",
+    "requestsSent_other": "まだ返答のないリクエストを{{count}}件送信しています。"
+  },
+  "day14RecheckModal": {
+    "eyebrow": "2週間が経ちました",
+    "title": "この2週間で、何が変わりましたか？",
+    "description": "あなたのフォーカスエリアは、Theralink全体で表示されるサポート内容を形づくります。30秒の見直しで、内容を最新の状態に保てます。",
+    "notNow": "今はしない",
+    "retune": "フォーカスを見直す"
+  },
+  "firstJourneyCard": {
+    "ariaLabel": "Theralinkへようこそ。あなたの最初の一歩",
+    "eyebrow": "Theralinkへようこそ",
+    "titlePrefix": "あなたの最初の",
+    "titleEmphasis": "一歩",
+    "dismiss": "閉じる",
+    "intro": "ここはあなただけの、プライベートなサポート空間です。最近あなたが抱えていることを理解し、あなたに合わせた体験を用意しましょう。",
+    "continueWithLabel": "続ける：{{label}}",
+    "continueJourney": "続きに進む",
+    "hideSteps": "ステップを隠す",
+    "showSteps": "ステップを表示"
+  },
+  "heroGreeting": {
+    "focusSublines": {
+      "grieving_someone": "今日はゆっくりでいいですよ。",
+      "pregnancy_loss": "今日はゆっくりでいいですよ。",
+      "parent_ageing_or_dying": "今日はゆっくりでいいですよ。",
+      "burnt_out": "今日は、たくさんやらなくても大丈夫です。",
+      "everything_heavier": "今日がどんな一日でも、ここにいてくれるだけで十分です。",
+      "anger_dont_know": "今日がどんな一日でも、無理をする必要はありません。",
+      "mind_wont_switch_off": "ここでは、ゆっくり過ごせます。",
+      "not_feeling_like_myself": "今日がどんな日でも、ここにいて大丈夫です。",
+      "sleep_stopped_working": "やさしく過ごしてください。休むことも意味があります。",
+      "caring_for_someone": "今日は、静かな5分だけでも十分です。",
+      "new_baby": "今日は、静かな5分だけでも十分です。",
+      "breakup_or_divorce": "今日はゆっくりでいいですよ。",
+      "toxic_workplace": "仕事がどんな一日でも、ここでは手放して大丈夫です。",
+      "childhood_still_affects": "無理をせず、ゆっくり向き合って大丈夫です。",
+      "specific_event_unhealed": "無理をせず、ゆっくり向き合って大丈夫です。"
+    },
+    "noCheckInsYet": "今日がどんな日でも、あなたに寄り添います。",
+    "fewDaysSince": "数日ぶりですね。焦らなくて大丈夫です。ここに来てくれて嬉しいです。",
+    "moodLow": "今日は重く感じているようですね。自分にやさしくしてください。",
+    "moodMidLow": "少し不安定な一日ですね。小さなことから始めましょう。",
+    "moodMid": "落ち着いた一日ですね。",
+    "moodHigh": "少し軽やかな一日ですね。大切にしたいですね。",
+    "goodMorning": "おはようございます",
+    "goodAfternoon": "こんにちは",
+    "goodEvening": "こんばんは",
+    "srDashboard": "あなたのウェルネスダッシュボード。",
+    "checkedInPrefix": "チェックインした回数：",
+    "timeUnit_one": "回",
+    "timeUnit_other": "回",
+    "thisWeek": "今週",
+    "dayLabels": [
+      "月",
+      "火",
+      "水",
+      "木",
+      "金",
+      "土",
+      "日"
+    ]
+  },
+  "pushPermissionPrompt": {
+    "dismissAriaLabel": "リマインドの提案を閉じる",
+    "enabledToastTitle": "リマインドをオンにしました",
+    "enabledToastDescription": "1日1回、やさしいリマインドをお届けします。時間は設定で変更できます。",
+    "title": "毎日リマインドしましょうか？",
+    "description": "定期的にチェックインしていますね。1日1回、静かなリマインドをお送りできます — お願いしない限り、それ以外は送りません。",
+    "turnOn": "リマインドをオンにする",
+    "notNow": "今はしない"
+  },
+  "quickCheckInCard": {
+    "eyebrow": "クイックチェックイン",
+    "faces": {
+      "rough": "つらい",
+      "low": "低調",
+      "okay": "まあまあ",
+      "good": "良い",
+      "great": "とても良い"
+    },
+    "topics": {
+      "work": "仕事",
+      "sleep": "睡眠",
+      "people": "人間関係",
+      "money": "お金",
+      "health": "健康",
+      "nothingSpecific": "特にありません"
+    },
+    "moodPrompt": "今、どんな気持ちですか？",
+    "mindPrompt": "何が心にありますか？",
+    "chooseAtLeastOne": "少なくとも1つ選んでください",
+    "removeTopic": "{{tag}}を削除",
+    "addYourOwn": "自由に追加",
+    "addYourOwnTopicAriaLabel": "自分のトピックを追加",
+    "sleepQuestion": "睡眠はどうでしたか？",
+    "sleepHint": "高いほど良い睡眠です",
+    "sleepOptions": [
+      "とても悪い",
+      "悪い",
+      "まあまあ",
+      "良い",
+      "とても良い"
+    ],
+    "energyQuestion": "今のエネルギー",
+    "energyHint": "高いほどエネルギーがあります",
+    "energyOptions": [
+      "空っぽ",
+      "低い",
+      "安定",
+      "高い",
+      "満ちている"
+    ],
+    "saving": "保存しています…",
+    "logIt": "記録する",
+    "exploreFurther": "もう少し詳しく振り返ってみますか？",
+    "exploreFurtherBody": "フルチェックインではより詳しい情報を記録でき、進捗をより明確に把握できます。",
+    "startFullCheckIn": "フルチェックインを始める",
+    "loggedToast": "記録しました。チェックインありがとうございます。",
+    "sessionExpiredToast": "セッションの更新が必要です。もう一度サインインしてください。",
+    "saveFailedToast": "保存できませんでした。入力内容は残っていますので、もう一度お試しください。"
+  },
+  "savedWorkCard": {
+    "title": "あなたの保存済みの取り組み",
+    "itemsWaiting_one": "{{count}}件が残っています",
+    "itemsWaiting_other": "{{count}}件が残っています",
+    "done": "完了",
+    "removeAriaLabel": "保存済みの取り組みから{{label}}を削除",
+    "removeTitle": "保存済みの取り組みから削除",
+    "seeAll": "すべて見る"
+  },
+  "sectionHeader": {
+    "showLess": "表示を減らす",
+    "all": "すべて"
+  },
+  "theraProactiveNudge": {
+    "eyebrow": "Theraより",
+    "dismissAriaLabel": "今はしない"
+  },
+  "theraPulseCard": {
+    "label": "Thera パルス",
+    "dismissAriaLabel": "パルスを閉じる",
+    "scaleLow": "低い",
+    "scaleHigh": "高い",
+    "somethingElse": "他のこと",
+    "customPlaceholder": "自分の言葉で伝えてください…",
+    "send": "送信",
+    "thinking": "一緒に考えています…",
+    "notNow": "今はしない",
+    "talkToThera": "Theraと話す",
+    "talkToTheraCopy": "これについて話してみますか？",
+    "thanksToastTitle": "ありがとうございます — 記録しました。",
+    "thanksToastDescription": "これは今日の状況に反映されます。"
+  },
+  "theralinkNoticeCard": {
+    "ariaLabel": "Theralinkからの気づき",
+    "noticedSomething": "気づいたことがあります",
+    "meanings": {
+      "sittingWith": "そのような変化は、少し立ち止まって考える価値があるかもしれません。",
+      "compoundQuietly": "このような習慣は、静かに積み重なっていく傾向があります。",
+      "worthNoticing": "これは気づいておく価値があります。"
+    },
+    "fallbackCta": {
+      "exploreWithThera": "Theraと一緒に見てみる",
+      "openMoment": "この瞬間を開く",
+      "reflectOnThis": "これについて振り返る",
+      "writeAboutThis": "これについて書く"
+    },
+    "notNow": "今はしない"
+  },
+  "checkinCard": {
+    "eveningRitual": "夜の習慣",
+    "journal": "ジャーナル",
+    "checkIn": "チェックイン",
+    "howAreYouDoing": "調子はどうですか？",
+    "inOneSentence": "一言で言うと",
+    "nothingWrittenDown": "この回には何も書かれていません。",
+    "moreAnswers_one": "他{{count}}件の回答",
+    "moreAnswers_other": "他{{count}}件の回答",
+    "stepsGiven": "提案されたステップ"
+  },
+  "journalCard": {
+    "guidedJournal": "ガイド付きジャーナル",
+    "reflect": "振り返り",
+    "journal": "ジャーナル",
+    "untitledEntry": "無題のエントリー",
+    "wordCount_one": "{{count}}語",
+    "wordCount_other": "{{count}}語"
+  },
+  "entryDetailDialog": {
+    "logged": "記録済み",
+    "joyful": "喜び",
+    "calm": "穏やか",
+    "hopeful": "希望を感じる",
+    "steady": "安定",
+    "neutral": "普通",
+    "frustrated": "苛立ち",
+    "overwhelmed": "圧倒されている",
+    "low": "低調",
+    "heavy": "重い",
+    "bodyZones": {
+      "head": "頭",
+      "throatChest": "喉・胸",
+      "stomach": "お腹",
+      "shoulders": "肩・背中上部",
+      "hands": "手",
+      "legs": "脚・足"
+    },
+    "entryDeletedTitle": "エントリーを削除しました",
+    "entryDeletedDesc": "このエントリーは削除されました。",
+    "couldNotDeleteTitle": "削除できませんでした",
+    "tryAgain": "もう一度お試しください。",
+    "mood": "気分",
+    "stress": "ストレス",
+    "whatsGoingOn": "起きていること",
+    "body": "体",
+    "voiceRecordingUsed": "音声入力を使用しました",
+    "input": "入力方法",
+    "time": "時間",
+    "themes": "テーマ",
+    "whatWasOnYourMind": "心にあったこと",
+    "yourSentence": "あなたの言葉",
+    "yourNote": "あなたのメモ",
+    "noNote": "このエントリーにはメモがありません。",
+    "deleteEntry": "エントリーを削除",
+    "deleteThisEntry": "このエントリーを削除しますか？",
+    "deleteConfirmBody": "これにより、チェックインと振り返りの文章が完全に削除されます。この操作は取り消せません。",
+    "cancel": "キャンセル",
+    "deleting": "削除しています…",
+    "delete": "削除",
+    "moodOutOf10": "{{value}}/10",
+    "noWrittenReflection": "このエントリーに書かれた振り返りはありません。",
+    "sharedWithTherapist": "セラピストと共有中。タップして非公開にする",
+    "privateShareToggle": "非公開。タップしてセラピストと共有する"
+  },
+  "memoryJournalPrompts": {
+    "theraSuggests": "Theraからの提案",
+    "timePrompts": {
+      "morning1": "今日をどんな一日にしたいですか？",
+      "morning2": "今日を少し楽にしてくれる、たった1つのことは何ですか？",
+      "midday1": "ここまでの一日は、どんな感じでしたか？",
+      "midday2": "今日、一番エネルギーを使ったことは何ですか？",
+      "evening1": "今日からまだ抱えたままのことは何ですか？",
+      "evening2": "今日、思っていたよりうまくいったことは何ですか？",
+      "lateNight1": "今、何があなたの頭を占めていますか？",
+      "lateNight2": "明日まで待てることは何ですか？"
+    },
+    "focusPrompts": {
+      "anxiety": "その心配の奥にある、本当の心配は何ですか？",
+      "burnout": "今日、あなたのエネルギーは実際どこに使われましたか？",
+      "sleep": "心の中にあることを、すべて書き出してみてください。",
+      "mood": "今日、少しでも軽く感じられたことは何ですか？",
+      "relationships": "誰のことが心にありますか？それはなぜですか？",
+      "work": "今、仕事のどの部分が一番あなたを消耗させていますか？",
+      "confidence": "今日対応できたことで、1年前のあなたにはできなかったことは何ですか？",
+      "grief": "今日、その人について覚えておきたいことは何ですか？"
+    },
+    "factPrompts": {
+      "person": "{{subject}}について、最近どうですか？",
+      "event": "{{subject}}を振り返って。心に残っていることは何ですか？",
+      "worry": "{{subject}}は今日もまだ心にありますか？",
+      "win": "{{subject}}は大切な出来事でした。そこから何を学びましたか？",
+      "trigger": "{{subject}}は以前にも出てきましたね。今日はどう感じましたか？",
+      "routine": "最近、{{subject}}はどんな感じですか？",
+      "value": "今週、{{subject}}はどんなときに現れましたか？",
+      "default": "{{subject}}について、何か新しいことはありますか？"
+    }
+  },
+  "theraWritingSuggestion": {
+    "theraSuggests": "Theraからの提案",
+    "readingWhatYouWrote": "書いた内容を読んでいます…",
+    "openingQuestion": "今日、心にあることは何ですか？"
+  },
+  "focusStepsPage": {
+    "back": "戻る",
+    "title": "今日のステップ",
+    "subtitle": "今日の予定すべてを、それぞれの目的ごとにまとめています。",
+    "whatYouToldUs": "教えていただいたこと",
+    "changeFocusAreas": "フォーカスエリアを変更",
+    "loading": "あなたのステップを読み込んでいます…",
+    "noSteps": "今日のステップはまだありません。",
+    "done": "完了",
+    "open": "開く",
+    "completed": "完了しました",
+    "steadySteps": "安定したステップ"
+  },
+  "activityPage": {
+    "title": "アクティビティと連続記録",
+    "back": "戻る",
+    "dayStreak": "日連続",
+    "milestone": "{{milestone}}のマイルストーン",
+    "filters": {
+      "all": "すべて",
+      "checkIn": "チェックイン",
+      "reflection": "振り返り",
+      "skill": "スキル",
+      "spiral": "スパイラル",
+      "module": "モジュール",
+      "thoughtChallenge": "思考チャレンジ"
+    },
+    "dateRanges": {
+      "7d": "7日間",
+      "30d": "30日間",
+      "90d": "90日間",
+      "all": "すべて"
+    },
+    "noActivities": "この期間のアクティビティは見つかりませんでした。",
+    "moodStress": "気分 {{mood}}/10",
+    "stressLabel": "ストレス {{stress}}/10",
+    "stabilised": "✅ 安定しました",
+    "inProgress": "🔄 進行中"
+  },
+  "growthPage": {
+    "title": "あなたの様子を、より明確に見る",
+    "eyebrow": "あなたの心の健康",
+    "intro": "あなたが保存したこと、試したこと、役に立ったと伝えたことから作られています。他の誰かと比較されることは決してありません。",
+    "ranges": {
+      "7d": "7日間",
+      "30d": "30日間",
+      "90d": "90日間",
+      "1y": "1年間"
+    },
+    "rhythmLabels": {
+      "steady": "良い日",
+      "mixed": "複雑な日",
+      "hard": "つらい日",
+      "activity": "保存したアクティビティ",
+      "empty": "何も保存されていません"
+    },
+    "rhythmAriaLabel": "{{start}}から今日までの、あなたの保存されたウェルビーイングのリズム",
+    "legend": {
+      "goodDay": "良い日",
+      "mixedDay": "複雑な日",
+      "hardDay": "つらい日",
+      "savedNoMood": "保存済み、気分の記録なし",
+      "worthNoticing": "気づいておく価値がある",
+      "recurring": "繰り返し",
+      "earlyWatching": "まだ様子見の段階"
+    },
+    "lastPeriod": "過去{{range}}",
+    "savedEntries": "この期間に{{count}}件のエントリーが保存されました",
+    "savedEntry": "この期間に{{count}}件のエントリーが保存されました",
+    "mentionedOn": "言及された日",
+    "timesCount": "{{count}}回",
+    "sections": {
+      "changesTitle": "変化していること",
+      "changesSubtitle": "この期間は、あなた自身の前回の期間とだけ比較されています。",
+      "patternsTitle": "パターン",
+      "patternsSubtitle": "チェックインのたびに繰り返し現れること — つらい日の直前によく起きることも含みます。",
+      "helpsTitle": "役に立っていること",
+      "helpsSubtitle": "あなた自身のフィードバックに裏付けられたものだけです — 一般的な提案は表示されません。"
+    },
+    "changeStatus": {
+      "flat": "安定しています",
+      "good": "少しずつ良い方向へ",
+      "worth": "気づいておく価値があります"
+    },
+    "learning": {
+      "changes": "気分、睡眠、ストレス、エネルギーのチェックインをもう少し重ねると、ここに変化が見えるようになります。",
+      "patterns": "同じことが2回以上現れると、繰り返しのテーマとして表示されます。",
+      "helps": "行動を完了し、どう感じたか教えてください。あなたのフィードバックに裏付けられたときだけ、Theralinkは「役に立った」と表示します。"
+    },
+    "doItNow": "今すぐ行う"
+  },
+  "historyPage": {
+    "eyebrow": "履歴",
+    "title": "あなたが気づいたことの、静かな記録。",
+    "back": "戻る",
+    "filterAria": "エントリーを絞り込む",
+    "filters": {
+      "all": "すべて",
+      "checkins": "チェックイン",
+      "journal": "ジャーナル",
+      "ritual": "夜の習慣"
+    },
+    "gathering": "チェックインを集めています…",
+    "emptyState": "あなたの物語は、たった1回のチェックインから始まります。準備ができたら、少し時間をとってみてください。",
+    "loadingMore": "読み込んでいます…",
+    "viewAllEntries": "すべてのエントリーを見る",
+    "today": "今日",
+    "yesterday": "昨日"
+  },
+  "insightReflectionPage": {
+    "defaultTitle": "振り返り",
+    "defaultWhy": "この振り返りは、Theralinkの気づきから開かれました。",
+    "defaultQuestions": [
+      "これを読んで、どんな気持ちが浮かびますか？",
+      "このパターンに最初に気づいたのはいつでしたか？",
+      "次に試してみたら助けになりそうなことは何ですか？"
+    ],
+    "emotional": {
+      "title": "これが重くのしかかっていること",
+      "why": "Theralinkは、最近のチェックインでこのテーマが繰り返し現れていることに気づきました。少し立ち止まることで、その奥にあるものに名前をつける助けになります。",
+      "q1": "「{{body}}」を読んで、体は最初にどう反応しますか？",
+      "q2": "最近の日常生活の中で、これを育てているものは何でしたか？",
+      "q3": "親しい友人から同じことを打ち明けられたら、どんな言葉をかけてあげたいですか？"
+    },
+    "moment": {
+      "title": "この瞬間とともにいる",
+      "why": "これは、最近あなたが経験した瞬間から生まれました。振り返ることで、一瞬の感情を気づきに変えることができます。",
+      "q1": "この感情が最も強かったとき、周りでは何が起きていましたか？",
+      "q2": "少しでも助けになったことは何をしましたか？",
+      "q3": "次に同じことが起きたとき、何か違うやり方を試してみるとしたら？"
+    },
+    "positive": {
+      "title": "うまくいっていることに気づく",
+      "why": "Theralinkは、あなたのエントリーに実際の変化を見つけました。前向きな変化に名前をつけることで、それを保ちやすくなります。",
+      "q1": "「{{body}}」— これにはどんなことが影響していると思いますか？",
+      "q2": "最近、生活リズム、睡眠、人間関係で何か変わったことはありますか？",
+      "q3": "これからも大切にしたい、小さなことは何ですか？"
+    },
+    "consistency": {
+      "title": "あなたのリズム",
+      "why": "あなたは以前より一貫してここに来てくれています。そのような静かな安定は、記しておく価値があります。",
+      "q1": "今週、チェックインをしやすくしてくれたものは何ですか？",
+      "q2": "定期的に行っているときと、飛ばしてしまったときとで、体の感覚はどう違いますか？",
+      "q3": "来週も続けやすくするには、何があるといいでしょうか？"
+    },
+    "journaling": {
+      "title": "次に何が来るか",
+      "why": "Theralinkは、言葉にする価値のあることに気づきました。短くても書いてみることで、その変化を定着させる助けになります。",
+      "q1": "「{{body}}」— 今、それが本当だと感じるのはなぜですか？",
+      "q2": "それについて、自分にどんなことを言い聞かせてきましたか？",
+      "q3": "未来のあなたに読んでほしい、正直な一文は何ですか？"
+    },
+    "back": "戻る",
+    "noticedLabel": "気づいたことがあります",
+    "defaultObservation": "この振り返りは、最近のTheralinkの気づきと向き合う手助けをするためのものです。",
+    "whyThisWasNoticed": "なぜこれに気づいたか。",
+    "answerPlaceholder": "ゆっくり考えてください…",
+    "notNow": "今はしない",
+    "saving": "保存しています",
+    "saveReflection": "振り返りを保存",
+    "couldNotSave": "保存できませんでした",
+    "pleaseTryAgain": "もう一度お試しください。",
+    "success": {
+      "title": "振り返りを保存しました",
+      "timeline": "<strong>セッション間タイムライン</strong>に追加されました。",
+      "thera": "Theraはこれを使って、あなたのパターンをより深く理解します。",
+      "progress": "<strong>マイ進捗</strong>とリフレクション履歴に表示されます。",
+      "therapist": "セラピストが週次サマリーでこれを確認します。",
+      "viewTimeline": "タイムラインを見る",
+      "continueHome": "ホームに進む"
+    }
+  },
+  "eveningRitualPage": {
+    "steps": {
+      "arrived": {
+        "eyebrow": "ステップ1/3・約1分",
+        "title": "今日、心に残ったことは？",
+        "helper": "今日から持ち越している、小さなことでも大きなことでも、1つだけ。",
+        "placeholder": "疲れた会議。必要だった笑い。友人が言ってくれたこと…"
+      },
+      "soft": {
+        "eyebrow": "ステップ2/3",
+        "title": "今夜、自分に少しやさしくできることは？",
+        "helper": "解決策ではなく、小さなやさしさです。",
+        "placeholder": "皿洗いを後回しにする。スマホを別の部屋に置く。早めに寝る。"
+      },
+      "tomorrow": {
+        "eyebrow": "ステップ3/3",
+        "title": "明日、一番小さな次のステップは？",
+        "helper": "一言で。リスト全部じゃなくて大丈夫です。",
+        "placeholder": "あのメールに返信する。コーヒーの前に水を飲む。"
+      }
+    },
+    "labels": {
+      "arrived": "心に残ったこと",
+      "soft": "自分にやさしく",
+      "tomorrow": "明日"
+    },
+    "saveFailed": "今夜の振り返りを保存できませんでした",
+    "saved": "履歴に保存しました",
+    "back": "戻る",
+    "skip": "スキップ",
+    "closing": "締めくくっています…",
+    "closeTheDay": "一日を締めくくる",
+    "next": "次へ",
+    "doneTitle": "今夜はこれで十分です。",
+    "doneBody": "一日を締めくくりました。できるときに眠ってください。"
+  },
+  "focusAreasPage": {
+    "back": "戻る",
+    "title": "フォーカスエリア",
+    "subtitle": "これは診断ではありません。Theralinkがあなたの出発点を知るためのものです。いつでも変更できます。",
+    "loading": "読み込んでいます…",
+    "somethingElse": "その他",
+    "customPlaceholder": "自由に入力…",
+    "add": "追加",
+    "remove": "削除",
+    "notRightNow": "今は答えたくありません",
+    "done": "完了",
+    "selectedCount": "{{count}}件選択中",
+    "saving": "保存しています…",
+    "savedAutomatically": "自動的に保存されました",
+    "saveFailed": "保存できませんでした",
+    "saveSuccessTitle": "保存しました",
+    "saveSuccessDesc": "Theralinkはこれを使って、表示内容を調整します。"
+  },
+  "dashboardPage": {
+    "spiraling": "感情の渦にのまれていますか？",
+    "dailyReflection": "デイリーリフレクション",
+    "rightNow": "今すぐ",
+    "rightNowSubtitle": "ただタップするだけで大丈夫です。"
+  },
+  "supportPage": {
+    "meta": {
+      "title": "サポート | Theralink",
+      "description": "今のあなたに合ったサポートです — 自分でできること、専門的なサポート、必要なときの緊急ヘルプまで。"
+    },
+    "heading": "サポート",
+    "routes": {
+      "ground": {
+        "title": "今すぐ心を落ち着ける",
+        "body": "すべてが手に負えないと感じるときのための、短いガイド付きリセットです。",
+        "reason": "強いストレスを感じる瞬間に"
+      },
+      "journal": {
+        "title": "書き出してみる",
+        "body": "今起きていることを、非公開で言葉にします。始めるためのお題も用意しています。",
+        "reason": "考えがぐるぐる巡るときに役立ちます",
+        "reasonSteady": "うまくいっていることに気づき、それを繰り返せるようにします"
+      },
+      "thera": {
+        "title": "Theraと話して整理する",
+        "body": "あなたが取り組んできたことを覚えている、非公開の会話です。",
+        "reason": "声に出して考えたいときに"
+      },
+      "tools": {
+        "title": "実践的なツール",
+        "body": "グラウンディング、呼吸法、思考チャレンジなど — 合うものを選んでください。",
+        "reason": "いつでも使えるスキルです"
+      },
+      "tracks": {
+        "title": "ガイド付きトラック",
+        "body": "数週間かけて、1つずつスキルを身につけていく短いレッスンです。",
+        "reason": "着実で長期的な変化のために",
+        "reasonSteady": "余裕があるうちにスキルを身につける良い機会です"
+      },
+      "checkin": {
+        "title": "チェックインする",
+        "body": "今日がどんな一日だったか、2分で記録してください。サポートの内容が調整されます。",
+        "reason": "すべてのチェックインから私たちは学びます",
+        "reasonSteady": "調子の良いときも、状況を正確に保てます"
+      },
+      "focus": {
+        "title": "今日のフォーカス",
+        "body": "あなたが教えてくれたことをもとに、今日のために選ばれた小さなステップです。",
+        "reason": "最近のチェックインをもとに作られています",
+        "reasonMixed": "あなたの{{area}}へのフォーカスに合わせて選ばれています"
+      }
+    },
+    "band": {
+      "struggling": {
+        "eyebrow": "今",
+        "title": "今日は、まず落ち着くことから",
+        "intro": "最近のチェックインがつらいものだったので、まずは何よりも体を落ち着けることから始めます。"
+      },
+      "mixed": {
+        "eyebrow": "今",
+        "title": "つらい部分を少し楽にする",
+        "intro": "うまくいっている部分と、そうでない部分があります。これらは、あなたのスコアを下げている部分に働きかけます。"
+      },
+      "steady": {
+        "eyebrow": "今",
+        "title": "今の状態を保つ",
+        "intro": "比較的安定しているようです。これらは、その状態を保ち、さらに一歩進む助けになります。"
+      },
+      "unknown": {
+        "eyebrow": "今",
+        "title": "自分でできること",
+        "intro": "いくつかチェックインを重ねると、Theralinkがあなたに合わせて内容を調整できるようになります。"
+      }
+    },
+    "urgentBanner": {
+      "title": "今週は、つらい状況が続いているようです",
+      "body": "最近のチェックインが一貫して低い状態です。これをひとりで抱える必要はありません — 緊急サポートは一日中いつでも利用できます。",
+      "cta": "今すぐ緊急ヘルプを受ける"
+    },
+    "professional": {
+      "eyebrow": "誰かと一緒に",
+      "title": "専門家と一緒に取り組む",
+      "yourTherapist": {
+        "title": "あなたのセラピスト",
+        "body": "メッセージを送る、最近の様子を共有する、次の予定を確認するなど。",
+        "cta": "あなたのセラピストへ"
+      },
+      "findTherapist": {
+        "title": "セラピストを探す",
+        "body": "Theralinkで認証済みのセラピストを探すか、英国の専門家登録簿で検索してください。セラピーは任意です — どちらの場合もTheralinkはご利用いただけます。",
+        "browseCta": "セラピストを探す",
+        "otherCta": "他のサポートの探し方"
+      }
+    },
+    "urgentSection": {
+      "eyebrow": "緊急の場合",
+      "title": "緊急のサポートが必要な場合",
+      "body": "Theralinkは緊急対応サービスではありません。危機的な状況にある、自傷について考えている、または誰かが差し迫った危険にある場合は、今すぐ利用できる支援があります。",
+      "cta": "緊急サポートの選択肢を見る"
+    }
+  },
+  "savedWork": {
+    "meta": {
+      "title": "あなたの保存済みの取り組み | TheraLink",
+      "description": "始めたことをいつでも再開できます：ツール、トラック、ジャーナルの下書きなど、すべて1か所に。"
+    },
+    "backToDashboard": "ダッシュボードに戻る",
+    "heading": "あなたの保存済みの取り組み",
+    "subtitle": "始めて、また戻ってこられるものです。完了した項目はこのリストから外れます。",
+    "loading": "読み込んでいます…",
+    "emptyState": "今、待っているものはありません。始めて完了していないものがあれば、ここに表示されます。",
+    "done": "完了",
+    "removeAriaLabel": "保存済みの取り組みから{{label}}を削除",
+    "removeTitle": "保存済みの取り組みから削除"
+  },
+  "timeline": {
+    "kindLabels": {
+      "check_in": "チェックイン",
+      "reflection": "振り返り",
+      "tool": "ツール",
+      "moment": "瞬間",
+      "chat": "Thera",
+      "milestone": "マイルストーン"
+    },
+    "filters": {
+      "all": "すべて",
+      "check_in": "チェックイン",
+      "reflection": "振り返り",
+      "tool": "ツール",
+      "moment": "瞬間",
+      "chat": "Thera",
+      "milestone": "マイルストーン",
+      "positive": "良い日",
+      "negative": "つらい日"
+    },
+    "moodWord": {
+      "default": "チェックイン",
+      "light": "軽やか",
+      "steady": "安定",
+      "tender": "繊細",
+      "heavy": "重い"
+    },
+    "today": "今日",
+    "yesterday": "昨日",
+    "moodMeta": "気分 {{value}}/10",
+    "stressMeta": "ストレス {{value}}/10",
+    "reflectionFallback": "振り返り",
+    "fromInsight": "「{{name}}」の気づきから",
+    "toolUsedFallback": "使用したツール",
+    "toolCompleted": "完了しました",
+    "momentFallback": "瞬間",
+    "talkedWithThera": "Theraと話しました",
+    "backAriaLabel": "戻る",
+    "heading": "セッション間タイムライン",
+    "subtitle": "セッションとセッションの間に起きたことすべて — チェックイン、振り返り、ツール、瞬間、Theraとの会話 — を1つの物語として。",
+    "emptyState": {
+      "body": "まだタイムラインには何もありません。チェックイン、振り返り、ツールの利用など、あなたの行動はすべてここに残ります。",
+      "cta": "チェックインから始める"
+    },
+    "noFilterResults": "このフィルターに一致するものはまだありません。"
+  },
+  "reflectPromptSuggestions": {
+    "theraSuggests": "Theraからの提案",
+    "hide": "隠す",
+    "dismissAria": "提案を閉じる",
+    "themePrompt": "最近、{{theme}}のことをよく考えているようですね。その奥にあるものは何でしょうか？",
+    "factPrompt": "今日、{{subject}}について心に浮かんでいることは何ですか？"
   }
 }
