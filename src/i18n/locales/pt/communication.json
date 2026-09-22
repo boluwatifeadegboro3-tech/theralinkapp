@@ -7,7 +7,12 @@
     "dateYesterday": "Ontem",
     "noMessagesYet": "Ainda sem mensagens.",
     "safeguardingFlag": "Sinalização de proteção",
+    "crisisWarningWithCall": "O Theralink não é para apoio urgente. Se você está em crise, contate <call>{{lineName}} {{lineNumber}}</call> ou <emergency>{{emergencyNumber}}</emergency>. Seu terapeuta pode não ver sua mensagem até a próxima sessão.",
+    "crisisWarningNoCall": "O Theralink não é para apoio urgente. Se você está em crise, contate <emergency>{{emergencyNumber}}</emergency>. Seu terapeuta pode não ver sua mensagem até a próxima sessão.",
+    "crisisWarningNoCountry": "O Theralink não é para apoio urgente. Se você está em crise, veja o <helpLink>apoio de crise do seu país</helpLink>. Seu terapeuta pode não ver sua mensagem até a próxima sessão.",
     "messagingPaused": "Mensagens pausadas",
+    "messagingPausedBodyWithNumber": "A conta do seu terapeuta está em espera. O histórico de conversas existente ainda está visível. Para apoio urgente, veja <helpLink>Obter ajuda</helpLink> ou ligue para <emergency>{{emergencyNumber}}</emergency>.",
+    "messagingPausedBodyNoNumber": "A conta do seu terapeuta está em espera. O histórico de conversas existente ainda está visível. Para apoio urgente, veja <helpLink>Obter ajuda</helpLink>.",
     "messagePlaceholder": "Digite uma mensagem...",
     "sendMessageAria": "Enviar mensagem",
     "willSeeThisNote": "Seu terapeuta verá isso na próxima vez que abrir o Theralink, geralmente antes da sua próxima sessão.",
@@ -16,12 +21,7 @@
     "textNumber": "Envie mensagem de texto para {{number}}",
     "chooseCountryPrompt": "Escolha seu país na página de suporte para ver linhas de crise verificadas onde você está.",
     "moreSupportOptions": "Mais opções de apoio",
-    "close": "Fechar",
-    "crisisWarningWithCall": "O Theralink não é para apoio urgente. Se você está em crise, contate <call>{{lineName}} {{lineNumber}}</call> ou <emergency>{{emergencyNumber}}</emergency>. Seu terapeuta pode não ver sua mensagem até a próxima sessão.",
-    "crisisWarningNoCall": "O Theralink não é para apoio urgente. Se você está em crise, contate <emergency>{{emergencyNumber}}</emergency>. Seu terapeuta pode não ver sua mensagem até a próxima sessão.",
-    "crisisWarningNoCountry": "O Theralink não é para apoio urgente. Se você está em crise, veja o <helpLink>apoio de crise do seu país</helpLink>. Seu terapeuta pode não ver sua mensagem até a próxima sessão.",
-    "messagingPausedBodyWithNumber": "A conta do seu terapeuta está em espera. O histórico de conversas existente ainda está visível. Para apoio urgente, veja <helpLink>Obter ajuda</helpLink> ou ligue para <emergency>{{emergencyNumber}}</emergency>.",
-    "messagingPausedBodyNoNumber": "A conta do seu terapeuta está em espera. O histórico de conversas existente ainda está visível. Para apoio urgente, veja <helpLink>Obter ajuda</helpLink>."
+    "close": "Fechar"
   },
   "videoSessionCard": {
     "cancelled": "Cancelada",
@@ -40,5 +40,8 @@
     "cancelSessionDescription": "Tem certeza de que deseja cancelar esta sessão de vídeo? Esta ação não pode ser desfeita.",
     "keepSession": "Manter sessão",
     "cancelSession": "Cancelar sessão"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Assistente Thera"
   }
 }
