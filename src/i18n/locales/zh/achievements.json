@@ -10,7 +10,8 @@
     "congratulations": "恭喜！",
     "youEarned": "您已获得",
     "badge": "徽章",
-    "continue": "继续"
+    "continue": "继续",
+    "awesome": "太棒了！"
   },
   "categories": {
     "checkins": "签到",
@@ -45,5 +46,11 @@
     "first_circle": "加入您的第一个同伴圈子",
     "skill_master": "练习 10 种不同的技能",
     "first_skill": "练习您的第一个技能"
+  },
+  "list": {
+    "loading": "正在加载成就...",
+    "countLabel": "（{{unlocked}}/{{total}}）",
+    "noneUnlocked": "尚未解锁任何成就。",
+    "keepGoing": "继续努力，解锁你的第一个徽章！"
   }
 }

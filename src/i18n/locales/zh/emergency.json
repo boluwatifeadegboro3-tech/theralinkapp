@@ -102,5 +102,123 @@
   "tagExit.describeTrigger": "Or describe what triggered this...",
   "tagExit.continue": "Continue",
   "spiralChat.okayForNow": "I'm okay for now",
-  "spiralChat.shareMind": "Share what's on your mind..."
+  "spiralChat.shareMind": "Share what's on your mind...",
+  "crisisEscalation": {
+    "notAlone": "你并不孤单",
+    "message": "你的感受很重要。请立即和能够帮助你的人谈谈。",
+    "viewAllResources": "查看全部危机资源",
+    "continueWithTools": "继续使用支持工具",
+    "resources": {
+      "samaritans": {
+        "name": "撒玛利亚会（Samaritans）",
+        "description": "免费、全天候、保密",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "危机短信热线",
+        "description": "全天候短信支持",
+        "display": "发送 SHOUT 至 85258"
+      },
+      "emergencyServices": {
+        "name": "紧急服务",
+        "description": "即时危险",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "正在分析您的情况...",
+    "hereIsWhatISee": "以下是我看到的情况",
+    "talkToThera": "与 Thera 谈谈这件事",
+    "continue": "继续",
+    "fallbackAnalysis": "我能看出您正经历一些困难。现在可能有帮助的方法：\n\n1. **让自己扎根**。双脚平放在地上，缓慢深呼吸三次\n2. **说出你的感受**。大声说出来：“我现在感觉……”\n3. **做一个小行动**。喝口水、到外面走走，或给你信任的人发条消息\n\n您不需要现在就把一切都想清楚。"
+  },
+  "followUpScheduler": {
+    "checkInLater": "稍后再来看看吗？",
+    "description": "我们可以在 2 小时后温柔地提醒您，看看您感觉如何。",
+    "yesRemindMe": "好的，提醒我",
+    "scheduling": "正在安排...",
+    "skip": "跳过",
+    "confirmed": "我们将在 2 小时后与您确认"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "这是一次情绪螺旋。",
+    "youAreHere": "你在这里。"
+  },
+  "reflectionCapture": {
+    "quickReflection": "快速反思",
+    "whatDidYouLearn": "你学到了什么？",
+    "almostDone": "快完成了",
+    "whatHelpedMost": "什么最有帮助？",
+    "learningOptions": {
+      "handle": "我可以应对",
+      "support": "我需要支持",
+      "rest": "我需要休息",
+      "pass": "这会过去的"
+    },
+    "helpfulOptions": {
+      "breathing": "呼吸练习",
+      "naming": "为感受命名",
+      "reframing": "重新看待",
+      "action": "行动步骤",
+      "thera": "与 Thera 交谈"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "吸气",
+    "hold": "屏息",
+    "breatheOut": "呼气"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}。第 {{current}}/{{total}} 阶段",
+    "ready": "准备好了",
+    "next": "下一步 →",
+    "continue": "继续"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "情绪螺旋打断"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "缓慢吸气...",
+      "hold": "屏息...",
+      "breatheOut": "缓慢呼气...",
+      "safeHere": "你是安全的，你在这里。"
+    },
+    "grounding": {
+      "see": "环顾四周，说出你能看到的 5 样东西。",
+      "touch": "触摸附近的东西，感受 4 种不同的质感。",
+      "listen": "仔细听，注意周围的 3 种声音。",
+      "smell": "注意你能闻到的 2 种气味。",
+      "taste": "注意你能尝到的 1 种味道。",
+      "groundedPresent": "你已扎根，你在当下。"
+    },
+    "bodyScan": {
+      "feet": "感受双脚踏在地面上的感觉。",
+      "legs": "放松你的双腿，让它们变得沉重。",
+      "belly": "放松你的腹部，释放紧张感。",
+      "shoulders": "放下你的双肩。",
+      "jaw": "放松你的下颌。",
+      "forehead": "放松你的额头。",
+      "settling": "你的身体正在放松下来。"
+    },
+    "exitCalmingExercise": "退出平静练习",
+    "safeHereTitle": "你在这里是安全的",
+    "chooseWhatFeelsRight": "选择此刻最适合你的方式。",
+    "startBreathingAria": "开始呼吸重置：60 秒有节奏呼吸练习",
+    "breathingResetTitle": "呼吸重置",
+    "breathingResetDesc": "60 秒有节奏呼吸练习",
+    "startGroundingAria": "开始 5-4-3-2-1 扎根练习：感官觉察练习",
+    "groundingTitle": "5-4-3-2-1 扎根练习",
+    "groundingDesc": "感官觉察练习",
+    "startBodyScanAria": "开始快速身体扫描：45 秒释放紧张感",
+    "bodyScanTitle": "快速身体扫描",
+    "bodyScanDesc": "45 秒释放紧张感",
+    "wantToTalkInstead": "想改为聊一聊吗？",
+    "youDidIt": "你做到了",
+    "takeAMoment": "停一下。你在这里，你很好。",
+    "tryAnotherExercise": "尝试另一个练习",
+    "feelingBetter": "我感觉好多了",
+    "stillStrugglingTalk": "仍然感到挣扎？聊一聊吧"
+  }
 }

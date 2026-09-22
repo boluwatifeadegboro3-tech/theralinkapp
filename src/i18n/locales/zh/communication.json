@@ -40,5 +40,8 @@
     "cancelSessionDescription": "您确定要取消此视频会话吗？此操作无法撤销。",
     "keepSession": "保留会话",
     "cancelSession": "取消会话"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Thera 助手"
   }
 }

@@ -764,7 +764,24 @@
       "recordingCaption": "正在录音…完成后点击方块"
     },
     "continueButton": "继续",
-    "recurringMoodNote": "你最近多次提到感觉{{words}}。"
+    "recurringMoodNote": "你最近多次提到感觉{{words}}。",
+    "gate": {
+      "eyebrow": "开始之前",
+      "heading": "你现在希望 Thera 了解你哪些方面？",
+      "subtitle": "选择你正在关注的方向，或者从今天心里想的事情开始说起。",
+      "chooseFocusAreas": "选择关注领域",
+      "writeWhatsOnMind": "写下我心里想的事情"
+    },
+    "closing": {
+      "eyebrow": "我听到了",
+      "defaultSummary": "谢谢你一直坚持说下去。我已经记下了你分享的一切，并会一直保存它们。",
+      "feltMostlyAbout": "这主要关于",
+      "notSureWhichArea": "不确定这属于哪个领域。",
+      "change": "更改",
+      "chooseOne": "选择一项",
+      "noneOfThese": "都不是",
+      "twoQuickOnesLeft": "还剩两个简短的问题，之后我会为你建议现在可能有帮助的方法。"
+    }
   },
   "progress": {
     "header": "你的健康状况",
@@ -864,7 +881,13 @@
       "tryScreenshot": "请尝试截图代替。",
       "preparing": "准备中…",
       "shareMonth": "分享本月",
-      "downloadImage": "下载为图片"
+      "downloadImage": "下载为图片",
+      "subtitle": "供你自己回顾——除非你选择分享，否则这里的内容都不会离开这个应用。",
+      "wellbeingScore": "你的健康评分",
+      "scoreInfo": "根据本月记录的心情、睡眠、精力和压力数据，取平均值并换算为百分制。",
+      "steadierDays": "更平稳的日子",
+      "harderDays": "更艰难的日子",
+      "searchCta": "搜索 theralinkapp.me"
     },
     "weeklyFeedback": {
       "thanks": "谢谢——这有助于我们改进 Theralink。",
@@ -1379,5 +1402,914 @@
       "earlierFocuses": "过往的重点目标",
       "earlierFocusMeta": "{{area}} · {{started}} 至 {{ended}}"
     }
+  },
+  "journalNewEntryPage": {
+    "openingJournal": "正在打开您的日记…",
+    "backAriaLabel": "返回",
+    "newJournalEntry": "新日记条目",
+    "saving": "正在保存…",
+    "save": "保存",
+    "titlePlaceholder": "标题（可选）",
+    "pickedUpWhereYouLeftOff": "已从您上次离开的地方继续。",
+    "discard": "放弃",
+    "bodyPlaceholder": "写下你心中所想…",
+    "nothingToSave": "没有可保存的内容",
+    "writeSomethingFirst": "请先写点什么。",
+    "untitledEntry": "无标题条目",
+    "putDownWellDone": "✨ 已放下心事，做得好。",
+    "niceStart": "✨ 好的开始。",
+    "couldNotSave": "保存失败"
+  },
+  "journalEntryPage": {
+    "backToHistory": "历史记录",
+    "deleteEntryAriaLabel": "删除条目",
+    "deleteThisEntry": "删除这条记录？",
+    "cannotBeUndone": "此操作无法撤销。",
+    "cancel": "取消",
+    "delete": "删除",
+    "couldNotDelete": "删除失败",
+    "entryDeleted": "条目已删除",
+    "opening": "正在打开…",
+    "entryGone": "这条记录已不存在。",
+    "journalEntryDefaultTitle": "日记条目",
+    "nothingWritten": "这条记录中没有写入任何内容。",
+    "yourCheckIn": "您的签到",
+    "conversationAsItHappened": "对话的原始记录。",
+    "noConversationSaved": "这次较早的签到没有保存对话内容。",
+    "whatIHeard": "我听到的内容",
+    "howItFelt": "当时的感受",
+    "mood": "心情",
+    "stress": "压力",
+    "outOf10": "满分 10",
+    "moodLow": "低落",
+    "moodMixed": "复杂",
+    "moodSteady": "平稳",
+    "stressLow": "较低",
+    "stressNoticeable": "明显",
+    "stressHigh": "较高",
+    "whatWasSuggested": "当时的建议",
+    "markedHelpful": "您将其标记为{{outcome}}。",
+    "helpfulOutcome": "有帮助",
+    "notDifferentOutcome": "没有变化",
+    "aLittleHelpfulOutcome": "有一点帮助",
+    "whatYouDid": "您当时做了什么",
+    "saidThisHelped": "您说这有帮助。",
+    "saidNotMuchChange": "您说这没有带来太大变化。",
+    "completed": "已完成。",
+    "closingTheDay": "结束这一天",
+    "noAnswersSaved": "这次较早的仪式没有保存任何答案。",
+    "savedFromTool": "保存自 Theralink 工具",
+    "momentYouChose": "您选择保留的一个瞬间",
+    "reflectionDefaultTitle": "反思",
+    "nothingWrittenReflection": "这条反思中没有写入任何内容。"
+  },
+  "reflectionsPage": {
+    "writeReflection": "写反思",
+    "purpose": "更长篇幅的笔记，帮助你理清正在经历的事情。",
+    "heading": "我的反思",
+    "reflectionCount": "已写下 {{count}} 篇反思",
+    "reflectionCount_plural": "已写下 {{count}} 篇反思",
+    "privacyDefaultTitle": "您的反思默认是私密的",
+    "privacyDefaultBody": "点击任意条目上的锁形图标即可与您的治疗师分享，已锁定的条目仅您本人可见。",
+    "gotIt": "知道了",
+    "searchPlaceholder": "搜索反思...",
+    "last7Days": "过去 7 天",
+    "last30Days": "过去 30 天",
+    "last90Days": "过去 90 天",
+    "allTime": "全部时间",
+    "noMatch": "暂时没有匹配该搜索的内容。",
+    "emptyHeading": "理解今天想要告诉你的事情。",
+    "tryShorter": "试试更短的词语或换一种感受来描述。",
+    "emptyDescription": "反思是签到后写给自己的一段简短笔记——你注意到了什么，什么发生了变化。",
+    "writeFirstReflection": "写下你的第一篇反思",
+    "clearSearch": "清除搜索",
+    "makePrivate": "设为私密",
+    "shareWithTherapist": "与治疗师分享",
+    "sharedTapToMakePrivate": "已与治疗师分享——点击设为私密",
+    "privateTapToShare": "私密——点击以与治疗师分享",
+    "shared": "已分享",
+    "private": "私密",
+    "couldNotUpdateSharing": "无法更新分享设置",
+    "sharedTitle": "已与您的治疗师分享",
+    "madePrivateTitle": "已设为私密",
+    "sharedDescription": "您的治疗师现在可以看到这篇反思了。",
+    "madePrivateDescription": "这篇反思现已重新设为仅您本人可见。"
+  },
+  "reflectPage": {
+    "backAriaLabel": "返回",
+    "defaultQ1": "今天有什么一直萦绕在你心头？",
+    "defaultQ2": "其中哪一部分此刻感觉最鲜明？",
+    "placeholder1": "想写多少就写多少…",
+    "placeholder2": "慢慢来…",
+    "done": "完成",
+    "saveReflection": "保存反思",
+    "savedTitle": "已保存",
+    "savedDescription": "您的反思已加入您的历史记录。",
+    "couldNotSaveTitle": "保存失败",
+    "couldNotSaveDescription": "请重试。",
+    "defaultTitle": "一篇反思"
+  },
+  "memoryPage": {
+    "heading": "你的<1>记忆</1>",
+    "backAriaLabel": "返回",
+    "intro": "一份关于你一直承载着什么的安静记录——你反复回到的主题、你写下的内容、以及过去几周的整体样貌。",
+    "whereYouAre": "你现在的状态",
+    "thingsCaptured": "你记录下的内容",
+    "captureEmpty": "在仪表板上点击“记录”的任何内容都会出现在这里，不必写很多。",
+    "empty": "（空）",
+    "deleteAriaLabel": "删除",
+    "couldNotDelete": "删除失败",
+    "whatYoureHereFor": "你来到这里的原因",
+    "update": "更新",
+    "recurringThemes": "反复出现的主题",
+    "themesEmpty": "再多几次签到后，规律就会开始在这里显现。",
+    "thingsWritten": "你写下的内容",
+    "writtenEmpty": "这里暂时还没有内容。随着你不断签到，你写下的反思会逐渐汇集在这里。"
+  },
+  "insightsPage": {
+    "pageTitle": "你的洞察 | Theralink",
+    "pageDescription": "Theralink 从你自己的签到中注意到的规律。",
+    "heading": "你的洞察",
+    "whatWeCanSee": "我们能看到的内容",
+    "intro": "这里的一切都来自你自己的签到记录。没有任何内容是猜测出来的，我们也绝不会做出医学诊断——这些只是规律，不是诊断结论。",
+    "basedOn": "基于 {{count}} 次签到",
+    "basedOn_plural": "基于 {{count}} 次签到",
+    "howWeKnow": "我们是如何得知的",
+    "notEnoughYet": "目前数据还不够",
+    "notEnoughDescription": "您目前有 {{count}} 次签到。再多几次后，我们就能开始描述所观察到的内容——几周之后，就能发现真正的规律。",
+    "notEnoughDescription_plural": "您目前有 {{count}} 次签到。再多几次后，我们就能开始描述所观察到的内容——几周之后，就能发现真正的规律。",
+    "checkInNow": "立即签到",
+    "nothingNewTitle": "本次没有新发现",
+    "nothingNewDescription": "这次没有特别突出的内容，这也是一个很好的结果。比起编造内容，我们更愿意什么都不说。",
+    "earlyDays": "现在还处于早期阶段——这些只是简单的描述，还算不上规律。规律通常会在大约七次签到后开始显现。",
+    "seeChanges": "查看你随时间的变化"
+  },
+  "therapistSuggestionCard": {
+    "defaultTherapistName": "您的治疗师",
+    "suggestedForYou": "为您建议了这个",
+    "open": "打开",
+    "markDone": "标记为完成"
+  },
+  "pendingInvitationsCard": {
+    "title_one": "您收到了一份治疗师邀请",
+    "title_other": "{{count}} 份治疗师邀请",
+    "subtitle": "查看后接受或拒绝。",
+    "defaultTherapistName": "一位治疗师",
+    "invitedYouToConnect": "邀请您建立连接",
+    "expires": "将于 {{time}} 过期",
+    "review": "查看"
+  },
+  "rateTherapistCard": {
+    "saveErrorTitle": "无法保存您的评分",
+    "saveErrorDescription": "请重试，如果问题持续出现，请发邮件至 info@theralinkapp.me。",
+    "ratingUpdated": "评分已更新",
+    "thankYou": "感谢您的评分",
+    "yourRating": "您的评分",
+    "rateName": "为 {{name}} 评分",
+    "ratingAriaLabel": "满分五星评分",
+    "star_one": "{{count}} 星",
+    "star_other": "{{count}} 星",
+    "commentPlaceholder": "有什么想让其他人知道的吗？（可选）",
+    "anonymousNote": "您的姓名不会与您的评分一起显示。",
+    "saving": "正在保存…",
+    "updateRating": "更新评分",
+    "submitRating": "提交评分"
+  },
+  "therapistNudgeCard": {
+    "noteFrom": "来自 {{name}} 的留言",
+    "defaultTherapistName": "您的治疗师",
+    "gotIt": "知道了"
+  },
+  "betweenSessionGrid": {
+    "eyebrow": "日常支持",
+    "tiles": {
+      "check-in": {
+        "label": "签到",
+        "description": "记录你现在的状态"
+      },
+      "check-in-history": {
+        "label": "签到历史",
+        "description": "回顾过往的签到记录"
+      },
+      "journal": {
+        "label": "日记",
+        "description": "写下你心中所想"
+      },
+      "evening-ritual": {
+        "label": "结束这一天",
+        "description": "2 分钟的晚间仪式"
+      },
+      "regulate": {
+        "label": "调节情绪",
+        "description": "呼吸与扎根练习"
+      },
+      "cold-reset": {
+        "label": "冷刺激重置",
+        "description": "30 秒生理重置"
+      },
+      "thera": {
+        "label": "与 Thera 聊聊",
+        "description": "全天候 AI 伙伴"
+      },
+      "toolkit": {
+        "label": "工具箱",
+        "description": "循证练习与应对技巧"
+      },
+      "find-therapist": {
+        "label": "寻找治疗师",
+        "description": "浏览经过审核的专业人士"
+      },
+      "circles": {
+        "label": "支持圈子",
+        "description": "与经历相同处境的人建立联系"
+      },
+      "library": {
+        "label": "资料库",
+        "description": "随时可读的文章与更长的课程"
+      }
+    }
+  },
+  "carryingManagerDialog": {
+    "title": "你正在经历的事情",
+    "description": "你选择或写下的一切，今天的步骤会围绕这份清单来安排。",
+    "emptyState": "这里暂时还没有内容，添加一些你心里正在想的事情吧。",
+    "removeLabel": "移除 {{label}}",
+    "addPlaceholder": "用你自己的话添加一些内容",
+    "addAriaLabel": "添加",
+    "update": "更新",
+    "saveErrorTitle": "保存失败",
+    "saveErrorFallback": "请重试。"
+  },
+  "connectionsCard": {
+    "waitingOn_one": "正在等待一位治疗师回应",
+    "waitingOn_other": "正在等待几位治疗师回应",
+    "requestsSent_one": "您发送的 1 条请求尚未得到回应。",
+    "requestsSent_other": "您发送的 {{count}} 条请求尚未得到回应。"
+  },
+  "day14RecheckModal": {
+    "eyebrow": "两周过去了",
+    "title": "过去两周有什么变化吗？",
+    "description": "您的关注领域决定了您在 Theralink 中看到的支持内容。花 30 秒重新调整一下，让它保持贴合。",
+    "notNow": "暂时不用",
+    "retune": "重新调整我的关注方向"
+  },
+  "firstJourneyCard": {
+    "ariaLabel": "欢迎来到 Theralink——你的第一段旅程",
+    "eyebrow": "欢迎来到 Theralink",
+    "titlePrefix": "你的第一段",
+    "titleEmphasis": "旅程",
+    "dismiss": "关闭",
+    "intro": "这是你的私密支持空间。让我们先了解一下最近困扰你的事情，以便为你个性化定制体验。",
+    "continueWithLabel": "继续：{{label}}",
+    "continueJourney": "继续旅程",
+    "hideSteps": "隐藏步骤",
+    "showSteps": "显示步骤"
+  },
+  "heroGreeting": {
+    "focusSublines": {
+      "grieving_someone": "今天慢慢来。",
+      "pregnancy_loss": "今天慢慢来。",
+      "parent_ageing_or_dying": "今天慢慢来。",
+      "burnt_out": "今天不需要做太多。",
+      "everything_heavier": "不管今天怎样，能在这里就已经很好了。",
+      "anger_dont_know": "不管今天怎样，你都不必勉强自己。",
+      "mind_wont_switch_off": "在这里，我们可以让一切慢下来。",
+      "not_feeling_like_myself": "无论今天是什么状态，你都可以在这里。",
+      "sleep_stopped_working": "慢慢来，休息也算数。",
+      "caring_for_someone": "今天哪怕只有五分钟的安静时刻，也已足够。",
+      "new_baby": "今天哪怕只有五分钟的安静时刻，也已足够。",
+      "breakup_or_divorce": "今天慢慢来。",
+      "toxic_workplace": "不管工作今天让你感觉如何，你都可以在这里把它放下。",
+      "childhood_still_affects": "你可以温柔地对待这件事。",
+      "specific_event_unhealed": "你可以温柔地对待这件事。"
+    },
+    "noCheckInsYet": "无论今天是什么状态，我们都会在这里迎接你。",
+    "fewDaysSince": "已经有几天了，没关系，很高兴你回来了。",
+    "moodLow": "今天听起来很沉重，请对自己温柔一些。",
+    "moodMidLow": "今天有点摇摆不定，我们会把事情放小一点。",
+    "moodMid": "今天是平稳的一天。",
+    "moodHigh": "今天轻松一些，值得留意。",
+    "goodMorning": "早上好",
+    "goodAfternoon": "下午好",
+    "goodEvening": "晚上好",
+    "srDashboard": "您的健康仪表板。",
+    "checkedInPrefix": "您已签到",
+    "timeUnit_one": "次",
+    "timeUnit_other": "次",
+    "thisWeek": "本周",
+    "dayLabels": [
+      "一",
+      "二",
+      "三",
+      "四",
+      "五",
+      "六",
+      "日"
+    ]
+  },
+  "pushPermissionPrompt": {
+    "dismissAriaLabel": "关闭提醒弹窗",
+    "enabledToastTitle": "提醒已开启",
+    "enabledToastDescription": "每天一次温和的提醒，时间可在设置中更改。",
+    "title": "需要每日提醒吗？",
+    "description": "您一直在坚持规律签到。我们可以每天发送一次轻柔的提醒——除非您主动要求，否则不会发送其他内容。",
+    "turnOn": "开启提醒",
+    "notNow": "暂时不用"
+  },
+  "quickCheckInCard": {
+    "eyebrow": "快速签到",
+    "faces": {
+      "rough": "很糟",
+      "low": "低落",
+      "okay": "还好",
+      "good": "不错",
+      "great": "很好"
+    },
+    "topics": {
+      "work": "工作",
+      "sleep": "睡眠",
+      "people": "人际关系",
+      "money": "金钱",
+      "health": "健康",
+      "nothingSpecific": "没有特别的事"
+    },
+    "moodPrompt": "你现在感觉怎么样？",
+    "mindPrompt": "你在想什么？",
+    "chooseAtLeastOne": "请至少选择一项",
+    "removeTopic": "移除 {{tag}}",
+    "addYourOwn": "自行添加",
+    "addYourOwnTopicAriaLabel": "添加你自己的主题",
+    "sleepQuestion": "你睡得怎么样？",
+    "sleepHint": "数值越高，睡眠质量越好",
+    "sleepOptions": [
+      "很差",
+      "较差",
+      "还好",
+      "不错",
+      "很好"
+    ],
+    "energyQuestion": "现在的精力状态",
+    "energyHint": "数值越高，精力越充沛",
+    "energyOptions": [
+      "空虚",
+      "低落",
+      "平稳",
+      "充沛",
+      "满满"
+    ],
+    "saving": "正在保存…",
+    "logIt": "记录",
+    "exploreFurther": "想进一步探索这个话题吗？",
+    "exploreFurtherBody": "完整签到会收集更多细节，让你的“进展”随时间呈现更清晰的画面。",
+    "startFullCheckIn": "开始完整签到",
+    "loggedToast": "已记录，感谢你的签到。",
+    "sessionExpiredToast": "您的会话需要刷新，请重新登录。",
+    "saveFailedToast": "保存失败，您的答案仍保留在这里——请重试。"
+  },
+  "savedWorkCard": {
+    "title": "您保存的内容",
+    "itemsWaiting_one": "{{count}} 项等待处理",
+    "itemsWaiting_other": "{{count}} 项等待处理",
+    "done": "完成",
+    "removeAriaLabel": "从保存内容中移除 {{label}}",
+    "removeTitle": "从保存内容中移除",
+    "seeAll": "查看全部"
+  },
+  "sectionHeader": {
+    "showLess": "收起",
+    "all": "全部"
+  },
+  "theraProactiveNudge": {
+    "eyebrow": "来自 Thera",
+    "dismissAriaLabel": "暂时不用"
+  },
+  "theraPulseCard": {
+    "label": "Thera 情绪脉搏",
+    "dismissAriaLabel": "关闭脉搏卡片",
+    "scaleLow": "低",
+    "scaleHigh": "高",
+    "somethingElse": "其他原因",
+    "customPlaceholder": "用你自己的话说说看…",
+    "send": "发送",
+    "thinking": "正在和你一起思考…",
+    "notNow": "暂时不用",
+    "talkToThera": "与 Thera 聊聊",
+    "talkToTheraCopy": "想聊聊这件事吗？",
+    "thanksToastTitle": "谢谢——已记录。",
+    "thanksToastDescription": "这将纳入今日的整体状况。"
+  },
+  "theralinkNoticeCard": {
+    "ariaLabel": "Theralink 观察结果",
+    "noticedSomething": "我注意到了一些情况",
+    "meanings": {
+      "sittingWith": "这类变化有时值得花点时间去体会。",
+      "compoundQuietly": "像这样的习惯往往会在不知不觉中累积影响。",
+      "worthNoticing": "这一点值得留意。"
+    },
+    "fallbackCta": {
+      "exploreWithThera": "与 Thera 一起探索这件事",
+      "openMoment": "打开这个瞬间",
+      "reflectOnThis": "反思这件事",
+      "writeAboutThis": "写下关于这件事的想法"
+    },
+    "notNow": "暂时不用"
+  },
+  "checkinCard": {
+    "eveningRitual": "晚间仪式",
+    "journal": "日记",
+    "checkIn": "签到",
+    "howAreYouDoing": "你现在怎么样？",
+    "inOneSentence": "用一句话概括",
+    "nothingWrittenDown": "这一条没有写下任何内容。",
+    "moreAnswers_one": "还有 {{count}} 个答案",
+    "moreAnswers_other": "还有 {{count}} 个答案",
+    "stepsGiven": "给出的步骤"
+  },
+  "journalCard": {
+    "guidedJournal": "引导式日记",
+    "reflect": "反思",
+    "journal": "日记",
+    "untitledEntry": "无标题条目",
+    "wordCount_one": "{{count}} 个字",
+    "wordCount_other": "{{count}} 个字"
+  },
+  "entryDetailDialog": {
+    "logged": "已记录",
+    "joyful": "喜悦",
+    "calm": "平静",
+    "hopeful": "充满希望",
+    "steady": "平稳",
+    "neutral": "中性",
+    "frustrated": "沮丧",
+    "overwhelmed": "不堪重负",
+    "low": "低落",
+    "heavy": "沉重",
+    "bodyZones": {
+      "head": "头部",
+      "throatChest": "喉咙 / 胸口",
+      "stomach": "胃部",
+      "shoulders": "肩膀 / 上背部",
+      "hands": "双手",
+      "legs": "双腿 / 双脚"
+    },
+    "entryDeletedTitle": "条目已删除",
+    "entryDeletedDesc": "该条目已被移除。",
+    "couldNotDeleteTitle": "删除失败",
+    "tryAgain": "请重试。",
+    "mood": "心情",
+    "stress": "压力",
+    "whatsGoingOn": "正在发生什么",
+    "body": "身体感受",
+    "voiceRecordingUsed": "使用了语音记录",
+    "input": "输入方式",
+    "time": "时间",
+    "themes": "主题",
+    "whatWasOnYourMind": "当时心里想的事",
+    "yourSentence": "你的一句话",
+    "yourNote": "你的笔记",
+    "noNote": "这条记录没有留下笔记。",
+    "deleteEntry": "删除条目",
+    "deleteThisEntry": "删除这条记录？",
+    "deleteConfirmBody": "此操作将永久删除该签到及其中的反思文字，且无法撤销。",
+    "cancel": "取消",
+    "deleting": "正在删除…",
+    "delete": "删除",
+    "moodOutOf10": "{{value}}/10",
+    "noWrittenReflection": "这条记录没有书面反思内容。",
+    "sharedWithTherapist": "已与治疗师分享——点击设为私密",
+    "privateShareToggle": "私密——点击以与治疗师分享"
+  },
+  "memoryJournalPrompts": {
+    "theraSuggests": "Thera 建议",
+    "timePrompts": {
+      "morning1": "你希望今天是什么样的感觉？",
+      "morning2": "有什么一件事能让今天更轻松一些？",
+      "midday1": "到目前为止，今天过得怎么样？",
+      "midday2": "今天什么事最消耗你？",
+      "evening1": "今天还有什么事情一直萦绕在你心头？",
+      "evening2": "今天有什么比你预期得更顺利？",
+      "lateNight1": "现在有什么事让你的思绪停不下来？",
+      "lateNight2": "有什么事情可以留到明天再处理？"
+    },
+    "focusPrompts": {
+      "anxiety": "在这份担忧之下，还藏着什么样的担忧？",
+      "burnout": "今天你的精力实际上花在了哪里？",
+      "sleep": "写下你脑海中一直放不下的所有事情。",
+      "mood": "今天有什么让你感觉哪怕稍微轻松一点？",
+      "relationships": "最近你一直在想谁，为什么？",
+      "work": "工作中哪一部分现在最消耗你？",
+      "confidence": "今天你处理了哪件一年前你可能应付不来的事？",
+      "grief": "今天你想记住关于他们的什么？"
+    },
+    "factPrompts": {
+      "person": "关于{{subject}}，最近有什么新进展？",
+      "event": "回想一下{{subject}}——有什么一直留在你心里？",
+      "worry": "{{subject}}今天还在你心里吗？",
+      "win": "{{subject}}很重要，它教会了你什么？",
+      "trigger": "{{subject}}以前也出现过，今天感觉如何？",
+      "routine": "{{subject}}最近感觉怎么样？",
+      "value": "这周{{subject}}体现在哪些地方？",
+      "default": "关于{{subject}}，有什么新情况吗？"
+    }
+  },
+  "theraWritingSuggestion": {
+    "theraSuggests": "Thera 建议",
+    "readingWhatYouWrote": "正在阅读你写的内容…",
+    "openingQuestion": "今天你在想什么？"
+  },
+  "focusStepsPage": {
+    "back": "返回",
+    "title": "今日步骤",
+    "subtitle": "今天计划中的一切，按用途分组呈现。",
+    "whatYouToldUs": "你告诉我们的内容",
+    "changeFocusAreas": "更改关注领域",
+    "loading": "正在加载你的步骤…",
+    "noSteps": "今天暂时还没有步骤。",
+    "done": "完成",
+    "open": "打开",
+    "completed": "已完成",
+    "steadySteps": "稳步前进"
+  },
+  "activityPage": {
+    "title": "活动与连续记录",
+    "back": "返回",
+    "dayStreak": "天连续记录",
+    "milestone": "{{milestone}} 里程碑",
+    "filters": {
+      "all": "全部",
+      "checkIn": "签到",
+      "reflection": "反思",
+      "skill": "技能",
+      "spiral": "情绪螺旋",
+      "module": "模块",
+      "thoughtChallenge": "思维挑战"
+    },
+    "dateRanges": {
+      "7d": "7 天",
+      "30d": "30 天",
+      "90d": "90 天",
+      "all": "全部"
+    },
+    "noActivities": "这段时间没有找到任何活动记录。",
+    "moodStress": "心情 {{mood}}/10",
+    "stressLabel": "压力 {{stress}}/10",
+    "stabilised": "✅ 已稳定",
+    "inProgress": "🔄 进行中"
+  },
+  "growthPage": {
+    "title": "更清晰地了解你最近的状态",
+    "eyebrow": "你的心理健康",
+    "intro": "基于你保存的内容、你尝试的方法，以及你说过有帮助的事情构建而成，绝不会与任何人做比较。",
+    "ranges": {
+      "7d": "7 天",
+      "30d": "30 天",
+      "90d": "90 天",
+      "1y": "1 年"
+    },
+    "rhythmLabels": {
+      "steady": "状态不错的一天",
+      "mixed": "喜忧参半的一天",
+      "hard": "较艰难的一天",
+      "activity": "已保存的活动",
+      "empty": "没有保存内容"
+    },
+    "rhythmAriaLabel": "你从 {{start}} 到今天保存的健康节律",
+    "legend": {
+      "goodDay": "状态不错的一天",
+      "mixedDay": "喜忧参半的一天",
+      "hardDay": "较艰难的一天",
+      "savedNoMood": "已保存，未记录心情",
+      "worthNoticing": "值得留意",
+      "recurring": "反复出现",
+      "earlyWatching": "早期阶段——仍在观察中"
+    },
+    "lastPeriod": "过去{{range}}",
+    "savedEntries": "此时段内共保存了 {{count}} 条记录",
+    "savedEntry": "此时段内共保存了 {{count}} 条记录",
+    "mentionedOn": "提及于",
+    "timesCount": "{{count}} 次",
+    "sections": {
+      "changesTitle": "正在发生的变化",
+      "changesSubtitle": "此时段仅与你自己之前的时段进行比较。",
+      "patternsTitle": "规律",
+      "patternsSubtitle": "你在签到时反复提到的内容——包括通常在艰难的一天来临之前出现的迹象。",
+      "helpsTitle": "有帮助的方法",
+      "helpsSubtitle": "只呈现有你自己反馈支持的内容——绝不是泛泛的建议。"
+    },
+    "changeStatus": {
+      "flat": "保持稳定",
+      "good": "正在温和改善",
+      "worth": "值得留意"
+    },
+    "learning": {
+      "changes": "再多几次记录心情、睡眠、压力或精力的签到，变化就会在这里显现出来。",
+      "patterns": "当同一件事出现不止一次时，反复出现的主题就会显示在这里。",
+      "helps": "完成一项行动，并说说它的感受如何。只有当你的反馈支持时，Theralink 才会将某件事标记为“有帮助”。"
+    },
+    "doItNow": "立即执行"
+  },
+  "historyPage": {
+    "eyebrow": "历史记录",
+    "title": "一份关于你所留意到的事情的安静记录。",
+    "back": "返回",
+    "filterAria": "筛选条目",
+    "filters": {
+      "all": "全部",
+      "checkins": "签到",
+      "journal": "日记",
+      "ritual": "晚间仪式"
+    },
+    "gathering": "正在收集您的签到记录…",
+    "emptyState": "你的故事从第一次签到开始。准备好时，花一点时间记录下来吧。",
+    "loadingMore": "正在加载…",
+    "viewAllEntries": "查看全部条目",
+    "today": "今天",
+    "yesterday": "昨天"
+  },
+  "insightReflectionPage": {
+    "defaultTitle": "一篇反思",
+    "defaultWhy": "这篇反思是从一条 Theralink 观察结果中打开的。",
+    "defaultQuestions": [
+      "读到这些内容时，你心里浮现出什么？",
+      "你第一次在自己身上注意到这种模式是什么时候？",
+      "接下来尝试什么会让你感觉是一种支持？"
+    ],
+    "emotional": {
+      "title": "这背后承载着什么",
+      "why": "Theralink 注意到这个主题在近期的签到中反复出现。花点时间体会它，有助于说出其背后隐藏的真正感受。",
+      "q1": "当你读到“{{body}}”时，你的身体最先有什么反应？",
+      "q2": "最近你的日常生活中，是什么在持续加深这种感受？",
+      "q3": "如果一位亲近的朋友告诉你同样的事情，你希望他们听到什么？"
+    },
+    "moment": {
+      "title": "与这一刻同在",
+      "why": "这来自你最近经历的一个瞬间。反思可以把一闪而过的感受转化为真正的洞察。",
+      "q1": "当这种感受最强烈时，你周围正发生着什么？",
+      "q2": "你做了什么让情况有所改善——哪怕只是一点点？",
+      "q3": "下次这种情况再出现时，你想尝试有什么不同的做法？"
+    },
+    "positive": {
+      "title": "留意有效的方法",
+      "why": "Theralink 在你的记录中发现了一个真实的变化。为一个积极的转变命名，有助于让它继续保持下去。",
+      "q1": "“{{body}}”——你认为是什么促成了这一点？",
+      "q2": "最近你的日常习惯、睡眠或人际关系有什么不同？",
+      "q3": "有什么一件小事，是你想在未来继续保护和保持的？"
+    },
+    "consistency": {
+      "title": "你的节奏",
+      "why": "你一直更稳定地坚持签到。这种安静的坚持值得被记录下来。",
+      "q1": "这周是什么让签到变得更容易了？",
+      "q2": "规律签到和偶尔跳过相比，你的身体感觉有什么不同？",
+      "q3": "下周要如何做，才能更容易坚持下去？"
+    },
+    "journaling": {
+      "title": "接下来是什么",
+      "why": "Theralink 注意到一些值得用文字表达出来的内容。哪怕只是简短地写下来，也有助于巩固这种转变。",
+      "q1": "“{{body}}”——是什么让这句话此刻对你来说是真实的？",
+      "q2": "关于这件事，你一直在对自己说什么？",
+      "q3": "有什么一句真诚的话，是你想让未来的自己读到的？"
+    },
+    "back": "返回",
+    "noticedLabel": "我注意到了一些情况",
+    "defaultObservation": "这篇反思在这里，是为了帮助你静下来体会最近的一条 Theralink 观察结果。",
+    "whyThisWasNoticed": "为什么会注意到这一点。",
+    "answerPlaceholder": "慢慢来…",
+    "notNow": "暂时不用",
+    "saving": "正在保存",
+    "saveReflection": "保存反思",
+    "couldNotSave": "保存失败",
+    "pleaseTryAgain": "请重试。",
+    "success": {
+      "title": "反思已保存",
+      "timeline": "已添加到您的<strong>疗程间时间线</strong>。",
+      "thera": "Thera 会用这些内容来更好地理解你的模式。",
+      "progress": "可在您的<strong>进展</strong>和反思历史中查看。",
+      "therapist": "您的治疗师会在每周摘要中看到这条内容。",
+      "viewTimeline": "查看时间线",
+      "continueHome": "继续回到主页"
+    }
+  },
+  "eveningRitualPage": {
+    "steps": {
+      "arrived": {
+        "eyebrow": "第 1 步，共 3 步 · 约 1 分钟",
+        "title": "今天有什么触动了你？",
+        "helper": "一件事，不论大小，是你今天要带出的心事。",
+        "placeholder": "一场让我筋疲力尽的会议、一次我需要的笑声、朋友说的一句话……"
+      },
+      "soft": {
+        "eyebrow": "第 2 步，共 3 步",
+        "title": "今晚你可以在哪里对自己温柔一点？",
+        "helper": "不是解决问题，只是一份小小的善意。",
+        "placeholder": "先不洗碗、把手机放到另一个房间、早点睡觉。"
+      },
+      "tomorrow": {
+        "eyebrow": "第 3 步，共 3 步",
+        "title": "明天最小的下一步是什么？",
+        "helper": "一句话就好，不用列出整份清单。",
+        "placeholder": "回复那封邮件、喝咖啡前先喝点水。"
+      }
+    },
+    "labels": {
+      "arrived": "今天触动了什么",
+      "soft": "更温柔一点",
+      "tomorrow": "明天"
+    },
+    "saveFailed": "无法保存今晚的反思",
+    "saved": "已保存到你的历史记录",
+    "back": "返回",
+    "skip": "跳过",
+    "closing": "正在结束…",
+    "closeTheDay": "结束这一天",
+    "next": "下一步",
+    "doneTitle": "今晚做到这些就够了。",
+    "doneBody": "你已结束这一天，有机会就好好休息吧。"
+  },
+  "focusAreasPage": {
+    "back": "返回",
+    "title": "关注领域",
+    "subtitle": "这不是诊断，只是为了让 Theralink 了解你的起点。你可以随时更改。",
+    "loading": "正在加载…",
+    "somethingElse": "其他原因",
+    "customPlaceholder": "输入你自己的想法…",
+    "add": "添加",
+    "remove": "移除",
+    "notRightNow": "我现在不想说",
+    "done": "完成",
+    "selectedCount": "已选择 {{count}} 项",
+    "saving": "正在保存…",
+    "savedAutomatically": "已自动保存",
+    "saveFailed": "保存失败",
+    "saveSuccessTitle": "已保存",
+    "saveSuccessDesc": "Theralink 会用这些内容来定制你看到的内容。"
+  },
+  "dashboardPage": {
+    "spiraling": "情绪失控了吗？",
+    "dailyReflection": "每日反思",
+    "rightNow": "此刻",
+    "rightNowSubtitle": "只需轻轻一点也没关系。"
+  },
+  "supportPage": {
+    "meta": {
+      "title": "支持 | Theralink",
+      "description": "贴合你此刻状态的支持——可以自己做的事情、专业支持，以及需要时的紧急帮助。"
+    },
+    "heading": "支持",
+    "routes": {
+      "ground": {
+        "title": "立刻让自己稳定下来",
+        "body": "当一切变得难以承受时的简短引导式重置。",
+        "reason": "适用于高压力时刻"
+      },
+      "journal": {
+        "title": "把它写下来",
+        "body": "私密地把正在发生的事情写成文字，我们会提供一个开头提示帮你起步。",
+        "reason": "适合思绪反复打转时使用",
+        "reasonSteady": "留意一直有效的方法，以便你可以重复使用"
+      },
+      "thera": {
+        "title": "与 Thera 聊一聊",
+        "body": "一场私密的对话，它会记得你一直在努力的事情。",
+        "reason": "适合把想法说出来梳理思路"
+      },
+      "tools": {
+        "title": "实用工具",
+        "body": "扎根、呼吸、思维挑战等更多方法——挑选适合你的一种。",
+        "reason": "随时可用的技能"
+      },
+      "tracks": {
+        "title": "引导课程",
+        "body": "几周内逐步建立单一技能的简短课程。",
+        "reason": "适合稳步的长期改变",
+        "reasonSteady": "趁你还有余力时，正是建立技能的好时机"
+      },
+      "checkin": {
+        "title": "签到",
+        "body": "花两分钟记录今天的状态，让你获得的支持随之调整。",
+        "reason": "我们从每一次签到中学习",
+        "reasonSteady": "在状态良好时，让画面保持准确"
+      },
+      "focus": {
+        "title": "今日关注",
+        "body": "根据你告诉我们的内容，今天为你挑选的小步骤。",
+        "reason": "基于你近期的签到构建",
+        "reasonMixed": "围绕你对{{area}}的关注而挑选"
+      }
+    },
+    "band": {
+      "struggling": {
+        "eyebrow": "此刻",
+        "title": "今天先稳定下来",
+        "intro": "你最近的签到显示状态比较沉重，所以我们会先从安抚你的身体开始，再考虑其他事情。"
+      },
+      "mixed": {
+        "eyebrow": "此刻",
+        "title": "提振拖后腿的部分",
+        "intro": "有些方面进展顺利，有些则不然。这些内容针对拉低你评分的部分。"
+      },
+      "steady": {
+        "eyebrow": "此刻",
+        "title": "保持你现在的状态",
+        "intro": "情况看起来相当稳定。这些内容能帮你继续保持，并再向前迈进一点。"
+      },
+      "unknown": {
+        "eyebrow": "此刻",
+        "title": "你可以自己做的事情",
+        "intro": "再签到几次，Theralink 就能围绕你来定制这些内容。"
+      }
+    },
+    "urgentBanner": {
+      "title": "这周情况看起来比较沉重",
+      "body": "你最近的签到一直偏低。你不必独自扛着这些——全天候都有紧急支持可用。",
+      "cta": "立即获取紧急帮助"
+    },
+    "professional": {
+      "eyebrow": "与他人一起",
+      "title": "与专业人士合作",
+      "yourTherapist": {
+        "title": "您的治疗师",
+        "body": "发送消息、分享你最近的状态，或查看接下来的安排。",
+        "cta": "前往您的治疗师"
+      },
+      "findTherapist": {
+        "title": "寻找治疗师",
+        "body": "浏览 Theralink 上经过验证的治疗师，或搜索英国的专业注册名录。治疗始终是可选的——无论是否进行治疗，Theralink 都能为你所用。",
+        "browseCta": "浏览治疗师",
+        "otherCta": "其他寻找支持的方式"
+      }
+    },
+    "urgentSection": {
+      "eyebrow": "如果情况变得紧急",
+      "title": "如果您需要紧急帮助",
+      "body": "Theralink 不是紧急服务。如果您正处于危机中、有自我伤害的想法，或有人正处于即时风险中，现在就有人可以提供帮助。",
+      "cta": "查看紧急支持选项"
+    }
+  },
+  "savedWork": {
+    "meta": {
+      "title": "您保存的内容 | TheraLink",
+      "description": "在一处继续你开始的一切：工具、课程和日记草稿。"
+    },
+    "backToDashboard": "返回仪表板",
+    "heading": "您保存的内容",
+    "subtitle": "你开始并可以随时回来继续的内容。已完成的项目会从此列表中移除。",
+    "loading": "正在加载…",
+    "emptyState": "目前没有等待您处理的内容。任何您开始但未完成的内容都会显示在这里。",
+    "done": "完成",
+    "removeAriaLabel": "从保存内容中移除 {{label}}",
+    "removeTitle": "从保存内容中移除"
+  },
+  "timeline": {
+    "kindLabels": {
+      "check_in": "签到",
+      "reflection": "反思",
+      "tool": "工具",
+      "moment": "瞬间",
+      "chat": "Thera",
+      "milestone": "里程碑"
+    },
+    "filters": {
+      "all": "全部",
+      "check_in": "签到",
+      "reflection": "反思",
+      "tool": "工具",
+      "moment": "瞬间",
+      "chat": "Thera",
+      "milestone": "里程碑",
+      "positive": "顺利的日子",
+      "negative": "艰难的日子"
+    },
+    "moodWord": {
+      "default": "签到",
+      "light": "轻松",
+      "steady": "平稳",
+      "tender": "脆弱",
+      "heavy": "沉重"
+    },
+    "today": "今天",
+    "yesterday": "昨天",
+    "moodMeta": "心情 {{value}}/10",
+    "stressMeta": "压力 {{value}}/10",
+    "reflectionFallback": "反思",
+    "fromInsight": "来自“{{name}}”洞察",
+    "toolUsedFallback": "使用了工具",
+    "toolCompleted": "已完成",
+    "momentFallback": "瞬间",
+    "talkedWithThera": "与 Thera 交谈过",
+    "backAriaLabel": "返回",
+    "heading": "疗程间时间线",
+    "subtitle": "疗程之间发生的一切——签到、反思、工具、瞬间与 Thera——汇成一个完整的故事。",
+    "emptyState": {
+      "body": "你的时间线暂时还是空的。签到、反思，或使用一个工具——你做的一切都会显示在这里。",
+      "cta": "从一次签到开始"
+    },
+    "noFilterResults": "暂时没有匹配此筛选条件的内容。"
+  },
+  "reflectPromptSuggestions": {
+    "theraSuggests": "Thera 建议",
+    "hide": "隐藏",
+    "dismissAria": "关闭建议",
+    "themePrompt": "你最近一直在反复想到{{theme}}——它底下藏着什么？",
+    "factPrompt": "关于{{subject}}，今天你心里有什么想法？"
   }
 }

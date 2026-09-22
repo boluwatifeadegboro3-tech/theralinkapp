@@ -128,5 +128,357 @@
         "hint": "当指出某个模式比安慰更有帮助时，Thera 可以直接甚至坦率地表达。涉及安全的对话中绝不会这样做。"
       }
     }
+  },
+  "profilePage": {
+    "title": "个人资料",
+    "description": "您的 Theralink 身份与进展。",
+    "focusAreas": "关注领域",
+    "focusAreasSelected": "已选择 {{count}} 项，点击以更新。",
+    "focusAreasEmpty": "告诉 Theralink 你此刻正在经历什么。",
+    "settingsLinkTitle": "设置",
+    "settingsLinkDescription": "偏好设置、通知、隐私、安全等更多选项。",
+    "connectTherapist": "连接治疗师",
+    "theraTone": "Thera 与你对话的方式",
+    "founderView": "创始人视图 →",
+    "couldNotSaveNickname": "无法保存昵称",
+    "couldNotSaveLocation": "无法保存位置信息",
+    "couldNotSave": "无法保存",
+    "invalidNickname": "昵称无效",
+    "invalidNicknameDescription": "昵称只能包含字母、数字、空格、连字符和下划线。",
+    "settingsSaved": "设置已保存",
+    "settingsSavedDescription": "您的更改已保存。",
+    "genericError": "出错了",
+    "genericErrorDescription": "出现了一些问题。"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "通知设置 · Theralink",
+    "pageDescription": "管理您的通知偏好设置。",
+    "heading": "通知设置",
+    "subheading": "控制 Theralink 发送给您的提醒、推送和邮件。",
+    "couldNotSave": "无法保存"
+  },
+  "aiConsentSettings": {
+    "intro": "您可以自行决定 Theralink 的 AI 能做什么。这些设置由我们的服务器强制执行，而不仅仅是在应用内。您的内容绝不会被用于训练 AI 模型。",
+    "rows": {
+      "aiFeatures": {
+        "title": "AI 支持（Thera）",
+        "description": "关闭后将停用所有 AI 功能。关闭期间，您写的任何内容都不会发送给 AI 模型。"
+      },
+      "personalization": {
+        "title": "个性化建议",
+        "description": "让 Thera 使用你的签到和反思内容，为“今日关注”和洞察提供依据。"
+      },
+      "memory": {
+        "title": "在会话之间记住信息",
+        "description": "保存关于你在意事项的简短记录，让你无需反复重复。"
+      },
+      "therapistSharing": {
+        "title": "与我的治疗师共享摘要",
+        "description": "仅在您与治疗师建立连接时适用，用于控制自动生成的疗程摘要和汇总。"
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "反馈问题",
+    "description": "告诉我们出了什么问题，您的反馈会直接发送给 TheraLink 团队。",
+    "placeholder": "发生了什么？在哪个页面？您原本期望的结果是什么？",
+    "emailLink": "或通过邮件发送附件给我们",
+    "sending": "正在发送…",
+    "submit": "发送反馈",
+    "errors": {
+      "tooShort": "请更详细地描述这个问题。",
+      "notSignedIn": "您必须登录才能反馈问题。"
+    },
+    "toasts": {
+      "sendFailed": "无法发送反馈，请改为发邮件至 info@theralinkapp.me。",
+      "sent": "谢谢——您的反馈已发送给团队。"
+    }
+  },
+  "circleMemberships": {
+    "title": "我的圈子",
+    "description": "您已加入的同伴支持圈子。",
+    "loading": "正在加载...",
+    "emptyState": "您尚未加入任何同伴圈子。",
+    "browseCircles": "浏览圈子",
+    "browseMoreCircles": "浏览更多圈子",
+    "waitlistBadge": "候补名单",
+    "leaveDialog": {
+      "title": "离开圈子？",
+      "description": "确定要离开“{{title}}”吗？您之后仍可重新加入，但可能会被放入候补名单。",
+      "leaving": "正在离开...",
+      "confirm": "离开圈子"
+    },
+    "toasts": {
+      "errorTitle": "出错了",
+      "leaveFailed": "无法离开该圈子，请重试。",
+      "leftTitle": "已离开圈子",
+      "leftDescription": "您已离开“{{title}}”"
+    }
+  },
+  "connectTherapistCard": {
+    "title": "连接治疗师",
+    "descriptionConnected": "您已建立连接。您选择分享的一切都会发送给对方。",
+    "descriptionNotConnected": "收到治疗师的邀请了吗？在此处添加链接或代码。",
+    "connectedWithPrefix": "已连接",
+    "defaultTherapistName": "您的治疗师",
+    "view": "查看",
+    "findTherapist": "或寻找治疗师"
+  },
+  "dangerZoneCard": {
+    "title": "危险操作区",
+    "description": "删除您的账户将匿名化您的数据。与安全相关的日志可能会被保留。",
+    "deleteAccount": "删除账户",
+    "notAuthenticatedError": "未通过身份验证",
+    "genericError": "出现了一些问题。",
+    "dialog": {
+      "title": "删除账户？",
+      "description": "此操作无法撤销。您的个人资料数据将被匿名化，但与安全相关的日志可能出于合规要求而被保留。",
+      "deleting": "正在删除...",
+      "confirm": "是的，删除我的账户"
+    },
+    "toasts": {
+      "deletedTitle": "账户已删除",
+      "deletedDescription": "您的账户已被永久删除。",
+      "errorTitle": "出错了"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "可被发现设置",
+    "sectionHeading": "让新客户能找到你",
+    "sectionDescription": "Theralink 可以将您列示在我们的公开“寻找治疗师”页面上。是否被列示，由您决定，更改会立即生效。",
+    "listMeLabel": "将我列示在 Theralink 的寻找治疗师页面上",
+    "liveBadge": "已上线",
+    "allFieldsRequired": "所有字段均需填写才能上线。修改会立即保存并重新发布。",
+    "displayNameLabel": "公开显示名称",
+    "photoLabel": "照片",
+    "modalityLabel": "治疗流派",
+    "modalityPlaceholder": "例如：整合疗法",
+    "regionLabel": "地区或城市（英国）",
+    "regionPlaceholder": "例如：伦敦、曼彻斯特",
+    "bioLabel": "公开简介（2 句话，最多 280 字符）",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "使用语言",
+    "accreditationBodyLabel": "认证机构",
+    "accreditationBodyPlaceholder": "例如：BACP",
+    "accreditationNumberLabel": "注册编号",
+    "showAccreditationLabel": "公开显示我的认证信息",
+    "focusAreasLabel": "我擅长帮助的方面",
+    "focusAreasPlaceholder": "添加自定义内容（例如：产后焦虑），按回车键确认",
+    "sessionFormatLabel": "疗程形式",
+    "acceptingClientsLabel": "目前正在接受新客户",
+    "saving": "正在保存…",
+    "saveChanges": "保存更改",
+    "saveAndGoLive": "保存并上线",
+    "deleteProfileButton": "删除我的公开档案",
+    "deleteProfileHint": "将您从“寻找治疗师”中移除，并清除您的公开列示信息，您的账户不受影响。",
+    "confirmDeleteProfile": "删除您的公开档案？\n\n此操作将把您从“寻找治疗师”中移除，并清除您的公开列示信息（照片、简介、关注领域等）。您的账户和私人数据不受影响，您可以随时重新创建列示信息。",
+    "modalitySuggestions": [
+      "整合疗法",
+      "认知行为疗法（CBT）",
+      "心理动力学疗法",
+      "以人为中心疗法",
+      "人本主义疗法",
+      "眼动脱敏与再加工（EMDR）",
+      "图式疗法"
+    ],
+    "languageOptions": [
+      "英语",
+      "西班牙语",
+      "法语",
+      "德语",
+      "意大利语",
+      "葡萄牙语",
+      "波兰语",
+      "阿拉伯语",
+      "乌尔都语",
+      "印地语",
+      "普通话",
+      "粤语"
+    ],
+    "sessionFormats": {
+      "in_person": "线下面谈",
+      "online": "线上",
+      "both": "两者皆可"
+    },
+    "toasts": {
+      "updateFailedTitle": "无法更新您的列示信息",
+      "notChangedTitle": "您的列示信息未发生变化",
+      "notChangedDescription": "请重试，如果问题持续出现，请联系 info@theralinkapp.me 获取支持。",
+      "liveTitle": "您已在“寻找治疗师”上线",
+      "liveAddDetails": "请在下方补充您的详细信息，以便客户看到完整档案。",
+      "removedTitle": "已从公开页面移除",
+      "removedDescription": "您将不会出现在“寻找治疗师”页面上。",
+      "uploadFailedTitle": "上传失败",
+      "allFieldsRequiredTitle": "所有字段均为必填项",
+      "allFieldsRequiredDescription": "请在上线前填写完所有字段。",
+      "bioTooLongTitle": "简介过长",
+      "bioTooLongDescription": "请将简介控制在 280 字符以内。",
+      "errorTitle": "出错了",
+      "savedNotListedTitle": "已保存，但尚未上线列示",
+      "liveClientsDescription": "客户现在可以发现并联系您了。",
+      "profileDeletedTitle": "公开档案已删除",
+      "profileDeletedDescription": "您不再列示于“寻找治疗师”页面上。"
+    }
+  },
+  "notificationSettingsCard": {
+    "title": "通知",
+    "description": "选择您希望接收哪些更新。",
+    "dailyQuote": {
+      "label": "每日励志语录",
+      "description": "每天接收一条为您个性化定制的励志语录"
+    },
+    "circleReminders": {
+      "label": "圈子会话提醒",
+      "description": "在您的同伴圈子会话开始前收到通知"
+    },
+    "weeklySummary": {
+      "label": "每周进展摘要",
+      "description": "接收您健康旅程的每周摘要"
+    },
+    "milestones": {
+      "label": "里程碑成就",
+      "description": "在您达成新的里程碑时庆祝一下"
+    },
+    "checkinReminder": {
+      "label": "每日签到提醒",
+      "description": "温和地提醒您完成每日签到"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "首选提醒时间",
+    "description": "我们应该在什么时候轻轻提醒您？过多打扰会降低签到率，所以我们每天只发送一次温和的提醒。",
+    "sendLabel": "在以下时段发送我的每日提醒…",
+    "placeholder": "选择时间",
+    "options": {
+      "morning": "早晨（约上午 9 点）",
+      "lunchtime": "午间（约下午 1 点）",
+      "evening": "晚间（约晚上 7 点）",
+      "off": "关闭，不要提醒我"
+    },
+    "toasts": {
+      "saveFailedTitle": "无法保存"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "清除签到历史",
+    "clearHistoryDescription": "永久删除您所有的心情签到记录",
+    "clearButton": "清除",
+    "retentionNotice": "出于平台政策合规要求，部分与安全相关的数据可能会被保留。",
+    "dialog": {
+      "title": "清除签到历史？",
+      "description": "此操作将永久删除您所有的心情签到记录，且无法撤销。您的趋势数据和洞察分析将被重置。",
+      "clearing": "正在清除...",
+      "confirm": "是的，清除历史记录"
+    },
+    "toasts": {
+      "clearedTitle": "签到记录已清除",
+      "clearedDescription": "您的签到历史已被删除。",
+      "errorTitle": "出错了",
+      "errorDescription": "无法清除签到记录，请重试。"
+    }
+  },
+  "pushNotificationCard": {
+    "title": "提醒",
+    "unsupportedDescription": "此设备或浏览器不支持通知功能。您仍可正常使用 Theralink——没有任何功能依赖于提醒。",
+    "supportedDescription": "在此设备上收到温和的提醒。您可以自行选择时间，也可以一键全部关闭。",
+    "master": {
+      "label": "通知",
+      "blockedDescription": "已被您的浏览器阻止。请在浏览器设置中允许 Theralink 发送通知以开启此功能。",
+      "enabledDescription": "为此设备开启提醒。"
+    },
+    "dailyReminder": {
+      "label": "每日签到提醒",
+      "description": "仅在您尚未签到时发送。"
+    },
+    "reminderTime": {
+      "label": "提醒时间",
+      "description": "按您的当地时间发送。"
+    },
+    "weeklyProgress": {
+      "label": "每周进展",
+      "description": "周日早晨回顾您这一周的情况。"
+    },
+    "focusReminders": {
+      "label": "关注提醒",
+      "description": "当您选择的关注事项到达其时间范围的末尾时提醒您。"
+    },
+    "toasts": {
+      "notEnabledTitle": "通知未开启",
+      "blockedDescription": "您的浏览器正在阻止 Theralink 发送通知，您可以在浏览器设置中允许它们。",
+      "genericFailDescription": "我们目前无法开启通知。",
+      "onTitle": "通知已开启",
+      "onDescription": "我们只会发送您在下方选择的内容。",
+      "offTitle": "通知已关闭"
+    }
+  },
+  "securityHealthCard": {
+    "title": "账户安全状况",
+    "descriptionAllClear": "一切正常。如有需要注意的事项，我们会通知您。",
+    "descriptionIssues": "有几项内容您可以一键修复，以保障账户安全。",
+    "checking": "正在检查您的账户…",
+    "allClear": "一切正常",
+    "checks": {
+      "emailNotVerified": {
+        "title": "邮箱尚未验证",
+        "detail": "验证您的邮箱，以便在失去访问权限时可以找回账户。"
+      },
+      "resendLink": "重新发送链接",
+      "sending": "正在发送…",
+      "twoStepOff": {
+        "title": "两步验证已关闭",
+        "detail": "为每次登录添加来自身份验证器应用的验证码。"
+      },
+      "turnOn": "开启",
+      "staleSignIn": {
+        "title": "距离上次登录已过去很久",
+        "detail": "已超过 30 天，请重新登录以刷新您的会话。"
+      },
+      "reauthenticate": "重新验证身份",
+      "changePassword": {
+        "title": "更新您的密码",
+        "detail": "每隔几个月更新一次是个好习惯，请选择足够长且独特的密码。"
+      },
+      "change": "修改"
+    },
+    "toasts": {
+      "verificationSentTitle": "验证邮件已发送",
+      "verificationSentDescription": "请查看 {{email}} 获取链接。",
+      "resendFailedTitle": "重新发送失败"
+    }
+  },
+  "tourReplayCard": {
+    "title": "产品导览",
+    "therapistDescription": "浏览您的控制台：客户、请求、疗程、笔记、任务分配以及如何被人发现。",
+    "clientDescription": "浏览 Theralink：签到、Thera、您的工具、引导课程与进展。",
+    "cta": "再次进行产品导览"
+  },
+  "twoStepVerificationCard": {
+    "title": "两步验证",
+    "description": "每次登录时，通过身份验证器应用添加额外的验证码。强烈建议治疗师账户开启此功能。",
+    "checking": "正在检查…",
+    "enabledLabel": "已开启",
+    "turnOff": "关闭",
+    "notEnabledLabel": "未开启",
+    "setUp": "设置",
+    "confirmDisable": "关闭两步验证？这会降低您账户的安全性。",
+    "qrAlt": "两步验证二维码",
+    "manualCodeLabel": "或手动输入此代码：",
+    "codeLabel": "6 位验证码",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "验证并启用",
+    "dialog": {
+      "title": "设置两步验证",
+      "description": "使用身份验证器应用（1Password、Authy、Google Authenticator）扫描二维码，然后输入应用显示的 6 位验证码。"
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "已经开启",
+      "alreadyEnabledDescription": "该账户的两步验证已经开启。",
+      "enrollFailedTitle": "无法开始设置",
+      "enabledTitle": "两步验证已启用",
+      "enabledDescription": "下次登录时将要求您输入验证码。",
+      "verificationFailedTitle": "验证失败",
+      "disableFailedTitle": "无法关闭",
+      "disabledTitle": "两步验证已关闭"
+    }
   }
 }

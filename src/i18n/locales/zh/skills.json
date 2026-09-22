@@ -78,5 +78,21 @@
     "title": "今日推荐技能",
     "basedOn": "根据您最近的签到",
     "tryThis": "试试这个"
+  },
+  "skillsPanel": {
+    "description": "这些是你反复练习的技能。每次回顾都会让它变得更容易掌握，你的练习记录也会被保存到历史中。",
+    "searchPlaceholder": "搜索技能",
+    "searchAriaLabel": "搜索技能",
+    "categories": {
+      "all": "全部",
+      "breathing": "呼吸",
+      "grounding": "扎根练习",
+      "cognitive": "思维",
+      "behavioral": "行动",
+      "emotional": "情绪",
+      "social": "人际"
+    },
+    "noMatch": "暂时没有匹配的技能。",
+    "clearSearch": "清除搜索"
   }
 }

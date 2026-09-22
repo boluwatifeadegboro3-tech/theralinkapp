@@ -64,5 +64,79 @@
     "referrals": "您的推荐",
     "pending": "待处理",
     "converted": "已转换"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "情绪螺旋打断",
+        "benefit": "在最需要时获得无限次危机支持"
+      },
+      "calmNow": {
+        "title": "即刻平静",
+        "benefit": "无限次个性化的平静技巧"
+      },
+      "aiChat": {
+        "title": "AI 签到",
+        "benefit": "与你的 AI 伙伴无限次对话"
+      }
+    },
+    "dailyLimitReached": "已达每日上限",
+    "usedAllowance": "您今天的 {{feature}} 额度已用完。",
+    "resetsIn_one": "将在 {{count}} 小时后重置",
+    "resetsIn_other": "将在 {{count}} 小时后重置",
+    "upgradeToPremium": "升级到高级版",
+    "monthly": "按月",
+    "annual": "按年",
+    "perYear": "/年",
+    "maybeLater": "以后再说"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "出错了",
+    "checkoutErrorDesc": "无法开始结账，请重试。",
+    "manageErrorDesc": "无法打开订阅管理。",
+    "premiumActive": "高级版已激活",
+    "renewsOn": "将于 {{date}} 续订",
+    "manageSubscription": "管理订阅",
+    "upgradeToPremium": "升级到高级版",
+    "unlimitedAiChat": "无限 AI 对话及更多功能",
+    "upgrade": "升级",
+    "premium": "高级版",
+    "monthly": "按月",
+    "annual": "按年",
+    "perMonth": "/月",
+    "perYear": "/年",
+    "subscribeMonthly": "按月订阅",
+    "subscribeAnnually": "按年订阅"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "带记忆功能的无限 AI 陪伴指导",
+      "unlimitedSpiralCalmNow": "无限次情绪螺旋打断和即刻平静",
+      "contextAware": "了解上下文的个性化回应",
+      "nightMode": "夜间模式",
+      "priorityAccess": "优先体验新功能"
+    },
+    "welcomeTitle": "欢迎加入高级版！🎉",
+    "thankYou": "感谢您的订阅！现在您已可使用全部高级功能。",
+    "unlockedFeatures": "您已解锁的功能：",
+    "receiptNotice": "Stripe 已将收据发送至您的邮箱。",
+    "tryAiCoaching": "立即体验 AI 陪伴指导",
+    "continueToDashboard": "继续前往仪表板"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "已达每日上限",
+    "usedAllMessages": "您今天的 {{limit}} 条免费 AI 消息已全部用完。升级到高级版即可无限对话。",
+    "upgradeToPremium": "升级到高级版",
+    "messagesLeft_one": "今天还剩 {{count}} 条消息",
+    "messagesLeft_other": "今天还剩 {{count}} 条消息",
+    "upgrade": "升级"
+  },
+  "page": {
+    "meta": {
+      "title": "订阅 | Theralink",
+      "description": "管理您的 Theralink 订阅。"
+    },
+    "backToDashboard": "返回仪表板",
+    "heading": "订阅"
   }
 }
