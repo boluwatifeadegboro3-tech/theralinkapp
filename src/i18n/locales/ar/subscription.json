@@ -79,5 +79,79 @@
     "referrals": "إحالاتك",
     "pending": "معلقة",
     "converted": "محولة"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "كسر الدوامة",
+        "benefit": "دعم غير محدود وقت الأزمات، عندما تكون بأمسّ الحاجة إليه"
+      },
+      "calmNow": {
+        "title": "تهدئة فورية",
+        "benefit": "تقنيات تهدئة شخصية بلا حدود"
+      },
+      "aiChat": {
+        "title": "تسجيلات مع ثيرا",
+        "benefit": "محادثات غير محدودة مع رفيقك الذكي"
+      }
+    },
+    "dailyLimitReached": "وصلت إلى الحد اليومي",
+    "usedAllowance": "لقد استخدمت رصيدك اليومي من {{feature}}.",
+    "resetsIn_one": "تتم إعادة الضبط خلال ساعة",
+    "resetsIn_other": "تتم إعادة الضبط خلال {{count}} ساعات",
+    "upgradeToPremium": "الترقية إلى بريميوم",
+    "monthly": "شهري",
+    "annual": "سنوي",
+    "perYear": "/سنة",
+    "maybeLater": "ربما لاحقاً"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "خطأ",
+    "checkoutErrorDesc": "تعذّر بدء عملية الدفع. يرجى المحاولة مرة أخرى.",
+    "manageErrorDesc": "تعذّر فتح إدارة الاشتراك.",
+    "premiumActive": "بريميوم مُفعّل",
+    "renewsOn": "يتجدد في {{date}}",
+    "manageSubscription": "إدارة الاشتراك",
+    "upgradeToPremium": "الترقية إلى بريميوم",
+    "unlimitedAiChat": "محادثة غير محدودة مع ثيرا والمزيد",
+    "upgrade": "ترقية",
+    "premium": "بريميوم",
+    "monthly": "شهري",
+    "annual": "سنوي",
+    "perMonth": "/شهر",
+    "perYear": "/سنة",
+    "subscribeMonthly": "اشترك شهرياً",
+    "subscribeAnnually": "اشترك سنوياً"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "توجيه ذكي غير محدود يتذكّر سياقك",
+      "unlimitedSpiralCalmNow": "كسر الدوامة والتهدئة الفورية بلا حدود",
+      "contextAware": "استجابات شخصية تراعي سياقك",
+      "nightMode": "وضع ليلي",
+      "priorityAccess": "أولوية الوصول إلى الميزات الجديدة"
+    },
+    "welcomeTitle": "أهلاً بك في بريميوم! 🎉",
+    "thankYou": "شكراً لاشتراكك! أصبح لديك الآن وصول إلى جميع ميزات بريميوم.",
+    "unlockedFeatures": "الميزات التي أصبحت متاحة لك:",
+    "receiptNotice": "تم إرسال إيصال إلى بريدك الإلكتروني من Stripe.",
+    "tryAiCoaching": "جرّب التوجيه الذكي الآن",
+    "continueToDashboard": "متابعة إلى لوحة التحكم"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "وصلت إلى الحد اليومي",
+    "usedAllMessages": "لقد استخدمت جميع رسائلك المجانية البالغة {{limit}} لهذا اليوم. رقِّ إلى بريميوم لمحادثات غير محدودة.",
+    "upgradeToPremium": "الترقية إلى بريميوم",
+    "messagesLeft_one": "بقيت لك {{count}} رسالة اليوم",
+    "messagesLeft_other": "بقيت لك {{count}} رسائل اليوم",
+    "upgrade": "ترقية"
+  },
+  "page": {
+    "meta": {
+      "title": "الاشتراك | ثيرالينك",
+      "description": "أدر اشتراكك في ثيرالينك."
+    },
+    "backToDashboard": "العودة إلى لوحة التحكم",
+    "heading": "الاشتراك"
   }
 }

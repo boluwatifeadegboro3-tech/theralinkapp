@@ -10,7 +10,8 @@
     "congratulations": "تهانينا!",
     "youEarned": "لقد حصلت على شارة",
     "badge": "",
-    "continue": "متابعة"
+    "continue": "متابعة",
+    "awesome": "رائع!"
   },
   "categories": {
     "checkins": "التسجيلات",
@@ -45,5 +46,11 @@
     "first_circle": "انضم لدائرة دعمك الأولى",
     "skill_master": "تدرب على 10 مهارات مختلفة",
     "first_skill": "تدرب على مهارتك الأولى"
+  },
+  "list": {
+    "loading": "جارٍ تحميل الإنجازات...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "لم تُفتح أي إنجازات بعد.",
+    "keepGoing": "واصل التقدم لتحصل على أول وسام لك!"
   }
 }
