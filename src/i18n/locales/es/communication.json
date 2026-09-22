@@ -40,5 +40,8 @@
     "cancelSessionDescription": "¿Estás seguro de que quieres cancelar esta sesión de video? Esta acción no se puede deshacer.",
     "keepSession": "Mantener sesión",
     "cancelSession": "Cancelar sesión"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Asistente Thera"
   }
 }
