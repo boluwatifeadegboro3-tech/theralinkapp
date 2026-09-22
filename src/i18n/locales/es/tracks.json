@@ -63,5 +63,344 @@
     "healing-relationships": "Sanar Relaciones",
     "beating-burnout": "Vencer el Agotamiento",
     "stopping-overthinking": "Dejar de Pensar Demasiado"
+  },
+  "libraryPage": {
+    "pageTitle": "Biblioteca · Theralink",
+    "pageDescription": "Lecturas bajo demanda y programas más largos. Sin presión de curso. Toca lo que te ayude ahora mismo.",
+    "heading": "Biblioteca",
+    "backAriaLabel": "Atrás",
+    "description": "Un lugar al que volver, no un temario. Nada aquí necesita terminarse. Toca lo que te ayude ahora mismo.",
+    "programsTitle": "Programas",
+    "programsDescription": "Recorridos más largos por la ansiedad, el ánimo bajo, la regulación emocional y más. Léelos en cualquier orden. Sin racha que perder.",
+    "footer": "Puedes saltarte hoy."
+  },
+  "bookmarkButton": {
+    "removedToast": "Quitado de favoritos",
+    "addedToast": "Añadido a favoritos",
+    "errorTitle": "Error",
+    "errorDescription": "Algo salió mal. Por favor inténtalo de nuevo.",
+    "saved": "Guardado",
+    "ariaRemove": "Quitar de favoritos",
+    "ariaAdd": "Añadir a favoritos"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "Encuentra una posición cómoda. Deja que tus hombros caigan.",
+      "t15": "Empieza a notar tu respiración. No necesitas cambiarla.",
+      "t30": "Con cada exhalación, suelta un poco más.",
+      "t45": "Lo estás haciendo muy bien. Solo estate aquí.",
+      "t60": "Ya vas por la mitad. Nota cómo se siente tu cuerpo ahora.",
+      "t75": "Deja que los pensamientos pasen como nubes.",
+      "t90": "Vuelve tu atención a este momento.",
+      "t105": "Ya casi. Te quedaste con esto."
+    },
+    "practiceComplete": "Práctica Completada",
+    "stayedPresent": "Estuviste presente durante {{minutes}} minutos. Eso requiere fortaleza.",
+    "breatheIn": "Inhala...",
+    "hold": "Sostén...",
+    "breatheOut": "Exhala...",
+    "noPressure": "Sin presión. Cierra cuando quieras."
+  },
+  "lessonCard": {
+    "audioIssueTitle": "Problema de reproducción de audio",
+    "srLessonNumber": "Lección {{number}}: ",
+    "ttsLessonIntro": "Lección {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " Ejercicio: {{name}}. ",
+    "ttsPurposePrefix": "Propósito: {{purpose}}. ",
+    "ariaLoadingAudio": "Cargando audio",
+    "ariaPauseAudio": "Pausar audio",
+    "ariaPlayAudio": "Reproducir audio de esta lección",
+    "exerciseLabel": "Ejercicio",
+    "purposeLabel": "Propósito: {{purpose}}",
+    "instructionsLabel": "Instrucciones"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "Mañana",
+      "midday": "Mediodía",
+      "evening": "Noche",
+      "anytime": "En cualquier momento"
+    },
+    "audioIssueTitle": "Problema de reproducción de audio",
+    "lessonFallbackTitle": "Lección {{number}}",
+    "lessonProgress": "Lección {{current}} de {{total}}",
+    "goToLesson": "Ir a la lección {{number}}",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "takeYourTime": "Tómate tu tiempo con cada lección.",
+    "whyThisHappens": "Por qué sucede esto",
+    "whatToDo": "Qué hacer",
+    "suggestedTime": "Tiempo sugerido: {{time}}",
+    "estimatedDuration": "~5 min",
+    "todaysAction": "La acción de hoy",
+    "lowEnergyPrefix": "Si hoy se siente pesado, esto también cuenta:",
+    "buildingPattern": "Cada vez que practicas esto, construyes un patrón en el que tu mente puede confiar.",
+    "enoughForNow": "Esto es suficiente por ahora.",
+    "pause": "Pausar",
+    "listen": "Escuchar",
+    "ttsWhyThisHappens": "Por qué sucede esto.",
+    "ttsWhatToDo": "Qué hacer.",
+    "ttsLowEnergyPrefix": "Si hoy se siente pesado, esto también cuenta: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "¿Te ayudó esto hoy?",
+    "subtitle": "Tu respuesta honesta nos ayuda a apoyarte mejor.",
+    "yes": "Sí",
+    "somewhat": "Algo",
+    "no": "No",
+    "skip": "Omitir por ahora"
+  },
+  "moduleView": {
+    "backToTrack": "Volver a {{trackName}}",
+    "trackLessonProgress": "{{trackName}} · Lección {{current}} de {{total}}",
+    "practiceWithGuidance": "Practicar con Guía (2 min)",
+    "completed": "Completado",
+    "markAsComplete": "Marcar como Completado"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "En qué ayuda esta guía",
+      "midpoint": "Ya vas por la mitad. recuerda por qué empezaste",
+      "completion": "Lo lograste. esto es lo que trabajaste para conseguir"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "Cuando esto fue difícil antes, esto ayudó"
+  },
+  "timeAnchorBadge": {
+    "morning": "Ancla de la mañana",
+    "midday": "Reinicio de mediodía",
+    "evening": "Cierre de la noche",
+    "anytime": "En cualquier momento"
+  },
+  "trackCompletionScreen": {
+    "title": "Completaste esta guía",
+    "showingUpCounts": "Presentarte cuenta. Hiciste el trabajo.",
+    "whatNext": "¿Qué sigue?",
+    "repeatLater": "Repetir esta guía más tarde",
+    "repeatLaterDesc": "Vuelve cuando la necesites",
+    "startNext": "Empezar: {{trackName}}",
+    "recommendedNextStep": "Siguiente paso recomendado",
+    "joinCircle": "Unirse a {{circleName}}",
+    "circleLabel": "Círculo {{label}}",
+    "circleTime": "{{day}}s a las {{time}}",
+    "spotsAvailable_one": "{{count}} cupo disponible",
+    "spotsAvailable_other": "{{count}} cupos disponibles",
+    "joinWaitlist": "Unirse a la lista de espera",
+    "joinRelatedCircle": "Unirse a un círculo de pares relacionado",
+    "connectWithOthers": "Conectar con otras personas (opcional)",
+    "returnToDashboard": "Volver al panel",
+    "days": {
+      "sunday": "Domingo",
+      "monday": "Lunes",
+      "tuesday": "Martes",
+      "wednesday": "Miércoles",
+      "thursday": "Jueves",
+      "friday": "Viernes",
+      "saturday": "Sábado"
+    }
+  },
+  "trackFinder": {
+    "heading": "Cuéntanos qué estás viviendo ahora mismo",
+    "placeholder": "Por ejemplo: sigo despertando con temor al trabajo",
+    "emptyText": "Nada coincidió aún con esas palabras. Intenta nombrar el sentimiento, como ansioso, en duelo o agotado.",
+    "openLabel": "Abrir esta guía"
+  },
+  "trackIntro": {
+    "helpsWith": "En qué ayuda esta guía",
+    "forLabel": "Para:",
+    "disclaimer": "Este es contenido de autoayuda, no terapia ni atención médica. No diagnostica ni trata condiciones. Si necesitas apoyo profesional, por favor busca ayuda de un proveedor calificado.",
+    "defaultOutcome": "Esta guía te ayuda a entender lo que está pasando y a dar pequeños pasos para afrontarlo mejor en tu vida diaria.",
+    "whoItsFor": {
+      "anxiety": "Cualquiera que experimente preocupación frecuente o pensamientos ansiosos",
+      "depression": "Cualquiera que esté pasando por un ánimo bajo o se sienta desconectado/a",
+      "stress": "Cualquiera que se sienta abrumado/a o exigido/a al límite",
+      "transition": "Cualquiera que esté navegando grandes cambios de vida o incertidumbre",
+      "relationships": "Cualquiera que trabaje en conexiones más saludables con los demás",
+      "grief": "Cualquiera que esté procesando una pérdida o un final significativo",
+      "selfWorth": "Cualquiera que trabaje en su relación consigo mismo/a",
+      "sleep": "Cualquiera que tenga dificultades para descansar o dormir",
+      "addiction": "Cualquiera que trabaje para recuperar el control sobre patrones adictivos o compulsivos",
+      "default": "Cualquiera que busque apoyo suave y práctico"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{completed}} de {{total}} módulos"
+  },
+  "trackToolsSection": {
+    "title": "Herramientas de la Guía",
+    "availableCount": "({{count}} disponibles)",
+    "backToTools": "← Volver a herramientas",
+    "intro": "Herramientas especializadas para apoyar tu recorrido en esta guía.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "Escalera de Exposición",
+          "description": "Enfrenta miedos gradualmente, paso a paso, con progreso registrado"
+        },
+        "thoughtChallenger": {
+          "name": "Cuestionador de Pensamientos",
+          "description": "Examina y replantea pensamientos ansiosos usando TCC"
+        },
+        "worryTime": {
+          "name": "Programador de Tiempo de Preocupación",
+          "description": "Contiene la preocupación en una ventana fija para que no domine tu día"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "Diagnóstico de Agotamiento",
+          "description": "Mide tu agotamiento en 3 dimensiones clínicas"
+        },
+        "energyAudit": {
+          "name": "Auditoría de Energía",
+          "description": "Identifica qué drena y qué restaura tu energía cada día"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "Registro de Activación Conductual",
+          "description": "Programa actividades que traen placer y sensación de logro"
+        },
+        "thoughtChallenger": {
+          "name": "Cuestionador de Pensamientos",
+          "description": "Cuestiona los pensamientos automáticos negativos con evidencia"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "Árbol de Preocupaciones",
+          "description": "Decide si una preocupación es accionable o hay que soltarla"
+        },
+        "ruminationTimer": {
+          "name": "Temporizador de Rumiación",
+          "description": "Contiene la rumiación en una ventana de 10 minutos y luego redirige"
+        },
+        "thoughtChallenger": {
+          "name": "Cuestionador de Pensamientos",
+          "description": "Rompe el ciclo examinando la evidencia de tus pensamientos"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "Cuestionador de Pensamientos",
+          "description": "Replantea pensamientos catastróficos o poco útiles impulsados por el estrés"
+        },
+        "worryTime": {
+          "name": "Programador de Tiempo de Preocupación",
+          "description": "Contiene los pensamientos de estrés en una ventana designada"
+        },
+        "energyAudit": {
+          "name": "Auditoría de Energía",
+          "description": "Identifica qué está drenando tu energía y restaura el equilibrio"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "Plantillas de Comunicación",
+          "description": "Guiones listos para conversaciones difíciles"
+        },
+        "boundaryBuilder": {
+          "name": "Constructor de Límites",
+          "description": "Define, practica y registra tus límites personales"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "Traductor del Crítico Interior",
+          "description": "Traduce la autocrítica dura a un lenguaje de autocompasión"
+        },
+        "thoughtChallenger": {
+          "name": "Cuestionador de Pensamientos",
+          "description": "Cuestiona las creencias que tu crítico interior usa en tu contra"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "Habilidad TIPP",
+          "description": "Técnica fisiológica de TDC. reduce emociones abrumadoras con rapidez"
+        },
+        "thoughtChallenger": {
+          "name": "Cuestionador de Pensamientos",
+          "description": "Examina los pensamientos que impulsan la desregulación emocional"
+        },
+        "ruminationTimer": {
+          "name": "Temporizador de Rumiación",
+          "description": "Contiene los pensamientos emocionales repetitivos en una ventana de tiempo limitada"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "Rastreador de Confianza Social",
+          "description": "Establece y registra pequeños desafíos de exposición social para ganar confianza"
+        },
+        "innerCriticTranslator": {
+          "name": "Traductor del Crítico Interior",
+          "description": "Aborda la voz autocrítica que hace más difíciles las situaciones sociales"
+        },
+        "communicationTemplates": {
+          "name": "Plantillas de Comunicación",
+          "description": "Guiones para iniciar y mantener conversaciones"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "Programador de Bloques de Enfoque",
+          "description": "Bloques estilo Pomodoro con un registro de distracciones para proteger el trabajo profundo"
+        },
+        "ruminationTimer": {
+          "name": "Temporizador de Rumiación",
+          "description": "Evita que los bucles mentales descarrilen tu concentración"
+        },
+        "worryTime": {
+          "name": "Programador de Tiempo de Preocupación",
+          "description": "Aparca preocupaciones intrusivas para que no interrumpan tu enfoque"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "Hoja de Trabajo de Disposición al Cambio",
+          "description": "Identifica tu etapa de cambio y lo que necesitas para avanzar"
+        },
+        "worryTree": {
+          "name": "Árbol de Preocupaciones",
+          "description": "Separa la incertidumbre accionable de las cosas fuera de tu control"
+        },
+        "thoughtChallenger": {
+          "name": "Cuestionador de Pensamientos",
+          "description": "Cuestiona el pensamiento catastrófico sobre lo que significa el cambio"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "Temporizador de Surf de Impulsos",
+          "description": "Técnica guiada de 15 minutos para dejar pasar los antojos sin actuar sobre ellos"
+        },
+        "behavioralActivation": {
+          "name": "Registro de Activación Conductual",
+          "description": "Sustituye conductas impulsadas por el impulso con actividades positivas"
+        },
+        "thoughtChallenger": {
+          "name": "Cuestionador de Pensamientos",
+          "description": "Cuestiona los pensamientos racionalizadores que preceden a una recaída"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "Programas de autoayuda estructurados con módulos diseñados por expertos.",
+    "riskFlagNotice": "El acceso a las guías está temporalmente limitado. Por favor visita la página de Obtener Ayuda.",
+    "saveProgressError": "No se pudo guardar tu progreso. Por favor inténtalo de nuevo.",
+    "saveFeedbackError": "No se pudo guardar tu comentario, pero tu progreso sigue registrado.",
+    "premiumGate": {
+      "title": "Las Guías Guiadas son una Función Premium",
+      "description": "Desbloquea todas las guías de autoayuda guiadas con módulos estructurados para ayudarte a construir habilidades duraderas.",
+      "features": [
+        "6+ guías de aprendizaje estructuradas",
+        "Módulos diseñados por expertos",
+        "Seguimiento de progreso e hitos",
+        "Ritmo personalizado"
+      ]
+    }
   }
 }
