@@ -1041,6 +1041,355 @@
     "notePlaceholder": "Eine kurze Zeile. was hat Sie dazu gebracht, an diese Person zu denken?",
     "cancel": "Abbrechen",
     "sending": "Wird gesendet…",
-    "sendSuggestion": "Vorschlag senden"
+    "sendSuggestion": "Vorschlag senden",
+    "errorTitle": "Vorschlag konnte nicht gesendet werden",
+    "sentTitle": "Vorschlag gesendet",
+    "sentDesc": "{{name}} sieht ihn auf seinem Dashboard.",
+    "tryPrefix": "Probieren: {{label}}",
+    "journalPromptTitle": "Ein Tagebuch-Impuls für Sie",
+    "journalPrompts": [
+      "Was war diese Woche am schwersten zu benennen?",
+      "Wann haben Sie sich zuletzt am meisten wie Sie selbst gefühlt?",
+      "Was weiß Ihr Körper, das Ihr Verstand noch nicht eingeholt hat?",
+      "Was würde sich heute wie Freundlichkeit zu sich selbst anfühlen?"
+    ]
+  },
+  "therapistAdminView": {
+    "title": "Admin",
+    "description": "Verwalten Sie Ihr Abonnement und Ihre Moderationseinstellungen."
+  },
+  "therapistAnalyticsView": {
+    "title": "Analysen",
+    "description": "Zusammengefasste Signale über Ihre gesamte Klientenliste. Details zu einzelnen Klienten finden Sie in der Klienten-Ansicht.",
+    "activeClients": "Aktive Klienten",
+    "moodTrendingUp": "Stimmung verbessert sich",
+    "moodTrendingDown": "Stimmung verschlechtert sich",
+    "riskFlags": "Risikomeldungen",
+    "homeworkCompletion": "Abschlussquote bei Aufgaben",
+    "sessionsThisWeek": "Sitzungen diese Woche",
+    "highlyEngaged": "Sehr engagiert",
+    "avgLatestMood": "Ø letzte Stimmung",
+    "scaleHint": "Skala 1–10",
+    "footerNote": "Nur eine Gesamtübersicht. Um sich mit einem einzelnen Klienten zu befassen, öffnen Sie dessen Profil in der Klienten-Ansicht."
+  },
+  "therapistCard": {
+    "defaultName": "Therapeut",
+    "verified": "Verifizierter Therapeut",
+    "review_one": "({{count}} Bewertung)",
+    "review_other": "({{count}} Bewertungen)",
+    "newToPlatform": "Neu auf der Plattform",
+    "freeFirstConsultation": "Kostenloses Erstgespräch",
+    "perSession": "{{amount}}/Sitzung",
+    "contactForPricing": "Für Preise kontaktieren",
+    "available": "Verfügbar",
+    "notTakingNewClients": "Nimmt keine neuen Klienten an",
+    "tapToViewProfile": "Zum vollständigen Profil tippen"
+  },
+  "therapistReviews": {
+    "reviews": "Bewertungen",
+    "noReviews": "Noch keine Bewertungen.",
+    "review_one": "({{count}} Bewertung)",
+    "review_other": "({{count}} Bewertungen)",
+    "anonymous": "Anonym"
+  },
+  "therapistDiscoveryPanel": {
+    "searchPlaceholder": "Nach Name, Thema, Therapieart oder Sprache suchen…",
+    "searchAriaLabel": "Therapeuten suchen",
+    "locationAriaLabel": "Standort",
+    "anywhereWorldwide": "Überall weltweit",
+    "onlineRemote": "Online / aus der Ferne",
+    "quickPicks": "Schnellauswahl:",
+    "acceptingClients": "Nimmt Klienten an",
+    "moreFilters": "Weitere Filter",
+    "whatTheyHelpWith": "Wobei sie helfen",
+    "modality": "Methode",
+    "languagesSpoken": "Gesprochene Sprachen",
+    "sessionFormat": "Sitzungsformat",
+    "any": "Beliebig",
+    "inPerson": "Persönlich",
+    "online": "Online",
+    "both": "Beides",
+    "acceptingNewClients": "Nimmt neue Klienten an",
+    "loading": "Wird geladen…",
+    "noMatches": "Dazu passt noch kein Therapeut. unser Netzwerk wächst weltweit. Sie können auch die externen Verzeichnisse unten erkunden.",
+    "quickPickOptions": {
+      "anxiety": "Angst",
+      "depression": "Depression",
+      "trauma": "Trauma",
+      "relationships": "Beziehungen",
+      "grief": "Trauer",
+      "stressBurnout": "Stress & Burnout"
+    }
+  },
+  "therapistBottomNav": {
+    "items": {
+      "home": "Start",
+      "clients": "Klienten",
+      "requests": "Anfragen",
+      "alerts": "Meldungen",
+      "messages": "Nachrichten",
+      "sessions": "Sitzungen",
+      "insights": "Thera-Einblicke",
+      "profile": "Profil",
+      "analytics": "Analysen",
+      "tasks": "Aufgaben",
+      "workspace": "Arbeitsbereich",
+      "admin": "Abrechnung & Plan",
+      "settings": "Einstellungen"
+    },
+    "navAriaLabel": "Therapeuten-Navigation",
+    "more": "Mehr",
+    "navigateToWithBadge": "Zu {{label}} wechseln, {{count}} wartend",
+    "navigateTo": "Zu {{label}} wechseln"
+  },
+  "therapistEmptyState": {
+    "heading": "Fügen Sie Ihren ersten Klienten hinzu, um <1>Theralink</1> in Aktion zu sehen.",
+    "subtitle": "Ihr Dashboard füllt sich in dem Moment, in dem ein Klient eincheckt. Ein Schritt.",
+    "addFirstClient": "Ihren ersten Klienten hinzufügen",
+    "browseAnyway": "Konsole trotzdem durchsehen"
+  },
+  "therapistFeatureGate": {
+    "tiers": {
+      "free": "Kostenlos",
+      "starter": "Starter",
+      "pro": "Pro",
+      "enterprise": "Enterprise"
+    },
+    "customPrice": "Individuell",
+    "redirecting": "Wird weitergeleitet...",
+    "upgradeToTier": "Auf {{tier}} upgraden",
+    "upgradeBody": "Sie sind im <strong>{{current}}</strong>-Plan. Upgraden Sie auf <strong>{{target}}</strong>, um diese Funktion freizuschalten."
+  },
+  "therapistInsightsView": {
+    "title": "Thera-Einblicke",
+    "subtitle": "Signale, die Thera über Ihre aktive Klientenliste hinweg bemerkt hat. Mit einem Antippen als private Notiz ablegen.",
+    "filters": {
+      "all": "Alle",
+      "high": "Hohe Priorität",
+      "unread": "Nicht bearbeitet"
+    },
+    "loading": "Wird geladen…",
+    "insightCount_one": "{{count}} Einblick",
+    "insightCount_other": "{{count}} Einblicke",
+    "loadingInsights": "Einblicke werden geladen…",
+    "empty": "Gerade keine Thera-Einblicke. Neue Signale erscheinen hier, sobald Klienten einchecken und reflektieren.",
+    "defaultClientName": "Klient",
+    "signalCount_one": "{{count}} Signal",
+    "signalCount_other": "{{count}} Signale",
+    "defaultInsightTitle": "Thera hat etwas bemerkt",
+    "actedOn": "Bearbeitet",
+    "cannotFileTitle": "Diese Notiz kann nicht abgelegt werden",
+    "cannotFileDesc": "Dieser Klient ist nicht mit einem Datensatz verknüpft, der Sitzungsnotizen unterstützt.",
+    "saveNoteFailedTitle": "Notiz konnte nicht gespeichert werden",
+    "filedAsNote": "Als private Notiz abgelegt",
+    "dismissFailedTitle": "Konnte nicht verworfen werden",
+    "filing": "Wird abgelegt…",
+    "applyAsNote": "Als Notiz übernehmen",
+    "dismissAria": "Einblick verwerfen"
+  },
+  "therapistInviteLinkCard": {
+    "loadFailedTitle": "Ihr Einladungslink konnte nicht geladen werden",
+    "linkCopied": "Link kopiert",
+    "codeCopied": "Code kopiert",
+    "copyFailed": "Kopieren fehlgeschlagen",
+    "shareTitle": "Tritt mir auf Theralink bei",
+    "shareText": "Nutzen Sie diesen privaten Link, um sich mit mir auf Theralink zu verbinden.",
+    "refreshFailedTitle": "Link konnte nicht aktualisiert werden",
+    "newLinkTitle": "Neuer Einladungslink erstellt",
+    "newLinkDesc": "Jeder vorherige Link ist jetzt inaktiv.",
+    "body": "Teilen Sie dies mit einem Klienten. Wenn er sich bei Theralink registriert und den Link bei Schritt 3 einfügt, werden Sie automatisch verbunden. Dieser Link läuft nicht ab — sobald ein Klient ihn nutzt, wird automatisch ein neuer Link erstellt, damit er von niemand anderem verwendet werden kann.",
+    "shareableLink": "Teilbarer Link",
+    "loading": "Wird geladen…",
+    "copyLinkAria": "Link kopieren",
+    "shortCode": "Kurzcode (falls kein Link eingefügt werden kann)",
+    "shortCodeLoading": "…",
+    "copyCodeAria": "Code kopieren",
+    "share": "Teilen",
+    "generateNewLink": "Neuen Link erstellen",
+    "toggleAria": "Einladungslink umschalten",
+    "cardTitle": "Ihr Klienten-Einladungslink"
+  },
+  "therapistLayout": {
+    "clientDashboardAria": "Klienten-Dashboard öffnen",
+    "clientDashboard": "Klienten-Dashboard"
+  },
+  "therapistMessagesView": {
+    "title": "Nachrichten",
+    "subtitle": "Jedes Gespräch über Ihre gesamte Klientenliste, an einem Ort.",
+    "noConnectedClients": "Noch keine verbundenen Klienten.",
+    "defaultClientName": "Klient",
+    "noMessagesYet": "Noch keine Nachrichten",
+    "backAria": "Zurück zu den Gesprächen",
+    "selectConversation": "Wählen Sie ein Gespräch, um Nachrichten anzuzeigen."
+  },
+  "therapistNotificationsView": {
+    "groups": {
+      "today": "Heute",
+      "yesterday": "Gestern",
+      "thisWeek": "Früher diese Woche",
+      "thisMonth": "Früher diesen Monat",
+      "older": "Älter"
+    },
+    "title": "Benachrichtigungen",
+    "subtitleUnread_one": "{{count}} ungelesen. Alles, was eine Antwort braucht, finden Sie unter Anfragen.",
+    "subtitleUnread_other": "{{count}} ungelesen. Alles, was eine Antwort braucht, finden Sie unter Anfragen.",
+    "subtitleCaughtUp": "Alles gelesen. Alles, was eine Antwort braucht, finden Sie unter Anfragen.",
+    "markAllRead": "Alle als gelesen markieren",
+    "loading": "Wird geladen…",
+    "emptyTitle": "Nichts Neues",
+    "emptyDesc": "Klientensignale und Plattform-Updates erscheinen hier.",
+    "markRead": "Als gelesen markieren",
+    "dismiss": "Verwerfen"
+  },
+  "therapistProfileView": {
+    "title": "Berufliches Profil",
+    "subtitle": "Bearbeiten Sie, was Klienten sehen. Klienten sehen Ihre Berufserfahrung, niemals Ihre Zulassungsdetails.",
+    "verified": "Verifiziert",
+    "save": "Speichern",
+    "saving": "Wird gespeichert…",
+    "saveFailedTitle": "Speichern fehlgeschlagen",
+    "savedTitle": "Gespeichert",
+    "sectionSavedDesc": "{{label}} aktualisiert.",
+    "sections": {
+      "identity": {
+        "title": "Öffentliche Identität",
+        "subtitle": "Wie Klienten Sie in der Suche und auf Ihrem Profil sehen."
+      },
+      "clinical": {
+        "title": "Wie ich arbeite",
+        "subtitle": "Ansatz, Methoden, Spezialgebiete und Sprachen. Ein Eintrag pro Zeile, wenn er ein Komma enthält."
+      },
+      "fees": {
+        "title": "Honorare & Sitzungsdetails",
+        "subtitle": "Satz, Hinweis zu gestaffelten Preisen, Formate und übliche Antwortzeit."
+      },
+      "availability": {
+        "title": "Wöchentliche Verfügbarkeit",
+        "subtitle": "Legen Sie die Zeiten fest, zu denen Sie für neue Sitzungen verfügbar sind."
+      },
+      "fit": {
+        "title": "Passung & Stil",
+        "subtitle": "Helfen Sie Klienten zu entscheiden, ob Sie der richtige Therapeut für sie sind."
+      },
+      "delete": {
+        "title": "Profil löschen",
+        "subtitle": "Entfernen Sie Ihr Therapeutenkonto und alle zugehörigen Daten dauerhaft."
+      }
+    },
+    "fields": {
+      "displayName": "Anzeigename",
+      "pronouns": "Pronomen",
+      "pronounsPlaceholder": "sie/ihr",
+      "professionalTitle": "Berufsbezeichnung",
+      "professionalTitlePlaceholder": "z. B. Berater, Psychotherapeutin, Dr.",
+      "professionalTitleHelp": "Wird in Begrüßungen und auf Ihrem Profil verwendet. Leer lassen, um nur Ihren Namen anzuzeigen.",
+      "welcomeMessage": "Willkommensnachricht",
+      "welcomeMessagePlaceholder": "Eine kurze Nachricht, die Klienten sehen, wenn sie Ihr Profil öffnen.",
+      "bio": "Bio",
+      "bannerUrl": "URL des Bannerbilds",
+      "introVideoUrl": "URL des Vorstellungsvideos",
+      "introVideoUrlPlaceholder": "https://...",
+      "howIWork": "Wie ich arbeite",
+      "howIWorkPlaceholder": "Beschreiben Sie Ihren therapeutischen Ansatz und wie eine typische Sitzung aussieht.",
+      "modalities": "Methoden (eine pro Zeile)",
+      "specialties": "Spezialgebiete (eines pro Zeile)",
+      "therapyTypes": "Therapiearten (eine pro Zeile)",
+      "languages": "Sprachen (eine pro Zeile)",
+      "yearsLicensed": "Jahre zugelassen",
+      "slidingScale": "Gestaffelte Preise",
+      "accessibilityNotes": "Barrierefreiheitshinweise",
+      "accessibilityNotesPlaceholder": "Rollstuhlgerecht, mit Hörschleife ausgestattet usw.",
+      "lgbtqAffirming": "LGBTQ+-freundliche Praxis",
+      "lgbtqAffirmingHelp": "Wird als Abzeichen auf Ihrem öffentlichen Profil angezeigt.",
+      "hourlyRate": "Stundensatz",
+      "currency": "Währung",
+      "currencyPlaceholder": "EUR",
+      "sessionLengthMinutes": "Sitzungsdauer (Min.)",
+      "feesNote": "Hinweis zu Honoraren",
+      "feesNotePlaceholder": "Erklären Sie gestaffelte Preise, akzeptierte Versicherungen, Preise für die erste Sitzung, Stornierungsbedingungen usw.",
+      "sessionFormats": "Sitzungsformate",
+      "timeZone": "Zeitzone",
+      "timeZonePlaceholder": "Europe/Berlin",
+      "responseTime": "Übliche Antwortzeit",
+      "responseTimeSelect": "Auswählen…",
+      "responseTimeFewHours": "Innerhalb weniger Stunden",
+      "responseTimeSameDay": "Am selben Tag",
+      "responseTime24h": "Innerhalb von 24 Stunden",
+      "responseTime48h": "Innerhalb von 48 Stunden",
+      "yearsOfExperience": "Jahre Erfahrung",
+      "city": "Stadt",
+      "cityPlaceholder": "Berlin",
+      "country": "Land",
+      "countryPlaceholder": "Deutschland",
+      "acceptedCountries": "Länder / Regionen, aus denen Sie Klienten annehmen",
+      "acceptedCountriesHelp": "Klienten sehen dies auf Ihrem öffentlichen Profil und können nach Land filtern.",
+      "clientLocationNote": "Hinweis zum Klientenstandort",
+      "clientLocationNotePlaceholder": "z. B. Ich arbeite online mit Erwachsenen in Deutschland, Österreich und der Schweiz und international, soweit die örtlichen Regeln es zulassen.",
+      "whoYouWorkWith": "Mit wem Sie arbeiten",
+      "therapeuticStyle": "Therapeutischer Stil",
+      "whatToExpect": "Was Sie in der ersten Sitzung erwartet",
+      "whatToExpectPlaceholder": "Beschreiben Sie, wie eine erste Sitzung mit Ihnen aussieht.",
+      "goodFitIf": "Gut geeignet, wenn… (eines pro Zeile)",
+      "qualifications": "Qualifikationen (eine pro Zeile)"
+    },
+    "sessionFormatOptions": {
+      "online": "Online",
+      "inPerson": "Persönlich",
+      "hybrid": "Hybrid"
+    },
+    "clientTypes": {
+      "adults": "Erwachsene",
+      "teenagers": "Jugendliche",
+      "children": "Kinder",
+      "couples": "Paare",
+      "families": "Familien",
+      "students": "Studierende",
+      "professionals": "Berufstätige",
+      "olderAdults": "Ältere Erwachsene"
+    },
+    "styleDescriptors": {
+      "collaborative": "Kooperativ",
+      "compassionate": "Mitfühlend",
+      "practical": "Praktisch",
+      "reflective": "Reflektierend",
+      "structured": "Strukturiert",
+      "warm": "Warmherzig",
+      "direct": "Direkt",
+      "playful": "Verspielt"
+    }
+  },
+  "therapistRequestsView": {
+    "title": "Anfragen, die eine Antwort brauchen",
+    "subtitle": "Ein Posteingang für jede Verbindungs- und Sitzungsanfrage — erhalten oder gesendet."
+  },
+  "therapistSessionsView": {
+    "tabs": {
+      "today": "Heute",
+      "upcoming": "Bevorstehend",
+      "past": "Vergangen"
+    },
+    "title": "Sitzungen",
+    "subtitle": "Alles Gebuchte über Ihre gesamte Klientenliste. Beitrittslinks öffnen sich 10 Minuten vor Beginn.",
+    "viewRequests": "Anfragen ansehen",
+    "manageAvailability": "Verfügbarkeit verwalten",
+    "cancelFailedTitle": "Konnte nicht storniert werden",
+    "cancelledTitle": "Sitzung storniert",
+    "cancelledDesc": "Ihr Klient wurde benachrichtigt.",
+    "updateErrorTitle": "Fehler",
+    "updateErrorDesc": "Die Sitzung konnte nicht aktualisiert werden. Bitte versuchen Sie es erneut.",
+    "markedCompleteTitle": "Sitzung als abgeschlossen markiert",
+    "markedCompleteAddNotes": "Fügen Sie Sitzungsnotizen im Arbeitsbereich hinzu.",
+    "noPastSessions": "Noch keine vergangenen Sitzungen.",
+    "nothingBooked": "Hier ist noch nichts gebucht.",
+    "defaultClientName": "Klient",
+    "markComplete": "Als abgeschlossen markieren",
+    "completeAndAddNotes": "Abschließen & Notizen hinzufügen"
+  },
+  "therapistSettingsView": {
+    "title": "Einstellungen",
+    "subtitle": "Verwalten Sie Ihr Profil, Ihre Verfügbarkeit und Ihre Benachrichtigungseinstellungen.",
+    "sections": {
+      "availability": "Wöchentliche Verfügbarkeit"
+    }
   }
 }
