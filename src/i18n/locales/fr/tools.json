@@ -404,5 +404,453 @@
     "back": "Back",
     "next": "Next",
     "delete": "Delete"
+  },
+  "burnoutDiagnostic": {
+    "title": "Diagnostic d'Épuisement",
+    "description": "Une évaluation de 2 à 3 minutes pour comprendre votre risque actuel d'épuisement professionnel.",
+    "introListLabel": "Cette évaluation mesure trois dimensions de l'épuisement :",
+    "dimensions": {
+      "overload": {
+        "label": "Surcharge",
+        "desc": "Trop de demandes, pas assez de capacité"
+      },
+      "underRecovery": {
+        "label": "Sous-récupération",
+        "desc": "Repos et restauration insuffisants"
+      },
+      "meaningErosion": {
+        "label": "Perte de sens",
+        "desc": "Déconnexion de son but"
+      }
+    },
+    "historyMeaningShort": "Sens",
+    "startAssessment": "Commencer l'Évaluation",
+    "historyTitle": "Historique des Évaluations",
+    "noPreviousAssessments": "Aucune évaluation précédente.",
+    "resultsTitle": "Vos Résultats",
+    "overallRisk": "Risque global d'épuisement",
+    "recommendedNextSteps": "Prochaines Étapes Recommandées",
+    "takeAgain": "Refaire l'Évaluation",
+    "questionProgress": "Question {{current}} sur {{total}}",
+    "saving": "Enregistrement...",
+    "seeResults": "Voir les Résultats",
+    "saveFailed": "Échec de l'enregistrement de l'évaluation",
+    "questions": {
+      "q1": {
+        "text": "J'ai l'impression d'avoir trop de responsabilités en ce moment."
+      },
+      "q2": {
+        "text": "J'ai du mal à terminer des tâches qui me semblaient auparavant gérables."
+      },
+      "q3": {
+        "text": "Je me sens submergé par ma liste de choses à faire."
+      },
+      "q4": {
+        "text": "Je n'ai pas assez de temps pour me reposer ou pour mes loisirs."
+      },
+      "q5": {
+        "text": "Même après avoir dormi, je me sens encore fatigué."
+      },
+      "q6": {
+        "text": "Je ne me souviens plus de la dernière fois où je me suis senti vraiment détendu."
+      },
+      "q7": {
+        "text": "Mon travail me semble dénué de sens ou inutile."
+      },
+      "q8": {
+        "text": "Je me sens déconnecté de la raison pour laquelle j'ai commencé à faire ce que je fais."
+      },
+      "q9": {
+        "text": "J'avance mécaniquement, sans me sentir impliqué."
+      }
+    },
+    "responseOptions": {
+      "notAtAll": "Pas du tout",
+      "rarely": "Rarement",
+      "sometimes": "Parfois",
+      "often": "Souvent",
+      "always": "Toujours"
+    },
+    "riskLevels": {
+      "low": "Risque Faible",
+      "moderate": "Risque Modéré",
+      "high": "Risque Élevé",
+      "critical": "Critique"
+    },
+    "recommendations": {
+      "overload": [
+        "Passez en revue vos engagements et identifiez 1 à 2 choses à déléguer ou à abandonner",
+        "Fixez des limites strictes à vos heures de travail cette semaine",
+        "Entraînez-vous à dire « pas maintenant » aux nouvelles demandes"
+      ],
+      "underRecovery": [
+        "Prévoyez 2 « plages de récupération » d'au moins 30 minutes cette semaine",
+        "Améliorez votre hygiène de sommeil : coucher à heure fixe, pas d'écrans 1h avant",
+        "Ajoutez une activité agréable qui n'a pas besoin d'être productive"
+      ],
+      "meaningErosion": [
+        "Reconnectez-vous avec votre motivation d'origine, écrivez pourquoi vous avez commencé",
+        "Trouvez un petit moyen d'ajouter de la créativité ou de l'autonomie à votre routine",
+        "Prévoyez du temps avec des personnes qui vous ressourcent"
+      ],
+      "highScore": [
+        "Envisagez de parler à un professionnel de la santé mentale",
+        "C'est un signal pour faire des changements significatifs, ne persévérez pas seul"
+      ]
+    }
+  },
+  "tippSkillTool": {
+    "title": "Compétence TIPP. Régulation TCD",
+    "description": "TIPP cible la physiologie de votre corps pour réduire rapidement les émotions accablantes. Choisissez une technique.",
+    "techniques": {
+      "temperature": {
+        "label": "Température",
+        "tagline": "Refroidissez rapidement votre système nerveux",
+        "steps": [
+          "Remplissez un bol d'eau froide ou tenez un pack de glace.",
+          "Prenez une inspiration profonde et retenez-la (si c'est confortable).",
+          "Plongez votre visage dans l'eau froide pendant 30 secondes, OU appliquez le pack de glace sur votre visage/poignets.",
+          "Concentrez-vous sur la sensation physique. Le froid prend le pas sur l'intensité émotionnelle.",
+          "Répétez 2 à 3 fois si nécessaire."
+        ]
+      },
+      "intense-exercise": {
+        "label": "Exercice Intense",
+        "tagline": "Évacuez l'énergie émotionnelle",
+        "steps": [
+          "Choisissez un mouvement intense : jumping jacks, course sur place, pompes, ou montée d'escaliers rapide.",
+          "Allez-y aussi fort que possible pendant 20 minutes, ou au moins 5 minutes si 20 n'est pas possible.",
+          "Concentrez-vous sur votre respiration et votre corps, pas sur l'émotion.",
+          "Après : ralentissez progressivement, étirez-vous, buvez de l'eau.",
+          "Remarquez comment votre intensité émotionnelle a changé."
+        ]
+      },
+      "paced-breathing": {
+        "label": "Respiration Rythmée",
+        "tagline": "Activez votre système d'apaisement",
+        "steps": [
+          "Asseyez-vous ou allongez-vous dans une position confortable.",
+          "Inspirez lentement par le nez en comptant jusqu'à 4.",
+          "Retenez pendant 1 temps.",
+          "Expirez lentement par la bouche en comptant jusqu'à 6.",
+          "L'expiration doit être plus longue que l'inspiration. cela active votre système parasympathique.",
+          "Répétez pendant au moins 2 minutes."
+        ]
+      },
+      "progressive-muscle": {
+        "label": "Relaxation Musculaire Progressive",
+        "tagline": "Libérez la tension accumulée, groupe par groupe",
+        "steps": [
+          "Commencez par vos pieds. contractez-les aussi fort que possible pendant 10 secondes.",
+          "Relâchez brusquement et remarquez la détente. Respirez.",
+          "Passez à vos mollets, puis vos cuisses, puis votre abdomen.",
+          "Continuez : mains → avant-bras → épaules → visage.",
+          "Terminez en contractant tout votre corps d'un coup, puis en relâchant complètement.",
+          "Reposez-vous dans la détente pendant 1 à 2 minutes."
+        ]
+      }
+    },
+    "preRateTitle": "Avant de commencer : Évaluez votre détresse",
+    "helpsMeasure": "Cela vous aide à mesurer si la technique {{label}} a fonctionné pour vous.",
+    "scaleNone": "0. Aucune",
+    "scaleUnbearable": "10. Insupportable",
+    "begin": "Commencer {{label}}",
+    "pause": "Pause",
+    "start": "Démarrer",
+    "nextStep": "Étape suivante",
+    "doneRate": "Terminé. Évaluez comment vous vous sentez",
+    "postRateTitle": "Après : Quelle est l'intensité de votre détresse maintenant ?",
+    "saveFinish": "Enregistrer et terminer",
+    "saving": "Enregistrement…",
+    "sessionRecorded": "Session enregistrée",
+    "distressDropped": "Votre détresse a diminué de {{points}} points. c'est une vraie régulation.",
+    "savedGeneric": "Enregistré. Une pratique régulière renforce votre capacité de régulation avec le temps.",
+    "useAnotherTechnique": "Utiliser une autre technique",
+    "toastSaved": "Session TIPP enregistrée",
+    "toastSaveFailed": "Impossible d'enregistrer. réessayez"
+  },
+  "attachmentStylesGuide": {
+    "title": "Styles d'Attachement",
+    "description": "La façon dont vous avez appris à vous connecter tôt dans la vie façonne vos schémas relationnels aujourd'hui. La conscience est la première étape vers le changement.",
+    "keyTakeawayLabel": "Point clé",
+    "keyTakeaway": "Les styles d'attachement ne sont pas figés. Avec de la conscience et de la pratique, souvent en thérapie, vous pouvez développer un attachement « sécurisé acquis » avec le temps. La plupart des gens présentent un mélange de styles selon le contexte.",
+    "styles": {
+      "secure": {
+        "name": "Sécurisé",
+        "core": "À l'aise avec la proximité et l'indépendance",
+        "traits": [
+          "Fait confiance aux autres et à soi-même",
+          "Communique ses besoins ouvertement",
+          "Gère les conflits de manière constructive",
+          "Peut être seul sans anxiété"
+        ]
+      },
+      "anxious": {
+        "name": "Anxieux",
+        "core": "Recherche la proximité mais craint le rejet",
+        "traits": [
+          "A besoin d'être rassuré fréquemment",
+          "Hyperattentif à l'humeur du partenaire",
+          "Peur de l'abandon",
+          "Peut devenir collant sous le stress"
+        ]
+      },
+      "avoidant": {
+        "name": "Évitant",
+        "core": "Valorise l'indépendance, mal à l'aise avec la vulnérabilité",
+        "traits": [
+          "Se retire quand les choses se rapprochent",
+          "Difficulté à exprimer ses émotions",
+          "Valorise fortement l'autonomie",
+          "Peut sembler distant ou détaché"
+        ]
+      },
+      "disorganised": {
+        "name": "Désorganisé",
+        "core": "Veut la proximité mais la craint. dynamique de va-et-vient",
+        "traits": [
+          "Imprévisible dans les relations",
+          "Difficulté à faire confiance aux autres",
+          "Peut osciller entre anxieux et évitant",
+          "Souvent lié à un traumatisme précoce"
+        ]
+      }
+    }
+  },
+  "stressResponseExplainer": {
+    "title": "La Réponse au Stress",
+    "description": "Votre système nerveux a quatre réponses automatiques face à une menace perçue. Aucune n'est « mauvaise ». Ce sont des stratégies de survie.",
+    "signsOf": "Signes de la réponse {{name}} :",
+    "keyTakeawayLabel": "Point clé",
+    "keyTakeaway": "Ces réponses sont automatiques. votre corps essaie de vous protéger. Apprendre à reconnaître votre réponse par défaut vous aide à choisir une réaction plus intentionnelle.",
+    "tryTipp": "Essayer la Compétence TIPP pour la régulation →",
+    "responses": {
+      "fight": {
+        "name": "Combat",
+        "description": "Confrontation, colère, agressivité, besoin de contrôler",
+        "signs": [
+          "Mâchoire ou poings serrés",
+          "Voix élevée",
+          "Envie de se disputer",
+          "Sentiment d'être « à cran »"
+        ]
+      },
+      "flight": {
+        "name": "Fuite",
+        "description": "Évasion, évitement, agitation, envie de partir",
+        "signs": [
+          "Jambes agitées",
+          "Difficulté à rester assis",
+          "Envie de s'enfuir",
+          "Évitement des situations"
+        ]
+      },
+      "freeze": {
+        "name": "Sidération",
+        "description": "Blocage, engourdissement, dissociation, sentiment d'être bloqué",
+        "signs": [
+          "Sensation de « vide »",
+          "Incapacité à bouger ou à parler",
+          "Décrochage mental",
+          "Sentiment de détachement"
+        ]
+      },
+      "fawn": {
+        "name": "Complaisance",
+        "description": "Recherche d'approbation, accommodement excessif, suppression de ses propres besoins",
+        "signs": [
+          "Accepter pour éviter le conflit",
+          "Difficulté à dire non",
+          "Priorise les sentiments des autres",
+          "Perte de son propre sens de soi"
+        ]
+      }
+    }
+  },
+  "windowOfToleranceExplainer": {
+    "title": "La Fenêtre de Tolérance",
+    "description": "Votre système nerveux a une « fenêtre » dans laquelle vous pouvez faire face au stress. En dehors de cette fenêtre, vous devenez dysrégulé.",
+    "keyTakeawayLabel": "Point clé",
+    "keyTakeaway": "Le traumatisme, le stress et le manque de sommeil rétrécissent tous votre fenêtre. La thérapie, les compétences de régulation et les soins personnels l'élargissent. L'objectif n'est pas de ne jamais quitter sa fenêtre, mais d'y revenir plus vite.",
+    "tryBreathing": "Essayer des exercices de respiration et d'ancrage →",
+    "zones": {
+      "hyperarousal": {
+        "name": "Hyperactivation",
+        "position": "Au-dessus de la fenêtre",
+        "description": "Trop activé. mode combat/fuite",
+        "signs": [
+          "Anxiété, panique, rage",
+          "Pensées qui s'emballent",
+          "Hypervigilance",
+          "Difficulté à dormir"
+        ],
+        "regulation": "Ancrage, respiration lente, eau froide (TIPP)"
+      },
+      "windowOfTolerance": {
+        "name": "Fenêtre de Tolérance",
+        "position": "Zone optimale",
+        "description": "Régulé. capable de penser, ressentir et fonctionner",
+        "signs": [
+          "Peut traiter les émotions",
+          "Pense clairement",
+          "Connecté à son corps",
+          "Présent dans l'instant"
+        ],
+        "regulation": "C'est là que vous voulez être. l'objectif des compétences de régulation"
+      },
+      "hypoarousal": {
+        "name": "Hypoactivation",
+        "position": "En dessous de la fenêtre",
+        "description": "Extinction. mode sidération/effondrement",
+        "signs": [
+          "Engourdissement, platitude",
+          "Déconnexion, dissociation",
+          "Sensation de « brouillard »",
+          "Manque d'énergie ou de motivation"
+        ],
+        "regulation": "Mouvement, stimulation sensorielle, changement de température"
+      }
+    }
+  },
+  "urgeSurfingTimer": {
+    "title": "Minuteur de Surf sur l'Envie",
+    "activeTitle": "Surf sur l'Envie",
+    "description": "Les envies culminent et passent en 15 à 20 minutes. Cet outil vous guide pour surfer sur la vague plutôt que d'agir sur elle.",
+    "whatUrge": "Quelle envie ressentez-vous ?",
+    "urgePlaceholder": "ex. Envie de boire, envie de faire défiler l'écran, envie de m'isoler…",
+    "howIntenseNow": "À quel point est-ce intense maintenant ? ({{intensity}}/10)",
+    "barelyNoticeable": "0. À peine perceptible",
+    "overwhelming": "10. Accablant",
+    "howItWorksLabel": "Comment fonctionne le surf sur l'envie :",
+    "howItWorksDesc": "Vous observez l'envie comme une vague, sans la combattre ni y céder. Des invites guidées apparaissent toutes les 3 minutes pour vous aider à rester présent. La plupart des envies perdent leur intensité maximale en 15 minutes.",
+    "startSurf": "Démarrer un surf de 15 min",
+    "pause": "Pause",
+    "resume": "Reprendre",
+    "endEarly": "Terminer plus tôt",
+    "postRateTitle": "Après la vague. quelle est l'intensité de l'envie maintenant ?",
+    "surfedFor": "Vous avez surfé pendant {{time}}. Évaluez l'intensité de votre envie maintenant.",
+    "gone": "0. Disparue",
+    "moveSlider": "Déplacez le curseur pour évaluer ce que vous ressentez maintenant.",
+    "saveFinish": "Enregistrer et terminer",
+    "saving": "Enregistrement…",
+    "surfedTheWave": "Vous avez surfé la vague.",
+    "intensityDropped": "L'intensité de l'envie a diminué de {{points}} points. C'est votre système nerveux qui prouve qu'il peut tenir bon.",
+    "stayedWithDiscomfort": "Vous êtes resté avec l'inconfort sans agir dessus. C'est ça, la pratique.",
+    "startNewSession": "Démarrer une nouvelle session",
+    "toastSaved": "Session enregistrée. bien joué",
+    "toastSaveFailed": "Impossible d'enregistrer",
+    "prompts": {
+      "p0": "L'envie a commencé. Prenez une respiration lente. Vous n'êtes pas obligé d'agir dessus.",
+      "p1": "Remarquez où vous ressentez cela dans votre corps. Est-ce de la tension ? De la chaleur ? De l'agitation ? Observez simplement.",
+      "p2": "Les envies sont comme des vagues. elles montent, culminent et passent. Vous êtes le rivage, pas la vague.",
+      "p3": "Observez l'envie sans la juger. C'est une information, pas un ordre.",
+      "p4": "Vous avez passé la moitié du parcours. Beaucoup d'envies culminent entre 5 et 10 minutes. Remarquez si elle change.",
+      "p5": "Vous n'êtes pas votre envie. Il y a un espace entre la sensation et l'action. Vous êtes dans cet espace."
+    }
+  },
+  "relapsePreventionPlan": {
+    "title": "Plan de Prévention des Rechutes",
+    "description": "Identifiez vos risques et élaborez un plan pour rester sur la bonne voie. Passez-le en revue régulièrement avec votre thérapeute.",
+    "commitmentsLabel": "Mes engagements",
+    "commitmentsSubtitle": "À quoi vous engagez-vous ? Écrivez-le avec vos propres mots.",
+    "commitmentsPlaceholder": "ex. Je m'engage à demander de l'aide avant que les choses n'empirent...",
+    "saveButton": "Enregistrer le plan de prévention",
+    "toastSavedTitle": "Plan enregistré",
+    "toastSavedDesc": "Votre plan de prévention des rechutes a été mis à jour.",
+    "sections": {
+      "triggers": {
+        "title": "Mes déclencheurs",
+        "subtitle": "Situations, personnes ou sentiments qui pourraient mener à un rechute",
+        "placeholder": "ex. Stress au travail, être seul le week-end..."
+      },
+      "earlyWarningSignals": {
+        "title": "Signes avant-coureurs",
+        "subtitle": "Comment sauriez-vous que vous commencez à glisser ?",
+        "placeholder": "ex. Sauter des repas, m'isoler de mes amis..."
+      },
+      "copingStrategies": {
+        "title": "Mes stratégies d'adaptation",
+        "subtitle": "Qu'est-ce qui vous a aidé avant ? Que ferez-vous à la place ?",
+        "placeholder": "ex. Appeler un ami, aller marcher, utiliser des exercices de respiration..."
+      },
+      "supportContacts": {
+        "title": "Mon réseau de soutien",
+        "subtitle": "Des personnes qui peuvent aider quand les choses se compliquent",
+        "placeholder": "ex. Mon thérapeute, ma meilleure amie Sarah..."
+      }
+    }
+  },
+  "needFinder": {
+    "showMe": "Montrez-moi",
+    "basedOnWhatYouWrote": "D'après ce que vous avez écrit. Cela reste ici pendant que vous travaillez dessus.",
+    "openAgain": "Ouvert — recommencer",
+    "open": "Ouvrir"
+  },
+  "sit": {
+    "meta": {
+      "title": "Rester avec cela · Theralink",
+      "description": "Un espace tenu pour les moments qui n'ont pas encore de mots."
+    },
+    "back": "Retour",
+    "mainLine1": "Vous n'avez rien à faire.",
+    "mainLine2": "Je suis simplement là.",
+    "subtitle": "Restez aussi longtemps que nécessaire. Il n'y a pas de minuteur.",
+    "returnToDashboard": "Quand vous serez prêt, retournez au tableau de bord."
+  },
+  "stabilitySprint": {
+    "meta": {
+      "title": "Sprint de Stabilité de 7 Jours",
+      "description": "Construisez les fondations de votre santé mentale en 7 jours"
+    },
+    "dashboard": "Tableau de Bord",
+    "back": "Retour",
+    "complete": {
+      "title": "Sprint Terminé !",
+      "body": "Vous avez terminé votre Sprint de Stabilité de 7 Jours. Ces compétences font désormais partie de votre boîte à outils.",
+      "viewGrowth": "Voir Votre Progrès"
+    },
+    "intro": {
+      "title": "Sprint de Stabilité de 7 Jours",
+      "body": "Construisez les fondations de votre santé mentale en 7 jours. Chaque jour prend 3 à 5 minutes.",
+      "begin": "Commencer le Jour 1"
+    },
+    "dayOf": "Jour {{day}} sur {{total}}",
+    "cooldown": {
+      "dayComplete": "Jour {{day}} terminé ✓",
+      "comeBackTomorrow": "Revenez demain pour le Jour {{day}}. Chaque jour se débloque 24 heures après avoir terminé le précédent.",
+      "backToDashboard": "Retour au Tableau de Bord"
+    },
+    "toasts": {
+      "sprintCompleteTitle": "🎉 Sprint Terminé !",
+      "sprintCompleteDesc": "Vous l'avez fait ! Consultez votre page Progrès pour voir votre avancement.",
+      "dayCompleteTitle": "Jour {{day}} terminé !",
+      "dayCompleteDesc": "Revenez demain pour le Jour {{day}}."
+    }
+  },
+  "toolkitPage": {
+    "meta": {
+      "title": "Votre boîte à outils | Theralink",
+      "description": "Des exercices fondés sur des preuves pour les moments difficiles et des compétences que vous pouvez pratiquer encore et encore."
+    },
+    "backAriaLabel": "Retour",
+    "heading": "Boîte à Outils",
+    "intro": "Tout ce qui est pratique en un seul endroit. Décrivez ce que vous traversez et nous ouvrirons le bon outil.",
+    "finder": {
+      "heading": "Dites-nous ce que vous traversez",
+      "placeholder": "Par exemple : Je n'arrête pas de penser au travail",
+      "emptyText": "Rien ne correspond encore à ces mots. Essayez de décrire le sentiment lui-même, comme submergé, en colère ou incapable de dormir.",
+      "openLabel": "Commencer"
+    },
+    "sectionsAriaLabel": "Sections de la boîte à outils",
+    "tabs": {
+      "exercises": "Exercices",
+      "skills": "Compétences"
+    },
+    "exercisesHeading": "Exercices",
+    "exercisesIntro": "Des exercices ponctuels pour un moment difficile en ce moment. Vous en ouvrez un, vous le faites, et vous en ressentez la différence en quelques minutes.",
+    "skillsHeading": "Compétences",
+    "skillsIntro": "Des choses que vous pratiquez plus d'une fois. Elles demandent de la répétition plutôt qu'un seul essai, et elles deviennent plus faciles à chaque fois que vous y revenez.",
+    "mainAriaLabel": "Boîte à Outils",
+    "skillMeta": "{{duration}} min · à pratiquer encore"
   }
 }
