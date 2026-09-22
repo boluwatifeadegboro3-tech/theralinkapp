@@ -61,5 +61,80 @@
     "inappropriateContent": "不適切なコンテンツ",
     "privacyViolation": "プライバシー侵害",
     "other": "その他"
+  },
+  "moderatorPage": {
+    "heading": "モデレーターコンソール",
+    "description": "サークルを管理し、フラグを確認して、コミュニティの安全を守ります。",
+    "flagsFull": "リスクフラグ",
+    "flagsShort": "フラグ",
+    "circles": "サークル",
+    "strikes": "ストライク",
+    "logs": "ログ",
+    "couldNotLoad": "{{what}}を読み込めませんでした",
+    "tryAgain": "もう一度お試しください。",
+    "flagResolved": "フラグを解決しました",
+    "flagResolvedDescription": "このリスクフラグは解決済みとしてマークされました。",
+    "genericError": "エラー",
+    "failedToResolveFlag": "フラグを解決できませんでした。",
+    "strikeAdded": "ストライクを追加しました",
+    "strikeCount": "このユーザーは現在{{count}}件のストライクがあります。",
+    "failedToAddStrike": "ストライクを追加できませんでした。",
+    "alreadyObserving": "すでに監視中です",
+    "alreadyObservingDescription": "あなたはすでにこのサークルのオブザーバーです。",
+    "joinedAsObserver": "オブザーバーとして参加しました",
+    "joinedAsObserverDescription": "このサークルのミーティングリンクにアクセスできるようになりました。",
+    "failedToJoinObserver": "オブザーバーとして参加できませんでした。",
+    "leftCircle": "サークルを退出しました",
+    "leftCircleDescription": "このサークルの監視を終了しました。",
+    "failedToLeaveCircle": "サークルを退出できませんでした。",
+    "noMeetingLink": "ミーティングリンクがありません",
+    "noMeetingLinkDescription": "このサークルにはミーティングリンクが設定されていません。",
+    "riskFlagsLoadLabel": "リスクフラグ",
+    "moderationLogsLoadLabel": "モデレーションログ",
+    "circlesLoadLabel": "サークル"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "モデレーター",
+    "roleShort": "モデ",
+    "dashboard": "ダッシュボード"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "アクティブなリスクフラグ",
+    "activeCircles": "アクティブなサークル",
+    "recentLogs": "最近のログ",
+    "usersWithStrikes": "ストライクのあるユーザー"
+  },
+  "moderationLogsTab": {
+    "noLogs": "モデレーションログはまだありません。"
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "利用可能なサークルはありません。"
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "アクティブなリスクフラグはありません。素晴らしいです！"
+  },
+  "observableCircleCard": {
+    "observing": "監視中",
+    "members": "{{count}}/10",
+    "joinMeeting": "ミーティングに参加",
+    "leaving": "退出しています...",
+    "leave": "退出",
+    "joining": "参加しています...",
+    "observe": "監視する"
+  },
+  "strikeUserCard": {
+    "defaultUser": "ユーザー",
+    "strikeCount_one": "{{count}}件のストライク",
+    "strikeCount_other": "{{count}}件のストライク",
+    "addStrike": "ストライクを追加",
+    "confirmTitle": "ストライクを追加",
+    "confirmDescription": "{{name}}にストライクを追加してもよろしいですか？現在{{count}}件のストライクがあります。",
+    "defaultUserLower": "このユーザー",
+    "cancel": "キャンセル",
+    "adding": "追加しています..."
+  },
+  "strikesTab": {
+    "noStrikes": "ストライクのあるユーザーはいません。"
   }
 }

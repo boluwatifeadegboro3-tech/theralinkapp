@@ -102,5 +102,123 @@
   "tagExit.describeTrigger": "Or describe what triggered this...",
   "tagExit.continue": "Continue",
   "spiralChat.okayForNow": "I'm okay for now",
-  "spiralChat.shareMind": "Share what's on your mind..."
+  "spiralChat.shareMind": "Share what's on your mind...",
+  "crisisEscalation": {
+    "notAlone": "あなたはひとりではありません",
+    "message": "あなたが感じていることには意味があります。今すぐ、助けてくれる誰かに話してください。",
+    "viewAllResources": "すべての緊急サポート情報を見る",
+    "continueWithTools": "サポートツールを続ける",
+    "resources": {
+      "samaritans": {
+        "name": "サマリタンズ",
+        "description": "無料・24時間対応・秘密厳守",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "クライシス・テキストライン",
+        "description": "24時間対応のテキストサポート",
+        "display": "85258宛てにSHOUTとメッセージを送る"
+      },
+      "emergencyServices": {
+        "name": "緊急サービス",
+        "description": "差し迫った危険がある場合",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "あなたの状況を分析しています...",
+    "hereIsWhatISee": "こう感じました",
+    "talkToThera": "このことについてTheraと話す",
+    "continue": "続ける",
+    "fallbackAnalysis": "つらい状況にあるのですね。今すぐ助けになりそうなことをいくつかご紹介します：\n\n1. **グラウンディング**。両足を床にしっかりつけて、ゆっくり3回呼吸しましょう\n2. **感じていることに名前をつける**。声に出して言ってみましょう：「私は今...と感じている」\n3. **小さな一歩**。水を飲む、外に出る、信頼できる人にメッセージを送るなど\n\n今すぐすべてを解決しようとしなくて大丈夫です。"
+  },
+  "followUpScheduler": {
+    "checkInLater": "あとでチェックインしますか？",
+    "description": "2時間後にそっとリマインドをお送りし、今の気持ちを確認することができます。",
+    "yesRemindMe": "はい、リマインドしてください",
+    "scheduling": "設定しています...",
+    "skip": "スキップ",
+    "confirmed": "2時間後にチェックインをお送りします"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "今、感情の渦の中にいます。",
+    "youAreHere": "あなたは今、ここにいます。"
+  },
+  "reflectionCapture": {
+    "quickReflection": "簡単な振り返り",
+    "whatDidYouLearn": "何に気づきましたか？",
+    "almostDone": "もうすぐ終わります",
+    "whatHelpedMost": "一番助けになったことは？",
+    "learningOptions": {
+      "handle": "自分で対処できる",
+      "support": "サポートが必要",
+      "rest": "休息が必要",
+      "pass": "きっと過ぎ去る"
+    },
+    "helpfulOptions": {
+      "breathing": "呼吸法",
+      "naming": "気持ちに名前をつけること",
+      "reframing": "見方を変えること",
+      "action": "行動に移すこと",
+      "thera": "Theraと話すこと"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "息を吸って",
+    "hold": "止めて",
+    "breatheOut": "息を吐いて"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}。ステージ{{current}}/{{total}}",
+    "ready": "準備完了",
+    "next": "次へ →",
+    "continue": "続ける"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "スパイラル・インタラプション"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "ゆっくり息を吸って...",
+      "hold": "止めて...",
+      "breatheOut": "ゆっくり息を吐いて...",
+      "safeHere": "あなたは安全です。あなたはここにいます。"
+    },
+    "grounding": {
+      "see": "周りを見回してください。見えるものを5つ挙げてみましょう。",
+      "touch": "近くにあるものに触れてみてください。手触りを4つ感じてみましょう。",
+      "listen": "耳を澄ませてください。聞こえる音を3つ探してみましょう。",
+      "smell": "匂いを2つ感じてみましょう。",
+      "taste": "味を1つ感じてみましょう。",
+      "groundedPresent": "あなたは地に足がついています。あなたは今ここにいます。"
+    },
+    "bodyScan": {
+      "feet": "床についている足の感覚を感じてください。",
+      "legs": "脚の力を抜いてください。重みに任せましょう。",
+      "belly": "お腹の力を抜いてください。緊張を手放しましょう。",
+      "shoulders": "肩の力を下ろしてください。",
+      "jaw": "あごの力を抜いてください。",
+      "forehead": "額の力を抜いてください。",
+      "settling": "あなたの体が落ち着いてきています。"
+    },
+    "exitCalmingExercise": "落ち着くためのエクササイズを終了する",
+    "safeHereTitle": "ここは安全な場所です",
+    "chooseWhatFeelsRight": "今のあなたに合うものを選んでください。",
+    "startBreathingAria": "呼吸リセットを開始：60秒間のペース呼吸",
+    "breathingResetTitle": "呼吸リセット",
+    "breathingResetDesc": "60秒間のペース呼吸",
+    "startGroundingAria": "5-4-3-2-1グラウンディングを開始：感覚を使ったエクササイズ",
+    "groundingTitle": "5-4-3-2-1グラウンディング",
+    "groundingDesc": "感覚を使ったエクササイズ",
+    "startBodyScanAria": "クイックボディスキャンを開始：45秒で緊張をほぐす",
+    "bodyScanTitle": "クイックボディスキャン",
+    "bodyScanDesc": "45秒で緊張をほぐします",
+    "wantToTalkInstead": "代わりに誰かと話してみたいですか？",
+    "youDidIt": "よくできました",
+    "takeAMoment": "少し時間をとりましょう。あなたはここにいます。あなたは大丈夫です。",
+    "tryAnotherExercise": "別のエクササイズを試す",
+    "feelingBetter": "気分が良くなりました",
+    "stillStrugglingTalk": "それでもつらいですか？誰かと話してみましょう"
+  }
 }
