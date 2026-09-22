@@ -2062,7 +2062,404 @@
       "cancellationPolicyPlaceholder": "z. B. 24 Stunden Vorlauf erforderlich, bei später Stornierung wird das volle Honorar berechnet.",
       "accessibilityLabel": "Informationen zur Barrierefreiheit",
       "accessibilityPlaceholder": "z. B. stufenloser Zugang, Induktionsschleife vorhanden.",
-      "responseTimeLabel": "Durchschnittliche Antwortzeit"
+      "responseTimeLabel": "Durchschnittliche Antwortzeit",
+      "responseTimePlaceholder": "z. B. innerhalb von 24 Stunden",
+      "eveningWeekendLabel": "Abend-/Wochenendsitzungen verfügbar",
+      "freeConsultationLabel": "Kostenloses Erstgespräch anbieten"
+    },
+    "step7": {
+      "betweenSessionLabel": "Wie nutzen Sie Theralink zwischen den Sitzungen? (erforderlich)",
+      "betweenSessionHint": "Ihre Klienten sehen dies auf ihrem Dashboard, damit sie wissen, was sie erwartet.",
+      "reviewCadenceLabel": "Wie oft prüfen Sie, was Klienten teilen? (erforderlich)",
+      "welcomeMessageLabel": "Willkommensnachricht",
+      "welcomeMessageHint": "Das Erste, was potenzielle Klienten auf Ihrem Profil lesen.",
+      "welcomeMessagePlaceholder": "z. B. Danke, dass Sie den ersten Schritt gemacht haben. Sich zu melden ist nicht einfach — schön, dass Sie hier sind.",
+      "firstSessionLabel": "Was Sie in der ersten Sitzung erwartet",
+      "firstSessionPlaceholder": "z. B. Wir verbringen den Großteil der Stunde damit, ein Bild davon zu bekommen, was Sie hierher geführt hat, und ich beantworte alle Fragen dazu, wie ich arbeite.",
+      "philosophyLabel": "Behandlungsphilosophie",
+      "philosophyPlaceholder": "z. B. Ich glaube, Therapie funktioniert am besten, wenn sie kooperativ, neugierig und sowohl im Körper als auch im Geist verankert ist."
+    },
+    "step8": {
+      "lgbtqLabel": "LGBTQ+-freundliche Praxis",
+      "lgbtqHint": "Wird als Abzeichen auf Ihrem öffentlichen Profil angezeigt.",
+      "faithLabel": "Glaubensbasiert / spirituell integriert",
+      "faithHint": "Für Klienten, die glaubensbasierte Therapie suchen.",
+      "culturalExpertiseLabel": "Kulturelle Expertise",
+      "culturalExpertiseHint": "Communities, mit denen Sie spezifische Ausbildung oder gelebte Erfahrung haben.",
+      "culturalExpertisePlaceholder": "z. B. südasiatische Diaspora, Einwanderer der ersten Generation, Familien gemischter Herkunft."
+    },
+    "step9": {
+      "intro": "So werden Sie genau bei „Therapeut finden“ erscheinen. Tippen Sie auf einen Bereich, um ihn zu bearbeiten.",
+      "yourNameFallback": "Ihr Name",
+      "accepting": "Nimmt neue Klienten an",
+      "notAccepting": "Nimmt derzeit keine an",
+      "edit": "Bearbeiten",
+      "about": "Über mich",
+      "aboutFallback": "Fügen Sie eine kurze Vorstellung hinzu, damit Klienten wissen, wer Sie sind.",
+      "areasICanHelpWith": "Bereiche, bei denen ich helfen kann",
+      "noAreasAdded": "Noch keine Bereiche hinzugefügt.",
+      "howIWork": "Wie ich arbeite",
+      "howIWorkFallback": "Fügen Sie hinzu, wie Sie arbeiten, damit Klienten wissen, was sie erwartet.",
+      "credentials": "Qualifikationen",
+      "yearsShort": "{{years}} J.",
+      "practicalInformation": "Praktische Informationen",
+      "perSession": "{{currency}} {{amount}} pro Sitzung",
+      "slidingScaleAvailable": "Gestaffelte Preise verfügbar",
+      "minutesValue": "{{minutes}} Minuten",
+      "addFeeSessionLanguages": "Fügen Sie Ihr Honorar, die Sitzungsdauer und Sprachen hinzu.",
+      "inclusivitySpecialisms": "Inklusion & Spezialgebiete",
+      "faithInformed": "Glaubensbasiert",
+      "nothingAddedYet": "Noch nichts hinzugefügt.",
+      "reviewNotice": "Nach dem Absenden verifiziert unser klinisches Prüfteam Ihre Qualifikationen. Sie erhalten eine E-Mail mit der Entscheidung, meist innerhalb von Minuten, spätestens nach 24 Stunden."
+    },
+    "nav": {
+      "back": "Zurück",
+      "skipForNow": "Vorerst überspringen",
+      "continue": "Weiter",
+      "submitting": "Wird abgesendet…",
+      "submitForReview": "Zur Prüfung absenden"
+    }
+  },
+  "signup": {
+    "arrays": {
+      "specialties": [
+        "Angst",
+        "Depression",
+        "Trauma & PTBS",
+        "Beziehungsprobleme",
+        "Familientherapie",
+        "Trauer & Verlust",
+        "Sucht & Genesung",
+        "Essstörungen",
+        "Zwangsstörung",
+        "Stressbewältigung",
+        "Selbstwertgefühl",
+        "Lebensübergänge",
+        "LGBTQ+-Themen",
+        "Wutmanagement",
+        "Berufsberatung",
+        "Paartherapie",
+        "Kinder & Jugendliche",
+        "Burnout"
+      ],
+      "languages": [
+        "Englisch",
+        "Spanisch",
+        "Französisch",
+        "Deutsch",
+        "Arabisch",
+        "Hindi",
+        "Urdu",
+        "Portugiesisch",
+        "Italienisch",
+        "Mandarin"
+      ],
+      "clientCountries": [
+        "Vereinigtes Königreich",
+        "Irland",
+        "USA",
+        "Kanada",
+        "Australien",
+        "Neuseeland",
+        "Nigeria",
+        "Südafrika",
+        "Indien",
+        "Weltweit online"
+      ],
+      "sessionFormats": [
+        {
+          "value": "online",
+          "label": "Online"
+        },
+        {
+          "value": "in_person",
+          "label": "Persönlich"
+        },
+        {
+          "value": "both",
+          "label": "Online und persönlich"
+        }
+      ],
+      "therapyTypes": [
+        {
+          "value": "individual",
+          "label": "Einzeln"
+        },
+        {
+          "value": "couples",
+          "label": "Paare"
+        },
+        {
+          "value": "family",
+          "label": "Familie"
+        },
+        {
+          "value": "group",
+          "label": "Gruppe"
+        }
+      ],
+      "safetyItems": [
+        "Mir ist bewusst, dass Theralink ein Unterstützungswerkzeug ist, kein Krisendienst",
+        "Ich übernehme die klinische Verantwortung für Klienten, mit denen ich auf dieser Plattform arbeite",
+        "Ich werde die Plattform nicht mit Hochrisiko-Klienten ohne zusätzliche persönliche Unterstützung nutzen",
+        "Ich stimme zu, die Vertraulichkeit der Klienten gemäß meinen beruflichen Pflichten zu wahren",
+        "Mir ist bewusst, dass Theralink die Plattformaktivität zur Sicherheits-Compliance prüfen kann"
+      ],
+      "agreementItems": [
+        "Ich bestätige, dass alle angegebenen Qualifikationen und Informationen korrekt sind und verifiziert werden können",
+        "Ich stimme den Theralink-Nutzungsbedingungen für Therapeuten zu",
+        "Mir ist bewusst, dass mein Profil erst nach Genehmigung für Klienten sichtbar ist",
+        "Ich stimme zu, auf Klientennachrichten innerhalb von 48 Stunden zu antworten"
+      ]
+    },
+    "schema": {
+      "invalidEmail": "Geben Sie eine gültige E-Mail-Adresse ein",
+      "passwordMin": "Das Passwort muss mindestens 8 Zeichen lang sein",
+      "passwordsDontMatch": "Die Passwörter stimmen nicht überein",
+      "fullNameRequired": "Der vollständige Name ist erforderlich",
+      "professionalTitleRequired": "Die Berufsbezeichnung ist erforderlich",
+      "invalidUrl": "Geben Sie eine gültige URL ein",
+      "licenseTypeRequired": "Die Zulassungsart ist erforderlich",
+      "licenseNumberRequired": "Die Zulassungsnummer ist erforderlich",
+      "licensingBodyRequired": "Die Zulassungsstelle ist erforderlich",
+      "licenseStateRequired": "Bundesland/Region ist erforderlich",
+      "degreeRequired": "Der höchste Abschluss ist erforderlich",
+      "institutionRequired": "Die verleihende Institution ist erforderlich",
+      "graduationYearRequired": "Das Abschlussjahr ist erforderlich",
+      "enterValidYear": "Geben Sie ein gültiges Jahr ein",
+      "selectSpecialty": "Wählen Sie mindestens ein Spezialgebiet",
+      "selectModality": "Wählen Sie mindestens eine therapeutische Methode",
+      "selectTherapyType": "Wählen Sie mindestens eine Therapieart",
+      "selectLanguage": "Wählen Sie mindestens eine Sprache",
+      "selectSessionFormat": "Wählen Sie mindestens ein Sitzungsformat",
+      "addClientCountry": "Fügen Sie mindestens ein Land oder eine Region hinzu, in der Sie Klienten annehmen können",
+      "countryRequired": "Das Land ist erforderlich",
+      "timezoneRequired": "Die Zeitzone ist erforderlich",
+      "bioMin": "Die Bio muss mindestens 150 Zeichen lang sein",
+      "bioMax": "Maximal 1200 Zeichen",
+      "whoIWorkWithRequired": "Bitte beschreiben Sie, mit wem Sie am besten arbeiten",
+      "availabilitySummaryRequired": "Bitte fügen Sie eine kurze Zusammenfassung Ihrer Verfügbarkeit hinzu",
+      "hourlyRateRequired": "Der Stundensatz ist erforderlich"
+    },
+    "wizardSteps": {
+      "account": "Konto",
+      "safety": "Sicherheit",
+      "aboutYou": "Über Sie",
+      "agreement": "Vereinbarung",
+      "submit": "Absenden"
+    },
+    "header": {
+      "overview": "Übersicht"
+    },
+    "hero": {
+      "title": "Als Therapeut beitreten",
+      "subtitle": "Vervollständigen Sie alle Schritte, um Ihre Bewerbung zur Prüfung einzureichen"
+    },
+    "success": {
+      "title": "Bewerbung eingereicht! 🎉",
+      "body": "Unser Team prüft Ihre Qualifikationen, meist innerhalb von Minuten, spätestens nach 24 Stunden. Behalten Sie Ihren Posteingang im Blick — wir benachrichtigen Sie, sobald eine Entscheidung getroffen wurde.",
+      "body2": "Während Sie warten, können Sie Theralink gerne so nutzen, wie es Klienten tun — probieren Sie einen Check-in aus, erkunden Sie die Werkzeuge, sehen Sie die Erfahrung von ihrer Seite.",
+      "viewStatus": "Bewerbungsstatus ansehen",
+      "exploreWhileWait": "Theralink erkunden, während Sie warten"
+    },
+    "step1": {
+      "title": "Erstellen Sie Ihr Konto",
+      "subtitle": "Richten Sie Ihre Theralink-Anmeldedaten ein",
+      "emailLabel": "E-Mail-Adresse *",
+      "emailPlaceholder": "sie@beispiel.de",
+      "passwordLabel": "Passwort *",
+      "passwordPlaceholder": "Mind. 8 Zeichen",
+      "confirmPasswordLabel": "Passwort bestätigen *",
+      "confirmPasswordPlaceholder": "Passwort wiederholen",
+      "alreadyHaveAccount": "Bereits ein Konto?",
+      "signIn": "Anmelden",
+      "next": "Weiter",
+      "signUpFailedTitle": "Registrierung fehlgeschlagen",
+      "signUpNoUserId": "Registrierung erfolgreich, aber keine Nutzer-ID erhalten.",
+      "createYourAccount": "Erstellen Sie Ihr Konto",
+      "setUpCredentials": "Richten Sie Ihre Theralink-Anmeldedaten ein"
+    },
+    "step2": {
+      "title": "Klinische Sicherheit",
+      "subtitle": "Bitte lesen und bestätigen Sie jede Aussage, bevor Sie fortfahren. Alle Punkte sind erforderlich.",
+      "back": "Zurück",
+      "next": "Weiter"
+    },
+    "step3": {
+      "title": "Über Sie",
+      "subStepLabels": {
+        "1": "Persönliche Informationen",
+        "2": "Identität & Verifizierung (Porträtfoto + amtlicher Ausweis)",
+        "3": "Details zur beruflichen Zulassung",
+        "4": "Spezialgebiete, Methoden & mit wem Sie arbeiten",
+        "5": "Öffentliches Profil: Bio, Formate, Verfügbarkeit, Honorar",
+        "6": "Optionale Details — alles unten ist überspringbar",
+        "7": "Unterstützende Dokumente (optional)"
+      },
+      "headshotRequiredTitle": "Porträtfoto erforderlich",
+      "headshotRequiredDesc": "Bitte laden Sie ein professionelles Porträtfoto hoch, um fortzufahren.",
+      "govIdRequiredTitle": "Amtlicher Ausweis erforderlich",
+      "govIdRequiredDesc": "Bitte laden Sie zur Verifizierung einen amtlichen Ausweis hoch.",
+      "tooLargeTitle": "Zu groß",
+      "max5mb": "Max. 5 MB",
+      "max10mb": "Max. 10 MB",
+      "uploadFailedTitle": "Upload fehlgeschlagen",
+      "fileTooLargeTitle": "Datei zu groß",
+      "fileTooLargeDesc": "{{name}} überschreitet 5 MB",
+      "invalidTypeTitle": "Ungültiger Typ",
+      "invalidTypeDesc": "{{name}} muss PDF/JPG/PNG sein",
+      "sub1": {
+        "fullNameLabel": "Vollständiger Name *",
+        "fullNamePlaceholder": "Dr. Julia Schmidt",
+        "emailLabel": "E-Mail",
+        "emailHint": "Aus Ihrem Konto",
+        "phoneLabel": "Telefonnummer",
+        "phonePlaceholder": "+49 151 12345678",
+        "titleLabel": "Berufsbezeichnung *",
+        "titlePlaceholder": "Approbierte Psychologische Psychotherapeutin",
+        "websiteLabel": "Website / LinkedIn (optional)",
+        "websitePlaceholder": "https://linkedin.com/in/ihrprofil"
+      },
+      "sub2": {
+        "whyWeAsk": "Warum wir das fragen: Ihr Porträtfoto schafft Vertrauen bei Klienten auf Ihrem öffentlichen Profil, und ein amtlicher Ausweis ist erforderlich, um Ihre Identität zu verifizieren, bevor wir Ihre Praxis genehmigen.",
+        "headshotLabel": "Professionelles Porträtfoto *",
+        "headshotHint": "Dies muss ein klares Foto von Ihnen sein, Gesicht sichtbar, keine Logos, Avatare oder Gruppenfotos.",
+        "uploading": "Wird hochgeladen…",
+        "replacePhoto": "Foto ersetzen",
+        "uploadHeadshot": "Porträtfoto hochladen (JPG/PNG, max. 5 MB)",
+        "govIdLabel": "Amtlicher Ausweis *",
+        "govIdReplace": "Ausweis hochgeladen — zum Ersetzen klicken",
+        "govIdUpload": "Reisepass / Führerschein hochladen (PDF/JPG/PNG, max. 10 MB)",
+        "govIdStorageNote": "Privat gespeichert; während der Prüfung nur für Theralink-Admins sichtbar."
+      },
+      "sub3": {
+        "licenseTypeLabel": "Zulassungsart *",
+        "licenseTypePlaceholder": "Zulassungsart auswählen",
+        "worldwideNote": "Praktizieren Sie außerhalb Deutschlands? Sie sind hier willkommen. Theralink wird von Fachpersonen weltweit genutzt — geben Sie unten Ihre örtliche Aufsichtsbehörde oder Registrierungsstelle an.",
+        "licenseNumberLabel": "Zulassungsnummer *",
+        "licenseNumberPlaceholder": "MFT-12345",
+        "licensingBodyLabel": "Zulassungsstelle *",
+        "licensingBodyPlaceholder": "z. B. BPtK, Ärztekammer, Ihre örtliche Aufsichtsbehörde",
+        "licenseStateLabel": "Bundesland / Region *",
+        "licenseStatePlaceholder": "z. B. Bayern, Wien, k. A.",
+        "licenseExpiryLabel": "Ablauf der Zulassung",
+        "yearsExperienceLabel": "Jahre Erfahrung *",
+        "yearsLicensedLabel": "Jahre zugelassen *"
+      },
+      "sub4": {
+        "degreeLabel": "Höchster Abschluss *",
+        "degreePlaceholder": "Master of Arts in Klinischer Psychologie",
+        "institutionLabel": "Institution *",
+        "institutionPlaceholder": "Name der Universität",
+        "graduationYearLabel": "Abschlussjahr *",
+        "graduationYearPlaceholder": "2015",
+        "specialtiesLabel": "Spezialgebiete * (alle Zutreffenden auswählen)",
+        "addSpecialtyPlaceholder": "Ein eigenes Spezialgebiet hinzufügen…",
+        "add": "Hinzufügen",
+        "modalitiesLabel": "Therapeutische Methoden *",
+        "therapyTypesLabel": "Angebotene Therapiearten *",
+        "minClientAgeLabel": "Mindestalter der Klienten *",
+        "maxClientAgeLabel": "Höchstalter der Klienten *"
+      },
+      "sub5": {
+        "bioLabel": "Berufliche Bio * (150–1200 Zeichen)",
+        "bioPlaceholder": "Erzählen Sie potenziellen Klienten von Ihrem Ansatz, Ihrer Philosophie und was Sie als Therapeuten einzigartig macht...",
+        "countryLabel": "Land *",
+        "countryPlaceholder": "Beliebiges Land. z. B. Deutschland, Österreich, Schweiz, Vereinigtes Königreich",
+        "timezoneLabel": "Zeitzone *",
+        "timezonePlaceholder": "Europe/Berlin",
+        "languagesLabel": "Gesprochene Sprachen *",
+        "sessionFormatsLabel": "Sitzungsformate *",
+        "clientLocationsLabel": "Wo können Klienten ansässig sein? *",
+        "clientLocationsHint": "Wählen Sie die Standorte, an denen Ihre Zulassung, Versicherung und beruflichen Regeln Ihnen erlauben, Klienten anzunehmen.",
+        "clientLocationNotePlaceholder": "Optionale Notiz. z. B. Ich arbeite online mit Klienten aus Deutschland und Österreich und international, soweit die örtlichen Regeln es zulassen.",
+        "whoIWorkWithLabel": "Mit wem arbeiten Sie am besten? *",
+        "whoIWorkWithPlaceholder": "Beschreiben Sie die Klienten, Anliegen oder Kontexte, bei denen Ihre Arbeit am stärksten ist.",
+        "availabilitySummaryLabel": "Zusammenfassung der Verfügbarkeit *",
+        "availabilitySummaryPlaceholder": "z. B. Werktags abends online, dienstags und donnerstags nachmittags persönlich.",
+        "currencyRateLabel": "Währung & Stundensatz *",
+        "currencyPlaceholder": "Währung",
+        "ratePlaceholder": "150"
+      },
+      "sub6": {
+        "intro": "Alles hier ist optional. Ausgefüllte Felder erscheinen auf Ihrem öffentlichen Profil und helfen Klienten zu entscheiden, ob Sie die richtige Wahl sind.",
+        "professionalExtras": "Berufliche Extras",
+        "introVideoLabel": "URL des Vorstellungsvideos",
+        "introVideoPlaceholder": "https://youtube.com/…",
+        "certificationsLabel": "Zusätzliche Zertifizierungen",
+        "certificationsPlaceholder": "EMDR Level 2, Gottman-Methode Level 3…",
+        "membershipsLabel": "Mitgliedschaften",
+        "membershipsPlaceholder": "DGVT-Mitglied, DPtV-Mitglied…",
+        "awardsLabel": "Auszeichnungen",
+        "publicationsLabel": "Veröffentlichungen",
+        "practiceDetails": "Praxisdetails",
+        "slidingScaleLabel": "Gestaffelte Preise",
+        "slidingScaleNotePlaceholder": "Beschreiben Sie kurz Ihr Angebot an gestaffelten Preisen",
+        "insuranceLabel": "Akzeptierte Versicherungen (durch Kommas getrennt)",
+        "insurancePlaceholder": "TK, AOK, Barmer",
+        "officeAddressLabel": "Praxisadresse",
+        "cancellationPolicyLabel": "Stornierungsbedingungen",
+        "sessionLengthLabel": "Sitzungsdauer (Min.)",
+        "responseTimeLabel": "Ø Antwortzeit (Std.)",
+        "eveningAvailabilityLabel": "Verfügbarkeit abends",
+        "weekendAvailabilityLabel": "Verfügbarkeit am Wochenende",
+        "freeConsultationLabel": "Kostenloses Erstgespräch",
+        "accessibilityNotesLabel": "Barrierefreiheitshinweise",
+        "accessibilityNotesPlaceholder": "z. B. rollstuhlgerechte Praxis, Videositzungen mit Untertiteln",
+        "personalInclusive": "Persönliche & inklusive Details",
+        "pronounsLabel": "Pronomen",
+        "pronounsPlaceholder": "sie/ihr, er/ihm, sie/deren",
+        "welcomeMessageLabel": "Willkommensnachricht",
+        "welcomeMessagePlaceholder": "Eine kurze Begrüßung oben auf Ihrem Profil",
+        "firstSessionLabel": "Was Sie in der ersten Sitzung erwartet",
+        "philosophyLabel": "Behandlungsphilosophie",
+        "calendarPreferencesLabel": "Kalendereinstellungen",
+        "calendarPreferencesPlaceholder": "z. B. Buchung mindestens 24 Std. im Voraus",
+        "culturalExpertiseLabel": "Kulturelle Expertise (durch Kommas getrennt)",
+        "culturalExpertisePlaceholder": "südasiatische Diaspora, MENA-Kulturen",
+        "lgbtqLabel": "LGBTQ+-freundlich",
+        "faithBasedLabel": "Glaubensbasierte Praxis"
+      },
+      "sub7": {
+        "uploading": "Wird hochgeladen…",
+        "clickToUpload": "Zum Hochladen klicken (PDF, JPG, PNG. max. 5 MB)",
+        "documentsOptional": "Dokumente sind optional, können Ihre Prüfung aber beschleunigen."
+      },
+      "back": "Zurück",
+      "next": "Weiter",
+      "continue": "Weiter"
+    },
+    "step4": {
+      "title": "Plattformvereinbarung",
+      "subtitle": "Bitte lesen und bestätigen Sie jeden Punkt. Alle sind zum Absenden erforderlich.",
+      "viewTerms": "Bedingungen ansehen →",
+      "back": "Zurück",
+      "next": "Weiter"
+    },
+    "step5": {
+      "title": "Prüfen & absenden",
+      "subtitle": "Überprüfen Sie unten Ihre Angaben und senden Sie dann Ihre Bewerbung zur Prüfung.",
+      "summaryTitle": "Zusammenfassung der Bewerbung",
+      "name": "Name",
+      "email": "E-Mail",
+      "titleLabel": "Titel",
+      "licence": "Zulassung",
+      "specialties": "Spezialgebiete",
+      "documents": "Dokumente",
+      "documentsUploaded": "{{count}} hochgeladen",
+      "whatHappensNext": "Wie geht es weiter?",
+      "next1": "Unser Team prüft Ihre Bewerbung meist innerhalb von Minuten, spätestens nach 24 Stunden",
+      "next2": "Wir melden uns möglicherweise für zusätzliche Verifizierung",
+      "next3": "Sie werden per E-Mail benachrichtigt, sobald eine Entscheidung getroffen wurde",
+      "back": "Zurück",
+      "submitting": "Wird abgesendet…",
+      "submitApplication": "Bewerbung absenden"
+    },
+    "submitErrors": {
+      "genericFallback": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "duplicateKey": "Sie haben bereits eine Bewerbung hinterlegt. Aktualisieren Sie die Seite, um zur Statusseite weitergeleitet zu werden.",
+      "malformedArray": "Eines der Listenfelder (Spezialgebiete, Methoden, Sprachen, Versicherung, kulturelle Expertise) enthielt unerwarteten Text. Bitte öffnen Sie diesen Schritt erneut und wählen Sie die Einträge neu aus.",
+      "submissionFailedTitle": "Absenden fehlgeschlagen"
     }
   }
 }
