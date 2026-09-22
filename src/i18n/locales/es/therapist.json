@@ -1708,7 +1708,758 @@
       "alreadyConnectedTitle": "Ya está en tu lista",
       "alreadyConnectedDesc": "{{name}} ya está conectado/a contigo.",
       "alreadyInvitedTitle": "Invitación ya pendiente",
-      "alreadyInvitedDesc": "{{name}} tiene una invitación abierta tuya. Puede aceptarla en cualquier momento."
+      "alreadyInvitedDesc": "{{name}} tiene una invitación abierta tuya. Puede aceptarla en cualquier momento.",
+      "invitationSentTitle": "Invitación enviada",
+      "invitationSentDesc": "{{name}} verá la invitación en su app de Theralink.",
+      "invitationSentDescWithEmail": "{{name}} verá la invitación en su app de Theralink y en su bandeja de entrada.",
+      "emailSentTitle": "Invitación en camino",
+      "clientAddedTitle": "Cliente añadido",
+      "emailSentDesc": "Le enviamos a {{name}} una invitación privada por correo. Se conectará contigo cuando la acepte.",
+      "clientAddedDesc": "{{name}} ha sido añadido/a. No pudimos enviar la invitación, puedes intentarlo de nuevo desde su perfil.",
+      "failTitle": "No se pudo añadir al cliente",
+      "failDesc": "Algo salió mal. Por favor inténtalo de nuevo en un momento."
+    },
+    "removeClient": {
+      "notFound": "Cliente no encontrado",
+      "successTitle": "Cliente eliminado",
+      "successDesc": "El cliente ha sido eliminado de tu lista.",
+      "errorTitle": "Error",
+      "errorDesc": "No se pudo eliminar al cliente."
+    },
+    "createAssignment": {
+      "errorTitle": "Error",
+      "errorDesc": "No se pudo crear la tarea."
+    },
+    "sessionPrepGen": {
+      "unavailableTitle": "Preparación con IA no disponible",
+      "unavailableDesc": "Este cliente ha desactivado el uso compartido de IA con su terapeuta.",
+      "errorTitle": "Error",
+      "errorDesc": "No se pudo generar la preparación de sesión."
+    }
+  },
+  "welcome": {
+    "meta": {
+      "title": "Bienvenido/a a Theralink. Terapeuta",
+      "description": "Descubre en qué te ayuda Theralink."
+    },
+    "eyebrow": "Bienvenido/a a Theralink",
+    "heading": "Tu consola está lista.",
+    "body": "Tómate un momento cuando estés listo/a. Todo está configurado para ti.",
+    "openConsole": "Abrir mi consola"
+  },
+  "marketplace": {
+    "therapistFallback": "Terapeuta",
+    "therapistFallbackLabel": "Terapeuta",
+    "acceptingClients": "Aceptando nuevos clientes",
+    "currentlyFull": "Actualmente lleno",
+    "requested": "Solicitado ✓",
+    "cancelRequest": "Cancelar solicitud",
+    "connected": "Conectado ✓",
+    "requestSession": "Solicitar sesión",
+    "back": "Atrás",
+    "badge": "Encontrar un Terapeuta",
+    "heading": "Buscar Apoyo",
+    "subtitle": "Explora terapeutas verificados y solicita una sesión.",
+    "viewPendingRequests": "Ver solicitudes pendientes"
+  },
+  "pending": {
+    "signOut": "Cerrar sesión",
+    "reviewTitle": "Solicitud en revisión",
+    "reviewDescription": "Gracias por postularte para unirte a Theralink como clínico/a. Nuestro equipo está revisando tus credenciales.",
+    "received": {
+      "title": "Solicitud recibida",
+      "signedInAsPrefix": "Sesión iniciada como"
+    },
+    "reviewTime": {
+      "title": "Tiempo de revisión típico",
+      "body": "normalmente en minutos, hasta 24 horas. Te enviaremos un correo cuando se tome una decisión."
+    },
+    "consoleUnlock": {
+      "title": "Tu consola se desbloquea una vez aprobada",
+      "body": "Serás dirigido/a automáticamente a la Consola de Terapeuta en tu próximo inicio de sesión."
+    },
+    "exploreWhileWait": {
+      "title": "¿Quieres usar la app mientras esperas?",
+      "body": "Prueba Theralink como lo hacen los clientes. Registros, Momentos, el compañero de IA. Es la forma más rápida de entender la experiencia que tendrán tus clientes.",
+      "cta": "Explora Theralink mientras esperas"
+    },
+    "contactSupport": "Contactar a soporte",
+    "emailPrompt": "O escribe a",
+    "rejected": {
+      "title": "Solicitud no aprobada",
+      "description": "No pudimos aprobar tu solicitud en este momento.",
+      "reasonLabel": "Razón",
+      "reapply": "Volver a postularse"
+    }
+  },
+  "profilePage": {
+    "back": "Atrás",
+    "therapistFallback": "Terapeuta",
+    "notFound": "Terapeuta no encontrado.",
+    "backToSearch": "Volver a la Búsqueda",
+    "responseTime": {
+      "fewHours": "Normalmente responde en unas pocas horas",
+      "sameDay": "Normalmente responde el mismo día",
+      "within24h": "Normalmente responde dentro de 24 horas",
+      "withinHours": "Normalmente responde dentro de {{hours}} horas"
+    },
+    "dayLabels": {
+      "mon": "Lun",
+      "tue": "Mar",
+      "wed": "Mié",
+      "thu": "Jue",
+      "fri": "Vie",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "winLabels": {
+      "morning": "AM",
+      "afternoon": "PM",
+      "evening": "Noche"
+    },
+    "sessionFormat": {
+      "inPerson": "Presencial",
+      "online": "En línea",
+      "both": "En línea y presencial"
+    },
+    "request": {
+      "connectedWith": "Estás conectado/a con {{name}}",
+      "openChat": "Abrir chat",
+      "pending": "Solicitud de conexión pendiente",
+      "cancelling": "Cancelando…",
+      "cancelRequest": "Cancelar solicitud",
+      "title": "Solicitar una conexión",
+      "description": "Preséntate y comparte en qué esperas trabajar.",
+      "placeholder": "Hola, me gustaría hablar sobre…",
+      "sending": "Enviando…",
+      "requestConnection": "Solicitar conexión",
+      "notAccepting": "No está aceptando nuevos clientes ahora mismo."
+    },
+    "toasts": {
+      "requestSentTitle": "Solicitud enviada",
+      "requestSentDesc": "El/la terapeuta revisará tu solicitud. Puedes seguirla en Conexiones.",
+      "errorTitle": "Error",
+      "sendFailed": "No se pudo enviar la solicitud.",
+      "cancelledTitle": "Solicitud cancelada",
+      "cancelledDesc": "Puedes enviar una nueva solicitud cuando quieras.",
+      "cancelFailed": "No se pudo cancelar la solicitud."
+    },
+    "verifiedBadge": "Verificado",
+    "yearsExperience": "{{years}}+ años de experiencia",
+    "worksWithClientsIn": "Trabaja con clientes en {{list}}",
+    "accepting": "Aceptando nuevos clientes",
+    "notCurrentlyAccepting": "No está aceptando actualmente",
+    "aboutName": "Sobre {{firstName}}",
+    "shortIntroduction": "Breve introducción",
+    "areasICanHelpWith": "Áreas en las que puedo ayudar",
+    "whoIWorkWith": "Con quién trabajo",
+    "goodFitIf": "Puedes encajar bien si…",
+    "howIWork": "Cómo trabajo",
+    "approachesIDrawOn": "Enfoques en los que me baso",
+    "myStyle": "Mi estilo",
+    "whatToExpect": "Qué esperar",
+    "experience": "Experiencia",
+    "yearsOfPractice": "{{years}}+ años de práctica",
+    "verifiedByTheralink": "Verificado por Theralink",
+    "practicalInformation": "Información práctica",
+    "fee": "Tarifa",
+    "perSession": "por sesión",
+    "sessionLength": "Duración de sesión",
+    "minutesValue": "{{minutes}} minutos",
+    "formats": "Formatos",
+    "timeZone": "Zona horaria",
+    "responseTimeLabel": "Tiempo de respuesta",
+    "slidingScale": "Escala variable",
+    "availableOnRequest": "Disponible bajo solicitud",
+    "languages": "Idiomas",
+    "accessibilityLabel": "Accesibilidad:",
+    "clientLocationsAccepted": "Ubicaciones de clientes aceptadas",
+    "weeklyAvailability": "Disponibilidad semanal",
+    "inclusivitySpecialisms": "Inclusividad y especialidades",
+    "worksInLanguages": "Trabaja en {{count}} idiomas",
+    "clientReviews": "Reseñas de clientes",
+    "introVideoTitle": "Introducción del terapeuta"
+  },
+  "onboarding": {
+    "meta": {
+      "title": "Únete a Theralink · Incorporación de terapeutas",
+      "description": "Completa tu perfil de terapeuta en Theralink."
+    },
+    "milestones": [
+      {
+        "label": "Perfil profesional",
+        "why": "Para que tus futuros clientes vean al profesional real detrás del perfil. No un formulario."
+      },
+      {
+        "label": "Verificación de credenciales",
+        "why": "Todos los terapeutas en Theralink están verificados. Este paso protege a los clientes y protege tu reputación."
+      },
+      {
+        "label": "Perfil de práctica",
+        "why": "Así es como nuevos clientes te descubren en Encontrar un Terapeuta. Cálido, específico y honesto funciona mejor."
+      },
+      {
+        "label": "Educación y formación",
+        "why": "Una imagen más completa de tu formación ayuda a los clientes a encontrar el encaje adecuado."
+      },
+      {
+        "label": "Medios y web",
+        "why": "Un breve video de introducción y un enlace a tu sitio de práctica hacen que los perfiles conviertan 3 veces mejor."
+      },
+      {
+        "label": "Detalles de la práctica",
+        "why": "Duración de sesión, política de cancelación, seguro — los detalles cotidianos que buscan los clientes."
+      },
+      {
+        "label": "Experiencia del cliente",
+        "why": "Qué pueden esperar los clientes en su primera sesión contigo, y cómo usas Theralink entre sesiones."
+      },
+      {
+        "label": "Inclusividad y especialización",
+        "why": "La competencia cultural y la práctica afirmativa ayudan a los clientes a sentirse seguros al contactarte."
+      },
+      {
+        "label": "Revisar y enviar",
+        "why": "Revisión final. Te estás uniendo a una red pequeña de clínicos centrada en la calidad."
+      }
+    ],
+    "milestoneProgress": "Hito {{step}} de {{total}} ·",
+    "optional": "Opcional",
+    "milestoneLabel": "Hito {{step}}",
+    "whyWeAsk": "Por qué preguntamos ·",
+    "uploadFailedTitle": "Falló la carga",
+    "couldNotSubmitTitle": "No pudimos enviar tu perfil",
+    "couldNotSubmitDesc": "Por favor inténtalo de nuevo, o contacta a soporte si el problema continúa.",
+    "applicationSavedWarningTitle": "Solicitud guardada con advertencia",
+    "applicationSavedWarningDescFallback": "Es posible que los administradores aún no vean esto. Por favor contacta a soporte si no recibes respuesta.",
+    "arrays": {
+      "challenges": [
+        "Administración y notas",
+        "Seguimiento del progreso del cliente",
+        "Participación del cliente",
+        "Preparación de sesión",
+        "Otro"
+      ],
+      "referralSources": [
+        "Búsqueda",
+        "Redes sociales",
+        "Colega",
+        "Conferencia",
+        "Otro"
+      ],
+      "sessionFormats": [
+        {
+          "v": "in_person",
+          "l": "Presencial"
+        },
+        {
+          "v": "online",
+          "l": "En línea"
+        },
+        {
+          "v": "both",
+          "l": "Ambos"
+        }
+      ],
+      "availabilitySlots": [
+        "Mañanas entre semana",
+        "Tardes entre semana",
+        "Noches entre semana",
+        "Fines de semana"
+      ]
+    },
+    "step1": {
+      "titleLabel": "Título *",
+      "selectPlaceholder": "Seleccionar",
+      "fullNameLabel": "Nombre completo *",
+      "fullNamePlaceholder": "ej. Sarah Johnson",
+      "primaryModalityLabel": "Modalidad principal *",
+      "modalityOtherPlaceholder": "ej. EMDR, Gestalt…",
+      "clientCountLabel": "Clientes activos actuales *",
+      "clientCountHint": "Nos ayuda a adaptar tu panel. Un estimado está bien.",
+      "clientCountPlaceholder": "ej. 12",
+      "challengeLabel": "Mayor reto entre sesiones",
+      "challengeHint": "Opcional. Elige uno o más.",
+      "challengeOtherPlaceholder": "Cuéntanos más",
+      "referralLabel": "¿Cómo te enteraste de Theralink? *"
+    },
+    "step2": {
+      "accreditationBodyLabel": "Organismo de acreditación *",
+      "accreditationBodyHint": "Donde sea que practiques. Elige tu regulador o registro local.",
+      "accreditationBodyPlaceholder": "Selecciona tu organismo de registro",
+      "accreditationBodyCustomPlaceholder": "Escribe tu regulador o registro",
+      "registrationNumberLabel": "Número de registro *",
+      "registrationNumberPlaceholder": "ej. 123456",
+      "showAccreditationLabel": "Mostrar acreditación en mi perfil público",
+      "qualificationsLabel": "Cualificaciones",
+      "qualificationsHint": "Opcional pero recomendado. Los clientes confían en las credenciales listadas.",
+      "qualificationsPlaceholder": "ej. MSc en Psicología del Asesoramiento",
+      "add": "Añadir",
+      "yearsExperienceLabel": "Años de experiencia",
+      "yearsExperienceHint": "Opcional.",
+      "yearsExperiencePlaceholder": "ej. 8"
+    },
+    "step3": {
+      "photoLabel": "Foto de perfil *",
+      "displayNameLabel": "Nombre público para mostrar *",
+      "pronounsLabel": "Pronombres",
+      "pronounsHint": "Opcional.",
+      "pronounsPlaceholder": "ej. ella/la, elle/le",
+      "titleModalityLabel": "Título profesional / modalidad *",
+      "titleModalityPlaceholder": "ej. Psicoterapeuta Integrativo/a",
+      "bioLabel": "Biografía corta *",
+      "bioHint": "{{count}}/280 · Una introducción cálida de 1-2 frases.",
+      "bioPlaceholder": "Una introducción cálida de 1-2 frases para que los clientes sepan cómo es trabajar contigo.",
+      "locationLabel": "Ubicación *",
+      "locationPlaceholder": "ej. Madrid, España",
+      "sessionFormatLabel": "Formato de sesión *",
+      "languagesLabel": "Idiomas en los que trabajo *",
+      "addLanguagePlaceholder": "Añadir otro idioma",
+      "focusAreasLabel": "Especialidades y áreas de enfoque *",
+      "focusAreasHint": "{{count}} seleccionadas · se requiere al menos 1. Añade la tuya si no está en la lista.",
+      "focusAreaPlaceholder": "Añade tu propia área de enfoque…",
+      "feeLabel": "Tarifa de sesión",
+      "optionalHint": "Opcional.",
+      "feePlaceholder": "ej. 60",
+      "slidingScaleLabel": "Escala variable disponible",
+      "availabilityLabel": "Disponibilidad típica",
+      "acceptingClientsLabel": "Actualmente aceptando nuevos clientes"
+    },
+    "step4": {
+      "educationLabel": "Educación y formación",
+      "educationHint": "Tus títulos, instituciones de formación e historial de supervisión.",
+      "educationPlaceholder": "ej. MSc en Psicología del Asesoramiento, Universidad de Edimburgo (2016). Prácticas clínicas de 2 años en NHS Lothian.",
+      "certificationsLabel": "Certificaciones adicionales",
+      "certificationsHint": "EMDR, IFS, DBT-Linehan intensivo, etc.",
+      "certificationsPlaceholder": "ej. EMDR Nivel 2, Practicante Certificado IFS",
+      "membershipsLabel": "Membresías profesionales",
+      "membershipsPlaceholder": "ej. Miembro registrado BACP, Asociación EMDR Reino Unido"
+    },
+    "step5": {
+      "introVideoLabel": "URL de video de introducción",
+      "introVideoHint": "Un video de 60-90 segundos ayuda a los clientes a sentir tu presencia antes de reservar.",
+      "introVideoPlaceholder": "https://youtube.com/… o https://vimeo.com/…",
+      "bannerLabel": "URL de imagen de banner del perfil",
+      "bannerHint": "Imagen apaisada para la parte superior de tu perfil público.",
+      "bannerPlaceholder": "https://…",
+      "websiteLabel": "Sitio web de la práctica",
+      "websitePlaceholder": "https://tupractica.com",
+      "socialLinksLabel": "Enlaces sociales",
+      "linkedinPlaceholder": "URL de LinkedIn",
+      "instagramPlaceholder": "URL de Instagram",
+      "twitterPlaceholder": "URL de X / Twitter"
+    },
+    "step6": {
+      "officeAddressLabel": "Dirección de la consulta",
+      "officeAddressHint": "Se muestra solo si ofreces sesiones presenciales.",
+      "officeAddressPlaceholder": "ej. Calle Mayor 12, Madrid 28013",
+      "insuranceLabel": "Seguros aceptados",
+      "insuranceHint": "Separados por comas. Déjalo en blanco si solo aceptas pago privado.",
+      "insurancePlaceholder": "ej. Sanitas, Adeslas, DKV",
+      "sessionLengthLabel": "Duración típica de sesión (minutos)",
+      "sessionLengthPlaceholder": "ej. 50",
+      "cancellationPolicyLabel": "Política de cancelación",
+      "cancellationPolicyPlaceholder": "ej. Se requiere aviso de 24 horas, se cobra la tarifa completa por cancelaciones tardías.",
+      "accessibilityLabel": "Información de accesibilidad",
+      "accessibilityPlaceholder": "ej. Acceso sin escalones, bucle auditivo disponible.",
+      "responseTimeLabel": "Tiempo de respuesta promedio",
+      "responseTimePlaceholder": "ej. dentro de 24 horas",
+      "eveningWeekendLabel": "Sesiones por la tarde-noche / fin de semana disponibles",
+      "freeConsultationLabel": "Ofrecer una consulta introductoria gratuita"
+    },
+    "step7": {
+      "betweenSessionLabel": "¿Cómo usas Theralink entre sesiones? (obligatorio)",
+      "betweenSessionHint": "Tus clientes ven esto en su panel, para que sepan qué esperar.",
+      "reviewCadenceLabel": "¿Con qué frecuencia revisarás lo que comparten los clientes? (obligatorio)",
+      "welcomeMessageLabel": "Mensaje de bienvenida",
+      "welcomeMessageHint": "Lo primero que leen los clientes potenciales en tu perfil.",
+      "welcomeMessagePlaceholder": "ej. Gracias por dar el primer paso. Contactar no siempre es fácil — me alegra que estés aquí.",
+      "firstSessionLabel": "Qué esperar en la primera sesión",
+      "firstSessionPlaceholder": "ej. Pasaremos la mayor parte de la hora formándonos una idea de lo que te trae aquí, y responderé cualquier pregunta sobre cómo trabajo.",
+      "philosophyLabel": "Filosofía de tratamiento",
+      "philosophyPlaceholder": "ej. Creo que la terapia funciona mejor cuando es colaborativa, curiosa y está fundamentada tanto en el cuerpo como en la mente."
+    },
+    "step8": {
+      "lgbtqLabel": "Práctica afirmativa LGBTQ+",
+      "lgbtqHint": "Se muestra como una insignia en tu perfil público.",
+      "faithLabel": "Basado en fe / espiritualmente integrado",
+      "faithHint": "Para clientes que buscan terapia informada por la fe.",
+      "culturalExpertiseLabel": "Experiencia cultural",
+      "culturalExpertiseHint": "Comunidades con las que tienes formación específica o experiencia vivida.",
+      "culturalExpertisePlaceholder": "ej. Diáspora sudasiática, inmigrantes de primera generación, familias de herencia mixta."
+    },
+    "step9": {
+      "intro": "Así es exactamente como aparecerás en Encontrar un Terapeuta. Toca cualquier sección para editarla.",
+      "yourNameFallback": "Tu nombre",
+      "accepting": "Aceptando nuevos clientes",
+      "notAccepting": "No aceptando actualmente",
+      "edit": "Editar",
+      "about": "Acerca de",
+      "aboutFallback": "Añade una breve introducción para que los clientes sepan quién eres.",
+      "areasICanHelpWith": "Áreas en las que puedo ayudar",
+      "noAreasAdded": "Aún no se han añadido áreas.",
+      "howIWork": "Cómo trabajo",
+      "howIWorkFallback": "Añade cómo trabajas para que los clientes sepan qué esperar.",
+      "credentials": "Credenciales",
+      "yearsShort": "{{years}} años",
+      "practicalInformation": "Información práctica",
+      "perSession": "{{currency}} {{amount}} por sesión",
+      "slidingScaleAvailable": "Escala variable disponible",
+      "minutesValue": "{{minutes}} minutos",
+      "addFeeSessionLanguages": "Añade tu tarifa, duración de sesión e idiomas.",
+      "inclusivitySpecialisms": "Inclusividad y especialidades",
+      "faithInformed": "Informado por la fe",
+      "nothingAddedYet": "Aún no se ha añadido nada.",
+      "reviewNotice": "Cuando envíes tu solicitud, nuestro equipo de revisión clínica verificará tus credenciales. Recibirás una decisión por correo normalmente en minutos, hasta 24 horas."
+    },
+    "nav": {
+      "back": "Atrás",
+      "skipForNow": "Omitir por ahora",
+      "continue": "Continuar",
+      "submitting": "Enviando…",
+      "submitForReview": "Enviar para revisión"
+    }
+  },
+  "signup": {
+    "arrays": {
+      "specialties": [
+        "Ansiedad",
+        "Depresión",
+        "Trauma y TEPT",
+        "Problemas de Relación",
+        "Terapia Familiar",
+        "Duelo y Pérdida",
+        "Adicción y Recuperación",
+        "Trastornos Alimentarios",
+        "TOC",
+        "Manejo del Estrés",
+        "Autoestima",
+        "Transiciones de Vida",
+        "Temas LGBTQ+",
+        "Manejo de la Ira",
+        "Asesoramiento Profesional",
+        "Terapia de Pareja",
+        "Niños y Adolescentes",
+        "Agotamiento"
+      ],
+      "languages": [
+        "Inglés",
+        "Español",
+        "Francés",
+        "Alemán",
+        "Árabe",
+        "Hindi",
+        "Urdu",
+        "Portugués",
+        "Italiano",
+        "Mandarín"
+      ],
+      "clientCountries": [
+        "Reino Unido",
+        "Irlanda",
+        "Estados Unidos",
+        "Canadá",
+        "Australia",
+        "Nueva Zelanda",
+        "Nigeria",
+        "Sudáfrica",
+        "India",
+        "En línea, todo el mundo"
+      ],
+      "sessionFormats": [
+        {
+          "value": "online",
+          "label": "En línea"
+        },
+        {
+          "value": "in_person",
+          "label": "Presencial"
+        },
+        {
+          "value": "both",
+          "label": "En línea y presencial"
+        }
+      ],
+      "therapyTypes": [
+        {
+          "value": "individual",
+          "label": "Individual"
+        },
+        {
+          "value": "couples",
+          "label": "Pareja"
+        },
+        {
+          "value": "family",
+          "label": "Familiar"
+        },
+        {
+          "value": "group",
+          "label": "Grupal"
+        }
+      ],
+      "safetyItems": [
+        "Entiendo que Theralink es una herramienta de apoyo, no un servicio de crisis",
+        "Acepto la responsabilidad clínica de los clientes con los que trabajo en esta plataforma",
+        "No usaré la plataforma con clientes de alto riesgo sin apoyo presencial adicional",
+        "Acepto mantener la confidencialidad del cliente conforme a mis obligaciones profesionales",
+        "Reconozco que Theralink puede auditar la actividad en la plataforma por cumplimiento de seguridad"
+      ],
+      "agreementItems": [
+        "Confirmo que todas las credenciales e información proporcionadas son precisas y pueden ser verificadas",
+        "Acepto los Términos de Servicio para Terapeutas de Theralink",
+        "Entiendo que mi perfil solo será visible para los clientes después de la aprobación",
+        "Acepto responder a los mensajes de clientes dentro de 48 horas"
+      ]
+    },
+    "schema": {
+      "invalidEmail": "Ingresa un correo válido",
+      "passwordMin": "La contraseña debe tener al menos 8 caracteres",
+      "passwordsDontMatch": "Las contraseñas no coinciden",
+      "fullNameRequired": "El nombre completo es obligatorio",
+      "professionalTitleRequired": "El título profesional es obligatorio",
+      "invalidUrl": "Ingresa una URL válida",
+      "licenseTypeRequired": "El tipo de licencia es obligatorio",
+      "licenseNumberRequired": "El número de licencia es obligatorio",
+      "licensingBodyRequired": "El organismo emisor de la licencia es obligatorio",
+      "licenseStateRequired": "El estado/región es obligatorio",
+      "degreeRequired": "La cualificación más alta es obligatoria",
+      "institutionRequired": "La institución otorgante es obligatoria",
+      "graduationYearRequired": "El año de cualificación es obligatorio",
+      "enterValidYear": "Ingresa un año válido",
+      "selectSpecialty": "Selecciona al menos una especialidad",
+      "selectModality": "Selecciona al menos una modalidad terapéutica",
+      "selectTherapyType": "Selecciona al menos un tipo de terapia",
+      "selectLanguage": "Selecciona al menos un idioma",
+      "selectSessionFormat": "Selecciona al menos un formato de sesión",
+      "addClientCountry": "Añade al menos un país o región donde puedas aceptar clientes",
+      "countryRequired": "El país es obligatorio",
+      "timezoneRequired": "La zona horaria es obligatoria",
+      "bioMin": "La biografía debe tener al menos 150 caracteres",
+      "bioMax": "Máximo 1200 caracteres",
+      "whoIWorkWithRequired": "Por favor describe con quién trabajas mejor",
+      "availabilitySummaryRequired": "Por favor añade un breve resumen de disponibilidad",
+      "hourlyRateRequired": "La tarifa por hora es obligatoria"
+    },
+    "wizardSteps": {
+      "account": "Cuenta",
+      "safety": "Seguridad",
+      "aboutYou": "Sobre Ti",
+      "agreement": "Acuerdo",
+      "submit": "Enviar"
+    },
+    "header": {
+      "overview": "Resumen"
+    },
+    "hero": {
+      "title": "Únete como Terapeuta",
+      "subtitle": "Completa todos los pasos para enviar tu solicitud para revisión"
+    },
+    "success": {
+      "title": "¡Solicitud Enviada! 🎉",
+      "body": "Nuestro equipo revisará tus credenciales, normalmente en minutos, hasta 24 horas. Mantente pendiente de tu bandeja de entrada — te notificaremos en cuanto se tome una decisión.",
+      "body2": "Mientras esperas, eres bienvenido/a a usar Theralink como lo hacen los clientes — prueba un registro, explora las herramientas, ve la experiencia desde su lado.",
+      "viewStatus": "Ver estado de la solicitud",
+      "exploreWhileWait": "Explora Theralink mientras esperas"
+    },
+    "step1": {
+      "title": "Crea Tu Cuenta",
+      "subtitle": "Configura tus credenciales de acceso a Theralink",
+      "emailLabel": "Correo electrónico *",
+      "emailPlaceholder": "tu@ejemplo.com",
+      "passwordLabel": "Contraseña *",
+      "passwordPlaceholder": "Mín. 8 caracteres",
+      "confirmPasswordLabel": "Confirmar Contraseña *",
+      "confirmPasswordPlaceholder": "Repite tu contraseña",
+      "alreadyHaveAccount": "¿Ya tienes una cuenta?",
+      "signIn": "Iniciar sesión",
+      "next": "Siguiente",
+      "signUpFailedTitle": "Falló el registro",
+      "signUpNoUserId": "El registro fue exitoso pero no se devolvió ningún ID de usuario.",
+      "createYourAccount": "Crea Tu Cuenta",
+      "setUpCredentials": "Configura tus credenciales de acceso a Theralink"
+    },
+    "step2": {
+      "title": "Seguridad Clínica",
+      "subtitle": "Por favor lee y confirma cada afirmación antes de continuar. Todos los elementos son obligatorios.",
+      "back": "Atrás",
+      "next": "Siguiente"
+    },
+    "step3": {
+      "title": "Sobre Ti",
+      "subStepLabels": {
+        "1": "Información personal",
+        "2": "Identidad y verificación (foto de rostro + identificación oficial)",
+        "3": "Detalles de licencia profesional",
+        "4": "Especialidades, modalidades y con quién trabajas",
+        "5": "Perfil público: biografía, formatos, disponibilidad, tarifa",
+        "6": "Detalles opcionales — todo lo de abajo es omitible",
+        "7": "Documentos de respaldo (opcional)"
+      },
+      "headshotRequiredTitle": "Se requiere foto de rostro",
+      "headshotRequiredDesc": "Por favor sube una foto de rostro profesional para continuar.",
+      "govIdRequiredTitle": "Se requiere identificación oficial",
+      "govIdRequiredDesc": "Por favor sube una identificación oficial para verificación.",
+      "tooLargeTitle": "Demasiado grande",
+      "max5mb": "Máx. 5 MB",
+      "max10mb": "Máx. 10 MB",
+      "uploadFailedTitle": "Falló la carga",
+      "fileTooLargeTitle": "Archivo demasiado grande",
+      "fileTooLargeDesc": "{{name}} supera los 5 MB",
+      "invalidTypeTitle": "Tipo inválido",
+      "invalidTypeDesc": "{{name}} debe ser PDF/JPG/PNG",
+      "sub1": {
+        "fullNameLabel": "Nombre Completo *",
+        "fullNamePlaceholder": "Dra. Juana Pérez",
+        "emailLabel": "Correo electrónico",
+        "emailHint": "De tu cuenta",
+        "phoneLabel": "Número de Teléfono",
+        "phonePlaceholder": "+34 600 123 456",
+        "titleLabel": "Título Profesional *",
+        "titlePlaceholder": "Psicólogo/a Clínico/a Colegiado/a",
+        "websiteLabel": "Sitio web / LinkedIn (opcional)",
+        "websitePlaceholder": "https://linkedin.com/in/tuperfil"
+      },
+      "sub2": {
+        "whyWeAsk": "Por qué preguntamos: tu foto de rostro genera confianza con los clientes en tu perfil público, y se requiere una identificación oficial para verificar tu identidad antes de aprobar tu práctica.",
+        "headshotLabel": "Foto de rostro profesional *",
+        "headshotHint": "Debe ser una foto clara de ti, con el rostro visible, sin logos, avatares ni fotos grupales.",
+        "uploading": "Subiendo…",
+        "replacePhoto": "Reemplazar foto",
+        "uploadHeadshot": "Subir foto de rostro (JPG/PNG, máx. 5 MB)",
+        "govIdLabel": "Identificación oficial *",
+        "govIdReplace": "ID subida — haz clic para reemplazar",
+        "govIdUpload": "Sube pasaporte / licencia de conducir (PDF/JPG/PNG, máx. 10 MB)",
+        "govIdStorageNote": "Almacenado de forma privada; solo visible para los administradores de Theralink durante la revisión."
+      },
+      "sub3": {
+        "licenseTypeLabel": "Tipo de Licencia *",
+        "licenseTypePlaceholder": "Selecciona el tipo de licencia",
+        "worldwideNote": "¿Practicas fuera del Reino Unido? Eres bienvenido/a aquí. Theralink es usado por profesionales de todo el mundo — ingresa tu regulador u organismo de registro local abajo.",
+        "licenseNumberLabel": "Número de Licencia *",
+        "licenseNumberPlaceholder": "MFT-12345",
+        "licensingBodyLabel": "Organismo emisor de la licencia *",
+        "licensingBodyPlaceholder": "ej. BACP, HCPC, APA, PSI, AHPRA, tu regulador local",
+        "licenseStateLabel": "Estado / Región *",
+        "licenseStatePlaceholder": "ej. California, Ontario, Lagos, n/a",
+        "licenseExpiryLabel": "Vencimiento de la Licencia",
+        "yearsExperienceLabel": "Años de experiencia *",
+        "yearsLicensedLabel": "Años con licencia *"
+      },
+      "sub4": {
+        "degreeLabel": "Cualificación más alta *",
+        "degreePlaceholder": "Máster en Psicología Clínica",
+        "institutionLabel": "Institución *",
+        "institutionPlaceholder": "Nombre de la universidad",
+        "graduationYearLabel": "Año de cualificación *",
+        "graduationYearPlaceholder": "2015",
+        "specialtiesLabel": "Especialidades * (selecciona todas las que apliquen)",
+        "addSpecialtyPlaceholder": "Añade una especialidad personalizada…",
+        "add": "Añadir",
+        "modalitiesLabel": "Modalidades terapéuticas *",
+        "therapyTypesLabel": "Tipos de terapia ofrecidos *",
+        "minClientAgeLabel": "Edad mínima del cliente *",
+        "maxClientAgeLabel": "Edad máxima del cliente *"
+      },
+      "sub5": {
+        "bioLabel": "Biografía Profesional * (150-1200 caracteres)",
+        "bioPlaceholder": "Cuéntales a los clientes potenciales sobre tu enfoque, filosofía y qué te hace único/a como terapeuta...",
+        "countryLabel": "País *",
+        "countryPlaceholder": "Cualquier país. ej. Reino Unido, Irlanda, EE. UU., Nigeria",
+        "timezoneLabel": "Zona horaria *",
+        "timezonePlaceholder": "Europe/Madrid",
+        "languagesLabel": "Idiomas que hablas *",
+        "sessionFormatsLabel": "Formatos de sesión *",
+        "clientLocationsLabel": "¿Dónde pueden estar ubicados los clientes? *",
+        "clientLocationsHint": "Elige las ubicaciones donde tu licencia, seguro y normas profesionales te permiten aceptar clientes.",
+        "clientLocationNotePlaceholder": "Nota opcional. ej. Trabajo en línea con clientes del Reino Unido e Irlanda, e internacionalmente donde las normas locales lo permitan.",
+        "whoIWorkWithLabel": "¿Con quién trabajas mejor? *",
+        "whoIWorkWithPlaceholder": "Describe los clientes, problemas o contextos donde tu trabajo es más fuerte.",
+        "availabilitySummaryLabel": "Resumen de disponibilidad *",
+        "availabilitySummaryPlaceholder": "ej. Tardes-noches entre semana en línea, martes y jueves por la tarde presencial.",
+        "currencyRateLabel": "Moneda y Tarifa por Hora *",
+        "currencyPlaceholder": "Moneda",
+        "ratePlaceholder": "150"
+      },
+      "sub6": {
+        "intro": "Todo aquí es opcional. Los campos que completes aparecerán en tu perfil público y ayudarán a los clientes a decidir si encajas bien.",
+        "professionalExtras": "Extras profesionales",
+        "introVideoLabel": "URL de video de introducción",
+        "introVideoPlaceholder": "https://youtube.com/…",
+        "certificationsLabel": "Certificaciones adicionales",
+        "certificationsPlaceholder": "EMDR Nivel 2, Método Gottman Nivel 3…",
+        "membershipsLabel": "Membresías",
+        "membershipsPlaceholder": "Miembro BACP, miembro APA…",
+        "awardsLabel": "Premios",
+        "publicationsLabel": "Publicaciones",
+        "practiceDetails": "Detalles de la práctica",
+        "slidingScaleLabel": "Precios en escala variable",
+        "slidingScaleNotePlaceholder": "Describe brevemente tu oferta de escala variable",
+        "insuranceLabel": "Seguros aceptados (separados por comas)",
+        "insurancePlaceholder": "Sanitas, Adeslas, DKV",
+        "officeAddressLabel": "Dirección de la consulta",
+        "cancellationPolicyLabel": "Política de cancelación",
+        "sessionLengthLabel": "Duración de sesión (min)",
+        "responseTimeLabel": "Tiempo de respuesta prom. (hrs)",
+        "eveningAvailabilityLabel": "Disponibilidad por la tarde-noche",
+        "weekendAvailabilityLabel": "Disponibilidad de fin de semana",
+        "freeConsultationLabel": "Consulta inicial gratuita",
+        "accessibilityNotesLabel": "Notas de accesibilidad",
+        "accessibilityNotesPlaceholder": "ej. Consulta accesible en silla de ruedas, sesiones de video con subtítulos",
+        "personalInclusive": "Detalles personales e inclusivos",
+        "pronounsLabel": "Pronombres",
+        "pronounsPlaceholder": "ella/la, él/lo, elle/le",
+        "welcomeMessageLabel": "Mensaje de bienvenida",
+        "welcomeMessagePlaceholder": "Un saludo breve que se muestra en la parte superior de tu perfil",
+        "firstSessionLabel": "Qué esperar en la primera sesión",
+        "philosophyLabel": "Filosofía de tratamiento",
+        "calendarPreferencesLabel": "Preferencias de calendario",
+        "calendarPreferencesPlaceholder": "ej. Reservas con al menos 24h de anticipación",
+        "culturalExpertiseLabel": "Experiencia cultural (separada por comas)",
+        "culturalExpertisePlaceholder": "Diáspora sudasiática, culturas MENA",
+        "lgbtqLabel": "Afirmativo/a LGBTQ+",
+        "faithBasedLabel": "Práctica basada en fe"
+      },
+      "sub7": {
+        "uploading": "Subiendo…",
+        "clickToUpload": "Haz clic para subir (PDF, JPG, PNG. máx. 5 MB)",
+        "documentsOptional": "Los documentos son opcionales pero pueden acelerar tu revisión."
+      },
+      "back": "Atrás",
+      "next": "Siguiente",
+      "continue": "Continuar"
+    },
+    "step4": {
+      "title": "Acuerdo de Plataforma",
+      "subtitle": "Por favor lee y confirma cada elemento. Todos son obligatorios para enviar.",
+      "viewTerms": "Ver Términos →",
+      "back": "Atrás",
+      "next": "Siguiente"
+    },
+    "step5": {
+      "title": "Revisar y Enviar",
+      "subtitle": "Revisa tus datos abajo, luego envía tu solicitud para revisión.",
+      "summaryTitle": "Resumen de la Solicitud",
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "titleLabel": "Título",
+      "licence": "Licencia",
+      "specialties": "Especialidades",
+      "documents": "Documentos",
+      "documentsUploaded": "{{count}} subidos",
+      "whatHappensNext": "¿Qué pasa después?",
+      "next1": "Nuestro equipo revisa tu solicitud normalmente en minutos, hasta 24 horas",
+      "next2": "Es posible que te contactemos para verificación adicional",
+      "next3": "Serás notificado/a por correo una vez que se tome una decisión",
+      "back": "Atrás",
+      "submitting": "Enviando…",
+      "submitApplication": "Enviar Solicitud"
+    },
+    "submitErrors": {
+      "genericFallback": "Algo salió mal. Por favor inténtalo de nuevo.",
+      "duplicateKey": "Ya tienes una solicitud registrada. Actualiza la página y serás dirigido/a a su página de estado.",
+      "malformedArray": "Uno de los campos de lista (especialidades, modalidades, idiomas, seguros, experiencia cultural) contenía texto inesperado. Por favor vuelve a abrir ese paso y vuelve a seleccionar los elementos.",
+      "submissionFailedTitle": "Falló el envío"
     }
   }
 }
