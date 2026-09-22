@@ -40,5 +40,8 @@
     "cancelSessionDescription": "このビデオセッションを本当にキャンセルしますか？この操作は元に戻せません。",
     "keepSession": "セッションを維持",
     "cancelSession": "セッションをキャンセル"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Theraアシスタント"
   }
 }

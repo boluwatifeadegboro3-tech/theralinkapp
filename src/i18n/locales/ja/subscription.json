@@ -64,5 +64,79 @@
     "referrals": "あなたの紹介",
     "pending": "保留中",
     "converted": "変換済み"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "スパイラル・インタラプション",
+        "benefit": "いちばん必要なときに、無制限で危機サポートを受けられます"
+      },
+      "calmNow": {
+        "title": "Calm-Now",
+        "benefit": "パーソナライズされた鎮静テクニックが無制限に使えます"
+      },
+      "aiChat": {
+        "title": "AIチェックイン",
+        "benefit": "AIコンパニオンとの会話が無制限にできます"
+      }
+    },
+    "dailyLimitReached": "本日の上限に達しました",
+    "usedAllowance": "本日の{{feature}}の利用上限に達しました。",
+    "resetsIn_one": "{{count}}時間後にリセットされます",
+    "resetsIn_other": "{{count}}時間後にリセットされます",
+    "upgradeToPremium": "プレミアムにアップグレード",
+    "monthly": "月払い",
+    "annual": "年払い",
+    "perYear": "/年",
+    "maybeLater": "またあとで"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "エラー",
+    "checkoutErrorDesc": "お支払い手続きを開始できませんでした。もう一度お試しください。",
+    "manageErrorDesc": "サブスクリプション管理を開けませんでした。",
+    "premiumActive": "プレミアム利用中",
+    "renewsOn": "{{date}}に更新されます",
+    "manageSubscription": "サブスクリプションを管理",
+    "upgradeToPremium": "プレミアムにアップグレード",
+    "unlimitedAiChat": "AIチャット無制限、その他の特典も",
+    "upgrade": "アップグレード",
+    "premium": "プレミアム",
+    "monthly": "月払い",
+    "annual": "年払い",
+    "perMonth": "/月",
+    "perYear": "/年",
+    "subscribeMonthly": "月払いで登録",
+    "subscribeAnnually": "年払いで登録"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "記憶機能付きAIコーチングが無制限",
+      "unlimitedSpiralCalmNow": "スパイラル・インタラプションとCalm-Nowが無制限",
+      "contextAware": "状況に合わせたパーソナライズされた応答",
+      "nightMode": "ナイトモード",
+      "priorityAccess": "新機能への優先アクセス"
+    },
+    "welcomeTitle": "プレミアムへようこそ！🎉",
+    "thankYou": "ご登録いただきありがとうございます！これですべてのプレミアム機能をご利用いただけます。",
+    "unlockedFeatures": "利用可能になった機能：",
+    "receiptNotice": "領収書がStripeよりメールで送信されました。",
+    "tryAiCoaching": "AIコーチングを試す",
+    "continueToDashboard": "ダッシュボードに進む"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "本日の上限に達しました",
+    "usedAllMessages": "本日無料でご利用いただける{{limit}}件のAIメッセージをすべて使い切りました。プレミアムにアップグレードすると無制限に会話できます。",
+    "upgradeToPremium": "プレミアムにアップグレード",
+    "messagesLeft_one": "本日あと{{count}}件のメッセージが利用できます",
+    "messagesLeft_other": "本日あと{{count}}件のメッセージが利用できます",
+    "upgrade": "アップグレード"
+  },
+  "page": {
+    "meta": {
+      "title": "サブスクリプション | Theralink",
+      "description": "Theralinkのサブスクリプションを管理します。"
+    },
+    "backToDashboard": "ダッシュボードに戻る",
+    "heading": "サブスクリプション"
   }
 }

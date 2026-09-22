@@ -78,5 +78,21 @@
     "title": "今日の提案スキル",
     "basedOn": "最近のチェックインに基づいています",
     "tryThis": "これを試す"
+  },
+  "skillsPanel": {
+    "description": "何度も繰り返し練習するスキルです。取り組むたびに少しずつ楽になり、練習の記録はあなたの履歴に保存されます。",
+    "searchPlaceholder": "スキルを検索",
+    "searchAriaLabel": "スキルを検索",
+    "categories": {
+      "all": "すべて",
+      "breathing": "呼吸法",
+      "grounding": "グラウンディング",
+      "cognitive": "考え方",
+      "behavioral": "行動",
+      "emotional": "感情",
+      "social": "人間関係"
+    },
+    "noMatch": "該当するスキルが見つかりませんでした。",
+    "clearSearch": "検索をクリア"
   }
 }

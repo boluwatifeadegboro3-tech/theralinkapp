@@ -63,5 +63,344 @@
     "healing-relationships": "人間関係を癒す",
     "beating-burnout": "燃え尽き症候群を克服する",
     "stopping-overthinking": "考えすぎをやめる"
+  },
+  "libraryPage": {
+    "pageTitle": "ライブラリ · Theralink",
+    "pageDescription": "いつでも読める記事と、じっくり取り組むプログラム。コースのようなプレッシャーはありません。今役立つものをタップしてください。",
+    "heading": "ライブラリ",
+    "backAriaLabel": "戻る",
+    "description": "終わらせるためのカリキュラムではなく、戻ってこられる場所です。ここには終える必要のあるものは何もありません。今役立つものをタップしてください。",
+    "programsTitle": "プログラム",
+    "programsDescription": "不安、気分の落ち込み、感情の調整などについての、より長い一連の流れです。どの順番で読んでも構いません。連続記録が途切れる心配もありません。",
+    "footer": "今日はスキップしても大丈夫です。"
+  },
+  "bookmarkButton": {
+    "removedToast": "お気に入りから削除しました",
+    "addedToast": "お気に入りに追加しました",
+    "errorTitle": "エラー",
+    "errorDescription": "問題が発生しました。もう一度お試しください。",
+    "saved": "保存済み",
+    "ariaRemove": "お気に入りから削除",
+    "ariaAdd": "お気に入りに追加"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "楽な姿勢を見つけてください。肩の力を抜きましょう。",
+      "t15": "呼吸に意識を向けはじめましょう。変える必要はありません。",
+      "t30": "息を吐くたびに、少しずつ力を抜いていきましょう。",
+      "t45": "うまくできています。ただここにいてください。",
+      "t60": "半分まで来ました。今、体がどう感じているか意識してみましょう。",
+      "t75": "浮かんでくる考えは、雲のように流れていくままにしましょう。",
+      "t90": "意識をこの瞬間に戻していきましょう。",
+      "t105": "もうすぐ終わりです。よくここまで続けられました。"
+    },
+    "practiceComplete": "練習完了",
+    "stayedPresent": "{{minutes}}分間、今この瞬間にとどまりました。それには強さが必要です。",
+    "breatheIn": "息を吸って...",
+    "hold": "止めて...",
+    "breatheOut": "息を吐いて...",
+    "noPressure": "プレッシャーは不要です。いつでも閉じて構いません。"
+  },
+  "lessonCard": {
+    "audioIssueTitle": "音声再生の問題",
+    "srLessonNumber": "レッスン{{number}}：",
+    "ttsLessonIntro": "レッスン{{number}}。{{title}}。{{content}}。",
+    "ttsExercisePrefix": " エクササイズ：{{name}}。",
+    "ttsPurposePrefix": "目的：{{purpose}}。",
+    "ariaLoadingAudio": "音声を読み込んでいます",
+    "ariaPauseAudio": "音声を一時停止",
+    "ariaPlayAudio": "このレッスンの音声を再生",
+    "exerciseLabel": "エクササイズ",
+    "purposeLabel": "目的：{{purpose}}",
+    "instructionsLabel": "手順"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "朝",
+      "midday": "昼",
+      "evening": "夜",
+      "anytime": "いつでも"
+    },
+    "audioIssueTitle": "音声再生の問題",
+    "lessonFallbackTitle": "レッスン{{number}}",
+    "lessonProgress": "レッスン{{current}}/{{total}}",
+    "goToLesson": "レッスン{{number}}へ移動",
+    "previous": "前へ",
+    "next": "次へ",
+    "takeYourTime": "各レッスンに、じっくり取り組んでください。",
+    "whyThisHappens": "なぜこれが起きるのか",
+    "whatToDo": "どうすればいいか",
+    "suggestedTime": "おすすめの時間帯：{{time}}",
+    "estimatedDuration": "約5分",
+    "todaysAction": "今日のアクション",
+    "lowEnergyPrefix": "今日がつらく感じるときも、これは十分に意味があります：",
+    "buildingPattern": "これを練習するたびに、心が頼りにできるパターンを築いています。",
+    "enoughForNow": "今はこれで十分です。",
+    "pause": "一時停止",
+    "listen": "聞く",
+    "ttsWhyThisHappens": "なぜこれが起きるのか。",
+    "ttsWhatToDo": "どうすればいいか。",
+    "ttsLowEnergyPrefix": "今日がつらく感じるときも、これは十分に意味があります：{{option}}"
+  },
+  "moduleFeedback": {
+    "question": "今日、これは役に立ちましたか？",
+    "subtitle": "率直な回答が、より良いサポートにつながります。",
+    "yes": "はい",
+    "somewhat": "少し",
+    "no": "いいえ",
+    "skip": "今はスキップ"
+  },
+  "moduleView": {
+    "backToTrack": "{{trackName}}に戻る",
+    "trackLessonProgress": "{{trackName}} · レッスン{{current}}/{{total}}",
+    "practiceWithGuidance": "ガイド付き練習（2分）",
+    "completed": "完了",
+    "markAsComplete": "完了にする"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "このトラックが役立つこと",
+      "midpoint": "半分まで来ました。始めた理由を思い出してみましょう",
+      "completion": "やり遂げました。あなたが目指してきたものはこちらです"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "以前これがつらかったとき、これが助けになりました"
+  },
+  "timeAnchorBadge": {
+    "morning": "朝の習慣",
+    "midday": "昼のリセット",
+    "evening": "夜のクールダウン",
+    "anytime": "いつでも"
+  },
+  "trackCompletionScreen": {
+    "title": "このトラックを完了しました",
+    "showingUpCounts": "取り組んだこと自体に意味があります。あなたはやり遂げました。",
+    "whatNext": "次は何をしますか？",
+    "repeatLater": "あとでこのトラックをもう一度",
+    "repeatLaterDesc": "必要になったら戻ってきてください",
+    "startNext": "始める：{{trackName}}",
+    "recommendedNextStep": "おすすめの次のステップ",
+    "joinCircle": "{{circleName}}に参加する",
+    "circleLabel": "サークル {{label}}",
+    "circleTime": "毎週{{day}} {{time}}",
+    "spotsAvailable_one": "残り{{count}}枠",
+    "spotsAvailable_other": "残り{{count}}枠",
+    "joinWaitlist": "ウェイトリストに登録",
+    "joinRelatedCircle": "関連するピアサークルに参加する",
+    "connectWithOthers": "他の人とつながる（任意）",
+    "returnToDashboard": "ダッシュボードに戻る",
+    "days": {
+      "sunday": "日曜日",
+      "monday": "月曜日",
+      "tuesday": "火曜日",
+      "wednesday": "水曜日",
+      "thursday": "木曜日",
+      "friday": "金曜日",
+      "saturday": "土曜日"
+    }
+  },
+  "trackFinder": {
+    "heading": "今どんな状況か教えてください",
+    "placeholder": "例：仕事のことを考えると憂うつな気持ちで目が覚めます",
+    "emptyText": "その言葉に合うものはまだ見つかりませんでした。「不安」「悲しみ」「燃え尽き」など、感情を表す言葉で試してみてください。",
+    "openLabel": "このトラックを開く"
+  },
+  "trackIntro": {
+    "helpsWith": "このトラックが役立つこと",
+    "forLabel": "対象：",
+    "disclaimer": "これはセルフヘルプ用のコンテンツであり、セラピーや医療行為ではありません。診断や治療を行うものではありません。専門的なサポートが必要な場合は、資格を持つ専門家にご相談ください。",
+    "defaultOutcome": "このトラックは、今起きていることを理解し、日常生活でより上手に対処するための小さなステップを踏み出す助けになります。",
+    "whoItsFor": {
+      "anxiety": "頻繁に不安や心配な考えを抱えている方",
+      "depression": "気分の落ち込みや孤立感を感じている方",
+      "stress": "圧倒されている、余裕がないと感じている方",
+      "transition": "大きな人生の変化や不確かさに向き合っている方",
+      "relationships": "他者とのより健全なつながりに取り組みたい方",
+      "grief": "喪失や大きな区切りと向き合っている方",
+      "selfWorth": "自分自身との関係に取り組みたい方",
+      "sleep": "休息や睡眠のパターンに悩んでいる方",
+      "addiction": "依存や強迫的なパターンへのコントロールを取り戻したい方",
+      "default": "やさしく実践的なサポートを求めている方"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{total}}モジュール中{{completed}}完了"
+  },
+  "trackToolsSection": {
+    "title": "トラックツール",
+    "availableCount": "（{{count}}件利用可能）",
+    "backToTools": "← ツールに戻る",
+    "intro": "このトラックの取り組みをサポートする専門ツールです。",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "エクスポージャーラダー",
+          "description": "進捗を記録しながら、段階的に恐怖と向き合っていきます"
+        },
+        "thoughtChallenger": {
+          "name": "思考チャレンジャー",
+          "description": "CBTを使って不安な考えを見直し、とらえ直します"
+        },
+        "worryTime": {
+          "name": "心配タイムスケジューラー",
+          "description": "心配ごとを決まった時間枠に収め、1日を支配させないようにします"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "燃え尽き度診断",
+          "description": "3つの臨床的な観点から、あなたの燃え尽き度を測定します"
+        },
+        "energyAudit": {
+          "name": "エネルギー監査",
+          "description": "毎日、何があなたのエネルギーを消耗させ、何が回復させるかを把握します"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "行動活性化ログ",
+          "description": "喜びや達成感を得られる活動を計画します"
+        },
+        "thoughtChallenger": {
+          "name": "思考チャレンジャー",
+          "description": "根拠をもとに、ネガティブな自動思考に異議を唱えます"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "心配の木",
+          "description": "その心配が行動できるものか、手放すべきものかを見極めます"
+        },
+        "ruminationTimer": {
+          "name": "反すうタイマー",
+          "description": "思考の反すうを10分間に収め、そのあと意識を切り替えます"
+        },
+        "thoughtChallenger": {
+          "name": "思考チャレンジャー",
+          "description": "考えの根拠を見直すことで、思考のループを断ち切ります"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "思考チャレンジャー",
+          "description": "ストレスによる破局的・非建設的な考えをとらえ直します"
+        },
+        "worryTime": {
+          "name": "心配タイムスケジューラー",
+          "description": "ストレスに関する考えごとを、決まった時間枠に収めます"
+        },
+        "energyAudit": {
+          "name": "エネルギー監査",
+          "description": "エネルギーを消耗させているものを特定し、バランスを取り戻します"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "コミュニケーションテンプレート",
+          "description": "難しい会話のための、すぐ使える例文集です"
+        },
+        "boundaryBuilder": {
+          "name": "境界線ビルダー",
+          "description": "自分の境界線を定義し、練習し、記録します"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "内なる批判者トランスレーター",
+          "description": "厳しい自己批判を、自分自身への思いやりのある言葉に翻訳します"
+        },
+        "thoughtChallenger": {
+          "name": "思考チャレンジャー",
+          "description": "内なる批判者があなたを責めるときに使う思い込みに異議を唱えます"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "TIPPスキル",
+          "description": "DBTの生理的テクニック。圧倒される感情を素早く和らげます"
+        },
+        "thoughtChallenger": {
+          "name": "思考チャレンジャー",
+          "description": "感情の乱れを引き起こしている考えを見直します"
+        },
+        "ruminationTimer": {
+          "name": "反すうタイマー",
+          "description": "堂々巡りする感情的な考えを、時間を区切って収めます"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "社会的自信トラッカー",
+          "description": "小さな社会的チャレンジを設定・記録して、自信を築きます"
+        },
+        "innerCriticTranslator": {
+          "name": "内なる批判者トランスレーター",
+          "description": "社会的な場面をより難しくしている自己批判の声に向き合います"
+        },
+        "communicationTemplates": {
+          "name": "コミュニケーションテンプレート",
+          "description": "会話を始め、続けるための例文集です"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "フォーカスブロックスケジューラー",
+          "description": "気が散った記録をつけながら、ポモドーロ式のブロックで集中する時間を守ります"
+        },
+        "ruminationTimer": {
+          "name": "反すうタイマー",
+          "description": "思考のループが集中力を乱すのを防ぎます"
+        },
+        "worryTime": {
+          "name": "心配タイムスケジューラー",
+          "description": "侵入的な心配ごとを脇に置き、集中を妨げないようにします"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "変化への準備ワークシート",
+          "description": "自分がどの変化の段階にいるか、次に進むために何が必要かを見極めます"
+        },
+        "worryTree": {
+          "name": "心配の木",
+          "description": "行動できる不確かさと、コントロールできないことを切り分けます"
+        },
+        "thoughtChallenger": {
+          "name": "思考チャレンジャー",
+          "description": "変化の意味についての破局的な思考に異議を唱えます"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "衝動サーフィンタイマー",
+          "description": "行動に移さずに欲求をやり過ごすための、15分間のガイド付きテクニックです"
+        },
+        "behavioralActivation": {
+          "name": "行動活性化ログ",
+          "description": "衝動に駆られた行動を、前向きな活動に置き換えます"
+        },
+        "thoughtChallenger": {
+          "name": "思考チャレンジャー",
+          "description": "再発の前に現れる正当化の思考に異議を唱えます"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "専門家が設計したモジュールによる、構成されたセルフヘルププログラムです。",
+    "riskFlagNotice": "現在、トラックへのアクセスが一時的に制限されています。ヘルプページをご覧ください。",
+    "saveProgressError": "進捗を保存できませんでした。もう一度お試しください。",
+    "saveFeedbackError": "フィードバックを保存できませんでしたが、進捗は記録されています。",
+    "premiumGate": {
+      "title": "ガイド付きトラックはプレミアム機能です",
+      "description": "構成されたモジュールで、あらゆるガイド付きセルフヘルプトラックを利用でき、長く続くスキルを身につけられます。",
+      "features": [
+        "6以上の構成された学習トラック",
+        "専門家が設計したモジュール",
+        "進捗の記録とマイルストーン",
+        "パーソナライズされたペース配分"
+      ]
+    }
   }
 }
