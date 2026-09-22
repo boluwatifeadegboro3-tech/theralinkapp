@@ -50,5 +50,78 @@
   "disclaimer": {
     "title": "Avis Important",
     "text": "Ces évaluations sont uniquement à des fins de dépistage et ne constituent pas un diagnostic médical. Veuillez consulter un professionnel de santé pour une évaluation appropriée."
+  },
+  "history": {
+    "cardTitle": "Historique des Évaluations",
+    "countLabel": "{{count}} évaluations {{name}}",
+    "noneYet": "Aucune évaluation {{name}} pour l'instant",
+    "takeFirst": "Passer Votre Première Évaluation",
+    "scoreLabel": "Score : {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "Au cours des 2 dernières semaines, à quelle fréquence...",
+    "introDass21": "Au cours de la semaine passée, veuillez évaluer dans quelle mesure chaque affirmation s'appliquait à vous :",
+    "introCore10": "Au cours de la semaine passée, dans quelle mesure les affirmations suivantes étaient-elles vraies pour vous ?",
+    "introDefault": "Au cours des 2 dernières semaines, à quelle fréquence avez-vous été gêné(e) par :",
+    "importantQuestion": "Question Importante",
+    "selfHarmNotice": "Si vous avez des pensées d'automutilation, veuillez demander du soutien. Vous pouvez parler à un conseiller de crise en appelant ou en envoyant un SMS au 988 (États-Unis) ou en contactant les services d'urgence de votre région.",
+    "point_one": "{{count}} point",
+    "point_other": "{{count}} points",
+    "submitting": "Envoi en cours...",
+    "completeAssessment": "Terminer l'Évaluation",
+    "saveErrorTitle": "Impossible d'enregistrer vos réponses",
+    "saveErrorDescription": "Une erreur s'est produite lors de l'enregistrement de cette évaluation. Veuillez réessayer."
+  },
+  "trend": {
+    "trendTitle": "Tendance {{name}}",
+    "needMoreData": "Terminez au moins 2 évaluations pour voir votre tendance",
+    "notEnoughData": "Pas assez de données pour afficher la tendance",
+    "scoresOverTime": "Vos scores {{name}} au fil du temps",
+    "pointsChange": "{{arrow}} {{amount}} points",
+    "scoreTooltip": "Score : {{score}} / {{max}}",
+    "zoneMinimal": "Minimal",
+    "zoneMild": "Léger",
+    "zoneModerate": "Modéré",
+    "zoneModSevere": "Modér. sévère",
+    "zoneSevere": "Sévère",
+    "zoneLow": "Faible",
+    "zoneGood": "Bon"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Historique des Évaluations",
+    "assessmentMetaTitle": "Évaluation {{name}}",
+    "metaDescription": "Suivez votre santé mentale avec des outils de dépistage clinique validés",
+    "intro": "Des outils de dépistage fondés sur des données probantes. Les résultats sont privés et partagés uniquement avec votre thérapeute connecté.",
+    "lastScore": "Dernier score :",
+    "viewAllHistory": "Voir tout l'historique",
+    "viewAllHistoryDesc": "Consultez les évaluations passées et suivez vos progrès dans le temps",
+    "viewHistory": "Voir l'Historique",
+    "takesAbout": "Cette évaluation prend environ {{minutes}} minutes.",
+    "questionsCount": "{{count}} questions",
+    "scoredRange": "chacune notée de 0 à {{max}}, maximum {{maxScore}}.",
+    "higherScoresBetter": "Des scores plus élevés indiquent un meilleur bien-être.",
+    "threeSubscales": "Trois sous-échelles : Dépression, Anxiété et Stress.",
+    "core10Range": "Un score moyen de ≤1,0 se situe dans la plage saine.",
+    "privacyNote": "Vos réponses sont privées et visibles uniquement par vous et tout thérapeute avec qui vous êtes connecté(e).",
+    "previousResult": "Résultat précédent",
+    "cancel": "Annuler",
+    "badges": {
+      "depression": "Dépression",
+      "anxiety": "Anxiété",
+      "wellbeing": "Bien-être",
+      "dass21": "Dépression · Anxiété · Stress",
+      "core10": "Détresse psychologique",
+      "ors": "Résultat de session",
+      "srs": "Alliance thérapeutique"
+    },
+    "descriptions": {
+      "phq9": "Questionnaire sur la Santé du Patient-9. Dépistage de référence de la dépression",
+      "gad7": "Trouble Anxieux Généralisé-7. Mesure validée de la sévérité de l'anxiété",
+      "who5": "Indice de Bien-être de l'OMS. Bien-être psychologique positif",
+      "dass21": "DASS-21. Trois sous-échelles validées en une évaluation complète",
+      "core10": "CORE-10. Mesure de détresse alignée sur le BACP, largement utilisée en thérapie au Royaume-Uni",
+      "ors": "ORS. Mesure rapide de résultat en 4 items, à faire en début de session",
+      "srs": "SRS. Mesure rapide d'alliance en 4 items, à faire en fin de session"
+    }
   }
 }

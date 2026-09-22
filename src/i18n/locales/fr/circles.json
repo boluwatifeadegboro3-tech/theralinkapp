@@ -65,5 +65,86 @@
     "thursday": "Jeudi",
     "friday": "Vendredi",
     "saturday": "Samedi"
+  },
+  "circlesPage": {
+    "title": "Cercles de Pairs",
+    "subtitle": "Sessions de soutien de groupe modérées. Pas de messagerie privée. Des limites sécurisantes.",
+    "pagePurpose": "Explorez des expériences semblables aux vôtres au sein de petits groupes de pairs modérés.",
+    "explainer": "Les cercles sont des sessions de groupe en direct, animées par un modérateur. Un modérateur formé démarre et guide chaque rencontre. Vous verrez le lien de participation une fois que vous serez membre.",
+    "riskFlagNotice": "L'accès aux cercles est temporairement limité. Veuillez consulter la <link>page Obtenir de l'aide</link>.",
+    "couldNotLoadCircles": "Nous n'avons pas pu charger les cercles pour le moment. Il pourrait y avoir un problème de connexion, de votre côté ou du nôtre.",
+    "tryAgain": "Réessayer",
+    "allSessionsFull": "Toutes les sessions sont complètes",
+    "allCirclesFullNotice": "Tous les cercles pour ce sujet sont actuellement complets. Rejoignez la liste d'attente pour être averti quand une place se libère ou qu'un nouveau cercle est créé.",
+    "anotherCircle": "un autre cercle",
+    "premiumGate": {
+      "title": "Les Cercles de Pairs sont une Fonctionnalité Premium",
+      "description": "Connectez-vous avec d'autres personnes vivant des parcours similaires dans des sessions de groupe modérées et sécurisées.",
+      "features": [
+        "11 groupes de soutien thématiques",
+        "Sessions en direct chaque semaine",
+        "Modération professionnelle",
+        "Programmes structurés"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Impossible de charger les cercles",
+      "couldNotLoadDesc": "Tirez pour actualiser ou réessayez plus tard.",
+      "errorTitle": "Erreur",
+      "somethingWentWrong": "Une erreur s'est produite.",
+      "onWaitlistTitle": "Vous êtes sur la liste d'attente",
+      "onWaitlistDesc": "Nous vous avertirons quand une place se libère ou qu'une autre session est programmée.",
+      "alreadyInCircleTitle": "Déjà dans un cercle",
+      "alreadyInCircleDesc": "Vous êtes membre de {{circle}}. Quittez-le d'abord pour en rejoindre un autre.",
+      "oneCircleAtATime": "Vous ne pouvez être actif que dans un seul cercle à la fois. Quittez d'abord votre cercle actuel.",
+      "alreadyMemberTitle": "Déjà membre",
+      "alreadyMemberDesc": "Vous êtes déjà membre actif de ce cercle.",
+      "joinedCircleTitle": "Cercle rejoint",
+      "joinedCircleDesc": "Bienvenue dans le cercle ! Consultez le calendrier pour les prochaines sessions.",
+      "leftCircleTitle": "Cercle quitté",
+      "leftCircleDesc": "Vous avez quitté le cercle.",
+      "welcomeToCircleTitle": "Bienvenue dans le cercle !",
+      "welcomeToCircleDesc": "Vous êtes maintenant membre actif. Consultez le calendrier pour les prochaines sessions.",
+      "inviteDeclinedTitle": "Invitation refusée",
+      "inviteDeclinedDesc": "Vous avez été retiré de la liste d'attente.",
+      "reportSubmittedTitle": "Signalement envoyé",
+      "reportSubmittedDesc": "Merci de nous aider à préserver la sécurité de notre communauté."
+    }
+  },
+  "communityRulesCard": {
+    "title": "Règles de la Communauté",
+    "rules": [
+      "Aucune instruction d'automutilation ni description explicite.",
+      "Aucun diagnostic ni conseil médical.",
+      "Soyez respectueux : pas de harcèlement, de menaces, de haine ou de coercition.",
+      "Aucun démarchage, spam ou recrutement en dehors de la plateforme.",
+      "Respectez les programmes de session et les limites de temps.",
+      "Respectez la vie privée. Ne partagez pas de détails personnels."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Programme de la session : {{title}}",
+    "objective": "Objectif",
+    "sessionSteps": "Étapes de la Session",
+    "guidedExercise": "Exercice Guidé"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "Une place s'est libérée !",
+    "spotAvailableFor": "{{circleTitle}} a une place disponible pour vous.",
+    "defaultCircleName": "Un cercle",
+    "acceptJoin": "Accepter et Rejoindre",
+    "decline": "Refuser",
+    "expired": "Expiré",
+    "remainingHoursMinutes": "{{hours}}h {{minutes}}min restantes",
+    "remainingMinutes": "{{minutes}}min restantes"
+  },
+  "myCirclesSection": {
+    "heading": "Mon Cercle",
+    "activeMember": "Membre Actif",
+    "scheduleTBC": "Horaire à confirmer",
+    "dayPlural": "{{day}}s",
+    "joinSession": "Rejoindre la Session",
+    "noLinkYet": "Pas encore de lien",
+    "leave": "Quitter"
   }
 }

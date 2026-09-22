@@ -102,5 +102,123 @@
   "situational.describeOwn": "Describe your situation in your own words",
   "tagExit.selectAny": "Select any that apply, or describe in your own words.",
   "tagExit.describeTrigger": "Or describe what triggered this...",
-  "spiralChat.shareMind": "Share what's on your mind..."
+  "spiralChat.shareMind": "Share what's on your mind...",
+  "crisisEscalation": {
+    "notAlone": "Vous n'êtes pas seul(e)",
+    "message": "Ce que vous ressentez compte. Veuillez parler à quelqu'un qui peut vous aider, dès maintenant.",
+    "viewAllResources": "Voir toutes les ressources de crise",
+    "continueWithTools": "Continuer avec les outils de soutien",
+    "resources": {
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "Gratuit, 24h/24 et 7j/7, confidentiel",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Crisis Text Line",
+        "description": "Soutien par SMS, 24h/24 et 7j/7",
+        "display": "Envoyez SHOUT au 85258"
+      },
+      "emergencyServices": {
+        "name": "Services d'Urgence",
+        "description": "Danger immédiat",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "Analyse de votre situation...",
+    "hereIsWhatISee": "Voici ce que je vois",
+    "talkToThera": "Parler à Thera de cela",
+    "continue": "Continuer",
+    "fallbackAnalysis": "Je vois que vous traversez quelque chose de difficile. Voici ce qui pourrait aider en ce moment :\n\n1. **Ancrez-vous**. Posez les deux pieds bien à plat sur le sol, prenez trois respirations lentes\n2. **Nommez ce que vous ressentez**. Dites-le à voix haute : « Je me sens... »\n3. **Une petite action**. Buvez de l'eau, sortez, ou envoyez un message à quelqu'un en qui vous avez confiance\n\nVous n'avez pas à tout résoudre maintenant."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Prendre des nouvelles plus tard ?",
+    "description": "Nous pouvons vous envoyer un rappel bienveillant dans 2 heures pour voir comment vous vous sentez.",
+    "yesRemindMe": "Oui, rappelez-moi",
+    "scheduling": "Programmation en cours...",
+    "skip": "Ignorer",
+    "confirmed": "Nous prendrons de vos nouvelles dans 2 heures"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "C'est une spirale.",
+    "youAreHere": "Vous êtes ici."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Réflexion rapide",
+    "whatDidYouLearn": "Qu'avez-vous appris ?",
+    "almostDone": "Presque terminé",
+    "whatHelpedMost": "Qu'est-ce qui a le plus aidé ?",
+    "learningOptions": {
+      "handle": "Je peux y faire face",
+      "support": "J'ai besoin de soutien",
+      "rest": "J'ai besoin de repos",
+      "pass": "Cela va passer"
+    },
+    "helpfulOptions": {
+      "breathing": "La respiration",
+      "naming": "Le nommer",
+      "reframing": "Le recadrage",
+      "action": "L'étape d'action",
+      "thera": "Parler à Thera"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Inspirez",
+    "hold": "Retenez",
+    "breatheOut": "Expirez"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Étape {{current}}/{{total}}",
+    "ready": "Prêt",
+    "next": "Suivant →",
+    "continue": "Continuer"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Interruption de Spirale"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Inspirez lentement...",
+      "hold": "Retenez...",
+      "breatheOut": "Expirez lentement...",
+      "safeHere": "Vous êtes en sécurité. Vous êtes ici."
+    },
+    "grounding": {
+      "see": "Regardez autour de vous. Nommez 5 choses que vous pouvez voir.",
+      "touch": "Touchez quelque chose près de vous. Remarquez 4 textures.",
+      "listen": "Écoutez. Remarquez 3 sons autour de vous.",
+      "smell": "Remarquez 2 choses que vous pouvez sentir.",
+      "taste": "Remarquez 1 chose que vous pouvez goûter.",
+      "groundedPresent": "Vous êtes ancré(e). Vous êtes présent(e)."
+    },
+    "bodyScan": {
+      "feet": "Sentez vos pieds sur le sol.",
+      "legs": "Détendez vos jambes. Laissez-les devenir lourdes.",
+      "belly": "Relâchez votre ventre. Libérez la tension.",
+      "shoulders": "Laissez tomber vos épaules.",
+      "jaw": "Desserrez votre mâchoire.",
+      "forehead": "Détendez votre front.",
+      "settling": "Votre corps s'apaise."
+    },
+    "exitCalmingExercise": "Quitter l'exercice d'apaisement",
+    "safeHereTitle": "Vous êtes en sécurité ici",
+    "chooseWhatFeelsRight": "Choisissez ce qui vous convient maintenant.",
+    "startBreathingAria": "Démarrer la Réinitialisation Respiratoire : 60 secondes de respiration guidée",
+    "breathingResetTitle": "Réinitialisation Respiratoire",
+    "breathingResetDesc": "60 secondes de respiration guidée",
+    "startGroundingAria": "Démarrer l'Ancrage 5-4-3-2-1 : exercice de conscience sensorielle",
+    "groundingTitle": "Ancrage 5-4-3-2-1",
+    "groundingDesc": "Exercice de conscience sensorielle",
+    "startBodyScanAria": "Démarrer le Scan Corporel Rapide : relâchez la tension en 45 secondes",
+    "bodyScanTitle": "Scan Corporel Rapide",
+    "bodyScanDesc": "Relâchez la tension en 45 secondes",
+    "wantToTalkInstead": "Envie d'en parler plutôt ?",
+    "youDidIt": "Vous avez réussi",
+    "takeAMoment": "Prenez un moment. Vous êtes ici. Tout va bien.",
+    "tryAnotherExercise": "Essayer un Autre Exercice",
+    "feelingBetter": "Je Me Sens Mieux",
+    "stillStrugglingTalk": "Toujours difficile ? Parlons-en"
+  }
 }

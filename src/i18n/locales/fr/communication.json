@@ -40,5 +40,8 @@
     "cancelSessionDescription": "Voulez-vous vraiment annuler cette session vidéo ? Cette action est irréversible.",
     "keepSession": "Conserver la session",
     "cancelSession": "Annuler la session"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Assistant Thera"
   }
 }
