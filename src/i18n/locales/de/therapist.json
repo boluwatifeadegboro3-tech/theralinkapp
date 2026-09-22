@@ -1389,7 +1389,350 @@
     "title": "Einstellungen",
     "subtitle": "Verwalten Sie Ihr Profil, Ihre Verfügbarkeit und Ihre Benachrichtigungseinstellungen.",
     "sections": {
-      "availability": "Wöchentliche Verfügbarkeit"
+      "availability": "Wöchentliche Verfügbarkeit",
+      "discoverability": "Öffentliches Profil und Auffindbarkeit",
+      "messaging": "Nachrichten und Grenzen",
+      "notifications": "Benachrichtigungen",
+      "integrations": "Integrationen",
+      "security": "Kontosicherheit",
+      "data": "Daten und Datenschutz",
+      "tour": "Produkttour",
+      "support": "Hilfe und Support",
+      "bug": "Fehler melden",
+      "danger": "Gefahrenzone"
+    },
+    "availabilityDesc": "Legen Sie in Ihrem Profil die Zeiten fest, zu denen Sie für neue Sitzungen verfügbar sind.",
+    "manageAvailabilityInProfile": "Verfügbarkeit im Profil verwalten",
+    "allowMessagingLabel": "Klienten erlauben, mir zwischen den Sitzungen zu schreiben",
+    "allowMessagingDesc": "Nachrichten erscheinen, wenn Sie Theralink öffnen. Warnungen mit Krisensprache kommen immer durch.",
+    "messagingUpdateFailedTitle": "Fehler",
+    "messagingUpdateFailedDesc": "Die Nachrichteneinstellung konnte nicht aktualisiert werden.",
+    "messagingOnTitle": "Nachrichten zwischen den Sitzungen an",
+    "messagingOffTitle": "Nachrichten zwischen den Sitzungen aus",
+    "messagingOnDesc": "Klienten können Ihnen jetzt zwischen den Sitzungen schreiben. Nachrichten erscheinen, wenn Sie Theralink öffnen. keine Echtzeit-Benachrichtigungen.",
+    "messagingOffDesc": "Klienten sehen einen Hinweis, dass Sie nur innerhalb der Sitzungen kommunizieren.",
+    "tourDesc": "Ein Rundgang durch Klienten, Anfragen, Sitzungen, Notizen, Aufgaben und Ihr öffentliches Profil.",
+    "takeTourAgain": "Tour erneut ansehen",
+    "saveFailedTitle": "Fehler",
+    "saveFailedDesc": "Das Profil konnte nicht gespeichert werden.",
+    "savedTitle": "Gespeichert",
+    "savedDesc": "Profil erfolgreich aktualisiert."
+  },
+  "therapistSidebar": {
+    "groups": {
+      "main": "Hauptmenü",
+      "manage": "Verwalten"
+    },
+    "items": {
+      "dashboard": "Dashboard",
+      "clients": "Klienten",
+      "tasks": "Aufgaben",
+      "requests": "Anfragen",
+      "messages": "Nachrichten",
+      "sessions": "Sitzungen",
+      "workspace": "Arbeitsbereich",
+      "insights": "Thera-Einblicke",
+      "notifications": "Benachrichtigungen",
+      "analytics": "Analysen",
+      "profile": "Profil",
+      "admin": "Abrechnung & Plan",
+      "settings": "Einstellungen"
+    },
+    "ariaNeedsAttention": "{{label}}, {{count}} braucht Aufmerksamkeit"
+  },
+  "therapistSubscriptionCard": {
+    "unlimited": "Unbegrenzt",
+    "clientsCount": "{{current}}/{{limit}} Klienten",
+    "manage": "Verwalten",
+    "upgrade": "Upgraden",
+    "renews": "Verlängert sich am {{date}}",
+    "activeSubscription": "Aktives Abonnement",
+    "active": "Aktiv",
+    "planSuffix": "Plan",
+    "clientUsage": "Klientennutzung",
+    "nearLimitWarning": "Sie nähern sich Ihrem Klientenlimit. Erwägen Sie ein Upgrade für mehr Kapazität.",
+    "manageSubscription": "Abonnement verwalten",
+    "upgradeToPro": "Auf Pro upgraden",
+    "freeEarlyAccess": "Kostenlos (Frühzugang): {{current}}/{{limit}} Klienten",
+    "upgradeUnlock": "Upgraden Sie, um mehr Klienten hinzuzufügen und erweiterte Funktionen freizuschalten.",
+    "monthly": "Monatlich",
+    "annual": "Jährlich",
+    "saveUpTo": "Bis zu 30% sparen",
+    "free": "Kostenlos",
+    "freeDesc": "Mit den Grundlagen starten",
+    "currentPlan": "Aktueller Plan",
+    "starter": "Starter",
+    "starterDesc": "Mehr Raum zum Wachsen",
+    "loadingEllipsis": "Wird geladen...",
+    "getStarted": "Loslegen",
+    "pro": "Pro",
+    "proDesc": "Keine Klientenlimits",
+    "bestValue": "Bestes Preis-Leistungs-Verhältnis"
+  },
+  "therapistUpgradeModal": {
+    "titleLimitReached": "Klientenlimit erreicht",
+    "titleApproachingLimit": "Klientenlimit nähert sich",
+    "titleUpgrade": "Upgraden Sie Ihren Plan",
+    "descLimitReached": "Sie haben Ihr Limit von {{limit}} Klienten erreicht. Upgraden Sie, um mehr Klienten zu Ihrer Praxis hinzuzufügen.",
+    "descApproachingLimit": "Sie nutzen {{current}} von {{limit}} Klientenplätzen. Erwägen Sie ein Upgrade, um Raum für Wachstum zu sichern.",
+    "descUpgrade": "Schalten Sie mehr Klientenplätze und erweiterte Funktionen für Ihre Praxis frei.",
+    "currentUsage": "Aktuelle Nutzung",
+    "usageCount": "{{current}} / {{limit}} Klienten",
+    "unlimited": "Unbegrenzt",
+    "monthly": "Monatlich",
+    "annual": "Jährlich",
+    "saveUpTo": "Bis zu 30% sparen",
+    "free": "Kostenlos",
+    "currentPlanLabel": "Aktueller Plan",
+    "currentPlan": "Aktueller Plan",
+    "starter": "Starter",
+    "starterDesc": "Mehr Raum zum Wachsen",
+    "loadingEllipsis": "Wird geladen...",
+    "chooseStarter": "Starter wählen",
+    "pro": "Pro",
+    "proDesc": "Keine Klientenlimits",
+    "recommended": "Empfohlen",
+    "upgradeToPro": "Auf Pro upgraden",
+    "securePayment": "Sichere Zahlung über Stripe. Jederzeit kündbar."
+  },
+  "homeView": {
+    "greeting": {
+      "morning": "Guten Morgen",
+      "afternoon": "Guten Tag",
+      "evening": "Guten Abend"
+    },
+    "demoBanner": "Sie erkunden mit ein paar Beispielklienten.",
+    "removeDemoClients": "Demo-Klienten entfernen",
+    "removingDemoClients": "Wird entfernt…",
+    "requestWaiting_one": "{{count}} Klientenanfrage wartet auf Ihre Antwort",
+    "requestWaiting_other": "{{count}} Klientenanfragen warten auf Ihre Antwort",
+    "viewRequest": "Anfrage ansehen",
+    "sessionsTodayCount_one": "{{count}} Sitzung heute",
+    "sessionsTodayCount_other": "{{count}} Sitzungen heute",
+    "activeClientCount_one": "{{count}} aktiver Klient",
+    "activeClientCount_other": "{{count}} aktive Klienten",
+    "stats": {
+      "activeClients": "Aktive Klienten",
+      "allEngaged": "alle engagiert",
+      "sessionsToday": "Sitzungen heute",
+      "nextAt": "nächste um {{time}}",
+      "noneScheduled": "keine geplant",
+      "checkInsToday": "Check-ins heute",
+      "acrossAllClients": "über alle Klienten",
+      "avgClientMood": "Ø Klientenstimmung",
+      "last7Days": "letzte 7 Tage",
+      "upFromLastWeek": "↑ {{delta}} ggü. letzter Woche",
+      "downFromLastWeek": "↓ {{delta}} ggü. letzter Woche",
+      "stableVsLastWeek": "stabil ggü. letzter Woche"
+    },
+    "startingNow": "Beginnt jetzt",
+    "inMinutes": "In {{count}} Min.",
+    "prepFor": "Vorbereitung für {{name}} · {{time}}",
+    "prepSafety": "Sicherheitsprüfung & Krisenbewertung",
+    "prepMoodDown": "Stimmung sinkt. Bewältigung prüfen",
+    "prepMoodUp": "Fortschrittsprüfung & Verstärkung",
+    "prepGeneral": "Allgemeiner Check-in",
+    "openPrep": "Vorbereitung öffnen",
+    "todaysSessions": "Heutige Sitzungen",
+    "noSessionsToday": "Heute sind keine Sitzungen geplant.",
+    "sessionLine_one": "{{time}} · Video · {{count}} Check-in",
+    "sessionLine_other": "{{time}} · Video · {{count}} Check-ins",
+    "open": "Öffnen",
+    "notes": "Notizen",
+    "awaitingResponse": "Wartet auf Ihre Antwort",
+    "unreadMessages_one": "{{count}} ungelesene Nachricht",
+    "unreadMessages_other": "{{count}} ungelesene Nachrichten",
+    "reply": "Antworten",
+    "needsAttention": "Braucht Aufmerksamkeit",
+    "riskFlagActive": "Risikomeldung aktiv",
+    "moodTrendingDown": "Stimmung sinkt",
+    "reachOut": "Kontakt aufnehmen",
+    "quickNote": "Kurznotiz",
+    "addAClient": "Klienten hinzufügen",
+    "toStartWritingObservations": ", um mit dem Schreiben von Beobachtungen zu beginnen.",
+    "selectClientPlaceholder": "Klienten auswählen…",
+    "notePlaceholder": "Eine Beobachtung, ein Thema oder eine Nachverfolgung festhalten…",
+    "saved": "✓ Gespeichert",
+    "saving": "Wird gespeichert…",
+    "saveNote": "Notiz speichern",
+    "saveNoteFailedTitle": "Notiz konnte nicht gespeichert werden",
+    "pleaseTryAgain": "Bitte versuchen Sie es erneut.",
+    "openWorkspace": "Arbeitsbereich öffnen",
+    "openWorkspaceDesc": "Sitzungsnotizen, Ablaufpläne, Hausaufgaben und klinische Werkzeuge an einem Ort.",
+    "defaultClientName": "Klient"
+  },
+  "sessionSavingsCard": {
+    "footer": "Diese Zusammenfassung zu lesen = <1>~{{minutes}} Minuten gespart</1> zu Beginn Ihrer Sitzung.",
+    "hero": "Therapeuten sparen <1>~10–15 Minuten</1> pro Sitzung, indem sie Theralinks Zusammenfassung vor der Sitzung lesen, statt Klienten um eine Zusammenfassung zu bitten."
+  },
+  "submittedScreen": {
+    "cardTitle": "Ihre Bewerbung liegt bei unserem klinischen Prüfteam",
+    "cardDescription": "Danke, dass Sie sich die Zeit für die Bewerbung genommen haben. Jede Bewerbung wird sorgfältig von einem Mitglied unseres Teams gelesen.",
+    "applicationReceived": "Bewerbung eingegangen",
+    "signedInAs": "Angemeldet als <mono>{{email}}</mono>",
+    "submissionOnFile": "Ihre Einreichung ist sicher erfasst.",
+    "reviewTimeTitle": "Übliche Prüfungsdauer",
+    "reviewTimeBody": "meist innerhalb von Minuten, spätestens nach 24 Stunden. Wir stellen Sorgfalt über Geschwindigkeit. manche Bewerbungen dauern etwas länger.",
+    "whatsNextTitle": "Wie es weitergeht",
+    "whatsNextBody": "Eine klinische Prüferin verifiziert Ihre Qualifikationen, dann schaltet sich Ihre Therapeuten-Konsole bei der nächsten Anmeldung automatisch frei.",
+    "howWeReachYouTitle": "Wie wir Sie erreichen",
+    "howWeReachYouBody": "Sie erhalten eine E-Mail mit der Entscheidung. Falls wir noch etwas brauchen, schreiben wir Ihnen direkt. bitte kontaktieren Sie den Support nicht, um den Status zu prüfen.",
+    "whileYouWaitTitle": "Während Sie warten",
+    "whileYouWaitBody": "Sie sind herzlich eingeladen, Theralink so zu erleben, wie es Klienten tun. Das ist der schnellste Weg zu verstehen, was Ihre zukünftigen Klienten fühlen werden.",
+    "exploreWhileYouWait": "Theralink erkunden, während Sie warten",
+    "contactSupport": "Support kontaktieren",
+    "orEmail": "Oder schreiben Sie an <mail>info@theralinkapp.me</mail>"
+  },
+  "therapistDataExportCard": {
+    "downloadMyData": "Meine Daten herunterladen",
+    "description": "Ein menschenlesbarer PDF-Export Ihres Profils, Ihrer Qualifikationen, Klienten, Einladungen, Sitzungsnotizen, Videositzungen, Verfügbarkeit und Ihres Abonnements.",
+    "preparing": "Wird vorbereitet…",
+    "downloadPdf": "PDF herunterladen",
+    "exportReadyTitle": "Export bereit",
+    "exportReadyDesc": "Ihre Daten wurden als PDF heruntergeladen.",
+    "exportFailedTitle": "Export fehlgeschlagen",
+    "exportFailedDesc": "Bitte versuchen Sie es erneut.",
+    "pdf": {
+      "title": "Theralink. Datenexport",
+      "exported": "Exportiert am {{date}}",
+      "account": "Konto: {{account}}",
+      "noRecords": "Keine Einträge.",
+      "sections": {
+        "profile": "Profil",
+        "application": "Therapeutenbewerbung",
+        "credentials": "Qualifikationen",
+        "clients": "Klienten",
+        "invitations": "Klienteneinladungen",
+        "sessionNotes": "Sitzungsnotizen",
+        "videoSessions": "Videositzungen",
+        "availability": "Verfügbarkeitsslots",
+        "subscription": "Abonnement"
+      }
+    }
+  },
+  "therapistDeleteAccountCard": {
+    "notAuthenticated": "Nicht authentifiziert",
+    "accountDeletedTitle": "Konto gelöscht",
+    "accountDeletedDesc": "Ihr Therapeutenkonto wurde dauerhaft gelöscht.",
+    "errorTitle": "Fehler",
+    "somethingWentWrong": "Etwas ist schiefgelaufen.",
+    "deleteAccount": "Konto löschen",
+    "description": "Löschen Sie Ihr Therapeutenkonto, Ihre Bewerbung, Qualifikationen und Klientenakten dauerhaft. Aktive Klienten werden benachrichtigt. Sicherheitsrelevante Protokolle können aus Compliance-Gründen aufbewahrt werden. Dies kann nicht rückgängig gemacht werden.",
+    "deleteMyAccount": "Mein Konto löschen",
+    "permanentTitle": "Das ist endgültig",
+    "confirmDesc": "Geben Sie unten <strong>DELETE</strong> ein, um zu bestätigen. Ihr Konto und alle zugehörigen Therapeutendaten werden sofort entfernt.",
+    "confirmationLabel": "Bestätigung",
+    "typeDeletePlaceholder": "DELETE eingeben",
+    "cancel": "Abbrechen",
+    "deleting": "Wird gelöscht…",
+    "deletePermanently": "Dauerhaft löschen"
+  },
+  "therapistHelpSupportCard": {
+    "title": "Hilfe & Support",
+    "emailSupport": "E-Mail-Support",
+    "emailSupportDesc": "info@theralinkapp.me. wir antworten innerhalb eines Werktags",
+    "contactForm": "Kontaktformular",
+    "contactFormDesc": "Senden Sie uns eine Nachricht mit Anhängen.",
+    "therapistAgreement": "Therapeutenvereinbarung",
+    "therapistAgreementDesc": "Ihre Praxisbedingungen auf Theralink.",
+    "signOut": "Abmelden"
+  },
+  "therapistIntegrationsCard": {
+    "title": "Verbundene Integrationen",
+    "googleCalendar": "Google Kalender",
+    "connectedAs": "Verbunden als {{email}}",
+    "syncSessions": "Sitzungen und Verfügbarkeit synchronisieren.",
+    "disconnect": "Trennen",
+    "connect": "Verbinden",
+    "zoom": "Zoom",
+    "generateMeetingLinks": "Meeting-Links für Videositzungen erstellen.",
+    "stripe": "Stripe",
+    "stripeDesc": "Abrechnung für Ihr Theralink-Abonnement.",
+    "connected": "Verbunden",
+    "loadingConnectionStatus": "Verbindungsstatus wird geladen…"
+  },
+  "therapistNotificationPreferencesCard": {
+    "title": "Benachrichtigungseinstellungen",
+    "subtitle": "Wählen Sie, worüber Sie benachrichtigt werden möchten. Warnungen mit Krisensprache kommen immer durch.",
+    "saveFailedTitle": "Konnte nicht gespeichert werden",
+    "email": "E-Mail",
+    "rows": {
+      "clientActivity": {
+        "label": "Klientenaktivität",
+        "desc": "Einladung angenommen/abgelehnt, neue Verbindungen."
+      },
+      "messages": {
+        "label": "Nachrichten",
+        "desc": "Nachrichten zwischen den Sitzungen von aktiven Klienten."
+      },
+      "systemUpdates": {
+        "label": "Systemaktualisierungen",
+        "desc": "Produktänderungen, Richtlinienaktualisierungen, Wartungshinweise."
+      }
+    },
+    "emailRows": {
+      "clientRequests": {
+        "label": "Neue Klientenanfragen",
+        "desc": "Benachrichtigen Sie mich per E-Mail, wenn jemand eine Verbindung anfragt. Empfohlen."
+      },
+      "clientMessages": {
+        "label": "Neue Klientennachrichten",
+        "desc": "Benachrichtigen Sie mich per E-Mail, wenn ein aktiver Klient eine Nachricht sendet."
+      }
+    }
+  },
+  "console": {
+    "welcomeBack": "Willkommen zurück",
+    "defaultClientName": "Klient {{number}}",
+    "defaultClientFallback": "Klient",
+    "freePlanBanner": {
+      "title": "Sie nutzen den kostenlosen Plan",
+      "description": "Sehen Sie sich die Starter- und Pro-Preise an, um mehr Klienten und Funktionen freizuschalten.",
+      "cta": "Pläne ansehen →"
+    },
+    "billingBanner": {
+      "title": "Abrechnung & Plan",
+      "description": "Preise ansehen, Abonnement verwalten und Plan-Limits einsehen.",
+      "cta": "Öffnen →"
+    },
+    "addClient": {
+      "limitReachedTitle": "Sie haben das Klientenlimit Ihres Plans erreicht",
+      "limitReachedDesc": "Upgraden Sie Ihren Plan, um mehr Klienten einzuladen.",
+      "errors": {
+        "already_pending": "Diese Person hat bereits eine offene Einladung von Ihnen.",
+        "cannot_invite_self": "Sie können nicht Ihre eigene E-Mail-Adresse einladen.",
+        "forbidden": "Ihr Therapeutenkonto muss verifiziert werden, bevor Sie Klienten einladen können.",
+        "email_send_failed": "Die Einladung wurde erstellt, aber die E-Mail konnte nicht gesendet werden. Teilen Sie stattdessen Ihren Einladungslink."
+      },
+      "genericError": "Die Einladung konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
+      "alreadyConnectedTitle": "Bereits in Ihrer Liste",
+      "alreadyConnectedDesc": "{{name}} ist bereits mit Ihnen verbunden.",
+      "alreadyInvitedTitle": "Einladung bereits ausstehend",
+      "alreadyInvitedDesc": "{{name}} hat eine offene Einladung von Ihnen. Er kann sie jederzeit annehmen.",
+      "invitationSentTitle": "Einladung gesendet",
+      "invitationSentDesc": "{{name}} sieht die Einladung in seiner Theralink-App.",
+      "invitationSentDescWithEmail": "{{name}} sieht die Einladung in seiner Theralink-App und seinem Posteingang.",
+      "emailSentTitle": "Einladung ist unterwegs",
+      "clientAddedTitle": "Klient hinzugefügt",
+      "emailSentDesc": "Wir haben {{name}} eine private Einladung per E-Mail geschickt. Er wird mit Ihnen verbunden, sobald er annimmt.",
+      "clientAddedDesc": "{{name}} wurde hinzugefügt. Wir konnten die Einladung nicht senden, Sie können es über sein Profil erneut versuchen.",
+      "failTitle": "Klient konnte nicht hinzugefügt werden",
+      "failDesc": "Etwas ist schiefgelaufen. Bitte versuchen Sie es gleich noch einmal."
+    },
+    "removeClient": {
+      "notFound": "Klient nicht gefunden",
+      "successTitle": "Klient entfernt",
+      "successDesc": "Der Klient wurde aus Ihrer Liste entfernt.",
+      "errorTitle": "Fehler",
+      "errorDesc": "Klient konnte nicht entfernt werden."
+    },
+    "createAssignment": {
+      "errorTitle": "Fehler",
+      "errorDesc": "Aufgabe konnte nicht erstellt werden."
+    },
+    "sessionPrepGen": {
+      "unavailableTitle": "KI-Vorbereitung nicht verfügbar",
+      "unavailableDesc": "Dieser Klient hat die KI-Freigabe an den Therapeuten ausgeschaltet."
     }
   }
 }
