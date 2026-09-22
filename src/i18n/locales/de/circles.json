@@ -65,5 +65,86 @@
     "thursday": "Donnerstag",
     "friday": "Freitag",
     "saturday": "Samstag"
+  },
+  "circlesPage": {
+    "title": "Peer-Kreise",
+    "subtitle": "Moderierte Gruppensitzungen. Keine privaten Nachrichten. Sichere Grenzen.",
+    "pagePurpose": "Entdecken Sie Erfahrungen, die Ihren ähneln, in kleinen, moderierten Peer-Gruppen.",
+    "explainer": "Kreise sind live, moderatorengeführte Gruppensitzungen. Ein geschulter Moderator startet und leitet jedes Treffen. Sobald Sie Mitglied sind, sehen Sie den Beitrittslink.",
+    "riskFlagNotice": "Der Zugang zu Kreisen ist vorübergehend eingeschränkt. Bitte besuchen Sie die <link>Hilfe-Seite</link>.",
+    "couldNotLoadCircles": "Wir konnten die Kreise gerade nicht laden. Möglicherweise gab es ein Problem mit Ihrer Verbindung oder bei uns.",
+    "tryAgain": "Erneut versuchen",
+    "allSessionsFull": "Alle Sitzungen voll",
+    "allCirclesFullNotice": "Alle Kreise zu diesem Thema sind derzeit voll. Tragen Sie sich in die Warteliste ein, um benachrichtigt zu werden, sobald ein Platz frei wird oder ein neuer Kreis entsteht.",
+    "anotherCircle": "einen anderen Kreis",
+    "premiumGate": {
+      "title": "Peer-Kreise sind eine Premium-Funktion",
+      "description": "Verbinden Sie sich mit anderen auf ähnlichen Wegen in moderierten, sicheren Gruppensitzungen.",
+      "features": [
+        "11 themenbasierte Selbsthilfegruppen",
+        "Wöchentliche Live-Sitzungen",
+        "Professionelle Moderation",
+        "Strukturierte Ablaufpläne"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Kreise konnten nicht geladen werden",
+      "couldNotLoadDesc": "Zum Aktualisieren ziehen oder es später erneut versuchen.",
+      "errorTitle": "Fehler",
+      "somethingWentWrong": "Etwas ist schiefgelaufen.",
+      "onWaitlistTitle": "Sie stehen auf der Warteliste",
+      "onWaitlistDesc": "Wir benachrichtigen Sie, sobald ein Platz frei wird oder eine weitere Sitzung geplant ist.",
+      "alreadyInCircleTitle": "Bereits in einem Kreis",
+      "alreadyInCircleDesc": "Sie sind Mitglied von {{circle}}. Verlassen Sie diesen zuerst, um einem anderen beizutreten.",
+      "oneCircleAtATime": "Sie können nur in einem Kreis gleichzeitig aktiv sein. Verlassen Sie zuerst Ihren aktuellen Kreis.",
+      "alreadyMemberTitle": "Bereits Mitglied",
+      "alreadyMemberDesc": "Sie sind bereits aktives Mitglied dieses Kreises.",
+      "joinedCircleTitle": "Kreis beigetreten",
+      "joinedCircleDesc": "Willkommen im Kreis! Schauen Sie sich den Zeitplan für kommende Sitzungen an.",
+      "leftCircleTitle": "Kreis verlassen",
+      "leftCircleDesc": "Sie haben den Kreis verlassen.",
+      "welcomeToCircleTitle": "Willkommen im Kreis!",
+      "welcomeToCircleDesc": "Sie sind jetzt aktives Mitglied. Schauen Sie sich den Zeitplan für kommende Sitzungen an.",
+      "inviteDeclinedTitle": "Einladung abgelehnt",
+      "inviteDeclinedDesc": "Sie wurden von der Warteliste entfernt.",
+      "reportSubmittedTitle": "Meldung übermittelt",
+      "reportSubmittedDesc": "Danke, dass Sie helfen, unsere Community sicher zu halten."
+    }
+  },
+  "communityRulesCard": {
+    "title": "Community-Regeln",
+    "rules": [
+      "Keine Anleitungen zu Selbstverletzung oder grafische Beschreibungen.",
+      "Keine Diagnosen oder medizinischen Ratschläge.",
+      "Seien Sie respektvoll: keine Belästigung, Drohungen, Hass oder Nötigung.",
+      "Keine Werbung, Spam oder Abwerbung außerhalb der Plattform.",
+      "Halten Sie sich an Sitzungsablauf und Zeitlimits.",
+      "Respektieren Sie die Privatsphäre. keine persönlichen Details teilen."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Sitzungsablauf: {{title}}",
+    "objective": "Ziel",
+    "sessionSteps": "Sitzungsschritte",
+    "guidedExercise": "Angeleitete Übung"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "Ein Platz ist frei geworden!",
+    "spotAvailableFor": "{{circleTitle}} hat einen Platz für Sie frei.",
+    "defaultCircleName": "Ein Kreis",
+    "acceptJoin": "Annehmen & beitreten",
+    "decline": "Ablehnen",
+    "expired": "Abgelaufen",
+    "remainingHoursMinutes": "noch {{hours}} Std. {{minutes}} Min.",
+    "remainingMinutes": "noch {{minutes}} Min."
+  },
+  "myCirclesSection": {
+    "heading": "Mein Kreis",
+    "activeMember": "Aktives Mitglied",
+    "scheduleTBC": "Zeitplan noch offen",
+    "dayPlural": "{{day}}e",
+    "joinSession": "Sitzung beitreten",
+    "noLinkYet": "Noch kein Link",
+    "leave": "Verlassen"
   }
 }

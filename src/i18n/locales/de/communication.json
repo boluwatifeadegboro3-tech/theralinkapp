@@ -40,5 +40,8 @@
     "cancelSessionDescription": "Möchtest du diese Videositzung wirklich absagen? Dies kann nicht rückgängig gemacht werden.",
     "keepSession": "Sitzung behalten",
     "cancelSession": "Sitzung absagen"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Thera-Assistent"
   }
 }
