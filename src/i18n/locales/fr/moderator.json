@@ -61,5 +61,80 @@
     "inappropriateContent": "Contenu Inapproprié",
     "privacyViolation": "Violation de Vie Privée",
     "other": "Autre"
+  },
+  "moderatorPage": {
+    "heading": "Console de Modération",
+    "description": "Gérez les cercles, examinez les signalements et veillez à la sécurité de la communauté.",
+    "flagsFull": "Signalements à Risque",
+    "flagsShort": "Signalements",
+    "circles": "Cercles",
+    "strikes": "Avertissements",
+    "logs": "Journaux",
+    "couldNotLoad": "Impossible de charger {{what}}",
+    "tryAgain": "Veuillez réessayer.",
+    "flagResolved": "Signalement résolu",
+    "flagResolvedDescription": "Le signalement à risque a été marqué comme résolu.",
+    "genericError": "Erreur",
+    "failedToResolveFlag": "Échec de la résolution du signalement.",
+    "strikeAdded": "Avertissement ajouté",
+    "strikeCount": "L'utilisateur a maintenant {{count}} avertissement(s).",
+    "failedToAddStrike": "Échec de l'ajout de l'avertissement.",
+    "alreadyObserving": "Déjà en observation",
+    "alreadyObservingDescription": "Vous êtes déjà observateur dans ce cercle.",
+    "joinedAsObserver": "Rejoint en tant qu'observateur",
+    "joinedAsObserverDescription": "Vous pouvez maintenant accéder au lien de réunion de ce cercle.",
+    "failedToJoinObserver": "Échec de la participation en tant qu'observateur.",
+    "leftCircle": "Cercle quitté",
+    "leftCircleDescription": "Vous n'observez plus ce cercle.",
+    "failedToLeaveCircle": "Échec de la sortie du cercle.",
+    "noMeetingLink": "Aucun lien de réunion",
+    "noMeetingLinkDescription": "Le lien de réunion n'est pas disponible pour ce cercle.",
+    "riskFlagsLoadLabel": "signalements à risque",
+    "moderationLogsLoadLabel": "journaux de modération",
+    "circlesLoadLabel": "cercles"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Modérateur",
+    "roleShort": "Mod",
+    "dashboard": "Tableau de bord"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Signalements à Risque Actifs",
+    "activeCircles": "Cercles Actifs",
+    "recentLogs": "Journaux Récents",
+    "usersWithStrikes": "Utilisateurs avec Avertissements"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Aucun journal de modération pour l'instant."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Aucun cercle disponible."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Aucun signalement à risque actif. Excellent travail !"
+  },
+  "observableCircleCard": {
+    "observing": "En observation",
+    "members": "{{count}}/10",
+    "joinMeeting": "Rejoindre la Réunion",
+    "leaving": "Sortie en cours...",
+    "leave": "Quitter",
+    "joining": "Participation en cours...",
+    "observe": "Observer"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Utilisateur",
+    "strikeCount_one": "{{count}} avertissement",
+    "strikeCount_other": "{{count}} avertissements",
+    "addStrike": "Ajouter un Avertissement",
+    "confirmTitle": "Ajouter un Avertissement",
+    "confirmDescription": "Êtes-vous sûr de vouloir ajouter un avertissement à {{name}} ? Cette personne a actuellement {{count}} avertissement(s).",
+    "defaultUserLower": "cet utilisateur",
+    "cancel": "Annuler",
+    "adding": "Ajout en cours..."
+  },
+  "strikesTab": {
+    "noStrikes": "Aucun utilisateur avec des avertissements."
   }
 }

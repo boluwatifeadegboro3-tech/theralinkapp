@@ -64,5 +64,79 @@
     "referrals": "Vos Parrainages",
     "pending": "En Attente",
     "converted": "Convertis"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Interruption de Spirale",
+        "benefit": "Soutien de crise illimité quand vous en avez le plus besoin"
+      },
+      "calmNow": {
+        "title": "Calme Immédiat",
+        "benefit": "Techniques d'apaisement personnalisées illimitées"
+      },
+      "aiChat": {
+        "title": "Bilans IA",
+        "benefit": "Conversations illimitées avec votre compagnon IA"
+      }
+    },
+    "dailyLimitReached": "Limite Quotidienne Atteinte",
+    "usedAllowance": "Vous avez utilisé votre quota quotidien de {{feature}}.",
+    "resetsIn_one": "Réinitialisation dans {{count}} heure",
+    "resetsIn_other": "Réinitialisation dans {{count}} heures",
+    "upgradeToPremium": "Passer à Premium",
+    "monthly": "Mensuel",
+    "annual": "Annuel",
+    "perYear": "/an",
+    "maybeLater": "Peut-être plus tard"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Erreur",
+    "checkoutErrorDesc": "Échec du démarrage du paiement. Veuillez réessayer.",
+    "manageErrorDesc": "Échec de l'ouverture de la gestion de l'abonnement.",
+    "premiumActive": "Premium Actif",
+    "renewsOn": "Renouvellement le {{date}}",
+    "manageSubscription": "Gérer l'Abonnement",
+    "upgradeToPremium": "Passer à Premium",
+    "unlimitedAiChat": "Chat IA illimité et plus encore",
+    "upgrade": "Passer à Premium",
+    "premium": "Premium",
+    "monthly": "Mensuel",
+    "annual": "Annuel",
+    "perMonth": "/mois",
+    "perYear": "/an",
+    "subscribeMonthly": "S'abonner Mensuellement",
+    "subscribeAnnually": "S'abonner Annuellement"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Coaching IA illimité avec mémoire",
+      "unlimitedSpiralCalmNow": "Interruption de Spirale et Calme Immédiat illimités",
+      "contextAware": "Réponses personnalisées et contextuelles",
+      "nightMode": "Mode nocturne",
+      "priorityAccess": "Accès prioritaire aux nouvelles fonctionnalités"
+    },
+    "welcomeTitle": "Bienvenue dans Premium ! 🎉",
+    "thankYou": "Merci de votre abonnement ! Vous avez maintenant accès à toutes les fonctionnalités premium.",
+    "unlockedFeatures": "Vos fonctionnalités débloquées :",
+    "receiptNotice": "Un reçu a été envoyé à votre email par Stripe.",
+    "tryAiCoaching": "Essayer le Coaching IA Maintenant",
+    "continueToDashboard": "Continuer vers le Tableau de Bord"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Limite quotidienne atteinte",
+    "usedAllMessages": "Vous avez utilisé vos {{limit}} messages IA gratuits pour aujourd'hui. Passez à Premium pour des conversations illimitées.",
+    "upgradeToPremium": "Passer à Premium",
+    "messagesLeft_one": "{{count}} message restant aujourd'hui",
+    "messagesLeft_other": "{{count}} messages restants aujourd'hui",
+    "upgrade": "Passer à Premium"
+  },
+  "page": {
+    "meta": {
+      "title": "Abonnement | Theralink",
+      "description": "Gérez votre abonnement Theralink."
+    },
+    "backToDashboard": "Retour au tableau de bord",
+    "heading": "Abonnement"
   }
 }
