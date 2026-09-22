@@ -1732,7 +1732,337 @@
     },
     "sessionPrepGen": {
       "unavailableTitle": "KI-Vorbereitung nicht verfügbar",
-      "unavailableDesc": "Dieser Klient hat die KI-Freigabe an den Therapeuten ausgeschaltet."
+      "unavailableDesc": "Dieser Klient hat die KI-Freigabe an den Therapeuten ausgeschaltet.",
+      "errorTitle": "Fehler",
+      "errorDesc": "Die Sitzungsvorbereitung konnte nicht erstellt werden."
+    }
+  },
+  "welcome": {
+    "meta": {
+      "title": "Willkommen bei Theralink. Therapeut",
+      "description": "Sehen Sie, wobei Theralink Ihnen hilft."
+    },
+    "eyebrow": "Willkommen bei Theralink",
+    "heading": "Ihre Konsole ist bereit.",
+    "body": "Nehmen Sie sich einen Moment, wenn Sie bereit sind. Alles ist für Sie eingerichtet.",
+    "openConsole": "Meine Konsole öffnen"
+  },
+  "marketplace": {
+    "therapistFallback": "Therapeut",
+    "therapistFallbackLabel": "Therapeut",
+    "acceptingClients": "Nimmt neue Klienten an",
+    "currentlyFull": "Derzeit voll",
+    "requested": "Angefragt ✓",
+    "cancelRequest": "Anfrage stornieren",
+    "connected": "Verbunden ✓",
+    "requestSession": "Sitzung anfragen",
+    "back": "Zurück",
+    "badge": "Therapeut finden",
+    "heading": "Hilfe finden",
+    "subtitle": "Durchsuchen Sie geprüfte Therapeuten und fragen Sie eine Sitzung an.",
+    "viewPendingRequests": "Ausstehende Anfragen ansehen"
+  },
+  "pending": {
+    "signOut": "Abmelden",
+    "reviewTitle": "Bewerbung wird geprüft",
+    "reviewDescription": "Danke, dass Sie sich als Fachperson bei Theralink beworben haben. Unser Team prüft Ihre Qualifikationen.",
+    "received": {
+      "title": "Bewerbung eingegangen",
+      "signedInAsPrefix": "Angemeldet als"
+    },
+    "reviewTime": {
+      "title": "Übliche Prüfungsdauer",
+      "body": "meist innerhalb von Minuten, spätestens nach 24 Stunden. Wir schreiben Ihnen per E-Mail, sobald eine Entscheidung getroffen wurde."
+    },
+    "consoleUnlock": {
+      "title": "Ihre Konsole schaltet sich nach Genehmigung frei",
+      "body": "Sie werden bei der nächsten Anmeldung automatisch zur Therapeuten-Konsole weitergeleitet."
+    },
+    "exploreWhileWait": {
+      "title": "Möchten Sie die App nutzen, während Sie warten?",
+      "body": "Probieren Sie Theralink so aus, wie es Klienten tun. Check-ins, Momente, der KI-Begleiter. Das ist der schnellste Weg, die Erfahrung Ihrer zukünftigen Klienten zu verstehen.",
+      "cta": "Theralink erkunden, während Sie warten"
+    },
+    "contactSupport": "Support kontaktieren",
+    "emailPrompt": "Oder schreiben Sie an",
+    "rejected": {
+      "title": "Bewerbung nicht genehmigt",
+      "description": "Wir konnten Ihre Bewerbung derzeit nicht genehmigen.",
+      "reasonLabel": "Grund",
+      "reapply": "Erneut bewerben"
+    }
+  },
+  "profilePage": {
+    "back": "Zurück",
+    "therapistFallback": "Therapeut",
+    "notFound": "Therapeut nicht gefunden.",
+    "backToSearch": "Zurück zur Suche",
+    "responseTime": {
+      "fewHours": "Antwortet meist innerhalb weniger Stunden",
+      "sameDay": "Antwortet meist am selben Tag",
+      "within24h": "Antwortet meist innerhalb von 24 Stunden",
+      "withinHours": "Antwortet meist innerhalb von {{hours}} Stunden"
+    },
+    "dayLabels": {
+      "mon": "Mo",
+      "tue": "Di",
+      "wed": "Mi",
+      "thu": "Do",
+      "fri": "Fr",
+      "sat": "Sa",
+      "sun": "So"
+    },
+    "winLabels": {
+      "morning": "Vorm.",
+      "afternoon": "Nachm.",
+      "evening": "Abend"
+    },
+    "sessionFormat": {
+      "inPerson": "Persönlich",
+      "online": "Online",
+      "both": "Online & Persönlich"
+    },
+    "request": {
+      "connectedWith": "Sie sind mit {{name}} verbunden",
+      "openChat": "Chat öffnen",
+      "pending": "Verbindungsanfrage ausstehend",
+      "cancelling": "Wird storniert…",
+      "cancelRequest": "Anfrage stornieren",
+      "title": "Eine Verbindung anfragen",
+      "description": "Stellen Sie sich vor und teilen Sie, woran Sie arbeiten möchten.",
+      "placeholder": "Hallo, ich würde gerne über … sprechen",
+      "sending": "Wird gesendet…",
+      "requestConnection": "Verbindung anfragen",
+      "notAccepting": "Nimmt gerade keine neuen Klienten an."
+    },
+    "toasts": {
+      "requestSentTitle": "Anfrage gesendet",
+      "requestSentDesc": "Der Therapeut prüft Ihre Anfrage. Sie können sie unter Verbindungen verfolgen.",
+      "errorTitle": "Fehler",
+      "sendFailed": "Anfrage konnte nicht gesendet werden.",
+      "cancelledTitle": "Anfrage storniert",
+      "cancelledDesc": "Sie können jederzeit eine neue Anfrage senden.",
+      "cancelFailed": "Anfrage konnte nicht storniert werden."
+    },
+    "verifiedBadge": "Verifiziert",
+    "yearsExperience": "{{years}}+ Jahre Erfahrung",
+    "worksWithClientsIn": "Arbeitet mit Klienten in {{list}}",
+    "accepting": "Nimmt neue Klienten an",
+    "notCurrentlyAccepting": "Nimmt derzeit keine an",
+    "aboutName": "Über {{firstName}}",
+    "shortIntroduction": "Kurze Vorstellung",
+    "areasICanHelpWith": "Bereiche, bei denen ich helfen kann",
+    "whoIWorkWith": "Mit wem ich arbeite",
+    "goodFitIf": "Sie passen gut zu mir, wenn…",
+    "howIWork": "Wie ich arbeite",
+    "approachesIDrawOn": "Ansätze, auf die ich zurückgreife",
+    "myStyle": "Mein Stil",
+    "whatToExpect": "Was Sie erwartet",
+    "experience": "Erfahrung",
+    "yearsOfPractice": "{{years}}+ Jahre Praxiserfahrung",
+    "verifiedByTheralink": "Von Theralink verifiziert",
+    "practicalInformation": "Praktische Informationen",
+    "fee": "Honorar",
+    "perSession": "pro Sitzung",
+    "sessionLength": "Sitzungsdauer",
+    "minutesValue": "{{minutes}} Minuten",
+    "formats": "Formate",
+    "timeZone": "Zeitzone",
+    "responseTimeLabel": "Antwortzeit",
+    "slidingScale": "Gestaffelte Preise",
+    "availableOnRequest": "Auf Anfrage verfügbar",
+    "languages": "Sprachen",
+    "accessibilityLabel": "Barrierefreiheit:",
+    "clientLocationsAccepted": "Angenommene Klientenstandorte",
+    "weeklyAvailability": "Wöchentliche Verfügbarkeit",
+    "inclusivitySpecialisms": "Inklusion & Spezialgebiete",
+    "worksInLanguages": "Arbeitet in {{count}} Sprachen",
+    "clientReviews": "Klientenbewertungen",
+    "introVideoTitle": "Vorstellung des Therapeuten"
+  },
+  "onboarding": {
+    "meta": {
+      "title": "Theralink beitreten · Therapeuten-Onboarding",
+      "description": "Vervollständigen Sie Ihr Theralink-Therapeutenprofil."
+    },
+    "milestones": [
+      {
+        "label": "Berufliches Profil",
+        "why": "Damit Ihre zukünftigen Klienten die echte Fachperson hinter dem Profil sehen. Nicht nur einen Formulareintrag."
+      },
+      {
+        "label": "Verifizierung der Qualifikationen",
+        "why": "Jeder Therapeut auf Theralink wird verifiziert. Dieser Schritt schützt Klienten und Ihren Ruf."
+      },
+      {
+        "label": "Praxisprofil",
+        "why": "So entdecken neue Klienten Sie bei „Therapeut finden“. Warmherzig, konkret und ehrlich wirkt am besten."
+      },
+      {
+        "label": "Ausbildung & Weiterbildung",
+        "why": "Ein umfassenderes Bild Ihrer Ausbildung hilft Klienten, die richtige Passung zu finden."
+      },
+      {
+        "label": "Medien & Web",
+        "why": "Ein kurzes Vorstellungsvideo und ein Link zu Ihrer Praxis-Website führen zu 3× besseren Profilkonversionen."
+      },
+      {
+        "label": "Praxisdetails",
+        "why": "Sitzungsdauer, Stornierungsbedingungen, Versicherung — die alltäglichen Details, nach denen Klienten suchen."
+      },
+      {
+        "label": "Klientenerlebnis",
+        "why": "Was Klienten in ihrer ersten Sitzung mit Ihnen erwartet und wie Sie Theralink zwischen den Sitzungen nutzen."
+      },
+      {
+        "label": "Inklusion & Spezialisierung",
+        "why": "Kulturelle Kompetenz und eine bestärkende Praxis helfen Klienten, sich sicher zu fühlen, wenn sie sich melden."
+      },
+      {
+        "label": "Prüfen & absenden",
+        "why": "Letzter Blick. Sie treten einem kleinen, qualitätsorientierten Netzwerk von Fachpersonen bei."
+      }
+    ],
+    "milestoneProgress": "Meilenstein {{step}} von {{total}} ·",
+    "optional": "Optional",
+    "milestoneLabel": "Meilenstein {{step}}",
+    "whyWeAsk": "Warum wir das fragen ·",
+    "uploadFailedTitle": "Upload fehlgeschlagen",
+    "couldNotSubmitTitle": "Wir konnten Ihr Profil nicht absenden",
+    "couldNotSubmitDesc": "Bitte versuchen Sie es erneut, oder kontaktieren Sie den Support, falls das Problem weiterhin besteht.",
+    "applicationSavedWarningTitle": "Bewerbung mit Warnung gespeichert",
+    "applicationSavedWarningDescFallback": "Admins sehen dies möglicherweise noch nicht. Bitte kontaktieren Sie den Support, falls Sie nichts hören.",
+    "arrays": {
+      "challenges": [
+        "Verwaltung & Notizen",
+        "Fortschritt der Klienten verfolgen",
+        "Engagement der Klienten",
+        "Sitzungsvorbereitung",
+        "Sonstiges"
+      ],
+      "referralSources": [
+        "Suche",
+        "Soziale Medien",
+        "Kollege",
+        "Konferenz",
+        "Sonstiges"
+      ],
+      "sessionFormats": [
+        {
+          "v": "in_person",
+          "l": "Persönlich"
+        },
+        {
+          "v": "online",
+          "l": "Online"
+        },
+        {
+          "v": "both",
+          "l": "Beides"
+        }
+      ],
+      "availabilitySlots": [
+        "Werktags vormittags",
+        "Werktags nachmittags",
+        "Werktags abends",
+        "Wochenenden"
+      ]
+    },
+    "step1": {
+      "titleLabel": "Titel *",
+      "selectPlaceholder": "Auswählen",
+      "fullNameLabel": "Vollständiger Name *",
+      "fullNamePlaceholder": "z. B. Sarah Johnson",
+      "primaryModalityLabel": "Primäre Methode *",
+      "modalityOtherPlaceholder": "z. B. EMDR, Gestalttherapie…",
+      "clientCountLabel": "Aktuelle aktive Klienten *",
+      "clientCountHint": "Hilft uns, Ihr Dashboard anzupassen. Eine Schätzung reicht völlig.",
+      "clientCountPlaceholder": "z. B. 12",
+      "challengeLabel": "Größte Herausforderung zwischen den Sitzungen",
+      "challengeHint": "Optional. Wählen Sie eine oder mehrere.",
+      "challengeOtherPlaceholder": "Erzählen Sie mehr",
+      "referralLabel": "Wie haben Sie von Theralink erfahren? *"
+    },
+    "step2": {
+      "accreditationBodyLabel": "Akkreditierungsstelle *",
+      "accreditationBodyHint": "Wo auch immer Sie praktizieren. Wählen Sie Ihre örtliche Aufsichtsbehörde oder Ihr Register.",
+      "accreditationBodyPlaceholder": "Wählen Sie Ihre Registrierungsstelle",
+      "accreditationBodyCustomPlaceholder": "Geben Sie Ihre Aufsichtsbehörde oder Ihr Register ein",
+      "registrationNumberLabel": "Registrierungsnummer *",
+      "registrationNumberPlaceholder": "z. B. 123456",
+      "showAccreditationLabel": "Akkreditierung auf meinem öffentlichen Profil anzeigen",
+      "qualificationsLabel": "Qualifikationen",
+      "qualificationsHint": "Optional, aber empfohlen. Klienten vertrauen aufgelisteten Qualifikationen.",
+      "qualificationsPlaceholder": "z. B. M.Sc. Beratungspsychologie",
+      "add": "Hinzufügen",
+      "yearsExperienceLabel": "Jahre Erfahrung",
+      "yearsExperienceHint": "Optional.",
+      "yearsExperiencePlaceholder": "z. B. 8"
+    },
+    "step3": {
+      "photoLabel": "Profilfoto *",
+      "displayNameLabel": "Öffentlicher Anzeigename *",
+      "pronounsLabel": "Pronomen",
+      "pronounsHint": "Optional.",
+      "pronounsPlaceholder": "z. B. sie/ihr, sie/deren",
+      "titleModalityLabel": "Berufsbezeichnung / Methode *",
+      "titleModalityPlaceholder": "z. B. Integrativer Psychotherapeut",
+      "bioLabel": "Kurzbeschreibung *",
+      "bioHint": "{{count}}/280 · Eine warmherzige Vorstellung in 1–2 Sätzen.",
+      "bioPlaceholder": "Eine warmherzige Vorstellung in 1–2 Sätzen, damit Klienten wissen, wie es ist, mit Ihnen zu arbeiten.",
+      "locationLabel": "Standort *",
+      "locationPlaceholder": "z. B. Berlin, Deutschland",
+      "sessionFormatLabel": "Sitzungsformat *",
+      "languagesLabel": "Sprachen, in denen ich arbeite *",
+      "addLanguagePlaceholder": "Eine weitere Sprache hinzufügen",
+      "focusAreasLabel": "Spezialgebiete & Schwerpunkte *",
+      "focusAreasHint": "{{count}} ausgewählt · mindestens 1 erforderlich. Fügen Sie eigene hinzu, falls nicht aufgeführt.",
+      "focusAreaPlaceholder": "Eigenen Schwerpunktbereich hinzufügen…",
+      "feeLabel": "Sitzungshonorar",
+      "optionalHint": "Optional.",
+      "feePlaceholder": "z. B. 60",
+      "slidingScaleLabel": "Gestaffelte Preise verfügbar",
+      "availabilityLabel": "Übliche Verfügbarkeit",
+      "acceptingClientsLabel": "Nimmt derzeit neue Klienten an"
+    },
+    "step4": {
+      "educationLabel": "Ausbildung & Weiterbildung",
+      "educationHint": "Ihre Abschlüsse, Ausbildungsinstitutionen und Ihr Supervisionsverlauf.",
+      "educationPlaceholder": "z. B. M.Sc. Beratungspsychologie, Universität Edinburgh (2016). 2-jähriges klinisches Praktikum bei NHS Lothian.",
+      "certificationsLabel": "Zusätzliche Zertifizierungen",
+      "certificationsHint": "EMDR, IFS, DBT-Linehan-Intensivkurs usw.",
+      "certificationsPlaceholder": "z. B. EMDR Level 2, zertifizierter IFS-Praktiker",
+      "membershipsLabel": "Berufsverbände",
+      "membershipsPlaceholder": "z. B. registriertes BACP-Mitglied, EMDR-Vereinigung UK"
+    },
+    "step5": {
+      "introVideoLabel": "URL des Vorstellungsvideos",
+      "introVideoHint": "Ein 60–90-sekündiges Video hilft Klienten, Ihre Präsenz vor der Buchung zu spüren.",
+      "introVideoPlaceholder": "https://youtube.com/… oder https://vimeo.com/…",
+      "bannerLabel": "URL des Profil-Bannerbilds",
+      "bannerHint": "Querformat-Bild für den oberen Bereich Ihres öffentlichen Profils.",
+      "bannerPlaceholder": "https://…",
+      "websiteLabel": "Praxis-Website",
+      "websitePlaceholder": "https://ihrepraxis.de",
+      "socialLinksLabel": "Social-Media-Links",
+      "linkedinPlaceholder": "LinkedIn-URL",
+      "instagramPlaceholder": "Instagram-URL",
+      "twitterPlaceholder": "X / Twitter-URL"
+    },
+    "step6": {
+      "officeAddressLabel": "Praxisadresse",
+      "officeAddressHint": "Wird nur angezeigt, wenn Sie Präsenzsitzungen anbieten.",
+      "officeAddressPlaceholder": "z. B. Musterstraße 12, 10115 Berlin",
+      "insuranceLabel": "Akzeptierte Versicherungen",
+      "insuranceHint": "Durch Kommas getrennt. Leer lassen, falls nur Selbstzahler.",
+      "insurancePlaceholder": "z. B. TK, AOK, Barmer",
+      "sessionLengthLabel": "Übliche Sitzungsdauer (Minuten)",
+      "sessionLengthPlaceholder": "z. B. 50",
+      "cancellationPolicyLabel": "Stornierungsbedingungen",
+      "cancellationPolicyPlaceholder": "z. B. 24 Stunden Vorlauf erforderlich, bei später Stornierung wird das volle Honorar berechnet.",
+      "accessibilityLabel": "Informationen zur Barrierefreiheit",
+      "accessibilityPlaceholder": "z. B. stufenloser Zugang, Induktionsschleife vorhanden.",
+      "responseTimeLabel": "Durchschnittliche Antwortzeit"
     }
   }
 }
