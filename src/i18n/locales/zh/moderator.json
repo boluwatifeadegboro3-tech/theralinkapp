@@ -61,5 +61,80 @@
     "inappropriateContent": "不当内容",
     "privacyViolation": "隐私侵犯",
     "other": "其他"
+  },
+  "moderatorPage": {
+    "heading": "管理员控制台",
+    "description": "管理圈子、审核标记，共同维护社区安全。",
+    "flagsFull": "风险标记",
+    "flagsShort": "标记",
+    "circles": "圈子",
+    "strikes": "违规记录",
+    "logs": "日志",
+    "couldNotLoad": "无法加载{{what}}",
+    "tryAgain": "请重试。",
+    "flagResolved": "标记已处理",
+    "flagResolvedDescription": "该风险标记已被标记为已处理。",
+    "genericError": "出错了",
+    "failedToResolveFlag": "处理标记失败。",
+    "strikeAdded": "已添加违规记录",
+    "strikeCount": "该用户目前有 {{count}} 次违规记录。",
+    "failedToAddStrike": "添加违规记录失败。",
+    "alreadyObserving": "已在观察中",
+    "alreadyObservingDescription": "您已经是该圈子的观察员。",
+    "joinedAsObserver": "已加入为观察员",
+    "joinedAsObserverDescription": "您现在可以访问该圈子的会议链接。",
+    "failedToJoinObserver": "加入观察员失败。",
+    "leftCircle": "已离开圈子",
+    "leftCircleDescription": "您不再观察该圈子。",
+    "failedToLeaveCircle": "离开圈子失败。",
+    "noMeetingLink": "没有会议链接",
+    "noMeetingLinkDescription": "该圈子暂无可用的会议链接。",
+    "riskFlagsLoadLabel": "风险标记",
+    "moderationLogsLoadLabel": "管理日志",
+    "circlesLoadLabel": "圈子"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "管理员",
+    "roleShort": "管理",
+    "dashboard": "仪表板"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "活跃风险标记",
+    "activeCircles": "活跃圈子",
+    "recentLogs": "近期日志",
+    "usersWithStrikes": "有违规记录的用户"
+  },
+  "moderationLogsTab": {
+    "noLogs": "暂无管理日志。"
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "暂无可用圈子。"
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "目前没有活跃的风险标记，做得好！"
+  },
+  "observableCircleCard": {
+    "observing": "观察中",
+    "members": "{{count}}/10",
+    "joinMeeting": "加入会议",
+    "leaving": "正在离开...",
+    "leave": "离开",
+    "joining": "正在加入...",
+    "observe": "观察"
+  },
+  "strikeUserCard": {
+    "defaultUser": "用户",
+    "strikeCount_one": "{{count}} 次违规",
+    "strikeCount_other": "{{count}} 次违规",
+    "addStrike": "添加违规记录",
+    "confirmTitle": "添加违规记录",
+    "confirmDescription": "确定要为 {{name}} 添加一次违规记录吗？该用户目前有 {{count}} 次违规记录。",
+    "defaultUserLower": "该用户",
+    "cancel": "取消",
+    "adding": "正在添加..."
+  },
+  "strikesTab": {
+    "noStrikes": "没有用户有违规记录。"
   }
 }

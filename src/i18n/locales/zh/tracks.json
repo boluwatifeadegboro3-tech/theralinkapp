@@ -63,5 +63,344 @@
     "healing-relationships": "修复人际关系",
     "beating-burnout": "战胜倦怠",
     "stopping-overthinking": "停止过度思考"
+  },
+  "libraryPage": {
+    "pageTitle": "资料库 · Theralink",
+    "pageDescription": "随时可读的文章和更长的课程。没有课程压力，点击当下能帮到你的内容即可。",
+    "heading": "资料库",
+    "backAriaLabel": "返回",
+    "description": "一个可以随时回来的地方，而不是一份教学大纲。这里的内容不需要“完成”，点击当下能帮到你的内容即可。",
+    "programsTitle": "课程",
+    "programsDescription": "关于焦虑、情绪低落、情绪调节等主题的深度课程系列，可任意顺序阅读，不必担心打断连续记录。",
+    "footer": "今天跳过也没关系。"
+  },
+  "bookmarkButton": {
+    "removedToast": "已从收藏中移除",
+    "addedToast": "已添加到收藏",
+    "errorTitle": "出错了",
+    "errorDescription": "出现了一些问题，请重试。",
+    "saved": "已保存",
+    "ariaRemove": "从收藏中移除",
+    "ariaAdd": "添加到收藏"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "找一个舒适的姿势，让肩膀放松下沉。",
+      "t15": "开始留意你的呼吸，无需刻意改变它。",
+      "t30": "每一次呼气，都让自己再多放松一点。",
+      "t45": "你做得很好，只需安住于此刻。",
+      "t60": "已经过半了，留意一下你身体现在的感觉。",
+      "t75": "让任何念头像云一样飘过。",
+      "t90": "把注意力带回到这一刻。",
+      "t105": "快到了，你一直坚持了下来。"
+    },
+    "practiceComplete": "练习完成",
+    "stayedPresent": "你保持专注了 {{minutes}} 分钟，这需要力量。",
+    "breatheIn": "吸气...",
+    "hold": "屏息...",
+    "breatheOut": "呼气...",
+    "noPressure": "没有压力，随时可以关闭。"
+  },
+  "lessonCard": {
+    "audioIssueTitle": "音频播放出现问题",
+    "srLessonNumber": "第 {{number}} 课：",
+    "ttsLessonIntro": "第 {{number}} 课。{{title}}。{{content}}。",
+    "ttsExercisePrefix": " 练习：{{name}}。",
+    "ttsPurposePrefix": "目的：{{purpose}}。",
+    "ariaLoadingAudio": "正在加载音频",
+    "ariaPauseAudio": "暂停音频",
+    "ariaPlayAudio": "播放本课音频",
+    "exerciseLabel": "练习",
+    "purposeLabel": "目的：{{purpose}}",
+    "instructionsLabel": "操作说明"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "早晨",
+      "midday": "中午",
+      "evening": "傍晚",
+      "anytime": "任意时间"
+    },
+    "audioIssueTitle": "音频播放出现问题",
+    "lessonFallbackTitle": "第 {{number}} 课",
+    "lessonProgress": "第 {{current}} 课，共 {{total}} 课",
+    "goToLesson": "前往第 {{number}} 课",
+    "previous": "上一课",
+    "next": "下一课",
+    "takeYourTime": "每一课都请慢慢来。",
+    "whyThisHappens": "为什么会这样",
+    "whatToDo": "该怎么做",
+    "suggestedTime": "建议时间：{{time}}",
+    "estimatedDuration": "约 5 分钟",
+    "todaysAction": "今日行动",
+    "lowEnergyPrefix": "如果今天感觉特别沉重，做到这一点也算数：",
+    "buildingPattern": "每次练习，你都在为自己的心智建立一种可以依靠的模式。",
+    "enoughForNow": "现在做到这些就足够了。",
+    "pause": "暂停",
+    "listen": "收听",
+    "ttsWhyThisHappens": "为什么会这样。",
+    "ttsWhatToDo": "该怎么做。",
+    "ttsLowEnergyPrefix": "如果今天感觉特别沉重，做到这一点也算数：{{option}}"
+  },
+  "moduleFeedback": {
+    "question": "今天这个对你有帮助吗？",
+    "subtitle": "您的真实反馈能帮助我们更好地支持您。",
+    "yes": "有帮助",
+    "somewhat": "有一点帮助",
+    "no": "没有帮助",
+    "skip": "暂时跳过"
+  },
+  "moduleView": {
+    "backToTrack": "返回{{trackName}}",
+    "trackLessonProgress": "{{trackName}} · 第 {{current}} 课，共 {{total}} 课",
+    "practiceWithGuidance": "引导练习（2 分钟）",
+    "completed": "已完成",
+    "markAsComplete": "标记为完成"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "这门课程能帮你解决什么",
+      "midpoint": "已经过半了——记住你为什么开始",
+      "completion": "你做到了——这就是你一直努力的方向"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "上次遇到困难时，这个方法帮助过你"
+  },
+  "timeAnchorBadge": {
+    "morning": "晨间锚点",
+    "midday": "午间重置",
+    "evening": "夜间放松",
+    "anytime": "任意时间"
+  },
+  "trackCompletionScreen": {
+    "title": "你完成了这门课程",
+    "showingUpCounts": "出现本身就很重要，你已经付出了努力。",
+    "whatNext": "接下来呢？",
+    "repeatLater": "以后再重复这门课程",
+    "repeatLaterDesc": "需要时随时回来",
+    "startNext": "开始：{{trackName}}",
+    "recommendedNextStep": "推荐的下一步",
+    "joinCircle": "加入 {{circleName}}",
+    "circleLabel": "圈子 {{label}}",
+    "circleTime": "每{{day}} {{time}}",
+    "spotsAvailable_one": "还剩 {{count}} 个名额",
+    "spotsAvailable_other": "还剩 {{count}} 个名额",
+    "joinWaitlist": "加入候补名单",
+    "joinRelatedCircle": "加入相关同伴圈子",
+    "connectWithOthers": "与他人建立连接（可选）",
+    "returnToDashboard": "返回仪表板",
+    "days": {
+      "sunday": "周日",
+      "monday": "周一",
+      "tuesday": "周二",
+      "wednesday": "周三",
+      "thursday": "周四",
+      "friday": "周五",
+      "saturday": "周六"
+    }
+  },
+  "trackFinder": {
+    "heading": "告诉我们你现在正经历什么",
+    "placeholder": "例如：我总是一醒来就对上班感到恐惧",
+    "emptyText": "暂时没有匹配的结果，试着直接说出你的感受，比如焦虑、悲伤或身心俱疲。",
+    "openLabel": "打开这门课程"
+  },
+  "trackIntro": {
+    "helpsWith": "这门课程能帮你解决什么",
+    "forLabel": "适合：",
+    "disclaimer": "这是自助内容，不是治疗或医疗护理，也不能诊断或治疗任何病症。如果您需要专业支持，请寻求合格提供者的帮助。",
+    "defaultOutcome": "这门课程能帮助你理解正在发生的事情，并在日常生活中迈出更好应对的一小步。",
+    "whoItsFor": {
+      "anxiety": "适合经常感到担忧或有焦虑想法的人",
+      "depression": "适合正经历情绪低落或感到与外界脱节的人",
+      "stress": "适合感到不堪重负或身心俱疲的人",
+      "transition": "适合正经历重大人生变化或不确定性的人",
+      "relationships": "适合希望改善与他人关系的人",
+      "grief": "适合正处理失落或重大结束的人",
+      "selfWorth": "适合正在处理与自己关系的人",
+      "sleep": "适合休息或睡眠模式有困扰的人",
+      "addiction": "适合正努力重新掌控成瘾或强迫行为模式的人",
+      "default": "适合寻求温和、实用支持的任何人"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{completed}}/{{total}} 个模块"
+  },
+  "trackToolsSection": {
+    "title": "课程工具",
+    "availableCount": "（{{count}} 个可用）",
+    "backToTools": "← 返回工具",
+    "intro": "支持你完成这门课程旅程的专项工具。",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "暴露阶梯",
+          "description": "循序渐进地面对恐惧，并追踪进展"
+        },
+        "thoughtChallenger": {
+          "name": "思维挑战器",
+          "description": "使用 CBT 方法审视并重新看待焦虑想法"
+        },
+        "worryTime": {
+          "name": "焦虑时段规划器",
+          "description": "将担忧限制在固定时间段内，避免它占据你的一整天"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "职业倦怠自评",
+          "description": "从 3 个临床维度衡量你的职业倦怠程度"
+        },
+        "energyAudit": {
+          "name": "精力审查",
+          "description": "梳理每天消耗和恢复你精力的因素"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "行为激活记录",
+          "description": "安排能带来愉悦感和成就感的活动"
+        },
+        "thoughtChallenger": {
+          "name": "思维挑战器",
+          "description": "用证据挑战消极的自动化思维"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "忧虑决策树",
+          "description": "判断一个担忧是可采取行动的，还是需要放下的"
+        },
+        "ruminationTimer": {
+          "name": "反刍思维计时器",
+          "description": "将反刍思维限制在 10 分钟内，然后转移注意力"
+        },
+        "thoughtChallenger": {
+          "name": "思维挑战器",
+          "description": "通过审视想法背后的证据，打破思维循环"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "思维挑战器",
+          "description": "重新看待灾难化或无益的压力想法"
+        },
+        "worryTime": {
+          "name": "焦虑时段规划器",
+          "description": "将压力性思维限制在指定的时间段内"
+        },
+        "energyAudit": {
+          "name": "精力审查",
+          "description": "识别消耗你精力的因素，并恢复平衡"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "沟通模板",
+          "description": "针对困难对话的现成话术模板"
+        },
+        "boundaryBuilder": {
+          "name": "边界建立工具",
+          "description": "定义、练习并追踪你的个人边界"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "内在批评者转译器",
+          "description": "将严苛的自我批评转化为自我关怀的语言"
+        },
+        "thoughtChallenger": {
+          "name": "思维挑战器",
+          "description": "挑战内在批评者用来攻击你的那些信念"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "TIPP 技能",
+          "description": "DBT 生理调节技巧——快速缓解难以承受的情绪"
+        },
+        "thoughtChallenger": {
+          "name": "思维挑战器",
+          "description": "审视导致情绪失调的想法"
+        },
+        "ruminationTimer": {
+          "name": "反刍思维计时器",
+          "description": "将循环往复的情绪化想法限制在一段固定时间内"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "社交自信追踪器",
+          "description": "设定并追踪小型社交挑战，逐步建立自信"
+        },
+        "innerCriticTranslator": {
+          "name": "内在批评者转译器",
+          "description": "应对让社交场合更难应付的自我批评声音"
+        },
+        "communicationTemplates": {
+          "name": "沟通模板",
+          "description": "用于开启和维持对话的话术模板"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "专注时段规划器",
+          "description": "番茄工作法式的专注时段，配合分心记录以保护深度工作"
+        },
+        "ruminationTimer": {
+          "name": "反刍思维计时器",
+          "description": "防止思维循环打断你的专注力"
+        },
+        "worryTime": {
+          "name": "焦虑时段规划器",
+          "description": "将侵入性的担忧暂放一边，以免打断专注"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "改变准备度评估表",
+          "description": "识别你所处的改变阶段，以及推进所需的条件"
+        },
+        "worryTree": {
+          "name": "忧虑决策树",
+          "description": "区分可采取行动的不确定性和超出你掌控范围的事情"
+        },
+        "thoughtChallenger": {
+          "name": "思维挑战器",
+          "description": "挑战关于这次变化意味着什么的灾难化想法"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "冲动冲浪计时器",
+          "description": "15 分钟引导式技巧，帮助你渡过渴望而不付诸行动"
+        },
+        "behavioralActivation": {
+          "name": "行为激活记录",
+          "description": "用积极的活动取代冲动驱使的行为"
+        },
+        "thoughtChallenger": {
+          "name": "思维挑战器",
+          "description": "挑战导致复发前出现的自我合理化想法"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "由专家设计模块组成的结构化自助课程。",
+    "riskFlagNotice": "课程的访问权限暂时受限，请前往获取帮助页面。",
+    "saveProgressError": "无法保存您的进度，请重试。",
+    "saveFeedbackError": "无法保存您的反馈，但您的进度仍已被记录。",
+    "premiumGate": {
+      "title": "引导课程是高级版功能",
+      "description": "解锁所有引导式自助课程，通过结构化模块帮助你建立持久的技能。",
+      "features": [
+        "6 个以上结构化学习课程",
+        "由专家设计的模块",
+        "进度追踪与里程碑",
+        "个性化节奏安排"
+      ]
+    }
   }
 }

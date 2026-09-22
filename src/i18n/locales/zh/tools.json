@@ -404,5 +404,453 @@
     "back": "Back",
     "next": "Next",
     "delete": "Delete"
+  },
+  "burnoutDiagnostic": {
+    "title": "职业倦怠自评",
+    "description": "一个 2-3 分钟的评估，帮助您了解当前的职业倦怠风险。",
+    "introListLabel": "此评估从三个维度评估职业倦怠：",
+    "dimensions": {
+      "overload": {
+        "label": "过度负荷",
+        "desc": "需求过多，能力不足以应对"
+      },
+      "underRecovery": {
+        "label": "恢复不足",
+        "desc": "休息和恢复不足"
+      },
+      "meaningErosion": {
+        "label": "意义感流失",
+        "desc": "与目标感的脱节"
+      }
+    },
+    "historyMeaningShort": "意义感",
+    "startAssessment": "开始评估",
+    "historyTitle": "评估历史",
+    "noPreviousAssessments": "暂无既往评估记录。",
+    "resultsTitle": "您的结果",
+    "overallRisk": "总体职业倦怠风险",
+    "recommendedNextSteps": "建议的下一步",
+    "takeAgain": "重新评估",
+    "questionProgress": "第 {{current}} 题，共 {{total}} 题",
+    "saving": "正在保存...",
+    "seeResults": "查看结果",
+    "saveFailed": "保存评估失败",
+    "questions": {
+      "q1": {
+        "text": "我觉得自己现在承担了太多责任。"
+      },
+      "q2": {
+        "text": "我很难完成以前觉得轻松可控的任务。"
+      },
+      "q3": {
+        "text": "我的待办事项让我感到不堪重负。"
+      },
+      "q4": {
+        "text": "我没有足够的时间休息或做喜欢的事。"
+      },
+      "q5": {
+        "text": "即使睡了觉，我仍然感到疲惫。"
+      },
+      "q6": {
+        "text": "我已经记不起上次真正放松是什么时候了。"
+      },
+      "q7": {
+        "text": "我觉得我的工作毫无意义。"
+      },
+      "q8": {
+        "text": "我感觉与当初开始做这件事的初心脱节了。"
+      },
+      "q9": {
+        "text": "我只是机械地完成事情，没有真正投入其中。"
+      }
+    },
+    "responseOptions": {
+      "notAtAll": "完全没有",
+      "rarely": "很少",
+      "sometimes": "有时",
+      "often": "经常",
+      "always": "总是"
+    },
+    "riskLevels": {
+      "low": "低风险",
+      "moderate": "中等风险",
+      "high": "高风险",
+      "critical": "严重"
+    },
+    "recommendations": {
+      "overload": [
+        "梳理你目前承担的事务，找出 1-2 件可以委派或放下的事情",
+        "本周为工作时间设定明确的界限",
+        "练习对新的要求说“现在不行”"
+      ],
+      "underRecovery": [
+        "本周安排 2 次至少 30 分钟的“恢复时段”",
+        "改善睡眠卫生：固定就寝时间，睡前 1 小时不看屏幕",
+        "增加一项纯粹为了愉悦、而非“有产出”的活动"
+      ],
+      "meaningErosion": [
+        "重新连接你最初的动机——写下你当初为什么开始",
+        "找一个小方式，为日常生活增添创造力或自主感",
+        "安排时间与能给你带来能量的人相处"
+      ],
+      "highScore": [
+        "考虑与心理健康专业人士谈谈",
+        "这是需要做出重大改变的信号——不要独自硬撑"
+      ]
+    }
+  },
+  "tippSkillTool": {
+    "title": "TIPP 技能 · DBT 情绪调节",
+    "description": "TIPP 通过作用于身体生理机制，快速缓解难以承受的情绪。请选择一种技巧。",
+    "techniques": {
+      "temperature": {
+        "label": "温度调节",
+        "tagline": "快速冷却你的神经系统",
+        "steps": [
+          "在碗中装满冷水，或拿一个冰袋。",
+          "深吸一口气并屏住（如果感觉舒适的话）。",
+          "将脸浸入冷水中 30 秒，或将冰袋敷在脸部/手腕上。",
+          "专注于这种身体上的感觉——寒冷能盖过情绪强度。",
+          "根据需要重复 2-3 次。"
+        ]
+      },
+      "intense-exercise": {
+        "label": "剧烈运动",
+        "tagline": "燃烧掉情绪能量",
+        "steps": [
+          "选择一项剧烈运动：开合跳、原地跑步、俯卧撑，或快速爬楼梯。",
+          "尽全力坚持 20 分钟，如果做不到 20 分钟，至少坚持 5 分钟。",
+          "专注于你的呼吸和身体，而不是情绪本身。",
+          "结束后：逐渐放慢速度，做拉伸，喝点水。",
+          "留意你的情绪强度发生了怎样的变化。"
+        ]
+      },
+      "paced-breathing": {
+        "label": "节奏呼吸",
+        "tagline": "激活你的平静系统",
+        "steps": [
+          "以舒适的姿势坐下或躺下。",
+          "用鼻子缓慢吸气，数 4 拍。",
+          "屏息 1 拍。",
+          "用嘴巴缓慢呼气，数 6 拍。",
+          "呼气必须比吸气更长——这能激活你的副交感神经系统。",
+          "重复至少 2 分钟。"
+        ]
+      },
+      "progressive-muscle": {
+        "label": "渐进式肌肉放松",
+        "tagline": "逐组释放积累的紧张",
+        "steps": [
+          "从双脚开始，尽可能用力绷紧 10 秒。",
+          "然后突然放松，感受这种松弛感，并深呼吸。",
+          "接着依次是小腿、大腿、腹部。",
+          "继续：双手 → 前臂 → 肩膀 → 面部。",
+          "最后同时绷紧全身，然后彻底放松。",
+          "在这种放松感中休息 1-2 分钟。"
+        ]
+      }
+    },
+    "preRateTitle": "开始前：为你的痛苦程度打分",
+    "helpsMeasure": "这有助于衡量“{{label}}”技巧对你是否有效。",
+    "scaleNone": "0：完全没有",
+    "scaleUnbearable": "10：难以忍受",
+    "begin": "开始「{{label}}」",
+    "pause": "暂停",
+    "start": "开始",
+    "nextStep": "下一步",
+    "doneRate": "完成——为你现在的感受打分",
+    "postRateTitle": "之后：你现在的痛苦程度有多强烈？",
+    "saveFinish": "保存并完成",
+    "saving": "正在保存…",
+    "sessionRecorded": "本次练习已记录",
+    "distressDropped": "你的痛苦程度下降了 {{points}} 分——这是真实的自我调节效果。",
+    "savedGeneric": "已保存。持续练习会随着时间增强你的调节能力。",
+    "useAnotherTechnique": "尝试另一种技巧",
+    "toastSaved": "TIPP 练习记录已保存",
+    "toastSaveFailed": "保存失败，请重试"
+  },
+  "attachmentStylesGuide": {
+    "title": "依恋类型",
+    "description": "你在早期生活中学会的连接方式，塑造了你今天的人际关系模式。觉察是改变的第一步。",
+    "keyTakeawayLabel": "关键要点",
+    "keyTakeaway": "依恋类型并非一成不变。通过觉察和练习——往往在治疗中——你可以逐渐发展出“后天习得的安全型依恋”。大多数人会根据不同情境表现出多种依恋类型的混合。",
+    "styles": {
+      "secure": {
+        "name": "安全型",
+        "core": "既能自在地亲密，也能自在地独立",
+        "traits": [
+          "信任他人也信任自己",
+          "坦诚表达自己的需求",
+          "以建设性的方式处理冲突",
+          "独处时不会感到焦虑"
+        ]
+      },
+      "anxious": {
+        "name": "焦虑型",
+        "core": "渴望亲密，却害怕被拒绝",
+        "traits": [
+          "需要频繁的安慰与确认",
+          "对伴侣的情绪高度敏感",
+          "害怕被抛弃",
+          "在压力下可能会变得黏人"
+        ]
+      },
+      "avoidant": {
+        "name": "回避型",
+        "core": "重视独立，对脆弱感到不自在",
+        "traits": [
+          "关系变得亲密时会退缩",
+          "难以表达情绪",
+          "非常重视自给自足",
+          "可能显得疏远或冷淡"
+        ]
+      },
+      "disorganised": {
+        "name": "混乱型",
+        "core": "渴望亲密却又害怕它——呈现一种推拉动态",
+        "traits": [
+          "在关系中表现难以预测",
+          "难以信任他人",
+          "可能在焦虑型和回避型之间摇摆",
+          "常与早期创伤经历相关"
+        ]
+      }
+    }
+  },
+  "stressResponseExplainer": {
+    "title": "压力反应",
+    "description": "你的神经系统对感知到的威胁有四种自动反应，它们都不是“错误的”——都是求生策略。",
+    "signsOf": "「{{name}}」反应的表现：",
+    "keyTakeawayLabel": "关键要点",
+    "keyTakeaway": "这些反应是自动产生的——你的身体正在努力保护你。学会识别自己默认的反应类型，有助于你做出更有意识的选择。",
+    "tryTipp": "尝试 TIPP 技能进行调节 →",
+    "responses": {
+      "fight": {
+        "name": "战斗",
+        "description": "对抗、愤怒、攻击性，感到需要掌控局面",
+        "signs": [
+          "咬紧牙关或握紧拳头",
+          "提高音量",
+          "有争辩的冲动",
+          "感到“情绪高涨”"
+        ]
+      },
+      "flight": {
+        "name": "逃跑",
+        "description": "逃避、回避、坐立不安、想要离开的冲动",
+        "signs": [
+          "双腿坐立不安",
+          "难以静坐",
+          "想要逃离的冲动",
+          "回避某些情境"
+        ]
+      },
+      "freeze": {
+        "name": "僵住",
+        "description": "关闭反应、麻木、解离、感到动弹不得",
+        "signs": [
+          "感到“一片空白”",
+          "无法动弹或说话",
+          "神游走神",
+          "感到与外界脱节"
+        ]
+      },
+      "fawn": {
+        "name": "讨好",
+        "description": "取悦他人、过度迁就、压抑自身需求",
+        "signs": [
+          "为避免冲突而顺从他人",
+          "难以说“不”",
+          "把他人的感受置于自己之上",
+          "逐渐失去自我意识"
+        ]
+      }
+    }
+  },
+  "windowOfToleranceExplainer": {
+    "title": "耐受窗口",
+    "description": "你的神经系统有一个可以应对压力的“窗口”。超出这个窗口，你就会进入失调状态。",
+    "keyTakeawayLabel": "关键要点",
+    "keyTakeaway": "创伤、压力和睡眠不足都会缩小你的耐受窗口，而治疗、调节技巧和自我照顾则能拓宽它。目标不是永远不离开这个窗口，而是能更快地回到其中。",
+    "tryBreathing": "尝试呼吸与扎根练习 →",
+    "zones": {
+      "hyperarousal": {
+        "name": "过度唤起",
+        "position": "窗口之上",
+        "description": "过度激活——战斗/逃跑模式",
+        "signs": [
+          "焦虑、恐慌、愤怒",
+          "思维奔逸",
+          "过度警觉",
+          "难以入睡"
+        ],
+        "regulation": "扎根练习、缓慢呼吸、冷水刺激（TIPP）"
+      },
+      "windowOfTolerance": {
+        "name": "耐受窗口",
+        "position": "最佳区域",
+        "description": "调节良好——能够思考、感受并正常运作",
+        "signs": [
+          "能够处理情绪",
+          "思路清晰",
+          "与身体保持连接",
+          "活在当下"
+        ],
+        "regulation": "这正是你想要达到的状态——也是调节技巧的目标"
+      },
+      "hypoarousal": {
+        "name": "低度唤起",
+        "position": "窗口之下",
+        "description": "关闭反应——僵住/瘫软模式",
+        "signs": [
+          "麻木、情感平淡",
+          "脱节、解离",
+          "感到“大脑一片模糊”",
+          "缺乏精力或动力"
+        ],
+        "regulation": "运动、感官刺激、改变体温"
+      }
+    }
+  },
+  "urgeSurfingTimer": {
+    "title": "冲动冲浪计时器",
+    "activeTitle": "冲动冲浪中",
+    "description": "冲动通常会在 15-20 分钟内达到顶峰并逐渐消退。这个工具引导你“冲浪”渡过这股冲动，而不是付诸行动。",
+    "whatUrge": "你正在经历什么样的冲动？",
+    "urgePlaceholder": "例如：想喝酒的冲动、想刷手机的冲动、想自我隔离的冲动……",
+    "howIntenseNow": "它现在有多强烈？（{{intensity}}/10）",
+    "barelyNoticeable": "0：几乎察觉不到",
+    "overwhelming": "10：难以承受",
+    "howItWorksLabel": "冲动冲浪的原理：",
+    "howItWorksDesc": "你像观察一道波浪一样观察这股冲动——不去对抗它，也不向它屈服。每隔 3 分钟会出现引导提示，帮助你保持专注于当下。大多数冲动会在 15 分钟内失去其巅峰强度。",
+    "startSurf": "开始 15 分钟的冲动冲浪",
+    "pause": "暂停",
+    "resume": "继续",
+    "endEarly": "提前结束",
+    "postRateTitle": "浪过之后——这股冲动现在有多强烈？",
+    "surfedFor": "你坚持了 {{time}}，现在为你的冲动强度打分。",
+    "gone": "0：已经消失",
+    "moveSlider": "拖动滑块，为你现在的感受打分。",
+    "saveFinish": "保存并完成",
+    "saving": "正在保存…",
+    "surfedTheWave": "你成功渡过了这股浪潮。",
+    "intensityDropped": "冲动强度下降了 {{points}} 分——这证明你的神经系统能够安然渡过它。",
+    "stayedWithDiscomfort": "你与这份不适共处，而没有付诸行动，这正是这项练习的核心。",
+    "startNewSession": "开始新的练习",
+    "toastSaved": "练习已保存，做得很好",
+    "toastSaveFailed": "保存失败",
+    "prompts": {
+      "p0": "冲动已经开始。深吸一口气，你不必对它采取行动。",
+      "p1": "留意你身体中感受到它的位置——是紧绷？发热？还是坐立不安？只需观察即可。",
+      "p2": "冲动就像波浪——它们会累积、达到顶峰，然后消退。你是海岸，而不是波浪本身。",
+      "p3": "不加评判地观察这股冲动，它只是一条信息，不是一道命令。",
+      "p4": "你已经过了一半时间。许多冲动会在 5-10 分钟之间达到顶峰，留意它是否正在发生变化。",
+      "p5": "你不等于你的冲动。感受与行动之间存在空间，而你正处在这个空间之中。"
+    }
+  },
+  "relapsePreventionPlan": {
+    "title": "复发预防计划",
+    "description": "识别你的风险因素，制定计划以保持在正轨上。请定期与你的治疗师一起回顾这份计划。",
+    "commitmentsLabel": "我的承诺",
+    "commitmentsSubtitle": "你要承诺做到什么？用你自己的话写下来。",
+    "commitmentsPlaceholder": "例如：我承诺在情况恶化之前主动寻求帮助……",
+    "saveButton": "保存预防计划",
+    "toastSavedTitle": "计划已保存",
+    "toastSavedDesc": "你的复发预防计划已更新。",
+    "sections": {
+      "triggers": {
+        "title": "我的诱因",
+        "subtitle": "可能导致情况恶化的情境、人物或感受",
+        "placeholder": "例如：工作压力、周末独自一人……"
+      },
+      "earlyWarningSignals": {
+        "title": "早期预警信号",
+        "subtitle": "你会如何察觉自己开始退步？",
+        "placeholder": "例如：不吃饭、疏远朋友……"
+      },
+      "copingStrategies": {
+        "title": "我的应对策略",
+        "subtitle": "以前什么方法对你有帮助？你打算用什么来代替？",
+        "placeholder": "例如：打电话给朋友、去散步、做呼吸练习……"
+      },
+      "supportContacts": {
+        "title": "我的支持网络",
+        "subtitle": "情况艰难时能够帮助你的人",
+        "placeholder": "例如：我的治疗师、我最好的朋友 Sarah……"
+      }
+    }
+  },
+  "needFinder": {
+    "showMe": "为我展示",
+    "basedOnWhatYouWrote": "根据你写下的内容，这些内容会一直保留在这里，供你逐步处理。",
+    "openAgain": "已打开 — 重新开始",
+    "open": "打开"
+  },
+  "sit": {
+    "meta": {
+      "title": "静静坐一会儿 · Theralink",
+      "description": "为尚无言语可以形容的时刻，提供一个被承托的空间。"
+    },
+    "back": "返回",
+    "mainLine1": "你什么都不需要做。",
+    "mainLine2": "我就在这里。",
+    "subtitle": "想待多久就待多久，这里没有计时器。",
+    "returnToDashboard": "准备好后，回到仪表板即可。"
+  },
+  "stabilitySprint": {
+    "meta": {
+      "title": "7 天稳定冲刺计划",
+      "description": "用 7 天时间打好你的心理健康基础"
+    },
+    "dashboard": "仪表板",
+    "back": "返回",
+    "complete": {
+      "title": "冲刺完成！",
+      "body": "你已完成 7 天稳定冲刺计划，这些技能现已成为你工具箱的一部分。",
+      "viewGrowth": "查看你的成长"
+    },
+    "intro": {
+      "title": "7 天稳定冲刺计划",
+      "body": "用 7 天时间打好你的心理健康基础，每天只需 3-5 分钟。",
+      "begin": "开始第 1 天"
+    },
+    "dayOf": "第 {{day}} 天，共 {{total}} 天",
+    "cooldown": {
+      "dayComplete": "第 {{day}} 天已完成 ✓",
+      "comeBackTomorrow": "明天回来完成第 {{day}} 天。每完成一天后，需等待 24 小时才能解锁下一天。",
+      "backToDashboard": "返回仪表板"
+    },
+    "toasts": {
+      "sprintCompleteTitle": "🎉 冲刺完成！",
+      "sprintCompleteDesc": "你做到了！前往成长页面查看你的进展。",
+      "dayCompleteTitle": "第 {{day}} 天已完成！",
+      "dayCompleteDesc": "明天回来完成第 {{day}} 天。"
+    }
+  },
+  "toolkitPage": {
+    "meta": {
+      "title": "你的工具箱 | Theralink",
+      "description": "为艰难时刻提供的循证练习，以及可以反复练习的技能。"
+    },
+    "backAriaLabel": "返回",
+    "heading": "工具箱",
+    "intro": "所有实用工具尽在一处。描述你正在经历的事情，我们会为你打开合适的工具。",
+    "finder": {
+      "heading": "告诉我们你正在经历什么",
+      "placeholder": "例如：我总是忍不住想工作的事",
+      "emptyText": "暂时没有匹配的结果。试着直接描述你的感受，比如不堪重负、愤怒或睡不着。",
+      "openLabel": "开始"
+    },
+    "sectionsAriaLabel": "工具箱分类",
+    "tabs": {
+      "exercises": "练习",
+      "skills": "技能"
+    },
+    "exercisesHeading": "练习",
+    "exercisesIntro": "针对此刻艰难时刻的单次练习。打开一个、完成它，几分钟内就能感受到变化。",
+    "skillsHeading": "技能",
+    "skillsIntro": "需要反复练习的内容，它们不是一次就能掌握的，而是每次回顾都会变得更容易。",
+    "mainAriaLabel": "工具箱",
+    "skillMeta": "{{duration}} 分钟 · 可反复练习"
   }
 }
