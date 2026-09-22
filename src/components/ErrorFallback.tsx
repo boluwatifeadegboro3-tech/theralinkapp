@@ -1,4 +1,5 @@
 import { AlertTriangle, RotateCcw, Home } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 
 interface ErrorFallbackProps {
@@ -9,7 +10,8 @@ interface ErrorFallbackProps {
   onGoHome: () => void;
 }
 
-export function ErrorFallback({ error, homeLabel = 'Go to Dashboard', onRetry, onGoHome }: ErrorFallbackProps) {
+export function ErrorFallback({ error, homeLabel, onRetry, onGoHome }: ErrorFallbackProps) {
+  const { t } = useTranslation('common');
   const message = typeof error === 'string' ? error : error?.message;
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
@@ -17,9 +19,9 @@ export function ErrorFallback({ error, homeLabel = 'Go to Dashboard', onRetry, o
         <div className="w-20 h-20 rounded-full bg-destructive/10 flex items-center justify-center mx-auto mb-6">
           <AlertTriangle className="h-10 w-10 text-destructive" />
         </div>
-        <h1 className="text-2xl font-bold mb-2 text-foreground">Something went wrong</h1>
+        <h1 className="text-2xl font-bold mb-2 text-foreground">{t('errorUi.fallback.title')}</h1>
         <p className="text-muted-foreground mb-6">
-          We're sorry, but something unexpected happened. Try this page again or go back home.
+          {t('errorUi.fallback.body')}
         </p>
         {process.env.NODE_ENV === 'development' && message && (
           <div className="mb-6 p-4 bg-muted rounded-lg text-left">
@@ -30,12 +32,12 @@ export function ErrorFallback({ error, homeLabel = 'Go to Dashboard', onRetry, o
           {onRetry && (
             <Button onClick={onRetry} variant="outline" className="gap-2">
               <RotateCcw className="h-4 w-4" />
-              Try Again
+              {t('errorUi.fallback.tryAgain')}
             </Button>
           )}
           <Button onClick={onGoHome} className="gap-2">
             <Home className="h-4 w-4" />
-            {homeLabel}
+            {homeLabel ?? t('errorUi.fallback.goToDashboard')}
           </Button>
         </div>
       </div>

@@ -1,10 +1,12 @@
 import { forwardRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useOfflineSync } from '@/hooks/useOfflineSync';
 import { WifiOff, CloudOff, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion } from 'framer-motion';
 
 export const OfflineIndicator = forwardRef<HTMLDivElement>(function OfflineIndicator(_props, ref) {
+  const { t } = useTranslation('common');
   const { isOnline, isSyncing, pendingCount, syncPendingData } = useOfflineSync();
 
   // Don't show anything if online and no pending items
@@ -29,12 +31,12 @@ export const OfflineIndicator = forwardRef<HTMLDivElement>(function OfflineIndic
         {!isOnline ? (
           <>
             <WifiOff className="h-4 w-4" />
-            <span>You're offline. Some features may be limited.</span>
+            <span>{t('errorUi.offlineIndicator.offline')}</span>
           </>
         ) : pendingCount > 0 ? (
           <>
             <CloudOff className="h-4 w-4" />
-            <span>{pendingCount} check in(s) waiting to sync</span>
+            <span>{t('errorUi.offlineIndicator.pendingSync', { count: pendingCount })}</span>
             <Button
               variant="ghost"
               size="sm"
@@ -45,7 +47,7 @@ export const OfflineIndicator = forwardRef<HTMLDivElement>(function OfflineIndic
               {isSyncing ? (
                 <RefreshCw className="h-3 w-3 animate-spin" />
               ) : (
-                'Sync now'
+                t('errorUi.offlineIndicator.syncNow')
               )}
             </Button>
           </>

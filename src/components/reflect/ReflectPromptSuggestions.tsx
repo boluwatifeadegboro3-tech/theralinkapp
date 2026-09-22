@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useMemoryFacts } from '@/hooks/useMemoryFacts';
@@ -14,6 +15,7 @@ type Suggestion = { id: string; text: string };
  * recent check-in themes + top memory facts. Max 3. Hidden if empty.
  */
 export function ReflectPromptSuggestions({ onPick }: { onPick: (prompt: string) => void }) {
+  const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const { facts, loading: factsLoading } = useMemoryFacts();
   const [themes, setThemes] = useState<string[]>([]);
@@ -43,18 +45,18 @@ export function ReflectPromptSuggestions({ onPick }: { onPick: (prompt: string) 
 
   const suggestions = useMemo<Suggestion[]>(() => {
     const out: Suggestion[] = [];
-    for (const t of themes) {
-      out.push({ id: `theme:${t}`, text: `You've been circling ${t} lately. what's underneath it?` });
+    for (const theme of themes) {
+      out.push({ id: `theme:${theme}`, text: t('reflectPromptSuggestions.themePrompt', { theme }) });
       if (out.length >= 2) break;
     }
     if (!factsLoading) {
       const topFact = facts.find(f => !f.user_forgotten && f.importance >= 5 && f.scope === 'active');
       if (topFact) {
-        out.push({ id: `fact:${topFact.id}`, text: `What's alive for you around ${topFact.subject} today?` });
+        out.push({ id: `fact:${topFact.id}`, text: t('reflectPromptSuggestions.factPrompt', { subject: topFact.subject }) });
       }
     }
     return out.slice(0, 3);
-  }, [themes, facts, factsLoading]);
+  }, [themes, facts, factsLoading, t]);
 
   if (dismissed || suggestions.length === 0) return null;
 
@@ -67,15 +69,15 @@ export function ReflectPromptSuggestions({ onPick }: { onPick: (prompt: string) 
     <div style={{ marginTop: 16, marginBottom: 8 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
         <p style={{ fontSize: 10, color: MUTED, letterSpacing: '0.08em', textTransform: 'uppercase', margin: 0 }}>
-          Thera suggests
+          {t('reflectPromptSuggestions.theraSuggests')}
         </p>
         <button
           type="button"
           onClick={handleDismiss}
-          aria-label="Dismiss suggestions"
+          aria-label={t('reflectPromptSuggestions.dismissAria')}
           style={{ background: 'none', border: 'none', color: MUTED, fontSize: 11, cursor: 'pointer', padding: 4 }}
         >
-          Hide
+          {t('reflectPromptSuggestions.hide')}
         </button>
       </div>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>

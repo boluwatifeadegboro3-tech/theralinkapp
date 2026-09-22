@@ -40,5 +40,8 @@
     "cancelSessionDescription": "Are you sure you want to cancel this video session? This action cannot be undone.",
     "keepSession": "Keep Session",
     "cancelSession": "Cancel Session"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Thera assistant"
   }
 }

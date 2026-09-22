@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { X, Plus, Share } from 'lucide-react';
 import { useStandalone } from '@/hooks/useStandalone';
 import { useBackToClose } from '@/hooks/useBackToClose';
@@ -34,6 +35,7 @@ function isMobile(): boolean {
  * - Uses native beforeinstallprompt where available; iOS gets Share instructions
  */
 export function AddToHomeBanner() {
+  const { t } = useTranslation('common');
   const standalone = useStandalone();
   const [show, setShow] = useState(false);
   const [iosHint, setIosHint] = useState(false);
@@ -165,7 +167,7 @@ export function AddToHomeBanner() {
         bottom: 'calc(var(--bottom-nav-height) + 8px + env(safe-area-inset-bottom))',
       }}
       role="dialog"
-      aria-label="Add Theralink to your home screen"
+      aria-label={t('addToHomeBanner.ariaLabel')}
     >
       <div
         className="pointer-events-auto mx-auto max-w-md rounded-2xl border bg-cream shadow-md px-4 py-3 flex items-start gap-3"
@@ -179,20 +181,20 @@ export function AddToHomeBanner() {
         </div>
         <div className="flex-1 min-w-0 pr-1">
           <p className="text-sm font-medium leading-snug break-words" style={{ color: 'hsl(var(--forest))' }}>
-            Add Theralink to your home screen
+            {t('addToHomeBanner.title')}
           </p>
           {iosHint ? (
             <p className="mt-1 text-xs leading-relaxed break-words" style={{ color: 'hsl(var(--sage))' }}>
-              Tap{' '}
+              {t('addToHomeBanner.iosHintBefore')}{' '}
               <Share
                 className="inline-block align-[-2px] w-3.5 h-3.5 mx-0.5"
                 aria-hidden="true"
               />{' '}
-              then “Add to Home Screen” for the full experience.
+              {t('addToHomeBanner.iosHintAfter')}
             </p>
           ) : (
             <p className="mt-1 text-xs leading-relaxed break-words" style={{ color: 'hsl(var(--sage))' }}>
-              Faster access. Feels like a real app.
+              {t('addToHomeBanner.tagline')}
             </p>
           )}
           {!iosHint && deferred && (
@@ -202,14 +204,14 @@ export function AddToHomeBanner() {
               className="mt-2 text-xs font-medium underline tap-press"
               style={{ color: 'hsl(var(--sage))' }}
             >
-              Add to Home Screen
+              {t('addToHomeBanner.addToHomeScreen')}
             </button>
           )}
         </div>
         <button
           type="button"
           onClick={dismiss}
-          aria-label="Dismiss"
+          aria-label={t('addToHomeBanner.dismiss')}
           className="shrink-0 -mr-1 w-7 h-7 rounded-full flex items-center justify-center hover:bg-black/5 tap-press"
           style={{ color: 'hsl(var(--ink-soft))' }}
         >

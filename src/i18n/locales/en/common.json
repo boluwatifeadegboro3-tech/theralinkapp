@@ -565,5 +565,103 @@
     "goToTheralink": "Go to Theralink",
     "errorTitle": "Invalid link",
     "errorBody": "This unsubscribe link is invalid or has expired. Please contact us at info@theralinkapp.me if you need help."
+  },
+  "feelingPathways": {
+    "heading": "I'm Feeling...",
+    "subheading": "Not sure where to start? Pick what matches how you feel right now.",
+    "thenExplore": "Then explore: {{action}}",
+    "anxious": {
+      "feeling": "Anxious or worried",
+      "primaryAction": "5-4-3-2-1 Grounding",
+      "secondaryAction": "Anxiety Reset track"
+    },
+    "overwhelmed": {
+      "feeling": "Overwhelmed or stressed",
+      "primaryAction": "Breathing exercise",
+      "secondaryAction": "Burnout Recovery track"
+    },
+    "sad": {
+      "feeling": "Sad or low",
+      "primaryAction": "Chat with Thera",
+      "secondaryAction": "Mood & Depression track"
+    },
+    "lonely": {
+      "feeling": "Lonely or disconnected",
+      "primaryAction": "Join a Peer Circle",
+      "secondaryAction": "Connection track"
+    },
+    "stuck": {
+      "feeling": "Stuck or overthinking",
+      "primaryAction": "Thought Reset",
+      "secondaryAction": "Cognitive skills"
+    },
+    "crisis": {
+      "feeling": "In crisis",
+      "primaryAction": "Emergency Calm tools",
+      "secondaryAction": "Get Help resources"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "Invite link or code",
+    "helper": "Your therapist can share an invite link or short code from inside their Theralink account.",
+    "skipForNow": "Skip for now",
+    "placeholder": "Paste the link or 8-character code",
+    "connect": "Connect",
+    "connected": "Connected",
+    "connectedTo": "You are now connected with {{name}}.",
+    "defaultTherapistName": "your therapist",
+    "tryAgain": "Try again",
+    "reasons": {
+      "expired": "That invitation has expired. Ask your therapist to send a new one.",
+      "email_mismatch": "That invite was sent to a different email address. Ask your therapist to resend it to this one.",
+      "accepted": "That invitation has already been used. If you are not connected yet, ask for a new one.",
+      "declined": "That invitation was declined. Ask your therapist to send a new one.",
+      "cancelled": "That invitation was withdrawn. Ask your therapist to send a new one.",
+      "revoked": "That invitation was withdrawn. Ask your therapist to send a new one.",
+      "inviter_not_verified_therapist": "That therapist is still being reviewed. You can connect once their account is approved.",
+      "unauthenticated": "Please sign in again, then add the code.",
+      "empty": "Add the code or link first."
+    },
+    "fallbackError": "That code didn't match. Check it, or ask your therapist to resend it. You can also add it later in Settings."
+  },
+  "lifeExperiencesSheet": {
+    "title": "What you're carrying",
+    "pickAnything": "Pick anything that feels true. You can change this any time.",
+    "selectedCount": "{{count}} selected",
+    "clearAll": "Clear all",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "save": "Save",
+    "saveErrorTitle": "Couldn't save",
+    "savedTitle": "Saved",
+    "savedDescription": "Refreshing today's focus to match what you're carrying."
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "Add Theralink to your home screen",
+    "title": "Add Theralink to your home screen",
+    "iosHintBefore": "Tap",
+    "iosHintAfter": "then “Add to Home Screen” for the full experience.",
+    "tagline": "Faster access. Feels like a real app.",
+    "addToHomeScreen": "Add to Home Screen",
+    "dismiss": "Dismiss"
+  },
+  "errorUi": {
+    "fallback": {
+      "goToDashboard": "Go to Dashboard",
+      "goToHome": "Go to Home",
+      "title": "Something went wrong",
+      "body": "We're sorry, but something unexpected happened. Try this page again or go back home.",
+      "tryAgain": "Try Again"
+    },
+    "pageBoundary": {
+      "body": "This section couldn't load.",
+      "retry": "Retry"
+    },
+    "offlineIndicator": {
+      "offline": "You're offline. Some features may be limited.",
+      "pendingSync_one": "{{count}} check in waiting to sync",
+      "pendingSync_other": "{{count}} check ins waiting to sync",
+      "syncNow": "Sync now"
+    }
   }
 }
