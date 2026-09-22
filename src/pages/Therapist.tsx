@@ -149,7 +149,7 @@ export default function Therapist() {
       newParams.delete('chat');
       navigate(`/therapist${newParams.toString() ? `?${newParams.toString()}` : ''}`, { replace: true });
     }
-  }, [searchParams, clients, navigate]);
+  }, [searchParams, clients, navigate, t]);
 
   useEffect(() => {
     const tabParam = searchParams.get('tab');
@@ -187,7 +187,7 @@ export default function Therapist() {
       toast({ title: t('subscription.cancelledTitle'), description: t('subscription.cancelledDesc'), variant: 'destructive' });
       navigate('/therapist', { replace: true });
     }
-  }, [searchParams, toast, navigate, checkSubscription]);
+  }, [searchParams, toast, navigate, checkSubscription, t]);
 
   // Auth + approval + onboarding gating is handled by TherapistRouteGate
   // (the route wrapper). Duplicating it here caused a second navigation

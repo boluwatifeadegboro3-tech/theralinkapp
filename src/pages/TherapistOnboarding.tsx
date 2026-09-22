@@ -254,7 +254,7 @@ export default function TherapistOnboarding() {
     if (p.faith_based != null) setFaithBased(p.faith_based);
     if (p.cultural_expertise) setCulturalExpertise(Array.isArray(p.cultural_expertise) ? p.cultural_expertise.join('\n') : String(p.cultural_expertise));
     setHydrated(true);
-  }, [profile, hydrated]);
+  }, [profile, hydrated, CHALLENGES]);
 
   // Prefill practice profile from step 1 answers when reaching step 3.
   useEffect(() => {
