@@ -990,7 +990,7 @@
     "connectionLabel": "Verbindung",
     "sessionLabel": "Sitzung",
     "requestSuffix": "Anfrage",
-    "timesProposed": "{{count}} Mal vorgeschlagen",
+    "timesProposed": "{{count}} Mal{{plural}} vorgeschlagen",
     "viewRequest": "Anfrage ansehen",
     "accept": "Annehmen",
     "decline": "Ablehnen",
