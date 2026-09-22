@@ -28,29 +28,6 @@ vi.mock("@/hooks/use-toast", () => ({
   }),
 }));
 
-// Mock translations
-vi.mock("react-i18next", () => ({
-  useTranslation: () => ({
-    t: (key: string) => {
-      const translations: Record<string, string> = {
-        "login.title": "Welcome Back",
-        "login.subtitle": "Sign in to your account",
-        "login.email": "Email",
-        "login.password": "Password",
-        "login.submit": "Sign In",
-        "login.signupLink": "Sign up",
-        "login.rememberMe": "Remember me",
-        "login.emailPlaceholder": "you@example.com",
-        "login.passwordPlaceholder": "••••••••",
-        "signup.title": "Create Account",
-        "signup.submit": "Create Account",
-      };
-      return translations[key] || key;
-    },
-    i18n: { changeLanguage: vi.fn() },
-  }),
-}));
-
 import Auth from "@/pages/Auth";
 
 describe("Auth Page", () => {
@@ -97,7 +74,7 @@ describe("Auth Page", () => {
 
     render(<Auth />, { initialEntries: ["/auth"] });
 
-    fireEvent.change(screen.getByPlaceholderText("you@example.com"), { target: { value: "test@example.com" } });
+    fireEvent.change(screen.getByPlaceholderText("Enter your email"), { target: { value: "test@example.com" } });
     fireEvent.change(screen.getByLabelText("Password"), { target: { value: "password123" } });
     fireEvent.click(screen.getByRole("button", { name: "Sign In" }));
 

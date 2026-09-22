@@ -904,7 +904,24 @@
       "transcribing": "transcribing…",
       "recordingCaption": "recording… tap the square when you are done"
     },
-    "continueButton": "Continue"
+    "continueButton": "Continue",
+    "gate": {
+      "eyebrow": "Before we begin",
+      "heading": "What would you like Thera to understand about you right now?",
+      "subtitle": "Choose the areas you are working on, or start with what is on your mind today.",
+      "chooseFocusAreas": "Choose focus areas",
+      "writeWhatsOnMind": "Write what is on my mind"
+    },
+    "closing": {
+      "eyebrow": "I hear you",
+      "defaultSummary": "Thank you for staying with that. I've got what you shared, and I'm keeping all of it.",
+      "feltMostlyAbout": "This felt mostly about",
+      "notSureWhichArea": "Not sure which area this belongs to.",
+      "change": "Change",
+      "chooseOne": "Choose one",
+      "noneOfThese": "None of these",
+      "twoQuickOnesLeft": "Two quick ones left, then I'll suggest what might help right now."
+    }
   },
   "progress": {
     "header": "Your Wellbeing",
