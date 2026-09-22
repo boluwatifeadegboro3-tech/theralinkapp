@@ -64,5 +64,79 @@
     "referrals": "आपके रेफरल",
     "pending": "विचाराधीन",
     "converted": "परिवर्तित"
+  },
+  "featureLimitOverlay": {
+    "annual": "वार्षिक",
+    "dailyLimitReached": "दैनिक सीमा पूरी हो गई",
+    "features": {
+      "aiChat": {
+        "benefit": "अपने AI साथी के साथ असीमित बातचीत",
+        "title": "AI चेक-इन"
+      },
+      "calmNow": {
+        "benefit": "असीमित व्यक्तिगत शांतिदायक तकनीकें",
+        "title": "अभी शांत हों"
+      },
+      "spiral": {
+        "benefit": "जब आपको सबसे ज़्यादा ज़रूरत हो, असीमित संकट सहायता",
+        "title": "स्पाइरल रोकथाम"
+      }
+    },
+    "maybeLater": "शायद बाद में",
+    "monthly": "मासिक",
+    "perYear": "/वर्ष",
+    "resetsIn_one": "{{count}} घंटे में रीसेट होगा",
+    "resetsIn_other": "{{count}} घंटों में रीसेट होगा",
+    "upgradeToPremium": "प्रीमियम में अपग्रेड करें",
+    "usedAllowance": "आप अपनी दैनिक {{feature}} सीमा का उपयोग कर चुके हैं।"
+  },
+  "page": {
+    "backToDashboard": "डैशबोर्ड पर वापस जाएं",
+    "heading": "सदस्यता",
+    "meta": {
+      "description": "अपनी Theralink सदस्यता प्रबंधित करें।",
+      "title": "सदस्यता | Theralink"
+    }
+  },
+  "subscriptionCard": {
+    "annual": "वार्षिक",
+    "checkoutErrorDesc": "चेकआउट शुरू करने में विफल। कृपया फिर से प्रयास करें।",
+    "checkoutErrorTitle": "त्रुटि",
+    "manageErrorDesc": "सदस्यता प्रबंधन खोलने में विफल।",
+    "manageSubscription": "सदस्यता प्रबंधित करें",
+    "monthly": "मासिक",
+    "perMonth": "/माह",
+    "perYear": "/वर्ष",
+    "premium": "प्रीमियम",
+    "premiumActive": "प्रीमियम सक्रिय",
+    "renewsOn": "{{date}} को नवीनीकृत होगी",
+    "subscribeAnnually": "वार्षिक सदस्यता लें",
+    "subscribeMonthly": "मासिक सदस्यता लें",
+    "unlimitedAiChat": "असीमित AI चैट और भी बहुत कुछ",
+    "upgrade": "अपग्रेड करें",
+    "upgradeToPremium": "प्रीमियम में अपग्रेड करें"
+  },
+  "subscriptionSuccessModal": {
+    "continueToDashboard": "डैशबोर्ड पर जारी रखें",
+    "features": {
+      "contextAware": "संदर्भ-जागरूक व्यक्तिगत प्रतिक्रियाएं",
+      "nightMode": "रात्रि मोड",
+      "priorityAccess": "नई सुविधाओं तक प्राथमिकता पहुंच",
+      "unlimitedCoaching": "मेमोरी के साथ असीमित AI कोचिंग",
+      "unlimitedSpiralCalmNow": "असीमित स्पाइरल रोकथाम और अभी शांत हों"
+    },
+    "receiptNotice": "Stripe की ओर से आपके ईमेल पर एक रसीद भेज दी गई है।",
+    "thankYou": "सदस्यता लेने के लिए धन्यवाद! अब आपके पास सभी प्रीमियम सुविधाओं तक पहुंच है।",
+    "tryAiCoaching": "अभी AI कोचिंग आज़माएं",
+    "unlockedFeatures": "आपकी अनलॉक की गई सुविधाएं:",
+    "welcomeTitle": "प्रीमियम में आपका स्वागत है! 🎉"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "दैनिक सीमा पूरी हो गई",
+    "messagesLeft_one": "आज {{count}} संदेश शेष है",
+    "messagesLeft_other": "आज {{count}} संदेश शेष हैं",
+    "upgrade": "अपग्रेड करें",
+    "upgradeToPremium": "प्रीमियम में अपग्रेड करें",
+    "usedAllMessages": "आपने आज के सभी {{limit}} मुफ़्त AI संदेशों का उपयोग कर लिया है। असीमित बातचीत के लिए प्रीमियम में अपग्रेड करें।"
   }
 }

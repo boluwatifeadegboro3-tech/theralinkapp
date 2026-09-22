@@ -40,5 +40,8 @@
     "cancelSessionDescription": "क्या आप वाकई इस वीडियो सत्र को रद्द करना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।",
     "keepSession": "सत्र रखें",
     "cancelSession": "सत्र रद्द करें"
+  },
+  "typingIndicator": {
+    "avatarAlt": "थेरा सहायक"
   }
 }
