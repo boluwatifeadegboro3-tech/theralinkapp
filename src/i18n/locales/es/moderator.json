@@ -61,5 +61,80 @@
     "inappropriateContent": "Contenido Inapropiado",
     "privacyViolation": "Violación de Privacidad",
     "other": "Otro"
+  },
+  "moderatorPage": {
+    "heading": "Consola de Moderación",
+    "description": "Gestiona círculos, revisa alertas y mantén segura a la comunidad.",
+    "flagsFull": "Alertas de Riesgo",
+    "flagsShort": "Alertas",
+    "circles": "Círculos",
+    "strikes": "Amonestaciones",
+    "logs": "Registros",
+    "couldNotLoad": "No se pudo cargar {{what}}",
+    "tryAgain": "Por favor inténtalo de nuevo.",
+    "flagResolved": "Alerta resuelta",
+    "flagResolvedDescription": "La alerta de riesgo ha sido marcada como resuelta.",
+    "genericError": "Error",
+    "failedToResolveFlag": "No se pudo resolver la alerta.",
+    "strikeAdded": "Amonestación añadida",
+    "strikeCount": "El usuario ahora tiene {{count}} amonestación(es).",
+    "failedToAddStrike": "No se pudo añadir la amonestación.",
+    "alreadyObserving": "Ya estás observando",
+    "alreadyObservingDescription": "Ya eres observador/a en este círculo.",
+    "joinedAsObserver": "Te uniste como observador/a",
+    "joinedAsObserverDescription": "Ahora puedes acceder al enlace de reunión de este círculo.",
+    "failedToJoinObserver": "No se pudo unir como observador/a.",
+    "leftCircle": "Saliste del círculo",
+    "leftCircleDescription": "Ya no estás observando este círculo.",
+    "failedToLeaveCircle": "No se pudo salir del círculo.",
+    "noMeetingLink": "Sin enlace de reunión",
+    "noMeetingLinkDescription": "El enlace de reunión no está disponible para este círculo.",
+    "riskFlagsLoadLabel": "alertas de riesgo",
+    "moderationLogsLoadLabel": "registros de moderación",
+    "circlesLoadLabel": "círculos"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Moderador/a",
+    "roleShort": "Mod",
+    "dashboard": "Panel"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Alertas de Riesgo Activas",
+    "activeCircles": "Círculos Activos",
+    "recentLogs": "Registros Recientes",
+    "usersWithStrikes": "Usuarios con Amonestaciones"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Aún no hay registros de moderación."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "No hay círculos disponibles."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "No hay alertas de riesgo activas. ¡Buen trabajo!"
+  },
+  "observableCircleCard": {
+    "observing": "Observando",
+    "members": "{{count}}/10",
+    "joinMeeting": "Unirse a la Reunión",
+    "leaving": "Saliendo...",
+    "leave": "Salir",
+    "joining": "Uniéndose...",
+    "observe": "Observar"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Usuario",
+    "strikeCount_one": "{{count}} amonestación",
+    "strikeCount_other": "{{count}} amonestaciones",
+    "addStrike": "Añadir Amonestación",
+    "confirmTitle": "Añadir Amonestación",
+    "confirmDescription": "¿Estás seguro/a de que quieres añadir una amonestación a {{name}}? Actualmente tiene {{count}} amonestación(es).",
+    "defaultUserLower": "este usuario",
+    "cancel": "Cancelar",
+    "adding": "Añadiendo..."
+  },
+  "strikesTab": {
+    "noStrikes": "No hay usuarios con amonestaciones."
   }
 }
