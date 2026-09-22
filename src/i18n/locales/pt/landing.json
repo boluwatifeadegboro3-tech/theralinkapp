@@ -5,7 +5,10 @@
     "subheadline": "Reduza a administração, gerencie sua carga de pacientes, apoie clientes entre as sessões e faça sua clínica crescer. tudo em uma única plataforma.",
     "cta": "Comece a usar Theralink",
     "loginCta": "Entrar",
-    "trustLine": "Construído com feedback de terapeutas."
+    "trustLine": "Construído com feedback de terapeutas.",
+    "osTagline": "O sistema operacional para a saúde mental moderna",
+    "toggleTherapist": "Sou terapeuta",
+    "toggleClient": "Sou cliente"
   },
   "problem": {
     "title": "A terapia não para quando a sessão termina.",
@@ -75,7 +78,9 @@
     ]
   },
   "socialProof": {
-    "title": "Feedback inicial de terapeutas"
+    "title": "Feedback inicial de terapeutas",
+    "counter": "Junte-se a mais de {{count}} terapeutas explorando o Theralink",
+    "quotesHeading": "O que os primeiros usuários estão dizendo"
   },
   "finalCta": {
     "title": "Torne a terapia mais eficaz entre as sessões.",
@@ -88,5 +93,122 @@
     "title": "Por que construí o Theralink",
     "text": "Construí o Theralink depois de ver o quanto do trabalho terapêutico acontece fora da sala de terapia. Meu objetivo é simples: ajudar os terapeutas a apoiar os clientes entre as sessões sem aumentar a carga de trabalho.",
     "attribution": "Sam Tife, Fundador"
+  },
+  "heroCards": {
+    "therapist": {
+      "todayEyebrow": "Hoje · 4 sessões",
+      "row1Name": "Amara O.",
+      "row1Time": "14:00",
+      "row2Name": "James K.",
+      "row2Time": "15:30",
+      "row3Name": "Priya S.",
+      "row3Time": "17:00",
+      "prepEyebrow": "Preparação de sessão · Amara O.",
+      "checkinsLabel": "check-ins desde a última sessão",
+      "reflectionsLine": "Reflexões registradas · 3 registros de humor",
+      "flag": "Alto estresse sinalizado na terça-feira"
+    },
+    "client": {
+      "heading": "Como você está se sentindo agora?",
+      "tag1": "ansioso",
+      "tag2": "cansado",
+      "tag3": "esperançoso",
+      "note": "Salvo de forma privada. Seu terapeuta vê isso antes da sua próxima sessão."
+    }
+  },
+  "emailCapture": {
+    "placeholder": "Seu endereço de e-mail",
+    "button": "Obter acesso antecipado",
+    "success": "Você está na lista. entraremos em contato em breve.",
+    "duplicate": "Você já está na lista. obrigado!",
+    "error": "Algo deu errado. Tente novamente."
+  },
+  "faq": {
+    "heading": "Perguntas frequentes",
+    "subheading": "Tudo o que os terapeutas perguntam antes de começar.",
+    "q1": {
+      "question": "O Theralink está em conformidade com o GDPR e a UK-DPA?",
+      "answer": "Os dados dos clientes são protegidos com criptografia em trânsito e em repouso, e controles de acesso limitam quem pode vê-los. Leia nossa <privacy>política de privacidade</privacy> completa para detalhes sobre localização e retenção de dados."
+    },
+    "q2": {
+      "question": "O Theralink está alinhado com a HIPAA?",
+      "answer": "O Theralink é projetado seguindo padrões alinhados à HIPAA (criptografia, controles de acesso, registro de auditoria). Atualmente não assinamos Acordos de Associado Comercial, portanto entidades cobertas dos EUA devem avaliar suas próprias necessidades de conformidade antes do uso clínico."
+    },
+    "q3": {
+      "question": "Como convido meus clientes?",
+      "answer": "No seu console de terapeuta, você envia um convite pessoal por e-mail. Seu cliente se cadastra em menos de um minuto e entra na sua lista de atendimento. totalmente gratuito para eles."
+    },
+    "q4": {
+      "question": "É realmente gratuito para meus clientes?",
+      "answer": "Sim. O Theralink usa um modelo em que o terapeuta paga. seus clientes nunca pagam nada. Veja os <pricing>preços para terapeutas</pricing>."
+    },
+    "q5": {
+      "question": "O que acontece com os dados do cliente se eu cancelar?",
+      "answer": "Seus clientes mantêm sua conta pessoal e seu histórico. Você perde o acesso ao painel do terapeuta. A retenção de dados segue nosso DPA. os clientes podem exportar ou excluir seus dados a qualquer momento."
+    },
+    "q6": {
+      "question": "O Theralink é um serviço de crise?",
+      "answer": "Não. O Theralink apoia os clientes entre as sessões, mas não substitui a terapia ou o atendimento de emergência. Se você ou um cliente estiver em crise, use os <help>recursos de emergência locais</help>."
+    }
+  },
+  "footer": {
+    "tagline": "O sistema operacional para a saúde mental moderna."
+  },
+  "clientHero": {
+    "headlineA": "Você não precisa",
+    "headlineEm": "esperar",
+    "headlineB": "até a próxima semana",
+    "sub": "O Theralink é um espaço acolhedor para fazer check-in, refletir e se sentir apoiado entre as sessões. tendo ou não um terapeuta no momento.",
+    "cta": "Comece agora →"
+  },
+  "whatItIs": {
+    "eyebrow": "O que é o Theralink",
+    "headline": "Um espaço tranquilo entre as sessões.",
+    "body1": "O Theralink é um espaço pequeno e calmo para você fazer check-in consigo mesmo. quando algo pesa, quando você percebe uma mudança, ou simplesmente quando precisa de um momento para se centrar.",
+    "body2": "Não é um serviço de crise, nem substitui a terapia. É o intervalo entre as sessões. a noite de quinta-feira, o fim de semana longo, o vão antes da sua próxima consulta.",
+    "body3": "Funciona tendo ou não um terapeuta no Theralink. Se você tem, o que você escreve pode dar a ele um contexto gentil. Se não tem, é simplesmente seu. um lugar privado para colocar as coisas para fora."
+  },
+  "howItWorksClient": {
+    "eyebrow": "Como funciona",
+    "headline": "Pequenos passos, nos dias em que você precisa deles.",
+    "steps": {
+      "1": {
+        "title": "Registrar",
+        "body": "Sempre que ficar barulhento demais, dois minutos, um toque, e sai da sua cabeça em vez de ficar preso lá. Não é preciso escrever nada."
+      },
+      "2": {
+        "title": "Cuidar",
+        "body": "O Theralink transforma o que você acabou de nomear em alguns pequenos passos, do tamanho certo para o dia que você está tendo de verdade, não o que você tinha planejado."
+      },
+      "3": {
+        "title": "Evoluir",
+        "body": "Padrões que você não conseguia ver de dentro de um único dia. Progresso e, finalmente, palavras para ele. Seu, para guardar, seu, para compartilhar só se você quiser."
+      },
+      "4": {
+        "title": "Sentir-se melhor",
+        "body": "Não da noite para o dia, e nem todos os dias. Mas aos poucos, o que você carrega fica mais fácil de segurar, em alguns dias, bem mais leve."
+      }
+    }
+  },
+  "privacy": {
+    "eyebrow": "Privado por design",
+    "headlineA": "O que você escreve",
+    "headlineB": "continua seu.",
+    "items": {
+      "1": "Protegido com criptografia e controles de acesso.",
+      "2": "Privado por padrão. Você escolhe o que compartilhar com um terapeuta conectado.",
+      "3": "Gerencie, exporte e exclua suas informações nas Configurações. Veja nossa Política de Privacidade para detalhes de retenção."
+    }
+  },
+  "quoteBandClient": {
+    "text": "“Um lugar para colocar as coisas para fora. mesmo quando ainda não há ninguém para ouvir.”",
+    "attr": "O que os clientes nos contam"
+  },
+  "finalCtaClient": {
+    "headlineA": "Você não precisa",
+    "headlineB": "carregar tudo sozinho.",
+    "sub": "Comece seu espaço privado. leva menos de dois minutos.",
+    "cta": "Comece agora →",
+    "trustLine": "Gratuito para clientes · Sem cartão de crédito · Sediado no Reino Unido"
   }
 }

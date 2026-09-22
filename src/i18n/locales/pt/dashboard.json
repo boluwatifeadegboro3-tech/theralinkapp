@@ -864,7 +864,13 @@
       "tryScreenshot": "Tente tirar uma captura de tela.",
       "preparing": "Preparando…",
       "shareMonth": "Compartilhar este mês",
-      "downloadImage": "Baixar como imagem"
+      "downloadImage": "Baixar como imagem",
+      "subtitle": "Seu, para olhar para trás — nada aqui sai do app a menos que você escolha compartilhar.",
+      "wellbeingScore": "Sua pontuação de bem-estar",
+      "scoreInfo": "Com base no seu humor, sono, energia e estresse registrados este mês, calculados na média e em uma escala até 100.",
+      "steadierDays": "Dias mais estáveis",
+      "harderDays": "Dias mais difíceis",
+      "searchCta": "Pesquisar theralinkapp.me"
     },
     "weeklyFeedback": {
       "thanks": "Obrigado — isso nos ajuda a melhorar o Theralink.",

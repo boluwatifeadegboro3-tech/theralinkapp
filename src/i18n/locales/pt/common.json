@@ -262,5 +262,22 @@
     "statusCompleted": "Completed",
     "statusInProgress": "In Progress",
     "statusPending": "Pending"
+  },
+  "footer": {
+    "brandTagline": "Apoio entre as sessões",
+    "colClients": "Para Clientes",
+    "colTherapists": "Para Terapeutas",
+    "colLegal": "Legal",
+    "linkHowItWorks": "Como funciona",
+    "linkPrivacy": "Privacidade",
+    "linkGetStarted": "Comece agora",
+    "linkTherapistPage": "Página do terapeuta",
+    "linkEarlyAccess": "Acesso antecipado",
+    "linkPrivacyPolicy": "Política de Privacidade",
+    "linkTerms": "Termos de Uso",
+    "linkGdpr": "Declaração de GDPR",
+    "builtFor": "Feito para terapeutas e seus clientes · Reino Unido",
+    "badgeGdpr": "GDPR",
+    "badgeUk": "UK"
   }
 }

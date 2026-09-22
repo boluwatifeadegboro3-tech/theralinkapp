@@ -412,5 +412,36 @@
     "pending": "Revisão Pendente",
     "notVerified": "Não Verificado",
     "submitCredentials": "Submeter Credenciais"
+  },
+  "dashboard": {
+    "greeting": {
+      "morning": "Bom dia",
+      "afternoon": "Boa tarde",
+      "evening": "Boa noite"
+    },
+    "sessionToday": "sessão hoje",
+    "sessionsToday": "sessões hoje",
+    "alertsPill": "alertas",
+    "newClient": "Novo Cliente",
+    "allClients": "Todos os Clientes",
+    "noMatchingClients": "Nenhum cliente corresponde a este filtro.",
+    "filters": {
+      "all": "Todos",
+      "alerts": "Alertas",
+      "today": "Hoje"
+    },
+    "stats": {
+      "activeClients": "Clientes Ativos",
+      "allEngaged": "todos engajados",
+      "sessionsThisWeek": "Sessões Esta Semana",
+      "todayRemaining": "hoje",
+      "checkInsToday": "Check-ins Hoje",
+      "acrossAllClients": "em todos os clientes",
+      "avgClientMood": "Humor Médio dos Clientes",
+      "noMoodYet": "Ainda sem dados",
+      "last7Days": "Últimos 7 dias",
+      "stableVsPrior": "Estável em relação à semana anterior",
+      "vsPrevWeek": "vs semana anterior"
+    }
   }
 }
