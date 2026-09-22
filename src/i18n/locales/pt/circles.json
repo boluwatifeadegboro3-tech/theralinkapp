@@ -65,5 +65,86 @@
     "thursday": "Quinta-feira",
     "friday": "Sexta-feira",
     "saturday": "Sábado"
+  },
+  "circlesPage": {
+    "title": "Círculos de Apoio entre Pares",
+    "subtitle": "Sessões de apoio em grupo moderadas. Sem mensagens privadas. Limites seguros.",
+    "pagePurpose": "Explore experiências parecidas com a sua em pequenos grupos de apoio moderados.",
+    "explainer": "Os círculos são sessões de grupo ao vivo, conduzidas por um moderador. Um moderador treinado inicia e conduz cada encontro. Você verá o link de acesso assim que se tornar membro.",
+    "riskFlagNotice": "O acesso aos círculos está temporariamente limitado. Visite a <link>página Obter Ajuda</link>.",
+    "couldNotLoadCircles": "Não conseguimos carregar os círculos agora. Pode ter havido um problema na sua conexão ou do nosso lado.",
+    "tryAgain": "Tentar novamente",
+    "allSessionsFull": "Todas as sessões cheias",
+    "allCirclesFullNotice": "Todos os círculos deste tópico estão cheios no momento. Entre na lista de espera para ser avisado quando uma vaga abrir ou um novo círculo for criado.",
+    "anotherCircle": "outro círculo",
+    "premiumGate": {
+      "title": "Círculos de Apoio são um Recurso Premium",
+      "description": "Conecte-se com outras pessoas em jornadas parecidas em sessões de grupo moderadas e seguras.",
+      "features": [
+        "11 grupos de apoio por tópico",
+        "Sessões semanais ao vivo",
+        "Moderação profissional",
+        "Pautas estruturadas"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Não foi possível carregar os círculos",
+      "couldNotLoadDesc": "Puxe para atualizar ou tente novamente mais tarde.",
+      "errorTitle": "Erro",
+      "somethingWentWrong": "Algo deu errado.",
+      "onWaitlistTitle": "Você está na lista de espera",
+      "onWaitlistDesc": "Vamos avisá-lo quando uma vaga abrir ou outra sessão for agendada.",
+      "alreadyInCircleTitle": "Já está em um círculo",
+      "alreadyInCircleDesc": "Você é membro de {{circle}}. Saia dele primeiro para entrar em outro.",
+      "oneCircleAtATime": "Você só pode estar ativo em um círculo por vez. Saia do seu círculo atual primeiro.",
+      "alreadyMemberTitle": "Já é membro",
+      "alreadyMemberDesc": "Você já é um membro ativo deste círculo.",
+      "joinedCircleTitle": "Você entrou no círculo",
+      "joinedCircleDesc": "Bem-vindo ao círculo! Confira a programação das próximas sessões.",
+      "leftCircleTitle": "Você saiu do círculo",
+      "leftCircleDesc": "Você saiu do círculo.",
+      "welcomeToCircleTitle": "Bem-vindo ao círculo!",
+      "welcomeToCircleDesc": "Agora você é um membro ativo. Confira a programação das próximas sessões.",
+      "inviteDeclinedTitle": "Convite recusado",
+      "inviteDeclinedDesc": "Você foi removido da lista de espera.",
+      "reportSubmittedTitle": "Denúncia enviada",
+      "reportSubmittedDesc": "Obrigado por ajudar a manter nossa comunidade segura."
+    }
+  },
+  "communityRulesCard": {
+    "title": "Regras da Comunidade",
+    "rules": [
+      "Sem instruções de automutilação ou descrições gráficas.",
+      "Sem diagnósticos ou aconselhamento médico.",
+      "Seja respeitoso: sem assédio, ameaças, ódio ou coerção.",
+      "Sem solicitações, spam ou recrutamento fora da plataforma.",
+      "Siga as pautas da sessão e os limites de tempo.",
+      "Respeite a privacidade. não compartilhe detalhes pessoais."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Pauta da Sessão: {{title}}",
+    "objective": "Objetivo",
+    "sessionSteps": "Etapas da Sessão",
+    "guidedExercise": "Exercício Guiado"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "Uma vaga abriu!",
+    "spotAvailableFor": "{{circleTitle}} tem uma vaga disponível para você.",
+    "defaultCircleName": "Um círculo",
+    "acceptJoin": "Aceitar e Entrar",
+    "decline": "Recusar",
+    "expired": "Expirado",
+    "remainingHoursMinutes": "{{hours}}h {{minutes}}min restantes",
+    "remainingMinutes": "{{minutes}}min restantes"
+  },
+  "myCirclesSection": {
+    "heading": "Meu Círculo",
+    "activeMember": "Membro Ativo",
+    "scheduleTBC": "Programação a definir",
+    "dayPlural": "{{day}}s",
+    "joinSession": "Entrar na Sessão",
+    "noLinkYet": "Ainda sem link",
+    "leave": "Sair"
   }
 }

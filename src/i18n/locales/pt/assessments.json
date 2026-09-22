@@ -50,5 +50,78 @@
   "disclaimer": {
     "title": "Aviso Importante",
     "text": "Estas avaliações são apenas para fins de rastreio e não constituem um diagnóstico médico. Consulte um profissional de saúde para uma avaliação adequada."
+  },
+  "history": {
+    "cardTitle": "Histórico de Avaliações",
+    "countLabel": "{{count}} avaliações de {{name}}",
+    "noneYet": "Ainda sem avaliações de {{name}}",
+    "takeFirst": "Fazer a Primeira Avaliação",
+    "scoreLabel": "Pontuação: {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "Nas últimas 2 semanas, durante quanto tempo...",
+    "introDass21": "Na última semana, avalie o quanto cada afirmação se aplicou a si:",
+    "introCore10": "Na última semana, o quão verdadeiro foi o seguinte para si?",
+    "introDefault": "Nas últimas 2 semanas, com que frequência foi incomodado(a) por:",
+    "importantQuestion": "Pergunta Importante",
+    "selfHarmNotice": "Se tem pensamentos de autolesão, procure apoio. Pode falar com um conselheiro de crise ligando ou enviando uma mensagem de texto para o 988 (EUA) ou contactando os serviços de emergência locais.",
+    "point_one": "{{count}} ponto",
+    "point_other": "{{count}} pontos",
+    "submitting": "A enviar...",
+    "completeAssessment": "Concluir Avaliação",
+    "saveErrorTitle": "Não foi possível guardar as suas respostas",
+    "saveErrorDescription": "Algo correu mal ao guardar esta avaliação. Tente novamente."
+  },
+  "trend": {
+    "trendTitle": "Tendência de {{name}}",
+    "needMoreData": "Complete pelo menos 2 avaliações para ver a sua tendência",
+    "notEnoughData": "Dados insuficientes para mostrar a tendência",
+    "scoresOverTime": "As suas pontuações de {{name}} ao longo do tempo",
+    "pointsChange": "{{arrow}} {{amount}} pontos",
+    "scoreTooltip": "Pontuação: {{score}} / {{max}}",
+    "zoneMinimal": "Mínimo",
+    "zoneMild": "Leve",
+    "zoneModerate": "Moderado",
+    "zoneModSevere": "Mod. Grave",
+    "zoneSevere": "Grave",
+    "zoneLow": "Baixo",
+    "zoneGood": "Bom"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Histórico de Avaliações",
+    "assessmentMetaTitle": "Avaliação de {{name}}",
+    "metaDescription": "Acompanhe a sua saúde mental com instrumentos clínicos de rastreio validados",
+    "intro": "Instrumentos de rastreio baseados em evidência. Os resultados são privados e só são partilhados com o terapeuta a quem está associado(a).",
+    "lastScore": "Última pontuação:",
+    "viewAllHistory": "Ver todo o histórico",
+    "viewAllHistoryDesc": "Reveja avaliações anteriores e acompanhe o seu progresso ao longo do tempo",
+    "viewHistory": "Ver Histórico",
+    "takesAbout": "Esta avaliação demora cerca de {{minutes}} minutos.",
+    "questionsCount": "{{count}} perguntas",
+    "scoredRange": "cada uma pontuada de 0–{{max}}, máximo {{maxScore}}.",
+    "higherScoresBetter": "Pontuações mais altas indicam maior bem-estar.",
+    "threeSubscales": "Três subescalas: Depressão, Ansiedade e Stress.",
+    "core10Range": "Uma pontuação média ≤1,0 está dentro do intervalo saudável.",
+    "privacyNote": "As suas respostas são privadas e só são visíveis para si e para qualquer terapeuta a quem esteja associado(a).",
+    "previousResult": "Resultado anterior",
+    "cancel": "Cancelar",
+    "badges": {
+      "depression": "Depressão",
+      "anxiety": "Ansiedade",
+      "wellbeing": "Bem-estar",
+      "dass21": "Depressão · Ansiedade · Stress",
+      "core10": "Sofrimento psicológico",
+      "ors": "Resultado da sessão",
+      "srs": "Aliança terapêutica"
+    },
+    "descriptions": {
+      "phq9": "Patient Health Questionnaire-9. Rastreio de depressão padrão-ouro",
+      "gad7": "Generalized Anxiety Disorder-7. Medida validada de gravidade da ansiedade",
+      "who5": "Índice de Bem-Estar da OMS. Bem-estar psicológico positivo",
+      "dass21": "DASS-21. Três subescalas validadas numa avaliação abrangente",
+      "core10": "CORE-10. Medida de sofrimento alinhada com a BACP, amplamente usada na terapia no Reino Unido",
+      "ors": "ORS. Medida rápida de 4 itens para avaliar o resultado no início de cada sessão",
+      "srs": "SRS. Medida rápida de 4 itens sobre a aliança terapêutica para o final de cada sessão"
+    }
   }
 }

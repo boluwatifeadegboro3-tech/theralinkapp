@@ -41,5 +41,48 @@
     "yes": "Sim",
     "no": "Não",
     "thankYou": "Obrigado(a) pelo seu feedback"
+  },
+  "officialPage": {
+    "pageTitle": "Theralink Oficial | Verifique nosso domínio e contatos",
+    "pageDescription": "Como confirmar que você está usando o site oficial do Theralink e entrando em contato com um endereço real do Theralink.",
+    "trustCentre": "← Central de Confiança",
+    "heading": "Theralink Oficial",
+    "intro": "O Theralink é um produto de bem-estar mental para os intervalos entre sessões. As pessoas podem usá-lo por conta própria para fazer check-in, refletir e perceber padrões, e podem optar por compartilhar informações selecionadas com um terapeuta quando houver uma conexão.",
+    "officialDomainTitle": "Domínio oficial",
+    "officialDomainBody": "Nosso único site oficial é <1>{{domain}}</1> (incluindo <3>www.{{domain}}</3>). Confira a barra de endereço antes de fazer login ou compartilhar qualquer coisa pessoal.",
+    "confirmedEmailsTitle": "Endereços de e-mail confirmados",
+    "notFromUs": "Qualquer e-mail que não termine em <1>@{{domain}}</1> não é nosso.",
+    "neverAskTitle": "O que nunca vamos pedir",
+    "neverAskBody": "O Theralink nunca vai pedir sua senha ou um código de autenticação de uso único por e-mail, mensagem ou telefone. Se você receber um pedido assim, não responda e denuncie para <1>{{email}}</1>.",
+    "beforeSharingTitle": "Antes de compartilhar algo sensível",
+    "beforeSharingBody": "Confirme o domínio, confirme o endereço do remetente e abra o Theralink diretamente em vez de por um link que você recebeu. As contas sociais oficiais serão listadas aqui assim que forem confirmadas.",
+    "footerDisclaimer": "O Theralink não é um serviço de emergência ou de crise e não é monitorado continuamente.",
+    "findCrisisSupport": "Encontrar apoio de crise"
+  },
+  "crisisSupport": {
+    "disclaimer": "O Theralink não é um serviço de emergência ou de crise e não é monitorado continuamente. Se você puder estar em perigo imediato, contate os serviços de emergência locais agora.",
+    "ariaLabel": "Apoio de crise",
+    "chooseCountry": "Escolha seu país para ver o apoio disponível",
+    "searchCountries": "Buscar países",
+    "noCountryFound": "Nenhum país encontrado.",
+    "showingSupportFor": "Mostrando apoio para {{country}}.",
+    "browserSuggests": "Seu navegador sugere {{country}}.",
+    "useCountry": "Usar {{country}}",
+    "immediateDangerTitle": "Se você puder estar em perigo imediato",
+    "callNumber": "Ligue para {{number}} — {{label}}",
+    "callLine": "Ligue para {{number}}",
+    "textLine": "Envie mensagem de texto para {{number}}",
+    "chatOnline": "Converse online (abre {{hostname}})",
+    "sourceLine": "Fonte: {{source}} · Última verificação {{lastVerified}} · Próxima revisão {{nextReview}}",
+    "verifiedElsewhere": "Linhas de apoio verificadas para {{country}} estão listadas no nosso diretório de parceiros.",
+    "contactLocalEmergency": "Contate o número de emergência local se você puder estar em perigo imediato, ou abra o diretório abaixo para linhas de apoio em {{country}}.",
+    "openDirectory": "Abrir {{name}} (sai do Theralink)"
+  },
+  "crisisSupportLink": {
+    "defaultLabel": "Precisa de ajuda urgente?",
+    "dialogTitle": "Apoio urgente"
+  },
+  "supportLink": {
+    "defaultLabel": "entre em contato com a equipe do Theralink"
   }
 }
