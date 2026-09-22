@@ -61,5 +61,80 @@
     "inappropriateContent": "محتوى غير لائق",
     "privacyViolation": "انتهاك خصوصية",
     "other": "أخرى"
+  },
+  "moderatorPage": {
+    "heading": "لوحة الإشراف",
+    "description": "أدر الدوائر، راجع التنبيهات، وحافظ على أمان المجتمع.",
+    "flagsFull": "تنبيهات المخاطر",
+    "flagsShort": "التنبيهات",
+    "circles": "الدوائر",
+    "strikes": "الإنذارات",
+    "logs": "السجلات",
+    "couldNotLoad": "تعذّر تحميل {{what}}",
+    "tryAgain": "يرجى المحاولة مرة أخرى.",
+    "flagResolved": "تم حل التنبيه",
+    "flagResolvedDescription": "تم وضع علامة على تنبيه المخاطر بأنه محلول.",
+    "genericError": "خطأ",
+    "failedToResolveFlag": "تعذّر حل التنبيه.",
+    "strikeAdded": "تمت إضافة إنذار",
+    "strikeCount": "لدى المستخدم الآن {{count}} إنذار(ات).",
+    "failedToAddStrike": "تعذّرت إضافة الإنذار.",
+    "alreadyObserving": "أنت تراقب بالفعل",
+    "alreadyObservingDescription": "أنت بالفعل مراقب في هذه الدائرة.",
+    "joinedAsObserver": "انضممت كمراقب",
+    "joinedAsObserverDescription": "يمكنك الآن الوصول إلى رابط اجتماع هذه الدائرة.",
+    "failedToJoinObserver": "تعذّر الانضمام كمراقب.",
+    "leftCircle": "غادرت الدائرة",
+    "leftCircleDescription": "لم تعد تراقب هذه الدائرة.",
+    "failedToLeaveCircle": "تعذّرت مغادرة الدائرة.",
+    "noMeetingLink": "لا يوجد رابط اجتماع",
+    "noMeetingLinkDescription": "رابط الاجتماع غير متاح لهذه الدائرة.",
+    "riskFlagsLoadLabel": "تنبيهات المخاطر",
+    "moderationLogsLoadLabel": "سجلات الإشراف",
+    "circlesLoadLabel": "الدوائر"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "مشرف",
+    "roleShort": "مشرف",
+    "dashboard": "لوحة التحكم"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "تنبيهات المخاطر النشطة",
+    "activeCircles": "الدوائر النشطة",
+    "recentLogs": "السجلات الأخيرة",
+    "usersWithStrikes": "المستخدمون ذوو الإنذارات"
+  },
+  "moderationLogsTab": {
+    "noLogs": "لا توجد سجلات إشراف بعد."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "لا توجد دوائر متاحة."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "لا توجد تنبيهات مخاطر نشطة. عمل رائع!"
+  },
+  "observableCircleCard": {
+    "observing": "قيد المراقبة",
+    "members": "{{count}}/10",
+    "joinMeeting": "انضم إلى الاجتماع",
+    "leaving": "جارٍ المغادرة...",
+    "leave": "غادر",
+    "joining": "جارٍ الانضمام...",
+    "observe": "راقب"
+  },
+  "strikeUserCard": {
+    "defaultUser": "مستخدم",
+    "strikeCount_one": "إنذار واحد",
+    "strikeCount_other": "{{count}} إنذارات",
+    "addStrike": "إضافة إنذار",
+    "confirmTitle": "إضافة إنذار",
+    "confirmDescription": "هل أنت متأكد أنك تريد إضافة إنذار إلى {{name}}؟ لديه حالياً {{count}} إنذار(ات).",
+    "defaultUserLower": "هذا المستخدم",
+    "cancel": "إلغاء",
+    "adding": "جارٍ الإضافة..."
+  },
+  "strikesTab": {
+    "noStrikes": "لا يوجد مستخدمون لديهم إنذارات."
   }
 }

@@ -78,5 +78,21 @@
     "beginner": "Beginner",
     "intermediate": "Intermediate",
     "advanced": "Advanced"
+  },
+  "skillsPanel": {
+    "description": "المهارات التي تمارسها أكثر من مرة. تصبح كل واحدة منها أسهل كلما عدت إليها، ويُحفظ تدريبك في سجلك.",
+    "searchPlaceholder": "ابحث عن مهارات",
+    "searchAriaLabel": "ابحث عن مهارات",
+    "categories": {
+      "all": "الكل",
+      "breathing": "التنفس",
+      "grounding": "التأريض",
+      "cognitive": "التفكير",
+      "behavioral": "الفعل",
+      "emotional": "المشاعر",
+      "social": "الناس"
+    },
+    "noMatch": "لا توجد مهارة مطابقة حتى الآن.",
+    "clearSearch": "مسح البحث"
   }
 }

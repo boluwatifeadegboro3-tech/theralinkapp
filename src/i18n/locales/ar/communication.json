@@ -40,5 +40,8 @@
     "cancelSessionDescription": "هل أنت متأكد أنك تريد إلغاء جلسة الفيديو هذه؟ لا يمكن التراجع عن هذا الإجراء.",
     "keepSession": "الاحتفاظ بالجلسة",
     "cancelSession": "إلغاء الجلسة"
+  },
+  "typingIndicator": {
+    "avatarAlt": "مساعد ثيرا"
   }
 }
