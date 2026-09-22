@@ -50,5 +50,78 @@
   "disclaimer": {
     "title": "Wichtiger Hinweis",
     "text": "Diese Bewertungen dienen ausschließlich Screening-Zwecken und stellen keine medizinische Diagnose dar. Bitte konsultieren Sie einen Arzt für eine angemessene Beurteilung."
+  },
+  "history": {
+    "cardTitle": "Verlauf der Assessments",
+    "countLabel": "{{count}} {{name}}-Assessments",
+    "noneYet": "Noch keine {{name}}-Assessments",
+    "takeFirst": "Ihr erstes Assessment durchführen",
+    "scoreLabel": "Wert: {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "Wie oft haben Sie sich in den letzten 2 Wochen...",
+    "introDass21": "Bitte bewerten Sie, wie sehr die folgenden Aussagen in der vergangenen Woche auf Sie zutrafen:",
+    "introCore10": "Wie sehr traf Folgendes in der letzten Woche auf Sie zu?",
+    "introDefault": "Wie oft haben Sie sich in den letzten 2 Wochen an Folgendem gestört:",
+    "importantQuestion": "Wichtige Frage",
+    "selfHarmNotice": "Wenn Sie Gedanken an Selbstverletzung haben, wenden Sie sich bitte an eine Hilfsstelle. Sie können sich telefonisch oder per SMS an die Nummer gegen Kummer (116 111) wenden oder Ihren örtlichen Notdienst kontaktieren.",
+    "point_one": "{{count}} Punkt",
+    "point_other": "{{count}} Punkte",
+    "submitting": "Wird übermittelt...",
+    "completeAssessment": "Assessment abschließen",
+    "saveErrorTitle": "Ihre Antworten konnten nicht gespeichert werden",
+    "saveErrorDescription": "Beim Speichern dieses Assessments ist etwas schiefgelaufen. Bitte versuchen Sie es erneut."
+  },
+  "trend": {
+    "trendTitle": "{{name}}-Trend",
+    "needMoreData": "Führen Sie mindestens 2 Assessments durch, um Ihren Trend zu sehen",
+    "notEnoughData": "Nicht genügend Daten, um einen Trend anzuzeigen",
+    "scoresOverTime": "Ihre {{name}}-Werte im Zeitverlauf",
+    "pointsChange": "{{arrow}} {{amount}} Punkte",
+    "scoreTooltip": "Wert: {{score}} / {{max}}",
+    "zoneMinimal": "Minimal",
+    "zoneMild": "Leicht",
+    "zoneModerate": "Mittel",
+    "zoneModSevere": "Mittelschwer",
+    "zoneSevere": "Schwer",
+    "zoneLow": "Niedrig",
+    "zoneGood": "Gut"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Verlauf der Assessments",
+    "assessmentMetaTitle": "{{name}}-Assessment",
+    "metaDescription": "Behalten Sie Ihre psychische Gesundheit mit validierten klinischen Screening-Tools im Blick",
+    "intro": "Evidenzbasierte Screening-Tools. Die Ergebnisse sind privat und werden nur mit Ihrem verbundenen Therapeuten geteilt.",
+    "lastScore": "Letzter Wert:",
+    "viewAllHistory": "Gesamten Verlauf ansehen",
+    "viewAllHistoryDesc": "Frühere Assessments durchsehen und Ihren Fortschritt im Zeitverlauf verfolgen",
+    "viewHistory": "Verlauf ansehen",
+    "takesAbout": "Dieses Assessment dauert etwa {{minutes}} Minuten.",
+    "questionsCount": "{{count}} Fragen",
+    "scoredRange": "jeweils bewertet von 0–{{max}}, maximal {{maxScore}}.",
+    "higherScoresBetter": "Höhere Werte deuten auf ein besseres Wohlbefinden hin.",
+    "threeSubscales": "Drei Unterskalen: Depression, Angst und Stress.",
+    "core10Range": "Ein Mittelwert von ≤1,0 liegt im gesunden Bereich.",
+    "privacyNote": "Ihre Antworten sind privat und nur für Sie und einen mit Ihnen verbundenen Therapeuten sichtbar.",
+    "previousResult": "Vorheriges Ergebnis",
+    "cancel": "Abbrechen",
+    "badges": {
+      "depression": "Depression",
+      "anxiety": "Angst",
+      "wellbeing": "Wohlbefinden",
+      "dass21": "Depression · Angst · Stress",
+      "core10": "Psychische Belastung",
+      "ors": "Sitzungsergebnis",
+      "srs": "Therapeutische Allianz"
+    },
+    "descriptions": {
+      "phq9": "Patient Health Questionnaire-9. Goldstandard-Screening für Depression",
+      "gad7": "Generalized Anxiety Disorder-7. Validiertes Maß für den Schweregrad von Angst",
+      "who5": "WHO-Wohlbefindensindex. Positives psychisches Wohlbefinden",
+      "dass21": "DASS-21. Drei validierte Unterskalen in einem umfassenden Assessment",
+      "core10": "CORE-10. BACP-konformes Belastungsmaß, weit verbreitet in der britischen Therapiepraxis",
+      "ors": "ORS. Kurzes 4-Punkte-Ergebnismaß für den Beginn jeder Sitzung",
+      "srs": "SRS. Kurzes 4-Punkte-Allianzmaß für das Ende jeder Sitzung"
+    }
   }
 }

@@ -63,5 +63,344 @@
     "healing-relationships": "Beziehungen heilen",
     "beating-burnout": "Burnout besiegen",
     "stopping-overthinking": "Grübeln stoppen"
+  },
+  "libraryPage": {
+    "pageTitle": "Bibliothek · Theralink",
+    "pageDescription": "Lesestoff und längere Programme auf Abruf. Kein Kursdruck. Tippen Sie an, was jetzt hilft.",
+    "heading": "Bibliothek",
+    "backAriaLabel": "Zurück",
+    "description": "Ein Ort zum Zurückkehren, kein Lehrplan. Hier muss nichts abgeschlossen werden. Tippen Sie an, was jetzt hilft.",
+    "programsTitle": "Programme",
+    "programsDescription": "Längere Reihen zu Angst, gedrückter Stimmung, emotionaler Regulierung und mehr. In beliebiger Reihenfolge lesen. Keine Serie, die Sie verlieren könnten.",
+    "footer": "Sie dürfen heute aussetzen."
+  },
+  "bookmarkButton": {
+    "removedToast": "Aus Favoriten entfernt",
+    "addedToast": "Zu Favoriten hinzugefügt",
+    "errorTitle": "Fehler",
+    "errorDescription": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "saved": "Gespeichert",
+    "ariaRemove": "Aus Favoriten entfernen",
+    "ariaAdd": "Zu Favoriten hinzufügen"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "Finden Sie eine bequeme Position. Lassen Sie Ihre Schultern sinken.",
+      "t15": "Nehmen Sie Ihren Atem wahr. Sie müssen ihn nicht verändern.",
+      "t30": "Lassen Sie mit jedem Ausatmen ein bisschen mehr los.",
+      "t45": "Sie machen das großartig. Seien Sie einfach hier.",
+      "t60": "Die Hälfte ist geschafft. Spüren Sie, wie sich Ihr Körper jetzt anfühlt.",
+      "t75": "Lassen Sie Gedanken vorüberziehen wie Wolken.",
+      "t90": "Lenken Sie Ihre Aufmerksamkeit zurück zu diesem Moment.",
+      "t105": "Fast geschafft. Sie sind dabeigeblieben."
+    },
+    "practiceComplete": "Übung abgeschlossen",
+    "stayedPresent": "Sie waren {{minutes}} Minuten lang präsent. Das erfordert Stärke.",
+    "breatheIn": "Einatmen...",
+    "hold": "Halten...",
+    "breatheOut": "Ausatmen...",
+    "noPressure": "Kein Druck. Jederzeit schließen."
+  },
+  "lessonCard": {
+    "audioIssueTitle": "Problem bei der Audiowiedergabe",
+    "srLessonNumber": "Lektion {{number}}: ",
+    "ttsLessonIntro": "Lektion {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " Übung: {{name}}. ",
+    "ttsPurposePrefix": "Zweck: {{purpose}}. ",
+    "ariaLoadingAudio": "Audio wird geladen",
+    "ariaPauseAudio": "Audio pausieren",
+    "ariaPlayAudio": "Audio für diese Lektion abspielen",
+    "exerciseLabel": "Übung",
+    "purposeLabel": "Zweck: {{purpose}}",
+    "instructionsLabel": "Anleitung"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "Morgens",
+      "midday": "Mittags",
+      "evening": "Abends",
+      "anytime": "Jederzeit"
+    },
+    "audioIssueTitle": "Problem bei der Audiowiedergabe",
+    "lessonFallbackTitle": "Lektion {{number}}",
+    "lessonProgress": "Lektion {{current}} von {{total}}",
+    "goToLesson": "Zu Lektion {{number}} gehen",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "takeYourTime": "Nehmen Sie sich Zeit für jede Lektion.",
+    "whyThisHappens": "Warum das passiert",
+    "whatToDo": "Was Sie tun können",
+    "suggestedTime": "Empfohlene Zeit: {{time}}",
+    "estimatedDuration": "~5 Min.",
+    "todaysAction": "Heutige Aufgabe",
+    "lowEnergyPrefix": "Wenn sich heute alles schwer anfühlt, zählt auch das:",
+    "buildingPattern": "Jedes Mal, wenn Sie das üben, bauen Sie ein Muster auf, auf das sich Ihr Geist verlassen kann.",
+    "enoughForNow": "Das reicht für den Moment.",
+    "pause": "Pause",
+    "listen": "Anhören",
+    "ttsWhyThisHappens": "Warum das passiert.",
+    "ttsWhatToDo": "Was Sie tun können.",
+    "ttsLowEnergyPrefix": "Wenn sich heute alles schwer anfühlt, zählt auch das: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "Hat Ihnen das heute geholfen?",
+    "subtitle": "Ihre ehrliche Antwort hilft uns, Sie besser zu unterstützen.",
+    "yes": "Ja",
+    "somewhat": "Etwas",
+    "no": "Nein",
+    "skip": "Vorerst überspringen"
+  },
+  "moduleView": {
+    "backToTrack": "Zurück zu {{trackName}}",
+    "trackLessonProgress": "{{trackName}} · Lektion {{current}} von {{total}}",
+    "practiceWithGuidance": "Mit Anleitung üben (2 Min.)",
+    "completed": "Abgeschlossen",
+    "markAsComplete": "Als abgeschlossen markieren"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "Wobei dieser Kurs hilft",
+      "midpoint": "Die Hälfte ist geschafft. erinnern Sie sich, warum Sie angefangen haben",
+      "completion": "Sie haben es geschafft. hier ist, worauf Sie hingearbeitet haben"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "Als das früher schwer war, hat das geholfen"
+  },
+  "timeAnchorBadge": {
+    "morning": "Morgen-Anker",
+    "midday": "Mittags-Reset",
+    "evening": "Abendlicher Ausklang",
+    "anytime": "Jederzeit"
+  },
+  "trackCompletionScreen": {
+    "title": "Sie haben diesen Kurs abgeschlossen",
+    "showingUpCounts": "Dranbleiben zählt. Sie haben die Arbeit gemacht.",
+    "whatNext": "Wie geht es weiter?",
+    "repeatLater": "Diesen Kurs später wiederholen",
+    "repeatLaterDesc": "Kommen Sie zurück, wenn Sie ihn brauchen",
+    "startNext": "Starten: {{trackName}}",
+    "recommendedNextStep": "Empfohlener nächster Schritt",
+    "joinCircle": "{{circleName}} beitreten",
+    "circleLabel": "Kreis {{label}}",
+    "circleTime": "{{day}}s um {{time}}",
+    "spotsAvailable_one": "{{count}} Platz verfügbar",
+    "spotsAvailable_other": "{{count}} Plätze verfügbar",
+    "joinWaitlist": "Zur Warteliste hinzufügen",
+    "joinRelatedCircle": "Einem verwandten Peer-Kreis beitreten",
+    "connectWithOthers": "Mit anderen in Verbindung treten (optional)",
+    "returnToDashboard": "Zurück zum Dashboard",
+    "days": {
+      "sunday": "Sonntag",
+      "monday": "Montag",
+      "tuesday": "Dienstag",
+      "wednesday": "Mittwoch",
+      "thursday": "Donnerstag",
+      "friday": "Freitag",
+      "saturday": "Samstag"
+    }
+  },
+  "trackFinder": {
+    "heading": "Sagen Sie uns, was Sie gerade beschäftigt",
+    "placeholder": "Zum Beispiel: Ich wache immer wieder mit Angst vor der Arbeit auf",
+    "emptyText": "Zu diesen Worten passt noch nichts. Versuchen Sie, das Gefühl zu benennen, etwa ängstlich, trauernd oder ausgebrannt.",
+    "openLabel": "Diesen Kurs öffnen"
+  },
+  "trackIntro": {
+    "helpsWith": "Wobei dieser Kurs hilft",
+    "forLabel": "Für:",
+    "disclaimer": "Dies sind Selbsthilfe-Inhalte, keine Therapie oder medizinische Behandlung. Es werden keine Diagnosen gestellt oder Erkrankungen behandelt. Wenn Sie professionelle Unterstützung benötigen, wenden Sie sich bitte an eine qualifizierte Fachperson.",
+    "defaultOutcome": "Dieser Kurs hilft Ihnen zu verstehen, was gerade passiert, und kleine Schritte zu gehen, um im Alltag besser zurechtzukommen.",
+    "whoItsFor": {
+      "anxiety": "Für alle, die häufig unter Sorgen oder ängstlichen Gedanken leiden",
+      "depression": "Für alle, die eine gedrückte Stimmung durchmachen oder sich losgelöst fühlen",
+      "stress": "Für alle, die sich überfordert oder ausgelaugt fühlen",
+      "transition": "Für alle, die große Lebensveränderungen oder Unsicherheit durchleben",
+      "relationships": "Für alle, die an gesünderen Verbindungen zu anderen arbeiten",
+      "grief": "Für alle, die einen Verlust oder bedeutende Abschiede verarbeiten",
+      "selfWorth": "Für alle, die an ihrer Beziehung zu sich selbst arbeiten",
+      "sleep": "Für alle, die mit Erholung oder Schlaf zu kämpfen haben",
+      "addiction": "Für alle, die wieder Kontrolle über süchtige oder zwanghafte Muster gewinnen möchten",
+      "default": "Für alle, die sanfte, praktische Unterstützung suchen"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{completed}} von {{total}} Modulen"
+  },
+  "trackToolsSection": {
+    "title": "Kurs-Werkzeuge",
+    "availableCount": "({{count}} verfügbar)",
+    "backToTools": "← Zurück zu den Werkzeugen",
+    "intro": "Spezialisierte Werkzeuge, die Sie auf Ihrem Weg durch diesen Kurs unterstützen.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "Expositionsleiter",
+          "description": "Ängsten schrittweise begegnen, mit verfolgtem Fortschritt"
+        },
+        "thoughtChallenger": {
+          "name": "Gedankenprüfer",
+          "description": "Ängstliche Gedanken mit KVT-Methoden untersuchen und umdeuten"
+        },
+        "worryTime": {
+          "name": "Sorgenzeit-Planer",
+          "description": "Sorgen auf ein festes Zeitfenster begrenzen, damit sie nicht den ganzen Tag bestimmen"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "Burnout-Diagnostik",
+          "description": "Messen Sie Ihr Burnout anhand von 3 klinischen Dimensionen"
+        },
+        "energyAudit": {
+          "name": "Energie-Bilanz",
+          "description": "Erfassen Sie, was Ihre Energie jeden Tag verbraucht und wiederherstellt"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "Aktivitätenprotokoll",
+          "description": "Planen Sie Aktivitäten, die Freude und Erfolgserlebnisse bringen"
+        },
+        "thoughtChallenger": {
+          "name": "Gedankenprüfer",
+          "description": "Stellen Sie negative automatische Gedanken mit Belegen infrage"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "Sorgenbaum",
+          "description": "Entscheiden Sie, ob eine Sorge umsetzbar ist oder losgelassen werden sollte"
+        },
+        "ruminationTimer": {
+          "name": "Grübel-Timer",
+          "description": "Grübeln auf ein 10-minütiges Zeitfenster begrenzen und dann umlenken"
+        },
+        "thoughtChallenger": {
+          "name": "Gedankenprüfer",
+          "description": "Durchbrechen Sie die Schleife, indem Sie die Belege für Ihre Gedanken prüfen"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "Gedankenprüfer",
+          "description": "Katastrophisierende oder wenig hilfreiche, stressbedingte Gedanken umdeuten"
+        },
+        "worryTime": {
+          "name": "Sorgenzeit-Planer",
+          "description": "Stressgedanken auf ein festgelegtes Zeitfenster begrenzen"
+        },
+        "energyAudit": {
+          "name": "Energie-Bilanz",
+          "description": "Erkennen Sie, was Ihre Energie raubt, und stellen Sie das Gleichgewicht wieder her"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "Kommunikationsvorlagen",
+          "description": "Fertige Formulierungen für schwierige Gespräche"
+        },
+        "boundaryBuilder": {
+          "name": "Grenzen-Trainer",
+          "description": "Definieren, üben und verfolgen Sie Ihre persönlichen Grenzen"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "Übersetzer für den inneren Kritiker",
+          "description": "Übersetzen Sie harte Selbstkritik in eine mitfühlendere Sprache"
+        },
+        "thoughtChallenger": {
+          "name": "Gedankenprüfer",
+          "description": "Stellen Sie die Überzeugungen infrage, mit denen Ihr innerer Kritiker gegen Sie arbeitet"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "TIPP-Fertigkeit",
+          "description": "Physiologische DBT-Technik. überwältigende Emotionen schnell reduzieren"
+        },
+        "thoughtChallenger": {
+          "name": "Gedankenprüfer",
+          "description": "Untersuchen Sie Gedanken, die emotionale Dysregulation antreiben"
+        },
+        "ruminationTimer": {
+          "name": "Grübel-Timer",
+          "description": "Begrenzen Sie sich wiederholende emotionale Gedanken auf ein festes Zeitfenster"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "Tracker für soziales Selbstvertrauen",
+          "description": "Setzen und verfolgen Sie kleine soziale Herausforderungen, um Selbstvertrauen aufzubauen"
+        },
+        "innerCriticTranslator": {
+          "name": "Übersetzer für den inneren Kritiker",
+          "description": "Gehen Sie gegen die selbstkritische Stimme vor, die soziale Situationen erschwert"
+        },
+        "communicationTemplates": {
+          "name": "Kommunikationsvorlagen",
+          "description": "Formulierungen, um Gespräche zu beginnen und aufrechtzuerhalten"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "Fokusblock-Planer",
+          "description": "Pomodoro-artige Blöcke mit Ablenkungsprotokoll zum Schutz konzentrierter Arbeit"
+        },
+        "ruminationTimer": {
+          "name": "Grübel-Timer",
+          "description": "Verhindern Sie, dass Gedankenschleifen Ihre Konzentration stören"
+        },
+        "worryTime": {
+          "name": "Sorgenzeit-Planer",
+          "description": "Parken Sie aufdringliche Sorgen, damit sie den Fokus nicht unterbrechen"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "Arbeitsblatt zur Veränderungsbereitschaft",
+          "description": "Erkennen Sie Ihre Veränderungsphase und was Sie brauchen, um voranzukommen"
+        },
+        "worryTree": {
+          "name": "Sorgenbaum",
+          "description": "Trennen Sie handhabbare Unsicherheit von dem, was außerhalb Ihrer Kontrolle liegt"
+        },
+        "thoughtChallenger": {
+          "name": "Gedankenprüfer",
+          "description": "Stellen Sie katastrophisierendes Denken über die Bedeutung der Veränderung infrage"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "Urge-Surfing-Timer",
+          "description": "15-minütige angeleitete Technik, um Verlangen auszusitzen, ohne ihm nachzugeben"
+        },
+        "behavioralActivation": {
+          "name": "Aktivitätenprotokoll",
+          "description": "Ersetzen Sie impulsgesteuertes Verhalten durch positive Aktivitäten"
+        },
+        "thoughtChallenger": {
+          "name": "Gedankenprüfer",
+          "description": "Stellen Sie die rechtfertigenden Gedanken infrage, die einem Rückfall vorausgehen"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "Strukturierte Selbsthilfeprogramme mit von Fachleuten entwickelten Modulen.",
+    "riskFlagNotice": "Der Zugang zu Kursen ist vorübergehend eingeschränkt. Bitte besuchen Sie die Hilfe-Seite.",
+    "saveProgressError": "Ihr Fortschritt konnte nicht gespeichert werden. Bitte versuchen Sie es erneut.",
+    "saveFeedbackError": "Ihr Feedback konnte nicht gespeichert werden, aber Ihr Fortschritt wurde trotzdem erfasst.",
+    "premiumGate": {
+      "title": "Geführte Kurse sind eine Premium-Funktion",
+      "description": "Schalten Sie alle geführten Selbsthilfekurse mit strukturierten Modulen frei, um dauerhafte Fähigkeiten aufzubauen.",
+      "features": [
+        "6+ strukturierte Lernkurse",
+        "Von Fachleuten entwickelte Module",
+        "Fortschrittsverfolgung & Meilensteine",
+        "Individuelles Lerntempo"
+      ]
+    }
   }
 }
