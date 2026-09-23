@@ -1,11 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { Lock } from 'lucide-react';
+import { Lock, Check } from 'lucide-react';
 
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { HeroPreviewCards } from './HeroPreviewCards';
-import { cn } from '@/lib/utils';
-import { PrivacyNote } from '@/components/common/PrivacyNote';
 
 type Audience = 'therapist' | 'client';
 
@@ -19,7 +17,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
 
   return (
     <section
-      className="relative overflow-hidden px-6 md:px-12 pt-8 pb-14 md:pt-14 md:pb-24"
+      className="relative overflow-hidden px-6 md:px-12 pt-10 pb-20 md:pt-16 md:pb-28"
       style={{
         background:
           'radial-gradient(ellipse 60% 50% at 70% 40%, rgba(74,124,106,0.08) 0%, transparent 70%), radial-gradient(ellipse 40% 60% at 20% 80%, rgba(196,98,58,0.06) 0%, transparent 70%)',
@@ -111,7 +109,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
 
           {/* CTA */}
           <div
-            className="ll-fade-up mb-6 mt-2 flex flex-col items-start gap-5 md:gap-6"
+            className="ll-fade-up mt-2 flex flex-col items-start gap-4"
             style={{ animationDelay: '0.45s' }}
             id="hero-cta"
           >
@@ -131,41 +129,28 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                 {audience === 'therapist' ? 'Create your therapist account →' : 'Start my wellbeing journey →'}
               </Link>
             </Button>
-            {audience === 'client' && (
-              <Link
-                to="/therapists"
-                className="text-[13px] underline-offset-4 hover:underline"
-                style={{ color: 'var(--ll-sage)' }}
-              >
-                Find professional support
-              </Link>
-            )}
-            <Link
-              to="/auth?mode=signin"
-              className="text-[13px] underline-offset-4 hover:underline"
-              style={{ color: 'var(--ll-ink-muted)' }}
-            >
-              Already have an account? Sign in
-            </Link>
-            {audience === 'client' ? (
-              <PrivacyNote className="text-[12px]" />
-            ) : (
-              <p className="flex items-center gap-1.5 text-[12px] leading-snug" style={{ color: 'var(--ll-ink-muted)' }}>
-                <Lock className="h-3 w-3 shrink-0 opacity-70" aria-hidden="true" />
-                Theralink is private and secure.
-              </p>
-            )}
-
           </div>
 
-          <p
-            className="text-[12px] ll-fade-up mt-2"
-            style={{ color: 'var(--ll-ink-muted)', animationDelay: '0.55s' }}
+          <div
+            className="ll-fade-up mt-6 max-w-[520px] border-t pt-5"
+            style={{ borderColor: 'var(--ll-border)', animationDelay: '0.55s' }}
           >
-            {audience === 'therapist'
-              ? 'Free to start · No credit card · Open to therapists worldwide'
-              : "It's free · No credit card · Available worldwide"}
-          </p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-[13px]" style={{ color: 'var(--ll-ink-light)' }}>
+              {audience === 'client' && (
+                <Link to="/therapists" className="font-medium underline-offset-4 hover:underline" style={{ color: 'var(--ll-sage)' }}>
+                  Find professional support
+                </Link>
+              )}
+              <Link to="/auth?mode=signin" className="underline-offset-4 hover:underline">
+                Sign in to your account
+              </Link>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-[12px]" style={{ color: 'var(--ll-ink-muted)' }}>
+              <span className="flex items-center gap-1.5"><Lock className="h-3.5 w-3.5" aria-hidden="true" />Private and secure</span>
+              <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5" aria-hidden="true" />Free, no credit card</span>
+              <span className="flex items-center gap-1.5"><Check className="h-3.5 w-3.5" aria-hidden="true" />Available worldwide</span>
+            </div>
+          </div>
 
           {/* Mobile preview */}
           <HeroPreviewCards variant="stacked" audience={audience} />
