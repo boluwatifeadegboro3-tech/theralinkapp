@@ -13,6 +13,7 @@ export const SplashScreen = forwardRef<HTMLDivElement>(function SplashScreen(_pr
       className="flex flex-col items-center justify-center"
       style={{ backgroundColor: "hsl(var(--cream))", minHeight: "100dvh" }}
       aria-hidden="true"
+      data-tl-splash="true"
     >
       <div
         className="tl-splash-wordmark"
