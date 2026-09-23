@@ -1761,7 +1761,8 @@
     "startFullCheckIn": "Start full check-in",
     "loggedToast": "Logged. Thank you for checking in.",
     "sessionExpiredToast": "Your session needs refreshing. Please sign in again.",
-    "saveFailedToast": "That didn't save. Your answers are still here — please try again."
+    "saveFailedToast": "That didn't save. Your answers are still here — please try again.",
+    "collapse": "Collapse"
   },
   "savedWorkCard": {
     "title": "Your saved work",

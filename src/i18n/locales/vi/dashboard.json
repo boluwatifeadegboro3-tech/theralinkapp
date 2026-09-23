@@ -1761,7 +1761,8 @@
     "startFullCheckIn": "Bắt đầu điểm danh đầy đủ",
     "loggedToast": "Đã ghi lại. Cảm ơn bạn đã điểm danh.",
     "sessionExpiredToast": "Phiên làm việc của bạn cần được làm mới. Vui lòng đăng nhập lại.",
-    "saveFailedToast": "Điều đó chưa được lưu. Câu trả lời của bạn vẫn còn đây — vui lòng thử lại."
+    "saveFailedToast": "Điều đó chưa được lưu. Câu trả lời của bạn vẫn còn đây — vui lòng thử lại.",
+    "collapse": "Thu gọn"
   },
   "savedWorkCard": {
     "title": "Công việc đã lưu của bạn",

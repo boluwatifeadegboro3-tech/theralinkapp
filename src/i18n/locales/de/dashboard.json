@@ -1764,7 +1764,8 @@
     "startFullCheckIn": "Vollständigen Check-in starten",
     "loggedToast": "Erfasst. Danke fürs Einchecken.",
     "sessionExpiredToast": "Ihre Sitzung muss erneuert werden. Bitte melden Sie sich erneut an.",
-    "saveFailedToast": "Das wurde nicht gespeichert. Ihre Antworten sind noch hier — bitte versuchen Sie es erneut."
+    "saveFailedToast": "Das wurde nicht gespeichert. Ihre Antworten sind noch hier — bitte versuchen Sie es erneut.",
+    "collapse": "Einklappen"
   },
   "savedWorkCard": {
     "title": "Ihre gespeicherte Arbeit",

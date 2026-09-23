@@ -1763,7 +1763,8 @@
     "startFullCheckIn": "Commencer un bilan complet",
     "loggedToast": "Enregistré. Merci d'avoir fait votre bilan.",
     "sessionExpiredToast": "Votre session doit être actualisée. Veuillez vous reconnecter.",
-    "saveFailedToast": "Cela n'a pas été enregistré. Vos réponses sont toujours là — veuillez réessayer."
+    "saveFailedToast": "Cela n'a pas été enregistré. Vos réponses sont toujours là — veuillez réessayer.",
+    "collapse": "Réduire"
   },
   "savedWorkCard": {
     "title": "Votre travail enregistré",

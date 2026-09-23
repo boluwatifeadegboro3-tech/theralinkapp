@@ -1764,7 +1764,8 @@
     "startFullCheckIn": "フルチェックインを始める",
     "loggedToast": "記録しました。チェックインありがとうございます。",
     "sessionExpiredToast": "セッションの更新が必要です。もう一度サインインしてください。",
-    "saveFailedToast": "保存できませんでした。入力内容は残っていますので、もう一度お試しください。"
+    "saveFailedToast": "保存できませんでした。入力内容は残っていますので、もう一度お試しください。",
+    "collapse": "折りたたむ"
   },
   "savedWorkCard": {
     "title": "あなたの保存済みの取り組み",

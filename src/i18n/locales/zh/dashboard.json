@@ -1764,7 +1764,8 @@
     "startFullCheckIn": "开始完整签到",
     "loggedToast": "已记录，感谢你的签到。",
     "sessionExpiredToast": "您的会话需要刷新，请重新登录。",
-    "saveFailedToast": "保存失败，您的答案仍保留在这里——请重试。"
+    "saveFailedToast": "保存失败，您的答案仍保留在这里——请重试。",
+    "collapse": "收起"
   },
   "savedWorkCard": {
     "title": "您保存的内容",

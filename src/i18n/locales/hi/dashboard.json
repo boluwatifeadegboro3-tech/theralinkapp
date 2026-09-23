@@ -2021,7 +2021,8 @@
       "people": "लोग",
       "sleep": "नींद",
       "work": "काम"
-    }
+    },
+    "collapse": "संक्षिप्त करें"
   },
   "rateTherapistCard": {
     "anonymousNote": "आपकी रेटिंग के साथ आपका नाम कभी नहीं दिखाया जाता।",

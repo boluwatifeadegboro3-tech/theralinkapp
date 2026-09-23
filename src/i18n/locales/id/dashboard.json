@@ -1761,7 +1761,8 @@
     "startFullCheckIn": "Mulai check-in lengkap",
     "loggedToast": "Tercatat. Terima kasih telah check-in.",
     "sessionExpiredToast": "Sesi Anda perlu disegarkan. Silakan masuk kembali.",
-    "saveFailedToast": "Itu tidak tersimpan. Jawaban Anda masih ada di sini — silakan coba lagi."
+    "saveFailedToast": "Itu tidak tersimpan. Jawaban Anda masih ada di sini — silakan coba lagi.",
+    "collapse": "Ciutkan"
   },
   "savedWorkCard": {
     "title": "Pekerjaan tersimpan Anda",

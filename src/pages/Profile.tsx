@@ -244,8 +244,10 @@ export default function Profile() {
           night_intercept_enabled: (data as any).night_intercept_enabled ?? true,
         });
         // Sync DB-stored theme into next-themes so the toggle reflects reality
-        // and the saved theme persists across devices.
-        if (nextTheme && nextTheme !== theme) setTheme(nextTheme);
+        // and the saved theme persists across devices. Only sync an explicit
+        // choice — a never-set preference (data.theme null) must not push
+        // 'system' over the app's light default (App.tsx's ThemeProvider).
+        if (data.theme && data.theme !== theme) setTheme(data.theme);
       }
     };
 

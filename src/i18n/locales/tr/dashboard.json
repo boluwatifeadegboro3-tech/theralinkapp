@@ -1763,7 +1763,8 @@
       "Yüksek",
       "Dolu"
     ],
-    "saving": "Kaydediliyor…"
+    "saving": "Kaydediliyor…",
+    "collapse": "Daralt"
   },
   "savedWorkCard": {
     "title": "Kaydettiğin işler",

@@ -1763,7 +1763,8 @@
     "startFullCheckIn": "Iniciar registro completo",
     "loggedToast": "Registrado. Gracias por hacer tu registro.",
     "sessionExpiredToast": "Tu sesión necesita actualizarse. Por favor inicia sesión de nuevo.",
-    "saveFailedToast": "Eso no se guardó. Tus respuestas siguen aquí — por favor inténtalo de nuevo."
+    "saveFailedToast": "Eso no se guardó. Tus respuestas siguen aquí — por favor inténtalo de nuevo.",
+    "collapse": "Contraer"
   },
   "savedWorkCard": {
     "title": "Tu trabajo guardado",
