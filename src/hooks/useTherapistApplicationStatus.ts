@@ -25,22 +25,32 @@ export function useTherapistApplicationStatus(userId: string | null | undefined)
       setLoading(false);
       return;
     }
-    const { data } = await supabase
-      .from('therapist_applications')
-      .select('status, rejection_reason, submitted_at')
-      .eq('user_id', userId)
-      .order('submitted_at', { ascending: false })
-      .limit(1)
-      .maybeSingle();
+    try {
+      const { data } = await supabase
+        .from('therapist_applications')
+        .select('status, rejection_reason, submitted_at')
+        .eq('user_id', userId)
+        .order('submitted_at', { ascending: false })
+        .limit(1)
+        .maybeSingle();
 
-    if (data) {
-      setStatus((data.status as TherapistAppStatus) || 'pending');
-      setRejectionReason(data.rejection_reason ?? null);
-    } else {
+      if (data) {
+        setStatus((data.status as TherapistAppStatus) || 'pending');
+        setRejectionReason(data.rejection_reason ?? null);
+      } else {
+        setStatus('none');
+        setRejectionReason(null);
+      }
+    } catch (error) {
+      // Never leave `loading` stuck true on a transient failure — the
+      // caller (AuthenticatedRedirect) shows the splash screen while this
+      // is loading, and an unhandled rejection here used to strand it there.
+      console.error('fetchStatus failed:', error);
       setStatus('none');
       setRejectionReason(null);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   useEffect(() => {
