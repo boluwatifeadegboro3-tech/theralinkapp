@@ -73,6 +73,14 @@ function ScaleRow({
 
 
 /**
+ * Today's check-in lookup is cached for the session so returning to the
+ * dashboard from a feature never re-renders an empty loading block.
+ */
+type TodayCheckIn = { id: string | null; mood: number | null; tags: string[]; saved: boolean };
+const todayCache = new Map<string, TodayCheckIn>();
+const todayKey = (userId: string) => `${userId}:${new Date().toDateString()}`;
+
+/**
  * Five-second check-in: one mood face, then what's on your mind. Writes to the
  * same check_ins table as the full flow, so streaks and progress both count it.
  */
@@ -80,6 +88,8 @@ export function QuickCheckInCard() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const cacheKey = user ? todayKey(user.id) : null;
+  const cached = cacheKey ? todayCache.get(cacheKey) : undefined;
   const [mood, setMood] = useState<number | null>(null);
   const [sleep, setSleep] = useState<number | null>(null);
   const [energy, setEnergy] = useState<number | null>(null);
@@ -88,12 +98,13 @@ export function QuickCheckInCard() {
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState('');
   const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
-  const [todayId, setTodayId] = useState<string | null>(null);
-  const [todayMood, setTodayMood] = useState<number | null>(null);
-  const [todayTags, setTodayTags] = useState<string[]>([]);
-  const [checking, setChecking] = useState(true);
+  const [saved, setSaved] = useState(cached?.saved ?? false);
+  const [todayId, setTodayId] = useState<string | null>(cached?.id ?? null);
+  const [todayMood, setTodayMood] = useState<number | null>(cached?.mood ?? null);
+  const [todayTags, setTodayTags] = useState<string[]>(cached?.tags ?? []);
+  const [checking, setChecking] = useState(!cached);
   const [expanded, setExpanded] = useState(false);
+
 
   // The user's own topics are remembered and shown first next time.
   useEffect(() => {
