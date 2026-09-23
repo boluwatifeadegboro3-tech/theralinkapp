@@ -1155,7 +1155,7 @@ Deno.serve(async (req) => {
       ? []
       : await composePlanActions({
           situationText,
-          carrying,
+          carrying: concerns.length ? concerns.map((c) => c.label) : carrying.map((c) => c.replace(/_/g, " ")),
           concerns,
           candidates: candidatePool,
           mood,
