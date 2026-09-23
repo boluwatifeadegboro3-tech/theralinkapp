@@ -144,7 +144,7 @@ export function QuickCheckInCard() {
       }
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [DRAFT_KEY, mood, sleep, energy, tags]);
+  }, [DRAFT_KEY, mood, sleep, energy, tags, expanded]);
 
   // A check-in already logged today keeps the card in its "logged" state for
   // the rest of the day, even across refreshes and navigation. The result is
@@ -262,6 +262,7 @@ export function QuickCheckInCard() {
       setTodayId(newId);
       setTodayMood(mood);
       setTodayTags(normalised);
+      if (cacheKey) todayCache.set(cacheKey, { id: newId, mood, tags: normalised, saved: true });
       setSaved(true);
       try { if (DRAFT_KEY) sessionStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
       try {
