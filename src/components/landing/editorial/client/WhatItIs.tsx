@@ -29,7 +29,7 @@ export function WhatItIs() {
 
   return (
     <section
-      className="px-6 md:px-12 py-28 md:py-40"
+      className="px-6 md:px-12 py-20 md:py-28"
       style={{ background: 'var(--ll-warm-white)' }}
     >
       <div className="max-w-[760px] mx-auto">
@@ -52,9 +52,9 @@ export function WhatItIs() {
           You don't have to be in therapy to use Theralink. You just have to be a person carrying something. and want somewhere quieter than your own head to put it down.
         </p>
 
-        <ul className="space-y-5 mb-12">
+        <ul className="grid gap-x-10 md:grid-cols-2 mb-10 border-t" style={{ borderColor: 'var(--ll-border)' }}>
           {bullets.map((b) => (
-            <li key={b.title} className="flex gap-3">
+            <li key={b.title} className="flex gap-3 border-b py-5" style={{ borderColor: 'var(--ll-border)' }}>
               <span
                 className="mt-2 h-1.5 w-1.5 rounded-full shrink-0"
                 style={{ background: 'var(--ll-sage)' }}

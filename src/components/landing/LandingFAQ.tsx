@@ -41,7 +41,7 @@ export function LandingFAQ() {
   return (
     <section
       ref={fadeRef}
-      className="fade-section py-20 md:py-28 px-4"
+      className="fade-section py-16 md:py-24 px-6"
       aria-labelledby="faq-heading"
     >
       <div className="max-w-2xl mx-auto">

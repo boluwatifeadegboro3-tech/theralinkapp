@@ -8,7 +8,6 @@ import { RouteErrorBoundary } from "@/components/RouteErrorBoundary";
 import { SkipLink } from "@/components/SkipLink";
 import { SplashScreen } from "@/components/SplashScreen";
 import { NavigationTracker } from "@/components/navigation/NavigationTracker";
-import { AddToHomeBanner } from "@/components/pwa/AddToHomeBanner";
 import { ResumeCheckInBanner } from "@/components/checkin/ResumeCheckInBanner";
 import { AuthenticatedRedirect } from "@/components/auth/AuthenticatedRedirect";
 import { useIsScrolling } from "@/hooks/useIsScrolling";
@@ -224,7 +223,6 @@ const RootLayout = () => {
         <SkipLink />
         <RouteTransition />
         <ResumeCheckInBanner />
-        <AddToHomeBanner />
       </AppShell>
     </Suspense>
   );
