@@ -114,6 +114,7 @@ const FindSupport = lazyWithRetry(() => import("./pages/FindSupport"));
 const AdminModeration = lazyWithRetry(() => import("./pages/AdminModeration"));
 const ColdReset = lazyWithRetry(() => import("./pages/tools/ColdReset"));
 const TIPP = lazyWithRetry(() => import("./pages/tools/TIPP"));
+const NameIt = lazyWithRetry(() => import("./pages/tools/NameIt"));
 const Notifications = lazyWithRetry(() => import("./pages/Notifications"));
 const NotificationSettingsPage = lazyWithRetry(() => import("./pages/NotificationSettingsPage"));
 
