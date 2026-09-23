@@ -14,7 +14,7 @@ interface BeforeInstallPromptEvent extends Event {
 
 function isIOS(): boolean {
   if (typeof navigator === 'undefined') return false;
-  return /iphone|ipad|ipod/i.test(navigator.userAgent) && !(window as any).MSStream;
+  return /iphone|ipad|ipod/i.test(navigator.userAgent);
 }
 
 function isMobile(): boolean {
@@ -24,7 +24,7 @@ function isMobile(): boolean {
 
 /**
  * Soft, dismissible "Add to Home Screen" banner.
- * - Shows after >= 2 visits on mobile
+ * - Shows on the first eligible mobile visit
  * - Hides when installed (standalone) or recently dismissed (30d)
  * - Uses native beforeinstallprompt where available; iOS gets Share instructions
  */
@@ -37,7 +37,7 @@ export function AddToHomeBanner() {
 
   useEffect(() => {
     if (standalone) {
-      try { localStorage.setItem(INSTALLED_KEY, '1'); } catch {}
+      try { localStorage.setItem(INSTALLED_KEY, '1'); } catch { /* Storage may be unavailable. */ }
       return;
     }
     if (!isMobile()) return;
@@ -47,7 +47,7 @@ export function AddToHomeBanner() {
     try {
       dismissedAt = Number(localStorage.getItem(DISMISSED_AT_KEY) ?? '0');
       installed = localStorage.getItem(INSTALLED_KEY) === '1';
-    } catch {}
+    } catch { /* Keep the prompt usable when storage is unavailable. */ }
 
     if (installed) return;
     if (dismissedAt && Date.now() - dismissedAt < COOLDOWN_MS) return;
@@ -69,7 +69,7 @@ export function AddToHomeBanner() {
     }, 800);
 
     const onInstalled = () => {
-      try { localStorage.setItem(INSTALLED_KEY, '1'); } catch {}
+      try { localStorage.setItem(INSTALLED_KEY, '1'); } catch { /* Storage may be unavailable. */ }
       setShow(false);
     };
     window.addEventListener('appinstalled', onInstalled);
@@ -84,7 +84,7 @@ export function AddToHomeBanner() {
   const dismiss = () => {
     try {
       localStorage.setItem(DISMISSED_AT_KEY, String(Date.now()));
-    } catch {}
+    } catch { /* Dismiss locally for this render when storage is unavailable. */ }
     setShow(false);
   };
 
@@ -98,9 +98,9 @@ export function AddToHomeBanner() {
         await deferred.prompt();
         const { outcome } = await deferred.userChoice;
         if (outcome === 'accepted') {
-          try { localStorage.setItem(INSTALLED_KEY, '1'); } catch {}
+          try { localStorage.setItem(INSTALLED_KEY, '1'); } catch { /* Storage may be unavailable. */ }
         }
-      } catch {}
+      } catch { /* The browser owns the native prompt and may cancel it. */ }
       setShow(false);
     }
   };

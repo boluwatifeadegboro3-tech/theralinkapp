@@ -123,7 +123,7 @@ export function EditorialHero({ audience, onAudienceChange }: Props) {
                     } else {
                       localStorage.setItem('theralink_role_intent', 'client');
                     }
-                  } catch {}
+                  } catch { /* Role intent is optional when storage is unavailable. */ }
                 }}
               >
                 {audience === 'therapist' ? 'Create your therapist account →' : 'Start my wellbeing journey →'}
