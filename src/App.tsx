@@ -345,6 +345,7 @@ const router = createBrowserRouter(
         { path: "/admin/moderation", element: <AdminModeration /> },
         { path: "/tools/cold-reset", element: <ColdReset /> },
         { path: "/tools/tipp", element: <TIPP /> },
+        { path: "/tools/name-it", element: <NameIt /> },
         { path: "/notifications", element: <Notifications /> },
         { path: "/settings/notifications", element: <NotificationSettingsPage /> },
 
