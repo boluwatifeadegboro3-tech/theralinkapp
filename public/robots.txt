@@ -42,17 +42,5 @@ Disallow: /reset-password
 Disallow: /sprint
 Disallow: /enterprise/setup
 
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
 # Sitemap location
 Sitemap: https://theralinkapp.me/sitemap.xml
