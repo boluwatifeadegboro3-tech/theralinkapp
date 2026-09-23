@@ -490,7 +490,14 @@
     "requirementsTitle": "Vereisten",
     "readyToMakeDifference": "Klaar om het verschil te maken?",
     "joinNetworkDesc": "Sluit je aan bij ons netwerk van geverifieerde therapeuten en help mensen op hun weg naar emotioneel welzijn.",
-    "applyNow": "Nu aanmelden"
+    "applyNow": "Nu aanmelden",
+    "requirements": [
+      "Erkende professional in de geestelijke gezondheidszorg (therapeut, counselor, psycholoog)",
+      "Geldige kwalificaties van een erkende instelling",
+      "Minimaal 2 jaar klinische ervaring",
+      "Toewijding aan ethische praktijk en cliëntveiligheid",
+      "In staat om sessies op afstand te geven"
+    ]
   },
   "lensToggle": {
     "ariaLabel": "Filteren op waar je je op richt",

@@ -32,7 +32,7 @@
   "circles": {
     "title": "Atanan Çemberler",
     "noCircles": "Atanan çember yok",
-    "nextSession": "Sonraki Oturum",
+    "nextSession": "Sonraki Görüşme",
     "members": "Üyeler",
     "observe": "Gözlemle",
     "notes": "Oturum Notları"
@@ -90,10 +90,14 @@
     "noMeetingLinkDescription": "Bu çevre için toplantı bağlantısı mevcut değil.",
     "riskFlagsLoadLabel": "risk işaretleri",
     "moderationLogsLoadLabel": "moderasyon kayıtları",
-    "circlesLoadLabel": "çevreler"
+    "circlesLoadLabel": "çevreler",
+    "genericError": "Hata"
   },
   "moderatorHeader": {
-    "roleFull": "Moderatör"
+    "roleFull": "Moderatör",
+    "brand": "Theralink",
+    "roleShort": "Mod",
+    "dashboard": "Panel"
   },
   "statsGrid": {
     "activeRiskFlags": "Aktif Risk İşaretleri",
@@ -116,7 +120,8 @@
     "leaving": "Ayrılıyor...",
     "leave": "Ayrıl",
     "joining": "Katılıyor...",
-    "observe": "Gözlemle"
+    "observe": "Gözlemle",
+    "members": "{{count}}/10"
   },
   "strikeUserCard": {
     "defaultUser": "Kullanıcı",
@@ -124,7 +129,10 @@
     "confirmTitle": "İhtar Ekle",
     "confirmDescription": "{{name}} kullanıcısına bir ihtar eklemek istediğinizden emin misiniz? Şu anda {{count}} ihtarı var.",
     "defaultUserLower": "bu kullanıcı",
-    "cancel": "İptal"
+    "cancel": "İptal",
+    "strikeCount_one": "{{count}} ihtar",
+    "strikeCount_other": "{{count}} ihtar",
+    "adding": "Ekleniyor..."
   },
   "strikesTab": {
     "noStrikes": "İhtarlı kullanıcı yok."

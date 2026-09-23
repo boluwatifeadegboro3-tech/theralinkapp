@@ -476,6 +476,27 @@
       "moderate": "Matig risico",
       "high": "Hoog risico",
       "critical": "Kritiek"
+    },
+    "recommendations": {
+      "overload": [
+        "Breng je verplichtingen in kaart en bepaal 1-2 dingen om te delegeren of te laten vallen",
+        "Stel deze week harde grenzen aan je werktijden",
+        "Oefen met \"nu even niet\" zeggen tegen nieuwe verzoeken"
+      ],
+      "underRecovery": [
+        "Plan deze week 2 \"herstelblokken\" van minstens 30 minuten in",
+        "Verbeter je slaaphygiëne: vaste bedtijd, geen schermen 1 uur van tevoren",
+        "Voeg één plezierige activiteit toe die niet productief hoeft te zijn"
+      ],
+      "meaningErosion": [
+        "Maak opnieuw contact met je oorspronkelijke motivatie. schrijf in je dagboek over waarom je begon",
+        "Vind één kleine manier om creativiteit of autonomie toe te voegen aan je routine",
+        "Plan tijd in met mensen die je energie geven"
+      ],
+      "highScore": [
+        "Overweeg om met een professional in de geestelijke gezondheidszorg te praten",
+        "Dit is een signaal om ingrijpende veranderingen te maken. probeer er niet alleen doorheen te bijten"
+      ]
     }
   },
   "tippSkillTool": {
@@ -484,19 +505,49 @@
     "techniques": {
       "temperature": {
         "label": "Temperatuur",
-        "tagline": "Koel je zenuwstelsel snel af"
+        "tagline": "Koel je zenuwstelsel snel af",
+        "steps": [
+          "Vul een kom met koud water of pak een ice pack.",
+          "Adem diep in en houd vast (als dat comfortabel is).",
+          "Dompel je gezicht 30 seconden onder in koud water, OF houd de ice pack tegen je gezicht/polsen.",
+          "Focus op de fysieke sensatie. kou overstemt emotionele intensiteit.",
+          "Herhaal indien nodig 2–3 keer."
+        ]
       },
       "intense-exercise": {
         "label": "Intensieve beweging",
-        "tagline": "Verbrand emotionele energie"
+        "tagline": "Verbrand emotionele energie",
+        "steps": [
+          "Kies een intensieve beweging: jumping jacks, ter plekke rennen, push-ups of snel traplopen.",
+          "Ga 20 minuten lang zo hard als je kunt. of minstens 5 minuten als 20 niet lukt.",
+          "Focus op je adem en lichaam, niet op de emotie.",
+          "Erna: bouw geleidelijk af, rek uit, drink water.",
+          "Merk op hoe je emotionele intensiteit is veranderd."
+        ]
       },
       "paced-breathing": {
         "label": "Gedoseerde ademhaling",
-        "tagline": "Activeer je kalmerende systeem"
+        "tagline": "Activeer je kalmerende systeem",
+        "steps": [
+          "Ga comfortabel zitten of liggen.",
+          "Adem langzaam in door je neus, tel tot 4.",
+          "Houd 1 telling vast.",
+          "Adem langzaam uit door je mond, tel tot 6.",
+          "De uitademing moet langer zijn dan de inademing. dit activeert je parasympathische systeem.",
+          "Herhaal minstens 2 minuten."
+        ]
       },
       "progressive-muscle": {
         "label": "Progressieve spierontspanning",
-        "tagline": "Laat opgebouwde spanning groep voor groep los"
+        "tagline": "Laat opgebouwde spanning groep voor groep los",
+        "steps": [
+          "Begin bij je voeten. span ze 10 seconden lang zo strak mogelijk aan.",
+          "Laat plotseling los en merk de ontspanning op. Adem.",
+          "Ga verder naar je kuiten, dan je dijen, dan je buik.",
+          "Ga verder: handen → onderarmen → schouders → gezicht.",
+          "Eindig door je hele lichaam tegelijk aan te spannen en dan volledig los te laten.",
+          "Rust 1–2 minuten uit in de ontspanning."
+        ]
       }
     },
     "preRateTitle": "Voordat je begint: beoordeel je spanning",
@@ -524,19 +575,43 @@
     "styles": {
       "secure": {
         "name": "Veilig",
-        "core": "Voelt zich comfortabel bij zowel nabijheid als onafhankelijkheid"
+        "core": "Voelt zich comfortabel bij zowel nabijheid als onafhankelijkheid",
+        "traits": [
+          "Vertrouwt anderen en zichzelf",
+          "Communiceert behoeften openlijk",
+          "Gaat constructief om met conflict",
+          "Kan alleen zijn zonder angst"
+        ]
       },
       "anxious": {
         "name": "Angstig",
-        "core": "Verlangt naar nabijheid maar is bang voor afwijzing"
+        "core": "Verlangt naar nabijheid maar is bang voor afwijzing",
+        "traits": [
+          "Heeft vaak geruststelling nodig",
+          "Extra alert op de stemming van de partner",
+          "Angst voor verlating",
+          "Kan aanklampend worden onder stress"
+        ]
       },
       "avoidant": {
         "name": "Vermijdend",
-        "core": "Hecht waarde aan onafhankelijkheid, oncomfortabel met kwetsbaarheid"
+        "core": "Hecht waarde aan onafhankelijkheid, oncomfortabel met kwetsbaarheid",
+        "traits": [
+          "Trekt zich terug als het intiem wordt",
+          "Moeite met het uiten van emoties",
+          "Hecht veel waarde aan zelfredzaamheid",
+          "Kan afstandelijk of afwijzend overkomen"
+        ]
       },
       "disorganised": {
         "name": "Gedesorganiseerd",
-        "core": "Wil nabijheid maar is er ook bang voor. een dynamiek van trekken en duwen"
+        "core": "Wil nabijheid maar is er ook bang voor. een dynamiek van trekken en duwen",
+        "traits": [
+          "Onvoorspelbaar in relaties",
+          "Moeite met anderen vertrouwen",
+          "Kan wisselen tussen angstig en vermijdend",
+          "Vaak gekoppeld aan vroege trauma's"
+        ]
       }
     }
   },
@@ -550,19 +625,43 @@
     "responses": {
       "fight": {
         "name": "Vechten",
-        "description": "Confrontatie, boosheid, agressie, behoefte om controle te houden"
+        "description": "Confrontatie, boosheid, agressie, behoefte om controle te houden",
+        "signs": [
+          "Opeengeklemde kaak of vuisten",
+          "Verheven stem",
+          "Drang om ruzie te maken",
+          "Je \"opgefokt\" voelen"
+        ]
       },
       "flight": {
         "name": "Vluchten",
-        "description": "Ontsnappen, vermijding, rusteloosheid, drang om weg te gaan"
+        "description": "Ontsnappen, vermijding, rusteloosheid, drang om weg te gaan",
+        "signs": [
+          "Rusteloze benen",
+          "Moeite met stilzitten",
+          "Drang om weg te rennen",
+          "Situaties vermijden"
+        ]
       },
       "freeze": {
         "name": "Bevriezen",
-        "description": "Uitschakelen, verdoving, dissociatie, je vastzitten voelen"
+        "description": "Uitschakelen, verdoving, dissociatie, je vastzitten voelen",
+        "signs": [
+          "Je \"leeg\" voelen",
+          "Niet kunnen bewegen of spreken",
+          "Wegdromen",
+          "Je afgesloten voelen"
+        ]
       },
       "fawn": {
         "name": "Vleien",
-        "description": "Anderen tevredenstellen, overaanpassen, eigen behoeften onderdrukken"
+        "description": "Anderen tevredenstellen, overaanpassen, eigen behoeften onderdrukken",
+        "signs": [
+          "Instemmen om conflict te vermijden",
+          "Moeite met nee zeggen",
+          "De gevoelens van anderen voorrang geven",
+          "Verlies van gevoel van eigen identiteit"
+        ]
       }
     }
   },
@@ -576,18 +675,36 @@
       "hyperarousal": {
         "position": "Boven het venster",
         "description": "Te geactiveerd. vecht-vluchtmodus",
-        "regulation": "Gronding, langzame ademhaling, koud water (TIPP)"
+        "regulation": "Gronding, langzame ademhaling, koud water (TIPP)",
+        "signs": [
+          "Angst, paniek, woede",
+          "Racende gedachten",
+          "Overmatige waakzaamheid",
+          "Moeite met slapen"
+        ]
       },
       "windowOfTolerance": {
         "name": "Tolerantievenster",
         "position": "Optimale zone",
         "description": "Gereguleerd. in staat om te denken, voelen en functioneren",
-        "regulation": "Dit is waar je wilt zijn. het doel van regulatievaardigheden"
+        "regulation": "Dit is waar je wilt zijn. het doel van regulatievaardigheden",
+        "signs": [
+          "Kan emoties verwerken",
+          "Denkt helder na",
+          "Verbonden met het lichaam",
+          "Aanwezig in het moment"
+        ]
       },
       "hypoarousal": {
         "position": "Onder het venster",
         "description": "Uitschakeling. bevries-/instortmodus",
-        "regulation": "Beweging, zintuiglijke prikkels, temperatuurverandering"
+        "regulation": "Beweging, zintuiglijke prikkels, temperatuurverandering",
+        "signs": [
+          "Verdoving, vlakheid",
+          "Loskoppeling, dissociatie",
+          "Je \"beneveld\" voelen",
+          "Gebrek aan energie of motivatie"
+        ]
       }
     }
   },

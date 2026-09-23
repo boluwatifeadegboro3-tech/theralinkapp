@@ -1,38 +1,38 @@
 {
   "header": {
     "title": "Akran Destek Grupları",
-    "backToDashboard": "Kontrol Paneli"
+    "backToDashboard": "Panele Dön"
   },
   "list": {
     "myCircles": "Gruplarım",
-    "availableCircles": "Mevcut Gruplar",
+    "availableCircles": "Kullanılabilir Gruplar",
     "noCircles": "Mevcut grup yok",
     "joinWaitlist": "Bekleme Listesine Katıl"
   },
   "card": {
     "members": "{{count}} üye",
-    "maxSize": "Maksimum {{count}}",
+    "maxSize": "En fazla {{count}}",
     "spotsLeft": "{{count}} yer kaldı",
     "full": "Dolu",
     "join": "Gruba Katıl",
     "leave": "Gruptan Ayrıl",
     "joined": "Katıldı",
     "waitlisted": "Bekleme Listesinde",
-    "nextSession": "Sonraki Oturum",
+    "nextSession": "Sonraki Görüşme",
     "schedule": "Program"
   },
   "session": {
     "notes": "Oturum Notları",
     "keyTakeaways": "Anahtar Çıkarımlar",
-    "actionItems": "Eylem Maddeleri",
+    "actionItems": "Yapılacaklar",
     "saveNotes": "Notları Kaydet",
     "noNotes": "Henüz not yok"
   },
   "agenda": {
     "title": "Oturum Gündemi",
-    "objective": "Hedef",
+    "objective": "Amaç",
     "steps": "Tartışma Adımları",
-    "exercise": "Rehberli Egzersiz"
+    "exercise": "Rehberli Alıştırma"
   },
   "rules": {
     "title": "Topluluk Kuralları",
@@ -42,14 +42,14 @@
     "safeSpace": "Burası güvenli bir alan"
   },
   "waitlist": {
-    "invited": "Davetlisiniz!",
+    "invited": "Davet Edildiniz!",
     "spotAvailable": "Bir yer müsait",
     "acceptInvite": "Daveti Kabul Et",
     "declineInvite": "Reddet",
     "expiresIn": "{{hours}} saat içinde doluyor"
   },
   "topics": {
-    "anxiety": "Anksiyete",
+    "anxiety": "Kaygı",
     "depression": "Depresyon",
     "burnout": "Tükenmişlik",
     "relationships": "İlişkiler",
@@ -78,7 +78,13 @@
     "anotherCircle": "başka bir çevre",
     "premiumGate": {
       "title": "Akran Çevreleri Premium Bir Özelliktir",
-      "description": "Moderatörlü, güvenli grup oturumlarında benzer yolculuklardaki diğer kişilerle bağlantı kurun."
+      "description": "Moderatörlü, güvenli grup oturumlarında benzer yolculuklardaki diğer kişilerle bağlantı kurun.",
+      "features": [
+        "11 konu bazlı destek grubu",
+        "Haftalık canlı görüşmeler",
+        "Profesyonel moderasyon",
+        "Yapılandırılmış gündemler"
+      ]
     },
     "toasts": {
       "couldNotLoadTitle": "Çevreler yüklenemedi",
@@ -98,15 +104,29 @@
       "welcomeToCircleDesc": "Artık aktif bir üyesiniz. Yaklaşan oturumlar için programı kontrol edin.",
       "inviteDeclinedDesc": "Bekleme listesinden çıkarıldınız.",
       "reportSubmittedTitle": "Rapor gönderildi",
-      "reportSubmittedDesc": "Topluluğumuzu güvende tutmamıza yardımcı olduğunuz için teşekkürler."
-    }
+      "reportSubmittedDesc": "Topluluğumuzu güvende tutmamıza yardımcı olduğunuz için teşekkürler.",
+      "errorTitle": "Hata",
+      "onWaitlistTitle": "Bekleme listesindesiniz",
+      "inviteDeclinedTitle": "Davet reddedildi"
+    },
+    "tryAgain": "Tekrar dene"
   },
   "communityRulesCard": {
-    "title": "Topluluk Kuralları"
+    "title": "Topluluk Kuralları",
+    "rules": [
+      "Kendine zarar verme talimatları veya grafik betimlemeler yasaktır.",
+      "Tanı koyma veya tıbbi tavsiye verilemez.",
+      "Saygılı olun: taciz, tehdit, nefret söylemi veya baskı yasaktır.",
+      "Reklam, spam veya platform dışına yönlendirme yasaktır.",
+      "Görüşme gündemlerine ve süre sınırlarına uyun.",
+      "Gizliliğe saygı gösterin. kişisel bilgileri paylaşmayın."
+    ]
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Oturum Gündemi: {{title}}",
-    "sessionSteps": "Oturum Adımları"
+    "sessionSteps": "Oturum Adımları",
+    "objective": "Amaç",
+    "guidedExercise": "Rehberli Alıştırma"
   },
   "waitlistInviteBanner": {
     "spotOpened": "Bir yer açıldı!",
@@ -115,7 +135,8 @@
     "acceptJoin": "Kabul Et ve Katıl",
     "expired": "Süresi Doldu",
     "remainingHoursMinutes": "{{hours}} sa {{minutes}} dk kaldı",
-    "remainingMinutes": "{{minutes}} dk kaldı"
+    "remainingMinutes": "{{minutes}} dk kaldı",
+    "decline": "Reddet"
   },
   "myCirclesSection": {
     "heading": "Çevrem",
@@ -123,6 +144,7 @@
     "dayPlural": "{{day}} günleri",
     "joinSession": "Oturuma Katıl",
     "noLinkYet": "Henüz bağlantı yok",
-    "leave": "Ayrıl"
+    "leave": "Ayrıl",
+    "scheduleTBC": "Program belirlenecek"
   }
 }

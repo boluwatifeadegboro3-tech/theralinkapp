@@ -55,7 +55,7 @@
     "adaptive": "Adaptieve Pacing",
     "adjustedForYou": "Aangepast op basis van je energieniveau",
     "currentCapacity": "Huidige Capaciteit",
-    "capacity": "Current Capacity"
+    "capacity": "Huidige Capaciteit"
   },
   "names": {
     "managing-anxiety": "Angst Beheersen",
@@ -132,6 +132,7 @@
     "whyThisHappens": "Waarom dit gebeurt",
     "whatToDo": "Wat te doen",
     "suggestedTime": "Voorgestelde tijd: {{time}}",
+    "estimatedDuration": "~5 min",
     "todaysAction": "Actie van vandaag",
     "lowEnergyPrefix": "Als vandaag zwaar voelt, telt dit nog steeds mee:",
     "buildingPattern": "Elke keer dat je dit oefent, bouw je aan een patroon waar je geest op kan vertrouwen.",
@@ -179,6 +180,7 @@
     "whatNext": "Wat nu?",
     "repeatLater": "Herhaal dit traject later",
     "repeatLaterDesc": "Kom terug wanneer je het nodig hebt",
+    "startNext": "Start: {{trackName}}",
     "recommendedNextStep": "Aanbevolen volgende stap",
     "joinCircle": "Deelnemen aan {{circleName}}",
     "circleLabel": "Cirkel {{label}}",
@@ -393,7 +395,13 @@
     "saveFeedbackError": "Je feedback kon niet worden opgeslagen, maar je voortgang is nog steeds geregistreerd.",
     "premiumGate": {
       "title": "Begeleide trajecten zijn een Premium-functie",
-      "description": "Ontgrendel alle begeleide zelfhulptrajecten met gestructureerde modules om blijvende vaardigheden op te bouwen."
+      "description": "Ontgrendel alle begeleide zelfhulptrajecten met gestructureerde modules om blijvende vaardigheden op te bouwen.",
+      "features": [
+        "6+ gestructureerde leertrajecten",
+        "Door experts ontworpen modules",
+        "Voortgangsregistratie & mijlpalen",
+        "Gepersonaliseerd tempo"
+      ]
     }
   }
 }

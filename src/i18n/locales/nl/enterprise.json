@@ -189,6 +189,7 @@
     "updateRoleFailedDesc": "Het bijwerken van de rol is mislukt."
   },
   "enterprisePage": {
+    "enterpriseShort": "Enterprise",
     "accountType": "{{type}}-account",
     "licenseType": "{{type}}-licentie",
     "seatsUsed": "{{used}} / {{total}} plekken gebruikt (admin niet meegerekend)"

@@ -110,15 +110,19 @@
     "continueWithTools": "Doorgaan met ondersteuningstools",
     "resources": {
       "samaritans": {
-        "description": "Gratis, 24/7, vertrouwelijk"
+        "name": "Samaritans",
+        "description": "Gratis, 24/7, vertrouwelijk",
+        "display": "116 123"
       },
       "crisisTextLine": {
+        "name": "Crisis Text Line",
         "description": "Sms-ondersteuning, 24/7",
         "display": "Sms SHOUT naar 85258"
       },
       "emergencyServices": {
         "name": "Alarmdiensten",
-        "description": "Direct gevaar"
+        "description": "Direct gevaar",
+        "display": "999"
       }
     }
   },

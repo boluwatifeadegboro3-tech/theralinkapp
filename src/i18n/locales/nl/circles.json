@@ -79,7 +79,13 @@
     "anotherCircle": "een andere cirkel",
     "premiumGate": {
       "title": "Peer-cirkels zijn een Premium-functie",
-      "description": "Maak contact met anderen op een vergelijkbaar pad, in gemodereerde, veilige groepssessies."
+      "description": "Maak contact met anderen op een vergelijkbaar pad, in gemodereerde, veilige groepssessies.",
+      "features": [
+        "11 ondersteuningsgroepen per onderwerp",
+        "Wekelijkse live sessies",
+        "Professionele moderatie",
+        "Gestructureerde agenda's"
+      ]
     },
     "toasts": {
       "couldNotLoadTitle": "Cirkels konden niet worden geladen",
@@ -106,7 +112,15 @@
     }
   },
   "communityRulesCard": {
-    "title": "Community-regels"
+    "title": "Community-regels",
+    "rules": [
+      "Geen instructies voor zelfbeschadiging of grafische beschrijvingen.",
+      "Geen diagnoses of medisch advies.",
+      "Wees respectvol: geen intimidatie, bedreigingen, haat of dwang.",
+      "Geen werving, spam of ronselen buiten het platform om.",
+      "Houd je aan de sessieagenda's en tijdslimieten.",
+      "Respecteer privacy. Deel geen persoonlijke gegevens."
+    ]
   },
   "topicAgendaAccordion": {
     "sessionAgenda": "Sessieagenda: {{title}}",

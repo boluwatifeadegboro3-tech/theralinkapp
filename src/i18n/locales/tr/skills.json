@@ -2,7 +2,7 @@
   "description": "Kişisel aracınızda {{count}} adet terapötik beceri. Her beceri stresi yönetmek, duyguları düzenlemek ve dayanıklılık oluşturmak için istediğiniz zaman kullanabileceğiniz pratik bir alıştırmadır. Daha fazla bilgi edinmek ve pratik yapmaya başlamak için herhangi bir beceriye dokunun.",
   "header": {
     "title": "Beceri Kütüphaneniz",
-    "backToDashboard": "Kontrol Paneli"
+    "backToDashboard": "Panele Dön"
   },
   "search": {
     "placeholder": "Beceri adına, kategoriye veya neye ihtiyacınız olduğuna göre arama yapın...",
@@ -12,14 +12,14 @@
   "list": {
     "allSkills": "Tüm Beceriler",
     "favorites": "Favoriler",
-    "practiced": "Son Pratik",
+    "practiced": "Son Yapılanlar",
     "recommended": "Önerilen"
   },
   "card": {
     "practice": "Pratiğe Başla",
     "duration": "{{minutes}} dk",
     "practiced": "Bunu {{count}} kez uyguladınız",
-    "lastPracticed": "Son uygulanma tarihi: {{date}}",
+    "lastPracticed": "Son yapılış: {{date}}",
     "confidence": "Güven: {{level}}/5"
   },
   "practice": {
@@ -51,17 +51,17 @@
     "veryConfident": "Çok güvenli"
   },
   "streak": {
-    "title": "Pratik Serisi",
+    "title": "Alıştırma Serisi",
     "days": "{{count}} gün",
     "day": "gün serisi",
-    "keepGoing": "Harika gidiyorsunuz. serinizi devam ettirin!",
+    "keepGoing": "Gidişatınız harika. serinizi sürdürün!",
     "startStreak": "Serinizi başlatmak için bugün bir beceri uygulayın!"
   },
   "categories": {
-    "breathing": "Nefes Alma",
+    "breathing": "Nefes",
     "grounding": "Topraklama",
     "mindfulness": "Farkındalık",
-    "relaxation": "Rahatlama",
+    "relaxation": "Gevşeme",
     "cognitive": "Bilişsel",
     "emotional": "Duygu Düzenleme",
     "behavioral": "Davranışsal",
@@ -71,7 +71,7 @@
   },
   "difficulty": {
     "beginner": "Başlangıç",
-    "intermediate": "Orta",
+    "intermediate": "Orta Düzey",
     "advanced": "İleri"
   },
   "daily": {
@@ -84,9 +84,15 @@
     "categories": {
       "all": "Tümü",
       "cognitive": "Düşünme",
-      "social": "İnsanlar"
+      "social": "İnsanlar",
+      "breathing": "Nefes",
+      "grounding": "Topraklama",
+      "behavioral": "Davranış",
+      "emotional": "Duygular"
     },
     "noMatch": "Buna uyan bir beceri yok.",
-    "clearSearch": "Aramayı temizle"
+    "clearSearch": "Aramayı temizle",
+    "searchPlaceholder": "Beceri ara",
+    "searchAriaLabel": "Beceri ara"
   }
 }

@@ -1693,7 +1693,16 @@
     "checkedInPrefix": "Je hebt ingecheckt",
     "timeUnit_one": "keer",
     "timeUnit_other": "keer",
-    "thisWeek": "deze week"
+    "thisWeek": "deze week",
+    "dayLabels": [
+      "M",
+      "D",
+      "W",
+      "D",
+      "V",
+      "Z",
+      "Z"
+    ]
   },
   "pushPermissionPrompt": {
     "dismissAriaLabel": "Herinneringsmelding sluiten",
@@ -1738,7 +1747,21 @@
     "startFullCheckIn": "Volledige check-in starten",
     "loggedToast": "Vastgelegd. Bedankt dat je incheckt.",
     "sessionExpiredToast": "Je sessie moet worden vernieuwd. Log opnieuw in.",
-    "saveFailedToast": "Dat is niet opgeslagen. Je antwoorden staan er nog — probeer het opnieuw."
+    "saveFailedToast": "Dat is niet opgeslagen. Je antwoorden staan er nog — probeer het opnieuw.",
+    "sleepOptions": [
+      "Erg slecht",
+      "Slecht",
+      "Oké",
+      "Goed",
+      "Geweldig"
+    ],
+    "energyOptions": [
+      "Leeg",
+      "Laag",
+      "Stabiel",
+      "Hoog",
+      "Vol"
+    ]
   },
   "savedWorkCard": {
     "title": "Jouw opgeslagen werk",
@@ -2045,7 +2068,12 @@
       "therapist": "Je therapeut ziet dit in de wekelijkse samenvatting.",
       "viewTimeline": "Bekijk tijdlijn",
       "continueHome": "Verder naar home"
-    }
+    },
+    "defaultQuestions": [
+      "Wat komt er in je op terwijl je dit leest?",
+      "Wanneer merkte je dit patroon voor het eerst bij jezelf op?",
+      "Wat zou ondersteunend voelen om hierna te proberen?"
+    ]
   },
   "eveningRitualPage": {
     "steps": {

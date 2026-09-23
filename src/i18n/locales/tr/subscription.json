@@ -7,7 +7,7 @@
   "features": {
     "basicCheckins": "Günde 3 Thera kontrolü",
     "basicGrounding": "Temel topraklama ve nefes egzersizleri",
-    "breathPacing": "Nefes ritmi egzersizleri",
+    "breathPacing": "Nefes ritmi alıştırmaları",
     "readOnlyContent": "Ruh sağlığı kaynak kütüphanesi",
     "limitedSpiral": "Günde 1 Spiral Kesintisi",
     "limitedCalmNow": "Günde 2 Sakin-Şimdi seansı",
@@ -26,7 +26,7 @@
     "subtitle": "Tam ruh sağlığı araç setinizin kilidini açın",
     "monthly": "Aylık",
     "yearly": "Yıllık",
-    "save": "% {{percent}} Tasarruf Edin",
+    "save": "%{{percent}} tasarruf edin",
     "perMonth": "/ay",
     "perYear": "/yıl",
     "subscribe": "Abone Ol",
@@ -57,7 +57,7 @@
   "referral": {
     "title": "Arkadaşını Davet Et",
     "description": "Her arkadaşınız kaydolduğunda {{days}} gün ücretsiz kazanın",
-    "yourCode": "Davet Kodunuz",
+    "yourCode": "Referans Kodunuz",
     "copy": "Kodu Kopyala",
     "copied": "Kopyalandı!",
     "share": "Paylaş",
@@ -68,14 +68,16 @@
   "featureLimitOverlay": {
     "features": {
       "spiral": {
-        "benefit": "En çok ihtiyacınız olduğunda sınırsız kriz desteği"
+        "benefit": "En çok ihtiyacınız olduğunda sınırsız kriz desteği",
+        "title": "Sarmalı Kesme"
       },
       "calmNow": {
         "title": "Sakin-Şimdi",
         "benefit": "Sınırsız kişiselleştirilmiş sakinleştirme teknikleri"
       },
       "aiChat": {
-        "benefit": "Yapay zeka arkadaşınızla sınırsız sohbet"
+        "benefit": "Yapay zeka arkadaşınızla sınırsız sohbet",
+        "title": "Yapay Zeka Giriş Kontrolleri"
       }
     },
     "dailyLimitReached": "Günlük Sınıra Ulaşıldı",
@@ -99,20 +101,27 @@
     "annual": "Yıllık",
     "perYear": "/yıl",
     "subscribeMonthly": "Aylık Abone Ol",
-    "subscribeAnnually": "Yıllık Abone Ol"
+    "subscribeAnnually": "Yıllık Abone Ol",
+    "checkoutErrorTitle": "Hata",
+    "premiumActive": "Premium Aktif",
+    "renewsOn": "{{date}} tarihinde yenilenir",
+    "premium": "Premium",
+    "perMonth": "/ay"
   },
   "subscriptionSuccessModal": {
     "features": {
       "unlimitedCoaching": "Hafızalı sınırsız yapay zeka koçluğu",
       "unlimitedSpiralCalmNow": "Sınırsız Spiral Kesintisi ve Sakin-Şimdi",
       "contextAware": "Bağlama duyarlı, kişiselleştirilmiş yanıtlar",
-      "priorityAccess": "Yeni özelliklere öncelikli erişim"
+      "priorityAccess": "Yeni özelliklere öncelikli erişim",
+      "nightMode": "Gece modu"
     },
     "welcomeTitle": "Premium'a Hoş Geldiniz! 🎉",
     "thankYou": "Abone olduğunuz için teşekkür ederiz! Artık tüm premium özelliklere erişiminiz var.",
     "unlockedFeatures": "Kilidi açılan özellikleriniz:",
     "receiptNotice": "Stripe üzerinden e-postanıza bir makbuz gönderildi.",
-    "tryAiCoaching": "Şimdi Yapay Zeka Koçluğunu Deneyin"
+    "tryAiCoaching": "Şimdi Yapay Zeka Koçluğunu Deneyin",
+    "continueToDashboard": "Panele Devam Et"
   },
   "usageLimitBanner": {
     "dailyLimitReached": "Günlük sınıra ulaşıldı",
@@ -124,8 +133,10 @@
   },
   "page": {
     "meta": {
-      "description": "Theralink aboneliğinizi yönetin."
+      "description": "Theralink aboneliğinizi yönetin.",
+      "title": "Abonelik | Theralink"
     },
-    "backToDashboard": "Kontrol paneline dön"
+    "backToDashboard": "Kontrol paneline dön",
+    "heading": "Abonelik"
   }
 }

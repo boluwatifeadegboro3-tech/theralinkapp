@@ -29,7 +29,7 @@
     "score": "Score",
     "severity": "Ernst Niveau",
     "minimal": "Minimaal",
-    "mild": "Mild",
+    "mild": "Licht",
     "moderate": "Matig",
     "moderatelySevere": "Matig Ernstig",
     "severe": "Ernstig",
@@ -54,6 +54,7 @@
   "history": {
     "cardTitle": "Beoordelingsgeschiedenis",
     "countLabel": "{{count}} {{name}}-beoordelingen",
+    "scoreLabel": "Score: {{score}}/{{max}}",
     "noneYet": "Nog geen {{name}}-beoordelingen",
     "takeFirst": "Doe je eerste beoordeling"
   },
@@ -77,6 +78,7 @@
     "notEnoughData": "Onvoldoende gegevens om een trend te tonen",
     "scoresOverTime": "Je {{name}}-scores in de tijd",
     "pointsChange": "{{arrow}} {{amount}} punten",
+    "scoreTooltip": "Score: {{score}} / {{max}}",
     "zoneMinimal": "Minimaal",
     "zoneMild": "Licht",
     "zoneModerate": "Matig",

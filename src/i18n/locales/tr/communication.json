@@ -6,7 +6,7 @@
     "dateToday": "Bugün",
     "dateYesterday": "Dün",
     "noMessagesYet": "Henüz mesaj yok.",
-    "safeguardingFlag": "Koruma bildirimi",
+    "safeguardingFlag": "Güvenlik bayrağı",
     "messagingPaused": "Mesajlaşma duraklatıldı",
     "messagePlaceholder": "Bir mesaj yazın...",
     "sendMessageAria": "Mesaj gönder",
@@ -30,7 +30,7 @@
     "liveNow": "Şimdi canlı",
     "upcoming": "Yaklaşan",
     "expired": "Süresi doldu",
-    "videoSession": "Video oturumu",
+    "videoSession": "Görüntülü Görüşme",
     "durationMinutes": "({{count}} dk)",
     "startsIn": "Başlıyor {{time}}",
     "zoomReady": "Zoom bağlantısı hazır",
@@ -38,7 +38,7 @@
     "joinInBrowser": "Tarayıcıda katıl",
     "cancelSessionTitle": "Oturum iptal edilsin mi?",
     "cancelSessionDescription": "Bu video oturumunu iptal etmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
-    "keepSession": "Oturumu koru",
+    "keepSession": "Görüşmeyi Sürdür",
     "cancelSession": "Oturumu iptal et"
   },
   "typingIndicator": {

@@ -49,6 +49,7 @@
   },
   "list": {
     "loading": "Prestaties laden...",
+    "countLabel": "({{unlocked}}/{{total}})",
     "noneUnlocked": "Nog geen prestaties behaald.",
     "keepGoing": "Ga zo door om je eerste badge te verdienen!"
   }

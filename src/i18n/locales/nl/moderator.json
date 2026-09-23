@@ -89,7 +89,15 @@
     "noMeetingLinkDescription": "Er is geen meeting-link beschikbaar voor deze cirkel.",
     "riskFlagsLoadLabel": "risicomeldingen",
     "moderationLogsLoadLabel": "moderatielogs",
-    "circlesLoadLabel": "cirkels"
+    "circlesLoadLabel": "cirkels",
+    "heading": "Moderator Console",
+    "logs": "Logs"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Moderator",
+    "roleShort": "Mod",
+    "dashboard": "Dashboard"
   },
   "statsGrid": {
     "activeRiskFlags": "Actieve risicomeldingen",
@@ -107,6 +115,7 @@
     "noFlags": "Geen actieve risicomeldingen. Goed gedaan!"
   },
   "observableCircleCard": {
+    "members": "{{count}}/10",
     "observing": "Observeert",
     "joinMeeting": "Deelnemen aan meeting",
     "leaving": "Verlaten...",

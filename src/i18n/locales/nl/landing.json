@@ -104,8 +104,11 @@
   "heroCards": {
     "therapist": {
       "todayEyebrow": "Vandaag · 4 sessies",
+      "row1Name": "Amara O.",
       "row1Time": "14:00",
+      "row2Name": "James K.",
       "row2Time": "15:30",
+      "row3Name": "Priya S.",
       "row3Time": "17:00",
       "prepEyebrow": "Sessievoorbereiding · Amara O.",
       "checkinsLabel": "check-ins sinds de laatste sessie",
@@ -217,6 +220,7 @@
   },
   "featuresGrid": {
     "headingLead": "Wat verandert er als u",
+    "headingEmphasis": "Theralink gebruikt",
     "subheading": "Betere resultaten voor uw cliënten, zonder uw administratieve last te vergroten.",
     "items": {
       "keepWorking": {
@@ -253,14 +257,17 @@
       "ariaLabel": "Voorbeeld van het Theralink-therapeutdashboard met cliëntoverzicht, sessies van vandaag en een melding",
       "dateEyebrow": "VANDAAG · DI 4 JUN",
       "greeting": "Goedemiddag,",
+      "name": "Dr. Reeves",
       "sessionsAlertLine": "2 sessies vandaag · 1 melding",
       "statActiveLabel": "Actief",
       "statActiveSub": "allemaal betrokken",
       "statTodayLabel": "Vandaag",
       "statTodaySub": "volgende om 14:00",
+      "statCheckInsLabel": "Check-ins",
       "statCheckInsSub": "deze week",
       "statAvgMoodLabel": "Gem. stemming",
       "statAvgMoodSub": "↓ t.o.v. vorige",
+      "clientName": "Amara Osei",
       "stressFlag": "Hoge stress gemarkeerd op dinsdag"
     },
     "client": {

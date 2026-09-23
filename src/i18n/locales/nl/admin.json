@@ -3,6 +3,11 @@
     "title": "Admin Console",
     "backToDashboard": "Dashboard"
   },
+  "adminHeader": {
+    "brand": "Theralink",
+    "roleLabel": "Beheerder",
+    "dashboard": "Dashboard"
+  },
   "tabs": {
     "users": "Gebruikers",
     "circles": "Cirkels",
@@ -100,7 +105,10 @@
   "roleFilterBar": {
     "all": "Alle ({{count}})",
     "users": "Gebruikers ({{count}})",
+    "mods": "Mods ({{count}})",
     "therapists": "Therapeuten ({{count}})",
+    "enterprise": "Enterprise ({{count}})",
+    "partners": "Partners ({{count}})",
     "admins": "Beheerders ({{count}})"
   },
   "riskFlagsTab": {
@@ -116,6 +124,9 @@
     "noNickname": "Geen bijnaam",
     "roleUser": "gebruiker",
     "roleTherapist": "therapeut",
+    "roleModerator": "moderator",
+    "roleEnterpriseShort": "enterprise",
+    "rolePartner": "partner",
     "roleAdmin": "beheerder",
     "freePremium": "Gratis Premium",
     "strikeCount_one": "{{count}} waarschuwing",
@@ -126,6 +137,8 @@
     "selectRoleUser": "Gebruiker",
     "selectRoleTherapist": "Therapeut",
     "selectRoleEnterpriseAdmin": "Enterprise-beheerder",
+    "selectRoleModerator": "Moderator",
+    "selectRolePartner": "Partner",
     "selectRoleAdmin": "Beheerder",
     "addStrike": "+Waarschuwing",
     "revokePremium": "Premium intrekken",
@@ -146,6 +159,8 @@
     "reasonPlaceholder": "Optioneel",
     "suspendForLabel": "Schorsen voor",
     "suspend24h": "24u",
+    "suspend7d": "7d",
+    "suspend30d": "30d",
     "customDaysPlaceholder": "Aangepast aantal dagen",
     "suspend": "Schorsen",
     "banPermanently": "Permanent bannen",

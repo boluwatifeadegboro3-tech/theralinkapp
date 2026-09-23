@@ -173,49 +173,49 @@
     "description": "Learn to recognize common thinking traps.",
     "distortions": [
       {
-        "name": "All-or-nothing thinking",
         "example": "\"If I'm not perfect, I'm a total failure.\"",
-        "fix": "Look for the middle ground. most things exist on a spectrum."
+        "fix": "Look for the middle ground. most things exist on a spectrum.",
+        "name": "All-or-nothing thinking"
       },
       {
-        "name": "Catastrophising",
         "example": "\"I made a mistake at work. I'll definitely get fired.\"",
-        "fix": "Ask: \"What's the most likely outcome?\" not the worst."
+        "fix": "Ask: \"What's the most likely outcome?\" not the worst.",
+        "name": "Catastrophising"
       },
       {
-        "name": "Mind reading",
         "example": "\"They think I'm boring and weird.\"",
-        "fix": "You can't read minds. Check the evidence."
+        "fix": "You can't read minds. Check the evidence.",
+        "name": "Mind reading"
       },
       {
-        "name": "Fortune telling",
         "example": "\"This will definitely go wrong.\"",
-        "fix": "Predictions aren't facts. What's happened in similar situations before?"
+        "fix": "Predictions aren't facts. What's happened in similar situations before?",
+        "name": "Fortune telling"
       },
       {
-        "name": "Emotional reasoning",
         "example": "\"I feel anxious, so something must be dangerous.\"",
-        "fix": "Feelings aren't facts. Anxiety can fire without real danger."
+        "fix": "Feelings aren't facts. Anxiety can fire without real danger.",
+        "name": "Emotional reasoning"
       },
       {
-        "name": "Should statements",
         "example": "\"I should be over this by now.\"",
-        "fix": "Replace \"should\" with \"I'd like to\". it's gentler and more realistic."
+        "fix": "Replace \"should\" with \"I'd like to\". it's gentler and more realistic.",
+        "name": "Should statements"
       },
       {
-        "name": "Labelling",
         "example": "\"I'm such an idiot.\"",
-        "fix": "Describe the behaviour, not the person: \"I made a mistake.\""
+        "fix": "Describe the behaviour, not the person: \"I made a mistake.\"",
+        "name": "Labelling"
       },
       {
-        "name": "Discounting the positive",
         "example": "\"That compliment doesn't count. they were just being nice.\"",
-        "fix": "Would you dismiss a friend's achievement the same way?"
+        "fix": "Would you dismiss a friend's achievement the same way?",
+        "name": "Discounting the positive"
       },
       {
-        "name": "Personalisation",
         "example": "\"My friend cancelled. it must be because of me.\"",
-        "fix": "Consider all possible explanations, not just self-blame."
+        "fix": "Consider all possible explanations, not just self-blame.",
+        "name": "Personalisation"
       }
     ]
   },
@@ -306,16 +306,16 @@
     ],
     "examples": [
       {
-        "critic": "You're so lazy.",
-        "compassionate": "You're feeling tired and struggling with motivation. That's okay.everyone has low-energy days."
+        "compassionate": "You're feeling tired and struggling with motivation. That's okay.everyone has low-energy days.",
+        "critic": "You're so lazy."
       },
       {
-        "critic": "You're a failure.",
-        "compassionate": "You're facing challenges right now. Struggling doesn't define your worth."
+        "compassionate": "You're facing challenges right now. Struggling doesn't define your worth.",
+        "critic": "You're a failure."
       },
       {
-        "critic": "Nobody likes you.",
-        "compassionate": "You're feeling lonely and disconnected. Reaching out takes courage."
+        "compassionate": "You're feeling lonely and disconnected. Reaching out takes courage.",
+        "critic": "Nobody likes you."
       }
     ],
     "saved": "Translation saved!",

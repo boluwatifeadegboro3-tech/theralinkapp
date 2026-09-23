@@ -247,6 +247,7 @@
     "sectionHeading": "Vindbaar zijn voor nieuwe cliënten",
     "sectionDescription": "Theralink kan u vermelden op onze openbare pagina 'Vind een therapeut'. U bepaalt zelf of u vermeld wordt. Wijzigingen zijn direct live.",
     "listMeLabel": "Vermeld mij op de pagina Vind een therapeut van Theralink",
+    "liveBadge": "Live",
     "allFieldsRequired": "Alle velden zijn vereist om live te gaan. Wijzigingen worden direct opgeslagen en opnieuw gepubliceerd.",
     "displayNameLabel": "Openbare weergavenaam",
     "photoLabel": "Foto",
@@ -255,6 +256,7 @@
     "regionLabel": "Regio of stad (VK)",
     "regionPlaceholder": "bijv. Londen, Manchester",
     "bioLabel": "Openbare bio (2 zinnen, max. 280 tekens)",
+    "bioCounter": "{{count}}/280",
     "languagesLabel": "Gesproken talen",
     "accreditationBodyLabel": "Accreditatie-instantie",
     "accreditationBodyPlaceholder": "bijv. BACP",
@@ -272,6 +274,7 @@
     "confirmDeleteProfile": "Uw openbare profiel verwijderen?\n\nHiermee wordt u verwijderd uit Vind een therapeut en worden uw openbare gegevens (foto, bio, focusgebieden, enz.) gewist. Uw account en privégegevens blijven ongewijzigd. U kunt uw vermelding op elk moment opnieuw aanmaken.",
     "sessionFormats": {
       "in_person": "Persoonlijk",
+      "online": "Online",
       "both": "Beide"
     },
     "toasts": {
@@ -292,7 +295,30 @@
       "liveClientsDescription": "Cliënten kunnen u nu vinden en berichten sturen.",
       "profileDeletedTitle": "Openbaar profiel verwijderd",
       "profileDeletedDescription": "U staat niet meer vermeld op Vind een therapeut."
-    }
+    },
+    "modalitySuggestions": [
+      "Integratief",
+      "CGT",
+      "Psychodynamisch",
+      "Persoonsgericht",
+      "Humanistisch",
+      "EMDR",
+      "Schematherapie"
+    ],
+    "languageOptions": [
+      "Engels",
+      "Spaans",
+      "Frans",
+      "Duits",
+      "Italiaans",
+      "Portugees",
+      "Pools",
+      "Arabisch",
+      "Urdu",
+      "Hindi",
+      "Mandarijn",
+      "Kantonees"
+    ]
   },
   "notificationSettingsCard": {
     "title": "Meldingen",
@@ -438,6 +464,7 @@
     "qrAlt": "QR-code voor tweestapsverificatie",
     "manualCodeLabel": "Of voer deze code handmatig in:",
     "codeLabel": "6-cijferige code",
+    "codePlaceholder": "123456",
     "verifyAndEnable": "Verifiëren & inschakelen",
     "dialog": {
       "title": "Tweestapsverificatie instellen",
