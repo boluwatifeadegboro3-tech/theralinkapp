@@ -1913,5 +1913,216 @@
     "defaultClientName": "Cliënt",
     "markComplete": "Markeren als voltooid",
     "completeAndAddNotes": "Voltooien & notities toevoegen"
+  },
+  "quietModeCard": {
+    "loading": "Stille modus laden…",
+    "title": "Stille modus",
+    "saving": "Opslaan…",
+    "description": "Bepaal precies wanneer en hoe Theralink cliëntinformatie toont. Standaard staan de meest privé instellingen aan.",
+    "suppressLabel": "Alle meldingen onderdrukken",
+    "suppressDesc": "Geen push- of e-mailmeldingen. Cliëntsignalen worden alleen getoond wanneer u het dashboard opent.",
+    "prepOnlyLabel": "Alleen sessievoorbereiding",
+    "prepOnlyDesc": "Verberg check-ins en reflecties buiten de 15 minuten voor elke geplande sessie.",
+    "safetyLabel": "Veiligheidsmeldingen altijd tonen",
+    "safetyDesc": "Risico- en veiligheidswaarschuwingen doorbreken de Stille modus. Aanbevolen.",
+    "windowsLabel": "Beschikbaarheidsvensters",
+    "windowsDesc": "Inzichten en samenvattingen worden alleen binnen deze uren afgeleverd.",
+    "add": "Toevoegen",
+    "noWindows": "Geen vensters ingesteld. wanneer meldingen uit staan, blijven alle signalen stil totdat u Theralink opent.",
+    "to": "tot",
+    "removeWindow": "Venster verwijderen",
+    "saveError": "Kon niet opslaan",
+    "daysShort": [
+      "Zo",
+      "Ma",
+      "Di",
+      "Wo",
+      "Do",
+      "Vr",
+      "Za"
+    ]
+  },
+  "pending": {
+    "signOut": "Uitloggen",
+    "reviewTitle": "Aanvraag in behandeling",
+    "reviewDescription": "Bedankt voor uw aanvraag om als zorgverlener bij Theralink aan te sluiten. Ons team beoordeelt uw kwalificaties.",
+    "received": {
+      "title": "Aanvraag ontvangen",
+      "signedInAsPrefix": "Ingelogd als"
+    },
+    "reviewTime": {
+      "title": "Gebruikelijke beoordelingstijd",
+      "body": "meestal binnen enkele minuten, uiterlijk binnen 24 uur. We mailen u zodra er een beslissing is genomen."
+    },
+    "consoleUnlock": {
+      "title": "Uw console wordt ontgrendeld zodra u bent goedgekeurd",
+      "body": "U wordt bij de volgende keer inloggen automatisch naar de Therapeutconsole geleid."
+    },
+    "exploreWhileWait": {
+      "title": "Wilt u de app gebruiken terwijl u wacht?",
+      "body": "Probeer Theralink zoals cliënten dat doen. Check-ins, Momenten, de AI-metgezel. Zo begrijpt u het snelst de ervaring die uw cliënten zullen hebben.",
+      "cta": "Verken Theralink terwijl u wacht"
+    },
+    "contactSupport": "Contact opnemen met support",
+    "emailPrompt": "Of e-mail",
+    "rejected": {
+      "title": "Aanvraag niet goedgekeurd",
+      "description": "We konden uw aanvraag op dit moment niet goedkeuren.",
+      "reasonLabel": "Reden",
+      "reapply": "Opnieuw aanvragen"
+    }
+  },
+  "joinTherapistInvitePage": {
+    "defaultClientName": "Een cliënt",
+    "invitedYouToConnect": "{{name}} heeft u uitgenodigd om verbinding te maken",
+    "invitationNotFound": "Uitnodiging niet gevonden",
+    "foundDescription": "Theralink helpt u deze persoon te ondersteunen tussen sessies door, met alleen wat zij ervoor kiezen te delen.",
+    "notFoundDescription": "Die uitnodigingslink is niet meer geldig. Vraag uw cliënt om een nieuwe te versturen.",
+    "connected": "U bent verbonden. We brengen u naar uw cliëntenlijst…",
+    "signInToAccept": "Log in om te accepteren",
+    "newToTheralink": "Ik ben nieuw bij Theralink",
+    "alreadyAccepted": "Deze uitnodiging is al geaccepteerd.",
+    "acceptAndConnect": "Accepteren en verbinden",
+    "applyAsTherapist": "Aanmelden als therapeut",
+    "notNow": "Niet nu",
+    "connectedToastTitle": "Verbonden",
+    "connectedToastDescription": "Ze verschijnen nu in uw cliëntenlijst.",
+    "errorNotVerifiedTherapist": "Uw account is nog geen goedgekeurd therapeutaccount. Zodra uw aanvraag is goedgekeurd, kunt u deze uitnodiging accepteren.",
+    "errorNotFound": "We konden die uitnodiging niet vinden. Vraag uw cliënt om een nieuwe te versturen.",
+    "errorGeneric": "Die uitnodiging is niet meer actief. Vraag uw cliënt om een nieuwe te versturen."
+  },
+  "therapistBottomNav": {
+    "items": {
+      "home": "Home",
+      "clients": "Cliënten",
+      "requests": "Verzoeken",
+      "alerts": "Meldingen",
+      "messages": "Berichten",
+      "sessions": "Sessies",
+      "insights": "Thera-inzichten",
+      "profile": "Profiel",
+      "analytics": "Analyses",
+      "tasks": "Taken",
+      "workspace": "Werkruimte",
+      "admin": "Facturering & abonnement",
+      "settings": "Instellingen"
+    },
+    "navAriaLabel": "Therapeutnavigatie",
+    "more": "Meer",
+    "navigateToWithBadge": "Ga naar {{label}}, {{count}} wacht op u",
+    "navigateTo": "Ga naar {{label}}"
+  },
+  "practiceInsightsGrid": {
+    "attentionTitle": "Cliënten die aandacht nodig hebben",
+    "missedCheckIns": "↓ {{count}} gemiste check-ins",
+    "decliningMood": "↓ {{count}} dalende stemming",
+    "riskFlags": "↓ {{count}} risicomeldingen",
+    "allOnTrack": "Alle cliënten liggen op koers ✓",
+    "viewClients": "Cliënten bekijken",
+    "engagementTitle": "Betrokkenheid",
+    "active": "actief",
+    "engagementHint": "Gebaseerd op recente check-ins en voltooide reflecties.",
+    "progressTitle": "Voortgangsoverzicht",
+    "improving": "Verbetert: {{count}}",
+    "stable": "Stabiel: {{count}}",
+    "review": "Beoordelen: {{count}}",
+    "activityTitle": "Activiteit tussen sessies",
+    "reflectionsCompleted": "Voltooide reflecties",
+    "pendingResponses": "Openstaande reacties"
+  },
+  "therapistSidebar": {
+    "groups": {
+      "main": "Hoofdmenu",
+      "manage": "Beheren"
+    },
+    "items": {
+      "dashboard": "Dashboard",
+      "clients": "Cliënten",
+      "tasks": "Taken",
+      "requests": "Verzoeken",
+      "messages": "Berichten",
+      "sessions": "Sessies",
+      "workspace": "Werkruimte",
+      "insights": "Thera-inzichten",
+      "notifications": "Meldingen",
+      "analytics": "Analyses",
+      "profile": "Profiel",
+      "admin": "Facturering & abonnement",
+      "settings": "Instellingen"
+    },
+    "ariaNeedsAttention": "{{label}}, {{count}} vraagt aandacht"
+  },
+  "submittedScreen": {
+    "cardTitle": "Uw aanvraag is bij ons klinisch beoordelingsteam",
+    "cardDescription": "Bedankt dat u de tijd heeft genomen om een aanvraag in te dienen. Elke aanvraag wordt zorgvuldig gelezen door een lid van ons team.",
+    "applicationReceived": "Aanvraag ontvangen",
+    "signedInAs": "Ingelogd als <mono>{{email}}</mono>",
+    "submissionOnFile": "Uw aanvraag is veilig geregistreerd.",
+    "reviewTimeTitle": "Gebruikelijke beoordelingstijd",
+    "reviewTimeBody": "meestal binnen enkele minuten, uiterlijk binnen 24 uur. We geven prioriteit aan zorgvuldigheid boven snelheid. sommige aanvragen duren iets langer.",
+    "whatsNextTitle": "Wat er nu gebeurt",
+    "whatsNextBody": "Een klinisch beoordelaar verifieert uw kwalificaties, waarna uw Therapeutconsole automatisch wordt ontgrendeld bij de volgende keer inloggen.",
+    "howWeReachYouTitle": "Hoe we contact met u opnemen",
+    "howWeReachYouBody": "U ontvangt een beslissing per e-mail. Als we nog iets anders nodig hebben, nemen we rechtstreeks contact met u op. neem alstublieft geen contact op met support om de status te checken.",
+    "whileYouWaitTitle": "Terwijl u wacht",
+    "whileYouWaitBody": "U bent van harte welkom om Theralink te ervaren zoals cliënten dat doen. Zo begrijpt u het snelst wat uw toekomstige cliënten zullen voelen.",
+    "exploreWhileYouWait": "Verken Theralink terwijl u wacht",
+    "contactSupport": "Contact opnemen met support",
+    "orEmail": "Of e-mail <mail>info@theralinkapp.me</mail>"
+  },
+  "invitationsPage": {
+    "pageTitle": "Mijn uitnodigingen · Theralink",
+    "pageDescription": "Therapeutuitnodigingen die naar u zijn verstuurd.",
+    "heading": "Therapeutuitnodigingen",
+    "subheading": "Alles wat naar {{email}} is verstuurd.",
+    "empty": "Nog geen uitnodigingen.",
+    "browseTherapists": "Therapeuten bekijken",
+    "defaultName": "Een therapeut",
+    "reviewAndRespond": "Bekijken en reageren",
+    "sent": "Verstuurd {{time}}",
+    "responded": "gereageerd {{time}}",
+    "status": {
+      "pending": "In behandeling",
+      "accepted": "Geaccepteerd",
+      "declined": "Afgewezen",
+      "expired": "Verlopen",
+      "cancelled": "Geannuleerd"
+    }
+  },
+  "therapistNotificationsView": {
+    "groups": {
+      "today": "Vandaag",
+      "yesterday": "Gisteren",
+      "thisWeek": "Eerder deze week",
+      "thisMonth": "Eerder deze maand",
+      "older": "Ouder"
+    },
+    "title": "Meldingen",
+    "subtitleUnread_one": "{{count}} ongelezen. Alles wat een reactie vraagt, staat bij Verzoeken.",
+    "subtitleUnread_other": "{{count}} ongelezen. Alles wat een reactie vraagt, staat bij Verzoeken.",
+    "subtitleCaughtUp": "Alles is bijgewerkt. Alles wat een reactie vraagt, staat bij Verzoeken.",
+    "markAllRead": "Alles markeren als gelezen",
+    "loading": "Laden…",
+    "emptyTitle": "Niets nieuws",
+    "emptyDesc": "Cliëntsignalen en platformupdates verschijnen hier.",
+    "markRead": "Markeren als gelezen",
+    "dismiss": "Sluiten"
+  },
+  "therapistDeleteAccountCard": {
+    "notAuthenticated": "Niet geauthenticeerd",
+    "accountDeletedTitle": "Account verwijderd",
+    "accountDeletedDesc": "Uw therapeutaccount is permanent verwijderd.",
+    "errorTitle": "Fout",
+    "somethingWentWrong": "Er is iets misgegaan.",
+    "deleteAccount": "Account verwijderen",
+    "description": "Verwijder uw therapeutaccount, aanvraag, kwalificaties en cliëntgegevens permanent. Actieve cliënten worden hiervan op de hoogte gebracht. Veiligheidsgerelateerde logs kunnen worden bewaard om aan wet- en regelgeving te voldoen. Dit kan niet ongedaan worden gemaakt.",
+    "deleteMyAccount": "Mijn account verwijderen",
+    "permanentTitle": "Dit is permanent",
+    "confirmDesc": "Typ <strong>DELETE</strong> hieronder om te bevestigen. Uw account en alle bijbehorende therapeutgegevens worden onmiddellijk verwijderd.",
+    "confirmationLabel": "Bevestiging",
+    "typeDeletePlaceholder": "Typ DELETE",
+    "cancel": "Annuleren",
+    "deleting": "Verwijderen…",
+    "deletePermanently": "Permanent verwijderen"
   }
 }

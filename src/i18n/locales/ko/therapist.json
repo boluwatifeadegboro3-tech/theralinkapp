@@ -2119,5 +2119,347 @@
       "submitting": "제출하는 중…",
       "submitForReview": "심사 제출"
     }
+  },
+  "signup": {
+    "arrays": {
+      "specialties": [
+        "불안",
+        "우울",
+        "트라우마 및 PTSD",
+        "관계 문제",
+        "가족 치료",
+        "상실과 애도",
+        "중독 및 회복",
+        "섭식 장애",
+        "강박장애(OCD)",
+        "스트레스 관리",
+        "자존감",
+        "인생 전환기",
+        "LGBTQ+ 이슈",
+        "분노 조절",
+        "커리어 상담",
+        "커플 치료",
+        "아동 및 청소년",
+        "번아웃"
+      ],
+      "languages": [
+        "영어",
+        "스페인어",
+        "프랑스어",
+        "독일어",
+        "아랍어",
+        "힌디어",
+        "우르두어",
+        "포르투갈어",
+        "이탈리아어",
+        "중국어"
+      ],
+      "clientCountries": [
+        "영국",
+        "아일랜드",
+        "미국",
+        "캐나다",
+        "호주",
+        "뉴질랜드",
+        "나이지리아",
+        "남아프리카공화국",
+        "인도",
+        "전 세계 온라인"
+      ],
+      "sessionFormats": [
+        {
+          "value": "online",
+          "label": "온라인"
+        },
+        {
+          "value": "in_person",
+          "label": "대면"
+        },
+        {
+          "value": "both",
+          "label": "온라인 및 대면"
+        }
+      ],
+      "therapyTypes": [
+        {
+          "value": "individual",
+          "label": "개인"
+        },
+        {
+          "value": "couples",
+          "label": "커플"
+        },
+        {
+          "value": "family",
+          "label": "가족"
+        },
+        {
+          "value": "group",
+          "label": "그룹"
+        }
+      ],
+      "safetyItems": [
+        "Theralink는 위기 서비스가 아닌 지원 도구임을 이해합니다",
+        "이 플랫폼에서 상담하는 내담자에 대한 임상적 책임을 수용합니다",
+        "추가적인 대면 지원 없이는 고위험 내담자와 이 플랫폼을 사용하지 않겠습니다",
+        "전문가로서의 의무에 따라 내담자의 비밀을 유지할 것에 동의합니다",
+        "Theralink가 안전 준수를 위해 플랫폼 활동을 감사할 수 있음을 인지합니다"
+      ],
+      "agreementItems": [
+        "제출한 모든 자격 사항과 정보가 정확하며 검증 가능함을 확인합니다",
+        "Theralink 치료사 서비스 약관에 동의합니다",
+        "제 프로필은 승인 후에만 내담자에게 공개된다는 것을 이해합니다",
+        "내담자 메시지에 48시간 이내에 응답할 것에 동의합니다"
+      ]
+    },
+    "schema": {
+      "invalidEmail": "유효한 이메일을 입력하세요",
+      "passwordMin": "비밀번호는 최소 8자 이상이어야 합니다",
+      "passwordsDontMatch": "비밀번호가 일치하지 않습니다",
+      "fullNameRequired": "전체 이름을 입력해 주세요",
+      "professionalTitleRequired": "직함을 입력해 주세요",
+      "invalidUrl": "유효한 URL을 입력하세요",
+      "licenseTypeRequired": "면허 유형을 입력해 주세요",
+      "licenseNumberRequired": "면허 번호를 입력해 주세요",
+      "licensingBodyRequired": "면허 발급 기관을 입력해 주세요",
+      "licenseStateRequired": "주/지역을 입력해 주세요",
+      "degreeRequired": "최고 학위를 입력해 주세요",
+      "institutionRequired": "수여 기관을 입력해 주세요",
+      "graduationYearRequired": "취득 연도를 입력해 주세요",
+      "enterValidYear": "유효한 연도를 입력하세요",
+      "selectSpecialty": "최소 하나의 전문 분야를 선택하세요",
+      "selectModality": "최소 하나의 치료 기법을 선택하세요",
+      "selectTherapyType": "최소 하나의 치료 유형을 선택하세요",
+      "selectLanguage": "최소 하나의 언어를 선택하세요",
+      "selectSessionFormat": "최소 하나의 세션 형식을 선택하세요",
+      "addClientCountry": "내담자를 받을 수 있는 국가 또는 지역을 최소 하나 추가하세요",
+      "countryRequired": "국가를 입력해 주세요",
+      "timezoneRequired": "시간대를 입력해 주세요",
+      "bioMin": "소개는 최소 150자 이상이어야 합니다",
+      "bioMax": "최대 1200자",
+      "whoIWorkWithRequired": "어떤 내담자와 가장 잘 맞는지 설명해 주세요",
+      "availabilitySummaryRequired": "간단한 가능 시간 요약을 추가해 주세요",
+      "hourlyRateRequired": "시간당 요금을 입력해 주세요"
+    },
+    "wizardSteps": {
+      "account": "계정",
+      "safety": "안전",
+      "aboutYou": "자기소개",
+      "agreement": "동의",
+      "submit": "제출"
+    },
+    "header": {
+      "overview": "개요"
+    },
+    "hero": {
+      "title": "치료사로 가입하기",
+      "subtitle": "모든 단계를 완료하여 심사용 지원서를 제출하세요"
+    },
+    "success": {
+      "title": "지원서가 제출되었습니다! 🎉",
+      "body": "저희 팀이 자격 사항을 검토합니다. 보통 몇 분 이내, 늦어도 24시간 이내에 완료됩니다. 결정이 나는 대로 이메일로 알려드리니 받은편지함을 확인해 주세요.",
+      "body2": "기다리시는 동안 내담자와 같은 방식으로 Theralink를 자유롭게 이용해보세요 — 체크인을 해보고, 도구를 둘러보고, 내담자의 경험을 직접 느껴보세요.",
+      "viewStatus": "지원 상태 보기",
+      "exploreWhileWait": "기다리시는 동안 Theralink 둘러보기"
+    },
+    "step1": {
+      "title": "계정 만들기",
+      "subtitle": "Theralink 로그인 정보를 설정하세요",
+      "emailLabel": "이메일 주소 *",
+      "emailPlaceholder": "you@example.com",
+      "passwordLabel": "비밀번호 *",
+      "passwordPlaceholder": "최소 8자",
+      "confirmPasswordLabel": "비밀번호 확인 *",
+      "confirmPasswordPlaceholder": "비밀번호를 다시 입력하세요",
+      "alreadyHaveAccount": "이미 계정이 있으신가요?",
+      "signIn": "로그인",
+      "next": "다음",
+      "signUpFailedTitle": "가입 실패",
+      "signUpNoUserId": "가입은 완료되었지만 사용자 ID를 받지 못했습니다.",
+      "createYourAccount": "계정 만들기",
+      "setUpCredentials": "Theralink 로그인 정보를 설정하세요"
+    },
+    "step2": {
+      "title": "임상 안전",
+      "subtitle": "계속하기 전에 각 항목을 읽고 확인해 주세요. 모든 항목은 필수입니다.",
+      "back": "뒤로",
+      "next": "다음"
+    },
+    "step3": {
+      "title": "자기소개",
+      "subStepLabels": {
+        "1": "개인 정보",
+        "2": "신원 확인 (증명사진 + 정부 발급 신분증)",
+        "3": "전문 면허 정보",
+        "4": "전문 분야, 치료 기법 및 상담 대상",
+        "5": "공개 프로필: 소개, 형식, 가능 시간, 요금",
+        "6": "선택 정보 — 아래 항목은 모두 건너뛸 수 있습니다",
+        "7": "증빙 서류 (선택 사항)"
+      },
+      "headshotRequiredTitle": "증명사진 필요",
+      "headshotRequiredDesc": "계속하려면 전문가다운 증명사진을 업로드해 주세요.",
+      "govIdRequiredTitle": "정부 발급 신분증 필요",
+      "govIdRequiredDesc": "확인을 위해 정부 발급 신분증을 업로드해 주세요.",
+      "tooLargeTitle": "파일이 너무 큽니다",
+      "max5mb": "최대 5MB",
+      "max10mb": "최대 10MB",
+      "uploadFailedTitle": "업로드 실패",
+      "fileTooLargeTitle": "파일이 너무 큽니다",
+      "fileTooLargeDesc": "{{name}} 파일이 5MB를 초과합니다",
+      "invalidTypeTitle": "잘못된 파일 형식",
+      "invalidTypeDesc": "{{name}}은(는) PDF/JPG/PNG 형식이어야 합니다",
+      "sub1": {
+        "fullNameLabel": "전체 이름 *",
+        "fullNamePlaceholder": "Dr. Jane Smith",
+        "emailLabel": "이메일",
+        "emailHint": "계정에서 가져옴",
+        "phoneLabel": "전화번호",
+        "phonePlaceholder": "+1 (555) 123-4567",
+        "titleLabel": "직함 *",
+        "titlePlaceholder": "임상심리사",
+        "websiteLabel": "웹사이트 / LinkedIn (선택 사항)",
+        "websitePlaceholder": "https://linkedin.com/in/yourprofile"
+      },
+      "sub2": {
+        "whyWeAsk": "이 정보를 요청하는 이유: 증명사진은 공개 프로필에서 내담자의 신뢰를 얻는 데 도움이 되며, 진료 승인 전 신원 확인을 위해 정부 발급 신분증이 필요합니다.",
+        "headshotLabel": "전문가 증명사진 *",
+        "headshotHint": "얼굴이 선명하게 보이는 본인 사진이어야 합니다. 로고, 아바타, 단체 사진은 사용할 수 없습니다.",
+        "uploading": "업로드하는 중…",
+        "replacePhoto": "사진 교체",
+        "uploadHeadshot": "증명사진 업로드 (JPG/PNG, 최대 5MB)",
+        "govIdLabel": "정부 발급 신분증 *",
+        "govIdReplace": "신분증 업로드됨 — 클릭하여 교체",
+        "govIdUpload": "여권 / 운전면허증 업로드 (PDF/JPG/PNG, 최대 10MB)",
+        "govIdStorageNote": "비공개로 저장되며, 심사 중 Theralink 관리자에게만 공개됩니다."
+      },
+      "sub3": {
+        "licenseTypeLabel": "면허 유형 *",
+        "licenseTypePlaceholder": "면허 유형 선택",
+        "worldwideNote": "영국 외 지역에서 진료 중이신가요? 언제든 환영합니다. Theralink는 전 세계 전문가들이 이용하고 있으니, 아래에 해당 지역의 규제 기관이나 등록 기관을 입력해 주세요.",
+        "licenseNumberLabel": "면허 번호 *",
+        "licenseNumberPlaceholder": "MFT-12345",
+        "licensingBodyLabel": "면허 발급 기관 *",
+        "licensingBodyPlaceholder": "예: BACP, HCPC, APA, PSI, AHPRA 또는 해당 지역의 규제 기관",
+        "licenseStateLabel": "주 / 지역 *",
+        "licenseStatePlaceholder": "예: California, Ontario, Lagos, 해당 없음",
+        "licenseExpiryLabel": "면허 만료일",
+        "yearsExperienceLabel": "경력 연수 *",
+        "yearsLicensedLabel": "면허 취득 연수 *"
+      },
+      "sub4": {
+        "degreeLabel": "최고 학위 *",
+        "degreePlaceholder": "임상심리학 석사",
+        "institutionLabel": "기관 *",
+        "institutionPlaceholder": "대학교 이름",
+        "graduationYearLabel": "취득 연도 *",
+        "graduationYearPlaceholder": "2015",
+        "specialtiesLabel": "전문 분야 * (해당하는 항목 모두 선택)",
+        "addSpecialtyPlaceholder": "직접 전문 분야 추가…",
+        "add": "추가",
+        "modalitiesLabel": "치료 기법 *",
+        "therapyTypesLabel": "제공하는 치료 유형 *",
+        "minClientAgeLabel": "최소 내담자 연령 *",
+        "maxClientAgeLabel": "최대 내담자 연령 *"
+      },
+      "sub5": {
+        "bioLabel": "전문가 소개 * (150~1200자)",
+        "bioPlaceholder": "잠재 내담자에게 회원님의 접근 방식, 철학, 그리고 치료사로서의 특별함을 소개해주세요...",
+        "countryLabel": "국가 *",
+        "countryPlaceholder": "모든 국가 가능. 예: United Kingdom, Ireland, USA, Nigeria",
+        "timezoneLabel": "시간대 *",
+        "timezonePlaceholder": "Europe/London",
+        "languagesLabel": "구사 언어 *",
+        "sessionFormatsLabel": "세션 형식 *",
+        "clientLocationsLabel": "내담자가 위치할 수 있는 지역은? *",
+        "clientLocationsHint": "면허, 보험, 전문 규정에 따라 내담자를 받을 수 있는 지역을 선택하세요.",
+        "clientLocationNotePlaceholder": "선택 사항인 메모입니다. 예: 영국과 아일랜드 내담자와 온라인으로 상담하며, 현지 규정이 허용하는 경우 해외에서도 상담합니다.",
+        "whoIWorkWithLabel": "어떤 내담자와 가장 잘 맞나요? *",
+        "whoIWorkWithPlaceholder": "가장 강점을 발휘하는 내담자 유형, 고민, 또는 상황을 설명해주세요.",
+        "availabilitySummaryLabel": "가능 시간 요약 *",
+        "availabilitySummaryPlaceholder": "예: 평일 저녁 온라인, 화요일과 목요일 오후 대면.",
+        "currencyRateLabel": "통화 및 시간당 요금 *",
+        "currencyPlaceholder": "통화",
+        "ratePlaceholder": "150"
+      },
+      "sub6": {
+        "intro": "여기 있는 모든 항목은 선택 사항입니다. 입력한 내용은 공개 프로필에 표시되어 내담자가 자신에게 맞는 치료사인지 판단하는 데 도움이 됩니다.",
+        "professionalExtras": "추가 전문 정보",
+        "introVideoLabel": "소개 영상 URL",
+        "introVideoPlaceholder": "https://youtube.com/…",
+        "certificationsLabel": "추가 자격증",
+        "certificationsPlaceholder": "EMDR 레벨 2, 가트맨 요법 레벨 3…",
+        "membershipsLabel": "회원 자격",
+        "membershipsPlaceholder": "BACP 회원, APA 회원…",
+        "awardsLabel": "수상 경력",
+        "publicationsLabel": "출판물",
+        "practiceDetails": "진료 세부 정보",
+        "slidingScaleLabel": "슬라이딩 스케일 요금제",
+        "slidingScaleNotePlaceholder": "슬라이딩 스케일 제공 내용을 간단히 설명해주세요",
+        "insuranceLabel": "적용 가능한 보험 (쉼표로 구분)",
+        "insurancePlaceholder": "Aetna, BUPA, Cigna",
+        "officeAddressLabel": "사무실 주소",
+        "cancellationPolicyLabel": "취소 정책",
+        "sessionLengthLabel": "세션 길이 (분)",
+        "responseTimeLabel": "평균 응답 시간 (시간)",
+        "eveningAvailabilityLabel": "저녁 시간 가능",
+        "weekendAvailabilityLabel": "주말 가능",
+        "freeConsultationLabel": "무료 초기 상담",
+        "accessibilityNotesLabel": "접근성 안내",
+        "accessibilityNotesPlaceholder": "예: 휠체어 접근 가능한 사무실, 자막 제공 화상 세션",
+        "personalInclusive": "개인 및 포용성 정보",
+        "pronounsLabel": "대명사",
+        "pronounsPlaceholder": "she/her, he/him, they/them",
+        "welcomeMessageLabel": "환영 메시지",
+        "welcomeMessagePlaceholder": "프로필 상단에 표시될 짧은 인사말",
+        "firstSessionLabel": "첫 세션에서 기대할 수 있는 것",
+        "philosophyLabel": "치료 철학",
+        "calendarPreferencesLabel": "일정 선호 사항",
+        "calendarPreferencesPlaceholder": "예: 최소 24시간 전 예약",
+        "culturalExpertiseLabel": "문화적 전문성 (쉼표로 구분)",
+        "culturalExpertisePlaceholder": "남아시아 디아스포라, 중동/북아프리카 문화",
+        "lgbtqLabel": "LGBTQ+ 친화적",
+        "faithBasedLabel": "신앙 기반 상담"
+      },
+      "sub7": {
+        "uploading": "업로드하는 중…",
+        "clickToUpload": "클릭하여 업로드 (PDF, JPG, PNG, 최대 5MB)",
+        "documentsOptional": "서류 제출은 선택 사항이지만 심사 속도를 높일 수 있습니다."
+      },
+      "back": "뒤로",
+      "next": "다음",
+      "continue": "계속"
+    },
+    "step4": {
+      "title": "플랫폼 이용 동의",
+      "subtitle": "각 항목을 읽고 확인해 주세요. 제출을 위해 모든 항목이 필요합니다.",
+      "viewTerms": "약관 보기 →",
+      "back": "뒤로",
+      "next": "다음"
+    },
+    "step5": {
+      "title": "검토 및 제출",
+      "subtitle": "아래 정보를 확인한 후 심사용 지원서를 제출하세요.",
+      "summaryTitle": "지원서 요약",
+      "name": "이름",
+      "email": "이메일",
+      "titleLabel": "직함",
+      "licence": "면허",
+      "specialties": "전문 분야",
+      "documents": "서류",
+      "documentsUploaded": "{{count}}개 업로드됨",
+      "whatHappensNext": "다음 단계는?",
+      "next1": "저희 팀이 보통 몇 분 이내, 늦어도 24시간 이내에 지원서를 검토합니다",
+      "next2": "추가 확인을 위해 연락드릴 수 있습니다",
+      "next3": "결정이 나면 이메일로 알려드립니다",
+      "back": "뒤로",
+      "submitting": "제출하는 중…",
+      "submitApplication": "지원서 제출"
+    },
+    "submitErrors": {
+      "genericFallback": "문제가 발생했습니다. 다시 시도해 주세요.",
+      "duplicateKey": "이미 제출된 지원서가 있습니다. 새로고침하면 상태 페이지로 이동합니다.",
+      "malformedArray": "목록 항목(전문 분야, 치료 기법, 언어, 보험, 문화적 전문성) 중 하나에 예상치 못한 텍스트가 포함되어 있습니다. 해당 단계를 다시 열어 항목을 다시 선택해 주세요.",
+      "submissionFailedTitle": "제출 실패"
+    }
   }
 }
