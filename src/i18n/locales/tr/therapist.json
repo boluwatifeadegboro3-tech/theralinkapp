@@ -1836,7 +1836,630 @@
       "notAccepting": "Şu anda yeni danışan kabul etmiyor."
     },
     "toasts": {
-      "requestSentTitle": "İstek gönderildi"
+      "requestSentTitle": "İstek gönderildi",
+      "requestSentDesc": "Terapist isteğinizi inceleyecek. Bağlantılar altından takip edebilirsiniz.",
+      "errorTitle": "Hata",
+      "sendFailed": "İstek gönderilemedi.",
+      "cancelledTitle": "İstek iptal edildi",
+      "cancelledDesc": "İstediğiniz zaman yeni bir istek gönderebilirsiniz.",
+      "cancelFailed": "İstek iptal edilemedi."
+    },
+    "verifiedBadge": "Doğrulandı",
+    "yearsExperience": "{{years}}+ yıl deneyim",
+    "worksWithClientsIn": "{{list}} bölgelerindeki danışanlarla çalışıyor",
+    "accepting": "Yeni danışan kabul ediyor",
+    "notCurrentlyAccepting": "Şu anda kabul etmiyor",
+    "aboutName": "{{firstName}} Hakkında",
+    "shortIntroduction": "Kısa tanıtım",
+    "areasICanHelpWith": "Yardımcı olabileceğim alanlar",
+    "whoIWorkWith": "Kimlerle çalışıyorum",
+    "goodFitIf": "Şu durumlarda sizin için iyi bir uyum olabilirim…",
+    "howIWork": "Nasıl çalışıyorum",
+    "approachesIDrawOn": "Yararlandığım yaklaşımlar",
+    "myStyle": "Tarzım",
+    "whatToExpect": "Ne bekleyebilirsiniz",
+    "experience": "Deneyim",
+    "yearsOfPractice": "{{years}}+ yıllık uygulama",
+    "verifiedByTheralink": "Theralink tarafından doğrulandı",
+    "practicalInformation": "Pratik bilgiler",
+    "fee": "Ücret",
+    "perSession": "seans başına",
+    "sessionLength": "Seans süresi",
+    "minutesValue": "{{minutes}} dakika",
+    "formats": "Biçimler",
+    "timeZone": "Saat dilimi",
+    "responseTimeLabel": "Yanıt süresi",
+    "slidingScale": "Kademeli ücretlendirme",
+    "availableOnRequest": "Talep üzerine mevcut",
+    "languages": "Diller",
+    "accessibilityLabel": "Erişilebilirlik:",
+    "clientLocationsAccepted": "Kabul edilen danışan konumları",
+    "weeklyAvailability": "Haftalık uygunluk",
+    "inclusivitySpecialisms": "Kapsayıcılık ve uzmanlık alanları",
+    "worksInLanguages": "{{count}} dilde çalışıyor",
+    "clientReviews": "Danışan değerlendirmeleri",
+    "introVideoTitle": "Terapist tanıtımı"
+  },
+  "onboarding": {
+    "meta": {
+      "title": "Theralink'e Katıl · Terapist katılımı",
+      "description": "Theralink terapist profilinizi tamamlayın."
+    },
+    "milestones": [
+      {
+        "label": "Profesyonel profil",
+        "why": "Gelecekteki danışanlarınızın, bir form girdisi değil, profilin arkasındaki gerçek uzmanı görmesi için."
+      },
+      {
+        "label": "Belge doğrulama",
+        "why": "Theralink'teki her terapist doğrulanır. Bu adım hem danışanları hem de itibarınızı korur."
+      },
+      {
+        "label": "Uygulama profili",
+        "why": "Yeni danışanlar sizi Terapist Bul'da böyle keşfeder. Sıcak, spesifik ve dürüst olmak en iyi sonucu verir."
+      },
+      {
+        "label": "Eğitim ve öğretim",
+        "why": "Eğitiminizin daha zengin bir resmi, danışanların doğru uyumu bulmasına yardımcı olur."
+      },
+      {
+        "label": "Medya ve web",
+        "why": "Kısa bir tanıtım videosu ve uygulama sitenize bir bağlantı, profillerin 3 kat daha fazla dönüşüm sağlamasını sağlar."
+      },
+      {
+        "label": "Uygulama ayrıntıları",
+        "why": "Seans süresi, iptal politikası, sigorta — danışanların aradığı günlük ayrıntılar."
+      },
+      {
+        "label": "Danışan deneyimi",
+        "why": "Danışanların sizinle ilk seanslarında ne bekleyebilecekleri ve Theralink'i seanslar arasında nasıl kullandığınız."
+      },
+      {
+        "label": "Kapsayıcılık ve uzmanlaşma",
+        "why": "Kültürel yeterlilik ve destekleyici uygulama, danışanların ulaşmaya çalışırken güvende hissetmesine yardımcı olur."
+      },
+      {
+        "label": "Gözden geçir ve gönder",
+        "why": "Son bakış. Küçük, kalite odaklı bir klinisyen ağına katılıyorsunuz."
+      }
+    ],
+    "milestoneProgress": "{{total}} kilometre taşından {{step}}. ·",
+    "optional": "İsteğe bağlı",
+    "milestoneLabel": "Kilometre Taşı {{step}}",
+    "whyWeAsk": "Neden soruyoruz ·",
+    "uploadFailedTitle": "Yükleme başarısız",
+    "couldNotSubmitTitle": "Profilinizi gönderemedik",
+    "couldNotSubmitDesc": "Lütfen tekrar deneyin veya sorun devam ederse destek ile iletişime geçin.",
+    "applicationSavedWarningTitle": "Başvuru uyarıyla kaydedildi",
+    "applicationSavedWarningDescFallback": "Yöneticiler bunu henüz görmeyebilir. Yanıt alamazsanız lütfen destek ile iletişime geçin.",
+    "arrays": {
+      "challenges": [
+        "Yönetim ve notlar",
+        "Danışan ilerlemesini takip etme",
+        "Danışan katılımı",
+        "Seans hazırlığı",
+        "Diğer"
+      ],
+      "referralSources": [
+        "Arama",
+        "Sosyal medya",
+        "Meslektaş",
+        "Konferans",
+        "Diğer"
+      ],
+      "sessionFormats": [
+        {
+          "v": "in_person",
+          "l": "Yüz yüze"
+        },
+        {
+          "v": "online",
+          "l": "Çevrimiçi"
+        },
+        {
+          "v": "both",
+          "l": "Her ikisi"
+        }
+      ],
+      "availabilitySlots": [
+        "Hafta içi sabahları",
+        "Hafta içi öğleden sonraları",
+        "Hafta içi akşamları",
+        "Hafta sonları"
+      ]
+    },
+    "step1": {
+      "titleLabel": "Unvan *",
+      "selectPlaceholder": "Seçin",
+      "fullNameLabel": "Ad Soyad *",
+      "fullNamePlaceholder": "örn. Sarah Johnson",
+      "primaryModalityLabel": "Birincil yöntem *",
+      "modalityOtherPlaceholder": "örn. EMDR, Gestalt…",
+      "clientCountLabel": "Mevcut aktif danışan sayısı *",
+      "clientCountHint": "Kontrol panelinizi kişiselleştirmemize yardımcı olur. Yaklaşık bir sayı yeterli.",
+      "clientCountPlaceholder": "örn. 12",
+      "challengeLabel": "Seanslar arasındaki en büyük zorluk",
+      "challengeHint": "İsteğe bağlı. Bir veya daha fazlasını seçin.",
+      "challengeOtherPlaceholder": "Bize daha fazla anlatın",
+      "referralLabel": "Theralink'i nereden duydunuz? *"
+    },
+    "step2": {
+      "accreditationBodyLabel": "Akreditasyon kurumu *",
+      "accreditationBodyHint": "Çalıştığınız her yerde. Yerel düzenleyicinizi veya sicilinizi seçin.",
+      "accreditationBodyPlaceholder": "Kayıtlı olduğunuz kurumu seçin",
+      "accreditationBodyCustomPlaceholder": "Düzenleyicinizi veya sicilinizi yazın",
+      "registrationNumberLabel": "Kayıt numarası *",
+      "registrationNumberPlaceholder": "örn. 123456",
+      "showAccreditationLabel": "Akreditasyonu herkese açık profilimde göster",
+      "qualificationsLabel": "Nitelikler",
+      "qualificationsHint": "İsteğe bağlı ama önerilir. Danışanlar listelenen belgelere güvenir.",
+      "qualificationsPlaceholder": "örn. Danışmanlık Psikolojisi Yüksek Lisansı",
+      "add": "Ekle",
+      "yearsExperienceLabel": "Deneyim yılı",
+      "yearsExperienceHint": "İsteğe bağlı.",
+      "yearsExperiencePlaceholder": "örn. 8"
+    },
+    "step3": {
+      "photoLabel": "Profil fotoğrafı *",
+      "displayNameLabel": "Herkese açık görünen ad *",
+      "pronounsLabel": "Zamirler",
+      "pronounsHint": "İsteğe bağlı.",
+      "pronounsPlaceholder": "örn. o/onun, onlar/onların",
+      "titleModalityLabel": "Mesleki unvan / yöntem *",
+      "titleModalityPlaceholder": "örn. Bütünleştirici Psikoterapist",
+      "bioLabel": "Kısa biyografi *",
+      "bioHint": "{{count}}/280 · Sıcak, 1-2 cümlelik bir tanıtım.",
+      "bioPlaceholder": "Danışanların sizinle çalışmanın nasıl bir şey olduğunu bilmesi için sıcak, 1-2 cümlelik bir tanıtım.",
+      "locationLabel": "Konum *",
+      "locationPlaceholder": "örn. İstanbul, Türkiye",
+      "sessionFormatLabel": "Seans biçimi *",
+      "languagesLabel": "Çalıştığım diller *",
+      "addLanguagePlaceholder": "Başka bir dil ekle",
+      "focusAreasLabel": "Uzmanlık alanları ve odak noktaları *",
+      "focusAreasHint": "{{count}} seçildi · en az 1 gereklidir. Listelenmiyorsa kendinizinkini ekleyin.",
+      "focusAreaPlaceholder": "Kendi odak alanınızı ekleyin…",
+      "feeLabel": "Seans ücreti",
+      "optionalHint": "İsteğe bağlı.",
+      "feePlaceholder": "örn. 60",
+      "slidingScaleLabel": "Kademeli ücretlendirme mevcut",
+      "availabilityLabel": "Tipik uygunluk",
+      "acceptingClientsLabel": "Şu anda yeni danışan kabul ediyorum"
+    },
+    "step4": {
+      "educationLabel": "Eğitim ve öğretim",
+      "educationHint": "Dereceleriniz, eğitim kurumlarınız ve süpervizyon geçmişiniz.",
+      "educationPlaceholder": "örn. Danışmanlık Psikolojisi Yüksek Lisansı, Edinburgh Üniversitesi (2016). NHS Lothian'da 2 yıllık klinik staj.",
+      "certificationsLabel": "Ek sertifikalar",
+      "certificationsHint": "EMDR, IFS, DBT-Linehan yoğun eğitimi vb.",
+      "certificationsPlaceholder": "örn. EMDR Seviye 2, Sertifikalı IFS Uygulayıcısı",
+      "membershipsLabel": "Mesleki üyelikler",
+      "membershipsPlaceholder": "örn. BACP kayıtlı üye, EMDR Association UK"
+    },
+    "step5": {
+      "introVideoLabel": "Tanıtım videosu URL'si",
+      "introVideoHint": "60-90 saniyelik bir video, danışanların rezervasyon yapmadan önce varlığınızı hissetmesine yardımcı olur.",
+      "introVideoPlaceholder": "https://youtube.com/… veya https://vimeo.com/…",
+      "bannerLabel": "Profil kapak görseli URL'si",
+      "bannerHint": "Herkese açık profilinizin üst kısmı için yatay görsel.",
+      "bannerPlaceholder": "https://…",
+      "websiteLabel": "Uygulama web sitesi",
+      "websitePlaceholder": "https://uygulamaniz.com",
+      "socialLinksLabel": "Sosyal medya bağlantıları",
+      "linkedinPlaceholder": "LinkedIn URL'si",
+      "instagramPlaceholder": "Instagram URL'si",
+      "twitterPlaceholder": "X / Twitter URL'si"
+    },
+    "step6": {
+      "officeAddressLabel": "Ofis adresi",
+      "officeAddressHint": "Yalnızca yüz yüze seanslar sunuyorsanız gösterilir.",
+      "officeAddressPlaceholder": "örn. Bağdat Cad. No:12, İstanbul",
+      "insuranceLabel": "Kabul edilen sigorta",
+      "insuranceHint": "Virgülle ayrılmış. Yalnızca özel ödeme kabul ediyorsanız boş bırakın.",
+      "insurancePlaceholder": "örn. Axa, Allianz, Groupama",
+      "sessionLengthLabel": "Tipik seans süresi (dakika)",
+      "sessionLengthPlaceholder": "örn. 50",
+      "cancellationPolicyLabel": "İptal politikası",
+      "cancellationPolicyPlaceholder": "örn. 24 saat önceden bildirim gerekir, geç iptallerde tam ücret alınır.",
+      "accessibilityLabel": "Erişilebilirlik bilgisi",
+      "accessibilityPlaceholder": "örn. Basamaksız giriş, işitme döngüsü mevcut.",
+      "responseTimeLabel": "Ortalama yanıt süresi",
+      "responseTimePlaceholder": "örn. 24 saat içinde",
+      "eveningWeekendLabel": "Akşam / hafta sonu seansları mevcut",
+      "freeConsultationLabel": "Ücretsiz tanıtım görüşmesi sun"
+    },
+    "step7": {
+      "betweenSessionLabel": "Theralink'i seanslar arasında nasıl kullanıyorsunuz? (zorunlu)",
+      "betweenSessionHint": "Danışanlarınız bunu kontrol panellerinde görür, böylece ne bekleyeceklerini bilirler.",
+      "reviewCadenceLabel": "Danışanların paylaştıklarını ne sıklıkla gözden geçireceksiniz? (zorunlu)",
+      "welcomeMessageLabel": "Karşılama mesajı",
+      "welcomeMessageHint": "Potansiyel danışanların profilinizde okuduğu ilk şey.",
+      "welcomeMessagePlaceholder": "örn. İlk adımı attığınız için teşekkür ederim. Ulaşmak kolay değil — burada olmanıza sevindim.",
+      "firstSessionLabel": "İlk seansta ne beklenmeli",
+      "firstSessionPlaceholder": "örn. Saatin çoğunu sizi buraya getiren şeyin bir resmini oluşturmaya ayıracağız ve nasıl çalıştığım hakkındaki soruları yanıtlayacağım.",
+      "philosophyLabel": "Tedavi felsefesi",
+      "philosophyPlaceholder": "örn. Terapinin işbirlikçi, meraklı ve hem zihinde hem de bedende temellendiğinde en iyi şekilde işlediğine inanıyorum."
+    },
+    "step8": {
+      "lgbtqLabel": "LGBTQ+ dostu uygulama",
+      "lgbtqHint": "Herkese açık profilinizde bir rozet olarak gösterilir.",
+      "faithLabel": "İnanç temelli / maneviyatla bütünleşik",
+      "faithHint": "İnanca dayalı terapi arayan danışanlar için.",
+      "culturalExpertiseLabel": "Kültürel uzmanlık",
+      "culturalExpertiseHint": "Özel eğitim aldığınız veya yaşanmış deneyiminiz olan topluluklar.",
+      "culturalExpertisePlaceholder": "örn. Güney Asya diasporası, birinci nesil göçmenler, karma kültürel aileler."
+    },
+    "step9": {
+      "intro": "Terapist Bul'da tam olarak böyle görüneceksiniz. Düzenlemek için herhangi bir bölüme dokunun.",
+      "yourNameFallback": "Adınız",
+      "accepting": "Yeni danışan kabul ediyor",
+      "notAccepting": "Şu anda kabul etmiyor",
+      "edit": "Düzenle",
+      "about": "Hakkında",
+      "aboutFallback": "Danışanların kim olduğunuzu bilmesi için kısa bir tanıtım ekleyin.",
+      "areasICanHelpWith": "Yardımcı olabileceğim alanlar",
+      "noAreasAdded": "Henüz alan eklenmedi.",
+      "howIWork": "Nasıl çalışıyorum",
+      "howIWorkFallback": "Danışanların ne bekleyeceğini bilmesi için nasıl çalıştığınızı ekleyin.",
+      "credentials": "Belgeler",
+      "yearsShort": "{{years}} yıl",
+      "practicalInformation": "Pratik bilgiler",
+      "perSession": "seans başına {{currency}} {{amount}}",
+      "slidingScaleAvailable": "Kademeli ücretlendirme mevcut",
+      "minutesValue": "{{minutes}} dakika",
+      "addFeeSessionLanguages": "Ücretinizi, seans sürenizi ve dillerinizi ekleyin.",
+      "inclusivitySpecialisms": "Kapsayıcılık ve uzmanlık alanları",
+      "faithInformed": "İnanç temelli",
+      "nothingAddedYet": "Henüz bir şey eklenmedi.",
+      "reviewNotice": "Gönderdiğinizde, klinik inceleme ekibimiz belgelerinizi doğrulayacaktır. Genellikle birkaç dakika içinde, en fazla 24 saat içinde bir e-posta kararı alacaksınız."
+    },
+    "nav": {
+      "back": "Geri",
+      "skipForNow": "Şimdilik atla",
+      "continue": "Devam Et",
+      "submitting": "Gönderiliyor…",
+      "submitForReview": "İncelemeye gönder"
+    }
+  },
+  "signup": {
+    "arrays": {
+      "specialties": [
+        "Anksiyete",
+        "Depresyon",
+        "Travma ve TSSB",
+        "İlişki Sorunları",
+        "Aile Terapisi",
+        "Yas ve Kayıp",
+        "Bağımlılık ve İyileşme",
+        "Yeme Bozuklukları",
+        "OKB",
+        "Stres Yönetimi",
+        "Özgüven",
+        "Yaşam Geçişleri",
+        "LGBTQ+ Konuları",
+        "Öfke Yönetimi",
+        "Kariyer Danışmanlığı",
+        "Çift Terapisi",
+        "Çocuk ve Ergen",
+        "Tükenmişlik"
+      ],
+      "languages": [
+        "İngilizce",
+        "İspanyolca",
+        "Fransızca",
+        "Almanca",
+        "Arapça",
+        "Hintçe",
+        "Urduca",
+        "Portekizce",
+        "İtalyanca",
+        "Mandarin Çincesi"
+      ],
+      "clientCountries": [
+        "Birleşik Krallık",
+        "İrlanda",
+        "Amerika Birleşik Devletleri",
+        "Kanada",
+        "Avustralya",
+        "Yeni Zelanda",
+        "Nijerya",
+        "Güney Afrika",
+        "Hindistan",
+        "Dünya genelinde çevrimiçi"
+      ],
+      "sessionFormats": [
+        {
+          "value": "online",
+          "label": "Çevrimiçi"
+        },
+        {
+          "value": "in_person",
+          "label": "Yüz yüze"
+        },
+        {
+          "value": "both",
+          "label": "Çevrimiçi ve yüz yüze"
+        }
+      ],
+      "therapyTypes": [
+        {
+          "value": "individual",
+          "label": "Bireysel"
+        },
+        {
+          "value": "couples",
+          "label": "Çift"
+        },
+        {
+          "value": "family",
+          "label": "Aile"
+        },
+        {
+          "value": "group",
+          "label": "Grup"
+        }
+      ],
+      "safetyItems": [
+        "Theralink'in bir kriz servisi değil, bir destek aracı olduğunu anlıyorum",
+        "Bu platformda çalıştığım danışanlar için klinik sorumluluğu kabul ediyorum",
+        "Platformu ek yüz yüze destek olmadan yüksek riskli danışanlarla kullanmayacağım",
+        "Mesleki yükümlülüklerim doğrultusunda danışan gizliliğini koruyacağımı kabul ediyorum",
+        "Theralink'in güvenlik uyumu için platform etkinliğini denetleyebileceğini kabul ediyorum"
+      ],
+      "agreementItems": [
+        "Sağlanan tüm belgelerin ve bilgilerin doğru olduğunu ve doğrulanabileceğini onaylıyorum",
+        "Theralink Terapist Hizmet Şartları'nı kabul ediyorum",
+        "Profilimin yalnızca onaydan sonra danışanlara görünür olacağını anlıyorum",
+        "Danışan mesajlarına 48 saat içinde yanıt vermeyi kabul ediyorum"
+      ]
+    },
+    "schema": {
+      "invalidEmail": "Geçerli bir e-posta girin",
+      "passwordMin": "Şifre en az 8 karakter olmalıdır",
+      "passwordsDontMatch": "Şifreler eşleşmiyor",
+      "fullNameRequired": "Ad soyad gereklidir",
+      "professionalTitleRequired": "Mesleki unvan gereklidir",
+      "invalidUrl": "Geçerli bir URL girin",
+      "licenseTypeRequired": "Lisans türü gereklidir",
+      "licenseNumberRequired": "Lisans numarası gereklidir",
+      "licensingBodyRequired": "Lisans veren kurum gereklidir",
+      "licenseStateRequired": "Eyalet/Bölge gereklidir",
+      "degreeRequired": "En yüksek nitelik gereklidir",
+      "institutionRequired": "Belgeyi veren kurum gereklidir",
+      "graduationYearRequired": "Mezuniyet yılı gereklidir",
+      "enterValidYear": "Geçerli bir yıl girin",
+      "selectSpecialty": "En az bir uzmanlık alanı seçin",
+      "selectModality": "En az bir terapötik yöntem seçin",
+      "selectTherapyType": "En az bir terapi türü seçin",
+      "selectLanguage": "En az bir dil seçin",
+      "selectSessionFormat": "En az bir seans biçimi seçin",
+      "addClientCountry": "Danışan kabul edebileceğiniz en az bir ülke veya bölge ekleyin",
+      "countryRequired": "Ülke gereklidir",
+      "timezoneRequired": "Saat dilimi gereklidir",
+      "bioMin": "Biyografi en az 150 karakter olmalıdır",
+      "bioMax": "En fazla 1200 karakter",
+      "whoIWorkWithRequired": "Lütfen en iyi çalıştığınız kişileri tanımlayın",
+      "availabilitySummaryRequired": "Lütfen kısa bir uygunluk özeti ekleyin",
+      "hourlyRateRequired": "Saatlik ücret gereklidir"
+    },
+    "wizardSteps": {
+      "account": "Hesap",
+      "safety": "Güvenlik",
+      "aboutYou": "Hakkınızda",
+      "agreement": "Sözleşme",
+      "submit": "Gönder"
+    },
+    "header": {
+      "overview": "Genel Bakış"
+    },
+    "hero": {
+      "title": "Terapist Olarak Katıl",
+      "subtitle": "İnceleme için başvurunuzu göndermek üzere tüm adımları tamamlayın"
+    },
+    "success": {
+      "title": "Başvuru Gönderildi! 🎉",
+      "body": "Ekibimiz belgelerinizi genellikle birkaç dakika içinde, en fazla 24 saat içinde inceleyecek. Gelen kutunuzu takip edin — bir karar verilir verilmez sizi bilgilendireceğiz.",
+      "body2": "Beklerken, Theralink'i danışanların kullandığı gibi kullanabilirsiniz — bir check-in deneyin, araçları keşfedin, deneyimi onların tarafından görün.",
+      "viewStatus": "Başvuru durumunu görüntüle",
+      "exploreWhileWait": "Beklerken Theralink'i keşfedin"
+    },
+    "step1": {
+      "title": "Hesabınızı Oluşturun",
+      "subtitle": "Theralink giriş bilgilerinizi ayarlayın",
+      "emailLabel": "E-posta adresi *",
+      "emailPlaceholder": "siz@ornek.com",
+      "passwordLabel": "Şifre *",
+      "passwordPlaceholder": "En az 8 karakter",
+      "confirmPasswordLabel": "Şifreyi Onayla *",
+      "confirmPasswordPlaceholder": "Şifrenizi tekrar girin",
+      "alreadyHaveAccount": "Zaten bir hesabınız var mı?",
+      "signIn": "Giriş yap",
+      "next": "İleri",
+      "signUpFailedTitle": "Kayıt başarısız",
+      "signUpNoUserId": "Kayıt başarılı oldu ancak kullanıcı kimliği döndürülmedi.",
+      "createYourAccount": "Hesabınızı Oluşturun",
+      "setUpCredentials": "Theralink giriş bilgilerinizi ayarlayın"
+    },
+    "step2": {
+      "title": "Klinik Güvenlik",
+      "subtitle": "Devam etmeden önce lütfen her ifadeyi okuyun ve onaylayın. Tüm öğeler zorunludur.",
+      "back": "Geri",
+      "next": "İleri"
+    },
+    "step3": {
+      "title": "Hakkınızda",
+      "subStepLabels": {
+        "1": "Kişisel bilgiler",
+        "2": "Kimlik ve doğrulama (vesikalık fotoğraf + resmi kimlik)",
+        "3": "Mesleki lisans bilgileri",
+        "4": "Uzmanlık alanları, yöntemler ve kimlerle çalıştığınız",
+        "5": "Herkese açık profil: biyografi, biçimler, uygunluk, ücret",
+        "6": "İsteğe bağlı ayrıntılar — aşağıdaki her şey atlanabilir",
+        "7": "Destekleyici belgeler (isteğe bağlı)"
+      },
+      "headshotRequiredTitle": "Vesikalık fotoğraf gerekli",
+      "headshotRequiredDesc": "Devam etmek için lütfen profesyonel bir vesikalık fotoğraf yükleyin.",
+      "govIdRequiredTitle": "Resmi kimlik gerekli",
+      "govIdRequiredDesc": "Doğrulama için lütfen resmi bir kimlik belgesi yükleyin.",
+      "tooLargeTitle": "Çok büyük",
+      "max5mb": "En fazla 5 MB",
+      "max10mb": "En fazla 10 MB",
+      "uploadFailedTitle": "Yükleme başarısız",
+      "fileTooLargeTitle": "Dosya çok büyük",
+      "fileTooLargeDesc": "{{name}} 5 MB'ı aşıyor",
+      "invalidTypeTitle": "Geçersiz tür",
+      "invalidTypeDesc": "{{name}} PDF/JPG/PNG olmalıdır",
+      "sub1": {
+        "fullNameLabel": "Ad Soyad *",
+        "fullNamePlaceholder": "Dr. Ayşe Yılmaz",
+        "emailLabel": "E-posta",
+        "emailHint": "Hesabınızdan",
+        "phoneLabel": "Telefon Numarası",
+        "phonePlaceholder": "+90 (555) 123-4567",
+        "titleLabel": "Mesleki Unvan *",
+        "titlePlaceholder": "Lisanslı Klinik Psikolog",
+        "websiteLabel": "Web Sitesi / LinkedIn (isteğe bağlı)",
+        "websitePlaceholder": "https://linkedin.com/in/profiliniz"
+      },
+      "sub2": {
+        "whyWeAsk": "Neden soruyoruz: vesikalık fotoğrafınız, herkese açık profilinizde danışanlarla güven inşa eder ve uygulamanızı onaylamadan önce kimliğinizi doğrulamak için resmi bir kimlik belgesi gereklidir.",
+        "headshotLabel": "Profesyonel vesikalık fotoğraf *",
+        "headshotHint": "Bu, yüzünüzün net göründüğü bir fotoğraf olmalıdır; logo, avatar veya grup fotoğrafı olmamalıdır.",
+        "uploading": "Yükleniyor…",
+        "replacePhoto": "Fotoğrafı değiştir",
+        "uploadHeadshot": "Vesikalık fotoğraf yükleyin (JPG/PNG, en fazla 5 MB)",
+        "govIdLabel": "Resmi kimlik belgesi *",
+        "govIdReplace": "Kimlik yüklendi — değiştirmek için tıklayın",
+        "govIdUpload": "Pasaport / ehliyet yükleyin (PDF/JPG/PNG, en fazla 10 MB)",
+        "govIdStorageNote": "Özel olarak saklanır; yalnızca inceleme sırasında Theralink yöneticilerine görünür."
+      },
+      "sub3": {
+        "licenseTypeLabel": "Lisans Türü *",
+        "licenseTypePlaceholder": "Lisans türünü seçin",
+        "worldwideNote": "Birleşik Krallık dışında mı çalışıyorsunuz? Burada size değer veriyoruz. Theralink dünya genelinde uygulayıcılar tarafından kullanılıyor — aşağıya yerel düzenleyicinizi veya kayıt kurumunuzu girin.",
+        "licenseNumberLabel": "Lisans Numarası *",
+        "licenseNumberPlaceholder": "MFT-12345",
+        "licensingBodyLabel": "Lisans veren kurum *",
+        "licensingBodyPlaceholder": "örn. BACP, HCPC, APA, PSI, AHPRA, yerel düzenleyiciniz",
+        "licenseStateLabel": "Eyalet / Bölge *",
+        "licenseStatePlaceholder": "örn. İstanbul, Ankara, Lagos, yok",
+        "licenseExpiryLabel": "Lisans Geçerlilik Süresi",
+        "yearsExperienceLabel": "Deneyim yılı *",
+        "yearsLicensedLabel": "Lisanslı olduğu yıl sayısı *"
+      },
+      "sub4": {
+        "degreeLabel": "En yüksek nitelik *",
+        "degreePlaceholder": "Klinik Psikoloji Yüksek Lisansı",
+        "institutionLabel": "Kurum *",
+        "institutionPlaceholder": "Üniversite adı",
+        "graduationYearLabel": "Mezuniyet yılı *",
+        "graduationYearPlaceholder": "2015",
+        "specialtiesLabel": "Uzmanlık alanları * (geçerli olanların hepsini seçin)",
+        "addSpecialtyPlaceholder": "Özel bir uzmanlık alanı ekleyin…",
+        "add": "Ekle",
+        "modalitiesLabel": "Terapötik yöntemler *",
+        "therapyTypesLabel": "Sunulan terapi türleri *",
+        "minClientAgeLabel": "Minimum danışan yaşı *",
+        "maxClientAgeLabel": "Maksimum danışan yaşı *"
+      },
+      "sub5": {
+        "bioLabel": "Mesleki Biyografi * (150–1200 karakter)",
+        "bioPlaceholder": "Potansiyel danışanlara yaklaşımınızı, felsefenizi ve sizi bir terapist olarak benzersiz kılan şeyi anlatın...",
+        "countryLabel": "Ülke *",
+        "countryPlaceholder": "Herhangi bir ülke. örn. Türkiye, Birleşik Krallık, İrlanda, ABD, Nijerya",
+        "timezoneLabel": "Saat dilimi *",
+        "timezonePlaceholder": "Europe/Istanbul",
+        "languagesLabel": "Konuşulan diller *",
+        "sessionFormatsLabel": "Seans biçimleri *",
+        "clientLocationsLabel": "Danışanlar nerede olabilir? *",
+        "clientLocationsHint": "Lisansınızın, sigortanızın ve mesleki kurallarınızın danışan kabul etmenize izin verdiği konumları seçin.",
+        "clientLocationNotePlaceholder": "İsteğe bağlı not. örn. Türkiye ve İrlanda'daki danışanlarla çevrimiçi çalışıyorum ve yerel kurallar izin verdiğinde uluslararası olarak da çalışıyorum.",
+        "whoIWorkWithLabel": "Kimlerle en iyi çalışıyorsunuz? *",
+        "whoIWorkWithPlaceholder": "Çalışmanızın en güçlü olduğu danışanları, konuları veya bağlamları anlatın.",
+        "availabilitySummaryLabel": "Uygunluk özeti *",
+        "availabilitySummaryPlaceholder": "örn. Hafta içi akşamları çevrimiçi, Salı ve Perşembe öğleden sonraları yüz yüze.",
+        "currencyRateLabel": "Para Birimi ve Saatlik Ücret *",
+        "currencyPlaceholder": "Para birimi",
+        "ratePlaceholder": "150"
+      },
+      "sub6": {
+        "intro": "Buradaki her şey isteğe bağlıdır. Doldurduğunuz alanlar herkese açık profilinizde görünecek ve danışanların sizin doğru uyum olup olmadığınıza karar vermesine yardımcı olacaktır.",
+        "professionalExtras": "Mesleki ekstralar",
+        "introVideoLabel": "Tanıtım videosu URL'si",
+        "introVideoPlaceholder": "https://youtube.com/…",
+        "certificationsLabel": "Ek sertifikalar",
+        "certificationsPlaceholder": "EMDR Seviye 2, Gottman Yöntemi Seviye 3…",
+        "membershipsLabel": "Üyelikler",
+        "membershipsPlaceholder": "BACP üyesi, APA üyesi…",
+        "awardsLabel": "Ödüller",
+        "publicationsLabel": "Yayınlar",
+        "practiceDetails": "Uygulama ayrıntıları",
+        "slidingScaleLabel": "Kademeli fiyatlandırma",
+        "slidingScaleNotePlaceholder": "Kademeli fiyatlandırma teklifinizi kısaca açıklayın",
+        "insuranceLabel": "Kabul edilen sigorta (virgülle ayrılmış)",
+        "insurancePlaceholder": "Axa, Allianz, Groupama",
+        "officeAddressLabel": "Ofis adresi",
+        "cancellationPolicyLabel": "İptal politikası",
+        "sessionLengthLabel": "Seans süresi (dk)",
+        "responseTimeLabel": "Ort. yanıt süresi (saat)",
+        "eveningAvailabilityLabel": "Akşam uygunluğu",
+        "weekendAvailabilityLabel": "Hafta sonu uygunluğu",
+        "freeConsultationLabel": "Ücretsiz ilk görüşme",
+        "accessibilityNotesLabel": "Erişilebilirlik notları",
+        "accessibilityNotesPlaceholder": "örn. Tekerlekli sandalye erişimli ofis, altyazılı video seansları",
+        "personalInclusive": "Kişisel ve kapsayıcı ayrıntılar",
+        "pronounsLabel": "Zamirler",
+        "pronounsPlaceholder": "o/onun, o/onun, onlar/onların",
+        "welcomeMessageLabel": "Karşılama mesajı",
+        "welcomeMessagePlaceholder": "Profilinizin üst kısmında gösterilen kısa bir selamlama",
+        "firstSessionLabel": "İlk seansta ne beklenmeli",
+        "philosophyLabel": "Tedavi felsefesi",
+        "calendarPreferencesLabel": "Takvim tercihleri",
+        "calendarPreferencesPlaceholder": "örn. En az 24 saat önceden rezervasyon",
+        "culturalExpertiseLabel": "Kültürel uzmanlık (virgülle ayrılmış)",
+        "culturalExpertisePlaceholder": "Güney Asya diasporası, MENA kültürleri",
+        "lgbtqLabel": "LGBTQ+ dostu",
+        "faithBasedLabel": "İnanç temelli uygulama"
+      },
+      "sub7": {
+        "uploading": "Yükleniyor…",
+        "clickToUpload": "Yüklemek için tıklayın (PDF, JPG, PNG. en fazla 5 MB)",
+        "documentsOptional": "Belgeler isteğe bağlıdır ancak incelemenizi hızlandırabilir."
+      },
+      "back": "Geri",
+      "next": "İleri",
+      "continue": "Devam Et"
+    },
+    "step4": {
+      "title": "Platform Sözleşmesi",
+      "subtitle": "Lütfen her öğeyi okuyun ve onaylayın. Göndermek için hepsi zorunludur.",
+      "viewTerms": "Şartları Görüntüle →",
+      "back": "Geri",
+      "next": "İleri"
+    },
+    "step5": {
+      "title": "Gözden Geçir ve Gönder",
+      "subtitle": "Aşağıdaki bilgilerinizi kontrol edin, ardından başvurunuzu inceleme için gönderin.",
+      "summaryTitle": "Başvuru Özeti",
+      "name": "Ad",
+      "email": "E-posta",
+      "titleLabel": "Unvan",
+      "licence": "Lisans",
+      "specialties": "Uzmanlık alanları",
+      "documents": "Belgeler",
+      "documentsUploaded": "{{count}} yüklendi",
+      "whatHappensNext": "Sırada ne var?",
+      "next1": "Ekibimiz başvurunuzu genellikle birkaç dakika içinde, en fazla 24 saat içinde inceler",
+      "next2": "Ek doğrulama için sizinle iletişime geçebiliriz",
+      "next3": "Bir karar verildiğinde e-posta ile bilgilendirileceksiniz",
+      "back": "Geri",
+      "submitting": "Gönderiliyor…",
+      "submitApplication": "Başvuruyu Gönder"
+    },
+    "submitErrors": {
+      "genericFallback": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+      "duplicateKey": "Kayıtlı bir başvurunuz zaten var. Yenileyin, durum sayfasına yönlendirileceksiniz.",
+      "malformedArray": "Liste alanlarından biri (uzmanlık alanları, yöntemler, diller, sigorta, kültürel uzmanlık) beklenmedik metin içeriyordu. Lütfen o adımı yeniden açın ve öğeleri yeniden seçin.",
+      "submissionFailedTitle": "Gönderim başarısız"
     }
   }
 }

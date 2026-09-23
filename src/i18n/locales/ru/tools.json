@@ -1,176 +1,176 @@
 {
   "allToolsHub": {
-    "title": "All Tools",
-    "subtitle": "Evidence-based therapeutic tools",
-    "search": "Search tools...",
-    "categories": "Categories",
-    "favorites": "Favorites",
-    "noFavorites": "No favorites yet",
-    "noResults": "No tools match your search",
-    "recentlyUsed": "Recently Used",
-    "back": "Back"
+    "title": "Все инструменты",
+    "subtitle": "Научно обоснованные терапевтические инструменты",
+    "search": "Поиск инструментов...",
+    "categories": "Категории",
+    "favorites": "Избранное",
+    "noFavorites": "Пока нет избранного",
+    "noResults": "По вашему запросу ничего не найдено",
+    "recentlyUsed": "Недавно использованные",
+    "back": "Назад"
   },
   "habitTracker": {
-    "title": "Habit Tracker",
-    "description": "Build consistent daily habits. Check off each day to see your weekly progress.",
-    "addPlaceholder": "e.g., Take medication, Walk 15 min...",
-    "emptyState": "Add your first habit above to start tracking",
-    "habitColumn": "Habit",
-    "habitAdded": "Habit added",
-    "habitRemoved": "Habit removed"
+    "title": "Трекер привычек",
+    "description": "Формируйте устойчивые ежедневные привычки. Отмечайте каждый день, чтобы видеть свой прогресс за неделю.",
+    "addPlaceholder": "например, принять лекарства, пройти 15 минут пешком...",
+    "emptyState": "Добавьте свою первую привычку выше, чтобы начать отслеживание",
+    "habitColumn": "Привычка",
+    "habitAdded": "Привычка добавлена",
+    "habitRemoved": "Привычка удалена"
   },
   "microTaskGoals": {
-    "title": "Micro-Task Goals",
-    "description": "Set a goal, break it into small steps. Small wins build momentum.",
-    "goalPlaceholder": "e.g., Improve sleep routine",
-    "taskPlaceholder": "Add a micro-task...",
-    "emptyState": "Create your first goal to get started",
-    "goalCompleted": "🎉 Goal completed!"
+    "title": "Цели из микро-задач",
+    "description": "Поставьте цель и разбейте её на небольшие шаги. Маленькие победы создают импульс.",
+    "goalPlaceholder": "например, наладить режим сна",
+    "taskPlaceholder": "Добавить микро-задачу...",
+    "emptyState": "Создайте свою первую цель, чтобы начать",
+    "goalCompleted": "🎉 Цель достигнута!"
   },
   "exposureLadder": {
-    "title": "Exposure Ladder",
-    "description": "Gradually face feared situations, starting from the least to most anxiety-provoking.",
-    "addStep": "Add Step",
-    "placeholder": "Describe the feared situation...",
-    "intensityLabel": "Intensity",
-    "markSuccess": "Mark as successful attempt",
-    "recordAttempt": "Record attempt",
-    "emptyState": "No items yet. Add your first fear to begin.",
-    "overallProgress": "Overall Progress",
-    "leastScary": "Least scary",
-    "mostScary": "Most scary",
-    "howToUse": "How to use:",
-    "added": "Added to your ladder",
-    "greatProgress": "Great progress! 🎉",
-    "everyAttempt": "Every attempt builds strength",
-    "cancel": "Cancel"
+    "title": "Лестница экспозиции",
+    "description": "Постепенно встречайтесь с пугающими ситуациями — от вызывающих наименьшую тревогу до наибольшей.",
+    "addStep": "Добавить шаг",
+    "placeholder": "Опишите пугающую ситуацию...",
+    "intensityLabel": "Интенсивность",
+    "markSuccess": "Отметить как успешную попытку",
+    "recordAttempt": "Записать попытку",
+    "emptyState": "Пока нет элементов. Добавьте свой первый страх, чтобы начать.",
+    "overallProgress": "Общий прогресс",
+    "leastScary": "Наименее пугающее",
+    "mostScary": "Наиболее пугающее",
+    "howToUse": "Как пользоваться:",
+    "added": "Добавлено в вашу лестницу",
+    "greatProgress": "Отличный прогресс! 🎉",
+    "everyAttempt": "Каждая попытка укрепляет вашу силу",
+    "cancel": "Отмена"
   },
   "thoughtChallenger": {
-    "title": "Thought Challenger",
-    "description": "Challenge unhelpful thought patterns using CBT techniques.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "evidenceForPlaceholder": "What facts or experiences support this thought? Be honest...",
-    "evidenceAgainstPlaceholder": "What evidence contradicts this thought? Consider...",
-    "balancedPlaceholder": "Write a more balanced, realistic version of the thought...",
-    "prev": "Previous",
-    "next": "Next",
-    "history": "Previous Challenges",
-    "guidingQuestions": "Guiding Questions",
-    "saved": "Thought challenge saved!",
-    "newChallenge": "New Challenge",
-    "saveComplete": "Save & Complete",
-    "howItWorks": "How it works"
+    "title": "Проверка мыслей",
+    "description": "Оспаривайте бесполезные мыслительные паттерны с помощью техник КПТ.",
+    "emotionPlaceholder": "Или введите свою эмоцию...",
+    "evidenceForPlaceholder": "Какие факты или опыт подтверждают эту мысль? Будьте честны...",
+    "evidenceAgainstPlaceholder": "Какие факты противоречат этой мысли? Подумайте...",
+    "balancedPlaceholder": "Напишите более сбалансированную, реалистичную версию мысли...",
+    "prev": "Назад",
+    "next": "Далее",
+    "history": "Предыдущие проверки",
+    "guidingQuestions": "Наводящие вопросы",
+    "saved": "Проверка мысли сохранена!",
+    "newChallenge": "Новая проверка",
+    "saveComplete": "Сохранить и завершить",
+    "howItWorks": "Как это работает"
   },
   "worryTimeScheduler": {
-    "title": "Worry Time Scheduler",
-    "description": "Park your worries here and process them during your scheduled worry time.",
-    "worryPlaceholder": "What's worrying you?",
-    "processPlaceholder": "Is this worry actionable? What can you do about it?",
-    "worryParked": "Worry parked!",
-    "worryParkedDesc": "You can process it during your scheduled worry time.",
-    "worryProcessed": "Worry processed!",
-    "worryProcessedDesc": "Great job working through it.",
-    "parkedWorries": "Parked Worries",
-    "scheduleTime": "Schedule Worry Time",
-    "process": "Process",
-    "park": "Park this worry",
-    "addWorry": "Add a Worry to Process Later",
-    "processTitle": "Process This Worry",
-    "whatDecided": "What did you decide/realize?",
-    "markProcessed": "Mark as Processed"
+    "title": "Планировщик времени для тревог",
+    "description": "Записывайте свои тревоги сюда и прорабатывайте их в запланированное для этого время.",
+    "worryPlaceholder": "Что вас беспокоит?",
+    "processPlaceholder": "Можно ли что-то сделать с этой тревогой? Что именно?",
+    "worryParked": "Тревога отложена!",
+    "worryParkedDesc": "Вы сможете проработать её в запланированное время для тревог.",
+    "worryProcessed": "Тревога проработана!",
+    "worryProcessedDesc": "Отличная работа над этим.",
+    "parkedWorries": "Отложенные тревоги",
+    "scheduleTime": "Запланировать время для тревог",
+    "process": "Проработать",
+    "park": "Отложить эту тревогу",
+    "addWorry": "Добавить тревогу для проработки позже",
+    "processTitle": "Проработать эту тревогу",
+    "whatDecided": "К какому решению или пониманию вы пришли?",
+    "markProcessed": "Отметить как проработанную"
   },
   "energyAudit": {
-    "title": "Energy Audit",
-    "description": "Track what drains and replenishes your energy throughout the day.",
-    "drains": "Energy Drains",
-    "gains": "Energy Gains",
-    "customDrainPlaceholder": "Custom drain...",
-    "customGainPlaceholder": "Custom gain...",
-    "saved": "Energy audit saved!",
-    "savedDesc": "Check your patterns over time.",
-    "cognitiveLoad": "Cognitive Load",
-    "decisions": "Decisions Made"
+    "title": "Аудит энергии",
+    "description": "Отслеживайте, что истощает и восполняет вашу энергию в течение дня.",
+    "drains": "Что истощает энергию",
+    "gains": "Что восполняет энергию",
+    "customDrainPlaceholder": "Свой вариант истощения...",
+    "customGainPlaceholder": "Свой вариант восполнения...",
+    "saved": "Аудит энергии сохранён!",
+    "savedDesc": "Следите за своими паттернами с течением времени.",
+    "cognitiveLoad": "Когнитивная нагрузка",
+    "decisions": "Принятые решения"
   },
   "behavioralActivation": {
-    "title": "Behavioral Activation Log",
-    "description": "Schedule and track mood-boosting activities to fight depression.",
-    "activityPlaceholder": "Or add your own...",
-    "activityAdded": "Activity added!",
-    "activityAddedDesc": "Complete it and rate how it felt.",
-    "niceWork": "Nice work!",
-    "activityLogged": "Activity logged.",
-    "pleasureRating": "Pleasure",
-    "masteryRating": "Mastery",
-    "suggested": "Suggested Activities"
+    "title": "Журнал поведенческой активации",
+    "description": "Планируйте и отслеживайте активности, поднимающие настроение, чтобы бороться с депрессией.",
+    "activityPlaceholder": "Или добавьте свой вариант...",
+    "activityAdded": "Активность добавлена!",
+    "activityAddedDesc": "Выполните её и оцените свои ощущения.",
+    "niceWork": "Отличная работа!",
+    "activityLogged": "Активность записана.",
+    "pleasureRating": "Удовольствие",
+    "masteryRating": "Мастерство",
+    "suggested": "Рекомендуемые активности"
   },
   "focusBlock": {
-    "title": "Focus Block Scheduler",
-    "description": "Structure focus sessions with built-in breaks to manage attention.",
-    "completedPlaceholder": "Describe what you completed…",
-    "distractionPlaceholder": "What's distracting you?",
-    "start": "Start Focus",
-    "pause": "Pause",
-    "resume": "Resume",
-    "reset": "Reset",
-    "focusTime": "Focus Time",
-    "breakTime": "Break Time",
-    "distractions": "Distractions"
+    "title": "Планировщик блоков фокусировки",
+    "description": "Структурируйте сессии фокусировки со встроенными перерывами для управления вниманием.",
+    "completedPlaceholder": "Опишите, что вы выполнили…",
+    "distractionPlaceholder": "Что вас отвлекает?",
+    "start": "Начать фокусировку",
+    "pause": "Пауза",
+    "resume": "Продолжить",
+    "reset": "Сбросить",
+    "focusTime": "Время фокусировки",
+    "breakTime": "Время перерыва",
+    "distractions": "Отвлечения"
   },
   "ruminationTimer": {
-    "title": "Rumination Timer",
-    "description": "Set a time limit for worry, then practice letting go.",
-    "timesUp": "Time's up!",
-    "timesUpDesc": "Your dedicated worry time has ended.",
-    "addTopic": "Add a topic",
-    "addTopicDesc": "What do you want to think about during this time?",
-    "sessionSaved": "Session saved!",
-    "sessionSavedDesc": "You're building healthier thinking patterns.",
-    "insightPlaceholder": "Did you gain any insights? Is this worry actionable?",
-    "thoughtPlaceholder": "Write down what's on your mind..."
+    "title": "Таймер руминации",
+    "description": "Установите лимит времени на тревожные размышления, а затем практикуйте отпускание.",
+    "timesUp": "Время вышло!",
+    "timesUpDesc": "Ваше выделенное время для тревог закончилось.",
+    "addTopic": "Добавить тему",
+    "addTopicDesc": "О чём вы хотите подумать в это время?",
+    "sessionSaved": "Сессия сохранена!",
+    "sessionSavedDesc": "Вы формируете более здоровые паттерны мышления.",
+    "insightPlaceholder": "Пришли ли вы к каким-то инсайтам? Можно ли что-то сделать с этой тревогой?",
+    "thoughtPlaceholder": "Запишите, что у вас на уме..."
   },
   "worryTree": {
-    "title": "Worry Tree",
-    "description": "A decision tree to help you process worries effectively.",
-    "worryPlaceholder": "I'm worried about...",
-    "actionableMessage": "You've made a plan. Now take that first small step.",
-    "releaseMessage": "You've chosen to release what you can't control. That takes strength.",
-    "isActionable": "Is this actionable?",
-    "yes": "Yes",
-    "no": "No",
-    "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "title": "Дерево тревог",
+    "description": "Дерево решений, которое поможет эффективно прорабатывать тревоги.",
+    "worryPlaceholder": "Меня беспокоит...",
+    "actionableMessage": "Вы составили план. Теперь сделайте первый маленький шаг.",
+    "releaseMessage": "Вы решили отпустить то, что не можете контролировать. Это требует силы.",
+    "isActionable": "Можно ли что-то с этим сделать?",
+    "yes": "Да",
+    "no": "Нет",
+    "whatCanYouDo": "Что вы можете с этим сделать?",
+    "startOver": "Начать заново"
   },
   "anxietyCycle": {
-    "title": "The Anxiety Cycle",
-    "description": "Understand how anxiety maintains itself through avoidance.",
+    "title": "Цикл тревоги",
+    "description": "Поймите, как тревога поддерживает сама себя через избегание.",
     "steps": {
       "trigger": {
-        "label": "Trigger",
-        "description": "An event or situation. real or imagined"
+        "label": "Триггер",
+        "description": "Событие или ситуация — реальная или воображаемая"
       },
       "anxiousThought": {
-        "label": "Anxious thought",
-        "description": "\"What if something bad happens?\". catastrophic interpretation"
+        "label": "Тревожная мысль",
+        "description": "«А что, если случится что-то плохое?» — катастрофическая интерпретация"
       },
       "physicalResponse": {
-        "label": "Physical response",
-        "description": "Heart racing, sweating, tension. the body's alarm system"
+        "label": "Физическая реакция",
+        "description": "Учащённое сердцебиение, потливость, напряжение — сигнал тревоги тела"
       },
       "avoidance": {
-        "label": "Avoidance",
-        "description": "Escaping or avoiding the feared situation"
+        "label": "Избегание",
+        "description": "Побег от пугающей ситуации или её избегание"
       },
       "reinforcement": {
-        "label": "Reinforcement",
-        "description": "The brain learns: \"Avoidance = safety\". anxiety grows stronger"
+        "label": "Закрепление",
+        "description": "Мозг усваивает: «Избегание = безопасность» — тревога усиливается"
       }
     },
-    "breakCycle": "Break the cycle",
-    "tryTool": "Try a tool"
+    "breakCycle": "Разорвать цикл",
+    "tryTool": "Попробовать инструмент"
   },
   "cognitiveDistortions": {
-    "title": "Cognitive Distortions Guide",
-    "description": "Learn to recognize common thinking traps.",
+    "title": "Путеводитель по когнитивным искажениям",
+    "description": "Научитесь распознавать распространённые ловушки мышления.",
     "distortions": [
       {
         "name": "All-or-nothing thinking",
@@ -220,8 +220,8 @@
     ]
   },
   "boundaryBuilder": {
-    "title": "Boundary Builder",
-    "description": "Define and practice healthy boundaries in relationships.",
+    "title": "Конструктор границ",
+    "description": "Определяйте и практикуйте здоровые границы в отношениях.",
     "examples": [
       {
         "area": "Work",
@@ -239,66 +239,66 @@
         "response": "I have a commitment until 9am. Can we meet after?"
       }
     ],
-    "boundaryPlaceholder": "What limit are you setting?",
-    "responsePlaceholder": "What will you say when this boundary is tested?",
-    "boundaryAdded": "Boundary added!",
-    "boundaryAddedDesc": "You're building healthier limits.",
-    "enforced": "Great job!",
-    "enforcedDesc": "Boundary enforced.",
-    "area": "Area",
-    "addBoundary": "Add Boundary"
+    "boundaryPlaceholder": "Какую границу вы устанавливаете?",
+    "responsePlaceholder": "Что вы скажете, если эту границу попытаются нарушить?",
+    "boundaryAdded": "Граница добавлена!",
+    "boundaryAddedDesc": "Вы выстраиваете более здоровые ограничения.",
+    "enforced": "Отличная работа!",
+    "enforcedDesc": "Граница соблюдена.",
+    "area": "Область",
+    "addBoundary": "Добавить границу"
   },
   "communicationTemplates": {
-    "title": "Communication Templates",
-    "description": "Ready-to-use scripts for difficult conversations.",
-    "customizePlaceholder": "Customize your script...",
-    "copied": "Copied to clipboard!",
-    "customize": "Customize",
+    "title": "Шаблоны общения",
+    "description": "Готовые сценарии для сложных разговоров.",
+    "customizePlaceholder": "Настройте свой сценарий...",
+    "copied": "Скопировано в буфер обмена!",
+    "customize": "Настроить",
     "templates": {
       "sayingNo": {
-        "title": "Saying No Gracefully",
-        "script": "Thank you for thinking of me. I'm not able to [request] right now. I appreciate you understanding."
+        "title": "Как вежливо отказать",
+        "script": "Спасибо, что подумали обо мне. Сейчас я не могу [просьба]. Буду благодарен(на) за понимание."
       },
       "askingForHelp": {
-        "title": "Asking for Help",
-        "script": "I'm struggling with [situation] and could really use some support. Would you be able to help me with [specific ask]? It would mean a lot to me."
+        "title": "Как попросить о помощи",
+        "script": "Мне трудно справиться с [ситуация], и поддержка была бы очень кстати. Не могли бы вы помочь мне с [конкретная просьба]? Это очень много для меня значит."
       },
       "feedback": {
-        "title": "Giving Constructive Feedback",
-        "script": "I've noticed [specific behavior] and I wanted to share my perspective. I think [observation/impact]. What's your take on this? I'm open to hearing your side."
+        "title": "Как дать конструктивную обратную связь",
+        "script": "Я заметил(а) [конкретное поведение] и хотел(а) бы поделиться своим взглядом. Мне кажется, [наблюдение/влияние]. А как вы это видите? Я открыт(а) услышать вашу точку зрения."
       },
       "apology": {
-        "title": "Apologizing Sincerely",
-        "script": "I want to apologize for [specific action]. I can see how that affected you, and I take responsibility for my part. I'm committed to [specific change]. Can we talk about how to move forward?"
+        "title": "Как искренне извиниться",
+        "script": "Я хочу извиниться за [конкретное действие]. Я вижу, как это на вас повлияло, и беру на себя ответственность за свою часть. Я намерен(а) [конкретное изменение]. Может, обсудим, как двигаться дальше?"
       },
       "difficultConversation": {
-        "title": "Starting a Difficult Conversation",
-        "script": "There's something I've been meaning to bring up. I've been feeling [emotion] because I need more [need]. Would you be open to [specific request]?"
+        "title": "Как начать трудный разговор",
+        "script": "Мне давно хотелось кое-что обсудить. Я чувствую [эмоция], потому что мне не хватает [потребность]. Готовы ли вы [конкретная просьба]?"
       }
     }
   },
   "crisisCopingPlan": {
-    "title": "Crisis Coping Plan",
-    "description": "Create a personalized safety plan for difficult moments.",
-    "warningSigns": "Warning Signs",
-    "copingStrategies": "Coping Strategies",
-    "trustedContacts": "Trusted Contacts",
-    "professionals": "Professionals",
-    "safeEnvironment": "Safe Environment",
-    "reasonsToLive": "Reasons to Live",
-    "namePlaceholder": "Name",
-    "phonePlaceholder": "Phone",
-    "serviceNamePlaceholder": "Name / Service",
-    "safeEnvironmentPlaceholder": "Steps you can take to make your environment safer...",
-    "reasonsPlaceholder": "What matters most to you. people, goals, values...",
-    "saved": "Plan saved!",
-    "savedDesc": "Your crisis coping plan has been updated."
+    "title": "План преодоления кризиса",
+    "description": "Составьте персональный план безопасности на трудные моменты.",
+    "warningSigns": "Тревожные признаки",
+    "copingStrategies": "Стратегии совладания",
+    "trustedContacts": "Доверенные контакты",
+    "professionals": "Специалисты",
+    "safeEnvironment": "Безопасная среда",
+    "reasonsToLive": "Причины жить",
+    "namePlaceholder": "Имя",
+    "phonePlaceholder": "Телефон",
+    "serviceNamePlaceholder": "Название / служба",
+    "safeEnvironmentPlaceholder": "Шаги, которые вы можете предпринять, чтобы сделать своё окружение безопаснее...",
+    "reasonsPlaceholder": "Что важнее всего для вас — люди, цели, ценности...",
+    "saved": "План сохранён!",
+    "savedDesc": "Ваш план преодоления кризиса обновлён."
   },
   "innerCriticTranslator": {
-    "title": "Inner Critic Translator",
-    "description": "Transform harsh self-talk into compassionate language.",
-    "criticPlaceholder": "Write the harsh thing you're telling yourself...",
-    "compassionatePlaceholder": "Rewrite with kindness and understanding...",
+    "title": "Переводчик внутреннего критика",
+    "description": "Превращайте резкий внутренний диалог в сострадательный.",
+    "criticPlaceholder": "Запишите то резкое, что вы говорите себе...",
+    "compassionatePlaceholder": "Перепишите с добротой и пониманием...",
     "guidingPrompts": [
       "What would you say to a friend in this situation?",
       "What's the fear or need behind this criticism?",
@@ -318,92 +318,92 @@
         "compassionate": "You're feeling lonely and disconnected. Reaching out takes courage."
       }
     ],
-    "saved": "Translation saved!",
-    "journal": "Journal"
+    "saved": "Перевод сохранён!",
+    "journal": "Дневник"
   },
   "sessionPrep": {
-    "title": "Session Prep",
-    "description": "Prepare for your therapy session with guided prompts.",
-    "weekHighlights": "Week Highlights",
-    "weekHighlightsPlaceholder": "Key events, situations, or moments that stood out…",
-    "emotionalTone": "Emotional Tone",
-    "emotionalTonePlaceholder": "Emotional tone of the week. e.g. anxious, more hopeful, exhausted…",
-    "topicToExplore": "Topic to Explore",
-    "topicToExplorePlaceholder": "The topic, theme, or feeling you most want to explore…",
-    "questionsForTherapist": "Questions for Therapist",
-    "questionsPlaceholder": "Anything you've been wondering about or want to ask…",
-    "save": "Save",
-    "saved": "Session prep saved!"
+    "title": "Подготовка к сессии",
+    "description": "Подготовьтесь к терапевтической сессии с помощью наводящих вопросов.",
+    "weekHighlights": "Главное за неделю",
+    "weekHighlightsPlaceholder": "Ключевые события, ситуации или моменты, которые запомнились…",
+    "emotionalTone": "Эмоциональный фон",
+    "emotionalTonePlaceholder": "Эмоциональный фон недели, например: тревожно, с надеждой, устало…",
+    "topicToExplore": "Тема для обсуждения",
+    "topicToExplorePlaceholder": "Тема или чувство, которое вам больше всего хочется обсудить…",
+    "questionsForTherapist": "Вопросы к терапевту",
+    "questionsPlaceholder": "То, о чём вы размышляли или хотите спросить…",
+    "save": "Сохранить",
+    "saved": "Подготовка к сессии сохранена!"
   },
   "triggerTracker": {
-    "title": "Trigger Tracker",
-    "description": "Identify patterns in what triggers strong emotions.",
-    "emotionPlaceholder": "Or type your own emotion...",
-    "addTrigger": "Add Trigger",
-    "situation": "Situation",
-    "emotion": "Emotion",
-    "intensity": "Intensity",
-    "copingUsed": "Coping Used",
-    "emptyState": "No triggers tracked yet"
+    "title": "Трекер триггеров",
+    "description": "Выявляйте паттерны того, что вызывает сильные эмоции.",
+    "emotionPlaceholder": "Или введите свою эмоцию...",
+    "addTrigger": "Добавить триггер",
+    "situation": "Ситуация",
+    "emotion": "Эмоция",
+    "intensity": "Интенсивность",
+    "copingUsed": "Использованная стратегия совладания",
+    "emptyState": "Пока нет отслеженных триггеров"
   },
   "weeklyReflection": {
-    "title": "Weekly Reflection",
-    "description": "Reflect on your week to build self-awareness.",
-    "winsLabel": "Wins & Progress",
-    "winsPlaceholder": "Even small wins count. a good conversation, keeping a habit, feeling proud…",
-    "challengesLabel": "Challenges",
-    "challengesPlaceholder": "Situations, emotions, or patterns that were difficult…",
-    "learningLabel": "Key Learning",
-    "learningPlaceholder": "Not self-criticism. just one honest learning…",
-    "save": "Save",
-    "saved": "Reflection saved!"
+    "title": "Еженедельная рефлексия",
+    "description": "Осмысляйте свою неделю, чтобы развивать осознанность.",
+    "winsLabel": "Победы и прогресс",
+    "winsPlaceholder": "Даже маленькие победы важны: хороший разговор, соблюдение привычки, чувство гордости…",
+    "challengesLabel": "Трудности",
+    "challengesPlaceholder": "Ситуации, эмоции или паттерны, с которыми было трудно…",
+    "learningLabel": "Главный вывод",
+    "learningPlaceholder": "Не самокритика, а один честный вывод…",
+    "save": "Сохранить",
+    "saved": "Рефлексия сохранена!"
   },
   "socialConfidence": {
-    "title": "Social Confidence Tracker",
-    "description": "Track and build confidence in social situations.",
-    "challengePlaceholder": "Describe your social challenge…",
-    "reflectionPlaceholder": "What happened? What did you notice?",
-    "addChallenge": "Add Challenge",
-    "completed": "Completed",
-    "skipped": "Skipped",
-    "pending": "Pending",
-    "emptyState": "No challenges tracked yet"
+    "title": "Трекер уверенности в общении",
+    "description": "Отслеживайте и развивайте уверенность в социальных ситуациях.",
+    "challengePlaceholder": "Опишите своё социальное испытание…",
+    "reflectionPlaceholder": "Что произошло? Что вы заметили?",
+    "addChallenge": "Добавить испытание",
+    "completed": "Выполнено",
+    "skipped": "Пропущено",
+    "pending": "В ожидании",
+    "emptyState": "Пока нет отслеженных испытаний"
   },
   "changeReadiness": {
-    "title": "Change Readiness Worksheet",
-    "description": "Assess where you are in the change process.",
+    "title": "Рабочий лист готовности к переменам",
+    "description": "Оцените, на каком этапе процесса изменений вы находитесь.",
     "stages": {
       "precontemplation": {
-        "name": "Pre-contemplation",
-        "description": "Not yet thinking about changing. or feeling like change isn't possible."
+        "name": "Предразмышление",
+        "description": "Ещё не думаете об изменениях или чувствуете, что перемены невозможны."
       },
       "contemplation": {
-        "name": "Contemplation",
-        "description": "Aware change may be needed. but ambivalent or not yet committed."
+        "name": "Размышление",
+        "description": "Осознаёте, что перемены могут быть нужны, но испытываете сомнения или ещё не готовы."
       },
       "preparation": {
-        "name": "Preparation",
-        "description": "Getting ready. building motivation and planning first steps."
+        "name": "Подготовка",
+        "description": "Готовитесь: формируете мотивацию и планируете первые шаги."
       },
       "action": {
-        "name": "Action",
-        "description": "Actively making changes. effort is high, support is critical."
+        "name": "Действие",
+        "description": "Активно вносите изменения. Усилия велики, поддержка критически важна."
       },
       "maintenance": {
-        "name": "Maintenance",
-        "description": "Sustaining progress. managing setbacks and reinforcing new patterns."
+        "name": "Поддержание",
+        "description": "Удерживаете прогресс: справляетесь с откатами и закрепляете новые паттерны."
       }
     },
-    "save": "Save",
-    "saved": "Worksheet saved!",
-    "history": "History"
+    "save": "Сохранить",
+    "saved": "Рабочий лист сохранён!",
+    "history": "История"
   },
   "common": {
-    "cancel": "Cancel",
-    "save": "Save",
-    "back": "Back",
-    "next": "Next",
-    "delete": "Delete"
+    "cancel": "Отмена",
+    "save": "Сохранить",
+    "back": "Назад",
+    "next": "Далее",
+    "delete": "Удалить"
   },
   "burnoutDiagnostic": {
     "title": "Диагностика выгорания",
@@ -476,6 +476,27 @@
       "moderate": "Умеренный риск",
       "high": "Высокий риск",
       "critical": "Критический"
+    },
+    "recommendations": {
+      "overload": [
+        "Проанализируйте свои обязательства и выберите 1–2 дела, которые можно делегировать или отложить",
+        "Установите чёткие границы рабочего времени на этой неделе",
+        "Потренируйтесь говорить «не сейчас» новым просьбам"
+      ],
+      "underRecovery": [
+        "Запланируйте на этой неделе 2 «блока восстановления» не менее 30 минут",
+        "Улучшите гигиену сна: ложитесь в одно и то же время, без экранов за час до сна",
+        "Добавьте одну приятную активность, не связанную с продуктивностью"
+      ],
+      "meaningErosion": [
+        "Вспомните свою изначальную мотивацию — запишите в дневнике, почему вы начали",
+        "Найдите один небольшой способ добавить творчество или самостоятельность в свою рутину",
+        "Запланируйте время с людьми, которые заряжают вас энергией"
+      ],
+      "highScore": [
+        "Рассмотрите возможность обратиться к специалисту по психическому здоровью",
+        "Это сигнал к серьёзным переменам — не пытайтесь справиться в одиночку"
+      ]
     }
   },
   "tippSkillTool": {
@@ -484,19 +505,49 @@
     "techniques": {
       "temperature": {
         "label": "Температура",
-        "tagline": "Быстро охладите свою нервную систему"
+        "tagline": "Быстро охладите свою нервную систему",
+        "steps": [
+          "Наполните миску холодной водой или возьмите пакет со льдом.",
+          "Сделайте глубокий вдох и задержите дыхание (если это комфортно).",
+          "Погрузите лицо в холодную воду на 30 секунд ИЛИ приложите пакет со льдом к лицу/запястьям.",
+          "Сосредоточьтесь на физическом ощущении — холод перекрывает силу эмоций.",
+          "Повторите 2–3 раза при необходимости."
+        ]
       },
       "intense-exercise": {
         "label": "Интенсивные упражнения",
-        "tagline": "Сожгите эмоциональную энергию"
+        "tagline": "Сожгите эмоциональную энергию",
+        "steps": [
+          "Выберите интенсивное движение: прыжки «звёздочка», бег на месте, отжимания или быстрый подъём по лестнице.",
+          "Выкладывайтесь по максимуму в течение 20 минут, или хотя бы 5 минут, если 20 недоступно.",
+          "Сосредоточьтесь на дыхании и теле, а не на эмоции.",
+          "После: постепенно снижайте темп, растянитесь, выпейте воды.",
+          "Заметьте, как изменилась интенсивность ваших эмоций."
+        ]
       },
       "paced-breathing": {
         "label": "Ритмичное дыхание",
-        "tagline": "Активируйте свою систему успокоения"
+        "tagline": "Активируйте свою систему успокоения",
+        "steps": [
+          "Сядьте или лягте в удобное положение.",
+          "Медленно вдохните через нос на счёт 4.",
+          "Задержите дыхание на счёт 1.",
+          "Медленно выдохните через рот на счёт 6.",
+          "Выдох должен быть длиннее вдоха — это активирует парасимпатическую систему.",
+          "Повторяйте не менее 2 минут."
+        ]
       },
       "progressive-muscle": {
         "label": "Прогрессивная мышечная релаксация",
-        "tagline": "Снимайте накопленное напряжение группа за группой"
+        "tagline": "Снимайте накопленное напряжение группа за группой",
+        "steps": [
+          "Начните со стоп: напрягите их как можно сильнее на 10 секунд.",
+          "Резко расслабьте и почувствуйте расслабление. Дышите.",
+          "Перейдите к икрам, затем бёдрам, затем животу.",
+          "Продолжайте: кисти → предплечья → плечи → лицо.",
+          "Завершите, напрягая всё тело одновременно, а затем полностью расслабившись.",
+          "Побудьте в расслаблении 1–2 минуты."
+        ]
       }
     },
     "preRateTitle": "Перед началом: оцените свой дистресс",
@@ -526,19 +577,43 @@
     "styles": {
       "secure": {
         "name": "Надёжный",
-        "core": "Комфортно и с близостью, и с независимостью"
+        "core": "Комфортно и с близостью, и с независимостью",
+        "traits": [
+          "Доверяет другим и себе",
+          "Открыто сообщает о своих потребностях",
+          "Конструктивно справляется с конфликтами",
+          "Может быть в одиночестве без тревоги"
+        ]
       },
       "anxious": {
         "name": "Тревожный",
-        "core": "Жаждет близости, но боится отвержения"
+        "core": "Жаждет близости, но боится отвержения",
+        "traits": [
+          "Нуждается в частых заверениях",
+          "Гиперчувствителен(на) к настроению партнёра",
+          "Страх быть покинутым(ой)",
+          "Может становиться навязчивым(ой) в стрессе"
+        ]
       },
       "avoidant": {
         "name": "Избегающий",
-        "core": "Ценит независимость, некомфортно с уязвимостью"
+        "core": "Ценит независимость, некомфортно с уязвимостью",
+        "traits": [
+          "Отстраняется при сближении",
+          "Трудности с выражением эмоций",
+          "Высоко ценит самостоятельность",
+          "Может казаться отстранённым(ой) или пренебрежительным(ой)"
+        ]
       },
       "disorganised": {
         "name": "Дезорганизованный",
-        "core": "Хочет близости, но боится её — динамика «то приближение, то отталкивание»"
+        "core": "Хочет близости, но боится её — динамика «то приближение, то отталкивание»",
+        "traits": [
+          "Непредсказуем(а) в отношениях",
+          "Трудности с доверием к другим",
+          "Может метаться между тревожностью и избеганием",
+          "Часто связано с ранней травмой"
+        ]
       }
     }
   },
@@ -552,19 +627,43 @@
     "responses": {
       "fight": {
         "name": "Бей",
-        "description": "Конфронтация, гнев, агрессия, потребность контролировать"
+        "description": "Конфронтация, гнев, агрессия, потребность контролировать",
+        "signs": [
+          "Сжатые челюсти или кулаки",
+          "Повышенный голос",
+          "Желание спорить",
+          "Ощущение «на взводе»"
+        ]
       },
       "flight": {
         "name": "Беги",
-        "description": "Побег, избегание, беспокойство, желание уйти"
+        "description": "Побег, избегание, беспокойство, желание уйти",
+        "signs": [
+          "Беспокойство в ногах",
+          "Трудно усидеть на месте",
+          "Желание убежать",
+          "Избегание ситуаций"
+        ]
       },
       "freeze": {
         "name": "Замри",
-        "description": "Отключение, онемение, диссоциация, ощущение оцепенения"
+        "description": "Отключение, онемение, диссоциация, ощущение оцепенения",
+        "signs": [
+          "Ощущение «пустоты»",
+          "Невозможность двигаться или говорить",
+          "Отключение внимания",
+          "Ощущение отстранённости"
+        ]
       },
       "fawn": {
         "name": "Угождай",
-        "description": "Угождение окружающим, чрезмерная уступчивость, подавление собственных потребностей"
+        "description": "Угождение окружающим, чрезмерная уступчивость, подавление собственных потребностей",
+        "signs": [
+          "Соглашаться, чтобы избежать конфликта",
+          "Трудно говорить «нет»",
+          "Ставить чувства других на первое место",
+          "Потеря ощущения себя"
+        ]
       }
     }
   },
@@ -579,19 +678,37 @@
         "name": "Гипервозбуждение",
         "position": "Выше окна",
         "description": "Слишком активирован(а) — режим «бей/беги»",
-        "regulation": "Заземление, медленное дыхание, холодная вода (TIPP)"
+        "regulation": "Заземление, медленное дыхание, холодная вода (TIPP)",
+        "signs": [
+          "Тревога, паника, ярость",
+          "Скачущие мысли",
+          "Гипербдительность",
+          "Трудности со сном"
+        ]
       },
       "windowOfTolerance": {
         "name": "Окно толерантности",
         "position": "Оптимальная зона",
         "description": "Регулирован(а) — способен(на) думать, чувствовать и функционировать",
-        "regulation": "Именно здесь вы хотите находиться — это цель навыков регуляции"
+        "regulation": "Именно здесь вы хотите находиться — это цель навыков регуляции",
+        "signs": [
+          "Способность перерабатывать эмоции",
+          "Ясное мышление",
+          "Связь с телом",
+          "Присутствие в моменте"
+        ]
       },
       "hypoarousal": {
         "name": "Гиповозбуждение",
         "position": "Ниже окна",
         "description": "Отключение — режим «замри/рухни»",
-        "regulation": "Движение, сенсорная стимуляция, изменение температуры"
+        "regulation": "Движение, сенсорная стимуляция, изменение температуры",
+        "signs": [
+          "Онемение, притуплённость",
+          "Разобщённость, диссоциация",
+          "Ощущение «тумана в голове»",
+          "Нехватка энергии или мотивации"
+        ]
       }
     }
   },
