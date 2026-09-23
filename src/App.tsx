@@ -114,6 +114,7 @@ const FindSupport = lazyWithRetry(() => import("./pages/FindSupport"));
 const AdminModeration = lazyWithRetry(() => import("./pages/AdminModeration"));
 const ColdReset = lazyWithRetry(() => import("./pages/tools/ColdReset"));
 const TIPP = lazyWithRetry(() => import("./pages/tools/TIPP"));
+const NameIt = lazyWithRetry(() => import("./pages/tools/NameIt"));
 const Notifications = lazyWithRetry(() => import("./pages/Notifications"));
 const NotificationSettingsPage = lazyWithRetry(() => import("./pages/NotificationSettingsPage"));
 
@@ -344,6 +345,7 @@ const router = createBrowserRouter(
         { path: "/admin/moderation", element: <AdminModeration /> },
         { path: "/tools/cold-reset", element: <ColdReset /> },
         { path: "/tools/tipp", element: <TIPP /> },
+        { path: "/tools/name-it", element: <NameIt /> },
         { path: "/notifications", element: <Notifications /> },
         { path: "/settings/notifications", element: <NotificationSettingsPage /> },
 
