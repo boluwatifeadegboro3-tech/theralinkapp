@@ -1588,6 +1588,255 @@
     "description": "Profilinizin, belgelerinizin, danışanlarınızın, davetlerinizin, seans notlarınızın, video seanslarınızın, uygunluğunuzun ve aboneliğinizin okunabilir bir PDF dışa aktarımı.",
     "preparing": "Hazırlanıyor…",
     "downloadPdf": "PDF İndir",
-    "exportReadyTitle": "Dışa aktarım hazır"
+    "exportReadyTitle": "Dışa aktarım hazır",
+    "exportReadyDesc": "Verileriniz PDF olarak indirildi.",
+    "exportFailedTitle": "Dışa aktarım başarısız",
+    "exportFailedDesc": "Lütfen tekrar deneyin.",
+    "pdf": {
+      "title": "Theralink. Veri Dışa Aktarımı",
+      "exported": "{{date}} tarihinde dışa aktarıldı",
+      "account": "Hesap: {{account}}",
+      "noRecords": "Kayıt yok.",
+      "sections": {
+        "profile": "Profil",
+        "application": "Terapist Başvurusu",
+        "credentials": "Belgeler",
+        "clients": "Danışanlar",
+        "invitations": "Danışan Davetleri",
+        "sessionNotes": "Seans Notları",
+        "videoSessions": "Video Seansları",
+        "availability": "Uygunluk Aralıkları",
+        "subscription": "Abonelik"
+      }
+    }
+  },
+  "therapistDeleteAccountCard": {
+    "notAuthenticated": "Kimlik doğrulanmadı",
+    "accountDeletedTitle": "Hesap silindi",
+    "accountDeletedDesc": "Terapist hesabınız kalıcı olarak silindi.",
+    "errorTitle": "Hata",
+    "somethingWentWrong": "Bir şeyler ters gitti.",
+    "deleteAccount": "Hesabı sil",
+    "description": "Terapist hesabınızı, başvurunuzu, belgelerinizi ve danışan kayıtlarınızı kalıcı olarak silin. Aktif danışanlarınız bilgilendirilecektir. Güvenlikle ilgili kayıtlar uyum amacıyla saklanabilir. Bu işlem geri alınamaz.",
+    "deleteMyAccount": "Hesabımı sil",
+    "permanentTitle": "Bu işlem kalıcıdır",
+    "confirmDesc": "Onaylamak için aşağıya <strong>DELETE</strong> yazın. Hesabınız ve ilişkili tüm terapist verileri derhal kaldırılacaktır.",
+    "confirmationLabel": "Onay",
+    "typeDeletePlaceholder": "DELETE yazın",
+    "cancel": "İptal",
+    "deleting": "Siliniyor…",
+    "deletePermanently": "Kalıcı olarak sil"
+  },
+  "therapistHelpSupportCard": {
+    "title": "Yardım ve destek",
+    "emailSupport": "E-posta desteği",
+    "emailSupportDesc": "info@theralinkapp.me. bir iş günü içinde yanıt veriyoruz",
+    "contactForm": "İletişim formu",
+    "contactFormDesc": "Bize ek dosyalarla birlikte bir mesaj gönderin.",
+    "therapistAgreement": "Terapist sözleşmesi",
+    "therapistAgreementDesc": "Theralink'teki uygulama şartlarınız.",
+    "signOut": "Oturumu kapat"
+  },
+  "therapistIntegrationsCard": {
+    "title": "Bağlı entegrasyonlar",
+    "googleCalendar": "Google Takvim",
+    "connectedAs": "{{email}} olarak bağlandı",
+    "syncSessions": "Seansları ve uygunluğu senkronize edin.",
+    "disconnect": "Bağlantıyı kes",
+    "connect": "Bağlan",
+    "zoom": "Zoom",
+    "generateMeetingLinks": "Video seansları için toplantı bağlantıları oluşturun.",
+    "stripe": "Stripe",
+    "stripeDesc": "Theralink aboneliğiniz için faturalandırma.",
+    "connected": "Bağlandı",
+    "loadingConnectionStatus": "Bağlantı durumu yükleniyor…"
+  },
+  "therapistNotificationPreferencesCard": {
+    "title": "Bildirim tercihleri",
+    "subtitle": "Ne hakkında bilgilendirilmek istediğinizi seçin. Kriz dili içeren uyarılar her zaman iletilir.",
+    "saveFailedTitle": "Kaydedilemedi",
+    "email": "E-posta",
+    "rows": {
+      "clientActivity": {
+        "label": "Danışan etkinliği",
+        "desc": "Davet kabul/reddedildi, yeni bağlantılar."
+      },
+      "messages": {
+        "label": "Mesajlar",
+        "desc": "Aktif danışanlardan seanslar arası mesajlar."
+      },
+      "systemUpdates": {
+        "label": "Sistem güncellemeleri",
+        "desc": "Ürün değişiklikleri, politika güncellemeleri, bakım bildirimleri."
+      }
+    },
+    "emailRows": {
+      "clientRequests": {
+        "label": "Yeni danışan istekleri",
+        "desc": "Biri bağlanmak istediğinde bana e-posta gönder. Önerilir."
+      },
+      "clientMessages": {
+        "label": "Yeni danışan mesajları",
+        "desc": "Aktif bir danışan mesaj gönderdiğinde bana e-posta gönder."
+      }
+    }
+  },
+  "console": {
+    "welcomeBack": "Tekrar hoş geldiniz",
+    "defaultClientName": "Danışan {{number}}",
+    "defaultClientFallback": "Danışan",
+    "freePlanBanner": {
+      "title": "Ücretsiz plandasınız",
+      "description": "Daha fazla danışan ve özelliğin kilidini açmak için Başlangıç ve Pro fiyatlandırmasını görüntüleyin.",
+      "cta": "Planları görüntüle →"
+    },
+    "billingBanner": {
+      "title": "Faturalandırma ve Plan",
+      "description": "Fiyatlandırmayı görüntüleyin, aboneliğinizi yönetin ve plan sınırlarını görün.",
+      "cta": "Aç →"
+    },
+    "addClient": {
+      "limitReachedTitle": "Planınızın danışan limitine ulaştınız",
+      "limitReachedDesc": "Daha fazla danışan davet etmek için planınızı yükseltin.",
+      "errors": {
+        "already_pending": "Bu kişinin sizden zaten açık bir daveti var.",
+        "cannot_invite_self": "Kendi e-posta adresinizi davet edemezsiniz.",
+        "forbidden": "Danışan davet etmeden önce terapist hesabınızın doğrulanması gerekiyor.",
+        "email_send_failed": "Davet oluşturuldu ancak e-posta gönderilemedi. Bunun yerine davet bağlantınızı paylaşın."
+      },
+      "genericError": "Davet gönderilemedi. Lütfen tekrar deneyin.",
+      "alreadyConnectedTitle": "Zaten listenizde",
+      "alreadyConnectedDesc": "{{name}} zaten sizinle bağlantılı.",
+      "alreadyInvitedTitle": "Davet zaten beklemede",
+      "alreadyInvitedDesc": "{{name}} kişisinin sizden açık bir daveti var. İstedikleri zaman kabul edebilirler.",
+      "invitationSentTitle": "Davet gönderildi",
+      "invitationSentDesc": "{{name}} daveti Theralink uygulamasında görecek.",
+      "invitationSentDescWithEmail": "{{name}} daveti Theralink uygulamasında ve gelen kutusunda görecek.",
+      "emailSentTitle": "Davet yolda",
+      "clientAddedTitle": "Danışan eklendi",
+      "emailSentDesc": "{{name}} kişisine özel bir davet e-postası gönderdik. Kabul ettiklerinde sizinle bağlantılı olacaklar.",
+      "clientAddedDesc": "{{name}} eklendi. Daveti gönderemedik, profillerinden tekrar deneyebilirsiniz.",
+      "failTitle": "Danışan eklenemedi",
+      "failDesc": "Bir şeyler ters gitti. Lütfen biraz sonra tekrar deneyin."
+    },
+    "removeClient": {
+      "notFound": "Danışan bulunamadı",
+      "successTitle": "Danışan kaldırıldı",
+      "successDesc": "Danışan listenizden kaldırıldı.",
+      "errorTitle": "Hata",
+      "errorDesc": "Danışan kaldırılamadı."
+    },
+    "createAssignment": {
+      "errorTitle": "Hata",
+      "errorDesc": "Ödev oluşturulamadı."
+    },
+    "sessionPrepGen": {
+      "unavailableTitle": "Yapay zeka hazırlığı kullanılamıyor",
+      "unavailableDesc": "Bu danışan terapistiyle yapay zeka paylaşımını kapattı.",
+      "errorTitle": "Hata",
+      "errorDesc": "Seans hazırlığı oluşturulamadı."
+    }
+  },
+  "welcome": {
+    "meta": {
+      "title": "Theralink'e hoş geldiniz. Terapist",
+      "description": "Theralink'in size neler sağladığını görün."
+    },
+    "eyebrow": "Theralink'e hoş geldiniz",
+    "heading": "Konsolunuz hazır.",
+    "body": "Hazır olduğunuzda bir an ayırın. Her şey sizin için ayarlandı.",
+    "openConsole": "Konsolumu aç"
+  },
+  "marketplace": {
+    "therapistFallback": "Terapist",
+    "therapistFallbackLabel": "Terapist",
+    "acceptingClients": "Yeni danışan kabul ediyor",
+    "currentlyFull": "Şu anda dolu",
+    "requested": "Talep edildi ✓",
+    "cancelRequest": "İsteği iptal et",
+    "connected": "Bağlandı ✓",
+    "requestSession": "Seans talep et",
+    "back": "Geri",
+    "badge": "Terapist Bul",
+    "heading": "Destek Bul",
+    "subtitle": "Onaylı terapistlere göz atın ve bir seans talep edin.",
+    "viewPendingRequests": "Bekleyen istekleri görüntüle"
+  },
+  "pending": {
+    "signOut": "Oturumu kapat",
+    "reviewTitle": "Başvuru inceleniyor",
+    "reviewDescription": "Theralink'e klinisyen olarak katılmak için başvurduğunuz için teşekkür ederiz. Ekibimiz belgelerinizi inceliyor.",
+    "received": {
+      "title": "Başvuru alındı",
+      "signedInAsPrefix": "Şu olarak oturum açıldı:"
+    },
+    "reviewTime": {
+      "title": "Tipik inceleme süresi",
+      "body": "genellikle birkaç dakika içinde, en fazla 24 saat. Bir karar verildiğinde size e-posta göndereceğiz."
+    },
+    "consoleUnlock": {
+      "title": "Konsolunuz onaylandığında açılır",
+      "body": "Bir sonraki oturum açışınızda otomatik olarak Terapist Konsoluna yönlendirileceksiniz."
+    },
+    "exploreWhileWait": {
+      "title": "Beklerken uygulamayı kullanmak ister misiniz?",
+      "body": "Theralink'i danışanların deneyimlediği gibi deneyin. Check-in'ler, Anlar, yapay zeka yol arkadaşı. Danışanlarınızın yaşayacağı deneyimi anlamanın en hızlı yolu budur.",
+      "cta": "Beklerken Theralink'i keşfedin"
+    },
+    "contactSupport": "Destek ile iletişime geçin",
+    "emailPrompt": "Ya da e-posta gönderin:",
+    "rejected": {
+      "title": "Başvuru onaylanmadı",
+      "description": "Şu anda başvurunuzu onaylayamadık.",
+      "reasonLabel": "Sebep",
+      "reapply": "Yeniden başvur"
+    }
+  },
+  "profilePage": {
+    "back": "Geri",
+    "therapistFallback": "Terapist",
+    "notFound": "Terapist bulunamadı.",
+    "backToSearch": "Aramaya Dön",
+    "responseTime": {
+      "fewHours": "Genellikle birkaç saat içinde yanıt verir",
+      "sameDay": "Genellikle aynı gün içinde yanıt verir",
+      "within24h": "Genellikle 24 saat içinde yanıt verir",
+      "withinHours": "Genellikle {{hours}} saat içinde yanıt verir"
+    },
+    "dayLabels": {
+      "mon": "Pzt",
+      "tue": "Sal",
+      "wed": "Çar",
+      "thu": "Per",
+      "fri": "Cum",
+      "sat": "Cmt",
+      "sun": "Paz"
+    },
+    "winLabels": {
+      "morning": "ÖÖ",
+      "afternoon": "ÖS",
+      "evening": "Akş"
+    },
+    "sessionFormat": {
+      "inPerson": "Yüz yüze",
+      "online": "Çevrimiçi",
+      "both": "Çevrimiçi ve Yüz yüze"
+    },
+    "request": {
+      "connectedWith": "{{name}} ile bağlantılısınız",
+      "openChat": "Sohbeti aç",
+      "pending": "Bağlantı isteği beklemede",
+      "cancelling": "İptal ediliyor…",
+      "cancelRequest": "İsteği iptal et",
+      "title": "Bağlantı talep edin",
+      "description": "Kendinizi tanıtın ve üzerinde çalışmayı umduğunuz şeyi paylaşın.",
+      "placeholder": "Merhaba, şunun hakkında konuşmak istiyorum…",
+      "sending": "Gönderiliyor…",
+      "requestConnection": "Bağlantı talep et",
+      "notAccepting": "Şu anda yeni danışan kabul etmiyor."
+    },
+    "toasts": {
+      "requestSentTitle": "İstek gönderildi"
+    }
   }
 }
