@@ -1,6 +1,7 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { BarChart3, UserCheck, MessageSquare, Shield } from 'lucide-react';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -40,6 +41,7 @@ import type {
 } from '@/components/admin';
 
 export default function Admin() {
+  const { t } = useTranslation('admin');
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [userRoles, setUserRoles] = useState<UserRole[]>([]);
   const [featureGrants, setFeatureGrants] = useState<{ user_id: string; expires_at: string | null }[]>([]);
@@ -156,9 +158,9 @@ export default function Admin() {
         expires_at: expiresAt ? new Date(expiresAt).toISOString() : null,
       }, { onConflict: 'user_id,grant_type' });
       await fetchData();
-      toast({ title: 'Premium granted', description: 'User now has complimentary premium access.' });
+      toast({ title: t('adminPage.toasts.premiumGrantedTitle'), description: t('adminPage.toasts.premiumGrantedDesc') });
     } catch (error: any) {
-      toast({ title: 'Error', description: error.message || 'Something went wrong.', variant: 'destructive' });
+      toast({ title: t('adminPage.toasts.errorTitle'), description: error.message || t('adminPage.toasts.somethingWentWrong'), variant: 'destructive' });
     }
   };
 
@@ -166,9 +168,9 @@ export default function Admin() {
     try {
       await supabase.from('user_feature_grants').delete().eq('user_id', userId).eq('grant_type', 'premium');
       await fetchData();
-      toast({ title: 'Premium revoked', description: 'User premium access has been removed.' });
+      toast({ title: t('adminPage.toasts.premiumRevokedTitle'), description: t('adminPage.toasts.premiumRevokedDesc') });
     } catch (error: any) {
-      toast({ title: 'Error', description: error.message || 'Something went wrong.', variant: 'destructive' });
+      toast({ title: t('adminPage.toasts.errorTitle'), description: error.message || t('adminPage.toasts.somethingWentWrong'), variant: 'destructive' });
     }
   };
 
@@ -197,9 +199,9 @@ export default function Admin() {
   });
 
   const getModeratorName = (userId: string | null) => {
-    if (!userId) return 'No moderator assigned';
+    if (!userId) return t('adminPage.noModeratorAssigned');
     const profile = profiles.find(p => p.id === userId);
-    return profile?.nickname || profile?.email || 'Unknown';
+    return profile?.nickname || profile?.email || t('adminPage.unknown');
   };
 
   const getTrackAssignments = (trackId: string) => trackAssignments.filter(a => a.track_id === trackId);
@@ -212,9 +214,9 @@ export default function Admin() {
       });
       if (error) throw error;
       await fetchData();
-      toast({ title: 'Role updated', description: `User role changed to ${newRole}.` });
+      toast({ title: t('adminPage.toasts.roleUpdatedTitle'), description: t('adminPage.toasts.roleUpdatedDesc', { role: newRole }) });
     } catch (error: any) {
-      toast({ title: 'Error', description: error.message || 'Something went wrong.', variant: 'destructive' });
+      toast({ title: t('adminPage.toasts.errorTitle'), description: error.message || t('adminPage.toasts.somethingWentWrong'), variant: 'destructive' });
     }
   };
 
@@ -222,9 +224,9 @@ export default function Admin() {
     try {
       await supabase.from('risk_flags').update({ resolved: true }).eq('id', flagId);
       await fetchData();
-      toast({ title: 'Flag resolved', description: 'User access has been restored.' });
+      toast({ title: t('adminPage.toasts.flagResolvedTitle'), description: t('adminPage.toasts.flagResolvedDesc') });
     } catch (error: any) {
-      toast({ title: 'Error', description: error.message || 'Something went wrong.', variant: 'destructive' });
+      toast({ title: t('adminPage.toasts.errorTitle'), description: error.message || t('adminPage.toasts.somethingWentWrong'), variant: 'destructive' });
     }
   };
 
@@ -232,9 +234,9 @@ export default function Admin() {
     try {
       await supabase.from('profiles').update({ strikes_count: currentStrikes + 1 }).eq('id', userId);
       await fetchData();
-      toast({ title: 'Strike added', description: `User now has ${currentStrikes + 1} strike(s).` });
+      toast({ title: t('adminPage.toasts.strikeAddedTitle'), description: t('adminPage.toasts.strikeAddedDesc', { count: currentStrikes + 1 }) });
     } catch (error: any) {
-      toast({ title: 'Error', description: error.message || 'Something went wrong.', variant: 'destructive' });
+      toast({ title: t('adminPage.toasts.errorTitle'), description: error.message || t('adminPage.toasts.somethingWentWrong'), variant: 'destructive' });
     }
   };
 
@@ -242,9 +244,9 @@ export default function Admin() {
     try {
       await supabase.from('circles').update({ agenda_template_id: agendaId === 'none' ? null : agendaId }).eq('id', circleId);
       await fetchData();
-      toast({ title: 'Agenda assigned', description: 'Circle agenda has been updated.' });
+      toast({ title: t('adminPage.toasts.agendaAssignedTitle'), description: t('adminPage.toasts.agendaAssignedDesc') });
     } catch (error: any) {
-      toast({ title: 'Error', description: error.message || 'Something went wrong.', variant: 'destructive' });
+      toast({ title: t('adminPage.toasts.errorTitle'), description: error.message || t('adminPage.toasts.somethingWentWrong'), variant: 'destructive' });
     }
   };
 
@@ -252,9 +254,9 @@ export default function Admin() {
     try {
       await supabase.from('circles').update({ moderator_user_id: moderatorId === 'none' ? null : moderatorId }).eq('id', circleId);
       await fetchData();
-      toast({ title: 'Moderator assigned', description: 'Circle moderator has been updated.' });
+      toast({ title: t('adminPage.toasts.moderatorAssignedTitle'), description: t('adminPage.toasts.moderatorAssignedDesc') });
     } catch (error: any) {
-      toast({ title: 'Error', description: error.message || 'Something went wrong.', variant: 'destructive' });
+      toast({ title: t('adminPage.toasts.errorTitle'), description: error.message || t('adminPage.toasts.somethingWentWrong'), variant: 'destructive' });
     }
   };
 
@@ -265,16 +267,16 @@ export default function Admin() {
       } else {
         const existing = trackAssignments.find(a => a.track_id === trackId && a.moderator_user_id === moderatorId);
         if (existing) {
-          toast({ title: 'Already assigned', description: 'This moderator is already assigned to this track.' });
+          toast({ title: t('adminPage.toasts.alreadyAssignedTitle'), description: t('adminPage.toasts.alreadyAssignedDesc') });
           return;
         }
         const { error } = await supabase.from('moderator_track_assignments').insert({ track_id: trackId, moderator_user_id: moderatorId });
         if (error) throw error;
       }
       await fetchData();
-      toast({ title: 'Track assignment updated', description: 'Moderator has been assigned to the track.' });
+      toast({ title: t('adminPage.toasts.trackAssignmentUpdatedTitle'), description: t('adminPage.toasts.trackAssignmentUpdatedDesc') });
     } catch (error: any) {
-      toast({ title: 'Error', description: error.message || 'Something went wrong.', variant: 'destructive' });
+      toast({ title: t('adminPage.toasts.errorTitle'), description: error.message || t('adminPage.toasts.somethingWentWrong'), variant: 'destructive' });
     }
   };
 
@@ -283,9 +285,9 @@ export default function Admin() {
       const { error } = await supabase.from('moderator_track_assignments').delete().eq('id', assignmentId);
       if (error) throw error;
       await fetchData();
-      toast({ title: 'Assignment removed', description: 'Moderator has been removed from the track.' });
+      toast({ title: t('adminPage.toasts.assignmentRemovedTitle'), description: t('adminPage.toasts.assignmentRemovedDesc') });
     } catch (error: any) {
-      toast({ title: 'Error', description: error.message || 'Something went wrong.', variant: 'destructive' });
+      toast({ title: t('adminPage.toasts.errorTitle'), description: error.message || t('adminPage.toasts.somethingWentWrong'), variant: 'destructive' });
     }
   };
 
@@ -293,18 +295,18 @@ export default function Admin() {
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) throw new Error('Not authenticated');
-      
+
       const response = await supabase.functions.invoke('delete-user-account', {
         body: { userId },
       });
-      
+
       if (response.error) throw new Error(response.error.message);
       if (response.data?.error) throw new Error(response.data.error);
-      
+
       await fetchData();
-      toast({ title: 'Account deleted', description: 'User account has been permanently deleted.' });
+      toast({ title: t('adminPage.toasts.accountDeletedTitle'), description: t('adminPage.toasts.accountDeletedDesc') });
     } catch (error: any) {
-      toast({ title: 'Error', description: error.message || 'Failed to delete account.', variant: 'destructive' });
+      toast({ title: t('adminPage.toasts.errorTitle'), description: error.message || t('adminPage.toasts.failedToDeleteAccount'), variant: 'destructive' });
     }
   };
 
@@ -323,8 +325,8 @@ export default function Admin() {
       <main className="flex-1 w-full px-4 py-8 pb-24 md:pb-8">
         <div className="max-w-5xl mx-auto xl:max-w-7xl">
           <div className="mb-8">
-            <h1 className="text-2xl font-bold text-foreground mb-1">Admin Console</h1>
-            <p className="text-muted-foreground">Full platform management and oversight.</p>
+            <h1 className="text-2xl font-bold text-foreground mb-1">{t('header.title')}</h1>
+            <p className="text-muted-foreground">{t('adminPage.subtitle')}</p>
           </div>
 
           <AdminStatsGrid stats={stats} />
@@ -334,51 +336,51 @@ export default function Admin() {
               <TabsList className="inline-flex w-max min-w-full sm:w-auto gap-0.5 sm:gap-1">
                 <TabsTrigger value="analytics" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
                   <BarChart3 className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
-                  <span className="hidden sm:inline">Analytics</span>
-                  <span className="sm:hidden">Stats</span>
+                  <span className="hidden sm:inline">{t('analytics.title', 'Analytics')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.stats')}</span>
                 </TabsTrigger>
-                <TabsTrigger value="funnel" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Funnel</TabsTrigger>
+                <TabsTrigger value="funnel" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">{t('adminPage.tabsShort.funnel')}</TabsTrigger>
                 <TabsTrigger value="insights" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
                   <Shield className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
-                  Insights
+                  {t('adminPage.tabsShort.insights')}
                 </TabsTrigger>
-                <TabsTrigger value="users" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Users</TabsTrigger>
+                <TabsTrigger value="users" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">{t('tabs.users')}</TabsTrigger>
                 <TabsTrigger value="flags" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <span className="hidden sm:inline">Risk Flags</span>
-                  <span className="sm:hidden">Flags</span>
+                  <span className="hidden sm:inline">{t('tabs.riskFlags')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.flags')}</span>
                 </TabsTrigger>
                 <TabsTrigger value="moderators" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <span className="hidden sm:inline">Moderators</span>
-                  <span className="sm:hidden">Mods</span>
+                  <span className="hidden sm:inline">{t('tabs.moderators')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.mods')}</span>
                 </TabsTrigger>
-                <TabsTrigger value="agendas" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Agendas</TabsTrigger>
-                <TabsTrigger value="circles" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Circles</TabsTrigger>
-                <TabsTrigger value="tracks" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">Tracks</TabsTrigger>
+                <TabsTrigger value="agendas" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">{t('tabs.agendas')}</TabsTrigger>
+                <TabsTrigger value="circles" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">{t('tabs.circles')}</TabsTrigger>
+                <TabsTrigger value="tracks" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">{t('tabs.tracks')}</TabsTrigger>
                 <TabsTrigger value="applications" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
                   <UserCheck className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
-                  <span className="hidden sm:inline">Applications</span>
-                  <span className="sm:hidden">Apps</span>
+                  <span className="hidden sm:inline">{t('adminPage.tabsShort.applications')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.apps')}</span>
                 </TabsTrigger>
                 <TabsTrigger value="verification" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <span className="hidden sm:inline">Verification</span>
-                  <span className="sm:hidden">Verify</span>
+                  <span className="hidden sm:inline">{t('tabs.verifications')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.verify')}</span>
                 </TabsTrigger>
                 <TabsTrigger value="profilechanges" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <span className="hidden sm:inline">Profile changes</span>
-                  <span className="sm:hidden">Profile</span>
+                  <span className="hidden sm:inline">{t('adminPage.tabsShort.profileChanges')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.profile')}</span>
                 </TabsTrigger>
                 <TabsTrigger value="waitlist" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <span className="hidden sm:inline">Waitlist</span>
-                  <span className="sm:hidden">List</span>
+                  <span className="hidden sm:inline">{t('adminPage.tabsShort.waitlist')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.list')}</span>
                 </TabsTrigger>
                 <TabsTrigger value="earlyaccess" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
-                  <span className="hidden sm:inline">Early Access</span>
-                  <span className="sm:hidden">Early</span>
+                  <span className="hidden sm:inline">{t('adminPage.tabsShort.earlyAccess')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.early')}</span>
                 </TabsTrigger>
                 <TabsTrigger value="feedback" className="text-xs sm:text-sm px-2 sm:px-3 py-1.5">
                   <MessageSquare className="h-3 w-3 sm:h-4 sm:w-4 mr-1" />
-                  <span className="hidden sm:inline">Feedback</span>
-                  <span className="sm:hidden">FB</span>
+                  <span className="hidden sm:inline">{t('adminPage.tabsShort.feedback')}</span>
+                  <span className="sm:hidden">{t('adminPage.tabsShort.fb')}</span>
                 </TabsTrigger>
               </TabsList>
             </div>

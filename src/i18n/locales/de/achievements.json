@@ -10,7 +10,8 @@
     "congratulations": "Herzlichen Glückwunsch!",
     "youEarned": "Du hast das",
     "badge": "Abzeichen verdient",
-    "continue": "Weiter"
+    "continue": "Weiter",
+    "awesome": "Großartig!"
   },
   "categories": {
     "checkins": "Check-ins",
@@ -45,5 +46,11 @@
     "first_circle": "Tritt deinem ersten Peer-Kreis bei",
     "skill_master": "Übe 10 verschiedene Fähigkeiten",
     "first_skill": "Übe deine erste Fähigkeit"
+  },
+  "list": {
+    "loading": "Erfolge werden geladen...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Noch keine Erfolge freigeschaltet.",
+    "keepGoing": "Mach weiter, um dein erstes Abzeichen zu verdienen!"
   }
 }

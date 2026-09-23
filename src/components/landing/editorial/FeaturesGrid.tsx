@@ -1,36 +1,17 @@
 import { PenLine, LineChart, ClipboardList, Sprout, Search } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
-const FEATURES = [
-  {
-    Icon: PenLine,
-    title: 'Clients keep working between sessions',
-    body: 'Reflections, journaling and guided tools mean progress continues in the six days you do not see them.',
-  },
-  {
-    Icon: LineChart,
-    title: 'You walk in already knowing',
-    body: 'A short, readable picture of how the fortnight actually went, no guessing, no ten-minute catch-up.',
-  },
-  {
-    Icon: ClipboardList,
-    title: 'Fewer hours on admin',
-    body: 'Notes, assignments, scheduling and client records in one place, so evenings stay yours.',
-  },
-  {
-    Icon: Sprout,
-    title: 'Fewer clients drift away',
-    body: 'Gentle contact between appointments keeps people engaged, which shows up as steadier attendance.',
-  },
-  {
-    Icon: Search,
-    title: 'New clients find you',
-    body: 'A professional profile puts you in front of people actively looking for a therapist, on your terms.',
-  },
-];
-
-
+const FEATURE_ICONS = [PenLine, LineChart, ClipboardList, Sprout, Search];
+const FEATURE_KEYS = ['keepWorking', 'walkInKnowing', 'fewerAdminHours', 'fewerClientsDrift', 'newClientsFindYou'] as const;
 
 export function FeaturesGrid() {
+  const { t } = useTranslation('landing');
+  const features = FEATURE_KEYS.map((key, i) => ({
+    Icon: FEATURE_ICONS[i],
+    title: t(`featuresGrid.items.${key}.title`),
+    body: t(`featuresGrid.items.${key}.body`),
+  }));
+
   return (
     <section
       id="features"
@@ -42,18 +23,18 @@ export function FeaturesGrid() {
           className="font-display text-[30px] md:text-[44px] leading-[1.15] mb-5"
           style={{ color: 'var(--ll-ink)' }}
         >
-          What changes when you use <em style={{ color: 'var(--ll-sage)' }}>Theralink</em>
+          {t('featuresGrid.headingLead')} <em style={{ color: 'var(--ll-sage)' }}>{t('featuresGrid.headingEmphasis')}</em>
         </h2>
         <p
           className="text-[16px] leading-[1.75] font-light max-w-[680px] mb-12"
           style={{ color: 'var(--ll-ink-light)' }}
         >
-          Better outcomes for your clients, without increasing your administrative workload.
+          {t('featuresGrid.subheading')}
         </p>
 
 
         <div className="grid md:grid-cols-2 gap-x-12 gap-y-0 border-t" style={{ borderColor: 'var(--ll-border)' }}>
-          {FEATURES.map((f) => (
+          {features.map((f) => (
             <div
               key={f.title}
               className="flex items-start gap-4 border-b py-7"

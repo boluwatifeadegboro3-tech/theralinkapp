@@ -78,5 +78,21 @@
     "title": "Vorgeschlagene Fähigkeit für heute",
     "basedOn": "Basierend auf Ihren letzten Check-ins",
     "tryThis": "Probieren Sie dies aus"
+  },
+  "skillsPanel": {
+    "description": "Fähigkeiten, die Sie mehr als einmal üben. Jede wird leichter, je öfter Sie zu ihr zurückkehren, und Ihr Training wird in Ihrem Verlauf gespeichert.",
+    "searchPlaceholder": "Fähigkeiten suchen",
+    "searchAriaLabel": "Fähigkeiten suchen",
+    "categories": {
+      "all": "Alle",
+      "breathing": "Atmung",
+      "grounding": "Erdung",
+      "cognitive": "Denken",
+      "behavioral": "Handeln",
+      "emotional": "Emotionen",
+      "social": "Menschen"
+    },
+    "noMatch": "Keine passende Fähigkeit gefunden.",
+    "clearSearch": "Suche löschen"
   }
 }

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Sparkles, Loader2, CheckCircle2, X, StickyNote } from 'lucide-react';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
@@ -34,8 +35,8 @@ interface TherapistInsightsViewProps {
  * that files the insight into the client's therapist_session_notes.
  */
 export function TherapistInsightsView({ activeClients }: TherapistInsightsViewProps) {
+  const { t } = useTranslation('therapist');
   const { user } = useAuth();
-  const { toast } = useToast();
   const [insights, setInsights] = useState<RawInsight[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<'all' | 'high' | 'unread'>('all');
@@ -98,10 +99,10 @@ export function TherapistInsightsView({ activeClients }: TherapistInsightsViewPr
     <div className="p-4 sm:p-6 max-w-[1280px] mx-auto w-full space-y-6">
       <header>
         <h1 className="text-2xl font-semibold text-foreground flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-primary" /> Thera Insights
+          <Sparkles className="h-5 w-5 text-primary" /> {t('therapistInsightsView.title')}
         </h1>
         <p className="text-sm text-muted-foreground mt-1">
-          Signals Thera has noticed across your active caseload. File any as a private note in one tap.
+          {t('therapistInsightsView.subtitle')}
         </p>
       </header>
 
@@ -116,21 +117,21 @@ export function TherapistInsightsView({ activeClients }: TherapistInsightsViewPr
                 : 'bg-card border-border text-muted-foreground hover:text-foreground'
             }`}
           >
-            {key === 'all' ? 'All' : key === 'high' ? 'High priority' : 'Not acted on'}
+            {t(`therapistInsightsView.filters.${key}`)}
           </button>
         ))}
         <span className="text-xs text-muted-foreground ml-auto">
-          {loading ? 'Loading…' : `${filtered.length} insight${filtered.length === 1 ? '' : 's'}`}
+          {loading ? t('therapistInsightsView.loading') : t('therapistInsightsView.insightCount', { count: filtered.length })}
         </span>
       </div>
 
       {loading ? (
         <div className="rounded-2xl border bg-card p-8 flex items-center justify-center text-muted-foreground text-sm">
-          <Loader2 className="h-4 w-4 animate-spin mr-2" /> Loading insights…
+          <Loader2 className="h-4 w-4 animate-spin mr-2" /> {t('therapistInsightsView.loadingInsights')}
         </div>
       ) : grouped.length === 0 ? (
         <div className="rounded-2xl border bg-card p-8 text-center text-sm text-muted-foreground">
-          No Thera insights right now. New signals appear here as clients check in and reflect.
+          {t('therapistInsightsView.empty')}
         </div>
       ) : (
         <div className="space-y-6">
@@ -157,14 +158,15 @@ function ClientGroup({
   list: RawInsight[];
   onChange: () => void;
 }) {
-  const name = client.profile.nickname || 'Client';
+  const { t } = useTranslation('therapist');
+  const name = client.profile.nickname || t('therapistInsightsView.defaultClientName');
   return (
     <section className="rounded-2xl border bg-card">
       <header className="px-4 py-3 border-b flex items-center justify-between">
         <div>
           <div className="text-sm font-semibold text-foreground">{name}</div>
           <div className="text-[11px] text-muted-foreground">
-            {list.length} signal{list.length === 1 ? '' : 's'}
+            {t('therapistInsightsView.signalCount', { count: list.length })}
           </div>
         </div>
       </header>
@@ -194,9 +196,10 @@ function InsightRow({
   clientUserId: string;
   onChange: () => void;
 }) {
+  const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const { toast } = useToast();
-  const title = insight.insight_data?.title || 'Thera noticed something';
+  const title = insight.insight_data?.title || t('therapistInsightsView.defaultInsightTitle');
   const description = insight.insight_data?.description || '';
   const priority = insight.insight_data?.priority || 'low';
   const priorityClass =
@@ -209,8 +212,8 @@ function InsightRow({
   const [apply, applying] = useAsyncAction(async () => {
     if (!user || !therapistClientId) {
       toast({
-        title: 'Cannot file this note',
-        description: 'This client is not linked to a session-notes-enabled record.',
+        title: t('therapistInsightsView.cannotFileTitle'),
+        description: t('therapistInsightsView.cannotFileDesc'),
         variant: 'destructive',
       });
       return;
@@ -223,7 +226,7 @@ function InsightRow({
       note_content: noteContent,
     } as any);
     if (error) {
-      toast({ title: 'Could not save note', description: error.message, variant: 'destructive' });
+      toast({ title: t('therapistInsightsView.saveNoteFailedTitle'), description: error.message, variant: 'destructive' });
       return;
     }
     const { error: markError } = await supabase.rpc('therapist_update_client_insight', {
@@ -233,7 +236,7 @@ function InsightRow({
     if (markError) {
       console.warn('Failed to mark insight acted_on', markError);
     }
-    toast({ title: 'Filed as a private note' });
+    toast({ title: t('therapistInsightsView.filedAsNote') });
     onChange();
   });
 
@@ -243,7 +246,7 @@ function InsightRow({
       p_dismissed: true,
     });
     if (error) {
-      toast({ title: 'Could not dismiss', description: error.message, variant: 'destructive' });
+      toast({ title: t('therapistInsightsView.dismissFailedTitle'), description: error.message, variant: 'destructive' });
       return;
     }
     onChange();
@@ -259,7 +262,7 @@ function InsightRow({
           </span>
           {insight.acted_on && (
             <span className="text-[10px] font-medium text-primary inline-flex items-center gap-1">
-              <CheckCircle2 className="h-3 w-3" /> Acted on
+              <CheckCircle2 className="h-3 w-3" /> {t('therapistInsightsView.actedOn')}
             </span>
           )}
         </div>
@@ -279,7 +282,7 @@ function InsightRow({
           className="h-8 text-xs"
         >
           <StickyNote className="h-3.5 w-3.5 mr-1" />
-          {applying ? 'Filing…' : 'Apply as note'}
+          {applying ? t('therapistInsightsView.filing') : t('therapistInsightsView.applyAsNote')}
         </Button>
         <Button
           size="icon"
@@ -287,7 +290,7 @@ function InsightRow({
           onClick={dismiss}
           disabled={dismissing}
           className="h-8 w-8"
-          aria-label="Dismiss insight"
+          aria-label={t('therapistInsightsView.dismissAria')}
         >
           <X className="h-4 w-4" />
         </Button>

@@ -1,15 +1,17 @@
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowLeft } from 'lucide-react';
 import { SubscriptionCard } from '@/components/subscription';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 /** Destination for "Upgrade to Premium" CTAs (e.g. FeatureLimitOverlay). */
 export default function Subscription() {
+  const { t } = useTranslation('subscription');
   const navigate = useNavigate();
 
   usePageMeta({
-    title: 'Subscription | Theralink',
-    description: 'Manage your Theralink subscription.',
+    title: t('page.meta.title'),
+    description: t('page.meta.description'),
   });
 
   return (
@@ -19,10 +21,10 @@ export default function Subscription() {
           onClick={() => navigate('/dashboard')}
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground mb-4"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to dashboard
+          <ArrowLeft className="h-4 w-4" /> {t('page.backToDashboard')}
         </button>
 
-        <h1 className="text-xl font-semibold text-foreground mb-5">Subscription</h1>
+        <h1 className="text-xl font-semibold text-foreground mb-5">{t('page.heading')}</h1>
 
         <SubscriptionCard />
       </div>

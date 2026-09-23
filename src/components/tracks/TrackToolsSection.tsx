@@ -14,6 +14,8 @@ import { SocialConfidenceTracker } from '@/components/tools/social';
 import { FocusBlockScheduler } from '@/components/tools/focus';
 import { ChangeReadinessWorksheet } from '@/components/tools/transitions';
 import { UrgeSurfingTimer } from '@/components/tools/recovery';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 interface TrackToolsSectionProps {
   trackName: string;
@@ -27,115 +29,122 @@ interface Tool {
 }
 
 // Map track names to their available tools
-const getToolsForTrack = (trackName: string): Tool[] => {
+const getToolsForTrack = (trackName: string, t: TFunction): Tool[] => {
   const lowerName = trackName.toLowerCase();
-  
+  const tool = (category: string, id: string, key: string, component: React.ReactNode): Tool => ({
+    id,
+    name: t(`trackToolsSection.categories.${category}.${key}.name`),
+    description: t(`trackToolsSection.categories.${category}.${key}.description`),
+    component,
+  });
+
   if (lowerName.includes('anxiety')) {
     return [
-      { id: 'exposure-ladder', name: 'Exposure Ladder', description: 'Gradually face fears step by step with tracked progress', component: <ExposureLadder /> },
-      { id: 'thought-challenger', name: 'Thought Challenger', description: 'Examine and reframe anxious thoughts using CBT', component: <ThoughtChallenger /> },
-      { id: 'worry-time', name: 'Worry Time Scheduler', description: 'Contain worry to a set window so it doesn\'t take over your day', component: <WorryTimeScheduler /> },
+      tool('anxiety', 'exposure-ladder', 'exposureLadder', <ExposureLadder />),
+      tool('anxiety', 'thought-challenger', 'thoughtChallenger', <ThoughtChallenger />),
+      tool('anxiety', 'worry-time', 'worryTime', <WorryTimeScheduler />),
     ];
   }
-  
+
   if (lowerName.includes('burnout') || lowerName.includes('fatigue')) {
     return [
-      { id: 'burnout-diagnostic', name: 'Burnout Diagnostic', description: 'Measure your burnout across 3 clinical dimensions', component: <BurnoutDiagnostic /> },
-      { id: 'energy-audit', name: 'Energy Audit', description: 'Map what drains and restores your energy each day', component: <EnergyAudit /> },
+      tool('burnout', 'burnout-diagnostic', 'burnoutDiagnostic', <BurnoutDiagnostic />),
+      tool('burnout', 'energy-audit', 'energyAudit', <EnergyAudit />),
     ];
   }
-  
+
   if (lowerName.includes('depression') || lowerName.includes('low mood')) {
     return [
-      { id: 'behavioral-activation', name: 'Behavioral Activation Log', description: 'Schedule activities that bring pleasure and mastery', component: <BehavioralActivationLog /> },
-      { id: 'thought-challenger', name: 'Thought Challenger', description: 'Challenge negative automatic thoughts with evidence', component: <ThoughtChallenger /> },
+      tool('depression', 'behavioral-activation', 'behavioralActivation', <BehavioralActivationLog />),
+      tool('depression', 'thought-challenger', 'thoughtChallenger', <ThoughtChallenger />),
     ];
   }
-  
+
   if (lowerName.includes('overthinking') || lowerName.includes('rumination')) {
     return [
-      { id: 'worry-tree', name: 'Worry Tree', description: 'Decide if a worry is actionable or needs to be let go', component: <WorryTree /> },
-      { id: 'rumination-timer', name: 'Rumination Timer', description: 'Contain rumination to a 10-minute window, then redirect', component: <RuminationTimer /> },
-      { id: 'thought-challenger', name: 'Thought Challenger', description: 'Break the loop by examining the evidence for your thoughts', component: <ThoughtChallenger /> },
+      tool('overthinking', 'worry-tree', 'worryTree', <WorryTree />),
+      tool('overthinking', 'rumination-timer', 'ruminationTimer', <RuminationTimer />),
+      tool('overthinking', 'thought-challenger', 'thoughtChallenger', <ThoughtChallenger />),
     ];
   }
-  
+
   if (lowerName.includes('stress')) {
     return [
-      { id: 'thought-challenger', name: 'Thought Challenger', description: 'Reframe catastrophic or unhelpful stress-driven thoughts', component: <ThoughtChallenger /> },
-      { id: 'worry-time', name: 'Worry Time Scheduler', description: 'Contain stress-thinking to a designated window', component: <WorryTimeScheduler /> },
-      { id: 'energy-audit', name: 'Energy Audit', description: 'Identify what is draining your energy and restore balance', component: <EnergyAudit /> },
+      tool('stress', 'thought-challenger', 'thoughtChallenger', <ThoughtChallenger />),
+      tool('stress', 'worry-time', 'worryTime', <WorryTimeScheduler />),
+      tool('stress', 'energy-audit', 'energyAudit', <EnergyAudit />),
     ];
   }
-  
+
   if (lowerName.includes('relationship') || lowerName.includes('conflict')) {
     return [
-      { id: 'communication-templates', name: 'Communication Templates', description: 'Ready-made scripts for difficult conversations', component: <CommunicationTemplates /> },
-      { id: 'boundary-builder', name: 'Boundary Builder', description: 'Define, practise, and track your personal boundaries', component: <BoundaryBuilder /> },
+      tool('relationships', 'communication-templates', 'communicationTemplates', <CommunicationTemplates />),
+      tool('relationships', 'boundary-builder', 'boundaryBuilder', <BoundaryBuilder />),
     ];
   }
-  
+
   if (lowerName.includes('self-worth') || lowerName.includes('confidence') || lowerName.includes('self-esteem')) {
     return [
-      { id: 'inner-critic-translator', name: 'Inner Critic Translator', description: 'Translate harsh self-criticism into self-compassionate language', component: <InnerCriticTranslator /> },
-      { id: 'thought-challenger', name: 'Thought Challenger', description: 'Challenge the beliefs your inner critic uses against you', component: <ThoughtChallenger /> },
+      tool('selfWorth', 'inner-critic-translator', 'innerCriticTranslator', <InnerCriticTranslator />),
+      tool('selfWorth', 'thought-challenger', 'thoughtChallenger', <ThoughtChallenger />),
     ];
   }
-  
+
   // Emotional Regulation
   if (lowerName.includes('emotional regulation') || lowerName.includes('emotion')) {
     return [
-      { id: 'tipp-skill', name: 'TIPP Skill', description: 'DBT physiological technique. reduce overwhelming emotions fast', component: <TIPPSkillTool /> },
-      { id: 'thought-challenger', name: 'Thought Challenger', description: 'Examine thoughts that are driving emotional dysregulation', component: <ThoughtChallenger /> },
-      { id: 'rumination-timer', name: 'Rumination Timer', description: 'Contain looping emotional thoughts to a time-boxed window', component: <RuminationTimer /> },
+      tool('emotionalRegulation', 'tipp-skill', 'tippSkill', <TIPPSkillTool />),
+      tool('emotionalRegulation', 'thought-challenger', 'thoughtChallenger', <ThoughtChallenger />),
+      tool('emotionalRegulation', 'rumination-timer', 'ruminationTimer', <RuminationTimer />),
     ];
   }
-  
+
   // Loneliness & Social Confidence
   if (lowerName.includes('loneliness') || lowerName.includes('social')) {
     return [
-      { id: 'social-confidence', name: 'Social Confidence Tracker', description: 'Set and track small social exposure challenges to build confidence', component: <SocialConfidenceTracker /> },
-      { id: 'inner-critic-translator', name: 'Inner Critic Translator', description: 'Address the self-critical voice that makes social situations harder', component: <InnerCriticTranslator /> },
-      { id: 'communication-templates', name: 'Communication Templates', description: 'Scripts for starting and maintaining conversations', component: <CommunicationTemplates /> },
+      tool('social', 'social-confidence', 'socialConfidence', <SocialConfidenceTracker />),
+      tool('social', 'inner-critic-translator', 'innerCriticTranslator', <InnerCriticTranslator />),
+      tool('social', 'communication-templates', 'communicationTemplates', <CommunicationTemplates />),
     ];
   }
-  
+
   // Focus, Discipline & Mental Clarity
   if (lowerName.includes('focus') || lowerName.includes('discipline') || lowerName.includes('clarity')) {
     return [
-      { id: 'focus-block', name: 'Focus Block Scheduler', description: 'Pomodoro-style blocks with a distraction log to protect deep work', component: <FocusBlockScheduler /> },
-      { id: 'rumination-timer', name: 'Rumination Timer', description: 'Prevent mental loops from derailing your concentration', component: <RuminationTimer /> },
-      { id: 'worry-time', name: 'Worry Time Scheduler', description: 'Park intrusive worries so they don\'t interrupt focus', component: <WorryTimeScheduler /> },
+      tool('focus', 'focus-block', 'focusBlock', <FocusBlockScheduler />),
+      tool('focus', 'rumination-timer', 'ruminationTimer', <RuminationTimer />),
+      tool('focus', 'worry-time', 'worryTime', <WorryTimeScheduler />),
     ];
   }
-  
+
   // Life Transitions & Uncertainty
   if (lowerName.includes('transition') || lowerName.includes('uncertainty') || lowerName.includes('change')) {
     return [
-      { id: 'change-readiness', name: 'Change Readiness Worksheet', description: 'Identify your stage of change and what you need to move forward', component: <ChangeReadinessWorksheet /> },
-      { id: 'worry-tree', name: 'Worry Tree', description: 'Separate actionable uncertainty from things outside your control', component: <WorryTree /> },
-      { id: 'thought-challenger', name: 'Thought Challenger', description: 'Challenge catastrophic thinking about what the change means', component: <ThoughtChallenger /> },
+      tool('transitions', 'change-readiness', 'changeReadiness', <ChangeReadinessWorksheet />),
+      tool('transitions', 'worry-tree', 'worryTree', <WorryTree />),
+      tool('transitions', 'thought-challenger', 'thoughtChallenger', <ThoughtChallenger />),
     ];
   }
-  
+
   // Addiction Recovery
   if (lowerName.includes('addiction') || lowerName.includes('regaining control') || lowerName.includes('habit')) {
     return [
-      { id: 'urge-surfing', name: 'Urge Surfing Timer', description: '15-minute guided technique to ride out cravings without acting on them', component: <UrgeSurfingTimer /> },
-      { id: 'behavioral-activation', name: 'Behavioral Activation Log', description: 'Replace urge-driven behaviour with positive activities', component: <BehavioralActivationLog /> },
-      { id: 'thought-challenger', name: 'Thought Challenger', description: 'Challenge the rationalising thoughts that precede a lapse', component: <ThoughtChallenger /> },
+      tool('addiction', 'urge-surfing', 'urgeSurfing', <UrgeSurfingTimer />),
+      tool('addiction', 'behavioral-activation', 'behavioralActivation', <BehavioralActivationLog />),
+      tool('addiction', 'thought-challenger', 'thoughtChallenger', <ThoughtChallenger />),
     ];
   }
-  
+
   // Default - no specialized tools yet
   return [];
 };
 
 export function TrackToolsSection({ trackName }: TrackToolsSectionProps) {
+  const { t } = useTranslation('tracks');
   const [isOpen, setIsOpen] = useState(false);
   const [activeToolId, setActiveToolId] = useState<string | null>(null);
-  
-  const tools = getToolsForTrack(trackName);
+
+  const tools = getToolsForTrack(trackName, t);
   
   // Don't render if no tools available
   if (tools.length === 0) {
@@ -152,9 +161,9 @@ export function TrackToolsSection({ trackName }: TrackToolsSectionProps) {
             <CardTitle className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Wrench className="h-5 w-5 text-primary" />
-                <span>Track Tools</span>
+                <span>{t('trackToolsSection.title')}</span>
                 <span className="text-sm font-normal text-muted-foreground">
-                  ({tools.length} available)
+                  {t('trackToolsSection.availableCount', { count: tools.length })}
                 </span>
               </div>
               {isOpen ? (
@@ -176,14 +185,14 @@ export function TrackToolsSection({ trackName }: TrackToolsSectionProps) {
                   onClick={() => setActiveToolId(null)}
                   className="mb-2"
                 >
-                  ← Back to tools
+                  {t('trackToolsSection.backToTools')}
                 </Button>
                 {activeTool.component}
               </div>
             ) : (
               <div className="space-y-2">
                 <p className="text-sm text-muted-foreground mb-4">
-                  Specialized tools to support your journey through this track.
+                  {t('trackToolsSection.intro')}
                 </p>
                 <div className="grid gap-2">
                   {tools.map((tool) => (

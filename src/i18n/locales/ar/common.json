@@ -57,7 +57,41 @@
     "dueDate": "تاريخ الاستحقاق {{date}}",
     "statusCompleted": "مكتمل",
     "statusInProgress": "قيد التنفيذ",
-    "statusPending": "معلق"
+    "statusPending": "معلق",
+    "invitationPending": "الدعوة معلقة",
+    "invitationPendingDesc": "طلبك للتواصل مع {{name}} ينتظر موافقته. ستتمكن من المراسلة وحجز الجلسات هنا بمجرد موافقته.",
+    "myTherapists": "معالجيّ",
+    "disconnect": "قطع الاتصال",
+    "disconnecting": "جارٍ قطع الاتصال…",
+    "disconnectConfirmTitle": "قطع الاتصال مع {{name}}؟",
+    "disconnectConfirmDesc": "لن تشارك بعد الآن التسجيلات أو الواجبات أو الرسائل مع هذا المعالج. يمكنك إعادة الاتصال لاحقاً بدعوة. هذا لا يحذف حسابك أو بياناتك.",
+    "keepConnection": "أبقِ الاتصال",
+    "couldNotDisconnect": "تعذّر قطع الاتصال",
+    "disconnected": "تم قطع الاتصال",
+    "disconnectedDesc": "لم تعد متصلاً بهذا المعالج.",
+    "yourPendingRequests": "طلباتك المعلقة",
+    "awaitingTherapist": "بانتظار المعالج",
+    "cancelling": "جارٍ الإلغاء…",
+    "requestCancelled": "تم إلغاء الطلب",
+    "couldNotCancelRequest": "تعذّر إلغاء الطلب.",
+    "availability": "الأوقات المتاحة",
+    "start": "بدء",
+    "markComplete": "تحديد كمكتمل",
+    "useAvailabilityTab": "استخدم تبويب الأوقات المتاحة لطلب جلسة.",
+    "selectSlotDesc": "اختر موعداً متاحاً أدناه لطلب جلسة مع {{name}}.",
+    "noAvailability": "لم تُحدَّد أوقات متاحة بعد. اطلب من معالجك تحديث جدوله.",
+    "request": "طلب",
+    "requestSession": "طلب جلسة",
+    "proposedTime": "الوقت المقترح:",
+    "addNotePlaceholder": "أضف ملاحظة لمعالجك (اختياري)…",
+    "sendRequest": "إرسال الطلب",
+    "completeAssignment": "إكمال الواجب",
+    "completionNotePlaceholder": "شارك أي تأملات أو ملاحظات (اختياري)…",
+    "requestConfirmSoon": "سيؤكد معالجك قريباً.",
+    "assignmentCompleted": "تم إكمال الواجب!",
+    "couldNotCompleteAssignment": "تعذّر إكمال الواجب.",
+    "couldNotSubmitRequest": "تعذّر إرسال الطلب.",
+    "genericError": "خطأ"
   },
   "actions": {
     "save": "حفظ",
@@ -261,6 +295,375 @@
       "question": "Anything you'd like us to know before you start?",
       "placeholder": "Optional. share anything that would help us personalise your experience.",
       "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
+    }
+  },
+  "footer": {
+    "brandTagline": "دعم بين الجلسات",
+    "colClients": "للعملاء",
+    "colTherapists": "للمعالجين",
+    "colLegal": "قانوني",
+    "linkHowItWorks": "كيف يعمل",
+    "linkPrivacy": "الخصوصية",
+    "linkGetStarted": "ابدأ الآن",
+    "linkTherapistPage": "صفحة المعالج",
+    "linkEarlyAccess": "وصول مبكر",
+    "linkPrivacyPolicy": "سياسة الخصوصية",
+    "linkTerms": "شروط الاستخدام",
+    "linkGdpr": "إشعار GDPR",
+    "builtFor": "بُني للمعالجين وعملائهم · المملكة المتحدة",
+    "badgeGdpr": "GDPR",
+    "badgeUk": "المملكة المتحدة"
+  },
+  "contactPage": {
+    "title": "تواصل معنا",
+    "subtitle": "لديك سؤال أو تريد معرفة المزيد؟ تواصل مع فريقنا.",
+    "sendEmail": "أرسل لنا بريداً إلكترونياً",
+    "backToHome": "العودة إلى الرئيسية"
+  },
+  "unsubscribePage": {
+    "title": "إلغاء الاشتراك في رسائل ثيرالينك",
+    "subtitle": "أدر تفضيلات بريدك الإلكتروني",
+    "noToken": "لم يتم توفير رمز إلغاء الاشتراك.",
+    "invalidToken": "رمز غير صالح.",
+    "invalidOrExpired": "رابط غير صالح أو منتهي الصلاحية.",
+    "couldNotValidate": "تعذّر التحقق من الرابط.",
+    "somethingWentWrong": "حدث خطأ ما.",
+    "validatingLink": "جارٍ التحقق من الرابط…",
+    "confirmPrompt": "اضغط أدناه لتأكيد أنك لا تريد تلقي هذه الرسائل بعد الآن.",
+    "confirmButton": "تأكيد إلغاء الاشتراك",
+    "processing": "جارٍ المعالجة…",
+    "successMessage": "تم إلغاء اشتراكك. لن نراسلك مرة أخرى.",
+    "alreadyMessage": "أنت بالفعل ملغي الاشتراك."
+  },
+  "appGuidePage": {
+    "title": "استكشف ثيرالينك",
+    "subtitle": "كل ما هو متاح لدعمك",
+    "everythingAvailable": "كل ما هو متاح لك",
+    "notSureWhereToStart": "لست متأكداً من أين تبدأ؟",
+    "goByHowYouFeel": "اختر بحسب شعورك الآن.",
+    "tailoredForGoals": "مخصص لأهدافك",
+    "tipsTitle": "نصائح لرحلتك",
+    "tips": {
+      "consistency": "<strong>الاستمرارية أهم من الكثافة</strong>. تسجيل يومي لمدة دقيقتين أكثر فائدة من ساعة مرة واحدة في الشهر.",
+      "startSmall": "<strong>ابدأ صغيراً</strong>. اختر مساراً واحداً أو مهارة واحدة وجرّبها بجدية قبل استكشاف غيرها.",
+      "beHonest": "<strong>كن صادقاً</strong>. تسجيلاتك خاصة. كلما كانت بياناتك أكثر صدقاً، كانت الرؤى التي تحصل عليها أفضل.",
+      "askForHelp": "<strong>اطلب المساعدة</strong>. استخدم أدوات التهدئة الطارئة كلما احتجتها. لا يوجد حد أدنى \"سيئ بما يكفي\"."
+    },
+    "tags": {
+      "core": "أساسي",
+      "ai": "ذكاء اصطناعي",
+      "tools": "أدوات",
+      "community": "مجتمع",
+      "crisis": "أزمة",
+      "reflect": "تأمل",
+      "insights": "رؤى",
+      "professional": "احترافي",
+      "programme": "برنامج"
+    },
+    "features": {
+      "dailyCheckIn": {
+        "title": "التسجيل اليومي",
+        "description": "سجّل مزاجك وتوترك في أقل من دقيقة. تتبع أنماطك العاطفية عبر الوقت."
+      },
+      "talkToThera": {
+        "title": "تحدث مع Thera",
+        "description": "رفيقك الذكي متاح على مدار الساعة للدعم العاطفي والتأمل والإرشاد."
+      },
+      "skillLibrary": {
+        "title": "مكتبة المهارات",
+        "description": "تمارين تأريض وتنفس وإعادة صياغة معرفية مبنية على الأدلة. في أي وقت."
+      },
+      "guidedTracks": {
+        "title": "المسارات الموجهة",
+        "description": "وحدات علاجية خطوة بخطوة حول القلق والإرهاق والمرونة النفسية والمزيد."
+      },
+      "peerCircles": {
+        "title": "دوائر الأقران",
+        "description": "انضم إلى مجموعات دعم صغيرة يُشرف عليها مُيسِّر مع آخرين في رحلة مشابهة."
+      },
+      "emergencyCalm": {
+        "title": "تهدئة الطوارئ",
+        "description": "أدوات تأريض فورية وموارد أزمات للحظات الطاغية."
+      },
+      "journal": {
+        "title": "اليوميات",
+        "description": "اكتب بحرية وخصوصية. مطالبات موجهة تساعدك على المعالجة والتأمل."
+      },
+      "myProgress": {
+        "title": "تقدمي",
+        "description": "تصوّر رحلتك العاطفية. سلاسل الإنجاز واتجاهات المزاج والمحطات المهمة."
+      },
+      "reflections": {
+        "title": "التأملات",
+        "description": "راجع تأملاتك السابقة وحدد الأنماط المتكررة في تفكيرك."
+      },
+      "findTherapist": {
+        "title": "ابحث عن معالج",
+        "description": "تواصل مع معالج موثّق لدعم مهني مستمر."
+      },
+      "stabilitySprint": {
+        "title": "سباق الاستقرار السريع",
+        "description": "برنامج مركّز لمدة 7 أيام لإعادة بناء الاستقرار والعادات الصحية اليومية."
+      },
+      "getHelp": {
+        "title": "طلب المساعدة",
+        "description": "موارد أزمات وخطوط مساعدة وجهات اتصال طوارئ متاحة عالمياً."
+      },
+      "breathingExercises": {
+        "title": "تمارين التنفس",
+        "description": "أنماط تنفس موجهة لتقليل القلق وتنظيم جهازك العصبي."
+      },
+      "moodInsights": {
+        "title": "رؤى المزاج",
+        "description": "رؤى مدعومة بالذكاء الاصطناعي بناءً على أنماط تسجيلاتك وبياناتك العاطفية."
+      }
+    },
+    "goals": {
+      "manageAnxiety": "اعمل على محفزات القلق، وابنِ مهارات التأريض، ووسّع منطقة راحتك تدريجياً.",
+      "reduceStress": "تعلّم التعرف على إشارات التوتر مبكراً وطوّر ممارسات تعافٍ مستدامة.",
+      "improveMood": "تتبع الأنماط العاطفية، وابنِ عادات إيجابية، ونمِّ لحظات العافية اليومية.",
+      "buildResilience": "عزّز قدرتك على التعافي من النكسات باستخدام تقنيات مبنية على الأدلة.",
+      "betterSleep": "طوّر روتينات مهدئة وتعامل مع الأفكار التي تبقيك مستيقظاً ليلاً.",
+      "handleBurnout": "تعرّف على أنماط الإرهاق، واحمِ طاقتك، وأعد بناء انخراط ذي معنى.",
+      "processEmotions": "تعلّم الجلوس مع المشاعر الصعبة، وتسميتها، وتجاوزها بسهولة أكبر.",
+      "connectWithOthers": "اعثر على انتماء في مجتمع آمن حيث الانكشاف قوة."
+    }
+  },
+  "becomeTherapistPage": {
+    "signIn": "تسجيل الدخول",
+    "dashboard": "لوحة التحكم",
+    "heroBadge": "انضم إلى شبكة معالجينا الموثقين",
+    "heroTitle": "ساعد الناس على الشفاء. بشروطك أنت.",
+    "heroSubtitle": "انضم إلى شبكة ثيرالينك الاحترافية وادعم عملاءك بين الجلسات بأدوات مبنية على الأدلة، وتحضير جلسات مدعوم بالذكاء الاصطناعي، ورؤى عاطفية في الوقت الفعلي.",
+    "joinedByTherapists": "انضم إليه معالجون في أكثر من 30 دولة",
+    "applicationUnderReview": "الطلب قيد المراجعة",
+    "reviewingCredentials": "نحن نراجع مؤهلاتك. ستسمع منا عادة خلال دقائق، وحتى 24 ساعة عبر البريد الإلكتروني.",
+    "keepEyeOnInbox": "راقب بريدك الوارد. سنُخطرك بمجرد اتخاذ قرار.",
+    "continueAsUser": "تابع استخدام ثيرالينك كمستخدم",
+    "applicationApproved": "تمت الموافقة على الطلب",
+    "welcomeToNetwork": "مرحباً بك في الشبكة! 🎉",
+    "consoleReady": "لوحة تحكم المعالج الخاصة بك جاهزة. ابدأ بدعوة العملاء وتحضير الجلسات وتتبع التقدم.",
+    "openConsole": "افتح لوحة تحكم المعالج",
+    "applicationNotApproved": "لم تتم الموافقة على الطلب",
+    "thankYouForApplying": "شكراً لتقديمك على ثيرالينك.",
+    "notApprovedExplanation": "بعد مراجعة طلبك، لا يمكننا الموافقة عليه في الوقت الحالي. قد يعود ذلك لمعلومات ناقصة، أو متطلبات توثيق، أو معايير الأهلية الحالية لدينا.",
+    "feedback": "ملاحظات",
+    "updateAndReapply": "حدّث الطلب وأعد التقديم",
+    "reapplyFromStart": "أعد التقديم من البداية",
+    "reapplyDesc": "سيبدأ طلبك الجديد من الصفر.",
+    "errorTitle": "خطأ",
+    "couldNotStartNewApplication": "تعذّر بدء طلب جديد.",
+    "believeErrorContact": "إذا كنت تعتقد أن هذا القرار خاطئ، <link>تواصل مع فريق ثيرالينك</link>.",
+    "contactTheralinkTeam": "تواصل مع فريق ثيرالينك",
+    "startApplication": "ابدأ طلبك",
+    "freeToApply": "التقديم مجاني · بلا التزام",
+    "whyJoinTitle": "لماذا تنضم إلى ثيرالينك؟",
+    "benefits": {
+      "reachClients": {
+        "title": "صِل إلى عملاء أكثر",
+        "description": "تواصل مع أشخاص يبحثون فعلياً عن دعم نفسي."
+      },
+      "flexiblePractice": {
+        "title": "ممارسة مرنة",
+        "description": "اعمل بجدولك الخاص مع خيارات جلسات عن بُعد."
+      },
+      "competitiveRates": {
+        "title": "أسعار تنافسية",
+        "description": "حدد أسعارك الخاصة واحتفظ بكامل أرباحك."
+      },
+      "verifiedPlatform": {
+        "title": "منصة موثقة",
+        "description": "انضم إلى مجتمع موثوق بتوثيق كامل للمؤهلات."
+      }
+    },
+    "howItWorksTitle": "كيف يعمل",
+    "steps": {
+      "apply": {
+        "title": "قدّم",
+        "description": "أرسل مؤهلاتك وخلفيتك المهنية"
+      },
+      "review": {
+        "title": "مراجعة",
+        "description": "يراجع فريقنا طلبك (عادة خلال دقائق، وحتى 24 ساعة)"
+      },
+      "verify": {
+        "title": "توثيق",
+        "description": "أكمل مكالمة توثيق مؤهلات قصيرة"
+      },
+      "start": {
+        "title": "ابدأ",
+        "description": "ادخل إلى لوحتك وابدأ التواصل مع العملاء"
+      }
+    },
+    "requirementsTitle": "المتطلبات",
+    "requirements": [
+      "مختص صحة نفسية مرخّص (معالج، مستشار، أخصائي نفسي)",
+      "مؤهلات صالحة من جهة معترف بها",
+      "خبرة سريرية لا تقل عن سنتين",
+      "التزام بالممارسة الأخلاقية وسلامة العملاء",
+      "القدرة على تقديم جلسات عن بُعد"
+    ],
+    "readyToMakeDifference": "مستعد لإحداث فرق؟",
+    "joinNetworkDesc": "انضم إلى شبكتنا من المعالجين الموثقين وساعد الناس في رحلتهم نحو العافية النفسية.",
+    "applyNow": "قدّم الآن"
+  },
+  "lensToggle": {
+    "ariaLabel": "تصفية حسب ما تركز عليه",
+    "focused": "مركّز",
+    "all": "الكل"
+  },
+  "privacyNote": {
+    "short": "خاص بك أنت.",
+    "full": "ثيرالينك خاص بك أنت."
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "ما الذي",
+      "headingEmphasis": "يشغل بالك؟",
+      "subtitle": "اختر شيئاً واحداً على الأقل يبدو صحيحاً الآن. هذا يشكّل تركيزك اليومي، ويمكنك تغييره في أي وقت.",
+      "customPlaceholder": "أضف خيارك الخاص…",
+      "addButton": "إضافة"
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "message": "عذراً! الصفحة غير موجودة",
+    "returnHome": "العودة إلى الرئيسية"
+  },
+  "notificationsPage": {
+    "pageTitle": "الإشعارات · ثيرالينك",
+    "pageDescription": "كل ما يحتاج انتباهك، في مكان واحد.",
+    "back": "رجوع",
+    "markAllRead": "تحديد الكل كمقروء",
+    "heading": "الإشعارات",
+    "subheading": "أحداث حقيقية فقط. لا نراسلك أبداً بشأن غيابك.",
+    "catchingUp": "جارٍ إحاطتك بآخر المستجدات…",
+    "allCaughtUp": "أنت على اطلاع بكل شيء.",
+    "willLetYouKnow": "سنخبرك في اللحظة التي يحتاج فيها شيء انتباهك.",
+    "today": "اليوم",
+    "thisWeek": "هذا الأسبوع",
+    "earlier": "سابقاً",
+    "dismiss": "تجاهل",
+    "notificationSettings": "إعدادات الإشعارات"
+  },
+  "oauthCallback": {
+    "completing": "جارٍ إتمام الاتصال…",
+    "unknownProvider": "مزوّد تكامل غير معروف.",
+    "providerError": "خطأ من المزوّد: {{error}}",
+    "missingCode": "رمز التفويض أو الحالة مفقودة. يرجى المحاولة مرة أخرى.",
+    "connectFailed": "تعذّر ربط التكامل. يرجى المحاولة مرة أخرى أو مراسلتنا على info@theralinkapp.me.",
+    "connected": "تم الاتصال",
+    "connectedDescription": "تم الاتصال بنجاح.",
+    "connecting": "جارٍ الاتصال…",
+    "connectionFailed": "فشل الاتصال"
+  },
+  "unsubscribe": {
+    "processingTitle": "جارٍ المعالجة...",
+    "processingBody": "لحظة من فضلك.",
+    "successTitle": "تم إلغاء اشتراكك",
+    "successBody": "لن تتلقى بعد الآن رسائل تذكيرية من ثيرالينك. يمكنك دائماً العودة عندما تكون مستعداً.",
+    "goToTheralink": "اذهب إلى ثيرالينك",
+    "errorTitle": "رابط غير صالح",
+    "errorBody": "رابط إلغاء الاشتراك هذا غير صالح أو منتهي الصلاحية. يرجى التواصل معنا على info@theralinkapp.me إذا احتجت للمساعدة."
+  },
+  "feelingPathways": {
+    "heading": "أشعر بـ...",
+    "subheading": "لست متأكداً من أين تبدأ؟ اختر ما يطابق شعورك الآن.",
+    "thenExplore": "ثم استكشف: {{action}}",
+    "anxious": {
+      "feeling": "قلق أو متوتر",
+      "primaryAction": "تأريض 5-4-3-2-1",
+      "secondaryAction": "مسار إعادة ضبط القلق"
+    },
+    "overwhelmed": {
+      "feeling": "مرهق أو متوتر جداً",
+      "primaryAction": "تمرين تنفس",
+      "secondaryAction": "مسار التعافي من الإرهاق"
+    },
+    "sad": {
+      "feeling": "حزين أو منخفض المزاج",
+      "primaryAction": "تحدث مع Thera",
+      "secondaryAction": "مسار المزاج والاكتئاب"
+    },
+    "lonely": {
+      "feeling": "وحيد أو منفصل",
+      "primaryAction": "انضم إلى دائرة أقران",
+      "secondaryAction": "مسار التواصل"
+    },
+    "stuck": {
+      "feeling": "عالق أو مفرط التفكير",
+      "primaryAction": "إعادة ضبط الأفكار",
+      "secondaryAction": "مهارات معرفية"
+    },
+    "crisis": {
+      "feeling": "في أزمة",
+      "primaryAction": "أدوات تهدئة الطوارئ",
+      "secondaryAction": "موارد طلب المساعدة"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "رابط الدعوة أو الرمز",
+    "helper": "يمكن لمعالجك مشاركة رابط دعوة أو رمز قصير من داخل حسابه في ثيرالينك.",
+    "skipForNow": "تخطي الآن",
+    "placeholder": "الصق الرابط أو الرمز المكوّن من 8 أحرف",
+    "connect": "اتصال",
+    "connected": "تم الاتصال",
+    "connectedTo": "أنت الآن متصل بـ {{name}}.",
+    "defaultTherapistName": "معالجك",
+    "tryAgain": "حاول مرة أخرى",
+    "reasons": {
+      "expired": "انتهت صلاحية تلك الدعوة. اطلب من معالجك إرسال دعوة جديدة.",
+      "email_mismatch": "أُرسلت تلك الدعوة إلى عنوان بريد إلكتروني مختلف. اطلب من معالجك إعادة إرسالها إلى هذا العنوان.",
+      "accepted": "تم استخدام تلك الدعوة بالفعل. إذا لم تكن متصلاً بعد، اطلب واحدة جديدة.",
+      "declined": "تم رفض تلك الدعوة. اطلب من معالجك إرسال دعوة جديدة.",
+      "cancelled": "تم سحب تلك الدعوة. اطلب من معالجك إرسال دعوة جديدة.",
+      "revoked": "تم سحب تلك الدعوة. اطلب من معالجك إرسال دعوة جديدة.",
+      "inviter_not_verified_therapist": "ذلك المعالج ما زال قيد المراجعة. يمكنك الاتصال بمجرد الموافقة على حسابه.",
+      "unauthenticated": "يرجى تسجيل الدخول مرة أخرى، ثم إضافة الرمز.",
+      "empty": "أضف الرمز أو الرابط أولاً."
+    },
+    "fallbackError": "هذا الرمز غير مطابق. تحقق منه، أو اطلب من معالجك إعادة إرساله. يمكنك أيضاً إضافته لاحقاً في الإعدادات."
+  },
+  "lifeExperiencesSheet": {
+    "title": "ما تحمله",
+    "pickAnything": "اختر أي شيء يبدو صحيحاً. يمكنك تغيير هذا في أي وقت.",
+    "selectedCount": "{{count}} محددة",
+    "clearAll": "مسح الكل",
+    "cancel": "إلغاء",
+    "saving": "جارٍ الحفظ…",
+    "save": "حفظ",
+    "saveErrorTitle": "تعذّر الحفظ",
+    "savedTitle": "تم الحفظ",
+    "savedDescription": "جارٍ تحديث تركيز اليوم ليطابق ما تحمله."
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "أضف ثيرالينك إلى شاشتك الرئيسية",
+    "title": "أضف ثيرالينك إلى شاشتك الرئيسية",
+    "iosHintBefore": "اضغط على",
+    "iosHintAfter": "ثم \"إضافة إلى الشاشة الرئيسية\" للحصول على التجربة الكاملة.",
+    "tagline": "وصول أسرع. يبدو كتطبيق حقيقي.",
+    "addToHomeScreen": "إضافة إلى الشاشة الرئيسية",
+    "dismiss": "تجاهل",
+    "tapToAdd": "اضغط هنا لإضافة Theralink إلى شاشتك الرئيسية للحصول على أفضل تجربة.",
+    "iosSteps": "اضغط على مشاركة، ثم أضف إلى الشاشة الرئيسية."
+  },
+  "errorUi": {
+    "fallback": {
+      "goToDashboard": "اذهب إلى لوحة التحكم",
+      "goToHome": "اذهب إلى الرئيسية",
+      "title": "حدث خطأ ما",
+      "body": "نأسف، حدث خطأ غير متوقع. جرّب هذه الصفحة مرة أخرى أو عد إلى الرئيسية.",
+      "tryAgain": "حاول مرة أخرى"
+    },
+    "pageBoundary": {
+      "body": "تعذّر تحميل هذا القسم.",
+      "retry": "إعادة المحاولة"
+    },
+    "offlineIndicator": {
+      "offline": "أنت غير متصل بالإنترنت. قد تكون بعض الميزات محدودة.",
+      "pendingSync_one": "تسجيل واحد بانتظار المزامنة",
+      "pendingSync_other": "{{count}} تسجيلات بانتظار المزامنة",
+      "syncNow": "مزامنة الآن"
     }
   }
 }

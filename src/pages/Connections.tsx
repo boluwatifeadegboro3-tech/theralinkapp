@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Clock, Check, X, UserRound, History as HistoryIcon, Loader2, MessageCircle, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SmartBackButton } from '@/components/navigation/SmartBackButton';
@@ -52,10 +53,11 @@ interface HistoryRow {
   therapist?: Therapist;
 }
 
-const nameOf = (t?: Therapist) => t?.public_display_name || t?.nickname || 'Therapist';
+const nameOf = (therapist?: Therapist, fallback = 'Therapist') => therapist?.public_display_name || therapist?.nickname || fallback;
 
 export default function Connections() {
-  usePageMeta({ title: 'Connections · TheraLink', description: 'Manage your therapist connections and pending requests.' });
+  const { t } = useTranslation('therapist');
+  usePageMeta({ title: t('connectionsPage.metaTitle'), description: t('connectionsPage.metaDescription') });
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const { user, loading: authLoading } = useAuth();
@@ -152,8 +154,8 @@ export default function Connections() {
       .update({ status: 'cancelled', responded_at: new Date().toISOString() })
       .eq('id', id);
     setBusy(null);
-    if (error) { toast({ title: 'Could not cancel', variant: 'destructive' }); return; }
-    toast({ title: 'Request cancelled' });
+    if (error) { toast({ title: t('connectionsPage.couldNotCancel'), variant: 'destructive' }); return; }
+    toast({ title: t('connectionsPage.requestCancelled') });
     load();
   };
 
@@ -165,23 +167,23 @@ export default function Connections() {
     const result = (data ?? {}) as { ok?: boolean; error?: string };
     if (error || !result.ok) {
       toast({
-        title: 'Error',
+        title: t('connectionsPage.errorTitle'),
         description: result.error === 'expired'
-          ? 'This invitation has expired. Ask your therapist for a new one.'
+          ? t('connectionsPage.invitationExpired')
           : result.error === 'email_mismatch'
-            ? 'This invitation was sent to a different email address.'
-            : error?.message || 'Could not update the invitation.',
+            ? t('connectionsPage.invitationEmailMismatch')
+            : error?.message || t('connectionsPage.couldNotUpdateInvitation'),
         variant: 'destructive',
       });
       return;
     }
-    toast({ title: action === 'accept' ? 'Connected' : 'Invitation declined' });
+    toast({ title: action === 'accept' ? t('connectionsPage.connected') : t('connectionsPage.invitationDeclined') });
     load();
   };
 
   const disconnect = async (therapistId: string) => {
     if (!user) return;
-    if (!confirm('Disconnect from this therapist? They will no longer see your shared reflections.')) return;
+    if (!confirm(t('connectionsPage.disconnectConfirm'))) return;
     setBusy(therapistId);
     const { error } = await supabase.from('therapist_clients')
       .update({ status: 'ended' })
@@ -190,7 +192,7 @@ export default function Connections() {
     if (error) {
       setBusy(null);
       toast({
-        title: 'Could not disconnect',
+        title: t('connectionsPage.couldNotDisconnect'),
         description: error.message,
         variant: 'destructive',
       });
@@ -203,7 +205,7 @@ export default function Connections() {
       event: 'disconnected',
     });
     setBusy(null);
-    toast({ title: 'Disconnected' });
+    toast({ title: t('connectionsPage.disconnectedTitle') });
     load();
   };
 
@@ -214,7 +216,7 @@ export default function Connections() {
       <header className="sticky top-0 z-30 bg-background/95 backdrop-blur border-b border-border">
         <div className="max-w-3xl mx-auto px-4 h-14 flex items-center gap-3">
           <SmartBackButton label="" size="icon" ariaLabel="Back" iconClassName="h-5 w-5" />
-          <h1 className="text-lg font-semibold">Connections</h1>
+          <h1 className="text-lg font-semibold">{t('connectionsPage.title')}</h1>
         </div>
       </header>
 
@@ -222,11 +224,11 @@ export default function Connections() {
         <Tabs value={tab} onValueChange={(v) => { setTab(v); setParams({ tab: v }); }}>
           <TabsList className="grid grid-cols-2 sm:grid-cols-4 w-full h-auto">
             <TabsTrigger value="pending">
-              Pending {pendingCount > 0 && <Badge className="ml-2" variant="secondary">{pendingCount}</Badge>}
+              {t('connectionsPage.pending')} {pendingCount > 0 && <Badge className="ml-2" variant="secondary">{pendingCount}</Badge>}
             </TabsTrigger>
-            <TabsTrigger value="connected">Connected</TabsTrigger>
-            <TabsTrigger value="declined">Declined</TabsTrigger>
-            <TabsTrigger value="history">History</TabsTrigger>
+            <TabsTrigger value="connected">{t('connectionsPage.connected')}</TabsTrigger>
+            <TabsTrigger value="declined">{t('connectionsPage.declined')}</TabsTrigger>
+            <TabsTrigger value="history">{t('connectionsPage.history')}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="pending" className="space-y-6 mt-6">
@@ -234,33 +236,33 @@ export default function Connections() {
               <div className="flex justify-center py-12"><Loader2 className="animate-spin text-muted-foreground" /></div>
             ) : pendingCount === 0 ? (
               <EmptyState
-                title="No pending requests"
-                body="When you send a request to a therapist or receive an invitation, it will appear here."
-                cta="Find a therapist"
+                title={t('connectionsPage.noPendingRequests')}
+                body={t('connectionsPage.noPendingRequestsBody')}
+                cta={t('connectionsPage.findATherapist')}
                 onCta={() => navigate('/therapists')}
               />
             ) : (
               <>
                 {incoming.length > 0 && (
                   <section className="space-y-3">
-                    <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Invitations to you</h2>
+                    <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">{t('connectionsPage.invitationsToYou')}</h2>
                     {incoming.map((inv) => (
                       <Card key={inv.id}>
                         <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center gap-3">
                           <Avatar t={inv.therapist} />
                           <div className="flex-1 min-w-0">
-                            <p className="font-medium">{nameOf(inv.therapist)}</p>
+                            <p className="font-medium">{nameOf(inv.therapist, t('connectionsPage.therapistFallback'))}</p>
                             <p className="text-xs text-muted-foreground">
-                              Invited you {new Date(inv.created_at).toLocaleDateString()} · expires {new Date(inv.expires_at).toLocaleDateString()}
+                              {t('connectionsPage.invitedYou', { date: new Date(inv.created_at).toLocaleDateString(), expires: new Date(inv.expires_at).toLocaleDateString() })}
                             </p>
                             {inv.message && <p className="text-sm mt-1 italic">"{inv.message}"</p>}
                           </div>
                           <div className="flex gap-2">
                             <Button size="sm" onClick={() => respondInvite(inv, 'accept')} disabled={busy === inv.id}>
-                              <Check className="h-4 w-4 mr-1" /> Accept
+                              <Check className="h-4 w-4 mr-1" /> {t('connectionsPage.accept')}
                             </Button>
                             <Button size="sm" variant="outline" onClick={() => respondInvite(inv, 'decline')} disabled={busy === inv.id}>
-                              <X className="h-4 w-4 mr-1" /> Decline
+                              <X className="h-4 w-4 mr-1" /> {t('connectionsPage.decline')}
                             </Button>
                           </div>
                         </CardContent>
@@ -270,19 +272,19 @@ export default function Connections() {
                 )}
                 {outgoing.length > 0 && (
                   <section className="space-y-3">
-                    <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Requests you sent</h2>
+                    <h2 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">{t('connectionsPage.requestsYouSent')}</h2>
                     {outgoing.map((req) => (
                       <Card key={req.id}>
                         <CardContent className="p-4 flex flex-col sm:flex-row sm:items-center gap-3">
                           <Avatar t={req.therapist} />
                           <div className="flex-1 min-w-0">
-                            <p className="font-medium">{nameOf(req.therapist)}</p>
+                            <p className="font-medium">{nameOf(req.therapist, t('connectionsPage.therapistFallback'))}</p>
                             <p className="text-xs text-muted-foreground flex items-center gap-1">
-                              <Clock className="h-3 w-3" /> Awaiting response · sent {new Date(req.created_at).toLocaleDateString()}
+                              <Clock className="h-3 w-3" /> {t('connectionsPage.awaitingResponse', { date: new Date(req.created_at).toLocaleDateString() })}
                             </p>
                           </div>
                           <Button size="sm" variant="outline" onClick={() => cancelRequest(req.id)} disabled={busy === req.id}>
-                            Cancel
+                            {t('connectionsPage.cancel')}
                           </Button>
                         </CardContent>
                       </Card>
@@ -295,23 +297,23 @@ export default function Connections() {
 
           <TabsContent value="connected" className="space-y-3 mt-6">
             {connected.length === 0 ? (
-              <EmptyState title="No connected therapists" body="Once you accept an invitation or a therapist accepts your request, they will appear here." />
+              <EmptyState title={t('connectionsPage.noConnectedTherapists')} body={t('connectionsPage.noConnectedTherapistsBody')} />
             ) : (
-              connected.map((t) => (
-                <Card key={t.id}>
+              connected.map((therapist) => (
+                <Card key={therapist.id}>
                   <CardContent className="p-4 flex items-center gap-3">
-                    <Avatar t={t} />
+                    <Avatar t={therapist} />
                     <div className="flex-1 min-w-0">
-                      <p className="font-medium">{nameOf(t)}</p>
-                      {t.professional_title && <p className="text-xs text-muted-foreground">{t.professional_title}</p>}
+                      <p className="font-medium">{nameOf(therapist, t('connectionsPage.therapistFallback'))}</p>
+                      {therapist.professional_title && <p className="text-xs text-muted-foreground">{therapist.professional_title}</p>}
                     </div>
                     <div className="flex flex-col sm:flex-row gap-2">
-                      <Button size="sm" onClick={() => setChatTarget({ therapistClientId: t.therapist_client_id, name: nameOf(t) })}>
-                        <MessageCircle className="h-4 w-4 mr-1" /> Message
+                      <Button size="sm" onClick={() => setChatTarget({ therapistClientId: therapist.therapist_client_id, name: nameOf(therapist, t('connectionsPage.therapistFallback')) })}>
+                        <MessageCircle className="h-4 w-4 mr-1" /> {t('connectionsPage.message')}
                       </Button>
-                      <Button size="sm" variant="ghost" onClick={() => navigate(`/therapists/${t.id}`)}>View</Button>
-                      <Button size="sm" variant="outline" onClick={() => disconnect(t.id)} disabled={busy === t.id}>
-                        Disconnect
+                      <Button size="sm" variant="ghost" onClick={() => navigate(`/therapists/${therapist.id}`)}>{t('connectionsPage.view')}</Button>
+                      <Button size="sm" variant="outline" onClick={() => disconnect(therapist.id)} disabled={busy === therapist.id}>
+                        {t('connectionsPage.disconnect')}
                       </Button>
                     </div>
                   </CardContent>
@@ -322,26 +324,26 @@ export default function Connections() {
 
           <TabsContent value="declined" className="space-y-3 mt-6">
             {declined.length === 0 ? (
-              <EmptyState title="Nothing here" body="Requests declined by either side will appear here for your records." />
+              <EmptyState title={t('connectionsPage.nothingHere')} body={t('connectionsPage.nothingHereBody')} />
             ) : (
               declined.map((d: any) => (
                 <Card key={d.id}>
                   <CardContent className="p-4 flex items-center gap-3">
                     <Avatar t={d.therapist} />
                     <div className="flex-1 min-w-0">
-                      <p className="font-medium">{nameOf(d.therapist)}</p>
+                      <p className="font-medium">{nameOf(d.therapist, t('connectionsPage.therapistFallback'))}</p>
                       <p className="text-xs text-muted-foreground">
                         {d.status === 'declined'
-                          ? 'They were unable to take this on right now — no hard feelings.'
+                          ? t('connectionsPage.declinedNoHardFeelings')
                           : d.status === 'cancelled'
-                            ? 'You cancelled this request.'
-                            : 'This request expired without a response.'}
+                            ? t('connectionsPage.youCancelledRequest')
+                            : t('connectionsPage.requestExpired')}
                         {' '}{new Date(d.responded_at || d.created_at).toLocaleDateString()}
                       </p>
                     </div>
                     {d.status === 'declined' && (
                       <Button size="sm" variant="outline" onClick={() => navigate('/therapists')}>
-                        <Search className="h-4 w-4 mr-1" /> Keep looking
+                        <Search className="h-4 w-4 mr-1" /> {t('connectionsPage.keepLooking')}
                       </Button>
                     )}
                     <Badge variant="secondary" className="capitalize">{d.status}</Badge>
@@ -353,12 +355,12 @@ export default function Connections() {
 
           <TabsContent value="history" className="space-y-2 mt-6">
             {history.length === 0 ? (
-              <EmptyState title="No activity yet" body="A record of all your connection activity will appear here." />
+              <EmptyState title={t('connectionsPage.noActivityYet')} body={t('connectionsPage.noActivityYetBody')} />
             ) : (
               history.map((h) => (
                 <div key={h.id} className="flex items-center gap-3 p-3 border border-border rounded-lg text-sm">
                   <HistoryIcon className="h-4 w-4 text-muted-foreground" />
-                  <span className="flex-1"><strong>{nameOf(h.therapist)}</strong> · <span className="capitalize">{h.event}</span> ({h.initiator_role})</span>
+                  <span className="flex-1"><strong>{nameOf(h.therapist, t('connectionsPage.therapistFallback'))}</strong> · <span className="capitalize">{h.event}</span> ({h.initiator_role})</span>
                   <span className="text-xs text-muted-foreground">{new Date(h.created_at).toLocaleDateString()}</span>
                 </div>
               ))
@@ -371,7 +373,7 @@ export default function Connections() {
         open={!!chatTarget}
         onOpenChange={(open) => { if (!open) setChatTarget(null); }}
         therapistClientId={chatTarget?.therapistClientId || ''}
-        otherPartyName={chatTarget?.name || 'your therapist'}
+        otherPartyName={chatTarget?.name || t('connectionsPage.yourTherapist')}
         viewerRole="client"
       />
     </div>

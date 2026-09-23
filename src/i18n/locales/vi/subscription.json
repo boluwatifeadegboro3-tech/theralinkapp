@@ -64,5 +64,79 @@
     "referrals": "Người bạn đã giới thiệu",
     "pending": "Đang chờ",
     "converted": "Đã chuyển đổi"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Ngắt Vòng Xoáy",
+        "benefit": "Hỗ trợ khủng hoảng không giới hạn khi bạn cần nhất"
+      },
+      "calmNow": {
+        "title": "Bình Tĩnh Ngay",
+        "benefit": "Kỹ thuật làm dịu cá nhân hóa không giới hạn"
+      },
+      "aiChat": {
+        "title": "Điểm danh cùng AI",
+        "benefit": "Trò chuyện không giới hạn với người bạn đồng hành AI"
+      }
+    },
+    "dailyLimitReached": "Đã đạt giới hạn hằng ngày",
+    "usedAllowance": "Bạn đã dùng hết hạn mức {{feature}} hằng ngày.",
+    "resetsIn_one": "Đặt lại sau {{count}} giờ",
+    "resetsIn_other": "Đặt lại sau {{count}} giờ",
+    "upgradeToPremium": "Nâng cấp lên Premium",
+    "monthly": "Hàng tháng",
+    "annual": "Hàng năm",
+    "perYear": "/năm",
+    "maybeLater": "Để sau"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Lỗi",
+    "checkoutErrorDesc": "Không thể bắt đầu thanh toán. Vui lòng thử lại.",
+    "manageErrorDesc": "Không thể mở trang quản lý gói đăng ký.",
+    "premiumActive": "Premium đang hoạt động",
+    "renewsOn": "Gia hạn vào {{date}}",
+    "manageSubscription": "Quản lý gói đăng ký",
+    "upgradeToPremium": "Nâng cấp lên Premium",
+    "unlimitedAiChat": "Trò chuyện AI không giới hạn và nhiều hơn nữa",
+    "upgrade": "Nâng cấp",
+    "premium": "Premium",
+    "monthly": "Hàng tháng",
+    "annual": "Hàng năm",
+    "perMonth": "/tháng",
+    "perYear": "/năm",
+    "subscribeMonthly": "Đăng ký theo tháng",
+    "subscribeAnnually": "Đăng ký theo năm"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Huấn luyện AI không giới hạn có ghi nhớ",
+      "unlimitedSpiralCalmNow": "Ngắt Vòng Xoáy & Bình Tĩnh Ngay không giới hạn",
+      "contextAware": "Phản hồi cá nhân hóa theo ngữ cảnh",
+      "nightMode": "Chế độ ban đêm",
+      "priorityAccess": "Ưu tiên trải nghiệm tính năng mới"
+    },
+    "welcomeTitle": "Chào mừng đến với Premium! 🎉",
+    "thankYou": "Cảm ơn bạn đã đăng ký! Giờ đây bạn có thể sử dụng mọi tính năng Premium.",
+    "unlockedFeatures": "Các tính năng bạn đã mở khóa:",
+    "receiptNotice": "Hóa đơn đã được gửi đến email của bạn từ Stripe.",
+    "tryAiCoaching": "Thử Huấn luyện AI ngay",
+    "continueToDashboard": "Tiếp tục đến Bảng điều khiển"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Đã đạt giới hạn hằng ngày",
+    "usedAllMessages": "Bạn đã dùng hết {{limit}} tin nhắn AI miễn phí hôm nay. Nâng cấp lên Premium để trò chuyện không giới hạn.",
+    "upgradeToPremium": "Nâng cấp lên Premium",
+    "messagesLeft_one": "Còn {{count}} tin nhắn hôm nay",
+    "messagesLeft_other": "Còn {{count}} tin nhắn hôm nay",
+    "upgrade": "Nâng cấp"
+  },
+  "page": {
+    "meta": {
+      "title": "Gói đăng ký | Theralink",
+      "description": "Quản lý gói đăng ký Theralink của bạn."
+    },
+    "backToDashboard": "Quay lại bảng điều khiển",
+    "heading": "Gói đăng ký"
   }
 }

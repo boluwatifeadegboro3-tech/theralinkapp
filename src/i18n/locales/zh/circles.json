@@ -65,5 +65,86 @@
     "thursday": "星期四",
     "friday": "星期五",
     "saturday": "星期六"
+  },
+  "circlesPage": {
+    "title": "同伴圈子",
+    "subtitle": "有人管理的小组支持会话，无私信功能，边界清晰安全。",
+    "pagePurpose": "在小型、有人管理的同伴群体中，探索与你相似的经历。",
+    "explainer": "圈子是实时的、由管理员主持的小组会话。经过培训的管理员会开启并引导每一次会面。成为成员后，您将看到加入链接。",
+    "riskFlagNotice": "圈子的访问权限暂时受限，请前往<link>获取帮助页面</link>。",
+    "couldNotLoadCircles": "我们暂时无法加载圈子，可能是您的网络连接或我们这边出现了小问题。",
+    "tryAgain": "重试",
+    "allSessionsFull": "所有场次已满",
+    "allCirclesFullNotice": "该主题下的所有圈子目前都已满员。加入等候名单，当有空位或新圈子建立时，我们会通知您。",
+    "anotherCircle": "另一个圈子",
+    "premiumGate": {
+      "title": "同伴圈子是高级版功能",
+      "description": "在有人管理的安全小组会话中，与经历相似旅程的人建立联系。",
+      "features": [
+        "11 个主题支持小组",
+        "每周实时会话",
+        "专业管理引导",
+        "结构化议程安排"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "无法加载圈子",
+      "couldNotLoadDesc": "请下拉刷新或稍后重试。",
+      "errorTitle": "出错了",
+      "somethingWentWrong": "出现了一些问题。",
+      "onWaitlistTitle": "您已加入等候名单",
+      "onWaitlistDesc": "当有空位或安排了新场次时，我们会通知您。",
+      "alreadyInCircleTitle": "已在圈子中",
+      "alreadyInCircleDesc": "您已是 {{circle}} 的成员，请先离开该圈子才能加入其他圈子。",
+      "oneCircleAtATime": "您一次只能活跃于一个圈子。请先离开当前圈子。",
+      "alreadyMemberTitle": "已是成员",
+      "alreadyMemberDesc": "您已经是该圈子的活跃成员。",
+      "joinedCircleTitle": "已加入圈子",
+      "joinedCircleDesc": "欢迎加入圈子！请留意日程安排中的即将到来的场次。",
+      "leftCircleTitle": "已离开圈子",
+      "leftCircleDesc": "您已离开该圈子。",
+      "welcomeToCircleTitle": "欢迎加入圈子！",
+      "welcomeToCircleDesc": "您现在是活跃成员，请留意日程安排中的即将到来的场次。",
+      "inviteDeclinedTitle": "邀请已拒绝",
+      "inviteDeclinedDesc": "您已从等候名单中移除。",
+      "reportSubmittedTitle": "举报已提交",
+      "reportSubmittedDesc": "感谢您帮助维护社区安全。"
+    }
+  },
+  "communityRulesCard": {
+    "title": "社区规则",
+    "rules": [
+      "禁止发布自我伤害的操作说明或血腥细节描述。",
+      "禁止诊断或提供医疗建议。",
+      "互相尊重：禁止骚扰、威胁、仇恨言论或胁迫。",
+      "禁止拉客、发送垃圾信息或平台外招募。",
+      "请遵守会话议程和时间限制。",
+      "尊重隐私，请勿分享个人信息。"
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "会话议程：{{title}}",
+    "objective": "目标",
+    "sessionSteps": "会话步骤",
+    "guidedExercise": "引导练习"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "有空位了！",
+    "spotAvailableFor": "{{circleTitle}} 有一个空位留给您。",
+    "defaultCircleName": "一个圈子",
+    "acceptJoin": "接受并加入",
+    "decline": "拒绝",
+    "expired": "已过期",
+    "remainingHoursMinutes": "剩余 {{hours}} 小时 {{minutes}} 分钟",
+    "remainingMinutes": "剩余 {{minutes}} 分钟"
+  },
+  "myCirclesSection": {
+    "heading": "我的圈子",
+    "activeMember": "活跃成员",
+    "scheduleTBC": "日程待定",
+    "dayPlural": "{{day}}",
+    "joinSession": "加入会话",
+    "noLinkYet": "暂无链接",
+    "leave": "离开"
   }
 }

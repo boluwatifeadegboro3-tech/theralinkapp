@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { InviteCodeRedeemer } from '@/components/invite/InviteCodeRedeemer';
@@ -13,6 +14,7 @@ import { useNavigate } from 'react-router-dom';
  * If a connection already exists we show who it is with instead of the field.
  */
 export function ConnectTherapistCard() {
+  const { t } = useTranslation('settings');
   const { user } = useAuth();
   const navigate = useNavigate();
   const { hasTherapist, loading } = useLinkedTherapist();
@@ -50,29 +52,30 @@ export function ConnectTherapistCard() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Link2 className="h-5 w-5 text-primary" />
-          Connect to a therapist
+          {t('connectTherapistCard.title')}
         </CardTitle>
         <CardDescription>
           {hasTherapist || justConnected
-            ? 'You are connected. Everything you choose to share goes to them.'
-            : 'Have an invite from your therapist? Add the link or code here.'}
+            ? t('connectTherapistCard.descriptionConnected')
+            : t('connectTherapistCard.descriptionNotConnected')}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">
         {hasTherapist || justConnected ? (
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-sm text-foreground">
-              Connected with <span className="font-medium">{therapistName || 'your therapist'}</span>
+              {t('connectTherapistCard.connectedWithPrefix')}{' '}
+              <span className="font-medium">{therapistName || t('connectTherapistCard.defaultTherapistName')}</span>
             </p>
             <Button variant="outline" size="sm" onClick={() => navigate('/my-therapist')}>
-              View
+              {t('connectTherapistCard.view')}
             </Button>
           </div>
         ) : (
           <>
             <InviteCodeRedeemer onConnected={() => setJustConnected(true)} />
             <Button variant="ghost" size="sm" className="px-0" onClick={() => navigate('/therapists')}>
-              Or find a therapist
+              {t('connectTherapistCard.findTherapist')}
             </Button>
           </>
         )}

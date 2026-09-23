@@ -50,5 +50,78 @@
   "disclaimer": {
     "title": "重要なお知らせ",
     "text": "これらのアセスメントはスクリーニングのみを目的としており、医学的診断を構成するものではありません。適切な評価については、医療専門家にご相談ください。"
+  },
+  "history": {
+    "cardTitle": "評価の履歴",
+    "countLabel": "{{count}}件の{{name}}評価",
+    "noneYet": "まだ{{name}}の評価はありません",
+    "takeFirst": "最初の評価を受ける",
+    "scoreLabel": "スコア：{{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "過去2週間、どのくらいの頻度で以下のように感じましたか...",
+    "introDass21": "過去1週間について、それぞれの項目がどの程度当てはまったか評価してください：",
+    "introCore10": "過去1週間、以下の項目はどのくらい当てはまりましたか？",
+    "introDefault": "過去2週間、以下のことでどのくらい悩まされましたか：",
+    "importantQuestion": "重要な質問",
+    "selfHarmNotice": "もし自傷についての考えが浮かんでいるなら、どうかサポートを求めてください。988（米国）に電話・メッセージするか、お住まいの地域の緊急サービスに連絡することで、危機対応カウンセラーと話すことができます。",
+    "point_one": "{{count}}点",
+    "point_other": "{{count}}点",
+    "submitting": "送信しています...",
+    "completeAssessment": "評価を完了する",
+    "saveErrorTitle": "回答を保存できませんでした",
+    "saveErrorDescription": "この評価の保存中に問題が発生しました。もう一度お試しください。"
+  },
+  "trend": {
+    "trendTitle": "{{name}}の推移",
+    "needMoreData": "推移を確認するには、少なくとも2回の評価を完了してください",
+    "notEnoughData": "推移を表示するためのデータが不足しています",
+    "scoresOverTime": "あなたの{{name}}スコアの推移",
+    "pointsChange": "{{arrow}} {{amount}}点",
+    "scoreTooltip": "スコア：{{score}} / {{max}}",
+    "zoneMinimal": "ごく軽度",
+    "zoneMild": "軽度",
+    "zoneModerate": "中等度",
+    "zoneModSevere": "中等度〜重度",
+    "zoneSevere": "重度",
+    "zoneLow": "低い",
+    "zoneGood": "良好"
+  },
+  "assessmentsPage": {
+    "historyTitle": "評価の履歴",
+    "assessmentMetaTitle": "{{name}}評価",
+    "metaDescription": "検証済みの臨床スクリーニングツールで、あなたの心の健康を記録します",
+    "intro": "エビデンスに基づくスクリーニングツールです。結果は非公開で、つながりのあるセラピストとのみ共有されます。",
+    "lastScore": "前回のスコア：",
+    "viewAllHistory": "すべての履歴を見る",
+    "viewAllHistoryDesc": "過去の評価を振り返り、時間とともにどう変化してきたかを確認できます",
+    "viewHistory": "履歴を見る",
+    "takesAbout": "この評価は約{{minutes}}分かかります。",
+    "questionsCount": "{{count}}問",
+    "scoredRange": "各項目は0〜{{max}}点で評価され、最大{{maxScore}}点です。",
+    "higherScoresBetter": "スコアが高いほど、良好な状態を示します。",
+    "threeSubscales": "抑うつ、不安、ストレスの3つの下位尺度で構成されています。",
+    "core10Range": "平均スコアが1.0以下であれば健康的な範囲内です。",
+    "privacyNote": "あなたの回答は非公開で、あなた自身とつながりのあるセラピストのみが閲覧できます。",
+    "previousResult": "前回の結果",
+    "cancel": "キャンセル",
+    "badges": {
+      "depression": "抑うつ",
+      "anxiety": "不安",
+      "wellbeing": "ウェルビーイング",
+      "dass21": "抑うつ・不安・ストレス",
+      "core10": "心理的苦痛",
+      "ors": "セッションの成果",
+      "srs": "治療同盟"
+    },
+    "descriptions": {
+      "phq9": "Patient Health Questionnaire-9（PHQ-9）。抑うつのスクリーニングにおけるゴールドスタンダード",
+      "gad7": "Generalized Anxiety Disorder-7（GAD-7）。検証済みの不安重症度測定尺度",
+      "who5": "WHO幸福感自己評価質問票（WHO-5）。ポジティブな心理的ウェルビーイングを測定",
+      "dass21": "DASS-21。3つの検証済み下位尺度を1つにまとめた総合的な評価",
+      "core10": "CORE-10。英国のセラピーで広く使われている、BACPに準拠した苦痛測定尺度",
+      "ors": "ORS。各セッションの開始時に行う、4項目の簡易アウトカム測定",
+      "srs": "SRS。各セッションの終了時に行う、4項目の簡易治療同盟測定"
+    }
   }
 }

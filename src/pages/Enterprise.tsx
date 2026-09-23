@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate, Link, useLocation } from 'react-router-dom';
-import { 
+import { useTranslation } from 'react-i18next';
+import {
   Building2, Users, BarChart3, UserPlus, Settings, 
   ArrowLeft, TrendingUp, TrendingDown, Minus, Copy, Check,
   Mail, Download, CreditCard, FolderKanban
@@ -24,6 +25,7 @@ import { useEnterprise } from '@/hooks/useEnterprise';
 import { PageLoader } from '@/components/ui/page-loader';
 
 export default function Enterprise() {
+  const { t } = useTranslation('enterprise');
   const { user, userRole, loading: authLoading } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -87,14 +89,14 @@ export default function Enterprise() {
               <span className="text-xl font-bold text-foreground hidden sm:inline">Theralink</span>
             </Link>
             <Badge variant="secondary" className="bg-primary/10 text-primary text-xs sm:text-sm shrink-0">
-              <span className="hidden sm:inline">Enterprise Portal</span>
-              <span className="sm:hidden">Enterprise</span>
+              <span className="hidden sm:inline">{t('header.title')}</span>
+              <span className="sm:hidden">{t('enterprisePage.enterpriseShort')}</span>
             </Badge>
           </div>
           <Link to="/dashboard" className="shrink-0">
             <Button variant="ghost" size="sm" className="h-8 px-2 sm:px-3">
               <ArrowLeft className="h-4 w-4" />
-              <span className="hidden sm:inline ml-2">Dashboard</span>
+              <span className="hidden sm:inline ml-2">{t('header.backToDashboard')}</span>
             </Button>
           </Link>
         </div>
@@ -122,7 +124,7 @@ export default function Enterprise() {
             )}
             <div>
               <h1 className="text-2xl font-bold text-foreground">{organization.name}</h1>
-              <p className="text-muted-foreground capitalize">{organization.type} Account</p>
+              <p className="text-muted-foreground capitalize">{t('enterprisePage.accountType', { type: organization.type })}</p>
             </div>
           </div>
         </div>
@@ -138,10 +140,10 @@ export default function Enterprise() {
                   </div>
                   <div>
                     <p className="font-medium text-foreground">
-                      {license.license_type.charAt(0).toUpperCase() + license.license_type.slice(1)} License
+                      {t('enterprisePage.licenseType', { type: license.license_type.charAt(0).toUpperCase() + license.license_type.slice(1) })}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      {license.used_seats} / {license.seat_count} seats used (admin excluded)
+                      {t('enterprisePage.seatsUsed', { used: license.used_seats, total: license.seat_count })}
                     </p>
                   </div>
                 </div>
@@ -162,31 +164,31 @@ export default function Enterprise() {
               <TabsList className="inline-flex h-10 items-center gap-1 bg-muted p-1 w-max">
                 <TabsTrigger value="dashboard" className="whitespace-nowrap gap-2">
                   <BarChart3 className="h-4 w-4" />
-                  <span className="hidden sm:inline">Dashboard</span>
+                  <span className="hidden sm:inline">{t('tabs.dashboard')}</span>
                 </TabsTrigger>
                 <TabsTrigger value="members" className="whitespace-nowrap gap-2">
                   <Users className="h-4 w-4" />
-                  <span className="hidden sm:inline">Members</span>
+                  <span className="hidden sm:inline">{t('tabs.members')}</span>
                 </TabsTrigger>
                 <TabsTrigger value="departments" className="whitespace-nowrap gap-2">
                   <FolderKanban className="h-4 w-4" />
-                  <span className="hidden sm:inline">Departments</span>
+                  <span className="hidden sm:inline">{t('tabs.departments')}</span>
                 </TabsTrigger>
                 <TabsTrigger value="invite" className="whitespace-nowrap gap-2">
                   <UserPlus className="h-4 w-4" />
-                  <span className="hidden sm:inline">Invite</span>
+                  <span className="hidden sm:inline">{t('tabs.invite')}</span>
                 </TabsTrigger>
                 <TabsTrigger value="analytics" className="whitespace-nowrap gap-2">
                   <TrendingUp className="h-4 w-4" />
-                  <span className="hidden sm:inline">Analytics</span>
+                  <span className="hidden sm:inline">{t('tabs.analytics')}</span>
                 </TabsTrigger>
                 <TabsTrigger value="billing" className="whitespace-nowrap gap-2">
                   <CreditCard className="h-4 w-4" />
-                  <span className="hidden sm:inline">Billing</span>
+                  <span className="hidden sm:inline">{t('tabs.billing')}</span>
                 </TabsTrigger>
                 <TabsTrigger value="settings" className="whitespace-nowrap gap-2">
                   <Settings className="h-4 w-4" />
-                  <span className="hidden sm:inline">Settings</span>
+                  <span className="hidden sm:inline">{t('tabs.settings')}</span>
                 </TabsTrigger>
               </TabsList>
             </div>

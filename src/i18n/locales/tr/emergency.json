@@ -1,8 +1,8 @@
 {
   "containment": {
     "messages": [
-      "Seni anladım.",
-      "Hadi bunu birlikte yavaşlatalım.",
+      "Yanındayım.",
+      "Bunu birlikte yavaşlatalım.",
       "Burada güvendesin."
     ]
   },
@@ -54,53 +54,171 @@
     "returnToDashboard": "Gösterge paneline dön",
     "practiceSkill": "Bir beceri pratiği yap"
   },
-  "calmNow.title": "How are you feeling?",
-  "calmNow.personalizedGuide": "Your Personalized Guide",
-  "calmNow.dailyLimit": "Daily Limit Reached",
-  "calmNow.remainingUses": "{{count}} use(s) remaining today",
-  "calmNow.tapFeeling": "Tap how you're feeling, or describe it below:",
-  "calmNow.orDescribe": "or describe it",
-  "calmNow.placeholder": "e.g., I can't stop worrying about tomorrow...",
-  "calmNow.getHelp": "Get Personalized Help",
-  "calmNow.findingTechnique": "Finding the right technique for you...",
-  "calmNow.tryDifferent": "Try Different",
-  "calmNow.startExercise": "Start Guided Exercise",
-  "calmNow.unableToProcess": "Unable to process your request. Please try again.",
-  "calmNow.panicking": "Panicking",
-  "calmNow.overwhelmed": "Overwhelmed",
-  "calmNow.anxious": "Anxious",
-  "calmNow.sad": "Sad",
-  "calmNow.angry": "Angry",
-  "calmNow.cantFocus": "Can't focus",
-  "cognitive.stuckOn": "What is your mind stuck on?",
-  "cognitive.oneSentence": "One sentence only. This helps release it.",
-  "cognitive.placeholder": "Work stress, a conversation, uncertainty about...",
-  "cognitive.charsLeft": "{{count}} characters left",
-  "cognitive.shareWithAI": "Share with AI",
-  "cognitive.skipStep": "Skip this step",
-  "cognitive.justForYou": "This is just for you. It helps your brain let go.",
-  "spiraling.button": "I'm Spiraling",
-  "dump.writeDown": "Write down what happened.",
-  "dump.getItOut": "Get it out of your head. Keep it private, or share it with Thera to talk through.",
-  "dump.contained": "Contained",
-  "dump.justStartTyping": "Just start typing...",
-  "dump.lockAway": "Lock it away",
-  "dump.shareWithThera": "Share with Thera",
-  "dump.nothingToSay": "Nothing to say",
-  "analysis.talkWithThera": "Talk with Thera",
-  "analysis.connectionIssues": "Connection issues. responses may be limited",
-  "analysis.feelingBetter": "I'm feeling better now",
-  "analysis.typePlaceholder": "Type a message...",
-  "situational.whatsHappening": "What's happening right now?",
-  "situational.helpsGuide": "This helps us guide you through the right steps.",
-  "situational.describePlaceholder": "Describe what's happening...",
-  "situational.back": "Back",
-  "situational.continue": "Continue",
-  "situational.describeOwn": "Describe your situation in your own words",
-  "tagExit.whatTriggered": "What triggered this?",
-  "tagExit.selectAny": "Select any that apply, or describe in your own words.",
-  "tagExit.describeTrigger": "Or describe what triggered this...",
-  "tagExit.continue": "Continue",
-  "spiralChat.okayForNow": "I'm okay for now",
-  "spiralChat.shareMind": "Share what's on your mind..."
+  "calmNow.title": "Nasıl hissediyorsun?",
+  "calmNow.personalizedGuide": "Sana Özel Rehberin",
+  "calmNow.dailyLimit": "Günlük Sınıra Ulaşıldı",
+  "calmNow.remainingUses": "Bugün {{count}} kullanım hakkın kaldı",
+  "calmNow.tapFeeling": "Nasıl hissettiğine dokun, ya da aşağıya yaz:",
+  "calmNow.orDescribe": "ya da anlat",
+  "calmNow.placeholder": "örn. yarınla ilgili endişelenmeyi bırakamıyorum...",
+  "calmNow.getHelp": "Sana Özel Yardım Al",
+  "calmNow.findingTechnique": "Senin için doğru tekniği buluyoruz...",
+  "calmNow.tryDifferent": "Farklısını Dene",
+  "calmNow.startExercise": "Rehberli Alıştırmayı Başlat",
+  "calmNow.unableToProcess": "İsteğin işlenemedi. Lütfen tekrar dene.",
+  "calmNow.panicking": "Panik Hâlindeyim",
+  "calmNow.overwhelmed": "Bunalmış Hissediyorum",
+  "calmNow.anxious": "Kaygılıyım",
+  "calmNow.sad": "Üzgünüm",
+  "calmNow.angry": "Öfkeliyim",
+  "calmNow.cantFocus": "Odaklanamıyorum",
+  "cognitive.stuckOn": "Aklın neye takıldı?",
+  "cognitive.oneSentence": "Sadece tek cümle. Bu, onu bırakmana yardımcı olur.",
+  "cognitive.placeholder": "İş stresi, bir konuşma, belirsizlik...",
+  "cognitive.charsLeft": "{{count}} karakter kaldı",
+  "cognitive.shareWithAI": "Yapay Zeka ile Paylaş",
+  "cognitive.skipStep": "Bu adımı atla",
+  "cognitive.justForYou": "Bu sadece senin için. Beynin bunu bırakmana yardımcı olur.",
+  "spiraling.button": "Sarmala Giriyorum",
+  "dump.writeDown": "Ne olduğunu yaz.",
+  "dump.getItOut": "İçini dök. İster özel tut, ister Thera ile konuşarak paylaş.",
+  "dump.contained": "Kapatıldı",
+  "dump.justStartTyping": "Yazmaya başla...",
+  "dump.lockAway": "Kilitle ve sakla",
+  "dump.shareWithThera": "Thera ile Paylaş",
+  "dump.nothingToSay": "Söyleyecek bir şey yok",
+  "analysis.talkWithThera": "Thera ile Konuş",
+  "analysis.connectionIssues": "Bağlantı sorunları. yanıtlar sınırlı olabilir",
+  "analysis.feelingBetter": "Artık daha iyi hissediyorum",
+  "analysis.typePlaceholder": "Bir mesaj yaz...",
+  "situational.whatsHappening": "Şu anda neler oluyor?",
+  "situational.helpsGuide": "Bu, seni doğru adımlarda yönlendirmemize yardımcı olur.",
+  "situational.describePlaceholder": "Neler olduğunu anlat...",
+  "situational.back": "Geri",
+  "situational.continue": "Devam Et",
+  "situational.describeOwn": "Durumunu kendi cümlelerinle anlat",
+  "tagExit.whatTriggered": "Buna ne sebep oldu?",
+  "tagExit.selectAny": "Geçerli olanları seç, ya da kendi cümlelerinle anlat.",
+  "tagExit.describeTrigger": "Ya da buna neyin sebep olduğunu anlat...",
+  "tagExit.continue": "Devam Et",
+  "spiralChat.okayForNow": "Şimdilik iyiyim",
+  "spiralChat.shareMind": "Aklından geçenleri paylaş...",
+  "crisisEscalation": {
+    "notAlone": "Yalnız değilsin",
+    "message": "Hissettiklerin önemli. Lütfen yardımcı olabilecek biriyle konuş. hemen şimdi.",
+    "viewAllResources": "Tüm kriz kaynaklarını görüntüle",
+    "continueWithTools": "Destek araçlarıyla devam et",
+    "resources": {
+      "samaritans": {
+        "description": "Ücretsiz, 7/24, gizli",
+        "name": "Samaritans",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Kriz Mesaj Hattı",
+        "display": "85258 numarasına SHOUT yazın",
+        "description": "Mesajla destek, 7/24"
+      },
+      "emergencyServices": {
+        "description": "Yakın tehlike",
+        "name": "Acil Yardım Hizmetleri",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "hereIsWhatISee": "İşte gördüklerim",
+    "talkToThera": "Bunu Thera ile konuş",
+    "fallbackAnalysis": "Zor bir şey yaşadığını görebiliyorum. İşte şu anda yardımcı olabilecek şeyler:\n\n1. **Kendini topraklara bağla**. Her iki ayağını da yere düz bas, üç yavaş nefes al\n2. **Hissettiğini adlandır**. Yüksek sesle söyle: \"...hissediyorum\"\n3. **Küçük bir adım at**. Su iç, dışarı çık veya güvendiğin birine mesaj at\n\nHer şeyi şimdi çözmek zorunda değilsin.",
+    "analysing": "Durumun analiz ediliyor...",
+    "continue": "Devam Et"
+  },
+  "followUpScheduler": {
+    "checkInLater": "Daha sonra kontrol edelim mi?",
+    "description": "Nasıl hissettiğini görmek için 2 saat sonra sana nazik bir hatırlatma gönderebiliriz.",
+    "yesRemindMe": "Evet, hatırlat",
+    "scheduling": "Planlanıyor...",
+    "confirmed": "2 saat sonra seninle iletişime geçeceğiz",
+    "skip": "Atla"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "Bu bir sarmal.",
+    "youAreHere": "Buradasın."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Hızlı yansıma",
+    "whatDidYouLearn": "Ne öğrendin?",
+    "whatHelpedMost": "En çok ne yardımcı oldu?",
+    "learningOptions": {
+      "handle": "Bununla başa çıkabilirim",
+      "support": "Desteğe ihtiyacım var",
+      "rest": "Dinlenmeye ihtiyacım var",
+      "pass": "Geçecek"
+    },
+    "helpfulOptions": {
+      "naming": "Adlandırmak",
+      "reframing": "Yeniden çerçevelemek",
+      "action": "Eylem adımı",
+      "thera": "Thera ile konuşmak",
+      "breathing": "Nefes"
+    },
+    "almostDone": "Neredeyse tamam"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Aşama {{current}}/{{total}}",
+    "ready": "Hazır",
+    "next": "İleri →",
+    "continue": "Devam Et"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Yavaşça nefes al...",
+      "breatheOut": "Yavaşça nefes ver...",
+      "safeHere": "Güvendesin. Buradasın.",
+      "hold": "Tut..."
+    },
+    "grounding": {
+      "see": "Etrafına bak. Görebildiğin 5 şeyi say.",
+      "touch": "Yakınındaki bir şeye dokun. 4 dokuyu fark et.",
+      "listen": "Dinle. Etrafındaki 3 sesi fark et.",
+      "smell": "Koklayabildiğin 2 şeyi fark et.",
+      "taste": "Tadabildiğin 1 şeyi fark et.",
+      "groundedPresent": "Topraklandın. Buradasın."
+    },
+    "bodyScan": {
+      "feet": "Ayaklarının yerde olduğunu hisset.",
+      "legs": "Bacaklarını gevşet. Ağırlaşmalarına izin ver.",
+      "belly": "Karnını yumuşat. Gerginliği bırak.",
+      "shoulders": "Omuzlarını aşağı indir.",
+      "jaw": "Çenendeki sıkılığı gevşet.",
+      "forehead": "Alnını gevşet.",
+      "settling": "Bedenin sakinleşiyor."
+    },
+    "exitCalmingExercise": "Sakinleştirme egzersizinden çık",
+    "safeHereTitle": "Burada güvendesin",
+    "chooseWhatFeelsRight": "Şu anda sana en doğru hissettireni seç.",
+    "startBreathingAria": "Nefes Sıfırlamayı Başlat: 60 saniyelik tempolu nefes alma",
+    "breathingResetTitle": "Nefes Sıfırlama",
+    "startGroundingAria": "5-4-3-2-1 Topraklamayı Başlat: duyusal farkındalık egzersizi",
+    "groundingDesc": "Duyusal farkındalık egzersizi",
+    "startBodyScanAria": "Hızlı Vücut Taramasını Başlat: 45 saniyede gerginliği bırak",
+    "bodyScanTitle": "Hızlı Vücut Taraması",
+    "bodyScanDesc": "45 saniyede gerginliği bırak",
+    "wantToTalkInstead": "Bunun yerine konuşarak mı çözmek istersin?",
+    "youDidIt": "Başardın",
+    "takeAMoment": "Bir an dur. Buradasın. İyisin.",
+    "tryAnotherExercise": "Başka Bir Egzersiz Dene",
+    "feelingBetter": "Daha İyi Hissediyorum",
+    "stillStrugglingTalk": "Hâlâ zorlanıyor musun? Konuşarak çöz",
+    "breathingResetDesc": "60 saniyelik ritmik nefes",
+    "groundingTitle": "5-4-3-2-1 Topraklama"
+  },
+  "regulatePhase": {
+    "breatheIn": "Nefes al",
+    "hold": "Tut",
+    "breatheOut": "Nefes ver"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Sarmalı Kesme"
+  }
 }

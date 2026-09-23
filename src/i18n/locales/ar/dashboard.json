@@ -763,7 +763,24 @@
       "recordingCaption": "جارٍ التسجيل… المس المربع عند الانتهاء"
     },
     "continueButton": "متابعة",
-    "recurringMoodNote": "لقد ذكرت شعورك بـ {{words}} عدة مرات مؤخرًا."
+    "recurringMoodNote": "لقد ذكرت شعورك بـ {{words}} عدة مرات مؤخرًا.",
+    "gate": {
+      "eyebrow": "قبل أن نبدأ",
+      "heading": "ما الذي تريد من Thera أن تفهمه عنك الآن؟",
+      "subtitle": "اختر المجالات التي تعمل عليها، أو ابدأ بما يشغل بالك اليوم.",
+      "chooseFocusAreas": "اختر مجالات التركيز",
+      "writeWhatsOnMind": "اكتب ما يشغل بالي"
+    },
+    "closing": {
+      "eyebrow": "أنا أسمعك",
+      "defaultSummary": "شكراً لبقائك مع ذلك. حصلت على ما شاركته، وسأحتفظ به كله.",
+      "feltMostlyAbout": "شعرت أن هذا يتعلق بشكل أساسي بـ",
+      "notSureWhichArea": "لست متأكداً إلى أي مجال ينتمي هذا.",
+      "change": "تغيير",
+      "chooseOne": "اختر واحداً",
+      "noneOfThese": "لا شيء من هذه",
+      "twoQuickOnesLeft": "بقي سؤالان سريعان، ثم سأقترح ما قد يساعد الآن."
+    }
   },
   "progress": {
     "header": "رفاهيتك",
@@ -863,7 +880,13 @@
       "tryScreenshot": "جرّب أخذ لقطة شاشة بدلاً من ذلك.",
       "preparing": "جارٍ التحضير…",
       "shareMonth": "شارك هذا الشهر",
-      "downloadImage": "تنزيل كصورة"
+      "downloadImage": "تنزيل كصورة",
+      "subtitle": "لك أنت لتنظر إليها — لا شيء هنا يغادر التطبيق إلا إذا اخترت مشاركته.",
+      "wellbeingScore": "درجة عافيتك",
+      "scoreInfo": "من مزاجك ونومك وطاقتك وتوترك المسجَّلة هذا الشهر، بمعدلها ومقاسة على 100.",
+      "steadierDays": "أيام أكثر استقراراً",
+      "harderDays": "أيام أصعب",
+      "searchCta": "ابحث في theralinkapp.me"
     },
     "weeklyFeedback": {
       "thanks": "شكرًا — هذا يساعدنا على تحسين Theralink.",
@@ -1378,5 +1401,914 @@
       "earlierFocuses": "تركيزات سابقة",
       "earlierFocusMeta": "{{area}} · من {{started}} إلى {{ended}}"
     }
+  },
+  "journalNewEntryPage": {
+    "openingJournal": "جارٍ فتح يومياتك…",
+    "backAriaLabel": "رجوع",
+    "newJournalEntry": "مدخل يوميات جديد",
+    "saving": "جارٍ الحفظ…",
+    "save": "حفظ",
+    "titlePlaceholder": "العنوان (اختياري)",
+    "pickedUpWhereYouLeftOff": "تابعت من حيث توقفت.",
+    "discard": "تجاهل",
+    "bodyPlaceholder": "اكتب أي شيء يشغل بالك…",
+    "nothingToSave": "لا شيء للحفظ",
+    "writeSomethingFirst": "اكتب شيئاً أولاً.",
+    "untitledEntry": "مدخل بلا عنوان",
+    "putDownWellDone": "✨ لقد وضعته جانباً. أحسنت.",
+    "niceStart": "✨ بداية جميلة.",
+    "couldNotSave": "تعذّر الحفظ"
+  },
+  "journalEntryPage": {
+    "backToHistory": "السجل",
+    "deleteEntryAriaLabel": "حذف المدخل",
+    "deleteThisEntry": "حذف هذا المدخل؟",
+    "cannotBeUndone": "لا يمكن التراجع عن هذا.",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "couldNotDelete": "تعذّر الحذف",
+    "entryDeleted": "تم حذف المدخل",
+    "opening": "جارٍ الفتح…",
+    "entryGone": "هذا المدخل لم يعد موجوداً هنا.",
+    "journalEntryDefaultTitle": "مدخل يوميات",
+    "nothingWritten": "لم يُكتب شيء في هذا المدخل.",
+    "yourCheckIn": "تسجيلك",
+    "conversationAsItHappened": "المحادثة كما جرت.",
+    "noConversationSaved": "لم تُحفظ أي محادثة لهذا التسجيل القديم.",
+    "whatIHeard": "ما سمعته",
+    "howItFelt": "كيف شعرت به",
+    "mood": "المزاج",
+    "stress": "التوتر",
+    "outOf10": "من 10",
+    "moodLow": "منخفض",
+    "moodMixed": "متقلب",
+    "moodSteady": "مستقر",
+    "stressLow": "منخفض",
+    "stressNoticeable": "ملحوظ",
+    "stressHigh": "مرتفع",
+    "whatWasSuggested": "ما تم اقتراحه",
+    "markedHelpful": "حدّدت هذا كـ {{outcome}}.",
+    "helpfulOutcome": "مفيد",
+    "notDifferentOutcome": "لم يُحدث فرقاً",
+    "aLittleHelpfulOutcome": "مفيد قليلاً",
+    "whatYouDid": "ما فعلته",
+    "saidThisHelped": "قلت إن هذا ساعدك.",
+    "saidNotMuchChange": "قلت إن هذا لم يُحدث فرقاً كبيراً.",
+    "completed": "اكتمل.",
+    "closingTheDay": "إغلاق اليوم",
+    "noAnswersSaved": "لم تُحفظ أي إجابات لهذا الطقس القديم.",
+    "savedFromTool": "محفوظ من إحدى أدوات ثيرالينك",
+    "momentYouChose": "لحظة اخترت الاحتفاظ بها",
+    "reflectionDefaultTitle": "تأمل",
+    "nothingWrittenReflection": "لم يُكتب شيء في هذا التأمل."
+  },
+  "reflectionsPage": {
+    "writeReflection": "اكتب تأملاً",
+    "purpose": "ملاحظات أطول لفهم ما تمر به.",
+    "heading": "تأملاتي",
+    "reflectionCount": "تأمل واحد مكتوب",
+    "reflectionCount_plural": "{{count}} تأملات مكتوبة",
+    "privacyDefaultTitle": "تأملاتك خاصة افتراضياً",
+    "privacyDefaultBody": "اضغط على القفل في أي مدخل لمشاركته مع معالجك. المدخلات المقفلة تبقى معك وحدك.",
+    "gotIt": "فهمت",
+    "searchPlaceholder": "ابحث في التأملات...",
+    "last7Days": "آخر 7 أيام",
+    "last30Days": "آخر 30 يوماً",
+    "last90Days": "آخر 90 يوماً",
+    "allTime": "كل الأوقات",
+    "noMatch": "لا شيء يطابق هذا البحث بعد.",
+    "emptyHeading": "افهم ما يحاول اليوم إخبارك به.",
+    "tryShorter": "جرّب عبارة أقصر أو شعوراً مختلفاً.",
+    "emptyDescription": "التأمل ملاحظة قصيرة لنفسك بعد التسجيل — ما لاحظته، وما تغيّر.",
+    "writeFirstReflection": "اكتب أول تأمل لك",
+    "clearSearch": "مسح البحث",
+    "makePrivate": "اجعله خاصاً",
+    "shareWithTherapist": "شارك مع المعالج",
+    "sharedTapToMakePrivate": "مشارك مع المعالج. اضغط لجعله خاصاً",
+    "privateTapToShare": "خاص. اضغط لمشاركته مع المعالج",
+    "shared": "مشارك",
+    "private": "خاص",
+    "couldNotUpdateSharing": "تعذّر تحديث المشاركة",
+    "sharedTitle": "تمت المشاركة مع معالجك",
+    "madePrivateTitle": "أصبح خاصاً",
+    "sharedDescription": "يمكن لمعالجك الآن رؤية هذا التأمل.",
+    "madePrivateDescription": "هذا التأمل خاص بك مرة أخرى."
+  },
+  "reflectPage": {
+    "backAriaLabel": "رجوع",
+    "defaultQ1": "ما الذي بقي معك اليوم؟",
+    "defaultQ2": "أي جزء من ذلك يبدو الأكثر حيوية الآن؟",
+    "placeholder1": "اكتب بقدر ما تشاء أو بقلة…",
+    "placeholder2": "خذ وقتك…",
+    "done": "تم",
+    "saveReflection": "حفظ التأمل",
+    "savedTitle": "تم الحفظ",
+    "savedDescription": "تأملك موجود الآن في سجلك.",
+    "couldNotSaveTitle": "تعذّر الحفظ",
+    "couldNotSaveDescription": "يرجى المحاولة مرة أخرى.",
+    "defaultTitle": "تأمل"
+  },
+  "memoryPage": {
+    "heading": "<1>ذاكرتك</1>",
+    "backAriaLabel": "رجوع",
+    "intro": "سجل هادئ لما كنت تحمله. الموضوعات التي تعود إليها باستمرار، الأشياء التي دوّنتها، شكل الأسابيع القليلة الماضية.",
+    "whereYouAre": "أين أنت الآن",
+    "thingsCaptured": "أشياء التقطتها",
+    "captureEmpty": "أي شيء تضغط عليه \"التقاط\" من لوحة التحكم سيصل إلى هنا. لا ضغط لكتابة الكثير.",
+    "empty": "(فارغ)",
+    "deleteAriaLabel": "حذف",
+    "couldNotDelete": "تعذّر الحذف",
+    "whatYoureHereFor": "لماذا أنت هنا",
+    "update": "تحديث",
+    "recurringThemes": "الموضوعات المتكررة",
+    "themesEmpty": "بعد بضعة تسجيلات أخرى ستبدأ الأنماط بالظهور هنا.",
+    "thingsWritten": "أشياء كتبتها",
+    "writtenEmpty": "لا يوجد شيء هنا بعد. ستجتمع تأملاتك المكتوبة هنا كلما سجّلت."
+  },
+  "insightsPage": {
+    "pageTitle": "رؤاك | ثيرالينك",
+    "pageDescription": "أنماط لاحظها ثيرالينك في تسجيلاتك الخاصة.",
+    "heading": "رؤاك",
+    "whatWeCanSee": "ما يمكننا رؤيته",
+    "intro": "كل ما هنا يأتي من تسجيلاتك الخاصة. لا شيء مخمَّن، ولا نستخلص أبداً استنتاجات طبية — هذه أنماط، وليست تشخيصات.",
+    "basedOn": "بناءً على تسجيل واحد",
+    "basedOn_plural": "بناءً على {{count}} تسجيلات",
+    "howWeKnow": "كيف نعرف",
+    "notEnoughYet": "لا يوجد ما يكفي بعد",
+    "notEnoughDescription": "لديك تسجيل واحد حتى الآن. بعد بضعة أخرى، يمكننا البدء في وصف ما نراه — وبعد أسبوعين، أنماط حقيقية.",
+    "notEnoughDescription_plural": "لديك {{count}} تسجيلات حتى الآن. بعد بضعة أخرى، يمكننا البدء في وصف ما نراه — وبعد أسبوعين، أنماط حقيقية.",
+    "checkInNow": "سجّل الآن",
+    "nothingNewTitle": "لا شيء جديد لعرضه",
+    "nothingNewDescription": "لم يبرز شيء هذه المرة، وهذه نتيجة جيدة. نفضّل ألا نقول شيئاً على أن نختلق شيئاً.",
+    "earlyDays": "أيام مبكرة — هذه أوصاف بسيطة وليست أنماطاً بعد. تبدأ الأنماط بالظهور بعد حوالي سبعة تسجيلات.",
+    "seeChanges": "شاهد كيف تتغير عبر الوقت"
+  },
+  "therapistSuggestionCard": {
+    "defaultTherapistName": "معالجك",
+    "suggestedForYou": "اقترح هذا من أجلك",
+    "open": "فتح",
+    "markDone": "حدّد كمكتمل"
+  },
+  "pendingInvitationsCard": {
+    "title_one": "لديك دعوة معالج",
+    "title_other": "{{count}} دعوات معالجين",
+    "subtitle": "راجع، ثم اقبل أو ارفض.",
+    "defaultTherapistName": "معالج",
+    "invitedYouToConnect": "دعاك للتواصل",
+    "expires": "تنتهي {{time}}",
+    "review": "راجع"
+  },
+  "rateTherapistCard": {
+    "saveErrorTitle": "تعذّر حفظ تقييمك",
+    "saveErrorDescription": "يرجى المحاولة مرة أخرى، أو مراسلتنا على info@theralinkapp.me إذا استمرت المشكلة.",
+    "ratingUpdated": "تم تحديث التقييم",
+    "thankYou": "شكراً لتقييمك",
+    "yourRating": "تقييمك",
+    "rateName": "قيّم {{name}}",
+    "ratingAriaLabel": "التقييم من خمسة",
+    "star_one": "نجمة واحدة",
+    "star_other": "{{count}} نجوم",
+    "commentPlaceholder": "أي شيء تريد أن يعرفه الآخرون؟ (اختياري)",
+    "anonymousNote": "لا يُعرض اسمك أبداً بجانب تقييمك.",
+    "saving": "جارٍ الحفظ…",
+    "updateRating": "تحديث التقييم",
+    "submitRating": "إرسال التقييم"
+  },
+  "therapistNudgeCard": {
+    "noteFrom": "ملاحظة من {{name}}",
+    "defaultTherapistName": "معالجك",
+    "gotIt": "فهمت"
+  },
+  "betweenSessionGrid": {
+    "eyebrow": "دعم يومي",
+    "tiles": {
+      "check-in": {
+        "label": "سجّل",
+        "description": "سجّل حالتك الآن"
+      },
+      "check-in-history": {
+        "label": "سجل التسجيلات",
+        "description": "راجع التسجيلات السابقة"
+      },
+      "journal": {
+        "label": "اليوميات",
+        "description": "اكتب أي شيء يشغل بالك"
+      },
+      "evening-ritual": {
+        "label": "أغلق اليوم",
+        "description": "طقس مسائي لمدة دقيقتين"
+      },
+      "regulate": {
+        "label": "نظّم مشاعرك",
+        "description": "التنفس والتأريض"
+      },
+      "cold-reset": {
+        "label": "إعادة ضبط باردة",
+        "description": "إعادة ضبط فيزيولوجية لمدة 30 ثانية"
+      },
+      "thera": {
+        "label": "تحدث مع Thera",
+        "description": "رفيق ذكاء اصطناعي على مدار الساعة"
+      },
+      "toolkit": {
+        "label": "العدّة",
+        "description": "تمارين ومهارات تأقلم مبنية على الأدلة"
+      },
+      "find-therapist": {
+        "label": "ابحث عن معالج",
+        "description": "تصفّح مختصين موثّقين"
+      },
+      "circles": {
+        "label": "دوائر الدعم",
+        "description": "تواصل مع آخرين يمرون بنفس الأمر"
+      },
+      "library": {
+        "label": "المكتبة",
+        "description": "قراءات وبرامج أطول، عند الطلب."
+      }
+    }
+  },
+  "carryingManagerDialog": {
+    "title": "ما تحمله",
+    "description": "كل ما اخترته أو كتبته. تُبنى خطوات اليوم حول هذه القائمة.",
+    "emptyState": "لا يوجد شيء هنا بعد. أضف ما كان يشغل بالك.",
+    "removeLabel": "إزالة {{label}}",
+    "addPlaceholder": "أضف شيئاً بكلماتك الخاصة",
+    "addAriaLabel": "إضافة",
+    "update": "تحديث",
+    "saveErrorTitle": "تعذّر الحفظ",
+    "saveErrorFallback": "يرجى المحاولة مرة أخرى."
+  },
+  "connectionsCard": {
+    "waitingOn_one": "بانتظار معالج",
+    "waitingOn_other": "بانتظار معالجين",
+    "requestsSent_one": "أرسلت طلباً واحداً لم يُجب عليه بعد.",
+    "requestsSent_other": "أرسلت {{count}} طلبات لم يُجب عليها بعد."
+  },
+  "day14RecheckModal": {
+    "eyebrow": "بعد أسبوعين",
+    "title": "ما الذي تغيّر في الأسبوعين الماضيين؟",
+    "description": "مجالات تركيزك تشكّل الدعم الذي تراه عبر ثيرالينك. إعادة ضبط سريعة لمدة 30 ثانية تُبقيه ملائماً لك.",
+    "notNow": "ليس الآن",
+    "retune": "أعد ضبط تركيزي"
+  },
+  "firstJourneyCard": {
+    "ariaLabel": "مرحباً بك في ثيرالينك. رحلتك الأولى",
+    "eyebrow": "مرحباً بك في ثيرالينك",
+    "titlePrefix": "رحلتك",
+    "titleEmphasis": "الأولى",
+    "dismiss": "تجاهل",
+    "intro": "هذه مساحة الدعم الخاصة بك. دعنا نفهم ما كان يثقل عليك مؤخراً حتى نتمكن من تخصيص تجربتك.",
+    "continueWithLabel": "متابعة: {{label}}",
+    "continueJourney": "متابعة الرحلة",
+    "hideSteps": "إخفاء الخطوات",
+    "showSteps": "إظهار الخطوات"
+  },
+  "heroGreeting": {
+    "focusSublines": {
+      "grieving_someone": "خذ هذا ببطء اليوم.",
+      "pregnancy_loss": "خذ هذا ببطء اليوم.",
+      "parent_ageing_or_dying": "خذ هذا ببطء اليوم.",
+      "burnt_out": "لا داعي لفعل الكثير اليوم.",
+      "everything_heavier": "مهما كان شكل اليوم، مجرد وجودك هنا يُحتسب.",
+      "anger_dont_know": "مهما كان شكل اليوم، لست مضطراً للدفع.",
+      "mind_wont_switch_off": "يمكننا أن ندع الأمور تهدأ هنا.",
+      "not_feeling_like_myself": "مهما كان اليوم، يُسمح لك أن تكون هنا.",
+      "sleep_stopped_working": "امضِ برفق. الراحة تُحتسب أيضاً.",
+      "caring_for_someone": "حتى خمس دقائق هادئة اليوم كافية.",
+      "new_baby": "حتى خمس دقائق هادئة اليوم كافية.",
+      "breakup_or_divorce": "خذ هذا ببطء اليوم.",
+      "toxic_workplace": "مهما كان شعورك تجاه العمل اليوم، يمكنك أن تضعه جانباً هنا.",
+      "childhood_still_affects": "يُسمح لك أن تأخذ هذا برفق.",
+      "specific_event_unhealed": "يُسمح لك أن تأخذ هذا برفق."
+    },
+    "noCheckInsYet": "سنلتقي بك أينما كان اليوم.",
+    "fewDaysSince": "مرت بضعة أيام. لا ضغط. سعداء فقط أنك هنا.",
+    "moodLow": "يبدو اليوم ثقيلاً. كن رفيقاً بنفسك.",
+    "moodMidLow": "يوم أكثر تذبذباً. سنُبقي الأمور صغيرة.",
+    "moodMid": "يوم من النوع المستقر.",
+    "moodHigh": "يوم أخف. يستحق الملاحظة.",
+    "goodMorning": "صباح الخير",
+    "goodAfternoon": "مساء الخير",
+    "goodEvening": "مساء الخير",
+    "srDashboard": "لوحة تحكم عافيتك. ",
+    "checkedInPrefix": "لقد سجّلت",
+    "timeUnit_one": "مرة",
+    "timeUnit_other": "مرات",
+    "thisWeek": "هذا الأسبوع",
+    "dayLabels": [
+      "إث",
+      "ث",
+      "أر",
+      "خ",
+      "ج",
+      "س",
+      "أح"
+    ]
+  },
+  "pushPermissionPrompt": {
+    "dismissAriaLabel": "تجاهل اقتراح التذكير",
+    "enabledToastTitle": "التذكيرات مفعّلة",
+    "enabledToastDescription": "تذكير لطيف واحد يومياً، في وقت يمكنك تغييره في الإعدادات.",
+    "title": "تريد تذكيراً يومياً؟",
+    "description": "لقد كنت تسجّل بانتظام. يمكننا إرسال تذكير هادئ واحد يومياً — ولا شيء آخر إلا إذا طلبته.",
+    "turnOn": "تفعيل التذكيرات",
+    "notNow": "ليس الآن"
+  },
+  "quickCheckInCard": {
+    "eyebrow": "تسجيل سريع",
+    "faces": {
+      "rough": "صعب",
+      "low": "منخفض",
+      "okay": "لا بأس",
+      "good": "جيد",
+      "great": "رائع"
+    },
+    "topics": {
+      "work": "العمل",
+      "sleep": "النوم",
+      "people": "الناس",
+      "money": "المال",
+      "health": "الصحة",
+      "nothingSpecific": "لا شيء محدد"
+    },
+    "moodPrompt": "كيف حالك الآن؟",
+    "mindPrompt": "ما الذي يشغل بالك؟",
+    "chooseAtLeastOne": "اختر واحداً على الأقل",
+    "removeTopic": "إزالة {{tag}}",
+    "addYourOwn": "أضف خيارك الخاص",
+    "addYourOwnTopicAriaLabel": "أضف موضوعك الخاص",
+    "sleepQuestion": "كيف كان نومك؟",
+    "sleepHint": "أعلى = نوم أفضل",
+    "sleepOptions": [
+      "سيئ جداً",
+      "سيئ",
+      "لا بأس",
+      "جيد",
+      "رائع"
+    ],
+    "energyQuestion": "طاقتك الآن",
+    "energyHint": "أعلى = طاقة أكثر",
+    "energyOptions": [
+      "فارغة",
+      "منخفضة",
+      "مستقرة",
+      "عالية",
+      "ممتلئة"
+    ],
+    "saving": "جارٍ الحفظ…",
+    "logIt": "سجّله",
+    "exploreFurther": "تريد استكشاف هذا أكثر؟",
+    "exploreFurtherBody": "التسجيل الكامل يجمع تفاصيل أكثر ويعطي تقدمك صورة أوضح عبر الوقت.",
+    "startFullCheckIn": "ابدأ تسجيلاً كاملاً",
+    "loggedToast": "تم التسجيل. شكراً لتسجيلك.",
+    "sessionExpiredToast": "تحتاج جلستك إلى تحديث. يرجى تسجيل الدخول مرة أخرى.",
+    "saveFailedToast": "لم يُحفظ ذلك. إجاباتك لا تزال هنا — يرجى المحاولة مرة أخرى."
+  },
+  "savedWorkCard": {
+    "title": "عملك المحفوظ",
+    "itemsWaiting_one": "عنصر واحد بانتظارك",
+    "itemsWaiting_other": "{{count}} عناصر بانتظارك",
+    "done": "تم",
+    "removeAriaLabel": "إزالة {{label}} من العمل المحفوظ",
+    "removeTitle": "إزالة من العمل المحفوظ",
+    "seeAll": "عرض الكل"
+  },
+  "sectionHeader": {
+    "showLess": "عرض أقل",
+    "all": "الكل"
+  },
+  "theraProactiveNudge": {
+    "eyebrow": "من Thera",
+    "dismissAriaLabel": "ليس الآن"
+  },
+  "theraPulseCard": {
+    "label": "نبض Thera",
+    "dismissAriaLabel": "تجاهل النبض",
+    "scaleLow": "منخفض",
+    "scaleHigh": "مرتفع",
+    "somethingElse": "شيء آخر",
+    "customPlaceholder": "قله بكلماتك الخاصة…",
+    "send": "إرسال",
+    "thinking": "أفكّر معك…",
+    "notNow": "ليس الآن",
+    "talkToThera": "تحدث إلى Thera",
+    "talkToTheraCopy": "تريد التحدث عن هذا؟",
+    "thanksToastTitle": "شكراً — تم التدوين.",
+    "thanksToastDescription": "هذا يدخل في صورة اليوم."
+  },
+  "theralinkNoticeCard": {
+    "ariaLabel": "ملاحظة من ثيرالينك",
+    "noticedSomething": "لاحظت شيئاً",
+    "meanings": {
+      "sittingWith": "هذا النوع من التحول أحياناً يستحق التوقف عنده.",
+      "compoundQuietly": "عادات كهذه تتراكم بهدوء.",
+      "worthNoticing": "هذا يستحق الملاحظة."
+    },
+    "fallbackCta": {
+      "exploreWithThera": "استكشف هذا مع Thera",
+      "openMoment": "افتح هذه اللحظة",
+      "reflectOnThis": "تأمل في هذا",
+      "writeAboutThis": "اكتب عن هذا"
+    },
+    "notNow": "ليس الآن"
+  },
+  "checkinCard": {
+    "eveningRitual": "الطقس المسائي",
+    "journal": "اليوميات",
+    "checkIn": "تسجيل",
+    "howAreYouDoing": "كيف حالك؟",
+    "inOneSentence": "في جملة واحدة",
+    "nothingWrittenDown": "لم يُكتب شيء في هذا المدخل.",
+    "moreAnswers_one": "إجابة واحدة أخرى",
+    "moreAnswers_other": "{{count}} إجابات أخرى",
+    "stepsGiven": "الخطوات المقترحة"
+  },
+  "journalCard": {
+    "guidedJournal": "يوميات موجهة",
+    "reflect": "تأمل",
+    "journal": "اليوميات",
+    "untitledEntry": "مدخل بلا عنوان",
+    "wordCount_one": "كلمة واحدة",
+    "wordCount_other": "{{count}} كلمات"
+  },
+  "entryDetailDialog": {
+    "logged": "مسجَّل",
+    "joyful": "مسرور",
+    "calm": "هادئ",
+    "hopeful": "متفائل",
+    "steady": "مستقر",
+    "neutral": "محايد",
+    "frustrated": "محبَط",
+    "overwhelmed": "مرهَق",
+    "low": "منخفض",
+    "heavy": "ثقيل",
+    "bodyZones": {
+      "head": "الرأس",
+      "throatChest": "الحلق / الصدر",
+      "stomach": "المعدة",
+      "shoulders": "الكتفان / أعلى الظهر",
+      "hands": "اليدان",
+      "legs": "الساقان / القدمان"
+    },
+    "entryDeletedTitle": "تم حذف المدخل",
+    "entryDeletedDesc": "تمت إزالة هذا المدخل.",
+    "couldNotDeleteTitle": "تعذّر الحذف",
+    "tryAgain": "حاول مرة أخرى.",
+    "mood": "المزاج",
+    "stress": "التوتر",
+    "whatsGoingOn": "ما الذي يجري",
+    "body": "الجسد",
+    "voiceRecordingUsed": "تم استخدام تسجيل صوتي",
+    "input": "المدخل",
+    "time": "الوقت",
+    "themes": "الموضوعات",
+    "whatWasOnYourMind": "ما كان يشغل بالك",
+    "yourSentence": "جملتك",
+    "yourNote": "ملاحظتك",
+    "noNote": "لا توجد ملاحظة على هذا المدخل.",
+    "deleteEntry": "حذف المدخل",
+    "deleteThisEntry": "حذف هذا المدخل؟",
+    "deleteConfirmBody": "سيؤدي هذا إلى إزالة التسجيل وأي نص تأمل نهائياً. لا يمكن التراجع عن هذا الإجراء.",
+    "cancel": "إلغاء",
+    "deleting": "جارٍ الحذف…",
+    "delete": "حذف",
+    "moodOutOf10": "{{value}}/10",
+    "noWrittenReflection": "لا يوجد تأمل مكتوب على هذا المدخل.",
+    "sharedWithTherapist": "مشارك مع المعالج. اضغط لجعله خاصاً",
+    "privateShareToggle": "خاص. اضغط لمشاركته مع المعالج"
+  },
+  "memoryJournalPrompts": {
+    "theraSuggests": "تقترح Thera",
+    "timePrompts": {
+      "morning1": "ما الذي تريد أن يبدو عليه اليوم؟",
+      "morning2": "ما الشيء الوحيد الذي قد يجعل اليوم أسهل؟",
+      "midday1": "كيف سار اليوم حتى الآن؟",
+      "midday2": "ما الذي استهلك معظم طاقتك اليوم؟",
+      "evening1": "ما الذي لا تزال تحمله من اليوم؟",
+      "evening2": "ما الذي سار بشكل أفضل مما توقعت اليوم؟",
+      "lateNight1": "ما الذي يشغل ذهنك الآن؟",
+      "lateNight2": "ما الذي يمكن أن ينتظر حتى الغد؟"
+    },
+    "focusPrompts": {
+      "anxiety": "ما القلق الكامن تحت القلق؟",
+      "burnout": "إلى أين ذهبت طاقتك فعلياً اليوم؟",
+      "sleep": "دوّن كل ما يشغل ذهنك.",
+      "mood": "ما الذي شعرت أنه أخف ولو قليلاً اليوم؟",
+      "relationships": "من كان يشغل بالك، ولماذا؟",
+      "work": "أي جزء من العمل يأخذ منك الأكثر الآن؟",
+      "confidence": "ما الذي تعاملت معه اليوم ولم تكن لتفعله قبل عام؟",
+      "grief": "ما الذي تريد أن تتذكره عنهم اليوم؟"
+    },
+    "factPrompts": {
+      "person": "ما آخر الأخبار مع {{subject}}؟",
+      "event": "تأمل في {{subject}}. ما الذي بقي معك؟",
+      "worry": "هل لا يزال {{subject}} يشغل بالك اليوم؟",
+      "win": "{{subject}} كان مهماً. ماذا علّمك؟",
+      "trigger": "{{subject}} ظهر من قبل. كيف شعرت به اليوم؟",
+      "routine": "كيف يشعر {{subject}} مؤخراً؟",
+      "value": "أين ظهر {{subject}} هذا الأسبوع؟",
+      "default": "هل من جديد مع {{subject}}؟"
+    }
+  },
+  "theraWritingSuggestion": {
+    "theraSuggests": "تقترح Thera",
+    "readingWhatYouWrote": "جارٍ قراءة ما كتبته…",
+    "openingQuestion": "ما الذي يشغل بالك اليوم؟"
+  },
+  "focusStepsPage": {
+    "back": "رجوع",
+    "title": "خطوات اليوم",
+    "subtitle": "كل ما هو في خطتك اليوم، مصنَّف حسب هدفه.",
+    "whatYouToldUs": "ما أخبرتنا به",
+    "changeFocusAreas": "تغيير مجالات التركيز",
+    "loading": "جارٍ تحميل خطواتك…",
+    "noSteps": "لا توجد خطوات لليوم بعد.",
+    "done": "تم",
+    "open": "فتح",
+    "completed": "مكتمل",
+    "steadySteps": "خطوات ثابتة"
+  },
+  "activityPage": {
+    "title": "النشاط والسلسلة",
+    "back": "رجوع",
+    "dayStreak": "سلسلة أيام",
+    "milestone": "محطة {{milestone}}",
+    "filters": {
+      "all": "الكل",
+      "checkIn": "التسجيلات",
+      "reflection": "التأملات",
+      "skill": "المهارات",
+      "spiral": "الدوامات",
+      "module": "الوحدات",
+      "thoughtChallenge": "التحديات"
+    },
+    "dateRanges": {
+      "7d": "7 أيام",
+      "30d": "30 يوماً",
+      "90d": "90 يوماً",
+      "all": "الكل"
+    },
+    "noActivities": "لم يتم العثور على أنشطة لهذه الفترة.",
+    "moodStress": "المزاج {{mood}}/10",
+    "stressLabel": "التوتر {{stress}}/10",
+    "stabilised": "✅ استقر",
+    "inProgress": "🔄 قيد التقدم"
+  },
+  "growthPage": {
+    "title": "نظرة أوضح على كيف كنت",
+    "eyebrow": "صحتك النفسية",
+    "intro": "مبني مما تحفظه، وما تجرّبه، وما تقول إنه ساعدك. لا يُقارن أبداً بأي شخص آخر.",
+    "ranges": {
+      "7d": "7 أيام",
+      "30d": "30 يوماً",
+      "90d": "90 يوماً",
+      "1y": "سنة"
+    },
+    "rhythmLabels": {
+      "steady": "يوم جيد",
+      "mixed": "يوم متقلب",
+      "hard": "يوم أصعب",
+      "activity": "نشاط محفوظ",
+      "empty": "لا شيء محفوظ"
+    },
+    "rhythmAriaLabel": "إيقاع عافيتك المحفوظ، من {{start}} حتى اليوم",
+    "legend": {
+      "goodDay": "يوم جيد",
+      "mixedDay": "يوم متقلب",
+      "hardDay": "يوم أصعب",
+      "savedNoMood": "محفوظ، بلا مزاج مسجَّل",
+      "worthNoticing": "يستحق الملاحظة",
+      "recurring": "متكرر",
+      "earlyWatching": "مبكر — لا نزال نراقب"
+    },
+    "lastPeriod": "آخر {{range}}",
+    "savedEntries": "{{count}} مدخلات محفوظة في هذه الفترة",
+    "savedEntry": "{{count}} مدخل محفوظ في هذه الفترة",
+    "mentionedOn": "ذُكر في",
+    "timesCount": "{{count}} مرات",
+    "sections": {
+      "changesTitle": "ما الذي يتغير",
+      "changesSubtitle": "هذه الفترة مقارنة فقط بفترتك السابقة الخاصة.",
+      "patternsTitle": "الأنماط",
+      "patternsSubtitle": "ما يستمر بالظهور عندما تسجّل — بما في ذلك ما يسبق عادة يوماً أصعب.",
+      "helpsTitle": "ما يساعد",
+      "helpsSubtitle": "فقط ما تدعمه ملاحظاتك الخاصة — لا اقتراح عام أبداً."
+    },
+    "changeStatus": {
+      "flat": "ثابت",
+      "good": "يتحسن برفق",
+      "worth": "يستحق الملاحظة"
+    },
+    "learning": {
+      "changes": "بضعة تسجيلات أخرى للمزاج والنوم والتوتر أو الطاقة ستجعل التغيرات مرئية هنا.",
+      "patterns": "ستظهر الموضوعات المتكررة بعد أن يظهر نفس الشيء أكثر من مرة.",
+      "helps": "أكمل إجراءً وأخبرنا كيف شعرت به. سيصف ثيرالينك شيئاً بأنه مفيد فقط عندما تدعمه ملاحظاتك."
+    },
+    "doItNow": "افعلها الآن"
+  },
+  "historyPage": {
+    "eyebrow": "السجل",
+    "title": "سجل هادئ لما لاحظته.",
+    "back": "رجوع",
+    "filterAria": "تصفية المدخلات",
+    "filters": {
+      "all": "الكل",
+      "checkins": "التسجيلات",
+      "journal": "اليوميات",
+      "ritual": "الطقس المسائي"
+    },
+    "gathering": "جارٍ جمع تسجيلاتك…",
+    "emptyState": "تبدأ قصتك بتسجيل واحد. خذ لحظة عندما تكون مستعداً.",
+    "loadingMore": "جارٍ التحميل…",
+    "viewAllEntries": "عرض جميع المدخلات",
+    "today": "اليوم",
+    "yesterday": "أمس"
+  },
+  "insightReflectionPage": {
+    "defaultTitle": "تأمل",
+    "defaultWhy": "فُتح هذا التأمل من ملاحظة ثيرالينك.",
+    "defaultQuestions": [
+      "ما الذي يظهر لك وأنت تقرأ هذا؟",
+      "متى لاحظت هذا النمط في نفسك أول مرة؟",
+      "ما الذي قد يبدو داعماً لتجربته بعد ذلك؟"
+    ],
+    "emotional": {
+      "title": "ما الذي يُثقل هذا",
+      "why": "لاحظ ثيرالينك هذا الموضوع يعود عبر تسجيلاتك الأخيرة. التوقف عنده للحظة يمكن أن يساعد في تسمية ما يكمن تحته.",
+      "q1": "عندما تقرأ \"{{body}}\" — ماذا يفعل جسدك أولاً؟",
+      "q2": "ما الذي كان يغذّي هذا في حياتك اليومية مؤخراً؟",
+      "q3": "لو قال لك صديق مقرّب الشيء نفسه، ماذا كنت تريد أن يسمعه؟"
+    },
+    "moment": {
+      "title": "التواجد مع هذه اللحظة",
+      "why": "جاء هذا من لحظة مررت بها مؤخراً. التأمل يمكن أن يحوّل شعوراً عابراً إلى رؤية.",
+      "q1": "ماذا كان يحدث حولك عندما كان هذا الشعور في أقوى حالاته؟",
+      "q2": "ماذا فعلت وساعد — ولو قليلاً؟",
+      "q3": "ما الذي قد تريد تجربته بشكل مختلف في المرة القادمة التي يظهر فيها؟"
+    },
+    "positive": {
+      "title": "ملاحظة ما ينجح",
+      "why": "رصد ثيرالينك تحولاً حقيقياً في مدخلاتك. تسمية التغيير الإيجابي تجعل الحفاظ عليه أسهل.",
+      "q1": "\"{{body}}\" — ما الذي تعتقد أنه ساهم في ذلك؟",
+      "q2": "ما الذي اختلف في روتينك أو نومك أو علاقاتك مؤخراً؟",
+      "q3": "ما الشيء الصغير الواحد الذي تريد الحفاظ عليه من الآن فصاعداً؟"
+    },
+    "consistency": {
+      "title": "إيقاعك",
+      "why": "لقد كنت تحضر بانتظام أكبر. هذا النوع من الثبات الهادئ يستحق التنويه.",
+      "q1": "ما الذي جعل التسجيل أسهل هذا الأسبوع؟",
+      "q2": "كيف يشعر جسدك عندما تفعله بانتظام مقارنة بعندما تتخطاه؟",
+      "q3": "ما الذي سيجعل من السهل مواصلة ذلك الأسبوع القادم؟"
+    },
+    "journaling": {
+      "title": "ما التالي",
+      "why": "لاحظ ثيرالينك شيئاً يستحق أن يُصاغ بكلمات. الكتابة عنه، ولو باختصار، تساعد على ترسيخ هذا التحول.",
+      "q1": "\"{{body}}\" — ما الذي يجعل ذلك صحيحاً بالنسبة لك الآن؟",
+      "q2": "ما الذي كنت تقوله لنفسك عن هذا؟",
+      "q3": "ما الجملة الصادقة الواحدة التي تريد أن يقرأها نفسك المستقبلي؟"
+    },
+    "back": "رجوع",
+    "noticedLabel": "لاحظت شيئاً",
+    "defaultObservation": "هذا التأمل هنا ليساعدك على التوقف عند ملاحظة حديثة من ثيرالينك.",
+    "whyThisWasNoticed": "لماذا لوحظ هذا. ",
+    "answerPlaceholder": "خذ وقتك…",
+    "notNow": "ليس الآن",
+    "saving": "جارٍ الحفظ",
+    "saveReflection": "حفظ التأمل",
+    "couldNotSave": "تعذّر الحفظ",
+    "pleaseTryAgain": "يرجى المحاولة مرة أخرى.",
+    "success": {
+      "title": "تم حفظ التأمل",
+      "timeline": "أُضيف إلى <strong>خط زمنك بين الجلسات</strong>.",
+      "thera": "ستستخدم Thera هذا لفهم أنماطك بشكل أفضل.",
+      "progress": "مرئي في سجل <strong>تقدمك</strong> والتأملات.",
+      "therapist": "سيرى معالجك هذا في ملخصك الأسبوعي.",
+      "viewTimeline": "عرض الخط الزمني",
+      "continueHome": "المتابعة إلى الرئيسية"
+    }
+  },
+  "eveningRitualPage": {
+    "steps": {
+      "arrived": {
+        "eyebrow": "الخطوة 1 من 3 · حوالي دقيقة",
+        "title": "ما الذي بقي معك من اليوم؟",
+        "helper": "شيء واحد. صغير أو كبير. تحمله خارجاً من اليوم.",
+        "placeholder": "اجتماع أنهكني. ضحكة كنت بحاجة إليها. شيء قاله صديق…"
+      },
+      "soft": {
+        "eyebrow": "الخطوة 2 من 3",
+        "title": "أين يمكنك أن تكون ألطف قليلاً مع نفسك الليلة؟",
+        "helper": "ليس حلاً. مجرد لطف صغير.",
+        "placeholder": "تخطَّ غسل الصحون. الهاتف في غرفة أخرى. نوم مبكر."
+      },
+      "tomorrow": {
+        "eyebrow": "الخطوة 3 من 3",
+        "title": "ما أصغر خطوة تالية غداً؟",
+        "helper": "جملة واحدة. ليست القائمة كاملة.",
+        "placeholder": "الرد على ذلك البريد الإلكتروني. شرب الماء قبل القهوة."
+      }
+    },
+    "labels": {
+      "arrived": "ما بقي",
+      "soft": "اللطف مع النفس",
+      "tomorrow": "غداً"
+    },
+    "saveFailed": "تعذّر حفظ تأمل الليلة",
+    "saved": "حُفظ في سجلك",
+    "back": "رجوع",
+    "skip": "تخطي",
+    "closing": "جارٍ الإغلاق…",
+    "closeTheDay": "أغلق اليوم",
+    "next": "التالي",
+    "doneTitle": "هذا يكفي لهذه الليلة.",
+    "doneBody": "لقد أغلقت اليوم. نَم عندما تستطيع."
+  },
+  "focusAreasPage": {
+    "back": "رجوع",
+    "title": "مجالات التركيز",
+    "subtitle": "هذا ليس تشخيصاً. إنه فقط حتى يعرف ثيرالينك من أين تبدأ. يمكنك تغيير هذا في أي وقت.",
+    "loading": "جارٍ التحميل…",
+    "somethingElse": "شيء آخر",
+    "customPlaceholder": "اكتب خيارك الخاص…",
+    "add": "إضافة",
+    "remove": "إزالة",
+    "notRightNow": "أفضّل ألا أقول الآن",
+    "done": "تم",
+    "selectedCount": "{{count}} محددة",
+    "saving": "جارٍ الحفظ…",
+    "savedAutomatically": "حُفظ تلقائياً",
+    "saveFailed": "تعذّر الحفظ",
+    "saveSuccessTitle": "تم الحفظ",
+    "saveSuccessDesc": "سيستخدم ثيرالينك هذا لتشكيل ما تراه."
+  },
+  "dashboardPage": {
+    "spiraling": "هل تنزلق في دوامة؟",
+    "dailyReflection": "التأمل اليومي",
+    "rightNow": "الآن",
+    "rightNowSubtitle": "لا بأس أن تضغط فقط."
+  },
+  "supportPage": {
+    "meta": {
+      "title": "الدعم | ثيرالينك",
+      "description": "دعم يناسب مكانك الآن — أشياء يمكنك فعلها بنفسك، دعم مهني، ومساعدة عاجلة إن احتجتها."
+    },
+    "heading": "الدعم",
+    "routes": {
+      "ground": {
+        "title": "استقر الآن",
+        "body": "إعادة ضبط موجهة قصيرة لعندما يبدو كل شيء أكثر من اللازم.",
+        "reason": "للحظات التوتر الشديد"
+      },
+      "journal": {
+        "title": "اكتبه",
+        "body": "ضع ما يجري في كلمات، بخصوصية، مع مطالبة لتبدأ بها.",
+        "reason": "يساعد عندما تدور الأفكار في حلقة",
+        "reasonSteady": "لاحظ ما كان ينجح، حتى تكرره"
+      },
+      "thera": {
+        "title": "تحدث عنه مع Thera",
+        "body": "محادثة خاصة تتذكر ما كنت تعمل عليه.",
+        "reason": "للتفكير بصوت عالٍ"
+      },
+      "tools": {
+        "title": "أدوات عملية",
+        "body": "تأريض، تنفس، تحديات فكرية والمزيد — اختر ما يناسبك.",
+        "reason": "مهارات يمكنك استخدامها في أي وقت"
+      },
+      "tracks": {
+        "title": "مسارات موجهة",
+        "body": "دروس قصيرة تبني مهارة واحدة في كل مرة على مدى بضعة أسابيع.",
+        "reason": "للتغيير الثابت طويل المدى",
+        "reasonSteady": "وقت جيد لبناء مهارة بينما لديك القدرة"
+      },
+      "checkin": {
+        "title": "سجّل",
+        "body": "دقيقتان لتسجيل كيف كان يومك، حتى يتكيف دعمك.",
+        "reason": "نتعلم من كل تسجيل",
+        "reasonSteady": "يُبقي الصورة دقيقة بينما الأمور جيدة"
+      },
+      "focus": {
+        "title": "تركيز اليوم",
+        "body": "الخطوات الصغيرة المختارة لك اليوم، بناءً على ما أخبرتنا به.",
+        "reason": "مبني من تسجيلاتك الأخيرة",
+        "reasonMixed": "اختير حول تركيزك على {{area}}"
+      }
+    },
+    "band": {
+      "struggling": {
+        "eyebrow": "الآن",
+        "title": "تثبيت الأمور اليوم",
+        "intro": "كانت تسجيلاتك الأخيرة ثقيلة، لذا تبدأ هذه بتهدئة جسدك قبل أي شيء آخر."
+      },
+      "mixed": {
+        "eyebrow": "الآن",
+        "title": "رفع ما يتراجع",
+        "intro": "بعض الأجزاء تنجح وبعضها لا. تستهدف هذه المجالات التي تسحب درجتك للأسفل."
+      },
+      "steady": {
+        "eyebrow": "الآن",
+        "title": "الحفاظ على مكانك",
+        "intro": "تبدو الأمور مستقرة بشكل معقول. تساعدك هذه على البقاء كذلك والبناء أكثر قليلاً."
+      },
+      "unknown": {
+        "eyebrow": "الآن",
+        "title": "أشياء يمكنك فعلها بنفسك",
+        "intro": "بضعة تسجيلات ستتيح لثيرالينك تشكيل هذا حولك."
+      }
+    },
+    "urgentBanner": {
+      "title": "بدت الأمور ثقيلة هذا الأسبوع",
+      "body": "كانت تسجيلاتك الأخيرة منخفضة باستمرار. لست مضطراً لحمل ذلك بمفردك — الدعم العاجل متاح في أي وقت من اليوم.",
+      "cta": "احصل على مساعدة عاجلة الآن"
+    },
+    "professional": {
+      "eyebrow": "مع شخص ما",
+      "title": "العمل مع مختص",
+      "yourTherapist": {
+        "title": "معالجك",
+        "body": "أرسل رسالة، أو شارك كيف كنت، أو اطّلع على ما هو قادم.",
+        "cta": "اذهب إلى معالجك"
+      },
+      "findTherapist": {
+        "title": "ابحث عن معالج",
+        "body": "تصفّح معالجين موثَّقين على ثيرالينك، أو ابحث في السجلات المهنية البريطانية. العلاج يبقى اختيارياً — يعمل ثيرالينك في كلتا الحالتين.",
+        "browseCta": "تصفّح المعالجين",
+        "otherCta": "طرق أخرى لإيجاد الدعم"
+      }
+    },
+    "urgentSection": {
+      "eyebrow": "إذا أصبح الأمر عاجلاً",
+      "title": "إذا احتجت مساعدة عاجلة",
+      "body": "ثيرالينك ليس خدمة طوارئ. إذا كنت في أزمة، أو تفكر في إيذاء نفسك، أو كان شخص ما في خطر مباشر، هناك أشخاص متاحون الآن.",
+      "cta": "شاهد خيارات الدعم العاجل"
+    }
+  },
+  "savedWork": {
+    "meta": {
+      "title": "عملك المحفوظ | ثيرالينك",
+      "description": "تابع من حيث توقفت في أي شيء بدأته: أدوات، مسارات، ومسودات يوميات، كلها في مكان واحد."
+    },
+    "backToDashboard": "العودة إلى لوحة التحكم",
+    "heading": "عملك المحفوظ",
+    "subtitle": "أشياء بدأتها ويمكنك العودة إليها. العناصر المكتملة تغادر هذه القائمة.",
+    "loading": "جارٍ التحميل…",
+    "emptyState": "لا شيء بانتظارك الآن. أي شيء تبدأه ولا تُنهيه سيظهر هنا.",
+    "done": "تم",
+    "removeAriaLabel": "إزالة {{label}} من العمل المحفوظ",
+    "removeTitle": "إزالة من العمل المحفوظ"
+  },
+  "timeline": {
+    "kindLabels": {
+      "check_in": "تسجيل",
+      "reflection": "تأمل",
+      "tool": "أداة",
+      "moment": "لحظة",
+      "chat": "Thera",
+      "milestone": "محطة"
+    },
+    "filters": {
+      "all": "الكل",
+      "check_in": "التسجيلات",
+      "reflection": "التأملات",
+      "tool": "الأدوات",
+      "moment": "اللحظات",
+      "chat": "Thera",
+      "milestone": "المحطات",
+      "positive": "الأيام الإيجابية",
+      "negative": "الأيام الصعبة"
+    },
+    "moodWord": {
+      "default": "تسجيل",
+      "light": "خفيف",
+      "steady": "مستقر",
+      "tender": "حسّاس",
+      "heavy": "ثقيل"
+    },
+    "today": "اليوم",
+    "yesterday": "أمس",
+    "moodMeta": "المزاج {{value}}/10",
+    "stressMeta": "التوتر {{value}}/10",
+    "reflectionFallback": "تأمل",
+    "fromInsight": "من رؤية \"{{name}}\"",
+    "toolUsedFallback": "أداة مستخدَمة",
+    "toolCompleted": "مكتمل",
+    "momentFallback": "لحظة",
+    "talkedWithThera": "تحدث مع Thera",
+    "backAriaLabel": "رجوع",
+    "heading": "الخط الزمني بين الجلسات",
+    "subtitle": "كل ما حدث بين الجلسات — التسجيلات، التأملات، الأدوات، اللحظات، وThera — في قصة واحدة.",
+    "emptyState": {
+      "body": "لا شيء في خطك الزمني بعد. سجّل، أو تأمل، أو استخدم أداة — كل ما تفعله سيصل إلى هنا.",
+      "cta": "ابدأ بتسجيل"
+    },
+    "noFilterResults": "لا شيء يطابق هذا الفلتر بعد."
+  },
+  "reflectPromptSuggestions": {
+    "theraSuggests": "تقترح Thera",
+    "hide": "إخفاء",
+    "dismissAria": "تجاهل الاقتراحات",
+    "themePrompt": "لقد كنت تدور حول {{theme}} مؤخراً. ما الذي يكمن تحته؟",
+    "factPrompt": "ما الذي يشغلك بخصوص {{subject}} اليوم؟"
   }
 }

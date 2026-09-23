@@ -1,4 +1,5 @@
 import { Lock } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
 interface PrivacyNoteProps {
@@ -12,6 +13,7 @@ interface PrivacyNoteProps {
  * Deliberately quiet: reassurance, not a banner.
  */
 export function PrivacyNote({ className, short = false }: PrivacyNoteProps) {
+  const { t } = useTranslation('common');
   return (
     <p
       className={cn(
@@ -21,10 +23,7 @@ export function PrivacyNote({ className, short = false }: PrivacyNoteProps) {
     >
       <Lock className="h-3 w-3 shrink-0 opacity-70" aria-hidden="true" />
       <span>
-        {short
-          ? 'Private to you.'
-          : 'Theralink is private to you.'}
-
+        {short ? t('privacyNote.short') : t('privacyNote.full')}
       </span>
     </p>
   );

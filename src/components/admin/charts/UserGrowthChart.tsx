@@ -5,6 +5,7 @@ import { AreaChart, Area, XAxis, YAxis, ResponsiveContainer } from 'recharts';
 import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import { format } from '@/lib/dateFormat';
 import type { DailyMetric } from '@/hooks/useAdminAnalytics';
+import { useTranslation } from 'react-i18next';
 
 interface UserGrowthChartProps {
   data: DailyMetric[];
@@ -19,6 +20,8 @@ export function UserGrowthChart({
   newUsersThisWeek, 
   growthPercent 
 }: UserGrowthChartProps) {
+  const { t } = useTranslation('admin');
+
   const chartData = useMemo(() => {
     return data.map(item => ({
       ...item,
@@ -28,7 +31,7 @@ export function UserGrowthChart({
 
   const chartConfig = {
     count: {
-      label: 'New Users',
+      label: t('userGrowthChart.chartLabelNewUsers'),
       color: 'hsl(var(--primary))',
     },
   };
@@ -36,20 +39,24 @@ export function UserGrowthChart({
   const TrendIcon = growthPercent > 0 ? TrendingUp : growthPercent < 0 ? TrendingDown : Minus;
   const trendColor = growthPercent > 0 ? 'text-success' : growthPercent < 0 ? 'text-destructive' : 'text-muted-foreground';
 
-  const trendWord = growthPercent > 0 ? 'up' : growthPercent < 0 ? 'down' : 'flat';
-  const insight = `${newUsersThisWeek} ${newUsersThisWeek === 1 ? 'person' : 'people'} signed up this week. that's ${trendWord} ${Math.abs(growthPercent).toFixed(0)}% vs the week before.`;
+  const trendWord = growthPercent > 0 ? t('userGrowthChart.trendUp') : growthPercent < 0 ? t('userGrowthChart.trendDown') : t('userGrowthChart.trendFlat');
+  const insight = t('userGrowthChart.insight', {
+    count: newUsersThisWeek,
+    trend: trendWord,
+    percent: Math.abs(growthPercent).toFixed(0),
+  });
 
   return (
     <Card>
       <CardHeader className="pb-2">
-        <CardTitle className="text-base font-medium">Sign-ups over time</CardTitle>
+        <CardTitle className="text-base font-medium">{t('userGrowthChart.title')}</CardTitle>
         <CardDescription className="font-serif italic text-foreground/80">{insight}</CardDescription>
       </CardHeader>
       <CardContent>
         <div className="flex items-center justify-between mb-4">
           <div>
             <div className="text-2xl font-bold">{totalUsers.toLocaleString()}</div>
-            <div className="text-sm text-muted-foreground">People on Theralink in total</div>
+            <div className="text-sm text-muted-foreground">{t('userGrowthChart.totalPeople')}</div>
           </div>
           <div className="text-right">
             <div className="flex items-center gap-1">
@@ -59,7 +66,7 @@ export function UserGrowthChart({
               </span>
             </div>
             <div className="text-sm text-muted-foreground">
-              {newUsersThisWeek} new this week
+              {t('userGrowthChart.newThisWeek', { count: newUsersThisWeek })}
             </div>
           </div>
         </div>

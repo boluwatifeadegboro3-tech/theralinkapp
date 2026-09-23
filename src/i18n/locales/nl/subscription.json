@@ -64,5 +64,79 @@
     "referrals": "Jouw Verwijzingen",
     "pending": "In behandeling",
     "converted": "Omgezet"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Spiraal-onderbreking",
+        "benefit": "Onbeperkte crisisondersteuning wanneer je die het hardst nodig hebt"
+      },
+      "calmNow": {
+        "title": "Kalm-Nu",
+        "benefit": "Onbeperkte gepersonaliseerde kalmeringstechnieken"
+      },
+      "aiChat": {
+        "title": "AI-check-ins",
+        "benefit": "Onbeperkte gesprekken met je AI-metgezel"
+      }
+    },
+    "dailyLimitReached": "Dagelijkse limiet bereikt",
+    "usedAllowance": "Je hebt je dagelijkse {{feature}}-quota gebruikt.",
+    "resetsIn_one": "Wordt gereset over {{count}} uur",
+    "resetsIn_other": "Wordt gereset over {{count}} uur",
+    "upgradeToPremium": "Upgraden naar Premium",
+    "monthly": "Maandelijks",
+    "annual": "Jaarlijks",
+    "perYear": "/jr",
+    "maybeLater": "Misschien later"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Fout",
+    "checkoutErrorDesc": "Het starten van de checkout is mislukt. Probeer het opnieuw.",
+    "manageErrorDesc": "Het openen van het abonnementsbeheer is mislukt.",
+    "premiumActive": "Premium actief",
+    "renewsOn": "Wordt verlengd op {{date}}",
+    "manageSubscription": "Abonnement beheren",
+    "upgradeToPremium": "Upgraden naar Premium",
+    "unlimitedAiChat": "Onbeperkte AI-chat en meer",
+    "upgrade": "Upgraden",
+    "premium": "Premium",
+    "monthly": "Maandelijks",
+    "annual": "Jaarlijks",
+    "perMonth": "/maand",
+    "perYear": "/jaar",
+    "subscribeMonthly": "Maandelijks abonneren",
+    "subscribeAnnually": "Jaarlijks abonneren"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Onbeperkte AI-coaching met geheugen",
+      "unlimitedSpiralCalmNow": "Onbeperkte Spiraal-onderbreking & Kalm-Nu",
+      "contextAware": "Contextbewuste, gepersonaliseerde reacties",
+      "nightMode": "Nachtmodus",
+      "priorityAccess": "Voorrang bij toegang tot nieuwe functies"
+    },
+    "welcomeTitle": "Welkom bij Premium! 🎉",
+    "thankYou": "Bedankt voor je abonnement! Je hebt nu toegang tot alle premiumfuncties.",
+    "unlockedFeatures": "Je ontgrendelde functies:",
+    "receiptNotice": "Er is een bon naar je e-mailadres gestuurd door Stripe.",
+    "tryAiCoaching": "Probeer nu AI-coaching",
+    "continueToDashboard": "Doorgaan naar dashboard"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Dagelijkse limiet bereikt",
+    "usedAllMessages": "Je hebt al je {{limit}} gratis AI-berichten voor vandaag gebruikt. Upgrade naar Premium voor onbeperkte gesprekken.",
+    "upgradeToPremium": "Upgraden naar Premium",
+    "messagesLeft_one": "Nog {{count}} bericht over vandaag",
+    "messagesLeft_other": "Nog {{count}} berichten over vandaag",
+    "upgrade": "Upgraden"
+  },
+  "page": {
+    "meta": {
+      "title": "Abonnement | Theralink",
+      "description": "Beheer je Theralink-abonnement."
+    },
+    "backToDashboard": "Terug naar dashboard",
+    "heading": "Abonnement"
   }
 }

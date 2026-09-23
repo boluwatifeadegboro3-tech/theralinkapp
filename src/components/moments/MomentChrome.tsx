@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useSmartBack } from '@/hooks/useSmartBack';
 
 interface MomentChromeProps {
@@ -31,6 +32,7 @@ export function MomentChrome({
   labelColor,
   crisisColor,
 }: MomentChromeProps) {
+  const { t } = useTranslation('moments');
   const { goBack } = useSmartBack('/dashboard');
   const muted = darkText ? 'rgba(247,244,239,0.55)' : 'rgba(42,38,32,0.45)';
   const labelTone = labelColor ?? muted;
@@ -50,7 +52,7 @@ export function MomentChrome({
         <button
           type="button"
           onClick={() => goBack()}
-          aria-label="Close"
+          aria-label={t('chrome.closeAria')}
           className="w-9 h-9 rounded-full flex items-center justify-center transition-opacity hover:opacity-100"
           style={{ color: muted, opacity: 0.75 }}
         >
@@ -60,7 +62,7 @@ export function MomentChrome({
           className="text-[10px] uppercase font-semibold"
           style={{ letterSpacing: '2.5px', color: labelTone }}
         >
-          Moment
+          {t('chrome.label')}
         </span>
         <span className="w-9 h-9" />
       </div>
@@ -77,7 +79,7 @@ export function MomentChrome({
           className="pointer-events-auto inline-block text-[11px] tracking-wide underline-offset-4 hover:underline transition-opacity"
           style={{ color: crisisTone, letterSpacing: '0.5px' }}
         >
-          In crisis. get help now
+          {t('chrome.crisisLink')}
         </Link>
       </div>
     </div>

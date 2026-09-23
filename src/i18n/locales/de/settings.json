@@ -128,5 +128,357 @@
         "hint": "Thera darf direkt und unverblümt sein, wenn das Benennen eines Musters mehr hilft als Trost. Niemals bei sicherheitsrelevanten Themen."
       }
     }
+  },
+  "profilePage": {
+    "title": "Profil",
+    "description": "Ihre Theralink-Identität und Ihr Fortschritt.",
+    "focusAreas": "Schwerpunktbereiche",
+    "focusAreasSelected": "{{count}} ausgewählt. Zum Aktualisieren antippen.",
+    "focusAreasEmpty": "Sagen Sie Theralink, was Sie gerade beschäftigt.",
+    "settingsLinkTitle": "Einstellungen",
+    "settingsLinkDescription": "Präferenzen, Benachrichtigungen, Datenschutz, Sicherheit und mehr.",
+    "connectTherapist": "Mit einem Therapeuten verbinden",
+    "theraTone": "Wie Thera mit Ihnen spricht",
+    "founderView": "Gründeransicht →",
+    "couldNotSaveNickname": "Spitzname konnte nicht gespeichert werden",
+    "couldNotSaveLocation": "Standort konnte nicht gespeichert werden",
+    "couldNotSave": "Konnte nicht gespeichert werden",
+    "invalidNickname": "Ungültiger Spitzname",
+    "invalidNicknameDescription": "Der Spitzname darf nur Buchstaben, Zahlen, Leerzeichen, Bindestriche und Unterstriche enthalten.",
+    "settingsSaved": "Einstellungen gespeichert",
+    "settingsSavedDescription": "Ihre Änderungen wurden gespeichert.",
+    "genericError": "Fehler",
+    "genericErrorDescription": "Etwas ist schiefgelaufen."
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "Benachrichtigungseinstellungen · Theralink",
+    "pageDescription": "Verwalten Sie Ihre Benachrichtigungseinstellungen.",
+    "heading": "Benachrichtigungseinstellungen",
+    "subheading": "Legen Sie fest, welche Erinnerungen, Hinweise und E-Mails Theralink Ihnen sendet.",
+    "couldNotSave": "Konnte nicht gespeichert werden"
+  },
+  "aiConsentSettings": {
+    "intro": "Sie entscheiden, was die KI von Theralink darf. Diese Einstellungen werden auf unseren Servern durchgesetzt, nicht nur in der App. Ihre Inhalte werden niemals zum Training von KI-Modellen verwendet.",
+    "rows": {
+      "aiFeatures": {
+        "title": "KI-Unterstützung (Thera)",
+        "description": "Ausschalten, um alle KI-Funktionen zu deaktivieren. Solange dies ausgeschaltet ist, wird nichts, was Sie schreiben, an ein KI-Modell gesendet."
+      },
+      "personalization": {
+        "title": "Personalisierte Vorschläge",
+        "description": "Ermöglicht Thera, Ihre Check-ins und Reflexionen zu nutzen, um den heutigen Fokus und Einblicke zu gestalten."
+      },
+      "memory": {
+        "title": "Dinge zwischen Sitzungen merken",
+        "description": "Speichert kurze Notizen zu dem, was Ihnen wichtig ist, damit Sie sich nicht wiederholen müssen."
+      },
+      "therapistSharing": {
+        "title": "Zusammenfassungen mit meinem Therapeuten teilen",
+        "description": "Gilt nur, wenn Sie mit einem Therapeuten verbunden sind. Steuert automatische Sitzungszusammenfassungen und Digests."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "Fehler melden",
+    "description": "Sagen Sie uns, was schiefgelaufen ist. Ihre Meldung geht direkt an das TheraLink-Team.",
+    "placeholder": "Was ist passiert? Welcher Bildschirm? Was hatten Sie erwartet?",
+    "emailLink": "Oder senden Sie uns eine E-Mail mit Anhang",
+    "sending": "Wird gesendet…",
+    "submit": "Meldung senden",
+    "errors": {
+      "tooShort": "Bitte beschreiben Sie das Problem etwas ausführlicher.",
+      "notSignedIn": "Sie müssen angemeldet sein, um einen Fehler zu melden."
+    },
+    "toasts": {
+      "sendFailed": "Meldung konnte nicht gesendet werden. Bitte schreiben Sie stattdessen an info@theralinkapp.me.",
+      "sent": "Danke — Ihre Meldung wurde an das Team gesendet."
+    }
+  },
+  "circleMemberships": {
+    "title": "Meine Kreise",
+    "description": "Peer-Support-Kreise, denen Sie beigetreten sind.",
+    "loading": "Wird geladen...",
+    "emptyState": "Sie sind noch keinem Peer-Kreis beigetreten.",
+    "browseCircles": "Kreise durchsuchen",
+    "browseMoreCircles": "Weitere Kreise durchsuchen",
+    "waitlistBadge": "Warteliste",
+    "leaveDialog": {
+      "title": "Kreis verlassen?",
+      "description": "Möchten Sie „{{title}}“ wirklich verlassen? Sie können jederzeit wieder beitreten, landen dann aber möglicherweise auf der Warteliste.",
+      "leaving": "Wird verlassen...",
+      "confirm": "Kreis verlassen"
+    },
+    "toasts": {
+      "errorTitle": "Fehler",
+      "leaveFailed": "Der Kreis konnte nicht verlassen werden. Bitte versuchen Sie es erneut.",
+      "leftTitle": "Kreis verlassen",
+      "leftDescription": "Sie haben „{{title}}“ verlassen"
+    }
+  },
+  "connectTherapistCard": {
+    "title": "Mit einem Therapeuten verbinden",
+    "descriptionConnected": "Sie sind verbunden. Alles, was Sie teilen möchten, geht an diese Person.",
+    "descriptionNotConnected": "Haben Sie eine Einladung von Ihrem Therapeuten? Fügen Sie hier den Link oder Code hinzu.",
+    "connectedWithPrefix": "Verbunden mit",
+    "defaultTherapistName": "Ihrem Therapeuten",
+    "view": "Ansehen",
+    "findTherapist": "Oder einen Therapeuten finden"
+  },
+  "dangerZoneCard": {
+    "title": "Gefahrenzone",
+    "description": "Das Löschen Ihres Kontos anonymisiert Ihre Daten. Sicherheitsrelevante Protokolle können aufbewahrt werden.",
+    "deleteAccount": "Konto löschen",
+    "notAuthenticatedError": "Nicht authentifiziert",
+    "genericError": "Etwas ist schiefgelaufen.",
+    "dialog": {
+      "title": "Konto löschen?",
+      "description": "Diese Aktion kann nicht rückgängig gemacht werden. Ihre Profildaten werden anonymisiert, sicherheitsrelevante Protokolle können jedoch aus Compliance-Gründen aufbewahrt werden.",
+      "deleting": "Wird gelöscht...",
+      "confirm": "Ja, mein Konto löschen"
+    },
+    "toasts": {
+      "deletedTitle": "Konto gelöscht",
+      "deletedDescription": "Ihr Konto wurde dauerhaft gelöscht.",
+      "errorTitle": "Fehler"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "Auffindbarkeit",
+    "sectionHeading": "Für neue Klienten auffindbar sein",
+    "sectionDescription": "Theralink kann Sie auf unserer öffentlichen Seite „Therapeut finden“ listen. Sie entscheiden, ob Sie gelistet werden. Änderungen sind sofort live.",
+    "listMeLabel": "Mich auf der Seite „Therapeut finden“ von Theralink listen",
+    "liveBadge": "Live",
+    "allFieldsRequired": "Alle Felder sind erforderlich, um live zu gehen. Änderungen werden sofort gespeichert und veröffentlicht.",
+    "displayNameLabel": "Öffentlicher Anzeigename",
+    "photoLabel": "Foto",
+    "modalityLabel": "Methode",
+    "modalityPlaceholder": "z. B. Integrativ",
+    "regionLabel": "Region oder Stadt (UK)",
+    "regionPlaceholder": "z. B. London, Manchester",
+    "bioLabel": "Öffentliche Kurzbeschreibung (2 Sätze, max. 280 Zeichen)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "Gesprochene Sprachen",
+    "accreditationBodyLabel": "Akkreditierungsstelle",
+    "accreditationBodyPlaceholder": "z. B. BACP",
+    "accreditationNumberLabel": "Registrierungsnummer",
+    "showAccreditationLabel": "Meine Akkreditierung öffentlich anzeigen",
+    "focusAreasLabel": "Wobei ich helfe",
+    "focusAreasPlaceholder": "Eigenen Eintrag hinzufügen (z. B. Postnatale Angst). Eingabetaste drücken",
+    "sessionFormatLabel": "Sitzungsformat",
+    "acceptingClientsLabel": "Nimmt derzeit neue Klienten an",
+    "saving": "Wird gespeichert…",
+    "saveChanges": "Änderungen speichern",
+    "saveAndGoLive": "Speichern und live gehen",
+    "deleteProfileButton": "Mein öffentliches Profil löschen",
+    "deleteProfileHint": "Entfernt Sie von „Therapeut finden“ und löscht Ihre öffentlichen Angaben. Ihr Konto bleibt bestehen.",
+    "confirmDeleteProfile": "Ihr öffentliches Profil löschen?\n\nDies entfernt Sie von „Therapeut finden“ und löscht Ihre öffentlichen Angaben (Foto, Kurzbeschreibung, Schwerpunkte usw.). Ihr Konto und Ihre privaten Daten sind davon nicht betroffen. Sie können Ihren Eintrag jederzeit neu erstellen.",
+    "modalitySuggestions": [
+      "Integrativ",
+      "KVT",
+      "Psychodynamisch",
+      "Personzentriert",
+      "Humanistisch",
+      "EMDR",
+      "Schematherapie"
+    ],
+    "languageOptions": [
+      "Englisch",
+      "Spanisch",
+      "Französisch",
+      "Deutsch",
+      "Italienisch",
+      "Portugiesisch",
+      "Polnisch",
+      "Arabisch",
+      "Urdu",
+      "Hindi",
+      "Mandarin",
+      "Kantonesisch"
+    ],
+    "sessionFormats": {
+      "in_person": "Persönlich",
+      "online": "Online",
+      "both": "Beides"
+    },
+    "toasts": {
+      "updateFailedTitle": "Ihr Eintrag konnte nicht aktualisiert werden",
+      "notChangedTitle": "Ihr Eintrag wurde nicht geändert",
+      "notChangedDescription": "Bitte versuchen Sie es erneut, oder kontaktieren Sie den Support unter info@theralinkapp.me, falls das Problem weiterhin auftritt.",
+      "liveTitle": "Sie sind live auf „Therapeut finden“",
+      "liveAddDetails": "Fügen Sie unten Ihre Angaben hinzu, damit Klienten ein vollständiges Profil sehen.",
+      "removedTitle": "Von der öffentlichen Seite entfernt",
+      "removedDescription": "Sie erscheinen nicht mehr auf „Therapeut finden“.",
+      "uploadFailedTitle": "Upload fehlgeschlagen",
+      "allFieldsRequiredTitle": "Alle Felder erforderlich",
+      "allFieldsRequiredDescription": "Bitte füllen Sie alle Felder aus, bevor Sie live gehen.",
+      "bioTooLongTitle": "Kurzbeschreibung zu lang",
+      "bioTooLongDescription": "Bitte halten Sie Ihre Kurzbeschreibung unter 280 Zeichen.",
+      "errorTitle": "Fehler",
+      "savedNotListedTitle": "Gespeichert, aber nicht gelistet",
+      "liveClientsDescription": "Klienten können Sie jetzt finden und Ihnen schreiben.",
+      "profileDeletedTitle": "Öffentliches Profil gelöscht",
+      "profileDeletedDescription": "Sie sind nicht mehr auf „Therapeut finden“ gelistet."
+    }
+  },
+  "notificationSettingsCard": {
+    "title": "Benachrichtigungen",
+    "description": "Wählen Sie, welche Updates Sie erhalten möchten.",
+    "dailyQuote": {
+      "label": "Täglicher inspirierender Spruch",
+      "description": "Erhalten Sie jeden Tag ein personalisiertes motivierendes Zitat"
+    },
+    "circleReminders": {
+      "label": "Erinnerungen an Kreis-Sitzungen",
+      "description": "Werden Sie vor Ihren Peer-Kreis-Sitzungen benachrichtigt"
+    },
+    "weeklySummary": {
+      "label": "Wöchentliche Fortschrittszusammenfassung",
+      "description": "Erhalten Sie eine wöchentliche Zusammenfassung Ihres Wohlbefindenswegs"
+    },
+    "milestones": {
+      "label": "Erreichte Meilensteine",
+      "description": "Feiern Sie, wenn Sie neue Meilensteine erreichen"
+    },
+    "checkinReminder": {
+      "label": "Tägliche Check-in-Erinnerung",
+      "description": "Eine sanfte Erinnerung, Ihren täglichen Check-in abzuschließen"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "Bevorzugte Erinnerungszeit",
+    "description": "Wann sollen wir Sie sanft daran erinnern? Reibung senkt die Check-in-Rate, deshalb beschränken wir uns auf eine sanfte Erinnerung pro Tag.",
+    "sendLabel": "Meine tägliche Erinnerung senden am…",
+    "placeholder": "Zeit wählen",
+    "options": {
+      "morning": "Morgens (gegen 9 Uhr)",
+      "lunchtime": "Mittags (gegen 13 Uhr)",
+      "evening": "Abends (gegen 19 Uhr)",
+      "off": "Aus. Keine Erinnerung senden"
+    },
+    "toasts": {
+      "saveFailedTitle": "Konnte nicht gespeichert werden"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "Check-in-Verlauf löschen",
+    "clearHistoryDescription": "Löscht dauerhaft alle Ihre Stimmungs-Check-ins",
+    "clearButton": "Löschen",
+    "retentionNotice": "Einige sicherheitsrelevante Daten können gemäß den Plattformrichtlinien aufbewahrt werden.",
+    "dialog": {
+      "title": "Check-in-Verlauf löschen?",
+      "description": "Dadurch werden alle Ihre Stimmungs-Check-ins dauerhaft gelöscht. Diese Aktion kann nicht rückgängig gemacht werden. Ihre Trenddaten und Einblicke werden zurückgesetzt.",
+      "clearing": "Wird gelöscht...",
+      "confirm": "Ja, Verlauf löschen"
+    },
+    "toasts": {
+      "clearedTitle": "Check-ins gelöscht",
+      "clearedDescription": "Ihr Check-in-Verlauf wurde gelöscht.",
+      "errorTitle": "Fehler",
+      "errorDescription": "Check-ins konnten nicht gelöscht werden. Bitte versuchen Sie es erneut."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "Erinnerungen",
+    "unsupportedDescription": "Dieses Gerät oder dieser Browser unterstützt keine Benachrichtigungen. Sie können Theralink trotzdem normal nutzen — nichts hängt von Erinnerungen ab.",
+    "supportedDescription": "Sanfte Erinnerungen auf diesem Gerät. Sie wählen die Uhrzeit und können alles mit einem Schalter ausschalten.",
+    "master": {
+      "label": "Benachrichtigungen",
+      "blockedDescription": "Von Ihrem Browser blockiert. Erlauben Sie Benachrichtigungen für Theralink in Ihren Browsereinstellungen, um dies zu aktivieren.",
+      "enabledDescription": "Erinnerungen für dieses Gerät aktivieren."
+    },
+    "dailyReminder": {
+      "label": "Tägliche Check-in-Erinnerung",
+      "description": "Wird nur gesendet, wenn Sie noch nicht eingecheckt haben."
+    },
+    "reminderTime": {
+      "label": "Erinnerungszeit",
+      "description": "Wird in Ihrer Ortszeit gesendet."
+    },
+    "weeklyProgress": {
+      "label": "Wöchentlicher Fortschritt",
+      "description": "Ein Rückblick auf Ihre Woche, jeden Sonntagmorgen."
+    },
+    "focusReminders": {
+      "label": "Fokus-Erinnerungen",
+      "description": "Wenn der von Ihnen gewählte Fokus das Ende seines Zeitrahmens erreicht."
+    },
+    "toasts": {
+      "notEnabledTitle": "Benachrichtigungen nicht aktiviert",
+      "blockedDescription": "Ihr Browser blockiert Benachrichtigungen für Theralink. Sie können diese in Ihren Browsereinstellungen erlauben.",
+      "genericFailDescription": "Wir konnten Benachrichtigungen gerade nicht aktivieren.",
+      "onTitle": "Benachrichtigungen an",
+      "onDescription": "Wir senden nur das, was Sie unten auswählen.",
+      "offTitle": "Benachrichtigungen aus"
+    }
+  },
+  "securityHealthCard": {
+    "title": "Sicherheitsstatus",
+    "descriptionAllClear": "Alles sieht gut aus. Wir informieren Sie, falls etwas Aufmerksamkeit braucht.",
+    "descriptionIssues": "Ein paar Dinge, die Sie mit einem Antippen beheben können, um Ihr Konto sicher zu halten.",
+    "checking": "Ihr Konto wird überprüft…",
+    "allClear": "Alles in Ordnung",
+    "checks": {
+      "emailNotVerified": {
+        "title": "E-Mail nicht bestätigt",
+        "detail": "Bestätigen Sie Ihre E-Mail-Adresse, um Ihr Konto wiederherzustellen, falls Sie jemals den Zugriff verlieren."
+      },
+      "resendLink": "Link erneut senden",
+      "sending": "Wird gesendet…",
+      "twoStepOff": {
+        "title": "Zwei-Schritt-Verifizierung ist ausgeschaltet",
+        "detail": "Fügen Sie bei jeder Anmeldung einen Code aus einer Authenticator-App hinzu."
+      },
+      "turnOn": "Einschalten",
+      "staleSignIn": {
+        "title": "Lange her, dass Sie sich angemeldet haben",
+        "detail": "Es sind über 30 Tage vergangen. Melden Sie sich erneut an, um Ihre Sitzung zu erneuern."
+      },
+      "reauthenticate": "Erneut authentifizieren",
+      "changePassword": {
+        "title": "Aktualisieren Sie Ihr Passwort",
+        "detail": "Eine gute Gewohnheit alle paar Monate. Wählen Sie etwas Langes und Einzigartiges."
+      },
+      "change": "Ändern"
+    },
+    "toasts": {
+      "verificationSentTitle": "Bestätigung gesendet",
+      "verificationSentDescription": "Schauen Sie bei {{email}} nach dem Link.",
+      "resendFailedTitle": "Konnte nicht erneut gesendet werden"
+    }
+  },
+  "tourReplayCard": {
+    "title": "Produkttour",
+    "therapistDescription": "Ein Rundgang durch Ihre Konsole: Klienten, Anfragen, Sitzungen, Notizen, Aufgaben und wie Sie gefunden werden.",
+    "clientDescription": "Ein Rundgang durch Theralink: Check-ins, Thera, Ihre Werkzeuge, geführte Kurse und Fortschritt.",
+    "cta": "Tour erneut ansehen"
+  },
+  "twoStepVerificationCard": {
+    "title": "Zwei-Schritt-Verifizierung",
+    "description": "Fügen Sie bei jeder Anmeldung einen zusätzlichen Code aus einer Authenticator-App hinzu. Für Therapeutenkonten dringend empfohlen.",
+    "checking": "Wird überprüft…",
+    "enabledLabel": "Aktiviert",
+    "turnOff": "Ausschalten",
+    "notEnabledLabel": "Nicht aktiviert",
+    "setUp": "Einrichten",
+    "confirmDisable": "Zwei-Schritt-Verifizierung ausschalten? Dies verringert die Sicherheit Ihres Kontos.",
+    "qrAlt": "QR-Code für die Zwei-Schritt-Verifizierung",
+    "manualCodeLabel": "Oder geben Sie diesen Code manuell ein:",
+    "codeLabel": "6-stelliger Code",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "Bestätigen & aktivieren",
+    "dialog": {
+      "title": "Zwei-Schritt-Verifizierung einrichten",
+      "description": "Scannen Sie den QR-Code mit einer Authenticator-App (1Password, Authy, Google Authenticator) und geben Sie dann den angezeigten 6-stelligen Code ein."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "Bereits aktiviert",
+      "alreadyEnabledDescription": "Die Zwei-Schritt-Verifizierung ist für dieses Konto bereits aktiviert.",
+      "enrollFailedTitle": "Einrichtung konnte nicht gestartet werden",
+      "enabledTitle": "Zwei-Schritt-Verifizierung aktiviert",
+      "enabledDescription": "Sie werden bei der nächsten Anmeldung nach einem Code gefragt.",
+      "verificationFailedTitle": "Bestätigung fehlgeschlagen",
+      "disableFailedTitle": "Konnte nicht deaktiviert werden",
+      "disabledTitle": "Zwei-Schritt-Verifizierung ausgeschaltet"
+    }
   }
 }

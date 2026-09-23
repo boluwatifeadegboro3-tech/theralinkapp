@@ -128,5 +128,357 @@
         "hint": "يمكن لـ Thera أن تكون مباشرة، حتى قاسية، عند تسمية نمط ما إذا كان ذلك أكثر فائدة من المواساة. لا يحدث هذا أبدًا في أي محادثة تتعلق بالسلامة."
       }
     }
+  },
+  "profilePage": {
+    "title": "الملف الشخصي",
+    "description": "هويتك على ثيرالينك وتقدمك.",
+    "focusAreas": "مجالات التركيز",
+    "focusAreasSelected": "{{count}} محددة. اضغط للتحديث.",
+    "focusAreasEmpty": "أخبر ثيرالينك بما تحمله الآن.",
+    "settingsLinkTitle": "الإعدادات",
+    "settingsLinkDescription": "التفضيلات والإشعارات والخصوصية والأمان والمزيد.",
+    "connectTherapist": "تواصل مع معالج",
+    "theraTone": "كيف تتحدث Thera معك",
+    "founderView": "عرض المؤسس ←",
+    "couldNotSaveNickname": "تعذّر حفظ الاسم المستعار",
+    "couldNotSaveLocation": "تعذّر حفظ الموقع",
+    "couldNotSave": "تعذّر الحفظ",
+    "invalidNickname": "اسم مستعار غير صالح",
+    "invalidNicknameDescription": "يمكن أن يحتوي الاسم المستعار فقط على حروف وأرقام ومسافات وشرطات وشرطات سفلية.",
+    "settingsSaved": "تم حفظ الإعدادات",
+    "settingsSavedDescription": "تم حفظ تغييراتك.",
+    "genericError": "خطأ",
+    "genericErrorDescription": "حدث خطأ ما."
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "إعدادات الإشعارات · ثيرالينك",
+    "pageDescription": "أدر تفضيلات الإشعارات الخاصة بك.",
+    "heading": "إعدادات الإشعارات",
+    "subheading": "تحكّم في التذكيرات والتنبيهات والرسائل الإلكترونية التي يرسلها لك ثيرالينك.",
+    "couldNotSave": "تعذّر الحفظ"
+  },
+  "aiConsentSettings": {
+    "intro": "أنت من يختار ما يمكن للذكاء الاصطناعي في ثيرالينك فعله. تُطبَّق هذه الإعدادات على خوادمنا، لا في التطبيق فقط. محتواك لا يُستخدم أبداً لتدريب نماذج الذكاء الاصطناعي.",
+    "rows": {
+      "aiFeatures": {
+        "title": "دعم الذكاء الاصطناعي (Thera)",
+        "description": "أوقف هذا الخيار لإيقاف جميع ميزات الذكاء الاصطناعي. لا يُرسل أي شيء تكتبه إلى نموذج ذكاء اصطناعي عندما يكون هذا الخيار متوقفاً."
+      },
+      "personalization": {
+        "title": "اقتراحات شخصية",
+        "description": "تتيح لـ Thera استخدام تسجيلاتك وتأملاتك لتشكيل تركيز اليوم والرؤى المقدمة لك."
+      },
+      "memory": {
+        "title": "تذكّر الأمور بين الجلسات",
+        "description": "يحفظ ملاحظات قصيرة عما يهمك حتى لا تضطر لتكرار نفسك."
+      },
+      "therapistSharing": {
+        "title": "مشاركة الملخصات مع معالجي",
+        "description": "ينطبق فقط إذا كنت متصلاً بمعالج. يتحكم في ملخصات الجلسات التلقائية والنشرات الدورية."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "الإبلاغ عن خلل",
+    "description": "أخبرنا بما حدث خطأ. يصل بلاغك مباشرة إلى فريق ثيرالينك.",
+    "placeholder": "ماذا حدث؟ أي شاشة؟ ماذا كنت تتوقع؟",
+    "emailLink": "أو راسلنا بالبريد الإلكتروني مع مرفق",
+    "sending": "جارٍ الإرسال…",
+    "submit": "إرسال البلاغ",
+    "errors": {
+      "tooShort": "يرجى وصف المشكلة بمزيد من التفصيل.",
+      "notSignedIn": "يجب أن تكون مسجلاً للدخول للإبلاغ عن خلل."
+    },
+    "toasts": {
+      "sendFailed": "تعذّر إرسال البلاغ. يرجى مراسلتنا على info@theralinkapp.me بدلاً من ذلك.",
+      "sent": "شكراً — تم إرسال بلاغك إلى الفريق."
+    }
+  },
+  "circleMemberships": {
+    "title": "دوائري",
+    "description": "دوائر دعم الأقران التي انضممت إليها.",
+    "loading": "جارٍ التحميل...",
+    "emptyState": "لم تنضم إلى أي دائرة أقران بعد.",
+    "browseCircles": "تصفح الدوائر",
+    "browseMoreCircles": "تصفح المزيد من الدوائر",
+    "waitlistBadge": "قائمة الانتظار",
+    "leaveDialog": {
+      "title": "مغادرة الدائرة؟",
+      "description": "هل أنت متأكد أنك تريد مغادرة \"{{title}}\"؟ يمكنك دائماً الانضمام مرة أخرى لاحقاً، لكن قد يوضع اسمك في قائمة الانتظار.",
+      "leaving": "جارٍ المغادرة...",
+      "confirm": "غادر الدائرة"
+    },
+    "toasts": {
+      "errorTitle": "خطأ",
+      "leaveFailed": "تعذّرت مغادرة الدائرة. يرجى المحاولة مرة أخرى.",
+      "leftTitle": "غادرت الدائرة",
+      "leftDescription": "لقد غادرت \"{{title}}\""
+    }
+  },
+  "connectTherapistCard": {
+    "title": "تواصل مع معالج",
+    "descriptionConnected": "أنت متصل. كل ما تختار مشاركته يصل إليه.",
+    "descriptionNotConnected": "لديك دعوة من معالجك؟ أضف الرابط أو الرمز هنا.",
+    "connectedWithPrefix": "متصل بـ",
+    "defaultTherapistName": "معالجك",
+    "view": "عرض",
+    "findTherapist": "أو ابحث عن معالج"
+  },
+  "dangerZoneCard": {
+    "title": "منطقة الخطر",
+    "description": "حذف حسابك سيؤدي إلى إخفاء هويتك عن بياناتك. قد يتم الاحتفاظ بسجلات متعلقة بالسلامة.",
+    "deleteAccount": "حذف الحساب",
+    "notAuthenticatedError": "غير مصادَق عليه",
+    "genericError": "حدث خطأ ما.",
+    "dialog": {
+      "title": "حذف الحساب؟",
+      "description": "لا يمكن التراجع عن هذا الإجراء. سيتم إخفاء هوية بيانات ملفك الشخصي، لكن قد يُحتفظ بسجلات متعلقة بالسلامة لأغراض الامتثال.",
+      "deleting": "جارٍ الحذف...",
+      "confirm": "نعم، احذف حسابي"
+    },
+    "toasts": {
+      "deletedTitle": "تم حذف الحساب",
+      "deletedDescription": "تم حذف حسابك نهائياً.",
+      "errorTitle": "خطأ"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "إمكانية الاكتشاف",
+    "sectionHeading": "كن قابلاً للعثور عليك من قِبل عملاء جدد",
+    "sectionDescription": "يمكن لثيرالينك إدراجك في صفحتنا العامة \"ابحث عن معالج\". أنت من يقرر إن كنت تريد الإدراج. التغييرات تُنشر فوراً.",
+    "listMeLabel": "أدرجني في صفحة \"ابحث عن معالج\" الخاصة بثيرالينك",
+    "liveBadge": "منشور",
+    "allFieldsRequired": "جميع الحقول مطلوبة للنشر. التعديلات تُحفظ وتُعاد نشرها فوراً.",
+    "displayNameLabel": "الاسم المعروض للعامة",
+    "photoLabel": "الصورة",
+    "modalityLabel": "المنهج العلاجي",
+    "modalityPlaceholder": "مثال: تكاملي",
+    "regionLabel": "المنطقة أو المدينة (المملكة المتحدة)",
+    "regionPlaceholder": "مثال: لندن، مانشستر",
+    "bioLabel": "نبذة عامة (جملتان، بحد أقصى 280 حرفاً)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "اللغات المتحدَّث بها",
+    "accreditationBodyLabel": "جهة الاعتماد",
+    "accreditationBodyPlaceholder": "مثال: BACP",
+    "accreditationNumberLabel": "رقم التسجيل",
+    "showAccreditationLabel": "أظهر اعتمادي للعامة",
+    "focusAreasLabel": "ما الذي أساعد فيه",
+    "focusAreasPlaceholder": "أضف مجالك الخاص (مثال: قلق ما بعد الولادة). اضغط Enter",
+    "sessionFormatLabel": "صيغة الجلسة",
+    "acceptingClientsLabel": "أقبل عملاء جدد حالياً",
+    "saving": "جارٍ الحفظ…",
+    "saveChanges": "حفظ التغييرات",
+    "saveAndGoLive": "احفظ وانشر",
+    "deleteProfileButton": "احذف ملفي العام",
+    "deleteProfileHint": "يزيلك من صفحة ابحث عن معالج ويمسح تفاصيل إدراجك العامة. يبقى حسابك سليماً.",
+    "confirmDeleteProfile": "حذف ملفك العام؟\n\nهذا يزيلك من صفحة ابحث عن معالج ويمسح تفاصيل إدراجك العامة (الصورة، النبذة، مجالات التركيز، إلخ). لا يتأثر حسابك أو بياناتك الخاصة. يمكنك إعادة إنشاء إدراجك في أي وقت.",
+    "modalitySuggestions": [
+      "تكاملي",
+      "العلاج المعرفي السلوكي",
+      "التحليل النفسي الديناميكي",
+      "محوره العميل",
+      "الإنساني",
+      "EMDR",
+      "المخطط الذهني"
+    ],
+    "languageOptions": [
+      "الإنجليزية",
+      "الإسبانية",
+      "الفرنسية",
+      "الألمانية",
+      "الإيطالية",
+      "البرتغالية",
+      "البولندية",
+      "العربية",
+      "الأردية",
+      "الهندية",
+      "الماندرين",
+      "الكانتونية"
+    ],
+    "sessionFormats": {
+      "in_person": "حضورياً",
+      "online": "عبر الإنترنت",
+      "both": "كلاهما"
+    },
+    "toasts": {
+      "updateFailedTitle": "تعذّر تحديث إدراجك",
+      "notChangedTitle": "لم يتغير إدراجك",
+      "notChangedDescription": "يرجى المحاولة مرة أخرى، أو التواصل مع الدعم على info@theralinkapp.me إذا استمرت المشكلة.",
+      "liveTitle": "أنت الآن منشور في صفحة ابحث عن معالج",
+      "liveAddDetails": "أضف تفاصيلك أدناه حتى يرى العملاء ملفاً كاملاً.",
+      "removedTitle": "أُزلت من الصفحة العامة",
+      "removedDescription": "لن تظهر في صفحة ابحث عن معالج.",
+      "uploadFailedTitle": "فشل الرفع",
+      "allFieldsRequiredTitle": "جميع الحقول مطلوبة",
+      "allFieldsRequiredDescription": "يرجى إكمال كل حقل قبل النشر.",
+      "bioTooLongTitle": "النبذة طويلة جداً",
+      "bioTooLongDescription": "يرجى إبقاء نبذتك أقل من 280 حرفاً.",
+      "errorTitle": "خطأ",
+      "savedNotListedTitle": "تم الحفظ، لكن لم يتم الإدراج",
+      "liveClientsDescription": "يمكن للعملاء الآن اكتشافك ومراسلتك.",
+      "profileDeletedTitle": "تم حذف الملف العام",
+      "profileDeletedDescription": "لم تعد مدرجاً في صفحة ابحث عن معالج."
+    }
+  },
+  "notificationSettingsCard": {
+    "title": "الإشعارات",
+    "description": "اختر التحديثات التي تريد تلقيها.",
+    "dailyQuote": {
+      "label": "اقتباس تحفيزي يومي",
+      "description": "تلقَّ اقتباساً تحفيزياً شخصياً كل يوم"
+    },
+    "circleReminders": {
+      "label": "تذكيرات جلسات الدائرة",
+      "description": "احصل على إشعار قبل جلسات دائرة الأقران الخاصة بك"
+    },
+    "weeklySummary": {
+      "label": "ملخص التقدم الأسبوعي",
+      "description": "تلقَّ ملخصاً أسبوعياً لرحلتك نحو العافية"
+    },
+    "milestones": {
+      "label": "إنجازات المحطات المهمة",
+      "description": "احتفل عندما تصل إلى محطات جديدة"
+    },
+    "checkinReminder": {
+      "label": "تذكير التسجيل اليومي",
+      "description": "تنبيه لطيف لإكمال تسجيلك اليومي"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "وقت التذكير المفضل",
+    "description": "متى نذكّرك برفق؟ الاحتكاك يقلل من معدلات التسجيل، لذا نكتفي بتذكير لطيف واحد يومياً.",
+    "sendLabel": "أرسل تذكيري اليومي في…",
+    "placeholder": "اختر وقتاً",
+    "options": {
+      "morning": "الصباح (حوالي الساعة 9 صباحاً)",
+      "lunchtime": "وقت الغداء (حوالي الساعة 1 ظهراً)",
+      "evening": "المساء (حوالي الساعة 7 مساءً)",
+      "off": "متوقف. لا تذكّرني"
+    },
+    "toasts": {
+      "saveFailedTitle": "تعذّر الحفظ"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "مسح سجل التسجيلات",
+    "clearHistoryDescription": "احذف نهائياً جميع تسجيلات مزاجك",
+    "clearButton": "امسح",
+    "retentionNotice": "قد يتم الاحتفاظ ببعض البيانات المتعلقة بالسلامة امتثالاً لسياسات المنصة.",
+    "dialog": {
+      "title": "مسح سجل التسجيلات؟",
+      "description": "سيؤدي هذا إلى حذف جميع تسجيلات مزاجك نهائياً. لا يمكن التراجع عن هذا الإجراء. ستتم إعادة ضبط بيانات اتجاهاتك ورؤاك.",
+      "clearing": "جارٍ المسح...",
+      "confirm": "نعم، امسح السجل"
+    },
+    "toasts": {
+      "clearedTitle": "تم مسح التسجيلات",
+      "clearedDescription": "تم حذف سجل تسجيلاتك.",
+      "errorTitle": "خطأ",
+      "errorDescription": "تعذّر مسح التسجيلات. يرجى المحاولة مرة أخرى."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "التذكيرات",
+    "unsupportedDescription": "هذا الجهاز أو المتصفح لا يدعم الإشعارات. لا يزال بإمكانك استخدام ثيرالينك بشكل طبيعي — لا شيء يعتمد على التذكيرات.",
+    "supportedDescription": "تذكيرات لطيفة على هذا الجهاز. أنت تختار الوقت، ويمكنك إيقاف كل شيء بمفتاح واحد.",
+    "master": {
+      "label": "الإشعارات",
+      "blockedDescription": "محظورة من متصفحك. اسمح بالإشعارات لثيرالينك في إعدادات متصفحك لتفعيلها.",
+      "enabledDescription": "فعّل التذكيرات لهذا الجهاز."
+    },
+    "dailyReminder": {
+      "label": "تذكير التسجيل اليومي",
+      "description": "يُرسل فقط إذا لم تكن قد سجّلت بعد."
+    },
+    "reminderTime": {
+      "label": "وقت التذكير",
+      "description": "يُرسل بتوقيتك المحلي."
+    },
+    "weeklyProgress": {
+      "label": "التقدم الأسبوعي",
+      "description": "نظرة صباح الأحد على كيف سار أسبوعك."
+    },
+    "focusReminders": {
+      "label": "تذكيرات التركيز",
+      "description": "عندما يصل تركيزك الذي اخترته إلى نهاية إطاره الزمني."
+    },
+    "toasts": {
+      "notEnabledTitle": "الإشعارات غير مفعّلة",
+      "blockedDescription": "متصفحك يحظر الإشعارات لثيرالينك. يمكنك السماح بها في إعدادات متصفحك.",
+      "genericFailDescription": "تعذّر علينا تفعيل الإشعارات الآن.",
+      "onTitle": "الإشعارات مفعّلة",
+      "onDescription": "سنرسل فقط ما تختاره أدناه.",
+      "offTitle": "الإشعارات متوقفة"
+    }
+  },
+  "securityHealthCard": {
+    "title": "سلامة الأمان",
+    "descriptionAllClear": "كل شيء يبدو جيداً. سنخبرك إذا احتاج أي شيء إلى انتباه.",
+    "descriptionIssues": "بعض الأمور يمكنك إصلاحها بضغطة واحدة للحفاظ على أمان حسابك.",
+    "checking": "جارٍ التحقق من حسابك…",
+    "allClear": "كل شيء سليم",
+    "checks": {
+      "emailNotVerified": {
+        "title": "البريد الإلكتروني غير موثّق",
+        "detail": "وثّق بريدك الإلكتروني لاستعادة حسابك إذا فقدت الوصول إليه يوماً."
+      },
+      "resendLink": "إعادة إرسال الرابط",
+      "sending": "جارٍ الإرسال…",
+      "twoStepOff": {
+        "title": "التحقق بخطوتين متوقف",
+        "detail": "أضف رمزاً من تطبيق مصادقة إلى كل تسجيل دخول."
+      },
+      "turnOn": "تفعيل",
+      "staleSignIn": {
+        "title": "مرّ وقت طويل منذ تسجيل دخولك",
+        "detail": "مرّ أكثر من 30 يوماً. سجّل الدخول مرة أخرى لتجديد جلستك."
+      },
+      "reauthenticate": "أعد المصادقة",
+      "changePassword": {
+        "title": "حدّث كلمة مرورك",
+        "detail": "عادة جيدة كل بضعة أشهر. اختر كلمة مرور طويلة وفريدة."
+      },
+      "change": "تغيير"
+    },
+    "toasts": {
+      "verificationSentTitle": "تم إرسال التوثيق",
+      "verificationSentDescription": "تحقق من {{email}} للحصول على الرابط.",
+      "resendFailedTitle": "تعذّرت إعادة الإرسال"
+    }
+  },
+  "tourReplayCard": {
+    "title": "جولة المنتج",
+    "therapistDescription": "جولة في لوحتك: العملاء، الطلبات، الجلسات، الملاحظات، الواجبات، وكيفية أن تصبح مكتشَفاً.",
+    "clientDescription": "جولة في ثيرالينك: التسجيلات، Thera، أدواتك، المسارات الموجهة، والتقدم.",
+    "cta": "أعد الجولة مرة أخرى"
+  },
+  "twoStepVerificationCard": {
+    "title": "التحقق بخطوتين",
+    "description": "أضف رمزاً إضافياً من تطبيق مصادقة عند كل تسجيل دخول. يُنصح به بشدة لحسابات المعالجين.",
+    "checking": "جارٍ التحقق…",
+    "enabledLabel": "مفعّل",
+    "turnOff": "إيقاف",
+    "notEnabledLabel": "غير مفعّل",
+    "setUp": "إعداد",
+    "confirmDisable": "إيقاف التحقق بخطوتين؟ هذا يقلل من أمان حسابك.",
+    "qrAlt": "رمز QR للتحقق بخطوتين",
+    "manualCodeLabel": "أو أدخل هذا الرمز يدوياً:",
+    "codeLabel": "رمز مكوّن من 6 أرقام",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "تحقق وفعّل",
+    "dialog": {
+      "title": "إعداد التحقق بخطوتين",
+      "description": "امسح رمز QR باستخدام تطبيق مصادقة (1Password، Authy، Google Authenticator)، ثم أدخل الرمز المكوّن من 6 أرقام الذي يظهر."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "مفعّل بالفعل",
+      "alreadyEnabledDescription": "التحقق بخطوتين مفعّل بالفعل لهذا الحساب.",
+      "enrollFailedTitle": "تعذّر بدء التسجيل",
+      "enabledTitle": "تم تفعيل التحقق بخطوتين",
+      "enabledDescription": "سيُطلب منك رمز عند تسجيل الدخول القادم.",
+      "verificationFailedTitle": "فشل التحقق",
+      "disableFailedTitle": "تعذّر الإيقاف",
+      "disabledTitle": "تم إيقاف التحقق بخطوتين"
+    }
   }
 }

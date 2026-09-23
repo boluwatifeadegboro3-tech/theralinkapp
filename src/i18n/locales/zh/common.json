@@ -261,6 +261,409 @@
     "dueDate": "Due {{date}}",
     "statusCompleted": "Completed",
     "statusInProgress": "In Progress",
-    "statusPending": "Pending"
+    "statusPending": "Pending",
+    "invitationPending": "邀请待处理",
+    "invitationPendingDesc": "您与 {{name}} 建立连接的请求正等待对方接受。一旦对方接受，您就可以在此处发送消息和预约疗程。",
+    "myTherapists": "我的治疗师",
+    "disconnect": "断开连接",
+    "disconnecting": "正在断开连接…",
+    "disconnectConfirmTitle": "与 {{name}} 断开连接？",
+    "disconnectConfirmDesc": "您将不再与该治疗师共享签到、任务或消息。您可以之后通过邀请重新连接，此操作不会删除您的账户或数据。",
+    "keepConnection": "保留连接",
+    "couldNotDisconnect": "无法断开连接",
+    "disconnected": "已断开连接",
+    "disconnectedDesc": "您已不再与该治疗师连接。",
+    "yourPendingRequests": "您待处理的请求",
+    "awaitingTherapist": "等待治疗师回应",
+    "cancelling": "正在取消…",
+    "requestCancelled": "请求已取消",
+    "couldNotCancelRequest": "无法取消请求。",
+    "availability": "可预约时间",
+    "start": "开始",
+    "markComplete": "标记为完成",
+    "useAvailabilityTab": "使用“可预约时间”标签页申请疗程。",
+    "selectSlotDesc": "在下方选择一个可用时段，向 {{name}} 申请疗程。",
+    "noAvailability": "尚未设置可预约时间，请让您的治疗师更新其日程安排。",
+    "request": "申请",
+    "requestSession": "申请疗程",
+    "proposedTime": "建议时间：",
+    "addNotePlaceholder": "为您的治疗师添加留言（可选）…",
+    "sendRequest": "发送申请",
+    "completeAssignment": "完成任务",
+    "completionNotePlaceholder": "分享您的反思或留言（可选）…",
+    "requestConfirmSoon": "您的治疗师会尽快确认。",
+    "assignmentCompleted": "任务已完成！",
+    "couldNotCompleteAssignment": "无法完成任务。",
+    "couldNotSubmitRequest": "无法提交申请。",
+    "genericError": "出错了"
+  },
+  "footer": {
+    "brandTagline": "疗程之间的支持",
+    "colClients": "面向客户",
+    "colTherapists": "面向治疗师",
+    "colLegal": "法律信息",
+    "linkHowItWorks": "使用方式",
+    "linkPrivacy": "隐私",
+    "linkGetStarted": "开始使用",
+    "linkTherapistPage": "治疗师页面",
+    "linkEarlyAccess": "抢先体验",
+    "linkPrivacyPolicy": "隐私政策",
+    "linkTerms": "使用条款",
+    "linkGdpr": "GDPR 声明",
+    "builtFor": "为治疗师及其客户打造 · 英国",
+    "badgeGdpr": "GDPR",
+    "badgeUk": "英国"
+  },
+  "contactPage": {
+    "title": "联系我们",
+    "subtitle": "有问题或想进一步了解？欢迎联系我们的团队。",
+    "sendEmail": "给我们发邮件",
+    "backToHome": "返回首页"
+  },
+  "unsubscribePage": {
+    "title": "取消订阅 Theralink 邮件",
+    "subtitle": "管理您的邮件偏好设置",
+    "noToken": "未提供取消订阅令牌。",
+    "invalidToken": "令牌无效。",
+    "invalidOrExpired": "链接无效或已过期。",
+    "couldNotValidate": "无法验证链接。",
+    "somethingWentWrong": "出现了一些问题。",
+    "validatingLink": "正在验证链接…",
+    "confirmPrompt": "点击下方按钮确认您不再希望接收这些邮件。",
+    "confirmButton": "确认取消订阅",
+    "processing": "正在处理…",
+    "successMessage": "您已取消订阅，我们不会再发邮件给您。",
+    "alreadyMessage": "您已经取消订阅了。"
+  },
+  "appGuidePage": {
+    "title": "探索 Theralink",
+    "subtitle": "所有能为您提供支持的功能",
+    "everythingAvailable": "所有可供您使用的功能",
+    "notSureWhereToStart": "不确定从哪里开始？",
+    "goByHowYouFeel": "根据您此刻的感受来选择。",
+    "tailoredForGoals": "为您的目标量身定制",
+    "tipsTitle": "旅程小贴士",
+    "tips": {
+      "consistency": "<strong>坚持胜于强度</strong>。每天 2 分钟的签到比每月一次一小时更有价值。",
+      "startSmall": "<strong>从小处开始</strong>。选择一个课程或一项技能，好好尝试后再探索其他内容。",
+      "beHonest": "<strong>如实记录</strong>。您的签到内容是私密的，数据越真实，您获得的洞察就越有价值。",
+      "askForHelp": "<strong>寻求帮助</strong>。随时使用紧急平静工具，没有所谓“够糟糕才能用”的门槛。"
+    },
+    "tags": {
+      "core": "核心功能",
+      "ai": "AI",
+      "tools": "工具",
+      "community": "社区",
+      "crisis": "危机",
+      "reflect": "反思",
+      "insights": "洞察",
+      "professional": "专业支持",
+      "programme": "课程"
+    },
+    "features": {
+      "dailyCheckIn": {
+        "title": "每日签到",
+        "description": "不到一分钟即可记录您的心情和压力，长期追踪您的情绪模式。"
+      },
+      "talkToThera": {
+        "title": "与 Thera 交谈",
+        "description": "您的 AI 伙伴全天候提供情绪支持、反思引导。"
+      },
+      "skillLibrary": {
+        "title": "技能库",
+        "description": "循证的扎根、呼吸和认知重构练习，随时可用。"
+      },
+      "guidedTracks": {
+        "title": "引导课程",
+        "description": "关于焦虑、职业倦怠、韧性等主题的分步治疗模块。"
+      },
+      "peerCircles": {
+        "title": "同伴圈子",
+        "description": "加入小型的、有人管理的支持小组，与经历相似的人同行。"
+      },
+      "emergencyCalm": {
+        "title": "紧急平静",
+        "description": "在感到不堪重负的时刻，即刻获得扎根工具和危机资源。"
+      },
+      "journal": {
+        "title": "日记",
+        "description": "自由、私密地书写。引导式提示帮助您处理和反思。"
+      },
+      "myProgress": {
+        "title": "我的进展",
+        "description": "可视化您的情绪旅程——连续记录、心情趋势和里程碑。"
+      },
+      "reflections": {
+        "title": "反思",
+        "description": "回顾您过往的反思，发现思维中反复出现的主题。"
+      },
+      "findTherapist": {
+        "title": "寻找治疗师",
+        "description": "与经过验证的治疗师建立连接，获得专业、持续的支持。"
+      },
+      "stabilitySprint": {
+        "title": "稳定冲刺计划",
+        "description": "为期 7 天的专注计划，重建稳定性和健康的日常习惯。"
+      },
+      "getHelp": {
+        "title": "获取帮助",
+        "description": "全球范围内可用的危机资源、求助热线和紧急联系方式。"
+      },
+      "breathingExercises": {
+        "title": "呼吸练习",
+        "description": "引导式呼吸模式，帮助减轻焦虑并调节神经系统。"
+      },
+      "moodInsights": {
+        "title": "心情洞察",
+        "description": "基于您的签到模式和情绪数据生成的 AI 洞察。"
+      }
+    },
+    "goals": {
+      "manageAnxiety": "应对焦虑诱因，建立扎根技能，并逐步拓展您的舒适圈。",
+      "reduceStress": "学会及早识别压力信号，建立可持续的恢复习惯。",
+      "improveMood": "追踪情绪模式，建立积极习惯，培养每日的幸福时刻。",
+      "buildResilience": "通过循证技巧，增强从挫折中恢复的能力。",
+      "betterSleep": "建立平静的日常习惯，处理夜里让您难以入睡的想法。",
+      "handleBurnout": "识别职业倦怠的模式，保护自己的精力，重建有意义的投入感。",
+      "processEmotions": "学会与困难的感受共处、为其命名，并更从容地度过它们。",
+      "connectWithOthers": "在一个脆弱即是力量的安全社区中找到归属感。"
+    }
+  },
+  "becomeTherapistPage": {
+    "signIn": "登录",
+    "dashboard": "仪表板",
+    "heroBadge": "加入我们经过认证的治疗师网络",
+    "heroTitle": "以你自己的方式，帮助他人疗愈。",
+    "heroSubtitle": "加入 Theralink 的专业网络，通过循证工具、AI 辅助的疗程准备以及实时情绪洞察，在疗程之间为客户提供支持。",
+    "joinedByTherapists": "已有来自 30 多个国家的治疗师加入",
+    "applicationUnderReview": "申请审核中",
+    "reviewingCredentials": "我们正在审核您的资质，通常会在几分钟内、最长不超过 24 小时内通过邮件回复您。",
+    "keepEyeOnInbox": "请留意您的收件箱，一旦做出决定，我们会立即通知您。",
+    "continueAsUser": "以普通用户身份继续使用 Theralink",
+    "applicationApproved": "申请已通过",
+    "welcomeToNetwork": "欢迎加入我们的网络！🎉",
+    "consoleReady": "您的治疗师控制台已准备就绪。开始邀请客户、准备疗程并追踪进展吧。",
+    "openConsole": "打开治疗师控制台",
+    "applicationNotApproved": "申请未通过",
+    "thankYouForApplying": "感谢您申请加入 Theralink。",
+    "notApprovedExplanation": "在审核您的申请后，我们目前暂时无法批准。这可能是由于信息缺失、验证要求未满足，或不符合我们目前的资格标准。",
+    "feedback": "反馈意见",
+    "updateAndReapply": "更新申请并重新提交",
+    "reapplyFromStart": "从头开始重新申请",
+    "reapplyDesc": "您的新申请将从零开始。",
+    "errorTitle": "出错了",
+    "couldNotStartNewApplication": "无法开始新的申请。",
+    "believeErrorContact": "如果您认为此决定有误，请<link>联系 Theralink 团队</link>。",
+    "contactTheralinkTeam": "联系 Theralink 团队",
+    "startApplication": "开始申请",
+    "freeToApply": "免费申请 · 无需承诺",
+    "whyJoinTitle": "为什么加入 Theralink？",
+    "benefits": {
+      "reachClients": {
+        "title": "触达更多客户",
+        "description": "与正在积极寻求心理健康支持的人们建立联系。"
+      },
+      "flexiblePractice": {
+        "title": "灵活执业",
+        "description": "按自己的日程安排工作，可选择远程疗程。"
+      },
+      "competitiveRates": {
+        "title": "有竞争力的收费",
+        "description": "自行设定收费标准，保留全部收入。"
+      },
+      "verifiedPlatform": {
+        "title": "经过验证的平台",
+        "description": "加入一个经过完整资质验证的可信社区。"
+      }
+    },
+    "howItWorksTitle": "使用方式",
+    "steps": {
+      "apply": {
+        "title": "申请",
+        "description": "提交您的资质证明和专业背景"
+      },
+      "review": {
+        "title": "审核",
+        "description": "我们的团队审核您的申请（通常在几分钟内，最长不超过 24 小时）"
+      },
+      "verify": {
+        "title": "验证",
+        "description": "完成一次简短的资质验证通话"
+      },
+      "start": {
+        "title": "开始",
+        "description": "访问您的控制台并开始与客户建立联系"
+      }
+    },
+    "requirementsTitle": "要求条件",
+    "requirements": [
+      "持证心理健康专业人士（治疗师、咨询师、心理学家）",
+      "拥有经认可机构颁发的有效资质证明",
+      "至少 2 年临床经验",
+      "承诺遵守职业道德规范并保障客户安全",
+      "能够提供远程疗程"
+    ],
+    "readyToMakeDifference": "准备好带来改变了吗？",
+    "joinNetworkDesc": "加入我们经过验证的治疗师网络，帮助人们走上情绪健康的旅程。",
+    "applyNow": "立即申请"
+  },
+  "lensToggle": {
+    "ariaLabel": "按您当前关注的内容筛选",
+    "focused": "已聚焦",
+    "all": "全部"
+  },
+  "privacyNote": {
+    "short": "仅对您可见。",
+    "full": "Theralink 内容仅对您本人可见。"
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "最近",
+      "headingEmphasis": "在想什么？",
+      "subtitle": "选择至少一项此刻真实感受到的内容。这将影响您的每日关注重点，您可以随时更改。",
+      "customPlaceholder": "添加您自己的内容…",
+      "addButton": "添加"
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "message": "抱歉！页面未找到",
+    "returnHome": "返回首页"
+  },
+  "notificationsPage": {
+    "pageTitle": "通知 · Theralink",
+    "pageDescription": "所有需要您关注的内容，一目了然。",
+    "back": "返回",
+    "markAllRead": "全部标记为已读",
+    "heading": "通知",
+    "subheading": "只有真实的事件，我们绝不会因您“不活跃”而打扰您。",
+    "catchingUp": "正在为您加载最新内容…",
+    "allCaughtUp": "您已查看全部内容。",
+    "willLetYouKnow": "一旦有需要您关注的事情，我们会立即通知您。",
+    "today": "今天",
+    "thisWeek": "本周",
+    "earlier": "更早",
+    "dismiss": "关闭",
+    "notificationSettings": "通知设置"
+  },
+  "oauthCallback": {
+    "completing": "正在完成连接…",
+    "unknownProvider": "未知的集成服务提供商。",
+    "providerError": "服务提供商错误：{{error}}",
+    "missingCode": "缺少授权代码或状态参数，请重试。",
+    "connectFailed": "无法连接该集成，请重试或发邮件至 info@theralinkapp.me。",
+    "connected": "已连接",
+    "connectedDescription": "连接成功。",
+    "connecting": "正在连接…",
+    "connectionFailed": "连接失败"
+  },
+  "unsubscribe": {
+    "processingTitle": "正在处理...",
+    "processingBody": "请稍候。",
+    "successTitle": "您已取消订阅",
+    "successBody": "您将不再收到 Theralink 的提醒邮件。欢迎您随时回来。",
+    "goToTheralink": "前往 Theralink",
+    "errorTitle": "链接无效",
+    "errorBody": "该取消订阅链接无效或已过期。如需帮助，请联系 info@theralinkapp.me。"
+  },
+  "feelingPathways": {
+    "heading": "我现在感觉……",
+    "subheading": "不确定从哪里开始？选择最符合您当下感受的选项。",
+    "thenExplore": "接下来可以尝试：{{action}}",
+    "anxious": {
+      "feeling": "焦虑或担忧",
+      "primaryAction": "5-4-3-2-1 扎根练习",
+      "secondaryAction": "焦虑重置课程"
+    },
+    "overwhelmed": {
+      "feeling": "不堪重负或有压力",
+      "primaryAction": "呼吸练习",
+      "secondaryAction": "职业倦怠恢复课程"
+    },
+    "sad": {
+      "feeling": "悲伤或低落",
+      "primaryAction": "与 Thera 聊聊",
+      "secondaryAction": "心情与抑郁课程"
+    },
+    "lonely": {
+      "feeling": "孤独或与人疏离",
+      "primaryAction": "加入同伴圈子",
+      "secondaryAction": "连接课程"
+    },
+    "stuck": {
+      "feeling": "陷入困境或过度思虑",
+      "primaryAction": "思维重置",
+      "secondaryAction": "认知技能"
+    },
+    "crisis": {
+      "feeling": "正处于危机中",
+      "primaryAction": "紧急平静工具",
+      "secondaryAction": "获取帮助资源"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "邀请链接或代码",
+    "helper": "您的治疗师可以在自己的 Theralink 账户中分享邀请链接或短代码。",
+    "skipForNow": "暂时跳过",
+    "placeholder": "粘贴链接或输入 8 位代码",
+    "connect": "连接",
+    "connected": "已连接",
+    "connectedTo": "您现在已与 {{name}} 建立连接。",
+    "defaultTherapistName": "您的治疗师",
+    "tryAgain": "重试",
+    "reasons": {
+      "expired": "该邀请已过期，请让您的治疗师发送一个新邀请。",
+      "email_mismatch": "该邀请是发给另一个邮箱地址的，请让您的治疗师重新发送到此邮箱。",
+      "accepted": "该邀请已被使用。如果您尚未建立连接，请申请一个新邀请。",
+      "declined": "该邀请已被拒绝，请让您的治疗师发送一个新邀请。",
+      "cancelled": "该邀请已被撤回，请让您的治疗师发送一个新邀请。",
+      "revoked": "该邀请已被撤回，请让您的治疗师发送一个新邀请。",
+      "inviter_not_verified_therapist": "该治疗师的资质仍在审核中，其账户获批后您即可建立连接。",
+      "unauthenticated": "请重新登录后再添加代码。",
+      "empty": "请先输入代码或链接。"
+    },
+    "fallbackError": "该代码不匹配。请检查后重试，或让您的治疗师重新发送。您也可以之后在设置中添加。"
+  },
+  "lifeExperiencesSheet": {
+    "title": "您正在经历的事情",
+    "pickAnything": "选择任何符合您真实感受的内容，您可以随时更改。",
+    "selectedCount": "已选择 {{count}} 项",
+    "clearAll": "全部清除",
+    "cancel": "取消",
+    "saving": "正在保存…",
+    "save": "保存",
+    "saveErrorTitle": "保存失败",
+    "savedTitle": "已保存",
+    "savedDescription": "正在根据您正在经历的事情刷新今日关注重点。"
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "将 Theralink 添加到主屏幕",
+    "title": "将 Theralink 添加到主屏幕",
+    "iosHintBefore": "点击",
+    "iosHintAfter": "然后选择“添加到主屏幕”以获得完整体验。",
+    "tagline": "更快捷的访问，就像使用真正的应用一样。",
+    "addToHomeScreen": "添加到主屏幕",
+    "dismiss": "关闭",
+    "tapToAdd": "点击此处将 Theralink 添加到主屏幕，获得最佳体验。",
+    "iosSteps": "点击\"分享\"，然后选择\"添加到主屏幕\"。"
+  },
+  "errorUi": {
+    "fallback": {
+      "goToDashboard": "前往仪表板",
+      "goToHome": "前往首页",
+      "title": "出现了一些问题",
+      "body": "抱歉，出现了意外情况。请重新加载此页面或返回首页。",
+      "tryAgain": "重试"
+    },
+    "pageBoundary": {
+      "body": "此部分内容无法加载。",
+      "retry": "重试"
+    },
+    "offlineIndicator": {
+      "offline": "您当前处于离线状态，部分功能可能受限。",
+      "pendingSync_one": "{{count}} 条签到记录等待同步",
+      "pendingSync_other": "{{count}} 条签到记录等待同步",
+      "syncNow": "立即同步"
+    }
   }
 }

@@ -50,5 +50,78 @@
   "disclaimer": {
     "title": "重要提示",
     "text": "这些评估仅用于筛查目的，不构成医学诊断。请咨询医疗保健专业人员以获得正确评估。"
+  },
+  "history": {
+    "cardTitle": "评估历史",
+    "countLabel": "{{count}} 次{{name}}评估",
+    "noneYet": "还没有{{name}}评估记录",
+    "takeFirst": "进行您的第一次评估",
+    "scoreLabel": "得分：{{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "在过去两周中，以下情况出现的时间比例是……",
+    "introDass21": "在过去一周中，请评估每项描述与您的符合程度：",
+    "introCore10": "在过去一周中，以下描述对您来说有多真实？",
+    "introDefault": "在过去两周中，您有多经常受到以下困扰：",
+    "importantQuestion": "重要问题",
+    "selfHarmNotice": "如果您有自我伤害的想法，请务必寻求支持。您可以拨打或发短信至 988（美国）联系危机咨询员，或联系当地紧急服务。",
+    "point_one": "{{count}} 分",
+    "point_other": "{{count}} 分",
+    "submitting": "正在提交...",
+    "completeAssessment": "完成评估",
+    "saveErrorTitle": "无法保存您的答案",
+    "saveErrorDescription": "保存此次评估时出现问题，请重试。"
+  },
+  "trend": {
+    "trendTitle": "{{name}}趋势",
+    "needMoreData": "完成至少 2 次评估以查看您的趋势",
+    "notEnoughData": "数据不足，无法显示趋势",
+    "scoresOverTime": "您的{{name}}得分变化趋势",
+    "pointsChange": "{{arrow}} {{amount}} 分",
+    "scoreTooltip": "得分：{{score}} / {{max}}",
+    "zoneMinimal": "轻微",
+    "zoneMild": "轻度",
+    "zoneModerate": "中度",
+    "zoneModSevere": "中重度",
+    "zoneSevere": "重度",
+    "zoneLow": "偏低",
+    "zoneGood": "良好"
+  },
+  "assessmentsPage": {
+    "historyTitle": "评估历史",
+    "assessmentMetaTitle": "{{name}}评估",
+    "metaDescription": "使用经过验证的临床筛查工具追踪您的心理健康状况",
+    "intro": "循证筛查工具。结果完全保密，仅与您连接的治疗师共享。",
+    "lastScore": "最近得分：",
+    "viewAllHistory": "查看全部历史",
+    "viewAllHistoryDesc": "回顾过往评估，追踪您的进展变化",
+    "viewHistory": "查看历史",
+    "takesAbout": "本次评估大约需要 {{minutes}} 分钟。",
+    "questionsCount": "{{count}} 道题目",
+    "scoredRange": "每题评分 0–{{max}}，满分 {{maxScore}}。",
+    "higherScoresBetter": "得分越高代表健康状态越好。",
+    "threeSubscales": "包含三个子量表：抑郁、焦虑和压力。",
+    "core10Range": "平均分 ≤1.0 属于健康范围。",
+    "privacyNote": "您的答案完全保密，仅您本人及与您连接的治疗师可见。",
+    "previousResult": "上次结果",
+    "cancel": "取消",
+    "badges": {
+      "depression": "抑郁",
+      "anxiety": "焦虑",
+      "wellbeing": "幸福感",
+      "dass21": "抑郁 · 焦虑 · 压力",
+      "core10": "心理困扰",
+      "ors": "疗程结果",
+      "srs": "治疗联盟"
+    },
+    "descriptions": {
+      "phq9": "患者健康问卷-9（PHQ-9）。抑郁症筛查的黄金标准",
+      "gad7": "广泛性焦虑障碍量表-7（GAD-7）。经过验证的焦虑严重程度测量工具",
+      "who5": "世界卫生组织幸福感指数（WHO-5）。衡量积极心理幸福感",
+      "dass21": "DASS-21。三个经过验证的子量表整合于一次综合评估",
+      "core10": "CORE-10。与 BACP 标准一致、在英国治疗中广泛使用的心理困扰测量工具",
+      "ors": "ORS。用于每次疗程开始时的简短 4 项结果测量",
+      "srs": "SRS。用于每次疗程结束时的简短 4 项联盟测量"
+    }
   }
 }

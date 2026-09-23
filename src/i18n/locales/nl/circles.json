@@ -65,5 +65,86 @@
     "thursday": "Donderdag",
     "friday": "Vrijdag",
     "saturday": "Zaterdag"
+  },
+  "circlesPage": {
+    "title": "Peer-cirkels",
+    "subtitle": "Gemodereerde groepssessies. Geen privéberichten. Veilige grenzen.",
+    "pagePurpose": "Ontdek ervaringen die op de jouwe lijken, in kleine, gemodereerde peer-groepen.",
+    "explainer": "Cirkels zijn live, door een moderator geleide groepssessies. Een getrainde moderator start en begeleidt elke bijeenkomst. Je ziet de deelnamelink zodra je lid bent.",
+    "riskFlagNotice": "Toegang tot cirkels is tijdelijk beperkt. Bezoek de <link>pagina Hulp krijgen</link>.",
+    "couldNotLoadCircles": "We konden de cirkels nu niet laden. Mogelijk haperde je verbinding of de onze.",
+    "tryAgain": "Probeer opnieuw",
+    "allSessionsFull": "Alle sessies vol",
+    "allCirclesFullNotice": "Alle cirkels voor dit onderwerp zitten momenteel vol. Meld je aan voor de wachtlijst om een melding te krijgen zodra er een plek vrijkomt of een nieuwe cirkel wordt gestart.",
+    "anotherCircle": "een andere cirkel",
+    "premiumGate": {
+      "title": "Peer-cirkels zijn een Premium-functie",
+      "description": "Maak contact met anderen op een vergelijkbaar pad, in gemodereerde, veilige groepssessies.",
+      "features": [
+        "11 ondersteuningsgroepen per onderwerp",
+        "Wekelijkse live sessies",
+        "Professionele moderatie",
+        "Gestructureerde agenda's"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Cirkels konden niet worden geladen",
+      "couldNotLoadDesc": "Trek omlaag om te vernieuwen of probeer het later opnieuw.",
+      "errorTitle": "Fout",
+      "somethingWentWrong": "Er is iets misgegaan.",
+      "onWaitlistTitle": "Je staat op de wachtlijst",
+      "onWaitlistDesc": "We laten het je weten zodra er een plek vrijkomt of een nieuwe sessie wordt gepland.",
+      "alreadyInCircleTitle": "Al in een cirkel",
+      "alreadyInCircleDesc": "Je bent lid van {{circle}}. Verlaat deze eerst om een andere te kunnen joinen.",
+      "oneCircleAtATime": "Je kunt maar in één cirkel tegelijk actief zijn. Verlaat eerst je huidige cirkel.",
+      "alreadyMemberTitle": "Al lid",
+      "alreadyMemberDesc": "Je bent al een actief lid van deze cirkel.",
+      "joinedCircleTitle": "Cirkel gejoined",
+      "joinedCircleDesc": "Welkom bij de cirkel! Bekijk het schema voor aankomende sessies.",
+      "leftCircleTitle": "Cirkel verlaten",
+      "leftCircleDesc": "Je hebt de cirkel verlaten.",
+      "welcomeToCircleTitle": "Welkom bij de cirkel!",
+      "welcomeToCircleDesc": "Je bent nu een actief lid. Bekijk het schema voor aankomende sessies.",
+      "inviteDeclinedTitle": "Uitnodiging geweigerd",
+      "inviteDeclinedDesc": "Je bent van de wachtlijst verwijderd.",
+      "reportSubmittedTitle": "Melding verzonden",
+      "reportSubmittedDesc": "Bedankt dat je helpt onze community veilig te houden."
+    }
+  },
+  "communityRulesCard": {
+    "title": "Community-regels",
+    "rules": [
+      "Geen instructies voor zelfbeschadiging of grafische beschrijvingen.",
+      "Geen diagnoses of medisch advies.",
+      "Wees respectvol: geen intimidatie, bedreigingen, haat of dwang.",
+      "Geen werving, spam of ronselen buiten het platform om.",
+      "Houd je aan de sessieagenda's en tijdslimieten.",
+      "Respecteer privacy. Deel geen persoonlijke gegevens."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Sessieagenda: {{title}}",
+    "objective": "Doel",
+    "sessionSteps": "Sessiestappen",
+    "guidedExercise": "Begeleide oefening"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "Er is een plek vrijgekomen!",
+    "spotAvailableFor": "Er is een plek beschikbaar voor je bij {{circleTitle}}.",
+    "defaultCircleName": "Een cirkel",
+    "acceptJoin": "Accepteren & deelnemen",
+    "decline": "Weigeren",
+    "expired": "Verlopen",
+    "remainingHoursMinutes": "{{hours}}u {{minutes}}m resterend",
+    "remainingMinutes": "{{minutes}}m resterend"
+  },
+  "myCirclesSection": {
+    "heading": "Mijn cirkel",
+    "activeMember": "Actief lid",
+    "scheduleTBC": "Schema nog te bepalen",
+    "dayPlural": "{{day}}'en",
+    "joinSession": "Deelnemen aan sessie",
+    "noLinkYet": "Nog geen link",
+    "leave": "Verlaten"
   }
 }

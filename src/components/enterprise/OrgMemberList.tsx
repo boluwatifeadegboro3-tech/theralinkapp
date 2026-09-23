@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import { Users, Crown, MoreVertical, UserMinus, Shield } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -41,6 +42,7 @@ interface OrgMemberListProps {
 }
 
 export function OrgMemberList({ members, isAdmin, organizationId, onRefresh }: OrgMemberListProps) {
+  const { t } = useTranslation('enterprise');
   const { toast } = useToast();
   const [confirmRemove, setConfirmRemove] = useState<Member | null>(null);
   const [loading, setLoading] = useState(false);
@@ -74,15 +76,15 @@ export function OrgMemberList({ members, isAdmin, organizationId, onRefresh }: O
       }
 
       toast({
-        title: 'Member removed',
-        description: 'The member has been removed from the organization.',
+        title: t('orgMemberList.memberRemovedTitle'),
+        description: t('orgMemberList.memberRemovedDesc'),
       });
 
       onRefresh();
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Failed to remove member.',
+        title: t('orgMemberList.errorTitle'),
+        description: error.message || t('orgMemberList.removeFailedDesc'),
         variant: 'destructive',
       });
     } finally {
@@ -95,7 +97,7 @@ export function OrgMemberList({ members, isAdmin, organizationId, onRefresh }: O
     setLoading(true);
     try {
       const newRole = member.role === 'admin' ? 'member' : 'admin';
-      
+
       const { error } = await supabase
         .from('organization_members')
         .update({ role: newRole })
@@ -104,15 +106,15 @@ export function OrgMemberList({ members, isAdmin, organizationId, onRefresh }: O
       if (error) throw error;
 
       toast({
-        title: 'Role updated',
-        description: `Member is now ${newRole === 'admin' ? 'an admin' : 'a regular member'}.`,
+        title: t('orgMemberList.roleUpdatedTitle'),
+        description: t('orgMemberList.roleUpdatedDesc', { role: newRole === 'admin' ? t('orgMemberList.roleAdmin') : t('orgMemberList.roleMember') }),
       });
 
       onRefresh();
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Failed to update role.',
+        title: t('orgMemberList.errorTitle'),
+        description: error.message || t('orgMemberList.updateRoleFailedDesc'),
         variant: 'destructive',
       });
     } finally {
@@ -126,10 +128,10 @@ export function OrgMemberList({ members, isAdmin, organizationId, onRefresh }: O
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Users className="h-5 w-5" />
-            Organization Members
+            {t('orgMemberList.title')}
           </CardTitle>
           <CardDescription>
-            {members.length} member{members.length !== 1 ? 's' : ''} in your organization
+            {t('orgMemberList.memberCount', { count: members.length })}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -153,12 +155,12 @@ export function OrgMemberList({ members, isAdmin, organizationId, onRefresh }: O
                       {member.role === 'admin' && (
                         <Badge variant="secondary" className="text-xs">
                           <Crown className="h-3 w-3 mr-1" />
-                          Admin
+                          {t('orgMemberList.admin')}
                         </Badge>
                       )}
                     </div>
                     <p className="text-sm text-muted-foreground">
-                      Joined {format(new Date(member.joined_at), 'MMM d, yyyy')}
+                      {t('orgMemberList.joined', { date: format(new Date(member.joined_at), 'MMM d, yyyy') })}
                     </p>
                   </div>
                 </div>
@@ -173,14 +175,14 @@ export function OrgMemberList({ members, isAdmin, organizationId, onRefresh }: O
                     <DropdownMenuContent align="end">
                       <DropdownMenuItem onClick={() => handleToggleAdmin(member)}>
                         <Shield className="h-4 w-4 mr-2" />
-                        {member.role === 'admin' ? 'Remove Admin' : 'Make Admin'}
+                        {member.role === 'admin' ? t('orgMemberList.removeAdmin') : t('orgMemberList.makeAdmin')}
                       </DropdownMenuItem>
-                      <DropdownMenuItem 
+                      <DropdownMenuItem
                         className="text-destructive"
                         onClick={() => setConfirmRemove(member)}
                       >
                         <UserMinus className="h-4 w-4 mr-2" />
-                        Remove from Organization
+                        {t('orgMemberList.removeFromOrg')}
                       </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -190,7 +192,7 @@ export function OrgMemberList({ members, isAdmin, organizationId, onRefresh }: O
 
             {members.length === 0 && (
               <p className="text-center text-muted-foreground py-8">
-                No members yet. Invite team members to get started.
+                {t('orgMemberList.noMembers')}
               </p>
             )}
           </div>
@@ -200,21 +202,25 @@ export function OrgMemberList({ members, isAdmin, organizationId, onRefresh }: O
       <AlertDialog open={!!confirmRemove} onOpenChange={() => setConfirmRemove(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove Member?</AlertDialogTitle>
+            <AlertDialogTitle>{t('orgMemberList.confirmRemoveTitle')}</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to remove{' '}
-              <strong>{confirmRemove?.profile?.nickname || confirmRemove?.profile?.email}</strong>{' '}
-              from the organization? They will lose access to all organization features.
+              <Trans
+                i18nKey="orgMemberList.confirmRemoveBody"
+                t={t}
+                values={{ name: confirmRemove?.profile?.nickname || confirmRemove?.profile?.email }}
+              >
+                Are you sure you want to remove <strong>{confirmRemove?.profile?.nickname || confirmRemove?.profile?.email}</strong> from the organization? They will lose access to all organization features.
+              </Trans>
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel disabled={loading}>Cancel</AlertDialogCancel>
+            <AlertDialogCancel disabled={loading}>{t('orgMemberList.cancel')}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleRemoveMember}
               disabled={loading}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {loading ? 'Removing...' : 'Remove Member'}
+              {loading ? t('orgMemberList.removing') : t('orgMemberList.removeMember')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

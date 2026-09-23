@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
@@ -8,6 +9,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
  */
 export default function Grief() {
   usePageMeta({ title: 'Grief comes in waves. Theralink', description: '' });
+  const { t } = useTranslation('moments');
   const navigate = useNavigate();
 
   return (
@@ -71,34 +73,34 @@ export default function Grief() {
           className="text-[28px] italic font-medium leading-tight"
           style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--forest))' }}
         >
-          Grief comes in waves, not stages
+          {t('grief.heading')}
         </h1>
         <p className="text-[13px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>
-          today might be heavier, or lighter, or strange. all of it is allowed.
+          {t('grief.subtitle')}
         </p>
         <p
           className="text-[14px] mt-5 italic"
           style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--sage))' }}
         >
-          You don't have to do anything here. But if you want, there are three small things waiting.
+          {t('grief.quote')}
         </p>
       </div>
 
       <div className="space-y-3 mt-4">
         {[
           {
-            t: 'Be with a memory',
-            s: "A photo, a smell, a moment they'd have laughed at.",
+            t: t('grief.memoryTitle'),
+            s: t('grief.memoryBody'),
             to: '/journal/new?prompt=A%20memory%20I%20want%20to%20be%20with',
           },
           {
-            t: 'Write something to them',
-            s: 'An unsent letter. Stays private to you.',
+            t: t('grief.letterTitle'),
+            s: t('grief.letterBody'),
             to: '/journal/new?prompt=Unsent%20letter',
           },
           {
-            t: 'Breathe through this wave',
-            s: '90 seconds of slow, witnessed breath.',
+            t: t('grief.breatheTitle'),
+            s: t('grief.breatheBody'),
             to: '/moments/spiralling',
           },
         ].map((c) => (
@@ -129,13 +131,13 @@ export default function Grief() {
           className="w-full px-5 py-3.5 rounded-full text-[14px] font-medium"
           style={{ background: 'hsl(var(--sage))', color: 'hsl(var(--cream))' }}
         >
-          Talk to Thera
+          {t('grief.talkToThera')}
         </button>
         <p
           className="text-center text-[12px] italic mt-4"
           style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--ink-muted))' }}
         >
-          or sit here. the candle is enough.
+          {t('grief.footer')}
         </p>
       </div>
     </MomentChrome>

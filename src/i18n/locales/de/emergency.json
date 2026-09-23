@@ -102,5 +102,123 @@
   "tagExit.describeTrigger": "Or describe what triggered this...",
   "tagExit.continue": "Continue",
   "spiralChat.okayForNow": "I'm okay for now",
-  "spiralChat.shareMind": "Share what's on your mind..."
+  "spiralChat.shareMind": "Share what's on your mind...",
+  "crisisEscalation": {
+    "notAlone": "Sie sind nicht allein",
+    "message": "Was Sie fühlen, zählt. Bitte sprechen Sie mit jemandem, der helfen kann. jetzt sofort.",
+    "viewAllResources": "Alle Krisenressourcen ansehen",
+    "continueWithTools": "Mit Unterstützungswerkzeugen fortfahren",
+    "resources": {
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "Kostenlos, rund um die Uhr, vertraulich",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Krisen-Textline",
+        "description": "SMS-Unterstützung, rund um die Uhr",
+        "display": "SMS mit SHOUT an 85258"
+      },
+      "emergencyServices": {
+        "name": "Notdienste",
+        "description": "Unmittelbare Gefahr",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "Ihre Situation wird analysiert...",
+    "hereIsWhatISee": "Das sehe ich",
+    "talkToThera": "Mit Thera darüber sprechen",
+    "continue": "Weiter",
+    "fallbackAnalysis": "Ich sehe, dass Sie gerade etwas Schwieriges durchmachen. Das könnte jetzt helfen:\n\n1. **Erden Sie sich**. Stellen Sie beide Füße flach auf den Boden, atmen Sie dreimal langsam ein und aus\n2. **Benennen Sie, was Sie fühlen**. Sagen Sie es laut: \"Ich fühle mich...\"\n3. **Eine kleine Handlung**. Trinken Sie Wasser, gehen Sie kurz nach draußen oder schreiben Sie jemandem, dem Sie vertrauen\n\nSie müssen jetzt nicht alles klären."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Später nachfragen?",
+    "description": "Wir können Ihnen in 2 Stunden eine sanfte Erinnerung schicken, um zu sehen, wie es Ihnen geht.",
+    "yesRemindMe": "Ja, erinnert mich",
+    "scheduling": "Wird geplant...",
+    "skip": "Überspringen",
+    "confirmed": "Wir melden uns in 2 Stunden bei Ihnen"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "Das ist eine Abwärtsspirale.",
+    "youAreHere": "Sie sind hier."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Kurze Reflexion",
+    "whatDidYouLearn": "Was haben Sie gelernt?",
+    "almostDone": "Fast fertig",
+    "whatHelpedMost": "Was hat am meisten geholfen?",
+    "learningOptions": {
+      "handle": "Ich kann damit umgehen",
+      "support": "Ich brauche Unterstützung",
+      "rest": "Ich brauche Ruhe",
+      "pass": "Es wird vorübergehen"
+    },
+    "helpfulOptions": {
+      "breathing": "Atmung",
+      "naming": "Es zu benennen",
+      "reframing": "Umdenken",
+      "action": "Der Handlungsschritt",
+      "thera": "Mit Thera sprechen"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Einatmen",
+    "hold": "Halten",
+    "breatheOut": "Ausatmen"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Phase {{current}}/{{total}}",
+    "ready": "Bereit",
+    "next": "Weiter →",
+    "continue": "Weiter"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Spiralunterbrechung"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Langsam einatmen...",
+      "hold": "Halten...",
+      "breatheOut": "Langsam ausatmen...",
+      "safeHere": "Sie sind sicher. Sie sind hier."
+    },
+    "grounding": {
+      "see": "Schauen Sie sich um. Benennen Sie 5 Dinge, die Sie sehen können.",
+      "touch": "Berühren Sie etwas in Ihrer Nähe. Nehmen Sie 4 Texturen wahr.",
+      "listen": "Hören Sie hin. Nehmen Sie 3 Geräusche um sich herum wahr.",
+      "smell": "Nehmen Sie 2 Dinge wahr, die Sie riechen können.",
+      "taste": "Nehmen Sie 1 Ding wahr, das Sie schmecken können.",
+      "groundedPresent": "Sie sind geerdet. Sie sind im Hier und Jetzt."
+    },
+    "bodyScan": {
+      "feet": "Spüren Sie Ihre Füße auf dem Boden.",
+      "legs": "Entspannen Sie Ihre Beine. Lassen Sie sie schwer werden.",
+      "belly": "Lockern Sie Ihren Bauch. Lösen Sie die Anspannung.",
+      "shoulders": "Lassen Sie Ihre Schultern sinken.",
+      "jaw": "Entspannen Sie Ihren Kiefer.",
+      "forehead": "Entspannen Sie Ihre Stirn.",
+      "settling": "Ihr Körper kommt zur Ruhe."
+    },
+    "exitCalmingExercise": "Beruhigungsübung verlassen",
+    "safeHereTitle": "Sie sind hier sicher",
+    "chooseWhatFeelsRight": "Wählen Sie, was sich jetzt für Sie richtig anfühlt.",
+    "startBreathingAria": "Atem-Reset starten: 60 Sekunden geführte Atmung",
+    "breathingResetTitle": "Atem-Reset",
+    "breathingResetDesc": "60 Sekunden geführte Atmung",
+    "startGroundingAria": "5-4-3-2-1-Erdung starten: Sinneswahrnehmungsübung",
+    "groundingTitle": "5-4-3-2-1-Erdung",
+    "groundingDesc": "Sinneswahrnehmungsübung",
+    "startBodyScanAria": "Kurzen Körper-Scan starten: Anspannung in 45 Sekunden lösen",
+    "bodyScanTitle": "Kurzer Körper-Scan",
+    "bodyScanDesc": "Anspannung in 45 Sekunden lösen",
+    "wantToTalkInstead": "Möchten Sie lieber darüber sprechen?",
+    "youDidIt": "Sie haben es geschafft",
+    "takeAMoment": "Nehmen Sie sich einen Moment. Sie sind hier. Es ist alles gut.",
+    "tryAnotherExercise": "Eine andere Übung ausprobieren",
+    "feelingBetter": "Mir geht es besser",
+    "stillStrugglingTalk": "Fällt es Ihnen noch schwer? Sprechen Sie darüber"
+  }
 }

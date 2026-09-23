@@ -63,5 +63,344 @@
     "healing-relationships": "Hàn gắn các mối quan hệ",
     "beating-burnout": "Đánh bại kiệt sức",
     "stopping-overthinking": "Dừng suy nghĩ quá mức"
+  },
+  "libraryPage": {
+    "pageTitle": "Thư viện · Theralink",
+    "pageDescription": "Bài đọc theo yêu cầu và các chương trình dài hơn. Không áp lực khóa học. Chạm vào điều giúp ích ngay lúc này.",
+    "heading": "Thư viện",
+    "backAriaLabel": "Quay lại",
+    "description": "Một nơi để quay lại, không phải giáo trình. Không có gì ở đây cần phải hoàn thành. Chạm vào điều giúp ích ngay lúc này.",
+    "programsTitle": "Chương trình",
+    "programsDescription": "Các hành trình dài hơn về lo âu, tâm trạng thấp, điều hòa cảm xúc và nhiều hơn nữa. Đọc theo bất kỳ thứ tự nào. Không có chuỗi ngày liên tiếp để mất.",
+    "footer": "Bạn được phép bỏ qua hôm nay."
+  },
+  "bookmarkButton": {
+    "removedToast": "Đã xóa khỏi mục yêu thích",
+    "addedToast": "Đã thêm vào mục yêu thích",
+    "errorTitle": "Lỗi",
+    "errorDescription": "Đã xảy ra sự cố. Vui lòng thử lại.",
+    "saved": "Đã lưu",
+    "ariaRemove": "Xóa khỏi mục yêu thích",
+    "ariaAdd": "Thêm vào mục yêu thích"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "Tìm một tư thế thoải mái. Để vai bạn thả lỏng xuống.",
+      "t15": "Bắt đầu chú ý đến hơi thở của bạn. Không cần thay đổi nó.",
+      "t30": "Với mỗi lần thở ra, hãy buông bỏ thêm một chút.",
+      "t45": "Bạn đang làm rất tốt. Chỉ cần ở đây thôi.",
+      "t60": "Đã đi được nửa chặng đường. Hãy để ý cơ thể bạn cảm thấy thế nào bây giờ.",
+      "t75": "Hãy để mọi suy nghĩ trôi qua như những đám mây.",
+      "t90": "Đưa sự chú ý của bạn trở lại khoảnh khắc này.",
+      "t105": "Sắp xong rồi. Bạn đã kiên trì với nó."
+    },
+    "practiceComplete": "Đã hoàn thành bài luyện tập",
+    "stayedPresent": "Bạn đã hiện diện trong {{minutes}} phút. Điều đó cần sự kiên cường.",
+    "breatheIn": "Hít vào...",
+    "hold": "Giữ hơi...",
+    "breatheOut": "Thở ra...",
+    "noPressure": "Không áp lực. Đóng lại bất cứ lúc nào."
+  },
+  "lessonCard": {
+    "audioIssueTitle": "Sự cố phát âm thanh",
+    "srLessonNumber": "Bài {{number}}: ",
+    "ttsLessonIntro": "Bài {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " Bài tập: {{name}}. ",
+    "ttsPurposePrefix": "Mục đích: {{purpose}}. ",
+    "ariaLoadingAudio": "Đang tải âm thanh",
+    "ariaPauseAudio": "Tạm dừng âm thanh",
+    "ariaPlayAudio": "Phát âm thanh cho bài học này",
+    "exerciseLabel": "Bài tập",
+    "purposeLabel": "Mục đích: {{purpose}}",
+    "instructionsLabel": "Hướng dẫn"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "Buổi sáng",
+      "midday": "Giữa trưa",
+      "evening": "Buổi tối",
+      "anytime": "Bất cứ lúc nào"
+    },
+    "audioIssueTitle": "Sự cố phát âm thanh",
+    "lessonFallbackTitle": "Bài {{number}}",
+    "lessonProgress": "Bài {{current}}/{{total}}",
+    "goToLesson": "Đến bài {{number}}",
+    "previous": "Trước",
+    "next": "Tiếp theo",
+    "takeYourTime": "Hãy dành thời gian cho mỗi bài học.",
+    "whyThisHappens": "Vì sao điều này xảy ra",
+    "whatToDo": "Nên làm gì",
+    "suggestedTime": "Thời gian gợi ý: {{time}}",
+    "estimatedDuration": "~5 phút",
+    "todaysAction": "Hành động hôm nay",
+    "lowEnergyPrefix": "Nếu hôm nay cảm thấy nặng nề, điều này vẫn có giá trị:",
+    "buildingPattern": "Mỗi lần bạn luyện tập điều này, bạn đang xây dựng một khuôn mẫu mà tâm trí bạn có thể tin cậy.",
+    "enoughForNow": "Như vậy là đủ cho lúc này.",
+    "pause": "Tạm dừng",
+    "listen": "Nghe",
+    "ttsWhyThisHappens": "Vì sao điều này xảy ra.",
+    "ttsWhatToDo": "Nên làm gì.",
+    "ttsLowEnergyPrefix": "Nếu hôm nay cảm thấy nặng nề, điều này vẫn có giá trị: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "Điều này có giúp ích hôm nay không?",
+    "subtitle": "Phản hồi trung thực của bạn giúp chúng tôi hỗ trợ bạn tốt hơn.",
+    "yes": "Có",
+    "somewhat": "Phần nào",
+    "no": "Không",
+    "skip": "Bỏ qua lúc này"
+  },
+  "moduleView": {
+    "backToTrack": "Quay lại {{trackName}}",
+    "trackLessonProgress": "{{trackName}} · Bài {{current}}/{{total}}",
+    "practiceWithGuidance": "Luyện tập có hướng dẫn (2 phút)",
+    "completed": "Đã hoàn thành",
+    "markAsComplete": "Đánh dấu đã hoàn thành"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "Hành trình này giúp ích cho điều gì",
+      "midpoint": "Đã đi được nửa chặng đường. Hãy nhớ vì sao bạn bắt đầu",
+      "completion": "Bạn đã làm được. Đây là điều bạn đã hướng tới"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "Khi điều này khó khăn trước đây, đây là điều đã giúp ích"
+  },
+  "timeAnchorBadge": {
+    "morning": "Mốc buổi sáng",
+    "midday": "Tái lập giữa trưa",
+    "evening": "Thư giãn buổi tối",
+    "anytime": "Bất cứ lúc nào"
+  },
+  "trackCompletionScreen": {
+    "title": "Bạn đã hoàn thành hành trình này",
+    "showingUpCounts": "Có mặt đã là điều đáng quý. Bạn đã làm được.",
+    "whatNext": "Tiếp theo là gì?",
+    "repeatLater": "Lặp lại hành trình này sau",
+    "repeatLaterDesc": "Quay lại khi bạn cần",
+    "startNext": "Bắt đầu: {{trackName}}",
+    "recommendedNextStep": "Bước tiếp theo được gợi ý",
+    "joinCircle": "Tham gia {{circleName}}",
+    "circleLabel": "Vòng kết nối {{label}}",
+    "circleTime": "{{day}} lúc {{time}}",
+    "spotsAvailable_one": "Còn {{count}} chỗ trống",
+    "spotsAvailable_other": "Còn {{count}} chỗ trống",
+    "joinWaitlist": "Tham gia danh sách chờ",
+    "joinRelatedCircle": "Tham gia một vòng kết nối đồng hành liên quan",
+    "connectWithOthers": "Kết nối với người khác (không bắt buộc)",
+    "returnToDashboard": "Quay lại bảng điều khiển",
+    "days": {
+      "sunday": "Chủ nhật",
+      "monday": "Thứ Hai",
+      "tuesday": "Thứ Ba",
+      "wednesday": "Thứ Tư",
+      "thursday": "Thứ Năm",
+      "friday": "Thứ Sáu",
+      "saturday": "Thứ Bảy"
+    }
+  },
+  "trackFinder": {
+    "heading": "Hãy cho chúng tôi biết bạn đang trải qua điều gì ngay lúc này",
+    "placeholder": "Ví dụ: Tôi cứ thức dậy với cảm giác sợ hãi công việc",
+    "emptyText": "Chưa có kết quả phù hợp với những từ đó. Hãy thử gọi tên cảm xúc, như lo âu, đau buồn hoặc kiệt sức.",
+    "openLabel": "Mở hành trình này"
+  },
+  "trackIntro": {
+    "helpsWith": "Hành trình này giúp ích cho điều gì",
+    "forLabel": "Dành cho:",
+    "disclaimer": "Đây là nội dung tự trợ giúp, không phải trị liệu hay chăm sóc y tế. Nội dung này không chẩn đoán hay điều trị bệnh lý. Nếu bạn cần hỗ trợ chuyên môn, vui lòng tìm đến một nhà cung cấp dịch vụ có trình độ.",
+    "defaultOutcome": "Hành trình này giúp bạn hiểu điều gì đang xảy ra và thực hiện những bước nhỏ để ứng phó tốt hơn trong cuộc sống hàng ngày.",
+    "whoItsFor": {
+      "anxiety": "Bất kỳ ai thường xuyên lo lắng hoặc có suy nghĩ lo âu",
+      "depression": "Bất kỳ ai đang trải qua tâm trạng thấp hoặc cảm thấy mất kết nối",
+      "stress": "Bất kỳ ai cảm thấy choáng ngợp hoặc kiệt sức",
+      "transition": "Bất kỳ ai đang trải qua những thay đổi lớn trong cuộc sống hoặc sự bất định",
+      "relationships": "Bất kỳ ai đang xây dựng các mối quan hệ lành mạnh hơn với người khác",
+      "grief": "Bất kỳ ai đang xử lý mất mát hoặc những kết thúc quan trọng",
+      "selfWorth": "Bất kỳ ai đang xây dựng mối quan hệ với chính bản thân mình",
+      "sleep": "Bất kỳ ai đang gặp khó khăn về giấc ngủ hoặc nghỉ ngơi",
+      "addiction": "Bất kỳ ai đang nỗ lực giành lại quyền kiểm soát đối với các khuôn mẫu gây nghiện hoặc cưỡng chế",
+      "default": "Bất kỳ ai đang tìm kiếm sự hỗ trợ nhẹ nhàng, thiết thực"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{completed}}/{{total}} học phần"
+  },
+  "trackToolsSection": {
+    "title": "Công cụ hành trình",
+    "availableCount": "({{count}} công cụ khả dụng)",
+    "backToTools": "← Quay lại công cụ",
+    "intro": "Các công cụ chuyên biệt để hỗ trợ hành trình của bạn qua chặng đường này.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "Thang Tiếp xúc Dần",
+          "description": "Từng bước đối mặt với nỗi sợ hãi với tiến trình được theo dõi"
+        },
+        "thoughtChallenger": {
+          "name": "Thách thức Suy nghĩ",
+          "description": "Xem xét và nhìn nhận lại những suy nghĩ lo âu bằng CBT"
+        },
+        "worryTime": {
+          "name": "Lên lịch Thời gian Lo âu",
+          "description": "Giới hạn nỗi lo lắng trong một khung giờ nhất định để nó không chiếm hết ngày của bạn"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "Chẩn đoán Kiệt sức",
+          "description": "Đo mức độ kiệt sức của bạn qua 3 khía cạnh lâm sàng"
+        },
+        "energyAudit": {
+          "name": "Kiểm kê Năng lượng",
+          "description": "Xác định điều gì làm cạn kiệt và điều gì phục hồi năng lượng của bạn mỗi ngày"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "Nhật ký Kích hoạt Hành vi",
+          "description": "Lên lịch các hoạt động mang lại niềm vui và cảm giác làm chủ"
+        },
+        "thoughtChallenger": {
+          "name": "Thách thức Suy nghĩ",
+          "description": "Thách thức những suy nghĩ tự động tiêu cực bằng bằng chứng"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "Cây Lo âu",
+          "description": "Xác định xem một nỗi lo có thể hành động được hay cần buông bỏ"
+        },
+        "ruminationTimer": {
+          "name": "Đồng hồ Suy nghĩ Lặp lại",
+          "description": "Giới hạn suy nghĩ lặp lại trong khung 10 phút, sau đó chuyển hướng"
+        },
+        "thoughtChallenger": {
+          "name": "Thách thức Suy nghĩ",
+          "description": "Phá vỡ vòng lặp bằng cách xem xét bằng chứng cho suy nghĩ của bạn"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "Thách thức Suy nghĩ",
+          "description": "Nhìn nhận lại những suy nghĩ thảm họa hóa hoặc vô ích do căng thẳng gây ra"
+        },
+        "worryTime": {
+          "name": "Lên lịch Thời gian Lo âu",
+          "description": "Giới hạn suy nghĩ căng thẳng trong một khung giờ được chỉ định"
+        },
+        "energyAudit": {
+          "name": "Kiểm kê Năng lượng",
+          "description": "Xác định điều gì đang làm cạn kiệt năng lượng của bạn và khôi phục sự cân bằng"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "Mẫu Giao tiếp",
+          "description": "Kịch bản có sẵn cho những cuộc trò chuyện khó khăn"
+        },
+        "boundaryBuilder": {
+          "name": "Xây dựng Ranh giới",
+          "description": "Xác định, luyện tập và theo dõi ranh giới cá nhân của bạn"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "Chuyển hóa Nhà phê bình Nội tâm",
+          "description": "Chuyển hóa sự tự phê phán gay gắt thành ngôn ngữ tự trắc ẩn"
+        },
+        "thoughtChallenger": {
+          "name": "Thách thức Suy nghĩ",
+          "description": "Thách thức những niềm tin mà nhà phê bình nội tâm dùng để chống lại bạn"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "Kỹ năng TIPP",
+          "description": "Kỹ thuật sinh lý học DBT. Giảm nhanh những cảm xúc quá tải"
+        },
+        "thoughtChallenger": {
+          "name": "Thách thức Suy nghĩ",
+          "description": "Xem xét những suy nghĩ đang gây ra sự mất điều hòa cảm xúc"
+        },
+        "ruminationTimer": {
+          "name": "Đồng hồ Suy nghĩ Lặp lại",
+          "description": "Giới hạn những suy nghĩ cảm xúc lặp đi lặp lại trong một khung thời gian"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "Theo dõi Sự tự tin Xã hội",
+          "description": "Đặt và theo dõi những thử thách tiếp xúc xã hội nhỏ để xây dựng sự tự tin"
+        },
+        "innerCriticTranslator": {
+          "name": "Chuyển hóa Nhà phê bình Nội tâm",
+          "description": "Giải quyết giọng nói tự phê phán khiến các tình huống xã hội khó khăn hơn"
+        },
+        "communicationTemplates": {
+          "name": "Mẫu Giao tiếp",
+          "description": "Kịch bản để bắt đầu và duy trì cuộc trò chuyện"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "Lên lịch Khối Tập trung",
+          "description": "Các khối thời gian kiểu Pomodoro với nhật ký xao nhãng để bảo vệ công việc sâu"
+        },
+        "ruminationTimer": {
+          "name": "Đồng hồ Suy nghĩ Lặp lại",
+          "description": "Ngăn những vòng lặp suy nghĩ làm gián đoạn sự tập trung của bạn"
+        },
+        "worryTime": {
+          "name": "Lên lịch Thời gian Lo âu",
+          "description": "Tạm gác những nỗi lo xâm nhập để chúng không làm gián đoạn sự tập trung"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "Bảng đánh giá Sẵn sàng Thay đổi",
+          "description": "Xác định giai đoạn thay đổi của bạn và những gì bạn cần để tiến về phía trước"
+        },
+        "worryTree": {
+          "name": "Cây Lo âu",
+          "description": "Tách biệt sự bất định có thể hành động được khỏi những điều nằm ngoài tầm kiểm soát của bạn"
+        },
+        "thoughtChallenger": {
+          "name": "Thách thức Suy nghĩ",
+          "description": "Thách thức suy nghĩ thảm họa hóa về ý nghĩa của sự thay đổi"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "Đồng hồ Lướt qua Cơn thèm",
+          "description": "Kỹ thuật có hướng dẫn 15 phút để vượt qua cơn thèm mà không hành động theo nó"
+        },
+        "behavioralActivation": {
+          "name": "Nhật ký Kích hoạt Hành vi",
+          "description": "Thay thế hành vi do cơn thèm thúc đẩy bằng các hoạt động tích cực"
+        },
+        "thoughtChallenger": {
+          "name": "Thách thức Suy nghĩ",
+          "description": "Thách thức những suy nghĩ biện minh xuất hiện trước một lần tái phạm"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "Chương trình tự trợ giúp có cấu trúc với các học phần do chuyên gia thiết kế.",
+    "riskFlagNotice": "Quyền truy cập vào các hành trình tạm thời bị giới hạn. Vui lòng truy cập trang Nhận trợ giúp.",
+    "saveProgressError": "Không thể lưu tiến trình của bạn. Vui lòng thử lại.",
+    "saveFeedbackError": "Không thể lưu phản hồi của bạn, nhưng tiến trình của bạn vẫn được ghi lại.",
+    "premiumGate": {
+      "title": "Hành trình có hướng dẫn là tính năng Premium",
+      "description": "Mở khóa tất cả hành trình tự trợ giúp có hướng dẫn với các học phần có cấu trúc để giúp bạn xây dựng những kỹ năng lâu dài.",
+      "features": [
+        "6+ hành trình học tập có cấu trúc",
+        "Học phần do chuyên gia thiết kế",
+        "Theo dõi tiến trình & cột mốc",
+        "Nhịp độ cá nhân hóa"
+      ]
+    }
   }
 }

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { subDays } from 'date-fns';
 import { format } from '@/lib/dateFormat';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -66,6 +67,7 @@ function trendArrow(delta: number | null) {
 }
 
 export function ClientOverviewInsights({ clientId }: Props) {
+  const { t } = useTranslation('therapist');
   const [range, setRange] = useState<RangeKey>(30);
   const [checkIns, setCheckIns] = useState<CheckIn[]>([]);
   const [loading, setLoading] = useState(true);
@@ -139,7 +141,7 @@ export function ClientOverviewInsights({ clientId }: Props) {
       <CardHeader className="pb-2 pt-4 px-4 flex-row items-center justify-between space-y-0">
         <CardTitle className="text-sm flex items-center gap-2">
           <Activity className="h-4 w-4 text-primary" />
-          Client Overview
+          {t('clientOverviewInsights.title')}
         </CardTitle>
         <div className="flex gap-1">
           {([7, 30, 90] as RangeKey[]).map(r => (
@@ -161,14 +163,14 @@ export function ClientOverviewInsights({ clientId }: Props) {
         {loading ? (
           <div className="h-24 rounded-md bg-muted/40 animate-pulse" />
         ) : data.count === 0 ? (
-          <p className="text-sm text-muted-foreground">No check-in data in the last {range} days.</p>
+          <p className="text-sm text-muted-foreground">{t('clientOverviewInsights.noData', { range })}</p>
         ) : (
           <>
             {/* Sparklines */}
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-lg border bg-card p-3">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[11px] text-muted-foreground uppercase tracking-wide">Mood avg</span>
+                  <span className="text-[11px] text-muted-foreground uppercase tracking-wide">{t('clientOverviewInsights.moodAvg')}</span>
                   <div className="flex items-center gap-1 text-xs font-medium">
                     {data.moodAvg?.toFixed(1) ?? '—'}
                     {trendArrow(data.moodDelta)}
@@ -176,12 +178,14 @@ export function ClientOverviewInsights({ clientId }: Props) {
                 </div>
                 <Sparkline values={data.moods} color="hsl(var(--primary))" />
                 <p className="text-[10px] text-muted-foreground mt-1">
-                  {data.moodDelta != null ? `${data.moodDelta > 0 ? '+' : ''}${data.moodDelta} vs prior period` : 'No prior data'}
+                  {data.moodDelta != null
+                    ? t('clientOverviewInsights.vsPrior', { delta: `${data.moodDelta > 0 ? '+' : ''}${data.moodDelta}` })
+                    : t('clientOverviewInsights.noPriorData')}
                 </p>
               </div>
               <div className="rounded-lg border bg-card p-3">
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[11px] text-muted-foreground uppercase tracking-wide">Stress avg</span>
+                  <span className="text-[11px] text-muted-foreground uppercase tracking-wide">{t('clientOverviewInsights.stressAvg')}</span>
                   <div className="flex items-center gap-1 text-xs font-medium">
                     {data.stressAvg?.toFixed(1) ?? '—'}
                     {/* For stress, up = worse, so flip the arrow colour intent visually */}
@@ -190,7 +194,9 @@ export function ClientOverviewInsights({ clientId }: Props) {
                 </div>
                 <Sparkline values={data.stress} color="hsl(var(--destructive))" />
                 <p className="text-[10px] text-muted-foreground mt-1">
-                  {data.stressDelta != null ? `${data.stressDelta > 0 ? '+' : ''}${data.stressDelta} vs prior period` : 'No prior data'}
+                  {data.stressDelta != null
+                    ? t('clientOverviewInsights.vsPrior', { delta: `${data.stressDelta > 0 ? '+' : ''}${data.stressDelta}` })
+                    : t('clientOverviewInsights.noPriorData')}
                 </p>
               </div>
             </div>
@@ -198,7 +204,7 @@ export function ClientOverviewInsights({ clientId }: Props) {
             {/* Themes */}
             {data.themes.length > 0 && (
               <div>
-                <p className="text-[11px] text-muted-foreground uppercase tracking-wide mb-1.5">Top themes</p>
+                <p className="text-[11px] text-muted-foreground uppercase tracking-wide mb-1.5">{t('clientOverviewInsights.topThemes')}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {data.themes.map(([tag, n]) => (
                     <span
@@ -216,9 +222,9 @@ export function ClientOverviewInsights({ clientId }: Props) {
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-3">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-destructive mb-1">
-                  <AlertTriangle className="h-3.5 w-3.5" /> Risk signals
+                  <AlertTriangle className="h-3.5 w-3.5" /> {t('clientOverviewInsights.riskSignals')}
                 </div>
-                <p className="text-[11px] text-muted-foreground">{data.riskCount} mentions</p>
+                <p className="text-[11px] text-muted-foreground">{t('clientOverviewInsights.mentions', { count: data.riskCount })}</p>
                 {data.riskThemes.length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-1.5">
                     {data.riskThemes.map(([t]) => (
@@ -231,9 +237,9 @@ export function ClientOverviewInsights({ clientId }: Props) {
               </div>
               <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-3">
                 <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-700 mb-1">
-                  <Shield className="h-3.5 w-3.5" /> Protective factors
+                  <Shield className="h-3.5 w-3.5" /> {t('clientOverviewInsights.protectiveFactors')}
                 </div>
-                <p className="text-[11px] text-muted-foreground">{data.protectiveCount} mentions</p>
+                <p className="text-[11px] text-muted-foreground">{t('clientOverviewInsights.mentions', { count: data.protectiveCount })}</p>
                 {data.protectiveThemes.length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-1.5">
                     {data.protectiveThemes.map(([t]) => (
@@ -247,7 +253,7 @@ export function ClientOverviewInsights({ clientId }: Props) {
             </div>
 
             <p className="text-[10px] text-muted-foreground">
-              Based on {data.count} shared check-in{data.count === 1 ? '' : 's'} in the last {range} days.
+              {t('clientOverviewInsights.basedOn', { count: data.count, plural: data.count === 1 ? '' : 's', range })}
             </p>
           </>
         )}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
@@ -11,6 +12,7 @@ const SOFT = 'rgba(238,243,248,0.62)';
 /** 03 · I'm feeling anxious — steel blue, three-step guided inquiry, one step at a time. */
 export default function Anxious() {
   usePageMeta({ title: 'Feeling anxious. Theralink', description: '' });
+  const { t } = useTranslation('moments');
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [step, setStep] = useState(0);
@@ -61,33 +63,33 @@ export default function Anxious() {
       {!done ? (
         <div className="pt-4">
           <h1 className="text-[26px] leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
-            Anxiety is trying to protect you. <em>Let's slow it down.</em>
+            {t('anxious.headingPlain')} <em>{t('anxious.headingEmphasis')}</em>
           </h1>
           <p className="text-[13.5px] mt-2" style={{ color: SOFT }}>
-            One step at a time. You don't have to calm it all at once.
+            {t('anxious.subtitle')}
           </p>
           <p
             className="text-[14px] italic mt-5 mb-7"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(238,243,248,0.82)' }}
           >
-            “The feeling is real. What's driving it might be smaller than it seems right now.”
+            “{t('anxious.quote')}”
           </p>
 
           <p className="text-[11px] uppercase mb-3" style={{ color: SOFT, letterSpacing: '2px' }}>
-            step {step + 1} of 3
+            {t('anxious.stepLabel', { step: step + 1 })}
           </p>
 
           {step === 0 && (
             <div>
               <p className="text-[15px]" style={{ color: CREAM }}>
-                Name what you're anxious about. One sentence. Just the thing.
+                {t('anxious.step0Prompt')}
               </p>
               <textarea
                 autoFocus
                 value={what}
                 onChange={(e) => setWhat(e.target.value)}
                 rows={3}
-                placeholder="I'm anxious about…"
+                placeholder={t('anxious.step0Placeholder')}
                 className="mt-3 w-full rounded-2xl p-3.5 text-[14px] bg-transparent outline-none resize-none"
                 style={{ border: '1px solid rgba(223,235,245,0.2)', color: CREAM }}
               />
@@ -98,7 +100,7 @@ export default function Anxious() {
                 className="mt-4 w-full rounded-full py-3 text-[13.5px] disabled:opacity-40"
                 style={pill}
               >
-                Next
+                {t('anxious.next')}
               </button>
             </div>
           )}
@@ -106,10 +108,10 @@ export default function Anxious() {
           {step === 1 && (
             <div>
               <p className="text-[15px]" style={{ color: CREAM }}>
-                Is it happening right now, or is it a worry about what might happen?
+                {t('anxious.step1Prompt')}
               </p>
               <div className="mt-4 flex flex-col gap-2.5">
-                {([['now', "It's happening right now"], ['later', "It's a worry about what might happen"]] as const).map(
+                {([['now', t('anxious.optionNow')], ['later', t('anxious.optionLater')]] as const).map(
                   ([id, label]) => (
                     <button
                       key={id}
@@ -129,9 +131,7 @@ export default function Anxious() {
           {step === 2 && (
             <div className="text-center">
               <p className="text-[15px] mb-6" style={{ color: CREAM }}>
-                {timing === 'later'
-                  ? "Then it isn't here yet. Take four slow breaths, then come back to it."
-                  : "Then let's meet it with a slower body. Four slow breaths."}
+                {timing === 'later' ? t('anxious.step2PromptLater') : t('anxious.step2PromptNow')}
               </p>
               <div
                 key={breathPhase}
@@ -149,7 +149,7 @@ export default function Anxious() {
                 }}
               >
                 <span className="text-[13px] italic" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-                  {breathPhase === 'inhale' ? 'breathe in' : 'breathe out'}
+                  {breathPhase === 'inhale' ? t('anxious.breatheIn') : t('anxious.breatheOut')}
                 </span>
               </div>
               <style>{`
@@ -157,27 +157,27 @@ export default function Anxious() {
                 @keyframes theralink-breathe-out { from { transform: scale(1.12); } to { transform: scale(.82); } }
               `}</style>
               <p className="text-[12px] mt-6" style={{ color: SOFT, letterSpacing: '1px' }}>
-                breath {Math.min(completedBreaths + 1, 4)} of 4
+                {t('anxious.breathCount', { current: Math.min(completedBreaths + 1, 4), total: 4 })}
               </p>
               <button type="button" onClick={() => setDone(true)} className="mt-4 text-[12.5px] underline" style={{ color: SOFT }}>
-                that's enough
+                {t('anxious.thatsEnough')}
               </button>
             </div>
           )}
 
           <div className="flex items-center justify-center gap-3 mt-8">
             <button type="button" onClick={() => navigate('/moments/ground')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
-              Try grounding
+              {t('anxious.tryGrounding')}
             </button>
             <button type="button" onClick={() => navigate('/thera?from=moment_anxious')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
-              Talk to Thera
+              {t('anxious.talkToThera')}
             </button>
           </div>
         </div>
       ) : (
         <div className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
           <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
-            You slowed it down a notch.
+            {t('anxious.done')}
           </p>
           <MomentReflection
             momentId="anxious"

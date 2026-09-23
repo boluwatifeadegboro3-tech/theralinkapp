@@ -13,6 +13,7 @@ import {
 import { ChatWindow } from './ChatWindow';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { MessageCircle } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface ChatDrawerProps {
   open: boolean;
@@ -29,6 +30,7 @@ export function ChatDrawer({
   otherPartyName,
   viewerRole = 'client',
 }: ChatDrawerProps) {
+  const { t } = useTranslation('communication');
   const isMobile = useIsMobile();
 
   if (isMobile) {
@@ -38,7 +40,7 @@ export function ChatDrawer({
           <DrawerHeader className="border-b">
             <DrawerTitle className="flex items-center gap-2">
               <MessageCircle className="h-5 w-5" />
-              Chat with {otherPartyName}
+              {t('chatDrawer.chatWith', { name: otherPartyName })}
             </DrawerTitle>
           </DrawerHeader>
           <div className="flex-1 overflow-hidden">
@@ -59,7 +61,7 @@ export function ChatDrawer({
         <SheetHeader className="border-b p-4">
           <SheetTitle className="flex items-center gap-2">
             <MessageCircle className="h-5 w-5" />
-            Chat with {otherPartyName}
+            {t('chatDrawer.chatWith', { name: otherPartyName })}
           </SheetTitle>
         </SheetHeader>
         <div className="flex-1 overflow-hidden">

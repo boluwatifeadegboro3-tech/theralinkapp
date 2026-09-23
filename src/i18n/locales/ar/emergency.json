@@ -102,5 +102,123 @@
   "tagExit.describeTrigger": "Or describe what triggered this...",
   "tagExit.continue": "Continue",
   "spiralChat.okayForNow": "I'm okay for now",
-  "spiralChat.shareMind": "Share what's on your mind..."
+  "spiralChat.shareMind": "Share what's on your mind...",
+  "crisisEscalation": {
+    "notAlone": "أنت لست وحدك",
+    "message": "ما تشعر به مهم. يرجى التحدث مع شخص يمكنه المساعدة. الآن.",
+    "viewAllResources": "عرض جميع موارد الأزمات",
+    "continueWithTools": "المتابعة مع أدوات الدعم",
+    "resources": {
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "مجاني، على مدار الساعة، وسري",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Crisis Text Line",
+        "description": "دعم عبر الرسائل النصية، على مدار الساعة",
+        "display": "أرسل SHOUT إلى 85258"
+      },
+      "emergencyServices": {
+        "name": "خدمات الطوارئ",
+        "description": "خطر مباشر",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "جارٍ تحليل موقفك...",
+    "hereIsWhatISee": "إليك ما أراه",
+    "talkToThera": "تحدث إلى Thera حول هذا",
+    "continue": "متابعة",
+    "fallbackAnalysis": "أرى أنك تمر بشيء صعب. إليك ما قد يساعدك الآن:\n\n1. **تأرض**. ضع قدميك بشكل مسطح على الأرض، وخذ ثلاثة أنفاس بطيئة\n2. **سمِّ ما تشعر به**. قله بصوت عالٍ: \"أشعر بـ...\"\n3. **خطوة صغيرة واحدة**. اشرب الماء، أو اخرج، أو أرسل رسالة لشخص تثق به\n\nليس عليك أن تحل كل شيء الآن."
+  },
+  "followUpScheduler": {
+    "checkInLater": "تسجيل لاحق؟",
+    "description": "يمكننا إرسال تذكير لطيف لك بعد ساعتين لمعرفة كيف تشعر.",
+    "yesRemindMe": "نعم، ذكّرني",
+    "scheduling": "جارٍ الجدولة...",
+    "skip": "تخطي",
+    "confirmed": "سنتواصل معك بعد ساعتين"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "هذه دوامة.",
+    "youAreHere": "أنت هنا."
+  },
+  "reflectionCapture": {
+    "quickReflection": "تأمل سريع",
+    "whatDidYouLearn": "ماذا تعلمت؟",
+    "almostDone": "أوشكت على الانتهاء",
+    "whatHelpedMost": "ما الذي ساعدك أكثر؟",
+    "learningOptions": {
+      "handle": "أستطيع تحمّل هذا",
+      "support": "أحتاج إلى دعم",
+      "rest": "أحتاج إلى راحة",
+      "pass": "سيزول"
+    },
+    "helpfulOptions": {
+      "breathing": "التنفس",
+      "naming": "تسمية ما أشعر به",
+      "reframing": "إعادة الصياغة",
+      "action": "خطوة الفعل",
+      "thera": "التحدث إلى Thera"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "شهيق",
+    "hold": "احبس",
+    "breatheOut": "زفير"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. المرحلة {{current}}/{{total}}",
+    "ready": "جاهز",
+    "next": "التالي ←",
+    "continue": "متابعة"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "كسر الدوامة"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "استنشق ببطء...",
+      "hold": "احبس...",
+      "breatheOut": "ازفر ببطء...",
+      "safeHere": "أنت بأمان. أنت هنا."
+    },
+    "grounding": {
+      "see": "انظر حولك. سمِّ 5 أشياء يمكنك رؤيتها.",
+      "touch": "المس شيئاً قريباً منك. لاحظ 4 ملمسات.",
+      "listen": "استمع. لاحظ 3 أصوات من حولك.",
+      "smell": "لاحظ شيئين يمكنك شمّهما.",
+      "taste": "لاحظ شيئاً واحداً يمكنك تذوّقه.",
+      "groundedPresent": "أنت متأرض. أنت حاضر."
+    },
+    "bodyScan": {
+      "feet": "اشعر بقدميك على الأرض.",
+      "legs": "استرخِ ساقيك. دعهما يثقلان.",
+      "belly": "ألِن بطنك. حرّر التوتر.",
+      "shoulders": "أرخِ كتفيك للأسفل.",
+      "jaw": "أرخِ فكّك.",
+      "forehead": "استرخِ جبهتك.",
+      "settling": "جسدك يهدأ ويستقر."
+    },
+    "exitCalmingExercise": "الخروج من تمرين التهدئة",
+    "safeHereTitle": "أنت بأمان هنا",
+    "chooseWhatFeelsRight": "اختر ما يناسبك الآن.",
+    "startBreathingAria": "ابدأ إعادة ضبط التنفس: 60 ثانية من التنفس المنتظم",
+    "breathingResetTitle": "إعادة ضبط التنفس",
+    "breathingResetDesc": "60 ثانية من التنفس المنتظم",
+    "startGroundingAria": "ابدأ تمرين التأريض 5-4-3-2-1: تمرين وعي حسي",
+    "groundingTitle": "تأريض 5-4-3-2-1",
+    "groundingDesc": "تمرين وعي حسي",
+    "startBodyScanAria": "ابدأ المسح السريع للجسم: حرّر التوتر خلال 45 ثانية",
+    "bodyScanTitle": "مسح سريع للجسم",
+    "bodyScanDesc": "حرّر التوتر خلال 45 ثانية",
+    "wantToTalkInstead": "تريد التحدث بدلاً من ذلك؟",
+    "youDidIt": "لقد فعلتها",
+    "takeAMoment": "خذ لحظة. أنت هنا. أنت بخير.",
+    "tryAnotherExercise": "جرّب تمريناً آخر",
+    "feelingBetter": "أشعر بتحسن",
+    "stillStrugglingTalk": "ما زلت تواجه صعوبة؟ تحدث عن الأمر"
+  }
 }

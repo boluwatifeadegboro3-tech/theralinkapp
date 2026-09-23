@@ -10,7 +10,8 @@
     "congratulations": "Chúc mừng bạn!",
     "youEarned": "Bạn đã đạt được huy hiệu",
     "badge": "huy hiệu",
-    "continue": "Tiếp tục"
+    "continue": "Tiếp tục",
+    "awesome": "Tuyệt vời!"
   },
   "categories": {
     "checkins": "Điểm danh",
@@ -45,5 +46,11 @@
     "first_circle": "Tham gia vòng tròn đồng đẳng đầu tiên của bạn",
     "skill_master": "Luyện tập 10 kỹ năng khác nhau",
     "first_skill": "Luyện tập kỹ năng đầu tiên của bạn"
+  },
+  "list": {
+    "loading": "Đang tải thành tích...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Bạn chưa mở khóa thành tích nào.",
+    "keepGoing": "Hãy tiếp tục để nhận huy hiệu đầu tiên!"
   }
 }

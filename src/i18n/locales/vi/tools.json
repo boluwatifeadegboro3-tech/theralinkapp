@@ -404,5 +404,453 @@
     "back": "Quay lại",
     "next": "Tiếp theo",
     "delete": "Xóa"
+  },
+  "burnoutDiagnostic": {
+    "title": "Chẩn đoán Kiệt sức",
+    "description": "Một đánh giá 2-3 phút để hiểu rủi ro kiệt sức hiện tại của bạn.",
+    "introListLabel": "Đánh giá này xem xét ba khía cạnh kiệt sức:",
+    "dimensions": {
+      "overload": {
+        "label": "Quá tải",
+        "desc": "Yêu cầu quá nhiều, khả năng đáp ứng quá ít"
+      },
+      "underRecovery": {
+        "label": "Thiếu phục hồi",
+        "desc": "Nghỉ ngơi và phục hồi không đủ"
+      },
+      "meaningErosion": {
+        "label": "Mất ý nghĩa",
+        "desc": "Mất kết nối với mục đích"
+      }
+    },
+    "historyMeaningShort": "Ý nghĩa",
+    "startAssessment": "Bắt đầu đánh giá",
+    "historyTitle": "Lịch sử đánh giá",
+    "noPreviousAssessments": "Chưa có đánh giá trước đó.",
+    "resultsTitle": "Kết quả của bạn",
+    "overallRisk": "Rủi ro kiệt sức tổng thể",
+    "recommendedNextSteps": "Các bước tiếp theo được đề xuất",
+    "takeAgain": "Làm lại",
+    "questionProgress": "Câu hỏi {{current}}/{{total}}",
+    "saving": "Đang lưu...",
+    "seeResults": "Xem kết quả",
+    "saveFailed": "Không thể lưu đánh giá",
+    "questions": {
+      "q1": {
+        "text": "Tôi cảm thấy mình có quá nhiều trách nhiệm ngay lúc này."
+      },
+      "q2": {
+        "text": "Tôi gặp khó khăn khi hoàn thành những việc từng cảm thấy dễ dàng."
+      },
+      "q3": {
+        "text": "Tôi cảm thấy choáng ngợp bởi danh sách công việc của mình."
+      },
+      "q4": {
+        "text": "Tôi không có đủ thời gian để nghỉ ngơi hay theo đuổi sở thích."
+      },
+      "q5": {
+        "text": "Ngay cả sau khi ngủ, tôi vẫn cảm thấy mệt mỏi."
+      },
+      "q6": {
+        "text": "Tôi không nhớ lần cuối mình thực sự cảm thấy thư giãn là khi nào."
+      },
+      "q7": {
+        "text": "Công việc của tôi cảm thấy vô nghĩa hoặc vô ích."
+      },
+      "q8": {
+        "text": "Tôi cảm thấy mất kết nối với lý do tôi bắt đầu làm điều mình đang làm."
+      },
+      "q9": {
+        "text": "Tôi làm mọi việc theo quán tính mà không cảm thấy gắn kết."
+      }
+    },
+    "responseOptions": {
+      "notAtAll": "Hoàn toàn không",
+      "rarely": "Hiếm khi",
+      "sometimes": "Đôi khi",
+      "often": "Thường xuyên",
+      "always": "Luôn luôn"
+    },
+    "riskLevels": {
+      "low": "Rủi ro thấp",
+      "moderate": "Rủi ro trung bình",
+      "high": "Rủi ro cao",
+      "critical": "Nghiêm trọng"
+    },
+    "recommendations": {
+      "overload": [
+        "Rà soát các cam kết của bạn và xác định 1-2 việc để giao lại hoặc bỏ bớt",
+        "Đặt ranh giới rõ ràng về giờ làm việc trong tuần này",
+        "Luyện tập nói \"không phải lúc này\" với những yêu cầu mới"
+      ],
+      "underRecovery": [
+        "Lên lịch 2 \"khối phục hồi\" ít nhất 30 phút trong tuần này",
+        "Cải thiện vệ sinh giấc ngủ: giờ đi ngủ cố định, không dùng màn hình 1 giờ trước khi ngủ",
+        "Thêm một hoạt động thú vị không cần mang tính năng suất"
+      ],
+      "meaningErosion": [
+        "Kết nối lại với động lực ban đầu của bạn. Viết nhật ký về lý do bạn bắt đầu",
+        "Tìm một cách nhỏ để thêm sự sáng tạo hoặc tự chủ vào thói quen của bạn",
+        "Lên lịch thời gian với những người tiếp thêm năng lượng cho bạn"
+      ],
+      "highScore": [
+        "Hãy cân nhắc trò chuyện với một chuyên gia sức khỏe tinh thần",
+        "Đây là dấu hiệu cần thay đổi đáng kể. Đừng cố gắng vượt qua một mình"
+      ]
+    }
+  },
+  "tippSkillTool": {
+    "title": "Kỹ năng TIPP. Điều hòa DBT",
+    "description": "TIPP tác động vào sinh lý cơ thể để nhanh chóng giảm những cảm xúc quá tải. Hãy chọn một kỹ thuật.",
+    "techniques": {
+      "temperature": {
+        "label": "Nhiệt độ",
+        "tagline": "Làm dịu nhanh hệ thần kinh của bạn",
+        "steps": [
+          "Đổ đầy nước lạnh vào một cái bát hoặc cầm túi đá.",
+          "Hít một hơi thật sâu và giữ lại (nếu thấy thoải mái).",
+          "Ngâm mặt vào nước lạnh trong 30 giây, HOẶC áp túi đá lên mặt/cổ tay.",
+          "Tập trung vào cảm giác vật lý. Cái lạnh sẽ lấn át cường độ cảm xúc.",
+          "Lặp lại 2-3 lần nếu cần."
+        ]
+      },
+      "intense-exercise": {
+        "label": "Vận động mạnh",
+        "tagline": "Đốt cháy năng lượng cảm xúc",
+        "steps": [
+          "Chọn một động tác mạnh: nhảy dang tay chân, chạy tại chỗ, hít đất, hoặc leo cầu thang nhanh.",
+          "Vận động hết sức trong 20 phút, hoặc ít nhất 5 phút nếu 20 phút không khả thi.",
+          "Tập trung vào hơi thở và cơ thể, không phải cảm xúc.",
+          "Sau đó: chậm lại dần dần, giãn cơ, uống nước.",
+          "Hãy chú ý xem cường độ cảm xúc của bạn đã thay đổi như thế nào."
+        ]
+      },
+      "paced-breathing": {
+        "label": "Hít thở theo nhịp",
+        "tagline": "Kích hoạt hệ thống làm dịu của bạn",
+        "steps": [
+          "Ngồi hoặc nằm ở tư thế thoải mái.",
+          "Từ từ hít vào bằng mũi trong 4 nhịp đếm.",
+          "Giữ hơi trong 1 nhịp đếm.",
+          "Từ từ thở ra bằng miệng trong 6 nhịp đếm.",
+          "Nhịp thở ra phải dài hơn nhịp hít vào. Điều này kích hoạt hệ thần kinh phó giao cảm của bạn.",
+          "Lặp lại trong ít nhất 2 phút."
+        ]
+      },
+      "progressive-muscle": {
+        "label": "Thư giãn cơ tiến triển",
+        "tagline": "Giải phóng căng thẳng tích tụ theo từng nhóm cơ",
+        "steps": [
+          "Bắt đầu từ bàn chân. Căng cứng hết mức trong 10 giây.",
+          "Thả lỏng đột ngột và cảm nhận sự thư giãn. Hít thở.",
+          "Chuyển sang bắp chân, rồi đùi, rồi bụng.",
+          "Tiếp tục: bàn tay → cẳng tay → vai → mặt.",
+          "Kết thúc bằng cách căng cứng toàn bộ cơ thể cùng lúc, sau đó thả lỏng hoàn toàn.",
+          "Nghỉ ngơi trong trạng thái thư giãn từ 1-2 phút."
+        ]
+      }
+    },
+    "preRateTitle": "Trước khi bắt đầu: Đánh giá mức độ căng thẳng của bạn",
+    "helpsMeasure": "Điều này giúp bạn đo xem kỹ thuật {{label}} có hiệu quả với bạn hay không.",
+    "scaleNone": "0. Không có",
+    "scaleUnbearable": "10. Không thể chịu đựng",
+    "begin": "Bắt đầu {{label}}",
+    "pause": "Tạm dừng",
+    "start": "Bắt đầu",
+    "nextStep": "Bước tiếp theo",
+    "doneRate": "Hoàn tất. Đánh giá cảm giác của bạn",
+    "postRateTitle": "Sau đó: Mức độ căng thẳng của bạn hiện tại như thế nào?",
+    "saveFinish": "Lưu & hoàn tất",
+    "saving": "Đang lưu…",
+    "sessionRecorded": "Đã ghi lại buổi luyện tập",
+    "distressDropped": "Mức độ căng thẳng của bạn đã giảm {{points}} điểm. Đó là sự điều hòa thực sự.",
+    "savedGeneric": "Đã lưu. Luyện tập đều đặn xây dựng khả năng điều hòa theo thời gian.",
+    "useAnotherTechnique": "Dùng kỹ thuật khác",
+    "toastSaved": "Đã lưu buổi TIPP",
+    "toastSaveFailed": "Không thể lưu. Hãy thử lại"
+  },
+  "attachmentStylesGuide": {
+    "title": "Kiểu gắn bó",
+    "description": "Cách bạn học kết nối từ thuở nhỏ định hình các khuôn mẫu mối quan hệ của bạn ngày nay. Nhận thức là bước đầu tiên để thay đổi.",
+    "keyTakeawayLabel": "Điểm chính",
+    "keyTakeaway": "Kiểu gắn bó không cố định. Với nhận thức và luyện tập, thường là trong trị liệu, bạn có thể phát triển sự gắn bó \"an toàn có được\" theo thời gian. Hầu hết mọi người thể hiện sự pha trộn các kiểu tùy theo bối cảnh.",
+    "styles": {
+      "secure": {
+        "name": "An toàn",
+        "core": "Thoải mái với sự gần gũi và độc lập",
+        "traits": [
+          "Tin tưởng người khác và bản thân",
+          "Giao tiếp nhu cầu một cách cởi mở",
+          "Xử lý xung đột một cách xây dựng",
+          "Có thể ở một mình mà không lo lắng"
+        ]
+      },
+      "anxious": {
+        "name": "Lo âu",
+        "core": "Khao khát sự gần gũi nhưng sợ bị từ chối",
+        "traits": [
+          "Cần được trấn an thường xuyên",
+          "Rất nhạy cảm với tâm trạng của đối phương",
+          "Sợ bị bỏ rơi",
+          "Có thể trở nên bám víu khi căng thẳng"
+        ]
+      },
+      "avoidant": {
+        "name": "Né tránh",
+        "core": "Coi trọng sự độc lập, không thoải mái với sự tổn thương",
+        "traits": [
+          "Rút lui khi mọi thứ trở nên gần gũi",
+          "Khó khăn trong việc thể hiện cảm xúc",
+          "Rất coi trọng sự tự lực",
+          "Có thể trông xa cách hoặc thờ ơ"
+        ]
+      },
+      "disorganised": {
+        "name": "Vô tổ chức",
+        "core": "Muốn gần gũi nhưng lại sợ nó. Động lực kéo-đẩy",
+        "traits": [
+          "Khó đoán trong các mối quan hệ",
+          "Khó tin tưởng người khác",
+          "Có thể dao động giữa lo âu và né tránh",
+          "Thường liên quan đến sang chấn thời thơ ấu"
+        ]
+      }
+    }
+  },
+  "stressResponseExplainer": {
+    "title": "Phản ứng căng thẳng",
+    "description": "Hệ thần kinh của bạn có bốn phản ứng tự động trước mối đe dọa được cảm nhận. Không có phản ứng nào là \"sai\". Đó đều là chiến lược sinh tồn.",
+    "signsOf": "Dấu hiệu của phản ứng {{name}}:",
+    "keyTakeawayLabel": "Điểm chính",
+    "keyTakeaway": "Những phản ứng này là tự động. Cơ thể bạn đang cố gắng bảo vệ bạn. Học cách nhận ra phản ứng mặc định của mình giúp bạn lựa chọn một phản ứng có chủ đích hơn.",
+    "tryTipp": "Thử Kỹ năng TIPP để điều hòa →",
+    "responses": {
+      "fight": {
+        "name": "Chiến đấu",
+        "description": "Đối đầu, giận dữ, hung hăng, cảm thấy cần kiểm soát",
+        "signs": [
+          "Nghiến chặt hàm hoặc nắm chặt tay",
+          "Lớn tiếng",
+          "Thôi thúc muốn tranh cãi",
+          "Cảm thấy \"bốc hỏa\""
+        ]
+      },
+      "flight": {
+        "name": "Bỏ chạy",
+        "description": "Trốn tránh, né tránh, bồn chồn, thôi thúc muốn rời đi",
+        "signs": [
+          "Chân bồn chồn không yên",
+          "Khó ngồi yên",
+          "Thôi thúc muốn bỏ chạy",
+          "Né tránh các tình huống"
+        ]
+      },
+      "freeze": {
+        "name": "Đóng băng",
+        "description": "Đóng cửa cảm xúc, tê liệt, phân ly, cảm thấy mắc kẹt",
+        "signs": [
+          "Cảm thấy \"trống rỗng\"",
+          "Không thể cử động hoặc nói",
+          "Mất tập trung, đờ đẫn",
+          "Cảm thấy tách rời"
+        ]
+      },
+      "fawn": {
+        "name": "Chiều lòng",
+        "description": "Làm hài lòng người khác, quá thích nghi, kìm nén nhu cầu bản thân",
+        "signs": [
+          "Đồng ý để tránh xung đột",
+          "Khó khăn khi nói không",
+          "Ưu tiên cảm xúc của người khác",
+          "Đánh mất cảm nhận về bản thân"
+        ]
+      }
+    }
+  },
+  "windowOfToleranceExplainer": {
+    "title": "Cửa sổ Chịu đựng",
+    "description": "Hệ thần kinh của bạn có một \"cửa sổ\" nơi bạn có thể ứng phó với căng thẳng. Ngoài cửa sổ này, bạn trở nên mất điều hòa.",
+    "keyTakeawayLabel": "Điểm chính",
+    "keyTakeaway": "Sang chấn, căng thẳng và thiếu ngủ đều làm hẹp cửa sổ của bạn. Trị liệu, kỹ năng điều hòa và tự chăm sóc giúp mở rộng nó. Mục tiêu không phải là không bao giờ rời khỏi cửa sổ của bạn, mà là quay lại nhanh hơn.",
+    "tryBreathing": "Thử các bài tập hít thở & kết nối thực tại →",
+    "zones": {
+      "hyperarousal": {
+        "name": "Kích hoạt quá mức",
+        "position": "Trên cửa sổ",
+        "description": "Quá kích hoạt. Chế độ chiến đấu/bỏ chạy",
+        "signs": [
+          "Lo âu, hoảng loạn, giận dữ",
+          "Suy nghĩ dồn dập",
+          "Cảnh giác quá mức",
+          "Khó ngủ"
+        ],
+        "regulation": "Kết nối thực tại, hít thở chậm, nước lạnh (TIPP)"
+      },
+      "windowOfTolerance": {
+        "name": "Cửa sổ Chịu đựng",
+        "position": "Vùng tối ưu",
+        "description": "Được điều hòa. Có thể suy nghĩ, cảm nhận và hoạt động",
+        "signs": [
+          "Có thể xử lý cảm xúc",
+          "Suy nghĩ rõ ràng",
+          "Kết nối với cơ thể",
+          "Hiện diện trong khoảnh khắc"
+        ],
+        "regulation": "Đây là nơi bạn muốn ở. Mục tiêu của các kỹ năng điều hòa"
+      },
+      "hypoarousal": {
+        "name": "Kích hoạt dưới mức",
+        "position": "Dưới cửa sổ",
+        "description": "Đóng cửa cảm xúc. Chế độ đóng băng/sụp đổ",
+        "signs": [
+          "Tê liệt, phẳng lặng cảm xúc",
+          "Mất kết nối, phân ly",
+          "Cảm thấy \"mờ mịt\"",
+          "Thiếu năng lượng hoặc động lực"
+        ],
+        "regulation": "Vận động, kích thích giác quan, thay đổi nhiệt độ"
+      }
+    }
+  },
+  "urgeSurfingTimer": {
+    "title": "Đồng hồ Lướt qua Cơn thèm",
+    "activeTitle": "Lướt qua Cơn thèm",
+    "description": "Cơn thèm đạt đỉnh và qua đi trong 15-20 phút. Công cụ này hướng dẫn bạn lướt qua con sóng thay vì hành động theo nó.",
+    "whatUrge": "Bạn đang trải qua cơn thèm gì?",
+    "urgePlaceholder": "ví dụ: thèm uống rượu, thèm lướt điện thoại, thèm thu mình lại…",
+    "howIntenseNow": "Mức độ mạnh yếu của nó ngay bây giờ là bao nhiêu? ({{intensity}}/10)",
+    "barelyNoticeable": "0. Khó nhận thấy",
+    "overwhelming": "10. Choáng ngợp",
+    "howItWorksLabel": "Cách lướt qua cơn thèm hoạt động:",
+    "howItWorksDesc": "Bạn quan sát cơn thèm như một con sóng, không chống lại cũng không nhượng bộ nó. Các gợi ý có hướng dẫn xuất hiện mỗi 3 phút để giúp bạn giữ hiện diện. Hầu hết các cơn thèm mất cường độ đỉnh điểm trong vòng 15 phút.",
+    "startSurf": "Bắt đầu lướt cơn thèm 15 phút",
+    "pause": "Tạm dừng",
+    "resume": "Tiếp tục",
+    "endEarly": "Kết thúc sớm",
+    "postRateTitle": "Sau con sóng. Cơn thèm mạnh yếu như thế nào bây giờ?",
+    "surfedFor": "Bạn đã lướt trong {{time}}. Hãy đánh giá cường độ cơn thèm ngay bây giờ.",
+    "gone": "0. Đã hết",
+    "moveSlider": "Di chuyển thanh trượt để đánh giá cảm giác hiện tại.",
+    "saveFinish": "Lưu & hoàn tất",
+    "saving": "Đang lưu…",
+    "surfedTheWave": "Bạn đã lướt qua con sóng.",
+    "intensityDropped": "Cường độ cơn thèm đã giảm {{points}} điểm. Đó là hệ thần kinh của bạn chứng minh rằng nó có thể vượt qua được.",
+    "stayedWithDiscomfort": "Bạn đã ở lại với sự khó chịu mà không hành động theo nó. Đó chính là sự luyện tập.",
+    "startNewSession": "Bắt đầu buổi luyện tập mới",
+    "toastSaved": "Đã lưu buổi luyện tập. Làm tốt lắm",
+    "toastSaveFailed": "Không thể lưu",
+    "prompts": {
+      "p0": "Cơn thèm đã bắt đầu. Hãy hít thở chậm rãi. Bạn không cần phải hành động theo nó.",
+      "p1": "Hãy chú ý bạn cảm nhận điều này ở đâu trong cơ thể. Có phải là căng thẳng? Nóng bừng? Bồn chồn? Chỉ cần quan sát thôi.",
+      "p2": "Cơn thèm giống như những con sóng, chúng hình thành, đạt đỉnh rồi qua đi. Bạn là bờ biển, không phải con sóng.",
+      "p3": "Hãy quan sát cơn thèm mà không phán xét nó. Đó là thông tin, không phải mệnh lệnh.",
+      "p4": "Bạn đã qua nửa chặng đường. Nhiều cơn thèm đạt đỉnh trong khoảng 5-10 phút. Hãy để ý xem nó có đang thay đổi không.",
+      "p5": "Bạn không phải là cơn thèm của bạn. Có một khoảng cách giữa cảm giác và hành động. Bạn đang ở trong khoảng cách đó."
+    }
+  },
+  "relapsePreventionPlan": {
+    "title": "Kế hoạch Phòng ngừa Tái phát",
+    "description": "Xác định các rủi ro của bạn và xây dựng kế hoạch để đi đúng hướng. Xem lại điều này thường xuyên với chuyên gia trị liệu của bạn.",
+    "commitmentsLabel": "Cam kết của tôi",
+    "commitmentsSubtitle": "Bạn đang cam kết điều gì? Hãy viết bằng lời của chính bạn.",
+    "commitmentsPlaceholder": "ví dụ: Tôi cam kết sẽ liên hệ trước khi mọi thứ trở nên tồi tệ hơn...",
+    "saveButton": "Lưu kế hoạch phòng ngừa",
+    "toastSavedTitle": "Đã lưu kế hoạch",
+    "toastSavedDesc": "Kế hoạch phòng ngừa tái phát của bạn đã được cập nhật.",
+    "sections": {
+      "triggers": {
+        "title": "Yếu tố kích hoạt của tôi",
+        "subtitle": "Tình huống, con người, hoặc cảm xúc có thể dẫn đến sự thụt lùi",
+        "placeholder": "ví dụ: Căng thẳng ở công việc, ở một mình vào cuối tuần..."
+      },
+      "earlyWarningSignals": {
+        "title": "Dấu hiệu cảnh báo sớm",
+        "subtitle": "Làm sao bạn biết mình đang bắt đầu trượt dốc?",
+        "placeholder": "ví dụ: Bỏ bữa, tự cô lập khỏi bạn bè..."
+      },
+      "copingStrategies": {
+        "title": "Chiến lược ứng phó của tôi",
+        "subtitle": "Điều gì đã giúp ích cho bạn trước đây? Bạn sẽ làm gì thay thế?",
+        "placeholder": "ví dụ: Gọi cho bạn bè, đi dạo, dùng bài tập hít thở..."
+      },
+      "supportContacts": {
+        "title": "Mạng lưới hỗ trợ của tôi",
+        "subtitle": "Những người có thể giúp đỡ khi mọi thứ trở nên khó khăn",
+        "placeholder": "ví dụ: Chuyên gia trị liệu của tôi, bạn thân của tôi Sarah..."
+      }
+    }
+  },
+  "needFinder": {
+    "showMe": "Cho tôi xem",
+    "basedOnWhatYouWrote": "Dựa trên những gì bạn đã viết. Những điều này sẽ ở đây trong khi bạn xử lý chúng.",
+    "openAgain": "Đã mở — bắt đầu lại",
+    "open": "Mở"
+  },
+  "sit": {
+    "meta": {
+      "title": "Ngồi lại với điều này · Theralink",
+      "description": "Một không gian được giữ cho những khoảnh khắc chưa có lời để diễn tả."
+    },
+    "back": "Quay lại",
+    "mainLine1": "Bạn không cần phải làm gì cả.",
+    "mainLine2": "Tôi chỉ đang ở đây thôi.",
+    "subtitle": "Hãy ở lại bao lâu tùy bạn cần. Không có đồng hồ đếm giờ.",
+    "returnToDashboard": "Khi bạn đã sẵn sàng, hãy quay lại bảng điều khiển."
+  },
+  "stabilitySprint": {
+    "meta": {
+      "title": "Thử thách Ổn định 7 Ngày",
+      "description": "Xây dựng nền tảng sức khỏe tinh thần của bạn trong 7 ngày"
+    },
+    "dashboard": "Bảng điều khiển",
+    "back": "Quay lại",
+    "complete": {
+      "title": "Đã hoàn thành thử thách!",
+      "body": "Bạn đã hoàn thành Thử thách Ổn định 7 Ngày của mình. Những kỹ năng này giờ đây là một phần trong bộ công cụ của bạn.",
+      "viewGrowth": "Xem sự trưởng thành của bạn"
+    },
+    "intro": {
+      "title": "Thử thách Ổn định 7 Ngày",
+      "body": "Xây dựng nền tảng sức khỏe tinh thần của bạn trong 7 ngày. Mỗi ngày chỉ mất 3-5 phút.",
+      "begin": "Bắt đầu Ngày 1"
+    },
+    "dayOf": "Ngày {{day}}/{{total}}",
+    "cooldown": {
+      "dayComplete": "Đã hoàn thành Ngày {{day}} ✓",
+      "comeBackTomorrow": "Quay lại vào ngày mai cho Ngày {{day}}. Mỗi ngày sẽ mở khóa sau 24 giờ kể từ khi hoàn thành ngày trước đó.",
+      "backToDashboard": "Quay lại Bảng điều khiển"
+    },
+    "toasts": {
+      "sprintCompleteTitle": "🎉 Đã hoàn thành thử thách!",
+      "sprintCompleteDesc": "Bạn đã làm được! Hãy xem trang Trưởng thành để theo dõi tiến trình của bạn.",
+      "dayCompleteTitle": "Đã hoàn thành Ngày {{day}}!",
+      "dayCompleteDesc": "Quay lại vào ngày mai cho Ngày {{day}}."
+    }
+  },
+  "toolkitPage": {
+    "meta": {
+      "title": "Bộ công cụ của bạn | Theralink",
+      "description": "Các bài tập dựa trên bằng chứng khoa học cho những khoảnh khắc khó khăn và các kỹ năng bạn có thể luyện tập lại."
+    },
+    "backAriaLabel": "Quay lại",
+    "heading": "Bộ công cụ",
+    "intro": "Mọi thứ thiết thực ở cùng một nơi. Hãy mô tả điều bạn đang trải qua và chúng tôi sẽ mở công cụ phù hợp.",
+    "finder": {
+      "heading": "Hãy cho chúng tôi biết bạn đang trải qua điều gì",
+      "placeholder": "Ví dụ: Tôi không thể ngừng nghĩ về công việc",
+      "emptyText": "Chưa có kết quả phù hợp với những từ đó. Hãy thử mô tả chính cảm giác đó, như choáng ngợp, tức giận hoặc mất ngủ.",
+      "openLabel": "Bắt đầu"
+    },
+    "sectionsAriaLabel": "Các phần của bộ công cụ",
+    "tabs": {
+      "exercises": "Bài tập",
+      "skills": "Kỹ năng"
+    },
+    "exercisesHeading": "Bài tập",
+    "exercisesIntro": "Các bài tập đơn lẻ cho một khoảnh khắc đang khó khăn ngay lúc này. Bạn mở một bài, thực hiện nó, và cảm nhận sự khác biệt chỉ trong vài phút.",
+    "skillsHeading": "Kỹ năng",
+    "skillsIntro": "Những điều bạn luyện tập nhiều hơn một lần. Chúng cần sự lặp lại thay vì chỉ một lần thực hiện, và sẽ dễ dàng hơn mỗi khi bạn quay lại.",
+    "mainAriaLabel": "Bộ công cụ",
+    "skillMeta": "{{duration}} phút · luyện tập lại"
   }
 }

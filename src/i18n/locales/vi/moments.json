@@ -1,0 +1,674 @@
+{
+  "labels": {
+    "spiralling": "Xoáy sâu",
+    "overwhelmed": "Quá tải",
+    "ground": "Tiếp đất",
+    "faraway": "Xa cách",
+    "anger": "Tức giận",
+    "grief": "Đau buồn",
+    "cant_sleep": "Không ngủ được",
+    "numb": "Tê liệt",
+    "anxious": "Lo âu",
+    "overthinking": "Suy nghĩ quá nhiều",
+    "low": "Buồn bã",
+    "lonely": "Cô đơn",
+    "panicky": "Hoảng loạn"
+  },
+  "grid": {
+    "eyebrow": "Ngay bây giờ",
+    "subtitle": "Chỉ cần chạm vào cũng được.",
+    "tileSpiralling": "Tôi đang xoáy sâu vào cảm xúc",
+    "tileOverwhelmed": "Tôi đang quá tải",
+    "tileGround": "Tôi cần tiếp đất",
+    "tileFaraway": "Tôi cảm thấy xa cách",
+    "tileAngry": "Tôi đang tức giận",
+    "tileGrieving": "Tôi đang đau buồn",
+    "tileAnxious": "Tôi đang cảm thấy lo âu",
+    "tileOverthinking": "Tôi đang suy nghĩ quá nhiều",
+    "tileCantSleep": "Tôi không ngủ được",
+    "tileLow": "Tôi đang buồn bã",
+    "tileNumb": "Tôi cảm thấy tê liệt",
+    "tileLonely": "Tôi cảm thấy cô đơn",
+    "tilePanicky": "Cơ thể tôi đang hoảng loạn"
+  },
+  "chrome": {
+    "label": "Khoảnh khắc",
+    "closeAria": "Đóng",
+    "crisisLink": "Đang gặp khủng hoảng. nhận trợ giúp ngay"
+  },
+  "reflection": {
+    "howAreYouNow": "Bây giờ bạn cảm thấy thế nào?",
+    "better": "tốt hơn",
+    "same": "vẫn vậy",
+    "worse": "tệ hơn",
+    "skip": "bỏ qua",
+    "justClose": "chỉ đóng lại",
+    "tryAgainPrompt": "Tôi đã thử. bây giờ tôi cảm thấy thế nào?",
+    "notSomethingToClick": "một việc để làm, không phải để nhấp vào",
+    "betterTitle": "Tốt. điều đó đáng để ghi nhận.",
+    "betterBody": "Những chiến thắng nhỏ tác động đến hệ thần kinh. Bạn có muốn lưu lại không?",
+    "saveAsReflection": "Lưu như một suy ngẫm",
+    "saving": "Đang lưu…",
+    "backToDashboard": "Quay lại bảng điều khiển",
+    "worseTitle": "Cảm ơn bạn đã nói thật.",
+    "sameTitle": "Không sao. đôi khi cần nhiều hơn một lần thử.",
+    "reflectionSaved": "Đã lưu vào lịch sử của bạn",
+    "view": "Xem",
+    "reflectionSaveFailed": "Không thể lưu suy ngẫm này",
+    "reflectionBody": "Điều này đã giúp ích {{phrase}}. Tôi cảm thấy tốt hơn sau đó.",
+    "phrases": {
+      "spiralling": "khi tôi xoáy sâu vào cảm xúc",
+      "overwhelmed": "khi tôi cảm thấy quá tải",
+      "ground": "khi tôi tiếp đất",
+      "faraway": "khi tôi cảm thấy xa cách",
+      "anger": "khi tôi tức giận",
+      "grief": "khi tôi ngồi với nỗi đau buồn",
+      "cant_sleep": "khi tôi không ngủ được",
+      "numb": "khi tôi cảm thấy tê liệt",
+      "anxious": "khi tôi lo âu",
+      "overthinking": "khi tôi suy nghĩ quá nhiều",
+      "low": "khi tôi cảm thấy buồn bã",
+      "lonely": "khi tôi cảm thấy cô đơn",
+      "panicky": "khi tôi hoảng loạn"
+    }
+  },
+  "actions": {
+    "spiralling": {
+      "coldWater": {
+        "label": "Té nước lạnh lên mặt",
+        "body": "Đưa hệ thần kinh thoát khỏi vòng lặp. 10 giây là đủ."
+      },
+      "stepOutside": {
+        "label": "Ra ngoài trong một phút",
+        "body": "Thay đổi không khí, thay đổi ánh sáng. Kể cả đứng ở ngưỡng cửa cũng được tính."
+      },
+      "coldReset": {
+        "label": "Thử reset lạnh 30 giây",
+        "body": "Một cách reset có hướng dẫn cho khi chỉ thở thôi là chưa đủ."
+      },
+      "callSomeone": {
+        "label": "Gọi hoặc nhắn tin cho ai đó",
+        "body": "Không cần phải nói về chuyện này. Chỉ nghe một giọng nói cũng có thể giúp bạn ổn định."
+      },
+      "tryGrounding": {
+        "label": "Thử tiếp đất thay vào đó",
+        "body": "5-4-3-2-1 qua các giác quan, từng cái một."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Nói to hoặc viết ra điều đang lặp đi lặp lại. Gọi tên nó giúp làm chậm lại."
+      }
+    },
+    "overwhelmed": {
+      "stepOutside": {
+        "label": "Ra ngoài trong một phút",
+        "body": "Rời khỏi căn phòng có danh sách đó, dù chỉ trong chốc lát."
+      },
+      "drinkWater": {
+        "label": "Uống một ly nước đầy",
+        "body": "Nhỏ, khả thi, đã xong. Đó là một chiến thắng ngay bây giờ."
+      },
+      "stretch": {
+        "label": "Duỗi tay lên trên đầu",
+        "body": "20 giây. Hạ vai xuống, thở ra khi hạ xuống."
+      },
+      "tryGrounding": {
+        "label": "Thử tiếp đất thay vào đó",
+        "body": "Quay trở lại với cơ thể trước khi quay lại danh sách."
+      },
+      "writeLine": {
+        "label": "Viết chỉ một dòng thôi",
+        "body": "Không phải kế hoạch. Chỉ điều gì đang ồn ào nhất lúc này."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Để ai đó khác giúp sắp xếp lại đống việc."
+      }
+    },
+    "ground": {
+      "holdCold": {
+        "label": "Cầm một thứ gì đó lạnh",
+        "body": "Đá, một đồ uống lạnh, nước lạnh trên cổ tay."
+      },
+      "pressFeet": {
+        "label": "Ấn bàn chân xuống sàn",
+        "body": "Cảm nhận sự tiếp xúc thực sự. Ấn xuống trong vài giây."
+      },
+      "nameSounds": {
+        "label": "Gọi tên ba âm thanh bạn có thể nghe",
+        "body": "Gần, xa, rồi lại gần. Không cần phải xác định chúng là gì."
+      },
+      "coldWaterTool": {
+        "label": "Nước lạnh",
+        "body": "Té nước lên mặt giúp reset nhanh hơn hầu hết các cách khác."
+      },
+      "slowerBreathing": {
+        "label": "Thử kiểu thở chậm hơn",
+        "body": "Thở ra dài hơn thở vào, vài vòng."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Nói to bạn đang ở đâu và xung quanh có gì."
+      }
+    },
+    "faraway": {
+      "holdTexture": {
+        "label": "Cầm một thứ gì đó có kết cấu",
+        "body": "Một mảnh vải, một bức tường, chính đôi tay của bạn. Chú ý đến chi tiết."
+      },
+      "sayNameDate": {
+        "label": "Nói to tên bạn và ngày hôm nay",
+        "body": "Những sự thật nhỏ kéo bạn trở lại căn phòng."
+      },
+      "splashWater": {
+        "label": "Té nước lạnh lên mặt",
+        "body": "Một điểm neo vật lý sắc bén đưa bạn trở lại cơ thể."
+      },
+      "slowBodyScan": {
+        "label": "Quét cơ thể chậm rãi",
+        "body": "Di chuyển sự chú ý qua cơ thể, từng phần một."
+      },
+      "stepOutside": {
+        "label": "Ra ngoài trong một phút",
+        "body": "Không khí trong lành và thay đổi khung cảnh có thể kéo bạn trở lại."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Mô tả cảm giác xa cách này lúc này ra sao."
+      }
+    },
+    "anger": {
+      "shakeHands": {
+        "label": "Vẫy tay thật mạnh",
+        "body": "15 giây. Để căng thẳng thoát ra qua đôi tay."
+      },
+      "stepOutside": {
+        "label": "Ra ngoài hoặc sang phòng khác",
+        "body": "Khoảng cách với tác nhân kích thích, dù chỉ một phút, cũng giúp ích."
+      },
+      "moveBody": {
+        "label": "Chuyển động nó qua cơ thể",
+        "body": "90 giây với nắm đấm, hơi thở, chuyển động."
+      },
+      "drinkWater": {
+        "label": "Uống một ít nước lạnh",
+        "body": "Một reset vật lý nhỏ trong khi cơn nóng dịu lại."
+      },
+      "writeCantSay": {
+        "label": "Viết ra điều bạn không thể nói",
+        "body": "Riêng tư. Không ai thấy. Hãy để nó tuôn ra trên trang giấy."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Nói ra điều đã vượt qua giới hạn, không có khán giả."
+      }
+    },
+    "grief": {
+      "sitWithPhoto": {
+        "label": "Ngồi với một bức ảnh hoặc vật của họ",
+        "body": "Không có nhiệm vụ gì cả. Chỉ ở bên nó một phút."
+      },
+      "stepOutside": {
+        "label": "Ra ngoài trong một phút",
+        "body": "Không khí trên mặt trong khi cơn sóng trôi qua."
+      },
+      "breatheWave": {
+        "label": "Thở qua cơn sóng này",
+        "body": "90 giây thở chậm rãi, có ý thức chứng kiến."
+      },
+      "writeToThem": {
+        "label": "Viết điều gì đó cho họ",
+        "body": "Một lá thư không gửi. Vẫn riêng tư với bạn."
+      },
+      "callSomeone": {
+        "label": "Gọi cho ai đó từng biết họ",
+        "body": "Bạn không cần giải thích cơn sóng này. Có thể họ cũng cảm nhận được."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Để ai đó cùng nâng đỡ cơn sóng này với bạn."
+      }
+    },
+    "cant_sleep": {
+      "letThoughtsOut": {
+        "label": "Để những suy nghĩ tuôn ra trên giấy",
+        "body": "Bất cứ điều gì vẫn còn thức trong đầu bạn. Nó có thể đợi đến sáng."
+      },
+      "scanBody": {
+        "label": "Nằm yên và quét cơ thể",
+        "body": "Từ đầu đến chân, từ từ. Không có mục tiêu gì ngoài việc chú ý."
+      },
+      "getUp": {
+        "label": "Dậy trong năm phút",
+        "body": "Ánh sáng mờ, không màn hình. Sau đó quay lại giường."
+      },
+      "breathe478": {
+        "label": "Thở theo nhịp 4-7-8 trong sáu vòng",
+        "body": "Nhịp điệu báo hiệu sự nghỉ ngơi."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Nói ra điều gì khiến bạn thức. Không ai khác thức để nghe điều đó."
+      }
+    },
+    "numb": {
+      "holdColdTextured": {
+        "label": "Cầm một thứ gì đó lạnh hoặc có kết cấu",
+        "body": "Cảm giác trước cảm xúc. Không có áp lực phải cảm nhận nhiều hơn."
+      },
+      "nameSound": {
+        "label": "Gọi tên một thứ bạn nghe thấy",
+        "body": "Để điều đó là đủ."
+      },
+      "moveSlowly": {
+        "label": "Di chuyển cơ thể chậm rãi trong một phút",
+        "body": "Duỗi người, đi quanh phòng. Nhẹ nhàng, không tràn đầy năng lượng."
+      },
+      "writeLine": {
+        "label": "Viết một dòng về sự tê liệt",
+        "body": "Ngay cả \"tôi không cảm thấy gì cả\" cũng được tính."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Mô tả sự trống rỗng đó mà không cần phải sửa nó."
+      }
+    },
+    "anxious": {
+      "askNowOrLater": {
+        "label": "Hỏi: đang xảy ra bây giờ, hay có thể xảy ra?",
+        "body": "Câu hỏi làm gián đoạn vòng lặp."
+      },
+      "fourBreaths": {
+        "label": "Bốn hơi thở chậm, thở ra dài hơn thở vào",
+        "body": "Báo hiệu sự an toàn cho cơ thể."
+      },
+      "writeWorry": {
+        "label": "Viết nỗi lo trong một câu",
+        "body": "Trên giấy, nó ngừng lớn lên."
+      },
+      "stepOutside": {
+        "label": "Ra ngoài hoặc mở cửa sổ",
+        "body": "Không khí mát hơn thay đổi trạng thái nhanh hơn là suy nghĩ."
+      },
+      "tryGrounding": {
+        "label": "Thử tiếp đất thay vào đó",
+        "body": "Đi vào các giác quan trước khi đến với suy nghĩ."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Gọi tên to điều đang thúc đẩy nó."
+      }
+    },
+    "overthinking": {
+      "circuitBreak": {
+        "label": "Ngắt mạch — 60 giây",
+        "body": "Đứng dậy, lắc người, nhìn sang phía bên kia phòng."
+      },
+      "writeLoop": {
+        "label": "Viết ra suy nghĩ lặp đi lặp lại",
+        "body": "Đưa nó ra ngoài trước khi cố gắng ngắt nó."
+      },
+      "setTimeSlot": {
+        "label": "Đặt cho suy nghĩ một khung giờ",
+        "body": "\"Tôi sẽ nghĩ về điều này lúc 6 giờ tối.\" Rồi để nó ở đó."
+      },
+      "doTask": {
+        "label": "Làm một việc nhỏ về mặt thể chất",
+        "body": "Rửa bát, dọn dẹp, đi bộ ngắn. Cơ thể phá vỡ vòng lặp."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Xem điều gì ẩn dưới vòng lặp đó."
+      }
+    },
+    "low": {
+      "oneActOfCare": {
+        "label": "Một hành động chăm sóc nhỏ",
+        "body": "Nước, hơi ấm, đi bộ ngắn. Chỉ một thôi."
+      },
+      "nameWeight": {
+        "label": "Gọi tên gánh nặng hôm nay bằng một từ",
+        "body": "Bạn không cần giải thích nó."
+      },
+      "messagePerson": {
+        "label": "Nhắn tin cho một người, hai dòng",
+        "body": "Không cần nói bạn đang buồn. Sự liên lạc mới là điều quan trọng."
+      },
+      "writeWhatHelps": {
+        "label": "Viết ra điều gì sẽ giúp ích ngay bây giờ",
+        "body": "Ngay cả khi đó là \"tôi không biết\"."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Một nơi để đặt sự nặng nề đó xuống."
+      }
+    },
+    "lonely": {
+      "writeLetter": {
+        "label": "Viết lá thư không gửi",
+        "body": "Cho bất kỳ ai bạn thực sự nhớ."
+      },
+      "sendMessage": {
+        "label": "Gửi một tin nhắn, không có mục đích gì",
+        "body": "Cho một người bạn chưa nói chuyện trong một thời gian."
+      },
+      "beAroundPeople": {
+        "label": "Ở gần mọi người mà không cần nói chuyện",
+        "body": "Một quán cà phê, một ghế đá công viên, một cửa hàng. Sự gần gũi là điều quan trọng."
+      },
+      "sitInCircle": {
+        "label": "Ngồi trong một Circle",
+        "body": "Những người khác, một tuần tương tự."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Không thay thế kết nối thật sự. Chỉ là một sự hiện diện ngay lúc này."
+      }
+    },
+    "panicky": {
+      "coldWater": {
+        "label": "Nước lạnh lên mặt hoặc cổ tay",
+        "body": "Kích hoạt phản xạ lặn. Cách reset cơ thể nhanh nhất."
+      },
+      "pressFeet": {
+        "label": "Ấn mạnh bàn chân xuống sàn",
+        "body": "Cảm nhận mặt đất. Ngay bây giờ bạn đang an toàn về mặt thể chất."
+      },
+      "breatheOut": {
+        "label": "Thở ra lâu hơn thở vào",
+        "body": "Hít vào trong 4 giây. Thở ra trong 8 giây. Cho đến khi cơn sóng qua đi."
+      },
+      "tryGrounding": {
+        "label": "Thử tiếp đất thay vào đó",
+        "body": "Các giác quan, từng cái một."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Ở bên ai đó trong khi nó qua đi."
+      }
+    }
+  },
+  "anxious": {
+    "headingPlain": "Lo âu đang cố gắng bảo vệ bạn.",
+    "headingEmphasis": "Hãy làm chậm nó lại.",
+    "subtitle": "Từng bước một. Bạn không cần phải làm dịu tất cả cùng một lúc.",
+    "quote": "Cảm giác đó là thật. Điều gây ra nó có thể nhỏ hơn những gì bạn cảm thấy lúc này.",
+    "stepLabel": "bước {{step}}/3",
+    "step0Prompt": "Gọi tên điều bạn đang lo âu. Một câu thôi. Chỉ điều đó.",
+    "step0Placeholder": "Tôi đang lo âu về…",
+    "next": "Tiếp theo",
+    "step1Prompt": "Điều đó đang xảy ra ngay bây giờ, hay đó là một nỗi lo về điều có thể xảy ra?",
+    "optionNow": "Nó đang xảy ra ngay bây giờ",
+    "optionLater": "Đó là một nỗi lo về điều có thể xảy ra",
+    "step2PromptLater": "Vậy thì nó vẫn chưa ở đây. Hãy thở chậm bốn lần, rồi quay lại với nó.",
+    "step2PromptNow": "Vậy thì hãy đối mặt với nó bằng một cơ thể chậm rãi hơn. Bốn hơi thở chậm.",
+    "breatheIn": "hít vào",
+    "breatheOut": "thở ra",
+    "breathCount": "hơi thở {{current}}/{{total}}",
+    "thatsEnough": "vậy là đủ",
+    "tryGrounding": "Thử tiếp đất",
+    "talkToThera": "Trò chuyện với Thera",
+    "done": "Bạn đã làm chậm nó lại một chút."
+  },
+  "numb": {
+    "headingPlain": "Sự tê liệt là một sự bảo vệ.",
+    "headingEmphasis": "Hãy ở lại với nó một cách nhẹ nhàng.",
+    "subtitle": "Bạn không cần phải cảm nhận nhiều hơn. Chỉ cần chú ý điều gì đang ở đây.",
+    "quote": "Tê liệt không phải là không có gì. Đó là tâm trí đang yêu cầu một khoảng nghỉ. Điều đó được cho phép.",
+    "promptSee": "Chú ý một thứ bạn có thể nhìn thấy",
+    "promptSeeBody": "Chỉ cần gọi tên nó to lên. Bất cứ thứ gì.",
+    "promptTouch": "Cảm nhận điều gì đó bằng tay",
+    "promptTouchBody": "Kết cấu, nhiệt độ, trọng lượng.",
+    "promptHear": "Một âm thanh bạn có thể nghe thấy ngay bây giờ",
+    "promptHearBody": "Để điều đó là đủ.",
+    "skippable": "Mỗi bước đều có thể bỏ qua.",
+    "noteLabel": "Hôm nay sự tê liệt cảm giác như thế nào trong cơ thể bạn?",
+    "notePlaceholder": "Không có áp lực. Một từ cũng được.",
+    "talkToThera": "Trò chuyện với Thera",
+    "thatsEnough": "Vậy là đủ",
+    "done": "Bạn đã ở lại với nó. Điều đó có giá trị."
+  },
+  "low": {
+    "headingPlain": "Buồn bã là điều được phép.",
+    "headingEmphasis": "Hãy chỉ ở đây trong chốc lát.",
+    "subtitle": "Bạn không cần phải cảm thấy tốt hơn ngay bây giờ. Chỉ cần bớt cô đơn một chút.",
+    "quote": "Buồn bã không có nghĩa là sai. Nó có nghĩa là điều gì đó đã nặng nề và cơ thể bạn biết điều đó.",
+    "weightLabel": "Gọi tên gánh nặng hôm nay",
+    "weightHint": "Một từ thôi. Bạn không cần giải thích.",
+    "weightPlaceholder": "một từ",
+    "careLabel": "Một hành động chăm sóc nhỏ",
+    "careHint": "Nước, hơi ấm, đi bộ ngắn. Chỉ một thôi.",
+    "careWater": "Một ly nước",
+    "careWarm": "Điều gì đó ấm áp",
+    "careWalk": "Một cuộc đi bộ ngắn",
+    "careLieDown": "Nằm xuống mười phút",
+    "helpsLabel": "Viết ra điều gì sẽ giúp ích ngay bây giờ",
+    "helpsHint": "Ngay cả khi đó chỉ là \"tôi không biết\".",
+    "closingQuote": "Những ngày tồi tệ rồi sẽ qua. Bạn không cần phải vội vã chúng.",
+    "talkToThera": "Trò chuyện với Thera",
+    "saveAndSit": "Lưu lại và ngồi ở đây",
+    "saving": "Đang lưu…",
+    "whatYouSaid": "Điều bạn đã nói",
+    "todayFelt": "Hôm nay cảm thấy {{weight}}. Điều đó đã được mang theo, và giờ đây đã được viết ra.",
+    "careSaid": "Hành động chăm sóc của bạn: {{care}}. Điều nhỏ bé cũng có ý nghĩa hôm nay.",
+    "savedNote": "Đã lưu vào nhật ký của bạn, để ngày này trở thành một phần của những gì Theralink theo dõi cho bạn.",
+    "twoMinuteReset": "Một lần reset hai phút",
+    "seeJournal": "Xem nhật ký của bạn"
+  },
+  "overthinking": {
+    "headingPlain": "Bộ não bạn đang lặp lại.",
+    "headingEmphasis": "Hãy ngắt vòng lặp này.",
+    "subtitle": "Đưa suy nghĩ ra ngoài. Sau đó chúng ta phá vỡ vòng lặp.",
+    "quote": "Suy nghĩ nào cứ quay lại mãi? Viết nó ra đây. Đưa nó ra khỏi đầu bạn và đặt nó lên trang giấy.",
+    "placeholder": "Tôi cứ nghĩ mãi về…",
+    "circuitBreak": "Ngắt mạch — 60 giây",
+    "circuitBreakBody": "Sự gián đoạn về thể chất. Đứng dậy, lắc người.",
+    "talkToThera": "Trò chuyện với Thera",
+    "whatsUnderneath": "Điều gì ẩn bên dưới?",
+    "breakStep1": "Đứng dậy.",
+    "breakStep2": "Vẫy tay thật mạnh.",
+    "breakStep3": "Xoay vai về sau, hai lần.",
+    "breakStep4": "Nhìn vào điều gì đó ở phía bên kia phòng.",
+    "breakStep5": "Thở ra dài một hơi. Ngồi xuống lại.",
+    "circuitBreakLabel": "ngắt mạch",
+    "thatsEnough": "vậy là đủ",
+    "done": "Vòng lặp đã bị ngắt tạm thời.",
+    "doneBody": "Nếu nó bắt đầu lại, đó là điều bình thường. Bạn biết cách ngắt nó."
+  },
+  "overwhelmed": {
+    "settleHeading": "Hãy làm chậm hơi thở trước.",
+    "offloadHeadingPlain": "Đặt một vài",
+    "offloadHeadingEmphasis": "điều",
+    "offloadHeadingTail": "xuống đây",
+    "planHeading": "Bắt đầu từ đây.",
+    "parkedHeading": "Đã được đặt xuống.",
+    "settleSubtitle": "Không có gì phải quyết định. Chỉ cần theo vòng tròn.",
+    "offloadSubtitle": "Gõ ra điều đang đè nặng lên bạn. Theralink sẽ chọn nơi bắt đầu.",
+    "breatheInLabel": "Hít vào…",
+    "hold": "Giữ",
+    "breatheOutLabel": "Thở ra…",
+    "skipAhead": "Bỏ qua",
+    "placeholder": "một điều trên mỗi dòng…",
+    "addAnother": "Thêm một điều khác…",
+    "tellMeWhereToStart": "Hãy cho tôi biết nên bắt đầu từ đâu",
+    "orLeaveItDone": "Hoặc chỉ để nó ở đây và xong",
+    "thinkingLabel": "Đang xác định điều quan trọng nhất…",
+    "theOneToHold": "Điều để giữ lấy hôm nay",
+    "yourNextStep": "Bước tiếp theo của bạn",
+    "okayStartThere": "Được rồi, tôi sẽ bắt đầu từ đó",
+    "somethingElseWrite": "Điều gì khác thay vào đó. viết về nó",
+    "backToList": "Quay lại danh sách",
+    "parkedBody": "Bạn không cần phải quay lại với bất kỳ điều nào trong số này tối nay."
+  },
+  "spiralling": {
+    "heading": "Hãy cùng làm chậm điều này lại",
+    "breatheIn": "hít vào",
+    "hold": "giữ",
+    "breatheOut": "thở ra",
+    "extendAria": "Kéo dài thêm bốn vòng",
+    "roundLabel": "vòng {{round}}/{{target}}. chạm vào vòng tròn để tiếp tục",
+    "tryGrounding": "Thử tiếp đất thay vào đó",
+    "talkToThera": "Trò chuyện với Thera",
+    "done": "Đó là {{target}} vòng.",
+    "doneBody": "Chú ý đến vai bạn. Chú ý đến hàm bạn."
+  },
+  "grief": {
+    "heading": "Đau buồn đến theo từng đợt sóng, không phải các giai đoạn",
+    "subtitle": "hôm nay có thể nặng nề hơn, nhẹ nhàng hơn, hoặc kỳ lạ. tất cả đều được cho phép.",
+    "quote": "Bạn không cần làm gì ở đây cả. Nhưng nếu muốn, có ba điều nhỏ đang chờ đợi.",
+    "memoryTitle": "Ở lại với một kỷ niệm",
+    "memoryBody": "Một bức ảnh, một mùi hương, một khoảnh khắc mà họ sẽ cười.",
+    "letterTitle": "Viết điều gì đó cho họ",
+    "letterBody": "Một lá thư không gửi. Vẫn riêng tư với bạn.",
+    "breatheTitle": "Thở qua cơn sóng này",
+    "breatheBody": "90 giây thở chậm rãi, có ý thức chứng kiến.",
+    "talkToThera": "Trò chuyện với Thera",
+    "footer": "hoặc chỉ ngồi đây. ngọn nến là đủ."
+  },
+  "cant_sleep": {
+    "headingPlain": "Đêm đang trở nên dài.",
+    "headingEmphasis": "Hãy làm cho nó mềm mại hơn.",
+    "subtitle": "Bạn không cần ép buộc giấc ngủ. Hãy từ từ tiến gần đến nó.",
+    "quote": "Đặt những suy nghĩ xuống đây. Đêm không cần bạn phải giải quyết bất cứ điều gì.",
+    "progressNote": "Đó là {{count}}/{{total}}. Tiếp theo: {{next}}.",
+    "toolBreathLabel": "hơi thở ngủ 4-7-8",
+    "toolBreathBody": "Nhịp điệu báo hiệu sự nghỉ ngơi",
+    "toolDumpLabel": "Giải phóng suy nghĩ trước khi ngủ",
+    "toolDumpBody": "Làm trống tâm trí lên trang giấy",
+    "toolScanLabel": "Quét cơ thể, từ từ",
+    "toolScanBody": "Từ đầu đến chân. Để mỗi phần được nghỉ ngơi.",
+    "doneSuffix": " · xong",
+    "talkToThera": "Trò chuyện với Thera",
+    "justBreathe": "Chỉ cần thở",
+    "breatheIn": "hít vào",
+    "hold": "giữ",
+    "breatheOut": "thở ra",
+    "roundOf6": "vòng {{round}}/6",
+    "thatsEnough": "vậy là đủ",
+    "brainDumpHeading": "Đặt những suy nghĩ xuống đây.",
+    "brainDumpBody": "Đêm không cần bạn phải giải quyết bất cứ điều gì. Điều này chỉ ở lại trên màn hình này.",
+    "brainDumpPlaceholder": "Bất cứ điều gì vẫn còn thức trong đầu bạn…",
+    "leaveItHere": "Để nó lại đây qua đêm",
+    "bodyScanLabel": "quét cơ thể",
+    "letPartRest": "Để {{part}} được nghỉ ngơi.",
+    "scanProgress": "{{current}}/{{total}} · không có gì để làm ngoài việc chú ý",
+    "scanPart1": "trán của bạn",
+    "scanPart2": "hàm của bạn",
+    "scanPart3": "vai của bạn",
+    "scanPart4": "cánh tay và bàn tay của bạn",
+    "scanPart5": "ngực của bạn",
+    "scanPart6": "bụng của bạn",
+    "scanPart7": "hông của bạn",
+    "scanPart8": "chân của bạn",
+    "scanPart9": "bàn chân của bạn",
+    "done": "Vậy là đủ cho tối nay.",
+    "doneBody": "Để đôi mắt khép lại khi chúng muốn."
+  },
+  "ground": {
+    "sense5Name": "những thứ bạn có thể nhìn thấy",
+    "sense5Hint": "gọi tên chúng to lên nếu bạn có thể",
+    "sense4Name": "những thứ bạn có thể chạm vào",
+    "sense4Hint": "cảm nhận từng thứ một cách từ từ",
+    "sense3Name": "những âm thanh bạn có thể nghe",
+    "sense3Hint": "âm thanh gần, âm thanh xa",
+    "sense2Name": "những thứ bạn có thể ngửi thấy",
+    "sense2Hint": "hoặc nhớ lại một mùi hương",
+    "sense1Name": "thứ bạn có thể nếm",
+    "sense1Hint": "một hơi thở, một vị",
+    "headingPlain": "Quay trở lại với",
+    "headingEmphasis": "cơ thể của bạn",
+    "countdown": "5. 4. 3. 2. 1. chậm rãi như bạn cần.",
+    "tapWhenReady": "Chạm khi bạn sẵn sàng ›",
+    "tapToContinue": "chạm vào thẻ được đánh dấu để tiếp tục",
+    "done": "Bạn đang ở đây.",
+    "coldWater": "Nước lạnh",
+    "talkToThera": "Trò chuyện với Thera"
+  },
+  "faraway": {
+    "heading": "Hãy tìm đường trở về, thật chậm rãi",
+    "subtitle": "không vội. bạn đang ở đây. mỗi lần một điểm neo.",
+    "anchor01Label": "Điểm neo 01",
+    "anchor01Prompt": "Nói bạn đang ở đâu.",
+    "anchor01Placeholder": "Tôi đang ở…",
+    "anchor02Label": "Điểm neo 02",
+    "anchor02Prompt": "Tìm một cảm giác mạnh.",
+    "anchor02Body": "Nước lạnh. Vị mạnh. Ấn bàn chân xuống sàn.",
+    "anchor03Label": "Điểm neo 03",
+    "anchor03Prompt": "Một câu đúng ngay bây giờ.",
+    "anchor03Placeholder": "Tôi đang ở đây. Đây là hiện tại.",
+    "slowBodyScan": "Quét cơ thể chậm rãi",
+    "talkToThera": "Trò chuyện với Thera"
+  },
+  "anger": {
+    "menuHeadingPlain": "Tức giận là",
+    "menuHeadingStrong": "thông tin",
+    "menuHeadingTail": ". Hãy chuyển động nó.",
+    "menuSubtitle": "bạn không cần phải bình tĩnh. bạn cần phải an toàn.",
+    "menuQuote": "Điều gì đó đã vượt qua giới hạn. Cơ thể bạn đang nói với bạn rằng điều đó quan trọng.",
+    "moveTitle": "Chuyển động nó qua cơ thể",
+    "moveBody": "90 giây. nắm đấm, hơi thở, chuyển động.",
+    "writeTitle": "Viết ra điều bạn không thể nói",
+    "writeBody": "riêng tư. không ai thấy điều này.",
+    "underneathTitle": "Điều gì ẩn bên dưới?",
+    "underneathBody": "sau cơn nóng. tổn thương, sợ hãi, bất lực.",
+    "talkToThera": "Trò chuyện với Thera",
+    "needSpace": "Tôi chỉ cần không gian",
+    "movePrompt1": "nắm chặt tay. siết chặt",
+    "movePrompt2": "thả ra. thở ra thật mạnh",
+    "movePrompt3": "vẫy tay",
+    "movePrompt4": "ấn bàn chân xuống sàn",
+    "movePrompt5": "một hơi thở sâu",
+    "restBreathe": "nghỉ ngơi. thở.",
+    "stop": "Dừng lại",
+    "writeDisclaimer": "điều này không bao giờ rời khỏi thiết bị của bạn. không có gì được lưu lại.",
+    "writePlaceholder": "nói ra tất cả. không có ai ở đây.",
+    "clearAndClose": "xóa và đóng",
+    "whatsUnderneathArrow": "điều gì ẩn bên dưới? →",
+    "underneathHeading": "Dưới cơn nóng. còn điều gì khác ở đó?",
+    "underneathWord1": "tổn thương",
+    "underneathWord2": "sợ hãi",
+    "underneathWord3": "bất lực",
+    "underneathWord4": "đau buồn",
+    "underneathWord5": "xấu hổ",
+    "underneathWord6": "nhu cầu chưa được đáp ứng",
+    "namingEnough": "gọi tên nó là đủ. không cần câu trả lời."
+  },
+  "lonely": {
+    "headingPlain": "Cô đơn là một nỗi đau thật sự.",
+    "headingEmphasis": "Đừng giả vờ như nó không tồn tại.",
+    "subtitle": "Nhớ ai đó có nghĩa là mối liên kết đó đã quan trọng.",
+    "quote": "Bạn không cần một căn phòng đầy người. Chỉ cần một điều chân thật được nói to lên.",
+    "writeLetterTitle": "Viết lá thư không gửi",
+    "writeLetterBody": "Cho bất kỳ ai bạn thực sự nhớ. Không bao giờ cần phải gửi đi.",
+    "dearPrefix": "Thân gửi…",
+    "letterPlaceholder": "Điều bạn sẽ nói nếu không có hậu quả nào.",
+    "keepItUnsent": "Giữ nó ở đây, không gửi",
+    "connectionTitle": "Một kết nối nhỏ, trong đời thực",
+    "connectionBody": "Gửi một tin nhắn cho người bạn chưa nói chuyện trong một thời gian. Không mục đích gì. Hai dòng là đủ.",
+    "sitInCircle": "Hoặc ngồi cùng những người khác trong một Circle",
+    "talkToThera": "Trò chuyện với Thera",
+    "talkToTheraBody": "Không thay thế kết nối thật sự. Chỉ là một sự hiện diện ngay lúc này.",
+    "enoughForNow": "vậy là đủ cho bây giờ",
+    "done": "Bạn đã nói điều đó ở đâu đó. Đó không phải là không có gì."
+  },
+  "panicky": {
+    "headingPlain": "Cơ thể bạn đang báo động.",
+    "headingEmphasis": "Hãy đưa nó trở lại bình thường.",
+    "subtitle": "Đây là điều thể chất. Chúng ta xử lý nó về mặt thể chất trước.",
+    "quote": "Hoảng loạn là một báo động giả — nhưng cơ thể chưa biết điều đó. Giúp nó cảm thấy an toàn.",
+    "anchor1Label": "Nước lạnh lên mặt hoặc cổ tay",
+    "anchor1Body": "Kích hoạt phản xạ lặn. Làm chậm nhịp tim. Làm điều này trước.",
+    "anchor2Label": "Ấn mạnh bàn chân xuống sàn",
+    "anchor2Body": "Cảm nhận mặt đất. Ngay bây giờ bạn đang an toàn về mặt thể chất.",
+    "anchor3Label": "Thở ra lâu hơn thở vào",
+    "anchor3Body": "Hít vào trong 4 giây. Thở ra trong 8 giây. Lặp lại cho đến khi cơn sóng qua đi.",
+    "breathInCount": "hít vào… 4",
+    "breathOutCount": "thở ra… 8",
+    "doneNext": "Xong — tiếp theo",
+    "waveIsPassing": "Cơn sóng đang qua đi",
+    "closingQuote": "Cơn sóng sẽ qua đi. Luôn luôn như vậy.",
+    "talkToThera": "Trò chuyện với Thera",
+    "needGrounding": "Tôi cần tiếp đất",
+    "done": "Cơn sóng sẽ qua đi. Luôn luôn như vậy."
+  }
+}

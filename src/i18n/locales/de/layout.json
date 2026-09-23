@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Datenschutz",
+    "terms": "Bedingungen",
+    "contact": "Kontakt",
+    "getHelp": "Hilfe erhalten"
+  },
+  "backToHome": "Zurück zur Startseite",
+  "secondaryContent": "Sekundärer Inhalt",
+  "featureExplainer": {
+    "whatIsX": "Was ist {{title}}?",
+    "whatItIs": "Was es ist",
+    "whatItDoes": "Was es tut",
+    "whenToUseIt": "Wann man es nutzt"
+  },
+  "nextStep": {
+    "eyebrow": "Nächster Schritt",
+    "defaultPrompt": "Was möchtest du als Nächstes tun?",
+    "checkIn": "Einchecken",
+    "journal": "Darüber schreiben",
+    "skill": "Eine Fähigkeit ausprobieren",
+    "circle": "Einen Circle entdecken",
+    "dashboard": "Zurück zum Dashboard"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Wofür das hier ist"
+  }
+}

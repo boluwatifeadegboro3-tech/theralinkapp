@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Check, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -15,29 +16,25 @@ import { cn } from '@/lib/utils';
  * Errors render underneath the field rather than as a red banner or toast.
  */
 
-const REASONS: Record<string, string> = {
-  expired: 'That invitation has expired. Ask your therapist to send a new one.',
-  email_mismatch: 'That invite was sent to a different email address. Ask your therapist to resend it to this one.',
-  accepted: 'That invitation has already been used. If you are not connected yet, ask for a new one.',
-  declined: 'That invitation was declined. Ask your therapist to send a new one.',
-  cancelled: 'That invitation was withdrawn. Ask your therapist to send a new one.',
-  revoked: 'That invitation was withdrawn. Ask your therapist to send a new one.',
-  inviter_not_verified_therapist:
-    'That therapist is still being reviewed. You can connect once their account is approved.',
-  unauthenticated: 'Please sign in again, then add the code.',
-  empty: 'Add the code or link first.',
-};
-
-const FALLBACK =
-  "That code didn't match. Check it, or ask your therapist to resend it. You can also add it later in Settings.";
+const REASON_KEYS = [
+  'expired',
+  'email_mismatch',
+  'accepted',
+  'declined',
+  'cancelled',
+  'revoked',
+  'inviter_not_verified_therapist',
+  'unauthenticated',
+  'empty',
+] as const;
 
 export function InviteCodeRedeemer({
-  label = 'Invite link or code',
-  helper = 'Your therapist can share an invite link or short code from inside their Theralink account.',
+  label,
+  helper,
   onConnected,
   onSkip,
   onCodeChange,
-  skipLabel = 'Skip for now',
+  skipLabel,
   className,
   autoFocus = false,
 }: {
@@ -51,16 +48,22 @@ export function InviteCodeRedeemer({
   className?: string;
   autoFocus?: boolean;
 }) {
+  const { t } = useTranslation('common');
   const inputRef = useRef<HTMLInputElement>(null);
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [connectedTo, setConnectedTo] = useState<string | null>(null);
 
+  const reasonText = (key: string) =>
+    (REASON_KEYS as readonly string[]).includes(key)
+      ? t(`inviteCodeRedeemer.reasons.${key}`)
+      : t('inviteCodeRedeemer.fallbackError');
+
   const redeem = async () => {
     const value = code.trim();
     if (!value) {
-      setError(REASONS.empty);
+      setError(t('inviteCodeRedeemer.reasons.empty'));
       return;
     }
     setBusy(true);
@@ -69,11 +72,11 @@ export function InviteCodeRedeemer({
       const { data, error: rpcError } = await supabase.rpc('redeem_invite_code' as any, { _code: value });
       const res = (data ?? {}) as { ok?: boolean; error?: string; therapist_name?: string | null };
       if (rpcError || !res.ok) {
-        setError((res.error && REASONS[res.error]) || FALLBACK);
+        setError(res.error ? reasonText(res.error) : t('inviteCodeRedeemer.fallbackError'));
         return;
       }
       const name = res.therapist_name ?? null;
-      setConnectedTo(name || 'your therapist');
+      setConnectedTo(name || t('inviteCodeRedeemer.defaultTherapistName'));
       onConnected?.(name);
     } finally {
       setBusy(false);
@@ -97,8 +100,8 @@ export function InviteCodeRedeemer({
       >
         <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
         <div>
-          <p className="text-sm font-medium text-foreground">Connected</p>
-          <p className="text-xs text-muted-foreground">You are now connected with {connectedTo}.</p>
+          <p className="text-sm font-medium text-foreground">{t('inviteCodeRedeemer.connected')}</p>
+          <p className="text-xs text-muted-foreground">{t('inviteCodeRedeemer.connectedTo', { name: connectedTo })}</p>
         </div>
       </div>
     );
@@ -106,7 +109,7 @@ export function InviteCodeRedeemer({
 
   return (
     <div className={cn('space-y-2', className)}>
-      <Label htmlFor="invite-code">{label}</Label>
+      <Label htmlFor="invite-code">{label ?? t('inviteCodeRedeemer.label')}</Label>
       <div className="flex gap-2">
         <Input
           id="invite-code"
@@ -124,13 +127,13 @@ export function InviteCodeRedeemer({
               redeem();
             }
           }}
-          placeholder="Paste the link or 8-character code"
+          placeholder={t('inviteCodeRedeemer.placeholder')}
           maxLength={200}
           aria-invalid={!!error}
           aria-describedby={error ? 'invite-code-error' : 'invite-code-helper'}
         />
         <Button type="button" onClick={redeem} disabled={busy || code.trim().length === 0}>
-          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Connect'}
+          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : t('inviteCodeRedeemer.connect')}
         </Button>
       </div>
 
@@ -141,18 +144,18 @@ export function InviteCodeRedeemer({
           </p>
           <div className="flex gap-2">
             <Button type="button" variant="outline" size="sm" onClick={tryAgain}>
-              Try again
+              {t('inviteCodeRedeemer.tryAgain')}
             </Button>
             {onSkip && (
               <Button type="button" variant="ghost" size="sm" onClick={onSkip}>
-                {skipLabel}
+                {skipLabel ?? t('inviteCodeRedeemer.skipForNow')}
               </Button>
             )}
           </div>
         </div>
       ) : (
         <p id="invite-code-helper" className="text-xs text-muted-foreground">
-          {helper}
+          {helper ?? t('inviteCodeRedeemer.helper')}
         </p>
       )}
     </div>

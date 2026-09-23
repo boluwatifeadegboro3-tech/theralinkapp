@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { invokeFn } from '@/lib/invokeFn';
 
 const BORDER = '#e8e3d8';
@@ -17,6 +18,7 @@ export function TheraWritingSuggestion({
   text: string;
   onPick: (prompt: string) => void;
 }) {
+  const { t } = useTranslation('dashboard');
   const [question, setQuestion] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [used, setUsed] = useState<string[]>([]);
@@ -33,7 +35,7 @@ export function TheraWritingSuggestion({
       setLoading(true);
       const { data } = await invokeFn<{ question?: string }>('generate-reflection-prompts', {
         stage: 'followup',
-        q1: "What's on your mind today?",
+        q1: t('theraWritingSuggestion.openingQuestion'),
         a1: trimmed.slice(-3000),
       });
       setLoading(false);
@@ -67,10 +69,10 @@ export function TheraWritingSuggestion({
           color: MUTED,
         }}
       >
-        Thera suggests
+        {t('theraWritingSuggestion.theraSuggests')}
       </p>
       {loading && !question ? (
-        <p style={{ margin: '6px 0 0', fontSize: 14, color: MUTED }}>Reading what you wrote…</p>
+        <p style={{ margin: '6px 0 0', fontSize: 14, color: MUTED }}>{t('theraWritingSuggestion.readingWhatYouWrote')}</p>
       ) : (
         <button
           type="button"

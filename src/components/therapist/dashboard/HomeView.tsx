@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { channelId } from '@/lib/realtime';
 import { parseISO, startOfDay, endOfDay, subDays, differenceInMinutes } from 'date-fns';
 import { format } from '@/lib/dateFormat';
@@ -31,11 +33,11 @@ interface SessionRow {
   therapist_client_id: string;
 }
 
-function greetingFor(): string {
+function greetingFor(t: TFunction): string {
   const h = new Date().getHours();
-  if (h < 12) return 'Good morning';
-  if (h < 18) return 'Good afternoon';
-  return 'Good evening';
+  if (h < 12) return t('homeView.greeting.morning');
+  if (h < 18) return t('homeView.greeting.afternoon');
+  return t('homeView.greeting.evening');
 }
 
 function moodChipColor(mood: number): string {
@@ -53,10 +55,12 @@ export function HomeView({
   onOpenWorkspace,
   onRemoveDemoClients,
 }: HomeViewProps) {
+  const { t } = useTranslation('therapist');
   const { user, profile } = useAuth();
   const { toast } = useToast();
   const [removingDemo, setRemovingDemo] = useState(false);
   const hasDemoClients = activeClients.some((c) => c.is_demo);
+  const defaultClientName = t('homeView.defaultClientName');
 
   const [todaySessions, setTodaySessions] = useState<SessionRow[]>([]);
   const [loadingSessions, setLoadingSessions] = useState(true);
@@ -221,8 +225,8 @@ export function HomeView({
       setTimeout(() => setNoteSaved(false), 2000);
     } catch (e: any) {
       toast({
-        title: 'Failed to save note',
-        description: e?.message || 'Please try again.',
+        title: t('homeView.saveNoteFailedTitle'),
+        description: e?.message || t('homeView.pleaseTryAgain'),
         variant: 'destructive',
       });
     } finally {
@@ -232,35 +236,36 @@ export function HomeView({
 
   const stats = [
     {
-      label: 'Active Clients',
+      label: t('homeView.stats.activeClients'),
       value: activeClients.length,
-      sub: 'all engaged',
+      sub: t('homeView.stats.allEngaged'),
     },
     {
-      label: 'Sessions Today',
+      label: t('homeView.stats.sessionsToday'),
       value: todaySessions.length,
-      sub: nextSessionTime ? `next at ${nextSessionTime}` : 'none scheduled',
+      sub: nextSessionTime ? t('homeView.stats.nextAt', { time: nextSessionTime }) : t('homeView.stats.noneScheduled'),
     },
     {
-      label: 'Check-ins Today',
+      label: t('homeView.stats.checkInsToday'),
       value: checkInsToday,
-      sub: 'across all clients',
+      sub: t('homeView.stats.acrossAllClients'),
     },
     {
-      label: 'Avg Client Mood',
+      label: t('homeView.stats.avgClientMood'),
       value: moodAvg.current != null ? moodAvg.current : '.',
       sub: moodDelta == null
-        ? 'last 7 days'
+        ? t('homeView.stats.last7Days')
         : moodTrendUp
-          ? `↑ ${Math.abs(moodDelta)} from last week`
+          ? t('homeView.stats.upFromLastWeek', { delta: Math.abs(moodDelta) })
           : moodTrendDown
-            ? `↓ ${Math.abs(moodDelta)} from last week`
-            : 'stable vs last week',
+            ? t('homeView.stats.downFromLastWeek', { delta: Math.abs(moodDelta) })
+            : t('homeView.stats.stableVsLastWeek'),
     },
   ];
 
   // suppress unused-warning for prop reserved for future jump action
   void onJumpToInsights;
+  void sessionsThisWeek;
 
   return (
     <div className="px-5 md:px-8 lg:px-10 py-6 max-w-[1400px] mx-auto space-y-6">
@@ -269,7 +274,7 @@ export function HomeView({
       {hasDemoClients && onRemoveDemoClients && (
         <div className="flex items-center justify-between gap-3 rounded-[18px] border-[1.5px] border-border bg-muted/40 px-4 py-3">
           <span className="text-sm text-muted-foreground">
-            You're exploring with a few sample clients.
+            {t('homeView.demoBanner')}
           </span>
           <button
             type="button"
@@ -284,7 +289,7 @@ export function HomeView({
             }}
             className="text-xs font-medium text-primary underline-offset-4 hover:underline shrink-0 disabled:opacity-50"
           >
-            {removingDemo ? 'Removing…' : 'Remove demo clients'}
+            {removingDemo ? t('homeView.removingDemoClients') : t('homeView.removeDemoClients')}
           </button>
         </div>
       )}
@@ -299,11 +304,11 @@ export function HomeView({
               <Inbox className="h-4 w-4" />
             </span>
             <span className="text-sm font-medium text-foreground">
-              {pendingRequests} client request{pendingRequests === 1 ? '' : 's'} waiting for your response
+              {t('homeView.requestWaiting', { count: pendingRequests })}
             </span>
           </span>
           <span className="text-sm text-primary font-medium shrink-0 inline-flex items-center gap-1">
-            View request<ChevronRight className="h-4 w-4" />
+            {t('homeView.viewRequest')}<ChevronRight className="h-4 w-4" />
           </span>
         </Link>
       )}
@@ -314,13 +319,13 @@ export function HomeView({
       >
         <p className="eyebrow mb-3">{format(new Date(), 'EEEE · MMMM d')}</p>
         <h1 className="font-display font-light text-3xl md:text-[30px] leading-[1.15] tracking-tight text-foreground">
-          {greetingFor()},{' '}
+          {greetingFor(t)},{' '}
           <em className="font-display italic text-primary not-italic font-normal">
             {therapistFullName(profile as any)}
           </em>
         </h1>
         <p className="mt-3 text-sm text-muted-foreground font-sans">
-          {todaySessions.length} session{todaySessions.length === 1 ? '' : 's'} today · {activeClients.length} active client{activeClients.length === 1 ? '' : 's'}
+          {t('homeView.sessionsTodayCount', { count: todaySessions.length })} · {t('homeView.activeClientCount', { count: activeClients.length })}
         </p>
       </section>
 
@@ -350,19 +355,19 @@ export function HomeView({
           </div>
           <div className="min-w-0 flex-1">
             <p className="eyebrow mb-1">
-              {imminent.minutesUntil <= 0 ? 'Starting now' : `In ${imminent.minutesUntil} min`}
+              {imminent.minutesUntil <= 0 ? t('homeView.startingNow') : t('homeView.inMinutes', { count: imminent.minutesUntil })}
             </p>
             <p className="text-sm font-medium text-foreground truncate">
-              Prep for {imminent.client.profile.nickname || 'Client'} · {format(parseISO(imminent.session.scheduled_for), 'h:mm a')}
+              {t('homeView.prepFor', { name: imminent.client.profile.nickname || defaultClientName, time: format(parseISO(imminent.session.scheduled_for), 'h:mm a') })}
             </p>
             <p className="text-[11px] text-muted-foreground mt-0.5">
               {imminent.client.hasRiskFlag
-                ? 'Safety check & crisis assessment'
+                ? t('homeView.prepSafety')
                 : imminent.client.moodTrend === 'down'
-                ? 'Mood trending down. check coping'
+                ? t('homeView.prepMoodDown')
                 : imminent.client.moodTrend === 'up'
-                ? 'Progress review & reinforcement'
-                : 'General check in'}
+                ? t('homeView.prepMoodUp')
+                : t('homeView.prepGeneral')}
             </p>
           </div>
           <button
@@ -370,25 +375,25 @@ export function HomeView({
             className="px-4 h-9 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors shrink-0 inline-flex items-center gap-1.5"
           >
             <FileText className="h-3.5 w-3.5" />
-            Open prep
+            {t('homeView.openPrep')}
           </button>
         </section>
       )}
 
       {/* Today's sessions */}
       <section>
-        <p className="eyebrow mb-3">Today's sessions</p>
+        <p className="eyebrow mb-3">{t('homeView.todaysSessions')}</p>
         {loadingSessions ? (
           <div className="rounded-[18px] bg-card border-[1.5px] border-card-border h-20 animate-pulse" />
         ) : todaySessions.length === 0 ? (
           <div className="rounded-[18px] bg-card border-[1.5px] border-card-border p-5 text-center">
-            <p className="text-sm text-muted-foreground">No sessions scheduled today.</p>
+            <p className="text-sm text-muted-foreground">{t('homeView.noSessionsToday')}</p>
           </div>
         ) : (
           <div className="space-y-2.5">
             {todaySessions.map((s) => {
               const c = activeClients.find((cl) => cl.therapistClientId === s.therapist_client_id);
-              const name = c?.profile.nickname || 'Client';
+              const name = c?.profile.nickname || defaultClientName;
               const mood = c?.lastCheckIn?.mood_int;
               const stress = c?.lastCheckIn?.stress_int;
               const checkInsCount = c?.checkInCount14Days ?? 0;
@@ -408,7 +413,7 @@ export function HomeView({
                     <p className="text-sm font-medium text-foreground truncate">{name}</p>
                     <p className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1.5">
                       <Video className="h-3 w-3" />
-                      {format(parseISO(s.scheduled_for), 'h:mm a')} · Video · {checkInsCount} check in{checkInsCount === 1 ? '' : 's'}
+                      {t('homeView.sessionLine', { time: format(parseISO(s.scheduled_for), 'h:mm a'), count: checkInsCount })}
                     </p>
                   </div>
 
@@ -433,7 +438,7 @@ export function HomeView({
                       disabled={!c}
                       className="px-3 h-8 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors disabled:opacity-50"
                     >
-                      Open
+                      {t('homeView.open')}
                     </button>
                     <button
                       onClick={() => c && onSelectClient(c)}
@@ -441,7 +446,7 @@ export function HomeView({
                       className="px-3 h-8 rounded-full bg-card border-[1.5px] border-card-border text-foreground text-xs font-medium hover:border-primary/40 transition-colors disabled:opacity-50 inline-flex items-center gap-1"
                     >
                       <FileText className="h-3 w-3" />
-                      Notes
+                      {t('homeView.notes')}
                     </button>
                   </div>
                 </div>
@@ -456,7 +461,7 @@ export function HomeView({
         <section>
           <p className="eyebrow mb-3 inline-flex items-center gap-1.5">
             <MessageCircle className="h-3.5 w-3.5" />
-            Awaiting your response
+            {t('homeView.awaitingResponse')}
           </p>
           <div className="space-y-2.5">
             {awaitingResponse.slice(0, 5).map((c) => (
@@ -469,17 +474,17 @@ export function HomeView({
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium text-foreground truncate">
-                    {c.profile.nickname || 'Client'}
+                    {c.profile.nickname || defaultClientName}
                   </p>
                   <p className="text-[11px] text-muted-foreground mt-0.5">
-                    {c.unreadMessages} unread message{c.unreadMessages === 1 ? '' : 's'}
+                    {t('homeView.unreadMessages', { count: c.unreadMessages })}
                   </p>
                 </div>
                 <button
                   onClick={() => onSelectClient(c)}
                   className="px-3 h-8 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors shrink-0"
                 >
-                  Reply
+                  {t('homeView.reply')}
                 </button>
               </div>
             ))}
@@ -492,7 +497,7 @@ export function HomeView({
         <section>
           <p className="eyebrow mb-3 inline-flex items-center gap-1.5" style={{ color: 'hsl(var(--secondary))' }}>
             <AlertTriangle className="h-3.5 w-3.5" />
-            Needs attention
+            {t('homeView.needsAttention')}
           </p>
           <div className="space-y-2.5">
             {alerts.slice(0, 5).map((c) => (
@@ -505,17 +510,17 @@ export function HomeView({
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium text-foreground truncate">
-                    {c.profile.nickname || 'Client'}
+                    {c.profile.nickname || defaultClientName}
                   </p>
                   <p className="text-xs text-secondary/90 mt-0.5">
-                    {c.hasRiskFlag ? 'Risk flag active' : 'Mood trending down'}
+                    {c.hasRiskFlag ? t('homeView.riskFlagActive') : t('homeView.moodTrendingDown')}
                   </p>
                 </div>
                 <button
                   onClick={() => onSelectClient(c)}
                   className="px-3 h-8 rounded-full bg-secondary text-secondary-foreground text-xs font-medium hover:bg-secondary/90 transition-colors shrink-0"
                 >
-                  Reach out
+                  {t('homeView.reachOut')}
                 </button>
               </div>
             ))}
@@ -528,14 +533,13 @@ export function HomeView({
         className="rounded-[20px] p-5"
         style={{ background: 'linear-gradient(135deg, #f0ecff 0%, #e8f6f2 100%)' }}
       >
-        <p className="eyebrow mb-3">Quick note</p>
+        <p className="eyebrow mb-3">{t('homeView.quickNote')}</p>
 
         {internalClients.length === 0 ? (
           <div className="text-sm text-muted-foreground py-2">
             <button onClick={onInviteClick} className="text-primary font-medium underline-offset-4 hover:underline">
-              Add a client
-            </button>{' '}
-            to start writing observations.
+              {t('homeView.addAClient')}
+            </button>{t('homeView.toStartWritingObservations')}
           </div>
         ) : (
           <div className="space-y-3">
@@ -544,10 +548,10 @@ export function HomeView({
               onChange={(e) => setNoteClientId(e.target.value)}
               className="w-full text-sm rounded-xl border-[1.5px] border-card-border bg-[hsl(var(--surface-warm))] px-3 py-2.5 focus:outline-none focus:border-primary transition-colors"
             >
-              <option value="">Select a client…</option>
+              <option value="">{t('homeView.selectClientPlaceholder')}</option>
               {internalClients.map((c) => (
                 <option key={c.id} value={c.client_user_id!}>
-                  {c.profile.nickname || 'Client'}
+                  {c.profile.nickname || defaultClientName}
                 </option>
               ))}
             </select>
@@ -555,7 +559,7 @@ export function HomeView({
             <Textarea
               value={noteText}
               onChange={(e) => setNoteText(e.target.value)}
-              placeholder="Capture an observation, theme, or follow-up…"
+              placeholder={t('homeView.notePlaceholder')}
               rows={3}
               maxLength={500}
               className="text-sm resize-none bg-[hsl(var(--surface-warm))] border-[1.5px]"
@@ -567,7 +571,7 @@ export function HomeView({
                 disabled={!noteText.trim() || !noteClientId || noteSaving}
                 className="px-4 h-9 rounded-full bg-foreground text-background text-xs font-medium hover:bg-foreground/90 transition-colors disabled:opacity-50"
               >
-                {noteSaved ? '✓ Saved' : noteSaving ? 'Saving…' : 'Save Note'}
+                {noteSaved ? t('homeView.saved') : noteSaving ? t('homeView.saving') : t('homeView.saveNote')}
               </button>
             </div>
           </div>
@@ -585,9 +589,9 @@ export function HomeView({
             <ClipboardEdit className="h-5 w-5" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium text-foreground">Open workspace</p>
+            <p className="text-sm font-medium text-foreground">{t('homeView.openWorkspace')}</p>
             <p className="text-[11px] text-muted-foreground mt-0.5">
-              Session notes, agendas, homework and clinical tools in one place.
+              {t('homeView.openWorkspaceDesc')}
             </p>
           </div>
           <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-colors shrink-0" />

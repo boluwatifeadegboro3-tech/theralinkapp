@@ -3,6 +3,37 @@
     "title": "Moderation Dashboard",
     "backToDashboard": "Dashboard"
   },
+  "moderatorPage": {
+    "heading": "Moderator Console",
+    "description": "Manage circles, review flags, and keep the community safe.",
+    "flagsFull": "Risk Flags",
+    "flagsShort": "Flags",
+    "circles": "Circles",
+    "strikes": "Strikes",
+    "logs": "Logs",
+    "couldNotLoad": "Could not load {{what}}",
+    "tryAgain": "Please try again.",
+    "flagResolved": "Flag resolved",
+    "flagResolvedDescription": "The risk flag has been marked as resolved.",
+    "genericError": "Error",
+    "failedToResolveFlag": "Failed to resolve flag.",
+    "strikeAdded": "Strike added",
+    "strikeCount": "User now has {{count}} strike(s).",
+    "failedToAddStrike": "Failed to add strike.",
+    "alreadyObserving": "Already observing",
+    "alreadyObservingDescription": "You are already an observer in this circle.",
+    "joinedAsObserver": "Joined as observer",
+    "joinedAsObserverDescription": "You can now access this circle's meeting link.",
+    "failedToJoinObserver": "Failed to join as observer.",
+    "leftCircle": "Left circle",
+    "leftCircleDescription": "You are no longer observing this circle.",
+    "failedToLeaveCircle": "Failed to leave circle.",
+    "noMeetingLink": "No meeting link",
+    "noMeetingLinkDescription": "Meeting link is not available for this circle.",
+    "riskFlagsLoadLabel": "risk flags",
+    "moderationLogsLoadLabel": "moderation logs",
+    "circlesLoadLabel": "circles"
+  },
   "tabs": {
     "flags": "Risk Flags",
     "circles": "My Circles",
@@ -61,5 +92,49 @@
     "inappropriateContent": "Inappropriate Content",
     "privacyViolation": "Privacy Violation",
     "other": "Other"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Moderator",
+    "roleShort": "Mod",
+    "dashboard": "Dashboard"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Active Risk Flags",
+    "activeCircles": "Active Circles",
+    "recentLogs": "Recent Logs",
+    "usersWithStrikes": "Users with Strikes"
+  },
+  "moderationLogsTab": {
+    "noLogs": "No moderation logs yet."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "No circles available."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "No active risk flags. Great job!"
+  },
+  "observableCircleCard": {
+    "observing": "Observing",
+    "members": "{{count}}/10",
+    "joinMeeting": "Join Meeting",
+    "leaving": "Leaving...",
+    "leave": "Leave",
+    "joining": "Joining...",
+    "observe": "Observe"
+  },
+  "strikeUserCard": {
+    "defaultUser": "User",
+    "strikeCount_one": "{{count}} strike",
+    "strikeCount_other": "{{count}} strikes",
+    "addStrike": "Add Strike",
+    "confirmTitle": "Add Strike",
+    "confirmDescription": "Are you sure you want to add a strike to {{name}}? They currently have {{count}} strike(s).",
+    "defaultUserLower": "this user",
+    "cancel": "Cancel",
+    "adding": "Adding..."
+  },
+  "strikesTab": {
+    "noStrikes": "No users with strikes."
   }
 }

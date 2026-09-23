@@ -1,25 +1,10 @@
-const EXISTING_BENEFITS = [
-  'Secure client reflections and journaling',
-  'AI-supported between-session care',
-  'Better session preparation',
-  'Less administrative work',
-  'More informed therapy sessions',
-];
+import { useTranslation } from 'react-i18next';
 
-const CONTROL_ITEMS = [
-  'Which countries you accept clients from',
-  'Whether you offer online, in-person, or hybrid therapy',
-  'Your availability',
-  'Your fees',
-];
+const EXISTING_BENEFIT_KEYS = ['reflectionsJournaling', 'aiSupportedCare', 'sessionPrep', 'lessAdmin', 'moreInformedSessions'] as const;
 
-const STEPS = [
-  'Create your therapist profile.',
-  'Invite your existing clients to connect.',
-  'Receive secure updates and reflections between sessions.',
-  'Be discovered by people seeking therapy.',
-  'Deliver more informed, continuous care.',
-];
+const CONTROL_ITEM_KEYS = ['countries', 'therapyMode', 'availability', 'fees'] as const;
+
+const STEP_KEYS = ['createProfile', 'inviteClients', 'receiveUpdates', 'beDiscovered', 'deliverCare'] as const;
 
 function Tick() {
   return (
@@ -42,6 +27,8 @@ function Tick() {
 }
 
 export function ExistingClientsSection() {
+  const { t } = useTranslation('landing');
+  const benefits = EXISTING_BENEFIT_KEYS.map((key) => t(`existingClientsSection.benefits.${key}`));
   return (
     <section
       className="px-6 md:px-12 py-20 md:py-28"
@@ -52,16 +39,16 @@ export function ExistingClientsSection() {
           className="font-display text-[30px] md:text-[44px] leading-[1.15] mb-5"
           style={{ color: 'var(--ll-ink)' }}
         >
-          Continue supporting your <em style={{ color: 'var(--ll-sage)' }}>existing clients</em>
+          {t('existingClientsSection.headingLead')} <em style={{ color: 'var(--ll-sage)' }}>{t('existingClientsSection.headingEmphasis')}</em>
         </h2>
         <p className="text-[16px] leading-[1.75] mb-4" style={{ color: 'var(--ll-ink-light)' }}>
-          Therapy doesn't stop when the session ends, yet much of what happens between appointments often goes unseen.
+          {t('existingClientsSection.body1')}
         </p>
         <p className="text-[16px] leading-[1.75] mb-8" style={{ color: 'var(--ll-ink-light)' }}>
-          Theralink helps therapy continue between sessions, allowing clients to stay engaged, supported, and accountable throughout their journey. As a therapist, you receive meaningful insight into your clients' progress before each session, helping you deliver more informed, personalised care while reducing time spent catching up.
+          {t('existingClientsSection.body2')}
         </p>
         <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3">
-          {EXISTING_BENEFITS.map((b) => (
+          {benefits.map((b) => (
             <li
               key={b}
               className="flex items-start gap-3 text-[15px] leading-[1.6]"
@@ -78,6 +65,8 @@ export function ExistingClientsSection() {
 }
 
 export function DiscoverabilitySection() {
+  const { t } = useTranslation('landing');
+  const controlItems = CONTROL_ITEM_KEYS.map((key) => t(`discoverabilitySection.controlItems.${key}`));
   return (
     <section
       className="px-6 md:px-12 py-20 md:py-28"
@@ -88,16 +77,16 @@ export function DiscoverabilitySection() {
           className="font-display text-[30px] md:text-[44px] leading-[1.15] mb-5"
           style={{ color: 'var(--ll-ink)' }}
         >
-          Be discovered by <em style={{ color: 'var(--ll-sage)' }}>people seeking therapy</em>
+          {t('discoverabilitySection.headingLead')} <em style={{ color: 'var(--ll-sage)' }}>{t('discoverabilitySection.headingEmphasis')}</em>
         </h2>
         <p className="text-[16px] leading-[1.75] mb-7" style={{ color: 'var(--ll-ink-light)' }}>
-          Create a professional therapist profile that allows people seeking therapy to discover you, learn about your approach, and connect with you directly through Theralink.
+          {t('discoverabilitySection.body')}
         </p>
         <p className="text-[14px] font-medium mb-4" style={{ color: 'var(--ll-ink)' }}>
-          You remain in complete control by choosing:
+          {t('discoverabilitySection.controlLead')}
         </p>
         <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3 mb-7">
-          {CONTROL_ITEMS.map((c) => (
+          {controlItems.map((c) => (
             <li
               key={c}
               className="flex items-start gap-3 text-[15px] leading-[1.6]"
@@ -109,7 +98,7 @@ export function DiscoverabilitySection() {
           ))}
         </ul>
         <p className="text-[16px] leading-[1.75]" style={{ color: 'var(--ll-ink-light)' }}>
-          Theralink helps bridge the gap between people looking for support and therapists who are ready to help.
+          {t('discoverabilitySection.closing')}
         </p>
       </div>
     </section>
@@ -117,6 +106,8 @@ export function DiscoverabilitySection() {
 }
 
 export function TherapistHowItWorks() {
+  const { t } = useTranslation('landing');
+  const steps = STEP_KEYS.map((key) => t(`therapistHowItWorksSection.steps.${key}`));
   return (
     <section
       id="how-it-works"
@@ -128,16 +119,16 @@ export function TherapistHowItWorks() {
           className="text-[11px] font-medium tracking-[0.18em] uppercase mb-4"
           style={{ color: 'var(--ll-sage)' }}
         >
-          How it works
+          {t('therapistHowItWorksSection.eyebrow')}
         </div>
         <h2
           className="font-display text-[30px] md:text-[44px] leading-[1.15] mb-10"
           style={{ color: 'var(--ll-ink)' }}
         >
-          Five steps to <em style={{ color: 'var(--ll-sage)' }}>connected care</em>
+          {t('therapistHowItWorksSection.headingLead')} <em style={{ color: 'var(--ll-sage)' }}>{t('therapistHowItWorksSection.headingEmphasis')}</em>
         </h2>
         <ol className="flex flex-col">
-          {STEPS.map((s, i) => (
+          {steps.map((s, i) => (
             <li
               key={s}
               className="flex items-start gap-4 py-4"
@@ -161,6 +152,7 @@ export function TherapistHowItWorks() {
 }
 
 export function InternationalBand() {
+  const { t } = useTranslation('landing');
   return (
     <section
       className="px-6 md:px-12 py-20 md:py-24 text-center"
@@ -171,10 +163,10 @@ export function InternationalBand() {
           className="font-display text-[26px] md:text-[38px] leading-[1.2] mb-4"
           style={{ color: '#fff' }}
         >
-          Available internationally
+          {t('internationalBand.heading')}
         </h2>
         <p className="text-[16px] leading-[1.7]" style={{ color: 'rgba(255,255,255,0.85)' }}>
-          Theralink is available to therapists and clients worldwide. You decide which countries you're available to work with, whether you offer online or in-person therapy, and who you choose to accept as clients.
+          {t('internationalBand.body')}
         </p>
       </div>
     </section>

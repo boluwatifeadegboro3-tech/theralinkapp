@@ -10,7 +10,8 @@
     "congratulations": "Parabéns!",
     "youEarned": "Você ganhou a",
     "badge": "insígnia",
-    "continue": "Continuar"
+    "continue": "Continuar",
+    "awesome": "Incrível!"
   },
   "categories": {
     "checkins": "Check-ins",
@@ -45,5 +46,11 @@
     "first_circle": "Participe do seu primeiro círculo de pares",
     "skill_master": "Pratique 10 habilidades diferentes",
     "first_skill": "Pratique sua primeira habilidade"
+  },
+  "list": {
+    "loading": "Carregando conquistas...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Nenhuma conquista desbloqueada ainda.",
+    "keepGoing": "Continue assim para ganhar seu primeiro emblema!"
   }
 }

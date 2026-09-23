@@ -5,7 +5,10 @@
     "subheadline": "简化行政工作，管理您的客户群，在会话之间支持客户，并发展您的业务..所有这些都集成在一个平台中。",
     "cta": "开始使用 Theralink",
     "loginCta": "登录",
-    "trustLine": "基于治疗师的反馈构建。"
+    "trustLine": "基于治疗师的反馈构建。",
+    "osTagline": "现代心理健康服务的操作系统",
+    "toggleTherapist": "我是治疗师",
+    "toggleClient": "我是客户"
   },
   "problem": {
     "title": "治疗在会话结束时并未停止。",
@@ -75,7 +78,9 @@
     ]
   },
   "socialProof": {
-    "title": "早期治疗师反馈"
+    "title": "早期治疗师反馈",
+    "counter": "加入 {{count}}+ 位正在探索 Theralink 的治疗师",
+    "quotesHeading": "早期用户的真实反馈"
   },
   "finalCta": {
     "title": "让治疗在会话之间更有效。",
@@ -88,5 +93,349 @@
     "title": "我为什么创建 Theralink",
     "text": "在看到治疗工作在治疗室之外发生得如此之多后，我创建了 Theralink。我的目标很简单：帮助治疗师在不增加工作量的情况下支持会话之间的客户。",
     "attribution": "Sam Tife，创始人"
+  },
+  "nav": {
+    "howItWorks": "使用方式",
+    "features": "功能特色",
+    "faq": "常见问题",
+    "signIn": "登录",
+    "signUp": "注册"
+  },
+  "heroCards": {
+    "therapist": {
+      "todayEyebrow": "今天 · 4 场疗程",
+      "row1Name": "Amara O.",
+      "row1Time": "下午 2:00",
+      "row2Name": "James K.",
+      "row2Time": "下午 3:30",
+      "row3Name": "Priya S.",
+      "row3Time": "下午 5:00",
+      "prepEyebrow": "疗程准备 · Amara O.",
+      "checkinsLabel": "自上次疗程以来的签到次数",
+      "reflectionsLine": "已记录反思 · 3 次心情记录",
+      "flag": "周二标记为高压力"
+    },
+    "client": {
+      "heading": "你现在感觉怎么样？",
+      "tag1": "焦虑",
+      "tag2": "疲惫",
+      "tag3": "充满希望",
+      "note": "已私密保存。您的治疗师会在下次疗程前看到这些内容。"
+    }
+  },
+  "emailCapture": {
+    "placeholder": "您的电子邮箱",
+    "button": "获取抢先体验资格",
+    "success": "您已加入名单，我们会与您联系。",
+    "duplicate": "您已在名单中，谢谢！",
+    "error": "出现了一些问题，请重试。"
+  },
+  "faq": {
+    "heading": "常见问题",
+    "subheading": "治疗师在开始使用前最常问的问题。",
+    "q1": {
+      "question": "Theralink 是否符合 GDPR 和英国数据保护法（UK-DPA）？",
+      "answer": "客户数据在传输和存储过程中均受加密保护，并通过访问控制限制可查看数据的人员。详细的数据存放位置和保留期限，请阅读我们完整的<privacy>隐私政策</privacy>。"
+    },
+    "q2": {
+      "question": "Theralink 是否符合 HIPAA 标准？",
+      "answer": "Theralink 按照与 HIPAA 一致的标准设计（加密、访问控制、审计日志）。我们目前尚未签署业务伙伴协议（BAA），因此美国受管辖机构在用于临床用途前应自行评估其合规需求。"
+    },
+    "q3": {
+      "question": "我要如何邀请我的客户？",
+      "answer": "您可以从治疗师控制台发送个人化邮件邀请。您的客户在一分钟内即可完成注册并加入您的服务名单，且对他们完全免费。"
+    },
+    "q4": {
+      "question": "这对我的客户真的是免费的吗？",
+      "answer": "是的。Theralink 采用治疗师付费模式，您的客户无需支付任何费用。请查看<pricing>治疗师定价</pricing>。"
+    },
+    "q5": {
+      "question": "如果我取消账户，客户数据会怎样？",
+      "answer": "您的客户会保留他们自己的个人账户和历史记录，只是您将失去治疗师控制台的访问权限。数据保留遵循我们的数据处理协议（DPA），客户可随时导出或删除自己的数据。"
+    },
+    "q6": {
+      "question": "Theralink 是危机服务吗？",
+      "answer": "不是。Theralink 在疗程之间为客户提供支持，但不能替代治疗或紧急护理。如果您或您的客户正处于危机中，请使用<help>当地紧急资源</help>。"
+    }
+  },
+  "footer": {
+    "tagline": "现代心理健康服务的操作系统。"
+  },
+  "clientHero": {
+    "headlineA": "你不必",
+    "headlineEm": "等待",
+    "headlineB": "到下周",
+    "sub": "Theralink 是一个温和的空间，让你在疗程之间签到、反思、感受支持——无论你现在是否有治疗师。",
+    "cta": "开始使用 →"
+  },
+  "whatItIs": {
+    "eyebrow": "Theralink 是什么",
+    "headline": "疗程之间的一片安静空间。",
+    "body1": "Theralink 是一个小而平静的空间，让你与自己对话——在心情沉重时、在察觉到变化时，或只是需要片刻安顿自己时。",
+    "body2": "它不是危机服务，也无法替代治疗，而是那段“中间时光”——周四的夜晚、漫长的周末，或下次预约前的空档。",
+    "body3": "无论你是否在 Theralink 上有治疗师，它都同样适用。如果有，你写下的内容可以为治疗师提供温和的背景信息；如果没有，这些内容就只属于你——一个安放心事的私密角落。"
+  },
+  "howItWorksClient": {
+    "eyebrow": "使用方式",
+    "headline": "在需要的日子里，迈出小小的一步。",
+    "steps": {
+      "1": {
+        "title": "记录",
+        "body": "每当思绪变得嘈杂时，只需两分钟、轻轻一点，它们就能从脑海中释放出来，而不是一直困在那里。无需书写。"
+      },
+      "2": {
+        "title": "梳理",
+        "body": "Theralink 将你刚刚说出的感受，转化为几个小小的步骤，适合你此刻真实的状态，而不是你原本计划的样子。"
+      },
+      "3": {
+        "title": "改善",
+        "body": "看见你在单独某一天内无法察觉的模式。进步，以及终于能为之命名的语言——属于你，是否分享，由你决定。"
+      },
+      "4": {
+        "title": "感觉更好",
+        "body": "不会一夜之间发生，也不会每天都有，但会一点点变得更容易承受，有些日子，甚至会彻底轻松起来。"
+      }
+    }
+  },
+  "privacy": {
+    "eyebrow": "隐私优先的设计",
+    "headlineA": "你写下的内容",
+    "headlineB": "始终属于你。",
+    "items": {
+      "1": "通过加密和访问控制加以保护。",
+      "2": "默认私密——由你决定与已连接的治疗师分享哪些内容。",
+      "3": "在设置中管理、导出和删除你的信息。保留期限详见我们的隐私政策。"
+    }
+  },
+  "quoteBandClient": {
+    "text": "“有个地方可以放下心事，哪怕暂时没有人在那里倾听。”",
+    "attr": "客户们的心声"
+  },
+  "finalCtaClient": {
+    "headlineA": "你不必",
+    "headlineB": "独自扛下所有。",
+    "sub": "开启你的私密空间，不到两分钟即可完成。",
+    "cta": "开始使用 →",
+    "trustLine": "客户免费 · 无需信用卡 · 总部位于英国"
+  },
+  "featuresGrid": {
+    "headingLead": "使用",
+    "headingEmphasis": "Theralink 会带来什么改变",
+    "subheading": "为客户带来更好的成效，同时不增加您的行政工作量。",
+    "items": {
+      "keepWorking": {
+        "title": "客户在疗程之间持续投入",
+        "body": "反思、日记记录与引导式工具，让进步在你见不到他们的六天里持续发生。"
+      },
+      "walkInKnowing": {
+        "title": "疗程开始前你已心中有数",
+        "body": "简明易读地呈现这两周的真实情况，无需猜测，也无需十分钟的补充说明。"
+      },
+      "fewerAdminHours": {
+        "title": "更少行政时间",
+        "body": "笔记、任务、日程安排和客户档案集中在一处，让你的夜晚属于自己。"
+      },
+      "fewerClientsDrift": {
+        "title": "更少客户流失",
+        "body": "预约之间的温和联系让人们保持投入，从而带来更稳定的出席率。"
+      },
+      "newClientsFindYou": {
+        "title": "新客户找到你",
+        "body": "专业档案页面，让正在寻找治疗师的人们看到你，并按你设定的条件与你建立联系。"
+      }
+    }
+  },
+  "finalCtaDark": {
+    "headingLead": "加入提供",
+    "headingEmphasis": "更紧密关怀的治疗师行列。",
+    "body": "Theralink 由治疗师与治疗师共同打造，并围绕真实临床实践持续打磨。加入这个平台，帮助你巩固客户关系、减轻行政负担，也让寻求治疗的人们更容易发现你、与你建立联系。",
+    "cta": "创建您的治疗师账户 →",
+    "trustLine": "免费开始 · 无需信用卡"
+  },
+  "heroPreviewCards": {
+    "therapist": {
+      "ariaLabel": "Theralink 治疗师仪表板预览，显示客户名单、今日疗程和一条提醒",
+      "dateEyebrow": "今天 · 周二 6月4日",
+      "greeting": "下午好，",
+      "name": "Dr. Reeves",
+      "sessionsAlertLine": "今日 2 场疗程 · 1 条提醒",
+      "statActiveLabel": "活跃",
+      "statActiveSub": "全部积极参与",
+      "statTodayLabel": "今天",
+      "statTodaySub": "下一场 下午 2:00",
+      "statCheckInsLabel": "签到次数",
+      "statCheckInsSub": "本周",
+      "statAvgMoodLabel": "平均心情",
+      "statAvgMoodSub": "↓ 较上次下降",
+      "clientName": "Amara Osei",
+      "stressFlag": "周二标记为高压力"
+    },
+    "client": {
+      "ariaLabel": "Theralink 应用预览，显示早间问候语、每周签到连续天数和快速签到心情选择器",
+      "dateEyebrow": "周日 · 8月30日",
+      "greeting": "早上好",
+      "slowDownLine": "在这里，我们可以让一切慢下来。",
+      "checkedInPrefix": "本周你已签到",
+      "checkedInSuffix": "次",
+      "quickCheckInEyebrow": "快速签到",
+      "quickCheckInQuestion": "你现在感觉怎么样？",
+      "privacyNote": "已私密保存。它属于你，是否分享，由你决定。",
+      "faceRough": "很糟",
+      "faceLow": "低落",
+      "faceOkay": "还好",
+      "faceGood": "不错",
+      "faceGreat": "很好"
+    }
+  },
+  "existingClientsSection": {
+    "headingLead": "持续支持你的",
+    "headingEmphasis": "现有客户",
+    "body1": "治疗不会随着疗程结束而停止，但预约之间发生的许多事情往往无人看见。",
+    "body2": "Theralink 帮助治疗在疗程之间得以延续，让客户在整个旅程中保持投入、获得支持并保持自我负责。作为治疗师，您可以在每次疗程前获得关于客户进展的有意义的洞察，帮助您提供更有依据、更个性化的关怀，同时减少花在了解近况上的时间。",
+    "benefits": {
+      "reflectionsJournaling": "安全的客户反思与日记记录",
+      "aiSupportedCare": "AI 辅助的疗程间关怀",
+      "sessionPrep": "更充分的疗程准备",
+      "lessAdmin": "更少的行政工作",
+      "moreInformedSessions": "更有依据的治疗疗程"
+    }
+  },
+  "discoverabilitySection": {
+    "headingLead": "被",
+    "headingEmphasis": "寻求治疗的人发现",
+    "body": "创建专业的治疗师档案，让寻求治疗的人发现你、了解你的治疗方式，并可以直接通过 Theralink 与你建立联系。",
+    "controlLead": "您可以完全自主选择：",
+    "controlItems": {
+      "countries": "接受哪些国家的客户",
+      "therapyMode": "提供线上、线下还是混合式治疗",
+      "availability": "您的可预约时间",
+      "fees": "您的收费标准"
+    },
+    "closing": "Theralink 帮助弥合寻求支持的人们与愿意提供帮助的治疗师之间的距离。"
+  },
+  "therapistHowItWorksSection": {
+    "eyebrow": "使用方式",
+    "headingLead": "五个步骤，实现",
+    "headingEmphasis": "更紧密的关怀",
+    "steps": {
+      "createProfile": "创建您的治疗师档案。",
+      "inviteClients": "邀请您现有的客户建立连接。",
+      "receiveUpdates": "在疗程之间安全接收更新与反思内容。",
+      "beDiscovered": "被寻求治疗的人发现。",
+      "deliverCare": "提供更有依据、更连续的关怀。"
+    }
+  },
+  "internationalBand": {
+    "heading": "面向全球开放",
+    "body": "Theralink 面向全球的治疗师和客户开放。您可以自行决定与哪些国家的人合作、是提供线上还是线下治疗，以及接受哪些客户。"
+  },
+  "trustGovernance": {
+    "eyebrow": "信任与临床治理",
+    "headingLead": "经得起",
+    "headingEmphasis": "专业审视的构建",
+    "items": {
+      "evidenceInformed": {
+        "title": "循证设计",
+        "body": "工具借鉴 CBT、ACT、DBT 及正念练习，并结合 PHQ-9、GAD-7、WHO-5 等经过验证的测量工具。",
+        "cta": "查看临床证据"
+      },
+      "aiAssists": {
+        "title": "AI 辅助而非决策",
+        "body": "AI 负责总结和提示，不进行诊断、治疗或临床决策，临床责任始终由您承担。",
+        "cta": "了解 AI 的使用方式"
+      },
+      "security": {
+        "title": "安全与保密",
+        "body": "传输和存储均加密，实行行级访问控制，每条客户记录的数据归属清晰明确。",
+        "cta": "查看安全与隐私详情"
+      }
+    },
+    "disclaimer": "Theralink 是治疗的辅助工具，不能替代临床判断，也不是紧急或危机服务。",
+    "visitTrustCentre": "访问信任中心"
+  },
+  "finalCtaClientCard": {
+    "headingLead": "为那些",
+    "headingEmphasis": "中间的日子",
+    "sub": "开启你的私密空间，不到两分钟即可完成。",
+    "cta": "从 Theralink 开始 →",
+    "signInLink": "已有账户？登录",
+    "trustLine": "免费开始 · 无需信用卡 · 可独立使用，也可在有需要时连接治疗师"
+  },
+  "whatItIsSupport": {
+    "eyebrow": "为我自己",
+    "headingLead": "我需要",
+    "headingEmphasis": "支持",
+    "subheading": "你不必正在接受治疗才能使用 Theralink，你只需要是一个正背负着什么、想要一个比自己脑海更安静的地方来放下它的人。",
+    "quote": "“如果你有治疗师，可以与他们连接；如果没有，也完全没关系。”",
+    "bullets": {
+      "daysStopBlurring": {
+        "title": "日子不再模糊成一片",
+        "body": "情绪涌起的那一刻，就能私密签到，看清究竟发生了什么。"
+      },
+      "noticePatterns": {
+        "title": "你开始察觉自己的规律",
+        "body": "什么让艰难的日子更艰难，什么又真正地、悄悄地有帮助。"
+      },
+      "hardMomentsSomewhere": {
+        "title": "艰难的时刻有处可去",
+        "body": "针对情绪螺旋、不堪重负、愤怒、悲伤、麻木或需要扎根时刻的小型引导式练习。"
+      },
+      "notAlone": {
+        "title": "你不是一个人在面对",
+        "body": "Thera 会记住你告诉过它的事，你永远不必重新解释，也不用从零开始。"
+      },
+      "startToFeelBetter": {
+        "title": "你开始感觉好一些",
+        "body": "不是瞬间发生，也不是每一天，但会随着时间变得更稳定，也更像你自己。"
+      },
+      "supportTapAway": {
+        "title": "支持从不遥远",
+        "body": "适用于您所在国家的危机资源，一旦需要，随时可用。"
+      }
+    }
+  },
+  "trustCentre": {
+    "meta": {
+      "title": "信任中心",
+      "description": "Theralink 信任中心：安全性、隐私、临床证据、AI 透明度与 GDPR 合规信息，一站汇总。"
+    },
+    "backToHome": "返回首页",
+    "heading": "信任中心",
+    "tagline": "您的隐私、安全与信任，是我们打造一切的核心。",
+    "intro": "在 Theralink，我们深知心理健康信息是一个人可以分享的最敏感的数据之一。保护这些信息，是我们最重要的责任之一。我们所构建的一切，都以隐私、透明、安全和负责任地使用技术为准则。",
+    "cards": {
+      "security": {
+        "title": "安全与隐私",
+        "body": "了解我们如何保护您的个人信息、保障基础设施安全并守护您的数据。",
+        "cta": "了解更多"
+      },
+      "clinical": {
+        "title": "临床证据",
+        "body": "了解支撑 Theralink 的研究成果、循证方法和经过验证的评估工具。",
+        "cta": "查看证据"
+      },
+      "ai": {
+        "title": "AI 透明度",
+        "body": "准确了解 AI 在 Theralink 中的使用方式、人工监督存在于何处，以及 AI 绝不会做什么。",
+        "cta": "了解更多"
+      },
+      "compliance": {
+        "title": "隐私与合规",
+        "body": "我们如何处理隐私与数据保护，并在适用情况下提供地区性详情。",
+        "cta": "查看合规信息"
+      }
+    },
+    "moreDocs": "更多文档",
+    "links": {
+      "officialTheralink": "Theralink 官方信息",
+      "securityFaq": "安全常见问题",
+      "privacyPolicy": "隐私政策",
+      "dpa": "数据处理协议",
+      "incidentResponse": "事件响应",
+      "safeguarding": "保护政策",
+      "terms": "使用条款"
+    },
+    "questionsPrefix": "对隐私或安全有疑问？请发邮件至",
+    "disclaimer": "本页面由 Theralink 团队维护，用于解答关于本平台的常见安全与隐私问题。它描述的是我们自身的实践，并非独立认证或审计结果。"
   }
 }

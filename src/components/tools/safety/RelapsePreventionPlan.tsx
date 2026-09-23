@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -32,6 +33,7 @@ const LIST_SECTIONS = [
 ];
 
 export function RelapsePreventionPlan() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const { toast } = useToast();
   const [plan, setPlan] = useState<RelapsePlan>(EMPTY_PLAN);
@@ -67,7 +69,10 @@ export function RelapsePreventionPlan() {
       tool_type: 'relapse_prevention',
       entry_data: plan as any,
     }]);
-    toast({ title: 'Plan saved', description: 'Your relapse prevention plan has been updated.' });
+    toast({
+      title: t('relapsePreventionPlan.toastSavedTitle', 'Plan saved'),
+      description: t('relapsePreventionPlan.toastSavedDesc', 'Your relapse prevention plan has been updated.'),
+    });
   }
 
   function addItem(key: keyof RelapsePlan) {
@@ -91,18 +96,18 @@ export function RelapsePreventionPlan() {
         <CardHeader>
           <CardTitle className="text-base font-bold flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-primary" />
-            Relapse Prevention Plan
+            {t('relapsePreventionPlan.title', 'Relapse Prevention Plan')}
           </CardTitle>
           <p className="text-sm text-muted-foreground">
-            Identify your risks and build a plan to stay on track. Review this regularly with your therapist.
+            {t('relapsePreventionPlan.description', 'Identify your risks and build a plan to stay on track. Review this regularly with your therapist.')}
           </p>
         </CardHeader>
         <CardContent className="space-y-6">
           {LIST_SECTIONS.map(({ key, title, subtitle, placeholder }) => (
             <div key={key} className="space-y-2">
               <div>
-                <p className="text-sm font-semibold text-foreground">{title}</p>
-                <p className="text-xs text-muted-foreground">{subtitle}</p>
+                <p className="text-sm font-semibold text-foreground">{t(`relapsePreventionPlan.sections.${key}.title`, title)}</p>
+                <p className="text-xs text-muted-foreground">{t(`relapsePreventionPlan.sections.${key}.subtitle`, subtitle)}</p>
               </div>
               <div className="space-y-1">
                 {(plan[key] as string[]).map((item, i) => (
@@ -114,7 +119,7 @@ export function RelapsePreventionPlan() {
               </div>
               <div className="flex gap-2">
                 <Input
-                  placeholder={placeholder}
+                  placeholder={t(`relapsePreventionPlan.sections.${key}.placeholder`, placeholder)}
                   value={inputs[key] || ''}
                   onChange={e => setInputs(prev => ({ ...prev, [key]: e.target.value }))}
                   onKeyDown={e => e.key === 'Enter' && addItem(key)}
@@ -126,10 +131,10 @@ export function RelapsePreventionPlan() {
           ))}
 
           <div className="space-y-2">
-            <p className="text-sm font-semibold text-foreground">My commitments</p>
-            <p className="text-xs text-muted-foreground">What are you committing to? Write it in your own words.</p>
+            <p className="text-sm font-semibold text-foreground">{t('relapsePreventionPlan.commitmentsLabel', 'My commitments')}</p>
+            <p className="text-xs text-muted-foreground">{t('relapsePreventionPlan.commitmentsSubtitle', 'What are you committing to? Write it in your own words.')}</p>
             <Textarea
-              placeholder="e.g., I commit to reaching out before things get worse..."
+              placeholder={t('relapsePreventionPlan.commitmentsPlaceholder', 'e.g., I commit to reaching out before things get worse...')}
               value={plan.commitments}
               onChange={e => setPlan(prev => ({ ...prev, commitments: e.target.value }))}
               className="text-sm min-h-[80px]"
@@ -138,7 +143,7 @@ export function RelapsePreventionPlan() {
 
           <Button onClick={savePlan} className="w-full">
             <Save className="h-4 w-4 mr-2" />
-            Save prevention plan
+            {t('relapsePreventionPlan.saveButton', 'Save prevention plan')}
           </Button>
         </CardContent>
       </Card>

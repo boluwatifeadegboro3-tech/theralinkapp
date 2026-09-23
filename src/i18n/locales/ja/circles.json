@@ -65,5 +65,86 @@
     "thursday": "木曜日",
     "friday": "金曜日",
     "saturday": "土曜日"
+  },
+  "circlesPage": {
+    "title": "ピアサークル",
+    "subtitle": "モデレーターが進行するグループサポートセッションです。個別メッセージはできません。安心できる境界線を守っています。",
+    "pagePurpose": "少人数の、モデレーターが進行するピアグループで、あなたと似た経験を分かち合いましょう。",
+    "explainer": "サークルは、モデレーターが進行するライブのグループセッションです。訓練を受けたモデレーターが各回を開始し、進行します。メンバーになると参加リンクが表示されます。",
+    "riskFlagNotice": "現在、サークルへのアクセスが一時的に制限されています。<link>ヘルプページ</link>をご覧ください。",
+    "couldNotLoadCircles": "サークルを読み込めませんでした。通信環境か、私たちのサーバー側に一時的な問題があるかもしれません。",
+    "tryAgain": "もう一度試す",
+    "allSessionsFull": "すべてのセッションが満員です",
+    "allCirclesFullNotice": "このトピックのサークルは現在すべて満員です。ウェイトリストに登録すると、空きが出たときや新しいサークルが作成されたときにお知らせします。",
+    "anotherCircle": "別のサークル",
+    "premiumGate": {
+      "title": "ピアサークルはプレミアム機能です",
+      "description": "モデレーターが進行する安心できるグループセッションで、似た経験を持つ人たちとつながりましょう。",
+      "features": [
+        "11のトピック別サポートグループ",
+        "毎週のライブセッション",
+        "専門モデレーターによる進行",
+        "構成されたアジェンダ"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "サークルを読み込めませんでした",
+      "couldNotLoadDesc": "引っ張って更新するか、しばらくしてからもう一度お試しください。",
+      "errorTitle": "エラー",
+      "somethingWentWrong": "問題が発生しました。",
+      "onWaitlistTitle": "ウェイトリストに登録しました",
+      "onWaitlistDesc": "空きが出たとき、または新しいセッションが予定されたときにお知らせします。",
+      "alreadyInCircleTitle": "すでにサークルに参加しています",
+      "alreadyInCircleDesc": "あなたは{{circle}}のメンバーです。別のサークルに参加するには、まずこちらを退会してください。",
+      "oneCircleAtATime": "同時にアクティブにできるサークルは1つだけです。まず現在のサークルを退会してください。",
+      "alreadyMemberTitle": "すでにメンバーです",
+      "alreadyMemberDesc": "あなたはすでにこのサークルのアクティブなメンバーです。",
+      "joinedCircleTitle": "サークルに参加しました",
+      "joinedCircleDesc": "サークルへようこそ！今後のセッション予定をご確認ください。",
+      "leftCircleTitle": "サークルを退会しました",
+      "leftCircleDesc": "サークルを退会しました。",
+      "welcomeToCircleTitle": "サークルへようこそ！",
+      "welcomeToCircleDesc": "あなたは今、アクティブなメンバーです。今後のセッション予定をご確認ください。",
+      "inviteDeclinedTitle": "招待を辞退しました",
+      "inviteDeclinedDesc": "ウェイトリストから削除されました。",
+      "reportSubmittedTitle": "報告を送信しました",
+      "reportSubmittedDesc": "コミュニティを安全に保つためにご協力いただきありがとうございます。"
+    }
+  },
+  "communityRulesCard": {
+    "title": "コミュニティルール",
+    "rules": [
+      "自傷行為の方法や生々しい描写は控えてください。",
+      "診断や医学的アドバイスはご遠慮ください。",
+      "敬意を持って接してください：嫌がらせ、脅迫、憎悪表現、強要は禁止です。",
+      "勧誘、スパム、プラットフォーム外への誘導は禁止です。",
+      "セッションのアジェンダと時間制限を守ってください。",
+      "プライバシーを尊重してください。個人を特定できる情報は共有しないでください。"
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "セッションアジェンダ：{{title}}",
+    "objective": "目的",
+    "sessionSteps": "セッションの流れ",
+    "guidedExercise": "ガイド付きエクササイズ"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "空きが出ました！",
+    "spotAvailableFor": "{{circleTitle}}に参加できる空きがあります。",
+    "defaultCircleName": "サークル",
+    "acceptJoin": "承諾して参加する",
+    "decline": "辞退する",
+    "expired": "期限切れ",
+    "remainingHoursMinutes": "残り{{hours}}時間{{minutes}}分",
+    "remainingMinutes": "残り{{minutes}}分"
+  },
+  "myCirclesSection": {
+    "heading": "マイサークル",
+    "activeMember": "アクティブメンバー",
+    "scheduleTBC": "スケジュール未定",
+    "dayPlural": "毎週{{day}}曜日",
+    "joinSession": "セッションに参加",
+    "noLinkYet": "リンクはまだありません",
+    "leave": "退会する"
   }
 }

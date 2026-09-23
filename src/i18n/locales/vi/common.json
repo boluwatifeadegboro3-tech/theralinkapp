@@ -57,7 +57,41 @@
     "dueDate": "Hạn {{date}}",
     "statusCompleted": "Đã hoàn thành",
     "statusInProgress": "Đang thực hiện",
-    "statusPending": "Đang chờ"
+    "statusPending": "Đang chờ",
+    "invitationPending": "Đang chờ chấp nhận",
+    "invitationPendingDesc": "Yêu cầu kết nối của bạn với {{name}} đang chờ họ chấp nhận. Bạn sẽ có thể nhắn tin và đặt lịch buổi trị liệu tại đây ngay khi họ đồng ý.",
+    "myTherapists": "Nhà trị liệu của tôi",
+    "disconnect": "Ngắt kết nối",
+    "disconnecting": "Đang ngắt kết nối…",
+    "disconnectConfirmTitle": "Ngắt kết nối với {{name}}?",
+    "disconnectConfirmDesc": "Bạn sẽ không còn chia sẻ check-in, bài tập hay tin nhắn với nhà trị liệu này nữa. Bạn có thể kết nối lại sau bằng lời mời. Việc này không xóa tài khoản hay dữ liệu của bạn.",
+    "keepConnection": "Giữ kết nối",
+    "couldNotDisconnect": "Không thể ngắt kết nối",
+    "disconnected": "Đã ngắt kết nối",
+    "disconnectedDesc": "Bạn không còn kết nối với nhà trị liệu này nữa.",
+    "yourPendingRequests": "Yêu cầu đang chờ của bạn",
+    "awaitingTherapist": "Đang chờ nhà trị liệu",
+    "cancelling": "Đang hủy…",
+    "requestCancelled": "Đã hủy yêu cầu",
+    "couldNotCancelRequest": "Không thể hủy yêu cầu.",
+    "availability": "Lịch trống",
+    "start": "Bắt đầu",
+    "markComplete": "Đánh dấu hoàn thành",
+    "useAvailabilityTab": "Dùng tab Lịch trống để yêu cầu một buổi trị liệu.",
+    "selectSlotDesc": "Chọn một khung giờ trống bên dưới để yêu cầu buổi trị liệu với {{name}}.",
+    "noAvailability": "Chưa có lịch trống nào. Hãy nhờ nhà trị liệu cập nhật lịch của họ.",
+    "request": "Yêu cầu",
+    "requestSession": "Yêu cầu buổi trị liệu",
+    "proposedTime": "Thời gian đề xuất:",
+    "addNotePlaceholder": "Thêm ghi chú cho nhà trị liệu (không bắt buộc)…",
+    "sendRequest": "Gửi yêu cầu",
+    "completeAssignment": "Hoàn thành bài tập",
+    "completionNotePlaceholder": "Chia sẻ suy nghĩ hoặc ghi chú (không bắt buộc)…",
+    "requestConfirmSoon": "Nhà trị liệu của bạn sẽ xác nhận sớm.",
+    "assignmentCompleted": "Đã hoàn thành bài tập!",
+    "couldNotCompleteAssignment": "Không thể hoàn thành bài tập.",
+    "couldNotSubmitRequest": "Không thể gửi yêu cầu.",
+    "genericError": "Lỗi"
   },
   "actions": {
     "save": "Lưu",
@@ -278,6 +312,358 @@
       "question": "Có điều gì bạn muốn chúng tôi biết trước khi bắt đầu không?",
       "placeholder": "Không bắt buộc. Chia sẻ bất cứ điều gì giúp chúng tôi cá nhân hóa trải nghiệm của bạn.",
       "therapistPlaceholder": "Không bắt buộc. Hãy cho chúng tôi biết về hoạt động hành nghề, đối tượng khách hàng hoặc mục tiêu của bạn."
+    }
+  },
+  "contactPage": {
+    "title": "Liên hệ",
+    "subtitle": "Bạn có câu hỏi hay muốn tìm hiểu thêm? Hãy liên hệ với đội ngũ của chúng tôi.",
+    "sendEmail": "Gửi email cho chúng tôi",
+    "backToHome": "Về trang chủ"
+  },
+  "unsubscribePage": {
+    "title": "Hủy đăng ký nhận email từ Theralink",
+    "subtitle": "Quản lý tùy chọn email của bạn",
+    "noToken": "Không có mã hủy đăng ký.",
+    "invalidToken": "Mã không hợp lệ.",
+    "invalidOrExpired": "Liên kết không hợp lệ hoặc đã hết hạn.",
+    "couldNotValidate": "Không thể xác thực liên kết.",
+    "somethingWentWrong": "Đã xảy ra lỗi.",
+    "validatingLink": "Đang xác thực liên kết…",
+    "confirmPrompt": "Nhấn bên dưới để xác nhận bạn không muốn nhận các email này nữa.",
+    "confirmButton": "Xác nhận hủy đăng ký",
+    "processing": "Đang xử lý…",
+    "successMessage": "Bạn đã hủy đăng ký thành công. Chúng tôi sẽ không gửi email cho bạn nữa.",
+    "alreadyMessage": "Bạn đã hủy đăng ký trước đó."
+  },
+  "appGuidePage": {
+    "title": "Khám phá Theralink",
+    "subtitle": "Mọi thứ có sẵn để hỗ trợ bạn",
+    "everythingAvailable": "Mọi thứ dành cho bạn",
+    "notSureWhereToStart": "Chưa biết bắt đầu từ đâu?",
+    "goByHowYouFeel": "Hãy chọn theo cảm giác của bạn ngay lúc này.",
+    "tailoredForGoals": "Phù hợp với mục tiêu của bạn",
+    "tipsTitle": "Mẹo cho hành trình của bạn",
+    "tips": {
+      "consistency": "<strong>Đều đặn quan trọng hơn cường độ</strong>. Check-in 2 phút mỗi ngày có giá trị hơn một giờ mỗi tháng.",
+      "startSmall": "<strong>Bắt đầu từ điều nhỏ</strong>. Chọn một lộ trình hoặc một kỹ năng và thử thật sự trước khi khám phá cái khác.",
+      "beHonest": "<strong>Hãy thành thật</strong>. Các check-in của bạn hoàn toàn riêng tư. Dữ liệu càng chân thực, bạn càng nhận được thông tin chi tiết tốt hơn.",
+      "askForHelp": "<strong>Đừng ngại tìm giúp đỡ</strong>. Dùng công cụ bình tĩnh khẩn cấp bất cứ khi nào bạn cần. Không có ngưỡng nào là \"đủ tệ\" mới được dùng."
+    },
+    "tags": {
+      "core": "Cốt lõi",
+      "ai": "AI",
+      "tools": "Công cụ",
+      "community": "Cộng đồng",
+      "crisis": "Khủng hoảng",
+      "reflect": "Suy ngẫm",
+      "insights": "Thông tin chi tiết",
+      "professional": "Chuyên nghiệp",
+      "programme": "Chương trình"
+    },
+    "features": {
+      "dailyCheckIn": {
+        "title": "Check-in hằng ngày",
+        "description": "Ghi lại tâm trạng và mức độ căng thẳng của bạn trong chưa đầy một phút. Theo dõi các biến đổi cảm xúc theo thời gian."
+      },
+      "talkToThera": {
+        "title": "Trò chuyện với Thera",
+        "description": "Người bạn đồng hành AI luôn sẵn sàng 24/7 để hỗ trợ cảm xúc, suy ngẫm và định hướng cho bạn."
+      },
+      "skillLibrary": {
+        "title": "Thư viện kỹ năng",
+        "description": "Các bài tập grounding, hít thở và tái cấu trúc nhận thức dựa trên bằng chứng khoa học, dùng bất cứ lúc nào."
+      },
+      "guidedTracks": {
+        "title": "Lộ trình hướng dẫn",
+        "description": "Các mô-đun trị liệu từng bước về lo âu, kiệt sức, khả năng phục hồi và nhiều hơn nữa."
+      },
+      "peerCircles": {
+        "title": "Vòng kết nối đồng hành",
+        "description": "Tham gia các nhóm hỗ trợ nhỏ, có kiểm duyệt cùng những người có hành trình tương tự."
+      },
+      "emergencyCalm": {
+        "title": "Bình tĩnh khẩn cấp",
+        "description": "Công cụ ổn định tức thì và nguồn hỗ trợ khủng hoảng cho những khoảnh khắc quá tải."
+      },
+      "journal": {
+        "title": "Nhật ký",
+        "description": "Viết tự do và riêng tư. Các gợi ý hướng dẫn giúp bạn xử lý và suy ngẫm."
+      },
+      "myProgress": {
+        "title": "Tiến trình của tôi",
+        "description": "Trực quan hóa hành trình cảm xúc của bạn — chuỗi ngày liên tục, xu hướng tâm trạng và các cột mốc."
+      },
+      "reflections": {
+        "title": "Suy ngẫm",
+        "description": "Xem lại các suy ngẫm trước đây và nhận ra những chủ đề lặp lại trong suy nghĩ của bạn."
+      },
+      "findTherapist": {
+        "title": "Tìm nhà trị liệu",
+        "description": "Kết nối với nhà trị liệu đã được xác minh để được hỗ trợ chuyên nghiệp, lâu dài."
+      },
+      "stabilitySprint": {
+        "title": "Chặng nước rút ổn định",
+        "description": "Chương trình tập trung 7 ngày giúp xây dựng lại sự ổn định và thói quen lành mạnh hằng ngày."
+      },
+      "getHelp": {
+        "title": "Nhận trợ giúp",
+        "description": "Nguồn hỗ trợ khủng hoảng, đường dây nóng và liên hệ khẩn cấp trên toàn thế giới."
+      },
+      "breathingExercises": {
+        "title": "Bài tập hít thở",
+        "description": "Các nhịp thở có hướng dẫn giúp giảm lo âu và điều hòa hệ thần kinh."
+      },
+      "moodInsights": {
+        "title": "Thông tin tâm trạng",
+        "description": "Thông tin chi tiết được hỗ trợ bởi AI dựa trên các mẫu check-in và dữ liệu cảm xúc của bạn."
+      }
+    },
+    "goals": {
+      "manageAnxiety": "Vượt qua các tác nhân gây lo âu, xây dựng kỹ năng ổn định và dần mở rộng vùng an toàn của bạn.",
+      "reduceStress": "Học cách nhận biết sớm các dấu hiệu căng thẳng và xây dựng thói quen phục hồi bền vững.",
+      "improveMood": "Theo dõi các biến đổi cảm xúc, xây dựng thói quen tích cực và nuôi dưỡng những khoảnh khắc an yên mỗi ngày.",
+      "buildResilience": "Tăng cường khả năng vực dậy sau khó khăn bằng các kỹ thuật dựa trên bằng chứng khoa học.",
+      "betterSleep": "Xây dựng thói quen thư giãn và giải tỏa những suy nghĩ khiến bạn trằn trọc mỗi đêm.",
+      "handleBurnout": "Nhận diện dấu hiệu kiệt sức, bảo vệ năng lượng của bạn và tìm lại sự gắn kết có ý nghĩa.",
+      "processEmotions": "Học cách ở lại với những cảm xúc khó khăn, gọi tên chúng và vượt qua chúng nhẹ nhàng hơn.",
+      "connectWithOthers": "Tìm cảm giác thuộc về trong một cộng đồng an toàn, nơi sự cởi mở chính là sức mạnh."
+    }
+  },
+  "becomeTherapistPage": {
+    "signIn": "Đăng nhập",
+    "dashboard": "Bảng điều khiển",
+    "heroBadge": "Tham gia mạng lưới nhà trị liệu đã xác minh",
+    "heroTitle": "Giúp mọi người chữa lành — theo cách của riêng bạn.",
+    "heroSubtitle": "Tham gia mạng lưới chuyên môn của Theralink và hỗ trợ khách hàng giữa các buổi trị liệu bằng công cụ dựa trên bằng chứng, chuẩn bị buổi trị liệu với AI, và thông tin cảm xúc theo thời gian thực.",
+    "joinedByTherapists": "Được các nhà trị liệu ở hơn 30 quốc gia tin dùng",
+    "applicationUnderReview": "Hồ sơ đang được xem xét",
+    "reviewingCredentials": "Chúng tôi đang xem xét chứng chỉ của bạn. Bạn sẽ nhận được phản hồi thường trong vài phút, chậm nhất là trong 24 giờ qua email.",
+    "keepEyeOnInbox": "Hãy để ý hộp thư của bạn — chúng tôi sẽ thông báo ngay khi có quyết định.",
+    "continueAsUser": "Tiếp tục dùng Theralink với tư cách người dùng",
+    "applicationApproved": "Hồ sơ đã được duyệt",
+    "welcomeToNetwork": "Chào mừng bạn đến với mạng lưới! 🎉",
+    "consoleReady": "Bảng điều khiển nhà trị liệu của bạn đã sẵn sàng. Bắt đầu mời khách hàng, chuẩn bị buổi trị liệu và theo dõi tiến trình.",
+    "openConsole": "Mở bảng điều khiển nhà trị liệu",
+    "applicationNotApproved": "Hồ sơ chưa được duyệt",
+    "thankYouForApplying": "Cảm ơn bạn đã ứng tuyển vào Theralink.",
+    "notApprovedExplanation": "Sau khi xem xét hồ sơ của bạn, chúng tôi chưa thể duyệt ở thời điểm này. Điều này có thể do thiếu thông tin, yêu cầu xác minh hoặc tiêu chí đủ điều kiện hiện tại của chúng tôi.",
+    "feedback": "Phản hồi",
+    "updateAndReapply": "Cập nhật hồ sơ & nộp lại",
+    "reapplyFromStart": "Nộp lại từ đầu",
+    "reapplyDesc": "Hồ sơ mới của bạn sẽ bắt đầu lại từ đầu.",
+    "errorTitle": "Lỗi",
+    "couldNotStartNewApplication": "Không thể bắt đầu hồ sơ mới.",
+    "believeErrorContact": "Nếu bạn cho rằng quyết định này là sai sót, hãy <link>liên hệ với đội ngũ Theralink</link>.",
+    "contactTheralinkTeam": "liên hệ với đội ngũ Theralink",
+    "startApplication": "Bắt đầu hồ sơ ứng tuyển",
+    "freeToApply": "Miễn phí ứng tuyển · Không ràng buộc",
+    "whyJoinTitle": "Vì sao nên tham gia Theralink?",
+    "benefits": {
+      "reachClients": {
+        "title": "Tiếp cận thêm khách hàng",
+        "description": "Kết nối với những người đang chủ động tìm kiếm hỗ trợ sức khỏe tâm thần."
+      },
+      "flexiblePractice": {
+        "title": "Hành nghề linh hoạt",
+        "description": "Làm việc theo lịch trình của riêng bạn với các tùy chọn buổi trị liệu từ xa."
+      },
+      "competitiveRates": {
+        "title": "Mức phí cạnh tranh",
+        "description": "Tự đặt mức phí của bạn và giữ lại toàn bộ thu nhập."
+      },
+      "verifiedPlatform": {
+        "title": "Nền tảng đã xác minh",
+        "description": "Tham gia một cộng đồng đáng tin cậy với quy trình xác minh chứng chỉ đầy đủ."
+      }
+    },
+    "howItWorksTitle": "Cách thức hoạt động",
+    "steps": {
+      "apply": {
+        "title": "Ứng tuyển",
+        "description": "Nộp chứng chỉ và thông tin chuyên môn của bạn"
+      },
+      "review": {
+        "title": "Xem xét",
+        "description": "Đội ngũ của chúng tôi xem xét hồ sơ của bạn (thường trong vài phút, chậm nhất 24 giờ)"
+      },
+      "verify": {
+        "title": "Xác minh",
+        "description": "Hoàn thành cuộc gọi xác minh chứng chỉ ngắn"
+      },
+      "start": {
+        "title": "Bắt đầu",
+        "description": "Truy cập bảng điều khiển và bắt đầu kết nối với khách hàng"
+      }
+    },
+    "requirementsTitle": "Yêu cầu",
+    "requirements": [
+      "Licensed mental health professional (Therapist, Counselor, Psychologist)",
+      "Valid credentials from a recognised institution",
+      "Minimum 2 years of clinical experience",
+      "Commitment to ethical practice and client safety",
+      "Ability to provide remote sessions"
+    ],
+    "readyToMakeDifference": "Sẵn sàng tạo nên sự khác biệt?",
+    "joinNetworkDesc": "Tham gia mạng lưới nhà trị liệu đã xác minh của chúng tôi và giúp mọi người trên hành trình chữa lành cảm xúc.",
+    "applyNow": "Ứng tuyển ngay"
+  },
+  "lensToggle": {
+    "ariaLabel": "Lọc theo điều bạn đang tập trung",
+    "focused": "Tập trung",
+    "all": "Tất cả"
+  },
+  "privacyNote": {
+    "short": "Riêng tư cho bạn.",
+    "full": "Theralink hoàn toàn riêng tư cho bạn."
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "Điều gì đang",
+      "headingEmphasis": "khiến bạn bận tâm?",
+      "subtitle": "Chọn ít nhất một điều đúng với bạn lúc này. Điều này định hình trọng tâm hằng ngày của bạn, và bạn có thể thay đổi bất cứ lúc nào.",
+      "customPlaceholder": "Thêm điều của riêng bạn…",
+      "addButton": "Thêm"
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "message": "Ôi! Không tìm thấy trang",
+    "returnHome": "Về trang chủ"
+  },
+  "notificationsPage": {
+    "pageTitle": "Thông báo · Theralink",
+    "pageDescription": "Mọi thứ cần bạn chú ý, ở một nơi duy nhất.",
+    "back": "Quay lại",
+    "markAllRead": "Đánh dấu tất cả đã đọc",
+    "heading": "Thông báo",
+    "subheading": "Chỉ những sự kiện thực sự. Chúng tôi không bao giờ nhắn tin về sự vắng mặt của bạn.",
+    "catchingUp": "Đang cập nhật…",
+    "allCaughtUp": "Bạn đã cập nhật đầy đủ.",
+    "willLetYouKnow": "Chúng tôi sẽ báo cho bạn ngay khi có điều gì cần bạn.",
+    "today": "Hôm nay",
+    "thisWeek": "Tuần này",
+    "earlier": "Trước đó",
+    "dismiss": "Bỏ qua",
+    "notificationSettings": "Cài đặt thông báo"
+  },
+  "oauthCallback": {
+    "completing": "Đang hoàn tất kết nối…",
+    "unknownProvider": "Nhà cung cấp tích hợp không xác định.",
+    "providerError": "Lỗi nhà cung cấp: {{error}}",
+    "missingCode": "Thiếu mã ủy quyền hoặc trạng thái. Vui lòng thử lại.",
+    "connectFailed": "Không thể kết nối tích hợp. Vui lòng thử lại hoặc gửi email đến info@theralinkapp.me.",
+    "connected": "Đã kết nối",
+    "connectedDescription": "Kết nối thành công.",
+    "connecting": "Đang kết nối…",
+    "connectionFailed": "Kết nối thất bại"
+  },
+  "unsubscribe": {
+    "processingTitle": "Đang xử lý...",
+    "processingBody": "Xin chờ một chút.",
+    "successTitle": "Bạn đã hủy đăng ký",
+    "successBody": "Bạn sẽ không còn nhận email nhắc nhở từ Theralink nữa. Bạn luôn có thể quay lại bất cứ khi nào sẵn sàng.",
+    "goToTheralink": "Đến Theralink",
+    "errorTitle": "Liên kết không hợp lệ",
+    "errorBody": "Liên kết hủy đăng ký này không hợp lệ hoặc đã hết hạn. Vui lòng liên hệ info@theralinkapp.me nếu bạn cần trợ giúp."
+  },
+  "feelingPathways": {
+    "heading": "Tôi đang cảm thấy...",
+    "subheading": "Chưa biết bắt đầu từ đâu? Chọn điều đúng nhất với cảm giác của bạn lúc này.",
+    "thenExplore": "Sau đó khám phá: {{action}}",
+    "anxious": {
+      "feeling": "Lo âu hoặc bất an",
+      "primaryAction": "Grounding 5-4-3-2-1",
+      "secondaryAction": "Lộ trình Vượt qua lo âu"
+    },
+    "overwhelmed": {
+      "feeling": "Quá tải hoặc căng thẳng",
+      "primaryAction": "Bài tập hít thở",
+      "secondaryAction": "Lộ trình Phục hồi kiệt sức"
+    },
+    "sad": {
+      "feeling": "Buồn hoặc chán nản",
+      "primaryAction": "Trò chuyện với Thera",
+      "secondaryAction": "Lộ trình Tâm trạng & Trầm cảm"
+    },
+    "lonely": {
+      "feeling": "Cô đơn hoặc mất kết nối",
+      "primaryAction": "Tham gia Vòng kết nối đồng hành",
+      "secondaryAction": "Lộ trình Kết nối"
+    },
+    "stuck": {
+      "feeling": "Bế tắc hoặc suy nghĩ quá nhiều",
+      "primaryAction": "Tái thiết lập suy nghĩ",
+      "secondaryAction": "Kỹ năng nhận thức"
+    },
+    "crisis": {
+      "feeling": "Đang khủng hoảng",
+      "primaryAction": "Công cụ Bình tĩnh khẩn cấp",
+      "secondaryAction": "Nguồn Nhận trợ giúp"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "Liên kết hoặc mã mời",
+    "helper": "Nhà trị liệu của bạn có thể chia sẻ liên kết mời hoặc mã ngắn từ tài khoản Theralink của họ.",
+    "skipForNow": "Bỏ qua lúc này",
+    "placeholder": "Dán liên kết hoặc mã gồm 8 ký tự",
+    "connect": "Kết nối",
+    "connected": "Đã kết nối",
+    "connectedTo": "Bạn hiện đã kết nối với {{name}}.",
+    "defaultTherapistName": "nhà trị liệu của bạn",
+    "tryAgain": "Thử lại",
+    "reasons": {
+      "expired": "Lời mời đó đã hết hạn. Hãy nhờ nhà trị liệu gửi lời mời mới.",
+      "email_mismatch": "Lời mời đó được gửi đến một địa chỉ email khác. Hãy nhờ nhà trị liệu gửi lại đến địa chỉ này.",
+      "accepted": "Lời mời đó đã được sử dụng. Nếu bạn chưa được kết nối, hãy yêu cầu lời mời mới.",
+      "declined": "Lời mời đó đã bị từ chối. Hãy nhờ nhà trị liệu gửi lời mời mới.",
+      "cancelled": "Lời mời đó đã bị thu hồi. Hãy nhờ nhà trị liệu gửi lời mời mới.",
+      "revoked": "Lời mời đó đã bị thu hồi. Hãy nhờ nhà trị liệu gửi lời mời mới.",
+      "inviter_not_verified_therapist": "Nhà trị liệu đó vẫn đang được xem xét. Bạn có thể kết nối ngay khi tài khoản của họ được duyệt.",
+      "unauthenticated": "Vui lòng đăng nhập lại, sau đó thêm mã.",
+      "empty": "Hãy nhập mã hoặc liên kết trước."
+    },
+    "fallbackError": "Mã đó không khớp. Hãy kiểm tra lại, hoặc nhờ nhà trị liệu gửi lại. Bạn cũng có thể thêm sau trong Cài đặt."
+  },
+  "lifeExperiencesSheet": {
+    "title": "Những điều bạn đang mang theo",
+    "pickAnything": "Chọn bất cứ điều gì đúng với bạn. Bạn có thể thay đổi bất cứ lúc nào.",
+    "selectedCount": "Đã chọn {{count}}",
+    "clearAll": "Xóa tất cả",
+    "cancel": "Hủy",
+    "saving": "Đang lưu…",
+    "save": "Lưu",
+    "saveErrorTitle": "Không thể lưu",
+    "savedTitle": "Đã lưu",
+    "savedDescription": "Đang làm mới trọng tâm hôm nay theo những gì bạn đang mang theo."
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "Thêm Theralink vào màn hình chính",
+    "title": "Thêm Theralink vào màn hình chính",
+    "iosHintBefore": "Nhấn",
+    "iosHintAfter": "sau đó chọn \"Thêm vào Màn hình chính\" để có trải nghiệm đầy đủ.",
+    "tagline": "Truy cập nhanh hơn. Cảm giác như một ứng dụng thật.",
+    "addToHomeScreen": "Thêm vào màn hình chính",
+    "dismiss": "Bỏ qua",
+    "tapToAdd": "Nhấn vào đây để thêm Theralink vào Màn hình chính của bạn để có trải nghiệm tốt nhất.",
+    "iosSteps": "Nhấn Chia sẻ, sau đó chọn Thêm vào Màn hình chính."
+  },
+  "errorUi": {
+    "fallback": {
+      "goToDashboard": "Về bảng điều khiển",
+      "goToHome": "Về trang chủ",
+      "title": "Đã có lỗi xảy ra",
+      "body": "Rất tiếc, đã xảy ra sự cố ngoài dự kiến. Hãy thử lại trang này hoặc quay về trang chủ.",
+      "tryAgain": "Thử lại"
+    },
+    "pageBoundary": {
+      "body": "Không thể tải phần này.",
+      "retry": "Thử lại"
+    },
+    "offlineIndicator": {
+      "offline": "Bạn đang ngoại tuyến. Một số tính năng có thể bị hạn chế.",
+      "pendingSync_one": "{{count}} check-in đang chờ đồng bộ",
+      "pendingSync_other": "{{count}} check-in đang chờ đồng bộ",
+      "syncNow": "Đồng bộ ngay"
     }
   }
 }

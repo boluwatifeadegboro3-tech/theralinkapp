@@ -1,11 +1,43 @@
 {
+  "nav": {
+    "howItWorks": "Cara kerjanya",
+    "features": "Fitur",
+    "faq": "FAQ",
+    "signIn": "Masuk",
+    "signUp": "Daftar"
+  },
   "hero": {
     "tagline": "Theralink",
+    "osTagline": "OS untuk perawatan kesehatan mental modern",
+    "toggleTherapist": "Saya terapis",
+    "toggleClient": "Saya klien",
     "headline": "Sistem operasi untuk perawatan kesehatan mental modern",
     "subheadline": "Kurangi administrasi, kelola beban kerja Anda, dukung klien di antara sesi, dan kembangkan praktik Anda. semuanya dalam satu platform.",
     "cta": "Mulai gunakan Theralink",
     "loginCta": "Masuk",
     "trustLine": "Dibangun dengan masukan terapis."
+  },
+  "heroCards": {
+    "therapist": {
+      "todayEyebrow": "Hari ini · 4 sesi",
+      "row1Name": "Amara O.",
+      "row1Time": "14.00",
+      "row2Name": "James K.",
+      "row2Time": "15.30",
+      "row3Name": "Priya S.",
+      "row3Time": "17.00",
+      "prepEyebrow": "Persiapan sesi · Amara O.",
+      "checkinsLabel": "check-in sejak sesi terakhir",
+      "reflectionsLine": "Refleksi tercatat · 3 entri suasana hati",
+      "flag": "Stres tinggi ditandai Selasa"
+    },
+    "client": {
+      "heading": "Bagaimana perasaan Anda sekarang?",
+      "tag1": "cemas",
+      "tag2": "lelah",
+      "tag3": "berharap",
+      "note": "Disimpan secara privat. Terapis Anda melihat ini sebelum sesi Anda berikutnya."
+    }
   },
   "problem": {
     "title": "Terapi tidak berhenti saat sesi berakhir.",
@@ -75,7 +107,8 @@
     ]
   },
   "socialProof": {
-    "title": "Umpan balik awal dari terapis"
+    "counter": "Bergabunglah dengan {{count}}+ terapis yang menjelajahi Theralink",
+    "quotesHeading": "Apa kata penguji awal kami"
   },
   "finalCta": {
     "title": "Jadikan terapi lebih efektif di antara sesi.",
@@ -88,5 +121,320 @@
     "title": "Mengapa saya membangun Theralink",
     "text": "Saya membangun Theralink setelah melihat betapa banyaknya pekerjaan terapeutik yang terjadi di luar ruang terapi. Tujuan saya sederhana: membantu terapis mendukung klien di antara sesi tanpa menambah beban kerja.",
     "attribution": "Sam Tife, Pendiri"
+  },
+  "emailCapture": {
+    "placeholder": "Alamat email Anda",
+    "button": "Dapatkan akses awal",
+    "success": "Anda sudah terdaftar. kami akan menghubungi Anda.",
+    "duplicate": "Anda sudah terdaftar. terima kasih!",
+    "error": "Terjadi kesalahan. Silakan coba lagi."
+  },
+  "faq": {
+    "heading": "Pertanyaan yang sering diajukan",
+    "subheading": "Semua yang ditanyakan terapis sebelum memulai.",
+    "q1": {
+      "question": "Apakah Theralink sesuai dengan GDPR dan UK-DPA?",
+      "answer": "Data klien dilindungi dengan enkripsi saat dikirim dan disimpan, dan kontrol akses membatasi siapa yang dapat melihatnya. Baca <privacy>kebijakan privasi</privacy> lengkap kami untuk detail lokasi dan retensi data."
+    },
+    "q2": {
+      "question": "Apakah Theralink selaras dengan HIPAA?",
+      "answer": "Theralink dirancang sesuai dengan standar yang selaras dengan HIPAA (enkripsi, kontrol akses, pencatatan audit). Kami saat ini belum menandatangani Business Associate Agreement, sehingga entitas AS yang tercakup sebaiknya meninjau kebutuhan kepatuhan mereka sendiri sebelum penggunaan klinis."
+    },
+    "q3": {
+      "question": "Bagaimana cara saya mengundang klien saya?",
+      "answer": "Dari konsol terapis Anda, kirimkan undangan email pribadi. Klien Anda mendaftar dalam waktu kurang dari satu menit dan bergabung dengan daftar klien Anda. sepenuhnya gratis bagi mereka."
+    },
+    "q4": {
+      "question": "Apakah benar-benar gratis untuk klien saya?",
+      "answer": "Ya. Theralink menggunakan model terapis-yang-membayar. klien Anda tidak pernah membayar sepeser pun. Lihat <pricing>harga untuk terapis</pricing>."
+    },
+    "q5": {
+      "question": "Apa yang terjadi pada data klien jika saya membatalkan?",
+      "answer": "Klien Anda tetap memiliki akun dan riwayat pribadi mereka. Anda kehilangan akses ke dasbor terapis. Retensi data mengikuti DPA kami. klien dapat mengekspor atau menghapus data mereka kapan saja."
+    },
+    "q6": {
+      "question": "Apakah Theralink adalah layanan krisis?",
+      "answer": "Tidak. Theralink mendukung klien di antara sesi tetapi bukan pengganti terapi atau perawatan darurat. Jika Anda atau klien Anda dalam keadaan krisis, silakan gunakan <help>sumber daya darurat setempat</help>."
+    }
+  },
+  "footer": {
+    "tagline": "OS untuk perawatan kesehatan mental modern."
+  },
+  "clientHero": {
+    "headlineA": "Anda tidak perlu",
+    "headlineEm": "menunggu",
+    "headlineB": "sampai minggu depan",
+    "sub": "Theralink adalah ruang lembut untuk check-in, merenung, dan merasa didukung di antara sesi. baik Anda sedang memiliki terapis maupun tidak.",
+    "cta": "Mulai sekarang →"
+  },
+  "whatItIs": {
+    "eyebrow": "Apa itu Theralink",
+    "headline": "Ruang tenang di antara sesi.",
+    "body1": "Theralink adalah ruang kecil yang tenang untuk check-in dengan diri sendiri. saat sesuatu terasa berat, saat Anda menyadari adanya perubahan, atau hanya saat Anda butuh sesaat untuk kembali membumi.",
+    "body2": "Ini bukan layanan krisis, dan bukan pengganti terapi. Ini adalah bagian di antaranya. malam Kamis, akhir pekan yang panjang, jeda sebelum janji temu Anda berikutnya.",
+    "body3": "Ini bekerja baik Anda memiliki terapis di Theralink maupun tidak. Jika ya, apa yang Anda tulis dapat memberi mereka konteks yang lembut. Jika tidak, itu sepenuhnya milik Anda. tempat privat untuk melepaskan beban."
+  },
+  "howItWorksClient": {
+    "eyebrow": "Cara kerjanya",
+    "headline": "Langkah-langkah kecil, pada hari-hari yang Anda butuhkan.",
+    "steps": {
+      "1": {
+        "title": "Lacak",
+        "body": "Kapan pun keadaan menjadi bising, dua menit, satu ketukan, dan itu keluar dari kepala Anda, bukan tersangkut di sana. Tidak perlu menulis."
+      },
+      "2": {
+        "title": "Kelola",
+        "body": "Theralink mengubah apa yang baru saja Anda namai menjadi beberapa langkah kecil, disesuaikan dengan hari yang benar-benar sedang Anda jalani, bukan yang Anda rencanakan."
+      },
+      "3": {
+        "title": "Membaik",
+        "body": "Pola yang tidak dapat Anda lihat dari dalam satu hari saja. Kemajuan, dan akhirnya, kata-kata untuknya. Milik Anda untuk disimpan, milik Anda untuk dibagikan hanya jika Anda memilih."
+      },
+      "4": {
+        "title": "Merasa lebih baik",
+        "body": "Bukan dalam semalam, dan bukan setiap hari. Namun secara bertahap, apa yang Anda pikul menjadi lebih mudah dijalani, beberapa hari, bahkan terasa jauh lebih ringan."
+      }
+    }
+  },
+  "privacy": {
+    "eyebrow": "Privat sejak dirancang",
+    "headlineA": "Apa yang Anda tulis",
+    "headlineB": "tetap milik Anda.",
+    "items": {
+      "1": "Dilindungi dengan enkripsi dan kontrol akses.",
+      "2": "Privat secara default. Anda memilih apa yang akan dibagikan dengan terapis yang terhubung.",
+      "3": "Kelola, ekspor, dan hapus informasi Anda dari Pengaturan. Lihat Kebijakan Privasi kami untuk detail retensi."
+    }
+  },
+  "quoteBandClient": {
+    "text": "“Tempat untuk melepaskan bebannya. bahkan saat belum ada orang yang mendengarkan.”",
+    "attr": "Apa kata klien kami"
+  },
+  "finalCtaClient": {
+    "headlineA": "Anda tidak perlu",
+    "headlineB": "menanggung semuanya sendirian.",
+    "sub": "Mulai ruang privat Anda. hanya butuh waktu kurang dari dua menit.",
+    "cta": "Mulai sekarang →",
+    "trustLine": "Gratis untuk klien · Tanpa kartu kredit · Berbasis di Inggris"
+  },
+  "featuresGrid": {
+    "headingLead": "Apa yang berubah saat Anda menggunakan",
+    "headingEmphasis": "Theralink",
+    "subheading": "Hasil yang lebih baik untuk klien Anda, tanpa menambah beban administratif Anda.",
+    "items": {
+      "keepWorking": {
+        "title": "Klien terus bekerja di antara sesi",
+        "body": "Refleksi, jurnal, dan alat terpandu berarti kemajuan terus berlanjut di enam hari saat Anda tidak bertemu mereka."
+      },
+      "walkInKnowing": {
+        "title": "Anda masuk sudah mengetahui semuanya",
+        "body": "Gambaran singkat dan mudah dibaca tentang bagaimana dua minggu terakhir benar-benar berjalan, tanpa menebak-nebak, tanpa perlu menyusul selama sepuluh menit."
+      },
+      "fewerAdminHours": {
+        "title": "Lebih sedikit jam untuk administrasi",
+        "body": "Catatan, tugas, penjadwalan, dan rekam klien dalam satu tempat, sehingga malam hari Anda tetap milik Anda."
+      },
+      "fewerClientsDrift": {
+        "title": "Lebih sedikit klien yang menghilang",
+        "body": "Kontak lembut di antara janji temu membuat orang tetap terlibat, yang terlihat dari kehadiran yang lebih stabil."
+      },
+      "newClientsFindYou": {
+        "title": "Klien baru menemukan Anda",
+        "body": "Profil profesional menempatkan Anda di hadapan orang-orang yang secara aktif mencari terapis, dengan cara Anda sendiri."
+      }
+    }
+  },
+  "finalCtaDark": {
+    "headingLead": "Bergabunglah dengan terapis yang memberikan",
+    "headingEmphasis": "perawatan yang lebih terhubung.",
+    "body": "Theralink dibangun bersama terapis, untuk terapis, dan terus disempurnakan berdasarkan praktik klinis yang nyata. Bergabunglah dengan platform yang dirancang untuk membantu Anda memperkuat hubungan klien, mengurangi beban administratif, dan memudahkan orang yang mencari terapi untuk menemukan dan terhubung dengan Anda.",
+    "cta": "Buat akun terapis Anda →",
+    "trustLine": "Gratis untuk memulai · Tanpa kartu kredit diperlukan"
+  },
+  "heroPreviewCards": {
+    "therapist": {
+      "ariaLabel": "Pratinjau dasbor terapis Theralink yang menampilkan daftar klien, sesi hari ini, dan sebuah peringatan",
+      "dateEyebrow": "HARI INI · SEL 4 JUN",
+      "greeting": "Selamat siang,",
+      "name": "Dr. Reeves",
+      "sessionsAlertLine": "2 sesi hari ini · 1 peringatan",
+      "statActiveLabel": "Aktif",
+      "statActiveSub": "semua terlibat",
+      "statTodayLabel": "Hari ini",
+      "statTodaySub": "berikutnya 14.00",
+      "statCheckInsLabel": "Check-in",
+      "statCheckInsSub": "minggu ini",
+      "statAvgMoodLabel": "Suasana hati rata-rata",
+      "statAvgMoodSub": "↓ dari terakhir",
+      "clientName": "Amara Osei",
+      "stressFlag": "Stres tinggi ditandai Selasa"
+    },
+    "client": {
+      "ariaLabel": "Pratinjau aplikasi Theralink yang menampilkan sapaan pagi, rentetan check-in mingguan, dan pemilih suasana hati check-in cepat",
+      "dateEyebrow": "MINGGU · 30 AGUSTUS",
+      "greeting": "Selamat pagi",
+      "slowDownLine": "Kita bisa membiarkan segalanya melambat di sini.",
+      "checkedInPrefix": "Anda telah check-in",
+      "checkedInSuffix": "kali minggu ini",
+      "quickCheckInEyebrow": "CHECK-IN CEPAT",
+      "quickCheckInQuestion": "Bagaimana keadaan Anda sekarang?",
+      "privacyNote": "Disimpan secara privat. Milik Anda untuk disimpan, milik Anda untuk dibagikan hanya jika Anda memilih.",
+      "faceRough": "Berat",
+      "faceLow": "Buruk",
+      "faceOkay": "Cukup Baik",
+      "faceGood": "Baik",
+      "faceGreat": "Luar Biasa"
+    }
+  },
+  "existingClientsSection": {
+    "headingLead": "Terus dukung",
+    "headingEmphasis": "klien Anda yang sudah ada",
+    "body1": "Terapi tidak berhenti saat sesi selesai, namun banyak hal yang terjadi di antara janji temu seringkali tidak terlihat.",
+    "body2": "Theralink membantu terapi berlanjut di antara sesi, memungkinkan klien tetap terlibat, terdukung, dan bertanggung jawab sepanjang perjalanan mereka. Sebagai terapis, Anda mendapatkan wawasan yang bermakna tentang kemajuan klien Anda sebelum setiap sesi, membantu Anda memberikan perawatan yang lebih terinformasi dan personal sambil mengurangi waktu yang dihabiskan untuk menyusul ketertinggalan.",
+    "benefits": {
+      "reflectionsJournaling": "Refleksi dan jurnal klien yang aman",
+      "aiSupportedCare": "Perawatan antar-sesi yang didukung AI",
+      "sessionPrep": "Persiapan sesi yang lebih baik",
+      "lessAdmin": "Lebih sedikit pekerjaan administratif",
+      "moreInformedSessions": "Sesi terapi yang lebih terinformasi"
+    }
+  },
+  "discoverabilitySection": {
+    "headingLead": "Ditemukan oleh",
+    "headingEmphasis": "orang yang mencari terapi",
+    "body": "Buat profil terapis profesional yang memungkinkan orang yang mencari terapi menemukan Anda, mempelajari pendekatan Anda, dan terhubung langsung dengan Anda melalui Theralink.",
+    "controlLead": "Anda tetap memegang kendali penuh dengan memilih:",
+    "controlItems": {
+      "countries": "Negara mana saja tempat Anda menerima klien",
+      "therapyMode": "Apakah Anda menawarkan terapi online, tatap muka, atau hibrida",
+      "availability": "Ketersediaan Anda",
+      "fees": "Tarif Anda"
+    },
+    "closing": "Theralink membantu menjembatani kesenjangan antara orang-orang yang mencari dukungan dan terapis yang siap membantu."
+  },
+  "therapistHowItWorksSection": {
+    "eyebrow": "Cara kerjanya",
+    "headingLead": "Lima langkah menuju",
+    "headingEmphasis": "perawatan yang terhubung",
+    "steps": {
+      "createProfile": "Buat profil terapis Anda.",
+      "inviteClients": "Undang klien Anda yang sudah ada untuk terhubung.",
+      "receiveUpdates": "Terima pembaruan dan refleksi yang aman di antara sesi.",
+      "beDiscovered": "Ditemukan oleh orang yang mencari terapi.",
+      "deliverCare": "Berikan perawatan yang lebih terinformasi dan berkelanjutan."
+    }
+  },
+  "internationalBand": {
+    "heading": "Tersedia secara internasional",
+    "body": "Theralink tersedia bagi terapis dan klien di seluruh dunia. Anda yang menentukan negara mana yang bersedia Anda layani, apakah Anda menawarkan terapi online atau tatap muka, dan siapa yang Anda pilih untuk diterima sebagai klien."
+  },
+  "trustGovernance": {
+    "eyebrow": "Kepercayaan & tata kelola klinis",
+    "headingLead": "Dibangun untuk bertahan terhadap",
+    "headingEmphasis": "pengawasan profesional",
+    "items": {
+      "evidenceInformed": {
+        "title": "Berbasis bukti sejak dirancang",
+        "body": "Alat-alat kami mengacu pada CBT, ACT, DBT, dan praktik mindfulness, bersama dengan ukuran tervalidasi seperti PHQ-9, GAD-7, dan WHO-5.",
+        "cta": "Baca bukti klinis"
+      },
+      "aiAssists": {
+        "title": "AI yang membantu, tidak pernah memutuskan",
+        "body": "AI meringkas dan memberikan prompt. AI tidak mendiagnosis, mengobati, atau membuat keputusan klinis. Tanggung jawab klinis tetap ada pada Anda.",
+        "cta": "Lihat bagaimana AI digunakan"
+      },
+      "security": {
+        "title": "Keamanan dan kerahasiaan",
+        "body": "Enkripsi saat dikirim dan disimpan, kontrol akses tingkat baris, dan kepemilikan data yang jelas untuk setiap rekam klien.",
+        "cta": "Tinjau keamanan & privasi"
+      }
+    },
+    "disclaimer": "Theralink mendukung terapi. Tidak menggantikan penilaian klinis, dan bukan layanan darurat atau krisis.",
+    "visitTrustCentre": "Kunjungi Pusat Kepercayaan"
+  },
+  "finalCtaClientCard": {
+    "headingLead": "Tempat yang lebih tenang untuk hari-hari",
+    "headingEmphasis": "di antara",
+    "sub": "Mulai ruang privat Anda. hanya butuh waktu kurang dari dua menit.",
+    "cta": "Mulai dengan Theralink →",
+    "signInLink": "Sudah punya akun? Masuk",
+    "trustLine": "Gratis untuk memulai · Tanpa kartu kredit · Gunakan secara mandiri atau terhubung dengan terapis jika tersedia"
+  },
+  "whatItIsSupport": {
+    "eyebrow": "Untuk saya",
+    "headingLead": "Saya butuh",
+    "headingEmphasis": "dukungan",
+    "subheading": "Anda tidak harus sedang menjalani terapi untuk menggunakan Theralink. Anda hanya perlu menjadi seseorang yang sedang memikul sesuatu. dan ingin tempat yang lebih tenang daripada pikiran Anda sendiri untuk melepaskannya.",
+    "quote": "“Jika Anda punya terapis, Anda bisa menghubungkannya. Jika tidak, tidak apa-apa juga.”",
+    "bullets": {
+      "daysStopBlurring": {
+        "title": "Hari-hari berhenti terasa sama semua",
+        "body": "check-in privat saat sesuatu muncul, sehingga Anda dapat melihat apa yang sebenarnya terjadi."
+      },
+      "noticePatterns": {
+        "title": "Anda mulai menyadari pola Anda sendiri",
+        "body": "apa yang membuat hari-hari sulit menjadi lebih sulit, dan apa yang sebenarnya, dengan tenang, membantu."
+      },
+      "hardMomentsSomewhere": {
+        "title": "Momen sulit punya tempat untuk dituju",
+        "body": "reset terpandu kecil untuk kalut, kewalahan, marah, duka, mati rasa, atau butuh membumi."
+      },
+      "notAlone": {
+        "title": "Anda tidak menjalani ini sendirian",
+        "body": "Thera mengingat apa yang telah Anda ceritakan, sehingga Anda tidak pernah harus menjelaskan ulang atau memulai dari nol."
+      },
+      "startToFeelBetter": {
+        "title": "Anda mulai merasa lebih baik",
+        "body": "bukan seketika, bukan setiap hari, tetapi lebih stabil, dan sedikit lebih seperti diri Anda seiring waktu."
+      },
+      "supportTapAway": {
+        "title": "Dukungan tidak pernah lebih dari satu ketukan jauhnya",
+        "body": "Sumber daya krisis untuk negara Anda, siap ada di sana jika Anda pernah membutuhkannya."
+      }
+    }
+  },
+  "trustCentre": {
+    "meta": {
+      "title": "Pusat Kepercayaan",
+      "description": "Pusat Kepercayaan Theralink: keamanan, privasi, bukti klinis, transparansi AI, dan kepatuhan GDPR dalam satu tempat."
+    },
+    "backToHome": "Kembali ke Beranda",
+    "heading": "Pusat Kepercayaan",
+    "tagline": "Privasi, keamanan, dan kepercayaan Anda adalah inti dari semua yang kami bangun.",
+    "intro": "Di Theralink, kami memahami bahwa informasi kesehatan mental adalah salah satu data paling sensitif yang dapat dibagikan seseorang. Melindungi informasi tersebut adalah salah satu prioritas tertinggi kami. Semua yang kami bangun dipandu oleh privasi, transparansi, keamanan, dan penggunaan teknologi yang bertanggung jawab.",
+    "cards": {
+      "security": {
+        "title": "Keamanan & Privasi",
+        "body": "Pelajari bagaimana kami melindungi informasi pribadi Anda, mengamankan infrastruktur kami, dan menjaga data Anda.",
+        "cta": "Pelajari lebih lanjut"
+      },
+      "clinical": {
+        "title": "Bukti Klinis",
+        "body": "Pelajari tentang penelitian, pendekatan berbasis bukti, dan alat penilaian tervalidasi yang mendasari Theralink.",
+        "cta": "Lihat bukti"
+      },
+      "ai": {
+        "title": "Transparansi AI",
+        "body": "Pahami secara persis bagaimana AI digunakan di dalam Theralink, di mana pengawasan manusia ada, dan apa yang tidak pernah dilakukan AI.",
+        "cta": "Pelajari lebih lanjut"
+      },
+      "compliance": {
+        "title": "Privasi & Kepatuhan",
+        "body": "Bagaimana kami menangani privasi dan perlindungan data, dengan detail regional jika berlaku.",
+        "cta": "Lihat kepatuhan"
+      }
+    },
+    "moreDocs": "Dokumentasi lainnya",
+    "links": {
+      "officialTheralink": "Theralink Resmi",
+      "securityFaq": "FAQ Keamanan",
+      "privacyPolicy": "Kebijakan Privasi",
+      "dpa": "Perjanjian Pemrosesan Data",
+      "incidentResponse": "Respons Insiden",
+      "safeguarding": "Kebijakan Perlindungan",
+      "terms": "Ketentuan Penggunaan"
+    },
+    "questionsPrefix": "Pertanyaan tentang privasi atau keamanan? Kirim email ke",
+    "disclaimer": "Halaman ini dikelola oleh tim Theralink untuk menjawab pertanyaan umum tentang keamanan dan privasi platform. Halaman ini menjelaskan praktik kami sendiri dan bukan merupakan sertifikasi atau audit independen."
   }
 }

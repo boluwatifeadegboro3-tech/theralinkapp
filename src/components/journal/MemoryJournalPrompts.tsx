@@ -1,40 +1,46 @@
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useMemoryFacts } from '@/hooks/useMemoryFacts';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { getTimeBand } from '@/lib/todaysFocusAnchor';
+import type { TFunction } from 'i18next';
 
 const ACCENT = 'hsl(var(--sage))';
 const MUTED = 'hsl(var(--ink-muted))';
 
-const TIME_PROMPTS: Record<string, string[]> = {
-  morning: [
-    'What do you want today to feel like?',
-    'What is the one thing that would make today easier?',
-  ],
-  midday: [
-    'How has the day landed so far?',
-    'What has taken the most out of you today?',
-  ],
-  evening: [
-    'What are you still carrying from today?',
-    'What went better than you expected today?',
-  ],
-  late_night: [
-    'What is keeping your mind busy right now?',
-    'What can wait until tomorrow?',
-  ],
-};
+function timePrompts(t: TFunction): Record<string, string[]> {
+  return {
+    morning: [
+      t('memoryJournalPrompts.timePrompts.morning1'),
+      t('memoryJournalPrompts.timePrompts.morning2'),
+    ],
+    midday: [
+      t('memoryJournalPrompts.timePrompts.midday1'),
+      t('memoryJournalPrompts.timePrompts.midday2'),
+    ],
+    evening: [
+      t('memoryJournalPrompts.timePrompts.evening1'),
+      t('memoryJournalPrompts.timePrompts.evening2'),
+    ],
+    late_night: [
+      t('memoryJournalPrompts.timePrompts.lateNight1'),
+      t('memoryJournalPrompts.timePrompts.lateNight2'),
+    ],
+  };
+}
 
-const FOCUS_PROMPTS: Array<{ test: RegExp; prompt: string }> = [
-  { test: /(anx|panic|worry)/, prompt: 'What is the worry underneath the worry?' },
-  { test: /(burn|exhaust|tired|energy)/, prompt: 'Where did your energy actually go today?' },
-  { test: /(sleep|switch_off|mind_wont)/, prompt: 'Write down everything your mind is holding onto.' },
-  { test: /(low|mood|numb|sad)/, prompt: 'What felt even slightly lighter today?' },
-  { test: /(relationship|friend|family|partner|parent)/, prompt: 'Who has been on your mind, and why?' },
-  { test: /(work|job|study)/, prompt: 'What part of work is taking the most from you right now?' },
-  { test: /(confiden|self)/, prompt: 'What did you handle today that you would not have a year ago?' },
-  { test: /(grief|loss)/, prompt: 'What do you want to remember about them today?' },
-];
+function focusPrompts(t: TFunction): Array<{ test: RegExp; prompt: string }> {
+  return [
+    { test: /(anx|panic|worry)/, prompt: t('memoryJournalPrompts.focusPrompts.anxiety') },
+    { test: /(burn|exhaust|tired|energy)/, prompt: t('memoryJournalPrompts.focusPrompts.burnout') },
+    { test: /(sleep|switch_off|mind_wont)/, prompt: t('memoryJournalPrompts.focusPrompts.sleep') },
+    { test: /(low|mood|numb|sad)/, prompt: t('memoryJournalPrompts.focusPrompts.mood') },
+    { test: /(relationship|friend|family|partner|parent)/, prompt: t('memoryJournalPrompts.focusPrompts.relationships') },
+    { test: /(work|job|study)/, prompt: t('memoryJournalPrompts.focusPrompts.work') },
+    { test: /(confiden|self)/, prompt: t('memoryJournalPrompts.focusPrompts.confidence') },
+    { test: /(grief|loss)/, prompt: t('memoryJournalPrompts.focusPrompts.grief') },
+  ];
+}
 
 /**
  * Journal prompt chips. Prefers memory-aware starters built from the user's
@@ -42,6 +48,7 @@ const FOCUS_PROMPTS: Array<{ test: RegExp; prompt: string }> = [
  * block is always available — including for brand new users on mobile.
  */
 export function MemoryJournalPrompts({ onPick }: { onPick: (prompt: string) => void }) {
+  const { t } = useTranslation('dashboard');
   const { facts, loading } = useMemoryFacts();
   const { ids, customEntries } = useFocusAreas();
 
@@ -55,14 +62,14 @@ export function MemoryJournalPrompts({ onPick }: { onPick: (prompt: string) => v
     for (const f of top) {
       let line = '';
       switch (f.kind) {
-        case 'person':  line = `What's the latest with ${f.subject}?`; break;
-        case 'event':   line = `Reflecting on ${f.subject}. what's stayed with you?`; break;
-        case 'worry':   line = `Is ${f.subject} still on your mind today?`; break;
-        case 'win':     line = `${f.subject} mattered. What did it teach you?`; break;
-        case 'trigger': line = `${f.subject} has come up before. How did it feel today?`; break;
-        case 'routine': line = `How is ${f.subject} feeling lately?`; break;
-        case 'value':   line = `Where did ${f.subject} show up this week?`; break;
-        default:        line = `Anything new with ${f.subject}?`;
+        case 'person':  line = t('memoryJournalPrompts.factPrompts.person', { subject: f.subject }); break;
+        case 'event':   line = t('memoryJournalPrompts.factPrompts.event', { subject: f.subject }); break;
+        case 'worry':   line = t('memoryJournalPrompts.factPrompts.worry', { subject: f.subject }); break;
+        case 'win':     line = t('memoryJournalPrompts.factPrompts.win', { subject: f.subject }); break;
+        case 'trigger': line = t('memoryJournalPrompts.factPrompts.trigger', { subject: f.subject }); break;
+        case 'routine': line = t('memoryJournalPrompts.factPrompts.routine', { subject: f.subject }); break;
+        case 'value':   line = t('memoryJournalPrompts.factPrompts.value', { subject: f.subject }); break;
+        default:        line = t('memoryJournalPrompts.factPrompts.default', { subject: f.subject });
       }
       if (seen.has(line)) continue;
       seen.add(line);
@@ -73,7 +80,7 @@ export function MemoryJournalPrompts({ onPick }: { onPick: (prompt: string) => v
     // Fallbacks so the block never disappears.
     if (out.length < 3) {
       const haystack = [...(ids ?? []), ...(customEntries ?? [])].join(' ').toLowerCase();
-      for (const { test, prompt } of FOCUS_PROMPTS) {
+      for (const { test, prompt } of focusPrompts(t)) {
         if (out.length >= 3) break;
         if (test.test(haystack) && !seen.has(prompt)) {
           seen.add(prompt);
@@ -82,7 +89,7 @@ export function MemoryJournalPrompts({ onPick }: { onPick: (prompt: string) => v
       }
     }
     if (out.length < 3) {
-      for (const prompt of TIME_PROMPTS[getTimeBand()] ?? []) {
+      for (const prompt of timePrompts(t)[getTimeBand()] ?? []) {
         if (out.length >= 3) break;
         if (seen.has(prompt)) continue;
         seen.add(prompt);
@@ -90,7 +97,7 @@ export function MemoryJournalPrompts({ onPick }: { onPick: (prompt: string) => v
       }
     }
     return out;
-  }, [facts, loading, ids, customEntries]);
+  }, [facts, loading, ids, customEntries, t]);
 
 
   if (prompts.length === 0) return null;
@@ -98,7 +105,7 @@ export function MemoryJournalPrompts({ onPick }: { onPick: (prompt: string) => v
   return (
     <div style={{ marginTop: 14 }}>
       <p style={{ fontSize: 10, color: MUTED, letterSpacing: '0.08em', textTransform: 'uppercase', margin: 0, marginBottom: 6 }}>
-        Thera suggests
+        {t('memoryJournalPrompts.theraSuggests')}
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
         {prompts.map((p) => (

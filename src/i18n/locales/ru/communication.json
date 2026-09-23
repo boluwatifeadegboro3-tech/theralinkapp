@@ -1,0 +1,47 @@
+{
+  "chatDrawer": {
+    "chatWith": "Чат с {{name}}"
+  },
+  "chatWindow": {
+    "dateToday": "Сегодня",
+    "dateYesterday": "Вчера",
+    "noMessagesYet": "Пока нет сообщений.",
+    "safeguardingFlag": "Отметка безопасности",
+    "messagingPaused": "Сообщения приостановлены",
+    "messagePlaceholder": "Введите сообщение...",
+    "sendMessageAria": "Отправить сообщение",
+    "willSeeThisNote": "Ваш терапевт увидит это, когда в следующий раз откроет Theralink, обычно перед вашей следующей сессией.",
+    "crisisModalTitle": "Если вы в кризисе",
+    "crisisModalDescription": "Ваше сообщение отправлено, но терапевт может не увидеть его какое-то время. Если вам нужна помощь сейчас, обратитесь в кризисную службу:",
+    "textNumber": "Напишите SMS на {{number}}",
+    "chooseCountryPrompt": "Выберите свою страну на странице поддержки, чтобы увидеть проверенные горячие линии в вашем регионе.",
+    "moreSupportOptions": "Больше вариантов поддержки",
+    "close": "Закрыть",
+    "crisisWarningWithCall": "Theralink не предназначен для экстренной поддержки. Если вы в кризисе, свяжитесь с <call>{{lineName}} {{lineNumber}}</call> или <emergency>{{emergencyNumber}}</emergency>. Ваш терапевт может не увидеть сообщение до следующей сессии.",
+    "crisisWarningNoCall": "Theralink не предназначен для экстренной поддержки. Если вы в кризисе, свяжитесь с <emergency>{{emergencyNumber}}</emergency>. Ваш терапевт может не увидеть сообщение до следующей сессии.",
+    "crisisWarningNoCountry": "Theralink не предназначен для экстренной поддержки. Если вы в кризисе, посмотрите <helpLink>кризисную поддержку для вашей страны</helpLink>. Ваш терапевт может не увидеть сообщение до следующей сессии.",
+    "messagingPausedBodyWithNumber": "Аккаунт вашего терапевта приостановлен. История переписки по-прежнему видна. За срочной помощью обратитесь <helpLink>Получить помощь</helpLink> или позвоните по номеру <emergency>{{emergencyNumber}}</emergency>.",
+    "messagingPausedBodyNoNumber": "Аккаунт вашего терапевта приостановлен. История переписки по-прежнему видна. За срочной помощью обратитесь <helpLink>Получить помощь</helpLink>."
+  },
+  "videoSessionCard": {
+    "cancelled": "Отменено",
+    "completed": "Завершено",
+    "startingSoon": "Скоро начнётся",
+    "liveNow": "Сейчас в эфире",
+    "upcoming": "Предстоящее",
+    "expired": "Истекло",
+    "videoSession": "Видеосессия",
+    "durationMinutes": "({{count}} мин)",
+    "startsIn": "Начинается {{time}}",
+    "zoomReady": "Ссылка Zoom готова",
+    "jitsiNote": "Сессия проходит в вашем браузере через Jitsi Meet. приложение не требуется",
+    "joinInBrowser": "Присоединиться в браузере",
+    "cancelSessionTitle": "Отменить сессию?",
+    "cancelSessionDescription": "Вы уверены, что хотите отменить эту видеосессию? Это действие нельзя отменить.",
+    "keepSession": "Оставить сессию",
+    "cancelSession": "Отменить сессию"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Ассистент Thera"
+  }
+}

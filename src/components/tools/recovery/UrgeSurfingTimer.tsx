@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Waves, Play, Pause, CheckCircle2, RotateCcw } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -58,6 +59,7 @@ function formatTime(s: number) {
 }
 
 export function UrgeSurfingTimer() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const [phase, setPhase] = useState<Phase>('setup');
   const [urgeDescription, setUrgeDescription] = useState('');
@@ -67,9 +69,10 @@ export function UrgeSurfingTimer() {
   const [running, setRunning] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const [currentPromptIndex, setCurrentPromptIndex] = useState(0);
-  const [visiblePrompt, setVisiblePrompt] = useState(PROMPTS[0].text);
   const [saving, setSaving] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const visiblePrompt = t(`urgeSurfingTimer.prompts.p${currentPromptIndex}`, PROMPTS[currentPromptIndex].text);
 
   useEffect(() => {
     if (running) {
@@ -87,7 +90,6 @@ export function UrgeSurfingTimer() {
           const nextPromptIdx = PROMPTS.reduce((best, p, i) => p.atSecond <= next ? i : best, 0);
           if (nextPromptIdx >= 0 && nextPromptIdx !== currentPromptIndex) {
             setCurrentPromptIndex(nextPromptIdx);
-            setVisiblePrompt(PROMPTS[nextPromptIdx].text);
           }
           return next;
         });
@@ -99,7 +101,6 @@ export function UrgeSurfingTimer() {
   const startSurfing = () => {
     setElapsed(0);
     setCurrentPromptIndex(0);
-    setVisiblePrompt(PROMPTS[0].text);
     setRunning(true);
     setPhase('surfing');
   };
@@ -127,10 +128,10 @@ export function UrgeSurfingTimer() {
         },
       });
       if (error) throw error;
-      toast.success('Session saved. well done');
+      toast.success(t('urgeSurfingTimer.toastSaved', 'Session saved. well done'));
       setPhase('saved');
     } catch {
-      toast.error('Could not save');
+      toast.error(t('urgeSurfingTimer.toastSaveFailed', 'Could not save'));
     } finally {
       setSaving(false);
     }
@@ -154,16 +155,16 @@ export function UrgeSurfingTimer() {
       <Card>
         <CardContent className="p-8 text-center space-y-4">
           <CheckCircle2 className="h-12 w-12 text-green-500 mx-auto" />
-          <h3 className="text-lg font-semibold">You surfed the wave.</h3>
+          <h3 className="text-lg font-semibold">{t('urgeSurfingTimer.surfedTheWave', 'You surfed the wave.')}</h3>
           {reduction > 0 ? (
             <p className="text-muted-foreground">
-              Urge intensity dropped <span className="font-semibold text-green-600">{reduction} points</span>. That's your nervous system proving it can ride it out.
+              {t('urgeSurfingTimer.intensityDropped', "Urge intensity dropped {{points}} points. That's your nervous system proving it can ride it out.", { points: reduction })}
             </p>
           ) : (
-            <p className="text-muted-foreground">You stayed with the discomfort without acting on it. That is the practice.</p>
+            <p className="text-muted-foreground">{t('urgeSurfingTimer.stayedWithDiscomfort', 'You stayed with the discomfort without acting on it. That is the practice.')}</p>
           )}
           <Button variant="outline" onClick={reset} className="gap-2">
-            <RotateCcw className="h-4 w-4" /> Start a new session
+            <RotateCcw className="h-4 w-4" /> {t('urgeSurfingTimer.startNewSession', 'Start a new session')}
           </Button>
         </CardContent>
       </Card>
@@ -174,15 +175,15 @@ export function UrgeSurfingTimer() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">After the wave. how intense is the urge now?</CardTitle>
+          <CardTitle className="text-base">{t('urgeSurfingTimer.postRateTitle', 'After the wave. how intense is the urge now?')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           <p className="text-sm text-muted-foreground">
-            You surfed for {formatTime(elapsed)}. Rate your urge intensity now.
+            {t('urgeSurfingTimer.surfedFor', 'You surfed for {{time}}. Rate your urge intensity now.', { time: formatTime(elapsed) })}
           </p>
           <div className="space-y-3">
             <div className="flex justify-between text-sm text-muted-foreground">
-              <span>0. Gone</span><span>10. Overwhelming</span>
+              <span>{t('urgeSurfingTimer.gone', '0. Gone')}</span><span>{t('urgeSurfingTimer.overwhelming', '10. Overwhelming')}</span>
             </div>
             <Slider
               value={[postIntensity]}
@@ -194,11 +195,11 @@ export function UrgeSurfingTimer() {
             />
             <div className="text-center text-3xl font-bold text-foreground">{postIntensity}</div>
             {!postIntensityTouched && (
-              <p className="text-xs text-center text-muted-foreground">Move the slider to rate how it feels now.</p>
+              <p className="text-xs text-center text-muted-foreground">{t('urgeSurfingTimer.moveSlider', 'Move the slider to rate how it feels now.')}</p>
             )}
           </div>
           <Button onClick={handleSave} disabled={saving || !postIntensityTouched} className="w-full">
-            {saving ? 'Saving…' : 'Save & finish'}
+            {saving ? t('urgeSurfingTimer.saving', 'Saving…') : t('urgeSurfingTimer.saveFinish', 'Save & finish')}
           </Button>
         </CardContent>
       </Card>
@@ -212,7 +213,7 @@ export function UrgeSurfingTimer() {
           <div className="flex items-center justify-between">
             <CardTitle className="text-base flex items-center gap-2">
               <Waves className="h-5 w-5 text-blue-500" />
-              Urge Surfing
+              {t('urgeSurfingTimer.activeTitle', 'Urge Surfing')}
             </CardTitle>
             <span className="text-xl font-mono font-bold text-foreground">{formatTime(timeLeft)}</span>
           </div>
@@ -234,10 +235,10 @@ export function UrgeSurfingTimer() {
 
           <div className="flex gap-2">
             <Button onClick={() => setRunning(r => !r)} variant="outline" className="flex-1 gap-2">
-              {running ? <><Pause className="h-4 w-4" /> Pause</> : <><Play className="h-4 w-4" /> Resume</>}
+              {running ? <><Pause className="h-4 w-4" /> {t('urgeSurfingTimer.pause', 'Pause')}</> : <><Play className="h-4 w-4" /> {t('urgeSurfingTimer.resume', 'Resume')}</>}
             </Button>
             <Button onClick={endEarly} variant="ghost" className="text-muted-foreground">
-              End early
+              {t('urgeSurfingTimer.endEarly', 'End early')}
             </Button>
           </div>
         </CardContent>
@@ -251,37 +252,37 @@ export function UrgeSurfingTimer() {
       <CardHeader>
         <CardTitle className="text-base flex items-center gap-2">
           <Waves className="h-5 w-5 text-blue-500" />
-          Urge Surfing Timer
+          {t('urgeSurfingTimer.title', 'Urge Surfing Timer')}
         </CardTitle>
         <p className="text-sm text-muted-foreground mt-1">
-          Urges peak and pass in 15–20 minutes. This tool guides you through surfing the wave rather than acting on it.
+          {t('urgeSurfingTimer.description', 'Urges peak and pass in 15–20 minutes. This tool guides you through surfing the wave rather than acting on it.')}
         </p>
       </CardHeader>
       <CardContent className="space-y-5">
         <div className="space-y-2">
-          <label className="text-sm font-medium">What urge are you experiencing?</label>
+          <label className="text-sm font-medium">{t('urgeSurfingTimer.whatUrge', 'What urge are you experiencing?')}</label>
           <Input
-            placeholder="e.g. Urge to drink, urge to scroll, urge to isolate…"
+            placeholder={t('urgeSurfingTimer.urgePlaceholder', 'e.g. Urge to drink, urge to scroll, urge to isolate…')}
             value={urgeDescription}
             onChange={e => setUrgeDescription(e.target.value)}
           />
         </div>
 
         <div className="space-y-3">
-          <label className="text-sm font-medium">How intense is it right now? ({preIntensity}/10)</label>
+          <label className="text-sm font-medium">{t('urgeSurfingTimer.howIntenseNow', 'How intense is it right now? ({{intensity}}/10)', { intensity: preIntensity })}</label>
           <div className="flex justify-between text-xs text-muted-foreground">
-            <span>0. Barely noticeable</span><span>10. Overwhelming</span>
+            <span>{t('urgeSurfingTimer.barelyNoticeable', '0. Barely noticeable')}</span><span>{t('urgeSurfingTimer.overwhelming', '10. Overwhelming')}</span>
           </div>
           <Slider value={[preIntensity]} onValueChange={([v]) => setPreIntensity(v)} min={0} max={10} step={1} className="py-2" />
         </div>
 
         <div className="bg-blue-50/50 border border-blue-200/60 rounded-lg p-3 text-xs text-muted-foreground space-y-1">
-          <p className="font-medium text-foreground">How urge surfing works:</p>
-          <p>You observe the urge like a wave. without fighting it or giving in. Guided prompts appear every 3 minutes to help you stay present. Most urges lose their peak intensity within 15 minutes.</p>
+          <p className="font-medium text-foreground">{t('urgeSurfingTimer.howItWorksLabel', 'How urge surfing works:')}</p>
+          <p>{t('urgeSurfingTimer.howItWorksDesc', 'You observe the urge like a wave. without fighting it or giving in. Guided prompts appear every 3 minutes to help you stay present. Most urges lose their peak intensity within 15 minutes.')}</p>
         </div>
 
         <Button onClick={startSurfing} disabled={!urgeDescription.trim()} className="w-full gap-2">
-          <Waves className="h-4 w-4" /> Start 15-min urge surf
+          <Waves className="h-4 w-4" /> {t('urgeSurfingTimer.startSurf', 'Start 15-min urge surf')}
         </Button>
       </CardContent>
     </Card>

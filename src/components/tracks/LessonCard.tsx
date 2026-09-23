@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 interface Exercise {
   name: string;
@@ -22,16 +23,17 @@ interface LessonCardProps {
 export function LessonCard({ number, title, content, exercise }: LessonCardProps) {
   const { play, pause, replayFromCache, isPlaying, isLoading, error, hasCache } = useElevenLabsAudio({ voiceId: 'laura' });
   const { toast } = useToast();
+  const { t } = useTranslation('tracks');
 
   useEffect(() => {
     if (error) {
       toast({
-        title: "Audio playback issue",
+        title: t('lessonCard.audioIssueTitle'),
         description: error,
         variant: "destructive"
       });
     }
-  }, [error, toast]);
+  }, [error, toast, t]);
 
   // Normalize instructions to array
   const normalizedInstructions = Array.isArray(exercise?.instructions)
@@ -42,9 +44,11 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
 
   const getTextToRead = () => {
     const exerciseText = exercise
-      ? ` Exercise: ${exercise.name}. ${exercise.purpose ? `Purpose: ${exercise.purpose}. ` : ''}${normalizedInstructions.join('. ')}`
+      ? t('lessonCard.ttsExercisePrefix', { name: exercise.name }) +
+        (exercise.purpose ? t('lessonCard.ttsPurposePrefix', { purpose: exercise.purpose }) : '') +
+        normalizedInstructions.join('. ')
       : '';
-    return `Lesson ${number}. ${title}. ${content}.${exerciseText}`;
+    return t('lessonCard.ttsLessonIntro', { number, title, content }) + exerciseText;
   };
 
 
@@ -75,7 +79,7 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
             {number}
           </div>
           <h3 id={`lesson-${number}-title`} className="text-lg font-semibold text-foreground leading-tight pt-1">
-            <span className="sr-only">Lesson {number}: </span>{title}
+            <span className="sr-only">{t('lessonCard.srLessonNumber', { number })}</span>{title}
           </h3>
         </div>
         <Button
@@ -84,7 +88,7 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
           onClick={handleAudioToggle}
           disabled={isLoading}
           className="text-muted-foreground hover:text-primary flex-shrink-0"
-          aria-label={isLoading ? 'Loading audio' : isPlaying ? 'Pause audio' : 'Play audio for this lesson'}
+          aria-label={isLoading ? t('lessonCard.ariaLoadingAudio') : isPlaying ? t('lessonCard.ariaPauseAudio') : t('lessonCard.ariaPlayAudio')}
           aria-pressed={isPlaying}
         >
           {isLoading ? (
@@ -112,7 +116,7 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
           <CardContent className="py-4 space-y-3">
             <div className="flex items-center gap-2">
               <span className="text-xs font-semibold uppercase tracking-wide text-primary">
-                Exercise
+                {t('lessonCard.exerciseLabel')}
               </span>
               <span className="text-sm font-medium text-foreground">
                 {exercise.name}
@@ -121,14 +125,14 @@ export function LessonCard({ number, title, content, exercise }: LessonCardProps
 
             {exercise.purpose && (
               <p className="text-sm text-muted-foreground italic">
-                Purpose: {exercise.purpose}
+                {t('lessonCard.purposeLabel', { purpose: exercise.purpose })}
               </p>
             )}
 
             {normalizedInstructions.length > 0 && (
               <div className="space-y-2">
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                  Instructions
+                  {t('lessonCard.instructionsLabel')}
                 </p>
                 <ol className="list-decimal list-inside space-y-1.5">
                   {normalizedInstructions.map((instruction, idx) => (

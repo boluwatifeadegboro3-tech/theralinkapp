@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { X, Download, Share } from 'lucide-react';
 import { useStandalone } from '@/hooks/useStandalone';
 import { Button } from '@/components/ui/button';
@@ -29,6 +30,7 @@ function isMobile(): boolean {
  * - Uses native beforeinstallprompt where available; iOS gets Share instructions
  */
 export function AddToHomeBanner() {
+  const { t } = useTranslation('common');
   const standalone = useStandalone();
   const [show, setShow] = useState(false);
   const [iosHint, setIosHint] = useState(false);
@@ -111,7 +113,7 @@ export function AddToHomeBanner() {
     <aside
       className="border-b border-border bg-surface-warm px-4 py-3 md:hidden"
       role="region"
-      aria-label="Add Theralink to your home screen"
+      aria-label={t('addToHomeBanner.ariaLabel')}
     >
       <div className="mx-auto flex max-w-[720px] items-center gap-2.5">
         <Button
@@ -121,16 +123,16 @@ export function AddToHomeBanner() {
           className="h-auto min-h-10 flex-1 justify-start whitespace-normal px-2 py-2 text-left text-sm font-medium leading-snug text-foreground"
         >
           <Download className="h-4 w-4 text-primary" aria-hidden="true" />
-          Tap here to add Theralink to your Home Screen for the best experience.
+          {t('addToHomeBanner.tapToAdd')}
         </Button>
-        <Button type="button" variant="ghost" size="icon" onClick={dismiss} aria-label="Dismiss" className="h-9 w-9 shrink-0">
+        <Button type="button" variant="ghost" size="icon" onClick={dismiss} aria-label={t('addToHomeBanner.dismiss')} className="h-9 w-9 shrink-0">
           <X className="h-4 w-4" />
         </Button>
       </div>
       {showIosSteps && (
         <p className="mx-auto mt-1 flex max-w-[720px] items-center justify-center gap-1.5 px-2 text-xs text-muted-foreground">
           <Share className="h-3.5 w-3.5" aria-hidden="true" />
-          Tap Share, then Add to Home Screen.
+          {t('addToHomeBanner.iosSteps')}
         </p>
       )}
     </aside>

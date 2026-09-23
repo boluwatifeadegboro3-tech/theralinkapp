@@ -64,5 +64,79 @@
     "referrals": "Suas Indicações",
     "pending": "Pendente",
     "converted": "Convertido"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Interrupção Espiral",
+        "benefit": "Apoio de crise ilimitado quando você mais precisa"
+      },
+      "calmNow": {
+        "title": "Acalme-se Agora",
+        "benefit": "Técnicas de acalmar personalizadas e ilimitadas"
+      },
+      "aiChat": {
+        "title": "Check-ins com IA",
+        "benefit": "Conversas ilimitadas com seu companheiro de IA"
+      }
+    },
+    "dailyLimitReached": "Limite Diário Atingido",
+    "usedAllowance": "Você já usou sua cota diária de {{feature}}.",
+    "resetsIn_one": "Reinicia em {{count}} hora",
+    "resetsIn_other": "Reinicia em {{count}} horas",
+    "upgradeToPremium": "Fazer Upgrade para Premium",
+    "monthly": "Mensal",
+    "annual": "Anual",
+    "perYear": "/ano",
+    "maybeLater": "Talvez depois"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Erro",
+    "checkoutErrorDesc": "Falha ao iniciar o checkout. Tente novamente.",
+    "manageErrorDesc": "Falha ao abrir o gerenciamento da assinatura.",
+    "premiumActive": "Premium Ativo",
+    "renewsOn": "Renova em {{date}}",
+    "manageSubscription": "Gerenciar Assinatura",
+    "upgradeToPremium": "Fazer Upgrade para Premium",
+    "unlimitedAiChat": "Chat com IA ilimitado e mais",
+    "upgrade": "Fazer Upgrade",
+    "premium": "Premium",
+    "monthly": "Mensal",
+    "annual": "Anual",
+    "perMonth": "/mês",
+    "perYear": "/ano",
+    "subscribeMonthly": "Assinar Mensalmente",
+    "subscribeAnnually": "Assinar Anualmente"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Orientação de IA ilimitada, com memória",
+      "unlimitedSpiralCalmNow": "Interrupção Espiral e Acalme-se Agora ilimitados",
+      "contextAware": "Respostas personalizadas que consideram seu contexto",
+      "nightMode": "Modo noturno",
+      "priorityAccess": "Acesso prioritário a novos recursos"
+    },
+    "welcomeTitle": "Bem-vindo ao Premium! 🎉",
+    "thankYou": "Obrigado por assinar! Agora você tem acesso a todos os recursos premium.",
+    "unlockedFeatures": "Seus recursos desbloqueados:",
+    "receiptNotice": "Um recibo foi enviado para seu e-mail pela Stripe.",
+    "tryAiCoaching": "Experimentar Orientação por IA Agora",
+    "continueToDashboard": "Continuar para o Painel"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Limite diário atingido",
+    "usedAllMessages": "Você usou todas as suas {{limit}} mensagens gratuitas de IA hoje. Faça upgrade para Premium para conversas ilimitadas.",
+    "upgradeToPremium": "Fazer Upgrade para Premium",
+    "messagesLeft_one": "{{count}} mensagem restante hoje",
+    "messagesLeft_other": "{{count}} mensagens restantes hoje",
+    "upgrade": "Fazer Upgrade"
+  },
+  "page": {
+    "meta": {
+      "title": "Assinatura | Theralink",
+      "description": "Gerencie sua assinatura do Theralink."
+    },
+    "backToDashboard": "Voltar ao painel",
+    "heading": "Assinatura"
   }
 }

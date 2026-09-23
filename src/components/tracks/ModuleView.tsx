@@ -7,6 +7,7 @@ import { PastSuccessRecall } from './PastSuccessRecall';
 import { TimeAnchorBadge } from './TimeAnchorBadge';
 import { BookmarkButton } from './BookmarkButton';
 import type { Track, Module, TrackProgress } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface ModuleViewProps {
   track: Track;
@@ -37,6 +38,7 @@ export function ModuleView({
   onSilentTimer,
   onBookmarkToggle,
 }: ModuleViewProps) {
+  const { t } = useTranslation('tracks');
   const currentIndex = trackModules.findIndex((m) => m.id === module.id);
 
   // Education + Solution structure
@@ -52,7 +54,7 @@ export function ModuleView({
           className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors mb-6"
         >
           <ArrowLeft className="h-4 w-4" />
-          Back to {track.name}
+          {t('moduleView.backToTrack', { trackName: track.name })}
         </button>
 
         {/* Adaptive pacing banner */}
@@ -72,7 +74,7 @@ export function ModuleView({
         <Card className="animate-scale-in">
           <CardHeader className="space-y-3">
             <p className="text-xs uppercase tracking-[0.14em] text-muted-foreground">
-              {track.name} · Lesson {currentIndex + 1} of {trackModules.length}
+              {t('moduleView.trackLessonProgress', { trackName: track.name, current: currentIndex + 1, total: trackModules.length })}
             </p>
             <CardTitle className="text-2xl leading-snug">{module.title}</CardTitle>
             <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -101,7 +103,7 @@ export function ModuleView({
                 onClick={onSilentTimer}
               >
                 <span className="inline-block w-2 h-2 rounded-full bg-primary animate-pulse" />
-                Practice with Guidance (2 min)
+                {t('moduleView.practiceWithGuidance')}
               </Button>
             )}
 
@@ -109,16 +111,16 @@ export function ModuleView({
               {isCompleted ? (
                 <div className="flex items-center gap-2 text-success justify-center">
                   <CheckCircle2 className="h-5 w-5" />
-                  <span className="font-medium">Completed</span>
+                  <span className="font-medium">{t('moduleView.completed')}</span>
                 </div>
               ) : (
-                <Button 
-                  variant="hero" 
+                <Button
+                  variant="hero"
                   className="w-full"
                   onClick={onComplete}
                   disabled={hasRiskFlag}
                 >
-                  Mark as Complete
+                  {t('moduleView.markAsComplete')}
                   <CheckCircle2 className="h-4 w-4" />
                 </Button>
               )}

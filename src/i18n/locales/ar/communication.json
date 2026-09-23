@@ -1,0 +1,47 @@
+{
+  "chatDrawer": {
+    "chatWith": "الدردشة مع {{name}}"
+  },
+  "chatWindow": {
+    "dateToday": "اليوم",
+    "dateYesterday": "أمس",
+    "noMessagesYet": "لا توجد رسائل بعد.",
+    "safeguardingFlag": "علامة حماية",
+    "messagingPaused": "المراسلة متوقفة مؤقتًا",
+    "messagePlaceholder": "اكتب رسالة...",
+    "sendMessageAria": "إرسال الرسالة",
+    "willSeeThisNote": "سيرى معالجك هذا في المرة القادمة التي يفتح فيها ثيرالينك، عادةً قبل جلستك القادمة.",
+    "crisisModalTitle": "إذا كنت تمر بأزمة",
+    "crisisModalDescription": "تم إرسال رسالتك، لكن معالجك قد لا يراها لفترة. إذا كنت بحاجة إلى مساعدة الآن، يرجى التواصل مع خدمة الأزمات:",
+    "textNumber": "أرسل رسالة نصية إلى {{number}}",
+    "chooseCountryPrompt": "اختر بلدك في صفحة الدعم لرؤية خطوط الأزمات الموثقة حيث أنت.",
+    "moreSupportOptions": "مزيد من خيارات الدعم",
+    "close": "إغلاق",
+    "crisisWarningWithCall": "ثيرالينك ليس مخصصًا للدعم العاجل. إذا كنت تمر بأزمة، تواصل مع <call>{{lineName}} {{lineNumber}}</call> أو <emergency>{{emergencyNumber}}</emergency>. قد لا يرى معالجك رسالتك حتى جلستك القادمة.",
+    "crisisWarningNoCall": "ثيرالينك ليس مخصصًا للدعم العاجل. إذا كنت تمر بأزمة، تواصل مع <emergency>{{emergencyNumber}}</emergency>. قد لا يرى معالجك رسالتك حتى جلستك القادمة.",
+    "crisisWarningNoCountry": "ثيرالينك ليس مخصصًا للدعم العاجل. إذا كنت تمر بأزمة، اطلع على <helpLink>دعم الأزمات في بلدك</helpLink>. قد لا يرى معالجك رسالتك حتى جلستك القادمة.",
+    "messagingPausedBodyWithNumber": "حساب معالجك معلّق مؤقتًا. سجل المحادثة الحالي لا يزال مرئيًا. للدعم العاجل، راجع <helpLink>احصل على مساعدة</helpLink> أو اتصل بـ <emergency>{{emergencyNumber}}</emergency>.",
+    "messagingPausedBodyNoNumber": "حساب معالجك معلّق مؤقتًا. سجل المحادثة الحالي لا يزال مرئيًا. للدعم العاجل، راجع <helpLink>احصل على مساعدة</helpLink>."
+  },
+  "videoSessionCard": {
+    "cancelled": "ملغاة",
+    "completed": "مكتملة",
+    "startingSoon": "تبدأ قريبًا",
+    "liveNow": "مباشر الآن",
+    "upcoming": "قادمة",
+    "expired": "منتهية",
+    "videoSession": "جلسة فيديو",
+    "durationMinutes": "({{count}} دقيقة)",
+    "startsIn": "تبدأ {{time}}",
+    "zoomReady": "رابط Zoom جاهز",
+    "jitsiNote": "تتم الجلسة في متصفحك عبر Jitsi Meet. لا حاجة لتطبيق",
+    "joinInBrowser": "الانضمام عبر المتصفح",
+    "cancelSessionTitle": "إلغاء الجلسة؟",
+    "cancelSessionDescription": "هل أنت متأكد أنك تريد إلغاء جلسة الفيديو هذه؟ لا يمكن التراجع عن هذا الإجراء.",
+    "keepSession": "الاحتفاظ بالجلسة",
+    "cancelSession": "إلغاء الجلسة"
+  },
+  "typingIndicator": {
+    "avatarAlt": "مساعد ثيرا"
+  }
+}

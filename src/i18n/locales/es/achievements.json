@@ -10,7 +10,8 @@
     "congratulations": "¡Felicitaciones!",
     "youEarned": "Has ganado la insignia",
     "badge": "",
-    "continue": "Continuar"
+    "continue": "Continuar",
+    "awesome": "¡Genial!"
   },
   "categories": {
     "checkins": "Check-ins",
@@ -45,5 +46,11 @@
     "first_circle": "Únete a tu primer círculo de apoyo",
     "skill_master": "Practica 10 habilidades diferentes",
     "first_skill": "Practica tu primera habilidad"
+  },
+  "list": {
+    "loading": "Cargando logros...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Aún no has desbloqueado ningún logro.",
+    "keepGoing": "¡Sigue así para ganar tu primera insignia!"
   }
 }

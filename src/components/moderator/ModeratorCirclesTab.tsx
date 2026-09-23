@@ -1,6 +1,7 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { ObservableCircleCard } from './ObservableCircleCard';
 import type { CircleWithMembers } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface ModeratorCirclesTabProps {
   circles: CircleWithMembers[];
@@ -19,11 +20,13 @@ export function ModeratorCirclesTab({
   onLeaveAsObserver,
   onGetMeetingLink,
 }: ModeratorCirclesTabProps) {
+  const { t } = useTranslation('moderator');
+
   if (circles.length === 0) {
     return (
       <Card>
         <CardContent className="py-8 text-center text-muted-foreground">
-          No circles available.
+          {t('moderatorCirclesTab.noCircles')}
         </CardContent>
       </Card>
     );

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetFooter } from '@/components/ui/sheet';
 import { LifeExperienceStep } from '@/components/onboarding/LifeExperienceStep';
@@ -13,6 +14,7 @@ interface Props {
 }
 
 export function LifeExperiencesSheet({ open, onOpenChange }: Props) {
+  const { t } = useTranslation('common');
   const { user, profile, refreshProfile } = useAuth();
   const { toast } = useToast();
   const [value, setValue] = useState<UserLifeExperience[]>([]);
@@ -40,7 +42,7 @@ export function LifeExperiencesSheet({ open, onOpenChange }: Props) {
       .eq('id', user.id);
     if (error) {
       setSaving(false);
-      toast({ title: "Couldn't save", description: error.message, variant: 'destructive' });
+      toast({ title: t('lifeExperiencesSheet.saveErrorTitle'), description: error.message, variant: 'destructive' });
       return;
     }
     await refreshProfile();
@@ -57,7 +59,7 @@ export function LifeExperiencesSheet({ open, onOpenChange }: Props) {
       console.warn('Focus regeneration failed after carrying update', err);
     }
     setSaving(false);
-    toast({ title: 'Saved', description: "Refreshing today's focus to match what you're carrying." });
+    toast({ title: t('lifeExperiencesSheet.savedTitle'), description: t('lifeExperiencesSheet.savedDescription') });
     onOpenChange(false);
   };
 
@@ -69,13 +71,13 @@ export function LifeExperiencesSheet({ open, onOpenChange }: Props) {
       >
         <SheetHeader className="px-5 pt-5 pb-3 text-left border-b border-border/50">
           <SheetTitle className="font-display font-light text-xl">
-            What you're carrying
+            {t('lifeExperiencesSheet.title')}
           </SheetTitle>
           <div className="flex items-center justify-between">
             <p className="text-xs text-muted-foreground">
               {selectedCount === 0
-                ? 'Pick anything that feels true. You can change this any time.'
-                : `${selectedCount} selected`}
+                ? t('lifeExperiencesSheet.pickAnything')
+                : t('lifeExperiencesSheet.selectedCount', { count: selectedCount })}
             </p>
             {selectedCount > 0 && (
               <button
@@ -83,7 +85,7 @@ export function LifeExperiencesSheet({ open, onOpenChange }: Props) {
                 onClick={() => setValue([])}
                 className="text-xs text-muted-foreground hover:text-foreground underline-offset-2 hover:underline"
               >
-                Clear all
+                {t('lifeExperiencesSheet.clearAll')}
               </button>
             )}
           </div>
@@ -100,7 +102,7 @@ export function LifeExperiencesSheet({ open, onOpenChange }: Props) {
             onClick={() => onOpenChange(false)}
             disabled={saving}
           >
-            Cancel
+            {t('lifeExperiencesSheet.cancel')}
           </Button>
           <Button
             variant="hero"
@@ -108,7 +110,7 @@ export function LifeExperiencesSheet({ open, onOpenChange }: Props) {
             onClick={handleSave}
             disabled={saving}
           >
-            {saving ? 'Saving…' : 'Save'}
+            {saving ? t('lifeExperiencesSheet.saving') : t('lifeExperiencesSheet.save')}
           </Button>
         </SheetFooter>
       </SheetContent>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ShieldCheck, ShieldAlert, AlertTriangle, CheckCircle2, Loader2, Mail, KeyRound, RefreshCw } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
@@ -21,6 +22,7 @@ interface Check {
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
 export function SecurityHealthCard() {
+  const { t } = useTranslation('settings');
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);
   const [checks, setChecks] = useState<Check[]>([]);
@@ -40,9 +42,9 @@ export function SecurityHealthCard() {
     try {
       const { error } = await supabase.auth.resend({ type: 'signup', email });
       if (error) throw error;
-      toast({ title: 'Verification sent', description: `Check ${email} for the link.` });
+      toast({ title: t('securityHealthCard.toasts.verificationSentTitle'), description: t('securityHealthCard.toasts.verificationSentDescription', { email }) });
     } catch (e: any) {
-      toast({ title: "Couldn't resend", description: e.message, variant: 'destructive' });
+      toast({ title: t('securityHealthCard.toasts.resendFailedTitle'), description: e.message, variant: 'destructive' });
     } finally {
       setResending(false);
     }
@@ -65,11 +67,11 @@ export function SecurityHealthCard() {
       const email = user.email;
       next.push({
         id: 'email',
-        title: 'Email not verified',
-        detail: 'Verify your email to recover your account if you ever lose access.',
+        title: t('securityHealthCard.checks.emailNotVerified.title'),
+        detail: t('securityHealthCard.checks.emailNotVerified.detail'),
         severity: 'warn',
         icon: Mail,
-        fixLabel: resending ? 'Sending…' : 'Resend link',
+        fixLabel: resending ? t('securityHealthCard.checks.sending') : t('securityHealthCard.checks.resendLink'),
         onFix: () => resendVerification(email),
       });
     }
@@ -80,11 +82,11 @@ export function SecurityHealthCard() {
     if (!has2FA) {
       next.push({
         id: '2fa',
-        title: 'Two-step verification is off',
-        detail: 'Add a code from an authenticator app to every sign-in.',
+        title: t('securityHealthCard.checks.twoStepOff.title'),
+        detail: t('securityHealthCard.checks.twoStepOff.detail'),
         severity: 'warn',
         icon: ShieldAlert,
-        fixLabel: 'Turn on',
+        fixLabel: t('securityHealthCard.checks.turnOn'),
         onFix: requestEnroll2FA,
       });
     }
@@ -94,11 +96,11 @@ export function SecurityHealthCard() {
     if (lastSignIn && Date.now() - lastSignIn > THIRTY_DAYS_MS) {
       next.push({
         id: 'stale',
-        title: 'Long time since you signed in',
-        detail: "It's been over 30 days. Sign in again to refresh your session.",
+        title: t('securityHealthCard.checks.staleSignIn.title'),
+        detail: t('securityHealthCard.checks.staleSignIn.detail'),
         severity: 'info',
         icon: RefreshCw,
-        fixLabel: 'Re-authenticate',
+        fixLabel: t('securityHealthCard.checks.reauthenticate'),
         onFix: reAuthenticate,
       });
     }
@@ -123,11 +125,11 @@ export function SecurityHealthCard() {
   // Always-visible "Change password" affordance, even when no issue
   const changePasswordRow: Check = {
     id: 'change-password',
-    title: 'Update your password',
-    detail: 'A good habit every few months. pick something long and unique.',
+    title: t('securityHealthCard.checks.changePassword.title'),
+    detail: t('securityHealthCard.checks.changePassword.detail'),
     severity: 'info',
     icon: KeyRound,
-    fixLabel: 'Change',
+    fixLabel: t('securityHealthCard.checks.change'),
     onFix: requestChangePassword,
   };
 
@@ -142,25 +144,25 @@ export function SecurityHealthCard() {
           ) : (
             <ShieldAlert className="h-5 w-5 text-primary" />
           )}
-          Security health
+          {t('securityHealthCard.title')}
         </CardTitle>
         <CardDescription>
           {allClear
-            ? "Everything looks good. We'll let you know if anything needs attention."
-            : 'A few things you can fix in one tap to keep your account safe.'}
+            ? t('securityHealthCard.descriptionAllClear')
+            : t('securityHealthCard.descriptionIssues')}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-2">
         {loading ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <Loader2 className="h-4 w-4 animate-spin" /> Checking your account…
+            <Loader2 className="h-4 w-4 animate-spin" /> {t('securityHealthCard.checking')}
           </div>
         ) : (
           <>
             {allClear && (
               <div className="flex items-center gap-2 rounded-lg bg-success/10 p-3 text-sm">
                 <CheckCircle2 className="h-4 w-4 text-success" />
-                <span className="text-foreground">All clear</span>
+                <span className="text-foreground">{t('securityHealthCard.allClear')}</span>
               </div>
             )}
             {checks.map((c) => {

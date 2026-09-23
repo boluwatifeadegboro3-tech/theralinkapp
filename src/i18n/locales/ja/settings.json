@@ -128,5 +128,357 @@
         "hint": "パターンを指摘することが慰めより役立つときは、Theraは率直に、時には厳しく伝えることがあります。安全に関わる話題では決してそうしません。"
       }
     }
+  },
+  "profilePage": {
+    "title": "プロフィール",
+    "description": "あなたのTheralinkでのプロフィールと進捗です。",
+    "focusAreas": "フォーカスエリア",
+    "focusAreasSelected": "{{count}}件選択中。タップして変更できます。",
+    "focusAreasEmpty": "今、何を抱えているかTheralinkに教えてください。",
+    "settingsLinkTitle": "設定",
+    "settingsLinkDescription": "各種設定、通知、プライバシー、セキュリティなど。",
+    "connectTherapist": "セラピストとつながる",
+    "theraTone": "Theraがあなたに話しかける口調",
+    "founderView": "創業者ビュー →",
+    "couldNotSaveNickname": "ニックネームを保存できませんでした",
+    "couldNotSaveLocation": "所在地を保存できませんでした",
+    "couldNotSave": "保存できませんでした",
+    "invalidNickname": "無効なニックネームです",
+    "invalidNicknameDescription": "ニックネームには、文字、数字、スペース、ハイフン、アンダースコアのみ使用できます。",
+    "settingsSaved": "設定を保存しました",
+    "settingsSavedDescription": "変更内容が保存されました。",
+    "genericError": "エラー",
+    "genericErrorDescription": "問題が発生しました。"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "通知設定 · Theralink",
+    "pageDescription": "通知の設定を管理します。",
+    "heading": "通知設定",
+    "subheading": "Theralinkから届くリマインド、通知、メールを管理できます。",
+    "couldNotSave": "保存できませんでした"
+  },
+  "aiConsentSettings": {
+    "intro": "TheralinkのAIに何を許可するかは、あなたが選べます。これらの設定はアプリ内だけでなく、サーバー側でも適用されます。あなたのコンテンツがAIモデルの学習に使われることは決してありません。",
+    "rows": {
+      "aiFeatures": {
+        "title": "AIサポート（Thera）",
+        "description": "オフにすると、すべてのAI機能が停止します。オフの間は、書いた内容がAIモデルに送信されることはありません。"
+      },
+      "personalization": {
+        "title": "パーソナライズされた提案",
+        "description": "Theraがあなたのチェックインや振り返りを使って、今日のフォーカスや気づきを組み立てられるようにします。"
+      },
+      "memory": {
+        "title": "セッションをまたいで記憶する",
+        "description": "あなたにとって大切なことについての短いメモを保存し、同じことを繰り返し伝える必要をなくします。"
+      },
+      "therapistSharing": {
+        "title": "要約をセラピストと共有する",
+        "description": "セラピストとつながっている場合のみ適用されます。自動のセッション要約やダイジェストの送信を管理します。"
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "不具合を報告する",
+    "description": "何が起きたか教えてください。ご報告は直接TheraLinkチームに届きます。",
+    "placeholder": "何が起きましたか？どの画面ですか？本来どうなるはずでしたか？",
+    "emailLink": "または添付ファイル付きでメールを送る",
+    "sending": "送信しています…",
+    "submit": "報告を送信",
+    "errors": {
+      "tooShort": "問題についてもう少し詳しく教えてください。",
+      "notSignedIn": "不具合を報告するにはサインインが必要です。"
+    },
+    "toasts": {
+      "sendFailed": "報告を送信できませんでした。代わりにinfo@theralinkapp.meまでメールでお送りください。",
+      "sent": "ありがとうございます — ご報告はチームに送信されました。"
+    }
+  },
+  "circleMemberships": {
+    "title": "マイサークル",
+    "description": "参加中のピアサポートサークルです。",
+    "loading": "読み込んでいます...",
+    "emptyState": "まだピアサークルに参加していません。",
+    "browseCircles": "サークルを探す",
+    "browseMoreCircles": "さらにサークルを探す",
+    "waitlistBadge": "ウェイトリスト",
+    "leaveDialog": {
+      "title": "サークルを退会しますか？",
+      "description": "「{{title}}」を退会してもよろしいですか？あとから再度参加することもできますが、その際はウェイトリストに入る場合があります。",
+      "leaving": "退会しています...",
+      "confirm": "サークルを退会する"
+    },
+    "toasts": {
+      "errorTitle": "エラー",
+      "leaveFailed": "サークルを退会できませんでした。もう一度お試しください。",
+      "leftTitle": "サークルを退会しました",
+      "leftDescription": "「{{title}}」を退会しました"
+    }
+  },
+  "connectTherapistCard": {
+    "title": "セラピストとつながる",
+    "descriptionConnected": "つながっています。あなたが共有を選んだものはすべて相手に届きます。",
+    "descriptionNotConnected": "セラピストから招待を受け取っていますか？こちらにリンクまたはコードを追加してください。",
+    "connectedWithPrefix": "つながっている相手：",
+    "defaultTherapistName": "あなたのセラピスト",
+    "view": "表示",
+    "findTherapist": "またはセラピストを探す"
+  },
+  "dangerZoneCard": {
+    "title": "危険な操作",
+    "description": "アカウントを削除すると、データが匿名化されます。安全に関連するログは保持される場合があります。",
+    "deleteAccount": "アカウントを削除",
+    "notAuthenticatedError": "認証されていません",
+    "genericError": "問題が発生しました。",
+    "dialog": {
+      "title": "アカウントを削除しますか？",
+      "description": "この操作は取り消せません。プロフィールデータは匿名化されますが、安全に関連するログはコンプライアンス上の理由で保持される場合があります。",
+      "deleting": "削除しています...",
+      "confirm": "はい、アカウントを削除します"
+    },
+    "toasts": {
+      "deletedTitle": "アカウントを削除しました",
+      "deletedDescription": "あなたのアカウントは完全に削除されました。",
+      "errorTitle": "エラー"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "検索での可視性",
+    "sectionHeading": "新しいクライアントに見つけてもらう",
+    "sectionDescription": "Theralinkの公開「セラピストを探す」ページにあなたを掲載できます。掲載するかどうかはあなたが決められます。変更内容はすぐに反映されます。",
+    "listMeLabel": "Theralinkの「セラピストを探す」ページに掲載する",
+    "liveBadge": "公開中",
+    "allFieldsRequired": "公開するにはすべての項目の入力が必要です。編集内容はすぐに保存・再公開されます。",
+    "displayNameLabel": "公開表示名",
+    "photoLabel": "写真",
+    "modalityLabel": "アプローチ",
+    "modalityPlaceholder": "例：統合的アプローチ",
+    "regionLabel": "地域または都市（英国）",
+    "regionPlaceholder": "例：ロンドン、マンチェスター",
+    "bioLabel": "公開プロフィール文（2文、最大280文字）",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "対応言語",
+    "accreditationBodyLabel": "認定団体",
+    "accreditationBodyPlaceholder": "例：BACP",
+    "accreditationNumberLabel": "登録番号",
+    "showAccreditationLabel": "認定情報を公開する",
+    "focusAreasLabel": "得意分野",
+    "focusAreasPlaceholder": "自由に追加（例：産後不安）。Enterキーを押してください",
+    "sessionFormatLabel": "セッション形式",
+    "acceptingClientsLabel": "現在、新規クライアントを受け入れています",
+    "saving": "保存しています…",
+    "saveChanges": "変更を保存",
+    "saveAndGoLive": "保存して公開する",
+    "deleteProfileButton": "公開プロフィールを削除する",
+    "deleteProfileHint": "「セラピストを探す」から表示されなくなり、公開情報の詳細が消去されます。アカウント自体はそのまま残ります。",
+    "confirmDeleteProfile": "公開プロフィールを削除しますか？\n\nこれにより「セラピストを探す」から表示されなくなり、公開情報の詳細（写真、プロフィール文、得意分野など）が消去されます。アカウントや非公開データには影響しません。いつでも再度作成できます。",
+    "modalitySuggestions": [
+      "統合的アプローチ",
+      "CBT",
+      "精神力動的",
+      "パーソンセンタード",
+      "人間性心理学的",
+      "EMDR",
+      "スキーマ療法"
+    ],
+    "languageOptions": [
+      "英語",
+      "スペイン語",
+      "フランス語",
+      "ドイツ語",
+      "イタリア語",
+      "ポルトガル語",
+      "ポーランド語",
+      "アラビア語",
+      "ウルドゥー語",
+      "ヒンディー語",
+      "北京語（マンダリン）",
+      "広東語"
+    ],
+    "sessionFormats": {
+      "in_person": "対面",
+      "online": "オンライン",
+      "both": "両方"
+    },
+    "toasts": {
+      "updateFailedTitle": "掲載情報を更新できませんでした",
+      "notChangedTitle": "掲載情報は変更されませんでした",
+      "notChangedDescription": "もう一度お試しください。問題が続く場合はinfo@theralinkapp.meまでご連絡ください。",
+      "liveTitle": "「セラピストを探す」に公開されました",
+      "liveAddDetails": "クライアントに完全なプロフィールを見てもらえるよう、以下の情報を追加してください。",
+      "removedTitle": "公開ページから削除されました",
+      "removedDescription": "「セラピストを探す」に表示されなくなります。",
+      "uploadFailedTitle": "アップロードに失敗しました",
+      "allFieldsRequiredTitle": "すべての項目が必要です",
+      "allFieldsRequiredDescription": "公開する前に、すべての項目を入力してください。",
+      "bioTooLongTitle": "プロフィール文が長すぎます",
+      "bioTooLongDescription": "プロフィール文は280文字以内でお願いします。",
+      "errorTitle": "エラー",
+      "savedNotListedTitle": "保存しましたが、未公開です",
+      "liveClientsDescription": "クライアントがあなたを見つけ、メッセージを送れるようになりました。",
+      "profileDeletedTitle": "公開プロフィールを削除しました",
+      "profileDeletedDescription": "「セラピストを探す」への掲載は解除されました。"
+    }
+  },
+  "notificationSettingsCard": {
+    "title": "通知",
+    "description": "受け取りたい更新情報を選んでください。",
+    "dailyQuote": {
+      "label": "毎日の名言",
+      "description": "あなたに合わせた励ましの言葉を毎日お届けします"
+    },
+    "circleReminders": {
+      "label": "サークルセッションのリマインド",
+      "description": "ピアサークルのセッション前に通知を受け取ります"
+    },
+    "weeklySummary": {
+      "label": "週次の進捗サマリー",
+      "description": "あなたの心の健康の歩みについての週次サマリーを受け取ります"
+    },
+    "milestones": {
+      "label": "マイルストーンの達成",
+      "description": "新しいマイルストーンを達成したときにお祝いします"
+    },
+    "checkinReminder": {
+      "label": "デイリーチェックインのリマインド",
+      "description": "毎日のチェックインを完了するための、やさしいリマインドです"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "リマインドを受け取りたい時間",
+    "description": "いつ声をかけましょうか？手間がかかるとチェックイン率が下がるため、1日1回のやさしいリマインドに絞っています。",
+    "sendLabel": "毎日のリマインドを送るタイミング：",
+    "placeholder": "時間を選択",
+    "options": {
+      "morning": "朝（9時頃）",
+      "lunchtime": "昼（13時頃）",
+      "evening": "夜（19時頃）",
+      "off": "オフ。リマインドは不要です"
+    },
+    "toasts": {
+      "saveFailedTitle": "保存できませんでした"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "チェックイン履歴を消去する",
+    "clearHistoryDescription": "あなたの気分チェックインをすべて完全に削除します",
+    "clearButton": "消去する",
+    "retentionNotice": "プラットフォームのポリシーに従い、安全に関連する一部のデータは保持される場合があります。",
+    "dialog": {
+      "title": "チェックイン履歴を消去しますか？",
+      "description": "これにより、あなたの気分チェックインがすべて完全に削除されます。この操作は取り消せません。傾向データや気づきの情報もリセットされます。",
+      "clearing": "消去しています...",
+      "confirm": "はい、履歴を消去します"
+    },
+    "toasts": {
+      "clearedTitle": "チェックインを消去しました",
+      "clearedDescription": "あなたのチェックイン履歴は削除されました。",
+      "errorTitle": "エラー",
+      "errorDescription": "チェックインを消去できませんでした。もう一度お試しください。"
+    }
+  },
+  "pushNotificationCard": {
+    "title": "リマインド",
+    "unsupportedDescription": "このデバイスまたはブラウザは通知に対応していません。Theralinkは通常どおりご利用いただけます — リマインドに依存する機能はありません。",
+    "supportedDescription": "このデバイスにやさしいリマインドをお届けします。時間を選ぶことができ、スイッチひとつですべてオフにもできます。",
+    "master": {
+      "label": "通知",
+      "blockedDescription": "お使いのブラウザによってブロックされています。ブラウザの設定でTheralinkの通知を許可すると、こちらをオンにできます。",
+      "enabledDescription": "このデバイスでリマインドをオンにします。"
+    },
+    "dailyReminder": {
+      "label": "デイリーチェックインのリマインド",
+      "description": "まだチェックインしていない場合のみ送信されます。"
+    },
+    "reminderTime": {
+      "label": "リマインドの時間",
+      "description": "お住まいの地域の現地時間で送信されます。"
+    },
+    "weeklyProgress": {
+      "label": "週間の進捗",
+      "description": "日曜の朝に、1週間の振り返りをお届けします。"
+    },
+    "focusReminders": {
+      "label": "フォーカスのリマインド",
+      "description": "選んだフォーカスの期間が終わりに近づいたときにお知らせします。"
+    },
+    "toasts": {
+      "notEnabledTitle": "通知が有効になっていません",
+      "blockedDescription": "お使いのブラウザがTheralinkの通知をブロックしています。ブラウザの設定で許可できます。",
+      "genericFailDescription": "今、通知をオンにできませんでした。",
+      "onTitle": "通知をオンにしました",
+      "onDescription": "以下で選んだものだけをお送りします。",
+      "offTitle": "通知をオフにしました"
+    }
+  },
+  "securityHealthCard": {
+    "title": "セキュリティの状態",
+    "descriptionAllClear": "特に問題はありません。何か対応が必要な場合はお知らせします。",
+    "descriptionIssues": "ワンタップで対応できる、アカウントを安全に保つためのいくつかの項目があります。",
+    "checking": "アカウントを確認しています…",
+    "allClear": "問題なし",
+    "checks": {
+      "emailNotVerified": {
+        "title": "メールが未確認です",
+        "detail": "アクセスできなくなった場合に備えて、メールアドレスを確認してください。"
+      },
+      "resendLink": "リンクを再送する",
+      "sending": "送信しています…",
+      "twoStepOff": {
+        "title": "2段階認証がオフです",
+        "detail": "サインインのたびに認証アプリのコードを求めるようにします。"
+      },
+      "turnOn": "オンにする",
+      "staleSignIn": {
+        "title": "前回のサインインから時間が経っています",
+        "detail": "30日以上経過しています。もう一度サインインしてセッションを更新してください。"
+      },
+      "reauthenticate": "再認証する",
+      "changePassword": {
+        "title": "パスワードを更新する",
+        "detail": "数か月ごとの見直しがおすすめです。長く、他で使っていないものを選びましょう。"
+      },
+      "change": "変更する"
+    },
+    "toasts": {
+      "verificationSentTitle": "確認メールを送信しました",
+      "verificationSentDescription": "{{email}}に届いたリンクをご確認ください。",
+      "resendFailedTitle": "再送できませんでした"
+    }
+  },
+  "tourReplayCard": {
+    "title": "プロダクトツアー",
+    "therapistDescription": "コンソールの案内です：クライアント、リクエスト、セッション、記録、課題、そして見つけてもらう方法について。",
+    "clientDescription": "Theralinkの案内です：チェックイン、Thera、あなたのツール、ガイド付きトラック、進捗について。",
+    "cta": "もう一度ツアーを見る"
+  },
+  "twoStepVerificationCard": {
+    "title": "2段階認証",
+    "description": "サインインのたびに認証アプリから追加のコードを入力します。セラピストアカウントには強くおすすめします。",
+    "checking": "確認しています…",
+    "enabledLabel": "有効",
+    "turnOff": "オフにする",
+    "notEnabledLabel": "無効",
+    "setUp": "設定する",
+    "confirmDisable": "2段階認証をオフにしますか？アカウントのセキュリティが低下します。",
+    "qrAlt": "2段階認証のQRコード",
+    "manualCodeLabel": "または、このコードを手動で入力してください：",
+    "codeLabel": "6桁のコード",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "確認して有効にする",
+    "dialog": {
+      "title": "2段階認証を設定する",
+      "description": "認証アプリ（1Password、Authy、Google Authenticatorなど）でQRコードを読み取り、表示された6桁のコードを入力してください。"
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "すでに有効です",
+      "alreadyEnabledDescription": "このアカウントでは2段階認証がすでに有効になっています。",
+      "enrollFailedTitle": "登録を開始できませんでした",
+      "enabledTitle": "2段階認証を有効にしました",
+      "enabledDescription": "次回のサインイン時にコードの入力を求められます。",
+      "verificationFailedTitle": "確認に失敗しました",
+      "disableFailedTitle": "無効にできませんでした",
+      "disabledTitle": "2段階認証をオフにしました"
+    }
   }
 }

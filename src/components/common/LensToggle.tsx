@@ -1,4 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useFocusLens } from '@/hooks/useFocusLens';
 import { cn } from '@/lib/utils';
 
@@ -17,6 +18,7 @@ interface LensToggleProps {
  *   const items = isFocused ? sortByLens(...) : raw;
  */
 export function LensToggle({ defaultFocused = true, className }: LensToggleProps) {
+  const { t } = useTranslation('common');
   const { hasAny } = useFocusLens();
   const [params, setParams] = useSearchParams();
   if (!hasAny) return null;
@@ -50,10 +52,10 @@ export function LensToggle({ defaultFocused = true, className }: LensToggleProps
         className,
       )}
       role="group"
-      aria-label="Filter by what you're focused on"
+      aria-label={t('lensToggle.ariaLabel')}
     >
-      <Btn value="focused" label="Focused" />
-      <Btn value="all" label="All" />
+      <Btn value="focused" label={t('lensToggle.focused')} />
+      <Btn value="all" label={t('lensToggle.all')} />
     </div>
   );
 }

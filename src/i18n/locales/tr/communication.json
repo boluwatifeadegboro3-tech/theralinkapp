@@ -1,0 +1,47 @@
+{
+  "chatDrawer": {
+    "chatWith": "{{name}} ile sohbet et"
+  },
+  "chatWindow": {
+    "dateToday": "Bugün",
+    "dateYesterday": "Dün",
+    "noMessagesYet": "Henüz mesaj yok.",
+    "safeguardingFlag": "Güvenlik bayrağı",
+    "messagingPaused": "Mesajlaşma duraklatıldı",
+    "messagePlaceholder": "Bir mesaj yazın...",
+    "sendMessageAria": "Mesaj gönder",
+    "willSeeThisNote": "Terapistiniz Theralink'i bir sonraki açışında bunu görecek, genellikle bir sonraki seansınızdan önce.",
+    "crisisModalTitle": "Kriz yaşıyorsanız",
+    "crisisModalDescription": "Mesajınız gönderildi, ancak terapistiniz bir süre görmeyebilir. Şimdi yardıma ihtiyacınız varsa, lütfen bir kriz hizmetine ulaşın:",
+    "textNumber": "{{number}} numarasına mesaj gönderin",
+    "chooseCountryPrompt": "Bulunduğunuz yerdeki doğrulanmış kriz hatlarını görmek için destek sayfasında ülkenizi seçin.",
+    "moreSupportOptions": "Daha fazla destek seçeneği",
+    "close": "Kapat",
+    "crisisWarningWithCall": "Theralink acil destek için değildir. Kriz yaşıyorsanız, <call>{{lineName}} {{lineNumber}}</call> veya <emergency>{{emergencyNumber}}</emergency> ile iletişime geçin. Terapistiniz mesajınızı bir sonraki seansınıza kadar görmeyebilir.",
+    "crisisWarningNoCall": "Theralink acil destek için değildir. Kriz yaşıyorsanız, <emergency>{{emergencyNumber}}</emergency> ile iletişime geçin. Terapistiniz mesajınızı bir sonraki seansınıza kadar görmeyebilir.",
+    "crisisWarningNoCountry": "Theralink acil destek için değildir. Kriz yaşıyorsanız, <helpLink>ülkeniz için kriz desteğine</helpLink> bakın. Terapistiniz mesajınızı bir sonraki seansınıza kadar görmeyebilir.",
+    "messagingPausedBodyWithNumber": "Terapistinizin hesabı beklemede. Mevcut sohbet geçmişi hâlâ görünür. Acil destek için <helpLink>Yardım al</helpLink> veya <emergency>{{emergencyNumber}}</emergency> numarasını arayın.",
+    "messagingPausedBodyNoNumber": "Terapistinizin hesabı beklemede. Mevcut sohbet geçmişi hâlâ görünür. Acil destek için <helpLink>Yardım al</helpLink>."
+  },
+  "videoSessionCard": {
+    "cancelled": "İptal edildi",
+    "completed": "Tamamlandı",
+    "startingSoon": "Yakında başlıyor",
+    "liveNow": "Şimdi canlı",
+    "upcoming": "Yaklaşan",
+    "expired": "Süresi doldu",
+    "videoSession": "Görüntülü Görüşme",
+    "durationMinutes": "({{count}} dk)",
+    "startsIn": "Başlıyor {{time}}",
+    "zoomReady": "Zoom bağlantısı hazır",
+    "jitsiNote": "Oturum tarayıcınızda Jitsi Meet üzerinden gerçekleşir. uygulama gerekmez",
+    "joinInBrowser": "Tarayıcıda katıl",
+    "cancelSessionTitle": "Oturum iptal edilsin mi?",
+    "cancelSessionDescription": "Bu video oturumunu iptal etmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
+    "keepSession": "Görüşmeyi Sürdür",
+    "cancelSession": "Oturumu iptal et"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Thera asistanı"
+  }
+}

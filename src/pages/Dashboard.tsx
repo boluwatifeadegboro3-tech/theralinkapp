@@ -223,7 +223,7 @@ export default function Dashboard() {
                   prompts and cards to find — this is the first thing after
                   the greeting, not buried further down the page. */}
               <div className="space-y-3">
-                <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>Spiraling?</p>
+                <p className="eyebrow" style={{ color: 'hsl(var(--sage))' }}>{tCommon('dashboardPage.spiraling', { ns: 'dashboard' })}</p>
                 <PageErrorBoundary>
                   <EmergencyRegulationButton variant="inline" />
                 </PageErrorBoundary>
@@ -304,7 +304,7 @@ export default function Dashboard() {
 
               <PageErrorBoundary>
                 <div className="rounded-[20px] p-6 text-center bg-surface-warm border border-card-border">
-                  <p className="eyebrow mb-3 text-primary">Daily reflection</p>
+                  <p className="eyebrow mb-3 text-primary">{tCommon('dashboardPage.dailyReflection', { ns: 'dashboard' })}</p>
                   <p
                     className={`font-display italic text-xl md:text-2xl leading-snug transition-opacity ${reflectionLoading ? 'opacity-60' : 'opacity-100'}`}
                     style={{ color: 'hsl(var(--gold))' }}
@@ -333,6 +333,7 @@ export default function Dashboard() {
 }
 
 function RightNowSection() {
+  const { t } = useTranslation('dashboard');
   const [showAll, setShowAll] = useState(false);
   // "I'm spiralling" and "I feel far away" are already surfaced by the
   // crisis-prominent "I'm Spiraling" button above, so we hide them here to
@@ -343,8 +344,8 @@ function RightNowSection() {
   return (
     <section data-tour="right-now">
       <SectionHeader
-        label="Right now"
-        subtitle="It's okay to just tap."
+        label={t('dashboardPage.rightNow')}
+        subtitle={t('dashboardPage.rightNowSubtitle')}
         showAll={showAll}
         onToggle={() => setShowAll((v) => !v)}
         canToggle={canToggle}

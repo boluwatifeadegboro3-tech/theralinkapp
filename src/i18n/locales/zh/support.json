@@ -41,5 +41,48 @@
     "yes": "是",
     "no": "否",
     "thankYou": "感谢您的反馈"
+  },
+  "officialPage": {
+    "pageTitle": "Theralink 官方信息 | 验证我们的域名与联系方式",
+    "pageDescription": "如何确认您正在使用 Theralink 官方网站，并联系到真正的 Theralink 官方地址。",
+    "trustCentre": "← 信任中心",
+    "heading": "Theralink 官方信息",
+    "intro": "Theralink 是一款用于疗程之间的心理健康辅助产品。用户可以独立使用它来签到、反思和观察自身模式，并可以选择在与治疗师建立连接后，与其分享部分信息。",
+    "officialDomainTitle": "官方域名",
+    "officialDomainBody": "我们唯一的官方网站是 <1>{{domain}}</1>（包括 <3>www.{{domain}}</3>）。登录或分享任何个人信息前，请核对地址栏。",
+    "confirmedEmailsTitle": "已确认的邮箱地址",
+    "notFromUs": "任何不以 <1>@{{domain}}</1> 结尾的邮箱地址都不是来自我们的。",
+    "neverAskTitle": "我们绝不会索取的信息",
+    "neverAskBody": "Theralink 绝不会通过邮件、消息或电话索取您的密码或一次性验证码。如果您收到此类请求，请不要回应，并将其举报至 <1>{{email}}</1>。",
+    "beforeSharingTitle": "在分享任何敏感信息之前",
+    "beforeSharingBody": "请核实域名、核实发件人地址，并直接打开 Theralink，而不是通过他人发送的链接进入。官方社交账号一经确认将在此处列出。",
+    "footerDisclaimer": "Theralink 不是紧急或危机服务，也不会进行持续监测。",
+    "findCrisisSupport": "查找危机支持"
+  },
+  "crisisSupport": {
+    "disclaimer": "Theralink 不是紧急或危机服务，也不会进行持续监测。如果您可能处于即时危险中，请立即联系当地紧急服务。",
+    "ariaLabel": "危机支持",
+    "chooseCountry": "选择您所在的国家/地区，以查看相关支持信息",
+    "searchCountries": "搜索国家/地区",
+    "noCountryFound": "未找到匹配的国家/地区。",
+    "showingSupportFor": "正在显示 {{country}} 的支持信息。",
+    "browserSuggests": "您的浏览器建议使用 {{country}}。",
+    "useCountry": "使用 {{country}}",
+    "immediateDangerTitle": "如果您可能处于即时危险中",
+    "callNumber": "拨打 {{number}} — {{label}}",
+    "callLine": "拨打 {{number}}",
+    "textLine": "发送短信至 {{number}}",
+    "chatOnline": "在线聊天（将打开 {{hostname}}）",
+    "sourceLine": "来源：{{source}} · 最近核实于 {{lastVerified}} · 下次审核 {{nextReview}}",
+    "verifiedElsewhere": "{{country}} 的已核实求助热线列在我们的合作机构名录中。",
+    "contactLocalEmergency": "如果您可能处于即时危险中，请联系当地紧急电话，或打开下方的名录查看 {{country}} 的求助热线。",
+    "openDirectory": "打开 {{name}}（将离开 Theralink）"
+  },
+  "crisisSupportLink": {
+    "defaultLabel": "需要紧急帮助？",
+    "dialogTitle": "紧急支持"
+  },
+  "supportLink": {
+    "defaultLabel": "联系 Theralink 团队"
   }
 }

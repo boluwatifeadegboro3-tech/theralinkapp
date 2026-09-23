@@ -1,0 +1,47 @@
+{
+  "chatDrawer": {
+    "chatWith": "Obrolan dengan {{name}}"
+  },
+  "chatWindow": {
+    "dateToday": "Hari ini",
+    "dateYesterday": "Kemarin",
+    "noMessagesYet": "Belum ada pesan.",
+    "safeguardingFlag": "Tanda perlindungan",
+    "crisisWarningWithCall": "Theralink tidak untuk dukungan mendesak. Jika Anda mengalami krisis, hubungi <call>{{lineName}} {{lineNumber}}</call> atau <emergency>{{emergencyNumber}}</emergency>. Terapis Anda mungkin tidak melihat pesan Anda sampai sesi berikutnya.",
+    "crisisWarningNoCall": "Theralink tidak untuk dukungan mendesak. Jika Anda mengalami krisis, hubungi <emergency>{{emergencyNumber}}</emergency>. Terapis Anda mungkin tidak melihat pesan Anda sampai sesi berikutnya.",
+    "crisisWarningNoCountry": "Theralink tidak untuk dukungan mendesak. Jika Anda mengalami krisis, lihat <helpLink>dukungan krisis untuk negara Anda</helpLink>. Terapis Anda mungkin tidak melihat pesan Anda sampai sesi berikutnya.",
+    "messagingPaused": "Perpesanan dijeda",
+    "messagingPausedBodyWithNumber": "Akun terapis Anda sedang ditahan. Riwayat obrolan yang ada masih terlihat. Untuk dukungan mendesak, lihat <helpLink>Dapatkan bantuan</helpLink> atau hubungi <emergency>{{emergencyNumber}}</emergency>.",
+    "messagingPausedBodyNoNumber": "Akun terapis Anda sedang ditahan. Riwayat obrolan yang ada masih terlihat. Untuk dukungan mendesak, lihat <helpLink>Dapatkan bantuan</helpLink>.",
+    "messagePlaceholder": "Ketik pesan...",
+    "sendMessageAria": "Kirim pesan",
+    "willSeeThisNote": "Terapis Anda akan melihat ini saat berikutnya membuka Theralink, biasanya sebelum sesi Anda berikutnya.",
+    "crisisModalTitle": "Jika Anda mengalami krisis",
+    "crisisModalDescription": "Pesan Anda telah terkirim, tetapi terapis Anda mungkin tidak melihatnya untuk sementara waktu. Jika Anda butuh bantuan sekarang, hubungi layanan krisis:",
+    "textNumber": "Kirim SMS ke {{number}}",
+    "chooseCountryPrompt": "Pilih negara Anda di halaman dukungan untuk melihat saluran krisis terverifikasi di tempat Anda.",
+    "moreSupportOptions": "Opsi dukungan lainnya",
+    "close": "Tutup"
+  },
+  "videoSessionCard": {
+    "cancelled": "Dibatalkan",
+    "completed": "Selesai",
+    "startingSoon": "Segera dimulai",
+    "liveNow": "Live sekarang",
+    "upcoming": "Mendatang",
+    "expired": "Kedaluwarsa",
+    "videoSession": "Sesi video",
+    "durationMinutes": "({{count}} menit)",
+    "startsIn": "Dimulai {{time}}",
+    "zoomReady": "Tautan Zoom sudah siap",
+    "jitsiNote": "Sesi berlangsung di browser Anda melalui Jitsi Meet. tidak perlu aplikasi",
+    "joinInBrowser": "Gabung di browser",
+    "cancelSessionTitle": "Batalkan sesi?",
+    "cancelSessionDescription": "Apakah Anda yakin ingin membatalkan sesi video ini? Tindakan ini tidak dapat dibatalkan.",
+    "keepSession": "Pertahankan sesi",
+    "cancelSession": "Batalkan sesi"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Asisten Thera"
+  }
+}

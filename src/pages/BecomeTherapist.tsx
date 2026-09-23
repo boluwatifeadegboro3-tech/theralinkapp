@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
-import { 
+import { Trans, useTranslation } from 'react-i18next';
+import {
   Heart, Shield, Users, CheckCircle2, ArrowRight, Briefcase,
-  Clock, DollarSign, Award, Loader2, Mail, Sparkles
+  Clock, DollarSign, Award, Loader2, Mail, Sparkles, Star
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -52,25 +52,19 @@ export default function BecomeTherapist() {
   };
 
   const benefits = [
-    { icon: Users, title: 'Reach More Clients', description: 'Connect with people actively seeking mental health support.' },
-    { icon: Briefcase, title: 'Flexible Practice', description: 'Work on your own schedule with remote session options.' },
-    { icon: DollarSign, title: 'Competitive Rates', description: 'Set your own rates and keep all your earnings.' },
-    { icon: Shield, title: 'Verified Platform', description: 'Join a trusted community with full credential verification.' },
+    { icon: Users, title: t('becomeTherapistPage.benefits.reachClients.title'), description: t('becomeTherapistPage.benefits.reachClients.description') },
+    { icon: Briefcase, title: t('becomeTherapistPage.benefits.flexiblePractice.title'), description: t('becomeTherapistPage.benefits.flexiblePractice.description') },
+    { icon: DollarSign, title: t('becomeTherapistPage.benefits.competitiveRates.title'), description: t('becomeTherapistPage.benefits.competitiveRates.description') },
+    { icon: Shield, title: t('becomeTherapistPage.benefits.verifiedPlatform.title'), description: t('becomeTherapistPage.benefits.verifiedPlatform.description') },
   ];
 
-  const requirements = [
-    'Licensed mental health professional (Therapist, Counselor, Psychologist)',
-    'Valid credentials from a recognised institution',
-    'Minimum 2 years of clinical experience',
-    'Commitment to ethical practice and client safety',
-    'Ability to provide remote sessions',
-  ];
+  const requirements = t('becomeTherapistPage.requirements', { returnObjects: true }) as string[];
 
   const steps = [
-    { step: 1, title: 'Apply', description: 'Submit your credentials and professional background' },
-    { step: 2, title: 'Review', description: 'Our team reviews your application (usually within minutes, up to 24 hours)' },
-    { step: 3, title: 'Verify', description: 'Complete a brief credentials verification call' },
-    { step: 4, title: 'Start', description: 'Access your console and begin connecting with clients' },
+    { step: 1, title: t('becomeTherapistPage.steps.apply.title'), description: t('becomeTherapistPage.steps.apply.description') },
+    { step: 2, title: t('becomeTherapistPage.steps.review.title'), description: t('becomeTherapistPage.steps.review.description') },
+    { step: 3, title: t('becomeTherapistPage.steps.verify.title'), description: t('becomeTherapistPage.steps.verify.description') },
+    { step: 4, title: t('becomeTherapistPage.steps.start.title'), description: t('becomeTherapistPage.steps.start.description') },
   ];
 
   if (authLoading || checkingApplication) {
@@ -92,30 +86,45 @@ export default function BecomeTherapist() {
           </button>
           <div className="flex items-center gap-2">
             {!user && (
-              <Button variant="ghost" size="sm" onClick={() => navigate('/auth')}>Sign In</Button>
+              <Button variant="ghost" size="sm" onClick={() => navigate('/auth')}>{t('becomeTherapistPage.signIn')}</Button>
             )}
             {user && existingApplication?.status !== 'approved' && (
-              <Button variant="ghost" size="sm" onClick={() => navigate('/dashboard')}>Dashboard</Button>
+              <Button variant="ghost" size="sm" onClick={() => navigate('/dashboard')}>{t('becomeTherapistPage.dashboard')}</Button>
             )}
           </div>
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-10 md:py-14 max-w-4xl">
+      <main className="container mx-auto px-4 py-12 max-w-5xl">
         <>
             {/* ─── Hero ─── */}
-            <div className="text-center max-w-2xl mx-auto mb-14 space-y-5">
-              <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide">
-                <Award className="h-3.5 w-3.5" />
-                Verified therapist network
+            <div className="text-center max-w-3xl mx-auto mb-16 space-y-6">
+              <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">
+                <Award className="h-4 w-4" />
+                {t('becomeTherapistPage.heroBadge')}
               </div>
-              <h1 className="font-display font-light text-3xl md:text-5xl text-foreground leading-[1.1] tracking-tight">
-                Help people heal, on your terms
+              <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
+                {t('becomeTherapistPage.heroTitle')}
               </h1>
-              <p className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
-                Support your clients between sessions with practical tools, clear session prep, and a steady picture of how they are doing.
+              <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+                {t('becomeTherapistPage.heroSubtitle')}
               </p>
 
+              {/* Social proof */}
+              <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                <div className="flex -space-x-2">
+                  {[...Array(4)].map((_, i) => (
+                    <div key={i} className="w-8 h-8 rounded-full bg-primary/20 border-2 border-background flex items-center justify-center">
+                      <span className="text-xs text-primary font-medium">{String.fromCharCode(65 + i)}</span>
+                    </div>
+                  ))}
+                </div>
+                <span>{t('becomeTherapistPage.joinedByTherapists')}</span>
+                <div className="flex items-center gap-1 text-primary">
+                  <Star className="h-3.5 w-3.5 fill-current" />
+                  <span className="font-medium text-foreground">4.9</span>
+                </div>
+              </div>
 
               {/* Application Status or CTA */}
               {existingApplication ? (
@@ -126,19 +135,19 @@ export default function BecomeTherapist() {
                         <div className="w-14 h-14 rounded-2xl bg-muted flex items-center justify-center mx-auto">
                           <Clock className="h-7 w-7 text-muted-foreground" />
                         </div>
-                        <h3 className="text-lg font-semibold text-foreground">Application Under Review</h3>
+                        <h3 className="text-lg font-semibold text-foreground">{t('becomeTherapistPage.applicationUnderReview')}</h3>
                         <p className="text-muted-foreground text-sm">
-                          We're reviewing your credentials. You'll hear from us within usually within minutes, up to 24 hours via email.
+                          {t('becomeTherapistPage.reviewingCredentials')}
                         </p>
                         <div className="p-3 bg-primary/5 rounded-lg flex items-start gap-2 text-left">
                           <Mail className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                           <p className="text-xs text-muted-foreground">
-                            Keep an eye on your inbox. we'll notify you as soon as a decision is made.
+                            {t('becomeTherapistPage.keepEyeOnInbox')}
                           </p>
                         </div>
                         {user && (
                           <Button variant="outline" className="w-full" onClick={() => navigate('/dashboard')}>
-                            Continue using Theralink as a user
+                            {t('becomeTherapistPage.continueAsUser')}
                           </Button>
                         )}
                       </CardContent>
@@ -153,14 +162,14 @@ export default function BecomeTherapist() {
                         </div>
                         <div className="inline-flex items-center gap-1.5 text-xs font-medium text-primary bg-primary/10 px-3 py-1 rounded-full">
                           <Sparkles className="h-3 w-3" />
-                          Application Approved
+                          {t('becomeTherapistPage.applicationApproved')}
                         </div>
-                        <h3 className="text-xl font-bold text-foreground">Welcome to the network! 🎉</h3>
+                        <h3 className="text-xl font-bold text-foreground">{t('becomeTherapistPage.welcomeToNetwork')}</h3>
                         <p className="text-muted-foreground text-sm">
-                          Your therapist console is ready. Start inviting clients, preparing sessions, and tracking progress.
+                          {t('becomeTherapistPage.consoleReady')}
                         </p>
                         <Button variant="hero" className="w-full" onClick={() => navigate('/therapist')}>
-                          Open Therapist Console
+                          {t('becomeTherapistPage.openConsole')}
                           <ArrowRight className="ml-2 h-4 w-4" />
                         </Button>
                       </CardContent>
@@ -174,17 +183,15 @@ export default function BecomeTherapist() {
                           <Heart className="h-7 w-7 text-destructive" />
                         </div>
                         <div className="inline-flex items-center gap-1.5 text-xs font-medium text-destructive bg-destructive/10 px-3 py-1 rounded-full">
-                          Application not approved
+                          {t('becomeTherapistPage.applicationNotApproved')}
                         </div>
-                        <h3 className="text-xl font-semibold text-foreground">Thank you for applying to Theralink.</h3>
+                        <h3 className="text-xl font-semibold text-foreground">{t('becomeTherapistPage.thankYouForApplying')}</h3>
                         <p className="text-muted-foreground text-sm">
-                          After reviewing your application, we're unable to approve it at this time.
-                          This may be due to missing information, verification requirements, or our
-                          current eligibility criteria.
+                          {t('becomeTherapistPage.notApprovedExplanation')}
                         </p>
                         {existingApplication.rejection_reason && (
                           <div className="text-left rounded-lg border border-border bg-card p-3 space-y-1">
-                            <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wide">Feedback</p>
+                            <p className="text-[11px] font-medium text-muted-foreground uppercase tracking-wide">{t('becomeTherapistPage.feedback')}</p>
                             <p className="text-sm text-foreground">{existingApplication.rejection_reason}</p>
                           </div>
                         )}
@@ -201,25 +208,28 @@ export default function BecomeTherapist() {
                                 setExistingApplication(null);
                                 navigate('/therapist/onboarding');
                                 toast({
-                                  title: 'Reapply from the start',
-                                  description: 'Your new application will begin fresh.',
+                                  title: t('becomeTherapistPage.reapplyFromStart'),
+                                  description: t('becomeTherapistPage.reapplyDesc'),
                                 });
                               } catch (err: any) {
                                 toast({
-                                  title: 'Error',
-                                  description: err.message || 'Could not start a new application.',
+                                  title: t('becomeTherapistPage.errorTitle'),
+                                  description: err.message || t('becomeTherapistPage.couldNotStartNewApplication'),
                                   variant: 'destructive',
                                 });
                               }
                             }}
                           >
-                            Update application &amp; reapply
+                            {t('becomeTherapistPage.updateAndReapply')}
                             <ArrowRight className="ml-2 h-4 w-4" />
                           </Button>
                         </div>
                         <p className="text-xs text-muted-foreground pt-2">
-                          If you believe this decision was made in error,{' '}
-                          <SupportLink subject="Therapist application decision">contact the Theralink team</SupportLink>.
+                          <Trans
+                            t={t}
+                            i18nKey="becomeTherapistPage.believeErrorContact"
+                            components={{ link: <SupportLink subject="Therapist application decision">{t('becomeTherapistPage.contactTheralinkTeam')}</SupportLink> }}
+                          />
                         </p>
                       </CardContent>
                     </Card>
@@ -228,7 +238,7 @@ export default function BecomeTherapist() {
               ) : (
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                   <Button size="lg" onClick={handleStartApplication} className="text-base px-8 py-6">
-                    Start Your Application
+                    {t('becomeTherapistPage.startApplication')}
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                   <p className="text-sm text-muted-foreground">Free to apply · No commitment</p>
@@ -237,19 +247,17 @@ export default function BecomeTherapist() {
             </div>
 
             {/* ─── Benefits ─── */}
-            <section className="mb-14">
-              <h2 className="font-display font-light text-2xl text-foreground mb-6">Why join Theralink</h2>
-              <div className="grid sm:grid-cols-2 gap-3">
+            <section className="mb-16">
+              <h2 className="text-2xl font-bold text-center text-foreground mb-8">{t('becomeTherapistPage.whyJoinTitle')}</h2>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {benefits.map((benefit) => (
-                  <Card key={benefit.title} className="border-card-border h-full">
-                    <CardContent className="p-5 flex items-start gap-4">
-                      <div className="w-10 h-10 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center">
-                        <benefit.icon className="h-5 w-5 text-primary" />
+                  <Card key={benefit.title} className="border-border hover:border-primary/30 transition-colors">
+                    <CardContent className="pt-6 text-center space-y-3">
+                      <div className="w-12 h-12 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center">
+                        <benefit.icon className="h-6 w-6 text-primary" />
                       </div>
-                      <div className="space-y-1">
-                        <h3 className="font-semibold text-sm text-foreground">{benefit.title}</h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed">{benefit.description}</p>
-                      </div>
+                      <h3 className="font-semibold text-foreground">{benefit.title}</h3>
+                      <p className="text-sm text-muted-foreground">{benefit.description}</p>
                     </CardContent>
                   </Card>
                 ))}
@@ -257,36 +265,42 @@ export default function BecomeTherapist() {
             </section>
 
             {/* ─── How It Works ─── */}
-            <section className="mb-14">
-              <h2 className="font-display font-light text-2xl text-foreground mb-6">How it works</h2>
-              <Card className="border-card-border">
-                <CardContent className="p-0 divide-y divide-border">
-                  {steps.map((s) => (
-                    <div key={s.step} className="flex items-start gap-4 p-5">
-                      <div className="w-7 h-7 shrink-0 rounded-full bg-primary/10 text-primary flex items-center justify-center font-medium text-xs">
-                        {s.step}
+            <section className="mb-16">
+              <h2 className="text-2xl font-bold text-center text-foreground mb-8">{t('becomeTherapistPage.howItWorksTitle')}</h2>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                {steps.map((s, i) => (
+                  <div key={s.step} className="relative">
+                    <Card className="border-border h-full">
+                      <CardContent className="pt-6 text-center space-y-2">
+                        <div className="w-10 h-10 mx-auto rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm">
+                          {s.step}
+                        </div>
+                        <h3 className="font-semibold text-foreground">{s.title}</h3>
+                        <p className="text-sm text-muted-foreground">{s.description}</p>
+                      </CardContent>
+                    </Card>
+                    {i < steps.length - 1 && (
+                      <div className="hidden lg:block absolute top-1/2 -right-2 transform -translate-y-1/2">
+                        <ArrowRight className="h-4 w-4 text-muted-foreground" />
                       </div>
-                      <div className="space-y-1">
-                        <h3 className="font-semibold text-sm text-foreground">{s.title}</h3>
-                        <p className="text-sm text-muted-foreground leading-relaxed">{s.description}</p>
-                      </div>
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
+                    )}
+                  </div>
+                ))}
+              </div>
             </section>
 
-
             {/* ─── Requirements ─── */}
-            <section className="mb-14">
-              <h2 className="font-display font-light text-2xl text-foreground mb-6">What we ask for</h2>
-              <Card className="border-card-border">
-                <CardContent className="p-5">
+            <section className="mb-16 max-w-2xl mx-auto">
+              <Card className="border-border">
+                <CardHeader>
+                  <CardTitle className="text-center">{t('becomeTherapistPage.requirementsTitle')}</CardTitle>
+                </CardHeader>
+                <CardContent>
                   <ul className="space-y-3">
                     {requirements.map((req) => (
                       <li key={req} className="flex items-start gap-3">
-                        <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                        <span className="text-foreground text-sm leading-relaxed">{req}</span>
+                        <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
+                        <span className="text-foreground text-sm">{req}</span>
                       </li>
                     ))}
                   </ul>
@@ -296,17 +310,18 @@ export default function BecomeTherapist() {
 
             {/* ─── Bottom CTA ─── */}
             {!existingApplication && (
-              <section>
-                <Card className="border-card-border bg-surface-warm">
-                  <CardContent className="p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div className="space-y-1">
-                      <h2 className="font-display font-light text-xl text-foreground">Ready to apply?</h2>
-                      <p className="text-sm text-muted-foreground">
-                        Free to apply, no commitment. Most applications are reviewed within 24 hours.
-                      </p>
+              <section className="text-center max-w-xl mx-auto">
+                <Card className="border-primary/20 bg-primary/5">
+                  <CardContent className="pt-8 pb-8 space-y-4">
+                    <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
+                      <Sparkles className="h-7 w-7 text-primary" />
                     </div>
-                    <Button size="lg" onClick={handleStartApplication} className="shrink-0">
-                      Start application
+                    <h2 className="text-xl font-bold text-foreground">{t('becomeTherapistPage.readyToMakeDifference')}</h2>
+                    <p className="text-muted-foreground text-sm">
+                      {t('becomeTherapistPage.joinNetworkDesc')}
+                    </p>
+                    <Button size="lg" onClick={handleStartApplication} className="w-full sm:w-auto px-8">
+                      {t('becomeTherapistPage.applyNow')}
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </CardContent>

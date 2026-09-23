@@ -1,0 +1,47 @@
+{
+  "chatDrawer": {
+    "chatWith": "{{name}}님과 채팅"
+  },
+  "chatWindow": {
+    "dateToday": "오늘",
+    "dateYesterday": "어제",
+    "noMessagesYet": "아직 메시지가 없습니다.",
+    "safeguardingFlag": "보호 조치 표시",
+    "messagingPaused": "메시지 일시 중지됨",
+    "messagePlaceholder": "메시지를 입력하세요...",
+    "sendMessageAria": "메시지 보내기",
+    "willSeeThisNote": "상담사가 다음에 Theralink를 열 때 이를 확인하며, 보통 다음 세션 전입니다.",
+    "crisisModalTitle": "위기 상황이라면",
+    "crisisModalDescription": "메시지가 전송되었지만, 상담사가 한동안 확인하지 못할 수 있습니다. 지금 도움이 필요하면 위기 서비스에 연락하세요:",
+    "textNumber": "{{number}}로 문자 보내기",
+    "chooseCountryPrompt": "지원 페이지에서 국가를 선택하면 해당 지역의 검증된 위기 상담 전화를 확인할 수 있습니다.",
+    "moreSupportOptions": "더 많은 지원 옵션",
+    "close": "닫기",
+    "crisisWarningWithCall": "Theralink는 긴급 지원용이 아닙니다. 위기 상황이라면 <call>{{lineName}} {{lineNumber}}</call> 또는 <emergency>{{emergencyNumber}}</emergency>에 연락하세요. 상담사가 다음 세션까지 메시지를 확인하지 못할 수 있습니다.",
+    "crisisWarningNoCall": "Theralink는 긴급 지원용이 아닙니다. 위기 상황이라면 <emergency>{{emergencyNumber}}</emergency>에 연락하세요. 상담사가 다음 세션까지 메시지를 확인하지 못할 수 있습니다.",
+    "crisisWarningNoCountry": "Theralink는 긴급 지원용이 아닙니다. 위기 상황이라면 <helpLink>거주 국가의 위기 지원</helpLink>을 확인하세요. 상담사가 다음 세션까지 메시지를 확인하지 못할 수 있습니다.",
+    "messagingPausedBodyWithNumber": "상담사의 계정이 보류 중입니다. 기존 채팅 기록은 계속 표시됩니다. 긴급 지원이 필요하면 <helpLink>도움 받기</helpLink> 또는 <emergency>{{emergencyNumber}}</emergency>로 전화하세요.",
+    "messagingPausedBodyNoNumber": "상담사의 계정이 보류 중입니다. 기존 채팅 기록은 계속 표시됩니다. 긴급 지원이 필요하면 <helpLink>도움 받기</helpLink>를 확인하세요."
+  },
+  "videoSessionCard": {
+    "cancelled": "취소됨",
+    "completed": "완료됨",
+    "startingSoon": "곧 시작",
+    "liveNow": "지금 라이브",
+    "upcoming": "예정됨",
+    "expired": "만료됨",
+    "videoSession": "화상 세션",
+    "durationMinutes": "({{count}}분)",
+    "startsIn": "{{time}} 시작",
+    "zoomReady": "Zoom 링크가 준비되었습니다",
+    "jitsiNote": "세션은 Jitsi Meet를 통해 브라우저에서 진행됩니다. 앱이 필요하지 않습니다",
+    "joinInBrowser": "브라우저에서 참여",
+    "cancelSessionTitle": "세션을 취소할까요?",
+    "cancelSessionDescription": "이 화상 세션을 취소하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
+    "keepSession": "세션 유지",
+    "cancelSession": "세션 취소"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Thera 어시스턴트"
+  }
+}

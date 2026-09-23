@@ -61,5 +61,80 @@
     "inappropriateContent": "अनुपयुक्त सामग्री",
     "privacyViolation": "गोपनीयता का उल्लंघन",
     "other": "अन्य"
+  },
+  "moderationLogsTab": {
+    "noLogs": "अभी तक कोई मॉडरेशन लॉग नहीं है।"
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "कोई सर्कल उपलब्ध नहीं है।"
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "कोई सक्रिय जोखिम फ़्लैग नहीं। शानदार काम!"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "dashboard": "डैशबोर्ड",
+    "roleFull": "मॉडरेटर",
+    "roleShort": "मॉड"
+  },
+  "moderatorPage": {
+    "alreadyObserving": "पहले से ही देख रहे हैं",
+    "alreadyObservingDescription": "आप पहले से ही इस सर्कल में एक पर्यवेक्षक हैं।",
+    "circles": "सर्कल",
+    "circlesLoadLabel": "सर्कल",
+    "couldNotLoad": "{{what}} लोड नहीं हो सका",
+    "description": "सर्कल प्रबंधित करें, फ़्लैग की समीक्षा करें, और समुदाय को सुरक्षित रखें।",
+    "failedToAddStrike": "स्ट्राइक जोड़ने में विफल।",
+    "failedToJoinObserver": "पर्यवेक्षक के रूप में शामिल होने में विफल।",
+    "failedToLeaveCircle": "सर्कल छोड़ने में विफल।",
+    "failedToResolveFlag": "फ़्लैग हल करने में विफल।",
+    "flagResolved": "फ़्लैग हल हो गया",
+    "flagResolvedDescription": "जोखिम फ़्लैग को हल के रूप में चिह्नित किया गया है।",
+    "flagsFull": "जोखिम फ़्लैग",
+    "flagsShort": "फ़्लैग",
+    "genericError": "त्रुटि",
+    "heading": "मॉडरेटर कंसोल",
+    "joinedAsObserver": "पर्यवेक्षक के रूप में शामिल हुए",
+    "joinedAsObserverDescription": "अब आप इस सर्कल के मीटिंग लिंक तक पहुंच सकते हैं।",
+    "leftCircle": "सर्कल छोड़ा",
+    "leftCircleDescription": "अब आप इस सर्कल को नहीं देख रहे हैं।",
+    "logs": "लॉग",
+    "moderationLogsLoadLabel": "मॉडरेशन लॉग",
+    "noMeetingLink": "कोई मीटिंग लिंक नहीं",
+    "noMeetingLinkDescription": "इस सर्कल के लिए मीटिंग लिंक उपलब्ध नहीं है।",
+    "riskFlagsLoadLabel": "जोखिम फ़्लैग",
+    "strikeAdded": "स्ट्राइक जोड़ा गया",
+    "strikeCount": "उपयोगकर्ता के पास अब {{count}} स्ट्राइक हैं।",
+    "strikes": "स्ट्राइक",
+    "tryAgain": "कृपया फिर से प्रयास करें।"
+  },
+  "observableCircleCard": {
+    "joinMeeting": "मीटिंग में शामिल हों",
+    "joining": "शामिल हो रहे हैं...",
+    "leave": "छोड़ें",
+    "leaving": "छोड़ रहे हैं...",
+    "members": "{{count}}/10",
+    "observe": "देखें",
+    "observing": "देख रहे हैं"
+  },
+  "statsGrid": {
+    "activeCircles": "सक्रिय सर्कल",
+    "activeRiskFlags": "सक्रिय जोखिम फ़्लैग",
+    "recentLogs": "हाल के लॉग",
+    "usersWithStrikes": "स्ट्राइक वाले उपयोगकर्ता"
+  },
+  "strikeUserCard": {
+    "addStrike": "स्ट्राइक जोड़ें",
+    "adding": "जोड़ा जा रहा है...",
+    "cancel": "रद्द करें",
+    "confirmDescription": "क्या आप वाकई {{name}} को स्ट्राइक जोड़ना चाहते हैं? उनके पास अभी {{count}} स्ट्राइक हैं।",
+    "confirmTitle": "स्ट्राइक जोड़ें",
+    "defaultUser": "उपयोगकर्ता",
+    "defaultUserLower": "यह उपयोगकर्ता",
+    "strikeCount_one": "{{count}} स्ट्राइक",
+    "strikeCount_other": "{{count}} स्ट्राइक"
+  },
+  "strikesTab": {
+    "noStrikes": "स्ट्राइक वाला कोई उपयोगकर्ता नहीं है।"
   }
 }

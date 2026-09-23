@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ShieldCheck, Plus, Trash2 } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
@@ -29,9 +30,9 @@ const DEFAULTS: QuietMode = {
   availability_windows: [],
 };
 
-const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-
 export function QuietModeCard() {
+  const { t } = useTranslation('therapist');
+  const DAYS = t('quietModeCard.daysShort', { returnObjects: true }) as string[];
   const { user } = useAuth();
   const { toast } = useToast();
   const [config, setConfig] = useState<QuietMode>(DEFAULTS);
@@ -64,7 +65,7 @@ export function QuietModeCard() {
       .eq('id', user.id);
     setSaving(false);
     if (error) {
-      toast({ title: 'Could not save', description: error.message, variant: 'destructive' });
+      toast({ title: t('quietModeCard.saveError'), description: error.message, variant: 'destructive' });
     }
   };
 
@@ -92,7 +93,7 @@ export function QuietModeCard() {
   if (!loaded) {
     return (
       <div className="rounded-2xl border border-border bg-card p-5">
-        <p className="text-sm text-muted-foreground">Loading Quiet Mode…</p>
+        <p className="text-sm text-muted-foreground">{t('quietModeCard.loading')}</p>
       </div>
     );
   }
@@ -101,18 +102,18 @@ export function QuietModeCard() {
     <div className="rounded-2xl border border-border bg-card p-5 space-y-5">
       <div>
         <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-primary" /> Quiet Mode
-          {saving && <span className="text-[11px] text-muted-foreground font-normal">Saving…</span>}
+          <ShieldCheck className="h-4 w-4 text-primary" /> {t('quietModeCard.title')}
+          {saving && <span className="text-[11px] text-muted-foreground font-normal">{t('quietModeCard.saving')}</span>}
         </h3>
         <p className="text-xs text-muted-foreground mt-1">
-          Control exactly when and how Theralink surfaces client information. Defaults to the most private settings.
+          {t('quietModeCard.description')}
         </p>
       </div>
 
       <div className="flex items-center justify-between">
         <div className="pr-4">
-          <Label className="text-sm">Suppress all notifications</Label>
-          <p className="text-xs text-muted-foreground">No push or email pings. Client signals only show when you open the dashboard.</p>
+          <Label className="text-sm">{t('quietModeCard.suppressLabel')}</Label>
+          <p className="text-xs text-muted-foreground">{t('quietModeCard.suppressDesc')}</p>
         </div>
         <Switch
           checked={config.suppress_all_notifications}
@@ -122,8 +123,8 @@ export function QuietModeCard() {
 
       <div className="flex items-center justify-between">
         <div className="pr-4">
-          <Label className="text-sm">Session-prep only</Label>
-          <p className="text-xs text-muted-foreground">Hide check ins and reflections outside the 15 minutes before each scheduled session.</p>
+          <Label className="text-sm">{t('quietModeCard.prepOnlyLabel')}</Label>
+          <p className="text-xs text-muted-foreground">{t('quietModeCard.prepOnlyDesc')}</p>
         </div>
         <Switch
           checked={config.session_prep_only}
@@ -133,8 +134,8 @@ export function QuietModeCard() {
 
       <div className="flex items-center justify-between">
         <div className="pr-4">
-          <Label className="text-sm">Always show safety flags</Label>
-          <p className="text-xs text-muted-foreground">Risk and safeguarding alerts break through Quiet Mode. Recommended.</p>
+          <Label className="text-sm">{t('quietModeCard.safetyLabel')}</Label>
+          <p className="text-xs text-muted-foreground">{t('quietModeCard.safetyDesc')}</p>
         </div>
         <Switch
           checked={config.risk_flag_override}
@@ -145,17 +146,17 @@ export function QuietModeCard() {
       <div className="space-y-3 pt-2 border-t border-border">
         <div className="flex items-center justify-between">
           <div>
-            <Label className="text-sm">Availability windows</Label>
-            <p className="text-xs text-muted-foreground">Insights and digests only deliver inside these hours.</p>
+            <Label className="text-sm">{t('quietModeCard.windowsLabel')}</Label>
+            <p className="text-xs text-muted-foreground">{t('quietModeCard.windowsDesc')}</p>
           </div>
           <Button size="sm" variant="outline" onClick={addWindow}>
-            <Plus className="h-3.5 w-3.5 mr-1" /> Add
+            <Plus className="h-3.5 w-3.5 mr-1" /> {t('quietModeCard.add')}
           </Button>
         </div>
 
         {config.availability_windows.length === 0 ? (
           <p className="text-[11px] text-muted-foreground italic">
-            No windows set. when notifications are off, all signals stay quiet until you open Theralink.
+            {t('quietModeCard.noWindows')}
           </p>
         ) : (
           <div className="space-y-2">
@@ -177,14 +178,14 @@ export function QuietModeCard() {
                   onChange={(e) => updateWindow(i, { start: e.target.value })}
                   className="w-[120px] h-9"
                 />
-                <span className="text-xs text-muted-foreground">to</span>
+                <span className="text-xs text-muted-foreground">{t('quietModeCard.to')}</span>
                 <Input
                   type="time"
                   value={w.end}
                   onChange={(e) => updateWindow(i, { end: e.target.value })}
                   className="w-[120px] h-9"
                 />
-                <Button size="sm" variant="ghost" onClick={() => removeWindow(i)} aria-label="Remove window">
+                <Button size="sm" variant="ghost" onClick={() => removeWindow(i)} aria-label={t('quietModeCard.removeWindow')}>
                   <Trash2 className="h-3.5 w-3.5" />
                 </Button>
               </div>

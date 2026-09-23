@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 
 export function FinalCtaDark() {
+  const { t } = useTranslation('landing');
   return (
     <section
       className="ll-dark relative overflow-hidden px-6 md:px-12 py-24 md:py-32 text-center"
@@ -19,24 +21,24 @@ export function FinalCtaDark() {
           className="font-display text-[32px] md:text-[46px] leading-[1.15] mb-5"
           style={{ color: 'var(--ll-cream)' }}
         >
-          Join therapists delivering{' '}
-          <em>more connected care.</em>
+          {t('finalCtaDark.headingLead')}{' '}
+          <em>{t('finalCtaDark.headingEmphasis')}</em>
         </h2>
         <p
           className="text-[16px] md:text-[17px] leading-[1.7] max-w-[560px] mx-auto mb-10"
           style={{ color: 'rgba(247,244,239,0.6)' }}
         >
-          Theralink is built with therapists, for therapists, and is continually refined around real clinical practice. Join a platform designed to help you strengthen client relationships, reduce administrative burden, and make it easier for people seeking therapy to discover and connect with you.
+          {t('finalCtaDark.body')}
         </p>
         <Button
           asChild
           className="h-12 rounded-full px-8 text-[14px] font-medium hover:-translate-y-0.5 transition-all"
           style={{ background: 'var(--ll-cream)', color: 'var(--ll-ink)' }}
         >
-          <Link to="/auth?mode=signup">Create your therapist account →</Link>
+          <Link to="/auth?mode=signup">{t('finalCtaDark.cta')}</Link>
         </Button>
         <p className="mt-4 text-[12px]" style={{ color: 'rgba(247,244,239,0.3)' }}>
-          Free to start · No credit card required
+          {t('finalCtaDark.trustLine')}
         </p>
 
       </div>

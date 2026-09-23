@@ -10,7 +10,8 @@
     "congratulations": "おめでとうございます！",
     "youEarned": "あなたは次の",
     "badge": "バッジを獲得しました",
-    "continue": "続行"
+    "continue": "続行",
+    "awesome": "やった！"
   },
   "categories": {
     "checkins": "チェックイン",
@@ -45,5 +46,11 @@
     "first_circle": "最初のピアサークルに参加する",
     "skill_master": "10種類のスキルを練習する",
     "first_skill": "最初のスキルを練習する"
+  },
+  "list": {
+    "loading": "実績を読み込んでいます...",
+    "countLabel": "（{{unlocked}}/{{total}}）",
+    "noneUnlocked": "まだ獲得した実績はありません。",
+    "keepGoing": "最初のバッジを目指して、続けましょう！"
   }
 }

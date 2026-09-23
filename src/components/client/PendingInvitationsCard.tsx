@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { channelId } from '@/lib/realtime';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -31,6 +32,7 @@ interface InvitationRow {
  * is respected — never one-click auto-connect from a dashboard button.
  */
 export function PendingInvitationsCard() {
+  const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const navigate = useNavigate();
   const [rows, setRows] = useState<InvitationRow[]>([]);
@@ -88,14 +90,14 @@ export function PendingInvitationsCard() {
         <div className="flex items-center gap-2">
           <UserPlus className="h-4 w-4 text-primary" />
           <CardTitle className="text-base">
-            {rows.length === 1 ? 'You have a therapist invitation' : `${rows.length} therapist invitations`}
+            {t('pendingInvitationsCard.title', { count: rows.length })}
           </CardTitle>
         </div>
-        <CardDescription>Review, then accept or decline.</CardDescription>
+        <CardDescription>{t('pendingInvitationsCard.subtitle')}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-2">
         {rows.map((r) => {
-          const name = r.therapist?.public_display_name || r.therapist?.nickname || 'A therapist';
+          const name = r.therapist?.public_display_name || r.therapist?.nickname || t('pendingInvitationsCard.defaultTherapistName');
           return (
             <button
               key={r.id}

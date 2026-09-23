@@ -57,7 +57,41 @@
     "dueDate": "Échéance {{date}}",
     "statusCompleted": "Terminé",
     "statusInProgress": "En Cours",
-    "statusPending": "En Attente"
+    "statusPending": "En Attente",
+    "invitationPending": "Invitation en attente",
+    "invitationPendingDesc": "Votre demande de connexion avec {{name}} attend son acceptation. Vous pourrez envoyer des messages et réserver des séances ici une fois que ce sera fait.",
+    "myTherapists": "Mes thérapeutes",
+    "disconnect": "Se déconnecter",
+    "disconnecting": "Déconnexion en cours…",
+    "disconnectConfirmTitle": "Se déconnecter de {{name}} ?",
+    "disconnectConfirmDesc": "Vous ne partagerez plus de bilans, d'exercices assignés ou de messages avec ce thérapeute. Vous pourrez vous reconnecter plus tard sur invitation. Cela ne supprime pas votre compte ni vos données.",
+    "keepConnection": "Garder la connexion",
+    "couldNotDisconnect": "Déconnexion impossible",
+    "disconnected": "Déconnecté",
+    "disconnectedDesc": "Vous n'êtes plus connecté à ce thérapeute.",
+    "yourPendingRequests": "Vos demandes en attente",
+    "awaitingTherapist": "En attente du thérapeute",
+    "cancelling": "Annulation en cours…",
+    "requestCancelled": "Demande annulée",
+    "couldNotCancelRequest": "Impossible d'annuler la demande.",
+    "availability": "Disponibilités",
+    "start": "Commencer",
+    "markComplete": "Marquer comme Terminé",
+    "useAvailabilityTab": "Utilisez l'onglet Disponibilités pour demander une séance.",
+    "selectSlotDesc": "Sélectionnez un créneau disponible ci-dessous pour demander une séance avec {{name}}.",
+    "noAvailability": "Aucune disponibilité définie pour l'instant. Demandez à votre thérapeute de mettre à jour son emploi du temps.",
+    "request": "Demander",
+    "requestSession": "Demander une Séance",
+    "proposedTime": "Horaire proposé :",
+    "addNotePlaceholder": "Ajoutez une note pour votre thérapeute (facultatif)…",
+    "sendRequest": "Envoyer la Demande",
+    "completeAssignment": "Terminer l'Exercice",
+    "completionNotePlaceholder": "Partagez vos réflexions ou notes (facultatif)…",
+    "requestConfirmSoon": "Votre thérapeute confirmera bientôt.",
+    "assignmentCompleted": "Exercice terminé !",
+    "couldNotCompleteAssignment": "Impossible de terminer l'exercice.",
+    "couldNotSubmitRequest": "Impossible d'envoyer la demande.",
+    "genericError": "Erreur"
   },
   "actions": {
     "save": "Enregistrer",
@@ -261,6 +295,375 @@
       "question": "Anything you'd like us to know before you start?",
       "placeholder": "Optional. share anything that would help us personalise your experience.",
       "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
+    }
+  },
+  "footer": {
+    "brandTagline": "Un soutien entre les séances",
+    "colClients": "Pour les Clients",
+    "colTherapists": "Pour les Thérapeutes",
+    "colLegal": "Mentions Légales",
+    "linkHowItWorks": "Comment ça marche",
+    "linkPrivacy": "Confidentialité",
+    "linkGetStarted": "Commencer",
+    "linkTherapistPage": "Page thérapeute",
+    "linkEarlyAccess": "Accès anticipé",
+    "linkPrivacyPolicy": "Politique de Confidentialité",
+    "linkTerms": "Conditions d'Utilisation",
+    "linkGdpr": "Déclaration RGPD",
+    "builtFor": "Conçu pour les thérapeutes et leurs clients · Royaume-Uni",
+    "badgeGdpr": "RGPD",
+    "badgeUk": "UK"
+  },
+  "contactPage": {
+    "title": "Nous contacter",
+    "subtitle": "Une question ou envie d'en savoir plus ? Contactez notre équipe.",
+    "sendEmail": "Envoyez-nous un email",
+    "backToHome": "Retour à l'accueil"
+  },
+  "unsubscribePage": {
+    "title": "Se désabonner des emails Theralink",
+    "subtitle": "Gérez vos préférences d'email",
+    "noToken": "Aucun jeton de désabonnement fourni.",
+    "invalidToken": "Jeton invalide.",
+    "invalidOrExpired": "Lien invalide ou expiré.",
+    "couldNotValidate": "Impossible de valider le lien.",
+    "somethingWentWrong": "Une erreur s'est produite.",
+    "validatingLink": "Validation du lien…",
+    "confirmPrompt": "Cliquez ci-dessous pour confirmer que vous ne souhaitez plus recevoir ces emails.",
+    "confirmButton": "Confirmer le désabonnement",
+    "processing": "Traitement en cours…",
+    "successMessage": "Vous avez été désabonné. Nous ne vous enverrons plus d'emails.",
+    "alreadyMessage": "Vous êtes déjà désabonné."
+  },
+  "appGuidePage": {
+    "title": "Explorer Theralink",
+    "subtitle": "Tout ce qui est disponible pour vous soutenir",
+    "everythingAvailable": "Tout ce qui vous est Disponible",
+    "notSureWhereToStart": "Vous ne savez pas par où commencer ?",
+    "goByHowYouFeel": "Laissez-vous guider par ce que vous ressentez maintenant.",
+    "tailoredForGoals": "Adapté à Vos Objectifs",
+    "tipsTitle": "Conseils pour Votre Parcours",
+    "tips": {
+      "consistency": "<strong>La régularité plutôt que l'intensité</strong>. Un bilan quotidien de 2 minutes vaut plus qu'une heure une fois par mois.",
+      "startSmall": "<strong>Commencez petit</strong>. Choisissez un parcours ou une compétence et essayez-le vraiment avant d'explorer les autres.",
+      "beHonest": "<strong>Soyez honnête</strong>. Vos bilans sont privés. Plus vos données sont authentiques, meilleures seront vos analyses.",
+      "askForHelp": "<strong>Demandez de l'aide</strong>. Utilisez les outils d'apaisement d'urgence chaque fois que vous en avez besoin. Il n'y a pas de seuil à atteindre pour que ce soit « assez grave »."
+    },
+    "tags": {
+      "core": "Essentiel",
+      "ai": "IA",
+      "tools": "Outils",
+      "community": "Communauté",
+      "crisis": "Crise",
+      "reflect": "Réflexion",
+      "insights": "Analyses",
+      "professional": "Professionnel",
+      "programme": "Programme"
+    },
+    "features": {
+      "dailyCheckIn": {
+        "title": "Bilan Quotidien",
+        "description": "Notez votre humeur et votre stress en moins d'une minute. Suivez vos tendances émotionnelles dans le temps."
+      },
+      "talkToThera": {
+        "title": "Parler à Thera",
+        "description": "Votre compagnon IA disponible 24h/24 et 7j/7 pour du soutien émotionnel, de la réflexion et des conseils."
+      },
+      "skillLibrary": {
+        "title": "Bibliothèque de Compétences",
+        "description": "Des exercices d'ancrage, de respiration et de recadrage cognitif fondés sur des preuves. À tout moment."
+      },
+      "guidedTracks": {
+        "title": "Parcours Guidés",
+        "description": "Des modules thérapeutiques étape par étape sur l'anxiété, l'épuisement, la résilience et bien plus."
+      },
+      "peerCircles": {
+        "title": "Cercles de Pairs",
+        "description": "Rejoignez de petits groupes de soutien modérés avec d'autres personnes sur un parcours similaire."
+      },
+      "emergencyCalm": {
+        "title": "Apaisement d'Urgence",
+        "description": "Des outils d'ancrage instantanés et des ressources de crise pour les moments accablants."
+      },
+      "journal": {
+        "title": "Journal",
+        "description": "Écrivez librement et en toute confidentialité. Des invites guidées pour vous aider à traiter et réfléchir."
+      },
+      "myProgress": {
+        "title": "Mon Progrès",
+        "description": "Visualisez votre parcours émotionnel : séries, tendances d'humeur et étapes clés."
+      },
+      "reflections": {
+        "title": "Réflexions",
+        "description": "Relisez vos réflexions passées et repérez les thèmes récurrents dans votre pensée."
+      },
+      "findTherapist": {
+        "title": "Trouver un Thérapeute",
+        "description": "Connectez-vous avec un thérapeute vérifié pour un soutien professionnel et continu."
+      },
+      "stabilitySprint": {
+        "title": "Sprint de Stabilité",
+        "description": "Un programme ciblé de 7 jours pour reconstruire la stabilité et des habitudes saines au quotidien."
+      },
+      "getHelp": {
+        "title": "Obtenir de l'Aide",
+        "description": "Ressources de crise, lignes d'assistance et contacts d'urgence disponibles dans le monde entier."
+      },
+      "breathingExercises": {
+        "title": "Exercices de Respiration",
+        "description": "Des schémas de respiration guidée pour réduire l'anxiété et réguler votre système nerveux."
+      },
+      "moodInsights": {
+        "title": "Analyses d'Humeur",
+        "description": "Des analyses générées par IA à partir de vos schémas de bilans et de vos données émotionnelles."
+      }
+    },
+    "goals": {
+      "manageAnxiety": "Travaillez sur vos déclencheurs d'anxiété, développez des compétences d'ancrage, et élargissez progressivement votre zone de confort.",
+      "reduceStress": "Apprenez à repérer les signaux de stress tôt et développez des pratiques de récupération durables.",
+      "improveMood": "Suivez vos tendances émotionnelles, développez des habitudes positives et cultivez des moments de bien-être au quotidien.",
+      "buildResilience": "Renforcez votre capacité à rebondir après des revers grâce à des techniques fondées sur des preuves.",
+      "betterSleep": "Développez des routines apaisantes et traitez les pensées qui vous empêchent de dormir.",
+      "handleBurnout": "Reconnaissez les schémas d'épuisement, protégez votre énergie et reconstruisez un engagement porteur de sens.",
+      "processEmotions": "Apprenez à accueillir les émotions difficiles, à les nommer et à les traverser avec plus d'aisance.",
+      "connectWithOthers": "Trouvez votre place dans une communauté bienveillante où la vulnérabilité est une force."
+    }
+  },
+  "becomeTherapistPage": {
+    "signIn": "Se Connecter",
+    "dashboard": "Tableau de Bord",
+    "heroBadge": "Rejoignez Notre Réseau de Thérapeutes Vérifiés",
+    "heroTitle": "Aidez les gens à guérir. À votre façon.",
+    "heroSubtitle": "Rejoignez le réseau professionnel de Theralink et soutenez vos clients entre les séances avec des outils fondés sur des preuves, une préparation de séance assistée par IA, et des analyses émotionnelles en temps réel.",
+    "joinedByTherapists": "Rejoint par des thérapeutes dans plus de 30 pays",
+    "applicationUnderReview": "Candidature en Cours d'Examen",
+    "reviewingCredentials": "Nous examinons vos qualifications. Vous aurez généralement une réponse de notre part en quelques minutes, et au plus tard sous 24 heures par email.",
+    "keepEyeOnInbox": "Surveillez votre boîte de réception. Nous vous préviendrons dès qu'une décision sera prise.",
+    "continueAsUser": "Continuer à utiliser Theralink en tant qu'utilisateur",
+    "applicationApproved": "Candidature Approuvée",
+    "welcomeToNetwork": "Bienvenue dans le réseau ! 🎉",
+    "consoleReady": "Votre console thérapeute est prête. Commencez à inviter des clients, préparer vos séances et suivre les progrès.",
+    "openConsole": "Ouvrir la Console Thérapeute",
+    "applicationNotApproved": "Candidature non approuvée",
+    "thankYouForApplying": "Merci d'avoir postulé chez Theralink.",
+    "notApprovedExplanation": "Après avoir examiné votre candidature, nous ne sommes pas en mesure de l'approuver pour le moment. Cela peut être dû à des informations manquantes, des exigences de vérification, ou nos critères d'éligibilité actuels.",
+    "feedback": "Retour",
+    "updateAndReapply": "Mettre à jour la candidature et repostuler",
+    "reapplyFromStart": "Repostuler depuis le début",
+    "reapplyDesc": "Votre nouvelle candidature repartira de zéro.",
+    "errorTitle": "Erreur",
+    "couldNotStartNewApplication": "Impossible de démarrer une nouvelle candidature.",
+    "believeErrorContact": "Si vous pensez que cette décision a été prise par erreur, <link>contactez l'équipe Theralink</link>.",
+    "contactTheralinkTeam": "contacter l'équipe Theralink",
+    "startApplication": "Commencer Votre Candidature",
+    "freeToApply": "Gratuit pour postuler · Sans engagement",
+    "whyJoinTitle": "Pourquoi rejoindre Theralink ?",
+    "benefits": {
+      "reachClients": {
+        "title": "Atteindre Plus de Clients",
+        "description": "Connectez-vous avec des personnes activement en recherche de soutien en santé mentale."
+      },
+      "flexiblePractice": {
+        "title": "Pratique Flexible",
+        "description": "Travaillez selon votre propre emploi du temps avec des options de séances à distance."
+      },
+      "competitiveRates": {
+        "title": "Tarifs Compétitifs",
+        "description": "Fixez vos propres tarifs et conservez tous vos revenus."
+      },
+      "verifiedPlatform": {
+        "title": "Plateforme Vérifiée",
+        "description": "Rejoignez une communauté de confiance avec une vérification complète des qualifications."
+      }
+    },
+    "howItWorksTitle": "Comment ça marche",
+    "steps": {
+      "apply": {
+        "title": "Postuler",
+        "description": "Soumettez vos qualifications et votre parcours professionnel"
+      },
+      "review": {
+        "title": "Examen",
+        "description": "Notre équipe examine votre candidature (généralement en quelques minutes, au plus tard sous 24 heures)"
+      },
+      "verify": {
+        "title": "Vérification",
+        "description": "Effectuez un bref appel de vérification de vos qualifications"
+      },
+      "start": {
+        "title": "Démarrer",
+        "description": "Accédez à votre console et commencez à vous connecter avec des clients"
+      }
+    },
+    "requirementsTitle": "Exigences",
+    "requirements": [
+      "Professionnel de la santé mentale agréé (thérapeute, conseiller, psychologue)",
+      "Qualifications valides délivrées par un établissement reconnu",
+      "Minimum 2 ans d'expérience clinique",
+      "Engagement envers une pratique éthique et la sécurité des clients",
+      "Capacité à offrir des séances à distance"
+    ],
+    "readyToMakeDifference": "Prêt à faire la différence ?",
+    "joinNetworkDesc": "Rejoignez notre réseau de thérapeutes vérifiés et aidez les gens dans leur parcours vers le bien-être émotionnel.",
+    "applyNow": "Postuler Maintenant"
+  },
+  "lensToggle": {
+    "ariaLabel": "Filtrer selon votre priorité",
+    "focused": "Ciblé",
+    "all": "Tout"
+  },
+  "privacyNote": {
+    "short": "Privé, rien que pour vous.",
+    "full": "Theralink vous est privé."
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "Qu'est-ce qui vous",
+      "headingEmphasis": "occupe l'esprit ?",
+      "subtitle": "Choisissez au moins une chose qui vous semble vraie en ce moment. Cela détermine votre focus quotidien, et vous pourrez le changer à tout moment.",
+      "customPlaceholder": "Ajoutez le vôtre…",
+      "addButton": "Ajouter"
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "message": "Oups ! Page introuvable",
+    "returnHome": "Retour à l'Accueil"
+  },
+  "notificationsPage": {
+    "pageTitle": "Notifications · Theralink",
+    "pageDescription": "Tout ce qui nécessite votre attention, en un seul endroit.",
+    "back": "Retour",
+    "markAllRead": "Tout marquer comme lu",
+    "heading": "Notifications",
+    "subheading": "Uniquement des événements réels. Nous ne vous écrivons jamais à propos d'une absence.",
+    "catchingUp": "Mise à jour en cours…",
+    "allCaughtUp": "Vous êtes à jour.",
+    "willLetYouKnow": "Nous vous préviendrons dès que quelque chose nécessitera votre attention.",
+    "today": "Aujourd'hui",
+    "thisWeek": "Cette semaine",
+    "earlier": "Plus tôt",
+    "dismiss": "Ignorer",
+    "notificationSettings": "Paramètres de notification"
+  },
+  "oauthCallback": {
+    "completing": "Finalisation de la connexion…",
+    "unknownProvider": "Fournisseur d'intégration inconnu.",
+    "providerError": "Erreur du fournisseur : {{error}}",
+    "missingCode": "Le code d'autorisation ou l'état est manquant. Veuillez réessayer.",
+    "connectFailed": "Impossible de connecter l'intégration. Veuillez réessayer ou écrire à info@theralinkapp.me.",
+    "connected": "Connecté",
+    "connectedDescription": "Connexion réussie.",
+    "connecting": "Connexion en cours…",
+    "connectionFailed": "Échec de la connexion"
+  },
+  "unsubscribe": {
+    "processingTitle": "Traitement en cours...",
+    "processingBody": "Un instant.",
+    "successTitle": "Vous êtes désabonné",
+    "successBody": "Vous ne recevrez plus d'emails de rappel de Theralink. Vous pouvez toujours revenir quand vous serez prêt.",
+    "goToTheralink": "Aller sur Theralink",
+    "errorTitle": "Lien invalide",
+    "errorBody": "Ce lien de désabonnement est invalide ou a expiré. Veuillez nous contacter à info@theralinkapp.me si vous avez besoin d'aide."
+  },
+  "feelingPathways": {
+    "heading": "Je Me Sens...",
+    "subheading": "Vous ne savez pas par où commencer ? Choisissez ce qui correspond à ce que vous ressentez maintenant.",
+    "thenExplore": "Ensuite, explorez : {{action}}",
+    "anxious": {
+      "feeling": "Anxieux ou inquiet",
+      "primaryAction": "Ancrage 5-4-3-2-1",
+      "secondaryAction": "Parcours Réinitialisation Anxiété"
+    },
+    "overwhelmed": {
+      "feeling": "Submergé ou stressé",
+      "primaryAction": "Exercice de respiration",
+      "secondaryAction": "Parcours Récupération après Épuisement"
+    },
+    "sad": {
+      "feeling": "Triste ou abattu",
+      "primaryAction": "Discuter avec Thera",
+      "secondaryAction": "Parcours Humeur & Dépression"
+    },
+    "lonely": {
+      "feeling": "Seul ou déconnecté",
+      "primaryAction": "Rejoindre un Cercle de Pairs",
+      "secondaryAction": "Parcours Connexion"
+    },
+    "stuck": {
+      "feeling": "Bloqué ou en surréflexion",
+      "primaryAction": "Réinitialisation des Pensées",
+      "secondaryAction": "Compétences cognitives"
+    },
+    "crisis": {
+      "feeling": "En crise",
+      "primaryAction": "Outils d'Apaisement d'Urgence",
+      "secondaryAction": "Ressources Obtenir de l'Aide"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "Lien ou code d'invitation",
+    "helper": "Votre thérapeute peut partager un lien d'invitation ou un code court depuis son compte Theralink.",
+    "skipForNow": "Ignorer pour l'instant",
+    "placeholder": "Collez le lien ou le code à 8 caractères",
+    "connect": "Se Connecter",
+    "connected": "Connecté",
+    "connectedTo": "Vous êtes maintenant connecté avec {{name}}.",
+    "defaultTherapistName": "votre thérapeute",
+    "tryAgain": "Réessayer",
+    "reasons": {
+      "expired": "Cette invitation a expiré. Demandez à votre thérapeute d'en envoyer une nouvelle.",
+      "email_mismatch": "Cette invitation a été envoyée à une autre adresse email. Demandez à votre thérapeute de la renvoyer à celle-ci.",
+      "accepted": "Cette invitation a déjà été utilisée. Si vous n'êtes pas encore connecté, demandez-en une nouvelle.",
+      "declined": "Cette invitation a été refusée. Demandez à votre thérapeute d'en envoyer une nouvelle.",
+      "cancelled": "Cette invitation a été retirée. Demandez à votre thérapeute d'en envoyer une nouvelle.",
+      "revoked": "Cette invitation a été retirée. Demandez à votre thérapeute d'en envoyer une nouvelle.",
+      "inviter_not_verified_therapist": "Ce thérapeute est encore en cours d'examen. Vous pourrez vous connecter une fois son compte approuvé.",
+      "unauthenticated": "Veuillez vous reconnecter, puis ajouter le code.",
+      "empty": "Ajoutez d'abord le code ou le lien."
+    },
+    "fallbackError": "Ce code ne correspond pas. Vérifiez-le, ou demandez à votre thérapeute de le renvoyer. Vous pouvez aussi l'ajouter plus tard dans les Paramètres."
+  },
+  "lifeExperiencesSheet": {
+    "title": "Ce que vous portez",
+    "pickAnything": "Choisissez tout ce qui vous semble vrai. Vous pouvez changer cela à tout moment.",
+    "selectedCount": "{{count}} sélectionné(s)",
+    "clearAll": "Tout effacer",
+    "cancel": "Annuler",
+    "saving": "Enregistrement…",
+    "save": "Enregistrer",
+    "saveErrorTitle": "Impossible d'enregistrer",
+    "savedTitle": "Enregistré",
+    "savedDescription": "Actualisation du focus du jour pour refléter ce que vous portez."
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "Ajouter Theralink à votre écran d'accueil",
+    "title": "Ajouter Theralink à votre écran d'accueil",
+    "iosHintBefore": "Appuyez sur",
+    "iosHintAfter": "puis « Ajouter à l'écran d'accueil » pour profiter de l'expérience complète.",
+    "tagline": "Accès plus rapide. Comme une vraie application.",
+    "addToHomeScreen": "Ajouter à l'Écran d'Accueil",
+    "dismiss": "Ignorer",
+    "tapToAdd": "Appuyez ici pour ajouter Theralink à votre écran d'accueil et profiter de la meilleure expérience.",
+    "iosSteps": "Appuyez sur Partager, puis sur Ajouter à l'écran d'accueil."
+  },
+  "errorUi": {
+    "fallback": {
+      "goToDashboard": "Aller au Tableau de Bord",
+      "goToHome": "Aller à l'Accueil",
+      "title": "Une erreur s'est produite",
+      "body": "Nous sommes désolés, quelque chose d'inattendu s'est produit. Réessayez cette page ou retournez à l'accueil.",
+      "tryAgain": "Réessayer"
+    },
+    "pageBoundary": {
+      "body": "Cette section n'a pas pu se charger.",
+      "retry": "Réessayer"
+    },
+    "offlineIndicator": {
+      "offline": "Vous êtes hors ligne. Certaines fonctionnalités peuvent être limitées.",
+      "pendingSync_one": "{{count}} bilan en attente de synchronisation",
+      "pendingSync_other": "{{count}} bilans en attente de synchronisation",
+      "syncNow": "Synchroniser maintenant"
     }
   }
 }

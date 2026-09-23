@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { MessageCircle, MessageCircleOff } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { supabase } from '@/integrations/supabase/client';
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export function PerClientMessagingToggle({ therapistClientId }: Props) {
+  const { t } = useTranslation('therapist');
   const { toast } = useToast();
   const [disabled, setDisabled] = useState(false);
   const [loaded, setLoaded] = useState(false);
@@ -35,13 +37,13 @@ export function PerClientMessagingToggle({ therapistClientId }: Props) {
       .eq('id', therapistClientId);
     if (error) {
       setDisabled(!next);
-      toast({ title: 'Could not update', description: error.message, variant: 'destructive' });
+      toast({ title: t('perClientMessagingToggle.updateError'), description: error.message, variant: 'destructive' });
     } else {
       toast({
-        title: next ? 'Messaging disabled for this client' : 'Messaging enabled for this client',
+        title: next ? t('perClientMessagingToggle.disabledTitle') : t('perClientMessagingToggle.enabledTitle'),
         description: next
-          ? 'This client will see a notice that you communicate inside sessions only.'
-          : 'This client can message you (if your global setting allows it).',
+          ? t('perClientMessagingToggle.disabledDesc')
+          : t('perClientMessagingToggle.enabledDesc'),
       });
     }
   };
@@ -58,9 +60,9 @@ export function PerClientMessagingToggle({ therapistClientId }: Props) {
           <MessageCircleOff className="h-4 w-4 text-muted-foreground mt-0.5 shrink-0" />
         )}
         <div>
-          <p className="text-sm font-medium text-foreground">Allow between sessions messaging</p>
+          <p className="text-sm font-medium text-foreground">{t('perClientMessagingToggle.title')}</p>
           <p className="text-xs text-muted-foreground">
-            Overrides your global setting for this client only. Crisis alerts still come through.
+            {t('perClientMessagingToggle.description')}
           </p>
         </div>
       </div>

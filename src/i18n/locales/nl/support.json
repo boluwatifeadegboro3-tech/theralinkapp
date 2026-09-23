@@ -41,5 +41,48 @@
     "yes": "Ja",
     "no": "Nee",
     "thankYou": "Bedankt voor uw feedback"
+  },
+  "officialPage": {
+    "pageTitle": "Officieel Theralink | Verifieer ons domein en onze contactgegevens",
+    "pageDescription": "Hoe je kunt bevestigen dat je de officiële Theralink-website gebruikt en contact hebt met een echt Theralink-adres.",
+    "trustCentre": "← Trustcentrum",
+    "heading": "Officieel Theralink",
+    "intro": "Theralink is een product voor mentaal welzijn tussen sessies door. Mensen kunnen het zelfstandig gebruiken om in te checken, te reflecteren en patronen op te merken, en kunnen ervoor kiezen geselecteerde informatie te delen met een therapeut wanneer er een verbinding bestaat.",
+    "officialDomainTitle": "Officieel domein",
+    "officialDomainBody": "Onze enige officiële website is <1>{{domain}}</1> (inclusief <3>www.{{domain}}</3>). Controleer de adresbalk voordat je inlogt of iets persoonlijks deelt.",
+    "confirmedEmailsTitle": "Bevestigde e-mailadressen",
+    "notFromUs": "Elke e-mail die niet eindigt op <1>@{{domain}}</1> is niet van ons afkomstig.",
+    "neverAskTitle": "Wat we je nooit zullen vragen",
+    "neverAskBody": "Theralink zal je nooit per e-mail, bericht of telefoon om je wachtwoord of een eenmalige verificatiecode vragen. Als je zo'n verzoek ontvangt, reageer er dan niet op en meld het bij <1>{{email}}</1>.",
+    "beforeSharingTitle": "Voordat je iets gevoeligs deelt",
+    "beforeSharingBody": "Controleer het domein, controleer het adres van de afzender en open Theralink rechtstreeks in plaats van via een link die je is gestuurd. Officiële social media-accounts worden hier vermeld zodra ze zijn bevestigd.",
+    "footerDisclaimer": "Theralink is geen crisis- of spoeddienst en wordt niet continu gemonitord.",
+    "findCrisisSupport": "Vind crisisondersteuning"
+  },
+  "crisisSupport": {
+    "disclaimer": "Theralink is geen crisis- of spoeddienst en wordt niet continu gemonitord. Als je mogelijk in direct gevaar bent, neem dan nu contact op met je lokale hulpdiensten.",
+    "ariaLabel": "Crisisondersteuning",
+    "chooseCountry": "Kies je land om relevante ondersteuning te zien",
+    "searchCountries": "Landen zoeken",
+    "noCountryFound": "Geen land gevonden.",
+    "showingSupportFor": "Ondersteuning voor {{country}} wordt getoond.",
+    "browserSuggests": "Je browser stelt {{country}} voor.",
+    "useCountry": "Gebruik {{country}}",
+    "immediateDangerTitle": "Als je mogelijk in direct gevaar bent",
+    "callNumber": "Bel {{number}} — {{label}}",
+    "callLine": "Bel {{number}}",
+    "textLine": "Sms {{number}}",
+    "chatOnline": "Online chatten (opent {{hostname}})",
+    "sourceLine": "Bron: {{source}} · Laatst geverifieerd op {{lastVerified}} · Volgende controle {{nextReview}}",
+    "verifiedElsewhere": "Geverifieerde hulplijnen voor {{country}} staan vermeld in onze partnergids.",
+    "contactLocalEmergency": "Neem contact op met je lokale alarmnummer als je mogelijk in direct gevaar bent, of open de gids hieronder voor hulplijnen in {{country}}.",
+    "openDirectory": "Open {{name}} (verlaat Theralink)"
+  },
+  "crisisSupportLink": {
+    "defaultLabel": "Dringend hulp nodig?",
+    "dialogTitle": "Dringende ondersteuning"
+  },
+  "supportLink": {
+    "defaultLabel": "neem contact op met het Theralink-team"
   }
 }

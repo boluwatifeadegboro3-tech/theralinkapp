@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { format } from '@/lib/dateFormat';
 import { Brain, Heart, Smile, ChevronRight, Calendar, TrendingDown, TrendingUp, Minus } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -22,6 +23,7 @@ interface AssessmentHistoryProps {
 }
 
 export function AssessmentHistory({ assessments, onSelectAssessment }: AssessmentHistoryProps) {
+  const { t } = useTranslation('assessments');
   const [selectedType, setSelectedType] = useState<AssessmentType>('phq9');
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
@@ -72,19 +74,19 @@ export function AssessmentHistory({ assessments, onSelectAssessment }: Assessmen
           {/* Assessment List */}
           <Card>
             <CardHeader>
-              <CardTitle>Assessment History</CardTitle>
+              <CardTitle>{t('history.cardTitle')}</CardTitle>
               <CardDescription>
-                {filteredAssessments.length} {getAssessmentInfo(selectedType).name} assessments
+                {t('history.countLabel', { count: filteredAssessments.length, name: getAssessmentInfo(selectedType).name })}
               </CardDescription>
             </CardHeader>
             <CardContent>
               {filteredAssessments.length === 0 ? (
                 <div className="text-center py-8">
                   <p className="text-muted-foreground mb-4">
-                    No {getAssessmentInfo(selectedType).name} assessments yet
+                    {t('history.noneYet', { name: getAssessmentInfo(selectedType).name })}
                   </p>
                   <Link to={`/assessment/${selectedType}`}>
-                    <Button>Take Your First Assessment</Button>
+                    <Button>{t('history.takeFirst')}</Button>
                   </Link>
                 </div>
               ) : (
@@ -117,7 +119,7 @@ export function AssessmentHistory({ assessments, onSelectAssessment }: Assessmen
                               <div>
                                 <div className="flex items-center gap-2">
                                   <span className="font-medium">
-                                    Score: {assessment.total_score}/{info.maxScore}
+                                    {t('history.scoreLabel', { score: assessment.total_score, max: info.maxScore })}
                                   </span>
                                   <Badge className={getSeverityBgColor(assessment.severity, isInverted)}>
                                     {getSeverityLabel(assessment.severity, isInverted)}

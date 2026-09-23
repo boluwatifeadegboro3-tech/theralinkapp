@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Thermometer, Zap, Wind, Waves, ChevronRight, CheckCircle2, RotateCcw, Save } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -100,6 +101,7 @@ function formatTime(seconds: number) {
 }
 
 export function TIPPSkillTool() {
+  const { t } = useTranslation('tools');
   const { user } = useAuth();
   const [phase, setPhase] = useState<Phase>('select');
   const [selected, setSelected] = useState<TIPPTechnique | null>(null);
@@ -147,10 +149,10 @@ export function TIPPSkillTool() {
         },
       });
       if (error) throw error;
-      toast.success('TIPP session saved');
+      toast.success(t('tippSkillTool.toastSaved', 'TIPP session saved'));
       setPhase('saved');
     } catch {
-      toast.error('Could not save. try again');
+      toast.error(t('tippSkillTool.toastSaveFailed', 'Could not save. try again'));
     } finally {
       setSaving(false);
     }
@@ -171,16 +173,16 @@ export function TIPPSkillTool() {
       <Card>
         <CardContent className="p-8 text-center space-y-4">
           <CheckCircle2 className="h-12 w-12 text-green-500 mx-auto" />
-          <h3 className="text-lg font-semibold">Session recorded</h3>
+          <h3 className="text-lg font-semibold">{t('tippSkillTool.sessionRecorded', 'Session recorded')}</h3>
           {reduction > 0 ? (
             <p className="text-muted-foreground">
-              Your distress dropped by <span className="font-semibold text-green-600">{reduction} points</span>. that's real regulation.
+              {t('tippSkillTool.distressDropped', "Your distress dropped by {{points}} points. that's real regulation.", { points: reduction })}
             </p>
           ) : (
-            <p className="text-muted-foreground">Saved. Consistent practice builds regulation capacity over time.</p>
+            <p className="text-muted-foreground">{t('tippSkillTool.savedGeneric', 'Saved. Consistent practice builds regulation capacity over time.')}</p>
           )}
           <Button variant="outline" onClick={reset} className="gap-2">
-            <RotateCcw className="h-4 w-4" /> Use another technique
+            <RotateCcw className="h-4 w-4" /> {t('tippSkillTool.useAnotherTechnique', 'Use another technique')}
           </Button>
         </CardContent>
       </Card>
@@ -191,19 +193,19 @@ export function TIPPSkillTool() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">After: How intense is your distress now?</CardTitle>
+          <CardTitle className="text-base">{t('tippSkillTool.postRateTitle', 'After: How intense is your distress now?')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           <div className="space-y-3">
             <div className="flex justify-between text-sm text-muted-foreground">
-              <span>0. None</span><span>10. Unbearable</span>
+              <span>{t('tippSkillTool.scaleNone', '0. None')}</span><span>{t('tippSkillTool.scaleUnbearable', '10. Unbearable')}</span>
             </div>
             <Slider value={[postRating]} onValueChange={([v]) => setPostRating(v)} min={0} max={10} step={1} className="py-2" />
             <div className="text-center text-3xl font-bold text-foreground">{postRating}</div>
           </div>
           <div className="flex gap-3">
             <Button onClick={handleSave} disabled={saving} className="flex-1">
-              {saving ? 'Saving…' : 'Save & finish'}
+              {saving ? t('tippSkillTool.saving', 'Saving…') : t('tippSkillTool.saveFinish', 'Save & finish')}
             </Button>
           </div>
         </CardContent>
@@ -212,19 +214,21 @@ export function TIPPSkillTool() {
   }
 
   if (phase === 'active' && technique) {
+    const techniqueLabel = t(`tippSkillTool.techniques.${technique.id}.label`, technique.label);
+    const steps = t(`tippSkillTool.techniques.${technique.id}.steps`, { returnObjects: true, defaultValue: technique.steps }) as string[];
     return (
       <Card>
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <CardTitle className="text-base flex items-center gap-2">
               <technique.icon className={`h-5 w-5 ${technique.color}`} />
-              {technique.label}
+              {techniqueLabel}
             </CardTitle>
             {technique.hasDuration && (
               <div className="flex items-center gap-2">
                 <span className="text-2xl font-mono font-bold text-foreground">{formatTime(timeLeft)}</span>
                 <Button size="sm" variant="outline" onClick={() => setTimerRunning(r => !r)}>
-                  {timerRunning ? 'Pause' : 'Start'}
+                  {timerRunning ? t('tippSkillTool.pause', 'Pause') : t('tippSkillTool.start', 'Start')}
                 </Button>
               </div>
             )}
@@ -232,7 +236,7 @@ export function TIPPSkillTool() {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            {technique.steps.map((step, i) => (
+            {steps.map((step, i) => (
               <div
                 key={i}
                 onClick={() => setCurrentStep(i)}
@@ -252,11 +256,11 @@ export function TIPPSkillTool() {
           <div className="flex gap-2">
             {currentStep < technique.steps.length - 1 ? (
               <Button onClick={() => setCurrentStep(s => s + 1)} className="flex-1 gap-2">
-                Next step <ChevronRight className="h-4 w-4" />
+                {t('tippSkillTool.nextStep', 'Next step')} <ChevronRight className="h-4 w-4" />
               </Button>
             ) : (
               <Button onClick={() => setPhase('post-rate')} className="flex-1">
-                Done. rate how you feel
+                {t('tippSkillTool.doneRate', 'Done. rate how you feel')}
               </Button>
             )}
           </div>
@@ -266,24 +270,25 @@ export function TIPPSkillTool() {
   }
 
   if (phase === 'pre-rate' && technique) {
+    const techniqueLabel = t(`tippSkillTool.techniques.${technique.id}.label`, technique.label);
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Before you start: Rate your distress</CardTitle>
+          <CardTitle className="text-base">{t('tippSkillTool.preRateTitle', 'Before you start: Rate your distress')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           <p className="text-sm text-muted-foreground">
-            This helps you measure whether the {technique.label} technique worked for you.
+            {t('tippSkillTool.helpsMeasure', 'This helps you measure whether the {{label}} technique worked for you.', { label: techniqueLabel })}
           </p>
           <div className="space-y-3">
             <div className="flex justify-between text-sm text-muted-foreground">
-              <span>0. None</span><span>10. Unbearable</span>
+              <span>{t('tippSkillTool.scaleNone', '0. None')}</span><span>{t('tippSkillTool.scaleUnbearable', '10. Unbearable')}</span>
             </div>
             <Slider value={[preRating]} onValueChange={([v]) => setPreRating(v)} min={0} max={10} step={1} className="py-2" />
             <div className="text-center text-3xl font-bold text-foreground">{preRating}</div>
           </div>
           <Button onClick={startTechnique} className="w-full gap-2">
-            Begin {technique.label} <ChevronRight className="h-4 w-4" />
+            {t('tippSkillTool.begin', 'Begin {{label}}', { label: techniqueLabel })} <ChevronRight className="h-4 w-4" />
           </Button>
         </CardContent>
       </Card>
@@ -296,25 +301,25 @@ export function TIPPSkillTool() {
       <CardHeader>
         <CardTitle className="text-base flex items-center gap-2">
           <Wind className="h-5 w-5 text-primary" />
-          TIPP Skill. DBT Regulation
+          {t('tippSkillTool.title', 'TIPP Skill. DBT Regulation')}
         </CardTitle>
         <p className="text-sm text-muted-foreground mt-1">
-          TIPP targets your body's physiology to quickly reduce overwhelming emotions. Choose a technique.
+          {t('tippSkillTool.description', "TIPP targets your body's physiology to quickly reduce overwhelming emotions. Choose a technique.")}
         </p>
       </CardHeader>
       <CardContent className="space-y-3">
-        {TECHNIQUES.map(t => (
+        {TECHNIQUES.map(technique => (
           <button
-            key={t.id}
-            onClick={() => { setSelected(t.id); setPhase('pre-rate'); }}
+            key={technique.id}
+            onClick={() => { setSelected(technique.id); setPhase('pre-rate'); }}
             className="w-full flex items-center gap-4 p-4 rounded-lg border border-border hover:border-primary/50 hover:bg-accent/50 transition-all text-left group"
           >
-            <div className={`h-10 w-10 rounded-full bg-muted flex items-center justify-center shrink-0 font-bold text-lg ${t.color}`}>
-              {t.letter}
+            <div className={`h-10 w-10 rounded-full bg-muted flex items-center justify-center shrink-0 font-bold text-lg ${technique.color}`}>
+              {technique.letter}
             </div>
             <div className="flex-1 min-w-0">
-              <div className="font-medium text-foreground">{t.label}</div>
-              <div className="text-xs text-muted-foreground">{t.tagline}</div>
+              <div className="font-medium text-foreground">{t(`tippSkillTool.techniques.${technique.id}.label`, technique.label)}</div>
+              <div className="text-xs text-muted-foreground">{t(`tippSkillTool.techniques.${technique.id}.tagline`, technique.tagline)}</div>
             </div>
             <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
           </button>

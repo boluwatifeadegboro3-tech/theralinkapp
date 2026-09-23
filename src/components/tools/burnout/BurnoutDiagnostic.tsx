@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Battery, BatteryLow, BatteryWarning, ChevronRight, RotateCcw, TrendingDown, History } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -46,7 +48,16 @@ const RESPONSE_OPTIONS = [
   { value: '4', label: 'Always' },
 ];
 
+const RESPONSE_OPTION_KEYS: Record<string, string> = {
+  '0': 'notAtAll',
+  '1': 'rarely',
+  '2': 'sometimes',
+  '3': 'often',
+  '4': 'always',
+};
+
 export function BurnoutDiagnostic() {
+  const { t } = useTranslation(['tools', 'common']);
   const { user } = useAuth();
   const [step, setStep] = useState(-1); // -1 = intro, 0-8 = questions, 9 = results
   const [answers, setAnswers] = useState<Record<string, number>>({});
@@ -116,13 +127,13 @@ export function BurnoutDiagnostic() {
       .insert({
         user_id: user.id,
         ...scores,
-        recommendations: getRecommendations(scores.primary_type, scores.total_score),
+        recommendations: getRecommendations(scores.primary_type, scores.total_score, t),
       })
       .select()
       .single();
 
     if (error) {
-      toast.error('Failed to save assessment');
+      toast.error(t('burnoutDiagnostic.saveFailed', 'Failed to save assessment'));
     } else {
       setResults(data);
       setStep(9);
@@ -131,36 +142,29 @@ export function BurnoutDiagnostic() {
     setLoading(false);
   };
 
-  const getRecommendations = (type: string, totalScore: number) => {
-    const recs = [];
-    
+  const getRecommendations = (type: string, totalScore: number, t: TFunction) => {
+    const recs: string[] = [];
+
     if (type === 'overload') {
-      recs.push('Audit your commitments and identify 1-2 things to delegate or drop');
-      recs.push('Set hard boundaries on work hours this week');
-      recs.push('Practice saying "not right now" to new requests');
+      recs.push(...(t('burnoutDiagnostic.recommendations.overload', { returnObjects: true }) as string[]));
     } else if (type === 'under_recovery') {
-      recs.push('Schedule 2 "recovery blocks" of at least 30 minutes this week');
-      recs.push('Improve sleep hygiene: same bedtime, no screens 1hr before');
-      recs.push('Add one enjoyable activity that isn\'t productive');
+      recs.push(...(t('burnoutDiagnostic.recommendations.underRecovery', { returnObjects: true }) as string[]));
     } else if (type === 'meaning_erosion') {
-      recs.push('Reconnect with your original motivation.journal about why you started');
-      recs.push('Find one small way to add creativity or autonomy to your routine');
-      recs.push('Schedule time with people who energize you');
+      recs.push(...(t('burnoutDiagnostic.recommendations.meaningErosion', { returnObjects: true }) as string[]));
     }
 
     if (totalScore > 70) {
-      recs.push('Consider speaking with a mental health professional');
-      recs.push('This is a signal to make significant changes.don\'t push through alone');
+      recs.push(...(t('burnoutDiagnostic.recommendations.highScore', { returnObjects: true }) as string[]));
     }
 
     return recs;
   };
 
-  const getBurnoutLevel = (score: number) => {
-    if (score < 25) return { label: 'Low Risk', color: 'text-emerald-600', icon: Battery };
-    if (score < 50) return { label: 'Moderate Risk', color: 'text-amber-600', icon: BatteryWarning };
-    if (score < 75) return { label: 'High Risk', color: 'text-orange-600', icon: BatteryLow };
-    return { label: 'Critical', color: 'text-rose-600', icon: TrendingDown };
+  const getBurnoutLevel = (score: number, t: TFunction) => {
+    if (score < 25) return { label: t('burnoutDiagnostic.riskLevels.low', 'Low Risk'), color: 'text-emerald-600', icon: Battery };
+    if (score < 50) return { label: t('burnoutDiagnostic.riskLevels.moderate', 'Moderate Risk'), color: 'text-amber-600', icon: BatteryWarning };
+    if (score < 75) return { label: t('burnoutDiagnostic.riskLevels.high', 'High Risk'), color: 'text-orange-600', icon: BatteryLow };
+    return { label: t('burnoutDiagnostic.riskLevels.critical', 'Critical'), color: 'text-rose-600', icon: TrendingDown };
   };
 
   const handleAnswer = (value: string) => {
@@ -189,22 +193,22 @@ export function BurnoutDiagnostic() {
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2">
               <History className="h-5 w-5 text-primary" />
-              Assessment History
+              {t('burnoutDiagnostic.historyTitle', 'Assessment History')}
             </CardTitle>
             <Button variant="ghost" size="sm" onClick={() => setShowHistory(false)}>
-              Back
+              {t('common:actions.back')}
             </Button>
           </div>
         </CardHeader>
         <CardContent>
           {history.length === 0 ? (
             <p className="text-center text-muted-foreground py-8">
-              No previous assessments.
+              {t('burnoutDiagnostic.noPreviousAssessments', 'No previous assessments.')}
             </p>
           ) : (
             <div className="space-y-4">
               {history.map((assessment) => {
-                const level = getBurnoutLevel(assessment.total_score);
+                const level = getBurnoutLevel(assessment.total_score, t);
                 return (
                   <div key={assessment.id} className="p-4 rounded-lg border bg-card">
                     <div className="flex items-center justify-between mb-2">
@@ -218,15 +222,15 @@ export function BurnoutDiagnostic() {
                     <div className="grid grid-cols-3 gap-2 text-xs">
                       <div className="text-center p-2 bg-muted/50 rounded">
                         <div className="font-medium">{assessment.overload_score}%</div>
-                        <div className="text-muted-foreground">Overload</div>
+                        <div className="text-muted-foreground">{t('burnoutDiagnostic.dimensions.overload.label', 'Overload')}</div>
                       </div>
                       <div className="text-center p-2 bg-muted/50 rounded">
                         <div className="font-medium">{assessment.under_recovery_score}%</div>
-                        <div className="text-muted-foreground">Under-recovery</div>
+                        <div className="text-muted-foreground">{t('burnoutDiagnostic.dimensions.underRecovery.label', 'Under-recovery')}</div>
                       </div>
                       <div className="text-center p-2 bg-muted/50 rounded">
                         <div className="font-medium">{assessment.meaning_erosion_score}%</div>
-                        <div className="text-muted-foreground">Meaning</div>
+                        <div className="text-muted-foreground">{t('burnoutDiagnostic.historyMeaningShort', 'Meaning')}</div>
                       </div>
                     </div>
                   </div>
@@ -246,25 +250,25 @@ export function BurnoutDiagnostic() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Battery className="h-5 w-5 text-primary" />
-            Burnout Diagnostic
+            {t('burnoutDiagnostic.title', 'Burnout Diagnostic')}
           </CardTitle>
           <CardDescription>
-            A 2-3 minute assessment to understand your current burnout risk.
+            {t('burnoutDiagnostic.description', 'A 2-3 minute assessment to understand your current burnout risk.')}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="p-4 bg-muted/50 rounded-lg text-sm">
-            <p className="font-medium mb-2">This assessment evaluates three burnout dimensions:</p>
+            <p className="font-medium mb-2">{t('burnoutDiagnostic.introListLabel', 'This assessment evaluates three burnout dimensions:')}</p>
             <ul className="space-y-1 text-muted-foreground">
-              <li><strong>Overload:</strong> Too much demand, too little capacity</li>
-              <li><strong>Under-recovery:</strong> Insufficient rest and restoration</li>
-              <li><strong>Meaning erosion:</strong> Disconnection from purpose</li>
+              <li><strong>{t('burnoutDiagnostic.dimensions.overload.label', 'Overload')}:</strong> {t('burnoutDiagnostic.dimensions.overload.desc', 'Too much demand, too little capacity')}</li>
+              <li><strong>{t('burnoutDiagnostic.dimensions.underRecovery.label', 'Under-recovery')}:</strong> {t('burnoutDiagnostic.dimensions.underRecovery.desc', 'Insufficient rest and restoration')}</li>
+              <li><strong>{t('burnoutDiagnostic.dimensions.meaningErosion.label', 'Meaning erosion')}:</strong> {t('burnoutDiagnostic.dimensions.meaningErosion.desc', 'Disconnection from purpose')}</li>
             </ul>
           </div>
 
           <div className="flex gap-2">
             <Button className="flex-1" onClick={() => setStep(0)}>
-              Start Assessment
+              {t('burnoutDiagnostic.startAssessment', 'Start Assessment')}
             </Button>
             {history.length > 0 && (
               <Button variant="outline" onClick={() => setShowHistory(true)}>
@@ -279,14 +283,14 @@ export function BurnoutDiagnostic() {
 
   // Results screen
   if (step === 9 && results) {
-    const level = getBurnoutLevel(results.total_score);
+    const level = getBurnoutLevel(results.total_score, t);
     const LevelIcon = level.icon;
-    const recommendations = getRecommendations(results.primary_type || 'balanced', results.total_score);
+    const recommendations = getRecommendations(results.primary_type || 'balanced', results.total_score, t);
 
     return (
       <Card className="border-primary/20">
         <CardHeader>
-          <CardTitle>Your Results</CardTitle>
+          <CardTitle>{t('burnoutDiagnostic.resultsTitle', 'Your Results')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6">
           {/* Overall score */}
@@ -294,28 +298,28 @@ export function BurnoutDiagnostic() {
             <LevelIcon className={`h-12 w-12 mx-auto mb-2 ${level.color}`} />
             <div className={`text-2xl font-bold ${level.color}`}>{level.label}</div>
             <div className="text-4xl font-bold text-foreground mt-1">{results.total_score}%</div>
-            <p className="text-sm text-muted-foreground mt-2">Overall burnout risk</p>
+            <p className="text-sm text-muted-foreground mt-2">{t('burnoutDiagnostic.overallRisk', 'Overall burnout risk')}</p>
           </div>
 
           {/* Dimension breakdown */}
           <div className="space-y-3">
             <div className="space-y-1">
               <div className="flex justify-between text-sm">
-                <span>Overload</span>
+                <span>{t('burnoutDiagnostic.dimensions.overload.label', 'Overload')}</span>
                 <span className="font-medium">{results.overload_score}%</span>
               </div>
               <Progress value={results.overload_score} className="h-2" />
             </div>
             <div className="space-y-1">
               <div className="flex justify-between text-sm">
-                <span>Under-recovery</span>
+                <span>{t('burnoutDiagnostic.dimensions.underRecovery.label', 'Under-recovery')}</span>
                 <span className="font-medium">{results.under_recovery_score}%</span>
               </div>
               <Progress value={results.under_recovery_score} className="h-2" />
             </div>
             <div className="space-y-1">
               <div className="flex justify-between text-sm">
-                <span>Meaning erosion</span>
+                <span>{t('burnoutDiagnostic.dimensions.meaningErosion.label', 'Meaning erosion')}</span>
                 <span className="font-medium">{results.meaning_erosion_score}%</span>
               </div>
               <Progress value={results.meaning_erosion_score} className="h-2" />
@@ -324,7 +328,7 @@ export function BurnoutDiagnostic() {
 
           {/* Recommendations */}
           <div className="p-4 bg-primary/5 rounded-lg">
-            <h4 className="font-medium mb-2">Recommended Next Steps</h4>
+            <h4 className="font-medium mb-2">{t('burnoutDiagnostic.recommendedNextSteps', 'Recommended Next Steps')}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
               {recommendations.map((rec, i) => (
                 <li key={i} className="flex items-start gap-2">
@@ -337,7 +341,7 @@ export function BurnoutDiagnostic() {
 
           <Button variant="outline" className="w-full gap-2" onClick={reset}>
             <RotateCcw className="h-4 w-4" />
-            Take Again
+            {t('burnoutDiagnostic.takeAgain', 'Take Again')}
           </Button>
         </CardContent>
       </Card>
@@ -352,7 +356,7 @@ export function BurnoutDiagnostic() {
     <Card className="border-primary/20">
       <CardHeader>
         <div className="flex items-center justify-between">
-          <CardTitle className="text-lg">Question {step + 1} of {QUESTIONS.length}</CardTitle>
+          <CardTitle className="text-lg">{t('burnoutDiagnostic.questionProgress', 'Question {{current}} of {{total}}', { current: step + 1, total: QUESTIONS.length })}</CardTitle>
           <Badge variant="outline">
             {Math.round(((step + 1) / QUESTIONS.length) * 100)}%
           </Badge>
@@ -370,7 +374,7 @@ export function BurnoutDiagnostic() {
             exit={{ opacity: 0, x: -20 }}
             transition={{ duration: 0.2 }}
           >
-            <p className="text-lg font-medium mb-6">{currentQuestion.text}</p>
+            <p className="text-lg font-medium mb-6">{t(`burnoutDiagnostic.questions.${currentQuestion.id}.text`, currentQuestion.text)}</p>
 
             <RadioGroup
               value={currentAnswer?.toString()}
@@ -389,7 +393,7 @@ export function BurnoutDiagnostic() {
                 >
                   <RadioGroupItem value={option.value} id={option.value} />
                   <Label htmlFor={option.value} className="cursor-pointer flex-1">
-                    {option.label}
+                    {t(`burnoutDiagnostic.responseOptions.${RESPONSE_OPTION_KEYS[option.value]}`, option.label)}
                   </Label>
                 </div>
               ))}
@@ -400,7 +404,7 @@ export function BurnoutDiagnostic() {
         <div className="flex gap-2 pt-4">
           {step > 0 && (
             <Button variant="outline" onClick={() => setStep(step - 1)}>
-              Back
+              {t('common:actions.back')}
             </Button>
           )}
           <Button
@@ -408,7 +412,7 @@ export function BurnoutDiagnostic() {
             onClick={handleNext}
             disabled={currentAnswer === undefined || loading}
           >
-            {loading ? 'Saving...' : step === QUESTIONS.length - 1 ? 'See Results' : 'Next'}
+            {loading ? t('burnoutDiagnostic.saving', 'Saving...') : step === QUESTIONS.length - 1 ? t('burnoutDiagnostic.seeResults', 'See Results') : t('common:actions.next')}
             {step < QUESTIONS.length - 1 && <ChevronRight className="h-4 w-4 ml-1" />}
           </Button>
         </div>

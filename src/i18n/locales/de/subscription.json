@@ -64,5 +64,79 @@
     "referrals": "Ihre Empfehlungen",
     "pending": "Ausstehend",
     "converted": "Konvertiert"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Spiralunterbrechung",
+        "benefit": "Unbegrenzte Krisenhilfe genau dann, wenn Sie sie am meisten brauchen"
+      },
+      "calmNow": {
+        "title": "Sofort beruhigen",
+        "benefit": "Unbegrenzte personalisierte Beruhigungstechniken"
+      },
+      "aiChat": {
+        "title": "KI-Check-ins",
+        "benefit": "Unbegrenzte Gespräche mit Ihrem KI-Begleiter"
+      }
+    },
+    "dailyLimitReached": "Tageslimit erreicht",
+    "usedAllowance": "Sie haben Ihr tägliches {{feature}}-Kontingent aufgebraucht.",
+    "resetsIn_one": "Wird in {{count}} Stunde zurückgesetzt",
+    "resetsIn_other": "Wird in {{count}} Stunden zurückgesetzt",
+    "upgradeToPremium": "Auf Premium upgraden",
+    "monthly": "Monatlich",
+    "annual": "Jährlich",
+    "perYear": "/Jahr",
+    "maybeLater": "Vielleicht später"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Fehler",
+    "checkoutErrorDesc": "Checkout konnte nicht gestartet werden. Bitte versuchen Sie es erneut.",
+    "manageErrorDesc": "Abo-Verwaltung konnte nicht geöffnet werden.",
+    "premiumActive": "Premium aktiv",
+    "renewsOn": "Verlängert sich am {{date}}",
+    "manageSubscription": "Abo verwalten",
+    "upgradeToPremium": "Auf Premium upgraden",
+    "unlimitedAiChat": "Unbegrenzter KI-Chat & mehr",
+    "upgrade": "Upgraden",
+    "premium": "Premium",
+    "monthly": "Monatlich",
+    "annual": "Jährlich",
+    "perMonth": "/Monat",
+    "perYear": "/Jahr",
+    "subscribeMonthly": "Monatlich abonnieren",
+    "subscribeAnnually": "Jährlich abonnieren"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Unbegrenztes KI-Coaching mit Gedächtnis",
+      "unlimitedSpiralCalmNow": "Unbegrenzte Spiralunterbrechung & Sofort-Beruhigen",
+      "contextAware": "Kontextbewusste, personalisierte Antworten",
+      "nightMode": "Nachtmodus",
+      "priorityAccess": "Bevorzugter Zugang zu neuen Funktionen"
+    },
+    "welcomeTitle": "Willkommen bei Premium! 🎉",
+    "thankYou": "Danke für Ihr Abo! Sie haben jetzt Zugriff auf alle Premium-Funktionen.",
+    "unlockedFeatures": "Ihre freigeschalteten Funktionen:",
+    "receiptNotice": "Eine Quittung wurde von Stripe an Ihre E-Mail-Adresse gesendet.",
+    "tryAiCoaching": "KI-Coaching jetzt ausprobieren",
+    "continueToDashboard": "Weiter zum Dashboard"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Tageslimit erreicht",
+    "usedAllMessages": "Sie haben alle {{limit}} kostenlosen KI-Nachrichten für heute aufgebraucht. Upgraden Sie auf Premium für unbegrenzte Gespräche.",
+    "upgradeToPremium": "Auf Premium upgraden",
+    "messagesLeft_one": "Noch {{count}} Nachricht heute übrig",
+    "messagesLeft_other": "Noch {{count}} Nachrichten heute übrig",
+    "upgrade": "Upgraden"
+  },
+  "page": {
+    "meta": {
+      "title": "Abonnement | Theralink",
+      "description": "Verwalten Sie Ihr Theralink-Abonnement."
+    },
+    "backToDashboard": "Zurück zum Dashboard",
+    "heading": "Abonnement"
   }
 }

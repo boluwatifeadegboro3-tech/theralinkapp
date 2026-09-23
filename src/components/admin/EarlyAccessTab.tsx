@@ -6,6 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
 
 interface Signup {
   id: string;
@@ -18,11 +19,18 @@ interface Signup {
 }
 
 export function EarlyAccessTab() {
+  const { t } = useTranslation('admin');
   const { toast } = useToast();
   const [rows, setRows] = useState<Signup[]>([]);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<'all' | 'pending' | 'notified'>('pending');
+
+  const filterLabels: Record<'all' | 'pending' | 'notified', string> = {
+    pending: t('earlyAccessTab.filterPending'),
+    notified: t('earlyAccessTab.filterNotified'),
+    all: t('earlyAccessTab.filterAll'),
+  };
 
   const load = async () => {
     setLoading(true);
@@ -32,7 +40,7 @@ export function EarlyAccessTab() {
       .order('created_at', { ascending: false })
       .limit(500);
     if (error) {
-      toast({ title: 'Could not load waitlist', description: error.message, variant: 'destructive' });
+      toast({ title: t('earlyAccessTab.toastLoadFailed'), description: error.message, variant: 'destructive' });
     } else {
       setRows((data ?? []) as Signup[]);
     }
@@ -47,7 +55,7 @@ export function EarlyAccessTab() {
       .update({ notified: value })
       .eq('id', id);
     if (error) {
-      toast({ title: 'Update failed', description: error.message, variant: 'destructive' });
+      toast({ title: t('earlyAccessTab.toastUpdateFailed'), description: error.message, variant: 'destructive' });
       return;
     }
     setRows(prev => prev.map(r => r.id === id ? { ...r, notified: value } : r));
@@ -56,9 +64,9 @@ export function EarlyAccessTab() {
   const copyEmail = async (email: string) => {
     try {
       await navigator.clipboard.writeText(email);
-      toast({ title: 'Copied', description: email });
+      toast({ title: t('earlyAccessTab.toastCopied'), description: email });
     } catch {
-      toast({ title: 'Copy failed', variant: 'destructive' });
+      toast({ title: t('earlyAccessTab.toastCopyFailed'), variant: 'destructive' });
     }
   };
 
@@ -76,10 +84,10 @@ export function EarlyAccessTab() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Mail className="h-5 w-5 text-primary" />
-          Early Access Waitlist
+          {t('earlyAccessTab.title')}
         </CardTitle>
         <CardDescription>
-          People who signed up from the landing page. {pendingCount} pending invite.
+          {t('earlyAccessTab.description', { count: pendingCount })}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -87,7 +95,7 @@ export function EarlyAccessTab() {
           <div className="relative flex-1">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
-              placeholder="Search email..."
+              placeholder={t('earlyAccessTab.searchPlaceholder')}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="pl-9"
@@ -102,16 +110,16 @@ export function EarlyAccessTab() {
                 onClick={() => setFilter(f)}
                 className="capitalize"
               >
-                {f}
+                {filterLabels[f]}
               </Button>
             ))}
           </div>
         </div>
 
         {loading ? (
-          <p className="text-sm text-muted-foreground py-8 text-center">Loading…</p>
+          <p className="text-sm text-muted-foreground py-8 text-center">{t('earlyAccessTab.loading')}</p>
         ) : filtered.length === 0 ? (
-          <p className="text-sm text-muted-foreground py-8 text-center">No signups match.</p>
+          <p className="text-sm text-muted-foreground py-8 text-center">{t('earlyAccessTab.noSignups')}</p>
         ) : (
           <div className="space-y-2">
             {filtered.map(row => (
@@ -123,9 +131,9 @@ export function EarlyAccessTab() {
                   <div className="flex items-center gap-2 flex-wrap">
                     <p className="font-medium text-sm text-foreground truncate">{row.email}</p>
                     {row.notified ? (
-                      <Badge variant="secondary" className="text-[10px]">Notified</Badge>
+                      <Badge variant="secondary" className="text-[10px]">{t('earlyAccessTab.notified')}</Badge>
                     ) : (
-                      <Badge variant="outline" className="text-[10px]">Pending</Badge>
+                      <Badge variant="outline" className="text-[10px]">{t('earlyAccessTab.pending')}</Badge>
                     )}
                     {row.role && <Badge variant="outline" className="text-[10px] capitalize">{row.role}</Badge>}
                   </div>
@@ -137,7 +145,7 @@ export function EarlyAccessTab() {
                 </div>
                 <div className="flex gap-2">
                   <Button size="sm" variant="outline" onClick={() => copyEmail(row.email)}>
-                    <Copy className="h-3.5 w-3.5 mr-1" /> Copy
+                    <Copy className="h-3.5 w-3.5 mr-1" /> {t('earlyAccessTab.copy')}
                   </Button>
                   <Button
                     size="sm"
@@ -145,7 +153,7 @@ export function EarlyAccessTab() {
                     onClick={() => markNotified(row.id, !row.notified)}
                   >
                     <Check className="h-3.5 w-3.5 mr-1" />
-                    {row.notified ? 'Reopen' : 'Mark notified'}
+                    {row.notified ? t('earlyAccessTab.reopen') : t('earlyAccessTab.markNotified')}
                   </Button>
                 </div>
               </div>

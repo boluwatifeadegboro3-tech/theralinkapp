@@ -78,5 +78,21 @@
     "title": "Voorgestelde Vaardigheid van Vandaag",
     "basedOn": "Gebaseerd op uw recente check-ins",
     "tryThis": "Probeer dit"
+  },
+  "skillsPanel": {
+    "description": "Vaardigheden die u vaker dan één keer oefent. Elke vaardigheid wordt gemakkelijker naarmate u er vaker naar terugkeert, en uw oefening wordt bewaard in uw geschiedenis.",
+    "searchPlaceholder": "Zoek vaardigheden",
+    "searchAriaLabel": "Vaardigheden zoeken",
+    "categories": {
+      "all": "Alle",
+      "breathing": "Ademhaling",
+      "grounding": "Gronden",
+      "cognitive": "Denken",
+      "behavioral": "Doen",
+      "emotional": "Emoties",
+      "social": "Mensen"
+    },
+    "noMatch": "Nog geen vaardigheid die daarmee overeenkomt.",
+    "clearSearch": "Zoekopdracht wissen"
   }
 }

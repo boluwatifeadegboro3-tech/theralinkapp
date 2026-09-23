@@ -1,15 +1,15 @@
 {
   "header": {
     "title": "Thera ile Sohbet Et",
-    "backToDashboard": "Kontrol Paneli"
+    "backToDashboard": "Panele Dön"
   },
   "chat": {
     "placeholder": "Thera'ya mesaj gönder...",
     "limitReachedPlaceholder": "Günlük limit aşıldı - devam etmek için yükseltin",
     "send": "Gönder",
     "typing": "Thera yazıyor...",
-    "newConversation": "Yeni Sohbet",
-    "conversations": "Sohbetler",
+    "newConversation": "Yeni Konuşma",
+    "conversations": "Konuşmalar",
     "noConversations": "Henüz sohbet yok",
     "startChat": "Sohbeti Başlat",
     "welcomeTitle": "Bugün size nasıl yardımcı olabilirim?"
@@ -25,7 +25,7 @@
     "title": "Önerilen Konular",
     "anxiety": "Yaklaşan bir durum hakkında endişeliyim",
     "moodPatterns": "Ruh hali örüntülerimi anlamama yardım et",
-    "groundingTechniques": "Topraklama teknikleri nelerdir?",
+    "groundingTechniques": "Hangi topraklama teknikleri var?",
     "stressManagement": "Stresi daha iyi nasıl yönetebilirim?",
     "stress": "İşle ilgili stresliyim",
     "sleep": "İyi uyuyamıyorum",
@@ -41,5 +41,48 @@
     "yes": "Evet",
     "no": "Hayır",
     "thankYou": "Geri bildiriminiz için teşekkürler"
+  },
+  "officialPage": {
+    "pageTitle": "Resmi Theralink | Alan adımızı ve iletişim bilgilerimizi doğrulayın",
+    "pageDescription": "Resmi Theralink web sitesini kullandığınızı ve gerçek bir Theralink adresiyle iletişime geçtiğinizi nasıl doğrularsınız.",
+    "trustCentre": "← Güven Merkezi",
+    "intro": "Theralink, seanslar arasında kullanılan bir zihinsel iyi oluş ürünüdür. İnsanlar bunu kendi başlarına check-in yapmak, düşünmek ve kalıpları fark etmek için kullanabilir; bir bağlantı mevcutsa seçtikleri bilgileri bir terapistle paylaşmayı tercih edebilirler.",
+    "officialDomainTitle": "Resmi alan adı",
+    "officialDomainBody": "Tek resmi web sitemiz <1>{{domain}}</1> adresidir (<3>www.{{domain}}</3> dahil). Oturum açmadan veya kişisel bir bilgi paylaşmadan önce adres çubuğunu kontrol edin.",
+    "confirmedEmailsTitle": "Onaylı e-posta adresleri",
+    "notFromUs": "<1>@{{domain}}</1> ile bitmeyen herhangi bir e-posta bizden gelmemiştir.",
+    "neverAskTitle": "Asla istemeyeceğimiz şeyler",
+    "neverAskBody": "Theralink hiçbir zaman e-posta, mesaj veya telefonla şifrenizi ya da tek seferlik bir doğrulama kodunu istemez. Böyle bir talep alırsanız yanıt vermeyin ve <1>{{email}}</1> adresine bildirin.",
+    "beforeSharingTitle": "Hassas bir bilgi paylaşmadan önce",
+    "beforeSharingBody": "Alan adını doğrulayın, gönderenin adresini doğrulayın ve size gönderilen bir bağlantı üzerinden değil, doğrudan Theralink'i açın. Resmi sosyal medya hesapları onaylandıktan sonra burada listelenecektir.",
+    "footerDisclaimer": "Theralink bir acil durum veya kriz hizmeti değildir ve sürekli izlenmez.",
+    "findCrisisSupport": "Kriz desteği bul",
+    "heading": "Resmi Theralink"
+  },
+  "crisisSupport": {
+    "disclaimer": "Theralink bir acil durum veya kriz hizmeti değildir ve sürekli izlenmez. Yakın bir tehlike içinde olabileceğinizi düşünüyorsanız hemen yerel acil servislerle iletişime geçin.",
+    "ariaLabel": "Kriz desteği",
+    "chooseCountry": "İlgili desteği görmek için ülkenizi seçin",
+    "searchCountries": "Ülke ara",
+    "noCountryFound": "Ülke bulunamadı.",
+    "showingSupportFor": "{{country}} için destek gösteriliyor.",
+    "browserSuggests": "Tarayıcınız {{country}} öneriyor.",
+    "immediateDangerTitle": "Yakın bir tehlike içinde olabilirseniz",
+    "callNumber": "{{number}} numarasını arayın — {{label}}",
+    "callLine": "{{number}} numarasını arayın",
+    "textLine": "{{number}} numarasına mesaj gönderin",
+    "chatOnline": "Çevrimiçi sohbet edin ({{hostname}} açılır)",
+    "sourceLine": "Kaynak: {{source}} · Son doğrulama {{lastVerified}} · Sonraki inceleme {{nextReview}}",
+    "verifiedElsewhere": "{{country}} için doğrulanmış yardım hatları, ortak dizinimizde listelenmiştir.",
+    "contactLocalEmergency": "Yakın bir tehlike içinde olabileceğinizi düşünüyorsanız yerel acil durum numaranızı arayın veya {{country}} için yardım hatlarını görmek üzere aşağıdaki dizini açın.",
+    "openDirectory": "{{name}} adresini açın (Theralink'ten ayrılır)",
+    "useCountry": "{{country}} kullan"
+  },
+  "crisisSupportLink": {
+    "defaultLabel": "Acil yardıma mı ihtiyacınız var?",
+    "dialogTitle": "Acil destek"
+  },
+  "supportLink": {
+    "defaultLabel": "Theralink ekibiyle iletişime geçin"
   }
 }

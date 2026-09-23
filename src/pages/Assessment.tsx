@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { ArrowLeft, Brain, Heart, History, Smile, Activity, BarChart2, Gauge, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -21,64 +23,66 @@ import {
 
 const VALID_TYPES: AssessmentType[] = ['phq9', 'gad7', 'who5', 'dass21', 'core10', 'ors', 'srs'];
 
-const ASSESSMENT_TILES = [
+const getAssessmentTiles = (t: TFunction) => [
   {
     type: 'phq9' as AssessmentType,
     icon: Heart,
     iconColor: 'text-rose-500',
-    badge: 'Depression',
-    description: 'Patient Health Questionnaire-9. Gold-standard depression screening',
+    badge: t('assessmentsPage.badges.depression'),
+    description: t('assessmentsPage.descriptions.phq9'),
   },
   {
     type: 'gad7' as AssessmentType,
     icon: Brain,
     iconColor: 'text-blue-500',
-    badge: 'Anxiety',
-    description: 'Generalized Anxiety Disorder-7. Validated anxiety severity measure',
+    badge: t('assessmentsPage.badges.anxiety'),
+    description: t('assessmentsPage.descriptions.gad7'),
   },
   {
     type: 'who5' as AssessmentType,
     icon: Smile,
     iconColor: 'text-emerald-500',
-    badge: 'Wellbeing',
-    description: 'WHO Wellbeing Index. Positive psychological wellbeing',
+    badge: t('assessmentsPage.badges.wellbeing'),
+    description: t('assessmentsPage.descriptions.who5'),
   },
   {
     type: 'dass21' as AssessmentType,
     icon: Activity,
     iconColor: 'text-violet-500',
-    badge: 'Depression · Anxiety · Stress',
-    description: 'DASS-21. Three validated subscales in one comprehensive assessment',
+    badge: t('assessmentsPage.badges.dass21'),
+    description: t('assessmentsPage.descriptions.dass21'),
   },
   {
     type: 'core10' as AssessmentType,
     icon: BarChart2,
     iconColor: 'text-amber-500',
-    badge: 'Psychological distress',
-    description: 'CORE-10. BACP-aligned distress measure widely used in UK therapy',
+    badge: t('assessmentsPage.badges.core10'),
+    description: t('assessmentsPage.descriptions.core10'),
   },
   {
     type: 'ors' as AssessmentType,
     icon: Gauge,
     iconColor: 'text-teal-500',
-    badge: 'Session outcome',
-    description: 'ORS. Quick 4-item outcome measure for the start of each session',
+    badge: t('assessmentsPage.badges.ors'),
+    description: t('assessmentsPage.descriptions.ors'),
   },
   {
     type: 'srs' as AssessmentType,
     icon: MessageCircle,
     iconColor: 'text-cyan-500',
-    badge: 'Therapeutic alliance',
-    description: 'SRS. Quick 4-item alliance measure for the end of each session',
+    badge: t('assessmentsPage.badges.srs'),
+    description: t('assessmentsPage.descriptions.srs'),
   },
 ];
 
 export default function Assessment() {
+  const { t } = useTranslation('assessments');
   const { type } = useParams<{ type: string }>();
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
   const [showQuestionnaire, setShowQuestionnaire] = useState(false);
   const [justCompleted, setJustCompleted] = useState(false);
+  const ASSESSMENT_TILES = getAssessmentTiles(t);
 
   const isHistoryView = type === 'history';
   const assessmentType = VALID_TYPES.includes(type as AssessmentType)
@@ -89,11 +93,11 @@ export default function Assessment() {
 
   usePageMeta({
     title: isHistoryView
-      ? 'Assessment History'
+      ? t('assessmentsPage.historyTitle')
       : assessmentType
-      ? `${getAssessmentInfo(assessmentType).name} Assessment`
-      : 'Clinical Assessments',
-    description: 'Track your mental health with validated clinical screening tools',
+      ? t('assessmentsPage.assessmentMetaTitle', { name: getAssessmentInfo(assessmentType).name })
+      : t('title'),
+    description: t('assessmentsPage.metaDescription'),
   });
 
   useEffect(() => {
@@ -127,7 +131,7 @@ export default function Assessment() {
               </Link>
               <TheralinkLogo size="sm" />
             </div>
-            <h1 className="text-base font-bold text-primary">Assessment History</h1>
+            <h1 className="text-base font-bold text-primary">{t('assessmentsPage.historyTitle')}</h1>
           </div>
         </header>
         <main className="container mx-auto px-4 py-6">
@@ -154,22 +158,22 @@ export default function Assessment() {
               </Link>
               <TheralinkLogo size="sm" />
             </div>
-            <h1 className="text-base font-bold text-primary">Clinical Assessments</h1>
+            <h1 className="text-base font-bold text-primary">{t('title')}</h1>
           </div>
         </header>
 
         <main className="container mx-auto px-4 py-6">
           <div className="max-w-2xl mx-auto space-y-5">
             <p className="text-sm text-muted-foreground">
-              Evidence-based screening tools. Results are private and only shared with your connected therapist.
+              {t('assessmentsPage.intro')}
             </p>
 
             <div className="grid gap-3">
-              {ASSESSMENT_TILES.map(({ type: t, icon: Icon, iconColor, badge, description }) => {
-                const info = getAssessmentInfo(t);
-                const latest = getLatestAssessment(t);
+              {ASSESSMENT_TILES.map(({ type: assessmentT, icon: Icon, iconColor, badge, description }) => {
+                const info = getAssessmentInfo(assessmentT);
+                const latest = getLatestAssessment(assessmentT);
                 return (
-                  <Link to={`/assessment/${t}`} key={t}>
+                  <Link to={`/assessment/${assessmentT}`} key={assessmentT}>
                     <Card className="cursor-pointer hover:border-primary/40 hover:bg-primary/[0.02] transition-all">
                       <CardHeader className="pb-2 pt-4 px-4">
                         <CardTitle className="flex items-center gap-2 text-sm font-bold">
@@ -184,7 +188,7 @@ export default function Assessment() {
                       {latest && (
                         <CardContent className="pb-3 px-4 pt-0">
                           <p className="text-xs text-muted-foreground">
-                            Last score: <strong>{latest.total_score}</strong> · {latest.severity}
+                            {t('assessmentsPage.lastScore')} <strong>{latest.total_score}</strong> · {latest.severity}
                           </p>
                         </CardContent>
                       )}
@@ -198,10 +202,10 @@ export default function Assessment() {
                   <CardHeader className="pb-3 pt-4 px-4">
                     <CardTitle className="flex items-center gap-2 text-sm font-bold text-muted-foreground">
                       <History className="h-4 w-4" />
-                      View all history
+                      {t('assessmentsPage.viewAllHistory')}
                     </CardTitle>
                     <CardDescription className="text-xs">
-                      Review past assessments and track your progress over time
+                      {t('assessmentsPage.viewAllHistoryDesc')}
                     </CardDescription>
                   </CardHeader>
                 </Card>
@@ -265,12 +269,12 @@ export default function Assessment() {
             />
             <div className="flex justify-center gap-4">
               <Link to="/dashboard">
-                <Button variant="outline">Back to Dashboard</Button>
+                <Button variant="outline">{t('backToDashboard')}</Button>
               </Link>
               <Link to="/assessment/history">
                 <Button variant="outline">
                   <History className="h-4 w-4 mr-2" />
-                  View History
+                  {t('assessmentsPage.viewHistory')}
                 </Button>
               </Link>
             </div>
@@ -284,33 +288,33 @@ export default function Assessment() {
                 </div>
                 <CardTitle className="text-base font-bold">{info.fullName}</CardTitle>
                 <CardDescription className="max-w-md mx-auto text-sm">
-                  {info.description}. This assessment takes about {info.questions.length <= 10 ? '2–3' : '5'} minutes.
+                  {info.description}. {t('assessmentsPage.takesAbout', { minutes: info.questions.length <= 10 ? '2–3' : '5' })}
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="bg-muted/50 p-4 rounded-xl space-y-2 text-sm">
                   <p>
                     {/* no-dashes-allow (numeric range 0–max) */}
-                    <strong>{info.questions.length} questions</strong>. each scored 0–{info.responseOptions[info.responseOptions.length - 1].value}, max {info.maxScore}.
-                    {info.isInverted && ' Higher scores indicate better wellbeing.'}
-                    {info.isDASS21 && ' Three subscales: Depression, Anxiety, and Stress.'}
-                    {info.isCORE10 && ' Mean score of ≤1.0 is within healthy range.'}
+                    <strong>{t('assessmentsPage.questionsCount', { count: info.questions.length })}</strong>. {t('assessmentsPage.scoredRange', { max: info.responseOptions[info.responseOptions.length - 1].value, maxScore: info.maxScore })}
+                    {info.isInverted && ` ${t('assessmentsPage.higherScoresBetter')}`}
+                    {info.isDASS21 && ` ${t('assessmentsPage.threeSubscales')}`}
+                    {info.isCORE10 && ` ${t('assessmentsPage.core10Range')}`}
                   </p>
                   <p className="text-muted-foreground text-xs">
-                    Your responses are private and only visible to you and any therapist you're connected with.
+                    {t('assessmentsPage.privacyNote')}
                   </p>
                 </div>
 
                 {latestAssessment && (
                   <div className="p-4 border border-border rounded-xl">
-                    <p className="text-xs text-muted-foreground mb-1">Previous result</p>
+                    <p className="text-xs text-muted-foreground mb-1">{t('assessmentsPage.previousResult')}</p>
                     <div className="flex items-center justify-between">
                       <span className="text-sm">
-                        Score: <strong>{latestAssessment.total_score}/{info.maxScore}</strong>
+                        {t('results.score')}: <strong>{latestAssessment.total_score}/{info.maxScore}</strong>
                         <span className="ml-2 text-muted-foreground capitalize">({latestAssessment.severity.replace('_', ' ')})</span>
                       </span>
                       <Link to="/assessment/history">
-                        <Button variant="link" size="sm" className="text-xs">History</Button>
+                        <Button variant="link" size="sm" className="text-xs">{t('results.history')}</Button>
                       </Link>
                     </div>
                   </div>
@@ -318,10 +322,10 @@ export default function Assessment() {
 
                 <div className="flex justify-center gap-4">
                   <Link to="/assessment">
-                    <Button variant="outline">Cancel</Button>
+                    <Button variant="outline">{t('assessmentsPage.cancel')}</Button>
                   </Link>
                   <Button onClick={() => setShowQuestionnaire(true)}>
-                    {latestAssessment ? 'Retake Assessment' : 'Start Assessment'}
+                    {latestAssessment ? t('retake') : t('start')}
                   </Button>
                 </div>
               </CardContent>

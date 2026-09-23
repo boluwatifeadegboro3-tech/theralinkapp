@@ -10,11 +10,12 @@
     "congratulations": "Tebrikler!",
     "youEarned": "Kazandınız",
     "badge": "rozet",
-    "continue": "Devam et"
+    "continue": "Devam Et",
+    "awesome": "Harika!"
   },
   "categories": {
     "checkins": "Girişler",
-    "tracks": "Takip",
+    "tracks": "Takipler",
     "circles": "Gruplar",
     "skills": "Beceriler",
     "streaks": "Seriler",
@@ -45,5 +46,11 @@
     "first_circle": "İlk akran grubunuza katılın",
     "skill_master": "10 farklı beceri pratiği yapın",
     "first_skill": "İlk beceri pratiğinizi yapın"
+  },
+  "list": {
+    "loading": "Başarılar yükleniyor...",
+    "noneUnlocked": "Henüz kilidi açılan bir başarı yok.",
+    "keepGoing": "İlk rozetini kazanmak için devam et!",
+    "countLabel": "({{unlocked}}/{{total}})"
   }
 }

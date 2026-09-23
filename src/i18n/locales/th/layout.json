@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "ความเป็นส่วนตัว",
+    "terms": "ข้อกำหนด",
+    "contact": "ติดต่อ",
+    "getHelp": "ขอความช่วยเหลือ"
+  },
+  "backToHome": "กลับไปหน้าแรก",
+  "secondaryContent": "เนื้อหารอง",
+  "featureExplainer": {
+    "whatIsX": "{{title}} คืออะไร?",
+    "whatItIs": "คืออะไร",
+    "whatItDoes": "ทำอะไร",
+    "whenToUseIt": "ใช้เมื่อใด"
+  },
+  "nextStep": {
+    "eyebrow": "ขั้นตอนถัดไป",
+    "defaultPrompt": "คุณอยากทำอะไรต่อไป?",
+    "checkIn": "เช็คอิน",
+    "journal": "เขียนเกี่ยวกับเรื่องนี้",
+    "skill": "ลองใช้ทักษะหนึ่งอย่าง",
+    "circle": "สำรวจ Circle",
+    "dashboard": "กลับไปที่แดชบอร์ด"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "หน้านี้มีไว้เพื่ออะไร"
+  }
+}

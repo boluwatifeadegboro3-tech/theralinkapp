@@ -78,5 +78,21 @@
     "beginner": "Beginner",
     "intermediate": "Intermediate",
     "advanced": "Advanced"
+  },
+  "skillsPanel": {
+    "description": "Les compétences que vous pratiquez plus d'une fois. Chacune devient plus facile à mesure que vous y revenez, et votre pratique est enregistrée dans votre historique.",
+    "searchPlaceholder": "Rechercher des compétences",
+    "searchAriaLabel": "Rechercher des compétences",
+    "categories": {
+      "all": "Toutes",
+      "breathing": "Respiration",
+      "grounding": "Ancrage",
+      "cognitive": "Réflexion",
+      "behavioral": "Action",
+      "emotional": "Émotions",
+      "social": "Relations"
+    },
+    "noMatch": "Aucune compétence ne correspond pour l'instant.",
+    "clearSearch": "Effacer la recherche"
   }
 }

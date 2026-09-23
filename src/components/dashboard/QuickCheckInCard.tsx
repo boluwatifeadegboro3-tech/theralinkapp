@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Check, Plus, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useQueryClient } from '@tanstack/react-query';
@@ -14,14 +15,26 @@ const INK = 'hsl(var(--ink))';
 const INK_SOFT = 'hsl(var(--ink-soft))';
 
 const FACES = [
-  { emoji: '😞', label: 'Rough', mood: 2 },
-  { emoji: '🙁', label: 'Low', mood: 4 },
-  { emoji: '😐', label: 'Okay', mood: 6 },
-  { emoji: '🙂', label: 'Good', mood: 8 },
-  { emoji: '😄', label: 'Great', mood: 10 },
+  { emoji: '😞', key: 'rough', mood: 2 },
+  { emoji: '🙁', key: 'low', mood: 4 },
+  { emoji: '😐', key: 'okay', mood: 6 },
+  { emoji: '🙂', key: 'good', mood: 8 },
+  { emoji: '😄', key: 'great', mood: 10 },
 ];
 
+// Canonical (English) topic values. These are stored, compared and persisted
+// as-is — 'Nothing specific' in particular is used as a sentinel throughout
+// this component's logic — only their on-screen label is translated, via
+// TOPIC_LABEL_KEYS below.
 const DEFAULT_TOPICS = ['Work', 'Sleep', 'People', 'Money', 'Health', 'Nothing specific'];
+const TOPIC_LABEL_KEYS: Record<string, string> = {
+  Work: 'work',
+  Sleep: 'sleep',
+  People: 'people',
+  Money: 'money',
+  Health: 'health',
+  'Nothing specific': 'nothingSpecific',
+};
 const CUSTOM_KEY = 'theralink:checkin_topics';
 
 /** Compact 1-5 scale used for sleep and energy, with a direction hint. */
@@ -85,6 +98,7 @@ const todayKey = (userId: string) => `${userId}:${new Date().toDateString()}`;
  * same check_ins table as the full flow, so streaks and progress both count it.
  */
 export function QuickCheckInCard() {
+  const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -199,7 +213,9 @@ export function QuickCheckInCard() {
     try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(next)); } catch { /* ignore */ }
   };
 
-  const topics = useMemo(() => [...custom, ...DEFAULT_TOPICS.filter((t) => !custom.includes(t))], [custom]);
+  const topics = useMemo(() => [...custom, ...DEFAULT_TOPICS.filter((topic) => !custom.includes(topic))], [custom]);
+  const topicLabel = (topic: string) =>
+    TOPIC_LABEL_KEYS[topic] ? t(`quickCheckInCard.topics.${TOPIC_LABEL_KEYS[topic]}`) : topic;
   const canSave = mood !== null && tags.length > 0 && !saving;
 
   const toggleTag = (tag: string) => {
@@ -276,13 +292,13 @@ export function QuickCheckInCard() {
         queryClient.invalidateQueries({ queryKey: ['journey-data'] }),
         queryClient.invalidateQueries({ queryKey: ['wellbeing-areas'] }),
       ]);
-      toast.success('Logged. Thank you for checking in.');
+      toast.success(t('quickCheckInCard.loggedToast'));
     } catch (e) {
       console.warn('quick check-in failed', e);
       const message = e instanceof Error ? e.message : '';
       toast.error(/session|jwt|auth/i.test(message)
-        ? 'Your session needs refreshing. Please sign in again.'
-        : "That didn't save. Your answers are still here — please try again.");
+        ? t('quickCheckInCard.sessionExpiredToast')
+        : t('quickCheckInCard.saveFailedToast'));
     } finally {
       setSaving(false);
     }
@@ -300,17 +316,17 @@ export function QuickCheckInCard() {
 
   return (
     <section className="rounded-2xl p-5 bg-card border border-card-border">
-      <p className="eyebrow" style={{ color: FOREST }}>Quick check-in</p>
+      <p className="eyebrow" style={{ color: FOREST }}>{t('quickCheckInCard.eyebrow')}</p>
 
       {/* 1. Mood */}
-      <p className="text-[14px] font-medium mt-1" style={{ color: INK }}>How are you right now?</p>
+      <p className="text-[14px] font-medium mt-1" style={{ color: INK }}>{t('quickCheckInCard.moodPrompt')}</p>
       <div className="mt-3 grid grid-cols-5 gap-1.5">
         {FACES.map((f) => (
           <button
             key={f.mood}
             type="button"
             onClick={() => { setMood(f.mood); setExpanded(true); }}
-            aria-label={f.label}
+            aria-label={t(`quickCheckInCard.faces.${f.key}`)}
             aria-pressed={mood === f.mood}
             className="flex flex-col items-center justify-center gap-1 rounded-xl py-3 min-h-[64px] transition-colors"
             style={{
@@ -323,7 +339,7 @@ export function QuickCheckInCard() {
               className="text-[11px]"
               style={{ color: mood === f.mood ? FOREST : INK_SOFT, fontWeight: mood === f.mood ? 600 : 400 }}
             >
-              {f.label}
+              {t(`quickCheckInCard.faces.${f.key}`)}
             </span>
           </button>
         ))}
@@ -344,12 +360,12 @@ export function QuickCheckInCard() {
       <div className="mt-6 pt-4 border-t border-card-border/70">
 
         <div className="flex items-baseline justify-between gap-3">
-          <p className="text-[13px] font-medium" style={{ color: INK }}>What's on your mind?</p>
-          <span className="text-[11.5px]" style={{ color: INK_SOFT }}>Choose at least one</span>
+          <p className="text-[13px] font-medium" style={{ color: INK }}>{t('quickCheckInCard.mindPrompt')}</p>
+          <span className="text-[11.5px]" style={{ color: INK_SOFT }}>{t('quickCheckInCard.chooseAtLeastOne')}</span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3">
-          {topics.filter((t) => t !== 'Nothing specific').map((tag) => {
+          {topics.filter((topic) => topic !== 'Nothing specific').map((tag) => {
             const active = tags.includes(tag);
             const isCustom = custom.includes(tag);
             return (
@@ -367,13 +383,13 @@ export function QuickCheckInCard() {
                   }}
                 >
                   {active && <Check className="h-3.5 w-3.5 shrink-0" />}
-                  <span className="truncate">{tag}</span>
+                  <span className="truncate">{topicLabel(tag)}</span>
                 </button>
                 {isCustom && (
                   <button
                     type="button"
                     onClick={() => removeCustom(tag)}
-                    aria-label={`Remove ${tag}`}
+                    aria-label={t('quickCheckInCard.removeTopic', { tag })}
                     className="absolute -top-1.5 -right-1.5 p-1 rounded-full bg-card border border-card-border text-muted-foreground hover:text-destructive"
                   >
                     <X className="h-3 w-3" />
@@ -401,7 +417,7 @@ export function QuickCheckInCard() {
                 }}
               >
                 {active && <Check className="h-3.5 w-3.5 shrink-0" />}
-                Nothing specific
+                {topicLabel('Nothing specific')}
               </button>
             );
           })()}
@@ -419,8 +435,8 @@ export function QuickCheckInCard() {
                 if (e.key === 'Enter') { e.preventDefault(); addCustom(); }
                 if (e.key === 'Escape') { setDraft(''); setAdding(false); }
               }}
-              placeholder="Add your own"
-              aria-label="Add your own topic"
+              placeholder={t('quickCheckInCard.addYourOwn')}
+              aria-label={t('quickCheckInCard.addYourOwnTopicAriaLabel')}
               className="w-full rounded-full px-3.5 py-2.5 text-[12.5px] bg-transparent outline-none text-center"
               style={{ border: `1px solid ${FOREST}`, color: INK }}
             />
@@ -432,7 +448,7 @@ export function QuickCheckInCard() {
               style={{ color: FOREST, border: '1px dashed rgba(74,124,106,0.45)' }}
             >
               <Plus className="h-3.5 w-3.5" />
-              Add your own
+              {t('quickCheckInCard.addYourOwn')}
             </button>
           )}
         </div>
@@ -441,16 +457,16 @@ export function QuickCheckInCard() {
       {/* 3. Sleep and energy */}
       <div className="mt-6 pt-4 border-t border-card-border/70 space-y-4">
         <ScaleRow
-          label="How did you sleep?"
-          hint="Higher = better sleep"
-          options={['Very poor', 'Poor', 'Okay', 'Good', 'Great']}
+          label={t('quickCheckInCard.sleepQuestion')}
+          hint={t('quickCheckInCard.sleepHint')}
+          options={t('quickCheckInCard.sleepOptions', { returnObjects: true }) as string[]}
           value={sleep}
           onChange={setSleep}
         />
         <ScaleRow
-          label="Energy right now"
-          hint="Higher = more energy"
-          options={['Empty', 'Low', 'Steady', 'High', 'Full']}
+          label={t('quickCheckInCard.energyQuestion')}
+          hint={t('quickCheckInCard.energyHint')}
+          options={t('quickCheckInCard.energyOptions', { returnObjects: true }) as string[]}
           value={energy}
           onChange={setEnergy}
         />
@@ -466,13 +482,13 @@ export function QuickCheckInCard() {
             className="rounded-full px-5 py-2.5 text-[13px] font-medium disabled:opacity-50"
             style={{ background: FOREST, color: 'hsl(var(--primary-foreground))' }}
           >
-            {saving ? 'Saving…' : 'Log it'}
+            {saving ? t('quickCheckInCard.saving') : t('quickCheckInCard.logIt')}
           </button>
         </div>
         <div className="mt-5 border-t border-card-border/70 pt-4">
-          <p className="text-[13px] font-medium" style={{ color: INK }}>Want to explore this further?</p>
+          <p className="text-[13px] font-medium" style={{ color: INK }}>{t('quickCheckInCard.exploreFurther')}</p>
           <p className="mt-1 text-[12.5px] leading-relaxed" style={{ color: INK_SOFT }}>
-            A full check-in gathers more detail and gives your Progress a clearer picture over time.
+            {t('quickCheckInCard.exploreFurtherBody')}
           </p>
           <button
             type="button"
@@ -493,7 +509,7 @@ export function QuickCheckInCard() {
             className="mt-3 w-full rounded-full px-5 py-2.5 text-[13px] font-medium"
             style={{ background: 'transparent', color: FOREST, border: `1px solid ${FOREST}` }}
           >
-            Start full check-in
+            {t('quickCheckInCard.startFullCheckIn')}
           </button>
         </div>
       </div>

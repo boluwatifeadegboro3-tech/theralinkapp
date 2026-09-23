@@ -67,13 +67,34 @@
     "languagePrefsLabel": "Preferencje językowe",
     "languagePrefsHint": "Wybierz tyle, ile pasuje. Zostaw puste, jeśli nie masz preferencji.",
     "options": {
-      "plain_language": { "label": "Prosty język", "hint": "Bez klinicznego czy terapeutycznego żargonu." },
-      "gender_neutral": { "label": "Sformułowania neutralne płciowo", "hint": "Całkowite unikanie słów wskazujących na płeć." },
-      "no_toxic_positivity": { "label": "Bez dopingowania na siłę", "hint": "Żadnego „dasz radę” ani wymuszonej pogody ducha." },
-      "direct": { "label": "Bądź ze mną bezpośrednia", "hint": "Mów wprost. Mniej łagodnych wstępów." },
-      "no_diagnosis_language": { "label": "Unikaj słów diagnostycznych", "hint": "Opisuj doświadczenia, nie etykiety." },
-      "shorter_replies": { "label": "Krótkie odpowiedzi", "hint": "Kilka zdań, nie akapity." },
-      "tough_love": { "label": "Może być twardo, dam radę", "hint": "Thera może być bezpośrednia, gdy nazwanie wzorca pomoże bardziej niż pocieszenie. Nigdy podczas rozmowy o bezpieczeństwie." }
+      "plain_language": {
+        "label": "Prosty język",
+        "hint": "Bez klinicznego czy terapeutycznego żargonu."
+      },
+      "gender_neutral": {
+        "label": "Sformułowania neutralne płciowo",
+        "hint": "Całkowite unikanie słów wskazujących na płeć."
+      },
+      "no_toxic_positivity": {
+        "label": "Bez dopingowania na siłę",
+        "hint": "Żadnego „dasz radę” ani wymuszonej pogody ducha."
+      },
+      "direct": {
+        "label": "Bądź ze mną bezpośrednia",
+        "hint": "Mów wprost. Mniej łagodnych wstępów."
+      },
+      "no_diagnosis_language": {
+        "label": "Unikaj słów diagnostycznych",
+        "hint": "Opisuj doświadczenia, nie etykiety."
+      },
+      "shorter_replies": {
+        "label": "Krótkie odpowiedzi",
+        "hint": "Kilka zdań, nie akapity."
+      },
+      "tough_love": {
+        "label": "Może być twardo, dam radę",
+        "hint": "Thera może być bezpośrednia, gdy nazwanie wzorca pomoże bardziej niż pocieszenie. Nigdy podczas rozmowy o bezpieczeństwie."
+      }
     }
   },
   "circles": {
@@ -107,5 +128,357 @@
     "description": "Nieodwracalne działania na koncie",
     "deleteAccount": "Usuń konto",
     "deleteWarning": "Tej czynności nie można cofnąć. Wszystkie Twoje dane zostaną trwale usunięte."
+  },
+  "profilePage": {
+    "title": "Profil",
+    "description": "Twoja tożsamość i postępy w Theralink.",
+    "focusAreas": "Obszary skupienia",
+    "focusAreasSelected": "Wybrano: {{count}}. Dotknij, aby zaktualizować.",
+    "focusAreasEmpty": "Powiedz Theralink, co teraz przeżywasz.",
+    "settingsLinkTitle": "Ustawienia",
+    "settingsLinkDescription": "Preferencje, powiadomienia, prywatność, bezpieczeństwo i więcej.",
+    "connectTherapist": "Połącz się z terapeutą",
+    "theraTone": "Jak Thera do Ciebie mówi",
+    "founderView": "Widok założyciela →",
+    "couldNotSaveNickname": "Nie udało się zapisać pseudonimu",
+    "couldNotSaveLocation": "Nie udało się zapisać lokalizacji",
+    "couldNotSave": "Nie udało się zapisać",
+    "invalidNickname": "Nieprawidłowy pseudonim",
+    "invalidNicknameDescription": "Pseudonim może zawierać tylko litery, cyfry, spacje, myślniki i podkreślenia.",
+    "settingsSaved": "Ustawienia zapisane",
+    "settingsSavedDescription": "Twoje zmiany zostały zapisane.",
+    "genericError": "Błąd",
+    "genericErrorDescription": "Coś poszło nie tak."
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "Ustawienia powiadomień · Theralink",
+    "pageDescription": "Zarządzaj swoimi preferencjami dotyczącymi powiadomień.",
+    "heading": "Ustawienia powiadomień",
+    "subheading": "Kontroluj przypomnienia, powiadomienia i e-maile, które wysyła Ci Theralink.",
+    "couldNotSave": "Nie udało się zapisać"
+  },
+  "aiConsentSettings": {
+    "intro": "Ty decydujesz, co może robić AI Theralink. Te ustawienia są egzekwowane na naszych serwerach, nie tylko w aplikacji. Twoje treści nigdy nie są wykorzystywane do trenowania modeli AI.",
+    "rows": {
+      "aiFeatures": {
+        "title": "Wsparcie AI (Thera)",
+        "description": "Wyłącz, aby zatrzymać wszystkie funkcje AI. Gdy ta opcja jest wyłączona, nic z tego, co piszesz, nie jest wysyłane do modelu AI."
+      },
+      "personalization": {
+        "title": "Spersonalizowane sugestie",
+        "description": "Pozwala Therze wykorzystywać Twoje check-iny i refleksje do kształtowania Dzisiejszego skupienia i analiz."
+      },
+      "memory": {
+        "title": "Zapamiętuj rzeczy między sesjami",
+        "description": "Zapisuje krótkie notatki o tym, co jest dla Ciebie ważne, żebyś nie musiał/a się powtarzać."
+      },
+      "therapistSharing": {
+        "title": "Udostępniaj podsumowania mojemu terapeucie",
+        "description": "Dotyczy tylko sytuacji, gdy jesteś połączony/a z terapeutą. Kontroluje automatyczne podsumowania sesji i zestawienia."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "Zgłoś błąd",
+    "description": "Powiedz nam, co poszło nie tak. Twoje zgłoszenie trafia bezpośrednio do zespołu TheraLink.",
+    "placeholder": "Co się stało? Na jakim ekranie? Czego się spodziewałeś/aś?",
+    "emailLink": "Lub napisz do nas e-mail z załącznikiem",
+    "sending": "Wysyłanie…",
+    "submit": "Wyślij zgłoszenie",
+    "errors": {
+      "tooShort": "Opisz problem nieco bardziej szczegółowo.",
+      "notSignedIn": "Musisz być zalogowany/a, aby zgłosić błąd."
+    },
+    "toasts": {
+      "sendFailed": "Nie udało się wysłać zgłoszenia. Napisz zamiast tego na info@theralinkapp.me.",
+      "sent": "Dziękujemy — Twoje zgłoszenie zostało wysłane do zespołu."
+    }
+  },
+  "circleMemberships": {
+    "title": "Moje kręgi",
+    "description": "Kręgi wsparcia rówieśniczego, do których dołączyłeś/aś.",
+    "loading": "Wczytywanie...",
+    "emptyState": "Nie dołączyłeś/aś jeszcze do żadnego kręgu rówieśniczego.",
+    "browseCircles": "Przeglądaj kręgi",
+    "browseMoreCircles": "Przeglądaj więcej kręgów",
+    "waitlistBadge": "Lista oczekujących",
+    "leaveDialog": {
+      "title": "Opuścić krąg?",
+      "description": "Czy na pewno chcesz opuścić „{{title}}”? Zawsze możesz dołączyć ponownie później, ale możesz zostać umieszczony/a na liście oczekujących.",
+      "leaving": "Opuszczanie...",
+      "confirm": "Opuść krąg"
+    },
+    "toasts": {
+      "errorTitle": "Błąd",
+      "leaveFailed": "Nie udało się opuścić kręgu. Spróbuj ponownie.",
+      "leftTitle": "Opuszczono krąg",
+      "leftDescription": "Opuściłeś/aś „{{title}}”"
+    }
+  },
+  "connectTherapistCard": {
+    "title": "Połącz się z terapeutą",
+    "descriptionConnected": "Jesteś połączony/a. Wszystko, czym zdecydujesz się podzielić, trafia do niego/niej.",
+    "descriptionNotConnected": "Masz zaproszenie od swojego terapeuty? Dodaj tutaj link lub kod.",
+    "connectedWithPrefix": "Połączono z",
+    "defaultTherapistName": "Twój terapeuta",
+    "view": "Zobacz",
+    "findTherapist": "Lub znajdź terapeutę"
+  },
+  "dangerZoneCard": {
+    "title": "Strefa zagrożenia",
+    "description": "Usunięcie konta zanonimizuje Twoje dane. Dzienniki związane z bezpieczeństwem mogą zostać zachowane.",
+    "deleteAccount": "Usuń konto",
+    "notAuthenticatedError": "Brak uwierzytelnienia",
+    "genericError": "Coś poszło nie tak.",
+    "dialog": {
+      "title": "Usunąć konto?",
+      "description": "Tej czynności nie można cofnąć. Dane Twojego profilu zostaną zanonimizowane, ale dzienniki związane z bezpieczeństwem mogą zostać zachowane w celu zachowania zgodności z przepisami.",
+      "deleting": "Usuwanie...",
+      "confirm": "Tak, usuń moje konto"
+    },
+    "toasts": {
+      "deletedTitle": "Konto usunięte",
+      "deletedDescription": "Twoje konto zostało trwale usunięte.",
+      "errorTitle": "Błąd"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "Widoczność",
+    "sectionHeading": "Bądź widoczny/a dla nowych klientów",
+    "sectionDescription": "Theralink może umieścić Cię na naszej publicznej stronie „Znajdź terapeutę”. Ty decydujesz, czy chcesz być widoczny/a. Zmiany są publikowane natychmiast.",
+    "listMeLabel": "Umieść mnie na stronie Theralink „Znajdź terapeutę”",
+    "liveBadge": "Opublikowano",
+    "allFieldsRequired": "Aby opublikować profil, wszystkie pola są wymagane. Zmiany są zapisywane i publikowane natychmiast.",
+    "displayNameLabel": "Publiczna nazwa wyświetlana",
+    "photoLabel": "Zdjęcie",
+    "modalityLabel": "Metoda pracy",
+    "modalityPlaceholder": "np. Integracyjna",
+    "regionLabel": "Region lub miasto (Wielka Brytania)",
+    "regionPlaceholder": "np. Londyn, Manchester",
+    "bioLabel": "Publiczna biografia (2 zdania, maks. 280 znaków)",
+    "languagesLabel": "Znane języki",
+    "accreditationBodyLabel": "Organ akredytujący",
+    "accreditationBodyPlaceholder": "np. BACP",
+    "accreditationNumberLabel": "Numer rejestracyjny",
+    "showAccreditationLabel": "Pokazuj moją akredytację publicznie",
+    "focusAreasLabel": "W czym pomagam",
+    "focusAreasPlaceholder": "Dodaj własny (np. lęk poporodowy). Naciśnij Enter",
+    "sessionFormatLabel": "Format sesji",
+    "acceptingClientsLabel": "Obecnie przyjmuję nowych klientów",
+    "saving": "Zapisywanie…",
+    "saveChanges": "Zapisz zmiany",
+    "saveAndGoLive": "Zapisz i opublikuj",
+    "deleteProfileButton": "Usuń mój publiczny profil",
+    "deleteProfileHint": "Usuwa Cię ze strony Znajdź terapeutę i czyści szczegóły Twojej publicznej wizytówki. Twoje konto pozostaje nienaruszone.",
+    "confirmDeleteProfile": "Usunąć swój publiczny profil?\n\nSpowoduje to usunięcie Cię ze strony Znajdź terapeutę oraz wyczyszczenie szczegółów Twojej publicznej wizytówki (zdjęcie, biografia, obszary specjalizacji itd.). Nie dotyczy to Twojego konta ani danych prywatnych. W każdej chwili możesz ponownie utworzyć swoją wizytówkę.",
+    "modalitySuggestions": [
+      "Integracyjna",
+      "CBT",
+      "Psychodynamiczna",
+      "Skoncentrowana na osobie",
+      "Humanistyczna",
+      "EMDR",
+      "Terapia schematów"
+    ],
+    "languageOptions": [
+      "Angielski",
+      "Hiszpański",
+      "Francuski",
+      "Niemiecki",
+      "Włoski",
+      "Portugalski",
+      "Polski",
+      "Arabski",
+      "Urdu",
+      "Hindi",
+      "Mandaryński",
+      "Kantoński"
+    ],
+    "sessionFormats": {
+      "in_person": "Stacjonarnie",
+      "both": "Oba",
+      "online": "Online"
+    },
+    "toasts": {
+      "updateFailedTitle": "Nie udało się zaktualizować wizytówki",
+      "notChangedTitle": "Twoja wizytówka nie została zmieniona",
+      "notChangedDescription": "Spróbuj ponownie lub skontaktuj się z pomocą techniczną pod adresem info@theralinkapp.me, jeśli problem się powtarza.",
+      "liveTitle": "Jesteś widoczny/a na stronie Znajdź terapeutę",
+      "liveAddDetails": "Uzupełnij poniżej swoje dane, aby klienci widzieli pełny profil.",
+      "removedTitle": "Usunięto ze strony publicznej",
+      "removedDescription": "Nie będziesz widoczny/a na stronie Znajdź terapeutę.",
+      "uploadFailedTitle": "Przesyłanie nie powiodło się",
+      "allFieldsRequiredTitle": "Wszystkie pola są wymagane",
+      "allFieldsRequiredDescription": "Uzupełnij wszystkie pola przed publikacją.",
+      "bioTooLongTitle": "Biografia zbyt długa",
+      "bioTooLongDescription": "Twoja biografia powinna mieć mniej niż 280 znaków.",
+      "errorTitle": "Błąd",
+      "savedNotListedTitle": "Zapisano, ale nie opublikowano",
+      "liveClientsDescription": "Klienci mogą Cię teraz znaleźć i wysłać wiadomość.",
+      "profileDeletedTitle": "Publiczny profil usunięty",
+      "profileDeletedDescription": "Nie jesteś już widoczny/a na stronie Znajdź terapeutę."
+    },
+    "bioCounter": "{{count}}/280"
+  },
+  "notificationSettingsCard": {
+    "title": "Powiadomienia",
+    "description": "Wybierz, jakie aktualizacje chcesz otrzymywać.",
+    "dailyQuote": {
+      "label": "Codzienny cytat inspirujący",
+      "description": "Otrzymuj spersonalizowany cytat motywacyjny każdego dnia"
+    },
+    "circleReminders": {
+      "label": "Przypomnienia o sesjach kręgu",
+      "description": "Otrzymuj powiadomienie przed sesjami swojego kręgu rówieśniczego"
+    },
+    "weeklySummary": {
+      "label": "Cotygodniowe podsumowanie postępów",
+      "description": "Otrzymuj cotygodniowe podsumowanie swojej drogi ku dobrostanowi"
+    },
+    "milestones": {
+      "label": "Osiągnięcia kamieni milowych",
+      "description": "Świętuj osiągnięcie nowych kamieni milowych"
+    },
+    "checkinReminder": {
+      "label": "Przypomnienie o codziennym check-inie",
+      "description": "Delikatne przypomnienie o wykonaniu codziennego check-inu"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "Preferowana godzina przypomnienia",
+    "description": "Kiedy mamy delikatnie Ci przypomnieć? Zbyt duże tarcie obniża liczbę check-inów, dlatego ograniczamy się do jednego delikatnego przypomnienia dziennie.",
+    "sendLabel": "Wysyłaj moje codzienne przypomnienie…",
+    "placeholder": "Wybierz godzinę",
+    "options": {
+      "morning": "Rano (ok. 9:00)",
+      "lunchtime": "W porze lunchu (ok. 13:00)",
+      "evening": "Wieczorem (ok. 19:00)",
+      "off": "Wyłączone. Nie przypominaj mi"
+    },
+    "toasts": {
+      "saveFailedTitle": "Nie udało się zapisać"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "Wyczyść historię check-inów",
+    "clearHistoryDescription": "Trwale usuń wszystkie swoje check-iny nastroju",
+    "clearButton": "Wyczyść",
+    "retentionNotice": "Niektóre dane związane z bezpieczeństwem mogą zostać zachowane zgodnie z zasadami platformy.",
+    "dialog": {
+      "title": "Wyczyścić historię check-inów?",
+      "description": "Spowoduje to trwałe usunięcie wszystkich Twoich check-inów nastroju. Tej czynności nie można cofnąć. Twoje dane trendów i analizy zostaną zresetowane.",
+      "clearing": "Czyszczenie...",
+      "confirm": "Tak, wyczyść historię"
+    },
+    "toasts": {
+      "clearedTitle": "Check-iny wyczyszczone",
+      "clearedDescription": "Twoja historia check-inów została usunięta.",
+      "errorTitle": "Błąd",
+      "errorDescription": "Nie udało się wyczyścić check-inów. Spróbuj ponownie."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "Przypomnienia",
+    "unsupportedDescription": "To urządzenie lub przeglądarka nie obsługuje powiadomień. Nadal możesz normalnie korzystać z Theralink — nic nie zależy od przypomnień.",
+    "supportedDescription": "Delikatne przypomnienia na tym urządzeniu. Ty wybierasz godzinę i możesz wyłączyć wszystko jednym przełącznikiem.",
+    "master": {
+      "label": "Powiadomienia",
+      "blockedDescription": "Zablokowane przez Twoją przeglądarkę. Zezwól na powiadomienia dla Theralink w ustawieniach przeglądarki, aby je włączyć.",
+      "enabledDescription": "Włącz przypomnienia na tym urządzeniu."
+    },
+    "dailyReminder": {
+      "label": "Przypomnienie o codziennym check-inie",
+      "description": "Wysyłane tylko wtedy, gdy nie zrobiłeś/aś jeszcze check-inu."
+    },
+    "reminderTime": {
+      "label": "Godzina przypomnienia",
+      "description": "Wysyłane w Twoim czasie lokalnym."
+    },
+    "weeklyProgress": {
+      "label": "Cotygodniowe postępy",
+      "description": "Niedzielny poranny przegląd tego, jak minął Twój tydzień."
+    },
+    "focusReminders": {
+      "label": "Przypomnienia o skupieniu",
+      "description": "Gdy wybrane przez Ciebie skupienie dobiega końca swoich ram czasowych."
+    },
+    "toasts": {
+      "notEnabledTitle": "Powiadomienia nie są włączone",
+      "blockedDescription": "Twoja przeglądarka blokuje powiadomienia dla Theralink. Możesz je zezwolić w ustawieniach przeglądarki.",
+      "genericFailDescription": "Nie udało się teraz włączyć powiadomień.",
+      "onTitle": "Powiadomienia włączone",
+      "onDescription": "Będziemy wysyłać tylko to, co wybierzesz poniżej.",
+      "offTitle": "Powiadomienia wyłączone"
+    }
+  },
+  "securityHealthCard": {
+    "title": "Stan bezpieczeństwa",
+    "descriptionAllClear": "Wszystko wygląda dobrze. Damy Ci znać, jeśli coś będzie wymagało uwagi.",
+    "descriptionIssues": "Kilka rzeczy, które możesz naprawić jednym dotknięciem, aby zabezpieczyć swoje konto.",
+    "checking": "Sprawdzanie Twojego konta…",
+    "allClear": "Wszystko w porządku",
+    "checks": {
+      "emailNotVerified": {
+        "title": "E-mail niezweryfikowany",
+        "detail": "Zweryfikuj swój e-mail, aby móc odzyskać konto w razie utraty dostępu."
+      },
+      "resendLink": "Wyślij link ponownie",
+      "sending": "Wysyłanie…",
+      "twoStepOff": {
+        "title": "Weryfikacja dwuetapowa jest wyłączona",
+        "detail": "Dodaj kod z aplikacji uwierzytelniającej do każdego logowania."
+      },
+      "turnOn": "Włącz",
+      "staleSignIn": {
+        "title": "Dawno się nie logowałeś/aś",
+        "detail": "Minęło ponad 30 dni. Zaloguj się ponownie, aby odświeżyć sesję."
+      },
+      "reauthenticate": "Uwierzytelnij ponownie",
+      "changePassword": {
+        "title": "Zaktualizuj swoje hasło",
+        "detail": "Dobry nawyk co kilka miesięcy. Wybierz coś długiego i unikalnego."
+      },
+      "change": "Zmień"
+    },
+    "toasts": {
+      "verificationSentTitle": "Wysłano weryfikację",
+      "verificationSentDescription": "Sprawdź {{email}}, gdzie znajdziesz link.",
+      "resendFailedTitle": "Nie udało się wysłać ponownie"
+    }
+  },
+  "tourReplayCard": {
+    "title": "Przewodnik po produkcie",
+    "therapistDescription": "Przewodnik po Twojej konsoli: klienci, prośby, sesje, notatki, zadania i bycie widocznym.",
+    "clientDescription": "Przewodnik po Theralink: check-iny, Thera, Twoje narzędzia, ścieżki prowadzone i postępy.",
+    "cta": "Przejdź przez przewodnik ponownie"
+  },
+  "twoStepVerificationCard": {
+    "title": "Weryfikacja dwuetapowa",
+    "description": "Dodaj dodatkowy kod z aplikacji uwierzytelniającej do każdego logowania. Zdecydowanie zalecane dla kont terapeutów.",
+    "checking": "Sprawdzanie…",
+    "enabledLabel": "Włączona",
+    "turnOff": "Wyłącz",
+    "notEnabledLabel": "Nie włączona",
+    "setUp": "Skonfiguruj",
+    "confirmDisable": "Wyłączyć weryfikację dwuetapową? Zmniejsza to bezpieczeństwo Twojego konta.",
+    "qrAlt": "Kod QR weryfikacji dwuetapowej",
+    "manualCodeLabel": "Lub wprowadź ten kod ręcznie:",
+    "codeLabel": "Kod 6-cyfrowy",
+    "verifyAndEnable": "Zweryfikuj i włącz",
+    "dialog": {
+      "title": "Skonfiguruj weryfikację dwuetapową",
+      "description": "Zeskanuj kod QR aplikacją uwierzytelniającą (1Password, Authy, Google Authenticator), a następnie wprowadź wyświetlony 6-cyfrowy kod."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "Już włączona",
+      "alreadyEnabledDescription": "Weryfikacja dwuetapowa jest już włączona dla tego konta.",
+      "enrollFailedTitle": "Nie udało się rozpocząć rejestracji",
+      "enabledTitle": "Weryfikacja dwuetapowa włączona",
+      "enabledDescription": "Przy następnym logowaniu zostaniesz poproszony/a o kod.",
+      "verificationFailedTitle": "Weryfikacja nie powiodła się",
+      "disableFailedTitle": "Nie udało się wyłączyć",
+      "disabledTitle": "Weryfikacja dwuetapowa wyłączona"
+    },
+    "codePlaceholder": "123456"
   }
 }

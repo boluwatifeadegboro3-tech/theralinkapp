@@ -78,5 +78,21 @@
     "title": "Today's Suggested Skill",
     "basedOn": "Based on your recent check ins",
     "tryThis": "Try This"
+  },
+  "skillsPanel": {
+    "description": "Skills you practise more than once. Each one gets easier the more you return to it, and your practice is saved to your history.",
+    "searchPlaceholder": "Search skills",
+    "searchAriaLabel": "Search skills",
+    "categories": {
+      "all": "All",
+      "breathing": "Breathing",
+      "grounding": "Grounding",
+      "cognitive": "Thinking",
+      "behavioral": "Doing",
+      "emotional": "Emotions",
+      "social": "People"
+    },
+    "noMatch": "No skill matches that yet.",
+    "clearSearch": "Clear search"
   }
 }

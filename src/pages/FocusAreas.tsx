@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Check, X, ArrowLeft, Plus, Loader2 } from 'lucide-react';
 import { useSmartBack } from '@/hooks/useSmartBack';
 
@@ -19,6 +20,7 @@ import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
 
 export default function FocusAreas() {
+  const { t } = useTranslation('dashboard');
   const { user, refreshProfile } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -69,7 +71,7 @@ export default function FocusAreas() {
       .eq('id', user.id);
     setSaving(false);
     if (error) {
-      toast({ title: "Couldn't save", description: error.message, variant: 'destructive' });
+      toast({ title: t('focusAreasPage.saveFailed'), description: error.message, variant: 'destructive' });
       return;
     }
     if (typeof refreshProfile === 'function') await refreshProfile();
@@ -92,7 +94,7 @@ export default function FocusAreas() {
         },
       })
       .catch(() => {});
-  }, [user?.id, toast, refreshProfile, queryClient]);
+  }, [user?.id, toast, refreshProfile, queryClient, t]);
 
 
 
@@ -150,7 +152,7 @@ export default function FocusAreas() {
       window.clearTimeout(saveTimer.current);
       await persist(selected, customEntries);
     }
-    toast({ title: 'Saved', description: 'Theralink will use this to shape what you see.' });
+    toast({ title: t('focusAreasPage.saveSuccessTitle'), description: t('focusAreasPage.saveSuccessDesc') });
     const returnTo = searchParams.get('returnTo');
     navigate(returnTo?.startsWith('/') ? returnTo : '/dashboard');
   };
@@ -168,17 +170,17 @@ export default function FocusAreas() {
           onClick={() => goBack()}
           className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground mb-4"
         >
-          <ArrowLeft className="h-4 w-4" /> Back
+          <ArrowLeft className="h-4 w-4" /> {t('focusAreasPage.back')}
         </button>
 
-        <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">Focus Areas</h1>
+        <h1 className="font-display text-2xl md:text-3xl text-foreground mb-2">{t('focusAreasPage.title')}</h1>
         <p className="font-display italic text-foreground/75 text-base leading-relaxed mb-6">
-          This isn't a diagnosis. It's just so Theralink knows where you're starting from. You can change this anytime.
+          {t('focusAreasPage.subtitle')}
         </p>
 
         {loading ? (
           <div className="flex items-center gap-2 text-sm text-muted-foreground py-12">
-            <Loader2 className="h-4 w-4 animate-spin" /> Loading…
+            <Loader2 className="h-4 w-4 animate-spin" /> {t('focusAreasPage.loading')}
           </div>
         ) : (
           <>
@@ -228,18 +230,18 @@ export default function FocusAreas() {
 
             {/* Something else */}
             <section className="mt-8 pt-6 border-t border-border/60">
-              <h2 className="font-display italic text-lg text-foreground mb-3">Something else</h2>
+              <h2 className="font-display italic text-lg text-foreground mb-3">{t('focusAreasPage.somethingElse')}</h2>
               <div className="flex gap-2 mb-3">
                 <Input
                   value={customDraft}
                   onChange={(e) => setCustomDraft(e.target.value.slice(0, 80))}
                   onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustom(); } }}
-                  placeholder="Type your own…"
+                  placeholder={t('focusAreasPage.customPlaceholder')}
                   maxLength={80}
                   className="flex-1"
                 />
                 <Button type="button" variant="outline" onClick={addCustom} disabled={!customDraft.trim()}>
-                  <Plus className="h-4 w-4 mr-1" /> Add
+                  <Plus className="h-4 w-4 mr-1" /> {t('focusAreasPage.add')}
                 </Button>
               </div>
               {customEntries.length > 0 && (
@@ -253,7 +255,7 @@ export default function FocusAreas() {
                       <button
                         type="button"
                         onClick={() => removeCustom(entry)}
-                        aria-label="Remove"
+                        aria-label={t('focusAreasPage.remove')}
                         className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-background border border-border flex items-center justify-center text-muted-foreground hover:text-foreground"
                       >
                         <X className="h-3 w-3" />
@@ -273,9 +275,9 @@ export default function FocusAreas() {
           <div className="max-w-2xl mx-auto">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs text-primary font-medium">
-                {totalCount} selected ·{' '}
+                {t('focusAreasPage.selectedCount', { count: totalCount })} ·{' '}
                 <span className="text-muted-foreground font-normal">
-                  {saving ? 'Saving…' : 'Saved automatically'}
+                  {saving ? t('focusAreasPage.saving') : t('focusAreasPage.savedAutomatically')}
                 </span>
                 {saving && <Loader2 className="inline h-3 w-3 animate-spin ml-1" />}
               </span>
@@ -284,11 +286,11 @@ export default function FocusAreas() {
                 onClick={clearAll}
                 className="text-xs text-muted-foreground hover:text-foreground underline-offset-2 hover:underline"
               >
-                I'd rather not say right now
+                {t('focusAreasPage.notRightNow')}
               </button>
             </div>
             <Button onClick={handleDone} variant="outline" className="w-full" size="lg">
-              Done
+              {t('focusAreasPage.done')}
             </Button>
           </div>
         </div>

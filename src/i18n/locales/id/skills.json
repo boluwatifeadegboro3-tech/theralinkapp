@@ -78,5 +78,21 @@
     "title": "Keterampilan yang Disarankan Hari Ini",
     "basedOn": "Berdasarkan pemeriksaan rutin Anda",
     "tryThis": "Coba Ini"
+  },
+  "skillsPanel": {
+    "description": "Keterampilan yang Anda latih lebih dari sekali. Setiap keterampilan menjadi lebih mudah setiap kali Anda kembali berlatih, dan latihan Anda tersimpan dalam riwayat.",
+    "searchPlaceholder": "Cari keterampilan",
+    "searchAriaLabel": "Cari keterampilan",
+    "categories": {
+      "all": "Semua",
+      "breathing": "Pernapasan",
+      "grounding": "Pembumian",
+      "cognitive": "Berpikir",
+      "behavioral": "Melakukan",
+      "emotional": "Emosi",
+      "social": "Orang"
+    },
+    "noMatch": "Belum ada keterampilan yang cocok.",
+    "clearSearch": "Hapus pencarian"
   }
 }

@@ -10,7 +10,8 @@
     "congratulations": "Félicitations !",
     "youEarned": "Vous avez obtenu le badge",
     "badge": "",
-    "continue": "Continuer"
+    "continue": "Continuer",
+    "awesome": "Génial !"
   },
   "categories": {
     "checkins": "Check-ins",
@@ -45,5 +46,11 @@
     "first_circle": "Rejoignez votre premier cercle de soutien",
     "skill_master": "Pratiquez 10 compétences différentes",
     "first_skill": "Pratiquez votre première compétence"
+  },
+  "list": {
+    "loading": "Chargement des réussites...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Aucune réussite débloquée pour l'instant.",
+    "keepGoing": "Continuez pour obtenir votre premier badge !"
   }
 }

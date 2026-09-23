@@ -1,5 +1,6 @@
 import { CrisisSupportLink } from '@/components/shared/CrisisSupportLink';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Loader2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -33,7 +34,8 @@ const defaults: Preferences = {
 };
 
 export default function NotificationSettingsPage() {
-  usePageMeta({ title: 'Notification settings · Theralink', description: 'Manage your notification preferences.' });
+  const { t } = useTranslation('settings');
+  usePageMeta({ title: t('notificationSettingsPage.pageTitle'), description: t('notificationSettingsPage.pageDescription') });
   const { user } = useAuth();
   const { toast } = useToast();
   const [prefs, setPrefs] = useState<Preferences>(defaults);
@@ -74,7 +76,7 @@ export default function NotificationSettingsPage() {
       .upsert({ user_id: user.id, ...next }, { onConflict: 'user_id' });
     setSaving(false);
     if (error) {
-      toast({ title: 'Could not save', description: error.message, variant: 'destructive' });
+      toast({ title: t('notificationSettingsPage.couldNotSave'), description: error.message, variant: 'destructive' });
     }
   };
 
@@ -86,9 +88,9 @@ export default function NotificationSettingsPage() {
       </div>
       <header className="space-y-1">
         <h1 className="text-2xl font-semibold" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
-          Notification settings
+          {t('notificationSettingsPage.heading')}
         </h1>
-        <p className="text-sm text-muted-foreground">Control the reminders, nudges, and emails Theralink sends you.</p>
+        <p className="text-sm text-muted-foreground">{t('notificationSettingsPage.subheading')}</p>
       </header>
       <div className="w-full flex justify-center py-2">
         <CrisisSupportLink />

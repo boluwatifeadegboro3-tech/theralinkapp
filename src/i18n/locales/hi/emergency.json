@@ -102,5 +102,123 @@
   "tagExit.describeTrigger": "Or describe what triggered this...",
   "tagExit.continue": "Continue",
   "spiralChat.okayForNow": "I'm okay for now",
-  "spiralChat.shareMind": "Share what's on your mind..."
+  "spiralChat.shareMind": "Share what's on your mind...",
+  "crisisEscalation": {
+    "continueWithTools": "सहायता उपकरणों के साथ जारी रखें",
+    "message": "आप जो महसूस कर रहे हैं वह मायने रखता है। कृपया अभी किसी ऐसे व्यक्ति से बात करें जो मदद कर सके।",
+    "notAlone": "आप अकेले नहीं हैं",
+    "resources": {
+      "crisisTextLine": {
+        "description": "टेक्स्ट सहायता, 24/7",
+        "display": "85258 पर SHOUT टेक्स्ट करें",
+        "name": "क्राइसिस टेक्स्ट लाइन"
+      },
+      "emergencyServices": {
+        "description": "तत्काल खतरा",
+        "display": "999",
+        "name": "आपातकालीन सेवाएं"
+      },
+      "samaritans": {
+        "description": "मुफ़्त, 24/7, गोपनीय",
+        "display": "116 123",
+        "name": "Samaritans"
+      }
+    },
+    "viewAllResources": "सभी संकट संसाधन देखें"
+  },
+  "customSituationAI": {
+    "analysing": "आपकी स्थिति का विश्लेषण किया जा रहा है...",
+    "continue": "जारी रखें",
+    "fallbackAnalysis": "मैं देख सकती हूं कि आप किसी कठिन परिस्थिति से गुज़र रहे हैं। अभी यह मदद कर सकता है:\n\n1. **खुद को ग्राउंड करें**। दोनों पैर फ़र्श पर सीधे रखें, तीन धीमी सांसें लें\n2. **आप जो महसूस कर रहे हैं उसे नाम दें**। इसे ज़ोर से कहें: \"मैं महसूस कर रहा हूं...\"\n3. **एक छोटा कदम**। पानी पिएं, बाहर टहलें, या किसी भरोसेमंद व्यक्ति को टेक्स्ट करें\n\nआपको अभी सब कुछ सुलझाना नहीं है।",
+    "hereIsWhatISee": "मैं यह देख रही हूं",
+    "talkToThera": "इस बारे में थेरा से बात करें"
+  },
+  "followUpScheduler": {
+    "checkInLater": "बाद में चेक-इन करें?",
+    "confirmed": "हम 2 घंटे में आपसे चेक-इन करेंगे",
+    "description": "आप कैसा महसूस कर रहे हैं यह जानने के लिए हम 2 घंटे में आपको एक हल्का सा रिमाइंडर भेज सकते हैं।",
+    "scheduling": "शेड्यूल किया जा रहा है...",
+    "skip": "छोड़ें",
+    "yesRemindMe": "हां, मुझे याद दिलाएं"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "यह एक स्पाइरल है।",
+    "youAreHere": "आप यहां हैं।"
+  },
+  "reflectionCapture": {
+    "almostDone": "लगभग हो गया",
+    "helpfulOptions": {
+      "action": "कार्रवाई का कदम",
+      "breathing": "श्वास",
+      "naming": "इसे नाम देना",
+      "reframing": "नज़रिया बदलना",
+      "thera": "थेरा से बात करना"
+    },
+    "learningOptions": {
+      "handle": "मैं इसे संभाल सकता हूं",
+      "pass": "यह गुज़र जाएगा",
+      "rest": "मुझे आराम चाहिए",
+      "support": "मुझे सहायता चाहिए"
+    },
+    "quickReflection": "त्वरित चिंतन",
+    "whatDidYouLearn": "आपने क्या सीखा?",
+    "whatHelpedMost": "सबसे ज़्यादा किस चीज़ ने मदद की?"
+  },
+  "regulatePhase": {
+    "breatheIn": "सांस अंदर लें",
+    "breatheOut": "सांस बाहर छोड़ें",
+    "hold": "रोकें"
+  },
+  "sequencePage": {
+    "bodyScan": {
+      "belly": "अपने पेट को ढीला करें। तनाव छोड़ें।",
+      "feet": "अपने पैरों को ज़मीन पर महसूस करें।",
+      "forehead": "अपने माथे को आराम दें।",
+      "jaw": "अपने जबड़े को ढीला करें।",
+      "legs": "अपने पैरों को आराम दें। उन्हें भारी होने दें।",
+      "settling": "आपका शरीर शांत हो रहा है।",
+      "shoulders": "अपने कंधों को नीचे गिरने दें।"
+    },
+    "bodyScanDesc": "45 सेकंड में तनाव मुक्त करें",
+    "bodyScanTitle": "त्वरित बॉडी स्कैन",
+    "breathing": {
+      "breatheIn": "धीरे-धीरे सांस अंदर लें...",
+      "breatheOut": "धीरे-धीरे सांस बाहर छोड़ें...",
+      "hold": "रोकें...",
+      "safeHere": "आप सुरक्षित हैं। आप यहां हैं।"
+    },
+    "breathingResetDesc": "60 सेकंड की नियंत्रित श्वास",
+    "breathingResetTitle": "श्वास रीसेट",
+    "chooseWhatFeelsRight": "अभी जो सही लगे उसे चुनें।",
+    "exitCalmingExercise": "शांत करने वाला अभ्यास बंद करें",
+    "feelingBetter": "मुझे बेहतर महसूस हो रहा है",
+    "grounding": {
+      "groundedPresent": "आप ग्राउंडेड हैं। आप उपस्थित हैं।",
+      "listen": "सुनें। अपने आसपास 3 आवाज़ों को नोटिस करें।",
+      "see": "आसपास देखें। 5 चीज़ों के नाम बताएं जिन्हें आप देख सकते हैं।",
+      "smell": "2 चीज़ों को नोटिस करें जिन्हें आप सूंघ सकते हैं।",
+      "taste": "1 चीज़ को नोटिस करें जिसका स्वाद आप ले सकते हैं।",
+      "touch": "अपने पास किसी चीज़ को छुएं। 4 बनावट को नोटिस करें।"
+    },
+    "groundingDesc": "संवेदी जागरूकता अभ्यास",
+    "groundingTitle": "5-4-3-2-1 ग्राउंडिंग",
+    "safeHereTitle": "आप यहां सुरक्षित हैं",
+    "startBodyScanAria": "त्वरित बॉडी स्कैन शुरू करें: 45 सेकंड में तनाव मुक्त करें",
+    "startBreathingAria": "श्वास रीसेट शुरू करें: 60 सेकंड की नियंत्रित श्वास",
+    "startGroundingAria": "5-4-3-2-1 ग्राउंडिंग शुरू करें: संवेदी जागरूकता अभ्यास",
+    "stillStrugglingTalk": "अभी भी मुश्किल हो रही है? बात करके सुलझाएं",
+    "takeAMoment": "एक पल रुकें। आप यहां हैं। आप ठीक हैं।",
+    "tryAnotherExercise": "एक और अभ्यास आज़माएं",
+    "wantToTalkInstead": "इसके बजाय बात करके सुलझाना चाहते हैं?",
+    "youDidIt": "आपने कर दिखाया"
+  },
+  "situationProtocol": {
+    "continue": "जारी रखें",
+    "next": "अगला →",
+    "ready": "तैयार",
+    "stageProgress": "{{name}}। चरण {{current}}/{{total}}"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "स्पाइरल रोकथाम"
+  }
 }

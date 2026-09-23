@@ -1,11 +1,14 @@
 import { memo } from 'react';
 import { ExternalLink, LogOut, Calendar, Clock } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type { Circle, CircleMember } from './types';
 
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const DAY_KEYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 
 interface MyCirclesSectionProps {
   memberships: CircleMember[];
@@ -15,11 +18,16 @@ interface MyCirclesSectionProps {
   onLeave: (circleId: string) => void;
 }
 
-function formatSchedule(circle: Circle, userTimezone?: string): string {
+function translatedDayPlural(t: TFunction, dayOfWeek: number): string {
+  const day = t(`days.${DAY_KEYS[dayOfWeek]}`, DAY_NAMES[dayOfWeek]);
+  return t('myCirclesSection.dayPlural', '{{day}}s', { day });
+}
+
+function formatSchedule(circle: Circle, t: TFunction, userTimezone?: string): string {
   if (circle.schedule_text) return circle.schedule_text;
   const parts: string[] = [];
   if (circle.day_of_week !== null && circle.day_of_week !== undefined) {
-    parts.push(DAY_NAMES[circle.day_of_week] + 's');
+    parts.push(translatedDayPlural(t, circle.day_of_week));
   }
   if (circle.start_time) {
     try {
@@ -34,7 +42,7 @@ function formatSchedule(circle: Circle, userTimezone?: string): string {
       parts.push(circle.start_time);
     }
   }
-  return parts.join(' · ') || 'Schedule TBC';
+  return parts.join(' · ') || t('myCirclesSection.scheduleTBC', 'Schedule TBC');
 }
 
 export const MyCirclesSection = memo(function MyCirclesSection({
@@ -44,6 +52,7 @@ export const MyCirclesSection = memo(function MyCirclesSection({
   loading,
   onLeave,
 }: MyCirclesSectionProps) {
+  const { t } = useTranslation('circles');
   const activeMembers = memberships.filter(m => m.status === 'active');
   if (activeMembers.length === 0) return null;
 
@@ -51,7 +60,7 @@ export const MyCirclesSection = memo(function MyCirclesSection({
     <div className="mb-6">
       <div className="flex items-center gap-2 mb-3">
         <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-        <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">My Circle</h2>
+        <h2 className="text-sm font-semibold text-foreground uppercase tracking-wide">{t('myCirclesSection.heading', 'My Circle')}</h2>
       </div>
 
       <div className="space-y-3">
@@ -59,7 +68,7 @@ export const MyCirclesSection = memo(function MyCirclesSection({
           const circle = circles.find(c => c.id === membership.circle_id);
           if (!circle) return null;
           const meetingLink = meetingLinks[circle.id] ?? null;
-          const schedule = formatSchedule(circle);
+          const schedule = formatSchedule(circle, t);
           const displayName = `${circle.title}${circle.circle_label ? ` ${circle.circle_label}` : ''}`;
 
           return (
@@ -73,14 +82,14 @@ export const MyCirclesSection = memo(function MyCirclesSection({
                     <div className="flex items-center gap-2 flex-wrap mb-1">
                       <h3 className="font-semibold text-foreground text-sm truncate">{displayName}</h3>
                       <Badge variant="secondary" className="text-xs bg-green-500/15 text-green-700 dark:text-green-400 border-green-500/20">
-                        Active Member
+                        {t('myCirclesSection.activeMember', 'Active Member')}
                       </Badge>
                     </div>
                     <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
                       {circle.day_of_week !== null && circle.day_of_week !== undefined && (
                         <span className="flex items-center gap-1">
                           <Calendar className="w-3 h-3" />
-                          {DAY_NAMES[circle.day_of_week]}s
+                          {translatedDayPlural(t, circle.day_of_week)}
                         </span>
                       )}
                       {circle.start_time && (
@@ -111,12 +120,12 @@ export const MyCirclesSection = memo(function MyCirclesSection({
                       >
                         <a href={meetingLink} target="_blank" rel="noopener noreferrer">
                           <ExternalLink className="w-3 h-3" />
-                          Join Session
+                          {t('myCirclesSection.joinSession', 'Join Session')}
                         </a>
                       </Button>
                     ) : (
                       <Button size="sm" variant="outline" className="h-8 text-xs" disabled>
-                        No link yet
+                        {t('myCirclesSection.noLinkYet', 'No link yet')}
                       </Button>
                     )}
                     <Button
@@ -127,7 +136,7 @@ export const MyCirclesSection = memo(function MyCirclesSection({
                       onClick={() => onLeave(circle.id)}
                     >
                       <LogOut className="w-3 h-3" />
-                      Leave
+                      {t('myCirclesSection.leave', 'Leave')}
                     </Button>
                   </div>
                 </div>

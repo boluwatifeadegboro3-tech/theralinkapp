@@ -41,5 +41,48 @@
     "yes": "예",
     "no": "아니요",
     "thankYou": "피드백 감사합니다"
+  },
+  "officialPage": {
+    "pageTitle": "공식 Theralink | 도메인 및 연락처 확인",
+    "pageDescription": "공식 Theralink 웹사이트를 사용하고 있는지, 실제 Theralink 주소로 연락하고 있는지 확인하는 방법입니다.",
+    "trustCentre": "← 신뢰 센터",
+    "heading": "공식 Theralink",
+    "intro": "Theralink는 세션 사이의 정신 건강 관리를 돕는 제품입니다. 혼자서도 체크인하고 성찰하며 패턴을 파악하는 데 사용할 수 있으며, 치료사와 연결되어 있다면 선택한 정보를 공유할 수도 있습니다.",
+    "officialDomainTitle": "공식 도메인",
+    "officialDomainBody": "저희의 유일한 공식 웹사이트는 <1>{{domain}}</1>입니다(<3>www.{{domain}}</3> 포함). 로그인하거나 개인 정보를 공유하기 전에 주소창을 확인하세요.",
+    "confirmedEmailsTitle": "확인된 이메일 주소",
+    "notFromUs": "<1>@{{domain}}</1>으로 끝나지 않는 이메일은 저희가 보낸 것이 아닙니다.",
+    "neverAskTitle": "절대 요청하지 않는 것",
+    "neverAskBody": "Theralink는 이메일, 메시지 또는 전화로 비밀번호나 일회용 인증 코드를 요청하지 않습니다. 그런 요청을 받으면 응답하지 말고 <1>{{email}}</1>로 신고해 주세요.",
+    "beforeSharingTitle": "민감한 정보를 공유하기 전에",
+    "beforeSharingBody": "도메인과 발신자 주소를 확인하고, 전달받은 링크 대신 Theralink에 직접 접속하세요. 공식 소셜 계정은 확인되는 대로 여기에 안내됩니다.",
+    "footerDisclaimer": "Theralink는 응급 또는 위기 서비스가 아니며 상시 모니터링되지 않습니다.",
+    "findCrisisSupport": "위기 지원 찾기"
+  },
+  "crisisSupport": {
+    "disclaimer": "Theralink는 응급 또는 위기 서비스가 아니며 상시 모니터링되지 않습니다. 즉각적인 위험에 처해 있을 수 있다면 지금 바로 지역 응급 서비스에 연락하세요.",
+    "ariaLabel": "위기 지원",
+    "chooseCountry": "관련 지원을 확인하려면 국가를 선택하세요",
+    "searchCountries": "국가 검색",
+    "noCountryFound": "국가를 찾을 수 없습니다.",
+    "showingSupportFor": "{{country}}의 지원 정보를 표시하고 있습니다.",
+    "browserSuggests": "브라우저에서 {{country}}(으)로 추정했습니다.",
+    "useCountry": "{{country}} 사용",
+    "immediateDangerTitle": "즉각적인 위험에 처해 있다면",
+    "callNumber": "{{number}}로 전화하기 — {{label}}",
+    "callLine": "{{number}}로 전화하기",
+    "textLine": "{{number}}로 문자 보내기",
+    "chatOnline": "온라인 채팅 ({{hostname}} 열림)",
+    "sourceLine": "출처: {{source}} · 마지막 확인 {{lastVerified}} · 다음 검토 {{nextReview}}",
+    "verifiedElsewhere": "{{country}}의 검증된 상담 전화는 파트너 디렉터리에 안내되어 있습니다.",
+    "contactLocalEmergency": "즉각적인 위험에 처해 있을 수 있다면 지역 응급 번호로 연락하거나, 아래 디렉터리에서 {{country}}의 상담 전화를 확인하세요.",
+    "openDirectory": "{{name}} 열기 (Theralink를 벗어남)"
+  },
+  "crisisSupportLink": {
+    "defaultLabel": "긴급한 도움이 필요하신가요?",
+    "dialogTitle": "긴급 지원"
+  },
+  "supportLink": {
+    "defaultLabel": "Theralink 팀에 문의"
   }
 }

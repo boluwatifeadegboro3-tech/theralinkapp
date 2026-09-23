@@ -1,19 +1,21 @@
 import { useEffect, useState } from 'react'
 import { useParams, useSearchParams, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { supabase } from '@/integrations/supabase/client'
 import { Loader2, CheckCircle2, AlertCircle } from 'lucide-react'
 
 export default function OAuthCallback() {
+  const { t } = useTranslation('common')
   const { provider } = useParams<{ provider: string }>()
   const [searchParams] = useSearchParams()
   const navigate = useNavigate()
   const [status, setStatus] = useState<'working' | 'success' | 'error'>('working')
-  const [message, setMessage] = useState('Completing connection…')
+  const [message, setMessage] = useState(t('oauthCallback.completing'))
 
   useEffect(() => {
     if (provider !== 'google' && provider !== 'zoom') {
       setStatus('error')
-      setMessage('Unknown integration provider.')
+      setMessage(t('oauthCallback.unknownProvider'))
       return
     }
 
@@ -23,12 +25,12 @@ export default function OAuthCallback() {
 
     if (providerError) {
       setStatus('error')
-      setMessage(`Provider error: ${providerError}`)
+      setMessage(t('oauthCallback.providerError', { error: providerError }))
       return
     }
     if (!code || !state) {
       setStatus('error')
-      setMessage('Authorization code or state is missing. Please try again.')
+      setMessage(t('oauthCallback.missingCode'))
       return
     }
 
@@ -41,19 +43,19 @@ export default function OAuthCallback() {
       if (cancelled) return
       if (error || !data?.ok) {
         setStatus('error')
-        setMessage('Could not connect the integration. Please try again or email info@theralinkapp.me.')
+        setMessage(t('oauthCallback.connectFailed'))
         console.error('OAuth callback failed', error, data)
         return
       }
       setStatus('success')
-      setMessage('Connected successfully.')
+      setMessage(t('oauthCallback.connectedDescription'))
       window.setTimeout(() => navigate('/therapist?tab=settings'), 1500)
     })()
 
     return () => {
       cancelled = true
     }
-  }, [provider, searchParams, navigate])
+  }, [provider, searchParams, navigate, t])
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-6">
@@ -62,7 +64,7 @@ export default function OAuthCallback() {
         {status === 'success' && <CheckCircle2 className="mx-auto h-8 w-8 text-emerald-600" />}
         {status === 'error' && <AlertCircle className="mx-auto h-8 w-8 text-destructive" />}
         <h1 className="text-lg font-semibold text-foreground">
-          {status === 'success' ? 'Connected' : status === 'error' ? 'Connection failed' : 'Connecting…'}
+          {status === 'success' ? t('oauthCallback.connected') : status === 'error' ? t('oauthCallback.connectionFailed') : t('oauthCallback.connecting')}
         </h1>
         <p className="text-sm text-muted-foreground">{message}</p>
       </div>

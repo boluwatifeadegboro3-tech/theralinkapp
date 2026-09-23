@@ -55,7 +55,7 @@
     "adaptive": "Adaptieve Pacing",
     "adjustedForYou": "Aangepast op basis van je energieniveau",
     "currentCapacity": "Huidige Capaciteit",
-    "capacity": "Current Capacity"
+    "capacity": "Huidige Capaciteit"
   },
   "names": {
     "managing-anxiety": "Angst Beheersen",
@@ -64,5 +64,344 @@
     "healing-relationships": "Relaties Heling",
     "beating-burnout": "Burn-out Verslaan",
     "stopping-overthinking": "Piekeren Stoppen"
+  },
+  "libraryPage": {
+    "pageTitle": "Bibliotheek · Theralink",
+    "pageDescription": "Leesstof en langere programma's, op elk moment beschikbaar. Geen cursusdruk. Tik op wat nu helpt.",
+    "heading": "Bibliotheek",
+    "backAriaLabel": "Terug",
+    "description": "Een plek om naar terug te keren, geen lesprogramma. Niets hier hoeft afgemaakt te worden. Tik op wat nu helpt.",
+    "programsTitle": "Programma's",
+    "programsDescription": "Langere trajecten rond angst, sombere stemming, emotieregulatie en meer. Lees in elke volgorde. Geen reeks om te verliezen.",
+    "footer": "Je mag vandaag overslaan."
+  },
+  "bookmarkButton": {
+    "removedToast": "Verwijderd uit favorieten",
+    "addedToast": "Toegevoegd aan favorieten",
+    "errorTitle": "Fout",
+    "errorDescription": "Er ging iets mis. Probeer het opnieuw.",
+    "saved": "Opgeslagen",
+    "ariaRemove": "Verwijderen uit favorieten",
+    "ariaAdd": "Toevoegen aan favorieten"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "Zoek een comfortabele houding. Laat je schouders zakken.",
+      "t15": "Begin je ademhaling op te merken. Je hoeft niets te veranderen.",
+      "t30": "Laat bij elke uitademing een beetje meer los.",
+      "t45": "Je doet het geweldig. Wees er gewoon.",
+      "t60": "Halverwege. Merk op hoe je lichaam nu voelt.",
+      "t75": "Laat gedachten voorbijtrekken als wolken.",
+      "t90": "Breng je aandacht terug naar dit moment.",
+      "t105": "Bijna klaar. Je bent erbij gebleven."
+    },
+    "practiceComplete": "Oefening voltooid",
+    "stayedPresent": "Je bleef {{minutes}} minuten aanwezig. Dat vraagt kracht.",
+    "breatheIn": "Adem in...",
+    "hold": "Vasthouden...",
+    "breatheOut": "Adem uit...",
+    "noPressure": "Geen druk. Sluit dit wanneer je wilt."
+  },
+  "lessonCard": {
+    "audioIssueTitle": "Probleem met audioweergave",
+    "srLessonNumber": "Les {{number}}: ",
+    "ttsLessonIntro": "Les {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " Oefening: {{name}}. ",
+    "ttsPurposePrefix": "Doel: {{purpose}}. ",
+    "ariaLoadingAudio": "Audio laden",
+    "ariaPauseAudio": "Audio pauzeren",
+    "ariaPlayAudio": "Audio afspelen voor deze les",
+    "exerciseLabel": "Oefening",
+    "purposeLabel": "Doel: {{purpose}}",
+    "instructionsLabel": "Instructies"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "Ochtend",
+      "midday": "Middag",
+      "evening": "Avond",
+      "anytime": "Altijd"
+    },
+    "audioIssueTitle": "Probleem met audioweergave",
+    "lessonFallbackTitle": "Les {{number}}",
+    "lessonProgress": "Les {{current}} van {{total}}",
+    "goToLesson": "Ga naar les {{number}}",
+    "previous": "Vorige",
+    "next": "Volgende",
+    "takeYourTime": "Neem de tijd voor elke les.",
+    "whyThisHappens": "Waarom dit gebeurt",
+    "whatToDo": "Wat te doen",
+    "suggestedTime": "Voorgestelde tijd: {{time}}",
+    "estimatedDuration": "~5 min",
+    "todaysAction": "Actie van vandaag",
+    "lowEnergyPrefix": "Als vandaag zwaar voelt, telt dit nog steeds mee:",
+    "buildingPattern": "Elke keer dat je dit oefent, bouw je aan een patroon waar je geest op kan vertrouwen.",
+    "enoughForNow": "Dit is voor nu genoeg.",
+    "pause": "Pauzeren",
+    "listen": "Luisteren",
+    "ttsWhyThisHappens": "Waarom dit gebeurt.",
+    "ttsWhatToDo": "Wat te doen.",
+    "ttsLowEnergyPrefix": "Als vandaag zwaar voelt, telt dit nog steeds mee: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "Heeft dit vandaag geholpen?",
+    "subtitle": "Je eerlijke reactie helpt ons je beter te ondersteunen.",
+    "yes": "Ja",
+    "somewhat": "Een beetje",
+    "no": "Nee",
+    "skip": "Voorlopig overslaan"
+  },
+  "moduleView": {
+    "backToTrack": "Terug naar {{trackName}}",
+    "trackLessonProgress": "{{trackName}} · Les {{current}} van {{total}}",
+    "practiceWithGuidance": "Oefen met begeleiding (2 min)",
+    "completed": "Voltooid",
+    "markAsComplete": "Markeren als voltooid"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "Waar dit traject bij helpt",
+      "midpoint": "Halverwege. onthoud waarom je begon",
+      "completion": "Het is je gelukt. dit is waar je aan werkte"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "Toen dit eerder moeilijk was, hielp dit"
+  },
+  "timeAnchorBadge": {
+    "morning": "Ochtendanker",
+    "midday": "Middagreset",
+    "evening": "Avondafsluiting",
+    "anytime": "Altijd"
+  },
+  "trackCompletionScreen": {
+    "title": "Je hebt dit traject voltooid",
+    "showingUpCounts": "Er zijn telt. Je hebt het werk gedaan.",
+    "whatNext": "Wat nu?",
+    "repeatLater": "Herhaal dit traject later",
+    "repeatLaterDesc": "Kom terug wanneer je het nodig hebt",
+    "startNext": "Start: {{trackName}}",
+    "recommendedNextStep": "Aanbevolen volgende stap",
+    "joinCircle": "Deelnemen aan {{circleName}}",
+    "circleLabel": "Cirkel {{label}}",
+    "circleTime": "{{day}} om {{time}}",
+    "spotsAvailable_one": "{{count}} plek beschikbaar",
+    "spotsAvailable_other": "{{count}} plekken beschikbaar",
+    "joinWaitlist": "Aanmelden voor wachtlijst",
+    "joinRelatedCircle": "Sluit je aan bij een gerelateerde peer-cirkel",
+    "connectWithOthers": "Verbind met anderen (optioneel)",
+    "returnToDashboard": "Terug naar dashboard",
+    "days": {
+      "sunday": "Zondag",
+      "monday": "Maandag",
+      "tuesday": "Dinsdag",
+      "wednesday": "Woensdag",
+      "thursday": "Donderdag",
+      "friday": "Vrijdag",
+      "saturday": "Zaterdag"
+    }
+  },
+  "trackFinder": {
+    "heading": "Vertel ons wat je op dit moment doormaakt",
+    "placeholder": "Bijvoorbeeld: ik word steeds wakker met angst voor mijn werk",
+    "emptyText": "Nog niets gevonden dat bij die woorden past. Probeer het gevoel te benoemen, zoals angstig, rouwend of opgebrand.",
+    "openLabel": "Open dit traject"
+  },
+  "trackIntro": {
+    "helpsWith": "Waar dit traject bij helpt",
+    "forLabel": "Voor:",
+    "disclaimer": "Dit is zelfhulpinhoud, geen therapie of medische zorg. Het stelt geen diagnoses en behandelt geen aandoeningen. Zoek professionele hulp bij een gekwalificeerde zorgverlener als je die nodig hebt.",
+    "defaultOutcome": "Dit traject helpt je begrijpen wat er gebeurt en kleine stappen te zetten om beter om te gaan met het dagelijks leven.",
+    "whoItsFor": {
+      "anxiety": "Iedereen die vaak last heeft van piekeren of angstige gedachten",
+      "depression": "Iedereen die een sombere stemming ervaart of zich onthecht voelt",
+      "stress": "Iedereen die zich overweldigd of uitgeput voelt",
+      "transition": "Iedereen die grote levensveranderingen of onzekerheid doormaakt",
+      "relationships": "Iedereen die werkt aan gezondere verbindingen met anderen",
+      "grief": "Iedereen die verlies of een ingrijpend afscheid verwerkt",
+      "selfWorth": "Iedereen die werkt aan de relatie met zichzelf",
+      "sleep": "Iedereen die worstelt met rust of slaappatronen",
+      "addiction": "Iedereen die werkt aan het herwinnen van controle over verslavende of dwangmatige patronen",
+      "default": "Iedereen die op zoek is naar zachte, praktische ondersteuning"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{completed}} van {{total}} modules"
+  },
+  "trackToolsSection": {
+    "title": "Traject-tools",
+    "availableCount": "({{count}} beschikbaar)",
+    "backToTools": "← Terug naar tools",
+    "intro": "Gespecialiseerde tools ter ondersteuning van jouw traject door deze track.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "Blootstellingsladder",
+          "description": "Confronteer angsten stap voor stap met bijgehouden voortgang"
+        },
+        "thoughtChallenger": {
+          "name": "Gedachtenchallenger",
+          "description": "Onderzoek en herkader angstige gedachten met CGT"
+        },
+        "worryTime": {
+          "name": "Piekertijd-planner",
+          "description": "Beperk piekeren tot een vast tijdvak, zodat het niet je hele dag overneemt"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "Burn-outdiagnose",
+          "description": "Meet je burn-out op 3 klinische dimensies"
+        },
+        "energyAudit": {
+          "name": "Energie-audit",
+          "description": "Breng in kaart wat je energie elke dag opmaakt en herstelt"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "Logboek Gedragsactivatie",
+          "description": "Plan activiteiten in die plezier en voldoening brengen"
+        },
+        "thoughtChallenger": {
+          "name": "Gedachtenchallenger",
+          "description": "Daag negatieve automatische gedachten uit met bewijs"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "Piekerboom",
+          "description": "Bepaal of een zorg iets is waar je actie op kunt ondernemen, of iets om los te laten"
+        },
+        "ruminationTimer": {
+          "name": "Piekertimer",
+          "description": "Beperk piekeren tot een venster van 10 minuten en richt jezelf dan om"
+        },
+        "thoughtChallenger": {
+          "name": "Gedachtenchallenger",
+          "description": "Doorbreek de lus door het bewijs voor je gedachten te onderzoeken"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "Gedachtenchallenger",
+          "description": "Herkader catastrofale of onbehulpzame, door stress gedreven gedachten"
+        },
+        "worryTime": {
+          "name": "Piekertijd-planner",
+          "description": "Beperk stress-gedachten tot een vastgesteld tijdvak"
+        },
+        "energyAudit": {
+          "name": "Energie-audit",
+          "description": "Identificeer wat je energie opmaakt en herstel de balans"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "Communicatiesjablonen",
+          "description": "Kant-en-klare scripts voor moeilijke gesprekken"
+        },
+        "boundaryBuilder": {
+          "name": "Grenzenbouwer",
+          "description": "Bepaal, oefen en volg je persoonlijke grenzen"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "Vertaler Innerlijke Criticus",
+          "description": "Vertaal harde zelfkritiek naar zelfcompassievolle taal"
+        },
+        "thoughtChallenger": {
+          "name": "Gedachtenchallenger",
+          "description": "Daag de overtuigingen uit die je innerlijke criticus tegen je gebruikt"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "TIPP-vaardigheid",
+          "description": "Fysiologische DBT-techniek. vermindert overweldigende emoties snel"
+        },
+        "thoughtChallenger": {
+          "name": "Gedachtenchallenger",
+          "description": "Onderzoek gedachten die emotionele ontregeling aanjagen"
+        },
+        "ruminationTimer": {
+          "name": "Piekertimer",
+          "description": "Beperk terugkerende, malende gedachten tot een afgebakend tijdvak"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "Sociaal Zelfvertrouwen Tracker",
+          "description": "Stel kleine sociale uitdagingen in en volg ze om zelfvertrouwen op te bouwen"
+        },
+        "innerCriticTranslator": {
+          "name": "Vertaler Innerlijke Criticus",
+          "description": "Pak de zelfkritische stem aan die sociale situaties moeilijker maakt"
+        },
+        "communicationTemplates": {
+          "name": "Communicatiesjablonen",
+          "description": "Scripts om gesprekken te starten en gaande te houden"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "Focusblok-planner",
+          "description": "Pomodoro-achtige blokken met een afleidingslog om diep werk te beschermen"
+        },
+        "ruminationTimer": {
+          "name": "Piekertimer",
+          "description": "Voorkom dat gedachtelussen je concentratie ontsporen"
+        },
+        "worryTime": {
+          "name": "Piekertijd-planner",
+          "description": "Parkeer opdringerige zorgen zodat ze je focus niet onderbreken"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "Werkblad Veranderbereidheid",
+          "description": "Identificeer je veranderfase en wat je nodig hebt om vooruit te komen"
+        },
+        "worryTree": {
+          "name": "Piekerboom",
+          "description": "Scheid uitvoerbare onzekerheid van dingen buiten jouw controle"
+        },
+        "thoughtChallenger": {
+          "name": "Gedachtenchallenger",
+          "description": "Daag catastrofaal denken over de betekenis van de verandering uit"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "Urge Surfing-timer",
+          "description": "Begeleide techniek van 15 minuten om hunkeringen uit te zitten zonder ernaar te handelen"
+        },
+        "behavioralActivation": {
+          "name": "Logboek Gedragsactivatie",
+          "description": "Vervang door drang gedreven gedrag door positieve activiteiten"
+        },
+        "thoughtChallenger": {
+          "name": "Gedachtenchallenger",
+          "description": "Daag de rationaliserende gedachten uit die aan een terugval voorafgaan"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "Gestructureerde zelfhulpprogramma's met door experts ontworpen modules.",
+    "riskFlagNotice": "Toegang tot trajecten is tijdelijk beperkt. Bezoek de pagina Hulp krijgen.",
+    "saveProgressError": "Je voortgang kon niet worden opgeslagen. Probeer het opnieuw.",
+    "saveFeedbackError": "Je feedback kon niet worden opgeslagen, maar je voortgang is nog steeds geregistreerd.",
+    "premiumGate": {
+      "title": "Begeleide trajecten zijn een Premium-functie",
+      "description": "Ontgrendel alle begeleide zelfhulptrajecten met gestructureerde modules om blijvende vaardigheden op te bouwen.",
+      "features": [
+        "6+ gestructureerde leertrajecten",
+        "Door experts ontworpen modules",
+        "Voortgangsregistratie & mijlpalen",
+        "Gepersonaliseerd tempo"
+      ]
+    }
   }
 }

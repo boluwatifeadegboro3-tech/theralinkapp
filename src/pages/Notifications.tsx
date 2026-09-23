@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import {
@@ -35,9 +36,10 @@ function bucketFor(d: Date): 'today' | 'week' | 'earlier' {
 }
 
 export default function Notifications() {
+  const { t } = useTranslation('common');
   usePageMeta({
-    title: 'Notifications · Theralink',
-    description: 'Everything that needs your attention, in one place.',
+    title: t('notificationsPage.pageTitle'),
+    description: t('notificationsPage.pageDescription'),
   });
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
@@ -91,11 +93,11 @@ export default function Notifications() {
           <button
             type="button"
             onClick={() => goBack()}
-            aria-label="Back"
+            aria-label={t('notificationsPage.back')}
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back
+            {t('notificationsPage.back')}
           </button>
           {anyUnread && (
             <button
@@ -103,30 +105,30 @@ export default function Notifications() {
               onClick={() => markAllRead()}
               className="text-xs text-primary underline underline-offset-2 hover:text-primary/80"
             >
-              Mark all as read
+              {t('notificationsPage.markAllRead')}
             </button>
           )}
         </div>
       </header>
 
       <main className="max-w-2xl mx-auto md:mx-0 md:pl-12 px-5 pt-6">
-        <h1 className="font-display text-3xl text-foreground mb-1">Notifications</h1>
+        <h1 className="font-display text-3xl text-foreground mb-1">{t('notificationsPage.heading')}</h1>
         <p className="text-sm text-muted-foreground mb-6">
-          Only real events. We never message you about absence.
+          {t('notificationsPage.subheading')}
         </p>
 
         {isLoading && (
-          <p className="text-sm text-muted-foreground">Catching you up…</p>
+          <p className="text-sm text-muted-foreground">{t('notificationsPage.catchingUp')}</p>
         )}
 
         {!isLoading && !hasAny && (
           <div className="text-center py-20">
             <Bell className="h-8 w-8 text-muted-foreground/40 mx-auto mb-4" />
             <p className="font-display italic text-xl text-muted-foreground">
-              You&apos;re all caught up.
+              {t('notificationsPage.allCaughtUp')}
             </p>
             <p className="text-sm text-muted-foreground/80 mt-2">
-              We&apos;ll let you know the moment something needs you.
+              {t('notificationsPage.willLetYouKnow')}
             </p>
           </div>
         )}
@@ -134,7 +136,7 @@ export default function Notifications() {
         {(['today', 'week', 'earlier'] as const).map((bucket) => {
           const list = grouped[bucket];
           if (list.length === 0) return null;
-          const label = bucket === 'today' ? 'Today' : bucket === 'week' ? 'This week' : 'Earlier';
+          const label = bucket === 'today' ? t('notificationsPage.today') : bucket === 'week' ? t('notificationsPage.thisWeek') : t('notificationsPage.earlier');
           return (
             <section key={bucket} className="mb-6">
               <p className="eyebrow mb-2.5">{label}</p>
@@ -194,7 +196,7 @@ export default function Notifications() {
                           <button
                             type="button"
                             onClick={() => dismiss(n.id)}
-                            aria-label="Dismiss"
+                            aria-label={t('notificationsPage.dismiss')}
                             className="absolute top-2.5 right-2.5 p-1.5 rounded-md text-muted-foreground/60 hover:text-foreground hover:bg-foreground/5 transition-colors"
                           >
                             <X className="h-3.5 w-3.5" />
@@ -211,7 +213,7 @@ export default function Notifications() {
 
         <div className="mt-10 text-center">
           <Link to={settingsHref} className="text-xs text-muted-foreground underline underline-offset-2">
-            Notification settings
+            {t('notificationsPage.notificationSettings')}
           </Link>
         </div>
       </main>

@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Конфіденційність",
+    "terms": "Умови",
+    "contact": "Контакти",
+    "getHelp": "Отримати допомогу"
+  },
+  "backToHome": "Повернутися на головну",
+  "secondaryContent": "Додатковий контент",
+  "featureExplainer": {
+    "whatIsX": "Що таке {{title}}?",
+    "whatItIs": "Що це",
+    "whatItDoes": "Що це робить",
+    "whenToUseIt": "Коли це використовувати"
+  },
+  "nextStep": {
+    "eyebrow": "Наступний крок",
+    "defaultPrompt": "Що б ви хотіли зробити далі?",
+    "checkIn": "Відзначитися",
+    "journal": "Написати про це",
+    "skill": "Спробувати навичку",
+    "circle": "Дослідити Коло",
+    "dashboard": "Назад на головну"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Для чого це"
+  }
+}

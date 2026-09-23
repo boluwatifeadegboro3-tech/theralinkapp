@@ -63,5 +63,344 @@
     "healing-relationships": "شفاء العلاقات",
     "beating-burnout": "التغلب على الإرهاق",
     "stopping-overthinking": "التوقف عن التفكير الزائد"
+  },
+  "libraryPage": {
+    "pageTitle": "المكتبة · ثيرالينك",
+    "pageDescription": "قراءات وبرامج أطول عند الطلب. بلا ضغط دورات تدريبية. اضغط على ما يساعدك الآن.",
+    "heading": "المكتبة",
+    "backAriaLabel": "رجوع",
+    "description": "مكان تعود إليه، لا منهج دراسي. لا شيء هنا يجب إتمامه. اضغط على ما يساعدك الآن.",
+    "programsTitle": "البرامج",
+    "programsDescription": "مسارات أطول عبر القلق والمزاج المنخفض والتنظيم العاطفي والمزيد. اقرأ بأي ترتيب. لا سلسلة متتابعة لتخسرها.",
+    "footer": "يُسمح لك أن تتخطى اليوم."
+  },
+  "bookmarkButton": {
+    "removedToast": "أُزيل من المفضلة",
+    "addedToast": "أُضيف إلى المفضلة",
+    "errorTitle": "خطأ",
+    "errorDescription": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "saved": "تم الحفظ",
+    "ariaRemove": "إزالة من المفضلة",
+    "ariaAdd": "إضافة إلى المفضلة"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "اتخذ وضعية مريحة. دع كتفيك يرتخيان.",
+      "t15": "ابدأ بملاحظة تنفسك. لا حاجة لتغييره.",
+      "t30": "مع كل زفير، دع نفسك تسترخي أكثر قليلاً.",
+      "t45": "أنت تبلي بلاءً حسناً. فقط كن هنا.",
+      "t60": "منتصف الطريق. لاحظ كيف يشعر جسدك الآن.",
+      "t75": "دع أي أفكار تمر كما تمر الغيوم.",
+      "t90": "أعد انتباهك إلى هذه اللحظة.",
+      "t105": "أوشكت على الانتهاء. بقيت معها."
+    },
+    "practiceComplete": "اكتمل التمرين",
+    "stayedPresent": "بقيت حاضراً لمدة {{minutes}} دقائق. هذا يتطلب قوة.",
+    "breatheIn": "شهيق...",
+    "hold": "احبس...",
+    "breatheOut": "زفير...",
+    "noPressure": "بلا ضغط. أغلق في أي وقت."
+  },
+  "lessonCard": {
+    "audioIssueTitle": "مشكلة في تشغيل الصوت",
+    "srLessonNumber": "الدرس {{number}}: ",
+    "ttsLessonIntro": "الدرس {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " تمرين: {{name}}. ",
+    "ttsPurposePrefix": "الهدف: {{purpose}}. ",
+    "ariaLoadingAudio": "جارٍ تحميل الصوت",
+    "ariaPauseAudio": "إيقاف الصوت مؤقتاً",
+    "ariaPlayAudio": "تشغيل صوت هذا الدرس",
+    "exerciseLabel": "تمرين",
+    "purposeLabel": "الهدف: {{purpose}}",
+    "instructionsLabel": "التعليمات"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "الصباح",
+      "midday": "منتصف النهار",
+      "evening": "المساء",
+      "anytime": "أي وقت"
+    },
+    "audioIssueTitle": "مشكلة في تشغيل الصوت",
+    "lessonFallbackTitle": "الدرس {{number}}",
+    "lessonProgress": "الدرس {{current}} من {{total}}",
+    "goToLesson": "الانتقال إلى الدرس {{number}}",
+    "previous": "السابق",
+    "next": "التالي",
+    "takeYourTime": "خذ وقتك مع كل درس.",
+    "whyThisHappens": "لماذا يحدث هذا",
+    "whatToDo": "ماذا تفعل",
+    "suggestedTime": "الوقت المقترح: {{time}}",
+    "estimatedDuration": "~5 دقائق",
+    "todaysAction": "خطوة اليوم",
+    "lowEnergyPrefix": "إذا كان اليوم يبدو ثقيلاً، هذا لا يزال يُحتسب:",
+    "buildingPattern": "في كل مرة تمارس فيها هذا، أنت تبني نمطاً يمكن لعقلك الاعتماد عليه.",
+    "enoughForNow": "هذا يكفي الآن.",
+    "pause": "إيقاف مؤقت",
+    "listen": "استمع",
+    "ttsWhyThisHappens": "لماذا يحدث هذا.",
+    "ttsWhatToDo": "ماذا تفعل.",
+    "ttsLowEnergyPrefix": "إذا كان اليوم يبدو ثقيلاً، هذا لا يزال يُحتسب: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "هل ساعدك هذا اليوم؟",
+    "subtitle": "إجابتك الصادقة تساعدنا على دعمك بشكل أفضل.",
+    "yes": "نعم",
+    "somewhat": "إلى حد ما",
+    "no": "لا",
+    "skip": "تخطي الآن"
+  },
+  "moduleView": {
+    "backToTrack": "العودة إلى {{trackName}}",
+    "trackLessonProgress": "{{trackName}} · الدرس {{current}} من {{total}}",
+    "practiceWithGuidance": "تدرّب بإرشاد (دقيقتان)",
+    "completed": "مكتمل",
+    "markAsComplete": "تحديد كمكتمل"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "ما يساعد فيه هذا المسار",
+      "midpoint": "منتصف الطريق. تذكّر لماذا بدأت",
+      "completion": "لقد فعلتها. إليك ما عملت من أجله"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "عندما كان هذا صعباً من قبل، ساعد هذا"
+  },
+  "timeAnchorBadge": {
+    "morning": "مرساة الصباح",
+    "midday": "إعادة ضبط منتصف النهار",
+    "evening": "تهدئة المساء",
+    "anytime": "أي وقت"
+  },
+  "trackCompletionScreen": {
+    "title": "لقد أتممت هذا المسار",
+    "showingUpCounts": "حضورك يُحتسب. لقد قمت بالعمل.",
+    "whatNext": "ما التالي؟",
+    "repeatLater": "أعد هذا المسار لاحقاً",
+    "repeatLaterDesc": "عد إليه عندما تحتاجه",
+    "startNext": "ابدأ: {{trackName}}",
+    "recommendedNextStep": "الخطوة التالية الموصى بها",
+    "joinCircle": "انضم إلى {{circleName}}",
+    "circleLabel": "دائرة {{label}}",
+    "circleTime": "{{day}} الساعة {{time}}",
+    "spotsAvailable_one": "مكان واحد متاح",
+    "spotsAvailable_other": "{{count}} أماكن متاحة",
+    "joinWaitlist": "انضم إلى قائمة الانتظار",
+    "joinRelatedCircle": "انضم إلى دائرة أقران ذات صلة",
+    "connectWithOthers": "تواصل مع آخرين (اختياري)",
+    "returnToDashboard": "العودة إلى لوحة التحكم",
+    "days": {
+      "sunday": "الأحد",
+      "monday": "الإثنين",
+      "tuesday": "الثلاثاء",
+      "wednesday": "الأربعاء",
+      "thursday": "الخميس",
+      "friday": "الجمعة",
+      "saturday": "السبت"
+    }
+  },
+  "trackFinder": {
+    "heading": "أخبرنا بما تمر به الآن",
+    "placeholder": "على سبيل المثال: أستيقظ باستمرار وأنا أخشى العمل",
+    "emptyText": "لم يتطابق أي شيء مع هذه الكلمات بعد. جرّب تسمية الشعور، مثل قلق أو حزن أو إرهاق.",
+    "openLabel": "افتح هذا المسار"
+  },
+  "trackIntro": {
+    "helpsWith": "ما يساعد فيه هذا المسار",
+    "forLabel": "لـ:",
+    "disclaimer": "هذا محتوى للمساعدة الذاتية، وليس علاجاً أو رعاية طبية. لا يُشخّص أو يعالج الحالات. إذا كنت بحاجة إلى دعم مهني، يرجى طلب المساعدة من مزود رعاية مؤهل.",
+    "defaultOutcome": "يساعدك هذا المسار على فهم ما يحدث واتخاذ خطوات صغيرة للتأقلم بشكل أفضل في حياتك اليومية.",
+    "whoItsFor": {
+      "anxiety": "لأي شخص يعاني من قلق أو أفكار متكررة مقلقة",
+      "depression": "لأي شخص يمر بمزاج منخفض أو يشعر بالانفصال",
+      "stress": "لأي شخص يشعر بالإرهاق أو الانهاك",
+      "transition": "لأي شخص يمر بتغيرات كبيرة في الحياة أو حالة عدم يقين",
+      "relationships": "لأي شخص يعمل على علاقات أكثر صحة مع الآخرين",
+      "grief": "لأي شخص يعالج فقداناً أو نهايات مهمة",
+      "selfWorth": "لأي شخص يعمل على علاقته بنفسه",
+      "sleep": "لأي شخص يواجه صعوبة في الراحة أو أنماط النوم",
+      "addiction": "لأي شخص يعمل على استعادة السيطرة على أنماط إدمانية أو قهرية",
+      "default": "لأي شخص يبحث عن دعم لطيف وعملي"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{completed}} من {{total}} وحدات"
+  },
+  "trackToolsSection": {
+    "title": "أدوات المسار",
+    "availableCount": "({{count}} متاحة)",
+    "backToTools": "← العودة إلى الأدوات",
+    "intro": "أدوات متخصصة لدعم رحلتك عبر هذا المسار.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "سلّم التعرّض",
+          "description": "واجه مخاوفك تدريجياً خطوة بخطوة مع تتبع التقدم"
+        },
+        "thoughtChallenger": {
+          "name": "تحدّي الأفكار",
+          "description": "افحص أفكارك القلقة وأعد صياغتها باستخدام العلاج المعرفي السلوكي"
+        },
+        "worryTime": {
+          "name": "مُجدول وقت القلق",
+          "description": "احصر القلق في نافذة زمنية محددة حتى لا يستحوذ على يومك"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "تشخيص الإرهاق",
+          "description": "قِس مستوى إرهاقك عبر 3 أبعاد سريرية"
+        },
+        "energyAudit": {
+          "name": "تدقيق الطاقة",
+          "description": "حدد ما يستنزف طاقتك وما يجددها كل يوم"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "سجل التنشيط السلوكي",
+          "description": "جدوِل أنشطة تجلب لك المتعة والإتقان"
+        },
+        "thoughtChallenger": {
+          "name": "تحدّي الأفكار",
+          "description": "تحدَّ الأفكار السلبية التلقائية بالأدلة"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "شجرة القلق",
+          "description": "قرر ما إذا كان القلق قابلاً للتصرف أم يجب تركه"
+        },
+        "ruminationTimer": {
+          "name": "مؤقت الاجترار الفكري",
+          "description": "احصر الاجترار الفكري في نافذة مدتها 10 دقائق، ثم أعد التوجيه"
+        },
+        "thoughtChallenger": {
+          "name": "تحدّي الأفكار",
+          "description": "اكسر الحلقة بفحص الأدلة الداعمة لأفكارك"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "تحدّي الأفكار",
+          "description": "أعد صياغة الأفكار الكارثية أو غير المفيدة الناتجة عن التوتر"
+        },
+        "worryTime": {
+          "name": "مُجدول وقت القلق",
+          "description": "احصر تفكير التوتر في نافذة زمنية مخصصة"
+        },
+        "energyAudit": {
+          "name": "تدقيق الطاقة",
+          "description": "حدد ما يستنزف طاقتك وأعد التوازن"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "قوالب التواصل",
+          "description": "نصوص جاهزة للمحادثات الصعبة"
+        },
+        "boundaryBuilder": {
+          "name": "باني الحدود",
+          "description": "حدّد حدودك الشخصية ومارسها وتتبعها"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "مترجم الناقد الداخلي",
+          "description": "ترجم النقد الذاتي القاسي إلى لغة تعاطف مع الذات"
+        },
+        "thoughtChallenger": {
+          "name": "تحدّي الأفكار",
+          "description": "تحدَّ المعتقدات التي يستخدمها ناقدك الداخلي ضدك"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "مهارة TIPP",
+          "description": "تقنية فيزيولوجية من العلاج السلوكي الجدلي. تقلل المشاعر الطاغية بسرعة"
+        },
+        "thoughtChallenger": {
+          "name": "تحدّي الأفكار",
+          "description": "افحص الأفكار التي تقود إلى اضطراب التنظيم العاطفي"
+        },
+        "ruminationTimer": {
+          "name": "مؤقت الاجترار الفكري",
+          "description": "احصر الأفكار العاطفية المتكررة في نافذة زمنية محددة"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "متتبع الثقة الاجتماعية",
+          "description": "حدد وتتبع تحديات تعرّض اجتماعي صغيرة لبناء الثقة"
+        },
+        "innerCriticTranslator": {
+          "name": "مترجم الناقد الداخلي",
+          "description": "تعامل مع الصوت الناقد للذات الذي يجعل المواقف الاجتماعية أصعب"
+        },
+        "communicationTemplates": {
+          "name": "قوالب التواصل",
+          "description": "نصوص لبدء المحادثات والحفاظ عليها"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "مُجدول كتل التركيز",
+          "description": "كتل على طراز بومودورو مع سجل تشتيت لحماية العمل العميق"
+        },
+        "ruminationTimer": {
+          "name": "مؤقت الاجترار الفكري",
+          "description": "امنع الحلقات الذهنية من تعطيل تركيزك"
+        },
+        "worryTime": {
+          "name": "مُجدول وقت القلق",
+          "description": "احتفظ بالمخاوف المتطفلة جانباً حتى لا تقاطع تركيزك"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "ورقة عمل الاستعداد للتغيير",
+          "description": "حدد مرحلتك في التغيير وما تحتاجه للمضي قدماً"
+        },
+        "worryTree": {
+          "name": "شجرة القلق",
+          "description": "افصل عدم اليقين القابل للتصرف عن الأمور الخارجة عن سيطرتك"
+        },
+        "thoughtChallenger": {
+          "name": "تحدّي الأفكار",
+          "description": "تحدَّ التفكير الكارثي حول معنى هذا التغيير"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "مؤقت ركوب الرغبة",
+          "description": "تقنية موجّهة لمدة 15 دقيقة لتجاوز الرغبات دون الاستسلام لها"
+        },
+        "behavioralActivation": {
+          "name": "سجل التنشيط السلوكي",
+          "description": "استبدل السلوك المدفوع بالرغبة بأنشطة إيجابية"
+        },
+        "thoughtChallenger": {
+          "name": "تحدّي الأفكار",
+          "description": "تحدَّ الأفكار المُبرِّرة التي تسبق الانتكاسة"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "برامج منظمة للمساعدة الذاتية بوحدات صممها خبراء.",
+    "riskFlagNotice": "الوصول إلى المسارات مقيّد مؤقتاً. يرجى زيارة صفحة طلب المساعدة.",
+    "saveProgressError": "تعذّر حفظ تقدمك. يرجى المحاولة مرة أخرى.",
+    "saveFeedbackError": "تعذّر حفظ ملاحظاتك، لكن تقدمك لا يزال مسجلاً.",
+    "premiumGate": {
+      "title": "المسارات الموجهة ميزة حصرية لبريميوم",
+      "description": "افتح جميع مسارات المساعدة الذاتية الموجهة بوحدات منظمة تساعدك على بناء مهارات دائمة.",
+      "features": [
+        "6+ مسارات تعلم منظمة",
+        "وحدات صممها خبراء",
+        "تتبع التقدم والإنجازات",
+        "وتيرة شخصية"
+      ]
+    }
   }
 }

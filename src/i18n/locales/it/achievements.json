@@ -10,7 +10,8 @@
     "congratulations": "Congratulazioni!",
     "youEarned": "Hai guadagnato il",
     "badge": "distintivo",
-    "continue": "Continua"
+    "continue": "Continua",
+    "awesome": "Fantastico!"
   },
   "categories": {
     "checkins": "Check-in",
@@ -45,5 +46,11 @@
     "first_circle": "Unisciti al tuo primo gruppo di pari",
     "skill_master": "Pratica 10 abilità diverse",
     "first_skill": "Pratica la tua prima abilità"
+  },
+  "list": {
+    "loading": "Caricamento traguardi...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Nessun traguardo sbloccato ancora.",
+    "keepGoing": "Continua così per guadagnare il tuo primo badge!"
   }
 }

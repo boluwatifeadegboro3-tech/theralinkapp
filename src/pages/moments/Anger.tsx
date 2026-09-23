@@ -1,27 +1,30 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 type Mode = 'menu' | 'move' | 'write' | 'underneath';
 
-const MOVE_PROMPTS = [
-  'fists tight. squeeze',
-  'release. exhale hard',
-  'shake your hands out',
-  'press feet into the floor',
-  'one big breath',
-];
-
 export default function Anger() {
   usePageMeta({ title: 'Anger is information. Theralink', description: '' });
+  const { t } = useTranslation('moments');
   const navigate = useNavigate();
   const [mode, setMode] = useState<Mode>('menu');
   const [seconds, setSeconds] = useState(90);
   const [vent, setVent] = useState('');
   const tickRef = useRef<number | null>(null);
   const [moveDone, setMoveDone] = useState(false);
+
+  const MOVE_PROMPTS = [
+    t('anger.movePrompt1'), t('anger.movePrompt2'), t('anger.movePrompt3'),
+    t('anger.movePrompt4'), t('anger.movePrompt5'),
+  ];
+  const UNDERNEATH_WORDS = [
+    t('anger.underneathWord1'), t('anger.underneathWord2'), t('anger.underneathWord3'),
+    t('anger.underneathWord4'), t('anger.underneathWord5'), t('anger.underneathWord6'),
+  ];
 
   useEffect(() => {
     if (mode !== 'move') return;
@@ -68,16 +71,16 @@ export default function Anger() {
               className="text-[28px] font-medium leading-tight"
               style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
             >
-              Anger is <strong className="font-semibold">information</strong>. Let's move it.
+              {t('anger.menuHeadingPlain')} <strong className="font-semibold">{t('anger.menuHeadingStrong')}</strong>{t('anger.menuHeadingTail')}
             </h1>
             <p className="text-[13px] mt-2" style={{ color: 'rgba(247,244,239,0.85)' }}>
-              you don't have to be calm. you have to be safe.
+              {t('anger.menuSubtitle')}
             </p>
             <p
               className="text-[15px] mt-4 italic"
               style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(247,244,239,0.95)' }}
             >
-              Something crossed a line. Your body is telling you it mattered.
+              {t('anger.menuQuote')}
             </p>
           </div>
 
@@ -96,10 +99,10 @@ export default function Anger() {
                 className="text-[18px] font-medium mb-1"
                 style={{ fontFamily: "'Cormorant Garamond', serif", color: '#a85a3e' }}
               >
-                Move it through your body
+                {t('anger.moveTitle')}
               </p>
               <p className="text-[12px]" style={{ color: '#6b3a2a' }}>
-                90 seconds. fists, breath, motion.
+                {t('anger.moveBody')}
               </p>
             </button>
 
@@ -113,10 +116,10 @@ export default function Anger() {
               }}
             >
               <p className="text-[15px] font-medium mb-1" style={{ color: 'hsl(var(--cream))' }}>
-                Write what you can't say
+                {t('anger.writeTitle')}
               </p>
               <p className="text-[12px]" style={{ color: 'rgba(247,244,239,0.7)' }}>
-                private. nobody sees this.
+                {t('anger.writeBody')}
               </p>
             </button>
 
@@ -130,10 +133,10 @@ export default function Anger() {
               }}
             >
               <p className="text-[15px] font-medium mb-1" style={{ color: 'hsl(var(--cream))' }}>
-                What's underneath?
+                {t('anger.underneathTitle')}
               </p>
               <p className="text-[12px]" style={{ color: 'rgba(247,244,239,0.7)' }}>
-                after the heat. hurt, fear, helplessness.
+                {t('anger.underneathBody')}
               </p>
             </button>
           </div>
@@ -149,7 +152,7 @@ export default function Anger() {
                 color: 'hsl(var(--cream))',
               }}
             >
-              Talk to Thera
+              {t('anger.talkToThera')}
             </button>
             <button
               type="button"
@@ -161,7 +164,7 @@ export default function Anger() {
                 color: 'hsl(var(--cream))',
               }}
             >
-              I just need space
+              {t('anger.needSpace')}
             </button>
           </div>
         </div>
@@ -173,7 +176,7 @@ export default function Anger() {
             className="text-[18px] italic mb-6"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
           >
-            {moveDone ? 'rest. breathe.' : MOVE_PROMPTS[Math.floor((90 - seconds) / 18) % MOVE_PROMPTS.length]}
+            {moveDone ? t('anger.restBreathe') : MOVE_PROMPTS[Math.floor((90 - seconds) / 18) % MOVE_PROMPTS.length]}
           </p>
           <div
             className="text-[64px] font-medium mb-6"
@@ -192,7 +195,7 @@ export default function Anger() {
                 color: 'hsl(var(--cream))',
               }}
             >
-              Stop
+              {t('anger.stop')}
             </button>
           ) : (
             <MomentReflection
@@ -210,12 +213,12 @@ export default function Anger() {
       {mode === 'write' && (
         <div className="relative z-10 mt-3">
           <p className="text-[12px] mb-3" style={{ color: 'rgba(247,244,239,0.75)' }}>
-            this never leaves your device. nothing is saved.
+            {t('anger.writeDisclaimer')}
           </p>
           <textarea
             value={vent}
             onChange={(e) => setVent(e.target.value)}
-            placeholder="say it all. nobody is here."
+            placeholder={t('anger.writePlaceholder')}
             rows={10}
             className="w-full rounded-2xl p-4 outline-none resize-none"
             style={{
@@ -234,7 +237,7 @@ export default function Anger() {
               className="text-[12px] underline-offset-4 hover:underline"
               style={{ color: 'hsl(var(--cream))' }}
             >
-              clear and close
+              {t('anger.clearAndClose')}
             </button>
             <button
               type="button"
@@ -242,7 +245,7 @@ export default function Anger() {
               className="text-[12px]"
               style={{ color: 'rgba(247,244,239,0.85)' }}
             >
-              what's underneath? →
+              {t('anger.whatsUnderneathArrow')}
             </button>
           </div>
         </div>
@@ -254,10 +257,10 @@ export default function Anger() {
             className="text-[20px] italic mb-3"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
           >
-            Under the heat. what else is there?
+            {t('anger.underneathHeading')}
           </p>
           <div className="space-y-2">
-            {['hurt', 'fear', 'helplessness', 'grief', 'shame', 'unmet need'].map((w) => (
+            {UNDERNEATH_WORDS.map((w) => (
               <div
                 key={w}
                 className="px-4 py-3 rounded-2xl"
@@ -277,7 +280,7 @@ export default function Anger() {
             className="text-[12px] mt-4 italic text-center"
             style={{ color: 'rgba(247,244,239,0.7)', fontFamily: "'Cormorant Garamond', serif" }}
           >
-            naming is enough. no answer required.
+            {t('anger.namingEnough')}
           </p>
           <MomentReflection
             momentId="anger"

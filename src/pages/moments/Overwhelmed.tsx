@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Plus, ArrowLeft, Loader2 } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -15,6 +16,7 @@ const BREATH_SECONDS = 40;
 
 export default function Overwhelmed() {
   usePageMeta({ title: 'Put some things down. Theralink', description: '' });
+  const { t } = useTranslation('moments');
   const navigate = useNavigate();
   const { user } = useAuth();
   const [searchParams] = useSearchParams();
@@ -101,10 +103,6 @@ export default function Overwhelmed() {
     setStep('plan');
   };
 
-  const heading = 'Put some';
-  const gold = 'things';
-  const tail = 'down here';
-
   return (
     <MomentChrome background="linear-gradient(180deg, hsl(var(--cream)) 0%, hsl(var(--cream-deep)) 100%)">
       <div className="pt-4 pb-2">
@@ -116,30 +114,30 @@ export default function Overwhelmed() {
             style={{ color: SAGE }}
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            Back to the list
+            {t('overwhelmed.backToList')}
           </button>
         )}
         <h1
           className="text-[30px] font-medium leading-[1.1] tracking-tight"
           style={{ fontFamily: "'Cormorant Garamond', serif", color: INK }}
         >
-          {step === 'settle' && <>Let's slow the breath first.</>}
+          {step === 'settle' && <>{t('overwhelmed.settleHeading')}</>}
           {(step === 'offload' || step === 'thinking') && (
             <>
-              {heading} <em style={{ color: SAGE }}>{gold}</em> {tail}
+              {t('overwhelmed.offloadHeadingPlain')} <em style={{ color: SAGE }}>{t('overwhelmed.offloadHeadingEmphasis')}</em> {t('overwhelmed.offloadHeadingTail')}
             </>
           )}
-          {step === 'plan' && <>Start here.</>}
-          {step === 'parked' && <>It's set down.</>}
+          {step === 'plan' && <>{t('overwhelmed.planHeading')}</>}
+          {step === 'parked' && <>{t('overwhelmed.parkedHeading')}</>}
         </h1>
         {step === 'settle' && (
           <p className="text-[14px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>
-            Nothing to decide. Just follow the circle.
+            {t('overwhelmed.settleSubtitle')}
           </p>
         )}
         {step === 'offload' && (
           <p className="text-[14px] mt-2" style={{ color: 'hsl(var(--ink-soft))' }}>
-            Type what's on you. Theralink will choose what to start with.
+            {t('overwhelmed.offloadSubtitle')}
           </p>
         )}
       </div>
@@ -157,7 +155,7 @@ export default function Overwhelmed() {
             }}
           />
           <p className="mt-8 text-[15px]" style={{ color: INK }}>
-            {phase === 'in' ? 'Breathe in…' : phase === 'hold' ? 'Hold' : 'Breathe out…'}
+            {phase === 'in' ? t('overwhelmed.breatheInLabel') : phase === 'hold' ? t('overwhelmed.hold') : t('overwhelmed.breatheOutLabel')}
           </p>
           <p className="mt-1 text-[12px]" style={{ color: 'hsl(var(--ink-soft))' }}>
             {secondsLeft}s
@@ -168,7 +166,7 @@ export default function Overwhelmed() {
             className="mt-8 text-[13px] underline-offset-4 hover:underline"
             style={{ color: 'hsl(var(--ink-soft))' }}
           >
-            Skip ahead
+            {t('overwhelmed.skipAhead')}
           </button>
         </div>
       )}
@@ -186,7 +184,7 @@ export default function Overwhelmed() {
                 <input
                   value={v}
                   onChange={(e) => update(i, e.target.value)}
-                  placeholder="one thing on its own line…"
+                  placeholder={t('overwhelmed.placeholder')}
                   className="flex-1 bg-transparent outline-none text-[14px] placeholder:opacity-40"
                   style={{ color: 'hsl(var(--ink))' }}
                 />
@@ -203,7 +201,7 @@ export default function Overwhelmed() {
               }}
             >
               <Plus className="w-3.5 h-3.5" />
-              Add another…
+              {t('overwhelmed.addAnother')}
             </button>
           </div>
 
@@ -214,7 +212,7 @@ export default function Overwhelmed() {
               className="w-full px-5 py-3.5 rounded-full text-[14px] font-medium transition-opacity hover:opacity-90"
               style={{ background: INK, color: 'hsl(var(--cream))' }}
             >
-              Tell me where to start
+              {t('overwhelmed.tellMeWhereToStart')}
             </button>
             <button
               type="button"
@@ -226,7 +224,7 @@ export default function Overwhelmed() {
               className="text-[13px] underline-offset-4 hover:underline"
               style={{ color: 'hsl(var(--ink-soft))' }}
             >
-              Or just leave it here and be done
+              {t('overwhelmed.orLeaveItDone')}
             </button>
           </div>
         </>
@@ -236,7 +234,7 @@ export default function Overwhelmed() {
         <div className="flex-1 flex flex-col items-center justify-center gap-3">
           <Loader2 className="w-5 h-5 animate-spin" style={{ color: SAGE }} />
           <p className="text-[13px]" style={{ color: 'hsl(var(--ink-soft))' }}>
-            Working out the one thing that matters most…
+            {t('overwhelmed.thinkingLabel')}
           </p>
         </div>
       )}
@@ -249,7 +247,7 @@ export default function Overwhelmed() {
               style={{ border: '1px solid rgba(74,124,106,0.22)' }}
             >
               <p className="text-[11px] uppercase tracking-wider mb-1" style={{ color: SAGE }}>
-                The one to hold today
+                {t('overwhelmed.theOneToHold')}
               </p>
               <p className="text-[15px]" style={{ color: 'hsl(var(--ink))' }}>{plan.pick}</p>
             </div>
@@ -260,7 +258,7 @@ export default function Overwhelmed() {
             style={{ background: 'rgba(74,124,106,0.10)', border: '1px solid rgba(74,124,106,0.22)' }}
           >
             <p className="text-[11px] uppercase tracking-wider mb-1.5" style={{ color: SAGE }}>
-              Your next step
+              {t('overwhelmed.yourNextStep')}
             </p>
             <p className="text-[15px] leading-snug" style={{ color: INK }}>{plan.step}</p>
             {plan.why && (
@@ -275,7 +273,7 @@ export default function Overwhelmed() {
               className="w-full px-5 py-3.5 rounded-full text-[14px] font-medium transition-opacity hover:opacity-90"
               style={{ background: INK, color: 'hsl(var(--cream))' }}
             >
-              Okay, I'll start there
+              {t('overwhelmed.okayStartThere')}
             </button>
             <button
               type="button"
@@ -287,7 +285,7 @@ export default function Overwhelmed() {
               className="text-[13px] underline-offset-4 hover:underline"
               style={{ color: 'hsl(var(--ink-soft))' }}
             >
-              Something else instead. write about it
+              {t('overwhelmed.somethingElseWrite')}
             </button>
           </div>
         </>
@@ -296,7 +294,7 @@ export default function Overwhelmed() {
       {step === 'parked' && (
         <div className="flex-1 flex flex-col items-center justify-center text-center">
           <p className="text-[13px]" style={{ color: 'hsl(var(--ink-soft))' }}>
-            You don't have to pick any of it back up tonight.
+            {t('overwhelmed.parkedBody')}
           </p>
           <MomentReflection momentId="overwhelmed" />
         </div>

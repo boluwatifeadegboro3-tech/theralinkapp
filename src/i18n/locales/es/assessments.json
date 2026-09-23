@@ -50,5 +50,78 @@
   "disclaimer": {
     "title": "Aviso Importante",
     "text": "Estas evaluaciones son solo para fines de detección y no constituyen un diagnóstico médico. Por favor consulta a un profesional de la salud para una evaluación adecuada."
+  },
+  "history": {
+    "cardTitle": "Historial de Evaluaciones",
+    "countLabel": "{{count}} evaluaciones de {{name}}",
+    "noneYet": "Aún no hay evaluaciones de {{name}}",
+    "takeFirst": "Haz tu Primera Evaluación",
+    "scoreLabel": "Puntuación: {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "Durante las últimas 2 semanas, ¿qué parte del tiempo...",
+    "introDass21": "Durante la última semana, por favor califica cuánto se aplicó cada afirmación a ti:",
+    "introCore10": "Durante la última semana, ¿qué tan cierto fue lo siguiente para ti?",
+    "introDefault": "Durante las últimas 2 semanas, ¿con qué frecuencia te ha molestado:",
+    "importantQuestion": "Pregunta Importante",
+    "selfHarmNotice": "Si tienes pensamientos de autolesión, por favor busca apoyo. Puedes hablar con un consejero de crisis llamando o enviando un mensaje de texto al 988 (EE. UU.) o contactando a tus servicios de emergencia locales.",
+    "point_one": "{{count}} punto",
+    "point_other": "{{count}} puntos",
+    "submitting": "Enviando...",
+    "completeAssessment": "Completar Evaluación",
+    "saveErrorTitle": "No se pudieron guardar tus respuestas",
+    "saveErrorDescription": "Algo salió mal al guardar esta evaluación. Por favor inténtalo de nuevo."
+  },
+  "trend": {
+    "trendTitle": "Tendencia de {{name}}",
+    "needMoreData": "Completa al menos 2 evaluaciones para ver tu tendencia",
+    "notEnoughData": "No hay suficientes datos para mostrar la tendencia",
+    "scoresOverTime": "Tus puntuaciones de {{name}} a lo largo del tiempo",
+    "pointsChange": "{{arrow}} {{amount}} puntos",
+    "scoreTooltip": "Puntuación: {{score}} / {{max}}",
+    "zoneMinimal": "Mínimo",
+    "zoneMild": "Leve",
+    "zoneModerate": "Moderado",
+    "zoneModSevere": "Mod. Severo",
+    "zoneSevere": "Severo",
+    "zoneLow": "Bajo",
+    "zoneGood": "Bueno"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Historial de Evaluaciones",
+    "assessmentMetaTitle": "Evaluación {{name}}",
+    "metaDescription": "Sigue tu salud mental con herramientas clínicas de detección validadas",
+    "intro": "Herramientas de detección basadas en evidencia. Los resultados son privados y solo se comparten con tu terapeuta conectado.",
+    "lastScore": "Última puntuación:",
+    "viewAllHistory": "Ver todo el historial",
+    "viewAllHistoryDesc": "Revisa evaluaciones pasadas y sigue tu progreso a lo largo del tiempo",
+    "viewHistory": "Ver Historial",
+    "takesAbout": "Esta evaluación toma aproximadamente {{minutes}} minutos.",
+    "questionsCount": "{{count}} preguntas",
+    "scoredRange": "cada una puntuada 0–{{max}}, máximo {{maxScore}}.",
+    "higherScoresBetter": "Puntuaciones más altas indican mejor bienestar.",
+    "threeSubscales": "Tres subescalas: Depresión, Ansiedad y Estrés.",
+    "core10Range": "Una puntuación media de ≤1.0 está dentro del rango saludable.",
+    "privacyNote": "Tus respuestas son privadas y solo son visibles para ti y cualquier terapeuta con quien estés conectado/a.",
+    "previousResult": "Resultado anterior",
+    "cancel": "Cancelar",
+    "badges": {
+      "depression": "Depresión",
+      "anxiety": "Ansiedad",
+      "wellbeing": "Bienestar",
+      "dass21": "Depresión · Ansiedad · Estrés",
+      "core10": "Malestar psicológico",
+      "ors": "Resultado de la sesión",
+      "srs": "Alianza terapéutica"
+    },
+    "descriptions": {
+      "phq9": "Cuestionario de Salud del Paciente-9. Detección de depresión estándar de referencia",
+      "gad7": "Trastorno de Ansiedad Generalizada-7. Medida validada de severidad de ansiedad",
+      "who5": "Índice de Bienestar de la OMS. Bienestar psicológico positivo",
+      "dass21": "DASS-21. Tres subescalas validadas en una evaluación integral",
+      "core10": "CORE-10. Medida de malestar alineada con BACP, ampliamente usada en terapia en el Reino Unido",
+      "ors": "ORS. Medida rápida de resultado de 4 ítems para el inicio de cada sesión",
+      "srs": "SRS. Medida rápida de alianza de 4 ítems para el final de cada sesión"
+    }
   }
 }

@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import { LessonCard } from './LessonCard';
 import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import { useToast } from '@/hooks/use-toast';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 interface Exercise {
   name: string;
@@ -43,13 +45,6 @@ const timeAnchorIcons: Record<string, typeof Sun> = {
   anytime: Zap,
 };
 
-const timeAnchorLabels: Record<string, string> = {
-  morning: 'Morning',
-  midday: 'Midday',
-  evening: 'Evening',
-  anytime: 'Anytime',
-};
-
 /**
  * Parse stored lesson content. Deliberately tolerant: lessons are authored in
  * slightly different shapes across tracks (content as a string or as an array of
@@ -57,7 +52,7 @@ const timeAnchorLabels: Record<string, string> = {
  * exercise at all). Anything that has a title and some body text is rendered as
  * a lesson so raw JSON can never leak into the page.
  */
-function isLessonsContent(content: string): LessonsContent | null {
+function isLessonsContent(content: string, t: TFunction): LessonsContent | null {
   if (!content || !content.trim().startsWith('{')) return null;
   try {
     const parsed = JSON.parse(content) as { lessons?: unknown };
@@ -91,7 +86,7 @@ function isLessonsContent(content: string): LessonsContent | null {
 
       lessons.push({
         number: typeof raw.number === 'number' ? raw.number : index + 1,
-        title: title || `Lesson ${index + 1}`,
+        title: title || t('moduleContent.lessonFallbackTitle', { number: index + 1 }),
         content: body,
         exercise,
       });
@@ -110,22 +105,30 @@ export function ModuleContent({
   lowEnergyOption,
   timeAnchor = 'anytime',
 }: ModuleContentProps) {
+  const { t } = useTranslation(['tracks', 'common']);
   const [currentLessonIndex, setCurrentLessonIndex] = useState(0);
   const { play, pause, isPlaying, isLoading, error } = useElevenLabsAudio({ voiceId: 'laura' });
   const { toast } = useToast();
 
+  const timeAnchorLabels: Record<string, string> = {
+    morning: t('moduleContent.timeAnchor.morning'),
+    midday: t('moduleContent.timeAnchor.midday'),
+    evening: t('moduleContent.timeAnchor.evening'),
+    anytime: t('moduleContent.timeAnchor.anytime'),
+  };
+
   useEffect(() => {
     if (error) {
       toast({
-        title: "Audio playback issue",
+        title: t('moduleContent.audioIssueTitle'),
         description: error,
         variant: "destructive"
       });
     }
-  }, [error, toast]);
+  }, [error, toast, t]);
 
   // Check if whyThisHappens contains lessons format JSON
-  const lessonsContent = whyThisHappens ? isLessonsContent(whyThisHappens) : null;
+  const lessonsContent = whyThisHappens ? isLessonsContent(whyThisHappens, t) : null;
 
   // If lessons format, render the multi-lesson UI
   if (lessonsContent) {
@@ -151,7 +154,7 @@ export function ModuleContent({
       <div className="space-y-6">
         {/* Progress indicator */}
         <div className="flex items-center justify-between text-sm text-muted-foreground">
-          <span>Lesson {currentLessonIndex + 1} of {totalLessons}</span>
+          <span>{t('moduleContent.lessonProgress', { current: currentLessonIndex + 1, total: totalLessons })}</span>
           <div className="flex gap-1">
             {lessons.map((_, idx) => (
               <button
@@ -161,13 +164,13 @@ export function ModuleContent({
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className={`w-2 h-2 rounded-full transition-colors ${
-                  idx === currentLessonIndex 
-                    ? 'bg-primary' 
-                    : idx < currentLessonIndex 
-                      ? 'bg-primary/50' 
+                  idx === currentLessonIndex
+                    ? 'bg-primary'
+                    : idx < currentLessonIndex
+                      ? 'bg-primary/50'
                       : 'bg-muted-foreground/30'
                 }`}
-                aria-label={`Go to lesson ${idx + 1}`}
+                aria-label={t('moduleContent.goToLesson', { number: idx + 1 })}
               />
             ))}
           </div>
@@ -191,23 +194,23 @@ export function ModuleContent({
             className="gap-2"
           >
             <ChevronLeft className="h-4 w-4" />
-            Previous
+            {t('moduleContent.previous')}
           </Button>
-          
+
           <Button
             variant="ghost"
             onClick={goToNext}
             disabled={currentLessonIndex === totalLessons - 1}
             className="gap-2"
           >
-            Next
+            {t('moduleContent.next')}
             <ChevronRight className="h-4 w-4" />
           </Button>
         </div>
 
         {/* Supportive closing */}
         <p className="text-center text-sm text-muted-foreground">
-          Take your time with each lesson.
+          {t('moduleContent.takeYourTime')}
         </p>
       </div>
     );
@@ -227,7 +230,7 @@ export function ModuleContent({
 
 
   const getTextToRead = () => {
-    return `Why this happens. ${whyThisHappens}. What to do. ${todaysAction}. ${lowEnergyOption ? `If today feels heavy, this still counts: ${lowEnergyOption}` : ''}`;
+    return `${t('moduleContent.ttsWhyThisHappens')} ${whyThisHappens}. ${t('moduleContent.ttsWhatToDo')} ${todaysAction}. ${lowEnergyOption ? t('moduleContent.ttsLowEnergyPrefix', { option: lowEnergyOption }) : ''}`;
   };
 
   const handleAudioToggle = async () => {
@@ -255,17 +258,17 @@ export function ModuleContent({
           {isLoading ? (
             <>
               <Loader2 className="h-4 w-4 mr-1 animate-spin" />
-              Loading...
+              {t('common:actions.loading')}
             </>
           ) : isPlaying ? (
             <>
               <Pause className="h-4 w-4 mr-1" />
-              Pause
+              {t('moduleContent.pause')}
             </>
           ) : (
             <>
               <Volume2 className="h-4 w-4 mr-1" />
-              Listen
+              {t('moduleContent.listen')}
             </>
           )}
         </Button>
@@ -274,7 +277,7 @@ export function ModuleContent({
       {/* Section 1: Why this happens (Education) */}
       <section className="space-y-2">
         <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">
-          Why this happens
+          {t('moduleContent.whyThisHappens')}
         </h3>
         <div className="prose prose-sm max-w-none">
           <p className="text-foreground leading-relaxed whitespace-pre-line">{readableWhy}</p>
@@ -284,22 +287,22 @@ export function ModuleContent({
       {/* Section 2: What to do (Solution) */}
       <section className="space-y-2">
         <h3 className="text-sm font-semibold text-primary uppercase tracking-wide">
-          What to do
+          {t('moduleContent.whatToDo')}
         </h3>
         <Card className="bg-primary/5 border-primary/20">
           <CardContent className="py-4 space-y-4">
             {/* Time anchor badge */}
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <TimeIcon className="h-3.5 w-3.5" />
-              <span>Suggested time: {timeAnchorLabels[timeAnchor] || 'Anytime'}</span>
-              <span className="ml-auto">~5 min</span>
+              <span>{t('moduleContent.suggestedTime', { time: timeAnchorLabels[timeAnchor] || timeAnchorLabels.anytime })}</span>
+              <span className="ml-auto">{t('moduleContent.estimatedDuration')}</span>
             </div>
-            
+
             {/* Today's action */}
             <div className="flex items-start gap-3">
               <Sparkles className="h-5 w-5 text-primary shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-foreground text-sm mb-1">Today's action</p>
+                <p className="font-medium text-foreground text-sm mb-1">{t('moduleContent.todaysAction')}</p>
                 <p className="text-sm text-foreground">{todaysAction}</p>
               </div>
             </div>
@@ -308,7 +311,7 @@ export function ModuleContent({
             {lowEnergyOption && (
               <div className="p-3 bg-muted/50 border border-border rounded-lg">
                 <p className="text-xs text-muted-foreground mb-1">
-                  If today feels heavy, this still counts:
+                  {t('moduleContent.lowEnergyPrefix')}
                 </p>
                 <p className="text-sm text-foreground">{lowEnergyOption}</p>
               </div>
@@ -317,7 +320,7 @@ export function ModuleContent({
             {/* How this helps */}
             <div className="pt-2 border-t border-primary/10">
               <p className="text-xs text-muted-foreground italic">
-                Each time you practice this, you're building a pattern your mind can rely on.
+                {t('moduleContent.buildingPattern')}
               </p>
             </div>
           </CardContent>
@@ -326,7 +329,7 @@ export function ModuleContent({
 
       {/* Supportive closing */}
       <p className="text-center text-sm text-muted-foreground pt-2">
-        This is enough for now.
+        {t('moduleContent.enoughForNow')}
       </p>
     </div>
   );

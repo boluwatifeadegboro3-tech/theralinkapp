@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -8,24 +9,28 @@ import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useAchievements } from '@/hooks/useAchievements';
 import { AchievementUnlockModal } from '@/components/achievements';
+import type { TFunction } from 'i18next';
 
 const CATEGORIES = ['all', 'breathing', 'grounding', 'cognitive', 'behavioral', 'emotional', 'social'] as const;
 
-const CATEGORY_LABEL: Record<string, string> = {
-  all: 'All',
-  breathing: 'Breathing',
-  grounding: 'Grounding',
-  cognitive: 'Thinking',
-  behavioral: 'Doing',
-  emotional: 'Emotions',
-  social: 'People',
-};
+function categoryLabel(t: TFunction): Record<string, string> {
+  return {
+    all: t('skillsPanel.categories.all'),
+    breathing: t('skillsPanel.categories.breathing'),
+    grounding: t('skillsPanel.categories.grounding'),
+    cognitive: t('skillsPanel.categories.cognitive'),
+    behavioral: t('skillsPanel.categories.behavioral'),
+    emotional: t('skillsPanel.categories.emotional'),
+    social: t('skillsPanel.categories.social'),
+  };
+}
 
 /**
  * The "practise again" half of the Toolkit: repeatable skills you build up
  * over time, as opposed to the one-off tools you open in a hard moment.
  */
 export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }: { initialSearch?: string; openSkillId?: string | null; onOpened?: () => void } = {}) {
+  const { t } = useTranslation('skills');
   const { user } = useAuth();
   const { skills, streak, isLoading, logPractice, getSkillPracticeCount, getSkillConfidence } = useSkillPractice();
   const { checkAndUnlockAchievements, newlyUnlocked, dismissNewlyUnlocked } = useAchievements();
@@ -70,8 +75,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
     <div>
       <div className="mb-4 flex items-start justify-between gap-3">
         <p className="max-w-lg text-sm leading-6 text-muted-foreground">
-          Skills you practise more than once. Each one gets easier the more you return to it, and your practice is saved
-          to your history.
+          {t('skillsPanel.description')}
         </p>
         <SkillStreakBadge streak={streak} />
       </div>
@@ -79,11 +83,11 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
       <div className="relative mb-3">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
-          placeholder="Search skills"
+          placeholder={t('skillsPanel.searchPlaceholder')}
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           className="pl-9"
-          aria-label="Search skills"
+          aria-label={t('skillsPanel.searchAriaLabel')}
         />
       </div>
 
@@ -95,7 +99,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
             variant={category === item ? 'default' : 'outline'}
             onClick={() => setCategory(item)}
           >
-            {CATEGORY_LABEL[item]}
+            {categoryLabel(t)[item]}
           </Button>
         ))}
       </div>
@@ -108,10 +112,10 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
         </div>
       ) : filtered.length === 0 ? (
         <div className="py-12 text-center">
-          <p className="text-muted-foreground">No skill matches that yet.</p>
+          <p className="text-muted-foreground">{t('skillsPanel.noMatch')}</p>
           {search && (
             <Button variant="ghost" size="sm" className="mt-2" onClick={() => setSearch('')}>
-              Clear search
+              {t('skillsPanel.clearSearch')}
             </Button>
           )}
         </div>

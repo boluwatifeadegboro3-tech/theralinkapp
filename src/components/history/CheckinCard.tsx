@@ -1,4 +1,6 @@
 import type { CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 interface Turn { question?: string | null; answer?: string | null }
 
@@ -30,11 +32,11 @@ function isEvening(e: Entry): boolean {
   return mode === 'evening' || mode === 'evening_ritual' || !!e.feeling_tags?.includes('evening_ritual');
 }
 
-function eyebrow(e: Entry): string {
+function eyebrow(e: Entry, t: TFunction): string {
   const mode = (e.mode || '').toLowerCase();
-  if (isEvening(e)) return 'EVENING RITUAL';
-  if (mode === 'dump') return 'JOURNAL';
-  return 'CHECK-IN';
+  if (isEvening(e)) return t('checkinCard.eveningRitual');
+  if (mode === 'dump') return t('checkinCard.journal');
+  return t('checkinCard.checkIn');
 }
 
 function fmtTime(iso: string): string {
@@ -46,34 +48,35 @@ function fmtTime(iso: string): string {
  * underneath, then the steps that followed. Nothing else — a check-in reads
  * back exactly as it happened.
  */
-export function buildTurns(entry: Entry): Turn[] {
+export function buildTurns(entry: Entry, t: TFunction): Turn[] {
   const stored = (entry.additional_notes?.turns ?? []).filter(
     (t) => (t?.question || '').trim() || (t?.answer || '').trim(),
   );
   if (stored.length > 0) return stored;
   const fallback: Turn[] = [];
   if (entry.opening_question || entry.opening_answer) {
-    fallback.push({ question: entry.opening_question || 'How are you doing?', answer: entry.opening_answer });
+    fallback.push({ question: entry.opening_question || t('checkinCard.howAreYouDoing'), answer: entry.opening_answer });
   }
   const closing = entry.one_sentence || entry.reflection || entry.reflection_text;
-  if (closing) fallback.push({ question: 'In one sentence', answer: closing });
+  if (closing) fallback.push({ question: t('checkinCard.inOneSentence'), answer: closing });
   return fallback;
 }
 
 export function CheckinCard({ entry, onOpen }: { entry: Entry; onOpen: () => void }) {
-  const turns = buildTurns(entry).slice(0, 3);
-  const allTurns = buildTurns(entry);
+  const { t } = useTranslation('dashboard');
+  const turns = buildTurns(entry, t).slice(0, 3);
+  const allTurns = buildTurns(entry, t);
   const steps = (entry.next_steps?.steps ?? []).map((s) => s?.title).filter((v): v is string => Boolean(v));
 
   return (
     <button type="button" onClick={onOpen} style={cardStyle}>
       <div style={eyebrowRow}>
-        <span style={eyebrowStyle}>{eyebrow(entry)}</span>
+        <span style={eyebrowStyle}>{eyebrow(entry, t)}</span>
         <span style={dateStyle}>{fmtTime(entry.created_at)}</span>
       </div>
 
       {turns.length === 0 ? (
-        <p style={answerStyle}>Nothing was written down in this one.</p>
+        <p style={answerStyle}>{t('checkinCard.nothingWrittenDown')}</p>
       ) : (
         turns.map((turn, i) => (
           <div key={i} style={{ marginTop: i === 0 ? 4 : 12 }}>
@@ -84,12 +87,12 @@ export function CheckinCard({ entry, onOpen }: { entry: Entry; onOpen: () => voi
       )}
 
       {allTurns.length > turns.length && (
-        <p style={moreStyle}>{allTurns.length - turns.length} more {allTurns.length - turns.length === 1 ? 'answer' : 'answers'}</p>
+        <p style={moreStyle}>{t('checkinCard.moreAnswers', { count: allTurns.length - turns.length })}</p>
       )}
 
       {steps.length > 0 && (
         <div style={stepsBox}>
-          <p style={stepsLabel}>STEPS GIVEN</p>
+          <p style={stepsLabel}>{t('checkinCard.stepsGiven')}</p>
           <ul style={stepsList}>
             {steps.map((s, i) => (
               <li key={i} style={stepItem}>{s}</li>

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Wind, Pencil, Target } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -10,33 +11,29 @@ const SOFT = 'rgba(238,242,248,0.62)';
 
 type ToolId = 'breath' | 'dump' | 'scan';
 
-const TOOLS: { id: ToolId; icon: typeof Wind; label: string; body: string }[] = [
-  { id: 'breath', icon: Wind, label: '4-7-8 sleep breath', body: 'The rhythm that signals rest' },
-  { id: 'dump', icon: Pencil, label: 'Brain dump before bed', body: 'Empty the mind onto the page' },
-  { id: 'scan', icon: Target, label: 'Body scan, slowly', body: 'Head to toe. Let each part rest.' },
-];
-
 const BREATH_PHASES = [
   { name: 'breathe in', secs: 4 },
   { name: 'hold', secs: 7 },
   { name: 'breathe out', secs: 8 },
 ];
 
-const SCAN_PARTS = [
-  'your forehead', 'your jaw', 'your shoulders', 'your arms and hands',
-  'your chest', 'your stomach', 'your hips', 'your legs', 'your feet',
-];
-
 /** 01 · I can't sleep — midnight navy, faint stars, slow tools only. */
 export default function CantSleep() {
   usePageMeta({ title: "Can't sleep. Theralink", description: '' });
+  const { t } = useTranslation('moments');
   const navigate = useNavigate();
   const [tool, setTool] = useState<ToolId | null>(null);
   const [done, setDone] = useState(false);
   // "How are you feeling now?" only comes after all three things are done.
   // Finishing one returns to the list and points at the next one.
   const [completed, setCompleted] = useState<ToolId[]>([]);
-  const nextTool = TOOLS.find((t) => !completed.includes(t.id)) ?? null;
+
+  const TOOLS: { id: ToolId; icon: typeof Wind; label: string; body: string }[] = [
+    { id: 'breath', icon: Wind, label: t('cant_sleep.toolBreathLabel'), body: t('cant_sleep.toolBreathBody') },
+    { id: 'dump', icon: Pencil, label: t('cant_sleep.toolDumpLabel'), body: t('cant_sleep.toolDumpBody') },
+    { id: 'scan', icon: Target, label: t('cant_sleep.toolScanLabel'), body: t('cant_sleep.toolScanBody') },
+  ];
+  const nextTool = TOOLS.find((tl) => !completed.includes(tl.id)) ?? null;
 
   const finishTool = (id: ToolId) => {
     const next = completed.includes(id) ? completed : [...completed, id];
@@ -99,35 +96,35 @@ export default function CantSleep() {
             className="text-[27px] leading-tight text-center"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}
           >
-            The night is being long. <em>Let's make it softer.</em>
+            {t('cant_sleep.headingPlain')} <em>{t('cant_sleep.headingEmphasis')}</em>
           </h1>
           <p className="text-center text-[13.5px] mt-2" style={{ color: SOFT }}>
-            You don't have to force sleep. Let's ease toward it.
+            {t('cant_sleep.subtitle')}
           </p>
 
           <p
             className="text-[14px] italic text-center mt-6 mb-6 px-2"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(238,242,248,0.8)' }}
           >
-            “Put the thoughts down here. The night doesn't need you to solve anything.”
+            “{t('cant_sleep.quote')}”
           </p>
 
           {completed.length > 0 && nextTool && (
             <p className="text-center text-[13px] mb-3" style={{ color: SOFT }}>
-              That's {completed.length} of {TOOLS.length}. Next: {nextTool.label.toLowerCase()}.
+              {t('cant_sleep.progressNote', { count: completed.length, total: TOOLS.length, next: nextTool.label.toLowerCase() })}
             </p>
           )}
 
           <div className="flex flex-col gap-2.5">
-            {TOOLS.map((t) => {
-              const Icon = t.icon;
-              const isDone = completed.includes(t.id);
-              const isNext = nextTool?.id === t.id && completed.length > 0;
+            {TOOLS.map((tl) => {
+              const Icon = tl.icon;
+              const isDone = completed.includes(tl.id);
+              const isNext = nextTool?.id === tl.id && completed.length > 0;
               return (
                 <button
-                  key={t.id}
+                  key={tl.id}
                   type="button"
-                  onClick={() => setTool(t.id)}
+                  onClick={() => setTool(tl.id)}
                   className="flex items-start gap-3 text-left rounded-2xl px-4 py-3.5 transition-colors"
                   style={{
                     background: isNext ? 'rgba(223,231,245,0.14)' : 'rgba(223,231,245,0.06)',
@@ -139,9 +136,9 @@ export default function CantSleep() {
                   <Icon className="h-4 w-4 mt-0.5 shrink-0" strokeWidth={1.5} />
                   <span>
                     <span className="block text-[14px]">
-                      {t.label}{isDone ? ' · done' : ''}
+                      {tl.label}{isDone ? t('cant_sleep.doneSuffix') : ''}
                     </span>
-                    <span className="block text-[12.5px]" style={{ color: SOFT }}>{t.body}</span>
+                    <span className="block text-[12.5px]" style={{ color: SOFT }}>{tl.body}</span>
                   </span>
                 </button>
               );
@@ -155,7 +152,7 @@ export default function CantSleep() {
               className="px-5 py-2.5 rounded-full text-[13px]"
               style={{ background: 'rgba(223,231,245,0.1)', border: '1px solid rgba(223,231,245,0.22)', color: CREAM }}
             >
-              Talk to Thera
+              {t('cant_sleep.talkToThera')}
             </button>
             <button
               type="button"
@@ -163,7 +160,7 @@ export default function CantSleep() {
               className="px-5 py-2.5 rounded-full text-[13px]"
               style={{ background: 'rgba(223,231,245,0.1)', border: '1px solid rgba(223,231,245,0.22)', color: CREAM }}
             >
-              Just breathe
+              {t('cant_sleep.justBreathe')}
             </button>
           </div>
         </div>
@@ -179,10 +176,10 @@ export default function CantSleep() {
             className="text-[22px] italic text-center"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}
           >
-            That's enough for tonight.
+            {t('cant_sleep.done')}
           </p>
           <p className="text-[13px] text-center mt-1.5" style={{ color: SOFT }}>
-            Let your eyes close whenever they want to.
+            {t('cant_sleep.doneBody')}
           </p>
           <MomentReflection
             momentId="cant_sleep"
@@ -199,6 +196,7 @@ export default function CantSleep() {
 }
 
 function SleepBreath({ onDone }: { onDone: () => void }) {
+  const { t } = useTranslation('moments');
   const [idx, setIdx] = useState(0);
   const [count, setCount] = useState(BREATH_PHASES[0].secs);
   const [round, setRound] = useState(1);
@@ -226,7 +224,7 @@ function SleepBreath({ onDone }: { onDone: () => void }) {
     return () => cancelAnimationFrame(raf);
   }, [onDone, total]);
 
-  const phase = BREATH_PHASES[idx];
+  const phaseLabel = idx === 0 ? t('cant_sleep.breatheIn') : idx === 1 ? t('cant_sleep.hold') : t('cant_sleep.breatheOut');
   const scale = idx === 2 ? 0.72 : 1.16;
 
   return (
@@ -240,40 +238,41 @@ function SleepBreath({ onDone }: { onDone: () => void }) {
           border: '1px solid rgba(200,215,240,0.35)',
           color: CREAM,
           transform: `scale(${scale})`,
-          transition: `transform ${phase.secs}s ease-in-out`,
+          transition: `transform ${BREATH_PHASES[idx].secs}s ease-in-out`,
         }}
       >
         <span className="text-[13px] italic mb-1" style={{ fontFamily: "'Cormorant Garamond', serif" }}>
-          {phase.name}
+          {phaseLabel}
         </span>
         <span className="text-[28px]" style={{ fontFamily: "'DM Mono', monospace" }}>{count}</span>
       </div>
       <p className="text-[12px] mt-8" style={{ color: SOFT, letterSpacing: '1px' }}>
-        round {round} of 6
+        {t('cant_sleep.roundOf6', { round })}
       </p>
       <button type="button" onClick={onDone} className="mt-4 text-[12.5px] underline" style={{ color: SOFT }}>
-        that's enough
+        {t('cant_sleep.thatsEnough')}
       </button>
     </div>
   );
 }
 
 function BrainDump({ onDone }: { onDone: () => void }) {
+  const { t } = useTranslation('moments');
   const [text, setText] = useState('');
   return (
     <div className="flex-1 flex flex-col pt-6">
       <p className="text-[20px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
-        Put the thoughts down here.
+        {t('cant_sleep.brainDumpHeading')}
       </p>
       <p className="text-[13px] mt-1.5" style={{ color: SOFT }}>
-        The night doesn't need you to solve anything. This stays on this screen.
+        {t('cant_sleep.brainDumpBody')}
       </p>
       <textarea
         autoFocus
         value={text}
         onChange={(e) => setText(e.target.value)}
         rows={9}
-        placeholder="Whatever is still awake in your head…"
+        placeholder={t('cant_sleep.brainDumpPlaceholder')}
         className="mt-5 w-full rounded-2xl p-4 text-[14px] bg-transparent outline-none resize-none"
         style={{ border: '1px solid rgba(223,231,245,0.18)', color: CREAM }}
       />
@@ -283,13 +282,19 @@ function BrainDump({ onDone }: { onDone: () => void }) {
         className="mt-4 w-full rounded-full py-3 text-[13.5px]"
         style={{ background: 'rgba(223,231,245,0.12)', border: '1px solid rgba(223,231,245,0.22)', color: CREAM }}
       >
-        Leave it here for the night
+        {t('cant_sleep.leaveItHere')}
       </button>
     </div>
   );
 }
 
 function BodyScan({ onDone }: { onDone: () => void }) {
+  const { t } = useTranslation('moments');
+  const SCAN_PARTS = [
+    t('cant_sleep.scanPart1'), t('cant_sleep.scanPart2'), t('cant_sleep.scanPart3'),
+    t('cant_sleep.scanPart4'), t('cant_sleep.scanPart5'), t('cant_sleep.scanPart6'),
+    t('cant_sleep.scanPart7'), t('cant_sleep.scanPart8'), t('cant_sleep.scanPart9'),
+  ];
   const [i, setI] = useState(0);
   useEffect(() => {
     const id = setInterval(() => {
@@ -299,21 +304,22 @@ function BodyScan({ onDone }: { onDone: () => void }) {
       });
     }, 9000);
     return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [onDone]);
 
   return (
     <div className="flex-1 flex flex-col items-center justify-center min-h-[420px] text-center">
       <p className="text-[12px] uppercase mb-4" style={{ color: SOFT, letterSpacing: '2px' }}>
-        body scan
+        {t('cant_sleep.bodyScanLabel')}
       </p>
       <p className="text-[24px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
-        Let {SCAN_PARTS[i]} rest.
+        {t('cant_sleep.letPartRest', { part: SCAN_PARTS[i] })}
       </p>
       <p className="text-[12.5px] mt-3" style={{ color: SOFT }}>
-        {i + 1} of {SCAN_PARTS.length} · nothing to do but notice
+        {t('cant_sleep.scanProgress', { current: i + 1, total: SCAN_PARTS.length })}
       </p>
       <button type="button" onClick={onDone} className="mt-8 text-[12.5px] underline" style={{ color: SOFT }}>
-        that's enough
+        {t('cant_sleep.thatsEnough')}
       </button>
     </div>
   );

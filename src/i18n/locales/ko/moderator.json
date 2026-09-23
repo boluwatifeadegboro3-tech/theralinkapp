@@ -61,5 +61,80 @@
     "inappropriateContent": "부적절한 콘텐츠",
     "privacyViolation": "개인 정보 침해",
     "other": "기타"
+  },
+  "moderatorPage": {
+    "heading": "중재자 콘솔",
+    "description": "서클을 관리하고 플래그를 검토하며 커뮤니티를 안전하게 지킵니다.",
+    "flagsFull": "위험 플래그",
+    "flagsShort": "플래그",
+    "circles": "서클",
+    "strikes": "경고",
+    "logs": "로그",
+    "couldNotLoad": "{{what}}을(를) 불러오지 못했습니다",
+    "tryAgain": "다시 시도해 주세요.",
+    "flagResolved": "플래그가 해결되었습니다",
+    "flagResolvedDescription": "위험 플래그가 해결됨으로 표시되었습니다.",
+    "genericError": "오류",
+    "failedToResolveFlag": "플래그를 해결하지 못했습니다.",
+    "strikeAdded": "경고가 추가되었습니다",
+    "strikeCount": "이 사용자는 이제 경고 {{count}}회를 받았습니다.",
+    "failedToAddStrike": "경고를 추가하지 못했습니다.",
+    "alreadyObserving": "이미 참관 중입니다",
+    "alreadyObservingDescription": "이미 이 서클의 참관자입니다.",
+    "joinedAsObserver": "참관자로 참여했습니다",
+    "joinedAsObserverDescription": "이제 이 서클의 회의 링크에 접근할 수 있습니다.",
+    "failedToJoinObserver": "참관자로 참여하지 못했습니다.",
+    "leftCircle": "서클을 나갔습니다",
+    "leftCircleDescription": "더 이상 이 서클을 참관하지 않습니다.",
+    "failedToLeaveCircle": "서클을 나가지 못했습니다.",
+    "noMeetingLink": "회의 링크 없음",
+    "noMeetingLinkDescription": "이 서클에는 회의 링크가 없습니다.",
+    "riskFlagsLoadLabel": "위험 플래그",
+    "moderationLogsLoadLabel": "중재 로그",
+    "circlesLoadLabel": "서클"
+  },
+  "moderatorHeader": {
+    "roleFull": "중재자",
+    "roleShort": "중재자",
+    "dashboard": "대시보드",
+    "brand": "Theralink"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "활성 위험 플래그",
+    "activeCircles": "활성 서클",
+    "recentLogs": "최근 로그",
+    "usersWithStrikes": "경고를 받은 사용자"
+  },
+  "moderationLogsTab": {
+    "noLogs": "아직 중재 로그가 없습니다."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "이용 가능한 서클이 없습니다."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "활성 위험 플래그가 없습니다. 잘하고 계세요!"
+  },
+  "observableCircleCard": {
+    "observing": "참관 중",
+    "joinMeeting": "회의 참여",
+    "leaving": "나가는 중...",
+    "leave": "나가기",
+    "joining": "참여하는 중...",
+    "observe": "참관하기",
+    "members": "{{count}}/10"
+  },
+  "strikeUserCard": {
+    "defaultUser": "사용자",
+    "strikeCount_one": "경고 {{count}}회",
+    "strikeCount_other": "경고 {{count}}회",
+    "addStrike": "경고 추가",
+    "confirmTitle": "경고 추가",
+    "confirmDescription": "{{name}}님에게 경고를 추가하시겠습니까? 현재 경고 {{count}}회를 받았습니다.",
+    "defaultUserLower": "이 사용자",
+    "cancel": "취소",
+    "adding": "추가하는 중..."
+  },
+  "strikesTab": {
+    "noStrikes": "경고를 받은 사용자가 없습니다."
   }
 }

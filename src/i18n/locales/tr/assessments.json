@@ -1,7 +1,7 @@
 {
   "title": "Klinik Değerlendirmeler",
   "subtitle": "Kanıta Dayalı Ruh Sağlığı Taramaları",
-  "backToDashboard": "Kontrol Paneli",
+  "backToDashboard": "Panele Dön",
   "types": {
     "phq9": "PHQ-9 Depresyon",
     "gad7": "GAD-7 Kaygı",
@@ -14,9 +14,9 @@
   "questions": {
     "instructions": "Son 2 haftada, aşağıdaki sorunlardan ne sıklıkla rahatsız oldunuz?",
     "previous": "Önceki",
-    "next": "Sonraki",
+    "next": "İleri",
     "submit": "Gönder",
-    "questionOf": "{{current}}. Soru / {{total}}"
+    "questionOf": "Soru {{current}} / {{total}}"
   },
   "options": {
     "notAtAll": "Hiç",
@@ -30,7 +30,7 @@
     "severity": "Şiddet Seviyesi",
     "minimal": "Minimal",
     "mild": "Hafif",
-    "moderate": "Orta Derece",
+    "moderate": "Orta",
     "moderatelySevere": "Orta Derecede Şiddetli",
     "severe": "Şiddetli",
     "recommendations": "Öneriler",
@@ -50,5 +50,78 @@
   "disclaimer": {
     "title": "Önemli Not",
     "text": "Bu değerlendirmeler yalnızca tarama amaçlıdır ve tıbbi teşhis teşkil etmez. Lütfen uygun bir değerlendirme için bir sağlık profesyoneline danışın."
+  },
+  "history": {
+    "cardTitle": "Değerlendirme Geçmişi",
+    "countLabel": "{{count}} {{name}} değerlendirmesi",
+    "noneYet": "Henüz {{name}} değerlendirmesi yok",
+    "takeFirst": "İlk Değerlendirmenizi Yapın",
+    "scoreLabel": "Puan: {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "Son 2 hafta içinde, zamanın ne kadarında...",
+    "introDass21": "Geçtiğimiz hafta boyunca, aşağıdaki ifadelerin sizin için ne kadar geçerli olduğunu değerlendirin:",
+    "introCore10": "Geçen hafta, aşağıdakiler sizin için ne kadar doğruydu?",
+    "introDefault": "Son 2 haftada, aşağıdaki sorunlardan ne sıklıkla rahatsız oldunuz:",
+    "importantQuestion": "Önemli Soru",
+    "selfHarmNotice": "Kendinize zarar verme düşünceleriniz varsa lütfen destek için birine ulaşın. 988'i (ABD) arayarak veya mesaj göndererek bir kriz danışmanıyla konuşabilir ya da yerel acil servislerinizle iletişime geçebilirsiniz.",
+    "submitting": "Gönderiliyor...",
+    "completeAssessment": "Değerlendirmeyi Tamamla",
+    "saveErrorTitle": "Yanıtlarınız kaydedilemedi",
+    "saveErrorDescription": "Bu değerlendirme kaydedilirken bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "point_one": "{{count}} puan",
+    "point_other": "{{count}} puan"
+  },
+  "trend": {
+    "trendTitle": "{{name}} Eğilimi",
+    "needMoreData": "Eğiliminizi görmek için en az 2 değerlendirme tamamlayın",
+    "notEnoughData": "Eğilimi göstermek için yeterli veri yok",
+    "scoresOverTime": "Zaman içindeki {{name}} puanlarınız",
+    "zoneModSevere": "Orta Şiddetli",
+    "zoneSevere": "Şiddetli",
+    "zoneLow": "Düşük",
+    "zoneGood": "İyi",
+    "pointsChange": "{{arrow}} {{amount}} puan",
+    "scoreTooltip": "Puan: {{score}} / {{max}}",
+    "zoneMinimal": "Minimal",
+    "zoneMild": "Hafif",
+    "zoneModerate": "Orta"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Değerlendirme Geçmişi",
+    "assessmentMetaTitle": "{{name}} Değerlendirmesi",
+    "metaDescription": "Doğrulanmış klinik tarama araçlarıyla ruh sağlığınızı takip edin",
+    "intro": "Kanıta dayalı tarama araçları. Sonuçlar gizlidir ve yalnızca bağlı olduğunuz terapistle paylaşılır.",
+    "viewAllHistory": "Tüm geçmişi görüntüle",
+    "viewAllHistoryDesc": "Geçmiş değerlendirmeleri inceleyin ve ilerlemenizi zaman içinde takip edin",
+    "viewHistory": "Geçmişi Görüntüle",
+    "takesAbout": "Bu değerlendirme yaklaşık {{minutes}} dakika sürer.",
+    "scoredRange": "her biri 0–{{max}} arasında puanlanır, maksimum {{maxScore}}.",
+    "higherScoresBetter": "Yüksek puanlar daha iyi bir iyi oluşu gösterir.",
+    "threeSubscales": "Üç alt ölçek: Depresyon, Anksiyete ve Stres.",
+    "core10Range": "≤1,0 ortalama puan sağlıklı aralık içindedir.",
+    "privacyNote": "Yanıtlarınız gizlidir ve yalnızca siz ve bağlı olduğunuz terapist tarafından görülebilir.",
+    "previousResult": "Önceki sonuç",
+    "cancel": "İptal",
+    "badges": {
+      "wellbeing": "İyi Oluş",
+      "core10": "Psikolojik sıkıntı",
+      "srs": "Terapötik ittifak",
+      "depression": "Depresyon",
+      "anxiety": "Kaygı",
+      "dass21": "Depresyon · Kaygı · Stres",
+      "ors": "Görüşme sonucu"
+    },
+    "descriptions": {
+      "phq9": "Hasta Sağlığı Anketi-9. Altın standart depresyon taraması",
+      "gad7": "Yaygın Anksiyete Bozukluğu-7. Doğrulanmış anksiyete şiddeti ölçümü",
+      "who5": "DSÖ İyi Oluş Endeksi. Olumlu psikolojik iyi oluş",
+      "dass21": "DASS-21. Kapsamlı tek bir değerlendirmede üç doğrulanmış alt ölçek",
+      "core10": "CORE-10. Birleşik Krallık'ta terapide yaygın kullanılan, BACP uyumlu sıkıntı ölçümü",
+      "ors": "ORS. Her oturumun başında hızlı, 4 maddelik sonuç ölçümü",
+      "srs": "SRS. Her oturumun sonunda hızlı, 4 maddelik ittifak ölçümü"
+    },
+    "lastScore": "Son puan:",
+    "questionsCount": "{{count}} soru"
   }
 }

@@ -3,6 +3,37 @@
     "title": "แดชบอร์ดการกลั่นกรอง",
     "backToDashboard": "แดชบอร์ด"
   },
+  "moderatorPage": {
+    "heading": "คอนโซลผู้ดูแล",
+    "description": "จัดการ circles ตรวจสอบการแจ้งเตือน และดูแลความปลอดภัยของชุมชน",
+    "flagsFull": "การแจ้งเตือนความเสี่ยง",
+    "flagsShort": "การแจ้งเตือน",
+    "circles": "กลุ่ม",
+    "strikes": "การตักเตือน",
+    "logs": "บันทึก",
+    "couldNotLoad": "ไม่สามารถโหลด {{what}} ได้",
+    "tryAgain": "กรุณาลองใหม่อีกครั้ง",
+    "flagResolved": "จัดการการแจ้งเตือนแล้ว",
+    "flagResolvedDescription": "การแจ้งเตือนความเสี่ยงถูกทำเครื่องหมายว่าจัดการแล้ว",
+    "genericError": "เกิดข้อผิดพลาด",
+    "failedToResolveFlag": "จัดการการแจ้งเตือนไม่สำเร็จ",
+    "strikeAdded": "เพิ่มการตักเตือนแล้ว",
+    "strikeCount": "ตอนนี้ผู้ใช้มีการตักเตือน {{count}} ครั้ง",
+    "failedToAddStrike": "เพิ่มการตักเตือนไม่สำเร็จ",
+    "alreadyObserving": "กำลังสังเกตการณ์อยู่แล้ว",
+    "alreadyObservingDescription": "คุณเป็นผู้สังเกตการณ์ใน circle นี้อยู่แล้ว",
+    "joinedAsObserver": "เข้าร่วมในฐานะผู้สังเกตการณ์แล้ว",
+    "joinedAsObserverDescription": "ตอนนี้คุณสามารถเข้าถึงลิงก์ประชุมของ circle นี้ได้แล้ว",
+    "failedToJoinObserver": "เข้าร่วมเป็นผู้สังเกตการณ์ไม่สำเร็จ",
+    "leftCircle": "ออกจาก circle แล้ว",
+    "leftCircleDescription": "คุณไม่ได้เป็นผู้สังเกตการณ์ของ circle นี้อีกต่อไป",
+    "failedToLeaveCircle": "ออกจาก circle ไม่สำเร็จ",
+    "noMeetingLink": "ไม่มีลิงก์ประชุม",
+    "noMeetingLinkDescription": "ไม่มีลิงก์ประชุมสำหรับ circle นี้",
+    "riskFlagsLoadLabel": "การแจ้งเตือนความเสี่ยง",
+    "moderationLogsLoadLabel": "บันทึกการกำกับดูแล",
+    "circlesLoadLabel": "กลุ่ม"
+  },
   "tabs": {
     "flags": "สัญญาณความเสี่ยง",
     "circles": "กลุ่มของฉัน",
@@ -61,5 +92,49 @@
     "inappropriateContent": "เนื้อหาที่ไม่เหมาะสม",
     "privacyViolation": "การละเมิดความเป็นส่วนตัว",
     "other": "อื่นๆ"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "ผู้ดูแล",
+    "roleShort": "ผู้ดูแล",
+    "dashboard": "แดชบอร์ด"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "การแจ้งเตือนความเสี่ยงที่ใช้งานอยู่",
+    "activeCircles": "Circles ที่ใช้งานอยู่",
+    "recentLogs": "บันทึกล่าสุด",
+    "usersWithStrikes": "ผู้ใช้ที่มีการตักเตือน"
+  },
+  "moderationLogsTab": {
+    "noLogs": "ยังไม่มีบันทึกการกำกับดูแล"
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "ไม่มี circles ให้ใช้งาน"
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "ไม่มีการแจ้งเตือนความเสี่ยงที่ใช้งานอยู่ ทำได้ดีมาก!"
+  },
+  "observableCircleCard": {
+    "observing": "กำลังสังเกตการณ์",
+    "members": "{{count}}/10",
+    "joinMeeting": "เข้าร่วมประชุม",
+    "leaving": "กำลังออก...",
+    "leave": "ออก",
+    "joining": "กำลังเข้าร่วม...",
+    "observe": "สังเกตการณ์"
+  },
+  "strikeUserCard": {
+    "defaultUser": "ผู้ใช้",
+    "strikeCount_one": "การตักเตือน {{count}} ครั้ง",
+    "strikeCount_other": "การตักเตือน {{count}} ครั้ง",
+    "addStrike": "เพิ่มการตักเตือน",
+    "confirmTitle": "เพิ่มการตักเตือน",
+    "confirmDescription": "คุณแน่ใจหรือไม่ว่าต้องการเพิ่มการตักเตือนให้กับ {{name}}? ขณะนี้มีการตักเตือนแล้ว {{count}} ครั้ง",
+    "defaultUserLower": "ผู้ใช้รายนี้",
+    "cancel": "ยกเลิก",
+    "adding": "กำลังเพิ่ม..."
+  },
+  "strikesTab": {
+    "noStrikes": "ไม่มีผู้ใช้ที่มีการตักเตือน"
   }
 }

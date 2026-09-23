@@ -1,0 +1,47 @@
+{
+  "chatDrawer": {
+    "chatWith": "Chatta con {{name}}"
+  },
+  "chatWindow": {
+    "dateToday": "Oggi",
+    "dateYesterday": "Ieri",
+    "noMessagesYet": "Ancora nessun messaggio.",
+    "safeguardingFlag": "Segnalazione di protezione",
+    "messagingPaused": "Messaggistica in pausa",
+    "messagePlaceholder": "Scrivi un messaggio...",
+    "sendMessageAria": "Invia messaggio",
+    "willSeeThisNote": "Il tuo terapeuta lo vedrà la prossima volta che aprirà Theralink, di solito prima della tua prossima seduta.",
+    "crisisModalTitle": "Se sei in crisi",
+    "crisisModalDescription": "Il tuo messaggio è stato inviato, ma il tuo terapeuta potrebbe non vederlo per un po'. Se hai bisogno di aiuto ora, contatta un servizio di crisi:",
+    "textNumber": "Invia un messaggio a {{number}}",
+    "chooseCountryPrompt": "Scegli il tuo paese nella pagina di supporto per vedere le linee di crisi verificate dove ti trovi.",
+    "moreSupportOptions": "Altre opzioni di supporto",
+    "close": "Chiudi",
+    "crisisWarningWithCall": "Theralink non è per il supporto urgente. Se sei in crisi, contatta <call>{{lineName}} {{lineNumber}}</call> o <emergency>{{emergencyNumber}}</emergency>. Il tuo terapeuta potrebbe non vedere il tuo messaggio fino alla prossima seduta.",
+    "crisisWarningNoCall": "Theralink non è per il supporto urgente. Se sei in crisi, contatta <emergency>{{emergencyNumber}}</emergency>. Il tuo terapeuta potrebbe non vedere il tuo messaggio fino alla prossima seduta.",
+    "crisisWarningNoCountry": "Theralink non è per il supporto urgente. Se sei in crisi, consulta il <helpLink>supporto per crisi del tuo paese</helpLink>. Il tuo terapeuta potrebbe non vedere il tuo messaggio fino alla prossima seduta.",
+    "messagingPausedBodyWithNumber": "L'account del tuo terapeuta è in sospeso. La cronologia chat esistente è ancora visibile. Per supporto urgente, consulta <helpLink>Ottieni aiuto</helpLink> o chiama il <emergency>{{emergencyNumber}}</emergency>.",
+    "messagingPausedBodyNoNumber": "L'account del tuo terapeuta è in sospeso. La cronologia chat esistente è ancora visibile. Per supporto urgente, consulta <helpLink>Ottieni aiuto</helpLink>."
+  },
+  "videoSessionCard": {
+    "cancelled": "Annullata",
+    "completed": "Completata",
+    "startingSoon": "In arrivo",
+    "liveNow": "In diretta ora",
+    "upcoming": "Prossima",
+    "expired": "Scaduta",
+    "videoSession": "Sessione video",
+    "durationMinutes": "({{count}} min)",
+    "startsIn": "Inizia {{time}}",
+    "zoomReady": "Il link Zoom è pronto",
+    "jitsiNote": "La sessione si svolge nel tuo browser tramite Jitsi Meet. nessuna app richiesta",
+    "joinInBrowser": "Partecipa nel browser",
+    "cancelSessionTitle": "Annullare la sessione?",
+    "cancelSessionDescription": "Sei sicuro di voler annullare questa sessione video? Questa azione non può essere annullata.",
+    "keepSession": "Mantieni sessione",
+    "cancelSession": "Annulla sessione"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Assistente Thera"
+  }
+}

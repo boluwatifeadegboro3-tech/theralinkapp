@@ -1,4 +1,5 @@
 import { isRouteErrorResponse, useRouteError } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ErrorFallback } from '@/components/ErrorFallback';
 
 /**
@@ -11,6 +12,7 @@ import { ErrorFallback } from '@/components/ErrorFallback';
  * code) — this makes that boundary show the same on-brand fallback instead.
  */
 export function RouteErrorBoundary() {
+  const { t } = useTranslation('common');
   const error = useRouteError();
   console.error('RouteErrorBoundary caught an error:', error);
 
@@ -23,7 +25,7 @@ export function RouteErrorBoundary() {
   return (
     <ErrorFallback
       error={message}
-      homeLabel="Go to Home"
+      homeLabel={t('errorUi.fallback.goToHome')}
       onGoHome={() => { window.location.href = '/'; }}
     />
   );

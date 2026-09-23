@@ -1,8 +1,10 @@
 import { useEffect, useState, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { Check, Sparkles, MessageCircle, Infinity, Moon, Brain } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import type { TFunction } from 'i18next';
 import {
   Dialog,
   DialogContent,
@@ -10,17 +12,20 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 
-const premiumFeatures = [
-  { icon: MessageCircle, text: 'Unlimited AI coaching with memory' },
-  { icon: Infinity, text: 'Unlimited Spiral Interruption & Calm-Now' },
-  { icon: Brain, text: 'Context-aware personalized responses' },
-  { icon: Moon, text: 'Night-time mode' },
-  { icon: Sparkles, text: 'Priority access to new features' },
-];
+function premiumFeatures(t: TFunction) {
+  return [
+    { icon: MessageCircle, text: t('subscriptionSuccessModal.features.unlimitedCoaching') },
+    { icon: Infinity, text: t('subscriptionSuccessModal.features.unlimitedSpiralCalmNow') },
+    { icon: Brain, text: t('subscriptionSuccessModal.features.contextAware') },
+    { icon: Moon, text: t('subscriptionSuccessModal.features.nightMode') },
+    { icon: Sparkles, text: t('subscriptionSuccessModal.features.priorityAccess') },
+  ];
+}
 
 import { OVERLAY_PRIORITY, useOverlaySlot } from '@/lib/overlayQueue';
 
 export function SubscriptionSuccessModal() {
+  const { t } = useTranslation('subscription');
   const [searchParams, setSearchParams] = useSearchParams();
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
@@ -76,20 +81,20 @@ export function SubscriptionSuccessModal() {
               <Check className="h-8 w-8 text-primary-foreground" />
             </motion.div>
             <span className="text-2xl font-bold text-foreground">
-              Welcome to Premium! 🎉
+              {t('subscriptionSuccessModal.welcomeTitle')}
             </span>
           </DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4 py-4">
           <p className="text-center text-muted-foreground">
-            Thank you for subscribing! You now have access to all premium features.
+            {t('subscriptionSuccessModal.thankYou')}
           </p>
 
           <div className="bg-muted/50 rounded-lg p-4 space-y-3">
-            <h4 className="font-medium text-foreground text-sm">Your unlocked features:</h4>
+            <h4 className="font-medium text-foreground text-sm">{t('subscriptionSuccessModal.unlockedFeatures')}</h4>
             <AnimatePresence>
-              {premiumFeatures.map((feature, i) => (
+              {premiumFeatures(t).map((feature, i) => (
                 <motion.div
                   key={feature.text}
                   initial={{ opacity: 0, x: -20 }}
@@ -108,7 +113,7 @@ export function SubscriptionSuccessModal() {
 
           <div className="bg-primary/5 border border-primary/20 rounded-lg p-3 text-center">
             <p className="text-sm text-muted-foreground">
-              A receipt has been sent to your email from Stripe.
+              {t('subscriptionSuccessModal.receiptNotice')}
             </p>
           </div>
         </div>
@@ -116,10 +121,10 @@ export function SubscriptionSuccessModal() {
         <div className="flex flex-col gap-2">
           <Button onClick={handleExplore} className="w-full">
             <MessageCircle className="mr-2 h-4 w-4" />
-            Try AI Coaching Now
+            {t('subscriptionSuccessModal.tryAiCoaching')}
           </Button>
           <Button variant="outline" onClick={handleClose} className="w-full">
-            Continue to Dashboard
+            {t('subscriptionSuccessModal.continueToDashboard')}
           </Button>
         </div>
       </DialogContent>

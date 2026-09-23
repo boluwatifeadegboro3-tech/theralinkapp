@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { X, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -17,45 +19,40 @@ interface SequenceStep {
   hold?: boolean;
 }
 
-const BREATHING_SEQUENCE: SequenceStep[] = [
-  { instruction: 'Breathe in slowly...', duration: 4, breatheIn: true },
-  { instruction: 'Hold...', duration: 4, hold: true },
-  { instruction: 'Breathe out slowly...', duration: 6, breatheOut: true },
-  { instruction: 'Breathe in slowly...', duration: 4, breatheIn: true },
-  { instruction: 'Hold...', duration: 4, hold: true },
-  { instruction: 'Breathe out slowly...', duration: 6, breatheOut: true },
-  { instruction: 'Breathe in slowly...', duration: 4, breatheIn: true },
-  { instruction: 'Hold...', duration: 4, hold: true },
-  { instruction: 'Breathe out slowly...', duration: 6, breatheOut: true },
-  { instruction: 'You are safe. You are here.', duration: 4 },
-];
-
-const GROUNDING_SEQUENCE: SequenceStep[] = [
-  { instruction: 'Look around. Name 5 things you can see.', duration: 10 },
-  { instruction: 'Touch something near you. Notice 4 textures.', duration: 8 },
-  { instruction: 'Listen. Notice 3 sounds around you.', duration: 8 },
-  { instruction: 'Notice 2 things you can smell.', duration: 6 },
-  { instruction: 'Notice 1 thing you can taste.', duration: 5 },
-  { instruction: 'You are grounded. You are present.', duration: 4 },
-];
-
-const BODY_SCAN_SEQUENCE: SequenceStep[] = [
-  { instruction: 'Feel your feet on the ground.', duration: 5 },
-  { instruction: 'Relax your legs. Let them be heavy.', duration: 5 },
-  { instruction: 'Soften your belly. Release tension.', duration: 5 },
-  { instruction: 'Drop your shoulders down.', duration: 5 },
-  { instruction: 'Unclench your jaw.', duration: 4 },
-  { instruction: 'Relax your forehead.', duration: 4 },
-  { instruction: 'Your body is settling.', duration: 5 },
-];
-
-const SEQUENCES: Record<SequenceType, SequenceStep[]> = {
-  'breathing': BREATHING_SEQUENCE,
-  'grounding': GROUNDING_SEQUENCE,
-  'body-scan': BODY_SCAN_SEQUENCE,
-};
+const getSequences = (t: TFunction): Record<SequenceType, SequenceStep[]> => ({
+  'breathing': [
+    { instruction: t('sequencePage.breathing.breatheIn'), duration: 4, breatheIn: true },
+    { instruction: t('sequencePage.breathing.hold'), duration: 4, hold: true },
+    { instruction: t('sequencePage.breathing.breatheOut'), duration: 6, breatheOut: true },
+    { instruction: t('sequencePage.breathing.breatheIn'), duration: 4, breatheIn: true },
+    { instruction: t('sequencePage.breathing.hold'), duration: 4, hold: true },
+    { instruction: t('sequencePage.breathing.breatheOut'), duration: 6, breatheOut: true },
+    { instruction: t('sequencePage.breathing.breatheIn'), duration: 4, breatheIn: true },
+    { instruction: t('sequencePage.breathing.hold'), duration: 4, hold: true },
+    { instruction: t('sequencePage.breathing.breatheOut'), duration: 6, breatheOut: true },
+    { instruction: t('sequencePage.breathing.safeHere'), duration: 4 },
+  ],
+  'grounding': [
+    { instruction: t('sequencePage.grounding.see'), duration: 10 },
+    { instruction: t('sequencePage.grounding.touch'), duration: 8 },
+    { instruction: t('sequencePage.grounding.listen'), duration: 8 },
+    { instruction: t('sequencePage.grounding.smell'), duration: 6 },
+    { instruction: t('sequencePage.grounding.taste'), duration: 5 },
+    { instruction: t('sequencePage.grounding.groundedPresent'), duration: 4 },
+  ],
+  'body-scan': [
+    { instruction: t('sequencePage.bodyScan.feet'), duration: 5 },
+    { instruction: t('sequencePage.bodyScan.legs'), duration: 5 },
+    { instruction: t('sequencePage.bodyScan.belly'), duration: 5 },
+    { instruction: t('sequencePage.bodyScan.shoulders'), duration: 5 },
+    { instruction: t('sequencePage.bodyScan.jaw'), duration: 4 },
+    { instruction: t('sequencePage.bodyScan.forehead'), duration: 4 },
+    { instruction: t('sequencePage.bodyScan.settling'), duration: 5 },
+  ],
+});
 
 export default function EmergencyCalm() {
+  const { t } = useTranslation('emergency');
   usePageMeta(PAGE_META.emergencyCalm);
   const navigate = useNavigate();
   const { goBack } = useSmartBack('/dashboard');
@@ -81,6 +78,7 @@ export default function EmergencyCalm() {
     }
   }, [startParam]);
 
+  const SEQUENCES = getSequences(t);
   const sequence = selectedSequence ? SEQUENCES[selectedSequence] : null;
   const step = sequence && currentStep < sequence.length ? sequence[currentStep] : null;
 
@@ -138,43 +136,43 @@ export default function EmergencyCalm() {
         <button
           onClick={handleExit}
           className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground transition-colors"
-          aria-label="Exit calming exercise"
+          aria-label={t('sequencePage.exitCalmingExercise')}
         >
           <X className="h-6 w-6" />
         </button>
 
         <div className="max-w-md w-full text-center space-y-8">
           <div>
-            <h1 className="text-2xl font-bold text-foreground mb-2">You're safe here</h1>
-            <p className="text-muted-foreground">Choose what feels right for you now.</p>
+            <h1 className="text-2xl font-bold text-foreground mb-2">{t('sequencePage.safeHereTitle')}</h1>
+            <p className="text-muted-foreground">{t('sequencePage.chooseWhatFeelsRight')}</p>
           </div>
 
           <div className="space-y-4">
             <button
               onClick={() => startSequence('breathing')}
-              aria-label="Start Breathing Reset: 60 seconds of paced breathing"
+              aria-label={t('sequencePage.startBreathingAria')}
               className="w-full p-6 rounded-xl bg-primary/10 border border-primary/20 hover:bg-primary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
             >
-              <h3 className="font-semibold text-foreground mb-1">Breathing Reset</h3>
-              <p className="text-sm text-muted-foreground">60 seconds of paced breathing</p>
+              <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.breathingResetTitle')}</h3>
+              <p className="text-sm text-muted-foreground">{t('sequencePage.breathingResetDesc')}</p>
             </button>
 
             <button
               onClick={() => startSequence('grounding')}
-              aria-label="Start 5-4-3-2-1 Grounding: sensory awareness exercise"
+              aria-label={t('sequencePage.startGroundingAria')}
               className="w-full p-6 rounded-xl bg-secondary/10 border border-secondary/20 hover:bg-secondary/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
             >
-              <h3 className="font-semibold text-foreground mb-1">5-4-3-2-1 Grounding</h3>
-              <p className="text-sm text-muted-foreground">Sensory awareness exercise</p>
+              <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.groundingTitle')}</h3>
+              <p className="text-sm text-muted-foreground">{t('sequencePage.groundingDesc')}</p>
             </button>
 
             <button
               onClick={() => startSequence('body-scan')}
-              aria-label="Start Quick Body Scan: release tension in 45 seconds"
+              aria-label={t('sequencePage.startBodyScanAria')}
               className="w-full p-6 rounded-xl bg-accent/50 border border-border hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 transition-colors text-left"
             >
-              <h3 className="font-semibold text-foreground mb-1">Quick Body Scan</h3>
-              <p className="text-sm text-muted-foreground">Release tension in 45 seconds</p>
+              <h3 className="font-semibold text-foreground mb-1">{t('sequencePage.bodyScanTitle')}</h3>
+              <p className="text-sm text-muted-foreground">{t('sequencePage.bodyScanDesc')}</p>
             </button>
           </div>
 
@@ -183,7 +181,7 @@ export default function EmergencyCalm() {
             className="w-full flex items-center justify-center gap-2 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-md py-1"
           >
             <MessageCircle className="h-4 w-4" />
-            Want to talk it through instead?
+            {t('sequencePage.wantToTalkInstead')}
           </button>
         </div>
       </div>
@@ -204,9 +202,9 @@ export default function EmergencyCalm() {
           </motion.div>
 
           <div>
-            <h2 className="text-2xl font-bold text-foreground mb-2">You did it</h2>
+            <h2 className="text-2xl font-bold text-foreground mb-2">{t('sequencePage.youDidIt')}</h2>
             <p className="text-muted-foreground">
-              Take a moment. You are here. You are okay.
+              {t('sequencePage.takeAMoment')}
             </p>
           </div>
 
@@ -216,21 +214,21 @@ export default function EmergencyCalm() {
               className="w-full"
               onClick={resetAndChoose}
             >
-              Try Another Exercise
+              {t('sequencePage.tryAnotherExercise')}
             </Button>
             <Button
               variant="ghost"
               className="w-full"
               onClick={handleExit}
             >
-              I'm Feeling Better
+              {t('sequencePage.feelingBetter')}
             </Button>
             <button
               onClick={() => navigate('/thera?from=emergency_calm')}
               className="w-full flex items-center justify-center gap-2 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-md py-1"
             >
               <MessageCircle className="h-4 w-4" />
-              Still struggling? Talk it through
+              {t('sequencePage.stillStrugglingTalk')}
             </button>
           </div>
         </div>
@@ -245,7 +243,7 @@ export default function EmergencyCalm() {
       <button
         onClick={handleExit}
         className="absolute top-4 right-4 p-2 text-muted-foreground hover:text-foreground transition-colors z-10"
-        aria-label="Exit calming exercise"
+        aria-label={t('sequencePage.exitCalmingExercise')}
       >
         <X className="h-6 w-6" />
       </button>

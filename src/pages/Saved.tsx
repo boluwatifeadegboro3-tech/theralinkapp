@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { formatDistanceToNow } from '@/lib/dateFormat';
 import { ArrowLeft, BookmarkCheck, Check, ChevronRight, X } from 'lucide-react';
 import { useSavedWork } from '@/hooks/useSavedWork';
@@ -7,12 +8,13 @@ import { Button } from '@/components/ui/button';
 
 /** Everything the user started and can come back to, deep-linked to where it lives. */
 export default function Saved() {
+  const { t } = useTranslation('dashboard');
   const { items, loading, markDone, remove } = useSavedWork(100);
   const navigate = useNavigate();
 
   usePageMeta({
-    title: 'Your saved work | TheraLink',
-    description: 'Pick up anything you started: tools, tracks and journal drafts, all in one place.',
+    title: t('savedWork.meta.title'),
+    description: t('savedWork.meta.description'),
   });
 
   return (
@@ -23,23 +25,23 @@ export default function Saved() {
           onClick={() => navigate('/dashboard')}
           className="mb-4 h-auto gap-1.5 px-0 text-sm text-muted-foreground hover:bg-transparent hover:text-foreground"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to dashboard
+          <ArrowLeft className="h-4 w-4" /> {t('savedWork.backToDashboard')}
         </Button>
 
         <h1 className="text-xl font-semibold text-foreground flex items-center gap-2 mb-1">
           <BookmarkCheck className="h-5 w-5 text-primary" />
-          Your saved work
+          {t('savedWork.heading')}
         </h1>
         <p className="text-sm text-muted-foreground mb-5">
-          Things you started and can come back to. Finished items leave this list.
+          {t('savedWork.subtitle')}
         </p>
 
-        {loading && <p className="text-sm text-muted-foreground">Loading…</p>}
+        {loading && <p className="text-sm text-muted-foreground">{t('savedWork.loading')}</p>}
 
         {!loading && items.length === 0 && (
           <div className="bg-card border border-border/50 rounded-xl p-6 text-center">
             <p className="text-sm text-muted-foreground">
-              Nothing waiting for you right now. Anything you start and do not finish will show up here.
+              {t('savedWork.emptyState')}
             </p>
           </div>
         )}
@@ -75,9 +77,9 @@ export default function Saved() {
                 </span>
                 <div className="ml-auto flex items-center gap-1">
                   <Button variant="outline" size="sm" onClick={() => markDone(item)} className="h-8 gap-1.5 px-3 text-xs">
-                    <Check className="h-3.5 w-3.5" /> Done
+                    <Check className="h-3.5 w-3.5" /> {t('savedWork.done')}
                   </Button>
-                  <Button variant="ghost" size="icon" onClick={() => remove(item)} aria-label={`Remove ${item.label} from saved work`} title="Remove from saved work" className="h-8 w-8 text-muted-foreground hover:text-destructive">
+                  <Button variant="ghost" size="icon" onClick={() => remove(item)} aria-label={t('savedWork.removeAriaLabel', { label: item.label })} title={t('savedWork.removeTitle')} className="h-8 w-8 text-muted-foreground hover:text-destructive">
                     <X className="h-4 w-4" />
                   </Button>
                 </div>

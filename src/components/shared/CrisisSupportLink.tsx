@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { LifeBuoy } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import {
   Dialog,
   DialogContent,
@@ -25,7 +26,8 @@ interface Props {
  * A quiet, always-available way to reach crisis support from any surface.
  * Never gated behind product logic — real emergencies must never depend on it.
  */
-export function CrisisSupportLink({ label = 'Need urgent help?', className = '', openSignal }: Props) {
+export function CrisisSupportLink({ label, className = '', openSignal }: Props) {
+  const { t } = useTranslation('support');
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -40,12 +42,12 @@ export function CrisisSupportLink({ label = 'Need urgent help?', className = '',
           className={`inline-flex items-center gap-1.5 text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground transition-colors ${className}`}
         >
           <LifeBuoy className="h-3.5 w-3.5" aria-hidden />
-          {label}
+          {label ?? t('crisisSupportLink.defaultLabel')}
         </button>
       </DialogTrigger>
       <DialogContent className="max-w-md max-h-[85vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Urgent support</DialogTitle>
+          <DialogTitle>{t('crisisSupportLink.dialogTitle')}</DialogTitle>
         </DialogHeader>
         <CrisisSupport />
       </DialogContent>

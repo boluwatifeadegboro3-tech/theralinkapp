@@ -4,7 +4,7 @@
     "backToDashboard": "Gösterge Paneli"
   },
   "emergency": {
-    "title": "Acil Hizmetler",
+    "title": "Acil Yardım Hizmetleri",
     "description": "Hayatı tehdit eden durumlar için anında yardım almak üzere yerel acil durum numaranızı arayın.",
     "call": "Ara",
     "police": "Polis",
@@ -17,7 +17,7 @@
     "australia": "Avustralya",
     "worksInEU": "AB ve birçok diğer ülkede çalışır",
     "policeFireMedical": "Polis, İtfaiye, Sağlık",
-    "emergencyServices": "Acil servisler",
+    "emergencyServices": "Acil yardım hizmetleri",
     "tapToCall": "Aramak için bir numaraya dokunun. Hangisini kullanacağınızdan emin değilseniz, 112'yi deneyin (birçok ülkede çalışır)."
   },
   "crisis": {
@@ -35,7 +35,7 @@
     "tip2": "Gördüğünüz 5 şeyi, hissettiğiniz 4 şeyi, duyduğunuz 3 şeyi adlandırın.",
     "tip3": "Mümkünse daha güvenli, daha aydınlık bir yere geçin.",
     "breathing": "Kutu Nefesi",
-    "breathingDesc": "4 saniye nefes al, 4 saniye tut, 4 saniye nefes ver, 4 saniye tut",
+    "breathingDesc": "4 saniye nefes al, 4 saniye tut, 4 saniye ver, 4 saniye tut",
     "fiveSenses": "5-4-3-2-1 Tekniği",
     "fiveSensesDesc": "Gördüğünüz 5 şeye, duyduğunuz 4 şeye, hissettiğiniz 3 şeye, kokladığınız 2 şeye, tattığınız 1 şeye dikkat edin",
     "coldWater": "Soğuk Su",
@@ -46,10 +46,10 @@
     "articles": "Makaleler",
     "videos": "Videolar",
     "apps": "Önerilen Uygulamalar",
-    "inCountry": "{{country}}'deki Kaynaklar",
+    "inCountry": "{{country}} içindeki kaynaklar",
     "globalResources": "Küresel Kaynaklar",
     "byCountry": "Ülkelere Göre Kaynaklar",
-    "visitWebsite": "Web Sitesini Ziyaret Edin",
+    "visitWebsite": "Web Sitesini Ziyaret Et",
     "varyByCountry": "Acil servisler ülkeye göre değişir.",
     "noResourcesNotice": "Acil tehlike altındaysanız, yerel acil durum numaranızla iletişime geçin. {{country}} için henüz belirli kriz kaynakları listelememiş durumdayız.",
     "howToFind": "Yerel yardım nasıl bulunur:",
@@ -62,14 +62,14 @@
     "title": "Şimdi Sakinleş",
     "subtitle": "Acil durum düzenleme araçları",
     "startExercise": "Egzersize Başla",
-    "breathe": "Benimle Nefes Al",
+    "breathe": "Benimle nefes al",
     "youAreSafe": "Güvendesin"
   },
   "professional": {
     "title": "Profesyonel Yardım",
     "findTherapist": "Terapist Bul",
     "talkToSomeone": "Biriyle Konuş",
-    "scheduleSession": "Seans Programla"
+    "scheduleSession": "Görüşme Planla"
   },
   "safety": {
     "title": "Güvenlik Planlaması",

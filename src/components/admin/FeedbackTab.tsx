@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { useTranslation } from 'react-i18next';
 
 interface FeedbackItem {
   id: string;
@@ -21,6 +22,7 @@ interface FeedbackTabProps {
 }
 
 export function FeedbackTab({ profiles }: FeedbackTabProps) {
+  const { t } = useTranslation('admin');
   const [feedback, setFeedback] = useState<FeedbackItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState<FilterType>('all');
@@ -41,7 +43,7 @@ export function FeedbackTab({ profiles }: FeedbackTabProps) {
 
   const getUserEmail = (userId: string) => {
     const profile = profiles.find(p => p.id === userId);
-    return profile?.email || 'Unknown user';
+    return profile?.email || t('feedbackTab.unknownUser');
   };
 
   const getTypeIcon = (type: string) => {
@@ -54,9 +56,9 @@ export function FeedbackTab({ profiles }: FeedbackTabProps) {
 
   const getTypeLabel = (type: string) => {
     switch (type) {
-      case 'bug': return 'Bug Report';
-      case 'feature': return 'Feature Suggestion';
-      default: return 'Other';
+      case 'bug': return t('feedbackTab.typeBug');
+      case 'feature': return t('feedbackTab.typeFeature');
+      default: return t('feedbackTab.typeOther');
     }
   };
 
@@ -71,7 +73,7 @@ export function FeedbackTab({ profiles }: FeedbackTabProps) {
   const filtered = filter === 'all' ? feedback : feedback.filter(f => f.feedback_type === filter);
 
   if (loading) {
-    return <div className="text-center py-8 text-muted-foreground">Loading feedback...</div>;
+    return <div className="text-center py-8 text-muted-foreground">{t('feedbackTab.loading')}</div>;
   }
 
   return (
@@ -79,7 +81,7 @@ export function FeedbackTab({ profiles }: FeedbackTabProps) {
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold flex items-center gap-2">
           <MessageSquare className="h-5 w-5" />
-          User Feedback ({filtered.length})
+          {t('feedbackTab.heading', { count: filtered.length })}
         </h2>
       </div>
 
@@ -92,13 +94,13 @@ export function FeedbackTab({ profiles }: FeedbackTabProps) {
             onClick={() => setFilter(type)}
             className="text-xs"
           >
-            {type === 'all' ? 'All' : getTypeLabel(type)}
+            {type === 'all' ? t('feedbackTab.filterAll') : getTypeLabel(type)}
           </Button>
         ))}
       </div>
 
       {filtered.length === 0 ? (
-        <div className="text-center py-12 text-muted-foreground">No feedback submissions yet.</div>
+        <div className="text-center py-12 text-muted-foreground">{t('feedbackTab.noFeedback')}</div>
       ) : (
         <div className="space-y-3">
           {filtered.map(item => (
@@ -115,8 +117,8 @@ export function FeedbackTab({ profiles }: FeedbackTabProps) {
                 </div>
                 <p className="text-sm">{item.message}</p>
                 <div className="flex items-center justify-between text-xs text-muted-foreground flex-wrap gap-1">
-                  <span>From: {getUserEmail(item.user_id)}</span>
-                  {item.page_url && <span className="truncate max-w-[250px]">Page: {item.page_url}</span>}
+                  <span>{t('feedbackTab.from', { email: getUserEmail(item.user_id) })}</span>
+                  {item.page_url && <span className="truncate max-w-[250px]">{t('feedbackTab.page', { url: item.page_url })}</span>}
                 </div>
               </CardContent>
             </Card>

@@ -128,5 +128,357 @@
         "hint": "Bir örüntüyü adlandırmak tesellinden daha yardımcı olacaksa Thera doğrudan, hatta sert olabilir. Güvenlikle ilgili bir konuşmada asla."
       }
     }
+  },
+  "profilePage": {
+    "description": "Theralink kimliğiniz ve ilerlemeniz.",
+    "focusAreas": "Odak Alanları",
+    "focusAreasSelected": "{{count}} seçildi. Güncellemek için dokunun.",
+    "focusAreasEmpty": "Şu anda neler taşıdığınızı Theralink'e söyleyin.",
+    "settingsLinkDescription": "Tercihler, bildirimler, gizlilik, güvenlik ve daha fazlası.",
+    "connectTherapist": "Bir terapistle bağlantı kurun",
+    "theraTone": "Thera sizinle nasıl konuşuyor",
+    "founderView": "Kurucu görünümü →",
+    "invalidNickname": "Geçersiz takma ad",
+    "invalidNicknameDescription": "Takma ad yalnızca harf, rakam, boşluk, tire ve alt çizgi içerebilir.",
+    "settingsSavedDescription": "Değişiklikleriniz kaydedildi.",
+    "genericErrorDescription": "Bir şeyler ters gitti.",
+    "title": "Profil",
+    "settingsLinkTitle": "Ayarlar",
+    "couldNotSaveNickname": "Takma ad kaydedilemedi",
+    "couldNotSaveLocation": "Konum kaydedilemedi",
+    "couldNotSave": "Kaydedilemedi",
+    "settingsSaved": "Ayarlar kaydedildi",
+    "genericError": "Hata"
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "Bildirim ayarları · Theralink",
+    "pageDescription": "Bildirim tercihlerinizi yönetin.",
+    "heading": "Bildirim ayarları",
+    "subheading": "Theralink'in size gönderdiği hatırlatmaları, dürtmeleri ve e-postaları kontrol edin.",
+    "couldNotSave": "Kaydedilemedi"
+  },
+  "aiConsentSettings": {
+    "intro": "Theralink'in yapay zekasının neler yapabileceğini siz seçersiniz. Bu ayarlar yalnızca uygulama içinde değil, sunucularımızda da uygulanır. İçeriğiniz asla yapay zeka modellerini eğitmek için kullanılmaz.",
+    "rows": {
+      "aiFeatures": {
+        "title": "Yapay zeka desteği (Thera)",
+        "description": "Tüm yapay zeka özelliklerini durdurmak için kapatın. Bu kapalıyken yazdığınız hiçbir şey bir yapay zeka modeline gönderilmez."
+      },
+      "personalization": {
+        "title": "Kişiselleştirilmiş öneriler",
+        "description": "Thera'nın, Bugünün Odağı'nı ve içgörüleri şekillendirmek için check-in'lerinizi ve yansımalarınızı kullanmasına izin verir."
+      },
+      "memory": {
+        "title": "Seanslar arasında şeyleri hatırla",
+        "description": "Sizin için önemli olan şeyler hakkında kısa notlar kaydeder, böylece kendinizi tekrar etmek zorunda kalmazsınız."
+      },
+      "therapistSharing": {
+        "title": "Özetleri terapistimle paylaş",
+        "description": "Yalnızca bir terapiste bağlıysanız geçerlidir. Otomatik seans özetlerini ve bültenleri kontrol eder."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "Bir hata bildirin",
+    "description": "Neyin ters gittiğini bize anlatın. Raporunuz doğrudan TheraLink ekibine ulaşır.",
+    "emailLink": "Ya da bir ek dosyayla bize e-posta gönderin",
+    "sending": "Gönderiliyor…",
+    "submit": "Rapor gönder",
+    "errors": {
+      "tooShort": "Lütfen sorunu biraz daha ayrıntılı açıklayın.",
+      "notSignedIn": "Bir hata bildirmek için oturum açmış olmanız gerekir."
+    },
+    "toasts": {
+      "sendFailed": "Rapor gönderilemedi. Lütfen bunun yerine info@theralinkapp.me adresine e-posta gönderin.",
+      "sent": "Teşekkürler — raporunuz ekibe gönderildi."
+    },
+    "placeholder": "Ne oldu? Hangi ekranda? Ne bekliyordunuz?"
+  },
+  "circleMemberships": {
+    "title": "Çevrelerim",
+    "description": "Katıldığınız akran destek çevreleri.",
+    "loading": "Yükleniyor...",
+    "emptyState": "Henüz herhangi bir akran çevresine katılmadınız.",
+    "browseCircles": "Çevrelere Göz At",
+    "browseMoreCircles": "Daha Fazla Çevreye Göz At",
+    "leaveDialog": {
+      "title": "Çevreden Ayrıl?",
+      "description": "\"{{title}}\" çevresinden ayrılmak istediğinizden emin misiniz? Daha sonra her zaman tekrar katılabilirsiniz, ancak bekleme listesine alınabilirsiniz.",
+      "leaving": "Ayrılıyor...",
+      "confirm": "Çevreden Ayrıl"
+    },
+    "toasts": {
+      "leaveFailed": "Çevreden ayrılınamadı. Lütfen tekrar deneyin.",
+      "leftTitle": "Çevreden ayrıldınız",
+      "leftDescription": "\"{{title}}\" çevresinden ayrıldınız",
+      "errorTitle": "Hata"
+    },
+    "waitlistBadge": "Bekleme Listesi"
+  },
+  "connectTherapistCard": {
+    "title": "Bir terapistle bağlantı kurun",
+    "descriptionConnected": "Bağlısınız. Paylaşmayı seçtiğiniz her şey onlara gider.",
+    "descriptionNotConnected": "Terapistinizden bir davetiniz mi var? Bağlantıyı veya kodu buraya ekleyin.",
+    "connectedWithPrefix": "Bağlantılı:",
+    "view": "Görüntüle",
+    "findTherapist": "Ya da bir terapist bulun",
+    "defaultTherapistName": "terapistiniz"
+  },
+  "dangerZoneCard": {
+    "title": "Tehlikeli Bölge",
+    "description": "Hesabınızı silmek verilerinizi anonimleştirecektir. Güvenlikle ilgili kayıtlar saklanabilir.",
+    "deleteAccount": "Hesabı Sil",
+    "notAuthenticatedError": "Kimlik doğrulanmadı",
+    "genericError": "Bir şeyler ters gitti.",
+    "dialog": {
+      "title": "Hesap Silinsin mi?",
+      "description": "Bu işlem geri alınamaz. Profil verileriniz anonimleştirilecek, ancak güvenlikle ilgili kayıtlar uyumluluk amacıyla saklanabilir.",
+      "confirm": "Evet, Hesabımı Sil",
+      "deleting": "Siliniyor..."
+    },
+    "toasts": {
+      "deletedTitle": "Hesap silindi",
+      "deletedDescription": "Hesabınız kalıcı olarak silindi.",
+      "errorTitle": "Hata"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "Keşfedilebilirlik",
+    "sectionHeading": "Yeni danışanlar tarafından bulunabilir olun",
+    "sectionDescription": "Theralink sizi herkese açık 'Terapist Bul' sayfamızda listeleyebilir. Listelenip listelenmeyeceğinizi siz kontrol edersiniz. Değişiklikler anında yayına girer.",
+    "listMeLabel": "Beni Theralink'in Terapist Bul sayfasında listele",
+    "liveBadge": "Yayında",
+    "allFieldsRequired": "Yayına girmek için tüm alanlar zorunludur. Düzenlemeler anında kaydedilir ve yeniden yayınlanır.",
+    "displayNameLabel": "Herkese açık görünen ad",
+    "photoLabel": "Fotoğraf",
+    "modalityLabel": "Yaklaşım türü",
+    "modalityPlaceholder": "örn. Bütünleştirici",
+    "regionLabel": "Bölge veya şehir (Birleşik Krallık)",
+    "regionPlaceholder": "örn. Londra, Manchester",
+    "bioLabel": "Herkese açık biyografi (2 cümle, en fazla 280 karakter)",
+    "languagesLabel": "Konuşulan diller",
+    "accreditationBodyPlaceholder": "örn. BACP",
+    "accreditationNumberLabel": "Kayıt numarası",
+    "showAccreditationLabel": "Akreditasyonumu herkese açık göster",
+    "focusAreasLabel": "Neyle yardımcı olduğum",
+    "focusAreasPlaceholder": "Kendi eklemenizi yapın (örn. Doğum sonrası kaygı). Enter'a basın",
+    "sessionFormatLabel": "Seans formatı",
+    "acceptingClientsLabel": "Şu anda yeni danışan kabul ediyorum",
+    "saveChanges": "Değişiklikleri kaydet",
+    "saveAndGoLive": "Kaydet ve yayına al",
+    "deleteProfileButton": "Herkese açık profilimi sil",
+    "deleteProfileHint": "Sizi Terapist Bul'dan kaldırır ve herkese açık liste bilgilerinizi temizler. Hesabınız etkilenmez.",
+    "confirmDeleteProfile": "Herkese açık profiliniz silinsin mi?\n\nBu, sizi Terapist Bul'dan kaldırır ve herkese açık liste bilgilerinizi (fotoğraf, biyografi, odak alanları vb.) temizler. Hesabınız ve özel verileriniz etkilenmez. Listenizi istediğiniz zaman yeniden oluşturabilirsiniz.",
+    "sessionFormats": {
+      "in_person": "Yüz yüze",
+      "online": "Çevrimiçi",
+      "both": "İkisi de"
+    },
+    "toasts": {
+      "updateFailedTitle": "Listeniz güncellenemedi",
+      "notChangedTitle": "Listeniz değişmedi",
+      "notChangedDescription": "Lütfen tekrar deneyin veya sorun devam ederse info@theralinkapp.me adresinden destek ekibiyle iletişime geçin.",
+      "liveTitle": "Terapist Bul'da yayındasınız",
+      "liveAddDetails": "Danışanların tam bir profil görmesi için aşağıya ayrıntılarınızı ekleyin.",
+      "removedTitle": "Herkese açık sayfadan kaldırıldı",
+      "removedDescription": "Terapist Bul'da görünmeyeceksiniz.",
+      "uploadFailedTitle": "Yükleme başarısız",
+      "allFieldsRequiredTitle": "Tüm alanlar zorunlu",
+      "allFieldsRequiredDescription": "Yayına girmeden önce lütfen her alanı doldurun.",
+      "bioTooLongTitle": "Biyografi çok uzun",
+      "bioTooLongDescription": "Lütfen biyografinizi 280 karakterin altında tutun.",
+      "liveClientsDescription": "Danışanlar artık sizi keşfedebilir ve size mesaj gönderebilir.",
+      "profileDeletedTitle": "Herkese açık profil silindi",
+      "profileDeletedDescription": "Artık Terapist Bul'da listelenmiyorsunuz.",
+      "errorTitle": "Hata",
+      "savedNotListedTitle": "Kaydedildi, ancak listelenmedi"
+    },
+    "bioCounter": "{{count}}/280",
+    "accreditationBodyLabel": "Akreditasyon kurumu",
+    "saving": "Kaydediliyor…",
+    "modalitySuggestions": [
+      "Bütünleştirici",
+      "BDT",
+      "Psikodinamik",
+      "Kişi merkezli",
+      "Hümanist",
+      "EMDR",
+      "Şema"
+    ],
+    "languageOptions": [
+      "İngilizce",
+      "İspanyolca",
+      "Fransızca",
+      "Almanca",
+      "İtalyanca",
+      "Portekizce",
+      "Lehçe",
+      "Arapça",
+      "Urduca",
+      "Hintçe",
+      "Mandarin Çincesi",
+      "Kantonca"
+    ]
+  },
+  "notificationSettingsCard": {
+    "description": "Hangi güncellemeleri almak istediğinizi seçin.",
+    "dailyQuote": {
+      "label": "Günlük İlham Verici Söz",
+      "description": "Her gün kişiselleştirilmiş, motive edici bir söz alın"
+    },
+    "circleReminders": {
+      "label": "Çevre Oturumu Hatırlatıcıları",
+      "description": "Akran çevresi oturumlarınızdan önce bildirim alın"
+    },
+    "weeklySummary": {
+      "label": "Haftalık İlerleme Özeti",
+      "description": "İyi oluş yolculuğunuzun haftalık özetini alın"
+    },
+    "milestones": {
+      "label": "Kilometre Taşı Başarıları",
+      "description": "Yeni kilometre taşlarına ulaştığınızda kutlayın"
+    },
+    "checkinReminder": {
+      "label": "Günlük Check-in Hatırlatıcısı",
+      "description": "Günlük check-in'inizi tamamlamanız için nazik bir dürtme"
+    },
+    "title": "Bildirimler"
+  },
+  "nudgeTimeCard": {
+    "title": "Tercih edilen dürtme zamanı",
+    "description": "Size ne zaman omzunuzdan hafifçe dokunmalıyız? Sürtünme check-in oranlarını düşürür, bu yüzden günde bir nazik dürtmeyle sınırlı tutuyoruz.",
+    "sendLabel": "Günlük dürtmemi şu zaman gönder…",
+    "placeholder": "Bir zaman seçin",
+    "options": {
+      "morning": "Sabah (09:00 civarı)",
+      "lunchtime": "Öğle vakti (13:00 civarı)",
+      "evening": "Akşam (19:00 civarı)",
+      "off": "Kapalı. Beni dürtme"
+    },
+    "toasts": {
+      "saveFailedTitle": "Kaydedilemedi"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "Check-in Geçmişini Temizle",
+    "clearHistoryDescription": "Tüm ruh hali check-in'lerinizi kalıcı olarak silin",
+    "retentionNotice": "Platform politikalarına uygun olarak bazı güvenlikle ilgili veriler saklanabilir.",
+    "dialog": {
+      "title": "Check-in Geçmişi Temizlensin mi?",
+      "description": "Bu, tüm ruh hali check-in'lerinizi kalıcı olarak silecektir. Bu işlem geri alınamaz. Eğilim verileriniz ve içgörüleriniz sıfırlanacaktır.",
+      "confirm": "Evet, Geçmişi Temizle",
+      "clearing": "Temizleniyor..."
+    },
+    "toasts": {
+      "clearedDescription": "Check-in geçmişiniz silindi.",
+      "errorDescription": "Check-in'ler temizlenemedi. Lütfen tekrar deneyin.",
+      "clearedTitle": "Check-in'ler temizlendi",
+      "errorTitle": "Hata"
+    },
+    "clearButton": "Temizle"
+  },
+  "pushNotificationCard": {
+    "title": "Hatırlatmalar",
+    "unsupportedDescription": "Bu cihaz veya tarayıcı bildirimleri desteklemiyor. Theralink'i yine de normal şekilde kullanabilirsiniz — hiçbir şey hatırlatmalara bağlı değildir.",
+    "supportedDescription": "Bu cihazda nazik dürtmeler. Zamanı siz seçersiniz ve her şeyi tek bir düğmeyle kapatabilirsiniz.",
+    "master": {
+      "blockedDescription": "Tarayıcınız tarafından engellendi. Bunları açmak için tarayıcı ayarlarınızda Theralink için bildirimlere izin verin.",
+      "enabledDescription": "Bu cihaz için hatırlatmaları açın.",
+      "label": "Bildirimler"
+    },
+    "dailyReminder": {
+      "label": "Günlük check-in hatırlatıcısı",
+      "description": "Yalnızca henüz check-in yapmadıysanız gönderilir."
+    },
+    "reminderTime": {
+      "label": "Hatırlatma zamanı",
+      "description": "Yerel saatinizde gönderilir."
+    },
+    "weeklyProgress": {
+      "label": "Haftalık ilerleme",
+      "description": "Pazar sabahı haftanızın nasıl geçtiğine dair bir bakış."
+    },
+    "focusReminders": {
+      "label": "Odak hatırlatmaları",
+      "description": "Seçtiğiniz odak, zaman aralığının sonuna geldiğinde."
+    },
+    "toasts": {
+      "notEnabledTitle": "Bildirimler etkinleştirilmedi",
+      "blockedDescription": "Tarayıcınız Theralink için bildirimleri engelliyor. Tarayıcı ayarlarınızdan izin verebilirsiniz.",
+      "genericFailDescription": "Bildirimleri şu anda açamadık.",
+      "onTitle": "Bildirimler açık",
+      "onDescription": "Yalnızca aşağıda seçtiklerinizi göndereceğiz.",
+      "offTitle": "Bildirimler kapalı"
+    }
+  },
+  "securityHealthCard": {
+    "title": "Güvenlik durumu",
+    "descriptionAllClear": "Her şey yolunda görünüyor. Dikkat gerektiren bir şey olursa size haber vereceğiz.",
+    "descriptionIssues": "Hesabınızı güvende tutmak için tek dokunuşla düzeltebileceğiniz birkaç şey var.",
+    "checking": "Hesabınız kontrol ediliyor…",
+    "allClear": "Her şey yolunda",
+    "checks": {
+      "emailNotVerified": {
+        "title": "E-posta doğrulanmadı",
+        "detail": "Erişiminizi kaybederseniz hesabınızı kurtarabilmek için e-postanızı doğrulayın."
+      },
+      "resendLink": "Bağlantıyı yeniden gönder",
+      "sending": "Gönderiliyor…",
+      "twoStepOff": {
+        "title": "İki adımlı doğrulama kapalı",
+        "detail": "Her girişte bir kimlik doğrulama uygulamasından kod ekleyin."
+      },
+      "turnOn": "Aç",
+      "staleSignIn": {
+        "title": "Uzun süredir giriş yapmadınız",
+        "detail": "30 günden fazla oldu. Oturumunuzu yenilemek için tekrar giriş yapın."
+      },
+      "reauthenticate": "Yeniden kimlik doğrula",
+      "changePassword": {
+        "title": "Şifrenizi güncelleyin",
+        "detail": "Birkaç ayda bir yapılacak iyi bir alışkanlık. Uzun ve benzersiz bir şey seçin."
+      },
+      "change": "Değiştir"
+    },
+    "toasts": {
+      "verificationSentTitle": "Doğrulama gönderildi",
+      "verificationSentDescription": "Bağlantı için {{email}} adresini kontrol edin.",
+      "resendFailedTitle": "Yeniden gönderilemedi"
+    }
+  },
+  "tourReplayCard": {
+    "title": "Ürün turu",
+    "therapistDescription": "Konsolunuzun rehberli turu: danışanlar, istekler, seanslar, notlar, ödevler ve keşfedilme.",
+    "clientDescription": "Theralink'in rehberli turu: check-in'ler, Thera, araçlarınız, rehberli yollar ve ilerleme.",
+    "cta": "Turu tekrar yap"
+  },
+  "twoStepVerificationCard": {
+    "title": "İki adımlı doğrulama",
+    "description": "Her girişte bir kimlik doğrulama uygulamasından ek bir kod ekleyin. Terapist hesapları için şiddetle önerilir.",
+    "notEnabledLabel": "Etkin değil",
+    "confirmDisable": "İki adımlı doğrulama kapatılsın mı? Bu, hesap güvenliğinizi azaltır.",
+    "qrAlt": "İki adımlı doğrulama QR kodu",
+    "manualCodeLabel": "Ya da bu kodu manuel olarak girin:",
+    "verifyAndEnable": "Doğrula ve etkinleştir",
+    "dialog": {
+      "title": "İki adımlı doğrulamayı kurun",
+      "description": "QR kodunu bir kimlik doğrulama uygulamasıyla (1Password, Authy, Google Authenticator) tarayın, ardından gösterdiği 6 haneli kodu girin."
+    },
+    "toasts": {
+      "alreadyEnabledDescription": "İki adımlı doğrulama bu hesap için zaten açık.",
+      "enrollFailedTitle": "Kayıt başlatılamadı",
+      "enabledTitle": "İki adımlı doğrulama etkinleştirildi",
+      "enabledDescription": "Bir sonraki girişte sizden bir kod istenecek.",
+      "verificationFailedTitle": "Doğrulama başarısız",
+      "disableFailedTitle": "Devre dışı bırakılamadı",
+      "disabledTitle": "İki adımlı doğrulama kapatıldı",
+      "alreadyEnabledTitle": "Zaten etkin"
+    },
+    "checking": "Kontrol ediliyor…",
+    "enabledLabel": "Etkin",
+    "turnOff": "Kapat",
+    "setUp": "Kur",
+    "codeLabel": "6 haneli kod",
+    "codePlaceholder": "123456"
   }
 }

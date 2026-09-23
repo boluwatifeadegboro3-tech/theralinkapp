@@ -41,5 +41,48 @@
     "yes": "Có",
     "no": "Không",
     "thankYou": "Cảm ơn bạn đã phản hồi"
+  },
+  "officialPage": {
+    "pageTitle": "Theralink chính thức | Xác minh tên miền và liên hệ của chúng tôi",
+    "pageDescription": "Cách xác nhận bạn đang sử dụng trang web chính thức của Theralink và liên hệ đúng địa chỉ Theralink thật.",
+    "trustCentre": "← Trung tâm Tin cậy",
+    "heading": "Theralink chính thức",
+    "intro": "Theralink là sản phẩm chăm sóc sức khỏe tinh thần dùng giữa các buổi trị liệu. Mọi người có thể tự sử dụng để điểm danh, suy ngẫm và nhận ra các khuôn mẫu, đồng thời có thể chọn chia sẻ một số thông tin nhất định với chuyên gia trị liệu khi có kết nối.",
+    "officialDomainTitle": "Tên miền chính thức",
+    "officialDomainBody": "Trang web chính thức duy nhất của chúng tôi là <1>{{domain}}</1> (bao gồm cả <3>www.{{domain}}</3>). Hãy kiểm tra thanh địa chỉ trước khi đăng nhập hoặc chia sẻ bất kỳ thông tin cá nhân nào.",
+    "confirmedEmailsTitle": "Địa chỉ email đã xác nhận",
+    "notFromUs": "Bất kỳ email nào không kết thúc bằng <1>@{{domain}}</1> đều không phải từ chúng tôi.",
+    "neverAskTitle": "Những điều chúng tôi không bao giờ yêu cầu",
+    "neverAskBody": "Theralink sẽ không bao giờ yêu cầu mật khẩu hay mã xác thực một lần của bạn qua email, tin nhắn hoặc điện thoại. Nếu bạn nhận được yêu cầu như vậy, đừng phản hồi và hãy báo cáo cho <1>{{email}}</1>.",
+    "beforeSharingTitle": "Trước khi chia sẻ bất kỳ thông tin nhạy cảm nào",
+    "beforeSharingBody": "Hãy xác nhận tên miền, xác nhận địa chỉ người gửi, và mở Theralink trực tiếp thay vì qua một liên kết được gửi cho bạn. Các tài khoản mạng xã hội chính thức sẽ được liệt kê tại đây khi được xác nhận.",
+    "footerDisclaimer": "Theralink không phải là dịch vụ khẩn cấp hay khủng hoảng và không được giám sát liên tục.",
+    "findCrisisSupport": "Tìm hỗ trợ khủng hoảng"
+  },
+  "crisisSupport": {
+    "disclaimer": "Theralink không phải là dịch vụ khẩn cấp hay khủng hoảng và không được giám sát liên tục. Nếu bạn có thể đang gặp nguy hiểm ngay lập tức, hãy liên hệ dịch vụ khẩn cấp tại địa phương ngay bây giờ.",
+    "ariaLabel": "Hỗ trợ khủng hoảng",
+    "chooseCountry": "Chọn quốc gia của bạn để xem hỗ trợ phù hợp",
+    "searchCountries": "Tìm quốc gia",
+    "noCountryFound": "Không tìm thấy quốc gia nào.",
+    "showingSupportFor": "Đang hiển thị hỗ trợ cho {{country}}.",
+    "browserSuggests": "Trình duyệt của bạn gợi ý {{country}}.",
+    "useCountry": "Dùng {{country}}",
+    "immediateDangerTitle": "Nếu bạn có thể đang gặp nguy hiểm ngay lập tức",
+    "callNumber": "Gọi {{number}} — {{label}}",
+    "callLine": "Gọi {{number}}",
+    "textLine": "Nhắn tin {{number}}",
+    "chatOnline": "Trò chuyện trực tuyến (mở {{hostname}})",
+    "sourceLine": "Nguồn: {{source}} · Xác minh lần cuối {{lastVerified}} · Lần xem xét tiếp theo {{nextReview}}",
+    "verifiedElsewhere": "Các đường dây hỗ trợ đã xác minh cho {{country}} được liệt kê trong danh bạ đối tác của chúng tôi.",
+    "contactLocalEmergency": "Liên hệ số khẩn cấp tại địa phương nếu bạn có thể đang gặp nguy hiểm ngay lập tức, hoặc mở danh bạ bên dưới để xem các đường dây hỗ trợ tại {{country}}.",
+    "openDirectory": "Mở {{name}} (rời khỏi Theralink)"
+  },
+  "crisisSupportLink": {
+    "defaultLabel": "Cần trợ giúp khẩn cấp?",
+    "dialogTitle": "Hỗ trợ khẩn cấp"
+  },
+  "supportLink": {
+    "defaultLabel": "liên hệ đội ngũ Theralink"
   }
 }

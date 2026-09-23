@@ -78,5 +78,21 @@
     "title": "Dzisiejsza sugerowana umiejętność",
     "basedOn": "Na podstawie Twoich ostatnich check-inów",
     "tryThis": "Wypróbuj to"
+  },
+  "skillsPanel": {
+    "description": "Umiejętności, które ćwiczysz więcej niż raz. Każda z nich staje się łatwiejsza, im częściej do niej wracasz, a Twoje postępy są zapisywane w historii.",
+    "searchPlaceholder": "Szukaj umiejętności",
+    "searchAriaLabel": "Szukaj umiejętności",
+    "categories": {
+      "all": "Wszystkie",
+      "breathing": "Oddychanie",
+      "grounding": "Uziemienie",
+      "cognitive": "Myślenie",
+      "behavioral": "Działanie",
+      "emotional": "Emocje",
+      "social": "Relacje"
+    },
+    "noMatch": "Żadna umiejętność jeszcze nie pasuje.",
+    "clearSearch": "Wyczyść wyszukiwanie"
   }
 }

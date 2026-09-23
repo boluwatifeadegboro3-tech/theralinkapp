@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
@@ -9,7 +10,8 @@ import { DEMO_OUTCOMES } from '@/data/demoTherapistClient';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function TherapistWelcome() {
-  usePageMeta({ title: 'Welcome to Theralink. Therapist', description: 'See what Theralink helps you do.' });
+  const { t } = useTranslation('therapist');
+  usePageMeta({ title: t('welcome.meta.title'), description: t('welcome.meta.description') });
   const navigate = useNavigate();
   const { user } = useAuth();
 
@@ -36,18 +38,18 @@ export default function TherapistWelcome() {
           className="text-[11px] uppercase tracking-[0.18em] mb-3"
           style={{ color: 'hsl(var(--primary))' }}
         >
-          Welcome to Theralink
+          {t('welcome.eyebrow')}
         </p>
         <h1 className="font-display text-3xl md:text-4xl leading-tight text-foreground">
-          Your console is ready.
+          {t('welcome.heading')}
         </h1>
         <p className="mt-3 text-muted-foreground max-w-lg">
-          Take a moment when you're ready. Everything is set up for you.
+          {t('welcome.body')}
         </p>
 
         <div className="mt-10 flex flex-col gap-3">
           <Button size="lg" className="h-12 gap-2" onClick={openConsole}>
-            Open my console
+            {t('welcome.openConsole')}
             <ArrowRight className="h-4 w-4" />
           </Button>
         </div>

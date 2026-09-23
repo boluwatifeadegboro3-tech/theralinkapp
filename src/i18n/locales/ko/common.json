@@ -57,7 +57,41 @@
     "dueDate": "기한 {{date}}",
     "statusCompleted": "완료됨",
     "statusInProgress": "진행 중",
-    "statusPending": "대기 중"
+    "statusPending": "대기 중",
+    "invitationPending": "초대 대기 중",
+    "invitationPendingDesc": "{{name}}님에게 보낸 연결 요청이 수락을 기다리고 있습니다. 수락되면 이곳에서 메시지를 보내고 세션을 예약할 수 있습니다.",
+    "myTherapists": "내 치료사",
+    "disconnect": "연결 해제",
+    "disconnecting": "연결 해제하는 중…",
+    "disconnectConfirmTitle": "{{name}}님과의 연결을 해제하시겠습니까?",
+    "disconnectConfirmDesc": "더 이상 이 치료사와 체크인, 과제, 메시지를 공유하지 않습니다. 나중에 초대를 받아 다시 연결할 수 있습니다. 계정이나 데이터는 삭제되지 않습니다.",
+    "keepConnection": "연결 유지",
+    "couldNotDisconnect": "연결을 해제하지 못했습니다",
+    "disconnected": "연결이 해제되었습니다",
+    "disconnectedDesc": "더 이상 이 치료사와 연결되어 있지 않습니다.",
+    "yourPendingRequests": "대기 중인 요청",
+    "awaitingTherapist": "치료사 응답 대기 중",
+    "cancelling": "취소하는 중…",
+    "requestCancelled": "요청이 취소되었습니다",
+    "couldNotCancelRequest": "요청을 취소하지 못했습니다.",
+    "availability": "이용 가능 시간",
+    "start": "시작",
+    "markComplete": "완료로 표시",
+    "useAvailabilityTab": "세션을 요청하려면 이용 가능 시간 탭을 이용하세요.",
+    "selectSlotDesc": "아래에서 이용 가능한 시간을 선택해 {{name}}님에게 세션을 요청하세요.",
+    "noAvailability": "아직 설정된 이용 가능 시간이 없습니다. 치료사에게 일정을 업데이트해 달라고 요청하세요.",
+    "request": "요청",
+    "requestSession": "세션 요청",
+    "proposedTime": "제안된 시간:",
+    "addNotePlaceholder": "치료사에게 남길 메모를 추가하세요 (선택 사항)…",
+    "sendRequest": "요청 보내기",
+    "completeAssignment": "과제 완료",
+    "completionNotePlaceholder": "성찰이나 메모를 남겨보세요 (선택 사항)…",
+    "requestConfirmSoon": "치료사가 곧 확인해 드릴 거예요.",
+    "assignmentCompleted": "과제를 완료했어요!",
+    "couldNotCompleteAssignment": "과제를 완료하지 못했습니다.",
+    "couldNotSubmitRequest": "요청을 제출하지 못했습니다.",
+    "genericError": "오류"
   },
   "actions": {
     "save": "저장",
@@ -261,6 +295,375 @@
       "question": "Anything you'd like us to know before you start?",
       "placeholder": "Optional. share anything that would help us personalise your experience.",
       "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
+    }
+  },
+  "footer": {
+    "brandTagline": "세션 사이의 지원",
+    "colClients": "클라이언트용",
+    "colTherapists": "치료사용",
+    "colLegal": "법적 고지",
+    "linkHowItWorks": "이용 방법",
+    "linkPrivacy": "개인정보",
+    "linkGetStarted": "시작하기",
+    "linkTherapistPage": "치료사 페이지",
+    "linkEarlyAccess": "얼리 액세스",
+    "linkPrivacyPolicy": "개인정보 처리방침",
+    "linkTerms": "이용 약관",
+    "linkGdpr": "GDPR 성명",
+    "builtFor": "치료사와 클라이언트를 위해 제작 · 영국",
+    "badgeUk": "영국",
+    "badgeGdpr": "GDPR"
+  },
+  "contactPage": {
+    "title": "문의하기",
+    "subtitle": "궁금한 점이 있거나 더 알아보고 싶으신가요? 저희 팀에 연락해 주세요.",
+    "sendEmail": "이메일 보내기",
+    "backToHome": "홈으로 돌아가기"
+  },
+  "unsubscribePage": {
+    "title": "Theralink 이메일 구독 해지",
+    "subtitle": "이메일 수신 설정을 관리하세요",
+    "noToken": "구독 해지 토큰이 제공되지 않았습니다.",
+    "invalidToken": "유효하지 않은 토큰입니다.",
+    "invalidOrExpired": "유효하지 않거나 만료된 링크입니다.",
+    "couldNotValidate": "링크를 확인하지 못했습니다.",
+    "somethingWentWrong": "문제가 발생했습니다.",
+    "validatingLink": "링크를 확인하는 중…",
+    "confirmPrompt": "이 이메일을 더 이상 받지 않으려면 아래를 클릭해 확인하세요.",
+    "confirmButton": "구독 해지 확인",
+    "processing": "처리하는 중…",
+    "successMessage": "구독이 해지되었습니다. 더 이상 이메일을 보내지 않겠습니다.",
+    "alreadyMessage": "이미 구독이 해지되어 있습니다."
+  },
+  "appGuidePage": {
+    "title": "Theralink 둘러보기",
+    "subtitle": "당신을 위해 준비된 모든 것",
+    "everythingAvailable": "당신이 이용할 수 있는 모든 것",
+    "notSureWhereToStart": "어디서부터 시작해야 할지 모르시겠나요?",
+    "goByHowYouFeel": "지금 기분에 따라 시작해 보세요.",
+    "tailoredForGoals": "목표에 맞춘 맞춤 안내",
+    "tipsTitle": "여정을 위한 팁",
+    "tips": {
+      "consistency": "<strong>강도보다 꾸준함</strong>. 한 달에 한 번 1시간보다 매일 2분의 체크인이 더 가치 있어요.",
+      "startSmall": "<strong>작게 시작하세요</strong>. 트랙이나 기술 하나를 골라 제대로 시도해 본 후 다른 것을 살펴보세요.",
+      "beHonest": "<strong>솔직하게 적으세요</strong>. 체크인은 비공개예요. 데이터가 진솔할수록 더 나은 인사이트를 얻을 수 있어요.",
+      "askForHelp": "<strong>도움을 요청하세요</strong>. 필요할 때는 언제든 응급 진정 도구를 이용하세요. \"이 정도는 괜찮아\"라는 기준은 없어요."
+    },
+    "tags": {
+      "core": "핵심",
+      "tools": "도구",
+      "community": "커뮤니티",
+      "crisis": "위기",
+      "reflect": "성찰",
+      "insights": "인사이트",
+      "professional": "전문가",
+      "programme": "프로그램",
+      "ai": "AI"
+    },
+    "features": {
+      "dailyCheckIn": {
+        "title": "일일 체크인",
+        "description": "1분 이내에 기분과 스트레스를 기록하세요. 시간에 따른 감정 패턴을 추적할 수 있어요."
+      },
+      "talkToThera": {
+        "title": "Thera와 대화하기",
+        "description": "24시간 언제든 정서적 지원, 성찰, 안내를 제공하는 AI 동반자예요."
+      },
+      "skillLibrary": {
+        "title": "기술 라이브러리",
+        "description": "그라운딩, 호흡, 인지 재구성 등 근거 기반 실습을 언제든 이용할 수 있어요."
+      },
+      "guidedTracks": {
+        "title": "가이드 트랙",
+        "description": "불안, 번아웃, 회복탄력성 등을 다루는 단계별 치료 모듈이에요."
+      },
+      "peerCircles": {
+        "title": "동료 서클",
+        "description": "비슷한 여정을 걷는 사람들과 소규모의 중재된 지원 그룹에 참여하세요."
+      },
+      "emergencyCalm": {
+        "title": "응급 진정",
+        "description": "압도되는 순간을 위한 즉각적인 그라운딩 도구와 위기 지원 자료예요."
+      },
+      "journal": {
+        "title": "저널",
+        "description": "자유롭고 비공개로 글을 써보세요. 성찰을 돕는 가이드 질문도 있어요."
+      },
+      "myProgress": {
+        "title": "나의 진행 상황",
+        "description": "감정 여정을 시각화하세요. 연속 기록, 기분 추이, 마일스톤까지요."
+      },
+      "reflections": {
+        "title": "성찰",
+        "description": "지난 성찰 기록을 다시 보고 생각 속 반복되는 주제를 찾아보세요."
+      },
+      "findTherapist": {
+        "title": "치료사 찾기",
+        "description": "전문적이고 지속적인 지원을 위해 검증된 치료사와 연결하세요."
+      },
+      "stabilitySprint": {
+        "title": "안정화 스프린트",
+        "description": "안정과 건강한 일상 습관을 다시 세우는 집중적인 7일 프로그램이에요."
+      },
+      "getHelp": {
+        "title": "도움 받기",
+        "description": "전 세계 어디서나 이용 가능한 위기 지원 자료, 상담 전화, 응급 연락처예요."
+      },
+      "breathingExercises": {
+        "title": "호흡 실습",
+        "description": "불안을 줄이고 신경계를 조절하는 가이드 호흡 패턴이에요."
+      },
+      "moodInsights": {
+        "title": "기분 인사이트",
+        "description": "체크인 패턴과 감정 데이터를 기반으로 한 AI 인사이트예요."
+      }
+    },
+    "goals": {
+      "manageAnxiety": "불안 유발 요인을 극복하고, 그라운딩 기술을 기르며, 편안함을 느끼는 범위를 점차 넓혀가세요.",
+      "reduceStress": "스트레스 신호를 조기에 알아차리고 지속 가능한 회복 습관을 길러보세요.",
+      "improveMood": "감정 패턴을 추적하고, 긍정적인 습관을 만들고, 매일의 웰빙 순간을 가꿔보세요.",
+      "buildResilience": "근거 기반 기법으로 좌절에서 다시 일어서는 힘을 키워보세요.",
+      "betterSleep": "차분한 루틴을 만들고 밤잠을 설치게 하는 생각을 다뤄보세요.",
+      "handleBurnout": "번아웃 패턴을 알아차리고, 에너지를 지키며, 의미 있는 몰입을 다시 세워보세요.",
+      "processEmotions": "힘든 감정과 함께 머무르고, 이름을 붙이고, 더 편안하게 지나 보내는 법을 배워보세요.",
+      "connectWithOthers": "취약함이 곧 힘이 되는 안전한 커뮤니티에서 소속감을 찾아보세요."
+    }
+  },
+  "becomeTherapistPage": {
+    "signIn": "로그인",
+    "dashboard": "대시보드",
+    "heroBadge": "검증된 치료사 네트워크에 합류하세요",
+    "heroTitle": "사람들의 치유를 돕는 일, 원하는 방식으로.",
+    "heroSubtitle": "Theralink의 전문가 네트워크에 합류해 근거 기반 도구, AI 기반 세션 준비, 실시간 정서 인사이트로 세션 사이 클라이언트를 지원하세요.",
+    "joinedByTherapists": "30개국 이상의 치료사들이 함께하고 있습니다",
+    "applicationUnderReview": "지원서 검토 중",
+    "reviewingCredentials": "자격 요건을 검토하고 있습니다. 보통 몇 분에서 최대 24시간 이내에 이메일로 연락드립니다.",
+    "keepEyeOnInbox": "받은 편지함을 확인해 주세요. 결정이 나는 대로 바로 알려드리겠습니다.",
+    "continueAsUser": "일반 사용자로 Theralink 계속 이용하기",
+    "applicationApproved": "지원서가 승인되었습니다",
+    "welcomeToNetwork": "네트워크에 오신 것을 환영합니다! 🎉",
+    "consoleReady": "치료사 콘솔이 준비되었습니다. 클라이언트를 초대하고, 세션을 준비하고, 진행 상황을 추적해 보세요.",
+    "openConsole": "치료사 콘솔 열기",
+    "applicationNotApproved": "지원서가 승인되지 않았습니다",
+    "thankYouForApplying": "Theralink에 지원해 주셔서 감사합니다.",
+    "notApprovedExplanation": "지원서를 검토한 결과, 현재는 승인해 드리기 어렵습니다. 정보 누락, 인증 요건, 또는 현재 자격 기준 때문일 수 있습니다.",
+    "feedback": "피드백",
+    "updateAndReapply": "지원서 수정 후 재지원",
+    "reapplyFromStart": "처음부터 다시 지원하기",
+    "reapplyDesc": "새 지원서는 처음부터 다시 시작됩니다.",
+    "errorTitle": "오류",
+    "couldNotStartNewApplication": "새 지원서를 시작하지 못했습니다.",
+    "believeErrorContact": "이 결정이 잘못되었다고 생각되시면 <link>Theralink 팀에 문의</link>해 주세요.",
+    "contactTheralinkTeam": "Theralink 팀에 문의",
+    "startApplication": "지원 시작하기",
+    "freeToApply": "무료 지원 · 의무 없음",
+    "whyJoinTitle": "왜 Theralink에 합류해야 할까요?",
+    "benefits": {
+      "reachClients": {
+        "title": "더 많은 클라이언트에게 다가가기",
+        "description": "정신 건강 지원을 적극적으로 찾고 있는 사람들과 연결됩니다."
+      },
+      "flexiblePractice": {
+        "title": "유연한 진료",
+        "description": "원격 세션 옵션으로 원하는 일정에 맞춰 일할 수 있습니다."
+      },
+      "competitiveRates": {
+        "title": "합리적인 요금",
+        "description": "요금을 직접 정하고 수익을 온전히 가져갈 수 있습니다."
+      },
+      "verifiedPlatform": {
+        "title": "검증된 플랫폼",
+        "description": "완전한 자격 검증을 거친 신뢰할 수 있는 커뮤니티에 합류하세요."
+      }
+    },
+    "howItWorksTitle": "이용 방법",
+    "steps": {
+      "apply": {
+        "title": "지원",
+        "description": "자격 요건과 전문 경력을 제출하세요"
+      },
+      "review": {
+        "title": "검토",
+        "description": "저희 팀이 지원서를 검토합니다 (보통 몇 분, 최대 24시간)"
+      },
+      "verify": {
+        "title": "인증",
+        "description": "간단한 자격 인증 통화를 진행합니다"
+      },
+      "start": {
+        "title": "시작",
+        "description": "콘솔에 접속해 클라이언트와의 연결을 시작하세요"
+      }
+    },
+    "requirementsTitle": "자격 요건",
+    "readyToMakeDifference": "변화를 만들 준비가 되셨나요?",
+    "joinNetworkDesc": "검증된 치료사 네트워크에 합류해 정서적 웰빙을 향한 사람들의 여정을 도와주세요.",
+    "applyNow": "지금 지원하기",
+    "requirements": [
+      "정신건강 분야 면허 보유 전문가 (치료사, 상담사, 심리학자)",
+      "공인 기관에서 발급한 유효한 자격증",
+      "최소 2년의 임상 경험",
+      "윤리적 진료와 내담자 안전에 대한 헌신",
+      "원격 세션 제공 가능"
+    ]
+  },
+  "lensToggle": {
+    "ariaLabel": "집중하고 있는 항목으로 필터링",
+    "focused": "집중",
+    "all": "전체"
+  },
+  "privacyNote": {
+    "short": "당신만 볼 수 있어요.",
+    "full": "Theralink는 당신만을 위한 비공개 공간이에요."
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "요즘",
+      "headingEmphasis": "어떤 생각을 하고 계신가요?",
+      "subtitle": "지금 나에게 맞다고 느껴지는 것을 하나 이상 골라보세요. 이 선택은 일일 포커스를 구성하며 언제든 바꿀 수 있어요.",
+      "customPlaceholder": "직접 추가하기…",
+      "addButton": "추가"
+    }
+  },
+  "notFound": {
+    "message": "이런! 페이지를 찾을 수 없어요",
+    "returnHome": "홈으로 돌아가기",
+    "title": "404"
+  },
+  "notificationsPage": {
+    "pageTitle": "알림 · Theralink",
+    "pageDescription": "주목해야 할 모든 것을 한곳에서 확인하세요.",
+    "back": "뒤로",
+    "markAllRead": "모두 읽음으로 표시",
+    "heading": "알림",
+    "subheading": "실제로 일어난 일만 알려드려요. 아무 일도 없다고 메시지를 보내지는 않아요.",
+    "catchingUp": "불러오는 중…",
+    "allCaughtUp": "모두 확인했어요.",
+    "willLetYouKnow": "필요한 순간이 오면 바로 알려드릴게요.",
+    "today": "오늘",
+    "thisWeek": "이번 주",
+    "earlier": "이전",
+    "dismiss": "닫기",
+    "notificationSettings": "알림 설정"
+  },
+  "oauthCallback": {
+    "completing": "연결을 완료하는 중…",
+    "unknownProvider": "알 수 없는 연동 제공자입니다.",
+    "providerError": "제공자 오류: {{error}}",
+    "missingCode": "인증 코드나 상태 값이 없습니다. 다시 시도해 주세요.",
+    "connectFailed": "연동을 연결하지 못했습니다. 다시 시도하거나 info@theralinkapp.me로 문의해 주세요.",
+    "connected": "연결됨",
+    "connectedDescription": "성공적으로 연결되었습니다.",
+    "connecting": "연결하는 중…",
+    "connectionFailed": "연결 실패"
+  },
+  "unsubscribe": {
+    "processingTitle": "처리하는 중...",
+    "processingBody": "잠시만 기다려 주세요.",
+    "successTitle": "구독이 해지되었습니다",
+    "successBody": "더 이상 Theralink의 리마인더 이메일을 받지 않습니다. 준비가 되면 언제든 다시 돌아오실 수 있어요.",
+    "goToTheralink": "Theralink로 이동",
+    "errorTitle": "유효하지 않은 링크",
+    "errorBody": "이 구독 해지 링크는 유효하지 않거나 만료되었습니다. 도움이 필요하면 info@theralinkapp.me로 문의해 주세요."
+  },
+  "feelingPathways": {
+    "heading": "지금 이런 기분이에요...",
+    "subheading": "어디서부터 시작할지 모르시겠나요? 지금 기분과 맞는 것을 골라보세요.",
+    "thenExplore": "그다음 살펴보기: {{action}}",
+    "anxious": {
+      "feeling": "불안하거나 걱정돼요",
+      "primaryAction": "5-4-3-2-1 그라운딩",
+      "secondaryAction": "불안 리셋 트랙"
+    },
+    "overwhelmed": {
+      "feeling": "압도되거나 스트레스받아요",
+      "primaryAction": "호흡 실습",
+      "secondaryAction": "번아웃 회복 트랙"
+    },
+    "sad": {
+      "feeling": "슬프거나 기분이 저조해요",
+      "primaryAction": "Thera와 대화하기",
+      "secondaryAction": "기분 & 우울 트랙"
+    },
+    "lonely": {
+      "feeling": "외롭거나 단절된 느낌이에요",
+      "primaryAction": "동료 서클 참여하기",
+      "secondaryAction": "연결 트랙"
+    },
+    "stuck": {
+      "feeling": "막막하거나 생각이 많아요",
+      "primaryAction": "생각 리셋",
+      "secondaryAction": "인지 기술"
+    },
+    "crisis": {
+      "feeling": "위기 상황이에요",
+      "primaryAction": "응급 진정 도구",
+      "secondaryAction": "도움 받기 자료"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "초대 링크 또는 코드",
+    "helper": "치료사가 본인의 Theralink 계정에서 초대 링크나 짧은 코드를 공유해 줄 수 있어요.",
+    "skipForNow": "지금은 건너뛰기",
+    "placeholder": "링크 또는 8자리 코드를 붙여넣으세요",
+    "connect": "연결",
+    "connected": "연결됨",
+    "connectedTo": "이제 {{name}}님과 연결되었습니다.",
+    "defaultTherapistName": "치료사",
+    "tryAgain": "다시 시도",
+    "reasons": {
+      "expired": "이 초대는 만료되었습니다. 치료사에게 새 초대를 요청해 주세요.",
+      "email_mismatch": "이 초대는 다른 이메일 주소로 전송되었습니다. 치료사에게 이 주소로 다시 보내달라고 요청해 주세요.",
+      "accepted": "이 초대는 이미 사용되었습니다. 아직 연결되지 않았다면 새 초대를 요청해 주세요.",
+      "declined": "이 초대는 거절되었습니다. 치료사에게 새 초대를 요청해 주세요.",
+      "cancelled": "이 초대는 철회되었습니다. 치료사에게 새 초대를 요청해 주세요.",
+      "revoked": "이 초대는 철회되었습니다. 치료사에게 새 초대를 요청해 주세요.",
+      "inviter_not_verified_therapist": "해당 치료사는 아직 검토 중입니다. 계정이 승인되면 연결할 수 있습니다.",
+      "unauthenticated": "다시 로그인한 후 코드를 추가해 주세요.",
+      "empty": "먼저 코드나 링크를 입력해 주세요."
+    },
+    "fallbackError": "일치하는 코드가 없습니다. 확인해 보시거나 치료사에게 다시 보내달라고 요청해 주세요. 나중에 설정에서 추가할 수도 있어요."
+  },
+  "lifeExperiencesSheet": {
+    "title": "지금 짊어지고 있는 것",
+    "pickAnything": "나에게 맞다고 느껴지는 것을 골라보세요. 언제든 바꿀 수 있어요.",
+    "selectedCount": "{{count}}개 선택됨",
+    "clearAll": "모두 지우기",
+    "cancel": "취소",
+    "saving": "저장하는 중…",
+    "save": "저장",
+    "saveErrorTitle": "저장하지 못했습니다",
+    "savedTitle": "저장되었습니다",
+    "savedDescription": "지금 짊어지고 있는 것에 맞춰 오늘의 포커스를 새로고침하고 있어요."
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "Theralink를 홈 화면에 추가",
+    "title": "Theralink를 홈 화면에 추가하기",
+    "iosHintBefore": "탭하세요",
+    "iosHintAfter": "그다음 \"홈 화면에 추가\"를 선택하면 완전한 경험을 이용할 수 있어요.",
+    "tagline": "더 빠른 접근. 진짜 앱처럼 느껴져요.",
+    "addToHomeScreen": "홈 화면에 추가",
+    "dismiss": "닫기",
+    "tapToAdd": "최상의 경험을 위해 여기를 탭하여 Theralink를 홈 화면에 추가하세요.",
+    "iosSteps": "공유를 탭한 다음 홈 화면에 추가를 선택하세요."
+  },
+  "errorUi": {
+    "fallback": {
+      "goToDashboard": "대시보드로 이동",
+      "goToHome": "홈으로 이동",
+      "title": "문제가 발생했습니다",
+      "body": "죄송합니다. 예상치 못한 문제가 발생했습니다. 이 페이지를 다시 시도하거나 홈으로 돌아가세요.",
+      "tryAgain": "다시 시도"
+    },
+    "pageBoundary": {
+      "body": "이 섹션을 불러오지 못했습니다.",
+      "retry": "재시도"
+    },
+    "offlineIndicator": {
+      "offline": "오프라인 상태예요. 일부 기능이 제한될 수 있어요.",
+      "pendingSync_one": "체크인 {{count}}건이 동기화를 기다리고 있어요",
+      "pendingSync_other": "체크인 {{count}}건이 동기화를 기다리고 있어요",
+      "syncNow": "지금 동기화"
     }
   }
 }

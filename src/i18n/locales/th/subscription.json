@@ -64,5 +64,79 @@
     "referrals": "การแนะนำของคุณ",
     "pending": "รอดำเนินการ",
     "converted": "สำเร็จแล้ว"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "การขัดจังหวะความคิดวนเวียน",
+        "benefit": "ความช่วยเหลือในภาวะวิกฤตแบบไม่จำกัดเมื่อคุณต้องการมากที่สุด"
+      },
+      "calmNow": {
+        "title": "Calm-Now",
+        "benefit": "เทคนิคช่วยสงบสติอารมณ์แบบเฉพาะบุคคลไม่จำกัดจำนวน"
+      },
+      "aiChat": {
+        "title": "การเช็กอินกับ AI",
+        "benefit": "สนทนากับเพื่อน AI ของคุณได้ไม่จำกัด"
+      }
+    },
+    "dailyLimitReached": "ถึงขีดจำกัดรายวันแล้ว",
+    "usedAllowance": "คุณใช้โควตา {{feature}} รายวันของคุณหมดแล้ว",
+    "resetsIn_one": "รีเซ็ตในอีก {{count}} ชั่วโมง",
+    "resetsIn_other": "รีเซ็ตในอีก {{count}} ชั่วโมง",
+    "upgradeToPremium": "อัปเกรดเป็น Premium",
+    "monthly": "รายเดือน",
+    "annual": "รายปี",
+    "perYear": "/ปี",
+    "maybeLater": "ไว้ทีหลัง"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "เกิดข้อผิดพลาด",
+    "checkoutErrorDesc": "ไม่สามารถเริ่มขั้นตอนชำระเงินได้ กรุณาลองใหม่อีกครั้ง",
+    "manageErrorDesc": "ไม่สามารถเปิดหน้าจัดการการสมัครสมาชิกได้",
+    "premiumActive": "Premium ใช้งานอยู่",
+    "renewsOn": "ต่ออายุอัตโนมัติวันที่ {{date}}",
+    "manageSubscription": "จัดการการสมัครสมาชิก",
+    "upgradeToPremium": "อัปเกรดเป็น Premium",
+    "unlimitedAiChat": "แชท AI ไม่จำกัดและสิทธิพิเศษอื่น ๆ",
+    "upgrade": "อัปเกรด",
+    "premium": "Premium",
+    "monthly": "รายเดือน",
+    "annual": "รายปี",
+    "perMonth": "/เดือน",
+    "perYear": "/ปี",
+    "subscribeMonthly": "สมัครแบบรายเดือน",
+    "subscribeAnnually": "สมัครแบบรายปี"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "การโค้ชด้วย AI ไม่จำกัด พร้อมระบบจดจำบริบท",
+      "unlimitedSpiralCalmNow": "การขัดจังหวะความคิดวนเวียนและ Calm-Now ไม่จำกัด",
+      "contextAware": "การตอบสนองเฉพาะบุคคลที่เข้าใจบริบทของคุณ",
+      "nightMode": "โหมดกลางคืน",
+      "priorityAccess": "สิทธิ์เข้าถึงฟีเจอร์ใหม่ก่อนใคร"
+    },
+    "welcomeTitle": "ยินดีต้อนรับสู่ Premium! 🎉",
+    "thankYou": "ขอบคุณที่สมัครสมาชิก! ตอนนี้คุณสามารถใช้งานฟีเจอร์ Premium ทั้งหมดได้แล้ว",
+    "unlockedFeatures": "ฟีเจอร์ที่คุณปลดล็อกแล้ว:",
+    "receiptNotice": "ใบเสร็จได้ถูกส่งไปยังอีเมลของคุณจาก Stripe แล้ว",
+    "tryAiCoaching": "ลองใช้ AI Coaching เลย",
+    "continueToDashboard": "ไปยังแดชบอร์ด"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "ถึงขีดจำกัดรายวันแล้ว",
+    "usedAllMessages": "คุณใช้ข้อความ AI ฟรี {{limit}} ข้อความของวันนี้หมดแล้ว อัปเกรดเป็น Premium เพื่อสนทนาได้ไม่จำกัด",
+    "upgradeToPremium": "อัปเกรดเป็น Premium",
+    "messagesLeft_one": "เหลืออีก {{count}} ข้อความสำหรับวันนี้",
+    "messagesLeft_other": "เหลืออีก {{count}} ข้อความสำหรับวันนี้",
+    "upgrade": "อัปเกรด"
+  },
+  "page": {
+    "meta": {
+      "title": "การสมัครสมาชิก | Theralink",
+      "description": "จัดการการสมัครสมาชิก Theralink ของคุณ"
+    },
+    "backToDashboard": "กลับสู่แดชบอร์ด",
+    "heading": "การสมัครสมาชิก"
   }
 }

@@ -128,5 +128,357 @@
         "hint": "패턴을 짚어주는 것이 위로보다 도움이 될 때, Thera는 직설적이고 때로는 단호할 수 있어요. 안전과 관련된 대화에서는 절대 그러지 않아요."
       }
     }
+  },
+  "profilePage": {
+    "title": "프로필",
+    "description": "당신의 Theralink 신원과 진행 상황입니다.",
+    "focusAreas": "집중 영역",
+    "focusAreasSelected": "{{count}}개 선택됨. 눌러서 변경하세요.",
+    "focusAreasEmpty": "지금 짊어지고 있는 것을 Theralink에 알려주세요.",
+    "settingsLinkTitle": "설정",
+    "settingsLinkDescription": "환경설정, 알림, 개인정보, 보안 등을 관리합니다.",
+    "connectTherapist": "치료사와 연결하기",
+    "theraTone": "Thera가 나에게 말하는 방식",
+    "founderView": "설립자 보기 →",
+    "couldNotSaveNickname": "별명을 저장하지 못했습니다",
+    "couldNotSaveLocation": "위치를 저장하지 못했습니다",
+    "couldNotSave": "저장하지 못했습니다",
+    "invalidNickname": "유효하지 않은 별명입니다",
+    "invalidNicknameDescription": "별명에는 문자, 숫자, 공백, 하이픈, 밑줄만 사용할 수 있습니다.",
+    "settingsSaved": "설정이 저장되었습니다",
+    "settingsSavedDescription": "변경 사항이 저장되었습니다.",
+    "genericError": "오류",
+    "genericErrorDescription": "문제가 발생했습니다."
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "알림 설정 · Theralink",
+    "pageDescription": "알림 환경설정을 관리하세요.",
+    "heading": "알림 설정",
+    "subheading": "Theralink가 보내는 리마인더, 알림, 이메일을 관리하세요.",
+    "couldNotSave": "저장하지 못했습니다"
+  },
+  "aiConsentSettings": {
+    "intro": "Theralink의 AI가 무엇을 할 수 있는지는 당신이 직접 선택합니다. 이 설정은 앱뿐 아니라 저희 서버에서도 적용됩니다. 작성하신 내용은 AI 모델 학습에 절대 사용되지 않습니다.",
+    "rows": {
+      "aiFeatures": {
+        "title": "AI 지원 (Thera)",
+        "description": "끄면 모든 AI 기능이 중지됩니다. 이 설정이 꺼져 있는 동안에는 작성한 내용이 AI 모델로 전송되지 않습니다."
+      },
+      "personalization": {
+        "title": "맞춤형 제안",
+        "description": "Thera가 체크인과 성찰 기록을 활용해 오늘의 포커스와 인사이트를 구성하도록 허용합니다."
+      },
+      "memory": {
+        "title": "세션 간 기억하기",
+        "description": "당신에게 중요한 내용을 짧게 기록해 두어 반복해서 설명할 필요가 없게 합니다."
+      },
+      "therapistSharing": {
+        "title": "치료사와 요약 공유하기",
+        "description": "치료사와 연결되어 있을 때만 적용됩니다. 자동 세션 요약과 다이제스트를 제어합니다."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "버그 신고",
+    "description": "무엇이 잘못되었는지 알려주세요. 신고 내용은 바로 TheraLink 팀에 전달됩니다.",
+    "placeholder": "무슨 일이 있었나요? 어떤 화면이었나요? 어떻게 되길 기대하셨나요?",
+    "emailLink": "또는 첨부파일과 함께 이메일로 보내기",
+    "sending": "보내는 중…",
+    "submit": "신고 보내기",
+    "errors": {
+      "tooShort": "문제를 조금 더 자세히 설명해 주세요.",
+      "notSignedIn": "버그를 신고하려면 로그인이 필요합니다."
+    },
+    "toasts": {
+      "sendFailed": "신고를 보내지 못했습니다. 대신 info@theralinkapp.me로 이메일을 보내주세요.",
+      "sent": "감사합니다 — 신고가 팀에 전달되었습니다."
+    }
+  },
+  "circleMemberships": {
+    "title": "내 서클",
+    "description": "참여 중인 동료 지원 서클입니다.",
+    "loading": "불러오는 중...",
+    "emptyState": "아직 참여한 동료 서클이 없습니다.",
+    "browseCircles": "서클 둘러보기",
+    "browseMoreCircles": "더 많은 서클 둘러보기",
+    "waitlistBadge": "대기 중",
+    "leaveDialog": {
+      "title": "서클을 나가시겠습니까?",
+      "description": "\"{{title}}\"을(를) 나가시겠습니까? 언제든 다시 참여할 수 있지만, 대기자 명단에 등록될 수 있습니다.",
+      "leaving": "나가는 중...",
+      "confirm": "서클 나가기"
+    },
+    "toasts": {
+      "errorTitle": "오류",
+      "leaveFailed": "서클을 나가지 못했습니다. 다시 시도해 주세요.",
+      "leftTitle": "서클을 나갔습니다",
+      "leftDescription": "\"{{title}}\"을(를) 나갔습니다"
+    }
+  },
+  "connectTherapistCard": {
+    "title": "치료사와 연결하기",
+    "descriptionConnected": "연결되었습니다. 공유하기로 선택한 모든 내용이 치료사에게 전달됩니다.",
+    "descriptionNotConnected": "치료사에게 받은 초대가 있나요? 여기에 링크나 코드를 추가하세요.",
+    "connectedWithPrefix": "연결됨:",
+    "defaultTherapistName": "치료사",
+    "view": "보기",
+    "findTherapist": "또는 치료사 찾기"
+  },
+  "dangerZoneCard": {
+    "title": "위험 구역",
+    "description": "계정을 삭제하면 데이터가 익명화됩니다. 안전 관련 로그는 보관될 수 있습니다.",
+    "deleteAccount": "계정 삭제",
+    "notAuthenticatedError": "인증되지 않았습니다",
+    "genericError": "문제가 발생했습니다.",
+    "dialog": {
+      "title": "계정을 삭제하시겠습니까?",
+      "description": "이 작업은 되돌릴 수 없습니다. 프로필 데이터는 익명화되지만, 안전 관련 로그는 규정 준수를 위해 보관될 수 있습니다.",
+      "deleting": "삭제하는 중...",
+      "confirm": "네, 계정을 삭제합니다"
+    },
+    "toasts": {
+      "deletedTitle": "계정이 삭제되었습니다",
+      "deletedDescription": "계정이 영구적으로 삭제되었습니다.",
+      "errorTitle": "오류"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "검색 노출",
+    "sectionHeading": "새로운 클라이언트에게 발견되기",
+    "sectionDescription": "Theralink는 공개된 '치료사 찾기' 페이지에 당신을 등록할 수 있습니다. 등록 여부는 직접 선택하며, 변경 사항은 즉시 반영됩니다.",
+    "listMeLabel": "Theralink의 치료사 찾기 페이지에 등록하기",
+    "liveBadge": "게시 중",
+    "allFieldsRequired": "게시하려면 모든 항목을 입력해야 합니다. 수정 내용은 즉시 저장되고 다시 게시됩니다.",
+    "displayNameLabel": "공개 표시 이름",
+    "photoLabel": "사진",
+    "modalityLabel": "치료 방식",
+    "modalityPlaceholder": "예: 통합적 접근",
+    "regionLabel": "지역 또는 도시 (영국)",
+    "regionPlaceholder": "예: 런던, 맨체스터",
+    "bioLabel": "공개 소개글 (2문장, 최대 280자)",
+    "languagesLabel": "구사 언어",
+    "accreditationBodyLabel": "인증 기관",
+    "accreditationBodyPlaceholder": "예: BACP",
+    "accreditationNumberLabel": "등록 번호",
+    "showAccreditationLabel": "인증 정보를 공개적으로 표시",
+    "focusAreasLabel": "제가 도와드리는 분야",
+    "focusAreasPlaceholder": "직접 추가하세요 (예: 산후 불안). Enter를 누르세요",
+    "sessionFormatLabel": "세션 형식",
+    "acceptingClientsLabel": "현재 신규 클라이언트를 받고 있음",
+    "saving": "저장하는 중…",
+    "saveChanges": "변경 사항 저장",
+    "saveAndGoLive": "저장하고 게시하기",
+    "deleteProfileButton": "공개 프로필 삭제",
+    "deleteProfileHint": "치료사 찾기 페이지에서 제외되고 공개 등록 정보가 삭제됩니다. 계정은 그대로 유지됩니다.",
+    "confirmDeleteProfile": "공개 프로필을 삭제하시겠습니까?\n\n치료사 찾기 페이지에서 제외되고 공개 등록 정보(사진, 소개글, 집중 분야 등)가 삭제됩니다. 계정과 비공개 데이터에는 영향이 없습니다. 언제든 다시 등록할 수 있습니다.",
+    "sessionFormats": {
+      "in_person": "대면",
+      "online": "온라인",
+      "both": "둘 다"
+    },
+    "toasts": {
+      "updateFailedTitle": "등록 정보를 업데이트하지 못했습니다",
+      "notChangedTitle": "등록 정보가 변경되지 않았습니다",
+      "notChangedDescription": "다시 시도해 주세요. 문제가 계속되면 info@theralinkapp.me로 문의해 주세요.",
+      "liveTitle": "치료사 찾기 페이지에 게시되었습니다",
+      "liveAddDetails": "아래에 세부 정보를 추가해 클라이언트에게 완전한 프로필을 보여주세요.",
+      "removedTitle": "공개 페이지에서 제외되었습니다",
+      "removedDescription": "치료사 찾기 페이지에 더 이상 표시되지 않습니다.",
+      "uploadFailedTitle": "업로드 실패",
+      "allFieldsRequiredTitle": "모든 항목이 필요합니다",
+      "allFieldsRequiredDescription": "게시하기 전에 모든 항목을 입력해 주세요.",
+      "bioTooLongTitle": "소개글이 너무 깁니다",
+      "bioTooLongDescription": "소개글을 280자 이내로 작성해 주세요.",
+      "errorTitle": "오류",
+      "savedNotListedTitle": "저장되었지만 게시되지 않았습니다",
+      "liveClientsDescription": "이제 클라이언트가 당신을 찾고 메시지를 보낼 수 있습니다.",
+      "profileDeletedTitle": "공개 프로필이 삭제되었습니다",
+      "profileDeletedDescription": "더 이상 치료사 찾기 페이지에 등록되어 있지 않습니다."
+    },
+    "bioCounter": "{{count}}/280",
+    "modalitySuggestions": [
+      "통합적 접근",
+      "인지행동치료(CBT)",
+      "정신역동",
+      "인간중심",
+      "인본주의",
+      "EMDR",
+      "스키마 치료"
+    ],
+    "languageOptions": [
+      "영어",
+      "스페인어",
+      "프랑스어",
+      "독일어",
+      "이탈리아어",
+      "포르투갈어",
+      "폴란드어",
+      "아랍어",
+      "우르두어",
+      "힌디어",
+      "중국어",
+      "광둥어"
+    ]
+  },
+  "notificationSettingsCard": {
+    "title": "알림",
+    "description": "받고 싶은 업데이트를 선택하세요.",
+    "dailyQuote": {
+      "label": "오늘의 영감을 주는 문구",
+      "description": "매일 맞춤형 동기 부여 문구를 받아보세요"
+    },
+    "circleReminders": {
+      "label": "서클 세션 리마인더",
+      "description": "동료 서클 세션 전에 알림을 받으세요"
+    },
+    "weeklySummary": {
+      "label": "주간 진행 요약",
+      "description": "웰니스 여정에 대한 주간 요약을 받아보세요"
+    },
+    "milestones": {
+      "label": "마일스톤 달성",
+      "description": "새로운 마일스톤을 달성했을 때 축하받으세요"
+    },
+    "checkinReminder": {
+      "label": "일일 체크인 리마인더",
+      "description": "매일의 체크인을 완료하도록 부드럽게 알려드립니다"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "선호하는 알림 시간",
+    "description": "언제 살짝 알려드릴까요? 알림이 잦으면 체크인율이 떨어지기 때문에, 하루에 한 번만 부드럽게 알려드립니다.",
+    "sendLabel": "다음 시간에 일일 알림 보내기…",
+    "placeholder": "시간 선택",
+    "options": {
+      "morning": "아침 (오전 9시경)",
+      "lunchtime": "점심 (오후 1시경)",
+      "evening": "저녁 (오후 7시경)",
+      "off": "끄기. 알림 받지 않기"
+    },
+    "toasts": {
+      "saveFailedTitle": "저장하지 못했습니다"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "체크인 기록 삭제",
+    "clearHistoryDescription": "모든 기분 체크인을 영구적으로 삭제합니다",
+    "clearButton": "삭제",
+    "retentionNotice": "안전 관련 일부 데이터는 플랫폼 정책에 따라 보관될 수 있습니다.",
+    "dialog": {
+      "title": "체크인 기록을 삭제하시겠습니까?",
+      "description": "모든 기분 체크인이 영구적으로 삭제됩니다. 이 작업은 되돌릴 수 없습니다. 추이 데이터와 인사이트가 초기화됩니다.",
+      "clearing": "삭제하는 중...",
+      "confirm": "네, 기록을 삭제합니다"
+    },
+    "toasts": {
+      "clearedTitle": "체크인 기록이 삭제되었습니다",
+      "clearedDescription": "체크인 기록이 삭제되었습니다.",
+      "errorTitle": "오류",
+      "errorDescription": "체크인 기록을 삭제하지 못했습니다. 다시 시도해 주세요."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "리마인더",
+    "unsupportedDescription": "이 기기나 브라우저는 알림을 지원하지 않습니다. 리마인더 없이도 Theralink를 정상적으로 이용할 수 있습니다.",
+    "supportedDescription": "이 기기에서 부드러운 알림을 받아보세요. 시간을 직접 선택할 수 있고, 스위치 하나로 모두 끌 수 있습니다.",
+    "master": {
+      "label": "알림",
+      "blockedDescription": "브라우저에서 차단되어 있습니다. 브라우저 설정에서 Theralink의 알림을 허용해 주세요.",
+      "enabledDescription": "이 기기에서 리마인더를 켭니다."
+    },
+    "dailyReminder": {
+      "label": "일일 체크인 리마인더",
+      "description": "아직 체크인하지 않았을 때만 전송됩니다."
+    },
+    "reminderTime": {
+      "label": "리마인더 시간",
+      "description": "현지 시간 기준으로 전송됩니다."
+    },
+    "weeklyProgress": {
+      "label": "주간 진행 상황",
+      "description": "일요일 아침에 이번 주가 어땠는지 보여드립니다."
+    },
+    "focusReminders": {
+      "label": "포커스 리마인더",
+      "description": "선택한 포커스의 기한이 끝날 때 알려드립니다."
+    },
+    "toasts": {
+      "notEnabledTitle": "알림이 활성화되지 않았습니다",
+      "blockedDescription": "브라우저에서 Theralink의 알림을 차단하고 있습니다. 브라우저 설정에서 허용할 수 있습니다.",
+      "genericFailDescription": "지금은 알림을 켤 수 없었습니다.",
+      "onTitle": "알림이 켜졌습니다",
+      "onDescription": "아래에서 선택하신 내용만 보내드리겠습니다.",
+      "offTitle": "알림이 꺼졌습니다"
+    }
+  },
+  "securityHealthCard": {
+    "title": "보안 상태",
+    "descriptionAllClear": "모두 정상입니다. 확인이 필요한 사항이 있으면 알려드리겠습니다.",
+    "descriptionIssues": "계정을 안전하게 지키기 위해 한 번의 탭으로 해결할 수 있는 몇 가지 항목입니다.",
+    "checking": "계정을 확인하는 중…",
+    "allClear": "모두 정상",
+    "checks": {
+      "emailNotVerified": {
+        "title": "이메일이 인증되지 않았습니다",
+        "detail": "계정 접근 권한을 잃었을 때 복구할 수 있도록 이메일을 인증해 주세요."
+      },
+      "resendLink": "링크 다시 보내기",
+      "sending": "보내는 중…",
+      "twoStepOff": {
+        "title": "2단계 인증이 꺼져 있습니다",
+        "detail": "로그인할 때마다 인증 앱의 코드를 추가하세요."
+      },
+      "turnOn": "켜기",
+      "staleSignIn": {
+        "title": "로그인한 지 오래되었습니다",
+        "detail": "30일이 넘었습니다. 세션을 갱신하려면 다시 로그인해 주세요."
+      },
+      "reauthenticate": "다시 인증하기",
+      "changePassword": {
+        "title": "비밀번호를 업데이트하세요",
+        "detail": "몇 달에 한 번씩 하면 좋은 습관입니다. 길고 고유한 비밀번호를 선택하세요."
+      },
+      "change": "변경"
+    },
+    "toasts": {
+      "verificationSentTitle": "인증 메일이 전송되었습니다",
+      "verificationSentDescription": "{{email}}에서 링크를 확인하세요.",
+      "resendFailedTitle": "다시 보내지 못했습니다"
+    }
+  },
+  "tourReplayCard": {
+    "title": "제품 둘러보기",
+    "therapistDescription": "콘솔 둘러보기: 클라이언트, 요청, 세션, 메모, 과제, 그리고 검색 노출까지.",
+    "clientDescription": "Theralink 둘러보기: 체크인, Thera, 도구, 가이드 트랙, 진행 상황까지.",
+    "cta": "투어 다시 보기"
+  },
+  "twoStepVerificationCard": {
+    "title": "2단계 인증",
+    "description": "로그인할 때마다 인증 앱의 추가 코드를 요구합니다. 치료사 계정에는 강력히 권장됩니다.",
+    "checking": "확인하는 중…",
+    "enabledLabel": "활성화됨",
+    "turnOff": "끄기",
+    "notEnabledLabel": "비활성화됨",
+    "setUp": "설정",
+    "confirmDisable": "2단계 인증을 끄시겠습니까? 계정 보안이 낮아집니다.",
+    "qrAlt": "2단계 인증 QR 코드",
+    "manualCodeLabel": "또는 이 코드를 직접 입력하세요:",
+    "codeLabel": "6자리 코드",
+    "verifyAndEnable": "인증하고 활성화",
+    "dialog": {
+      "title": "2단계 인증 설정",
+      "description": "인증 앱(1Password, Authy, Google Authenticator 등)으로 QR 코드를 스캔한 후, 표시되는 6자리 코드를 입력하세요."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "이미 활성화되어 있습니다",
+      "alreadyEnabledDescription": "이 계정은 이미 2단계 인증이 켜져 있습니다.",
+      "enrollFailedTitle": "등록을 시작하지 못했습니다",
+      "enabledTitle": "2단계 인증이 활성화되었습니다",
+      "enabledDescription": "다음 로그인 시 코드를 요청받게 됩니다.",
+      "verificationFailedTitle": "인증에 실패했습니다",
+      "disableFailedTitle": "비활성화하지 못했습니다",
+      "disabledTitle": "2단계 인증이 꺼졌습니다"
+    },
+    "codePlaceholder": "123456"
   }
 }

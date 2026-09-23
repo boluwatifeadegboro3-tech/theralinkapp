@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Bell, Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { haptics } from '@/utils/haptics';
 import { supabase } from '@/integrations/supabase/client';
@@ -11,6 +12,7 @@ interface FollowUpSchedulerProps {
 }
 
 export function FollowUpScheduler({ onDone }: FollowUpSchedulerProps) {
+  const { t } = useTranslation('emergency');
   const { user } = useAuth();
   const [scheduled, setScheduled] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -45,7 +47,7 @@ export function FollowUpScheduler({ onDone }: FollowUpSchedulerProps) {
         className="flex flex-col items-center justify-center px-6 pb-8"
       >
         <Check className="h-10 w-10 text-primary mb-4" />
-        <p className="text-sm text-muted-foreground">We'll check in with you in 2 hours</p>
+        <p className="text-sm text-muted-foreground">{t('followUpScheduler.confirmed', "We'll check in with you in 2 hours")}</p>
       </motion.div>
     );
   }
@@ -54,16 +56,16 @@ export function FollowUpScheduler({ onDone }: FollowUpSchedulerProps) {
     <div className="flex flex-col items-center justify-center px-6 pb-8 text-center">
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
         <Bell className="h-8 w-8 text-primary mb-4 mx-auto" />
-        <p className="text-lg text-foreground font-light mb-2">Check in later?</p>
+        <p className="text-lg text-foreground font-light mb-2">{t('followUpScheduler.checkInLater', 'Check in later?')}</p>
         <p className="text-sm text-muted-foreground mb-6">
-          We can send you a gentle reminder in 2 hours to see how you're feeling.
+          {t('followUpScheduler.description', 'We can send you a gentle reminder in 2 hours to see how you\'re feeling.')}
         </p>
         <div className="flex flex-col gap-2">
           <Button onClick={handleSchedule} disabled={loading}>
-            {loading ? 'Scheduling...' : 'Yes, remind me'}
+            {loading ? t('followUpScheduler.scheduling', 'Scheduling...') : t('followUpScheduler.yesRemindMe', 'Yes, remind me')}
           </Button>
           <Button variant="ghost" onClick={onDone} className="text-muted-foreground">
-            Skip
+            {t('followUpScheduler.skip', 'Skip')}
           </Button>
         </div>
       </motion.div>

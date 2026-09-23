@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -32,7 +33,8 @@ interface Row {
  * are shown as read-only history.
  */
 export default function Invitations() {
-  usePageMeta({ title: 'My invitations · Theralink', description: 'Therapist invitations sent to you.' });
+  const { t } = useTranslation('therapist');
+  usePageMeta({ title: t('invitationsPage.pageTitle'), description: t('invitationsPage.pageDescription') });
   const { user } = useAuth();
   const navigate = useNavigate();
   const [rows, setRows] = useState<Row[]>([]);
@@ -66,10 +68,10 @@ export default function Invitations() {
     <main className="container mx-auto px-4 py-8 max-w-2xl space-y-6">
       <header className="space-y-1">
         <h1 className="text-2xl font-semibold" style={{ fontFamily: 'Cormorant Garamond, serif' }}>
-          Therapist invitations
+          {t('invitationsPage.heading')}
         </h1>
         <p className="text-sm text-muted-foreground">
-          Everything sent to <span className="font-mono">{user?.email}</span>.
+          {t('invitationsPage.subheading', { email: user?.email })}
         </p>
       </header>
 
@@ -83,16 +85,16 @@ export default function Invitations() {
         <Card>
           <CardContent className="py-12 text-center space-y-3">
             <Inbox className="h-10 w-10 text-muted-foreground mx-auto" />
-            <p className="text-sm text-muted-foreground">No invitations yet.</p>
+            <p className="text-sm text-muted-foreground">{t('invitationsPage.empty')}</p>
             <Button variant="outline" size="sm" onClick={() => navigate('/therapists')}>
-              Browse therapists
+              {t('invitationsPage.browseTherapists')}
             </Button>
           </CardContent>
         </Card>
       )}
 
       {rows.map((r) => {
-        const name = r.therapist?.public_display_name || r.therapist?.nickname || 'A therapist';
+        const name = r.therapist?.public_display_name || r.therapist?.nickname || t('invitationsPage.defaultName');
         const isExpired = r.status === 'pending' && new Date(r.expires_at) < new Date();
         const effective = isExpired ? 'expired' : r.status;
         return (
@@ -124,13 +126,13 @@ export default function Invitations() {
                 </div>
               )}
               <p className="text-xs text-muted-foreground">
-                Sent {formatDistanceToNow(new Date(r.created_at), { addSuffix: true })}
-                {r.responded_at && ` · responded ${formatDistanceToNow(new Date(r.responded_at), { addSuffix: true })}`}
+                {t('invitationsPage.sent', { time: formatDistanceToNow(new Date(r.created_at), { addSuffix: true }) })}
+                {r.responded_at && ` · ${t('invitationsPage.responded', { time: formatDistanceToNow(new Date(r.responded_at), { addSuffix: true }) })}`}
               </p>
               {effective === 'pending' && (
                 <div className="flex items-center gap-2 pt-1">
                   <Button className="flex-1" onClick={() => navigate(`/invite/${r.token}`)}>
-                    Review and respond
+                    {t('invitationsPage.reviewAndRespond')}
                   </Button>
                   <p className="text-[11px] text-muted-foreground flex items-center gap-1 shrink-0">
                     <Clock className="h-3 w-3" />
@@ -147,12 +149,13 @@ export default function Invitations() {
 }
 
 function StatusBadge({ status }: { status: string }) {
+  const { t } = useTranslation('therapist');
   const map: Record<string, { label: string; className: string; icon: any }> = {
-    pending: { label: 'Pending', className: 'bg-primary/10 text-primary border-primary/30', icon: Clock },
-    accepted: { label: 'Accepted', className: 'bg-primary/10 text-primary border-primary/30', icon: CheckCircle2 },
-    declined: { label: 'Declined', className: 'bg-muted text-muted-foreground border-border', icon: XCircle },
-    expired: { label: 'Expired', className: 'bg-muted text-muted-foreground border-border', icon: Clock },
-    cancelled: { label: 'Cancelled', className: 'bg-muted text-muted-foreground border-border', icon: Ban },
+    pending: { label: t('invitationsPage.status.pending'), className: 'bg-primary/10 text-primary border-primary/30', icon: Clock },
+    accepted: { label: t('invitationsPage.status.accepted'), className: 'bg-primary/10 text-primary border-primary/30', icon: CheckCircle2 },
+    declined: { label: t('invitationsPage.status.declined'), className: 'bg-muted text-muted-foreground border-border', icon: XCircle },
+    expired: { label: t('invitationsPage.status.expired'), className: 'bg-muted text-muted-foreground border-border', icon: Clock },
+    cancelled: { label: t('invitationsPage.status.cancelled'), className: 'bg-muted text-muted-foreground border-border', icon: Ban },
   };
   const s = map[status] ?? map.pending;
   const Icon = s.icon;

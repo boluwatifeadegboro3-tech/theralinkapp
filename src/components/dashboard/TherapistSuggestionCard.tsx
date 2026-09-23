@@ -1,4 +1,5 @@
 import { useAuth } from '@/lib/auth';
+import { useTranslation } from 'react-i18next';
 import { useTherapistSuggestions } from '@/hooks/useTherapistSuggestions';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -22,6 +23,7 @@ function routeForSuggestion(type: string | null, target: string | null) {
 }
 
 export function TherapistSuggestionCard() {
+  const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const { suggestions, loading, markDone } = useTherapistSuggestions(user?.id);
 
@@ -38,9 +40,9 @@ export function TherapistSuggestionCard() {
             <Heart className="h-4 w-4 text-primary mt-0.5" />
             <div className="text-xs text-muted-foreground">
               <span className="font-medium text-foreground">
-                {s.therapist_name || 'Your therapist'}
+                {s.therapist_name || t('therapistSuggestionCard.defaultTherapistName')}
               </span>{' '}
-              suggested this for you
+              {t('therapistSuggestionCard.suggestedForYou')}
             </div>
           </div>
 
@@ -55,11 +57,11 @@ export function TherapistSuggestionCard() {
           <div className="flex gap-2 mt-2">
             <Button size="sm" asChild>
               <Link to={routeForSuggestion(s.suggestion_type, s.suggestion_target)}>
-                Open <ArrowRight className="h-3.5 w-3.5 ml-1" />
+                {t('therapistSuggestionCard.open')} <ArrowRight className="h-3.5 w-3.5 ml-1" />
               </Link>
             </Button>
             <Button size="sm" variant="ghost" onClick={() => markDone(s.id)}>
-              <Check className="h-3.5 w-3.5 mr-1" /> Mark done
+              <Check className="h-3.5 w-3.5 mr-1" /> {t('therapistSuggestionCard.markDone')}
             </Button>
           </div>
         </Card>

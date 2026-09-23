@@ -1,0 +1,53 @@
+{
+  "directoriesSection": {
+    "heading": "Katalogi terapeutów na całym świecie",
+    "subtitle": "Zaufane publiczne rejestry i katalogi, według regionu.",
+    "footer": "Jeśli znajdziesz terapeutę za pośrednictwem jednego z tych katalogów, możesz zaprosić go do Theralink, aby mógł wspierać cię między sesjami także tutaj.",
+    "regions": {
+      "uk": {
+        "label": "Wielka Brytania",
+        "bacp": "Największa organizacja zawodowa w Wielkiej Brytanii dla doradców i psychoterapeutów.",
+        "ukcp": "Znajdź zarejestrowanego psychoterapeutę lub doradcę psychoterapeutycznego.",
+        "babcp": "Organizacja zawodowa terapeutów CBT w Wielkiej Brytanii.",
+        "hcpc": "Ustawowy regulator psychologów klinicznych i doradczych."
+      },
+      "us": {
+        "label": "Stany Zjednoczone",
+        "psychologyToday": "Najczęściej używany katalog w USA. Filtruj według ubezpieczenia, specjalizacji i tożsamości.",
+        "apaLocator": "Znajdź licencjonowanego psychologa w pobliżu w USA.",
+        "goodTherapy": "Zweryfikowani amerykańscy terapeuci zaangażowani w etyczną, wspólną opiekę.",
+        "inclusiveTherapists": "Opieka wrażliwa kulturowo, zorientowana na sprawiedliwość społeczną."
+      },
+      "ca": {
+        "label": "Kanada",
+        "ccpa": "Znajdź certyfikowanego kanadyjskiego doradcę (CCC) w pobliżu.",
+        "crpo": "Publiczny rejestr regulowanych psychoterapeutów w Ontario."
+      },
+      "au": {
+        "label": "Australia i Nowa Zelandia",
+        "aps": "Znajdź zarejestrowanego psychologa w dowolnym miejscu Australii.",
+        "pacfa": "Zarejestrowani doradcy i psychoterapeuci w Australii.",
+        "nzac": "Znajdź zarejestrowanego doradcę w Nowej Zelandii."
+      },
+      "ie": {
+        "label": "Irlandia",
+        "iacp": "Największa organizacja zawodowa Irlandii dla doradców i psychoterapeutów.",
+        "psi": "Znajdź dyplomowanego psychologa zarejestrowanego w PSI."
+      },
+      "eu": {
+        "label": "Europa",
+        "efpa": "Krajowe stowarzyszenia psychologiczne w całej Europie.",
+        "bptk": "Niemiecka federalna izba psychoterapeutów. zarejestrowani praktycy.",
+        "ffpp": "Katalog francuskiej federacji zarejestrowanych psychologów.",
+        "itsComplicated": "Zweryfikowani europejscy terapeuci oferujący sesje online w wielu językach."
+      },
+      "global": {
+        "label": "Na całym świecie i online",
+        "therapyRoute": "Szukaj terapeutów w ponad 150 krajach. osobiście i online.",
+        "inclusiveTherapistsGlobal": "Opieka wrażliwa kulturowo dostępna w wielu regionach.",
+        "psychologyTodayWorldwide": "Wybór regionu dla Wielkiej Brytanii, USA, Kanady, Australii, Irlandii i innych.",
+        "findAHelpline": "Bezpłatne, poufne linie wsparcia w ponad 130 krajach."
+      }
+    }
+  }
+}

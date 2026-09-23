@@ -63,5 +63,344 @@
     "healing-relationships": "İlişkileri İyileştirmek",
     "beating-burnout": "Tükenmişliği Yenmek",
     "stopping-overthinking": "Aşırı Düşünmeyi Durdurmak"
+  },
+  "libraryPage": {
+    "pageTitle": "Kitaplık · Theralink",
+    "pageDescription": "İstediğiniz zaman okunacak yazılar ve daha uzun programlar. Kurs baskısı yok. Şu anda size yardımcı olana dokunun.",
+    "heading": "Kitaplık",
+    "description": "Geri dönülecek bir yer, bir müfredat değil. Buradaki hiçbir şeyin bitirilmesi gerekmez. Şu anda size yardımcı olana dokunun.",
+    "programsDescription": "Kaygı, düşük ruh hali, duygusal düzenleme ve daha fazlası hakkında daha uzun yolculuklar. İstediğiniz sırada okuyun. Kaybedilecek bir seri yok.",
+    "footer": "Bugün atlamanıza izin var.",
+    "backAriaLabel": "Geri",
+    "programsTitle": "Programlar"
+  },
+  "bookmarkButton": {
+    "removedToast": "Favorilerden kaldırıldı",
+    "errorDescription": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "ariaRemove": "Favorilerden kaldır",
+    "ariaAdd": "Favorilere ekle",
+    "addedToast": "Favorilere eklendi",
+    "errorTitle": "Hata",
+    "saved": "Kaydedildi"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "Rahat bir pozisyon bulun. Omuzlarınızın düşmesine izin verin.",
+      "t15": "Nefesinizi fark etmeye başlayın. Değiştirmenize gerek yok.",
+      "t30": "Her nefes verişte, biraz daha bırakın.",
+      "t60": "Yarı yoldasınız. Bedeninizin şimdi nasıl hissettiğini fark edin.",
+      "t75": "Düşüncelerin bulutlar gibi geçmesine izin verin.",
+      "t90": "Dikkatinizi bu ana geri getiriyorsunuz.",
+      "t105": "Neredeyse bitti. Bununla kaldınız.",
+      "t45": "Harika gidiyorsunuz. Sadece burada olun."
+    },
+    "practiceComplete": "Pratik Tamamlandı",
+    "stayedPresent": "{{minutes}} dakika boyunca anda kaldınız. Bu güç ister.",
+    "breatheIn": "Nefes alın...",
+    "noPressure": "Baskı yok. İstediğiniz zaman kapatın.",
+    "hold": "Tutun...",
+    "breatheOut": "Nefes verin..."
+  },
+  "lessonCard": {
+    "ttsPurposePrefix": "Amaç: {{purpose}}. ",
+    "ariaLoadingAudio": "Ses yükleniyor",
+    "ariaPlayAudio": "Bu ders için sesi oynat",
+    "purposeLabel": "Amaç: {{purpose}}",
+    "audioIssueTitle": "Ses oynatma sorunu",
+    "srLessonNumber": "Ders {{number}}: ",
+    "ttsLessonIntro": "Ders {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " Egzersiz: {{name}}. ",
+    "ariaPauseAudio": "Sesi duraklat",
+    "exerciseLabel": "Egzersiz",
+    "instructionsLabel": "Talimatlar"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "midday": "Öğle",
+      "evening": "Akşam",
+      "anytime": "Her Zaman",
+      "morning": "Sabah"
+    },
+    "previous": "Önceki",
+    "takeYourTime": "Her ders için zamanınızı alın.",
+    "whyThisHappens": "Bu neden oluyor",
+    "whatToDo": "Ne yapmalı",
+    "suggestedTime": "Önerilen zaman: {{time}}",
+    "todaysAction": "Bugünün eylemi",
+    "lowEnergyPrefix": "Bugün ağır geliyorsa, bu hâlâ sayılır:",
+    "buildingPattern": "Bunu her uyguladığınızda, zihninizin güvenebileceği bir kalıp inşa ediyorsunuz.",
+    "enoughForNow": "Şimdilik bu yeterli.",
+    "ttsWhyThisHappens": "Bu neden oluyor.",
+    "ttsWhatToDo": "Ne yapmalı.",
+    "ttsLowEnergyPrefix": "Bugün ağır geliyorsa, bu hâlâ sayılır: {{option}}",
+    "audioIssueTitle": "Ses oynatma sorunu",
+    "lessonFallbackTitle": "Ders {{number}}",
+    "lessonProgress": "Ders {{current}} / {{total}}",
+    "goToLesson": "{{number}}. derse git",
+    "next": "Sonraki",
+    "estimatedDuration": "~5 dk",
+    "pause": "Duraklat",
+    "listen": "Dinle"
+  },
+  "moduleFeedback": {
+    "question": "Bu bugün yardımcı oldu mu?",
+    "subtitle": "Dürüst yanıtınız size daha iyi destek olmamıza yardımcı oluyor.",
+    "yes": "Evet",
+    "no": "Hayır",
+    "skip": "Şimdilik atla",
+    "somewhat": "Biraz"
+  },
+  "moduleView": {
+    "backToTrack": "{{trackName}} parkuruna dön",
+    "completed": "Tamamlandı",
+    "markAsComplete": "Tamamlandı Olarak İşaretle",
+    "trackLessonProgress": "{{trackName}} · Ders {{current}} / {{total}}",
+    "practiceWithGuidance": "Rehberli Pratik Yap (2 dk)"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "Bu parkur neye yardımcı olur",
+      "midpoint": "Yarı yoldasınız. neden başladığınızı hatırlayın",
+      "completion": "Başardınız. işte uğrunda çalıştığınız şey"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "Bu daha önce zor olduğunda, bu yardımcı oldu"
+  },
+  "timeAnchorBadge": {
+    "morning": "Sabah çapası",
+    "midday": "Öğle sıfırlaması",
+    "evening": "Akşam yavaşlaması",
+    "anytime": "Her zaman"
+  },
+  "trackCompletionScreen": {
+    "title": "Bu parkuru tamamladınız",
+    "showingUpCounts": "Gelmek sayılır. İşi yaptınız.",
+    "whatNext": "Sırada ne var?",
+    "repeatLater": "Bu parkuru daha sonra tekrarlayın",
+    "repeatLaterDesc": "İhtiyaç duyduğunuzda geri dönün",
+    "startNext": "Başla: {{trackName}}",
+    "recommendedNextStep": "Önerilen sonraki adım",
+    "joinCircle": "{{circleName}} çevresine katıl",
+    "circleLabel": "Çevre {{label}}",
+    "circleTime": "{{day}} günleri {{time}}",
+    "joinWaitlist": "Bekleme listesine katıl",
+    "joinRelatedCircle": "İlgili bir akran çevresine katıl",
+    "connectWithOthers": "Diğerleriyle bağlantı kur (isteğe bağlı)",
+    "returnToDashboard": "Kontrol paneline dön",
+    "days": {
+      "tuesday": "Salı",
+      "wednesday": "Çarşamba",
+      "thursday": "Perşembe",
+      "sunday": "Pazar",
+      "monday": "Pazartesi",
+      "friday": "Cuma",
+      "saturday": "Cumartesi"
+    },
+    "spotsAvailable_one": "{{count}} yer mevcut",
+    "spotsAvailable_other": "{{count}} yer mevcut"
+  },
+  "trackFinder": {
+    "heading": "Şu anda neler yaşadığınızı bize anlatın",
+    "placeholder": "Örneğin: İşi düşünerek uyanıp duruyorum",
+    "emptyText": "Bu kelimelere henüz uyan bir şey yok. Duyguyu adlandırmayı deneyin, örneğin kaygılı, yas tutan veya tükenmiş gibi.",
+    "openLabel": "Bu parkuru aç"
+  },
+  "trackIntro": {
+    "helpsWith": "Bu parkur neye yardımcı olur",
+    "forLabel": "Kimler için:",
+    "disclaimer": "Bu, kendi kendine yardım içeriğidir; terapi veya tıbbi bakım değildir. Durumları teşhis etmez veya tedavi etmez. Profesyonel desteğe ihtiyacınız varsa lütfen yetkin bir sağlayıcıdan yardım isteyin.",
+    "defaultOutcome": "Bu parkur, neler olduğunu anlamanıza ve günlük hayatta daha iyi başa çıkmak için küçük adımlar atmanıza yardımcı olur.",
+    "whoItsFor": {
+      "anxiety": "Sık sık endişe veya kaygılı düşünceler yaşayan herkes için",
+      "depression": "Düşük ruh hali yaşayan veya kopuk hisseden herkes için",
+      "stress": "Bunalmış veya zorlanmış hisseden herkes için",
+      "transition": "Büyük hayat değişiklikleri veya belirsizlikle uğraşan herkes için",
+      "relationships": "Başkalarıyla daha sağlıklı bağlantılar üzerinde çalışan herkes için",
+      "grief": "Bir kayıp veya önemli bir sona ermeyi işleyen herkes için",
+      "selfWorth": "Kendisiyle ilişkisi üzerinde çalışan herkes için",
+      "sleep": "Dinlenme veya uyku düzeniyle mücadele eden herkes için",
+      "addiction": "Bağımlılık yapıcı veya zorlayıcı kalıplar üzerinde kontrolü yeniden kazanmaya çalışan herkes için",
+      "default": "Nazik, pratik destek arayan herkes için"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{total}} modülden {{completed}} tanesi"
+  },
+  "trackToolsSection": {
+    "title": "Parkur Araçları",
+    "availableCount": "({{count}} kullanılabilir)",
+    "backToTools": "← Araçlara dön",
+    "intro": "Bu parkurdaki yolculuğunuzu desteklemek için özel araçlar.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "Maruz Bırakma Merdiveni",
+          "description": "İlerlemesi takip edilerek korkularla adım adım, kademeli olarak yüzleşin"
+        },
+        "thoughtChallenger": {
+          "name": "Düşünce Sorgulayıcı",
+          "description": "BDT kullanarak kaygılı düşünceleri inceleyin ve yeniden çerçeveleyin"
+        },
+        "worryTime": {
+          "name": "Endişe Zamanı Planlayıcı",
+          "description": "Endişeyi belirli bir zaman dilimine hapsedin, böylece gününüzü ele geçirmesin"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "Tükenmişlik Tanılaması",
+          "description": "Tükenmişliğinizi 3 klinik boyutta ölçün"
+        },
+        "energyAudit": {
+          "description": "Her gün enerjinizi neyin tükettiğini ve neyin yenilediğini haritalayın",
+          "name": "Enerji Denetimi"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "Davranışsal Aktivasyon Günlüğü",
+          "description": "Keyif ve ustalık getiren etkinlikleri planlayın"
+        },
+        "thoughtChallenger": {
+          "name": "Düşünce Sorgulayıcı",
+          "description": "Kanıtlarla olumsuz otomatik düşüncelere meydan okuyun"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "Endişe Ağacı",
+          "description": "Bir endişenin eyleme geçirilebilir mi yoksa bırakılması mı gerektiğine karar verin"
+        },
+        "ruminationTimer": {
+          "name": "Sürekli Düşünme Zamanlayıcısı",
+          "description": "Sürekli düşünmeyi 10 dakikalık bir pencereye hapsedin, ardından yönünüzü değiştirin"
+        },
+        "thoughtChallenger": {
+          "name": "Düşünce Sorgulayıcı",
+          "description": "Düşüncelerinizin kanıtlarını inceleyerek döngüyü kırın"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "Düşünce Sorgulayıcı",
+          "description": "Felaketleştirici veya yararsız, stres kaynaklı düşünceleri yeniden çerçeveleyin"
+        },
+        "worryTime": {
+          "name": "Endişe Zamanı Planlayıcı",
+          "description": "Stresli düşünceleri belirlenmiş bir zaman dilimine hapsedin"
+        },
+        "energyAudit": {
+          "description": "Enerjinizi neyin tükettiğini belirleyin ve dengeyi yeniden sağlayın",
+          "name": "Enerji Denetimi"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "İletişim Şablonları",
+          "description": "Zor konuşmalar için hazır metinler"
+        },
+        "boundaryBuilder": {
+          "name": "Sınır Oluşturucu",
+          "description": "Kişisel sınırlarınızı tanımlayın, uygulayın ve takip edin"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "İç Eleştirmen Çevirmeni",
+          "description": "Sert öz eleştiriyi öz şefkatli bir dile çevirin"
+        },
+        "thoughtChallenger": {
+          "name": "Düşünce Sorgulayıcı",
+          "description": "İç eleştirmeninizin size karşı kullandığı inançlara meydan okuyun"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "TIPP Becerisi",
+          "description": "DDT fizyolojik tekniği. aşırı yoğun duyguları hızla azaltır"
+        },
+        "thoughtChallenger": {
+          "name": "Düşünce Sorgulayıcı",
+          "description": "Duygusal düzensizliğe yol açan düşünceleri inceleyin"
+        },
+        "ruminationTimer": {
+          "name": "Sürekli Düşünme Zamanlayıcısı",
+          "description": "Döngüsel duygusal düşünceleri belirli bir zaman dilimine hapsedin"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "Sosyal Güven Takipçisi",
+          "description": "Güven inşa etmek için küçük sosyal maruz kalma hedefleri belirleyin ve takip edin"
+        },
+        "innerCriticTranslator": {
+          "name": "İç Eleştirmen Çevirmeni",
+          "description": "Sosyal durumları zorlaştıran öz eleştirel sesi ele alın"
+        },
+        "communicationTemplates": {
+          "name": "İletişim Şablonları",
+          "description": "Konuşma başlatmak ve sürdürmek için metinler"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "Odak Bloğu Planlayıcı",
+          "description": "Derin çalışmayı korumak için dikkat dağınıklığı günlüğüyle birlikte Pomodoro tarzı bloklar"
+        },
+        "ruminationTimer": {
+          "name": "Sürekli Düşünme Zamanlayıcısı",
+          "description": "Zihinsel döngülerin konsantrasyonunuzu bozmasını önleyin"
+        },
+        "worryTime": {
+          "name": "Endişe Zamanı Planlayıcı",
+          "description": "İstenmeyen endişeleri bir kenara koyun, böylece odağınızı bölmesinler"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "Değişime Hazır Olma Çalışma Sayfası",
+          "description": "Değişim aşamanızı ve ilerlemek için neye ihtiyacınız olduğunu belirleyin"
+        },
+        "worryTree": {
+          "name": "Endişe Ağacı",
+          "description": "Eyleme geçirilebilir belirsizliği kontrolünüz dışındaki şeylerden ayırın"
+        },
+        "thoughtChallenger": {
+          "name": "Düşünce Sorgulayıcı",
+          "description": "Değişimin ne anlama geldiğine dair felaketleştirici düşüncelere meydan okuyun"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "Dürtü Sörfü Zamanlayıcısı",
+          "description": "İsteklere kapılmadan atlatmak için 15 dakikalık rehberli teknik"
+        },
+        "behavioralActivation": {
+          "name": "Davranışsal Aktivasyon Günlüğü",
+          "description": "Dürtü kaynaklı davranışları olumlu etkinliklerle değiştirin"
+        },
+        "thoughtChallenger": {
+          "name": "Düşünce Sorgulayıcı",
+          "description": "Bir sapmadan önce gelen rasyonelleştirici düşüncelere meydan okuyun"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "Uzmanlarca tasarlanmış modüllerle yapılandırılmış kendi kendine yardım programları.",
+    "riskFlagNotice": "Parkurlara erişim geçici olarak sınırlandırıldı. Lütfen Yardım Al sayfasını ziyaret edin.",
+    "saveProgressError": "İlerlemeniz kaydedilemedi. Lütfen tekrar deneyin.",
+    "saveFeedbackError": "Geri bildiriminiz kaydedilemedi, ancak ilerlemeniz yine de kaydedildi.",
+    "premiumGate": {
+      "title": "Rehberli Parkurlar Premium Bir Özelliktir",
+      "description": "Kalıcı beceriler geliştirmenize yardımcı olacak yapılandırılmış modüllerle tüm rehberli kendi kendine yardım parkurlarının kilidini açın.",
+      "features": [
+        "6+ yapılandırılmış öğrenme parkuru",
+        "Uzmanlarca tasarlanmış modüller",
+        "İlerleme takibi ve kilometre taşları",
+        "Kişiselleştirilmiş tempo"
+      ]
+    }
   }
 }

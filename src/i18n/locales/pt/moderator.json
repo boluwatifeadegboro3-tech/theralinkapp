@@ -61,5 +61,80 @@
     "inappropriateContent": "Conteúdo Inapropriado",
     "privacyViolation": "Violação de Privacidade",
     "other": "Outro"
+  },
+  "moderatorPage": {
+    "heading": "Console de Moderação",
+    "description": "Gerencie círculos, analise sinalizações e mantenha a comunidade segura.",
+    "flagsFull": "Sinalizações de Risco",
+    "flagsShort": "Sinalizações",
+    "circles": "Círculos",
+    "strikes": "Advertências",
+    "logs": "Registros",
+    "couldNotLoad": "Não foi possível carregar {{what}}",
+    "tryAgain": "Tente novamente.",
+    "flagResolved": "Sinalização resolvida",
+    "flagResolvedDescription": "A sinalização de risco foi marcada como resolvida.",
+    "genericError": "Erro",
+    "failedToResolveFlag": "Falha ao resolver a sinalização.",
+    "strikeAdded": "Advertência adicionada",
+    "strikeCount": "O usuário agora tem {{count}} advertência(s).",
+    "failedToAddStrike": "Falha ao adicionar advertência.",
+    "alreadyObserving": "Já está observando",
+    "alreadyObservingDescription": "Você já é observador neste círculo.",
+    "joinedAsObserver": "Entrou como observador",
+    "joinedAsObserverDescription": "Agora você pode acessar o link de reunião deste círculo.",
+    "failedToJoinObserver": "Falha ao entrar como observador.",
+    "leftCircle": "Saiu do círculo",
+    "leftCircleDescription": "Você não está mais observando este círculo.",
+    "failedToLeaveCircle": "Falha ao sair do círculo.",
+    "noMeetingLink": "Sem link de reunião",
+    "noMeetingLinkDescription": "O link de reunião não está disponível para este círculo.",
+    "riskFlagsLoadLabel": "sinalizações de risco",
+    "moderationLogsLoadLabel": "registros de moderação",
+    "circlesLoadLabel": "círculos"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Moderador",
+    "roleShort": "Mod",
+    "dashboard": "Painel"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Sinalizações de Risco Ativas",
+    "activeCircles": "Círculos Ativos",
+    "recentLogs": "Registros Recentes",
+    "usersWithStrikes": "Usuários com Advertências"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Ainda não há registros de moderação."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Nenhum círculo disponível."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Nenhuma sinalização de risco ativa. Ótimo trabalho!"
+  },
+  "observableCircleCard": {
+    "observing": "Observando",
+    "members": "{{count}}/10",
+    "joinMeeting": "Entrar na Reunião",
+    "leaving": "Saindo...",
+    "leave": "Sair",
+    "joining": "Entrando...",
+    "observe": "Observar"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Usuário",
+    "strikeCount_one": "{{count}} advertência",
+    "strikeCount_other": "{{count}} advertências",
+    "addStrike": "Adicionar Advertência",
+    "confirmTitle": "Adicionar Advertência",
+    "confirmDescription": "Tem certeza de que deseja adicionar uma advertência a {{name}}? Atualmente essa pessoa tem {{count}} advertência(s).",
+    "defaultUserLower": "este usuário",
+    "cancel": "Cancelar",
+    "adding": "Adicionando..."
+  },
+  "strikesTab": {
+    "noStrikes": "Nenhum usuário com advertências."
   }
 }

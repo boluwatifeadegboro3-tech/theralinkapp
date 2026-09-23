@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Droplets, Footprints, Wind } from 'lucide-react';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
@@ -8,31 +9,20 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 const CREAM = '#e8f4f1';
 const SOFT = 'rgba(232,244,241,0.62)';
 
-const ANCHORS = [
-  {
-    icon: Droplets,
-    label: 'Cold water on your face or wrists',
-    body: 'Activates the dive reflex. Slows the heart rate. Do this first.',
-  },
-  {
-    icon: Footprints,
-    label: 'Press your feet hard into the floor',
-    body: 'Feel the ground. You are physically safe right now.',
-  },
-  {
-    icon: Wind,
-    label: 'Breathe out longer than you breathe in',
-    body: 'In for 4. Out for 8. Repeat until the wave passes.',
-  },
-];
-
 /** 07 · My body feels panicky — deep teal, pulse rings, body before cognition. */
 export default function Panicky() {
   usePageMeta({ title: 'Body feels panicky. Theralink', description: '' });
+  const { t } = useTranslation('moments');
   const navigate = useNavigate();
   const [stage, setStage] = useState(0);
   const [done, setDone] = useState(false);
   const [breathIn, setBreathIn] = useState(true);
+
+  const ANCHORS = [
+    { icon: Droplets, label: t('panicky.anchor1Label'), body: t('panicky.anchor1Body') },
+    { icon: Footprints, label: t('panicky.anchor2Label'), body: t('panicky.anchor2Body') },
+    { icon: Wind, label: t('panicky.anchor3Label'), body: t('panicky.anchor3Body') },
+  ];
 
   useEffect(() => {
     if (stage !== 2 || done) return;
@@ -75,16 +65,16 @@ export default function Panicky() {
       {!done ? (
         <div className="pt-4">
           <h1 className="text-[26px] leading-tight" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
-            Your body is alarming. <em>Let's bring it back down.</em>
+            {t('panicky.headingPlain')} <em>{t('panicky.headingEmphasis')}</em>
           </h1>
           <p className="text-[13.5px] mt-2" style={{ color: SOFT }}>
-            This is physical. We treat it physically first.
+            {t('panicky.subtitle')}
           </p>
           <p
             className="text-[14px] italic mt-5 mb-6"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(232,244,241,0.82)' }}
           >
-            “Panic is a false alarm — but the body doesn't know that yet. Help it feel safe.”
+            “{t('panicky.quote')}”
           </p>
 
           <div className="flex flex-col gap-2.5">
@@ -110,7 +100,7 @@ export default function Panicky() {
                       <p className="text-[12.5px]" style={{ color: SOFT }}>{a.body}</p>
                       {current && i === 2 && (
                         <p className="text-[13px] mt-2" style={{ color: CREAM }}>
-                          {breathIn ? 'in… 4' : 'out… 8'}
+                          {breathIn ? t('panicky.breathInCount') : t('panicky.breathOutCount')}
                         </p>
                       )}
                       {current && (
@@ -120,7 +110,7 @@ export default function Panicky() {
                           className="mt-3 rounded-full px-4 py-2 text-[12.5px]"
                           style={pill}
                         >
-                          {i === ANCHORS.length - 1 ? 'The wave is passing' : 'Done — next'}
+                          {i === ANCHORS.length - 1 ? t('panicky.waveIsPassing') : t('panicky.doneNext')}
                         </button>
                       )}
                     </div>
@@ -134,22 +124,22 @@ export default function Panicky() {
             className="text-[15px] italic text-center mt-7"
             style={{ fontFamily: "'Cormorant Garamond', serif", color: 'rgba(232,244,241,0.88)' }}
           >
-            “The wave will pass. It always does.”
+            “{t('panicky.closingQuote')}”
           </p>
 
           <div className="flex items-center justify-center gap-3 mt-5">
             <button type="button" onClick={() => navigate('/thera?from=moment_panicky')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
-              Talk to Thera
+              {t('panicky.talkToThera')}
             </button>
             <button type="button" onClick={() => navigate('/moments/ground')} className="px-5 py-2.5 rounded-full text-[13px]" style={pill}>
-              I need grounding
+              {t('panicky.needGrounding')}
             </button>
           </div>
         </div>
       ) : (
         <div className="flex-1 flex flex-col items-center justify-center pt-8 text-center">
           <p className="text-[22px] italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: CREAM }}>
-            The wave will pass. It always does.
+            {t('panicky.done')}
           </p>
           <MomentReflection
             momentId="panicky"

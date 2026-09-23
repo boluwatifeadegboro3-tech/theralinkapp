@@ -78,5 +78,21 @@
     "title": "Habilidade Sugerida Hoje",
     "basedOn": "Com base em seus check-ins recentes",
     "tryThis": "Experimente Isto"
+  },
+  "skillsPanel": {
+    "description": "Habilidades que você pratica mais de uma vez. Cada uma fica mais fácil quanto mais você volta a ela, e sua prática fica salva no seu histórico.",
+    "searchPlaceholder": "Buscar habilidades",
+    "searchAriaLabel": "Buscar habilidades",
+    "categories": {
+      "all": "Todas",
+      "breathing": "Respiração",
+      "grounding": "Aterramento",
+      "cognitive": "Pensamento",
+      "behavioral": "Ação",
+      "emotional": "Emoções",
+      "social": "Pessoas"
+    },
+    "noMatch": "Nenhuma habilidade corresponde a isso ainda.",
+    "clearSearch": "Limpar busca"
   }
 }

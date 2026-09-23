@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Send, Sparkles } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -16,6 +17,7 @@ const MAX_LEN = 240;
  * message, but nothing is ever sent without the therapist confirming.
  */
 export function ClientNudgeCard({ client, checkIns }: { client: Client; checkIns: CheckIn[] }) {
+  const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const { toast } = useToast();
   const [sending, setSending] = useState(false);
@@ -26,11 +28,13 @@ export function ClientNudgeCard({ client, checkIns }: { client: Client; checkIns
     const highStress = (latest.stress_int ?? 0) >= 8;
     const lowMood = (latest.mood_int ?? 10) <= 3;
     if (!highStress && !lowMood) return null;
-    return highStress ? `stress at ${latest.stress_int}/10` : `mood at ${latest.mood_int}/10`;
-  }, [checkIns]);
+    return highStress
+      ? t('clientNudgeCard.stressTrigger', { value: latest.stress_int })
+      : t('clientNudgeCard.moodTrigger', { value: latest.mood_int });
+  }, [checkIns, t]);
 
   const suggested = trigger
-    ? `I saw your last check in (${trigger}). Nothing you need to do right now — we'll look at it together in our next session.`
+    ? t('clientNudgeCard.suggestedMessage', { trigger })
     : '';
 
   const [text, setText] = useState(suggested);
@@ -51,10 +55,10 @@ export function ClientNudgeCard({ client, checkIns }: { client: Client; checkIns
     } as any);
     setSending(false);
     if (error) {
-      toast({ title: 'Could not send', description: error.message, variant: 'destructive' });
+      toast({ title: t('clientNudgeCard.sendError'), description: error.message, variant: 'destructive' });
       return;
     }
-    toast({ title: 'Nudge sent', description: 'It appears calmly on their home screen.' });
+    toast({ title: t('clientNudgeCard.sentTitle'), description: t('clientNudgeCard.sentDesc') });
     setText('');
     setDirty(true);
   };
@@ -66,12 +70,12 @@ export function ClientNudgeCard({ client, checkIns }: { client: Client; checkIns
       <CardHeader className="pb-3">
         <CardTitle className="text-base flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-primary" />
-          Send a nudge
+          {t('clientNudgeCard.title')}
         </CardTitle>
         <p className="text-xs text-muted-foreground">
           {trigger
-            ? `Suggested because their last check in showed ${trigger}. Nothing sends until you press send.`
-            : 'A short between-session note. It shows as a calm card on their home screen, not an alert.'}
+            ? t('clientNudgeCard.triggerSuggested', { trigger })
+            : t('clientNudgeCard.defaultHint')}
         </p>
       </CardHeader>
       <CardContent className="space-y-3">
@@ -79,7 +83,7 @@ export function ClientNudgeCard({ client, checkIns }: { client: Client; checkIns
           value={value}
           maxLength={MAX_LEN}
           rows={3}
-          placeholder="I saw this, we'll talk about it in our next session."
+          placeholder={t('clientNudgeCard.placeholder')}
           onChange={(e) => {
             setDirty(true);
             setText(e.target.value);
@@ -91,7 +95,7 @@ export function ClientNudgeCard({ client, checkIns }: { client: Client; checkIns
           </span>
           <Button size="sm" onClick={send} disabled={!canSend || sending}>
             <Send className="h-3.5 w-3.5 mr-1.5" />
-            {sending ? 'Sending…' : 'Send nudge'}
+            {sending ? t('clientNudgeCard.sending') : t('clientNudgeCard.sendNudge')}
           </Button>
         </div>
       </CardContent>

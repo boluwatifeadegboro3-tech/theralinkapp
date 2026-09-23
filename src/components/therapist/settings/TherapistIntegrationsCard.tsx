@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Plug, Calendar, Video, CreditCard, Loader2 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -11,6 +12,7 @@ type Connection = {
 }
 
 export function TherapistIntegrationsCard() {
+  const { t } = useTranslation('therapist')
   const { user } = useAuth()
   const [connections, setConnections] = useState<Connection[]>([])
   const [loading, setLoading] = useState(true)
@@ -67,7 +69,7 @@ export function TherapistIntegrationsCard() {
   return (
     <div className="rounded-2xl border border-border bg-card p-5 space-y-4">
       <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-        <Plug className="h-4 w-4 text-primary" /> Connected integrations
+        <Plug className="h-4 w-4 text-primary" /> {t('therapistIntegrationsCard.title')}
       </h3>
       <div className="space-y-3">
         {/* Google Calendar */}
@@ -75,19 +77,19 @@ export function TherapistIntegrationsCard() {
           <div className="flex items-start gap-3 min-w-0">
             <Calendar className="h-4 w-4 text-primary mt-0.5 shrink-0" />
             <div className="min-w-0">
-              <p className="text-sm font-medium text-foreground">Google Calendar</p>
+              <p className="text-sm font-medium text-foreground">{t('therapistIntegrationsCard.googleCalendar')}</p>
               <p className="text-xs text-muted-foreground truncate">
-                {google?.account_email ? `Connected as ${google.account_email}` : 'Sync sessions and availability.'}
+                {google?.account_email ? t('therapistIntegrationsCard.connectedAs', { email: google.account_email }) : t('therapistIntegrationsCard.syncSessions')}
               </p>
             </div>
           </div>
           {google ? (
             <Button variant="outline" size="sm" onClick={() => handleDisconnect('google')}>
-              Disconnect
+              {t('therapistIntegrationsCard.disconnect')}
             </Button>
           ) : (
             <Button size="sm" onClick={() => handleConnect('google')} disabled={connecting === 'google'}>
-              {connecting === 'google' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : 'Connect'}
+              {connecting === 'google' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : t('therapistIntegrationsCard.connect')}
             </Button>
           )}
         </div>
@@ -97,19 +99,19 @@ export function TherapistIntegrationsCard() {
           <div className="flex items-start gap-3 min-w-0">
             <Video className="h-4 w-4 text-primary mt-0.5 shrink-0" />
             <div className="min-w-0">
-              <p className="text-sm font-medium text-foreground">Zoom</p>
+              <p className="text-sm font-medium text-foreground">{t('therapistIntegrationsCard.zoom')}</p>
               <p className="text-xs text-muted-foreground truncate">
-                {zoom?.account_email ? `Connected as ${zoom.account_email}` : 'Generate meeting links for video sessions.'}
+                {zoom?.account_email ? t('therapistIntegrationsCard.connectedAs', { email: zoom.account_email }) : t('therapistIntegrationsCard.generateMeetingLinks')}
               </p>
             </div>
           </div>
           {zoom ? (
             <Button variant="outline" size="sm" onClick={() => handleDisconnect('zoom')}>
-              Disconnect
+              {t('therapistIntegrationsCard.disconnect')}
             </Button>
           ) : (
             <Button size="sm" onClick={() => handleConnect('zoom')} disabled={connecting === 'zoom'}>
-              {connecting === 'zoom' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : 'Connect'}
+              {connecting === 'zoom' ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : t('therapistIntegrationsCard.connect')}
             </Button>
           )}
         </div>
@@ -119,14 +121,14 @@ export function TherapistIntegrationsCard() {
           <div className="flex items-start gap-3">
             <CreditCard className="h-4 w-4 text-primary mt-0.5" />
             <div>
-              <p className="text-sm font-medium text-foreground">Stripe</p>
-              <p className="text-xs text-muted-foreground">Billing for your Theralink subscription.</p>
+              <p className="text-sm font-medium text-foreground">{t('therapistIntegrationsCard.stripe')}</p>
+              <p className="text-xs text-muted-foreground">{t('therapistIntegrationsCard.stripeDesc')}</p>
             </div>
           </div>
-          <Badge variant="default" className="shrink-0">Connected</Badge>
+          <Badge variant="default" className="shrink-0">{t('therapistIntegrationsCard.connected')}</Badge>
         </div>
       </div>
-      {loading && <p className="text-xs text-muted-foreground">Loading connection status…</p>}
+      {loading && <p className="text-xs text-muted-foreground">{t('therapistIntegrationsCard.loadingConnectionStatus')}</p>}
     </div>
   )
 }

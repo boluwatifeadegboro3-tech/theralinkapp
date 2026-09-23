@@ -61,5 +61,80 @@
     "inappropriateContent": "Contenuto Inappropriato",
     "privacyViolation": "Violazione della Privacy",
     "other": "Altro"
+  },
+  "moderatorPage": {
+    "heading": "Console Moderatore",
+    "description": "Gestisci i cerchi, rivedi le segnalazioni e mantieni la comunità sicura.",
+    "flagsFull": "Segnalazioni di Rischio",
+    "flagsShort": "Segnalazioni",
+    "circles": "Cerchi",
+    "strikes": "Richiami",
+    "logs": "Registri",
+    "couldNotLoad": "Impossibile caricare {{what}}",
+    "tryAgain": "Riprova.",
+    "flagResolved": "Segnalazione risolta",
+    "flagResolvedDescription": "La segnalazione di rischio è stata contrassegnata come risolta.",
+    "genericError": "Errore",
+    "failedToResolveFlag": "Impossibile risolvere la segnalazione.",
+    "strikeAdded": "Richiamo aggiunto",
+    "strikeCount": "L'utente ora ha {{count}} richiamo/i.",
+    "failedToAddStrike": "Impossibile aggiungere il richiamo.",
+    "alreadyObserving": "Già in osservazione",
+    "alreadyObservingDescription": "Sei già un osservatore in questo cerchio.",
+    "joinedAsObserver": "Entrato come osservatore",
+    "joinedAsObserverDescription": "Ora puoi accedere al link della riunione di questo cerchio.",
+    "failedToJoinObserver": "Impossibile entrare come osservatore.",
+    "leftCircle": "Cerchio lasciato",
+    "leftCircleDescription": "Non stai più osservando questo cerchio.",
+    "failedToLeaveCircle": "Impossibile lasciare il cerchio.",
+    "noMeetingLink": "Nessun link riunione",
+    "noMeetingLinkDescription": "Il link della riunione non è disponibile per questo cerchio.",
+    "riskFlagsLoadLabel": "segnalazioni di rischio",
+    "moderationLogsLoadLabel": "registri di moderazione",
+    "circlesLoadLabel": "cerchi"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Moderatore",
+    "roleShort": "Mod",
+    "dashboard": "Dashboard"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Segnalazioni di Rischio Attive",
+    "activeCircles": "Cerchi Attivi",
+    "recentLogs": "Registri Recenti",
+    "usersWithStrikes": "Utenti con Richiami"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Nessun registro di moderazione ancora."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Nessun cerchio disponibile."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Nessuna segnalazione di rischio attiva. Ottimo lavoro!"
+  },
+  "observableCircleCard": {
+    "observing": "In osservazione",
+    "members": "{{count}}/10",
+    "joinMeeting": "Partecipa alla Riunione",
+    "leaving": "Uscita in corso...",
+    "leave": "Lascia",
+    "joining": "Ingresso in corso...",
+    "observe": "Osserva"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Utente",
+    "strikeCount_one": "{{count}} richiamo",
+    "strikeCount_other": "{{count}} richiami",
+    "addStrike": "Aggiungi Richiamo",
+    "confirmTitle": "Aggiungi Richiamo",
+    "confirmDescription": "Sei sicuro di voler aggiungere un richiamo a {{name}}? Attualmente ha {{count}} richiamo/i.",
+    "defaultUserLower": "questo utente",
+    "cancel": "Annulla",
+    "adding": "Aggiunta in corso..."
+  },
+  "strikesTab": {
+    "noStrikes": "Nessun utente con richiami."
   }
 }

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ShieldCheck, ShieldAlert, KeyRound, Loader2, Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,6 +12,7 @@ import { useToast } from '@/hooks/use-toast';
 type FactorRow = { id: string; status: string; friendly_name?: string | null };
 
 export function TwoStepVerificationCard() {
+  const { t } = useTranslation(['settings', 'common']);
   const { toast } = useToast();
   const [loading, setLoading] = useState(true);
   const [factors, setFactors] = useState<FactorRow[]>([]);
@@ -61,7 +63,7 @@ export function TwoStepVerificationCard() {
       const totpFactors = (existing?.totp ?? []) as FactorRow[];
       const verifiedFactor = totpFactors.find((f) => f.status === 'verified');
       if (verifiedFactor) {
-        toast({ title: 'Already enabled', description: 'Two-step verification is already on for this account.' });
+        toast({ title: t('twoStepVerificationCard.toasts.alreadyEnabledTitle'), description: t('twoStepVerificationCard.toasts.alreadyEnabledDescription') });
         setEnrolling(false);
         await loadFactors();
         return;
@@ -77,7 +79,7 @@ export function TwoStepVerificationCard() {
       setSecret(data.totp.secret);
       setDialogOpen(true);
     } catch (e: any) {
-      toast({ title: 'Could not start enrolment', description: e.message, variant: 'destructive' });
+      toast({ title: t('twoStepVerificationCard.toasts.enrollFailedTitle'), description: e.message, variant: 'destructive' });
     } finally {
       setEnrolling(false);
     }
@@ -91,7 +93,7 @@ export function TwoStepVerificationCard() {
       if (cErr) throw cErr;
       const { error: vErr } = await supabase.auth.mfa.verify({ factorId, challengeId: challenge.id, code });
       if (vErr) throw vErr;
-      toast({ title: 'Two-step verification enabled', description: 'You will be asked for a code on next sign-in.' });
+      toast({ title: t('twoStepVerificationCard.toasts.enabledTitle'), description: t('twoStepVerificationCard.toasts.enabledDescription') });
       setDialogOpen(false);
       setCode('');
       setQr(null);
@@ -99,7 +101,7 @@ export function TwoStepVerificationCard() {
       setFactorId(null);
       await loadFactors();
     } catch (e: any) {
-      toast({ title: 'Verification failed', description: e.message, variant: 'destructive' });
+      toast({ title: t('twoStepVerificationCard.toasts.verificationFailedTitle'), description: e.message, variant: 'destructive' });
     } finally {
       setVerifying(false);
     }
@@ -108,12 +110,12 @@ export function TwoStepVerificationCard() {
   const disable = async () => {
     const verifiedFactor = factors.find((f) => f.status === 'verified');
     if (!verifiedFactor) return;
-    if (!confirm('Turn off two-step verification? This reduces your account security.')) return;
+    if (!confirm(t('twoStepVerificationCard.confirmDisable'))) return;
     const { error } = await supabase.auth.mfa.unenroll({ factorId: verifiedFactor.id });
     if (error) {
-      toast({ title: 'Could not disable', description: error.message, variant: 'destructive' });
+      toast({ title: t('twoStepVerificationCard.toasts.disableFailedTitle'), description: error.message, variant: 'destructive' });
     } else {
-      toast({ title: 'Two-step verification turned off' });
+      toast({ title: t('twoStepVerificationCard.toasts.disabledTitle') });
       await loadFactors();
     }
   };
@@ -128,33 +130,32 @@ export function TwoStepVerificationCard() {
             ) : (
               <ShieldAlert className="h-5 w-5 text-primary" />
             )}
-            Two-step verification
+            {t('twoStepVerificationCard.title')}
           </CardTitle>
           <CardDescription>
-            Add an extra code from an authenticator app on every sign-in. Strongly recommended for
-            therapist accounts.
+            {t('twoStepVerificationCard.description')}
           </CardDescription>
         </CardHeader>
         <CardContent>
           {loading ? (
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <Loader2 className="h-4 w-4 animate-spin" /> Checking…
+              <Loader2 className="h-4 w-4 animate-spin" /> {t('twoStepVerificationCard.checking')}
             </div>
           ) : verified ? (
             <div className="flex items-center justify-between rounded-lg bg-muted/30 p-3">
               <div className="flex items-center gap-2 text-sm">
                 <Check className="h-4 w-4 text-primary" />
-                <span className="text-foreground font-medium">Enabled</span>
+                <span className="text-foreground font-medium">{t('twoStepVerificationCard.enabledLabel')}</span>
               </div>
               <Button variant="outline" size="sm" onClick={disable}>
-                Turn off
+                {t('twoStepVerificationCard.turnOff')}
               </Button>
             </div>
           ) : (
             <div className="flex items-center justify-between rounded-lg bg-muted/30 p-3">
-              <div className="text-sm text-muted-foreground">Not enabled</div>
+              <div className="text-sm text-muted-foreground">{t('twoStepVerificationCard.notEnabledLabel')}</div>
               <Button size="sm" onClick={startEnroll} disabled={enrolling}>
-                {enrolling ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Set up'}
+                {enrolling ? <Loader2 className="h-4 w-4 animate-spin" /> : t('twoStepVerificationCard.setUp')}
               </Button>
             </div>
           )}
@@ -164,26 +165,25 @@ export function TwoStepVerificationCard() {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Set up two-step verification</DialogTitle>
+            <DialogTitle>{t('twoStepVerificationCard.dialog.title')}</DialogTitle>
             <DialogDescription>
-              Scan the QR code with an authenticator app (1Password, Authy, Google Authenticator),
-              then enter the 6-digit code it shows.
+              {t('twoStepVerificationCard.dialog.description')}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-2">
             {qr && (
               <div className="flex justify-center">
-                <img src={qr} alt="Two-step verification QR code" className="h-44 w-44 rounded-md border border-card-border" />
+                <img src={qr} alt={t('twoStepVerificationCard.qrAlt')} className="h-44 w-44 rounded-md border border-card-border" />
               </div>
             )}
             {secret && (
               <div className="text-xs text-muted-foreground text-center">
-                Or enter this code manually:{' '}
+                {t('twoStepVerificationCard.manualCodeLabel')}{' '}
                 <code className="font-mono text-foreground bg-muted px-1.5 py-0.5 rounded">{secret}</code>
               </div>
             )}
             <div className="space-y-2">
-              <Label htmlFor="totp-code">6-digit code</Label>
+              <Label htmlFor="totp-code">{t('twoStepVerificationCard.codeLabel')}</Label>
               <Input
                 id="totp-code"
                 inputMode="numeric"
@@ -191,13 +191,13 @@ export function TwoStepVerificationCard() {
                 maxLength={6}
                 value={code}
                 onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                placeholder="123456"
+                placeholder={t('twoStepVerificationCard.codePlaceholder')}
               />
             </div>
             <div className="flex justify-end gap-2">
-              <Button variant="outline" onClick={() => setDialogOpen(false)}>Cancel</Button>
+              <Button variant="outline" onClick={() => setDialogOpen(false)}>{t('common:actions.cancel')}</Button>
               <Button onClick={verifyEnrol} disabled={verifying || code.length !== 6}>
-                {verifying ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Verify & enable'}
+                {verifying ? <Loader2 className="h-4 w-4 animate-spin" /> : t('twoStepVerificationCard.verifyAndEnable')}
               </Button>
             </div>
           </div>

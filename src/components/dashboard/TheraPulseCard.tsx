@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useActivePulsePrompt } from '@/hooks/useActivePulsePrompt';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -26,6 +27,7 @@ type Turn =
   | { role: 'answer'; text: string };
 
 export default function TheraPulseCard() {
+  const { t } = useTranslation('dashboard');
   const { prompt, refresh } = useActivePulsePrompt();
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -49,11 +51,11 @@ export default function TheraPulseCard() {
       scale: {
         min: prompt.scale_min,
         max: prompt.scale_max,
-        low: prompt.scale_low_label || 'Low',
-        high: prompt.scale_high_label || 'High',
+        low: prompt.scale_low_label || t('theraPulseCard.scaleLow'),
+        high: prompt.scale_high_label || t('theraPulseCard.scaleHigh'),
       },
     };
-  }, [prompt]);
+  }, [prompt, t]);
 
   const active = current ?? seed;
   if (!prompt || (!active && !closing)) return null;
@@ -115,12 +117,12 @@ export default function TheraPulseCard() {
         setStep(s => s + 1);
       } else {
         setCurrent(null);
-        setClosing(next?.closingAction ?? { label: 'Talk to Thera', route: '/support-chat?from=pulse', kind: 'thera' });
+        setClosing(next?.closingAction ?? { label: t('theraPulseCard.talkToThera'), route: '/support-chat?from=pulse', kind: 'thera' });
       }
     } catch (e) {
       console.error('pulse-next-step failed', e);
       setCurrent(null);
-      setClosing({ label: 'Talk to Thera', route: '/support-chat?from=pulse', kind: 'thera', copy: 'Want to talk this through?' });
+      setClosing({ label: t('theraPulseCard.talkToThera'), route: '/support-chat?from=pulse', kind: 'thera', copy: t('theraPulseCard.talkToTheraCopy') });
     } finally {
       setSaving(false);
       setShowCustom(false);
@@ -140,7 +142,7 @@ export default function TheraPulseCard() {
     setClosing(null);
     setCurrent(null);
     setTurns([]);
-    toast({ title: 'Thanks — noted.', description: 'This goes into today\'s picture.' });
+    toast({ title: t('theraPulseCard.thanksToastTitle'), description: t('theraPulseCard.thanksToastDescription') });
   };
 
   return (
@@ -149,9 +151,9 @@ export default function TheraPulseCard() {
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2 text-xs font-medium text-primary">
             <Sparkles className="h-3.5 w-3.5" />
-            Thera Pulse
+            {t('theraPulseCard.label')}
           </div>
-          <button type="button" aria-label="Dismiss pulse" onClick={dismiss} className="text-muted-foreground hover:text-foreground">
+          <button type="button" aria-label={t('theraPulseCard.dismissAriaLabel')} onClick={dismiss} className="text-muted-foreground hover:text-foreground">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -203,7 +205,7 @@ export default function TheraPulseCard() {
                   </Button>
                 ))}
                 <Button size="sm" variant="ghost" disabled={saving} onClick={() => setShowCustom(v => !v)} className="rounded-full text-[12px] h-8">
-                  Something else
+                  {t('theraPulseCard.somethingElse')}
                 </Button>
               </div>
             )}
@@ -215,19 +217,19 @@ export default function TheraPulseCard() {
                   value={customText}
                   onChange={(e) => setCustomText(e.target.value)}
                   onKeyDown={(e) => { if (e.key === 'Enter') submitCustom(); }}
-                  placeholder="Say it in your own words…"
+                  placeholder={t('theraPulseCard.customPlaceholder')}
                   className="flex-1 rounded-md border border-input bg-background px-3 py-2 text-sm"
                   maxLength={200}
                 />
                 <Button size="sm" onClick={submitCustom} disabled={saving || !customText.trim()}>
-                  Send
+                  {t('theraPulseCard.send')}
                 </Button>
               </div>
             )}
 
             {saving && (
               <div className="flex items-center gap-2 text-[12px] text-muted-foreground">
-                <Loader2 className="h-3 w-3 animate-spin" /> Thinking with you…
+                <Loader2 className="h-3 w-3 animate-spin" /> {t('theraPulseCard.thinking')}
               </div>
             )}
           </>
@@ -242,7 +244,7 @@ export default function TheraPulseCard() {
                 {closing.label} <ArrowRight className="ml-1 h-3 w-3" />
               </Button>
               <Button size="sm" variant="ghost" onClick={() => finish()} className="rounded-full text-muted-foreground">
-                Not now
+                {t('theraPulseCard.notNow')}
               </Button>
             </div>
           </div>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { channelId } from '@/lib/realtime';
 import { MessageCircle, ArrowLeft } from 'lucide-react';
 import { formatDistanceToNow } from '@/lib/dateFormat';
@@ -23,6 +24,7 @@ interface ConversationMeta {
  * way to see who had actually written without opening every client.
  */
 export function TherapistMessagesView({ activeClients }: TherapistMessagesViewProps) {
+  const { t } = useTranslation('therapist');
   const { user } = useAuth();
   const [meta, setMeta] = useState<Record<string, ConversationMeta>>({});
   const [loading, setLoading] = useState(true);
@@ -92,14 +94,15 @@ export function TherapistMessagesView({ activeClients }: TherapistMessagesViewPr
   }, [activeClients, meta]);
 
   const selected = conversations.find((c) => c.therapistClientId === selectedTcId) ?? null;
+  const defaultClientName = t('therapistMessagesView.defaultClientName');
 
   return (
     <div className="h-full flex flex-col p-4 sm:p-6 max-w-5xl mx-auto w-full">
       <header className="mb-4">
         <h1 className="text-xl font-semibold text-foreground flex items-center gap-2">
-          <MessageCircle className="h-5 w-5 text-primary" /> Messages
+          <MessageCircle className="h-5 w-5 text-primary" /> {t('therapistMessagesView.title')}
         </h1>
-        <p className="text-sm text-muted-foreground mt-1">Every conversation across your caseload, in one place.</p>
+        <p className="text-sm text-muted-foreground mt-1">{t('therapistMessagesView.subtitle')}</p>
       </header>
 
       <div className="flex-1 min-h-[420px] rounded-2xl border border-border bg-card overflow-hidden flex">
@@ -112,7 +115,7 @@ export function TherapistMessagesView({ activeClients }: TherapistMessagesViewPr
               ))}
             </div>
           ) : conversations.length === 0 ? (
-            <p className="text-sm text-muted-foreground p-6 text-center">No connected clients yet.</p>
+            <p className="text-sm text-muted-foreground p-6 text-center">{t('therapistMessagesView.noConnectedClients')}</p>
           ) : (
             <ul>
               {conversations.map((c) => {
@@ -129,7 +132,7 @@ export function TherapistMessagesView({ activeClients }: TherapistMessagesViewPr
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-sm font-medium text-foreground truncate">
-                          {c.profile.nickname || 'Client'}
+                          {c.profile.nickname || defaultClientName}
                         </span>
                         {m?.unread > 0 && (
                           <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-destructive text-destructive-foreground text-[10px] font-semibold leading-[18px] text-center shrink-0">
@@ -138,7 +141,7 @@ export function TherapistMessagesView({ activeClients }: TherapistMessagesViewPr
                         )}
                       </div>
                       <p className="text-xs text-muted-foreground truncate mt-0.5">
-                        {m?.lastContent ?? 'No messages yet'}
+                        {m?.lastContent ?? t('therapistMessagesView.noMessagesYet')}
                       </p>
                       {m?.lastAt && (
                         <p className="text-[11px] text-muted-foreground/70 mt-0.5">
@@ -162,23 +165,23 @@ export function TherapistMessagesView({ activeClients }: TherapistMessagesViewPr
                   type="button"
                   onClick={() => setSelectedTcId(null)}
                   className="p-1.5 rounded-full hover:bg-muted"
-                  aria-label="Back to conversations"
+                  aria-label={t('therapistMessagesView.backAria')}
                 >
                   <ArrowLeft className="h-4 w-4" />
                 </button>
-                <span className="text-sm font-medium">{selected.profile.nickname || 'Client'}</span>
+                <span className="text-sm font-medium">{selected.profile.nickname || defaultClientName}</span>
               </div>
               <div className="flex-1 min-h-0">
                 <ChatWindow
                   therapistClientId={selected.therapistClientId!}
-                  otherPartyName={selected.profile.nickname || 'Client'}
+                  otherPartyName={selected.profile.nickname || defaultClientName}
                   viewerRole="therapist"
                 />
               </div>
             </>
           ) : (
             <div className="flex-1 flex items-center justify-center text-sm text-muted-foreground">
-              Select a conversation to view messages.
+              {t('therapistMessagesView.selectConversation')}
             </div>
           )}
         </div>

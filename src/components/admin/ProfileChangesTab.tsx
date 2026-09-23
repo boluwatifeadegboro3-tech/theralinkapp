@@ -6,18 +6,19 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
+import { useTranslation } from 'react-i18next';
 
-const FIELDS: Array<{ live: string; pending: string; label: string }> = [
-  { live: 'public_bio', pending: 'public_bio_pending', label: 'Public bio' },
-  { live: 'public_photo_url', pending: 'public_photo_url_pending', label: 'Public photo URL' },
-  { live: 'public_focus_areas', pending: 'public_focus_areas_pending', label: 'Focus areas' },
-  { live: 'public_fee_amount', pending: 'public_fee_amount_pending', label: 'Fee amount' },
-  { live: 'intro_video_url', pending: 'intro_video_url_pending', label: 'Intro video URL' },
-  { live: 'profile_banner_url', pending: 'profile_banner_url_pending', label: 'Banner image URL' },
-  { live: 'welcome_message', pending: 'welcome_message_pending', label: 'Welcome message' },
-  { live: 'treatment_philosophy', pending: 'treatment_philosophy_pending', label: 'Treatment philosophy' },
-  { live: 'cultural_expertise', pending: 'cultural_expertise_pending', label: 'Cultural expertise' },
-  { live: 'public_availability', pending: 'public_availability_pending', label: 'Public availability' },
+const FIELDS: Array<{ live: string; pending: string; labelKey: string }> = [
+  { live: 'public_bio', pending: 'public_bio_pending', labelKey: 'publicBio' },
+  { live: 'public_photo_url', pending: 'public_photo_url_pending', labelKey: 'publicPhotoUrl' },
+  { live: 'public_focus_areas', pending: 'public_focus_areas_pending', labelKey: 'focusAreas' },
+  { live: 'public_fee_amount', pending: 'public_fee_amount_pending', labelKey: 'feeAmount' },
+  { live: 'intro_video_url', pending: 'intro_video_url_pending', labelKey: 'introVideoUrl' },
+  { live: 'profile_banner_url', pending: 'profile_banner_url_pending', labelKey: 'bannerImageUrl' },
+  { live: 'welcome_message', pending: 'welcome_message_pending', labelKey: 'welcomeMessage' },
+  { live: 'treatment_philosophy', pending: 'treatment_philosophy_pending', labelKey: 'treatmentPhilosophy' },
+  { live: 'cultural_expertise', pending: 'cultural_expertise_pending', labelKey: 'culturalExpertise' },
+  { live: 'public_availability', pending: 'public_availability_pending', labelKey: 'publicAvailability' },
 ];
 
 const SELECT_COLS = [
@@ -33,11 +34,16 @@ function fmt(v: unknown): string {
 }
 
 export function ProfileChangesTab() {
+  const { t } = useTranslation('admin');
   const { toast } = useToast();
   const [rows, setRows] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [reasons, setReasons] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string | null>(null);
+
+  const fieldLabels: Record<string, string> = Object.fromEntries(
+    FIELDS.map((f) => [f.labelKey, t(`profileChangesTab.fields.${f.labelKey}`)])
+  );
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -47,10 +53,10 @@ export function ProfileChangesTab() {
       .select(SELECT_COLS)
       .or(orClause)
       .limit(200);
-    if (error) toast({ title: 'Failed to load', description: error.message, variant: 'destructive' });
+    if (error) toast({ title: t('profileChangesTab.toastLoadFailed'), description: error.message, variant: 'destructive' });
     setRows(data || []);
     setLoading(false);
-  }, [toast]);
+  }, [toast, t]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -62,8 +68,15 @@ export function ProfileChangesTab() {
       _rejection_reason: decision === 'reject' ? (reasons[userId] || null) : null,
     });
     setBusy(null);
-    if (error) { toast({ title: `${decision} failed`, description: error.message, variant: 'destructive' }); return; }
-    toast({ title: decision === 'approve' ? 'Changes approved' : 'Changes rejected' });
+    if (error) {
+      toast({
+        title: decision === 'approve' ? t('profileChangesTab.toastApproveFailed') : t('profileChangesTab.toastRejectFailed'),
+        description: error.message,
+        variant: 'destructive',
+      });
+      return;
+    }
+    toast({ title: decision === 'approve' ? t('profileChangesTab.toastApproved') : t('profileChangesTab.toastRejected') });
     setReasons((r) => ({ ...r, [userId]: '' }));
     load();
   };
@@ -80,19 +93,19 @@ export function ProfileChangesTab() {
       <Card>
         <CardHeader className="flex flex-row items-start justify-between gap-4">
           <div>
-            <CardTitle>Therapist profile changes</CardTitle>
+            <CardTitle>{t('profileChangesTab.title')}</CardTitle>
             <CardDescription>
-              Review marketing edits (bio, photo, focus areas, fees, availability, welcome message) before they appear on public therapist profiles.
+              {t('profileChangesTab.description')}
             </CardDescription>
           </div>
           <Button variant="outline" size="sm" onClick={load} disabled={loading}>
-            <RefreshCw className={`h-4 w-4 mr-1 ${loading ? 'animate-spin' : ''}`} /> Refresh
+            <RefreshCw className={`h-4 w-4 mr-1 ${loading ? 'animate-spin' : ''}`} /> {t('profileChangesTab.refresh')}
           </Button>
         </CardHeader>
         <CardContent className="space-y-4">
           {loading && <div className="py-6 flex justify-center"><Loader2 className="h-5 w-5 animate-spin text-muted-foreground" /></div>}
           {!loading && rows.length === 0 && (
-            <div className="text-center py-8 text-muted-foreground text-sm">No pending profile changes.</div>
+            <div className="text-center py-8 text-muted-foreground text-sm">{t('profileChangesTab.noPendingChanges')}</div>
           )}
           {rows.map((row) => {
             const pending = FIELDS.filter((f) => hasPending(row, f));
@@ -101,11 +114,11 @@ export function ProfileChangesTab() {
               <div key={row.id} className="border border-border rounded-lg p-4 space-y-3">
                 <div className="flex items-center justify-between gap-3 flex-wrap">
                   <div>
-                    <div className="font-medium">{row.nickname || row.email || 'Unknown'}</div>
+                    <div className="font-medium">{row.nickname || row.email || t('profileChangesTab.unknown')}</div>
                     <div className="text-xs text-muted-foreground">{row.email}</div>
                   </div>
                   <Badge variant="outline" className="border-amber-500/50 text-amber-700">
-                    {pending.length} change{pending.length === 1 ? '' : 's'} pending
+                    {t('profileChangesTab.changesPending', { count: pending.length })}
                   </Badge>
                 </div>
 
@@ -113,11 +126,11 @@ export function ProfileChangesTab() {
                   {pending.map((f) => (
                     <div key={f.pending} className="p-3 grid gap-2 sm:grid-cols-2">
                       <div>
-                        <div className="text-xs font-semibold text-muted-foreground mb-1">Live · {f.label}</div>
+                        <div className="text-xs font-semibold text-muted-foreground mb-1">{t('profileChangesTab.live', { label: fieldLabels[f.labelKey] })}</div>
                         <div className="text-sm whitespace-pre-wrap break-words">{fmt(row[f.live])}</div>
                       </div>
                       <div>
-                        <div className="text-xs font-semibold text-amber-700 mb-1">Pending · {f.label}</div>
+                        <div className="text-xs font-semibold text-amber-700 mb-1">{t('profileChangesTab.pending', { label: fieldLabels[f.labelKey] })}</div>
                         <div className="text-sm whitespace-pre-wrap break-words">{fmt(row[f.pending])}</div>
                       </div>
                     </div>
@@ -126,17 +139,17 @@ export function ProfileChangesTab() {
 
                 <Textarea
                   rows={2}
-                  placeholder="Optional reason if rejecting (shared with the therapist)…"
+                  placeholder={t('profileChangesTab.rejectionReasonPlaceholder')}
                   value={reasons[row.id] || ''}
                   onChange={(e) => setReasons((r) => ({ ...r, [row.id]: e.target.value }))}
                 />
 
                 <div className="flex gap-2">
                   <Button size="sm" onClick={() => decide(row.id, 'approve')} disabled={busy === row.id}>
-                    <CheckCircle2 className="h-4 w-4 mr-1" /> Approve
+                    <CheckCircle2 className="h-4 w-4 mr-1" /> {t('profileChangesTab.approve')}
                   </Button>
                   <Button size="sm" variant="destructive" onClick={() => decide(row.id, 'reject')} disabled={busy === row.id}>
-                    <XCircle className="h-4 w-4 mr-1" /> Reject
+                    <XCircle className="h-4 w-4 mr-1" /> {t('profileChangesTab.reject')}
                   </Button>
                 </div>
               </div>

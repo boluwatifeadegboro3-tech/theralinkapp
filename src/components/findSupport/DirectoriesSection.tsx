@@ -1,83 +1,84 @@
 import { useState } from 'react';
 import { ExternalLink, ChevronDown } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 interface Directory {
   name: string;
   full: string;
-  desc: string;
+  descKey: string;
   href: string;
 }
 
 interface Region {
   id: string;
-  label: string;
+  regionKey: string;
   directories: Directory[];
 }
 
 export const WORLD_DIRECTORIES: Region[] = [
   {
     id: 'uk',
-    label: 'United Kingdom',
+    regionKey: 'uk',
     directories: [
-      { name: 'BACP', full: 'British Association for Counselling and Psychotherapy', desc: "The UK's largest professional body for counsellors and psychotherapists.", href: 'https://www.bacp.co.uk/search/Therapists' },
-      { name: 'UKCP', full: 'UK Council for Psychotherapy', desc: 'Find a registered psychotherapist or psychotherapeutic counsellor.', href: 'https://www.psychotherapy.org.uk/find-a-therapist/' },
-      { name: 'BABCP', full: 'British Association for Behavioural and Cognitive Psychotherapies', desc: 'The professional body for CBT therapists in the UK.', href: 'https://cbtregisteruk.com/' },
-      { name: 'HCPC', full: 'Health and Care Professions Council', desc: 'Statutory regulator for clinical and counselling psychologists.', href: 'https://www.hcpc-uk.org/check-the-register/' },
+      { name: 'BACP', full: 'British Association for Counselling and Psychotherapy', descKey: 'bacp', href: 'https://www.bacp.co.uk/search/Therapists' },
+      { name: 'UKCP', full: 'UK Council for Psychotherapy', descKey: 'ukcp', href: 'https://www.psychotherapy.org.uk/find-a-therapist/' },
+      { name: 'BABCP', full: 'British Association for Behavioural and Cognitive Psychotherapies', descKey: 'babcp', href: 'https://cbtregisteruk.com/' },
+      { name: 'HCPC', full: 'Health and Care Professions Council', descKey: 'hcpc', href: 'https://www.hcpc-uk.org/check-the-register/' },
     ],
   },
   {
     id: 'us',
-    label: 'United States',
+    regionKey: 'us',
     directories: [
-      { name: 'Psychology Today', full: 'Psychology Today Therapist Finder', desc: 'The most-used US directory. Filter by insurance, specialty, and identity.', href: 'https://www.psychologytoday.com/us/therapists' },
-      { name: 'APA Locator', full: 'American Psychological Association', desc: 'Find a licensed psychologist near you in the US.', href: 'https://locator.apa.org/' },
-      { name: 'GoodTherapy', full: 'GoodTherapy', desc: 'Vetted US therapists committed to ethical, collaborative care.', href: 'https://www.goodtherapy.org/' },
-      { name: 'Inclusive Therapists', full: 'Inclusive Therapists', desc: 'Culturally responsive, social justice-oriented care.', href: 'https://www.inclusivetherapists.com/' },
+      { name: 'Psychology Today', full: 'Psychology Today Therapist Finder', descKey: 'psychologyToday', href: 'https://www.psychologytoday.com/us/therapists' },
+      { name: 'APA Locator', full: 'American Psychological Association', descKey: 'apaLocator', href: 'https://locator.apa.org/' },
+      { name: 'GoodTherapy', full: 'GoodTherapy', descKey: 'goodTherapy', href: 'https://www.goodtherapy.org/' },
+      { name: 'Inclusive Therapists', full: 'Inclusive Therapists', descKey: 'inclusiveTherapists', href: 'https://www.inclusivetherapists.com/' },
     ],
   },
   {
     id: 'ca',
-    label: 'Canada',
+    regionKey: 'ca',
     directories: [
-      { name: 'CCPA', full: 'Canadian Counselling and Psychotherapy Association', desc: 'Find a Canadian Certified Counsellor (CCC) near you.', href: 'https://www.ccpa-accp.ca/find-a-canadian-certified-counsellor/' },
-      { name: 'CRPO', full: 'College of Registered Psychotherapists of Ontario', desc: 'Public register of regulated psychotherapists in Ontario.', href: 'https://www.crpo.ca/find-a-registered-psychotherapist/' },
+      { name: 'CCPA', full: 'Canadian Counselling and Psychotherapy Association', descKey: 'ccpa', href: 'https://www.ccpa-accp.ca/find-a-canadian-certified-counsellor/' },
+      { name: 'CRPO', full: 'College of Registered Psychotherapists of Ontario', descKey: 'crpo', href: 'https://www.crpo.ca/find-a-registered-psychotherapist/' },
     ],
   },
   {
     id: 'au',
-    label: 'Australia & New Zealand',
+    regionKey: 'au',
     directories: [
-      { name: 'APS', full: 'Australian Psychological Society', desc: 'Find a registered psychologist anywhere in Australia.', href: 'https://psychology.org.au/find-a-psychologist' },
-      { name: 'PACFA', full: 'Psychotherapy and Counselling Federation of Australia', desc: 'Registered counsellors and psychotherapists in Australia.', href: 'https://www.pacfa.org.au/portal/Find-a-Therapist/Portal/Register/Find-a-Therapist.aspx' },
-      { name: 'NZAC', full: 'New Zealand Association of Counsellors', desc: 'Find a registered counsellor in Aotearoa New Zealand.', href: 'https://www.nzac.org.nz/find-a-counsellor/' },
+      { name: 'APS', full: 'Australian Psychological Society', descKey: 'aps', href: 'https://psychology.org.au/find-a-psychologist' },
+      { name: 'PACFA', full: 'Psychotherapy and Counselling Federation of Australia', descKey: 'pacfa', href: 'https://www.pacfa.org.au/portal/Find-a-Therapist/Portal/Register/Find-a-Therapist.aspx' },
+      { name: 'NZAC', full: 'New Zealand Association of Counsellors', descKey: 'nzac', href: 'https://www.nzac.org.nz/find-a-counsellor/' },
     ],
   },
   {
     id: 'ie',
-    label: 'Ireland',
+    regionKey: 'ie',
     directories: [
-      { name: 'IACP', full: 'Irish Association for Counselling and Psychotherapy', desc: "Ireland's largest professional body for counsellors and psychotherapists.", href: 'https://iacp.ie/find-a-therapist' },
-      { name: 'PSI', full: 'Psychological Society of Ireland', desc: 'Find a chartered psychologist registered with PSI.', href: 'https://www.psychologicalsociety.ie/find-a-psychologist' },
+      { name: 'IACP', full: 'Irish Association for Counselling and Psychotherapy', descKey: 'iacp', href: 'https://iacp.ie/find-a-therapist' },
+      { name: 'PSI', full: 'Psychological Society of Ireland', descKey: 'psi', href: 'https://www.psychologicalsociety.ie/find-a-psychologist' },
     ],
   },
   {
     id: 'eu',
-    label: 'Europe',
+    regionKey: 'eu',
     directories: [
-      { name: 'EFPA', full: 'European Federation of Psychologists Associations', desc: 'National psychology associations across Europe.', href: 'https://www.efpa.eu/members' },
-      { name: 'BPtK (Germany)', full: 'Bundespsychotherapeutenkammer', desc: 'German federal chamber of psychotherapists. registered practitioners.', href: 'https://www.bptk.de/' },
-      { name: 'France', full: 'Annuaire des Psychologues (FFPP)', desc: 'French federation directory of registered psychologists.', href: 'https://www.ffpp.net/annuaire' },
-      { name: "It's Complicated", full: "It's Complicated", desc: 'Vetted European therapists offering online sessions in many languages.', href: 'https://complicated.life/' },
+      { name: 'EFPA', full: 'European Federation of Psychologists Associations', descKey: 'efpa', href: 'https://www.efpa.eu/members' },
+      { name: 'BPtK (Germany)', full: 'Bundespsychotherapeutenkammer', descKey: 'bptk', href: 'https://www.bptk.de/' },
+      { name: 'France', full: 'Annuaire des Psychologues (FFPP)', descKey: 'ffpp', href: 'https://www.ffpp.net/annuaire' },
+      { name: "It's Complicated", full: "It's Complicated", descKey: 'itsComplicated', href: 'https://complicated.life/' },
     ],
   },
   {
     id: 'global',
-    label: 'Worldwide & online',
+    regionKey: 'global',
     directories: [
-      { name: 'Therapy Route', full: 'Therapy Route', desc: 'Search therapists in over 150 countries. in person and online.', href: 'https://www.therapyroute.com/' },
-      { name: 'Inclusive Therapists Global', full: 'Inclusive Therapists', desc: 'Culturally responsive care available across multiple regions.', href: 'https://www.inclusivetherapists.com/' },
-      { name: 'Psychology Today Worldwide', full: 'Psychology Today', desc: 'Region pickers for UK, US, Canada, Australia, Ireland, and more.', href: 'https://www.psychologytoday.com/' },
-      { name: 'Find a Helpline', full: 'Find a Helpline', desc: 'Free, confidential support hotlines in 130+ countries.', href: 'https://findahelpline.com/' },
+      { name: 'Therapy Route', full: 'Therapy Route', descKey: 'therapyRoute', href: 'https://www.therapyroute.com/' },
+      { name: 'Inclusive Therapists Global', full: 'Inclusive Therapists', descKey: 'inclusiveTherapistsGlobal', href: 'https://www.inclusivetherapists.com/' },
+      { name: 'Psychology Today Worldwide', full: 'Psychology Today', descKey: 'psychologyTodayWorldwide', href: 'https://www.psychologytoday.com/' },
+      { name: 'Find a Helpline', full: 'Find a Helpline', descKey: 'findAHelpline', href: 'https://findahelpline.com/' },
     ],
   },
 ];
@@ -103,6 +104,7 @@ export function DirectoriesSection({
   showHeading = true,
   defaultOpenRegion,
 }: Props) {
+  const { t } = useTranslation('findSupport');
   // Guess default region from browser locale if not supplied.
   const guessed = (() => {
     if (defaultOpenRegion) return defaultOpenRegion;
@@ -125,11 +127,11 @@ export function DirectoriesSection({
           className="text-center mb-2"
           style={{ fontFamily: "'Cormorant Garamond', serif", color: forestDeep, fontSize: 'clamp(26px, 3.5vw, 32px)' }}
         >
-          Therapist directories worldwide
+          {t('directoriesSection.heading')}
         </h2>
       )}
       <p className="text-center mb-8 text-[14px]" style={{ color: inkSoft }}>
-        Trusted public registers and directories, by region.
+        {t('directoriesSection.subtitle')}
       </p>
 
       <div className="space-y-3">
@@ -151,7 +153,7 @@ export function DirectoriesSection({
                   className="text-[20px]"
                   style={{ fontFamily: "'Cormorant Garamond', serif", color: forestDeep }}
                 >
-                  {region.label}
+                  {t(`directoriesSection.regions.${region.regionKey}.label`)}
                 </span>
                 <ChevronDown
                   className="w-4 h-4 transition-transform"
@@ -187,7 +189,7 @@ export function DirectoriesSection({
                         />
                       </div>
                       <p className="text-[14px] leading-relaxed" style={{ color: ink }}>
-                        {d.desc}
+                        {t(`directoriesSection.regions.${region.regionKey}.${d.descKey}`)}
                       </p>
                     </a>
                   ))}
@@ -202,8 +204,7 @@ export function DirectoriesSection({
         className="text-center mt-6 italic text-[14px]"
         style={{ fontFamily: "'Cormorant Garamond', serif", color: inkSoft }}
       >
-        If you find a therapist through one of these directories, you can invite them to
-        Theralink so they can support you between sessions here too.
+        {t('directoriesSection.footer')}
       </p>
     </section>
   );

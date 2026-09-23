@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "الخصوصية",
+    "terms": "الشروط",
+    "contact": "اتصل بنا",
+    "getHelp": "احصل على مساعدة"
+  },
+  "backToHome": "العودة إلى الصفحة الرئيسية",
+  "secondaryContent": "محتوى ثانوي",
+  "featureExplainer": {
+    "whatIsX": "ما هو {{title}}؟",
+    "whatItIs": "ما هو",
+    "whatItDoes": "ما الذي يفعله",
+    "whenToUseIt": "متى تستخدمه"
+  },
+  "nextStep": {
+    "eyebrow": "الخطوة التالية",
+    "defaultPrompt": "ماذا تريد أن تفعل بعد ذلك؟",
+    "checkIn": "تسجيل الحالة",
+    "journal": "اكتب عن هذا",
+    "skill": "جرّب مهارة",
+    "circle": "استكشف دائرة",
+    "dashboard": "العودة إلى لوحة التحكم"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "الغرض من هذه الصفحة"
+  }
+}

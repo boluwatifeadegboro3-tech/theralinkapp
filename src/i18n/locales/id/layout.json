@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Privasi",
+    "terms": "Ketentuan",
+    "contact": "Kontak",
+    "getHelp": "Dapatkan bantuan"
+  },
+  "backToHome": "Kembali ke Beranda",
+  "secondaryContent": "Konten sekunder",
+  "featureExplainer": {
+    "whatIsX": "Apa itu {{title}}?",
+    "whatItIs": "Apa itu",
+    "whatItDoes": "Apa fungsinya",
+    "whenToUseIt": "Kapan menggunakannya"
+  },
+  "nextStep": {
+    "eyebrow": "Langkah berikutnya",
+    "defaultPrompt": "Apa yang ingin Anda lakukan selanjutnya?",
+    "checkIn": "Check-in",
+    "journal": "Tulis tentang ini",
+    "skill": "Coba satu keterampilan",
+    "circle": "Jelajahi Circle",
+    "dashboard": "Kembali ke dasbor"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Untuk apa halaman ini"
+  }
+}

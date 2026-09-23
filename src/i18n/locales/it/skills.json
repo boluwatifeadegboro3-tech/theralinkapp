@@ -78,5 +78,21 @@
     "title": "Abilità suggerita per oggi",
     "basedOn": "Basato sui tuoi check-in recenti",
     "tryThis": "Prova questo"
+  },
+  "skillsPanel": {
+    "description": "Abilità che pratichi più di una volta. Ognuna diventa più facile ogni volta che ci torni, e la tua pratica viene salvata nella tua cronologia.",
+    "searchPlaceholder": "Cerca abilità",
+    "searchAriaLabel": "Cerca abilità",
+    "categories": {
+      "all": "Tutte",
+      "breathing": "Respirazione",
+      "grounding": "Radicamento",
+      "cognitive": "Pensiero",
+      "behavioral": "Azione",
+      "emotional": "Emozioni",
+      "social": "Persone"
+    },
+    "noMatch": "Nessuna abilità corrisponde ancora.",
+    "clearSearch": "Cancella ricerca"
   }
 }

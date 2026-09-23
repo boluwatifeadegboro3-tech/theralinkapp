@@ -404,5 +404,453 @@
     "back": "Back",
     "next": "Next",
     "delete": "Delete"
+  },
+  "burnoutDiagnostic": {
+    "title": "Burn-outdiagnose",
+    "description": "Een beoordeling van 2-3 minuten om je huidige burn-outrisico te begrijpen.",
+    "introListLabel": "Deze beoordeling meet drie dimensies van burn-out:",
+    "dimensions": {
+      "overload": {
+        "label": "Overbelasting",
+        "desc": "Te veel vraag, te weinig capaciteit"
+      },
+      "underRecovery": {
+        "label": "Onderherstel",
+        "desc": "Onvoldoende rust en herstel"
+      },
+      "meaningErosion": {
+        "label": "Verlies van betekenis",
+        "desc": "Losraken van betekenis"
+      }
+    },
+    "historyMeaningShort": "Betekenis",
+    "startAssessment": "Start beoordeling",
+    "historyTitle": "Beoordelingsgeschiedenis",
+    "noPreviousAssessments": "Geen eerdere beoordelingen.",
+    "resultsTitle": "Jouw resultaten",
+    "overallRisk": "Totaal burn-outrisico",
+    "recommendedNextSteps": "Aanbevolen volgende stappen",
+    "takeAgain": "Opnieuw doen",
+    "questionProgress": "Vraag {{current}} van {{total}}",
+    "saving": "Opslaan...",
+    "seeResults": "Bekijk resultaten",
+    "saveFailed": "Beoordeling opslaan is mislukt",
+    "questions": {
+      "q1": {
+        "text": "Ik heb het gevoel dat ik op dit moment te veel verantwoordelijkheden heb."
+      },
+      "q2": {
+        "text": "Ik heb moeite met taken die vroeger overzichtelijk aanvoelden."
+      },
+      "q3": {
+        "text": "Ik voel me overweldigd door mijn to-dolijst."
+      },
+      "q4": {
+        "text": "Ik heb niet genoeg tijd voor rust of hobby's."
+      },
+      "q5": {
+        "text": "Zelfs na te hebben geslapen, voel ik me nog steeds moe."
+      },
+      "q6": {
+        "text": "Ik kan me niet herinneren wanneer ik me voor het laatst echt ontspannen voelde."
+      },
+      "q7": {
+        "text": "Mijn werk voelt zinloos of doelloos."
+      },
+      "q8": {
+        "text": "Ik voel me losgekoppeld van de reden waarom ik hiermee begon."
+      },
+      "q9": {
+        "text": "Ik ga door de bewegingen zonder me betrokken te voelen."
+      }
+    },
+    "responseOptions": {
+      "notAtAll": "Helemaal niet",
+      "rarely": "Zelden",
+      "sometimes": "Soms",
+      "often": "Vaak",
+      "always": "Altijd"
+    },
+    "riskLevels": {
+      "low": "Laag risico",
+      "moderate": "Matig risico",
+      "high": "Hoog risico",
+      "critical": "Kritiek"
+    },
+    "recommendations": {
+      "overload": [
+        "Breng je verplichtingen in kaart en bepaal 1-2 dingen om te delegeren of te laten vallen",
+        "Stel deze week harde grenzen aan je werktijden",
+        "Oefen met \"nu even niet\" zeggen tegen nieuwe verzoeken"
+      ],
+      "underRecovery": [
+        "Plan deze week 2 \"herstelblokken\" van minstens 30 minuten in",
+        "Verbeter je slaaphygiëne: vaste bedtijd, geen schermen 1 uur van tevoren",
+        "Voeg één plezierige activiteit toe die niet productief hoeft te zijn"
+      ],
+      "meaningErosion": [
+        "Maak opnieuw contact met je oorspronkelijke motivatie. schrijf in je dagboek over waarom je begon",
+        "Vind één kleine manier om creativiteit of autonomie toe te voegen aan je routine",
+        "Plan tijd in met mensen die je energie geven"
+      ],
+      "highScore": [
+        "Overweeg om met een professional in de geestelijke gezondheidszorg te praten",
+        "Dit is een signaal om ingrijpende veranderingen te maken. probeer er niet alleen doorheen te bijten"
+      ]
+    }
+  },
+  "tippSkillTool": {
+    "title": "TIPP-vaardigheid. DBT-regulatie",
+    "description": "TIPP richt zich op de fysiologie van je lichaam om overweldigende emoties snel te verminderen. Kies een techniek.",
+    "techniques": {
+      "temperature": {
+        "label": "Temperatuur",
+        "tagline": "Koel je zenuwstelsel snel af",
+        "steps": [
+          "Vul een kom met koud water of pak een ice pack.",
+          "Adem diep in en houd vast (als dat comfortabel is).",
+          "Dompel je gezicht 30 seconden onder in koud water, OF houd de ice pack tegen je gezicht/polsen.",
+          "Focus op de fysieke sensatie. kou overstemt emotionele intensiteit.",
+          "Herhaal indien nodig 2–3 keer."
+        ]
+      },
+      "intense-exercise": {
+        "label": "Intensieve beweging",
+        "tagline": "Verbrand emotionele energie",
+        "steps": [
+          "Kies een intensieve beweging: jumping jacks, ter plekke rennen, push-ups of snel traplopen.",
+          "Ga 20 minuten lang zo hard als je kunt. of minstens 5 minuten als 20 niet lukt.",
+          "Focus op je adem en lichaam, niet op de emotie.",
+          "Erna: bouw geleidelijk af, rek uit, drink water.",
+          "Merk op hoe je emotionele intensiteit is veranderd."
+        ]
+      },
+      "paced-breathing": {
+        "label": "Gedoseerde ademhaling",
+        "tagline": "Activeer je kalmerende systeem",
+        "steps": [
+          "Ga comfortabel zitten of liggen.",
+          "Adem langzaam in door je neus, tel tot 4.",
+          "Houd 1 telling vast.",
+          "Adem langzaam uit door je mond, tel tot 6.",
+          "De uitademing moet langer zijn dan de inademing. dit activeert je parasympathische systeem.",
+          "Herhaal minstens 2 minuten."
+        ]
+      },
+      "progressive-muscle": {
+        "label": "Progressieve spierontspanning",
+        "tagline": "Laat opgebouwde spanning groep voor groep los",
+        "steps": [
+          "Begin bij je voeten. span ze 10 seconden lang zo strak mogelijk aan.",
+          "Laat plotseling los en merk de ontspanning op. Adem.",
+          "Ga verder naar je kuiten, dan je dijen, dan je buik.",
+          "Ga verder: handen → onderarmen → schouders → gezicht.",
+          "Eindig door je hele lichaam tegelijk aan te spannen en dan volledig los te laten.",
+          "Rust 1–2 minuten uit in de ontspanning."
+        ]
+      }
+    },
+    "preRateTitle": "Voordat je begint: beoordeel je spanning",
+    "helpsMeasure": "Dit helpt je te meten of de techniek {{label}} voor jou werkte.",
+    "scaleNone": "0. Geen",
+    "scaleUnbearable": "10. Ondraaglijk",
+    "begin": "Begin {{label}}",
+    "pause": "Pauzeren",
+    "start": "Start",
+    "nextStep": "Volgende stap",
+    "doneRate": "Klaar. beoordeel hoe je je voelt",
+    "postRateTitle": "Erna: hoe intens is je spanning nu?",
+    "saveFinish": "Opslaan & afronden",
+    "saving": "Opslaan…",
+    "sessionRecorded": "Sessie geregistreerd",
+    "distressDropped": "Je spanning daalde met {{points}} punten. dat is echte regulatie.",
+    "savedGeneric": "Opgeslagen. Consistent oefenen bouwt in de loop van de tijd regulatievermogen op.",
+    "useAnotherTechnique": "Gebruik een andere techniek",
+    "toastSaved": "TIPP-sessie opgeslagen",
+    "toastSaveFailed": "Opslaan is niet gelukt. probeer het opnieuw"
+  },
+  "attachmentStylesGuide": {
+    "title": "Hechtingsstijlen",
+    "description": "Hoe je vroeg in je leven leerde je te verbinden, vormt vandaag je relatiepatronen. Bewustwording is de eerste stap naar verandering.",
+    "keyTakeawayLabel": "Belangrijkste inzicht",
+    "keyTakeaway": "Hechtingsstijlen liggen niet vast. Met bewustwording en oefening, vaak in therapie, kun je in de loop van de tijd een \"verworven veilige\" hechting ontwikkelen. De meeste mensen vertonen een mix van stijlen, afhankelijk van de context.",
+    "styles": {
+      "secure": {
+        "name": "Veilig",
+        "core": "Voelt zich comfortabel bij zowel nabijheid als onafhankelijkheid",
+        "traits": [
+          "Vertrouwt anderen en zichzelf",
+          "Communiceert behoeften openlijk",
+          "Gaat constructief om met conflict",
+          "Kan alleen zijn zonder angst"
+        ]
+      },
+      "anxious": {
+        "name": "Angstig",
+        "core": "Verlangt naar nabijheid maar is bang voor afwijzing",
+        "traits": [
+          "Heeft vaak geruststelling nodig",
+          "Extra alert op de stemming van de partner",
+          "Angst voor verlating",
+          "Kan aanklampend worden onder stress"
+        ]
+      },
+      "avoidant": {
+        "name": "Vermijdend",
+        "core": "Hecht waarde aan onafhankelijkheid, oncomfortabel met kwetsbaarheid",
+        "traits": [
+          "Trekt zich terug als het intiem wordt",
+          "Moeite met het uiten van emoties",
+          "Hecht veel waarde aan zelfredzaamheid",
+          "Kan afstandelijk of afwijzend overkomen"
+        ]
+      },
+      "disorganised": {
+        "name": "Gedesorganiseerd",
+        "core": "Wil nabijheid maar is er ook bang voor. een dynamiek van trekken en duwen",
+        "traits": [
+          "Onvoorspelbaar in relaties",
+          "Moeite met anderen vertrouwen",
+          "Kan wisselen tussen angstig en vermijdend",
+          "Vaak gekoppeld aan vroege trauma's"
+        ]
+      }
+    }
+  },
+  "stressResponseExplainer": {
+    "title": "De stressreactie",
+    "description": "Je zenuwstelsel heeft vier automatische reacties op een waargenomen dreiging. Geen enkele is \"fout\". het zijn overlevingsstrategieën.",
+    "signsOf": "Signalen van de {{name}}-reactie:",
+    "keyTakeawayLabel": "Belangrijkste inzicht",
+    "keyTakeaway": "Deze reacties zijn automatisch. je lichaam probeert je te beschermen. Leren herkennen welke reactie je standaard hebt, helpt je een bewustere reactie te kiezen.",
+    "tryTipp": "Probeer de TIPP-vaardigheid voor regulatie →",
+    "responses": {
+      "fight": {
+        "name": "Vechten",
+        "description": "Confrontatie, boosheid, agressie, behoefte om controle te houden",
+        "signs": [
+          "Opeengeklemde kaak of vuisten",
+          "Verheven stem",
+          "Drang om ruzie te maken",
+          "Je \"opgefokt\" voelen"
+        ]
+      },
+      "flight": {
+        "name": "Vluchten",
+        "description": "Ontsnappen, vermijding, rusteloosheid, drang om weg te gaan",
+        "signs": [
+          "Rusteloze benen",
+          "Moeite met stilzitten",
+          "Drang om weg te rennen",
+          "Situaties vermijden"
+        ]
+      },
+      "freeze": {
+        "name": "Bevriezen",
+        "description": "Uitschakelen, verdoving, dissociatie, je vastzitten voelen",
+        "signs": [
+          "Je \"leeg\" voelen",
+          "Niet kunnen bewegen of spreken",
+          "Wegdromen",
+          "Je afgesloten voelen"
+        ]
+      },
+      "fawn": {
+        "name": "Vleien",
+        "description": "Anderen tevredenstellen, overaanpassen, eigen behoeften onderdrukken",
+        "signs": [
+          "Instemmen om conflict te vermijden",
+          "Moeite met nee zeggen",
+          "De gevoelens van anderen voorrang geven",
+          "Verlies van gevoel van eigen identiteit"
+        ]
+      }
+    }
+  },
+  "windowOfToleranceExplainer": {
+    "title": "Het tolerantievenster",
+    "description": "Je zenuwstelsel heeft een \"venster\" waarbinnen je met stress kunt omgaan. Buiten dit venster raak je ontregeld.",
+    "keyTakeawayLabel": "Belangrijkste inzicht",
+    "keyTakeaway": "Trauma, stress en slaaptekort maken dit venster allemaal kleiner. Therapie, regulatievaardigheden en zelfzorg maken het groter. Het doel is niet om je venster nooit te verlaten. het doel is om er sneller in terug te keren.",
+    "tryBreathing": "Probeer ademhalings- en grondingsoefeningen →",
+    "zones": {
+      "hyperarousal": {
+        "name": "Hyperarousal",
+        "position": "Boven het venster",
+        "description": "Te geactiveerd. vecht-vluchtmodus",
+        "regulation": "Gronding, langzame ademhaling, koud water (TIPP)",
+        "signs": [
+          "Angst, paniek, woede",
+          "Racende gedachten",
+          "Overmatige waakzaamheid",
+          "Moeite met slapen"
+        ]
+      },
+      "windowOfTolerance": {
+        "name": "Tolerantievenster",
+        "position": "Optimale zone",
+        "description": "Gereguleerd. in staat om te denken, voelen en functioneren",
+        "regulation": "Dit is waar je wilt zijn. het doel van regulatievaardigheden",
+        "signs": [
+          "Kan emoties verwerken",
+          "Denkt helder na",
+          "Verbonden met het lichaam",
+          "Aanwezig in het moment"
+        ]
+      },
+      "hypoarousal": {
+        "name": "Hypoarousal",
+        "position": "Onder het venster",
+        "description": "Uitschakeling. bevries-/instortmodus",
+        "regulation": "Beweging, zintuiglijke prikkels, temperatuurverandering",
+        "signs": [
+          "Verdoving, vlakheid",
+          "Loskoppeling, dissociatie",
+          "Je \"beneveld\" voelen",
+          "Gebrek aan energie of motivatie"
+        ]
+      }
+    }
+  },
+  "urgeSurfingTimer": {
+    "title": "Urge Surfing-timer",
+    "activeTitle": "Urge Surfing",
+    "description": "Hunkeringen bereiken hun piek en zakken weer weg binnen 15–20 minuten. Deze tool begeleidt je bij het surfen op de golf in plaats van ernaar te handelen.",
+    "whatUrge": "Welke drang ervaar je?",
+    "urgePlaceholder": "bijv. drang om te drinken, drang om te scrollen, drang om je te isoleren…",
+    "howIntenseNow": "Hoe intens is het nu? ({{intensity}}/10)",
+    "barelyNoticeable": "0. Nauwelijks merkbaar",
+    "overwhelming": "10. Overweldigend",
+    "howItWorksLabel": "Hoe urge surfing werkt:",
+    "howItWorksDesc": "Je observeert de hunkering als een golf. zonder ertegen te vechten of eraan toe te geven. Om de 3 minuten verschijnen begeleidende aanwijzingen om je te helpen aanwezig te blijven. De meeste hunkeringen verliezen hun piekintensiteit binnen 15 minuten.",
+    "startSurf": "Start 15-min surfsessie",
+    "pause": "Pauzeren",
+    "resume": "Hervatten",
+    "endEarly": "Vroeg beëindigen",
+    "postRateTitle": "Na de golf. hoe intens is de hunkering nu?",
+    "surfedFor": "Je hebt {{time}} gesurft. Beoordeel nu de intensiteit van je hunkering.",
+    "gone": "0. Weg",
+    "moveSlider": "Verplaats de schuifregelaar om aan te geven hoe het nu voelt.",
+    "saveFinish": "Opslaan & afronden",
+    "saving": "Opslaan…",
+    "surfedTheWave": "Je hebt de golf gesurft.",
+    "intensityDropped": "De intensiteit van de hunkering daalde met {{points}} punten. Dat bewijst dat je zenuwstelsel het kan uitzitten.",
+    "stayedWithDiscomfort": "Je bleef bij het ongemak zonder ernaar te handelen. Dat is de oefening.",
+    "startNewSession": "Start een nieuwe sessie",
+    "toastSaved": "Sessie opgeslagen. goed gedaan",
+    "toastSaveFailed": "Kon niet worden opgeslagen",
+    "prompts": {
+      "p0": "De hunkering is begonnen. Adem langzaam. Je hoeft er niet naar te handelen.",
+      "p1": "Merk op waar je dit in je lichaam voelt. Is het spanning? Warmte? Rusteloosheid? Observeer het gewoon.",
+      "p2": "Hunkeringen zijn als golven. ze bouwen op, bereiken een piek en zakken weg. Jij bent de kust, niet de golf.",
+      "p3": "Observeer de hunkering zonder erover te oordelen. Het is informatie, geen bevel.",
+      "p4": "Je bent voorbij het halverwege punt. Veel hunkeringen pieken tussen de 5–10 minuten. Merk op of het verandert.",
+      "p5": "Jij bent niet je hunkering. Er is ruimte tussen het gevoel en de actie. Jij bevindt je in die ruimte."
+    }
+  },
+  "relapsePreventionPlan": {
+    "title": "Terugvalpreventieplan",
+    "description": "Breng je risico's in kaart en bouw een plan om op koers te blijven. Bespreek dit regelmatig met je therapeut.",
+    "commitmentsLabel": "Mijn toezeggingen",
+    "commitmentsSubtitle": "Waar verbind je je aan? Schrijf het in je eigen woorden.",
+    "commitmentsPlaceholder": "bijv. Ik beloof contact te zoeken voordat het erger wordt...",
+    "saveButton": "Preventieplan opslaan",
+    "toastSavedTitle": "Plan opgeslagen",
+    "toastSavedDesc": "Je terugvalpreventieplan is bijgewerkt.",
+    "sections": {
+      "triggers": {
+        "title": "Mijn triggers",
+        "subtitle": "Situaties, mensen of gevoelens die tot een terugval kunnen leiden",
+        "placeholder": "bijv. Stress op het werk, alleen zijn in het weekend..."
+      },
+      "earlyWarningSignals": {
+        "title": "Vroege waarschuwingssignalen",
+        "subtitle": "Waaraan zou je merken dat het begint af te glijden?",
+        "placeholder": "bijv. Maaltijden overslaan, jezelf isoleren van vrienden..."
+      },
+      "copingStrategies": {
+        "title": "Mijn copingstrategieën",
+        "subtitle": "Wat heeft je eerder geholpen? Wat ga je in plaats daarvan doen?",
+        "placeholder": "bijv. Een vriend bellen, gaan wandelen, ademhalingsoefeningen doen..."
+      },
+      "supportContacts": {
+        "title": "Mijn steunnetwerk",
+        "subtitle": "Mensen die kunnen helpen als het moeilijk wordt",
+        "placeholder": "bijv. Mijn therapeut, mijn beste vriendin Sarah..."
+      }
+    }
+  },
+  "needFinder": {
+    "showMe": "Laat zien",
+    "basedOnWhatYouWrote": "Gebaseerd op wat je hebt geschreven. Dit blijft hier staan terwijl je ermee aan de slag gaat.",
+    "openAgain": "Geopend — opnieuw beginnen",
+    "open": "Openen"
+  },
+  "sit": {
+    "meta": {
+      "title": "Even hier zitten · Theralink",
+      "description": "Een veilige ruimte voor momenten waar nog geen woorden voor zijn."
+    },
+    "back": "Terug",
+    "mainLine1": "Je hoeft niets te doen.",
+    "mainLine2": "Ik ben er gewoon.",
+    "subtitle": "Blijf zolang als je nodig hebt. Er is geen timer.",
+    "returnToDashboard": "Ga terug naar het dashboard wanneer je er klaar voor bent."
+  },
+  "stabilitySprint": {
+    "meta": {
+      "title": "7-daagse Stabiliteitssprint",
+      "description": "Bouw in 7 dagen aan de basis van je mentale gezondheid"
+    },
+    "dashboard": "Dashboard",
+    "back": "Terug",
+    "complete": {
+      "title": "Sprint voltooid!",
+      "body": "Je hebt je 7-daagse Stabiliteitssprint voltooid. Deze vaardigheden maken nu deel uit van je gereedschapskist.",
+      "viewGrowth": "Bekijk je groei"
+    },
+    "intro": {
+      "title": "7-daagse Stabiliteitssprint",
+      "body": "Bouw in 7 dagen aan de basis van je mentale gezondheid. Elke dag kost 3–5 minuten.",
+      "begin": "Begin dag 1"
+    },
+    "dayOf": "Dag {{day}} van {{total}}",
+    "cooldown": {
+      "dayComplete": "Dag {{day}} voltooid ✓",
+      "comeBackTomorrow": "Kom morgen terug voor dag {{day}}. Elke dag wordt 24 uur na het voltooien van de vorige ontgrendeld.",
+      "backToDashboard": "Terug naar dashboard"
+    },
+    "toasts": {
+      "sprintCompleteTitle": "🎉 Sprint voltooid!",
+      "sprintCompleteDesc": "Het is je gelukt! Bekijk je groeipagina om je voortgang te zien.",
+      "dayCompleteTitle": "Dag {{day}} voltooid!",
+      "dayCompleteDesc": "Kom morgen terug voor dag {{day}}."
+    }
+  },
+  "toolkitPage": {
+    "meta": {
+      "title": "Jouw gereedschapskist | Theralink",
+      "description": "Evidence-based oefeningen voor moeilijke momenten en vaardigheden die je opnieuw kunt oefenen."
+    },
+    "backAriaLabel": "Terug",
+    "heading": "Gereedschapskist",
+    "intro": "Alles praktisch op één plek. Beschrijf wat je doormaakt en wij openen de juiste tool.",
+    "finder": {
+      "heading": "Vertel ons wat je doormaakt",
+      "placeholder": "Bijvoorbeeld: ik kan niet stoppen met denken aan werk",
+      "emptyText": "Nog niets gevonden dat bij die woorden past. Probeer het gevoel zelf te beschrijven, zoals overweldigd, boos of kan niet slapen.",
+      "openLabel": "Start"
+    },
+    "sectionsAriaLabel": "Onderdelen van de gereedschapskist",
+    "tabs": {
+      "exercises": "Oefeningen",
+      "skills": "Vaardigheden"
+    },
+    "exercisesHeading": "Oefeningen",
+    "exercisesIntro": "Eenmalige oefeningen voor een moment dat nu moeilijk is. Je opent er een, doet hem, en voelt binnen een paar minuten het verschil.",
+    "skillsHeading": "Vaardigheden",
+    "skillsIntro": "Dingen die je vaker dan één keer oefent. Ze vragen om herhaling in plaats van één poging, en worden makkelijker elke keer dat je terugkomt.",
+    "mainAriaLabel": "Gereedschapskist",
+    "skillMeta": "{{duration}} min · opnieuw oefenen"
   }
 }

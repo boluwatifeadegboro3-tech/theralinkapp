@@ -16,8 +16,10 @@ import {
   LineChart,
   Line,
 } from 'recharts';
+import { useTranslation } from 'react-i18next';
 
 export function FunnelAnalyticsDashboard() {
+  const { t } = useTranslation('admin');
   const [dateRange, setDateRange] = useState(30);
   const { data, loading, error, refetch } = useAdminFunnelAnalytics(dateRange);
 
@@ -45,7 +47,7 @@ export function FunnelAnalyticsDashboard() {
           <p className="text-destructive mb-4">{error}</p>
           <Button variant="outline" onClick={refetch}>
             <RefreshCw className="h-4 w-4 mr-2" />
-            Retry
+            {t('funnelAnalyticsDashboard.retry')}
           </Button>
         </CardContent>
       </Card>
@@ -55,8 +57,13 @@ export function FunnelAnalyticsDashboard() {
   if (!data) return null;
 
   const conversionInsight = data.totalVisitors === 0
-    ? `No one has visited the signup flow yet in this window.`
-    : `${data.completedSignups} of ${data.totalVisitors} ${data.totalVisitors === 1 ? 'person who started' : 'people who started'} signing up actually finished. that's ${data.overallConversion.toFixed(0)} out of every 100.`;
+    ? t('funnelAnalyticsDashboard.noVisitors')
+    : t('funnelAnalyticsDashboard.conversionInsight', {
+        count: data.totalVisitors,
+        completed: data.completedSignups,
+        total: data.totalVisitors,
+        pct: data.overallConversion.toFixed(0),
+      });
 
   // Find biggest drop-off step
   let biggestDropName = '';
@@ -69,8 +76,8 @@ export function FunnelAnalyticsDashboard() {
     }
   }
   const stepInsight = biggestDropName
-    ? `Most people drop off at "${biggestDropName}". ${biggestDropPct.toFixed(0)} out of every 100 stop there. That's the step worth fixing first.`
-    : `Every step is converting well. no major drop-offs to fix right now.`;
+    ? t('funnelAnalyticsDashboard.stepInsight', { step: biggestDropName, pct: biggestDropPct.toFixed(0) })
+    : t('funnelAnalyticsDashboard.noDropOffs');
 
   return (
     <div className="space-y-6">
@@ -78,7 +85,7 @@ export function FunnelAnalyticsDashboard() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <TrendingDown className="h-5 w-5 text-primary" />
-          <h2 className="text-lg font-semibold">Who signs up, who drops off</h2>
+          <h2 className="text-lg font-semibold">{t('funnelAnalyticsDashboard.heading')}</h2>
         </div>
         <div className="flex items-center gap-2">
           <Select
@@ -89,10 +96,10 @@ export function FunnelAnalyticsDashboard() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="7">Last 7 days</SelectItem>
-              <SelectItem value="14">Last 14 days</SelectItem>
-              <SelectItem value="30">Last 30 days</SelectItem>
-              <SelectItem value="90">Last 90 days</SelectItem>
+              <SelectItem value="7">{t('funnelAnalyticsDashboard.range7')}</SelectItem>
+              <SelectItem value="14">{t('funnelAnalyticsDashboard.range14')}</SelectItem>
+              <SelectItem value="30">{t('funnelAnalyticsDashboard.range30')}</SelectItem>
+              <SelectItem value="90">{t('funnelAnalyticsDashboard.range90')}</SelectItem>
             </SelectContent>
           </Select>
           <Button variant="outline" size="icon" onClick={refetch} disabled={loading}>
@@ -108,7 +115,7 @@ export function FunnelAnalyticsDashboard() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              People who landed on signup
+              {t('funnelAnalyticsDashboard.landedOnSignup')}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -122,7 +129,7 @@ export function FunnelAnalyticsDashboard() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              People who finished signing up
+              {t('funnelAnalyticsDashboard.finishedSigningUp')}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -136,7 +143,7 @@ export function FunnelAnalyticsDashboard() {
         <Card>
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-medium text-muted-foreground">
-              Out of every 100, this many finished
+              {t('funnelAnalyticsDashboard.outOf100Finished')}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -151,7 +158,7 @@ export function FunnelAnalyticsDashboard() {
       {/* Funnel Chart */}
       <Card>
         <CardHeader>
-          <CardTitle>Step by step drop-off</CardTitle>
+          <CardTitle>{t('funnelAnalyticsDashboard.stepByStep')}</CardTitle>
           <p className="font-serif italic text-foreground/80 text-sm mt-2">{stepInsight}</p>
         </CardHeader>
         <CardContent>
@@ -197,8 +204,8 @@ export function FunnelAnalyticsDashboard() {
       {/* Daily Events Chart */}
       <Card>
         <CardHeader>
-          <CardTitle>Activity day by day</CardTitle>
-          <p className="font-serif italic text-foreground/80 text-sm mt-2">How many signup actions happened each day in this window.</p>
+          <CardTitle>{t('funnelAnalyticsDashboard.activityHeading')}</CardTitle>
+          <p className="font-serif italic text-foreground/80 text-sm mt-2">{t('funnelAnalyticsDashboard.activityDescription')}</p>
         </CardHeader>
         <CardContent>
           <div className="h-64">

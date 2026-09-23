@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { AlertTriangle, ChevronRight } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -9,6 +10,7 @@ interface RiskFlagClientCardProps {
 }
 
 export function RiskFlagClientCard({ client }: RiskFlagClientCardProps) {
+  const { t } = useTranslation('therapist');
   return (
     <Card className="border-destructive/30 bg-destructive/5">
       <CardContent className="p-4">
@@ -19,14 +21,14 @@ export function RiskFlagClientCard({ client }: RiskFlagClientCardProps) {
             </div>
             <div>
               <p className="font-medium">
-                {client.profile.nickname || 'Client'}
+                {client.profile.nickname || t('riskFlagClientCard.clientFallback')}
               </p>
-              <p className="text-sm text-destructive">Active risk flag</p>
+              <p className="text-sm text-destructive">{t('riskFlagClientCard.activeRiskFlag')}</p>
             </div>
           </div>
           <Link to={`/therapist/client/${client.client_user_id}`}>
             <Button variant="destructive" size="sm">
-              View Details
+              {t('riskFlagClientCard.viewDetails')}
               <ChevronRight className="h-4 w-4 ml-1" />
             </Button>
           </Link>

@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { Send, Loader2, AlertTriangle, ShieldAlert, Phone, MessageSquare } from 'lucide-react';
+import { useTranslation, Trans } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -16,9 +17,9 @@ import { Link } from 'react-router-dom';
 import { useCrisisCountry } from '@/hooks/useCrisisCountry';
 import { findCrisisCountry } from '@/config/crisisResources';
 
-function formatDateSeparator(date: Date): string {
-  if (isToday(date)) return 'Today';
-  if (isYesterday(date)) return 'Yesterday';
+function formatDateSeparator(date: Date, t: (key: string) => string): string {
+  if (isToday(date)) return t('chatWindow.dateToday');
+  if (isYesterday(date)) return t('chatWindow.dateYesterday');
   if (differenceInDays(new Date(), date) < 7) return format(date, 'EEEE');
   return format(date, 'd MMM yyyy');
 }
@@ -34,6 +35,7 @@ interface ChatWindowProps {
 }
 
 export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'client' }: ChatWindowProps) {
+  const { t } = useTranslation('communication');
   const { user } = useAuth();
   const { messages, loading, sending, sendMessage, markAsRead, status } =
     useTherapistClientChat({ therapistClientId });
@@ -95,7 +97,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
         <div className="space-y-3">
           {messages.length === 0 ? (
             <div className="flex items-center justify-center h-32 text-muted-foreground text-sm">
-              No messages yet.
+              {t('chatWindow.noMessagesYet')}
             </div>
           ) : (
             messages.map((message, idx) => {
@@ -108,14 +110,14 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                   {showSeparator && (
                     <div className="flex justify-center my-3">
                       <span className="text-xs text-muted-foreground bg-muted/60 rounded-full px-3 py-1">
-                        {formatDateSeparator(currentDate)}
+                        {formatDateSeparator(currentDate, t)}
                       </span>
                     </div>
                   )}
                   {message.risk_flagged && (
                     <div className="flex justify-center mb-1">
                       <span className="inline-flex items-center gap-1 text-[11px] font-medium text-destructive bg-destructive/10 border border-destructive/30 rounded-full px-2 py-0.5">
-                        <ShieldAlert className="h-3 w-3" /> Safeguarding flag
+                        <ShieldAlert className="h-3 w-3" /> {t('chatWindow.safeguardingFlag')}
                       </span>
                     </div>
                   )}
@@ -141,29 +143,36 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
           <div className="flex gap-2">
             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
             <p>
-              Theralink isn’t for urgent support. If you’re in crisis,{' '}
               {crisisCountry ? (
-                <>
-                  contact{' '}
-                  {crisisCountry.lines[0]?.call && (
-                    <>
-                      <a className="underline font-medium" href={`tel:${crisisCountry.lines[0].call}`}>
-                        {crisisCountry.lines[0].name} {crisisCountry.lines[0].call}
-                      </a>{' '}
-                      or{' '}
-                    </>
-                  )}
-                  <a className="underline font-medium" href={`tel:${crisisCountry.emergencyNumber}`}>
-                    {crisisCountry.emergencyNumber}
-                  </a>
-                </>
+                crisisCountry.lines[0]?.call ? (
+                  <Trans
+                    i18nKey="chatWindow.crisisWarningWithCall"
+                    ns="communication"
+                    values={{ lineName: crisisCountry.lines[0].name, lineNumber: crisisCountry.lines[0].call, emergencyNumber: crisisCountry.emergencyNumber }}
+                    components={{
+                      call: <a className="underline font-medium" href={`tel:${crisisCountry.lines[0].call}`} />,
+                      emergency: <a className="underline font-medium" href={`tel:${crisisCountry.emergencyNumber}`} />,
+                    }}
+                  />
+                ) : (
+                  <Trans
+                    i18nKey="chatWindow.crisisWarningNoCall"
+                    ns="communication"
+                    values={{ emergencyNumber: crisisCountry.emergencyNumber }}
+                    components={{
+                      emergency: <a className="underline font-medium" href={`tel:${crisisCountry.emergencyNumber}`} />,
+                    }}
+                  />
+                )
               ) : (
-                <>
-                  see{' '}
-                  <Link to="/get-help" className="underline font-medium">crisis support for your country</Link>
-                </>
+                <Trans
+                  i18nKey="chatWindow.crisisWarningNoCountry"
+                  ns="communication"
+                  components={{
+                    helpLink: <Link to="/get-help" className="underline font-medium" />,
+                  }}
+                />
               )}
-              . Your therapist may not see your message until your next session.
             </p>
           </div>
         </div>
@@ -174,21 +183,28 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
         {messagingBlocked ? (
           <div className="rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
             <p className="font-medium text-foreground mb-1">
-              Messaging paused
+              {t('chatWindow.messagingPaused')}
             </p>
             <p>
-              Your therapist's account is on hold. Existing chat history is still visible.
-              For urgent support, see{' '}
-              <Link to="/get-help" className="underline text-primary">Get help</Link>{' '}
-              {crisisCountry && (
-                <>
-                  {' '}or call{' '}
-                  <a className="underline" href={`tel:${crisisCountry.emergencyNumber}`}>
-                    {crisisCountry.emergencyNumber}
-                  </a>
-                </>
+              {crisisCountry ? (
+                <Trans
+                  i18nKey="chatWindow.messagingPausedBodyWithNumber"
+                  ns="communication"
+                  values={{ emergencyNumber: crisisCountry.emergencyNumber }}
+                  components={{
+                    helpLink: <Link to="/get-help" className="underline text-primary" />,
+                    emergency: <a className="underline" href={`tel:${crisisCountry.emergencyNumber}`} />,
+                  }}
+                />
+              ) : (
+                <Trans
+                  i18nKey="chatWindow.messagingPausedBodyNoNumber"
+                  ns="communication"
+                  components={{
+                    helpLink: <Link to="/get-help" className="underline text-primary" />,
+                  }}
+                />
               )}
-              .
             </p>
           </div>
         ) : (
@@ -199,7 +215,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Type a message..."
+                placeholder={t('chatWindow.messagePlaceholder')}
                 className="min-h-[44px] max-h-[120px] resize-none"
                 rows={1}
               />
@@ -207,7 +223,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                 onClick={handleSend}
                 disabled={!newMessage.trim() || sending}
                 size="icon"
-                aria-label="Send message"
+                aria-label={t('chatWindow.sendMessageAria')}
                 className="shrink-0"
               >
                 {sending ? (
@@ -219,7 +235,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
             </div>
             {isClient && (
               <p className="mt-2 text-[11px] text-muted-foreground">
-                Your therapist will see this when they next open Theralink, typically before your next session.
+                {t('chatWindow.willSeeThisNote')}
               </p>
             )}
           </>
@@ -230,10 +246,10 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
         <DialogContent className="max-w-sm">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2 text-destructive">
-              <ShieldAlert className="h-5 w-5" /> If you’re in crisis
+              <ShieldAlert className="h-5 w-5" /> {t('chatWindow.crisisModalTitle')}
             </DialogTitle>
             <DialogDescription>
-              Your message has been sent, but your therapist may not see it for a while. If you need help now, please reach a crisis service:
+              {t('chatWindow.crisisModalDescription')}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2">
@@ -252,7 +268,7 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
                     )}
                     <div className="text-sm">
                       <strong>{line.name}</strong>
-                      {line.call ? ` · ${line.call}` : line.text ? ` · Text ${line.text}` : ''} · {line.hours}
+                      {line.call ? ` · ${line.call}` : line.text ? ` · ${t('chatWindow.textNumber', { number: line.text })}` : ''} · {line.hours}
                     </div>
                   </a>
                 ))}
@@ -268,15 +284,15 @@ export function ChatWindow({ therapistClientId, otherPartyName, viewerRole = 'cl
               </>
             ) : (
               <p className="text-sm text-muted-foreground">
-                Choose your country on the support page to see verified crisis lines where you are.
+                {t('chatWindow.chooseCountryPrompt')}
               </p>
             )}
           </div>
           <DialogFooter>
             <Button asChild variant="outline">
-              <Link to="/get-help">More support options</Link>
+              <Link to="/get-help">{t('chatWindow.moreSupportOptions')}</Link>
             </Button>
-            <Button onClick={() => setShowCrisisModal(false)}>Close</Button>
+            <Button onClick={() => setShowCrisisModal(false)}>{t('chatWindow.close')}</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

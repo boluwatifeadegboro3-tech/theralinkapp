@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { MomentChrome } from '@/components/moments/MomentChrome';
 import { MomentReflection } from '@/components/moments/MomentReflection';
 import { usePageMeta } from '@/hooks/usePageMeta';
 
 export default function FarAway() {
   usePageMeta({ title: 'Find your way back, slowly. Theralink', description: '' });
+  const { t } = useTranslation('moments');
   const navigate = useNavigate();
   const [where, setWhere] = useState('');
   const [truth, setTruth] = useState('');
@@ -38,10 +40,10 @@ export default function FarAway() {
           className="text-[28px] italic font-medium leading-tight"
           style={{ fontFamily: "'Cormorant Garamond', serif", color: 'hsl(var(--cream))' }}
         >
-          Let's find your way back, slowly
+          {t('faraway.heading')}
         </h1>
         <p className="text-[13px] mt-2" style={{ color: 'rgba(247,244,239,0.75)' }}>
-          no rush. you're here. one anchor at a time.
+          {t('faraway.subtitle')}
         </p>
       </div>
 
@@ -65,16 +67,16 @@ export default function FarAway() {
               letterSpacing: '1.5px',
             }}
           >
-            ANCHOR 01
+            {t('faraway.anchor01Label')}
           </p>
           <p className="text-[14px] mb-3" style={{ color: 'hsl(var(--cream))' }}>
-            Name where you are.
+            {t('faraway.anchor01Prompt')}
           </p>
           <input
             value={where}
             onChange={(e) => setWhere(e.target.value)}
             onFocus={() => tap(0)}
-            placeholder="I am in…"
+            placeholder={t('faraway.anchor01Placeholder')}
             className="w-full bg-transparent outline-none text-[15px] italic pb-1"
             style={{
               fontFamily: "'Cormorant Garamond', serif",
@@ -104,13 +106,13 @@ export default function FarAway() {
               letterSpacing: '1.5px',
             }}
           >
-            ANCHOR 02
+            {t('faraway.anchor02Label')}
           </p>
           <p className="text-[14px] mb-2" style={{ color: 'hsl(var(--cream))' }}>
-            Find a strong sensation.
+            {t('faraway.anchor02Prompt')}
           </p>
           <p className="text-[13px]" style={{ color: 'rgba(247,244,239,0.75)' }}>
-            Cold water. Strong taste. Press your feet into the floor.
+            {t('faraway.anchor02Body')}
           </p>
         </button>
 
@@ -133,16 +135,16 @@ export default function FarAway() {
               letterSpacing: '1.5px',
             }}
           >
-            ANCHOR 03
+            {t('faraway.anchor03Label')}
           </p>
           <p className="text-[14px] mb-3" style={{ color: 'hsl(var(--cream))' }}>
-            One sentence that's true right now.
+            {t('faraway.anchor03Prompt')}
           </p>
           <input
             value={truth}
             onChange={(e) => setTruth(e.target.value)}
             onFocus={() => tap(2)}
-            placeholder="I am here. This is now."
+            placeholder={t('faraway.anchor03Placeholder')}
             className="w-full bg-transparent outline-none text-[15px] italic pb-1"
             style={{
               fontFamily: "'Cormorant Garamond', serif",
@@ -164,7 +166,7 @@ export default function FarAway() {
             color: 'hsl(var(--cream))',
           }}
         >
-          Slow body scan
+          {t('faraway.slowBodyScan')}
         </button>
         <button
           type="button"
@@ -176,7 +178,7 @@ export default function FarAway() {
             color: 'hsl(var(--cream))',
           }}
         >
-          Talk to Thera
+          {t('faraway.talkToThera')}
         </button>
       </div>
 

@@ -78,5 +78,21 @@
     "beginner": "Beginner",
     "intermediate": "Intermediate",
     "advanced": "Advanced"
+  },
+  "skillsPanel": {
+    "description": "Habilidades que practicas más de una vez. Cada una se vuelve más fácil cuanto más vuelves a ella, y tu práctica se guarda en tu historial.",
+    "searchPlaceholder": "Buscar habilidades",
+    "searchAriaLabel": "Buscar habilidades",
+    "categories": {
+      "all": "Todas",
+      "breathing": "Respiración",
+      "grounding": "Anclaje",
+      "cognitive": "Pensamiento",
+      "behavioral": "Acción",
+      "emotional": "Emociones",
+      "social": "Personas"
+    },
+    "noMatch": "Ninguna habilidad coincide todavía.",
+    "clearSearch": "Borrar búsqueda"
   }
 }

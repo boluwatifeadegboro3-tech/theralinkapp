@@ -1,4 +1,6 @@
 import type { CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 interface Entry {
   id: string;
@@ -17,18 +19,18 @@ const MUTED = 'hsl(var(--ink-muted))';
 const CARD_BG = 'hsl(var(--card))';
 const SOFT_BORDER = 'rgba(74,124,106,0.18)';
 
-function deriveTitle(e: Entry): string {
+function deriveTitle(e: Entry, t: TFunction): string {
   if (e.title?.trim()) return e.title.trim();
   const text = (e.reflection_text || '').replace(/^Your thoughts:\s*/i, '').trim();
   const first = text.split('\n').find((l) => l.trim()) || '';
-  return first.slice(0, 60) || 'Untitled entry';
+  return first.slice(0, 60) || t('journalCard.untitledEntry');
 }
 
-function eyebrow(e: Entry): string {
+function eyebrow(e: Entry, t: TFunction): string {
   const m = (e.mode || '').toLowerCase();
-  if (m === 'guided') return 'GUIDED JOURNAL';
-  if (m === 'reflect') return 'REFLECT';
-  return 'JOURNAL';
+  if (m === 'guided') return t('journalCard.guidedJournal');
+  if (m === 'reflect') return t('journalCard.reflect');
+  return t('journalCard.journal');
 }
 
 function fmtCorner(iso: string): string {
@@ -38,19 +40,20 @@ function fmtCorner(iso: string): string {
 }
 
 export function JournalCard({ entry, onOpen }: { entry: Entry; onOpen: () => void }) {
+  const { t } = useTranslation('dashboard');
   const time = fmtCorner(entry.created_at);
   const excerpt = (entry.reflection_text || '').replace(/^Your thoughts:\s*/i, '').trim();
 
   return (
     <button type="button" onClick={onOpen} style={cardStyle}>
       <div style={eyebrowRow}>
-        <span style={eyebrowStyle}>{eyebrow(entry)}</span>
+        <span style={eyebrowStyle}>{eyebrow(entry, t)}</span>
         <span style={dateStyle}>{time}</span>
       </div>
-      <h3 style={titleStyle}>{deriveTitle(entry)}</h3>
+      <h3 style={titleStyle}>{deriveTitle(entry, t)}</h3>
       {excerpt && <p style={previewStyle}>{excerpt}</p>}
       {excerpt && (
-        <p style={metaStyle}>{excerpt.split(/\s+/).filter(Boolean).length} words</p>
+        <p style={metaStyle}>{t('journalCard.wordCount', { count: excerpt.split(/\s+/).filter(Boolean).length })}</p>
       )}
     </button>
   );

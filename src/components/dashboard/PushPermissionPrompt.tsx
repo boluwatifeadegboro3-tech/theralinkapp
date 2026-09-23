@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { BellRing, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -13,6 +14,7 @@ import { usePushPreferences } from '@/hooks/usePushPreferences';
 const MIN_CHECK_INS = 3;
 
 export function PushPermissionPrompt() {
+  const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const { isSupported, permission, subscribe, loading: pushLoading } = usePushNotifications();
   const { prefs, loading, update } = usePushPreferences();
@@ -51,8 +53,8 @@ export function PushPermissionPrompt() {
     if (ok) {
       await update({ push_enabled: true });
       toast({
-        title: 'Reminders on',
-        description: 'One gentle nudge a day, at a time you can change in settings.',
+        title: t('pushPermissionPrompt.enabledToastTitle'),
+        description: t('pushPermissionPrompt.enabledToastDescription'),
       });
     }
     setHidden(true);
@@ -70,7 +72,7 @@ export function PushPermissionPrompt() {
     >
       <button
         onClick={dismiss}
-        aria-label="Dismiss reminder prompt"
+        aria-label={t('pushPermissionPrompt.dismissAriaLabel')}
         className="absolute top-3 right-3 p-1 rounded-full"
         style={{ color: 'hsl(var(--ink-muted))' }}
       >
@@ -85,11 +87,10 @@ export function PushPermissionPrompt() {
         </span>
         <div className="min-w-0">
           <p className="text-[14.5px] font-semibold" style={{ color: 'hsl(var(--ink))' }}>
-            Want a daily reminder?
+            {t('pushPermissionPrompt.title')}
           </p>
           <p className="text-[13px] mt-1 leading-relaxed" style={{ color: 'hsl(var(--ink-soft))' }}>
-            You have been checking in regularly. We can send one quiet nudge a day — and nothing
-            else unless you ask for it.
+            {t('pushPermissionPrompt.description')}
           </p>
           <div className="flex flex-wrap gap-3 mt-3">
             <button
@@ -98,14 +99,14 @@ export function PushPermissionPrompt() {
               className="rounded-full px-4 py-2 text-[13px] font-semibold"
               style={{ background: 'hsl(var(--forest))', color: '#fff' }}
             >
-              Turn on reminders
+              {t('pushPermissionPrompt.turnOn')}
             </button>
             <button
               onClick={dismiss}
               className="rounded-full px-4 py-2 text-[13px]"
               style={{ color: 'hsl(var(--ink-soft))' }}
             >
-              Not now
+              {t('pushPermissionPrompt.notNow')}
             </button>
           </div>
         </div>

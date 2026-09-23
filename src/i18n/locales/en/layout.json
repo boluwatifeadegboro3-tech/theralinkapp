@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact",
+    "getHelp": "Get help"
+  },
+  "backToHome": "Back to Home",
+  "secondaryContent": "Secondary content",
+  "featureExplainer": {
+    "whatIsX": "What is {{title}}?",
+    "whatItIs": "What it is",
+    "whatItDoes": "What it does",
+    "whenToUseIt": "When to use it"
+  },
+  "nextStep": {
+    "eyebrow": "Next step",
+    "defaultPrompt": "What would you like to do next?",
+    "checkIn": "Check in",
+    "journal": "Journal about this",
+    "skill": "Try a skill",
+    "circle": "Explore a Circle",
+    "dashboard": "Back to dashboard"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "What this is for"
+  }
+}

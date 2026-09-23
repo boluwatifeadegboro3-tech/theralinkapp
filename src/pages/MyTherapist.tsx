@@ -105,10 +105,10 @@ export default function MyTherapist() {
       .eq('client_user_id', user.id);
     setDisconnecting(false);
     if (error) {
-      toast({ title: 'Could not disconnect', description: error.message, variant: 'destructive' });
+      toast({ title: t('myTherapist.couldNotDisconnect'), description: error.message, variant: 'destructive' });
       return;
     }
-    toast({ title: 'Disconnected', description: 'You are no longer connected to this therapist.' });
+    toast({ title: t('myTherapist.disconnected'), description: t('myTherapist.disconnectedDesc') });
     setConnection(null);
     navigate('/dashboard');
   };
@@ -281,9 +281,9 @@ export default function MyTherapist() {
         .eq('id', id);
       if (error) throw error;
       setPendingRequests(prev => prev.filter(r => r.id !== id));
-      toast({ title: 'Request cancelled' });
+      toast({ title: t('myTherapist.requestCancelled') });
     } catch {
-      toast({ title: 'Error', description: 'Could not cancel request.', variant: 'destructive' });
+      toast({ title: t('myTherapist.genericError'), description: t('myTherapist.couldNotCancelRequest'), variant: 'destructive' });
     } finally {
       setCancellingRequestId(null);
     }
@@ -342,13 +342,13 @@ export default function MyTherapist() {
         })
         .eq('id', completingAssignment.id);
       if (error) throw error;
-      toast({ title: 'Assignment completed!' });
+      toast({ title: t('myTherapist.assignmentCompleted') });
       setAssignments(prev => prev.map(a =>
         a.id === completingAssignment.id ? { ...a, status: 'completed' } : a
       ));
       setCompletionDialogOpen(false);
     } catch {
-      toast({ title: 'Error', description: 'Could not complete assignment.', variant: 'destructive' });
+      toast({ title: t('myTherapist.genericError'), description: t('myTherapist.couldNotCompleteAssignment'), variant: 'destructive' });
     } finally {
       setSubmittingCompletion(false);
     }
@@ -413,13 +413,13 @@ export default function MyTherapist() {
       }
       toast({
         title: tT('availability.requests.pending'),
-        description: 'Your therapist will confirm soon.',
+        description: t('myTherapist.requestConfirmSoon'),
       });
       setRequestDialogOpen(false);
       setRequestNote('');
       setSelectedSlotTime(null);
     } catch {
-      toast({ title: 'Error', description: 'Could not submit request.', variant: 'destructive' });
+      toast({ title: t('myTherapist.genericError'), description: t('myTherapist.couldNotSubmitRequest'), variant: 'destructive' });
     } finally {
       setSubmittingRequest(false);
     }
@@ -437,9 +437,9 @@ export default function MyTherapist() {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-4 p-8 text-center">
         <Clock className="h-12 w-12 text-muted-foreground" />
-        <h2 className="text-xl font-semibold">Invitation pending</h2>
+        <h2 className="text-xl font-semibold">{t('myTherapist.invitationPending')}</h2>
         <p className="text-muted-foreground max-w-sm">
-          Your request to connect with {pendingInvite.therapistName} is waiting for them to accept. You'll be able to message and book sessions here once they do.
+          {t('myTherapist.invitationPendingDesc', { name: pendingInvite.therapistName })}
         </p>
         <Button onClick={() => navigate('/dashboard')} variant="outline">
           <ArrowLeft className="h-4 w-4 mr-2" />
@@ -489,7 +489,7 @@ export default function MyTherapist() {
         {/* My therapists — only when there is more than one active connection */}
         {connections.length > 1 && (
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">My therapists</p>
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">{t('myTherapist.myTherapists')}</p>
             <div className="flex flex-wrap gap-2">
               {connections.map((c) => {
                 const active = c.id === connection.connectionId;
@@ -560,25 +560,24 @@ export default function MyTherapist() {
                 <AlertDialog>
                   <AlertDialogTrigger asChild>
                     <Button variant="ghost" size="sm" className="text-muted-foreground hover:text-destructive">
-                      Disconnect
+                      {t('myTherapist.disconnect')}
                     </Button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>
                     <AlertDialogHeader>
-                      <AlertDialogTitle>Disconnect from {connection.therapistName}?</AlertDialogTitle>
+                      <AlertDialogTitle>{t('myTherapist.disconnectConfirmTitle', { name: connection.therapistName })}</AlertDialogTitle>
                       <AlertDialogDescription>
-                        You'll no longer share check-ins, assignments, or messages with this therapist.
-                        You can reconnect later by invitation. This does not delete your account or data.
+                        {t('myTherapist.disconnectConfirmDesc')}
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
-                      <AlertDialogCancel>Keep connection</AlertDialogCancel>
+                      <AlertDialogCancel>{t('myTherapist.keepConnection')}</AlertDialogCancel>
                       <AlertDialogAction
                         onClick={handleDisconnect}
                         disabled={disconnecting}
                         className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                       >
-                        {disconnecting ? 'Disconnecting…' : 'Disconnect'}
+                        {disconnecting ? t('myTherapist.disconnecting') : t('myTherapist.disconnect')}
                       </AlertDialogAction>
                     </AlertDialogFooter>
                   </AlertDialogContent>
@@ -607,7 +606,7 @@ export default function MyTherapist() {
             <CardHeader className="pb-3">
               <CardTitle className="text-sm flex items-center gap-2">
                 <Clock className="h-4 w-4 text-primary" />
-                Your pending requests
+                {t('myTherapist.yourPendingRequests')}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-2">
@@ -620,7 +619,7 @@ export default function MyTherapist() {
                     {r.client_note && (
                       <p className="text-xs text-muted-foreground line-clamp-1 mt-0.5">{r.client_note}</p>
                     )}
-                    <Badge variant="outline" className="mt-1.5 text-[10px]">Awaiting therapist</Badge>
+                    <Badge variant="outline" className="mt-1.5 text-[10px]">{t('myTherapist.awaitingTherapist')}</Badge>
                   </div>
                   <Button
                     size="sm"
@@ -628,7 +627,7 @@ export default function MyTherapist() {
                     onClick={() => cancelSessionRequest(r.id)}
                     disabled={cancellingRequestId === r.id}
                   >
-                    {cancellingRequestId === r.id ? 'Cancelling…' : 'Cancel'}
+                    {cancellingRequestId === r.id ? t('myTherapist.cancelling') : t('actions.cancel')}
                   </Button>
                 </div>
               ))}
@@ -656,7 +655,7 @@ export default function MyTherapist() {
             <TabsTrigger value="book" className="shrink-0 gap-2 whitespace-nowrap">
               <Calendar className="h-4 w-4" />
               <span className="hidden sm:inline">{tT('availability.title')}</span>
-              <span className="sm:hidden">Availability</span>
+              <span className="sm:hidden">{t('myTherapist.availability')}</span>
             </TabsTrigger>
           </TabsList>
 
@@ -703,7 +702,7 @@ export default function MyTherapist() {
                                   onClick={() => navigate(startPath)}
                                 >
                                   <ExternalLink className="h-3 w-3" />
-                                  Start
+                                  {t('myTherapist.start')}
                                 </Button>
                               )}
                               <Button
@@ -713,7 +712,7 @@ export default function MyTherapist() {
                                 onClick={() => openCompletionDialog(a)}
                               >
                                 <CheckCircle2 className="h-3 w-3" />
-                                Mark Complete
+                                {t('myTherapist.markComplete')}
                               </Button>
                             </div>
                           )}
@@ -737,7 +736,7 @@ export default function MyTherapist() {
                 <CardContent className="p-8 text-center">
                   <Video className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
                   <p className="text-muted-foreground">{t('myTherapist.noSessions')}</p>
-                  <p className="text-xs text-muted-foreground mt-1">Use the Availability tab to request a session.</p>
+                  <p className="text-xs text-muted-foreground mt-1">{t('myTherapist.useAvailabilityTab')}</p>
                 </CardContent>
               </Card>
             ) : (
@@ -785,7 +784,7 @@ export default function MyTherapist() {
                   {tT('availability.title')}
                 </CardTitle>
                 <p className="text-xs text-muted-foreground">
-                  Select an available slot below to request a session with {connection.therapistName}.
+                  {t('myTherapist.selectSlotDesc', { name: connection.therapistName })}
                 </p>
               </CardHeader>
               <CardContent>
@@ -796,7 +795,7 @@ export default function MyTherapist() {
                 ) : nextOccurrences.length === 0 ? (
                   <div className="text-center py-6 text-sm text-muted-foreground">
                     <Clock className="h-8 w-8 mx-auto mb-2 opacity-40" />
-                    <p>No availability set yet. Ask your therapist to update their schedule.</p>
+                    <p>{t('myTherapist.noAvailability')}</p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -812,7 +811,7 @@ export default function MyTherapist() {
                         </div>
                         <div className="flex items-center gap-1.5 text-xs text-primary opacity-0 group-hover:opacity-100 transition-opacity">
                           <Plus className="h-3.5 w-3.5" />
-                          Request
+                          {t('myTherapist.request')}
                         </div>
                       </button>
                     ))}
@@ -831,12 +830,12 @@ export default function MyTherapist() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Calendar className="h-4 w-4 text-primary" />
-              Request Session
+              {t('myTherapist.requestSession')}
             </DialogTitle>
           </DialogHeader>
           {selectedSlotTime && (
             <p className="text-sm text-muted-foreground">
-              Proposed time: <span className="font-medium text-foreground">
+              {t('myTherapist.proposedTime')} <span className="font-medium text-foreground">
                 {format(new Date(selectedSlotTime), 'EEEE, MMM d @ HH:mm')}
               </span>
             </p>
@@ -844,15 +843,15 @@ export default function MyTherapist() {
           <Textarea
             value={requestNote}
             onChange={(e) => setRequestNote(e.target.value)}
-            placeholder="Add a note for your therapist (optional)…"
+            placeholder={t('myTherapist.addNotePlaceholder')}
             rows={3}
             className="text-sm resize-none"
           />
           <DialogFooter>
-            <Button variant="outline" onClick={() => setRequestDialogOpen(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setRequestDialogOpen(false)}>{t('actions.cancel')}</Button>
             <Button onClick={submitSessionRequest} disabled={submittingRequest} className="gap-2">
               {submittingRequest && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-              Send Request
+              {t('myTherapist.sendRequest')}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -864,7 +863,7 @@ export default function MyTherapist() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-primary" />
-              Complete Assignment
+              {t('myTherapist.completeAssignment')}
             </DialogTitle>
           </DialogHeader>
           {completingAssignment && (
@@ -873,16 +872,16 @@ export default function MyTherapist() {
           <Textarea
             value={completionNotes}
             onChange={(e) => setCompletionNotes(e.target.value)}
-            placeholder="Share any reflections or notes (optional)…"
+            placeholder={t('myTherapist.completionNotePlaceholder')}
             rows={3}
             className="text-sm resize-none"
           />
           <DialogFooter>
-            <Button variant="outline" onClick={() => setCompletionDialogOpen(false)}>Cancel</Button>
+            <Button variant="outline" onClick={() => setCompletionDialogOpen(false)}>{t('actions.cancel')}</Button>
             <Button onClick={submitCompletion} disabled={submittingCompletion} className="gap-2">
               {submittingCompletion && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               <CheckCircle2 className="h-3.5 w-3.5" />
-              Mark Complete
+              {t('myTherapist.markComplete')}
             </Button>
           </DialogFooter>
         </DialogContent>

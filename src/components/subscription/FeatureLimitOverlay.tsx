@@ -1,27 +1,31 @@
+import { useTranslation } from 'react-i18next';
 import { Lock, Clock, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PRICING } from '@/lib/subscription';
 import { useNavigate } from 'react-router-dom';
+import type { TFunction } from 'i18next';
 
 interface FeatureLimitOverlayProps {
   feature: 'spiral' | 'calm_now' | 'ai_chat';
   onDismiss?: () => void;
 }
 
-const FEATURE_DESCRIPTIONS: Record<string, { title: string; benefit: string }> = {
-  spiral: {
-    title: 'Spiral Interruption',
-    benefit: 'Unlimited crisis support when you need it most',
-  },
-  calm_now: {
-    title: 'Calm-Now',
-    benefit: 'Unlimited personalized calming techniques',
-  },
-  ai_chat: {
-    title: 'AI Check-ins',
-    benefit: 'Unlimited conversations with your AI companion',
-  },
-};
+function featureDescriptions(t: TFunction): Record<string, { title: string; benefit: string }> {
+  return {
+    spiral: {
+      title: t('featureLimitOverlay.features.spiral.title'),
+      benefit: t('featureLimitOverlay.features.spiral.benefit'),
+    },
+    calm_now: {
+      title: t('featureLimitOverlay.features.calmNow.title'),
+      benefit: t('featureLimitOverlay.features.calmNow.benefit'),
+    },
+    ai_chat: {
+      title: t('featureLimitOverlay.features.aiChat.title'),
+      benefit: t('featureLimitOverlay.features.aiChat.benefit'),
+    },
+  };
+}
 
 function getHoursUntilMidnight(): number {
   const now = new Date();
@@ -31,9 +35,10 @@ function getHoursUntilMidnight(): number {
 }
 
 export function FeatureLimitOverlay({ feature, onDismiss }: FeatureLimitOverlayProps) {
+  const { t } = useTranslation('subscription');
   const navigate = useNavigate();
   const hoursLeft = getHoursUntilMidnight();
-  const featureInfo = FEATURE_DESCRIPTIONS[feature];
+  const featureInfo = featureDescriptions(t)[feature];
 
   const handleUpgrade = () => {
     onDismiss?.();
@@ -52,28 +57,28 @@ export function FeatureLimitOverlay({ feature, onDismiss }: FeatureLimitOverlayP
 
       {/* Message */}
       <div className="space-y-2">
-        <h3 className="text-lg font-semibold">Daily Limit Reached</h3>
+        <h3 className="text-lg font-semibold">{t('featureLimitOverlay.dailyLimitReached')}</h3>
         <p className="text-sm text-muted-foreground max-w-[280px]">
-          You've used your daily {featureInfo.title.toLowerCase()} allowance.
+          {t('featureLimitOverlay.usedAllowance', { feature: featureInfo.title.toLowerCase() })}
         </p>
       </div>
 
       {/* Reset Timer */}
       <div className="flex items-center gap-2 text-sm text-muted-foreground bg-muted/50 px-4 py-2 rounded-full">
         <Clock className="h-4 w-4" />
-        <span>Resets in {hoursLeft} hour{hoursLeft !== 1 ? 's' : ''}</span>
+        <span>{t('featureLimitOverlay.resetsIn', { count: hoursLeft })}</span>
       </div>
 
       {/* Premium Benefits */}
       <div className="w-full p-4 bg-gradient-to-br from-primary/10 to-primary/5 rounded-xl border border-primary/20 space-y-3">
         <div className="flex items-center justify-center gap-2">
           <Sparkles className="h-4 w-4 text-primary" />
-          <span className="font-medium">Upgrade to Premium</span>
+          <span className="font-medium">{t('featureLimitOverlay.upgradeToPremium')}</span>
         </div>
         <p className="text-sm text-muted-foreground">
           {featureInfo.benefit}
         </p>
-        
+
         <div className="grid grid-cols-2 gap-2 pt-2">
           <Button
             variant="outline"
@@ -81,7 +86,7 @@ export function FeatureLimitOverlay({ feature, onDismiss }: FeatureLimitOverlayP
             onClick={handleUpgrade}
             className="flex flex-col h-auto py-2"
           >
-            <span className="text-xs text-muted-foreground">Monthly</span>
+            <span className="text-xs text-muted-foreground">{t('featureLimitOverlay.monthly')}</span>
             <span className="font-semibold">£{PRICING.monthly.amount}</span>
           </Button>
           <Button
@@ -90,8 +95,8 @@ export function FeatureLimitOverlay({ feature, onDismiss }: FeatureLimitOverlayP
             onClick={handleUpgrade}
             className="flex flex-col h-auto py-2"
           >
-            <span className="text-xs opacity-90">Annual</span>
-            <span className="font-semibold">£{PRICING.annual.amount}/yr</span>
+            <span className="text-xs opacity-90">{t('featureLimitOverlay.annual')}</span>
+            <span className="font-semibold">£{PRICING.annual.amount}{t('featureLimitOverlay.perYear')}</span>
           </Button>
         </div>
         <p className="text-xs text-primary">{PRICING.annual.savings}</p>
@@ -100,7 +105,7 @@ export function FeatureLimitOverlay({ feature, onDismiss }: FeatureLimitOverlayP
       {/* Dismiss */}
       {onDismiss && (
         <Button variant="ghost" size="sm" onClick={onDismiss} className="text-muted-foreground">
-          Maybe later
+          {t('featureLimitOverlay.maybeLater')}
         </Button>
       )}
     </div>

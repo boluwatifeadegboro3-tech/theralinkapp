@@ -1,0 +1,28 @@
+{
+  "footer": {
+    "privacy": "Privacy",
+    "terms": "Voorwaarden",
+    "contact": "Contact",
+    "getHelp": "Hulp krijgen"
+  },
+  "backToHome": "Terug naar home",
+  "secondaryContent": "Secundaire inhoud",
+  "featureExplainer": {
+    "whatIsX": "Wat is {{title}}?",
+    "whatItIs": "Wat het is",
+    "whatItDoes": "Wat het doet",
+    "whenToUseIt": "Wanneer te gebruiken"
+  },
+  "nextStep": {
+    "eyebrow": "Volgende stap",
+    "defaultPrompt": "Wat wil je nu doen?",
+    "checkIn": "Inchecken",
+    "journal": "Erover schrijven",
+    "skill": "Probeer een vaardigheid",
+    "circle": "Verken een Circle",
+    "dashboard": "Terug naar dashboard"
+  },
+  "pagePurpose": {
+    "defaultEyebrow": "Waar dit voor is"
+  }
+}

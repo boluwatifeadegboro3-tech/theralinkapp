@@ -1,5 +1,7 @@
 import { SplashScreen } from '@/components/SplashScreen';
 import { ReactNode, useEffect, useState } from 'react';
+import { useTranslation, Trans } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { Lock, Zap } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -17,19 +19,20 @@ function meetsRequirement(current: TherapistTier | undefined, required: Therapis
   return TIER_ORDER.indexOf(current) >= TIER_ORDER.indexOf(required);
 }
 
-const TIER_LABELS: Record<TherapistTier, string> = {
-  free: 'Free',
-  starter: 'Starter',
-  pro: 'Pro',
-  enterprise: 'Enterprise',
-};
-
 const TIER_PRICES: Record<TherapistTier, string> = {
   free: '',
   starter: '£29/mo',
   pro: '£79/mo',
-  enterprise: 'Custom',
+  enterprise: '',
 };
+
+function tierLabel(t: TFunction, tier: TherapistTier): string {
+  return t(`therapistFeatureGate.tiers.${tier}`);
+}
+
+function tierPrice(t: TFunction, tier: TherapistTier): string {
+  return tier === 'enterprise' ? t('therapistFeatureGate.customPrice') : TIER_PRICES[tier];
+}
 
 interface TherapistFeatureGateProps {
   requiredTier: TherapistTier;
@@ -44,6 +47,7 @@ export function TherapistFeatureGate({
   featureDescription,
   children,
 }: TherapistFeatureGateProps) {
+  const { t } = useTranslation('therapist');
   const { status, loading, createCheckout, checkoutLoading } = useTherapistSubscription();
   const { isAdmin, isModerator } = useSubscriptionContext();
   const { user } = useAuth();
@@ -103,7 +107,7 @@ export function TherapistFeatureGate({
           <div className="flex items-center justify-center gap-2">
             <h3 className="text-lg font-semibold text-foreground">{featureName}</h3>
             <Badge variant="secondary" className="text-xs">
-              {TIER_LABELS[requiredTier]} {TIER_PRICES[requiredTier]}
+              {tierLabel(t, requiredTier)} {tierPrice(t, requiredTier)}
             </Badge>
           </div>
           {featureDescription && (
@@ -111,12 +115,16 @@ export function TherapistFeatureGate({
           )}
         </div>
         <p className="text-sm text-muted-foreground">
-          You're on the <strong>{TIER_LABELS[status?.tier ?? 'free']}</strong> plan. Upgrade to{' '}
-          <strong>{TIER_LABELS[requiredTier]}</strong> to unlock this feature.
+          <Trans
+            i18nKey="therapistFeatureGate.upgradeBody"
+            t={t}
+            values={{ current: tierLabel(t, status?.tier ?? 'free'), target: tierLabel(t, requiredTier) }}
+            components={{ strong: <strong /> }}
+          />
         </p>
         <Button onClick={handleUpgrade} disabled={checkoutLoading} className="gap-2">
           <Zap className="h-4 w-4" />
-          {checkoutLoading ? 'Redirecting...' : `Upgrade to ${TIER_LABELS[requiredTier]}`}
+          {checkoutLoading ? t('therapistFeatureGate.redirecting') : t('therapistFeatureGate.upgradeToTier', { tier: tierLabel(t, requiredTier) })}
         </Button>
       </CardContent>
     </Card>

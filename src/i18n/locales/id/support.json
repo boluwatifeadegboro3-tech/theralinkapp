@@ -1,4 +1,21 @@
 {
+  "officialPage": {
+    "pageTitle": "Theralink Resmi | Verifikasi domain dan kontak kami",
+    "pageDescription": "Cara memastikan Anda menggunakan situs web resmi Theralink dan menghubungi alamat Theralink yang asli.",
+    "trustCentre": "← Pusat Kepercayaan",
+    "heading": "Theralink Resmi",
+    "intro": "Theralink adalah produk kesejahteraan mental yang digunakan di antara sesi terapi. Orang dapat menggunakannya secara mandiri untuk check-in, merenung, dan mengenali pola, serta dapat memilih untuk membagikan informasi tertentu dengan terapis apabila ada koneksi yang terjalin.",
+    "officialDomainTitle": "Domain resmi",
+    "officialDomainBody": "Satu-satunya situs web resmi kami adalah <1>{{domain}}</1> (termasuk <3>www.{{domain}}</3>). Periksa bilah alamat sebelum masuk atau membagikan hal pribadi apa pun.",
+    "confirmedEmailsTitle": "Alamat email yang terkonfirmasi",
+    "notFromUs": "Email apa pun yang tidak berakhiran <1>@{{domain}}</1> bukan berasal dari kami.",
+    "neverAskTitle": "Apa yang tidak akan pernah kami minta",
+    "neverAskBody": "Theralink tidak akan pernah meminta kata sandi Anda atau kode autentikasi sekali pakai melalui email, pesan, atau telepon. Jika Anda menerima permintaan semacam itu, jangan menanggapinya, dan laporkan ke <1>{{email}}</1>.",
+    "beforeSharingTitle": "Sebelum Anda membagikan hal yang sensitif",
+    "beforeSharingBody": "Pastikan domainnya, pastikan alamat pengirimnya, dan buka Theralink secara langsung, bukan melalui tautan yang dikirimkan kepada Anda. Akun media sosial resmi akan dicantumkan di sini setelah dikonfirmasi.",
+    "footerDisclaimer": "Theralink bukan layanan darurat atau krisis dan tidak dipantau secara terus-menerus.",
+    "findCrisisSupport": "Temukan dukungan krisis"
+  },
   "header": {
     "title": "Ngobrol dengan Thera",
     "backToDashboard": "Dasbor"
@@ -41,5 +58,31 @@
     "yes": "Ya",
     "no": "Tidak",
     "thankYou": "Terima kasih atas masukan Anda"
+  },
+  "crisisSupport": {
+    "disclaimer": "Theralink bukan layanan darurat atau krisis dan tidak dipantau secara terus-menerus. Jika Anda mungkin dalam bahaya mendesak, segera hubungi layanan darurat setempat.",
+    "ariaLabel": "Dukungan krisis",
+    "chooseCountry": "Pilih negara Anda untuk melihat dukungan yang relevan",
+    "searchCountries": "Cari negara",
+    "noCountryFound": "Negara tidak ditemukan.",
+    "showingSupportFor": "Menampilkan dukungan untuk {{country}}.",
+    "browserSuggests": "Peramban Anda menyarankan {{country}}.",
+    "useCountry": "Gunakan {{country}}",
+    "immediateDangerTitle": "Jika Anda mungkin dalam bahaya mendesak",
+    "callNumber": "Telepon {{number}} — {{label}}",
+    "callLine": "Telepon {{number}}",
+    "textLine": "SMS {{number}}",
+    "chatOnline": "Chat online (membuka {{hostname}})",
+    "sourceLine": "Sumber: {{source}} · Terakhir diverifikasi {{lastVerified}} · Tinjauan berikutnya {{nextReview}}",
+    "verifiedElsewhere": "Saluran bantuan terverifikasi untuk {{country}} tercantum di direktori mitra kami.",
+    "contactLocalEmergency": "Hubungi nomor darurat setempat jika Anda mungkin dalam bahaya mendesak, atau buka direktori di bawah ini untuk saluran bantuan di {{country}}.",
+    "openDirectory": "Buka {{name}} (meninggalkan Theralink)"
+  },
+  "crisisSupportLink": {
+    "defaultLabel": "Butuh bantuan segera?",
+    "dialogTitle": "Dukungan mendesak"
+  },
+  "supportLink": {
+    "defaultLabel": "hubungi tim Theralink"
   }
 }

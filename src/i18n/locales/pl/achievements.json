@@ -10,7 +10,8 @@
     "congratulations": "Gratulacje!",
     "youEarned": "Zdobyłeś/aś odznakę",
     "badge": "odznaka",
-    "continue": "Kontynuuj"
+    "continue": "Kontynuuj",
+    "awesome": "Wspaniale!"
   },
   "categories": {
     "checkins": "Check-iny",
@@ -45,5 +46,11 @@
     "first_circle": "Dołącz do swojego pierwszego kręgu wsparcia",
     "skill_master": "Poćwicz 10 różnych umiejętności",
     "first_skill": "Poćwicz swoją pierwszą umiejętność"
+  },
+  "list": {
+    "loading": "Wczytywanie osiągnięć...",
+    "noneUnlocked": "Nie odblokowano jeszcze żadnych osiągnięć.",
+    "keepGoing": "Nie poddawaj się, zdobądź swoją pierwszą odznakę!",
+    "countLabel": "({{unlocked}}/{{total}})"
   }
 }

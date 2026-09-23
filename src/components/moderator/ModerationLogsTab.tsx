@@ -1,17 +1,20 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import type { ModerationLog } from './types';
+import { useTranslation } from 'react-i18next';
 
 interface ModerationLogsTabProps {
   logs: ModerationLog[];
 }
 
 export function ModerationLogsTab({ logs }: ModerationLogsTabProps) {
+  const { t } = useTranslation('moderator');
+
   if (logs.length === 0) {
     return (
       <Card>
         <CardContent className="py-8 text-center text-muted-foreground">
-          No moderation logs yet.
+          {t('moderationLogsTab.noLogs')}
         </CardContent>
       </Card>
     );

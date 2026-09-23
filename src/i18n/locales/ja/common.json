@@ -254,7 +254,41 @@
     "dueDate": "Due {{date}}",
     "statusCompleted": "Completed",
     "statusInProgress": "In Progress",
-    "statusPending": "Pending"
+    "statusPending": "Pending",
+    "invitationPending": "招待は承認待ちです",
+    "invitationPendingDesc": "{{name}}へのつながりリクエストは、相手の承認をお待ちしています。承認されると、こちらでメッセージのやり取りやセッションの予約ができるようになります。",
+    "myTherapists": "マイセラピスト",
+    "disconnect": "つながりを解除",
+    "disconnecting": "解除しています…",
+    "disconnectConfirmTitle": "{{name}}とのつながりを解除しますか？",
+    "disconnectConfirmDesc": "このセラピストとチェックイン、課題、メッセージを共有しなくなります。あとから招待によって再びつながることができます。アカウントやデータが削除されることはありません。",
+    "keepConnection": "つながりを維持する",
+    "couldNotDisconnect": "つながりを解除できませんでした",
+    "disconnected": "つながりを解除しました",
+    "disconnectedDesc": "このセラピストとのつながりは解除されました。",
+    "yourPendingRequests": "承認待ちのリクエスト",
+    "awaitingTherapist": "セラピストの承認待ち",
+    "cancelling": "キャンセルしています…",
+    "requestCancelled": "リクエストをキャンセルしました",
+    "couldNotCancelRequest": "リクエストをキャンセルできませんでした。",
+    "availability": "空き状況",
+    "start": "開始",
+    "markComplete": "完了にする",
+    "useAvailabilityTab": "セッションをリクエストするには「空き状況」タブをご利用ください。",
+    "selectSlotDesc": "以下の空き枠から選んで、{{name}}にセッションをリクエストしてください。",
+    "noAvailability": "まだ空き状況が設定されていません。セラピストにスケジュールの更新を依頼してください。",
+    "request": "リクエスト",
+    "requestSession": "セッションをリクエスト",
+    "proposedTime": "希望日時：",
+    "addNotePlaceholder": "セラピストへのメモを追加（任意）…",
+    "sendRequest": "リクエストを送信",
+    "completeAssignment": "課題を完了する",
+    "completionNotePlaceholder": "振り返りやメモを共有（任意）…",
+    "requestConfirmSoon": "セラピストがまもなく確認します。",
+    "assignmentCompleted": "課題を完了しました！",
+    "couldNotCompleteAssignment": "課題を完了できませんでした。",
+    "couldNotSubmitRequest": "リクエストを送信できませんでした。",
+    "genericError": "エラー"
   },
   "time": {
     "today": "Today",
@@ -262,5 +296,374 @@
     "daysAgo": "{{count}} days ago",
     "weeksAgo": "{{count}} weeks ago",
     "monthsAgo": "{{count}} months ago"
+  },
+  "footer": {
+    "brandTagline": "セッションとセッションの間のサポート",
+    "colClients": "クライアントの方へ",
+    "colTherapists": "セラピストの方へ",
+    "colLegal": "法的情報",
+    "linkHowItWorks": "使い方",
+    "linkPrivacy": "プライバシー",
+    "linkGetStarted": "はじめる",
+    "linkTherapistPage": "セラピスト向けページ",
+    "linkEarlyAccess": "早期アクセス",
+    "linkPrivacyPolicy": "プライバシーポリシー",
+    "linkTerms": "利用規約",
+    "linkGdpr": "GDPR声明",
+    "builtFor": "セラピストとクライアントのために · イギリス",
+    "badgeGdpr": "GDPR",
+    "badgeUk": "UK"
+  },
+  "contactPage": {
+    "title": "お問い合わせ",
+    "subtitle": "ご質問がある方、詳しく知りたい方は、ぜひチームまでご連絡ください。",
+    "sendEmail": "メールを送る",
+    "backToHome": "ホームに戻る"
+  },
+  "unsubscribePage": {
+    "title": "Theralinkからのメール配信を停止する",
+    "subtitle": "メール配信の設定を管理する",
+    "noToken": "配信停止トークンが指定されていません。",
+    "invalidToken": "無効なトークンです。",
+    "invalidOrExpired": "無効または期限切れのリンクです。",
+    "couldNotValidate": "リンクを確認できませんでした。",
+    "somethingWentWrong": "問題が発生しました。",
+    "validatingLink": "リンクを確認しています…",
+    "confirmPrompt": "今後これらのメールを受け取らないことを確認するには、以下をクリックしてください。",
+    "confirmButton": "配信停止を確認する",
+    "processing": "処理しています…",
+    "successMessage": "配信を停止しました。今後メールが届くことはありません。",
+    "alreadyMessage": "すでに配信は停止されています。"
+  },
+  "appGuidePage": {
+    "title": "Theralinkを探索する",
+    "subtitle": "あなたをサポートするすべての機能",
+    "everythingAvailable": "利用できるすべての機能",
+    "notSureWhereToStart": "どこから始めればいいかわからない方へ",
+    "goByHowYouFeel": "今の気持ちに合わせて選んでみましょう。",
+    "tailoredForGoals": "あなたの目標に合わせて",
+    "tipsTitle": "あなたの旅のためのヒント",
+    "tips": {
+      "consistency": "<strong>強さより続けること</strong>。月に1回の1時間より、毎日2分のチェックインのほうが価値があります。",
+      "startSmall": "<strong>小さく始めましょう</strong>。まずは1つのトラックか1つのスキルを選び、しっかり試してから他のものを探してみましょう。",
+      "beHonest": "<strong>正直に</strong>。チェックインの内容は非公開です。データが本音に近いほど、より良い気づきが得られます。",
+      "askForHelp": "<strong>助けを求めましょう</strong>。必要なときはいつでも緊急時の落ち着くためのツールをご利用ください。「これくらいでは深刻ではない」という基準はありません。"
+    },
+    "tags": {
+      "core": "基本",
+      "ai": "AI",
+      "tools": "ツール",
+      "community": "コミュニティ",
+      "crisis": "緊急時",
+      "reflect": "振り返り",
+      "insights": "気づき",
+      "professional": "専門家",
+      "programme": "プログラム"
+    },
+    "features": {
+      "dailyCheckIn": {
+        "title": "デイリーチェックイン",
+        "description": "1分以内で気分とストレスを記録できます。時間をかけて感情のパターンを追跡しましょう。"
+      },
+      "talkToThera": {
+        "title": "Theraと話す",
+        "description": "感情のサポート、振り返り、ガイダンスのために24時間365日いつでも利用できるAIコンパニオンです。"
+      },
+      "skillLibrary": {
+        "title": "スキルライブラリ",
+        "description": "エビデンスに基づいたグラウンディング、呼吸法、認知の見直しのエクササイズを、いつでも。"
+      },
+      "guidedTracks": {
+        "title": "ガイド付きトラック",
+        "description": "不安、燃え尽き、レジリエンスなどについての、段階的な治療的モジュールです。"
+      },
+      "peerCircles": {
+        "title": "ピアサークル",
+        "description": "似た経験を持つ人たちと、少人数のモデレーター付きサポートグループでつながりましょう。"
+      },
+      "emergencyCalm": {
+        "title": "緊急時の落ち着くためのツール",
+        "description": "圧倒されそうなときのための、即効性のあるグラウンディングツールと緊急時の情報です。"
+      },
+      "journal": {
+        "title": "ジャーナル",
+        "description": "自由に、そして非公開で書き留めることができます。振り返りを助けるガイド付きのお題もあります。"
+      },
+      "myProgress": {
+        "title": "マイ進捗",
+        "description": "あなたの心の変化を可視化します。連続記録、気分の傾向、マイルストーンなど。"
+      },
+      "reflections": {
+        "title": "リフレクション",
+        "description": "過去の振り返りを見返して、考え方に繰り返し現れるテーマに気づくことができます。"
+      },
+      "findTherapist": {
+        "title": "セラピストを探す",
+        "description": "認証されたセラピストとつながり、専門的で継続的なサポートを受けられます。"
+      },
+      "stabilitySprint": {
+        "title": "スタビリティ・スプリント",
+        "description": "安定した毎日の習慣を取り戻すための、7日間の集中プログラムです。"
+      },
+      "getHelp": {
+        "title": "ヘルプを取得",
+        "description": "世界中で利用できる緊急時の情報、ヘルプライン、緊急連絡先です。"
+      },
+      "breathingExercises": {
+        "title": "呼吸エクササイズ",
+        "description": "不安を和らげ、自律神経を整えるためのガイド付き呼吸パターンです。"
+      },
+      "moodInsights": {
+        "title": "気分の分析",
+        "description": "あなたのチェックインのパターンや感情データに基づいたAIによる気づきです。"
+      }
+    },
+    "goals": {
+      "manageAnxiety": "不安の引き金と向き合い、グラウンディングのスキルを身につけ、少しずつ心地よい範囲を広げていきましょう。",
+      "reduceStress": "ストレスのサインを早めに察知し、持続可能な回復の習慣を身につけましょう。",
+      "improveMood": "感情のパターンを記録し、前向きな習慣を築き、日々の心地よい瞬間を育みましょう。",
+      "buildResilience": "エビデンスに基づいたテクニックで、困難から立ち直る力を強めましょう。",
+      "betterSleep": "心を落ち着けるルーティンを身につけ、夜眠れなくさせる考えごとと向き合いましょう。",
+      "handleBurnout": "燃え尽きのパターンに気づき、エネルギーを守り、意味のある関わりを取り戻しましょう。",
+      "processEmotions": "つらい感情とともにいることを学び、それに名前をつけ、より楽に乗り越えていきましょう。",
+      "connectWithOthers": "弱さが強さになる、安心できるコミュニティで居場所を見つけましょう。"
+    }
+  },
+  "becomeTherapistPage": {
+    "signIn": "サインイン",
+    "dashboard": "ダッシュボード",
+    "heroBadge": "認証セラピストネットワークに参加する",
+    "heroTitle": "あなたのやり方で、人々の回復を支える。",
+    "heroSubtitle": "Theralinkの専門家ネットワークに参加し、エビデンスに基づいたツール、AIによるセッション準備、リアルタイムの感情の気づきを通じて、クライアントをセッションとセッションの間もサポートしましょう。",
+    "joinedByTherapists": "30か国以上のセラピストが参加しています",
+    "applicationUnderReview": "審査中の申請",
+    "reviewingCredentials": "資格を確認しています。通常は数分以内、遅くとも24時間以内にメールでご連絡します。",
+    "keepEyeOnInbox": "受信箱をご確認ください。結果が出次第、すぐにお知らせします。",
+    "continueAsUser": "ユーザーとしてTheralinkを利用する",
+    "applicationApproved": "申請が承認されました",
+    "welcomeToNetwork": "ネットワークへようこそ！🎉",
+    "consoleReady": "セラピストコンソールの準備が整いました。クライアントの招待、セッションの準備、進捗の記録を始めましょう。",
+    "openConsole": "セラピストコンソールを開く",
+    "applicationNotApproved": "申請は承認されませんでした",
+    "thankYouForApplying": "Theralinkへのご応募ありがとうございました。",
+    "notApprovedExplanation": "申請内容を確認しましたが、現時点では承認することができませんでした。情報の不足、確認要件、または現在の資格基準が理由である可能性があります。",
+    "feedback": "フィードバック",
+    "updateAndReapply": "申請内容を更新して再申請する",
+    "reapplyFromStart": "最初から再申請する",
+    "reapplyDesc": "新しい申請は最初からやり直しになります。",
+    "errorTitle": "エラー",
+    "couldNotStartNewApplication": "新しい申請を開始できませんでした。",
+    "believeErrorContact": "この判定が誤りだと思われる場合は、<link>Theralinkチームに連絡</link>してください。",
+    "contactTheralinkTeam": "Theralinkチームに連絡する",
+    "startApplication": "申請を始める",
+    "freeToApply": "申請は無料・義務はありません",
+    "whyJoinTitle": "なぜTheralinkに参加するのか？",
+    "benefits": {
+      "reachClients": {
+        "title": "より多くのクライアントとつながる",
+        "description": "積極的に心の健康サポートを探している人たちとつながることができます。"
+      },
+      "flexiblePractice": {
+        "title": "柔軟な働き方",
+        "description": "リモートセッションを含め、自分のスケジュールで働くことができます。"
+      },
+      "competitiveRates": {
+        "title": "納得できる料金設定",
+        "description": "自分で料金を設定し、収益はすべてあなたのものになります。"
+      },
+      "verifiedPlatform": {
+        "title": "認証されたプラットフォーム",
+        "description": "資格が完全に確認された、信頼できるコミュニティに参加できます。"
+      }
+    },
+    "howItWorksTitle": "利用の流れ",
+    "steps": {
+      "apply": {
+        "title": "申請する",
+        "description": "資格と経歴を提出してください"
+      },
+      "review": {
+        "title": "審査",
+        "description": "私たちのチームが申請内容を審査します（通常は数分以内、遅くとも24時間以内）"
+      },
+      "verify": {
+        "title": "確認",
+        "description": "簡単な資格確認のための通話を行います"
+      },
+      "start": {
+        "title": "開始",
+        "description": "コンソールにアクセスし、クライアントとのつながりを始めましょう"
+      }
+    },
+    "requirementsTitle": "応募資格",
+    "requirements": [
+      "有資格の心の健康の専門家（セラピスト、カウンセラー、心理士）",
+      "認定機関発行の有効な資格",
+      "臨床経験2年以上",
+      "倫理的な実践とクライアントの安全への責任感",
+      "リモートセッションを提供できること"
+    ],
+    "readyToMakeDifference": "誰かの力になる準備はできていますか？",
+    "joinNetworkDesc": "認証セラピストのネットワークに参加して、心の健康を育む旅を歩む人々を支えましょう。",
+    "applyNow": "今すぐ申し込む"
+  },
+  "lensToggle": {
+    "ariaLabel": "注目しているテーマで絞り込む",
+    "focused": "絞り込む",
+    "all": "すべて"
+  },
+  "privacyNote": {
+    "short": "あなただけの非公開情報です。",
+    "full": "Theralinkはあなただけの非公開情報です。"
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "最近",
+      "headingEmphasis": "気になっていることは？",
+      "subtitle": "今、本当だと感じるものを少なくとも1つ選んでください。これによって毎日のフォーカスが変わり、いつでも変更できます。",
+      "customPlaceholder": "自由に入力…",
+      "addButton": "追加"
+    }
+  },
+  "notFound": {
+    "title": "404",
+    "message": "おっと！ページが見つかりません",
+    "returnHome": "ホームに戻る"
+  },
+  "notificationsPage": {
+    "pageTitle": "通知 · Theralink",
+    "pageDescription": "確認が必要なことを、すべてこちらにまとめています。",
+    "back": "戻る",
+    "markAllRead": "すべて既読にする",
+    "heading": "通知",
+    "subheading": "実際の出来事だけをお知らせします。何も起きていないときにメッセージを送ることはありません。",
+    "catchingUp": "最新情報を確認しています…",
+    "allCaughtUp": "新しい通知はすべて確認済みです。",
+    "willLetYouKnow": "確認が必要なことがあれば、すぐにお知らせします。",
+    "today": "今日",
+    "thisWeek": "今週",
+    "earlier": "それ以前",
+    "dismiss": "閉じる",
+    "notificationSettings": "通知設定"
+  },
+  "oauthCallback": {
+    "completing": "連携を完了しています…",
+    "unknownProvider": "不明な連携プロバイダーです。",
+    "providerError": "プロバイダーエラー：{{error}}",
+    "missingCode": "認証コードまたはstateが見つかりません。もう一度お試しください。",
+    "connectFailed": "連携を接続できませんでした。もう一度お試しいただくか、info@theralinkapp.meまでメールでご連絡ください。",
+    "connected": "接続しました",
+    "connectedDescription": "接続に成功しました。",
+    "connecting": "接続しています…",
+    "connectionFailed": "接続に失敗しました"
+  },
+  "unsubscribe": {
+    "processingTitle": "処理しています...",
+    "processingBody": "少々お待ちください。",
+    "successTitle": "配信停止が完了しました",
+    "successBody": "今後Theralinkからのリマインドメールが届くことはありません。準備ができたら、いつでも戻ってきてください。",
+    "goToTheralink": "Theralinkへ進む",
+    "errorTitle": "無効なリンク",
+    "errorBody": "この配信停止リンクは無効か、期限切れです。お困りの場合はinfo@theralinkapp.meまでご連絡ください。"
+  },
+  "feelingPathways": {
+    "heading": "今の気持ちは…",
+    "subheading": "どこから始めればいいかわからない方は、今の気持ちに近いものを選んでください。",
+    "thenExplore": "次に試す：{{action}}",
+    "anxious": {
+      "feeling": "不安・心配",
+      "primaryAction": "5-4-3-2-1グラウンディング",
+      "secondaryAction": "不安リセットトラック"
+    },
+    "overwhelmed": {
+      "feeling": "圧倒されている・ストレスを感じている",
+      "primaryAction": "呼吸エクササイズ",
+      "secondaryAction": "燃え尽き回復トラック"
+    },
+    "sad": {
+      "feeling": "悲しい・気分が落ち込んでいる",
+      "primaryAction": "Theraとチャットする",
+      "secondaryAction": "気分・うつトラック"
+    },
+    "lonely": {
+      "feeling": "孤独・孤立感がある",
+      "primaryAction": "ピアサークルに参加する",
+      "secondaryAction": "つながりトラック"
+    },
+    "stuck": {
+      "feeling": "行き詰まっている・考えすぎている",
+      "primaryAction": "思考リセット",
+      "secondaryAction": "認知スキル"
+    },
+    "crisis": {
+      "feeling": "危機的な状況にある",
+      "primaryAction": "緊急時の落ち着くためのツール",
+      "secondaryAction": "ヘルプ情報を見る"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "招待リンクまたはコード",
+    "helper": "セラピストは、自身のTheralinkアカウントから招待リンクまたは短いコードを共有できます。",
+    "skipForNow": "今はスキップする",
+    "placeholder": "リンクまたは8文字のコードを貼り付け",
+    "connect": "接続",
+    "connected": "接続しました",
+    "connectedTo": "{{name}}とつながりました。",
+    "defaultTherapistName": "あなたのセラピスト",
+    "tryAgain": "もう一度試す",
+    "reasons": {
+      "expired": "その招待は期限切れです。セラピストに新しい招待を送ってもらってください。",
+      "email_mismatch": "その招待は別のメールアドレス宛てに送られています。セラピストにこちらのアドレス宛てに送り直してもらってください。",
+      "accepted": "その招待はすでに使用されています。まだつながっていない場合は、新しい招待をリクエストしてください。",
+      "declined": "その招待は辞退されました。セラピストに新しい招待を送ってもらってください。",
+      "cancelled": "その招待は取り消されました。セラピストに新しい招待を送ってもらってください。",
+      "revoked": "その招待は取り消されました。セラピストに新しい招待を送ってもらってください。",
+      "inviter_not_verified_therapist": "そのセラピストはまだ審査中です。アカウントが承認され次第つながることができます。",
+      "unauthenticated": "もう一度サインインしてから、コードを追加してください。",
+      "empty": "先にコードまたはリンクを入力してください。"
+    },
+    "fallbackError": "そのコードは一致しませんでした。確認するか、セラピストに送り直してもらってください。あとから設定画面で追加することもできます。"
+  },
+  "lifeExperiencesSheet": {
+    "title": "あなたが抱えていること",
+    "pickAnything": "本当だと感じるものを何でも選んでください。いつでも変更できます。",
+    "selectedCount": "{{count}}件選択中",
+    "clearAll": "すべてクリア",
+    "cancel": "キャンセル",
+    "saving": "保存しています…",
+    "save": "保存",
+    "saveErrorTitle": "保存できませんでした",
+    "savedTitle": "保存しました",
+    "savedDescription": "あなたが今抱えていることに合わせて、今日のフォーカスを更新しています。"
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "Theralinkをホーム画面に追加",
+    "title": "Theralinkをホーム画面に追加する",
+    "iosHintBefore": "タップして",
+    "iosHintAfter": "「ホーム画面に追加」を選ぶと、より快適に利用できます。",
+    "tagline": "すばやくアクセス。まるでアプリのような使い心地。",
+    "addToHomeScreen": "ホーム画面に追加",
+    "dismiss": "閉じる",
+    "tapToAdd": "最高の体験のために、ここをタップしてTheralinkをホーム画面に追加してください。",
+    "iosSteps": "「共有」をタップし、「ホーム画面に追加」を選択してください。"
+  },
+  "errorUi": {
+    "fallback": {
+      "goToDashboard": "ダッシュボードへ移動",
+      "goToHome": "ホームへ移動",
+      "title": "問題が発生しました",
+      "body": "申し訳ありません、予期しない問題が発生しました。もう一度このページを開くか、ホームに戻ってください。",
+      "tryAgain": "もう一度試す"
+    },
+    "pageBoundary": {
+      "body": "このセクションを読み込めませんでした。",
+      "retry": "再試行"
+    },
+    "offlineIndicator": {
+      "offline": "オフラインです。一部の機能が制限される場合があります。",
+      "pendingSync_one": "同期待ちのチェックインが{{count}}件あります",
+      "pendingSync_other": "同期待ちのチェックインが{{count}}件あります",
+      "syncNow": "今すぐ同期"
+    }
   }
 }

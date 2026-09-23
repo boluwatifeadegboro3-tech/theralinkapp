@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Card, CardContent } from '@/components/ui/card';
 import { Users, ChevronRight } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -16,6 +17,7 @@ import { useAuth } from '@/lib/auth';
  * "you have a pending connection" cards on the same dashboard.
  */
 export function ConnectionsCard() {
+  const { t } = useTranslation('dashboard');
   const { user } = useAuth();
   const [count, setCount] = useState(0);
 
@@ -40,11 +42,9 @@ export function ConnectionsCard() {
             <Users className="w-5 h-5 text-primary" />
           </div>
           <div className="flex-1">
-            <p className="font-medium text-sm">Waiting on {count === 1 ? 'a therapist' : 'therapists'}</p>
+            <p className="font-medium text-sm">{t('connectionsCard.waitingOn', { count })}</p>
             <p className="text-xs text-muted-foreground">
-              {count === 1
-                ? "You've sent 1 request that hasn't been answered yet."
-                : `You've sent ${count} requests that haven't been answered yet.`}
+              {t('connectionsCard.requestsSent', { count })}
             </p>
           </div>
           <ChevronRight className="w-4 h-4 text-muted-foreground" />

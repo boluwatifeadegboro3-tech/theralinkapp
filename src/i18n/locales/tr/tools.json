@@ -404,5 +404,453 @@
     "back": "Back",
     "next": "Next",
     "delete": "Delete"
+  },
+  "burnoutDiagnostic": {
+    "title": "Tükenmişlik Tanılaması",
+    "description": "Mevcut tükenmişlik riskinizi anlamak için 2-3 dakikalık bir değerlendirme.",
+    "introListLabel": "Bu değerlendirme üç tükenmişlik boyutunu ölçer:",
+    "dimensions": {
+      "overload": {
+        "label": "Aşırı yüklenme",
+        "desc": "Çok fazla talep, çok az kapasite"
+      },
+      "underRecovery": {
+        "desc": "Yetersiz dinlenme ve yenilenme",
+        "label": "Yetersiz toparlanma"
+      },
+      "meaningErosion": {
+        "label": "Anlam kaybı",
+        "desc": "Amaçtan kopma"
+      }
+    },
+    "startAssessment": "Değerlendirmeyi Başlat",
+    "historyTitle": "Değerlendirme Geçmişi",
+    "noPreviousAssessments": "Önceki değerlendirme yok.",
+    "resultsTitle": "Sonuçlarınız",
+    "overallRisk": "Genel tükenmişlik riski",
+    "recommendedNextSteps": "Önerilen Sonraki Adımlar",
+    "seeResults": "Sonuçları Gör",
+    "saveFailed": "Değerlendirme kaydedilemedi",
+    "questions": {
+      "q1": {
+        "text": "Şu anda çok fazla sorumluluğum olduğunu hissediyorum."
+      },
+      "q2": {
+        "text": "Eskiden kolayca yapabildiğim görevleri tamamlamakta zorlanıyorum."
+      },
+      "q3": {
+        "text": "Yapılacaklar listem beni bunaltıyor."
+      },
+      "q4": {
+        "text": "Dinlenmek veya hobilerime ayıracak yeterli zamanım yok."
+      },
+      "q6": {
+        "text": "En son ne zaman gerçekten rahatladığımı hatırlamıyorum."
+      },
+      "q7": {
+        "text": "İşim anlamsız veya amaçsız geliyor."
+      },
+      "q8": {
+        "text": "Bunu neden yapmaya başladığımdan kopmuş hissediyorum."
+      },
+      "q9": {
+        "text": "Katılım hissetmeden, işleri sadece mekanik olarak yapıyorum."
+      },
+      "q5": {
+        "text": "Uyusam bile hâlâ yorgun hissediyorum."
+      }
+    },
+    "responseOptions": {
+      "notAtAll": "Hiç değil",
+      "often": "Sık sık",
+      "always": "Her zaman",
+      "rarely": "Nadiren",
+      "sometimes": "Bazen"
+    },
+    "riskLevels": {
+      "low": "Düşük Risk",
+      "high": "Yüksek Risk",
+      "moderate": "Orta Risk",
+      "critical": "Kritik"
+    },
+    "historyMeaningShort": "Anlam",
+    "takeAgain": "Tekrar Yap",
+    "questionProgress": "Soru {{current}} / {{total}}",
+    "saving": "Kaydediliyor...",
+    "recommendations": {
+      "overload": [
+        "Yükümlülüklerinizi gözden geçirin ve devredebileceğiniz veya bırakabileceğiniz 1-2 şey belirleyin",
+        "Bu hafta çalışma saatlerinize katı sınırlar koyun",
+        "Yeni taleplere \"şimdi olmaz\" demeyi uygulayın"
+      ],
+      "underRecovery": [
+        "Bu hafta en az 30 dakikalık 2 \"toparlanma bloğu\" planlayın",
+        "Uyku hijyenini iyileştirin: aynı yatma saati, yatmadan 1 saat önce ekran yok",
+        "Rutininize üretken olmayan, keyifli bir aktivite ekleyin"
+      ],
+      "meaningErosion": [
+        "İlk motivasyonunuzla yeniden bağlantı kurun. neden başladığınız hakkında günlük tutun",
+        "Rutininize yaratıcılık veya özerklik katacak küçük bir yol bulun",
+        "Size enerji veren insanlarla zaman planlayın"
+      ],
+      "highScore": [
+        "Bir ruh sağlığı uzmanıyla konuşmayı düşünün",
+        "Bu, önemli değişiklikler yapmanız gerektiğine dair bir sinyal. tek başınıza zorlamayın"
+      ]
+    }
+  },
+  "tippSkillTool": {
+    "title": "TIPP Becerisi. DDT Düzenleme",
+    "description": "TIPP, aşırı yoğun duyguları hızla azaltmak için bedeninizin fizyolojisini hedefler. Bir teknik seçin.",
+    "techniques": {
+      "temperature": {
+        "label": "Sıcaklık",
+        "tagline": "Sinir sisteminizi hızla soğutun",
+        "steps": [
+          "Bir kaba soğuk su doldurun veya bir buz paketi tutun.",
+          "Derin bir nefes alın ve tutun (rahatsanız).",
+          "Yüzünüzü 30 saniye soğuk suya batırın YA DA buz paketini yüzünüze/bileklerinize tutun.",
+          "Fiziksel hissi hedefleyin. soğuk, duygusal yoğunluğu bastırır.",
+          "Gerektiğinde 2-3 kez tekrarlayın."
+        ]
+      },
+      "intense-exercise": {
+        "label": "Yoğun Egzersiz",
+        "tagline": "Duygusal enerjinizi yakın",
+        "steps": [
+          "Yoğun bir hareket seçin: ip atlama, yerinde koşu, şınav veya hızlı merdiven çıkma.",
+          "20 dakika boyunca elinizden geldiğince zorlayın. veya 20 mümkün değilse en az 5 dakika.",
+          "Duygunuza değil, nefesinize ve bedeninize odaklanın.",
+          "Sonrasında: yavaşça hızınızı düşürün, esneyin, su için.",
+          "Duygusal yoğunluğunuzun nasıl değiştiğini fark edin."
+        ]
+      },
+      "paced-breathing": {
+        "tagline": "Sakinleştirici sisteminizi etkinleştirin",
+        "label": "Tempolu Nefes Alma",
+        "steps": [
+          "Rahat bir pozisyonda oturun veya uzanın.",
+          "Burnunuzdan 4 sayarak yavaşça nefes alın.",
+          "1 sayı tutun.",
+          "Ağzınızdan 6 sayarak yavaşça nefes verin.",
+          "Nefes verme, nefes almadan daha uzun olmalıdır. bu, parasempatik sisteminizi etkinleştirir.",
+          "En az 2 dakika tekrarlayın."
+        ]
+      },
+      "progressive-muscle": {
+        "label": "Aşamalı Kas Gevşemesi",
+        "tagline": "Biriken gerginliği grup grup bırakın",
+        "steps": [
+          "Ayaklarınızdan başlayın. onları 10 saniye boyunca olabildiğince sıkın.",
+          "Aniden bırakın ve gevşemeyi fark edin. Nefes alın.",
+          "Baldırlarınıza, sonra uyluklarınıza, sonra karnınıza geçin.",
+          "Devam edin: eller → ön kollar → omuzlar → yüz.",
+          "Tüm bedeninizi aynı anda gererek bitirin, sonra tamamen bırakın.",
+          "1-2 dakika gevşemede dinlenin."
+        ]
+      }
+    },
+    "preRateTitle": "Başlamadan önce: Sıkıntı düzeyinizi puanlayın",
+    "helpsMeasure": "Bu, {{label}} tekniğinin sizin için işe yarayıp yaramadığını ölçmenize yardımcı olur.",
+    "scaleNone": "0. Hiç yok",
+    "scaleUnbearable": "10. Dayanılmaz",
+    "begin": "{{label}} Başlat",
+    "start": "Başla",
+    "nextStep": "Sonraki adım",
+    "doneRate": "Bitti. nasıl hissettiğinizi puanlayın",
+    "postRateTitle": "Sonrasında: Sıkıntı düzeyiniz şimdi ne kadar yoğun?",
+    "saveFinish": "Kaydet ve bitir",
+    "distressDropped": "Sıkıntı düzeyiniz {{points}} puan düştü. bu gerçek bir düzenleme.",
+    "savedGeneric": "Kaydedildi. Düzenli pratik, zamanla düzenleme kapasitenizi güçlendirir.",
+    "useAnotherTechnique": "Başka bir teknik kullan",
+    "toastSaved": "TIPP oturumu kaydedildi",
+    "pause": "Duraklat",
+    "saving": "Kaydediliyor…",
+    "sessionRecorded": "Oturum kaydedildi",
+    "toastSaveFailed": "Kaydedilemedi. tekrar deneyin"
+  },
+  "attachmentStylesGuide": {
+    "title": "Bağlanma Stilleri",
+    "description": "Erken yaşta bağlantı kurmayı nasıl öğrendiğiniz, bugünkü ilişki kalıplarınızı şekillendirir. Farkındalık, değişimin ilk adımıdır.",
+    "keyTakeawayLabel": "Önemli çıkarım",
+    "keyTakeaway": "Bağlanma stilleri sabit değildir. Farkındalık ve pratikle. çoğu zaman terapiyle. zamanla \"kazanılmış güvenli\" bağlanma geliştirebilirsiniz. Çoğu insan, bağlama göre değişen bir stil karışımı gösterir.",
+    "styles": {
+      "secure": {
+        "name": "Güvenli",
+        "core": "Yakınlık ve bağımsızlıkla rahat",
+        "traits": [
+          "Başkalarına ve kendine güvenir",
+          "İhtiyaçlarını açıkça iletir",
+          "Çatışmayı yapıcı şekilde ele alır",
+          "Kaygı duymadan yalnız kalabilir"
+        ]
+      },
+      "anxious": {
+        "name": "Kaygılı",
+        "core": "Yakınlığı arzular ama reddedilmekten korkar",
+        "traits": [
+          "Sık sık güvence ihtiyacı duyar",
+          "Partnerinin ruh haline aşırı duyarlıdır",
+          "Terk edilme korkusu",
+          "Stres altında yapışkan davranabilir"
+        ]
+      },
+      "avoidant": {
+        "name": "Kaçıngan",
+        "core": "Bağımsızlığa değer verir, kırılganlıkla rahat değildir",
+        "traits": [
+          "İşler yakınlaştığında geri çekilir",
+          "Duyguları ifade etmekte zorlanır",
+          "Kendi kendine yetmeye çok değer verir",
+          "Mesafeli veya kayıtsız görünebilir"
+        ]
+      },
+      "disorganised": {
+        "name": "Dağınık",
+        "core": "Yakınlığı ister ama ondan korkar. it-çek dinamiği",
+        "traits": [
+          "İlişkilerde öngörülemez",
+          "Başkalarına güvenmekte zorlanır",
+          "Kaygılı ve kaçıngan arasında gidip gelebilir",
+          "Genellikle erken travmayla ilişkilidir"
+        ]
+      }
+    }
+  },
+  "stressResponseExplainer": {
+    "description": "Sinir sisteminizin algılanan tehditlere karşı dört otomatik tepkisi vardır. Hiçbiri \"yanlış\" değildir. bunlar hayatta kalma stratejileridir.",
+    "keyTakeawayLabel": "Önemli çıkarım",
+    "keyTakeaway": "Bu tepkiler otomatiktir. bedeniniz sizi korumaya çalışır. Varsayılan olarak hangi tepkiye yöneldiğinizi tanımayı öğrenmek, daha bilinçli bir tepki seçmenize yardımcı olur.",
+    "tryTipp": "Düzenleme için TIPP Becerisini deneyin →",
+    "responses": {
+      "fight": {
+        "name": "Savaş",
+        "description": "Yüzleşme, öfke, saldırganlık, kontrol etme ihtiyacı hissetmek",
+        "signs": [
+          "Sıkılmış çene veya yumruklar",
+          "Yükselen ses tonu",
+          "Tartışma dürtüsü",
+          "\"Ateşlenmiş\" hissetmek"
+        ]
+      },
+      "flight": {
+        "name": "Kaç",
+        "description": "Kaçış, kaçınma, huzursuzluk, uzaklaşma dürtüsü",
+        "signs": [
+          "Huzursuz bacaklar",
+          "Yerinde duramama",
+          "Kaçma dürtüsü",
+          "Durumlardan kaçınmak"
+        ]
+      },
+      "freeze": {
+        "description": "Kapanma, uyuşukluk, dissosiyasyon, sıkışmış hissetmek",
+        "name": "Don",
+        "signs": [
+          "\"Boşluk\" hissi",
+          "Hareket edememe veya konuşamama",
+          "Dalıp gitmek",
+          "Kopmuş hissetmek"
+        ]
+      },
+      "fawn": {
+        "name": "Yatıştır",
+        "description": "İnsanları memnun etme, aşırı uyum sağlama, kendi ihtiyaçlarını bastırma",
+        "signs": [
+          "Çatışmadan kaçınmak için kabul etmek",
+          "Hayır demekte zorlanmak",
+          "Başkalarının duygularını önceliklendirmek",
+          "Kendilik hissini kaybetmek"
+        ]
+      }
+    },
+    "title": "Stres Tepkisi",
+    "signsOf": "{{name}} tepkisinin belirtileri:"
+  },
+  "windowOfToleranceExplainer": {
+    "description": "Sinir sisteminizin stresle başa çıkabildiğiniz bir \"penceresi\" vardır. Bu pencerenin dışında düzensizleşirsiniz.",
+    "keyTakeawayLabel": "Önemli çıkarım",
+    "keyTakeaway": "Travma, stres ve uyku eksikliği pencerenizi daraltır. Terapi, düzenleme becerileri ve öz bakım onu genişletir. Amaç pencerenizden hiç çıkmamak değildir. daha hızlı geri dönebilmektir.",
+    "tryBreathing": "Nefes ve topraklama egzersizlerini deneyin →",
+    "zones": {
+      "hyperarousal": {
+        "name": "Aşırı Uyarılma",
+        "position": "Pencerenin üstünde",
+        "description": "Çok fazla etkinleşmiş. savaş/kaç modu",
+        "regulation": "Topraklama, yavaş nefes alma, soğuk su (TIPP)",
+        "signs": [
+          "Kaygı, panik, öfke",
+          "Zihinde koşuşturan düşünceler",
+          "Aşırı tetikte olma",
+          "Uyumakta zorluk"
+        ]
+      },
+      "windowOfTolerance": {
+        "position": "Optimal bölge",
+        "description": "Düzenli. düşünebilme, hissedebilme ve işlev görebilme",
+        "regulation": "Olmak istediğiniz yer burasıdır. düzenleme becerilerinin amacı",
+        "name": "Tolerans Penceresi",
+        "signs": [
+          "Duyguları işleyebilir",
+          "Net düşünebilir",
+          "Bedenine bağlı",
+          "Anda mevcut"
+        ]
+      },
+      "hypoarousal": {
+        "name": "Az Uyarılma",
+        "position": "Pencerenin altında",
+        "description": "Kapanma. don/çöküş modu",
+        "regulation": "Hareket, duyusal uyarım, sıcaklık değişimi",
+        "signs": [
+          "Uyuşukluk, donukluk",
+          "Kopukluk, dissosiyasyon",
+          "\"Sisli\" hissetmek",
+          "Enerji veya motivasyon eksikliği"
+        ]
+      }
+    },
+    "title": "Tolerans Penceresi"
+  },
+  "urgeSurfingTimer": {
+    "title": "Dürtü Sörfü Zamanlayıcısı",
+    "activeTitle": "Dürtü Sörfü",
+    "description": "Dürtüler 15-20 dakika içinde zirveye ulaşır ve geçer. Bu araç, ona uymak yerine dalgayla sörf yapmanızda size rehberlik eder.",
+    "whatUrge": "Ne tür bir dürtü yaşıyorsunuz?",
+    "urgePlaceholder": "örn. İçme dürtüsü, kaydırma dürtüsü, kendini izole etme dürtüsü…",
+    "howIntenseNow": "Şu anda ne kadar yoğun? ({{intensity}}/10)",
+    "overwhelming": "10. Bunaltıcı",
+    "howItWorksLabel": "Dürtü sörfü nasıl çalışır:",
+    "howItWorksDesc": "Dürtüyü bir dalga gibi gözlemlersiniz. onunla savaşmadan ya da ona teslim olmadan. Anda kalmanıza yardımcı olmak için her 3 dakikada bir rehberli ipuçları belirir. Çoğu dürtü, 15 dakika içinde en yoğun noktasını kaybeder.",
+    "startSurf": "15 dakikalık dürtü sörfünü başlat",
+    "postRateTitle": "Dalgadan sonra. dürtü şimdi ne kadar yoğun?",
+    "surfedFor": "{{time}} boyunca sörf yaptınız. Dürtü yoğunluğunuzu şimdi puanlayın.",
+    "gone": "0. Geçti",
+    "moveSlider": "Şimdi nasıl hissettiğinizi puanlamak için kaydırıcıyı hareket ettirin.",
+    "saveFinish": "Kaydet ve bitir",
+    "surfedTheWave": "Dalgayla sörf yaptınız.",
+    "intensityDropped": "Dürtü yoğunluğu {{points}} puan düştü. Bu, sinir sisteminizin bunu atlatabileceğini kanıtlıyor.",
+    "stayedWithDiscomfort": "Rahatsızlıkla, ona göre hareket etmeden kaldınız. Pratik budur.",
+    "startNewSession": "Yeni bir oturum başlat",
+    "prompts": {
+      "p0": "Dürtü başladı. Yavaş bir nefes alın. Buna uymak zorunda değilsiniz.",
+      "p1": "Bunu bedeninizde nerede hissettiğinizi fark edin. Gerginlik mi? Sıcaklık mı? Huzursuzluk mu? Sadece gözlemleyin.",
+      "p2": "Dürtüler dalgalar gibidir. yükselir, zirveye ulaşır ve geçer. Siz kıyısınız, dalga değil.",
+      "p3": "Dürtüyü yargılamadan gözlemleyin. O bir bilgidir, bir emir değil.",
+      "p4": "Yarı yolu geçtiniz. Çoğu dürtü 5-10 dakika arasında zirveye ulaşır. Değişip değişmediğini fark edin.",
+      "p5": "Siz dürtünüz değilsiniz. His ile eylem arasında bir boşluk vardır. Şu anda o boşluktasınız."
+    },
+    "barelyNoticeable": "0. Zar zor fark edilir",
+    "pause": "Duraklat",
+    "resume": "Devam Et",
+    "endEarly": "Erken bitir",
+    "saving": "Kaydediliyor…",
+    "toastSaved": "Oturum kaydedildi. tebrikler",
+    "toastSaveFailed": "Kaydedilemedi"
+  },
+  "relapsePreventionPlan": {
+    "title": "Nüksü Önleme Planı",
+    "description": "Risklerinizi belirleyin ve yolunda kalmak için bir plan oluşturun. Bunu düzenli olarak terapistinizle gözden geçirin.",
+    "commitmentsLabel": "Taahhütlerim",
+    "commitmentsSubtitle": "Neye söz veriyorsunuz? Kendi kelimelerinizle yazın.",
+    "commitmentsPlaceholder": "örn. İşler kötüleşmeden önce birine ulaşmaya söz veriyorum...",
+    "saveButton": "Önleme planını kaydet",
+    "toastSavedDesc": "Nüksü önleme planınız güncellendi.",
+    "sections": {
+      "triggers": {
+        "subtitle": "Bir gerilemeye yol açabilecek durumlar, insanlar veya duygular",
+        "placeholder": "örn. İşte stres, hafta sonları yalnız olmak...",
+        "title": "Tetikleyicilerim"
+      },
+      "earlyWarningSignals": {
+        "title": "Erken uyarı işaretleri",
+        "subtitle": "Kaymaya başladığınızı nasıl anlarsınız?",
+        "placeholder": "örn. Öğün atlamak, arkadaşlardan izole olmak..."
+      },
+      "copingStrategies": {
+        "title": "Başa çıkma stratejilerim",
+        "subtitle": "Daha önce size ne yardımcı oldu? Bunun yerine ne yapacaksınız?",
+        "placeholder": "örn. Bir arkadaşı arayın, yürüyüşe çıkın, nefes egzersizleri kullanın..."
+      },
+      "supportContacts": {
+        "title": "Destek ağım",
+        "subtitle": "İşler zorlaştığında yardımcı olabilecek kişiler",
+        "placeholder": "örn. Terapistim, en iyi arkadaşım Sarah..."
+      }
+    },
+    "toastSavedTitle": "Plan kaydedildi"
+  },
+  "needFinder": {
+    "showMe": "Bana göster",
+    "basedOnWhatYouWrote": "Yazdıklarınıza dayanarak. Bunlar, siz üzerlerinde çalışırken burada kalır.",
+    "openAgain": "Açıldı — yeniden başla",
+    "open": "Aç"
+  },
+  "sit": {
+    "meta": {
+      "description": "Henüz kelimesi olmayan anlar için tutulan bir alan.",
+      "title": "Bununla otur · Theralink"
+    },
+    "mainLine1": "Hiçbir şey yapmak zorunda değilsiniz.",
+    "mainLine2": "Ben sadece buradayım.",
+    "subtitle": "İhtiyacınız olduğu kadar kalın. Zamanlayıcı yok.",
+    "returnToDashboard": "Hazır olduğunuzda kontrol paneline dönün.",
+    "back": "Geri"
+  },
+  "stabilitySprint": {
+    "meta": {
+      "title": "7 Günlük İstikrar Sprinti",
+      "description": "Ruh sağlığı temelinizi 7 günde inşa edin"
+    },
+    "complete": {
+      "title": "Sprint Tamamlandı!",
+      "body": "7 Günlük İstikrar Sprintinizi tamamladınız. Bu beceriler artık araç setinizin bir parçası.",
+      "viewGrowth": "İlerlemenizi Görüntüleyin"
+    },
+    "intro": {
+      "title": "7 Günlük İstikrar Sprinti",
+      "body": "Ruh sağlığı temelinizi 7 günde inşa edin. Her gün 3-5 dakika sürer.",
+      "begin": "1. Günü Başlat"
+    },
+    "dayOf": "Gün {{day}} / {{total}}",
+    "cooldown": {
+      "dayComplete": "{{day}}. Gün tamamlandı ✓",
+      "comeBackTomorrow": "{{day}}. Gün için yarın tekrar gelin. Her gün, öncekini tamamladıktan 24 saat sonra açılır.",
+      "backToDashboard": "Kontrol Paneline Dön"
+    },
+    "toasts": {
+      "sprintCompleteTitle": "🎉 Sprint Tamamlandı!",
+      "sprintCompleteDesc": "Başardınız! İlerlemenizi görmek için İlerleme sayfanızı kontrol edin.",
+      "dayCompleteTitle": "{{day}}. Gün tamamlandı!",
+      "dayCompleteDesc": "{{day}}. Gün için yarın tekrar gelin."
+    },
+    "dashboard": "Kontrol Paneli",
+    "back": "Geri"
+  },
+  "toolkitPage": {
+    "meta": {
+      "title": "Araç setiniz | Theralink",
+      "description": "Zor anlar için kanıta dayalı egzersizler ve tekrar tekrar uygulayabileceğiniz beceriler."
+    },
+    "heading": "Araç Seti",
+    "intro": "Tüm pratik araçlar tek bir yerde. Neler yaşadığınızı anlatın, doğru olanı açalım.",
+    "finder": {
+      "heading": "Neler yaşadığınızı bize anlatın",
+      "placeholder": "Örneğin: İşi düşünmeden duramıyorum",
+      "emptyText": "Bu kelimelere henüz uyan bir şey yok. Duygunun kendisini tanımlamayı deneyin, örneğin bunalmış, öfkeli veya uyuyamıyorum gibi.",
+      "openLabel": "Başla"
+    },
+    "sectionsAriaLabel": "Araç seti bölümleri",
+    "exercisesIntro": "Şu anda zor olan bir an için tek seferlik egzersizler. Birini açarsınız, yaparsınız ve birkaç dakika içinde farkı hissedersiniz.",
+    "skillsIntro": "Birden fazla kez uyguladığınız şeyler. Tek seferlik değil, tekrar gerektirir ve her döndüğünüzde kolaylaşır.",
+    "mainAriaLabel": "Araç Seti",
+    "backAriaLabel": "Geri",
+    "tabs": {
+      "exercises": "Egzersizler",
+      "skills": "Beceriler"
+    },
+    "exercisesHeading": "Egzersizler",
+    "skillsHeading": "Beceriler",
+    "skillMeta": "{{duration}} dk · tekrar uygula"
   }
 }

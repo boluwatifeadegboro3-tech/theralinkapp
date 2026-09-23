@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Loader2, Plus, X } from 'lucide-react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -22,6 +23,7 @@ interface Props {
  * old "+N more" chip, which showed a count and led nowhere.
  */
 export function CarryingManagerDialog({ open, onOpenChange, ids, customEntries, onSaved }: Props) {
+  const { t } = useTranslation(['dashboard', 'common']);
   const { user } = useAuth();
   const [workingIds, setWorkingIds] = useState<string[]>(ids);
   const [workingCustom, setWorkingCustom] = useState<string[]>(customEntries);
@@ -79,8 +81,8 @@ export function CarryingManagerDialog({ open, onOpenChange, ids, customEntries, 
     } catch (e: any) {
       toast({
         variant: 'destructive',
-        title: 'Could not save',
-        description: e?.message ?? 'Please try again.',
+        title: t('carryingManagerDialog.saveErrorTitle'),
+        description: e?.message ?? t('carryingManagerDialog.saveErrorFallback'),
       });
     } finally {
       setSaving(false);
@@ -91,16 +93,16 @@ export function CarryingManagerDialog({ open, onOpenChange, ids, customEntries, 
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>What you're carrying</DialogTitle>
+          <DialogTitle>{t('carryingManagerDialog.title')}</DialogTitle>
           <DialogDescription>
-            Everything you've chosen or written. Today's steps are shaped around this list.
+            {t('carryingManagerDialog.description')}
           </DialogDescription>
         </DialogHeader>
 
         <ul className="max-h-64 space-y-1.5 overflow-y-auto overscroll-contain pr-0.5">
           {rows.length === 0 && (
             <li className="rounded-lg border border-border px-3 py-3 text-sm text-muted-foreground">
-              Nothing here yet. Add what's been on your mind.
+              {t('carryingManagerDialog.emptyState')}
             </li>
           )}
           {rows.map((row) => (
@@ -111,7 +113,7 @@ export function CarryingManagerDialog({ open, onOpenChange, ids, customEntries, 
               <span className="min-w-0 flex-1 truncate text-sm text-foreground">{row.label}</span>
               <button
                 type="button"
-                aria-label={`Remove ${row.label}`}
+                aria-label={t('carryingManagerDialog.removeLabel', { label: row.label })}
                 onClick={() =>
                   row.custom
                     ? setWorkingCustom((prev) => prev.filter((c) => c !== row.id))
@@ -137,21 +139,21 @@ export function CarryingManagerDialog({ open, onOpenChange, ids, customEntries, 
                 addDraft();
               }
             }}
-            placeholder="Add something in your own words"
+            placeholder={t('carryingManagerDialog.addPlaceholder')}
             className="h-10 w-full rounded-lg border border-border bg-background px-3 text-sm outline-none focus:border-primary"
           />
-          <Button type="button" variant="outline" size="icon" onClick={addDraft} aria-label="Add">
+          <Button type="button" variant="outline" size="icon" onClick={addDraft} aria-label={t('carryingManagerDialog.addAriaLabel')}>
             <Plus className="h-4 w-4" />
           </Button>
         </div>
 
         <div className="flex justify-end gap-2 pt-1">
           <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
-            Cancel
+            {t('common:actions.cancel')}
           </Button>
           <Button type="button" onClick={save} disabled={saving}>
             {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-            Update
+            {t('carryingManagerDialog.update')}
           </Button>
         </div>
       </DialogContent>
