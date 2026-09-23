@@ -149,6 +149,18 @@ const queryClient = new QueryClient({
 const PageLoader = () => <SplashScreen />;
 const InitialLoader = () => <PageLoader />;
 
+// Most route chunks resolve in a few frames. Showing a loader for those reads
+// as a flash, so hold an empty frame briefly and only reveal the loader when
+// the wait is real. Keeps screen-to-screen movement calm instead of jumpy.
+const DelayedPageLoader = () => {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setShow(true), 260);
+    return () => clearTimeout(t);
+  }, []);
+  return show ? <PageLoader /> : <div className="min-h-[60vh]" aria-hidden="true" />;
+};
+
 // Warm up the most likely next routes during browser idle time.
 const useIdlePrefetch = () => {
   useEffect(() => {
