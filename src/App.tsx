@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createBrowserRouter, RouterProvider, Outlet, Navigate, useLocation } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
@@ -149,6 +149,18 @@ const queryClient = new QueryClient({
 const PageLoader = () => <SplashScreen />;
 const InitialLoader = () => <PageLoader />;
 
+// Most route chunks resolve in a few frames. Showing a loader for those reads
+// as a flash, so hold an empty frame briefly and only reveal the loader when
+// the wait is real. Keeps screen-to-screen movement calm instead of jumpy.
+const DelayedPageLoader = () => {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setShow(true), 260);
+    return () => clearTimeout(t);
+  }, []);
+  return show ? <PageLoader /> : <div className="min-h-[60vh]" aria-hidden="true" />;
+};
+
 // Warm up the most likely next routes during browser idle time.
 const useIdlePrefetch = () => {
   useEffect(() => {
@@ -173,25 +185,31 @@ const RouteTransition = () => {
   const reduceMotion = useReducedMotion();
   return (
     <div className="route-frame relative z-10">
-      <Suspense fallback={<PageLoader />}>
-        <NavigationTracker />
-        {/* Keyed by pathname and reset per route: an error in one page's
-            render never takes the rest of the app (auth, query cache, the
-            router itself) down with it — navigating away and back retries. */}
-        <ErrorBoundary key={location.pathname}>
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={location.pathname}
-              initial={{ opacity: 0, y: reduceMotion ? 0 : 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 0 }}
-              transition={{ duration: reduceMotion ? 0 : 0.32, ease: [0.22, 0.61, 0.36, 1] }}
-            >
+      <NavigationTracker />
+      {/* Keyed by pathname and reset per route: an error in one page's
+          render never takes the rest of the app (auth, query cache, the
+          router itself) down with it — navigating away and back retries. */}
+      <ErrorBoundary key={location.pathname}>
+        {/* The waiting state lives inside the animated frame, so arriving on a
+            screen is one continuous fade rather than a loader replacing the
+            whole page and the page then popping in. */}
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: reduceMotion ? 0 : 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 0 }}
+            transition={{
+              duration: reduceMotion ? 0 : 0.26,
+              ease: [0.22, 0.61, 0.36, 1],
+            }}
+          >
+            <Suspense fallback={<DelayedPageLoader />}>
               <Outlet />
-            </motion.div>
-          </AnimatePresence>
-        </ErrorBoundary>
-      </Suspense>
+            </Suspense>
+          </motion.div>
+        </AnimatePresence>
+      </ErrorBoundary>
     </div>
   );
 };
