@@ -129,16 +129,18 @@ export function QuickCheckInCard() {
       if (typeof d.sleep === 'number') setSleep(d.sleep);
       if (typeof d.energy === 'number') setEnergy(d.energy);
       if (Array.isArray(d.tags)) setTags(d.tags);
+      if (d.expanded === true) setExpanded(true);
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [DRAFT_KEY]);
   useEffect(() => {
     if (!DRAFT_KEY || !restored[0]) return;
     try {
-      if (mood === null && tags.length === 0 && sleep === null && energy === null) {
+      if (mood === null && tags.length === 0 && sleep === null && energy === null && !expanded) {
         sessionStorage.removeItem(DRAFT_KEY);
       } else {
-        sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ mood, sleep, energy, tags }));
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ mood, sleep, energy, tags, expanded }));
+
       }
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
