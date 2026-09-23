@@ -2124,5 +2124,342 @@
     "cancel": "Annuleren",
     "deleting": "Verwijderen…",
     "deletePermanently": "Permanent verwijderen"
+  },
+  "clientTriageList": {
+    "heading": "Vraagt aandacht",
+    "moreCount": "+{{count}} meer",
+    "clientFallback": "Cliënt",
+    "reasonRiskFlag": "Check-in met hoge nood",
+    "reasonMoodDropped": "Stemming deze week gedaald",
+    "reasonNoActivity": "Geen activiteit sinds {{days}} dagen",
+    "reasonNeverCheckedIn": "Nog nooit ingecheckt",
+    "reasonLowEngagement": "Lage betrokkenheid",
+    "statusAtRisk": "Risico",
+    "statusLow": "Laag",
+    "statusInactive": "Inactief",
+    "lastActivityNever": "Nooit",
+    "lastActivityLine": "{{reason}} · Laatste activiteit {{time}}",
+    "view": "Bekijken"
+  },
+  "firstClientGuide": {
+    "eyebrow": "Eén stap om te beginnen",
+    "title": "Voeg uw eerste cliënt toe. Duurt 30 seconden.",
+    "description": "We sturen hen een privé-uitnodiging. U kunt later alles nog aanpassen.",
+    "firstNameLabel": "Voornaam cliënt",
+    "firstNamePlaceholder": "bijv. Sara",
+    "emailLabel": "E-mail cliënt",
+    "emailPlaceholder": "client@voorbeeld.nl",
+    "emailHint": "We mailen hen een privé-uitnodiging. ze hebben nog geen Theralink-account nodig.",
+    "noteLabel": "Een korte notitie (optioneel)",
+    "defaultNote": "Hoi. Ik zou je graag uitnodigen voor Theralink, zodat we ook tussen sessies door in contact kunnen blijven.",
+    "sendingInvite": "Uitnodiging versturen…",
+    "sendInvite": "Uitnodiging versturen",
+    "shareLink": "Of deel een link",
+    "skip": "Voorlopig overslaan"
+  },
+  "therapistNotificationPreferencesCard": {
+    "title": "Meldingsvoorkeuren",
+    "subtitle": "Kies waarover u een melding wilt krijgen. Meldingen bij crisistaal komen altijd door.",
+    "saveFailedTitle": "Kon niet opslaan",
+    "email": "E-mail",
+    "rows": {
+      "clientActivity": {
+        "label": "Cliëntactiviteit",
+        "desc": "Uitnodiging geaccepteerd/afgewezen, nieuwe verbindingen."
+      },
+      "messages": {
+        "label": "Berichten",
+        "desc": "Berichten tussen sessies door van actieve cliënten."
+      },
+      "systemUpdates": {
+        "label": "Systeemupdates",
+        "desc": "Productwijzigingen, beleidsupdates, onderhoudsmeldingen."
+      }
+    },
+    "emailRows": {
+      "clientRequests": {
+        "label": "Nieuwe cliëntverzoeken",
+        "desc": "Mail me wanneer iemand vraagt om verbinding te maken. Aanbevolen."
+      },
+      "clientMessages": {
+        "label": "Nieuwe cliëntberichten",
+        "desc": "Mail me wanneer een actieve cliënt een bericht stuurt."
+      }
+    }
+  },
+  "addClientDialog": {
+    "title": "Cliënt toevoegen",
+    "description": "We nodigen hen per e-mail uit. Als ze al Theralink gebruiken, zien ze een verbindingsverzoek. Zo niet, dan krijgen ze een privé-uitnodiging om zich aan te melden. geen code nodig.",
+    "nameLabel": "Hun naam",
+    "namePlaceholder": "bijv. Sam de Vries",
+    "emailLabel": "Hun e-mail",
+    "emailPlaceholder": "client@voorbeeld.nl",
+    "emailHint": "Verplicht. zo bereiken we hen.",
+    "noteLabel": "Een korte notitie (optioneel)",
+    "notePlaceholder": "Een korte regel die ze in de uitnodiging zien.",
+    "shareLinkLabel": "Of deel uw uitnodigingslink",
+    "cancel": "Annuleren",
+    "sending": "Versturen…",
+    "sendInvitation": "Uitnodiging versturen"
+  },
+  "marketplace": {
+    "therapistFallback": "Therapeut",
+    "therapistFallbackLabel": "Therapeut",
+    "acceptingClients": "Accepteert nieuwe cliënten",
+    "currentlyFull": "Momenteel vol",
+    "requested": "Aangevraagd ✓",
+    "cancelRequest": "Verzoek annuleren",
+    "connected": "Verbonden ✓",
+    "requestSession": "Sessie aanvragen",
+    "back": "Terug",
+    "badge": "Vind een therapeut",
+    "heading": "Ondersteuning vinden",
+    "subtitle": "Blader door gescreende therapeuten en vraag een sessie aan.",
+    "viewPendingRequests": "Openstaande verzoeken bekijken"
+  },
+  "boundariesCard": {
+    "heading": "Grenzen & model tussen sessies",
+    "description": "Cliënten zien dit op uw profiel en wanneer ze verbinding met u maken. Werk het op elk moment bij.",
+    "modelQuestion": "Hoe wilt u Theralink gebruiken met uw cliënten?",
+    "cadenceQuestion": "Ik bekijk Theralink",
+    "noteLabel": "Openbare notitie (optioneel)",
+    "notePlaceholder": "Nog iets dat cliënten moeten weten over hoe u tussen sessies door werkt?",
+    "saveBoundaries": "Grenzen opslaan",
+    "saving": "Opslaan…",
+    "validationError": "Kies zowel een model tussen sessies als een beoordelingsfrequentie.",
+    "saveError": "Kon grenzen niet opslaan",
+    "saveSuccessTitle": "Grenzen bijgewerkt",
+    "saveSuccessDesc": "Uw cliënten zien de bijgewerkte verwachtingen."
+  },
+  "clientNudgeCard": {
+    "title": "Aanmoediging versturen",
+    "triggerSuggested": "Voorgesteld omdat hun laatste check-in {{trigger}} liet zien. Er wordt niets verstuurd totdat u op versturen drukt.",
+    "defaultHint": "Een korte notitie tussen sessies door. Deze verschijnt als een rustige kaart op hun startscherm, niet als een waarschuwing.",
+    "placeholder": "Ik heb dit gezien, we bespreken het in onze volgende sessie.",
+    "sending": "Versturen…",
+    "sendNudge": "Aanmoediging versturen",
+    "suggestedMessage": "Ik zag uw laatste check-in ({{trigger}}). U hoeft nu niets te doen — we bekijken het samen in onze volgende sessie.",
+    "stressTrigger": "stress op {{value}}/10",
+    "moodTrigger": "stemming op {{value}}/10",
+    "sendError": "Kon niet versturen",
+    "sentTitle": "Aanmoediging verstuurd",
+    "sentDesc": "Deze verschijnt rustig op hun startscherm."
+  },
+  "clientRequestPreviewDialog": {
+    "defaultTitle": "Verbindingsverzoek",
+    "unavailable": "Dit verzoek is niet meer beschikbaar.",
+    "onlySharedNote": "Alleen wat deze persoon ervoor koos te delen. Er worden geen contactgegevens getoond voordat u accepteert.",
+    "pronounsLabel": "Voornaamwoorden",
+    "lookingForSupport": "Zoekt ondersteuning bij",
+    "sessionFormatLabel": "Sessieformat",
+    "typicalAvailabilityLabel": "Gebruikelijke beschikbaarheid",
+    "supportPreferenceLabel": "Voorkeur voor ondersteuning",
+    "theirNote": "Hun notitie",
+    "decline": "Afwijzen",
+    "accept": "Accepteren",
+    "statusLabel": "Status: {{status}}"
+  },
+  "therapistAnalyticsView": {
+    "title": "Analyses",
+    "description": "Geaggregeerde signalen binnen uw caseload. Details per cliënt vindt u in de Cliënten-weergave.",
+    "activeClients": "Actieve cliënten",
+    "moodTrendingUp": "Stemming stijgt",
+    "moodTrendingDown": "Stemming daalt",
+    "riskFlags": "Risicomeldingen",
+    "homeworkCompletion": "Voltooiing huiswerk",
+    "sessionsThisWeek": "Sessies deze week",
+    "highlyEngaged": "Sterk betrokken",
+    "avgLatestMood": "Gem. laatste stemming",
+    "scaleHint": "schaal 1–10",
+    "footerNote": "Alleen geaggregeerd overzicht. Om in te zoomen op één cliënt, opent u hun profiel vanuit de Cliënten-weergave."
+  },
+  "therapistIntegrationsCard": {
+    "title": "Gekoppelde integraties",
+    "googleCalendar": "Google Agenda",
+    "connectedAs": "Verbonden als {{email}}",
+    "syncSessions": "Synchroniseer sessies en beschikbaarheid.",
+    "disconnect": "Verbinding verbreken",
+    "connect": "Verbinden",
+    "zoom": "Zoom",
+    "generateMeetingLinks": "Genereer meetinglinks voor videosessies.",
+    "stripe": "Stripe",
+    "stripeDesc": "Facturering voor uw Theralink-abonnement.",
+    "connected": "Verbonden",
+    "loadingConnectionStatus": "Verbindingsstatus laden…"
+  },
+  "betweenSessionActivity": {
+    "statAssigned": "Toegewezen",
+    "statCompleted": "Voltooid",
+    "statPending": "In behandeling",
+    "statOverdue": "Te laat",
+    "heading": "Activiteit tussen sessies",
+    "subheading": "Volg reflecties, opdrachten en betrokkenheid binnen uw caseload.",
+    "recentAssignments": "Recente opdrachten",
+    "noAssignments": "Nog geen opdrachten.",
+    "clientFallback": "Cliënt"
+  },
+  "caseloadHealth": {
+    "heading": "Gezondheid caseload",
+    "active": "Actief",
+    "improving": "Verbetert",
+    "atRisk": "Risico",
+    "disengaged": "Afgehaakt"
+  },
+  "clientOverviewInsights": {
+    "title": "Cliëntoverzicht",
+    "noData": "Geen check-ingegevens in de laatste {{range}} dagen.",
+    "moodAvg": "Gem. stemming",
+    "stressAvg": "Gem. stress",
+    "vsPrior": "{{delta}} t.o.v. vorige periode",
+    "noPriorData": "Geen eerdere gegevens",
+    "topThemes": "Belangrijkste thema's",
+    "riskSignals": "Risicosignalen",
+    "mentions": "{{count}} keer genoemd",
+    "protectiveFactors": "Beschermende factoren",
+    "basedOn": "Gebaseerd op {{count}} gedeelde check-in{{plural}} in de laatste {{range}} dagen."
+  },
+  "clientPatternDetection": {
+    "title": "Gedetecteerde patronen",
+    "needMoreCheckins": "Er zijn minstens 5 check-ins nodig om patronen te detecteren. {{name}} heeft er tot nu toe {{count}}.",
+    "noPatterns": "Nog geen significante patronen gedetecteerd.",
+    "preferredTimePrefix": "Checkt meestal in tijdens de",
+    "recurringFeelings": "Terugkerende gevoelens",
+    "highStressTriggers": "Triggers bij hoge stress"
+  },
+  "clientTimeline": {
+    "title": "Cliënttijdlijn",
+    "noActivity": "Nog geen activiteit"
+  },
+  "credentialReverificationBanner": {
+    "title": "Kwalificaties worden opnieuw geverifieerd",
+    "onDate": " op {{date}}",
+    "body": "U heeft een geverifieerd gegeven bijgewerkt{{dateSuffix}}. Uw profiel blijft actief terwijl ons klinisch team de wijziging beoordeelt — meestal binnen enkele minuten, uiterlijk binnen 24 uur."
+  },
+  "feelingTagCloud": {
+    "title": "Gevoelspatronen",
+    "noData": "Nog geen gevoelsgegevens"
+  },
+  "lgbtqAffirmingBadge": {
+    "label": "LHBTIQ+-affirmatief"
+  },
+  "perClientMessagingToggle": {
+    "title": "Berichten tussen sessies toestaan",
+    "description": "Overschrijft uw algemene instelling alleen voor deze cliënt. Crisismeldingen komen nog steeds door.",
+    "updateError": "Kon niet bijwerken",
+    "disabledTitle": "Berichten uitgeschakeld voor deze cliënt",
+    "disabledDesc": "Deze cliënt ziet een melding dat u alleen tijdens sessies communiceert.",
+    "enabledTitle": "Berichten ingeschakeld voor deze cliënt",
+    "enabledDesc": "Deze cliënt kan u berichten sturen (als uw algemene instelling dit toestaat)."
+  },
+  "riskFlagClientCard": {
+    "clientFallback": "Cliënt",
+    "activeRiskFlag": "Actieve risicomelding",
+    "viewDetails": "Details bekijken"
+  },
+  "sessionSnapshotStrip": {
+    "avgMood": "Gem. stemming",
+    "avgStress": "Gem. stress",
+    "checkIns": "Check-ins",
+    "distressSpikes": "Nood-pieken",
+    "avgSleep": "Gem. slaap",
+    "avgEnergy": "Gem. energie",
+    "noData": "Geen gegevens",
+    "last7Days": "Laatste 7 dagen",
+    "thisWeek": "Deze week",
+    "spikesSub": "Stemming ≤2 of Stress ≥8",
+    "topFeelings": "Belangrijkste gevoelens:"
+  },
+  "subscriptionStatusBanner": {
+    "tierFree": "Gratis (Vroege toegang)",
+    "tierStarter": "Starter",
+    "tierPro": "Pro",
+    "tierEnterprise": "Enterprise",
+    "paymentFailed": "Betaling mislukt. {{tier}} gepauzeerd",
+    "accessLimited": "Toegang beperkt tot 3 van uw {{count}} cliënten. Alle cliëntgegevens zijn veilig.",
+    "updateBilling": "Facturering bijwerken",
+    "upgrade": "Upgraden"
+  },
+  "therapistAdminView": {
+    "title": "Beheer",
+    "description": "Beheer uw abonnement en moderatie-instellingen."
+  },
+  "therapistCard": {
+    "defaultName": "Therapeut",
+    "verified": "Geverifieerde therapeut",
+    "review_one": "({{count}} beoordeling)",
+    "review_other": "({{count}} beoordelingen)",
+    "newToPlatform": "Nieuw op het platform",
+    "freeFirstConsultation": "Gratis eerste kennismakingsgesprek",
+    "perSession": "{{amount}}/sessie",
+    "contactForPricing": "Neem contact op voor tarieven",
+    "available": "Beschikbaar",
+    "notTakingNewClients": "Neemt geen nieuwe cliënten aan",
+    "tapToViewProfile": "Tik om volledig profiel te bekijken"
+  },
+  "therapistReviews": {
+    "reviews": "Beoordelingen",
+    "noReviews": "Nog geen beoordelingen.",
+    "review_one": "({{count}} beoordeling)",
+    "review_other": "({{count}} beoordelingen)",
+    "anonymous": "Anoniem"
+  },
+  "therapistEmptyState": {
+    "heading": "Voeg uw eerste cliënt toe om <1>Theralink</1> in actie te zien.",
+    "subtitle": "Uw dashboard vult zich zodra een cliënt incheckt. Eén stap.",
+    "addFirstClient": "Voeg uw eerste cliënt toe",
+    "browseAnyway": "Toch de console bekijken"
+  },
+  "therapistFeatureGate": {
+    "tiers": {
+      "free": "Gratis",
+      "starter": "Starter",
+      "pro": "Pro",
+      "enterprise": "Enterprise"
+    },
+    "customPrice": "Op maat",
+    "redirecting": "Doorverwijzen...",
+    "upgradeToTier": "Upgraden naar {{tier}}",
+    "upgradeBody": "U zit op het <strong>{{current}}</strong>-abonnement. Upgrade naar <strong>{{target}}</strong> om deze functie te ontgrendelen."
+  },
+  "therapistLayout": {
+    "clientDashboardAria": "Cliëntdashboard openen",
+    "clientDashboard": "Cliëntdashboard"
+  },
+  "therapistMessagesView": {
+    "title": "Berichten",
+    "subtitle": "Elk gesprek binnen uw caseload, op één plek.",
+    "noConnectedClients": "Nog geen verbonden cliënten.",
+    "defaultClientName": "Cliënt",
+    "noMessagesYet": "Nog geen berichten",
+    "backAria": "Terug naar gesprekken",
+    "selectConversation": "Selecteer een gesprek om berichten te bekijken."
+  },
+  "therapistRequestsView": {
+    "title": "Verzoeken die een reactie vragen",
+    "subtitle": "Eén postvak voor elk verbindings- en sessieverzoek — ontvangen of verstuurd."
+  },
+  "sessionSavingsCard": {
+    "footer": "Deze samenvatting lezen = <1>~{{minutes}} minuten bespaard</1> aan het begin van uw sessie.",
+    "hero": "Therapeuten besparen <1>~10–15 minuten</1> per sessie door Theralinks samenvatting voorafgaand aan de sessie te lezen, in plaats van cliënten te laten terugblikken."
+  },
+  "therapistHelpSupportCard": {
+    "title": "Hulp & support",
+    "emailSupport": "E-mailsupport",
+    "emailSupportDesc": "info@theralinkapp.me. we reageren binnen één werkdag",
+    "contactForm": "Contactformulier",
+    "contactFormDesc": "Stuur ons een bericht met bijlagen.",
+    "therapistAgreement": "Therapeutovereenkomst",
+    "therapistAgreementDesc": "Uw praktijkvoorwaarden op Theralink.",
+    "signOut": "Uitloggen"
+  },
+  "welcome": {
+    "meta": {
+      "title": "Welkom bij Theralink. Therapeut",
+      "description": "Ontdek waarmee Theralink u helpt."
+    },
+    "eyebrow": "Welkom bij Theralink",
+    "heading": "Uw console staat klaar.",
+    "body": "Neem een moment wanneer u er klaar voor bent. Alles is voor u ingesteld.",
+    "openConsole": "Mijn console openen"
   }
 }
