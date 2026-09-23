@@ -150,28 +150,43 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     );
 
 
-    supabase.auth.getSession().then(async ({ data: { session } }) => {
-      if (!isMounted) return;
-      setSession(session);
-      setUser(session?.user ?? null);
-      currentUserIdRef.current = session?.user?.id ?? null;
+    // Startup must always settle: a stalled or failed session/profile request
+    // can never leave the branded loader on screen indefinitely.
+    const settle = () => { if (isMounted) setLoading(false); };
+    const startupTimeout = setTimeout(settle, 8000);
 
-      if (session?.user) {
-        await fetchProfile(session.user.id);
-        // Track user activity for re-engagement emails (fire and forget)
-        supabase.functions.invoke('track-activity').catch(() => {});
+    const withTimeout = <T,>(p: Promise<T>, ms: number) =>
+      Promise.race([p, new Promise<null>((r) => setTimeout(() => r(null), ms))]);
+
+    (async () => {
+      try {
+        const result = await withTimeout(supabase.auth.getSession(), 6000);
+        const session = (result as any)?.data?.session ?? null;
+        if (!isMounted) return;
+        setSession(session);
+        setUser(session?.user ?? null);
+        currentUserIdRef.current = session?.user?.id ?? null;
+
+        if (session?.user) {
+          await withTimeout(fetchProfile(session.user.id), 6000);
+          // Track user activity for re-engagement emails (fire and forget)
+          supabase.functions.invoke('track-activity').catch(() => {});
+        }
+      } catch (e) {
+        console.warn('Startup session check failed', e);
+      } finally {
+        clearTimeout(startupTimeout);
+        settle();
       }
-      
-      if (isMounted) {
-        setLoading(false);
-      }
-    });
+    })();
 
     return () => {
       isMounted = false;
+      clearTimeout(startupTimeout);
       authSubscription.unsubscribe();
     };
   }, []);
+
 
   // Periodic role refresh to catch admin demotions within ~60 seconds
   useEffect(() => {
