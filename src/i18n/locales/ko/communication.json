@@ -40,5 +40,8 @@
     "cancelSessionDescription": "이 화상 세션을 취소하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
     "keepSession": "세션 유지",
     "cancelSession": "세션 취소"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Thera 어시스턴트"
   }
 }

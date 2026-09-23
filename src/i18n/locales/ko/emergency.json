@@ -102,5 +102,119 @@
   "tagExit.describeTrigger": "Or describe what triggered this...",
   "tagExit.continue": "Continue",
   "spiralChat.okayForNow": "I'm okay for now",
-  "spiralChat.shareMind": "Share what's on your mind..."
+  "spiralChat.shareMind": "Share what's on your mind...",
+  "crisisEscalation": {
+    "notAlone": "당신은 혼자가 아니에요",
+    "message": "지금 느끼는 감정은 중요해요. 지금 바로 도와줄 수 있는 사람과 이야기해 보세요.",
+    "viewAllResources": "모든 위기 지원 자료 보기",
+    "continueWithTools": "지원 도구 계속 이용하기",
+    "resources": {
+      "samaritans": {
+        "description": "무료, 24시간, 비밀 보장"
+      },
+      "crisisTextLine": {
+        "description": "문자 지원, 24시간",
+        "display": "85258로 SHOUT 문자 보내기"
+      },
+      "emergencyServices": {
+        "name": "응급 서비스",
+        "description": "즉각적인 위험 상황"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "상황을 분석하는 중...",
+    "hereIsWhatISee": "제가 파악한 내용이에요",
+    "talkToThera": "이 문제에 대해 Thera와 이야기하기",
+    "continue": "계속하기",
+    "fallbackAnalysis": "지금 힘든 시간을 보내고 계신 것 같아요. 지금 바로 도움이 될 수 있는 방법이에요:\n\n1. **그라운딩하기**. 두 발을 바닥에 딱 붙이고, 천천히 세 번 숨을 쉬어 보세요\n2. **감정을 말로 표현하기**. 소리 내어 말해 보세요: \"나는 지금... 느끼고 있어\"\n3. **작은 행동 하나**. 물 한 잔 마시기, 밖으로 나가기, 믿을 수 있는 사람에게 문자 보내기\n\n지금 당장 모든 걸 해결하지 않아도 괜찮아요."
+  },
+  "followUpScheduler": {
+    "checkInLater": "나중에 체크인할까요?",
+    "description": "2시간 후에 기분이 어떤지 살짝 알려드릴 수 있어요.",
+    "yesRemindMe": "네, 알려주세요",
+    "scheduling": "예약하는 중...",
+    "skip": "건너뛰기",
+    "confirmed": "2시간 후에 다시 확인해 드릴게요"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "지금은 소용돌이 속에 있는 거예요.",
+    "youAreHere": "당신은 지금 여기 있어요."
+  },
+  "reflectionCapture": {
+    "quickReflection": "짧은 성찰",
+    "whatDidYouLearn": "무엇을 배우셨나요?",
+    "almostDone": "거의 다 됐어요",
+    "whatHelpedMost": "가장 도움이 된 건 무엇이었나요?",
+    "learningOptions": {
+      "handle": "감당할 수 있어요",
+      "support": "지원이 필요해요",
+      "rest": "쉬어야 해요",
+      "pass": "곧 지나갈 거예요"
+    },
+    "helpfulOptions": {
+      "breathing": "호흡",
+      "naming": "이름 붙이기",
+      "reframing": "관점 바꾸기",
+      "action": "행동 단계",
+      "thera": "Thera와 대화하기"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "들이쉬기",
+    "hold": "멈추기",
+    "breatheOut": "내쉬기"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. {{current}}/{{total}} 단계",
+    "ready": "준비됐어요",
+    "next": "다음 →",
+    "continue": "계속하기"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "스파이럴 인터럽션"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "천천히 들이쉬세요...",
+      "hold": "멈추세요...",
+      "breatheOut": "천천히 내쉬세요...",
+      "safeHere": "당신은 안전해요. 지금 여기 있어요."
+    },
+    "grounding": {
+      "see": "주위를 둘러보세요. 보이는 것 5가지를 말해 보세요.",
+      "touch": "가까이 있는 무언가를 만져보세요. 느껴지는 질감 4가지를 알아차려 보세요.",
+      "listen": "귀 기울여 보세요. 주변의 소리 3가지를 알아차려 보세요.",
+      "smell": "맡을 수 있는 냄새 2가지를 알아차려 보세요.",
+      "taste": "느껴지는 맛 1가지를 알아차려 보세요.",
+      "groundedPresent": "당신은 그라운딩되었어요. 지금 여기에 있어요."
+    },
+    "bodyScan": {
+      "feet": "발이 바닥에 닿는 느낌을 느껴보세요.",
+      "legs": "다리에 힘을 빼세요. 무겁게 느껴지도록 두세요.",
+      "belly": "배의 긴장을 풀어주세요. 힘을 빼세요.",
+      "shoulders": "어깨의 힘을 아래로 떨어뜨리세요.",
+      "jaw": "턱의 긴장을 풀어주세요.",
+      "forehead": "이마의 힘을 빼세요.",
+      "settling": "몸이 편안해지고 있어요."
+    },
+    "exitCalmingExercise": "진정 운동 종료",
+    "safeHereTitle": "여기서는 안전해요",
+    "chooseWhatFeelsRight": "지금 나에게 맞다고 느껴지는 것을 선택하세요.",
+    "startBreathingAria": "호흡 리셋 시작: 60초 동안의 페이스 조절 호흡",
+    "breathingResetTitle": "호흡 리셋",
+    "breathingResetDesc": "60초 동안의 페이스 조절 호흡",
+    "startGroundingAria": "5-4-3-2-1 그라운딩 시작: 감각 인식 운동",
+    "groundingTitle": "5-4-3-2-1 그라운딩",
+    "groundingDesc": "감각 인식 운동",
+    "startBodyScanAria": "빠른 바디 스캔 시작: 45초 동안 긴장 풀기",
+    "bodyScanTitle": "빠른 바디 스캔",
+    "bodyScanDesc": "45초 동안 긴장 풀기",
+    "wantToTalkInstead": "대신 이야기를 나눠볼까요?",
+    "youDidIt": "해냈어요",
+    "takeAMoment": "잠시 멈춰 보세요. 당신은 지금 여기 있어요. 괜찮아요.",
+    "tryAnotherExercise": "다른 운동 해보기",
+    "feelingBetter": "기분이 나아졌어요",
+    "stillStrugglingTalk": "여전히 힘드신가요? 이야기를 나눠보세요"
+  }
 }

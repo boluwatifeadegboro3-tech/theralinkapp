@@ -63,5 +63,338 @@
     "healing-relationships": "관계 치유",
     "beating-burnout": "번아웃 극복",
     "stopping-overthinking": "과도한 생각 멈추기"
+  },
+  "libraryPage": {
+    "pageTitle": "라이브러리 · Theralink",
+    "pageDescription": "필요할 때 바로 읽는 글과 더 긴 프로그램들입니다. 진도에 대한 부담은 없어요. 지금 도움이 되는 것을 눌러보세요.",
+    "heading": "라이브러리",
+    "backAriaLabel": "뒤로",
+    "description": "다시 돌아오는 곳이지, 커리큘럼이 아니에요. 여기 있는 것 중 반드시 끝내야 할 건 없어요. 지금 도움이 되는 것을 눌러보세요.",
+    "programsTitle": "프로그램",
+    "programsDescription": "불안, 저조한 기분, 정서 조절 등을 다루는 더 긴 여정입니다. 순서에 상관없이 읽으세요. 연속 기록이 끊겨도 괜찮아요.",
+    "footer": "오늘은 건너뛰어도 괜찮아요."
+  },
+  "bookmarkButton": {
+    "removedToast": "즐겨찾기에서 제거되었습니다",
+    "addedToast": "즐겨찾기에 추가되었습니다",
+    "errorTitle": "오류",
+    "errorDescription": "문제가 발생했습니다. 다시 시도해 주세요.",
+    "saved": "저장됨",
+    "ariaRemove": "즐겨찾기에서 제거",
+    "ariaAdd": "즐겨찾기에 추가"
+  },
+  "guidedPracticeTimer": {
+    "guidance": {
+      "t0": "편안한 자세를 찾아보세요. 어깨의 힘을 빼세요.",
+      "t15": "호흡을 알아차려 보세요. 바꾸려 하지 않아도 괜찮아요.",
+      "t30": "숨을 내쉴 때마다 조금씩 더 힘을 빼보세요.",
+      "t45": "잘하고 계세요. 그냥 지금 여기에 있어 보세요.",
+      "t60": "절반 왔어요. 지금 몸이 어떻게 느껴지는지 알아차려 보세요.",
+      "t75": "떠오르는 생각들을 구름처럼 흘려보내세요.",
+      "t90": "주의를 다시 지금 이 순간으로 가져와 보세요.",
+      "t105": "거의 다 왔어요. 끝까지 함께해 주셨네요."
+    },
+    "practiceComplete": "연습 완료",
+    "stayedPresent": "{{minutes}}분 동안 지금 여기에 머물렀어요. 그건 큰 힘이 필요한 일이에요.",
+    "breatheIn": "들이쉬세요...",
+    "hold": "멈추세요...",
+    "breatheOut": "내쉬세요...",
+    "noPressure": "부담 갖지 마세요. 언제든 닫아도 괜찮아요."
+  },
+  "lessonCard": {
+    "audioIssueTitle": "오디오 재생 문제",
+    "srLessonNumber": "레슨 {{number}}: ",
+    "ttsLessonIntro": "레슨 {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " 실습: {{name}}. ",
+    "ttsPurposePrefix": "목적: {{purpose}}. ",
+    "ariaLoadingAudio": "오디오 불러오는 중",
+    "ariaPauseAudio": "오디오 일시정지",
+    "ariaPlayAudio": "이 레슨의 오디오 재생",
+    "exerciseLabel": "실습",
+    "purposeLabel": "목적: {{purpose}}",
+    "instructionsLabel": "안내"
+  },
+  "moduleContent": {
+    "timeAnchor": {
+      "morning": "아침",
+      "midday": "낮",
+      "evening": "저녁",
+      "anytime": "언제든지"
+    },
+    "audioIssueTitle": "오디오 재생 문제",
+    "lessonFallbackTitle": "레슨 {{number}}",
+    "lessonProgress": "{{total}}개 중 {{current}}번째 레슨",
+    "goToLesson": "레슨 {{number}}로 이동",
+    "previous": "이전",
+    "next": "다음",
+    "takeYourTime": "각 레슨을 천천히 진행하세요.",
+    "whyThisHappens": "왜 이런 일이 일어날까요",
+    "whatToDo": "어떻게 하면 좋을까요",
+    "suggestedTime": "권장 시간: {{time}}",
+    "estimatedDuration": "약 5분",
+    "todaysAction": "오늘의 행동",
+    "lowEnergyPrefix": "오늘이 힘겹게 느껴진다면, 이것만 해도 충분해요:",
+    "buildingPattern": "이 연습을 할 때마다, 마음이 의지할 수 있는 패턴을 만들어가고 있는 거예요.",
+    "enoughForNow": "지금은 이걸로 충분해요.",
+    "pause": "일시정지",
+    "listen": "듣기",
+    "ttsWhyThisHappens": "왜 이런 일이 일어날까요.",
+    "ttsWhatToDo": "어떻게 하면 좋을까요.",
+    "ttsLowEnergyPrefix": "오늘이 힘겹게 느껴진다면, 이것만 해도 충분해요: {{option}}"
+  },
+  "moduleFeedback": {
+    "question": "오늘 도움이 되었나요?",
+    "subtitle": "솔직한 답변은 더 나은 도움을 드리는 데 큰 힘이 됩니다.",
+    "yes": "네",
+    "somewhat": "조금요",
+    "no": "아니요",
+    "skip": "지금은 건너뛰기"
+  },
+  "moduleView": {
+    "backToTrack": "{{trackName}}(으)로 돌아가기",
+    "trackLessonProgress": "{{trackName}} · {{total}}개 중 {{current}}번째 레슨",
+    "practiceWithGuidance": "가이드와 함께 연습하기 (2분)",
+    "completed": "완료됨",
+    "markAsComplete": "완료로 표시"
+  },
+  "outcomeStatement": {
+    "position": {
+      "start": "이 트랙이 도움이 되는 부분",
+      "midpoint": "절반 왔어요. 시작했던 이유를 떠올려 보세요",
+      "completion": "해냈어요. 지금까지 노력해 온 결과예요"
+    }
+  },
+  "pastSuccessRecall": {
+    "helpedBefore": "이전에 힘들었을 때 도움이 되었던 방법"
+  },
+  "timeAnchorBadge": {
+    "morning": "아침 루틴",
+    "midday": "낮 리셋",
+    "evening": "저녁 마무리",
+    "anytime": "언제든지"
+  },
+  "trackCompletionScreen": {
+    "title": "이 트랙을 완료했어요",
+    "showingUpCounts": "꾸준히 함께한 것만으로도 의미가 있어요. 해내셨어요.",
+    "whatNext": "다음은 무엇을 할까요?",
+    "repeatLater": "이 트랙 나중에 다시 하기",
+    "repeatLaterDesc": "필요할 때 다시 돌아오세요",
+    "startNext": "시작하기: {{trackName}}",
+    "recommendedNextStep": "추천하는 다음 단계",
+    "joinCircle": "{{circleName}} 참여하기",
+    "circleLabel": "서클 {{label}}",
+    "circleTime": "매주 {{day}} {{time}}",
+    "spotsAvailable_one": "{{count}}자리 남음",
+    "spotsAvailable_other": "{{count}}자리 남음",
+    "joinWaitlist": "대기자 명단 등록",
+    "joinRelatedCircle": "관련 동료 서클 참여하기",
+    "connectWithOthers": "다른 사람들과 연결하기 (선택)",
+    "returnToDashboard": "대시보드로 돌아가기",
+    "days": {
+      "sunday": "일요일",
+      "monday": "월요일",
+      "tuesday": "화요일",
+      "wednesday": "수요일",
+      "thursday": "목요일",
+      "friday": "금요일",
+      "saturday": "토요일"
+    }
+  },
+  "trackFinder": {
+    "heading": "지금 어떤 일을 겪고 계신지 알려주세요",
+    "placeholder": "예: 요즘 일어나면 일할 생각에 계속 마음이 무거워요",
+    "emptyText": "일치하는 내용을 아직 찾지 못했어요. 불안하다, 슬프다, 번아웃 같은 감정을 직접 표현해 보세요.",
+    "openLabel": "이 트랙 열기"
+  },
+  "trackIntro": {
+    "helpsWith": "이 트랙이 도움이 되는 부분",
+    "forLabel": "대상:",
+    "disclaimer": "이 콘텐츠는 자가 관리를 돕는 자료이며, 치료나 의료 행위가 아닙니다. 질환을 진단하거나 치료하지 않습니다. 전문적인 도움이 필요하다면 자격을 갖춘 전문가를 찾아주세요.",
+    "defaultOutcome": "이 트랙은 지금 일어나고 있는 일을 이해하고, 일상에서 더 잘 대처할 수 있는 작은 단계를 밟도록 도와줍니다.",
+    "whoItsFor": {
+      "anxiety": "잦은 걱정이나 불안한 생각을 겪고 있는 분",
+      "depression": "저조한 기분이나 단절감을 겪고 있는 분",
+      "stress": "압도되거나 여유가 없다고 느끼는 분",
+      "transition": "큰 삶의 변화나 불확실함을 겪고 있는 분",
+      "relationships": "타인과 더 건강한 관계를 만들어가고 싶은 분",
+      "grief": "상실이나 중요한 이별을 겪고 있는 분",
+      "selfWorth": "자기 자신과의 관계를 돌보고 싶은 분",
+      "sleep": "휴식이나 수면 패턴에 어려움을 겪는 분",
+      "addiction": "중독적이거나 강박적인 패턴에 대한 통제력을 되찾고 싶은 분",
+      "default": "부드럽고 실질적인 도움을 찾고 있는 분"
+    }
+  },
+  "trackProgressBar": {
+    "progressLabel": "{{total}}개 모듈 중 {{completed}}개 완료"
+  },
+  "trackToolsSection": {
+    "title": "트랙 도구",
+    "availableCount": "(이용 가능 {{count}}개)",
+    "backToTools": "← 도구로 돌아가기",
+    "intro": "이 트랙을 진행하는 데 도움이 되는 전문 도구입니다.",
+    "categories": {
+      "anxiety": {
+        "exposureLadder": {
+          "name": "노출 사다리",
+          "description": "진행 상황을 추적하며 두려움에 단계별로 조금씩 맞서보세요"
+        },
+        "thoughtChallenger": {
+          "name": "생각 전환자",
+          "description": "CBT 기법으로 불안한 생각을 살펴보고 재구성합니다"
+        },
+        "worryTime": {
+          "name": "걱정 시간 예약",
+          "description": "걱정을 정해진 시간 안에 가둬 하루를 지배하지 않게 합니다"
+        }
+      },
+      "burnout": {
+        "burnoutDiagnostic": {
+          "name": "번아웃 진단",
+          "description": "3가지 임상 영역에서 번아웃 정도를 측정합니다"
+        },
+        "energyAudit": {
+          "name": "에너지 점검",
+          "description": "매일 무엇이 에너지를 소모시키고 회복시키는지 파악합니다"
+        }
+      },
+      "depression": {
+        "behavioralActivation": {
+          "name": "행동 활성화 기록",
+          "description": "즐거움과 성취감을 주는 활동을 계획합니다"
+        },
+        "thoughtChallenger": {
+          "name": "생각 전환자",
+          "description": "근거를 바탕으로 부정적인 자동적 사고에 도전합니다"
+        }
+      },
+      "overthinking": {
+        "worryTree": {
+          "name": "걱정 나무",
+          "description": "걱정이 실행 가능한 일인지, 흘려보내야 할 일인지 판단합니다"
+        },
+        "ruminationTimer": {
+          "name": "반추 타이머",
+          "description": "반추하는 생각을 10분으로 제한한 뒤 다른 곳으로 주의를 돌립니다"
+        },
+        "thoughtChallenger": {
+          "name": "생각 전환자",
+          "description": "생각의 근거를 살펴보며 생각의 고리를 끊습니다"
+        }
+      },
+      "stress": {
+        "thoughtChallenger": {
+          "name": "생각 전환자",
+          "description": "파국적이거나 도움이 되지 않는 스트레스 사고를 재구성합니다"
+        },
+        "worryTime": {
+          "name": "걱정 시간 예약",
+          "description": "스트레스 생각을 정해진 시간 안에 가둡니다"
+        },
+        "energyAudit": {
+          "name": "에너지 점검",
+          "description": "무엇이 에너지를 소모시키는지 파악하고 균형을 회복합니다"
+        }
+      },
+      "relationships": {
+        "communicationTemplates": {
+          "name": "의사소통 템플릿",
+          "description": "어려운 대화를 위한 바로 쓸 수 있는 예시 문구"
+        },
+        "boundaryBuilder": {
+          "name": "경계 설정 도구",
+          "description": "나만의 경계를 정하고 연습하며 기록합니다"
+        }
+      },
+      "selfWorth": {
+        "innerCriticTranslator": {
+          "name": "내면의 비판자 번역기",
+          "description": "가혹한 자기비판을 자기 자비의 언어로 바꿔줍니다"
+        },
+        "thoughtChallenger": {
+          "name": "생각 전환자",
+          "description": "내면의 비판자가 나를 공격하는 데 쓰는 믿음에 도전합니다"
+        }
+      },
+      "emotionalRegulation": {
+        "tippSkill": {
+          "name": "TIPP 기술",
+          "description": "압도적인 감정을 빠르게 줄이는 DBT 생리적 기법입니다"
+        },
+        "thoughtChallenger": {
+          "name": "생각 전환자",
+          "description": "정서 조절을 어렵게 만드는 생각을 살펴봅니다"
+        },
+        "ruminationTimer": {
+          "name": "반추 타이머",
+          "description": "반복되는 감정적 생각을 정해진 시간 안에 가둡니다"
+        }
+      },
+      "social": {
+        "socialConfidence": {
+          "name": "사회적 자신감 트래커",
+          "description": "작은 사회적 도전 과제를 정하고 추적하며 자신감을 키웁니다"
+        },
+        "innerCriticTranslator": {
+          "name": "내면의 비판자 번역기",
+          "description": "사회적 상황을 더 힘들게 만드는 자기비판의 목소리를 다룹니다"
+        },
+        "communicationTemplates": {
+          "name": "의사소통 템플릿",
+          "description": "대화를 시작하고 이어가기 위한 예시 문구"
+        }
+      },
+      "focus": {
+        "focusBlock": {
+          "name": "집중 블록 예약",
+          "description": "방해 요소 기록과 함께 뽀모도로 방식으로 몰입 시간을 지킵니다"
+        },
+        "ruminationTimer": {
+          "name": "반추 타이머",
+          "description": "생각의 고리가 집중력을 흐트러뜨리지 않도록 막아줍니다"
+        },
+        "worryTime": {
+          "name": "걱정 시간 예약",
+          "description": "침투적인 걱정을 잠시 미뤄두어 집중을 방해하지 않게 합니다"
+        }
+      },
+      "transitions": {
+        "changeReadiness": {
+          "name": "변화 준비도 워크시트",
+          "description": "변화의 단계와 앞으로 나아가는 데 필요한 것을 파악합니다"
+        },
+        "worryTree": {
+          "name": "걱정 나무",
+          "description": "실행 가능한 불확실함과 통제할 수 없는 일을 구분합니다"
+        },
+        "thoughtChallenger": {
+          "name": "생각 전환자",
+          "description": "변화가 의미하는 바에 대한 파국적 사고에 도전합니다"
+        }
+      },
+      "addiction": {
+        "urgeSurfing": {
+          "name": "충동 서핑 타이머",
+          "description": "15분 동안 가이드를 따라 충동에 휩쓸리지 않고 흘려보냅니다"
+        },
+        "behavioralActivation": {
+          "name": "행동 활성화 기록",
+          "description": "충동에 이끌린 행동을 긍정적인 활동으로 대체합니다"
+        },
+        "thoughtChallenger": {
+          "name": "생각 전환자",
+          "description": "재발 직전에 나타나는 합리화하는 생각에 도전합니다"
+        }
+      }
+    }
+  },
+  "page": {
+    "subtitle": "전문가가 설계한 모듈로 구성된 체계적인 자가 관리 프로그램입니다.",
+    "riskFlagNotice": "트랙 이용이 일시적으로 제한되었습니다. 도움 받기 페이지를 방문해 주세요.",
+    "saveProgressError": "진행 상황을 저장하지 못했습니다. 다시 시도해 주세요.",
+    "saveFeedbackError": "피드백을 저장하지 못했지만 진행 상황은 계속 기록됩니다.",
+    "premiumGate": {
+      "title": "가이드 트랙은 프리미엄 기능입니다",
+      "description": "체계적인 모듈로 구성된 모든 가이드 자가 관리 트랙을 잠금 해제하고 지속적인 역량을 길러보세요."
+    }
   }
 }

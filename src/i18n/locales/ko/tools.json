@@ -404,5 +404,336 @@
     "back": "Back",
     "next": "Next",
     "delete": "Delete"
+  },
+  "burnoutDiagnostic": {
+    "title": "번아웃 진단",
+    "description": "현재 번아웃 위험을 파악하는 2~3분짜리 평가입니다.",
+    "introListLabel": "이 평가는 세 가지 번아웃 영역을 측정합니다:",
+    "dimensions": {
+      "overload": {
+        "label": "과부하",
+        "desc": "요구는 너무 많고 여력은 너무 적음"
+      },
+      "underRecovery": {
+        "label": "회복 부족",
+        "desc": "휴식과 재충전이 충분하지 않음"
+      },
+      "meaningErosion": {
+        "label": "의미 상실",
+        "desc": "목적의식과의 단절"
+      }
+    },
+    "historyMeaningShort": "의미",
+    "startAssessment": "평가 시작",
+    "historyTitle": "평가 기록",
+    "noPreviousAssessments": "이전 평가가 없습니다.",
+    "resultsTitle": "결과",
+    "overallRisk": "전반적인 번아웃 위험도",
+    "recommendedNextSteps": "추천하는 다음 단계",
+    "takeAgain": "다시 평가하기",
+    "questionProgress": "{{total}}문항 중 {{current}}번째",
+    "saving": "저장하는 중...",
+    "seeResults": "결과 보기",
+    "saveFailed": "평가를 저장하지 못했습니다",
+    "questions": {
+      "q1": {
+        "text": "지금 책임져야 할 일이 너무 많다고 느낀다."
+      },
+      "q2": {
+        "text": "예전에는 무난하게 처리하던 일들을 해내기가 힘들다."
+      },
+      "q3": {
+        "text": "할 일 목록에 압도당하는 느낌이 든다."
+      },
+      "q4": {
+        "text": "휴식이나 취미를 위한 시간이 충분하지 않다."
+      },
+      "q5": {
+        "text": "잠을 자고 나서도 여전히 피곤하다."
+      },
+      "q6": {
+        "text": "정말로 편안했던 마지막 순간이 언제였는지 기억나지 않는다."
+      },
+      "q7": {
+        "text": "내가 하는 일이 무의미하거나 부질없게 느껴진다."
+      },
+      "q8": {
+        "text": "이 일을 시작했던 이유와 단절된 느낌이 든다."
+      },
+      "q9": {
+        "text": "몰입하지 못한 채 그저 하던 대로 흘러간다."
+      }
+    },
+    "responseOptions": {
+      "notAtAll": "전혀 아니다",
+      "rarely": "거의 아니다",
+      "sometimes": "가끔 그렇다",
+      "often": "자주 그렇다",
+      "always": "항상 그렇다"
+    },
+    "riskLevels": {
+      "low": "낮은 위험",
+      "moderate": "중간 위험",
+      "high": "높은 위험",
+      "critical": "심각한 위험"
+    }
+  },
+  "tippSkillTool": {
+    "title": "TIPP 기술 · DBT 조절법",
+    "description": "TIPP는 신체 생리를 활용해 압도적인 감정을 빠르게 줄여줍니다. 기법을 선택하세요.",
+    "techniques": {
+      "temperature": {
+        "label": "온도",
+        "tagline": "신경계를 빠르게 식혀줍니다"
+      },
+      "intense-exercise": {
+        "label": "격렬한 운동",
+        "tagline": "감정 에너지를 태워버립니다"
+      },
+      "paced-breathing": {
+        "label": "페이스 조절 호흡",
+        "tagline": "진정 시스템을 활성화합니다"
+      },
+      "progressive-muscle": {
+        "label": "점진적 근육 이완",
+        "tagline": "쌓인 긴장을 부위별로 풀어줍니다"
+      }
+    },
+    "preRateTitle": "시작하기 전: 지금의 고통 정도를 평가해 보세요",
+    "helpsMeasure": "{{label}} 기법이 효과가 있었는지 확인하는 데 도움이 됩니다.",
+    "scaleNone": "0. 전혀 없음",
+    "scaleUnbearable": "10. 견딜 수 없음",
+    "begin": "{{label}} 시작하기",
+    "pause": "일시정지",
+    "start": "시작",
+    "nextStep": "다음 단계",
+    "doneRate": "완료. 지금 기분을 평가해 주세요",
+    "postRateTitle": "완료 후: 지금 고통의 강도는 어떤가요?",
+    "saveFinish": "저장하고 마치기",
+    "saving": "저장하는 중…",
+    "sessionRecorded": "세션이 기록되었습니다",
+    "distressDropped": "고통 수준이 {{points}}점 줄었어요. 실제로 조절이 이루어진 거예요.",
+    "savedGeneric": "저장되었습니다. 꾸준한 연습은 시간이 지날수록 조절 능력을 키워줍니다.",
+    "useAnotherTechnique": "다른 기법 사용하기",
+    "toastSaved": "TIPP 세션이 저장되었습니다",
+    "toastSaveFailed": "저장하지 못했습니다. 다시 시도해 주세요"
+  },
+  "attachmentStylesGuide": {
+    "title": "애착 유형",
+    "description": "어린 시절 관계 맺는 법을 배운 방식은 오늘의 관계 패턴을 만듭니다. 알아차리는 것이 변화의 첫걸음입니다.",
+    "keyTakeawayLabel": "핵심 요약",
+    "keyTakeaway": "애착 유형은 고정된 것이 아닙니다. 인식과 연습을 통해, 흔히 치료를 통해, 시간이 지나면서 \"획득된 안정형\" 애착을 형성할 수 있습니다. 대부분의 사람들은 상황에 따라 여러 유형이 섞여 나타납니다.",
+    "styles": {
+      "secure": {
+        "name": "안정형",
+        "core": "친밀함과 독립 모두 편안하게 느낌"
+      },
+      "anxious": {
+        "name": "불안형",
+        "core": "친밀함을 갈망하지만 거절을 두려워함"
+      },
+      "avoidant": {
+        "name": "회피형",
+        "core": "독립을 중시하며 취약함을 드러내는 것이 불편함"
+      },
+      "disorganised": {
+        "name": "혼란형",
+        "core": "친밀함을 원하면서도 두려워하는, 밀고 당기는 역학"
+      }
+    }
+  },
+  "stressResponseExplainer": {
+    "title": "스트레스 반응",
+    "description": "신경계는 위협을 감지하면 네 가지 자동 반응을 보입니다. 그 어떤 것도 \"잘못된\" 것이 아니며, 모두 생존을 위한 전략입니다.",
+    "signsOf": "{{name}} 반응의 신호:",
+    "keyTakeawayLabel": "핵심 요약",
+    "keyTakeaway": "이런 반응들은 자동으로 일어나며, 몸이 당신을 보호하려는 것입니다. 자신이 기본적으로 보이는 반응이 무엇인지 알아차리면, 더 의도적인 대응을 선택할 수 있습니다.",
+    "tryTipp": "조절을 위해 TIPP 기술을 시도해 보세요 →",
+    "responses": {
+      "fight": {
+        "name": "투쟁",
+        "description": "맞서기, 분노, 공격성, 통제하려는 욕구"
+      },
+      "flight": {
+        "name": "도피",
+        "description": "회피, 도망, 안절부절못함, 떠나고 싶은 충동"
+      },
+      "freeze": {
+        "name": "경직",
+        "description": "멈춤, 무감각, 해리, 꼼짝 못하는 느낌"
+      },
+      "fawn": {
+        "name": "비위 맞추기",
+        "description": "타인의 비위를 맞춤, 지나치게 맞춰줌, 자신의 욕구를 억누름"
+      }
+    }
+  },
+  "windowOfToleranceExplainer": {
+    "title": "인내의 창",
+    "description": "신경계에는 스트레스에 대처할 수 있는 \"창\"이 있습니다. 이 창을 벗어나면 조절이 어려워집니다.",
+    "keyTakeawayLabel": "핵심 요약",
+    "keyTakeaway": "트라우마, 스트레스, 수면 부족은 모두 이 창을 좁힙니다. 치료, 조절 기술, 자기 돌봄은 창을 넓혀줍니다. 목표는 창을 절대 벗어나지 않는 것이 아니라, 더 빨리 돌아오는 것입니다.",
+    "tryBreathing": "호흡 및 그라운딩 연습을 시도해 보세요 →",
+    "zones": {
+      "hyperarousal": {
+        "name": "과각성",
+        "position": "창의 위쪽",
+        "description": "지나치게 활성화됨. 투쟁/도피 모드",
+        "regulation": "그라운딩, 느린 호흡, 차가운 물 (TIPP)"
+      },
+      "windowOfTolerance": {
+        "name": "인내의 창",
+        "position": "최적 영역",
+        "description": "조절된 상태. 생각하고 느끼고 기능할 수 있음",
+        "regulation": "이곳이 머무르고 싶은 상태입니다. 조절 기술의 목표입니다"
+      },
+      "hypoarousal": {
+        "name": "저각성",
+        "position": "창의 아래쪽",
+        "description": "셧다운. 경직/붕괴 모드",
+        "regulation": "움직임, 감각 자극, 온도 변화"
+      }
+    }
+  },
+  "urgeSurfingTimer": {
+    "title": "충동 서핑 타이머",
+    "activeTitle": "충동 서핑",
+    "description": "충동은 15~20분 안에 정점을 찍고 지나갑니다. 이 도구는 충동에 따라 행동하는 대신 파도를 타듯 흘려보내도록 안내합니다.",
+    "whatUrge": "어떤 충동을 느끼고 있나요?",
+    "urgePlaceholder": "예: 술을 마시고 싶은 충동, 스크롤하고 싶은 충동, 고립되고 싶은 충동…",
+    "howIntenseNow": "지금 강도는 어느 정도인가요? ({{intensity}}/10)",
+    "barelyNoticeable": "0. 거의 느껴지지 않음",
+    "overwhelming": "10. 압도적임",
+    "howItWorksLabel": "충동 서핑은 이렇게 작동합니다:",
+    "howItWorksDesc": "충동에 맞서 싸우거나 굴복하지 않고, 파도처럼 관찰합니다. 3분마다 가이드 문구가 나타나 지금 이 순간에 머무르도록 도와줍니다. 대부분의 충동은 15분 이내에 강도가 정점을 지나 약해집니다.",
+    "startSurf": "15분 충동 서핑 시작",
+    "pause": "일시정지",
+    "resume": "재개",
+    "endEarly": "일찍 종료",
+    "postRateTitle": "파도가 지나간 후: 지금 충동의 강도는 어떤가요?",
+    "surfedFor": "{{time}} 동안 서핑했어요. 지금 충동의 강도를 평가해 보세요.",
+    "gone": "0. 사라짐",
+    "moveSlider": "슬라이더를 움직여 지금 느낌을 평가해 주세요.",
+    "saveFinish": "저장하고 마치기",
+    "saving": "저장하는 중…",
+    "surfedTheWave": "파도를 타고 넘었어요.",
+    "intensityDropped": "충동 강도가 {{points}}점 줄었어요. 신경계가 스스로 버텨낼 수 있음을 증명한 거예요.",
+    "stayedWithDiscomfort": "행동으로 옮기지 않고 불편함과 함께 머물렀어요. 그게 바로 연습이에요.",
+    "startNewSession": "새 세션 시작하기",
+    "toastSaved": "세션이 저장되었습니다. 잘하셨어요",
+    "toastSaveFailed": "저장하지 못했습니다",
+    "prompts": {
+      "p0": "충동이 시작됐어요. 천천히 숨을 쉬어 보세요. 지금 행동으로 옮기지 않아도 괜찮아요.",
+      "p1": "몸의 어디에서 이 느낌이 드는지 알아차려 보세요. 긴장인가요? 열감인가요? 초조함인가요? 그냥 관찰해 보세요.",
+      "p2": "충동은 파도와 같아요. 커지고, 정점을 찍고, 지나가요. 당신은 파도가 아니라 해변이에요.",
+      "p3": "판단하지 않고 충동을 관찰해 보세요. 그건 명령이 아니라 하나의 정보일 뿐이에요.",
+      "p4": "절반을 지났어요. 많은 충동은 5~10분 사이에 정점을 찍어요. 변화가 느껴지는지 알아차려 보세요.",
+      "p5": "당신은 그 충동이 아니에요. 느낌과 행동 사이에는 공간이 있고, 지금 당신은 그 공간 안에 있어요."
+    }
+  },
+  "relapsePreventionPlan": {
+    "title": "재발 방지 계획",
+    "description": "위험 요소를 파악하고 흐름을 유지할 계획을 세워보세요. 치료사와 정기적으로 검토해 보세요.",
+    "commitmentsLabel": "나의 다짐",
+    "commitmentsSubtitle": "무엇을 다짐하시겠어요? 나만의 언어로 적어보세요.",
+    "commitmentsPlaceholder": "예: 상황이 악화되기 전에 먼저 도움을 요청하겠습니다...",
+    "saveButton": "방지 계획 저장",
+    "toastSavedTitle": "계획이 저장되었습니다",
+    "toastSavedDesc": "재발 방지 계획이 업데이트되었습니다.",
+    "sections": {
+      "triggers": {
+        "title": "나의 트리거",
+        "subtitle": "고비로 이어질 수 있는 상황, 사람, 감정",
+        "placeholder": "예: 직장에서의 스트레스, 주말에 혼자 있는 것..."
+      },
+      "earlyWarningSignals": {
+        "title": "초기 경고 신호",
+        "subtitle": "흔들리기 시작했다는 것을 어떻게 알아차릴 수 있나요?",
+        "placeholder": "예: 식사를 거름, 친구들과 멀어짐..."
+      },
+      "copingStrategies": {
+        "title": "나의 대처 전략",
+        "subtitle": "이전에 도움이 되었던 것은 무엇인가요? 대신 무엇을 하시겠어요?",
+        "placeholder": "예: 친구에게 전화하기, 산책하기, 호흡 운동하기..."
+      },
+      "supportContacts": {
+        "title": "나의 지원 네트워크",
+        "subtitle": "힘들 때 도움을 줄 수 있는 사람들",
+        "placeholder": "예: 담당 치료사, 가장 친한 친구 사라..."
+      }
+    }
+  },
+  "needFinder": {
+    "showMe": "보여주세요",
+    "basedOnWhatYouWrote": "적어주신 내용을 바탕으로 했어요. 진행하는 동안 여기 계속 남아 있어요.",
+    "openAgain": "열림 — 다시 시작",
+    "open": "열기"
+  },
+  "sit": {
+    "meta": {
+      "title": "잠시 머무르기 · Theralink",
+      "description": "아직 말로 표현되지 않은 순간을 위한 조용한 공간입니다."
+    },
+    "back": "뒤로",
+    "mainLine1": "아무것도 하지 않아도 괜찮아요.",
+    "mainLine2": "저는 그냥 여기 있을게요.",
+    "subtitle": "필요한 만큼 머물러도 돼요. 시간 제한은 없어요.",
+    "returnToDashboard": "준비가 되면, 대시보드로 돌아오세요."
+  },
+  "stabilitySprint": {
+    "meta": {
+      "title": "7일 안정화 스프린트",
+      "description": "7일 동안 정신 건강의 기초를 다져보세요"
+    },
+    "dashboard": "대시보드",
+    "back": "뒤로",
+    "complete": {
+      "title": "스프린트 완료!",
+      "body": "7일 안정화 스프린트를 완료했어요. 이 기술들은 이제 당신의 도구함의 일부가 되었어요.",
+      "viewGrowth": "나의 성장 보기"
+    },
+    "intro": {
+      "title": "7일 안정화 스프린트",
+      "body": "7일 동안 정신 건강의 기초를 다져보세요. 하루에 3~5분이면 충분해요.",
+      "begin": "1일차 시작하기"
+    },
+    "dayOf": "{{total}}일 중 {{day}}일차",
+    "cooldown": {
+      "dayComplete": "{{day}}일차 완료 ✓",
+      "comeBackTomorrow": "내일 {{day}}일차를 위해 다시 오세요. 각 날은 이전 날을 완료한 지 24시간 후에 열려요.",
+      "backToDashboard": "대시보드로 돌아가기"
+    },
+    "toasts": {
+      "sprintCompleteTitle": "🎉 스프린트 완료!",
+      "sprintCompleteDesc": "해냈어요! 성장 페이지에서 진행 상황을 확인해 보세요.",
+      "dayCompleteTitle": "{{day}}일차 완료!",
+      "dayCompleteDesc": "내일 {{day}}일차를 위해 다시 오세요."
+    }
+  },
+  "toolkitPage": {
+    "meta": {
+      "title": "나의 도구함 | Theralink",
+      "description": "힘든 순간을 위한 근거 기반 실습과 반복해서 연습할 수 있는 기술입니다."
+    },
+    "backAriaLabel": "뒤로",
+    "heading": "도구함",
+    "intro": "실용적인 모든 것을 한곳에 모았어요. 지금 겪고 있는 일을 설명해 주시면 알맞은 것을 열어드릴게요.",
+    "finder": {
+      "heading": "지금 겪고 있는 일을 알려주세요",
+      "placeholder": "예: 일 생각을 멈출 수가 없어요",
+      "emptyText": "일치하는 내용을 아직 찾지 못했어요. 압도당하다, 화가 나다, 잠을 못 자다처럼 느낌 자체를 표현해 보세요.",
+      "openLabel": "시작하기"
+    },
+    "sectionsAriaLabel": "도구함 섹션",
+    "tabs": {
+      "exercises": "실습",
+      "skills": "기술"
+    },
+    "exercisesHeading": "실습",
+    "exercisesIntro": "지금 힘든 순간을 위한 일회성 실습이에요. 열어서 해보면 몇 분 안에 변화를 느낄 수 있어요.",
+    "skillsHeading": "기술",
+    "skillsIntro": "한 번이 아니라 반복해서 연습하는 것들이에요. 한 번에 끝나지 않고 반복이 필요하며, 다시 돌아올수록 더 쉬워져요.",
+    "mainAriaLabel": "도구함",
+    "skillMeta": "{{duration}}분 · 다시 연습하기"
   }
 }

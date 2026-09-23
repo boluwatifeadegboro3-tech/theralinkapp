@@ -10,7 +10,8 @@
     "congratulations": "축하합니다!",
     "youEarned": "다음 배지를 획득했습니다.",
     "badge": "배지",
-    "continue": "계속"
+    "continue": "계속",
+    "awesome": "잘했어요!"
   },
   "categories": {
     "checkins": "체크인",
@@ -45,5 +46,10 @@
     "first_circle": "첫 피어 서클 가입",
     "skill_master": "10가지 다른 기술 연습",
     "first_skill": "첫 기술 연습"
+  },
+  "list": {
+    "loading": "업적을 불러오는 중...",
+    "noneUnlocked": "아직 잠금 해제된 업적이 없어요.",
+    "keepGoing": "계속 진행해서 첫 배지를 획득해 보세요!"
   }
 }

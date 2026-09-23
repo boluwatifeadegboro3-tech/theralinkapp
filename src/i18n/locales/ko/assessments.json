@@ -50,5 +50,78 @@
   "disclaimer": {
     "title": "중요 공지",
     "text": "이 평가는 선별 검사 목적으로만 사용되며 의학적 진단으로 간주되지 않습니다. 정확한 평가를 위해 의료 전문가와 상담하십시오."
+  },
+  "history": {
+    "cardTitle": "평가 기록",
+    "countLabel": "{{name}} 평가 {{count}}건",
+    "noneYet": "아직 {{name}} 평가가 없습니다",
+    "takeFirst": "첫 평가 시작하기",
+    "scoreLabel": "점수: {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "지난 2주 동안, 다음 상태를 얼마나 자주 느끼셨나요...",
+    "introDass21": "지난 한 주 동안, 각 문항이 본인에게 얼마나 해당되었는지 평가해 주세요:",
+    "introCore10": "지난 한 주 동안, 다음 내용이 본인에게 얼마나 해당되었나요?",
+    "introDefault": "지난 2주 동안, 다음 문제로 얼마나 자주 불편을 느끼셨나요:",
+    "importantQuestion": "중요한 질문",
+    "selfHarmNotice": "자해에 대한 생각이 든다면 도움을 요청해 주세요. 988(미국)로 전화하거나 문자를 보내 위기 상담사와 이야기하거나, 지역 응급 서비스에 연락할 수 있습니다.",
+    "point_one": "{{count}}점",
+    "point_other": "{{count}}점",
+    "submitting": "제출 중...",
+    "completeAssessment": "평가 완료",
+    "saveErrorTitle": "답변을 저장하지 못했습니다",
+    "saveErrorDescription": "이 평가를 저장하는 중 문제가 발생했습니다. 다시 시도해 주세요."
+  },
+  "trend": {
+    "trendTitle": "{{name}} 추이",
+    "needMoreData": "추이를 보려면 평가를 2회 이상 완료하세요",
+    "notEnoughData": "추이를 표시할 데이터가 충분하지 않습니다",
+    "scoresOverTime": "시간에 따른 {{name}} 점수",
+    "pointsChange": "{{arrow}} {{amount}}점",
+    "scoreTooltip": "점수: {{score}} / {{max}}",
+    "zoneMinimal": "최소",
+    "zoneMild": "경도",
+    "zoneModerate": "중등도",
+    "zoneModSevere": "중등도-중증",
+    "zoneSevere": "중증",
+    "zoneLow": "낮음",
+    "zoneGood": "양호"
+  },
+  "assessmentsPage": {
+    "historyTitle": "평가 기록",
+    "assessmentMetaTitle": "{{name}} 평가",
+    "metaDescription": "검증된 임상 검진 도구로 정신 건강을 추적하세요",
+    "intro": "근거 기반 검진 도구입니다. 결과는 비공개이며 연결된 치료사에게만 공유됩니다.",
+    "lastScore": "마지막 점수:",
+    "viewAllHistory": "전체 기록 보기",
+    "viewAllHistoryDesc": "지난 평가를 검토하고 시간에 따른 변화를 추적하세요",
+    "viewHistory": "기록 보기",
+    "takesAbout": "이 평가는 약 {{minutes}}분이 소요됩니다.",
+    "questionsCount": "{{count}}개 문항",
+    "scoredRange": "각 문항은 0~{{max}}점, 최대 {{maxScore}}점입니다.",
+    "higherScoresBetter": "점수가 높을수록 웰빙 상태가 좋다는 의미입니다.",
+    "threeSubscales": "세 가지 하위 척도: 우울, 불안, 스트레스.",
+    "core10Range": "평균 점수 1.0 이하는 건강한 범위입니다.",
+    "privacyNote": "답변은 비공개이며 본인과 연결된 치료사만 볼 수 있습니다.",
+    "previousResult": "이전 결과",
+    "cancel": "취소",
+    "badges": {
+      "depression": "우울",
+      "anxiety": "불안",
+      "wellbeing": "웰빙",
+      "dass21": "우울 · 불안 · 스트레스",
+      "core10": "심리적 고통",
+      "ors": "세션 결과",
+      "srs": "치료적 동맹"
+    },
+    "descriptions": {
+      "phq9": "환자 건강 설문지-9(PHQ-9). 우울증 검진의 표준 도구입니다",
+      "gad7": "범불안장애-7(GAD-7). 검증된 불안 심각도 측정 도구입니다",
+      "who5": "WHO 웰빙 지수. 긍정적인 심리적 웰빙을 측정합니다",
+      "dass21": "DASS-21. 세 가지 검증된 하위 척도를 포함한 종합 평가입니다",
+      "core10": "CORE-10. 영국 치료 현장에서 널리 쓰이는 BACP 기반 고통 측정 도구입니다",
+      "ors": "ORS. 각 세션 시작 시 사용하는 4문항의 간단한 결과 측정 도구입니다",
+      "srs": "SRS. 각 세션 종료 시 사용하는 4문항의 간단한 치료 동맹 측정 도구입니다"
+    }
   }
 }

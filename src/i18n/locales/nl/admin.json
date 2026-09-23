@@ -198,7 +198,8 @@
     "submitted": "Ingediend",
     "insurance": "Verzekering",
     "certifications": "Certificeringen",
-    "noDocuments": "Geen documenten geüpload."
+    "noDocuments": "Geen documenten geüpload.",
+    "documentFallback": "Document {{index}}"
   },
   "circleWaitlistTab": {
     "title": "Wachtlijsten voor cirkels",
@@ -233,6 +234,7 @@
     "privacyDescription": "Elke groep met minder dan 5 personen wordt verborgen, zodat niemand kan worden geïdentificeerd.",
     "intro": "Een overzicht van wie Theralink gebruikt en hoe zij zich voelen, gegroepeerd naar leeftijd, locatie en waar zij aan werken.",
     "checkInsInWindow": "{{count}} check-ins in deze periode",
+    "countPct": "{{count}} · {{pct}}%",
     "loading": "Laden…",
     "checkingInHeading": "Hoe mensen inchecken",
     "checkingInDescription": "Waar check-ins vandaan komen, uitgesplitst naar locatie, leeftijd, type therapie en focusgebied.",
@@ -315,6 +317,8 @@
     "toastRejectFailed": "afwijzen mislukt",
     "toastApproved": "Wijzigingen goedgekeurd",
     "toastRejected": "Wijzigingen afgewezen",
+    "emptyValue": "—",
+    "live": "Live · {{label}}",
     "fields": {
       "publicBio": "Openbare bio",
       "publicPhotoUrl": "URL openbare foto",
@@ -360,7 +364,8 @@
     "signInMethod": "Inlogmethode",
     "topCampaigns": "Topcampagnes",
     "signUps": "Aanmeldingen",
-    "advancedToggle": "Geavanceerd (klinische en betrokkenheidsdetails)"
+    "advancedToggle": "Geavanceerd (klinische en betrokkenheidsdetails)",
+    "utmCampaign": "utm_campaign"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "Nieuwe gebruikers",
@@ -383,7 +388,8 @@
     "activeToday": "Actief vandaag",
     "activeThisWeek": "Actief deze week",
     "vsLastWeek": "t.o.v. vorige week",
-    "averageCheckIns": "Gemiddeld checkt elke persoon {{avg}} keer in."
+    "averageCheckIns": "Gemiddeld checkt elke persoon {{avg}} keer in.",
+    "chartLabelCheckIns": "Check-ins"
   },
   "riskFlagTrends": {
     "chartLabelFlags": "Meldingen",

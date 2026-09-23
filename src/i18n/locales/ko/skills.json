@@ -78,5 +78,21 @@
     "title": "오늘의 추천 기술",
     "basedOn": "최근 체크인 기반",
     "tryThis": "이것 시도하기"
+  },
+  "skillsPanel": {
+    "description": "한 번 이상 연습한 기술이에요. 다시 돌아갈수록 더 쉬워지고, 연습 기록은 히스토리에 저장돼요.",
+    "searchPlaceholder": "기술 검색",
+    "searchAriaLabel": "기술 검색",
+    "categories": {
+      "all": "전체",
+      "breathing": "호흡",
+      "grounding": "그라운딩",
+      "cognitive": "생각",
+      "behavioral": "행동",
+      "emotional": "감정",
+      "social": "관계"
+    },
+    "noMatch": "일치하는 기술이 아직 없어요.",
+    "clearSearch": "검색 지우기"
   }
 }

@@ -64,5 +64,78 @@
     "referrals": "내 추천",
     "pending": "대기 중",
     "converted": "전환됨"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "스파이럴 인터럽션",
+        "benefit": "가장 필요할 때 무제한 위기 지원"
+      },
+      "calmNow": {
+        "benefit": "무제한 맞춤형 진정 기법"
+      },
+      "aiChat": {
+        "title": "AI 체크인",
+        "benefit": "AI 동반자와 무제한 대화"
+      }
+    },
+    "dailyLimitReached": "일일 한도 도달",
+    "usedAllowance": "오늘의 {{feature}} 이용 한도를 모두 사용했습니다.",
+    "resetsIn_one": "{{count}}시간 후 초기화",
+    "resetsIn_other": "{{count}}시간 후 초기화",
+    "upgradeToPremium": "프리미엄으로 업그레이드",
+    "monthly": "월간",
+    "annual": "연간",
+    "perYear": "/년",
+    "maybeLater": "나중에 하기"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "오류",
+    "checkoutErrorDesc": "결제를 시작하지 못했습니다. 다시 시도해 주세요.",
+    "manageErrorDesc": "구독 관리 화면을 열지 못했습니다.",
+    "premiumActive": "프리미엄 이용 중",
+    "renewsOn": "{{date}}에 갱신",
+    "manageSubscription": "구독 관리",
+    "upgradeToPremium": "프리미엄으로 업그레이드",
+    "unlimitedAiChat": "무제한 AI 채팅 및 더 많은 기능",
+    "upgrade": "업그레이드",
+    "premium": "프리미엄",
+    "monthly": "월간",
+    "annual": "연간",
+    "perMonth": "/월",
+    "perYear": "/년",
+    "subscribeMonthly": "월간 구독",
+    "subscribeAnnually": "연간 구독"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "기억 기능이 있는 무제한 AI 코칭",
+      "unlimitedSpiralCalmNow": "무제한 스파이럴 인터럽션 및 Calm-Now",
+      "contextAware": "맥락을 이해하는 맞춤형 응답",
+      "nightMode": "야간 모드",
+      "priorityAccess": "새 기능 우선 이용"
+    },
+    "welcomeTitle": "프리미엄에 오신 것을 환영합니다! 🎉",
+    "thankYou": "구독해 주셔서 감사합니다! 이제 모든 프리미엄 기능을 이용하실 수 있습니다.",
+    "unlockedFeatures": "이용 가능해진 기능:",
+    "receiptNotice": "Stripe에서 영수증을 이메일로 보내드렸습니다.",
+    "tryAiCoaching": "지금 AI 코칭 체험하기",
+    "continueToDashboard": "대시보드로 이동"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "일일 한도 도달",
+    "usedAllMessages": "오늘 무료로 제공되는 AI 메시지 {{limit}}개를 모두 사용했습니다. 프리미엄으로 업그레이드하면 무제한으로 대화할 수 있습니다.",
+    "upgradeToPremium": "프리미엄으로 업그레이드",
+    "messagesLeft_one": "오늘 {{count}}개의 메시지가 남았습니다",
+    "messagesLeft_other": "오늘 {{count}}개의 메시지가 남았습니다",
+    "upgrade": "업그레이드"
+  },
+  "page": {
+    "meta": {
+      "title": "구독 | Theralink",
+      "description": "Theralink 구독을 관리하세요."
+    },
+    "backToDashboard": "대시보드로 돌아가기",
+    "heading": "구독"
   }
 }
