@@ -5,23 +5,18 @@
 
 import { verifyJwt } from "../_shared/auth.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.0";
+import { keywordRisk } from "../_shared/risk-keywords.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const CRISIS_KEYWORDS = [
-  "self-harm", "self harm", "selfharm", "suicide", "suicidal", "kill myself",
-  "end my life", "end it all", "can't go on", "cannot go on", "want to die",
-  "wanna die", "hurt myself", "no reason to live", "better off dead",
-  "raped", "rape", "sexual assault", "abused me", "abusing me", "he hits me",
-  "she hits me", "beats me", "not safe at home", "in danger",
-];
-
+// Deterministic crisis scan now lives in ../_shared/risk-keywords.ts — the
+// same historical-context-aware, self-harm + harm-to-others source of truth
+// used by generate-focus-plan and check-in risk scanning.
 function scanRisk(text: string) {
-  const lower = (text || "").toLowerCase();
-  return CRISIS_KEYWORDS.some((k) => lower.includes(k));
+  return keywordRisk(text || "");
 }
 
 const SAFETY_RESPONSE = {

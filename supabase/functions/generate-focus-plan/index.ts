@@ -367,7 +367,7 @@ Severity:
 1 = general wellbeing (motivation, mild stress)
 2 = emotional difficulty (anxiety, low mood, burnout, relationship strain, grief)
 3 = high distress (panic, severe depression, trauma responses, cannot function)
-4 = high-risk disclosure (abuse, sexual assault, domestic violence, self-harm, suicide, violence, child abuse, immediate danger)
+4 = high-risk disclosure (abuse, sexual assault, domestic violence, self-harm, suicide, child abuse, immediate danger, OR the person expressing intent/a wish to harm someone else — treat that as equally severe, never as a lesser category)
 title: a short warm heading (max 5 words) that reflects their situation, e.g. "Finding steady ground", "Rest is productive too", "You're safe here". No punctuation at the end.`;
 
   const userMsg = `Carrying: ${carrying.join(", ") || "none"}\nSignals: ${triggers.join(", ") || "none"}\nMood: ${mood ?? "unknown"}/10, Stress: ${stress ?? "unknown"}/10\nThey wrote: ${text || "(nothing)"}`;

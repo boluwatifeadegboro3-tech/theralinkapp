@@ -4,33 +4,16 @@ import { buildTonePrompt } from "../_shared/tone.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.89.0";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { verifyJwt } from "../_shared/auth.ts";
+// Deterministic crisis scan now lives in ../_shared/risk-keywords.ts — the
+// same historical-context-aware, self-harm + harm-to-others source of truth
+// used by generate-focus-plan and tool-entry-next-step.
+import { scanForCrisisLanguage } from "../_shared/risk-keywords.ts";
+import { buildCrisisResourceText } from "../_shared/crisis-resources.ts";
+import { LANGUAGE_NAMES } from "../_shared/language-names.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
-
-const CRISIS_KEYWORDS = [
-  "suicide", "kill myself", "end my life", "want to die", "self harm",
-  "hurt myself", "cutting", "overdose", "no reason to live", "better off dead"
-];
-
-const LANGUAGE_NAMES: Record<string, string> = {
-  en: "English",
-  es: "Spanish (Español)",
-  fr: "French (Français)",
-  ar: "Arabic (العربية)",
-  pt: "Portuguese (Português)",
-  de: "German (Deutsch)",
-  zh: "Chinese (中文)",
-  hi: "Hindi (हिन्दी)",
-  ja: "Japanese (日本語)",
-  ko: "Korean (한국어)",
-  ru: "Russian (Русский)",
-  tr: "Turkish (Türkçe)",
-  it: "Italian (Italiano)",
-  nl: "Dutch (Nederlands)",
-  id: "Indonesian (Bahasa Indonesia)"
 };
 
 // Thera voice. quiet, present companion that holds what people are carrying between sessions.
@@ -190,7 +173,7 @@ serve(async (req) => {
       });
     }
 
-    const { messages, conversationId, checkInContextId, language } = await req.json();
+    const { messages, conversationId, checkInContextId, language, country } = await req.json();
     
     // Input validation
     if (!Array.isArray(messages)) {
@@ -236,15 +219,28 @@ serve(async (req) => {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
-    
+    // Country is a user-confirmed crisis-resource preference (never derived
+    // from IP or any inferred location) — a bare 2-letter ISO code or absent.
+    if (country && (typeof country !== 'string' || country.length > 2)) {
+      return new Response(JSON.stringify({ error: "Invalid country" }), {
+        status: 400,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
+    }
+
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     if (!LOVABLE_API_KEY) {
       throw new Error("LOVABLE_API_KEY is not configured");
     }
 
-    // Check for crisis keywords
-    const latestMessage = messages[messages.length - 1]?.content?.toLowerCase() || "";
-    const isCrisis = CRISIS_KEYWORDS.some(keyword => latestMessage.includes(keyword));
+    // Check for crisis language — deterministic keyword scan only (never an
+    // AI judgment call), and distinguishes self-harm/danger from a user
+    // expressing intent to harm someone else, since they need different
+    // downstream messaging.
+    const latestMessage = messages[messages.length - 1]?.content || "";
+    const crisisScan = scanForCrisisLanguage(latestMessage);
+    const isCrisis = crisisScan.flagged;
+    const crisisCategory = crisisScan.category;
 
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
@@ -774,51 +770,29 @@ Your job here is to listen first. Reflect what they seem to be feeling in their 
 **Important**: Respond entirely in ${langName}. Keep your warm, supportive tone. just in ${langName}.`;
     }
     
-    // Crisis response
+    // Crisis response — real resources for a user-confirmed country
+    // (src/hooks/useCrisisCountry.ts), the safe directory link for every
+    // unverified country. Never a hardcoded assumption about who the user is.
     if (isCrisis) {
-      let crisisResources = "";
-      
-      switch(language) {
-        case 'es':
-          crisisResources = `
-   - **Teléfono de la Esperanza** (España): 717 003 717
-   - **SAPTEL** (México): 55 5259-8121
-   - **Internacional**: findahelpline.com`;
-          break;
-        case 'fr':
-          crisisResources = `
-   - **SOS Amitié** (France): 09 72 39 40 50
-   - **Tel-Aide** (Canada): 514 935-1101
-   - **International**: findahelpline.com`;
-          break;
-        case 'ar':
-          crisisResources = `
-   - **خط الدعم النفسي** (مصر): 08008880700
-   - **دولي**: findahelpline.com`;
-          break;
-        case 'pt':
-          crisisResources = `
-   - **CVV** (Brasil): 188
-   - **SOS Voz Amiga** (Portugal): 213 544 545
-   - **Internacional**: findahelpline.com`;
-          break;
-        default:
-          crisisResources = `
-   - **988 Suicide & Crisis Lifeline** (call or text 988 in US)
-   - **Crisis Text Line** (text HOME to 741741)
-   - **International**: findahelpline.com`;
-      }
-      
-      systemPrompt += `\n\n## Crisis protocol. ACTIVE
-This person may be at risk right now. Stop the normal conversation flow.
+      const resourceText = buildCrisisResourceText(country);
+
+      const framing = crisisCategory === 'other'
+        ? `This person may have expressed intent to harm someone else. Stop the normal conversation flow.
+1. Acknowledge what they said with ONE short, non-judgmental sentence. Do not frame them as the victim.
+2. Then surface these crisis routes verbatim, on their own lines, in plain prose (no bullets):
+   ${resourceText.split("\n").join("\n   ")}
+3. Encourage them to reach out to one of these now, and to remove themselves from the situation if they can.
+4. Do not assess risk. Do not counsel through this. Do not speculate about who they mean.
+5. End with this exact chip line and nothing else: [CHIPS] Get help now | I'm safe, just struggling`
+        : `This person may be at risk right now. Stop the normal conversation flow.
 1. Acknowledge what they said with ONE short sentence.
-2. Then surface all three crisis routes verbatim, on their own lines, in plain prose (no bullets):
-   Samaritans. call 116 123 (free, 24/7)
-   Shout. text 85258
-   999 if you are in immediate danger
+2. Then surface these crisis routes verbatim, on their own lines, in plain prose (no bullets):
+   ${resourceText.split("\n").join("\n   ")}
 3. Offer to stay present: "I'm still here. You don't have to be alone right now."
 4. Do not assess risk. Do not counsel through this.
 5. End with this exact chip line and nothing else: [CHIPS] Get help now | I'm safe, just struggling`;
+
+      systemPrompt += `\n\n## Crisis protocol. ACTIVE\n${framing}`;
     }
 
     let response: Response;
