@@ -394,6 +394,24 @@ export default function Auth() {
   // ── Main auth page: split layout on desktop, stacked on mobile ──
   return (
     <div className="min-h-screen flex bg-background">
+      {/* Always a way back to the landing page, even when this screen was
+          opened in a fresh tab and the browser has no history to go back to. */}
+      <div className="absolute top-4 left-4 z-50">
+        <Button
+          type="button"
+          variant="ghost"
+          size="sm"
+          className="text-muted-foreground"
+          onClick={() => {
+            if (mfaFactorId) { setMfaFactorId(null); setMfaCode(''); return; }
+            navigate('/');
+          }}
+        >
+          <ArrowLeft className="h-4 w-4 mr-1" />
+          Back
+        </Button>
+      </div>
+
       {/* Language selector */}
       <div className="absolute top-4 right-4 z-50">
         <LanguageSelector />
