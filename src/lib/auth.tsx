@@ -132,7 +132,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             try {
               const pending = sessionStorage.getItem(MFA_PENDING_KEY) === '1';
               const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-              if (aal?.nextLevel === 'aal2' && aal.currentLevel !== 'aal2') {
+              if (aal?.currentLevel === 'aal2') {
+                sessionStorage.removeItem(MFA_PENDING_KEY);
+                return;
+              }
+              // Trust the enrolled factors rather than only the assurance
+              // hint: if a verified code method exists and this session has
+              // not satisfied it, the session still owes a code.
+              const { data: factorData } = await supabase.auth.mfa.listFactors();
+              const owesCode = (factorData?.totp ?? []).some((f) => f.status === 'verified');
+              if (owesCode) {
                 if (!pending) await supabase.auth.signOut();
               } else {
                 sessionStorage.removeItem(MFA_PENDING_KEY);
