@@ -297,13 +297,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const clearPending = () => { try { sessionStorage.removeItem(MFA_PENDING_KEY); } catch { /* ignore */ } };
     if (error) { clearPending(); return { error }; }
-    const { data: assurance, error: assuranceError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (assuranceError) { clearPending(); return { error: assuranceError }; }
-    if (assurance.nextLevel === 'aal2' && assurance.currentLevel !== 'aal2') {
-      const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors();
-      if (factorsError) { clearPending(); return { error: factorsError }; }
-      const factor = factors.totp.find((item) => item.status === 'verified');
-      if (!factor) { clearPending(); return { error: new Error('Your two-step verification method could not be found.') }; }
+
+    // Ask for a code whenever a verified code method is enrolled and this
+    // session has not satisfied it yet. Enrolled factors are the source of
+    // truth — the assurance hint alone has proved unreliable.
+    const { data: assurance } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    if (assurance?.currentLevel === 'aal2') { clearPending(); return { error: null }; }
+
+    const { data: factors } = await supabase.auth.mfa.listFactors();
+    const factor = (factors?.totp ?? []).find((item) => item.status === 'verified');
+    if (factor) {
       return { error: null, mfaRequired: true, factorId: factor.id };
     }
     clearPending();
