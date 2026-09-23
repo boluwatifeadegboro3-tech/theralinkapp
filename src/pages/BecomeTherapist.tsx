@@ -278,17 +278,15 @@ export default function BecomeTherapist() {
 
 
             {/* ─── Requirements ─── */}
-            <section className="mb-16 max-w-2xl mx-auto">
-              <Card className="border-border">
-                <CardHeader>
-                  <CardTitle className="text-center">Requirements</CardTitle>
-                </CardHeader>
-                <CardContent>
+            <section className="mb-14">
+              <h2 className="font-display font-light text-2xl text-foreground mb-6">What we ask for</h2>
+              <Card className="border-card-border">
+                <CardContent className="p-5">
                   <ul className="space-y-3">
                     {requirements.map((req) => (
                       <li key={req} className="flex items-start gap-3">
-                        <CheckCircle2 className="h-5 w-5 text-primary shrink-0 mt-0.5" />
-                        <span className="text-foreground text-sm">{req}</span>
+                        <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                        <span className="text-foreground text-sm leading-relaxed">{req}</span>
                       </li>
                     ))}
                   </ul>
@@ -298,18 +296,17 @@ export default function BecomeTherapist() {
 
             {/* ─── Bottom CTA ─── */}
             {!existingApplication && (
-              <section className="text-center max-w-xl mx-auto">
-                <Card className="border-primary/20 bg-primary/5">
-                  <CardContent className="pt-8 pb-8 space-y-4">
-                    <div className="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center mx-auto">
-                      <Sparkles className="h-7 w-7 text-primary" />
+              <section>
+                <Card className="border-card-border bg-surface-warm">
+                  <CardContent className="p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div className="space-y-1">
+                      <h2 className="font-display font-light text-xl text-foreground">Ready to apply?</h2>
+                      <p className="text-sm text-muted-foreground">
+                        Free to apply, no commitment. Most applications are reviewed within 24 hours.
+                      </p>
                     </div>
-                    <h2 className="text-xl font-bold text-foreground">Ready to make a difference?</h2>
-                    <p className="text-muted-foreground text-sm">
-                      Join our network of verified therapists and help people on their journey to emotional wellness.
-                    </p>
-                    <Button size="lg" onClick={handleStartApplication} className="w-full sm:w-auto px-8">
-                      Apply Now
+                    <Button size="lg" onClick={handleStartApplication} className="shrink-0">
+                      Start application
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </CardContent>
