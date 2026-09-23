@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth, resolvePostAuthRoute } from '@/lib/auth';
 import { useTherapistApplicationStatus } from '@/hooks/useTherapistApplicationStatus';
@@ -41,16 +41,25 @@ export function AuthenticatedRedirect({ children }: { children: ReactNode }) {
   const { status: appStatus, loading: appLoading } =
     useTherapistApplicationStatus(isTherapistIntent ? user?.id : null);
 
+  // Hard stop on waiting: if account details cannot load, show the public page
+  // rather than holding the wordmark on screen forever.
+  const [waitedTooLong, setWaitedTooLong] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setWaitedTooLong(true), 8000);
+    return () => clearTimeout(t);
+  }, []);
+
   // Wait for auth + (if applicable) profile + therapist app status before
   // deciding anything, so we never flash Landing under a signed-in user.
-  if (loading) return <SplashScreen />;
+  if (loading && !waitedTooLong) return <SplashScreen />;
 
   if (!user) return <>{children}</>;
 
   // Session exists but profile still hydrating.
-  if (!profile) return <SplashScreen />;
+  if (!profile) return waitedTooLong ? <>{children}</> : <SplashScreen />;
 
-  if (isTherapistIntent && appLoading) return <SplashScreen />;
+  if (isTherapistIntent && appLoading && !waitedTooLong) return <SplashScreen />;
+
 
   const destination = resolvePostAuthRoute({
     profile,

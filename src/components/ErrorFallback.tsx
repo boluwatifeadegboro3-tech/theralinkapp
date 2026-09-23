@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { AlertTriangle, RotateCcw, Home } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -9,8 +10,26 @@ interface ErrorFallbackProps {
   onGoHome: () => void;
 }
 
+/** Keeps error screens out of search results while they are on screen. */
+function useNoIndex(title: string) {
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = title;
+    const meta = document.createElement('meta');
+    meta.name = 'robots';
+    meta.content = 'noindex,nofollow';
+    document.head.appendChild(meta);
+    return () => {
+      document.title = previousTitle;
+      meta.remove();
+    };
+  }, [title]);
+}
+
 export function ErrorFallback({ error, homeLabel = 'Go to Dashboard', onRetry, onGoHome }: ErrorFallbackProps) {
+  useNoIndex('Something went wrong | Theralink');
   const message = typeof error === 'string' ? error : error?.message;
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <div className="text-center max-w-md">

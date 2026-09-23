@@ -974,16 +974,32 @@ Deno.serve(async (req) => {
 
     // Extract every distinct concern, rank them, then blend the plan so each
     // concern is addressed at least once before any concern gets a second slot.
-    // When the person has chosen focus areas, only those become concerns.
-    // What they wrote today still shapes tone, but adds no new focus area.
-    const concerns = await extractConcerns(
-      selectedAreas.length > 0 ? "" : situationText,
-      concernSources,
-      triggers,
-      allCategories,
-      mood,
-      stress,
-    );
+    // When the person has chosen focus areas, those ARE the concerns, word for
+    // word. Nothing is re-labelled into a broader theme (a parent ageing or
+    // dying must never come back as "grief" or "anxiety"). What they wrote
+    // today still shapes tone, but adds no new focus area.
+    const humanFocusLabel = (area: string) =>
+      area.includes("_") ? area.replace(/_/g, " ").trim() : area.trim();
+
+    const concerns: Concern[] = selectedAreas.length > 0
+      ? selectedAreas.slice(0, MAX_CONCERNS).map((area, i) => {
+          const mapped = CARRY_TO_TRIGGER[area] ?? [];
+          return {
+            label: humanFocusLabel(area),
+            categories: [],
+            triggers: mapped.length ? mapped : triggers.slice(0, 2),
+            urgency: Math.max(1, 5 - i),
+          };
+        })
+      : await extractConcerns(
+          situationText,
+          concernSources,
+          triggers,
+          allCategories,
+          mood,
+          stress,
+        );
+
     const acknowledgement = buildAcknowledgement(concerns);
 
     // One action per selected concern, most urgent first. Plans with more
@@ -1139,7 +1155,7 @@ Deno.serve(async (req) => {
       ? []
       : await composePlanActions({
           situationText,
-          carrying,
+          carrying: concerns.length ? concerns.map((c) => c.label) : carrying.map((c) => c.replace(/_/g, " ")),
           concerns,
           candidates: candidatePool,
           mood,
@@ -1151,7 +1167,7 @@ Deno.serve(async (req) => {
           tonePrompt: buildTonePrompt(profile as any),
         });
 
-    const planContext = `Carrying: ${carrying.join(", ") || "none"}. Separate concerns: ${concerns.map((c) => c.label).join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10, sleep ${sleep ?? "?"} /5, energy ${energy ?? "?"} /5. The person wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4. Speak directly to the person using 'you'. Each action must stay tied to the concern named alongside it. Never diagnose, invent context, or imply the other concerns do not matter.`;
+    const planContext = `Carrying: ${concerns.map((c) => c.label).join(", ") || carrying.map((c) => c.replace(/_/g, " ")).join(", ") || "none"}. Separate concerns: ${concerns.map((c) => c.label).join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10, sleep ${sleep ?? "?"} /5, energy ${energy ?? "?"} /5. The person wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4. Speak directly to the person using 'you'. Each action must stay tied to the concern named alongside it, using that concern's own wording (for example "a parent ageing or dying" stays about their parent — never rewrite it as grief, anxiety or any other label). Offer practical, real-life steps for that exact situation, and only mention a Theralink activity when it genuinely fits. Never diagnose, invent context, or imply the other concerns do not matter.`;
 
     const rows: any[] = [];
 

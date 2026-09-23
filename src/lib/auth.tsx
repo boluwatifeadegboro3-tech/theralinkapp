@@ -52,36 +52,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const currentUserIdRef = useRef<string | null>(null);
 
   const fetchProfile = async (userId: string) => {
-    const { data: profileData } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', userId)
-      .maybeSingle();
+    try {
+      const { data: profileData } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', userId)
+        .maybeSingle();
 
-    if (currentUserIdRef.current !== userId) return;
-    if (profileData) setProfile(profileData as Profile);
+      if (currentUserIdRef.current !== userId) return;
+      if (profileData) setProfile(profileData as Profile);
 
-    const { data: roleData } = await supabase
-      .from('user_roles')
-      .select('role')
-      .eq('user_id', userId)
-      .single();
+      const { data: roleData } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', userId)
+        .maybeSingle();
 
-    if (currentUserIdRef.current !== userId) return;
-    setUserRole(roleData?.role ?? 'client');
+      if (currentUserIdRef.current !== userId) return;
+      setUserRole(roleData?.role ?? 'client');
 
-    // Load language preference from user_preferences
-    const { data: prefsData } = await supabase
-      .from('user_preferences')
-      .select('language')
-      .eq('user_id', userId)
-      .maybeSingle();
+      // Load language preference from user_preferences
+      const { data: prefsData } = await supabase
+        .from('user_preferences')
+        .select('language')
+        .eq('user_id', userId)
+        .maybeSingle();
 
-    if (currentUserIdRef.current !== userId) return;
-    if (prefsData?.language && prefsData.language !== i18n.language) {
-      i18n.changeLanguage(prefsData.language);
+      if (currentUserIdRef.current !== userId) return;
+      if (prefsData?.language && prefsData.language !== i18n.language) {
+        i18n.changeLanguage(prefsData.language);
+      }
+    } catch (e) {
+      // Account details failing to load must never trap startup on the loader.
+      console.warn('Profile load failed', e);
     }
   };
+
 
   const refreshProfile = async () => {
     if (user) {
@@ -144,28 +150,43 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     );
 
 
-    supabase.auth.getSession().then(async ({ data: { session } }) => {
-      if (!isMounted) return;
-      setSession(session);
-      setUser(session?.user ?? null);
-      currentUserIdRef.current = session?.user?.id ?? null;
+    // Startup must always settle: a stalled or failed session/profile request
+    // can never leave the branded loader on screen indefinitely.
+    const settle = () => { if (isMounted) setLoading(false); };
+    const startupTimeout = setTimeout(settle, 8000);
 
-      if (session?.user) {
-        await fetchProfile(session.user.id);
-        // Track user activity for re-engagement emails (fire and forget)
-        supabase.functions.invoke('track-activity').catch(() => {});
+    const withTimeout = <T,>(p: Promise<T>, ms: number) =>
+      Promise.race([p, new Promise<null>((r) => setTimeout(() => r(null), ms))]);
+
+    (async () => {
+      try {
+        const result = await withTimeout(supabase.auth.getSession(), 6000);
+        const session = (result as any)?.data?.session ?? null;
+        if (!isMounted) return;
+        setSession(session);
+        setUser(session?.user ?? null);
+        currentUserIdRef.current = session?.user?.id ?? null;
+
+        if (session?.user) {
+          await withTimeout(fetchProfile(session.user.id), 6000);
+          // Track user activity for re-engagement emails (fire and forget)
+          supabase.functions.invoke('track-activity').catch(() => {});
+        }
+      } catch (e) {
+        console.warn('Startup session check failed', e);
+      } finally {
+        clearTimeout(startupTimeout);
+        settle();
       }
-      
-      if (isMounted) {
-        setLoading(false);
-      }
-    });
+    })();
 
     return () => {
       isMounted = false;
+      clearTimeout(startupTimeout);
       authSubscription.unsubscribe();
     };
   }, []);
+
 
   // Periodic role refresh to catch admin demotions within ~60 seconds
   useEffect(() => {
