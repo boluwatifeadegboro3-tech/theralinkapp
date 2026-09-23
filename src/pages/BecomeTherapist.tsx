@@ -101,36 +101,21 @@ export default function BecomeTherapist() {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-12 max-w-5xl">
+      <main className="container mx-auto px-4 py-10 md:py-14 max-w-4xl">
         <>
             {/* ─── Hero ─── */}
-            <div className="text-center max-w-3xl mx-auto mb-16 space-y-6">
-              <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium">
-                <Award className="h-4 w-4" />
-                Join Our Verified Therapist Network
+            <div className="text-center max-w-2xl mx-auto mb-14 space-y-5">
+              <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide">
+                <Award className="h-3.5 w-3.5" />
+                Verified therapist network
               </div>
-              <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
-                Help people heal. on your terms.
+              <h1 className="font-display font-light text-3xl md:text-5xl text-foreground leading-[1.1] tracking-tight">
+                Help people heal, on your terms
               </h1>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                Join Theralink's professional network and support clients between sessions with evidence-based tools, AI-powered session prep, and in real time emotional insights.
+              <p className="text-base md:text-lg text-muted-foreground max-w-xl mx-auto leading-relaxed">
+                Support your clients between sessions with practical tools, clear session prep, and a steady picture of how they are doing.
               </p>
 
-              {/* Social proof */}
-              <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-                <div className="flex -space-x-2">
-                  {[...Array(4)].map((_, i) => (
-                    <div key={i} className="w-8 h-8 rounded-full bg-primary/20 border-2 border-background flex items-center justify-center">
-                      <span className="text-xs text-primary font-medium">{String.fromCharCode(65 + i)}</span>
-                    </div>
-                  ))}
-                </div>
-                <span>Joined by therapists across 30+ countries</span>
-                <div className="flex items-center gap-1 text-primary">
-                  <Star className="h-3.5 w-3.5 fill-current" />
-                  <span className="font-medium text-foreground">4.9</span>
-                </div>
-              </div>
 
               {/* Application Status or CTA */}
               {existingApplication ? (
