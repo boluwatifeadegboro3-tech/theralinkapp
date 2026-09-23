@@ -1167,7 +1167,7 @@ Deno.serve(async (req) => {
           tonePrompt: buildTonePrompt(profile as any),
         });
 
-    const planContext = `Carrying: ${carrying.join(", ") || "none"}. Separate concerns: ${concerns.map((c) => c.label).join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10, sleep ${sleep ?? "?"} /5, energy ${energy ?? "?"} /5. The person wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4. Speak directly to the person using 'you'. Each action must stay tied to the concern named alongside it. Never diagnose, invent context, or imply the other concerns do not matter.`;
+    const planContext = `Carrying: ${concerns.map((c) => c.label).join(", ") || carrying.map((c) => c.replace(/_/g, " ")).join(", ") || "none"}. Separate concerns: ${concerns.map((c) => c.label).join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10, sleep ${sleep ?? "?"} /5, energy ${energy ?? "?"} /5. The person wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4. Speak directly to the person using 'you'. Each action must stay tied to the concern named alongside it, using that concern's own wording (for example "a parent ageing or dying" stays about their parent — never rewrite it as grief, anxiety or any other label). Offer practical, real-life steps for that exact situation, and only mention a Theralink activity when it genuinely fits. Never diagnose, invent context, or imply the other concerns do not matter.`;
 
     const rows: any[] = [];
 
