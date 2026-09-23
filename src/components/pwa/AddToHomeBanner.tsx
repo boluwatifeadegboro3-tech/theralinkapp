@@ -1,11 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { X, Download, Share } from 'lucide-react';
 import { useStandalone } from '@/hooks/useStandalone';
 import { Button } from '@/components/ui/button';
 
-const VISIT_COUNT_KEY = 'tl_visit_count';
 const DISMISSED_AT_KEY = 'tl_a2hs_dismissed_at';
-const DISMISSED_AT_VISIT_KEY = 'tl_a2hs_dismissed_at_visit';
 const INSTALLED_KEY = 'tl_a2hs_installed';
 const COOLDOWN_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 
@@ -36,16 +34,6 @@ export function AddToHomeBanner() {
   const [iosHint, setIosHint] = useState(false);
   const [showIosSteps, setShowIosSteps] = useState(false);
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
-
-  // Track visit count once per session
-  useEffect(() => {
-    try {
-      if (sessionStorage.getItem('tl_visit_counted') === '1') return;
-      const next = Number(localStorage.getItem(VISIT_COUNT_KEY) ?? '0') + 1;
-      localStorage.setItem(VISIT_COUNT_KEY, String(next));
-      sessionStorage.setItem('tl_visit_counted', '1');
-    } catch {}
-  }, []);
 
   useEffect(() => {
     if (standalone) {
@@ -96,8 +84,6 @@ export function AddToHomeBanner() {
   const dismiss = () => {
     try {
       localStorage.setItem(DISMISSED_AT_KEY, String(Date.now()));
-      const v = Number(localStorage.getItem(VISIT_COUNT_KEY) ?? '0');
-      localStorage.setItem(DISMISSED_AT_VISIT_KEY, String(v));
     } catch {}
     setShow(false);
   };
