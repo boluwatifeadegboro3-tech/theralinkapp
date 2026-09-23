@@ -52,34 +52,41 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const currentUserIdRef = useRef<string | null>(null);
 
   const fetchProfile = async (userId: string) => {
-    const { data: profileData } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', userId)
-      .maybeSingle();
+    try {
+      const { data: profileData } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', userId)
+        .maybeSingle();
 
-    if (currentUserIdRef.current !== userId) return;
-    if (profileData) setProfile(profileData as Profile);
+      if (currentUserIdRef.current !== userId) return;
+      if (profileData) setProfile(profileData as Profile);
 
-    const { data: roleData } = await supabase
-      .from('user_roles')
-      .select('role')
-      .eq('user_id', userId)
-      .single();
+      const { data: roleData } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', userId)
+        .single();
 
-    if (currentUserIdRef.current !== userId) return;
-    setUserRole(roleData?.role ?? 'client');
+      if (currentUserIdRef.current !== userId) return;
+      setUserRole(roleData?.role ?? 'client');
 
-    // Load language preference from user_preferences
-    const { data: prefsData } = await supabase
-      .from('user_preferences')
-      .select('language')
-      .eq('user_id', userId)
-      .maybeSingle();
+      // Load language preference from user_preferences
+      const { data: prefsData } = await supabase
+        .from('user_preferences')
+        .select('language')
+        .eq('user_id', userId)
+        .maybeSingle();
 
-    if (currentUserIdRef.current !== userId) return;
-    if (prefsData?.language && prefsData.language !== i18n.language) {
-      i18n.changeLanguage(prefsData.language);
+      if (currentUserIdRef.current !== userId) return;
+      if (prefsData?.language && prefsData.language !== i18n.language) {
+        i18n.changeLanguage(prefsData.language);
+      }
+    } catch (error) {
+      // A transient network/API failure here must never leave the caller's
+      // `loading` state stuck true — that would strand the whole app on the
+      // splash screen. Log and let the caller's `finally` proceed.
+      console.error('fetchProfile failed:', error);
     }
   };
 
@@ -146,23 +153,39 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     supabase.auth.getSession().then(async ({ data: { session } }) => {
       if (!isMounted) return;
-      setSession(session);
-      setUser(session?.user ?? null);
-      currentUserIdRef.current = session?.user?.id ?? null;
+      try {
+        setSession(session);
+        setUser(session?.user ?? null);
+        currentUserIdRef.current = session?.user?.id ?? null;
 
-      if (session?.user) {
-        await fetchProfile(session.user.id);
-        // Track user activity for re-engagement emails (fire and forget)
-        supabase.functions.invoke('track-activity').catch(() => {});
+        if (session?.user) {
+          await fetchProfile(session.user.id);
+          // Track user activity for re-engagement emails (fire and forget)
+          supabase.functions.invoke('track-activity').catch(() => {});
+        }
+      } finally {
+        // Always clear the initial loading gate, even if the profile fetch
+        // above failed — an unhandled rejection here used to leave `loading`
+        // true forever, stranding every gated route on the splash screen.
+        if (isMounted) setLoading(false);
       }
-      
-      if (isMounted) {
-        setLoading(false);
-      }
+    }).catch((error) => {
+      console.error('getSession failed:', error);
+      if (isMounted) setLoading(false);
     });
+
+    // Hard cap: if getSession() never settles at all (a genuine network hang
+    // rather than a rejection — e.g. a stalled request with no timeout), the
+    // whole app must not stay parked on the splash screen indefinitely.
+    // Every gated route falls back to treating the visitor as signed out,
+    // which is recoverable (they can sign in again) instead of a dead end.
+    const hardCap = window.setTimeout(() => {
+      if (isMounted) setLoading(false);
+    }, 10_000);
 
     return () => {
       isMounted = false;
+      window.clearTimeout(hardCap);
       authSubscription.unsubscribe();
     };
   }, []);
