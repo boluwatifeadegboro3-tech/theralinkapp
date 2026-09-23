@@ -40,5 +40,8 @@
     "cancelSessionDescription": "Bạn có chắc chắn muốn hủy buổi video này không? Hành động này không thể hoàn tác.",
     "keepSession": "Giữ buổi học",
     "cancelSession": "Hủy buổi học"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Trợ lý Thera"
   }
 }

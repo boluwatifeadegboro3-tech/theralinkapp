@@ -50,5 +50,78 @@
   "disclaimer": {
     "title": "Avviso Importante",
     "text": "Queste valutazioni sono solo a scopo di screening e non costituiscono una diagnosi medica. Si prega di consultare un professionista sanitario per una valutazione adeguata."
+  },
+  "history": {
+    "cardTitle": "Cronologia delle valutazioni",
+    "countLabel": "{{count}} valutazioni {{name}}",
+    "noneYet": "Nessuna valutazione {{name}} ancora",
+    "takeFirst": "Fai la tua prima valutazione",
+    "scoreLabel": "Punteggio: {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "Nelle ultime 2 settimane, per quanto tempo...",
+    "introDass21": "Nell'ultima settimana, valuta quanto ciascuna affermazione si applicava a te:",
+    "introCore10": "Nell'ultima settimana, quanto erano vere per te le seguenti affermazioni?",
+    "introDefault": "Nelle ultime 2 settimane, quanto spesso sei stato infastidito da:",
+    "importantQuestion": "Domanda Importante",
+    "selfHarmNotice": "Se hai pensieri di autolesionismo, ti preghiamo di chiedere aiuto. Puoi parlare con un consulente per le crisi chiamando o inviando un SMS al 988 (USA) o contattando i servizi di emergenza locali.",
+    "point_one": "{{count}} punto",
+    "point_other": "{{count}} punti",
+    "submitting": "Invio in corso...",
+    "completeAssessment": "Completa Valutazione",
+    "saveErrorTitle": "Impossibile salvare le tue risposte",
+    "saveErrorDescription": "Qualcosa è andato storto durante il salvataggio di questa valutazione. Riprova."
+  },
+  "trend": {
+    "trendTitle": "Andamento {{name}}",
+    "needMoreData": "Completa almeno 2 valutazioni per vedere il tuo andamento",
+    "notEnoughData": "Dati insufficienti per mostrare l'andamento",
+    "scoresOverTime": "I tuoi punteggi {{name}} nel tempo",
+    "pointsChange": "{{arrow}} {{amount}} punti",
+    "scoreTooltip": "Punteggio: {{score}} / {{max}}",
+    "zoneMinimal": "Minimo",
+    "zoneMild": "Lieve",
+    "zoneModerate": "Moderato",
+    "zoneModSevere": "Mod. Grave",
+    "zoneSevere": "Grave",
+    "zoneLow": "Basso",
+    "zoneGood": "Buono"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Cronologia delle valutazioni",
+    "assessmentMetaTitle": "Valutazione {{name}}",
+    "metaDescription": "Monitora la tua salute mentale con strumenti di screening clinico validati",
+    "intro": "Strumenti di screening basati sull'evidenza. I risultati sono privati e condivisi solo con il tuo terapeuta connesso.",
+    "lastScore": "Ultimo punteggio:",
+    "viewAllHistory": "Vedi tutta la cronologia",
+    "viewAllHistoryDesc": "Rivedi le valutazioni passate e monitora i tuoi progressi nel tempo",
+    "viewHistory": "Vedi Cronologia",
+    "takesAbout": "Questa valutazione richiede circa {{minutes}} minuti.",
+    "questionsCount": "{{count}} domande",
+    "scoredRange": "ciascuna valutata 0–{{max}}, massimo {{maxScore}}.",
+    "higherScoresBetter": "Punteggi più alti indicano un benessere migliore.",
+    "threeSubscales": "Tre sottoscale: Depressione, Ansia e Stress.",
+    "core10Range": "Un punteggio medio ≤1,0 rientra nell'intervallo sano.",
+    "privacyNote": "Le tue risposte sono private e visibili solo a te e a qualsiasi terapeuta con cui sei connesso.",
+    "previousResult": "Risultato precedente",
+    "cancel": "Annulla",
+    "badges": {
+      "depression": "Depressione",
+      "anxiety": "Ansia",
+      "wellbeing": "Benessere",
+      "dass21": "Depressione · Ansia · Stress",
+      "core10": "Disagio psicologico",
+      "ors": "Esito della sessione",
+      "srs": "Alleanza terapeutica"
+    },
+    "descriptions": {
+      "phq9": "Patient Health Questionnaire-9. Screening di riferimento per la depressione",
+      "gad7": "Generalized Anxiety Disorder-7. Misura validata della gravità dell'ansia",
+      "who5": "Indice di Benessere WHO. Benessere psicologico positivo",
+      "dass21": "DASS-21. Tre sottoscale validate in un'unica valutazione completa",
+      "core10": "CORE-10. Misura del disagio allineata al BACP, ampiamente usata nella terapia nel Regno Unito",
+      "ors": "ORS. Misura rapida dell'esito a 4 voci per l'inizio di ogni sessione",
+      "srs": "SRS. Misura rapida dell'alleanza a 4 voci per la fine di ogni sessione"
+    }
   }
 }

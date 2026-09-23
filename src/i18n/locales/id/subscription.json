@@ -64,5 +64,79 @@
     "referrals": "Rujukan Anda",
     "pending": "Tertunda",
     "converted": "Dikonversi"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Interupsi Spiral",
+        "benefit": "Dukungan krisis tanpa batas saat Anda paling membutuhkannya"
+      },
+      "calmNow": {
+        "title": "Calm-Now",
+        "benefit": "Teknik menenangkan diri personal tanpa batas"
+      },
+      "aiChat": {
+        "title": "Check-in AI",
+        "benefit": "Percakapan tanpa batas dengan pendamping AI Anda"
+      }
+    },
+    "dailyLimitReached": "Batas Harian Tercapai",
+    "usedAllowance": "Anda telah menggunakan jatah {{feature}} harian Anda.",
+    "resetsIn_one": "Diatur ulang dalam {{count}} jam",
+    "resetsIn_other": "Diatur ulang dalam {{count}} jam",
+    "upgradeToPremium": "Tingkatkan ke Premium",
+    "monthly": "Bulanan",
+    "annual": "Tahunan",
+    "perYear": "/thn",
+    "maybeLater": "Mungkin nanti"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Kesalahan",
+    "checkoutErrorDesc": "Gagal memulai pembayaran. Silakan coba lagi.",
+    "manageErrorDesc": "Gagal membuka pengelolaan langganan.",
+    "premiumActive": "Premium Aktif",
+    "renewsOn": "Diperbarui pada {{date}}",
+    "manageSubscription": "Kelola Langganan",
+    "upgradeToPremium": "Tingkatkan ke Premium",
+    "unlimitedAiChat": "Chat AI tanpa batas & lainnya",
+    "upgrade": "Tingkatkan",
+    "premium": "Premium",
+    "monthly": "Bulanan",
+    "annual": "Tahunan",
+    "perMonth": "/bulan",
+    "perYear": "/tahun",
+    "subscribeMonthly": "Berlangganan Bulanan",
+    "subscribeAnnually": "Berlangganan Tahunan"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Pembinaan AI tanpa batas dengan memori",
+      "unlimitedSpiralCalmNow": "Interupsi Spiral & Calm-Now tanpa batas",
+      "contextAware": "Respons personal yang peka konteks",
+      "nightMode": "Mode malam",
+      "priorityAccess": "Akses prioritas ke fitur baru"
+    },
+    "welcomeTitle": "Selamat Datang di Premium! 🎉",
+    "thankYou": "Terima kasih telah berlangganan! Anda kini memiliki akses ke semua fitur premium.",
+    "unlockedFeatures": "Fitur yang telah Anda buka:",
+    "receiptNotice": "Kuitansi telah dikirim ke email Anda dari Stripe.",
+    "tryAiCoaching": "Coba Pembinaan AI Sekarang",
+    "continueToDashboard": "Lanjutkan ke Dasbor"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Batas harian tercapai",
+    "usedAllMessages": "Anda telah menggunakan semua {{limit}} pesan AI gratis untuk hari ini. Tingkatkan ke Premium untuk percakapan tanpa batas.",
+    "upgradeToPremium": "Tingkatkan ke Premium",
+    "messagesLeft_one": "{{count}} pesan tersisa hari ini",
+    "messagesLeft_other": "{{count}} pesan tersisa hari ini",
+    "upgrade": "Tingkatkan"
+  },
+  "page": {
+    "meta": {
+      "title": "Langganan | Theralink",
+      "description": "Kelola langganan Theralink Anda."
+    },
+    "backToDashboard": "Kembali ke dasbor",
+    "heading": "Langganan"
   }
 }

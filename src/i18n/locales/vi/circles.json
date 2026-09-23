@@ -65,5 +65,86 @@
     "thursday": "Thứ Năm",
     "friday": "Thứ Sáu",
     "saturday": "Thứ Bảy"
+  },
+  "circlesPage": {
+    "title": "Vòng kết nối đồng hành",
+    "subtitle": "Các buổi hỗ trợ nhóm có kiểm duyệt. Không nhắn tin riêng. Ranh giới an toàn.",
+    "pagePurpose": "Khám phá những trải nghiệm tương tự như của bạn trong các nhóm đồng hành nhỏ, có kiểm duyệt.",
+    "explainer": "Vòng kết nối là các buổi nhóm trực tiếp do người kiểm duyệt dẫn dắt. Một người kiểm duyệt được đào tạo sẽ bắt đầu và hướng dẫn mỗi buổi họp. Bạn sẽ thấy liên kết tham gia ngay khi trở thành thành viên.",
+    "riskFlagNotice": "Quyền truy cập vào vòng kết nối tạm thời bị giới hạn. Vui lòng truy cập <link>trang Nhận trợ giúp</link>.",
+    "couldNotLoadCircles": "Chúng tôi không thể tải các vòng kết nối vào lúc này. Có thể do kết nối của bạn hoặc hệ thống của chúng tôi đang gặp trục trặc.",
+    "tryAgain": "Thử lại",
+    "allSessionsFull": "Tất cả buổi đã đầy",
+    "allCirclesFullNotice": "Tất cả vòng kết nối cho chủ đề này hiện đã đầy. Tham gia danh sách chờ để được thông báo khi có chỗ trống hoặc khi có vòng kết nối mới được tạo.",
+    "anotherCircle": "một vòng kết nối khác",
+    "premiumGate": {
+      "title": "Vòng kết nối đồng hành là tính năng Premium",
+      "description": "Kết nối với những người khác trên hành trình tương tự trong các buổi nhóm an toàn, có kiểm duyệt.",
+      "features": [
+        "11 nhóm hỗ trợ theo chủ đề",
+        "Buổi trực tiếp hàng tuần",
+        "Kiểm duyệt chuyên nghiệp",
+        "Chương trình có cấu trúc"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Không thể tải vòng kết nối",
+      "couldNotLoadDesc": "Kéo để làm mới hoặc thử lại sau.",
+      "errorTitle": "Lỗi",
+      "somethingWentWrong": "Đã xảy ra sự cố.",
+      "onWaitlistTitle": "Bạn đang trong danh sách chờ",
+      "onWaitlistDesc": "Chúng tôi sẽ thông báo cho bạn khi có chỗ trống hoặc buổi khác được lên lịch.",
+      "alreadyInCircleTitle": "Đã ở trong một vòng kết nối",
+      "alreadyInCircleDesc": "Bạn là thành viên của {{circle}}. Hãy rời khỏi đó trước khi tham gia vòng kết nối khác.",
+      "oneCircleAtATime": "Bạn chỉ có thể hoạt động trong một vòng kết nối tại một thời điểm. Hãy rời vòng kết nối hiện tại trước.",
+      "alreadyMemberTitle": "Đã là thành viên",
+      "alreadyMemberDesc": "Bạn đã là thành viên đang hoạt động của vòng kết nối này.",
+      "joinedCircleTitle": "Đã tham gia vòng kết nối",
+      "joinedCircleDesc": "Chào mừng bạn đến với vòng kết nối! Hãy xem lịch cho các buổi sắp tới.",
+      "leftCircleTitle": "Đã rời vòng kết nối",
+      "leftCircleDesc": "Bạn đã rời khỏi vòng kết nối.",
+      "welcomeToCircleTitle": "Chào mừng bạn đến với vòng kết nối!",
+      "welcomeToCircleDesc": "Giờ đây bạn là thành viên đang hoạt động. Hãy xem lịch cho các buổi sắp tới.",
+      "inviteDeclinedTitle": "Đã từ chối lời mời",
+      "inviteDeclinedDesc": "Bạn đã được xóa khỏi danh sách chờ.",
+      "reportSubmittedTitle": "Đã gửi báo cáo",
+      "reportSubmittedDesc": "Cảm ơn bạn đã giúp giữ an toàn cho cộng đồng của chúng ta."
+    }
+  },
+  "communityRulesCard": {
+    "title": "Quy tắc cộng đồng",
+    "rules": [
+      "Không hướng dẫn tự gây hại hay mô tả chi tiết, gây sốc.",
+      "Không chẩn đoán hay tư vấn y khoa.",
+      "Hãy tôn trọng: không quấy rối, đe dọa, thù ghét hay ép buộc.",
+      "Không chào mời, spam hay lôi kéo ra ngoài nền tảng.",
+      "Tuân theo chương trình và thời gian của buổi họp.",
+      "Tôn trọng quyền riêng tư. Không chia sẻ thông tin cá nhân."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Chương trình buổi họp: {{title}}",
+    "objective": "Mục tiêu",
+    "sessionSteps": "Các bước trong buổi họp",
+    "guidedExercise": "Bài tập có hướng dẫn"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "Đã có một chỗ trống!",
+    "spotAvailableFor": "{{circleTitle}} có một chỗ trống dành cho bạn.",
+    "defaultCircleName": "Một vòng kết nối",
+    "acceptJoin": "Chấp nhận & Tham gia",
+    "decline": "Từ chối",
+    "expired": "Đã hết hạn",
+    "remainingHoursMinutes": "còn {{hours}} giờ {{minutes}} phút",
+    "remainingMinutes": "còn {{minutes}} phút"
+  },
+  "myCirclesSection": {
+    "heading": "Vòng kết nối của tôi",
+    "activeMember": "Thành viên đang hoạt động",
+    "scheduleTBC": "Lịch sẽ được thông báo sau",
+    "dayPlural": "{{day}}",
+    "joinSession": "Tham gia buổi họp",
+    "noLinkYet": "Chưa có liên kết",
+    "leave": "Rời khỏi"
   }
 }

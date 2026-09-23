@@ -74,102 +74,318 @@
   },
   "actions": {
     "spiralling": {
-      "coldWater": { "label": "Spat koud water in je gezicht", "body": "Schrikt het zenuwstelsel uit de loop. 10 seconden is genoeg." },
-      "stepOutside": { "label": "Ga even naar buiten", "body": "Andere lucht, ander licht. Zelfs een deuropening telt." },
-      "coldReset": { "label": "Probeer een reset van 30 seconden met kou", "body": "Een begeleide reset voor als ademhalen alleen niet genoeg is." },
-      "callSomeone": { "label": "Bel of app iemand", "body": "Het hoeft niet hierover te gaan. Een stem horen kan al aarden." },
-      "tryGrounding": { "label": "Probeer in plaats daarvan te aarden", "body": "5-4-3-2-1 door je zintuigen, één voor één." },
-      "talkToThera": { "label": "Praat met Thera", "body": "Zeg hardop of typ wat er ronddraait. Het benoemen vertraagt het." }
+      "coldWater": {
+        "label": "Spat koud water in je gezicht",
+        "body": "Schrikt het zenuwstelsel uit de loop. 10 seconden is genoeg."
+      },
+      "stepOutside": {
+        "label": "Ga even naar buiten",
+        "body": "Andere lucht, ander licht. Zelfs een deuropening telt."
+      },
+      "coldReset": {
+        "label": "Probeer een reset van 30 seconden met kou",
+        "body": "Een begeleide reset voor als ademhalen alleen niet genoeg is."
+      },
+      "callSomeone": {
+        "label": "Bel of app iemand",
+        "body": "Het hoeft niet hierover te gaan. Een stem horen kan al aarden."
+      },
+      "tryGrounding": {
+        "label": "Probeer in plaats daarvan te aarden",
+        "body": "5-4-3-2-1 door je zintuigen, één voor één."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Zeg hardop of typ wat er ronddraait. Het benoemen vertraagt het."
+      }
     },
     "overwhelmed": {
-      "stepOutside": { "label": "Ga even naar buiten", "body": "Verlaat de ruimte waar de lijst is, al is het maar even." },
-      "drinkWater": { "label": "Drink een volledig glas water", "body": "Klein, haalbaar, gedaan. Dat telt nu als een overwinning." },
-      "stretch": { "label": "Strek je armen boven je hoofd", "body": "20 seconden. Schouders naar beneden, adem uit terwijl je zakt." },
-      "tryGrounding": { "label": "Probeer in plaats daarvan te aarden", "body": "Kom terug in je lichaam voordat je terugkeert naar de lijst." },
-      "writeLine": { "label": "Schrijf slechts één regel", "body": "Niet het plan. Alleen wat nu het luidst is." },
-      "talkToThera": { "label": "Praat met Thera", "body": "Laat iemand anders helpen de stapel te sorteren." }
+      "stepOutside": {
+        "label": "Ga even naar buiten",
+        "body": "Verlaat de ruimte waar de lijst is, al is het maar even."
+      },
+      "drinkWater": {
+        "label": "Drink een volledig glas water",
+        "body": "Klein, haalbaar, gedaan. Dat telt nu als een overwinning."
+      },
+      "stretch": {
+        "label": "Strek je armen boven je hoofd",
+        "body": "20 seconden. Schouders naar beneden, adem uit terwijl je zakt."
+      },
+      "tryGrounding": {
+        "label": "Probeer in plaats daarvan te aarden",
+        "body": "Kom terug in je lichaam voordat je terugkeert naar de lijst."
+      },
+      "writeLine": {
+        "label": "Schrijf slechts één regel",
+        "body": "Niet het plan. Alleen wat nu het luidst is."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Laat iemand anders helpen de stapel te sorteren."
+      }
     },
     "ground": {
-      "holdCold": { "label": "Houd iets kouds vast", "body": "IJs, een koud drankje, koud water op je polsen." },
-      "pressFeet": { "label": "Druk je voeten in de vloer", "body": "Merk het echte contact op. Duw een paar seconden naar beneden." },
-      "nameSounds": { "label": "Benoem drie geluiden die je hoort", "body": "Dichtbij, ver weg, weer dichtbij. Je hoeft ze niet te identificeren." },
-      "coldWaterTool": { "label": "Koud water", "body": "Een scheut in je gezicht reset sneller dan de meeste middelen." },
-      "slowerBreathing": { "label": "Probeer een langzamer ademhalingspatroon", "body": "Langere uitademing dan inademing, een paar rondes." },
-      "talkToThera": { "label": "Praat met Thera", "body": "Zeg hardop waar je bent en wat er om je heen is." }
+      "holdCold": {
+        "label": "Houd iets kouds vast",
+        "body": "IJs, een koud drankje, koud water op je polsen."
+      },
+      "pressFeet": {
+        "label": "Druk je voeten in de vloer",
+        "body": "Merk het echte contact op. Duw een paar seconden naar beneden."
+      },
+      "nameSounds": {
+        "label": "Benoem drie geluiden die je hoort",
+        "body": "Dichtbij, ver weg, weer dichtbij. Je hoeft ze niet te identificeren."
+      },
+      "coldWaterTool": {
+        "label": "Koud water",
+        "body": "Een scheut in je gezicht reset sneller dan de meeste middelen."
+      },
+      "slowerBreathing": {
+        "label": "Probeer een langzamer ademhalingspatroon",
+        "body": "Langere uitademing dan inademing, een paar rondes."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Zeg hardop waar je bent en wat er om je heen is."
+      }
     },
     "faraway": {
-      "holdTexture": { "label": "Houd iets vast met textuur", "body": "Een stof, een muur, je eigen handen. Merk het detail op." },
-      "sayNameDate": { "label": "Zeg je naam en de datum van vandaag hardop", "body": "Kleine feiten trekken je terug in de kamer." },
-      "splashWater": { "label": "Spat koud water in je gezicht", "body": "Een scherp, fysiek anker terug naar je lichaam." },
-      "slowBodyScan": { "label": "Langzame bodyscan", "body": "Beweeg je aandacht door je lichaam, stukje voor stukje." },
-      "stepOutside": { "label": "Ga even naar buiten", "body": "Frisse lucht en een andere omgeving kunnen je terugtrekken." },
-      "talkToThera": { "label": "Praat met Thera", "body": "Beschrijf hoe het nu voelt om ver weg te zijn." }
+      "holdTexture": {
+        "label": "Houd iets vast met textuur",
+        "body": "Een stof, een muur, je eigen handen. Merk het detail op."
+      },
+      "sayNameDate": {
+        "label": "Zeg je naam en de datum van vandaag hardop",
+        "body": "Kleine feiten trekken je terug in de kamer."
+      },
+      "splashWater": {
+        "label": "Spat koud water in je gezicht",
+        "body": "Een scherp, fysiek anker terug naar je lichaam."
+      },
+      "slowBodyScan": {
+        "label": "Langzame bodyscan",
+        "body": "Beweeg je aandacht door je lichaam, stukje voor stukje."
+      },
+      "stepOutside": {
+        "label": "Ga even naar buiten",
+        "body": "Frisse lucht en een andere omgeving kunnen je terugtrekken."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Beschrijf hoe het nu voelt om ver weg te zijn."
+      }
     },
     "anger": {
-      "shakeHands": { "label": "Schud je handen stevig uit", "body": "15 seconden. Laat de spanning via je handen ontsnappen." },
-      "stepOutside": { "label": "Ga naar buiten of een andere kamer", "body": "Afstand van de trigger, al is het maar een minuut, helpt." },
-      "moveBody": { "label": "Beweeg het door je lichaam", "body": "90 seconden vuisten, adem, beweging." },
-      "drinkWater": { "label": "Drink wat koud water", "body": "Een kleine fysieke reset terwijl de hitte zakt." },
-      "writeCantSay": { "label": "Schrijf op wat je niet kunt zeggen", "body": "Privé. Niemand ziet het. Laat het los op de pagina." },
-      "talkToThera": { "label": "Praat met Thera", "body": "Zeg wat de grens overschreed, zonder publiek." }
+      "shakeHands": {
+        "label": "Schud je handen stevig uit",
+        "body": "15 seconden. Laat de spanning via je handen ontsnappen."
+      },
+      "stepOutside": {
+        "label": "Ga naar buiten of een andere kamer",
+        "body": "Afstand van de trigger, al is het maar een minuut, helpt."
+      },
+      "moveBody": {
+        "label": "Beweeg het door je lichaam",
+        "body": "90 seconden vuisten, adem, beweging."
+      },
+      "drinkWater": {
+        "label": "Drink wat koud water",
+        "body": "Een kleine fysieke reset terwijl de hitte zakt."
+      },
+      "writeCantSay": {
+        "label": "Schrijf op wat je niet kunt zeggen",
+        "body": "Privé. Niemand ziet het. Laat het los op de pagina."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Zeg wat de grens overschreed, zonder publiek."
+      }
     },
     "grief": {
-      "sitWithPhoto": { "label": "Zit bij een foto of voorwerp van diegene", "body": "Geen taak eraan verbonden. Wees er gewoon even bij." },
-      "stepOutside": { "label": "Ga even naar buiten", "body": "Lucht op je gezicht terwijl de golf voorbijgaat." },
-      "breatheWave": { "label": "Adem door deze golf heen", "body": "90 seconden langzame, bewuste ademhaling." },
-      "writeToThem": { "label": "Schrijf iets aan hem/haar", "body": "Een onverstuurde brief. Blijft privé voor jou." },
-      "callSomeone": { "label": "Bel iemand die diegene kende", "body": "Je hoeft de golf niet uit te leggen. Misschien voelt die persoon het ook." },
-      "talkToThera": { "label": "Praat met Thera", "body": "Laat iemand deze golf met je meedragen." }
+      "sitWithPhoto": {
+        "label": "Zit bij een foto of voorwerp van diegene",
+        "body": "Geen taak eraan verbonden. Wees er gewoon even bij."
+      },
+      "stepOutside": {
+        "label": "Ga even naar buiten",
+        "body": "Lucht op je gezicht terwijl de golf voorbijgaat."
+      },
+      "breatheWave": {
+        "label": "Adem door deze golf heen",
+        "body": "90 seconden langzame, bewuste ademhaling."
+      },
+      "writeToThem": {
+        "label": "Schrijf iets aan hem/haar",
+        "body": "Een onverstuurde brief. Blijft privé voor jou."
+      },
+      "callSomeone": {
+        "label": "Bel iemand die diegene kende",
+        "body": "Je hoeft de golf niet uit te leggen. Misschien voelt die persoon het ook."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Laat iemand deze golf met je meedragen."
+      }
     },
     "cant_sleep": {
-      "letThoughtsOut": { "label": "Laat de gedachten op papier los", "body": "Wat er ook nog wakker is in je hoofd. Het kan wachten tot de ochtend." },
-      "scanBody": { "label": "Lig stil en scan je lichaam", "body": "Van top tot teen, langzaam. Geen doel, alleen opmerken." },
-      "getUp": { "label": "Sta vijf minuten op", "body": "Gedimd licht, geen scherm. Kom dan terug naar bed." },
-      "breathe478": { "label": "Adem zes rondes 4-7-8", "body": "Het ritme dat rust signaleert." },
-      "talkToThera": { "label": "Praat met Thera", "body": "Zeg wat je wakker houdt. Niemand anders is wakker om het te horen." }
+      "letThoughtsOut": {
+        "label": "Laat de gedachten op papier los",
+        "body": "Wat er ook nog wakker is in je hoofd. Het kan wachten tot de ochtend."
+      },
+      "scanBody": {
+        "label": "Lig stil en scan je lichaam",
+        "body": "Van top tot teen, langzaam. Geen doel, alleen opmerken."
+      },
+      "getUp": {
+        "label": "Sta vijf minuten op",
+        "body": "Gedimd licht, geen scherm. Kom dan terug naar bed."
+      },
+      "breathe478": {
+        "label": "Adem zes rondes 4-7-8",
+        "body": "Het ritme dat rust signaleert."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Zeg wat je wakker houdt. Niemand anders is wakker om het te horen."
+      }
     },
     "numb": {
-      "holdColdTextured": { "label": "Houd iets kouds of met textuur vast", "body": "Gewaarwording vóór gevoel. Geen druk om meer te voelen." },
-      "nameSound": { "label": "Benoem één ding dat je hoort", "body": "Laat dat genoeg zijn." },
-      "moveSlowly": { "label": "Beweeg je lichaam een minuut langzaam", "body": "Rek je uit, loop door de kamer. Zacht, niet energiek." },
-      "writeLine": { "label": "Schrijf één regel over de gevoelloosheid", "body": "Zelfs \"ik voel niets\" telt." },
-      "talkToThera": { "label": "Praat met Thera", "body": "Beschrijf de leegte zonder het te hoeven oplossen." }
+      "holdColdTextured": {
+        "label": "Houd iets kouds of met textuur vast",
+        "body": "Gewaarwording vóór gevoel. Geen druk om meer te voelen."
+      },
+      "nameSound": {
+        "label": "Benoem één ding dat je hoort",
+        "body": "Laat dat genoeg zijn."
+      },
+      "moveSlowly": {
+        "label": "Beweeg je lichaam een minuut langzaam",
+        "body": "Rek je uit, loop door de kamer. Zacht, niet energiek."
+      },
+      "writeLine": {
+        "label": "Schrijf één regel over de gevoelloosheid",
+        "body": "Zelfs \"ik voel niets\" telt."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Beschrijf de leegte zonder het te hoeven oplossen."
+      }
     },
     "anxious": {
-      "askNowOrLater": { "label": "Vraag: nu, of zou het kunnen gebeuren?", "body": "De vraag die de loop onderbreekt." },
-      "fourBreaths": { "label": "Vier langzame ademhalingen, langer uit dan in", "body": "Signaleert veiligheid aan het lichaam." },
-      "writeWorry": { "label": "Schrijf de zorg op in één zin", "body": "Op papier stopt het met groeien." },
-      "stepOutside": { "label": "Ga naar buiten of open een raam", "body": "Koelere lucht verandert de staat sneller dan denken." },
-      "tryGrounding": { "label": "Probeer in plaats daarvan te aarden", "body": "Kom in je zintuigen voordat de gedachten komen." },
-      "talkToThera": { "label": "Praat met Thera", "body": "Benoem hardop wat het aandrijft." }
+      "askNowOrLater": {
+        "label": "Vraag: nu, of zou het kunnen gebeuren?",
+        "body": "De vraag die de loop onderbreekt."
+      },
+      "fourBreaths": {
+        "label": "Vier langzame ademhalingen, langer uit dan in",
+        "body": "Signaleert veiligheid aan het lichaam."
+      },
+      "writeWorry": {
+        "label": "Schrijf de zorg op in één zin",
+        "body": "Op papier stopt het met groeien."
+      },
+      "stepOutside": {
+        "label": "Ga naar buiten of open een raam",
+        "body": "Koelere lucht verandert de staat sneller dan denken."
+      },
+      "tryGrounding": {
+        "label": "Probeer in plaats daarvan te aarden",
+        "body": "Kom in je zintuigen voordat de gedachten komen."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Benoem hardop wat het aandrijft."
+      }
     },
     "overthinking": {
-      "circuitBreak": { "label": "Onderbreek de kringloop — 60 seconden", "body": "Sta op, schud het uit, kijk naar de andere kant van de kamer." },
-      "writeLoop": { "label": "Schrijf de terugkerende gedachte op", "body": "Externaliseer voordat je het probeert te onderbreken." },
-      "setTimeSlot": { "label": "Geef de gedachte een tijdslot", "body": "\"Ik denk hier om 18.00 uur over na.\" Laat het daar dan liggen." },
-      "doTask": { "label": "Doe één kleine fysieke taak", "body": "Afwas, opruimen, een korte wandeling. Het lichaam breekt de lus." },
-      "talkToThera": { "label": "Praat met Thera", "body": "Kijk wat er onder de lus zit." }
+      "circuitBreak": {
+        "label": "Onderbreek de kringloop — 60 seconden",
+        "body": "Sta op, schud het uit, kijk naar de andere kant van de kamer."
+      },
+      "writeLoop": {
+        "label": "Schrijf de terugkerende gedachte op",
+        "body": "Externaliseer voordat je het probeert te onderbreken."
+      },
+      "setTimeSlot": {
+        "label": "Geef de gedachte een tijdslot",
+        "body": "\"Ik denk hier om 18.00 uur over na.\" Laat het daar dan liggen."
+      },
+      "doTask": {
+        "label": "Doe één kleine fysieke taak",
+        "body": "Afwas, opruimen, een korte wandeling. Het lichaam breekt de lus."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Kijk wat er onder de lus zit."
+      }
     },
     "low": {
-      "oneActOfCare": { "label": "Eén kleine daad van zorg", "body": "Water, warmte, een korte wandeling. Slechts één." },
-      "nameWeight": { "label": "Benoem het gewicht van vandaag in één woord", "body": "Je hoeft het niet uit te leggen." },
-      "messagePerson": { "label": "App één persoon, twee regels", "body": "Je hoeft niet te zeggen dat je je somber voelt. Contact is het punt." },
-      "writeWhatHelps": { "label": "Schrijf op wat nu zou helpen", "body": "Zelfs als het \"ik weet het niet\" is." },
-      "talkToThera": { "label": "Praat met Thera", "body": "Een plek om de zwaarte neer te leggen." }
+      "oneActOfCare": {
+        "label": "Eén kleine daad van zorg",
+        "body": "Water, warmte, een korte wandeling. Slechts één."
+      },
+      "nameWeight": {
+        "label": "Benoem het gewicht van vandaag in één woord",
+        "body": "Je hoeft het niet uit te leggen."
+      },
+      "messagePerson": {
+        "label": "App één persoon, twee regels",
+        "body": "Je hoeft niet te zeggen dat je je somber voelt. Contact is het punt."
+      },
+      "writeWhatHelps": {
+        "label": "Schrijf op wat nu zou helpen",
+        "body": "Zelfs als het \"ik weet het niet\" is."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Een plek om de zwaarte neer te leggen."
+      }
     },
     "lonely": {
-      "writeLetter": { "label": "Schrijf de onverstuurde brief", "body": "Aan wie je ook echt mist." },
-      "sendMessage": { "label": "Stuur één bericht, zonder agenda", "body": "Iemand met wie je al een tijd niet hebt gesproken." },
-      "beAroundPeople": { "label": "Wees bij mensen zonder te praten", "body": "Een café, een bankje, een winkel. Nabijheid telt." },
-      "sitInCircle": { "label": "Zit in een Kring", "body": "Andere mensen, een vergelijkbare week." },
-      "talkToThera": { "label": "Praat met Thera", "body": "Geen vervanging voor echte verbinding. Gewoon nu even aanwezig zijn." }
+      "writeLetter": {
+        "label": "Schrijf de onverstuurde brief",
+        "body": "Aan wie je ook echt mist."
+      },
+      "sendMessage": {
+        "label": "Stuur één bericht, zonder agenda",
+        "body": "Iemand met wie je al een tijd niet hebt gesproken."
+      },
+      "beAroundPeople": {
+        "label": "Wees bij mensen zonder te praten",
+        "body": "Een café, een bankje, een winkel. Nabijheid telt."
+      },
+      "sitInCircle": {
+        "label": "Zit in een Kring",
+        "body": "Andere mensen, een vergelijkbare week."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Geen vervanging voor echte verbinding. Gewoon nu even aanwezig zijn."
+      }
     },
     "panicky": {
-      "coldWater": { "label": "Koud water op je gezicht of polsen", "body": "Activeert de duikreflex. De snelste lichaamsreset die er is." },
-      "pressFeet": { "label": "Druk je voeten stevig in de vloer", "body": "Voel de grond. Je bent nu fysiek veilig." },
-      "breatheOut": { "label": "Adem langer uit dan je inademt", "body": "In voor 4. Uit voor 8. Tot de golf voorbij is." },
-      "tryGrounding": { "label": "Probeer in plaats daarvan te aarden", "body": "Zintuigen, één voor één." },
-      "talkToThera": { "label": "Praat met Thera", "body": "Blijf bij iemand terwijl het overgaat." }
+      "coldWater": {
+        "label": "Koud water op je gezicht of polsen",
+        "body": "Activeert de duikreflex. De snelste lichaamsreset die er is."
+      },
+      "pressFeet": {
+        "label": "Druk je voeten stevig in de vloer",
+        "body": "Voel de grond. Je bent nu fysiek veilig."
+      },
+      "breatheOut": {
+        "label": "Adem langer uit dan je inademt",
+        "body": "In voor 4. Uit voor 8. Tot de golf voorbij is."
+      },
+      "tryGrounding": {
+        "label": "Probeer in plaats daarvan te aarden",
+        "body": "Zintuigen, één voor één."
+      },
+      "talkToThera": {
+        "label": "Praat met Thera",
+        "body": "Blijf bij iemand terwijl het overgaat."
+      }
     }
   },
   "anxious": {

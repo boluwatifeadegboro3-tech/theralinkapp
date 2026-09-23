@@ -40,5 +40,8 @@
     "cancelSessionDescription": "Weet je zeker dat je deze videosessie wilt annuleren? Deze actie kan niet ongedaan worden gemaakt.",
     "keepSession": "Sessie behouden",
     "cancelSession": "Sessie annuleren"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Thera-assistent"
   }
 }

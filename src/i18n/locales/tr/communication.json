@@ -40,5 +40,8 @@
     "cancelSessionDescription": "Bu video oturumunu iptal etmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
     "keepSession": "Oturumu koru",
     "cancelSession": "Oturumu iptal et"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Thera asistanı"
   }
 }

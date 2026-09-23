@@ -3,6 +3,37 @@
     "title": "Dasbor Moderasi",
     "backToDashboard": "Dasbor"
   },
+  "moderatorPage": {
+    "heading": "Konsol Moderator",
+    "description": "Kelola lingkaran, tinjau tanda risiko, dan jaga keamanan komunitas.",
+    "flagsFull": "Tanda Risiko",
+    "flagsShort": "Tanda",
+    "circles": "Lingkaran",
+    "strikes": "Pelanggaran",
+    "logs": "Log",
+    "couldNotLoad": "Gagal memuat {{what}}",
+    "tryAgain": "Silakan coba lagi.",
+    "flagResolved": "Tanda diselesaikan",
+    "flagResolvedDescription": "Tanda risiko telah ditandai sebagai selesai.",
+    "genericError": "Kesalahan",
+    "failedToResolveFlag": "Gagal menyelesaikan tanda.",
+    "strikeAdded": "Pelanggaran ditambahkan",
+    "strikeCount": "Pengguna kini memiliki {{count}} pelanggaran.",
+    "failedToAddStrike": "Gagal menambahkan pelanggaran.",
+    "alreadyObserving": "Sudah mengamati",
+    "alreadyObservingDescription": "Anda sudah menjadi pengamat di lingkaran ini.",
+    "joinedAsObserver": "Bergabung sebagai pengamat",
+    "joinedAsObserverDescription": "Anda kini dapat mengakses tautan pertemuan lingkaran ini.",
+    "failedToJoinObserver": "Gagal bergabung sebagai pengamat.",
+    "leftCircle": "Keluar dari lingkaran",
+    "leftCircleDescription": "Anda tidak lagi mengamati lingkaran ini.",
+    "failedToLeaveCircle": "Gagal keluar dari lingkaran.",
+    "noMeetingLink": "Tidak ada tautan pertemuan",
+    "noMeetingLinkDescription": "Tautan pertemuan tidak tersedia untuk lingkaran ini.",
+    "riskFlagsLoadLabel": "tanda risiko",
+    "moderationLogsLoadLabel": "log moderasi",
+    "circlesLoadLabel": "lingkaran"
+  },
   "tabs": {
     "flags": "Bendera Risiko",
     "circles": "Lingkaran Saya",
@@ -61,5 +92,49 @@
     "inappropriateContent": "Konten Tidak Pantas",
     "privacyViolation": "Pelanggaran Privasi",
     "other": "Lain-lain"
+  },
+  "moderatorHeader": {
+    "brand": "Theralink",
+    "roleFull": "Moderator",
+    "roleShort": "Mod",
+    "dashboard": "Dasbor"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Tanda Risiko Aktif",
+    "activeCircles": "Lingkaran Aktif",
+    "recentLogs": "Log Terbaru",
+    "usersWithStrikes": "Pengguna dengan Pelanggaran"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Belum ada log moderasi."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Tidak ada lingkaran yang tersedia."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Tidak ada tanda risiko aktif. Kerja bagus!"
+  },
+  "observableCircleCard": {
+    "observing": "Mengamati",
+    "members": "{{count}}/10",
+    "joinMeeting": "Gabung Pertemuan",
+    "leaving": "Keluar...",
+    "leave": "Keluar",
+    "joining": "Bergabung...",
+    "observe": "Amati"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Pengguna",
+    "strikeCount_one": "{{count}} pelanggaran",
+    "strikeCount_other": "{{count}} pelanggaran",
+    "addStrike": "Tambah Pelanggaran",
+    "confirmTitle": "Tambah Pelanggaran",
+    "confirmDescription": "Apakah Anda yakin ingin menambahkan pelanggaran kepada {{name}}? Saat ini mereka memiliki {{count}} pelanggaran.",
+    "defaultUserLower": "pengguna ini",
+    "cancel": "Batal",
+    "adding": "Menambahkan..."
+  },
+  "strikesTab": {
+    "noStrikes": "Tidak ada pengguna dengan pelanggaran."
   }
 }

@@ -57,6 +57,51 @@
     "overthinking": "Berpikir Berlebihan",
     "general": "Dukungan Umum"
   },
+  "circlesPage": {
+    "title": "Lingkaran Sebaya",
+    "subtitle": "Sesi dukungan kelompok yang dimoderasi. Tanpa pesan pribadi. Batasan yang aman.",
+    "pagePurpose": "Jelajahi pengalaman yang serupa dengan Anda dalam kelompok sebaya kecil yang dimoderasi.",
+    "explainer": "Lingkaran adalah sesi kelompok langsung yang dipandu moderator. Moderator terlatih memulai dan memandu setiap pertemuan. Anda akan melihat tautan bergabung setelah menjadi anggota.",
+    "riskFlagNotice": "Akses ke lingkaran sementara dibatasi. Silakan kunjungi <link>halaman Dapatkan Bantuan</link>.",
+    "couldNotLoadCircles": "Kami tidak dapat memuat lingkaran saat ini. Koneksi Anda atau sistem kami mungkin bermasalah.",
+    "tryAgain": "Coba lagi",
+    "allSessionsFull": "Semua sesi penuh",
+    "allCirclesFullNotice": "Semua lingkaran untuk topik ini sedang penuh. Bergabunglah dengan daftar tunggu untuk diberi tahu saat ada tempat kosong atau lingkaran baru dibuat.",
+    "anotherCircle": "lingkaran lain",
+    "premiumGate": {
+      "title": "Lingkaran Sebaya adalah Fitur Premium",
+      "description": "Terhubung dengan orang lain yang menjalani perjalanan serupa dalam sesi kelompok yang dimoderasi dan aman.",
+      "features": [
+        "11 kelompok dukungan berbasis topik",
+        "Sesi langsung mingguan",
+        "Moderasi profesional",
+        "Agenda terstruktur"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Lingkaran gagal dimuat",
+      "couldNotLoadDesc": "Tarik untuk menyegarkan atau coba lagi nanti.",
+      "errorTitle": "Kesalahan",
+      "somethingWentWrong": "Terjadi kesalahan.",
+      "onWaitlistTitle": "Anda berada di daftar tunggu",
+      "onWaitlistDesc": "Kami akan memberi tahu Anda saat ada tempat kosong atau sesi lain dijadwalkan.",
+      "alreadyInCircleTitle": "Sudah berada dalam lingkaran",
+      "alreadyInCircleDesc": "Anda adalah anggota {{circle}}. Keluar terlebih dahulu untuk bergabung dengan lingkaran lain.",
+      "oneCircleAtATime": "Anda hanya dapat aktif dalam satu lingkaran pada satu waktu. Keluar dari lingkaran Anda saat ini terlebih dahulu.",
+      "alreadyMemberTitle": "Sudah menjadi anggota",
+      "alreadyMemberDesc": "Anda sudah menjadi anggota aktif lingkaran ini.",
+      "joinedCircleTitle": "Bergabung dengan lingkaran",
+      "joinedCircleDesc": "Selamat datang di lingkaran! Periksa jadwal untuk sesi mendatang.",
+      "leftCircleTitle": "Keluar dari lingkaran",
+      "leftCircleDesc": "Anda telah keluar dari lingkaran.",
+      "welcomeToCircleTitle": "Selamat datang di lingkaran!",
+      "welcomeToCircleDesc": "Anda kini menjadi anggota aktif. Periksa jadwal untuk sesi mendatang.",
+      "inviteDeclinedTitle": "Undangan ditolak",
+      "inviteDeclinedDesc": "Anda telah dikeluarkan dari daftar tunggu.",
+      "reportSubmittedTitle": "Laporan terkirim",
+      "reportSubmittedDesc": "Terima kasih telah membantu menjaga keamanan komunitas kami."
+    }
+  },
   "days": {
     "sunday": "Minggu",
     "monday": "Senin",
@@ -65,5 +110,41 @@
     "thursday": "Kamis",
     "friday": "Jumat",
     "saturday": "Sabtu"
+  },
+  "communityRulesCard": {
+    "title": "Aturan Komunitas",
+    "rules": [
+      "Tidak ada instruksi menyakiti diri sendiri atau deskripsi grafis.",
+      "Tidak ada diagnosis atau nasihat medis.",
+      "Bersikaplah hormat: tanpa pelecehan, ancaman, kebencian, atau paksaan.",
+      "Tidak ada solisitasi, spam, atau perekrutan di luar platform.",
+      "Ikuti agenda sesi dan batas waktu.",
+      "Hormati privasi. jangan bagikan detail pribadi."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Agenda Sesi: {{title}}",
+    "objective": "Tujuan",
+    "sessionSteps": "Langkah-Langkah Sesi",
+    "guidedExercise": "Latihan Terpandu"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "Sebuah tempat telah tersedia!",
+    "spotAvailableFor": "{{circleTitle}} memiliki tempat kosong untuk Anda.",
+    "defaultCircleName": "Sebuah lingkaran",
+    "acceptJoin": "Terima & Gabung",
+    "decline": "Tolak",
+    "expired": "Kedaluwarsa",
+    "remainingHoursMinutes": "{{hours}}j {{minutes}}m tersisa",
+    "remainingMinutes": "{{minutes}}m tersisa"
+  },
+  "myCirclesSection": {
+    "heading": "Lingkaran Saya",
+    "activeMember": "Anggota Aktif",
+    "scheduleTBC": "Jadwal Belum Ditentukan",
+    "dayPlural": "{{day}}",
+    "joinSession": "Gabung Sesi",
+    "noLinkYet": "Belum ada tautan",
+    "leave": "Keluar"
   }
 }

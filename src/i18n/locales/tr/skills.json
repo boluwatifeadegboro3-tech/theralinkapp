@@ -78,5 +78,15 @@
     "title": "Bugünün Önerilen Becerisi",
     "basedOn": "Son girişlerinize göre",
     "tryThis": "Bunu Dene"
+  },
+  "skillsPanel": {
+    "description": "Birden fazla kez uyguladığın beceriler. Her biri, ona döndükçe kolaylaşır ve pratiğin geçmişine kaydedilir.",
+    "categories": {
+      "all": "Tümü",
+      "cognitive": "Düşünme",
+      "social": "İnsanlar"
+    },
+    "noMatch": "Buna uyan bir beceri yok.",
+    "clearSearch": "Aramayı temizle"
   }
 }

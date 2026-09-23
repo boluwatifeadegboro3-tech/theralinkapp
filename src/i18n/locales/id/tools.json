@@ -404,5 +404,453 @@
     "back": "Back",
     "next": "Next",
     "delete": "Delete"
+  },
+  "burnoutDiagnostic": {
+    "title": "Diagnostik Kelelahan",
+    "description": "Penilaian 2-3 menit untuk memahami risiko kelelahan Anda saat ini.",
+    "introListLabel": "Penilaian ini mengevaluasi tiga dimensi kelelahan:",
+    "dimensions": {
+      "overload": {
+        "label": "Kelebihan beban",
+        "desc": "Terlalu banyak tuntutan, terlalu sedikit kapasitas"
+      },
+      "underRecovery": {
+        "label": "Kurang pemulihan",
+        "desc": "Istirahat dan pemulihan yang tidak cukup"
+      },
+      "meaningErosion": {
+        "label": "Terkikisnya makna",
+        "desc": "Terputus dari tujuan hidup"
+      }
+    },
+    "historyMeaningShort": "Makna",
+    "startAssessment": "Mulai Penilaian",
+    "historyTitle": "Riwayat Penilaian",
+    "noPreviousAssessments": "Belum ada penilaian sebelumnya.",
+    "resultsTitle": "Hasil Anda",
+    "overallRisk": "Risiko kelelahan secara keseluruhan",
+    "recommendedNextSteps": "Langkah Selanjutnya yang Disarankan",
+    "takeAgain": "Ulangi",
+    "questionProgress": "Pertanyaan {{current}} dari {{total}}",
+    "saving": "Menyimpan...",
+    "seeResults": "Lihat Hasil",
+    "saveFailed": "Gagal menyimpan penilaian",
+    "questions": {
+      "q1": {
+        "text": "Saya merasa memiliki terlalu banyak tanggung jawab saat ini."
+      },
+      "q2": {
+        "text": "Saya kesulitan menyelesaikan tugas yang dulunya terasa mudah dikelola."
+      },
+      "q3": {
+        "text": "Saya merasa kewalahan oleh daftar tugas saya."
+      },
+      "q4": {
+        "text": "Saya tidak punya cukup waktu untuk istirahat atau hobi."
+      },
+      "q5": {
+        "text": "Bahkan setelah tidur, saya masih merasa lelah."
+      },
+      "q6": {
+        "text": "Saya tidak ingat kapan terakhir kali saya benar-benar merasa rileks."
+      },
+      "q7": {
+        "text": "Pekerjaan saya terasa tidak bermakna atau sia-sia."
+      },
+      "q8": {
+        "text": "Saya merasa terputus dari alasan saya mulai melakukan apa yang saya lakukan."
+      },
+      "q9": {
+        "text": "Saya menjalani rutinitas tanpa merasa benar-benar terlibat."
+      }
+    },
+    "responseOptions": {
+      "notAtAll": "Sama sekali tidak",
+      "rarely": "Jarang",
+      "sometimes": "Kadang-kadang",
+      "often": "Sering",
+      "always": "Selalu"
+    },
+    "riskLevels": {
+      "low": "Risiko Rendah",
+      "moderate": "Risiko Sedang",
+      "high": "Risiko Tinggi",
+      "critical": "Kritis"
+    },
+    "recommendations": {
+      "overload": [
+        "Tinjau komitmen Anda dan identifikasi 1-2 hal yang bisa didelegasikan atau dihentikan",
+        "Tetapkan batasan tegas pada jam kerja minggu ini",
+        "Latih mengatakan \"belum sekarang\" pada permintaan baru"
+      ],
+      "underRecovery": [
+        "Jadwalkan 2 \"blok pemulihan\" minimal 30 menit minggu ini",
+        "Perbaiki kebersihan tidur: waktu tidur yang sama, tanpa layar 1 jam sebelumnya",
+        "Tambahkan satu aktivitas menyenangkan yang tidak harus produktif"
+      ],
+      "meaningErosion": [
+        "Hubungkan kembali dengan motivasi awal Anda. tuliskan jurnal tentang mengapa Anda memulai",
+        "Temukan satu cara kecil untuk menambahkan kreativitas atau otonomi dalam rutinitas Anda",
+        "Jadwalkan waktu bersama orang-orang yang membangkitkan energi Anda"
+      ],
+      "highScore": [
+        "Pertimbangkan untuk berbicara dengan profesional kesehatan mental",
+        "Ini adalah sinyal untuk membuat perubahan signifikan. jangan memaksakan diri sendirian"
+      ]
+    }
+  },
+  "tippSkillTool": {
+    "title": "Keterampilan TIPP. Regulasi DBT",
+    "description": "TIPP menargetkan fisiologi tubuh Anda untuk mengurangi emosi yang membebani secara cepat. Pilih sebuah teknik.",
+    "techniques": {
+      "temperature": {
+        "label": "Suhu",
+        "tagline": "Dinginkan sistem saraf Anda dengan cepat",
+        "steps": [
+          "Isi mangkuk dengan air dingin atau pegang kompres es.",
+          "Tarik napas dalam dan tahan (jika nyaman).",
+          "Rendam wajah Anda dalam air dingin selama 30 detik, ATAU tempelkan kompres es ke wajah/pergelangan tangan Anda.",
+          "Fokus pada sensasi fisiknya. dingin mengalahkan intensitas emosional.",
+          "Ulangi 2–3 kali sesuai kebutuhan."
+        ]
+      },
+      "intense-exercise": {
+        "label": "Olahraga Intens",
+        "tagline": "Bakar energi emosional",
+        "steps": [
+          "Pilih gerakan yang intens: jumping jack, lari di tempat, push-up, atau naik tangga dengan cepat.",
+          "Lakukan sekeras mungkin selama 20 menit. atau setidaknya 5 menit jika 20 menit tidak memungkinkan.",
+          "Fokus pada napas dan tubuh Anda, bukan pada emosinya.",
+          "Setelahnya: perlambat secara bertahap, regangkan tubuh, minum air.",
+          "Perhatikan bagaimana intensitas emosional Anda telah berubah."
+        ]
+      },
+      "paced-breathing": {
+        "label": "Pernapasan Berirama",
+        "tagline": "Aktifkan sistem penenang Anda",
+        "steps": [
+          "Duduk atau berbaring dalam posisi yang nyaman.",
+          "Tarik napas perlahan melalui hidung selama hitungan 4.",
+          "Tahan selama hitungan 1.",
+          "Hembuskan napas perlahan melalui mulut selama hitungan 6.",
+          "Hembusan napas harus lebih panjang daripada tarikan napas. ini mengaktifkan sistem parasimpatis Anda.",
+          "Ulangi selama setidaknya 2 menit."
+        ]
+      },
+      "progressive-muscle": {
+        "label": "Relaksasi Otot Progresif",
+        "tagline": "Lepaskan ketegangan yang tersimpan kelompok demi kelompok",
+        "steps": [
+          "Mulai dari kaki Anda. tegangkan sekencang mungkin selama 10 detik.",
+          "Lepaskan secara tiba-tiba dan rasakan relaksasinya. Bernapaslah.",
+          "Pindah ke betis, lalu paha, lalu perut.",
+          "Lanjutkan: tangan → lengan bawah → bahu → wajah.",
+          "Akhiri dengan menegangkan seluruh tubuh sekaligus, lalu lepaskan sepenuhnya.",
+          "Istirahatlah dalam relaksasi selama 1–2 menit."
+        ]
+      }
+    },
+    "preRateTitle": "Sebelum Anda mulai: Nilai distres Anda",
+    "helpsMeasure": "Ini membantu Anda mengukur apakah teknik {{label}} berhasil untuk Anda.",
+    "scaleNone": "0. Tidak ada",
+    "scaleUnbearable": "10. Tak tertahankan",
+    "begin": "Mulai {{label}}",
+    "pause": "Jeda",
+    "start": "Mulai",
+    "nextStep": "Langkah berikutnya",
+    "doneRate": "Selesai. nilai bagaimana perasaan Anda",
+    "postRateTitle": "Sesudah: Seberapa intens distres Anda sekarang?",
+    "saveFinish": "Simpan & selesai",
+    "saving": "Menyimpan…",
+    "sessionRecorded": "Sesi tercatat",
+    "distressDropped": "Distres Anda turun {{points}} poin. itu adalah regulasi yang nyata.",
+    "savedGeneric": "Tersimpan. Latihan yang konsisten membangun kapasitas regulasi seiring waktu.",
+    "useAnotherTechnique": "Gunakan teknik lain",
+    "toastSaved": "Sesi TIPP disimpan",
+    "toastSaveFailed": "Tidak dapat menyimpan. coba lagi"
+  },
+  "attachmentStylesGuide": {
+    "title": "Gaya Kelekatan",
+    "description": "Bagaimana Anda belajar untuk terhubung di masa awal kehidupan membentuk pola hubungan Anda saat ini. Kesadaran adalah langkah pertama menuju perubahan.",
+    "keyTakeawayLabel": "Poin penting",
+    "keyTakeaway": "Gaya kelekatan tidak bersifat tetap. Dengan kesadaran dan latihan. sering kali melalui terapi. Anda dapat mengembangkan kelekatan \"aman yang diperoleh\" seiring waktu. Kebanyakan orang menunjukkan campuran gaya tergantung konteksnya.",
+    "styles": {
+      "secure": {
+        "name": "Aman",
+        "core": "Nyaman dengan kedekatan maupun kemandirian",
+        "traits": [
+          "Mempercayai orang lain dan diri sendiri",
+          "Mengomunikasikan kebutuhan secara terbuka",
+          "Menangani konflik secara konstruktif",
+          "Bisa sendirian tanpa kecemasan"
+        ]
+      },
+      "anxious": {
+        "name": "Cemas",
+        "core": "Mendambakan kedekatan tetapi takut ditolak",
+        "traits": [
+          "Membutuhkan kepastian yang sering",
+          "Sangat peka terhadap suasana hati pasangan",
+          "Takut ditinggalkan",
+          "Bisa menjadi terlalu bergantung saat stres"
+        ]
+      },
+      "avoidant": {
+        "name": "Menghindar",
+        "core": "Menghargai kemandirian, tidak nyaman dengan kerentanan",
+        "traits": [
+          "Menarik diri saat hubungan semakin dekat",
+          "Kesulitan mengekspresikan emosi",
+          "Sangat menghargai kemandirian diri",
+          "Bisa terlihat jauh atau acuh tak acuh"
+        ]
+      },
+      "disorganised": {
+        "name": "Tidak Terorganisir",
+        "core": "Menginginkan kedekatan tetapi juga takut akannya. dinamika tarik-ulur",
+        "traits": [
+          "Tidak dapat diprediksi dalam hubungan",
+          "Kesulitan mempercayai orang lain",
+          "Bisa berpindah antara cemas dan menghindar",
+          "Sering terkait dengan trauma masa kecil"
+        ]
+      }
+    }
+  },
+  "stressResponseExplainer": {
+    "title": "Respons Stres",
+    "description": "Sistem saraf Anda memiliki empat respons otomatis terhadap ancaman yang dirasakan. Tidak ada yang \"salah\". semuanya adalah strategi bertahan hidup.",
+    "signsOf": "Tanda-tanda respons {{name}}:",
+    "keyTakeawayLabel": "Poin penting",
+    "keyTakeaway": "Respons-respons ini bersifat otomatis. tubuh Anda sedang berusaha melindungi Anda. Belajar mengenali respons mana yang menjadi kecenderungan default Anda membantu Anda memilih reaksi yang lebih disengaja.",
+    "tryTipp": "Coba Keterampilan TIPP untuk regulasi →",
+    "responses": {
+      "fight": {
+        "name": "Melawan",
+        "description": "Konfrontasi, marah, agresi, merasa perlu mengendalikan",
+        "signs": [
+          "Rahang atau kepalan tangan mengencang",
+          "Suara meninggi",
+          "Dorongan untuk berdebat",
+          "Merasa \"terpicu\""
+        ]
+      },
+      "flight": {
+        "name": "Lari",
+        "description": "Melarikan diri, menghindar, gelisah, dorongan untuk pergi",
+        "signs": [
+          "Kaki gelisah",
+          "Kesulitan duduk diam",
+          "Dorongan untuk melarikan diri",
+          "Menghindari situasi"
+        ]
+      },
+      "freeze": {
+        "name": "Membeku",
+        "description": "Mati rasa, tidak merasakan apa-apa, disosiasi, merasa terjebak",
+        "signs": [
+          "Merasa \"kosong\"",
+          "Tidak dapat bergerak atau berbicara",
+          "Melamun",
+          "Merasa terlepas"
+        ]
+      },
+      "fawn": {
+        "name": "Menyenangkan",
+        "description": "Menyenangkan orang lain, terlalu mengakomodasi, menekan kebutuhan sendiri",
+        "signs": [
+          "Setuju untuk menghindari konflik",
+          "Kesulitan mengatakan tidak",
+          "Mengutamakan perasaan orang lain",
+          "Kehilangan jati diri"
+        ]
+      }
+    }
+  },
+  "windowOfToleranceExplainer": {
+    "title": "Jendela Toleransi",
+    "description": "Sistem saraf Anda memiliki \"jendela\" tempat Anda dapat mengatasi stres. Di luar jendela ini, Anda menjadi tidak teregulasi.",
+    "keyTakeawayLabel": "Poin penting",
+    "keyTakeaway": "Trauma, stres, dan kurang tidur semuanya mempersempit jendela Anda. Terapi, keterampilan regulasi, dan perawatan diri memperlebarnya. Tujuannya bukan untuk tidak pernah keluar dari jendela Anda. tetapi untuk kembali lebih cepat.",
+    "tryBreathing": "Coba latihan pernapasan & pembumian →",
+    "zones": {
+      "hyperarousal": {
+        "name": "Hiperarousal",
+        "position": "Di atas jendela",
+        "description": "Terlalu teraktivasi. mode lawan/lari",
+        "signs": [
+          "Kecemasan, panik, amarah",
+          "Pikiran berpacu",
+          "Kewaspadaan berlebihan",
+          "Kesulitan tidur"
+        ],
+        "regulation": "Pembumian, pernapasan lambat, air dingin (TIPP)"
+      },
+      "windowOfTolerance": {
+        "name": "Jendela Toleransi",
+        "position": "Zona optimal",
+        "description": "Teregulasi. mampu berpikir, merasakan, dan berfungsi",
+        "signs": [
+          "Dapat memproses emosi",
+          "Berpikir jernih",
+          "Terhubung dengan tubuh",
+          "Hadir di saat ini"
+        ],
+        "regulation": "Di sinilah Anda ingin berada. tujuan dari keterampilan regulasi"
+      },
+      "hypoarousal": {
+        "name": "Hipoarousal",
+        "position": "Di bawah jendela",
+        "description": "Mati fungsi. mode membeku/runtuh",
+        "signs": [
+          "Mati rasa, datar",
+          "Terputus, disosiasi",
+          "Merasa \"berkabut\"",
+          "Kurang energi atau motivasi"
+        ],
+        "regulation": "Gerakan, stimulasi sensorik, perubahan suhu"
+      }
+    }
+  },
+  "urgeSurfingTimer": {
+    "title": "Pengatur Waktu Menaklukkan Dorongan",
+    "activeTitle": "Menaklukkan Dorongan",
+    "description": "Dorongan memuncak dan berlalu dalam 15–20 menit. Alat ini memandu Anda untuk menaklukkan gelombangnya, bukan bertindak sesuai dengannya.",
+    "whatUrge": "Dorongan apa yang sedang Anda alami?",
+    "urgePlaceholder": "mis. Dorongan untuk minum, dorongan untuk scroll, dorongan untuk mengisolasi diri…",
+    "howIntenseNow": "Seberapa intens sekarang? ({{intensity}}/10)",
+    "barelyNoticeable": "0. Hampir tidak terasa",
+    "overwhelming": "10. Sangat kuat",
+    "howItWorksLabel": "Bagaimana cara menaklukkan dorongan bekerja:",
+    "howItWorksDesc": "Anda mengamati dorongan itu seperti gelombang. tanpa melawannya atau menyerah padanya. Petunjuk terpandu muncul setiap 3 menit untuk membantu Anda tetap hadir. Sebagian besar dorongan kehilangan intensitas puncaknya dalam 15 menit.",
+    "startSurf": "Mulai menaklukkan dorongan 15 menit",
+    "pause": "Jeda",
+    "resume": "Lanjutkan",
+    "endEarly": "Akhiri lebih awal",
+    "postRateTitle": "Setelah gelombangnya. seberapa intens dorongan itu sekarang?",
+    "surfedFor": "Anda menaklukkannya selama {{time}}. Nilai intensitas dorongan Anda sekarang.",
+    "gone": "0. Hilang",
+    "moveSlider": "Geser penggeser untuk menilai bagaimana perasaannya sekarang.",
+    "saveFinish": "Simpan & selesai",
+    "saving": "Menyimpan…",
+    "surfedTheWave": "Anda berhasil menaklukkan gelombangnya.",
+    "intensityDropped": "Intensitas dorongan turun {{points}} poin. Itu adalah bukti sistem saraf Anda mampu melewatinya.",
+    "stayedWithDiscomfort": "Anda bertahan dengan ketidaknyamanan itu tanpa bertindak sesuai dengannya. Itulah latihannya.",
+    "startNewSession": "Mulai sesi baru",
+    "toastSaved": "Sesi disimpan. kerja bagus",
+    "toastSaveFailed": "Tidak dapat menyimpan",
+    "prompts": {
+      "p0": "Dorongan itu telah dimulai. Tarik napas perlahan. Anda tidak harus bertindak sesuai dengannya.",
+      "p1": "Perhatikan di mana Anda merasakan ini di tubuh Anda. Apakah itu ketegangan? Panas? Kegelisahan? Cukup amati saja.",
+      "p2": "Dorongan itu seperti gelombang. ia membangun, memuncak, dan berlalu. Anda adalah pantainya, bukan gelombangnya.",
+      "p3": "Amati dorongan itu tanpa menghakiminya. Itu adalah informasi, bukan perintah.",
+      "p4": "Anda telah melewati separuh waktu. Banyak dorongan memuncak antara 5–10 menit. Perhatikan apakah itu sedang berubah.",
+      "p5": "Anda bukanlah dorongan Anda. Ada ruang antara perasaan dan tindakan. Anda berada dalam ruang itu."
+    }
+  },
+  "relapsePreventionPlan": {
+    "title": "Rencana Pencegahan Kekambuhan",
+    "description": "Kenali risiko Anda dan susun rencana untuk tetap pada jalurnya. Tinjau ini secara rutin bersama terapis Anda.",
+    "commitmentsLabel": "Komitmen saya",
+    "commitmentsSubtitle": "Apa yang Anda komitmenkan? Tuliskan dengan kata-kata Anda sendiri.",
+    "commitmentsPlaceholder": "mis., Saya berkomitmen untuk menghubungi seseorang sebelum keadaan memburuk...",
+    "saveButton": "Simpan rencana pencegahan",
+    "toastSavedTitle": "Rencana disimpan",
+    "toastSavedDesc": "Rencana pencegahan kekambuhan Anda telah diperbarui.",
+    "sections": {
+      "triggers": {
+        "title": "Pemicu saya",
+        "subtitle": "Situasi, orang, atau perasaan yang dapat memicu kemunduran",
+        "placeholder": "mis., Stres di tempat kerja, sendirian di akhir pekan..."
+      },
+      "earlyWarningSignals": {
+        "title": "Tanda peringatan dini",
+        "subtitle": "Bagaimana Anda tahu bahwa Anda mulai terpeleset?",
+        "placeholder": "mis., Melewatkan makan, menjauh dari teman..."
+      },
+      "copingStrategies": {
+        "title": "Strategi mengatasi saya",
+        "subtitle": "Apa yang pernah membantu Anda sebelumnya? Apa yang akan Anda lakukan sebagai gantinya?",
+        "placeholder": "mis., Menelepon teman, jalan-jalan, menggunakan latihan pernapasan..."
+      },
+      "supportContacts": {
+        "title": "Jaringan dukungan saya",
+        "subtitle": "Orang-orang yang dapat membantu saat keadaan menjadi sulit",
+        "placeholder": "mis., Terapis saya, sahabat saya Sarah..."
+      }
+    }
+  },
+  "needFinder": {
+    "showMe": "Tunjukkan pada saya",
+    "basedOnWhatYouWrote": "Berdasarkan apa yang Anda tulis. Ini akan tetap di sini selagi Anda mengatasinya.",
+    "openAgain": "Terbuka — mulai lagi",
+    "open": "Buka"
+  },
+  "sit": {
+    "meta": {
+      "title": "Duduk bersama ini · Theralink",
+      "description": "Ruang yang menampung momen-momen yang belum punya kata-kata."
+    },
+    "back": "Kembali",
+    "mainLine1": "Anda tidak perlu melakukan apa pun.",
+    "mainLine2": "Saya di sini menemani Anda.",
+    "subtitle": "Tinggallah selama yang Anda butuhkan. Tidak ada pengatur waktu.",
+    "returnToDashboard": "Saat Anda siap, kembali ke dasbor."
+  },
+  "stabilitySprint": {
+    "meta": {
+      "title": "Sprint Stabilitas 7 Hari",
+      "description": "Bangun fondasi kesehatan mental Anda dalam 7 hari"
+    },
+    "dashboard": "Dasbor",
+    "back": "Kembali",
+    "complete": {
+      "title": "Sprint Selesai!",
+      "body": "Anda telah menyelesaikan Sprint Stabilitas 7 Hari Anda. Keterampilan ini kini menjadi bagian dari perangkat Anda.",
+      "viewGrowth": "Lihat Pertumbuhan Anda"
+    },
+    "intro": {
+      "title": "Sprint Stabilitas 7 Hari",
+      "body": "Bangun fondasi kesehatan mental Anda dalam 7 hari. Setiap hari memakan waktu 3–5 menit.",
+      "begin": "Mulai Hari 1"
+    },
+    "dayOf": "Hari {{day}} dari {{total}}",
+    "cooldown": {
+      "dayComplete": "Hari {{day}} selesai ✓",
+      "comeBackTomorrow": "Kembali besok untuk Hari {{day}}. Setiap hari terbuka 24 jam setelah menyelesaikan hari sebelumnya.",
+      "backToDashboard": "Kembali ke Dasbor"
+    },
+    "toasts": {
+      "sprintCompleteTitle": "🎉 Sprint Selesai!",
+      "sprintCompleteDesc": "Anda berhasil! Periksa halaman Pertumbuhan Anda untuk melihat kemajuan Anda.",
+      "dayCompleteTitle": "Hari {{day}} selesai!",
+      "dayCompleteDesc": "Kembali besok untuk Hari {{day}}."
+    }
+  },
+  "toolkitPage": {
+    "meta": {
+      "title": "Perangkat Anda | Theralink",
+      "description": "Latihan berbasis bukti untuk momen-momen sulit dan keterampilan yang dapat Anda latih kembali."
+    },
+    "backAriaLabel": "Kembali",
+    "heading": "Perangkat",
+    "intro": "Semua hal praktis dalam satu tempat. Ceritakan apa yang sedang Anda alami dan kami akan membuka yang tepat.",
+    "finder": {
+      "heading": "Ceritakan apa yang sedang Anda alami",
+      "placeholder": "Contoh: Saya tidak bisa berhenti memikirkan pekerjaan",
+      "emptyText": "Belum ada yang cocok dengan kata-kata tersebut. Coba jelaskan perasaannya secara langsung, seperti kewalahan, marah, atau tidak bisa tidur.",
+      "openLabel": "Mulai"
+    },
+    "sectionsAriaLabel": "Bagian perangkat",
+    "tabs": {
+      "exercises": "Latihan",
+      "skills": "Keterampilan"
+    },
+    "exercisesHeading": "Latihan",
+    "exercisesIntro": "Latihan sekali pakai untuk momen yang sedang sulit sekarang. Anda membukanya, melakukannya, dan merasakan perbedaannya dalam beberapa menit.",
+    "skillsHeading": "Keterampilan",
+    "skillsIntro": "Hal-hal yang Anda latih lebih dari sekali. Ini membutuhkan pengulangan, bukan sekali percobaan, dan menjadi lebih mudah setiap kali Anda kembali.",
+    "mainAriaLabel": "Perangkat",
+    "skillMeta": "{{duration}} mnt · latih lagi"
   }
 }

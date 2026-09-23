@@ -57,7 +57,40 @@
     "dueDate": "Te laat op {{date}}",
     "statusCompleted": "Voltooid",
     "statusInProgress": "Bezig",
-    "statusPending": "In Afwachting"
+    "statusPending": "In Afwachting",
+    "invitationPending": "Uitnodiging in behandeling",
+    "invitationPendingDesc": "Je verzoek om verbinding met {{name}} wacht op hun goedkeuring. Zodra dit is gebeurd, kun je hier berichten sturen en sessies boeken.",
+    "myTherapists": "Mijn therapeuten",
+    "disconnect": "Verbinding verbreken",
+    "disconnecting": "Verbinding verbreken…",
+    "disconnectConfirmTitle": "Verbinding met {{name}} verbreken?",
+    "disconnectConfirmDesc": "Je deelt geen check-ins, opdrachten of berichten meer met deze therapeut. Je kunt later opnieuw verbinden via een uitnodiging. Dit verwijdert je account of gegevens niet.",
+    "keepConnection": "Verbinding behouden",
+    "couldNotDisconnect": "Kon de verbinding niet verbreken",
+    "disconnected": "Verbinding verbroken",
+    "disconnectedDesc": "Je bent niet meer verbonden met deze therapeut.",
+    "yourPendingRequests": "Je lopende verzoeken",
+    "awaitingTherapist": "Wacht op therapeut",
+    "cancelling": "Annuleren…",
+    "requestCancelled": "Verzoek geannuleerd",
+    "couldNotCancelRequest": "Kon het verzoek niet annuleren.",
+    "availability": "Beschikbaarheid",
+    "markComplete": "Markeren als voltooid",
+    "useAvailabilityTab": "Gebruik het tabblad Beschikbaarheid om een sessie aan te vragen.",
+    "selectSlotDesc": "Selecteer hieronder een beschikbaar tijdstip om een sessie met {{name}} aan te vragen.",
+    "noAvailability": "Nog geen beschikbaarheid ingesteld. Vraag je therapeut om het schema bij te werken.",
+    "request": "Aanvragen",
+    "requestSession": "Sessie aanvragen",
+    "proposedTime": "Voorgestelde tijd:",
+    "addNotePlaceholder": "Voeg een notitie toe voor je therapeut (optioneel)…",
+    "sendRequest": "Verzoek versturen",
+    "completeAssignment": "Opdracht voltooien",
+    "completionNotePlaceholder": "Deel eventuele reflecties of notities (optioneel)…",
+    "requestConfirmSoon": "Je therapeut zal het binnenkort bevestigen.",
+    "assignmentCompleted": "Opdracht voltooid!",
+    "couldNotCompleteAssignment": "Kon de opdracht niet voltooien.",
+    "couldNotSubmitRequest": "Kon het verzoek niet indienen.",
+    "genericError": "Fout"
   },
   "actions": {
     "save": "Opslaan",
@@ -261,6 +294,357 @@
       "question": "Anything you'd like us to know before you start?",
       "placeholder": "Optional. share anything that would help us personalise your experience.",
       "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
+    }
+  },
+  "footer": {
+    "brandTagline": "Ondersteuning tussen sessies door",
+    "colClients": "Voor cliënten",
+    "colTherapists": "Voor therapeuten",
+    "colLegal": "Juridisch",
+    "linkHowItWorks": "Hoe het werkt",
+    "linkGetStarted": "Aan de slag",
+    "linkTherapistPage": "Therapeutpagina",
+    "linkEarlyAccess": "Vroege toegang",
+    "linkPrivacyPolicy": "Privacybeleid",
+    "linkTerms": "Gebruiksvoorwaarden",
+    "linkGdpr": "AVG-verklaring",
+    "builtFor": "Gebouwd voor therapeuten en hun cliënten · Verenigd Koninkrijk",
+    "badgeGdpr": "AVG",
+    "badgeUk": "VK"
+  },
+  "contactPage": {
+    "title": "Neem contact op",
+    "subtitle": "Heb je een vraag of wil je meer weten? Neem contact op met ons team.",
+    "sendEmail": "Stuur ons een e-mail",
+    "backToHome": "Terug naar home"
+  },
+  "unsubscribePage": {
+    "title": "Afmelden voor Theralink-e-mails",
+    "subtitle": "Beheer je e-mailvoorkeuren",
+    "noToken": "Geen afmeldtoken opgegeven.",
+    "invalidToken": "Ongeldig token.",
+    "invalidOrExpired": "Ongeldige of verlopen link.",
+    "couldNotValidate": "Kon de link niet valideren.",
+    "somethingWentWrong": "Er ging iets mis.",
+    "validatingLink": "Link wordt gevalideerd…",
+    "confirmPrompt": "Klik hieronder om te bevestigen dat je deze e-mails niet meer wilt ontvangen.",
+    "confirmButton": "Afmelding bevestigen",
+    "processing": "Bezig met verwerken…",
+    "successMessage": "Je bent afgemeld. We e-mailen je niet meer.",
+    "alreadyMessage": "Je bent al afgemeld."
+  },
+  "appGuidePage": {
+    "title": "Ontdek Theralink",
+    "subtitle": "Alles wat beschikbaar is om je te ondersteunen",
+    "everythingAvailable": "Alles wat voor jou beschikbaar is",
+    "notSureWhereToStart": "Niet zeker waar je moet beginnen?",
+    "goByHowYouFeel": "Ga af op hoe je je nu voelt.",
+    "tailoredForGoals": "Afgestemd op jouw doelen",
+    "tipsTitle": "Tips voor jouw traject",
+    "tips": {
+      "consistency": "<strong>Consistentie boven intensiteit</strong>. Een dagelijkse check-in van 2 minuten is waardevoller dan een uur eens per maand.",
+      "startSmall": "<strong>Begin klein</strong>. Kies één traject of één vaardigheid en geef het een eerlijke kans voordat je andere verkent.",
+      "beHonest": "<strong>Wees eerlijk</strong>. Je check-ins zijn privé. Hoe eerlijker je gegevens, hoe beter de inzichten die je krijgt.",
+      "askForHelp": "<strong>Vraag om hulp</strong>. Gebruik de noodkalmte-tools wanneer je ze nodig hebt. Er is geen drempel voor \"erg genoeg\"."
+    },
+    "tags": {
+      "core": "Kern",
+      "reflect": "Reflecteren",
+      "insights": "Inzichten",
+      "professional": "Professioneel",
+      "programme": "Programma"
+    },
+    "features": {
+      "dailyCheckIn": {
+        "title": "Dagelijkse check-in",
+        "description": "Leg je stemming en stress vast in minder dan een minuut. Volg je emotionele patronen in de tijd."
+      },
+      "talkToThera": {
+        "title": "Praat met Thera",
+        "description": "Je AI-metgezel, 24/7 beschikbaar voor emotionele ondersteuning, reflectie en begeleiding."
+      },
+      "skillLibrary": {
+        "title": "Vaardighedenbibliotheek",
+        "description": "Evidence-based grondings-, ademhalings- en cognitieve herkaderingsoefeningen. altijd beschikbaar."
+      },
+      "guidedTracks": {
+        "title": "Begeleide trajecten",
+        "description": "Stapsgewijze therapeutische modules over angst, burn-out, veerkracht en meer."
+      },
+      "peerCircles": {
+        "title": "Peer-cirkels",
+        "description": "Sluit je aan bij kleine, gemodereerde ondersteuningsgroepen met anderen op een vergelijkbaar pad."
+      },
+      "emergencyCalm": {
+        "title": "Noodkalmte",
+        "description": "Directe grondingstools en crisismiddelen voor overweldigende momenten."
+      },
+      "journal": {
+        "title": "Dagboek",
+        "description": "Schrijf vrij en privé. Begeleide prompts om je te helpen verwerken en reflecteren."
+      },
+      "myProgress": {
+        "title": "Mijn voortgang",
+        "description": "Visualiseer je emotionele traject. reeksen, stemmingstrends en mijlpalen."
+      },
+      "reflections": {
+        "title": "Reflecties",
+        "description": "Bekijk je eerdere reflecties en herken terugkerende thema's in je denken."
+      },
+      "findTherapist": {
+        "title": "Vind een therapeut",
+        "description": "Maak contact met een geverifieerde therapeut voor professionele, doorlopende ondersteuning."
+      },
+      "stabilitySprint": {
+        "title": "Stabiliteitssprint",
+        "description": "Een gericht programma van 7 dagen om stabiliteit en gezonde dagelijkse gewoontes op te bouwen."
+      },
+      "getHelp": {
+        "title": "Hulp krijgen",
+        "description": "Crisismiddelen, hulplijnen en noodcontacten, wereldwijd beschikbaar."
+      },
+      "breathingExercises": {
+        "title": "Ademhalingsoefeningen",
+        "description": "Begeleide ademhalingspatronen om angst te verminderen en je zenuwstelsel te reguleren."
+      },
+      "moodInsights": {
+        "title": "Stemmingsinzichten",
+        "description": "AI-gestuurde inzichten op basis van je check-inpatronen en emotionele gegevens."
+      }
+    },
+    "goals": {
+      "manageAnxiety": "Werk door angsttriggers heen, bouw grondingsvaardigheden op en verruim geleidelijk je comfortzone.",
+      "reduceStress": "Leer stresssignalen vroeg te herkennen en ontwikkel duurzame herstelgewoontes.",
+      "improveMood": "Volg emotionele patronen, bouw positieve gewoontes op en koester dagelijkse momenten van welzijn.",
+      "buildResilience": "Versterk je vermogen om terug te veren na tegenslagen met evidence-based technieken.",
+      "betterSleep": "Ontwikkel kalmerende routines en pak de gedachten aan die je 's nachts wakker houden.",
+      "handleBurnout": "Herken burn-outpatronen, bescherm je energie en bouw weer betekenisvolle betrokkenheid op.",
+      "processEmotions": "Leer om bij moeilijke gevoelens stil te staan, ze te benoemen en er met meer gemak doorheen te bewegen.",
+      "connectWithOthers": "Vind verbondenheid in een veilige community waar kwetsbaarheid kracht is."
+    }
+  },
+  "becomeTherapistPage": {
+    "signIn": "Inloggen",
+    "heroBadge": "Sluit je aan bij ons netwerk van geverifieerde therapeuten",
+    "heroTitle": "Help mensen helen. op jouw voorwaarden.",
+    "heroSubtitle": "Sluit je aan bij het professionele netwerk van Theralink en ondersteun cliënten tussen sessies door met evidence-based tools, AI-gestuurde sessievoorbereiding en emotionele inzichten in real time.",
+    "joinedByTherapists": "Gebruikt door therapeuten in meer dan 30 landen",
+    "applicationUnderReview": "Aanvraag in behandeling",
+    "reviewingCredentials": "We beoordelen je kwalificaties. Je hoort meestal binnen enkele minuten van ons, en uiterlijk binnen 24 uur, per e-mail.",
+    "keepEyeOnInbox": "Houd je inbox in de gaten. we laten het je weten zodra er een beslissing is genomen.",
+    "continueAsUser": "Theralink blijven gebruiken als gebruiker",
+    "applicationApproved": "Aanvraag goedgekeurd",
+    "welcomeToNetwork": "Welkom bij het netwerk! 🎉",
+    "consoleReady": "Je therapeutconsole is klaar. Begin met het uitnodigen van cliënten, het voorbereiden van sessies en het volgen van voortgang.",
+    "openConsole": "Open therapeutconsole",
+    "applicationNotApproved": "Aanvraag niet goedgekeurd",
+    "thankYouForApplying": "Bedankt voor je aanmelding bij Theralink.",
+    "notApprovedExplanation": "Na het beoordelen van je aanvraag kunnen we deze op dit moment niet goedkeuren. Dit kan komen door ontbrekende informatie, verificatievereisten of onze huidige toelatingscriteria.",
+    "updateAndReapply": "Aanvraag bijwerken & opnieuw indienen",
+    "reapplyFromStart": "Opnieuw aanvragen vanaf het begin",
+    "reapplyDesc": "Je nieuwe aanvraag begint opnieuw vanaf het begin.",
+    "errorTitle": "Fout",
+    "couldNotStartNewApplication": "Kon geen nieuwe aanvraag starten.",
+    "believeErrorContact": "Als je denkt dat deze beslissing per vergissing is genomen, <link>neem dan contact op met het Theralink-team</link>.",
+    "contactTheralinkTeam": "neem contact op met het Theralink-team",
+    "startApplication": "Begin je aanvraag",
+    "freeToApply": "Gratis om aan te vragen · Geen verplichtingen",
+    "whyJoinTitle": "Waarom kiezen voor Theralink?",
+    "benefits": {
+      "reachClients": {
+        "title": "Bereik meer cliënten",
+        "description": "Maak contact met mensen die actief op zoek zijn naar ondersteuning voor hun mentale gezondheid."
+      },
+      "flexiblePractice": {
+        "title": "Flexibele praktijk",
+        "description": "Werk op je eigen schema met opties voor sessies op afstand."
+      },
+      "competitiveRates": {
+        "title": "Concurrerende tarieven",
+        "description": "Bepaal je eigen tarieven en behoud al je inkomsten."
+      },
+      "verifiedPlatform": {
+        "title": "Geverifieerd platform",
+        "description": "Sluit je aan bij een vertrouwde community met volledige verificatie van kwalificaties."
+      }
+    },
+    "howItWorksTitle": "Hoe het werkt",
+    "steps": {
+      "apply": {
+        "title": "Aanvragen",
+        "description": "Dien je kwalificaties en professionele achtergrond in"
+      },
+      "review": {
+        "title": "Beoordelen",
+        "description": "Ons team beoordeelt je aanvraag (meestal binnen enkele minuten, uiterlijk binnen 24 uur)"
+      },
+      "verify": {
+        "title": "Verifiëren",
+        "description": "Doorloop een kort verificatiegesprek voor je kwalificaties"
+      },
+      "start": {
+        "title": "Beginnen",
+        "description": "Krijg toegang tot je console en begin met contact leggen met cliënten"
+      }
+    },
+    "requirementsTitle": "Vereisten",
+    "readyToMakeDifference": "Klaar om het verschil te maken?",
+    "joinNetworkDesc": "Sluit je aan bij ons netwerk van geverifieerde therapeuten en help mensen op hun weg naar emotioneel welzijn.",
+    "applyNow": "Nu aanmelden"
+  },
+  "lensToggle": {
+    "ariaLabel": "Filteren op waar je je op richt",
+    "focused": "Gefocust",
+    "all": "Alles"
+  },
+  "privacyNote": {
+    "short": "Alleen van jou.",
+    "full": "Theralink is alleen van jou."
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "Waar houdt je",
+      "headingEmphasis": "bezig?",
+      "subtitle": "Kies minstens één ding dat nu waar aanvoelt. Dit bepaalt je dagelijkse focus, en je kunt het altijd wijzigen.",
+      "customPlaceholder": "Voeg je eigen antwoord toe…",
+      "addButton": "Toevoegen"
+    }
+  },
+  "notFound": {
+    "message": "Oeps! Pagina niet gevonden",
+    "returnHome": "Terug naar home"
+  },
+  "notificationsPage": {
+    "pageTitle": "Meldingen · Theralink",
+    "pageDescription": "Alles wat je aandacht nodig heeft, op één plek.",
+    "back": "Terug",
+    "markAllRead": "Alles als gelezen markeren",
+    "heading": "Meldingen",
+    "subheading": "Alleen echte gebeurtenissen. We sturen je nooit een bericht over afwezigheid.",
+    "catchingUp": "Je wordt bijgepraat…",
+    "allCaughtUp": "Je bent helemaal bij.",
+    "willLetYouKnow": "We laten het je weten zodra er iets is dat je aandacht nodig heeft.",
+    "today": "Vandaag",
+    "thisWeek": "Deze week",
+    "earlier": "Eerder",
+    "dismiss": "Sluiten",
+    "notificationSettings": "Meldingsinstellingen"
+  },
+  "oauthCallback": {
+    "completing": "Verbinding wordt voltooid…",
+    "unknownProvider": "Onbekende integratieprovider.",
+    "providerError": "Providerfout: {{error}}",
+    "missingCode": "Autorisatiecode of status ontbreekt. Probeer het opnieuw.",
+    "connectFailed": "De integratie kon niet worden verbonden. Probeer het opnieuw of mail naar info@theralinkapp.me.",
+    "connected": "Verbonden",
+    "connectedDescription": "Succesvol verbonden.",
+    "connecting": "Verbinden…",
+    "connectionFailed": "Verbinding mislukt"
+  },
+  "unsubscribe": {
+    "processingTitle": "Bezig met verwerken...",
+    "processingBody": "Een ogenblik geduld.",
+    "successTitle": "Je bent afgemeld",
+    "successBody": "Je ontvangt geen herinneringsmails meer van Theralink. Je kunt altijd terugkomen wanneer je er klaar voor bent.",
+    "goToTheralink": "Ga naar Theralink",
+    "errorTitle": "Ongeldige link",
+    "errorBody": "Deze afmeldlink is ongeldig of verlopen. Neem contact met ons op via info@theralinkapp.me als je hulp nodig hebt."
+  },
+  "feelingPathways": {
+    "heading": "Ik voel me...",
+    "subheading": "Niet zeker waar je moet beginnen? Kies wat past bij hoe je je nu voelt.",
+    "thenExplore": "Ontdek dan: {{action}}",
+    "anxious": {
+      "feeling": "Angstig of bezorgd",
+      "primaryAction": "5-4-3-2-1 Gronden",
+      "secondaryAction": "Traject Angstreset"
+    },
+    "overwhelmed": {
+      "feeling": "Overweldigd of gestrest",
+      "primaryAction": "Ademhalingsoefening",
+      "secondaryAction": "Traject Herstel van burn-out"
+    },
+    "sad": {
+      "feeling": "Verdrietig of somber",
+      "primaryAction": "Chat met Thera",
+      "secondaryAction": "Traject Stemming & depressie"
+    },
+    "lonely": {
+      "feeling": "Eenzaam of onthecht",
+      "primaryAction": "Sluit je aan bij een peer-cirkel",
+      "secondaryAction": "Traject Verbinding"
+    },
+    "stuck": {
+      "feeling": "Vastzittend of piekerend",
+      "primaryAction": "Gedachtenreset",
+      "secondaryAction": "Cognitieve vaardigheden"
+    },
+    "crisis": {
+      "primaryAction": "Noodkalmte-tools",
+      "secondaryAction": "Hulp krijgen-middelen"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "Uitnodigingslink of code",
+    "helper": "Je therapeut kan een uitnodigingslink of korte code delen vanuit zijn of haar Theralink-account.",
+    "skipForNow": "Voorlopig overslaan",
+    "placeholder": "Plak de link of code van 8 tekens",
+    "connect": "Verbinden",
+    "connected": "Verbonden",
+    "connectedTo": "Je bent nu verbonden met {{name}}.",
+    "defaultTherapistName": "je therapeut",
+    "tryAgain": "Probeer opnieuw",
+    "reasons": {
+      "expired": "Die uitnodiging is verlopen. Vraag je therapeut om een nieuwe te sturen.",
+      "email_mismatch": "Die uitnodiging is naar een ander e-mailadres gestuurd. Vraag je therapeut om hem opnieuw naar dit adres te sturen.",
+      "accepted": "Die uitnodiging is al gebruikt. Als je nog niet verbonden bent, vraag dan om een nieuwe.",
+      "declined": "Die uitnodiging is geweigerd. Vraag je therapeut om een nieuwe te sturen.",
+      "cancelled": "Die uitnodiging is ingetrokken. Vraag je therapeut om een nieuwe te sturen.",
+      "revoked": "Die uitnodiging is ingetrokken. Vraag je therapeut om een nieuwe te sturen.",
+      "inviter_not_verified_therapist": "Die therapeut wordt nog beoordeeld. Je kunt verbinden zodra het account is goedgekeurd.",
+      "unauthenticated": "Log opnieuw in en voeg dan de code toe.",
+      "empty": "Voeg eerst de code of link toe."
+    },
+    "fallbackError": "Die code kwam niet overeen. Controleer hem, of vraag je therapeut om hem opnieuw te sturen. Je kunt hem ook later toevoegen in Instellingen."
+  },
+  "lifeExperiencesSheet": {
+    "title": "Wat je met je meedraagt",
+    "pickAnything": "Kies alles wat op dit moment waar aanvoelt. Je kunt dit altijd wijzigen.",
+    "selectedCount": "{{count}} geselecteerd",
+    "clearAll": "Alles wissen",
+    "cancel": "Annuleren",
+    "saving": "Opslaan…",
+    "save": "Opslaan",
+    "saveErrorTitle": "Kon niet worden opgeslagen",
+    "savedTitle": "Opgeslagen",
+    "savedDescription": "De focus van vandaag wordt vernieuwd om aan te sluiten bij wat je met je meedraagt."
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "Voeg Theralink toe aan je startscherm",
+    "title": "Voeg Theralink toe aan je startscherm",
+    "iosHintBefore": "Tik op",
+    "iosHintAfter": "en dan “Zet op beginscherm” voor de volledige ervaring.",
+    "tagline": "Snellere toegang. Voelt als een echte app.",
+    "addToHomeScreen": "Toevoegen aan startscherm",
+    "dismiss": "Sluiten"
+  },
+  "errorUi": {
+    "fallback": {
+      "goToDashboard": "Ga naar dashboard",
+      "goToHome": "Ga naar home",
+      "title": "Er ging iets mis",
+      "body": "Het spijt ons, er ging iets onverwachts mis. Probeer deze pagina opnieuw of ga terug naar home.",
+      "tryAgain": "Probeer opnieuw"
+    },
+    "pageBoundary": {
+      "body": "Dit onderdeel kon niet worden geladen.",
+      "retry": "Opnieuw proberen"
+    },
+    "offlineIndicator": {
+      "offline": "Je bent offline. Sommige functies kunnen beperkt zijn.",
+      "pendingSync_one": "{{count}} check-in wacht op synchronisatie",
+      "pendingSync_other": "{{count}} check-ins wachten op synchronisatie",
+      "syncNow": "Nu synchroniseren"
     }
   }
 }

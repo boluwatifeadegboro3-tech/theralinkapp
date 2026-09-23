@@ -74,102 +74,318 @@
   },
   "actions": {
     "spiralling": {
-      "coldWater": { "label": "Té nước lạnh lên mặt", "body": "Đưa hệ thần kinh thoát khỏi vòng lặp. 10 giây là đủ." },
-      "stepOutside": { "label": "Ra ngoài trong một phút", "body": "Thay đổi không khí, thay đổi ánh sáng. Kể cả đứng ở ngưỡng cửa cũng được tính." },
-      "coldReset": { "label": "Thử reset lạnh 30 giây", "body": "Một cách reset có hướng dẫn cho khi chỉ thở thôi là chưa đủ." },
-      "callSomeone": { "label": "Gọi hoặc nhắn tin cho ai đó", "body": "Không cần phải nói về chuyện này. Chỉ nghe một giọng nói cũng có thể giúp bạn ổn định." },
-      "tryGrounding": { "label": "Thử tiếp đất thay vào đó", "body": "5-4-3-2-1 qua các giác quan, từng cái một." },
-      "talkToThera": { "label": "Trò chuyện với Thera", "body": "Nói to hoặc viết ra điều đang lặp đi lặp lại. Gọi tên nó giúp làm chậm lại." }
+      "coldWater": {
+        "label": "Té nước lạnh lên mặt",
+        "body": "Đưa hệ thần kinh thoát khỏi vòng lặp. 10 giây là đủ."
+      },
+      "stepOutside": {
+        "label": "Ra ngoài trong một phút",
+        "body": "Thay đổi không khí, thay đổi ánh sáng. Kể cả đứng ở ngưỡng cửa cũng được tính."
+      },
+      "coldReset": {
+        "label": "Thử reset lạnh 30 giây",
+        "body": "Một cách reset có hướng dẫn cho khi chỉ thở thôi là chưa đủ."
+      },
+      "callSomeone": {
+        "label": "Gọi hoặc nhắn tin cho ai đó",
+        "body": "Không cần phải nói về chuyện này. Chỉ nghe một giọng nói cũng có thể giúp bạn ổn định."
+      },
+      "tryGrounding": {
+        "label": "Thử tiếp đất thay vào đó",
+        "body": "5-4-3-2-1 qua các giác quan, từng cái một."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Nói to hoặc viết ra điều đang lặp đi lặp lại. Gọi tên nó giúp làm chậm lại."
+      }
     },
     "overwhelmed": {
-      "stepOutside": { "label": "Ra ngoài trong một phút", "body": "Rời khỏi căn phòng có danh sách đó, dù chỉ trong chốc lát." },
-      "drinkWater": { "label": "Uống một ly nước đầy", "body": "Nhỏ, khả thi, đã xong. Đó là một chiến thắng ngay bây giờ." },
-      "stretch": { "label": "Duỗi tay lên trên đầu", "body": "20 giây. Hạ vai xuống, thở ra khi hạ xuống." },
-      "tryGrounding": { "label": "Thử tiếp đất thay vào đó", "body": "Quay trở lại với cơ thể trước khi quay lại danh sách." },
-      "writeLine": { "label": "Viết chỉ một dòng thôi", "body": "Không phải kế hoạch. Chỉ điều gì đang ồn ào nhất lúc này." },
-      "talkToThera": { "label": "Trò chuyện với Thera", "body": "Để ai đó khác giúp sắp xếp lại đống việc." }
+      "stepOutside": {
+        "label": "Ra ngoài trong một phút",
+        "body": "Rời khỏi căn phòng có danh sách đó, dù chỉ trong chốc lát."
+      },
+      "drinkWater": {
+        "label": "Uống một ly nước đầy",
+        "body": "Nhỏ, khả thi, đã xong. Đó là một chiến thắng ngay bây giờ."
+      },
+      "stretch": {
+        "label": "Duỗi tay lên trên đầu",
+        "body": "20 giây. Hạ vai xuống, thở ra khi hạ xuống."
+      },
+      "tryGrounding": {
+        "label": "Thử tiếp đất thay vào đó",
+        "body": "Quay trở lại với cơ thể trước khi quay lại danh sách."
+      },
+      "writeLine": {
+        "label": "Viết chỉ một dòng thôi",
+        "body": "Không phải kế hoạch. Chỉ điều gì đang ồn ào nhất lúc này."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Để ai đó khác giúp sắp xếp lại đống việc."
+      }
     },
     "ground": {
-      "holdCold": { "label": "Cầm một thứ gì đó lạnh", "body": "Đá, một đồ uống lạnh, nước lạnh trên cổ tay." },
-      "pressFeet": { "label": "Ấn bàn chân xuống sàn", "body": "Cảm nhận sự tiếp xúc thực sự. Ấn xuống trong vài giây." },
-      "nameSounds": { "label": "Gọi tên ba âm thanh bạn có thể nghe", "body": "Gần, xa, rồi lại gần. Không cần phải xác định chúng là gì." },
-      "coldWaterTool": { "label": "Nước lạnh", "body": "Té nước lên mặt giúp reset nhanh hơn hầu hết các cách khác." },
-      "slowerBreathing": { "label": "Thử kiểu thở chậm hơn", "body": "Thở ra dài hơn thở vào, vài vòng." },
-      "talkToThera": { "label": "Trò chuyện với Thera", "body": "Nói to bạn đang ở đâu và xung quanh có gì." }
+      "holdCold": {
+        "label": "Cầm một thứ gì đó lạnh",
+        "body": "Đá, một đồ uống lạnh, nước lạnh trên cổ tay."
+      },
+      "pressFeet": {
+        "label": "Ấn bàn chân xuống sàn",
+        "body": "Cảm nhận sự tiếp xúc thực sự. Ấn xuống trong vài giây."
+      },
+      "nameSounds": {
+        "label": "Gọi tên ba âm thanh bạn có thể nghe",
+        "body": "Gần, xa, rồi lại gần. Không cần phải xác định chúng là gì."
+      },
+      "coldWaterTool": {
+        "label": "Nước lạnh",
+        "body": "Té nước lên mặt giúp reset nhanh hơn hầu hết các cách khác."
+      },
+      "slowerBreathing": {
+        "label": "Thử kiểu thở chậm hơn",
+        "body": "Thở ra dài hơn thở vào, vài vòng."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Nói to bạn đang ở đâu và xung quanh có gì."
+      }
     },
     "faraway": {
-      "holdTexture": { "label": "Cầm một thứ gì đó có kết cấu", "body": "Một mảnh vải, một bức tường, chính đôi tay của bạn. Chú ý đến chi tiết." },
-      "sayNameDate": { "label": "Nói to tên bạn và ngày hôm nay", "body": "Những sự thật nhỏ kéo bạn trở lại căn phòng." },
-      "splashWater": { "label": "Té nước lạnh lên mặt", "body": "Một điểm neo vật lý sắc bén đưa bạn trở lại cơ thể." },
-      "slowBodyScan": { "label": "Quét cơ thể chậm rãi", "body": "Di chuyển sự chú ý qua cơ thể, từng phần một." },
-      "stepOutside": { "label": "Ra ngoài trong một phút", "body": "Không khí trong lành và thay đổi khung cảnh có thể kéo bạn trở lại." },
-      "talkToThera": { "label": "Trò chuyện với Thera", "body": "Mô tả cảm giác xa cách này lúc này ra sao." }
+      "holdTexture": {
+        "label": "Cầm một thứ gì đó có kết cấu",
+        "body": "Một mảnh vải, một bức tường, chính đôi tay của bạn. Chú ý đến chi tiết."
+      },
+      "sayNameDate": {
+        "label": "Nói to tên bạn và ngày hôm nay",
+        "body": "Những sự thật nhỏ kéo bạn trở lại căn phòng."
+      },
+      "splashWater": {
+        "label": "Té nước lạnh lên mặt",
+        "body": "Một điểm neo vật lý sắc bén đưa bạn trở lại cơ thể."
+      },
+      "slowBodyScan": {
+        "label": "Quét cơ thể chậm rãi",
+        "body": "Di chuyển sự chú ý qua cơ thể, từng phần một."
+      },
+      "stepOutside": {
+        "label": "Ra ngoài trong một phút",
+        "body": "Không khí trong lành và thay đổi khung cảnh có thể kéo bạn trở lại."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Mô tả cảm giác xa cách này lúc này ra sao."
+      }
     },
     "anger": {
-      "shakeHands": { "label": "Vẫy tay thật mạnh", "body": "15 giây. Để căng thẳng thoát ra qua đôi tay." },
-      "stepOutside": { "label": "Ra ngoài hoặc sang phòng khác", "body": "Khoảng cách với tác nhân kích thích, dù chỉ một phút, cũng giúp ích." },
-      "moveBody": { "label": "Chuyển động nó qua cơ thể", "body": "90 giây với nắm đấm, hơi thở, chuyển động." },
-      "drinkWater": { "label": "Uống một ít nước lạnh", "body": "Một reset vật lý nhỏ trong khi cơn nóng dịu lại." },
-      "writeCantSay": { "label": "Viết ra điều bạn không thể nói", "body": "Riêng tư. Không ai thấy. Hãy để nó tuôn ra trên trang giấy." },
-      "talkToThera": { "label": "Trò chuyện với Thera", "body": "Nói ra điều đã vượt qua giới hạn, không có khán giả." }
+      "shakeHands": {
+        "label": "Vẫy tay thật mạnh",
+        "body": "15 giây. Để căng thẳng thoát ra qua đôi tay."
+      },
+      "stepOutside": {
+        "label": "Ra ngoài hoặc sang phòng khác",
+        "body": "Khoảng cách với tác nhân kích thích, dù chỉ một phút, cũng giúp ích."
+      },
+      "moveBody": {
+        "label": "Chuyển động nó qua cơ thể",
+        "body": "90 giây với nắm đấm, hơi thở, chuyển động."
+      },
+      "drinkWater": {
+        "label": "Uống một ít nước lạnh",
+        "body": "Một reset vật lý nhỏ trong khi cơn nóng dịu lại."
+      },
+      "writeCantSay": {
+        "label": "Viết ra điều bạn không thể nói",
+        "body": "Riêng tư. Không ai thấy. Hãy để nó tuôn ra trên trang giấy."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Nói ra điều đã vượt qua giới hạn, không có khán giả."
+      }
     },
     "grief": {
-      "sitWithPhoto": { "label": "Ngồi với một bức ảnh hoặc vật của họ", "body": "Không có nhiệm vụ gì cả. Chỉ ở bên nó một phút." },
-      "stepOutside": { "label": "Ra ngoài trong một phút", "body": "Không khí trên mặt trong khi cơn sóng trôi qua." },
-      "breatheWave": { "label": "Thở qua cơn sóng này", "body": "90 giây thở chậm rãi, có ý thức chứng kiến." },
-      "writeToThem": { "label": "Viết điều gì đó cho họ", "body": "Một lá thư không gửi. Vẫn riêng tư với bạn." },
-      "callSomeone": { "label": "Gọi cho ai đó từng biết họ", "body": "Bạn không cần giải thích cơn sóng này. Có thể họ cũng cảm nhận được." },
-      "talkToThera": { "label": "Trò chuyện với Thera", "body": "Để ai đó cùng nâng đỡ cơn sóng này với bạn." }
+      "sitWithPhoto": {
+        "label": "Ngồi với một bức ảnh hoặc vật của họ",
+        "body": "Không có nhiệm vụ gì cả. Chỉ ở bên nó một phút."
+      },
+      "stepOutside": {
+        "label": "Ra ngoài trong một phút",
+        "body": "Không khí trên mặt trong khi cơn sóng trôi qua."
+      },
+      "breatheWave": {
+        "label": "Thở qua cơn sóng này",
+        "body": "90 giây thở chậm rãi, có ý thức chứng kiến."
+      },
+      "writeToThem": {
+        "label": "Viết điều gì đó cho họ",
+        "body": "Một lá thư không gửi. Vẫn riêng tư với bạn."
+      },
+      "callSomeone": {
+        "label": "Gọi cho ai đó từng biết họ",
+        "body": "Bạn không cần giải thích cơn sóng này. Có thể họ cũng cảm nhận được."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Để ai đó cùng nâng đỡ cơn sóng này với bạn."
+      }
     },
     "cant_sleep": {
-      "letThoughtsOut": { "label": "Để những suy nghĩ tuôn ra trên giấy", "body": "Bất cứ điều gì vẫn còn thức trong đầu bạn. Nó có thể đợi đến sáng." },
-      "scanBody": { "label": "Nằm yên và quét cơ thể", "body": "Từ đầu đến chân, từ từ. Không có mục tiêu gì ngoài việc chú ý." },
-      "getUp": { "label": "Dậy trong năm phút", "body": "Ánh sáng mờ, không màn hình. Sau đó quay lại giường." },
-      "breathe478": { "label": "Thở theo nhịp 4-7-8 trong sáu vòng", "body": "Nhịp điệu báo hiệu sự nghỉ ngơi." },
-      "talkToThera": { "label": "Trò chuyện với Thera", "body": "Nói ra điều gì khiến bạn thức. Không ai khác thức để nghe điều đó." }
+      "letThoughtsOut": {
+        "label": "Để những suy nghĩ tuôn ra trên giấy",
+        "body": "Bất cứ điều gì vẫn còn thức trong đầu bạn. Nó có thể đợi đến sáng."
+      },
+      "scanBody": {
+        "label": "Nằm yên và quét cơ thể",
+        "body": "Từ đầu đến chân, từ từ. Không có mục tiêu gì ngoài việc chú ý."
+      },
+      "getUp": {
+        "label": "Dậy trong năm phút",
+        "body": "Ánh sáng mờ, không màn hình. Sau đó quay lại giường."
+      },
+      "breathe478": {
+        "label": "Thở theo nhịp 4-7-8 trong sáu vòng",
+        "body": "Nhịp điệu báo hiệu sự nghỉ ngơi."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Nói ra điều gì khiến bạn thức. Không ai khác thức để nghe điều đó."
+      }
     },
     "numb": {
-      "holdColdTextured": { "label": "Cầm một thứ gì đó lạnh hoặc có kết cấu", "body": "Cảm giác trước cảm xúc. Không có áp lực phải cảm nhận nhiều hơn." },
-      "nameSound": { "label": "Gọi tên một thứ bạn nghe thấy", "body": "Để điều đó là đủ." },
-      "moveSlowly": { "label": "Di chuyển cơ thể chậm rãi trong một phút", "body": "Duỗi người, đi quanh phòng. Nhẹ nhàng, không tràn đầy năng lượng." },
-      "writeLine": { "label": "Viết một dòng về sự tê liệt", "body": "Ngay cả \"tôi không cảm thấy gì cả\" cũng được tính." },
-      "talkToThera": { "label": "Trò chuyện với Thera", "body": "Mô tả sự trống rỗng đó mà không cần phải sửa nó." }
+      "holdColdTextured": {
+        "label": "Cầm một thứ gì đó lạnh hoặc có kết cấu",
+        "body": "Cảm giác trước cảm xúc. Không có áp lực phải cảm nhận nhiều hơn."
+      },
+      "nameSound": {
+        "label": "Gọi tên một thứ bạn nghe thấy",
+        "body": "Để điều đó là đủ."
+      },
+      "moveSlowly": {
+        "label": "Di chuyển cơ thể chậm rãi trong một phút",
+        "body": "Duỗi người, đi quanh phòng. Nhẹ nhàng, không tràn đầy năng lượng."
+      },
+      "writeLine": {
+        "label": "Viết một dòng về sự tê liệt",
+        "body": "Ngay cả \"tôi không cảm thấy gì cả\" cũng được tính."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Mô tả sự trống rỗng đó mà không cần phải sửa nó."
+      }
     },
     "anxious": {
-      "askNowOrLater": { "label": "Hỏi: đang xảy ra bây giờ, hay có thể xảy ra?", "body": "Câu hỏi làm gián đoạn vòng lặp." },
-      "fourBreaths": { "label": "Bốn hơi thở chậm, thở ra dài hơn thở vào", "body": "Báo hiệu sự an toàn cho cơ thể." },
-      "writeWorry": { "label": "Viết nỗi lo trong một câu", "body": "Trên giấy, nó ngừng lớn lên." },
-      "stepOutside": { "label": "Ra ngoài hoặc mở cửa sổ", "body": "Không khí mát hơn thay đổi trạng thái nhanh hơn là suy nghĩ." },
-      "tryGrounding": { "label": "Thử tiếp đất thay vào đó", "body": "Đi vào các giác quan trước khi đến với suy nghĩ." },
-      "talkToThera": { "label": "Trò chuyện với Thera", "body": "Gọi tên to điều đang thúc đẩy nó." }
+      "askNowOrLater": {
+        "label": "Hỏi: đang xảy ra bây giờ, hay có thể xảy ra?",
+        "body": "Câu hỏi làm gián đoạn vòng lặp."
+      },
+      "fourBreaths": {
+        "label": "Bốn hơi thở chậm, thở ra dài hơn thở vào",
+        "body": "Báo hiệu sự an toàn cho cơ thể."
+      },
+      "writeWorry": {
+        "label": "Viết nỗi lo trong một câu",
+        "body": "Trên giấy, nó ngừng lớn lên."
+      },
+      "stepOutside": {
+        "label": "Ra ngoài hoặc mở cửa sổ",
+        "body": "Không khí mát hơn thay đổi trạng thái nhanh hơn là suy nghĩ."
+      },
+      "tryGrounding": {
+        "label": "Thử tiếp đất thay vào đó",
+        "body": "Đi vào các giác quan trước khi đến với suy nghĩ."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Gọi tên to điều đang thúc đẩy nó."
+      }
     },
     "overthinking": {
-      "circuitBreak": { "label": "Ngắt mạch — 60 giây", "body": "Đứng dậy, lắc người, nhìn sang phía bên kia phòng." },
-      "writeLoop": { "label": "Viết ra suy nghĩ lặp đi lặp lại", "body": "Đưa nó ra ngoài trước khi cố gắng ngắt nó." },
-      "setTimeSlot": { "label": "Đặt cho suy nghĩ một khung giờ", "body": "\"Tôi sẽ nghĩ về điều này lúc 6 giờ tối.\" Rồi để nó ở đó." },
-      "doTask": { "label": "Làm một việc nhỏ về mặt thể chất", "body": "Rửa bát, dọn dẹp, đi bộ ngắn. Cơ thể phá vỡ vòng lặp." },
-      "talkToThera": { "label": "Trò chuyện với Thera", "body": "Xem điều gì ẩn dưới vòng lặp đó." }
+      "circuitBreak": {
+        "label": "Ngắt mạch — 60 giây",
+        "body": "Đứng dậy, lắc người, nhìn sang phía bên kia phòng."
+      },
+      "writeLoop": {
+        "label": "Viết ra suy nghĩ lặp đi lặp lại",
+        "body": "Đưa nó ra ngoài trước khi cố gắng ngắt nó."
+      },
+      "setTimeSlot": {
+        "label": "Đặt cho suy nghĩ một khung giờ",
+        "body": "\"Tôi sẽ nghĩ về điều này lúc 6 giờ tối.\" Rồi để nó ở đó."
+      },
+      "doTask": {
+        "label": "Làm một việc nhỏ về mặt thể chất",
+        "body": "Rửa bát, dọn dẹp, đi bộ ngắn. Cơ thể phá vỡ vòng lặp."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Xem điều gì ẩn dưới vòng lặp đó."
+      }
     },
     "low": {
-      "oneActOfCare": { "label": "Một hành động chăm sóc nhỏ", "body": "Nước, hơi ấm, đi bộ ngắn. Chỉ một thôi." },
-      "nameWeight": { "label": "Gọi tên gánh nặng hôm nay bằng một từ", "body": "Bạn không cần giải thích nó." },
-      "messagePerson": { "label": "Nhắn tin cho một người, hai dòng", "body": "Không cần nói bạn đang buồn. Sự liên lạc mới là điều quan trọng." },
-      "writeWhatHelps": { "label": "Viết ra điều gì sẽ giúp ích ngay bây giờ", "body": "Ngay cả khi đó là \"tôi không biết\"." },
-      "talkToThera": { "label": "Trò chuyện với Thera", "body": "Một nơi để đặt sự nặng nề đó xuống." }
+      "oneActOfCare": {
+        "label": "Một hành động chăm sóc nhỏ",
+        "body": "Nước, hơi ấm, đi bộ ngắn. Chỉ một thôi."
+      },
+      "nameWeight": {
+        "label": "Gọi tên gánh nặng hôm nay bằng một từ",
+        "body": "Bạn không cần giải thích nó."
+      },
+      "messagePerson": {
+        "label": "Nhắn tin cho một người, hai dòng",
+        "body": "Không cần nói bạn đang buồn. Sự liên lạc mới là điều quan trọng."
+      },
+      "writeWhatHelps": {
+        "label": "Viết ra điều gì sẽ giúp ích ngay bây giờ",
+        "body": "Ngay cả khi đó là \"tôi không biết\"."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Một nơi để đặt sự nặng nề đó xuống."
+      }
     },
     "lonely": {
-      "writeLetter": { "label": "Viết lá thư không gửi", "body": "Cho bất kỳ ai bạn thực sự nhớ." },
-      "sendMessage": { "label": "Gửi một tin nhắn, không có mục đích gì", "body": "Cho một người bạn chưa nói chuyện trong một thời gian." },
-      "beAroundPeople": { "label": "Ở gần mọi người mà không cần nói chuyện", "body": "Một quán cà phê, một ghế đá công viên, một cửa hàng. Sự gần gũi là điều quan trọng." },
-      "sitInCircle": { "label": "Ngồi trong một Circle", "body": "Những người khác, một tuần tương tự." },
-      "talkToThera": { "label": "Trò chuyện với Thera", "body": "Không thay thế kết nối thật sự. Chỉ là một sự hiện diện ngay lúc này." }
+      "writeLetter": {
+        "label": "Viết lá thư không gửi",
+        "body": "Cho bất kỳ ai bạn thực sự nhớ."
+      },
+      "sendMessage": {
+        "label": "Gửi một tin nhắn, không có mục đích gì",
+        "body": "Cho một người bạn chưa nói chuyện trong một thời gian."
+      },
+      "beAroundPeople": {
+        "label": "Ở gần mọi người mà không cần nói chuyện",
+        "body": "Một quán cà phê, một ghế đá công viên, một cửa hàng. Sự gần gũi là điều quan trọng."
+      },
+      "sitInCircle": {
+        "label": "Ngồi trong một Circle",
+        "body": "Những người khác, một tuần tương tự."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Không thay thế kết nối thật sự. Chỉ là một sự hiện diện ngay lúc này."
+      }
     },
     "panicky": {
-      "coldWater": { "label": "Nước lạnh lên mặt hoặc cổ tay", "body": "Kích hoạt phản xạ lặn. Cách reset cơ thể nhanh nhất." },
-      "pressFeet": { "label": "Ấn mạnh bàn chân xuống sàn", "body": "Cảm nhận mặt đất. Ngay bây giờ bạn đang an toàn về mặt thể chất." },
-      "breatheOut": { "label": "Thở ra lâu hơn thở vào", "body": "Hít vào trong 4 giây. Thở ra trong 8 giây. Cho đến khi cơn sóng qua đi." },
-      "tryGrounding": { "label": "Thử tiếp đất thay vào đó", "body": "Các giác quan, từng cái một." },
-      "talkToThera": { "label": "Trò chuyện với Thera", "body": "Ở bên ai đó trong khi nó qua đi." }
+      "coldWater": {
+        "label": "Nước lạnh lên mặt hoặc cổ tay",
+        "body": "Kích hoạt phản xạ lặn. Cách reset cơ thể nhanh nhất."
+      },
+      "pressFeet": {
+        "label": "Ấn mạnh bàn chân xuống sàn",
+        "body": "Cảm nhận mặt đất. Ngay bây giờ bạn đang an toàn về mặt thể chất."
+      },
+      "breatheOut": {
+        "label": "Thở ra lâu hơn thở vào",
+        "body": "Hít vào trong 4 giây. Thở ra trong 8 giây. Cho đến khi cơn sóng qua đi."
+      },
+      "tryGrounding": {
+        "label": "Thử tiếp đất thay vào đó",
+        "body": "Các giác quan, từng cái một."
+      },
+      "talkToThera": {
+        "label": "Trò chuyện với Thera",
+        "body": "Ở bên ai đó trong khi nó qua đi."
+      }
     }
   },
   "anxious": {

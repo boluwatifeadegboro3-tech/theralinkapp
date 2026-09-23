@@ -65,5 +65,86 @@
     "thursday": "Giovedì",
     "friday": "Venerdì",
     "saturday": "Sabato"
+  },
+  "circlesPage": {
+    "title": "Cerchi tra Pari",
+    "subtitle": "Sessioni di gruppo moderate. Nessun messaggio privato. Confini sicuri.",
+    "pagePurpose": "Esplora esperienze simili alle tue in piccoli gruppi tra pari, moderati.",
+    "explainer": "I cerchi sono sessioni di gruppo dal vivo, guidate da un moderatore. Un moderatore formato avvia e guida ogni incontro. Vedrai il link per partecipare una volta che sarai membro.",
+    "riskFlagNotice": "L'accesso ai cerchi è temporaneamente limitato. Visita la <link>pagina Ottieni Aiuto</link>.",
+    "couldNotLoadCircles": "Non siamo riusciti a caricare i cerchi in questo momento. Potrebbe essersi verificato un problema con la tua connessione o dal nostro lato.",
+    "tryAgain": "Riprova",
+    "allSessionsFull": "Tutte le sessioni sono al completo",
+    "allCirclesFullNotice": "Tutti i cerchi per questo argomento sono attualmente al completo. Iscriviti alla lista d'attesa per essere avvisato quando si libera un posto o viene creato un nuovo cerchio.",
+    "anotherCircle": "un altro cerchio",
+    "premiumGate": {
+      "title": "I Cerchi tra Pari sono una Funzionalità Premium",
+      "description": "Connettiti con altri in percorsi simili al tuo in sessioni di gruppo moderate e sicure.",
+      "features": [
+        "11 topic-based support groups",
+        "Weekly live sessions",
+        "Professional moderation",
+        "Structured agendas"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Impossibile caricare i cerchi",
+      "couldNotLoadDesc": "Trascina per aggiornare o riprova più tardi.",
+      "errorTitle": "Errore",
+      "somethingWentWrong": "Qualcosa è andato storto.",
+      "onWaitlistTitle": "Sei in lista d'attesa",
+      "onWaitlistDesc": "Ti avviseremo quando si libera un posto o viene programmata un'altra sessione.",
+      "alreadyInCircleTitle": "Già in un cerchio",
+      "alreadyInCircleDesc": "Sei membro di {{circle}}. Lascialo prima per unirti a un altro.",
+      "oneCircleAtATime": "Puoi essere attivo in un solo cerchio alla volta. Lascia prima il tuo cerchio attuale.",
+      "alreadyMemberTitle": "Già membro",
+      "alreadyMemberDesc": "Sei già un membro attivo di questo cerchio.",
+      "joinedCircleTitle": "Ti sei unito al cerchio",
+      "joinedCircleDesc": "Benvenuto nel cerchio! Controlla il calendario per le prossime sessioni.",
+      "leftCircleTitle": "Hai lasciato il cerchio",
+      "leftCircleDesc": "Hai lasciato il cerchio.",
+      "welcomeToCircleTitle": "Benvenuto nel cerchio!",
+      "welcomeToCircleDesc": "Ora sei un membro attivo. Controlla il calendario per le prossime sessioni.",
+      "inviteDeclinedTitle": "Invito rifiutato",
+      "inviteDeclinedDesc": "Sei stato rimosso dalla lista d'attesa.",
+      "reportSubmittedTitle": "Segnalazione inviata",
+      "reportSubmittedDesc": "Grazie per averci aiutato a mantenere sicura la nostra comunità."
+    }
+  },
+  "communityRulesCard": {
+    "title": "Regole della Comunità",
+    "rules": [
+      "No self-harm instructions or graphic descriptions.",
+      "No diagnosis or medical advice.",
+      "Be respectful: no harassment, threats, hate, or coercion.",
+      "No solicitation, spam, or off-platform recruiting.",
+      "Follow session agendas and time limits.",
+      "Respect privacy. do not share personal details."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Agenda della Sessione: {{title}}",
+    "objective": "Obiettivo",
+    "sessionSteps": "Fasi della Sessione",
+    "guidedExercise": "Esercizio Guidato"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "Si è liberato un posto!",
+    "spotAvailableFor": "{{circleTitle}} ha un posto disponibile per te.",
+    "defaultCircleName": "Un cerchio",
+    "acceptJoin": "Accetta e Unisciti",
+    "decline": "Rifiuta",
+    "expired": "Scaduto",
+    "remainingHoursMinutes": "{{hours}}h {{minutes}}m rimanenti",
+    "remainingMinutes": "{{minutes}}m rimanenti"
+  },
+  "myCirclesSection": {
+    "heading": "Il Mio Cerchio",
+    "activeMember": "Membro Attivo",
+    "scheduleTBC": "Programma da definire",
+    "dayPlural": "{{day}}",
+    "joinSession": "Partecipa alla Sessione",
+    "noLinkYet": "Nessun link ancora",
+    "leave": "Lascia"
   }
 }

@@ -78,5 +78,21 @@
     "title": "Kỹ năng đề xuất hôm nay",
     "basedOn": "Dựa trên các lần điểm danh gần đây của bạn",
     "tryThis": "Thử ngay"
+  },
+  "skillsPanel": {
+    "description": "Những kỹ năng bạn luyện tập nhiều hơn một lần. Mỗi kỹ năng sẽ dễ dàng hơn khi bạn quay lại luyện tập, và quá trình luyện tập của bạn được lưu vào lịch sử.",
+    "searchPlaceholder": "Tìm kỹ năng",
+    "searchAriaLabel": "Tìm kỹ năng",
+    "categories": {
+      "all": "Tất cả",
+      "breathing": "Hít thở",
+      "grounding": "Kết nối thực tại",
+      "cognitive": "Tư duy",
+      "behavioral": "Hành động",
+      "emotional": "Cảm xúc",
+      "social": "Con người"
+    },
+    "noMatch": "Chưa có kỹ năng nào phù hợp.",
+    "clearSearch": "Xóa tìm kiếm"
   }
 }

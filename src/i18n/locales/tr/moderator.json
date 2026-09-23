@@ -61,5 +61,72 @@
     "inappropriateContent": "Uygunsuz İçerik",
     "privacyViolation": "Gizlilik İhlali",
     "other": "Diğer"
+  },
+  "moderatorPage": {
+    "heading": "Moderatör Konsolu",
+    "description": "Çevreleri yönetin, işaretleri inceleyin ve topluluğu güvende tutun.",
+    "flagsFull": "Risk İşaretleri",
+    "flagsShort": "İşaretler",
+    "circles": "Çevreler",
+    "strikes": "İhtarlar",
+    "logs": "Kayıtlar",
+    "couldNotLoad": "{{what}} yüklenemedi",
+    "tryAgain": "Lütfen tekrar deneyin.",
+    "flagResolved": "İşaret çözüldü",
+    "flagResolvedDescription": "Risk işareti çözüldü olarak işaretlendi.",
+    "failedToResolveFlag": "İşaret çözülemedi.",
+    "strikeAdded": "İhtar eklendi",
+    "strikeCount": "Kullanıcının artık {{count}} ihtarı var.",
+    "failedToAddStrike": "İhtar eklenemedi.",
+    "alreadyObserving": "Zaten gözlemliyorsunuz",
+    "alreadyObservingDescription": "Bu çevrede zaten bir gözlemcisiniz.",
+    "joinedAsObserver": "Gözlemci olarak katıldınız",
+    "joinedAsObserverDescription": "Artık bu çevrenin toplantı bağlantısına erişebilirsiniz.",
+    "failedToJoinObserver": "Gözlemci olarak katılınamadı.",
+    "leftCircle": "Çevreden ayrıldınız",
+    "leftCircleDescription": "Artık bu çevreyi gözlemlemiyorsunuz.",
+    "failedToLeaveCircle": "Çevreden ayrılınamadı.",
+    "noMeetingLink": "Toplantı bağlantısı yok",
+    "noMeetingLinkDescription": "Bu çevre için toplantı bağlantısı mevcut değil.",
+    "riskFlagsLoadLabel": "risk işaretleri",
+    "moderationLogsLoadLabel": "moderasyon kayıtları",
+    "circlesLoadLabel": "çevreler"
+  },
+  "moderatorHeader": {
+    "roleFull": "Moderatör"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Aktif Risk İşaretleri",
+    "activeCircles": "Aktif Çevreler",
+    "recentLogs": "Son Kayıtlar",
+    "usersWithStrikes": "İhtarlı Kullanıcılar"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Henüz moderasyon kaydı yok."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Kullanılabilir çevre yok."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Aktif risk işareti yok. Harika iş!"
+  },
+  "observableCircleCard": {
+    "observing": "Gözlemleniyor",
+    "joinMeeting": "Toplantıya Katıl",
+    "leaving": "Ayrılıyor...",
+    "leave": "Ayrıl",
+    "joining": "Katılıyor...",
+    "observe": "Gözlemle"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Kullanıcı",
+    "addStrike": "İhtar Ekle",
+    "confirmTitle": "İhtar Ekle",
+    "confirmDescription": "{{name}} kullanıcısına bir ihtar eklemek istediğinizden emin misiniz? Şu anda {{count}} ihtarı var.",
+    "defaultUserLower": "bu kullanıcı",
+    "cancel": "İptal"
+  },
+  "strikesTab": {
+    "noStrikes": "İhtarlı kullanıcı yok."
   }
 }

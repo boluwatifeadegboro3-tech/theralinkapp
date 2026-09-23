@@ -50,5 +50,78 @@
   "disclaimer": {
     "title": "Lưu ý quan trọng",
     "text": "Các đánh giá này chỉ nhằm mục đích sàng lọc và không phải là chẩn đoán y khoa. Vui lòng tham khảo ý kiến chuyên gia y tế để được đánh giá đúng cách."
+  },
+  "history": {
+    "cardTitle": "Lịch sử đánh giá",
+    "countLabel": "{{count}} lần đánh giá {{name}}",
+    "noneYet": "Chưa có đánh giá {{name}} nào",
+    "takeFirst": "Thực hiện đánh giá đầu tiên",
+    "scoreLabel": "Điểm: {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "Trong 2 tuần qua, bạn cảm thấy như thế nào trong khoảng thời gian sau...",
+    "introDass21": "Trong tuần qua, hãy đánh giá mức độ đúng của mỗi nhận định sau với bạn:",
+    "introCore10": "Trong tuần qua, những điều sau đúng với bạn đến mức nào?",
+    "introDefault": "Trong 2 tuần qua, bạn thường xuyên gặp phải những điều sau đây đến mức nào:",
+    "importantQuestion": "Câu hỏi quan trọng",
+    "selfHarmNotice": "Nếu bạn đang có ý nghĩ tự gây hại, hãy tìm kiếm sự hỗ trợ. Bạn có thể trò chuyện với chuyên viên tư vấn khủng hoảng bằng cách gọi hoặc nhắn tin đến 988 (Hoa Kỳ) hoặc liên hệ dịch vụ khẩn cấp tại địa phương.",
+    "point_one": "{{count}} điểm",
+    "point_other": "{{count}} điểm",
+    "submitting": "Đang gửi...",
+    "completeAssessment": "Hoàn tất đánh giá",
+    "saveErrorTitle": "Không thể lưu câu trả lời của bạn",
+    "saveErrorDescription": "Đã xảy ra sự cố khi lưu đánh giá này. Vui lòng thử lại."
+  },
+  "trend": {
+    "trendTitle": "Xu hướng {{name}}",
+    "needMoreData": "Hoàn thành ít nhất 2 đánh giá để xem xu hướng của bạn",
+    "notEnoughData": "Chưa đủ dữ liệu để hiển thị xu hướng",
+    "scoresOverTime": "Điểm {{name}} của bạn theo thời gian",
+    "pointsChange": "{{arrow}} {{amount}} điểm",
+    "scoreTooltip": "Điểm: {{score}} / {{max}}",
+    "zoneMinimal": "Tối thiểu",
+    "zoneMild": "Nhẹ",
+    "zoneModerate": "Trung bình",
+    "zoneModSevere": "Khá nặng",
+    "zoneSevere": "Nặng",
+    "zoneLow": "Thấp",
+    "zoneGood": "Tốt"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Lịch sử đánh giá",
+    "assessmentMetaTitle": "Đánh giá {{name}}",
+    "metaDescription": "Theo dõi sức khỏe tinh thần của bạn bằng các công cụ sàng lọc lâm sàng đã được kiểm chứng",
+    "intro": "Các công cụ sàng lọc dựa trên bằng chứng khoa học. Kết quả được bảo mật và chỉ chia sẻ với chuyên gia trị liệu đã kết nối với bạn.",
+    "lastScore": "Điểm gần nhất:",
+    "viewAllHistory": "Xem toàn bộ lịch sử",
+    "viewAllHistoryDesc": "Xem lại các đánh giá trước đây và theo dõi tiến trình của bạn theo thời gian",
+    "viewHistory": "Xem lịch sử",
+    "takesAbout": "Đánh giá này mất khoảng {{minutes}} phút.",
+    "questionsCount": "{{count}} câu hỏi",
+    "scoredRange": "mỗi câu tính điểm từ 0–{{max}}, tối đa {{maxScore}}.",
+    "higherScoresBetter": "Điểm càng cao cho thấy sức khỏe tinh thần càng tốt.",
+    "threeSubscales": "Ba thang đo phụ: Trầm cảm, Lo âu và Căng thẳng.",
+    "core10Range": "Điểm trung bình ≤1,0 nằm trong ngưỡng lành mạnh.",
+    "privacyNote": "Câu trả lời của bạn được bảo mật và chỉ hiển thị với bạn cùng chuyên gia trị liệu bạn đã kết nối.",
+    "previousResult": "Kết quả trước đó",
+    "cancel": "Hủy",
+    "badges": {
+      "depression": "Trầm cảm",
+      "anxiety": "Lo âu",
+      "wellbeing": "Sức khỏe tinh thần",
+      "dass21": "Trầm cảm · Lo âu · Căng thẳng",
+      "core10": "Mức độ căng thẳng tâm lý",
+      "ors": "Kết quả buổi trị liệu",
+      "srs": "Liên minh trị liệu"
+    },
+    "descriptions": {
+      "phq9": "Bảng câu hỏi Sức khỏe Bệnh nhân-9 (PHQ-9). Tiêu chuẩn vàng để sàng lọc trầm cảm",
+      "gad7": "Rối loạn Lo âu Lan tỏa-7 (GAD-7). Thước đo mức độ lo âu đã được kiểm chứng",
+      "who5": "Chỉ số Sức khỏe tinh thần WHO (WHO-5). Đo lường sức khỏe tâm lý tích cực",
+      "dass21": "DASS-21. Ba thang đo phụ đã được kiểm chứng trong một đánh giá toàn diện",
+      "core10": "CORE-10. Thước đo mức độ căng thẳng theo chuẩn BACP, được sử dụng rộng rãi trong trị liệu tại Anh",
+      "ors": "ORS. Thước đo kết quả nhanh gồm 4 mục cho đầu mỗi buổi trị liệu",
+      "srs": "SRS. Thước đo liên minh trị liệu nhanh gồm 4 mục cho cuối mỗi buổi trị liệu"
+    }
   }
 }

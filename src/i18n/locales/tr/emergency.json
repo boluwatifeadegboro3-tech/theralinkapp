@@ -102,5 +102,100 @@
   "tagExit.describeTrigger": "Or describe what triggered this...",
   "tagExit.continue": "Continue",
   "spiralChat.okayForNow": "I'm okay for now",
-  "spiralChat.shareMind": "Share what's on your mind..."
+  "spiralChat.shareMind": "Share what's on your mind...",
+  "crisisEscalation": {
+    "notAlone": "Yalnız değilsin",
+    "message": "Hissettiklerin önemli. Lütfen yardımcı olabilecek biriyle konuş. hemen şimdi.",
+    "viewAllResources": "Tüm kriz kaynaklarını görüntüle",
+    "continueWithTools": "Destek araçlarıyla devam et",
+    "resources": {
+      "samaritans": {
+        "description": "Ücretsiz, 7/24, gizli"
+      },
+      "crisisTextLine": {
+        "name": "Kriz Mesaj Hattı",
+        "display": "85258 numarasına SHOUT yazın"
+      },
+      "emergencyServices": {
+        "description": "Yakın tehlike"
+      }
+    }
+  },
+  "customSituationAI": {
+    "hereIsWhatISee": "İşte gördüklerim",
+    "talkToThera": "Bunu Thera ile konuş",
+    "fallbackAnalysis": "Zor bir şey yaşadığını görebiliyorum. İşte şu anda yardımcı olabilecek şeyler:\n\n1. **Kendini topraklara bağla**. Her iki ayağını da yere düz bas, üç yavaş nefes al\n2. **Hissettiğini adlandır**. Yüksek sesle söyle: \"...hissediyorum\"\n3. **Küçük bir adım at**. Su iç, dışarı çık veya güvendiğin birine mesaj at\n\nHer şeyi şimdi çözmek zorunda değilsin."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Daha sonra kontrol edelim mi?",
+    "description": "Nasıl hissettiğini görmek için 2 saat sonra sana nazik bir hatırlatma gönderebiliriz.",
+    "yesRemindMe": "Evet, hatırlat",
+    "scheduling": "Planlanıyor...",
+    "confirmed": "2 saat sonra seninle iletişime geçeceğiz"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "Bu bir sarmal.",
+    "youAreHere": "Buradasın."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Hızlı yansıma",
+    "whatDidYouLearn": "Ne öğrendin?",
+    "whatHelpedMost": "En çok ne yardımcı oldu?",
+    "learningOptions": {
+      "handle": "Bununla başa çıkabilirim",
+      "support": "Desteğe ihtiyacım var",
+      "rest": "Dinlenmeye ihtiyacım var",
+      "pass": "Geçecek"
+    },
+    "helpfulOptions": {
+      "naming": "Adlandırmak",
+      "reframing": "Yeniden çerçevelemek",
+      "action": "Eylem adımı",
+      "thera": "Thera ile konuşmak"
+    }
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Aşama {{current}}/{{total}}",
+    "ready": "Hazır",
+    "next": "İleri →"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Yavaşça nefes al...",
+      "breatheOut": "Yavaşça nefes ver...",
+      "safeHere": "Güvendesin. Buradasın."
+    },
+    "grounding": {
+      "see": "Etrafına bak. Görebildiğin 5 şeyi say.",
+      "touch": "Yakınındaki bir şeye dokun. 4 dokuyu fark et.",
+      "listen": "Dinle. Etrafındaki 3 sesi fark et.",
+      "smell": "Koklayabildiğin 2 şeyi fark et.",
+      "taste": "Tadabildiğin 1 şeyi fark et.",
+      "groundedPresent": "Topraklandın. Buradasın."
+    },
+    "bodyScan": {
+      "feet": "Ayaklarının yerde olduğunu hisset.",
+      "legs": "Bacaklarını gevşet. Ağırlaşmalarına izin ver.",
+      "belly": "Karnını yumuşat. Gerginliği bırak.",
+      "shoulders": "Omuzlarını aşağı indir.",
+      "jaw": "Çenendeki sıkılığı gevşet.",
+      "forehead": "Alnını gevşet."
+    },
+    "exitCalmingExercise": "Sakinleştirme egzersizinden çık",
+    "safeHereTitle": "Burada güvendesin",
+    "chooseWhatFeelsRight": "Şu anda sana en doğru hissettireni seç.",
+    "startBreathingAria": "Nefes Sıfırlamayı Başlat: 60 saniyelik tempolu nefes alma",
+    "breathingResetTitle": "Nefes Sıfırlama",
+    "startGroundingAria": "5-4-3-2-1 Topraklamayı Başlat: duyusal farkındalık egzersizi",
+    "groundingDesc": "Duyusal farkındalık egzersizi",
+    "startBodyScanAria": "Hızlı Vücut Taramasını Başlat: 45 saniyede gerginliği bırak",
+    "bodyScanTitle": "Hızlı Vücut Taraması",
+    "bodyScanDesc": "45 saniyede gerginliği bırak",
+    "wantToTalkInstead": "Bunun yerine konuşarak mı çözmek istersin?",
+    "youDidIt": "Başardın",
+    "takeAMoment": "Bir an dur. Buradasın. İyisin.",
+    "tryAnotherExercise": "Başka Bir Egzersiz Dene",
+    "feelingBetter": "Daha İyi Hissediyorum",
+    "stillStrugglingTalk": "Hâlâ zorlanıyor musun? Konuşarak çöz"
+  }
 }

@@ -16,6 +16,27 @@
       "circles": "Lingkaran"
     }
   },
+  "profilePage": {
+    "title": "Profil",
+    "description": "Identitas dan kemajuan Theralink Anda.",
+    "focusAreas": "Area Fokus",
+    "focusAreasSelected": "{{count}} dipilih. Ketuk untuk memperbarui.",
+    "focusAreasEmpty": "Beri tahu Theralink apa yang sedang Anda jalani sekarang.",
+    "settingsLinkTitle": "Pengaturan",
+    "settingsLinkDescription": "Preferensi, notifikasi, privasi, keamanan, dan lainnya.",
+    "connectTherapist": "Terhubung dengan terapis",
+    "theraTone": "Bagaimana Thera berbicara dengan Anda",
+    "founderView": "Tampilan pendiri →",
+    "couldNotSaveNickname": "Tidak dapat menyimpan nama panggilan",
+    "couldNotSaveLocation": "Tidak dapat menyimpan lokasi",
+    "couldNotSave": "Tidak dapat menyimpan",
+    "invalidNickname": "Nama panggilan tidak valid",
+    "invalidNicknameDescription": "Nama panggilan hanya boleh berisi huruf, angka, spasi, tanda hubung, dan garis bawah.",
+    "settingsSaved": "Pengaturan disimpan",
+    "settingsSavedDescription": "Perubahan Anda telah disimpan.",
+    "genericError": "Kesalahan",
+    "genericErrorDescription": "Terjadi kesalahan."
+  },
   "subscription": {
     "title": "Langganan",
     "description": "Kelola langganan Theralink Anda"
@@ -38,6 +59,13 @@
     "weeklySummary": "Ringkasan kemajuan mingguan",
     "milestones": "Notifikasi pencapaian"
   },
+  "notificationSettingsPage": {
+    "pageTitle": "Pengaturan notifikasi · Theralink",
+    "pageDescription": "Kelola preferensi notifikasi Anda.",
+    "heading": "Pengaturan notifikasi",
+    "subheading": "Kontrol pengingat, dorongan, dan email yang dikirim Theralink kepada Anda.",
+    "couldNotSave": "Tidak dapat menyimpan"
+  },
   "appearance": {
     "title": "Tampilan",
     "description": "Sesuaikan tampilan Theralink",
@@ -53,38 +81,6 @@
     "description": "Pilih bahasa pilihan Anda",
     "current": "Bahasa saat ini",
     "select": "Pilih bahasa"
-  },
-  "circles": {
-    "title": "Lingkaran Saya",
-    "description": "Kelola keanggotaan lingkaran Anda"
-  },
-  "privacy": {
-    "title": "Privasi & Data",
-    "description": "Kontrol pengaturan data dan privasi Anda"
-  },
-  "security": {
-    "title": "Keamanan",
-    "description": "Keamanan kata sandi dan akun",
-    "changePassword": "Ubah Kata Sandi"
-  },
-  "moreFeatures": {
-    "title": "Fitur Lainnya",
-    "description": "Jelajahi opsi dukungan tambahan",
-    "findTherapist": "Cari Terapis",
-    "enterprisePortal": "Portal Perusahaan"
-  },
-  "consoleAccess": {
-    "title": "Akses Konsol",
-    "description": "Anda memiliki akses profesional di platform ini.",
-    "therapistPortal": "Portal Terapis",
-    "moderatorConsole": "Konsol Moderator",
-    "adminConsole": "Konsol Admin"
-  },
-  "dangerZone": {
-    "title": "Zona Berbahaya",
-    "description": "Tindakan akun yang tidak dapat diubah",
-    "deleteAccount": "Hapus Akun",
-    "deleteWarning": "Tindakan ini tidak dapat dibatalkan. Semua data Anda akan dihapus secara permanen."
   },
   "tone": {
     "title": "Bagaimana Thera berbicara denganmu",
@@ -127,6 +123,362 @@
         "label": "Aku tidak masalah dengan ketegasan bila diperlukan",
         "hint": "Thera boleh berterus terang, bahkan tegas, saat menyebut suatu pola lebih membantu daripada penghiburan. Tidak pernah dalam percakapan tentang keselamatan."
       }
+    }
+  },
+  "circles": {
+    "title": "Lingkaran Saya",
+    "description": "Kelola keanggotaan lingkaran Anda"
+  },
+  "privacy": {
+    "title": "Privasi & Data",
+    "description": "Kontrol pengaturan data dan privasi Anda"
+  },
+  "security": {
+    "title": "Keamanan",
+    "description": "Keamanan kata sandi dan akun",
+    "changePassword": "Ubah Kata Sandi"
+  },
+  "moreFeatures": {
+    "title": "Fitur Lainnya",
+    "description": "Jelajahi opsi dukungan tambahan",
+    "findTherapist": "Cari Terapis",
+    "enterprisePortal": "Portal Perusahaan"
+  },
+  "consoleAccess": {
+    "title": "Akses Konsol",
+    "description": "Anda memiliki akses profesional di platform ini.",
+    "therapistPortal": "Portal Terapis",
+    "moderatorConsole": "Konsol Moderator",
+    "adminConsole": "Konsol Admin"
+  },
+  "dangerZone": {
+    "title": "Zona Berbahaya",
+    "description": "Tindakan akun yang tidak dapat diubah",
+    "deleteAccount": "Hapus Akun",
+    "deleteWarning": "Tindakan ini tidak dapat dibatalkan. Semua data Anda akan dihapus secara permanen."
+  },
+  "aiConsentSettings": {
+    "intro": "Anda yang memilih apa yang dapat dilakukan AI Theralink. Pengaturan ini diterapkan di server kami, bukan hanya di aplikasi. Konten Anda tidak pernah digunakan untuk melatih model AI.",
+    "rows": {
+      "aiFeatures": {
+        "title": "Dukungan AI (Thera)",
+        "description": "Matikan untuk menghentikan semua fitur AI. Tidak ada yang Anda tulis dikirim ke model AI selama ini dimatikan."
+      },
+      "personalization": {
+        "title": "Saran personal",
+        "description": "Memungkinkan Thera menggunakan check-in dan refleksi Anda untuk membentuk Fokus Hari Ini dan wawasan."
+      },
+      "memory": {
+        "title": "Ingat hal-hal di antara sesi",
+        "description": "Menyimpan catatan singkat tentang apa yang penting bagi Anda sehingga Anda tidak perlu mengulanginya."
+      },
+      "therapistSharing": {
+        "title": "Bagikan ringkasan dengan terapis saya",
+        "description": "Hanya berlaku jika Anda terhubung dengan terapis. Mengontrol ringkasan sesi otomatis dan intisari."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "Laporkan bug",
+    "description": "Beri tahu kami apa yang salah. Laporan Anda langsung dikirim ke tim TheraLink.",
+    "placeholder": "Apa yang terjadi? Di layar mana? Apa yang Anda harapkan?",
+    "emailLink": "Atau kirimkan email kepada kami dengan lampiran",
+    "sending": "Mengirim…",
+    "submit": "Kirim laporan",
+    "errors": {
+      "tooShort": "Mohon jelaskan masalahnya dengan lebih detail.",
+      "notSignedIn": "Anda harus masuk untuk melaporkan bug."
+    },
+    "toasts": {
+      "sendFailed": "Tidak dapat mengirim laporan. Silakan kirim email ke info@theralinkapp.me sebagai gantinya.",
+      "sent": "Terima kasih — laporan Anda telah dikirim ke tim."
+    }
+  },
+  "circleMemberships": {
+    "title": "Lingkaran Saya",
+    "description": "Lingkaran dukungan sebaya yang telah Anda ikuti.",
+    "loading": "Memuat...",
+    "emptyState": "Anda belum bergabung dengan lingkaran sebaya mana pun.",
+    "browseCircles": "Jelajahi Lingkaran",
+    "browseMoreCircles": "Jelajahi Lebih Banyak Lingkaran",
+    "waitlistBadge": "Daftar Tunggu",
+    "leaveDialog": {
+      "title": "Keluar dari Lingkaran?",
+      "description": "Apakah Anda yakin ingin keluar dari \"{{title}}\"? Anda selalu dapat bergabung kembali nanti, tetapi Anda mungkin akan ditempatkan di daftar tunggu.",
+      "leaving": "Keluar...",
+      "confirm": "Keluar dari Lingkaran"
+    },
+    "toasts": {
+      "errorTitle": "Kesalahan",
+      "leaveFailed": "Tidak dapat keluar dari lingkaran. Silakan coba lagi.",
+      "leftTitle": "Keluar dari lingkaran",
+      "leftDescription": "Anda telah keluar dari \"{{title}}\""
+    }
+  },
+  "connectTherapistCard": {
+    "title": "Terhubung dengan terapis",
+    "descriptionConnected": "Anda telah terhubung. Semua yang Anda pilih untuk dibagikan akan sampai kepada mereka.",
+    "descriptionNotConnected": "Punya undangan dari terapis Anda? Tambahkan tautan atau kodenya di sini.",
+    "connectedWithPrefix": "Terhubung dengan",
+    "defaultTherapistName": "terapis Anda",
+    "view": "Lihat",
+    "findTherapist": "Atau cari terapis"
+  },
+  "dangerZoneCard": {
+    "title": "Zona Berbahaya",
+    "description": "Menghapus akun Anda akan menganonimkan data Anda. Log yang berkaitan dengan keamanan mungkin tetap disimpan.",
+    "deleteAccount": "Hapus Akun",
+    "notAuthenticatedError": "Tidak terautentikasi",
+    "genericError": "Terjadi kesalahan.",
+    "dialog": {
+      "title": "Hapus Akun?",
+      "description": "Tindakan ini tidak dapat dibatalkan. Data profil Anda akan dianonimkan, tetapi log yang berkaitan dengan keamanan mungkin tetap disimpan untuk kepatuhan.",
+      "deleting": "Menghapus...",
+      "confirm": "Ya, Hapus Akun Saya"
+    },
+    "toasts": {
+      "deletedTitle": "Akun dihapus",
+      "deletedDescription": "Akun Anda telah dihapus secara permanen.",
+      "errorTitle": "Kesalahan"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "Keterlihatan",
+    "sectionHeading": "Mudah ditemukan oleh klien baru",
+    "sectionDescription": "Theralink dapat mencantumkan Anda di halaman publik 'Temukan Terapis' kami. Anda yang mengontrol apakah ingin dicantumkan. Perubahan aktif secara instan.",
+    "listMeLabel": "Cantumkan saya di halaman Temukan Terapis milik Theralink",
+    "liveBadge": "Aktif",
+    "allFieldsRequired": "Semua kolom wajib diisi agar profil aktif. Perubahan disimpan dan dipublikasikan ulang secara instan.",
+    "displayNameLabel": "Nama tampilan publik",
+    "photoLabel": "Foto",
+    "modalityLabel": "Modalitas",
+    "modalityPlaceholder": "mis. Integratif",
+    "regionLabel": "Wilayah atau kota (Inggris)",
+    "regionPlaceholder": "mis. London, Manchester",
+    "bioLabel": "Bio publik (2 kalimat, maks 280 karakter)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "Bahasa yang dikuasai",
+    "accreditationBodyLabel": "Badan akreditasi",
+    "accreditationBodyPlaceholder": "mis. BACP",
+    "accreditationNumberLabel": "Nomor registrasi",
+    "showAccreditationLabel": "Tampilkan akreditasi saya secara publik",
+    "focusAreasLabel": "Apa yang saya bantu",
+    "focusAreasPlaceholder": "Tambahkan pilihan Anda sendiri (mis. Kecemasan pascamelahirkan). Tekan Enter",
+    "sessionFormatLabel": "Format sesi",
+    "acceptingClientsLabel": "Saat ini menerima klien baru",
+    "saving": "Menyimpan…",
+    "saveChanges": "Simpan perubahan",
+    "saveAndGoLive": "Simpan dan aktifkan",
+    "deleteProfileButton": "Hapus profil publik saya",
+    "deleteProfileHint": "Menghapus Anda dari Temukan Terapis dan menghapus detail listing publik Anda. Akun Anda tetap utuh.",
+    "confirmDeleteProfile": "Hapus profil publik Anda?\n\nIni akan menghapus Anda dari Temukan Terapis dan menghapus detail listing publik Anda (foto, bio, area fokus, dll). Akun dan data privat Anda tidak akan terpengaruh. Anda dapat membuat ulang listing Anda kapan saja.",
+    "modalitySuggestions": [
+      "Integratif",
+      "CBT",
+      "Psikodinamik",
+      "Berpusat pada Klien",
+      "Humanistik",
+      "EMDR",
+      "Skema"
+    ],
+    "languageOptions": [
+      "Inggris",
+      "Spanyol",
+      "Prancis",
+      "Jerman",
+      "Italia",
+      "Portugis",
+      "Polandia",
+      "Arab",
+      "Urdu",
+      "Hindi",
+      "Mandarin",
+      "Kanton"
+    ],
+    "sessionFormats": {
+      "in_person": "Tatap muka",
+      "online": "Online",
+      "both": "Keduanya"
+    },
+    "toasts": {
+      "updateFailedTitle": "Gagal memperbarui listing Anda",
+      "notChangedTitle": "Listing Anda tidak berubah",
+      "notChangedDescription": "Silakan coba lagi, atau hubungi dukungan di info@theralinkapp.me jika ini terus terjadi.",
+      "liveTitle": "Anda kini aktif di Temukan Terapis",
+      "liveAddDetails": "Tambahkan detail Anda di bawah ini agar klien melihat profil lengkap.",
+      "removedTitle": "Dihapus dari halaman publik",
+      "removedDescription": "Anda tidak akan muncul di Temukan Terapis.",
+      "uploadFailedTitle": "Unggahan gagal",
+      "allFieldsRequiredTitle": "Semua kolom wajib diisi",
+      "allFieldsRequiredDescription": "Mohon lengkapi setiap kolom sebelum mengaktifkan profil.",
+      "bioTooLongTitle": "Bio terlalu panjang",
+      "bioTooLongDescription": "Mohon jaga bio Anda tetap di bawah 280 karakter.",
+      "errorTitle": "Kesalahan",
+      "savedNotListedTitle": "Tersimpan, tetapi belum dicantumkan",
+      "liveClientsDescription": "Klien kini dapat menemukan dan mengirim pesan kepada Anda.",
+      "profileDeletedTitle": "Profil publik dihapus",
+      "profileDeletedDescription": "Anda tidak lagi tercantum di Temukan Terapis."
+    }
+  },
+  "notificationSettingsCard": {
+    "title": "Notifikasi",
+    "description": "Pilih pembaruan apa yang ingin Anda terima.",
+    "dailyQuote": {
+      "label": "Kutipan Inspiratif Harian",
+      "description": "Terima kutipan motivasi personal setiap hari"
+    },
+    "circleReminders": {
+      "label": "Pengingat Sesi Lingkaran",
+      "description": "Dapatkan notifikasi sebelum sesi lingkaran sebaya Anda"
+    },
+    "weeklySummary": {
+      "label": "Ringkasan Kemajuan Mingguan",
+      "description": "Terima ringkasan mingguan perjalanan kesejahteraan Anda"
+    },
+    "milestones": {
+      "label": "Pencapaian Tonggak",
+      "description": "Rayakan saat Anda mencapai pencapaian baru"
+    },
+    "checkinReminder": {
+      "label": "Pengingat Check-in Harian",
+      "description": "Dorongan lembut untuk menyelesaikan check-in harian Anda"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "Waktu dorongan pilihan",
+    "description": "Kapan kami sebaiknya mengingatkan Anda? Hambatan menurunkan tingkat check-in, jadi kami membatasinya menjadi satu dorongan lembut per hari.",
+    "sendLabel": "Kirim dorongan harian saya pada…",
+    "placeholder": "Pilih waktu",
+    "options": {
+      "morning": "Pagi (sekitar pukul 09.00)",
+      "lunchtime": "Siang (sekitar pukul 13.00)",
+      "evening": "Malam (sekitar pukul 19.00)",
+      "off": "Mati. Jangan ingatkan saya"
+    },
+    "toasts": {
+      "saveFailedTitle": "Tidak dapat menyimpan"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "Hapus Riwayat Check-in",
+    "clearHistoryDescription": "Hapus secara permanen semua check-in suasana hati Anda",
+    "clearButton": "Hapus",
+    "retentionNotice": "Beberapa data yang berkaitan dengan keamanan mungkin tetap disimpan sesuai dengan kebijakan platform.",
+    "dialog": {
+      "title": "Hapus Riwayat Check-in?",
+      "description": "Ini akan menghapus secara permanen semua check-in suasana hati Anda. Tindakan ini tidak dapat dibatalkan. Data tren dan wawasan Anda akan direset.",
+      "clearing": "Menghapus...",
+      "confirm": "Ya, Hapus Riwayat"
+    },
+    "toasts": {
+      "clearedTitle": "Check-in dihapus",
+      "clearedDescription": "Riwayat check-in Anda telah dihapus.",
+      "errorTitle": "Kesalahan",
+      "errorDescription": "Tidak dapat menghapus check-in. Silakan coba lagi."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "Pengingat",
+    "unsupportedDescription": "Perangkat atau peramban ini tidak mendukung notifikasi. Anda tetap dapat menggunakan Theralink secara normal — tidak ada yang bergantung pada pengingat.",
+    "supportedDescription": "Dorongan lembut di perangkat ini. Anda memilih waktunya, dan Anda dapat mematikan semuanya dengan satu sakelar.",
+    "master": {
+      "label": "Notifikasi",
+      "blockedDescription": "Diblokir oleh peramban Anda. Izinkan notifikasi untuk Theralink di pengaturan peramban Anda untuk mengaktifkan ini.",
+      "enabledDescription": "Aktifkan pengingat untuk perangkat ini."
+    },
+    "dailyReminder": {
+      "label": "Pengingat check-in harian",
+      "description": "Hanya dikirim jika Anda belum check-in."
+    },
+    "reminderTime": {
+      "label": "Waktu pengingat",
+      "description": "Dikirim dalam waktu lokal Anda."
+    },
+    "weeklyProgress": {
+      "label": "Kemajuan mingguan",
+      "description": "Gambaran Minggu pagi tentang bagaimana minggu Anda berjalan."
+    },
+    "focusReminders": {
+      "label": "Pengingat fokus",
+      "description": "Saat fokus yang Anda pilih mencapai akhir jangka waktunya."
+    },
+    "toasts": {
+      "notEnabledTitle": "Notifikasi belum diaktifkan",
+      "blockedDescription": "Peramban Anda memblokir notifikasi untuk Theralink. Anda dapat mengizinkannya di pengaturan peramban Anda.",
+      "genericFailDescription": "Kami tidak dapat mengaktifkan notifikasi saat ini.",
+      "onTitle": "Notifikasi aktif",
+      "onDescription": "Kami hanya akan mengirim apa yang Anda pilih di bawah ini.",
+      "offTitle": "Notifikasi mati"
+    }
+  },
+  "securityHealthCard": {
+    "title": "Kesehatan keamanan",
+    "descriptionAllClear": "Semuanya terlihat baik. Kami akan memberi tahu Anda jika ada yang perlu perhatian.",
+    "descriptionIssues": "Beberapa hal yang dapat Anda perbaiki dalam satu ketukan untuk menjaga keamanan akun Anda.",
+    "checking": "Memeriksa akun Anda…",
+    "allClear": "Semua aman",
+    "checks": {
+      "emailNotVerified": {
+        "title": "Email belum diverifikasi",
+        "detail": "Verifikasi email Anda untuk memulihkan akun Anda jika suatu saat Anda kehilangan akses."
+      },
+      "resendLink": "Kirim ulang tautan",
+      "sending": "Mengirim…",
+      "twoStepOff": {
+        "title": "Verifikasi dua langkah sedang mati",
+        "detail": "Tambahkan kode dari aplikasi autentikator ke setiap kali masuk."
+      },
+      "turnOn": "Aktifkan",
+      "staleSignIn": {
+        "title": "Sudah lama sejak Anda terakhir masuk",
+        "detail": "Sudah lebih dari 30 hari. Masuk kembali untuk menyegarkan sesi Anda."
+      },
+      "reauthenticate": "Autentikasi ulang",
+      "changePassword": {
+        "title": "Perbarui kata sandi Anda",
+        "detail": "Kebiasaan baik setiap beberapa bulan. Pilih sesuatu yang panjang dan unik."
+      },
+      "change": "Ubah"
+    },
+    "toasts": {
+      "verificationSentTitle": "Verifikasi terkirim",
+      "verificationSentDescription": "Periksa {{email}} untuk tautannya.",
+      "resendFailedTitle": "Gagal mengirim ulang"
+    }
+  },
+  "tourReplayCard": {
+    "title": "Tur produk",
+    "therapistDescription": "Panduan konsol Anda: klien, permintaan, sesi, catatan, tugas, dan cara ditemukan.",
+    "clientDescription": "Panduan Theralink: check-in, Thera, alat Anda, jalur terpandu, dan kemajuan.",
+    "cta": "Ikuti tur lagi"
+  },
+  "twoStepVerificationCard": {
+    "title": "Verifikasi dua langkah",
+    "description": "Tambahkan kode ekstra dari aplikasi autentikator setiap kali masuk. Sangat disarankan untuk akun terapis.",
+    "checking": "Memeriksa…",
+    "enabledLabel": "Aktif",
+    "turnOff": "Matikan",
+    "notEnabledLabel": "Belum aktif",
+    "setUp": "Siapkan",
+    "confirmDisable": "Matikan verifikasi dua langkah? Ini mengurangi keamanan akun Anda.",
+    "qrAlt": "Kode QR verifikasi dua langkah",
+    "manualCodeLabel": "Atau masukkan kode ini secara manual:",
+    "codeLabel": "Kode 6 digit",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "Verifikasi & aktifkan",
+    "dialog": {
+      "title": "Siapkan verifikasi dua langkah",
+      "description": "Pindai kode QR dengan aplikasi autentikator (1Password, Authy, Google Authenticator), lalu masukkan kode 6 digit yang ditampilkan."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "Sudah aktif",
+      "alreadyEnabledDescription": "Verifikasi dua langkah sudah aktif untuk akun ini.",
+      "enrollFailedTitle": "Tidak dapat memulai pendaftaran",
+      "enabledTitle": "Verifikasi dua langkah diaktifkan",
+      "enabledDescription": "Anda akan diminta kode pada masuk berikutnya.",
+      "verificationFailedTitle": "Verifikasi gagal",
+      "disableFailedTitle": "Tidak dapat menonaktifkan",
+      "disabledTitle": "Verifikasi dua langkah dimatikan"
     }
   }
 }

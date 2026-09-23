@@ -102,5 +102,119 @@
   "tagExit.describeTrigger": "Or describe what triggered this...",
   "tagExit.continue": "Continue",
   "spiralChat.okayForNow": "I'm okay for now",
-  "spiralChat.shareMind": "Share what's on your mind..."
+  "spiralChat.shareMind": "Share what's on your mind...",
+  "crisisEscalation": {
+    "notAlone": "Je staat er niet alleen voor",
+    "message": "Wat je voelt doet ertoe. Praat alsjeblieft met iemand die je nu kan helpen.",
+    "viewAllResources": "Bekijk alle crisismiddelen",
+    "continueWithTools": "Doorgaan met ondersteuningstools",
+    "resources": {
+      "samaritans": {
+        "description": "Gratis, 24/7, vertrouwelijk"
+      },
+      "crisisTextLine": {
+        "description": "Sms-ondersteuning, 24/7",
+        "display": "Sms SHOUT naar 85258"
+      },
+      "emergencyServices": {
+        "name": "Alarmdiensten",
+        "description": "Direct gevaar"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "Je situatie wordt geanalyseerd...",
+    "hereIsWhatISee": "Dit is wat ik zie",
+    "talkToThera": "Praat hierover met Thera",
+    "continue": "Doorgaan",
+    "fallbackAnalysis": "Ik zie dat je iets moeilijks doormaakt. Dit zou nu kunnen helpen:\n\n1. **Aard jezelf**. Zet beide voeten plat op de grond, neem drie langzame ademhalingen\n2. **Benoem wat je voelt**. Zeg het hardop: \"Ik voel me...\"\n3. **Eén kleine actie**. Drink water, ga naar buiten, of sms iemand die je vertrouwt\n\nJe hoeft nu niet alles uit te zoeken."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Later checken hoe het gaat?",
+    "description": "We kunnen je over 2 uur een zachte herinnering sturen om te zien hoe je je voelt.",
+    "yesRemindMe": "Ja, herinner me eraan",
+    "scheduling": "Wordt ingepland...",
+    "skip": "Overslaan",
+    "confirmed": "We nemen over 2 uur contact met je op"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "Dit is een neerwaartse spiraal.",
+    "youAreHere": "Je bent hier."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Korte reflectie",
+    "whatDidYouLearn": "Wat heb je geleerd?",
+    "almostDone": "Bijna klaar",
+    "whatHelpedMost": "Wat hielp het meest?",
+    "learningOptions": {
+      "handle": "Ik kan het aan",
+      "support": "Ik heb steun nodig",
+      "rest": "Ik heb rust nodig",
+      "pass": "Het gaat voorbij"
+    },
+    "helpfulOptions": {
+      "breathing": "Ademhaling",
+      "naming": "Het benoemen",
+      "reframing": "Herkaderen",
+      "action": "De actiestap",
+      "thera": "Praten met Thera"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Adem in",
+    "hold": "Vasthouden",
+    "breatheOut": "Adem uit"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Fase {{current}}/{{total}}",
+    "ready": "Klaar",
+    "next": "Volgende →",
+    "continue": "Doorgaan"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Spiraal-onderbreking"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Adem langzaam in...",
+      "hold": "Vasthouden...",
+      "breatheOut": "Adem langzaam uit...",
+      "safeHere": "Je bent veilig. Je bent hier."
+    },
+    "grounding": {
+      "see": "Kijk om je heen. Benoem 5 dingen die je ziet.",
+      "touch": "Raak iets in je buurt aan. Merk 4 texturen op.",
+      "listen": "Luister. Merk 3 geluiden om je heen op.",
+      "smell": "Merk 2 dingen op die je ruikt.",
+      "taste": "Merk 1 ding op dat je proeft.",
+      "groundedPresent": "Je staat met beide voeten op de grond. Je bent aanwezig."
+    },
+    "bodyScan": {
+      "feet": "Voel je voeten op de grond.",
+      "legs": "Ontspan je benen. Laat ze zwaar aanvoelen.",
+      "belly": "Ontspan je buik. Laat de spanning los.",
+      "shoulders": "Laat je schouders zakken.",
+      "jaw": "Ontspan je kaak.",
+      "forehead": "Ontspan je voorhoofd.",
+      "settling": "Je lichaam komt tot rust."
+    },
+    "exitCalmingExercise": "Kalmeringsoefening verlaten",
+    "safeHereTitle": "Je bent hier veilig",
+    "chooseWhatFeelsRight": "Kies wat nu goed voelt voor jou.",
+    "startBreathingAria": "Start Ademhalingsreset: 60 seconden gedoseerd ademhalen",
+    "breathingResetTitle": "Ademhalingsreset",
+    "breathingResetDesc": "60 seconden gedoseerd ademhalen",
+    "startGroundingAria": "Start 5-4-3-2-1 Gronden: zintuiglijke bewustwordingsoefening",
+    "groundingTitle": "5-4-3-2-1 Gronden",
+    "groundingDesc": "Zintuiglijke bewustwordingsoefening",
+    "startBodyScanAria": "Start Korte lichaamsscan: spanning loslaten in 45 seconden",
+    "bodyScanTitle": "Korte lichaamsscan",
+    "bodyScanDesc": "Spanning loslaten in 45 seconden",
+    "wantToTalkInstead": "Wil je het liever doorpraten?",
+    "youDidIt": "Het is je gelukt",
+    "takeAMoment": "Neem een moment. Je bent hier. Je bent oké.",
+    "tryAnotherExercise": "Probeer een andere oefening",
+    "feelingBetter": "Ik voel me beter",
+    "stillStrugglingTalk": "Nog steeds moeite? Praat het door"
+  }
 }

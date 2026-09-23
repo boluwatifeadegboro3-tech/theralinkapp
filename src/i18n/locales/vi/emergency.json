@@ -102,5 +102,123 @@
   "tagExit.describeTrigger": "Hoặc mô tả điều gì đã kích hoạt điều này...",
   "tagExit.continue": "Tiếp tục",
   "spiralChat.okayForNow": "Tôi tạm ổn rồi",
-  "spiralChat.shareMind": "Chia sẻ những gì đang trong tâm trí bạn..."
+  "spiralChat.shareMind": "Chia sẻ những gì đang trong tâm trí bạn...",
+  "crisisEscalation": {
+    "notAlone": "Bạn không đơn độc",
+    "message": "Những gì bạn đang cảm thấy đều quan trọng. Hãy trò chuyện với ai đó có thể giúp đỡ ngay bây giờ.",
+    "viewAllResources": "Xem tất cả nguồn hỗ trợ khủng hoảng",
+    "continueWithTools": "Tiếp tục với công cụ hỗ trợ",
+    "resources": {
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "Miễn phí, 24/7, bảo mật",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Đường dây nhắn tin khủng hoảng",
+        "description": "Hỗ trợ qua tin nhắn, 24/7",
+        "display": "Nhắn SHOUT đến 85258"
+      },
+      "emergencyServices": {
+        "name": "Dịch vụ khẩn cấp",
+        "description": "Nguy hiểm ngay lập tức",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "Đang phân tích tình huống của bạn...",
+    "hereIsWhatISee": "Đây là những gì tôi nhận thấy",
+    "talkToThera": "Trò chuyện với Thera về điều này",
+    "continue": "Tiếp tục",
+    "fallbackAnalysis": "Tôi thấy bạn đang trải qua điều gì đó khó khăn. Đây là những gì có thể giúp ích ngay bây giờ:\n\n1. **Hãy neo mình lại**. Đặt hai bàn chân phẳng xuống sàn, hít thở chậm ba lần\n2. **Gọi tên cảm xúc của bạn**. Nói to lên: \"Mình đang cảm thấy...\"\n3. **Một hành động nhỏ**. Uống nước, bước ra ngoài, hoặc nhắn tin cho ai đó bạn tin tưởng\n\nBạn không cần phải giải quyết hết mọi thứ ngay bây giờ."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Kiểm tra lại sau?",
+    "description": "Chúng tôi có thể gửi cho bạn lời nhắc nhẹ nhàng sau 2 giờ để xem bạn cảm thấy thế nào.",
+    "yesRemindMe": "Có, hãy nhắc tôi",
+    "scheduling": "Đang lên lịch...",
+    "skip": "Bỏ qua",
+    "confirmed": "Chúng tôi sẽ kiểm tra lại với bạn sau 2 giờ"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "Đây là một vòng xoáy.",
+    "youAreHere": "Bạn đang ở đây."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Suy ngẫm nhanh",
+    "whatDidYouLearn": "Bạn đã học được điều gì?",
+    "almostDone": "Sắp xong rồi",
+    "whatHelpedMost": "Điều gì giúp ích nhiều nhất?",
+    "learningOptions": {
+      "handle": "Tôi có thể xử lý được",
+      "support": "Tôi cần được hỗ trợ",
+      "rest": "Tôi cần nghỉ ngơi",
+      "pass": "Rồi sẽ qua thôi"
+    },
+    "helpfulOptions": {
+      "breathing": "Hít thở",
+      "naming": "Gọi tên cảm xúc",
+      "reframing": "Nhìn nhận lại",
+      "action": "Bước hành động",
+      "thera": "Trò chuyện với Thera"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Hít vào",
+    "hold": "Giữ hơi",
+    "breatheOut": "Thở ra"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Giai đoạn {{current}}/{{total}}",
+    "ready": "Sẵn sàng",
+    "next": "Tiếp theo →",
+    "continue": "Tiếp tục"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Ngắt Vòng Xoáy"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Từ từ hít vào...",
+      "hold": "Giữ hơi...",
+      "breatheOut": "Từ từ thở ra...",
+      "safeHere": "Bạn an toàn. Bạn đang ở đây."
+    },
+    "grounding": {
+      "see": "Nhìn xung quanh. Gọi tên 5 thứ bạn nhìn thấy.",
+      "touch": "Chạm vào thứ gì đó gần bạn. Cảm nhận 4 kết cấu khác nhau.",
+      "listen": "Lắng nghe. Nhận biết 3 âm thanh xung quanh bạn.",
+      "smell": "Nhận biết 2 thứ bạn có thể ngửi thấy.",
+      "taste": "Nhận biết 1 thứ bạn có thể nếm được.",
+      "groundedPresent": "Bạn đã vững vàng. Bạn đang hiện diện."
+    },
+    "bodyScan": {
+      "feet": "Cảm nhận bàn chân bạn trên mặt đất.",
+      "legs": "Thả lỏng chân bạn. Để chúng trở nên nặng nề.",
+      "belly": "Làm mềm bụng bạn. Giải phóng căng thẳng.",
+      "shoulders": "Thả lỏng vai xuống.",
+      "jaw": "Thả lỏng hàm của bạn.",
+      "forehead": "Thả lỏng trán của bạn.",
+      "settling": "Cơ thể bạn đang lắng dịu."
+    },
+    "exitCalmingExercise": "Thoát bài tập làm dịu",
+    "safeHereTitle": "Bạn an toàn ở đây",
+    "chooseWhatFeelsRight": "Chọn điều phù hợp với bạn lúc này.",
+    "startBreathingAria": "Bắt đầu Tái lập Hơi thở: 60 giây hít thở theo nhịp",
+    "breathingResetTitle": "Tái lập Hơi thở",
+    "breathingResetDesc": "60 giây hít thở theo nhịp",
+    "startGroundingAria": "Bắt đầu Kết nối thực tại 5-4-3-2-1: bài tập nhận thức giác quan",
+    "groundingTitle": "Kết nối thực tại 5-4-3-2-1",
+    "groundingDesc": "Bài tập nhận thức giác quan",
+    "startBodyScanAria": "Bắt đầu Quét cơ thể nhanh: giải phóng căng thẳng trong 45 giây",
+    "bodyScanTitle": "Quét cơ thể nhanh",
+    "bodyScanDesc": "Giải phóng căng thẳng trong 45 giây",
+    "wantToTalkInstead": "Bạn muốn trò chuyện thay vì vậy?",
+    "youDidIt": "Bạn đã làm được",
+    "takeAMoment": "Hãy dành một chút thời gian. Bạn đang ở đây. Bạn ổn rồi.",
+    "tryAnotherExercise": "Thử bài tập khác",
+    "feelingBetter": "Tôi thấy khá hơn rồi",
+    "stillStrugglingTalk": "Vẫn còn khó khăn? Hãy trò chuyện"
+  }
 }

@@ -128,5 +128,330 @@
         "hint": "Thera mag direct, zelfs bot zijn als het benoemen van een patroon meer helpt dan troost. Nooit tijdens een gesprek over veiligheid."
       }
     }
+  },
+  "profilePage": {
+    "title": "Profiel",
+    "description": "Uw Theralink-identiteit en voortgang.",
+    "focusAreas": "Focusgebieden",
+    "focusAreasSelected": "{{count}} geselecteerd. Tik om bij te werken.",
+    "focusAreasEmpty": "Vertel Theralink wat u op dit moment met u meedraagt.",
+    "settingsLinkTitle": "Instellingen",
+    "settingsLinkDescription": "Voorkeuren, meldingen, privacy, beveiliging en meer.",
+    "connectTherapist": "Verbind met een therapeut",
+    "theraTone": "Hoe Thera met u praat",
+    "founderView": "Oprichtersweergave →",
+    "couldNotSaveNickname": "Bijnaam kon niet worden opgeslagen",
+    "couldNotSaveLocation": "Locatie kon niet worden opgeslagen",
+    "couldNotSave": "Kon niet worden opgeslagen",
+    "invalidNickname": "Ongeldige bijnaam",
+    "invalidNicknameDescription": "Een bijnaam mag alleen letters, cijfers, spaties, koppeltekens en underscores bevatten.",
+    "settingsSaved": "Instellingen opgeslagen",
+    "settingsSavedDescription": "Uw wijzigingen zijn opgeslagen.",
+    "genericError": "Fout",
+    "genericErrorDescription": "Er ging iets mis."
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "Meldingsinstellingen · Theralink",
+    "pageDescription": "Beheer uw meldingsvoorkeuren.",
+    "heading": "Meldingsinstellingen",
+    "subheading": "Bepaal welke herinneringen, duwtjes en e-mails Theralink u stuurt.",
+    "couldNotSave": "Kon niet worden opgeslagen"
+  },
+  "aiConsentSettings": {
+    "intro": "U bepaalt wat de AI van Theralink mag doen. Deze instellingen worden op onze servers afgedwongen, niet alleen in de app. Uw inhoud wordt nooit gebruikt om AI-modellen te trainen.",
+    "rows": {
+      "aiFeatures": {
+        "title": "AI-ondersteuning (Thera)",
+        "description": "Zet uit om alle AI-functies te stoppen. Zolang dit uit staat, wordt niets wat u schrijft naar een AI-model gestuurd."
+      },
+      "personalization": {
+        "title": "Gepersonaliseerde suggesties",
+        "description": "Laat Thera uw check-ins en reflecties gebruiken om Focus van Vandaag en inzichten vorm te geven."
+      },
+      "memory": {
+        "title": "Dingen onthouden tussen sessies",
+        "description": "Bewaart korte notities over wat voor u belangrijk is, zodat u zich niet hoeft te herhalen."
+      },
+      "therapistSharing": {
+        "title": "Samenvattingen delen met mijn therapeut",
+        "description": "Geldt alleen als u verbonden bent met een therapeut. Bepaalt automatische sessiesamenvattingen en overzichten."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "Een bug melden",
+    "description": "Vertel ons wat er misging. Uw melding gaat rechtstreeks naar het TheraLink-team.",
+    "placeholder": "Wat is er gebeurd? Welk scherm? Wat had u verwacht?",
+    "emailLink": "Of mail ons met een bijlage",
+    "sending": "Verzenden…",
+    "submit": "Melding versturen",
+    "errors": {
+      "tooShort": "Beschrijf het probleem iets uitgebreider.",
+      "notSignedIn": "U moet ingelogd zijn om een bug te melden."
+    },
+    "toasts": {
+      "sendFailed": "De melding kon niet worden verzonden. Mail in plaats daarvan naar info@theralinkapp.me.",
+      "sent": "Bedankt — uw melding is naar het team verstuurd."
+    }
+  },
+  "circleMemberships": {
+    "title": "Mijn cirkels",
+    "description": "Peer-ondersteuningscirkels waar u lid van bent.",
+    "loading": "Laden...",
+    "emptyState": "U heeft nog geen peer-cirkels gejoined.",
+    "browseCircles": "Cirkels bekijken",
+    "browseMoreCircles": "Meer cirkels bekijken",
+    "waitlistBadge": "Wachtlijst",
+    "leaveDialog": {
+      "title": "Cirkel verlaten?",
+      "description": "Weet u zeker dat u \"{{title}}\" wilt verlaten? U kunt later altijd opnieuw deelnemen, maar u kunt op de wachtlijst terechtkomen.",
+      "leaving": "Verlaten...",
+      "confirm": "Cirkel verlaten"
+    },
+    "toasts": {
+      "errorTitle": "Fout",
+      "leaveFailed": "De cirkel kon niet worden verlaten. Probeer het opnieuw.",
+      "leftTitle": "Cirkel verlaten",
+      "leftDescription": "U heeft \"{{title}}\" verlaten"
+    }
+  },
+  "connectTherapistCard": {
+    "title": "Verbind met een therapeut",
+    "descriptionConnected": "U bent verbonden. Alles wat u kiest te delen, gaat naar hen.",
+    "descriptionNotConnected": "Heeft u een uitnodiging van uw therapeut? Voeg hier de link of code toe.",
+    "connectedWithPrefix": "Verbonden met",
+    "defaultTherapistName": "uw therapeut",
+    "view": "Bekijken",
+    "findTherapist": "Of vind een therapeut"
+  },
+  "dangerZoneCard": {
+    "title": "Gevarenzone",
+    "description": "Het verwijderen van uw account anonimiseert uw gegevens. Veiligheidsgerelateerde logs kunnen worden bewaard.",
+    "deleteAccount": "Account verwijderen",
+    "notAuthenticatedError": "Niet geauthenticeerd",
+    "genericError": "Er ging iets mis.",
+    "dialog": {
+      "title": "Account verwijderen?",
+      "description": "Deze actie kan niet ongedaan worden gemaakt. Uw profielgegevens worden geanonimiseerd, maar veiligheidsgerelateerde logs kunnen om compliance-redenen worden bewaard.",
+      "deleting": "Verwijderen...",
+      "confirm": "Ja, verwijder mijn account"
+    },
+    "toasts": {
+      "deletedTitle": "Account verwijderd",
+      "deletedDescription": "Uw account is permanent verwijderd.",
+      "errorTitle": "Fout"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "Vindbaarheid",
+    "sectionHeading": "Vindbaar zijn voor nieuwe cliënten",
+    "sectionDescription": "Theralink kan u vermelden op onze openbare pagina 'Vind een therapeut'. U bepaalt zelf of u vermeld wordt. Wijzigingen zijn direct live.",
+    "listMeLabel": "Vermeld mij op de pagina Vind een therapeut van Theralink",
+    "allFieldsRequired": "Alle velden zijn vereist om live te gaan. Wijzigingen worden direct opgeslagen en opnieuw gepubliceerd.",
+    "displayNameLabel": "Openbare weergavenaam",
+    "photoLabel": "Foto",
+    "modalityLabel": "Werkwijze",
+    "modalityPlaceholder": "bijv. Integratief",
+    "regionLabel": "Regio of stad (VK)",
+    "regionPlaceholder": "bijv. Londen, Manchester",
+    "bioLabel": "Openbare bio (2 zinnen, max. 280 tekens)",
+    "languagesLabel": "Gesproken talen",
+    "accreditationBodyLabel": "Accreditatie-instantie",
+    "accreditationBodyPlaceholder": "bijv. BACP",
+    "accreditationNumberLabel": "Registratienummer",
+    "showAccreditationLabel": "Mijn accreditatie openbaar tonen",
+    "focusAreasLabel": "Waar ik bij help",
+    "focusAreasPlaceholder": "Voeg uw eigen toe (bijv. Postnatale angst). Druk op Enter",
+    "sessionFormatLabel": "Sessieformaat",
+    "acceptingClientsLabel": "Momenteel nieuwe cliënten aan het aannemen",
+    "saving": "Opslaan…",
+    "saveChanges": "Wijzigingen opslaan",
+    "saveAndGoLive": "Opslaan en live gaan",
+    "deleteProfileButton": "Mijn openbare profiel verwijderen",
+    "deleteProfileHint": "Verwijdert u uit Vind een therapeut en wist uw openbare gegevens. Uw account blijft intact.",
+    "confirmDeleteProfile": "Uw openbare profiel verwijderen?\n\nHiermee wordt u verwijderd uit Vind een therapeut en worden uw openbare gegevens (foto, bio, focusgebieden, enz.) gewist. Uw account en privégegevens blijven ongewijzigd. U kunt uw vermelding op elk moment opnieuw aanmaken.",
+    "sessionFormats": {
+      "in_person": "Persoonlijk",
+      "both": "Beide"
+    },
+    "toasts": {
+      "updateFailedTitle": "Uw vermelding kon niet worden bijgewerkt",
+      "notChangedTitle": "Uw vermelding is niet gewijzigd",
+      "notChangedDescription": "Probeer het opnieuw, of neem contact op met support via info@theralinkapp.me als dit blijft gebeuren.",
+      "liveTitle": "U staat live op Vind een therapeut",
+      "liveAddDetails": "Vul hieronder uw gegevens in zodat cliënten een volledig profiel zien.",
+      "removedTitle": "Verwijderd van openbare pagina",
+      "removedDescription": "U verschijnt niet op Vind een therapeut.",
+      "uploadFailedTitle": "Uploaden mislukt",
+      "allFieldsRequiredTitle": "Alle velden vereist",
+      "allFieldsRequiredDescription": "Vul alle velden in voordat u live gaat.",
+      "bioTooLongTitle": "Bio te lang",
+      "bioTooLongDescription": "Houd uw bio onder de 280 tekens.",
+      "errorTitle": "Fout",
+      "savedNotListedTitle": "Opgeslagen, maar niet vermeld",
+      "liveClientsDescription": "Cliënten kunnen u nu vinden en berichten sturen.",
+      "profileDeletedTitle": "Openbaar profiel verwijderd",
+      "profileDeletedDescription": "U staat niet meer vermeld op Vind een therapeut."
+    }
+  },
+  "notificationSettingsCard": {
+    "title": "Meldingen",
+    "description": "Kies welke updates u wilt ontvangen.",
+    "dailyQuote": {
+      "label": "Dagelijks inspirerend citaat",
+      "description": "Ontvang elke dag een gepersonaliseerd motiverend citaat"
+    },
+    "circleReminders": {
+      "label": "Herinneringen voor cirkelsessies",
+      "description": "Ontvang een melding voor uw peer-cirkelsessies"
+    },
+    "weeklySummary": {
+      "label": "Wekelijkse voortgangssamenvatting",
+      "description": "Ontvang een wekelijkse samenvatting van uw welzijnstraject"
+    },
+    "milestones": {
+      "label": "Behaalde mijlpalen",
+      "description": "Vier het wanneer u nieuwe mijlpalen bereikt"
+    },
+    "checkinReminder": {
+      "label": "Dagelijkse check-in herinnering",
+      "description": "Een zacht duwtje om uw dagelijkse check-in te voltooien"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "Voorkeurstijd voor duwtje",
+    "description": "Wanneer moeten we u een zacht duwtje geven? Wrijving verlaagt het aantal check-ins, dus we beperken het tot één zacht duwtje per dag.",
+    "sendLabel": "Stuur mijn dagelijkse duwtje in de…",
+    "placeholder": "Kies een tijd",
+    "options": {
+      "morning": "Ochtend (rond 9:00)",
+      "lunchtime": "Lunchtijd (rond 13:00)",
+      "evening": "Avond (rond 19:00)",
+      "off": "Uit. Geef mij geen duwtje"
+    },
+    "toasts": {
+      "saveFailedTitle": "Kon niet worden opgeslagen"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "Check-ingeschiedenis wissen",
+    "clearHistoryDescription": "Verwijder al uw stemming-check-ins permanent",
+    "clearButton": "Wissen",
+    "retentionNotice": "Sommige veiligheidsgerelateerde gegevens kunnen worden bewaard in overeenstemming met het platformbeleid.",
+    "dialog": {
+      "title": "Check-ingeschiedenis wissen?",
+      "description": "Hiermee worden al uw stemming-check-ins permanent verwijderd. Deze actie kan niet ongedaan worden gemaakt. Uw trendgegevens en inzichten worden gereset.",
+      "clearing": "Wissen...",
+      "confirm": "Ja, wis de geschiedenis"
+    },
+    "toasts": {
+      "clearedTitle": "Check-ins gewist",
+      "clearedDescription": "Uw check-ingeschiedenis is verwijderd.",
+      "errorTitle": "Fout",
+      "errorDescription": "De check-ins konden niet worden gewist. Probeer het opnieuw."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "Herinneringen",
+    "unsupportedDescription": "Dit apparaat of deze browser ondersteunt geen meldingen. U kunt Theralink gewoon blijven gebruiken — niets is afhankelijk van herinneringen.",
+    "supportedDescription": "Zachte duwtjes op dit apparaat. U kiest het tijdstip, en u kunt alles met één schakelaar uitzetten.",
+    "master": {
+      "label": "Meldingen",
+      "blockedDescription": "Geblokkeerd door uw browser. Sta meldingen voor Theralink toe in uw browserinstellingen om dit aan te zetten.",
+      "enabledDescription": "Zet herinneringen aan voor dit apparaat."
+    },
+    "dailyReminder": {
+      "label": "Dagelijkse check-in herinnering",
+      "description": "Wordt alleen verzonden als u nog niet heeft ingecheckt."
+    },
+    "reminderTime": {
+      "label": "Herinneringstijd",
+      "description": "Verzonden op uw lokale tijd."
+    },
+    "weeklyProgress": {
+      "label": "Wekelijkse voortgang",
+      "description": "Een blik op zondagochtend op hoe uw week is verlopen."
+    },
+    "focusReminders": {
+      "label": "Focusherinneringen",
+      "description": "Wanneer de focus die u koos het einde van zijn tijdvak bereikt."
+    },
+    "toasts": {
+      "notEnabledTitle": "Meldingen niet ingeschakeld",
+      "blockedDescription": "Uw browser blokkeert meldingen voor Theralink. U kunt ze toestaan in uw browserinstellingen.",
+      "genericFailDescription": "We konden meldingen nu niet aanzetten.",
+      "onTitle": "Meldingen aan",
+      "onDescription": "We sturen alleen wat u hieronder kiest.",
+      "offTitle": "Meldingen uit"
+    }
+  },
+  "securityHealthCard": {
+    "title": "Beveiligingsstatus",
+    "descriptionAllClear": "Alles ziet er goed uit. We laten het u weten als er iets aandacht nodig heeft.",
+    "descriptionIssues": "Een paar dingen die u met één tik kunt oplossen om uw account veilig te houden.",
+    "checking": "Uw account wordt gecontroleerd…",
+    "allClear": "Alles in orde",
+    "checks": {
+      "emailNotVerified": {
+        "title": "E-mailadres niet geverifieerd",
+        "detail": "Verifieer uw e-mailadres om uw account te herstellen als u ooit de toegang verliest."
+      },
+      "resendLink": "Link opnieuw versturen",
+      "sending": "Verzenden…",
+      "twoStepOff": {
+        "title": "Tweestapsverificatie staat uit",
+        "detail": "Voeg bij elke keer inloggen een code van een authenticator-app toe."
+      },
+      "turnOn": "Inschakelen",
+      "staleSignIn": {
+        "title": "Lang geleden dat u bent ingelogd",
+        "detail": "Het is meer dan 30 dagen geleden. Log opnieuw in om uw sessie te vernieuwen."
+      },
+      "reauthenticate": "Opnieuw authenticeren",
+      "changePassword": {
+        "title": "Werk uw wachtwoord bij",
+        "detail": "Een goede gewoonte om de paar maanden. Kies iets langs en unieks."
+      },
+      "change": "Wijzigen"
+    },
+    "toasts": {
+      "verificationSentTitle": "Verificatie verzonden",
+      "verificationSentDescription": "Controleer {{email}} voor de link.",
+      "resendFailedTitle": "Kon niet opnieuw worden verzonden"
+    }
+  },
+  "tourReplayCard": {
+    "title": "Producttour",
+    "therapistDescription": "Een rondleiding door uw console: cliënten, aanvragen, sessies, notities, opdrachten en vindbaarheid.",
+    "clientDescription": "Een rondleiding door Theralink: check-ins, Thera, uw tools, begeleide trajecten en voortgang.",
+    "cta": "Bekijk de rondleiding opnieuw"
+  },
+  "twoStepVerificationCard": {
+    "title": "Tweestapsverificatie",
+    "description": "Voeg bij elke keer inloggen een extra code van een authenticator-app toe. Sterk aanbevolen voor therapeutaccounts.",
+    "checking": "Controleren…",
+    "enabledLabel": "Ingeschakeld",
+    "turnOff": "Uitschakelen",
+    "notEnabledLabel": "Niet ingeschakeld",
+    "setUp": "Instellen",
+    "confirmDisable": "Tweestapsverificatie uitschakelen? Dit vermindert de beveiliging van uw account.",
+    "qrAlt": "QR-code voor tweestapsverificatie",
+    "manualCodeLabel": "Of voer deze code handmatig in:",
+    "codeLabel": "6-cijferige code",
+    "verifyAndEnable": "Verifiëren & inschakelen",
+    "dialog": {
+      "title": "Tweestapsverificatie instellen",
+      "description": "Scan de QR-code met een authenticator-app (1Password, Authy, Google Authenticator) en voer vervolgens de getoonde 6-cijferige code in."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "Al ingeschakeld",
+      "alreadyEnabledDescription": "Tweestapsverificatie staat al aan voor dit account.",
+      "enrollFailedTitle": "Kon niet worden gestart",
+      "enabledTitle": "Tweestapsverificatie ingeschakeld",
+      "enabledDescription": "U wordt bij de volgende keer inloggen om een code gevraagd.",
+      "verificationFailedTitle": "Verificatie mislukt",
+      "disableFailedTitle": "Kon niet worden uitgeschakeld",
+      "disabledTitle": "Tweestapsverificatie uitgeschakeld"
+    }
   }
 }

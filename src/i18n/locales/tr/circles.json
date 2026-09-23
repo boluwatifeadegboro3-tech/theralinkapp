@@ -65,5 +65,64 @@
     "thursday": "Perşembe",
     "friday": "Cuma",
     "saturday": "Cumartesi"
+  },
+  "circlesPage": {
+    "title": "Akran Çevreleri",
+    "subtitle": "Moderatörlü grup destek oturumları. Özel mesajlaşma yok. Güvenli sınırlar.",
+    "pagePurpose": "Küçük, moderatörlü akran gruplarında sizinkine benzer deneyimleri keşfedin.",
+    "explainer": "Çevreler, moderatör yönetimindeki canlı grup oturumlarıdır. Eğitimli bir moderatör her toplantıyı başlatır ve yönlendirir. Üye olduğunuzda katılma bağlantısını göreceksiniz.",
+    "riskFlagNotice": "Çevrelere erişim geçici olarak sınırlandırıldı. Lütfen <link>Yardım Al sayfasını</link> ziyaret edin.",
+    "couldNotLoadCircles": "Çevreleri şu anda yükleyemedik. Bağlantınızda ya da bizim tarafımızda bir aksaklık olabilir.",
+    "allSessionsFull": "Tüm oturumlar dolu",
+    "allCirclesFullNotice": "Bu konudaki tüm çevreler şu anda dolu. Bir yer açıldığında veya yeni bir çevre oluşturulduğunda haber almak için bekleme listesine katılın.",
+    "anotherCircle": "başka bir çevre",
+    "premiumGate": {
+      "title": "Akran Çevreleri Premium Bir Özelliktir",
+      "description": "Moderatörlü, güvenli grup oturumlarında benzer yolculuklardaki diğer kişilerle bağlantı kurun."
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Çevreler yüklenemedi",
+      "couldNotLoadDesc": "Yenilemek için çekin veya daha sonra tekrar deneyin.",
+      "somethingWentWrong": "Bir şeyler ters gitti.",
+      "onWaitlistDesc": "Bir yer açıldığında veya başka bir oturum planlandığında size haber vereceğiz.",
+      "alreadyInCircleTitle": "Zaten bir çevredesiniz",
+      "alreadyInCircleDesc": "{{circle}} çevresinin üyesisiniz. Başka birine katılmak için önce ondan ayrılın.",
+      "oneCircleAtATime": "Aynı anda yalnızca bir çevrede aktif olabilirsiniz. Önce mevcut çevrenizden ayrılın.",
+      "alreadyMemberTitle": "Zaten üyesiniz",
+      "alreadyMemberDesc": "Bu çevrenin zaten aktif bir üyesisiniz.",
+      "joinedCircleTitle": "Çevreye katılındı",
+      "joinedCircleDesc": "Çevreye hoş geldiniz! Yaklaşan oturumlar için programı kontrol edin.",
+      "leftCircleTitle": "Çevreden ayrılındı",
+      "leftCircleDesc": "Çevreden ayrıldınız.",
+      "welcomeToCircleTitle": "Çevreye hoş geldiniz!",
+      "welcomeToCircleDesc": "Artık aktif bir üyesiniz. Yaklaşan oturumlar için programı kontrol edin.",
+      "inviteDeclinedDesc": "Bekleme listesinden çıkarıldınız.",
+      "reportSubmittedTitle": "Rapor gönderildi",
+      "reportSubmittedDesc": "Topluluğumuzu güvende tutmamıza yardımcı olduğunuz için teşekkürler."
+    }
+  },
+  "communityRulesCard": {
+    "title": "Topluluk Kuralları"
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Oturum Gündemi: {{title}}",
+    "sessionSteps": "Oturum Adımları"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "Bir yer açıldı!",
+    "spotAvailableFor": "{{circleTitle}} sizin için bir yer ayırdı.",
+    "defaultCircleName": "Bir çevre",
+    "acceptJoin": "Kabul Et ve Katıl",
+    "expired": "Süresi Doldu",
+    "remainingHoursMinutes": "{{hours}} sa {{minutes}} dk kaldı",
+    "remainingMinutes": "{{minutes}} dk kaldı"
+  },
+  "myCirclesSection": {
+    "heading": "Çevrem",
+    "activeMember": "Aktif Üye",
+    "dayPlural": "{{day}} günleri",
+    "joinSession": "Oturuma Katıl",
+    "noLinkYet": "Henüz bağlantı yok",
+    "leave": "Ayrıl"
   }
 }

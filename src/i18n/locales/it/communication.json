@@ -40,5 +40,8 @@
     "cancelSessionDescription": "Sei sicuro di voler annullare questa sessione video? Questa azione non può essere annullata.",
     "keepSession": "Mantieni sessione",
     "cancelSession": "Annulla sessione"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Assistente Thera"
   }
 }

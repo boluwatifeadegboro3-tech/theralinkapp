@@ -10,7 +10,8 @@
     "congratulations": "Gefeliciteerd!",
     "youEarned": "Je hebt de",
     "badge": "badge",
-    "continue": "Doorgaan"
+    "continue": "Doorgaan",
+    "awesome": "Geweldig!"
   },
   "categories": {
     "checkins": "Incheckingen",
@@ -45,5 +46,10 @@
     "first_circle": "Voeg je bij je eerste peer circle",
     "skill_master": "Oefen 10 verschillende vaardigheden",
     "first_skill": "Oefen je eerste vaardigheid"
+  },
+  "list": {
+    "loading": "Prestaties laden...",
+    "noneUnlocked": "Nog geen prestaties behaald.",
+    "keepGoing": "Ga zo door om je eerste badge te verdienen!"
   }
 }

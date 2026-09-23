@@ -64,5 +64,68 @@
     "referrals": "Davetleriniz",
     "pending": "Beklemede",
     "converted": "Dönüştürüldü"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "benefit": "En çok ihtiyacınız olduğunda sınırsız kriz desteği"
+      },
+      "calmNow": {
+        "title": "Sakin-Şimdi",
+        "benefit": "Sınırsız kişiselleştirilmiş sakinleştirme teknikleri"
+      },
+      "aiChat": {
+        "benefit": "Yapay zeka arkadaşınızla sınırsız sohbet"
+      }
+    },
+    "dailyLimitReached": "Günlük Sınıra Ulaşıldı",
+    "usedAllowance": "Günlük {{feature}} kullanım hakkınızı tükettiniz.",
+    "resetsIn_one": "{{count}} saat içinde sıfırlanır",
+    "resetsIn_other": "{{count}} saat içinde sıfırlanır",
+    "upgradeToPremium": "Premium'a Yükseltin",
+    "monthly": "Aylık",
+    "annual": "Yıllık",
+    "perYear": "/yıl",
+    "maybeLater": "Belki daha sonra"
+  },
+  "subscriptionCard": {
+    "checkoutErrorDesc": "Ödeme işlemi başlatılamadı. Lütfen tekrar deneyin.",
+    "manageErrorDesc": "Abonelik yönetimi açılamadı.",
+    "manageSubscription": "Aboneliği Yönet",
+    "upgradeToPremium": "Premium'a Yükseltin",
+    "unlimitedAiChat": "Sınırsız yapay zeka sohbeti ve daha fazlası",
+    "upgrade": "Yükselt",
+    "monthly": "Aylık",
+    "annual": "Yıllık",
+    "perYear": "/yıl",
+    "subscribeMonthly": "Aylık Abone Ol",
+    "subscribeAnnually": "Yıllık Abone Ol"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Hafızalı sınırsız yapay zeka koçluğu",
+      "unlimitedSpiralCalmNow": "Sınırsız Spiral Kesintisi ve Sakin-Şimdi",
+      "contextAware": "Bağlama duyarlı, kişiselleştirilmiş yanıtlar",
+      "priorityAccess": "Yeni özelliklere öncelikli erişim"
+    },
+    "welcomeTitle": "Premium'a Hoş Geldiniz! 🎉",
+    "thankYou": "Abone olduğunuz için teşekkür ederiz! Artık tüm premium özelliklere erişiminiz var.",
+    "unlockedFeatures": "Kilidi açılan özellikleriniz:",
+    "receiptNotice": "Stripe üzerinden e-postanıza bir makbuz gönderildi.",
+    "tryAiCoaching": "Şimdi Yapay Zeka Koçluğunu Deneyin"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Günlük sınıra ulaşıldı",
+    "usedAllMessages": "Bugün için ücretsiz {{limit}} yapay zeka mesajınızın tümünü kullandınız. Sınırsız sohbet için Premium'a yükseltin.",
+    "upgradeToPremium": "Premium'a Yükseltin",
+    "messagesLeft_one": "Bugün {{count}} mesaj kaldı",
+    "messagesLeft_other": "Bugün {{count}} mesaj kaldı",
+    "upgrade": "Yükselt"
+  },
+  "page": {
+    "meta": {
+      "description": "Theralink aboneliğinizi yönetin."
+    },
+    "backToDashboard": "Kontrol paneline dön"
   }
 }

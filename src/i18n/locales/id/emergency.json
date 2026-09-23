@@ -54,53 +54,130 @@
     "returnToDashboard": "Kembali ke Dasbor",
     "practiceSkill": "Latih Keterampilan"
   },
-  "calmNow.title": "How are you feeling?",
-  "calmNow.personalizedGuide": "Your Personalized Guide",
-  "calmNow.dailyLimit": "Daily Limit Reached",
-  "calmNow.remainingUses": "{{count}} use(s) remaining today",
-  "calmNow.tapFeeling": "Tap how you're feeling, or describe it below:",
-  "calmNow.orDescribe": "or describe it",
-  "calmNow.placeholder": "e.g., I can't stop worrying about tomorrow...",
-  "calmNow.getHelp": "Get Personalized Help",
-  "calmNow.findingTechnique": "Finding the right technique for you...",
-  "calmNow.tryDifferent": "Try Different",
-  "calmNow.startExercise": "Start Guided Exercise",
-  "calmNow.unableToProcess": "Unable to process your request. Please try again.",
-  "calmNow.panicking": "Panicking",
-  "calmNow.overwhelmed": "Overwhelmed",
-  "calmNow.anxious": "Anxious",
-  "calmNow.sad": "Sad",
-  "calmNow.angry": "Angry",
-  "calmNow.cantFocus": "Can't focus",
-  "cognitive.stuckOn": "What is your mind stuck on?",
-  "cognitive.oneSentence": "One sentence only. This helps release it.",
-  "cognitive.placeholder": "Work stress, a conversation, uncertainty about...",
-  "cognitive.charsLeft": "{{count}} characters left",
-  "cognitive.shareWithAI": "Share with AI",
-  "cognitive.skipStep": "Skip this step",
-  "cognitive.justForYou": "This is just for you. It helps your brain let go.",
-  "spiraling.button": "I'm Spiraling",
-  "dump.writeDown": "Write down what happened.",
-  "dump.getItOut": "Get it out of your head. Keep it private, or share it with Thera to talk through.",
-  "dump.contained": "Contained",
-  "dump.justStartTyping": "Just start typing...",
-  "dump.lockAway": "Lock it away",
-  "dump.shareWithThera": "Share with Thera",
-  "dump.nothingToSay": "Nothing to say",
-  "analysis.talkWithThera": "Talk with Thera",
-  "analysis.connectionIssues": "Connection issues. responses may be limited",
-  "analysis.feelingBetter": "I'm feeling better now",
-  "analysis.typePlaceholder": "Type a message...",
-  "situational.whatsHappening": "What's happening right now?",
-  "situational.helpsGuide": "This helps us guide you through the right steps.",
-  "situational.describePlaceholder": "Describe what's happening...",
-  "situational.back": "Back",
-  "situational.continue": "Continue",
-  "situational.describeOwn": "Describe your situation in your own words",
-  "tagExit.whatTriggered": "What triggered this?",
-  "tagExit.selectAny": "Select any that apply, or describe in your own words.",
-  "tagExit.describeTrigger": "Or describe what triggered this...",
-  "tagExit.continue": "Continue",
-  "spiralChat.okayForNow": "I'm okay for now",
-  "spiralChat.shareMind": "Share what's on your mind..."
+  "calmNow": {},
+  "cognitive": {},
+  "spiraling": {},
+  "dump": {},
+  "analysis": {},
+  "situational": {},
+  "tagExit": {},
+  "spiralChat": {},
+  "crisisEscalation": {
+    "notAlone": "Anda tidak sendirian",
+    "message": "Apa yang Anda rasakan itu penting. Silakan bicara dengan seseorang yang dapat membantu. sekarang juga.",
+    "viewAllResources": "Lihat semua sumber daya krisis",
+    "continueWithTools": "Lanjutkan dengan alat dukungan",
+    "resources": {
+      "samaritans": {
+        "name": "Samaritans",
+        "description": "Gratis, 24/7, rahasia",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "name": "Crisis Text Line",
+        "description": "Dukungan lewat SMS, 24/7",
+        "display": "SMS SHOUT ke 85258"
+      },
+      "emergencyServices": {
+        "name": "Layanan Darurat",
+        "description": "Bahaya mendesak",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "Menganalisis situasi Anda...",
+    "hereIsWhatISee": "Berikut yang saya lihat",
+    "talkToThera": "Bicarakan ini dengan Thera",
+    "continue": "Lanjutkan",
+    "fallbackAnalysis": "Saya melihat Anda sedang menghadapi sesuatu yang sulit. Berikut yang mungkin membantu sekarang:\n\n1. **Bumikan diri Anda**. Tempatkan kedua kaki rata di lantai, tarik napas perlahan tiga kali\n2. **Beri nama pada apa yang Anda rasakan**. Ucapkan dengan lantang: \"Saya merasa...\"\n3. **Satu tindakan kecil**. Minum air, keluar sejenak, atau kirim pesan ke seseorang yang Anda percaya\n\nAnda tidak perlu menemukan semua jawabannya sekarang."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Check-in nanti?",
+    "description": "Kami dapat mengirimkan pengingat lembut dalam 2 jam untuk melihat bagaimana perasaan Anda.",
+    "yesRemindMe": "Ya, ingatkan saya",
+    "scheduling": "Menjadwalkan...",
+    "skip": "Lewati",
+    "confirmed": "Kami akan check-in dengan Anda dalam 2 jam"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "Ini adalah spiral.",
+    "youAreHere": "Anda ada di sini."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Refleksi singkat",
+    "whatDidYouLearn": "Apa yang Anda pelajari?",
+    "almostDone": "Hampir selesai",
+    "whatHelpedMost": "Apa yang paling membantu?",
+    "learningOptions": {
+      "handle": "Saya bisa mengatasinya",
+      "support": "Saya butuh dukungan",
+      "rest": "Saya butuh istirahat",
+      "pass": "Ini akan berlalu"
+    },
+    "helpfulOptions": {
+      "breathing": "Pernapasan",
+      "naming": "Menamainya",
+      "reframing": "Membingkai ulang",
+      "action": "Langkah tindakan",
+      "thera": "Berbicara dengan Thera"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Tarik napas",
+    "hold": "Tahan",
+    "breatheOut": "Hembuskan napas"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Tahap {{current}}/{{total}}",
+    "ready": "Siap",
+    "next": "Berikutnya →",
+    "continue": "Lanjutkan"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Interupsi Spiral"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Tarik napas perlahan...",
+      "hold": "Tahan...",
+      "breatheOut": "Hembuskan napas perlahan...",
+      "safeHere": "Anda aman. Anda ada di sini."
+    },
+    "grounding": {
+      "see": "Lihat sekeliling. Sebutkan 5 hal yang dapat Anda lihat.",
+      "touch": "Sentuh sesuatu di dekat Anda. Perhatikan 4 tekstur.",
+      "listen": "Dengarkan. Perhatikan 3 suara di sekitar Anda.",
+      "smell": "Perhatikan 2 hal yang dapat Anda cium.",
+      "taste": "Perhatikan 1 hal yang dapat Anda rasakan lewat lidah.",
+      "groundedPresent": "Anda membumi. Anda hadir di sini."
+    },
+    "bodyScan": {
+      "feet": "Rasakan kaki Anda menapak di tanah.",
+      "legs": "Rileksasikan kaki Anda. Biarkan terasa berat.",
+      "belly": "Lemaskan perut Anda. Lepaskan ketegangan.",
+      "shoulders": "Turunkan bahu Anda.",
+      "jaw": "Lepaskan kepalan rahang Anda.",
+      "forehead": "Rileksasikan dahi Anda.",
+      "settling": "Tubuh Anda sedang menenangkan diri."
+    },
+    "exitCalmingExercise": "Keluar dari latihan menenangkan",
+    "safeHereTitle": "Anda aman di sini",
+    "chooseWhatFeelsRight": "Pilih apa yang terasa tepat untuk Anda sekarang.",
+    "startBreathingAria": "Mulai Reset Pernapasan: 60 detik pernapasan berirama",
+    "breathingResetTitle": "Reset Pernapasan",
+    "breathingResetDesc": "60 detik pernapasan berirama",
+    "startGroundingAria": "Mulai Pembumian 5-4-3-2-1: latihan kesadaran sensorik",
+    "groundingTitle": "Pembumian 5-4-3-2-1",
+    "groundingDesc": "Latihan kesadaran sensorik",
+    "startBodyScanAria": "Mulai Pemindaian Tubuh Cepat: lepaskan ketegangan dalam 45 detik",
+    "bodyScanTitle": "Pemindaian Tubuh Cepat",
+    "bodyScanDesc": "Lepaskan ketegangan dalam 45 detik",
+    "wantToTalkInstead": "Ingin membicarakannya saja?",
+    "youDidIt": "Anda berhasil",
+    "takeAMoment": "Ambil waktu sejenak. Anda ada di sini. Anda baik-baik saja.",
+    "tryAnotherExercise": "Coba Latihan Lain",
+    "feelingBetter": "Saya Merasa Lebih Baik",
+    "stillStrugglingTalk": "Masih kesulitan? Bicarakan bersama"
+  }
 }

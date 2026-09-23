@@ -1,4 +1,145 @@
 {
+  "journalNewEntryPage": {
+    "openingJournal": "Membuka jurnal Anda…",
+    "backAriaLabel": "Kembali",
+    "newJournalEntry": "Entri jurnal baru",
+    "saving": "Menyimpan…",
+    "save": "Simpan",
+    "titlePlaceholder": "Judul (opsional)",
+    "pickedUpWhereYouLeftOff": "Melanjutkan dari tempat Anda berhenti.",
+    "discard": "Buang",
+    "bodyPlaceholder": "Tulis apa pun yang ada di pikiran Anda…",
+    "nothingToSave": "Tidak ada yang perlu disimpan",
+    "writeSomethingFirst": "Tulis sesuatu terlebih dahulu.",
+    "untitledEntry": "Entri tanpa judul",
+    "putDownWellDone": "✨ Sudah dituliskan. Kerja bagus.",
+    "niceStart": "✨ Awal yang baik.",
+    "couldNotSave": "Tidak dapat menyimpan"
+  },
+  "journalEntryPage": {
+    "backToHistory": "Riwayat",
+    "deleteEntryAriaLabel": "Hapus entri",
+    "deleteThisEntry": "Hapus entri ini?",
+    "cannotBeUndone": "Ini tidak dapat dibatalkan.",
+    "cancel": "Batal",
+    "delete": "Hapus",
+    "couldNotDelete": "Tidak dapat menghapus",
+    "entryDeleted": "Entri dihapus",
+    "opening": "Membuka…",
+    "entryGone": "Entri ini sudah tidak ada lagi.",
+    "journalEntryDefaultTitle": "Entri jurnal",
+    "nothingWritten": "Tidak ada yang ditulis pada entri ini.",
+    "yourCheckIn": "Check-in Anda",
+    "conversationAsItHappened": "Percakapan seperti yang terjadi.",
+    "noConversationSaved": "Tidak ada percakapan yang tersimpan untuk check-in lama ini.",
+    "whatIHeard": "Apa yang saya dengar",
+    "howItFelt": "Bagaimana rasanya",
+    "mood": "Suasana Hati",
+    "stress": "Stres",
+    "outOf10": "dari 10",
+    "moodLow": "rendah",
+    "moodMixed": "campuran",
+    "moodSteady": "stabil",
+    "stressLow": "rendah",
+    "stressNoticeable": "terasa",
+    "stressHigh": "tinggi",
+    "whatWasSuggested": "Apa yang disarankan",
+    "markedHelpful": "Anda menandai ini sebagai {{outcome}}.",
+    "helpfulOutcome": "membantu",
+    "notDifferentOutcome": "tidak berbeda",
+    "aLittleHelpfulOutcome": "sedikit membantu",
+    "whatYouDid": "Apa yang Anda lakukan",
+    "saidThisHelped": "Anda mengatakan ini membantu.",
+    "saidNotMuchChange": "Anda mengatakan ini tidak banyak berubah.",
+    "completed": "Selesai.",
+    "closingTheDay": "Menutup hari",
+    "noAnswersSaved": "Tidak ada jawaban yang tersimpan untuk ritual lama ini.",
+    "savedFromTool": "Tersimpan dari sebuah alat Theralink",
+    "momentYouChose": "Sebuah momen yang Anda pilih untuk disimpan",
+    "reflectionDefaultTitle": "Refleksi",
+    "nothingWrittenReflection": "Tidak ada yang ditulis pada refleksi ini."
+  },
+  "reflectionsPage": {
+    "writeReflection": "Tulis refleksi",
+    "purpose": "Catatan yang lebih panjang untuk memahami apa yang sedang Anda jalani.",
+    "heading": "Refleksi Saya",
+    "reflectionCount": "{{count}} refleksi ditulis",
+    "reflectionCount_plural": "{{count}} refleksi ditulis",
+    "privacyDefaultTitle": "Refleksi Anda bersifat privat secara default",
+    "privacyDefaultBody": "Ketuk gembok pada entri mana pun untuk membagikannya dengan terapis Anda. Entri yang terkunci hanya tetap bersama Anda.",
+    "gotIt": "Mengerti",
+    "searchPlaceholder": "Cari refleksi...",
+    "last7Days": "7 hari terakhir",
+    "last30Days": "30 hari terakhir",
+    "last90Days": "90 hari terakhir",
+    "allTime": "Sepanjang waktu",
+    "noMatch": "Belum ada yang cocok dengan pencarian itu.",
+    "emptyHeading": "Pahami apa yang sedang coba disampaikan hari ini.",
+    "tryShorter": "Coba frasa yang lebih singkat atau perasaan yang berbeda.",
+    "emptyDescription": "Refleksi adalah catatan singkat untuk diri sendiri setelah check-in — apa yang Anda perhatikan, apa yang berubah.",
+    "writeFirstReflection": "Tulis refleksi pertama Anda",
+    "clearSearch": "Hapus pencarian",
+    "makePrivate": "Jadikan privat",
+    "shareWithTherapist": "Bagikan dengan terapis",
+    "sharedTapToMakePrivate": "Dibagikan dengan terapis. ketuk untuk membuat privat",
+    "privateTapToShare": "Privat. ketuk untuk berbagi dengan terapis",
+    "shared": "Dibagikan",
+    "private": "Privat",
+    "couldNotUpdateSharing": "Tidak dapat memperbarui pembagian",
+    "sharedTitle": "Dibagikan dengan terapis Anda",
+    "madePrivateTitle": "Dibuat privat",
+    "sharedDescription": "Terapis Anda kini dapat melihat refleksi ini.",
+    "madePrivateDescription": "Refleksi ini kembali privat untuk Anda."
+  },
+  "reflectPage": {
+    "backAriaLabel": "Kembali",
+    "defaultQ1": "Apa yang telah menetap dalam diri Anda hari ini?",
+    "defaultQ2": "Bagian mana dari itu yang terasa paling hidup sekarang?",
+    "placeholder1": "Tulis sebanyak atau sesedikit yang Anda inginkan…",
+    "placeholder2": "Ambil waktu Anda…",
+    "done": "Selesai",
+    "saveReflection": "Simpan refleksi",
+    "savedTitle": "Tersimpan",
+    "savedDescription": "Refleksi Anda ada di riwayat Anda.",
+    "couldNotSaveTitle": "Gagal menyimpan",
+    "couldNotSaveDescription": "Silakan coba lagi.",
+    "defaultTitle": "Sebuah refleksi"
+  },
+  "memoryPage": {
+    "heading": "<1>Memori</1> Anda",
+    "backAriaLabel": "Kembali",
+    "intro": "Catatan tenang tentang apa yang telah Anda jalani. tema yang terus Anda kembali kepadanya, hal-hal yang telah Anda tuliskan, bentuk dari beberapa minggu terakhir.",
+    "whereYouAre": "Di mana Anda berada",
+    "thingsCaptured": "Hal-hal yang Anda tangkap",
+    "captureEmpty": "Apa pun yang Anda ketuk \"tangkap\" dari dasbor akan muncul di sini. Tidak ada tekanan untuk menulis banyak.",
+    "empty": "(kosong)",
+    "deleteAriaLabel": "Hapus",
+    "couldNotDelete": "Tidak dapat menghapus",
+    "whatYoureHereFor": "Apa alasan Anda di sini",
+    "update": "Perbarui",
+    "recurringThemes": "Tema berulang",
+    "themesEmpty": "Beberapa check-in lagi dan pola akan mulai muncul di sini.",
+    "thingsWritten": "Hal-hal yang telah Anda tulis",
+    "writtenEmpty": "Belum ada apa pun di sini. Refleksi tertulis Anda akan terkumpul di sini seiring Anda check-in."
+  },
+  "insightsPage": {
+    "pageTitle": "Wawasan Anda | Theralink",
+    "pageDescription": "Pola yang telah disadari Theralink dalam check-in Anda sendiri.",
+    "heading": "Wawasan Anda",
+    "whatWeCanSee": "Apa yang dapat kami lihat",
+    "intro": "Semua yang ada di sini berasal dari check-in Anda sendiri. Tidak ada yang ditebak, dan kami tidak pernah menarik kesimpulan medis — ini adalah pola, bukan diagnosis.",
+    "basedOn": "Berdasarkan {{count}} check-in",
+    "basedOn_plural": "Berdasarkan {{count}} check-in",
+    "howWeKnow": "Bagaimana kami tahu",
+    "notEnoughYet": "Belum cukup untuk disimpulkan",
+    "notEnoughDescription": "Anda memiliki {{count}} check-in sejauh ini. Setelah beberapa lagi, kami dapat mulai menjelaskan apa yang kami lihat — dan setelah beberapa minggu, pola yang sesungguhnya.",
+    "notEnoughDescription_plural": "Anda memiliki {{count}} check-in sejauh ini. Setelah beberapa lagi, kami dapat mulai menjelaskan apa yang kami lihat — dan setelah beberapa minggu, pola yang sesungguhnya.",
+    "checkInNow": "Check in sekarang",
+    "nothingNewTitle": "Tidak ada yang baru untuk dilaporkan",
+    "nothingNewDescription": "Tidak ada yang menonjol kali ini, dan itu adalah hasil yang baik. Kami lebih memilih untuk tidak mengatakan apa pun daripada mengarang sesuatu.",
+    "earlyDays": "Masih dini — ini adalah deskripsi sederhana, bukan pola. Pola mulai terlihat setelah sekitar tujuh check-in.",
+    "seeChanges": "Lihat bagaimana Anda berubah seiring waktu"
+  },
   "featureInfo": {
     "checkIn": "Luangkan waktu 30 detik untuk mencatat perasaan Anda. Ini membantu melacak pola dari waktu ke waktu dan mempersonalisasi pengalaman Anda.",
     "thera": "Bicaralah dengan pendamping AI Anda kapan saja. Thera mendengarkan tanpa menghakimi dan menawarkan bimbingan lembut saat Anda membutuhkannya.",
@@ -347,76 +488,13 @@
       "smellPlaceholder": "cth., Hujan segar, bunga..."
     }
   },
-  "moodGoal.hitTitle": "Anda mencapai target suasana hati! 🎉",
-  "moodGoal.keepGoal": "Pertahankan target",
-  "moodGoal.progressTitle": "Kemajuan tidak selalu linear",
-  "moodGoal.breathe": "Luangkan waktu untuk bernapas",
-  "moodGoal.keepTrying": "Terus mencoba",
-  "reflection.editTitle": "Edit Refleksi",
-  "reflection.writeTitle": "Tulis Refleksi",
-  "reflection.cancel": "Batal",
-  "reflection.save": "Simpan",
-  "promo.unlockPremium": "Buka Premium",
-  "therapistBanner.title": "Konsol Terapis Anda siap",
-  "weekly.title": "Minggu ini sekilas",
-  "insights.aiInsights": "Wawasan AI",
-  "feedback.sendFeedback": "Kirim Umpan Balik",
-  "feedback.thankYou": "Terima kasih!",
-  "moodGoal.hitDescription": "Your average was <strong>{{avgMood}}</strong> this week. that's at or above your target of {{goalTarget}}.",
-  "moodGoal.raiseGoal": "Raise it to {{value}}",
-  "moodGoal.progressSubtitle": "And that's okay. every week is different.",
-  "moodGoal.averaged": "You averaged <strong>{{avgMood}}</strong>",
-  "moodGoal.awayFromTarget": ", just <strong>{{gap}}</strong> away from your target of {{goalTarget}}",
-  "moodGoal.checkInsThisWeek": "{{count}} check-in(s) this week",
-  "moodGoal.startBreaths": "Start 3 breaths",
-  "moodGoal.breathOf": "Breath {{current}} of {{total}}",
-  "moodGoal.whatFeltHard": "What felt hard this week?",
-  "moodGoal.optional": "(optional)",
-  "moodGoal.noJudgment": "No judgment. just notice...",
-  "moodGoal.whatHelped": "What's one small thing that helped?",
-  "moodGoal.smallestThing": "Even the smallest thing counts...",
-  "moodGoal.adjustTo": "Adjust to {{value}}",
-  "moodGoal.removeGoal": "Remove goal for now",
-  "reflection.description": "Take a moment to reflect on your day. What's on your mind?",
-  "reflection.loading": "Loading...",
-  "reflection.needCheckIn": "You need to complete a check-in before writing a reflection.",
-  "reflection.goToCheckIn": "Go to check-in",
-  "reflection.placeholder": "How are you feeling? What happened today? What are you grateful for?",
-  "reflection.words": "{{count}} words",
-  "reflection.startWriting": "Start writing...",
-  "reflection.saved": "Reflection saved",
-  "reflection.viewAll": "View all",
-  "reflection.saveFailed": "Failed to save reflection",
-  "promo.premiumDescription": "Access guided tracks, peer circles, AI insights & more.",
-  "promo.viewPlans": "View Plans",
-  "promo.chatThera": "Chat with Thera",
-  "promo.theraDescription": "Your AI support companion is ready to listen anytime.",
-  "promo.startChat": "Start Chat",
-  "promo.inviteFriend": "Invite a Friend",
-  "promo.inviteDescription": "Share Theralink and earn free Premium days together.",
-  "promo.shareLink": "Share Link",
-  "therapistBanner.description": "Manage clients, prepare sessions, and track progress. all in one place.",
-  "therapistBanner.openConsole": "Open Therapist Console",
-  "weekly.checkIns": "{{count}} check-in(s)",
-  "weekly.avgMood": "Avg mood",
-  "weekly.avgStress": "Avg stress",
-  "weekly.bestDay": "Best day",
-  "weekly.highestMood": "highest mood",
-  "weekly.vsLastWeek": "vs last week",
-  "insights.premiumFeature": "Premium Feature",
-  "insights.upgrade": "Upgrade",
-  "feedback.helpImprove": "Help us improve Theralink",
-  "feedback.bugReport": "🐛 Bug Report",
-  "feedback.featureSuggestion": "💡 Feature Suggestion",
-  "feedback.other": "💬 Other",
-  "feedback.yourMessage": "Your message",
-  "feedback.placeholder": "Tell us what's on your mind...",
-  "feedback.submitting": "Submitting...",
-  "feedback.submitFeedback": "Submit Feedback",
-  "feedback.submitted": "Your feedback has been submitted.",
-  "feedback.error": "Error",
-  "feedback.errorDescription": "Could not submit feedback.",
-  "feedback.shareFeedback": "Share your feedback",
+  "moodGoal": {},
+  "reflection": {},
+  "promo": {},
+  "therapistBanner": {},
+  "weekly": {},
+  "insights": {},
+  "feedback": {},
   "todaysFocus": {
     "carrying": {
       "eyebrow": "Selamat datang di Theralink",
@@ -692,9 +770,11 @@
       "startNew": "Mulai check-in baru"
     },
     "patternNote": "Kamu telah menyebutkan energi rendah dan tidur buruk beberapa kali belakangan ini — layak untuk diperhatikan bagaimana keduanya terhubung bagimu.",
+    "recurringMoodNote": "Kamu sudah beberapa kali menyebutkan merasa {{words}} akhir-akhir ini.",
     "result": {
       "whatWeHeard": "Apa yang kami dengar",
       "oneMoment": "sebentar…",
+      "durationMin": "{{minutes}} mnt",
       "whatWeNoticed": "Ini yang kami perhatikan",
       "patternWorthNaming": "Pola yang layak disebutkan",
       "validatedTitle": "Pemeriksaan kesejahteraan tervalidasi",
@@ -713,8 +793,7 @@
       "seeSupportOptions": "Lihat opsi dukungan",
       "talkToTheraAboutThis": "Bicarakan ini dengan Thera",
       "viewMyWellbeing": "Ini titik awalmu → Lihat kesejahteraanku",
-      "doneForTodayButton": "Selesai untuk hari ini",
-      "durationMin": "{{minutes}} mnt"
+      "doneForTodayButton": "Selesai untuk hari ini"
     },
     "noticedLabels": {
       "overall": "Secara keseluruhan",
@@ -763,7 +842,23 @@
       "recordingCaption": "merekam… ketuk kotak saat kamu selesai"
     },
     "continueButton": "Lanjutkan",
-    "recurringMoodNote": "Kamu sudah beberapa kali menyebutkan merasa {{words}} akhir-akhir ini."
+    "gate": {
+      "eyebrow": "Sebelum kita mulai",
+      "heading": "Apa yang ingin Anda beri tahu Thera tentang diri Anda sekarang?",
+      "subtitle": "Pilih area yang sedang Anda kerjakan, atau mulai dengan apa yang ada di pikiran Anda hari ini.",
+      "chooseFocusAreas": "Pilih area fokus",
+      "writeWhatsOnMind": "Tulis apa yang ada di pikiran saya"
+    },
+    "closing": {
+      "eyebrow": "Saya mendengar Anda",
+      "defaultSummary": "Terima kasih telah bertahan dengan itu. Saya sudah mendapatkan apa yang Anda bagikan, dan saya menyimpan semuanya.",
+      "feltMostlyAbout": "Ini terasa paling berkaitan dengan",
+      "notSureWhichArea": "Belum yakin area mana ini termasuk.",
+      "change": "Ubah",
+      "chooseOne": "Pilih satu",
+      "noneOfThese": "Tidak ada satu pun dari ini",
+      "twoQuickOnesLeft": "Dua pertanyaan cepat lagi, lalu saya akan menyarankan apa yang mungkin membantu sekarang."
+    }
   },
   "progress": {
     "header": "Kesejahteraanmu",
@@ -850,13 +945,17 @@
     },
     "monthInReview": {
       "title": "Ulasan bulananmu",
+      "subtitle": "Milik Anda untuk dilihat kembali — tidak ada yang meninggalkan aplikasi ini kecuali Anda memilih untuk membagikannya.",
       "checkIns": "Check-in",
       "longestStreak": "Rentetan terpanjang",
       "day": "{{count}} hari",
       "days": "{{count}} hari",
-      "avgMood": "Rata-rata suasana hati",
-      "avgStress": "Rata-rata stres",
+      "wellbeingScore": "Skor kesejahteraan Anda",
+      "scoreInfo": "Dari suasana hati, tidur, energi, dan stres yang Anda catat bulan ini, dirata-ratakan dan diskalakan hingga 100.",
+      "steadierDays": "Hari yang lebih stabil",
+      "harderDays": "Hari yang lebih sulit",
       "mostPresent": "Paling sering muncul:",
+      "searchCta": "Cari theralinkapp.me",
       "downloaded": "Terunduh",
       "downloadedDesc": "Ulasan bulananmu disimpan ke perangkatmu.",
       "couldNotShare": "Tidak dapat membagikan",
@@ -1378,5 +1477,773 @@
       "earlierFocuses": "Fokus sebelumnya",
       "earlierFocusMeta": "{{area}} · {{started}} hingga {{ended}}"
     }
+  },
+  "therapistSuggestionCard": {
+    "defaultTherapistName": "Terapis Anda",
+    "suggestedForYou": "menyarankan ini untuk Anda",
+    "open": "Buka",
+    "markDone": "Tandai selesai"
+  },
+  "pendingInvitationsCard": {
+    "title_one": "Anda memiliki undangan terapis",
+    "title_other": "{{count}} undangan terapis",
+    "subtitle": "Tinjau, lalu terima atau tolak.",
+    "defaultTherapistName": "Seorang terapis",
+    "invitedYouToConnect": "Mengundang Anda untuk terhubung",
+    "expires": "Berakhir {{time}}",
+    "review": "Tinjau"
+  },
+  "rateTherapistCard": {
+    "saveErrorTitle": "Tidak dapat menyimpan penilaian Anda",
+    "saveErrorDescription": "Silakan coba lagi, atau kirim email ke info@theralinkapp.me jika ini terus terjadi.",
+    "ratingUpdated": "Penilaian diperbarui",
+    "thankYou": "Terima kasih atas penilaian Anda",
+    "yourRating": "Penilaian Anda",
+    "rateName": "Nilai {{name}}",
+    "ratingAriaLabel": "Penilaian dari lima",
+    "star_one": "{{count}} bintang",
+    "star_other": "{{count}} bintang",
+    "commentPlaceholder": "Ada hal yang ingin Anda beri tahu orang lain? (opsional)",
+    "anonymousNote": "Nama Anda tidak pernah ditampilkan di samping penilaian Anda.",
+    "saving": "Menyimpan…",
+    "updateRating": "Perbarui penilaian",
+    "submitRating": "Kirim penilaian"
+  },
+  "therapistNudgeCard": {
+    "noteFrom": "Catatan dari {{name}}",
+    "defaultTherapistName": "terapis Anda",
+    "gotIt": "Mengerti"
+  },
+  "betweenSessionGrid": {
+    "eyebrow": "Dukungan sehari-hari",
+    "tiles": {
+      "check-in": {
+        "label": "Check in",
+        "description": "Catat bagaimana keadaan Anda sekarang"
+      },
+      "check-in-history": {
+        "label": "Riwayat check-in",
+        "description": "Lihat kembali check-in sebelumnya"
+      },
+      "journal": {
+        "label": "Jurnal",
+        "description": "Tulis apa pun yang ada di pikiran Anda"
+      },
+      "evening-ritual": {
+        "label": "Tutup hari",
+        "description": "Ritual malam 2 menit"
+      },
+      "regulate": {
+        "label": "Regulasi emosi",
+        "description": "Pernapasan & pembumian"
+      },
+      "cold-reset": {
+        "label": "Reset dingin",
+        "description": "Reset fisiologis 30 detik"
+      },
+      "thera": {
+        "label": "Chat dengan Thera",
+        "description": "Pendamping AI 24/7"
+      },
+      "toolkit": {
+        "label": "Perangkat",
+        "description": "Latihan berbasis bukti dan keterampilan mengatasi masalah"
+      },
+      "find-therapist": {
+        "label": "Temukan Terapis",
+        "description": "Jelajahi profesional terverifikasi"
+      },
+      "circles": {
+        "label": "Lingkaran Dukungan",
+        "description": "Terhubung dengan orang lain yang mengalami hal yang sama"
+      },
+      "library": {
+        "label": "Perpustakaan",
+        "description": "Bacaan & program yang lebih panjang, sesuai permintaan."
+      }
+    }
+  },
+  "carryingManagerDialog": {
+    "title": "Apa yang sedang Anda jalani",
+    "description": "Semua yang telah Anda pilih atau tulis. Langkah hari ini dibentuk berdasarkan daftar ini.",
+    "emptyState": "Belum ada apa pun di sini. Tambahkan apa yang ada di pikiran Anda.",
+    "removeLabel": "Hapus {{label}}",
+    "addPlaceholder": "Tambahkan sesuatu dengan kata-kata Anda sendiri",
+    "addAriaLabel": "Tambah",
+    "update": "Perbarui",
+    "saveErrorTitle": "Tidak dapat menyimpan",
+    "saveErrorFallback": "Silakan coba lagi."
+  },
+  "connectionsCard": {
+    "waitingOn_one": "Menunggu terapis",
+    "waitingOn_other": "Menunggu terapis",
+    "requestsSent_one": "Anda telah mengirim 1 permintaan yang belum dijawab.",
+    "requestsSent_other": "Anda telah mengirim {{count}} permintaan yang belum dijawab."
+  },
+  "day14RecheckModal": {
+    "eyebrow": "Sudah dua minggu",
+    "title": "Apa yang telah berubah dalam dua minggu terakhir?",
+    "description": "Area fokus Anda membentuk dukungan yang Anda lihat di seluruh Theralink. Penyesuaian ulang 30 detik menjaganya tetap relevan.",
+    "notNow": "Tidak sekarang",
+    "retune": "Sesuaikan ulang fokus saya"
+  },
+  "firstJourneyCard": {
+    "ariaLabel": "Selamat datang di Theralink. perjalanan pertama Anda",
+    "eyebrow": "Selamat datang di Theralink",
+    "titlePrefix": "Perjalanan pertama Anda",
+    "titleEmphasis": "perjalanan",
+    "dismiss": "Tutup",
+    "intro": "Ini adalah ruang dukungan privat Anda. Mari pahami apa yang telah membebani Anda akhir-akhir ini sehingga kami dapat mempersonalisasi pengalaman Anda.",
+    "continueWithLabel": "Lanjutkan: {{label}}",
+    "continueJourney": "Lanjutkan perjalanan",
+    "hideSteps": "Sembunyikan langkah",
+    "showSteps": "Tampilkan langkah"
+  },
+  "heroGreeting": {
+    "focusSublines": {
+      "grieving_someone": "Jalani ini perlahan hari ini.",
+      "pregnancy_loss": "Jalani ini perlahan hari ini.",
+      "parent_ageing_or_dying": "Jalani ini perlahan hari ini.",
+      "burnt_out": "Kita tidak perlu melakukan banyak hari ini.",
+      "everything_heavier": "Bagaimanapun hari ini terasa, sekadar berada di sini sudah berarti.",
+      "anger_dont_know": "Bagaimanapun hari ini terasa, Anda tidak perlu memaksakan diri.",
+      "mind_wont_switch_off": "Kita bisa membiarkan segalanya melambat di sini.",
+      "not_feeling_like_myself": "Apa pun hari ini, Anda boleh berada di sini.",
+      "sleep_stopped_working": "Bersikap lembutlah. istirahat juga berarti.",
+      "caring_for_someone": "Bahkan lima menit tenang hari ini sudah cukup.",
+      "new_baby": "Bahkan lima menit tenang hari ini sudah cukup.",
+      "breakup_or_divorce": "Jalani ini perlahan hari ini.",
+      "toxic_workplace": "Bagaimanapun rasanya pekerjaan hari ini, Anda bisa melepaskannya di sini.",
+      "childhood_still_affects": "Anda boleh menjalani ini dengan lembut.",
+      "specific_event_unhealed": "Anda boleh menjalani ini dengan lembut."
+    },
+    "noCheckInsYet": "Kami akan menemui Anda di mana pun hari ini berada.",
+    "fewDaysSince": "Sudah beberapa hari. Tidak ada tekanan. senang Anda di sini.",
+    "moodLow": "Hari ini terdengar berat. Bersikap lembutlah pada diri sendiri.",
+    "moodMidLow": "Hari yang agak goyah. Kita akan menjaga semuanya tetap kecil.",
+    "moodMid": "Hari yang cukup stabil.",
+    "moodHigh": "Hari yang lebih ringan. layak diperhatikan.",
+    "goodMorning": "Selamat pagi",
+    "goodAfternoon": "Selamat siang",
+    "goodEvening": "Selamat malam",
+    "srDashboard": "Dasbor kesejahteraan Anda. ",
+    "checkedInPrefix": "Anda telah check-in",
+    "timeUnit_one": "kali",
+    "timeUnit_other": "kali",
+    "thisWeek": "minggu ini",
+    "dayLabels": [
+      "S",
+      "S",
+      "R",
+      "K",
+      "J",
+      "S",
+      "M"
+    ]
+  },
+  "pushPermissionPrompt": {
+    "dismissAriaLabel": "Tutup prompt pengingat",
+    "enabledToastTitle": "Pengingat aktif",
+    "enabledToastDescription": "Satu dorongan lembut sehari, pada waktu yang dapat Anda ubah di pengaturan.",
+    "title": "Ingin pengingat harian?",
+    "description": "Anda telah check-in secara rutin. Kami dapat mengirimkan satu dorongan lembut sehari — dan tidak ada yang lain kecuali Anda memintanya.",
+    "turnOn": "Aktifkan pengingat",
+    "notNow": "Tidak sekarang"
+  },
+  "quickCheckInCard": {
+    "eyebrow": "Check-in cepat",
+    "faces": {
+      "rough": "Berat",
+      "low": "Buruk",
+      "okay": "Cukup Baik",
+      "good": "Baik",
+      "great": "Luar Biasa"
+    },
+    "topics": {
+      "work": "Pekerjaan",
+      "sleep": "Tidur",
+      "people": "Orang",
+      "money": "Uang",
+      "health": "Kesehatan",
+      "nothingSpecific": "Tidak ada yang khusus"
+    },
+    "moodPrompt": "Bagaimana keadaan Anda sekarang?",
+    "mindPrompt": "Apa yang ada di pikiran Anda?",
+    "chooseAtLeastOne": "Pilih setidaknya satu",
+    "removeTopic": "Hapus {{tag}}",
+    "addYourOwn": "Tambahkan milik Anda sendiri",
+    "addYourOwnTopicAriaLabel": "Tambahkan topik Anda sendiri",
+    "sleepQuestion": "Bagaimana tidur Anda?",
+    "sleepHint": "Lebih tinggi = tidur lebih baik",
+    "sleepOptions": [
+      "Sangat buruk",
+      "Buruk",
+      "Cukup",
+      "Baik",
+      "Luar biasa"
+    ],
+    "energyQuestion": "Energi saat ini",
+    "energyHint": "Lebih tinggi = lebih berenergi",
+    "energyOptions": [
+      "Kosong",
+      "Rendah",
+      "Stabil",
+      "Tinggi",
+      "Penuh"
+    ],
+    "saving": "Menyimpan…",
+    "logIt": "Catat",
+    "exploreFurther": "Ingin menjelajahi ini lebih lanjut?",
+    "exploreFurtherBody": "Check-in lengkap mengumpulkan lebih banyak detail dan memberikan gambaran Kemajuan yang lebih jelas seiring waktu.",
+    "startFullCheckIn": "Mulai check-in lengkap",
+    "loggedToast": "Tercatat. Terima kasih telah check-in.",
+    "sessionExpiredToast": "Sesi Anda perlu disegarkan. Silakan masuk kembali.",
+    "saveFailedToast": "Itu tidak tersimpan. Jawaban Anda masih ada di sini — silakan coba lagi."
+  },
+  "savedWorkCard": {
+    "title": "Pekerjaan tersimpan Anda",
+    "itemsWaiting_one": "{{count}} item menunggu",
+    "itemsWaiting_other": "{{count}} item menunggu",
+    "done": "Selesai",
+    "removeAriaLabel": "Hapus {{label}} dari pekerjaan tersimpan",
+    "removeTitle": "Hapus dari pekerjaan tersimpan",
+    "seeAll": "Lihat semua"
+  },
+  "sectionHeader": {
+    "showLess": "Tampilkan lebih sedikit",
+    "all": "Semua"
+  },
+  "theraProactiveNudge": {
+    "eyebrow": "Dari Thera",
+    "dismissAriaLabel": "Tidak sekarang"
+  },
+  "theraPulseCard": {
+    "label": "Thera Pulse",
+    "dismissAriaLabel": "Tutup pulse",
+    "scaleLow": "Rendah",
+    "scaleHigh": "Tinggi",
+    "somethingElse": "Hal lainnya",
+    "customPlaceholder": "Katakan dengan kata-kata Anda sendiri…",
+    "send": "Kirim",
+    "thinking": "Berpikir bersama Anda…",
+    "notNow": "Tidak sekarang",
+    "talkToThera": "Bicara dengan Thera",
+    "talkToTheraCopy": "Ingin membicarakan ini?",
+    "thanksToastTitle": "Terima kasih — sudah dicatat.",
+    "thanksToastDescription": "Ini masuk ke gambaran hari ini."
+  },
+  "theralinkNoticeCard": {
+    "ariaLabel": "Pengamatan Theralink",
+    "noticedSomething": "Saya menyadari sesuatu",
+    "meanings": {
+      "sittingWith": "Perubahan semacam itu terkadang layak direnungkan.",
+      "compoundQuietly": "Kebiasaan seperti ini cenderung berlipat ganda secara diam-diam.",
+      "worthNoticing": "Itu layak diperhatikan."
+    },
+    "fallbackCta": {
+      "exploreWithThera": "Jelajahi ini bersama Thera",
+      "openMoment": "Buka momen ini",
+      "reflectOnThis": "Renungkan ini",
+      "writeAboutThis": "Tulis tentang ini"
+    },
+    "notNow": "Tidak sekarang"
+  },
+  "checkinCard": {
+    "eveningRitual": "RITUAL MALAM",
+    "journal": "JURNAL",
+    "checkIn": "CHECK-IN",
+    "howAreYouDoing": "Bagaimana kabar Anda?",
+    "inOneSentence": "Dalam satu kalimat",
+    "nothingWrittenDown": "Tidak ada yang dituliskan pada yang ini.",
+    "moreAnswers_one": "{{count}} jawaban lagi",
+    "moreAnswers_other": "{{count}} jawaban lagi",
+    "stepsGiven": "LANGKAH YANG DIBERIKAN"
+  },
+  "journalCard": {
+    "guidedJournal": "JURNAL TERPANDU",
+    "reflect": "RENUNGKAN",
+    "journal": "JURNAL",
+    "untitledEntry": "Entri tanpa judul",
+    "wordCount_one": "{{count}} kata",
+    "wordCount_other": "{{count}} kata"
+  },
+  "entryDetailDialog": {
+    "logged": "Tercatat",
+    "joyful": "Gembira",
+    "calm": "Tenang",
+    "hopeful": "Berharap",
+    "steady": "Stabil",
+    "neutral": "Netral",
+    "frustrated": "Frustrasi",
+    "overwhelmed": "Kewalahan",
+    "low": "Rendah",
+    "heavy": "Berat",
+    "bodyZones": {
+      "head": "Kepala",
+      "throatChest": "Tenggorokan / dada",
+      "stomach": "Perut",
+      "shoulders": "Bahu / punggung atas",
+      "hands": "Tangan",
+      "legs": "Kaki"
+    },
+    "entryDeletedTitle": "Entri dihapus",
+    "entryDeletedDesc": "Entri ini telah dihapus.",
+    "couldNotDeleteTitle": "Tidak dapat menghapus",
+    "tryAgain": "Coba lagi.",
+    "mood": "Suasana Hati",
+    "stress": "Stres",
+    "whatsGoingOn": "APA YANG SEDANG TERJADI",
+    "body": "Tubuh",
+    "voiceRecordingUsed": "Rekaman suara digunakan",
+    "input": "Input",
+    "time": "Waktu",
+    "themes": "Tema",
+    "whatWasOnYourMind": "Apa yang ada di pikiran Anda",
+    "yourSentence": "Kalimat Anda",
+    "yourNote": "CATATAN ANDA",
+    "noNote": "Tidak ada catatan pada entri ini.",
+    "deleteEntry": "Hapus entri",
+    "deleteThisEntry": "Hapus entri ini?",
+    "deleteConfirmBody": "Ini akan menghapus secara permanen check-in dan teks refleksi apa pun. Tindakan ini tidak dapat dibatalkan.",
+    "cancel": "Batal",
+    "deleting": "Menghapus…",
+    "delete": "Hapus",
+    "moodOutOf10": "{{value}}/10",
+    "noWrittenReflection": "Tidak ada refleksi tertulis pada entri ini.",
+    "sharedWithTherapist": "Dibagikan dengan terapis. ketuk untuk membuat privat",
+    "privateShareToggle": "Privat. ketuk untuk berbagi dengan terapis"
+  },
+  "memoryJournalPrompts": {
+    "theraSuggests": "Thera menyarankan",
+    "timePrompts": {
+      "morning1": "Anda ingin hari ini terasa seperti apa?",
+      "morning2": "Apa satu hal yang akan membuat hari ini lebih mudah?",
+      "midday1": "Bagaimana hari ini berjalan sejauh ini?",
+      "midday2": "Apa yang paling menguras Anda hari ini?",
+      "evening1": "Apa yang masih Anda bawa dari hari ini?",
+      "evening2": "Apa yang berjalan lebih baik dari yang Anda perkirakan hari ini?",
+      "lateNight1": "Apa yang membuat pikiran Anda sibuk sekarang?",
+      "lateNight2": "Apa yang bisa menunggu sampai besok?"
+    },
+    "focusPrompts": {
+      "anxiety": "Apa kekhawatiran di balik kekhawatiran itu?",
+      "burnout": "Ke mana sebenarnya energi Anda pergi hari ini?",
+      "sleep": "Tuliskan semua yang sedang dipegang erat oleh pikiran Anda.",
+      "mood": "Apa yang terasa sedikit lebih ringan hari ini?",
+      "relationships": "Siapa yang ada di pikiran Anda, dan mengapa?",
+      "work": "Bagian pekerjaan mana yang paling banyak menguras Anda saat ini?",
+      "confidence": "Apa yang Anda tangani hari ini yang tidak akan Anda tangani setahun yang lalu?",
+      "grief": "Apa yang ingin Anda ingat tentang mereka hari ini?"
+    },
+    "factPrompts": {
+      "person": "Apa kabar terbaru dengan {{subject}}?",
+      "event": "Merenungkan {{subject}}. apa yang masih membekas di diri Anda?",
+      "worry": "Apakah {{subject}} masih ada di pikiran Anda hari ini?",
+      "win": "{{subject}} berarti. Apa yang diajarkannya kepada Anda?",
+      "trigger": "{{subject}} pernah muncul sebelumnya. Bagaimana rasanya hari ini?",
+      "routine": "Bagaimana perasaan {{subject}} akhir-akhir ini?",
+      "value": "Di mana {{subject}} muncul minggu ini?",
+      "default": "Ada hal baru dengan {{subject}}?"
+    }
+  },
+  "theraWritingSuggestion": {
+    "theraSuggests": "Thera menyarankan",
+    "readingWhatYouWrote": "Membaca apa yang Anda tulis…",
+    "openingQuestion": "Apa yang ada di pikiran Anda hari ini?"
+  },
+  "focusStepsPage": {
+    "back": "Kembali",
+    "title": "Langkah hari ini",
+    "subtitle": "Semua yang ada dalam rencana Anda hari ini, dikelompokkan berdasarkan tujuannya.",
+    "whatYouToldUs": "Apa yang Anda beri tahu kami",
+    "changeFocusAreas": "Ubah area fokus",
+    "loading": "Memuat langkah Anda…",
+    "noSteps": "Belum ada langkah untuk hari ini.",
+    "done": "Selesai",
+    "open": "Buka",
+    "completed": "Selesai",
+    "steadySteps": "Langkah stabil"
+  },
+  "activityPage": {
+    "title": "Aktivitas & Rentetan",
+    "back": "Kembali",
+    "dayStreak": "hari rentetan",
+    "milestone": "Pencapaian {{milestone}}",
+    "filters": {
+      "all": "Semua",
+      "checkIn": "Check-in",
+      "reflection": "Refleksi",
+      "skill": "Keterampilan",
+      "spiral": "Spiral",
+      "module": "Modul",
+      "thoughtChallenge": "Tantangan"
+    },
+    "dateRanges": {
+      "7d": "7h",
+      "30d": "30h",
+      "90d": "90h",
+      "all": "Semua"
+    },
+    "noActivities": "Tidak ada aktivitas yang ditemukan untuk periode ini.",
+    "moodStress": "Suasana Hati {{mood}}/10",
+    "stressLabel": "Stres {{stress}}/10",
+    "stabilised": "✅ Stabil",
+    "inProgress": "🔄 Sedang berlangsung"
+  },
+  "growthPage": {
+    "title": "Pandangan yang lebih jelas tentang bagaimana keadaan Anda",
+    "eyebrow": "Kesejahteraan mental Anda",
+    "intro": "Dibangun dari apa yang Anda simpan, apa yang Anda coba, dan apa yang Anda katakan membantu. Tidak pernah dibandingkan dengan orang lain.",
+    "ranges": {
+      "7d": "7 hari",
+      "30d": "30 hari",
+      "90d": "90 hari",
+      "1y": "1 tahun"
+    },
+    "rhythmLabels": {
+      "steady": "hari yang baik",
+      "mixed": "hari campuran",
+      "hard": "hari yang lebih sulit",
+      "activity": "aktivitas tersimpan",
+      "empty": "tidak ada yang tersimpan"
+    },
+    "rhythmAriaLabel": "Ritme kesejahteraan tersimpan Anda, dari {{start}} hingga hari ini",
+    "legend": {
+      "goodDay": "Hari yang baik",
+      "mixedDay": "Hari yang campuran",
+      "hardDay": "Hari yang sulit",
+      "savedNoMood": "Tersimpan, suasana hati tidak dicatat",
+      "worthNoticing": "Layak diperhatikan",
+      "recurring": "Berulang",
+      "earlyWatching": "Awal — masih diamati"
+    },
+    "lastPeriod": "{{range}} terakhir",
+    "savedEntries": "{{count}} entri tersimpan dalam periode ini",
+    "savedEntry": "{{count}} entri tersimpan dalam periode ini",
+    "mentionedOn": "Disebutkan pada",
+    "timesCount": "{{count}} kali",
+    "sections": {
+      "changesTitle": "Apa yang berubah",
+      "changesSubtitle": "Periode ini hanya dibandingkan dengan periode sebelumnya Anda sendiri.",
+      "patternsTitle": "Pola",
+      "patternsSubtitle": "Apa yang terus muncul saat Anda check-in — termasuk apa yang cenderung muncul tepat sebelum hari yang lebih sulit.",
+      "helpsTitle": "Apa yang membantu",
+      "helpsSubtitle": "Hanya apa yang didukung oleh umpan balik Anda sendiri — tidak pernah saran umum."
+    },
+    "changeStatus": {
+      "flat": "Tetap stabil",
+      "good": "Bergerak dengan lembut",
+      "worth": "Layak diperhatikan"
+    },
+    "learning": {
+      "changes": "Beberapa check-in lagi dengan suasana hati, tidur, stres, atau energi akan membuat perubahan terlihat di sini.",
+      "patterns": "Tema yang berulang akan muncul setelah hal yang sama terjadi lebih dari sekali.",
+      "helps": "Selesaikan sebuah tindakan dan katakan bagaimana rasanya. Theralink hanya akan menyebut sesuatu membantu saat umpan balik Anda mendukungnya."
+    },
+    "doItNow": "Lakukan sekarang"
+  },
+  "historyPage": {
+    "eyebrow": "Riwayat",
+    "title": "Catatan tenang tentang apa yang Anda perhatikan.",
+    "back": "Kembali",
+    "filterAria": "Saring entri",
+    "filters": {
+      "all": "Semua",
+      "checkins": "Check-in",
+      "journal": "Jurnal",
+      "ritual": "Ritual malam"
+    },
+    "gathering": "Mengumpulkan check-in Anda…",
+    "emptyState": "Cerita Anda dimulai dengan satu check-in. Luangkan waktu sejenak saat Anda siap.",
+    "loadingMore": "Memuat…",
+    "viewAllEntries": "Lihat semua entri",
+    "today": "HARI INI",
+    "yesterday": "KEMARIN"
+  },
+  "insightReflectionPage": {
+    "defaultTitle": "Sebuah refleksi",
+    "defaultWhy": "Refleksi ini dibuka dari sebuah pengamatan Theralink.",
+    "defaultQuestions": [
+      "Apa yang muncul bagi Anda saat membaca ini?",
+      "Kapan pertama kali Anda menyadari pola ini pada diri Anda?",
+      "Apa yang akan terasa mendukung untuk dicoba selanjutnya?"
+    ],
+    "emotional": {
+      "title": "Apa yang sedang membebani ini",
+      "why": "Theralink menyadari tema ini kembali muncul di check-in terbaru Anda. Merenunginya sejenak dapat membantu menamai apa yang ada di baliknya.",
+      "q1": "Saat Anda membaca \"{{body}}\" — apa yang pertama kali dilakukan tubuh Anda?",
+      "q2": "Apa yang telah memberi makan hal ini dalam kehidupan sehari-hari Anda akhir-akhir ini?",
+      "q3": "Jika seorang teman dekat mengatakan hal yang sama kepada Anda, apa yang ingin Anda katakan pada mereka?"
+    },
+    "moment": {
+      "title": "Berada bersama momen ini",
+      "why": "Ini berasal dari momen terbaru yang Anda lewati. Merenunginya dapat mengubah perasaan sesaat menjadi wawasan.",
+      "q1": "Apa yang terjadi di sekitar Anda saat perasaan ini paling kuat?",
+      "q2": "Apa yang Anda lakukan yang membantu — bahkan sedikit?",
+      "q3": "Apa yang mungkin ingin Anda coba secara berbeda saat ini muncul lagi?"
+    },
+    "positive": {
+      "title": "Menyadari apa yang berhasil",
+      "why": "Theralink menandai perubahan nyata dalam entri Anda. Menamai perubahan positif membuatnya lebih mudah untuk dipertahankan.",
+      "q1": "\"{{body}}\" — menurut Anda apa yang berkontribusi pada hal itu?",
+      "q2": "Apa yang berbeda dalam rutinitas, tidur, atau hubungan Anda akhir-akhir ini?",
+      "q3": "Apa satu hal kecil yang ingin Anda jaga ke depannya?"
+    },
+    "consistency": {
+      "title": "Ritme Anda",
+      "why": "Anda telah hadir secara lebih konsisten. Kestabilan tenang semacam itu layak untuk ditandai.",
+      "q1": "Apa yang membuat check-in lebih mudah minggu ini?",
+      "q2": "Bagaimana rasanya di tubuh Anda saat Anda melakukannya secara rutin dibandingkan saat Anda melewatkannya?",
+      "q3": "Apa yang akan membuatnya mudah untuk terus berlanjut minggu depan?"
+    },
+    "journaling": {
+      "title": "Apa selanjutnya",
+      "why": "Theralink menyadari sesuatu yang layak dituangkan dalam kata-kata. Menulis tentangnya, meski singkat, membantu mengukuhkan perubahan itu.",
+      "q1": "\"{{body}}\" — apa yang membuat itu terasa benar bagi Anda saat ini?",
+      "q2": "Apa yang telah Anda katakan pada diri sendiri tentang hal itu?",
+      "q3": "Apa satu kalimat jujur yang ingin Anda tinggalkan untuk diri Anda di masa depan?"
+    },
+    "back": "Kembali",
+    "noticedLabel": "Saya menyadari sesuatu",
+    "defaultObservation": "Refleksi ini ada di sini untuk membantu Anda merenungkan pengamatan Theralink baru-baru ini.",
+    "whyThisWasNoticed": "Mengapa ini disadari. ",
+    "answerPlaceholder": "Ambil waktu Anda…",
+    "notNow": "Tidak sekarang",
+    "saving": "Menyimpan",
+    "saveReflection": "Simpan refleksi",
+    "couldNotSave": "Tidak dapat menyimpan",
+    "pleaseTryAgain": "Silakan coba lagi.",
+    "success": {
+      "title": "Refleksi tersimpan",
+      "timeline": "Ditambahkan ke <strong>Linimasa Antar-Sesi</strong> Anda.",
+      "thera": "Thera akan menggunakan ini untuk lebih memahami pola Anda.",
+      "progress": "Terlihat di riwayat <strong>Kemajuan</strong> dan Refleksi Anda.",
+      "therapist": "Terapis Anda akan melihat ini di ringkasan mingguan Anda.",
+      "viewTimeline": "Lihat Linimasa",
+      "continueHome": "Lanjutkan ke beranda"
+    }
+  },
+  "eveningRitualPage": {
+    "steps": {
+      "arrived": {
+        "eyebrow": "Langkah 1 dari 3 · sekitar satu menit",
+        "title": "Apa yang mendarat hari ini?",
+        "helper": "Satu hal. kecil atau besar. yang Anda bawa keluar dari hari ini.",
+        "placeholder": "Rapat yang menguras energi saya. Tawa yang saya butuhkan. Sesuatu yang dikatakan seorang teman…"
+      },
+      "soft": {
+        "eyebrow": "Langkah 2 dari 3",
+        "title": "Di mana Anda bisa sedikit lebih lembut pada diri sendiri malam ini?",
+        "helper": "Bukan solusi. Hanya kebaikan kecil.",
+        "placeholder": "Lewati cuci piring. Ponsel di ruangan lain. Tidur lebih awal."
+      },
+      "tomorrow": {
+        "eyebrow": "Langkah 3 dari 3",
+        "title": "Apa hal kecil selanjutnya untuk besok?",
+        "helper": "Satu kalimat. Bukan seluruh daftar.",
+        "placeholder": "Balas email itu. Minum air sebelum kopi."
+      }
+    },
+    "labels": {
+      "arrived": "Apa yang mendarat",
+      "soft": "Menjadi lebih lembut",
+      "tomorrow": "Besok"
+    },
+    "saveFailed": "Tidak dapat menyimpan refleksi malam ini",
+    "saved": "Tersimpan ke riwayat Anda",
+    "back": "Kembali",
+    "skip": "Lewati",
+    "closing": "Menutup…",
+    "closeTheDay": "Tutup hari",
+    "next": "Berikutnya",
+    "doneTitle": "Itu sudah cukup untuk malam ini.",
+    "doneBody": "Anda telah menutup hari ini. Tidurlah saat Anda bisa."
+  },
+  "focusAreasPage": {
+    "back": "Kembali",
+    "title": "Area Fokus",
+    "subtitle": "Ini bukan diagnosis. Ini hanya agar Theralink tahu dari mana Anda memulai. Anda dapat mengubahnya kapan saja.",
+    "loading": "Memuat…",
+    "somethingElse": "Hal lainnya",
+    "customPlaceholder": "Ketik pilihan Anda sendiri…",
+    "add": "Tambah",
+    "remove": "Hapus",
+    "notRightNow": "Saya lebih memilih untuk tidak menjawab saat ini",
+    "done": "Selesai",
+    "selectedCount": "{{count}} dipilih",
+    "saving": "Menyimpan…",
+    "savedAutomatically": "Tersimpan secara otomatis",
+    "saveFailed": "Gagal menyimpan",
+    "saveSuccessTitle": "Tersimpan",
+    "saveSuccessDesc": "Theralink akan menggunakan ini untuk membentuk apa yang Anda lihat."
+  },
+  "dashboardPage": {
+    "spiraling": "Sedang kalut?",
+    "dailyReflection": "Refleksi harian",
+    "rightNow": "Saat ini",
+    "rightNowSubtitle": "Tidak apa-apa untuk sekadar mengetuk."
+  },
+  "supportPage": {
+    "meta": {
+      "title": "Dukungan | Theralink",
+      "description": "Dukungan yang sesuai dengan keadaan Anda saat ini — hal-hal yang dapat Anda lakukan sendiri, dukungan profesional, dan bantuan mendesak jika Anda membutuhkannya."
+    },
+    "heading": "Dukungan",
+    "routes": {
+      "ground": {
+        "title": "Stabilkan diri Anda sekarang",
+        "body": "Reset terpandu singkat untuk saat semuanya terasa terlalu banyak.",
+        "reason": "Untuk momen stres tinggi"
+      },
+      "journal": {
+        "title": "Tuliskan",
+        "body": "Tuangkan apa yang sedang terjadi ke dalam kata-kata, secara privat, dengan sebuah petunjuk untuk memulai Anda.",
+        "reason": "Membantu saat pikiran terus berputar",
+        "reasonSteady": "Perhatikan apa yang telah berhasil, sehingga Anda dapat mengulanginya"
+      },
+      "thera": {
+        "title": "Bicarakan dengan Thera",
+        "body": "Percakapan privat yang mengingat apa yang telah Anda kerjakan.",
+        "reason": "Untuk berpikir dengan bersuara"
+      },
+      "tools": {
+        "title": "Alat praktis",
+        "body": "Pembumian, pernapasan, tantangan pikiran, dan lainnya — pilih yang sesuai.",
+        "reason": "Keterampilan yang dapat Anda gunakan kapan saja"
+      },
+      "tracks": {
+        "title": "Jalur terpandu",
+        "body": "Pelajaran singkat yang membangun satu keterampilan pada satu waktu selama beberapa minggu.",
+        "reason": "Untuk perubahan yang stabil dan jangka panjang",
+        "reasonSteady": "Waktu yang baik untuk membangun keterampilan saat Anda memiliki kapasitas"
+      },
+      "checkin": {
+        "title": "Check in",
+        "body": "Dua menit untuk mencatat bagaimana hari ini berjalan, sehingga dukungan Anda dapat menyesuaikan diri.",
+        "reason": "Kami belajar dari setiap check-in",
+        "reasonSteady": "Menjaga gambaran tetap akurat saat keadaan baik"
+      },
+      "focus": {
+        "title": "Fokus hari ini",
+        "body": "Langkah-langkah kecil yang dipilih untuk Anda hari ini, berdasarkan apa yang Anda beri tahu kami.",
+        "reason": "Dibangun dari check-in terbaru Anda",
+        "reasonMixed": "Dipilih berdasarkan fokus Anda pada {{area}}"
+      }
+    },
+    "band": {
+      "struggling": {
+        "eyebrow": "Saat ini",
+        "title": "Menstabilkan keadaan hari ini",
+        "intro": "Check-in terbaru Anda terasa berat, jadi ini dimulai dengan menenangkan tubuh Anda sebelum yang lainnya."
+      },
+      "mixed": {
+        "eyebrow": "Saat ini",
+        "title": "Mengangkat bagian yang tertinggal",
+        "intro": "Beberapa bagian berjalan baik dan beberapa tidak. Ini menargetkan area yang menurunkan skor Anda."
+      },
+      "steady": {
+        "eyebrow": "Saat ini",
+        "title": "Mempertahankan posisi Anda saat ini",
+        "intro": "Segalanya terlihat cukup stabil. Ini membantu Anda mempertahankannya dan membangun sedikit lebih jauh."
+      },
+      "unknown": {
+        "eyebrow": "Saat ini",
+        "title": "Hal-hal yang dapat Anda lakukan sendiri",
+        "intro": "Beberapa check-in akan memungkinkan Theralink membentuk ini di sekitar Anda."
+      }
+    },
+    "urgentBanner": {
+      "title": "Keadaan terasa berat minggu ini",
+      "body": "Check-in terbaru Anda telah secara konsisten rendah. Anda tidak harus menanggung itu sendirian — dukungan mendesak tersedia kapan saja sepanjang hari.",
+      "cta": "Dapatkan bantuan mendesak sekarang"
+    },
+    "professional": {
+      "eyebrow": "Bersama seseorang",
+      "title": "Bekerja sama dengan seorang profesional",
+      "yourTherapist": {
+        "title": "Terapis Anda",
+        "body": "Kirim pesan, bagikan bagaimana keadaan Anda, atau lihat apa yang akan datang berikutnya.",
+        "cta": "Ke terapis Anda"
+      },
+      "findTherapist": {
+        "title": "Temukan terapis",
+        "body": "Jelajahi terapis terverifikasi di Theralink, atau cari di daftar profesional Inggris. Terapi tetap opsional — Theralink tetap bekerja dengan cara apa pun.",
+        "browseCta": "Jelajahi terapis",
+        "otherCta": "Cara lain untuk menemukan dukungan"
+      }
+    },
+    "urgentSection": {
+      "eyebrow": "Jika ini menjadi mendesak",
+      "title": "Jika Anda membutuhkan bantuan mendesak",
+      "body": "Theralink bukan layanan darurat. Jika Anda dalam krisis, memikirkan untuk menyakiti diri sendiri, atau seseorang berada dalam risiko mendesak, ada orang-orang yang tersedia saat ini.",
+      "cta": "Lihat pilihan dukungan mendesak"
+    }
+  },
+  "savedWork": {
+    "meta": {
+      "title": "Pekerjaan tersimpan Anda | TheraLink",
+      "description": "Lanjutkan apa pun yang Anda mulai: alat, jalur, dan draf jurnal, semuanya dalam satu tempat."
+    },
+    "backToDashboard": "Kembali ke dasbor",
+    "heading": "Pekerjaan tersimpan Anda",
+    "subtitle": "Hal-hal yang Anda mulai dan dapat kembali kerjakan. Item yang selesai akan hilang dari daftar ini.",
+    "loading": "Memuat…",
+    "emptyState": "Tidak ada yang menunggu Anda saat ini. Apa pun yang Anda mulai dan belum selesaikan akan muncul di sini.",
+    "done": "Selesai",
+    "removeAriaLabel": "Hapus {{label}} dari pekerjaan tersimpan",
+    "removeTitle": "Hapus dari pekerjaan tersimpan"
+  },
+  "timeline": {
+    "kindLabels": {
+      "check_in": "Check-in",
+      "reflection": "Refleksi",
+      "tool": "Alat",
+      "moment": "Momen",
+      "chat": "Thera",
+      "milestone": "Pencapaian"
+    },
+    "filters": {
+      "all": "Semua",
+      "check_in": "Check-in",
+      "reflection": "Refleksi",
+      "tool": "Alat",
+      "moment": "Momen",
+      "chat": "Thera",
+      "milestone": "Pencapaian",
+      "positive": "Hari yang positif",
+      "negative": "Hari yang sulit"
+    },
+    "moodWord": {
+      "default": "Check-in",
+      "light": "Ringan",
+      "steady": "Stabil",
+      "tender": "Rapuh",
+      "heavy": "Berat"
+    },
+    "today": "Hari ini",
+    "yesterday": "Kemarin",
+    "moodMeta": "Suasana Hati {{value}}/10",
+    "stressMeta": "Stres {{value}}/10",
+    "reflectionFallback": "Refleksi",
+    "fromInsight": "Dari wawasan \"{{name}}\"",
+    "toolUsedFallback": "Alat digunakan",
+    "toolCompleted": "Selesai",
+    "momentFallback": "Momen",
+    "talkedWithThera": "Berbicara dengan Thera",
+    "backAriaLabel": "Kembali",
+    "heading": "Linimasa antar-sesi",
+    "subtitle": "Semua yang terjadi di antara sesi — check-in, refleksi, alat, momen, dan Thera — dalam satu cerita.",
+    "emptyState": {
+      "body": "Belum ada apa pun di linimasa Anda. Check-in, renungkan, atau gunakan sebuah alat — semua yang Anda lakukan akan muncul di sini.",
+      "cta": "Mulai dengan check-in"
+    },
+    "noFilterResults": "Belum ada yang cocok dengan filter ini."
+  },
+  "reflectPromptSuggestions": {
+    "theraSuggests": "Thera menyarankan",
+    "hide": "Sembunyikan",
+    "dismissAria": "Tutup saran",
+    "themePrompt": "Anda telah berputar di sekitar {{theme}} akhir-akhir ini. apa yang ada di baliknya?",
+    "factPrompt": "Apa yang terasa hidup bagi Anda seputar {{subject}} hari ini?"
   }
 }

@@ -57,7 +57,33 @@
     "dueDate": "{{date}} tarihinde son",
     "statusCompleted": "Tamamlandı",
     "statusInProgress": "Devam Ediyor",
-    "statusPending": "Beklemede"
+    "statusPending": "Beklemede",
+    "invitationPendingDesc": "{{name}} ile bağlantı kurma isteğiniz, onların kabul etmesini bekliyor. Kabul ettiklerinde burada mesajlaşabilecek ve seans ayırtabileceksiniz.",
+    "disconnect": "Bağlantıyı Kes",
+    "disconnecting": "Bağlantı kesiliyor…",
+    "disconnectConfirmTitle": "{{name}} ile bağlantı kesilsin mi?",
+    "disconnectConfirmDesc": "Artık bu terapistle check-in'lerinizi, ödevlerinizi veya mesajlarınızı paylaşmayacaksınız. Daha sonra bir davetle yeniden bağlanabilirsiniz. Bu, hesabınızı veya verilerinizi silmez.",
+    "keepConnection": "Bağlantıyı koru",
+    "couldNotDisconnect": "Bağlantı kesilemedi",
+    "disconnected": "Bağlantı kesildi",
+    "disconnectedDesc": "Artık bu terapistle bağlı değilsiniz.",
+    "cancelling": "İptal ediliyor…",
+    "requestCancelled": "İstek iptal edildi",
+    "couldNotCancelRequest": "İstek iptal edilemedi.",
+    "start": "Başlat",
+    "markComplete": "Tamamlandı Olarak İşaretle",
+    "useAvailabilityTab": "Bir seans talep etmek için Uygunluk sekmesini kullanın.",
+    "selectSlotDesc": "{{name}} ile bir seans talep etmek için aşağıdan uygun bir zaman dilimi seçin.",
+    "noAvailability": "Henüz uygunluk belirlenmemiş. Terapistinizden programını güncellemesini isteyin.",
+    "proposedTime": "Önerilen zaman:",
+    "addNotePlaceholder": "Terapistiniz için bir not ekleyin (isteğe bağlı)…",
+    "sendRequest": "İstek Gönder",
+    "completeAssignment": "Ödevi Tamamla",
+    "completionNotePlaceholder": "Yansımalarınızı veya notlarınızı paylaşın (isteğe bağlı)…",
+    "requestConfirmSoon": "Terapistiniz yakında onaylayacak.",
+    "assignmentCompleted": "Ödev tamamlandı!",
+    "couldNotCompleteAssignment": "Ödev tamamlanamadı.",
+    "couldNotSubmitRequest": "İstek gönderilemedi."
   },
   "actions": {
     "save": "Kaydet",
@@ -261,6 +287,327 @@
       "question": "Anything you'd like us to know before you start?",
       "placeholder": "Optional. share anything that would help us personalise your experience.",
       "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
+    }
+  },
+  "footer": {
+    "brandTagline": "Seanslar arasında destek",
+    "colClients": "Danışanlar İçin",
+    "colTherapists": "Terapistler İçin",
+    "linkHowItWorks": "Nasıl çalışır",
+    "linkGetStarted": "Başlayın",
+    "linkTherapistPage": "Terapist sayfası",
+    "linkEarlyAccess": "Erken erişim",
+    "linkPrivacyPolicy": "Gizlilik Politikası",
+    "linkTerms": "Kullanım Şartları",
+    "builtFor": "Terapistler ve danışanları için geliştirildi · Birleşik Krallık"
+  },
+  "contactPage": {
+    "title": "Bizimle iletişime geçin",
+    "subtitle": "Bir sorunuz mu var veya daha fazla bilgi mi almak istiyorsunuz? Ekibimizle iletişime geçin.",
+    "sendEmail": "Bize e-posta gönderin",
+    "backToHome": "Ana sayfaya dön"
+  },
+  "unsubscribePage": {
+    "title": "Theralink e-postalarından abonelikten çık",
+    "subtitle": "E-posta tercihlerinizi yönetin",
+    "noToken": "Abonelikten çıkış jetonu sağlanmadı.",
+    "invalidToken": "Geçersiz jeton.",
+    "invalidOrExpired": "Geçersiz veya süresi dolmuş bağlantı.",
+    "couldNotValidate": "Bağlantı doğrulanamadı.",
+    "somethingWentWrong": "Bir şeyler ters gitti.",
+    "validatingLink": "Bağlantı doğrulanıyor…",
+    "confirmPrompt": "Artık bu e-postaları almak istemediğinizi onaylamak için aşağıya tıklayın.",
+    "confirmButton": "Abonelikten çıkışı onayla",
+    "processing": "İşleniyor…",
+    "successMessage": "Abonelikten çıktınız. Size bir daha e-posta göndermeyeceğiz.",
+    "alreadyMessage": "Zaten abonelikten çıkmışsınız."
+  },
+  "appGuidePage": {
+    "title": "Theralink'i Keşfedin",
+    "subtitle": "Sizi desteklemek için mevcut her şey",
+    "everythingAvailable": "Size Sunulan Her Şey",
+    "notSureWhereToStart": "Nereden başlayacağınızdan emin değil misiniz?",
+    "goByHowYouFeel": "Şu anda nasıl hissettiğinize göre ilerleyin.",
+    "tailoredForGoals": "Hedeflerinize Göre Uyarlanmış",
+    "tipsTitle": "Yolculuğunuz İçin İpuçları",
+    "tips": {
+      "consistency": "<strong>Yoğunluktan çok tutarlılık</strong>. Günlük 2 dakikalık bir check-in, ayda bir saatlik bir seanstan daha değerlidir.",
+      "startSmall": "<strong>Küçük başlayın</strong>. Başkalarını keşfetmeden önce bir parkur veya bir beceri seçin ve gerçekten deneyin.",
+      "beHonest": "<strong>Dürüst olun</strong>. Check-in'leriniz özeldir. Verileriniz ne kadar samimi olursa, alacağınız içgörüler o kadar iyi olur.",
+      "askForHelp": "<strong>Yardım isteyin</strong>. İhtiyacınız olduğunda acil sakinleştirme araçlarını kullanın. \"Yeterince kötü\" diye bir eşik yoktur."
+    },
+    "tags": {
+      "tools": "Araçlar",
+      "reflect": "Yansıma",
+      "insights": "İçgörüler"
+    },
+    "features": {
+      "dailyCheckIn": {
+        "title": "Günlük Check-in",
+        "description": "Bir dakikadan kısa sürede ruh halinizi ve stresinizi kaydedin. Duygusal kalıplarınızı zaman içinde takip edin."
+      },
+      "talkToThera": {
+        "title": "Thera ile Konuşun",
+        "description": "Duygusal destek, yansıma ve rehberlik için 7/24 kullanılabilir yapay zeka arkadaşınız."
+      },
+      "skillLibrary": {
+        "title": "Beceri Kitaplığı",
+        "description": "Kanıta dayalı topraklama, nefes ve bilişsel yeniden çerçeveleme egzersizleri. istediğiniz zaman."
+      },
+      "guidedTracks": {
+        "description": "Kaygı, tükenmişlik, dayanıklılık ve daha fazlası hakkında adım adım terapötik modüller."
+      },
+      "peerCircles": {
+        "title": "Akran Çevreleri",
+        "description": "Benzer bir yolculukta olan diğer kişilerle küçük, moderatörlü destek gruplarına katılın."
+      },
+      "emergencyCalm": {
+        "title": "Acil Sakinleştirme",
+        "description": "Bunaltıcı anlar için anında topraklama araçları ve kriz kaynakları."
+      },
+      "journal": {
+        "title": "Günlük",
+        "description": "Özgürce ve özel olarak yazın. İşlemenize ve düşünmenize yardımcı olacak rehberli ipuçları."
+      },
+      "myProgress": {
+        "title": "İlerlemem",
+        "description": "Duygusal yolculuğunuzu görselleştirin. seriler, ruh hali eğilimleri ve kilometre taşları."
+      },
+      "reflections": {
+        "title": "Yansımalar",
+        "description": "Geçmiş yansımalarınızı gözden geçirin ve düşüncenizdeki tekrarlayan temaları belirleyin."
+      },
+      "findTherapist": {
+        "description": "Profesyonel, sürekli destek için doğrulanmış bir terapistle bağlantı kurun."
+      },
+      "stabilitySprint": {
+        "title": "İstikrar Sprinti",
+        "description": "İstikrarı ve sağlıklı günlük alışkanlıkları yeniden inşa etmek için odaklanmış, 7 günlük bir program."
+      },
+      "getHelp": {
+        "title": "Yardım Al",
+        "description": "Dünya çapında mevcut kriz kaynakları, yardım hatları ve acil durum irtibatları."
+      },
+      "breathingExercises": {
+        "description": "Kaygıyı azaltmak ve sinir sisteminizi düzenlemek için rehberli nefes kalıpları."
+      },
+      "moodInsights": {
+        "title": "Ruh Hali İçgörüleri",
+        "description": "Check-in kalıplarınıza ve duygusal verilerinize dayalı, yapay zeka destekli içgörüler."
+      }
+    },
+    "goals": {
+      "manageAnxiety": "Kaygı tetikleyicileri üzerinde çalışın, topraklama becerileri geliştirin ve konfor alanınızı kademeli olarak genişletin.",
+      "reduceStress": "Stres sinyallerini erken fark etmeyi öğrenin ve sürdürülebilir toparlanma alışkanlıkları geliştirin.",
+      "improveMood": "Duygusal kalıpları takip edin, olumlu alışkanlıklar geliştirin ve günlük iyi oluş anları yaratın.",
+      "buildResilience": "Kanıta dayalı tekniklerle aksiliklerden toparlanma yeteneğinizi güçlendirin.",
+      "betterSleep": "Sakinleştirici rutinler geliştirin ve sizi gece uyanık tutan düşünceleri ele alın.",
+      "handleBurnout": "Tükenmişlik kalıplarını fark edin, enerjinizi koruyun ve anlamlı katılımı yeniden inşa edin.",
+      "processEmotions": "Zor duygularla kalmayı, onları adlandırmayı ve daha kolay bir şekilde onların içinden geçmeyi öğrenin.",
+      "connectWithOthers": "Kırılganlığın güç olduğu güvenli bir toplulukta ait olma hissini bulun."
+    }
+  },
+  "becomeTherapistPage": {
+    "signIn": "Giriş Yap",
+    "heroBadge": "Doğrulanmış Terapist Ağımıza Katılın",
+    "heroTitle": "İnsanların iyileşmesine yardımcı olun. kendi koşullarınızda.",
+    "heroSubtitle": "Theralink'in profesyonel ağına katılın ve kanıta dayalı araçlar, yapay zeka destekli seans hazırlığı ve gerçek zamanlı duygusal içgörülerle danışanlarınızı seanslar arasında destekleyin.",
+    "joinedByTherapists": "30'dan fazla ülkeden terapistler tarafından tercih ediliyor",
+    "applicationUnderReview": "Başvuru İnceleniyor",
+    "reviewingCredentials": "Belgelerinizi inceliyoruz. Genellikle dakikalar içinde, en fazla 24 saat içinde e-posta ile sizden haber alacaksınız.",
+    "keepEyeOnInbox": "Gelen kutunuzu takip edin. bir karar verilir vermez sizi bilgilendireceğiz.",
+    "continueAsUser": "Theralink'i kullanıcı olarak kullanmaya devam edin",
+    "applicationApproved": "Başvuru Onaylandı",
+    "welcomeToNetwork": "Ağımıza hoş geldiniz! 🎉",
+    "consoleReady": "Terapist konsolunuz hazır. Danışanları davet etmeye, seanslar hazırlamaya ve ilerlemeyi takip etmeye başlayın.",
+    "openConsole": "Terapist Konsolunu Aç",
+    "applicationNotApproved": "Başvuru onaylanmadı",
+    "thankYouForApplying": "Theralink'e başvurduğunuz için teşekkür ederiz.",
+    "notApprovedExplanation": "Başvurunuzu inceledikten sonra şu anda onaylayamıyoruz. Bu, eksik bilgilerden, doğrulama gereksinimlerinden veya mevcut uygunluk kriterlerimizden kaynaklanıyor olabilir.",
+    "updateAndReapply": "Başvuruyu güncelle ve tekrar başvur",
+    "reapplyFromStart": "Baştan tekrar başvur",
+    "reapplyDesc": "Yeni başvurunuz sıfırdan başlayacak.",
+    "couldNotStartNewApplication": "Yeni bir başvuru başlatılamadı.",
+    "believeErrorContact": "Bu kararın hatalı verildiğini düşünüyorsanız <link>Theralink ekibiyle iletişime geçin</link>.",
+    "contactTheralinkTeam": "Theralink ekibiyle iletişime geçin",
+    "startApplication": "Başvurunuzu Başlatın",
+    "freeToApply": "Başvuru ücretsiz · Taahhüt yok",
+    "whyJoinTitle": "Neden Theralink'e katılmalısınız?",
+    "benefits": {
+      "reachClients": {
+        "title": "Daha Fazla Danışana Ulaşın",
+        "description": "Aktif olarak ruh sağlığı desteği arayan kişilerle bağlantı kurun."
+      },
+      "flexiblePractice": {
+        "title": "Esnek Çalışma",
+        "description": "Uzaktan seans seçenekleriyle kendi programınıza göre çalışın."
+      },
+      "competitiveRates": {
+        "title": "Rekabetçi Ücretler",
+        "description": "Kendi ücretlerinizi belirleyin ve tüm kazancınızı elinizde tutun."
+      },
+      "verifiedPlatform": {
+        "title": "Doğrulanmış Platform",
+        "description": "Tam belge doğrulamasına sahip güvenilir bir topluluğa katılın."
+      }
+    },
+    "howItWorksTitle": "Nasıl çalışır",
+    "steps": {
+      "apply": {
+        "title": "Başvurun",
+        "description": "Belgelerinizi ve mesleki geçmişinizi gönderin"
+      },
+      "review": {
+        "title": "İnceleme",
+        "description": "Ekibimiz başvurunuzu inceler (genellikle dakikalar içinde, en fazla 24 saat)"
+      },
+      "verify": {
+        "title": "Doğrulama",
+        "description": "Kısa bir belge doğrulama görüşmesi tamamlayın"
+      },
+      "start": {
+        "title": "Başlayın",
+        "description": "Konsolunuza erişin ve danışanlarla bağlantı kurmaya başlayın"
+      }
+    },
+    "readyToMakeDifference": "Fark yaratmaya hazır mısınız?",
+    "joinNetworkDesc": "Doğrulanmış terapistler ağımıza katılın ve insanlara duygusal iyi oluş yolculuklarında yardımcı olun.",
+    "applyNow": "Şimdi Başvurun"
+  },
+  "lensToggle": {
+    "ariaLabel": "Odaklandığınız şeye göre filtrele",
+    "focused": "Odaklı",
+    "all": "Tümü"
+  },
+  "privacyNote": {
+    "short": "Size özel.",
+    "full": "Theralink size özeldir."
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "Aklınızda",
+      "headingEmphasis": "neler var?",
+      "subtitle": "Şu anda size doğru gelen en az bir şeyi seçin. Bu, günlük odağınızı şekillendirir ve istediğiniz zaman değiştirebilirsiniz.",
+      "addButton": "Ekle"
+    }
+  },
+  "notFound": {
+    "message": "Hop! Sayfa bulunamadı",
+    "returnHome": "Ana Sayfaya Dön"
+  },
+  "notificationsPage": {
+    "pageDescription": "Dikkatinizi gerektiren her şey, tek bir yerde.",
+    "markAllRead": "Tümünü okundu işaretle",
+    "subheading": "Yalnızca gerçek etkinlikler. Yokluğunuz hakkında size asla mesaj göndermeyiz.",
+    "catchingUp": "Sizi güncelliyoruz…",
+    "allCaughtUp": "Her şeyi gördünüz.",
+    "willLetYouKnow": "Bir şey sizi gerektirdiği anda size haber vereceğiz.",
+    "today": "Bugün",
+    "thisWeek": "Bu hafta",
+    "earlier": "Daha önce",
+    "notificationSettings": "Bildirim ayarları"
+  },
+  "oauthCallback": {
+    "completing": "Bağlantı tamamlanıyor…",
+    "unknownProvider": "Bilinmeyen entegrasyon sağlayıcısı.",
+    "providerError": "Sağlayıcı hatası: {{error}}",
+    "missingCode": "Yetkilendirme kodu veya durum eksik. Lütfen tekrar deneyin.",
+    "connectFailed": "Entegrasyon bağlanamadı. Lütfen tekrar deneyin veya info@theralinkapp.me adresine e-posta gönderin.",
+    "connected": "Bağlandı",
+    "connectedDescription": "Başarıyla bağlandı.",
+    "connecting": "Bağlanıyor…",
+    "connectionFailed": "Bağlantı başarısız"
+  },
+  "unsubscribe": {
+    "processingTitle": "İşleniyor...",
+    "processingBody": "Bir dakika.",
+    "successTitle": "Abonelikten çıktınız",
+    "successBody": "Artık Theralink'ten hatırlatma e-postaları almayacaksınız. Hazır olduğunuzda her zaman geri dönebilirsiniz.",
+    "errorTitle": "Geçersiz bağlantı",
+    "errorBody": "Bu abonelikten çıkış bağlantısı geçersiz veya süresi dolmuş. Yardıma ihtiyacınız olursa lütfen info@theralinkapp.me adresinden bizimle iletişime geçin."
+  },
+  "feelingPathways": {
+    "heading": "Şöyle Hissediyorum...",
+    "subheading": "Nereden başlayacağınızdan emin değil misiniz? Şu anda nasıl hissettiğinize uyanı seçin.",
+    "thenExplore": "Sonra keşfedin: {{action}}",
+    "anxious": {
+      "feeling": "Kaygılı veya endişeli",
+      "secondaryAction": "Kaygı Sıfırlama parkuru"
+    },
+    "overwhelmed": {
+      "feeling": "Bunalmış veya gergin",
+      "secondaryAction": "Tükenmişlikten Toparlanma parkuru"
+    },
+    "sad": {
+      "feeling": "Üzgün veya düşük",
+      "primaryAction": "Thera ile sohbet et",
+      "secondaryAction": "Ruh Hali ve Depresyon parkuru"
+    },
+    "lonely": {
+      "feeling": "Yalnız veya kopuk",
+      "primaryAction": "Bir Akran Çevresine Katıl",
+      "secondaryAction": "Bağlantı parkuru"
+    },
+    "stuck": {
+      "feeling": "Sıkışmış veya fazla düşünüyor",
+      "primaryAction": "Düşünce Sıfırlama",
+      "secondaryAction": "Bilişsel beceriler"
+    },
+    "crisis": {
+      "feeling": "Kriz içinde",
+      "primaryAction": "Acil Sakinleştirme araçları",
+      "secondaryAction": "Yardım Al kaynakları"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "Davet bağlantısı veya kodu",
+    "helper": "Terapistiniz kendi Theralink hesabından bir davet bağlantısı veya kısa bir kod paylaşabilir.",
+    "skipForNow": "Şimdilik atla",
+    "placeholder": "Bağlantıyı veya 8 karakterlik kodu yapıştırın",
+    "connect": "Bağlan",
+    "connected": "Bağlandı",
+    "connectedTo": "Artık {{name}} ile bağlantılısınız.",
+    "reasons": {
+      "expired": "Bu davetin süresi doldu. Terapistinizden yeni bir tane göndermesini isteyin.",
+      "email_mismatch": "Bu davet farklı bir e-posta adresine gönderildi. Terapistinizden bunu bu adrese yeniden göndermesini isteyin.",
+      "accepted": "Bu davet zaten kullanıldı. Henüz bağlı değilseniz, yeni bir tane isteyin.",
+      "declined": "Bu davet reddedildi. Terapistinizden yeni bir tane göndermesini isteyin.",
+      "cancelled": "Bu davet geri çekildi. Terapistinizden yeni bir tane göndermesini isteyin.",
+      "revoked": "Bu davet geri çekildi. Terapistinizden yeni bir tane göndermesini isteyin.",
+      "inviter_not_verified_therapist": "Bu terapist hâlâ inceleniyor. Hesabı onaylandığında bağlanabilirsiniz.",
+      "unauthenticated": "Lütfen tekrar giriş yapın, sonra kodu ekleyin.",
+      "empty": "Önce kodu veya bağlantıyı ekleyin."
+    },
+    "fallbackError": "Bu kod eşleşmedi. Kontrol edin veya terapistinizden yeniden göndermesini isteyin. Bunu daha sonra Ayarlar'dan da ekleyebilirsiniz."
+  },
+  "lifeExperiencesSheet": {
+    "title": "Taşıdıklarınız",
+    "pickAnything": "Size doğru gelen her şeyi seçin. Bunu istediğiniz zaman değiştirebilirsiniz.",
+    "selectedCount": "{{count}} seçildi",
+    "clearAll": "Tümünü temizle",
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "savedDescription": "Bugünün odağı, taşıdıklarınıza uyacak şekilde yenileniyor."
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "Theralink'i ana ekranınıza ekleyin",
+    "title": "Theralink'i ana ekranınıza ekleyin",
+    "iosHintBefore": "Şuna dokunun",
+    "iosHintAfter": "sonra tam deneyim için \"Ana Ekrana Ekle\"yi seçin.",
+    "tagline": "Daha hızlı erişim. Gerçek bir uygulama gibi hissettirir.",
+    "addToHomeScreen": "Ana Ekrana Ekle"
+  },
+  "errorUi": {
+    "fallback": {
+      "title": "Bir şeyler ters gitti",
+      "body": "Üzgünüz, beklenmedik bir şey oldu. Bu sayfayı tekrar deneyin veya ana sayfaya dönün."
+    },
+    "pageBoundary": {
+      "body": "Bu bölüm yüklenemedi."
+    },
+    "offlineIndicator": {
+      "offline": "Çevrimdışısınız. Bazı özellikler sınırlı olabilir.",
+      "syncNow": "Şimdi senkronize et"
     }
   }
 }

@@ -67,13 +67,34 @@
     "languagePrefsLabel": "Tùy chọn về cách diễn đạt",
     "languagePrefsHint": "Chọn bao nhiêu tùy ý. Để trống nếu bạn không có yêu cầu gì.",
     "options": {
-      "plain_language": { "label": "Ngôn ngữ đơn giản", "hint": "Không dùng thuật ngữ lâm sàng hay trị liệu." },
-      "gender_neutral": { "label": "Cách diễn đạt trung tính về giới", "hint": "Tránh hoàn toàn các từ ngữ mang tính giới tính." },
-      "no_toxic_positivity": { "label": "Bỏ qua kiểu cổ vũ sáo rỗng", "hint": "Không nói kiểu \"bạn làm được mà\" hay sự lạc quan gượng ép." },
-      "direct": { "label": "Hãy nói thẳng với tôi", "hint": "Nói thẳng vào vấn đề. Ít lời mở đầu nhẹ nhàng hơn." },
-      "no_diagnosis_language": { "label": "Tránh từ ngữ chẩn đoán", "hint": "Mô tả trải nghiệm, không dán nhãn." },
-      "shorter_replies": { "label": "Giữ câu trả lời ngắn gọn", "hint": "Vài câu, không phải đoạn văn dài." },
-      "tough_love": { "label": "Tôi ổn với sự thẳng thắn nghiêm khắc", "hint": "Thera có thể thẳng thắn khi việc chỉ ra một mẫu hình sẽ hữu ích hơn là an ủi. Không bao giờ trong một cuộc trò chuyện liên quan đến an toàn." }
+      "plain_language": {
+        "label": "Ngôn ngữ đơn giản",
+        "hint": "Không dùng thuật ngữ lâm sàng hay trị liệu."
+      },
+      "gender_neutral": {
+        "label": "Cách diễn đạt trung tính về giới",
+        "hint": "Tránh hoàn toàn các từ ngữ mang tính giới tính."
+      },
+      "no_toxic_positivity": {
+        "label": "Bỏ qua kiểu cổ vũ sáo rỗng",
+        "hint": "Không nói kiểu \"bạn làm được mà\" hay sự lạc quan gượng ép."
+      },
+      "direct": {
+        "label": "Hãy nói thẳng với tôi",
+        "hint": "Nói thẳng vào vấn đề. Ít lời mở đầu nhẹ nhàng hơn."
+      },
+      "no_diagnosis_language": {
+        "label": "Tránh từ ngữ chẩn đoán",
+        "hint": "Mô tả trải nghiệm, không dán nhãn."
+      },
+      "shorter_replies": {
+        "label": "Giữ câu trả lời ngắn gọn",
+        "hint": "Vài câu, không phải đoạn văn dài."
+      },
+      "tough_love": {
+        "label": "Tôi ổn với sự thẳng thắn nghiêm khắc",
+        "hint": "Thera có thể thẳng thắn khi việc chỉ ra một mẫu hình sẽ hữu ích hơn là an ủi. Không bao giờ trong một cuộc trò chuyện liên quan đến an toàn."
+      }
     }
   },
   "circles": {
@@ -107,5 +128,357 @@
     "description": "Các hành động không thể hoàn tác đối với tài khoản",
     "deleteAccount": "Xóa tài khoản",
     "deleteWarning": "Hành động này không thể hoàn tác. Tất cả dữ liệu của bạn sẽ bị xóa vĩnh viễn."
+  },
+  "profilePage": {
+    "title": "Hồ sơ",
+    "description": "Danh tính và tiến trình Theralink của bạn.",
+    "focusAreas": "Lĩnh vực tập trung",
+    "focusAreasSelected": "Đã chọn {{count}}. Chạm để cập nhật.",
+    "focusAreasEmpty": "Hãy cho Theralink biết bạn đang mang trong mình điều gì lúc này.",
+    "settingsLinkTitle": "Cài đặt",
+    "settingsLinkDescription": "Tùy chọn, thông báo, quyền riêng tư, bảo mật và nhiều hơn nữa.",
+    "connectTherapist": "Kết nối với chuyên gia trị liệu",
+    "theraTone": "Cách Thera trò chuyện với bạn",
+    "founderView": "Góc nhìn người sáng lập →",
+    "couldNotSaveNickname": "Không thể lưu biệt danh",
+    "couldNotSaveLocation": "Không thể lưu vị trí",
+    "couldNotSave": "Không thể lưu",
+    "invalidNickname": "Biệt danh không hợp lệ",
+    "invalidNicknameDescription": "Biệt danh chỉ có thể chứa chữ cái, số, dấu cách, dấu gạch nối và dấu gạch dưới.",
+    "settingsSaved": "Đã lưu cài đặt",
+    "settingsSavedDescription": "Các thay đổi của bạn đã được lưu.",
+    "genericError": "Lỗi",
+    "genericErrorDescription": "Đã xảy ra sự cố."
+  },
+  "notificationSettingsPage": {
+    "pageTitle": "Cài đặt thông báo · Theralink",
+    "pageDescription": "Quản lý tùy chọn thông báo của bạn.",
+    "heading": "Cài đặt thông báo",
+    "subheading": "Kiểm soát các lời nhắc, gợi ý và email mà Theralink gửi cho bạn.",
+    "couldNotSave": "Không thể lưu"
+  },
+  "aiConsentSettings": {
+    "intro": "Bạn chọn những gì AI của Theralink có thể làm. Các cài đặt này được thực thi trên máy chủ của chúng tôi, không chỉ trong ứng dụng. Nội dung của bạn không bao giờ được dùng để huấn luyện mô hình AI.",
+    "rows": {
+      "aiFeatures": {
+        "title": "Hỗ trợ AI (Thera)",
+        "description": "Tắt để dừng tất cả tính năng AI. Không có gì bạn viết được gửi đến mô hình AI khi tắt tính năng này."
+      },
+      "personalization": {
+        "title": "Gợi ý cá nhân hóa",
+        "description": "Cho phép Thera sử dụng các lượt điểm danh và suy ngẫm của bạn để định hình Trọng tâm Hôm nay và thông tin chi tiết."
+      },
+      "memory": {
+        "title": "Ghi nhớ mọi thứ giữa các buổi",
+        "description": "Lưu những ghi chú ngắn về điều quan trọng với bạn để bạn không phải lặp lại."
+      },
+      "therapistSharing": {
+        "title": "Chia sẻ tóm tắt với chuyên gia trị liệu của tôi",
+        "description": "Chỉ áp dụng nếu bạn đã kết nối với chuyên gia trị liệu. Kiểm soát các bản tóm tắt và tổng hợp buổi trị liệu tự động."
+      }
+    }
+  },
+  "bugReportCard": {
+    "title": "Báo cáo lỗi",
+    "description": "Cho chúng tôi biết điều gì đã xảy ra sai sót. Báo cáo của bạn sẽ được gửi thẳng đến đội ngũ TheraLink.",
+    "placeholder": "Điều gì đã xảy ra? Màn hình nào? Bạn mong đợi điều gì?",
+    "emailLink": "Hoặc gửi email cho chúng tôi kèm tệp đính kèm",
+    "sending": "Đang gửi…",
+    "submit": "Gửi báo cáo",
+    "errors": {
+      "tooShort": "Vui lòng mô tả sự cố chi tiết hơn một chút.",
+      "notSignedIn": "Bạn phải đăng nhập để báo cáo lỗi."
+    },
+    "toasts": {
+      "sendFailed": "Không thể gửi báo cáo. Vui lòng gửi email đến info@theralinkapp.me thay thế.",
+      "sent": "Cảm ơn bạn — báo cáo của bạn đã được gửi đến đội ngũ."
+    }
+  },
+  "circleMemberships": {
+    "title": "Vòng kết nối của tôi",
+    "description": "Các vòng kết nối đồng hành bạn đã tham gia.",
+    "loading": "Đang tải...",
+    "emptyState": "Bạn chưa tham gia vòng kết nối đồng hành nào.",
+    "browseCircles": "Duyệt vòng kết nối",
+    "browseMoreCircles": "Duyệt thêm vòng kết nối",
+    "waitlistBadge": "Danh sách chờ",
+    "leaveDialog": {
+      "title": "Rời vòng kết nối?",
+      "description": "Bạn có chắc muốn rời khỏi \"{{title}}\" không? Bạn luôn có thể tham gia lại sau, nhưng có thể sẽ vào danh sách chờ.",
+      "leaving": "Đang rời...",
+      "confirm": "Rời vòng kết nối"
+    },
+    "toasts": {
+      "errorTitle": "Lỗi",
+      "leaveFailed": "Không thể rời vòng kết nối. Vui lòng thử lại.",
+      "leftTitle": "Đã rời vòng kết nối",
+      "leftDescription": "Bạn đã rời khỏi \"{{title}}\""
+    }
+  },
+  "connectTherapistCard": {
+    "title": "Kết nối với chuyên gia trị liệu",
+    "descriptionConnected": "Bạn đã kết nối. Mọi thứ bạn chọn chia sẻ sẽ được gửi đến họ.",
+    "descriptionNotConnected": "Có lời mời từ chuyên gia trị liệu của bạn? Thêm liên kết hoặc mã tại đây.",
+    "connectedWithPrefix": "Đã kết nối với",
+    "defaultTherapistName": "chuyên gia trị liệu của bạn",
+    "view": "Xem",
+    "findTherapist": "Hoặc tìm chuyên gia trị liệu"
+  },
+  "dangerZoneCard": {
+    "title": "Khu vực nguy hiểm",
+    "description": "Xóa tài khoản của bạn sẽ ẩn danh dữ liệu của bạn. Nhật ký liên quan đến an toàn có thể được giữ lại.",
+    "deleteAccount": "Xóa tài khoản",
+    "notAuthenticatedError": "Chưa xác thực",
+    "genericError": "Đã xảy ra sự cố.",
+    "dialog": {
+      "title": "Xóa tài khoản?",
+      "description": "Hành động này không thể hoàn tác. Dữ liệu hồ sơ của bạn sẽ được ẩn danh, nhưng nhật ký liên quan đến an toàn có thể được giữ lại để tuân thủ quy định.",
+      "deleting": "Đang xóa...",
+      "confirm": "Có, xóa tài khoản của tôi"
+    },
+    "toasts": {
+      "deletedTitle": "Đã xóa tài khoản",
+      "deletedDescription": "Tài khoản của bạn đã bị xóa vĩnh viễn.",
+      "errorTitle": "Lỗi"
+    }
+  },
+  "discoverabilitySection": {
+    "title": "Khả năng được tìm thấy",
+    "sectionHeading": "Để khách hàng mới tìm thấy bạn",
+    "sectionDescription": "Theralink có thể liệt kê bạn trên trang 'Tìm chuyên gia trị liệu' công khai của chúng tôi. Bạn kiểm soát việc có được liệt kê hay không. Các thay đổi có hiệu lực ngay lập tức.",
+    "listMeLabel": "Liệt kê tôi trên trang Tìm chuyên gia trị liệu của Theralink",
+    "liveBadge": "Đang hiển thị",
+    "allFieldsRequired": "Tất cả các trường đều bắt buộc để hiển thị công khai. Chỉnh sửa sẽ được lưu và xuất bản lại ngay lập tức.",
+    "displayNameLabel": "Tên hiển thị công khai",
+    "photoLabel": "Ảnh",
+    "modalityLabel": "Phương pháp trị liệu",
+    "modalityPlaceholder": "ví dụ: Tích hợp",
+    "regionLabel": "Khu vực hoặc thành phố (Vương quốc Anh)",
+    "regionPlaceholder": "ví dụ: London, Manchester",
+    "bioLabel": "Tiểu sử công khai (2 câu, tối đa 280 ký tự)",
+    "bioCounter": "{{count}}/280",
+    "languagesLabel": "Ngôn ngữ sử dụng",
+    "accreditationBodyLabel": "Tổ chức cấp chứng chỉ",
+    "accreditationBodyPlaceholder": "ví dụ: BACP",
+    "accreditationNumberLabel": "Số đăng ký",
+    "showAccreditationLabel": "Hiển thị chứng chỉ của tôi công khai",
+    "focusAreasLabel": "Tôi hỗ trợ về vấn đề gì",
+    "focusAreasPlaceholder": "Thêm lựa chọn của riêng bạn (ví dụ: Lo âu sau sinh). Nhấn Enter",
+    "sessionFormatLabel": "Hình thức buổi trị liệu",
+    "acceptingClientsLabel": "Hiện đang nhận khách hàng mới",
+    "saving": "Đang lưu…",
+    "saveChanges": "Lưu thay đổi",
+    "saveAndGoLive": "Lưu và hiển thị công khai",
+    "deleteProfileButton": "Xóa hồ sơ công khai của tôi",
+    "deleteProfileHint": "Xóa bạn khỏi trang Tìm chuyên gia trị liệu và xóa thông tin niêm yết công khai của bạn. Tài khoản của bạn vẫn được giữ nguyên.",
+    "confirmDeleteProfile": "Xóa hồ sơ công khai của bạn?\n\nThao tác này sẽ xóa bạn khỏi trang Tìm chuyên gia trị liệu và xóa thông tin niêm yết công khai của bạn (ảnh, tiểu sử, lĩnh vực tập trung, v.v.). Tài khoản và dữ liệu riêng tư của bạn không bị ảnh hưởng. Bạn có thể tạo lại danh sách niêm yết của mình bất cứ lúc nào.",
+    "modalitySuggestions": [
+      "Tích hợp",
+      "CBT",
+      "Phân tâm động lực",
+      "Lấy con người làm trung tâm",
+      "Nhân văn",
+      "EMDR",
+      "Sơ đồ nhận thức"
+    ],
+    "languageOptions": [
+      "Tiếng Anh",
+      "Tiếng Tây Ban Nha",
+      "Tiếng Pháp",
+      "Tiếng Đức",
+      "Tiếng Ý",
+      "Tiếng Bồ Đào Nha",
+      "Tiếng Ba Lan",
+      "Tiếng Ả Rập",
+      "Tiếng Urdu",
+      "Tiếng Hindi",
+      "Tiếng Quan Thoại",
+      "Tiếng Quảng Đông"
+    ],
+    "sessionFormats": {
+      "in_person": "Trực tiếp",
+      "online": "Trực tuyến",
+      "both": "Cả hai"
+    },
+    "toasts": {
+      "updateFailedTitle": "Không thể cập nhật danh sách niêm yết của bạn",
+      "notChangedTitle": "Danh sách niêm yết của bạn không thay đổi",
+      "notChangedDescription": "Vui lòng thử lại, hoặc liên hệ hỗ trợ tại info@theralinkapp.me nếu tình trạng này tiếp diễn.",
+      "liveTitle": "Bạn đã hiển thị công khai trên Tìm chuyên gia trị liệu",
+      "liveAddDetails": "Thêm chi tiết của bạn bên dưới để khách hàng thấy hồ sơ đầy đủ.",
+      "removedTitle": "Đã xóa khỏi trang công khai",
+      "removedDescription": "Bạn sẽ không xuất hiện trên trang Tìm chuyên gia trị liệu.",
+      "uploadFailedTitle": "Tải lên thất bại",
+      "allFieldsRequiredTitle": "Tất cả các trường đều bắt buộc",
+      "allFieldsRequiredDescription": "Vui lòng hoàn thành mọi trường trước khi hiển thị công khai.",
+      "bioTooLongTitle": "Tiểu sử quá dài",
+      "bioTooLongDescription": "Vui lòng giữ tiểu sử của bạn dưới 280 ký tự.",
+      "errorTitle": "Lỗi",
+      "savedNotListedTitle": "Đã lưu, nhưng chưa được niêm yết",
+      "liveClientsDescription": "Giờ đây khách hàng có thể khám phá và nhắn tin cho bạn.",
+      "profileDeletedTitle": "Đã xóa hồ sơ công khai",
+      "profileDeletedDescription": "Bạn không còn được niêm yết trên trang Tìm chuyên gia trị liệu."
+    }
+  },
+  "notificationSettingsCard": {
+    "title": "Thông báo",
+    "description": "Chọn những cập nhật bạn muốn nhận.",
+    "dailyQuote": {
+      "label": "Trích dẫn truyền cảm hứng hàng ngày",
+      "description": "Nhận một trích dẫn động lực cá nhân hóa mỗi ngày"
+    },
+    "circleReminders": {
+      "label": "Nhắc nhở buổi vòng kết nối",
+      "description": "Được thông báo trước các buổi vòng kết nối đồng hành của bạn"
+    },
+    "weeklySummary": {
+      "label": "Tóm tắt tiến trình hàng tuần",
+      "description": "Nhận bản tóm tắt hàng tuần về hành trình sức khỏe tinh thần của bạn"
+    },
+    "milestones": {
+      "label": "Thành tựu cột mốc",
+      "description": "Ăn mừng khi bạn đạt được cột mốc mới"
+    },
+    "checkinReminder": {
+      "label": "Nhắc nhở điểm danh hàng ngày",
+      "description": "Một lời nhắc nhẹ nhàng để hoàn thành điểm danh hàng ngày của bạn"
+    }
+  },
+  "nudgeTimeCard": {
+    "title": "Thời gian nhắc nhở ưu tiên",
+    "description": "Khi nào chúng tôi nên nhắc nhở bạn? Sự bất tiện làm giảm tỷ lệ điểm danh, vì vậy chúng tôi chỉ gửi một lời nhắc nhẹ nhàng mỗi ngày.",
+    "sendLabel": "Gửi lời nhắc hàng ngày của tôi vào…",
+    "placeholder": "Chọn thời gian",
+    "options": {
+      "morning": "Buổi sáng (khoảng 9 giờ sáng)",
+      "lunchtime": "Giờ trưa (khoảng 1 giờ chiều)",
+      "evening": "Buổi tối (khoảng 7 giờ tối)",
+      "off": "Tắt. Đừng nhắc tôi"
+    },
+    "toasts": {
+      "saveFailedTitle": "Không thể lưu"
+    }
+  },
+  "privacySettingsCard": {
+    "clearHistoryTitle": "Xóa lịch sử điểm danh",
+    "clearHistoryDescription": "Xóa vĩnh viễn tất cả lượt điểm danh tâm trạng của bạn",
+    "clearButton": "Xóa",
+    "retentionNotice": "Một số dữ liệu liên quan đến an toàn có thể được giữ lại để tuân thủ chính sách nền tảng.",
+    "dialog": {
+      "title": "Xóa lịch sử điểm danh?",
+      "description": "Thao tác này sẽ xóa vĩnh viễn tất cả lượt điểm danh tâm trạng của bạn. Hành động này không thể hoàn tác. Dữ liệu xu hướng và thông tin chi tiết của bạn sẽ được đặt lại.",
+      "clearing": "Đang xóa...",
+      "confirm": "Có, xóa lịch sử"
+    },
+    "toasts": {
+      "clearedTitle": "Đã xóa lượt điểm danh",
+      "clearedDescription": "Lịch sử điểm danh của bạn đã bị xóa.",
+      "errorTitle": "Lỗi",
+      "errorDescription": "Không thể xóa lượt điểm danh. Vui lòng thử lại."
+    }
+  },
+  "pushNotificationCard": {
+    "title": "Nhắc nhở",
+    "unsupportedDescription": "Thiết bị hoặc trình duyệt này không hỗ trợ thông báo. Bạn vẫn có thể sử dụng Theralink bình thường — không có gì phụ thuộc vào nhắc nhở.",
+    "supportedDescription": "Nhắc nhở nhẹ nhàng trên thiết bị này. Bạn chọn thời gian, và có thể tắt tất cả chỉ bằng một công tắc.",
+    "master": {
+      "label": "Thông báo",
+      "blockedDescription": "Bị trình duyệt của bạn chặn. Hãy cho phép thông báo cho Theralink trong cài đặt trình duyệt của bạn để bật lại.",
+      "enabledDescription": "Bật nhắc nhở cho thiết bị này."
+    },
+    "dailyReminder": {
+      "label": "Nhắc nhở điểm danh hàng ngày",
+      "description": "Chỉ được gửi nếu bạn chưa điểm danh."
+    },
+    "reminderTime": {
+      "label": "Thời gian nhắc nhở",
+      "description": "Được gửi theo giờ địa phương của bạn."
+    },
+    "weeklyProgress": {
+      "label": "Tiến trình hàng tuần",
+      "description": "Một góc nhìn sáng Chủ nhật về tuần của bạn đã diễn ra như thế nào."
+    },
+    "focusReminders": {
+      "label": "Nhắc nhở trọng tâm",
+      "description": "Khi trọng tâm bạn đã chọn đạt đến cuối khung thời gian của nó."
+    },
+    "toasts": {
+      "notEnabledTitle": "Chưa bật thông báo",
+      "blockedDescription": "Trình duyệt của bạn đang chặn thông báo cho Theralink. Bạn có thể cho phép trong cài đặt trình duyệt.",
+      "genericFailDescription": "Chúng tôi hiện không thể bật thông báo.",
+      "onTitle": "Đã bật thông báo",
+      "onDescription": "Chúng tôi sẽ chỉ gửi những gì bạn chọn bên dưới.",
+      "offTitle": "Đã tắt thông báo"
+    }
+  },
+  "securityHealthCard": {
+    "title": "Tình trạng bảo mật",
+    "descriptionAllClear": "Mọi thứ đều ổn. Chúng tôi sẽ cho bạn biết nếu có điều gì cần chú ý.",
+    "descriptionIssues": "Vài điều bạn có thể khắc phục chỉ bằng một chạm để giữ tài khoản an toàn.",
+    "checking": "Đang kiểm tra tài khoản của bạn…",
+    "allClear": "Tất cả đều ổn",
+    "checks": {
+      "emailNotVerified": {
+        "title": "Email chưa được xác minh",
+        "detail": "Xác minh email của bạn để khôi phục tài khoản nếu bạn mất quyền truy cập."
+      },
+      "resendLink": "Gửi lại liên kết",
+      "sending": "Đang gửi…",
+      "twoStepOff": {
+        "title": "Xác minh hai bước đang tắt",
+        "detail": "Thêm mã từ ứng dụng xác thực cho mỗi lần đăng nhập."
+      },
+      "turnOn": "Bật",
+      "staleSignIn": {
+        "title": "Đã lâu bạn chưa đăng nhập",
+        "detail": "Đã hơn 30 ngày rồi. Đăng nhập lại để làm mới phiên của bạn."
+      },
+      "reauthenticate": "Xác thực lại",
+      "changePassword": {
+        "title": "Cập nhật mật khẩu của bạn",
+        "detail": "Một thói quen tốt mỗi vài tháng. Hãy chọn mật khẩu dài và độc nhất."
+      },
+      "change": "Thay đổi"
+    },
+    "toasts": {
+      "verificationSentTitle": "Đã gửi xác minh",
+      "verificationSentDescription": "Kiểm tra {{email}} để lấy liên kết.",
+      "resendFailedTitle": "Không thể gửi lại"
+    }
+  },
+  "tourReplayCard": {
+    "title": "Hướng dẫn sản phẩm",
+    "therapistDescription": "Hướng dẫn về bảng điều khiển của bạn: khách hàng, yêu cầu, buổi trị liệu, ghi chú, bài tập và cách được khám phá.",
+    "clientDescription": "Hướng dẫn về Theralink: điểm danh, Thera, công cụ của bạn, hành trình có hướng dẫn và tiến trình.",
+    "cta": "Xem lại hướng dẫn"
+  },
+  "twoStepVerificationCard": {
+    "title": "Xác minh hai bước",
+    "description": "Thêm một mã bổ sung từ ứng dụng xác thực cho mỗi lần đăng nhập. Rất khuyến khích cho tài khoản chuyên gia trị liệu.",
+    "checking": "Đang kiểm tra…",
+    "enabledLabel": "Đã bật",
+    "turnOff": "Tắt",
+    "notEnabledLabel": "Chưa bật",
+    "setUp": "Thiết lập",
+    "confirmDisable": "Tắt xác minh hai bước? Điều này làm giảm mức độ bảo mật tài khoản của bạn.",
+    "qrAlt": "Mã QR xác minh hai bước",
+    "manualCodeLabel": "Hoặc nhập mã này thủ công:",
+    "codeLabel": "Mã 6 chữ số",
+    "codePlaceholder": "123456",
+    "verifyAndEnable": "Xác minh & bật",
+    "dialog": {
+      "title": "Thiết lập xác minh hai bước",
+      "description": "Quét mã QR bằng ứng dụng xác thực (1Password, Authy, Google Authenticator), sau đó nhập mã 6 chữ số hiển thị."
+    },
+    "toasts": {
+      "alreadyEnabledTitle": "Đã được bật",
+      "alreadyEnabledDescription": "Xác minh hai bước đã được bật cho tài khoản này.",
+      "enrollFailedTitle": "Không thể bắt đầu đăng ký",
+      "enabledTitle": "Đã bật xác minh hai bước",
+      "enabledDescription": "Bạn sẽ được yêu cầu nhập mã ở lần đăng nhập tiếp theo.",
+      "verificationFailedTitle": "Xác minh thất bại",
+      "disableFailedTitle": "Không thể tắt",
+      "disabledTitle": "Đã tắt xác minh hai bước"
+    }
   }
 }

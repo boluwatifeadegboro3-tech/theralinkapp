@@ -74,102 +74,318 @@
   },
   "actions": {
     "spiralling": {
-      "coldWater": { "label": "Percikkan air dingin ke wajah", "body": "Mengeluarkan sistem saraf dari lingkaran. 10 detik sudah cukup." },
-      "stepOutside": { "label": "Keluar sebentar", "body": "Ganti udara, ganti cahaya. Bahkan ambang pintu pun dihitung." },
-      "coldReset": { "label": "Coba reset dingin 30 detik", "body": "Reset terpandu untuk saat bernapas saja tidak cukup." },
-      "callSomeone": { "label": "Telepon atau kirim pesan ke seseorang", "body": "Tidak harus tentang ini. Mendengar suara saja bisa membantu menenangkan." },
-      "tryGrounding": { "label": "Coba grounding sebagai gantinya", "body": "5-4-3-2-1 melalui indra Anda, satu per satu." },
-      "talkToThera": { "label": "Bicara dengan Thera", "body": "Ucapkan atau tuliskan apa yang berputar-putar di kepala. Menamainya memperlambatnya." }
+      "coldWater": {
+        "label": "Percikkan air dingin ke wajah",
+        "body": "Mengeluarkan sistem saraf dari lingkaran. 10 detik sudah cukup."
+      },
+      "stepOutside": {
+        "label": "Keluar sebentar",
+        "body": "Ganti udara, ganti cahaya. Bahkan ambang pintu pun dihitung."
+      },
+      "coldReset": {
+        "label": "Coba reset dingin 30 detik",
+        "body": "Reset terpandu untuk saat bernapas saja tidak cukup."
+      },
+      "callSomeone": {
+        "label": "Telepon atau kirim pesan ke seseorang",
+        "body": "Tidak harus tentang ini. Mendengar suara saja bisa membantu menenangkan."
+      },
+      "tryGrounding": {
+        "label": "Coba grounding sebagai gantinya",
+        "body": "5-4-3-2-1 melalui indra Anda, satu per satu."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Ucapkan atau tuliskan apa yang berputar-putar di kepala. Menamainya memperlambatnya."
+      }
     },
     "overwhelmed": {
-      "stepOutside": { "label": "Keluar sebentar", "body": "Tinggalkan ruangan tempat daftar itu berada, meski sebentar." },
-      "drinkWater": { "label": "Minum segelas penuh air", "body": "Kecil, bisa dilakukan, selesai. Itu sudah menjadi kemenangan sekarang." },
-      "stretch": { "label": "Regangkan lengan ke atas kepala", "body": "20 detik. Turunkan bahu, hembuskan napas saat menurunkan." },
-      "tryGrounding": { "label": "Coba grounding sebagai gantinya", "body": "Kembali ke tubuh Anda sebelum kembali ke daftar." },
-      "writeLine": { "label": "Tulis hanya satu baris", "body": "Bukan rencananya. Hanya yang paling keras sekarang." },
-      "talkToThera": { "label": "Bicara dengan Thera", "body": "Biarkan orang lain membantu menyortir tumpukan itu." }
+      "stepOutside": {
+        "label": "Keluar sebentar",
+        "body": "Tinggalkan ruangan tempat daftar itu berada, meski sebentar."
+      },
+      "drinkWater": {
+        "label": "Minum segelas penuh air",
+        "body": "Kecil, bisa dilakukan, selesai. Itu sudah menjadi kemenangan sekarang."
+      },
+      "stretch": {
+        "label": "Regangkan lengan ke atas kepala",
+        "body": "20 detik. Turunkan bahu, hembuskan napas saat menurunkan."
+      },
+      "tryGrounding": {
+        "label": "Coba grounding sebagai gantinya",
+        "body": "Kembali ke tubuh Anda sebelum kembali ke daftar."
+      },
+      "writeLine": {
+        "label": "Tulis hanya satu baris",
+        "body": "Bukan rencananya. Hanya yang paling keras sekarang."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Biarkan orang lain membantu menyortir tumpukan itu."
+      }
     },
     "ground": {
-      "holdCold": { "label": "Pegang sesuatu yang dingin", "body": "Es, minuman dingin, air dingin di pergelangan tangan." },
-      "pressFeet": { "label": "Tekan kaki Anda ke lantai", "body": "Sadari kontak sebenarnya. Tekan ke bawah selama beberapa detik." },
-      "nameSounds": { "label": "Sebutkan tiga suara yang Anda dengar", "body": "Dekat, jauh, dekat lagi. Tidak perlu mengidentifikasinya." },
-      "coldWaterTool": { "label": "Air dingin", "body": "Percikan ke wajah mereset lebih cepat dari kebanyakan cara lain." },
-      "slowerBreathing": { "label": "Coba pola napas yang lebih lambat", "body": "Hembusan lebih panjang dari tarikan napas, beberapa putaran." },
-      "talkToThera": { "label": "Bicara dengan Thera", "body": "Katakan dengan keras di mana Anda berada dan apa yang ada di sekitar Anda." }
+      "holdCold": {
+        "label": "Pegang sesuatu yang dingin",
+        "body": "Es, minuman dingin, air dingin di pergelangan tangan."
+      },
+      "pressFeet": {
+        "label": "Tekan kaki Anda ke lantai",
+        "body": "Sadari kontak sebenarnya. Tekan ke bawah selama beberapa detik."
+      },
+      "nameSounds": {
+        "label": "Sebutkan tiga suara yang Anda dengar",
+        "body": "Dekat, jauh, dekat lagi. Tidak perlu mengidentifikasinya."
+      },
+      "coldWaterTool": {
+        "label": "Air dingin",
+        "body": "Percikan ke wajah mereset lebih cepat dari kebanyakan cara lain."
+      },
+      "slowerBreathing": {
+        "label": "Coba pola napas yang lebih lambat",
+        "body": "Hembusan lebih panjang dari tarikan napas, beberapa putaran."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Katakan dengan keras di mana Anda berada dan apa yang ada di sekitar Anda."
+      }
     },
     "faraway": {
-      "holdTexture": { "label": "Pegang sesuatu yang bertekstur", "body": "Kain, dinding, tangan Anda sendiri. Perhatikan detailnya." },
-      "sayNameDate": { "label": "Ucapkan nama Anda dan tanggal hari ini dengan keras", "body": "Fakta-fakta kecil menarik Anda kembali ke ruangan." },
-      "splashWater": { "label": "Percikkan air dingin ke wajah", "body": "Jangkar fisik yang tajam kembali ke tubuh Anda." },
-      "slowBodyScan": { "label": "Pemindaian tubuh perlahan", "body": "Pindahkan perhatian ke seluruh tubuh, bagian demi bagian." },
-      "stepOutside": { "label": "Keluar sebentar", "body": "Udara segar dan perubahan suasana bisa menarik Anda kembali." },
-      "talkToThera": { "label": "Bicara dengan Thera", "body": "Jelaskan bagaimana rasanya jauh saat ini." }
+      "holdTexture": {
+        "label": "Pegang sesuatu yang bertekstur",
+        "body": "Kain, dinding, tangan Anda sendiri. Perhatikan detailnya."
+      },
+      "sayNameDate": {
+        "label": "Ucapkan nama Anda dan tanggal hari ini dengan keras",
+        "body": "Fakta-fakta kecil menarik Anda kembali ke ruangan."
+      },
+      "splashWater": {
+        "label": "Percikkan air dingin ke wajah",
+        "body": "Jangkar fisik yang tajam kembali ke tubuh Anda."
+      },
+      "slowBodyScan": {
+        "label": "Pemindaian tubuh perlahan",
+        "body": "Pindahkan perhatian ke seluruh tubuh, bagian demi bagian."
+      },
+      "stepOutside": {
+        "label": "Keluar sebentar",
+        "body": "Udara segar dan perubahan suasana bisa menarik Anda kembali."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Jelaskan bagaimana rasanya jauh saat ini."
+      }
     },
     "anger": {
-      "shakeHands": { "label": "Kibaskan tangan Anda dengan keras", "body": "15 detik. Biarkan ketegangan keluar melalui tangan Anda." },
-      "stepOutside": { "label": "Keluar atau pindah ke ruangan lain", "body": "Jarak dari pemicunya, meski sebentar, membantu." },
-      "moveBody": { "label": "Gerakkan melalui tubuh Anda", "body": "90 detik dengan mengepal, bernapas, bergerak." },
-      "drinkWater": { "label": "Minum sedikit air dingin", "body": "Reset fisik kecil saat panasnya mereda." },
-      "writeCantSay": { "label": "Tulis apa yang tidak bisa Anda katakan", "body": "Pribadi. Tidak ada yang melihatnya. Biarkan keluar di atas kertas." },
-      "talkToThera": { "label": "Bicara dengan Thera", "body": "Katakan apa yang melewati batas, tanpa penonton." }
+      "shakeHands": {
+        "label": "Kibaskan tangan Anda dengan keras",
+        "body": "15 detik. Biarkan ketegangan keluar melalui tangan Anda."
+      },
+      "stepOutside": {
+        "label": "Keluar atau pindah ke ruangan lain",
+        "body": "Jarak dari pemicunya, meski sebentar, membantu."
+      },
+      "moveBody": {
+        "label": "Gerakkan melalui tubuh Anda",
+        "body": "90 detik dengan mengepal, bernapas, bergerak."
+      },
+      "drinkWater": {
+        "label": "Minum sedikit air dingin",
+        "body": "Reset fisik kecil saat panasnya mereda."
+      },
+      "writeCantSay": {
+        "label": "Tulis apa yang tidak bisa Anda katakan",
+        "body": "Pribadi. Tidak ada yang melihatnya. Biarkan keluar di atas kertas."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Katakan apa yang melewati batas, tanpa penonton."
+      }
     },
     "grief": {
-      "sitWithPhoto": { "label": "Duduk dengan foto atau benda milik mereka", "body": "Tidak ada tugas yang menyertainya. Cukup habiskan waktu sebentar bersamanya." },
-      "stepOutside": { "label": "Keluar sebentar", "body": "Udara di wajah Anda saat gelombang itu berlalu." },
-      "breatheWave": { "label": "Bernapaslah melewati gelombang ini", "body": "90 detik napas perlahan yang disaksikan." },
-      "writeToThem": { "label": "Tulis sesuatu untuk mereka", "body": "Surat yang tidak dikirim. Tetap pribadi untuk Anda." },
-      "callSomeone": { "label": "Telepon seseorang yang mengenal mereka", "body": "Anda tidak perlu menjelaskan gelombang itu. Mungkin mereka juga merasakannya." },
-      "talkToThera": { "label": "Bicara dengan Thera", "body": "Biarkan seseorang menanggung gelombang ini bersama Anda." }
+      "sitWithPhoto": {
+        "label": "Duduk dengan foto atau benda milik mereka",
+        "body": "Tidak ada tugas yang menyertainya. Cukup habiskan waktu sebentar bersamanya."
+      },
+      "stepOutside": {
+        "label": "Keluar sebentar",
+        "body": "Udara di wajah Anda saat gelombang itu berlalu."
+      },
+      "breatheWave": {
+        "label": "Bernapaslah melewati gelombang ini",
+        "body": "90 detik napas perlahan yang disaksikan."
+      },
+      "writeToThem": {
+        "label": "Tulis sesuatu untuk mereka",
+        "body": "Surat yang tidak dikirim. Tetap pribadi untuk Anda."
+      },
+      "callSomeone": {
+        "label": "Telepon seseorang yang mengenal mereka",
+        "body": "Anda tidak perlu menjelaskan gelombang itu. Mungkin mereka juga merasakannya."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Biarkan seseorang menanggung gelombang ini bersama Anda."
+      }
     },
     "cant_sleep": {
-      "letThoughtsOut": { "label": "Keluarkan pikiran ke atas kertas", "body": "Apa pun yang masih terjaga di kepala Anda. Itu bisa menunggu sampai pagi." },
-      "scanBody": { "label": "Berbaring diam dan pindai tubuh Anda", "body": "Dari kepala sampai kaki, perlahan. Tanpa tujuan selain menyadari." },
-      "getUp": { "label": "Bangun selama lima menit", "body": "Cahaya redup, tanpa layar. Lalu kembali ke tempat tidur." },
-      "breathe478": { "label": "Bernapas 4-7-8 selama enam putaran", "body": "Irama yang menandakan istirahat." },
-      "talkToThera": { "label": "Bicara dengan Thera", "body": "Katakan apa yang membuat Anda terjaga. Tidak ada orang lain yang terjaga untuk mendengarnya." }
+      "letThoughtsOut": {
+        "label": "Keluarkan pikiran ke atas kertas",
+        "body": "Apa pun yang masih terjaga di kepala Anda. Itu bisa menunggu sampai pagi."
+      },
+      "scanBody": {
+        "label": "Berbaring diam dan pindai tubuh Anda",
+        "body": "Dari kepala sampai kaki, perlahan. Tanpa tujuan selain menyadari."
+      },
+      "getUp": {
+        "label": "Bangun selama lima menit",
+        "body": "Cahaya redup, tanpa layar. Lalu kembali ke tempat tidur."
+      },
+      "breathe478": {
+        "label": "Bernapas 4-7-8 selama enam putaran",
+        "body": "Irama yang menandakan istirahat."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Katakan apa yang membuat Anda terjaga. Tidak ada orang lain yang terjaga untuk mendengarnya."
+      }
     },
     "numb": {
-      "holdColdTextured": { "label": "Pegang sesuatu yang dingin atau bertekstur", "body": "Sensasi sebelum perasaan. Tidak ada tekanan untuk merasakan lebih." },
-      "nameSound": { "label": "Sebutkan satu hal yang Anda dengar", "body": "Biarkan itu cukup." },
-      "moveSlowly": { "label": "Gerakkan tubuh Anda perlahan selama satu menit", "body": "Regangkan, berjalan di ruangan. Lembut, tidak menggebu-gebu." },
-      "writeLine": { "label": "Tulis satu baris tentang mati rasa itu", "body": "Bahkan \"saya tidak merasakan apa-apa\" juga dihitung." },
-      "talkToThera": { "label": "Bicara dengan Thera", "body": "Jelaskan kehampaan itu tanpa harus memperbaikinya." }
+      "holdColdTextured": {
+        "label": "Pegang sesuatu yang dingin atau bertekstur",
+        "body": "Sensasi sebelum perasaan. Tidak ada tekanan untuk merasakan lebih."
+      },
+      "nameSound": {
+        "label": "Sebutkan satu hal yang Anda dengar",
+        "body": "Biarkan itu cukup."
+      },
+      "moveSlowly": {
+        "label": "Gerakkan tubuh Anda perlahan selama satu menit",
+        "body": "Regangkan, berjalan di ruangan. Lembut, tidak menggebu-gebu."
+      },
+      "writeLine": {
+        "label": "Tulis satu baris tentang mati rasa itu",
+        "body": "Bahkan \"saya tidak merasakan apa-apa\" juga dihitung."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Jelaskan kehampaan itu tanpa harus memperbaikinya."
+      }
     },
     "anxious": {
-      "askNowOrLater": { "label": "Tanyakan: sekarang, atau mungkin terjadi?", "body": "Pertanyaan yang menghentikan lingkaran itu." },
-      "fourBreaths": { "label": "Empat napas perlahan, hembusan lebih panjang dari tarikan", "body": "Memberi sinyal aman ke tubuh." },
-      "writeWorry": { "label": "Tulis kekhawatiran dalam satu kalimat", "body": "Di atas kertas, itu berhenti berkembang." },
-      "stepOutside": { "label": "Keluar atau buka jendela", "body": "Udara yang lebih sejuk mengubah keadaan lebih cepat daripada berpikir." },
-      "tryGrounding": { "label": "Coba grounding sebagai gantinya", "body": "Masuk ke indra Anda sebelum pikiran." },
-      "talkToThera": { "label": "Bicara dengan Thera", "body": "Sebutkan dengan keras apa yang mendorongnya." }
+      "askNowOrLater": {
+        "label": "Tanyakan: sekarang, atau mungkin terjadi?",
+        "body": "Pertanyaan yang menghentikan lingkaran itu."
+      },
+      "fourBreaths": {
+        "label": "Empat napas perlahan, hembusan lebih panjang dari tarikan",
+        "body": "Memberi sinyal aman ke tubuh."
+      },
+      "writeWorry": {
+        "label": "Tulis kekhawatiran dalam satu kalimat",
+        "body": "Di atas kertas, itu berhenti berkembang."
+      },
+      "stepOutside": {
+        "label": "Keluar atau buka jendela",
+        "body": "Udara yang lebih sejuk mengubah keadaan lebih cepat daripada berpikir."
+      },
+      "tryGrounding": {
+        "label": "Coba grounding sebagai gantinya",
+        "body": "Masuk ke indra Anda sebelum pikiran."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Sebutkan dengan keras apa yang mendorongnya."
+      }
     },
     "overthinking": {
-      "circuitBreak": { "label": "Putuskan sirkuit — 60 detik", "body": "Berdiri, kibaskan tubuh, lihat seberang ruangan." },
-      "writeLoop": { "label": "Tulis pikiran yang berputar-putar", "body": "Keluarkan sebelum Anda mencoba menghentikannya." },
-      "setTimeSlot": { "label": "Berikan waktu khusus untuk pikiran itu", "body": "\"Saya akan memikirkan ini jam 6 sore.\" Lalu biarkan di sana." },
-      "doTask": { "label": "Lakukan satu tugas fisik kecil", "body": "Mencuci piring, membereskan, jalan kaki singkat. Tubuh memutus lingkaran itu." },
-      "talkToThera": { "label": "Bicara dengan Thera", "body": "Lihat apa yang ada di balik lingkaran itu." }
+      "circuitBreak": {
+        "label": "Putuskan sirkuit — 60 detik",
+        "body": "Berdiri, kibaskan tubuh, lihat seberang ruangan."
+      },
+      "writeLoop": {
+        "label": "Tulis pikiran yang berputar-putar",
+        "body": "Keluarkan sebelum Anda mencoba menghentikannya."
+      },
+      "setTimeSlot": {
+        "label": "Berikan waktu khusus untuk pikiran itu",
+        "body": "\"Saya akan memikirkan ini jam 6 sore.\" Lalu biarkan di sana."
+      },
+      "doTask": {
+        "label": "Lakukan satu tugas fisik kecil",
+        "body": "Mencuci piring, membereskan, jalan kaki singkat. Tubuh memutus lingkaran itu."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Lihat apa yang ada di balik lingkaran itu."
+      }
     },
     "low": {
-      "oneActOfCare": { "label": "Satu tindakan kecil perhatian diri", "body": "Air, kehangatan, jalan kaki singkat. Hanya satu." },
-      "nameWeight": { "label": "Sebutkan beban hari ini dalam satu kata", "body": "Anda tidak perlu menjelaskannya." },
-      "messagePerson": { "label": "Kirim pesan ke satu orang, dua baris", "body": "Tidak perlu bilang Anda sedang murung. Kontak itulah intinya." },
-      "writeWhatHelps": { "label": "Tulis apa yang akan membantu sekarang", "body": "Bahkan jika itu \"saya tidak tahu\"." },
-      "talkToThera": { "label": "Bicara dengan Thera", "body": "Tempat untuk meletakkan beban itu." }
+      "oneActOfCare": {
+        "label": "Satu tindakan kecil perhatian diri",
+        "body": "Air, kehangatan, jalan kaki singkat. Hanya satu."
+      },
+      "nameWeight": {
+        "label": "Sebutkan beban hari ini dalam satu kata",
+        "body": "Anda tidak perlu menjelaskannya."
+      },
+      "messagePerson": {
+        "label": "Kirim pesan ke satu orang, dua baris",
+        "body": "Tidak perlu bilang Anda sedang murung. Kontak itulah intinya."
+      },
+      "writeWhatHelps": {
+        "label": "Tulis apa yang akan membantu sekarang",
+        "body": "Bahkan jika itu \"saya tidak tahu\"."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Tempat untuk meletakkan beban itu."
+      }
     },
     "lonely": {
-      "writeLetter": { "label": "Tulis surat yang tidak dikirim", "body": "Kepada siapa pun yang benar-benar Anda rindukan." },
-      "sendMessage": { "label": "Kirim satu pesan, tanpa maksud tertentu", "body": "Seseorang yang sudah lama tidak Anda ajak bicara." },
-      "beAroundPeople": { "label": "Berada di sekitar orang tanpa berbicara", "body": "Kafe, bangku taman, toko. Kedekatan itu penting." },
-      "sitInCircle": { "label": "Duduk di sebuah Circle", "body": "Orang lain, minggu yang serupa." },
-      "talkToThera": { "label": "Bicara dengan Thera", "body": "Bukan pengganti koneksi nyata. Hanya kehadiran sekarang." }
+      "writeLetter": {
+        "label": "Tulis surat yang tidak dikirim",
+        "body": "Kepada siapa pun yang benar-benar Anda rindukan."
+      },
+      "sendMessage": {
+        "label": "Kirim satu pesan, tanpa maksud tertentu",
+        "body": "Seseorang yang sudah lama tidak Anda ajak bicara."
+      },
+      "beAroundPeople": {
+        "label": "Berada di sekitar orang tanpa berbicara",
+        "body": "Kafe, bangku taman, toko. Kedekatan itu penting."
+      },
+      "sitInCircle": {
+        "label": "Duduk di sebuah Circle",
+        "body": "Orang lain, minggu yang serupa."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Bukan pengganti koneksi nyata. Hanya kehadiran sekarang."
+      }
     },
     "panicky": {
-      "coldWater": { "label": "Air dingin di wajah atau pergelangan tangan", "body": "Mengaktifkan refleks menyelam. Reset tubuh tercepat yang ada." },
-      "pressFeet": { "label": "Tekan kaki Anda kuat-kuat ke lantai", "body": "Rasakan tanahnya. Anda secara fisik aman sekarang." },
-      "breatheOut": { "label": "Hembuskan napas lebih lama dari tarikan", "body": "Tarik napas 4 hitungan. Hembuskan 8 hitungan. Sampai gelombangnya berlalu." },
-      "tryGrounding": { "label": "Coba grounding sebagai gantinya", "body": "Indra, satu per satu." },
-      "talkToThera": { "label": "Bicara dengan Thera", "body": "Tetap bersama seseorang sampai itu berlalu." }
+      "coldWater": {
+        "label": "Air dingin di wajah atau pergelangan tangan",
+        "body": "Mengaktifkan refleks menyelam. Reset tubuh tercepat yang ada."
+      },
+      "pressFeet": {
+        "label": "Tekan kaki Anda kuat-kuat ke lantai",
+        "body": "Rasakan tanahnya. Anda secara fisik aman sekarang."
+      },
+      "breatheOut": {
+        "label": "Hembuskan napas lebih lama dari tarikan",
+        "body": "Tarik napas 4 hitungan. Hembuskan 8 hitungan. Sampai gelombangnya berlalu."
+      },
+      "tryGrounding": {
+        "label": "Coba grounding sebagai gantinya",
+        "body": "Indra, satu per satu."
+      },
+      "talkToThera": {
+        "label": "Bicara dengan Thera",
+        "body": "Tetap bersama seseorang sampai itu berlalu."
+      }
     }
   },
   "anxious": {

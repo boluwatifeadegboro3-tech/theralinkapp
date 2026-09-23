@@ -50,5 +50,78 @@
   "disclaimer": {
     "title": "Pemberitahuan Penting",
     "text": "Penilaian ini hanya untuk tujuan skrining dan bukan merupakan diagnosis medis. Silakan konsultasikan dengan profesional kesehatan untuk evaluasi yang tepat."
+  },
+  "history": {
+    "cardTitle": "Riwayat Penilaian",
+    "countLabel": "{{count}} penilaian {{name}}",
+    "noneYet": "Belum ada penilaian {{name}}",
+    "takeFirst": "Lakukan Penilaian Pertama Anda",
+    "scoreLabel": "Skor: {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "Selama 2 minggu terakhir, berapa banyak waktu...",
+    "introDass21": "Selama seminggu terakhir, mohon nilai seberapa sesuai setiap pernyataan dengan diri Anda:",
+    "introCore10": "Selama seminggu terakhir, seberapa sesuai pernyataan berikut dengan diri Anda?",
+    "introDefault": "Selama 2 minggu terakhir, seberapa sering Anda terganggu oleh:",
+    "importantQuestion": "Pertanyaan Penting",
+    "selfHarmNotice": "Jika Anda memiliki pikiran untuk menyakiti diri sendiri, mohon segera mencari bantuan. Anda dapat berbicara dengan konselor krisis dengan menelepon atau mengirim SMS ke 988 (AS) atau menghubungi layanan darurat setempat.",
+    "point_one": "{{count}} poin",
+    "point_other": "{{count}} poin",
+    "submitting": "Mengirim...",
+    "completeAssessment": "Selesaikan Penilaian",
+    "saveErrorTitle": "Jawaban Anda gagal disimpan",
+    "saveErrorDescription": "Terjadi kesalahan saat menyimpan penilaian ini. Silakan coba lagi."
+  },
+  "trend": {
+    "trendTitle": "Tren {{name}}",
+    "needMoreData": "Selesaikan setidaknya 2 penilaian untuk melihat tren Anda",
+    "notEnoughData": "Data belum cukup untuk menampilkan tren",
+    "scoresOverTime": "Skor {{name}} Anda dari waktu ke waktu",
+    "pointsChange": "{{arrow}} {{amount}} poin",
+    "scoreTooltip": "Skor: {{score}} / {{max}}",
+    "zoneMinimal": "Minimal",
+    "zoneMild": "Ringan",
+    "zoneModerate": "Sedang",
+    "zoneModSevere": "Cukup Parah",
+    "zoneSevere": "Parah",
+    "zoneLow": "Rendah",
+    "zoneGood": "Baik"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Riwayat Penilaian",
+    "assessmentMetaTitle": "Penilaian {{name}}",
+    "metaDescription": "Pantau kesehatan mental Anda dengan alat skrining klinis yang tervalidasi",
+    "intro": "Alat skrining berbasis bukti. Hasil bersifat privat dan hanya dibagikan dengan terapis Anda yang terhubung.",
+    "lastScore": "Skor terakhir:",
+    "viewAllHistory": "Lihat semua riwayat",
+    "viewAllHistoryDesc": "Tinjau penilaian sebelumnya dan pantau kemajuan Anda dari waktu ke waktu",
+    "viewHistory": "Lihat Riwayat",
+    "takesAbout": "Penilaian ini memakan waktu sekitar {{minutes}} menit.",
+    "questionsCount": "{{count}} pertanyaan",
+    "scoredRange": "masing-masing bernilai 0–{{max}}, maksimum {{maxScore}}.",
+    "higherScoresBetter": "Skor yang lebih tinggi menunjukkan kesejahteraan yang lebih baik.",
+    "threeSubscales": "Tiga subskala: Depresi, Kecemasan, dan Stres.",
+    "core10Range": "Skor rata-rata ≤1,0 berada dalam rentang sehat.",
+    "privacyNote": "Jawaban Anda bersifat privat dan hanya terlihat oleh Anda serta terapis yang terhubung dengan Anda.",
+    "previousResult": "Hasil sebelumnya",
+    "cancel": "Batal",
+    "badges": {
+      "depression": "Depresi",
+      "anxiety": "Kecemasan",
+      "wellbeing": "Kesejahteraan",
+      "dass21": "Depresi · Kecemasan · Stres",
+      "core10": "Distres psikologis",
+      "ors": "Hasil sesi",
+      "srs": "Aliansi terapeutik"
+    },
+    "descriptions": {
+      "phq9": "Patient Health Questionnaire-9. Skrining depresi standar emas",
+      "gad7": "Generalized Anxiety Disorder-7. Ukuran keparahan kecemasan yang tervalidasi",
+      "who5": "Indeks Kesejahteraan WHO. Kesejahteraan psikologis positif",
+      "dass21": "DASS-21. Tiga subskala tervalidasi dalam satu penilaian komprehensif",
+      "core10": "CORE-10. Ukuran distres yang selaras dengan BACP dan banyak digunakan dalam terapi di Inggris",
+      "ors": "ORS. Ukuran hasil cepat berisi 4 item untuk awal setiap sesi",
+      "srs": "SRS. Ukuran aliansi cepat berisi 4 item untuk akhir setiap sesi"
+    }
   }
 }

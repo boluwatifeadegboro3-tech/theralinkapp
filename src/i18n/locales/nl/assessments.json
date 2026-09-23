@@ -50,5 +50,76 @@
   "disclaimer": {
     "title": "Belangrijke Mededeling",
     "text": "Deze beoordelingen zijn alleen voor screeningdoeleinden en vormen geen medische diagnose. Raadpleeg een zorgprofessional voor een juiste evaluatie."
+  },
+  "history": {
+    "cardTitle": "Beoordelingsgeschiedenis",
+    "countLabel": "{{count}} {{name}}-beoordelingen",
+    "noneYet": "Nog geen {{name}}-beoordelingen",
+    "takeFirst": "Doe je eerste beoordeling"
+  },
+  "questionnaire": {
+    "introWho5": "Gedurende de afgelopen 2 weken, hoeveel van de tijd...",
+    "introDass21": "Geef aan in hoeverre elke uitspraak de afgelopen week op jou van toepassing was:",
+    "introCore10": "Hoe waar was het volgende voor jou, gedurende de afgelopen week?",
+    "introDefault": "Hoe vaak had je de afgelopen 2 weken last van het volgende:",
+    "importantQuestion": "Belangrijke vraag",
+    "selfHarmNotice": "Als je gedachten hebt over zelfbeschadiging, zoek dan alsjeblieft steun. Je kunt een crisisconsulent bellen of sms'en via 988 (VS), of contact opnemen met je lokale hulpdiensten.",
+    "point_one": "{{count}} punt",
+    "point_other": "{{count}} punten",
+    "submitting": "Verzenden...",
+    "completeAssessment": "Beoordeling voltooien",
+    "saveErrorTitle": "Je antwoorden konden niet worden opgeslagen",
+    "saveErrorDescription": "Er ging iets mis bij het opslaan van deze beoordeling. Probeer het opnieuw."
+  },
+  "trend": {
+    "trendTitle": "{{name}}-trend",
+    "needMoreData": "Voltooi minstens 2 beoordelingen om je trend te zien",
+    "notEnoughData": "Onvoldoende gegevens om een trend te tonen",
+    "scoresOverTime": "Je {{name}}-scores in de tijd",
+    "pointsChange": "{{arrow}} {{amount}} punten",
+    "zoneMinimal": "Minimaal",
+    "zoneMild": "Licht",
+    "zoneModerate": "Matig",
+    "zoneModSevere": "Vrij ernstig",
+    "zoneSevere": "Ernstig",
+    "zoneLow": "Laag",
+    "zoneGood": "Goed"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Beoordelingsgeschiedenis",
+    "assessmentMetaTitle": "{{name}} beoordeling",
+    "metaDescription": "Volg je mentale gezondheid met gevalideerde klinische screeningstools",
+    "intro": "Evidence-based screeningstools. Resultaten zijn privé en worden alleen gedeeld met de therapeut met wie je verbonden bent.",
+    "lastScore": "Laatste score:",
+    "viewAllHistory": "Bekijk volledige geschiedenis",
+    "viewAllHistoryDesc": "Bekijk eerdere beoordelingen en volg je voortgang in de tijd",
+    "viewHistory": "Geschiedenis bekijken",
+    "takesAbout": "Deze beoordeling duurt ongeveer {{minutes}} minuten.",
+    "questionsCount": "{{count}} vragen",
+    "scoredRange": "elk gescoord van 0–{{max}}, max {{maxScore}}.",
+    "higherScoresBetter": "Hogere scores duiden op beter welzijn.",
+    "threeSubscales": "Drie subschalen: Depressie, Angst en Stress.",
+    "core10Range": "Een gemiddelde score van ≤1,0 valt binnen het gezonde bereik.",
+    "privacyNote": "Je antwoorden zijn privé en alleen zichtbaar voor jou en een therapeut met wie je verbonden bent.",
+    "previousResult": "Vorig resultaat",
+    "cancel": "Annuleren",
+    "badges": {
+      "depression": "Depressie",
+      "anxiety": "Angst",
+      "wellbeing": "Welzijn",
+      "dass21": "Depressie · Angst · Stress",
+      "core10": "Psychologische klachten",
+      "ors": "Sessie-uitkomst",
+      "srs": "Therapeutische alliantie"
+    },
+    "descriptions": {
+      "phq9": "Patient Health Questionnaire-9. Gouden standaard voor het screenen op depressie",
+      "gad7": "Generalized Anxiety Disorder-7. Gevalideerde meting van angstniveau",
+      "who5": "WHO Welzijnsindex. Positief psychologisch welzijn",
+      "dass21": "DASS-21. Drie gevalideerde subschalen in één uitgebreide beoordeling",
+      "core10": "CORE-10. BACP-conforme klachtenmeting, veel gebruikt in de Britse therapiepraktijk",
+      "ors": "ORS. Korte uitkomstmeting met 4 items aan het begin van elke sessie",
+      "srs": "SRS. Korte alliantiemeting met 4 items aan het einde van elke sessie"
+    }
   }
 }

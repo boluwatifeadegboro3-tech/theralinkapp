@@ -10,7 +10,8 @@
     "congratulations": "Selamat!",
     "youEarned": "Anda telah mendapatkan",
     "badge": "lencana",
-    "continue": "Lanjutkan"
+    "continue": "Lanjutkan",
+    "awesome": "Luar biasa!"
   },
   "categories": {
     "checkins": "Check-in",
@@ -45,5 +46,11 @@
     "first_circle": "Bergabung dengan lingkaran sebaya pertama Anda",
     "skill_master": "Latih 10 keterampilan berbeda",
     "first_skill": "Latih keterampilan pertama Anda"
+  },
+  "list": {
+    "loading": "Memuat pencapaian...",
+    "countLabel": "({{unlocked}}/{{total}})",
+    "noneUnlocked": "Belum ada pencapaian yang terbuka.",
+    "keepGoing": "Terus semangat untuk meraih lencana pertama Anda!"
   }
 }
