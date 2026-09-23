@@ -145,33 +145,52 @@ export function QuickCheckInCard() {
   }, [DRAFT_KEY, mood, sleep, energy, tags]);
 
   // A check-in already logged today keeps the card in its "logged" state for
-  // the rest of the day, even across refreshes and navigation.
+  // the rest of the day, even across refreshes and navigation. The result is
+  // cached per user/day and the lookup always settles, so coming back to the
+  // dashboard never leaves an empty loading block behind.
   useEffect(() => {
-    if (!user) { setChecking(false); return; }
+    if (!user || !cacheKey) { setChecking(false); return; }
     let cancelled = false;
     (async () => {
-      const start = new Date();
-      start.setHours(0, 0, 0, 0);
-      const { data } = await supabase
-        .from('check_ins')
-        .select('id, mood_int, feeling_tags, created_at')
-        .eq('user_id', user.id)
-        .eq('entry_type', 'check_in')
-        .gte('created_at', start.toISOString())
-        .order('created_at', { ascending: false })
-        .limit(1)
-        .maybeSingle();
-      if (cancelled) return;
-      if (data) {
-        setTodayId((data as any).id);
-        setTodayMood((data as any).mood_int ?? null);
-        setTodayTags(Array.isArray((data as any).feeling_tags) ? (data as any).feeling_tags : []);
-        setSaved(true);
+      try {
+        const start = new Date();
+        start.setHours(0, 0, 0, 0);
+        const { data, error } = await supabase
+          .from('check_ins')
+          .select('id, mood_int, feeling_tags, created_at')
+          .eq('user_id', user.id)
+          .eq('entry_type', 'check_in')
+          .gte('created_at', start.toISOString())
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (cancelled) return;
+        if (error) throw error;
+        const next: TodayCheckIn = data
+          ? {
+              id: (data as any).id,
+              mood: (data as any).mood_int ?? null,
+              tags: Array.isArray((data as any).feeling_tags) ? (data as any).feeling_tags : [],
+              saved: true,
+            }
+          : { id: null, mood: null, tags: [], saved: false };
+        todayCache.set(cacheKey, next);
+        if (next.saved) {
+          setTodayId(next.id);
+          setTodayMood(next.mood);
+          setTodayTags(next.tags);
+          setSaved(true);
+        }
+      } catch (e) {
+        // A failed lookup must never hide the card behind a blank placeholder.
+        console.warn('quick check-in lookup failed', e);
+      } finally {
+        if (!cancelled) setChecking(false);
       }
-      setChecking(false);
     })();
     return () => { cancelled = true; };
-  }, [user?.id]);
+  }, [user?.id, cacheKey]);
+
 
   const persistCustom = (next: string[]) => {
     setCustom(next);
