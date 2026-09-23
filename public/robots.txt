@@ -1,6 +1,47 @@
 # Theralink Robots.txt
 # https://www.robotstxt.org/robotstxt.html
 
+# Signed-in areas of the app. Crawlers can never load these, so indexing them
+# only ever produced broken-looking results in search.
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /check-in
+Disallow: /history
+Disallow: /progress
+Disallow: /insights
+Disallow: /timeline
+Disallow: /toolkit
+Disallow: /tools
+Disallow: /tracks
+Disallow: /circles
+Disallow: /profile
+Disallow: /settings
+Disallow: /journal
+Disallow: /focus/
+Disallow: /moments/
+Disallow: /support-chat
+Disallow: /thera
+Disallow: /chat
+Disallow: /emergency-calm
+Disallow: /assessment
+Disallow: /my-therapist
+Disallow: /therapist/
+Disallow: /admin
+Disallow: /moderator
+Disallow: /onboarding
+Disallow: /role-select
+Disallow: /questionnaire
+Disallow: /invite/
+Disallow: /invitations
+Disallow: /join/
+Disallow: /join-therapist
+Disallow: /unsubscribe
+Disallow: /email-unsubscribe
+Disallow: /reset-password
+Disallow: /sprint
+Disallow: /enterprise/setup
+
 User-agent: Googlebot
 Allow: /
 
@@ -11,9 +52,6 @@ User-agent: Twitterbot
 Allow: /
 
 User-agent: facebookexternalhit
-Allow: /
-
-User-agent: *
 Allow: /
 
 # Sitemap location
