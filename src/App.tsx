@@ -350,11 +350,10 @@ const App = () => (
   <ErrorBoundary>
     <QueryClientProvider client={queryClient}>
       <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
-        {/* v7_startTransition: wraps route-state updates in React.startTransition
-            so an already-rendered page stays on screen (instead of snapping to
-            the Suspense fallback) while the next route's chunk resolves — most
-            navigations then read as a smooth crossfade rather than a blank flash. */}
-        <RouterProvider router={router} future={{ v7_startTransition: true }} />
+        {/* Route-state updates run inside React.startTransition by default in
+            v7, so an already-rendered page stays on screen (instead of snapping
+            to the Suspense fallback) while the next route's chunk resolves. */}
+        <RouterProvider router={router} />
       </ThemeProvider>
     </QueryClientProvider>
   </ErrorBoundary>

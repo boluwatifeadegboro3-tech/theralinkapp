@@ -86,6 +86,14 @@ function ScaleRow({
 
 
 /**
+ * Today's check-in lookup is cached for the session so returning to the
+ * dashboard from a feature never re-renders an empty loading block.
+ */
+type TodayCheckIn = { id: string | null; mood: number | null; tags: string[]; saved: boolean };
+const todayCache = new Map<string, TodayCheckIn>();
+const todayKey = (userId: string) => `${userId}:${new Date().toDateString()}`;
+
+/**
  * Five-second check-in: one mood face, then what's on your mind. Writes to the
  * same check_ins table as the full flow, so streaks and progress both count it.
  */
@@ -94,6 +102,8 @@ export function QuickCheckInCard() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const cacheKey = user ? todayKey(user.id) : null;
+  const cached = cacheKey ? todayCache.get(cacheKey) : undefined;
   const [mood, setMood] = useState<number | null>(null);
   const [sleep, setSleep] = useState<number | null>(null);
   const [energy, setEnergy] = useState<number | null>(null);
@@ -102,12 +112,13 @@ export function QuickCheckInCard() {
   const [adding, setAdding] = useState(false);
   const [draft, setDraft] = useState('');
   const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
-  const [todayId, setTodayId] = useState<string | null>(null);
-  const [todayMood, setTodayMood] = useState<number | null>(null);
-  const [todayTags, setTodayTags] = useState<string[]>([]);
-  const [checking, setChecking] = useState(true);
+  const [saved, setSaved] = useState(cached?.saved ?? false);
+  const [todayId, setTodayId] = useState<string | null>(cached?.id ?? null);
+  const [todayMood, setTodayMood] = useState<number | null>(cached?.mood ?? null);
+  const [todayTags, setTodayTags] = useState<string[]>(cached?.tags ?? []);
+  const [checking, setChecking] = useState(!cached);
   const [expanded, setExpanded] = useState(false);
+
 
   // The user's own topics are remembered and shown first next time.
   useEffect(() => {
@@ -132,49 +143,70 @@ export function QuickCheckInCard() {
       if (typeof d.sleep === 'number') setSleep(d.sleep);
       if (typeof d.energy === 'number') setEnergy(d.energy);
       if (Array.isArray(d.tags)) setTags(d.tags);
+      if (d.expanded === true) setExpanded(true);
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [DRAFT_KEY]);
   useEffect(() => {
     if (!DRAFT_KEY || !restored[0]) return;
     try {
-      if (mood === null && tags.length === 0 && sleep === null && energy === null) {
+      if (mood === null && tags.length === 0 && sleep === null && energy === null && !expanded) {
         sessionStorage.removeItem(DRAFT_KEY);
       } else {
-        sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ mood, sleep, energy, tags }));
+        sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ mood, sleep, energy, tags, expanded }));
+
       }
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [DRAFT_KEY, mood, sleep, energy, tags]);
+  }, [DRAFT_KEY, mood, sleep, energy, tags, expanded]);
 
   // A check-in already logged today keeps the card in its "logged" state for
-  // the rest of the day, even across refreshes and navigation.
+  // the rest of the day, even across refreshes and navigation. The result is
+  // cached per user/day and the lookup always settles, so coming back to the
+  // dashboard never leaves an empty loading block behind.
   useEffect(() => {
-    if (!user) { setChecking(false); return; }
+    if (!user || !cacheKey) { setChecking(false); return; }
     let cancelled = false;
     (async () => {
-      const start = new Date();
-      start.setHours(0, 0, 0, 0);
-      const { data } = await supabase
-        .from('check_ins')
-        .select('id, mood_int, feeling_tags, created_at')
-        .eq('user_id', user.id)
-        .eq('entry_type', 'check_in')
-        .gte('created_at', start.toISOString())
-        .order('created_at', { ascending: false })
-        .limit(1)
-        .maybeSingle();
-      if (cancelled) return;
-      if (data) {
-        setTodayId((data as any).id);
-        setTodayMood((data as any).mood_int ?? null);
-        setTodayTags(Array.isArray((data as any).feeling_tags) ? (data as any).feeling_tags : []);
-        setSaved(true);
+      try {
+        const start = new Date();
+        start.setHours(0, 0, 0, 0);
+        const { data, error } = await supabase
+          .from('check_ins')
+          .select('id, mood_int, feeling_tags, created_at')
+          .eq('user_id', user.id)
+          .eq('entry_type', 'check_in')
+          .gte('created_at', start.toISOString())
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .maybeSingle();
+        if (cancelled) return;
+        if (error) throw error;
+        const next: TodayCheckIn = data
+          ? {
+              id: (data as any).id,
+              mood: (data as any).mood_int ?? null,
+              tags: Array.isArray((data as any).feeling_tags) ? (data as any).feeling_tags : [],
+              saved: true,
+            }
+          : { id: null, mood: null, tags: [], saved: false };
+        todayCache.set(cacheKey, next);
+        if (next.saved) {
+          setTodayId(next.id);
+          setTodayMood(next.mood);
+          setTodayTags(next.tags);
+          setSaved(true);
+        }
+      } catch (e) {
+        // A failed lookup must never hide the card behind a blank placeholder.
+        console.warn('quick check-in lookup failed', e);
+      } finally {
+        if (!cancelled) setChecking(false);
       }
-      setChecking(false);
     })();
     return () => { cancelled = true; };
-  }, [user?.id]);
+  }, [user?.id, cacheKey]);
+
 
   const persistCustom = (next: string[]) => {
     setCustom(next);
@@ -246,6 +278,7 @@ export function QuickCheckInCard() {
       setTodayId(newId);
       setTodayMood(mood);
       setTodayTags(normalised);
+      if (cacheKey) todayCache.set(cacheKey, { id: newId, mood, tags: normalised, saved: true });
       setSaved(true);
       try { if (DRAFT_KEY) sessionStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
       try {

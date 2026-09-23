@@ -117,71 +117,16 @@ export default defineConfig(({ mode }) => ({
   },
   build: {
     cssCodeSplit: true,
-    modulePreload: {
-      // Vite's default modulePreload injects a <link rel="modulepreload">
-      // for every vendor chunk it can reach from the entry, regardless of
-      // whether the code path that actually needs it is behind a
-      // React.lazy() boundary — so despite AppShell (and everything it
-      // pulls in: Supabase, Framer Motion, Radix Tooltip/Dialog, all of
-      // lucide-react) being genuinely lazy-loaded, every one of those
-      // chunks was still being force-fetched on first paint of every page,
-      // including the logged-out landing page. Only vendor-react and
-      // vendor-router are needed to get the route tree rendering at all;
-      // everything else loads on demand, the moment the lazy chunk that
-      // actually uses it is requested — same behavior, just no longer
-      // speculative on pages that don't need it yet.
-      resolveDependencies: (_filename, deps) =>
-        deps.filter((dep) => dep.includes('vendor-react') || dep.includes('vendor-router')),
-    },
-    rollupOptions: {
-      output: {
-        // Manual chunking for better code splitting - reduces initial bundle size
-        manualChunks: {
-          // Core React only — keep this chunk minimal for landing
-          'vendor-react': ['react', 'react-dom'],
-          // Router isolated so it can be cached separately
-          'vendor-router': ['react-router-dom'],
-          // Heavy app-shell-only deps (NOT loaded on landing)
-          'vendor-app-shell': ['next-themes', 'sonner', '@tanstack/react-query'],
-          // App-shell-only Radix primitives (Tooltip + Dialog used by Sonner/Toast/AppShell)
-          'vendor-radix-shell': [
-            '@radix-ui/react-tooltip',
-            '@radix-ui/react-dialog',
-          ],
-          // Heavier Radix primitives used in deep app pages only
-          'vendor-radix': [
-            '@radix-ui/react-accordion',
-            '@radix-ui/react-dropdown-menu',
-            '@radix-ui/react-popover',
-            '@radix-ui/react-select',
-            '@radix-ui/react-tabs',
-          ],
-          // Lucide icons isolated so they cache independently of feature code
-          'vendor-icons': ['lucide-react'],
-          'vendor-motion': ['framer-motion'],
-          // Supabase
-          'vendor-supabase': ['@supabase/supabase-js'],
-          // i18n bundle
-          'vendor-i18n': ['i18next', 'react-i18next', 'i18next-browser-languagedetector'],
-          // Date utilities
-          'vendor-date': ['date-fns'],
-          // Form handling
-          'vendor-forms': ['react-hook-form', '@hookform/resolvers', 'zod'],
-          // recharts and jspdf/html2canvas are deliberately NOT manually
-          // chunked. Verified (via a diagnostic build with manualChunks
-          // disabled entirely) that Rollup's automatic chunking already
-          // splits each into its own chunk, reachable only from the pages
-          // that actually import it. Putting them in manualChunks instead
-          // made Vite's modulePreload polyfill treat them as always-needed
-          // vendor dependencies: every route ended up with a forced static
-          // import of the whole chunk, and index.html modulepreloaded it
-          // unconditionally — the exact "everyone downloads 618KB of PDF
-          // code on every page load" problem manual chunking was meant to
-          // avoid, just for a different reason.
-        },
-      },
-    },
-    // Reduce chunk size warnings threshold
-    chunkSizeWarningLimit: 700,
+    // NOTE: manual chunking and the modulePreload dependency filter were
+    // removed deliberately. Splitting react / react-dom / react-router-dom
+    // into hand-written vendor chunks produced a circular chunk
+    // (vendor-router -> vendor-app-shell -> vendor-router) and an empty
+    // vendor-react chunk, so React's exports were still undefined when the
+    // router and theme providers evaluated: "Cannot read properties of
+    // undefined (reading 'createContext')" fired before React could mount,
+    // leaving every visitor stuck on the boot loader forever. Rollup's own
+    // chunking already splits the heavy route-level dependencies correctly
+    // and, crucially, always orders shared runtime before its consumers.
+    chunkSizeWarningLimit: 900,
   },
 }));

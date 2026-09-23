@@ -29,18 +29,11 @@ serve(async (req) => {
   const authHeader = req.headers.get("Authorization") || "";
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
   const bearer = authHeader.replace(/^Bearer\s+/i, "");
-  // Scheduled jobs may carry the legacy service-role JWT rather than the
-  // current key value, so accept a token whose role claim is service_role.
-  let isServiceJwt = false;
-  try {
-    const payload = JSON.parse(atob(bearer.split(".")[1] || ""));
-    isServiceJwt = payload?.role === "service_role" && payload?.ref === "wkhdtaxhbsfuwvyofesz";
-  } catch {
-    isServiceJwt = false;
-  }
+  // Only a verified secret is accepted. Unsigned JWT payloads are never
+  // trusted: anyone can craft a token whose role claim says service_role.
   const isCron = Boolean(cronSecret && provided === cronSecret);
   const isService = Boolean(serviceKey && bearer === serviceKey);
-  if (!isCron && !isService && !isServiceJwt) {
+  if (!isCron && !isService) {
     return new Response(JSON.stringify({ error: "Forbidden" }), {
       status: 403,
       headers: { ...corsHeaders, "Content-Type": "application/json" },

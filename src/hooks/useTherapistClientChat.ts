@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { channelId } from '@/lib/realtime';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -71,7 +72,7 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
 
     // Re-resolve when the parent therapist_clients row changes (e.g. messaging toggled).
     const channel = supabase
-      .channel(`chat-status-${therapistClientId}`)
+      .channel(`chat-status-${therapistClientId}-${channelId()}`)
       .on(
         'postgres_changes',
         {
@@ -121,7 +122,7 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
     fetchMessages();
 
     const channel = supabase
-      .channel(`chat-${therapistClientId}`)
+      .channel(`chat-${therapistClientId}-${channelId()}`)
       .on(
         'postgres_changes',
         {

@@ -66,7 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .from('user_roles')
         .select('role')
         .eq('user_id', userId)
-        .single();
+        .maybeSingle();
 
       if (currentUserIdRef.current !== userId) return;
       setUserRole(roleData?.role ?? 'client');
@@ -82,13 +82,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (prefsData?.language && prefsData.language !== i18n.language) {
         i18n.changeLanguage(prefsData.language);
       }
-    } catch (error) {
-      // A transient network/API failure here must never leave the caller's
-      // `loading` state stuck true — that would strand the whole app on the
-      // splash screen. Log and let the caller's `finally` proceed.
-      console.error('fetchProfile failed:', error);
+    } catch (e) {
+      // Account details failing to load must never trap startup on the loader.
+      console.warn('Profile load failed', e);
     }
   };
+
 
   const refreshProfile = async () => {
     if (user) {
@@ -151,44 +150,43 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     );
 
 
-    supabase.auth.getSession().then(async ({ data: { session } }) => {
-      if (!isMounted) return;
+    // Startup must always settle: a stalled or failed session/profile request
+    // can never leave the branded loader on screen indefinitely.
+    const settle = () => { if (isMounted) setLoading(false); };
+    const startupTimeout = setTimeout(settle, 8000);
+
+    const withTimeout = <T,>(p: Promise<T>, ms: number) =>
+      Promise.race([p, new Promise<null>((r) => setTimeout(() => r(null), ms))]);
+
+    (async () => {
       try {
+        const result = await withTimeout(supabase.auth.getSession(), 6000);
+        const session = (result as any)?.data?.session ?? null;
+        if (!isMounted) return;
         setSession(session);
         setUser(session?.user ?? null);
         currentUserIdRef.current = session?.user?.id ?? null;
 
         if (session?.user) {
-          await fetchProfile(session.user.id);
+          await withTimeout(fetchProfile(session.user.id), 6000);
           // Track user activity for re-engagement emails (fire and forget)
           supabase.functions.invoke('track-activity').catch(() => {});
         }
+      } catch (e) {
+        console.warn('Startup session check failed', e);
       } finally {
-        // Always clear the initial loading gate, even if the profile fetch
-        // above failed — an unhandled rejection here used to leave `loading`
-        // true forever, stranding every gated route on the splash screen.
-        if (isMounted) setLoading(false);
+        clearTimeout(startupTimeout);
+        settle();
       }
-    }).catch((error) => {
-      console.error('getSession failed:', error);
-      if (isMounted) setLoading(false);
-    });
-
-    // Hard cap: if getSession() never settles at all (a genuine network hang
-    // rather than a rejection — e.g. a stalled request with no timeout), the
-    // whole app must not stay parked on the splash screen indefinitely.
-    // Every gated route falls back to treating the visitor as signed out,
-    // which is recoverable (they can sign in again) instead of a dead end.
-    const hardCap = window.setTimeout(() => {
-      if (isMounted) setLoading(false);
-    }, 10_000);
+    })();
 
     return () => {
       isMounted = false;
-      window.clearTimeout(hardCap);
+      clearTimeout(startupTimeout);
       authSubscription.unsubscribe();
     };
   }, []);
+
 
   // Periodic role refresh to catch admin demotions within ~60 seconds
   useEffect(() => {

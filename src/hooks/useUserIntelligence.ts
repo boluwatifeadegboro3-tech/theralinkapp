@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
+import { channelId } from '@/lib/realtime';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { loadDismissedKeys, recordDismissal } from '@/lib/dismissals';
@@ -214,7 +215,7 @@ export function useUserIntelligence() {
   useEffect(() => {
     if (!user?.id) return;
     const channel = supabase
-      .channel(`user_intelligence_profile:${user.id}`)
+      .channel(`user_intelligence_profile:${user.id}-${channelId()}`)
       .on(
         'postgres_changes',
         {

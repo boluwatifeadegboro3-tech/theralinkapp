@@ -1,5 +1,6 @@
 import { useEffect, useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { channelId } from '@/lib/realtime';
 import { Check, X, CalendarClock, UserPlus, Mail, Send, Copy, ChevronDown, Eye, MessageCircle } from 'lucide-react';
 import { ClientRequestPreviewDialog } from './ClientRequestPreviewDialog';
 import { ChatDrawer } from '@/components/communication/ChatDrawer';
@@ -258,7 +259,7 @@ export function SessionRequestsCard() {
     let t: any;
     const debounced = () => { clearTimeout(t); t = setTimeout(load, 250); };
     let channel = supabase
-      .channel(`requests-inbox-${user.id}`)
+      .channel(`requests-inbox-${user.id}-${channelId()}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'client_requests', filter: `therapist_user_id=eq.${user.id}` }, debounced)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'public_session_requests', filter: `therapist_user_id=eq.${user.id}` }, debounced)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'client_invitations', filter: `therapist_user_id=eq.${user.id}` }, debounced)

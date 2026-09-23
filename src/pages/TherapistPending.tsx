@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { channelId } from '@/lib/realtime';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
@@ -32,7 +33,7 @@ export default function TherapistPending() {
   useEffect(() => {
     if (!user?.id) return;
     const channel = supabase
-      .channel(`therapist-app-${user.id}`)
+      .channel(`therapist-app-${user.id}-${channelId()}`)
       .on(
         'postgres_changes',
         { event: 'UPDATE', schema: 'public', table: 'therapist_applications', filter: `user_id=eq.${user.id}` },

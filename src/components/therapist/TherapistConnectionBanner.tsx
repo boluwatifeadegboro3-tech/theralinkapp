@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { channelId } from '@/lib/realtime';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { UserPlus, Check, X } from 'lucide-react';
@@ -32,7 +33,7 @@ export const TherapistConnectionBanner = ({ userId, onConnectionChange }: Therap
 
     if (!userId) return;
     const channel = supabase
-      .channel(`pending-invites-${userId}`)
+      .channel(`pending-invites-${userId}-${channelId()}`)
       .on(
         'postgres_changes',
         {

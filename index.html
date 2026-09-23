@@ -150,6 +150,52 @@
     <script>window.__tlLoaderShownAt = Date.now();</script>
     <div id="root" style="background-color:#f7f4ef"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Stuck-boot recovery: clear the offline cache once and reload if the
+      // app is wedged. Guarded per tab (sessionStorage) so it can never loop.
+      (function () {
+        var recovered = false;
+        var recover = function () {
+          if (recovered) return;
+          recovered = true;
+          try {
+            if (sessionStorage.getItem('tl_boot_recovered') === '1') return;
+            sessionStorage.setItem('tl_boot_recovered', '1');
+          } catch (e) {}
+          var done = function () { window.location.reload(); };
+          var tasks = [];
+          if (navigator.serviceWorker) {
+            tasks.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+              return Promise.all(rs.map(function (r) { return r.unregister(); }));
+            }).catch(function () {}));
+          }
+          if (typeof caches !== 'undefined') {
+            tasks.push(caches.keys().then(function (ks) {
+              return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+            }).catch(function () {}));
+          }
+          Promise.all(tasks).then(done, done);
+        };
+
+        // Case 1: the app never mounted at all (stale cached shell from an
+        // old service worker, or a chunk that no longer exists) — #root is
+        // still empty.
+        setTimeout(function () {
+          var root = document.getElementById('root');
+          if (!root || root.childElementCount === 0) recover();
+        }, 12000);
+
+        // Case 2: the app mounted but is permanently wedged showing only its
+        // own branded loading splash (e.g. an auth/session check that never
+        // settles). Case 1 can never catch this — React populates #root with
+        // the splash itself. 18s gives real headroom over the app's own
+        // internal ~8s auth timeout so a legitimately slow-but-working load
+        // is never mistaken for a stuck one.
+        setTimeout(function () {
+          if (document.querySelector('[data-tl-splash="true"]')) recover();
+        }, 18000);
+      })();
+    </script>
   </body>
 </html>
 

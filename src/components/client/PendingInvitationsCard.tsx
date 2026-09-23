@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react';
+import { channelId } from '@/lib/realtime';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
@@ -71,7 +72,7 @@ export function PendingInvitationsCard() {
     // OR invited_email = the user's email) — realtime filters can't express an
     // OR, so this is two listeners instead of one unfiltered one.
     let channel = supabase
-      .channel(`client-invites-${user.id}`)
+      .channel(`client-invites-${user.id}-${channelId()}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'client_invitations', filter: `invited_user_id=eq.${user.id}` }, debounced)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'therapist_clients', filter: `client_user_id=eq.${user.id}` }, debounced);
     if (user.email) {

@@ -76,6 +76,30 @@ Deno.serve(async (req) => {
     const isVerifiedTherapist = !!therapistRole || !!adminRole
     if (!isVerifiedTherapist) return json({ error: 'forbidden' }, 403)
 
+    // Outbound abuse guard: cap how many invitations one therapist can send in
+    // a rolling 24 hours, so the sender cannot be used to mail arbitrary
+    // addresses at volume.
+    const DAILY_INVITE_CAP = 20
+    const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()
+    const { count: sentToday } = await admin
+      .from('client_invitations')
+      .select('id', { count: 'exact', head: true })
+      .eq('therapist_user_id', user.id)
+      .gte('created_at', since)
+    if ((sentToday ?? 0) >= DAILY_INVITE_CAP) {
+      return json({ error: 'daily_invite_limit_reached', limit: DAILY_INVITE_CAP }, 429)
+    }
+
+    // The personal note is free text written by the sender: strip anything
+    // that could turn the branded email into a link-bearing phishing vehicle.
+    const safeMessage = (message ?? '')
+      .replace(/<[^>]*>/g, ' ')
+      .replace(/https?:\/\/\S+/gi, '')
+      .replace(/\bwww\.\S+/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 500)
+
     // Per-plan client limit enforcement.
     // Free = 3, Starter = 10, Pro/Enterprise = unlimited. Existing active
     // connections + still-pending invitations count toward the cap so a
@@ -173,7 +197,7 @@ Deno.serve(async (req) => {
         invited_email: email,
         invited_user_id: invitedUserId,
         token,
-        message: message?.trim() || null,
+        message: safeMessage || null,
       })
       .select('id, token, expires_at')
       .single()
@@ -204,7 +228,7 @@ Deno.serve(async (req) => {
         idempotencyKey: `client-invite-${inserted.id}`,
         templateData: {
           therapistName,
-          personalMessage: message?.trim() || '',
+          personalMessage: safeMessage,
           connectUrl: inviteUrl,
           hasAccount: !!invitedUserId,
         },

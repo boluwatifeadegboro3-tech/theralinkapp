@@ -387,7 +387,13 @@ Support style: ${supportPreference}. Reference what they've shared before natura
 
     const messages = [
       { role: 'system', content: systemPrompt },
-      ...recentHistory.map(m => ({ role: m.role, content: m.content })),
+      ...recentHistory
+        .filter((m) => m && typeof m.content === 'string')
+        .map((m) => ({
+          // Roles are server-owned: anything other than assistant is treated as user input.
+          role: m.role === 'assistant' ? 'assistant' : 'user',
+          content: String(m.content).slice(0, 2000),
+        })),
       { role: 'user', content: safeMessage }
     ];
 

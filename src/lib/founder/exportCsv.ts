@@ -4,7 +4,10 @@ export function exportCsv(filename: string, rows: Record<string, unknown>[]): vo
   const keys = Object.keys(rows[0]);
   const escape = (v: unknown): string => {
     if (v === null || v === undefined) return "";
-    const s = Array.isArray(v) ? v.join("; ") : String(v);
+    let s = Array.isArray(v) ? v.join("; ") : String(v);
+    // Neutralise spreadsheet formulas: a leading =, +, -, @, tab or CR is
+    // executed by Excel/Sheets, so prefix those values with a quote.
+    if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
     if (s.includes(",") || s.includes('"') || s.includes("\n")) {
       return `"${s.replace(/"/g, '""')}"`;
     }
