@@ -237,17 +237,19 @@ export default function BecomeTherapist() {
             </div>
 
             {/* ─── Benefits ─── */}
-            <section className="mb-16">
-              <h2 className="text-2xl font-bold text-center text-foreground mb-8">Why join Theralink?</h2>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <section className="mb-14">
+              <h2 className="font-display font-light text-2xl text-foreground mb-6">Why join Theralink</h2>
+              <div className="grid sm:grid-cols-2 gap-3">
                 {benefits.map((benefit) => (
-                  <Card key={benefit.title} className="border-border hover:border-primary/30 transition-colors">
-                    <CardContent className="pt-6 text-center space-y-3">
-                      <div className="w-12 h-12 mx-auto rounded-2xl bg-primary/10 flex items-center justify-center">
-                        <benefit.icon className="h-6 w-6 text-primary" />
+                  <Card key={benefit.title} className="border-card-border h-full">
+                    <CardContent className="p-5 flex items-start gap-4">
+                      <div className="w-10 h-10 shrink-0 rounded-xl bg-primary/10 flex items-center justify-center">
+                        <benefit.icon className="h-5 w-5 text-primary" />
                       </div>
-                      <h3 className="font-semibold text-foreground">{benefit.title}</h3>
-                      <p className="text-sm text-muted-foreground">{benefit.description}</p>
+                      <div className="space-y-1">
+                        <h3 className="font-semibold text-sm text-foreground">{benefit.title}</h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">{benefit.description}</p>
+                      </div>
                     </CardContent>
                   </Card>
                 ))}
@@ -255,29 +257,25 @@ export default function BecomeTherapist() {
             </section>
 
             {/* ─── How It Works ─── */}
-            <section className="mb-16">
-              <h2 className="text-2xl font-bold text-center text-foreground mb-8">How it works</h2>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mx-auto">
-                {steps.map((s, i) => (
-                  <div key={s.step} className="relative">
-                    <Card className="border-border h-full">
-                      <CardContent className="pt-6 text-center space-y-2">
-                        <div className="w-10 h-10 mx-auto rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-sm">
-                          {s.step}
-                        </div>
-                        <h3 className="font-semibold text-foreground">{s.title}</h3>
-                        <p className="text-sm text-muted-foreground">{s.description}</p>
-                      </CardContent>
-                    </Card>
-                    {i < steps.length - 1 && (
-                      <div className="hidden lg:block absolute top-1/2 -right-2 transform -translate-y-1/2">
-                        <ArrowRight className="h-4 w-4 text-muted-foreground" />
+            <section className="mb-14">
+              <h2 className="font-display font-light text-2xl text-foreground mb-6">How it works</h2>
+              <Card className="border-card-border">
+                <CardContent className="p-0 divide-y divide-border">
+                  {steps.map((s) => (
+                    <div key={s.step} className="flex items-start gap-4 p-5">
+                      <div className="w-7 h-7 shrink-0 rounded-full bg-primary/10 text-primary flex items-center justify-center font-medium text-xs">
+                        {s.step}
                       </div>
-                    )}
-                  </div>
-                ))}
-              </div>
+                      <div className="space-y-1">
+                        <h3 className="font-semibold text-sm text-foreground">{s.title}</h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">{s.description}</p>
+                      </div>
+                    </div>
+                  ))}
+                </CardContent>
+              </Card>
             </section>
+
 
             {/* ─── Requirements ─── */}
             <section className="mb-16 max-w-2xl mx-auto">
