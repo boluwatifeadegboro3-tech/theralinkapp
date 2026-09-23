@@ -40,5 +40,8 @@
     "cancelSessionDescription": "Вы уверены, что хотите отменить эту видеосессию? Это действие нельзя отменить.",
     "keepSession": "Оставить сессию",
     "cancelSession": "Отменить сессию"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Ассистент Thera"
   }
 }

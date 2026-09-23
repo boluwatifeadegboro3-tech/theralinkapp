@@ -96,7 +96,8 @@
   "moderatorHeader": {
     "roleFull": "중재자",
     "roleShort": "중재자",
-    "dashboard": "대시보드"
+    "dashboard": "대시보드",
+    "brand": "Theralink"
   },
   "statsGrid": {
     "activeRiskFlags": "활성 위험 플래그",
@@ -119,7 +120,8 @@
     "leaving": "나가는 중...",
     "leave": "나가기",
     "joining": "참여하는 중...",
-    "observe": "참관하기"
+    "observe": "참관하기",
+    "members": "{{count}}/10"
   },
   "strikeUserCard": {
     "defaultUser": "사용자",

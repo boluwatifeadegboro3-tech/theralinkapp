@@ -61,5 +61,80 @@
     "inappropriateContent": "Неприемлемый контент",
     "privacyViolation": "Нарушение конфиденциальности",
     "other": "Другое"
+  },
+  "moderatorPage": {
+    "heading": "Консоль модератора",
+    "description": "Управляйте кругами, рассматривайте отметки риска и поддерживайте безопасность сообщества.",
+    "flagsFull": "Отметки риска",
+    "flagsShort": "Отметки",
+    "circles": "Круги",
+    "strikes": "Предупреждения",
+    "logs": "Журналы",
+    "couldNotLoad": "Не удалось загрузить: {{what}}",
+    "tryAgain": "Пожалуйста, попробуйте снова.",
+    "flagResolved": "Отметка обработана",
+    "flagResolvedDescription": "Отметка риска помечена как обработанная.",
+    "genericError": "Ошибка",
+    "failedToResolveFlag": "Не удалось обработать отметку.",
+    "strikeAdded": "Предупреждение добавлено",
+    "strikeCount": "У пользователя теперь {{count}} предупреждени(й).",
+    "failedToAddStrike": "Не удалось добавить предупреждение.",
+    "alreadyObserving": "Уже наблюдаете",
+    "alreadyObservingDescription": "Вы уже являетесь наблюдателем в этом круге.",
+    "joinedAsObserver": "Вы присоединились как наблюдатель",
+    "joinedAsObserverDescription": "Теперь у вас есть доступ к ссылке на встречу этого круга.",
+    "failedToJoinObserver": "Не удалось присоединиться как наблюдатель.",
+    "leftCircle": "Вы покинули круг",
+    "leftCircleDescription": "Вы больше не наблюдаете за этим кругом.",
+    "failedToLeaveCircle": "Не удалось покинуть круг.",
+    "noMeetingLink": "Нет ссылки на встречу",
+    "noMeetingLinkDescription": "Ссылка на встречу недоступна для этого круга.",
+    "riskFlagsLoadLabel": "отметки риска",
+    "moderationLogsLoadLabel": "журналы модерации",
+    "circlesLoadLabel": "круги"
+  },
+  "moderatorHeader": {
+    "roleFull": "Модератор",
+    "roleShort": "Мод.",
+    "dashboard": "Панель управления",
+    "brand": "Theralink"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Активные отметки риска",
+    "activeCircles": "Активные круги",
+    "recentLogs": "Недавние записи",
+    "usersWithStrikes": "Пользователи с предупреждениями"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Пока нет журналов модерации."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Нет доступных кругов."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Нет активных отметок риска. Отличная работа!"
+  },
+  "observableCircleCard": {
+    "observing": "Наблюдение",
+    "joinMeeting": "Присоединиться к встрече",
+    "leaving": "Выход...",
+    "leave": "Покинуть",
+    "joining": "Подключение...",
+    "observe": "Наблюдать",
+    "members": "{{count}}/10"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Пользователь",
+    "strikeCount_one": "{{count}} предупреждение",
+    "strikeCount_other": "{{count}} предупреждений",
+    "addStrike": "Добавить предупреждение",
+    "confirmTitle": "Добавить предупреждение",
+    "confirmDescription": "Вы уверены, что хотите добавить предупреждение пользователю {{name}}? Сейчас у него {{count}} предупреждени(й).",
+    "defaultUserLower": "этого пользователя",
+    "cancel": "Отмена",
+    "adding": "Добавление..."
+  },
+  "strikesTab": {
+    "noStrikes": "Нет пользователей с предупреждениями."
   }
 }

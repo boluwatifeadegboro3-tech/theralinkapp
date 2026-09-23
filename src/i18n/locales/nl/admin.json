@@ -462,11 +462,15 @@
       "journals": "Dagboeken",
       "streak": "Reeks",
       "lastActive": "Laatst actief",
-      "lastSeen": "Laatst gezien"
+      "lastSeen": "Laatst gezien",
+      "checkIns": "Check-ins",
+      "ai": "AI"
     },
     "therapistLabel": "Therapeut",
     "client": "Cliënt",
-    "connected": "Verbonden"
+    "connected": "Verbonden",
+    "direct": "Direct",
+    "online": "Online"
   },
   "founderPlatformAnalytics": {
     "platformAnalytics": "Platformanalyses",
@@ -486,7 +490,9 @@
       "revenue": "Omzet",
       "notifications": "Meldingen",
       "featureUsage": "Functiegebruik",
-      "health": "Gezondheid"
+      "health": "Gezondheid",
+      "ai": "AI",
+      "communities": "Communities"
     },
     "charts": {
       "signupsLast30Days": "Aanmeldingen, laatste 30 dagen",
@@ -526,7 +532,12 @@
       "waitlist": "Wachtlijst",
       "list": "Lijst",
       "earlyAccess": "Vroege toegang",
-      "early": "Vroeg"
+      "early": "Vroeg",
+      "funnel": "Trechter",
+      "mods": "Mods",
+      "apps": "Aanvragen",
+      "feedback": "Feedback",
+      "fb": "FB"
     },
     "toasts": {
       "errorTitle": "Fout",

@@ -65,5 +65,86 @@
     "thursday": "Czwartek",
     "friday": "Piątek",
     "saturday": "Sobota"
+  },
+  "circlesPage": {
+    "title": "Kręgi rówieśnicze",
+    "subtitle": "Moderowane sesje wsparcia grupowego. Bez prywatnych wiadomości. Bezpieczne granice.",
+    "pagePurpose": "Poznaj doświadczenia podobne do Twoich w małych, moderowanych grupach rówieśniczych.",
+    "explainer": "Kręgi to sesje grupowe na żywo, prowadzone przez moderatora. Przeszkolony moderator rozpoczyna i prowadzi każde spotkanie. Link do dołączenia zobaczysz po zostaniu członkiem.",
+    "riskFlagNotice": "Dostęp do kręgów jest tymczasowo ograniczony. Odwiedź <link>stronę Uzyskaj pomoc</link>.",
+    "couldNotLoadCircles": "Nie udało się teraz wczytać kręgów. Mogło wystąpić chwilowe zakłócenie połączenia po Twojej lub naszej stronie.",
+    "tryAgain": "Spróbuj ponownie",
+    "allSessionsFull": "Wszystkie sesje pełne",
+    "allCirclesFullNotice": "Wszystkie kręgi na ten temat są obecnie pełne. Dołącz do listy oczekujących, aby otrzymać powiadomienie, gdy zwolni się miejsce lub powstanie nowy krąg.",
+    "anotherCircle": "inny krąg",
+    "premiumGate": {
+      "title": "Kręgi rówieśnicze to funkcja Premium",
+      "description": "Nawiąż kontakt z osobami na podobnej drodze podczas moderowanych, bezpiecznych sesji grupowych.",
+      "features": [
+        "11 grup wsparcia tematycznego",
+        "Cotygodniowe sesje na żywo",
+        "Profesjonalna moderacja",
+        "Uporządkowany plan spotkań"
+      ]
+    },
+    "toasts": {
+      "couldNotLoadTitle": "Nie udało się wczytać kręgów",
+      "couldNotLoadDesc": "Przeciągnij, aby odświeżyć, lub spróbuj ponownie później.",
+      "errorTitle": "Błąd",
+      "somethingWentWrong": "Coś poszło nie tak.",
+      "onWaitlistTitle": "Jesteś na liście oczekujących",
+      "onWaitlistDesc": "Powiadomimy Cię, gdy zwolni się miejsce lub zostanie zaplanowana kolejna sesja.",
+      "alreadyInCircleTitle": "Już jesteś w kręgu",
+      "alreadyInCircleDesc": "Jesteś członkiem/członkinią kręgu {{circle}}. Aby dołączyć do innego, najpierw go opuść.",
+      "oneCircleAtATime": "Możesz być aktywnym członkiem tylko jednego kręgu naraz. Najpierw opuść obecny krąg.",
+      "alreadyMemberTitle": "Już jesteś członkiem",
+      "alreadyMemberDesc": "Jesteś już aktywnym członkiem/aktywną członkinią tego kręgu.",
+      "joinedCircleTitle": "Dołączono do kręgu",
+      "joinedCircleDesc": "Witamy w kręgu! Sprawdź harmonogram nadchodzących sesji.",
+      "leftCircleTitle": "Opuszczono krąg",
+      "leftCircleDesc": "Opuściłeś/aś krąg.",
+      "welcomeToCircleTitle": "Witamy w kręgu!",
+      "welcomeToCircleDesc": "Jesteś teraz aktywnym członkiem/aktywną członkinią. Sprawdź harmonogram nadchodzących sesji.",
+      "inviteDeclinedTitle": "Zaproszenie odrzucone",
+      "inviteDeclinedDesc": "Zostałeś/aś usunięty/a z listy oczekujących.",
+      "reportSubmittedTitle": "Zgłoszenie wysłane",
+      "reportSubmittedDesc": "Dziękujemy za pomoc w dbaniu o bezpieczeństwo naszej społeczności."
+    }
+  },
+  "communityRulesCard": {
+    "title": "Zasady społeczności",
+    "rules": [
+      "Żadnych instrukcji dotyczących samookaleczania ani drastycznych opisów.",
+      "Żadnych diagnoz ani porad medycznych.",
+      "Okazuj szacunek: bez nękania, gróźb, mowy nienawiści ani przymusu.",
+      "Bez nagabywania, spamu ani rekrutacji poza platformą.",
+      "Przestrzegaj planu sesji i limitów czasowych.",
+      "Szanuj prywatność. Nie udostępniaj danych osobowych."
+    ]
+  },
+  "topicAgendaAccordion": {
+    "sessionAgenda": "Plan sesji: {{title}}",
+    "objective": "Cel",
+    "sessionSteps": "Kroki sesji",
+    "guidedExercise": "Ćwiczenie prowadzone"
+  },
+  "waitlistInviteBanner": {
+    "spotOpened": "Zwolniło się miejsce!",
+    "spotAvailableFor": "W kręgu {{circleTitle}} zwolniło się dla Ciebie miejsce.",
+    "defaultCircleName": "Krąg",
+    "acceptJoin": "Zaakceptuj i dołącz",
+    "decline": "Odrzuć",
+    "expired": "Wygasło",
+    "remainingHoursMinutes": "Pozostało {{hours}} godz. {{minutes}} min",
+    "remainingMinutes": "Pozostało {{minutes}} min"
+  },
+  "myCirclesSection": {
+    "heading": "Mój krąg",
+    "activeMember": "Aktywny członek",
+    "scheduleTBC": "Harmonogram do ustalenia",
+    "dayPlural": "{{day}}",
+    "joinSession": "Dołącz do sesji",
+    "noLinkYet": "Brak linku",
+    "leave": "Opuść"
   }
 }

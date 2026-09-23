@@ -72,7 +72,8 @@
         "benefit": "가장 필요할 때 무제한 위기 지원"
       },
       "calmNow": {
-        "benefit": "무제한 맞춤형 진정 기법"
+        "benefit": "무제한 맞춤형 진정 기법",
+        "title": "Calm-Now"
       },
       "aiChat": {
         "title": "AI 체크인",

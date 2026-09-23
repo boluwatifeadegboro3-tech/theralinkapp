@@ -110,7 +110,10 @@
       "prepEyebrow": "세션 준비 · Amara O.",
       "checkinsLabel": "지난 세션 이후 체크인",
       "reflectionsLine": "기록된 성찰 · 기분 기록 3건",
-      "flag": "화요일에 높은 스트레스 플래그 발생"
+      "flag": "화요일에 높은 스트레스 플래그 발생",
+      "row1Name": "Amara O.",
+      "row2Name": "James K.",
+      "row3Name": "Priya S."
     },
     "client": {
       "heading": "지금 기분이 어떠세요?",
@@ -239,7 +242,8 @@
         "title": "새로운 클라이언트가 찾아옵니다",
         "body": "전문 프로필을 통해 치료사를 적극적으로 찾고 있는 사람들에게 원하는 조건으로 다가갈 수 있습니다."
       }
-    }
+    },
+    "headingEmphasis": "Theralink"
   },
   "finalCtaDark": {
     "headingLead": "더 연결된 케어를 제공하는",
@@ -262,7 +266,9 @@
       "statCheckInsSub": "이번 주",
       "statAvgMoodLabel": "평균 기분",
       "statAvgMoodSub": "↓ 지난주 대비",
-      "stressFlag": "화요일에 높은 스트레스 플래그 발생"
+      "stressFlag": "화요일에 높은 스트레스 플래그 발생",
+      "name": "Dr. Reeves",
+      "clientName": "Amara Osei"
     },
     "client": {
       "ariaLabel": "아침 인사, 주간 체크인 연속 기록, 빠른 체크인 기분 선택기를 보여주는 Theralink 앱 미리보기",

@@ -136,7 +136,14 @@
     "upgradeNow": "Şimdi Yükselt",
     "needMoreThanSeats": "{{count}} koltuktan fazlasına mı ihtiyacınız var?",
     "contactEnterpriseTeam": "Özel fiyatlandırma ve çözümler için kurumsal ekibimizle iletişime geçin",
-    "contactUs": "Bize Ulaşın"
+    "contactUs": "Bize Ulaşın",
+    "errorTitle": "Hata",
+    "currentPlan": "Mevcut Plan",
+    "seatsCount": "{{count}} Koltuk",
+    "perMonth": "/ay",
+    "seatsAvailable_one": "{{count}} koltuk mevcut",
+    "seatsAvailable_other": "{{count}} koltuk mevcut",
+    "planInformation": "Plan Bilgileri"
   },
   "orgDashboard": {
     "activeMembers": "Aktif Üyeler",
@@ -149,7 +156,12 @@
     "thisWeeksActivity": "Bu Haftanın Etkinliği",
     "modulesCompleted": "Tamamlanan modüller",
     "assessmentCompletion": "Değerlendirme tamamlama",
-    "privacyNoticeBody": "Burada gösterilen tüm veriler toplu ve anonimleştirilmiştir. Bireysel üye verileri kuruluş yöneticilerine hiçbir zaman gösterilmez. Üyeler kendi gizlilik ayarlarını kontrol eder ve istedikleri zaman toplu analitikten çıkabilirler."
+    "privacyNoticeBody": "Burada gösterilen tüm veriler toplu ve anonimleştirilmiştir. Bireysel üye verileri kuruluş yöneticilerine hiçbir zaman gösterilmez. Üyeler kendi gizlilik ayarlarını kontrol eder ve istedikleri zaman toplu analitikten çıkabilirler.",
+    "avgMood": "Ort. Ruh Hali (1-10)",
+    "avgStress": "Ort. Stres (1-10)",
+    "moderate": "Orta",
+    "checkInsCompleted": "Tamamlanan check-in'ler",
+    "privacyNotice": "Gizlilik Bildirimi"
   },
   "orgMemberList": {
     "title": "Kuruluş Üyeleri",
@@ -173,12 +185,14 @@
     "roleUpdatedDesc": "Üye artık {{role}}.",
     "roleAdmin": "bir yönetici",
     "roleMember": "sıradan bir üye",
-    "updateRoleFailedDesc": "Rol güncellenemedi."
+    "updateRoleFailedDesc": "Rol güncellenemedi.",
+    "errorTitle": "Hata"
   },
   "enterprisePage": {
     "accountType": "{{type}} Hesabı",
     "licenseType": "{{type}} Lisansı",
-    "seatsUsed": "{{used}} / {{total}} koltuk kullanılıyor (yönetici hariç)"
+    "seatsUsed": "{{used}} / {{total}} koltuk kullanılıyor (yönetici hariç)",
+    "enterpriseShort": "Kurumsal"
   },
   "setupPage": {
     "settingUpOrg": "Kuruluşunuz kuruluyor...",
@@ -217,7 +231,8 @@
       "company": "Şirket / Kurum",
       "nhs": "NHS Trust / Sağlık Kuruluşu",
       "university": "Üniversite / Eğitim",
-      "nonprofit": "Kâr Amacı Gütmeyen Kuruluş / Vakıf"
+      "nonprofit": "Kâr Amacı Gütmeyen Kuruluş / Vakıf",
+      "government": "Devlet Kurumu"
     },
     "paymentCancelledTitle": "Ödeme İptal Edildi",
     "paymentCancelledDesc": "Kuruluş kurulumunuz iptal edildi. Tekrar deneyebilirsiniz.",
@@ -231,6 +246,16 @@
     "failedToStartCheckout": "Ödeme işlemi başlatılamadı.",
     "welcomeTitle": "Hoş Geldiniz!",
     "joinedOrgDesc": "Kuruluşa katıldınız.",
-    "failedToJoinOrg": "Kuruluşa katılınamadı."
+    "failedToJoinOrg": "Kuruluşa katılınamadı.",
+    "enterpriseSetupTitle": "Kurumsal Kurulum",
+    "back": "Geri",
+    "continue": "Devam Et",
+    "pricePerMonth": "£{{price}}/ay",
+    "seatsWord": "koltuk",
+    "customPricePerMonth": "£{{price}}/ay",
+    "inviteCodeLabel": "Davet Kodu",
+    "enterInviteCode": "Davet kodunu girin",
+    "seats": "{{count}} koltuk",
+    "errorTitle": "Hata"
   }
 }

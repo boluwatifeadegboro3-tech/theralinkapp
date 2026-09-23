@@ -85,7 +85,8 @@
   },
   "adminHeader": {
     "roleLabel": "관리자",
-    "dashboard": "대시보드"
+    "dashboard": "대시보드",
+    "brand": "Theralink"
   },
   "statsGrid": {
     "totalUsers": "전체 사용자",
@@ -246,7 +247,8 @@
     "moodSuppressed": "5명 미만. 숨김",
     "moodScore": "10점 중 {{avg}}점 ({{count}}명)",
     "signedUpHeading": "전체 가입자 구성",
-    "signedUpDescription": "출시 이후 Theralink에 가입한 모든 사람의 구성입니다. 제품이 누구에게 닿고 있는지 파악하는 데 유용합니다."
+    "signedUpDescription": "출시 이후 Theralink에 가입한 모든 사람의 구성입니다. 제품이 누구에게 닿고 있는지 파악하는 데 유용합니다.",
+    "countPct": "{{count}} · {{pct}}%"
   },
   "earlyAccessTab": {
     "title": "얼리 액세스 대기자 명단",
@@ -327,7 +329,8 @@
       "treatmentPhilosophy": "치료 철학",
       "culturalExpertise": "문화적 전문성",
       "publicAvailability": "공개 이용 가능 시간"
-    }
+    },
+    "emptyValue": "—"
   },
   "analyticsDashboard": {
     "retry": "재시도",
@@ -361,7 +364,8 @@
     "signInMethod": "로그인 방식",
     "topCampaigns": "상위 캠페인",
     "signUps": "가입 수",
-    "advancedToggle": "고급 (임상 및 참여 세부 정보)"
+    "advancedToggle": "고급 (임상 및 참여 세부 정보)",
+    "utmCampaign": "utm_campaign"
   },
   "userGrowthChart": {
     "chartLabelNewUsers": "신규 사용자",
@@ -459,7 +463,8 @@
       "journals": "저널",
       "streak": "연속 기록",
       "lastActive": "마지막 활동",
-      "lastSeen": "마지막 접속"
+      "lastSeen": "마지막 접속",
+      "ai": "AI"
     },
     "direct": "직접",
     "therapistLabel": "치료사",
@@ -486,7 +491,8 @@
       "revenue": "매출",
       "notifications": "알림",
       "featureUsage": "기능 사용",
-      "health": "상태"
+      "health": "상태",
+      "ai": "AI"
     },
     "charts": {
       "signupsLast30Days": "가입, 지난 30일",
@@ -530,7 +536,8 @@
       "list": "목록",
       "earlyAccess": "얼리 액세스",
       "early": "얼리",
-      "feedback": "피드백"
+      "feedback": "피드백",
+      "fb": "FB"
     },
     "toasts": {
       "errorTitle": "오류",

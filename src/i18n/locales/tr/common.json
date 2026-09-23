@@ -83,7 +83,15 @@
     "requestConfirmSoon": "Terapistiniz yakında onaylayacak.",
     "assignmentCompleted": "Ödev tamamlandı!",
     "couldNotCompleteAssignment": "Ödev tamamlanamadı.",
-    "couldNotSubmitRequest": "İstek gönderilemedi."
+    "couldNotSubmitRequest": "İstek gönderilemedi.",
+    "invitationPending": "Davet beklemede",
+    "myTherapists": "Terapistlerim",
+    "yourPendingRequests": "Bekleyen istekleriniz",
+    "awaitingTherapist": "Terapist bekleniyor",
+    "availability": "Uygunluk",
+    "request": "Talep Et",
+    "requestSession": "Seans Talep Et",
+    "genericError": "Hata"
   },
   "actions": {
     "save": "Kaydet",
@@ -299,7 +307,12 @@
     "linkEarlyAccess": "Erken erişim",
     "linkPrivacyPolicy": "Gizlilik Politikası",
     "linkTerms": "Kullanım Şartları",
-    "builtFor": "Terapistler ve danışanları için geliştirildi · Birleşik Krallık"
+    "builtFor": "Terapistler ve danışanları için geliştirildi · Birleşik Krallık",
+    "colLegal": "Yasal",
+    "linkPrivacy": "Gizlilik",
+    "linkGdpr": "GDPR Bildirimi",
+    "badgeGdpr": "GDPR",
+    "badgeUk": "UK"
   },
   "contactPage": {
     "title": "Bizimle iletişime geçin",
@@ -339,7 +352,13 @@
     "tags": {
       "tools": "Araçlar",
       "reflect": "Yansıma",
-      "insights": "İçgörüler"
+      "insights": "İçgörüler",
+      "core": "Temel",
+      "ai": "Yapay Zeka",
+      "community": "Topluluk",
+      "crisis": "Kriz",
+      "professional": "Profesyonel",
+      "programme": "Program"
     },
     "features": {
       "dailyCheckIn": {
@@ -355,7 +374,8 @@
         "description": "Kanıta dayalı topraklama, nefes ve bilişsel yeniden çerçeveleme egzersizleri. istediğiniz zaman."
       },
       "guidedTracks": {
-        "description": "Kaygı, tükenmişlik, dayanıklılık ve daha fazlası hakkında adım adım terapötik modüller."
+        "description": "Kaygı, tükenmişlik, dayanıklılık ve daha fazlası hakkında adım adım terapötik modüller.",
+        "title": "Rehberli Parkurlar"
       },
       "peerCircles": {
         "title": "Akran Çevreleri",
@@ -378,7 +398,8 @@
         "description": "Geçmiş yansımalarınızı gözden geçirin ve düşüncenizdeki tekrarlayan temaları belirleyin."
       },
       "findTherapist": {
-        "description": "Profesyonel, sürekli destek için doğrulanmış bir terapistle bağlantı kurun."
+        "description": "Profesyonel, sürekli destek için doğrulanmış bir terapistle bağlantı kurun.",
+        "title": "Terapist Bulun"
       },
       "stabilitySprint": {
         "title": "İstikrar Sprinti",
@@ -389,7 +410,8 @@
         "description": "Dünya çapında mevcut kriz kaynakları, yardım hatları ve acil durum irtibatları."
       },
       "breathingExercises": {
-        "description": "Kaygıyı azaltmak ve sinir sisteminizi düzenlemek için rehberli nefes kalıpları."
+        "description": "Kaygıyı azaltmak ve sinir sisteminizi düzenlemek için rehberli nefes kalıpları.",
+        "title": "Nefes Egzersizleri"
       },
       "moodInsights": {
         "title": "Ruh Hali İçgörüleri",
@@ -472,7 +494,18 @@
     },
     "readyToMakeDifference": "Fark yaratmaya hazır mısınız?",
     "joinNetworkDesc": "Doğrulanmış terapistler ağımıza katılın ve insanlara duygusal iyi oluş yolculuklarında yardımcı olun.",
-    "applyNow": "Şimdi Başvurun"
+    "applyNow": "Şimdi Başvurun",
+    "dashboard": "Kontrol Paneli",
+    "feedback": "Geri Bildirim",
+    "errorTitle": "Hata",
+    "requirementsTitle": "Gereksinimler",
+    "requirements": [
+      "Lisanslı ruh sağlığı uzmanı (Terapist, Danışman, Psikolog)",
+      "Tanınmış bir kurumdan geçerli belgeler",
+      "En az 2 yıllık klinik deneyim",
+      "Etik uygulama ve danışan güvenliğine bağlılık",
+      "Uzaktan seans verebilme yeteneği"
+    ]
   },
   "lensToggle": {
     "ariaLabel": "Odaklandığınız şeye göre filtrele",
@@ -488,12 +521,14 @@
       "headingLead": "Aklınızda",
       "headingEmphasis": "neler var?",
       "subtitle": "Şu anda size doğru gelen en az bir şeyi seçin. Bu, günlük odağınızı şekillendirir ve istediğiniz zaman değiştirebilirsiniz.",
-      "addButton": "Ekle"
+      "addButton": "Ekle",
+      "customPlaceholder": "Kendinizinkini ekleyin…"
     }
   },
   "notFound": {
     "message": "Hop! Sayfa bulunamadı",
-    "returnHome": "Ana Sayfaya Dön"
+    "returnHome": "Ana Sayfaya Dön",
+    "title": "404"
   },
   "notificationsPage": {
     "pageDescription": "Dikkatinizi gerektiren her şey, tek bir yerde.",
@@ -505,7 +540,11 @@
     "today": "Bugün",
     "thisWeek": "Bu hafta",
     "earlier": "Daha önce",
-    "notificationSettings": "Bildirim ayarları"
+    "notificationSettings": "Bildirim ayarları",
+    "pageTitle": "Bildirimler · Theralink",
+    "back": "Geri",
+    "heading": "Bildirimler",
+    "dismiss": "Kapat"
   },
   "oauthCallback": {
     "completing": "Bağlantı tamamlanıyor…",
@@ -524,7 +563,8 @@
     "successTitle": "Abonelikten çıktınız",
     "successBody": "Artık Theralink'ten hatırlatma e-postaları almayacaksınız. Hazır olduğunuzda her zaman geri dönebilirsiniz.",
     "errorTitle": "Geçersiz bağlantı",
-    "errorBody": "Bu abonelikten çıkış bağlantısı geçersiz veya süresi dolmuş. Yardıma ihtiyacınız olursa lütfen info@theralinkapp.me adresinden bizimle iletişime geçin."
+    "errorBody": "Bu abonelikten çıkış bağlantısı geçersiz veya süresi dolmuş. Yardıma ihtiyacınız olursa lütfen info@theralinkapp.me adresinden bizimle iletişime geçin.",
+    "goToTheralink": "Theralink'e Git"
   },
   "feelingPathways": {
     "heading": "Şöyle Hissediyorum...",
@@ -532,11 +572,13 @@
     "thenExplore": "Sonra keşfedin: {{action}}",
     "anxious": {
       "feeling": "Kaygılı veya endişeli",
-      "secondaryAction": "Kaygı Sıfırlama parkuru"
+      "secondaryAction": "Kaygı Sıfırlama parkuru",
+      "primaryAction": "5-4-3-2-1 Topraklama"
     },
     "overwhelmed": {
       "feeling": "Bunalmış veya gergin",
-      "secondaryAction": "Tükenmişlikten Toparlanma parkuru"
+      "secondaryAction": "Tükenmişlikten Toparlanma parkuru",
+      "primaryAction": "Nefes egzersizi"
     },
     "sad": {
       "feeling": "Üzgün veya düşük",
@@ -578,7 +620,9 @@
       "unauthenticated": "Lütfen tekrar giriş yapın, sonra kodu ekleyin.",
       "empty": "Önce kodu veya bağlantıyı ekleyin."
     },
-    "fallbackError": "Bu kod eşleşmedi. Kontrol edin veya terapistinizden yeniden göndermesini isteyin. Bunu daha sonra Ayarlar'dan da ekleyebilirsiniz."
+    "fallbackError": "Bu kod eşleşmedi. Kontrol edin veya terapistinizden yeniden göndermesini isteyin. Bunu daha sonra Ayarlar'dan da ekleyebilirsiniz.",
+    "defaultTherapistName": "terapistiniz",
+    "tryAgain": "Tekrar dene"
   },
   "lifeExperiencesSheet": {
     "title": "Taşıdıklarınız",
@@ -587,7 +631,10 @@
     "clearAll": "Tümünü temizle",
     "cancel": "İptal",
     "save": "Kaydet",
-    "savedDescription": "Bugünün odağı, taşıdıklarınıza uyacak şekilde yenileniyor."
+    "savedDescription": "Bugünün odağı, taşıdıklarınıza uyacak şekilde yenileniyor.",
+    "saving": "Kaydediliyor…",
+    "saveErrorTitle": "Kaydedilemedi",
+    "savedTitle": "Kaydedildi"
   },
   "addToHomeBanner": {
     "ariaLabel": "Theralink'i ana ekranınıza ekleyin",
@@ -595,19 +642,26 @@
     "iosHintBefore": "Şuna dokunun",
     "iosHintAfter": "sonra tam deneyim için \"Ana Ekrana Ekle\"yi seçin.",
     "tagline": "Daha hızlı erişim. Gerçek bir uygulama gibi hissettirir.",
-    "addToHomeScreen": "Ana Ekrana Ekle"
+    "addToHomeScreen": "Ana Ekrana Ekle",
+    "dismiss": "Kapat"
   },
   "errorUi": {
     "fallback": {
       "title": "Bir şeyler ters gitti",
-      "body": "Üzgünüz, beklenmedik bir şey oldu. Bu sayfayı tekrar deneyin veya ana sayfaya dönün."
+      "body": "Üzgünüz, beklenmedik bir şey oldu. Bu sayfayı tekrar deneyin veya ana sayfaya dönün.",
+      "goToDashboard": "Kontrol Paneline Git",
+      "goToHome": "Ana Sayfaya Git",
+      "tryAgain": "Tekrar Dene"
     },
     "pageBoundary": {
-      "body": "Bu bölüm yüklenemedi."
+      "body": "Bu bölüm yüklenemedi.",
+      "retry": "Tekrar Dene"
     },
     "offlineIndicator": {
       "offline": "Çevrimdışısınız. Bazı özellikler sınırlı olabilir.",
-      "syncNow": "Şimdi senkronize et"
+      "syncNow": "Şimdi senkronize et",
+      "pendingSync_one": "{{count}} check-in senkronize edilmeyi bekliyor",
+      "pendingSync_other": "{{count}} check-in senkronize edilmeyi bekliyor"
     }
   }
 }

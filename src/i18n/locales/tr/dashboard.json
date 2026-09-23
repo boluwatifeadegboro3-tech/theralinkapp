@@ -1414,7 +1414,10 @@
     "writeSomethingFirst": "Önce bir şeyler yaz.",
     "untitledEntry": "Başlıksız girdi",
     "putDownWellDone": "✨ Bıraktın. Aferin sana.",
-    "niceStart": "✨ Güzel bir başlangıç."
+    "niceStart": "✨ Güzel bir başlangıç.",
+    "backAriaLabel": "Geri",
+    "saving": "Kaydediliyor…",
+    "couldNotSave": "Kaydedilemedi"
   },
   "journalEntryPage": {
     "backToHistory": "Geçmiş",
@@ -1448,7 +1451,16 @@
     "savedFromTool": "Bir Theralink aracından kaydedildi",
     "momentYouChose": "Saklamayı seçtiğin bir an",
     "reflectionDefaultTitle": "Yansıma",
-    "nothingWrittenReflection": "Bu yansımada hiçbir şey yazılmamış."
+    "nothingWrittenReflection": "Bu yansımada hiçbir şey yazılmamış.",
+    "couldNotDelete": "Silinemedi",
+    "entryDeleted": "Girdi silindi",
+    "yourCheckIn": "Check-in'in",
+    "whatIHeard": "Ne duydum",
+    "mood": "Ruh hali",
+    "stress": "Stres",
+    "moodSteady": "sabit",
+    "stressNoticeable": "belirgin",
+    "notDifferentOutcome": "fark etmedi"
   },
   "reflectionsPage": {
     "writeReflection": "Yansıma yaz",
@@ -1490,7 +1502,11 @@
     "saveReflection": "Yansımayı kaydet",
     "savedDescription": "Yansıman geçmişinde.",
     "couldNotSaveDescription": "Lütfen tekrar dene.",
-    "defaultTitle": "Bir yansıma"
+    "defaultTitle": "Bir yansıma",
+    "backAriaLabel": "Geri",
+    "done": "Bitti",
+    "savedTitle": "Kaydedildi",
+    "couldNotSaveTitle": "Kaydedilemedi"
   },
   "memoryPage": {
     "heading": "<1>Hafızan</1>",
@@ -1503,7 +1519,11 @@
     "update": "Güncelle",
     "themesEmpty": "Birkaç check-in daha yapınca örüntüler burada belirmeye başlayacak.",
     "thingsWritten": "Yazdıkların",
-    "writtenEmpty": "Henüz burada bir şey yok. Yazılı yansımaların check-in yaptıkça burada toplanacak."
+    "writtenEmpty": "Henüz burada bir şey yok. Yazılı yansımaların check-in yaptıkça burada toplanacak.",
+    "backAriaLabel": "Geri",
+    "couldNotDelete": "Silinemedi",
+    "whatYoureHereFor": "Burada olma nedenin",
+    "recurringThemes": "Tekrarlayan temalar"
   },
   "insightsPage": {
     "pageTitle": "İçgörülerin | Theralink",
@@ -1526,14 +1546,17 @@
   "therapistSuggestionCard": {
     "suggestedForYou": "bunu sana önerdi",
     "open": "Aç",
-    "markDone": "Tamamlandı işaretle"
+    "markDone": "Tamamlandı işaretle",
+    "defaultTherapistName": "Terapistin"
   },
   "pendingInvitationsCard": {
     "title_one": "Bir terapist davetin var",
     "subtitle": "İncele, sonra kabul et veya reddet.",
     "defaultTherapistName": "Bir terapist",
     "invitedYouToConnect": "Seni bağlantı kurmaya davet etti",
-    "review": "İncele"
+    "review": "İncele",
+    "title_other": "{{count}} terapist daveti",
+    "expires": "{{time}} tarihinde sona eriyor"
   },
   "rateTherapistCard": {
     "saveErrorTitle": "Değerlendirmen kaydedilemedi",
@@ -1548,17 +1571,20 @@
     "commentPlaceholder": "Başkalarının bilmesini istediğin bir şey var mı? (isteğe bağlı)",
     "anonymousNote": "Adın, değerlendirmenin yanında asla gösterilmez.",
     "updateRating": "Değerlendirmeyi güncelle",
-    "submitRating": "Değerlendirmeyi gönder"
+    "submitRating": "Değerlendirmeyi gönder",
+    "saving": "Kaydediliyor…"
   },
   "therapistNudgeCard": {
     "noteFrom": "{{name}} kişisinden bir not",
-    "gotIt": "Anladım"
+    "gotIt": "Anladım",
+    "defaultTherapistName": "terapistin"
   },
   "betweenSessionGrid": {
     "eyebrow": "Günlük destek",
     "tiles": {
       "check-in": {
-        "description": "Şu anda nasıl olduğunu kaydet"
+        "description": "Şu anda nasıl olduğunu kaydet",
+        "label": "Check-in yap"
       },
       "check-in-history": {
         "label": "Check-in geçmişi",
@@ -1589,7 +1615,8 @@
         "description": "Kanıta dayalı egzersizler ve başa çıkma becerileri"
       },
       "find-therapist": {
-        "description": "Onaylı profesyonellere göz at"
+        "description": "Onaylı profesyonellere göz at",
+        "label": "Terapist Bul"
       },
       "circles": {
         "label": "Destek Çevreleri",
@@ -1609,12 +1636,14 @@
     "addPlaceholder": "Kendi sözlerinle bir şey ekle",
     "addAriaLabel": "Ekle",
     "update": "Güncelle",
-    "saveErrorFallback": "Lütfen tekrar dene."
+    "saveErrorFallback": "Lütfen tekrar dene.",
+    "saveErrorTitle": "Kaydedilemedi"
   },
   "connectionsCard": {
     "waitingOn_one": "Bir terapist bekleniyor",
     "requestsSent_one": "Henüz yanıtlanmamış 1 istek gönderdin.",
-    "requestsSent_other": "Henüz yanıtlanmamış {{count}} istek gönderdin."
+    "requestsSent_other": "Henüz yanıtlanmamış {{count}} istek gönderdin.",
+    "waitingOn_other": "Terapistler bekleniyor"
   },
   "day14RecheckModal": {
     "eyebrow": "İki hafta oldu",
@@ -1631,7 +1660,9 @@
     "intro": "Burası senin özel destek alanın. Deneyimini kişiselleştirebilmemiz için son zamanlarda seni neyin zorladığını anlayalım.",
     "continueJourney": "Yolculuğa devam et",
     "hideSteps": "Adımları gizle",
-    "showSteps": "Adımları göster"
+    "showSteps": "Adımları göster",
+    "dismiss": "Kapat",
+    "continueWithLabel": "Devam et: {{label}}"
   },
   "heroGreeting": {
     "focusSublines": {
@@ -1662,7 +1693,18 @@
     "goodEvening": "İyi akşamlar",
     "srDashboard": "İyi oluş kontrol panelin. ",
     "checkedInPrefix": "Check-in yaptın",
-    "thisWeek": "bu hafta"
+    "thisWeek": "bu hafta",
+    "timeUnit_one": "kez",
+    "timeUnit_other": "kez",
+    "dayLabels": [
+      "P",
+      "S",
+      "Ç",
+      "P",
+      "C",
+      "C",
+      "P"
+    ]
   },
   "pushPermissionPrompt": {
     "dismissAriaLabel": "Hatırlatma istemini kapat",
@@ -1678,13 +1720,17 @@
     "faces": {
       "low": "Düşük",
       "okay": "İdare eder",
-      "good": "İyi"
+      "good": "İyi",
+      "rough": "Zor",
+      "great": "Harika"
     },
     "topics": {
       "work": "İş",
       "people": "İnsanlar",
       "health": "Sağlık",
-      "nothingSpecific": "Belirli bir şey yok"
+      "nothingSpecific": "Belirli bir şey yok",
+      "sleep": "Uyku",
+      "money": "Para"
     },
     "moodPrompt": "Şu anda nasılsın?",
     "mindPrompt": "Aklında ne var?",
@@ -1702,7 +1748,22 @@
     "startFullCheckIn": "Tam check-in başlat",
     "loggedToast": "Kaydedildi. Check-in yaptığın için teşekkürler.",
     "sessionExpiredToast": "Oturumunun yenilenmesi gerekiyor. Lütfen tekrar giriş yap.",
-    "saveFailedToast": "Bu kaydedilemedi. Cevapların hâlâ burada — lütfen tekrar dene."
+    "saveFailedToast": "Bu kaydedilemedi. Cevapların hâlâ burada — lütfen tekrar dene.",
+    "sleepOptions": [
+      "Çok kötü",
+      "Kötü",
+      "İdare eder",
+      "İyi",
+      "Harika"
+    ],
+    "energyOptions": [
+      "Tükenmiş",
+      "Düşük",
+      "Sabit",
+      "Yüksek",
+      "Dolu"
+    ],
+    "saving": "Kaydediliyor…"
   },
   "savedWorkCard": {
     "title": "Kaydettiğin işler",
@@ -1710,14 +1771,16 @@
     "itemsWaiting_other": "{{count}} öğe bekliyor",
     "removeAriaLabel": "{{label}} öğesini kaydedilen işlerden kaldır",
     "removeTitle": "Kaydedilen işlerden kaldır",
-    "seeAll": "Tümünü gör"
+    "seeAll": "Tümünü gör",
+    "done": "Bitti"
   },
   "sectionHeader": {
     "showLess": "Daha az göster",
     "all": "Tümü"
   },
   "theraProactiveNudge": {
-    "dismissAriaLabel": "Şimdi değil"
+    "dismissAriaLabel": "Şimdi değil",
+    "eyebrow": "Thera'dan"
   },
   "theraPulseCard": {
     "label": "Thera Nabzı",
@@ -1758,13 +1821,16 @@
     "nothingWrittenDown": "Bunda hiçbir şey yazılmadı.",
     "moreAnswers_one": "{{count}} cevap daha",
     "moreAnswers_other": "{{count}} cevap daha",
-    "stepsGiven": "VERİLEN ADIMLAR"
+    "stepsGiven": "VERİLEN ADIMLAR",
+    "checkIn": "CHECK-IN"
   },
   "journalCard": {
     "guidedJournal": "REHBERLİ GÜNLÜK",
     "reflect": "YANSIT",
     "journal": "GÜNLÜK",
-    "untitledEntry": "Başlıksız girdi"
+    "untitledEntry": "Başlıksız girdi",
+    "wordCount_one": "{{count}} kelime",
+    "wordCount_other": "{{count}} kelime"
   },
   "entryDetailDialog": {
     "joyful": "Neşeli",
@@ -1777,7 +1843,10 @@
     "bodyZones": {
       "head": "Baş",
       "throatChest": "Boğaz / göğüs",
-      "shoulders": "Omuzlar / sırtın üst kısmı"
+      "shoulders": "Omuzlar / sırtın üst kısmı",
+      "stomach": "Mide",
+      "hands": "Eller",
+      "legs": "Bacaklar / ayaklar"
     },
     "entryDeletedDesc": "Bu girdi kaldırıldı.",
     "voiceRecordingUsed": "Sesli kayıt kullanıldı",
@@ -1791,7 +1860,23 @@
     "delete": "Sil",
     "noWrittenReflection": "Bu girdide yazılı bir yansıma yok.",
     "sharedWithTherapist": "Terapistle paylaşıldı. özel yapmak için dokun",
-    "privateShareToggle": "Özel. terapistle paylaşmak için dokun"
+    "privateShareToggle": "Özel. terapistle paylaşmak için dokun",
+    "logged": "Kaydedildi",
+    "calm": "Sakin",
+    "hopeful": "Umutlu",
+    "entryDeletedTitle": "Girdi silindi",
+    "couldNotDeleteTitle": "Silinemedi",
+    "tryAgain": "Tekrar dene.",
+    "mood": "Ruh hali",
+    "stress": "Stres",
+    "whatsGoingOn": "NELER OLUYOR",
+    "body": "Beden",
+    "input": "Girdi",
+    "time": "Zaman",
+    "themes": "Temalar",
+    "yourNote": "NOTUN",
+    "deleting": "Siliniyor…",
+    "moodOutOf10": "{{value}}/10"
   },
   "memoryJournalPrompts": {
     "theraSuggests": "Thera öneriyor",
@@ -1840,7 +1925,9 @@
     "noSteps": "Bugün için henüz adım yok.",
     "open": "Aç",
     "completed": "Tamamlandı",
-    "steadySteps": "İstikrarlı adımlar"
+    "steadySteps": "İstikrarlı adımlar",
+    "back": "Geri",
+    "done": "Bitti"
   },
   "activityPage": {
     "title": "Etkinlik ve Seri",
@@ -1849,12 +1936,24 @@
     "filters": {
       "all": "Tümü",
       "reflection": "Yansımalar",
-      "module": "Modüller"
+      "module": "Modüller",
+      "checkIn": "Check-in'ler",
+      "skill": "Beceriler",
+      "spiral": "Sarmallar",
+      "thoughtChallenge": "Sorgulamalar"
     },
     "dateRanges": {
-      "all": "Tümü"
+      "all": "Tümü",
+      "7d": "7g",
+      "30d": "30g",
+      "90d": "90g"
     },
-    "noActivities": "Bu dönem için etkinlik bulunamadı."
+    "noActivities": "Bu dönem için etkinlik bulunamadı.",
+    "back": "Geri",
+    "moodStress": "Ruh hali {{mood}}/10",
+    "stressLabel": "Stres {{stress}}/10",
+    "stabilised": "✅ Dengelendi",
+    "inProgress": "🔄 Devam ediyor"
   },
   "growthPage": {
     "title": "Nasıl olduğuna dair daha net bir bakış",
@@ -1870,14 +1969,18 @@
       "steady": "iyi gün",
       "mixed": "karışık gün",
       "hard": "daha zor gün",
-      "empty": "kaydedilen bir şey yok"
+      "empty": "kaydedilen bir şey yok",
+      "activity": "kaydedilen etkinlik"
     },
     "rhythmAriaLabel": "{{start}} tarihinden bugüne kaydedilen iyi oluş ritmin",
     "legend": {
       "goodDay": "İyi gün",
       "mixedDay": "Karışık gün",
       "hardDay": "Zor gün",
-      "worthNoticing": "Fark edilmeye değer"
+      "worthNoticing": "Fark edilmeye değer",
+      "savedNoMood": "Kaydedildi, ruh hali girilmedi",
+      "recurring": "Tekrarlayan",
+      "earlyWatching": "Erken — hâlâ izleniyor"
     },
     "savedEntries": "Bu dönemde {{count}} kayıtlı girdi",
     "savedEntry": "Bu dönemde {{count}} kayıtlı girdi",
@@ -1900,7 +2003,9 @@
       "patterns": "Tekrarlayan temalar, aynı şey birden fazla kez ortaya çıktıktan sonra görünecek.",
       "helps": "Bir eylemi tamamla ve nasıl hissettirdiğini söyle. Theralink, bir şeyi yalnızca geri bildirimin destekliyorsa yardımcı olarak adlandıracak."
     },
-    "doItNow": "Şimdi yap"
+    "doItNow": "Şimdi yap",
+    "lastPeriod": "Son {{range}}",
+    "timesCount": "{{count}} kez"
   },
   "historyPage": {
     "eyebrow": "Geçmiş",
@@ -1908,14 +2013,17 @@
     "filters": {
       "all": "Tümü",
       "journal": "Günlük",
-      "ritual": "Akşam ritüeli"
+      "ritual": "Akşam ritüeli",
+      "checkins": "Check-in'ler"
     },
     "gathering": "Check-in'lerin toplanıyor…",
     "emptyState": "Hikayen tek bir check-in ile başlar. Hazır olduğunda bir an ayır.",
     "loadingMore": "Yükleniyor…",
     "viewAllEntries": "Tüm girdileri görüntüle",
     "today": "BUGÜN",
-    "yesterday": "DÜN"
+    "yesterday": "DÜN",
+    "back": "Geri",
+    "filterAria": "Girdileri filtrele"
   },
   "insightReflectionPage": {
     "defaultTitle": "Bir yansıma",
@@ -1945,7 +2053,8 @@
       "why": "Son zamanlarda daha tutarlı bir şekilde geliyorsun. Bu tür sessiz bir istikrar not edilmeye değer.",
       "q1": "Bu hafta check-in yapmayı ne kolaylaştırdı?",
       "q2": "Düzenli yaptığında bedeninde nasıl bir his var, atladığında nasıl?",
-      "q3": "Önümüzdeki hafta devam etmeyi ne kolaylaştırır?"
+      "q3": "Önümüzdeki hafta devam etmeyi ne kolaylaştırır?",
+      "title": "Ritmin"
     },
     "journaling": {
       "title": "Sırada ne var",
@@ -1967,8 +2076,17 @@
       "thera": "Thera, kalıplarını daha iyi anlamak için bunu kullanacak.",
       "progress": "<strong>İlerlemen</strong> ve Yansımalar geçmişinde görünür.",
       "therapist": "Terapistin bunu haftalık özetinde görecek.",
-      "viewTimeline": "Zaman Çizelgesini Görüntüle"
-    }
+      "viewTimeline": "Zaman Çizelgesini Görüntüle",
+      "continueHome": "Ana sayfaya devam et"
+    },
+    "defaultQuestions": [
+      "Bunu okurken içinde ne uyanıyor?",
+      "Bu örüntüyü kendinde ilk ne zaman fark ettin?",
+      "Sırada denemek destekleyici hissettirecek ne olurdu?"
+    ],
+    "back": "Geri",
+    "saving": "Kaydediliyor",
+    "couldNotSave": "Kaydedilemedi"
   },
   "eveningRitualPage": {
     "steps": {
@@ -2002,7 +2120,9 @@
     "closeTheDay": "Günü kapat",
     "next": "İleri",
     "doneTitle": "Bu gece için bu kadarı yeterli.",
-    "doneBody": "Günü kapattın. Fırsat bulduğunda uyu."
+    "doneBody": "Günü kapattın. Fırsat bulduğunda uyu.",
+    "back": "Geri",
+    "skip": "Atla"
   },
   "focusAreasPage": {
     "title": "Odak Alanları",
@@ -2014,16 +2134,24 @@
     "notRightNow": "Şu an söylemek istemiyorum",
     "selectedCount": "{{count}} seçildi",
     "savedAutomatically": "Otomatik olarak kaydedildi",
-    "saveSuccessDesc": "Theralink, gördüklerini şekillendirmek için bunu kullanacak."
+    "saveSuccessDesc": "Theralink, gördüklerini şekillendirmek için bunu kullanacak.",
+    "back": "Geri",
+    "customPlaceholder": "Kendinkini yaz…",
+    "done": "Bitti",
+    "saving": "Kaydediliyor…",
+    "saveFailed": "Kaydedilemedi",
+    "saveSuccessTitle": "Kaydedildi"
   },
   "dashboardPage": {
     "spiraling": "Sarmal mı yaşıyorsun?",
     "dailyReflection": "Günlük yansıma",
-    "rightNow": "Şu anda"
+    "rightNow": "Şu anda",
+    "rightNowSubtitle": "Sadece dokunman yeterli."
   },
   "supportPage": {
     "meta": {
-      "description": "Şu anda bulunduğun yere uygun destek — kendi başına yapabileceklerin, profesyonel destek ve gerektiğinde acil yardım."
+      "description": "Şu anda bulunduğun yere uygun destek — kendi başına yapabileceklerin, profesyonel destek ve gerektiğinde acil yardım.",
+      "title": "Destek | Theralink"
     },
     "routes": {
       "ground": {
@@ -2050,12 +2178,14 @@
       "tracks": {
         "body": "Birkaç hafta boyunca her seferinde bir beceri inşa eden kısa dersler.",
         "reason": "İstikrarlı, uzun vadeli değişim için",
-        "reasonSteady": "Kapasiten varken bir beceri inşa etmek için iyi bir zaman"
+        "reasonSteady": "Kapasiten varken bir beceri inşa etmek için iyi bir zaman",
+        "title": "Rehberli parkurlar"
       },
       "checkin": {
         "body": "Bugünün nasıl geçtiğini kaydetmek için iki dakika, böylece desteğin buna göre ayarlanabilir.",
         "reason": "Her check-in'den öğreniyoruz",
-        "reasonSteady": "İşler iyi giderken resmi doğru tutar"
+        "reasonSteady": "İşler iyi giderken resmi doğru tutar",
+        "title": "Check-in yap"
       },
       "focus": {
         "title": "Bugünün odağı",
@@ -2094,20 +2224,25 @@
     "professional": {
       "title": "Bir profesyonelle çalışmak",
       "yourTherapist": {
-        "body": "Bir mesaj gönder, nasıl olduğunu paylaş veya sırada ne olduğuna bak."
+        "body": "Bir mesaj gönder, nasıl olduğunu paylaş veya sırada ne olduğuna bak.",
+        "title": "Terapistin",
+        "cta": "Terapistine git"
       },
       "findTherapist": {
         "body": "Theralink'teki doğrulanmış terapistlere göz at veya Birleşik Krallık profesyonel kayıtlarında ara. Terapi isteğe bağlı kalır — Theralink her iki durumda da çalışır.",
         "browseCta": "Terapistlere göz at",
-        "otherCta": "Destek bulmanın diğer yolları"
-      }
+        "otherCta": "Destek bulmanın diğer yolları",
+        "title": "Terapist bul"
+      },
+      "eyebrow": "Biriyle birlikte"
     },
     "urgentSection": {
       "eyebrow": "Acil bir durum olursa",
       "title": "Acilen yardıma ihtiyacın varsa",
       "body": "Theralink bir acil durum hizmeti değildir. Kriz içindeysen, kendine zarar vermeyi düşünüyorsan veya biri yakın bir risk altındaysa, şu anda yardım edebilecek insanlar var.",
       "cta": "Acil destek seçeneklerine bak"
-    }
+    },
+    "heading": "Destek"
   },
   "savedWork": {
     "meta": {
@@ -2120,13 +2255,17 @@
     "loading": "Yükleniyor…",
     "emptyState": "Şu anda seni bekleyen bir şey yok. Başlayıp bitirmediğin her şey burada görünecek.",
     "removeAriaLabel": "{{label}} öğesini kaydedilen işlerden kaldır",
-    "removeTitle": "Kaydedilen işlerden kaldır"
+    "removeTitle": "Kaydedilen işlerden kaldır",
+    "done": "Bitti"
   },
   "timeline": {
     "kindLabels": {
       "reflection": "Yansıma",
       "tool": "Araç",
-      "milestone": "Kilometre Taşı"
+      "milestone": "Kilometre Taşı",
+      "check_in": "Check-in",
+      "moment": "An",
+      "chat": "Thera"
     },
     "filters": {
       "all": "Tümü",
@@ -2134,11 +2273,17 @@
       "tool": "Araçlar",
       "milestone": "Kilometre Taşları",
       "positive": "İyi günler",
-      "negative": "Zor günler"
+      "negative": "Zor günler",
+      "check_in": "Check-in'ler",
+      "moment": "Anlar",
+      "chat": "Thera"
     },
     "moodWord": {
       "steady": "İstikrarlı",
-      "heavy": "Ağır"
+      "heavy": "Ağır",
+      "default": "Check-in",
+      "light": "Hafif",
+      "tender": "Hassas"
     },
     "today": "Bugün",
     "yesterday": "Dün",
@@ -2153,12 +2298,17 @@
       "body": "Zaman çizelgende henüz bir şey yok. Check-in yap, yansıt veya bir araç kullan — yaptığın her şey burada yer alacak.",
       "cta": "Bir check-in ile başla"
     },
-    "noFilterResults": "Bu filtreye henüz uyan bir şey yok."
+    "noFilterResults": "Bu filtreye henüz uyan bir şey yok.",
+    "moodMeta": "Ruh hali {{value}}/10",
+    "stressMeta": "Stres {{value}}/10",
+    "momentFallback": "An",
+    "backAriaLabel": "Geri"
   },
   "reflectPromptSuggestions": {
     "theraSuggests": "Thera öneriyor",
     "dismissAria": "Önerileri kapat",
     "themePrompt": "Son zamanlarda {{theme}} etrafında dönüp duruyorsun. altında ne var?",
-    "factPrompt": "Bugün {{subject}} ile ilgili senin için canlı olan ne?"
+    "factPrompt": "Bugün {{subject}} ile ilgili senin için canlı olan ne?",
+    "hide": "Gizle"
   }
 }

@@ -50,6 +50,7 @@
   "list": {
     "loading": "업적을 불러오는 중...",
     "noneUnlocked": "아직 잠금 해제된 업적이 없어요.",
-    "keepGoing": "계속 진행해서 첫 배지를 획득해 보세요!"
+    "keepGoing": "계속 진행해서 첫 배지를 획득해 보세요!",
+    "countLabel": "({{unlocked}}/{{total}})"
   }
 }

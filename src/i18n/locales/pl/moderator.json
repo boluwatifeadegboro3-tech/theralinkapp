@@ -61,5 +61,80 @@
     "inappropriateContent": "Niewłaściwa treść",
     "privacyViolation": "Naruszenie prywatności",
     "other": "Inne"
+  },
+  "moderatorPage": {
+    "heading": "Konsola moderatora",
+    "description": "Zarządzaj kręgami, przeglądaj zgłoszenia i dbaj o bezpieczeństwo społeczności.",
+    "flagsFull": "Zgłoszenia ryzyka",
+    "flagsShort": "Zgłoszenia",
+    "circles": "Kręgi",
+    "strikes": "Ostrzeżenia",
+    "logs": "Dzienniki",
+    "couldNotLoad": "Nie udało się wczytać: {{what}}",
+    "tryAgain": "Spróbuj ponownie.",
+    "flagResolved": "Zgłoszenie rozwiązane",
+    "flagResolvedDescription": "Zgłoszenie ryzyka zostało oznaczone jako rozwiązane.",
+    "genericError": "Błąd",
+    "failedToResolveFlag": "Nie udało się rozwiązać zgłoszenia.",
+    "strikeAdded": "Dodano ostrzeżenie",
+    "strikeCount": "Użytkownik ma teraz {{count}} ostrzeżeń.",
+    "failedToAddStrike": "Nie udało się dodać ostrzeżenia.",
+    "alreadyObserving": "Już obserwujesz",
+    "alreadyObservingDescription": "Jesteś już obserwatorem/obserwatorką tego kręgu.",
+    "joinedAsObserver": "Dołączono jako obserwator",
+    "joinedAsObserverDescription": "Masz teraz dostęp do linku spotkania tego kręgu.",
+    "failedToJoinObserver": "Nie udało się dołączyć jako obserwator/obserwatorka.",
+    "leftCircle": "Opuszczono krąg",
+    "leftCircleDescription": "Nie obserwujesz już tego kręgu.",
+    "failedToLeaveCircle": "Nie udało się opuścić kręgu.",
+    "noMeetingLink": "Brak linku do spotkania",
+    "noMeetingLinkDescription": "Link do spotkania jest niedostępny dla tego kręgu.",
+    "riskFlagsLoadLabel": "zgłoszenia ryzyka",
+    "moderationLogsLoadLabel": "dzienniki moderacji",
+    "circlesLoadLabel": "kręgi"
+  },
+  "moderatorHeader": {
+    "dashboard": "Panel",
+    "brand": "Theralink",
+    "roleFull": "Moderator",
+    "roleShort": "Mod"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Aktywne zgłoszenia ryzyka",
+    "activeCircles": "Aktywne kręgi",
+    "recentLogs": "Ostatnie dzienniki",
+    "usersWithStrikes": "Użytkownicy z ostrzeżeniami"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Brak dzienników moderacji."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Brak dostępnych kręgów."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Brak aktywnych zgłoszeń ryzyka. Świetna robota!"
+  },
+  "observableCircleCard": {
+    "observing": "Obserwujesz",
+    "joinMeeting": "Dołącz do spotkania",
+    "leaving": "Opuszczanie...",
+    "leave": "Opuść",
+    "joining": "Dołączanie...",
+    "observe": "Obserwuj",
+    "members": "{{count}}/10"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Użytkownik",
+    "strikeCount_one": "{{count}} ostrzeżenie",
+    "strikeCount_other": "{{count}} ostrzeżeń",
+    "addStrike": "Dodaj ostrzeżenie",
+    "confirmTitle": "Dodaj ostrzeżenie",
+    "confirmDescription": "Czy na pewno chcesz dodać ostrzeżenie użytkownikowi {{name}}? Obecnie ma on/ona {{count}} ostrzeżeń.",
+    "defaultUserLower": "tego użytkownika",
+    "cancel": "Anuluj",
+    "adding": "Dodawanie..."
+  },
+  "strikesTab": {
+    "noStrikes": "Brak użytkowników z ostrzeżeniami."
   }
 }

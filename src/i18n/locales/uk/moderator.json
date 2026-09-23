@@ -61,5 +61,80 @@
     "inappropriateContent": "Неприйнятний контент",
     "privacyViolation": "Порушення приватності",
     "other": "Інше"
+  },
+  "moderatorPage": {
+    "heading": "Консоль модератора",
+    "description": "Керуйте колами, переглядайте позначки та підтримуйте безпеку спільноти.",
+    "flagsFull": "Позначки ризику",
+    "flagsShort": "Позначки",
+    "circles": "Кола",
+    "strikes": "Попередження",
+    "logs": "Журнали",
+    "couldNotLoad": "Не вдалося завантажити {{what}}",
+    "tryAgain": "Будь ласка, спробуйте ще раз.",
+    "flagResolved": "Позначку вирішено",
+    "flagResolvedDescription": "Позначку ризику позначено як вирішену.",
+    "genericError": "Помилка",
+    "failedToResolveFlag": "Не вдалося вирішити позначку.",
+    "strikeAdded": "Попередження додано",
+    "strikeCount": "Користувач тепер має {{count}} попередження(нь).",
+    "failedToAddStrike": "Не вдалося додати попередження.",
+    "alreadyObserving": "Вже спостерігаєте",
+    "alreadyObservingDescription": "Ви вже є спостерігачем у цьому колі.",
+    "joinedAsObserver": "Приєдналися як спостерігач",
+    "joinedAsObserverDescription": "Тепер у вас є доступ до посилання на зустріч цього кола.",
+    "failedToJoinObserver": "Не вдалося приєднатися як спостерігач.",
+    "leftCircle": "Коло залишено",
+    "leftCircleDescription": "Ви більше не спостерігаєте за цим колом.",
+    "failedToLeaveCircle": "Не вдалося залишити коло.",
+    "noMeetingLink": "Немає посилання на зустріч",
+    "noMeetingLinkDescription": "Посилання на зустріч для цього кола недоступне.",
+    "riskFlagsLoadLabel": "позначки ризику",
+    "moderationLogsLoadLabel": "журнали модерації",
+    "circlesLoadLabel": "кола"
+  },
+  "moderatorHeader": {
+    "roleFull": "Модератор",
+    "roleShort": "Мод",
+    "dashboard": "Панель керування",
+    "brand": "Theralink"
+  },
+  "statsGrid": {
+    "activeRiskFlags": "Активні позначки ризику",
+    "activeCircles": "Активні кола",
+    "recentLogs": "Останні журнали",
+    "usersWithStrikes": "Користувачі з попередженнями"
+  },
+  "moderationLogsTab": {
+    "noLogs": "Поки що немає журналів модерації."
+  },
+  "moderatorCirclesTab": {
+    "noCircles": "Немає доступних кіл."
+  },
+  "moderatorFlagsTab": {
+    "noFlags": "Немає активних позначок ризику. Чудова робота!"
+  },
+  "observableCircleCard": {
+    "observing": "Спостереження",
+    "joinMeeting": "Приєднатися до зустрічі",
+    "leaving": "Виходимо...",
+    "leave": "Покинути",
+    "joining": "Приєднання...",
+    "observe": "Спостерігати",
+    "members": "{{count}}/10"
+  },
+  "strikeUserCard": {
+    "defaultUser": "Користувач",
+    "strikeCount_one": "{{count}} попередження",
+    "strikeCount_other": "{{count}} попереджень",
+    "addStrike": "Додати попередження",
+    "confirmTitle": "Додати попередження",
+    "confirmDescription": "Ви впевнені, що хочете додати попередження користувачу {{name}}? Наразі у нього/неї {{count}} попередження(нь).",
+    "defaultUserLower": "цей користувач",
+    "cancel": "Скасувати",
+    "adding": "Додавання..."
+  },
+  "strikesTab": {
+    "noStrikes": "Немає користувачів із попередженнями."
   }
 }

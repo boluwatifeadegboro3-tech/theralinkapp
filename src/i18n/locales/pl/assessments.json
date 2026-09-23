@@ -50,5 +50,78 @@
   "disclaimer": {
     "title": "Ważna informacja",
     "text": "Te oceny służą wyłącznie do badań przesiewowych i nie stanowią diagnozy medycznej. Skonsultuj się z pracownikiem służby zdrowia w celu prawidłowej oceny."
+  },
+  "history": {
+    "cardTitle": "Historia ocen",
+    "countLabel": "{{count}} ocen: {{name}}",
+    "noneYet": "Brak jeszcze ocen: {{name}}",
+    "takeFirst": "Wykonaj pierwszą ocenę",
+    "scoreLabel": "Wynik: {{score}}/{{max}}"
+  },
+  "questionnaire": {
+    "introWho5": "W ciągu ostatnich 2 tygodni, jak dużą część czasu...",
+    "introDass21": "W ciągu ostatniego tygodnia oceń, w jakim stopniu każde stwierdzenie Cię dotyczyło:",
+    "introCore10": "W ciągu ostatniego tygodnia, jak prawdziwe były dla Ciebie poniższe stwierdzenia?",
+    "introDefault": "W ciągu ostatnich 2 tygodni, jak często dokuczało Ci:",
+    "importantQuestion": "Ważne pytanie",
+    "selfHarmNotice": "Jeśli masz myśli o samookaleczeniu, poszukaj wsparcia. Możesz porozmawiać z konsultantem kryzysowym, dzwoniąc lub wysyłając SMS pod numer 988 (USA) lub kontaktując się z lokalnymi służbami ratunkowymi.",
+    "point_one": "{{count}} punkt",
+    "point_other": "{{count}} punktów",
+    "submitting": "Wysyłanie...",
+    "completeAssessment": "Zakończ ocenę",
+    "saveErrorTitle": "Nie udało się zapisać Twoich odpowiedzi",
+    "saveErrorDescription": "Coś poszło nie tak podczas zapisywania tej oceny. Spróbuj ponownie."
+  },
+  "trend": {
+    "trendTitle": "Trend: {{name}}",
+    "needMoreData": "Ukończ co najmniej 2 oceny, aby zobaczyć trend",
+    "notEnoughData": "Za mało danych, aby pokazać trend",
+    "scoresOverTime": "Twoje wyniki {{name}} w czasie",
+    "pointsChange": "{{arrow}} {{amount}} pkt",
+    "scoreTooltip": "Wynik: {{score}} / {{max}}",
+    "zoneMinimal": "Minimalny",
+    "zoneMild": "Łagodny",
+    "zoneModerate": "Umiarkowany",
+    "zoneModSevere": "Umiarkowanie ciężki",
+    "zoneSevere": "Ciężki",
+    "zoneLow": "Niski",
+    "zoneGood": "Dobry"
+  },
+  "assessmentsPage": {
+    "historyTitle": "Historia ocen",
+    "assessmentMetaTitle": "Ocena {{name}}",
+    "metaDescription": "Śledź swoje zdrowie psychiczne za pomocą zwalidowanych klinicznych narzędzi przesiewowych",
+    "intro": "Narzędzia przesiewowe oparte na dowodach naukowych. Wyniki są prywatne i udostępniane wyłącznie połączonemu z Tobą terapeucie.",
+    "lastScore": "Ostatni wynik:",
+    "viewAllHistory": "Zobacz całą historię",
+    "viewAllHistoryDesc": "Przejrzyj wcześniejsze oceny i śledź swoje postępy w czasie",
+    "viewHistory": "Zobacz historię",
+    "takesAbout": "Ta ocena zajmuje około {{minutes}} minut.",
+    "questionsCount": "{{count}} pytań",
+    "scoredRange": "każde punktowane 0–{{max}}, maksymalnie {{maxScore}}.",
+    "higherScoresBetter": "Wyższe wyniki oznaczają lepszy dobrostan.",
+    "threeSubscales": "Trzy podskale: depresja, lęk i stres.",
+    "core10Range": "Średni wynik ≤1,0 mieści się w zdrowym zakresie.",
+    "privacyNote": "Twoje odpowiedzi są prywatne i widoczne tylko dla Ciebie oraz terapeuty, z którym jesteś połączony/a.",
+    "previousResult": "Poprzedni wynik",
+    "cancel": "Anuluj",
+    "badges": {
+      "depression": "Depresja",
+      "anxiety": "Lęk",
+      "wellbeing": "Dobrostan",
+      "dass21": "Depresja · Lęk · Stres",
+      "core10": "Dystres psychiczny",
+      "ors": "Wynik sesji",
+      "srs": "Sojusz terapeutyczny"
+    },
+    "descriptions": {
+      "phq9": "Kwestionariusz zdrowia pacjenta-9 (PHQ-9). Złoty standard przesiewowej oceny depresji",
+      "gad7": "Zespół lęku uogólnionego-7 (GAD-7). Zwalidowana miara nasilenia lęku",
+      "who5": "Wskaźnik dobrostanu WHO. Pozytywny dobrostan psychiczny",
+      "dass21": "DASS-21. Trzy zwalidowane podskale w jednej kompleksowej ocenie",
+      "core10": "CORE-10. Miara dystresu zgodna ze standardem BACP, powszechnie stosowana w terapii w Wielkiej Brytanii",
+      "ors": "ORS. Szybka, 4-punktowa miara wyniku na początku każdej sesji",
+      "srs": "SRS. Szybka, 4-punktowa miara sojuszu terapeutycznego na koniec każdej sesji"
+    }
   }
 }

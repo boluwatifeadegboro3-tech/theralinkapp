@@ -57,7 +57,41 @@
     "dueDate": "Срок {{date}}",
     "statusCompleted": "Завершено",
     "statusInProgress": "В процессе",
-    "statusPending": "Ожидание"
+    "statusPending": "Ожидание",
+    "invitationPending": "Приглашение ожидает",
+    "invitationPendingDesc": "Ваш запрос на подключение к {{name}} ожидает подтверждения. Как только он(а) примет его, вы сможете здесь переписываться и записываться на сессии.",
+    "myTherapists": "Мои терапевты",
+    "disconnect": "Отключиться",
+    "disconnecting": "Отключение…",
+    "disconnectConfirmTitle": "Отключиться от {{name}}?",
+    "disconnectConfirmDesc": "Вы больше не будете передавать этому терапевту отметки самочувствия, задания или сообщения. Вы сможете подключиться снова позже по приглашению. Это не удаляет ваш аккаунт или данные.",
+    "keepConnection": "Сохранить подключение",
+    "couldNotDisconnect": "Не удалось отключиться",
+    "disconnected": "Отключено",
+    "disconnectedDesc": "Вы больше не подключены к этому терапевту.",
+    "yourPendingRequests": "Ваши ожидающие запросы",
+    "awaitingTherapist": "Ожидает терапевта",
+    "cancelling": "Отмена…",
+    "requestCancelled": "Запрос отменён",
+    "couldNotCancelRequest": "Не удалось отменить запрос.",
+    "availability": "Доступное время",
+    "start": "Начать",
+    "markComplete": "Отметить выполненным",
+    "useAvailabilityTab": "Используйте вкладку «Доступное время», чтобы запросить сессию.",
+    "selectSlotDesc": "Выберите доступный слот ниже, чтобы запросить сессию с {{name}}.",
+    "noAvailability": "Расписание пока не задано. Попросите терапевта обновить его.",
+    "request": "Запросить",
+    "requestSession": "Запросить сессию",
+    "proposedTime": "Предложенное время:",
+    "addNotePlaceholder": "Добавьте заметку для терапевта (необязательно)…",
+    "sendRequest": "Отправить запрос",
+    "completeAssignment": "Выполнить задание",
+    "completionNotePlaceholder": "Поделитесь размышлениями или заметками (необязательно)…",
+    "requestConfirmSoon": "Ваш терапевт скоро подтвердит.",
+    "assignmentCompleted": "Задание выполнено!",
+    "couldNotCompleteAssignment": "Не удалось отметить задание выполненным.",
+    "couldNotSubmitRequest": "Не удалось отправить запрос.",
+    "genericError": "Ошибка"
   },
   "actions": {
     "save": "Сохранить",
@@ -89,178 +123,545 @@
     "text": "Theralink не является заменой профессионального психиатрического лечения. Если вы находитесь в кризисной ситуации, немедленно обратитесь за помощью."
   },
   "questionnaire": {
-    "somethingElse": "Something else...",
-    "tellUsMore": "Tell us more...",
-    "selectAllThatApply": "Select all that apply",
-    "continueToSignUp": "Continue to Sign Up",
-    "applyAsTherapist": "Apply as a Therapist",
-    "continue": "Continue",
-    "skip": "Skip",
-    "stepOf": "{{current}} of {{total}}",
-    "professionalPath": "🌿 You're on the professional path. we'll set you up as a therapist",
-    "alreadyHaveAccount": "Already have an account? Log in",
+    "somethingElse": "Другое...",
+    "tellUsMore": "Расскажите подробнее...",
+    "selectAllThatApply": "Выберите все подходящие варианты",
+    "continueToSignUp": "Перейти к регистрации",
+    "applyAsTherapist": "Подать заявку как терапевт",
+    "continue": "Продолжить",
+    "skip": "Пропустить",
+    "stepOf": "{{current}} из {{total}}",
+    "professionalPath": "🌿 Вы выбрали профессиональный путь. мы настроим для вас профиль терапевта",
+    "alreadyHaveAccount": "Уже есть аккаунт? Войти",
     "charCount": "{{current}}/{{max}}"
   },
   "aria": {
-    "sendFeedback": "Send feedback",
-    "dismissInstallPrompt": "Dismiss install prompt",
-    "mainNavigation": "Main navigation",
-    "circleActions": "Circle actions",
-    "reportCircle": "Report an issue with this circle",
-    "theralinkHome": "Theralink home",
-    "userActions": "User actions",
-    "settings": "Settings",
-    "dashboardInsights": "Dashboard insights",
-    "dismiss": "Dismiss",
-    "dismissBanner": "Dismiss banner",
-    "notificationList": "Notification list",
-    "toggleMenu": "Toggle menu",
-    "featureInfo": "Feature information",
-    "toggleSidebar": "Toggle Sidebar",
-    "pagination": "pagination",
-    "previousPage": "Go to previous page",
-    "nextPage": "Go to next page",
-    "breadcrumb": "breadcrumb"
+    "sendFeedback": "Отправить отзыв",
+    "dismissInstallPrompt": "Закрыть предложение об установке",
+    "mainNavigation": "Основная навигация",
+    "circleActions": "Действия с кругом",
+    "reportCircle": "Сообщить о проблеме с этим кругом",
+    "theralinkHome": "На главную Theralink",
+    "userActions": "Действия пользователя",
+    "settings": "Настройки",
+    "dashboardInsights": "Аналитика панели управления",
+    "dismiss": "Закрыть",
+    "dismissBanner": "Закрыть баннер",
+    "notificationList": "Список уведомлений",
+    "toggleMenu": "Открыть или закрыть меню",
+    "featureInfo": "Информация о функции",
+    "toggleSidebar": "Открыть или закрыть боковую панель",
+    "pagination": "пагинация",
+    "previousPage": "Перейти на предыдущую страницу",
+    "nextPage": "Перейти на следующую страницу",
+    "breadcrumb": "хлебные крошки"
   },
   "seo": {
     "landing": {
-      "title": "Theralink - the operating system for modern therapy",
-      "description": "A private refuge for individuals and a high-performance client management system for therapists, unified in one powerful platform."
+      "title": "Theralink — операционная система современной терапии",
+      "description": "Личное безопасное пространство для клиентов и мощная система управления клиентами для терапевтов — в единой платформе."
     },
     "auth": {
-      "title": "Sign In or Create Account",
-      "description": "Sign in to your Theralink account or create a new one to start your journey toward emotional regulation and mental clarity."
+      "title": "Вход или регистрация",
+      "description": "Войдите в свой аккаунт Theralink или создайте новый, чтобы начать путь к эмоциональному равновесию и ясности ума."
     },
     "dashboard": {
-      "title": "Your Dashboard",
-      "description": "Track your progress, access guided tracks, and manage your emotional wellness journey with personalized recommendations."
+      "title": "Ваша панель управления",
+      "description": "Отслеживайте прогресс, проходите обучающие треки и управляйте своим путём к эмоциональному благополучию с персональными рекомендациями."
     },
     "checkIn": {
-      "title": "Daily Check-In",
-      "description": "Take 60 seconds to reflect on how you are feeling. Track your mood, stress levels, and build self-awareness over time."
+      "title": "Ежедневный чек-ин",
+      "description": "Уделите 60 секунд, чтобы осознать, что вы чувствуете. Отслеживайте настроение, уровень стресса и развивайте осознанность со временем."
     },
     "tracks": {
-      "title": "Guided Tracks",
-      "description": "Explore 12 structured self-help tracks covering anxiety, depression, burnout, relationships, and emotional regulation."
+      "title": "Обучающие треки",
+      "description": "Изучите 12 структурированных треков самопомощи по тревожности, депрессии, выгоранию, отношениям и эмоциональной регуляции."
     },
     "circles": {
-      "title": "Peer Support Circles",
-      "description": "Join moderated peer support groups to connect with others on similar journeys. Safe, structured, and supportive."
+      "title": "Круги поддержки",
+      "description": "Присоединяйтесь к модерируемым группам поддержки и общайтесь с теми, кто проходит похожий путь. Безопасно, структурированно и с поддержкой."
     },
     "skillLibrary": {
-      "title": "Skill Library",
-      "description": "Browse and practice coping skills for breathing, grounding, emotional regulation, and cognitive reframing."
+      "title": "Библиотека навыков",
+      "description": "Изучайте и практикуйте навыки совладания: дыхание, заземление, эмоциональную регуляцию и когнитивное переосмысление."
     },
     "getHelp": {
-      "title": "Get Help Now",
-      "description": "Access crisis resources, emergency contacts, and immediate grounding techniques when you need support right away."
+      "title": "Получить помощь сейчас",
+      "description": "Доступ к кризисным ресурсам, экстренным контактам и техникам заземления, когда поддержка нужна прямо сейчас."
     },
     "emergencyCalm": {
-      "title": "Emergency Calm",
-      "description": "Guided breathing, grounding, and body scan exercises to help you regulate during moments of distress."
+      "title": "Экстренное успокоение",
+      "description": "Управляемые упражнения на дыхание, заземление и сканирование тела, которые помогут вам справиться с сильным стрессом."
     },
     "supportChat": {
-      "title": "AI Support Chat",
-      "description": "Talk through what is on your mind with our supportive AI companion. Get personalized guidance and coping strategies."
+      "title": "ИИ-чат поддержки",
+      "description": "Обсудите то, что вас беспокоит, с нашим поддерживающим ИИ-собеседником. Получите персональные рекомендации и стратегии совладания."
     },
     "profile": {
-      "title": "Your Profile & Settings",
-      "description": "Manage your account settings, preferences, goals, and privacy options."
+      "title": "Профиль и настройки",
+      "description": "Управляйте настройками аккаунта, предпочтениями, целями и параметрами конфиденциальности."
     },
     "questionnaire": {
-      "title": "Getting to Know You",
-      "description": "Answer a few questions to help us personalize your Theralink experience."
+      "title": "Давайте познакомимся",
+      "description": "Ответьте на несколько вопросов, чтобы мы могли персонализировать ваш опыт использования Theralink."
     },
     "onboarding": {
-      "title": "Welcome to Theralink",
-      "description": "Complete your setup to start your personalized emotional wellness journey."
+      "title": "Добро пожаловать в Theralink",
+      "description": "Завершите настройку, чтобы начать свой персональный путь к эмоциональному благополучию."
     },
     "journal": {
-      "title": "Your Journal",
-      "description": "Reflect on your journey with personal notes, mood tracking history, and insights over time."
+      "title": "Ваш дневник",
+      "description": "Осмысляйте свой путь с помощью личных заметок, истории настроения и инсайтов."
     },
     "reflections": {
-      "title": "My Reflections",
-      "description": "View and write personal reflections from your daily check-ins. A space for self-awareness and growth."
+      "title": "Мои размышления",
+      "description": "Просматривайте и записывайте личные размышления по итогам ежедневных чек-инов. Пространство для осознанности и роста."
     },
     "activity": {
-      "title": "Activity & Streak",
-      "description": "View your complete activity history and track your daily streak across check-ins, skills, reflections, and more."
+      "title": "Активность и серия",
+      "description": "Просматривайте полную историю активности и отслеживайте серию дней подряд по чек-инам, навыкам, размышлениям и другому."
     },
     "notFound": {
-      "title": "Page Not Found",
-      "description": "The page you are looking for does not exist. Return to the homepage to continue."
+      "title": "Страница не найдена",
+      "description": "Страница, которую вы ищете, не существует. Вернитесь на главную, чтобы продолжить."
     },
     "dpa": {
-      "title": "Data Processing Agreement",
-      "description": "How Theralink processes personal data on behalf of therapists, in compliance with UK GDPR and the Data Protection Act 2018."
+      "title": "Соглашение об обработке данных",
+      "description": "Как Theralink обрабатывает персональные данные от имени терапевтов в соответствии с UK GDPR и Законом о защите данных 2018 года."
     },
     "safeguarding": {
-      "title": "Safeguarding Policy",
-      "description": "Theralink approach to safeguarding users at risk of harm, including crisis detection, escalation procedures, and duty of care."
+      "title": "Политика защиты пользователей",
+      "description": "Подход Theralink к защите пользователей, находящихся в группе риска, включая выявление кризисных ситуаций, процедуры эскалации и обязанность заботы."
     },
     "therapistAgreement": {
-      "title": "Therapist Agreement",
-      "description": "Terms governing the professional relationship between therapists and the Theralink platform."
+      "title": "Соглашение с терапевтом",
+      "description": "Условия, регулирующие профессиональные отношения между терапевтами и платформой Theralink."
     },
     "acceptableUse": {
-      "title": "Acceptable Use Policy",
-      "description": "Platform rules and expectations for all Theralink users, including prohibited conduct and enforcement."
+      "title": "Политика допустимого использования",
+      "description": "Правила платформы и ожидания для всех пользователей Theralink, включая запрещённые действия и меры реагирования."
     },
     "progress": {
-      "title": "Progress & Insights",
-      "description": "View mood trends, check-in consistency, and personalised insights from your daily reflections. your private wellness progress over time."
+      "title": "Прогресс и инсайты",
+      "description": "Отслеживайте динамику настроения, регулярность чек-инов и персональные инсайты на основе ваших ежедневных размышлений — ваш личный прогресс благополучия во времени."
     }
   },
   "questionnaireQuestions": {
     "intent": {
-      "question": "What best describes you?",
-      "therapist": "I'm a therapist or clinician",
-      "counsellor": "I'm a counsellor or psychologist",
-      "coach": "I'm a coach or wellness professional",
-      "client": "I'm a client seeking support",
-      "organisation": "I represent a clinic or organisation",
-      "exploring": "Just exploring Theralink"
+      "question": "Что лучше всего вас описывает?",
+      "therapist": "Я терапевт или клиницист",
+      "counsellor": "Я консультант или психолог",
+      "coach": "Я коуч или специалист по благополучию",
+      "client": "Я клиент, ищущий поддержку",
+      "organisation": "Я представляю клинику или организацию",
+      "exploring": "Просто знакомлюсь с Theralink"
     },
     "clientGoals": {
-      "question": "What brings you to Theralink?",
-      "anxiety": "Anxiety & worry",
-      "stress": "Stress & burnout",
-      "depression": "Low mood or depression",
-      "relationships": "Relationship challenges",
-      "self_worth": "Self-worth & confidence",
-      "trauma": "Trauma & past events",
-      "life_change": "Life transitions & change",
-      "general": "General mental wellness"
+      "question": "Что привело вас в Theralink?",
+      "anxiety": "Тревога и беспокойство",
+      "stress": "Стресс и выгорание",
+      "depression": "Сниженное настроение или депрессия",
+      "relationships": "Трудности в отношениях",
+      "self_worth": "Самооценка и уверенность в себе",
+      "trauma": "Травма и прошлые события",
+      "life_change": "Жизненные перемены и изменения",
+      "general": "Общее психическое благополучие"
     },
     "clientPreference": {
-      "question": "What kind of support are you looking for?",
-      "therapist": "Working with a therapist or counsellor",
-      "self_guided": "Self-guided tools & exercises",
-      "peer_support": "Peer support & group circles",
-      "ai_companion": "AI-powered check-ins & chat support",
-      "not_sure": "Not sure yet. I'm exploring"
+      "question": "Какую поддержку вы ищете?",
+      "therapist": "Работа с терапевтом или консультантом",
+      "self_guided": "Самостоятельные инструменты и упражнения",
+      "peer_support": "Поддержка сверстников и групповые круги",
+      "ai_companion": "Чек-ины и чат-поддержка на основе ИИ",
+      "not_sure": "Пока не уверен(а). Я изучаю варианты"
     },
     "therapistGoals": {
-      "question": "What are you hoping Theralink helps with?",
-      "client_engagement": "Improving client engagement & outcomes",
-      "session_prep": "Faster session preparation & notes",
-      "emotional_support": "Providing emotional regulation tools for clients",
-      "between_sessions": "Supporting clients between sessions",
-      "group_work": "Running group therapy or circles",
-      "marketplace": "Reaching new clients through the marketplace"
+      "question": "В чём вы надеетесь, что Theralink вам поможет?",
+      "client_engagement": "Повышение вовлечённости клиентов и результатов работы",
+      "session_prep": "Более быстрая подготовка к сессиям и заметки",
+      "emotional_support": "Предоставление клиентам инструментов эмоциональной регуляции",
+      "between_sessions": "Поддержка клиентов между сессиями",
+      "group_work": "Проведение групповой терапии или кругов",
+      "marketplace": "Привлечение новых клиентов через маркетплейс"
     },
     "therapistPreference": {
-      "question": "How do you primarily work?",
-      "solo": "Solo private practice",
-      "clinic": "Clinic or group practice",
-      "organisation": "Organisation or employee wellness",
-      "remote": "Fully remote / telehealth"
+      "question": "Как вы преимущественно работаете?",
+      "solo": "Частная практика в одиночку",
+      "clinic": "Клиника или групповая практика",
+      "organisation": "Организация или программа благополучия сотрудников",
+      "remote": "Полностью удалённо / телездравоохранение"
     },
     "context": {
-      "question": "Anything you'd like us to know before you start?",
-      "placeholder": "Optional. share anything that would help us personalise your experience.",
-      "therapistPlaceholder": "Optional. tell us about your practice, client base, or goals."
+      "question": "Хотите рассказать нам что-то ещё перед началом?",
+      "placeholder": "Необязательно. поделитесь тем, что поможет нам персонализировать ваш опыт.",
+      "therapistPlaceholder": "Необязательно. расскажите о своей практике, клиентской базе или целях."
+    }
+  },
+  "footer": {
+    "brandTagline": "Поддержка между сессиями",
+    "colClients": "Клиентам",
+    "colTherapists": "Терапевтам",
+    "colLegal": "Правовая информация",
+    "linkHowItWorks": "Как это работает",
+    "linkPrivacy": "Конфиденциальность",
+    "linkGetStarted": "Начать",
+    "linkTherapistPage": "Страница для терапевтов",
+    "linkEarlyAccess": "Ранний доступ",
+    "linkPrivacyPolicy": "Политика конфиденциальности",
+    "linkTerms": "Условия использования",
+    "linkGdpr": "Заявление о GDPR",
+    "builtFor": "Создано для терапевтов и их клиентов · Великобритания",
+    "badgeGdpr": "GDPR",
+    "badgeUk": "UK"
+  },
+  "contactPage": {
+    "title": "Связаться с нами",
+    "subtitle": "Есть вопрос или хотите узнать больше? Свяжитесь с нашей командой.",
+    "sendEmail": "Отправить нам письмо",
+    "backToHome": "Назад на главную"
+  },
+  "unsubscribePage": {
+    "title": "Отписка от писем Theralink",
+    "subtitle": "Управляйте своими настройками email",
+    "noToken": "Токен отписки не предоставлен.",
+    "invalidToken": "Недействительный токен.",
+    "invalidOrExpired": "Недействительная или истёкшая ссылка.",
+    "couldNotValidate": "Не удалось проверить ссылку.",
+    "somethingWentWrong": "Что-то пошло не так.",
+    "validatingLink": "Проверка ссылки…",
+    "confirmPrompt": "Нажмите ниже, чтобы подтвердить, что вы больше не хотите получать эти письма.",
+    "confirmButton": "Подтвердить отписку",
+    "processing": "Обработка…",
+    "successMessage": "Вы отписаны. Мы больше не будем присылать вам письма.",
+    "alreadyMessage": "Вы уже отписаны."
+  },
+  "appGuidePage": {
+    "title": "Исследуйте Theralink",
+    "subtitle": "Всё, что доступно для вашей поддержки",
+    "everythingAvailable": "Всё, что вам доступно",
+    "notSureWhereToStart": "Не знаете, с чего начать?",
+    "goByHowYouFeel": "Ориентируйтесь на то, как вы себя чувствуете прямо сейчас.",
+    "tailoredForGoals": "Подобрано под ваши цели",
+    "tipsTitle": "Советы для вашего пути",
+    "tips": {
+      "consistency": "<strong>Постоянство важнее интенсивности</strong>. 2-минутная ежедневная отметка самочувствия ценнее часа раз в месяц.",
+      "startSmall": "<strong>Начните с малого</strong>. Выберите один трек или один навык и как следует его попробуйте, прежде чем переходить к другим.",
+      "beHonest": "<strong>Будьте честны</strong>. Ваши отметки самочувствия приватны. Чем более достоверны ваши данные, тем полезнее будут выводы.",
+      "askForHelp": "<strong>Просите о помощи</strong>. Используйте инструменты экстренного успокоения, когда бы они ни понадобились. Не существует порога «достаточно плохо»."
+    },
+    "tags": {
+      "core": "Основное",
+      "ai": "ИИ",
+      "tools": "Инструменты",
+      "community": "Сообщество",
+      "crisis": "Кризис",
+      "reflect": "Размышления",
+      "insights": "Инсайты",
+      "professional": "Профессиональное",
+      "programme": "Программа"
+    },
+    "features": {
+      "dailyCheckIn": {
+        "title": "Ежедневная отметка",
+        "description": "Записывайте своё настроение и уровень стресса меньше чем за минуту. Отслеживайте эмоциональные закономерности с течением времени."
+      },
+      "talkToThera": {
+        "title": "Поговорить с Thera",
+        "description": "Ваш ИИ-компаньон доступен круглосуточно для эмоциональной поддержки, размышлений и направления."
+      },
+      "skillLibrary": {
+        "title": "Библиотека навыков",
+        "description": "Упражнения на заземление, дыхание и когнитивное переосмысление, основанные на доказательствах. В любое время."
+      },
+      "guidedTracks": {
+        "title": "Управляемые треки",
+        "description": "Пошаговые терапевтические модули по тревожности, выгоранию, устойчивости и другим темам."
+      },
+      "peerCircles": {
+        "title": "Круги поддержки",
+        "description": "Присоединяйтесь к небольшим модерируемым группам поддержки с людьми, идущими похожим путём."
+      },
+      "emergencyCalm": {
+        "title": "Экстренное успокоение",
+        "description": "Мгновенные инструменты заземления и кризисные ресурсы для подавляющих моментов."
+      },
+      "journal": {
+        "title": "Дневник",
+        "description": "Пишите свободно и приватно. Направляющие подсказки помогут осмыслить и разобраться."
+      },
+      "myProgress": {
+        "title": "Мой прогресс",
+        "description": "Визуализируйте свой эмоциональный путь: серии дней, динамику настроения и вехи."
+      },
+      "reflections": {
+        "title": "Размышления",
+        "description": "Просматривайте прошлые размышления и находите повторяющиеся темы в своём мышлении."
+      },
+      "findTherapist": {
+        "title": "Найти терапевта",
+        "description": "Найдите проверенного терапевта для профессиональной постоянной поддержки."
+      },
+      "stabilitySprint": {
+        "title": "Спринт стабильности",
+        "description": "Сфокусированная 7-дневная программа для восстановления стабильности и полезных ежедневных привычек."
+      },
+      "getHelp": {
+        "title": "Получить помощь",
+        "description": "Кризисные ресурсы, горячие линии и экстренные контакты, доступные по всему миру."
+      },
+      "breathingExercises": {
+        "title": "Дыхательные упражнения",
+        "description": "Направляемые дыхательные техники для снижения тревожности и регуляции нервной системы."
+      },
+      "moodInsights": {
+        "title": "Инсайты о настроении",
+        "description": "Аналитика на основе ИИ, основанная на закономерностях ваших отметок и эмоциональных данных."
+      }
+    },
+    "goals": {
+      "manageAnxiety": "Прорабатывайте триггеры тревожности, развивайте навыки заземления и постепенно расширяйте зону комфорта.",
+      "reduceStress": "Учитесь распознавать сигналы стресса на ранней стадии и развивайте устойчивые практики восстановления.",
+      "improveMood": "Отслеживайте эмоциональные закономерности, формируйте позитивные привычки и находите ежедневные моменты благополучия.",
+      "buildResilience": "Укрепляйте свою способность восстанавливаться после неудач с помощью техник, основанных на доказательствах.",
+      "betterSleep": "Развивайте успокаивающие ритуалы и работайте с мыслями, которые не дают заснуть.",
+      "handleBurnout": "Распознавайте признаки выгорания, берегите свою энергию и восстанавливайте осмысленную вовлечённость.",
+      "processEmotions": "Учитесь находиться рядом с трудными чувствами, называть их и проживать их с большей лёгкостью.",
+      "connectWithOthers": "Найдите принадлежность в безопасном сообществе, где уязвимость — это сила."
+    }
+  },
+  "becomeTherapistPage": {
+    "signIn": "Войти",
+    "dashboard": "Панель управления",
+    "heroBadge": "Присоединяйтесь к нашей сети проверенных терапевтов",
+    "heroTitle": "Помогайте людям исцеляться. На ваших условиях.",
+    "heroSubtitle": "Присоединяйтесь к профессиональной сети Theralink и поддерживайте клиентов между сессиями с помощью инструментов, основанных на доказательствах, подготовки к сессиям на базе ИИ и эмоциональной аналитики в реальном времени.",
+    "joinedByTherapists": "К нам присоединились терапевты из более чем 30 стран",
+    "applicationUnderReview": "Заявка на рассмотрении",
+    "reviewingCredentials": "Мы рассматриваем ваши документы. Обычно мы отвечаем в течение нескольких минут, максимум в течение 24 часов по email.",
+    "keepEyeOnInbox": "Следите за своей почтой. Мы уведомим вас, как только решение будет принято.",
+    "continueAsUser": "Продолжить пользоваться Theralink как пользователь",
+    "applicationApproved": "Заявка одобрена",
+    "welcomeToNetwork": "Добро пожаловать в сеть! 🎉",
+    "consoleReady": "Ваша консоль терапевта готова. Начните приглашать клиентов, готовить сессии и отслеживать прогресс.",
+    "openConsole": "Открыть консоль терапевта",
+    "applicationNotApproved": "Заявка не одобрена",
+    "thankYouForApplying": "Спасибо, что подали заявку в Theralink.",
+    "notApprovedExplanation": "После рассмотрения вашей заявки мы не можем одобрить её на данный момент. Это может быть связано с недостающей информацией, требованиями по верификации или нашими текущими критериями отбора.",
+    "feedback": "Обратная связь",
+    "updateAndReapply": "Обновить заявку и подать снова",
+    "reapplyFromStart": "Подать заявку заново с начала",
+    "reapplyDesc": "Ваша новая заявка начнётся с чистого листа.",
+    "errorTitle": "Ошибка",
+    "couldNotStartNewApplication": "Не удалось начать новую заявку.",
+    "believeErrorContact": "Если вы считаете, что это решение было ошибочным, <link>свяжитесь с командой Theralink</link>.",
+    "contactTheralinkTeam": "связаться с командой Theralink",
+    "startApplication": "Начать заявку",
+    "freeToApply": "Подача заявки бесплатна · Никаких обязательств",
+    "whyJoinTitle": "Почему стоит присоединиться к Theralink?",
+    "benefits": {
+      "reachClients": {
+        "title": "Больше клиентов",
+        "description": "Общайтесь с людьми, которые активно ищут поддержку в вопросах психического здоровья."
+      },
+      "flexiblePractice": {
+        "title": "Гибкая практика",
+        "description": "Работайте по своему собственному графику с возможностью удалённых сессий."
+      },
+      "competitiveRates": {
+        "title": "Конкурентные ставки",
+        "description": "Устанавливайте собственные ставки и сохраняйте весь свой доход."
+      },
+      "verifiedPlatform": {
+        "title": "Проверенная платформа",
+        "description": "Присоединяйтесь к сообществу доверия с полной верификацией документов."
+      }
+    },
+    "howItWorksTitle": "Как это работает",
+    "steps": {
+      "apply": {
+        "title": "Подать заявку",
+        "description": "Отправьте свои документы и профессиональный опыт"
+      },
+      "review": {
+        "title": "Рассмотрение",
+        "description": "Наша команда рассматривает вашу заявку (обычно в течение нескольких минут, максимум 24 часа)"
+      },
+      "verify": {
+        "title": "Верификация",
+        "description": "Пройдите короткий звонок для верификации документов"
+      },
+      "start": {
+        "title": "Старт",
+        "description": "Получите доступ к консоли и начните общаться с клиентами"
+      }
+    },
+    "requirementsTitle": "Требования",
+    "readyToMakeDifference": "Готовы изменить чью-то жизнь к лучшему?",
+    "joinNetworkDesc": "Присоединяйтесь к нашей сети проверенных терапевтов и помогайте людям на их пути к эмоциональному благополучию.",
+    "applyNow": "Подать заявку",
+    "requirements": [
+      "Лицензированный специалист в области психического здоровья (терапевт, консультант, психолог)",
+      "Действующая квалификация от признанного учебного заведения",
+      "Минимум 2 года клинического опыта",
+      "Приверженность этичной практике и безопасности клиентов",
+      "Возможность проводить сессии удалённо"
+    ]
+  },
+  "lensToggle": {
+    "ariaLabel": "Фильтр по тому, на чём вы сосредоточены",
+    "focused": "В фокусе",
+    "all": "Все"
+  },
+  "privacyNote": {
+    "short": "Приватно только для вас.",
+    "full": "Theralink приватен только для вас."
+  },
+  "onboarding": {
+    "lifeExperience": {
+      "headingLead": "Что",
+      "headingEmphasis": "занимает ваши мысли?",
+      "subtitle": "Выберите хотя бы одно, что кажется вам верным прямо сейчас. Это определяет ваш ежедневный фокус, и вы можете изменить это в любое время.",
+      "customPlaceholder": "Добавьте своё…",
+      "addButton": "Добавить"
+    }
+  },
+  "notFound": {
+    "message": "Упс! Страница не найдена",
+    "returnHome": "Вернуться на главную",
+    "title": "404"
+  },
+  "notificationsPage": {
+    "pageTitle": "Уведомления · Theralink",
+    "pageDescription": "Всё, что требует вашего внимания, в одном месте.",
+    "back": "Назад",
+    "markAllRead": "Отметить всё как прочитанное",
+    "heading": "Уведомления",
+    "subheading": "Только реальные события. Мы никогда не пишем вам о своём отсутствии.",
+    "catchingUp": "Собираем для вас последние новости…",
+    "allCaughtUp": "Вы в курсе всего.",
+    "willLetYouKnow": "Мы сразу сообщим вам, если что-то потребует внимания.",
+    "today": "Сегодня",
+    "thisWeek": "На этой неделе",
+    "earlier": "Ранее",
+    "dismiss": "Скрыть",
+    "notificationSettings": "Настройки уведомлений"
+  },
+  "oauthCallback": {
+    "completing": "Завершаем подключение…",
+    "unknownProvider": "Неизвестный провайдер интеграции.",
+    "providerError": "Ошибка провайдера: {{error}}",
+    "missingCode": "Код авторизации или параметр state отсутствует. Пожалуйста, попробуйте снова.",
+    "connectFailed": "Не удалось подключить интеграцию. Пожалуйста, попробуйте снова или напишите на info@theralinkapp.me.",
+    "connected": "Подключено",
+    "connectedDescription": "Подключение выполнено успешно.",
+    "connecting": "Подключение…",
+    "connectionFailed": "Не удалось подключить"
+  },
+  "unsubscribe": {
+    "processingTitle": "Обработка...",
+    "processingBody": "Один момент.",
+    "successTitle": "Вы отписаны",
+    "successBody": "Вы больше не будете получать напоминания по email от Theralink. Вы всегда можете вернуться, когда будете готовы.",
+    "goToTheralink": "Перейти в Theralink",
+    "errorTitle": "Недействительная ссылка",
+    "errorBody": "Эта ссылка отписки недействительна или истекла. Пожалуйста, свяжитесь с нами по адресу info@theralinkapp.me, если вам нужна помощь."
+  },
+  "feelingPathways": {
+    "heading": "Я чувствую...",
+    "subheading": "Не знаете, с чего начать? Выберите, что соответствует тому, как вы чувствуете себя прямо сейчас.",
+    "thenExplore": "Затем попробуйте: {{action}}",
+    "anxious": {
+      "feeling": "Тревога или беспокойство",
+      "primaryAction": "Заземление «5-4-3-2-1»",
+      "secondaryAction": "Трек «Сброс тревожности»"
+    },
+    "overwhelmed": {
+      "feeling": "Перегруженность или стресс",
+      "primaryAction": "Дыхательное упражнение",
+      "secondaryAction": "Трек «Восстановление после выгорания»"
+    },
+    "sad": {
+      "feeling": "Грусть или подавленность",
+      "primaryAction": "Поговорить с Thera",
+      "secondaryAction": "Трек «Настроение и депрессия»"
+    },
+    "lonely": {
+      "feeling": "Одиночество или отчуждённость",
+      "primaryAction": "Присоединиться к кругу поддержки",
+      "secondaryAction": "Трек «Связь с людьми»"
+    },
+    "stuck": {
+      "feeling": "Застревание или чрезмерные размышления",
+      "primaryAction": "Сброс мыслей",
+      "secondaryAction": "Когнитивные навыки"
+    },
+    "crisis": {
+      "feeling": "В кризисе",
+      "primaryAction": "Инструменты экстренного успокоения",
+      "secondaryAction": "Ресурсы раздела «Получить помощь»"
+    }
+  },
+  "inviteCodeRedeemer": {
+    "label": "Ссылка-приглашение или код",
+    "helper": "Ваш терапевт может поделиться ссылкой-приглашением или коротким кодом из своего аккаунта Theralink.",
+    "skipForNow": "Пропустить пока",
+    "placeholder": "Вставьте ссылку или 8-значный код",
+    "connect": "Подключиться",
+    "connected": "Подключено",
+    "connectedTo": "Теперь вы подключены к {{name}}.",
+    "defaultTherapistName": "ваш терапевт",
+    "tryAgain": "Попробовать снова",
+    "reasons": {
+      "expired": "Срок действия этого приглашения истёк. Попросите терапевта отправить новое.",
+      "email_mismatch": "Это приглашение было отправлено на другой email. Попросите терапевта отправить его повторно на этот адрес.",
+      "accepted": "Это приглашение уже использовано. Если вы ещё не подключены, попросите новое.",
+      "declined": "Это приглашение было отклонено. Попросите терапевта отправить новое.",
+      "cancelled": "Это приглашение было отозвано. Попросите терапевта отправить новое.",
+      "revoked": "Это приглашение было отозвано. Попросите терапевта отправить новое.",
+      "inviter_not_verified_therapist": "Этот терапевт всё ещё проходит проверку. Вы сможете подключиться, как только его(её) аккаунт будет одобрен.",
+      "unauthenticated": "Пожалуйста, войдите снова, затем добавьте код.",
+      "empty": "Сначала добавьте код или ссылку."
+    },
+    "fallbackError": "Этот код не подошёл. Проверьте его или попросите терапевта отправить его снова. Вы также можете добавить его позже в Настройках."
+  },
+  "lifeExperiencesSheet": {
+    "title": "Что вы сейчас переживаете",
+    "pickAnything": "Выберите всё, что кажется вам верным. Вы можете изменить это в любое время.",
+    "selectedCount": "Выбрано: {{count}}",
+    "clearAll": "Очистить всё",
+    "cancel": "Отмена",
+    "saving": "Сохранение…",
+    "save": "Сохранить",
+    "saveErrorTitle": "Не удалось сохранить",
+    "savedTitle": "Сохранено",
+    "savedDescription": "Обновляем ваш сегодняшний фокус в соответствии с тем, что вы переживаете."
+  },
+  "addToHomeBanner": {
+    "ariaLabel": "Добавить Theralink на главный экран",
+    "title": "Добавьте Theralink на главный экран",
+    "iosHintBefore": "Нажмите",
+    "iosHintAfter": "затем «Добавить на экран Домой» для максимального удобства.",
+    "tagline": "Быстрый доступ. Ощущается как настоящее приложение.",
+    "addToHomeScreen": "Добавить на главный экран",
+    "dismiss": "Скрыть"
+  },
+  "errorUi": {
+    "fallback": {
+      "goToDashboard": "Перейти в панель управления",
+      "goToHome": "Перейти на главную",
+      "title": "Что-то пошло не так",
+      "body": "Извините, произошло что-то непредвиденное. Попробуйте открыть страницу снова или вернитесь на главную.",
+      "tryAgain": "Попробовать снова"
+    },
+    "pageBoundary": {
+      "body": "Этот раздел не удалось загрузить.",
+      "retry": "Повторить"
+    },
+    "offlineIndicator": {
+      "offline": "Вы не в сети. Некоторые функции могут быть ограничены.",
+      "pendingSync_one": "{{count}} отметка ожидает синхронизации",
+      "pendingSync_other": "{{count}} отметок ожидает синхронизации",
+      "syncNow": "Синхронизировать сейчас"
     }
   }
 }

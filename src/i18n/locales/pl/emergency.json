@@ -102,5 +102,123 @@
   "tagExit.describeTrigger": "Lub opisz, co to wywołało...",
   "tagExit.continue": "Kontynuuj",
   "spiralChat.okayForNow": "Na razie jest ze mną OK",
-  "spiralChat.shareMind": "Podziel się tym, co masz na myśli..."
+  "spiralChat.shareMind": "Podziel się tym, co masz na myśli...",
+  "crisisEscalation": {
+    "notAlone": "Nie jesteś sam/a",
+    "message": "To, co czujesz, ma znaczenie. Porozmawiaj teraz z kimś, kto może Ci pomóc.",
+    "viewAllResources": "Zobacz wszystkie zasoby kryzysowe",
+    "continueWithTools": "Kontynuuj z narzędziami wsparcia",
+    "resources": {
+      "samaritans": {
+        "description": "Bezpłatnie, 24/7, poufnie",
+        "name": "Samaritans",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "description": "Wsparcie SMS, 24/7",
+        "display": "Wyślij SHOUT na 85258",
+        "name": "Crisis Text Line"
+      },
+      "emergencyServices": {
+        "name": "Służby ratunkowe",
+        "description": "Bezpośrednie zagrożenie",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "Analizowanie Twojej sytuacji...",
+    "hereIsWhatISee": "Oto, co widzę",
+    "talkToThera": "Porozmawiaj o tym z Therą",
+    "continue": "Kontynuuj",
+    "fallbackAnalysis": "Widzę, że przechodzisz przez coś trudnego. Oto, co może teraz pomóc:\n\n1. **Uziemij się**. Postaw obie stopy płasko na podłodze, weź trzy powolne oddechy\n2. **Nazwij, co czujesz**. Powiedz to na głos: \"Czuję...\"\n3. **Jedno małe działanie**. Napij się wody, wyjdź na zewnątrz lub napisz do kogoś, komu ufasz\n\nNie musisz teraz wszystkiego rozwiązywać."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Sprawdzić, jak się czujesz, później?",
+    "description": "Możemy wysłać Ci delikatne przypomnienie za 2 godziny, aby sprawdzić, jak się czujesz.",
+    "yesRemindMe": "Tak, przypomnij mi",
+    "scheduling": "Planowanie...",
+    "skip": "Pomiń",
+    "confirmed": "Skontaktujemy się z Tobą za 2 godziny"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "To jest spirala.",
+    "youAreHere": "Jesteś tutaj."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Szybka refleksja",
+    "whatDidYouLearn": "Czego się nauczyłeś/aś?",
+    "almostDone": "Prawie gotowe",
+    "whatHelpedMost": "Co pomogło najbardziej?",
+    "learningOptions": {
+      "handle": "Mogę sobie z tym poradzić",
+      "support": "Potrzebuję wsparcia",
+      "rest": "Potrzebuję odpoczynku",
+      "pass": "To minie"
+    },
+    "helpfulOptions": {
+      "breathing": "Oddychanie",
+      "naming": "Nazwanie tego",
+      "reframing": "Przeformułowanie",
+      "action": "Krok działania",
+      "thera": "Rozmowa z Therą"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Wdech",
+    "hold": "Zatrzymaj",
+    "breatheOut": "Wydech"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Etap {{current}}/{{total}}",
+    "ready": "Gotowe",
+    "next": "Dalej →",
+    "continue": "Kontynuuj"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Przerwanie spirali"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Wdychaj powoli...",
+      "hold": "Zatrzymaj...",
+      "breatheOut": "Wydychaj powoli...",
+      "safeHere": "Jesteś bezpieczny/a. Jesteś tutaj."
+    },
+    "grounding": {
+      "see": "Rozejrzyj się. Nazwij 5 rzeczy, które widzisz.",
+      "touch": "Dotknij czegoś w pobliżu. Zauważ 4 tekstury.",
+      "listen": "Posłuchaj. Zauważ 3 dźwięki wokół siebie.",
+      "smell": "Zauważ 2 rzeczy, które czujesz zapachem.",
+      "taste": "Zauważ 1 rzecz, którą czujesz smakiem.",
+      "groundedPresent": "Jesteś ugruntowany/a. Jesteś obecny/a."
+    },
+    "bodyScan": {
+      "feet": "Poczuj swoje stopy na ziemi.",
+      "legs": "Rozluźnij nogi. Pozwól im być ciężkimi.",
+      "belly": "Rozluźnij brzuch. Uwolnij napięcie.",
+      "shoulders": "Opuść ramiona.",
+      "jaw": "Rozluźnij szczękę.",
+      "forehead": "Rozluźnij czoło.",
+      "settling": "Twoje ciało się uspokaja."
+    },
+    "exitCalmingExercise": "Zakończ ćwiczenie uspokajające",
+    "safeHereTitle": "Jesteś tu bezpieczny/a",
+    "chooseWhatFeelsRight": "Wybierz to, co wydaje Ci się teraz odpowiednie.",
+    "startBreathingAria": "Rozpocznij Reset oddechowy: 60 sekund miarowego oddychania",
+    "breathingResetTitle": "Reset oddechowy",
+    "breathingResetDesc": "60 sekund miarowego oddychania",
+    "startGroundingAria": "Rozpocznij Uziemienie 5-4-3-2-1: ćwiczenie świadomości zmysłowej",
+    "groundingTitle": "Uziemienie 5-4-3-2-1",
+    "groundingDesc": "Ćwiczenie świadomości zmysłowej",
+    "startBodyScanAria": "Rozpocznij Szybki skan ciała: uwolnij napięcie w 45 sekund",
+    "bodyScanTitle": "Szybki skan ciała",
+    "bodyScanDesc": "Uwolnij napięcie w 45 sekund",
+    "wantToTalkInstead": "Wolisz zamiast tego porozmawiać?",
+    "youDidIt": "Udało Ci się",
+    "takeAMoment": "Zatrzymaj się na chwilę. Jesteś tutaj. Nic Ci nie jest.",
+    "tryAnotherExercise": "Wypróbuj inne ćwiczenie",
+    "feelingBetter": "Czuję się lepiej",
+    "stillStrugglingTalk": "Nadal Ci trudno? Porozmawiaj o tym"
+  }
 }

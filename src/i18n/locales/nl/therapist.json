@@ -80,7 +80,95 @@
     "engagementLow": "Laag"
   },
   "clientDetail": {
-    "openWorkspace": "Werkruimte"
+    "openWorkspace": "Werkruimte",
+    "loadingCommunication": "Communicatie laden...",
+    "chatWith": "Chatten met {{name}}",
+    "videoSessions": "Videosessies",
+    "scheduleSession": "Sessie inplannen",
+    "loadingSessions": "Sessies laden...",
+    "noUpcomingSessions": "Geen aankomende sessies",
+    "scheduleFirstSession": "Plan uw eerste sessie in",
+    "noAssessmentsYet": "Nog geen klinische beoordelingen",
+    "noAssessmentsBody": "Deze cliënt heeft nog geen PHQ-9- of GAD-7-beoordelingen ingevuld.",
+    "phq9": "PHQ-9 (Depressie)",
+    "gad7": "GAD-7 (Angst)",
+    "trend": {
+      "improving": "↓ Verbetert",
+      "worsening": "↑ Verslechtert",
+      "stable": "→ Stabiel"
+    },
+    "accessDeniedTitle": "Toegang geweigerd",
+    "accessDeniedDesc": "U heeft geen toegang tot de gegevens van deze cliënt.",
+    "insightFallback": "Inzicht",
+    "sessionPrepUnavailableTitle": "AI-voorbereiding niet beschikbaar",
+    "sessionPrepUnavailableDesc": "Deze cliënt heeft het delen van AI-gegevens met de therapeut uitgeschakeld.",
+    "errorTitle": "Fout",
+    "sessionPrepErrorDesc": "Genereren van sessievoorbereiding is mislukt. Probeer het opnieuw.",
+    "cantLoadClient": "We kunnen deze cliënt nu niet laden",
+    "cantLoadClientFallback": "Mogelijk heeft u geen toegang tot deze cliënt, of is de link verouderd.",
+    "backToConsole": "Terug naar mijn console",
+    "tryAgain": "Opnieuw proberen",
+    "back": "Terug",
+    "clientFallback": "Cliënt",
+    "external": "Extern",
+    "generating": "Genereren...",
+    "sessionPrep": "Sessievoorbereiding",
+    "activeRiskFlag": "Actieve risicomelding",
+    "activeRiskFlagBody": "Deze cliënt is gemarkeerd wegens mogelijk risico. Bekijk hun recente activiteit zorgvuldig.",
+    "stats": {
+      "latestMood": "Laatste stemming",
+      "checkInsLabel": "Check-ins (30d)",
+      "modulesDone": "Modules voltooid",
+      "pendingTasks": "Openstaande taken"
+    },
+    "externalBanner": "Dit is een externe cliënt die niet geregistreerd is bij Theralink. Sessienotities, opdrachten en planning zijn volledig beschikbaar. Check-ingegevens, stemmingsregistratie en berichten in de app vereisen een Theralink-account.",
+    "tabs": {
+      "overview": "Overzicht",
+      "assessments": "Beoordelingen",
+      "chat": "Chat",
+      "checkins": "Check-ins",
+      "assignments": "Opdrachten",
+      "notes": "Sessienotities",
+      "progress": "Voortgang"
+    },
+    "theraNoticed": "Thera heeft iets opgemerkt",
+    "theraNoticedDesc": "Recente patronen die uit de activiteit van deze cliënt naar voren zijn gekomen.",
+    "thirtyDayTrend": "Trend van 30 dagen",
+    "mood": "Stemming",
+    "stress": "Stress",
+    "focusAreas": "Focusgebieden",
+    "focusAreasDesc": "Wat uw cliënt momenteel als focus heeft aangemerkt",
+    "focusAreasUpdated": " — bijgewerkt {{date}}",
+    "clientGoals": "Doelen van cliënt",
+    "clientGoalsDesc": "Eén keer ingesteld bij aanmelding — weerspiegelt mogelijk niet hun huidige focus.",
+    "recentActions": "Recente acties",
+    "recentActionsDesc": "Wat ze tussen sessies door hebben gedaan, en of het heeft geholpen.",
+    "helped": "Heeft geholpen",
+    "didntHelp": "Heeft niet geholpen",
+    "recentActivity": "Recente activiteit",
+    "moduleFallback": "Module",
+    "completedOn": "Voltooid op {{date}}",
+    "noRecentModuleCompletions": "Geen recent voltooide modules",
+    "noCheckInsYet": "Nog geen check-ins",
+    "noCheckInsBody": "Deze cliënt heeft de afgelopen 30 dagen geen check-ins ingediend.",
+    "noAssignments": "Geen opdrachten",
+    "noAssignmentsBody": "U heeft nog geen opdrachten aangemaakt voor deze cliënt.",
+    "createAssignment": "Opdracht aanmaken",
+    "createdLabel": "Aangemaakt: {{date}}",
+    "dueLabel": "Deadline: {{date}}",
+    "completedLabel": "Voltooid: {{date}}",
+    "clientNotesLabel": "Notities van cliënt:",
+    "trackProgress": "Voortgang traject",
+    "noTrackProgress": "Nog geen trajectvoortgang",
+    "trackFallback": "Traject",
+    "active": "Actief",
+    "paused": "Gepauzeerd",
+    "moduleCompletions": "Voltooide modules",
+    "noModulesCompleted": "Nog geen modules voltooid",
+    "completedColonModule": "Voltooid: {{title}}",
+    "startedColonTrack": "Gestart: {{name}}",
+    "loadFailedFallback": "Er is iets misgegaan bij het laden van deze cliënt.",
+    "missingIdError": "Bij deze cliëntlink ontbreekt een ID."
   },
   "invite": {
     "title": "Cliënt Uitnodigen",
@@ -412,5 +500,792 @@
     "pending": "In Afwachting van Beoordeling",
     "notVerified": "Niet Geverifieerd",
     "submitCredentials": "Inloggegevens Indienen"
+  },
+  "signup": {
+    "arrays": {
+      "specialties": [
+        "Angst",
+        "Depressie",
+        "Trauma & PTSS",
+        "Relatieproblemen",
+        "Gezinstherapie",
+        "Rouw & Verlies",
+        "Verslaving & Herstel",
+        "Eetstoornissen",
+        "OCS",
+        "Stressmanagement",
+        "Zelfbeeld",
+        "Levensovergangen",
+        "LHBTIQ+-vraagstukken",
+        "Woedebeheersing",
+        "Loopbaanbegeleiding",
+        "Relatietherapie",
+        "Kind & Jeugd",
+        "Burn-out"
+      ],
+      "languages": [
+        "Engels",
+        "Spaans",
+        "Frans",
+        "Duits",
+        "Arabisch",
+        "Hindi",
+        "Urdu",
+        "Portugees",
+        "Italiaans",
+        "Mandarijn"
+      ],
+      "clientCountries": [
+        "Verenigd Koninkrijk",
+        "Ierland",
+        "Verenigde Staten",
+        "Canada",
+        "Australië",
+        "Nieuw-Zeeland",
+        "Nigeria",
+        "Zuid-Afrika",
+        "India",
+        "Wereldwijd online"
+      ],
+      "sessionFormats": [
+        {
+          "value": "online",
+          "label": "Online"
+        },
+        {
+          "value": "in_person",
+          "label": "In persoon"
+        },
+        {
+          "value": "both",
+          "label": "Online en in persoon"
+        }
+      ],
+      "therapyTypes": [
+        {
+          "value": "individual",
+          "label": "Individueel"
+        },
+        {
+          "value": "couples",
+          "label": "Relatietherapie"
+        },
+        {
+          "value": "family",
+          "label": "Gezin"
+        },
+        {
+          "value": "group",
+          "label": "Groep"
+        }
+      ],
+      "safetyItems": [
+        "Ik begrijp dat Theralink een ondersteuningsmiddel is, geen crisisdienst",
+        "Ik aanvaard klinische verantwoordelijkheid voor de cliënten met wie ik op dit platform werk",
+        "Ik zal het platform niet gebruiken bij hoogrisicocliënten zonder aanvullende ondersteuning in persoon",
+        "Ik ga ermee akkoord de vertrouwelijkheid van cliënten te bewaren, in lijn met mijn professionele verplichtingen",
+        "Ik erken dat Theralink platformactiviteit kan controleren op naleving van veiligheid"
+      ],
+      "agreementItems": [
+        "Ik bevestig dat alle verstrekte kwalificaties en informatie juist zijn en geverifieerd kunnen worden",
+        "Ik ga akkoord met de Theralink Gebruiksvoorwaarden voor Therapeuten",
+        "Ik begrijp dat mijn profiel pas na goedkeuring zichtbaar wordt voor cliënten",
+        "Ik ga ermee akkoord om binnen 48 uur op berichten van cliënten te reageren"
+      ]
+    },
+    "schema": {
+      "invalidEmail": "Voer een geldig e-mailadres in",
+      "passwordMin": "Wachtwoord moet minstens 8 tekens bevatten",
+      "passwordsDontMatch": "Wachtwoorden komen niet overeen",
+      "fullNameRequired": "Volledige naam is verplicht",
+      "professionalTitleRequired": "Professionele titel is verplicht",
+      "invalidUrl": "Voer een geldige URL in",
+      "licenseTypeRequired": "Type licentie is verplicht",
+      "licenseNumberRequired": "Licentienummer is verplicht",
+      "licensingBodyRequired": "Licentieverlenende instantie is verplicht",
+      "licenseStateRequired": "Staat/regio is verplicht",
+      "degreeRequired": "Hoogst behaalde kwalificatie is verplicht",
+      "institutionRequired": "Uitreikende instelling is verplicht",
+      "graduationYearRequired": "Jaar van afstuderen is verplicht",
+      "enterValidYear": "Voer een geldig jaar in",
+      "selectSpecialty": "Selecteer minstens één specialisatie",
+      "selectModality": "Selecteer minstens één therapeutische modaliteit",
+      "selectTherapyType": "Selecteer minstens één type therapie",
+      "selectLanguage": "Selecteer minstens één taal",
+      "selectSessionFormat": "Selecteer minstens één sessieformaat",
+      "addClientCountry": "Voeg minstens één land of regio toe waar u cliënten kunt aannemen",
+      "countryRequired": "Land is verplicht",
+      "timezoneRequired": "Tijdzone is verplicht",
+      "bioMin": "Bio moet minstens 150 tekens bevatten",
+      "bioMax": "Max. 1200 tekens",
+      "whoIWorkWithRequired": "Beschrijf met wie u het beste werkt",
+      "availabilitySummaryRequired": "Voeg een korte samenvatting van uw beschikbaarheid toe",
+      "hourlyRateRequired": "Uurtarief is verplicht"
+    },
+    "wizardSteps": {
+      "account": "Account",
+      "safety": "Veiligheid",
+      "aboutYou": "Over u",
+      "agreement": "Akkoord",
+      "submit": "Indienen"
+    },
+    "header": {
+      "overview": "Overzicht"
+    },
+    "hero": {
+      "title": "Word therapeut op Theralink",
+      "subtitle": "Doorloop alle stappen om uw aanvraag ter beoordeling in te dienen"
+    },
+    "success": {
+      "title": "Aanvraag ingediend! 🎉",
+      "body": "Ons team beoordeelt uw kwalificaties, meestal binnen enkele minuten, uiterlijk binnen 24 uur. Houd uw inbox in de gaten — we laten het u weten zodra er een beslissing is genomen.",
+      "body2": "Terwijl u wacht, bent u van harte welkom om Theralink te gebruiken zoals cliënten dat doen — probeer een check-in, verken de tools, ervaar het platform vanuit hun perspectief.",
+      "viewStatus": "Aanvraagstatus bekijken",
+      "exploreWhileWait": "Verken Theralink terwijl u wacht"
+    },
+    "step1": {
+      "title": "Maak uw account aan",
+      "subtitle": "Stel uw Theralink-inloggegevens in",
+      "emailLabel": "E-mailadres *",
+      "emailPlaceholder": "u@voorbeeld.com",
+      "passwordLabel": "Wachtwoord *",
+      "passwordPlaceholder": "Min. 8 tekens",
+      "confirmPasswordLabel": "Bevestig wachtwoord *",
+      "confirmPasswordPlaceholder": "Herhaal uw wachtwoord",
+      "alreadyHaveAccount": "Heeft u al een account?",
+      "signIn": "Inloggen",
+      "next": "Volgende",
+      "signUpFailedTitle": "Aanmelden mislukt",
+      "signUpNoUserId": "Aanmelden is gelukt, maar er is geen gebruikers-ID ontvangen.",
+      "createYourAccount": "Maak uw account aan",
+      "setUpCredentials": "Stel uw Theralink-inloggegevens in"
+    },
+    "step2": {
+      "title": "Klinische veiligheid",
+      "subtitle": "Lees en bevestig elke verklaring voordat u verdergaat. Alle onderdelen zijn verplicht.",
+      "back": "Terug",
+      "next": "Volgende"
+    },
+    "step3": {
+      "title": "Over u",
+      "subStepLabels": {
+        "1": "Persoonlijke gegevens",
+        "2": "Identiteit & verificatie (pasfoto + overheidslegitimatie)",
+        "3": "Gegevens professionele licentie",
+        "4": "Specialisaties, modaliteiten & met wie u werkt",
+        "5": "Openbaar profiel: bio, formats, beschikbaarheid, tarief",
+        "6": "Optionele details — alles hieronder mag u overslaan",
+        "7": "Ondersteunende documenten (optioneel)"
+      },
+      "headshotRequiredTitle": "Pasfoto verplicht",
+      "headshotRequiredDesc": "Upload een professionele pasfoto om verder te gaan.",
+      "govIdRequiredTitle": "Overheidslegitimatie verplicht",
+      "govIdRequiredDesc": "Upload een door de overheid uitgegeven identiteitsbewijs ter verificatie.",
+      "tooLargeTitle": "Te groot",
+      "max5mb": "Max. 5 MB",
+      "max10mb": "Max. 10 MB",
+      "uploadFailedTitle": "Uploaden mislukt",
+      "fileTooLargeTitle": "Bestand te groot",
+      "fileTooLargeDesc": "{{name}} overschrijdt 5 MB",
+      "invalidTypeTitle": "Ongeldig type",
+      "invalidTypeDesc": "{{name}} moet PDF/JPG/PNG zijn",
+      "sub1": {
+        "fullNameLabel": "Volledige naam *",
+        "fullNamePlaceholder": "Dr. Jan Jansen",
+        "emailLabel": "E-mail",
+        "emailHint": "Van uw account",
+        "phoneLabel": "Telefoonnummer",
+        "phonePlaceholder": "+31 6 12345678",
+        "titleLabel": "Professionele titel *",
+        "titlePlaceholder": "GZ-psycholoog",
+        "websiteLabel": "Website / LinkedIn (optioneel)",
+        "websitePlaceholder": "https://linkedin.com/in/uwprofiel"
+      },
+      "sub2": {
+        "whyWeAsk": "Waarom we dit vragen: uw pasfoto wekt vertrouwen bij cliënten op uw openbare profiel, en een overheidslegitimatie is nodig om uw identiteit te verifiëren voordat we uw praktijk goedkeuren.",
+        "headshotLabel": "Professionele pasfoto *",
+        "headshotHint": "Dit moet een duidelijke foto van uzelf zijn, gezicht zichtbaar, geen logo's, avatars of groepsfoto's.",
+        "uploading": "Uploaden…",
+        "replacePhoto": "Foto vervangen",
+        "uploadHeadshot": "Pasfoto uploaden (JPG/PNG, max. 5 MB)",
+        "govIdLabel": "Door overheid uitgegeven ID *",
+        "govIdReplace": "ID geüpload — klik om te vervangen",
+        "govIdUpload": "Paspoort / rijbewijs uploaden (PDF/JPG/PNG, max. 10 MB)",
+        "govIdStorageNote": "Wordt privé opgeslagen; alleen zichtbaar voor Theralink-beheerders tijdens de beoordeling."
+      },
+      "sub3": {
+        "licenseTypeLabel": "Type licentie *",
+        "licenseTypePlaceholder": "Selecteer type licentie",
+        "worldwideNote": "Werkt u buiten het VK? U bent hier van harte welkom. Theralink wordt wereldwijd gebruikt door zorgverleners — vul hieronder uw lokale toezichthouder of registratie-instantie in.",
+        "licenseNumberLabel": "Licentienummer *",
+        "licenseNumberPlaceholder": "MFT-12345",
+        "licensingBodyLabel": "Licentieverlenende instantie *",
+        "licensingBodyPlaceholder": "bijv. BACP, HCPC, APA, PSI, AHPRA, uw lokale toezichthouder",
+        "licenseStateLabel": "Staat / regio *",
+        "licenseStatePlaceholder": "bijv. Noord-Holland, Ontario, Lagos, n.v.t.",
+        "licenseExpiryLabel": "Vervaldatum licentie",
+        "yearsExperienceLabel": "Jaren ervaring *",
+        "yearsLicensedLabel": "Jaren gelicentieerd *"
+      },
+      "sub4": {
+        "degreeLabel": "Hoogst behaalde kwalificatie *",
+        "degreePlaceholder": "Master in de Klinische Psychologie",
+        "institutionLabel": "Instelling *",
+        "institutionPlaceholder": "Naam van de universiteit",
+        "graduationYearLabel": "Jaar van afstuderen *",
+        "graduationYearPlaceholder": "2015",
+        "specialtiesLabel": "Specialisaties * (selecteer alles wat van toepassing is)",
+        "addSpecialtyPlaceholder": "Voeg een aangepaste specialisatie toe…",
+        "add": "Toevoegen",
+        "modalitiesLabel": "Therapeutische modaliteiten *",
+        "therapyTypesLabel": "Aangeboden therapievormen *",
+        "minClientAgeLabel": "Minimumleeftijd cliënt *",
+        "maxClientAgeLabel": "Maximumleeftijd cliënt *"
+      },
+      "sub5": {
+        "bioLabel": "Professionele bio * (150–1200 tekens)",
+        "bioPlaceholder": "Vertel potentiële cliënten over uw aanpak, filosofie en wat u onderscheidt als therapeut...",
+        "countryLabel": "Land *",
+        "countryPlaceholder": "Elk land. bijv. Nederland, België, Verenigd Koninkrijk, Nigeria",
+        "timezoneLabel": "Tijdzone *",
+        "timezonePlaceholder": "Europe/Amsterdam",
+        "languagesLabel": "Gesproken talen *",
+        "sessionFormatsLabel": "Sessieformats *",
+        "clientLocationsLabel": "Waar kunnen cliënten zich bevinden? *",
+        "clientLocationsHint": "Kies de locaties waar uw licentie, verzekering en beroepsregels het toestaan om cliënten aan te nemen.",
+        "clientLocationNotePlaceholder": "Optionele toelichting. bijv. Ik werk online met cliënten uit Nederland en België, en internationaal waar lokale regels dit toestaan.",
+        "whoIWorkWithLabel": "Met wie werkt u het beste? *",
+        "whoIWorkWithPlaceholder": "Beschrijf de cliënten, problemen of contexten waarin uw werk het sterkst is.",
+        "availabilitySummaryLabel": "Samenvatting beschikbaarheid *",
+        "availabilitySummaryPlaceholder": "bijv. Doordeweekse avonden online, dinsdag- en donderdagmiddag in persoon.",
+        "currencyRateLabel": "Valuta & uurtarief *",
+        "currencyPlaceholder": "Valuta",
+        "ratePlaceholder": "150"
+      },
+      "sub6": {
+        "intro": "Alles hier is optioneel. Velden die u invult, verschijnen op uw openbare profiel en helpen cliënten beslissen of u bij hen past.",
+        "professionalExtras": "Professionele extra's",
+        "introVideoLabel": "URL introductievideo",
+        "introVideoPlaceholder": "https://youtube.com/…",
+        "certificationsLabel": "Aanvullende certificeringen",
+        "certificationsPlaceholder": "EMDR Niveau 2, Gottman Methode Niveau 3…",
+        "membershipsLabel": "Lidmaatschappen",
+        "membershipsPlaceholder": "BACP-lid, APA-lid…",
+        "awardsLabel": "Onderscheidingen",
+        "publicationsLabel": "Publicaties",
+        "practiceDetails": "Praktijkgegevens",
+        "slidingScaleLabel": "Variabel tarief",
+        "slidingScaleNotePlaceholder": "Beschrijf kort uw variabele-tariefregeling",
+        "insuranceLabel": "Geaccepteerde verzekeringen (kommagescheiden)",
+        "insurancePlaceholder": "Aetna, BUPA, Cigna",
+        "officeAddressLabel": "Praktijkadres",
+        "cancellationPolicyLabel": "Annuleringsbeleid",
+        "sessionLengthLabel": "Sessieduur (min)",
+        "responseTimeLabel": "Gem. reactietijd (uur)",
+        "eveningAvailabilityLabel": "Beschikbaarheid 's avonds",
+        "weekendAvailabilityLabel": "Beschikbaarheid in het weekend",
+        "freeConsultationLabel": "Gratis kennismakingsgesprek",
+        "accessibilityNotesLabel": "Toegankelijkheidsnotities",
+        "accessibilityNotesPlaceholder": "bijv. Rolstoeltoegankelijke praktijk, ondertitelde videosessies",
+        "personalInclusive": "Persoonlijke & inclusieve details",
+        "pronounsLabel": "Voornaamwoorden",
+        "pronounsPlaceholder": "zij/haar, hij/hem, hen/hun",
+        "welcomeMessageLabel": "Welkomstbericht",
+        "welcomeMessagePlaceholder": "Een korte begroeting bovenaan uw profiel",
+        "firstSessionLabel": "Wat te verwachten in de eerste sessie",
+        "philosophyLabel": "Behandelfilosofie",
+        "calendarPreferencesLabel": "Agendavoorkeuren",
+        "calendarPreferencesPlaceholder": "bijv. Minstens 24 uur van tevoren boeken",
+        "culturalExpertiseLabel": "Culturele expertise (kommagescheiden)",
+        "culturalExpertisePlaceholder": "Zuid-Aziatische diaspora, MENA-culturen",
+        "lgbtqLabel": "LHBTIQ+-affirmatief",
+        "faithBasedLabel": "Geloofsgebaseerde praktijk"
+      },
+      "sub7": {
+        "uploading": "Uploaden…",
+        "clickToUpload": "Klik om te uploaden (PDF, JPG, PNG. max. 5 MB)",
+        "documentsOptional": "Documenten zijn optioneel, maar kunnen uw beoordeling versnellen."
+      },
+      "back": "Terug",
+      "next": "Volgende",
+      "continue": "Doorgaan"
+    },
+    "step4": {
+      "title": "Platformakkoord",
+      "subtitle": "Lees en bevestig elk onderdeel. Alles is verplicht om in te dienen.",
+      "viewTerms": "Voorwaarden bekijken →",
+      "back": "Terug",
+      "next": "Volgende"
+    },
+    "step5": {
+      "title": "Controleren & indienen",
+      "subtitle": "Controleer uw gegevens hieronder en dien uw aanvraag vervolgens in ter beoordeling.",
+      "summaryTitle": "Samenvatting aanvraag",
+      "name": "Naam",
+      "email": "E-mail",
+      "titleLabel": "Titel",
+      "licence": "Licentie",
+      "specialties": "Specialisaties",
+      "documents": "Documenten",
+      "documentsUploaded": "{{count}} geüpload",
+      "whatHappensNext": "Wat gebeurt er nu?",
+      "next1": "Ons team beoordeelt uw aanvraag, meestal binnen enkele minuten, uiterlijk binnen 24 uur",
+      "next2": "We kunnen contact opnemen voor aanvullende verificatie",
+      "next3": "U wordt per e-mail op de hoogte gebracht zodra er een beslissing is genomen",
+      "back": "Terug",
+      "submitting": "Indienen…",
+      "submitApplication": "Aanvraag indienen"
+    },
+    "submitErrors": {
+      "genericFallback": "Er is iets misgegaan. Probeer het opnieuw.",
+      "duplicateKey": "U heeft al een aanvraag lopen. Ververs de pagina, dan wordt u naar de statuspagina geleid.",
+      "malformedArray": "Een van de lijstvelden (specialisaties, modaliteiten, talen, verzekeringen, culturele expertise) bevatte onverwachte tekst. Open die stap opnieuw en selecteer de items opnieuw.",
+      "submissionFailedTitle": "Indienen mislukt"
+    }
+  },
+  "onboarding": {
+    "meta": {
+      "title": "Word lid van Theralink · Onboarding therapeut",
+      "description": "Voltooi uw Theralink-therapeutprofiel."
+    },
+    "milestones": [
+      {
+        "label": "Professioneel profiel",
+        "why": "Zo zien uw toekomstige cliënten de echte zorgverlener achter het profiel. Geen formulierregel."
+      },
+      {
+        "label": "Verificatie van kwalificaties",
+        "why": "Elke therapeut op Theralink wordt geverifieerd. Deze stap beschermt cliënten en beschermt uw reputatie."
+      },
+      {
+        "label": "Praktijkprofiel",
+        "why": "Zo ontdekken nieuwe cliënten u in Vind een therapeut. Warm, specifiek en eerlijk werkt het best."
+      },
+      {
+        "label": "Opleiding & training",
+        "why": "Een rijker beeld van uw training helpt cliënten de juiste match te vinden."
+      },
+      {
+        "label": "Media & web",
+        "why": "Een korte introductievideo en een link naar uw praktijkwebsite zorgen voor 3× betere profielconversie."
+      },
+      {
+        "label": "Praktijkgegevens",
+        "why": "Sessieduur, annuleringsbeleid, verzekering — de dagelijkse details waar cliënten naar zoeken."
+      },
+      {
+        "label": "Ervaring van cliënten",
+        "why": "Wat cliënten kunnen verwachten in hun eerste sessie met u, en hoe u Theralink tussen sessies door gebruikt."
+      },
+      {
+        "label": "Inclusiviteit & specialisatie",
+        "why": "Culturele competentie en affirmatieve praktijk helpen cliënten zich veilig te voelen om contact op te nemen."
+      },
+      {
+        "label": "Controleren & indienen",
+        "why": "Laatste blik. U sluit u aan bij een klein, kwaliteitsgericht netwerk van zorgverleners."
+      }
+    ],
+    "milestoneProgress": "Mijlpaal {{step}} van {{total}} ·",
+    "optional": "Optioneel",
+    "milestoneLabel": "Mijlpaal {{step}}",
+    "whyWeAsk": "Waarom we dit vragen ·",
+    "uploadFailedTitle": "Uploaden mislukt",
+    "couldNotSubmitTitle": "We konden uw profiel niet indienen",
+    "couldNotSubmitDesc": "Probeer het opnieuw, of neem contact op met support als het probleem aanhoudt.",
+    "applicationSavedWarningTitle": "Aanvraag opgeslagen met waarschuwing",
+    "applicationSavedWarningDescFallback": "Beheerders zien dit mogelijk nog niet. Neem contact op met support als u niets terughoort.",
+    "arrays": {
+      "challenges": [
+        "Administratie & notities",
+        "Voortgang van cliënten bijhouden",
+        "Betrokkenheid van cliënten",
+        "Sessievoorbereiding",
+        "Anders"
+      ],
+      "referralSources": [
+        "Zoekopdracht",
+        "Social media",
+        "Collega",
+        "Congres",
+        "Anders"
+      ],
+      "sessionFormats": [
+        {
+          "v": "in_person",
+          "l": "In persoon"
+        },
+        {
+          "v": "online",
+          "l": "Online"
+        },
+        {
+          "v": "both",
+          "l": "Beide"
+        }
+      ],
+      "availabilitySlots": [
+        "Doordeweekse ochtenden",
+        "Doordeweekse middagen",
+        "Doordeweekse avonden",
+        "Weekenden"
+      ]
+    },
+    "step1": {
+      "titleLabel": "Titel *",
+      "selectPlaceholder": "Selecteer",
+      "fullNameLabel": "Volledige naam *",
+      "fullNamePlaceholder": "bijv. Sara Jansen",
+      "primaryModalityLabel": "Primaire modaliteit *",
+      "modalityOtherPlaceholder": "bijv. EMDR, Gestalt…",
+      "clientCountLabel": "Huidig aantal actieve cliënten *",
+      "clientCountHint": "Helpt ons uw dashboard af te stemmen. Een schatting is voldoende.",
+      "clientCountPlaceholder": "bijv. 12",
+      "challengeLabel": "Grootste uitdaging tussen sessies door",
+      "challengeHint": "Optioneel. Kies er één of meer.",
+      "challengeOtherPlaceholder": "Vertel ons meer",
+      "referralLabel": "Hoe heeft u van Theralink gehoord? *"
+    },
+    "step2": {
+      "accreditationBodyLabel": "Accreditatie-instantie *",
+      "accreditationBodyHint": "Waar u ook praktiseert. Kies uw lokale toezichthouder of register.",
+      "accreditationBodyPlaceholder": "Selecteer uw registrerende instantie",
+      "accreditationBodyCustomPlaceholder": "Typ uw toezichthouder of register",
+      "registrationNumberLabel": "Registratienummer *",
+      "registrationNumberPlaceholder": "bijv. 123456",
+      "showAccreditationLabel": "Accreditatie tonen op mijn openbare profiel",
+      "qualificationsLabel": "Kwalificaties",
+      "qualificationsHint": "Optioneel maar aanbevolen. Cliënten vertrouwen op vermelde kwalificaties.",
+      "qualificationsPlaceholder": "bijv. MSc Counselling Psychology",
+      "add": "Toevoegen",
+      "yearsExperienceLabel": "Jaren ervaring",
+      "yearsExperienceHint": "Optioneel.",
+      "yearsExperiencePlaceholder": "bijv. 8"
+    },
+    "step3": {
+      "photoLabel": "Profielfoto *",
+      "displayNameLabel": "Openbare weergavenaam *",
+      "pronounsLabel": "Voornaamwoorden",
+      "pronounsHint": "Optioneel.",
+      "pronounsPlaceholder": "bijv. zij/haar, hen/hun",
+      "titleModalityLabel": "Professionele titel / modaliteit *",
+      "titleModalityPlaceholder": "bijv. Integratief psychotherapeut",
+      "bioLabel": "Korte bio *",
+      "bioHint": "{{count}}/280 · Een warme introductie van 1–2 zinnen.",
+      "bioPlaceholder": "Een warme introductie van 1–2 zinnen, zodat cliënten weten hoe het is om met u te werken.",
+      "locationLabel": "Locatie *",
+      "locationPlaceholder": "bijv. Amsterdam, Nederland",
+      "sessionFormatLabel": "Sessieformat *",
+      "languagesLabel": "Talen waarin ik werk *",
+      "addLanguagePlaceholder": "Nog een taal toevoegen",
+      "focusAreasLabel": "Specialisaties & focusgebieden *",
+      "focusAreasHint": "{{count}} geselecteerd · minstens 1 verplicht. Voeg uw eigen toe als deze niet in de lijst staat.",
+      "focusAreaPlaceholder": "Voeg uw eigen focusgebied toe…",
+      "feeLabel": "Sessietarief",
+      "optionalHint": "Optioneel.",
+      "feePlaceholder": "bijv. 60",
+      "slidingScaleLabel": "Variabel tarief beschikbaar",
+      "availabilityLabel": "Gebruikelijke beschikbaarheid",
+      "acceptingClientsLabel": "Momenteel nieuwe cliënten accepteren"
+    },
+    "step4": {
+      "educationLabel": "Opleiding & training",
+      "educationHint": "Uw diploma's, opleidingsinstituten en supervisiegeschiedenis.",
+      "educationPlaceholder": "bijv. MSc Counselling Psychology, Universiteit van Edinburgh (2016). 2-jarige klinische stage bij NHS Lothian.",
+      "certificationsLabel": "Aanvullende certificeringen",
+      "certificationsHint": "EMDR, IFS, DBT-Linehan intensive, enz.",
+      "certificationsPlaceholder": "bijv. EMDR Niveau 2, Gecertificeerd IFS-practitioner",
+      "membershipsLabel": "Professionele lidmaatschappen",
+      "membershipsPlaceholder": "bijv. BACP-geregistreerd lid, EMDR Vereniging Nederland"
+    },
+    "step5": {
+      "introVideoLabel": "URL introductievideo",
+      "introVideoHint": "Een video van 60–90 seconden helpt cliënten uw aanwezigheid te voelen voordat ze boeken.",
+      "introVideoPlaceholder": "https://youtube.com/… of https://vimeo.com/…",
+      "bannerLabel": "URL bannerafbeelding profiel",
+      "bannerHint": "Liggende afbeelding voor bovenaan uw openbare profiel.",
+      "bannerPlaceholder": "https://…",
+      "websiteLabel": "Praktijkwebsite",
+      "websitePlaceholder": "https://uwpraktijk.nl",
+      "socialLinksLabel": "Social media-links",
+      "linkedinPlaceholder": "LinkedIn-URL",
+      "instagramPlaceholder": "Instagram-URL",
+      "twitterPlaceholder": "X / Twitter-URL"
+    },
+    "step6": {
+      "officeAddressLabel": "Praktijkadres",
+      "officeAddressHint": "Alleen getoond als u sessies in persoon aanbiedt.",
+      "officeAddressPlaceholder": "bijv. Hoofdstraat 12, 1234 AB Amsterdam",
+      "insuranceLabel": "Geaccepteerde verzekeringen",
+      "insuranceHint": "Kommagescheiden. Leeg laten indien alleen particuliere betaling.",
+      "insurancePlaceholder": "bijv. Zilveren Kruis, VGZ, CZ",
+      "sessionLengthLabel": "Gebruikelijke sessieduur (minuten)",
+      "sessionLengthPlaceholder": "bijv. 50",
+      "cancellationPolicyLabel": "Annuleringsbeleid",
+      "cancellationPolicyPlaceholder": "bijv. 24 uur van tevoren afmelden vereist, volledig tarief bij te late annulering.",
+      "accessibilityLabel": "Toegankelijkheidsinformatie",
+      "accessibilityPlaceholder": "bijv. Drempelvrije toegang, ringleiding aanwezig.",
+      "responseTimeLabel": "Gemiddelde reactietijd",
+      "responseTimePlaceholder": "bijv. binnen 24 uur",
+      "eveningWeekendLabel": "Avond-/weekendsessies beschikbaar",
+      "freeConsultationLabel": "Gratis kennismakingsgesprek aanbieden"
+    },
+    "step7": {
+      "betweenSessionLabel": "Hoe gebruikt u Theralink tussen sessies door? (verplicht)",
+      "betweenSessionHint": "Uw cliënten zien dit op hun dashboard, zodat ze weten wat ze kunnen verwachten.",
+      "reviewCadenceLabel": "Hoe vaak bekijkt u wat cliënten delen? (verplicht)",
+      "welcomeMessageLabel": "Welkomstbericht",
+      "welcomeMessageHint": "Het eerste dat potentiële cliënten op uw profiel lezen.",
+      "welcomeMessagePlaceholder": "bijv. Bedankt dat u de eerste stap zet. Contact opnemen is niet makkelijk — fijn dat u er bent.",
+      "firstSessionLabel": "Wat te verwachten in de eerste sessie",
+      "firstSessionPlaceholder": "bijv. We besteden het grootste deel van het uur aan een beeld van wat u hierheen heeft gebracht, en ik beantwoord graag vragen over hoe ik werk.",
+      "philosophyLabel": "Behandelfilosofie",
+      "philosophyPlaceholder": "bijv. Ik geloof dat therapie het best werkt wanneer die samenwerkend, nieuwsgierig en zowel op het lichaam als de geest gericht is."
+    },
+    "step8": {
+      "lgbtqLabel": "LHBTIQ+-affirmatieve praktijk",
+      "lgbtqHint": "Weergegeven als badge op uw openbare profiel.",
+      "faithLabel": "Geloofsgebaseerd / spiritueel geïntegreerd",
+      "faithHint": "Voor cliënten die geloofsgeïnformeerde therapie zoeken.",
+      "culturalExpertiseLabel": "Culturele expertise",
+      "culturalExpertiseHint": "Gemeenschappen waarmee u specifieke training of ervaring heeft.",
+      "culturalExpertisePlaceholder": "bijv. Zuid-Aziatische diaspora, eerstegeneratie-immigranten, gemengde gezinnen."
+    },
+    "step9": {
+      "intro": "Zo verschijnt u precies in Vind een therapeut. Tik op een onderdeel om te bewerken.",
+      "yourNameFallback": "Uw naam",
+      "accepting": "Accepteert nieuwe cliënten",
+      "notAccepting": "Momenteel niet beschikbaar",
+      "edit": "Bewerken",
+      "about": "Over mij",
+      "aboutFallback": "Voeg een korte introductie toe zodat cliënten weten wie u bent.",
+      "areasICanHelpWith": "Gebieden waarmee ik kan helpen",
+      "noAreasAdded": "Nog geen gebieden toegevoegd.",
+      "howIWork": "Hoe ik werk",
+      "howIWorkFallback": "Voeg toe hoe u werkt, zodat cliënten weten wat ze kunnen verwachten.",
+      "credentials": "Kwalificaties",
+      "yearsShort": "{{years}} jr",
+      "practicalInformation": "Praktische informatie",
+      "perSession": "{{currency}} {{amount}} per sessie",
+      "slidingScaleAvailable": "Variabel tarief beschikbaar",
+      "minutesValue": "{{minutes}} minuten",
+      "addFeeSessionLanguages": "Voeg uw tarief, sessieduur en talen toe.",
+      "inclusivitySpecialisms": "Inclusiviteit & specialismen",
+      "faithInformed": "Geloofsgeïnformeerd",
+      "nothingAddedYet": "Nog niets toegevoegd.",
+      "reviewNotice": "Wanneer u indient, verifieert ons klinisch beoordelingsteam uw kwalificaties. U ontvangt een beslissing per e-mail, meestal binnen enkele minuten, uiterlijk binnen 24 uur."
+    },
+    "nav": {
+      "back": "Terug",
+      "skipForNow": "Voorlopig overslaan",
+      "continue": "Doorgaan",
+      "submitting": "Indienen…",
+      "submitForReview": "Indienen ter beoordeling"
+    }
+  },
+  "therapistProfileView": {
+    "title": "Professioneel profiel",
+    "subtitle": "Bewerk wat cliënten zien. Cliënten zien uw jaren ervaring, nooit uw licentiegegevens.",
+    "verified": "Geverifieerd",
+    "save": "Opslaan",
+    "saving": "Opslaan…",
+    "saveFailedTitle": "Opslaan mislukt",
+    "savedTitle": "Opgeslagen",
+    "sectionSavedDesc": "{{label}} bijgewerkt.",
+    "sections": {
+      "identity": {
+        "title": "Openbare identiteit",
+        "subtitle": "Hoe cliënten u zien in zoekresultaten en op uw profiel."
+      },
+      "clinical": {
+        "title": "Hoe ik werk",
+        "subtitle": "Aanpak, modaliteiten, specialismen en talen. Eén item per regel als het een komma bevat."
+      },
+      "fees": {
+        "title": "Tarieven & sessiegegevens",
+        "subtitle": "Tarief, notitie over variabel tarief, formats en gebruikelijke reactietijd."
+      },
+      "availability": {
+        "title": "Wekelijkse beschikbaarheid",
+        "subtitle": "Stel de tijden in waarop u beschikbaar bent voor nieuwe sessies."
+      },
+      "fit": {
+        "title": "Match & stijl",
+        "subtitle": "Help cliënten beslissen of u de juiste therapeut voor hen bent."
+      },
+      "delete": {
+        "title": "Profiel verwijderen",
+        "subtitle": "Verwijder uw therapeutaccount en alle bijbehorende gegevens permanent."
+      }
+    },
+    "fields": {
+      "displayName": "Weergavenaam",
+      "pronouns": "Voornaamwoorden",
+      "pronounsPlaceholder": "zij/haar",
+      "professionalTitle": "Professionele titel",
+      "professionalTitlePlaceholder": "bijv. Counselor, Psychotherapeut, Dr.",
+      "professionalTitleHelp": "Gebruikt in begroetingen en op uw profiel. Laat leeg om alleen uw naam te tonen.",
+      "welcomeMessage": "Welkomstbericht",
+      "welcomeMessagePlaceholder": "Een kort bericht dat cliënten zien wanneer ze uw profiel openen.",
+      "bio": "Bio",
+      "bannerUrl": "URL bannerafbeelding",
+      "introVideoUrl": "URL introductievideo",
+      "introVideoUrlPlaceholder": "https://...",
+      "howIWork": "Hoe ik werk",
+      "howIWorkPlaceholder": "Beschrijf uw therapeutische aanpak en hoe een gebruikelijke sessie eruitziet.",
+      "modalities": "Modaliteiten (één per regel)",
+      "specialties": "Specialisaties (één per regel)",
+      "therapyTypes": "Therapievormen (één per regel)",
+      "languages": "Talen (één per regel)",
+      "yearsLicensed": "Jaren gelicentieerd",
+      "slidingScale": "Variabel tarief",
+      "accessibilityNotes": "Toegankelijkheidsnotities",
+      "accessibilityNotesPlaceholder": "Rolstoeltoegankelijk, ringleiding aanwezig, enz.",
+      "lgbtqAffirming": "LHBTIQ+-affirmatieve praktijk",
+      "lgbtqAffirmingHelp": "Weergegeven als badge op uw openbare profiel.",
+      "hourlyRate": "Uurtarief",
+      "currency": "Valuta",
+      "currencyPlaceholder": "EUR",
+      "sessionLengthMinutes": "Sessieduur (min)",
+      "feesNote": "Notitie over tarieven",
+      "feesNotePlaceholder": "Leg uit of er een variabel tarief mogelijk is, welke verzekeringen geaccepteerd worden, wat de eerste-sessieprijs is, annuleringsbeleid, enz.",
+      "sessionFormats": "Sessieformats",
+      "timeZone": "Tijdzone",
+      "timeZonePlaceholder": "Europe/Amsterdam",
+      "responseTime": "Gebruikelijke reactietijd",
+      "responseTimeSelect": "Selecteer…",
+      "responseTimeFewHours": "Binnen enkele uren",
+      "responseTimeSameDay": "Dezelfde dag",
+      "responseTime24h": "Binnen 24 uur",
+      "responseTime48h": "Binnen 48 uur",
+      "yearsOfExperience": "Jaren ervaring",
+      "city": "Stad",
+      "cityPlaceholder": "Amsterdam",
+      "country": "Land",
+      "countryPlaceholder": "Nederland",
+      "acceptedCountries": "Landen / regio's waar u cliënten accepteert",
+      "acceptedCountriesHelp": "Cliënten zien dit op uw openbare profiel en kunnen filteren op land.",
+      "clientLocationNote": "Notitie locatie cliënten",
+      "clientLocationNotePlaceholder": "bijv. Ik werk online met volwassenen in Nederland en België, en internationaal waar lokale regels dit toestaan.",
+      "whoYouWorkWith": "Met wie u werkt",
+      "therapeuticStyle": "Therapeutische stijl",
+      "whatToExpect": "Wat te verwachten van de eerste sessie",
+      "whatToExpectPlaceholder": "Beschrijf hoe een eerste sessie met u eruitziet.",
+      "goodFitIf": "Goede match als… (één per regel)",
+      "qualifications": "Kwalificaties (één per regel)"
+    },
+    "sessionFormatOptions": {
+      "online": "Online",
+      "inPerson": "In persoon",
+      "hybrid": "Hybride"
+    },
+    "clientTypes": {
+      "adults": "Volwassenen",
+      "teenagers": "Tieners",
+      "children": "Kinderen",
+      "couples": "Stellen",
+      "families": "Gezinnen",
+      "students": "Studenten",
+      "professionals": "Professionals",
+      "olderAdults": "Ouderen"
+    },
+    "styleDescriptors": {
+      "collaborative": "Samenwerkingsgericht",
+      "compassionate": "Meelevend",
+      "practical": "Praktisch",
+      "reflective": "Reflectief",
+      "structured": "Gestructureerd",
+      "warm": "Warm",
+      "direct": "Direct",
+      "playful": "Speels"
+    }
+  },
+  "profilePage": {
+    "back": "Terug",
+    "therapistFallback": "Therapeut",
+    "notFound": "Therapeut niet gevonden.",
+    "backToSearch": "Terug naar zoeken",
+    "responseTime": {
+      "fewHours": "Reageert meestal binnen enkele uren",
+      "sameDay": "Reageert meestal dezelfde dag",
+      "within24h": "Reageert meestal binnen 24 uur",
+      "withinHours": "Reageert meestal binnen {{hours}} uur"
+    },
+    "dayLabels": {
+      "mon": "Ma",
+      "tue": "Di",
+      "wed": "Wo",
+      "thu": "Do",
+      "fri": "Vr",
+      "sat": "Za",
+      "sun": "Zo"
+    },
+    "winLabels": {
+      "morning": "Och",
+      "afternoon": "Mid",
+      "evening": "Av"
+    },
+    "sessionFormat": {
+      "inPerson": "In persoon",
+      "online": "Online",
+      "both": "Online & in persoon"
+    },
+    "request": {
+      "connectedWith": "U bent verbonden met {{name}}",
+      "openChat": "Chat openen",
+      "pending": "Verbindingsverzoek in behandeling",
+      "cancelling": "Annuleren…",
+      "cancelRequest": "Verzoek annuleren",
+      "title": "Verbinding aanvragen",
+      "description": "Stel uzelf voor en deel waar u graag aan wilt werken.",
+      "placeholder": "Hoi, ik zou graag willen praten over…",
+      "sending": "Versturen…",
+      "requestConnection": "Verbinding aanvragen",
+      "notAccepting": "Accepteert op dit moment geen nieuwe cliënten."
+    },
+    "toasts": {
+      "requestSentTitle": "Verzoek verstuurd",
+      "requestSentDesc": "De therapeut beoordeelt uw verzoek. U kunt de status volgen bij Verbindingen.",
+      "errorTitle": "Fout",
+      "sendFailed": "Versturen van verzoek is mislukt.",
+      "cancelledTitle": "Verzoek geannuleerd",
+      "cancelledDesc": "U kunt op elk moment een nieuw verzoek versturen.",
+      "cancelFailed": "Annuleren van verzoek is mislukt."
+    },
+    "verifiedBadge": "Geverifieerd",
+    "yearsExperience": "{{years}}+ jaar ervaring",
+    "worksWithClientsIn": "Werkt met cliënten in {{list}}",
+    "accepting": "Accepteert nieuwe cliënten",
+    "notCurrentlyAccepting": "Momenteel niet beschikbaar",
+    "aboutName": "Over {{firstName}}",
+    "shortIntroduction": "Korte introductie",
+    "areasICanHelpWith": "Gebieden waarmee ik kan helpen",
+    "whoIWorkWith": "Met wie ik werk",
+    "goodFitIf": "U past mogelijk goed bij mij als…",
+    "howIWork": "Hoe ik werk",
+    "approachesIDrawOn": "Benaderingen die ik gebruik",
+    "myStyle": "Mijn stijl",
+    "whatToExpect": "Wat te verwachten",
+    "experience": "Ervaring",
+    "yearsOfPractice": "{{years}}+ jaar praktijkervaring",
+    "verifiedByTheralink": "Geverifieerd door Theralink",
+    "practicalInformation": "Praktische informatie",
+    "fee": "Tarief",
+    "perSession": "per sessie",
+    "sessionLength": "Sessieduur",
+    "minutesValue": "{{minutes}} minuten",
+    "formats": "Formats",
+    "timeZone": "Tijdzone",
+    "responseTimeLabel": "Reactietijd",
+    "slidingScale": "Variabel tarief",
+    "availableOnRequest": "Op aanvraag beschikbaar",
+    "languages": "Talen",
+    "accessibilityLabel": "Toegankelijkheid:",
+    "clientLocationsAccepted": "Geaccepteerde locaties van cliënten",
+    "weeklyAvailability": "Wekelijkse beschikbaarheid",
+    "inclusivitySpecialisms": "Inclusiviteit & specialismen",
+    "worksInLanguages": "Werkt in {{count}} talen",
+    "clientReviews": "Beoordelingen van cliënten",
+    "introVideoTitle": "Introductie van de therapeut"
   }
 }

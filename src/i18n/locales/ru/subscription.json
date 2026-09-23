@@ -64,5 +64,79 @@
     "referrals": "Ваши рефералы",
     "pending": "Ожидание",
     "converted": "Конвертирован"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Прерывание спирали",
+        "benefit": "Неограниченная кризисная поддержка, когда она нужна больше всего"
+      },
+      "calmNow": {
+        "title": "Успокоиться сейчас",
+        "benefit": "Неограниченные персонализированные техники успокоения"
+      },
+      "aiChat": {
+        "title": "Проверки с ИИ",
+        "benefit": "Неограниченные разговоры с вашим ИИ-компаньоном"
+      }
+    },
+    "dailyLimitReached": "Дневной лимит исчерпан",
+    "usedAllowance": "Вы использовали дневную квоту для «{{feature}}».",
+    "resetsIn_one": "Обновится через {{count}} час",
+    "resetsIn_other": "Обновится через {{count}} часов",
+    "upgradeToPremium": "Перейти на Premium",
+    "monthly": "Ежемесячно",
+    "annual": "Ежегодно",
+    "perYear": "/год",
+    "maybeLater": "Может быть позже"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Ошибка",
+    "checkoutErrorDesc": "Не удалось начать оформление оплаты. Пожалуйста, попробуйте снова.",
+    "manageErrorDesc": "Не удалось открыть управление подпиской.",
+    "premiumActive": "Premium активна",
+    "renewsOn": "Продление {{date}}",
+    "manageSubscription": "Управление подпиской",
+    "upgradeToPremium": "Перейти на Premium",
+    "unlimitedAiChat": "Безлимитный чат с ИИ и не только",
+    "upgrade": "Улучшить",
+    "monthly": "Ежемесячно",
+    "annual": "Ежегодно",
+    "perMonth": "/месяц",
+    "perYear": "/год",
+    "subscribeMonthly": "Оформить помесячно",
+    "subscribeAnnually": "Оформить на год",
+    "premium": "Премиум"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Безлимитный коучинг с ИИ с сохранением памяти",
+      "unlimitedSpiralCalmNow": "Безлимитное прерывание спирали и «Успокоиться сейчас»",
+      "contextAware": "Контекстно-зависимые персонализированные ответы",
+      "nightMode": "Ночной режим",
+      "priorityAccess": "Приоритетный доступ к новым функциям"
+    },
+    "welcomeTitle": "Добро пожаловать в Premium! 🎉",
+    "thankYou": "Спасибо за подписку! Теперь у вас есть доступ ко всем премиум-функциям.",
+    "unlockedFeatures": "Ваши открытые функции:",
+    "receiptNotice": "Квитанция отправлена на вашу почту от Stripe.",
+    "tryAiCoaching": "Попробовать ИИ-коучинг сейчас",
+    "continueToDashboard": "Перейти в панель управления"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Дневной лимит исчерпан",
+    "usedAllMessages": "Вы использовали все {{limit}} бесплатных сообщений ИИ на сегодня. Перейдите на Premium для неограниченных разговоров.",
+    "upgradeToPremium": "Перейти на Premium",
+    "messagesLeft_one": "Осталось {{count}} сообщение на сегодня",
+    "messagesLeft_other": "Осталось {{count}} сообщений на сегодня",
+    "upgrade": "Улучшить"
+  },
+  "page": {
+    "meta": {
+      "title": "Подписка | Theralink",
+      "description": "Управляйте своей подпиской Theralink."
+    },
+    "backToDashboard": "Назад в панель управления",
+    "heading": "Подписка"
   }
 }

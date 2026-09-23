@@ -311,7 +311,8 @@
     "linkTerms": "이용 약관",
     "linkGdpr": "GDPR 성명",
     "builtFor": "치료사와 클라이언트를 위해 제작 · 영국",
-    "badgeUk": "영국"
+    "badgeUk": "영국",
+    "badgeGdpr": "GDPR"
   },
   "contactPage": {
     "title": "문의하기",
@@ -356,7 +357,8 @@
       "reflect": "성찰",
       "insights": "인사이트",
       "professional": "전문가",
-      "programme": "프로그램"
+      "programme": "프로그램",
+      "ai": "AI"
     },
     "features": {
       "dailyCheckIn": {
@@ -496,7 +498,14 @@
     "requirementsTitle": "자격 요건",
     "readyToMakeDifference": "변화를 만들 준비가 되셨나요?",
     "joinNetworkDesc": "검증된 치료사 네트워크에 합류해 정서적 웰빙을 향한 사람들의 여정을 도와주세요.",
-    "applyNow": "지금 지원하기"
+    "applyNow": "지금 지원하기",
+    "requirements": [
+      "정신건강 분야 면허 보유 전문가 (치료사, 상담사, 심리학자)",
+      "공인 기관에서 발급한 유효한 자격증",
+      "최소 2년의 임상 경험",
+      "윤리적 진료와 내담자 안전에 대한 헌신",
+      "원격 세션 제공 가능"
+    ]
   },
   "lensToggle": {
     "ariaLabel": "집중하고 있는 항목으로 필터링",
@@ -518,7 +527,8 @@
   },
   "notFound": {
     "message": "이런! 페이지를 찾을 수 없어요",
-    "returnHome": "홈으로 돌아가기"
+    "returnHome": "홈으로 돌아가기",
+    "title": "404"
   },
   "notificationsPage": {
     "pageTitle": "알림 · Theralink",

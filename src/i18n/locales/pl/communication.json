@@ -40,5 +40,8 @@
     "cancelSessionDescription": "Czy na pewno chcesz anulować tę sesję wideo? Tej czynności nie można cofnąć.",
     "keepSession": "Zachowaj sesję",
     "cancelSession": "Anuluj sesję"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Asystent Thera"
   }
 }

@@ -75,6 +75,7 @@
     "requestCancelled": "Verzoek geannuleerd",
     "couldNotCancelRequest": "Kon het verzoek niet annuleren.",
     "availability": "Beschikbaarheid",
+    "start": "Starten",
     "markComplete": "Markeren als voltooid",
     "useAvailabilityTab": "Gebruik het tabblad Beschikbaarheid om een sessie aan te vragen.",
     "selectSlotDesc": "Selecteer hieronder een beschikbaar tijdstip om een sessie met {{name}} aan te vragen.",
@@ -302,6 +303,7 @@
     "colTherapists": "Voor therapeuten",
     "colLegal": "Juridisch",
     "linkHowItWorks": "Hoe het werkt",
+    "linkPrivacy": "Privacy",
     "linkGetStarted": "Aan de slag",
     "linkTherapistPage": "Therapeutpagina",
     "linkEarlyAccess": "Vroege toegang",
@@ -349,6 +351,10 @@
     },
     "tags": {
       "core": "Kern",
+      "ai": "AI",
+      "tools": "Tools",
+      "community": "Community",
+      "crisis": "Crisis",
       "reflect": "Reflecteren",
       "insights": "Inzichten",
       "professional": "Professioneel",
@@ -425,6 +431,7 @@
   },
   "becomeTherapistPage": {
     "signIn": "Inloggen",
+    "dashboard": "Dashboard",
     "heroBadge": "Sluit je aan bij ons netwerk van geverifieerde therapeuten",
     "heroTitle": "Help mensen helen. op jouw voorwaarden.",
     "heroSubtitle": "Sluit je aan bij het professionele netwerk van Theralink en ondersteun cliënten tussen sessies door met evidence-based tools, AI-gestuurde sessievoorbereiding en emotionele inzichten in real time.",
@@ -440,6 +447,7 @@
     "applicationNotApproved": "Aanvraag niet goedgekeurd",
     "thankYouForApplying": "Bedankt voor je aanmelding bij Theralink.",
     "notApprovedExplanation": "Na het beoordelen van je aanvraag kunnen we deze op dit moment niet goedkeuren. Dit kan komen door ontbrekende informatie, verificatievereisten of onze huidige toelatingscriteria.",
+    "feedback": "Feedback",
     "updateAndReapply": "Aanvraag bijwerken & opnieuw indienen",
     "reapplyFromStart": "Opnieuw aanvragen vanaf het begin",
     "reapplyDesc": "Je nieuwe aanvraag begint opnieuw vanaf het begin.",
@@ -518,6 +526,7 @@
     }
   },
   "notFound": {
+    "title": "404",
     "message": "Oeps! Pagina niet gevonden",
     "returnHome": "Terug naar home"
   },
@@ -587,6 +596,7 @@
       "secondaryAction": "Cognitieve vaardigheden"
     },
     "crisis": {
+      "feeling": "In crisis",
       "primaryAction": "Noodkalmte-tools",
       "secondaryAction": "Hulp krijgen-middelen"
     }

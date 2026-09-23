@@ -102,5 +102,123 @@
   "tagExit.describeTrigger": "Or describe what triggered this...",
   "tagExit.continue": "Continue",
   "spiralChat.okayForNow": "I'm okay for now",
-  "spiralChat.shareMind": "Share what's on your mind..."
+  "spiralChat.shareMind": "Share what's on your mind...",
+  "crisisEscalation": {
+    "notAlone": "Вы не одни",
+    "message": "То, что вы чувствуете, важно. Пожалуйста, поговорите с тем, кто может помочь, прямо сейчас.",
+    "viewAllResources": "Смотреть все кризисные ресурсы",
+    "continueWithTools": "Продолжить с инструментами поддержки",
+    "resources": {
+      "samaritans": {
+        "description": "Бесплатно, круглосуточно, конфиденциально",
+        "name": "Samaritans",
+        "display": "116 123"
+      },
+      "crisisTextLine": {
+        "description": "Поддержка через сообщения, круглосуточно",
+        "display": "Отправьте SHOUT на 85258",
+        "name": "Crisis Text Line"
+      },
+      "emergencyServices": {
+        "name": "Экстренные службы",
+        "description": "Непосредственная опасность",
+        "display": "999"
+      }
+    }
+  },
+  "customSituationAI": {
+    "analysing": "Анализируем вашу ситуацию...",
+    "hereIsWhatISee": "Вот что я вижу",
+    "talkToThera": "Обсудить это с Thera",
+    "continue": "Продолжить",
+    "fallbackAnalysis": "Я вижу, что вам сейчас непросто. Вот что может помочь прямо сейчас:\n\n1. **Заземлитесь**. Поставьте обе ноги твёрдо на пол, сделайте три медленных вдоха\n2. **Назовите, что вы чувствуете**. Скажите это вслух: «Я чувствую...»\n3. **Одно маленькое действие**. Выпейте воды, выйдите на улицу или напишите тому, кому доверяете\n\nВам не нужно разбираться со всем прямо сейчас."
+  },
+  "followUpScheduler": {
+    "checkInLater": "Напомнить позже?",
+    "description": "Мы можем отправить вам мягкое напоминание через 2 часа, чтобы узнать, как вы себя чувствуете.",
+    "yesRemindMe": "Да, напомните мне",
+    "scheduling": "Планирование...",
+    "skip": "Пропустить",
+    "confirmed": "Мы напомним о себе через 2 часа"
+  },
+  "interruptPhase": {
+    "thisIsASpiral": "Это спираль.",
+    "youAreHere": "Вы здесь."
+  },
+  "reflectionCapture": {
+    "quickReflection": "Быстрое размышление",
+    "whatDidYouLearn": "Что вы узнали?",
+    "almostDone": "Почти готово",
+    "whatHelpedMost": "Что помогло больше всего?",
+    "learningOptions": {
+      "handle": "Я справлюсь",
+      "support": "Мне нужна поддержка",
+      "rest": "Мне нужен отдых",
+      "pass": "Это пройдёт"
+    },
+    "helpfulOptions": {
+      "breathing": "Дыхание",
+      "naming": "Назвать это",
+      "reframing": "Переосмысление",
+      "action": "Шаг действия",
+      "thera": "Разговор с Thera"
+    }
+  },
+  "regulatePhase": {
+    "breatheIn": "Вдох",
+    "hold": "Задержка",
+    "breatheOut": "Выдох"
+  },
+  "situationProtocol": {
+    "stageProgress": "{{name}}. Этап {{current}}/{{total}}",
+    "ready": "Готово",
+    "next": "Далее →",
+    "continue": "Продолжить"
+  },
+  "spiralSessionModal": {
+    "dialogTitle": "Прерывание спирали"
+  },
+  "sequencePage": {
+    "breathing": {
+      "breatheIn": "Медленно вдохните...",
+      "hold": "Задержите дыхание...",
+      "breatheOut": "Медленно выдохните...",
+      "safeHere": "Вы в безопасности. Вы здесь."
+    },
+    "grounding": {
+      "see": "Оглянитесь вокруг. Назовите 5 предметов, которые видите.",
+      "touch": "Прикоснитесь к чему-то рядом. Отметьте 4 текстуры.",
+      "listen": "Прислушайтесь. Отметьте 3 звука вокруг вас.",
+      "smell": "Отметьте 2 запаха, которые чувствуете.",
+      "taste": "Отметьте 1 вкус, который чувствуете.",
+      "groundedPresent": "Вы заземлены. Вы присутствуете."
+    },
+    "bodyScan": {
+      "feet": "Почувствуйте свои ноги на земле.",
+      "legs": "Расслабьте ноги. Позвольте им быть тяжёлыми.",
+      "belly": "Расслабьте живот. Отпустите напряжение.",
+      "shoulders": "Опустите плечи вниз.",
+      "jaw": "Разожмите челюсть.",
+      "forehead": "Расслабьте лоб.",
+      "settling": "Ваше тело успокаивается."
+    },
+    "exitCalmingExercise": "Выйти из упражнения на успокоение",
+    "safeHereTitle": "Здесь вы в безопасности",
+    "chooseWhatFeelsRight": "Выберите то, что кажется вам подходящим сейчас.",
+    "startBreathingAria": "Начать «Сброс дыхания»: 60 секунд ритмичного дыхания",
+    "breathingResetTitle": "Сброс дыхания",
+    "breathingResetDesc": "60 секунд ритмичного дыхания",
+    "startGroundingAria": "Начать заземление «5-4-3-2-1»: упражнение на сенсорное осознавание",
+    "groundingTitle": "Заземление «5-4-3-2-1»",
+    "groundingDesc": "Упражнение на сенсорное осознавание",
+    "startBodyScanAria": "Начать быстрое сканирование тела: снятие напряжения за 45 секунд",
+    "bodyScanTitle": "Быстрое сканирование тела",
+    "bodyScanDesc": "Снятие напряжения за 45 секунд",
+    "wantToTalkInstead": "Хотите вместо этого поговорить об этом?",
+    "youDidIt": "У вас получилось",
+    "takeAMoment": "Уделите себе момент. Вы здесь. Всё хорошо.",
+    "tryAnotherExercise": "Попробовать другое упражнение",
+    "feelingBetter": "Мне уже лучше",
+    "stillStrugglingTalk": "Всё ещё тяжело? Поговорите об этом"
+  }
 }

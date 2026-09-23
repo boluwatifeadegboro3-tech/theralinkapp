@@ -64,5 +64,79 @@
     "referrals": "Twoje polecenia",
     "pending": "Oczekujące",
     "converted": "Zrealizowane"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Przerwanie spirali",
+        "benefit": "Nieograniczone wsparcie kryzysowe, gdy najbardziej go potrzebujesz"
+      },
+      "calmNow": {
+        "title": "Uspokój się teraz",
+        "benefit": "Nieograniczone, spersonalizowane techniki uspokajające"
+      },
+      "aiChat": {
+        "title": "Check-iny AI",
+        "benefit": "Nieograniczone rozmowy z Twoim asystentem AI"
+      }
+    },
+    "dailyLimitReached": "Osiągnięto dzienny limit",
+    "usedAllowance": "Wykorzystałeś/aś swój dzienny limit funkcji {{feature}}.",
+    "resetsIn_one": "Odnawia się za {{count}} godzinę",
+    "resetsIn_other": "Odnawia się za {{count}} godzin",
+    "upgradeToPremium": "Przejdź na Premium",
+    "monthly": "Miesięczny",
+    "annual": "Roczny",
+    "perYear": "/rok",
+    "maybeLater": "Może później"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Błąd",
+    "checkoutErrorDesc": "Nie udało się rozpocząć płatności. Spróbuj ponownie.",
+    "manageErrorDesc": "Nie udało się otworzyć zarządzania subskrypcją.",
+    "premiumActive": "Premium aktywne",
+    "renewsOn": "Odnawia się {{date}}",
+    "manageSubscription": "Zarządzaj subskrypcją",
+    "upgradeToPremium": "Przejdź na Premium",
+    "unlimitedAiChat": "Nieograniczony czat z AI i więcej",
+    "upgrade": "Przejdź na wyższy plan",
+    "monthly": "Miesięczny",
+    "annual": "Roczny",
+    "perMonth": "/miesiąc",
+    "perYear": "/rok",
+    "subscribeMonthly": "Subskrybuj miesięcznie",
+    "subscribeAnnually": "Subskrybuj rocznie",
+    "premium": "Premium"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Nieograniczony coaching AI z pamięcią",
+      "unlimitedSpiralCalmNow": "Nieograniczone Przerwanie spirali i Uspokój się teraz",
+      "contextAware": "Spersonalizowane odpowiedzi uwzględniające kontekst",
+      "nightMode": "Tryb nocny",
+      "priorityAccess": "Priorytetowy dostęp do nowych funkcji"
+    },
+    "welcomeTitle": "Witamy w Premium! 🎉",
+    "thankYou": "Dziękujemy za subskrypcję! Masz teraz dostęp do wszystkich funkcji Premium.",
+    "unlockedFeatures": "Twoje odblokowane funkcje:",
+    "receiptNotice": "Potwierdzenie płatności zostało wysłane na Twój e-mail przez Stripe.",
+    "tryAiCoaching": "Wypróbuj coaching AI już teraz",
+    "continueToDashboard": "Przejdź do panelu"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Osiągnięto dzienny limit",
+    "usedAllMessages": "Wykorzystałeś/aś wszystkie {{limit}} darmowych wiadomości AI na dziś. Przejdź na Premium, aby prowadzić nieograniczone rozmowy.",
+    "upgradeToPremium": "Przejdź na Premium",
+    "messagesLeft_one": "Pozostała {{count}} wiadomość na dziś",
+    "messagesLeft_other": "Pozostało {{count}} wiadomości na dziś",
+    "upgrade": "Przejdź na wyższy plan"
+  },
+  "page": {
+    "meta": {
+      "title": "Subskrypcja | Theralink",
+      "description": "Zarządzaj swoją subskrypcją Theralink."
+    },
+    "backToDashboard": "Powrót do panelu",
+    "heading": "Subskrypcja"
   }
 }

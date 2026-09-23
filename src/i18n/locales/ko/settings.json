@@ -294,7 +294,31 @@
       "liveClientsDescription": "이제 클라이언트가 당신을 찾고 메시지를 보낼 수 있습니다.",
       "profileDeletedTitle": "공개 프로필이 삭제되었습니다",
       "profileDeletedDescription": "더 이상 치료사 찾기 페이지에 등록되어 있지 않습니다."
-    }
+    },
+    "bioCounter": "{{count}}/280",
+    "modalitySuggestions": [
+      "통합적 접근",
+      "인지행동치료(CBT)",
+      "정신역동",
+      "인간중심",
+      "인본주의",
+      "EMDR",
+      "스키마 치료"
+    ],
+    "languageOptions": [
+      "영어",
+      "스페인어",
+      "프랑스어",
+      "독일어",
+      "이탈리아어",
+      "포르투갈어",
+      "폴란드어",
+      "아랍어",
+      "우르두어",
+      "힌디어",
+      "중국어",
+      "광둥어"
+    ]
   },
   "notificationSettingsCard": {
     "title": "알림",
@@ -454,6 +478,7 @@
       "verificationFailedTitle": "인증에 실패했습니다",
       "disableFailedTitle": "비활성화하지 못했습니다",
       "disabledTitle": "2단계 인증이 꺼졌습니다"
-    }
+    },
+    "codePlaceholder": "123456"
   }
 }

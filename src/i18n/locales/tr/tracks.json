@@ -70,13 +70,18 @@
     "heading": "Kitaplık",
     "description": "Geri dönülecek bir yer, bir müfredat değil. Buradaki hiçbir şeyin bitirilmesi gerekmez. Şu anda size yardımcı olana dokunun.",
     "programsDescription": "Kaygı, düşük ruh hali, duygusal düzenleme ve daha fazlası hakkında daha uzun yolculuklar. İstediğiniz sırada okuyun. Kaybedilecek bir seri yok.",
-    "footer": "Bugün atlamanıza izin var."
+    "footer": "Bugün atlamanıza izin var.",
+    "backAriaLabel": "Geri",
+    "programsTitle": "Programlar"
   },
   "bookmarkButton": {
     "removedToast": "Favorilerden kaldırıldı",
     "errorDescription": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
     "ariaRemove": "Favorilerden kaldır",
-    "ariaAdd": "Favorilere ekle"
+    "ariaAdd": "Favorilere ekle",
+    "addedToast": "Favorilere eklendi",
+    "errorTitle": "Hata",
+    "saved": "Kaydedildi"
   },
   "guidedPracticeTimer": {
     "guidance": {
@@ -86,24 +91,35 @@
       "t60": "Yarı yoldasınız. Bedeninizin şimdi nasıl hissettiğini fark edin.",
       "t75": "Düşüncelerin bulutlar gibi geçmesine izin verin.",
       "t90": "Dikkatinizi bu ana geri getiriyorsunuz.",
-      "t105": "Neredeyse bitti. Bununla kaldınız."
+      "t105": "Neredeyse bitti. Bununla kaldınız.",
+      "t45": "Harika gidiyorsunuz. Sadece burada olun."
     },
     "practiceComplete": "Pratik Tamamlandı",
     "stayedPresent": "{{minutes}} dakika boyunca anda kaldınız. Bu güç ister.",
     "breatheIn": "Nefes alın...",
-    "noPressure": "Baskı yok. İstediğiniz zaman kapatın."
+    "noPressure": "Baskı yok. İstediğiniz zaman kapatın.",
+    "hold": "Tutun...",
+    "breatheOut": "Nefes verin..."
   },
   "lessonCard": {
     "ttsPurposePrefix": "Amaç: {{purpose}}. ",
     "ariaLoadingAudio": "Ses yükleniyor",
     "ariaPlayAudio": "Bu ders için sesi oynat",
-    "purposeLabel": "Amaç: {{purpose}}"
+    "purposeLabel": "Amaç: {{purpose}}",
+    "audioIssueTitle": "Ses oynatma sorunu",
+    "srLessonNumber": "Ders {{number}}: ",
+    "ttsLessonIntro": "Ders {{number}}. {{title}}. {{content}}.",
+    "ttsExercisePrefix": " Egzersiz: {{name}}. ",
+    "ariaPauseAudio": "Sesi duraklat",
+    "exerciseLabel": "Egzersiz",
+    "instructionsLabel": "Talimatlar"
   },
   "moduleContent": {
     "timeAnchor": {
       "midday": "Öğle",
       "evening": "Akşam",
-      "anytime": "Her Zaman"
+      "anytime": "Her Zaman",
+      "morning": "Sabah"
     },
     "previous": "Önceki",
     "takeYourTime": "Her ders için zamanınızı alın.",
@@ -116,19 +132,30 @@
     "enoughForNow": "Şimdilik bu yeterli.",
     "ttsWhyThisHappens": "Bu neden oluyor.",
     "ttsWhatToDo": "Ne yapmalı.",
-    "ttsLowEnergyPrefix": "Bugün ağır geliyorsa, bu hâlâ sayılır: {{option}}"
+    "ttsLowEnergyPrefix": "Bugün ağır geliyorsa, bu hâlâ sayılır: {{option}}",
+    "audioIssueTitle": "Ses oynatma sorunu",
+    "lessonFallbackTitle": "Ders {{number}}",
+    "lessonProgress": "Ders {{current}} / {{total}}",
+    "goToLesson": "{{number}}. derse git",
+    "next": "Sonraki",
+    "estimatedDuration": "~5 dk",
+    "pause": "Duraklat",
+    "listen": "Dinle"
   },
   "moduleFeedback": {
     "question": "Bu bugün yardımcı oldu mu?",
     "subtitle": "Dürüst yanıtınız size daha iyi destek olmamıza yardımcı oluyor.",
     "yes": "Evet",
     "no": "Hayır",
-    "skip": "Şimdilik atla"
+    "skip": "Şimdilik atla",
+    "somewhat": "Biraz"
   },
   "moduleView": {
     "backToTrack": "{{trackName}} parkuruna dön",
     "completed": "Tamamlandı",
-    "markAsComplete": "Tamamlandı Olarak İşaretle"
+    "markAsComplete": "Tamamlandı Olarak İşaretle",
+    "trackLessonProgress": "{{trackName}} · Ders {{current}} / {{total}}",
+    "practiceWithGuidance": "Rehberli Pratik Yap (2 dk)"
   },
   "outcomeStatement": {
     "position": {
@@ -164,8 +191,14 @@
     "days": {
       "tuesday": "Salı",
       "wednesday": "Çarşamba",
-      "thursday": "Perşembe"
-    }
+      "thursday": "Perşembe",
+      "sunday": "Pazar",
+      "monday": "Pazartesi",
+      "friday": "Cuma",
+      "saturday": "Cumartesi"
+    },
+    "spotsAvailable_one": "{{count}} yer mevcut",
+    "spotsAvailable_other": "{{count}} yer mevcut"
   },
   "trackFinder": {
     "heading": "Şu anda neler yaşadığınızı bize anlatın",
@@ -220,7 +253,8 @@
           "description": "Tükenmişliğinizi 3 klinik boyutta ölçün"
         },
         "energyAudit": {
-          "description": "Her gün enerjinizi neyin tükettiğini ve neyin yenilediğini haritalayın"
+          "description": "Her gün enerjinizi neyin tükettiğini ve neyin yenilediğini haritalayın",
+          "name": "Enerji Denetimi"
         }
       },
       "depression": {
@@ -257,7 +291,8 @@
           "description": "Stresli düşünceleri belirlenmiş bir zaman dilimine hapsedin"
         },
         "energyAudit": {
-          "description": "Enerjinizi neyin tükettiğini belirleyin ve dengeyi yeniden sağlayın"
+          "description": "Enerjinizi neyin tükettiğini belirleyin ve dengeyi yeniden sağlayın",
+          "name": "Enerji Denetimi"
         }
       },
       "relationships": {
@@ -359,7 +394,13 @@
     "saveFeedbackError": "Geri bildiriminiz kaydedilemedi, ancak ilerlemeniz yine de kaydedildi.",
     "premiumGate": {
       "title": "Rehberli Parkurlar Premium Bir Özelliktir",
-      "description": "Kalıcı beceriler geliştirmenize yardımcı olacak yapılandırılmış modüllerle tüm rehberli kendi kendine yardım parkurlarının kilidini açın."
+      "description": "Kalıcı beceriler geliştirmenize yardımcı olacak yapılandırılmış modüllerle tüm rehberli kendi kendine yardım parkurlarının kilidini açın.",
+      "features": [
+        "6+ yapılandırılmış öğrenme parkuru",
+        "Uzmanlarca tasarlanmış modüller",
+        "İlerleme takibi ve kilometre taşları",
+        "Kişiselleştirilmiş tempo"
+      ]
     }
   }
 }

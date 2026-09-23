@@ -64,5 +64,79 @@
     "referrals": "Твої реферали",
     "pending": "В очікуванні",
     "converted": "Конвертовано"
+  },
+  "featureLimitOverlay": {
+    "features": {
+      "spiral": {
+        "title": "Зупинка спіралі",
+        "benefit": "Необмежена кризова підтримка тоді, коли вона найбільш потрібна"
+      },
+      "calmNow": {
+        "title": "Заспокоїтись зараз",
+        "benefit": "Необмежені персоналізовані техніки заспокоєння"
+      },
+      "aiChat": {
+        "title": "AI чек-іни",
+        "benefit": "Необмежені розмови з вашим AI-помічником"
+      }
+    },
+    "dailyLimitReached": "Досягнуто денного ліміту",
+    "usedAllowance": "Ви вичерпали свою денну квоту на {{feature}}.",
+    "resetsIn_one": "Оновиться через {{count}} годину",
+    "resetsIn_other": "Оновиться через {{count}} годин",
+    "upgradeToPremium": "Перейти на Преміум",
+    "monthly": "Щомісяця",
+    "annual": "Щорічно",
+    "perYear": "/рік",
+    "maybeLater": "Можливо, пізніше"
+  },
+  "subscriptionCard": {
+    "checkoutErrorTitle": "Помилка",
+    "checkoutErrorDesc": "Не вдалося розпочати оформлення. Будь ласка, спробуйте ще раз.",
+    "manageErrorDesc": "Не вдалося відкрити керування підпискою.",
+    "premiumActive": "Преміум активний",
+    "renewsOn": "Поновлюється {{date}}",
+    "manageSubscription": "Керувати підпискою",
+    "upgradeToPremium": "Перейти на Преміум",
+    "unlimitedAiChat": "Необмежений AI-чат та інше",
+    "upgrade": "Перейти на вищий рівень",
+    "premium": "Преміум",
+    "monthly": "Щомісяця",
+    "annual": "Щорічно",
+    "perMonth": "/місяць",
+    "perYear": "/рік",
+    "subscribeMonthly": "Оформити місячну підписку",
+    "subscribeAnnually": "Оформити річну підписку"
+  },
+  "subscriptionSuccessModal": {
+    "features": {
+      "unlimitedCoaching": "Необмежений AI-коучинг з пам'яттю",
+      "unlimitedSpiralCalmNow": "Необмежена Зупинка спіралі та Заспокоїтись зараз",
+      "contextAware": "Контекстно-залежні персоналізовані відповіді",
+      "nightMode": "Нічний режим",
+      "priorityAccess": "Пріоритетний доступ до нових функцій"
+    },
+    "welcomeTitle": "Ласкаво просимо до Преміум! 🎉",
+    "thankYou": "Дякуємо за підписку! Тепер у вас є доступ до всіх преміум-функцій.",
+    "unlockedFeatures": "Ваші відкриті функції:",
+    "receiptNotice": "Квитанцію надіслано на вашу електронну пошту від Stripe.",
+    "tryAiCoaching": "Спробувати AI-коучинг зараз",
+    "continueToDashboard": "Перейти до панелі керування"
+  },
+  "usageLimitBanner": {
+    "dailyLimitReached": "Досягнуто денного ліміту",
+    "usedAllMessages": "Ви використали всі {{limit}} безкоштовних AI-повідомлень на сьогодні. Перейдіть на Преміум для необмежених розмов.",
+    "upgradeToPremium": "Перейти на Преміум",
+    "messagesLeft_one": "Залишилося {{count}} повідомлення сьогодні",
+    "messagesLeft_other": "Залишилося {{count}} повідомлень сьогодні",
+    "upgrade": "Перейти на вищий рівень"
+  },
+  "page": {
+    "meta": {
+      "title": "Підписка | Theralink",
+      "description": "Керуйте своєю підпискою Theralink."
+    },
+    "backToDashboard": "Повернутися до панелі керування",
+    "heading": "Підписка"
   }
 }

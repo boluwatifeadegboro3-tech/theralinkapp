@@ -74,102 +74,318 @@
   },
   "actions": {
     "spiralling": {
-      "coldWater": { "label": "Spryskaj twarz zimną wodą", "body": "Wyprowadza układ nerwowy z pętli. Wystarczy 10 sekund." },
-      "stepOutside": { "label": "Wyjdź na chwilę na zewnątrz", "body": "Zmiana powietrza, zmiana światła. Nawet drzwi się liczą." },
-      "coldReset": { "label": "Wypróbuj 30-sekundowy reset na zimno", "body": "Prowadzony reset na sytuacje, gdy samo oddychanie nie wystarcza." },
-      "callSomeone": { "label": "Zadzwoń lub napisz do kogoś", "body": "Nie musi być o tym. Samo usłyszenie głosu może uziemić." },
-      "tryGrounding": { "label": "Wypróbuj zamiast tego uziemienie", "body": "5-4-3-2-1 przez zmysły, jeden po drugim." },
-      "talkToThera": { "label": "Porozmawiaj z Therą", "body": "Powiedz na głos lub napisz, co się kręci w głowie. Nazwanie tego spowalnia." }
+      "coldWater": {
+        "label": "Spryskaj twarz zimną wodą",
+        "body": "Wyprowadza układ nerwowy z pętli. Wystarczy 10 sekund."
+      },
+      "stepOutside": {
+        "label": "Wyjdź na chwilę na zewnątrz",
+        "body": "Zmiana powietrza, zmiana światła. Nawet drzwi się liczą."
+      },
+      "coldReset": {
+        "label": "Wypróbuj 30-sekundowy reset na zimno",
+        "body": "Prowadzony reset na sytuacje, gdy samo oddychanie nie wystarcza."
+      },
+      "callSomeone": {
+        "label": "Zadzwoń lub napisz do kogoś",
+        "body": "Nie musi być o tym. Samo usłyszenie głosu może uziemić."
+      },
+      "tryGrounding": {
+        "label": "Wypróbuj zamiast tego uziemienie",
+        "body": "5-4-3-2-1 przez zmysły, jeden po drugim."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Powiedz na głos lub napisz, co się kręci w głowie. Nazwanie tego spowalnia."
+      }
     },
     "overwhelmed": {
-      "stepOutside": { "label": "Wyjdź na chwilę na zewnątrz", "body": "Opuść pomieszczenie, w którym jest lista, choćby na chwilę." },
-      "drinkWater": { "label": "Wypij pełną szklankę wody", "body": "Małe, wykonalne, zrobione. To liczy się teraz jako sukces." },
-      "stretch": { "label": "Rozciągnij ręce nad głową", "body": "20 sekund. Ramiona w dół, wydech przy opuszczaniu." },
-      "tryGrounding": { "label": "Wypróbuj zamiast tego uziemienie", "body": "Wróć do swojego ciała, zanim wrócisz do listy." },
-      "writeLine": { "label": "Napisz tylko jedną linijkę", "body": "Nie plan. Tylko to, co teraz jest najgłośniejsze." },
-      "talkToThera": { "label": "Porozmawiaj z Therą", "body": "Pozwól komuś innemu pomóc uporządkować stos." }
+      "stepOutside": {
+        "label": "Wyjdź na chwilę na zewnątrz",
+        "body": "Opuść pomieszczenie, w którym jest lista, choćby na chwilę."
+      },
+      "drinkWater": {
+        "label": "Wypij pełną szklankę wody",
+        "body": "Małe, wykonalne, zrobione. To liczy się teraz jako sukces."
+      },
+      "stretch": {
+        "label": "Rozciągnij ręce nad głową",
+        "body": "20 sekund. Ramiona w dół, wydech przy opuszczaniu."
+      },
+      "tryGrounding": {
+        "label": "Wypróbuj zamiast tego uziemienie",
+        "body": "Wróć do swojego ciała, zanim wrócisz do listy."
+      },
+      "writeLine": {
+        "label": "Napisz tylko jedną linijkę",
+        "body": "Nie plan. Tylko to, co teraz jest najgłośniejsze."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Pozwól komuś innemu pomóc uporządkować stos."
+      }
     },
     "ground": {
-      "holdCold": { "label": "Potrzymaj coś zimnego", "body": "Lód, zimny napój, zimna woda na nadgarstkach." },
-      "pressFeet": { "label": "Dociśnij stopy do podłogi", "body": "Zauważ rzeczywisty kontakt. Naciśnij w dół przez kilka sekund." },
-      "nameSounds": { "label": "Nazwij trzy dźwięki, które słyszysz", "body": "Bliski, daleki, znowu bliski. Nie musisz ich identyfikować." },
-      "coldWaterTool": { "label": "Zimna woda", "body": "Chlust na twarz resetuje szybciej niż większość narzędzi." },
-      "slowerBreathing": { "label": "Wypróbuj wolniejszy wzorzec oddychania", "body": "Dłuższy wydech niż wdech, kilka rund." },
-      "talkToThera": { "label": "Porozmawiaj z Therą", "body": "Powiedz na głos, gdzie jesteś i co jest wokół ciebie." }
+      "holdCold": {
+        "label": "Potrzymaj coś zimnego",
+        "body": "Lód, zimny napój, zimna woda na nadgarstkach."
+      },
+      "pressFeet": {
+        "label": "Dociśnij stopy do podłogi",
+        "body": "Zauważ rzeczywisty kontakt. Naciśnij w dół przez kilka sekund."
+      },
+      "nameSounds": {
+        "label": "Nazwij trzy dźwięki, które słyszysz",
+        "body": "Bliski, daleki, znowu bliski. Nie musisz ich identyfikować."
+      },
+      "coldWaterTool": {
+        "label": "Zimna woda",
+        "body": "Chlust na twarz resetuje szybciej niż większość narzędzi."
+      },
+      "slowerBreathing": {
+        "label": "Wypróbuj wolniejszy wzorzec oddychania",
+        "body": "Dłuższy wydech niż wdech, kilka rund."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Powiedz na głos, gdzie jesteś i co jest wokół ciebie."
+      }
     },
     "faraway": {
-      "holdTexture": { "label": "Potrzymaj coś o wyraźnej fakturze", "body": "Tkanina, ściana, twoje własne dłonie. Zauważ szczegół." },
-      "sayNameDate": { "label": "Powiedz na głos swoje imię i dzisiejszą datę", "body": "Małe fakty przyciągają cię z powrotem do pokoju." },
-      "splashWater": { "label": "Spryskaj twarz zimną wodą", "body": "Ostry, fizyczny punkt zaczepienia z powrotem w twoim ciele." },
-      "slowBodyScan": { "label": "Powolne skanowanie ciała", "body": "Przenoś uwagę przez ciało, kawałek po kawałku." },
-      "stepOutside": { "label": "Wyjdź na chwilę na zewnątrz", "body": "Świeże powietrze i zmiana otoczenia mogą cię przyciągnąć z powrotem." },
-      "talkToThera": { "label": "Porozmawiaj z Therą", "body": "Opisz, jak teraz czuje się to oddalenie." }
+      "holdTexture": {
+        "label": "Potrzymaj coś o wyraźnej fakturze",
+        "body": "Tkanina, ściana, twoje własne dłonie. Zauważ szczegół."
+      },
+      "sayNameDate": {
+        "label": "Powiedz na głos swoje imię i dzisiejszą datę",
+        "body": "Małe fakty przyciągają cię z powrotem do pokoju."
+      },
+      "splashWater": {
+        "label": "Spryskaj twarz zimną wodą",
+        "body": "Ostry, fizyczny punkt zaczepienia z powrotem w twoim ciele."
+      },
+      "slowBodyScan": {
+        "label": "Powolne skanowanie ciała",
+        "body": "Przenoś uwagę przez ciało, kawałek po kawałku."
+      },
+      "stepOutside": {
+        "label": "Wyjdź na chwilę na zewnątrz",
+        "body": "Świeże powietrze i zmiana otoczenia mogą cię przyciągnąć z powrotem."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Opisz, jak teraz czuje się to oddalenie."
+      }
     },
     "anger": {
-      "shakeHands": { "label": "Mocno potrząśnij dłońmi", "body": "15 sekund. Pozwól napięciu opuścić dłonie." },
-      "stepOutside": { "label": "Wyjdź na zewnątrz lub do innego pokoju", "body": "Dystans od bodźca, nawet na minutę, pomaga." },
-      "moveBody": { "label": "Przepuść to przez ciało", "body": "90 sekund pięści, oddechu, ruchu." },
-      "drinkWater": { "label": "Wypij trochę zimnej wody", "body": "Mały fizyczny reset, gdy gorączka opada." },
-      "writeCantSay": { "label": "Napisz to, czego nie możesz powiedzieć", "body": "Prywatne. Nikt tego nie widzi. Wyrzuć to na papier." },
-      "talkToThera": { "label": "Porozmawiaj z Therą", "body": "Powiedz, co przekroczyło granicę, bez publiczności." }
+      "shakeHands": {
+        "label": "Mocno potrząśnij dłońmi",
+        "body": "15 sekund. Pozwól napięciu opuścić dłonie."
+      },
+      "stepOutside": {
+        "label": "Wyjdź na zewnątrz lub do innego pokoju",
+        "body": "Dystans od bodźca, nawet na minutę, pomaga."
+      },
+      "moveBody": {
+        "label": "Przepuść to przez ciało",
+        "body": "90 sekund pięści, oddechu, ruchu."
+      },
+      "drinkWater": {
+        "label": "Wypij trochę zimnej wody",
+        "body": "Mały fizyczny reset, gdy gorączka opada."
+      },
+      "writeCantSay": {
+        "label": "Napisz to, czego nie możesz powiedzieć",
+        "body": "Prywatne. Nikt tego nie widzi. Wyrzuć to na papier."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Powiedz, co przekroczyło granicę, bez publiczności."
+      }
     },
     "grief": {
-      "sitWithPhoto": { "label": "Posiedź ze zdjęciem lub przedmiotem tej osoby", "body": "Bez żadnego zadania. Po prostu bądź z tym przez chwilę." },
-      "stepOutside": { "label": "Wyjdź na chwilę na zewnątrz", "body": "Powietrze na twarzy, gdy fala przemija." },
-      "breatheWave": { "label": "Oddychaj przez tę falę", "body": "90 sekund powolnego, uważnego oddechu." },
-      "writeToThem": { "label": "Napisz coś do tej osoby", "body": "Niewysłany list. Zostaje prywatny dla ciebie." },
-      "callSomeone": { "label": "Zadzwoń do kogoś, kto ją/go znał", "body": "Nie musisz tłumaczyć tej fali. Może ta osoba też ją czuje." },
-      "talkToThera": { "label": "Porozmawiaj z Therą", "body": "Pozwól komuś przeżyć tę falę razem z tobą." }
+      "sitWithPhoto": {
+        "label": "Posiedź ze zdjęciem lub przedmiotem tej osoby",
+        "body": "Bez żadnego zadania. Po prostu bądź z tym przez chwilę."
+      },
+      "stepOutside": {
+        "label": "Wyjdź na chwilę na zewnątrz",
+        "body": "Powietrze na twarzy, gdy fala przemija."
+      },
+      "breatheWave": {
+        "label": "Oddychaj przez tę falę",
+        "body": "90 sekund powolnego, uważnego oddechu."
+      },
+      "writeToThem": {
+        "label": "Napisz coś do tej osoby",
+        "body": "Niewysłany list. Zostaje prywatny dla ciebie."
+      },
+      "callSomeone": {
+        "label": "Zadzwoń do kogoś, kto ją/go znał",
+        "body": "Nie musisz tłumaczyć tej fali. Może ta osoba też ją czuje."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Pozwól komuś przeżyć tę falę razem z tobą."
+      }
     },
     "cant_sleep": {
-      "letThoughtsOut": { "label": "Wypuść myśli na papier", "body": "Cokolwiek jeszcze nie śpi w twojej głowie. Może poczekać do rana." },
-      "scanBody": { "label": "Leż spokojnie i skanuj swoje ciało", "body": "Od głowy do stóp, powoli. Bez celu, tylko zauważanie." },
-      "getUp": { "label": "Wstań na pięć minut", "body": "Przyćmione światło, bez ekranu. Potem wróć do łóżka." },
-      "breathe478": { "label": "Oddychaj 4-7-8 przez sześć rund", "body": "Rytm sygnalizujący odpoczynek." },
-      "talkToThera": { "label": "Porozmawiaj z Therą", "body": "Powiedz, co cię nie daje spać. Nikt inny nie jest wybudzony, by to usłyszeć." }
+      "letThoughtsOut": {
+        "label": "Wypuść myśli na papier",
+        "body": "Cokolwiek jeszcze nie śpi w twojej głowie. Może poczekać do rana."
+      },
+      "scanBody": {
+        "label": "Leż spokojnie i skanuj swoje ciało",
+        "body": "Od głowy do stóp, powoli. Bez celu, tylko zauważanie."
+      },
+      "getUp": {
+        "label": "Wstań na pięć minut",
+        "body": "Przyćmione światło, bez ekranu. Potem wróć do łóżka."
+      },
+      "breathe478": {
+        "label": "Oddychaj 4-7-8 przez sześć rund",
+        "body": "Rytm sygnalizujący odpoczynek."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Powiedz, co cię nie daje spać. Nikt inny nie jest wybudzony, by to usłyszeć."
+      }
     },
     "numb": {
-      "holdColdTextured": { "label": "Potrzymaj coś zimnego lub fakturowanego", "body": "Odczucie przed uczuciem. Bez presji, by czuć więcej." },
-      "nameSound": { "label": "Nazwij jedną rzecz, którą słyszysz", "body": "Niech to wystarczy." },
-      "moveSlowly": { "label": "Poruszaj ciałem powoli przez minutę", "body": "Rozciągnij się, przejdź po pokoju. Delikatnie, nie energicznie." },
-      "writeLine": { "label": "Napisz jedną linijkę o odrętwieniu", "body": "Nawet \"nic nie czuję\" się liczy." },
-      "talkToThera": { "label": "Porozmawiaj z Therą", "body": "Opisz tę pustkę bez potrzeby jej naprawiania." }
+      "holdColdTextured": {
+        "label": "Potrzymaj coś zimnego lub fakturowanego",
+        "body": "Odczucie przed uczuciem. Bez presji, by czuć więcej."
+      },
+      "nameSound": {
+        "label": "Nazwij jedną rzecz, którą słyszysz",
+        "body": "Niech to wystarczy."
+      },
+      "moveSlowly": {
+        "label": "Poruszaj ciałem powoli przez minutę",
+        "body": "Rozciągnij się, przejdź po pokoju. Delikatnie, nie energicznie."
+      },
+      "writeLine": {
+        "label": "Napisz jedną linijkę o odrętwieniu",
+        "body": "Nawet \"nic nie czuję\" się liczy."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Opisz tę pustkę bez potrzeby jej naprawiania."
+      }
     },
     "anxious": {
-      "askNowOrLater": { "label": "Zapytaj: teraz, czy może się zdarzyć?", "body": "Pytanie, które przerywa pętlę." },
-      "fourBreaths": { "label": "Cztery powolne oddechy, dłuższy wydech niż wdech", "body": "Sygnalizuje ciału bezpieczeństwo." },
-      "writeWorry": { "label": "Zapisz zmartwienie w jednym zdaniu", "body": "Na papierze przestaje rosnąć." },
-      "stepOutside": { "label": "Wyjdź na zewnątrz lub otwórz okno", "body": "Chłodniejsze powietrze zmienia stan szybciej niż myślenie." },
-      "tryGrounding": { "label": "Wypróbuj zamiast tego uziemienie", "body": "Wejdź w swoje zmysły, zanim wejdziesz w myśli." },
-      "talkToThera": { "label": "Porozmawiaj z Therą", "body": "Nazwij na głos, co to napędza." }
+      "askNowOrLater": {
+        "label": "Zapytaj: teraz, czy może się zdarzyć?",
+        "body": "Pytanie, które przerywa pętlę."
+      },
+      "fourBreaths": {
+        "label": "Cztery powolne oddechy, dłuższy wydech niż wdech",
+        "body": "Sygnalizuje ciału bezpieczeństwo."
+      },
+      "writeWorry": {
+        "label": "Zapisz zmartwienie w jednym zdaniu",
+        "body": "Na papierze przestaje rosnąć."
+      },
+      "stepOutside": {
+        "label": "Wyjdź na zewnątrz lub otwórz okno",
+        "body": "Chłodniejsze powietrze zmienia stan szybciej niż myślenie."
+      },
+      "tryGrounding": {
+        "label": "Wypróbuj zamiast tego uziemienie",
+        "body": "Wejdź w swoje zmysły, zanim wejdziesz w myśli."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Nazwij na głos, co to napędza."
+      }
     },
     "overthinking": {
-      "circuitBreak": { "label": "Przerwanie obwodu — 60 sekund", "body": "Wstań, potrząśnij ciałem, spójrz w drugi koniec pokoju." },
-      "writeLoop": { "label": "Zapisz powracającą myśl", "body": "Zewnętrznizuj, zanim spróbujesz ją przerwać." },
-      "setTimeSlot": { "label": "Wyznacz myśli konkretny czas", "body": "\"Pomyślę o tym o 18:00.\" Potem zostaw ją tam." },
-      "doTask": { "label": "Wykonaj jedno małe fizyczne zadanie", "body": "Naczynia, sprzątanie, krótki spacer. Ciało przerywa pętlę." },
-      "talkToThera": { "label": "Porozmawiaj z Therą", "body": "Zobacz, co jest pod tą pętlą." }
+      "circuitBreak": {
+        "label": "Przerwanie obwodu — 60 sekund",
+        "body": "Wstań, potrząśnij ciałem, spójrz w drugi koniec pokoju."
+      },
+      "writeLoop": {
+        "label": "Zapisz powracającą myśl",
+        "body": "Zewnętrznizuj, zanim spróbujesz ją przerwać."
+      },
+      "setTimeSlot": {
+        "label": "Wyznacz myśli konkretny czas",
+        "body": "\"Pomyślę o tym o 18:00.\" Potem zostaw ją tam."
+      },
+      "doTask": {
+        "label": "Wykonaj jedno małe fizyczne zadanie",
+        "body": "Naczynia, sprzątanie, krótki spacer. Ciało przerywa pętlę."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Zobacz, co jest pod tą pętlą."
+      }
     },
     "low": {
-      "oneActOfCare": { "label": "Jeden mały akt troski", "body": "Woda, ciepło, krótki spacer. Tylko jeden." },
-      "nameWeight": { "label": "Nazwij dzisiejszy ciężar jednym słowem", "body": "Nie musisz tego tłumaczyć." },
-      "messagePerson": { "label": "Napisz do jednej osoby, dwie linijki", "body": "Nie musisz mówić, że masz dołek. Ważny jest sam kontakt." },
-      "writeWhatHelps": { "label": "Napisz, co pomogłoby teraz", "body": "Nawet jeśli to \"nie wiem\"." },
-      "talkToThera": { "label": "Porozmawiaj z Therą", "body": "Miejsce, gdzie można odłożyć ten ciężar." }
+      "oneActOfCare": {
+        "label": "Jeden mały akt troski",
+        "body": "Woda, ciepło, krótki spacer. Tylko jeden."
+      },
+      "nameWeight": {
+        "label": "Nazwij dzisiejszy ciężar jednym słowem",
+        "body": "Nie musisz tego tłumaczyć."
+      },
+      "messagePerson": {
+        "label": "Napisz do jednej osoby, dwie linijki",
+        "body": "Nie musisz mówić, że masz dołek. Ważny jest sam kontakt."
+      },
+      "writeWhatHelps": {
+        "label": "Napisz, co pomogłoby teraz",
+        "body": "Nawet jeśli to \"nie wiem\"."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Miejsce, gdzie można odłożyć ten ciężar."
+      }
     },
     "lonely": {
-      "writeLetter": { "label": "Napisz niewysłany list", "body": "Do kogokolwiek, za kim naprawdę tęsknisz." },
-      "sendMessage": { "label": "Wyślij jedną wiadomość, bez celu", "body": "Do kogoś, z kim nie rozmawiałeś/aś od jakiegoś czasu." },
-      "beAroundPeople": { "label": "Bądź wśród ludzi bez rozmawiania", "body": "Kawiarnia, ławka w parku, sklep. Bliskość się liczy." },
-      "sitInCircle": { "label": "Usiądź w Kręgu", "body": "Inni ludzie, podobny tydzień." },
-      "talkToThera": { "label": "Porozmawiaj z Therą", "body": "Nie zastępuje prawdziwej więzi. Tylko obecność w tej chwili." }
+      "writeLetter": {
+        "label": "Napisz niewysłany list",
+        "body": "Do kogokolwiek, za kim naprawdę tęsknisz."
+      },
+      "sendMessage": {
+        "label": "Wyślij jedną wiadomość, bez celu",
+        "body": "Do kogoś, z kim nie rozmawiałeś/aś od jakiegoś czasu."
+      },
+      "beAroundPeople": {
+        "label": "Bądź wśród ludzi bez rozmawiania",
+        "body": "Kawiarnia, ławka w parku, sklep. Bliskość się liczy."
+      },
+      "sitInCircle": {
+        "label": "Usiądź w Kręgu",
+        "body": "Inni ludzie, podobny tydzień."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Nie zastępuje prawdziwej więzi. Tylko obecność w tej chwili."
+      }
     },
     "panicky": {
-      "coldWater": { "label": "Zimna woda na twarz lub nadgarstki", "body": "Aktywuje odruch nurkowy. Najszybszy reset ciała, jaki istnieje." },
-      "pressFeet": { "label": "Mocno dociśnij stopy do podłogi", "body": "Poczuj podłoże. Jesteś teraz fizycznie bezpieczny(a)." },
-      "breatheOut": { "label": "Wydychaj dłużej niż wdychasz", "body": "Wdech na 4. Wydech na 8. Aż fala minie." },
-      "tryGrounding": { "label": "Wypróbuj zamiast tego uziemienie", "body": "Zmysły, jeden po drugim." },
-      "talkToThera": { "label": "Porozmawiaj z Therą", "body": "Zostań z kimś, aż to minie." }
+      "coldWater": {
+        "label": "Zimna woda na twarz lub nadgarstki",
+        "body": "Aktywuje odruch nurkowy. Najszybszy reset ciała, jaki istnieje."
+      },
+      "pressFeet": {
+        "label": "Mocno dociśnij stopy do podłogi",
+        "body": "Poczuj podłoże. Jesteś teraz fizycznie bezpieczny(a)."
+      },
+      "breatheOut": {
+        "label": "Wydychaj dłużej niż wdychasz",
+        "body": "Wdech na 4. Wydech na 8. Aż fala minie."
+      },
+      "tryGrounding": {
+        "label": "Wypróbuj zamiast tego uziemienie",
+        "body": "Zmysły, jeden po drugim."
+      },
+      "talkToThera": {
+        "label": "Porozmawiaj z Therą",
+        "body": "Zostań z kimś, aż to minie."
+      }
     }
   },
   "anxious": {

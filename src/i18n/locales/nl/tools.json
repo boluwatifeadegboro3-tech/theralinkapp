@@ -554,7 +554,9 @@
     "helpsMeasure": "Dit helpt je te meten of de techniek {{label}} voor jou werkte.",
     "scaleNone": "0. Geen",
     "scaleUnbearable": "10. Ondraaglijk",
+    "begin": "Begin {{label}}",
     "pause": "Pauzeren",
+    "start": "Start",
     "nextStep": "Volgende stap",
     "doneRate": "Klaar. beoordeel hoe je je voelt",
     "postRateTitle": "Erna: hoe intens is je spanning nu?",
@@ -673,6 +675,7 @@
     "tryBreathing": "Probeer ademhalings- en grondingsoefeningen →",
     "zones": {
       "hyperarousal": {
+        "name": "Hyperarousal",
         "position": "Boven het venster",
         "description": "Te geactiveerd. vecht-vluchtmodus",
         "regulation": "Gronding, langzame ademhaling, koud water (TIPP)",
@@ -696,6 +699,7 @@
         ]
       },
       "hypoarousal": {
+        "name": "Hypoarousal",
         "position": "Onder het venster",
         "description": "Uitschakeling. bevries-/instortmodus",
         "regulation": "Beweging, zintuiglijke prikkels, temperatuurverandering",
@@ -710,6 +714,7 @@
   },
   "urgeSurfingTimer": {
     "title": "Urge Surfing-timer",
+    "activeTitle": "Urge Surfing",
     "description": "Hunkeringen bereiken hun piek en zakken weer weg binnen 15–20 minuten. Deze tool begeleidt je bij het surfen op de golf in plaats van ernaar te handelen.",
     "whatUrge": "Welke drang ervaar je?",
     "urgePlaceholder": "bijv. drang om te drinken, drang om te scrollen, drang om je te isoleren…",
@@ -718,6 +723,7 @@
     "overwhelming": "10. Overweldigend",
     "howItWorksLabel": "Hoe urge surfing werkt:",
     "howItWorksDesc": "Je observeert de hunkering als een golf. zonder ertegen te vechten of eraan toe te geven. Om de 3 minuten verschijnen begeleidende aanwijzingen om je te helpen aanwezig te blijven. De meeste hunkeringen verliezen hun piekintensiteit binnen 15 minuten.",
+    "startSurf": "Start 15-min surfsessie",
     "pause": "Pauzeren",
     "resume": "Hervatten",
     "endEarly": "Vroeg beëindigen",
@@ -796,6 +802,7 @@
       "title": "7-daagse Stabiliteitssprint",
       "description": "Bouw in 7 dagen aan de basis van je mentale gezondheid"
     },
+    "dashboard": "Dashboard",
     "back": "Terug",
     "complete": {
       "title": "Sprint voltooid!",
@@ -831,7 +838,8 @@
     "finder": {
       "heading": "Vertel ons wat je doormaakt",
       "placeholder": "Bijvoorbeeld: ik kan niet stoppen met denken aan werk",
-      "emptyText": "Nog niets gevonden dat bij die woorden past. Probeer het gevoel zelf te beschrijven, zoals overweldigd, boos of kan niet slapen."
+      "emptyText": "Nog niets gevonden dat bij die woorden past. Probeer het gevoel zelf te beschrijven, zoals overweldigd, boos of kan niet slapen.",
+      "openLabel": "Start"
     },
     "sectionsAriaLabel": "Onderdelen van de gereedschapskist",
     "tabs": {

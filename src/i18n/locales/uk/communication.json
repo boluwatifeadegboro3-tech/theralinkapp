@@ -40,5 +40,8 @@
     "cancelSessionDescription": "Ви впевнені, що хочете скасувати цю відеосесію? Цю дію не можна скасувати.",
     "keepSession": "Залишити сесію",
     "cancelSession": "Скасувати сесію"
+  },
+  "typingIndicator": {
+    "avatarAlt": "Асистент Thera"
   }
 }

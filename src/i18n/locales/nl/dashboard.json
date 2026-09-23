@@ -1438,6 +1438,7 @@
     "whatIHeard": "Wat ik hoorde",
     "howItFelt": "Hoe het voelde",
     "mood": "Stemming",
+    "stress": "Stress",
     "outOf10": "van de 10",
     "moodLow": "laag",
     "moodMixed": "gemengd",
@@ -1582,6 +1583,7 @@
     "eyebrow": "Dagelijkse ondersteuning",
     "tiles": {
       "check-in": {
+        "label": "Check in",
         "description": "Leg vast hoe het nu met je gaat"
       },
       "check-in-history": {
@@ -1781,6 +1783,7 @@
     "dismissAriaLabel": "Niet nu"
   },
   "theraPulseCard": {
+    "label": "Thera Pulse",
     "dismissAriaLabel": "Pulse sluiten",
     "scaleLow": "Laag",
     "scaleHigh": "Hoog",
@@ -1813,6 +1816,7 @@
   "checkinCard": {
     "eveningRitual": "AVONDRITUEEL",
     "journal": "DAGBOEK",
+    "checkIn": "CHECK-IN",
     "howAreYouDoing": "Hoe gaat het met je?",
     "inOneSentence": "In één zin",
     "nothingWrittenDown": "Er is bij deze niets opgeschreven.",
@@ -1852,6 +1856,7 @@
     "couldNotDeleteTitle": "Kon niet worden verwijderd",
     "tryAgain": "Probeer het opnieuw.",
     "mood": "Stemming",
+    "stress": "Stress",
     "whatsGoingOn": "WAT SPEELT ER",
     "body": "Lichaam",
     "voiceRecordingUsed": "Spraakopname gebruikt",
@@ -1868,6 +1873,7 @@
     "cancel": "Annuleren",
     "deleting": "Verwijderen…",
     "delete": "Verwijderen",
+    "moodOutOf10": "{{value}}/10",
     "noWrittenReflection": "Geen geschreven reflectie bij dit item.",
     "sharedWithTherapist": "Gedeeld met therapeut. tik om privé te maken",
     "privateShareToggle": "Privé. tik om te delen met therapeut"
@@ -1930,16 +1936,22 @@
     "milestone": "Mijlpaal {{milestone}}",
     "filters": {
       "all": "Alle",
+      "checkIn": "Check-ins",
       "reflection": "Reflecties",
       "skill": "Vaardigheden",
       "spiral": "Spiralen",
+      "module": "Modules",
       "thoughtChallenge": "Uitdagingen"
     },
     "dateRanges": {
+      "7d": "7d",
+      "30d": "30d",
+      "90d": "90d",
       "all": "Alle"
     },
     "noActivities": "Geen activiteiten gevonden voor deze periode.",
     "moodStress": "Stemming {{mood}}/10",
+    "stressLabel": "Stress {{stress}}/10",
     "stabilised": "✅ Gestabiliseerd",
     "inProgress": "🔄 Bezig"
   },
@@ -2002,6 +2014,7 @@
     "filterAria": "Items filteren",
     "filters": {
       "all": "Alle",
+      "checkins": "Check-ins",
       "journal": "Dagboek",
       "ritual": "Avondritueel"
     },
@@ -2170,6 +2183,7 @@
         "reasonSteady": "Een goed moment om een vaardigheid op te bouwen nu je er de ruimte voor hebt"
       },
       "checkin": {
+        "title": "Check in",
         "body": "Twee minuten om vast te leggen hoe vandaag is gegaan, zodat je ondersteuning zich kan aanpassen.",
         "reason": "We leren van elke check-in",
         "reasonSteady": "Houdt het beeld accuraat terwijl het goed gaat"
@@ -2246,18 +2260,26 @@
   },
   "timeline": {
     "kindLabels": {
+      "check_in": "Check-in",
       "reflection": "Reflectie",
+      "tool": "Tool",
+      "moment": "Moment",
+      "chat": "Thera",
       "milestone": "Mijlpaal"
     },
     "filters": {
       "all": "Alle",
+      "check_in": "Check-ins",
       "reflection": "Reflecties",
+      "tool": "Tools",
       "moment": "Momenten",
+      "chat": "Thera",
       "milestone": "Mijlpalen",
       "positive": "Positieve dagen",
       "negative": "Zware dagen"
     },
     "moodWord": {
+      "default": "Check-in",
       "light": "Licht",
       "steady": "Stabiel",
       "tender": "Teder",
@@ -2266,10 +2288,12 @@
     "today": "Vandaag",
     "yesterday": "Gisteren",
     "moodMeta": "Stemming {{value}}/10",
+    "stressMeta": "Stress {{value}}/10",
     "reflectionFallback": "Reflectie",
     "fromInsight": "Vanuit inzicht \"{{name}}\"",
     "toolUsedFallback": "Tool gebruikt",
     "toolCompleted": "Voltooid",
+    "momentFallback": "Moment",
     "talkedWithThera": "Gesproken met Thera",
     "backAriaLabel": "Terug",
     "heading": "Tussen-sessie-tijdlijn",

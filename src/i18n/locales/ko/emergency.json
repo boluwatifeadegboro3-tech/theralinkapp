@@ -110,15 +110,19 @@
     "continueWithTools": "지원 도구 계속 이용하기",
     "resources": {
       "samaritans": {
-        "description": "무료, 24시간, 비밀 보장"
+        "description": "무료, 24시간, 비밀 보장",
+        "name": "Samaritans",
+        "display": "116 123"
       },
       "crisisTextLine": {
         "description": "문자 지원, 24시간",
-        "display": "85258로 SHOUT 문자 보내기"
+        "display": "85258로 SHOUT 문자 보내기",
+        "name": "Crisis Text Line"
       },
       "emergencyServices": {
         "name": "응급 서비스",
-        "description": "즉각적인 위험 상황"
+        "description": "즉각적인 위험 상황",
+        "display": "999"
       }
     }
   },

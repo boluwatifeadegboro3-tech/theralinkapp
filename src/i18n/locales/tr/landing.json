@@ -97,7 +97,9 @@
   "nav": {
     "howItWorks": "Nasıl çalışır",
     "features": "Özellikler",
-    "signIn": "Giriş yap"
+    "signIn": "Giriş yap",
+    "faq": "SSS",
+    "signUp": "Kaydol"
   },
   "heroCards": {
     "therapist": {
@@ -108,19 +110,25 @@
       "prepEyebrow": "Seans hazırlığı · Amara O.",
       "checkinsLabel": "son seanstan bu yana check-in",
       "reflectionsLine": "Kaydedilen yansımalar · 3 ruh hali girdisi",
-      "flag": "Salı günü yüksek stres işaretlendi"
+      "flag": "Salı günü yüksek stres işaretlendi",
+      "row1Name": "Amara O.",
+      "row2Name": "James K.",
+      "row3Name": "Priya S."
     },
     "client": {
       "heading": "Şu anda nasıl hissediyorsunuz?",
       "tag1": "kaygılı",
-      "note": "Özel olarak kaydedildi. Terapistiniz bunu bir sonraki seansınızdan önce görür."
+      "note": "Özel olarak kaydedildi. Terapistiniz bunu bir sonraki seansınızdan önce görür.",
+      "tag2": "yorgun",
+      "tag3": "umutlu"
     }
   },
   "emailCapture": {
     "button": "Erken erişim alın",
     "success": "Listeye eklendiniz. sizinle iletişime geçeceğiz.",
     "duplicate": "Zaten listedesiniz. teşekkürler!",
-    "error": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+    "error": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "placeholder": "E-posta adresiniz"
   },
   "faq": {
     "heading": "Sıkça sorulan sorular",
@@ -156,13 +164,16 @@
   "clientHero": {
     "headlineB": "değilsiniz",
     "sub": "Theralink, seanslar arasında check-in yapmak, düşünmek ve desteklenmiş hissetmek için nazik bir alandır. şu anda bir terapistiniz olsun ya da olmasın.",
-    "cta": "Başlayın →"
+    "cta": "Başlayın →",
+    "headlineA": "Beklemek",
+    "headlineEm": "zorunda"
   },
   "whatItIs": {
     "headline": "Seanslar arasında sakin bir alan.",
     "body1": "Theralink, kendinizle check-in yapabileceğiniz küçük, sakin bir alandır. bir şeyler ağırlaştığında, bir değişim fark ettiğinizde ya da sadece toparlanmak için bir ana ihtiyaç duyduğunuzda.",
     "body2": "Bir kriz hizmeti değildir ve terapinin yerini tutmaz. Aradaki boşluktur. perşembe akşamı, uzun hafta sonu, bir sonraki randevunuzdan önceki boşluk.",
-    "body3": "Theralink'te bir terapistiniz olsun ya da olmasın işe yarar. Varsa, yazdıklarınız onlara nazik bir bağlam verebilir. Yoksa, sadece sizindir. içinizdekileri bırakabileceğiniz özel bir yer."
+    "body3": "Theralink'te bir terapistiniz olsun ya da olmasın işe yarar. Varsa, yazdıklarınız onlara nazik bir bağlam verebilir. Yoksa, sadece sizindir. içinizdekileri bırakabileceğiniz özel bir yer.",
+    "eyebrow": "Theralink nedir"
   },
   "howItWorksClient": {
     "eyebrow": "Nasıl çalışır",
@@ -252,7 +263,12 @@
       "statTodaySub": "sıradaki 14:00",
       "statCheckInsSub": "bu hafta",
       "statAvgMoodSub": "↓ geçen haftaya göre",
-      "stressFlag": "Salı günü yüksek stres işaretlendi"
+      "stressFlag": "Salı günü yüksek stres işaretlendi",
+      "name": "Dr. Reeves",
+      "statActiveLabel": "Aktif",
+      "statCheckInsLabel": "Check-in'ler",
+      "statAvgMoodLabel": "Ort. ruh hali",
+      "clientName": "Amara Osei"
     },
     "client": {
       "ariaLabel": "Sabah selamlamasını, haftalık check-in serisini ve hızlı check-in ruh hali seçicisini gösteren Theralink uygulama önizlemesi",
@@ -266,7 +282,9 @@
       "privacyNote": "Özel olarak kaydedildi. Sizin kalması için, yalnızca isterseniz paylaşmanız için.",
       "faceLow": "Düşük",
       "faceOkay": "İdare eder",
-      "faceGood": "İyi"
+      "faceGood": "İyi",
+      "faceRough": "Zorlu",
+      "faceGreat": "Harika"
     }
   },
   "existingClientsSection": {
@@ -279,7 +297,8 @@
       "sessionPrep": "Daha iyi seans hazırlığı",
       "lessAdmin": "Daha az idari iş",
       "moreInformedSessions": "Daha bilinçli terapi seansları"
-    }
+    },
+    "headingEmphasis": "desteklemeye devam edin"
   },
   "discoverabilitySection": {
     "headingLead": "Terapi arayan kişiler tarafından",
@@ -289,7 +308,8 @@
     "controlItems": {
       "countries": "Hangi ülkelerden danışan kabul edeceğiniz",
       "therapyMode": "Çevrimiçi, yüz yüze veya hibrit terapi sunup sunmayacağınız",
-      "fees": "Ücretleriniz"
+      "fees": "Ücretleriniz",
+      "availability": "Uygunluk durumunuz"
     },
     "closing": "Theralink, destek arayan kişiler ile yardıma hazır terapistler arasındaki boşluğu kapatmaya yardımcı olur."
   },
@@ -330,7 +350,8 @@
       }
     },
     "disclaimer": "Theralink terapiyi destekler. Klinik değerlendirmenin yerini tutmaz ve bir acil durum ya da kriz hizmeti değildir.",
-    "visitTrustCentre": "Güven Merkezini Ziyaret Edin"
+    "visitTrustCentre": "Güven Merkezini Ziyaret Edin",
+    "headingLead": "Profesyonel incelemeye"
   },
   "finalCtaClientCard": {
     "headingLead": "Aradaki günler için",
@@ -370,7 +391,8 @@
         "title": "Destek her zaman bir dokunuş uzaklıkta",
         "body": "ülkeniz için kriz kaynakları, ihtiyaç duyarsanız her zaman orada."
       }
-    }
+    },
+    "headingEmphasis": "destek"
   },
   "trustCentre": {
     "meta": {
@@ -410,7 +432,8 @@
       "dpa": "Veri İşleme Sözleşmesi",
       "incidentResponse": "Olay Müdahale Planı",
       "safeguarding": "Koruma Politikası",
-      "terms": "Kullanım Şartları"
+      "terms": "Kullanım Şartları",
+      "officialTheralink": "Resmi Theralink"
     },
     "questionsPrefix": "Gizlilik veya güvenlik hakkında sorularınız mı var? E-posta:",
     "disclaimer": "Bu sayfa, platformla ilgili yaygın güvenlik ve gizlilik sorularını yanıtlamak için Theralink ekibi tarafından yürütülmektedir. Kendi uygulamalarımızı açıklar ve bağımsız bir sertifikasyon veya denetim niteliği taşımaz."
