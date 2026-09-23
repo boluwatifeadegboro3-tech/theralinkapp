@@ -643,7 +643,9 @@
     "iosHintAfter": "然后选择“添加到主屏幕”以获得完整体验。",
     "tagline": "更快捷的访问，就像使用真正的应用一样。",
     "addToHomeScreen": "添加到主屏幕",
-    "dismiss": "关闭"
+    "dismiss": "关闭",
+    "tapToAdd": "点击此处将 Theralink 添加到主屏幕，获得最佳体验。",
+    "iosSteps": "点击\"分享\"，然后选择\"添加到主屏幕\"。"
   },
   "errorUi": {
     "fallback": {

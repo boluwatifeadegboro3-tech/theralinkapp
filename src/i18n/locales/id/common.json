@@ -643,7 +643,9 @@
     "iosHintAfter": "lalu “Tambahkan ke Layar Utama” untuk pengalaman penuh.",
     "tagline": "Akses lebih cepat. Terasa seperti aplikasi sungguhan.",
     "addToHomeScreen": "Tambahkan ke Layar Utama",
-    "dismiss": "Tutup"
+    "dismiss": "Tutup",
+    "tapToAdd": "Ketuk di sini untuk menambahkan Theralink ke Layar Utama Anda demi pengalaman terbaik.",
+    "iosSteps": "Ketuk Bagikan, lalu Tambahkan ke Layar Utama."
   },
   "errorUi": {
     "fallback": {

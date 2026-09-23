@@ -62,6 +62,11 @@ i18n
     resources: { en },
     fallbackLng: 'en',
     supportedLngs: supportedLanguageCodes,
+    // Browser languages arrive as regional codes (en-GB, pt-BR, fr-CA). Strip
+    // the region so the device language is honoured out of the box instead of
+    // silently falling back to English.
+    load: 'languageOnly',
+    nonExplicitSupportedLngs: true,
     ns: namespaces,
     defaultNS: 'common',
     detection: {

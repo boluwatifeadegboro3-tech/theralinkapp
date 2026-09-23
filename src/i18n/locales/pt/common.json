@@ -643,7 +643,9 @@
     "iosHintAfter": "depois em \"Adicionar à Tela de Início\" para a experiência completa.",
     "tagline": "Acesso mais rápido. Parece um app de verdade.",
     "addToHomeScreen": "Adicionar à Tela de Início",
-    "dismiss": "Dispensar"
+    "dismiss": "Dispensar",
+    "tapToAdd": "Toque aqui para adicionar o Theralink à sua tela inicial e ter a melhor experiência.",
+    "iosSteps": "Toque em Compartilhar e depois em Adicionar à Tela de Início."
   },
   "errorUi": {
     "fallback": {

@@ -31,7 +31,7 @@ export function ExistingClientsSection() {
   const benefits = EXISTING_BENEFIT_KEYS.map((key) => t(`existingClientsSection.benefits.${key}`));
   return (
     <section
-      className="px-6 md:px-12 py-24 md:py-36"
+      className="px-6 md:px-12 py-20 md:py-28"
       style={{ background: 'var(--ll-warm-white)' }}
     >
       <div className="max-w-[860px] mx-auto">
@@ -69,7 +69,7 @@ export function DiscoverabilitySection() {
   const controlItems = CONTROL_ITEM_KEYS.map((key) => t(`discoverabilitySection.controlItems.${key}`));
   return (
     <section
-      className="px-6 md:px-12 py-24 md:py-36"
+      className="px-6 md:px-12 py-20 md:py-28"
       style={{ background: 'var(--ll-cream)' }}
     >
       <div className="max-w-[860px] mx-auto">
@@ -111,7 +111,7 @@ export function TherapistHowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="px-6 md:px-12 py-24 md:py-36"
+      className="px-6 md:px-12 py-20 md:py-28"
       style={{ background: 'var(--ll-warm-white)' }}
     >
       <div className="max-w-[860px] mx-auto">
@@ -155,7 +155,7 @@ export function InternationalBand() {
   const { t } = useTranslation('landing');
   return (
     <section
-      className="px-6 md:px-12 py-24 md:py-32 text-center"
+      className="px-6 md:px-12 py-20 md:py-24 text-center"
       style={{ background: 'var(--ll-sage)' }}
     >
       <div className="max-w-[720px] mx-auto">

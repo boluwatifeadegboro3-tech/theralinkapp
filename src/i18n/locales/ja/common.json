@@ -643,7 +643,9 @@
     "iosHintAfter": "「ホーム画面に追加」を選ぶと、より快適に利用できます。",
     "tagline": "すばやくアクセス。まるでアプリのような使い心地。",
     "addToHomeScreen": "ホーム画面に追加",
-    "dismiss": "閉じる"
+    "dismiss": "閉じる",
+    "tapToAdd": "最高の体験のために、ここをタップしてTheralinkをホーム画面に追加してください。",
+    "iosSteps": "「共有」をタップし、「ホーム画面に追加」を選択してください。"
   },
   "errorUi": {
     "fallback": {

@@ -6,7 +6,7 @@ export function FinalCtaDark() {
   const { t } = useTranslation('landing');
   return (
     <section
-      className="ll-dark relative overflow-hidden px-6 md:px-12 py-32 md:py-44 text-center"
+      className="ll-dark relative overflow-hidden px-6 md:px-12 py-24 md:py-32 text-center"
       style={{ background: 'var(--ll-ink)' }}
     >
       <div

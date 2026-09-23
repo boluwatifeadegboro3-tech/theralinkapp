@@ -643,7 +643,9 @@
     "iosHintAfter": "en dan “Zet op beginscherm” voor de volledige ervaring.",
     "tagline": "Snellere toegang. Voelt als een echte app.",
     "addToHomeScreen": "Toevoegen aan startscherm",
-    "dismiss": "Sluiten"
+    "dismiss": "Sluiten",
+    "tapToAdd": "Tik hier om Theralink aan je beginscherm toe te voegen voor de beste ervaring.",
+    "iosSteps": "Tik op Delen en daarna op Zet op beginscherm."
   },
   "errorUi": {
     "fallback": {

@@ -643,7 +643,9 @@
     "iosHintAfter": "sau đó chọn \"Thêm vào Màn hình chính\" để có trải nghiệm đầy đủ.",
     "tagline": "Truy cập nhanh hơn. Cảm giác như một ứng dụng thật.",
     "addToHomeScreen": "Thêm vào màn hình chính",
-    "dismiss": "Bỏ qua"
+    "dismiss": "Bỏ qua",
+    "tapToAdd": "Nhấn vào đây để thêm Theralink vào Màn hình chính của bạn để có trải nghiệm tốt nhất.",
+    "iosSteps": "Nhấn Chia sẻ, sau đó chọn Thêm vào Màn hình chính."
   },
   "errorUi": {
     "fallback": {

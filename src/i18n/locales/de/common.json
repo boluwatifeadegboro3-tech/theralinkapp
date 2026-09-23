@@ -643,7 +643,9 @@
     "iosHintAfter": "dann „Zum Home-Bildschirm“ für das volle Erlebnis.",
     "tagline": "Schnellerer Zugriff. Fühlt sich an wie eine echte App.",
     "addToHomeScreen": "Zum Startbildschirm hinzufügen",
-    "dismiss": "Verwerfen"
+    "dismiss": "Verwerfen",
+    "tapToAdd": "Tippe hier, um Theralink zu deinem Startbildschirm hinzuzufügen und die beste Erfahrung zu erhalten.",
+    "iosSteps": "Tippe auf Teilen und dann auf „Zum Home-Bildschirm\"."
   },
   "errorUi": {
     "fallback": {

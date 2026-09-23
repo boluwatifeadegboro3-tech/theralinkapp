@@ -643,7 +643,9 @@
     "iosHintAfter": "a następnie „Dodaj do ekranu głównego”, aby korzystać z pełnego doświadczenia.",
     "tagline": "Szybszy dostęp. Jak prawdziwa aplikacja.",
     "addToHomeScreen": "Dodaj do ekranu głównego",
-    "dismiss": "Odrzuć"
+    "dismiss": "Odrzuć",
+    "tapToAdd": "Dotknij tutaj, aby dodać Theralink do ekranu głównego i cieszyć się najlepszym doświadczeniem.",
+    "iosSteps": "Dotknij Udostępnij, a następnie Dodaj do ekranu głównego."
   },
   "errorUi": {
     "fallback": {

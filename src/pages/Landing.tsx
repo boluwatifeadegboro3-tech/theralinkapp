@@ -23,6 +23,7 @@ import { PrivacySection } from '@/components/landing/editorial/client/PrivacySec
 import { FinalCtaClient } from '@/components/landing/editorial/client/FinalCtaClient';
 import { useTranslation } from 'react-i18next';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
+import { AddToHomeBanner } from '@/components/pwa/AddToHomeBanner';
 
 const Footer = lazyWithRetry(() => import('@/components/Footer').then(m => ({ default: m.Footer })));
 const LandingFAQ = lazyWithRetry(() => import('@/components/landing/LandingFAQ').then(m => ({ default: m.LandingFAQ })));
@@ -156,6 +157,8 @@ export default function Landing() {
         </div>
 
       </nav>
+
+      <AddToHomeBanner />
 
       <main className="flex-1">
         <EditorialHero audience={audience} onAudienceChange={setAudience} />

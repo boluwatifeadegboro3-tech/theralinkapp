@@ -643,7 +643,9 @@
     "iosHintAfter": "poi \"Aggiungi a Home\" per l'esperienza completa.",
     "tagline": "Accesso più veloce. Sembra un'app vera.",
     "addToHomeScreen": "Aggiungi a Home",
-    "dismiss": "Ignora"
+    "dismiss": "Ignora",
+    "tapToAdd": "Tocca qui per aggiungere Theralink alla schermata Home per la migliore esperienza.",
+    "iosSteps": "Tocca Condividi, poi Aggiungi a Home."
   },
   "errorUi": {
     "fallback": {

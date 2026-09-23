@@ -47,7 +47,6 @@ import { PendingInvitationsCard } from '@/components/client/PendingInvitationsCa
 import { ConnectionsCard } from '@/components/dashboard/ConnectionsCard';
 import { MyTherapistCard, NextSessionPill } from '@/components/client';
 import { SubscriptionSuccessModal } from '@/components/subscription';
-import { InstallPrompt } from '@/components/InstallPrompt';
 import { AppFooter } from '@/components/layout/AppFooter';
 import { DesktopShell } from '@/components/layout/DesktopShell';
 import { useDailyReflection } from '@/hooks/useDailyReflection';
@@ -326,7 +325,6 @@ export default function Dashboard() {
       <AppTour />
       <MobileBottomNav />
 
-      <InstallPrompt />
       <AppFooter />
       
       

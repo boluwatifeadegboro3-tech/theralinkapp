@@ -643,7 +643,9 @@
     "iosHintAfter": "sonra tam deneyim için \"Ana Ekrana Ekle\"yi seçin.",
     "tagline": "Daha hızlı erişim. Gerçek bir uygulama gibi hissettirir.",
     "addToHomeScreen": "Ana Ekrana Ekle",
-    "dismiss": "Kapat"
+    "dismiss": "Kapat",
+    "tapToAdd": "En iyi deneyim için Theralink'i Ana Ekranınıza eklemek üzere buraya dokunun.",
+    "iosSteps": "Paylaş'a, ardından Ana Ekrana Ekle'ye dokunun."
   },
   "errorUi": {
     "fallback": {

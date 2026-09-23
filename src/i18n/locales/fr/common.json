@@ -643,7 +643,9 @@
     "iosHintAfter": "puis « Ajouter à l'écran d'accueil » pour profiter de l'expérience complète.",
     "tagline": "Accès plus rapide. Comme une vraie application.",
     "addToHomeScreen": "Ajouter à l'Écran d'Accueil",
-    "dismiss": "Ignorer"
+    "dismiss": "Ignorer",
+    "tapToAdd": "Appuyez ici pour ajouter Theralink à votre écran d'accueil et profiter de la meilleure expérience.",
+    "iosSteps": "Appuyez sur Partager, puis sur Ajouter à l'écran d'accueil."
   },
   "errorUi": {
     "fallback": {
