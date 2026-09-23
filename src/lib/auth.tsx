@@ -52,36 +52,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const currentUserIdRef = useRef<string | null>(null);
 
   const fetchProfile = async (userId: string) => {
-    const { data: profileData } = await supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', userId)
-      .maybeSingle();
+    try {
+      const { data: profileData } = await supabase
+        .from('profiles')
+        .select('*')
+        .eq('id', userId)
+        .maybeSingle();
 
-    if (currentUserIdRef.current !== userId) return;
-    if (profileData) setProfile(profileData as Profile);
+      if (currentUserIdRef.current !== userId) return;
+      if (profileData) setProfile(profileData as Profile);
 
-    const { data: roleData } = await supabase
-      .from('user_roles')
-      .select('role')
-      .eq('user_id', userId)
-      .single();
+      const { data: roleData } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', userId)
+        .maybeSingle();
 
-    if (currentUserIdRef.current !== userId) return;
-    setUserRole(roleData?.role ?? 'client');
+      if (currentUserIdRef.current !== userId) return;
+      setUserRole(roleData?.role ?? 'client');
 
-    // Load language preference from user_preferences
-    const { data: prefsData } = await supabase
-      .from('user_preferences')
-      .select('language')
-      .eq('user_id', userId)
-      .maybeSingle();
+      // Load language preference from user_preferences
+      const { data: prefsData } = await supabase
+        .from('user_preferences')
+        .select('language')
+        .eq('user_id', userId)
+        .maybeSingle();
 
-    if (currentUserIdRef.current !== userId) return;
-    if (prefsData?.language && prefsData.language !== i18n.language) {
-      i18n.changeLanguage(prefsData.language);
+      if (currentUserIdRef.current !== userId) return;
+      if (prefsData?.language && prefsData.language !== i18n.language) {
+        i18n.changeLanguage(prefsData.language);
+      }
+    } catch (e) {
+      // Account details failing to load must never trap startup on the loader.
+      console.warn('Profile load failed', e);
     }
   };
+
 
   const refreshProfile = async () => {
     if (user) {
