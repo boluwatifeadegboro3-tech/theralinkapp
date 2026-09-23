@@ -3,10 +3,10 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { 
   Heart, Shield, Users, CheckCircle2, ArrowRight, Briefcase,
-  Clock, DollarSign, Award, Loader2, Mail, Sparkles, Star
+  Clock, DollarSign, Award, Loader2, Mail, Sparkles
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
