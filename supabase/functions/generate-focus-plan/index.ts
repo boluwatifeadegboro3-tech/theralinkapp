@@ -6,7 +6,7 @@ import { requireAiConsent } from "../_shared/ai-consent.ts";
 // tonight) to focus_recommendations, and returns them. When force=true or
 // custom_text is provided, the full plan is regenerated.
 
-import { createClient } from "npm:@supabase/supabase-js@2.45.0";
+import { createClient } from "npm:@supabase/supabase-js@2";
 import { buildTonePrompt } from "../_shared/tone.ts";
 import { keywordRisk } from "../_shared/risk-keywords.ts";
 import { THERALINK_DESTINATIONS, isKnownRoute } from "../_shared/theralinkDestinations.ts";
