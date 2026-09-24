@@ -1,21 +1,15 @@
 import { lazy, type ComponentType, type LazyExoticComponent } from 'react';
 
-const RETRY_DELAY_MS = 250;
-// Worst case (timeout + retry-delay + timeout) must land comfortably before
-// index.html's own 18s stuck-boot watchdog, so a hung chunk resolves to a
-// real, actionable error screen on the first load rather than a silent
-// reload-and-hang-again cycle.
-const CHUNK_TIMEOUT_MS = 8000;
+// Slow mobile connections can take well over 8s to fetch and parse a page
+// file. Each attempt gets a generous window, and a stalled attempt is retried
+// quietly (a fresh request often succeeds where a hung one never settles).
+const ATTEMPT_TIMEOUTS_MS = [15000, 20000, 30000];
+const RETRY_DELAYS_MS = [400, 1200];
 
 const wait = (delay: number) => new Promise<void>((resolve) => {
   window.setTimeout(resolve, delay);
 });
 
-// A stalled chunk request (connection hangs open with no response, rather
-// than erroring) never settles the import() promise, and React Suspense has
-// no built-in timeout of its own -- the whole app would sit on its loading
-// fallback forever instead of ever reaching the retry/error-boundary path
-// below. Racing against a timeout converts a hang into an ordinary failure.
 const withTimeout = <T,>(promise: Promise<T>, ms: number): Promise<T> =>
   new Promise((resolve, reject) => {
     const timer = window.setTimeout(
@@ -28,33 +22,38 @@ const withTimeout = <T,>(promise: Promise<T>, ms: number): Promise<T> =>
     );
   });
 
+const waitForOnline = () =>
+  typeof navigator !== 'undefined' && navigator.onLine === false
+    ? new Promise<void>((resolve) => {
+        const done = () => { window.removeEventListener('online', done); resolve(); };
+        window.addEventListener('online', done);
+        window.setTimeout(done, 15000);
+      })
+    : Promise.resolve();
+
 /**
- * Loads route chunks defensively. A transient asset request gets one quiet
- * retry before the route boundary handles it, without reloading the document.
+ * Loads page files defensively: up to three quiet attempts with growing
+ * time windows, waiting for connectivity if offline. Never reloads the page.
  */
 export function lazyWithRetry<T extends ComponentType<Record<string, unknown>>>(
   importer: () => Promise<{ default: T }>,
 ): LazyExoticComponent<T> {
   return lazy(async () => {
-    let firstError: unknown;
-
-    try {
-      const module = await withTimeout(importer(), CHUNK_TIMEOUT_MS);
-      if (module?.default) return module;
-      firstError = new Error('Lazy page module did not provide a default export');
-    } catch (error) {
-      firstError = error;
+    let lastError: unknown;
+    for (let i = 0; i < ATTEMPT_TIMEOUTS_MS.length; i++) {
+      if (i > 0) {
+        await wait(RETRY_DELAYS_MS[i - 1] ?? 1200);
+        await waitForOnline();
+      }
+      try {
+        const module = await withTimeout(importer(), ATTEMPT_TIMEOUTS_MS[i]);
+        if (module?.default) return module;
+        lastError = new Error('Lazy page module did not provide a default export');
+      } catch (error) {
+        lastError = error;
+      }
     }
-
-    await wait(RETRY_DELAY_MS);
-
-    try {
-      const module = await withTimeout(importer(), CHUNK_TIMEOUT_MS);
-      if (module?.default) return module;
-      throw new Error('Lazy page module did not provide a default export');
-    } catch (error) {
-      console.error('Route chunk failed after a quiet retry', { firstError, error });
-      throw error;
-    }
+    console.error('Page file failed after quiet retries', lastError);
+    throw lastError;
   });
 }
