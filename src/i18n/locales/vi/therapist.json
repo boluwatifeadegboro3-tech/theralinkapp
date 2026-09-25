@@ -748,7 +748,43 @@
     "validationError": "Vui lòng chọn cả mô hình giữa các buổi trị liệu và tần suất xem lại.",
     "saveError": "Không thể lưu ranh giới",
     "saveSuccessTitle": "Đã cập nhật ranh giới",
-    "saveSuccessDesc": "Khách hàng của bạn sẽ thấy các kỳ vọng đã được cập nhật."
+    "saveSuccessDesc": "Khách hàng của bạn sẽ thấy các kỳ vọng đã được cập nhật.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Công cụ suy ngẫm chỉ trước buổi trị liệu",
+        "description": "Khách hàng sử dụng Theralink để tự suy ngẫm. Tôi chỉ xem những gì xuất hiện trong các buổi trị liệu của chúng ta."
+      },
+      "reviewsSummaries": {
+        "label": "Tôi xem bản tóm tắt trước các cuộc hẹn",
+        "description": "Tôi đọc bản tóm tắt buổi trị liệu trước mỗi cuộc hẹn. Tôi không đọc từng mục riêng lẻ."
+      },
+      "occasional": {
+        "label": "Tôi thỉnh thoảng xem các mục giữa các buổi trị liệu",
+        "description": "Tôi có thể kiểm tra các mục được chia sẻ giữa các buổi trị liệu, nhưng không phải theo thời gian thực."
+      },
+      "perClient": {
+        "label": "Tôi sẽ quyết định riêng cho từng khách hàng",
+        "description": "Tôi thiết lập một thỏa thuận khác nhau với từng khách hàng dựa trên quá trình làm việc cùng nhau."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Chỉ trước các cuộc hẹn",
+        "clientCopy": "Nhà trị liệu của bạn xem Theralink trước các cuộc hẹn đã lên lịch của bạn."
+      },
+      "weekly": {
+        "label": "Hàng tuần",
+        "clientCopy": "Nhà trị liệu của bạn xem Theralink khoảng một lần một tuần."
+      },
+      "onDemand": {
+        "label": "Chỉ khi tôi chọn",
+        "clientCopy": "Nhà trị liệu của bạn xem Theralink theo quyết định riêng, không theo lịch cố định."
+      },
+      "never": {
+        "label": "Không bao giờ (khách hàng tự sử dụng độc lập)",
+        "clientCopy": "Nhà trị liệu của bạn không xem các mục Theralink của bạn. Đây là không gian dành cho sự suy ngẫm của riêng bạn."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Tình trạng khách hàng",

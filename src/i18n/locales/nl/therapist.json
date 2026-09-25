@@ -2229,7 +2229,43 @@
     "validationError": "Kies zowel een model tussen sessies als een beoordelingsfrequentie.",
     "saveError": "Kon grenzen niet opslaan",
     "saveSuccessTitle": "Grenzen bijgewerkt",
-    "saveSuccessDesc": "Uw cliënten zien de bijgewerkte verwachtingen."
+    "saveSuccessDesc": "Uw cliënten zien de bijgewerkte verwachtingen.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Reflectiehulpmiddel alleen vóór sessies",
+        "description": "Cliënten gebruiken Theralink voor hun eigen reflectie. Ik bekijk alleen wat er in onze sessies naar voren komt."
+      },
+      "reviewsSummaries": {
+        "label": "Ik bekijk samenvattingen vóór afspraken",
+        "description": "Ik lees de sessiesamenvatting vóór elke afspraak. Ik lees geen individuele items."
+      },
+      "occasional": {
+        "label": "Ik bekijk af en toe items tussen sessies",
+        "description": "Ik kan gedeelde items tussen sessies bekijken, maar niet in realtime."
+      },
+      "perClient": {
+        "label": "Ik beslis dit per cliënt afzonderlijk",
+        "description": "Ik maak met elke cliënt een andere afspraak, gebaseerd op onze samenwerking."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Alleen vóór afspraken",
+        "clientCopy": "Jouw therapeut bekijkt Theralink vóór je geplande afspraken."
+      },
+      "weekly": {
+        "label": "Wekelijks",
+        "clientCopy": "Jouw therapeut bekijkt Theralink ongeveer één keer per week."
+      },
+      "onDemand": {
+        "label": "Alleen wanneer ik dat kies",
+        "clientCopy": "Jouw therapeut bekijkt Theralink naar eigen inzicht, niet volgens een vast schema."
+      },
+      "never": {
+        "label": "Nooit (cliënten gebruiken het zelfstandig)",
+        "clientCopy": "Jouw therapeut bekijkt je Theralink-items niet. Deze ruimte is voor je eigen reflectie."
+      }
+    }
   },
   "clientNudgeCard": {
     "title": "Aanmoediging versturen",

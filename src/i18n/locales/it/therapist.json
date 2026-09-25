@@ -748,7 +748,43 @@
     "validationError": "Scegli sia un modello tra le sessioni sia una cadenza di revisione.",
     "saveError": "Impossibile salvare i confini",
     "saveSuccessTitle": "Confini aggiornati",
-    "saveSuccessDesc": "I tuoi clienti vedranno le aspettative aggiornate."
+    "saveSuccessDesc": "I tuoi clienti vedranno le aspettative aggiornate.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Strumento di riflessione solo prima delle sessioni",
+        "description": "I clienti usano Theralink per la propria riflessione. Io esamino solo ciò che emerge nelle nostre sessioni."
+      },
+      "reviewsSummaries": {
+        "label": "Esamino i riepiloghi prima degli appuntamenti",
+        "description": "Leggo il riepilogo della sessione prima di ogni appuntamento. Non leggo le singole voci."
+      },
+      "occasional": {
+        "label": "Esamino occasionalmente le voci tra le sessioni",
+        "description": "Potrei controllare le voci condivise tra le sessioni, ma non in tempo reale."
+      },
+      "perClient": {
+        "label": "Deciderò caso per caso per ogni cliente",
+        "description": "Stabilisco un accordo diverso con ogni cliente in base al nostro lavoro insieme."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Solo prima degli appuntamenti",
+        "clientCopy": "Il tuo terapeuta esamina Theralink prima dei tuoi appuntamenti programmati."
+      },
+      "weekly": {
+        "label": "Settimanalmente",
+        "clientCopy": "Il tuo terapeuta esamina Theralink circa una volta a settimana."
+      },
+      "onDemand": {
+        "label": "Solo quando lo scelgo io",
+        "clientCopy": "Il tuo terapeuta esamina Theralink a propria discrezione, senza un programma fisso."
+      },
+      "never": {
+        "label": "Mai (i clienti lo usano in autonomia)",
+        "clientCopy": "Il tuo terapeuta non esamina le tue voci di Theralink. Questo spazio è per la tua riflessione personale."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Salute del Carico Clienti",

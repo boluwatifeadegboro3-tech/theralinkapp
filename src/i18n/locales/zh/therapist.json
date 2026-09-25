@@ -748,7 +748,43 @@
     "validationError": "请同时选择疗程间模式和查看频率。",
     "saveError": "无法保存边界设置",
     "saveSuccessTitle": "边界设置已更新",
-    "saveSuccessDesc": "您的客户将看到更新后的预期说明。"
+    "saveSuccessDesc": "您的客户将看到更新后的预期说明。",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "仅在会谈前使用的反思工具",
+        "description": "来访者使用 Theralink 进行自己的反思。我只查看在我们会谈中提到的内容。"
+      },
+      "reviewsSummaries": {
+        "label": "我在预约前查看摘要",
+        "description": "我在每次预约前阅读会谈摘要，不查看单条记录。"
+      },
+      "occasional": {
+        "label": "我偶尔在会谈之间查看记录",
+        "description": "我可能会在会谈之间查看共享的记录，但不是实时的。"
+      },
+      "perClient": {
+        "label": "我会为每位来访者单独决定",
+        "description": "我会根据与每位来访者的合作情况，制定不同的安排。"
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "仅在预约前",
+        "clientCopy": "你的治疗师会在你预约前查看 Theralink。"
+      },
+      "weekly": {
+        "label": "每周",
+        "clientCopy": "你的治疗师大约每周查看一次 Theralink。"
+      },
+      "onDemand": {
+        "label": "仅在我选择时",
+        "clientCopy": "你的治疗师会自行决定何时查看 Theralink，没有固定的时间表。"
+      },
+      "never": {
+        "label": "从不（来访者自行使用）",
+        "clientCopy": "你的治疗师不会查看你的 Theralink 记录。这是属于你自己反思的空间。"
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "客户负荷健康度",

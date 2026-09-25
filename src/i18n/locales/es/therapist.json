@@ -748,7 +748,43 @@
     "validationError": "Por favor elige tanto un modelo entre sesiones como una frecuencia de revisión.",
     "saveError": "No se pudieron guardar los límites",
     "saveSuccessTitle": "Límites actualizados",
-    "saveSuccessDesc": "Tus clientes verán las expectativas actualizadas."
+    "saveSuccessDesc": "Tus clientes verán las expectativas actualizadas.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Herramienta de reflexión solo antes de las sesiones",
+        "description": "Los clientes usan Theralink para su propia reflexión. Yo solo reviso lo que surge en nuestras sesiones."
+      },
+      "reviewsSummaries": {
+        "label": "Reviso resúmenes antes de las citas",
+        "description": "Leo el resumen de la sesión antes de cada cita. No leo las entradas individuales."
+      },
+      "occasional": {
+        "label": "Reviso entradas ocasionalmente entre sesiones",
+        "description": "Puedo revisar entradas compartidas entre sesiones, pero no en tiempo real."
+      },
+      "perClient": {
+        "label": "Lo decidiré individualmente para cada cliente",
+        "description": "Establezco un acuerdo distinto con cada cliente según nuestro trabajo conjunto."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Solo antes de las citas",
+        "clientCopy": "Tu terapeuta revisa Theralink antes de tus citas programadas."
+      },
+      "weekly": {
+        "label": "Semanalmente",
+        "clientCopy": "Tu terapeuta revisa Theralink aproximadamente una vez por semana."
+      },
+      "onDemand": {
+        "label": "Solo cuando yo decida",
+        "clientCopy": "Tu terapeuta revisa Theralink a su propia discreción, sin un horario fijo."
+      },
+      "never": {
+        "label": "Nunca (los clientes lo usan de forma independiente)",
+        "clientCopy": "Tu terapeuta no revisa tus entradas de Theralink. Este espacio es para tu propia reflexión."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Salud de la Cartera de Clientes",

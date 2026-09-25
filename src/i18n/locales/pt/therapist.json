@@ -748,7 +748,43 @@
     "validationError": "Escolha um modelo entre sessões e uma frequência de revisão.",
     "saveError": "Não foi possível salvar os limites",
     "saveSuccessTitle": "Limites atualizados",
-    "saveSuccessDesc": "Seus clientes verão as expectativas atualizadas."
+    "saveSuccessDesc": "Seus clientes verão as expectativas atualizadas.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Ferramenta de reflexão apenas antes das sessões",
+        "description": "Os clientes usam o Theralink para sua própria reflexão. Eu reviso apenas o que surge em nossas sessões."
+      },
+      "reviewsSummaries": {
+        "label": "Reviso resumos antes das consultas",
+        "description": "Leio o resumo da sessão antes de cada consulta. Não leio entradas individuais."
+      },
+      "occasional": {
+        "label": "Reviso entradas ocasionalmente entre sessões",
+        "description": "Posso verificar entradas compartilhadas entre sessões, mas não em tempo real."
+      },
+      "perClient": {
+        "label": "Vou decidir individualmente para cada cliente",
+        "description": "Defino um acordo diferente com cada cliente com base no nosso trabalho em conjunto."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Apenas antes das consultas",
+        "clientCopy": "Seu terapeuta revisa o Theralink antes das suas consultas agendadas."
+      },
+      "weekly": {
+        "label": "Semanalmente",
+        "clientCopy": "Seu terapeuta revisa o Theralink cerca de uma vez por semana."
+      },
+      "onDemand": {
+        "label": "Somente quando eu escolher",
+        "clientCopy": "Seu terapeuta revisa o Theralink a seu próprio critério, sem um horário fixo."
+      },
+      "never": {
+        "label": "Nunca (os clientes usam de forma independente)",
+        "clientCopy": "Seu terapeuta não revisa suas entradas do Theralink. Este espaço é para sua própria reflexão."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Saúde da Carteira de Clientes",

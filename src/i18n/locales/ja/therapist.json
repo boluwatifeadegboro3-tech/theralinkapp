@@ -748,7 +748,43 @@
     "validationError": "セッション間の運用方針と確認頻度の両方を選んでください。",
     "saveError": "境界線を保存できませんでした",
     "saveSuccessTitle": "境界線を更新しました",
-    "saveSuccessDesc": "クライアントには更新後の内容が表示されます。"
+    "saveSuccessDesc": "クライアントには更新後の内容が表示されます。",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "セッション前のみ振り返りツールとして使用",
+        "description": "クライアントは自身の振り返りのためにTheralinkを使用します。私はセッション内で出てきた内容のみ確認します。"
+      },
+      "reviewsSummaries": {
+        "label": "予約前にサマリーを確認する",
+        "description": "各予約前にセッションのサマリーを読みます。個別の記録は読みません。"
+      },
+      "occasional": {
+        "label": "セッションの合間に時々記録を確認する",
+        "description": "セッションの合間に共有された記録を確認することがありますが、リアルタイムではありません。"
+      },
+      "perClient": {
+        "label": "クライアントごとに個別に決めます",
+        "description": "クライアントとの関わり方に応じて、それぞれ異なる取り決めをします。"
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "予約前のみ",
+        "clientCopy": "あなたのセラピストは、予約前にTheralinkを確認します。"
+      },
+      "weekly": {
+        "label": "毎週",
+        "clientCopy": "あなたのセラピストは、週に一度程度Theralinkを確認します。"
+      },
+      "onDemand": {
+        "label": "自分が選んだときのみ",
+        "clientCopy": "あなたのセラピストは、決まったスケジュールではなく、自身の判断でTheralinkを確認します。"
+      },
+      "never": {
+        "label": "確認しない（クライアントが独自に使用）",
+        "clientCopy": "あなたのセラピストはあなたのTheralinkの記録を確認しません。ここはあなた自身の振り返りのための場所です。"
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "担当クライアントの状態",

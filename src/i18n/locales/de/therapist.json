@@ -748,7 +748,43 @@
     "validationError": "Bitte wählen Sie sowohl ein Modell für zwischen den Sitzungen als auch einen Prüfungsrhythmus.",
     "saveError": "Grenzen konnten nicht gespeichert werden",
     "saveSuccessTitle": "Grenzen aktualisiert",
-    "saveSuccessDesc": "Ihre Klienten sehen die aktualisierten Erwartungen."
+    "saveSuccessDesc": "Ihre Klienten sehen die aktualisierten Erwartungen.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Reflexionswerkzeug nur vor den Sitzungen",
+        "description": "Klient*innen nutzen Theralink für ihre eigene Reflexion. Ich sehe nur, was in unseren Sitzungen zur Sprache kommt."
+      },
+      "reviewsSummaries": {
+        "label": "Ich sehe mir Zusammenfassungen vor Terminen an",
+        "description": "Ich lese die Sitzungszusammenfassung vor jedem Termin. Ich lese keine einzelnen Einträge."
+      },
+      "occasional": {
+        "label": "Ich sehe gelegentlich Einträge zwischen den Sitzungen",
+        "description": "Ich schaue mir möglicherweise geteilte Einträge zwischen Sitzungen an, aber nicht in Echtzeit."
+      },
+      "perClient": {
+        "label": "Ich entscheide das individuell für jede*n Klient*in",
+        "description": "Ich treffe mit jedem Klienten/jeder Klientin eine andere Vereinbarung, je nach unserer Zusammenarbeit."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Nur vor Terminen",
+        "clientCopy": "Dein/e Therapeut*in sieht sich Theralink vor deinen geplanten Terminen an."
+      },
+      "weekly": {
+        "label": "Wöchentlich",
+        "clientCopy": "Dein/e Therapeut*in sieht sich Theralink etwa einmal pro Woche an."
+      },
+      "onDemand": {
+        "label": "Nur wenn ich es wähle",
+        "clientCopy": "Dein/e Therapeut*in sieht sich Theralink nach eigenem Ermessen an, nicht nach einem festen Zeitplan."
+      },
+      "never": {
+        "label": "Nie (Klient*innen nutzen es eigenständig)",
+        "clientCopy": "Dein/e Therapeut*in sieht sich deine Theralink-Einträge nicht an. Dieser Bereich ist für deine eigene Reflexion."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Zustand der Klientenliste",

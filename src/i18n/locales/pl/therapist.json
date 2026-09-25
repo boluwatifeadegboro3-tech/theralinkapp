@@ -748,7 +748,43 @@
     "validationError": "Wybierz zarówno model pracy między sesjami, jak i częstotliwość przeglądu.",
     "saveError": "Nie udało się zapisać granic",
     "saveSuccessTitle": "Granice zaktualizowane",
-    "saveSuccessDesc": "Twoi klienci zobaczą zaktualizowane oczekiwania."
+    "saveSuccessDesc": "Twoi klienci zobaczą zaktualizowane oczekiwania.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Narzędzie do refleksji tylko przed sesjami",
+        "description": "Klienci korzystają z Theralink do własnej refleksji. Przeglądam tylko to, co pojawia się podczas naszych sesji."
+      },
+      "reviewsSummaries": {
+        "label": "Przeglądam podsumowania przed wizytami",
+        "description": "Czytam podsumowanie sesji przed każdą wizytą. Nie czytam pojedynczych wpisów."
+      },
+      "occasional": {
+        "label": "Sporadycznie przeglądam wpisy między sesjami",
+        "description": "Mogę sprawdzać udostępnione wpisy między sesjami, ale nie w czasie rzeczywistym."
+      },
+      "perClient": {
+        "label": "Zdecyduję indywidualnie dla każdego klienta",
+        "description": "Ustalam inne zasady z każdym klientem w zależności od naszej wspólnej pracy."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Tylko przed wizytami",
+        "clientCopy": "Twój terapeuta przegląda Theralink przed zaplanowanymi wizytami."
+      },
+      "weekly": {
+        "label": "Co tydzień",
+        "clientCopy": "Twój terapeuta przegląda Theralink mniej więcej raz w tygodniu."
+      },
+      "onDemand": {
+        "label": "Tylko gdy sam(a) zdecyduję",
+        "clientCopy": "Twój terapeuta przegląda Theralink według własnego uznania, bez ustalonego harmonogramu."
+      },
+      "never": {
+        "label": "Nigdy (klienci korzystają samodzielnie)",
+        "clientCopy": "Twój terapeuta nie przegląda Twoich wpisów w Theralink. Ta przestrzeń służy Twojej własnej refleksji."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Kondycja portfela klientów",

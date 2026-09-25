@@ -748,7 +748,43 @@
     "validationError": "세션 사이 방식과 검토 주기를 모두 선택해 주세요.",
     "saveError": "경계를 저장하지 못했습니다",
     "saveSuccessTitle": "경계가 업데이트되었습니다",
-    "saveSuccessDesc": "클라이언트가 업데이트된 안내를 보게 됩니다."
+    "saveSuccessDesc": "클라이언트가 업데이트된 안내를 보게 됩니다.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "세션 전에만 사용하는 성찰 도구",
+        "description": "내담자는 자신의 성찰을 위해 Theralink를 사용합니다. 저는 세션에서 드러나는 내용만 확인합니다."
+      },
+      "reviewsSummaries": {
+        "label": "예약 전에 요약을 확인해요",
+        "description": "매 예약 전에 세션 요약을 읽습니다. 개별 기록은 읽지 않습니다."
+      },
+      "occasional": {
+        "label": "세션 사이에 가끔 기록을 확인해요",
+        "description": "세션 사이에 공유된 기록을 확인할 수 있지만, 실시간은 아닙니다."
+      },
+      "perClient": {
+        "label": "각 내담자별로 개별적으로 결정할게요",
+        "description": "내담자와의 작업 방식에 따라 각기 다른 방식으로 정합니다."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "예약 전에만",
+        "clientCopy": "치료사가 예정된 예약 전에 Theralink를 확인해요."
+      },
+      "weekly": {
+        "label": "매주",
+        "clientCopy": "치료사가 대략 일주일에 한 번 Theralink를 확인해요."
+      },
+      "onDemand": {
+        "label": "제가 선택할 때만",
+        "clientCopy": "치료사가 정해진 일정 없이 자신의 판단에 따라 Theralink를 확인해요."
+      },
+      "never": {
+        "label": "전혀 확인하지 않음(내담자가 독립적으로 사용)",
+        "clientCopy": "치료사는 당신의 Theralink 기록을 확인하지 않아요. 이 공간은 당신 자신의 성찰을 위한 곳이에요."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "담당 클라이언트 상태",

@@ -748,7 +748,43 @@
     "validationError": "Veuillez choisir à la fois un modèle entre les séances et une fréquence de consultation.",
     "saveError": "Impossible d'enregistrer les limites",
     "saveSuccessTitle": "Limites mises à jour",
-    "saveSuccessDesc": "Vos clients verront les attentes mises à jour."
+    "saveSuccessDesc": "Vos clients verront les attentes mises à jour.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Outil de réflexion uniquement avant les séances",
+        "description": "Les clients utilisent Theralink pour leur propre réflexion. Je ne consulte que ce qui ressort de nos séances."
+      },
+      "reviewsSummaries": {
+        "label": "Je consulte les résumés avant les rendez-vous",
+        "description": "Je lis le résumé de la séance avant chaque rendez-vous. Je ne lis pas les entrées individuelles."
+      },
+      "occasional": {
+        "label": "Je consulte occasionnellement les entrées entre les séances",
+        "description": "Il se peut que je consulte des entrées partagées entre les séances, mais pas en temps réel."
+      },
+      "perClient": {
+        "label": "Je déciderai au cas par cas pour chaque client",
+        "description": "Je mets en place un arrangement différent avec chaque client selon notre travail commun."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Uniquement avant les rendez-vous",
+        "clientCopy": "Votre thérapeute consulte Theralink avant vos rendez-vous programmés."
+      },
+      "weekly": {
+        "label": "Chaque semaine",
+        "clientCopy": "Votre thérapeute consulte Theralink environ une fois par semaine."
+      },
+      "onDemand": {
+        "label": "Seulement quand je le choisis",
+        "clientCopy": "Votre thérapeute consulte Theralink à sa propre discrétion, sans horaire fixe."
+      },
+      "never": {
+        "label": "Jamais (les clients l'utilisent de manière autonome)",
+        "clientCopy": "Votre thérapeute ne consulte pas vos entrées Theralink. Cet espace est pour votre propre réflexion."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Santé de la Patientèle",

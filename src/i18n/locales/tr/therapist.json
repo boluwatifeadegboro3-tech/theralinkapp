@@ -748,7 +748,43 @@
     "validationError": "Lütfen hem bir seanslar arası model hem de bir gözden geçirme sıklığı seçin.",
     "saveError": "Sınırlar kaydedilemedi",
     "saveSuccessTitle": "Sınırlar güncellendi",
-    "saveSuccessDesc": "Danışanlarınız güncellenmiş beklentileri görecek."
+    "saveSuccessDesc": "Danışanlarınız güncellenmiş beklentileri görecek.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Yalnızca seanslardan önce kullanılan yansıtma aracı",
+        "description": "Danışanlar Theralink’i kendi yansımaları için kullanır. Ben yalnızca seanslarımızda ortaya çıkanları gözden geçiririm."
+      },
+      "reviewsSummaries": {
+        "label": "Randevulardan önce özetleri gözden geçiriyorum",
+        "description": "Her randevudan önce seans özetini okurum. Bireysel girişleri okumam."
+      },
+      "occasional": {
+        "label": "Seanslar arasında ara sıra girişleri gözden geçiriyorum",
+        "description": "Seanslar arasında paylaşılan girişleri kontrol edebilirim, ancak gerçek zamanlı değil."
+      },
+      "perClient": {
+        "label": "Her danışan için ayrı ayrı karar vereceğim",
+        "description": "Her danışanla, birlikte çalışma şeklimize göre farklı bir düzenleme belirlerim."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Sadece randevulardan önce",
+        "clientCopy": "Terapistiniz, planlanan randevularınızdan önce Theralink’i gözden geçirir."
+      },
+      "weekly": {
+        "label": "Haftalık",
+        "clientCopy": "Terapistiniz Theralink’i yaklaşık haftada bir gözden geçirir."
+      },
+      "onDemand": {
+        "label": "Sadece ben seçtiğimde",
+        "clientCopy": "Terapistiniz Theralink’i kendi takdirine göre, belirli bir programa bağlı kalmadan gözden geçirir."
+      },
+      "never": {
+        "label": "Asla (danışanlar bağımsız olarak kullanır)",
+        "clientCopy": "Terapistiniz Theralink girişlerinizi incelemez. Bu alan kendi yansımanız içindir."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Danışan Grubu Sağlığı",

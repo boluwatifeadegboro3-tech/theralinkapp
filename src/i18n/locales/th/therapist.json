@@ -748,7 +748,43 @@
     "validationError": "Please choose both a between-session model and a review cadence.",
     "saveError": "Could not save boundaries",
     "saveSuccessTitle": "Boundaries updated",
-    "saveSuccessDesc": "Your clients will see the updated expectations."
+    "saveSuccessDesc": "Your clients will see the updated expectations.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "เครื่องมือทบทวนใช้ก่อนเซสชันเท่านั้น",
+        "description": "ลูกค้าใช้ Theralink เพื่อการทบทวนของตนเอง ฉันจะดูเฉพาะสิ่งที่ปรากฏในเซสชันของเราเท่านั้น"
+      },
+      "reviewsSummaries": {
+        "label": "ฉันดูสรุปก่อนนัดหมาย",
+        "description": "ฉันอ่านสรุปเซสชันก่อนการนัดหมายแต่ละครั้ง ฉันไม่อ่านรายการแต่ละรายการ"
+      },
+      "occasional": {
+        "label": "ฉันดูรายการเป็นครั้งคราวระหว่างเซสชัน",
+        "description": "ฉันอาจตรวจสอบรายการที่แชร์ระหว่างเซสชัน แต่ไม่ใช่แบบเรียลไทม์"
+      },
+      "perClient": {
+        "label": "ฉันจะตัดสินใจเป็นรายบุคคลสำหรับลูกค้าแต่ละคน",
+        "description": "ฉันจะกำหนดข้อตกลงที่แตกต่างกันกับลูกค้าแต่ละคนตามลักษณะการทำงานร่วมกันของเรา"
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "ก่อนนัดหมายเท่านั้น",
+        "clientCopy": "นักบำบัดของคุณจะดู Theralink ก่อนการนัดหมายที่กำหนดไว้ของคุณ"
+      },
+      "weekly": {
+        "label": "รายสัปดาห์",
+        "clientCopy": "นักบำบัดของคุณจะดู Theralink ประมาณสัปดาห์ละครั้ง"
+      },
+      "onDemand": {
+        "label": "เฉพาะเมื่อฉันเลือก",
+        "clientCopy": "นักบำบัดของคุณจะดู Theralink ตามดุลยพินิจของตนเอง ไม่ใช่ตามตารางเวลาที่กำหนด"
+      },
+      "never": {
+        "label": "ไม่เคย (ลูกค้าใช้ด้วยตนเองอย่างอิสระ)",
+        "clientCopy": "นักบำบัดของคุณจะไม่ตรวจสอบรายการ Theralink ของคุณ พื้นที่นี้มีไว้สำหรับการทบทวนของคุณเอง"
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Caseload Health",

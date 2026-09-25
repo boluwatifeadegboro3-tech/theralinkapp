@@ -22,8 +22,8 @@ import { cn } from '@/lib/utils';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { FOCUS_AREAS as FOCUS_AREA_OPTIONS } from '@/lib/therapistFocusAreas';
 import {
-  BETWEEN_SESSION_OPTIONS,
-  REVIEW_CADENCE_OPTIONS,
+  resolveBetweenSessionOptions,
+  resolveReviewCadenceOptions,
   type BetweenSessionModel,
   type ReviewCadence,
 } from '@/lib/therapistBoundaries';
@@ -90,6 +90,8 @@ const TOTAL_STEPS = 9;
  */
 export default function TherapistOnboarding() {
   const { t: tr } = useTranslation('therapist');
+  const BETWEEN_SESSION_OPTIONS = useMemo(() => resolveBetweenSessionOptions(tr), [tr]);
+  const REVIEW_CADENCE_OPTIONS = useMemo(() => resolveReviewCadenceOptions(tr), [tr]);
   usePageMeta({ title: tr('onboarding.meta.title'), description: tr('onboarding.meta.description') });
   const { user, profile, loading: authLoading, refreshProfile } = useAuth();
   const navigate = useNavigate();

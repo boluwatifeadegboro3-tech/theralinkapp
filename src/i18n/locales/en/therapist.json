@@ -748,7 +748,43 @@
     "validationError": "Please choose both a between-session model and a review cadence.",
     "saveError": "Could not save boundaries",
     "saveSuccessTitle": "Boundaries updated",
-    "saveSuccessDesc": "Your clients will see the updated expectations."
+    "saveSuccessDesc": "Your clients will see the updated expectations.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Reflection tool before sessions only",
+        "description": "Clients use Theralink for their own reflection. I review only what surfaces in our sessions."
+      },
+      "reviewsSummaries": {
+        "label": "I review summaries before appointments",
+        "description": "I read the session summary before each appointment. I do not read individual entries."
+      },
+      "occasional": {
+        "label": "I occasionally review entries between sessions",
+        "description": "I may check shared entries between sessions, but not in real time."
+      },
+      "perClient": {
+        "label": "I'll decide individually for each client",
+        "description": "I set a different arrangement with each client based on our work together."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Before appointments only",
+        "clientCopy": "Your therapist reviews Theralink before your scheduled appointments."
+      },
+      "weekly": {
+        "label": "Weekly",
+        "clientCopy": "Your therapist reviews Theralink about once a week."
+      },
+      "onDemand": {
+        "label": "Only when I choose",
+        "clientCopy": "Your therapist reviews Theralink at their own discretion, not on a set schedule."
+      },
+      "never": {
+        "label": "Never (clients use it independently)",
+        "clientCopy": "Your therapist does not review your Theralink entries. This space is for your own reflection."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Caseload Health",

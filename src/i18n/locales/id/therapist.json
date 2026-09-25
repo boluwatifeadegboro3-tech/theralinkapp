@@ -748,7 +748,43 @@
     "validationError": "Silakan pilih model antar-sesi dan kadensi peninjauan.",
     "saveError": "Tidak dapat menyimpan batasan",
     "saveSuccessTitle": "Batasan diperbarui",
-    "saveSuccessDesc": "Klien Anda akan melihat ekspektasi yang diperbarui."
+    "saveSuccessDesc": "Klien Anda akan melihat ekspektasi yang diperbarui.",
+    "betweenSession": {
+      "reflectionOnly": {
+        "label": "Alat refleksi hanya sebelum sesi",
+        "description": "Klien menggunakan Theralink untuk refleksi pribadi mereka. Saya hanya meninjau apa yang muncul dalam sesi kita."
+      },
+      "reviewsSummaries": {
+        "label": "Saya meninjau ringkasan sebelum janji temu",
+        "description": "Saya membaca ringkasan sesi sebelum setiap janji temu. Saya tidak membaca catatan individual."
+      },
+      "occasional": {
+        "label": "Saya sesekali meninjau catatan di antara sesi",
+        "description": "Saya mungkin memeriksa catatan yang dibagikan di antara sesi, tetapi tidak secara real-time."
+      },
+      "perClient": {
+        "label": "Saya akan memutuskan secara individual untuk setiap klien",
+        "description": "Saya membuat kesepakatan berbeda dengan setiap klien berdasarkan kerja sama kita."
+      }
+    },
+    "reviewCadence": {
+      "beforeAppointments": {
+        "label": "Hanya sebelum janji temu",
+        "clientCopy": "Terapis Anda meninjau Theralink sebelum janji temu terjadwal Anda."
+      },
+      "weekly": {
+        "label": "Mingguan",
+        "clientCopy": "Terapis Anda meninjau Theralink kira-kira sekali seminggu."
+      },
+      "onDemand": {
+        "label": "Hanya ketika saya memilih",
+        "clientCopy": "Terapis Anda meninjau Theralink atas kebijakannya sendiri, tidak berdasarkan jadwal tetap."
+      },
+      "never": {
+        "label": "Tidak pernah (klien menggunakannya secara mandiri)",
+        "clientCopy": "Terapis Anda tidak meninjau catatan Theralink Anda. Ruang ini untuk refleksi pribadi Anda."
+      }
+    }
   },
   "caseloadHealth": {
     "heading": "Kesehatan Daftar Klien",
