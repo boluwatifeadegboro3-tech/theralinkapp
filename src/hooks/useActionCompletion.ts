@@ -29,8 +29,7 @@ export interface LogOutcomeInput {
  */
 function wellbeingFromCheckIn(moodInt: number | null | undefined, stressInt: number | null | undefined): number | null {
   // Only compute a value when both signals are real — defaulting a missing
-  // one to a neutral midpoint would fabricate a fake baseline that dilutes
-  // the before/after lift calculation in useActionPatterns instead of
+  // one to a neutral midpoint would fabricate a fake baseline instead of
   // correctly excluding the row.
   if (moodInt == null || stressInt == null) return null;
   return Math.max(1, Math.min(5, Math.round(((moodInt + (10 - stressInt)) / 2 / 10) * 5)));
