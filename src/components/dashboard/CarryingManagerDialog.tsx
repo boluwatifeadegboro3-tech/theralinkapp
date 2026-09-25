@@ -40,10 +40,10 @@ export function CarryingManagerDialog({ open, onOpenChange, ids, customEntries, 
 
   const rows = useMemo(
     () => [
-      ...workingIds.map((id) => ({ key: `id:${id}`, label: focusAreaLabel(id), id, custom: false as const })),
+      ...workingIds.map((id) => ({ key: `id:${id}`, label: focusAreaLabel(t, id), id, custom: false as const })),
       ...workingCustom.map((c) => ({ key: `c:${c}`, label: c, id: c, custom: true as const })),
     ],
-    [workingIds, workingCustom],
+    [workingIds, workingCustom, t],
   );
 
   const addDraft = () => {

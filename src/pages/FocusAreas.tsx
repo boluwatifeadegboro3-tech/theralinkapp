@@ -14,6 +14,8 @@ import { SoftTransition } from '@/components/transitions/SoftTransition';
 import {
   LIFE_EXPERIENCE_GROUPS,
   flattenItemIds,
+  getGroupTitle,
+  getItemLabel,
   type LifeExperienceGroup,
 } from '@/lib/lifeExperiences';
 import { cn } from '@/lib/utils';
@@ -190,7 +192,7 @@ export default function FocusAreas() {
                 <AccordionItem key={group.id} value={group.id} className="border-b border-border/60">
                   <AccordionTrigger className="hover:no-underline py-4">
                     <span className="font-display italic text-lg text-foreground text-left">
-                      {group.title}
+                      {getGroupTitle(t, group.id)}
                     </span>
                   </AccordionTrigger>
                   <AccordionContent className="pb-6">
@@ -218,7 +220,7 @@ export default function FocusAreas() {
                               'text-sm leading-snug pr-5',
                               isSelected ? 'text-primary font-medium' : 'text-foreground',
                             )}>
-                              {item.label}
+                              {getItemLabel(t, group.id, item.id)}
                             </span>
                           </button>
                         );

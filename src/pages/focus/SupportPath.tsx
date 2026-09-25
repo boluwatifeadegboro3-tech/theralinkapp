@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { ArrowLeft, ArrowRight, Loader2, Check, Sparkles, NotebookPen, MessageCircle, Users } from "lucide-react";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -12,7 +13,6 @@ import {
   LIFE_EXPERIENCE_GROUPS,
   flattenItemIds,
   getItemLabel,
-  type LifeExperienceGroup,
 } from "@/lib/lifeExperiences";
 import { cn } from "@/lib/utils";
 
@@ -27,16 +27,20 @@ interface PathPlan {
   gentleNextStep: string;
 }
 
-const ALL_ITEM_LABELS = (() => {
-  const m = new Map<string, { label: string; group: LifeExperienceGroup }>();
-  LIFE_EXPERIENCE_GROUPS.forEach((g) => g.items.forEach((i) => m.set(i.id, { label: i.label, group: g.id })));
-  return m;
-})();
-
 export default function SupportPath() {
+  // NOTE: most of this page's own copy (buttons, step titles below) is not
+  // yet wired to i18n — this hook exists to translate the shared
+  // life-experience taxonomy label, tracked separately for full localization.
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
+
+  const allItemLabels = useMemo(() => {
+    const m = new Map<string, string>();
+    LIFE_EXPERIENCE_GROUPS.forEach((g) => g.items.forEach((i) => m.set(i.id, getItemLabel(t, g.id, i.id))));
+    return m;
+  }, [t]);
 
   const [loading, setLoading] = useState(true);
   const [selectedItems, setSelectedItems] = useState<string[]>([]);
@@ -114,17 +118,17 @@ export default function SupportPath() {
 
   const candidates = useMemo(() => {
     const arr = [
-      ...selectedItems.map((id) => ({ id, label: ALL_ITEM_LABELS.get(id)?.label ?? id, custom: false })),
+      ...selectedItems.map((id) => ({ id, label: allItemLabels.get(id) ?? id, custom: false })),
       ...customs.map((c) => ({ id: `__custom__:${c}`, label: c, custom: true })),
     ];
     return arr.slice(0, 8);
-  }, [selectedItems, customs]);
+  }, [selectedItems, customs, allItemLabels]);
 
   const topLabel = useMemo(() => {
     if (!topItem || topItem === "__skip__") return "what you're carrying";
     if (topItem.startsWith("__custom__:")) return topItem.slice("__custom__:".length);
-    return ALL_ITEM_LABELS.get(topItem)?.label ?? topItem;
-  }, [topItem]);
+    return allItemLabels.get(topItem) ?? topItem;
+  }, [topItem, allItemLabels]);
 
   const startBuild = async () => {
     if (!needType) return;
@@ -708,5 +712,3 @@ function PathCard({
   );
 }
 
-// keep import used (TS noUnused)
-void getItemLabel;

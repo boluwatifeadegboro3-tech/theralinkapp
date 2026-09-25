@@ -20,10 +20,10 @@ export default function FocusSteps() {
   const { ids, customEntries } = useFocusAreas();
 
   const focusLabels = useMemo(() => {
-    const labels = ids.filter(isKnownExperienceId).map(focusAreaLabel);
+    const labels = ids.filter(isKnownExperienceId).map((id) => focusAreaLabel(t, id));
     for (const c of customEntries) if (c) labels.push(c);
     return Array.from(new Set(labels));
-  }, [ids, customEntries]);
+  }, [ids, customEntries, t]);
 
   const groups = useMemo(() => {
     const map = new Map<string, FocusRecommendation[]>();

@@ -916,7 +916,7 @@ export default function TherapistClient() {
             {(() => {
               const grouped = normaliseLifeExperiences(client.life_experiences);
               const focusLabels = [
-                ...grouped.flatMap((g) => g.items.map((id) => getItemLabel(g.group, id))),
+                ...grouped.flatMap((g) => g.items.map((id) => getItemLabel(t, g.group, id))),
                 ...(client.custom_focus_areas ?? []),
               ];
               if (focusLabels.length === 0) return null;

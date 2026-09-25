@@ -367,7 +367,7 @@ function PathStage({ onEditLifeContext }: { onEditLifeContext: () => void }) {
     for (const id of carryingIds) {
       const chip = CHIPS.find((c) => c.experienceId === id);
       if (chip) labels.push(t(`todaysFocus.carrying.chips.${chip.key}`));
-      else if (isKnownExperienceId(id)) labels.push(focusAreaLabel(id));
+      else if (isKnownExperienceId(id)) labels.push(focusAreaLabel(t, id));
     }
     for (const c of carryingCustom) if (c) labels.push(c);
     return Array.from(new Set(labels));
