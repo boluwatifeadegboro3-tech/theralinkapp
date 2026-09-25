@@ -665,5 +665,32 @@
       "pendingSync_other": "{{count}} تسجيلات بانتظار المزامنة",
       "syncNow": "مزامنة الآن"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "تقليل الأعراض الجسدية للتوتر",
+      "calm_body": "تهدئة جسدي",
+      "make_sense": "فهم أفكاري",
+      "be_heard": "الرغبة في أن يُسمع صوتي",
+      "overwhelmed": "الشعور بالإرهاق",
+      "relationships": "ضغط العلاقات",
+      "self_worth": "قيمة الذات",
+      "work": "ضغط العمل",
+      "sleep": "صعوبات النوم",
+      "anxious": "القلق",
+      "anger": "الغضب",
+      "grief": "الحزن والفقدان",
+      "hopeful": "متفائل",
+      "grateful": "ممتن",
+      "lonely": "وحيد",
+      "numb": "خدر / انفصال",
+      "evening_ritual": "طقس مسائي",
+      "head": "الرأس",
+      "throat_chest": "الحلق / الصدر",
+      "stomach": "المعدة",
+      "shoulders": "الكتفان / أعلى الظهر",
+      "hands": "اليدان",
+      "legs": "الساقان / القدمان"
+    }
   }
 }

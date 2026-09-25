@@ -665,5 +665,32 @@
       "pendingSync_other": "{{count}} Check-ins warten auf Synchronisierung",
       "syncNow": "Jetzt synchronisieren"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "Körperliche Stresssymptome lindern",
+      "calm_body": "Meinen Körper beruhigen",
+      "make_sense": "Meine Gedanken sortieren",
+      "be_heard": "Gehört werden wollen",
+      "overwhelmed": "Sich überfordert fühlen",
+      "relationships": "Beziehungsstress",
+      "self_worth": "Selbstwert",
+      "work": "Arbeitsstress",
+      "sleep": "Schlafprobleme",
+      "anxious": "Angst",
+      "anger": "Wut",
+      "grief": "Trauer und Verlust",
+      "hopeful": "Hoffnungsvoll",
+      "grateful": "Dankbar",
+      "lonely": "Einsam",
+      "numb": "Taub / abgekoppelt",
+      "evening_ritual": "Abendritual",
+      "head": "Kopf",
+      "throat_chest": "Hals / Brust",
+      "stomach": "Magen",
+      "shoulders": "Schultern / oberer Rücken",
+      "hands": "Hände",
+      "legs": "Beine / Füße"
+    }
   }
 }

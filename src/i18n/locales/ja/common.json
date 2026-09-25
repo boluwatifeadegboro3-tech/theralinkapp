@@ -665,5 +665,32 @@
       "pendingSync_other": "同期待ちのチェックインが{{count}}件あります",
       "syncNow": "今すぐ同期"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "身体的なストレス症状を軽減する",
+      "calm_body": "体を落ち着かせる",
+      "make_sense": "自分の考えを整理する",
+      "be_heard": "話を聞いてもらいたい",
+      "overwhelmed": "圧倒されていると感じる",
+      "relationships": "人間関係のストレス",
+      "self_worth": "自己価値",
+      "work": "仕事のストレス",
+      "sleep": "睡眠の悩み",
+      "anxious": "不安",
+      "anger": "怒り",
+      "grief": "悲嘆と喪失",
+      "hopeful": "希望を持っている",
+      "grateful": "感謝している",
+      "lonely": "孤独",
+      "numb": "無感覚 / 切り離された感じ",
+      "evening_ritual": "夜のルーティン",
+      "head": "頭",
+      "throat_chest": "喉 / 胸",
+      "stomach": "胃",
+      "shoulders": "肩 / 背中上部",
+      "hands": "手",
+      "legs": "脚 / 足"
+    }
   }
 }

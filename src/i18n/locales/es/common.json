@@ -665,5 +665,32 @@
       "pendingSync_other": "{{count}} registros esperando sincronizarse",
       "syncNow": "Sincronizar ahora"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "Reducir síntomas físicos de estrés",
+      "calm_body": "Calmar mi cuerpo",
+      "make_sense": "Entender mis pensamientos",
+      "be_heard": "Querer que me escuchen",
+      "overwhelmed": "Sentirme abrumado/a",
+      "relationships": "Estrés de relaciones",
+      "self_worth": "Autoestima",
+      "work": "Estrés laboral",
+      "sleep": "Problemas de sueño",
+      "anxious": "Ansiedad",
+      "anger": "Ira",
+      "grief": "Duelo y pérdida",
+      "hopeful": "Esperanzado/a",
+      "grateful": "Agradecido/a",
+      "lonely": "Solo/a",
+      "numb": "Entumecido/a / desconectado/a",
+      "evening_ritual": "Ritual nocturno",
+      "head": "Cabeza",
+      "throat_chest": "Garganta / pecho",
+      "stomach": "Estómago",
+      "shoulders": "Hombros / espalda superior",
+      "hands": "Manos",
+      "legs": "Piernas / pies"
+    }
   }
 }

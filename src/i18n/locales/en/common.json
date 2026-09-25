@@ -665,5 +665,32 @@
       "pendingSync_other": "{{count}} check ins waiting to sync",
       "syncNow": "Sync now"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "Reducing physical symptoms of stress",
+      "calm_body": "Calming my body",
+      "make_sense": "Making sense of my thoughts",
+      "be_heard": "Wanting to be heard",
+      "overwhelmed": "Feeling overwhelmed",
+      "relationships": "Relationship stress",
+      "self_worth": "Self-worth",
+      "work": "Work stress",
+      "sleep": "Sleep struggles",
+      "anxious": "Anxiety",
+      "anger": "Anger",
+      "grief": "Grief & loss",
+      "hopeful": "Hopeful",
+      "grateful": "Grateful",
+      "lonely": "Lonely",
+      "numb": "Numb / disconnected",
+      "evening_ritual": "Evening ritual",
+      "head": "Head",
+      "throat_chest": "Throat / chest",
+      "stomach": "Stomach",
+      "shoulders": "Shoulders / upper back",
+      "hands": "Hands",
+      "legs": "Legs / feet"
+    }
   }
 }

@@ -665,5 +665,32 @@
       "pendingSync_other": "{{count}} check-in đang chờ đồng bộ",
       "syncNow": "Đồng bộ ngay"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "Giảm triệu chứng thể chất của căng thẳng",
+      "calm_body": "Làm dịu cơ thể tôi",
+      "make_sense": "Sắp xếp lại suy nghĩ của tôi",
+      "be_heard": "Muốn được lắng nghe",
+      "overwhelmed": "Cảm thấy choáng ngợp",
+      "relationships": "Căng thẳng trong mối quan hệ",
+      "self_worth": "Giá trị bản thân",
+      "work": "Căng thẳng công việc",
+      "sleep": "Khó khăn về giấc ngủ",
+      "anxious": "Lo âu",
+      "anger": "Tức giận",
+      "grief": "Đau buồn và mất mát",
+      "hopeful": "Đầy hy vọng",
+      "grateful": "Biết ơn",
+      "lonely": "Cô đơn",
+      "numb": "Tê liệt / mất kết nối",
+      "evening_ritual": "Nghi thức buổi tối",
+      "head": "Đầu",
+      "throat_chest": "Họng / ngực",
+      "stomach": "Dạ dày",
+      "shoulders": "Vai / lưng trên",
+      "hands": "Tay",
+      "legs": "Chân"
+    }
   }
 }

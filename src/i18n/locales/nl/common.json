@@ -665,5 +665,32 @@
       "pendingSync_other": "{{count}} check-ins wachten op synchronisatie",
       "syncNow": "Nu synchroniseren"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "Fysieke stresssymptomen verminderen",
+      "calm_body": "Mijn lichaam kalmeren",
+      "make_sense": "Mijn gedachten ordenen",
+      "be_heard": "Gehoord willen worden",
+      "overwhelmed": "Zich overweldigd voelen",
+      "relationships": "Relatiestress",
+      "self_worth": "Eigenwaarde",
+      "work": "Werkstress",
+      "sleep": "Slaapproblemen",
+      "anxious": "Angst",
+      "anger": "Boosheid",
+      "grief": "Rouw en verlies",
+      "hopeful": "Hoopvol",
+      "grateful": "Dankbaar",
+      "lonely": "Eenzaam",
+      "numb": "Verdoofd / losgekoppeld",
+      "evening_ritual": "Avondritueel",
+      "head": "Hoofd",
+      "throat_chest": "Keel / borst",
+      "stomach": "Maag",
+      "shoulders": "Schouders / bovenrug",
+      "hands": "Handen",
+      "legs": "Benen / voeten"
+    }
   }
 }

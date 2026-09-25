@@ -665,5 +665,32 @@
       "pendingSync_other": "체크인 {{count}}건이 동기화를 기다리고 있어요",
       "syncNow": "지금 동기화"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "스트레스의 신체 증상 줄이기",
+      "calm_body": "몸 진정시키기",
+      "make_sense": "생각 정리하기",
+      "be_heard": "이해받고 싶음",
+      "overwhelmed": "압도되는 느낌",
+      "relationships": "관계 스트레스",
+      "self_worth": "자존감",
+      "work": "업무 스트레스",
+      "sleep": "수면 문제",
+      "anxious": "불안",
+      "anger": "분노",
+      "grief": "슬픔과 상실",
+      "hopeful": "희망적임",
+      "grateful": "감사함",
+      "lonely": "외로움",
+      "numb": "무감각 / 단절감",
+      "evening_ritual": "저녁 루틴",
+      "head": "머리",
+      "throat_chest": "목 / 가슴",
+      "stomach": "배",
+      "shoulders": "어깨 / 등 위쪽",
+      "hands": "손",
+      "legs": "다리 / 발"
+    }
   }
 }

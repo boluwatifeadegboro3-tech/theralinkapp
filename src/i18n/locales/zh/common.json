@@ -665,5 +665,32 @@
       "pendingSync_other": "{{count}} 条签到记录等待同步",
       "syncNow": "立即同步"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "缓解身体的压力反应",
+      "calm_body": "让身体平静下来",
+      "make_sense": "理清我的想法",
+      "be_heard": "希望被倾听",
+      "overwhelmed": "感到不知所措",
+      "relationships": "人际关系压力",
+      "self_worth": "自我价值",
+      "work": "工作压力",
+      "sleep": "睡眠困扰",
+      "anxious": "焦虑",
+      "anger": "愤怒",
+      "grief": "悲伤与失去",
+      "hopeful": "充满希望",
+      "grateful": "感恩",
+      "lonely": "孤独",
+      "numb": "麻木 / 脱节",
+      "evening_ritual": "晚间仪式",
+      "head": "头部",
+      "throat_chest": "喉咙 / 胸口",
+      "stomach": "胃部",
+      "shoulders": "肩膀 / 上背部",
+      "hands": "手部",
+      "legs": "腿部 / 脚部"
+    }
   }
 }

@@ -112,7 +112,7 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
 
   if (isCheckin) {
     const label = moodLabelForCheckin(entry.mood_int, t);
-    const words = visibleTags(entry.mood_words?.length ? entry.mood_words : entry.feeling_tags);
+    const words = visibleTags(t, entry.mood_words?.length ? entry.mood_words : entry.feeling_tags);
     const zones = (entry.body_zones || []).map((zone) => BODY_ZONE_LABELS[zone] || zone.replace(/_/g, ' '));
     const analysis = entry.additional_notes?.analysis;
     const themes: string[] = Array.isArray(analysis?.themes) ? analysis.themes : [];
@@ -282,9 +282,9 @@ export function EntryDetailDialog({ entry, open, isCheckin = false, onOpenChange
               )}
             </div>
 
-            {visibleTags(entry.feeling_tags).length > 0 && (
+            {visibleTags(t, entry.feeling_tags).length > 0 && (
               <div className="flex flex-wrap gap-1.5">
-                {visibleTags(entry.feeling_tags).map((tag) => (
+                {visibleTags(t, entry.feeling_tags).map((tag) => (
                   <Badge key={tag} variant="secondary" className="text-xs">{tag}</Badge>
                 ))}
               </div>

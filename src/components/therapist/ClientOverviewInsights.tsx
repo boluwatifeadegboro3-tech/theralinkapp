@@ -211,7 +211,7 @@ export function ClientOverviewInsights({ clientId }: Props) {
                       key={tag}
                       className="text-[11px] px-2 py-0.5 rounded-full bg-muted text-foreground/80"
                     >
-                      {formatFeelingTagWithEmoji(tag)} · {n}
+                      {formatFeelingTagWithEmoji(t, tag)} · {n}
                     </span>
                   ))}
                 </div>
@@ -227,9 +227,9 @@ export function ClientOverviewInsights({ clientId }: Props) {
                 <p className="text-[11px] text-muted-foreground">{t('clientOverviewInsights.mentions', { count: data.riskCount })}</p>
                 {data.riskThemes.length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-1.5">
-                    {data.riskThemes.map(([t]) => (
-                      <span key={t} className="text-[10px] px-1.5 py-0.5 rounded bg-destructive/10 text-destructive">
-                        {formatFeelingTagWithEmoji(t)}
+                    {data.riskThemes.map(([tag]) => (
+                      <span key={tag} className="text-[10px] px-1.5 py-0.5 rounded bg-destructive/10 text-destructive">
+                        {formatFeelingTagWithEmoji(t, tag)}
                       </span>
                     ))}
                   </div>
@@ -242,9 +242,9 @@ export function ClientOverviewInsights({ clientId }: Props) {
                 <p className="text-[11px] text-muted-foreground">{t('clientOverviewInsights.mentions', { count: data.protectiveCount })}</p>
                 {data.protectiveThemes.length > 0 && (
                   <div className="flex flex-wrap gap-1 mt-1.5">
-                    {data.protectiveThemes.map(([t]) => (
-                      <span key={t} className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700">
-                        {formatFeelingTagWithEmoji(t)}
+                    {data.protectiveThemes.map(([tag]) => (
+                      <span key={tag} className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700">
+                        {formatFeelingTagWithEmoji(t, tag)}
                       </span>
                     ))}
                   </div>

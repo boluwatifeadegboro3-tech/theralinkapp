@@ -81,7 +81,7 @@ export default function JournalEntryPage() {
   const date = entry ? new Date(entry.created_at).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
   const time = entry ? new Date(entry.created_at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }).toLowerCase() : '';
   const body = cleanAiText(entry?.reflection_text || entry?.free_text || '');
-  const tags = visibleTags(entry?.feeling_tags);
+  const tags = visibleTags(t, entry?.feeling_tags);
   const turns = useMemo(() => {
     if (entry?.additional_notes?.turns?.length) return entry.additional_notes.turns.filter((turn) => turn.question && turn.answer);
     if (entry?.opening_question && entry?.opening_answer) return [{ question: entry.opening_question, answer: entry.opening_answer }];

@@ -1093,7 +1093,7 @@ export default function TherapistClient() {
                         <div className="flex flex-wrap gap-1 mb-2">
                           {checkIn.feeling_tags.map((tag, i) => (
                             <Badge key={i} variant="outline" className="text-xs">
-                              {formatFeelingTagWithEmoji(tag)}
+                              {formatFeelingTagWithEmoji(t, tag)}
                             </Badge>
                           ))}
                         </div>

@@ -74,7 +74,7 @@ export const FeelingTagCloud = ({ feelingTags }: FeelingTagCloudProps) => {
               variant={getTagVariant(count)}
               className={`${getTagSize(count)} cursor-default transition-transform hover:scale-105`}
             >
-              {formatFeelingTag(tag)}
+              {formatFeelingTag(t, tag)}
               <span className="ml-1.5 opacity-60">×{count}</span>
             </Badge>
           ))}

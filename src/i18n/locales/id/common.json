@@ -665,5 +665,32 @@
       "pendingSync_other": "{{count}} check-in menunggu untuk disinkronkan",
       "syncNow": "Sinkronkan sekarang"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "Mengurangi gejala fisik stres",
+      "calm_body": "Menenangkan tubuh saya",
+      "make_sense": "Memahami pikiran saya",
+      "be_heard": "Ingin didengar",
+      "overwhelmed": "Merasa kewalahan",
+      "relationships": "Stres hubungan",
+      "self_worth": "Harga diri",
+      "work": "Stres kerja",
+      "sleep": "Masalah tidur",
+      "anxious": "Kecemasan",
+      "anger": "Kemarahan",
+      "grief": "Duka dan kehilangan",
+      "hopeful": "Penuh harapan",
+      "grateful": "Bersyukur",
+      "lonely": "Kesepian",
+      "numb": "Mati rasa / terputus",
+      "evening_ritual": "Ritual malam",
+      "head": "Kepala",
+      "throat_chest": "Tenggorokan / dada",
+      "stomach": "Perut",
+      "shoulders": "Bahu / punggung atas",
+      "hands": "Tangan",
+      "legs": "Kaki"
+    }
   }
 }

@@ -60,11 +60,11 @@ const MEASURES = [
 ] as const;
 const mean = (values: number[]) => values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
 const dayKey = (value: Date) => `${value.getFullYear()}-${`${value.getMonth() + 1}`.padStart(2, '0')}-${`${value.getDate()}`.padStart(2, '0')}`;
-const readable = (value: unknown) => typeof value === 'string' ? formatFeelingTag(value).trim() : '';
 
 export function useProgressStory(range: StoryRange) {
   const { user } = useAuth();
   const { t, i18n } = useTranslation('dashboard');
+  const readable = (value: unknown) => typeof value === 'string' ? formatFeelingTag(t, value).trim() : '';
   return useQuery<ProgressStory>({
     queryKey: ['progress-story', user?.id, range, i18n.language], enabled: !!user?.id, staleTime: 30_000,
     queryFn: async () => {

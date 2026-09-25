@@ -665,5 +665,32 @@
       "pendingSync_one": "{{count}} check-in senkronize edilmeyi bekliyor",
       "pendingSync_other": "{{count}} check-in senkronize edilmeyi bekliyor"
     }
+  },
+  "feelingTags": {
+    "tags": {
+      "calm_my_body": "Stresin fiziksel belirtilerini azaltmak",
+      "calm_body": "Bedenimi sakinleştirmek",
+      "make_sense": "Düşüncelerimi anlamlandırmak",
+      "be_heard": "Duyulmak istemek",
+      "overwhelmed": "Bunalmış hissetmek",
+      "relationships": "İlişki stresi",
+      "self_worth": "Öz-değer",
+      "work": "İş stresi",
+      "sleep": "Uyku sorunları",
+      "anxious": "Kaygı",
+      "anger": "Öfke",
+      "grief": "Yas ve kayıp",
+      "hopeful": "Umutlu",
+      "grateful": "Minnettar",
+      "lonely": "Yalnız",
+      "numb": "Hissizlik / kopukluk",
+      "evening_ritual": "Akşam ritüeli",
+      "head": "Baş",
+      "throat_chest": "Boğaz / göğüs",
+      "stomach": "Mide",
+      "shoulders": "Omuzlar / sırt üstü",
+      "hands": "Eller",
+      "legs": "Bacaklar / ayaklar"
+    }
   }
 }
