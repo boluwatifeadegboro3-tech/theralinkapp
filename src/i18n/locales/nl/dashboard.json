@@ -2543,5 +2543,24 @@
       "reflection": "Reflectie",
       "eveningRitual": "Avondritueel"
     }
+  },
+  "notices": {
+    "themeWeighing": "Je hebt {{tag}} de laatste tijd vaak genoemd.",
+    "weekHeavier": "Deze week voelde zwaarder aan dan vorige week.",
+    "nightShift": "Je hebt de laatste tijd vaker laat op de avond ingecheckt.",
+    "calmerAfterJournaling": "Je voelt je meestal rustiger op dagen waarop je schrijft.",
+    "consistencyUptick": "Je hebt deze week veel consistenter ingecheckt.",
+    "lighterLanguage": "De manier waarop je dingen beschrijft voelt de laatste tijd lichter aan.",
+    "themeFading": "Je noemt {{tag}} minder vaak dan voorheen.",
+    "memoryPerson": "{{subject}} kwam de laatste tijd een paar keer ter sprake.",
+    "memoryPlace": "{{subject}} kwam de laatste tijd een paar keer ter sprake.",
+    "memoryOther": "{{subject}} kwam de laatste tijd een paar keer ter sprake.",
+    "tagPhrases": {
+      "beHeard": "gehoord worden",
+      "beSeen": "gezien worden",
+      "letGo": "loslaten",
+      "slowDown": "vertragen",
+      "reachOut": "hulp zoeken"
+    }
   }
 }

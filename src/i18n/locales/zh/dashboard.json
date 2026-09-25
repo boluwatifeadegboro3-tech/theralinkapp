@@ -2544,5 +2544,24 @@
       "reflection": "反思",
       "eveningRitual": "晚间仪式"
     }
+  },
+  "notices": {
+    "themeWeighing": "你最近经常提到{{tag}}。",
+    "weekHeavier": "这周感觉比上周更沉重。",
+    "nightShift": "你最近更常在深夜打卡。",
+    "calmerAfterJournaling": "在你写日记的日子里，你往往感觉更平静。",
+    "consistencyUptick": "你这周打卡的频率比之前稳定多了。",
+    "lighterLanguage": "你最近描述事情的方式感觉更轻松了。",
+    "themeFading": "你提到{{tag}}的次数比以前少了。",
+    "memoryPerson": "{{subject}}最近被提到了好几次。",
+    "memoryPlace": "{{subject}}最近被提到了好几次。",
+    "memoryOther": "{{subject}}最近被提到了好几次。",
+    "tagPhrases": {
+      "beHeard": "被倾听",
+      "beSeen": "被看见",
+      "letGo": "放手",
+      "slowDown": "放慢脚步",
+      "reachOut": "寻求帮助"
+    }
   }
 }

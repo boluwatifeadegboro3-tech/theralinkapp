@@ -2543,5 +2543,24 @@
       "reflection": "Düşünme",
       "eveningRitual": "Akşam ritüeli"
     }
+  },
+  "notices": {
+    "themeWeighing": "Son zamanlarda {{tag}} konusundan sıkça bahsettin.",
+    "weekHeavier": "Bu hafta geçen haftaya göre daha ağır geçti.",
+    "nightShift": "Son zamanlarda daha sık geç saatlerde giriş yapıyorsun.",
+    "calmerAfterJournaling": "Yazı yazdığın günlerde genellikle daha sakin hissediyorsun.",
+    "consistencyUptick": "Bu hafta çok daha düzenli giriş yaptın.",
+    "lighterLanguage": "Son zamanlarda olayları anlatış biçimin daha hafif hissettiriyor.",
+    "themeFading": "{{tag}} konusundan eskisinden daha az bahsediyorsun.",
+    "memoryPerson": "{{subject}} son zamanlarda birkaç kez gündeme geldi.",
+    "memoryPlace": "{{subject}} son zamanlarda birkaç kez gündeme geldi.",
+    "memoryOther": "{{subject}} son zamanlarda birkaç kez gündeme geldi.",
+    "tagPhrases": {
+      "beHeard": "duyulmak",
+      "beSeen": "görülmek",
+      "letGo": "bırakmak",
+      "slowDown": "yavaşlamak",
+      "reachOut": "yardım istemek"
+    }
   }
 }

@@ -2541,5 +2541,24 @@
       "reflection": "Suy ngẫm",
       "eveningRitual": "Nghi thức buổi tối"
     }
+  },
+  "notices": {
+    "themeWeighing": "Gần đây bạn đã nhắc nhiều đến {{tag}}.",
+    "weekHeavier": "Tuần này có vẻ nặng nề hơn tuần trước.",
+    "nightShift": "Gần đây bạn check-in muộn vào ban đêm thường xuyên hơn.",
+    "calmerAfterJournaling": "Bạn thường cảm thấy bình tĩnh hơn vào những ngày bạn viết.",
+    "consistencyUptick": "Tuần này bạn đã check-in đều đặn hơn nhiều.",
+    "lighterLanguage": "Cách bạn miêu tả mọi việc gần đây có vẻ nhẹ nhàng hơn.",
+    "themeFading": "Bạn nhắc đến {{tag}} ít hơn trước.",
+    "memoryPerson": "Gần đây {{subject}} đã được nhắc đến vài lần.",
+    "memoryPlace": "Gần đây {{subject}} đã được nhắc đến vài lần.",
+    "memoryOther": "Gần đây {{subject}} đã được nhắc đến vài lần.",
+    "tagPhrases": {
+      "beHeard": "được lắng nghe",
+      "beSeen": "được nhìn thấy",
+      "letGo": "buông bỏ",
+      "slowDown": "chậm lại",
+      "reachOut": "tìm kiếm sự giúp đỡ"
+    }
   }
 }

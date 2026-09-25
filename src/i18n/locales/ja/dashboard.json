@@ -2544,5 +2544,24 @@
       "reflection": "振り返り",
       "eveningRitual": "夜のルーティン"
     }
+  },
+  "notices": {
+    "themeWeighing": "最近、{{tag}}についてよく触れていますね。",
+    "weekHeavier": "今週は先週より重く感じられました。",
+    "nightShift": "最近、夜遅くにチェックインすることが増えています。",
+    "calmerAfterJournaling": "書き込みをした日は、より落ち着いた気分になる傾向があります。",
+    "consistencyUptick": "今週はこれまでよりずっと安定してチェックインできています。",
+    "lighterLanguage": "最近、物事の表現の仕方が軽くなってきています。",
+    "themeFading": "{{tag}}に触れることが以前より減っています。",
+    "memoryPerson": "{{subject}}が最近何度か話題に上がっています。",
+    "memoryPlace": "{{subject}}が最近何度か話題に上がっています。",
+    "memoryOther": "{{subject}}が最近何度か話題に上がっています。",
+    "tagPhrases": {
+      "beHeard": "話を聞いてもらうこと",
+      "beSeen": "見てもらうこと",
+      "letGo": "手放すこと",
+      "slowDown": "ペースを落とすこと",
+      "reachOut": "助けを求めること"
+    }
   }
 }

@@ -2553,5 +2553,24 @@
       "reflection": "Refleksja",
       "eveningRitual": "Rytuał wieczorny"
     }
+  },
+  "notices": {
+    "themeWeighing": "Ostatnio często wspominałeś/aś o {{tag}}.",
+    "weekHeavier": "Ten tydzień wydawał się cięższy niż poprzedni.",
+    "nightShift": "Ostatnio częściej robisz odprawy późno w nocy.",
+    "calmerAfterJournaling": "Zwykle czujesz się spokojniej w dni, w które piszesz.",
+    "consistencyUptick": "W tym tygodniu robiłeś/aś odprawy znacznie bardziej regularnie.",
+    "lighterLanguage": "Sposób, w jaki ostatnio opisujesz różne rzeczy, wydaje się lżejszy.",
+    "themeFading": "Wspominasz o {{tag}} rzadziej niż wcześniej.",
+    "memoryPerson": "{{subject}} pojawił(a) się kilka razy w ostatnim czasie.",
+    "memoryPlace": "{{subject}} pojawiło się kilka razy w ostatnim czasie.",
+    "memoryOther": "{{subject}} pojawiło się kilka razy w ostatnim czasie.",
+    "tagPhrases": {
+      "beHeard": "bycie wysłuchanym",
+      "beSeen": "bycie zauważonym",
+      "letGo": "puszczenie",
+      "slowDown": "zwolnienie tempa",
+      "reachOut": "poproszenie o pomoc"
+    }
   }
 }

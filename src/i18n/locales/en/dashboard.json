@@ -2541,5 +2541,24 @@
       "reflection": "Reflection",
       "eveningRitual": "Evening ritual"
     }
+  },
+  "notices": {
+    "themeWeighing": "You've mentioned {{tag}} a lot lately.",
+    "weekHeavier": "This week has felt heavier than last week.",
+    "nightShift": "You've been checking in late at night more often lately.",
+    "calmerAfterJournaling": "You tend to feel calmer on days when you write.",
+    "consistencyUptick": "You've been checking in much more consistently this week.",
+    "lighterLanguage": "The way you've been describing things has felt lighter lately.",
+    "themeFading": "You've been mentioning {{tag}} less than you used to.",
+    "memoryPerson": "{{subject}} has come up a few times lately.",
+    "memoryPlace": "{{subject}} has come up a few times lately.",
+    "memoryOther": "{{subject}} has come up a few times lately.",
+    "tagPhrases": {
+      "beHeard": "being heard",
+      "beSeen": "being seen",
+      "letGo": "letting go",
+      "slowDown": "slowing down",
+      "reachOut": "reaching out"
+    }
   }
 }

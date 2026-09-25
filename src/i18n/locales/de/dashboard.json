@@ -2544,5 +2544,24 @@
       "reflection": "Reflexion",
       "eveningRitual": "Abendritual"
     }
+  },
+  "notices": {
+    "themeWeighing": "Du hast {{tag}} in letzter Zeit häufig erwähnt.",
+    "weekHeavier": "Diese Woche hat sich schwerer angefühlt als letzte Woche.",
+    "nightShift": "Du hast dich in letzter Zeit häufiger spät abends eingecheckt.",
+    "calmerAfterJournaling": "An Tagen, an denen du schreibst, fühlst du dich tendenziell ruhiger.",
+    "consistencyUptick": "Du hast dich diese Woche viel regelmäßiger eingecheckt.",
+    "lighterLanguage": "Die Art, wie du Dinge beschreibst, hat sich in letzter Zeit leichter angefühlt.",
+    "themeFading": "Du erwähnst {{tag}} seltener als früher.",
+    "memoryPerson": "{{subject}} kam in letzter Zeit ein paar Mal zur Sprache.",
+    "memoryPlace": "{{subject}} kam in letzter Zeit ein paar Mal zur Sprache.",
+    "memoryOther": "{{subject}} kam in letzter Zeit ein paar Mal zur Sprache.",
+    "tagPhrases": {
+      "beHeard": "gehört zu werden",
+      "beSeen": "gesehen zu werden",
+      "letGo": "loszulassen",
+      "slowDown": "langsamer zu machen",
+      "reachOut": "Hilfe zu suchen"
+    }
   }
 }

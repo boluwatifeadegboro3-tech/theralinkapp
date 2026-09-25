@@ -2543,5 +2543,24 @@
       "reflection": "성찰",
       "eveningRitual": "저녁 루틴"
     }
+  },
+  "notices": {
+    "themeWeighing": "최근에 {{tag}}을(를) 자주 언급하셨어요.",
+    "weekHeavier": "이번 주는 지난주보다 더 무겁게 느껴졌어요.",
+    "nightShift": "최근 밤늦게 체크인하는 일이 더 많아졌어요.",
+    "calmerAfterJournaling": "글을 쓰는 날에는 대체로 더 차분함을 느끼는 편이에요.",
+    "consistencyUptick": "이번 주에는 훨씬 더 꾸준히 체크인하셨어요.",
+    "lighterLanguage": "최근 표현하는 방식이 더 가벼워진 것 같아요.",
+    "themeFading": "{{tag}}을(를) 예전보다 덜 언급하고 계세요.",
+    "memoryPerson": "{{subject}}이(가) 최근 몇 번 언급되었어요.",
+    "memoryPlace": "{{subject}}이(가) 최근 몇 번 언급되었어요.",
+    "memoryOther": "{{subject}}이(가) 최근 몇 번 언급되었어요.",
+    "tagPhrases": {
+      "beHeard": "이해받는 것",
+      "beSeen": "있는 그대로 보이는 것",
+      "letGo": "내려놓는 것",
+      "slowDown": "속도를 늦추는 것",
+      "reachOut": "도움을 요청하는 것"
+    }
   }
 }

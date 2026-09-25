@@ -2541,5 +2541,24 @@
       "reflection": "Refleksi",
       "eveningRitual": "Ritual malam"
     }
+  },
+  "notices": {
+    "themeWeighing": "Kamu sering menyebut {{tag}} akhir-akhir ini.",
+    "weekHeavier": "Minggu ini terasa lebih berat dibanding minggu lalu.",
+    "nightShift": "Akhir-akhir ini kamu lebih sering check-in larut malam.",
+    "calmerAfterJournaling": "Kamu cenderung merasa lebih tenang di hari-hari kamu menulis.",
+    "consistencyUptick": "Kamu telah check-in jauh lebih konsisten minggu ini.",
+    "lighterLanguage": "Cara kamu menggambarkan sesuatu terasa lebih ringan akhir-akhir ini.",
+    "themeFading": "Kamu menyebut {{tag}} lebih jarang dari sebelumnya.",
+    "memoryPerson": "{{subject}} beberapa kali muncul akhir-akhir ini.",
+    "memoryPlace": "{{subject}} beberapa kali muncul akhir-akhir ini.",
+    "memoryOther": "{{subject}} beberapa kali muncul akhir-akhir ini.",
+    "tagPhrases": {
+      "beHeard": "didengarkan",
+      "beSeen": "dilihat",
+      "letGo": "merelakan",
+      "slowDown": "memperlambat",
+      "reachOut": "meminta bantuan"
+    }
   }
 }
