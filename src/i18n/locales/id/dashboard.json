@@ -856,7 +856,8 @@
       "seeSupportOptions": "Lihat opsi dukungan",
       "talkToTheraAboutThis": "Bicarakan ini dengan Thera",
       "viewMyWellbeing": "Ini titik awalmu → Lihat kesejahteraanku",
-      "doneForTodayButton": "Selesai untuk hari ini"
+      "doneForTodayButton": "Selesai untuk hari ini",
+      "exitWithoutActionButton": "Lewati untuk sekarang"
     },
     "noticedLabels": {
       "overall": "Secara keseluruhan",
@@ -1402,7 +1403,7 @@
       "next": "Berikutnya",
       "welcome": {
         "title": "Selamat datang di TheraLink",
-        "body": "Ruang pribadi untuk memantau keadaan Anda, mendapatkan dukungan di saat sulit, dan membaik seiring waktu — dengan atau tanpa terapis. Berikut semuanya, secara singkat.",
+        "body": "Enam langkah singkat agar Anda tahu di mana semuanya berada. Anda bisa keluar kapan saja.",
         "cta": "Mulai tur"
       },
       "quickCheckIn": {
@@ -1429,6 +1430,11 @@
         "title": "Anda siap",
         "body": "Mulailah dengan check-in — kurang dari satu menit. Anda bisa memutar ulang tur ini kapan saja dari Pengaturan.",
         "cta": "Mulai check-in pertama saya"
+      },
+      "getHelp": {
+        "title": "Butuh bantuan sekarang?",
+        "body": "Tombol ini selalu dapat diakses hanya dengan satu ketukan, di mana pun Anda berada di Theralink, dan langsung membuka pilihan dukungan nyata.",
+        "actionLabel": "Tunjukkan"
       }
     },
     "therapist": {
@@ -1462,6 +1468,11 @@
         "title": "Anda sudah siap",
         "body": "Lengkapi profil Anda agar klien bisa menemukan Anda. Anda bisa memutar ulang tur ini kapan saja dari pengaturan profil Anda.",
         "cta": "Buka profil saya"
+      },
+      "messages": {
+        "title": "Pesan",
+        "body": "Satu kotak masuk untuk setiap percakapan dengan klien Anda, jadi tidak ada yang terlewat di seluruh daftar klien Anda.",
+        "actionLabel": "Buka pesan"
       }
     }
   },
@@ -1761,7 +1772,8 @@
     "startFullCheckIn": "Mulai check-in lengkap",
     "loggedToast": "Tercatat. Terima kasih telah check-in.",
     "sessionExpiredToast": "Sesi Anda perlu disegarkan. Silakan masuk kembali.",
-    "saveFailedToast": "Itu tidak tersimpan. Jawaban Anda masih ada di sini — silakan coba lagi."
+    "saveFailedToast": "Itu tidak tersimpan. Jawaban Anda masih ada di sini — silakan coba lagi.",
+    "collapse": "Ciutkan"
   },
   "savedWorkCard": {
     "title": "Pekerjaan tersimpan Anda",

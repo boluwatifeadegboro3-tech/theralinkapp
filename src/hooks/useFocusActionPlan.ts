@@ -1,5 +1,6 @@
 import { invokeFn } from "@/lib/invokeFn";
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
 import { resolveSuggestionRoute } from "@/lib/appRoutes";
 import { useAuth } from "@/lib/auth";
@@ -80,6 +81,7 @@ function todayISO() {
 
 export function useFocusActionPlan() {
   const { user } = useAuth();
+  const { i18n } = useTranslation();
   const today0 = todayISO();
   const cached = user?.id ? planCache.get(planCacheKey(user.id, today0)) : undefined;
   const [state, setState] = useState<State>(
@@ -126,7 +128,7 @@ export function useFocusActionPlan() {
     // replacing it with a shorter list is what made the card jump.
     setState((s) => ({ data: rows.length ? sortRecs(rows) : s.data, loading: false, generating: true }));
     try {
-      const { data: fnData } = await invokeFn("generate-focus-plan", { local_hour: new Date().getHours() });
+      const { data: fnData } = await invokeFn("generate-focus-plan", { local_hour: new Date().getHours(), language: i18n.language });
       const fresh = sortRecs(((fnData as any)?.recommendations ?? []) as FocusRecommendation[]);
       planCache.set(planCacheKey(user.id, today), fresh);
       planFetchedAt.set(planCacheKey(user.id, today), Date.now());
@@ -136,7 +138,7 @@ export function useFocusActionPlan() {
       console.warn("[useFocusActionPlan] generate failed", e);
       setState((s) => ({ ...s, generating: false }));
     }
-  }, [user?.id]);
+  }, [user?.id, i18n.language]);
 
   useEffect(() => {
     void load();
@@ -186,6 +188,7 @@ export function useFocusActionPlan() {
             custom_text: opts?.customText,
             life_experiences: opts?.lifeExperienceIds,
             custom_focus_areas: opts?.customEntries,
+            language: i18n.language,
         });
         const fresh = sortRecs(((fnData as any)?.recommendations ?? []) as FocusRecommendation[]);
         const today = todayISO();
@@ -212,7 +215,7 @@ export function useFocusActionPlan() {
         setState((s) => ({ ...s, generating: false }));
       }
     },
-    [user?.id],
+    [user?.id, i18n.language],
   );
 
   return {

@@ -39,7 +39,7 @@ interface SkillEffectiveness {
 }
 
 export function FocusAreas({ userContext }: FocusAreasProps) {
-  const { t } = useTranslation('dashboard');
+  const { t, i18n } = useTranslation('dashboard');
   const { primaryGoals, primaryStruggles, moodTrend, recommendedFocus, strengthAreas } = userContext;
   const { user } = useAuth();
   const [showInsights, setShowInsights] = useState(false);
@@ -204,6 +204,7 @@ export function FocusAreas({ userContext }: FocusAreasProps) {
           moodTrend,
           weeklyStats,
           topSkill: topSkill?.skillName,
+          language: i18n.language,
         }
       });
 

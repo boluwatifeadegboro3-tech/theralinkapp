@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence, useReducedMotion, type Transition } from 'framer-motion';
 import {
   X, ChevronRight, ChevronLeft, CheckCircle2, Users, Inbox, Calendar,
-  ClipboardCheck, User as UserIcon, ListChecks, Wrench, TrendingUp,
+  ClipboardCheck, User as UserIcon, ListChecks, Wrench, TrendingUp, AlertTriangle,
+  MessageCircle,
   type LucideIcon,
 } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -93,6 +94,14 @@ export function AppTour() {
           action: { label: tt('requests.actionLabel'), onClick: () => navigate('/therapist?tab=requests') },
         },
         {
+          icon: MessageCircle,
+          title: tt('messages.title'),
+          body: tt('messages.body'),
+          cta: tt('next'),
+          spotlight: 'therapist-messages',
+          action: { label: tt('messages.actionLabel'), onClick: () => navigate('/therapist?tab=messages') },
+        },
+        {
           icon: Calendar,
           title: tt('sessions.title'),
           body: tt('sessions.body'),
@@ -160,6 +169,14 @@ export function AppTour() {
         cta: ct('next'),
         spotlight: 'nav-progress',
         action: { label: ct('progress.actionLabel'), onClick: () => navigate('/progress') },
+      },
+      {
+        icon: AlertTriangle,
+        title: ct('getHelp.title'),
+        body: ct('getHelp.body'),
+        cta: ct('next'),
+        spotlight: 'nav-get-help',
+        action: { label: ct('getHelp.actionLabel'), onClick: () => navigate('/get-help') },
       },
       {
         icon: CheckCircle2,

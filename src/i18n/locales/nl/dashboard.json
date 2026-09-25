@@ -714,7 +714,8 @@
       "talkToTheraAboutThis": "Praat hierover met Thera",
       "viewMyWellbeing": "Dit is je startpunt → Bekijk mijn welzijn",
       "doneForTodayButton": "Klaar voor vandaag",
-      "durationMin": "{{minutes}} min"
+      "durationMin": "{{minutes}} min",
+      "exitWithoutActionButton": "Voorlopig overslaan"
     },
     "noticedLabels": {
       "overall": "Over het geheel",
@@ -1263,7 +1264,7 @@
       "next": "Volgende",
       "welcome": {
         "title": "Welkom bij TheraLink",
-        "body": "Een privéruimte om bij te houden hoe het met je gaat, steun te krijgen in moeilijke momenten en na verloop van tijd te verbeteren — met of zonder therapeut. Hier is alles, kort samengevat.",
+        "body": "Zes korte stappen zodat je weet waar alles staat. Je kunt op elk moment stoppen.",
         "cta": "Start de rondleiding"
       },
       "quickCheckIn": {
@@ -1290,6 +1291,11 @@
         "title": "Je bent er klaar voor",
         "body": "Begin met een check-in — minder dan een minuut. Je kunt deze rondleiding op elk moment opnieuw bekijken via Instellingen.",
         "cta": "Start mijn eerste check-in"
+      },
+      "getHelp": {
+        "title": "Nu meteen hulp nodig?",
+        "body": "Deze knop is altijd één tik verwijderd, waar je ook bent in Theralink, en opent direct echte ondersteuningsopties.",
+        "actionLabel": "Laat zien"
       }
     },
     "therapist": {
@@ -1323,6 +1329,11 @@
         "title": "Je bent ingesteld",
         "body": "Maak je profiel compleet zodat cliënten je kunnen vinden. Je kunt deze rondleiding op elk moment opnieuw bekijken via je profielinstellingen.",
         "cta": "Open mijn profiel"
+      },
+      "messages": {
+        "title": "Berichten",
+        "body": "Eén inbox voor elk gesprek met je cliënten, zodat je niets mist binnen je hele caseload.",
+        "actionLabel": "Berichten openen"
       }
     }
   },
@@ -1763,7 +1774,8 @@
       "Stabiel",
       "Hoog",
       "Vol"
-    ]
+    ],
+    "collapse": "Inklappen"
   },
   "savedWorkCard": {
     "title": "Jouw opgeslagen werk",

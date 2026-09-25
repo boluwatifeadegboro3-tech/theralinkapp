@@ -44,7 +44,7 @@ const FALLBACK_QUESTIONS = [
 
 export default function CheckInFlow() {
   usePageMeta(PAGE_META.checkIn);
-  const { t } = useTranslation('dashboard');
+  const { t, i18n } = useTranslation('dashboard');
   const { user, profile, refreshProfile } = useAuth();
   const { toast } = useToast();
   const { logCompletion, logOutcome } = useActionCompletion();
@@ -231,7 +231,7 @@ export default function CheckInFlow() {
 
     try {
       const { data, error } = await supabase.functions.invoke('converse-checkin', {
-        body: { turns: history, time_band: band, finish: opts?.finish === true },
+        body: { turns: history, time_band: band, finish: opts?.finish === true, language: i18n.language },
       });
       const d = (data ?? {}) as any;
       if (error || d.source !== 'ai') throw new Error('unavailable');
@@ -283,7 +283,7 @@ export default function CheckInFlow() {
       window.clearTimeout(timer);
       setThinking(false);
     }
-  }, [band, lifeContext, t]);
+  }, [band, lifeContext, t, i18n.language]);
 
   // Open the conversation once.
   useEffect(() => {
@@ -500,6 +500,7 @@ export default function CheckInFlow() {
           feeling_state: distressed ? 'struggling' : 'okay',
           concerns: aiConcerns,
           local_hour: new Date().getHours(),
+          language: i18n.language,
           // Guided tracks are weeks of work, so only offer them when a theme
           // keeps coming back across recent check-ins.
           track_eligible: (history?.recurringMoodWords?.length ?? 0) > 0,
@@ -546,6 +547,7 @@ export default function CheckInFlow() {
           concerns: aiConcerns,
           local_hour: new Date().getHours(),
           track_eligible: trackEligibleRef.current,
+          language: i18n.language,
 
           signals: {
             openingText: transcriptText,

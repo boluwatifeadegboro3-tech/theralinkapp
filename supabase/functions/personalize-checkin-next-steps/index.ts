@@ -12,6 +12,7 @@ import {
   catalogueForPrompt,
   isKnownRoute,
 } from "../_shared/theralinkDestinations.ts";
+import { buildLanguageInstruction } from "../_shared/language-names.ts";
 
 
 const corsHeaders = {
@@ -131,7 +132,7 @@ Rules for ADDED Theralink steps:
 - Only offer a "track" kind for something the person keeps returning to, never as a fix for this moment. Prefer short kinds when they are in distress right now.
 ${isAlternativeRound ? `- The user already tried these step ids and feels the same or worse: ${excludeIds.join(", ")}. Do NOT return any of them. Generate 3-5 FRESH, meaningfully different ideas (mix real-life, catalogue and in-app). Always include one in-app step with id "talk_to_thera", tool "thera", route "/thera", cta "Open Thera", when "When you are ready".` : ""}
 - "theme" may be rewritten in under 6 words.
-- Return strictly valid JSON, no markdown, no commentary.`;
+- Return strictly valid JSON, no markdown, no commentary.${buildLanguageInstruction(body?.language, "Only \"theme\", \"title\", \"detail\", and any \"cta\" text you write yourself are shown to the user and must be in that language. Keep \"id\", \"route\", \"tool\", \"when\", \"durationMin\", \"catalog_key\", and \"concern\" exactly as given or in the fixed English values specified above — never translate those, they are matched elsewhere in the app.")}`;
 
 
     const userPayload = {

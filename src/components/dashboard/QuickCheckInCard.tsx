@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Check, Plus, X } from 'lucide-react';
+import { Check, ChevronUp, Plus, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -359,9 +359,20 @@ export function QuickCheckInCard() {
       {/* 2. Topics */}
       <div className="mt-6 pt-4 border-t border-card-border/70">
 
-        <div className="flex items-baseline justify-between gap-3">
-          <p className="text-[13px] font-medium" style={{ color: INK }}>{t('quickCheckInCard.mindPrompt')}</p>
-          <span className="text-[11.5px]" style={{ color: INK_SOFT }}>{t('quickCheckInCard.chooseAtLeastOne')}</span>
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-baseline gap-3 flex-wrap">
+            <p className="text-[13px] font-medium" style={{ color: INK }}>{t('quickCheckInCard.mindPrompt')}</p>
+            <span className="text-[11.5px]" style={{ color: INK_SOFT }}>{t('quickCheckInCard.chooseAtLeastOne')}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setExpanded(false)}
+            aria-label={t('quickCheckInCard.collapse')}
+            className="shrink-0 -mt-1 -mr-1 p-1.5 rounded-full hover:bg-muted transition-colors"
+            style={{ color: INK_SOFT }}
+          >
+            <ChevronUp className="h-4 w-4" />
+          </button>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mt-3">

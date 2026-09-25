@@ -2,11 +2,9 @@ import { Globe } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { useTranslation } from 'react-i18next';
-import { getLanguageByCode, languages } from '@/lib/languages';
 
 export function LanguageSettings() {
-  const { t, i18n } = useTranslation('settings');
-  const currentLanguage = getLanguageByCode(i18n.language) || languages[0];
+  const { t } = useTranslation('settings');
 
   return (
     <Card>
@@ -21,13 +19,7 @@ export function LanguageSettings() {
       </CardHeader>
       <CardContent>
         <div className="flex items-center justify-between">
-          <div>
-            <p className="text-sm text-muted-foreground">{t('language.current')}</p>
-            <p className="font-medium flex items-center gap-2">
-              <span>{currentLanguage.flag}</span>
-              <span>{currentLanguage.nativeName}</span>
-            </p>
-          </div>
+          <p className="text-sm text-muted-foreground">{t('language.current')}</p>
           <LanguageSelector variant="full" />
         </div>
       </CardContent>

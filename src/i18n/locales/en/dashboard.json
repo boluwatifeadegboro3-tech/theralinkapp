@@ -856,7 +856,8 @@
       "seeSupportOptions": "See support options",
       "talkToTheraAboutThis": "Talk to Thera about this",
       "viewMyWellbeing": "This is your starting point → View my wellbeing",
-      "doneForTodayButton": "Done for today"
+      "doneForTodayButton": "Done for today",
+      "exitWithoutActionButton": "Skip for now"
     },
     "noticedLabels": {
       "overall": "Overall",
@@ -1402,7 +1403,7 @@
       "next": "Next",
       "welcome": {
         "title": "Welcome to TheraLink",
-        "body": "Five quick steps so you know where everything lives. You can leave at any point.",
+        "body": "Six quick steps so you know where everything lives. You can leave at any point.",
         "cta": "Show me"
       },
       "quickCheckIn": {
@@ -1429,6 +1430,11 @@
         "title": "That's it",
         "body": "The more you check in, the better TheraLink understands what helps you.",
         "cta": "Do my first check-in"
+      },
+      "getHelp": {
+        "title": "Need help right now?",
+        "body": "This button is always one tap away, wherever you are in Theralink, and opens real support options immediately.",
+        "actionLabel": "Show me"
       }
     },
     "therapist": {
@@ -1462,6 +1468,11 @@
         "title": "You're set up",
         "body": "Finish your profile and set your availability so clients can find and book you.",
         "cta": "Finish my profile"
+      },
+      "messages": {
+        "title": "Messages",
+        "body": "One inbox for every client conversation, so nothing gets missed across your caseload.",
+        "actionLabel": "Open messages"
       }
     }
   },
@@ -1761,7 +1772,8 @@
     "startFullCheckIn": "Start full check-in",
     "loggedToast": "Logged. Thank you for checking in.",
     "sessionExpiredToast": "Your session needs refreshing. Please sign in again.",
-    "saveFailedToast": "That didn't save. Your answers are still here — please try again."
+    "saveFailedToast": "That didn't save. Your answers are still here — please try again.",
+    "collapse": "Collapse"
   },
   "savedWorkCard": {
     "title": "Your saved work",

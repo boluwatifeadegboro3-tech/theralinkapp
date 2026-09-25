@@ -715,7 +715,8 @@
       "seeSupportOptions": "Xem các lựa chọn hỗ trợ",
       "talkToTheraAboutThis": "Nói chuyện với Thera về điều này",
       "viewMyWellbeing": "Đây là điểm khởi đầu của bạn → Xem sức khỏe tinh thần của tôi",
-      "doneForTodayButton": "Xong cho hôm nay"
+      "doneForTodayButton": "Xong cho hôm nay",
+      "exitWithoutActionButton": "Bỏ qua lúc này"
     },
     "noticedLabels": {
       "overall": "Nhìn chung",
@@ -1261,7 +1262,7 @@
       "next": "Tiếp theo",
       "welcome": {
         "title": "Chào mừng đến với TheraLink",
-        "body": "Năm bước nhanh để bạn biết mọi thứ ở đâu. Bạn có thể rời đi bất cứ lúc nào.",
+        "body": "Sáu bước nhanh để bạn biết mọi thứ ở đâu. Bạn có thể rời đi bất cứ lúc nào.",
         "cta": "Chỉ cho tôi"
       },
       "quickCheckIn": {
@@ -1288,6 +1289,11 @@
         "title": "Vậy là xong",
         "body": "Bạn càng điểm danh nhiều, TheraLink càng hiểu rõ hơn điều gì giúp ích cho bạn.",
         "cta": "Thực hiện lần điểm danh đầu tiên của tôi"
+      },
+      "getHelp": {
+        "title": "Cần trợ giúp ngay bây giờ?",
+        "body": "Nút này luôn chỉ cách một lần chạm, dù bạn đang ở đâu trong Theralink, và mở ngay các lựa chọn hỗ trợ thực sự.",
+        "actionLabel": "Cho tôi xem"
       }
     },
     "therapist": {
@@ -1321,6 +1327,11 @@
         "title": "Bạn đã thiết lập xong",
         "body": "Hoàn tất hồ sơ của bạn và thiết lập lịch rảnh để khách hàng có thể tìm và đặt lịch với bạn.",
         "cta": "Hoàn tất hồ sơ của tôi"
+      },
+      "messages": {
+        "title": "Tin nhắn",
+        "body": "Một hộp thư duy nhất cho mọi cuộc trò chuyện với khách hàng, để không bỏ lỡ điều gì trong toàn bộ danh sách khách hàng của bạn.",
+        "actionLabel": "Mở tin nhắn"
       }
     }
   },
@@ -1761,7 +1772,8 @@
     "startFullCheckIn": "Bắt đầu điểm danh đầy đủ",
     "loggedToast": "Đã ghi lại. Cảm ơn bạn đã điểm danh.",
     "sessionExpiredToast": "Phiên làm việc của bạn cần được làm mới. Vui lòng đăng nhập lại.",
-    "saveFailedToast": "Điều đó chưa được lưu. Câu trả lời của bạn vẫn còn đây — vui lòng thử lại."
+    "saveFailedToast": "Điều đó chưa được lưu. Câu trả lời của bạn vẫn còn đây — vui lòng thử lại.",
+    "collapse": "Thu gọn"
   },
   "savedWorkCard": {
     "title": "Công việc đã lưu của bạn",

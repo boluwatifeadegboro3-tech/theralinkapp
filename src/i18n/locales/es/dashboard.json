@@ -714,7 +714,8 @@
       "talkToTheraAboutThis": "Habla con Thera sobre esto",
       "viewMyWellbeing": "Este es tu punto de partida → Ver mi bienestar",
       "doneForTodayButton": "Terminado por hoy",
-      "durationMin": "{{minutes}} min"
+      "durationMin": "{{minutes}} min",
+      "exitWithoutActionButton": "Omitir por ahora"
     },
     "noticedLabels": {
       "overall": "En general",
@@ -1263,7 +1264,7 @@
       "next": "Siguiente",
       "welcome": {
         "title": "Bienvenido/a a TheraLink",
-        "body": "Un espacio privado para seguir cómo te va, recibir apoyo en momentos difíciles y mejorar con el tiempo — con o sin terapeuta. Aquí tienes todo, en breve.",
+        "body": "Seis pasos rápidos para que sepas dónde está todo. Puedes salir en cualquier momento.",
         "cta": "Iniciar el recorrido"
       },
       "quickCheckIn": {
@@ -1290,6 +1291,11 @@
         "title": "Ya estás listo/a",
         "body": "Empieza con un check-in — menos de un minuto. Puedes volver a ver este recorrido cuando quieras desde Ajustes.",
         "cta": "Iniciar mi primer check-in"
+      },
+      "getHelp": {
+        "title": "¿Necesitas ayuda ahora mismo?",
+        "body": "Este botón está siempre a un toque de distancia, estés donde estés en Theralink, y abre opciones de apoyo reales al instante.",
+        "actionLabel": "Muéstramelo"
       }
     },
     "therapist": {
@@ -1323,6 +1329,11 @@
         "title": "Ya estás listo/a",
         "body": "Completa tu perfil para que los clientes puedan encontrarte. Puedes volver a ver este recorrido cuando quieras desde los ajustes de tu perfil.",
         "cta": "Abrir mi perfil"
+      },
+      "messages": {
+        "title": "Mensajes",
+        "body": "Una sola bandeja de entrada para cada conversación con tus clientes, para que nada se te escape en toda tu cartera.",
+        "actionLabel": "Abrir mensajes"
       }
     }
   },
@@ -1763,7 +1774,8 @@
     "startFullCheckIn": "Iniciar registro completo",
     "loggedToast": "Registrado. Gracias por hacer tu registro.",
     "sessionExpiredToast": "Tu sesión necesita actualizarse. Por favor inicia sesión de nuevo.",
-    "saveFailedToast": "Eso no se guardó. Tus respuestas siguen aquí — por favor inténtalo de nuevo."
+    "saveFailedToast": "Eso no se guardó. Tus respuestas siguen aquí — por favor inténtalo de nuevo.",
+    "collapse": "Contraer"
   },
   "savedWorkCard": {
     "title": "Tu trabajo guardado",

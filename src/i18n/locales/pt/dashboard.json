@@ -715,7 +715,8 @@
       "talkToTheraAboutThis": "Falar com a Thera sobre isso",
       "viewMyWellbeing": "Este é o seu ponto de partida → Ver meu bem-estar",
       "doneForTodayButton": "Concluído por hoje",
-      "durationMin": "{{minutes}} min"
+      "durationMin": "{{minutes}} min",
+      "exitWithoutActionButton": "Pular por agora"
     },
     "noticedLabels": {
       "overall": "Geral",
@@ -1264,7 +1265,7 @@
       "next": "Próximo",
       "welcome": {
         "title": "Bem-vindo(a) ao TheraLink",
-        "body": "Um espaço privado para acompanhar como você está, receber apoio em momentos difíceis e melhorar com o tempo — com ou sem terapeuta. Aqui está tudo, resumidamente.",
+        "body": "Seis passos rápidos para você saber onde tudo está. Você pode sair a qualquer momento.",
         "cta": "Iniciar o tour"
       },
       "quickCheckIn": {
@@ -1291,6 +1292,11 @@
         "title": "Você está pronto(a)",
         "body": "Comece com um check-in — menos de um minuto. Você pode rever este tour a qualquer momento em Configurações.",
         "cta": "Iniciar meu primeiro check-in"
+      },
+      "getHelp": {
+        "title": "Precisa de ajuda agora?",
+        "body": "Este botão está sempre a um toque de distância, onde quer que você esteja no Theralink, e abre opções reais de apoio imediatamente.",
+        "actionLabel": "Mostrar"
       }
     },
     "therapist": {
@@ -1324,6 +1330,11 @@
         "title": "Você está pronto(a)",
         "body": "Complete seu perfil para que os clientes possam encontrá-lo(a). Você pode rever este tour a qualquer momento nas configurações do seu perfil.",
         "cta": "Abrir meu perfil"
+      },
+      "messages": {
+        "title": "Mensagens",
+        "body": "Uma única caixa de entrada para cada conversa com seus clientes, para que nada passe despercebido em toda a sua carteira.",
+        "actionLabel": "Abrir mensagens"
       }
     }
   },
@@ -1764,7 +1775,8 @@
     "startFullCheckIn": "Iniciar check-in completo",
     "loggedToast": "Registrado. Obrigado por fazer o check-in.",
     "sessionExpiredToast": "Sua sessão precisa ser atualizada. Faça login novamente.",
-    "saveFailedToast": "Isso não foi salvo. Suas respostas ainda estão aqui — tente novamente."
+    "saveFailedToast": "Isso não foi salvo. Suas respostas ainda estão aqui — tente novamente.",
+    "collapse": "Recolher"
   },
   "savedWorkCard": {
     "title": "Seu trabalho salvo",

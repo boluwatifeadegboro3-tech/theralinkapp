@@ -714,7 +714,8 @@
       "talkToTheraAboutThis": "Parler à Thera de cela",
       "viewMyWellbeing": "C'est votre point de départ → Voir mon bien-être",
       "doneForTodayButton": "Terminé pour aujourd'hui",
-      "durationMin": "{{minutes}} min"
+      "durationMin": "{{minutes}} min",
+      "exitWithoutActionButton": "Ignorer pour l’instant"
     },
     "noticedLabels": {
       "overall": "Globalement",
@@ -1263,7 +1264,7 @@
       "next": "Suivant",
       "welcome": {
         "title": "Bienvenue sur TheraLink",
-        "body": "Un espace privé pour suivre comment vous allez, obtenir du soutien dans les moments difficiles et progresser au fil du temps — avec ou sans thérapeute. Voici tout, en bref.",
+        "body": "Six étapes rapides pour savoir où tout se trouve. Vous pouvez partir à tout moment.",
         "cta": "Commencer la visite"
       },
       "quickCheckIn": {
@@ -1290,6 +1291,11 @@
         "title": "Vous êtes prêt(e)",
         "body": "Commencez par un check-in — moins d'une minute. Vous pouvez revoir cette visite à tout moment depuis les paramètres.",
         "cta": "Démarrer mon premier check-in"
+      },
+      "getHelp": {
+        "title": "Besoin d'aide tout de suite ?",
+        "body": "Ce bouton est toujours à portée de main, où que vous soyez dans Theralink, et ouvre immédiatement de vraies options de soutien.",
+        "actionLabel": "Montrez-moi"
       }
     },
     "therapist": {
@@ -1323,6 +1329,11 @@
         "title": "Vous êtes prêt",
         "body": "Complétez votre profil pour que les clients puissent vous trouver. Vous pouvez revoir cette visite à tout moment depuis les paramètres de votre profil.",
         "cta": "Ouvrir mon profil"
+      },
+      "messages": {
+        "title": "Messages",
+        "body": "Une seule boîte de réception pour chaque conversation avec vos clients, pour ne rien manquer dans toute votre patientèle.",
+        "actionLabel": "Ouvrir les messages"
       }
     }
   },
@@ -1763,7 +1774,8 @@
     "startFullCheckIn": "Commencer un bilan complet",
     "loggedToast": "Enregistré. Merci d'avoir fait votre bilan.",
     "sessionExpiredToast": "Votre session doit être actualisée. Veuillez vous reconnecter.",
-    "saveFailedToast": "Cela n'a pas été enregistré. Vos réponses sont toujours là — veuillez réessayer."
+    "saveFailedToast": "Cela n'a pas été enregistré. Vos réponses sont toujours là — veuillez réessayer.",
+    "collapse": "Réduire"
   },
   "savedWorkCard": {
     "title": "Votre travail enregistré",

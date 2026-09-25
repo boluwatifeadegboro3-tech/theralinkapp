@@ -10,6 +10,7 @@ import { createClient } from "npm:@supabase/supabase-js@2";
 import { buildTonePrompt } from "../_shared/tone.ts";
 import { keywordRisk } from "../_shared/risk-keywords.ts";
 import { THERALINK_DESTINATIONS, isKnownRoute } from "../_shared/theralinkDestinations.ts";
+import { buildLanguageInstruction } from "../_shared/language-names.ts";
 
 
 const corsHeaders = {
@@ -353,6 +354,7 @@ async function classifySituation(
   triggers: string[],
   mood: number | null,
   stress: number | null,
+  language?: string | null,
 ): Promise<{ severity: number; title: string }> {
   const heuristic = {
     severity: (stress !== null && stress >= 9) || (mood !== null && mood <= 2) ? 3 : triggers.length ? 2 : 1,
@@ -367,8 +369,8 @@ Severity:
 1 = general wellbeing (motivation, mild stress)
 2 = emotional difficulty (anxiety, low mood, burnout, relationship strain, grief)
 3 = high distress (panic, severe depression, trauma responses, cannot function)
-4 = high-risk disclosure (abuse, sexual assault, domestic violence, self-harm, suicide, violence, child abuse, immediate danger)
-title: a short warm heading (max 5 words) that reflects their situation, e.g. "Finding steady ground", "Rest is productive too", "You're safe here". No punctuation at the end.`;
+4 = high-risk disclosure (abuse, sexual assault, domestic violence, self-harm, suicide, child abuse, immediate danger, OR the person expressing intent/a wish to harm someone else — treat that as equally severe, never as a lesser category)
+title: a short warm heading (max 5 words) that reflects their situation, e.g. "Finding steady ground", "Rest is productive too", "You're safe here". No punctuation at the end.${buildLanguageInstruction(language, "\"title\" is shown to the user and must be in that language; \"severity\" is a number and is unaffected.")}`;
 
   const userMsg = `Carrying: ${carrying.join(", ") || "none"}\nSignals: ${triggers.join(", ") || "none"}\nMood: ${mood ?? "unknown"}/10, Stress: ${stress ?? "unknown"}/10\nThey wrote: ${text || "(nothing)"}`;
 
@@ -587,12 +589,13 @@ async function writeReasons(
   context: string,
   tonePrompt = "",
   honestyNote = "",
+  language?: string | null,
 ): Promise<Record<string, string>> {
   const key = Deno.env.get("LOVABLE_API_KEY");
   if (!key) return {};
   const system = `You explain why each suggested action fits this person's situation. Reply with ONLY JSON:
 {"reasons": {"<slot>": "<one sentence>"}}
-Rules: one short sentence per slot, plain English, starts with "This", written in the second person ("you", "your"). Never use he/she/they or "the client". Never restate a diagnosis or label back at them. Warm and specific, never diagnose, no emojis.${honestyNote}`;
+Rules: one short sentence per slot, plain English, starts with "This", written in the second person ("you", "your"). Never use he/she/they or "the client". Never restate a diagnosis or label back at them. Warm and specific, never diagnose, no emojis.${honestyNote}${buildLanguageInstruction(language, "The sentences are shown to the user and must be in that language; keep each object key (the slot name) exactly as given, in English.")}`;
   try {
     const res = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -649,6 +652,7 @@ async function composePlanActions(args: {
   hour: number;
   feelingSameOrWorse: boolean;
   tonePrompt: string;
+  language?: string | null;
 }): Promise<ComposedAction[]> {
   const key = Deno.env.get("LOVABLE_API_KEY");
   if (!key || (!args.situationText.trim() && args.concerns.length === 0)) return [];
@@ -669,7 +673,7 @@ Rules:
 ${args.feelingSameOrWorse ? `- Include one action titled "Talk to Thera" with route "/support-chat" and action_id null, inviting them to say how they feel now.` : ""}
 - title: max 8 words, plain English, no punctuation at the end. body: one or two short sentences, second person ("you", "your"), concrete and doable today.
 - concern: the short label of the concern this action answers, copied from the concern list, or null.
-- Never diagnose, never use clinical labels back at them, no emojis, no third person, no crisis or emergency content.`;
+- Never diagnose, never use clinical labels back at them, no emojis, no third person, no crisis or emergency content.${buildLanguageInstruction(args.language, "\"title\" and \"body\" are shown to the user and must be in that language. Keep \"action_id\", \"route\", and \"category\" exactly as given from the candidate list — never translate those.")}`;
 
   const user = `The person wrote: ${args.situationText || "(nothing written)"}
 Carrying: ${args.carrying.join(", ") || "none"}
@@ -911,7 +915,7 @@ Deno.serve(async (req) => {
     const deterministicRisk = notSafeNow || keywordRisk(situationText);
     const rawCls = deterministicRisk
       ? { severity: 4, title: "You're safe here" }
-      : await classifySituation(situationText, carrying, triggers, mood, stress);
+      : await classifySituation(situationText, carrying, triggers, mood, stress, body?.language);
     // Cap AI-inferred severity at 3 without an explicit current-danger signal,
     // so a Carrying tag alone produces grounding and coping steps instead.
     const cls = deterministicRisk ? rawCls : { ...rawCls, severity: Math.min(rawCls.severity, 3) };
@@ -1165,6 +1169,7 @@ Deno.serve(async (req) => {
           hour: signals.hour,
           feelingSameOrWorse,
           tonePrompt: buildTonePrompt(profile as any),
+          language: body?.language,
         });
 
     const planContext = `Carrying: ${concerns.map((c) => c.label).join(", ") || carrying.map((c) => c.replace(/_/g, " ")).join(", ") || "none"}. Separate concerns: ${concerns.map((c) => c.label).join(", ") || "none"}. Signals: ${triggers.join(", ")}. Mood ${mood ?? "?"} /10, stress ${stress ?? "?"} /10, sleep ${sleep ?? "?"} /5, energy ${energy ?? "?"} /5. The person wrote: ${situationText || "(nothing)"}. Severity level ${cls.severity} of 4. Speak directly to the person using 'you'. Each action must stay tied to the concern named alongside it, using that concern's own wording (for example "a parent ageing or dying" stays about their parent — never rewrite it as grief, anxiety or any other label). Offer practical, real-life steps for that exact situation, and only mention a Theralink activity when it genuinely fits. Never diagnose, invent context, or imply the other concerns do not matter.`;
@@ -1180,6 +1185,7 @@ Deno.serve(async (req) => {
         planContext,
         buildTonePrompt(profile as any),
         traumaHonestyNote,
+        body?.language,
       );
       composed.forEach((c, i) => {
         const slot = composedSlots[i];
@@ -1211,7 +1217,7 @@ Deno.serve(async (req) => {
           body: chosen.get(slot)!.action.body,
           concern: chosen.get(slot)!.concern?.label ?? null,
         }));
-      const aiReasons = await writeReasons(picked, planContext, buildTonePrompt(profile as any), traumaHonestyNote);
+      const aiReasons = await writeReasons(picked, planContext, buildTonePrompt(profile as any), traumaHonestyNote, body?.language);
 
       for (const slot of slotList) {
         const entry = chosen.get(slot);

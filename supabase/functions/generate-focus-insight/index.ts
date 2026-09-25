@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
 import { checkRateLimit, ipPrefixFromRequest } from "../_shared/rate-limit.ts";
 import { verifyJwt } from "../_shared/auth.ts";
+import { buildLanguageInstruction } from "../_shared/language-names.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -18,6 +19,7 @@ interface RequestBody {
     skillPracticeCount: number;
     completedModules: number;
   } | null;
+  language?: string | null;
 }
 
 serve(async (req) => {
@@ -69,7 +71,7 @@ serve(async (req) => {
     if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
 
     const body: RequestBody = await req.json();
-    const { goals, struggles, moodTrend, weeklyStats } = body;
+    const { goals, struggles, moodTrend, weeklyStats, language } = body;
 
     const systemPrompt = `You are a supportive mental wellness assistant providing brief, personalized insights.
 
@@ -87,7 +89,7 @@ Respond with ONLY valid JSON:
 {
   "observation": "Brief observation about their progress or patterns",
   "suggestion": "One specific, actionable thing they can do"
-}`;
+}${buildLanguageInstruction(language)}`;
 
     const userPrompt = `User data:
 - Goals: ${goals.length > 0 ? goals.join(', ') : 'not set'}

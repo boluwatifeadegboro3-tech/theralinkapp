@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
+import { useCrisisCountry } from '@/hooks/useCrisisCountry';
 
 export type Message = {
   id?: string;
@@ -54,6 +55,7 @@ const ANALYZE_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/analyze-c
 export function useSupportChat() {
   const { user } = useAuth();
   const { i18n, t } = useTranslation('support');
+  const { country: crisisCountry } = useCrisisCountry();
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [lastAnalysis, setLastAnalysis] = useState<ConversationAnalysis | null>(null);
@@ -334,12 +336,13 @@ export function useSupportChat() {
         "Content-Type": "application/json",
         Authorization: `Bearer ${session?.access_token || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY}`,
       },
-      body: JSON.stringify({ 
+      body: JSON.stringify({
         messages: chatMessages,
         userId: user?.id,
         conversationId: convId,
         checkInContextId,
-        language: i18n.language
+        language: i18n.language,
+        country: crisisCountry
       }),
       signal: abortControllerRef.current.signal,
     });
@@ -625,7 +628,7 @@ export function useSupportChat() {
       setIsLoading(false);
       abortControllerRef.current = null;
     }
-  }, [messages, user, currentConversationId, checkInContext, createConversation, saveMessage, i18n.language, t]);
+  }, [messages, user, currentConversationId, checkInContext, createConversation, saveMessage, i18n.language, crisisCountry, t]);
 
   const cancelStream = useCallback(() => {
     if (abortControllerRef.current) {
