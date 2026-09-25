@@ -2332,5 +2332,77 @@
     "dismissAria": "Odrzuć sugestie",
     "themePrompt": "Ostatnio krążysz wokół {{theme}}. Co się pod tym kryje?",
     "factPrompt": "Co żyje dziś w Tobie w związku z {{subject}}?"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "Nastrój",
+      "stress": "Stres",
+      "sleep": "Sen",
+      "energy": "Energia"
+    },
+    "period": {
+      "7d": "poprzedniego tygodnia",
+      "30d": "poprzedniego miesiąca",
+      "90d": "poprzednich trzech miesięcy",
+      "1y": "poprzedniego roku"
+    },
+    "summary": {
+      "savedEntry": "Masz tu {{count}} zapisany wpis. Jaśniejszy obraz będzie się kształtował w miarę kolejnych check-inów.",
+      "savedEntries": "Masz tu {{count}} zapisanych wpisów. Jaśniejszy obraz będzie się kształtował w miarę kolejnych check-inów.",
+      "nothingSaved": "W tym okresie nic jeszcze nie zapisano.",
+      "moodUnknown": "Zapisałeś/aś {{count}} chwile w tym okresie.",
+      "openerSteady": "Rzeczy w większości wydawały się stabilne",
+      "openerMixed": "Twoje dni wahały się między lżejszymi i trudniejszymi momentami",
+      "openerHeavy": "To był cięższy okres",
+      "closerNone": ".",
+      "closerEasing": ", z pewną poprawą w porównaniu z wcześniejszym okresem.",
+      "closerHeavier": ", i wydawał się cięższy niż wcześniej.",
+      "closerSimilar": ", ogólnie podobny do wcześniejszego."
+    },
+    "change": {
+      "phraseFlat": "pozostał podobny do",
+      "phraseEasing": "poprawił się w porównaniu z",
+      "phraseHarder": "wydawał się trudniejszy niż",
+      "sentence": "{{measure}} {{phrase}} {{period}}.",
+      "topicGone": "{{topic}} nie pojawił się w tym, co zapisałeś/aś w tym okresie, po tym jak był wspomniany {{count}} razy wcześniej — warto zauważyć, czy to się uspokaja.",
+      "topicLess": "{{topic}} pojawiał się rzadziej niż wcześniej — {{prevCount}} wzmianek przed tym okresem, teraz {{curCount}}.",
+      "topicMore": "{{topic}} pojawiał się częściej niż wcześniej — {{count}} razy w tym okresie, warto to zauważyć."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "poranki",
+        "afternoons": "popołudnia",
+        "evenings": "wieczory",
+        "lateAtNight": "późna noc"
+      },
+      "whyEarly": "Wspomniane {{count}} raz jak dotąd. Wciąż za mało, by nazwać to wzorcem — Theralink będzie dalej obserwować.",
+      "whyEarlyPlural": "Wspomniane {{count}} razy jak dotąd. Wciąż za mało, by nazwać to wzorcem — Theralink będzie dalej obserwować.",
+      "whyEarlyWhen": "Wspomniane {{count}} raz jak dotąd, {{when}}. Wciąż za mało, by nazwać to wzorcem — Theralink będzie dalej obserwować.",
+      "whyEarlyWhenPlural": "Wspomniane {{count}} razy jak dotąd, {{when}}. Wciąż za mało, by nazwać to wzorcem — Theralink będzie dalej obserwować.",
+      "whyNoticeHardDay": "Wspomniane w {{count}} z {{total}} Twoich wpisów w tym okresie — a {{hardDay}} z nich zostało też oznaczonych jako trudny dzień. Często wczesny sygnał, że dzień się pogarsza.",
+      "whyNoticeStress": "Wspomniane {{count}} raz, najczęściej razem z najwyższym poziomem stresu.",
+      "whyNoticeStressPlural": "Wspomniane {{count}} razy, najczęściej razem z najwyższym poziomem stresu.",
+      "whySteady": "Wspomniane {{count}} raz w tym okresie.",
+      "whySteadyPlural": "Wspomniane {{count}} razy w tym okresie.",
+      "whySteadyWhen": "Wspomniane {{count}} raz w tym okresie, głównie {{when}}.",
+      "whySteadyWhenPlural": "Wspomniane {{count}} razy w tym okresie, głównie {{when}}."
+    },
+    "help": {
+      "defaultActionLabel": "Pewne działanie",
+      "helpedBefore": "Pomogło {{helpful}} z ostatnich {{total}} razy, gdy tego próbowałeś/aś.",
+      "worthTrying": "{{label}} pomogło przynajmniej raz.",
+      "notEnoughEvidence": "Wypróbowałeś/aś {{label}}; Theralink wciąż uczy się, jak to do Ciebie pasuje."
+    },
+    "action": {
+      "markedHelpful": "Oznaczone jako pomocne",
+      "notDifferent": "Nie poczułeś/aś różnicy",
+      "completed": "Ukończone"
+    },
+    "historyKind": {
+      "checkIn": "Check-in",
+      "journal": "Dziennik",
+      "reflection": "Refleksja",
+      "eveningRitual": "Rytuał wieczorny"
+    }
   }
 }

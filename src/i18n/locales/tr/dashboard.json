@@ -2322,5 +2322,77 @@
     "themePrompt": "Son zamanlarda {{theme}} etrafında dönüp duruyorsun. altında ne var?",
     "factPrompt": "Bugün {{subject}} ile ilgili senin için canlı olan ne?",
     "hide": "Gizle"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "Ruh hali",
+      "stress": "Stres",
+      "sleep": "Uyku",
+      "energy": "Enerji"
+    },
+    "period": {
+      "7d": "önceki hafta",
+      "30d": "önceki ay",
+      "90d": "önceki üç ay",
+      "1y": "önceki yıl"
+    },
+    "summary": {
+      "savedEntry": "Burada {{count}} kayıtlı girişin var. Check-in yapmaya devam ettikçe daha net bir tablo oluşacak.",
+      "savedEntries": "Burada {{count}} kayıtlı girişin var. Check-in yapmaya devam ettikçe daha net bir tablo oluşacak.",
+      "nothingSaved": "Bu dönemde henüz bir şey kaydedilmedi.",
+      "moodUnknown": "Bu dönemde {{count}} an kaydettin.",
+      "openerSteady": "Günlerin büyük ölçüde istikrarlı geçti",
+      "openerMixed": "Günlerin daha hafif ve daha zor anlar arasında gidip geldi",
+      "openerHeavy": "Bu daha ağır bir dönem oldu",
+      "closerNone": ".",
+      "closerEasing": ", öncekine göre biraz hafifleyerek.",
+      "closerHeavier": ", ve öncekinden daha ağır hissettirdi.",
+      "closerSimilar": ", genel olarak öncekine benzer şekilde."
+    },
+    "change": {
+      "phraseFlat": "ile benzer kaldı",
+      "phraseEasing": "ile karşılaştırıldığında hafifledi",
+      "phraseHarder": "ile karşılaştırıldığında daha zor hissettirdi",
+      "sentence": "{{measure}} {{period}} {{phrase}}.",
+      "topicGone": "{{topic}} daha önce {{count}} kez bahsedilmişti ama bu dönemde kaydettiklerinde hiç geçmedi — bunun hafiflediğini fark etmeye değer.",
+      "topicLess": "{{topic}} öncekinden daha az geçti — bu dönemden önce {{prevCount}} kez, şimdi {{curCount}} kez.",
+      "topicMore": "{{topic}} öncekinden daha fazla geçti — bu dönemde {{count}} kez, fark etmeye değer."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "sabahlar",
+        "afternoons": "öğleden sonralar",
+        "evenings": "akşamlar",
+        "lateAtNight": "gece geç saatler"
+      },
+      "whyEarly": "Şimdiye kadar {{count}} kez bahsedildi. Bunu bir örüntü olarak adlandırmak için henüz yeterli değil — Theralink gözlemeye devam edecek.",
+      "whyEarlyPlural": "Şimdiye kadar {{count}} kez bahsedildi. Bunu bir örüntü olarak adlandırmak için henüz yeterli değil — Theralink gözlemeye devam edecek.",
+      "whyEarlyWhen": "Şimdiye kadar {{count}} kez bahsedildi, {{when}}. Bunu bir örüntü olarak adlandırmak için henüz yeterli değil — Theralink gözlemeye devam edecek.",
+      "whyEarlyWhenPlural": "Şimdiye kadar {{count}} kez bahsedildi, {{when}}. Bunu bir örüntü olarak adlandırmak için henüz yeterli değil — Theralink gözlemeye devam edecek.",
+      "whyNoticeHardDay": "Bu dönemdeki {{total}} girişinden {{count}} tanesinde bahsedildi — ve bunlardan {{hardDay}} tanesi de zor bir gün olarak işaretlendi. Genellikle bir günün zorlaşmasının erken bir işareti.",
+      "whyNoticeStress": "{{count}} kez bahsedildi, çoğunlukla en yüksek stres seviyelerinle birlikte.",
+      "whyNoticeStressPlural": "{{count}} kez bahsedildi, çoğunlukla en yüksek stres seviyelerinle birlikte.",
+      "whySteady": "Bu dönemde {{count}} kez bahsedildi.",
+      "whySteadyPlural": "Bu dönemde {{count}} kez bahsedildi.",
+      "whySteadyWhen": "Bu dönemde {{count}} kez bahsedildi, çoğunlukla {{when}}.",
+      "whySteadyWhenPlural": "Bu dönemde {{count}} kez bahsedildi, çoğunlukla {{when}}."
+    },
+    "help": {
+      "defaultActionLabel": "Bir eylem",
+      "helpedBefore": "Son {{total}} denemenin {{helpful}} tanesinde yardımcı oldu.",
+      "worthTrying": "{{label}} en az bir kez yardımcı oldu.",
+      "notEnoughEvidence": "{{label}} denedin; Theralink bunun sana nasıl uyduğunu hâlâ öğreniyor."
+    },
+    "action": {
+      "markedHelpful": "Yardımcı olarak işaretlendi",
+      "notDifferent": "Bir fark hissedilmedi",
+      "completed": "Tamamlandı"
+    },
+    "historyKind": {
+      "checkIn": "Check-in",
+      "journal": "Günlük",
+      "reflection": "Düşünme",
+      "eveningRitual": "Akşam ritüeli"
+    }
   }
 }

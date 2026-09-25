@@ -2322,5 +2322,77 @@
     "dismissAria": "제안 닫기",
     "themePrompt": "요즘 {{theme}} 주변을 맴돌고 계시네요. 그 아래에 있는 것은 무엇일까요?",
     "factPrompt": "오늘 {{subject}}에 대해 마음속에 살아있는 것은 무엇인가요?"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "기분",
+      "stress": "스트레스",
+      "sleep": "수면",
+      "energy": "에너지"
+    },
+    "period": {
+      "7d": "지난주",
+      "30d": "지난달",
+      "90d": "지난 3개월",
+      "1y": "작년"
+    },
+    "summary": {
+      "savedEntry": "여기에 {{count}}개의 저장된 기록이 있어요. 체크인을 계속할수록 더 명확한 그림이 그려질 거예요.",
+      "savedEntries": "여기에 {{count}}개의 저장된 기록이 있어요. 체크인을 계속할수록 더 명확한 그림이 그려질 거예요.",
+      "nothingSaved": "이 기간에는 아직 저장된 내용이 없어요.",
+      "moodUnknown": "이 기간에 {{count}}개의 순간을 저장했어요.",
+      "openerSteady": "대체로 안정적으로 느껴진 시기였어요",
+      "openerMixed": "가벼운 순간과 힘든 순간이 오갔던 날들이었어요",
+      "openerHeavy": "이번엔 좀 더 무거운 시기였어요",
+      "closerNone": ".",
+      "closerEasing": ". 이전보다 조금 나아졌어요.",
+      "closerHeavier": ". 이전보다 더 힘들게 느껴졌어요.",
+      "closerSimilar": ". 전반적으로 이전과 비슷했어요."
+    },
+    "change": {
+      "phraseFlat": "와 비슷하게 유지되고 있어요",
+      "phraseEasing": "보다 나아지고 있어요",
+      "phraseHarder": "보다 힘들게 느껴지고 있어요",
+      "sentence": "{{measure}}은(는) {{period}}{{phrase}}.",
+      "topicGone": "{{topic}}은(는) 이전에 {{count}}번 언급되었지만, 이번 기간에 저장한 내용에는 나오지 않았어요 — 완화되고 있는지 주목할 만해요.",
+      "topicLess": "{{topic}}은(는) 이전보다 덜 언급되었어요 — 이 기간 전에는 {{prevCount}}번, 지금은 {{curCount}}번이에요.",
+      "topicMore": "{{topic}}은(는) 이전보다 더 많이 언급되었어요 — 이 기간에 {{count}}번, 주목할 만해요."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "아침",
+        "afternoons": "오후",
+        "evenings": "저녁",
+        "lateAtNight": "늦은 밤"
+      },
+      "whyEarly": "지금까지 {{count}}번 언급되었어요. 아직 패턴이라고 하기엔 충분하지 않아요 — Theralink가 계속 지켜볼게요.",
+      "whyEarlyPlural": "지금까지 {{count}}번 언급되었어요. 아직 패턴이라고 하기엔 충분하지 않아요 — Theralink가 계속 지켜볼게요.",
+      "whyEarlyWhen": "지금까지 {{count}}번 언급되었어요({{when}}). 아직 패턴이라고 하기엔 충분하지 않아요 — Theralink가 계속 지켜볼게요.",
+      "whyEarlyWhenPlural": "지금까지 {{count}}번 언급되었어요({{when}}). 아직 패턴이라고 하기엔 충분하지 않아요 — Theralink가 계속 지켜볼게요.",
+      "whyNoticeHardDay": "이 기간의 {{total}}개 기록 중 {{count}}개에서 언급되었고, 그중 {{hardDay}}개는 힘든 날로도 표시되었어요. 흔히 하루가 힘들어지는 초기 신호예요.",
+      "whyNoticeStress": "{{count}}번 언급되었고, 대부분 스트레스 수치가 가장 높을 때 함께 나타났어요.",
+      "whyNoticeStressPlural": "{{count}}번 언급되었고, 대부분 스트레스 수치가 가장 높을 때 함께 나타났어요.",
+      "whySteady": "이 기간에 {{count}}번 언급되었어요.",
+      "whySteadyPlural": "이 기간에 {{count}}번 언급되었어요.",
+      "whySteadyWhen": "이 기간에 {{count}}번 언급되었고, 주로 {{when}}이었어요.",
+      "whySteadyWhenPlural": "이 기간에 {{count}}번 언급되었고, 주로 {{when}}이었어요."
+    },
+    "help": {
+      "defaultActionLabel": "어떤 행동",
+      "helpedBefore": "최근 {{total}}번 시도한 것 중 {{helpful}}번 도움이 되었어요.",
+      "worthTrying": "{{label}}은(는) 적어도 한 번은 도움이 되었어요.",
+      "notEnoughEvidence": "{{label}}을(를) 시도해봤어요; Theralink가 아직 당신에게 얼마나 맞는지 배우는 중이에요."
+    },
+    "action": {
+      "markedHelpful": "도움이 됨으로 표시됨",
+      "notDifferent": "별다른 변화를 못 느낌",
+      "completed": "완료됨"
+    },
+    "historyKind": {
+      "checkIn": "체크인",
+      "journal": "저널",
+      "reflection": "성찰",
+      "eveningRitual": "저녁 루틴"
+    }
   }
 }

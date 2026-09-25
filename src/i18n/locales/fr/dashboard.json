@@ -2322,5 +2322,77 @@
     "dismissAria": "Ignorer les suggestions",
     "themePrompt": "Vous tournez autour de {{theme}} ces derniers temps. qu'y a-t-il en dessous ?",
     "factPrompt": "Qu'est-ce qui est vif pour vous autour de {{subject}} aujourd'hui ?"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "Humeur",
+      "stress": "Stress",
+      "sleep": "Sommeil",
+      "energy": "Énergie"
+    },
+    "period": {
+      "7d": "la semaine précédente",
+      "30d": "le mois précédent",
+      "90d": "les trois mois précédents",
+      "1y": "l'année précédente"
+    },
+    "summary": {
+      "savedEntry": "Vous avez {{count}} entrée enregistrée ici. Une image plus claire se dessinera à mesure que vous continuez à faire vos check-ins.",
+      "savedEntries": "Vous avez {{count}} entrées enregistrées ici. Une image plus claire se dessinera à mesure que vous continuez à faire vos check-ins.",
+      "nothingSaved": "Rien n'a encore été enregistré durant cette période.",
+      "moodUnknown": "Vous avez enregistré {{count}} moments durant cette période.",
+      "openerSteady": "Les choses sont restées globalement stables",
+      "openerMixed": "Vos journées ont alterné entre des moments plus légers et plus difficiles",
+      "openerHeavy": "Cela a été une période plus difficile",
+      "closerNone": ".",
+      "closerEasing": ", avec une certaine amélioration par rapport à avant.",
+      "closerHeavier": ", et cela a semblé plus difficile qu'avant.",
+      "closerSimilar": ", globalement similaire à avant."
+    },
+    "change": {
+      "phraseFlat": "est resté similaire à",
+      "phraseEasing": "s'est amélioré par rapport à",
+      "phraseHarder": "a semblé plus difficile que",
+      "sentence": "{{measure}} {{phrase}} {{period}}.",
+      "topicGone": "{{topic}} n'est pas revenu dans ce que vous avez enregistré durant cette période, après avoir été mentionné {{count}} fois auparavant — à surveiller si cela s'atténue.",
+      "topicLess": "{{topic}} est revenu moins souvent qu'avant — {{prevCount}} mentions avant cette période, {{curCount}} maintenant.",
+      "topicMore": "{{topic}} est revenu plus souvent qu'avant — {{count}} fois durant cette période, à surveiller."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "les matins",
+        "afternoons": "les après-midis",
+        "evenings": "les soirées",
+        "lateAtNight": "tard le soir"
+      },
+      "whyEarly": "Mentionné {{count}} fois jusqu'à présent. Pas encore suffisant pour parler de schéma récurrent — Theralink continuera à observer.",
+      "whyEarlyPlural": "Mentionné {{count}} fois jusqu'à présent. Pas encore suffisant pour parler de schéma récurrent — Theralink continuera à observer.",
+      "whyEarlyWhen": "Mentionné {{count}} fois jusqu'à présent, {{when}}. Pas encore suffisant pour parler de schéma récurrent — Theralink continuera à observer.",
+      "whyEarlyWhenPlural": "Mentionné {{count}} fois jusqu'à présent, {{when}}. Pas encore suffisant pour parler de schéma récurrent — Theralink continuera à observer.",
+      "whyNoticeHardDay": "Mentionné dans {{count}} de vos {{total}} entrées durant cette période — et {{hardDay}} d'entre elles ont aussi été marquées comme une journée difficile. Souvent un signe avant-coureur qu'une journée tourne mal.",
+      "whyNoticeStress": "Mentionné {{count}} fois, le plus souvent en même temps que vos niveaux de stress les plus élevés.",
+      "whyNoticeStressPlural": "Mentionné {{count}} fois, le plus souvent en même temps que vos niveaux de stress les plus élevés.",
+      "whySteady": "Mentionné {{count}} fois durant cette période.",
+      "whySteadyPlural": "Mentionné {{count}} fois durant cette période.",
+      "whySteadyWhen": "Mentionné {{count}} fois durant cette période, le plus souvent {{when}}.",
+      "whySteadyWhenPlural": "Mentionné {{count}} fois durant cette période, le plus souvent {{when}}."
+    },
+    "help": {
+      "defaultActionLabel": "Une action",
+      "helpedBefore": "A aidé {{helpful}} des {{total}} dernières fois où vous l'avez essayé.",
+      "worthTrying": "{{label}} a aidé au moins une fois.",
+      "notEnoughEvidence": "Vous avez essayé {{label}} ; Theralink apprend encore comment cela s'intègre."
+    },
+    "action": {
+      "markedHelpful": "Marqué comme utile",
+      "notDifferent": "N'a rien changé",
+      "completed": "Terminé"
+    },
+    "historyKind": {
+      "checkIn": "Check-in",
+      "journal": "Journal",
+      "reflection": "Réflexion",
+      "eveningRitual": "Rituel du soir"
+    }
   }
 }

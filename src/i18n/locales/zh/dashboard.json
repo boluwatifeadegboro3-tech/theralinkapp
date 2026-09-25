@@ -2323,5 +2323,77 @@
     "dismissAria": "关闭建议",
     "themePrompt": "你最近一直在反复想到{{theme}}——它底下藏着什么？",
     "factPrompt": "关于{{subject}}，今天你心里有什么想法？"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "情绪",
+      "stress": "压力",
+      "sleep": "睡眠",
+      "energy": "精力"
+    },
+    "period": {
+      "7d": "上一周",
+      "30d": "上个月",
+      "90d": "前三个月",
+      "1y": "去年"
+    },
+    "summary": {
+      "savedEntry": "你在这里保存了 {{count}} 条记录。随着你持续打卡，会形成更清晰的画面。",
+      "savedEntries": "你在这里保存了 {{count}} 条记录。随着你持续打卡，会形成更清晰的画面。",
+      "nothingSaved": "这段时间内还没有保存任何内容。",
+      "moodUnknown": "你在这段时间保存了 {{count}} 个瞬间。",
+      "openerSteady": "这段时间大体上感觉平稳",
+      "openerMixed": "你的日子在轻松和艰难的时刻之间摇摆",
+      "openerHeavy": "这是一段比较沉重的时期",
+      "closerNone": "。",
+      "closerEasing": "，比之前有所缓解。",
+      "closerHeavier": "，感觉比之前更沉重。",
+      "closerSimilar": "，总体上和之前差不多。"
+    },
+    "change": {
+      "phraseFlat": "与……保持相似",
+      "phraseEasing": "相比……有所缓解",
+      "phraseHarder": "感觉比……更艰难",
+      "sentence": "{{measure}}{{phrase}}{{period}}。",
+      "topicGone": "{{topic}}在你这段时间保存的内容中没有再出现，此前曾被提到 {{count}} 次——值得留意这是否正在缓解。",
+      "topicLess": "{{topic}}出现的次数比之前少了——此前提到 {{prevCount}} 次，现在是 {{curCount}} 次。",
+      "topicMore": "{{topic}}出现的次数比之前多了——这段时间提到了 {{count}} 次，值得留意。"
+    },
+    "pattern": {
+      "band": {
+        "mornings": "早晨",
+        "afternoons": "下午",
+        "evenings": "晚上",
+        "lateAtNight": "深夜"
+      },
+      "whyEarly": "目前为止提到了 {{count}} 次。还不足以称为一种规律——Theralink 会继续观察。",
+      "whyEarlyPlural": "目前为止提到了 {{count}} 次。还不足以称为一种规律——Theralink 会继续观察。",
+      "whyEarlyWhen": "目前为止提到了 {{count}} 次，{{when}}。还不足以称为一种规律——Theralink 会继续观察。",
+      "whyEarlyWhenPlural": "目前为止提到了 {{count}} 次，{{when}}。还不足以称为一种规律——Theralink 会继续观察。",
+      "whyNoticeHardDay": "在这段时间的 {{total}} 条记录中提到了 {{count}} 次——其中 {{hardDay}} 次也被标记为艰难的一天。这通常是一天状态转差的早期信号。",
+      "whyNoticeStress": "提到了 {{count}} 次，通常与你压力值最高的时候同时出现。",
+      "whyNoticeStressPlural": "提到了 {{count}} 次，通常与你压力值最高的时候同时出现。",
+      "whySteady": "这段时间提到了 {{count}} 次。",
+      "whySteadyPlural": "这段时间提到了 {{count}} 次。",
+      "whySteadyWhen": "这段时间提到了 {{count}} 次，大多在{{when}}。",
+      "whySteadyWhenPlural": "这段时间提到了 {{count}} 次，大多在{{when}}。"
+    },
+    "help": {
+      "defaultActionLabel": "一项行动",
+      "helpedBefore": "在你最近尝试的 {{total}} 次中，有 {{helpful}} 次有帮助。",
+      "worthTrying": "{{label}}至少帮助过一次。",
+      "notEnoughEvidence": "你尝试过{{label}}；Theralink 还在了解这对你的适用情况。"
+    },
+    "action": {
+      "markedHelpful": "标记为有帮助",
+      "notDifferent": "感觉没什么不同",
+      "completed": "已完成"
+    },
+    "historyKind": {
+      "checkIn": "打卡",
+      "journal": "日记",
+      "reflection": "反思",
+      "eveningRitual": "晚间仪式"
+    }
   }
 }

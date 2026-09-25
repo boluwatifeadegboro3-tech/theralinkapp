@@ -14,7 +14,7 @@ import { visibleTags } from '@/lib/checkin/tagLabels';
 import { useToast } from '@/hooks/use-toast';
 import { MobileBottomNav } from '@/components/MobileBottomNav';
 import { DesktopShell } from '@/components/layout/DesktopShell';
-import { historyEntryKind, HISTORY_KIND_LABEL, type HistoryEntryKind } from '@/lib/historyEntry';
+import { historyEntryKind, historyKindLabel, type HistoryEntryKind } from '@/lib/historyEntry';
 import type { NextStepsPlan } from '@/lib/checkin/nextSteps';
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
@@ -125,7 +125,7 @@ export default function JournalEntryPage() {
         {loading ? <p className="text-sm text-muted-foreground">{t('journalEntryPage.opening')}</p> : !entry ? <p className="text-sm text-muted-foreground">{t('journalEntryPage.entryGone')}</p> : (
           <>
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>{HISTORY_KIND_LABEL[kind]}</p>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em]" style={{ color: FOREST }}>{historyKindLabel(t, kind)}</p>
               <p className="mt-1 text-sm text-muted-foreground">{date} <span aria-hidden="true">·</span> {time}</p>
             </div>
             {kind === 'journal' && <JournalReader entry={entry} body={body} tags={tags} t={t} />}

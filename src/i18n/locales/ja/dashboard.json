@@ -2323,5 +2323,77 @@
     "dismissAria": "提案を閉じる",
     "themePrompt": "最近、{{theme}}のことをよく考えているようですね。その奥にあるものは何でしょうか？",
     "factPrompt": "今日、{{subject}}について心に浮かんでいることは何ですか？"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "気分",
+      "stress": "ストレス",
+      "sleep": "睡眠",
+      "energy": "エネルギー"
+    },
+    "period": {
+      "7d": "前の週",
+      "30d": "前の月",
+      "90d": "前の3か月",
+      "1y": "前の年"
+    },
+    "summary": {
+      "savedEntry": "ここには{{count}}件の記録があります。チェックインを続けることで、より明確な全体像が見えてきます。",
+      "savedEntries": "ここには{{count}}件の記録があります。チェックインを続けることで、より明確な全体像が見えてきます。",
+      "nothingSaved": "この期間にはまだ何も保存されていません。",
+      "moodUnknown": "この期間に{{count}}件の記録を保存しました。",
+      "openerSteady": "この期間はおおむね安定していました",
+      "openerMixed": "軽い日と辛い日が入り混じっていました",
+      "openerHeavy": "この期間はより辛い時期でした",
+      "closerNone": "。",
+      "closerEasing": "。以前と比べて少し楽になっています。",
+      "closerHeavier": "。以前より辛く感じています。",
+      "closerSimilar": "。全体としては以前と大きく変わりません。"
+    },
+    "change": {
+      "phraseFlat": "とほぼ変わりません",
+      "phraseEasing": "と比べて楽になってきています",
+      "phraseHarder": "と比べて辛くなっています",
+      "sentence": "{{measure}}は{{period}}{{phrase}}。",
+      "topicGone": "{{topic}}は以前{{count}}回言及されていましたが、この期間に保存した内容には出てきていません — 落ち着いてきているか注目する価値があります。",
+      "topicLess": "{{topic}}は以前より出てくる回数が減っています — この期間の前は{{prevCount}}回、今は{{curCount}}回です。",
+      "topicMore": "{{topic}}は以前より出てくる回数が増えています — この期間で{{count}}回、注目する価値があります。"
+    },
+    "pattern": {
+      "band": {
+        "mornings": "朝",
+        "afternoons": "午後",
+        "evenings": "夜",
+        "lateAtNight": "深夜"
+      },
+      "whyEarly": "これまでに{{count}}回言及されています。まだパターンと呼ぶには十分ではありません — Theralinkが引き続き様子を見ます。",
+      "whyEarlyPlural": "これまでに{{count}}回言及されています。まだパターンと呼ぶには十分ではありません — Theralinkが引き続き様子を見ます。",
+      "whyEarlyWhen": "これまでに{{count}}回言及されています（{{when}}）。まだパターンと呼ぶには十分ではありません — Theralinkが引き続き様子を見ます。",
+      "whyEarlyWhenPlural": "これまでに{{count}}回言及されています（{{when}}）。まだパターンと呼ぶには十分ではありません — Theralinkが引き続き様子を見ます。",
+      "whyNoticeHardDay": "この期間の{{total}}件の記録のうち{{count}}件で言及されており、そのうち{{hardDay}}件は辛い日ともマークされています。多くの場合、その日が辛くなる前兆です。",
+      "whyNoticeStress": "{{count}}回言及されており、多くはストレスが最も高いときに重なっています。",
+      "whyNoticeStressPlural": "{{count}}回言及されており、多くはストレスが最も高いときに重なっています。",
+      "whySteady": "この期間に{{count}}回言及されています。",
+      "whySteadyPlural": "この期間に{{count}}回言及されています。",
+      "whySteadyWhen": "この期間に{{count}}回言及されており、主に{{when}}です。",
+      "whySteadyWhenPlural": "この期間に{{count}}回言及されており、主に{{when}}です。"
+    },
+    "help": {
+      "defaultActionLabel": "あるアクション",
+      "helpedBefore": "直近{{total}}回試したうち{{helpful}}回役に立ちました。",
+      "worthTrying": "{{label}}は少なくとも一度は役に立ちました。",
+      "notEnoughEvidence": "{{label}}を試しましたが、Theralinkはまだあなたに合うかどうかを学んでいる段階です。"
+    },
+    "action": {
+      "markedHelpful": "役に立ったとマーク済み",
+      "notDifferent": "特に変化を感じなかった",
+      "completed": "完了"
+    },
+    "historyKind": {
+      "checkIn": "チェックイン",
+      "journal": "ジャーナル",
+      "reflection": "振り返り",
+      "eveningRitual": "夜のルーティン"
+    }
   }
 }

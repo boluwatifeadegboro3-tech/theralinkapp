@@ -2322,5 +2322,77 @@
     "dismissAria": "تجاهل الاقتراحات",
     "themePrompt": "لقد كنت تدور حول {{theme}} مؤخراً. ما الذي يكمن تحته؟",
     "factPrompt": "ما الذي يشغلك بخصوص {{subject}} اليوم؟"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "المزاج",
+      "stress": "التوتر",
+      "sleep": "النوم",
+      "energy": "الطاقة"
+    },
+    "period": {
+      "7d": "الأسبوع الذي قبله",
+      "30d": "الشهر الذي قبله",
+      "90d": "الأشهر الثلاثة التي قبله",
+      "1y": "العام الذي قبله"
+    },
+    "summary": {
+      "savedEntry": "لديك {{count}} إدخال محفوظ هنا. ستتكون صورة أوضح كلما واصلت تسجيل الوارد.",
+      "savedEntries": "لديك {{count}} إدخالات محفوظة هنا. ستتكون صورة أوضح كلما واصلت تسجيل الوارد.",
+      "nothingSaved": "لم يتم حفظ أي شيء في هذه الفترة بعد.",
+      "moodUnknown": "لقد حفظت {{count}} لحظة في هذه الفترة.",
+      "openerSteady": "شعرت الأمور بأنها مستقرة في الغالب",
+      "openerMixed": "تراوحت أيامك بين لحظات أخف وأصعب",
+      "openerHeavy": "كانت هذه فترة أثقل",
+      "closerNone": ".",
+      "closerEasing": "، مع بعض التحسن مقارنة بما قبل.",
+      "closerHeavier": "، وشعرت بأنها أثقل مما قبل.",
+      "closerSimilar": "، بشكل عام مشابهة لما قبل."
+    },
+    "change": {
+      "phraseFlat": "ظل مشابهًا لـ",
+      "phraseEasing": "تحسّن مقارنة بـ",
+      "phraseHarder": "شعرت بأنها أصعب من",
+      "sentence": "{{measure}} {{phrase}} {{period}}.",
+      "topicGone": "لم يظهر {{topic}} فيما حفظته خلال هذه الفترة، بعد أن ذُكر {{count}} مرة من قبل — يستحق الانتباه إذا كان هذا يخف تدريجيًا.",
+      "topicLess": "ظهر {{topic}} أقل من ذي قبل — {{prevCount}} ذكرًا قبل هذه الفترة، و{{curCount}} الآن.",
+      "topicMore": "ظهر {{topic}} أكثر من ذي قبل — {{count}} مرة خلال هذه الفترة، يستحق الانتباه."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "الصباح",
+        "afternoons": "بعد الظهر",
+        "evenings": "المساء",
+        "lateAtNight": "وقت متأخر من الليل"
+      },
+      "whyEarly": "ذُكر {{count}} مرة حتى الآن. ليس كافيًا بعد لاعتباره نمطًا — سيواصل Theralink المراقبة.",
+      "whyEarlyPlural": "ذُكر {{count}} مرة حتى الآن. ليس كافيًا بعد لاعتباره نمطًا — سيواصل Theralink المراقبة.",
+      "whyEarlyWhen": "ذُكر {{count}} مرة حتى الآن، {{when}}. ليس كافيًا بعد لاعتباره نمطًا — سيواصل Theralink المراقبة.",
+      "whyEarlyWhenPlural": "ذُكر {{count}} مرة حتى الآن، {{when}}. ليس كافيًا بعد لاعتباره نمطًا — سيواصل Theralink المراقبة.",
+      "whyNoticeHardDay": "ذُكر في {{count}} من إدخالاتك البالغة {{total}} خلال هذه الفترة — وكان {{hardDay}} منها أيضًا يومًا صعبًا. غالبًا ما تكون علامة مبكرة على أن اليوم يزداد صعوبة.",
+      "whyNoticeStress": "ذُكر {{count}} مرة، غالبًا مع أعلى مستويات التوتر لديك.",
+      "whyNoticeStressPlural": "ذُكر {{count}} مرة، غالبًا مع أعلى مستويات التوتر لديك.",
+      "whySteady": "ذُكر {{count}} مرة خلال هذه الفترة.",
+      "whySteadyPlural": "ذُكر {{count}} مرة خلال هذه الفترة.",
+      "whySteadyWhen": "ذُكر {{count}} مرة خلال هذه الفترة، في الغالب {{when}}.",
+      "whySteadyWhenPlural": "ذُكر {{count}} مرة خلال هذه الفترة، في الغالب {{when}}."
+    },
+    "help": {
+      "defaultActionLabel": "إجراء ما",
+      "helpedBefore": "ساعد {{helpful}} من آخر {{total}} مرة جربته فيها.",
+      "worthTrying": "ساعد {{label}} مرة واحدة على الأقل.",
+      "notEnoughEvidence": "جربت {{label}}؛ ما زال Theralink يتعلم كيف يناسبك هذا."
+    },
+    "action": {
+      "markedHelpful": "تم تصنيفه كمفيد",
+      "notDifferent": "لم يشعر بفرق",
+      "completed": "مكتمل"
+    },
+    "historyKind": {
+      "checkIn": "تسجيل وارد",
+      "journal": "يوميات",
+      "reflection": "تأمل",
+      "eveningRitual": "طقس مسائي"
+    }
   }
 }

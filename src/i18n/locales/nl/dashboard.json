@@ -2322,5 +2322,77 @@
     "dismissAria": "Suggesties sluiten",
     "themePrompt": "Je bent de laatste tijd bezig met {{theme}}. wat zit daaronder?",
     "factPrompt": "Wat speelt er vandaag rond {{subject}}?"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "Stemming",
+      "stress": "Stress",
+      "sleep": "Slaap",
+      "energy": "Energie"
+    },
+    "period": {
+      "7d": "de week ervoor",
+      "30d": "de maand ervoor",
+      "90d": "de drie maanden ervoor",
+      "1y": "het jaar ervoor"
+    },
+    "summary": {
+      "savedEntry": "Je hebt {{count}} opgeslagen item hier. Er ontstaat een duidelijker beeld naarmate je blijft inchecken.",
+      "savedEntries": "Je hebt {{count}} opgeslagen items hier. Er ontstaat een duidelijker beeld naarmate je blijft inchecken.",
+      "nothingSaved": "Er is in deze periode nog niets opgeslagen.",
+      "moodUnknown": "Je hebt {{count}} momenten opgeslagen in deze periode.",
+      "openerSteady": "Het voelde over het algemeen stabiel aan",
+      "openerMixed": "Je dagen wisselden tussen lichtere en zwaardere momenten",
+      "openerHeavy": "Dit was een zwaardere periode",
+      "closerNone": ".",
+      "closerEasing": ", met wat verlichting vergeleken met daarvoor.",
+      "closerHeavier": ", en het voelde zwaarder dan daarvoor.",
+      "closerSimilar": ", over het geheel vergelijkbaar met daarvoor."
+    },
+    "change": {
+      "phraseFlat": "is vergelijkbaar gebleven met",
+      "phraseEasing": "is verbeterd vergeleken met",
+      "phraseHarder": "voelde zwaarder aan dan",
+      "sentence": "{{measure}} {{phrase}} {{period}}.",
+      "topicGone": "{{topic}} kwam niet meer voor in wat je in deze periode hebt opgeslagen, nadat het daarvoor {{count}} keer werd genoemd — de moeite waard om te zien of dat afneemt.",
+      "topicLess": "{{topic}} kwam minder vaak voor dan daarvoor — {{prevCount}} keer genoemd vóór deze periode, nu {{curCount}}.",
+      "topicMore": "{{topic}} kwam vaker voor dan daarvoor — {{count}} keer in deze periode, de moeite waard om op te letten."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "'s ochtends",
+        "afternoons": "'s middags",
+        "evenings": "'s avonds",
+        "lateAtNight": "laat op de avond"
+      },
+      "whyEarly": "Tot nu toe {{count}} keer genoemd. Nog niet genoeg om een patroon te noemen — Theralink blijft opletten.",
+      "whyEarlyPlural": "Tot nu toe {{count}} keer genoemd. Nog niet genoeg om een patroon te noemen — Theralink blijft opletten.",
+      "whyEarlyWhen": "Tot nu toe {{count}} keer genoemd, {{when}}. Nog niet genoeg om een patroon te noemen — Theralink blijft opletten.",
+      "whyEarlyWhenPlural": "Tot nu toe {{count}} keer genoemd, {{when}}. Nog niet genoeg om een patroon te noemen — Theralink blijft opletten.",
+      "whyNoticeHardDay": "Genoemd in {{count}} van je {{total}} items deze periode — en {{hardDay}} daarvan werden ook gemarkeerd als een zware dag. Vaak een vroeg teken dat een dag omslaat.",
+      "whyNoticeStress": "{{count}} keer genoemd, meestal samen met je hoogste stressniveaus.",
+      "whyNoticeStressPlural": "{{count}} keer genoemd, meestal samen met je hoogste stressniveaus.",
+      "whySteady": "{{count}} keer genoemd deze periode.",
+      "whySteadyPlural": "{{count}} keer genoemd deze periode.",
+      "whySteadyWhen": "{{count}} keer genoemd deze periode, meestal {{when}}.",
+      "whySteadyWhenPlural": "{{count}} keer genoemd deze periode, meestal {{when}}."
+    },
+    "help": {
+      "defaultActionLabel": "Een actie",
+      "helpedBefore": "Hielp {{helpful}} van de laatste {{total}} keer dat je het probeerde.",
+      "worthTrying": "{{label}} heeft minstens één keer geholpen.",
+      "notEnoughEvidence": "Je hebt {{label}} geprobeerd; Theralink leert nog hoe dit bij je past."
+    },
+    "action": {
+      "markedHelpful": "Gemarkeerd als nuttig",
+      "notDifferent": "Voelde geen verschil",
+      "completed": "Voltooid"
+    },
+    "historyKind": {
+      "checkIn": "Check-in",
+      "journal": "Dagboek",
+      "reflection": "Reflectie",
+      "eveningRitual": "Avondritueel"
+    }
   }
 }

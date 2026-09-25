@@ -2320,5 +2320,77 @@
     "dismissAria": "Bỏ qua gợi ý",
     "themePrompt": "Gần đây bạn cứ quay lại với {{theme}}. Điều gì ẩn bên dưới nó?",
     "factPrompt": "Điều gì đang sống động trong bạn quanh {{subject}} hôm nay?"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "Tâm trạng",
+      "stress": "Căng thẳng",
+      "sleep": "Giấc ngủ",
+      "energy": "Năng lượng"
+    },
+    "period": {
+      "7d": "tuần trước đó",
+      "30d": "tháng trước đó",
+      "90d": "ba tháng trước đó",
+      "1y": "năm trước đó"
+    },
+    "summary": {
+      "savedEntry": "Bạn có {{count}} mục đã lưu ở đây. Bức tranh sẽ rõ ràng hơn khi bạn tiếp tục check-in.",
+      "savedEntries": "Bạn có {{count}} mục đã lưu ở đây. Bức tranh sẽ rõ ràng hơn khi bạn tiếp tục check-in.",
+      "nothingSaved": "Chưa có gì được lưu trong khoảng thời gian này.",
+      "moodUnknown": "Bạn đã lưu {{count}} khoảnh khắc trong khoảng thời gian này.",
+      "openerSteady": "Mọi thứ phần lớn cảm thấy ổn định",
+      "openerMixed": "Những ngày của bạn đã dao động giữa những khoảnh khắc nhẹ nhàng và khó khăn hơn",
+      "openerHeavy": "Đây là một giai đoạn nặng nề hơn",
+      "closerNone": ".",
+      "closerEasing": ", với một số cải thiện so với trước đó.",
+      "closerHeavier": ", và cảm thấy nặng nề hơn trước đó.",
+      "closerSimilar": ", nhìn chung tương tự như trước đó."
+    },
+    "change": {
+      "phraseFlat": "vẫn giữ mức tương tự so với",
+      "phraseEasing": "đã cải thiện so với",
+      "phraseHarder": "cảm thấy khó khăn hơn so với",
+      "sentence": "{{measure}} {{phrase}} {{period}}.",
+      "topicGone": "{{topic}} không xuất hiện trong những gì bạn đã lưu trong khoảng thời gian này, sau khi được nhắc đến {{count}} lần trước đó — đáng chú ý xem điều đó có đang giảm bớt không.",
+      "topicLess": "{{topic}} xuất hiện ít hơn trước — {{prevCount}} lần được nhắc trước khoảng thời gian này, giờ là {{curCount}} lần.",
+      "topicMore": "{{topic}} xuất hiện nhiều hơn trước — {{count}} lần trong khoảng thời gian này, đáng chú ý."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "buổi sáng",
+        "afternoons": "buổi chiều",
+        "evenings": "buổi tối",
+        "lateAtNight": "đêm khuya"
+      },
+      "whyEarly": "Đã được nhắc đến {{count}} lần cho đến nay. Vẫn chưa đủ để gọi là một khuôn mẫu — Theralink sẽ tiếp tục theo dõi.",
+      "whyEarlyPlural": "Đã được nhắc đến {{count}} lần cho đến nay. Vẫn chưa đủ để gọi là một khuôn mẫu — Theralink sẽ tiếp tục theo dõi.",
+      "whyEarlyWhen": "Đã được nhắc đến {{count}} lần cho đến nay, {{when}}. Vẫn chưa đủ để gọi là một khuôn mẫu — Theralink sẽ tiếp tục theo dõi.",
+      "whyEarlyWhenPlural": "Đã được nhắc đến {{count}} lần cho đến nay, {{when}}. Vẫn chưa đủ để gọi là một khuôn mẫu — Theralink sẽ tiếp tục theo dõi.",
+      "whyNoticeHardDay": "Được nhắc đến trong {{count}} trên tổng số {{total}} mục của bạn trong khoảng thời gian này — và {{hardDay}} trong số đó cũng được đánh dấu là một ngày khó khăn. Thường là dấu hiệu sớm cho thấy một ngày đang trở nên tồi tệ hơn.",
+      "whyNoticeStress": "Được nhắc đến {{count}} lần, thường xuất hiện cùng lúc với mức độ căng thẳng cao nhất của bạn.",
+      "whyNoticeStressPlural": "Được nhắc đến {{count}} lần, thường xuất hiện cùng lúc với mức độ căng thẳng cao nhất của bạn.",
+      "whySteady": "Được nhắc đến {{count}} lần trong khoảng thời gian này.",
+      "whySteadyPlural": "Được nhắc đến {{count}} lần trong khoảng thời gian này.",
+      "whySteadyWhen": "Được nhắc đến {{count}} lần trong khoảng thời gian này, chủ yếu vào {{when}}.",
+      "whySteadyWhenPlural": "Được nhắc đến {{count}} lần trong khoảng thời gian này, chủ yếu vào {{when}}."
+    },
+    "help": {
+      "defaultActionLabel": "Một hành động",
+      "helpedBefore": "Đã hữu ích {{helpful}} trong số {{total}} lần gần nhất bạn thử.",
+      "worthTrying": "{{label}} đã hữu ích ít nhất một lần.",
+      "notEnoughEvidence": "Bạn đã thử {{label}}; Theralink vẫn đang tìm hiểu xem điều này có phù hợp với bạn không."
+    },
+    "action": {
+      "markedHelpful": "Đánh dấu là hữu ích",
+      "notDifferent": "Không cảm thấy khác biệt",
+      "completed": "Đã hoàn thành"
+    },
+    "historyKind": {
+      "checkIn": "Check-in",
+      "journal": "Nhật ký",
+      "reflection": "Suy ngẫm",
+      "eveningRitual": "Nghi thức buổi tối"
+    }
   }
 }

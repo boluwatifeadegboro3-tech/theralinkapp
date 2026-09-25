@@ -2322,5 +2322,77 @@
     "dismissAria": "Descartar sugerencias",
     "themePrompt": "Has estado rondando {{theme}} últimamente. ¿qué hay debajo?",
     "factPrompt": "¿Qué está vivo para ti en torno a {{subject}} hoy?"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "Ánimo",
+      "stress": "Estrés",
+      "sleep": "Sueño",
+      "energy": "Energía"
+    },
+    "period": {
+      "7d": "la semana anterior",
+      "30d": "el mes anterior",
+      "90d": "los tres meses anteriores",
+      "1y": "el año anterior"
+    },
+    "summary": {
+      "savedEntry": "Tienes {{count}} entrada guardada aquí. Se formará una imagen más clara a medida que sigas registrando tus check-ins.",
+      "savedEntries": "Tienes {{count}} entradas guardadas aquí. Se formará una imagen más clara a medida que sigas registrando tus check-ins.",
+      "nothingSaved": "No se ha guardado nada en este período todavía.",
+      "moodUnknown": "Guardaste {{count}} momentos en este período.",
+      "openerSteady": "Las cosas se han sentido mayormente estables",
+      "openerMixed": "Tus días han oscilado entre momentos más ligeros y más difíciles",
+      "openerHeavy": "Este ha sido un tramo más pesado",
+      "closerNone": ".",
+      "closerEasing": ", con cierta mejora comparado con antes.",
+      "closerHeavier": ", y se ha sentido más pesado que antes.",
+      "closerSimilar": ", en general similar a antes."
+    },
+    "change": {
+      "phraseFlat": "se ha mantenido similar a",
+      "phraseEasing": "ha ido mejorando comparado con",
+      "phraseHarder": "se ha sentido más difícil que",
+      "sentence": "{{measure}} {{phrase}} {{period}}.",
+      "topicGone": "{{topic}} no ha aparecido en lo que guardaste este período, después de haberse mencionado {{count}} veces antes — vale la pena notar si eso está mejorando.",
+      "topicLess": "{{topic}} ha aparecido menos que antes — {{prevCount}} menciones antes de este período, {{curCount}} ahora.",
+      "topicMore": "{{topic}} ha aparecido más que antes — {{count}} veces en este período, vale la pena prestar atención."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "mañanas",
+        "afternoons": "tardes",
+        "evenings": "noches",
+        "lateAtNight": "de madrugada"
+      },
+      "whyEarly": "Mencionado {{count}} vez hasta ahora. Aún no es suficiente para llamarlo un patrón — Theralink seguirá observando.",
+      "whyEarlyPlural": "Mencionado {{count}} veces hasta ahora. Aún no es suficiente para llamarlo un patrón — Theralink seguirá observando.",
+      "whyEarlyWhen": "Mencionado {{count}} vez hasta ahora, {{when}}. Aún no es suficiente para llamarlo un patrón — Theralink seguirá observando.",
+      "whyEarlyWhenPlural": "Mencionado {{count}} veces hasta ahora, {{when}}. Aún no es suficiente para llamarlo un patrón — Theralink seguirá observando.",
+      "whyNoticeHardDay": "Mencionado en {{count}} de tus {{total}} entradas de este período — y {{hardDay}} de esas también se marcaron como un día difícil. A menudo una señal temprana de que un día se está complicando.",
+      "whyNoticeStress": "Mencionado {{count}} vez, mayormente junto a tus niveles de estrés más altos.",
+      "whyNoticeStressPlural": "Mencionado {{count}} veces, mayormente junto a tus niveles de estrés más altos.",
+      "whySteady": "Mencionado {{count}} vez en este período.",
+      "whySteadyPlural": "Mencionado {{count}} veces en este período.",
+      "whySteadyWhen": "Mencionado {{count}} vez en este período, mayormente {{when}}.",
+      "whySteadyWhenPlural": "Mencionado {{count}} veces en este período, mayormente {{when}}."
+    },
+    "help": {
+      "defaultActionLabel": "Una acción",
+      "helpedBefore": "Ayudó {{helpful}} de las últimas {{total}} veces que lo intentaste.",
+      "worthTrying": "{{label}} ayudó al menos una vez.",
+      "notEnoughEvidence": "Probaste {{label}}; Theralink todavía está aprendiendo cómo encaja."
+    },
+    "action": {
+      "markedHelpful": "Marcado como útil",
+      "notDifferent": "No se sintió diferente",
+      "completed": "Completado"
+    },
+    "historyKind": {
+      "checkIn": "Check-in",
+      "journal": "Diario",
+      "reflection": "Reflexión",
+      "eveningRitual": "Ritual nocturno"
+    }
   }
 }

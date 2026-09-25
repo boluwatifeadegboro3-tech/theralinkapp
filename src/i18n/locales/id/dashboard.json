@@ -2320,5 +2320,77 @@
     "dismissAria": "Tutup saran",
     "themePrompt": "Anda telah berputar di sekitar {{theme}} akhir-akhir ini. apa yang ada di baliknya?",
     "factPrompt": "Apa yang terasa hidup bagi Anda seputar {{subject}} hari ini?"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "Suasana hati",
+      "stress": "Stres",
+      "sleep": "Tidur",
+      "energy": "Energi"
+    },
+    "period": {
+      "7d": "minggu sebelumnya",
+      "30d": "bulan sebelumnya",
+      "90d": "tiga bulan sebelumnya",
+      "1y": "tahun sebelumnya"
+    },
+    "summary": {
+      "savedEntry": "Kamu punya {{count}} catatan tersimpan di sini. Gambaran yang lebih jelas akan terbentuk seiring kamu terus check-in.",
+      "savedEntries": "Kamu punya {{count}} catatan tersimpan di sini. Gambaran yang lebih jelas akan terbentuk seiring kamu terus check-in.",
+      "nothingSaved": "Belum ada yang disimpan dalam periode ini.",
+      "moodUnknown": "Kamu menyimpan {{count}} momen dalam periode ini.",
+      "openerSteady": "Sebagian besar terasa stabil",
+      "openerMixed": "Hari-harimu bergerak antara momen yang lebih ringan dan lebih berat",
+      "openerHeavy": "Ini periode yang lebih berat",
+      "closerNone": ".",
+      "closerEasing": ", dengan sedikit perbaikan dibandingkan sebelumnya.",
+      "closerHeavier": ", dan terasa lebih berat dibandingkan sebelumnya.",
+      "closerSimilar": ", secara umum mirip dengan sebelumnya."
+    },
+    "change": {
+      "phraseFlat": "tetap serupa dengan",
+      "phraseEasing": "membaik dibandingkan dengan",
+      "phraseHarder": "terasa lebih berat dibandingkan dengan",
+      "sentence": "{{measure}} {{phrase}} {{period}}.",
+      "topicGone": "{{topic}} tidak muncul lagi dalam yang kamu simpan periode ini, setelah sebelumnya disebut {{count}} kali — layak diperhatikan apakah ini mereda.",
+      "topicLess": "{{topic}} muncul lebih sedikit dibanding sebelumnya — {{prevCount}} kali disebut sebelum periode ini, sekarang {{curCount}} kali.",
+      "topicMore": "{{topic}} muncul lebih sering dibanding sebelumnya — {{count}} kali dalam periode ini, layak diperhatikan."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "pagi hari",
+        "afternoons": "siang hari",
+        "evenings": "malam hari",
+        "lateAtNight": "larut malam"
+      },
+      "whyEarly": "Disebut {{count}} kali sejauh ini. Belum cukup untuk disebut pola — Theralink akan terus mengamati.",
+      "whyEarlyPlural": "Disebut {{count}} kali sejauh ini. Belum cukup untuk disebut pola — Theralink akan terus mengamati.",
+      "whyEarlyWhen": "Disebut {{count}} kali sejauh ini, {{when}}. Belum cukup untuk disebut pola — Theralink akan terus mengamati.",
+      "whyEarlyWhenPlural": "Disebut {{count}} kali sejauh ini, {{when}}. Belum cukup untuk disebut pola — Theralink akan terus mengamati.",
+      "whyNoticeHardDay": "Disebut dalam {{count}} dari {{total}} catatanmu periode ini — dan {{hardDay}} di antaranya juga ditandai sebagai hari yang berat. Sering menjadi tanda awal bahwa hari itu akan memburuk.",
+      "whyNoticeStress": "Disebut {{count}} kali, paling sering bersamaan dengan tingkat stresmu yang tertinggi.",
+      "whyNoticeStressPlural": "Disebut {{count}} kali, paling sering bersamaan dengan tingkat stresmu yang tertinggi.",
+      "whySteady": "Disebut {{count}} kali dalam periode ini.",
+      "whySteadyPlural": "Disebut {{count}} kali dalam periode ini.",
+      "whySteadyWhen": "Disebut {{count}} kali dalam periode ini, sebagian besar {{when}}.",
+      "whySteadyWhenPlural": "Disebut {{count}} kali dalam periode ini, sebagian besar {{when}}."
+    },
+    "help": {
+      "defaultActionLabel": "Sebuah tindakan",
+      "helpedBefore": "Membantu {{helpful}} dari {{total}} kali terakhir kamu mencobanya.",
+      "worthTrying": "{{label}} membantu setidaknya sekali.",
+      "notEnoughEvidence": "Kamu mencoba {{label}}; Theralink masih mempelajari seberapa cocok ini untukmu."
+    },
+    "action": {
+      "markedHelpful": "Ditandai membantu",
+      "notDifferent": "Tidak terasa berbeda",
+      "completed": "Selesai"
+    },
+    "historyKind": {
+      "checkIn": "Check-in",
+      "journal": "Jurnal",
+      "reflection": "Refleksi",
+      "eveningRitual": "Ritual malam"
+    }
   }
 }

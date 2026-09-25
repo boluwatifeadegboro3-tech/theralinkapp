@@ -2320,5 +2320,77 @@
     "dismissAria": "Dismiss suggestions",
     "themePrompt": "You've been circling {{theme}} lately. what's underneath it?",
     "factPrompt": "What's alive for you around {{subject}} today?"
+  },
+  "progressStory": {
+    "measures": {
+      "mood": "Mood",
+      "stress": "Stress",
+      "sleep": "Sleep",
+      "energy": "Energy"
+    },
+    "period": {
+      "7d": "the week before",
+      "30d": "the month before",
+      "90d": "the three months before",
+      "1y": "the year before"
+    },
+    "summary": {
+      "savedEntry": "You have {{count}} saved entry here. A clearer picture will grow as you keep checking in.",
+      "savedEntries": "You have {{count}} saved entries here. A clearer picture will grow as you keep checking in.",
+      "nothingSaved": "Nothing has been saved in this period yet.",
+      "moodUnknown": "You saved {{count}} moments in this period.",
+      "openerSteady": "Things have felt mostly steady",
+      "openerMixed": "Your days have moved between lighter and harder moments",
+      "openerHeavy": "This has been a heavier stretch",
+      "closerNone": ".",
+      "closerEasing": ", with some easing compared with before.",
+      "closerHeavier": ", and it has felt heavier than before.",
+      "closerSimilar": ", broadly similar to before."
+    },
+    "change": {
+      "phraseFlat": "has stayed similar to",
+      "phraseEasing": "has been easing compared with",
+      "phraseHarder": "has felt harder than",
+      "sentence": "{{measure}} {{phrase}} {{period}}.",
+      "topicGone": "{{topic}} hasn't come up in what you've saved this period, after being mentioned {{count}} times before — worth noticing if that's easing.",
+      "topicLess": "{{topic}} has come up less than before — {{prevCount}} mentions before this period, {{curCount}} now.",
+      "topicMore": "{{topic}} has come up more than before — {{count}} times this period, worth noticing."
+    },
+    "pattern": {
+      "band": {
+        "mornings": "mornings",
+        "afternoons": "afternoons",
+        "evenings": "evenings",
+        "lateAtNight": "late at night"
+      },
+      "whyEarly": "Mentioned {{count}} time so far. Not enough yet to call a pattern — Theralink will keep watching.",
+      "whyEarlyPlural": "Mentioned {{count}} times so far. Not enough yet to call a pattern — Theralink will keep watching.",
+      "whyEarlyWhen": "Mentioned {{count}} time so far, {{when}}. Not enough yet to call a pattern — Theralink will keep watching.",
+      "whyEarlyWhenPlural": "Mentioned {{count}} times so far, {{when}}. Not enough yet to call a pattern — Theralink will keep watching.",
+      "whyNoticeHardDay": "Mentioned in {{count}} of your {{total}} entries this period — and {{hardDay}} of those were also marked a harder day. Often an early sign a day is turning.",
+      "whyNoticeStress": "Mentioned {{count}} time, most often alongside your highest stress ratings.",
+      "whyNoticeStressPlural": "Mentioned {{count}} times, most often alongside your highest stress ratings.",
+      "whySteady": "Mentioned {{count}} time this period.",
+      "whySteadyPlural": "Mentioned {{count}} times this period.",
+      "whySteadyWhen": "Mentioned {{count}} time this period, mostly {{when}}.",
+      "whySteadyWhenPlural": "Mentioned {{count}} times this period, mostly {{when}}."
+    },
+    "help": {
+      "defaultActionLabel": "An action",
+      "helpedBefore": "Helped {{helpful}} of the last {{total}} times you tried it.",
+      "worthTrying": "{{label}} helped at least once.",
+      "notEnoughEvidence": "You tried {{label}}; Theralink is still learning how it fits."
+    },
+    "action": {
+      "markedHelpful": "Marked helpful",
+      "notDifferent": "Did not feel different",
+      "completed": "Completed"
+    },
+    "historyKind": {
+      "checkIn": "Check-in",
+      "journal": "Journal",
+      "reflection": "Reflection",
+      "eveningRitual": "Evening ritual"
+    }
   }
 }
