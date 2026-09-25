@@ -1671,7 +1671,25 @@
     "continueWithLabel": "Continue: {{label}}",
     "continueJourney": "Continue journey",
     "hideSteps": "Hide steps",
-    "showSteps": "Show steps"
+    "showSteps": "Show steps",
+    "checklist": {
+      "focusToday": {
+        "label": "Set today's focus",
+        "description": "Practical steps to settle what you told us is on your mind. Start at the top and work down."
+      },
+      "tone": {
+        "label": "Set how Thera speaks to you",
+        "description": "Choose the tone that feels right — gentle, direct, or somewhere between."
+      },
+      "checkIn": {
+        "label": "Do your first check in",
+        "description": "A minute on how today is sitting with you. This is where your tracking and progress begin."
+      },
+      "everyday": {
+        "label": "Go through Everyday support",
+        "description": "Short, guided pieces for the moments between check-ins."
+      }
+    }
   },
   "heroGreeting": {
     "focusSublines": {

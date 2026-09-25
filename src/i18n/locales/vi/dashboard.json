@@ -1671,7 +1671,25 @@
     "continueWithLabel": "Tiếp tục: {{label}}",
     "continueJourney": "Tiếp tục hành trình",
     "hideSteps": "Ẩn các bước",
-    "showSteps": "Hiện các bước"
+    "showSteps": "Hiện các bước",
+    "checklist": {
+      "focusToday": {
+        "label": "Đặt trọng tâm cho hôm nay",
+        "description": "Các bước thực tế để giải quyết điều bạn đã chia sẻ với chúng tôi. Bắt đầu từ trên xuống dưới."
+      },
+      "tone": {
+        "label": "Đặt cách Thera trò chuyện với bạn",
+        "description": "Chọn giọng điệu phù hợp — nhẹ nhàng, thẳng thắn, hoặc trung hòa."
+      },
+      "checkIn": {
+        "label": "Thực hiện check-in đầu tiên của bạn",
+        "description": "Một phút để ghi lại cảm giác hôm nay của bạn. Đây là nơi việc theo dõi và tiến trình của bạn bắt đầu."
+      },
+      "everyday": {
+        "label": "Khám phá hỗ trợ hằng ngày",
+        "description": "Nội dung ngắn, có hướng dẫn cho những khoảnh khắc giữa các lần check-in."
+      }
+    }
   },
   "heroGreeting": {
     "focusSublines": {

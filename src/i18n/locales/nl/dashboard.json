@@ -1673,7 +1673,25 @@
     "continueWithLabel": "Verder met: {{label}}",
     "continueJourney": "Traject voortzetten",
     "hideSteps": "Stappen verbergen",
-    "showSteps": "Stappen tonen"
+    "showSteps": "Stappen tonen",
+    "checklist": {
+      "focusToday": {
+        "label": "Stel de focus van vandaag in",
+        "description": "Praktische stappen om aan te pakken wat je ons hebt verteld. Begin bovenaan en werk naar beneden."
+      },
+      "tone": {
+        "label": "Stel in hoe Thera met je praat",
+        "description": "Kies de toon die goed voelt — zacht, direct, of ergens daartussenin."
+      },
+      "checkIn": {
+        "label": "Doe je eerste check-in",
+        "description": "Een minuutje over hoe je dag voelt. Dit is waar je tracking en voortgang beginnen."
+      },
+      "everyday": {
+        "label": "Bekijk dagelijkse ondersteuning",
+        "description": "Korte, begeleide content voor de momenten tussen check-ins door."
+      }
+    }
   },
   "heroGreeting": {
     "focusSublines": {

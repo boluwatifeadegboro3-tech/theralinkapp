@@ -1674,7 +1674,25 @@
     "continueWithLabel": "Fortsetzen: {{label}}",
     "continueJourney": "Weg fortsetzen",
     "hideSteps": "Schritte ausblenden",
-    "showSteps": "Schritte anzeigen"
+    "showSteps": "Schritte anzeigen",
+    "checklist": {
+      "focusToday": {
+        "label": "Lege den heutigen Fokus fest",
+        "description": "Praktische Schritte, um das anzugehen, was dich gerade beschäftigt. Beginne oben und arbeite dich nach unten vor."
+      },
+      "tone": {
+        "label": "Lege fest, wie Thera mit dir spricht",
+        "description": "Wähle den Ton, der sich richtig anfühlt — einfühlsam, direkt oder etwas dazwischen."
+      },
+      "checkIn": {
+        "label": "Mach deinen ersten Check-in",
+        "description": "Eine Minute darüber, wie es dir heute geht. Hier beginnen dein Tracking und dein Fortschritt."
+      },
+      "everyday": {
+        "label": "Schau dir die Alltagsunterstützung an",
+        "description": "Kurze, geführte Inhalte für die Momente zwischen den Check-ins."
+      }
+    }
   },
   "heroGreeting": {
     "focusSublines": {

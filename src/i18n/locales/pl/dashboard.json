@@ -1683,7 +1683,25 @@
     "continueWithLabel": "Kontynuuj: {{label}}",
     "continueJourney": "Kontynuuj podróż",
     "hideSteps": "Ukryj kroki",
-    "showSteps": "Pokaż kroki"
+    "showSteps": "Pokaż kroki",
+    "checklist": {
+      "focusToday": {
+        "label": "Ustal dzisiejszy priorytet",
+        "description": "Praktyczne kroki, aby zająć się tym, o czym nam powiedziałeś/aś. Zacznij od góry i przechodź w dół."
+      },
+      "tone": {
+        "label": "Ustaw sposób, w jaki Thera się do Ciebie zwraca",
+        "description": "Wybierz ton, który Ci odpowiada — łagodny, bezpośredni lub coś pomiędzy."
+      },
+      "checkIn": {
+        "label": "Zrób swój pierwszy check-in",
+        "description": "Minuta na to, jak dziś się czujesz. Właśnie tutaj zaczyna się Twoje śledzenie postępów."
+      },
+      "everyday": {
+        "label": "Poznaj codzienne wsparcie",
+        "description": "Krótkie, prowadzone treści na chwile między check-inami."
+      }
+    }
   },
   "heroGreeting": {
     "focusSublines": {

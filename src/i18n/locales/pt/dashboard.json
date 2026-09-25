@@ -1674,7 +1674,25 @@
     "continueWithLabel": "Continuar: {{label}}",
     "continueJourney": "Continuar jornada",
     "hideSteps": "Ocultar passos",
-    "showSteps": "Mostrar passos"
+    "showSteps": "Mostrar passos",
+    "checklist": {
+      "focusToday": {
+        "label": "Defina o foco de hoje",
+        "description": "Passos práticos para lidar com o que você nos contou que está pesando. Comece do topo e vá descendo."
+      },
+      "tone": {
+        "label": "Defina como a Thera fala com você",
+        "description": "Escolha o tom que parece certo — gentil, direto ou algo entre os dois."
+      },
+      "checkIn": {
+        "label": "Faça seu primeiro check-in",
+        "description": "Um minuto sobre como está o seu dia. É aqui que seu acompanhamento e progresso começam."
+      },
+      "everyday": {
+        "label": "Explore o Apoio do dia a dia",
+        "description": "Conteúdos curtos e guiados para os momentos entre check-ins."
+      }
+    }
   },
   "heroGreeting": {
     "focusSublines": {

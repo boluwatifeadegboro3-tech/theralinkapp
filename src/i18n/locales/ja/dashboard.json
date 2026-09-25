@@ -1674,7 +1674,25 @@
     "continueWithLabel": "続ける：{{label}}",
     "continueJourney": "続きに進む",
     "hideSteps": "ステップを隠す",
-    "showSteps": "ステップを表示"
+    "showSteps": "ステップを表示",
+    "checklist": {
+      "focusToday": {
+        "label": "今日のフォーカスを設定する",
+        "description": "あなたが話してくれた気がかりを解消するための実践的なステップです。上から順に進めてください。"
+      },
+      "tone": {
+        "label": "Theraの話し方を設定する",
+        "description": "自分に合ったトーンを選んでください — 優しい、率直、またはその中間。"
+      },
+      "checkIn": {
+        "label": "最初のチェックインをする",
+        "description": "今日の調子について1分。ここからあなたの記録と進捗が始まります。"
+      },
+      "everyday": {
+        "label": "日常サポートを見てみる",
+        "description": "チェックインとチェックインの間の時間のための短いガイド付きコンテンツ。"
+      }
+    }
   },
   "heroGreeting": {
     "focusSublines": {

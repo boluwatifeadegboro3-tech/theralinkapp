@@ -1673,7 +1673,25 @@
     "hideSteps": "Adımları gizle",
     "showSteps": "Adımları göster",
     "dismiss": "Kapat",
-    "continueWithLabel": "Devam et: {{label}}"
+    "continueWithLabel": "Devam et: {{label}}",
+    "checklist": {
+      "focusToday": {
+        "label": "Bugünün odağını belirle",
+        "description": "Bize anlattığın şeyi çözmek için pratik adımlar. Yukarıdan başlayıp aşağı doğru ilerle."
+      },
+      "tone": {
+        "label": "Thera'nın seninle konuşma biçimini ayarla",
+        "description": "Sana uygun olan tonu seç — nazik, doğrudan ya da ikisi arası."
+      },
+      "checkIn": {
+        "label": "İlk check-in’ini yap",
+        "description": "Bugününün nasıl geçtiği hakkında bir dakika. Takip ve ilerlemen tam olarak burada başlıyor."
+      },
+      "everyday": {
+        "label": "Günlük desteğe göz at",
+        "description": "Check-in’ler arasındaki anlar için kısa, rehberli içerikler."
+      }
+    }
   },
   "heroGreeting": {
     "focusSublines": {

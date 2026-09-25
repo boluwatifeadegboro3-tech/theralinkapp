@@ -1674,7 +1674,25 @@
     "continueWithLabel": "继续：{{label}}",
     "continueJourney": "继续旅程",
     "hideSteps": "隐藏步骤",
-    "showSteps": "显示步骤"
+    "showSteps": "显示步骤",
+    "checklist": {
+      "focusToday": {
+        "label": "设定今日重点",
+        "description": "针对你告诉我们的困扰，提供实用的步骤。从上往下依次进行。"
+      },
+      "tone": {
+        "label": "设置 Thera 与你交流的语气",
+        "description": "选择合适的语气——温和、直接，或介于两者之间。"
+      },
+      "checkIn": {
+        "label": "完成你的第一次签到",
+        "description": "花一分钟记录今天的感受。你的追踪和进展就从这里开始。"
+      },
+      "everyday": {
+        "label": "浏览日常支持内容",
+        "description": "为签到之间的时刻提供简短的引导内容。"
+      }
+    }
   },
   "heroGreeting": {
     "focusSublines": {

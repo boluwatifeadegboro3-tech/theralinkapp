@@ -1671,7 +1671,25 @@
     "continueWithLabel": "Lanjutkan: {{label}}",
     "continueJourney": "Lanjutkan perjalanan",
     "hideSteps": "Sembunyikan langkah",
-    "showSteps": "Tampilkan langkah"
+    "showSteps": "Tampilkan langkah",
+    "checklist": {
+      "focusToday": {
+        "label": "Tetapkan fokus hari ini",
+        "description": "Langkah-langkah praktis untuk mengatasi apa yang sudah kamu ceritakan. Mulai dari atas dan lanjutkan ke bawah."
+      },
+      "tone": {
+        "label": "Atur cara Thera berbicara denganmu",
+        "description": "Pilih nada yang terasa pas — lembut, langsung, atau di antaranya."
+      },
+      "checkIn": {
+        "label": "Lakukan check-in pertamamu",
+        "description": "Satu menit tentang bagaimana harimu terasa. Di sinilah pelacakan dan kemajuanmu dimulai."
+      },
+      "everyday": {
+        "label": "Jelajahi dukungan sehari-hari",
+        "description": "Konten singkat dan terpandu untuk momen di antara check-in."
+      }
+    }
   },
   "heroGreeting": {
     "focusSublines": {
