@@ -220,5 +220,10 @@
     "tryAnotherExercise": "Try Another Exercise",
     "feelingBetter": "I'm Feeling Better",
     "stillStrugglingTalk": "Still struggling? Talk it through"
-  }
+  },
+  "analysis.fallbackOpening": "I hear you. It takes courage to share what's going on inside. Let's work through this together. what feels most overwhelming right now?",
+  "analysis.fallbackReply1": "That sounds really heavy. When you're ready, I'd like to hear more about that.",
+  "analysis.fallbackReply2": "I hear you. What part of that feels the hardest right now?",
+  "analysis.fallbackReply3": "Thank you for sharing that. What would feel most helpful. just being heard, or some ideas?",
+  "analysis.fallbackReply4": "That takes courage to say out loud. What's sitting with you the most right now?"
 }

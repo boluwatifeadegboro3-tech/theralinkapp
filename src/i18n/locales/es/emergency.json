@@ -220,5 +220,10 @@
     "tryAnotherExercise": "Probar Otro Ejercicio",
     "feelingBetter": "Me Siento Mejor",
     "stillStrugglingTalk": "¿Sigues teniendo dificultades? Hablémoslo"
-  }
+  },
+  "analysis.fallbackOpening": "Te escucho. Hace falta valor para compartir lo que sientes por dentro. Vamos a trabajar en esto juntos. ¿qué es lo que se siente más abrumador ahora mismo?",
+  "analysis.fallbackReply1": "Eso suena muy pesado. Cuando estés listo/a, me gustaría escuchar más sobre eso.",
+  "analysis.fallbackReply2": "¿Qué parte de eso se siente más difícil ahora mismo?",
+  "analysis.fallbackReply3": "Gracias por compartir eso. ¿Qué te resultaría más útil ahora? solo que te escuchen, o algunas ideas?",
+  "analysis.fallbackReply4": "¿Qué se te está quedando más presente ahora mismo?"
 }

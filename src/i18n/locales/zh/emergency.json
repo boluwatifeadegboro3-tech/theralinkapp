@@ -220,5 +220,10 @@
     "tryAnotherExercise": "尝试另一个练习",
     "feelingBetter": "我感觉好多了",
     "stillStrugglingTalk": "仍然感到挣扎？聊一聊吧"
-  }
+  },
+  "analysis.fallbackOpening": "我听到你了。愿意说出内心正在经历的事情需要勇气。让我们一起来面对它——现在最让你感到难以承受的是什么？",
+  "analysis.fallbackReply1": "听起来真的很沉重。等你准备好了，我很想多了解一些。",
+  "analysis.fallbackReply2": "这其中哪一部分现在感觉最难？",
+  "analysis.fallbackReply3": "谢谢你愿意分享。现在什么对你最有帮助——只是被倾听，还是一些建议？",
+  "analysis.fallbackReply4": "把这些说出来需要勇气。现在最压在你心头的是什么？"
 }

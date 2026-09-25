@@ -220,5 +220,10 @@
     "tryAnotherExercise": "Prova un Altro Esercizio",
     "feelingBetter": "Mi Sento Meglio",
     "stillStrugglingTalk": "Stai ancora lottando? Parlane"
-  }
+  },
+  "analysis.fallbackOpening": "Ti ascolto. Ci vuole coraggio per condividere quello che succede dentro di te. Affrontiamolo insieme. cosa ti sembra più opprimente in questo momento?",
+  "analysis.fallbackReply1": "Sembra davvero pesante. Quando sarai pronto/a, mi piacerebbe saperne di più.",
+  "analysis.fallbackReply2": "Quale parte di tutto questo ti sembra più difficile in questo momento?",
+  "analysis.fallbackReply3": "Grazie per averlo condiviso. Cosa ti aiuterebbe di più adesso. solo essere ascoltato/a, o qualche idea?",
+  "analysis.fallbackReply4": "Ci vuole coraggio per dirlo ad alta voce. Cosa ti pesa di più in questo momento?"
 }

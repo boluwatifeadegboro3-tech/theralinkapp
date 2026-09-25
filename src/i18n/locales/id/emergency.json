@@ -220,5 +220,10 @@
     "tryAnotherExercise": "Coba Latihan Lain",
     "feelingBetter": "Saya Merasa Lebih Baik",
     "stillStrugglingTalk": "Masih kesulitan? Bicarakan bersama"
-  }
+  },
+  "analysis.fallbackOpening": "Aku mendengarmu. Butuh keberanian untuk membagikan apa yang sedang terjadi di dalam dirimu. Mari kita hadapi ini bersama. apa yang terasa paling berat sekarang?",
+  "analysis.fallbackReply1": "Itu terdengar sangat berat. Kalau kamu sudah siap, aku ingin mendengar lebih banyak tentang itu.",
+  "analysis.fallbackReply2": "Bagian mana dari itu yang terasa paling sulit sekarang?",
+  "analysis.fallbackReply3": "Terima kasih sudah membagikan itu. Apa yang paling membantu sekarang. cukup didengarkan, atau beberapa ide?",
+  "analysis.fallbackReply4": "Butuh keberanian untuk mengatakan itu dengan lantang. Apa yang paling membebani pikiranmu sekarang?"
 }

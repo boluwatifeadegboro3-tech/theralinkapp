@@ -220,5 +220,10 @@
   },
   "spiralSessionModal": {
     "dialogTitle": "Sarmalı Kesme"
-  }
+  },
+  "analysis.fallbackOpening": "Seni duyuyorum. İçinde olanları paylaşmak cesaret ister. Bunu birlikte ele alalım. şu anda en bunaltıcı hissettiren şey ne?",
+  "analysis.fallbackReply1": "Bu gerçekten ağır geliyor. Hazır olduğunda bunun hakkında daha fazla şey duymak isterim.",
+  "analysis.fallbackReply2": "Bunun hangi kısmı şu anda en zor hissettiriyor?",
+  "analysis.fallbackReply3": "Bunu paylaştığın için teşekkürler. Şu anda en yardımcı olacak şey ne. sadece dinlenmek mi, yoksa birkaç fikir mi?",
+  "analysis.fallbackReply4": "Bunu yüksek sesle söylemek cesaret ister. Şu anda en çok neyi taşıyorsun?"
 }

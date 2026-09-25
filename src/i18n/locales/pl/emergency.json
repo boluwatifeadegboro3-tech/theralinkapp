@@ -220,5 +220,10 @@
     "tryAnotherExercise": "Wypróbuj inne ćwiczenie",
     "feelingBetter": "Czuję się lepiej",
     "stillStrugglingTalk": "Nadal Ci trudno? Porozmawiaj o tym"
-  }
+  },
+  "analysis.fallbackOpening": "Słyszę cię. Podzielenie się tym, co dzieje się w środku, wymaga odwagi. Zajmijmy się tym razem. co teraz wydaje się najbardziej przytłaczające?",
+  "analysis.fallbackReply1": "To brzmi naprawdę ciężko. Kiedy będziesz gotowy/a, chętnie usłyszę o tym więcej.",
+  "analysis.fallbackReply2": "Która część tego wydaje się teraz najtrudniejsza?",
+  "analysis.fallbackReply3": "Dziękuję, że się tym podzieliłeś/aś. Co pomogłoby najbardziej teraz. po prostu bycie wysłuchanym, czy kilka pomysłów?",
+  "analysis.fallbackReply4": "Powiedzenie tego na głos wymaga odwagi. Co ciąży ci najbardziej w tej chwili?"
 }

@@ -220,5 +220,10 @@
     "tryAnotherExercise": "Probeer een andere oefening",
     "feelingBetter": "Ik voel me beter",
     "stillStrugglingTalk": "Nog steeds moeite? Praat het door"
-  }
+  },
+  "analysis.fallbackOpening": "Ik hoor je. Het vraagt moed om te delen wat er vanbinnen speelt. Laten we hier samen aan werken. wat voelt nu het meest overweldigend?",
+  "analysis.fallbackReply1": "Dat klinkt echt zwaar. Als je er klaar voor bent, hoor ik er graag meer over.",
+  "analysis.fallbackReply2": "Welk deel daarvan voelt nu het moeilijkst?",
+  "analysis.fallbackReply3": "Bedankt dat je dat deelt. Wat zou nu het meest helpen. gewoon gehoord worden, of een paar ideeën?",
+  "analysis.fallbackReply4": "Het vraagt moed om dat hardop te zeggen. Wat weegt nu het zwaarst voor je?"
 }

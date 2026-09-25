@@ -220,5 +220,10 @@
     "tryAnotherExercise": "다른 운동 해보기",
     "feelingBetter": "기분이 나아졌어요",
     "stillStrugglingTalk": "여전히 힘드신가요? 이야기를 나눠보세요"
-  }
+  },
+  "analysis.fallbackOpening": "듣고 있어요. 마음속에서 일어나는 일을 나누는 데는 용기가 필요해요. 함께 이겨내 봐요. 지금 가장 힘든 건 무엇인가요?",
+  "analysis.fallbackReply1": "정말 무겁게 느껴지네요. 준비가 되면 그것에 대해 더 듣고 싶어요.",
+  "analysis.fallbackReply2": "그중 지금 가장 힘든 부분은 무엇인가요?",
+  "analysis.fallbackReply3": "나눠줘서 고마워요. 지금 가장 도움이 될 만한 건 무엇일까요. 그냥 들어주는 것, 아니면 몇 가지 아이디어?",
+  "analysis.fallbackReply4": "그걸 소리 내어 말하는 데는 용기가 필요해요. 지금 가장 마음에 걸리는 건 무엇인가요?"
 }

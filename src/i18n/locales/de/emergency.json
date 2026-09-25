@@ -220,5 +220,10 @@
     "tryAnotherExercise": "Eine andere Übung ausprobieren",
     "feelingBetter": "Mir geht es besser",
     "stillStrugglingTalk": "Fällt es Ihnen noch schwer? Sprechen Sie darüber"
-  }
+  },
+  "analysis.fallbackOpening": "Ich höre dich. Es braucht Mut, das zu teilen, was in dir vorgeht. Lass uns das gemeinsam angehen. was fühlt sich gerade am überwältigendsten an?",
+  "analysis.fallbackReply1": "Das klingt wirklich schwer. Wenn du bereit bist, würde ich gerne mehr darüber hören.",
+  "analysis.fallbackReply2": "Welcher Teil davon fühlt sich gerade am schwersten an?",
+  "analysis.fallbackReply3": "Danke, dass du das geteilt hast. Was würde dir jetzt am meisten helfen. einfach gehört zu werden, oder ein paar Ideen?",
+  "analysis.fallbackReply4": "Es braucht Mut, das laut auszusprechen. Was beschäftigt dich gerade am meisten?"
 }

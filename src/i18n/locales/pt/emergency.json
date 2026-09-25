@@ -220,5 +220,10 @@
     "tryAnotherExercise": "Tentar Outro Exercício",
     "feelingBetter": "Estou Me Sentindo Melhor",
     "stillStrugglingTalk": "Ainda com dificuldade? Converse sobre isso"
-  }
+  },
+  "analysis.fallbackOpening": "Estou ouvindo você. É preciso coragem para compartilhar o que está sentindo por dentro. Vamos trabalhar nisso juntos. o que parece mais avassalador agora?",
+  "analysis.fallbackReply1": "Isso parece muito pesado. Quando estiver pronto(a), eu gostaria de ouvir mais sobre isso.",
+  "analysis.fallbackReply2": "Qual parte disso parece mais difícil agora?",
+  "analysis.fallbackReply3": "Obrigado(a) por compartilhar isso. O que seria mais útil agora. só ser ouvido(a), ou algumas ideias?",
+  "analysis.fallbackReply4": "É preciso coragem para dizer isso em voz alta. O que está pesando mais em você agora?"
 }

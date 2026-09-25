@@ -220,5 +220,10 @@
     "tryAnotherExercise": "Essayer un Autre Exercice",
     "feelingBetter": "Je Me Sens Mieux",
     "stillStrugglingTalk": "Toujours difficile ? Parlons-en"
-  }
+  },
+  "analysis.fallbackOpening": "Je t'entends. Il faut du courage pour partager ce qui se passe à l'intérieur. Travaillons cela ensemble. qu'est-ce qui te semble le plus accablant en ce moment ?",
+  "analysis.fallbackReply1": "Ça a l'air vraiment lourd. Quand tu seras prêt(e), j'aimerais en savoir plus.",
+  "analysis.fallbackReply2": "Quelle partie de tout ça te semble la plus difficile en ce moment ?",
+  "analysis.fallbackReply3": "Merci de partager ça. Qu’est-ce qui t’aiderait le plus. juste être écouté(e), ou quelques idées ?",
+  "analysis.fallbackReply4": "Il en faut du courage pour dire ça à voix haute. Qu'est-ce qui pèse le plus sur toi en ce moment ?"
 }

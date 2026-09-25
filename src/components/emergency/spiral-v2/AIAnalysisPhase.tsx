@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { supabase } from '@/integrations/supabase/client';
 import { useTranslation } from 'react-i18next';
+import { useCrisisCountry } from '@/hooks/useCrisisCountry';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -18,10 +19,9 @@ interface AIAnalysisPhaseProps {
   onContinue: () => void;
 }
 
-const FALLBACK_OPENING = `I hear you. It takes courage to share what's going on inside. Let's work through this together. what feels most overwhelming right now?`;
-
 export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onContinue }: AIAnalysisPhaseProps) {
-  const { t } = useTranslation('emergency');
+  const { t, i18n } = useTranslation('emergency');
+  const { country } = useCrisisCountry();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(true);
@@ -40,9 +40,10 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
       try {
         const { data: { session } } = await supabase.auth.getSession();
         if (!session?.access_token) {
+          const fallbackOpening = t('analysis.fallbackOpening');
           setError(true);
-          setMessages([{ role: 'assistant', content: FALLBACK_OPENING }]);
-          historyRef.current = [{ role: 'assistant', content: FALLBACK_OPENING }];
+          setMessages([{ role: 'assistant', content: fallbackOpening }]);
+          historyRef.current = [{ role: 'assistant', content: fallbackOpening }];
           setLoading(false);
           return;
         }
@@ -51,7 +52,7 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
         const contextMessage = `The user just went through a spiral and shared this with you:\n\n"${thoughtDump}"\n\nTriggers they identified: ${triggers || 'not specified'}.\n\nOpen with a warm, personalized message that acknowledges what they're going through and invites them to talk more. Don't give advice yet. just connect and ask what feels most pressing.`;
 
         const res = await supabase.functions.invoke('spiral-chat', {
-          body: { message: contextMessage, history: [], mode: 'chat' },
+          body: { message: contextMessage, history: [], mode: 'chat', language: i18n.language, country },
           headers: { Authorization: `Bearer ${session.access_token}` },
         });
 
@@ -63,7 +64,7 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
       } catch (err) {
         console.error('AI opening failed:', err);
         setError(true);
-        const fallback: ChatMessage = { role: 'assistant', content: FALLBACK_OPENING };
+        const fallback: ChatMessage = { role: 'assistant', content: t('analysis.fallbackOpening') };
         setMessages([fallback]);
         historyRef.current = [fallback];
       } finally {
@@ -72,7 +73,7 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
     };
 
     fetchOpening();
-  }, [thoughtDump, triggerTags, customTrigger]);
+  }, [thoughtDump, triggerTags, customTrigger, t, i18n.language, country]);
 
   const sendMessage = useCallback(async () => {
     if (!input.trim() || sending) return;
@@ -89,7 +90,7 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
       if (!session?.access_token) throw new Error('No session');
 
       const res = await supabase.functions.invoke('spiral-chat', {
-        body: { message: input.trim(), history: historyRef.current.slice(0, -1), mode: 'chat' },
+        body: { message: input.trim(), history: historyRef.current.slice(0, -1), mode: 'chat', language: i18n.language, country },
         headers: { Authorization: `Bearer ${session.access_token}` },
       });
 
@@ -102,10 +103,10 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
     } catch (err) {
       console.error('Chat send failed:', err);
       const fallbacks = [
-        "That sounds really heavy. When you're ready, I'd like to hear more about that.",
-        "I hear you. What part of that feels the hardest right now?",
-        "Thank you for sharing that. What would feel most helpful. just being heard, or some ideas?",
-        "That takes courage to say out loud. What's sitting with you the most right now?",
+        t('analysis.fallbackReply1'),
+        t('analysis.fallbackReply2'),
+        t('analysis.fallbackReply3'),
+        t('analysis.fallbackReply4'),
       ];
       const fallbackText = fallbacks[Math.floor(Math.random() * fallbacks.length)];
       const fallbackMsg: ChatMessage = { role: 'assistant', content: fallbackText };
@@ -116,7 +117,7 @@ export function AIAnalysisPhase({ thoughtDump, triggerTags, customTrigger, onCon
       setSending(false);
       inputRef.current?.focus();
     }
-  }, [input, sending]);
+  }, [input, sending, t, i18n.language, country]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {
