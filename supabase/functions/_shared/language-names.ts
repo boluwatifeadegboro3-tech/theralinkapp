@@ -31,9 +31,15 @@ export const LANGUAGE_NAMES: Record<string, string> = {
  * Returns an empty string for English/unset (no instruction needed — the
  * model's default output is already English) and an explicit "respond in
  * this language" instruction otherwise, for appending to a system prompt.
+ *
+ * Pass `scopeNote` when the prompt's JSON response mixes human-facing text
+ * with internal category values (enum-like fields matched elsewhere in the
+ * app by their exact English string) — it's appended verbatim so only the
+ * fields you name are translated, and everything else stays English.
  */
-export function buildLanguageInstruction(code?: string | null): string {
+export function buildLanguageInstruction(code?: string | null, scopeNote?: string): string {
   if (!code || code === "en") return "";
   const name = LANGUAGE_NAMES[code] || code;
-  return `\n\n## Language\n**Important**: Respond entirely in ${name}. Keep the same tone and meaning — just written in ${name}.`;
+  const scope = scopeNote ? ` ${scopeNote}` : "";
+  return `\n\n## Language\n**Important**: Respond entirely in ${name}. Keep the same tone and meaning — just written in ${name}.${scope}`;
 }
