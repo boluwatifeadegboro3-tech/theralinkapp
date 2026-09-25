@@ -1264,7 +1264,7 @@
       "next": "İleri",
       "welcome": {
         "title": "TheraLink'e hoş geldiniz",
-        "body": "Nasıl olduğunuzu takip etmek, zor anlarda destek almak ve zamanla iyileşmek için özel bir alan — terapistiniz olsun ya da olmasın. İşte her şey, kısaca.",
+        "body": "Her şeyin nerede olduğunu bilmeniz için altı hızlı adım. İstediğiniz an ayrılabilirsiniz.",
         "cta": "Turu başlat"
       },
       "quickCheckIn": {
@@ -1291,6 +1291,11 @@
         "title": "Hazırsınız",
         "body": "Bir check-in ile başlayın — bir dakikadan az sürer. Bu turu istediğiniz zaman Ayarlar'dan tekrar oynatabilirsiniz.",
         "cta": "İlk check-in'imi başlat"
+      },
+      "getHelp": {
+        "title": "Şu anda yardıma mı ihtiyacınız var?",
+        "body": "Bu düğme, Theralink'te nerede olursanız olun her zaman bir dokunuş uzaklığındadır ve gerçek destek seçeneklerini anında açar.",
+        "actionLabel": "Bana göster"
       }
     },
     "therapist": {
@@ -1324,6 +1329,11 @@
         "title": "Kurulumunuz tamamlandı",
         "body": "Danışanların sizi bulabilmesi için profilinizi tamamlayın. Bu turu istediğiniz zaman profil ayarlarınızdan tekrar oynatabilirsiniz.",
         "cta": "Profilimi aç"
+      },
+      "messages": {
+        "title": "Mesajlar",
+        "body": "Tüm danışan yazışmaları tek bir gelen kutusunda, böylece danışan listenizdeki hiçbir şeyi kaçırmazsınız.",
+        "actionLabel": "Mesajları aç"
       }
     }
   },

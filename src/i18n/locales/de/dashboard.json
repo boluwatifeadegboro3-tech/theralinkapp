@@ -1265,7 +1265,7 @@
       "next": "Weiter",
       "welcome": {
         "title": "Willkommen bei TheraLink",
-        "body": "Ein privater Raum, um zu verfolgen, wie es dir geht, in schwierigen Momenten Unterstützung zu erhalten und dich mit der Zeit zu verbessern — mit oder ohne Therapeuten. Hier ist alles, kurz zusammengefasst.",
+        "body": "Sechs kurze Schritte, damit du weißt, wo alles zu finden ist. Du kannst jederzeit aufhören.",
         "cta": "Tour starten"
       },
       "quickCheckIn": {
@@ -1292,6 +1292,11 @@
         "title": "Du bist bereit",
         "body": "Beginne mit einem Check-in — weniger als eine Minute. Du kannst diese Tour jederzeit über die Einstellungen erneut abspielen.",
         "cta": "Meinen ersten Check-in starten"
+      },
+      "getHelp": {
+        "title": "Brauchst du jetzt sofort Hilfe?",
+        "body": "Dieser Button ist immer nur einen Fingertipp entfernt, egal wo du dich in Theralink befindest, und öffnet sofort echte Unterstützungsangebote.",
+        "actionLabel": "Zeig es mir"
       }
     },
     "therapist": {
@@ -1325,6 +1330,11 @@
         "title": "Du bist eingerichtet",
         "body": "Vervollständige dein Profil, damit Klienten dich finden können. Du kannst diese Tour jederzeit über deine Profileinstellungen erneut abspielen.",
         "cta": "Mein Profil öffnen"
+      },
+      "messages": {
+        "title": "Nachrichten",
+        "body": "Ein einziger Posteingang für jedes Gespräch mit deinen Klienten, damit in deinem gesamten Klientenstamm nichts übersehen wird.",
+        "actionLabel": "Nachrichten öffnen"
       }
     }
   },

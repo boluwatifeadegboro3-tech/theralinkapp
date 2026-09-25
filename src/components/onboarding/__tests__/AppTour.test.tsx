@@ -133,6 +133,8 @@ describe("AppTour", () => {
     fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
     await waitFor(() => expect(screen.getByText("Requests")).toBeInTheDocument());
     fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
+    await waitFor(() => expect(screen.getByText("Messages")).toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
     await waitFor(() => expect(screen.getByText("Sessions")).toBeInTheDocument());
     fireEvent.click(screen.getByRole("button", { name: "Continue the tour" }));
     await waitFor(() => expect(screen.getByText("Your public profile")).toBeInTheDocument());

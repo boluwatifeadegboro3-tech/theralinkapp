@@ -1272,7 +1272,7 @@
       "next": "Dalej",
       "welcome": {
         "title": "Witamy w TheraLink",
-        "body": "Pięć szybkich kroków, byś wiedział/a, gdzie wszystko jest. Możesz zakończyć w dowolnym momencie.",
+        "body": "Sześć szybkich kroków, byś wiedział/a, gdzie wszystko jest. Możesz zakończyć w dowolnym momencie.",
         "cta": "Pokaż mi"
       },
       "quickCheckIn": {
@@ -1299,6 +1299,11 @@
         "title": "To wszystko",
         "body": "Im częściej robisz check-in, tym lepiej TheraLink rozumie, co Ci pomaga.",
         "cta": "Zrób mój pierwszy check-in"
+      },
+      "getHelp": {
+        "title": "Potrzebujesz pomocy teraz?",
+        "body": "Ten przycisk jest zawsze o jedno dotknięcie, gdziekolwiek jesteś w Theralink, i natychmiast otwiera prawdziwe opcje wsparcia.",
+        "actionLabel": "Pokaż mi"
       }
     },
     "therapist": {
@@ -1332,6 +1337,11 @@
         "title": "Wszystko skonfigurowane",
         "body": "Dokończ swój profil i ustaw dostępność, by klienci mogli Cię znaleźć i zarezerwować termin.",
         "cta": "Dokończ mój profil"
+      },
+      "messages": {
+        "title": "Wiadomości",
+        "body": "Jedna skrzynka odbiorcza na każdą rozmowę z klientami, dzięki czemu nic Ci nie umknie w całej Twojej praktyce.",
+        "actionLabel": "Otwórz wiadomości"
       }
     }
   },

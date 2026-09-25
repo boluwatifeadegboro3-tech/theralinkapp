@@ -1403,7 +1403,7 @@
       "next": "Next",
       "welcome": {
         "title": "Welcome to TheraLink",
-        "body": "Five quick steps so you know where everything lives. You can leave at any point.",
+        "body": "Six quick steps so you know where everything lives. You can leave at any point.",
         "cta": "Show me"
       },
       "quickCheckIn": {
@@ -1430,6 +1430,11 @@
         "title": "That's it",
         "body": "The more you check in, the better TheraLink understands what helps you.",
         "cta": "Do my first check-in"
+      },
+      "getHelp": {
+        "title": "Need help right now?",
+        "body": "This button is always one tap away, wherever you are in Theralink, and opens real support options immediately.",
+        "actionLabel": "Show me"
       }
     },
     "therapist": {
@@ -1463,6 +1468,11 @@
         "title": "You're set up",
         "body": "Finish your profile and set your availability so clients can find and book you.",
         "cta": "Finish my profile"
+      },
+      "messages": {
+        "title": "Messages",
+        "body": "One inbox for every client conversation, so nothing gets missed across your caseload.",
+        "actionLabel": "Open messages"
       }
     }
   },

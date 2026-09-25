@@ -1264,7 +1264,7 @@
       "next": "Avanti",
       "welcome": {
         "title": "Benvenuto/a su TheraLink",
-        "body": "Uno spazio privato per monitorare come stai, ricevere supporto nei momenti difficili e migliorare nel tempo — con o senza terapeuta. Ecco tutto, in breve.",
+        "body": "Sei passaggi rapidi per sapere dove si trova tutto. Puoi uscire in qualsiasi momento.",
         "cta": "Inizia il tour"
       },
       "quickCheckIn": {
@@ -1291,6 +1291,11 @@
         "title": "Sei pronto/a",
         "body": "Inizia con un check-in — meno di un minuto. Puoi rivedere questo tour in qualsiasi momento dalle Impostazioni.",
         "cta": "Inizia il mio primo check-in"
+      },
+      "getHelp": {
+        "title": "Hai bisogno di aiuto adesso?",
+        "body": "Questo pulsante è sempre a portata di tocco, ovunque tu sia in Theralink, e apre subito opzioni di supporto reali.",
+        "actionLabel": "Mostramelo"
       }
     },
     "therapist": {
@@ -1324,6 +1329,11 @@
         "title": "Sei pronto/a",
         "body": "Completa il tuo profilo così i clienti possono trovarti. Puoi rivedere questo tour in qualsiasi momento dalle impostazioni del profilo.",
         "cta": "Apri il mio profilo"
+      },
+      "messages": {
+        "title": "Messaggi",
+        "body": "Un'unica casella per ogni conversazione con i tuoi clienti, così non ti perdi nulla in tutto il tuo carico di lavoro.",
+        "actionLabel": "Apri messaggi"
       }
     }
   },
