@@ -18,6 +18,7 @@ export interface FocusRecommendation {
   route: string | null;
   status: "pending" | "completed" | "skipped" | "saved" | "replaced";
   focus_date: string;
+  language?: string | null;
   severity?: number | null;
   plan_title?: string | null;
   plan_summary?: string | null;
@@ -96,8 +97,14 @@ export function useFocusActionPlan() {
     const today = todayISO();
     const dirty = typeof window !== 'undefined' && localStorage.getItem(FOCUS_DIRTY_KEY) === today;
     const hit = planCache.get(planCacheKey(user.id, today));
+    // A cached/persisted plan generated in a different language than the app
+    // is currently showing is stale, even if it's otherwise fresh for today —
+    // treat it the same as no plan so it gets regenerated instead of shown
+    // in the wrong language.
+    const matchesLanguage = (rows: FocusRecommendation[]) =>
+      rows.every((r) => (r.language ?? "en") === i18n.language);
     // Cache hit — render instantly, refresh quietly in the background.
-    if (hit && !dirty) {
+    if (hit && !dirty && matchesLanguage(hit)) {
       setState({ data: hit, loading: false, generating: false });
       const fetchedAt = planFetchedAt.get(planCacheKey(user.id, today)) ?? 0;
       if (Date.now() - fetchedAt < PLAN_FRESH_MS) return;
@@ -115,7 +122,7 @@ export function useFocusActionPlan() {
     // Any persisted plan for today is the plan. Plans are now sized by how
     // many focus areas the user carries, so a count test caused needless
     // regeneration (and the card briefly emptying) on short plans.
-    if (rows.length > 0 && !dirty) {
+    if (rows.length > 0 && !dirty && matchesLanguage(rows)) {
       const sorted = sortRecs(rows);
       planCache.set(planCacheKey(user.id, today), sorted);
       planFetchedAt.set(planCacheKey(user.id, today), Date.now());

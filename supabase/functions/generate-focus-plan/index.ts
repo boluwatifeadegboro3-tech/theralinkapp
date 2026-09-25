@@ -778,10 +778,12 @@ Deno.serve(async (req) => {
       Number.isFinite(rawHour) && rawHour >= 0 && rawHour <= 23 ? Math.floor(rawHour) : null;
 
     const today = new Date().toISOString().slice(0, 10);
+    const requestedLanguage = typeof body?.language === "string" && body.language ? body.language : "en";
 
-    // Return cached plan only when no newer check-in exists. This makes a
-    // newly saved check-in reshape today's plan even if the dashboard event
-    // occurred while the card was unmounted.
+    // Return cached plan only when no newer check-in exists and it was
+    // generated in the language the user is currently viewing the app in —
+    // otherwise a plan generated before a language switch would keep
+    // serving stale-language text indefinitely.
     if (!force && !customText) {
       const { data: existing } = await admin
         .from("focus_recommendations")
@@ -800,7 +802,8 @@ Deno.serve(async (req) => {
         .limit(1)
         .maybeSingle();
       const checkInTime = Date.parse((newestCheckIn as any)?.created_at ?? 0) || 0;
-      if (existing && existing.length >= SLOTS.length && checkInTime <= newestPlanTime) {
+      const languageMatches = (existing ?? []).every((row: any) => (row.language ?? "en") === requestedLanguage);
+      if (existing && existing.length >= SLOTS.length && checkInTime <= newestPlanTime && languageMatches) {
         return new Response(JSON.stringify({ recommendations: existing }), {
           headers: { ...corsHeaders, "Content-Type": "application/json" },
         });
@@ -1192,6 +1195,7 @@ Deno.serve(async (req) => {
         rows.push({
           user_id: user.id,
           focus_date: today,
+          language: requestedLanguage,
           slot,
           action_id: c.action_id,
           title: c.title,
@@ -1226,6 +1230,7 @@ Deno.serve(async (req) => {
         rows.push({
           user_id: user.id,
           focus_date: today,
+          language: requestedLanguage,
           slot,
           action_id: a.id,
           title: a.title,

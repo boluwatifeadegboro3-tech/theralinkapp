@@ -108,7 +108,7 @@ function CarryingStage({
   initialCustom: string[];
   onSaved: () => Promise<void>;
 }) {
-  const { t } = useTranslation('dashboard');
+  const { t, i18n } = useTranslation('dashboard');
   const { user } = useAuth();
   const initiallySelected = useMemo(() => {
     const set = new Set<string>();
@@ -178,6 +178,7 @@ function CarryingStage({
           custom_text: customs[0],
           life_experiences: experienceIds,
           custom_focus_areas: customs,
+          language: i18n.language,
       });
       // Refresh the shared intelligence profile so downstream surfaces see
       // the updated carrying snapshot immediately.

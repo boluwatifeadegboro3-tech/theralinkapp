@@ -20,7 +20,7 @@ import { cn } from '@/lib/utils';
 import { useQueryClient } from '@tanstack/react-query';
 
 export default function FocusAreas() {
-  const { t } = useTranslation('dashboard');
+  const { t, i18n } = useTranslation('dashboard');
   const { user, refreshProfile } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -91,10 +91,11 @@ export default function FocusAreas() {
           local_hour: new Date().getHours(),
           life_experiences: grouped.flatMap((g) => g.items),
           custom_focus_areas: customs,
+          language: i18n.language,
         },
       })
       .catch(() => {});
-  }, [user?.id, toast, refreshProfile, queryClient, t]);
+  }, [user?.id, toast, refreshProfile, queryClient, t, i18n.language]);
 
 
 
