@@ -4,7 +4,11 @@ import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 import {
   LIFE_EXPERIENCE_GROUPS,
+  getGroupTitle,
+  getGroupSubtitle,
+  getItemLabel,
   type LifeExperienceGroup,
+  type LifeExperienceGroupDef,
   type UserLifeExperience,
 } from '@/lib/lifeExperiences';
 
@@ -62,12 +66,18 @@ export function LifeExperienceStep({ value, onChange }: Props) {
   );
 }
 
-function GroupBlock({ group, byGroup, toggle }: any) {
+interface GroupBlockProps {
+  group: LifeExperienceGroupDef;
+  byGroup: Map<LifeExperienceGroup, Set<string>>;
+  toggle: (group: LifeExperienceGroup, itemId: string) => void;
+}
+
+function GroupBlock({ group, byGroup, toggle }: GroupBlockProps) {
   const { t } = useTranslation('common');
   const [open, setOpen] = useState(false);
   const [custom, setCustom] = useState('');
   const items = byGroup.get(group.id);
-  const customItems: string[] = Array.from(items ?? []).filter((id: any) => String(id).startsWith('custom:')) as string[];
+  const customItems: string[] = Array.from(items ?? []).filter((id) => id.startsWith('custom:'));
   const addCustom = () => {
     const v = custom.trim();
     if (!v) return;
@@ -83,14 +93,14 @@ function GroupBlock({ group, byGroup, toggle }: any) {
         aria-expanded={open}
       >
         <span>
-          <span className="block text-sm font-medium text-foreground">{group.title}</span>
-          <span className="block text-[11px] text-muted-foreground">{group.subtitle}</span>
+          <span className="block text-sm font-medium text-foreground">{getGroupTitle(t, group.id)}</span>
+          <span className="block text-[11px] text-muted-foreground">{getGroupSubtitle(t, group.id)}</span>
         </span>
         <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', open && 'rotate-180')} />
       </button>
       {open && <div className="space-y-2 pb-3">
       <div className="flex flex-wrap gap-2">
-        {group.items.map((item: any) => {
+        {group.items.map((item) => {
           const active = byGroup.get(group.id)?.has(item.id) ?? false;
           return (
             <button
@@ -105,7 +115,7 @@ function GroupBlock({ group, byGroup, toggle }: any) {
               )}
             >
               {active && <Check className="h-3 w-3 text-primary" />}
-              {item.label}
+              {getItemLabel(t, group.id, item.id)}
             </button>
           );
         })}
