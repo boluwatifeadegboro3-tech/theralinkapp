@@ -856,7 +856,8 @@
       "seeSupportOptions": "ดูตัวเลือกการสนับสนุน",
       "talkToTheraAboutThis": "พูดคุยกับ Thera เกี่ยวกับเรื่องนี้",
       "viewMyWellbeing": "นี่คือจุดเริ่มต้นของคุณ → ดูสุขภาวะของฉัน",
-      "doneForTodayButton": "เสร็จสิ้นสำหรับวันนี้"
+      "doneForTodayButton": "เสร็จสิ้นสำหรับวันนี้",
+      "exitWithoutActionButton": "ข้ามไปก่อน"
     },
     "noticedLabels": {
       "overall": "โดยรวม",

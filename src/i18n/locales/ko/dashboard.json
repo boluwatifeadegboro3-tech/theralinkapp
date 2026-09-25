@@ -714,7 +714,8 @@
       "talkToTheraAboutThis": "이것에 대해 Thera와 이야기하기",
       "viewMyWellbeing": "이것이 당신의 출발점이에요 → 내 웰빙 보기",
       "doneForTodayButton": "오늘은 여기까지",
-      "durationMin": "{{minutes}}분"
+      "durationMin": "{{minutes}}분",
+      "exitWithoutActionButton": "나중에 하기"
     },
     "noticedLabels": {
       "overall": "전반적으로",

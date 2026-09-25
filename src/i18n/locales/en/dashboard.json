@@ -856,7 +856,8 @@
       "seeSupportOptions": "See support options",
       "talkToTheraAboutThis": "Talk to Thera about this",
       "viewMyWellbeing": "This is your starting point → View my wellbeing",
-      "doneForTodayButton": "Done for today"
+      "doneForTodayButton": "Done for today",
+      "exitWithoutActionButton": "Skip for now"
     },
     "noticedLabels": {
       "overall": "Overall",

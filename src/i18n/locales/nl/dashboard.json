@@ -714,7 +714,8 @@
       "talkToTheraAboutThis": "Praat hierover met Thera",
       "viewMyWellbeing": "Dit is je startpunt → Bekijk mijn welzijn",
       "doneForTodayButton": "Klaar voor vandaag",
-      "durationMin": "{{minutes}} min"
+      "durationMin": "{{minutes}} min",
+      "exitWithoutActionButton": "Voorlopig overslaan"
     },
     "noticedLabels": {
       "overall": "Over het geheel",

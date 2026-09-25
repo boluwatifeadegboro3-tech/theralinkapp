@@ -714,7 +714,8 @@
       "talkToTheraAboutThis": "Parla con Thera di questo",
       "viewMyWellbeing": "Questo è il tuo punto di partenza → Vedi il mio benessere",
       "doneForTodayButton": "Fatto per oggi",
-      "durationMin": "{{minutes}} min"
+      "durationMin": "{{minutes}} min",
+      "exitWithoutActionButton": "Salta per ora"
     },
     "noticedLabels": {
       "overall": "In generale",

@@ -714,7 +714,8 @@
       "talkToTheraAboutThis": "تحدّث مع Thera حول هذا",
       "viewMyWellbeing": "هذه نقطة انطلاقك ← عرض رفاهيتي",
       "doneForTodayButton": "انتهيت لهذا اليوم",
-      "durationMin": "{{minutes}} د"
+      "durationMin": "{{minutes}} د",
+      "exitWithoutActionButton": "تخطي الآن"
     },
     "noticedLabels": {
       "overall": "عام",

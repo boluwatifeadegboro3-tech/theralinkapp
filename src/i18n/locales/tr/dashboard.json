@@ -714,7 +714,8 @@
       "talkToTheraAboutThis": "Bunu Thera ile konuş",
       "viewMyWellbeing": "Bu senin başlangıç noktan → İyi oluşumu görüntüle",
       "doneForTodayButton": "Bugünlük tamamlandı",
-      "durationMin": "{{minutes}} dk"
+      "durationMin": "{{minutes}} dk",
+      "exitWithoutActionButton": "Şimdilik atla"
     },
     "noticedLabels": {
       "overall": "Genel",

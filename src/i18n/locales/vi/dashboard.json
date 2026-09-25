@@ -715,7 +715,8 @@
       "seeSupportOptions": "Xem các lựa chọn hỗ trợ",
       "talkToTheraAboutThis": "Nói chuyện với Thera về điều này",
       "viewMyWellbeing": "Đây là điểm khởi đầu của bạn → Xem sức khỏe tinh thần của tôi",
-      "doneForTodayButton": "Xong cho hôm nay"
+      "doneForTodayButton": "Xong cho hôm nay",
+      "exitWithoutActionButton": "Bỏ qua lúc này"
     },
     "noticedLabels": {
       "overall": "Nhìn chung",

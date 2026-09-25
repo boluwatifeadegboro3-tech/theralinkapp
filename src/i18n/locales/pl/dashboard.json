@@ -715,7 +715,8 @@
       "seeSupportOptions": "Zobacz opcje wsparcia",
       "talkToTheraAboutThis": "Porozmawiaj o tym z Therą",
       "viewMyWellbeing": "To Twój punkt wyjścia → Zobacz mój dobrostan",
-      "doneForTodayButton": "Zrobione na dzisiaj"
+      "doneForTodayButton": "Zrobione na dzisiaj",
+      "exitWithoutActionButton": "Pomiń na razie"
     },
     "noticedLabels": {
       "overall": "Ogólnie",

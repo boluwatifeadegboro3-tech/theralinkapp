@@ -76,10 +76,10 @@ Deno.serve(async (req) => {
         .maybeSingle(),
       admin
         .from("check_ins")
-        .select("mood_int, feeling_tags, reflection_text, created_at")
+        .select("mood_int, feeling_tags, reflection_text, free_text, one_sentence, carrying_tag, created_at")
         .eq("user_id", user.id)
         .order("created_at", { ascending: false })
-        .limit(5),
+        .limit(8),
     ]);
 
     const profile = (profileRes.data ?? {}) as any;
@@ -101,7 +101,32 @@ Deno.serve(async (req) => {
     const moods = recent.map((r) => r.mood_int).filter((m): m is number => typeof m === "number");
     const trend = trendOf(moods);
     const tags = [...new Set(recent.flatMap((r) => (Array.isArray(r.feeling_tags) ? r.feeling_tags : [])))].slice(0, 8);
-    const lastWords = recent.find((r) => typeof r.reflection_text === "string" && r.reflection_text.trim())?.reflection_text ?? null;
+
+    // A theme that keeps coming back across recent check-ins — lets Thera
+    // open with real continuity ("you mentioned X a few times recently")
+    // instead of a generic question, and lowers how often it has to fall
+    // back to "not sure which area this belongs to".
+    const tagCounts = new Map<string, number>();
+    for (const r of recent) {
+      const tag = typeof r.carrying_tag === "string" ? r.carrying_tag.trim() : "";
+      if (tag) tagCounts.set(tag, (tagCounts.get(tag) ?? 0) + 1);
+    }
+    const recurringTag = [...tagCounts.entries()].sort((a, b) => b[1] - a[1])[0];
+
+    // Up to 3 recent snippets in their own words (not just the single
+    // latest one) so Thera has real prior material to reference —
+    // prioritizing ones tied to the recurring theme when there is one.
+    const snippetOf = (r: any): string | null => {
+      const v = r.reflection_text || r.one_sentence || r.free_text;
+      return typeof v === "string" && v.trim() ? v.trim() : null;
+    };
+    const withSnippets = recent
+      .map((r) => ({ snippet: snippetOf(r), tag: typeof r.carrying_tag === "string" ? r.carrying_tag.trim() : "" }))
+      .filter((r) => r.snippet);
+    const prioritized = recurringTag
+      ? [...withSnippets.filter((r) => r.tag === recurringTag[0]), ...withSnippets.filter((r) => r.tag !== recurringTag[0])]
+      : withSnippets;
+    const recentSnippets = prioritized.slice(0, 3).map((r) => r.snippet as string);
 
     const context: string[] = [`Time of day: ${String(band).replace("_", " ")}.`];
     if (profile?.nickname) context.push(`They go by: ${profile.nickname}.`);
@@ -111,7 +136,12 @@ Deno.serve(async (req) => {
     if (profile?.focus_areas_updated_at) context.push(`Their focus areas were last updated at ${profile.focus_areas_updated_at}.`);
     if (trend) context.push(`Mood across recent check-ins: ${trend}.`);
     if (tags.length) context.push(`Feelings they have recorded lately: ${tags.join(", ")}.`);
-    if (lastWords) context.push(`Last thing they wrote: "${String(lastWords).slice(0, 220)}".`);
+    if (recurringTag && recurringTag[1] >= 2) {
+      context.push(`Recurring theme in recent check-ins: ${recurringTag[0].replace(/[_-]+/g, " ")} (mentioned ${recurringTag[1]} of the last ${recent.length} check-ins).`);
+    }
+    if (recentSnippets.length) {
+      context.push(`Things they wrote in recent check-ins, most relevant first:\n${recentSnippets.map((s) => `- "${s.slice(0, 220)}"`).join("\n")}`);
+    }
     context.push(
       turns.length
         ? `Conversation so far:\n${turns.map((t) => `Q: ${t.question}\nA: ${t.answer}`).join("\n")}`
@@ -128,7 +158,8 @@ Asking:
 - Treat what they say today as the strongest signal. Saved focus areas are starting context, not assumptions.
 - Track every distinct concern they mention. Before finishing, make sure each concern has been acknowledged and understood enough to offer one relevant next step. Ask about an uncovered concern before asking for more detail on an already-covered one.
 - 5-18 words, second person, plain warm English, ends with a question mark. No jargon, no emojis, no quotation marks, no lists.
-- If nothing has been said yet, open with a question shaped by what they are working on and the time of day.
+- If nothing has been said yet, open with a question shaped by what they are working on, the time of day, and — when given — the recurring theme or a recent check-in snippet, so it reads as a real continuation ("Since you've been focusing on X, how's that felt lately?") rather than a generic prompt. Never fabricate a detail that was not actually given to you.
+- Write every question like a specific, curious follow-up a person who has actually been listening would ask — never a generic template question that could apply to anyone.
 - Offer up to 4 very short tappable answers (2-5 words each) that a person might realistically give. Never offer them for the very first question.
 
 Finishing:
@@ -142,7 +173,7 @@ Also estimate, from what they said:
 - body_zones: any of head, throat_chest, stomach, shoulders, hands, legs that they mentioned
 - concerns: every distinct issue they selected or wrote about. Each item has a stable lower-case id, a plain label, a short verbatim-or-close evidence phrase, and covered=true only when the conversation understood its emotional impact or immediate need.
 - uncovered_concerns: ids of concerns that still need one follow-up question
-- carrying_tag: which ONE of their saved focus areas today's check-in is mostly about. Use the exact string from the list of what they are working on, or null when none of them fits what they said. Never invent a new one.
+- carrying_tag: which ONE of their saved focus areas today's check-in is mostly about. Use the exact string from the list of what they are working on. When a recurring theme is given and it plausibly connects to what they said today, prefer it over guessing — but still return null rather than force a fit when none of the saved focus areas genuinely matches what they said. Never invent a new one.
 
 Return ONLY JSON:
 {"done":boolean,"question":string|null,"suggestions":string[],"summary":string|null,"mood_int":number|null,"stress_int":number|null,"feeling_tags":string[],"themes":string[],"body_zones":string[],"concerns":[{"id":string,"label":string,"evidence":string,"covered":boolean}],"uncovered_concerns":string[],"carrying_tag":string|null}${buildTonePrompt(profile)}${buildLanguageInstruction(body?.language, "Only \"question\", \"summary\" and \"suggestions\" are shown to the person and must be in that language. Every other field (feeling_tags, themes, body_zones, concerns[].id, carrying_tag) is an internal category value matched elsewhere in the app by its exact English string — always keep those in English, in the vocabulary already specified above, regardless of the response language.")}`;

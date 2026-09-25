@@ -255,7 +255,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
           className="text-[14px] underline-offset-4 hover:underline"
           style={{ color: INK_SOFT, fontFamily: "'Outfit', sans-serif" }}
         >
-          {t('checkInFlow.result.doneForTodayButton')}
+          {showFeedback ? t('checkInFlow.result.doneForTodayButton') : t('checkInFlow.result.exitWithoutActionButton')}
         </button>
       </div>
 

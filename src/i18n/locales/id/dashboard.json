@@ -856,7 +856,8 @@
       "seeSupportOptions": "Lihat opsi dukungan",
       "talkToTheraAboutThis": "Bicarakan ini dengan Thera",
       "viewMyWellbeing": "Ini titik awalmu → Lihat kesejahteraanku",
-      "doneForTodayButton": "Selesai untuk hari ini"
+      "doneForTodayButton": "Selesai untuk hari ini",
+      "exitWithoutActionButton": "Lewati untuk sekarang"
     },
     "noticedLabels": {
       "overall": "Secara keseluruhan",

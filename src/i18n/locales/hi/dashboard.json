@@ -715,7 +715,8 @@
       "talkToTheraAboutThis": "इस बारे में Thera से बात करें",
       "viewMyWellbeing": "यह आपका शुरुआती बिंदु है → मेरा वेलबीइंग देखें",
       "doneForTodayButton": "आज के लिए पूर्ण",
-      "durationMin": "{{minutes}} मिनट"
+      "durationMin": "{{minutes}} मिनट",
+      "exitWithoutActionButton": "अभी के लिए छोड़ें"
     },
     "noticedLabels": {
       "overall": "कुल मिलाकर",

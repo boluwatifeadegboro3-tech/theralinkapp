@@ -715,7 +715,8 @@
       "talkToTheraAboutThis": "和 Thera 聊聊这件事",
       "viewMyWellbeing": "这是你的起点 → 查看我的健康状况",
       "doneForTodayButton": "今天就到这里",
-      "durationMin": "{{minutes}} 分钟"
+      "durationMin": "{{minutes}} 分钟",
+      "exitWithoutActionButton": "暂时跳过"
     },
     "noticedLabels": {
       "overall": "总体",

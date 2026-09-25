@@ -715,7 +715,8 @@
       "seeSupportOptions": "Переглянути варіанти підтримки",
       "talkToTheraAboutThis": "Поговорити з Thera про це",
       "viewMyWellbeing": "Це твоя відправна точка → Переглянути моє благополуччя",
-      "doneForTodayButton": "Готово на сьогодні"
+      "doneForTodayButton": "Готово на сьогодні",
+      "exitWithoutActionButton": "Пропустити поки що"
     },
     "noticedLabels": {
       "overall": "Загалом",

@@ -714,7 +714,8 @@
       "talkToTheraAboutThis": "Поговорить об этом с Thera",
       "viewMyWellbeing": "Это ваша отправная точка → Посмотреть моё благополучие",
       "doneForTodayButton": "Готово на сегодня",
-      "durationMin": "{{minutes}} мин"
+      "durationMin": "{{minutes}} мин",
+      "exitWithoutActionButton": "Пропустить пока"
     },
     "noticedLabels": {
       "overall": "В целом",

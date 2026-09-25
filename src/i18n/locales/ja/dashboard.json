@@ -715,7 +715,8 @@
       "talkToTheraAboutThis": "このことについてTheraと話す",
       "viewMyWellbeing": "これがあなたの出発点です → 自分のウェルビーイングを見る",
       "doneForTodayButton": "今日は終わり",
-      "durationMin": "{{minutes}}分"
+      "durationMin": "{{minutes}}分",
+      "exitWithoutActionButton": "今はスキップ"
     },
     "noticedLabels": {
       "overall": "全体的に",
