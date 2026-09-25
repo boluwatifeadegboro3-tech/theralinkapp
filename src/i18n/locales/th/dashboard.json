@@ -2255,18 +2255,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "งานที่บันทึกไว้ของคุณ | TheraLink",
-      "description": "กลับมาทำสิ่งที่คุณเริ่มไว้ต่อ: เครื่องมือ tracks และร่างบันทึกประจำวัน ทั้งหมดอยู่ในที่เดียว"
+    "categoryPrefix": "เครื่องมือบำบัด",
+    "categories": {
+      "patterns": "รูปแบบ",
+      "behaviourChange": "การเปลี่ยนพฤติกรรม",
+      "emotions": "อารมณ์",
+      "thinking": "ความคิด",
+      "safetyPlanning": "แผนความปลอดภัย",
+      "transitions": "การเปลี่ยนผ่าน",
+      "relationships": "ความสัมพันธ์",
+      "social": "สังคม",
+      "focus": "สมาธิ",
+      "burnout": "ภาวะหมดไฟ"
     },
-    "backToDashboard": "กลับสู่แดชบอร์ด",
-    "heading": "งานที่บันทึกไว้ของคุณ",
-    "subtitle": "สิ่งที่คุณเริ่มไว้และสามารถกลับมาทำต่อได้ รายการที่เสร็จสมบูรณ์แล้วจะออกจากรายการนี้",
-    "loading": "กำลังโหลด…",
-    "emptyState": "ไม่มีสิ่งใดรอคุณอยู่ตอนนี้ สิ่งใดก็ตามที่คุณเริ่มแต่ยังไม่เสร็จจะปรากฏที่นี่",
-    "done": "เสร็จสิ้น",
-    "removeAriaLabel": "ลบ {{label}} ออกจากงานที่บันทึกไว้",
-    "removeTitle": "ลบออกจากงานที่บันทึกไว้"
+    "sections": {
+      "moments": "ช่วงเวลา",
+      "home": "หน้าแรก",
+      "toolkit": "ชุดเครื่องมือของคุณ"
+    },
+    "items": {
+      "momentGround": "แบบฝึกหัดการตั้งหลัก",
+      "momentOverwhelmed": "รีเซ็ตเมื่อรู้สึกท่วมท้น",
+      "momentSpiralling": "รีเซ็ตวงจรความคิด",
+      "momentGrief": "ช่วงเวลาแห่งความโศกเศร้า",
+      "momentFaraway": "ความรู้สึกห่างไกล",
+      "safePlace": "สถานที่ปลอดภัย",
+      "selfSoothing": "ชุดปลอบประโลมตัวเอง",
+      "beliefExamination": "การตรวจสอบความเชื่อ",
+      "focusPath": "จุดโฟกัสของวันนี้",
+      "savedRecommendation": "คำแนะนำที่บันทึกไว้",
+      "exercise": "แบบฝึกหัด"
+    },
+    "preview": {
+      "moodBetter": "รู้สึกดีขึ้นเล็กน้อยหลังจากนั้น",
+      "moodSame": "รู้สึกเหมือนเดิมหลังจากนั้น",
+      "moodWorse": "ยังคงรู้สึกหนักหลังจากนั้น",
+      "chosenFor": "เลือกสำหรับ: {{need}}",
+      "savedToTryLater": "บันทึกไว้เพื่อลองภายหลัง",
+      "completedGrounding": "ทำแบบฝึกหัดการตั้งหลักเสร็จแล้ว",
+      "activityLogged": "บันทึกกิจกรรมแล้ว",
+      "noGoalsYet": "ยังไม่มีเป้าหมาย",
+      "goalCountOne": "{{count}} เป้าหมาย",
+      "goalCountOther": "{{count}} เป้าหมาย",
+      "savedEntry": "รายการที่บันทึกไว้"
+    },
+    "continueModule": "ดำเนินการต่อ: {{module}}",
+    "continueWhereLeftOff": "ดำเนินการต่อจากจุดที่ค้างไว้",
+    "fromSection": "จาก: {{section}}",
+    "fromTracks": "จาก: คอร์ส",
+    "fromJournal": "จาก: บันทึกประจำวัน",
+    "journalDraft": "ฉบับร่างบันทึกประจำวัน",
+    "trackFallback": "คอร์ส"
   },
   "timeline": {
     "kindLabels": {

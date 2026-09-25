@@ -2258,18 +2258,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "あなたの保存済みの取り組み | TheraLink",
-      "description": "始めたことをいつでも再開できます：ツール、トラック、ジャーナルの下書きなど、すべて1か所に。"
+    "categoryPrefix": "セラピーツール",
+    "categories": {
+      "patterns": "パターン",
+      "behaviourChange": "行動の変化",
+      "emotions": "感情",
+      "thinking": "思考",
+      "safetyPlanning": "安全計画",
+      "transitions": "転機",
+      "relationships": "人間関係",
+      "social": "社会性",
+      "focus": "集中",
+      "burnout": "バーンアウト"
     },
-    "backToDashboard": "ダッシュボードに戻る",
-    "heading": "あなたの保存済みの取り組み",
-    "subtitle": "始めて、また戻ってこられるものです。完了した項目はこのリストから外れます。",
-    "loading": "読み込んでいます…",
-    "emptyState": "今、待っているものはありません。始めて完了していないものがあれば、ここに表示されます。",
-    "done": "完了",
-    "removeAriaLabel": "保存済みの取り組みから{{label}}を削除",
-    "removeTitle": "保存済みの取り組みから削除"
+    "sections": {
+      "moments": "モーメント",
+      "home": "ホーム",
+      "toolkit": "あなたのツールキット"
+    },
+    "items": {
+      "momentGround": "グラウンディング・エクササイズ",
+      "momentOverwhelmed": "圧倒された時のリセット",
+      "momentSpiralling": "思考の渦のリセット",
+      "momentGrief": "悲嘆の時間",
+      "momentFaraway": "疎外感",
+      "safePlace": "安全な場所",
+      "selfSoothing": "セルフケアキット",
+      "beliefExamination": "信念の検討",
+      "focusPath": "今日のフォーカス",
+      "savedRecommendation": "保存したおすすめ",
+      "exercise": "エクササイズ"
+    },
+    "preview": {
+      "moodBetter": "その後少し良く感じた",
+      "moodSame": "その後もほぼ同じに感じた",
+      "moodWorse": "その後もまだ重く感じた",
+      "chosenFor": "{{need}}のために選択",
+      "savedToTryLater": "後で試すために保存済み",
+      "completedGrounding": "グラウンディングを完了しました",
+      "activityLogged": "アクティビティを記録しました",
+      "noGoalsYet": "まだ目標がありません",
+      "goalCountOne": "{{count}}件の目標",
+      "goalCountOther": "{{count}}件の目標",
+      "savedEntry": "保存された記録"
+    },
+    "continueModule": "続ける：{{module}}",
+    "continueWhereLeftOff": "前回の続きから",
+    "fromSection": "{{section}}より",
+    "fromTracks": "トラックより",
+    "fromJournal": "ジャーナルより",
+    "journalDraft": "ジャーナルの下書き",
+    "trackFallback": "トラック"
   },
   "timeline": {
     "kindLabels": {

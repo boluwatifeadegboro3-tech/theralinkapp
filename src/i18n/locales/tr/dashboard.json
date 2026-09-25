@@ -2257,18 +2257,57 @@
     "heading": "Destek"
   },
   "savedWork": {
-    "meta": {
-      "title": "Kaydettiğin işler | TheraLink",
-      "description": "Başladığın her şeyi kaldığın yerden devam ettir: araçlar, parkurlar ve günlük taslakları, hepsi tek bir yerde."
+    "categoryPrefix": "Terapötik araçlar",
+    "categories": {
+      "patterns": "Örüntüler",
+      "behaviourChange": "Davranış değişikliği",
+      "emotions": "Duygular",
+      "thinking": "Düşünme",
+      "safetyPlanning": "Güvenlik planı",
+      "transitions": "Geçişler",
+      "relationships": "İlişkiler",
+      "social": "Sosyal",
+      "focus": "Odak",
+      "burnout": "Tükenmişlik"
     },
-    "backToDashboard": "Kontrol paneline dön",
-    "heading": "Kaydettiğin işler",
-    "subtitle": "Başladığın ve geri dönebileceğin şeyler. Tamamlanan öğeler bu listeden çıkar.",
-    "loading": "Yükleniyor…",
-    "emptyState": "Şu anda seni bekleyen bir şey yok. Başlayıp bitirmediğin her şey burada görünecek.",
-    "removeAriaLabel": "{{label}} öğesini kaydedilen işlerden kaldır",
-    "removeTitle": "Kaydedilen işlerden kaldır",
-    "done": "Bitti"
+    "sections": {
+      "moments": "Anlar",
+      "home": "Ana sayfa",
+      "toolkit": "Araç setin"
+    },
+    "items": {
+      "momentGround": "Topraklama egzersizi",
+      "momentOverwhelmed": "Bunalma sıfırlaması",
+      "momentSpiralling": "Sarmal sıfırlaması",
+      "momentGrief": "Yas anı",
+      "momentFaraway": "Uzaklaşmış hissetme",
+      "safePlace": "Güvenli yer",
+      "selfSoothing": "Kendini yatıştırma kiti",
+      "beliefExamination": "İnanç incelemesi",
+      "focusPath": "Bugünün odağı",
+      "savedRecommendation": "Kaydedilmiş öneri",
+      "exercise": "Egzersiz"
+    },
+    "preview": {
+      "moodBetter": "Sonrasında biraz daha iyi hissetti",
+      "moodSame": "Sonrasında hemen hemen aynı hissetti",
+      "moodWorse": "Sonrasında hâlâ ağır hissetti",
+      "chosenFor": "Şunun için seçildi: {{need}}",
+      "savedToTryLater": "Sonra denemek üzere kaydedildi",
+      "completedGrounding": "Topraklama dizisi tamamlandı",
+      "activityLogged": "Aktivite kaydedildi",
+      "noGoalsYet": "Henüz hedef yok",
+      "goalCountOne": "{{count}} hedef",
+      "goalCountOther": "{{count}} hedef",
+      "savedEntry": "Kaydedilmiş giriş"
+    },
+    "continueModule": "Devam et: {{module}}",
+    "continueWhereLeftOff": "Kaldığın yerden devam et",
+    "fromSection": "Kaynak: {{section}}",
+    "fromTracks": "Kaynak: Programlar",
+    "fromJournal": "Kaynak: Günlük",
+    "journalDraft": "Günlük taslağı",
+    "trackFallback": "Program"
   },
   "timeline": {
     "kindLabels": {

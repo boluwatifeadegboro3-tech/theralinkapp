@@ -2257,18 +2257,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "Tu trabajo guardado | TheraLink",
-      "description": "Retoma cualquier cosa que empezaste: herramientas, guías y borradores de diario, todo en un solo lugar."
+    "categoryPrefix": "Herramientas terapéuticas",
+    "categories": {
+      "patterns": "Patrones",
+      "behaviourChange": "Cambio de conducta",
+      "emotions": "Emociones",
+      "thinking": "Pensamiento",
+      "safetyPlanning": "Plan de seguridad",
+      "transitions": "Transiciones",
+      "relationships": "Relaciones",
+      "social": "Social",
+      "focus": "Enfoque",
+      "burnout": "Agotamiento"
     },
-    "backToDashboard": "Volver al panel",
-    "heading": "Tu trabajo guardado",
-    "subtitle": "Cosas que empezaste y a las que puedes volver. Los elementos terminados salen de esta lista.",
-    "loading": "Cargando…",
-    "emptyState": "Nada esperándote ahora mismo. Todo lo que empieces y no termines aparecerá aquí.",
-    "done": "Hecho",
-    "removeAriaLabel": "Quitar {{label}} del trabajo guardado",
-    "removeTitle": "Quitar del trabajo guardado"
+    "sections": {
+      "moments": "Momentos",
+      "home": "Inicio",
+      "toolkit": "Tu caja de herramientas"
+    },
+    "items": {
+      "momentGround": "Ejercicio de conexión a tierra",
+      "momentOverwhelmed": "Reinicio por agobio",
+      "momentSpiralling": "Reinicio de espiral",
+      "momentGrief": "Momento de duelo",
+      "momentFaraway": "Sensación de lejanía",
+      "safePlace": "Lugar seguro",
+      "selfSoothing": "Kit de autocalma",
+      "beliefExamination": "Examen de creencias",
+      "focusPath": "El foco de hoy",
+      "savedRecommendation": "Recomendación guardada",
+      "exercise": "Ejercicio"
+    },
+    "preview": {
+      "moodBetter": "Se sintió un poco mejor después",
+      "moodSame": "Se sintió más o menos igual después",
+      "moodWorse": "Todavía se sintió pesado después",
+      "chosenFor": "Elegido para: {{need}}",
+      "savedToTryLater": "Guardado para probar más tarde",
+      "completedGrounding": "Secuencia de conexión a tierra completada",
+      "activityLogged": "Actividad registrada",
+      "noGoalsYet": "Aún no hay metas",
+      "goalCountOne": "{{count}} meta",
+      "goalCountOther": "{{count}} metas",
+      "savedEntry": "Entrada guardada"
+    },
+    "continueModule": "Continuar: {{module}}",
+    "continueWhereLeftOff": "Continuar donde lo dejaste",
+    "fromSection": "Desde: {{section}}",
+    "fromTracks": "Desde: Rutas",
+    "fromJournal": "Desde: Diario",
+    "journalDraft": "Borrador del diario",
+    "trackFallback": "Ruta"
   },
   "timeline": {
     "kindLabels": {

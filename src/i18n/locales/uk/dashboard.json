@@ -2267,18 +2267,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "Ваша збережена робота | TheraLink",
-      "description": "Продовжуйте з того, що ви почали: інструменти, маршрути та чернетки щоденника, все в одному місці."
+    "categoryPrefix": "Терапевтичні інструменти",
+    "categories": {
+      "patterns": "Патерни",
+      "behaviourChange": "Зміна поведінки",
+      "emotions": "Емоції",
+      "thinking": "Мислення",
+      "safetyPlanning": "План безпеки",
+      "transitions": "Перехідні періоди",
+      "relationships": "Стосунки",
+      "social": "Соціальне",
+      "focus": "Фокус",
+      "burnout": "Вигорання"
     },
-    "backToDashboard": "Назад до панелі керування",
-    "heading": "Ваша збережена робота",
-    "subtitle": "Речі, які ви почали і можете повернутися до них. Завершені елементи покидають цей список.",
-    "loading": "Завантаження…",
-    "emptyState": "Наразі нічого не очікує на вас. Все, що ви почнете й не завершите, з'явиться тут.",
-    "done": "Готово",
-    "removeAriaLabel": "Видалити {{label}} зі збереженої роботи",
-    "removeTitle": "Видалити зі збереженої роботи"
+    "sections": {
+      "moments": "Моменти",
+      "home": "Головна",
+      "toolkit": "Твій набір інструментів"
+    },
+    "items": {
+      "momentGround": "Вправа на заземлення",
+      "momentOverwhelmed": "Скидання при перевантаженні",
+      "momentSpiralling": "Скидання спіралі думок",
+      "momentGrief": "Момент горя",
+      "momentFaraway": "Відчуття віддаленості",
+      "safePlace": "Безпечне місце",
+      "selfSoothing": "Набір для самозаспокоєння",
+      "beliefExamination": "Перевірка переконань",
+      "focusPath": "Фокус сьогодні",
+      "savedRecommendation": "Збережена рекомендація",
+      "exercise": "Вправа"
+    },
+    "preview": {
+      "moodBetter": "Після цього стало трохи краще",
+      "moodSame": "Після цього відчувалося приблизно так само",
+      "moodWorse": "Після цього все ще відчувалося важко",
+      "chosenFor": "Обрано для: {{need}}",
+      "savedToTryLater": "Збережено, щоб спробувати пізніше",
+      "completedGrounding": "Послідовність заземлення завершено",
+      "activityLogged": "Активність записано",
+      "noGoalsYet": "Поки що немає цілей",
+      "goalCountOne": "{{count}} ціль",
+      "goalCountOther": "{{count}} цілей",
+      "savedEntry": "Збережений запис"
+    },
+    "continueModule": "Продовжити: {{module}}",
+    "continueWhereLeftOff": "Продовжити з того місця, де зупинилися",
+    "fromSection": "З: {{section}}",
+    "fromTracks": "З: Треків",
+    "fromJournal": "З: Щоденника",
+    "journalDraft": "Чернетка щоденника",
+    "trackFallback": "Трек"
   },
   "timeline": {
     "kindLabels": {

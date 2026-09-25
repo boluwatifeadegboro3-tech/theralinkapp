@@ -2267,18 +2267,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "Twoje zapisane prace | TheraLink",
-      "description": "Wróć do wszystkiego, co zacząłeś/aś: narzędzia, ścieżki i szkice dziennika, wszystko w jednym miejscu."
+    "categoryPrefix": "Narzędzia terapeutyczne",
+    "categories": {
+      "patterns": "Wzorce",
+      "behaviourChange": "Zmiana zachowania",
+      "emotions": "Emocje",
+      "thinking": "Myślenie",
+      "safetyPlanning": "Plan bezpieczeństwa",
+      "transitions": "Przejścia",
+      "relationships": "Relacje",
+      "social": "Społeczne",
+      "focus": "Skupienie",
+      "burnout": "Wypalenie"
     },
-    "backToDashboard": "Powrót do panelu",
-    "heading": "Twoje zapisane prace",
-    "subtitle": "Rzeczy, które zacząłeś/aś i do których możesz wrócić. Ukończone elementy znikają z tej listy.",
-    "loading": "Wczytywanie…",
-    "emptyState": "Nic teraz na Ciebie nie czeka. Wszystko, co zaczniesz i nie skończysz, pojawi się tutaj.",
-    "done": "Gotowe",
-    "removeAriaLabel": "Usuń {{label}} z zapisanych prac",
-    "removeTitle": "Usuń z zapisanych prac"
+    "sections": {
+      "moments": "Chwile",
+      "home": "Strona główna",
+      "toolkit": "Twój zestaw narzędzi"
+    },
+    "items": {
+      "momentGround": "Ćwiczenie uziemiające",
+      "momentOverwhelmed": "Reset przy przytłoczeniu",
+      "momentSpiralling": "Reset spirali myśli",
+      "momentGrief": "Chwila żałoby",
+      "momentFaraway": "Poczucie oddalenia",
+      "safePlace": "Bezpieczne miejsce",
+      "selfSoothing": "Zestaw samo-uspokojenia",
+      "beliefExamination": "Badanie przekonań",
+      "focusPath": "Dzisiejszy priorytet",
+      "savedRecommendation": "Zapisana rekomendacja",
+      "exercise": "Ćwiczenie"
+    },
+    "preview": {
+      "moodBetter": "Czuł(a) się nieco lepiej później",
+      "moodSame": "Czuł(a) się mniej więcej tak samo później",
+      "moodWorse": "Nadal czuł(a) się ciężko później",
+      "chosenFor": "Wybrane dla: {{need}}",
+      "savedToTryLater": "Zapisane, by wypróbować później",
+      "completedGrounding": "Ukończono sekwencję uziemiającą",
+      "activityLogged": "Aktywność zapisana",
+      "noGoalsYet": "Brak celów na razie",
+      "goalCountOne": "{{count}} cel",
+      "goalCountOther": "{{count}} celów",
+      "savedEntry": "Zapisany wpis"
+    },
+    "continueModule": "Kontynuuj: {{module}}",
+    "continueWhereLeftOff": "Kontynuuj od miejsca, w którym skończyłeś/aś",
+    "fromSection": "Z: {{section}}",
+    "fromTracks": "Z: Ścieżek",
+    "fromJournal": "Z: Dziennika",
+    "journalDraft": "Wersja robocza dziennika",
+    "trackFallback": "Ścieżka"
   },
   "timeline": {
     "kindLabels": {

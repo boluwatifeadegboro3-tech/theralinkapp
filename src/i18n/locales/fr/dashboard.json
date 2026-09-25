@@ -2257,18 +2257,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "Votre travail enregistré | TheraLink",
-      "description": "Reprenez tout ce que vous avez commencé : outils, parcours et brouillons de journal, tout au même endroit."
+    "categoryPrefix": "Outils thérapeutiques",
+    "categories": {
+      "patterns": "Schémas",
+      "behaviourChange": "Changement de comportement",
+      "emotions": "Émotions",
+      "thinking": "Pensées",
+      "safetyPlanning": "Plan de sécurité",
+      "transitions": "Transitions",
+      "relationships": "Relations",
+      "social": "Social",
+      "focus": "Concentration",
+      "burnout": "Épuisement"
     },
-    "backToDashboard": "Retour au tableau de bord",
-    "heading": "Votre travail enregistré",
-    "subtitle": "Des choses que vous avez commencées et auxquelles vous pouvez revenir. Les éléments terminés quittent cette liste.",
-    "loading": "Chargement…",
-    "emptyState": "Rien qui vous attend en ce moment. Tout ce que vous commencez sans le terminer apparaîtra ici.",
-    "done": "Terminé",
-    "removeAriaLabel": "Retirer {{label}} du travail enregistré",
-    "removeTitle": "Retirer du travail enregistré"
+    "sections": {
+      "moments": "Moments",
+      "home": "Accueil",
+      "toolkit": "Votre boîte à outils"
+    },
+    "items": {
+      "momentGround": "Exercice d'ancrage",
+      "momentOverwhelmed": "Réinitialisation face à la surcharge",
+      "momentSpiralling": "Réinitialisation de la spirale",
+      "momentGrief": "Moment de deuil",
+      "momentFaraway": "Sensation d'éloignement",
+      "safePlace": "Lieu sûr",
+      "selfSoothing": "Kit d'apaisement",
+      "beliefExamination": "Examen des croyances",
+      "focusPath": "Le focus du jour",
+      "savedRecommendation": "Recommandation enregistrée",
+      "exercise": "Exercice"
+    },
+    "preview": {
+      "moodBetter": "Vous vous êtes senti(e) un peu mieux après",
+      "moodSame": "Vous vous êtes senti(e) à peu près pareil après",
+      "moodWorse": "Vous vous êtes encore senti(e) lourd(e) après",
+      "chosenFor": "Choisi pour : {{need}}",
+      "savedToTryLater": "Enregistré pour essayer plus tard",
+      "completedGrounding": "Séquence d'ancrage terminée",
+      "activityLogged": "Activité enregistrée",
+      "noGoalsYet": "Pas encore d'objectifs",
+      "goalCountOne": "{{count}} objectif",
+      "goalCountOther": "{{count}} objectifs",
+      "savedEntry": "Entrée enregistrée"
+    },
+    "continueModule": "Continuer : {{module}}",
+    "continueWhereLeftOff": "Continuer là où vous vous étiez arrêté(e)",
+    "fromSection": "Depuis : {{section}}",
+    "fromTracks": "Depuis : Parcours",
+    "fromJournal": "Depuis : Journal",
+    "journalDraft": "Brouillon du journal",
+    "trackFallback": "Parcours"
   },
   "timeline": {
     "kindLabels": {

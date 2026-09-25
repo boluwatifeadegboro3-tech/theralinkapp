@@ -2258,18 +2258,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "Ihre gespeicherte Arbeit | TheraLink",
-      "description": "Machen Sie dort weiter, wo Sie aufgehört haben: Werkzeuge, Kurse und Tagebuchentwürfe, alles an einem Ort."
+    "categoryPrefix": "Therapeutische Werkzeuge",
+    "categories": {
+      "patterns": "Muster",
+      "behaviourChange": "Verhaltensänderung",
+      "emotions": "Emotionen",
+      "thinking": "Denken",
+      "safetyPlanning": "Sicherheitsplanung",
+      "transitions": "Übergänge",
+      "relationships": "Beziehungen",
+      "social": "Sozial",
+      "focus": "Fokus",
+      "burnout": "Burnout"
     },
-    "backToDashboard": "Zurück zum Dashboard",
-    "heading": "Ihre gespeicherte Arbeit",
-    "subtitle": "Dinge, die Sie begonnen haben und zu denen Sie zurückkehren können. Abgeschlossene Einträge verlassen diese Liste.",
-    "loading": "Wird geladen…",
-    "emptyState": "Gerade wartet nichts auf Sie. Alles, was Sie beginnen und nicht abschließen, erscheint hier.",
-    "done": "Fertig",
-    "removeAriaLabel": "{{label}} aus gespeicherter Arbeit entfernen",
-    "removeTitle": "Aus gespeicherter Arbeit entfernen"
+    "sections": {
+      "moments": "Momente",
+      "home": "Start",
+      "toolkit": "Dein Werkzeugkasten"
+    },
+    "items": {
+      "momentGround": "Erdungsübung",
+      "momentOverwhelmed": "Neustart bei Überforderung",
+      "momentSpiralling": "Neustart bei Gedankenspiralen",
+      "momentGrief": "Trauermoment",
+      "momentFaraway": "Gefühl der Ferne",
+      "safePlace": "Sicherer Ort",
+      "selfSoothing": "Selbstberuhigungs-Kit",
+      "beliefExamination": "Überzeugungsprüfung",
+      "focusPath": "Der heutige Fokus",
+      "savedRecommendation": "Gespeicherte Empfehlung",
+      "exercise": "Übung"
+    },
+    "preview": {
+      "moodBetter": "Fühlte sich danach etwas besser",
+      "moodSame": "Fühlte sich danach etwa gleich",
+      "moodWorse": "Fühlte sich danach immer noch schwer",
+      "chosenFor": "Gewählt für: {{need}}",
+      "savedToTryLater": "Zum späteren Ausprobieren gespeichert",
+      "completedGrounding": "Erdungsübung abgeschlossen",
+      "activityLogged": "Aktivität protokolliert",
+      "noGoalsYet": "Noch keine Ziele",
+      "goalCountOne": "{{count}} Ziel",
+      "goalCountOther": "{{count}} Ziele",
+      "savedEntry": "Gespeicherter Eintrag"
+    },
+    "continueModule": "Weiter: {{module}}",
+    "continueWhereLeftOff": "Dort weitermachen, wo du aufgehört hast",
+    "fromSection": "Von: {{section}}",
+    "fromTracks": "Von: Programme",
+    "fromJournal": "Von: Journal",
+    "journalDraft": "Journal-Entwurf",
+    "trackFallback": "Programm"
   },
   "timeline": {
     "kindLabels": {

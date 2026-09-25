@@ -1,7 +1,20 @@
 /**
  * Maps `user_tool_entries.tool_type` slugs to a human label and the exact
  * place in the app where that piece of work can be picked back up.
+ *
+ * Labels are resolved through i18n: most tool types reuse the tool's own
+ * translated title from the `tools` namespace, and everything else (moment
+ * names, section breadcrumbs, preview sentences) lives under
+ * `dashboard.savedWork` in src/i18n/locales/<lang>/dashboard.json.
  */
+
+import type { TFunction } from 'i18next';
+
+export type ToolCategory =
+  | 'moments' | 'home' | 'toolkit'
+  | 'patterns' | 'behaviourChange' | 'emotions' | 'thinking'
+  | 'safetyPlanning' | 'transitions' | 'relationships' | 'social'
+  | 'focus' | 'burnout';
 
 export interface ToolRouteInfo {
   label: string;
@@ -12,81 +25,106 @@ export interface ToolRouteInfo {
   isTool: boolean;
 }
 
-const MAP: Record<string, ToolRouteInfo> = {
-  moment_ground: { label: 'Grounding exercise', route: '/moments/ground', section: 'Moments', isTool: true },
-  moment_ground_complete: { label: 'Grounding exercise', route: '/moments/ground', section: 'Moments', isTool: true },
-  moment_overwhelmed: { label: 'Overwhelm reset', route: '/moments/overwhelmed', section: 'Moments', isTool: true },
-  moment_spiralling: { label: 'Spiral reset', route: '/moments/spiralling', section: 'Moments', isTool: true },
-  moment_grief: { label: 'Grief moment', route: '/moments/grief', section: 'Moments', isTool: true },
-  moment_far_away: { label: 'Feeling far away', route: '/moments/faraway', section: 'Moments', isTool: true },
-  behavioral_activation: { label: 'Behaviour log', route: '/tools?tool=behaviour-log', section: 'Therapeutic tools › Patterns', isTool: true },
-  micro_goals: { label: 'Micro-task goals', route: '/tools?tool=micro-goals', section: 'Therapeutic tools › Behaviour change', isTool: true },
-  urge_surfing: { label: 'Urge surfing', route: '/tools?tool=urge-surfing', section: 'Therapeutic tools › Emotions', isTool: true },
-  thought_challenge: { label: 'Thought challenge', route: '/tools?tool=thought-challenge', section: 'Therapeutic tools › Thinking', isTool: true },
-  worry_tree: { label: 'Worry tree', route: '/tools?tool=worry-tree', section: 'Therapeutic tools › Thinking', isTool: true },
-  exposure_ladder: { label: 'Exposure ladder', route: '/tools?tool=exposure-ladder', section: 'Therapeutic tools › Thinking', isTool: true },
-  rumination_timer: { label: 'Rumination timer', route: '/tools?tool=rumination-timer', section: 'Therapeutic tools › Patterns', isTool: true },
-  trigger_tracker: { label: 'Trigger tracker', route: '/tools?tool=trigger-tracker', section: 'Therapeutic tools › Patterns', isTool: true },
-  energy_audit: { label: 'Energy audit', route: '/tools?tool=energy-audit', section: 'Therapeutic tools › Patterns', isTool: true },
-  boundary_builder: { label: 'Boundary builder', route: '/tools?tool=boundary-builder', section: 'Therapeutic tools › Patterns', isTool: true },
-  habit_tracker: { label: 'Habit tracker', route: '/tools?tool=habit-tracker', section: 'Therapeutic tools › Behaviour change', isTool: true },
-  crisis_plan: { label: 'Crisis coping plan', route: '/tools?tool=crisis-plan', section: 'Therapeutic tools › Safety planning', isTool: true },
-  relapse_prevention: { label: 'Relapse prevention plan', route: '/tools?tool=relapse-prevention', section: 'Therapeutic tools › Safety planning', isTool: true },
-  session_prep: { label: 'Session prep', route: '/tools?tool=session-prep', section: 'Therapeutic tools › Safety planning', isTool: true },
-  weekly_reflection: { label: 'Weekly reflection', route: '/tools?tool=weekly-reflection', section: 'Therapeutic tools › Safety planning', isTool: true },
-  saved_recommendation: { label: 'Saved recommendation', route: '/tools', section: 'Your toolkit', isTool: true },
-  worry_time: { label: 'Worry time', route: '/tools?tool=worry-time', section: 'Therapeutic tools › Thinking', isTool: true },
-  change_readiness: { label: 'Change readiness', route: '/tools?tool=change-readiness', section: 'Therapeutic tools › Transitions', isTool: true },
-  communication_templates: { label: 'Saying the hard thing', route: '/tools?tool=communication-templates', section: 'Therapeutic tools › Relationships', isTool: true },
-  social_confidence: { label: 'Social confidence', route: '/tools?tool=social-confidence', section: 'Therapeutic tools › Social', isTool: true },
-  focus_block: { label: 'Focus block', route: '/tools?tool=focus-block', section: 'Therapeutic tools › Focus', isTool: true },
-  burnout_check: { label: 'Burnout check', route: '/tools?tool=burnout-check', section: 'Therapeutic tools › Burnout', isTool: true },
-  safe_place: { label: 'Safe place', route: '/tools?tool=safe-place', section: 'Therapeutic tools › Emotions', isTool: true },
-  self_soothing: { label: 'Self-soothing kit', route: '/tools?tool=self-soothing', section: 'Therapeutic tools › Emotions', isTool: true },
-  tipp: { label: 'TIPP skill', route: '/tools?tool=tipp', section: 'Therapeutic tools › Emotions', isTool: true },
-  boundary_examination: { label: 'Belief examination', route: '/tools?tool=belief-examination', section: 'Therapeutic tools › Thinking', isTool: true },
+interface ToolRouteEntry {
+  /** Key into dashboard:savedWork.items, when there's no matching tools.json entry. */
+  itemKey?: string;
+  /** Key into the tools.json namespace (its `.title` is used as the label). */
+  toolsKey?: string;
+  route: string;
+  category: ToolCategory;
+  isTool: boolean;
+}
+
+const MAP: Record<string, ToolRouteEntry> = {
+  moment_ground: { itemKey: 'momentGround', route: '/moments/ground', category: 'moments', isTool: true },
+  moment_ground_complete: { itemKey: 'momentGround', route: '/moments/ground', category: 'moments', isTool: true },
+  moment_overwhelmed: { itemKey: 'momentOverwhelmed', route: '/moments/overwhelmed', category: 'moments', isTool: true },
+  moment_spiralling: { itemKey: 'momentSpiralling', route: '/moments/spiralling', category: 'moments', isTool: true },
+  moment_grief: { itemKey: 'momentGrief', route: '/moments/grief', category: 'moments', isTool: true },
+  moment_far_away: { itemKey: 'momentFaraway', route: '/moments/faraway', category: 'moments', isTool: true },
+  behavioral_activation: { toolsKey: 'behavioralActivation', route: '/tools?tool=behaviour-log', category: 'patterns', isTool: true },
+  micro_goals: { toolsKey: 'microTaskGoals', route: '/tools?tool=micro-goals', category: 'behaviourChange', isTool: true },
+  urge_surfing: { toolsKey: 'urgeSurfingTimer', route: '/tools?tool=urge-surfing', category: 'emotions', isTool: true },
+  thought_challenge: { toolsKey: 'thoughtChallenger', route: '/tools?tool=thought-challenge', category: 'thinking', isTool: true },
+  worry_tree: { toolsKey: 'worryTree', route: '/tools?tool=worry-tree', category: 'thinking', isTool: true },
+  exposure_ladder: { toolsKey: 'exposureLadder', route: '/tools?tool=exposure-ladder', category: 'thinking', isTool: true },
+  rumination_timer: { toolsKey: 'ruminationTimer', route: '/tools?tool=rumination-timer', category: 'patterns', isTool: true },
+  trigger_tracker: { toolsKey: 'triggerTracker', route: '/tools?tool=trigger-tracker', category: 'patterns', isTool: true },
+  energy_audit: { toolsKey: 'energyAudit', route: '/tools?tool=energy-audit', category: 'patterns', isTool: true },
+  boundary_builder: { toolsKey: 'boundaryBuilder', route: '/tools?tool=boundary-builder', category: 'patterns', isTool: true },
+  habit_tracker: { toolsKey: 'habitTracker', route: '/tools?tool=habit-tracker', category: 'behaviourChange', isTool: true },
+  crisis_plan: { toolsKey: 'crisisCopingPlan', route: '/tools?tool=crisis-plan', category: 'safetyPlanning', isTool: true },
+  relapse_prevention: { toolsKey: 'relapsePreventionPlan', route: '/tools?tool=relapse-prevention', category: 'safetyPlanning', isTool: true },
+  session_prep: { toolsKey: 'sessionPrep', route: '/tools?tool=session-prep', category: 'safetyPlanning', isTool: true },
+  weekly_reflection: { toolsKey: 'weeklyReflection', route: '/tools?tool=weekly-reflection', category: 'safetyPlanning', isTool: true },
+  saved_recommendation: { itemKey: 'savedRecommendation', route: '/tools', category: 'toolkit', isTool: true },
+  worry_time: { toolsKey: 'worryTimeScheduler', route: '/tools?tool=worry-time', category: 'thinking', isTool: true },
+  change_readiness: { toolsKey: 'changeReadiness', route: '/tools?tool=change-readiness', category: 'transitions', isTool: true },
+  communication_templates: { toolsKey: 'communicationTemplates', route: '/tools?tool=communication-templates', category: 'relationships', isTool: true },
+  social_confidence: { toolsKey: 'socialConfidence', route: '/tools?tool=social-confidence', category: 'social', isTool: true },
+  focus_block: { toolsKey: 'focusBlock', route: '/tools?tool=focus-block', category: 'focus', isTool: true },
+  burnout_check: { toolsKey: 'burnoutDiagnostic', route: '/tools?tool=burnout-check', category: 'burnout', isTool: true },
+  safe_place: { itemKey: 'safePlace', route: '/tools?tool=safe-place', category: 'emotions', isTool: true },
+  self_soothing: { itemKey: 'selfSoothing', route: '/tools?tool=self-soothing', category: 'emotions', isTool: true },
+  tipp: { toolsKey: 'tippSkillTool', route: '/tools?tool=tipp', category: 'emotions', isTool: true },
+  boundary_examination: { itemKey: 'beliefExamination', route: '/tools?tool=belief-examination', category: 'thinking', isTool: true },
   // Not therapeutic tool work.
-  focus_path: { label: "Today's focus", route: '/', section: 'Home', isTool: false },
+  focus_path: { itemKey: 'focusPath', route: '/', category: 'home', isTool: false },
 };
 
 function titleise(slug: string) {
   return slug.replace(/[_-]+/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 }
 
-export function toolRouteInfo(toolType: string | null | undefined): ToolRouteInfo {
-  const key = (toolType || '').toLowerCase();
-  return MAP[key] ?? { label: titleise(key || 'Exercise'), route: '/tools', section: 'Therapeutic tools', isTool: true };
+function sectionLabel(t: TFunction, category: ToolCategory): string {
+  if (category === 'moments') return t('dashboard:savedWork.sections.moments');
+  if (category === 'home') return t('dashboard:savedWork.sections.home');
+  if (category === 'toolkit') return t('dashboard:savedWork.sections.toolkit');
+  return `${t('dashboard:savedWork.categoryPrefix')} › ${t(`dashboard:savedWork.categories.${category}`)}`;
 }
 
-const MOOD_LABELS: Record<string, string> = {
-  better: 'Felt a bit better afterwards',
-  same: 'Felt about the same afterwards',
-  worse: 'Still felt heavy afterwards',
-};
+export function toolRouteInfo(t: TFunction, toolType: string | null | undefined): ToolRouteInfo {
+  const key = (toolType || '').toLowerCase();
+  const entry = MAP[key];
+  if (!entry) {
+    return {
+      label: key ? titleise(key) : t('dashboard:savedWork.items.exercise'),
+      route: '/tools',
+      section: sectionLabel(t, 'patterns'),
+      isTool: true,
+    };
+  }
+  const label = entry.toolsKey ? t(`tools:${entry.toolsKey}.title`) : t(`dashboard:savedWork.items.${entry.itemKey}`);
+  return { label, route: entry.route, section: sectionLabel(t, entry.category), isTool: entry.isTool };
+}
 
 /** A short, human sentence about a saved entry. Never shows ids or raw keys. */
-export function toolEntryPreview(toolType: string | null | undefined, data: any): string {
+export function toolEntryPreview(t: TFunction, toolType: string | null | undefined, data: any): string {
   const d = (data ?? {}) as Record<string, any>;
   const type = (toolType || '').toLowerCase();
 
-  if (typeof d.mood_after === 'string' && MOOD_LABELS[d.mood_after]) return MOOD_LABELS[d.mood_after];
+  if (d.mood_after === 'better') return t('dashboard:savedWork.preview.moodBetter');
+  if (d.mood_after === 'same') return t('dashboard:savedWork.preview.moodSame');
+  if (d.mood_after === 'worse') return t('dashboard:savedWork.preview.moodWorse');
 
   switch (type) {
     case 'saved_recommendation':
       return typeof d.purpose === 'string' && d.purpose.trim()
         ? d.purpose.trim()
         : typeof d.need === 'string' && d.need.trim()
-          ? `Chosen for: ${d.need.trim()}`
-          : 'Saved to try later';
+          ? t('dashboard:savedWork.preview.chosenFor', { need: d.need.trim() })
+          : t('dashboard:savedWork.preview.savedToTryLater');
     case 'moment_ground_complete':
-      return 'Completed the grounding sequence';
+      return t('dashboard:savedWork.preview.completedGrounding');
     case 'behavioral_activation':
-      return d.activity ? `${d.activity}${d.completed ? ' · done' : ''}` : 'Activity logged';
+      return d.activity ? `${d.activity}${d.completed ? ' · done' : ''}` : t('dashboard:savedWork.preview.activityLogged');
     case 'micro_goals': {
       const goals = Array.isArray(d.goals) ? d.goals : [];
-      if (!goals.length) return 'No goals yet';
+      if (!goals.length) return t('dashboard:savedWork.preview.noGoalsYet');
       const titles = goals.map((g: any) => g?.title).filter(Boolean);
-      return titles.length ? titles.slice(0, 3).join(', ') : `${goals.length} goal${goals.length > 1 ? 's' : ''}`;
+      return titles.length
+        ? titles.slice(0, 3).join(', ')
+        : t(goals.length === 1 ? 'dashboard:savedWork.preview.goalCountOne' : 'dashboard:savedWork.preview.goalCountOther', { count: goals.length });
     }
     default:
       break;
@@ -96,5 +134,5 @@ export function toolEntryPreview(toolType: string | null | undefined, data: any)
     .find((v) => typeof v === 'string' && v.trim());
   if (text) return String(text).trim();
 
-  return 'Saved entry';
+  return t('dashboard:savedWork.preview.savedEntry');
 }

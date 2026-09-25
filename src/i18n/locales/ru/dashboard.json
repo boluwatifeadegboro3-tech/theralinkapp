@@ -2257,18 +2257,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "Ваша сохранённая работа | TheraLink",
-      "description": "Продолжите с того, что начали: инструменты, треки и черновики дневника — всё в одном месте."
+    "categoryPrefix": "Терапевтические инструменты",
+    "categories": {
+      "patterns": "Паттерны",
+      "behaviourChange": "Изменение поведения",
+      "emotions": "Эмоции",
+      "thinking": "Мышление",
+      "safetyPlanning": "План безопасности",
+      "transitions": "Переходные периоды",
+      "relationships": "Отношения",
+      "social": "Социальное",
+      "focus": "Фокус",
+      "burnout": "Выгорание"
     },
-    "backToDashboard": "Назад в панель управления",
-    "heading": "Ваша сохранённая работа",
-    "subtitle": "То, что вы начали и к чему можете вернуться. Завершённые элементы покидают этот список.",
-    "loading": "Загрузка…",
-    "emptyState": "Сейчас вас ничего не ждёт. Всё, что вы начнёте и не закончите, появится здесь.",
-    "done": "Готово",
-    "removeAriaLabel": "Удалить {{label}} из сохранённой работы",
-    "removeTitle": "Удалить из сохранённой работы"
+    "sections": {
+      "moments": "Моменты",
+      "home": "Главная",
+      "toolkit": "Ваш набор инструментов"
+    },
+    "items": {
+      "momentGround": "Упражнение на заземление",
+      "momentOverwhelmed": "Сброс при перегрузке",
+      "momentSpiralling": "Сброс спирали мыслей",
+      "momentGrief": "Момент горя",
+      "momentFaraway": "Ощущение отстранённости",
+      "safePlace": "Безопасное место",
+      "selfSoothing": "Набор для самоуспокоения",
+      "beliefExamination": "Проверка убеждений",
+      "focusPath": "Фокус на сегодня",
+      "savedRecommendation": "Сохранённая рекомендация",
+      "exercise": "Упражнение"
+    },
+    "preview": {
+      "moodBetter": "После этого стало немного лучше",
+      "moodSame": "После этого было примерно так же",
+      "moodWorse": "После этого всё ещё было тяжело",
+      "chosenFor": "Выбрано для: {{need}}",
+      "savedToTryLater": "Сохранено, чтобы попробовать позже",
+      "completedGrounding": "Последовательность заземления завершена",
+      "activityLogged": "Активность записана",
+      "noGoalsYet": "Пока нет целей",
+      "goalCountOne": "{{count}} цель",
+      "goalCountOther": "{{count}} целей",
+      "savedEntry": "Сохранённая запись"
+    },
+    "continueModule": "Продолжить: {{module}}",
+    "continueWhereLeftOff": "Продолжить с того места, где остановились",
+    "fromSection": "Из: {{section}}",
+    "fromTracks": "Из: Треков",
+    "fromJournal": "Из: Дневника",
+    "journalDraft": "Черновик дневника",
+    "trackFallback": "Трек"
   },
   "timeline": {
     "kindLabels": {

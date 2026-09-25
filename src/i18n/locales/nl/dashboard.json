@@ -2257,18 +2257,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "Jouw opgeslagen werk | TheraLink",
-      "description": "Pak alles weer op wat je begon: tools, trajecten en dagboekconcepten, allemaal op één plek."
+    "categoryPrefix": "Therapeutische hulpmiddelen",
+    "categories": {
+      "patterns": "Patronen",
+      "behaviourChange": "Gedragsverandering",
+      "emotions": "Emoties",
+      "thinking": "Denken",
+      "safetyPlanning": "Veiligheidsplan",
+      "transitions": "Overgangen",
+      "relationships": "Relaties",
+      "social": "Sociaal",
+      "focus": "Focus",
+      "burnout": "Burn-out"
     },
-    "backToDashboard": "Terug naar dashboard",
-    "heading": "Jouw opgeslagen werk",
-    "subtitle": "Dingen die je begon en waar je op terug kunt komen. Voltooide items verlaten deze lijst.",
-    "loading": "Laden…",
-    "emptyState": "Er wacht nu niets op je. Alles wat je begint en niet afmaakt, verschijnt hier.",
-    "done": "Klaar",
-    "removeAriaLabel": "{{label}} verwijderen uit opgeslagen werk",
-    "removeTitle": "Verwijderen uit opgeslagen werk"
+    "sections": {
+      "moments": "Momenten",
+      "home": "Start",
+      "toolkit": "Jouw gereedschapskist"
+    },
+    "items": {
+      "momentGround": "Aardingsoefening",
+      "momentOverwhelmed": "Reset bij overweldiging",
+      "momentSpiralling": "Reset bij malen",
+      "momentGrief": "Rouwmoment",
+      "momentFaraway": "Gevoel van afstand",
+      "safePlace": "Veilige plek",
+      "selfSoothing": "Zelfkalmerings-kit",
+      "beliefExamination": "Overtuigingen onderzoeken",
+      "focusPath": "De focus van vandaag",
+      "savedRecommendation": "Opgeslagen aanbeveling",
+      "exercise": "Oefening"
+    },
+    "preview": {
+      "moodBetter": "Voelde zich daarna iets beter",
+      "moodSame": "Voelde zich daarna ongeveer hetzelfde",
+      "moodWorse": "Voelde zich daarna nog steeds zwaar",
+      "chosenFor": "Gekozen voor: {{need}}",
+      "savedToTryLater": "Opgeslagen om later te proberen",
+      "completedGrounding": "Aardingsoefening voltooid",
+      "activityLogged": "Activiteit geregistreerd",
+      "noGoalsYet": "Nog geen doelen",
+      "goalCountOne": "{{count}} doel",
+      "goalCountOther": "{{count}} doelen",
+      "savedEntry": "Opgeslagen item"
+    },
+    "continueModule": "Doorgaan: {{module}}",
+    "continueWhereLeftOff": "Verdergaan waar je was gebleven",
+    "fromSection": "Van: {{section}}",
+    "fromTracks": "Van: Trajecten",
+    "fromJournal": "Van: Dagboek",
+    "journalDraft": "Dagboekconcept",
+    "trackFallback": "Traject"
   },
   "timeline": {
     "kindLabels": {

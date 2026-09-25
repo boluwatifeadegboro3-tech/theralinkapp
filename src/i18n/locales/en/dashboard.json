@@ -2255,18 +2255,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "Your saved work | TheraLink",
-      "description": "Pick up anything you started: tools, tracks and journal drafts, all in one place."
+    "categoryPrefix": "Therapeutic tools",
+    "categories": {
+      "patterns": "Patterns",
+      "behaviourChange": "Behaviour change",
+      "emotions": "Emotions",
+      "thinking": "Thinking",
+      "safetyPlanning": "Safety planning",
+      "transitions": "Transitions",
+      "relationships": "Relationships",
+      "social": "Social",
+      "focus": "Focus",
+      "burnout": "Burnout"
     },
-    "backToDashboard": "Back to dashboard",
-    "heading": "Your saved work",
-    "subtitle": "Things you started and can come back to. Finished items leave this list.",
-    "loading": "Loading…",
-    "emptyState": "Nothing waiting for you right now. Anything you start and do not finish will show up here.",
-    "done": "Done",
-    "removeAriaLabel": "Remove {{label}} from saved work",
-    "removeTitle": "Remove from saved work"
+    "sections": {
+      "moments": "Moments",
+      "home": "Home",
+      "toolkit": "Your toolkit"
+    },
+    "items": {
+      "momentGround": "Grounding exercise",
+      "momentOverwhelmed": "Overwhelm reset",
+      "momentSpiralling": "Spiral reset",
+      "momentGrief": "Grief moment",
+      "momentFaraway": "Feeling far away",
+      "safePlace": "Safe place",
+      "selfSoothing": "Self-soothing kit",
+      "beliefExamination": "Belief examination",
+      "focusPath": "Today's focus",
+      "savedRecommendation": "Saved recommendation",
+      "exercise": "Exercise"
+    },
+    "preview": {
+      "moodBetter": "Felt a bit better afterwards",
+      "moodSame": "Felt about the same afterwards",
+      "moodWorse": "Still felt heavy afterwards",
+      "chosenFor": "Chosen for: {{need}}",
+      "savedToTryLater": "Saved to try later",
+      "completedGrounding": "Completed the grounding sequence",
+      "activityLogged": "Activity logged",
+      "noGoalsYet": "No goals yet",
+      "goalCountOne": "{{count}} goal",
+      "goalCountOther": "{{count}} goals",
+      "savedEntry": "Saved entry"
+    },
+    "continueModule": "Continue: {{module}}",
+    "continueWhereLeftOff": "Continue where you left off",
+    "fromSection": "From: {{section}}",
+    "fromTracks": "From: Tracks",
+    "fromJournal": "From: Journal",
+    "journalDraft": "Journal draft",
+    "trackFallback": "Track"
   },
   "timeline": {
     "kindLabels": {

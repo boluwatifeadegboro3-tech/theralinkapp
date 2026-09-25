@@ -2255,18 +2255,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "Công việc đã lưu của bạn | TheraLink",
-      "description": "Tiếp tục bất cứ điều gì bạn đã bắt đầu: công cụ, hành trình và bản nháp nhật ký, tất cả ở cùng một nơi."
+    "categoryPrefix": "Công cụ trị liệu",
+    "categories": {
+      "patterns": "Khuôn mẫu",
+      "behaviourChange": "Thay đổi hành vi",
+      "emotions": "Cảm xúc",
+      "thinking": "Suy nghĩ",
+      "safetyPlanning": "Kế hoạch an toàn",
+      "transitions": "Chuyển tiếp",
+      "relationships": "Các mối quan hệ",
+      "social": "Xã hội",
+      "focus": "Tập trung",
+      "burnout": "Kiệt sức"
     },
-    "backToDashboard": "Quay lại bảng điều khiển",
-    "heading": "Công việc đã lưu của bạn",
-    "subtitle": "Những điều bạn đã bắt đầu và có thể quay lại. Các mục đã hoàn thành sẽ rời khỏi danh sách này.",
-    "loading": "Đang tải…",
-    "emptyState": "Không có gì đang chờ bạn ngay bây giờ. Bất cứ điều gì bạn bắt đầu mà chưa hoàn thành sẽ xuất hiện ở đây.",
-    "done": "Xong",
-    "removeAriaLabel": "Xóa {{label}} khỏi công việc đã lưu",
-    "removeTitle": "Xóa khỏi công việc đã lưu"
+    "sections": {
+      "moments": "Khoảnh khắc",
+      "home": "Trang chủ",
+      "toolkit": "Bộ công cụ của bạn"
+    },
+    "items": {
+      "momentGround": "Bài tập tiếp đất",
+      "momentOverwhelmed": "Đặt lại khi choáng ngợp",
+      "momentSpiralling": "Đặt lại vòng xoáy suy nghĩ",
+      "momentGrief": "Khoảnh khắc đau buồn",
+      "momentFaraway": "Cảm giác xa cách",
+      "safePlace": "Nơi an toàn",
+      "selfSoothing": "Bộ công cụ tự xoa dịu",
+      "beliefExamination": "Xem xét niềm tin",
+      "focusPath": "Trọng tâm hôm nay",
+      "savedRecommendation": "Đề xuất đã lưu",
+      "exercise": "Bài tập"
+    },
+    "preview": {
+      "moodBetter": "Cảm thấy khá hơn một chút sau đó",
+      "moodSame": "Cảm thấy gần như tương tự sau đó",
+      "moodWorse": "Vẫn cảm thấy nặng nề sau đó",
+      "chosenFor": "Được chọn cho: {{need}}",
+      "savedToTryLater": "Đã lưu để thử sau",
+      "completedGrounding": "Đã hoàn thành chuỗi bài tập tiếp đất",
+      "activityLogged": "Hoạt động đã được ghi lại",
+      "noGoalsYet": "Chưa có mục tiêu nào",
+      "goalCountOne": "{{count}} mục tiêu",
+      "goalCountOther": "{{count}} mục tiêu",
+      "savedEntry": "Mục đã lưu"
+    },
+    "continueModule": "Tiếp tục: {{module}}",
+    "continueWhereLeftOff": "Tiếp tục từ nơi bạn đã dừng lại",
+    "fromSection": "Từ: {{section}}",
+    "fromTracks": "Từ: Lộ trình",
+    "fromJournal": "Từ: Nhật ký",
+    "journalDraft": "Bản nháp nhật ký",
+    "trackFallback": "Lộ trình"
   },
   "timeline": {
     "kindLabels": {

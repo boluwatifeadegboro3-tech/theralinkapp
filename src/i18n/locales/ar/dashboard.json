@@ -2257,18 +2257,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "عملك المحفوظ | ثيرالينك",
-      "description": "تابع من حيث توقفت في أي شيء بدأته: أدوات، مسارات، ومسودات يوميات، كلها في مكان واحد."
+    "categoryPrefix": "الأدوات العلاجية",
+    "categories": {
+      "patterns": "الأنماط",
+      "behaviourChange": "تغيير السلوك",
+      "emotions": "المشاعر",
+      "thinking": "التفكير",
+      "safetyPlanning": "خطة السلامة",
+      "transitions": "التحولات",
+      "relationships": "العلاقات",
+      "social": "اجتماعي",
+      "focus": "التركيز",
+      "burnout": "الاحتراق"
     },
-    "backToDashboard": "العودة إلى لوحة التحكم",
-    "heading": "عملك المحفوظ",
-    "subtitle": "أشياء بدأتها ويمكنك العودة إليها. العناصر المكتملة تغادر هذه القائمة.",
-    "loading": "جارٍ التحميل…",
-    "emptyState": "لا شيء بانتظارك الآن. أي شيء تبدأه ولا تُنهيه سيظهر هنا.",
-    "done": "تم",
-    "removeAriaLabel": "إزالة {{label}} من العمل المحفوظ",
-    "removeTitle": "إزالة من العمل المحفوظ"
+    "sections": {
+      "moments": "اللحظات",
+      "home": "الرئيسية",
+      "toolkit": "مجموعة أدواتك"
+    },
+    "items": {
+      "momentGround": "تمرين التأريض",
+      "momentOverwhelmed": "إعادة ضبط عند الإرهاق",
+      "momentSpiralling": "إعادة ضبط عند التصاعد",
+      "momentGrief": "لحظة حزن",
+      "momentFaraway": "الشعور بالبعد",
+      "safePlace": "مكان آمن",
+      "selfSoothing": "مجموعة التهدئة الذاتية",
+      "beliefExamination": "فحص المعتقدات",
+      "focusPath": "تركيز اليوم",
+      "savedRecommendation": "توصية محفوظة",
+      "exercise": "تمرين"
+    },
+    "preview": {
+      "moodBetter": "شعر بتحسن طفيف بعد ذلك",
+      "moodSame": "شعر بنفس الحال تقريبًا بعد ذلك",
+      "moodWorse": "ظل يشعر بالثقل بعد ذلك",
+      "chosenFor": "اختير من أجل: {{need}}",
+      "savedToTryLater": "تم الحفظ لتجربته لاحقًا",
+      "completedGrounding": "اكتملت سلسلة التأريض",
+      "activityLogged": "تم تسجيل النشاط",
+      "noGoalsYet": "لا توجد أهداف بعد",
+      "goalCountOne": "هدف واحد",
+      "goalCountOther": "{{count}} أهداف",
+      "savedEntry": "إدخال محفوظ"
+    },
+    "continueModule": "متابعة: {{module}}",
+    "continueWhereLeftOff": "المتابعة من حيث توقفت",
+    "fromSection": "من: {{section}}",
+    "fromTracks": "من: المسارات",
+    "fromJournal": "من: اليوميات",
+    "journalDraft": "مسودة اليوميات",
+    "trackFallback": "مسار"
   },
   "timeline": {
     "kindLabels": {

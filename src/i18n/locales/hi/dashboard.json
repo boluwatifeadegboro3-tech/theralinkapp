@@ -2105,18 +2105,57 @@
     "writeReflection": "चिंतन लिखें"
   },
   "savedWork": {
-    "backToDashboard": "डैशबोर्ड पर वापस जाएं",
-    "done": "हो गया",
-    "emptyState": "अभी आपके लिए कुछ भी प्रतीक्षा नहीं कर रहा है। आप जो भी शुरू करें और पूरा न करें, वह यहां दिखेगा।",
-    "heading": "आपका सहेजा गया काम",
-    "loading": "लोड हो रहा है…",
-    "meta": {
-      "description": "आपने जो भी शुरू किया उसे यहीं से जारी रखें: उपकरण, ट्रैक और डायरी के ड्राफ़्ट, सब एक ही जगह पर।",
-      "title": "आपका सहेजा गया काम | TheraLink"
+    "categoryPrefix": "चिकित्सीय उपकरण",
+    "categories": {
+      "patterns": "पैटर्न",
+      "behaviourChange": "व्यवहार परिवर्तन",
+      "emotions": "भावनाएं",
+      "thinking": "सोच",
+      "safetyPlanning": "सुरक्षा योजना",
+      "transitions": "बदलाव",
+      "relationships": "रिश्ते",
+      "social": "सामाजिक",
+      "focus": "फोकस",
+      "burnout": "बर्नआउट"
     },
-    "removeAriaLabel": "सहेजे गए काम से {{label}} हटाएं",
-    "removeTitle": "सहेजे गए काम से हटाएं",
-    "subtitle": "जो चीज़ें आपने शुरू कीं और फिर से लौट सकते हैं। पूरी हुई चीज़ें इस सूची से हट जाती हैं।"
+    "sections": {
+      "moments": "पल",
+      "home": "होम",
+      "toolkit": "आपकी टूलकिट"
+    },
+    "items": {
+      "momentGround": "ग्राउंडिंग एक्सरसाइज़",
+      "momentOverwhelmed": "अभिभूत होने पर रीसेट",
+      "momentSpiralling": "स्पाइरल रीसेट",
+      "momentGrief": "शोक का पल",
+      "momentFaraway": "दूर होने का एहसास",
+      "safePlace": "सुरक्षित स्थान",
+      "selfSoothing": "सेल्फ-सूदिंग किट",
+      "beliefExamination": "विश्वास परीक्षण",
+      "focusPath": "आज का फोकस",
+      "savedRecommendation": "सहेजी गई सिफारिश",
+      "exercise": "अभ्यास"
+    },
+    "preview": {
+      "moodBetter": "बाद में थोड़ा बेहतर महसूस हुआ",
+      "moodSame": "बाद में लगभग वैसा ही महसूस हुआ",
+      "moodWorse": "बाद में भी भारी महसूस हुआ",
+      "chosenFor": "इसके लिए चुना गया: {{need}}",
+      "savedToTryLater": "बाद में आज़माने के लिए सहेजा गया",
+      "completedGrounding": "ग्राउंडिंग सीक्वेंस पूरा हुआ",
+      "activityLogged": "गतिविधि दर्ज की गई",
+      "noGoalsYet": "अभी तक कोई लक्ष्य नहीं",
+      "goalCountOne": "{{count}} लक्ष्य",
+      "goalCountOther": "{{count}} लक्ष्य",
+      "savedEntry": "सहेजी गई एंट्री"
+    },
+    "continueModule": "जारी रखें: {{module}}",
+    "continueWhereLeftOff": "जहां छोड़ा था वहां से जारी रखें",
+    "fromSection": "से: {{section}}",
+    "fromTracks": "से: ट्रैक्स",
+    "fromJournal": "से: जर्नल",
+    "journalDraft": "जर्नल ड्राफ्ट",
+    "trackFallback": "ट्रैक"
   },
   "savedWorkCard": {
     "done": "हो गया",

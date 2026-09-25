@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toolEntryPreview, toolRouteInfo } from '@/lib/toolRoutes';
@@ -37,6 +38,7 @@ const journalDraftKeys = (userId: string) => ({
 /** Everything the user started but hasn't finished, deep-linked back to where it can be resumed. */
 export function useSavedWork(limit = 50) {
   const { user } = useAuth();
+  const { t } = useTranslation('dashboard');
   const [items, setItems] = useState<SavedWorkItem[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -61,9 +63,9 @@ export function useSavedWork(limit = 50) {
       .limit(limit * 4);
 
     for (const row of (toolRows ?? []) as any[]) {
-      const info = toolRouteInfo(row.tool_type);
+      const info = toolRouteInfo(t, row.tool_type);
       if (!info.isTool || !row.created_at) continue;
-      const preview = toolEntryPreview(row.tool_type, row.entry_data).slice(0, 90);
+      const preview = toolEntryPreview(t, row.tool_type, row.entry_data).slice(0, 90);
       // Only list work the user actually put something into — opening a tool
       // without writing anything should not create a saved-work entry.
       if (!preview.trim()) continue;
@@ -72,7 +74,7 @@ export function useSavedWork(limit = 50) {
         kind: 'tool',
         label: row.tool_type === 'saved_recommendation' && typeof row.entry_data?.title === 'string' ? row.entry_data.title : info.label,
         preview,
-        source: `From: ${info.section}`,
+        source: t('savedWork.fromSection', { section: info.section }),
         createdAt: row.created_at,
         // Deep link straight back to this entry, not just the tool.
         route: row.tool_type === 'saved_recommendation' && typeof row.entry_data?.route === 'string'
@@ -109,7 +111,7 @@ export function useSavedWork(limit = 50) {
         .eq('status', 'published')
         .order('order_index');
 
-      const trackNameById = new Map<string, string>((tracks ?? []).map((t: any) => [t.id as string, (t.name ?? 'Track') as string]));
+      const trackNameById = new Map<string, string>((tracks ?? []).map((row: any) => [row.id as string, (row.name ?? t('savedWork.trackFallback')) as string]));
 
       for (const progress of trackProgress) {
         const trackModules = (modules ?? []).filter((m: any) => m.track_id === progress.track_id);
@@ -121,13 +123,13 @@ export function useSavedWork(limit = 50) {
         if (doneCount === trackModules.length) continue; // track finished — nothing to resume
         const nextModule = trackModules.find((m: any) => !completedModuleIds.has(m.id));
 
-        const trackName = trackNameById.get(progress.track_id) || 'Track';
+        const trackName = trackNameById.get(progress.track_id) || t('savedWork.trackFallback');
         merged.push({
           id: `track-${progress.id}`,
           kind: 'track',
           label: trackName,
-          preview: nextModule ? `Continue: ${nextModule.title}` : 'Continue where you left off',
-          source: 'From: Tracks',
+          preview: nextModule ? t('savedWork.continueModule', { module: nextModule.title }) : t('savedWork.continueWhereLeftOff'),
+          source: t('savedWork.fromTracks'),
           createdAt: progress.last_active_at || progress.created_at || new Date().toISOString(),
           route: nextModule
             ? `/tracks?trackId=${progress.track_id}&moduleId=${nextModule.id}`
@@ -144,9 +146,9 @@ export function useSavedWork(limit = 50) {
         merged.push({
           id: 'journal-draft',
           kind: 'journal',
-          label: 'Journal draft',
+          label: t('savedWork.journalDraft'),
           preview: draftBody.trim().slice(0, 90),
-          source: 'From: Journal',
+          source: t('savedWork.fromJournal'),
           createdAt: new Date().toISOString(),
           route: '/journal/new',
         });
@@ -187,7 +189,7 @@ export function useSavedWork(limit = 50) {
     setLoading(false);
 
 
-  }, [user, limit]);
+  }, [user, limit, t]);
 
   useEffect(() => {
     load();

@@ -2258,18 +2258,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "您保存的内容 | TheraLink",
-      "description": "在一处继续你开始的一切：工具、课程和日记草稿。"
+    "categoryPrefix": "治疗工具",
+    "categories": {
+      "patterns": "模式",
+      "behaviourChange": "行为改变",
+      "emotions": "情绪",
+      "thinking": "思维",
+      "safetyPlanning": "安全计划",
+      "transitions": "过渡期",
+      "relationships": "人际关系",
+      "social": "社交",
+      "focus": "专注",
+      "burnout": "倦怠"
     },
-    "backToDashboard": "返回仪表板",
-    "heading": "您保存的内容",
-    "subtitle": "你开始并可以随时回来继续的内容。已完成的项目会从此列表中移除。",
-    "loading": "正在加载…",
-    "emptyState": "目前没有等待您处理的内容。任何您开始但未完成的内容都会显示在这里。",
-    "done": "完成",
-    "removeAriaLabel": "从保存内容中移除 {{label}}",
-    "removeTitle": "从保存内容中移除"
+    "sections": {
+      "moments": "瞬间",
+      "home": "首页",
+      "toolkit": "你的工具箱"
+    },
+    "items": {
+      "momentGround": "着地练习",
+      "momentOverwhelmed": "不知所措重置",
+      "momentSpiralling": "思维螺旋重置",
+      "momentGrief": "哀伤时刻",
+      "momentFaraway": "疏离感",
+      "safePlace": "安全空间",
+      "selfSoothing": "自我安抚工具包",
+      "beliefExamination": "信念检视",
+      "focusPath": "今日重点",
+      "savedRecommendation": "已保存的建议",
+      "exercise": "练习"
+    },
+    "preview": {
+      "moodBetter": "之后感觉好了一些",
+      "moodSame": "之后感觉差不多",
+      "moodWorse": "之后仍然感觉沉重",
+      "chosenFor": "选择用于：{{need}}",
+      "savedToTryLater": "已保存，稍后尝试",
+      "completedGrounding": "已完成着地练习",
+      "activityLogged": "活动已记录",
+      "noGoalsYet": "暂无目标",
+      "goalCountOne": "{{count}} 个目标",
+      "goalCountOther": "{{count}} 个目标",
+      "savedEntry": "已保存的记录"
+    },
+    "continueModule": "继续：{{module}}",
+    "continueWhereLeftOff": "从上次停下的地方继续",
+    "fromSection": "来自：{{section}}",
+    "fromTracks": "来自：课程",
+    "fromJournal": "来自：日记",
+    "journalDraft": "日记草稿",
+    "trackFallback": "课程"
   },
   "timeline": {
     "kindLabels": {

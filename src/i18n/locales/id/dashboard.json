@@ -2255,18 +2255,57 @@
     }
   },
   "savedWork": {
-    "meta": {
-      "title": "Pekerjaan tersimpan Anda | TheraLink",
-      "description": "Lanjutkan apa pun yang Anda mulai: alat, jalur, dan draf jurnal, semuanya dalam satu tempat."
+    "categoryPrefix": "Alat terapeutik",
+    "categories": {
+      "patterns": "Pola",
+      "behaviourChange": "Perubahan perilaku",
+      "emotions": "Emosi",
+      "thinking": "Pemikiran",
+      "safetyPlanning": "Rencana keselamatan",
+      "transitions": "Transisi",
+      "relationships": "Hubungan",
+      "social": "Sosial",
+      "focus": "Fokus",
+      "burnout": "Kelelahan"
     },
-    "backToDashboard": "Kembali ke dasbor",
-    "heading": "Pekerjaan tersimpan Anda",
-    "subtitle": "Hal-hal yang Anda mulai dan dapat kembali kerjakan. Item yang selesai akan hilang dari daftar ini.",
-    "loading": "Memuat…",
-    "emptyState": "Tidak ada yang menunggu Anda saat ini. Apa pun yang Anda mulai dan belum selesaikan akan muncul di sini.",
-    "done": "Selesai",
-    "removeAriaLabel": "Hapus {{label}} dari pekerjaan tersimpan",
-    "removeTitle": "Hapus dari pekerjaan tersimpan"
+    "sections": {
+      "moments": "Momen",
+      "home": "Beranda",
+      "toolkit": "Kotak alatmu"
+    },
+    "items": {
+      "momentGround": "Latihan grounding",
+      "momentOverwhelmed": "Reset saat kewalahan",
+      "momentSpiralling": "Reset spiral pikiran",
+      "momentGrief": "Momen berduka",
+      "momentFaraway": "Perasaan menjauh",
+      "safePlace": "Tempat aman",
+      "selfSoothing": "Kit menenangkan diri",
+      "beliefExamination": "Pemeriksaan keyakinan",
+      "focusPath": "Fokus hari ini",
+      "savedRecommendation": "Rekomendasi tersimpan",
+      "exercise": "Latihan"
+    },
+    "preview": {
+      "moodBetter": "Merasa sedikit lebih baik setelahnya",
+      "moodSame": "Merasa kurang lebih sama setelahnya",
+      "moodWorse": "Masih merasa berat setelahnya",
+      "chosenFor": "Dipilih untuk: {{need}}",
+      "savedToTryLater": "Disimpan untuk dicoba nanti",
+      "completedGrounding": "Urutan grounding selesai",
+      "activityLogged": "Aktivitas dicatat",
+      "noGoalsYet": "Belum ada tujuan",
+      "goalCountOne": "{{count}} tujuan",
+      "goalCountOther": "{{count}} tujuan",
+      "savedEntry": "Catatan tersimpan"
+    },
+    "continueModule": "Lanjutkan: {{module}}",
+    "continueWhereLeftOff": "Lanjutkan dari terakhir kali berhenti",
+    "fromSection": "Dari: {{section}}",
+    "fromTracks": "Dari: Jalur",
+    "fromJournal": "Dari: Jurnal",
+    "journalDraft": "Draf jurnal",
+    "trackFallback": "Jalur"
   },
   "timeline": {
     "kindLabels": {
