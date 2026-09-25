@@ -27,6 +27,7 @@ function deriveTitle(e: Entry, t: TFunction): string {
 }
 
 function eyebrow(e: Entry, t: TFunction): string {
+  if (e.feeling_tags?.includes('unsent_letter')) return t('journalCard.unsentLetter', 'Unsent letter · never sent');
   const m = (e.mode || '').toLowerCase();
   if (m === 'guided') return t('journalCard.guidedJournal');
   if (m === 'reflect') return t('journalCard.reflect');
