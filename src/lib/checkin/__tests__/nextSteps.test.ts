@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
+import type { TFunction } from 'i18next';
 import { buildNextStepsPlan, type CheckInSignals, type CheckInTone } from '../nextSteps';
+
+/** These tests only assert on ids/routes, never on translated text, so a stub that echoes the key back is enough. */
+const t = ((key: string) => key) as unknown as TFunction;
 
 /**
  * Pathnames that exist as routes in src/App.tsx. Every check-in next-step must
@@ -60,7 +64,7 @@ const scenarios: { name: string; signals: CheckInSignals }[] = [
 describe('buildNextStepsPlan routes', () => {
   for (const { name, signals } of scenarios) {
     it(`${name}: every step route resolves to a real app route`, () => {
-      const plan = buildNextStepsPlan(signals);
+      const plan = buildNextStepsPlan(signals, t);
       expect(plan.steps.length).toBeGreaterThan(0);
       for (const step of plan.steps) {
         const [pathname] = step.route.split('?');
@@ -72,7 +76,7 @@ describe('buildNextStepsPlan routes', () => {
   it('every candidate id is covered by at least one scenario', () => {
     const ids = new Set<string>();
     for (const { signals } of scenarios) {
-      for (const step of buildNextStepsPlan(signals).steps) ids.add(step.id);
+      for (const step of buildNextStepsPlan(signals, t).steps) ids.add(step.id);
     }
     const expected = [
       'breathe_now', 'spiral_tool', 'cold_reset', 'grief_moment',

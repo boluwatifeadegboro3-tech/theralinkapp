@@ -857,7 +857,18 @@
       "talkToTheraAboutThis": "Bicarakan ini dengan Thera",
       "viewMyWellbeing": "Ini titik awalmu → Lihat kesejahteraanku",
       "doneForTodayButton": "Selesai untuk hari ini",
-      "exitWithoutActionButton": "Lewati untuk sekarang"
+      "exitWithoutActionButton": "Lewati untuk sekarang",
+      "whatIHeard": "Yang saya dengar",
+      "chosenForWhatYouShared": "Dipilih berdasarkan apa yang kamu bagikan",
+      "forConcern": "Untuk {{concern}}",
+      "whyThisFits": "Mengapa ini cocok: ini mendukung bagian tentang {{concern}}.",
+      "talkWithTherapist": "Bicara dengan terapis",
+      "when": {
+        "rightNow": "Sekarang",
+        "today": "Hari ini",
+        "tonight": "Malam ini",
+        "whenReady": "Saat kamu siap"
+      }
     },
     "noticedLabels": {
       "overall": "Secara keseluruhan",
@@ -922,6 +933,87 @@
       "chooseOne": "Pilih satu",
       "noneOfThese": "Tidak ada satu pun dari ini",
       "twoQuickOnesLeft": "Dua pertanyaan cepat lagi, lalu saya akan menyarankan apa yang mungkin membantu sekarang."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "Momen untukmu",
+        "settleBody": "Tenangkan tubuh dulu",
+        "stepOutOfLoop": "Keluar dari lingkaran",
+        "letHeatMove": "Biarkan amarah mereda",
+        "holdingWeight": "Memegang beban dengan lembut",
+        "comeBackHere": "Kembali ke sini",
+        "softerPace": "Tempo yang lebih lembut hari ini",
+        "restoringCapacity": "Memulihkan sedikit kapasitas",
+        "holdingOnToWorking": "Berpegang pada apa yang berhasil"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "Dua menit napas perlahan",
+          "detail": "Tubuhmu sedang menahan ketegangan. Reset singkat bisa meringankan satu jam ke depan.",
+          "cta": "Mulai bernapas"
+        },
+        "spiral_tool": {
+          "title": "Keluar dari spiral",
+          "detail": "Beri nama lingkaran itu, lalu ambil satu tindakan kecil untuk memutusnya.",
+          "cta": "Buka alat"
+        },
+        "cold_reset": {
+          "title": "Reset dingin",
+          "detail": "Percikan air dingin selama 30 detik bisa meredakan ketegangan sebelum kamu bertindak.",
+          "cta": "Coba reset dingin"
+        },
+        "grief_moment": {
+          "title": "Momen berduka",
+          "detail": "Ritual tenang untuk apa yang kamu bawa. tidak perlu memperbaiki apa pun.",
+          "cta": "Buka momen berduka"
+        },
+        "far_away": {
+          "title": "Kembali ke sini",
+          "detail": "Urutan grounding singkat untuk membawamu kembali ke ruangan.",
+          "cta": "Buka grounding"
+        },
+        "ground_now": {
+          "title": "Momen grounding",
+          "detail": "Tiga napas perlahan dan satu jangkar sensorik lembut untuk meringankan beban.",
+          "detailPrefersCalm": "Kamu bilang sesuatu untuk menenangkanmu akan membantu — beberapa napas perlahan adalah awal yang baik.",
+          "detailNotManageable": "Ini sulit dikelola — momen grounding singkat adalah tempat untuk memulai.",
+          "cta": "Grounding satu menit"
+        },
+        "journal_heavy": {
+          "title": "Tuliskan yang paling berat",
+          "detail": "Ubah menjadi kata-kata. Bahkan beberapa baris bisa mengurangi sedikit tekanan.",
+          "titlePrefersThinking": "Pikirkan di atas kertas",
+          "detailPrefersThinking": "Kamu bilang ingin bantuan untuk memikirkannya — menuliskannya bisa mengurai kerumitannya.",
+          "cta": "Buka jurnal"
+        },
+        "evening_ritual": {
+          "title": "Ritual malam singkat",
+          "detail": "Tutup hari dengan lembut agar besok punya tempat untuk mendarat.",
+          "titlePrefersRest": "Izinkan dirimu beristirahat",
+          "detailPrefersRest": "Istirahat juga terhitung sebagai melakukan sesuatu — penutup hari yang lembut.",
+          "cta": "Buka ritual malam"
+        },
+        "capture_win": {
+          "title": "Catat apa yang berhasil",
+          "detail": "Catat apa yang membantu hari ini agar bisa kamu kembali lihat di hari yang lebih berat.",
+          "cta": "Tulis catatan singkat"
+        },
+        "talk_to_thera": {
+          "title": "Bicarakan dengan Thera",
+          "detail": "Saya punya semua yang baru saja kamu bagikan. Kita bisa lanjutkan dari sini.",
+          "cta": "Buka Thera"
+        },
+        "ground_fallback": {
+          "title": "Satu menit untuk menenangkan diri",
+          "detail": "Momen grounding singkat adalah titik awal yang baik.",
+          "cta": "Grounding satu menit"
+        },
+        "journal_fallback": {
+          "title": "Catatan jurnal singkat",
+          "detail": "Tuliskan beberapa kata tentang apa yang ada di pikiranmu.",
+          "cta": "Buka jurnal"
+        }
+      }
     }
   },
   "progress": {

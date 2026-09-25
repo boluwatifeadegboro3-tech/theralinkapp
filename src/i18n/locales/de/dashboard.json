@@ -716,7 +716,18 @@
       "viewMyWellbeing": "Das ist Ihr Ausgangspunkt → Mein Wohlbefinden ansehen",
       "doneForTodayButton": "Für heute erledigt",
       "durationMin": "{{minutes}} Min.",
-      "exitWithoutActionButton": "Vorerst überspringen"
+      "exitWithoutActionButton": "Vorerst überspringen",
+      "whatIHeard": "Was ich gehört habe",
+      "chosenForWhatYouShared": "Ausgewählt nach dem, was du geteilt hast",
+      "forConcern": "Für {{concern}}",
+      "whyThisFits": "Warum das passt: es unterstützt den Teil über {{concern}}.",
+      "talkWithTherapist": "Mit einem/einer Therapeut*in sprechen",
+      "when": {
+        "rightNow": "Jetzt gleich",
+        "today": "Heute",
+        "tonight": "Heute Abend",
+        "whenReady": "Wenn du bereit bist"
+      }
     },
     "noticedLabels": {
       "overall": "Insgesamt",
@@ -782,6 +793,87 @@
       "chooseOne": "Eine Option wählen",
       "noneOfThese": "Keine davon",
       "twoQuickOnesLeft": "Noch zwei kurze Fragen, dann schlage ich vor, was jetzt helfen könnte."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "Ein Moment für dich",
+        "settleBody": "Erst den Körper beruhigen",
+        "stepOutOfLoop": "Aus der Schleife aussteigen",
+        "letHeatMove": "Die Hitze abklingen lassen",
+        "holdingWeight": "Das Gewicht sanft tragen",
+        "comeBackHere": "Zurück ins Hier",
+        "softerPace": "Ein sanfteres Tempo heute",
+        "restoringCapacity": "Etwas Kapazität wiederherstellen",
+        "holdingOnToWorking": "Festhalten, was funktioniert"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "Zwei Minuten langsames Atmen",
+          "detail": "Dein Körper hält Anspannung fest. Ein kurzer Reset kann die nächste Stunde erleichtern.",
+          "cta": "Mit dem Atmen beginnen"
+        },
+        "spiral_tool": {
+          "title": "Aus der Spirale aussteigen",
+          "detail": "Benenne die Schleife und unternimm dann einen kleinen Schritt, um sie zu durchbrechen.",
+          "cta": "Werkzeug öffnen"
+        },
+        "cold_reset": {
+          "title": "Ein kalter Reset",
+          "detail": "Ein 30-Sekunden-Kaltwasserspritzer kann die Schärfe nehmen, bevor du handelst.",
+          "cta": "Kalten Reset ausprobieren"
+        },
+        "grief_moment": {
+          "title": "Ein Moment der Trauer",
+          "detail": "Ein ruhiges Ritual für das, was du trägst. keine Reparatur nötig.",
+          "cta": "Trauermoment öffnen"
+        },
+        "far_away": {
+          "title": "Zurück ins Hier",
+          "detail": "Eine kurze Erdungssequenz, um dich zurück in den Raum zu bringen.",
+          "cta": "Erdung öffnen"
+        },
+        "ground_now": {
+          "title": "Ein Erdungsmoment",
+          "detail": "Drei langsame Atemzüge und ein sanfter sensorischer Anker, um das Gewicht zu lindern.",
+          "detailPrefersCalm": "Du hast gesagt, etwas zur Beruhigung würde helfen — ein paar langsame Atemzüge sind ein guter Anfang.",
+          "detailNotManageable": "Das war schwer zu bewältigen — ein kurzer Erdungsmoment ist ein guter Ausgangspunkt.",
+          "cta": "Eine Minute erden"
+        },
+        "journal_heavy": {
+          "title": "Schreib auf, was am schwersten wiegt",
+          "detail": "Finde Worte dafür. Schon ein paar Zeilen können etwas Druck nehmen.",
+          "titlePrefersThinking": "Denk es schriftlich durch",
+          "detailPrefersThinking": "Du hast gesagt, du wolltest Hilfe beim Durchdenken — das Aufschreiben kann es entwirren.",
+          "cta": "Journal öffnen"
+        },
+        "evening_ritual": {
+          "title": "Ein kurzes Abendritual",
+          "detail": "Beende den Tag sanft, damit morgen einen Ort zum Landen hat.",
+          "titlePrefersRest": "Erlaube dir, dich auszuruhen",
+          "detailPrefersRest": "Ausruhen zählt als etwas dagegen zu tun — ein sanfter Tagesabschluss.",
+          "cta": "Abendritual öffnen"
+        },
+        "capture_win": {
+          "title": "Halte fest, was funktioniert",
+          "detail": "Notiere, was heute geholfen hat, damit du an schwierigeren Tagen darauf zurückgreifen kannst.",
+          "cta": "Eine kurze Notiz schreiben"
+        },
+        "talk_to_thera": {
+          "title": "Mit Thera darüber sprechen",
+          "detail": "Ich habe alles, was du gerade geteilt hast. Wir können von hier aus weitermachen.",
+          "cta": "Thera öffnen"
+        },
+        "ground_fallback": {
+          "title": "Eine Minute zum Beruhigen",
+          "detail": "Ein kurzer Erdungsmoment ist ein guter Ausgangspunkt.",
+          "cta": "Eine Minute erden"
+        },
+        "journal_fallback": {
+          "title": "Eine kurze Journal-Notiz",
+          "detail": "Finde ein paar Worte für das, was dich beschäftigt.",
+          "cta": "Journal öffnen"
+        }
+      }
     }
   },
   "progress": {

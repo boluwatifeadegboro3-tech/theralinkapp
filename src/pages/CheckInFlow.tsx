@@ -372,7 +372,7 @@ export default function CheckInFlow() {
       recurringMoodWords,
       recentHelpful,
       recentUnhelpful,
-    });
+    }, t);
 
     const payload: any = {
       user_id: user.id,

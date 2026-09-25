@@ -715,7 +715,18 @@
       "viewMyWellbeing": "C'est votre point de départ → Voir mon bien-être",
       "doneForTodayButton": "Terminé pour aujourd'hui",
       "durationMin": "{{minutes}} min",
-      "exitWithoutActionButton": "Ignorer pour l’instant"
+      "exitWithoutActionButton": "Ignorer pour l’instant",
+      "whatIHeard": "Ce que j'ai entendu",
+      "chosenForWhatYouShared": "Choisi en fonction de ce que vous avez partagé",
+      "forConcern": "Pour {{concern}}",
+      "whyThisFits": "Pourquoi cela convient : cela soutient la partie sur {{concern}}.",
+      "talkWithTherapist": "Parlez à un(e) thérapeute",
+      "when": {
+        "rightNow": "Maintenant",
+        "today": "Aujourd'hui",
+        "tonight": "Ce soir",
+        "whenReady": "Quand vous serez prêt(e)"
+      }
     },
     "noticedLabels": {
       "overall": "Globalement",
@@ -781,6 +792,87 @@
       "chooseOne": "Choisissez-en un",
       "noneOfThese": "Aucun de ceux-ci",
       "twoQuickOnesLeft": "Encore deux questions rapides, puis je suggérerai ce qui pourrait aider en ce moment."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "Un moment pour vous",
+        "settleBody": "Apaiser le corps en premier",
+        "stepOutOfLoop": "Sortir de la boucle",
+        "letHeatMove": "Laisser la chaleur se dissiper",
+        "holdingWeight": "Porter le poids avec douceur",
+        "comeBackHere": "Revenir ici",
+        "softerPace": "Un rythme plus doux aujourd'hui",
+        "restoringCapacity": "Restaurer un peu de capacité",
+        "holdingOnToWorking": "Se raccrocher à ce qui fonctionne"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "Deux minutes de respiration lente",
+          "detail": "Votre corps retient de la tension. Une courte pause peut adoucir la prochaine heure.",
+          "cta": "Commencer à respirer"
+        },
+        "spiral_tool": {
+          "title": "Sortir de la spirale",
+          "detail": "Nommez la boucle, puis prenez une petite action pour la briser.",
+          "cta": "Ouvrir l'outil"
+        },
+        "cold_reset": {
+          "title": "Une réinitialisation froide",
+          "detail": "Un jet d'eau froide de 30 secondes peut apaiser la tension avant d'agir.",
+          "cta": "Essayer la réinitialisation froide"
+        },
+        "grief_moment": {
+          "title": "Un moment de deuil",
+          "detail": "Un rituel calme pour ce que vous portez. aucune réparation requise.",
+          "cta": "Ouvrir un moment de deuil"
+        },
+        "far_away": {
+          "title": "Revenir ici",
+          "detail": "Une courte séquence d’ancrage pour vous ramener dans la pièce.",
+          "cta": "Ouvrir l'ancrage"
+        },
+        "ground_now": {
+          "title": "Un moment d'ancrage",
+          "detail": "Trois respirations lentes et un ancrage sensoriel doux pour alléger le poids.",
+          "detailPrefersCalm": "Vous avez dit que quelque chose pour vous calmer aiderait — quelques respirations lentes sont un bon point de départ.",
+          "detailNotManageable": "Cela a été difficile à gérer — un court moment d'ancrage est un point de départ.",
+          "cta": "S'ancrer une minute"
+        },
+        "journal_heavy": {
+          "title": "Écrivez ce qui pèse le plus",
+          "detail": "Mettez des mots dessus. Même quelques lignes peuvent alléger la pression.",
+          "titlePrefersThinking": "Réfléchissez-y par écrit",
+          "detailPrefersThinking": "Vous avez dit vouloir de l’aide pour y réfléchir — l’écrire peut démêler les choses.",
+          "cta": "Ouvrir le journal"
+        },
+        "evening_ritual": {
+          "title": "Un court rituel du soir",
+          "detail": "Terminez la journée en douceur pour que demain ait un endroit où atterrir.",
+          "titlePrefersRest": "Autorisez-vous à vous reposer",
+          "detailPrefersRest": "Se reposer compte comme une action — une douce fin de journée.",
+          "cta": "Ouvrir le rituel du soir"
+        },
+        "capture_win": {
+          "title": "Capturez ce qui fonctionne",
+          "detail": "Notez ce qui vous a aidé aujourd'hui pour pouvoir y revenir les jours plus difficiles.",
+          "cta": "Écrire une courte note"
+        },
+        "talk_to_thera": {
+          "title": "En parler avec Thera",
+          "detail": "J'ai tout ce que vous venez de partager. Nous pouvons continuer à partir de là.",
+          "cta": "Ouvrir Thera"
+        },
+        "ground_fallback": {
+          "title": "Une minute pour se poser",
+          "detail": "Un court moment d'ancrage est un bon point de départ.",
+          "cta": "S'ancrer une minute"
+        },
+        "journal_fallback": {
+          "title": "Une courte note de journal",
+          "detail": "Mettez quelques mots sur ce qui vous préoccupe.",
+          "cta": "Ouvrir le journal"
+        }
+      }
     }
   },
   "progress": {

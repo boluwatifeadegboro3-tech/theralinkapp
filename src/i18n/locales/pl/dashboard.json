@@ -716,7 +716,18 @@
       "talkToTheraAboutThis": "Porozmawiaj o tym z Therą",
       "viewMyWellbeing": "To Twój punkt wyjścia → Zobacz mój dobrostan",
       "doneForTodayButton": "Zrobione na dzisiaj",
-      "exitWithoutActionButton": "Pomiń na razie"
+      "exitWithoutActionButton": "Pomiń na razie",
+      "whatIHeard": "Co usłyszałem/am",
+      "chosenForWhatYouShared": "Wybrane na podstawie tego, co udostępniłeś/aś",
+      "forConcern": "Dla {{concern}}",
+      "whyThisFits": "Dlaczego to pasuje: wspiera część dotyczącą {{concern}}.",
+      "talkWithTherapist": "Porozmawiaj z terapeutą",
+      "when": {
+        "rightNow": "Teraz",
+        "today": "Dzisiaj",
+        "tonight": "Dziś wieczorem",
+        "whenReady": "Kiedy będziesz gotowy/a"
+      }
     },
     "noticedLabels": {
       "overall": "Ogólnie",
@@ -781,6 +792,87 @@
       "chooseOne": "Wybierz jedno",
       "noneOfThese": "Żadne z powyższych",
       "twoQuickOnesLeft": "Zostały jeszcze dwa szybkie pytania, a potem zaproponuję, co może teraz pomóc."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "Chwila dla ciebie",
+        "settleBody": "Najpierw uspokój ciało",
+        "stepOutOfLoop": "Wyjdź z pętli",
+        "letHeatMove": "Pozwól, by gorączka opadła",
+        "holdingWeight": "Delikatne dźwiganie ciężaru",
+        "comeBackHere": "Wróć tutaj",
+        "softerPace": "Łagodniejsze tempo dzisiaj",
+        "restoringCapacity": "Odzyskiwanie odrobiny sił",
+        "holdingOnToWorking": "Trzymanie się tego, co działa"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "Dwie minuty powolnego oddychania",
+          "detail": "Twoje ciało trzyma napięcie. Krótki reset może złagodzić następną godzinę.",
+          "cta": "Zacznij oddychać"
+        },
+        "spiral_tool": {
+          "title": "Wyjdź ze spirali",
+          "detail": "Nazwij pętlę, a następnie podejmij mały krok, aby ją przerwać.",
+          "cta": "Otwórz narzędzie"
+        },
+        "cold_reset": {
+          "title": "Zimny reset",
+          "detail": "30 sekund zimnej wody może zmniejszyć napięcie przed działaniem.",
+          "cta": "Wypróbuj zimny reset"
+        },
+        "grief_moment": {
+          "title": "Chwila żałoby",
+          "detail": "Spokojny rytuał dla tego, co niesiesz. nic nie trzeba naprawiać.",
+          "cta": "Otwórz chwilę żałoby"
+        },
+        "far_away": {
+          "title": "Wróć tutaj",
+          "detail": "Krótka sekwencja uziemiająca, która sprowadzi cię z powrotem do pokoju.",
+          "cta": "Otwórz uziemienie"
+        },
+        "ground_now": {
+          "title": "Chwila uziemienia",
+          "detail": "Trzy powolne oddechy i delikatna kotwica sensoryczna, aby złagodzić ciężar.",
+          "detailPrefersCalm": "Powiedziałeś/aś, że coś uspokajającego by pomogło — kilka powolnych oddechów to dobry początek.",
+          "detailNotManageable": "Trudno było to opanować — krótka chwila uziemienia to miejsce, od którego można zacząć.",
+          "cta": "Uziemij się przez minutę"
+        },
+        "journal_heavy": {
+          "title": "Zapisz to, co najcięższe",
+          "detail": "Ubierz to w słowa. Nawet kilka linijek może zdjąć część presji.",
+          "titlePrefersThinking": "Przemyśl to na papierze",
+          "detailPrefersThinking": "Powiedziałeś/aś, że chciałbyś/abyś pomocy w przemyśleniu tego — zapisanie tego może to rozplątać.",
+          "cta": "Otwórz dziennik"
+        },
+        "evening_ritual": {
+          "title": "Krótki wieczorny rytuał",
+          "detail": "Zakończ dzień łagodnie, aby jutro miało gdzie wylądować.",
+          "titlePrefersRest": "Pozwól sobie odpocząć",
+          "detailPrefersRest": "Odpoczynek liczy się jako zrobienie czegoś z tym — łagodne zakończenie dnia.",
+          "cta": "Otwórz wieczorny rytuał"
+        },
+        "capture_win": {
+          "title": "Zapisz to, co działa",
+          "detail": "Zanotuj, co dziś pomogło, abyś mógł/mogła do tego wrócić w trudniejsze dni.",
+          "cta": "Napisz krótką notatkę"
+        },
+        "talk_to_thera": {
+          "title": "Porozmawiaj o tym z Thera",
+          "detail": "Mam wszystko, co właśnie udostępniłeś/aś. Możemy kontynuować od tego miejsca.",
+          "cta": "Otwórz Thera"
+        },
+        "ground_fallback": {
+          "title": "Minuta na uspokojenie się",
+          "detail": "Krótka chwila uziemienia to dobry punkt wyjścia.",
+          "cta": "Uziemij się przez minutę"
+        },
+        "journal_fallback": {
+          "title": "Krótka notatka w dzienniku",
+          "detail": "Zapisz kilka słów o tym, co masz na myśli.",
+          "cta": "Otwórz dziennik"
+        }
+      }
     }
   },
   "progress": {

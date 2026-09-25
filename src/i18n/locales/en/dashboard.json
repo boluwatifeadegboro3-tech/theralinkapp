@@ -857,7 +857,18 @@
       "talkToTheraAboutThis": "Talk to Thera about this",
       "viewMyWellbeing": "This is your starting point → View my wellbeing",
       "doneForTodayButton": "Done for today",
-      "exitWithoutActionButton": "Skip for now"
+      "exitWithoutActionButton": "Skip for now",
+      "whatIHeard": "What I heard",
+      "chosenForWhatYouShared": "Chosen for what you shared",
+      "forConcern": "For {{concern}}",
+      "whyThisFits": "Why this fits: it supports the part about {{concern}}.",
+      "talkWithTherapist": "Talk with a therapist",
+      "when": {
+        "rightNow": "Right now",
+        "today": "Today",
+        "tonight": "Tonight",
+        "whenReady": "When you are ready"
+      }
     },
     "noticedLabels": {
       "overall": "Overall",
@@ -922,6 +933,87 @@
       "chooseOne": "Choose one",
       "noneOfThese": "None of these",
       "twoQuickOnesLeft": "Two quick ones left, then I'll suggest what might help right now."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "A moment for you",
+        "settleBody": "Settle the body first",
+        "stepOutOfLoop": "Step out of the loop",
+        "letHeatMove": "Let the heat move through",
+        "holdingWeight": "Holding the weight gently",
+        "comeBackHere": "Come back to here",
+        "softerPace": "A softer pace today",
+        "restoringCapacity": "Restoring some capacity",
+        "holdingOnToWorking": "Holding onto what is working"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "Two minutes of slow breathing",
+          "detail": "Your body is holding tension. A short reset can soften the next hour.",
+          "cta": "Start breathing"
+        },
+        "spiral_tool": {
+          "title": "Step out of the spiral",
+          "detail": "Name the loop, then take one small action to break it.",
+          "cta": "Open the tool"
+        },
+        "cold_reset": {
+          "title": "A cold reset",
+          "detail": "A 30 second cold splash can take the edge off before you act.",
+          "cta": "Try cold reset"
+        },
+        "grief_moment": {
+          "title": "A grief moment",
+          "detail": "A quiet ritual for what you are carrying. no fixing required.",
+          "cta": "Open grief moment"
+        },
+        "far_away": {
+          "title": "Come back to here",
+          "detail": "A short grounding sequence to bring you into the room again.",
+          "cta": "Open grounding"
+        },
+        "ground_now": {
+          "title": "A grounding moment",
+          "detail": "Three slow breaths and a soft sensory anchor to ease the weight.",
+          "detailPrefersCalm": "You said something to calm you down would help — a few slow breaths is a good place to start.",
+          "detailNotManageable": "This has been hard to manage — a short grounding moment is a place to start.",
+          "cta": "Ground for a minute"
+        },
+        "journal_heavy": {
+          "title": "Write what is heaviest",
+          "detail": "Put words to it. Even a few lines can lift some of the pressure.",
+          "titlePrefersThinking": "Think it through on paper",
+          "detailPrefersThinking": "You said you wanted help thinking it through — writing it out can untangle it.",
+          "cta": "Open journal"
+        },
+        "evening_ritual": {
+          "title": "A short evening ritual",
+          "detail": "Close the day softly so tomorrow has somewhere to land.",
+          "titlePrefersRest": "Give yourself permission to rest",
+          "detailPrefersRest": "Rest counts as doing something about it — a gentle close to the day.",
+          "cta": "Open evening ritual"
+        },
+        "capture_win": {
+          "title": "Capture what is working",
+          "detail": "Note what helped today so you can come back to it on harder days.",
+          "cta": "Write a short note"
+        },
+        "talk_to_thera": {
+          "title": "Talk it through with Thera",
+          "detail": "I have everything you just shared. We can keep going from here.",
+          "cta": "Open Thera"
+        },
+        "ground_fallback": {
+          "title": "One minute to settle",
+          "detail": "A short grounding moment is a good place to start.",
+          "cta": "Ground for a minute"
+        },
+        "journal_fallback": {
+          "title": "A short journal note",
+          "detail": "Put a few words to what is on your mind.",
+          "cta": "Open journal"
+        }
+      }
     }
   },
   "progress": {

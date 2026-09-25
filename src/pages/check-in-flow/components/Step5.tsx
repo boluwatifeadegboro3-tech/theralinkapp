@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { NextStep, NextStepsPlan } from '@/lib/checkin/nextSteps';
+import { whenLabel } from '@/lib/checkin/nextSteps';
 import { CREAM_DEEP, FEEL_NOW_OPTIONS, FOREST, FOREST_DEEP, INK, INK_SOFT, SAGE, WHITE } from '../constants';
 import { optionLabel } from '../logic';
 
@@ -32,7 +33,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
 
   return (
     <div className="space-y-8 text-center">
-      <p className="eyebrow" style={{ color: FOREST }}>What I heard</p>
+      <p className="eyebrow" style={{ color: FOREST }}>{t('checkInFlow.result.whatIHeard')}</p>
 
       {loading ? (
         <p className="italic" style={{ fontFamily: "'Cormorant Garamond', serif", color: INK_SOFT, fontSize: 18 }}>
@@ -71,7 +72,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
               ? t('checkInFlow.result.shapingNextSteps')
               : loadingAlternatives
                 ? t('checkInFlow.result.findingDifferent')
-                : 'Chosen for what you shared'}
+                : t('checkInFlow.result.chosenForWhatYouShared')}
           </p>
           {[...plan.steps]
             .sort((a, b) => Number(completedStepIds.includes(a.id)) - Number(completedStepIds.includes(b.id)))
@@ -90,14 +91,14 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
             >
               {s.concern && (
                 <p className="text-[10px] uppercase mb-1" style={{ color: SAGE, letterSpacing: 1 }}>
-                  For {s.concern.replace(/_/g, ' ')}
+                  {t('checkInFlow.result.forConcern', { concern: s.concern.replace(/_/g, ' ') })}
                 </p>
               )}
               <p
                 className="flex items-center gap-2 text-[11px] uppercase tracking-wider mb-1"
                 style={{ color: SAGE, fontFamily: "'Outfit', sans-serif", letterSpacing: 1 }}
               >
-                <span>{done ? t('checkInFlow.result.done') : s.when}</span>
+                <span>{done ? t('checkInFlow.result.done') : whenLabel(t, s.when)}</span>
                 {!done && s.durationMin != null && (
                   <span
                     className="lowercase tracking-normal rounded-full px-2 py-0.5"
@@ -121,7 +122,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
               </p>
               {s.concern && (
                 <p className="mb-3 text-[12px] text-muted-foreground">
-                  Why this fits: it supports the part about {s.concern.replace(/_/g, ' ')}.
+                  {t('checkInFlow.result.whyThisFits', { concern: s.concern.replace(/_/g, ' ') })}
                 </p>
               )}
               <span
@@ -248,7 +249,7 @@ export function Step5({ reflection, loading, plan, personalizing, completedStepI
           onClick={onTalkToTherapist}
           className="px-6 py-2 text-[14px] font-medium text-primary underline underline-offset-4"
         >
-          Talk with a therapist
+          {t('checkInFlow.result.talkWithTherapist')}
         </button>
         <button
           onClick={onDone}

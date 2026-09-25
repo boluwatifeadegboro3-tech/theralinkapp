@@ -715,7 +715,18 @@
       "viewMyWellbeing": "Bu senin başlangıç noktan → İyi oluşumu görüntüle",
       "doneForTodayButton": "Bugünlük tamamlandı",
       "durationMin": "{{minutes}} dk",
-      "exitWithoutActionButton": "Şimdilik atla"
+      "exitWithoutActionButton": "Şimdilik atla",
+      "whatIHeard": "Duyduğum şey",
+      "chosenForWhatYouShared": "Paylaştıklarına göre seçildi",
+      "forConcern": "{{concern}} için",
+      "whyThisFits": "Bu neden uyuyor: {{concern}} ile ilgili kısmı destekliyor.",
+      "talkWithTherapist": "Bir terapistle konuş",
+      "when": {
+        "rightNow": "Şimdi",
+        "today": "Bugün",
+        "tonight": "Bu gece",
+        "whenReady": "Hazır olduğunda"
+      }
     },
     "noticedLabels": {
       "overall": "Genel",
@@ -781,6 +792,87 @@
       "chooseOne": "Birini seç",
       "noneOfThese": "Bunlardan hiçbiri",
       "twoQuickOnesLeft": "İki hızlı soru daha kaldı, sonra şu anda neyin yardımcı olabileceğini önereceğim."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "Senin için bir an",
+        "settleBody": "Önce bedeni sakinleştir",
+        "stepOutOfLoop": "Döngüden çık",
+        "letHeatMove": "Öfkenin geçmesine izin ver",
+        "holdingWeight": "Ağırlığı nazikçe taşımak",
+        "comeBackHere": "Buraya geri dön",
+        "softerPace": "Bugün daha yumuşak bir tempo",
+        "restoringCapacity": "Biraz kapasite kazanmak",
+        "holdingOnToWorking": "İşe yarayana tutunmak"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "İki dakikalık yavaş nefes",
+          "detail": "Bedenin gerginlik taşıyor. Kısa bir sıfırlama sonraki saati yumuşatabilir.",
+          "cta": "Nefes almaya başla"
+        },
+        "spiral_tool": {
+          "title": "Sarmaldan çık",
+          "detail": "Döngüyü adlandır, sonra onu kırmak için küçük bir adım at.",
+          "cta": "Aracı aç"
+        },
+        "cold_reset": {
+          "title": "Soğuk sıfırlama",
+          "detail": "30 saniyelik soğuk su, harekete geçmeden önce keskinliği alabilir.",
+          "cta": "Soğuk sıfırlamayı dene"
+        },
+        "grief_moment": {
+          "title": "Bir yas anı",
+          "detail": "Taşıdığın şey için sakin bir ritüel. onarmaya gerek yok.",
+          "cta": "Yas anını aç"
+        },
+        "far_away": {
+          "title": "Buraya geri dön",
+          "detail": "Seni tekrar odaya getirecek kısa bir topraklama dizisi.",
+          "cta": "Topraklamayı aç"
+        },
+        "ground_now": {
+          "title": "Bir topraklama anı",
+          "detail": "Ağırlığı hafifletmek için üç yavaş nefes ve nazik bir duyusal çapa.",
+          "detailPrefersCalm": "Seni sakinleştirecek bir şeyin yardımcı olacağını söylemiştin — birkaç yavaş nefes iyi bir başlangıç.",
+          "detailNotManageable": "Bunu yönetmek zor olmuştur — kısa bir topraklama anı başlanacak bir yer.",
+          "cta": "Bir dakika topraklan"
+        },
+        "journal_heavy": {
+          "title": "En ağır olanı yaz",
+          "detail": "Onu kelimelere dök. Birkaç satır bile baskıyı biraz azaltabilir.",
+          "titlePrefersThinking": "Kağıda dökerek düşün",
+          "detailPrefersThinking": "Düşünmene yardım istediğini söylemiştin — yazmak onu çözebilir.",
+          "cta": "Günlüğü aç"
+        },
+        "evening_ritual": {
+          "title": "Kısa bir akşam ritüeli",
+          "detail": "Günü yumuşakça kapat ki yarının inecek bir yeri olsun.",
+          "titlePrefersRest": "Kendine dinlenme izni ver",
+          "detailPrefersRest": "Dinlenmek de bir şey yapmak sayılır — günün yumuşak bir kapanışı.",
+          "cta": "Akşam ritüelini aç"
+        },
+        "capture_win": {
+          "title": "İşe yarayanı kaydet",
+          "detail": "Bugün neyin yardımcı olduğunu not al, zor günlerde ona dönebilirsin.",
+          "cta": "Kısa bir not yaz"
+        },
+        "talk_to_thera": {
+          "title": "Thera'yla konuş",
+          "detail": "Az önce paylaştığın her şeye sahibim. Buradan devam edebiliriz.",
+          "cta": "Thera'yı aç"
+        },
+        "ground_fallback": {
+          "title": "Sakinleşmek için bir dakika",
+          "detail": "Kısa bir topraklama anı iyi bir başlangıç noktası.",
+          "cta": "Bir dakika topraklan"
+        },
+        "journal_fallback": {
+          "title": "Kısa bir günlük notu",
+          "detail": "Aklında olanı birkaç kelimeyle yaz.",
+          "cta": "Günlüğü aç"
+        }
+      }
     }
   },
   "progress": {

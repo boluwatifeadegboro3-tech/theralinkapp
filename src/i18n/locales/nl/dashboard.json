@@ -715,7 +715,18 @@
       "viewMyWellbeing": "Dit is je startpunt → Bekijk mijn welzijn",
       "doneForTodayButton": "Klaar voor vandaag",
       "durationMin": "{{minutes}} min",
-      "exitWithoutActionButton": "Voorlopig overslaan"
+      "exitWithoutActionButton": "Voorlopig overslaan",
+      "whatIHeard": "Wat ik hoorde",
+      "chosenForWhatYouShared": "Gekozen op basis van wat je deelde",
+      "forConcern": "Voor {{concern}}",
+      "whyThisFits": "Waarom dit past: het ondersteunt het deel over {{concern}}.",
+      "talkWithTherapist": "Praat met een therapeut",
+      "when": {
+        "rightNow": "Nu meteen",
+        "today": "Vandaag",
+        "tonight": "Vanavond",
+        "whenReady": "Wanneer je er klaar voor bent"
+      }
     },
     "noticedLabels": {
       "overall": "Over het geheel",
@@ -781,6 +792,87 @@
       "chooseOne": "Kies er één",
       "noneOfThese": "Geen van deze",
       "twoQuickOnesLeft": "Nog twee korte vragen, dan stel ik voor wat nu zou kunnen helpen."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "Een moment voor jou",
+        "settleBody": "Kalmeer eerst het lichaam",
+        "stepOutOfLoop": "Stap uit de kringloop",
+        "letHeatMove": "Laat de hitte wegtrekken",
+        "holdingWeight": "Het gewicht zachtjes dragen",
+        "comeBackHere": "Kom terug naar hier",
+        "softerPace": "Een zachter tempo vandaag",
+        "restoringCapacity": "Wat capaciteit herstellen",
+        "holdingOnToWorking": "Vasthouden aan wat werkt"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "Twee minuten langzaam ademen",
+          "detail": "Je lichaam houdt spanning vast. Een korte reset kan het komende uur verzachten.",
+          "cta": "Begin met ademen"
+        },
+        "spiral_tool": {
+          "title": "Stap uit de spiraal",
+          "detail": "Benoem de kringloop en zet dan een kleine stap om hem te doorbreken.",
+          "cta": "Open de tool"
+        },
+        "cold_reset": {
+          "title": "Een koude reset",
+          "detail": "Een 30 seconden koude waterstraal kan de scherpte eraf halen voordat je handelt.",
+          "cta": "Probeer de koude reset"
+        },
+        "grief_moment": {
+          "title": "Een rouwmoment",
+          "detail": "Een rustig ritueel voor wat je met je meedraagt. niets hoeft opgelost te worden.",
+          "cta": "Open rouwmoment"
+        },
+        "far_away": {
+          "title": "Kom terug naar hier",
+          "detail": "Een korte gronding-sequentie om je terug de kamer in te brengen.",
+          "cta": "Open gronding"
+        },
+        "ground_now": {
+          "title": "Een grondingsmoment",
+          "detail": "Drie langzame ademhalingen en een zacht zintuiglijk anker om het gewicht te verlichten.",
+          "detailPrefersCalm": "Je zei dat iets om je te kalmeren zou helpen — een paar langzame ademhalingen is een goed begin.",
+          "detailNotManageable": "Dit was moeilijk te hanteren — een kort grondingsmoment is een plek om te beginnen.",
+          "cta": "Grond een minuut"
+        },
+        "journal_heavy": {
+          "title": "Schrijf op wat het zwaarst weegt",
+          "detail": "Zet het in woorden. Zelfs een paar regels kunnen wat druk wegnemen.",
+          "titlePrefersThinking": "Denk erover na op papier",
+          "detailPrefersThinking": "Je zei dat je hulp wilde bij het doordenken — het opschrijven kan het ontwarren.",
+          "cta": "Open dagboek"
+        },
+        "evening_ritual": {
+          "title": "Een kort avondritueel",
+          "detail": "Sluit de dag zachtjes af zodat morgen ergens kan landen.",
+          "titlePrefersRest": "Geef jezelf toestemming om te rusten",
+          "detailPrefersRest": "Rusten telt als iets eraan doen — een zachte afsluiting van de dag.",
+          "cta": "Open avondritueel"
+        },
+        "capture_win": {
+          "title": "Leg vast wat werkt",
+          "detail": "Noteer wat vandaag hielp, zodat je erop kunt terugvallen op moeilijkere dagen.",
+          "cta": "Schrijf een korte notitie"
+        },
+        "talk_to_thera": {
+          "title": "Bespreek het met Thera",
+          "detail": "Ik heb alles wat je net deelde. We kunnen vanaf hier verdergaan.",
+          "cta": "Open Thera"
+        },
+        "ground_fallback": {
+          "title": "Een minuut om tot rust te komen",
+          "detail": "Een kort grondingsmoment is een goed startpunt.",
+          "cta": "Grond een minuut"
+        },
+        "journal_fallback": {
+          "title": "Een korte dagboeknotitie",
+          "detail": "Zet in een paar woorden wat er in je opkomt.",
+          "cta": "Open dagboek"
+        }
+      }
     }
   },
   "progress": {

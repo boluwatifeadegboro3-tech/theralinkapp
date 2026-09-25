@@ -716,7 +716,18 @@
       "viewMyWellbeing": "这是你的起点 → 查看我的健康状况",
       "doneForTodayButton": "今天就到这里",
       "durationMin": "{{minutes}} 分钟",
-      "exitWithoutActionButton": "暂时跳过"
+      "exitWithoutActionButton": "暂时跳过",
+      "whatIHeard": "我听到的",
+      "chosenForWhatYouShared": "根据你分享的内容挑选",
+      "forConcern": "针对 {{concern}}",
+      "whyThisFits": "为什么合适：这支持了关于 {{concern}} 的部分。",
+      "talkWithTherapist": "与治疗师交谈",
+      "when": {
+        "rightNow": "现在",
+        "today": "今天",
+        "tonight": "今晚",
+        "whenReady": "准备好的时候"
+      }
     },
     "noticedLabels": {
       "overall": "总体",
@@ -782,6 +793,87 @@
       "chooseOne": "选择一项",
       "noneOfThese": "都不是",
       "twoQuickOnesLeft": "还剩两个简短的问题，之后我会为你建议现在可能有帮助的方法。"
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "给你的一个时刻",
+        "settleBody": "先安定身体",
+        "stepOutOfLoop": "走出循环",
+        "letHeatMove": "让情绪的热度散去",
+        "holdingWeight": "温柔地承载这份重量",
+        "comeBackHere": "回到此刻",
+        "softerPace": "今天放慢节奏",
+        "restoringCapacity": "恢复一些能量",
+        "holdingOnToWorking": "留住那些有效的方法"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "两分钟的缓慢呼吸",
+          "detail": "你的身体正在承受紧张。短暂的调整能让接下来的一小时更轻松。",
+          "cta": "开始呼吸"
+        },
+        "spiral_tool": {
+          "title": "走出螺旋",
+          "detail": "先说出这个循环，然后采取一个小行动打破它。",
+          "cta": "打开工具"
+        },
+        "cold_reset": {
+          "title": "冷水重置",
+          "detail": "30 秒的冷水可以在你行动前缓解激动情绪。",
+          "cta": "尝试冷水重置"
+        },
+        "grief_moment": {
+          "title": "哀伤时刻",
+          "detail": "一个安静的仪式，陪伴你所承受的一切。不需要修复什么。",
+          "cta": "打开哀伤时刻"
+        },
+        "far_away": {
+          "title": "回到此刻",
+          "detail": "一个简短的着地练习，帮助你重新回到当下。",
+          "cta": "打开着地练习"
+        },
+        "ground_now": {
+          "title": "着地时刻",
+          "detail": "三次缓慢的呼吸和一个温和的感官锚点，减轻这份沉重。",
+          "detailPrefersCalm": "你说过让自己平静下来会有帮助——几次缓慢的呼吸是个不错的开始。",
+          "detailNotManageable": "这一直很难应对——一个简短的着地时刻是个开始的地方。",
+          "cta": "花一分钟着地"
+        },
+        "journal_heavy": {
+          "title": "写下最沉重的事",
+          "detail": "把它写成文字。哪怕只有几行也能减轻一些压力。",
+          "titlePrefersThinking": "在纸上理清思路",
+          "detailPrefersThinking": "你说过想要帮助理清思路——写下来能帮你理顺它。",
+          "cta": "打开日记"
+        },
+        "evening_ritual": {
+          "title": "简短的晚间仪式",
+          "detail": "轻柔地结束这一天，让明天有个落脚点。",
+          "titlePrefersRest": "允许自己休息",
+          "detailPrefersRest": "休息也算是一种应对方式——为这一天画上温柔的句号。",
+          "cta": "打开晚间仪式"
+        },
+        "capture_win": {
+          "title": "记录下有效的方法",
+          "detail": "记下今天帮到你的事情，以便在更艰难的日子里回顾。",
+          "cta": "写一条简短的笔记"
+        },
+        "talk_to_thera": {
+          "title": "和 Thera 聊一聊",
+          "detail": "我已经知道了你刚分享的一切。我们可以从这里继续。",
+          "cta": "打开 Thera"
+        },
+        "ground_fallback": {
+          "title": "花一分钟安定下来",
+          "detail": "一个简短的着地时刻是个不错的开始。",
+          "cta": "花一分钟着地"
+        },
+        "journal_fallback": {
+          "title": "简短的日记",
+          "detail": "把你心里想的写下几句话。",
+          "cta": "打开日记"
+        }
+      }
     }
   },
   "progress": {

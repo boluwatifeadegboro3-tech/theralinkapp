@@ -716,7 +716,18 @@
       "talkToTheraAboutThis": "Nói chuyện với Thera về điều này",
       "viewMyWellbeing": "Đây là điểm khởi đầu của bạn → Xem sức khỏe tinh thần của tôi",
       "doneForTodayButton": "Xong cho hôm nay",
-      "exitWithoutActionButton": "Bỏ qua lúc này"
+      "exitWithoutActionButton": "Bỏ qua lúc này",
+      "whatIHeard": "Điều mình đã nghe",
+      "chosenForWhatYouShared": "Được chọn dựa trên những gì bạn đã chia sẻ",
+      "forConcern": "Dành cho {{concern}}",
+      "whyThisFits": "Tại sao điều này phù hợp: nó hỗ trợ phần liên quan đến {{concern}}.",
+      "talkWithTherapist": "Nói chuyện với nhà trị liệu",
+      "when": {
+        "rightNow": "Ngay bây giờ",
+        "today": "Hôm nay",
+        "tonight": "Tối nay",
+        "whenReady": "Khi bạn sẵn sàng"
+      }
     },
     "noticedLabels": {
       "overall": "Nhìn chung",
@@ -781,6 +792,87 @@
       "chooseOne": "Chọn một",
       "noneOfThese": "Không phải điều nào trong số này",
       "twoQuickOnesLeft": "Còn hai câu nhanh nữa, sau đó tôi sẽ gợi ý điều có thể giúp ích ngay bây giờ."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "Một khoảnh khắc cho bạn",
+        "settleBody": "Ổn định cơ thể trước",
+        "stepOutOfLoop": "Thoát khỏi vòng lặp",
+        "letHeatMove": "Để cơn nóng giận lắng xuống",
+        "holdingWeight": "Ôm lấy gánh nặng một cách nhẹ nhàng",
+        "comeBackHere": "Quay trở lại đây",
+        "softerPace": "Một nhịp độ nhẹ nhàng hơn hôm nay",
+        "restoringCapacity": "Khôi phục lại một chút năng lượng",
+        "holdingOnToWorking": "Giữ lấy những gì đang hiệu quả"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "Hai phút thở chậm",
+          "detail": "Cơ thể bạn đang giữ căng thẳng. Một sự đặt lại ngắn có thể làm dịu giờ tiếp theo.",
+          "cta": "Bắt đầu thở"
+        },
+        "spiral_tool": {
+          "title": "Thoát khỏi vòng xoáy",
+          "detail": "Gọi tên vòng lặp, sau đó thực hiện một hành động nhỏ để phá vỡ nó.",
+          "cta": "Mở công cụ"
+        },
+        "cold_reset": {
+          "title": "Một sự đặt lại lạnh",
+          "detail": "30 giây nước lạnh có thể làm dịu bớt trước khi bạn hành động.",
+          "cta": "Thử đặt lại bằng nước lạnh"
+        },
+        "grief_moment": {
+          "title": "Một khoảnh khắc đau buồn",
+          "detail": "Một nghi thức yên tĩnh cho những gì bạn đang mang. không cần phải sửa chữa gì cả.",
+          "cta": "Mở khoảnh khắc đau buồn"
+        },
+        "far_away": {
+          "title": "Quay trở lại đây",
+          "detail": "Một chuỗi neo giữ ngắn để đưa bạn trở lại căn phòng.",
+          "cta": "Mở bài neo giữ"
+        },
+        "ground_now": {
+          "title": "Một khoảnh khắc neo giữ",
+          "detail": "Ba hơi thở chậm và một điểm neo cảm giác nhẹ nhàng để làm dịu gánh nặng.",
+          "detailPrefersCalm": "Bạn đã nói điều gì đó giúp bạn bình tĩnh sẽ hữu ích — vài hơi thở chậm là một khởi đầu tốt.",
+          "detailNotManageable": "Điều này đã khó kiểm soát — một khoảnh khắc neo giữ ngắn là nơi để bắt đầu.",
+          "cta": "Neo giữ trong một phút"
+        },
+        "journal_heavy": {
+          "title": "Viết ra điều nặng nề nhất",
+          "detail": "Đặt nó vào lời văn. Chỉ vài dòng cũng có thể giảm bớt áp lực.",
+          "titlePrefersThinking": "Suy nghĩ qua việc viết",
+          "detailPrefersThinking": "Bạn đã nói muốn được giúp suy nghĩ thấu đáo — viết ra có thể gỡ rối nó.",
+          "cta": "Mở nhật ký"
+        },
+        "evening_ritual": {
+          "title": "Một nghi thức buổi tối ngắn",
+          "detail": "Khép lại ngày một cách nhẹ nhàng để ngày mai có nơi để hạ cánh.",
+          "titlePrefersRest": "Cho phép bản thân nghỉ ngơi",
+          "detailPrefersRest": "Nghỉ ngơi cũng được tính là làm điều gì đó về việc này — một sự khép lại nhẹ nhàng cho ngày hôm nay.",
+          "cta": "Mở nghi thức buổi tối"
+        },
+        "capture_win": {
+          "title": "Ghi lại điều đang hiệu quả",
+          "detail": "Ghi chú điều gì đã giúp ích hôm nay để bạn có thể quay lại vào những ngày khó khăn hơn.",
+          "cta": "Viết một ghi chú ngắn"
+        },
+        "talk_to_thera": {
+          "title": "Nói chuyện với Thera về điều này",
+          "detail": "Mình đã có tất cả những gì bạn vừa chia sẻ. Chúng ta có thể tiếp tục từ đây.",
+          "cta": "Mở Thera"
+        },
+        "ground_fallback": {
+          "title": "Một phút để ổn định lại",
+          "detail": "Một khoảnh khắc neo giữ ngắn là một điểm khởi đầu tốt.",
+          "cta": "Neo giữ trong một phút"
+        },
+        "journal_fallback": {
+          "title": "Một ghi chú nhật ký ngắn",
+          "detail": "Viết ra vài từ về điều đang ở trong tâm trí bạn.",
+          "cta": "Mở nhật ký"
+        }
+      }
     }
   },
   "progress": {

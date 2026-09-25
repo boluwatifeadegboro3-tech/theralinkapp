@@ -715,7 +715,18 @@
       "viewMyWellbeing": "이것이 당신의 출발점이에요 → 내 웰빙 보기",
       "doneForTodayButton": "오늘은 여기까지",
       "durationMin": "{{minutes}}분",
-      "exitWithoutActionButton": "나중에 하기"
+      "exitWithoutActionButton": "나중에 하기",
+      "whatIHeard": "제가 들은 것",
+      "chosenForWhatYouShared": "당신이 공유한 내용을 바탕으로 선택됨",
+      "forConcern": "{{concern}}을(를) 위해",
+      "whyThisFits": "이것이 맞는 이유: {{concern}}에 관한 부분을 뒷받침합니다.",
+      "talkWithTherapist": "치료사와 이야기하기",
+      "when": {
+        "rightNow": "지금 바로",
+        "today": "오늘",
+        "tonight": "오늘 밤",
+        "whenReady": "준비가 되었을 때"
+      }
     },
     "noticedLabels": {
       "overall": "전반적으로",
@@ -781,6 +792,87 @@
       "chooseOne": "하나 선택하기",
       "noneOfThese": "해당 없음",
       "twoQuickOnesLeft": "두 개만 더 여쭤보고, 지금 도움이 될 만한 것을 제안해 드릴게요."
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "당신을 위한 시간",
+        "settleBody": "먼저 몸을 진정시키기",
+        "stepOutOfLoop": "고리에서 벗어나기",
+        "letHeatMove": "열기가 지나가게 두기",
+        "holdingWeight": "그 무게를 부드럽게 안기",
+        "comeBackHere": "지금 여기로 돌아오기",
+        "softerPace": "오늘은 조금 더 부드러운 속도로",
+        "restoringCapacity": "여력을 조금 되찾기",
+        "holdingOnToWorking": "효과가 있는 것을 붙잡기"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "2분간 천천히 호흡하기",
+          "detail": "몸이 긴장을 붙잡고 있어요. 짧은 리셋이 다음 한 시간을 편하게 해줄 수 있어요.",
+          "cta": "호흡 시작하기"
+        },
+        "spiral_tool": {
+          "title": "소용돌이에서 벗어나기",
+          "detail": "그 고리에 이름을 붙이고, 그것을 끊을 작은 행동을 취해보세요.",
+          "cta": "도구 열기"
+        },
+        "cold_reset": {
+          "title": "차가운 리셋",
+          "detail": "30초간의 찬물이 행동하기 전에 격한 감정을 가라앉힐 수 있어요.",
+          "cta": "차가운 리셋 시도하기"
+        },
+        "grief_moment": {
+          "title": "애도의 순간",
+          "detail": "당신이 짊어진 것을 위한 조용한 의식. 고칠 필요는 없어요.",
+          "cta": "애도의 순간 열기"
+        },
+        "far_away": {
+          "title": "지금 여기로 돌아오기",
+          "detail": "다시 방으로 돌아오게 해주는 짧은 그라운딩 과정.",
+          "cta": "그라운딩 열기"
+        },
+        "ground_now": {
+          "title": "그라운딩의 순간",
+          "detail": "천천히 세 번의 호흡과 무게를 덜어주는 부드러운 감각적 닻.",
+          "detailPrefersCalm": "진정시켜 줄 무언가가 도움이 될 거라고 하셨죠 — 천천히 몇 번 호흡하는 것이 좋은 시작이에요.",
+          "detailNotManageable": "다루기 힘드셨죠 — 짧은 그라운딩의 순간이 시작할 곳이에요.",
+          "cta": "1분간 그라운딩하기"
+        },
+        "journal_heavy": {
+          "title": "가장 무거운 것을 적어보기",
+          "detail": "말로 표현해보세요. 몇 줄만으로도 압박감이 조금 줄어들 수 있어요.",
+          "titlePrefersThinking": "종이에 생각을 정리해보기",
+          "detailPrefersThinking": "생각을 정리하는 데 도움이 필요하다고 하셨죠 — 적어보면 엉킨 생각이 풀릴 수 있어요.",
+          "cta": "저널 열기"
+        },
+        "evening_ritual": {
+          "title": "짧은 저녁 의식",
+          "detail": "내일이 착지할 곳이 있도록 하루를 부드럽게 마무리하세요.",
+          "titlePrefersRest": "스스로에게 쉴 것을 허락하기",
+          "detailPrefersRest": "쉬는 것도 무언가를 하는 것으로 쳐요 — 하루의 부드러운 마무리로.",
+          "cta": "저녁 의식 열기"
+        },
+        "capture_win": {
+          "title": "효과가 있는 것을 기록하기",
+          "detail": "오늘 도움이 된 것을 적어두면 힘든 날 다시 볼 수 있어요.",
+          "cta": "짧은 메모 작성하기"
+        },
+        "talk_to_thera": {
+          "title": "Thera와 이야기 나누기",
+          "detail": "방금 공유해주신 내용을 모두 알고 있어요. 여기서부터 계속 이어갈 수 있어요.",
+          "cta": "Thera 열기"
+        },
+        "ground_fallback": {
+          "title": "진정하는 데 1분",
+          "detail": "짧은 그라운딩의 순간이 시작하기 좋은 곳이에요.",
+          "cta": "1분간 그라운딩하기"
+        },
+        "journal_fallback": {
+          "title": "짧은 저널 메모",
+          "detail": "마음에 있는 것을 몇 마디로 적어보세요.",
+          "cta": "저널 열기"
+        }
+      }
     }
   },
   "progress": {

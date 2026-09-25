@@ -716,7 +716,18 @@
       "viewMyWellbeing": "これがあなたの出発点です → 自分のウェルビーイングを見る",
       "doneForTodayButton": "今日は終わり",
       "durationMin": "{{minutes}}分",
-      "exitWithoutActionButton": "今はスキップ"
+      "exitWithoutActionButton": "今はスキップ",
+      "whatIHeard": "私が聞いたこと",
+      "chosenForWhatYouShared": "あなたが共有してくれた内容に基づいて選択",
+      "forConcern": "{{concern}}のために",
+      "whyThisFits": "これが合う理由：{{concern}}に関する部分をサポートします。",
+      "talkWithTherapist": "セラピストと話す",
+      "when": {
+        "rightNow": "今すぐ",
+        "today": "今日",
+        "tonight": "今夜",
+        "whenReady": "準備ができたときに"
+      }
     },
     "noticedLabels": {
       "overall": "全体的に",
@@ -782,6 +793,87 @@
       "chooseOne": "1つ選んでください",
       "noneOfThese": "どれも当てはまりません",
       "twoQuickOnesLeft": "あと2つだけ簡単な質問があります。そのあと、今役立ちそうなことをご提案します。"
+    },
+    "nextSteps": {
+      "themes": {
+        "default": "あなたのための時間",
+        "settleBody": "まず体を落ち着かせる",
+        "stepOutOfLoop": "ループから抜け出す",
+        "letHeatMove": "熱を発散させる",
+        "holdingWeight": "重さをそっと抱える",
+        "comeBackHere": "今ここに戻る",
+        "softerPace": "今日は少しゆるやかなペースで",
+        "restoringCapacity": "余力を取り戻す",
+        "holdingOnToWorking": "うまくいっていることを大切にする"
+      },
+      "candidates": {
+        "breathe_now": {
+          "title": "2分間のゆっくりした呼吸",
+          "detail": "体が緊張を抱えています。短いリセットで次の1時間が楽になります。",
+          "cta": "呼吸を始める"
+        },
+        "spiral_tool": {
+          "title": "スパイラルから抜け出す",
+          "detail": "ループに名前をつけて、それを断ち切る小さな行動を取りましょう。",
+          "cta": "ツールを開く"
+        },
+        "cold_reset": {
+          "title": "冷たいリセット",
+          "detail": "30秒の冷水が、行動する前に高ぶりを鎮めてくれます。",
+          "cta": "冷たいリセットを試す"
+        },
+        "grief_moment": {
+          "title": "悲しみの時間",
+          "detail": "あなたが抱えているもののための静かな儀式。何かを直す必要はありません。",
+          "cta": "悲しみの時間を開く"
+        },
+        "far_away": {
+          "title": "今ここに戻る",
+          "detail": "短いグラウンディングの手順で、今この部屋に戻ってきましょう。",
+          "cta": "グラウンディングを開く"
+        },
+        "ground_now": {
+          "title": "グラウンディングの時間",
+          "detail": "ゆっくりした呼吸を3回と、重さを和らげる優しい感覚のアンカー。",
+          "detailPrefersCalm": "落ち着けるものが助けになると言っていましたね — ゆっくりした呼吸から始めるのがよいでしょう。",
+          "detailNotManageable": "これは対処が難しかったですね — 短いグラウンディングの時間から始めましょう。",
+          "cta": "1分間グラウンディングする"
+        },
+        "journal_heavy": {
+          "title": "一番重いことを書き出す",
+          "detail": "言葉にしてみましょう。数行でも重さを少し軽くできます。",
+          "titlePrefersThinking": "紙の上で考えてみる",
+          "detailPrefersThinking": "考えを整理する手伝いが欲しいと言っていましたね — 書き出すことで整理できます。",
+          "cta": "ジャーナルを開く"
+        },
+        "evening_ritual": {
+          "title": "短い夜の儀式",
+          "detail": "一日を優しく締めくくり、明日が着地できる場所を作りましょう。",
+          "titlePrefersRest": "自分を休ませることを許す",
+          "detailPrefersRest": "休むことも何かをすることのひとつです — 一日の優しい締めくくりに。",
+          "cta": "夜の儀式を開く"
+        },
+        "capture_win": {
+          "title": "うまくいったことを記録する",
+          "detail": "今日助けになったことをメモして、大変な日に振り返れるようにしましょう。",
+          "cta": "短いメモを書く"
+        },
+        "talk_to_thera": {
+          "title": "Theraと話してみる",
+          "detail": "あなたが今共有してくれたことはすべて把握しています。ここから続けていきましょう。",
+          "cta": "Theraを開く"
+        },
+        "ground_fallback": {
+          "title": "落ち着くための1分間",
+          "detail": "短いグラウンディングの時間から始めるのがよいでしょう。",
+          "cta": "1分間グラウンディングする"
+        },
+        "journal_fallback": {
+          "title": "短いジャーナルメモ",
+          "detail": "心にあることを言葉にしてみましょう。",
+          "cta": "ジャーナルを開く"
+        }
+      }
     }
   },
   "progress": {
