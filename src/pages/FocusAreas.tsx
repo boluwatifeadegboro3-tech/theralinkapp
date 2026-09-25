@@ -32,6 +32,12 @@ export default function FocusAreas() {
   const [customDraft, setCustomDraft] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [saveVisible, setSaveVisible] = useState(false);
+  useEffect(() => {
+    if (saving) { setSaveVisible(true); return; }
+    const id = window.setTimeout(() => setSaveVisible(false), 600);
+    return () => window.clearTimeout(id);
+  }, [saving]);
   const saveTimer = useRef<number | null>(null);
 
   // Load current
