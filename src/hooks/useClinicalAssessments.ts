@@ -1,4 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
+import type { TFunction } from 'i18next';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -19,70 +21,38 @@ export interface ClinicalAssessment {
 
 export interface AssessmentQuestion {
   id: number;
-  text: string;
   reverseScored?: boolean; // for CORE-10 wellbeing items
+}
+
+/** Resolves a question's text from assessments:clinicalQuestions.<type>.<id> at render time, in the app's current language. */
+function questionText(t: TFunction, type: AssessmentType, id: number): string {
+  return t(`assessments:clinicalQuestions.${type}.${id}`);
+}
+
+function withText(t: TFunction, type: AssessmentType, questions: AssessmentQuestion[]): (AssessmentQuestion & { text: string })[] {
+  return questions.map((q) => ({ ...q, text: questionText(t, type, q.id) }));
 }
 
 // PHQ-9 Questions (Patient Health Questionnaire-9)
 export const PHQ9_QUESTIONS: AssessmentQuestion[] = [
-  { id: 1, text: "Little interest or pleasure in doing things" },
-  { id: 2, text: "Feeling down, depressed, or hopeless" },
-  { id: 3, text: "Trouble falling or staying asleep, or sleeping too much" },
-  { id: 4, text: "Feeling tired or having little energy" },
-  { id: 5, text: "Poor appetite or overeating" },
-  { id: 6, text: "Feeling bad about yourself. or that you are a failure or have let yourself or your family down" },
-  { id: 7, text: "Trouble concentrating on things, such as reading the newspaper or watching television" },
-  { id: 8, text: "Moving or speaking so slowly that other people could have noticed? Or the opposite. being so fidgety or restless that you have been moving around a lot more than usual" },
-  { id: 9, text: "Thoughts that you would be better off dead or of hurting yourself in some way" },
+  { id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }, { id: 6 }, { id: 7 }, { id: 8 }, { id: 9 },
 ];
 
 // GAD-7 Questions (Generalized Anxiety Disorder-7)
 export const GAD7_QUESTIONS: AssessmentQuestion[] = [
-  { id: 1, text: "Feeling nervous, anxious, or on edge" },
-  { id: 2, text: "Not being able to stop or control worrying" },
-  { id: 3, text: "Worrying too much about different things" },
-  { id: 4, text: "Trouble relaxing" },
-  { id: 5, text: "Being so restless that it's hard to sit still" },
-  { id: 6, text: "Becoming easily annoyed or irritable" },
-  { id: 7, text: "Feeling afraid as if something awful might happen" },
+  { id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 }, { id: 6 }, { id: 7 },
 ];
 
 // WHO-5 Questions (WHO Wellbeing Index)
 export const WHO5_QUESTIONS: AssessmentQuestion[] = [
-  { id: 1, text: "I have felt cheerful and in good spirits" },
-  { id: 2, text: "I have felt calm and relaxed" },
-  { id: 3, text: "I have felt active and vigorous" },
-  { id: 4, text: "I woke up feeling fresh and rested" },
-  { id: 5, text: "My daily life has been filled with things that interest me" },
+  { id: 1 }, { id: 2 }, { id: 3 }, { id: 4 }, { id: 5 },
 ];
 
 // DASS-21 Questions (Depression Anxiety Stress Scales — 21 items)
 // Items 1,3,5,10,13,16,17 → Depression subscale (0-indexed: 0,2,4,9,12,15,16)
 // Items 2,4,7,9,15,19,20 → Anxiety subscale (0-indexed: 1,3,6,8,14,18,19)
 // Items 6,8,11,12,14,18,21 → Stress subscale (0-indexed: 5,7,10,11,13,17,20)
-export const DASS21_QUESTIONS: AssessmentQuestion[] = [
-  { id: 1,  text: "I found it hard to wind down" },
-  { id: 2,  text: "I was aware of dryness of my mouth" },
-  { id: 3,  text: "I couldn't seem to experience any positive feeling at all" },
-  { id: 4,  text: "I experienced breathing difficulty (e.g., excessively rapid breathing, breathlessness in the absence of physical exertion)" },
-  { id: 5,  text: "I found it difficult to work up the initiative to do things" },
-  { id: 6,  text: "I tended to over-react to situations" },
-  { id: 7,  text: "I experienced trembling (e.g., in the hands)" },
-  { id: 8,  text: "I felt that I was using a lot of nervous energy" },
-  { id: 9,  text: "I was worried about situations in which I might panic and make a fool of myself" },
-  { id: 10, text: "I felt that I had nothing to look forward to" },
-  { id: 11, text: "I found myself getting agitated" },
-  { id: 12, text: "I found it difficult to relax" },
-  { id: 13, text: "I felt down-hearted and blue" },
-  { id: 14, text: "I was intolerant of anything that kept me from getting on with what I was doing" },
-  { id: 15, text: "I felt I was close to panic" },
-  { id: 16, text: "I was unable to become enthusiastic about anything" },
-  { id: 17, text: "I felt I wasn't worth much as a person" },
-  { id: 18, text: "I felt that I was rather touchy" },
-  { id: 19, text: "I was aware of the action of my heart in the absence of physical exertion (e.g., sense of heart rate increase, heart missing a beat)" },
-  { id: 20, text: "I felt scared without any good reason" },
-  { id: 21, text: "I felt that life was meaningless" },
-];
+export const DASS21_QUESTIONS: AssessmentQuestion[] = Array.from({ length: 21 }, (_, i) => ({ id: i + 1 }));
 
 // DASS-21 subscale indices (0-indexed)
 export const DASS21_DEPRESSION_INDICES = [2, 4, 9, 12, 15, 16, 20];
@@ -108,73 +78,71 @@ export function getDASS21Subscores(responses: number[]): DASS21Subscores {
 // CORE-10 Questions (10 items, 0–4 scale)
 // Items 1 & 5 are positively worded → reverse-scored (4 − response)
 export const CORE10_QUESTIONS: AssessmentQuestion[] = [
-  { id: 1,  text: "I have felt OK about myself", reverseScored: true },
-  { id: 2,  text: "I have felt unable to stop sad feelings" },
-  { id: 3,  text: "I have been troubled by physical aches and pains" },
-  { id: 4,  text: "I have felt frightened or full of dread" },
-  { id: 5,  text: "I have felt able to cope when things go wrong", reverseScored: true },
-  { id: 6,  text: "I have been troubled by unwanted thoughts, feelings or memories" },
-  { id: 7,  text: "I have felt not wanted by anyone" },
-  { id: 8,  text: "I have had thoughts of hurting myself" },
-  { id: 9,  text: "I have felt like screaming or crying" },
-  { id: 10, text: "I have felt like things are hopeless" },
+  { id: 1, reverseScored: true },
+  { id: 2 }, { id: 3 }, { id: 4 },
+  { id: 5, reverseScored: true },
+  { id: 6 }, { id: 7 }, { id: 8 }, { id: 9 }, { id: 10 },
 ];
 
-export const RESPONSE_OPTIONS = [
-  { value: 0, label: "Not at all" },
-  { value: 1, label: "Several days" },
-  { value: 2, label: "More than half the days" },
-  { value: 3, label: "Nearly every day" },
-];
+function fourPointOptions(t: TFunction) {
+  return [
+    { value: 0, label: t('assessments:options.notAtAll') },
+    { value: 1, label: t('assessments:options.severalDays') },
+    { value: 2, label: t('assessments:options.moreThanHalf') },
+    { value: 3, label: t('assessments:options.nearlyEveryDay') },
+  ];
+}
 
 // WHO-5 uses a 0–5 scale
-export const WHO5_RESPONSE_OPTIONS = [
-  { value: 0, label: "At no time" },
-  { value: 1, label: "Some of the time" },
-  { value: 2, label: "Less than half the time" },
-  { value: 3, label: "More than half the time" },
-  { value: 4, label: "Most of the time" },
-  { value: 5, label: "All of the time" },
-];
+function who5Options(t: TFunction) {
+  return [
+    { value: 0, label: t('assessments:clinicalOptions.who5.atNoTime') },
+    { value: 1, label: t('assessments:clinicalOptions.who5.someOfTime') },
+    { value: 2, label: t('assessments:clinicalOptions.who5.lessThanHalf') },
+    { value: 3, label: t('assessments:clinicalOptions.who5.moreThanHalf') },
+    { value: 4, label: t('assessments:clinicalOptions.who5.mostOfTime') },
+    { value: 5, label: t('assessments:clinicalOptions.who5.allOfTime') },
+  ];
+}
 
 // DASS-21 uses a 0–3 frequency scale
-export const DASS21_RESPONSE_OPTIONS = [
-  { value: 0, label: "Did not apply to me at all" },
-  { value: 1, label: "Applied to me to some degree, or some of the time" },
-  { value: 2, label: "Applied to me to a considerable degree, or a good part of the time" },
-  { value: 3, label: "Applied to me very much, or most of the time" },
-];
+function dass21Options(t: TFunction) {
+  return [
+    { value: 0, label: t('assessments:clinicalOptions.dass21.didNotApply') },
+    { value: 1, label: t('assessments:clinicalOptions.dass21.someDegree') },
+    { value: 2, label: t('assessments:clinicalOptions.dass21.considerableDegree') },
+    { value: 3, label: t('assessments:clinicalOptions.dass21.veryMuch') },
+  ];
+}
 
 // CORE-10 uses a 0–4 frequency scale
-export const CORE10_RESPONSE_OPTIONS = [
-  { value: 0, label: "Not at all" },
-  { value: 1, label: "Only occasionally" },
-  { value: 2, label: "Sometimes" },
-  { value: 3, label: "Often" },
-  { value: 4, label: "Most or all of the time" },
-];
+function core10Options(t: TFunction) {
+  return [
+    { value: 0, label: t('assessments:clinicalOptions.core10.notAtAll') },
+    { value: 1, label: t('assessments:clinicalOptions.core10.onlyOccasionally') },
+    { value: 2, label: t('assessments:clinicalOptions.core10.sometimes') },
+    { value: 3, label: t('assessments:clinicalOptions.core10.often') },
+    { value: 4, label: t('assessments:clinicalOptions.core10.mostOrAll') },
+  ];
+}
 
 // ORS Questions (Outcome Rating Scale — 4 visual analog items, 0–10)
 export const ORS_QUESTIONS: AssessmentQuestion[] = [
-  { id: 1, text: "Individually. Personal wellbeing" },
-  { id: 2, text: "Interpersonally. How well things are going in close relationships" },
-  { id: 3, text: "Socially. Satisfaction with work, school, friendships" },
-  { id: 4, text: "Overall. General sense of wellbeing" },
+  { id: 1 }, { id: 2 }, { id: 3 }, { id: 4 },
 ];
 
 // SRS Questions (Session Rating Scale — 4 visual analog items, 0–10)
 export const SRS_QUESTIONS: AssessmentQuestion[] = [
-  { id: 1, text: "Relationship. I felt heard, understood, and respected" },
-  { id: 2, text: "Goals and Topics. We worked on and talked about what I wanted" },
-  { id: 3, text: "Approach or Method. The therapist's approach is a good fit for me" },
-  { id: 4, text: "Overall. Overall, today's session was right for me" },
+  { id: 1 }, { id: 2 }, { id: 3 }, { id: 4 },
 ];
 
 // ORS/SRS use a 0–10 visual analog scale
-export const VAS_RESPONSE_OPTIONS = Array.from({ length: 11 }, (_, i) => ({
-  value: i,
-  label: i === 0 ? 'Not at all' : i === 10 ? 'Very much' : String(i),
-}));
+function vasOptions(t: TFunction) {
+  return Array.from({ length: 11 }, (_, i) => ({
+    value: i,
+    label: i === 0 ? t('assessments:clinicalOptions.vasMin') : i === 10 ? t('assessments:clinicalOptions.vasMax') : String(i),
+  }));
+}
 
 // ─── Severity functions ───────────────────────────────────────────────────────
 
@@ -279,25 +247,12 @@ export function getSRSSeverity(score: number): SeverityLevel {
 
 // ─── Label & colour helpers ───────────────────────────────────────────────────
 
-export function getSeverityLabel(severity: SeverityLevel, isWho5 = false): string {
+export function getSeverityLabel(t: TFunction, severity: SeverityLevel, isWho5 = false): string {
   if (isWho5) {
-    const labels: Record<SeverityLevel, string> = {
-      minimal: 'Good',
-      mild: 'Moderate',
-      moderate: 'Low',
-      moderately_severe: 'Low',
-      severe: 'Very Low',
-    };
-    return labels[severity];
+    return t(`assessments:clinicalSeverity.who5.${severity}`);
   }
-  const labels: Record<SeverityLevel, string> = {
-    minimal: 'Minimal',
-    mild: 'Mild',
-    moderate: 'Moderate',
-    moderately_severe: 'Moderately Severe',
-    severe: 'Severe',
-  };
-  return labels[severity];
+  const key = severity === 'moderately_severe' ? 'moderatelySevere' : severity;
+  return t(`assessments:results.${key}`);
 }
 
 export function getSeverityColor(severity: SeverityLevel, isWho5 = false): string {
@@ -344,16 +299,17 @@ export function getSeverityBgColor(severity: SeverityLevel, isWho5 = false): str
 
 // ─── Assessment info map ──────────────────────────────────────────────────────
 
-export function getAssessmentInfo(type: AssessmentType) {
+export function getAssessmentInfo(t: TFunction, type: AssessmentType) {
+  const info = (key: 'name' | 'fullName' | 'description') => t(`assessments:clinicalInfo.${type}.${key}`);
   if (type === 'phq9') {
     return {
-      name: 'PHQ-9',
-      fullName: 'Patient Health Questionnaire-9',
-      description: 'A validated screening tool for depression severity',
-      questions: PHQ9_QUESTIONS,
+      name: info('name'),
+      fullName: info('fullName'),
+      description: info('description'),
+      questions: withText(t, type, PHQ9_QUESTIONS),
       maxScore: 27,
       getSeverity: getPHQ9Severity,
-      responseOptions: RESPONSE_OPTIONS,
+      responseOptions: fourPointOptions(t),
       isInverted: false,
       isDASS21: false,
       isCORE10: false,
@@ -361,13 +317,13 @@ export function getAssessmentInfo(type: AssessmentType) {
   }
   if (type === 'who5') {
     return {
-      name: 'WHO-5',
-      fullName: 'WHO Wellbeing Index',
-      description: 'A validated measure of positive psychological wellbeing',
-      questions: WHO5_QUESTIONS,
+      name: info('name'),
+      fullName: info('fullName'),
+      description: info('description'),
+      questions: withText(t, type, WHO5_QUESTIONS),
       maxScore: 25,
       getSeverity: getWHO5Severity,
-      responseOptions: WHO5_RESPONSE_OPTIONS,
+      responseOptions: who5Options(t),
       isInverted: true,
       isDASS21: false,
       isCORE10: false,
@@ -375,13 +331,13 @@ export function getAssessmentInfo(type: AssessmentType) {
   }
   if (type === 'dass21') {
     return {
-      name: 'DASS-21',
-      fullName: 'Depression Anxiety Stress Scales (21-item)',
-      description: 'Measures depression, anxiety, and stress across three validated subscales',
-      questions: DASS21_QUESTIONS,
+      name: info('name'),
+      fullName: info('fullName'),
+      description: info('description'),
+      questions: withText(t, type, DASS21_QUESTIONS),
       maxScore: 63,
       getSeverity: getDASS21Severity,
-      responseOptions: DASS21_RESPONSE_OPTIONS,
+      responseOptions: dass21Options(t),
       isInverted: false,
       isDASS21: true,
       isCORE10: false,
@@ -389,13 +345,13 @@ export function getAssessmentInfo(type: AssessmentType) {
   }
   if (type === 'core10') {
     return {
-      name: 'CORE-10',
-      fullName: 'Clinical Outcomes in Routine Evaluation (10-item)',
-      description: 'A BACP-aligned measure of general psychological distress, widely used in UK therapy',
-      questions: CORE10_QUESTIONS,
+      name: info('name'),
+      fullName: info('fullName'),
+      description: info('description'),
+      questions: withText(t, type, CORE10_QUESTIONS),
       maxScore: 40,
       getSeverity: getCORE10Severity,
-      responseOptions: CORE10_RESPONSE_OPTIONS,
+      responseOptions: core10Options(t),
       isInverted: false,
       isDASS21: false,
       isCORE10: true,
@@ -403,13 +359,13 @@ export function getAssessmentInfo(type: AssessmentType) {
   }
   if (type === 'ors') {
     return {
-      name: 'ORS',
-      fullName: 'Outcome Rating Scale',
-      description: 'A brief 4-item visual analog measure of client functioning. designed for the start of each session',
-      questions: ORS_QUESTIONS,
+      name: info('name'),
+      fullName: info('fullName'),
+      description: info('description'),
+      questions: withText(t, type, ORS_QUESTIONS),
       maxScore: 40,
       getSeverity: getORSSeverity,
-      responseOptions: VAS_RESPONSE_OPTIONS,
+      responseOptions: vasOptions(t),
       isInverted: true,
       isDASS21: false,
       isCORE10: false,
@@ -417,13 +373,13 @@ export function getAssessmentInfo(type: AssessmentType) {
   }
   if (type === 'srs') {
     return {
-      name: 'SRS',
-      fullName: 'Session Rating Scale',
-      description: 'A brief 4-item visual analog measure of therapeutic alliance. designed for the end of each session',
-      questions: SRS_QUESTIONS,
+      name: info('name'),
+      fullName: info('fullName'),
+      description: info('description'),
+      questions: withText(t, type, SRS_QUESTIONS),
       maxScore: 40,
       getSeverity: getSRSSeverity,
-      responseOptions: VAS_RESPONSE_OPTIONS,
+      responseOptions: vasOptions(t),
       isInverted: true,
       isDASS21: false,
       isCORE10: false,
@@ -431,13 +387,13 @@ export function getAssessmentInfo(type: AssessmentType) {
   }
   // gad7 default
   return {
-    name: 'GAD-7',
-    fullName: 'Generalized Anxiety Disorder-7',
-    description: 'A validated screening tool for anxiety severity',
-    questions: GAD7_QUESTIONS,
+    name: info('name'),
+    fullName: info('fullName'),
+    description: info('description'),
+    questions: withText(t, type, GAD7_QUESTIONS),
     maxScore: 21,
     getSeverity: getGAD7Severity,
-    responseOptions: RESPONSE_OPTIONS,
+    responseOptions: fourPointOptions(t),
     isInverted: false,
     isDASS21: false,
     isCORE10: false,
@@ -449,6 +405,7 @@ export function getAssessmentInfo(type: AssessmentType) {
 export function useClinicalAssessments(clientId?: string) {
   const { user } = useAuth();
   const { toast } = useToast();
+  const { t } = useTranslation('assessments');
   const [assessments, setAssessments] = useState<ClinicalAssessment[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -497,7 +454,7 @@ export function useClinicalAssessments(clientId?: string) {
       totalScore = responses.reduce((sum, r) => sum + r, 0);
     }
 
-    const info = getAssessmentInfo(type);
+    const info = getAssessmentInfo(t, type);
     const severity = info.getSeverity(totalScore);
 
     const { data, error } = await supabase
@@ -522,12 +479,16 @@ export function useClinicalAssessments(clientId?: string) {
     setAssessments(prev => [newAssessment, ...prev]);
 
     toast({
-      title: 'Assessment completed',
-      description: `Your ${info.name} score is ${totalScore} (${getSeverityLabel(severity)})`,
+      title: t('toasts.assessmentCompletedTitle'),
+      description: t('toasts.assessmentCompletedDescription', {
+        name: info.name,
+        score: totalScore,
+        severity: getSeverityLabel(t, severity),
+      }),
     });
 
     return newAssessment;
-  }, [user, toast]);
+  }, [user, toast, t]);
 
   const getLatestAssessment = useCallback((type: AssessmentType) => {
     return assessments.find(a => a.assessment_type === type);

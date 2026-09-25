@@ -38,7 +38,21 @@
     "trends": "Xu hướng theo thời gian",
     "improvement": "Cải thiện",
     "decline": "Suy giảm",
-    "noChange": "Không thay đổi"
+    "noChange": "Không thay đổi",
+    "yourScore": "Điểm của bạn",
+    "zoneHealthy": "Khỏe mạnh",
+    "trendImproving": "Đang cải thiện",
+    "trendNeedsAttention": "Cần chú ý",
+    "trendStable": "Ổn định",
+    "subscaleScores": "Điểm thang đo con",
+    "dass21Norm": "Điểm được nhân đôi để khớp với chuẩn DASS-42 (đã áp dụng hệ số nhân ×2)",
+    "subscaleDepression": "Trầm cảm",
+    "subscaleAnxiety": "Lo âu",
+    "subscaleStress": "Căng thẳng",
+    "yourResponses": "Câu trả lời của bạn",
+    "notAvailable": "Không có",
+    "disclaimerLabel": "Tuyên bố miễn trừ:",
+    "disclaimerText": "Công cụ sàng lọc này không phải là công cụ chẩn đoán. Kết quả nên được thảo luận với một chuyên gia y tế có trình độ để được đánh giá đúng cách và có khuyến nghị điều trị phù hợp."
   },
   "reminder": {
     "title": "Nhắc nhở đánh giá",
@@ -123,5 +137,177 @@
       "ors": "ORS. Thước đo kết quả nhanh gồm 4 mục cho đầu mỗi buổi trị liệu",
       "srs": "SRS. Thước đo liên minh trị liệu nhanh gồm 4 mục cho cuối mỗi buổi trị liệu"
     }
+  },
+  "clinicalInfo": {
+    "phq9": {
+      "name": "PHQ-9",
+      "fullName": "Bảng câu hỏi Sức khỏe Bệnh nhân-9",
+      "description": "Công cụ sàng lọc đã được kiểm chứng cho mức độ nghiêm trọng của trầm cảm"
+    },
+    "gad7": {
+      "name": "GAD-7",
+      "fullName": "Rối loạn Lo âu Lan tỏa-7",
+      "description": "Công cụ sàng lọc đã được kiểm chứng cho mức độ nghiêm trọng của lo âu"
+    },
+    "who5": {
+      "name": "WHO-5",
+      "fullName": "Chỉ số Hạnh phúc của WHO",
+      "description": "Thước đo đã được kiểm chứng về hạnh phúc tâm lý tích cực"
+    },
+    "dass21": {
+      "name": "DASS-21",
+      "fullName": "Thang đo Trầm cảm Lo âu Căng thẳng (21 mục)",
+      "description": "Đo lường trầm cảm, lo âu và căng thẳng qua ba thang đo con đã được kiểm chứng"
+    },
+    "core10": {
+      "name": "CORE-10",
+      "fullName": "Kết quả Lâm sàng trong Đánh giá Định kỳ (10 mục)",
+      "description": "Thước đo đau khổ tâm lý chung phù hợp với BACP, được sử dụng rộng rãi trong trị liệu tại Anh"
+    },
+    "ors": {
+      "name": "ORS",
+      "fullName": "Thang đo Đánh giá Kết quả",
+      "description": "Thước đo tương tự trực quan ngắn gồm 4 mục về chức năng của thân chủ. được thiết kế cho đầu mỗi buổi trị liệu"
+    },
+    "srs": {
+      "name": "SRS",
+      "fullName": "Thang đo Đánh giá Buổi trị liệu",
+      "description": "Thước đo tương tự trực quan ngắn gồm 4 mục về liên minh trị liệu. được thiết kế cho cuối mỗi buổi trị liệu"
+    }
+  },
+  "clinicalQuestions": {
+    "phq9": {
+      "1": "Ít hứng thú hoặc niềm vui khi làm việc gì đó",
+      "2": "Cảm thấy chán nản, trầm cảm hoặc tuyệt vọng",
+      "3": "Khó ngủ hoặc khó duy trì giấc ngủ, hoặc ngủ quá nhiều",
+      "4": "Cảm thấy mệt mỏi hoặc ít năng lượng",
+      "5": "Ăn không ngon miệng hoặc ăn quá nhiều",
+      "6": "Cảm thấy tệ về bản thân. hoặc cảm thấy mình là kẻ thất bại hoặc đã làm thất vọng bản thân/gia đình",
+      "7": "Khó tập trung vào việc gì đó, chẳng hạn như đọc báo hoặc xem tivi",
+      "8": "Di chuyển hoặc nói chậm đến mức người khác có thể nhận thấy? Hoặc ngược lại. bồn chồn hoặc đứng ngồi không yên đến mức bạn di chuyển nhiều hơn bình thường",
+      "9": "Có ý nghĩ rằng thà chết còn hơn hoặc muốn tự làm hại bản thân theo cách nào đó"
+    },
+    "gad7": {
+      "1": "Cảm thấy lo lắng, bồn chồn hoặc căng thẳng",
+      "2": "Không thể ngừng hoặc kiểm soát sự lo lắng",
+      "3": "Lo lắng quá mức về nhiều thứ khác nhau",
+      "4": "Khó thư giãn",
+      "5": "Bồn chồn đến mức khó ngồi yên",
+      "6": "Dễ khó chịu hoặc cáu kỉnh",
+      "7": "Cảm thấy sợ hãi như thể điều gì đó khủng khiếp sắp xảy ra"
+    },
+    "who5": {
+      "1": "Tôi cảm thấy vui vẻ và tinh thần tốt",
+      "2": "Tôi cảm thấy bình tĩnh và thư giãn",
+      "3": "Tôi cảm thấy năng động và tràn đầy sức sống",
+      "4": "Tôi thức dậy với cảm giác sảng khoái và được nghỉ ngơi đầy đủ",
+      "5": "Cuộc sống hàng ngày của tôi đầy những điều khiến tôi thấy thú vị"
+    },
+    "dass21": {
+      "1": "Tôi thấy khó để bình tĩnh lại",
+      "2": "Tôi nhận thấy miệng mình khô",
+      "3": "Tôi hoàn toàn không thể cảm nhận được bất kỳ cảm giác tích cực nào",
+      "4": "Tôi gặp khó khăn khi thở (ví dụ: thở quá nhanh, khó thở khi không gắng sức)",
+      "5": "Tôi thấy khó để có động lực làm việc gì đó",
+      "6": "Tôi có xu hướng phản ứng thái quá với các tình huống",
+      "7": "Tôi bị run (ví dụ ở tay)",
+      "8": "Tôi cảm thấy mình đang sử dụng rất nhiều năng lượng thần kinh",
+      "9": "Tôi lo lắng về những tình huống mà mình có thể hoảng loạn và tự làm mình xấu hổ",
+      "10": "Tôi cảm thấy không có gì để mong đợi",
+      "11": "Tôi thấy mình trở nên kích động",
+      "12": "Tôi thấy khó thư giãn",
+      "13": "Tôi cảm thấy buồn bã và chán nản",
+      "14": "Tôi không thể chịu đựng được bất cứ điều gì cản trở tôi tiếp tục việc mình đang làm",
+      "15": "Tôi cảm thấy mình gần như hoảng loạn",
+      "16": "Tôi không thể cảm thấy hào hứng với bất cứ điều gì",
+      "17": "Tôi cảm thấy mình không có giá trị nhiều với tư cách một con người",
+      "18": "Tôi cảm thấy mình khá dễ bị chạm tự ái",
+      "19": "Tôi nhận thấy nhịp tim của mình khi không gắng sức thể chất (ví dụ: cảm giác tim đập nhanh, hụt nhịp)",
+      "20": "Tôi cảm thấy sợ hãi mà không có lý do chính đáng",
+      "21": "Tôi cảm thấy cuộc sống vô nghĩa"
+    },
+    "core10": {
+      "1": "Tôi cảm thấy ổn về bản thân",
+      "2": "Tôi cảm thấy không thể ngừng những cảm giác buồn bã",
+      "3": "Tôi bị làm phiền bởi các cơn đau nhức thể chất",
+      "4": "Tôi cảm thấy sợ hãi hoặc tràn đầy lo sợ",
+      "5": "Tôi cảm thấy có thể đối phó khi mọi việc diễn ra không như ý",
+      "6": "Tôi bị làm phiền bởi những suy nghĩ, cảm giác hoặc ký ức không mong muốn",
+      "7": "Tôi cảm thấy không được ai cần đến",
+      "8": "Tôi đã có những suy nghĩ tự làm hại bản thân",
+      "9": "Tôi cảm thấy như muốn hét lên hoặc khóc",
+      "10": "Tôi cảm thấy như mọi thứ vô vọng"
+    },
+    "ors": {
+      "1": "Cá nhân. Hạnh phúc cá nhân",
+      "2": "Liên cá nhân. Mọi thứ diễn ra tốt như thế nào trong các mối quan hệ thân thiết",
+      "3": "Xã hội. Sự hài lòng với công việc, học tập, tình bạn",
+      "4": "Tổng thể. Cảm nhận chung về hạnh phúc"
+    },
+    "srs": {
+      "1": "Mối quan hệ. Tôi cảm thấy được lắng nghe, thấu hiểu và tôn trọng",
+      "2": "Mục tiêu và chủ đề. Chúng tôi đã làm việc và trao đổi về điều tôi muốn",
+      "3": "Cách tiếp cận hoặc phương pháp. Cách tiếp cận của nhà trị liệu rất phù hợp với tôi",
+      "4": "Tổng thể. Nhìn chung, buổi trị liệu hôm nay là phù hợp với tôi"
+    }
+  },
+  "clinicalOptions": {
+    "who5": {
+      "atNoTime": "Không lúc nào",
+      "someOfTime": "Một phần thời gian",
+      "lessThanHalf": "Ít hơn nửa thời gian",
+      "moreThanHalf": "Hơn nửa thời gian",
+      "mostOfTime": "Phần lớn thời gian",
+      "allOfTime": "Toàn bộ thời gian"
+    },
+    "dass21": {
+      "didNotApply": "Hoàn toàn không đúng với tôi",
+      "someDegree": "Đúng với tôi ở một mức độ nào đó, hoặc thỉnh thoảng",
+      "considerableDegree": "Đúng với tôi ở mức độ đáng kể, hoặc phần lớn thời gian",
+      "veryMuch": "Rất đúng với tôi, hoặc hầu như luôn luôn"
+    },
+    "core10": {
+      "notAtAll": "Hoàn toàn không",
+      "onlyOccasionally": "Chỉ thỉnh thoảng",
+      "sometimes": "Đôi khi",
+      "often": "Thường xuyên",
+      "mostOrAll": "Phần lớn hoặc toàn bộ thời gian"
+    },
+    "vasMin": "Hoàn toàn không",
+    "vasMax": "Rất nhiều"
+  },
+  "clinicalSeverity": {
+    "who5": {
+      "minimal": "Tốt",
+      "mild": "Trung bình",
+      "moderate": "Thấp",
+      "moderately_severe": "Thấp",
+      "severe": "Rất thấp"
+    }
+  },
+  "toasts": {
+    "assessmentCompletedTitle": "Đã hoàn thành đánh giá",
+    "assessmentCompletedDescription": "Điểm {{name}} của bạn là {{score}} ({{severity}})"
+  },
+  "recommendations": {
+    "who5Good": "Hạnh phúc của bạn đang tốt! Hãy tiếp tục duy trì thói quen tích cực và các hoạt động tự chăm sóc bản thân.",
+    "who5ModerateA": "Hãy cân nhắc thêm nhiều hoạt động mang lại niềm vui và sự thỏa mãn cho bạn.",
+    "who5ModerateB": "Hãy chú trọng đến chất lượng giấc ngủ và duy trì các kết nối xã hội.",
+    "who5LowA": "Phát hiện mức độ hạnh phúc thấp. Hãy cân nhắc thực hiện sàng lọc trầm cảm PHQ-9.",
+    "who5LowB": "Trò chuyện với chuyên gia sức khỏe tâm thần có thể sẽ hữu ích.",
+    "dass21DepressionElevated": "Thang đo con về trầm cảm ở mức {{severity}}. Hãy cân nhắc trao đổi điều này với nhà trị liệu hoặc chuyên gia của bạn.",
+    "dass21AnxietyElevated": "Thang đo con về lo âu ở mức {{severity}}. Các công cụ hít thở và neo giữ có thể giúp quản lý triệu chứng.",
+    "dass21StressElevated": "Thang đo con về căng thẳng ở mức {{severity}}. Hãy thử các công cụ đánh giá năng lượng và thiết lập ranh giới.",
+    "dass21AllNormal": "Cả ba thang đo con đều nằm trong phạm vi bình thường. Hãy tiếp tục theo dõi theo thời gian.",
+    "core10Healthy": "Mức độ đau khổ của bạn nằm trong phạm vi lành mạnh. Hãy tiếp tục chăm sóc bản thân và duy trì sự hỗ trợ hiện tại.",
+    "core10Moderate": "Phát hiện mức độ đau khổ trung bình. Các công cụ trị liệu và việc kiểm tra định kỳ có thể hữu ích.",
+    "core10SevereA": "Điểm số của bạn cho thấy mức độ đau khổ đáng kể. Chúng tôi khuyến nghị mạnh mẽ bạn nên trò chuyện với một nhà trị liệu.",
+    "crisisLineNotice": "Nếu bạn có ý nghĩ tự làm hại bản thân, vui lòng liên hệ ngay với đường dây nóng khủng hoảng.",
+    "phqGadMinimal": "Triệu chứng của bạn ở mức tối thiểu. Hãy tiếp tục duy trì các hoạt động tự chăm sóc bản thân hiện tại.",
+    "phqGadMildA": "Hãy cân nhắc thực hành chánh niệm hằng ngày hoặc các kỹ thuật thư giãn.",
+    "phqGadMildB": "Tập thể dục đều đặn và vệ sinh giấc ngủ tốt có thể giúp quản lý triệu chứng.",
+    "phqGadModerateA": "Hãy cân nhắc trò chuyện với chuyên gia sức khỏe tâm thần.",
+    "phqGadModerateB": "Hãy tiếp tục các lộ trình trị liệu và các nhóm hỗ trợ đồng đẳng.",
+    "phqGadSevereA": "Chúng tôi khuyến nghị mạnh mẽ bạn nên tham khảo ý kiến chuyên gia sức khỏe tâm thần."
   }
 }

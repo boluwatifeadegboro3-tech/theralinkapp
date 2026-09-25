@@ -38,7 +38,21 @@
     "trends": "Andamento nel Tempo",
     "improvement": "Miglioramento",
     "decline": "Declino",
-    "noChange": "Nessun Cambiamento"
+    "noChange": "Nessun Cambiamento",
+    "yourScore": "Il tuo punteggio",
+    "zoneHealthy": "Sano",
+    "trendImproving": "In miglioramento",
+    "trendNeedsAttention": "Richiede attenzione",
+    "trendStable": "Stabile",
+    "subscaleScores": "Punteggi delle sottoscale",
+    "dass21Norm": "I punteggi vengono raddoppiati per corrispondere alla norma DASS-42 (moltiplicatore ×2 applicato)",
+    "subscaleDepression": "Depressione",
+    "subscaleAnxiety": "Ansia",
+    "subscaleStress": "Stress",
+    "yourResponses": "Le tue risposte",
+    "notAvailable": "N/D",
+    "disclaimerLabel": "Avvertenza:",
+    "disclaimerText": "Questo strumento di screening non è uno strumento diagnostico. I risultati dovrebbero essere discussi con un operatore sanitario qualificato per una corretta valutazione e raccomandazioni terapeutiche."
   },
   "reminder": {
     "title": "Promemoria Valutazione",
@@ -123,5 +137,177 @@
       "ors": "ORS. Misura rapida dell'esito a 4 voci per l'inizio di ogni sessione",
       "srs": "SRS. Misura rapida dell'alleanza a 4 voci per la fine di ogni sessione"
     }
+  },
+  "clinicalInfo": {
+    "phq9": {
+      "name": "PHQ-9",
+      "fullName": "Questionario sulla Salute del Paziente-9",
+      "description": "Uno strumento di screening validato per la gravità della depressione"
+    },
+    "gad7": {
+      "name": "GAD-7",
+      "fullName": "Disturbo d'Ansia Generalizzata-7",
+      "description": "Uno strumento di screening validato per la gravità dell'ansia"
+    },
+    "who5": {
+      "name": "WHO-5",
+      "fullName": "Indice di Benessere OMS",
+      "description": "Una misura validata del benessere psicologico positivo"
+    },
+    "dass21": {
+      "name": "DASS-21",
+      "fullName": "Scale di Depressione, Ansia e Stress (21 item)",
+      "description": "Misura depressione, ansia e stress attraverso tre sottoscale validate"
+    },
+    "core10": {
+      "name": "CORE-10",
+      "fullName": "Esiti Clinici nella Valutazione di Routine (10 item)",
+      "description": "Una misura allineata al BACP del disagio psicologico generale, ampiamente usata nella terapia nel Regno Unito"
+    },
+    "ors": {
+      "name": "ORS",
+      "fullName": "Scala di Valutazione degli Esiti",
+      "description": "Una breve misura analogica visiva di 4 item del funzionamento del cliente. progettata per l’inizio di ogni sessione"
+    },
+    "srs": {
+      "name": "SRS",
+      "fullName": "Scala di Valutazione della Sessione",
+      "description": "Una breve misura analogica visiva di 4 item dell'alleanza terapeutica. progettata per la fine di ogni sessione"
+    }
+  },
+  "clinicalQuestions": {
+    "phq9": {
+      "1": "Poco interesse o piacere nel fare le cose",
+      "2": "Sentirsi giù, depresso/a o senza speranza",
+      "3": "Difficoltà ad addormentarsi o a restare addormentato/a, oppure dormire troppo",
+      "4": "Sentirsi stanco/a o avere poca energia",
+      "5": "Scarso appetito o mangiare troppo",
+      "6": "Sentirsi male con se stessi. o sentirsi un fallimento o di aver deluso se stessi o la propria famiglia",
+      "7": "Difficoltà a concentrarsi su cose come leggere il giornale o guardare la televisione",
+      "8": "Muoversi o parlare così lentamente che altre persone potrebbero averlo notato? O il contrario. essere così agitato/a o irrequieto/a da muoversi molto più del solito",
+      "9": "Pensieri di stare meglio da morto/a o di farsi del male in qualche modo"
+    },
+    "gad7": {
+      "1": "Sentirsi nervoso/a, ansioso/a o teso/a",
+      "2": "Non riuscire a smettere o controllare la preoccupazione",
+      "3": "Preoccuparsi troppo di cose diverse",
+      "4": "Difficoltà a rilassarsi",
+      "5": "Essere così irrequieto/a che è difficile stare fermo/a",
+      "6": "Irritarsi o infastidirsi facilmente",
+      "7": "Sentire paura come se stesse per accadere qualcosa di terribile"
+    },
+    "who5": {
+      "1": "Mi sono sentito/a allegro/a e di buon umore",
+      "2": "Mi sono sentito/a calmo/a e rilassato/a",
+      "3": "Mi sono sentito/a attivo/a e pieno/a di energia",
+      "4": "Mi sono svegliato/a sentendomi fresco/a e riposato/a",
+      "5": "La mia vita quotidiana è stata piena di cose che mi interessano"
+    },
+    "dass21": {
+      "1": "Ho trovato difficile calmarmi",
+      "2": "Mi sono accorto/a di avere la bocca secca",
+      "3": "Non riuscivo a provare alcun sentimento positivo",
+      "4": "Ho avuto difficoltà respiratorie (es. respiro eccessivamente rapido, affanno senza sforzo fisico)",
+      "5": "Ho trovato difficile trovare l’iniziativa per fare le cose",
+      "6": "Ho avuto la tendenza a reagire in modo eccessivo alle situazioni",
+      "7": "Ho avuto tremori (es. alle mani)",
+      "8": "Ho sentito di usare molta energia nervosa",
+      "9": "Ero preoccupato/a di situazioni in cui avrei potuto avere un attacco di panico e fare una brutta figura",
+      "10": "Ho sentito di non avere nulla da aspettare con ansia",
+      "11": "Mi sono ritrovato/a agitato/a",
+      "12": "Ho trovato difficile rilassarmi",
+      "13": "Mi sono sentito/a triste e abbattuto/a",
+      "14": "Sono stato/a intollerante verso qualsiasi cosa mi impedisse di continuare quello che stavo facendo",
+      "15": "Ho sentito di essere vicino/a al panico",
+      "16": "Non riuscivo a entusiasmarmi per nulla",
+      "17": "Ho sentito di non valere molto come persona",
+      "18": "Ho sentito di essere piuttosto suscettibile",
+      "19": "Ero consapevole del battito del mio cuore senza sforzo fisico (es. sensazione di battito accelerato, saltato)",
+      "20": "Ho avuto paura senza una buona ragione",
+      "21": "Ho sentito che la vita non aveva senso"
+    },
+    "core10": {
+      "1": "Mi sono sentito/a bene con me stesso/a",
+      "2": "Mi sono sentito/a incapace di fermare sentimenti di tristezza",
+      "3": "Sono stato/a disturbato/a da dolori fisici",
+      "4": "Mi sono sentito/a spaventato/a o pieno/a di terrore",
+      "5": "Mi sono sentito/a capace di affrontare le cose quando andavano male",
+      "6": "Sono stato/a disturbato/a da pensieri, sentimenti o ricordi indesiderati",
+      "7": "Mi sono sentito/a non voluto/a da nessuno",
+      "8": "Ho avuto pensieri di farmi del male",
+      "9": "Mi sono sentito/a come se volessi urlare o piangere",
+      "10": "Mi sono sentito/a come se le cose fossero senza speranza"
+    },
+    "ors": {
+      "1": "Individualmente. Benessere personale",
+      "2": "Interpersonalmente. Come vanno le cose nelle relazioni strette",
+      "3": "Socialmente. Soddisfazione per lavoro, scuola, amicizie",
+      "4": "In generale. Senso generale di benessere"
+    },
+    "srs": {
+      "1": "Relazione. Mi sono sentito/a ascoltato/a, compreso/a e rispettato/a",
+      "2": "Obiettivi e argomenti. Abbiamo lavorato e parlato di ciò che volevo",
+      "3": "Approccio o metodo. L’approccio del terapeuta è adatto a me",
+      "4": "In generale. Nel complesso, la sessione di oggi è stata giusta per me"
+    }
+  },
+  "clinicalOptions": {
+    "who5": {
+      "atNoTime": "Mai",
+      "someOfTime": "Qualche volta",
+      "lessThanHalf": "Meno della metà del tempo",
+      "moreThanHalf": "Più della metà del tempo",
+      "mostOfTime": "La maggior parte del tempo",
+      "allOfTime": "Sempre"
+    },
+    "dass21": {
+      "didNotApply": "Non mi è mai capitato",
+      "someDegree": "Mi è capitato in una certa misura, o qualche volta",
+      "considerableDegree": "Mi è capitato in misura considerevole, o per buona parte del tempo",
+      "veryMuch": "Mi è capitato moltissimo, o per la maggior parte del tempo"
+    },
+    "core10": {
+      "notAtAll": "Per niente",
+      "onlyOccasionally": "Solo occasionalmente",
+      "sometimes": "A volte",
+      "often": "Spesso",
+      "mostOrAll": "La maggior parte o tutto il tempo"
+    },
+    "vasMin": "Per niente",
+    "vasMax": "Moltissimo"
+  },
+  "clinicalSeverity": {
+    "who5": {
+      "minimal": "Buono",
+      "mild": "Moderato",
+      "moderate": "Basso",
+      "moderately_severe": "Basso",
+      "severe": "Molto basso"
+    }
+  },
+  "toasts": {
+    "assessmentCompletedTitle": "Valutazione completata",
+    "assessmentCompletedDescription": "Il tuo punteggio {{name}} è {{score}} ({{severity}})"
+  },
+  "recommendations": {
+    "who5Good": "Il tuo benessere è buono! Continua con le tue abitudini positive e le pratiche di auto-cura.",
+    "who5ModerateA": "Considera di aggiungere più attività che ti portano gioia e soddisfazione.",
+    "who5ModerateB": "Concentrati sulla qualità del sonno e mantieni le connessioni sociali.",
+    "who5LowA": "Rilevato basso benessere. Considera di fare lo screening per la depressione PHQ-9.",
+    "who5LowB": "Parlare con un professionista della salute mentale potrebbe essere utile.",
+    "dass21DepressionElevated": "La sottoscala della depressione è {{severity}}. Considera di discuterne con il tuo terapeuta o un professionista.",
+    "dass21AnxietyElevated": "La sottoscala dell'ansia è {{severity}}. Gli strumenti di respirazione e radicamento possono aiutare a gestire i sintomi.",
+    "dass21StressElevated": "La sottoscala dello stress è {{severity}}. Prova gli strumenti di verifica dell’energia e definizione dei limiti.",
+    "dass21AllNormal": "Tutte e tre le sottoscale sono nel range normale. Continua a monitorare nel tempo.",
+    "core10Healthy": "Il tuo disagio è nel range sano. Continua con la tua auto-cura e il supporto attuale.",
+    "core10Moderate": "Rilevato disagio moderato. Strumenti terapeutici e controlli regolari possono aiutare.",
+    "core10SevereA": "Il tuo punteggio suggerisce un disagio significativo. Raccomandiamo fortemente di parlare con un terapeuta.",
+    "crisisLineNotice": "Se hai pensieri di autolesionismo, contatta immediatamente una linea di crisi.",
+    "phqGadMinimal": "I tuoi sintomi sono minimi. Continua con le tue attuali pratiche di auto-cura.",
+    "phqGadMildA": "Considera di praticare la mindfulness quotidiana o tecniche di rilassamento.",
+    "phqGadMildB": "L'esercizio regolare e l'igiene del sonno possono aiutare a gestire i sintomi.",
+    "phqGadModerateA": "Considera di parlare con un professionista della salute mentale.",
+    "phqGadModerateB": "Continua con i percorsi terapeutici e i circoli di supporto tra pari.",
+    "phqGadSevereA": "Raccomandiamo fortemente di consultare un professionista della salute mentale."
   }
 }

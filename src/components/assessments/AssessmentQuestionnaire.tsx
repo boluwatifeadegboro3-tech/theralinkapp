@@ -22,7 +22,7 @@ interface AssessmentQuestionnaireProps {
 
 export function AssessmentQuestionnaire({ type, onComplete, onCancel }: AssessmentQuestionnaireProps) {
   const { t } = useTranslation(['assessments', 'common']);
-  const info = getAssessmentInfo(type);
+  const info = getAssessmentInfo(t, type);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [responses, setResponses] = useState<(number | null)[]>(
     new Array(info.questions.length).fill(null)

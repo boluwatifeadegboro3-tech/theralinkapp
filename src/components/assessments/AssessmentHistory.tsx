@@ -76,14 +76,14 @@ export function AssessmentHistory({ assessments, onSelectAssessment }: Assessmen
             <CardHeader>
               <CardTitle>{t('history.cardTitle')}</CardTitle>
               <CardDescription>
-                {t('history.countLabel', { count: filteredAssessments.length, name: getAssessmentInfo(selectedType).name })}
+                {t('history.countLabel', { count: filteredAssessments.length, name: getAssessmentInfo(t, selectedType).name })}
               </CardDescription>
             </CardHeader>
             <CardContent>
               {filteredAssessments.length === 0 ? (
                 <div className="text-center py-8">
                   <p className="text-muted-foreground mb-4">
-                    {t('history.noneYet', { name: getAssessmentInfo(selectedType).name })}
+                    {t('history.noneYet', { name: getAssessmentInfo(t, selectedType).name })}
                   </p>
                   <Link to={`/assessment/${selectedType}`}>
                     <Button>{t('history.takeFirst')}</Button>
@@ -92,7 +92,7 @@ export function AssessmentHistory({ assessments, onSelectAssessment }: Assessmen
               ) : (
                 <div className="space-y-3">
                   {filteredAssessments.map((assessment, index) => {
-                    const info = getAssessmentInfo(assessment.assessment_type);
+                    const info = getAssessmentInfo(t, assessment.assessment_type);
                     const Icon = getIcon(assessment.assessment_type);
                     const trend = getTrend(index);
                     // For WHO-5, flip the icons since higher is better
@@ -122,7 +122,7 @@ export function AssessmentHistory({ assessments, onSelectAssessment }: Assessmen
                                     {t('history.scoreLabel', { score: assessment.total_score, max: info.maxScore })}
                                   </span>
                                   <Badge className={getSeverityBgColor(assessment.severity, isInverted)}>
-                                    {getSeverityLabel(assessment.severity, isInverted)}
+                                    {getSeverityLabel(t, assessment.severity, isInverted)}
                                   </Badge>
                                   {trend && (
                                     <TrendIcon

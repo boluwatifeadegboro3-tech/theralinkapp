@@ -38,7 +38,21 @@
     "trends": "Trend Over Tijd",
     "improvement": "Verbetering",
     "decline": "Achteruitgang",
-    "noChange": "Geen Verandering"
+    "noChange": "Geen Verandering",
+    "yourScore": "Jouw score",
+    "zoneHealthy": "Gezond",
+    "trendImproving": "Verbetert",
+    "trendNeedsAttention": "Heeft aandacht nodig",
+    "trendStable": "Stabiel",
+    "subscaleScores": "Subschaalscores",
+    "dass21Norm": "Scores worden verdubbeld om aan de DASS-42-norm te voldoen (×2-vermenigvuldiger toegepast)",
+    "subscaleDepression": "Depressie",
+    "subscaleAnxiety": "Angst",
+    "subscaleStress": "Stress",
+    "yourResponses": "Jouw antwoorden",
+    "notAvailable": "N.v.t.",
+    "disclaimerLabel": "Disclaimer:",
+    "disclaimerText": "Dit screeningsinstrument is geen diagnostisch instrument. Resultaten moeten worden besproken met een gekwalificeerde zorgverlener voor een juiste beoordeling en behandeladviezen."
   },
   "reminder": {
     "title": "Herinnering Beoordeling",
@@ -123,5 +137,177 @@
       "ors": "ORS. Korte uitkomstmeting met 4 items aan het begin van elke sessie",
       "srs": "SRS. Korte alliantiemeting met 4 items aan het einde van elke sessie"
     }
+  },
+  "clinicalInfo": {
+    "phq9": {
+      "name": "PHQ-9",
+      "fullName": "Patiëntgezondheidsvragenlijst-9",
+      "description": "Een gevalideerd screeningsinstrument voor de ernst van depressie"
+    },
+    "gad7": {
+      "name": "GAD-7",
+      "fullName": "Gegeneraliseerde Angststoornis-7",
+      "description": "Een gevalideerd screeningsinstrument voor de ernst van angst"
+    },
+    "who5": {
+      "name": "WHO-5",
+      "fullName": "WHO Welzijnsindex",
+      "description": "Een gevalideerde maat voor positief psychologisch welzijn"
+    },
+    "dass21": {
+      "name": "DASS-21",
+      "fullName": "Depressie Angst Stress Schalen (21 items)",
+      "description": "Meet depressie, angst en stress via drie gevalideerde subschalen"
+    },
+    "core10": {
+      "name": "CORE-10",
+      "fullName": "Klinische Resultaten in Routine-evaluatie (10 items)",
+      "description": "Een aan BACP gelinkte maat voor algemene psychologische nood, veel gebruikt in Britse therapie"
+    },
+    "ors": {
+      "name": "ORS",
+      "fullName": "Uitkomstbeoordelingsschaal",
+      "description": "Een korte 4-item visuele analoge maat van het functioneren van de cliënt. ontworpen voor het begin van elke sessie"
+    },
+    "srs": {
+      "name": "SRS",
+      "fullName": "Sessiebeoordelingsschaal",
+      "description": "Een korte 4-item visuele analoge maat van de therapeutische alliantie. ontworpen voor het einde van elke sessie"
+    }
+  },
+  "clinicalQuestions": {
+    "phq9": {
+      "1": "Weinig interesse of plezier in het doen van dingen",
+      "2": "Je neerslachtig, depressief of hopeloos voelen",
+      "3": "Moeite met inslapen of doorslapen, of te veel slapen",
+      "4": "Je moe voelen of weinig energie hebben",
+      "5": "Weinig eetlust of te veel eten",
+      "6": "Je slecht voelen over jezelf. of het gevoel hebben dat je een mislukking bent of jezelf/je familie hebt teleurgesteld",
+      "7": "Moeite met concentreren op dingen, zoals de krant lezen of televisie kijken",
+      "8": "Zo langzaam bewegen of spreken dat anderen het opgemerkt zouden kunnen hebben? Of het tegenovergestelde. zo rusteloos of onrustig zijn dat je veel meer bent rondgelopen dan normaal",
+      "9": "Gedachten dat je beter dood zou zijn of jezelf op een of andere manier pijn zou doen"
+    },
+    "gad7": {
+      "1": "Je nerveus, angstig of gespannen voelen",
+      "2": "Niet kunnen stoppen met piekeren of het niet onder controle kunnen houden",
+      "3": "Te veel piekeren over verschillende dingen",
+      "4": "Moeite met ontspannen",
+      "5": "Zo rusteloos zijn dat het moeilijk is om stil te zitten",
+      "6": "Snel geïrriteerd of prikkelbaar worden",
+      "7": "Bang zijn alsof er iets vreselijks zou kunnen gebeuren"
+    },
+    "who5": {
+      "1": "Ik heb me vrolijk en goedgehumeurd gevoeld",
+      "2": "Ik heb me kalm en ontspannen gevoeld",
+      "3": "Ik heb me actief en levendig gevoeld",
+      "4": "Ik werd fris en uitgerust wakker",
+      "5": "Mijn dagelijks leven was gevuld met dingen die me interesseren"
+    },
+    "dass21": {
+      "1": "Ik vond het moeilijk om tot rust te komen",
+      "2": "Ik merkte dat mijn mond droog was",
+      "3": "Ik kon helemaal geen positief gevoel ervaren",
+      "4": "Ik had ademhalingsmoeilijkheden (bijv. buitensporig snelle ademhaling, kortademigheid zonder lichamelijke inspanning)",
+      "5": "Ik vond het moeilijk om het initiatief te nemen om dingen te doen",
+      "6": "Ik had de neiging overdreven te reageren op situaties",
+      "7": "Ik ervaarde trillingen (bijv. in de handen)",
+      "8": "Ik had het gevoel dat ik veel nerveuze energie gebruikte",
+      "9": "Ik maakte me zorgen over situaties waarin ik in paniek zou kunnen raken en mezelf voor gek zou kunnen zetten",
+      "10": "Ik had het gevoel dat ik niets had om naar uit te kijken",
+      "11": "Ik merkte dat ik geagiteerd raakte",
+      "12": "Ik vond het moeilijk om te ontspannen",
+      "13": "Ik voelde me somber en neerslachtig",
+      "14": "Ik was intolerant voor alles wat me ervan weerhield door te gaan met wat ik aan het doen was",
+      "15": "Ik voelde dat ik dicht bij paniek was",
+      "16": "Ik kon me nergens enthousiast over maken",
+      "17": "Ik had het gevoel dat ik als persoon niet veel waard was",
+      "18": "Ik voelde me nogal snel geraakt",
+      "19": "Ik was me bewust van mijn hartslag zonder lichamelijke inspanning (bijv. gevoel van versnelde hartslag, overslaan)",
+      "20": "Ik was bang zonder goede reden",
+      "21": "Ik had het gevoel dat het leven zinloos was"
+    },
+    "core10": {
+      "1": "Ik heb me oké gevoeld over mezelf",
+      "2": "Ik heb me niet in staat gevoeld om verdrietige gevoelens te stoppen",
+      "3": "Ik ben lastiggevallen door lichamelijke pijntjes",
+      "4": "Ik heb me bang of vol angst gevoeld",
+      "5": "Ik heb me in staat gevoeld om ermee om te gaan als dingen misgingen",
+      "6": "Ik ben lastiggevallen door ongewenste gedachten, gevoelens of herinneringen",
+      "7": "Ik heb me door niemand gewenst gevoeld",
+      "8": "Ik heb gedachten gehad om mezelf pijn te doen",
+      "9": "Ik heb het gevoel gehad te willen schreeuwen of huilen",
+      "10": "Ik heb het gevoel gehad dat dingen hopeloos zijn"
+    },
+    "ors": {
+      "1": "Individueel. Persoonlijk welzijn",
+      "2": "Interpersoonlijk. Hoe goed het gaat in hechte relaties",
+      "3": "Sociaal. Tevredenheid met werk, school, vriendschappen",
+      "4": "Algemeen. Algemeen gevoel van welzijn"
+    },
+    "srs": {
+      "1": "Relatie. Ik voelde me gehoord, begrepen en gerespecteerd",
+      "2": "Doelen en onderwerpen. We werkten aan en spraken over wat ik wilde",
+      "3": "Aanpak of methode. De aanpak van de therapeut past goed bij mij",
+      "4": "Algemeen. Over het geheel genomen was de sessie van vandaag goed voor mij"
+    }
+  },
+  "clinicalOptions": {
+    "who5": {
+      "atNoTime": "Nooit",
+      "someOfTime": "Een deel van de tijd",
+      "lessThanHalf": "Minder dan de helft van de tijd",
+      "moreThanHalf": "Meer dan de helft van de tijd",
+      "mostOfTime": "Het grootste deel van de tijd",
+      "allOfTime": "De hele tijd"
+    },
+    "dass21": {
+      "didNotApply": "Was helemaal niet op mij van toepassing",
+      "someDegree": "Was in zekere mate op mij van toepassing, of soms",
+      "considerableDegree": "Was in aanzienlijke mate op mij van toepassing, of een groot deel van de tijd",
+      "veryMuch": "Was zeer sterk op mij van toepassing, of het grootste deel van de tijd"
+    },
+    "core10": {
+      "notAtAll": "Helemaal niet",
+      "onlyOccasionally": "Slechts af en toe",
+      "sometimes": "Soms",
+      "often": "Vaak",
+      "mostOrAll": "Het grootste deel of de hele tijd"
+    },
+    "vasMin": "Helemaal niet",
+    "vasMax": "Heel erg"
+  },
+  "clinicalSeverity": {
+    "who5": {
+      "minimal": "Goed",
+      "mild": "Matig",
+      "moderate": "Laag",
+      "moderately_severe": "Laag",
+      "severe": "Zeer laag"
+    }
+  },
+  "toasts": {
+    "assessmentCompletedTitle": "Beoordeling voltooid",
+    "assessmentCompletedDescription": "Je {{name}}-score is {{score}} ({{severity}})"
+  },
+  "recommendations": {
+    "who5Good": "Je welzijn is goed! Blijf je positieve gewoonten en zelfzorgpraktijken volhouden.",
+    "who5ModerateA": "Overweeg meer activiteiten toe te voegen die je vreugde en voldoening geven.",
+    "who5ModerateB": "Focus op slaapkwaliteit en het onderhouden van sociale connecties.",
+    "who5LowA": "Laag welzijn gedetecteerd. Overweeg de PHQ-9 depressiescreening te doen.",
+    "who5LowB": "Praten met een professional in de geestelijke gezondheidszorg kan nuttig zijn.",
+    "dass21DepressionElevated": "De depressie-subschaal is {{severity}}. Overweeg dit te bespreken met je therapeut of een professional.",
+    "dass21AnxietyElevated": "De angst-subschaal is {{severity}}. Ademhalings- en gronding-tools kunnen helpen bij het beheersen van symptomen.",
+    "dass21StressElevated": "De stress-subschaal is {{severity}}. Probeer de energiecontrole- en grenzen-tools.",
+    "dass21AllNormal": "Alle drie de subschalen liggen binnen het normale bereik. Blijf in de loop van de tijd monitoren.",
+    "core10Healthy": "Je lijden ligt binnen het gezonde bereik. Ga door met je zelfzorg en huidige steun.",
+    "core10Moderate": "Matig lijden gedetecteerd. Therapeutische tools en regelmatige check-ins kunnen helpen.",
+    "core10SevereA": "Je score wijst op aanzienlijk lijden. We raden ten zeerste aan om met een therapeut te praten.",
+    "crisisLineNotice": "Als je gedachten hebt over zelfbeschadiging, neem dan onmiddellijk contact op met een crisislijn.",
+    "phqGadMinimal": "Je symptomen zijn minimaal. Ga door met je huidige zelfzorgpraktijken.",
+    "phqGadMildA": "Overweeg dagelijkse mindfulness of ontspanningstechnieken te beoefenen.",
+    "phqGadMildB": "Regelmatige lichaamsbeweging en slaaphygiëne kunnen helpen bij het beheersen van symptomen.",
+    "phqGadModerateA": "Overweeg te praten met een professional in de geestelijke gezondheidszorg.",
+    "phqGadModerateB": "Ga door met de therapeutische trajecten en peer support-groepen.",
+    "phqGadSevereA": "We raden ten zeerste aan een professional in de geestelijke gezondheidszorg te raadplegen."
   }
 }

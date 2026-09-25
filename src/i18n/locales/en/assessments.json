@@ -38,7 +38,21 @@
     "trends": "Trend Over Time",
     "improvement": "Improvement",
     "decline": "Decline",
-    "noChange": "No Change"
+    "noChange": "No Change",
+    "yourScore": "Your Score",
+    "zoneHealthy": "Healthy",
+    "trendImproving": "Improving",
+    "trendNeedsAttention": "Needs attention",
+    "trendStable": "Stable",
+    "subscaleScores": "Subscale Scores",
+    "dass21Norm": "Scores are doubled to match the DASS-42 norm (×2 multiplier applied)",
+    "subscaleDepression": "Depression",
+    "subscaleAnxiety": "Anxiety",
+    "subscaleStress": "Stress",
+    "yourResponses": "Your Responses",
+    "notAvailable": "N/A",
+    "disclaimerLabel": "Disclaimer:",
+    "disclaimerText": "This screening tool is not a diagnostic instrument. Results should be discussed with a qualified healthcare provider for proper evaluation and treatment recommendations."
   },
   "reminder": {
     "title": "Assessment Reminder",
@@ -123,5 +137,177 @@
       "ors": "ORS. Quick 4-item outcome measure for the start of each session",
       "srs": "SRS. Quick 4-item alliance measure for the end of each session"
     }
+  },
+  "clinicalInfo": {
+    "phq9": {
+      "name": "PHQ-9",
+      "fullName": "Patient Health Questionnaire-9",
+      "description": "A validated screening tool for depression severity"
+    },
+    "gad7": {
+      "name": "GAD-7",
+      "fullName": "Generalized Anxiety Disorder-7",
+      "description": "A validated screening tool for anxiety severity"
+    },
+    "who5": {
+      "name": "WHO-5",
+      "fullName": "WHO Wellbeing Index",
+      "description": "A validated measure of positive psychological wellbeing"
+    },
+    "dass21": {
+      "name": "DASS-21",
+      "fullName": "Depression Anxiety Stress Scales (21-item)",
+      "description": "Measures depression, anxiety, and stress across three validated subscales"
+    },
+    "core10": {
+      "name": "CORE-10",
+      "fullName": "Clinical Outcomes in Routine Evaluation (10-item)",
+      "description": "A BACP-aligned measure of general psychological distress, widely used in UK therapy"
+    },
+    "ors": {
+      "name": "ORS",
+      "fullName": "Outcome Rating Scale",
+      "description": "A brief 4-item visual analog measure of client functioning. designed for the start of each session"
+    },
+    "srs": {
+      "name": "SRS",
+      "fullName": "Session Rating Scale",
+      "description": "A brief 4-item visual analog measure of therapeutic alliance. designed for the end of each session"
+    }
+  },
+  "clinicalQuestions": {
+    "phq9": {
+      "1": "Little interest or pleasure in doing things",
+      "2": "Feeling down, depressed, or hopeless",
+      "3": "Trouble falling or staying asleep, or sleeping too much",
+      "4": "Feeling tired or having little energy",
+      "5": "Poor appetite or overeating",
+      "6": "Feeling bad about yourself. or that you are a failure or have let yourself or your family down",
+      "7": "Trouble concentrating on things, such as reading the newspaper or watching television",
+      "8": "Moving or speaking so slowly that other people could have noticed? Or the opposite. being so fidgety or restless that you have been moving around a lot more than usual",
+      "9": "Thoughts that you would be better off dead or of hurting yourself in some way"
+    },
+    "gad7": {
+      "1": "Feeling nervous, anxious, or on edge",
+      "2": "Not being able to stop or control worrying",
+      "3": "Worrying too much about different things",
+      "4": "Trouble relaxing",
+      "5": "Being so restless that it's hard to sit still",
+      "6": "Becoming easily annoyed or irritable",
+      "7": "Feeling afraid as if something awful might happen"
+    },
+    "who5": {
+      "1": "I have felt cheerful and in good spirits",
+      "2": "I have felt calm and relaxed",
+      "3": "I have felt active and vigorous",
+      "4": "I woke up feeling fresh and rested",
+      "5": "My daily life has been filled with things that interest me"
+    },
+    "dass21": {
+      "1": "I found it hard to wind down",
+      "2": "I was aware of dryness of my mouth",
+      "3": "I couldn't seem to experience any positive feeling at all",
+      "4": "I experienced breathing difficulty (e.g., excessively rapid breathing, breathlessness in the absence of physical exertion)",
+      "5": "I found it difficult to work up the initiative to do things",
+      "6": "I tended to over-react to situations",
+      "7": "I experienced trembling (e.g., in the hands)",
+      "8": "I felt that I was using a lot of nervous energy",
+      "9": "I was worried about situations in which I might panic and make a fool of myself",
+      "10": "I felt that I had nothing to look forward to",
+      "11": "I found myself getting agitated",
+      "12": "I found it difficult to relax",
+      "13": "I felt down-hearted and blue",
+      "14": "I was intolerant of anything that kept me from getting on with what I was doing",
+      "15": "I felt I was close to panic",
+      "16": "I was unable to become enthusiastic about anything",
+      "17": "I felt I wasn't worth much as a person",
+      "18": "I felt that I was rather touchy",
+      "19": "I was aware of the action of my heart in the absence of physical exertion (e.g., sense of heart rate increase, heart missing a beat)",
+      "20": "I felt scared without any good reason",
+      "21": "I felt that life was meaningless"
+    },
+    "core10": {
+      "1": "I have felt OK about myself",
+      "2": "I have felt unable to stop sad feelings",
+      "3": "I have been troubled by physical aches and pains",
+      "4": "I have felt frightened or full of dread",
+      "5": "I have felt able to cope when things go wrong",
+      "6": "I have been troubled by unwanted thoughts, feelings or memories",
+      "7": "I have felt not wanted by anyone",
+      "8": "I have had thoughts of hurting myself",
+      "9": "I have felt like screaming or crying",
+      "10": "I have felt like things are hopeless"
+    },
+    "ors": {
+      "1": "Individually. Personal wellbeing",
+      "2": "Interpersonally. How well things are going in close relationships",
+      "3": "Socially. Satisfaction with work, school, friendships",
+      "4": "Overall. General sense of wellbeing"
+    },
+    "srs": {
+      "1": "Relationship. I felt heard, understood, and respected",
+      "2": "Goals and Topics. We worked on and talked about what I wanted",
+      "3": "Approach or Method. The therapist's approach is a good fit for me",
+      "4": "Overall. Overall, today's session was right for me"
+    }
+  },
+  "clinicalOptions": {
+    "who5": {
+      "atNoTime": "At no time",
+      "someOfTime": "Some of the time",
+      "lessThanHalf": "Less than half the time",
+      "moreThanHalf": "More than half the time",
+      "mostOfTime": "Most of the time",
+      "allOfTime": "All of the time"
+    },
+    "dass21": {
+      "didNotApply": "Did not apply to me at all",
+      "someDegree": "Applied to me to some degree, or some of the time",
+      "considerableDegree": "Applied to me to a considerable degree, or a good part of the time",
+      "veryMuch": "Applied to me very much, or most of the time"
+    },
+    "core10": {
+      "notAtAll": "Not at all",
+      "onlyOccasionally": "Only occasionally",
+      "sometimes": "Sometimes",
+      "often": "Often",
+      "mostOrAll": "Most or all of the time"
+    },
+    "vasMin": "Not at all",
+    "vasMax": "Very much"
+  },
+  "clinicalSeverity": {
+    "who5": {
+      "minimal": "Good",
+      "mild": "Moderate",
+      "moderate": "Low",
+      "moderately_severe": "Low",
+      "severe": "Very Low"
+    }
+  },
+  "toasts": {
+    "assessmentCompletedTitle": "Assessment completed",
+    "assessmentCompletedDescription": "Your {{name}} score is {{score}} ({{severity}})"
+  },
+  "recommendations": {
+    "who5Good": "Your wellbeing is good! Keep up your positive habits and self care practices.",
+    "who5ModerateA": "Consider adding more activities that bring you joy and fulfilment.",
+    "who5ModerateB": "Focus on sleep quality and maintaining social connections.",
+    "who5LowA": "Low wellbeing detected. Consider taking the PHQ-9 depression screening.",
+    "who5LowB": "Speaking with a mental health professional may be beneficial.",
+    "dass21DepressionElevated": "Depression subscale is {{severity}}. Consider discussing this with your therapist or a professional.",
+    "dass21AnxietyElevated": "Anxiety subscale is {{severity}}. Breathing and grounding tools may help manage symptoms.",
+    "dass21StressElevated": "Stress subscale is {{severity}}. Try the energy audit and boundary builder tools.",
+    "dass21AllNormal": "All three subscales are in the normal range. Keep monitoring over time.",
+    "core10Healthy": "Your distress is within the healthy range. Continue with self care and your current support.",
+    "core10Moderate": "Moderate distress detected. Therapeutic tools and regular check ins can help.",
+    "core10SevereA": "Your score suggests significant distress. We strongly recommend speaking with a therapist.",
+    "crisisLineNotice": "If you have thoughts of self-harm, please reach out to a crisis line immediately.",
+    "phqGadMinimal": "Your symptoms are minimal. Continue with your current self care practices.",
+    "phqGadMildA": "Consider practising daily mindfulness or relaxation techniques.",
+    "phqGadMildB": "Regular exercise and sleep hygiene may help manage symptoms.",
+    "phqGadModerateA": "Consider speaking with a mental health professional.",
+    "phqGadModerateB": "Continue with the therapeutic tracks and peer support circles.",
+    "phqGadSevereA": "We strongly recommend consulting a mental health professional."
   }
 }
