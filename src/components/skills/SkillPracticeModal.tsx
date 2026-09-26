@@ -133,51 +133,14 @@ export function SkillPracticeModal({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-4"
+              className="space-y-5"
             >
-              <p className="text-sm text-muted-foreground">
-                {skill.description}
-              </p>
-
-              <div className="bg-muted/50 rounded-lg p-4 space-y-2">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-medium">{t('practice.instructions')}</h4>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={handleReadInstructions}
-                    disabled={isAudioLoading}
-                    className="h-8 px-2 text-muted-foreground hover:text-primary"
-                  >
-                    {isAudioLoading ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : isAudioPlaying ? (
-                      <Pause className="h-4 w-4" />
-                    ) : (
-                      <Volume2 className="h-4 w-4" />
-                    )}
-                  </Button>
-                </div>
-                {instructionSteps.map((instruction, index) => (
-                  <p key={index} className="text-sm text-muted-foreground">
-                    <span className="font-medium text-foreground mr-1">{index + 1}.</span>
-                    {instruction.replace(/^\d+\.\s*/, '')}
-                  </p>
-                ))}
-              </div>
-
-              <p className="text-xs text-muted-foreground italic">
-                {t('practice.introHint')}
-              </p>
-
-              <Button 
-                onClick={handleStartPractice} 
-                className="w-full"
-                size="lg"
-              >
-                <Play className="w-4 h-4 mr-2" />
-                {t('practice.beginPractice')}
-              </Button>
+              <p className="text-sm text-muted-foreground">{skill.description}</p>
+              <GuidedSteps
+                steps={instructionSteps.map((s) => s.replace(/^\d+\.\s*/, ''))}
+                onFinish={handleStartPractice}
+                finishLabel={t('practice.beginPractice')}
+              />
             </motion.div>
           )}
 
