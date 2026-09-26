@@ -4,6 +4,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
 import { LazySection } from '@/components/LazySection';
 import { EditorialHero } from '@/components/landing/editorial/EditorialHero';
+import { LanguageSelector } from '@/components/LanguageSelector';
 
 import { QuoteBand } from '@/components/landing/editorial/QuoteBand';
 import { FeaturesGrid } from '@/components/landing/editorial/FeaturesGrid';
@@ -124,6 +125,7 @@ export default function Landing() {
           <a href="#faq" className="text-[14px] transition-colors hover:opacity-100" style={{ color: 'var(--ll-ink-light)' }}>
             {t('nav.faq')}
           </a>
+          <LanguageSelector className="h-9 w-9" />
           <Link
             to="/auth"
             className="inline-flex items-center justify-center h-9 px-4 rounded-full text-[14px] font-medium border transition-colors whitespace-nowrap"
@@ -139,7 +141,8 @@ export default function Landing() {
             {t('nav.signUp')}
           </Link>
         </div>
-        <div className="md:hidden flex items-center gap-2">
+        <div className="md:hidden flex items-center gap-1.5">
+          <LanguageSelector className="h-8 w-8" />
           <Link
             to="/auth"
             className="inline-flex items-center justify-center h-8 px-3 rounded-full text-[13px] font-medium border whitespace-nowrap"
