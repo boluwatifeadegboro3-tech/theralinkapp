@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Play, Pause, RotateCcw, CheckCircle, Star, Volume2, Loader2 } from 'lucide-react';
+import { Play, Pause, RotateCcw, CheckCircle, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
-import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import type { Skill } from '@/hooks/useSkillPractice';
+import { GuidedSteps } from './GuidedSteps';
 
 interface SkillPracticeModalProps {
   skill: Skill | null;
@@ -36,7 +36,6 @@ export function SkillPracticeModal({
   const [notes, setNotes] = useState('');
   const [confidence, setConfidence] = useState(0);
   
-  const { play, stop, isPlaying: isAudioPlaying, isLoading: isAudioLoading } = useElevenLabsAudio({ voiceId: 'laura' });
 
   // Reset state when modal opens/closes
   useEffect(() => {
@@ -46,10 +45,10 @@ export function SkillPracticeModal({
       setElapsedSeconds(0);
       setNotes('');
       setConfidence(0);
-    } else {
-      stop(); // Stop audio when modal closes
+    } else if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
     }
-  }, [isOpen, stop]);
+  }, [isOpen]);
 
   // Timer logic
   useEffect(() => {
@@ -92,19 +91,6 @@ export function SkillPracticeModal({
       confidenceRating: confidence || undefined
     });
     onClose();
-  };
-
-  const handleReadInstructions = () => {
-    if (!skill) return;
-    
-    if (isAudioPlaying) {
-      stop();
-      return;
-    }
-    
-    const instructionSteps = skill.instructions.split(/\\n|\n/).filter(Boolean);
-    const textToRead = `${skill.name}. ${skill.description}. Instructions: ${instructionSteps.join('. ')}`;
-    play(textToRead);
   };
 
   // Early return AFTER all hooks have been called
