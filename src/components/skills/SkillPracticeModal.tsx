@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Play, Pause, RotateCcw, CheckCircle, Star, Volume2, Loader2 } from 'lucide-react';
+import { Play, Pause, RotateCcw, CheckCircle, Star } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
-import { useElevenLabsAudio } from '@/hooks/useElevenLabsAudio';
 import type { Skill } from '@/hooks/useSkillPractice';
+import { GuidedSteps } from './GuidedSteps';
 
 interface SkillPracticeModalProps {
   skill: Skill | null;
@@ -36,7 +36,6 @@ export function SkillPracticeModal({
   const [notes, setNotes] = useState('');
   const [confidence, setConfidence] = useState(0);
   
-  const { play, stop, isPlaying: isAudioPlaying, isLoading: isAudioLoading } = useElevenLabsAudio({ voiceId: 'laura' });
 
   // Reset state when modal opens/closes
   useEffect(() => {
@@ -46,10 +45,10 @@ export function SkillPracticeModal({
       setElapsedSeconds(0);
       setNotes('');
       setConfidence(0);
-    } else {
-      stop(); // Stop audio when modal closes
+    } else if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
     }
-  }, [isOpen, stop]);
+  }, [isOpen]);
 
   // Timer logic
   useEffect(() => {
@@ -94,19 +93,6 @@ export function SkillPracticeModal({
     onClose();
   };
 
-  const handleReadInstructions = () => {
-    if (!skill) return;
-    
-    if (isAudioPlaying) {
-      stop();
-      return;
-    }
-    
-    const instructionSteps = skill.instructions.split(/\\n|\n/).filter(Boolean);
-    const textToRead = `${skill.name}. ${skill.description}. Instructions: ${instructionSteps.join('. ')}`;
-    play(textToRead);
-  };
-
   // Early return AFTER all hooks have been called
   if (!skill) {
     return null;
@@ -133,51 +119,14 @@ export function SkillPracticeModal({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              className="space-y-4"
+              className="space-y-5"
             >
-              <p className="text-sm text-muted-foreground">
-                {skill.description}
-              </p>
-
-              <div className="bg-muted/50 rounded-lg p-4 space-y-2">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-medium">{t('practice.instructions')}</h4>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={handleReadInstructions}
-                    disabled={isAudioLoading}
-                    className="h-8 px-2 text-muted-foreground hover:text-primary"
-                  >
-                    {isAudioLoading ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : isAudioPlaying ? (
-                      <Pause className="h-4 w-4" />
-                    ) : (
-                      <Volume2 className="h-4 w-4" />
-                    )}
-                  </Button>
-                </div>
-                {instructionSteps.map((instruction, index) => (
-                  <p key={index} className="text-sm text-muted-foreground">
-                    <span className="font-medium text-foreground mr-1">{index + 1}.</span>
-                    {instruction.replace(/^\d+\.\s*/, '')}
-                  </p>
-                ))}
-              </div>
-
-              <p className="text-xs text-muted-foreground italic">
-                {t('practice.introHint')}
-              </p>
-
-              <Button 
-                onClick={handleStartPractice} 
-                className="w-full"
-                size="lg"
-              >
-                <Play className="w-4 h-4 mr-2" />
-                {t('practice.beginPractice')}
-              </Button>
+              <p className="text-sm text-muted-foreground">{skill.description}</p>
+              <GuidedSteps
+                steps={instructionSteps.map((s) => s.replace(/^\d+\.\s*/, ''))}
+                onFinish={handleStartPractice}
+                finishLabel={t('practice.beginPractice')}
+              />
             </motion.div>
           )}
 

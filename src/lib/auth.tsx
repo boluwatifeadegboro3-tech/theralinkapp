@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import i18n from '@/i18n';
 import { consumePendingInvite } from '@/lib/invitation';
 import { toast as sonnerToast } from 'sonner';
+import { MfaGate } from '@/components/auth/MfaGate';
 
 
 interface Profile {
@@ -45,6 +46,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [userRole, setUserRole] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [mfaOwedFactor, setMfaOwedFactor] = useState<string | null>(null);
 
   // Tracks whose profile is currently "current" so a slow fetchProfile that
   // resolves after logout (or after a different user has signed in on the
@@ -130,21 +132,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           // the sign-in screen is actively asking for one.
           setTimeout(async () => {
             try {
-              const pending = sessionStorage.getItem(MFA_PENDING_KEY) === '1';
               const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
               if (aal?.currentLevel === 'aal2') {
                 sessionStorage.removeItem(MFA_PENDING_KEY);
+                setMfaOwedFactor(null);
                 return;
               }
-              // Trust the enrolled factors rather than only the assurance
-              // hint: if a verified code method exists and this session has
-              // not satisfied it, the session still owes a code.
+              // If a verified code method exists and this session has not
+              // satisfied it, lock the whole app behind the code screen —
+              // for every sign-in method and on every session restore.
               const { data: factorData } = await supabase.auth.mfa.listFactors();
-              const owesCode = (factorData?.totp ?? []).some((f) => f.status === 'verified');
-              if (owesCode) {
-                if (!pending) await supabase.auth.signOut();
+              const factor = (factorData?.totp ?? []).find((f) => f.status === 'verified');
+              if (factor) {
+                setMfaOwedFactor(factor.id);
               } else {
                 sessionStorage.removeItem(MFA_PENDING_KEY);
+                setMfaOwedFactor(null);
               }
             } catch { /* never block sign-in on this check */ }
           }, 0);
@@ -384,7 +387,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signOut,
       refreshProfile,
     }}>
-      {children}
+      {user && mfaOwedFactor ? (
+        <MfaGate
+          onVerify={async (code) => {
+            const res = await verifyMfa(mfaOwedFactor, code);
+            if (!res.error) setMfaOwedFactor(null);
+            return res;
+          }}
+          onSignOut={() => { setMfaOwedFactor(null); void signOut(); }}
+        />
+      ) : children}
     </AuthContext.Provider>
   );
 }
