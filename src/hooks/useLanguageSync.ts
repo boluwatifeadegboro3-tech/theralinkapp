@@ -2,6 +2,7 @@ import { useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
+import { ensureLocaleLoaded } from '@/i18n';
 
 /**
  * Custom hook to sync language preference with database for logged-in users.
@@ -39,8 +40,9 @@ export function useLanguageSync() {
     // Always save to localStorage for fallback
     localStorage.setItem('theralink_language', langCode);
     
-    // Change the language immediately
-    i18n.changeLanguage(langCode);
+    // Load the words first, then switch, so the screen changes in one go.
+    await ensureLocaleLoaded(langCode);
+    await i18n.changeLanguage(langCode);
 
     // If user is logged in, also save to database
     if (user) {

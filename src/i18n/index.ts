@@ -39,7 +39,7 @@ const lazyLocaleLoaders: Record<string, () => Promise<{ default: any }>> = {
 
 const loadedLocales = new Set<string>(['en']);
 
-async function ensureLocaleLoaded(lng: string) {
+export async function ensureLocaleLoaded(lng: string) {
   if (!lng || loadedLocales.has(lng)) return;
   const loader = lazyLocaleLoaders[lng];
   if (!loader) return;
@@ -50,6 +50,11 @@ async function ensureLocaleLoaded(lng: string) {
       i18n.addResourceBundle(lng, ns, value as any, true, true);
     });
     loadedLocales.add(lng);
+    // Re-render the current screen straight away in the newly loaded
+    // language, instead of waiting for the next navigation.
+    if (i18n.language?.split('-')[0] === lng) {
+      i18n.emit('languageChanged', i18n.language);
+    }
   } catch {
     // Fallback silently to English on load failure
   }
