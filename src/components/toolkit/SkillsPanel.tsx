@@ -120,7 +120,7 @@ export function SkillsPanel({ initialSearch = '', openSkillId = null, onOpened }
           )}
         </div>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-5 md:grid-cols-2">
           {filtered.map((skill) => (
             <SkillCard
               key={skill.id}
