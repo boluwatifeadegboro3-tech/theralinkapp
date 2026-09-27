@@ -93,7 +93,7 @@ export const SkillCard = memo(function SkillCard({
           "relative w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0",
           categoryColors[skill.category]
         )} aria-hidden="true">
-          <span className="absolute inset-0 rounded-full bg-current opacity-10 animate-[toolkit-breathe_4s_ease-in-out_infinite] motion-reduce:animate-none" />
+          <span className="absolute inset-0 rounded-full bg-current opacity-15 animate-[toolkit-pulse_4s_ease-in-out_infinite] motion-reduce:animate-none" />
           <IconComponent className="relative w-5 h-5" />
         </div>
         <div className="flex-1 min-w-0">

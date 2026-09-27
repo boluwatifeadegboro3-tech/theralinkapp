@@ -107,6 +107,14 @@ export default function Dashboard() {
       let previewFlag = false;
       try { previewFlag = sessionStorage.getItem('therapist_preview_client') === '1'; } catch {}
       if (asClient || previewFlag) return; // allow render; do not redirect
+      // Only open the console automatically on the first landing of this
+      // session. After that, coming back to the dashboard (e.g. via back from
+      // a feature) stays on the client screens; the console opens only from
+      // its button.
+      try {
+        if (sessionStorage.getItem('theralink:console-auto-opened') === '1') return;
+        sessionStorage.setItem('theralink:console-auto-opened', '1');
+      } catch {}
 
       let cancelled = false;
       (async () => {
