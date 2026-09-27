@@ -638,3 +638,4 @@
 .landing-theme .ll-fade-in { opacity: 0; animation: ll-fade-in 1s ease forwards; }
 
 @keyframes toolkit-breathe { 0%,100% { transform: scale(0.8); opacity: .5 } 50% { transform: scale(1.15); opacity: 1 } }
+@keyframes toolkit-pulse { 0%,100% { transform: scale(0.85) } 50% { transform: scale(1.12) } }
