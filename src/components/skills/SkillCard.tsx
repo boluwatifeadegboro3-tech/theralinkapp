@@ -85,27 +85,28 @@ export const SkillCard = memo(function SkillCard({
   return (
     <motion.article
       whileHover={{ y: -2 }}
-      className="flex flex-col p-4 rounded-xl border border-border bg-card"
+      className="flex flex-col p-5 rounded-2xl border border-border bg-card"
       aria-labelledby={`skill-${skill.id}-name`}
     >
-      <div className="flex items-start gap-3 mb-3">
+      <div className="flex items-start gap-4 mb-3">
         <div className={cn(
-          "w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0",
+          "relative w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0",
           categoryColors[skill.category]
         )} aria-hidden="true">
-          <IconComponent className="w-6 h-6" />
+          <span className="absolute inset-0 rounded-full bg-current opacity-10 animate-[toolkit-breathe_4s_ease-in-out_infinite] motion-reduce:animate-none" />
+          <IconComponent className="relative w-5 h-5" />
         </div>
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
-            <h3 id={`skill-${skill.id}-name`} className="font-medium text-sm">{skill.name}</h3>
+          <span className="inline-block rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-secondary-foreground">
+            Skill
+          </span>
+          <div className="flex items-center gap-2 mt-1.5 mb-1.5">
+            <h3 id={`skill-${skill.id}-name`} className="font-semibold text-sm">{skill.name}</h3>
             <SkillMasteryBadge practiceCount={practiceCount} />
           </div>
-          <div className="flex flex-wrap gap-1.5" aria-label={`${t(`categories.${skill.category}`)}, ${t(`difficulty.${skill.difficulty}`)}, ${t('card.duration', { minutes: skill.duration_minutes })}`}>
+          <div className="flex flex-wrap gap-1.5" aria-label={`${t(`categories.${skill.category}`)}, ${t('card.duration', { minutes: skill.duration_minutes })}`}>
             <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0", categoryColors[skill.category])}>
               {t(`categories.${skill.category}`)}
-            </Badge>
-            <Badge variant="outline" className={cn("text-[10px] px-1.5 py-0", difficultyColors[skill.difficulty])}>
-              {t(`difficulty.${skill.difficulty}`)}
             </Badge>
             <Badge variant="outline" className="text-[10px] px-1.5 py-0 text-muted-foreground">
               {t('card.duration', { minutes: skill.duration_minutes })}
@@ -114,7 +115,7 @@ export const SkillCard = memo(function SkillCard({
         </div>
       </div>
 
-      <p className="text-xs text-muted-foreground mb-4 line-clamp-3">
+      <p className="text-xs text-muted-foreground mb-4 line-clamp-2 leading-relaxed">
         {skill.description}
       </p>
 

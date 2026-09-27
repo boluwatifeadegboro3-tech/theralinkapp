@@ -503,20 +503,26 @@ function ToolCard({ tool, onClick }: { tool: ToolDef; onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      className="w-full text-left bg-card border border-border/50 rounded-xl px-4 py-3.5 hover:border-primary/30 hover:bg-primary/5 transition-colors group"
+      className="w-full text-left bg-card border border-border/50 rounded-2xl px-5 py-4 hover:border-primary/30 hover:bg-primary/5 transition-colors group"
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-center gap-4">
+        <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary/10" aria-hidden>
+          <span className="absolute inset-0 rounded-full bg-primary/20 animate-[toolkit-breathe_4s_ease-in-out_infinite] motion-reduce:animate-none" />
+          <span className="h-4 w-4 rounded-full bg-primary/70" />
+        </span>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-foreground leading-tight group-hover:text-primary transition-colors">
+          <span className="inline-block rounded-full bg-secondary px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-secondary-foreground">
+            Exercise
+          </span>
+          <p className="mt-1.5 text-sm font-semibold text-foreground leading-tight group-hover:text-primary transition-colors">
             {tool.title}
           </p>
-          <p className="text-xs text-muted-foreground mt-0.5 leading-snug">{tool.description}</p>
+          <p className="text-xs text-muted-foreground mt-1 leading-snug line-clamp-2">{tool.description}</p>
+          <span className="mt-2 inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+            <Clock className="h-3 w-3" /> {tool.time}
+          </span>
         </div>
-        <div className="flex items-center gap-1.5 shrink-0">
-          <Clock className="h-3 w-3 text-muted-foreground" />
-          <span className="text-[11px] text-muted-foreground whitespace-nowrap">{tool.time}</span>
-          <ChevronRight className="h-3.5 w-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
-        </div>
+        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground group-hover:text-primary transition-colors" />
       </div>
     </button>
   );
@@ -552,8 +558,8 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
   // Let the page around the hub know a tool is open, so the finder and the
   // section switcher can step out of the way instead of sitting above it.
   useEffect(() => {
-    onActiveChange?.(Boolean(activeToolId || therapistAssignment));
-  }, [activeToolId, therapistAssignment, onActiveChange]);
+    onActiveChange?.(Boolean(activeSectionId || activeToolId || therapistAssignment));
+  }, [activeSectionId, activeToolId, therapistAssignment, onActiveChange]);
 
   const activeSection = SECTIONS.find((s) => s.id === activeSectionId);
   const activeTool = activeSection?.tools.find((t) => t.id === activeToolId);
@@ -626,7 +632,7 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
           </div>
           <p className="text-xs text-muted-foreground mt-0.5">{activeSection.subtitle}</p>
         </div>
-        <div className="space-y-2">
+        <div className="space-y-4">
           {activeSection.tools.map((tool) => (
             <ToolCard
               key={tool.id}
@@ -650,12 +656,12 @@ export function AllToolsHub({ onActiveChange }: { onActiveChange?: (active: bool
       <TherapistAssignedSection onOpen={setTherapistAssignment} />
 
       {/* Section pills */}
-      <div className="space-y-2">
+      <div className="space-y-3">
         {SECTIONS.map((section) => (
           <button
             key={section.id}
             onClick={() => setActiveSectionId(section.id)}
-            className="w-full text-left bg-card border border-border/50 rounded-xl px-4 py-3.5 hover:border-primary/30 hover:bg-primary/5 transition-colors group"
+            className="w-full text-left bg-card border border-border/50 rounded-2xl px-5 py-4 hover:border-primary/30 hover:bg-primary/5 transition-colors group"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
