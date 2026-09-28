@@ -19,7 +19,13 @@ Deno.serve(async (req) => {
   const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || ''
   const cronSecret = Deno.env.get('CRON_SECRET')
   const auth = req.headers.get('Authorization') || ''
-  const ok = (serviceKey && auth === `Bearer ${serviceKey}`) || (cronSecret && req.headers.get('x-cron-secret') === cronSecret)
+  // verify_jwt=true guarantees the signature; here we require the service role.
+  let role: unknown = null
+  try {
+    const p = auth.replace(/^Bearer\s+/i, '').split('.')[1] || ''
+    role = JSON.parse(atob(p.replaceAll('-', '+').replaceAll('_', '/').padEnd(Math.ceil(p.length / 4) * 4, '='))).role
+  } catch { /* invalid */ }
+  const ok = role === 'service_role' || (serviceKey && auth === `Bearer ${serviceKey}`) || (cronSecret && req.headers.get('x-cron-secret') === cronSecret)
   if (!ok) return new Response(JSON.stringify({ error: 'Forbidden' }), { status: 403 })
 
   const supabase = createClient(Deno.env.get('SUPABASE_URL')!, serviceKey)
