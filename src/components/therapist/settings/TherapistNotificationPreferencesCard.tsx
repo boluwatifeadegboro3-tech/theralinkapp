@@ -6,6 +6,7 @@ import { Switch } from '@/components/ui/switch';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { EmailAllNotificationsSwitch } from '@/components/settings/EmailAllNotificationsSwitch';
 
 type Prefs = {
   push_session_request: boolean;
@@ -96,6 +97,7 @@ export function TherapistNotificationPreferencesCard() {
 
       <div className="pt-2 border-t border-border space-y-4">
         <p className="text-xs font-medium text-foreground">{t('therapistNotificationPreferencesCard.email')}</p>
+        <EmailAllNotificationsSwitch />
         {EMAIL_ROWS.map((row) => (
           <div key={row.key} className="flex items-start justify-between gap-4">
             <div className="space-y-0.5">

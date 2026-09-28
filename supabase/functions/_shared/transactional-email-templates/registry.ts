@@ -34,9 +34,11 @@ import { template as clientInvitesTherapist } from './client-invites-therapist.t
 import { template as clientNewAssignment } from './client-new-assignment.tsx'
 import { template as weeklyRecap } from './weekly-recap.tsx'
 import { template as accountDeleted } from './account-deleted.tsx'
+import { template as appNotification } from './app-notification.tsx'
 
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'unread-message-notification': unreadMessageNotification,
+  'app-notification': appNotification,
   'early-access-welcome': earlyAccessWelcome,
   
   'therapist-application-submitted': therapistApplicationSubmitted,

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
+import { EmailAllNotificationsSwitch } from './EmailAllNotificationsSwitch';
 
 interface UserPreferences {
   email_circle_reminders: boolean;
@@ -34,7 +35,7 @@ export function NotificationSettings({ preferences, onPreferenceChange }: Notifi
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-6">
-        {/* Wellness Nudges removed per product direction — nudge cadence is handled elsewhere. */}
+        <EmailAllNotificationsSwitch />
 
         <div className="flex items-center justify-between">
           <div className="space-y-0.5">
