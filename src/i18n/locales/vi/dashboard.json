@@ -2689,5 +2689,80 @@
       "ctaWrite": "Viết một dòng",
       "ctaCheckIn": "Check-in nhanh"
     }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Cảm Hứng Hằng Ngày",
+    "quotes": {
+      "anxiety": [
+        "Lo âu là cơn chóng mặt của tự do.",
+        "Bạn không cần kiểm soát suy nghĩ của mình. Bạn chỉ cần ngừng để chúng kiểm soát bạn.",
+        "Không gì làm giảm lo âu nhanh hơn hành động.",
+        "Lo lắng giống như một chiếc ghế bập bênh: nó cho bạn việc để làm nhưng chẳng bao giờ đưa bạn đến đâu.",
+        "Vũ khí lớn nhất chống lại căng thẳng là khả năng chọn một suy nghĩ này thay vì suy nghĩ khác.",
+        "Bạn không phải là sự lo âu của mình. Bạn là nhận thức đang nhận ra sự lo âu đó.",
+        "Hãy hít thở. Đây chỉ là một ngày tồi tệ, không phải một cuộc đời tồi tệ.",
+        "Cảm giác này rồi sẽ qua. Nỗi sợ là có thật nhưng nguy hiểm thì không."
+      ],
+      "low_mood": [
+        "Ngay cả đêm tối nhất rồi cũng sẽ kết thúc và mặt trời sẽ mọc.",
+        "Những vì sao không thể tỏa sáng nếu thiếu bóng tối.",
+        "Cách duy nhất để thoát ra là đi xuyên qua nó.",
+        "Bạn được phép vừa là một kiệt tác vừa là một công trình đang dang dở.",
+        "Vẫn còn hy vọng, ngay cả khi tâm trí bạn nói rằng không có.",
+        "Đôi khi điều dũng cảm nhất bạn có thể làm chỉ là tiếp tục bước đi.",
+        "Việc chữa lành không diễn ra theo đường thẳng. Mỗi bước nhỏ đều quan trọng.",
+        "Bạn đã sống sót qua 100% những ngày tồi tệ nhất của mình. Bạn đang làm tốt hơn bạn nghĩ."
+      ],
+      "burnout": [
+        "Nghỉ ngơi không phải là lười biếng... đôi khi nó cần thiết để tiếp tục tiến bước.",
+        "Bạn không thể rót từ một chiếc cốc rỗng. Hãy chăm sóc bản thân trước.",
+        "Hầu như mọi thứ sẽ hoạt động lại nếu bạn rút phích cắm vài phút, kể cả bạn.",
+        "Nghỉ ngơi một chút cũng không sao. Bạn không phải là một cái máy.",
+        "Chăm sóc bản thân không phải là ích kỷ. Bạn không thể cho đi từ một chiếc bình rỗng.",
+        "Kiệt sức là cách tự nhiên báo cho bạn biết rằng bạn đang chỉ làm theo quán tính.",
+        "Thời điểm để thư giãn là khi bạn không có thời gian cho nó.",
+        "Giá trị của bạn không được đo bằng năng suất của bạn."
+      ],
+      "relationships": [
+        "Điều lớn lao nhất bạn sẽ học được là yêu và được yêu lại.",
+        "Chúng ta sống động nhất khi đang yêu.",
+        "Chất lượng cuộc sống của bạn chính là chất lượng các mối quan hệ của bạn.",
+        "Sự kết nối là lý do chúng ta ở đây; nó mang lại mục đích và ý nghĩa cho cuộc sống của chúng ta.",
+        "Mọi người không phải lúc nào cũng cần lời khuyên. Đôi khi họ chỉ cần một bàn tay để nắm lấy.",
+        "Ranh giới lành mạnh không phải là bức tường. Chúng là những cánh cổng.",
+        "Những mối quan hệ tốt nhất là những mối quan hệ mà bạn có thể là chính mình.",
+        "Không phải cơn bão nào cũng đến để phá vỡ cuộc sống của bạn, có những cơn bão đến để dọn đường cho bạn."
+      ],
+      "self_worth": [
+        "Bạn đã đủ tốt, đúng như con người bạn hiện tại.",
+        "Những gì ở phía sau và phía trước chúng ta chỉ là chuyện nhỏ so với những gì bên trong chúng ta.",
+        "Chính bạn, cũng như bất kỳ ai khác trong toàn vũ trụ, xứng đáng nhận được tình yêu và sự trân trọng từ chính mình.",
+        "Là chính mình trong một thế giới luôn cố biến bạn thành người khác chính là thành tựu vĩ đại nhất.",
+        "Bạn không phải là một giọt nước trong đại dương. Bạn là cả đại dương trong một giọt nước.",
+        "Chấp nhận câu chuyện của mình và yêu thương bản thân trong quá trình đó là điều dũng cảm nhất chúng ta từng làm.",
+        "Giá trị của bạn không giảm đi chỉ vì ai đó không thể nhận ra giá trị ấy.",
+        "Bạn không cần phải hoàn hảo để xứng đáng được yêu thương và thuộc về."
+      ],
+      "clarity": [
+        "Tâm trí là tất cả. Bạn nghĩ gì, bạn sẽ trở thành điều đó.",
+        "Sự rõ ràng đến từ việc dấn thân, không phải từ suy nghĩ.",
+        "Giữa khó khăn luôn ẩn chứa cơ hội.",
+        "Bạn càng rõ ràng, bạn càng đến đích nhanh hơn.",
+        "Đôi khi bạn phải buông bỏ để nhìn nhận rõ ràng hơn.",
+        "Thấu hiểu là bước đầu tiên để chấp nhận.",
+        "Khi không thể kiểm soát điều đang xảy ra, hãy kiểm soát cách bạn phản ứng.",
+        "Những câu trả lời bạn tìm kiếm không bao giờ đến khi tâm trí đang bận rộn."
+      ],
+      "general": [
+        "Mỗi ngày là một khởi đầu mới. Hãy hít thở sâu và bắt đầu lại.",
+        "Hãy dịu dàng với chính mình. Bạn đang cố gắng hết sức.",
+        "Tiến bộ, không phải hoàn hảo.",
+        "Những bước nhỏ mỗi ngày sẽ dẫn đến những thay đổi lớn.",
+        "Bạn dũng cảm hơn bạn nghĩ, mạnh mẽ hơn vẻ ngoài, và thông minh hơn bạn tưởng.",
+        "Hành trình ngàn dặm bắt đầu bằng một bước chân.",
+        "Không quan trọng bạn đi chậm thế nào, miễn là bạn không dừng lại.",
+        "Hoàn cảnh hiện tại của bạn không quyết định bạn có thể đi được bao xa; nó chỉ quyết định bạn bắt đầu từ đâu."
+      ]
+    }
   }
 }

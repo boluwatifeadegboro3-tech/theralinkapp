@@ -2691,5 +2691,80 @@
       "ctaWrite": "Escribe una línea",
       "ctaCheckIn": "Registro rápido"
     }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Inspiración diaria",
+    "quotes": {
+      "anxiety": [
+        "La ansiedad es el vértigo de la libertad.",
+        "No tienes que controlar tus pensamientos. Solo tienes que dejar de permitir que ellos te controlen a ti.",
+        "Nada disminuye la ansiedad más rápido que la acción.",
+        "La preocupación es como una mecedora: te da algo que hacer, pero nunca te lleva a ninguna parte.",
+        "La mayor arma contra el estrés es nuestra capacidad de elegir un pensamiento sobre otro.",
+        "Tú no eres tu ansiedad. Eres la conciencia que la observa.",
+        "Respira. Es solo un mal día, no una mala vida.",
+        "Este sentimiento pasará. El miedo es real, pero el peligro no."
+      ],
+      "low_mood": [
+        "Hasta la noche más oscura terminará y el sol saldrá.",
+        "Las estrellas no pueden brillar sin oscuridad.",
+        "La única salida es atravesarlo.",
+        "Puedes ser a la vez una obra maestra y un trabajo en progreso.",
+        "Hay esperanza, incluso cuando tu mente te dice que no la hay.",
+        "A veces lo más valiente que puedes hacer es simplemente seguir adelante.",
+        "Sanar no es lineal. Cada pequeño paso importa.",
+        "Has sobrevivido al 100% de tus peores días. Lo estás haciendo mejor de lo que crees."
+      ],
+      "burnout": [
+        "El descanso no es ociosidad... a veces es necesario para poder seguir adelante.",
+        "No puedes servir de una taza vacía. Cuídate primero.",
+        "Casi todo vuelve a funcionar si lo desconectas unos minutos, tú también.",
+        "Está bien tomarte un descanso. No eres una máquina.",
+        "El autocuidado no es egoísmo. No puedes dar desde un recipiente vacío.",
+        "El agotamiento es la forma que tiene la naturaleza de decirte que has estado actuando en automático.",
+        "El momento de relajarte es cuando no tienes tiempo para hacerlo.",
+        "Tu valor no se mide por tu productividad."
+      ],
+      "relationships": [
+        "Lo más grande que aprenderás es simplemente a amar y ser amado a cambio.",
+        "Estamos más vivos cuando estamos enamorados.",
+        "La calidad de tu vida es la calidad de tus relaciones.",
+        "La conexión es la razón por la que estamos aquí; le da propósito y sentido a nuestras vidas.",
+        "La gente no siempre necesita consejos. A veces solo necesita una mano que sostener.",
+        "Los límites saludables no son muros. Son puertas.",
+        "Las mejores relaciones son aquellas en las que puedes ser tú mismo.",
+        "No todas las tormentas vienen a interrumpir tu vida, algunas vienen a despejar tu camino."
+      ],
+      "self_worth": [
+        "Eres suficiente tal como eres.",
+        "Lo que queda atrás y lo que está por delante son cosas pequeñas comparadas con lo que llevamos dentro.",
+        "Tú mismo, tanto como cualquier otra persona en todo el universo, mereces tu amor y afecto.",
+        "Ser tú mismo en un mundo que constantemente intenta convertirte en otra cosa es el mayor logro.",
+        "No eres una gota en el océano. Eres el océano entero en una gota.",
+        "Asumir nuestra historia y amarnos a través de ese proceso es lo más valiente que haremos jamás.",
+        "Tu valor no disminuye por la incapacidad de alguien de ver tu valía.",
+        "No tienes que ser perfecto para merecer amor y pertenencia."
+      ],
+      "clarity": [
+        "La mente lo es todo. En lo que piensas te conviertes.",
+        "La claridad viene del compromiso, no del pensamiento.",
+        "En medio de la dificultad reside la oportunidad.",
+        "Cuanto más claro estés, más rápido llegarás.",
+        "A veces tienes que soltar para ver con claridad.",
+        "Comprender es el primer paso hacia la aceptación.",
+        "Cuando no puedes controlar lo que sucede, controla cómo respondes.",
+        "Las respuestas que buscas nunca llegan cuando la mente está ocupada."
+      ],
+      "general": [
+        "Cada día es un nuevo comienzo. Respira hondo y empieza de nuevo.",
+        "Sé amable contigo mismo. Estás haciendo lo mejor que puedes.",
+        "Progreso, no perfección.",
+        "Pequeños pasos cada día llevan a grandes cambios.",
+        "Eres más valiente de lo que crees, más fuerte de lo que pareces y más inteligente de lo que piensas.",
+        "El viaje de mil millas comienza con un solo paso.",
+        "No importa qué tan lento vayas, siempre que no te detengas.",
+        "Tus circunstancias actuales no determinan hasta dónde puedes llegar; solo determinan dónde empiezas."
+      ]
+    }
   }
 }

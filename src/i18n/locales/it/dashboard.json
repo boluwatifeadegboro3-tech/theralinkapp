@@ -2691,5 +2691,80 @@
       "ctaWrite": "Scrivi una riga",
       "ctaCheckIn": "Check-in rapido"
     }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Ispirazione del giorno",
+    "quotes": {
+      "anxiety": [
+        "L'ansia è la vertigine della libertà.",
+        "Non devi controllare i tuoi pensieri. Devi solo smettere di lasciare che ti controllino.",
+        "Niente riduce l'ansia più velocemente dell'azione.",
+        "La preoccupazione è come una sedia a dondolo: ti dà qualcosa da fare ma non ti porta mai da nessuna parte.",
+        "L'arma più potente contro lo stress è la nostra capacità di scegliere un pensiero invece di un altro.",
+        "Tu non sei la tua ansia. Sei la consapevolezza che nota l'ansia.",
+        "Respira. È solo una brutta giornata, non una brutta vita.",
+        "Questa sensazione passerà. La paura è reale ma il pericolo no."
+      ],
+      "low_mood": [
+        "Anche la notte più buia finirà e il sole sorgerà.",
+        "Le stelle non possono brillare senza l'oscurità.",
+        "L'unica via d'uscita è attraversarla.",
+        "Ti è permesso essere sia un capolavoro sia un'opera in corso.",
+        "C'è speranza, anche quando la mente ti dice il contrario.",
+        "A volte la cosa più coraggiosa che puoi fare è semplicemente andare avanti.",
+        "La guarigione non è lineare. Ogni piccolo passo conta.",
+        "Sei sopravvissuto/a al 100% dei tuoi giorni peggiori. Stai andando meglio di quanto pensi."
+      ],
+      "burnout": [
+        "Riposare non è ozio... a volte è necessario per continuare ad andare avanti.",
+        "Non puoi versare da una tazza vuota. Prenditi prima cura di te stesso/a.",
+        "Quasi tutto torna a funzionare se lo stacchi per qualche minuto, anche tu.",
+        "Va bene prendersi una pausa. Non sei una macchina.",
+        "Prendersi cura di sé non è egoismo. Non puoi servire da un vaso vuoto.",
+        "Il burnout è il modo in cui la natura ti dice che stai andando avanti in automatico.",
+        "Il momento di rilassarsi è quando non hai tempo per farlo.",
+        "Il tuo valore non si misura dalla tua produttività."
+      ],
+      "relationships": [
+        "La cosa più grande che imparerai è semplicemente amare ed essere riamato/a.",
+        "Siamo più vivi quando siamo innamorati.",
+        "La qualità della tua vita è la qualità delle tue relazioni.",
+        "La connessione è il motivo per cui siamo qui; dà scopo e significato alle nostre vite.",
+        "Le persone non hanno sempre bisogno di consigli. A volte hanno solo bisogno di una mano da tenere.",
+        "I confini sani non sono muri. Sono cancelli.",
+        "Le relazioni migliori sono quelle in cui puoi essere te stesso/a.",
+        "Non tutte le tempeste vengono a sconvolgere la tua vita, alcune vengono a liberare il tuo cammino."
+      ],
+      "self_worth": [
+        "Sei abbastanza così come sei.",
+        "Ciò che è dietro di noi e ciò che è davanti a noi sono cose piccole rispetto a ciò che è dentro di noi.",
+        "Tu stesso/a, quanto chiunque altro nell'intero universo, meriti il tuo amore e affetto.",
+        "Essere te stesso/a in un mondo che cerca costantemente di trasformarti in qualcos'altro è il più grande successo.",
+        "Non sei una goccia nell'oceano. Sei l'intero oceano in una goccia.",
+        "Accettare la nostra storia e amarci attraverso quel processo è la cosa più coraggiosa che faremo mai.",
+        "Il tuo valore non diminuisce per l'incapacità di qualcuno di vedere il tuo valore.",
+        "Non devi essere perfetto/a per essere degno/a di amore e appartenenza."
+      ],
+      "clarity": [
+        "La mente è tutto. Diventi ciò che pensi.",
+        "La chiarezza nasce dal coinvolgimento, non dal pensiero.",
+        "Nel mezzo della difficoltà risiede l'opportunità.",
+        "Più sei chiaro/a, più velocemente ci arriverai.",
+        "A volte devi lasciar andare per vedere chiaramente.",
+        "Comprendere è il primo passo verso l'accettazione.",
+        "Quando non puoi controllare ciò che accade, controlla come reagisci.",
+        "Le risposte che cerchi non arrivano mai quando la mente è occupata."
+      ],
+      "general": [
+        "Ogni giorno è un nuovo inizio. Fai un respiro profondo e ricomincia.",
+        "Sii gentile con te stesso/a. Stai facendo del tuo meglio.",
+        "Progresso, non perfezione.",
+        "Piccoli passi ogni giorno portano a grandi cambiamenti.",
+        "Sei più coraggioso/a di quanto credi, più forte di quanto sembri e più intelligente di quanto pensi.",
+        "Il viaggio di mille miglia inizia con un solo passo.",
+        "Non importa quanto lentamente vai, finché non ti fermi.",
+        "Le tue circostanze attuali non determinano dove puoi arrivare; determinano solo da dove parti."
+      ]
+    }
   }
 }

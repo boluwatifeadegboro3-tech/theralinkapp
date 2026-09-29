@@ -2692,5 +2692,80 @@
       "ctaWrite": "Eine Zeile schreiben",
       "ctaCheckIn": "Schneller Check-in"
     }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Tägliche Inspiration",
+    "quotes": {
+      "anxiety": [
+        "Angst ist der Schwindel der Freiheit.",
+        "Du musst deine Gedanken nicht kontrollieren. Du musst nur aufhören, sie dich kontrollieren zu lassen.",
+        "Nichts verringert Angst schneller als Handeln.",
+        "Sorgen sind wie ein Schaukelstuhl: Sie geben dir etwas zu tun, bringen dich aber nie irgendwohin.",
+        "Die größte Waffe gegen Stress ist unsere Fähigkeit, einen Gedanken einem anderen vorzuziehen.",
+        "Du bist nicht deine Angst. Du bist das Bewusstsein, das die Angst bemerkt.",
+        "Atme. Es ist nur ein schlechter Tag, kein schlechtes Leben.",
+        "Dieses Gefühl wird vergehen. Die Angst ist real, aber die Gefahr nicht."
+      ],
+      "low_mood": [
+        "Selbst die dunkelste Nacht endet, und die Sonne wird aufgehen.",
+        "Sterne können ohne Dunkelheit nicht leuchten.",
+        "Der einzige Weg hinaus führt hindurch.",
+        "Du darfst gleichzeitig ein Meisterwerk und ein Werk in Arbeit sein.",
+        "Es gibt Hoffnung, auch wenn dein Kopf dir etwas anderes sagt.",
+        "Manchmal ist das Mutigste, was du tun kannst, einfach weiterzumachen.",
+        "Heilung verläuft nicht linear. Jeder kleine Schritt zählt.",
+        "Du hast 100 % deiner schlimmsten Tage überstanden. Es geht dir besser, als du denkst."
+      ],
+      "burnout": [
+        "Ruhe ist kein Müßiggang... manchmal ist sie nötig, um weiterzumachen.",
+        "Man kann aus einer leeren Tasse nicht eingießen. Kümmere dich zuerst um dich selbst.",
+        "Fast alles funktioniert wieder, wenn man es ein paar Minuten ausschaltet – auch du.",
+        "Es ist in Ordnung, eine Pause zu machen. Du bist keine Maschine.",
+        "Selbstfürsorge ist nicht egoistisch. Man kann nicht aus einem leeren Gefäß schöpfen.",
+        "Burnout ist die Art der Natur, dir zu sagen, dass du nur noch auf Autopilot funktionierst.",
+        "Der richtige Moment sich zu entspannen ist dann, wenn man keine Zeit dafür hat.",
+        "Dein Wert bemisst sich nicht an deiner Produktivität."
+      ],
+      "relationships": [
+        "Das Größte, was du je lernen wirst, ist zu lieben und geliebt zu werden.",
+        "Wir sind am lebendigsten, wenn wir verliebt sind.",
+        "Die Qualität deines Lebens ist die Qualität deiner Beziehungen.",
+        "Verbindung ist der Grund, warum wir hier sind; sie gibt unserem Leben Sinn und Zweck.",
+        "Menschen brauchen nicht immer Ratschläge. Manchmal brauchen sie einfach nur eine Hand zum Halten.",
+        "Gesunde Grenzen sind keine Mauern. Sie sind Tore.",
+        "Die besten Beziehungen sind die, in denen du du selbst sein kannst.",
+        "Nicht jeder Sturm kommt, um dein Leben zu stören, manche kommen, um deinen Weg freizumachen."
+      ],
+      "self_worth": [
+        "Du bist genug, so wie du bist.",
+        "Was hinter uns liegt und was vor uns liegt, ist gering im Vergleich zu dem, was in uns liegt.",
+        "Du selbst verdienst, genau wie jeder andere im ganzen Universum, deine eigene Liebe und Zuneigung.",
+        "Du selbst zu sein in einer Welt, die ständig versucht, dich zu etwas anderem zu machen, ist die größte Leistung.",
+        "Du bist kein Tropfen im Ozean. Du bist der ganze Ozean in einem Tropfen.",
+        "Unsere Geschichte anzunehmen und uns selbst durch diesen Prozess zu lieben, ist das Mutigste, was wir je tun werden.",
+        "Dein Wert sinkt nicht, nur weil jemand deinen Wert nicht erkennen kann.",
+        "Du musst nicht perfekt sein, um Liebe und Zugehörigkeit zu verdienen."
+      ],
+      "clarity": [
+        "Der Geist ist alles. Was du denkst, wirst du.",
+        "Klarheit entsteht durch Engagement, nicht durch Nachdenken.",
+        "Inmitten der Schwierigkeit liegt die Chance.",
+        "Je klarer du bist, desto schneller kommst du ans Ziel.",
+        "Manchmal muss man loslassen, um klar zu sehen.",
+        "Verstehen ist der erste Schritt zur Akzeptanz.",
+        "Wenn du nicht kontrollieren kannst, was passiert, kontrolliere, wie du reagierst.",
+        "Die Antworten, die du suchst, kommen nie, wenn der Geist beschäftigt ist."
+      ],
+      "general": [
+        "Jeder Tag ist ein neuer Anfang. Atme tief durch und beginne noch einmal.",
+        "Sei sanft mit dir selbst. Du gibst dein Bestes.",
+        "Fortschritt, nicht Perfektion.",
+        "Kleine Schritte jeden Tag führen zu großen Veränderungen.",
+        "Du bist mutiger, als du glaubst, stärker, als du scheinst, und klüger, als du denkst.",
+        "Die Reise von tausend Meilen beginnt mit einem einzigen Schritt.",
+        "Es spielt keine Rolle, wie langsam du gehst, solange du nicht stehen bleibst.",
+        "Deine jetzigen Umstände bestimmen nicht, wohin du gehen kannst; sie bestimmen nur, wo du startest."
+      ]
+    }
   }
 }

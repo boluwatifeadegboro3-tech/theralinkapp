@@ -1,90 +1,31 @@
-// Personalized quotes database organized by category
+// Personalized quotes catalog organized by category
 // Categories map to user's onboarding_goals
+
+import type { TFunction } from 'i18next';
 
 export interface Quote {
   text: string;
 }
 
-export type QuoteCategory = 
-  | 'anxiety' 
-  | 'low_mood' 
-  | 'burnout' 
-  | 'relationships' 
-  | 'self_worth' 
-  | 'clarity' 
+export type QuoteCategory =
+  | 'anxiety'
+  | 'low_mood'
+  | 'burnout'
+  | 'relationships'
+  | 'self_worth'
+  | 'clarity'
   | 'general';
 
-export const QUOTES: Record<QuoteCategory, Quote[]> = {
-  anxiety: [
-    { text: "Anxiety is the dizziness of freedom." },
-    { text: "You don't have to control your thoughts. You just have to stop letting them control you." },
-    { text: "Nothing diminishes anxiety faster than action." },
-    { text: "Worry is like a rocking chair: it gives you something to do but never gets you anywhere." },
-    { text: "The greatest weapon against stress is our ability to choose one thought over another." },
-    { text: "You are not your anxiety. You are the awareness noticing the anxiety." },
-    { text: "Breathe. It's just a bad day, not a bad life." },
-    { text: "This feeling will pass. The fear is real but the danger is not." },
-  ],
-  low_mood: [
-    { text: "Even the darkest night will end and the sun will rise." },
-    { text: "Stars can't shine without darkness." },
-    { text: "The only way out is through." },
-    { text: "You are allowed to be both a masterpiece and a work in progress." },
-    { text: "There is hope, even when your brain tells you there isn't." },
-    { text: "Sometimes the bravest thing you can do is just keep going." },
-    { text: "Healing is not linear. Every small step matters." },
-    { text: "You've survived 100% of your worst days. You're doing better than you think." },
-  ],
-  burnout: [
-    { text: "Rest is not idleness... it is sometimes necessary to keep going." },
-    { text: "You can't pour from an empty cup. Take care of yourself first." },
-    { text: "Almost everything will work again if you unplug it for a few minutes, including you." },
-    { text: "It's okay to take a break. You are not a machine." },
-    { text: "Self-care is not selfish. You cannot serve from an empty vessel." },
-    { text: "Burnout is nature's way of telling you that you've been going through the motions." },
-    { text: "The time to relax is when you don't have time for it." },
-    { text: "Your worth is not measured by your productivity." },
-  ],
-  relationships: [
-    { text: "The greatest thing you'll ever learn is just to love and be loved in return." },
-    { text: "We are most alive when we're in love." },
-    { text: "The quality of your life is the quality of your relationships." },
-    { text: "Connection is why we're here; it gives purpose and meaning to our lives." },
-    { text: "People don't always need advice. Sometimes they just need a hand to hold." },
-    { text: "Healthy boundaries are not walls. They are gates." },
-    { text: "The best relationships are the ones where you can be yourself." },
-    { text: "Not all storms come to disrupt your life, some come to clear your path." },
-  ],
-  self_worth: [
-    { text: "You are enough just as you are." },
-    { text: "What lies behind us and what lies before us are tiny matters compared to what lies within us." },
-    { text: "You yourself, as much as anybody in the entire universe, deserve your love and affection." },
-    { text: "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment." },
-    { text: "You are not a drop in the ocean. You are the entire ocean in a drop." },
-    { text: "Owning our story and loving ourselves through that process is the bravest thing we'll ever do." },
-    { text: "Your value doesn't decrease based on someone's inability to see your worth." },
-    { text: "You don't have to be perfect to be worthy of love and belonging." },
-  ],
-  clarity: [
-    { text: "The mind is everything. What you think you become." },
-    { text: "Clarity comes from engagement, not thought." },
-    { text: "In the middle of difficulty lies opportunity." },
-    { text: "The clearer you are, the faster you'll get there." },
-    { text: "Sometimes you have to let go to see clearly." },
-    { text: "Understanding is the first step to acceptance." },
-    { text: "When you can't control what's happening, control how you respond." },
-    { text: "The answers you seek never come when the mind is busy." },
-  ],
-  general: [
-    { text: "Every day is a new beginning. Take a deep breath and start again." },
-    { text: "Be gentle with yourself. You're doing the best you can." },
-    { text: "Progress, not perfection." },
-    { text: "Small steps every day lead to big changes." },
-    { text: "You are braver than you believe, stronger than you seem, and smarter than you think." },
-    { text: "The journey of a thousand miles begins with a single step." },
-    { text: "It does not matter how slowly you go as long as you do not stop." },
-    { text: "Your present circumstances don't determine where you can go; they merely determine where you start." },
-  ],
+// Quote text lives in dashboard:dailyQuote.quotes.<category>.<index> — see
+// quoteText() below. This just tracks how many quotes exist per category.
+const QUOTE_COUNTS: Record<QuoteCategory, number> = {
+  anxiety: 8,
+  low_mood: 8,
+  burnout: 8,
+  relationships: 8,
+  self_worth: 8,
+  clarity: 8,
+  general: 8,
 };
 
 // Map user's onboarding_goals to quote categories
@@ -106,17 +47,22 @@ const GOAL_TO_CATEGORY: Record<string, QuoteCategory> = {
   daily: 'burnout',
 };
 
+function quoteText(t: TFunction, category: QuoteCategory, index: number): string {
+  return t(`dashboard:dailyQuote.quotes.${category}.${index}`);
+}
+
 /**
  * Get a personalized quote based on user's goals
  * Uses date-based rotation for daily variety
  */
 export function getPersonalizedQuote(
+  t: TFunction,
   userGoals: string[] = [],
   dateOffset: number = 0
 ): { quote: Quote; category: QuoteCategory } {
   // Determine primary category from user goals
   let category: QuoteCategory = 'general';
-  
+
   for (const goal of userGoals) {
     const mapped = GOAL_TO_CATEGORY[goal];
     if (mapped) {
@@ -124,37 +70,21 @@ export function getPersonalizedQuote(
       break;
     }
   }
-  
-  const quotes = QUOTES[category];
-  
+
+  const count = QUOTE_COUNTS[category];
+
   // Date-based rotation for daily variety
   const today = new Date();
   today.setDate(today.getDate() + dateOffset);
   const dayOfYear = Math.floor(
-    (today.getTime() - new Date(today.getFullYear(), 0, 0).getTime()) / 
+    (today.getTime() - new Date(today.getFullYear(), 0, 0).getTime()) /
     (1000 * 60 * 60 * 24)
   );
-  
-  const index = dayOfYear % quotes.length;
-  
+
+  const index = dayOfYear % count;
+
   return {
-    quote: quotes[index],
+    quote: { text: quoteText(t, category, index) },
     category,
   };
-}
-
-/**
- * Get a random quote from a specific category
- */
-export function getQuoteByCategory(category: QuoteCategory): Quote {
-  const quotes = QUOTES[category];
-  const index = Math.floor(Math.random() * quotes.length);
-  return quotes[index];
-}
-
-/**
- * Get all quotes for a category
- */
-export function getAllQuotesForCategory(category: QuoteCategory): Quote[] {
-  return QUOTES[category];
 }

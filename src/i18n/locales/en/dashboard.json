@@ -2689,5 +2689,80 @@
       "ctaWrite": "Write one line",
       "ctaCheckIn": "Quick check in"
     }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Daily Inspiration",
+    "quotes": {
+      "anxiety": [
+        "Anxiety is the dizziness of freedom.",
+        "You don't have to control your thoughts. You just have to stop letting them control you.",
+        "Nothing diminishes anxiety faster than action.",
+        "Worry is like a rocking chair: it gives you something to do but never gets you anywhere.",
+        "The greatest weapon against stress is our ability to choose one thought over another.",
+        "You are not your anxiety. You are the awareness noticing the anxiety.",
+        "Breathe. It's just a bad day, not a bad life.",
+        "This feeling will pass. The fear is real but the danger is not."
+      ],
+      "low_mood": [
+        "Even the darkest night will end and the sun will rise.",
+        "Stars can't shine without darkness.",
+        "The only way out is through.",
+        "You are allowed to be both a masterpiece and a work in progress.",
+        "There is hope, even when your brain tells you there isn't.",
+        "Sometimes the bravest thing you can do is just keep going.",
+        "Healing is not linear. Every small step matters.",
+        "You've survived 100% of your worst days. You're doing better than you think."
+      ],
+      "burnout": [
+        "Rest is not idleness... it is sometimes necessary to keep going.",
+        "You can't pour from an empty cup. Take care of yourself first.",
+        "Almost everything will work again if you unplug it for a few minutes, including you.",
+        "It's okay to take a break. You are not a machine.",
+        "Self-care is not selfish. You cannot serve from an empty vessel.",
+        "Burnout is nature's way of telling you that you've been going through the motions.",
+        "The time to relax is when you don't have time for it.",
+        "Your worth is not measured by your productivity."
+      ],
+      "relationships": [
+        "The greatest thing you'll ever learn is just to love and be loved in return.",
+        "We are most alive when we're in love.",
+        "The quality of your life is the quality of your relationships.",
+        "Connection is why we're here; it gives purpose and meaning to our lives.",
+        "People don't always need advice. Sometimes they just need a hand to hold.",
+        "Healthy boundaries are not walls. They are gates.",
+        "The best relationships are the ones where you can be yourself.",
+        "Not all storms come to disrupt your life, some come to clear your path."
+      ],
+      "self_worth": [
+        "You are enough just as you are.",
+        "What lies behind us and what lies before us are tiny matters compared to what lies within us.",
+        "You yourself, as much as anybody in the entire universe, deserve your love and affection.",
+        "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment.",
+        "You are not a drop in the ocean. You are the entire ocean in a drop.",
+        "Owning our story and loving ourselves through that process is the bravest thing we'll ever do.",
+        "Your value doesn't decrease based on someone's inability to see your worth.",
+        "You don't have to be perfect to be worthy of love and belonging."
+      ],
+      "clarity": [
+        "The mind is everything. What you think you become.",
+        "Clarity comes from engagement, not thought.",
+        "In the middle of difficulty lies opportunity.",
+        "The clearer you are, the faster you'll get there.",
+        "Sometimes you have to let go to see clearly.",
+        "Understanding is the first step to acceptance.",
+        "When you can't control what's happening, control how you respond.",
+        "The answers you seek never come when the mind is busy."
+      ],
+      "general": [
+        "Every day is a new beginning. Take a deep breath and start again.",
+        "Be gentle with yourself. You're doing the best you can.",
+        "Progress, not perfection.",
+        "Small steps every day lead to big changes.",
+        "You are braver than you believe, stronger than you seem, and smarter than you think.",
+        "The journey of a thousand miles begins with a single step.",
+        "It does not matter how slowly you go as long as you do not stop.",
+        "Your present circumstances don't determine where you can go; they merely determine where you start."
+      ]
+    }
   }
 }

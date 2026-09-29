@@ -2701,5 +2701,80 @@
       "ctaWrite": "Napisz jedną linijkę",
       "ctaCheckIn": "Szybka odprawa"
     }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Codzienna inspiracja",
+    "quotes": {
+      "anxiety": [
+        "Lęk to zawrót głowy wolności.",
+        "Nie musisz kontrolować swoich myśli. Musisz tylko przestać pozwalać im kontrolować ciebie.",
+        "Nic nie zmniejsza lęku szybciej niż działanie.",
+        "Zamartwianie się jest jak bujany fotel: daje ci coś do robienia, ale nigdy donikąd cię nie zaprowadza.",
+        "Największą bronią przeciwko stresowi jest nasza zdolność wyboru jednej myśli zamiast innej.",
+        "Nie jesteś swoim lękiem. Jesteś świadomością, która ten lęk zauważa.",
+        "Oddychaj. To tylko zły dzień, nie złe życie.",
+        "To uczucie minie. Strach jest prawdziwy, ale niebezpieczeństwo nie."
+      ],
+      "low_mood": [
+        "Nawet najciemniejsza noc się skończy i słońce wzejdzie.",
+        "Gwiazdy nie mogą świecić bez ciemności.",
+        "Jedyną drogą wyjścia jest przejście przez to.",
+        "Możesz być jednocześnie arcydziełem i dziełem w trakcie tworzenia.",
+        "Jest nadzieja, nawet gdy twój umysł mówi ci inaczej.",
+        "Czasem najodważniejszą rzeczą, jaką możesz zrobić, jest po prostu iść dalej.",
+        "Gojenie nie jest liniowe. Każdy mały krok ma znaczenie.",
+        "Przetrwałeś/aś 100% swoich najgorszych dni. Radzisz sobie lepiej, niż myślisz."
+      ],
+      "burnout": [
+        "Odpoczynek to nie lenistwo... czasem jest konieczny, by móc iść dalej.",
+        "Nie możesz nalewać z pustej filiżanki. Najpierw zadbaj o siebie.",
+        "Prawie wszystko znów działa, jeśli odłączysz to na kilka minut, ty też.",
+        "W porządku jest zrobić sobie przerwę. Nie jesteś maszyną.",
+        "Dbanie o siebie nie jest egoizmem. Nie możesz dawać z pustego naczynia.",
+        "Wypalenie to sposób, w jaki natura mówi ci, że działasz na autopilocie.",
+        "Czas na odpoczynek jest wtedy, gdy nie masz na niego czasu.",
+        "Twoja wartość nie jest mierzona twoją produktywnością."
+      ],
+      "relationships": [
+        "Najwspanialszą rzeczą, jakiej się nauczysz, jest po prostu kochać i być kochanym w zamian.",
+        "Jesteśmy najbardziej żywi, gdy jesteśmy zakochani.",
+        "Jakość twojego życia to jakość twoich relacji.",
+        "Więź jest powodem, dla którego tu jesteśmy; nadaje naszemu życiu cel i sens.",
+        "Ludzie nie zawsze potrzebują rady. Czasem potrzebują po prostu ręki, której mogą się przytrzymać.",
+        "Zdrowe granice to nie mury. To bramy.",
+        "Najlepsze relacje to te, w których możesz być sobą.",
+        "Nie każda burza przychodzi, by zakłócić twoje życie, niektóre przychodzą, by oczyścić ci drogę."
+      ],
+      "self_worth": [
+        "Jesteś wystarczający/a taki/taka, jaki/jaka jesteś.",
+        "To, co jest za nami, i to, co jest przed nami, to drobiazgi w porównaniu z tym, co jest w nas.",
+        "Ty sam/sama, tak samo jak każdy inny we wszechświecie, zasługujesz na własną miłość i czułość.",
+        "Bycie sobą w świecie, który nieustannie próbuje uczynić cię kimś innym, to największe osiągnięcie.",
+        "Nie jesteś kroplą w oceanie. Jesteś całym oceanem w kropli.",
+        "Przyjęcie własnej historii i pokochanie siebie w tym procesie to najodważniejsza rzecz, jaką kiedykolwiek zrobimy.",
+        "Twoja wartość nie maleje z powodu niezdolności kogoś do dostrzeżenia twojej wartości.",
+        "Nie musisz być idealny/idealna, aby zasługiwać na miłość i przynależność."
+      ],
+      "clarity": [
+        "Umysł jest wszystkim. Stajesz się tym, o czym myślisz.",
+        "Jasność pochodzi z zaangażowania, nie z myślenia.",
+        "W środku trudności kryje się okazja.",
+        "Im jesteś jaśniejszy/jaśniejsza, tym szybciej tam dotrzesz.",
+        "Czasami musisz odpuścić, aby zobaczyć jasno.",
+        "Zrozumienie jest pierwszym krokiem do akceptacji.",
+        "Kiedy nie możesz kontrolować tego, co się dzieje, kontroluj to, jak reagujesz.",
+        "Odpowiedzi, których szukasz, nigdy nie przychodzą, gdy umysł jest zajęty."
+      ],
+      "general": [
+        "Każdy dzień to nowy początek. Weź głęboki oddech i zacznij od nowa.",
+        "Bądź dla siebie łagodny/łagodna. Robisz, co w twojej mocy.",
+        "Postęp, nie perfekcja.",
+        "Małe kroki każdego dnia prowadzą do wielkich zmian.",
+        "Jesteś odważniejszy/odważniejsza, niż myślisz, silniejszy/silniejsza, niż się wydajesz, i mądrzejszy/mądrzejsza, niż sądzisz.",
+        "Podróż tysiąca mil zaczyna się od jednego kroku.",
+        "Nie ma znaczenia, jak wolno idziesz, dopóki się nie zatrzymujesz.",
+        "Twoje obecne okoliczności nie decydują o tym, jak daleko możesz zajść; określają jedynie, skąd zaczynasz."
+      ]
+    }
   }
 }

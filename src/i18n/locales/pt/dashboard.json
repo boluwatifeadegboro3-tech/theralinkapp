@@ -2692,5 +2692,80 @@
       "ctaWrite": "Escreva uma linha",
       "ctaCheckIn": "Check-in rápido"
     }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Inspiração diária",
+    "quotes": {
+      "anxiety": [
+        "A ansiedade é a vertigem da liberdade.",
+        "Você não precisa controlar seus pensamentos. Só precisa parar de deixá-los te controlar.",
+        "Nada diminui a ansiedade mais rápido do que a ação.",
+        "A preocupação é como uma cadeira de balanço: te dá algo para fazer, mas nunca te leva a lugar nenhum.",
+        "A maior arma contra o estresse é nossa capacidade de escolher um pensamento em vez de outro.",
+        "Você não é sua ansiedade. Você é a consciência que a percebe.",
+        "Respire. É só um dia ruim, não uma vida ruim.",
+        "Esse sentimento vai passar. O medo é real, mas o perigo não é."
+      ],
+      "low_mood": [
+        "Até a noite mais escura terminará e o sol vai nascer.",
+        "As estrelas não brilham sem escuridão.",
+        "A única saída é atravessar.",
+        "Você pode ser, ao mesmo tempo, uma obra-prima e um trabalho em andamento.",
+        "Há esperança, mesmo quando sua mente diz que não há.",
+        "Às vezes, a coisa mais corajosa que você pode fazer é simplesmente continuar.",
+        "A cura não é linear. Cada pequeno passo importa.",
+        "Você sobreviveu a 100% dos seus piores dias. Está indo melhor do que pensa."
+      ],
+      "burnout": [
+        "Descansar não é ociosidade... às vezes é necessário para continuar.",
+        "Você não pode servir de um copo vazio. Cuide de si mesmo primeiro.",
+        "Quase tudo volta a funcionar se você o desconectar por alguns minutos, incluindo você.",
+        "Está tudo bem fazer uma pausa. Você não é uma máquina.",
+        "Cuidar de si não é egoísmo. Você não pode servir de um recipiente vazio.",
+        "O esgotamento é a forma que a natureza tem de dizer que você tem seguido no automático.",
+        "A hora de relaxar é quando você não tem tempo para isso.",
+        "Seu valor não é medido pela sua produtividade."
+      ],
+      "relationships": [
+        "A coisa mais importante que você aprenderá é simplesmente amar e ser amado de volta.",
+        "Estamos mais vivos quando estamos apaixonados.",
+        "A qualidade da sua vida é a qualidade dos seus relacionamentos.",
+        "A conexão é a razão de estarmos aqui; ela dá propósito e sentido às nossas vidas.",
+        "As pessoas nem sempre precisam de conselhos. Às vezes, só precisam de uma mão para segurar.",
+        "Limites saudáveis não são muros. São portões.",
+        "Os melhores relacionamentos são aqueles em que você pode ser você mesmo.",
+        "Nem todas as tempestades vêm para atrapalhar sua vida, algumas vêm para abrir seu caminho."
+      ],
+      "self_worth": [
+        "Você é suficiente exatamente como é.",
+        "O que ficou para trás e o que está por vir são pequenos detalhes comparados ao que está dentro de nós.",
+        "Você mesmo, tanto quanto qualquer outra pessoa no universo, merece seu próprio amor e afeto.",
+        "Ser você mesmo em um mundo que tenta constantemente te transformar em outra coisa é a maior conquista.",
+        "Você não é uma gota no oceano. Você é o oceano inteiro em uma gota.",
+        "Assumir nossa história e nos amar através desse processo é a coisa mais corajosa que faremos.",
+        "Seu valor não diminui pela incapacidade de alguém de reconhecer o seu mérito.",
+        "Você não precisa ser perfeito para merecer amor e pertencimento."
+      ],
+      "clarity": [
+        "A mente é tudo. Você se torna aquilo em que pensa.",
+        "A clareza vem do engajamento, não do pensamento.",
+        "No meio da dificuldade reside a oportunidade.",
+        "Quanto mais clareza você tiver, mais rápido chegará lá.",
+        "Às vezes é preciso soltar para enxergar com clareza.",
+        "Compreender é o primeiro passo para a aceitação.",
+        "Quando você não pode controlar o que acontece, controle como você reage.",
+        "As respostas que você busca nunca chegam quando a mente está ocupada."
+      ],
+      "general": [
+        "Cada dia é um novo começo. Respire fundo e comece de novo.",
+        "Seja gentil consigo mesmo. Você está fazendo o melhor que pode.",
+        "Progresso, não perfeição.",
+        "Pequenos passos todos os dias levam a grandes mudanças.",
+        "Você é mais corajoso do que acredita, mais forte do que parece e mais inteligente do que pensa.",
+        "A jornada de mil milhas começa com um único passo.",
+        "Não importa o quão devagar você vá, desde que não pare.",
+        "Suas circunstâncias atuais não determinam até onde você pode ir; elas apenas determinam de onde você parte."
+      ]
+    }
   }
 }

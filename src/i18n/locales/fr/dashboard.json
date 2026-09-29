@@ -2691,5 +2691,80 @@
       "ctaWrite": "Écrire une ligne",
       "ctaCheckIn": "Point rapide"
     }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Inspiration du jour",
+    "quotes": {
+      "anxiety": [
+        "L'anxiété est le vertige de la liberté.",
+        "Vous n'avez pas à contrôler vos pensées. Vous devez juste arrêter de les laisser vous contrôler.",
+        "Rien ne diminue l'anxiété plus vite que l'action.",
+        "L'inquiétude est comme un rocking-chair : elle vous occupe mais ne vous mène jamais nulle part.",
+        "La plus grande arme contre le stress est notre capacité à choisir une pensée plutôt qu'une autre.",
+        "Vous n'êtes pas votre anxiété. Vous êtes la conscience qui la remarque.",
+        "Respirez. C'est juste une mauvaise journée, pas une mauvaise vie.",
+        "Ce sentiment passera. La peur est réelle, mais pas le danger."
+      ],
+      "low_mood": [
+        "Même la nuit la plus sombre finira et le soleil se lèvera.",
+        "Les étoiles ne peuvent pas briller sans obscurité.",
+        "La seule issue, c'est de traverser.",
+        "Vous avez le droit d'être à la fois un chef-d'œuvre et un travail en cours.",
+        "Il y a de l'espoir, même quand votre esprit vous dit le contraire.",
+        "Parfois, la chose la plus courageuse à faire est simplement de continuer.",
+        "La guérison n'est pas linéaire. Chaque petit pas compte.",
+        "Vous avez survécu à 100 % de vos pires jours. Vous vous en sortez mieux que vous ne le pensez."
+      ],
+      "burnout": [
+        "Le repos n'est pas de la paresse... il est parfois nécessaire pour continuer.",
+        "On ne peut pas servir depuis une tasse vide. Prenez d'abord soin de vous.",
+        "Presque tout refonctionne si on le débranche quelques minutes, vous y compris.",
+        "Ce n'est pas grave de faire une pause. Vous n'êtes pas une machine.",
+        "Prendre soin de soi n'est pas égoïste. On ne peut pas donner depuis un récipient vide.",
+        "L'épuisement est la façon de la nature de vous dire que vous avancez en mode automatique.",
+        "Le moment de se détendre, c'est quand on n'a pas le temps de le faire.",
+        "Votre valeur ne se mesure pas à votre productivité."
+      ],
+      "relationships": [
+        "La plus belle chose que vous apprendrez est simplement d'aimer et d'être aimé en retour.",
+        "Nous sommes le plus vivants quand nous sommes amoureux.",
+        "La qualité de votre vie, c'est la qualité de vos relations.",
+        "La connexion est la raison de notre présence ici ; elle donne un but et un sens à nos vies.",
+        "Les gens n'ont pas toujours besoin de conseils. Parfois, ils ont juste besoin d'une main à tenir.",
+        "Des limites saines ne sont pas des murs. Ce sont des portes.",
+        "Les meilleures relations sont celles où vous pouvez être vous-même.",
+        "Toutes les tempêtes ne viennent pas perturber votre vie, certaines viennent dégager votre chemin."
+      ],
+      "self_worth": [
+        "Vous êtes suffisant tel que vous êtes.",
+        "Ce qui est derrière nous et ce qui est devant nous ne pèse pas lourd comparé à ce qui est en nous.",
+        "Vous méritez, autant que quiconque dans l'univers entier, votre propre amour et votre propre affection.",
+        "Être soi-même dans un monde qui essaie constamment de vous transformer est le plus grand des accomplissements.",
+        "Vous n'êtes pas une goutte dans l'océan. Vous êtes l'océan tout entier dans une goutte.",
+        "Assumer notre histoire et nous aimer à travers ce processus est la chose la plus courageuse que nous ferons jamais.",
+        "Votre valeur ne diminue pas parce que quelqu'un est incapable de la voir.",
+        "Vous n'avez pas besoin d'être parfait pour mériter l'amour et l'appartenance."
+      ],
+      "clarity": [
+        "L'esprit est tout. Ce que vous pensez, vous le devenez.",
+        "La clarté vient de l'engagement, pas de la réflexion.",
+        "Au cœur de la difficulté se trouve l'opportunité.",
+        "Plus vous êtes clair, plus vite vous y arriverez.",
+        "Parfois, il faut lâcher prise pour voir clairement.",
+        "Comprendre est la première étape vers l'acceptation.",
+        "Quand vous ne pouvez pas contrôler ce qui arrive, contrôlez votre façon d'y répondre.",
+        "Les réponses que vous cherchez ne viennent jamais quand l'esprit est occupé."
+      ],
+      "general": [
+        "Chaque jour est un nouveau départ. Respirez profondément et recommencez.",
+        "Soyez doux avec vous-même. Vous faites de votre mieux.",
+        "Progrès, pas perfection.",
+        "De petits pas chaque jour mènent à de grands changements.",
+        "Vous êtes plus courageux que vous ne le croyez, plus fort que vous ne le paraissez, et plus intelligent que vous ne le pensez.",
+        "Le voyage de mille lieues commence par un seul pas.",
+        "Peu importe la lenteur, tant que vous ne vous arrêtez pas.",
+        "Vos circonstances actuelles ne déterminent pas où vous pouvez aller ; elles déterminent seulement d'où vous partez."
+      ]
+    }
   }
 }

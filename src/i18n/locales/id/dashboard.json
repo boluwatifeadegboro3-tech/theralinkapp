@@ -2689,5 +2689,80 @@
       "ctaWrite": "Tulis satu baris",
       "ctaCheckIn": "Check-in cepat"
     }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Inspirasi Harian",
+    "quotes": {
+      "anxiety": [
+        "Kecemasan adalah pusingnya kebebasan.",
+        "Kamu tidak perlu mengendalikan pikiranmu. Kamu hanya perlu berhenti membiarkannya mengendalikanmu.",
+        "Tidak ada yang mengurangi kecemasan lebih cepat daripada tindakan.",
+        "Kekhawatiran itu seperti kursi goyang: memberimu sesuatu untuk dilakukan tapi tidak pernah membawamu ke mana pun.",
+        "Senjata terbesar melawan stres adalah kemampuan kita memilih satu pikiran daripada yang lain.",
+        "Kamu bukan kecemasanmu. Kamu adalah kesadaran yang menyadari kecemasan itu.",
+        "Bernapaslah. Ini hanya hari yang buruk, bukan hidup yang buruk.",
+        "Perasaan ini akan berlalu. Rasa takut itu nyata, tapi bahayanya tidak."
+      ],
+      "low_mood": [
+        "Bahkan malam tergelap pun akan berakhir dan matahari akan terbit.",
+        "Bintang tidak bisa bersinar tanpa kegelapan.",
+        "Satu-satunya jalan keluar adalah melalui.",
+        "Kamu boleh menjadi mahakarya sekaligus karya yang masih dalam proses.",
+        "Ada harapan, bahkan ketika pikiranmu mengatakan tidak ada.",
+        "Kadang hal paling berani yang bisa kamu lakukan hanyalah terus melangkah.",
+        "Penyembuhan tidak berjalan lurus. Setiap langkah kecil berarti.",
+        "Kamu sudah bertahan dari 100% hari-hari terburukmu. Kamu melakukannya lebih baik dari yang kamu kira."
+      ],
+      "burnout": [
+        "Istirahat bukan kemalasan... kadang itu perlu untuk terus melangkah.",
+        "Kamu tidak bisa menuang dari cangkir yang kosong. Rawat dirimu dulu.",
+        "Hampir semua hal bisa berfungsi lagi jika dicabut sejenak, termasuk kamu.",
+        "Tidak apa-apa untuk beristirahat. Kamu bukan mesin.",
+        "Merawat diri bukan egois. Kamu tidak bisa memberi dari wadah yang kosong.",
+        "Kelelahan adalah cara alam memberi tahu bahwa kamu sudah menjalani hari secara otomatis.",
+        "Waktu untuk bersantai adalah saat kamu merasa tidak punya waktu untuk itu.",
+        "Nilaimu tidak diukur dari produktivitasmu."
+      ],
+      "relationships": [
+        "Hal terbesar yang akan kamu pelajari adalah mencintai dan dicintai kembali.",
+        "Kita paling hidup ketika sedang jatuh cinta.",
+        "Kualitas hidupmu adalah kualitas hubunganmu.",
+        "Koneksi adalah alasan kita ada di sini; ia memberi tujuan dan makna bagi hidup kita.",
+        "Orang tidak selalu butuh nasihat. Kadang mereka hanya butuh tangan untuk dipegang.",
+        "Batasan yang sehat bukan tembok. Itu adalah pintu gerbang.",
+        "Hubungan terbaik adalah yang membuatmu bisa menjadi diri sendiri.",
+        "Tidak semua badai datang untuk mengacaukan hidupmu, sebagian datang untuk membuka jalanmu."
+      ],
+      "self_worth": [
+        "Kamu sudah cukup apa adanya.",
+        "Apa yang ada di belakang dan di depan kita adalah hal kecil dibandingkan apa yang ada di dalam diri kita.",
+        "Kamu, sebanyak siapa pun di seluruh alam semesta, layak mendapatkan cinta dan kasih sayangmu sendiri.",
+        "Menjadi dirimu sendiri di dunia yang terus mencoba mengubahmu menjadi sesuatu yang lain adalah pencapaian terbesar.",
+        "Kamu bukan setetes air di lautan. Kamu adalah seluruh lautan dalam setetes air.",
+        "Memiliki kisah kita sendiri dan mencintai diri sendiri dalam prosesnya adalah hal paling berani yang akan pernah kita lakukan.",
+        "Nilaimu tidak berkurang hanya karena seseorang tidak mampu melihat harga dirimu.",
+        "Kamu tidak perlu sempurna untuk layak dicintai dan diterima."
+      ],
+      "clarity": [
+        "Pikiran adalah segalanya. Apa yang kamu pikirkan, itulah yang kamu jadi.",
+        "Kejernihan datang dari keterlibatan, bukan dari berpikir.",
+        "Di tengah kesulitan terletak peluang.",
+        "Semakin jernih pikiranmu, semakin cepat kamu sampai ke tujuan.",
+        "Kadang kamu harus melepaskan untuk bisa melihat dengan jelas.",
+        "Memahami adalah langkah pertama menuju penerimaan.",
+        "Ketika kamu tidak bisa mengendalikan apa yang terjadi, kendalikan bagaimana kamu bereaksi.",
+        "Jawaban yang kamu cari tidak akan pernah datang saat pikiran sedang sibuk."
+      ],
+      "general": [
+        "Setiap hari adalah awal yang baru. Tarik napas dalam-dalam dan mulai lagi.",
+        "Bersikaplah lembut pada dirimu sendiri. Kamu sudah melakukan yang terbaik.",
+        "Kemajuan, bukan kesempurnaan.",
+        "Langkah-langkah kecil setiap hari membawa perubahan besar.",
+        "Kamu lebih berani dari yang kamu kira, lebih kuat dari yang terlihat, dan lebih cerdas dari yang kamu pikirkan.",
+        "Perjalanan seribu mil dimulai dengan satu langkah.",
+        "Tidak masalah seberapa lambat kamu berjalan, asalkan kamu tidak berhenti.",
+        "Keadaanmu saat ini tidak menentukan sejauh mana kamu bisa pergi; itu hanya menentukan dari mana kamu memulai."
+      ]
+    }
   }
 }

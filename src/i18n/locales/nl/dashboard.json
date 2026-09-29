@@ -2691,5 +2691,80 @@
       "ctaWrite": "Schrijf één regel",
       "ctaCheckIn": "Snelle check-in"
     }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Dagelijkse inspiratie",
+    "quotes": {
+      "anxiety": [
+        "Angst is de duizeligheid van vrijheid.",
+        "Je hoeft je gedachten niet te beheersen. Je hoeft ze alleen niet meer jou te laten beheersen.",
+        "Niets vermindert angst sneller dan actie.",
+        "Zorgen zijn als een schommelstoel: het geeft je iets te doen, maar brengt je nergens.",
+        "Het krachtigste wapen tegen stress is ons vermogen om de ene gedachte boven de andere te kiezen.",
+        "Jij bent niet je angst. Jij bent het bewustzijn dat de angst opmerkt.",
+        "Adem. Het is gewoon een slechte dag, geen slecht leven.",
+        "Dit gevoel gaat voorbij. De angst is echt, maar het gevaar niet."
+      ],
+      "low_mood": [
+        "Zelfs de donkerste nacht eindigt en de zon komt weer op.",
+        "Sterren kunnen niet schijnen zonder duisternis.",
+        "De enige weg eruit is erdoorheen.",
+        "Je mag tegelijk een meesterwerk en een werk in uitvoering zijn.",
+        "Er is hoop, zelfs als je hoofd je iets anders vertelt.",
+        "Soms is het dapperste wat je kunt doen gewoon doorgaan.",
+        "Herstel verloopt niet lineair. Elke kleine stap telt.",
+        "Je hebt 100% van je slechtste dagen overleefd. Je doet het beter dan je denkt."
+      ],
+      "burnout": [
+        "Rust is geen luiheid... soms is het nodig om verder te kunnen.",
+        "Je kunt niet schenken uit een lege kop. Zorg eerst voor jezelf.",
+        "Bijna alles werkt weer als je het een paar minuten loskoppelt, jij ook.",
+        "Het is oké om een pauze te nemen. Je bent geen machine.",
+        "Zelfzorg is niet egoïstisch. Je kunt niet geven vanuit een leeg vat.",
+        "Burn-out is de manier van de natuur om je te vertellen dat je alleen nog op de automatische piloot draait.",
+        "Het moment om te ontspannen is wanneer je er geen tijd voor hebt.",
+        "Jouw waarde wordt niet gemeten aan je productiviteit."
+      ],
+      "relationships": [
+        "Het grootste dat je ooit zult leren, is gewoon liefhebben en teruggeliefd worden.",
+        "We zijn het meest levend wanneer we verliefd zijn.",
+        "De kwaliteit van je leven is de kwaliteit van je relaties.",
+        "Verbinding is de reden dat we hier zijn; het geeft ons leven doel en betekenis.",
+        "Mensen hebben niet altijd advies nodig. Soms hebben ze gewoon een hand nodig om vast te houden.",
+        "Gezonde grenzen zijn geen muren. Het zijn poorten.",
+        "De beste relaties zijn die waarin je jezelf kunt zijn.",
+        "Niet elke storm komt om je leven te verstoren, sommige komen om je pad vrij te maken."
+      ],
+      "self_worth": [
+        "Je bent goed genoeg zoals je bent.",
+        "Wat achter ons ligt en wat voor ons ligt, is klein vergeleken met wat in ons ligt.",
+        "Jijzelf verdient, net als ieder ander in het hele universum, je eigen liefde en genegenheid.",
+        "Jezelf zijn in een wereld die voortdurend probeert je iets anders te maken, is de grootste prestatie.",
+        "Je bent geen druppel in de oceaan. Je bent de hele oceaan in een druppel.",
+        "Ons verhaal omarmen en onszelf liefhebben tijdens dat proces is het dapperste wat we ooit zullen doen.",
+        "Jouw waarde neemt niet af doordat iemand jouw waarde niet kan zien.",
+        "Je hoeft niet perfect te zijn om liefde en verbondenheid te verdienen."
+      ],
+      "clarity": [
+        "De geest is alles. Wat je denkt, word je.",
+        "Helderheid komt voort uit betrokkenheid, niet uit denken.",
+        "Midden in de moeilijkheid ligt de kans.",
+        "Hoe helderder je bent, hoe sneller je er zult komen.",
+        "Soms moet je loslaten om helder te zien.",
+        "Begrijpen is de eerste stap naar acceptatie.",
+        "Als je niet kunt beheersen wat er gebeurt, beheers dan hoe je reageert.",
+        "De antwoorden die je zoekt, komen nooit als de geest druk is."
+      ],
+      "general": [
+        "Elke dag is een nieuw begin. Haal diep adem en begin opnieuw.",
+        "Wees zacht voor jezelf. Je doet je best.",
+        "Vooruitgang, geen perfectie.",
+        "Elke dag kleine stappen leiden tot grote veranderingen.",
+        "Je bent moediger dan je gelooft, sterker dan je lijkt en slimmer dan je denkt.",
+        "De reis van duizend mijl begint met één stap.",
+        "Het maakt niet uit hoe langzaam je gaat, zolang je maar niet stopt.",
+        "Je huidige omstandigheden bepalen niet waar je kunt komen; ze bepalen alleen waar je begint."
+      ]
+    }
   }
 }

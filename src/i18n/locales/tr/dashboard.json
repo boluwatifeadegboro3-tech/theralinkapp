@@ -2691,5 +2691,80 @@
       "ctaWrite": "Bir satır yaz",
       "ctaCheckIn": "Hızlı giriş"
     }
+  },
+  "dailyQuote": {
+    "dailyInspiration": "Günün İlhamı",
+    "quotes": {
+      "anxiety": [
+        "Kaygı, özgürlüğün baş dönmesidir.",
+        "Düşüncelerini kontrol etmene gerek yok. Sadece onların seni kontrol etmesine izin vermeyi bırakman gerekiyor.",
+        "Hiçbir şey kaygıyı eylemden daha hızlı azaltmaz.",
+        "Endişe bir sallanan sandalye gibidir: sana yapacak bir şey verir ama seni hiçbir yere götürmez.",
+        "Strese karşı en büyük silahımız, bir düşünceyi diğerine tercih etme yeteneğimizdir.",
+        "Sen kaygın değilsin. Sen kaygıyı fark eden farkındalıksın.",
+        "Nefes al. Bu sadece kötü bir gün, kötü bir hayat değil.",
+        "Bu duygu geçecek. Korku gerçek ama tehlike değil."
+      ],
+      "low_mood": [
+        "En karanlık gece bile sona erecek ve güneş doğacak.",
+        "Yıldızlar karanlık olmadan parlayamaz.",
+        "Çıkış yolu, içinden geçmektir.",
+        "Aynı anda hem bir başyapıt hem de devam eden bir çalışma olmana izin var.",
+        "Zihnin sana olmadığını söylese bile umut var.",
+        "Bazen en cesur şey sadece devam etmektir.",
+        "İyileşme doğrusal değildir. Her küçük adım önemlidir.",
+        "En kötü günlerinin %100'ünden sağ çıktın. Düşündüğünden daha iyi gidiyorsun."
+      ],
+      "burnout": [
+        "Dinlenmek tembellik değildir... bazen devam edebilmek için gereklidir.",
+        "Boş bir bardaktan dökemezsin. Önce kendine bak.",
+        "Sen dahil, neredeyse her şey birkaç dakika fişten çekilince yeniden çalışır.",
+        "Ara vermek sorun değil. Sen bir makine değilsin.",
+        "Kendine bakmak bencillik değildir. Boş bir kaptan veremezsin.",
+        "Tükenmişlik, doğanın sana sadece rutin hareketlerle devam ettiğini söylemesinin yoludur.",
+        "Rahatlama zamanı, buna vaktin olmadığı zamandır.",
+        "Değerin, üretkenliğinle ölçülmez."
+      ],
+      "relationships": [
+        "Öğreneceğin en büyük şey, sevmek ve karşılığında sevilmektir.",
+        "En canlı olduğumuz anlar, aşık olduğumuz anlardır.",
+        "Hayatının kalitesi, ilişkilerinin kalitesidir.",
+        "Bağlantı, burada olmamızın nedenidir; hayatlarımıza amaç ve anlam katar.",
+        "İnsanların her zaman tavsiyeye ihtiyacı olmaz. Bazen sadece tutunacak bir ele ihtiyaçları vardır.",
+        "Sağlıklı sınırlar duvar değildir. Onlar kapılardır.",
+        "En iyi ilişkiler, kendin olabildiğin ilişkilerdir.",
+        "Her fırtına hayatını bozmaya gelmez, bazıları yolunu açmaya gelir."
+      ],
+      "self_worth": [
+        "Olduğun gibi yeterlisin.",
+        "İçimizde olanla karşılaştırıldığında, arkamızda ve önümüzde olanlar önemsiz kalır.",
+        "Sen de, evrendeki herkes kadar, kendi sevgini ve şefkatini hak ediyorsun.",
+        "Seni sürekli başka bir şeye dönüştürmeye çalışan bir dünyada kendin olmak, en büyük başarıdır.",
+        "Sen okyanusta bir damla değilsin. Sen bir damladaki tüm okyanussun.",
+        "Kendi hikayemize sahip çıkmak ve bu süreçte kendimizi sevmek, yapacağımız en cesur şeydir.",
+        "Değerin, birinin değerini görememesiyle azalmaz.",
+        "Sevilmek ve ait olmak için mükemmel olmana gerek yok."
+      ],
+      "clarity": [
+        "Zihin her şeydir. Ne düşünürsen o olursun.",
+        "Netlik, düşünmekten değil, katılımdan gelir.",
+        "Zorluğun tam ortasında fırsat yatar.",
+        "Ne kadar net olursan, oraya o kadar hızlı varırsın.",
+        "Bazen açıkça görmek için bırakman gerekir.",
+        "Anlamak, kabullenmeye giden ilk adımdır.",
+        "Olanları kontrol edemediğinde, nasıl tepki verdiğini kontrol et.",
+        "Aradığın cevaplar, zihin meşgulken asla gelmez."
+      ],
+      "general": [
+        "Her gün yeni bir başlangıçtır. Derin bir nefes al ve yeniden başla.",
+        "Kendine karşı nazik ol. Elinden geleni yapıyorsun.",
+        "Mükemmellik değil, ilerleme.",
+        "Her gün atılan küçük adımlar büyük değişimlere yol açar.",
+        "İnandığından daha cesur, göründüğünden daha güçlü ve sandığından daha akıllısın.",
+        "Bin millik yolculuk tek bir adımla başlar.",
+        "Durmadığın sürece ne kadar yavaş gittiğin önemli değil.",
+        "Şu anki koşulların nereye gidebileceğini değil, sadece nereden başladığını belirler."
+      ]
+    }
   }
 }
