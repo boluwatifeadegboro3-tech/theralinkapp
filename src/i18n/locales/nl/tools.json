@@ -825,6 +825,36 @@
       "sprintCompleteDesc": "Het is je gelukt! Bekijk je groeipagina om je voortgang te zien.",
       "dayCompleteTitle": "Dag {{day}} voltooid!",
       "dayCompleteDesc": "Kom morgen terug voor dag {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "Wat stresst je eigenlijk?",
+        "subtitle": "Noteer je 3 grootste stressoren en geef de intensiteit aan"
+      },
+      "2": {
+        "title": "Ademhalingscontrole onder druk",
+        "subtitle": "Begeleide 4-7-8 ademhaling met timer"
+      },
+      "3": {
+        "title": "Vang de gedachte",
+        "subtitle": "Herken automatische negatieve gedachten"
+      },
+      "4": {
+        "title": "Herformuleer het",
+        "subtitle": "Bouw een evenwichtige alternatieve gedachte"
+      },
+      "5": {
+        "title": "Bewustzijn van triggers",
+        "subtitle": "Koppel triggers aan lichamelijke sensaties"
+      },
+      "6": {
+        "title": "Zelfgesprek herschrijven",
+        "subtitle": "Vervang de innerlijke criticus door mededogen"
+      },
+      "7": {
+        "title": "Reflectie op vooruitgang",
+        "subtitle": "Blik terug op je week en vier het"
+      }
     }
   },
   "toolkitPage": {

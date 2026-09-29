@@ -825,6 +825,36 @@
       "sprintCompleteDesc": "Você conseguiu! Confira sua página de Progresso para ver como foi.",
       "dayCompleteTitle": "Dia {{day}} concluído!",
       "dayCompleteDesc": "Volte amanhã para o Dia {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "O que realmente está estressando você?",
+        "subtitle": "Liste seus 3 principais estressores e classifique a intensidade"
+      },
+      "2": {
+        "title": "Controle da respiração sob pressão",
+        "subtitle": "Respiração guiada 4-7-8 com temporizador"
+      },
+      "3": {
+        "title": "Capture o pensamento",
+        "subtitle": "Identifique pensamentos negativos automáticos"
+      },
+      "4": {
+        "title": "Reformule-o",
+        "subtitle": "Construa um pensamento alternativo equilibrado"
+      },
+      "5": {
+        "title": "Consciência dos gatilhos",
+        "subtitle": "Relacione gatilhos a sensações corporais"
+      },
+      "6": {
+        "title": "Reescreva seu diálogo interno",
+        "subtitle": "Substitua o crítico interior pela compaixão"
+      },
+      "7": {
+        "title": "Reflexão sobre o progresso",
+        "subtitle": "Revise sua semana e comemore"
+      }
     }
   },
   "toolkitPage": {

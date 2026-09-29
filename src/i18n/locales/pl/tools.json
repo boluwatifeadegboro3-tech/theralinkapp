@@ -825,6 +825,36 @@
       "sprintCompleteDesc": "Udało Ci się! Sprawdź stronę Rozwój, aby zobaczyć swoje postępy.",
       "dayCompleteTitle": "Dzień {{day}} ukończony!",
       "dayCompleteDesc": "Wróć jutro na Dzień {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "Co tak naprawdę cię stresuje?",
+        "subtitle": "Wypisz swoje 3 największe stresory i oznacz ich intensywność"
+      },
+      "2": {
+        "title": "Kontrola oddechu pod presją",
+        "subtitle": "Prowadzone oddychanie 4-7-8 z minutnikiem"
+      },
+      "3": {
+        "title": "Złap myśl",
+        "subtitle": "Zidentyfikuj automatyczne negatywne myśli"
+      },
+      "4": {
+        "title": "Przeformułuj ją",
+        "subtitle": "Zbuduj wyważoną alternatywną myśl"
+      },
+      "5": {
+        "title": "Świadomość wyzwalaczy",
+        "subtitle": "Powiąż wyzwalacze z odczuciami w ciele"
+      },
+      "6": {
+        "title": "Przepisz swój wewnętrzny dialog",
+        "subtitle": "Zastąp wewnętrznego krytyka współczuciem"
+      },
+      "7": {
+        "title": "Refleksja nad postępami",
+        "subtitle": "Podsumuj swój tydzień i uczcij go"
+      }
     }
   },
   "toolkitPage": {

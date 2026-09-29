@@ -825,6 +825,36 @@
       "sprintCompleteDesc": "Ce l'hai fatta! Controlla la tua pagina Progressi per vedere il tuo percorso.",
       "dayCompleteTitle": "Giorno {{day}} completato!",
       "dayCompleteDesc": "Torna domani per il Giorno {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "Cosa ti sta davvero stressando?",
+        "subtitle": "Elenca i tuoi 3 principali fattori di stress e valutane l'intensità"
+      },
+      "2": {
+        "title": "Controllo del respiro sotto pressione",
+        "subtitle": "Respirazione guidata 4-7-8 con timer"
+      },
+      "3": {
+        "title": "Cattura il pensiero",
+        "subtitle": "Identifica i pensieri negativi automatici"
+      },
+      "4": {
+        "title": "Riformulalo",
+        "subtitle": "Costruisci un pensiero alternativo equilibrato"
+      },
+      "5": {
+        "title": "Consapevolezza dei trigger",
+        "subtitle": "Collega i trigger alle sensazioni corporee"
+      },
+      "6": {
+        "title": "Riscrivi il dialogo interiore",
+        "subtitle": "Sostituisci il critico interiore con la compassione"
+      },
+      "7": {
+        "title": "Riflessione sui progressi",
+        "subtitle": "Rivedi la tua settimana e festeggia"
+      }
     }
   },
   "toolkitPage": {

@@ -825,6 +825,36 @@
       "sprintCompleteDesc": "Vous l'avez fait ! Consultez votre page Progrès pour voir votre avancement.",
       "dayCompleteTitle": "Jour {{day}} terminé !",
       "dayCompleteDesc": "Revenez demain pour le Jour {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "Qu'est-ce qui vous stresse réellement ?",
+        "subtitle": "Listez vos 3 principaux facteurs de stress et notez leur intensité"
+      },
+      "2": {
+        "title": "Contrôle de la respiration sous pression",
+        "subtitle": "Respiration guidée 4-7-8 avec minuteur"
+      },
+      "3": {
+        "title": "Attraper la pensée",
+        "subtitle": "Identifier les pensées négatives automatiques"
+      },
+      "4": {
+        "title": "Reformulez-la",
+        "subtitle": "Construire une pensée alternative équilibrée"
+      },
+      "5": {
+        "title": "Conscience des déclencheurs",
+        "subtitle": "Associer les déclencheurs aux sensations corporelles"
+      },
+      "6": {
+        "title": "Réécrire son dialogue intérieur",
+        "subtitle": "Remplacer le critique intérieur par la compassion"
+      },
+      "7": {
+        "title": "Réflexion sur les progrès",
+        "subtitle": "Passez en revue votre semaine et célébrez"
+      }
     }
   },
   "toolkitPage": {

@@ -825,7 +825,37 @@
       "dayCompleteDesc": "{{day}}. Gün için yarın tekrar gelin."
     },
     "dashboard": "Kontrol Paneli",
-    "back": "Geri"
+    "back": "Geri",
+    "days": {
+      "1": {
+        "title": "Seni gerçekten strese sokan ne?",
+        "subtitle": "En büyük 3 stres kaynağını listele ve şiddetlerini etiketle"
+      },
+      "2": {
+        "title": "Baskı altında nefes kontrolü",
+        "subtitle": "Zamanlayıcılı rehberli 4-7-8 nefes tekniği"
+      },
+      "3": {
+        "title": "Düşünceyi yakala",
+        "subtitle": "Otomatik olumsuz düşünceleri tanımla"
+      },
+      "4": {
+        "title": "Yeniden çerçevele",
+        "subtitle": "Dengeli bir alternatif düşünce oluştur"
+      },
+      "5": {
+        "title": "Tetikleyici farkındalığı",
+        "subtitle": "Tetikleyicileri bedensel duyumlarla eşleştir"
+      },
+      "6": {
+        "title": "İç konuşmayı yeniden yaz",
+        "subtitle": "İç eleştirmeni şefkatle değiştir"
+      },
+      "7": {
+        "title": "İlerleme değerlendirmesi",
+        "subtitle": "Haftanı gözden geçir ve kutla"
+      }
+    }
   },
   "toolkitPage": {
     "meta": {

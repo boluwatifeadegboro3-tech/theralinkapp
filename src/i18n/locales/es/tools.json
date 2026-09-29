@@ -825,6 +825,36 @@
       "sprintCompleteDesc": "¡Lo lograste! Revisa tu página de Progreso para ver tus avances.",
       "dayCompleteTitle": "¡Día {{day}} completado!",
       "dayCompleteDesc": "Vuelve mañana para el Día {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "¿Qué es lo que realmente te estresa?",
+        "subtitle": "Enumera tus 3 principales factores de estrés y califica su intensidad"
+      },
+      "2": {
+        "title": "Control de la respiración bajo presión",
+        "subtitle": "Respiración guiada 4-7-8 con temporizador"
+      },
+      "3": {
+        "title": "Atrapa el pensamiento",
+        "subtitle": "Identifica pensamientos negativos automáticos"
+      },
+      "4": {
+        "title": "Replantéalo",
+        "subtitle": "Construye un pensamiento alternativo equilibrado"
+      },
+      "5": {
+        "title": "Conciencia de los desencadenantes",
+        "subtitle": "Relaciona los desencadenantes con sensaciones corporales"
+      },
+      "6": {
+        "title": "Reescribe tu diálogo interno",
+        "subtitle": "Sustituye al crítico interior por compasión"
+      },
+      "7": {
+        "title": "Reflexión sobre el progreso",
+        "subtitle": "Revisa tu semana y celebra"
+      }
     }
   },
   "toolkitPage": {

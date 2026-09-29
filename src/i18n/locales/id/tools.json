@@ -825,6 +825,36 @@
       "sprintCompleteDesc": "Anda berhasil! Periksa halaman Pertumbuhan Anda untuk melihat kemajuan Anda.",
       "dayCompleteTitle": "Hari {{day}} selesai!",
       "dayCompleteDesc": "Kembali besok untuk Hari {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "Apa yang sebenarnya membuatmu stres?",
+        "subtitle": "Daftarkan 3 sumber stres teratasmu dan beri tanda intensitasnya"
+      },
+      "2": {
+        "title": "Kontrol napas di bawah tekanan",
+        "subtitle": "Pernapasan 4-7-8 terpandu dengan pengatur waktu"
+      },
+      "3": {
+        "title": "Tangkap pikiran itu",
+        "subtitle": "Kenali pikiran negatif otomatis"
+      },
+      "4": {
+        "title": "Ubah sudut pandangnya",
+        "subtitle": "Bangun pikiran alternatif yang seimbang"
+      },
+      "5": {
+        "title": "Kesadaran akan pemicu",
+        "subtitle": "Petakan pemicu ke sensasi tubuh"
+      },
+      "6": {
+        "title": "Tulis ulang dialog batin",
+        "subtitle": "Ganti kritik batin dengan belas kasih"
+      },
+      "7": {
+        "title": "Refleksi kemajuan",
+        "subtitle": "Tinjau minggumu dan rayakan"
+      }
     }
   },
   "toolkitPage": {

@@ -825,6 +825,36 @@
       "sprintCompleteDesc": "Bạn đã làm được! Hãy xem trang Trưởng thành để theo dõi tiến trình của bạn.",
       "dayCompleteTitle": "Đã hoàn thành Ngày {{day}}!",
       "dayCompleteDesc": "Quay lại vào ngày mai cho Ngày {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "Điều gì thực sự đang khiến bạn căng thẳng?",
+        "subtitle": "Liệt kê 3 nguồn căng thẳng hàng đầu và đánh dấu mức độ của chúng"
+      },
+      "2": {
+        "title": "Kiểm soát hơi thở khi áp lực",
+        "subtitle": "Hướng dẫn thở 4-7-8 có bộ đếm giờ"
+      },
+      "3": {
+        "title": "Bắt lấy suy nghĩ",
+        "subtitle": "Nhận diện những suy nghĩ tiêu cực tự động"
+      },
+      "4": {
+        "title": "Tái định hình nó",
+        "subtitle": "Xây dựng một suy nghĩ thay thế cân bằng"
+      },
+      "5": {
+        "title": "Nhận biết yếu tố kích hoạt",
+        "subtitle": "Liên kết yếu tố kích hoạt với cảm giác cơ thể"
+      },
+      "6": {
+        "title": "Viết lại lời tự nói với bản thân",
+        "subtitle": "Thay thế nhà phê bình nội tâm bằng lòng trắc ẩn"
+      },
+      "7": {
+        "title": "Suy ngẫm về tiến bộ",
+        "subtitle": "Nhìn lại tuần của bạn và ăn mừng"
+      }
     }
   },
   "toolkitPage": {

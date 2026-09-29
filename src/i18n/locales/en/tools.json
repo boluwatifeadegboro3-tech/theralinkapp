@@ -825,6 +825,36 @@
       "sprintCompleteDesc": "You did it! Check your Growth page to see your progress.",
       "dayCompleteTitle": "Day {{day}} complete!",
       "dayCompleteDesc": "Come back tomorrow for Day {{day}}."
+    },
+    "days": {
+      "1": {
+        "title": "What's actually stressing you?",
+        "subtitle": "List your top 3 stressors and tag their intensity"
+      },
+      "2": {
+        "title": "Breathing control under pressure",
+        "subtitle": "Guided 4-7-8 breathing with timer"
+      },
+      "3": {
+        "title": "Catch the thought",
+        "subtitle": "Identify automatic negative thoughts"
+      },
+      "4": {
+        "title": "Reframe it",
+        "subtitle": "Build a balanced alternative thought"
+      },
+      "5": {
+        "title": "Trigger awareness",
+        "subtitle": "Map triggers to body sensations"
+      },
+      "6": {
+        "title": "Self-talk rewrite",
+        "subtitle": "Replace inner critic with compassion"
+      },
+      "7": {
+        "title": "Progress reflection",
+        "subtitle": "Review your week and celebrate"
+      }
     }
   },
   "toolkitPage": {

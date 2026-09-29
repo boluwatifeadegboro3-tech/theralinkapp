@@ -1,4 +1,5 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import type { TFunction } from 'i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
@@ -11,15 +12,15 @@ export interface SprintDay {
   created_at: string;
 }
 
-export const SPRINT_DAYS = [
-  { day: 1, title: "What's actually stressing you?", subtitle: 'List your top 3 stressors and tag their intensity' },
-  { day: 2, title: 'Breathing control under pressure', subtitle: 'Guided 4-7-8 breathing with timer' },
-  { day: 3, title: 'Catch the thought', subtitle: 'Identify automatic negative thoughts' },
-  { day: 4, title: 'Reframe it', subtitle: 'Build a balanced alternative thought' },
-  { day: 5, title: 'Trigger awareness', subtitle: 'Map triggers to body sensations' },
-  { day: 6, title: 'Self-talk rewrite', subtitle: 'Replace inner critic with compassion' },
-  { day: 7, title: 'Progress reflection', subtitle: 'Review your week and celebrate' },
-] as const;
+const SPRINT_DAY_NUMBERS = [1, 2, 3, 4, 5, 6, 7] as const;
+
+export function sprintDays(t: TFunction): { day: number; title: string; subtitle: string }[] {
+  return SPRINT_DAY_NUMBERS.map((day) => ({
+    day,
+    title: t(`tools:stabilitySprint.days.${day}.title`),
+    subtitle: t(`tools:stabilitySprint.days.${day}.subtitle`),
+  }));
+}
 
 const COOLDOWN_HOURS = 24;
 
@@ -50,7 +51,7 @@ export function useStabilitySprint() {
   // Current day is the next uncompleted day (sequential)
   const currentDay = sprintStarted
     ? Math.min(
-        SPRINT_DAYS.length,
+        SPRINT_DAY_NUMBERS.length,
         Math.max(1, ...Array.from(completedDayNumbers)) + (completedDayNumbers.size > 0 ? 1 : 0)
       )
     : 1;

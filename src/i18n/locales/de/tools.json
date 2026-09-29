@@ -825,6 +825,36 @@
       "sprintCompleteDesc": "Sie haben es geschafft! Schauen Sie auf Ihrer Fortschrittsseite nach, um Ihre Entwicklung zu sehen.",
       "dayCompleteTitle": "Tag {{day}} abgeschlossen!",
       "dayCompleteDesc": "Kommen Sie morgen für Tag {{day}} wieder."
+    },
+    "days": {
+      "1": {
+        "title": "Was stresst dich eigentlich?",
+        "subtitle": "Liste deine 3 größten Stressoren auf und bewerte ihre Intensität"
+      },
+      "2": {
+        "title": "Atemkontrolle unter Druck",
+        "subtitle": "Geführte 4-7-8-Atmung mit Timer"
+      },
+      "3": {
+        "title": "Den Gedanken einfangen",
+        "subtitle": "Automatische negative Gedanken erkennen"
+      },
+      "4": {
+        "title": "Umdeuten",
+        "subtitle": "Einen ausgewogenen alternativen Gedanken entwickeln"
+      },
+      "5": {
+        "title": "Trigger-Bewusstsein",
+        "subtitle": "Trigger mit Körperempfindungen verknüpfen"
+      },
+      "6": {
+        "title": "Selbstgespräch neu schreiben",
+        "subtitle": "Den inneren Kritiker durch Mitgefühl ersetzen"
+      },
+      "7": {
+        "title": "Fortschrittsreflexion",
+        "subtitle": "Deine Woche Revue passieren lassen und feiern"
+      }
     }
   },
   "toolkitPage": {
