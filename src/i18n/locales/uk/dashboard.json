@@ -2875,5 +2875,10 @@
       "same": "Так само",
       "worse": "Гірше"
     }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "Дані синхронізовано",
+    "dataSyncedDescription": "{{count}} чек-ін синхронізовано успішно.",
+    "dataSyncedDescription_plural": "{{count}} чек-інів синхронізовано успішно."
   }
 }

@@ -127,7 +127,8 @@
         "label": "Va bene se sei duro quando serve",
         "hint": "Thera può essere diretta, anche brusca, quando serve nominare uno schema più di quanto serva consolare. Mai in una conversazione sulla sicurezza."
       }
-    }
+    },
+    "saveFailedTitle": "Salvataggio non riuscito"
   },
   "profilePage": {
     "title": "Profilo",

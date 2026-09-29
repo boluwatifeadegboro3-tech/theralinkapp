@@ -127,7 +127,8 @@
         "label": "Je suis d'accord avec la franchise si nécessaire",
         "hint": "Thera peut être direct, voire brut, pour nommer un schéma quand cela aide plus que le réconfort. Jamais lors d'une conversation liée à la sécurité."
       }
-    }
+    },
+    "saveFailedTitle": "Échec de l'enregistrement"
   },
   "profilePage": {
     "title": "Profil",

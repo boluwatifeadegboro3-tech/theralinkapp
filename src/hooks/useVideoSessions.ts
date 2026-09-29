@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useToast } from '@/hooks/use-toast';
@@ -24,6 +25,7 @@ interface UseVideoSessionsProps {
 export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = {}) {
   const { user } = useAuth();
   const { toast } = useToast();
+  const { t } = useTranslation('communication');
   const [sessions, setSessions] = useState<VideoSession[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -107,13 +109,13 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
       }
 
       toast({
-        title: 'Session scheduled',
-        description: 'Video session has been scheduled successfully',
+        title: t('videoSessionCard.scheduledToastTitle'),
+        description: t('videoSessionCard.scheduledToastDescription'),
       });
 
       await fetchSessions();
     },
-    [user, toast, fetchSessions]
+    [user, toast, fetchSessions, t]
   );
 
   // Update session status
@@ -147,11 +149,11 @@ export function useVideoSessions({ therapistClientId }: UseVideoSessionsProps = 
       }
 
       toast({
-        title: 'Session cancelled',
-        description: 'The video session has been cancelled',
+        title: t('videoSessionCard.cancelledToastTitle'),
+        description: t('videoSessionCard.cancelledToastDescription'),
       });
     },
-    [updateSessionStatus, toast, sessions]
+    [updateSessionStatus, toast, sessions, t]
   );
 
   // Get upcoming sessions

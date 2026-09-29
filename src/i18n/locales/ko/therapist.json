@@ -2508,5 +2508,15 @@
     "SEK": "SEK, {{symbol}} 스웨덴 크로나",
     "NOK": "NOK, {{symbol}} 노르웨이 크로네",
     "DKK": "DKK, {{symbol}} 덴마크 크로네"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "인증이 필요합니다",
+    "authRequiredDescription": "구독하려면 로그인해 주세요.",
+    "planUpdatedTitle": "요금제가 업데이트되었습니다",
+    "planUpdatedDescription": "구독이 변경되었습니다.",
+    "checkoutErrorTitle": "결제 오류",
+    "checkoutFailedDefault": "결제를 생성하지 못했습니다",
+    "portalErrorTitle": "포털 오류",
+    "portalFailedDefault": "포털을 열지 못했습니다"
   }
 }

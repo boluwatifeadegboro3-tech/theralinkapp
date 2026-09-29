@@ -21,7 +21,13 @@
     "crisisWarningNoCall": "Theralink n'est pas destiné au soutien urgent. En cas de crise, contactez <emergency>{{emergencyNumber}}</emergency>. Votre thérapeute pourrait ne voir votre message qu'à votre prochaine séance.",
     "crisisWarningNoCountry": "Theralink n'est pas destiné au soutien urgent. En cas de crise, consultez le <helpLink>soutien de crise pour votre pays</helpLink>. Votre thérapeute pourrait ne voir votre message qu'à votre prochaine séance.",
     "messagingPausedBodyWithNumber": "Le compte de votre thérapeute est suspendu. L'historique des messages reste visible. Pour une aide urgente, consultez <helpLink>Obtenir de l'aide</helpLink> ou appelez le <emergency>{{emergencyNumber}}</emergency>.",
-    "messagingPausedBodyNoNumber": "Le compte de votre thérapeute est suspendu. L'historique des messages reste visible. Pour une aide urgente, consultez <helpLink>Obtenir de l'aide</helpLink>."
+    "messagingPausedBodyNoNumber": "Le compte de votre thérapeute est suspendu. L'historique des messages reste visible. Pour une aide urgente, consultez <helpLink>Obtenir de l'aide</helpLink>.",
+    "loadErrorTitle": "Erreur",
+    "loadErrorDescription": "Échec du chargement des messages",
+    "billingLockedTitle": "Verrouillé pendant la pause de facturation",
+    "billingLockedDescription": "Ce client est verrouillé jusqu'à la mise à jour de la facturation. L'historique de discussion existant reste visible.",
+    "sendErrorTitle": "Erreur",
+    "sendErrorDescription": "Échec de l'envoi du message"
   },
   "videoSessionCard": {
     "cancelled": "Annulée",
@@ -39,7 +45,11 @@
     "cancelSessionTitle": "Annuler la session ?",
     "cancelSessionDescription": "Voulez-vous vraiment annuler cette session vidéo ? Cette action est irréversible.",
     "keepSession": "Conserver la session",
-    "cancelSession": "Annuler la session"
+    "cancelSession": "Annuler la session",
+    "scheduledToastTitle": "Séance planifiée",
+    "scheduledToastDescription": "La séance vidéo a été planifiée avec succès",
+    "cancelledToastTitle": "Séance annulée",
+    "cancelledToastDescription": "La séance vidéo a été annulée"
   },
   "typingIndicator": {
     "avatarAlt": "Assistant Thera"

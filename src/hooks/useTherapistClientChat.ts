@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { channelId } from '@/lib/realtime';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -42,6 +43,7 @@ interface UseTherapistClientChatProps {
 export function useTherapistClientChat({ therapistClientId }: UseTherapistClientChatProps) {
   const { user } = useAuth();
   const { toast } = useToast();
+  const { t } = useTranslation('communication');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
@@ -106,14 +108,14 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
     } catch (err) {
       console.error('Error fetching messages:', err);
       toast({
-        title: 'Error',
-        description: 'Failed to load messages',
+        title: t('chatWindow.loadErrorTitle'),
+        description: t('chatWindow.loadErrorDescription'),
         variant: 'destructive',
       });
     } finally {
       setLoading(false);
     }
-  }, [therapistClientId, toast]);
+  }, [therapistClientId, toast, t]);
 
   // Realtime subscription
   useEffect(() => {
@@ -174,8 +176,8 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
       }
       if (status.reason === 'billing_locked') {
         toast({
-          title: 'Locked while billing is paused',
-          description: 'This client is locked until billing is updated. Existing chat history is still visible.',
+          title: t('chatWindow.billingLockedTitle'),
+          description: t('chatWindow.billingLockedDescription'),
           variant: 'destructive',
         });
         return { ok: false, reason: 'billing_locked' };
@@ -233,8 +235,8 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
         setMessages((prev) => prev.filter((m) => m.id !== tempId));
         console.error('Error sending message:', err);
         toast({
-          title: 'Error',
-          description: 'Failed to send message',
+          title: t('chatWindow.sendErrorTitle'),
+          description: t('chatWindow.sendErrorDescription'),
           variant: 'destructive',
         });
         return { ok: false, reason: 'send_failed' };
@@ -242,7 +244,7 @@ export function useTherapistClientChat({ therapistClientId }: UseTherapistClient
         setSending(false);
       }
     },
-    [user, therapistClientId, toast, status.reason]
+    [user, therapistClientId, toast, status.reason, t]
   );
 
   const markAsRead = useCallback(async () => {

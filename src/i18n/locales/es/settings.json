@@ -127,7 +127,8 @@
         "label": "Estoy de acuerdo con la dureza cuando haga falta",
         "hint": "Thera puede ser directo al señalar un patrón cuando eso ayude más que el consuelo. Nunca durante una conversación sobre seguridad."
       }
-    }
+    },
+    "saveFailedTitle": "Error al guardar"
   },
   "profilePage": {
     "title": "Perfil",

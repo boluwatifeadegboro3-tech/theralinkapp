@@ -94,5 +94,11 @@
     "noMatch": "अभी तक कोई कौशल इससे मेल नहीं खाता।",
     "searchAriaLabel": "कौशल खोजें",
     "searchPlaceholder": "कौशल खोजें"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "अभ्यास लॉग किया गया!",
+    "practiceLoggedDescription": "बढ़िया काम जारी रखें।",
+    "logErrorTitle": "त्रुटि",
+    "logErrorDescription": "अभ्यास लॉग करने में विफल। कृपया फिर से प्रयास करें।"
   }
 }

@@ -127,7 +127,8 @@
         "label": "Ich bin mit deutlicher Ehrlichkeit einverstanden",
         "hint": "Thera darf direkt und unverblümt sein, wenn das Benennen eines Musters mehr hilft als Trost. Niemals bei sicherheitsrelevanten Themen."
       }
-    }
+    },
+    "saveFailedTitle": "Speichern fehlgeschlagen"
   },
   "profilePage": {
     "title": "Profil",

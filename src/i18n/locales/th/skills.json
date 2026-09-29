@@ -94,5 +94,11 @@
     },
     "noMatch": "ยังไม่พบทักษะที่ตรงกัน",
     "clearSearch": "ล้างการค้นหา"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "บันทึกการฝึกฝนแล้ว!",
+    "practiceLoggedDescription": "ทำได้ดีมาก ทำต่อไปนะ",
+    "logErrorTitle": "ข้อผิดพลาด",
+    "logErrorDescription": "บันทึกการฝึกฝนไม่สำเร็จ กรุณาลองใหม่อีกครั้ง"
   }
 }

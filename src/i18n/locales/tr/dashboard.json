@@ -2864,5 +2864,9 @@
       "same": "Aynı",
       "worse": "Daha kötü"
     }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "Veriler senkronize edildi",
+    "dataSyncedDescription": "{{count}} check-in başarıyla senkronize edildi."
   }
 }

@@ -21,7 +21,13 @@
     "crisisWarningNoCall": "Theralink is niet bedoeld voor dringende ondersteuning. Als je in crisis bent, neem contact op met <emergency>{{emergencyNumber}}</emergency>. Je therapeut ziet je bericht mogelijk pas bij je volgende sessie.",
     "crisisWarningNoCountry": "Theralink is niet bedoeld voor dringende ondersteuning. Als je in crisis bent, bekijk <helpLink>crisishulp voor jouw land</helpLink>. Je therapeut ziet je bericht mogelijk pas bij je volgende sessie.",
     "messagingPausedBodyWithNumber": "Het account van je therapeut staat on hold. Bestaande chatgeschiedenis is nog zichtbaar. Voor dringende hulp, zie <helpLink>Hulp krijgen</helpLink> of bel <emergency>{{emergencyNumber}}</emergency>.",
-    "messagingPausedBodyNoNumber": "Het account van je therapeut staat on hold. Bestaande chatgeschiedenis is nog zichtbaar. Voor dringende hulp, zie <helpLink>Hulp krijgen</helpLink>."
+    "messagingPausedBodyNoNumber": "Het account van je therapeut staat on hold. Bestaande chatgeschiedenis is nog zichtbaar. Voor dringende hulp, zie <helpLink>Hulp krijgen</helpLink>.",
+    "loadErrorTitle": "Fout",
+    "loadErrorDescription": "Berichten konden niet worden geladen",
+    "billingLockedTitle": "Vergrendeld terwijl facturering is gepauzeerd",
+    "billingLockedDescription": "Deze cliënt is vergrendeld totdat de facturering is bijgewerkt. De bestaande chatgeschiedenis blijft zichtbaar.",
+    "sendErrorTitle": "Fout",
+    "sendErrorDescription": "Bericht kon niet worden verzonden"
   },
   "videoSessionCard": {
     "cancelled": "Geannuleerd",
@@ -39,7 +45,11 @@
     "cancelSessionTitle": "Sessie annuleren?",
     "cancelSessionDescription": "Weet je zeker dat je deze videosessie wilt annuleren? Deze actie kan niet ongedaan worden gemaakt.",
     "keepSession": "Sessie behouden",
-    "cancelSession": "Sessie annuleren"
+    "cancelSession": "Sessie annuleren",
+    "scheduledToastTitle": "Sessie ingepland",
+    "scheduledToastDescription": "Videosessie is succesvol ingepland",
+    "cancelledToastTitle": "Sessie geannuleerd",
+    "cancelledToastDescription": "De videosessie is geannuleerd"
   },
   "typingIndicator": {
     "avatarAlt": "Thera-assistent"

@@ -2508,5 +2508,15 @@
     "SEK": "SEK, {{symbol}} Zweedse kroon",
     "NOK": "NOK, {{symbol}} Noorse kroon",
     "DKK": "DKK, {{symbol}} Deense kroon"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "Authenticatie vereist",
+    "authRequiredDescription": "Log in om je te abonneren.",
+    "planUpdatedTitle": "Abonnement bijgewerkt",
+    "planUpdatedDescription": "Je abonnement is gewijzigd.",
+    "checkoutErrorTitle": "Afrekenfout",
+    "checkoutFailedDefault": "Afrekenen kon niet worden aangemaakt",
+    "portalErrorTitle": "Portaalfout",
+    "portalFailedDefault": "Portaal kon niet worden geopend"
   }
 }

@@ -95,14 +95,36 @@
     "languagePrefsLabel": "Language preferences",
     "languagePrefsHint": "Pick as many as fit. Leave blank if you have no preference.",
     "options": {
-      "plain_language": { "label": "Plain language", "hint": "No clinical or therapy jargon." },
-      "gender_neutral": { "label": "Gender-neutral wording", "hint": "Avoid gendered words entirely." },
-      "no_toxic_positivity": { "label": "Skip the cheerleading", "hint": "No \"you've got this\" or forced brightness." },
-      "direct": { "label": "Be direct with me", "hint": "Say the thing. Fewer soft openings." },
-      "no_diagnosis_language": { "label": "Avoid diagnosis words", "hint": "Describe experiences, not labels." },
-      "shorter_replies": { "label": "Keep replies short", "hint": "A few sentences, not paragraphs." },
-      "tough_love": { "label": "I'm okay with tough love", "hint": "Thera can be blunt when calling out a pattern will help more than comfort. Never during a safety conversation." }
-    }
+      "plain_language": {
+        "label": "Plain language",
+        "hint": "No clinical or therapy jargon."
+      },
+      "gender_neutral": {
+        "label": "Gender-neutral wording",
+        "hint": "Avoid gendered words entirely."
+      },
+      "no_toxic_positivity": {
+        "label": "Skip the cheerleading",
+        "hint": "No \"you've got this\" or forced brightness."
+      },
+      "direct": {
+        "label": "Be direct with me",
+        "hint": "Say the thing. Fewer soft openings."
+      },
+      "no_diagnosis_language": {
+        "label": "Avoid diagnosis words",
+        "hint": "Describe experiences, not labels."
+      },
+      "shorter_replies": {
+        "label": "Keep replies short",
+        "hint": "A few sentences, not paragraphs."
+      },
+      "tough_love": {
+        "label": "I'm okay with tough love",
+        "hint": "Thera can be blunt when calling out a pattern will help more than comfort. Never during a safety conversation."
+      }
+    },
+    "saveFailedTitle": "Save failed"
   },
   "circles": {
     "title": "My Circles",
@@ -251,8 +273,29 @@
     "deleteProfileButton": "Delete my public profile",
     "deleteProfileHint": "Removes you from Find a Therapist and clears your public listing details. Your account stays intact.",
     "confirmDeleteProfile": "Delete your public profile?\n\nThis removes you from Find a Therapist and clears your public listing details (photo, bio, focus areas, etc.). Your account and private data are not affected. You can re-create your listing any time.",
-    "modalitySuggestions": ["Integrative", "CBT", "Psychodynamic", "Person-centred", "Humanistic", "EMDR", "Schema"],
-    "languageOptions": ["English", "Spanish", "French", "German", "Italian", "Portuguese", "Polish", "Arabic", "Urdu", "Hindi", "Mandarin", "Cantonese"],
+    "modalitySuggestions": [
+      "Integrative",
+      "CBT",
+      "Psychodynamic",
+      "Person-centred",
+      "Humanistic",
+      "EMDR",
+      "Schema"
+    ],
+    "languageOptions": [
+      "English",
+      "Spanish",
+      "French",
+      "German",
+      "Italian",
+      "Portuguese",
+      "Polish",
+      "Arabic",
+      "Urdu",
+      "Hindi",
+      "Mandarin",
+      "Cantonese"
+    ],
     "sessionFormats": {
       "in_person": "In person",
       "online": "Online",

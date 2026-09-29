@@ -21,7 +21,13 @@
     "crisisWarningNoCall": "Theralinkは緊急サポート用ではありません。危機的な状況にある場合は、<emergency>{{emergencyNumber}}</emergency>に連絡してください。セラピストは次のセッションまであなたのメッセージを見ない場合があります。",
     "crisisWarningNoCountry": "Theralinkは緊急サポート用ではありません。危機的な状況にある場合は、<helpLink>お住まいの国の危機支援</helpLink>をご覧ください。セラピストは次のセッションまであなたのメッセージを見ない場合があります。",
     "messagingPausedBodyWithNumber": "あなたのセラピストのアカウントは保留中です。既存のチャット履歴は引き続き表示されます。緊急サポートについては、<helpLink>ヘルプを受ける</helpLink>か、<emergency>{{emergencyNumber}}</emergency>に電話してください。",
-    "messagingPausedBodyNoNumber": "あなたのセラピストのアカウントは保留中です。既存のチャット履歴は引き続き表示されます。緊急サポートについては、<helpLink>ヘルプを受ける</helpLink>をご覧ください。"
+    "messagingPausedBodyNoNumber": "あなたのセラピストのアカウントは保留中です。既存のチャット履歴は引き続き表示されます。緊急サポートについては、<helpLink>ヘルプを受ける</helpLink>をご覧ください。",
+    "loadErrorTitle": "エラー",
+    "loadErrorDescription": "メッセージの読み込みに失敗しました",
+    "billingLockedTitle": "請求が一時停止中はロックされます",
+    "billingLockedDescription": "このクライアントは請求情報が更新されるまでロックされます。既存のチャット履歴は引き続き表示されます。",
+    "sendErrorTitle": "エラー",
+    "sendErrorDescription": "メッセージの送信に失敗しました"
   },
   "videoSessionCard": {
     "cancelled": "キャンセル済み",
@@ -39,7 +45,11 @@
     "cancelSessionTitle": "セッションをキャンセルしますか？",
     "cancelSessionDescription": "このビデオセッションを本当にキャンセルしますか？この操作は元に戻せません。",
     "keepSession": "セッションを維持",
-    "cancelSession": "セッションをキャンセル"
+    "cancelSession": "セッションをキャンセル",
+    "scheduledToastTitle": "セッションを予約しました",
+    "scheduledToastDescription": "ビデオセッションの予約が完了しました",
+    "cancelledToastTitle": "セッションをキャンセルしました",
+    "cancelledToastDescription": "ビデオセッションはキャンセルされました"
   },
   "typingIndicator": {
     "avatarAlt": "Theraアシスタント"

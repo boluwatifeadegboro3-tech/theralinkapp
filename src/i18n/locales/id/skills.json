@@ -94,5 +94,11 @@
     },
     "noMatch": "Belum ada keterampilan yang cocok.",
     "clearSearch": "Hapus pencarian"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Latihan tercatat!",
+    "practiceLoggedDescription": "Terus pertahankan kerja bagus ini.",
+    "logErrorTitle": "Kesalahan",
+    "logErrorDescription": "Gagal mencatat latihan. Silakan coba lagi."
   }
 }

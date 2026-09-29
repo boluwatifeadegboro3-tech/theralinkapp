@@ -2862,5 +2862,9 @@
       "same": "Vẫn vậy",
       "worse": "Tệ hơn"
     }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "Đã đồng bộ dữ liệu",
+    "dataSyncedDescription": "Đã đồng bộ thành công {{count}} lượt check-in."
   }
 }

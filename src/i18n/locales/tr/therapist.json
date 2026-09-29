@@ -2508,5 +2508,15 @@
     "SEK": "SEK, {{symbol}} İsveç Kronu",
     "NOK": "NOK, {{symbol}} Norveç Kronu",
     "DKK": "DKK, {{symbol}} Danimarka Kronu"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "Kimlik Doğrulama Gerekli",
+    "authRequiredDescription": "Abone olmak için lütfen giriş yapın.",
+    "planUpdatedTitle": "Plan güncellendi",
+    "planUpdatedDescription": "Aboneliğiniz değiştirildi.",
+    "checkoutErrorTitle": "Ödeme Hatası",
+    "checkoutFailedDefault": "Ödeme oluşturulamadı",
+    "portalErrorTitle": "Portal Hatası",
+    "portalFailedDefault": "Portal açılamadı"
   }
 }

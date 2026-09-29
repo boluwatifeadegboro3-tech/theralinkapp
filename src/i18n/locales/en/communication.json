@@ -21,7 +21,13 @@
     "textNumber": "Text {{number}}",
     "chooseCountryPrompt": "Choose your country on the support page to see verified crisis lines where you are.",
     "moreSupportOptions": "More support options",
-    "close": "Close"
+    "close": "Close",
+    "loadErrorTitle": "Error",
+    "loadErrorDescription": "Failed to load messages",
+    "billingLockedTitle": "Locked while billing is paused",
+    "billingLockedDescription": "This client is locked until billing is updated. Existing chat history is still visible.",
+    "sendErrorTitle": "Error",
+    "sendErrorDescription": "Failed to send message"
   },
   "videoSessionCard": {
     "cancelled": "Cancelled",
@@ -39,7 +45,11 @@
     "cancelSessionTitle": "Cancel Session?",
     "cancelSessionDescription": "Are you sure you want to cancel this video session? This action cannot be undone.",
     "keepSession": "Keep Session",
-    "cancelSession": "Cancel Session"
+    "cancelSession": "Cancel Session",
+    "scheduledToastTitle": "Session scheduled",
+    "scheduledToastDescription": "Video session has been scheduled successfully",
+    "cancelledToastTitle": "Session cancelled",
+    "cancelledToastDescription": "The video session has been cancelled"
   },
   "typingIndicator": {
     "avatarAlt": "Thera assistant"

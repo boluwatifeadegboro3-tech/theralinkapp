@@ -2865,5 +2865,9 @@
       "same": "変わらない",
       "worse": "悪化した"
     }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "データを同期しました",
+    "dataSyncedDescription": "{{count}}件のチェックインを同期しました。"
   }
 }

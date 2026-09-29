@@ -2865,5 +2865,10 @@
       "same": "Pareil",
       "worse": "Pire"
     }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "Données synchronisées",
+    "dataSyncedDescription": "{{count}} check-in synchronisé avec succès.",
+    "dataSyncedDescription_plural": "{{count}} check-ins synchronisés avec succès."
   }
 }

@@ -2508,5 +2508,15 @@
     "SEK": "SEK, {{symbol}} โครนาสวีเดน",
     "NOK": "NOK, {{symbol}} โครเนอนอร์เวย์",
     "DKK": "DKK, {{symbol}} โครนเดนมาร์ก"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "ต้องยืนยันตัวตน",
+    "authRequiredDescription": "กรุณาเข้าสู่ระบบเพื่อสมัครสมาชิก",
+    "planUpdatedTitle": "อัปเดตแพ็กเกจแล้ว",
+    "planUpdatedDescription": "การสมัครสมาชิกของคุณมีการเปลี่ยนแปลงแล้ว",
+    "checkoutErrorTitle": "เกิดข้อผิดพลาดในการชำระเงิน",
+    "checkoutFailedDefault": "สร้างรายการชำระเงินไม่สำเร็จ",
+    "portalErrorTitle": "เกิดข้อผิดพลาดของพอร์ทัล",
+    "portalFailedDefault": "เปิดพอร์ทัลไม่สำเร็จ"
   }
 }

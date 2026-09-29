@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
@@ -18,6 +19,7 @@ export function useProfileAutosave(
 ) {
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
   const { toast } = useToast();
+  const { t } = useTranslation('settings');
   const first = useRef(true);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const savedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -34,7 +36,7 @@ export function useProfileAutosave(
       const { error } = await supabase.from('profiles').update(payload as any).eq('id', userId);
       if (error) {
         setStatus('idle');
-        toast({ title: 'Save failed', description: error.message, variant: 'destructive' });
+        toast({ title: t('tone.saveFailedTitle'), description: error.message, variant: 'destructive' });
         return;
       }
       setStatus('saved');
@@ -51,10 +53,11 @@ export function useProfileAutosave(
 }
 
 export function SavedChip({ status }: { status: 'idle' | 'saving' | 'saved' }) {
+  const { t } = useTranslation('settings');
   if (status === 'idle') return null;
   return (
     <span className="text-[11px] text-muted-foreground">
-      {status === 'saving' ? 'Saving…' : 'Saved'}
+      {status === 'saving' ? t('tone.saving') : t('tone.saved')}
     </span>
   );
 }

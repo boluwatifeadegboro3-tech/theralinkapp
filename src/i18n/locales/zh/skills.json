@@ -94,5 +94,11 @@
     },
     "noMatch": "暂时没有匹配的技能。",
     "clearSearch": "清除搜索"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "练习已记录！",
+    "practiceLoggedDescription": "继续保持出色的表现。",
+    "logErrorTitle": "错误",
+    "logErrorDescription": "记录练习失败，请重试。"
   }
 }

@@ -127,7 +127,8 @@
         "label": "Gerektiğinde sert dürüstlüğe açığım",
         "hint": "Bir örüntüyü adlandırmak tesellinden daha yardımcı olacaksa Thera doğrudan, hatta sert olabilir. Güvenlikle ilgili bir konuşmada asla."
       }
-    }
+    },
+    "saveFailedTitle": "Kaydetme başarısız"
   },
   "profilePage": {
     "description": "Theralink kimliğiniz ve ilerlemeniz.",

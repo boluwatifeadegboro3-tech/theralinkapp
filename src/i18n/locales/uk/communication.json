@@ -21,7 +21,13 @@
     "crisisWarningNoCall": "Theralink не призначений для термінової підтримки. Якщо ви в кризі, зв'яжіться з <emergency>{{emergencyNumber}}</emergency>. Ваш терапевт може не побачити повідомлення до наступної сесії.",
     "crisisWarningNoCountry": "Theralink не призначений для термінової підтримки. Якщо ви в кризі, перегляньте <helpLink>кризову підтримку для вашої країни</helpLink>. Ваш терапевт може не побачити повідомлення до наступної сесії.",
     "messagingPausedBodyWithNumber": "Обліковий запис вашого терапевта призупинено. Історія чату досі видима. Для термінової допомоги див. <helpLink>Отримати допомогу</helpLink> або зателефонуйте на <emergency>{{emergencyNumber}}</emergency>.",
-    "messagingPausedBodyNoNumber": "Обліковий запис вашого терапевта призупинено. Історія чату досі видима. Для термінової допомоги див. <helpLink>Отримати допомогу</helpLink>."
+    "messagingPausedBodyNoNumber": "Обліковий запис вашого терапевта призупинено. Історія чату досі видима. Для термінової допомоги див. <helpLink>Отримати допомогу</helpLink>.",
+    "loadErrorTitle": "Помилка",
+    "loadErrorDescription": "Не вдалося завантажити повідомлення",
+    "billingLockedTitle": "Заблоковано, поки виставлення рахунків призупинено",
+    "billingLockedDescription": "Цей клієнт заблокований, доки не буде оновлено виставлення рахунків. Наявна історія чату залишається видимою.",
+    "sendErrorTitle": "Помилка",
+    "sendErrorDescription": "Не вдалося надіслати повідомлення"
   },
   "videoSessionCard": {
     "cancelled": "Скасовано",
@@ -39,7 +45,11 @@
     "cancelSessionTitle": "Скасувати сесію?",
     "cancelSessionDescription": "Ви впевнені, що хочете скасувати цю відеосесію? Цю дію не можна скасувати.",
     "keepSession": "Залишити сесію",
-    "cancelSession": "Скасувати сесію"
+    "cancelSession": "Скасувати сесію",
+    "scheduledToastTitle": "Сесію заплановано",
+    "scheduledToastDescription": "Відеосесію успішно заплановано",
+    "cancelledToastTitle": "Сесію скасовано",
+    "cancelledToastDescription": "Відеосесію скасовано"
   },
   "typingIndicator": {
     "avatarAlt": "Асистент Thera"

@@ -2866,5 +2866,10 @@
       "same": "वैसा ही",
       "worse": "बदतर"
     }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "डेटा सिंक हो गया",
+    "dataSyncedDescription": "{{count}} चेक-इन सफलतापूर्वक सिंक हुआ।",
+    "dataSyncedDescription_plural": "{{count}} चेक-इन सफलतापूर्वक सिंक हुए।"
   }
 }

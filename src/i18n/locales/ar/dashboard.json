@@ -2865,5 +2865,10 @@
       "same": "كما هو",
       "worse": "أسوأ"
     }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "تمت مزامنة البيانات",
+    "dataSyncedDescription": "تمت مزامنة {{count}} تسجيل دخول بنجاح.",
+    "dataSyncedDescription_plural": "تمت مزامنة {{count}} تسجيلات دخول بنجاح."
   }
 }

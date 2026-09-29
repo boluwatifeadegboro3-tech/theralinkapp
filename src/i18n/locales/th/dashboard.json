@@ -2862,5 +2862,9 @@
       "same": "เหมือนเดิม",
       "worse": "แย่ลง"
     }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "ซิงค์ข้อมูลแล้ว",
+    "dataSyncedDescription": "ซิงค์ {{count}} รายการเช็คอินสำเร็จแล้ว"
   }
 }

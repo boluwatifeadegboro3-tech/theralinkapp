@@ -21,7 +21,13 @@
     "crisisWarningNoCall": "Theralink không dành cho hỗ trợ khẩn cấp. Nếu bạn đang gặp khủng hoảng, hãy liên hệ <emergency>{{emergencyNumber}}</emergency>. Nhà trị liệu của bạn có thể không thấy tin nhắn cho đến buổi tiếp theo.",
     "crisisWarningNoCountry": "Theralink không dành cho hỗ trợ khẩn cấp. Nếu bạn đang gặp khủng hoảng, hãy xem <helpLink>hỗ trợ khủng hoảng cho quốc gia của bạn</helpLink>. Nhà trị liệu của bạn có thể không thấy tin nhắn cho đến buổi tiếp theo.",
     "messagingPausedBodyWithNumber": "Tài khoản của nhà trị liệu đang bị tạm ngưng. Lịch sử trò chuyện hiện có vẫn hiển thị. Để được hỗ trợ khẩn cấp, xem <helpLink>Nhận trợ giúp</helpLink> hoặc gọi <emergency>{{emergencyNumber}}</emergency>.",
-    "messagingPausedBodyNoNumber": "Tài khoản của nhà trị liệu đang bị tạm ngưng. Lịch sử trò chuyện hiện có vẫn hiển thị. Để được hỗ trợ khẩn cấp, xem <helpLink>Nhận trợ giúp</helpLink>."
+    "messagingPausedBodyNoNumber": "Tài khoản của nhà trị liệu đang bị tạm ngưng. Lịch sử trò chuyện hiện có vẫn hiển thị. Để được hỗ trợ khẩn cấp, xem <helpLink>Nhận trợ giúp</helpLink>.",
+    "loadErrorTitle": "Lỗi",
+    "loadErrorDescription": "Không thể tải tin nhắn",
+    "billingLockedTitle": "Bị khóa trong khi thanh toán tạm dừng",
+    "billingLockedDescription": "Khách hàng này bị khóa cho đến khi thông tin thanh toán được cập nhật. Lịch sử trò chuyện hiện có vẫn hiển thị.",
+    "sendErrorTitle": "Lỗi",
+    "sendErrorDescription": "Không thể gửi tin nhắn"
   },
   "videoSessionCard": {
     "cancelled": "Đã hủy",
@@ -39,7 +45,11 @@
     "cancelSessionTitle": "Hủy buổi học?",
     "cancelSessionDescription": "Bạn có chắc chắn muốn hủy buổi video này không? Hành động này không thể hoàn tác.",
     "keepSession": "Giữ buổi học",
-    "cancelSession": "Hủy buổi học"
+    "cancelSession": "Hủy buổi học",
+    "scheduledToastTitle": "Đã lên lịch buổi gặp",
+    "scheduledToastDescription": "Buổi gặp video đã được lên lịch thành công",
+    "cancelledToastTitle": "Đã hủy buổi gặp",
+    "cancelledToastDescription": "Buổi gặp video đã bị hủy"
   },
   "typingIndicator": {
     "avatarAlt": "Trợ lý Thera"

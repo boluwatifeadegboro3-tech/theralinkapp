@@ -2508,5 +2508,15 @@
     "SEK": "SEK, {{symbol}} Шведська крона",
     "NOK": "NOK, {{symbol}} Норвезька крона",
     "DKK": "DKK, {{symbol}} Данська крона"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "Потрібна автентифікація",
+    "authRequiredDescription": "Увійдіть, щоб оформити підписку.",
+    "planUpdatedTitle": "План оновлено",
+    "planUpdatedDescription": "Вашу підписку змінено.",
+    "checkoutErrorTitle": "Помилка оформлення оплати",
+    "checkoutFailedDefault": "Не вдалося створити оплату",
+    "portalErrorTitle": "Помилка порталу",
+    "portalFailedDefault": "Не вдалося відкрити портал"
   }
 }

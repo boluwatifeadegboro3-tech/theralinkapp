@@ -127,7 +127,8 @@
         "label": "Estou bem com sinceridade dura quando necessário",
         "hint": "A Thera pode ser direta, até dura, ao apontar um padrão quando isso ajuda mais que consolo. Nunca em uma conversa sobre segurança."
       }
-    }
+    },
+    "saveFailedTitle": "Falha ao salvar"
   },
   "profilePage": {
     "title": "Perfil",

@@ -95,7 +95,8 @@
         "label": "Może być twardo, dam radę",
         "hint": "Thera może być bezpośrednia, gdy nazwanie wzorca pomoże bardziej niż pocieszenie. Nigdy podczas rozmowy o bezpieczeństwie."
       }
-    }
+    },
+    "saveFailedTitle": "Zapis nie powiódł się"
   },
   "circles": {
     "title": "Moje kręgi",

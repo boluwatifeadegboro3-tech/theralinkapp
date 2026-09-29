@@ -2865,5 +2865,9 @@
       "same": "差不多",
       "worse": "更糟了"
     }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "数据已同步",
+    "dataSyncedDescription": "已成功同步 {{count}} 次打卡。"
   }
 }

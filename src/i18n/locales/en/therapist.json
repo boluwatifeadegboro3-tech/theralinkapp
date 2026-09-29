@@ -2508,5 +2508,15 @@
     "SEK": "SEK, {{symbol}} Swedish Krona",
     "NOK": "NOK, {{symbol}} Norwegian Krone",
     "DKK": "DKK, {{symbol}} Danish Krone"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "Authentication Required",
+    "authRequiredDescription": "Please sign in to subscribe.",
+    "planUpdatedTitle": "Plan updated",
+    "planUpdatedDescription": "Your subscription has been changed.",
+    "checkoutErrorTitle": "Checkout Error",
+    "checkoutFailedDefault": "Failed to create checkout",
+    "portalErrorTitle": "Portal Error",
+    "portalFailedDefault": "Failed to open portal"
   }
 }

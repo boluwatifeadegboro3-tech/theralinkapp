@@ -2508,5 +2508,15 @@
     "SEK": "SEK, {{symbol}} Schwedische Krone",
     "NOK": "NOK, {{symbol}} Norwegische Krone",
     "DKK": "DKK, {{symbol}} Dänische Krone"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "Authentifizierung erforderlich",
+    "authRequiredDescription": "Bitte melde dich an, um zu abonnieren.",
+    "planUpdatedTitle": "Plan aktualisiert",
+    "planUpdatedDescription": "Dein Abonnement wurde geändert.",
+    "checkoutErrorTitle": "Fehler beim Bezahlvorgang",
+    "checkoutFailedDefault": "Bezahlvorgang konnte nicht erstellt werden",
+    "portalErrorTitle": "Portal-Fehler",
+    "portalFailedDefault": "Portal konnte nicht geöffnet werden"
   }
 }

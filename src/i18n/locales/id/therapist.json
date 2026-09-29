@@ -2508,5 +2508,15 @@
     "SEK": "SEK, {{symbol}} Krona Swedia",
     "NOK": "NOK, {{symbol}} Krone Norwegia",
     "DKK": "DKK, {{symbol}} Krone Denmark"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "Autentikasi Diperlukan",
+    "authRequiredDescription": "Silakan masuk untuk berlangganan.",
+    "planUpdatedTitle": "Paket diperbarui",
+    "planUpdatedDescription": "Langganan Anda telah diubah.",
+    "checkoutErrorTitle": "Kesalahan Checkout",
+    "checkoutFailedDefault": "Gagal membuat checkout",
+    "portalErrorTitle": "Kesalahan Portal",
+    "portalFailedDefault": "Gagal membuka portal"
   }
 }

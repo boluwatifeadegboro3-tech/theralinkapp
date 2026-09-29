@@ -2862,5 +2862,9 @@
       "same": "Sama saja",
       "worse": "Lebih buruk"
     }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "Data disinkronkan",
+    "dataSyncedDescription": "{{count}} check-in berhasil disinkronkan."
   }
 }

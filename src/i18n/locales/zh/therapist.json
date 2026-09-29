@@ -2508,5 +2508,15 @@
     "SEK": "SEK, {{symbol}} 瑞典克朗",
     "NOK": "NOK, {{symbol}} 挪威克朗",
     "DKK": "DKK, {{symbol}} 丹麦克朗"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "需要身份验证",
+    "authRequiredDescription": "请登录以订阅。",
+    "planUpdatedTitle": "套餐已更新",
+    "planUpdatedDescription": "您的订阅已更改。",
+    "checkoutErrorTitle": "结账出错",
+    "checkoutFailedDefault": "创建结账失败",
+    "portalErrorTitle": "门户出错",
+    "portalFailedDefault": "打开门户失败"
   }
 }

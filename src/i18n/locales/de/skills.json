@@ -94,5 +94,11 @@
     },
     "noMatch": "Keine passende Fähigkeit gefunden.",
     "clearSearch": "Suche löschen"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Übung protokolliert!",
+    "practiceLoggedDescription": "Weiter so!",
+    "logErrorTitle": "Fehler",
+    "logErrorDescription": "Übung konnte nicht protokolliert werden. Bitte versuche es erneut."
   }
 }

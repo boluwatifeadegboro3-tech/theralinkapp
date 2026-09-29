@@ -2508,5 +2508,15 @@
     "SEK": "SEK, {{symbol}} スウェーデンクローナ",
     "NOK": "NOK, {{symbol}} ノルウェークローネ",
     "DKK": "DKK, {{symbol}} デンマーククローネ"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "認証が必要です",
+    "authRequiredDescription": "登録するにはサインインしてください。",
+    "planUpdatedTitle": "プランを更新しました",
+    "planUpdatedDescription": "サブスクリプションが変更されました。",
+    "checkoutErrorTitle": "決済エラー",
+    "checkoutFailedDefault": "決済の作成に失敗しました",
+    "portalErrorTitle": "ポータルエラー",
+    "portalFailedDefault": "ポータルを開けませんでした"
   }
 }

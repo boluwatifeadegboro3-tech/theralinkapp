@@ -94,5 +94,11 @@
     "clearSearch": "Aramayı temizle",
     "searchPlaceholder": "Beceri ara",
     "searchAriaLabel": "Beceri ara"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Alıştırma kaydedildi!",
+    "practiceLoggedDescription": "Bu harika ilerlemeye devam et.",
+    "logErrorTitle": "Hata",
+    "logErrorDescription": "Alıştırma kaydedilemedi. Lütfen tekrar deneyin."
   }
 }

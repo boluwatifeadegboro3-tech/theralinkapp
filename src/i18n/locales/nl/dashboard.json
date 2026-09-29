@@ -2865,5 +2865,10 @@
       "same": "Hetzelfde",
       "worse": "Slechter"
     }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "Gegevens gesynchroniseerd",
+    "dataSyncedDescription": "{{count}} check-in succesvol gesynchroniseerd.",
+    "dataSyncedDescription_plural": "{{count}} check-ins succesvol gesynchroniseerd."
   }
 }

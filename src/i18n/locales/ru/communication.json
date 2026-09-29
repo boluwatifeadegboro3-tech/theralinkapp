@@ -21,7 +21,13 @@
     "crisisWarningNoCall": "Theralink не предназначен для экстренной поддержки. Если вы в кризисе, свяжитесь с <emergency>{{emergencyNumber}}</emergency>. Ваш терапевт может не увидеть сообщение до следующей сессии.",
     "crisisWarningNoCountry": "Theralink не предназначен для экстренной поддержки. Если вы в кризисе, посмотрите <helpLink>кризисную поддержку для вашей страны</helpLink>. Ваш терапевт может не увидеть сообщение до следующей сессии.",
     "messagingPausedBodyWithNumber": "Аккаунт вашего терапевта приостановлен. История переписки по-прежнему видна. За срочной помощью обратитесь <helpLink>Получить помощь</helpLink> или позвоните по номеру <emergency>{{emergencyNumber}}</emergency>.",
-    "messagingPausedBodyNoNumber": "Аккаунт вашего терапевта приостановлен. История переписки по-прежнему видна. За срочной помощью обратитесь <helpLink>Получить помощь</helpLink>."
+    "messagingPausedBodyNoNumber": "Аккаунт вашего терапевта приостановлен. История переписки по-прежнему видна. За срочной помощью обратитесь <helpLink>Получить помощь</helpLink>.",
+    "loadErrorTitle": "Ошибка",
+    "loadErrorDescription": "Не удалось загрузить сообщения",
+    "billingLockedTitle": "Заблокировано, пока выставление счетов приостановлено",
+    "billingLockedDescription": "Этот клиент заблокирован до обновления информации о billing. Существующая история чата по-прежнему видна.",
+    "sendErrorTitle": "Ошибка",
+    "sendErrorDescription": "Не удалось отправить сообщение"
   },
   "videoSessionCard": {
     "cancelled": "Отменено",
@@ -39,7 +45,11 @@
     "cancelSessionTitle": "Отменить сессию?",
     "cancelSessionDescription": "Вы уверены, что хотите отменить эту видеосессию? Это действие нельзя отменить.",
     "keepSession": "Оставить сессию",
-    "cancelSession": "Отменить сессию"
+    "cancelSession": "Отменить сессию",
+    "scheduledToastTitle": "Сессия запланирована",
+    "scheduledToastDescription": "Видеосессия успешно запланирована",
+    "cancelledToastTitle": "Сессия отменена",
+    "cancelledToastDescription": "Видеосессия отменена"
   },
   "typingIndicator": {
     "avatarAlt": "Ассистент Thera"

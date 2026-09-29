@@ -94,5 +94,11 @@
     },
     "noMatch": "No skill matches that yet.",
     "clearSearch": "Clear search"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Practice logged!",
+    "practiceLoggedDescription": "Keep up the great work.",
+    "logErrorTitle": "Error",
+    "logErrorDescription": "Failed to log practice. Please try again."
   }
 }

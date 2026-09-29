@@ -21,7 +21,13 @@
     "crisisWarningNoCall": "Theralink는 긴급 지원용이 아닙니다. 위기 상황이라면 <emergency>{{emergencyNumber}}</emergency>에 연락하세요. 상담사가 다음 세션까지 메시지를 확인하지 못할 수 있습니다.",
     "crisisWarningNoCountry": "Theralink는 긴급 지원용이 아닙니다. 위기 상황이라면 <helpLink>거주 국가의 위기 지원</helpLink>을 확인하세요. 상담사가 다음 세션까지 메시지를 확인하지 못할 수 있습니다.",
     "messagingPausedBodyWithNumber": "상담사의 계정이 보류 중입니다. 기존 채팅 기록은 계속 표시됩니다. 긴급 지원이 필요하면 <helpLink>도움 받기</helpLink> 또는 <emergency>{{emergencyNumber}}</emergency>로 전화하세요.",
-    "messagingPausedBodyNoNumber": "상담사의 계정이 보류 중입니다. 기존 채팅 기록은 계속 표시됩니다. 긴급 지원이 필요하면 <helpLink>도움 받기</helpLink>를 확인하세요."
+    "messagingPausedBodyNoNumber": "상담사의 계정이 보류 중입니다. 기존 채팅 기록은 계속 표시됩니다. 긴급 지원이 필요하면 <helpLink>도움 받기</helpLink>를 확인하세요.",
+    "loadErrorTitle": "오류",
+    "loadErrorDescription": "메시지를 불러오지 못했습니다",
+    "billingLockedTitle": "결제가 일시 중지된 동안 잠김",
+    "billingLockedDescription": "이 클라이언트는 결제 정보가 업데이트될 때까지 잠깁니다. 기존 채팅 기록은 계속 표시됩니다.",
+    "sendErrorTitle": "오류",
+    "sendErrorDescription": "메시지를 보내지 못했습니다"
   },
   "videoSessionCard": {
     "cancelled": "취소됨",
@@ -39,7 +45,11 @@
     "cancelSessionTitle": "세션을 취소할까요?",
     "cancelSessionDescription": "이 화상 세션을 취소하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
     "keepSession": "세션 유지",
-    "cancelSession": "세션 취소"
+    "cancelSession": "세션 취소",
+    "scheduledToastTitle": "세션이 예약되었습니다",
+    "scheduledToastDescription": "화상 세션이 성공적으로 예약되었습니다",
+    "cancelledToastTitle": "세션이 취소되었습니다",
+    "cancelledToastDescription": "화상 세션이 취소되었습니다"
   },
   "typingIndicator": {
     "avatarAlt": "Thera 어시스턴트"

@@ -2508,5 +2508,15 @@
     "SEK": "SEK, {{symbol}} الكرونة السويدية",
     "NOK": "NOK, {{symbol}} الكرونة النرويجية",
     "DKK": "DKK, {{symbol}} الكرونة الدنماركية"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "التحقق من الهوية مطلوب",
+    "authRequiredDescription": "يرجى تسجيل الدخول للاشتراك.",
+    "planUpdatedTitle": "تم تحديث الخطة",
+    "planUpdatedDescription": "تم تغيير اشتراكك.",
+    "checkoutErrorTitle": "خطأ في الدفع",
+    "checkoutFailedDefault": "فشل إنشاء عملية الدفع",
+    "portalErrorTitle": "خطأ في البوابة",
+    "portalFailedDefault": "فشل فتح البوابة"
   }
 }

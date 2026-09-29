@@ -95,7 +95,8 @@
         "label": "Tôi ổn với sự thẳng thắn nghiêm khắc",
         "hint": "Thera có thể thẳng thắn khi việc chỉ ra một mẫu hình sẽ hữu ích hơn là an ủi. Không bao giờ trong một cuộc trò chuyện liên quan đến an toàn."
       }
-    }
+    },
+    "saveFailedTitle": "Lưu không thành công"
   },
   "circles": {
     "title": "Vòng tròn của tôi",

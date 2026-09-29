@@ -2865,5 +2865,10 @@
       "same": "Так же",
       "worse": "Хуже"
     }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "Данные синхронизированы",
+    "dataSyncedDescription": "{{count}} чек-ин успешно синхронизирован.",
+    "dataSyncedDescription_plural": "{{count}} чек-инов успешно синхронизировано."
   }
 }

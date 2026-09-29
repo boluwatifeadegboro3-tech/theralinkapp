@@ -94,5 +94,11 @@
     },
     "noMatch": "Ninguna habilidad coincide todavía.",
     "clearSearch": "Borrar búsqueda"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "¡Práctica registrada!",
+    "practiceLoggedDescription": "Sigue con el gran trabajo.",
+    "logErrorTitle": "Error",
+    "logErrorDescription": "No se pudo registrar la práctica. Inténtalo de nuevo."
   }
 }

@@ -1,5 +1,6 @@
 import { useState, useCallback, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
@@ -35,6 +36,7 @@ export type Streak = {
 export function useSkillPractice() {
   const { user } = useAuth();
   const queryClient = useQueryClient();
+  const { t } = useTranslation('skills');
   const { logCompletion, logOutcome } = useActionCompletion();
 
   // Fetch all skills
@@ -180,16 +182,16 @@ export function useSkillPractice() {
       queryClient.invalidateQueries({ queryKey: ['practice-logs'] });
       queryClient.invalidateQueries({ queryKey: ['practice-streak'] });
       toast({
-        title: "Practice logged!",
-        description: "Keep up the great work."
+        title: t('toasts.practiceLoggedTitle'),
+        description: t('toasts.practiceLoggedDescription')
       });
     },
     onError: (error) => {
       console.error('Error logging practice:', error);
       toast({
         variant: "destructive",
-        title: "Error",
-        description: "Failed to log practice. Please try again."
+        title: t('toasts.logErrorTitle'),
+        description: t('toasts.logErrorDescription')
       });
     }
   });

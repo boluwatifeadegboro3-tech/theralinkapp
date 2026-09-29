@@ -21,7 +21,13 @@
     "crisisWarningNoCall": "Theralink acil destek için değildir. Kriz yaşıyorsanız, <emergency>{{emergencyNumber}}</emergency> ile iletişime geçin. Terapistiniz mesajınızı bir sonraki seansınıza kadar görmeyebilir.",
     "crisisWarningNoCountry": "Theralink acil destek için değildir. Kriz yaşıyorsanız, <helpLink>ülkeniz için kriz desteğine</helpLink> bakın. Terapistiniz mesajınızı bir sonraki seansınıza kadar görmeyebilir.",
     "messagingPausedBodyWithNumber": "Terapistinizin hesabı beklemede. Mevcut sohbet geçmişi hâlâ görünür. Acil destek için <helpLink>Yardım al</helpLink> veya <emergency>{{emergencyNumber}}</emergency> numarasını arayın.",
-    "messagingPausedBodyNoNumber": "Terapistinizin hesabı beklemede. Mevcut sohbet geçmişi hâlâ görünür. Acil destek için <helpLink>Yardım al</helpLink>."
+    "messagingPausedBodyNoNumber": "Terapistinizin hesabı beklemede. Mevcut sohbet geçmişi hâlâ görünür. Acil destek için <helpLink>Yardım al</helpLink>.",
+    "loadErrorTitle": "Hata",
+    "loadErrorDescription": "Mesajlar yüklenemedi",
+    "billingLockedTitle": "Faturalandırma duraklatıldığında kilitli",
+    "billingLockedDescription": "Faturalandırma güncellenene kadar bu istemci kilitlidir. Mevcut sohbet geçmişi hâlâ görünür.",
+    "sendErrorTitle": "Hata",
+    "sendErrorDescription": "Mesaj gönderilemedi"
   },
   "videoSessionCard": {
     "cancelled": "İptal edildi",
@@ -39,7 +45,11 @@
     "cancelSessionTitle": "Oturum iptal edilsin mi?",
     "cancelSessionDescription": "Bu video oturumunu iptal etmek istediğinizden emin misiniz? Bu işlem geri alınamaz.",
     "keepSession": "Görüşmeyi Sürdür",
-    "cancelSession": "Oturumu iptal et"
+    "cancelSession": "Oturumu iptal et",
+    "scheduledToastTitle": "Seans planlandı",
+    "scheduledToastDescription": "Görüntülü seans başarıyla planlandı",
+    "cancelledToastTitle": "Seans iptal edildi",
+    "cancelledToastDescription": "Görüntülü seans iptal edildi"
   },
   "typingIndicator": {
     "avatarAlt": "Thera asistanı"

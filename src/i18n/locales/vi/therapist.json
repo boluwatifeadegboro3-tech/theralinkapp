@@ -2508,5 +2508,15 @@
     "SEK": "SEK, {{symbol}} Krona Thụy Điển",
     "NOK": "NOK, {{symbol}} Krone Na Uy",
     "DKK": "DKK, {{symbol}} Krone Đan Mạch"
+  },
+  "subscriptionToasts": {
+    "authRequiredTitle": "Cần xác thực",
+    "authRequiredDescription": "Vui lòng đăng nhập để đăng ký.",
+    "planUpdatedTitle": "Đã cập nhật gói",
+    "planUpdatedDescription": "Gói đăng ký của bạn đã được thay đổi.",
+    "checkoutErrorTitle": "Lỗi thanh toán",
+    "checkoutFailedDefault": "Không thể tạo thanh toán",
+    "portalErrorTitle": "Lỗi cổng thông tin",
+    "portalFailedDefault": "Không thể mở cổng thông tin"
   }
 }

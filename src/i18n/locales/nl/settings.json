@@ -127,7 +127,8 @@
         "label": "Ik vind harde eerlijkheid oké als het nodig is",
         "hint": "Thera mag direct, zelfs bot zijn als het benoemen van een patroon meer helpt dan troost. Nooit tijdens een gesprek over veiligheid."
       }
-    }
+    },
+    "saveFailedTitle": "Opslaan mislukt"
   },
   "profilePage": {
     "title": "Profiel",

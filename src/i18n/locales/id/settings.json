@@ -123,7 +123,8 @@
         "label": "Aku tidak masalah dengan ketegasan bila diperlukan",
         "hint": "Thera boleh berterus terang, bahkan tegas, saat menyebut suatu pola lebih membantu daripada penghiburan. Tidak pernah dalam percakapan tentang keselamatan."
       }
-    }
+    },
+    "saveFailedTitle": "Gagal menyimpan"
   },
   "circles": {
     "title": "Lingkaran Saya",

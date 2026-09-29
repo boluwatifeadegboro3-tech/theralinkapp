@@ -2864,5 +2864,9 @@
       "same": "비슷함",
       "worse": "더 나빠짐"
     }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "데이터 동기화 완료",
+    "dataSyncedDescription": "체크인 {{count}}건이 동기화되었습니다."
   }
 }

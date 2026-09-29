@@ -2866,5 +2866,10 @@
       "same": "Gleich",
       "worse": "Schlechter"
     }
+  },
+  "offlineSync": {
+    "dataSyncedTitle": "Daten synchronisiert",
+    "dataSyncedDescription": "{{count}} Check-in erfolgreich synchronisiert.",
+    "dataSyncedDescription_plural": "{{count}} Check-ins erfolgreich synchronisiert."
   }
 }

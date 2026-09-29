@@ -94,5 +94,11 @@
     },
     "noMatch": "Nog geen vaardigheid die daarmee overeenkomt.",
     "clearSearch": "Zoekopdracht wissen"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Oefening geregistreerd!",
+    "practiceLoggedDescription": "Ga zo door, geweldig werk.",
+    "logErrorTitle": "Fout",
+    "logErrorDescription": "Oefening kon niet worden geregistreerd. Probeer het opnieuw."
   }
 }

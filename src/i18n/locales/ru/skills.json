@@ -94,5 +94,11 @@
     },
     "noMatch": "Пока нет подходящих навыков.",
     "clearSearch": "Очистить поиск"
+  },
+  "toasts": {
+    "practiceLoggedTitle": "Практика зафиксирована!",
+    "practiceLoggedDescription": "Продолжай в том же духе, отличная работа.",
+    "logErrorTitle": "Ошибка",
+    "logErrorDescription": "Не удалось зафиксировать практику. Попробуйте снова."
   }
 }
