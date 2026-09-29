@@ -1644,7 +1644,113 @@
     "nothingNewTitle": "Niets nieuws te melden",
     "nothingNewDescription": "Er viel deze keer niets bijzonders op, en dat is een prima resultaat. We zeggen liever niets dan iets te verzinnen.",
     "earlyDays": "Vroege fase — dit zijn eenvoudige beschrijvingen, geen patronen. Patronen worden zichtbaar na ongeveer zeven check-ins.",
-    "seeChanges": "Bekijk hoe je in de tijd verandert"
+    "seeChanges": "Bekijk hoe je in de tijd verandert",
+    "confidence": {
+      "early": "Vroeg patroon",
+      "emerging": "Opkomend patroon",
+      "consistent": "Consistent patroon",
+      "description": "Beschrijving"
+    },
+    "weekdays": {
+      "0": "zondag",
+      "1": "maandag",
+      "2": "dinsdag",
+      "3": "woensdag",
+      "4": "donderdag",
+      "5": "vrijdag",
+      "6": "zaterdag"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Jouw uitgangspunt",
+        "blurb": "Waar dingen voor jou meestal liggen."
+      },
+      "change": {
+        "label": "Wat er is veranderd",
+        "blurb": "Verandering groot genoeg om op te merken."
+      },
+      "pattern": {
+        "label": "Patronen",
+        "blurb": "Dingen die de neiging hebben samen voor te komen."
+      },
+      "context": {
+        "label": "Wat vaak aanwezig is",
+        "blurb": "De thema's die door je check-ins heen lopen."
+      },
+      "helps": {
+        "label": "Wat helpt",
+        "blurb": "Geleerd van wat je ons achteraf hebt verteld."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Je gebruikelijke stemming",
+        "body": "Over je check-ins heen ligt je stemming meestal rond {{value}} van de 10.",
+        "evidence": "Het gemiddelde van de {{count}} stemmingsbeoordelingen die je hebt vastgelegd."
+      },
+      "baselineStress": {
+        "title": "Je gebruikelijke stress",
+        "body": "Je stress ligt meestal rond {{value}} van de 10.",
+        "evidence": "Het gemiddelde van de {{count}} stressbeoordelingen die je hebt vastgelegd."
+      },
+      "baselineSleep": {
+        "title": "Je gebruikelijke slaap",
+        "body": "Je beoordeelt je slaap meestal rond {{value}} van de 5.",
+        "evidence": "Het gemiddelde van de {{count}} slaapantwoorden die je hebt vastgelegd."
+      },
+      "change": {
+        "evidence": "Door je meest recente {{recentCount}} check-ins te vergelijken met de {{earlierCount}} daarvoor.",
+        "mood": {
+          "title": "Stemming is veranderd",
+          "better": "Je stemming is de laatste tijd beter geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten.",
+          "harder": "Je stemming is de laatste tijd moeilijker geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten."
+        },
+        "stress": {
+          "title": "Stress is veranderd",
+          "better": "Je stress is de laatste tijd beter geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten.",
+          "harder": "Je stress is de laatste tijd moeilijker geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten."
+        },
+        "sleep": {
+          "title": "Slaap is veranderd",
+          "better": "Je slaap is de laatste tijd beter geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten.",
+          "harder": "Je slaap is de laatste tijd moeilijker geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten."
+        },
+        "energy": {
+          "title": "Energie is veranderd",
+          "better": "Je energie is de laatste tijd beter geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten.",
+          "harder": "Je energie is de laatste tijd moeilijker geweest dan eerder — {{amount}} punten verschuiving op een schaal van {{scale}} punten."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}}en voelen vaak zwaarder aan",
+        "weekdayBody": "Je stress is meestal hoger op {{day}} (rond {{value}}) dan op een typische dag (rond {{base}}).",
+        "weekdayEvidence": "Gebaseerd op {{count}} check-ins op {{day}} vergeleken met je algemene gemiddelde.",
+        "sleepMoodTitle": "Betere slaap gaat samen met betere dagen",
+        "sleepMoodBody": "Op dagen waarop je je slaap hoger beoordeelt, is je stemming meestal ook hoger.",
+        "sleepMoodEvidence": "Gebaseerd op {{count}} check-ins waarin je zowel slaap als stemming hebt vastgelegd.",
+        "stressEnergyTitle": "Hogere stress gaat samen met minder energie",
+        "stressEnergyBody": "Wanneer je stress hoger is, is je energie diezelfde dag meestal lager.",
+        "stressEnergyEvidence": "Gebaseerd op {{count}} check-ins waarin je zowel stress als energie hebt vastgelegd."
+      },
+      "context": {
+        "feelingsTitle": "Wat het vaakst voorkomt",
+        "feelingsBodySingle": "Dit komt het meest voor in je check-ins: {{list}}.",
+        "feelingsBodyMultiple": "Dit komt het meest voor in je check-ins: {{list}}.",
+        "feelingsEvidenceItem": "{{tag}} in {{count}} van de {{total}} check-ins",
+        "askTitle": "Waar je het vaakst om vraagt",
+        "askBody": "Wanneer je incheckt, zeg je het vaakst dat dit zou helpen: {{answer}}.",
+        "askEvidence": "Je hebt dit gekozen in {{count}} van je check-ins."
+      },
+      "helps": {
+        "feedbackTitle": "Hoe de voorgestelde stappen aankomen",
+        "feedbackBodyPositive": "Je zei dat een voorgestelde stap heeft geholpen in {{helpful}} van de {{answered}} keer dat je het ons vertelde.",
+        "feedbackBodyMixed": "Voorgestelde stappen hebben geholpen in {{helpful}} van de {{answered}} keer dat je het ons vertelde — het is de moeite waard om andere te proberen.",
+        "feedbackEvidence": "Gebaseerd op je antwoorden op \"hoe voel je je nu?\" na een check-in.",
+        "categoryTitle": "Het soort stap dat je daadwerkelijk afmaakt",
+        "categoryBody": "Je maakt vooral {{category}}-stappen af.",
+        "categoryEvidence": "Je hebt {{done}} van de {{total}} {{category}}-stappen in je dagelijkse focus voltooid."
+      }
+    }
   },
   "therapistSuggestionCard": {
     "defaultTherapistName": "Je therapeut",

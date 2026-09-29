@@ -1644,7 +1644,113 @@
     "nothingNewTitle": "Rien de nouveau à signaler",
     "nothingNewDescription": "Rien ne s'est démarqué cette fois, et c'est un bon résultat. Nous préférons ne rien dire plutôt qu'inventer quelque chose.",
     "earlyDays": "Débuts — ce sont de simples descriptions plutôt que des schémas. Les schémas commencent à apparaître après environ sept bilans.",
-    "seeChanges": "Voyez comment vous évoluez dans le temps"
+    "seeChanges": "Voyez comment vous évoluez dans le temps",
+    "confidence": {
+      "early": "Schéma naissant",
+      "emerging": "Schéma émergent",
+      "consistent": "Schéma constant",
+      "description": "Description"
+    },
+    "weekdays": {
+      "0": "dimanche",
+      "1": "lundi",
+      "2": "mardi",
+      "3": "mercredi",
+      "4": "jeudi",
+      "5": "vendredi",
+      "6": "samedi"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Votre point de référence",
+        "blurb": "Là où les choses se situent habituellement pour vous."
+      },
+      "change": {
+        "label": "Ce qui a changé",
+        "blurb": "Un mouvement assez important pour être remarqué."
+      },
+      "pattern": {
+        "label": "Schémas",
+        "blurb": "Des choses qui ont tendance à apparaître ensemble."
+      },
+      "context": {
+        "label": "Ce qui est souvent présent",
+        "blurb": "Les thèmes qui traversent vos points quotidiens."
+      },
+      "helps": {
+        "label": "Ce qui aide",
+        "blurb": "Appris à partir de ce que vous nous avez dit ensuite."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Votre humeur habituelle",
+        "body": "Dans vos points quotidiens, votre humeur tend à se situer autour de {{value}} sur 10.",
+        "evidence": "La moyenne des {{count}} évaluations d'humeur que vous avez enregistrées."
+      },
+      "baselineStress": {
+        "title": "Votre stress habituel",
+        "body": "Votre stress tend à se situer autour de {{value}} sur 10.",
+        "evidence": "La moyenne des {{count}} évaluations de stress que vous avez enregistrées."
+      },
+      "baselineSleep": {
+        "title": "Votre sommeil habituel",
+        "body": "Vous évaluez généralement votre sommeil autour de {{value}} sur 5.",
+        "evidence": "La moyenne des {{count}} réponses sur le sommeil que vous avez enregistrées."
+      },
+      "change": {
+        "evidence": "En comparant vos {{recentCount}} derniers points avec les {{earlierCount}} précédents.",
+        "mood": {
+          "title": "L'humeur a évolué",
+          "better": "Votre humeur a été meilleure récemment qu'auparavant — {{amount}} points de mouvement sur une échelle de {{scale}} points.",
+          "harder": "Votre humeur a été plus difficile récemment qu'auparavant — {{amount}} points de mouvement sur une échelle de {{scale}} points."
+        },
+        "stress": {
+          "title": "Le stress a évolué",
+          "better": "Votre stress a été meilleur récemment qu'auparavant — {{amount}} points de mouvement sur une échelle de {{scale}} points.",
+          "harder": "Votre stress a été plus difficile récemment qu'auparavant — {{amount}} points de mouvement sur une échelle de {{scale}} points."
+        },
+        "sleep": {
+          "title": "Le sommeil a évolué",
+          "better": "Votre sommeil a été meilleur récemment qu'auparavant — {{amount}} points de mouvement sur une échelle de {{scale}} points.",
+          "harder": "Votre sommeil a été plus difficile récemment qu'auparavant — {{amount}} points de mouvement sur une échelle de {{scale}} points."
+        },
+        "energy": {
+          "title": "L'énergie a évolué",
+          "better": "Votre énergie a été meilleure récemment qu'auparavant — {{amount}} points de mouvement sur une échelle de {{scale}} points.",
+          "harder": "Votre énergie a été plus difficile récemment qu'auparavant — {{amount}} points de mouvement sur une échelle de {{scale}} points."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "Les {{day}} ont tendance à être plus lourds",
+        "weekdayBody": "Votre stress tend à être plus élevé le {{day}} (environ {{value}}) que lors d'une journée typique (environ {{base}}).",
+        "weekdayEvidence": "Basé sur {{count}} points du {{day}} comparés à votre moyenne générale.",
+        "sleepMoodTitle": "Un meilleur sommeil s'accompagne de meilleures journées",
+        "sleepMoodBody": "Les jours où vous évaluez mieux votre sommeil, votre humeur tend aussi à être meilleure.",
+        "sleepMoodEvidence": "Basé sur {{count}} points où vous avez enregistré à la fois le sommeil et l'humeur.",
+        "stressEnergyTitle": "Un stress plus élevé s'accompagne d'une énergie plus faible",
+        "stressEnergyBody": "Lorsque votre stress est plus élevé, votre énergie tend à être plus faible le même jour.",
+        "stressEnergyEvidence": "Basé sur {{count}} points où vous avez enregistré à la fois le stress et l'énergie."
+      },
+      "context": {
+        "feelingsTitle": "Ce qui revient le plus souvent",
+        "feelingsBodySingle": "Voici ce qui revient le plus dans vos points quotidiens : {{list}}.",
+        "feelingsBodyMultiple": "Voici ce qui revient le plus dans vos points quotidiens : {{list}}.",
+        "feelingsEvidenceItem": "{{tag}} dans {{count}} des {{total}} points",
+        "askTitle": "Ce que vous demandez le plus souvent",
+        "askBody": "Lorsque vous faites un point, vous dites le plus souvent que ce qui aiderait serait : {{answer}}.",
+        "askEvidence": "Vous avez choisi cela dans {{count}} de vos points."
+      },
+      "helps": {
+        "feedbackTitle": "Comment les étapes suggérées fonctionnent",
+        "feedbackBodyPositive": "Vous avez dit qu'une étape suggérée a aidé {{helpful}} fois sur les {{answered}} fois où vous nous l'avez dit.",
+        "feedbackBodyMixed": "Les étapes suggérées ont aidé {{helpful}} fois sur les {{answered}} fois où vous nous l'avez dit — cela vaut la peine d'en essayer d'autres.",
+        "feedbackEvidence": "Basé sur vos réponses à « comment vous sentez-vous maintenant ? » après un point.",
+        "categoryTitle": "Le type d'étape que vous terminez réellement",
+        "categoryBody": "Vous avez tendance à aller au bout surtout des étapes de {{category}}.",
+        "categoryEvidence": "Vous avez terminé {{done}} des {{total}} étapes de {{category}} dans votre programme quotidien."
+      }
+    }
   },
   "therapistSuggestionCard": {
     "defaultTherapistName": "Votre thérapeute",

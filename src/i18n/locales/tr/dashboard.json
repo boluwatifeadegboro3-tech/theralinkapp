@@ -1644,7 +1644,113 @@
     "nothingNewTitle": "Bildirilecek yeni bir şey yok",
     "nothingNewDescription": "Bu sefer dikkat çeken bir şey olmadı, bu da iyi bir sonuç. Bir şey uydurmaktansa hiçbir şey söylememeyi tercih ederiz.",
     "earlyDays": "Henüz erken — bunlar örüntüden çok basit tanımlamalar. Örüntüler yaklaşık yedi check-in'den sonra görünmeye başlar.",
-    "seeChanges": "Zaman içinde nasıl değiştiğini gör"
+    "seeChanges": "Zaman içinde nasıl değiştiğini gör",
+    "confidence": {
+      "early": "Erken örüntü",
+      "emerging": "Ortaya çıkan örüntü",
+      "consistent": "Tutarlı örüntü",
+      "description": "Açıklama"
+    },
+    "weekdays": {
+      "0": "Pazar",
+      "1": "Pazartesi",
+      "2": "Salı",
+      "3": "Çarşamba",
+      "4": "Perşembe",
+      "5": "Cuma",
+      "6": "Cumartesi"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Temel seviyen",
+        "blurb": "Senin için işlerin genellikle nerede olduğu."
+      },
+      "change": {
+        "label": "Neler değişti",
+        "blurb": "Fark edilmeye değer büyüklükte bir hareket."
+      },
+      "pattern": {
+        "label": "Örüntüler",
+        "blurb": "Birlikte ortaya çıkma eğiliminde olan şeyler."
+      },
+      "context": {
+        "label": "Sık sık ortaya çıkan",
+        "blurb": "Giriş kayıtlarında tekrar eden temalar."
+      },
+      "helps": {
+        "label": "Neyin yardımcı olduğu",
+        "blurb": "Daha sonra bize söylediklerinden öğrenildi."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Olağan ruh halin",
+        "body": "Girişlerin genelinde ruh halin genellikle 10 üzerinden {{value}} civarında oluyor.",
+        "evidence": "Kaydettiğin {{count}} ruh hali değerlendirmesinin ortalaması."
+      },
+      "baselineStress": {
+        "title": "Olağan stres seviyen",
+        "body": "Stresin genellikle 10 üzerinden {{value}} civarında oluyor.",
+        "evidence": "Kaydettiğin {{count}} stres değerlendirmesinin ortalaması."
+      },
+      "baselineSleep": {
+        "title": "Olağan uykun",
+        "body": "Uykunu genellikle 5 üzerinden {{value}} civarında değerlendiriyorsun.",
+        "evidence": "Kaydettiğin {{count}} uyku yanıtının ortalaması."
+      },
+      "change": {
+        "evidence": "Son {{recentCount}} girişini, ondan önceki {{earlierCount}} girişle karşılaştırarak.",
+        "mood": {
+          "title": "Ruh hali değişti",
+          "better": "Son zamanlarda ruh halin öncekinden daha iyi oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket.",
+          "harder": "Son zamanlarda ruh halin öncekinden daha zor oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket."
+        },
+        "stress": {
+          "title": "Stres değişti",
+          "better": "Son zamanlarda stresin öncekinden daha iyi oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket.",
+          "harder": "Son zamanlarda stresin öncekinden daha zor oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket."
+        },
+        "sleep": {
+          "title": "Uyku değişti",
+          "better": "Son zamanlarda uykun öncekinden daha iyi oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket.",
+          "harder": "Son zamanlarda uykun öncekinden daha zor oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket."
+        },
+        "energy": {
+          "title": "Enerji değişti",
+          "better": "Son zamanlarda enerjin öncekinden daha iyi oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket.",
+          "harder": "Son zamanlarda enerjin öncekinden daha zor oldu — {{scale}} puanlık bir ölçekte {{amount}} puanlık bir hareket."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}} günleri daha ağır geçme eğiliminde",
+        "weekdayBody": "Stresin tipik bir güne (yaklaşık {{base}}) göre {{day}} günleri daha yüksek (yaklaşık {{value}}) olma eğiliminde.",
+        "weekdayEvidence": "Genel ortalamanla karşılaştırılan {{count}} {{day}} girişine dayanıyor.",
+        "sleepMoodTitle": "Daha iyi uyku, daha iyi günlerle birlikte ortaya çıkıyor",
+        "sleepMoodBody": "Uykunu daha yüksek değerlendirdiğin günlerde ruh halin de daha yüksek olma eğiliminde.",
+        "sleepMoodEvidence": "Hem uykuyu hem ruh halini kaydettiğin {{count}} girişe dayanıyor.",
+        "stressEnergyTitle": "Daha yüksek stres, daha düşük enerjiyle birlikte ortaya çıkıyor",
+        "stressEnergyBody": "Stresin daha yüksek olduğunda, aynı gün enerjin daha düşük olma eğiliminde.",
+        "stressEnergyEvidence": "Hem stresi hem enerjiyi kaydettiğin {{count}} girişe dayanıyor."
+      },
+      "context": {
+        "feelingsTitle": "En sık ortaya çıkan şey",
+        "feelingsBodySingle": "Girişlerinde en çok bu ortaya çıkıyor: {{list}}.",
+        "feelingsBodyMultiple": "Girişlerinde en çok bunlar ortaya çıkıyor: {{list}}.",
+        "feelingsEvidenceItem": "{{total}} girişten {{count}} tanesinde {{tag}}",
+        "askTitle": "En sık istediğin şey",
+        "askBody": "Giriş yaptığında, en çok neyin yardımcı olacağını şöyle söylüyorsun: {{answer}}.",
+        "askEvidence": "Bunu girişlerinin {{count}} tanesinde seçtin."
+      },
+      "helps": {
+        "feedbackTitle": "Önerilen adımlar nasıl karşılık buluyor",
+        "feedbackBodyPositive": "Bize söylediğin {{answered}} seferin {{helpful}} tanesinde önerilen bir adımın yardımcı olduğunu söyledin.",
+        "feedbackBodyMixed": "Bize söylediğin {{answered}} seferin {{helpful}} tanesinde önerilen adımlar yardımcı oldu — farklı adımlar denemeye değer.",
+        "feedbackEvidence": "Girişten sonra \"şu anda nasıl hissediyorsun?\" sorusuna verdiğin yanıtlara dayanıyor.",
+        "categoryTitle": "Gerçekten tamamladığın adım türü",
+        "categoryBody": "En çok {{category}} adımlarını sonuna kadar tamamlama eğilimindesin.",
+        "categoryEvidence": "Günlük odağında {{total}} {{category}} adımından {{done}} tanesini tamamladın."
+      }
+    }
   },
   "therapistSuggestionCard": {
     "suggestedForYou": "bunu sana önerdi",

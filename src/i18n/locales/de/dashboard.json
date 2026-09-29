@@ -1645,7 +1645,113 @@
     "nothingNewTitle": "Nichts Neues zu berichten",
     "nothingNewDescription": "Diesmal ist nichts Besonderes aufgefallen, und das ist ein gutes Ergebnis. Wir sagen lieber nichts, als uns etwas auszudenken.",
     "earlyDays": "Frühe Tage — dies sind einfache Beschreibungen statt Muster. Muster zeigen sich ab etwa sieben Check-ins.",
-    "seeChanges": "Sehen Sie, wie Sie sich über die Zeit verändern"
+    "seeChanges": "Sehen Sie, wie Sie sich über die Zeit verändern",
+    "confidence": {
+      "early": "Frühes Muster",
+      "emerging": "Aufkommendes Muster",
+      "consistent": "Beständiges Muster",
+      "description": "Beschreibung"
+    },
+    "weekdays": {
+      "0": "Sonntag",
+      "1": "Montag",
+      "2": "Dienstag",
+      "3": "Mittwoch",
+      "4": "Donnerstag",
+      "5": "Freitag",
+      "6": "Samstag"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Dein Ausgangswert",
+        "blurb": "Wo die Dinge für dich normalerweise liegen."
+      },
+      "change": {
+        "label": "Was sich verändert hat",
+        "blurb": "Eine Veränderung, die groß genug ist, um sie zu bemerken."
+      },
+      "pattern": {
+        "label": "Muster",
+        "blurb": "Dinge, die tendenziell zusammen auftreten."
+      },
+      "context": {
+        "label": "Was häufig vorhanden ist",
+        "blurb": "Die Themen, die sich durch deine Check-ins ziehen."
+      },
+      "helps": {
+        "label": "Was hilft",
+        "blurb": "Gelernt aus dem, was du uns danach mitgeteilt hast."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Deine übliche Stimmung",
+        "body": "Über deine Check-ins hinweg liegt deine Stimmung meist bei etwa {{value}} von 10.",
+        "evidence": "Der Durchschnitt der {{count}} Stimmungsbewertungen, die du erfasst hast."
+      },
+      "baselineStress": {
+        "title": "Dein übliches Stresslevel",
+        "body": "Dein Stress liegt meist bei etwa {{value}} von 10.",
+        "evidence": "Der Durchschnitt der {{count}} Stressbewertungen, die du erfasst hast."
+      },
+      "baselineSleep": {
+        "title": "Dein üblicher Schlaf",
+        "body": "Du bewertest deinen Schlaf meist mit etwa {{value}} von 5.",
+        "evidence": "Der Durchschnitt der {{count}} Schlafantworten, die du erfasst hast."
+      },
+      "change": {
+        "evidence": "Vergleich deiner letzten {{recentCount}} Check-ins mit den {{earlierCount}} davor.",
+        "mood": {
+          "title": "Die Stimmung hat sich verändert",
+          "better": "Deine Stimmung war zuletzt besser als zuvor — {{amount}} Punkte Bewegung auf einer {{scale}}-Punkte-Skala.",
+          "harder": "Deine Stimmung war zuletzt schwieriger als zuvor — {{amount}} Punkte Bewegung auf einer {{scale}}-Punkte-Skala."
+        },
+        "stress": {
+          "title": "Der Stress hat sich verändert",
+          "better": "Dein Stress war zuletzt besser als zuvor — {{amount}} Punkte Bewegung auf einer {{scale}}-Punkte-Skala.",
+          "harder": "Dein Stress war zuletzt schwieriger als zuvor — {{amount}} Punkte Bewegung auf einer {{scale}}-Punkte-Skala."
+        },
+        "sleep": {
+          "title": "Der Schlaf hat sich verändert",
+          "better": "Dein Schlaf war zuletzt besser als zuvor — {{amount}} Punkte Bewegung auf einer {{scale}}-Punkte-Skala.",
+          "harder": "Dein Schlaf war zuletzt schwieriger als zuvor — {{amount}} Punkte Bewegung auf einer {{scale}}-Punkte-Skala."
+        },
+        "energy": {
+          "title": "Die Energie hat sich verändert",
+          "better": "Deine Energie war zuletzt besser als zuvor — {{amount}} Punkte Bewegung auf einer {{scale}}-Punkte-Skala.",
+          "harder": "Deine Energie war zuletzt schwieriger als zuvor — {{amount}} Punkte Bewegung auf einer {{scale}}-Punkte-Skala."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}}e sind tendenziell schwerer",
+        "weekdayBody": "Dein Stress ist am {{day}} tendenziell höher (etwa {{value}}) als an einem typischen Tag (etwa {{base}}).",
+        "weekdayEvidence": "Basierend auf {{count}} {{day}}-Check-ins im Vergleich zu deinem Gesamtdurchschnitt.",
+        "sleepMoodTitle": "Besserer Schlaf geht mit besseren Tagen einher",
+        "sleepMoodBody": "An Tagen, an denen du deinen Schlaf besser bewertest, ist auch deine Stimmung tendenziell besser.",
+        "sleepMoodEvidence": "Basierend auf {{count}} Check-ins, bei denen du sowohl Schlaf als auch Stimmung erfasst hast.",
+        "stressEnergyTitle": "Höherer Stress geht mit niedrigerer Energie einher",
+        "stressEnergyBody": "Wenn dein Stress höher ist, ist deine Energie am selben Tag tendenziell niedriger.",
+        "stressEnergyEvidence": "Basierend auf {{count}} Check-ins, bei denen du sowohl Stress als auch Energie erfasst hast."
+      },
+      "context": {
+        "feelingsTitle": "Was am häufigsten vorkommt",
+        "feelingsBodySingle": "Das kommt in deinen Check-ins am häufigsten vor: {{list}}.",
+        "feelingsBodyMultiple": "Das kommt in deinen Check-ins am häufigsten vor: {{list}}.",
+        "feelingsEvidenceItem": "{{tag}} in {{count}} von {{total}} Check-ins",
+        "askTitle": "Worum du am häufigsten bittest",
+        "askBody": "Wenn du dich einloggst, sagst du am häufigsten, dass folgendes helfen würde: {{answer}}.",
+        "askEvidence": "Du hast das in {{count}} deiner Check-ins gewählt."
+      },
+      "helps": {
+        "feedbackTitle": "Wie die vorgeschlagenen Schritte ankommen",
+        "feedbackBodyPositive": "Du hast gesagt, dass ein vorgeschlagener Schritt in {{helpful}} von {{answered}} Fällen geholfen hat, die du uns mitgeteilt hast.",
+        "feedbackBodyMixed": "Vorgeschlagene Schritte haben in {{helpful}} von {{answered}} Fällen geholfen, die du uns mitgeteilt hast — es lohnt sich, andere auszuprobieren.",
+        "feedbackEvidence": "Basierend auf deinen Antworten auf „Wie fühlst du dich jetzt?“ nach einem Check-in.",
+        "categoryTitle": "Die Art von Schritt, die du tatsächlich abschließt",
+        "categoryBody": "Du bleibst am ehesten bei {{category}}-Schritten dran.",
+        "categoryEvidence": "Du hast {{done}} von {{total}} {{category}}-Schritten in deinem täglichen Fokus abgeschlossen."
+      }
+    }
   },
   "therapistSuggestionCard": {
     "defaultTherapistName": "Ihr Therapeut",

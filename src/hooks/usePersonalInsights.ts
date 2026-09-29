@@ -1,4 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
@@ -40,14 +42,8 @@ export interface PersonalInsightsData {
   firstCheckIn: string | null;
 }
 
-const CONFIDENCE_LABEL: Record<Confidence, string> = {
-  early: 'Early pattern',
-  emerging: 'Emerging pattern',
-  consistent: 'Consistent pattern',
-};
-
-export function confidenceLabel(c: Confidence | null) {
-  return c ? CONFIDENCE_LABEL[c] : 'Description';
+export function confidenceLabel(t: TFunction, c: Confidence | null) {
+  return c ? t(`dashboard:insightsPage.confidence.${c}`) : t('dashboard:insightsPage.confidence.description');
 }
 
 function confidenceFor(n: number): Confidence {
@@ -86,13 +82,21 @@ function correlate(pairs: [number, number][]): number | null {
   return num / Math.sqrt(dx * dy);
 }
 
-const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+function weekdayLabel(t: TFunction, day: number): string {
+  return t(`dashboard:insightsPage.weekdays.${day}`);
+}
+
+/** Turn a raw category slug like "self_care" into readable text like "self care". */
+function humanizeCategory(category: string): string {
+  return category.replace(/[_-]+/g, ' ').toLowerCase().trim();
+}
 
 export function usePersonalInsights() {
   const { user } = useAuth();
+  const { t, i18n } = useTranslation('dashboard');
 
   return useQuery({
-    queryKey: ['personal-insights', user?.id],
+    queryKey: ['personal-insights', user?.id, i18n.language],
     enabled: !!user?.id,
     staleTime: 5 * 60 * 1000,
     queryFn: async (): Promise<PersonalInsightsData> => {
@@ -140,9 +144,9 @@ export function usePersonalInsights() {
         insights.push({
           id: 'baseline-mood',
           group: 'baseline',
-          title: 'Your usual mood',
-          body: `Across your check-ins, your mood tends to sit around ${moodBase} out of 10.`,
-          evidence: `The average of the ${moods.length} mood ratings you have recorded.`,
+          title: t('insightsPage.generated.baselineMood.title'),
+          body: t('insightsPage.generated.baselineMood.body', { value: moodBase }),
+          evidence: t('insightsPage.generated.baselineMood.evidence', { count: moods.length }),
           confidence: null,
           basedOn: moods.length,
         });
@@ -152,9 +156,9 @@ export function usePersonalInsights() {
         insights.push({
           id: 'baseline-stress',
           group: 'baseline',
-          title: 'Your usual stress',
-          body: `Your stress tends to sit around ${stressBase} out of 10.`,
-          evidence: `The average of the ${stresses.length} stress ratings you have recorded.`,
+          title: t('insightsPage.generated.baselineStress.title'),
+          body: t('insightsPage.generated.baselineStress.body', { value: stressBase }),
+          evidence: t('insightsPage.generated.baselineStress.evidence', { count: stresses.length }),
           confidence: null,
           basedOn: stresses.length,
         });
@@ -164,9 +168,9 @@ export function usePersonalInsights() {
         insights.push({
           id: 'baseline-sleep',
           group: 'baseline',
-          title: 'Your usual sleep',
-          body: `You tend to rate your sleep around ${sleepBase} out of 5.`,
-          evidence: `The average of the ${sleeps.length} sleep answers you have recorded.`,
+          title: t('insightsPage.generated.baselineSleep.title'),
+          body: t('insightsPage.generated.baselineSleep.body', { value: sleepBase }),
+          evidence: t('insightsPage.generated.baselineSleep.evidence', { count: sleeps.length }),
           confidence: null,
           basedOn: sleeps.length,
         });
@@ -179,7 +183,7 @@ export function usePersonalInsights() {
         const recent = rows.slice(half);
         const compare = (
           key: 'mood_int' | 'stress_int' | 'energy_level_int' | 'sleep_quality_int',
-          label: string,
+          metricKey: 'mood' | 'stress' | 'sleep' | 'energy',
           scale: number,
           higherIsBetter: boolean,
         ) => {
@@ -193,17 +197,23 @@ export function usePersonalInsights() {
           insights.push({
             id: `change-${key}`,
             group: 'change',
-            title: `${label} has shifted`,
-            body: `Your ${label.toLowerCase()} has been ${better ? 'better' : 'harder'} recently than it was earlier on — ${Math.abs(diff)} points of movement on a ${scale}-point scale.`,
-            evidence: `Comparing your most recent ${recent.length} check-ins with the ${earlier.length} before them.`,
+            title: t(`insightsPage.generated.change.${metricKey}.title`),
+            body: t(`insightsPage.generated.change.${metricKey}.${better ? 'better' : 'harder'}`, {
+              amount: Math.abs(diff),
+              scale,
+            }),
+            evidence: t('insightsPage.generated.change.evidence', {
+              recentCount: recent.length,
+              earlierCount: earlier.length,
+            }),
             confidence: confidenceFor(rows.length),
             basedOn: rows.length,
           });
         };
-        compare('mood_int', 'Mood', 10, true);
-        compare('stress_int', 'Stress', 10, false);
-        compare('sleep_quality_int', 'Sleep', 5, true);
-        compare('energy_level_int', 'Energy', 5, true);
+        compare('mood_int', 'mood', 10, true);
+        compare('stress_int', 'stress', 10, false);
+        compare('sleep_quality_int', 'sleep', 5, true);
+        compare('energy_level_int', 'energy', 5, true);
       }
 
       // 3. Patterns --------------------------------------------------------
@@ -221,12 +231,20 @@ export function usePersonalInsights() {
         if (dayAverages.length >= 3 && stressBase != null) {
           const worst = dayAverages.reduce((a, b) => (b.value > a.value ? b : a));
           if (worst.value - stressBase >= 1) {
+            const dayName = weekdayLabel(t, worst.day);
             insights.push({
               id: 'pattern-weekday-stress',
               group: 'pattern',
-              title: `${WEEKDAYS[worst.day]}s tend to be heavier`,
-              body: `Your stress tends to run higher on ${WEEKDAYS[worst.day]}s (around ${worst.value}) than on a typical day (around ${stressBase}).`,
-              evidence: `Based on ${worst.count} ${WEEKDAYS[worst.day]} check-ins compared with your overall average.`,
+              title: t('insightsPage.generated.pattern.weekdayTitle', { day: dayName }),
+              body: t('insightsPage.generated.pattern.weekdayBody', {
+                day: dayName,
+                value: worst.value,
+                base: stressBase,
+              }),
+              evidence: t('insightsPage.generated.pattern.weekdayEvidence', {
+                count: worst.count,
+                day: dayName,
+              }),
               confidence: confidenceFor(rows.length),
               basedOn: rows.length,
             });
@@ -242,9 +260,9 @@ export function usePersonalInsights() {
           insights.push({
             id: 'pattern-sleep-mood',
             group: 'pattern',
-            title: 'Better sleep appears alongside better days',
-            body: 'On days when you rate your sleep higher, your mood tends to be higher too.',
-            evidence: `Based on ${sleepMood.length} check-ins where you recorded both sleep and mood.`,
+            title: t('insightsPage.generated.pattern.sleepMoodTitle'),
+            body: t('insightsPage.generated.pattern.sleepMoodBody'),
+            evidence: t('insightsPage.generated.pattern.sleepMoodEvidence', { count: sleepMood.length }),
             confidence: confidenceFor(sleepMood.length),
             basedOn: sleepMood.length,
           });
@@ -259,9 +277,9 @@ export function usePersonalInsights() {
           insights.push({
             id: 'pattern-stress-energy',
             group: 'pattern',
-            title: 'Higher stress appears alongside lower energy',
-            body: 'When your stress is higher, your energy tends to be lower on the same day.',
-            evidence: `Based on ${stressEnergy.length} check-ins where you recorded both stress and energy.`,
+            title: t('insightsPage.generated.pattern.stressEnergyTitle'),
+            body: t('insightsPage.generated.pattern.stressEnergyBody'),
+            evidence: t('insightsPage.generated.pattern.stressEnergyEvidence', { count: stressEnergy.length }),
             confidence: confidenceFor(stressEnergy.length),
             basedOn: stressEnergy.length,
           });
@@ -271,8 +289,8 @@ export function usePersonalInsights() {
       // 4. Context — what is often present ---------------------------------
       const tagCounts = new Map<string, number>();
       rows.forEach((r) => {
-        (Array.isArray(r.feeling_tags) ? r.feeling_tags : []).forEach((t: string) => {
-          const key = String(t).trim().toLowerCase();
+        (Array.isArray(r.feeling_tags) ? r.feeling_tags : []).forEach((tag: string) => {
+          const key = String(tag).trim().toLowerCase();
           if (!key) return;
           tagCounts.set(key, (tagCounts.get(key) ?? 0) + 1);
         });
@@ -280,15 +298,23 @@ export function usePersonalInsights() {
       const topTags = [...tagCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
       const strongTags = topTags.filter(([, c]) => c >= Math.max(3, Math.ceil(n * 0.25)));
       if (strongTags.length) {
-        const list = strongTags.map(([t]) => t).join(', ');
+        const list = strongTags.map(([tag]) => tag).join(', ');
         insights.push({
           id: 'context-feelings',
           group: 'context',
-          title: 'What comes up most often',
-          body: `${strongTags.length > 1 ? 'These come up' : 'This comes up'} most in your check-ins: ${list}.`,
-          evidence: strongTags
-            .map(([t, c]) => `${t} in ${c} of ${n} check-ins`)
-            .join('; ') + '.',
+          title: t('insightsPage.generated.context.feelingsTitle'),
+          body: t(
+            strongTags.length > 1
+              ? 'insightsPage.generated.context.feelingsBodyMultiple'
+              : 'insightsPage.generated.context.feelingsBodySingle',
+            { list },
+          ),
+          evidence:
+            strongTags
+              .map(([tag, c]) =>
+                t('insightsPage.generated.context.feelingsEvidenceItem', { tag, count: c, total: n }),
+              )
+              .join('; ') + '.',
           confidence: stage === 'simple' ? null : confidenceFor(n),
           basedOn: n,
         });
@@ -308,9 +334,9 @@ export function usePersonalInsights() {
         insights.push({
           id: 'context-what-you-ask-for',
           group: 'context',
-          title: 'What you most often ask for',
-          body: `When you check in, you most often say what would help is: ${topWant[0]}.`,
-          evidence: `You chose this in ${topWant[1]} of your check-ins.`,
+          title: t('insightsPage.generated.context.askTitle'),
+          body: t('insightsPage.generated.context.askBody', { answer: topWant[0] }),
+          evidence: t('insightsPage.generated.context.askEvidence', { count: topWant[1] }),
           confidence: null,
           basedOn: topWant[1],
         });
@@ -323,12 +349,14 @@ export function usePersonalInsights() {
         insights.push({
           id: 'helps-checkin-feedback',
           group: 'helps',
-          title: 'How the suggested steps land',
-          body:
+          title: t('insightsPage.generated.helps.feedbackTitle'),
+          body: t(
             helpful / answered >= 0.5
-              ? `You said a suggested step helped on ${helpful} of the ${answered} times you told us.`
-              : `Suggested steps have helped ${helpful} of the ${answered} times you told us — worth trying different ones.`,
-          evidence: 'Based on your "how do you feel now?" answers after a check-in.',
+              ? 'insightsPage.generated.helps.feedbackBodyPositive'
+              : 'insightsPage.generated.helps.feedbackBodyMixed',
+            { helpful, answered },
+          ),
+          evidence: t('insightsPage.generated.helps.feedbackEvidence'),
           confidence: confidenceFor(answered),
           basedOn: answered,
         });
@@ -346,12 +374,17 @@ export function usePersonalInsights() {
         .filter(([, v]) => v.total >= 4)
         .sort((a, b) => b[1].done / b[1].total - a[1].done / a[1].total)[0];
       if (bestCategory && bestCategory[1].done >= 2) {
+        const category = humanizeCategory(bestCategory[0]);
         insights.push({
           id: 'helps-category',
           group: 'helps',
-          title: 'The kind of step you actually finish',
-          body: `You tend to follow through most on ${bestCategory[0]} steps.`,
-          evidence: `You completed ${bestCategory[1].done} of ${bestCategory[1].total} ${bestCategory[0]} steps in your daily focus.`,
+          title: t('insightsPage.generated.helps.categoryTitle'),
+          body: t('insightsPage.generated.helps.categoryBody', { category }),
+          evidence: t('insightsPage.generated.helps.categoryEvidence', {
+            done: bestCategory[1].done,
+            total: bestCategory[1].total,
+            category,
+          }),
           confidence: confidenceFor(bestCategory[1].total),
           basedOn: bestCategory[1].total,
         });
@@ -362,12 +395,29 @@ export function usePersonalInsights() {
   });
 }
 
-export const GROUP_META: Record<InsightGroup, { label: string; blurb: string }> = {
-  baseline: { label: 'Your baseline', blurb: 'Where things usually sit for you.' },
-  change: { label: 'What has changed', blurb: 'Movement big enough to be worth noticing.' },
-  pattern: { label: 'Patterns', blurb: 'Things that tend to show up together.' },
-  context: { label: "What's often present", blurb: 'The themes running through your check-ins.' },
-  helps: { label: 'What helps', blurb: 'Learned from what you told us afterwards.' },
-};
+export function groupMeta(t: TFunction): Record<InsightGroup, { label: string; blurb: string }> {
+  return {
+    baseline: {
+      label: t('dashboard:insightsPage.groups.baseline.label'),
+      blurb: t('dashboard:insightsPage.groups.baseline.blurb'),
+    },
+    change: {
+      label: t('dashboard:insightsPage.groups.change.label'),
+      blurb: t('dashboard:insightsPage.groups.change.blurb'),
+    },
+    pattern: {
+      label: t('dashboard:insightsPage.groups.pattern.label'),
+      blurb: t('dashboard:insightsPage.groups.pattern.blurb'),
+    },
+    context: {
+      label: t('dashboard:insightsPage.groups.context.label'),
+      blurb: t('dashboard:insightsPage.groups.context.blurb'),
+    },
+    helps: {
+      label: t('dashboard:insightsPage.groups.helps.label'),
+      blurb: t('dashboard:insightsPage.groups.helps.blurb'),
+    },
+  };
+}
 
 export const GROUP_ORDER: InsightGroup[] = ['baseline', 'change', 'pattern', 'context', 'helps'];

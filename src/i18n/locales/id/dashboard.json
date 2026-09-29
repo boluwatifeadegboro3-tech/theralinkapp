@@ -138,7 +138,113 @@
     "nothingNewTitle": "Tidak ada yang baru untuk dilaporkan",
     "nothingNewDescription": "Tidak ada yang menonjol kali ini, dan itu adalah hasil yang baik. Kami lebih memilih untuk tidak mengatakan apa pun daripada mengarang sesuatu.",
     "earlyDays": "Masih dini — ini adalah deskripsi sederhana, bukan pola. Pola mulai terlihat setelah sekitar tujuh check-in.",
-    "seeChanges": "Lihat bagaimana Anda berubah seiring waktu"
+    "seeChanges": "Lihat bagaimana Anda berubah seiring waktu",
+    "confidence": {
+      "early": "Pola awal",
+      "emerging": "Pola yang mulai muncul",
+      "consistent": "Pola konsisten",
+      "description": "Deskripsi"
+    },
+    "weekdays": {
+      "0": "Minggu",
+      "1": "Senin",
+      "2": "Selasa",
+      "3": "Rabu",
+      "4": "Kamis",
+      "5": "Jumat",
+      "6": "Sabtu"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Garis dasar kamu",
+        "blurb": "Di mana biasanya posisi kamu."
+      },
+      "change": {
+        "label": "Apa yang berubah",
+        "blurb": "Perubahan yang cukup besar untuk diperhatikan."
+      },
+      "pattern": {
+        "label": "Pola",
+        "blurb": "Hal-hal yang cenderung muncul bersamaan."
+      },
+      "context": {
+        "label": "Yang sering muncul",
+        "blurb": "Tema-tema yang muncul dalam check-in kamu."
+      },
+      "helps": {
+        "label": "Apa yang membantu",
+        "blurb": "Dipelajari dari apa yang kamu sampaikan setelahnya."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Suasana hatimu yang biasa",
+        "body": "Di sepanjang check-in kamu, suasana hatimu cenderung berada di sekitar {{value}} dari 10.",
+        "evidence": "Rata-rata dari {{count}} penilaian suasana hati yang kamu catat."
+      },
+      "baselineStress": {
+        "title": "Tingkat stresmu yang biasa",
+        "body": "Stresmu cenderung berada di sekitar {{value}} dari 10.",
+        "evidence": "Rata-rata dari {{count}} penilaian stres yang kamu catat."
+      },
+      "baselineSleep": {
+        "title": "Tidurmu yang biasa",
+        "body": "Kamu cenderung menilai tidurmu di sekitar {{value}} dari 5.",
+        "evidence": "Rata-rata dari {{count}} jawaban tidur yang kamu catat."
+      },
+      "change": {
+        "evidence": "Membandingkan {{recentCount}} check-in terbarumu dengan {{earlierCount}} sebelumnya.",
+        "mood": {
+          "title": "Suasana hati telah berubah",
+          "better": "Suasana hatimu belakangan ini lebih baik dibanding sebelumnya — pergeseran {{amount}} poin pada skala {{scale}} poin.",
+          "harder": "Suasana hatimu belakangan ini lebih berat dibanding sebelumnya — pergeseran {{amount}} poin pada skala {{scale}} poin."
+        },
+        "stress": {
+          "title": "Stres telah berubah",
+          "better": "Stresmu belakangan ini lebih baik dibanding sebelumnya — pergeseran {{amount}} poin pada skala {{scale}} poin.",
+          "harder": "Stresmu belakangan ini lebih berat dibanding sebelumnya — pergeseran {{amount}} poin pada skala {{scale}} poin."
+        },
+        "sleep": {
+          "title": "Tidur telah berubah",
+          "better": "Tidurmu belakangan ini lebih baik dibanding sebelumnya — pergeseran {{amount}} poin pada skala {{scale}} poin.",
+          "harder": "Tidurmu belakangan ini lebih berat dibanding sebelumnya — pergeseran {{amount}} poin pada skala {{scale}} poin."
+        },
+        "energy": {
+          "title": "Energi telah berubah",
+          "better": "Energimu belakangan ini lebih baik dibanding sebelumnya — pergeseran {{amount}} poin pada skala {{scale}} poin.",
+          "harder": "Energimu belakangan ini lebih berat dibanding sebelumnya — pergeseran {{amount}} poin pada skala {{scale}} poin."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "Hari {{day}} cenderung terasa lebih berat",
+        "weekdayBody": "Stresmu cenderung lebih tinggi pada hari {{day}} (sekitar {{value}}) dibanding hari biasa (sekitar {{base}}).",
+        "weekdayEvidence": "Berdasarkan {{count}} check-in hari {{day}} dibandingkan dengan rata-rata keseluruhanmu.",
+        "sleepMoodTitle": "Tidur yang lebih baik muncul bersamaan dengan hari yang lebih baik",
+        "sleepMoodBody": "Pada hari-hari kamu menilai tidurmu lebih tinggi, suasana hatimu juga cenderung lebih tinggi.",
+        "sleepMoodEvidence": "Berdasarkan {{count}} check-in di mana kamu mencatat tidur dan suasana hati.",
+        "stressEnergyTitle": "Stres yang lebih tinggi muncul bersamaan dengan energi yang lebih rendah",
+        "stressEnergyBody": "Ketika stresmu lebih tinggi, energimu cenderung lebih rendah pada hari yang sama.",
+        "stressEnergyEvidence": "Berdasarkan {{count}} check-in di mana kamu mencatat stres dan energi."
+      },
+      "context": {
+        "feelingsTitle": "Yang paling sering muncul",
+        "feelingsBodySingle": "Ini yang paling sering muncul dalam check-in kamu: {{list}}.",
+        "feelingsBodyMultiple": "Ini yang paling sering muncul dalam check-in kamu: {{list}}.",
+        "feelingsEvidenceItem": "{{tag}} di {{count}} dari {{total}} check-in",
+        "askTitle": "Yang paling sering kamu minta",
+        "askBody": "Saat check-in, kamu paling sering mengatakan bahwa yang akan membantu adalah: {{answer}}.",
+        "askEvidence": "Kamu memilih ini di {{count}} check-in kamu."
+      },
+      "helps": {
+        "feedbackTitle": "Seberapa efektif langkah yang disarankan",
+        "feedbackBodyPositive": "Kamu mengatakan langkah yang disarankan membantu pada {{helpful}} dari {{answered}} kali kamu memberi tahu kami.",
+        "feedbackBodyMixed": "Langkah yang disarankan membantu {{helpful}} dari {{answered}} kali kamu memberi tahu kami — sebaiknya coba langkah yang berbeda.",
+        "feedbackEvidence": "Berdasarkan jawabanmu atas \"bagaimana perasaanmu sekarang?\" setelah check-in.",
+        "categoryTitle": "Jenis langkah yang benar-benar kamu selesaikan",
+        "categoryBody": "Kamu cenderung paling banyak menyelesaikan langkah {{category}}.",
+        "categoryEvidence": "Kamu menyelesaikan {{done}} dari {{total}} langkah {{category}} dalam fokus harianmu."
+      }
+    }
   },
   "featureInfo": {
     "checkIn": "Luangkan waktu 30 detik untuk mencatat perasaan Anda. Ini membantu melacak pola dari waktu ke waktu dan mempersonalisasi pengalaman Anda.",

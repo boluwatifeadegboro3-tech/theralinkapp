@@ -1645,7 +1645,113 @@
     "nothingNewTitle": "Nada de novo para relatar",
     "nothingNewDescription": "Nada se destacou desta vez, e isso é um bom resultado. Preferimos não dizer nada a inventar algo.",
     "earlyDays": "Início da jornada — são descrições simples, não padrões ainda. Os padrões começam a aparecer depois de cerca de sete check-ins.",
-    "seeChanges": "Veja como você está mudando ao longo do tempo"
+    "seeChanges": "Veja como você está mudando ao longo do tempo",
+    "confidence": {
+      "early": "Padrão inicial",
+      "emerging": "Padrão emergente",
+      "consistent": "Padrão consistente",
+      "description": "Descrição"
+    },
+    "weekdays": {
+      "0": "domingo",
+      "1": "segunda-feira",
+      "2": "terça-feira",
+      "3": "quarta-feira",
+      "4": "quinta-feira",
+      "5": "sexta-feira",
+      "6": "sábado"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Seu ponto de partida",
+        "blurb": "Onde as coisas costumam ficar para você."
+      },
+      "change": {
+        "label": "O que mudou",
+        "blurb": "Movimento grande o suficiente para valer a pena notar."
+      },
+      "pattern": {
+        "label": "Padrões",
+        "blurb": "Coisas que tendem a aparecer juntas."
+      },
+      "context": {
+        "label": "O que costuma estar presente",
+        "blurb": "Os temas que percorrem seus check-ins."
+      },
+      "helps": {
+        "label": "O que ajuda",
+        "blurb": "Aprendido com o que você nos contou depois."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Seu humor habitual",
+        "body": "Ao longo dos seus check-ins, seu humor costuma ficar em torno de {{value}} de 10.",
+        "evidence": "A média das {{count}} avaliações de humor que você registrou."
+      },
+      "baselineStress": {
+        "title": "Seu estresse habitual",
+        "body": "Seu estresse costuma ficar em torno de {{value}} de 10.",
+        "evidence": "A média das {{count}} avaliações de estresse que você registrou."
+      },
+      "baselineSleep": {
+        "title": "Seu sono habitual",
+        "body": "Você costuma avaliar seu sono em torno de {{value}} de 5.",
+        "evidence": "A média das {{count}} respostas sobre o sono que você registrou."
+      },
+      "change": {
+        "evidence": "Comparando seus últimos {{recentCount}} check-ins com os {{earlierCount}} anteriores.",
+        "mood": {
+          "title": "O humor mudou",
+          "better": "Seu humor tem estado melhor recentemente do que antes — {{amount}} pontos de movimento em uma escala de {{scale}} pontos.",
+          "harder": "Seu humor tem estado mais difícil recentemente do que antes — {{amount}} pontos de movimento em uma escala de {{scale}} pontos."
+        },
+        "stress": {
+          "title": "O estresse mudou",
+          "better": "Seu estresse tem estado melhor recentemente do que antes — {{amount}} pontos de movimento em uma escala de {{scale}} pontos.",
+          "harder": "Seu estresse tem estado mais difícil recentemente do que antes — {{amount}} pontos de movimento em uma escala de {{scale}} pontos."
+        },
+        "sleep": {
+          "title": "O sono mudou",
+          "better": "Seu sono tem estado melhor recentemente do que antes — {{amount}} pontos de movimento em uma escala de {{scale}} pontos.",
+          "harder": "Seu sono tem estado mais difícil recentemente do que antes — {{amount}} pontos de movimento em uma escala de {{scale}} pontos."
+        },
+        "energy": {
+          "title": "A energia mudou",
+          "better": "Sua energia tem estado melhor recentemente do que antes — {{amount}} pontos de movimento em uma escala de {{scale}} pontos.",
+          "harder": "Sua energia tem estado mais difícil recentemente do que antes — {{amount}} pontos de movimento em uma escala de {{scale}} pontos."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}}s tendem a ser mais pesados",
+        "weekdayBody": "Seu estresse tende a ser mais alto às {{day}}s (cerca de {{value}}) do que em um dia típico (cerca de {{base}}).",
+        "weekdayEvidence": "Baseado em {{count}} check-ins de {{day}} comparados com sua média geral.",
+        "sleepMoodTitle": "Um sono melhor aparece junto com dias melhores",
+        "sleepMoodBody": "Nos dias em que você avalia melhor o seu sono, seu humor também tende a ser melhor.",
+        "sleepMoodEvidence": "Baseado em {{count}} check-ins em que você registrou tanto o sono quanto o humor.",
+        "stressEnergyTitle": "Um estresse mais alto aparece junto com menos energia",
+        "stressEnergyBody": "Quando seu estresse está mais alto, sua energia tende a estar mais baixa no mesmo dia.",
+        "stressEnergyEvidence": "Baseado em {{count}} check-ins em que você registrou tanto o estresse quanto a energia."
+      },
+      "context": {
+        "feelingsTitle": "O que aparece com mais frequência",
+        "feelingsBodySingle": "Isto é o que mais aparece nos seus check-ins: {{list}}.",
+        "feelingsBodyMultiple": "Estes são os que mais aparecem nos seus check-ins: {{list}}.",
+        "feelingsEvidenceItem": "{{tag}} em {{count}} de {{total}} check-ins",
+        "askTitle": "O que você mais costuma pedir",
+        "askBody": "Quando você faz check-in, você mais diz que o que ajudaria é: {{answer}}.",
+        "askEvidence": "Você escolheu isso em {{count}} dos seus check-ins."
+      },
+      "helps": {
+        "feedbackTitle": "Como os passos sugeridos funcionam",
+        "feedbackBodyPositive": "Você disse que um passo sugerido ajudou em {{helpful}} das {{answered}} vezes que nos contou.",
+        "feedbackBodyMixed": "Os passos sugeridos ajudaram {{helpful}} das {{answered}} vezes que nos contou — vale a pena tentar outros diferentes.",
+        "feedbackEvidence": "Baseado nas suas respostas a \"como você se sente agora?\" depois de um check-in.",
+        "categoryTitle": "O tipo de passo que você realmente termina",
+        "categoryBody": "Você tende a concluir principalmente os passos de {{category}}.",
+        "categoryEvidence": "Você completou {{done}} dos {{total}} passos de {{category}} no seu foco diário."
+      }
+    }
   },
   "therapistSuggestionCard": {
     "defaultTherapistName": "Seu terapeuta",

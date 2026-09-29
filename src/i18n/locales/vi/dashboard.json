@@ -1642,7 +1642,113 @@
     "nothingNewTitle": "Không có gì mới để báo cáo",
     "nothingNewDescription": "Không có gì nổi bật lần này, và đó là một kết quả tốt. Chúng tôi thà không nói gì còn hơn là bịa ra điều gì đó.",
     "earlyDays": "Những ngày đầu — đây là những mô tả đơn giản hơn là khuôn mẫu. Khuôn mẫu bắt đầu xuất hiện sau khoảng bảy lượt điểm danh.",
-    "seeChanges": "Xem cách bạn đang thay đổi theo thời gian"
+    "seeChanges": "Xem cách bạn đang thay đổi theo thời gian",
+    "confidence": {
+      "early": "Mẫu hình ban đầu",
+      "emerging": "Mẫu hình đang hình thành",
+      "consistent": "Mẫu hình nhất quán",
+      "description": "Mô tả"
+    },
+    "weekdays": {
+      "0": "Chủ nhật",
+      "1": "Thứ Hai",
+      "2": "Thứ Ba",
+      "3": "Thứ Tư",
+      "4": "Thứ Năm",
+      "5": "Thứ Sáu",
+      "6": "Thứ Bảy"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Mức nền của bạn",
+        "blurb": "Nơi mọi thứ thường ở mức nào đối với bạn."
+      },
+      "change": {
+        "label": "Những gì đã thay đổi",
+        "blurb": "Sự thay đổi đủ lớn để đáng chú ý."
+      },
+      "pattern": {
+        "label": "Mẫu hình",
+        "blurb": "Những điều có xu hướng xuất hiện cùng nhau."
+      },
+      "context": {
+        "label": "Điều thường xuất hiện",
+        "blurb": "Các chủ đề xuyên suốt các lần check-in của bạn."
+      },
+      "helps": {
+        "label": "Điều gì hữu ích",
+        "blurb": "Học được từ những gì bạn đã chia sẻ với chúng tôi sau đó."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Tâm trạng thường ngày của bạn",
+        "body": "Qua các lần check-in, tâm trạng của bạn thường ở khoảng {{value}} trên 10.",
+        "evidence": "Trung bình của {{count}} lần đánh giá tâm trạng mà bạn đã ghi lại."
+      },
+      "baselineStress": {
+        "title": "Mức căng thẳng thường ngày của bạn",
+        "body": "Căng thẳng của bạn thường ở khoảng {{value}} trên 10.",
+        "evidence": "Trung bình của {{count}} lần đánh giá căng thẳng mà bạn đã ghi lại."
+      },
+      "baselineSleep": {
+        "title": "Giấc ngủ thường ngày của bạn",
+        "body": "Bạn thường đánh giá giấc ngủ của mình khoảng {{value}} trên 5.",
+        "evidence": "Trung bình của {{count}} câu trả lời về giấc ngủ mà bạn đã ghi lại."
+      },
+      "change": {
+        "evidence": "So sánh {{recentCount}} lần check-in gần nhất của bạn với {{earlierCount}} lần trước đó.",
+        "mood": {
+          "title": "Tâm trạng đã thay đổi",
+          "better": "Tâm trạng của bạn gần đây tốt hơn trước đây — thay đổi {{amount}} điểm trên thang điểm {{scale}}.",
+          "harder": "Tâm trạng của bạn gần đây khó khăn hơn trước đây — thay đổi {{amount}} điểm trên thang điểm {{scale}}."
+        },
+        "stress": {
+          "title": "Căng thẳng đã thay đổi",
+          "better": "Căng thẳng của bạn gần đây tốt hơn trước đây — thay đổi {{amount}} điểm trên thang điểm {{scale}}.",
+          "harder": "Căng thẳng của bạn gần đây khó khăn hơn trước đây — thay đổi {{amount}} điểm trên thang điểm {{scale}}."
+        },
+        "sleep": {
+          "title": "Giấc ngủ đã thay đổi",
+          "better": "Giấc ngủ của bạn gần đây tốt hơn trước đây — thay đổi {{amount}} điểm trên thang điểm {{scale}}.",
+          "harder": "Giấc ngủ của bạn gần đây khó khăn hơn trước đây — thay đổi {{amount}} điểm trên thang điểm {{scale}}."
+        },
+        "energy": {
+          "title": "Năng lượng đã thay đổi",
+          "better": "Năng lượng của bạn gần đây tốt hơn trước đây — thay đổi {{amount}} điểm trên thang điểm {{scale}}.",
+          "harder": "Năng lượng của bạn gần đây khó khăn hơn trước đây — thay đổi {{amount}} điểm trên thang điểm {{scale}}."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}} thường có xu hướng nặng nề hơn",
+        "weekdayBody": "Căng thẳng của bạn thường cao hơn vào {{day}} (khoảng {{value}}) so với một ngày bình thường (khoảng {{base}}).",
+        "weekdayEvidence": "Dựa trên {{count}} lần check-in vào {{day}} so với mức trung bình chung của bạn.",
+        "sleepMoodTitle": "Giấc ngủ tốt hơn xuất hiện cùng những ngày tốt hơn",
+        "sleepMoodBody": "Vào những ngày bạn đánh giá giấc ngủ cao hơn, tâm trạng của bạn cũng có xu hướng cao hơn.",
+        "sleepMoodEvidence": "Dựa trên {{count}} lần check-in mà bạn đã ghi lại cả giấc ngủ và tâm trạng.",
+        "stressEnergyTitle": "Căng thẳng cao hơn xuất hiện cùng năng lượng thấp hơn",
+        "stressEnergyBody": "Khi căng thẳng của bạn cao hơn, năng lượng của bạn có xu hướng thấp hơn trong cùng ngày.",
+        "stressEnergyEvidence": "Dựa trên {{count}} lần check-in mà bạn đã ghi lại cả căng thẳng và năng lượng."
+      },
+      "context": {
+        "feelingsTitle": "Điều xuất hiện thường xuyên nhất",
+        "feelingsBodySingle": "Đây là điều xuất hiện nhiều nhất trong các lần check-in của bạn: {{list}}.",
+        "feelingsBodyMultiple": "Đây là những điều xuất hiện nhiều nhất trong các lần check-in của bạn: {{list}}.",
+        "feelingsEvidenceItem": "{{tag}} trong {{count}} trên {{total}} lần check-in",
+        "askTitle": "Điều bạn thường yêu cầu nhất",
+        "askBody": "Khi check-in, bạn thường nói rằng điều sẽ giúp ích là: {{answer}}.",
+        "askEvidence": "Bạn đã chọn điều này trong {{count}} lần check-in của mình."
+      },
+      "helps": {
+        "feedbackTitle": "Các bước được đề xuất hiệu quả như thế nào",
+        "feedbackBodyPositive": "Bạn đã nói rằng một bước được đề xuất đã giúp ích {{helpful}} trong số {{answered}} lần bạn cho chúng tôi biết.",
+        "feedbackBodyMixed": "Các bước được đề xuất đã giúp ích {{helpful}} trong số {{answered}} lần bạn cho chúng tôi biết — đáng để thử các bước khác.",
+        "feedbackEvidence": "Dựa trên câu trả lời của bạn cho câu hỏi \"bây giờ bạn cảm thấy thế nào?\" sau một lần check-in.",
+        "categoryTitle": "Loại bước mà bạn thực sự hoàn thành",
+        "categoryBody": "Bạn có xu hướng hoàn thành nhiều nhất các bước thuộc {{category}}.",
+        "categoryEvidence": "Bạn đã hoàn thành {{done}} trong số {{total}} bước {{category}} trong trọng tâm hằng ngày của mình."
+      }
+    }
   },
   "therapistSuggestionCard": {
     "defaultTherapistName": "Chuyên gia trị liệu của bạn",

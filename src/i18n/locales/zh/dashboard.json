@@ -1645,7 +1645,113 @@
     "nothingNewTitle": "本次没有新发现",
     "nothingNewDescription": "这次没有特别突出的内容，这也是一个很好的结果。比起编造内容，我们更愿意什么都不说。",
     "earlyDays": "现在还处于早期阶段——这些只是简单的描述，还算不上规律。规律通常会在大约七次签到后开始显现。",
-    "seeChanges": "查看你随时间的变化"
+    "seeChanges": "查看你随时间的变化",
+    "confidence": {
+      "early": "初期模式",
+      "emerging": "新兴模式",
+      "consistent": "稳定模式",
+      "description": "描述"
+    },
+    "weekdays": {
+      "0": "周日",
+      "1": "周一",
+      "2": "周二",
+      "3": "周三",
+      "4": "周四",
+      "5": "周五",
+      "6": "周六"
+    },
+    "groups": {
+      "baseline": {
+        "label": "你的基线",
+        "blurb": "你通常的状态所在。"
+      },
+      "change": {
+        "label": "已经改变的",
+        "blurb": "足够大、值得注意的变化。"
+      },
+      "pattern": {
+        "label": "模式",
+        "blurb": "往往一起出现的事情。"
+      },
+      "context": {
+        "label": "经常出现的内容",
+        "blurb": "贯穿你打卡记录的主题。"
+      },
+      "helps": {
+        "label": "有帮助的方法",
+        "blurb": "从你事后告诉我们的内容中学到的。"
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "你通常的情绪",
+        "body": "在你的打卡记录中，你的情绪通常在10分中的{{value}}分左右。",
+        "evidence": "你记录的{{count}}次情绪评分的平均值。"
+      },
+      "baselineStress": {
+        "title": "你通常的压力水平",
+        "body": "你的压力通常在10分中的{{value}}分左右。",
+        "evidence": "你记录的{{count}}次压力评分的平均值。"
+      },
+      "baselineSleep": {
+        "title": "你通常的睡眠",
+        "body": "你通常给自己的睡眠打5分中的{{value}}分左右。",
+        "evidence": "你记录的{{count}}次睡眠回答的平均值。"
+      },
+      "change": {
+        "evidence": "将你最近的{{recentCount}}次打卡与之前的{{earlierCount}}次进行比较。",
+        "mood": {
+          "title": "情绪发生了变化",
+          "better": "你最近的情绪比之前更好——在{{scale}}分制的量表上变化了{{amount}}分。",
+          "harder": "你最近的情绪比之前更艰难——在{{scale}}分制的量表上变化了{{amount}}分。"
+        },
+        "stress": {
+          "title": "压力发生了变化",
+          "better": "你最近的压力比之前更好——在{{scale}}分制的量表上变化了{{amount}}分。",
+          "harder": "你最近的压力比之前更艰难——在{{scale}}分制的量表上变化了{{amount}}分。"
+        },
+        "sleep": {
+          "title": "睡眠发生了变化",
+          "better": "你最近的睡眠比之前更好——在{{scale}}分制的量表上变化了{{amount}}分。",
+          "harder": "你最近的睡眠比之前更艰难——在{{scale}}分制的量表上变化了{{amount}}分。"
+        },
+        "energy": {
+          "title": "精力发生了变化",
+          "better": "你最近的精力比之前更好——在{{scale}}分制的量表上变化了{{amount}}分。",
+          "harder": "你最近的精力比之前更艰难——在{{scale}}分制的量表上变化了{{amount}}分。"
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}}往往感觉更沉重",
+        "weekdayBody": "你的压力在{{day}}往往更高（约{{value}}），高于普通一天的水平（约{{base}}）。",
+        "weekdayEvidence": "基于{{count}}次{{day}}的打卡记录，与你的总体平均值进行比较。",
+        "sleepMoodTitle": "更好的睡眠往往伴随着更好的日子",
+        "sleepMoodBody": "在你睡眠评分较高的日子里，你的情绪往往也更好。",
+        "sleepMoodEvidence": "基于{{count}}次你同时记录了睡眠和情绪的打卡。",
+        "stressEnergyTitle": "更高的压力往往伴随着更低的精力",
+        "stressEnergyBody": "当你的压力更高时，你当天的精力往往更低。",
+        "stressEnergyEvidence": "基于{{count}}次你同时记录了压力和精力的打卡。"
+      },
+      "context": {
+        "feelingsTitle": "最常出现的内容",
+        "feelingsBodySingle": "这是你打卡记录中最常出现的内容：{{list}}。",
+        "feelingsBodyMultiple": "这些是你打卡记录中最常出现的内容：{{list}}。",
+        "feelingsEvidenceItem": "{{tag}}出现在{{total}}次打卡中的{{count}}次",
+        "askTitle": "你最常提出的需求",
+        "askBody": "打卡时，你最常说有帮助的是：{{answer}}。",
+        "askEvidence": "你在{{count}}次打卡中选择了这个。"
+      },
+      "helps": {
+        "feedbackTitle": "建议步骤的效果如何",
+        "feedbackBodyPositive": "在你告诉我们的{{answered}}次中，有{{helpful}}次你说建议的步骤有帮助。",
+        "feedbackBodyMixed": "在你告诉我们的{{answered}}次中，有{{helpful}}次建议的步骤有帮助——值得尝试不同的方法。",
+        "feedbackEvidence": "基于你在打卡后对“你现在感觉如何？”的回答。",
+        "categoryTitle": "你真正完成的步骤类型",
+        "categoryBody": "你最常坚持完成的是{{category}}类的步骤。",
+        "categoryEvidence": "你在每日重点中完成了{{total}}个{{category}}步骤中的{{done}}个。"
+      }
+    }
   },
   "therapistSuggestionCard": {
     "defaultTherapistName": "您的治疗师",

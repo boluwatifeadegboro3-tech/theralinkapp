@@ -10,7 +10,7 @@ import { usePageMeta } from '@/hooks/usePageMeta';
 import {
   usePersonalInsights,
   confidenceLabel,
-  GROUP_META,
+  groupMeta,
   GROUP_ORDER,
   type Insight,
 } from '@/hooks/usePersonalInsights';
@@ -34,7 +34,7 @@ function InsightCard({ insight }: { insight: Insight }) {
           className="shrink-0 rounded-full px-2 py-0.5 text-[10.5px] font-semibold"
           style={{ background: '#f2efe8', color: INK_SOFT }}
         >
-          {confidenceLabel(insight.confidence)}
+          {confidenceLabel(t, insight.confidence)}
         </span>
       </div>
       <p className="text-[13.5px] leading-relaxed mt-1.5" style={{ color: INK_SOFT }}>
@@ -77,6 +77,7 @@ export default function Insights() {
   });
 
   const { data, isLoading } = usePersonalInsights();
+  const groups = groupMeta(t);
 
   return (
     <div
@@ -144,10 +145,10 @@ export default function Insights() {
                   <section key={group} className="space-y-3">
                     <div>
                       <h2 className="text-[15px] font-semibold" style={{ color: INK }}>
-                        {GROUP_META[group].label}
+                        {groups[group].label}
                       </h2>
                       <p className="text-[12.5px]" style={{ color: MUTED }}>
-                        {GROUP_META[group].blurb}
+                        {groups[group].blurb}
                       </p>
                     </div>
                     {items.map((i) => (

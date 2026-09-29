@@ -138,7 +138,113 @@
     "nothingNewTitle": "Nothing new to report",
     "nothingNewDescription": "Nothing stood out this time, and that is a fine result. We would rather say nothing than make something up.",
     "earlyDays": "Early days — these are simple descriptions rather than patterns. Patterns start showing after about seven check-ins.",
-    "seeChanges": "See how you are changing over time"
+    "seeChanges": "See how you are changing over time",
+    "confidence": {
+      "early": "Early pattern",
+      "emerging": "Emerging pattern",
+      "consistent": "Consistent pattern",
+      "description": "Description"
+    },
+    "weekdays": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Your baseline",
+        "blurb": "Where things usually sit for you."
+      },
+      "change": {
+        "label": "What has changed",
+        "blurb": "Movement big enough to be worth noticing."
+      },
+      "pattern": {
+        "label": "Patterns",
+        "blurb": "Things that tend to show up together."
+      },
+      "context": {
+        "label": "What's often present",
+        "blurb": "The themes running through your check-ins."
+      },
+      "helps": {
+        "label": "What helps",
+        "blurb": "Learned from what you told us afterwards."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Your usual mood",
+        "body": "Across your check-ins, your mood tends to sit around {{value}} out of 10.",
+        "evidence": "The average of the {{count}} mood ratings you have recorded."
+      },
+      "baselineStress": {
+        "title": "Your usual stress",
+        "body": "Your stress tends to sit around {{value}} out of 10.",
+        "evidence": "The average of the {{count}} stress ratings you have recorded."
+      },
+      "baselineSleep": {
+        "title": "Your usual sleep",
+        "body": "You tend to rate your sleep around {{value}} out of 5.",
+        "evidence": "The average of the {{count}} sleep answers you have recorded."
+      },
+      "change": {
+        "evidence": "Comparing your most recent {{recentCount}} check-ins with the {{earlierCount}} before them.",
+        "mood": {
+          "title": "Mood has shifted",
+          "better": "Your mood has been better recently than it was earlier on — {{amount}} points of movement on a {{scale}}-point scale.",
+          "harder": "Your mood has been harder recently than it was earlier on — {{amount}} points of movement on a {{scale}}-point scale."
+        },
+        "stress": {
+          "title": "Stress has shifted",
+          "better": "Your stress has been better recently than it was earlier on — {{amount}} points of movement on a {{scale}}-point scale.",
+          "harder": "Your stress has been harder recently than it was earlier on — {{amount}} points of movement on a {{scale}}-point scale."
+        },
+        "sleep": {
+          "title": "Sleep has shifted",
+          "better": "Your sleep has been better recently than it was earlier on — {{amount}} points of movement on a {{scale}}-point scale.",
+          "harder": "Your sleep has been harder recently than it was earlier on — {{amount}} points of movement on a {{scale}}-point scale."
+        },
+        "energy": {
+          "title": "Energy has shifted",
+          "better": "Your energy has been better recently than it was earlier on — {{amount}} points of movement on a {{scale}}-point scale.",
+          "harder": "Your energy has been harder recently than it was earlier on — {{amount}} points of movement on a {{scale}}-point scale."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}}s tend to be heavier",
+        "weekdayBody": "Your stress tends to run higher on {{day}}s (around {{value}}) than on a typical day (around {{base}}).",
+        "weekdayEvidence": "Based on {{count}} {{day}} check-ins compared with your overall average.",
+        "sleepMoodTitle": "Better sleep appears alongside better days",
+        "sleepMoodBody": "On days when you rate your sleep higher, your mood tends to be higher too.",
+        "sleepMoodEvidence": "Based on {{count}} check-ins where you recorded both sleep and mood.",
+        "stressEnergyTitle": "Higher stress appears alongside lower energy",
+        "stressEnergyBody": "When your stress is higher, your energy tends to be lower on the same day.",
+        "stressEnergyEvidence": "Based on {{count}} check-ins where you recorded both stress and energy."
+      },
+      "context": {
+        "feelingsTitle": "What comes up most often",
+        "feelingsBodySingle": "This comes up most in your check-ins: {{list}}.",
+        "feelingsBodyMultiple": "These come up most in your check-ins: {{list}}.",
+        "feelingsEvidenceItem": "{{tag}} in {{count}} of {{total}} check-ins",
+        "askTitle": "What you most often ask for",
+        "askBody": "When you check in, you most often say what would help is: {{answer}}.",
+        "askEvidence": "You chose this in {{count}} of your check-ins."
+      },
+      "helps": {
+        "feedbackTitle": "How the suggested steps land",
+        "feedbackBodyPositive": "You said a suggested step helped on {{helpful}} of the {{answered}} times you told us.",
+        "feedbackBodyMixed": "Suggested steps have helped {{helpful}} of the {{answered}} times you told us — worth trying different ones.",
+        "feedbackEvidence": "Based on your \"how do you feel now?\" answers after a check-in.",
+        "categoryTitle": "The kind of step you actually finish",
+        "categoryBody": "You tend to follow through most on {{category}} steps.",
+        "categoryEvidence": "You completed {{done}} of {{total}} {{category}} steps in your daily focus."
+      }
+    }
   },
   "featureInfo": {
     "checkIn": "Take 30 seconds to log how you're feeling. This helps track patterns over time and personalizes your experience.",

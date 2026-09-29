@@ -1654,7 +1654,113 @@
     "nothingNewTitle": "Nic nowego do zgłoszenia",
     "nothingNewDescription": "Tym razem nic się nie wyróżniło, i to dobry wynik. Wolimy nic nie powiedzieć, niż coś zmyślić.",
     "earlyDays": "Wczesny etap — to proste opisy, a nie wzorce. Wzorce zaczynają się pojawiać po około siedmiu check-inach.",
-    "seeChanges": "Zobacz, jak się zmieniasz w czasie"
+    "seeChanges": "Zobacz, jak się zmieniasz w czasie",
+    "confidence": {
+      "early": "Wczesny wzorzec",
+      "emerging": "Pojawiający się wzorzec",
+      "consistent": "Spójny wzorzec",
+      "description": "Opis"
+    },
+    "weekdays": {
+      "0": "niedziela",
+      "1": "poniedziałek",
+      "2": "wtorek",
+      "3": "środa",
+      "4": "czwartek",
+      "5": "piątek",
+      "6": "sobota"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Twój poziom bazowy",
+        "blurb": "Gdzie zwykle znajdują się dla Ciebie różne rzeczy."
+      },
+      "change": {
+        "label": "Co się zmieniło",
+        "blurb": "Zmiana na tyle duża, by warto ją było zauważyć."
+      },
+      "pattern": {
+        "label": "Wzorce",
+        "blurb": "Rzeczy, które mają tendencję do pojawiania się razem."
+      },
+      "context": {
+        "label": "Co często się pojawia",
+        "blurb": "Wątki przewijające się przez Twoje odprawy."
+      },
+      "helps": {
+        "label": "Co pomaga",
+        "blurb": "Wnioski z tego, co powiedziałeś/aś nam później."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Twój zwykły nastrój",
+        "body": "W Twoich odprawach nastrój zwykle oscyluje wokół {{value}} na 10.",
+        "evidence": "Średnia z {{count}} ocen nastroju, które zarejestrowałeś/aś."
+      },
+      "baselineStress": {
+        "title": "Twój zwykły poziom stresu",
+        "body": "Twój stres zwykle oscyluje wokół {{value}} na 10.",
+        "evidence": "Średnia z {{count}} ocen stresu, które zarejestrowałeś/aś."
+      },
+      "baselineSleep": {
+        "title": "Twój zwykły sen",
+        "body": "Zwykle oceniasz swój sen na około {{value}} na 5.",
+        "evidence": "Średnia z {{count}} odpowiedzi o śnie, które zarejestrowałeś/aś."
+      },
+      "change": {
+        "evidence": "Porównując Twoje ostatnie {{recentCount}} odprawy z poprzedzającymi je {{earlierCount}}.",
+        "mood": {
+          "title": "Nastrój się zmienił",
+          "better": "Twój nastrój był ostatnio lepszy niż wcześniej — zmiana o {{amount}} punktów w skali {{scale}} punktów.",
+          "harder": "Twój nastrój był ostatnio trudniejszy niż wcześniej — zmiana o {{amount}} punktów w skali {{scale}} punktów."
+        },
+        "stress": {
+          "title": "Stres się zmienił",
+          "better": "Twój stres był ostatnio lepszy niż wcześniej — zmiana o {{amount}} punktów w skali {{scale}} punktów.",
+          "harder": "Twój stres był ostatnio trudniejszy niż wcześniej — zmiana o {{amount}} punktów w skali {{scale}} punktów."
+        },
+        "sleep": {
+          "title": "Sen się zmienił",
+          "better": "Twój sen był ostatnio lepszy niż wcześniej — zmiana o {{amount}} punktów w skali {{scale}} punktów.",
+          "harder": "Twój sen był ostatnio trudniejszy niż wcześniej — zmiana o {{amount}} punktów w skali {{scale}} punktów."
+        },
+        "energy": {
+          "title": "Energia się zmieniła",
+          "better": "Twoja energia była ostatnio lepsza niż wcześniej — zmiana o {{amount}} punktów w skali {{scale}} punktów.",
+          "harder": "Twoja energia była ostatnio trudniejsza niż wcześniej — zmiana o {{amount}} punktów w skali {{scale}} punktów."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}} bywają cięższe",
+        "weekdayBody": "Twój stres bywa wyższy w {{day}} (około {{value}}) niż w typowym dniu (około {{base}}).",
+        "weekdayEvidence": "Na podstawie {{count}} odpraw z dnia {{day}} w porównaniu z Twoją ogólną średnią.",
+        "sleepMoodTitle": "Lepszy sen pojawia się razem z lepszymi dniami",
+        "sleepMoodBody": "W dni, kiedy oceniasz swój sen wyżej, Twój nastrój również bywa lepszy.",
+        "sleepMoodEvidence": "Na podstawie {{count}} odpraw, w których zarejestrowałeś/aś zarówno sen, jak i nastrój.",
+        "stressEnergyTitle": "Wyższy stres pojawia się razem z niższą energią",
+        "stressEnergyBody": "Gdy Twój stres jest wyższy, Twoja energia tego samego dnia bywa niższa.",
+        "stressEnergyEvidence": "Na podstawie {{count}} odpraw, w których zarejestrowałeś/aś zarówno stres, jak i energię."
+      },
+      "context": {
+        "feelingsTitle": "Co pojawia się najczęściej",
+        "feelingsBodySingle": "To pojawia się najczęściej w Twoich odprawach: {{list}}.",
+        "feelingsBodyMultiple": "To pojawia się najczęściej w Twoich odprawach: {{list}}.",
+        "feelingsEvidenceItem": "{{tag}} w {{count}} z {{total}} odpraw",
+        "askTitle": "O co najczęściej prosisz",
+        "askBody": "Podczas odprawy najczęściej mówisz, że pomogłoby: {{answer}}.",
+        "askEvidence": "Wybrałeś/aś to w {{count}} swoich odpraw."
+      },
+      "helps": {
+        "feedbackTitle": "Jak sprawdzają się sugerowane kroki",
+        "feedbackBodyPositive": "Powiedziałeś/aś, że sugerowany krok pomógł w {{helpful}} z {{answered}} razy, kiedy nam o tym powiedziałeś/aś.",
+        "feedbackBodyMixed": "Sugerowane kroki pomogły {{helpful}} z {{answered}} razy, kiedy nam o tym powiedziałeś/aś — warto spróbować innych.",
+        "feedbackEvidence": "Na podstawie Twoich odpowiedzi na pytanie „jak się teraz czujesz?” po odprawie.",
+        "categoryTitle": "Rodzaj kroku, który faktycznie kończysz",
+        "categoryBody": "Najczęściej doprowadzasz do końca kroki z kategorii {{category}}.",
+        "categoryEvidence": "Ukończyłeś/aś {{done}} z {{total}} kroków z kategorii {{category}} w swoim codziennym skupieniu."
+      }
+    }
   },
   "therapistSuggestionCard": {
     "defaultTherapistName": "Twój terapeuta",

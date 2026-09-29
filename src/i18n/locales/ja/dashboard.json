@@ -1645,7 +1645,113 @@
     "nothingNewTitle": "今回、新しくお伝えできることはありません",
     "nothingNewDescription": "今回は特に目立った変化はありませんでした。それも良い結果です。私たちは、何かをでっち上げるより、何も言わないことを選びます。",
     "earlyDays": "まだ始まったばかりです — これはパターンというより、単純な描写です。パターンは7回ほどのチェックインのあとから見え始めます。",
-    "seeChanges": "時間とともにどう変化しているかを見る"
+    "seeChanges": "時間とともにどう変化しているかを見る",
+    "confidence": {
+      "early": "初期パターン",
+      "emerging": "新たに現れつつあるパターン",
+      "consistent": "安定したパターン",
+      "description": "説明"
+    },
+    "weekdays": {
+      "0": "日曜日",
+      "1": "月曜日",
+      "2": "火曜日",
+      "3": "水曜日",
+      "4": "木曜日",
+      "5": "金曜日",
+      "6": "土曜日"
+    },
+    "groups": {
+      "baseline": {
+        "label": "あなたの基準値",
+        "blurb": "普段あなたがどのあたりにいるか。"
+      },
+      "change": {
+        "label": "変化したこと",
+        "blurb": "気づく価値のある大きさの変化。"
+      },
+      "pattern": {
+        "label": "パターン",
+        "blurb": "一緒に現れやすいもの。"
+      },
+      "context": {
+        "label": "よく見られること",
+        "blurb": "あなたのチェックインに通底するテーマ。"
+      },
+      "helps": {
+        "label": "役立つこと",
+        "blurb": "後であなたが教えてくれたことから学んだもの。"
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "あなたのいつもの気分",
+        "body": "これまでのチェックインを見ると、あなたの気分は10段階中{{value}}前後で推移する傾向があります。",
+        "evidence": "あなたが記録した{{count}}件の気分評価の平均。"
+      },
+      "baselineStress": {
+        "title": "あなたのいつものストレス",
+        "body": "あなたのストレスは10段階中{{value}}前後で推移する傾向があります。",
+        "evidence": "あなたが記録した{{count}}件のストレス評価の平均。"
+      },
+      "baselineSleep": {
+        "title": "あなたのいつもの睡眠",
+        "body": "あなたは睡眠を5段階中{{value}}前後で評価する傾向があります。",
+        "evidence": "あなたが記録した{{count}}件の睡眠に関する回答の平均。"
+      },
+      "change": {
+        "evidence": "直近の{{recentCount}}件のチェックインを、その前の{{earlierCount}}件と比較しています。",
+        "mood": {
+          "title": "気分に変化がありました",
+          "better": "最近のあなたの気分は以前より良くなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。",
+          "harder": "最近のあなたの気分は以前より厳しくなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。"
+        },
+        "stress": {
+          "title": "ストレスに変化がありました",
+          "better": "最近のあなたのストレスは以前より良くなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。",
+          "harder": "最近のあなたのストレスは以前より厳しくなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。"
+        },
+        "sleep": {
+          "title": "睡眠に変化がありました",
+          "better": "最近のあなたの睡眠は以前より良くなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。",
+          "harder": "最近のあなたの睡眠は以前より厳しくなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。"
+        },
+        "energy": {
+          "title": "エネルギーに変化がありました",
+          "better": "最近のあなたのエネルギーは以前より良くなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。",
+          "harder": "最近のあなたのエネルギーは以前より厳しくなっています — {{scale}}段階のスケールで{{amount}}ポイントの変化です。"
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "{{day}}は重く感じられる傾向があります",
+        "weekdayBody": "{{day}}はあなたのストレスが（約{{value}}）通常の日（約{{base}}）より高くなる傾向があります。",
+        "weekdayEvidence": "全体平均と比較した、{{day}}の{{count}}件のチェックインに基づいています。",
+        "sleepMoodTitle": "良い睡眠は良い一日とともに現れます",
+        "sleepMoodBody": "睡眠を高く評価した日は、気分も高くなる傾向があります。",
+        "sleepMoodEvidence": "睡眠と気分の両方を記録した{{count}}件のチェックインに基づいています。",
+        "stressEnergyTitle": "高いストレスは低いエネルギーとともに現れます",
+        "stressEnergyBody": "ストレスが高いとき、その日のエネルギーは低くなる傾向があります。",
+        "stressEnergyEvidence": "ストレスとエネルギーの両方を記録した{{count}}件のチェックインに基づいています。"
+      },
+      "context": {
+        "feelingsTitle": "最もよく現れるもの",
+        "feelingsBodySingle": "あなたのチェックインで最もよく現れるのはこれです：{{list}}。",
+        "feelingsBodyMultiple": "あなたのチェックインで最もよく現れるのはこれらです：{{list}}。",
+        "feelingsEvidenceItem": "{{total}}件中{{count}}件のチェックインで「{{tag}}」",
+        "askTitle": "あなたが最もよく求めていること",
+        "askBody": "チェックインの際、あなたが最も頻繁に「役立つ」と言っているのは：{{answer}}です。",
+        "askEvidence": "あなたのチェックインの{{count}}件でこれを選びました。"
+      },
+      "helps": {
+        "feedbackTitle": "提案されたステップの効果",
+        "feedbackBodyPositive": "教えてくれた{{answered}}回のうち{{helpful}}回、提案されたステップが役立ったと答えています。",
+        "feedbackBodyMixed": "教えてくれた{{answered}}回のうち{{helpful}}回、提案されたステップが役立っています — 違うステップを試す価値がありそうです。",
+        "feedbackEvidence": "チェックイン後の「今はどう感じていますか？」への回答に基づいています。",
+        "categoryTitle": "実際にやり遂げているステップの種類",
+        "categoryBody": "あなたは主に{{category}}のステップをやり遂げる傾向があります。",
+        "categoryEvidence": "毎日のフォーカスで{{total}}個中{{done}}個の{{category}}ステップを完了しました。"
+      }
+    }
   },
   "therapistSuggestionCard": {
     "defaultTherapistName": "あなたのセラピスト",

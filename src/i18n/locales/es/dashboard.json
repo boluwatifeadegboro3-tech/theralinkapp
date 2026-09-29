@@ -1644,7 +1644,113 @@
     "nothingNewTitle": "Nada nuevo que reportar",
     "nothingNewDescription": "Nada destacó esta vez, y eso es un buen resultado. Preferimos no decir nada antes que inventar algo.",
     "earlyDays": "Primeros días — estas son descripciones simples más que patrones. Los patrones empiezan a aparecer después de unos siete registros.",
-    "seeChanges": "Ve cómo estás cambiando con el tiempo"
+    "seeChanges": "Ve cómo estás cambiando con el tiempo",
+    "confidence": {
+      "early": "Patrón incipiente",
+      "emerging": "Patrón emergente",
+      "consistent": "Patrón consistente",
+      "description": "Descripción"
+    },
+    "weekdays": {
+      "0": "domingo",
+      "1": "lunes",
+      "2": "martes",
+      "3": "miércoles",
+      "4": "jueves",
+      "5": "viernes",
+      "6": "sábado"
+    },
+    "groups": {
+      "baseline": {
+        "label": "Tu punto de partida",
+        "blurb": "Dónde suelen situarse las cosas para ti."
+      },
+      "change": {
+        "label": "Lo que ha cambiado",
+        "blurb": "Movimiento lo bastante grande como para notarlo."
+      },
+      "pattern": {
+        "label": "Patrones",
+        "blurb": "Cosas que tienden a aparecer juntas."
+      },
+      "context": {
+        "label": "Lo que está presente a menudo",
+        "blurb": "Los temas que recorren tus registros."
+      },
+      "helps": {
+        "label": "Lo que ayuda",
+        "blurb": "Aprendido de lo que nos contaste después."
+      }
+    },
+    "generated": {
+      "baselineMood": {
+        "title": "Tu estado de ánimo habitual",
+        "body": "A lo largo de tus registros, tu estado de ánimo suele situarse alrededor de {{value}} de 10.",
+        "evidence": "El promedio de las {{count}} valoraciones de ánimo que has registrado."
+      },
+      "baselineStress": {
+        "title": "Tu nivel de estrés habitual",
+        "body": "Tu estrés suele situarse alrededor de {{value}} de 10.",
+        "evidence": "El promedio de las {{count}} valoraciones de estrés que has registrado."
+      },
+      "baselineSleep": {
+        "title": "Tu sueño habitual",
+        "body": "Sueles valorar tu sueño alrededor de {{value}} de 5.",
+        "evidence": "El promedio de las {{count}} respuestas sobre el sueño que has registrado."
+      },
+      "change": {
+        "evidence": "Comparando tus últimos {{recentCount}} registros con los {{earlierCount}} anteriores.",
+        "mood": {
+          "title": "El ánimo ha cambiado",
+          "better": "Tu ánimo ha estado mejor últimamente que antes — {{amount}} puntos de movimiento en una escala de {{scale}} puntos.",
+          "harder": "Tu ánimo ha estado más difícil últimamente que antes — {{amount}} puntos de movimiento en una escala de {{scale}} puntos."
+        },
+        "stress": {
+          "title": "El estrés ha cambiado",
+          "better": "Tu estrés ha estado mejor últimamente que antes — {{amount}} puntos de movimiento en una escala de {{scale}} puntos.",
+          "harder": "Tu estrés ha estado más difícil últimamente que antes — {{amount}} puntos de movimiento en una escala de {{scale}} puntos."
+        },
+        "sleep": {
+          "title": "El sueño ha cambiado",
+          "better": "Tu sueño ha estado mejor últimamente que antes — {{amount}} puntos de movimiento en una escala de {{scale}} puntos.",
+          "harder": "Tu sueño ha estado más difícil últimamente que antes — {{amount}} puntos de movimiento en una escala de {{scale}} puntos."
+        },
+        "energy": {
+          "title": "La energía ha cambiado",
+          "better": "Tu energía ha estado mejor últimamente que antes — {{amount}} puntos de movimiento en una escala de {{scale}} puntos.",
+          "harder": "Tu energía ha estado más difícil últimamente que antes — {{amount}} puntos de movimiento en una escala de {{scale}} puntos."
+        }
+      },
+      "pattern": {
+        "weekdayTitle": "Los {{day}} tienden a ser más pesados",
+        "weekdayBody": "Tu estrés tiende a ser más alto los {{day}} (alrededor de {{value}}) que en un día típico (alrededor de {{base}}).",
+        "weekdayEvidence": "Basado en {{count}} registros de los {{day}} comparados con tu promedio general.",
+        "sleepMoodTitle": "Un mejor sueño aparece junto a mejores días",
+        "sleepMoodBody": "En los días en que valoras tu sueño más alto, tu ánimo también tiende a ser más alto.",
+        "sleepMoodEvidence": "Basado en {{count}} registros donde anotaste tanto el sueño como el ánimo.",
+        "stressEnergyTitle": "Un estrés más alto aparece junto a menos energía",
+        "stressEnergyBody": "Cuando tu estrés es más alto, tu energía tiende a ser más baja ese mismo día.",
+        "stressEnergyEvidence": "Basado en {{count}} registros donde anotaste tanto el estrés como la energía."
+      },
+      "context": {
+        "feelingsTitle": "Lo que aparece con más frecuencia",
+        "feelingsBodySingle": "Esto es lo que más aparece en tus registros: {{list}}.",
+        "feelingsBodyMultiple": "Esto es lo que más aparece en tus registros: {{list}}.",
+        "feelingsEvidenceItem": "{{tag}} en {{count}} de {{total}} registros",
+        "askTitle": "Lo que más sueles pedir",
+        "askBody": "Cuando te registras, lo que más dices que te ayudaría es: {{answer}}.",
+        "askEvidence": "Elegiste esto en {{count}} de tus registros."
+      },
+      "helps": {
+        "feedbackTitle": "Cómo funcionan los pasos sugeridos",
+        "feedbackBodyPositive": "Dijiste que un paso sugerido ayudó en {{helpful}} de las {{answered}} veces que nos lo contaste.",
+        "feedbackBodyMixed": "Los pasos sugeridos han ayudado {{helpful}} de las {{answered}} veces que nos lo contaste — vale la pena probar otros distintos.",
+        "feedbackEvidence": "Basado en tus respuestas a \"¿cómo te sientes ahora?\" después de un registro.",
+        "categoryTitle": "El tipo de paso que realmente terminas",
+        "categoryBody": "Sueles seguir adelante sobre todo con pasos de {{category}}.",
+        "categoryEvidence": "Completaste {{done}} de {{total}} pasos de {{category}} en tu enfoque diario."
+      }
+    }
   },
   "therapistSuggestionCard": {
     "defaultTherapistName": "Tu terapeuta",
