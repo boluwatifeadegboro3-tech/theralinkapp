@@ -2764,5 +2764,104 @@
         "Your present circumstances don't determine where you can go; they merely determine where you start."
       ]
     }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "what you're carrying",
+    "back": "Back",
+    "loading": "Loading…",
+    "continue": "Continue",
+    "toasts": {
+      "buildFailedTitle": "Couldn't build your path",
+      "buildFailedDescription": "We'll show a general one.",
+      "gladShiftedTitle": "Glad something shifted.",
+      "gladShiftedDescription": "Your path is here whenever you need it.",
+      "savedTitle": "Saved to your dashboard",
+      "savedDescription": "Your path will be there when you come back."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "Thank you for naming this.",
+      "insight": "Naming what you're carrying is the first thing that lightens it.",
+      "resetTitle": "5-4-3-2-1 grounding",
+      "resetWhy": "A short body-first reset.",
+      "journalPrompt": "What feels loudest right now, and what does it want you to know?",
+      "gentleNextStep": "Come back tomorrow with one sentence about how this shifted."
+    },
+    "emptyState": {
+      "message": "Nothing selected yet. Tell Theralink what you're carrying first.",
+      "openFocusAreas": "Open Focus Areas"
+    },
+    "theraSeedMessage": "I just named \"{{label}}\" as what's loudest. I'd like to talk through it.",
+    "acknowledge": {
+      "messages": [
+        "Thank you for naming this.",
+        "That took something to name.",
+        "Naming it is the first move."
+      ],
+      "oneMoment": "One moment…"
+    },
+    "stepLoudest": {
+      "heading": "Which one feels loudest right now?",
+      "subheading": "Pick the one most alive in your body today.",
+      "skip": "Skip this step"
+    },
+    "stepIntensityNeed": {
+      "heading": "How heavy does it feel?",
+      "subheading": "There's no wrong answer. This shapes what comes next.",
+      "justNoticing": "Just noticing",
+      "cantCarryIt": "I can't carry it",
+      "whatWouldHelp": "What would help most right now?",
+      "buildMyPath": "Build my path",
+      "needs": {
+        "calmBody": {
+          "label": "Calm my body",
+          "sub": "Bring the volume down first."
+        },
+        "makeSense": {
+          "label": "Make sense of it",
+          "sub": "Help me understand what's happening."
+        },
+        "beHeard": {
+          "label": "Just be heard",
+          "sub": "I need to get it out of my head."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "Building something just for what you named…",
+      "resetEyebrow": "2-minute reset",
+      "journalEyebrow": "Journal prompt",
+      "circleEyebrow": "A room for this",
+      "circleTitle": "A peer circle is meeting around this",
+      "circleBody": "Real people, sitting with similar things. You don't have to speak.",
+      "findACircle": "Find a circle",
+      "theraEyebrow": "Talk it through",
+      "theraTitle": "Talk it through with Thera",
+      "theraBody": "Bring this into a conversation. Pre-filled with what you named.",
+      "openThera": "Open Thera",
+      "start": "Start",
+      "write": "Write",
+      "unsafeNotice": "If this is unsafe right now, tap here for crisis support.",
+      "heading": "Your path for the next few minutes",
+      "youChose": "You chose \"{{label}}\". We'll go one step at a time — pause whenever you need.",
+      "insight": "Insight",
+      "attemptCount": "Attempt {{count}}/3",
+      "triedSoFar": "You've tried {{count}} thing so far.",
+      "triedSoFar_plural": "You've tried {{count}} things so far.",
+      "saveForLater": "Save my path for later"
+    },
+    "escalation": {
+      "heavy": "We've tried a few things and it's still heavy. That's worth more than I can hold.",
+      "reachOut": "Please reach out to someone who can sit with you in a way I can't.",
+      "talkToTherapist": "Talk to your therapist",
+      "findSupport": "Find support",
+      "getCrisisHelp": "Get crisis help now"
+    },
+    "feelCheck": {
+      "heading": "How do you feel now?",
+      "subheading": "No right answer. We'll keep going if you need.",
+      "better": "Better",
+      "same": "Same",
+      "worse": "Worse"
+    }
   }
 }

@@ -2497,5 +2497,16 @@
       "malformedArray": "L'un des champs de liste (spécialités, modalités, langues, assurance, expertise culturelle) contenait un texte inattendu. Veuillez rouvrir cette étape et resélectionner les éléments.",
       "submissionFailedTitle": "Échec de la soumission"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} Livre sterling",
+    "USD": "USD, {{symbol}} Dollar américain",
+    "EUR": "EUR, {{symbol}} Euro",
+    "CAD": "CAD, {{symbol}} Dollar canadien",
+    "AUD": "AUD, {{symbol}} Dollar australien",
+    "CHF": "CHF, {{symbol}} Franc suisse",
+    "SEK": "SEK, {{symbol}} Couronne suédoise",
+    "NOK": "NOK, {{symbol}} Couronne norvégienne",
+    "DKK": "DKK, {{symbol}} Couronne danoise"
   }
 }

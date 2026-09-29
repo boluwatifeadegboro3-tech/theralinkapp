@@ -2497,5 +2497,16 @@
       "malformedArray": "某个列表字段（专长、治疗流派、语言、保险、文化专长）包含了意外的文本内容，请重新打开该步骤并重新选择相应项目。",
       "submissionFailedTitle": "提交失败"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} 英镑",
+    "USD": "USD, {{symbol}} 美元",
+    "EUR": "EUR, {{symbol}} 欧元",
+    "CAD": "CAD, {{symbol}} 加元",
+    "AUD": "AUD, {{symbol}} 澳元",
+    "CHF": "CHF, {{symbol}} 瑞士法郎",
+    "SEK": "SEK, {{symbol}} 瑞典克朗",
+    "NOK": "NOK, {{symbol}} 挪威克朗",
+    "DKK": "DKK, {{symbol}} 丹麦克朗"
   }
 }

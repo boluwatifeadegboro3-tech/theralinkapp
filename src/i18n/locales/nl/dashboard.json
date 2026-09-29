@@ -2766,5 +2766,104 @@
         "Je huidige omstandigheden bepalen niet waar je kunt komen; ze bepalen alleen waar je begint."
       ]
     }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "wat je met je meedraagt",
+    "back": "Terug",
+    "loading": "Laden…",
+    "continue": "Doorgaan",
+    "toasts": {
+      "buildFailedTitle": "Je pad kon niet worden gemaakt",
+      "buildFailedDescription": "We laten je een algemeen pad zien.",
+      "gladShiftedTitle": "Fijn dat er iets is verschoven.",
+      "gladShiftedDescription": "Je pad is hier wanneer je het nodig hebt.",
+      "savedTitle": "Opgeslagen op je dashboard",
+      "savedDescription": "Je pad staat er als je terugkomt."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "Bedankt dat je dit benoemt.",
+      "insight": "Benoemen wat je met je meedraagt is het eerste wat het lichter maakt.",
+      "resetTitle": "5-4-3-2-1 aarding",
+      "resetWhy": "Een korte reset die begint bij het lichaam.",
+      "journalPrompt": "Wat voelt nu het luidst, en wat wil het je laten weten?",
+      "gentleNextStep": "Kom morgen terug met één zin over hoe dit is veranderd."
+    },
+    "emptyState": {
+      "message": "Er is nog niets geselecteerd. Vertel Theralink eerst wat je met je meedraagt.",
+      "openFocusAreas": "Focusgebieden openen"
+    },
+    "theraSeedMessage": "Ik heb net \"{{label}}\" benoemd als het luidste. Ik zou hier graag over praten.",
+    "acknowledge": {
+      "messages": [
+        "Bedankt dat je dit benoemt.",
+        "Er was iets voor nodig om dit te benoemen.",
+        "Het benoemen is de eerste stap."
+      ],
+      "oneMoment": "Een moment…"
+    },
+    "stepLoudest": {
+      "heading": "Welke voelt nu het luidst?",
+      "subheading": "Kies degene die vandaag het meest levend voelt in je lichaam.",
+      "skip": "Deze stap overslaan"
+    },
+    "stepIntensityNeed": {
+      "heading": "Hoe zwaar voelt het?",
+      "subheading": "Er is geen fout antwoord. Dit bepaalt wat er hierna komt.",
+      "justNoticing": "Merk het net op",
+      "cantCarryIt": "Ik kan het niet dragen",
+      "whatWouldHelp": "Wat zou nu het meeste helpen?",
+      "buildMyPath": "Mijn pad maken",
+      "needs": {
+        "calmBody": {
+          "label": "Mijn lichaam kalmeren",
+          "sub": "Eerst het volume omlaag brengen."
+        },
+        "makeSense": {
+          "label": "Er wijs uit worden",
+          "sub": "Help me begrijpen wat er gebeurt."
+        },
+        "beHeard": {
+          "label": "Gewoon gehoord worden",
+          "sub": "Ik moet het uit mijn hoofd krijgen."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "Er wordt iets speciaals gemaakt voor wat je hebt benoemd…",
+      "resetEyebrow": "2-minuten reset",
+      "journalEyebrow": "Dagboekprompt",
+      "circleEyebrow": "Een plek hiervoor",
+      "circleTitle": "Er is een peer circle die hierover samenkomt",
+      "circleBody": "Echte mensen, die met soortgelijke dingen bezig zijn. Je hoeft niet te praten.",
+      "findACircle": "Vind een circle",
+      "theraEyebrow": "Erover praten",
+      "theraTitle": "Praat hierover met Thera",
+      "theraBody": "Breng dit in een gesprek. Al ingevuld met wat je hebt benoemd.",
+      "openThera": "Open Thera",
+      "start": "Start",
+      "write": "Schrijf",
+      "unsafeNotice": "Als dit nu onveilig is, tik hier voor crisisondersteuning.",
+      "heading": "Jouw pad voor de komende paar minuten",
+      "youChose": "Je koos \"{{label}}\". We gaan stap voor stap — pauzeer wanneer je dat nodig hebt.",
+      "insight": "Inzicht",
+      "attemptCount": "Poging {{count}}/3",
+      "triedSoFar": "Je hebt tot nu toe {{count}} ding geprobeerd.",
+      "triedSoFar_plural": "Je hebt tot nu toe {{count}} dingen geprobeerd.",
+      "saveForLater": "Mijn pad bewaren voor later"
+    },
+    "escalation": {
+      "heavy": "We hebben een paar dingen geprobeerd en het is nog steeds zwaar. Dat verdient meer dan ik kan dragen.",
+      "reachOut": "Neem alsjeblieft contact op met iemand die op een manier bij je kan zijn die ik niet kan.",
+      "talkToTherapist": "Praat met je therapeut",
+      "findSupport": "Vind ondersteuning",
+      "getCrisisHelp": "Vraag nu crisishulp"
+    },
+    "feelCheck": {
+      "heading": "Hoe voel je je nu?",
+      "subheading": "Er is geen goed antwoord. We gaan door als je dat nodig hebt.",
+      "better": "Beter",
+      "same": "Hetzelfde",
+      "worse": "Slechter"
+    }
   }
 }

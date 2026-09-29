@@ -2766,5 +2766,103 @@
         "지금의 상황이 당신이 어디까지 갈 수 있는지를 결정하지 않아요. 단지 어디서 시작하는지를 결정할 뿐이에요."
       ]
     }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "당신이 짊어지고 있는 것",
+    "back": "뒤로",
+    "loading": "불러오는 중…",
+    "continue": "계속",
+    "toasts": {
+      "buildFailedTitle": "경로를 만들 수 없었어요",
+      "buildFailedDescription": "일반적인 경로를 보여드릴게요.",
+      "gladShiftedTitle": "뭔가 바뀌어서 다행이에요.",
+      "gladShiftedDescription": "필요할 때 언제든 이곳에 경로가 있어요.",
+      "savedTitle": "대시보드에 저장됨",
+      "savedDescription": "돌아오면 경로가 그대로 있을 거예요."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "이걸 말해줘서 고마워요.",
+      "insight": "짊어지고 있는 것에 이름을 붙이는 것이 그것을 가볍게 만드는 첫걸음이에요.",
+      "resetTitle": "5-4-3-2-1 그라운딩",
+      "resetWhy": "몸에서 시작하는 짧은 리셋.",
+      "journalPrompt": "지금 가장 크게 느껴지는 것은 무엇이며, 그것이 당신에게 알려주고 싶은 것은 무엇인가요?",
+      "gentleNextStep": "내일 다시 와서 이것이 어떻게 변했는지 한 문장으로 말해주세요."
+    },
+    "emptyState": {
+      "message": "아직 선택된 것이 없어요. 먼저 Theralink에게 당신이 짊어지고 있는 것을 말해주세요.",
+      "openFocusAreas": "집중 영역 열기"
+    },
+    "theraSeedMessage": "방금 \"{{label}}\"을(를) 가장 크게 느껴지는 것으로 정했어요. 이것에 대해 이야기하고 싶어요.",
+    "acknowledge": {
+      "messages": [
+        "이걸 말해줘서 고마워요.",
+        "이름 붙이는 데 용기가 필요했을 거예요.",
+        "이름을 붙이는 것이 첫걸음이에요."
+      ],
+      "oneMoment": "잠시만요…"
+    },
+    "stepLoudest": {
+      "heading": "지금 어떤 것이 가장 크게 느껴지나요?",
+      "subheading": "오늘 당신의 몸에서 가장 생생하게 느껴지는 것을 선택하세요.",
+      "skip": "이 단계 건너뛰기"
+    },
+    "stepIntensityNeed": {
+      "heading": "얼마나 무겁게 느껴지나요?",
+      "subheading": "정답은 없어요. 이것이 다음 내용을 결정해요.",
+      "justNoticing": "이제 막 느끼기 시작함",
+      "cantCarryIt": "더는 감당할 수 없음",
+      "whatWouldHelp": "지금 무엇이 가장 도움이 될까요?",
+      "buildMyPath": "내 경로 만들기",
+      "needs": {
+        "calmBody": {
+          "label": "몸을 진정시키기",
+          "sub": "먼저 강도를 낮추기."
+        },
+        "makeSense": {
+          "label": "이해하기",
+          "sub": "무슨 일이 일어나고 있는지 이해하도록 도와주세요."
+        },
+        "beHeard": {
+          "label": "그냥 들어주기를 원함",
+          "sub": "머릿속에서 꺼내야 해요."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "당신이 말한 것을 위해 특별히 무언가를 만들고 있어요…",
+      "resetEyebrow": "2분 리셋",
+      "journalEyebrow": "저널 프롬프트",
+      "circleEyebrow": "이걸 위한 공간",
+      "circleTitle": "이 주제로 모이는 또래 모임이 있어요",
+      "circleBody": "비슷한 일을 겪고 있는 실제 사람들이에요. 말하지 않아도 괜찮아요.",
+      "findACircle": "모임 찾기",
+      "theraEyebrow": "이야기 나누기",
+      "theraTitle": "Thera와 이야기 나누기",
+      "theraBody": "이것을 대화로 가져가세요. 당신이 말한 내용이 미리 입력되어 있어요.",
+      "openThera": "Thera 열기",
+      "start": "시작",
+      "write": "쓰기",
+      "unsafeNotice": "지금 안전하지 않다면, 위기 지원을 받으려면 여기를 누르세요.",
+      "heading": "앞으로 몇 분 동안의 당신의 경로",
+      "youChose": "당신은 \"{{label}}\"을(를) 선택했어요. 한 걸음씩 나아갈게요 — 필요할 때 언제든 멈추세요.",
+      "insight": "통찰",
+      "attemptCount": "시도 {{count}}/3",
+      "triedSoFar": "지금까지 {{count}}가지를 시도했어요.",
+      "saveForLater": "나중을 위해 경로 저장"
+    },
+    "escalation": {
+      "heavy": "몇 가지를 시도했지만 여전히 무거워요. 이건 제가 감당할 수 있는 것보다 더 큰 도움이 필요해요.",
+      "reachOut": "제가 할 수 없는 방식으로 당신과 함께 있어줄 수 있는 누군가에게 연락해 주세요.",
+      "talkToTherapist": "치료사와 이야기하기",
+      "findSupport": "지원 찾기",
+      "getCrisisHelp": "지금 위기 지원 받기"
+    },
+    "feelCheck": {
+      "heading": "지금 기분이 어떤가요?",
+      "subheading": "정답은 없어요. 필요하면 계속할게요.",
+      "better": "나아짐",
+      "same": "비슷함",
+      "worse": "더 나빠짐"
+    }
   }
 }

@@ -2766,5 +2766,104 @@
         "Tus circunstancias actuales no determinan hasta dónde puedes llegar; solo determinan dónde empiezas."
       ]
     }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "lo que estás cargando",
+    "back": "Atrás",
+    "loading": "Cargando…",
+    "continue": "Continuar",
+    "toasts": {
+      "buildFailedTitle": "No se pudo crear tu camino",
+      "buildFailedDescription": "Te mostraremos uno general.",
+      "gladShiftedTitle": "Me alegra que algo haya cambiado.",
+      "gladShiftedDescription": "Tu camino está aquí siempre que lo necesites.",
+      "savedTitle": "Guardado en tu panel",
+      "savedDescription": "Tu camino estará ahí cuando vuelvas."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "Gracias por nombrar esto.",
+      "insight": "Nombrar lo que llevas encima es lo primero que lo alivia.",
+      "resetTitle": "Conexión a tierra 5-4-3-2-1",
+      "resetWhy": "Un breve reinicio centrado en el cuerpo.",
+      "journalPrompt": "¿Qué es lo más fuerte que sientes ahora mismo, y qué quiere decirte?",
+      "gentleNextStep": "Vuelve mañana con una frase sobre cómo cambió esto."
+    },
+    "emptyState": {
+      "message": "Todavía no has seleccionado nada. Cuéntale a Theralink qué estás cargando primero.",
+      "openFocusAreas": "Abrir áreas de enfoque"
+    },
+    "theraSeedMessage": "Acabo de nombrar \"{{label}}\" como lo más fuerte. Me gustaría hablar sobre ello.",
+    "acknowledge": {
+      "messages": [
+        "Gracias por nombrar esto.",
+        "Eso requirió algo para nombrarlo.",
+        "Nombrarlo es el primer paso."
+      ],
+      "oneMoment": "Un momento…"
+    },
+    "stepLoudest": {
+      "heading": "¿Cuál se siente más fuerte ahora mismo?",
+      "subheading": "Elige el que esté más presente en tu cuerpo hoy.",
+      "skip": "Saltar este paso"
+    },
+    "stepIntensityNeed": {
+      "heading": "¿Qué tan pesado se siente?",
+      "subheading": "No hay respuesta incorrecta. Esto da forma a lo que viene después.",
+      "justNoticing": "Apenas lo noto",
+      "cantCarryIt": "No puedo con esto",
+      "whatWouldHelp": "¿Qué te ayudaría más ahora mismo?",
+      "buildMyPath": "Crear mi camino",
+      "needs": {
+        "calmBody": {
+          "label": "Calmar mi cuerpo",
+          "sub": "Bajar el volumen primero."
+        },
+        "makeSense": {
+          "label": "Entenderlo",
+          "sub": "Ayúdame a entender qué está pasando."
+        },
+        "beHeard": {
+          "label": "Solo ser escuchado/a",
+          "sub": "Necesito sacarlo de mi cabeza."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "Creando algo solo para lo que nombraste…",
+      "resetEyebrow": "Reinicio de 2 minutos",
+      "journalEyebrow": "Indicación de diario",
+      "circleEyebrow": "Un espacio para esto",
+      "circleTitle": "Hay un círculo entre pares reuniéndose sobre esto",
+      "circleBody": "Personas reales, con cosas similares. No tienes que hablar.",
+      "findACircle": "Buscar un círculo",
+      "theraEyebrow": "Hablarlo",
+      "theraTitle": "Hablarlo con Thera",
+      "theraBody": "Lleva esto a una conversación. Prellenado con lo que nombraste.",
+      "openThera": "Abrir Thera",
+      "start": "Empezar",
+      "write": "Escribir",
+      "unsafeNotice": "Si esto no es seguro ahora mismo, toca aquí para apoyo en crisis.",
+      "heading": "Tu camino para los próximos minutos",
+      "youChose": "Elegiste \"{{label}}\". Iremos paso a paso — pausa cuando lo necesites.",
+      "insight": "Perspectiva",
+      "attemptCount": "Intento {{count}}/3",
+      "triedSoFar": "Has probado {{count}} cosa hasta ahora.",
+      "triedSoFar_plural": "Has probado {{count}} cosas hasta ahora.",
+      "saveForLater": "Guardar mi camino para después"
+    },
+    "escalation": {
+      "heavy": "Hemos probado varias cosas y sigue siendo pesado. Eso merece más de lo que puedo sostener.",
+      "reachOut": "Por favor, busca a alguien que pueda acompañarte de una forma que yo no puedo.",
+      "talkToTherapist": "Habla con tu terapeuta",
+      "findSupport": "Buscar apoyo",
+      "getCrisisHelp": "Obtener ayuda de crisis ahora"
+    },
+    "feelCheck": {
+      "heading": "¿Cómo te sientes ahora?",
+      "subheading": "No hay respuesta correcta. Seguiremos si lo necesitas.",
+      "better": "Mejor",
+      "same": "Igual",
+      "worse": "Peor"
+    }
   }
 }

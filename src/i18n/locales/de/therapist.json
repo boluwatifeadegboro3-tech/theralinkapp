@@ -2497,5 +2497,16 @@
       "malformedArray": "Eines der Listenfelder (Spezialgebiete, Methoden, Sprachen, Versicherung, kulturelle Expertise) enthielt unerwarteten Text. Bitte öffnen Sie diesen Schritt erneut und wählen Sie die Einträge neu aus.",
       "submissionFailedTitle": "Absenden fehlgeschlagen"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} Britisches Pfund",
+    "USD": "USD, {{symbol}} US-Dollar",
+    "EUR": "EUR, {{symbol}} Euro",
+    "CAD": "CAD, {{symbol}} Kanadischer Dollar",
+    "AUD": "AUD, {{symbol}} Australischer Dollar",
+    "CHF": "CHF, {{symbol}} Schweizer Franken",
+    "SEK": "SEK, {{symbol}} Schwedische Krone",
+    "NOK": "NOK, {{symbol}} Norwegische Krone",
+    "DKK": "DKK, {{symbol}} Dänische Krone"
   }
 }

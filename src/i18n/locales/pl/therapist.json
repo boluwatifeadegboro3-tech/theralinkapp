@@ -2497,5 +2497,16 @@
       "malformedArray": "Jedno z pól listy (specjalizacje, modalności, języki, ubezpieczenia, kompetencje kulturowe) zawierało nieoczekiwany tekst. Otwórz ponownie ten krok i wybierz elementy jeszcze raz.",
       "submissionFailedTitle": "Przesłanie nie powiodło się"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} Funt brytyjski",
+    "USD": "USD, {{symbol}} Dolar amerykański",
+    "EUR": "EUR, {{symbol}} Euro",
+    "CAD": "CAD, {{symbol}} Dolar kanadyjski",
+    "AUD": "AUD, {{symbol}} Dolar australijski",
+    "CHF": "CHF, {{symbol}} Frank szwajcarski",
+    "SEK": "SEK, {{symbol}} Korona szwedzka",
+    "NOK": "NOK, {{symbol}} Korona norweska",
+    "DKK": "DKK, {{symbol}} Korona duńska"
   }
 }

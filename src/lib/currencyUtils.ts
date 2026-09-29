@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+
 export const CURRENCY_SYMBOLS: Record<string, string> = {
   GBP: '£',
   USD: '$',
@@ -10,17 +12,14 @@ export const CURRENCY_SYMBOLS: Record<string, string> = {
   DKK: 'kr',
 };
 
-export const CURRENCY_OPTIONS = [
-  { code: 'GBP', label: 'GBP, £ British Pound' },
-  { code: 'USD', label: 'USD, $ US Dollar' },
-  { code: 'EUR', label: 'EUR, € Euro' },
-  { code: 'CAD', label: 'CAD, CA$ Canadian Dollar' },
-  { code: 'AUD', label: 'AUD, A$ Australian Dollar' },
-  { code: 'CHF', label: 'CHF, Fr Swiss Franc' },
-  { code: 'SEK', label: 'SEK, kr Swedish Krona' },
-  { code: 'NOK', label: 'NOK, kr Norwegian Krone' },
-  { code: 'DKK', label: 'DKK, kr Danish Krone' },
-];
+const CURRENCY_CODES = Object.keys(CURRENCY_SYMBOLS);
+
+export function currencyOptions(t: TFunction): { code: string; label: string }[] {
+  return CURRENCY_CODES.map((code) => ({
+    code,
+    label: t(`therapist:currencyOptions.${code}`, { symbol: CURRENCY_SYMBOLS[code] }),
+  }));
+}
 
 export function getCurrencySymbol(currency?: string | null): string {
   if (!currency) return '£';

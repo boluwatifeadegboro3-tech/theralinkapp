@@ -2767,5 +2767,103 @@
         "今の状況は、あなたがどこまで行けるかを決めるものではなく、どこから始めるかを決めるだけです。"
       ]
     }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "あなたが抱えているもの",
+    "back": "戻る",
+    "loading": "読み込み中…",
+    "continue": "続ける",
+    "toasts": {
+      "buildFailedTitle": "パスを作成できませんでした",
+      "buildFailedDescription": "一般的なものをお見せします。",
+      "gladShiftedTitle": "何かが変わってよかったです。",
+      "gladShiftedDescription": "必要なときはいつでもここにあります。",
+      "savedTitle": "ダッシュボードに保存しました",
+      "savedDescription": "戻ってきたときにパスはそこにあります。"
+    },
+    "fallbackPlan": {
+      "acknowledgement": "それを言葉にしてくれてありがとう。",
+      "insight": "抱えているものに名前をつけることが、それを軽くする最初の一歩です。",
+      "resetTitle": "5-4-3-2-1 グラウンディング",
+      "resetWhy": "身体から始める短いリセット。",
+      "journalPrompt": "今、一番大きく感じているのは何ですか？それは何を伝えようとしていますか？",
+      "gentleNextStep": "明日戻ってきて、これがどう変化したか一文で教えてください。"
+    },
+    "emptyState": {
+      "message": "まだ何も選択されていません。まずTheralinkに何を抱えているか伝えてください。",
+      "openFocusAreas": "フォーカスエリアを開く"
+    },
+    "theraSeedMessage": "「{{label}}」を一番大きく感じるものとして挙げました。これについて話したいです。",
+    "acknowledge": {
+      "messages": [
+        "それを言葉にしてくれてありがとう。",
+        "名前をつけるのは簡単なことではありませんでした。",
+        "名前をつけることが最初の一歩です。"
+      ],
+      "oneMoment": "少々お待ちください…"
+    },
+    "stepLoudest": {
+      "heading": "今、どれが一番大きく感じますか？",
+      "subheading": "今日、あなたの体の中で一番生々しいものを選んでください。",
+      "skip": "このステップをスキップ"
+    },
+    "stepIntensityNeed": {
+      "heading": "どのくらい重く感じますか？",
+      "subheading": "正解はありません。これが次の内容を決めます。",
+      "justNoticing": "気づき始めたところ",
+      "cantCarryIt": "もう抱えきれない",
+      "whatWouldHelp": "今、一番助けになるものは何ですか？",
+      "buildMyPath": "自分のパスを作る",
+      "needs": {
+        "calmBody": {
+          "label": "体を落ち着かせる",
+          "sub": "まず強さを下げる。"
+        },
+        "makeSense": {
+          "label": "理解する",
+          "sub": "何が起きているのか理解する手助けをしてください。"
+        },
+        "beHeard": {
+          "label": "ただ聞いてもらいたい",
+          "sub": "頭の中から出す必要があります。"
+        }
+      }
+    },
+    "stepPath": {
+      "building": "あなたが挙げたことのために何かを作成しています…",
+      "resetEyebrow": "2分間のリセット",
+      "journalEyebrow": "ジャーナルの問いかけ",
+      "circleEyebrow": "これに合った場所",
+      "circleTitle": "このテーマで集まるピアサークルがあります",
+      "circleBody": "似たようなことを経験している実際の人たち。話す必要はありません。",
+      "findACircle": "サークルを探す",
+      "theraEyebrow": "話してみる",
+      "theraTitle": "Theraとこれについて話す",
+      "theraBody": "これを会話に持ち込みましょう。あなたが挙げた内容があらかじめ入力されています。",
+      "openThera": "Theraを開く",
+      "start": "始める",
+      "write": "書く",
+      "unsafeNotice": "今が危険な状態であれば、ここをタップして危機対応サポートを受けてください。",
+      "heading": "これからの数分間のあなたのパス",
+      "youChose": "あなたは「{{label}}」を選びました。一歩ずつ進みます — 必要なときはいつでも一時停止してください。",
+      "insight": "気づき",
+      "attemptCount": "試行 {{count}}/3",
+      "triedSoFar": "これまでに{{count}}つのことを試しました。",
+      "saveForLater": "後で見るためにパスを保存"
+    },
+    "escalation": {
+      "heavy": "いくつか試しましたが、まだ重いままです。それは私が支えられる以上のものです。",
+      "reachOut": "私にはできない形であなたに寄り添える誰かに連絡してください。",
+      "talkToTherapist": "セラピストに相談する",
+      "findSupport": "サポートを探す",
+      "getCrisisHelp": "今すぐ緊急サポートを受ける"
+    },
+    "feelCheck": {
+      "heading": "今、どんな気分ですか？",
+      "subheading": "正解はありません。必要であれば続けます。",
+      "better": "良くなった",
+      "same": "変わらない",
+      "worse": "悪化した"
+    }
   }
 }

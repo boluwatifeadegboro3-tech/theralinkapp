@@ -2497,5 +2497,16 @@
       "malformedArray": "One of the list fields (specialties, modalities, languages, insurance, cultural expertise) contained unexpected text. Please re-open that step and re-select the items.",
       "submissionFailedTitle": "Submission failed"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} ปอนด์อังกฤษ",
+    "USD": "USD, {{symbol}} ดอลลาร์สหรัฐ",
+    "EUR": "EUR, {{symbol}} ยูโร",
+    "CAD": "CAD, {{symbol}} ดอลลาร์แคนาดา",
+    "AUD": "AUD, {{symbol}} ดอลลาร์ออสเตรเลีย",
+    "CHF": "CHF, {{symbol}} ฟรังก์สวิส",
+    "SEK": "SEK, {{symbol}} โครนาสวีเดน",
+    "NOK": "NOK, {{symbol}} โครเนอนอร์เวย์",
+    "DKK": "DKK, {{symbol}} โครนเดนมาร์ก"
   }
 }

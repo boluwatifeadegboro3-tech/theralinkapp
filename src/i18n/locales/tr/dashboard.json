@@ -2766,5 +2766,103 @@
         "Şu anki koşulların nereye gidebileceğini değil, sadece nereden başladığını belirler."
       ]
     }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "taşıdığın şey",
+    "back": "Geri",
+    "loading": "Yükleniyor…",
+    "continue": "Devam et",
+    "toasts": {
+      "buildFailedTitle": "Yolun oluşturulamadı",
+      "buildFailedDescription": "Sana genel bir yol göstereceğiz.",
+      "gladShiftedTitle": "Bir şeylerin değişmesine sevindim.",
+      "gladShiftedDescription": "İhtiyacın olduğunda yolun burada.",
+      "savedTitle": "Panonuza kaydedildi",
+      "savedDescription": "Geri döndüğünde yolun orada olacak."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "Bunu dile getirdiğin için teşekkürler.",
+      "insight": "Taşıdığın şeye isim vermek, onu hafifleten ilk şeydir.",
+      "resetTitle": "5-4-3-2-1 topraklanma",
+      "resetWhy": "Kısa, bedenden başlayan bir sıfırlama.",
+      "journalPrompt": "Şu anda en çok ne hissediliyor ve bu sana ne söylemek istiyor?",
+      "gentleNextStep": "Yarın bunun nasıl değiştiğine dair tek bir cümleyle geri dön."
+    },
+    "emptyState": {
+      "message": "Henüz bir şey seçilmedi. Önce Theralink'e neyi taşıdığını söyle.",
+      "openFocusAreas": "Odak Alanlarını Aç"
+    },
+    "theraSeedMessage": "\"{{label}}\"i en yüksek sesli olan şey olarak belirttim. Bunu konuşmak istiyorum.",
+    "acknowledge": {
+      "messages": [
+        "Bunu dile getirdiğin için teşekkürler.",
+        "Bunu adlandırmak bir şeyler gerektirdi.",
+        "Adlandırmak ilk adımdır."
+      ],
+      "oneMoment": "Bir dakika…"
+    },
+    "stepLoudest": {
+      "heading": "Şu anda hangisi en yüksek sesli hissettiriyor?",
+      "subheading": "Bugün vücudunda en canlı olanı seç.",
+      "skip": "Bu adımı atla"
+    },
+    "stepIntensityNeed": {
+      "heading": "Ne kadar ağır hissettiriyor?",
+      "subheading": "Yanlış cevap yok. Bu, sonrasını şekillendirir.",
+      "justNoticing": "Yeni fark ediyorum",
+      "cantCarryIt": "Artık taşıyamıyorum",
+      "whatWouldHelp": "Şu anda en çok ne yardımcı olur?",
+      "buildMyPath": "Yolumu oluştur",
+      "needs": {
+        "calmBody": {
+          "label": "Bedenimi sakinleştir",
+          "sub": "Önce sesi kıs."
+        },
+        "makeSense": {
+          "label": "Anlamlandır",
+          "sub": "Neler olduğunu anlamama yardım et."
+        },
+        "beHeard": {
+          "label": "Sadece duyulmak istiyorum",
+          "sub": "Bunu kafamdan çıkarmam gerekiyor."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "Belirttiğin şey için özel bir şey oluşturuluyor…",
+      "resetEyebrow": "2 dakikalık sıfırlama",
+      "journalEyebrow": "Günlük istemi",
+      "circleEyebrow": "Bunun için bir alan",
+      "circleTitle": "Bu konuda buluşan bir akran çemberi var",
+      "circleBody": "Benzer şeyler yaşayan gerçek insanlar. Konuşmak zorunda değilsin.",
+      "findACircle": "Bir çember bul",
+      "theraEyebrow": "Konuş",
+      "theraTitle": "Thera ile konuş",
+      "theraBody": "Bunu bir konuşmaya taşı. Belirttiğin şeyle önceden doldurulmuş.",
+      "openThera": "Thera'yı aç",
+      "start": "Başla",
+      "write": "Yaz",
+      "unsafeNotice": "Şu anda güvende değilsen, kriz desteği için buraya dokun.",
+      "heading": "Önümüzdeki birkaç dakika için yolun",
+      "youChose": "\"{{label}}\"i seçtin. Adım adım ilerleyeceğiz — ihtiyacın olduğunda duraklat.",
+      "insight": "İçgörü",
+      "attemptCount": "Deneme {{count}}/3",
+      "triedSoFar": "Şimdiye kadar {{count}} şey denedin.",
+      "saveForLater": "Yolumu sonra için kaydet"
+    },
+    "escalation": {
+      "heavy": "Birkaç şey denedik ve hâlâ ağır. Bu, tutabileceğimden daha fazlasını hak ediyor.",
+      "reachOut": "Lütfen benim yapamayacağım bir şekilde seninle oturabilecek birine ulaş.",
+      "talkToTherapist": "Terapistinle konuş",
+      "findSupport": "Destek bul",
+      "getCrisisHelp": "Şimdi kriz yardımı al"
+    },
+    "feelCheck": {
+      "heading": "Şu anda nasıl hissediyorsun?",
+      "subheading": "Doğru cevap yok. İhtiyacın olursa devam edeceğiz.",
+      "better": "Daha iyi",
+      "same": "Aynı",
+      "worse": "Daha kötü"
+    }
   }
 }

@@ -2497,5 +2497,16 @@
       "malformedArray": "Liste alanlarından biri (uzmanlık alanları, yöntemler, diller, sigorta, kültürel uzmanlık) beklenmedik metin içeriyordu. Lütfen o adımı yeniden açın ve öğeleri yeniden seçin.",
       "submissionFailedTitle": "Gönderim başarısız"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} İngiliz Sterlini",
+    "USD": "USD, {{symbol}} ABD Doları",
+    "EUR": "EUR, {{symbol}} Euro",
+    "CAD": "CAD, {{symbol}} Kanada Doları",
+    "AUD": "AUD, {{symbol}} Avustralya Doları",
+    "CHF": "CHF, {{symbol}} İsviçre Frangı",
+    "SEK": "SEK, {{symbol}} İsveç Kronu",
+    "NOK": "NOK, {{symbol}} Norveç Kronu",
+    "DKK": "DKK, {{symbol}} Danimarka Kronu"
   }
 }

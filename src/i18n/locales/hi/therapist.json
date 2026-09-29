@@ -2497,5 +2497,16 @@
       "title": "Theralink में आपका स्वागत है। थेरेपिस्ट"
     },
     "openConsole": "मेरा कंसोल खोलें"
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} ब्रिटिश पाउंड",
+    "USD": "USD, {{symbol}} यूएस डॉलर",
+    "EUR": "EUR, {{symbol}} यूरो",
+    "CAD": "CAD, {{symbol}} कैनेडियन डॉलर",
+    "AUD": "AUD, {{symbol}} ऑस्ट्रेलियन डॉलर",
+    "CHF": "CHF, {{symbol}} स्विस फ्रैंक",
+    "SEK": "SEK, {{symbol}} स्वीडिश क्रोना",
+    "NOK": "NOK, {{symbol}} नॉर्वेजियन क्रोन",
+    "DKK": "DKK, {{symbol}} डेनिश क्रोन"
   }
 }

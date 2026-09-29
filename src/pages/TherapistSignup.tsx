@@ -26,7 +26,7 @@ import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/lib/auth';
-import { CURRENCY_OPTIONS } from '@/lib/currencyUtils';
+import { currencyOptions } from '@/lib/currencyUtils';
 import { LICENSE_OPTIONS } from '@/config/therapistLicenseTypes';
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -1132,7 +1132,7 @@ export default function TherapistSignup() {
                           <Select value={selectedCurrency} onValueChange={setSelectedCurrency}>
                             <SelectTrigger className="w-36 shrink-0"><SelectValue placeholder={tr('signup.step3.sub5.currencyPlaceholder')} /></SelectTrigger>
                             <SelectContent>
-                              {CURRENCY_OPTIONS.map(o => <SelectItem key={o.code} value={o.code}>{o.label}</SelectItem>)}
+                              {currencyOptions(tr).map(o => <SelectItem key={o.code} value={o.code}>{o.label}</SelectItem>)}
                             </SelectContent>
                           </Select>
                           <Input type="number" min="0" placeholder={tr('signup.step3.sub5.ratePlaceholder')} {...aboutForm.register('hourlyRate')} />

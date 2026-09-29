@@ -2764,5 +2764,103 @@
         "Keadaanmu saat ini tidak menentukan sejauh mana kamu bisa pergi; itu hanya menentukan dari mana kamu memulai."
       ]
     }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "apa yang sedang kamu tanggung",
+    "back": "Kembali",
+    "loading": "Memuat…",
+    "continue": "Lanjutkan",
+    "toasts": {
+      "buildFailedTitle": "Jalurmu tidak dapat dibuat",
+      "buildFailedDescription": "Kami akan menampilkan yang umum.",
+      "gladShiftedTitle": "Senang sesuatu telah berubah.",
+      "gladShiftedDescription": "Jalurmu ada di sini kapan pun kamu membutuhkannya.",
+      "savedTitle": "Disimpan ke dashboard-mu",
+      "savedDescription": "Jalurmu akan ada di sana saat kamu kembali."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "Terima kasih sudah menyebutkan ini.",
+      "insight": "Menyebutkan apa yang kamu tanggung adalah hal pertama yang meringankannya.",
+      "resetTitle": "Grounding 5-4-3-2-1",
+      "resetWhy": "Reset singkat yang dimulai dari tubuh.",
+      "journalPrompt": "Apa yang terasa paling keras sekarang, dan apa yang ingin ia sampaikan kepadamu?",
+      "gentleNextStep": "Kembali besok dengan satu kalimat tentang bagaimana ini berubah."
+    },
+    "emptyState": {
+      "message": "Belum ada yang dipilih. Beri tahu Theralink dulu apa yang sedang kamu tanggung.",
+      "openFocusAreas": "Buka Area Fokus"
+    },
+    "theraSeedMessage": "Aku baru saja menyebut \"{{label}}\" sebagai yang paling keras. Aku ingin membicarakannya.",
+    "acknowledge": {
+      "messages": [
+        "Terima kasih sudah menyebutkan ini.",
+        "Butuh sesuatu untuk menyebutkan itu.",
+        "Menyebutkannya adalah langkah pertama."
+      ],
+      "oneMoment": "Sebentar…"
+    },
+    "stepLoudest": {
+      "heading": "Mana yang terasa paling keras sekarang?",
+      "subheading": "Pilih yang paling terasa hidup di tubuhmu hari ini.",
+      "skip": "Lewati langkah ini"
+    },
+    "stepIntensityNeed": {
+      "heading": "Seberapa berat rasanya?",
+      "subheading": "Tidak ada jawaban yang salah. Ini membentuk apa yang akan datang selanjutnya.",
+      "justNoticing": "Baru menyadari",
+      "cantCarryIt": "Tidak sanggup menanggungnya",
+      "whatWouldHelp": "Apa yang paling membantu sekarang?",
+      "buildMyPath": "Buat jalurku",
+      "needs": {
+        "calmBody": {
+          "label": "Tenangkan tubuhku",
+          "sub": "Turunkan intensitasnya dulu."
+        },
+        "makeSense": {
+          "label": "Memahaminya",
+          "sub": "Bantu aku memahami apa yang terjadi."
+        },
+        "beHeard": {
+          "label": "Hanya ingin didengar",
+          "sub": "Aku perlu mengeluarkannya dari kepalaku."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "Sedang membuat sesuatu khusus untuk apa yang kamu sebutkan…",
+      "resetEyebrow": "Reset 2 menit",
+      "journalEyebrow": "Petunjuk jurnal",
+      "circleEyebrow": "Ruang untuk ini",
+      "circleTitle": "Ada lingkaran sebaya yang berkumpul tentang ini",
+      "circleBody": "Orang sungguhan, mengalami hal serupa. Kamu tidak harus berbicara.",
+      "findACircle": "Temukan lingkaran",
+      "theraEyebrow": "Membicarakannya",
+      "theraTitle": "Bicarakan dengan Thera",
+      "theraBody": "Bawa ini ke dalam percakapan. Sudah diisi dengan apa yang kamu sebutkan.",
+      "openThera": "Buka Thera",
+      "start": "Mulai",
+      "write": "Tulis",
+      "unsafeNotice": "Jika ini tidak aman sekarang, ketuk di sini untuk dukungan krisis.",
+      "heading": "Jalurmu untuk beberapa menit ke depan",
+      "youChose": "Kamu memilih \"{{label}}\". Kita akan berjalan selangkah demi selangkah — berhenti sejenak kapan pun kamu perlu.",
+      "insight": "Wawasan",
+      "attemptCount": "Percobaan {{count}}/3",
+      "triedSoFar": "Sejauh ini kamu telah mencoba {{count}} hal.",
+      "saveForLater": "Simpan jalurku untuk nanti"
+    },
+    "escalation": {
+      "heavy": "Kami sudah mencoba beberapa hal dan masih terasa berat. Ini pantas mendapat lebih dari yang bisa aku tangani.",
+      "reachOut": "Tolong hubungi seseorang yang bisa menemanimu dengan cara yang tidak bisa aku lakukan.",
+      "talkToTherapist": "Bicara dengan terapismu",
+      "findSupport": "Temukan dukungan",
+      "getCrisisHelp": "Dapatkan bantuan krisis sekarang"
+    },
+    "feelCheck": {
+      "heading": "Bagaimana perasaanmu sekarang?",
+      "subheading": "Tidak ada jawaban yang benar. Kita akan lanjutkan jika kamu perlu.",
+      "better": "Lebih baik",
+      "same": "Sama saja",
+      "worse": "Lebih buruk"
+    }
   }
 }

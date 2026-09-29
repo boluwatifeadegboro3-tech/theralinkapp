@@ -2497,5 +2497,16 @@
     "heading": "Uw console staat klaar.",
     "body": "Neem een moment wanneer u er klaar voor bent. Alles is voor u ingesteld.",
     "openConsole": "Mijn console openen"
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} Brits pond",
+    "USD": "USD, {{symbol}} Amerikaanse dollar",
+    "EUR": "EUR, {{symbol}} Euro",
+    "CAD": "CAD, {{symbol}} Canadese dollar",
+    "AUD": "AUD, {{symbol}} Australische dollar",
+    "CHF": "CHF, {{symbol}} Zwitserse frank",
+    "SEK": "SEK, {{symbol}} Zweedse kroon",
+    "NOK": "NOK, {{symbol}} Noorse kroon",
+    "DKK": "DKK, {{symbol}} Deense kroon"
   }
 }

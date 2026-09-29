@@ -2497,5 +2497,16 @@
       "malformedArray": "Um dos campos de lista (especialidades, abordagens, idiomas, convênios, especialização cultural) continha texto inesperado. Reabra essa etapa e selecione os itens novamente.",
       "submissionFailedTitle": "Falha no envio"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} Libra esterlina",
+    "USD": "USD, {{symbol}} Dólar americano",
+    "EUR": "EUR, {{symbol}} Euro",
+    "CAD": "CAD, {{symbol}} Dólar canadense",
+    "AUD": "AUD, {{symbol}} Dólar australiano",
+    "CHF": "CHF, {{symbol}} Franco suíço",
+    "SEK": "SEK, {{symbol}} Coroa sueca",
+    "NOK": "NOK, {{symbol}} Coroa norueguesa",
+    "DKK": "DKK, {{symbol}} Coroa dinamarquesa"
   }
 }

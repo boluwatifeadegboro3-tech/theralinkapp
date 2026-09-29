@@ -2497,5 +2497,16 @@
       "malformedArray": "Uno dei campi elenco (specialità, modalità, lingue, assicurazione, competenza culturale) conteneva testo inatteso. Riapri quel passaggio e riseleziona gli elementi.",
       "submissionFailedTitle": "Invio non riuscito"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} Sterlina britannica",
+    "USD": "USD, {{symbol}} Dollaro statunitense",
+    "EUR": "EUR, {{symbol}} Euro",
+    "CAD": "CAD, {{symbol}} Dollaro canadese",
+    "AUD": "AUD, {{symbol}} Dollaro australiano",
+    "CHF": "CHF, {{symbol}} Franco svizzero",
+    "SEK": "SEK, {{symbol}} Corona svedese",
+    "NOK": "NOK, {{symbol}} Corona norvegese",
+    "DKK": "DKK, {{symbol}} Corona danese"
   }
 }

@@ -2766,5 +2766,104 @@
         "Vos circonstances actuelles ne déterminent pas où vous pouvez aller ; elles déterminent seulement d'où vous partez."
       ]
     }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "ce que vous portez",
+    "back": "Retour",
+    "loading": "Chargement…",
+    "continue": "Continuer",
+    "toasts": {
+      "buildFailedTitle": "Impossible de créer votre chemin",
+      "buildFailedDescription": "Nous vous en montrerons un général.",
+      "gladShiftedTitle": "Contente que quelque chose ait changé.",
+      "gladShiftedDescription": "Votre chemin est là dès que vous en avez besoin.",
+      "savedTitle": "Enregistré dans votre tableau de bord",
+      "savedDescription": "Votre chemin sera là à votre retour."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "Merci de l'avoir nommé.",
+      "insight": "Nommer ce que vous portez est la première chose qui l'allège.",
+      "resetTitle": "Ancrage 5-4-3-2-1",
+      "resetWhy": "Une courte pause centrée sur le corps.",
+      "journalPrompt": "Qu'est-ce qui est le plus présent en ce moment, et que veut-il vous dire ?",
+      "gentleNextStep": "Revenez demain avec une phrase sur la façon dont cela a évolué."
+    },
+    "emptyState": {
+      "message": "Rien n'a encore été sélectionné. Dites d'abord à Theralink ce que vous portez.",
+      "openFocusAreas": "Ouvrir les domaines de focus"
+    },
+    "theraSeedMessage": "Je viens de nommer « {{label}} » comme ce qui est le plus présent. J'aimerais en parler.",
+    "acknowledge": {
+      "messages": [
+        "Merci de l'avoir nommé.",
+        "Cela a demandé quelque chose pour le nommer.",
+        "Le nommer est le premier pas."
+      ],
+      "oneMoment": "Un instant…"
+    },
+    "stepLoudest": {
+      "heading": "Lequel est le plus présent en ce moment ?",
+      "subheading": "Choisissez celui qui est le plus vif dans votre corps aujourd'hui.",
+      "skip": "Passer cette étape"
+    },
+    "stepIntensityNeed": {
+      "heading": "À quel point est-ce lourd ?",
+      "subheading": "Il n'y a pas de mauvaise réponse. Cela façonne la suite.",
+      "justNoticing": "Je le remarque à peine",
+      "cantCarryIt": "Je ne peux plus le porter",
+      "whatWouldHelp": "Qu'est-ce qui aiderait le plus en ce moment ?",
+      "buildMyPath": "Créer mon chemin",
+      "needs": {
+        "calmBody": {
+          "label": "Calmer mon corps",
+          "sub": "Baisser le volume d'abord."
+        },
+        "makeSense": {
+          "label": "Comprendre",
+          "sub": "Aidez-moi à comprendre ce qui se passe."
+        },
+        "beHeard": {
+          "label": "Juste être entendu·e",
+          "sub": "J'ai besoin de le sortir de ma tête."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "Création de quelque chose rien que pour ce que vous avez nommé…",
+      "resetEyebrow": "Pause de 2 minutes",
+      "journalEyebrow": "Invitation au journal",
+      "circleEyebrow": "Un espace pour cela",
+      "circleTitle": "Un cercle de pairs se réunit autour de cela",
+      "circleBody": "De vraies personnes, vivant des choses similaires. Vous n'avez pas à parler.",
+      "findACircle": "Trouver un cercle",
+      "theraEyebrow": "En parler",
+      "theraTitle": "En parler avec Thera",
+      "theraBody": "Apportez cela dans une conversation. Pré-rempli avec ce que vous avez nommé.",
+      "openThera": "Ouvrir Thera",
+      "start": "Commencer",
+      "write": "Écrire",
+      "unsafeNotice": "Si c'est dangereux en ce moment, appuyez ici pour un soutien en cas de crise.",
+      "heading": "Votre chemin pour les prochaines minutes",
+      "youChose": "Vous avez choisi « {{label}} ». Nous irons étape par étape — faites une pause quand vous en avez besoin.",
+      "insight": "Éclairage",
+      "attemptCount": "Tentative {{count}}/3",
+      "triedSoFar": "Vous avez essayé {{count}} chose jusqu'à présent.",
+      "triedSoFar_plural": "Vous avez essayé {{count}} choses jusqu'à présent.",
+      "saveForLater": "Enregistrer mon chemin pour plus tard"
+    },
+    "escalation": {
+      "heavy": "Nous avons essayé plusieurs choses et c'est encore lourd. Cela mérite plus que ce que je peux porter.",
+      "reachOut": "Veuillez contacter quelqu'un qui peut être présent avec vous d'une manière que je ne peux pas.",
+      "talkToTherapist": "Parlez à votre thérapeute",
+      "findSupport": "Trouver du soutien",
+      "getCrisisHelp": "Obtenir de l'aide d'urgence maintenant"
+    },
+    "feelCheck": {
+      "heading": "Comment vous sentez-vous maintenant ?",
+      "subheading": "Il n'y a pas de bonne réponse. Nous continuerons si vous en avez besoin.",
+      "better": "Mieux",
+      "same": "Pareil",
+      "worse": "Pire"
+    }
   }
 }

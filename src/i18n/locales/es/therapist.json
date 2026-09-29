@@ -2497,5 +2497,16 @@
       "malformedArray": "Uno de los campos de lista (especialidades, modalidades, idiomas, seguros, experiencia cultural) contenía texto inesperado. Por favor vuelve a abrir ese paso y vuelve a seleccionar los elementos.",
       "submissionFailedTitle": "Falló el envío"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} Libra esterlina",
+    "USD": "USD, {{symbol}} Dólar estadounidense",
+    "EUR": "EUR, {{symbol}} Euro",
+    "CAD": "CAD, {{symbol}} Dólar canadiense",
+    "AUD": "AUD, {{symbol}} Dólar australiano",
+    "CHF": "CHF, {{symbol}} Franco suizo",
+    "SEK": "SEK, {{symbol}} Corona sueca",
+    "NOK": "NOK, {{symbol}} Corona noruega",
+    "DKK": "DKK, {{symbol}} Corona danesa"
   }
 }

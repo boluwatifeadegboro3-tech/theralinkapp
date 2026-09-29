@@ -2497,5 +2497,16 @@
       "malformedArray": "リスト項目（専門分野、モダリティ、対応言語、保険、文化的専門性）のいずれかに予期しないテキストが含まれていました。そのステップを再度開き、項目を選び直してください。",
       "submissionFailedTitle": "送信に失敗しました"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} 英ポンド",
+    "USD": "USD, {{symbol}} 米ドル",
+    "EUR": "EUR, {{symbol}} ユーロ",
+    "CAD": "CAD, {{symbol}} カナダドル",
+    "AUD": "AUD, {{symbol}} 豪ドル",
+    "CHF": "CHF, {{symbol}} スイスフラン",
+    "SEK": "SEK, {{symbol}} スウェーデンクローナ",
+    "NOK": "NOK, {{symbol}} ノルウェークローネ",
+    "DKK": "DKK, {{symbol}} デンマーククローネ"
   }
 }

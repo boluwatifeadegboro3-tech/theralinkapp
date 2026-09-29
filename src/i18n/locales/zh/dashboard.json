@@ -2767,5 +2767,103 @@
         "你目前的处境并不决定你能走多远，它只决定你从哪里出发。"
       ]
     }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "你正背负的事",
+    "back": "返回",
+    "loading": "加载中…",
+    "continue": "继续",
+    "toasts": {
+      "buildFailedTitle": "无法生成你的路径",
+      "buildFailedDescription": "我们将展示一个通用方案。",
+      "gladShiftedTitle": "很高兴有些事情改变了。",
+      "gladShiftedDescription": "你的路径随时都在这里等你需要。",
+      "savedTitle": "已保存到你的仪表盘",
+      "savedDescription": "等你回来时，路径会在那里。"
+    },
+    "fallbackPlan": {
+      "acknowledgement": "谢谢你把它说出来。",
+      "insight": "说出你正背负的东西，是让它变轻的第一步。",
+      "resetTitle": "5-4-3-2-1 接地练习",
+      "resetWhy": "一个简短的、从身体开始的重置。",
+      "journalPrompt": "此刻什么感觉最强烈？它想让你知道什么？",
+      "gentleNextStep": "明天回来，用一句话说说这件事有了什么变化。"
+    },
+    "emptyState": {
+      "message": "还没有选择任何内容。先告诉 Theralink 你正在承受什么。",
+      "openFocusAreas": "打开关注领域"
+    },
+    "theraSeedMessage": "我刚把「{{label}}」标记为最强烈的感受。我想聊聊这件事。",
+    "acknowledge": {
+      "messages": [
+        "谢谢你把它说出来。",
+        "说出这件事并不容易。",
+        "说出来是第一步。"
+      ],
+      "oneMoment": "请稍等…"
+    },
+    "stepLoudest": {
+      "heading": "此刻哪一个感觉最强烈？",
+      "subheading": "选出今天在你身体里感觉最鲜活的那一个。",
+      "skip": "跳过此步骤"
+    },
+    "stepIntensityNeed": {
+      "heading": "这感觉有多沉重？",
+      "subheading": "没有错误答案，这将决定接下来的内容。",
+      "justNoticing": "刚刚注意到",
+      "cantCarryIt": "我承受不住了",
+      "whatWouldHelp": "现在什么最能帮到你？",
+      "buildMyPath": "生成我的路径",
+      "needs": {
+        "calmBody": {
+          "label": "让身体平静下来",
+          "sub": "先把音量降下来。"
+        },
+        "makeSense": {
+          "label": "理清头绪",
+          "sub": "帮我理解正在发生什么。"
+        },
+        "beHeard": {
+          "label": "只想被倾听",
+          "sub": "我需要把它从脑子里说出来。"
+        }
+      }
+    },
+    "stepPath": {
+      "building": "正在为你说的内容生成专属方案…",
+      "resetEyebrow": "2分钟重置",
+      "journalEyebrow": "日记提示",
+      "circleEyebrow": "一个适合这件事的空间",
+      "circleTitle": "有一个同伴圈子正围绕这个话题聚会",
+      "circleBody": "真实的人，正经历相似的事。你不必开口说话。",
+      "findACircle": "寻找一个圈子",
+      "theraEyebrow": "聊一聊",
+      "theraTitle": "和Thera聊一聊",
+      "theraBody": "把这件事带入对话中，已为你预填了所说的内容。",
+      "openThera": "打开Thera",
+      "start": "开始",
+      "write": "写下",
+      "unsafeNotice": "如果此刻不安全，点击这里获取危机支持。",
+      "heading": "接下来几分钟的路径",
+      "youChose": "你选择了「{{label}}」。我们会一步一步来——需要时随时暂停。",
+      "insight": "洞察",
+      "attemptCount": "第 {{count}}/3 次尝试",
+      "triedSoFar": "到目前为止你已经尝试了 {{count}} 件事。",
+      "saveForLater": "保存路径，稍后再看"
+    },
+    "escalation": {
+      "heavy": "我们已经尝试了几件事，但仍然很沉重。这值得比我能承担的更多支持。",
+      "reachOut": "请联系一个能以我做不到的方式陪伴你的人。",
+      "talkToTherapist": "与你的治疗师交谈",
+      "findSupport": "寻找支持",
+      "getCrisisHelp": "立即获取危机帮助"
+    },
+    "feelCheck": {
+      "heading": "你现在感觉怎么样？",
+      "subheading": "没有正确答案，如果需要我们会继续。",
+      "better": "好一些",
+      "same": "差不多",
+      "worse": "更糟了"
+    }
   }
 }

@@ -2764,5 +2764,103 @@
         "Hoàn cảnh hiện tại của bạn không quyết định bạn có thể đi được bao xa; nó chỉ quyết định bạn bắt đầu từ đâu."
       ]
     }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "điều bạn đang mang theo",
+    "back": "Quay lại",
+    "loading": "Đang tải…",
+    "continue": "Tiếp tục",
+    "toasts": {
+      "buildFailedTitle": "Không thể tạo lộ trình của bạn",
+      "buildFailedDescription": "Chúng tôi sẽ hiển thị một lộ trình chung.",
+      "gladShiftedTitle": "Rất vui vì có điều gì đó đã thay đổi.",
+      "gladShiftedDescription": "Lộ trình của bạn luôn ở đây khi bạn cần.",
+      "savedTitle": "Đã lưu vào trang tổng quan của bạn",
+      "savedDescription": "Lộ trình của bạn sẽ ở đó khi bạn quay lại."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "Cảm ơn bạn đã gọi tên điều này.",
+      "insight": "Gọi tên điều bạn đang mang theo là điều đầu tiên giúp nó nhẹ đi.",
+      "resetTitle": "Tiếp đất 5-4-3-2-1",
+      "resetWhy": "Một khoảng nghỉ ngắn bắt đầu từ cơ thể.",
+      "journalPrompt": "Điều gì đang cảm thấy mạnh nhất lúc này, và nó muốn bạn biết điều gì?",
+      "gentleNextStep": "Hãy quay lại vào ngày mai với một câu về việc điều này đã thay đổi thế nào."
+    },
+    "emptyState": {
+      "message": "Chưa có gì được chọn. Hãy cho Theralink biết bạn đang mang theo điều gì trước.",
+      "openFocusAreas": "Mở Khu Vực Tập Trung"
+    },
+    "theraSeedMessage": "Tôi vừa gọi tên \"{{label}}\" là điều mạnh nhất. Tôi muốn nói về điều đó.",
+    "acknowledge": {
+      "messages": [
+        "Cảm ơn bạn đã gọi tên điều này.",
+        "Việc gọi tên điều đó cần một chút can đảm.",
+        "Gọi tên nó là bước đầu tiên."
+      ],
+      "oneMoment": "Chờ một chút…"
+    },
+    "stepLoudest": {
+      "heading": "Điều nào cảm thấy mạnh nhất ngay lúc này?",
+      "subheading": "Chọn điều sống động nhất trong cơ thể bạn hôm nay.",
+      "skip": "Bỏ qua bước này"
+    },
+    "stepIntensityNeed": {
+      "heading": "Nó nặng nề đến mức nào?",
+      "subheading": "Không có câu trả lời sai. Điều này định hình những gì tiếp theo.",
+      "justNoticing": "Vừa nhận ra",
+      "cantCarryIt": "Không thể mang nổi nữa",
+      "whatWouldHelp": "Điều gì sẽ giúp ích nhất lúc này?",
+      "buildMyPath": "Tạo lộ trình của tôi",
+      "needs": {
+        "calmBody": {
+          "label": "Làm dịu cơ thể tôi",
+          "sub": "Giảm cường độ trước."
+        },
+        "makeSense": {
+          "label": "Hiểu rõ điều đó",
+          "sub": "Giúp tôi hiểu chuyện gì đang xảy ra."
+        },
+        "beHeard": {
+          "label": "Chỉ cần được lắng nghe",
+          "sub": "Tôi cần nói nó ra khỏi đầu."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "Đang tạo điều gì đó riêng cho những gì bạn đã nêu…",
+      "resetEyebrow": "Nghỉ ngơi 2 phút",
+      "journalEyebrow": "Gợi ý viết nhật ký",
+      "circleEyebrow": "Một không gian cho điều này",
+      "circleTitle": "Có một vòng tròn đồng đẳng đang gặp nhau về điều này",
+      "circleBody": "Những người thật, đang trải qua những điều tương tự. Bạn không cần phải nói.",
+      "findACircle": "Tìm một vòng tròn",
+      "theraEyebrow": "Nói về điều đó",
+      "theraTitle": "Nói về điều đó với Thera",
+      "theraBody": "Đưa điều này vào một cuộc trò chuyện. Đã được điền sẵn với những gì bạn đã nêu.",
+      "openThera": "Mở Thera",
+      "start": "Bắt đầu",
+      "write": "Viết",
+      "unsafeNotice": "Nếu điều này không an toàn ngay bây giờ, hãy nhấn vào đây để được hỗ trợ khủng hoảng.",
+      "heading": "Lộ trình của bạn cho vài phút tới",
+      "youChose": "Bạn đã chọn \"{{label}}\". Chúng ta sẽ đi từng bước một — tạm dừng bất cứ khi nào bạn cần.",
+      "insight": "Nhận thức",
+      "attemptCount": "Lần thử {{count}}/3",
+      "triedSoFar": "Cho đến nay bạn đã thử {{count}} điều.",
+      "saveForLater": "Lưu lộ trình của tôi để dùng sau"
+    },
+    "escalation": {
+      "heavy": "Chúng ta đã thử vài điều và nó vẫn còn nặng nề. Điều đó xứng đáng nhận được nhiều hơn những gì tôi có thể gánh vác.",
+      "reachOut": "Vui lòng liên hệ với ai đó có thể ở bên bạn theo cách mà tôi không thể.",
+      "talkToTherapist": "Nói chuyện với nhà trị liệu của bạn",
+      "findSupport": "Tìm kiếm sự hỗ trợ",
+      "getCrisisHelp": "Nhận trợ giúp khủng hoảng ngay bây giờ"
+    },
+    "feelCheck": {
+      "heading": "Bây giờ bạn cảm thấy thế nào?",
+      "subheading": "Không có câu trả lời đúng. Chúng ta sẽ tiếp tục nếu bạn cần.",
+      "better": "Tốt hơn",
+      "same": "Vẫn vậy",
+      "worse": "Tệ hơn"
+    }
   }
 }

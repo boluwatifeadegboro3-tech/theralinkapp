@@ -2497,5 +2497,16 @@
       "malformedArray": "목록 항목(전문 분야, 치료 기법, 언어, 보험, 문화적 전문성) 중 하나에 예상치 못한 텍스트가 포함되어 있습니다. 해당 단계를 다시 열어 항목을 다시 선택해 주세요.",
       "submissionFailedTitle": "제출 실패"
     }
+  },
+  "currencyOptions": {
+    "GBP": "GBP, {{symbol}} 영국 파운드",
+    "USD": "USD, {{symbol}} 미국 달러",
+    "EUR": "EUR, {{symbol}} 유로",
+    "CAD": "CAD, {{symbol}} 캐나다 달러",
+    "AUD": "AUD, {{symbol}} 호주 달러",
+    "CHF": "CHF, {{symbol}} 스위스 프랑",
+    "SEK": "SEK, {{symbol}} 스웨덴 크로나",
+    "NOK": "NOK, {{symbol}} 노르웨이 크로네",
+    "DKK": "DKK, {{symbol}} 덴마크 크로네"
   }
 }

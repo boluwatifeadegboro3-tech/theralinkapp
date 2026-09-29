@@ -2767,5 +2767,104 @@
         "Deine jetzigen Umstände bestimmen nicht, wohin du gehen kannst; sie bestimmen nur, wo du startest."
       ]
     }
+  },
+  "supportPath": {
+    "whatYoureCarrying": "das, was du trägst",
+    "back": "Zurück",
+    "loading": "Lädt…",
+    "continue": "Weiter",
+    "toasts": {
+      "buildFailedTitle": "Dein Weg konnte nicht erstellt werden",
+      "buildFailedDescription": "Wir zeigen dir einen allgemeinen.",
+      "gladShiftedTitle": "Schön, dass sich etwas verändert hat.",
+      "gladShiftedDescription": "Dein Weg ist hier, wann immer du ihn brauchst.",
+      "savedTitle": "In deinem Dashboard gespeichert",
+      "savedDescription": "Dein Weg wird da sein, wenn du zurückkommst."
+    },
+    "fallbackPlan": {
+      "acknowledgement": "Danke, dass du das benannt hast.",
+      "insight": "Zu benennen, was du trägst, ist das Erste, was es leichter macht.",
+      "resetTitle": "5-4-3-2-1-Erdung",
+      "resetWhy": "Ein kurzer, körperbasierter Reset.",
+      "journalPrompt": "Was fühlt sich gerade am lautesten an, und was möchte es dich wissen lassen?",
+      "gentleNextStep": "Komm morgen mit einem Satz darüber zurück, wie sich das verändert hat."
+    },
+    "emptyState": {
+      "message": "Noch nichts ausgewählt. Sag Theralink zuerst, was du trägst.",
+      "openFocusAreas": "Fokusbereiche öffnen"
+    },
+    "theraSeedMessage": "Ich habe gerade \"{{label}}\" als das Lauteste benannt. Ich würde gerne darüber sprechen.",
+    "acknowledge": {
+      "messages": [
+        "Danke, dass du das benannt hast.",
+        "Das hat etwas gebraucht, um es zu benennen.",
+        "Es zu benennen ist der erste Schritt."
+      ],
+      "oneMoment": "Einen Moment…"
+    },
+    "stepLoudest": {
+      "heading": "Welches fühlt sich gerade am lautesten an?",
+      "subheading": "Wähle das, was heute am lebendigsten in deinem Körper ist.",
+      "skip": "Diesen Schritt überspringen"
+    },
+    "stepIntensityNeed": {
+      "heading": "Wie schwer fühlt es sich an?",
+      "subheading": "Es gibt keine falsche Antwort. Das bestimmt, was als Nächstes kommt.",
+      "justNoticing": "Nehme es gerade wahr",
+      "cantCarryIt": "Ich kann es nicht tragen",
+      "whatWouldHelp": "Was würde jetzt am meisten helfen?",
+      "buildMyPath": "Meinen Weg erstellen",
+      "needs": {
+        "calmBody": {
+          "label": "Meinen Körper beruhigen",
+          "sub": "Erst die Lautstärke runterdrehen."
+        },
+        "makeSense": {
+          "label": "Es verstehen",
+          "sub": "Hilf mir zu verstehen, was passiert."
+        },
+        "beHeard": {
+          "label": "Einfach gehört werden",
+          "sub": "Ich muss es aus meinem Kopf herausbekommen."
+        }
+      }
+    },
+    "stepPath": {
+      "building": "Etwas wird speziell für das erstellt, was du benannt hast…",
+      "resetEyebrow": "2-Minuten-Reset",
+      "journalEyebrow": "Journal-Impuls",
+      "circleEyebrow": "Ein Raum dafür",
+      "circleTitle": "Ein Peer-Kreis trifft sich dazu",
+      "circleBody": "Echte Menschen mit ähnlichen Themen. Du musst nicht sprechen.",
+      "findACircle": "Einen Kreis finden",
+      "theraEyebrow": "Darüber sprechen",
+      "theraTitle": "Mit Thera darüber sprechen",
+      "theraBody": "Bring das in ein Gespräch ein. Vorausgefüllt mit dem, was du benannt hast.",
+      "openThera": "Thera öffnen",
+      "start": "Starten",
+      "write": "Schreiben",
+      "unsafeNotice": "Wenn es gerade unsicher ist, tippe hier für Krisenhilfe.",
+      "heading": "Dein Weg für die nächsten paar Minuten",
+      "youChose": "Du hast \"{{label}}\" gewählt. Wir gehen Schritt für Schritt vor — mach eine Pause, wann immer du willst.",
+      "insight": "Einsicht",
+      "attemptCount": "Versuch {{count}}/3",
+      "triedSoFar": "Du hast bisher {{count}} Sache ausprobiert.",
+      "triedSoFar_plural": "Du hast bisher {{count}} Sachen ausprobiert.",
+      "saveForLater": "Meinen Weg für später speichern"
+    },
+    "escalation": {
+      "heavy": "Wir haben einiges versucht, und es ist immer noch schwer. Das verdient mehr, als ich halten kann.",
+      "reachOut": "Bitte wende dich an jemanden, der auf eine Weise bei dir sein kann, wie ich es nicht kann.",
+      "talkToTherapist": "Sprich mit deinem Therapeuten",
+      "findSupport": "Unterstützung finden",
+      "getCrisisHelp": "Jetzt Krisenhilfe holen"
+    },
+    "feelCheck": {
+      "heading": "Wie fühlst du dich jetzt?",
+      "subheading": "Es gibt keine richtige Antwort. Wir machen weiter, wenn du möchtest.",
+      "better": "Besser",
+      "same": "Gleich",
+      "worse": "Schlechter"
+    }
   }
 }
