@@ -19,7 +19,21 @@
     "error": "Entschuldigung, etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
     "limit": "Sie haben Ihr tägliches Nachrichtenlimit erreicht.",
     "limitReached": "Tageslimit erreicht",
-    "upgradePrompt": "Upgraden Sie auf Premium für unbegrenzte Unterhaltungen mit mir."
+    "upgradePrompt": "Upgraden Sie auf Premium für unbegrenzte Unterhaltungen mit mir.",
+    "loadError": "Fehler beim Laden der Unterhaltung",
+    "tryAgain": "Bitte versuche es erneut",
+    "signInRequired": "Melde dich an, um mit Thera zu chatten",
+    "signInRequiredDesc": "Deine Unterhaltungen sind privat und an dein Konto gebunden.",
+    "rateLimited": "Zu viele Anfragen. Bitte warte einen Moment und versuche es erneut.",
+    "paymentRequired": "Dienst vorübergehend nicht verfügbar. Bitte versuche es später erneut.",
+    "serviceUnavailable": "Thera ist vorübergehend nicht verfügbar. Bitte versuche es gleich noch einmal.",
+    "connectionFailed": "Verbindung fehlgeschlagen",
+    "emptyResponse": "Thera braucht einen Moment. Bitte versuche, das erneut zu senden.",
+    "timeoutTitle": "Thera braucht einen Moment",
+    "timeoutDesc": "Noch keine Antwort. Bitte versuche es erneut.",
+    "retryHint": "Diese Nachricht wurde nicht gesendet. Bitte versuche es erneut.",
+    "connectionIssue": "Verbindungsproblem",
+    "deleteError": "Fehler beim Löschen der Unterhaltung"
   },
   "suggestions": {
     "title": "Vorgeschlagene Themen",
@@ -84,5 +98,104 @@
   },
   "supportLink": {
     "defaultLabel": "das Theralink-Team kontaktieren"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "Ich habe gesehen, dass du aktualisiert hast, was du gerade trägst. Erzähl mir mehr darüber, was los war.",
+      "chips": [
+        "Wo fange ich an?",
+        "Etwas hat sich verändert",
+        "Bleib bei mir"
+      ]
+    },
+    "todaysFocus": {
+      "content": "Du hast den heutigen Fokus geöffnet. Was beschäftigt dich darin gerade am meisten?",
+      "chips": [
+        "Lass uns darüber reden",
+        "Ich fühle mich festgefahren",
+        "Hilf mir zu starten"
+      ]
+    },
+    "rightNow": {
+      "content": "Du kommst gerade von Jetzt. Was passiert gerade in deinem Körper oder Kopf?",
+      "chips": [
+        "Ich muss mich beruhigen",
+        "Ich fühle mich überfordert",
+        "Lass uns langsamer machen"
+      ]
+    },
+    "laterToday": {
+      "content": "Du hast Später Heute geöffnet. Wie soll sich der Rest des Tages anfühlen?",
+      "chips": [
+        "Ich brauche einen Plan",
+        "Ich bin nervös wegen später",
+        "Hilf mir, es ruhig anzugehen"
+      ]
+    },
+    "tonight": {
+      "content": "Du hast den heutigen Abendschritt geöffnet. Was hat sich heute am schwersten angefühlt?",
+      "chips": [
+        "Hilf mir runterzukommen",
+        "Ich kann nicht schlafen",
+        "Reflektiere mit mir"
+      ]
+    },
+    "reflection": {
+      "content": "Du gehst jetzt in die Reflexion. Was würde mehr helfen — etwas durchgehen oder einfach nur gehört werden?",
+      "chips": [
+        "Hör mir einfach zu",
+        "Hilf mir, es zu durchdenken",
+        "Benenne, was ich fühle"
+      ]
+    },
+    "journalPrompt": {
+      "content": "Du kommst von einem Tagebuch-Impuls. Willst du darüber sprechen, bevor du schreibst?",
+      "chips": [
+        "Lass uns darüber reden",
+        "Hilf mir, Worte zu finden",
+        "Überspringen und schreiben"
+      ]
+    },
+    "notification": {
+      "content": "Du bist über eine Benachrichtigung hierhergekommen. Was hat dich dazu gebracht, draufzutippen?",
+      "chips": [
+        "Ein Gefühl",
+        "Etwas ist passiert",
+        "Nur mal nachsehen"
+      ]
+    },
+    "moodInsight": {
+      "content": "Du hast das über eine Stimmungs-Einsicht geöffnet. Hat sich seit deinem letzten Check-in etwas verändert?",
+      "chips": [
+        "Ja, einiges",
+        "Ein bisschen",
+        "Nicht wirklich"
+      ]
+    },
+    "moment": {
+      "content": "Du kommst gerade von: „{{label}}“. Möchtest du dabei bleiben, oder tiefer schauen, was dahintersteckt?",
+      "chips": [
+        "Dabei bleiben",
+        "Was steckt dahinter?",
+        "Hilf mir, mich zu erden"
+      ]
+    },
+    "focusComplete": {
+      "content": "Du hast den heutigen Plan durchgearbeitet. Wie fühlst du dich wirklich, jetzt wo es geschafft ist?",
+      "chips": [
+        "Leichter",
+        "Noch schwer",
+        "Irgendwo dazwischen"
+      ]
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "Ich bin hier für dich. Ich habe schon, was du über {{topic}} geteilt hast, du musst also nichts doppelt erklären. Sag so viel oder so wenig du möchtest — ich höre zu.",
+    "noTopic": "Ich bin hier für dich. Ich habe schon, was du geteilt hast, du musst also nichts doppelt erklären. Sag so viel oder so wenig du möchtest — ich höre zu.",
+    "chips": [
+      "Da steckt noch mehr dahinter",
+      "Ich muss einfach nur Dampf ablassen",
+      "Bleib kurz bei mir"
+    ]
   }
 }

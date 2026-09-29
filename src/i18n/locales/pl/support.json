@@ -19,7 +19,21 @@
     "error": "Przepraszamy, coś poszło nie tak. Spróbuj ponownie.",
     "limit": "Osiągnąłeś/aś swój dzienny limit wiadomości.",
     "limitReached": "Osiągnięto dzienny limit",
-    "upgradePrompt": "Przejdź na Premium, aby rozmawiać ze mną bez ograniczeń."
+    "upgradePrompt": "Przejdź na Premium, aby rozmawiać ze mną bez ograniczeń.",
+    "loadError": "Błąd podczas ładowania rozmowy",
+    "tryAgain": "Spróbuj ponownie",
+    "signInRequired": "Zaloguj się, aby porozmawiać z Thera",
+    "signInRequiredDesc": "Twoje rozmowy są prywatne i powiązane z Twoim kontem.",
+    "rateLimited": "Zbyt wiele żądań. Poczekaj chwilę i spróbuj ponownie.",
+    "paymentRequired": "Usługa tymczasowo niedostępna. Spróbuj ponownie później.",
+    "serviceUnavailable": "Thera jest tymczasowo niedostępna. Spróbuj ponownie za chwilę.",
+    "connectionFailed": "Nie udało się połączyć",
+    "emptyResponse": "Thera potrzebuje chwili. Spróbuj wysłać to ponownie.",
+    "timeoutTitle": "Thera potrzebuje chwili",
+    "timeoutDesc": "Jeszcze brak odpowiedzi. Spróbuj ponownie.",
+    "retryHint": "Ta wiadomość nie została wysłana. Spróbuj ponownie.",
+    "connectionIssue": "Problem z połączeniem",
+    "deleteError": "Błąd podczas usuwania rozmowy"
   },
   "suggestions": {
     "title": "Sugerowane tematy",
@@ -84,5 +98,104 @@
   },
   "supportLink": {
     "defaultLabel": "skontaktuj się z zespołem Theralink"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "Zauważyłam, że zaktualizowałeś to, co niesiesz. Opowiedz mi więcej o tym, co się działo.",
+      "chips": [
+        "Od czego zacząć?",
+        "Coś się zmieniło",
+        "Zostań ze mną"
+      ]
+    },
+    "todaysFocus": {
+      "content": "Otworzyłeś dzisiejszy focus. Co jest w nim dla ciebie teraz najbardziej żywe?",
+      "chips": [
+        "Porozmawiajmy o tym",
+        "Czuję się zablokowany",
+        "Pomóż mi zacząć"
+      ]
+    },
+    "rightNow": {
+      "content": "Przyszedłeś tu z Teraz. Co dzieje się w twoim ciele lub umyśle w tej chwili?",
+      "chips": [
+        "Muszę się uspokoić",
+        "Czuję się przytłoczony",
+        "Zwolnijmy trochę"
+      ]
+    },
+    "laterToday": {
+      "content": "Otworzyłeś Później Dzisiaj. Jak chcesz, żeby czuła się reszta dnia?",
+      "chips": [
+        "Potrzebuję planu",
+        "Martwię się o to, co potem",
+        "Pomóż mi ustalić tempo"
+      ]
+    },
+    "tonight": {
+      "content": "Otworzyłeś dzisiejszy wieczorny krok. Co dziś wydawało się najcięższe?",
+      "chips": [
+        "Pomóż mi się wyciszyć",
+        "Nie mogę spać",
+        "Zastanówmy się razem"
+      ]
+    },
+    "reflection": {
+      "content": "Zmierzasz w stronę refleksji. Co pomogłoby bardziej, rozłożenie czegoś na części, czy po prostu bycie wysłuchanym?",
+      "chips": [
+        "Po prostu mnie wysłuchaj",
+        "Pomóż mi to rozłożyć",
+        "Nazwij to, co czuję"
+      ]
+    },
+    "journalPrompt": {
+      "content": "Przyszedłeś z podpowiedzi do dziennika. Chcesz porozmawiać o tym, co się pojawia, zanim zaczniesz pisać?",
+      "chips": [
+        "Porozmawiajmy o tym",
+        "Pomóż mi znaleźć słowa",
+        "Pomiń i pisz"
+      ]
+    },
+    "notification": {
+      "content": "Przyszedłeś tu z powiadomienia. Co sprawiło, że w nie kliknąłeś?",
+      "chips": [
+        "Jakieś uczucie",
+        "Coś się wydarzyło",
+        "Po prostu sprawdzam"
+      ]
+    },
+    "moodInsight": {
+      "content": "Otworzyłeś to z analizy nastroju. Czy coś się zmieniło od twojego ostatniego check-inu?",
+      "chips": [
+        "Tak, sporo",
+        "Trochę",
+        "Nie bardzo"
+      ]
+    },
+    "moment": {
+      "content": "Właśnie przyszedłeś z: „{{label}}”. Chcesz zostać z tym uczuciem, czy zajrzeć głębiej, co się pod nim kryje?",
+      "chips": [
+        "Zostań z tym",
+        "Co się pod tym kryje?",
+        "Pomóż mi się uziemić"
+      ]
+    },
+    "focusComplete": {
+      "content": "Przeszedłeś przez dzisiejszy plan. Jak się teraz naprawdę czujesz, gdy jest już skończony?",
+      "chips": [
+        "Lżej",
+        "Wciąż ciężko",
+        "Gdzieś pomiędzy"
+      ]
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "Jestem tu, przy tobie. Mam już to, co podzieliłeś się na temat {{topic}}, więc nie musisz niczego tłumaczyć od nowa. Powiedz tyle, ile chcesz — słucham.",
+    "noTopic": "Jestem tu, przy tobie. Mam już to, czym się podzieliłeś, więc nie musisz niczego tłumaczyć od nowa. Powiedz tyle, ile chcesz — słucham.",
+    "chips": [
+      "Kryje się za tym coś więcej",
+      "Muszę po prostu to z siebie wyrzucić",
+      "Zostań ze mną chwilę"
+    ]
   }
 }

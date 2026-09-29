@@ -36,7 +36,21 @@
     "error": "Sorry, something went wrong. Please try again.",
     "limit": "You've reached your daily message limit.",
     "limitReached": "Daily limit reached",
-    "upgradePrompt": "Upgrade to Premium for unlimited conversations with me."
+    "upgradePrompt": "Upgrade to Premium for unlimited conversations with me.",
+    "loadError": "Error loading conversation",
+    "tryAgain": "Please try again",
+    "signInRequired": "Sign in to chat with Thera",
+    "signInRequiredDesc": "Your conversations are private to your account.",
+    "rateLimited": "Too many requests. Please wait a moment and try again.",
+    "paymentRequired": "Service temporarily unavailable. Please try again later.",
+    "serviceUnavailable": "Thera is temporarily unavailable. Please try again in a moment.",
+    "connectionFailed": "Failed to connect",
+    "emptyResponse": "Thera is taking a moment. Please try sending that again.",
+    "timeoutTitle": "Thera is taking a moment",
+    "timeoutDesc": "No response yet. Please try again.",
+    "retryHint": "That message did not go through. Please try again.",
+    "connectionIssue": "Connection issue",
+    "deleteError": "Error deleting conversation"
   },
   "suggestions": {
     "title": "Suggested Topics",
@@ -84,5 +98,104 @@
   },
   "supportLink": {
     "defaultLabel": "contact the Theralink team"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "I noticed you updated what you're carrying. Tell me more about what's been happening.",
+      "chips": [
+        "Where do I start?",
+        "Something changed",
+        "Sit with me"
+      ]
+    },
+    "todaysFocus": {
+      "content": "You opened today's focus. What's most alive for you in it right now?",
+      "chips": [
+        "Talk it through",
+        "I feel stuck",
+        "Help me start"
+      ]
+    },
+    "rightNow": {
+      "content": "You came here from Right Now. What's happening in your body or mind at this moment?",
+      "chips": [
+        "I need to calm down",
+        "I feel overwhelmed",
+        "Let's slow down"
+      ]
+    },
+    "laterToday": {
+      "content": "You opened Later Today. How do you want the rest of the day to feel?",
+      "chips": [
+        "I need a plan",
+        "I'm anxious about later",
+        "Help me pace myself"
+      ]
+    },
+    "tonight": {
+      "content": "You opened tonight's step. What felt heaviest today?",
+      "chips": [
+        "Wind me down",
+        "I can't sleep",
+        "Reflect with me"
+      ]
+    },
+    "reflection": {
+      "content": "You're heading into reflection. What would help most, unpacking something or just being heard?",
+      "chips": [
+        "Just listen",
+        "Help me unpack",
+        "Name what I feel"
+      ]
+    },
+    "journalPrompt": {
+      "content": "You came from a journal prompt. Want to talk through what's coming up before you write?",
+      "chips": [
+        "Let's talk it out",
+        "Help me find words",
+        "Skip and write"
+      ]
+    },
+    "notification": {
+      "content": "You came here from a notification. What made you tap through?",
+      "chips": [
+        "A feeling",
+        "Something happened",
+        "Just checking in"
+      ]
+    },
+    "moodInsight": {
+      "content": "You opened this from a mood insight. Has anything changed since your last check-in?",
+      "chips": [
+        "Yes, a lot",
+        "A little",
+        "Not really"
+      ]
+    },
+    "moment": {
+      "content": "You just came from: “{{label}}”. Do you want to stay with it, or move through what’s underneath?",
+      "chips": [
+        "Stay with it",
+        "What's underneath?",
+        "Ground me"
+      ]
+    },
+    "focusComplete": {
+      "content": "You worked through today's plan. How are you actually feeling now that it's done?",
+      "chips": [
+        "Lighter",
+        "Still heavy",
+        "Somewhere in between"
+      ]
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "I'm right here. I've got what you already shared about {{topic}}, so nothing needs explaining twice. Say as much or as little as you want — I'm listening.",
+    "noTopic": "I'm right here. I've got what you already shared, so nothing needs explaining twice. Say as much or as little as you want — I'm listening.",
+    "chips": [
+      "There's more to it",
+      "I just need to vent",
+      "Sit with me for a bit"
+    ]
   }
 }

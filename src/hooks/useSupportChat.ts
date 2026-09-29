@@ -13,6 +13,30 @@ export type Message = {
   chips?: string[];
 };
 
+// Maps the ?from=moment_<slug> suffix used by moment pages/tiles to the
+// matching translated tile label key in moments:grid.* (two different
+// slug conventions are in use across call sites — MomentsGrid.tsx's tile
+// ids and MomentReflection.tsx's literal strings — so both are covered).
+const MOMENT_LABEL_KEYS: Record<string, string> = {
+  spiralling: 'tileSpiralling',
+  overwhelmed: 'tileOverwhelmed',
+  ground: 'tileGround',
+  faraway: 'tileFaraway',
+  'far-away': 'tileFaraway',
+  anger: 'tileAngry',
+  angry: 'tileAngry',
+  grief: 'tileGrieving',
+  grieving: 'tileGrieving',
+  anxious: 'tileAnxious',
+  overthinking: 'tileOverthinking',
+  cant_sleep: 'tileCantSleep',
+  'cant-sleep': 'tileCantSleep',
+  low: 'tileLow',
+  numb: 'tileNumb',
+  lonely: 'tileLonely',
+  panicky: 'tilePanicky',
+};
+
 const CHIP_RE = /\n?\s*\[CHIPS\][^\n]*$/i;
 function parseChips(raw: string): { content: string; chips: string[] } {
   const m = raw.match(CHIP_RE);
@@ -43,7 +67,6 @@ export type Conversation = {
 
 type CheckInContext = {
   id: string;
-  summary: string;
 };
 
 const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/support-chat`;
@@ -54,7 +77,7 @@ const ANALYZE_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/analyze-c
 
 export function useSupportChat() {
   const { user } = useAuth();
-  const { i18n, t } = useTranslation('support');
+  const { i18n, t } = useTranslation(['support', 'moments']);
   const { country: crisisCountry } = useCrisisCountry();
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -69,29 +92,20 @@ export function useSupportChat() {
   const primedCheckInRef = useRef<string | null>(null);
 
 
-  const formatBodyZones = (zones?: string[] | null) => {
-    const labels: Record<string, string> = {
-      head: 'head',
-      throat_chest: 'throat or chest',
-      stomach: 'stomach',
-      shoulders: 'shoulders or upper back',
-      hands: 'hands',
-      legs: 'legs or feet',
-    };
-    return (zones || []).map((zone) => labels[zone] || zone.replace(/_/g, ' '));
-  };
-
-  const buildCheckInSummary = (row: any) => {
-    const parts: string[] = [];
-    if (row.opening_answer) parts.push(`You wrote: “${row.opening_answer}”`);
-    if (Array.isArray(row.mood_words) && row.mood_words.length) parts.push(`Words: ${row.mood_words.join(', ')}`);
-    else if (Array.isArray(row.feeling_tags) && row.feeling_tags.length) parts.push(`Words: ${row.feeling_tags.join(', ')}`);
-    const zones = formatBodyZones(row.body_zones);
-    if (zones.length) parts.push(`Body: ${zones.join(', ')}`);
-    if (row.one_sentence) parts.push(`Sentence: “${row.one_sentence}”`);
-    if (row.reflection || row.reflection_text) parts.push(`Reflection: “${row.reflection || row.reflection_text}”`);
-    return parts.join('\n');
-  };
+  // Whether this check-in has anything worth acknowledging when priming the
+  // chat. The edge function independently re-fetches and summarizes the
+  // check-in server-side for the AI context, so no summary text needs to be
+  // built here — this just gates whether there's content to reference.
+  const hasCheckInContent = (row: any) =>
+    Boolean(
+      row.opening_answer ||
+      (Array.isArray(row.mood_words) && row.mood_words.length) ||
+      (Array.isArray(row.feeling_tags) && row.feeling_tags.length) ||
+      (Array.isArray(row.body_zones) && row.body_zones.length) ||
+      row.one_sentence ||
+      row.reflection ||
+      row.reflection_text
+    );
 
   const primeFromCheckIn = useCallback(async (checkInId: string): Promise<boolean> => {
     if (!checkInId) return true;
@@ -106,12 +120,11 @@ export function useSupportChat() {
         .eq('user_id', user.id)
         .maybeSingle();
 
-      if (error || !data) return true;
-      const summary = buildCheckInSummary(data);
-      if (!summary) return true;
-      setCheckInContext({ id: checkInId, summary });
+      if (error || !data || !hasCheckInContent(data)) return true;
+      setCheckInContext({ id: checkInId });
       const mainConcern = String(data.opening_answer || data.one_sentence || '').replace(/\s+/g, ' ').trim().slice(0, 150);
       const feeling = (Array.isArray(data.mood_words) && data.mood_words[0]) || (Array.isArray(data.feeling_tags) && data.feeling_tags[0]);
+      const topic = mainConcern ? `"${mainConcern}"` : feeling || '';
       setMessages(prev => {
         if (prev.some((m) => m.id === `checkin-context-${checkInId}`)) return prev;
         return [
@@ -119,9 +132,11 @@ export function useSupportChat() {
           {
             id: `checkin-context-${checkInId}`,
             role: 'assistant',
-            content: `I'm right here${feeling ? `, and ${feeling} sounds heavy to be carrying` : ''}. I've got what you already said${mainConcern ? ` about “${mainConcern}”` : ''}, so nothing needs explaining twice. Say as much or as little as you want — I'm listening.`,
+            content: topic
+              ? t('checkInPrime.withTopic', { topic })
+              : t('checkInPrime.noTopic'),
             timestamp: new Date(),
-            chips: ["There's more to it", 'I just need to vent', 'Sit with me for a bit'],
+            chips: t('checkInPrime.chips', { returnObjects: true }) as string[],
           },
         ];
       });
@@ -130,7 +145,7 @@ export function useSupportChat() {
       console.error('Error loading check in context:', error);
       return true;
     }
-  }, [user]);
+  }, [user, t]);
 
   // Contextual openings for entries from anywhere in the app.
   // Keeps Thera aware of *why* the user opened this chat.
@@ -141,63 +156,37 @@ export function useSupportChat() {
     if (primedCheckInRef.current === key) return true;
     primedCheckInRef.current = key;
 
-    const map: Record<string, { content: string; chips?: string[] }> = {
-      carrying_update: {
-        content: "I noticed you updated what you're carrying. Tell me more about what's been happening.",
-        chips: ['Where do I start?', 'Something changed', 'Sit with me'],
-      },
-      todays_focus: {
-        content: "You opened today's focus. What's most alive for you in it right now?",
-        chips: ['Talk it through', 'I feel stuck', 'Help me start'],
-      },
-      right_now: {
-        content: "You came here from Right Now. What's happening in your body or mind at this moment?",
-        chips: ['I need to calm down', 'I feel overwhelmed', "Let's slow down"],
-      },
-      later_today: {
-        content: "You opened Later Today. How do you want the rest of the day to feel?",
-        chips: ['I need a plan', "I'm anxious about later", 'Help me pace myself'],
-      },
-      tonight: {
-        content: "You opened tonight's step. What felt heaviest today?",
-        chips: ['Wind me down', "I can't sleep", 'Reflect with me'],
-      },
-      reflection: {
-        content: "You're heading into reflection. What would help most, unpacking something or just being heard?",
-        chips: ['Just listen', 'Help me unpack', 'Name what I feel'],
-      },
-      journal_prompt: {
-        content: "You came from a journal prompt. Want to talk through what's coming up before you write?",
-        chips: ["Let's talk it out", 'Help me find words', 'Skip and write'],
-      },
-      notification: {
-        content: "You came here from a notification. What made you tap through?",
-        chips: ['A feeling', 'Something happened', 'Just checking in'],
-      },
-      mood_insight: {
-        content: "You opened this from a mood insight. Has anything changed since your last check-in?",
-        chips: ['Yes, a lot', 'A little', 'Not really'],
-      },
+    const staticKeys: Record<string, string> = {
+      carrying_update: 'carryingUpdate',
+      todays_focus: 'todaysFocus',
+      right_now: 'rightNow',
+      later_today: 'laterToday',
+      tonight: 'tonight',
+      reflection: 'reflection',
+      journal_prompt: 'journalPrompt',
+      notification: 'notification',
+      mood_insight: 'moodInsight',
+      focus_complete: 'focusComplete',
     };
 
-    // Moment pages: moment_spiralling, moment_anger, moment_grief…
-    if (source.startsWith('moment_')) {
-      const name = source.replace('moment_', '').replace(/_/g, ' ');
-      map[source] = {
-        content: `You just came from the ${name} moment. Do you want to stay with it, or move through what's underneath?`,
-        chips: ['Stay with it', "What's underneath?", 'Ground me'],
+    let opening: { content: string; chips?: string[] } | undefined;
+
+    if (staticKeys[source]) {
+      opening = {
+        content: t(`contextualOpenings.${staticKeys[source]}.content`),
+        chips: t(`contextualOpenings.${staticKeys[source]}.chips`, { returnObjects: true }) as string[],
+      };
+    } else if (source.startsWith('moment_')) {
+      // Moment pages: moment_spiralling, moment_anger, moment_grief…
+      const slug = source.replace('moment_', '');
+      const tileKey = MOMENT_LABEL_KEYS[slug];
+      const label = tileKey ? t(`moments:grid.${tileKey}`) : slug.replace(/[_-]/g, ' ');
+      opening = {
+        content: t('contextualOpenings.moment.content', { label }),
+        chips: t('contextualOpenings.moment.chips', { returnObjects: true }) as string[],
       };
     }
 
-    // Focus completion opener.
-    if (source === 'focus_complete') {
-      map[source] = {
-        content: "You worked through today's plan. How are you actually feeling now that it's done?",
-        chips: ['Lighter', 'Still heavy', 'Somewhere in between'],
-      };
-    }
-
-    const opening = map[source];
     if (!opening) return true;
 
     setMessages((prev) => {
@@ -214,7 +203,7 @@ export function useSupportChat() {
       ];
     });
     return true;
-  }, [user]);
+  }, [user, t]);
 
   // Fetch all conversations for the user
   const fetchConversations = useCallback(async () => {

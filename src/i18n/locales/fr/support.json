@@ -19,7 +19,21 @@
     "error": "Désolé, quelque chose s'est mal passé. Veuillez réessayer.",
     "limit": "Vous avez atteint votre limite quotidienne de messages.",
     "upgradePrompt": "Passez à Premium pour des conversations illimitées avec moi",
-    "limitReached": "Daily limit reached"
+    "limitReached": "Daily limit reached",
+    "loadError": "Erreur lors du chargement de la conversation",
+    "tryAgain": "Veuillez réessayer",
+    "signInRequired": "Connecte-toi pour discuter avec Thera",
+    "signInRequiredDesc": "Tes conversations sont privées et liées à ton compte.",
+    "rateLimited": "Trop de requêtes. Patiente un instant et réessaie.",
+    "paymentRequired": "Service temporairement indisponible. Réessaie plus tard.",
+    "serviceUnavailable": "Thera est temporairement indisponible. Réessaie dans un instant.",
+    "connectionFailed": "Échec de la connexion",
+    "emptyResponse": "Thera prend un instant. Réessaie d'envoyer ce message.",
+    "timeoutTitle": "Thera prend un instant",
+    "timeoutDesc": "Pas encore de réponse. Veuillez réessayer.",
+    "retryHint": "Ce message n'est pas passé. Veuillez réessayer.",
+    "connectionIssue": "Problème de connexion",
+    "deleteError": "Erreur lors de la suppression de la conversation"
   },
   "suggestions": {
     "title": "Sujets Suggérés",
@@ -84,5 +98,104 @@
   },
   "supportLink": {
     "defaultLabel": "contacter l'équipe Theralink"
+  },
+  "contextualOpenings": {
+    "carryingUpdate": {
+      "content": "J'ai remarqué que tu as mis à jour ce que tu portes. Dis-m'en plus sur ce qui s'est passé.",
+      "chips": [
+        "Par où commencer ?",
+        "Quelque chose a changé",
+        "Reste avec moi"
+      ]
+    },
+    "todaysFocus": {
+      "content": "Tu as ouvert le focus du jour. Qu'est-ce qui te parle le plus en ce moment ?",
+      "chips": [
+        "Parlons-en",
+        "Je me sens bloqué",
+        "Aide-moi à commencer"
+      ]
+    },
+    "rightNow": {
+      "content": "Tu es venu ici depuis Maintenant. Que se passe-t-il dans ton corps ou ton esprit en ce moment ?",
+      "chips": [
+        "J'ai besoin de me calmer",
+        "Je me sens dépassé",
+        "Ralentissons"
+      ]
+    },
+    "laterToday": {
+      "content": "Tu as ouvert Plus tard aujourd'hui. Comment veux-tu que se passe le reste de la journée ?",
+      "chips": [
+        "J'ai besoin d'un plan",
+        "Je suis anxieux pour la suite",
+        "Aide-moi à aller à mon rythme"
+      ]
+    },
+    "tonight": {
+      "content": "Tu as ouvert l'étape de ce soir. Qu'est-ce qui a été le plus lourd aujourd'hui ?",
+      "chips": [
+        "Aide-moi à me détendre",
+        "Je n'arrive pas à dormir",
+        "Réfléchissons ensemble"
+      ]
+    },
+    "reflection": {
+      "content": "Tu te diriges vers la réflexion. Qu'est-ce qui aiderait le plus, décortiquer quelque chose ou simplement être écouté ?",
+      "chips": [
+        "Écoute-moi juste",
+        "Aide-moi à décortiquer ça",
+        "Nomme ce que je ressens"
+      ]
+    },
+    "journalPrompt": {
+      "content": "Tu viens d'une invite de journal. Veux-tu en parler avant d'écrire ?",
+      "chips": [
+        "Parlons-en",
+        "Aide-moi à trouver les mots",
+        "Passer et écrire"
+      ]
+    },
+    "notification": {
+      "content": "Tu es venu ici depuis une notification. Qu'est-ce qui t'a poussé à venir ?",
+      "chips": [
+        "Un sentiment",
+        "Quelque chose est arrivé",
+        "Je passais juste voir"
+      ]
+    },
+    "moodInsight": {
+      "content": "Tu as ouvert ceci depuis un aperçu de ton humeur. Est-ce que quelque chose a changé depuis ton dernier check-in ?",
+      "chips": [
+        "Oui, beaucoup",
+        "Un peu",
+        "Pas vraiment"
+      ]
+    },
+    "moment": {
+      "content": "Tu viens de : « {{label}} ». Veux-tu rester avec ça, ou aller voir ce qu’il y a en dessous ?",
+      "chips": [
+        "Rester avec ça",
+        "Qu'y a-t-il en dessous ?",
+        "Aide-moi à m'ancrer"
+      ]
+    },
+    "focusComplete": {
+      "content": "Tu as suivi le plan d'aujourd'hui. Comment te sens-tu vraiment maintenant que c'est fait ?",
+      "chips": [
+        "Plus léger",
+        "Toujours lourd",
+        "Entre les deux"
+      ]
+    }
+  },
+  "checkInPrime": {
+    "withTopic": "Je suis là avec toi. J'ai déjà ce que tu as partagé à propos de {{topic}}, donc pas besoin de tout réexpliquer. Dis autant ou aussi peu que tu veux — je t'écoute.",
+    "noTopic": "Je suis là avec toi. J'ai déjà ce que tu as partagé, donc pas besoin de tout réexpliquer. Dis autant ou aussi peu que tu veux — je t'écoute.",
+    "chips": [
+      "Il y a plus derrière tout ça",
+      "J'ai juste besoin d'extérioriser",
+      "Reste avec moi un moment"
+    ]
   }
 }
