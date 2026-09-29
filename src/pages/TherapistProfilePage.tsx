@@ -595,7 +595,7 @@ export default function TherapistProfilePage() {
                   {t.lgbtq_affirming && <LgbtqAffirmingBadge />}
                   {languages.length > 1 && (
                     <Badge variant="outline" className="rounded-full font-normal gap-1">
-                      <LanguagesIcon className="h-3 w-3" /> {tr('profilePage.worksInLanguages', { count: languages.length })}
+                      <LanguagesIcon className="h-3 w-3" /> {languages.join(', ')}
                     </Badge>
                   )}
                   {clientTypes.map((c) => (

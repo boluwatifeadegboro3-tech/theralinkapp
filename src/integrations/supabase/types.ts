@@ -7483,6 +7483,10 @@ export type Database = {
         Args: { _user_id: string }
         Returns: boolean
       }
+      therapist_has_client_capacity: {
+        Args: { p_therapist_id: string }
+        Returns: boolean
+      }
       therapist_set_active_clients: {
         Args: { p_client_ids: string[] }
         Returns: undefined

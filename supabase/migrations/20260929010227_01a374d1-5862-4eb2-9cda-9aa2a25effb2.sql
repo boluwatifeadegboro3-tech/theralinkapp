@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.therapist_has_client_capacity(uuid) FROM authenticated;
