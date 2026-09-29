@@ -291,7 +291,22 @@
     "generatedAgo": "Gerado há {{time}}",
     "noClientSelected": "Selecione um cliente acima para gerar a preparação da sessão.",
     "cachedLabel": "Em cache. gerado há {{time}}",
-    "loadedFromCache": "Carregado da cache"
+    "loadedFromCache": "Carregado da cache",
+    "snapshotLabel": "Resumo da sessão. Últimos 7 dias",
+    "clientFallback": "Cliente",
+    "externalSuffix": " (Externo)",
+    "couldNotSaveTitle": "Não foi possível salvar",
+    "couldNotSaveDescription": "Tente novamente.",
+    "sections": {
+      "quickOverview": "Visão rápida",
+      "keyPatterns": "Padrões-chave",
+      "keyTriggersStressors": "Gatilhos e estressores-chave",
+      "suggestedSessionTopics": "Tópicos sugeridos para a sessão",
+      "progressStrengths": "Progresso e pontos fortes",
+      "areasOfConcern": "Áreas de preocupação",
+      "notes": "Notas",
+      "generalSummary": "Resumo geral"
+    }
   },
   "insights": {
     "title": "Insights do Cliente",
@@ -2525,5 +2540,28 @@
   },
   "common": {
     "error": "Erro"
+  },
+  "scheduleVideoModal": {
+    "title": "Agendar sessão de vídeo",
+    "cancel": "Cancelar",
+    "scheduleWithPrefix": "Agendar uma sessão de vídeo com",
+    "secureLinkNotice": "Um link de vídeo seguro será gerado. Ambas as partes entram pelo navegador via Jitsi Meet, sem necessidade de aplicativo.",
+    "dateLabel": "Data",
+    "selectDate": "Selecionar data",
+    "hourLabel": "Hora",
+    "minLabel": "Min",
+    "durationLabel": "Duração",
+    "duration30": "30 minutos",
+    "duration45": "45 minutos",
+    "duration60": "60 minutos",
+    "duration90": "90 minutos",
+    "notesLabel": "Notas (opcional)",
+    "notesPlaceholder": "Adicione notas para a sessão...",
+    "scheduleSessionBtn": "Agendar sessão",
+    "toastSelectDateTitle": "Selecione uma data",
+    "toastSelectDateDescription": "Selecione uma data para a sessão",
+    "toastInvalidTimeTitle": "Horário inválido",
+    "toastInvalidTimeDescription": "Selecione uma data e hora futuras",
+    "toastScheduleFailedDescription": "Falha ao agendar a sessão de vídeo"
   }
 }

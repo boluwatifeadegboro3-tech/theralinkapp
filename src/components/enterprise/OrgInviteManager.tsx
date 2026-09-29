@@ -85,16 +85,16 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
       if (error) throw error;
 
       toast({
-        title: 'Invite code created',
-        description: `Code: ${code}`,
+        title: t('orgInviteManager.toastCreatedTitle'),
+        description: t('orgInviteManager.toastCreatedDescription', { code }),
       });
 
       fetchInviteCodes();
       setUsesLimit('');
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Failed to create invite code.',
+        title: t('orgInviteManager.error'),
+        description: error.message || t('orgInviteManager.toastCreateFailedDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -107,8 +107,8 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
     setCopied(code);
     setTimeout(() => setCopied(null), 2000);
     toast({
-      title: 'Copied!',
-      description: 'Invite code copied to clipboard.',
+      title: t('orgInviteManager.toastCopiedTitle'),
+      description: t('orgInviteManager.toastCopiedDescription'),
     });
   };
 
@@ -122,15 +122,15 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
       if (error) throw error;
 
       toast({
-        title: 'Code deleted',
-        description: 'The invite code has been removed.',
+        title: t('orgInviteManager.toastDeletedTitle'),
+        description: t('orgInviteManager.toastDeletedDescription'),
       });
 
       fetchInviteCodes();
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Failed to delete code.',
+        title: t('orgInviteManager.error'),
+        description: error.message || t('orgInviteManager.toastDeleteFailedDescription'),
         variant: 'destructive',
       });
     }
@@ -146,7 +146,7 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
       <Card>
         <CardContent className="p-8 text-center">
           <p className="text-muted-foreground">
-            Only organization admins can manage invite codes.
+            {t('orgInviteManager.adminOnly')}
           </p>
         </CardContent>
       </Card>
@@ -160,13 +160,13 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <UserPlus className="h-5 w-5" />
-            Create Invite Code
+            {t('orgInviteManager.createCardTitle')}
           </CardTitle>
           <CardDescription>
-            Generate a code for new members to join your organization.
+            {t('orgInviteManager.createCardDescription')}
             {availableSeats > 0 && (
               <span className="block mt-1 text-success">
-                {availableSeats} seat{availableSeats !== 1 ? 's' : ''} available
+                {t('orgInviteManager.seatsAvailable', { count: availableSeats })}
               </span>
             )}
           </CardDescription>
@@ -174,17 +174,17 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
         <CardContent className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Max Uses (optional)</Label>
+              <Label>{t('orgInviteManager.maxUsesLabel')}</Label>
               <Input
                 type="number"
-                placeholder="Unlimited"
+                placeholder={t('orgInviteManager.unlimitedPlaceholder')}
                 min={1}
                 value={usesLimit}
                 onChange={(e) => setUsesLimit(e.target.value ? parseInt(e.target.value) : '')}
               />
             </div>
             <div className="space-y-2">
-              <Label>Expires In (days)</Label>
+              <Label>{t('orgInviteManager.expiresInLabel')}</Label>
               <Input
                 type="number"
                 min={1}
@@ -199,7 +199,7 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
             onClick={handleCreateCode}
             disabled={creating || availableSeats <= 0}
           >
-            {creating ? 'Creating...' : 'Generate Invite Code'}
+            {creating ? t('orgInviteManager.creating') : t('orgInviteManager.generateBtn')}
             <UserPlus className="h-4 w-4" />
           </Button>
         </CardContent>
@@ -209,7 +209,7 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
-            <CardTitle>Active Invite Codes</CardTitle>
+            <CardTitle>{t('orgInviteManager.activeCodesTitle')}</CardTitle>
             <Button variant="ghost" size="sm" onClick={fetchInviteCodes} disabled={loading}>
               <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
             </Button>
@@ -235,19 +235,19 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
                     </code>
                     {expired && (
                       <Badge variant="outline" className="text-destructive border-destructive">
-                        Expired
+                        {t('orgInviteManager.expiredBadge')}
                       </Badge>
                     )}
                     {exhausted && !expired && (
                       <Badge variant="outline" className="text-muted-foreground">
-                        No uses left
+                        {t('orgInviteManager.noUsesLeftBadge')}
                       </Badge>
                     )}
                   </div>
                   <div className="flex items-center gap-4">
                     <div className="text-right text-sm text-muted-foreground">
                       {invite.uses_remaining !== null && (
-                        <p>{invite.uses_remaining} uses left</p>
+                        <p>{t('orgInviteManager.usesLeft', { count: invite.uses_remaining })}</p>
                       )}
                       {invite.expires_at && (
                         <p className="flex items-center gap-1">
@@ -285,7 +285,7 @@ export function OrgInviteManager({ organizationId, isAdmin, availableSeats }: Or
 
             {inviteCodes.length === 0 && !loading && (
               <p className="text-center text-muted-foreground py-8">
-                No invite codes yet. Create one to invite team members.
+                {t('orgInviteManager.noCodesYet')}
               </p>
             )}
           </div>

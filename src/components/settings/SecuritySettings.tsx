@@ -35,13 +35,13 @@ export function SecuritySettings() {
       const { error } = await supabase.auth.signOut({ scope: 'others' });
       if (error) throw error;
       toast({
-        title: 'Other devices signed out',
-        description: 'Every other session has been ended. This device stays signed in.',
+        title: t('securitySettings.toastSignedOutOthersTitle'),
+        description: t('securitySettings.toastSignedOutOthersDescription'),
       });
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Could not sign out other devices. Please try again.',
+        title: t('securitySettings.error'),
+        description: error.message || t('securitySettings.toastSignOutFailedDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -52,8 +52,8 @@ export function SecuritySettings() {
   const handleChangePassword = async () => {
     if (newPassword.length < 6) {
       toast({
-        title: 'Password too short',
-        description: 'Password must be at least 6 characters.',
+        title: t('securitySettings.toastPasswordTooShortTitle'),
+        description: t('securitySettings.toastPasswordTooShortDescription'),
         variant: 'destructive',
       });
       return;
@@ -61,8 +61,8 @@ export function SecuritySettings() {
 
     if (newPassword !== confirmPassword) {
       toast({
-        title: 'Passwords don\'t match',
-        description: 'Please make sure both passwords match.',
+        title: t('securitySettings.toastPasswordsDontMatchTitle'),
+        description: t('securitySettings.toastPasswordsDontMatchDescription'),
         variant: 'destructive',
       });
       return;
@@ -77,8 +77,8 @@ export function SecuritySettings() {
       if (error) throw error;
 
       toast({
-        title: 'Password updated',
-        description: 'Your password has been changed successfully.',
+        title: t('securitySettings.toastPasswordUpdatedTitle'),
+        description: t('securitySettings.toastPasswordUpdatedDescription'),
       });
       setDialogOpen(false);
       setNewPassword('');
@@ -86,8 +86,8 @@ export function SecuritySettings() {
       window.dispatchEvent(new CustomEvent('security:rechecked'));
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Could not update password. Please try again.',
+        title: t('securitySettings.error'),
+        description: error.message || t('securitySettings.toastUpdateFailedDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -102,54 +102,54 @@ export function SecuritySettings() {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <Lock className="h-5 w-5 text-primary" />
-          Security
+          {t('securitySettings.title')}
         </CardTitle>
         <CardDescription>
-          Manage your account security settings.
+          {t('securitySettings.description')}
         </CardDescription>
       </CardHeader>
       <CardContent>
         <div className="flex items-center justify-between p-3 rounded-lg bg-muted/30">
           <div>
-            <p className="font-medium text-foreground">Other devices</p>
+            <p className="font-medium text-foreground">{t('securitySettings.otherDevices')}</p>
             <p className="text-sm text-muted-foreground">
-              Sign out of every session except this one
+              {t('securitySettings.otherDevicesDescription')}
             </p>
           </div>
           <Button variant="outline" size="sm" onClick={handleSignOutOthers} disabled={signingOutOthers}>
-            {signingOutOthers ? 'Signing out…' : 'Sign out others'}
+            {signingOutOthers ? t('securitySettings.signingOut') : t('securitySettings.signOutOthers')}
           </Button>
         </div>
         <div className="flex items-center justify-between p-3 rounded-lg bg-muted/30 mt-3">
           <div>
-            <p className="font-medium text-foreground">Password</p>
+            <p className="font-medium text-foreground">{t('securitySettings.password')}</p>
             <p className="text-sm text-muted-foreground">
-              Change your account password
+              {t('securitySettings.passwordDescription')}
             </p>
           </div>
           <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger asChild>
               <Button variant="outline" size="sm">
-                Change
+                {t('securitySettings.change')}
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Change Password</DialogTitle>
+                <DialogTitle>{t('securitySettings.changePasswordTitle')}</DialogTitle>
                 <DialogDescription>
-                  Enter a new password for your account.
+                  {t('securitySettings.changePasswordDescription')}
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-4 py-4">
                 <div className="space-y-2">
-                  <Label htmlFor="new-password">New Password</Label>
+                  <Label htmlFor="new-password">{t('securitySettings.newPassword')}</Label>
                   <div className="relative">
                     <Input
                       id="new-password"
                       type={showPassword ? 'text' : 'password'}
                       value={newPassword}
                       onChange={(e) => setNewPassword(e.target.value)}
-                      placeholder="Enter new password"
+                      placeholder={t('securitySettings.newPasswordPlaceholder')}
                     />
                     <Button
                       type="button"
@@ -167,25 +167,25 @@ export function SecuritySettings() {
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="confirm-password">Confirm Password</Label>
+                  <Label htmlFor="confirm-password">{t('securitySettings.confirmPassword')}</Label>
                   <Input
                     id="confirm-password"
                     type={showPassword ? 'text' : 'password'}
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
-                    placeholder="Confirm new password"
+                    placeholder={t('securitySettings.confirmPasswordPlaceholder')}
                   />
                 </div>
               </div>
               <div className="flex gap-3 justify-end">
                 <Button variant="outline" onClick={() => setDialogOpen(false)}>
-                  Cancel
+                  {t('securitySettings.cancel')}
                 </Button>
-                <Button 
+                <Button
                   onClick={handleChangePassword}
                   disabled={updating || !newPassword || !confirmPassword}
                 >
-                  {updating ? 'Updating...' : 'Update Password'}
+                  {updating ? t('securitySettings.updating') : t('securitySettings.updatePassword')}
                 </Button>
               </div>
             </DialogContent>

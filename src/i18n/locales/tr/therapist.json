@@ -291,7 +291,22 @@
     "generatedAgo": "{{time}} önce oluşturuldu",
     "noClientSelected": "Seans hazırlığı oluşturmak için yukarıdan bir danışan seçin.",
     "cachedLabel": "Önbelleğe alınmış. {{time}} önce oluşturuldu",
-    "loadedFromCache": "Önbellekten yüklendi"
+    "loadedFromCache": "Önbellekten yüklendi",
+    "snapshotLabel": "Seans Anlık Görünümü. Son 7 Gün",
+    "clientFallback": "Danışan",
+    "externalSuffix": " (Dış)",
+    "couldNotSaveTitle": "Kaydedilemedi",
+    "couldNotSaveDescription": "Lütfen tekrar deneyin.",
+    "sections": {
+      "quickOverview": "Hızlı Genel Bakış",
+      "keyPatterns": "Temel Kalıplar",
+      "keyTriggersStressors": "Temel Tetikleyiciler ve Stres Kaynakları",
+      "suggestedSessionTopics": "Önerilen Seans Konuları",
+      "progressStrengths": "İlerleme ve Güçlü Yönler",
+      "areasOfConcern": "Endişe Alanları",
+      "notes": "Notlar",
+      "generalSummary": "Genel Özet"
+    }
   },
   "insights": {
     "title": "Danışan İçgörüleri",
@@ -2525,5 +2540,28 @@
   },
   "common": {
     "error": "Hata"
+  },
+  "scheduleVideoModal": {
+    "title": "Görüntülü Seans Planla",
+    "cancel": "İptal",
+    "scheduleWithPrefix": "Şununla görüntülü seans planla:",
+    "secureLinkNotice": "Güvenli bir video bağlantısı oluşturulacak. Her iki taraf da uygulama gerektirmeden tarayıcılarından Jitsi Meet üzerinden katılır.",
+    "dateLabel": "Tarih",
+    "selectDate": "Tarih seç",
+    "hourLabel": "Saat",
+    "minLabel": "Dakika",
+    "durationLabel": "Süre",
+    "duration30": "30 dakika",
+    "duration45": "45 dakika",
+    "duration60": "60 dakika",
+    "duration90": "90 dakika",
+    "notesLabel": "Notlar (isteğe bağlı)",
+    "notesPlaceholder": "Seans için notlar ekle...",
+    "scheduleSessionBtn": "Seansı Planla",
+    "toastSelectDateTitle": "Bir tarih seç",
+    "toastSelectDateDescription": "Lütfen seans için bir tarih seçin",
+    "toastInvalidTimeTitle": "Geçersiz saat",
+    "toastInvalidTimeDescription": "Lütfen gelecekte bir tarih ve saat seçin",
+    "toastScheduleFailedDescription": "Görüntülü seans planlanamadı"
   }
 }

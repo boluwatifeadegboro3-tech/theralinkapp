@@ -79,6 +79,7 @@ export function OrgDepartmentsTab({
   isAdmin, 
   onRefresh 
 }: OrgDepartmentsTabProps) {
+  const { t } = useTranslation('enterprise');
   const { toast } = useToast();
   const [departments, setDepartments] = useState<Department[]>([]);
   const [departmentAnalytics, setDepartmentAnalytics] = useState<Record<string, DepartmentAnalytics>>({});
@@ -125,8 +126,8 @@ export function OrgDepartmentsTab({
     } catch (error) {
       console.error('Error fetching departments:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to load departments',
+        title: t('orgDepartmentsTab.error'),
+        description: t('orgDepartmentsTab.toastLoadFailedDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -186,8 +187,8 @@ export function OrgDepartmentsTab({
       if (error) throw error;
 
       toast({
-        title: 'Department created',
-        description: `${deptName} has been created successfully`,
+        title: t('orgDepartmentsTab.toastCreatedTitle'),
+        description: t('orgDepartmentsTab.toastCreatedDescription', { name: deptName }),
       });
 
       setDeptName('');
@@ -197,8 +198,8 @@ export function OrgDepartmentsTab({
     } catch (error) {
       console.error('Error creating department:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to create department',
+        title: t('orgDepartmentsTab.error'),
+        description: t('orgDepartmentsTab.toastCreateFailedDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -222,8 +223,8 @@ export function OrgDepartmentsTab({
       if (error) throw error;
 
       toast({
-        title: 'Department updated',
-        description: 'Changes have been saved',
+        title: t('orgDepartmentsTab.toastUpdatedTitle'),
+        description: t('orgDepartmentsTab.toastUpdatedDescription'),
       });
 
       setEditDept(null);
@@ -233,8 +234,8 @@ export function OrgDepartmentsTab({
     } catch (error) {
       console.error('Error updating department:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to update department',
+        title: t('orgDepartmentsTab.error'),
+        description: t('orgDepartmentsTab.toastUpdateFailedDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -255,8 +256,8 @@ export function OrgDepartmentsTab({
       if (error) throw error;
 
       toast({
-        title: 'Department deleted',
-        description: 'Members have been unassigned',
+        title: t('orgDepartmentsTab.toastDeletedTitle'),
+        description: t('orgDepartmentsTab.toastDeletedDescription'),
       });
 
       setDeleteDept(null);
@@ -265,8 +266,8 @@ export function OrgDepartmentsTab({
     } catch (error) {
       console.error('Error deleting department:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to delete department',
+        title: t('orgDepartmentsTab.error'),
+        description: t('orgDepartmentsTab.toastDeleteFailedDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -285,8 +286,8 @@ export function OrgDepartmentsTab({
       if (error) throw error;
 
       toast({
-        title: 'Member assigned',
-        description: departmentId ? 'Member has been assigned to the department' : 'Member has been unassigned',
+        title: t('orgDepartmentsTab.toastMemberAssignedTitle'),
+        description: departmentId ? t('orgDepartmentsTab.toastMemberAssignedDescription') : t('orgDepartmentsTab.toastMemberUnassignedDescription'),
       });
 
       setAssignOpen(false);
@@ -296,8 +297,8 @@ export function OrgDepartmentsTab({
     } catch (error) {
       console.error('Error assigning member:', error);
       toast({
-        title: 'Error',
-        description: 'Failed to assign member',
+        title: t('orgDepartmentsTab.error'),
+        description: t('orgDepartmentsTab.toastAssignFailedDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -314,13 +315,11 @@ export function OrgDepartmentsTab({
   const unassignedMembers = members.filter(m => !m.department_id);
 
   if (!isAdmin) {
-  const { t } = useTranslation('enterprise');
-
     return (
       <Card>
         <CardContent className="p-6">
           <p className="text-muted-foreground text-center">
-            Only organization administrators can manage departments.
+            {t('orgDepartmentsTab.adminOnly')}
           </p>
         </CardContent>
       </Card>
@@ -342,14 +341,14 @@ export function OrgDepartmentsTab({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-semibold">Departments</h2>
+          <h2 className="text-lg font-semibold">{t('orgDepartmentsTab.headerTitle')}</h2>
           <p className="text-sm text-muted-foreground">
-            Organize members into teams for granular analytics
+            {t('orgDepartmentsTab.headerDescription')}
           </p>
         </div>
         <Button onClick={() => setCreateOpen(true)}>
           <Plus className="w-4 h-4 mr-2" />
-          Create Department
+          {t('orgDepartmentsTab.createBtn')}
         </Button>
       </div>
 
@@ -358,9 +357,9 @@ export function OrgDepartmentsTab({
         <CardContent className="p-4 flex items-start gap-3">
           <AlertCircle className="w-5 h-5 text-warning shrink-0 mt-0.5" />
           <div>
-            <p className="font-medium text-sm">Privacy Protection</p>
+            <p className="font-medium text-sm">{t('orgDepartmentsTab.privacyProtectionTitle')}</p>
             <p className="text-sm text-muted-foreground">
-              Department analytics are only shown for departments with {PRIVACY_THRESHOLD}+ members to protect individual privacy.
+              {t('orgDepartmentsTab.privacyProtectionDescription', { threshold: PRIVACY_THRESHOLD })}
             </p>
           </div>
         </CardContent>
@@ -371,13 +370,13 @@ export function OrgDepartmentsTab({
         <Card>
           <CardContent className="p-8 text-center">
             <FolderKanban className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-            <p className="font-medium">No departments yet</p>
+            <p className="font-medium">{t('orgDepartmentsTab.noDepartmentsYetTitle')}</p>
             <p className="text-sm text-muted-foreground mb-4">
-              Create departments to organize your team
+              {t('orgDepartmentsTab.noDepartmentsYetDescription')}
             </p>
             <Button onClick={() => setCreateOpen(true)}>
               <Plus className="w-4 h-4 mr-2" />
-              Create First Department
+              {t('orgDepartmentsTab.createFirstBtn')}
             </Button>
           </CardContent>
         </Card>
@@ -440,35 +439,35 @@ export function OrgDepartmentsTab({
                       {analytics ? (
                         <div className="grid grid-cols-3 gap-4 mb-4 p-4 bg-muted/50 rounded-lg">
                           <div>
-                            <p className="text-xs text-muted-foreground">Avg Mood</p>
+                            <p className="text-xs text-muted-foreground">{t('orgDepartmentsTab.avgMood')}</p>
                             <p className="text-lg font-semibold">{analytics.averageMoodScore.toFixed(1)}/5</p>
                           </div>
                           <div>
-                            <p className="text-xs text-muted-foreground">Avg Stress</p>
+                            <p className="text-xs text-muted-foreground">{t('orgDepartmentsTab.avgStress')}</p>
                             <p className="text-lg font-semibold">{analytics.averageStressScore.toFixed(1)}/5</p>
                           </div>
                           <div>
-                            <p className="text-xs text-muted-foreground">Engagement</p>
+                            <p className="text-xs text-muted-foreground">{t('orgDepartmentsTab.engagement')}</p>
                             <p className="text-lg font-semibold">{analytics.engagementRate.toFixed(0)}%</p>
                           </div>
                         </div>
                       ) : dept.memberCount > 0 && dept.memberCount < PRIVACY_THRESHOLD ? (
                         <div className="p-4 bg-muted/50 rounded-lg mb-4 flex items-center gap-2 text-sm text-muted-foreground">
                           <BarChart3 className="w-4 h-4" />
-                          Analytics available with {PRIVACY_THRESHOLD - dept.memberCount} more members
+                          {t('orgDepartmentsTab.analyticsAvailableWith', { count: PRIVACY_THRESHOLD - dept.memberCount })}
                         </div>
                       ) : null}
 
                       {/* Member List */}
                       <div className="space-y-2">
-                        <p className="text-sm font-medium">Members</p>
+                        <p className="text-sm font-medium">{t('orgDepartmentsTab.membersLabel')}</p>
                         {deptMembers.length === 0 ? (
-                          <p className="text-sm text-muted-foreground">No members assigned</p>
+                          <p className="text-sm text-muted-foreground">{t('orgDepartmentsTab.noMembersAssigned')}</p>
                         ) : (
                           <div className="flex flex-wrap gap-2">
                             {deptMembers.map(member => (
                               <Badge key={member.id} variant="outline" className="gap-1">
-                                {member.profile?.nickname || member.profile?.email || 'Unknown'}
+                                {member.profile?.nickname || member.profile?.email || t('orgDepartmentsTab.unknown')}
                                 <button
                                   onClick={() => handleAssignMember(member.id, null)}
                                   className="ml-1 hover:text-destructive"
@@ -493,24 +492,24 @@ export function OrgDepartmentsTab({
       {unassignedMembers.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle className="text-base">Unassigned Members</CardTitle>
+            <CardTitle className="text-base">{t('orgDepartmentsTab.unassignedMembersTitle')}</CardTitle>
             <CardDescription>
-              {unassignedMembers.length} members not assigned to any department
+              {t('orgDepartmentsTab.unassignedMembersDescription', { count: unassignedMembers.length })}
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex flex-wrap gap-2">
               {unassignedMembers.map(member => (
-                <Badge 
-                  key={member.id} 
-                  variant="secondary" 
+                <Badge
+                  key={member.id}
+                  variant="secondary"
                   className="cursor-pointer hover:bg-primary/20"
                   onClick={() => {
                     setSelectedMember(member);
                     setAssignOpen(true);
                   }}
                 >
-                  {member.profile?.nickname || member.profile?.email || 'Unknown'}
+                  {member.profile?.nickname || member.profile?.email || t('orgDepartmentsTab.unknown')}
                   <Plus className="w-3 h-3 ml-1" />
                 </Badge>
               ))}
@@ -523,38 +522,38 @@ export function OrgDepartmentsTab({
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Create Department</DialogTitle>
+            <DialogTitle>{t('orgDepartmentsTab.createDialogTitle')}</DialogTitle>
             <DialogDescription>
-              Add a new department to organize your team members
+              {t('orgDepartmentsTab.createDialogDescription')}
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label htmlFor="dept-name">Department Name</Label>
+              <Label htmlFor="dept-name">{t('orgDepartmentsTab.deptNameLabel')}</Label>
               <Input
                 id="dept-name"
                 value={deptName}
                 onChange={(e) => setDeptName(e.target.value)}
-                placeholder="e.g., Engineering, Marketing, HR"
+                placeholder={t('orgDepartmentsTab.deptNamePlaceholder')}
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="dept-desc">Description (optional)</Label>
+              <Label htmlFor="dept-desc">{t('orgDepartmentsTab.deptDescLabel')}</Label>
               <Textarea
                 id="dept-desc"
                 value={deptDescription}
                 onChange={(e) => setDeptDescription(e.target.value)}
-                placeholder="Brief description of this department"
+                placeholder={t('orgDepartmentsTab.deptDescPlaceholder')}
                 rows={3}
               />
             </div>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setCreateOpen(false)}>
-              Cancel
+              {t('orgDepartmentsTab.cancel')}
             </Button>
             <Button onClick={handleCreateDepartment} disabled={saving || !deptName.trim()}>
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Create'}
+              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : t('orgDepartmentsTab.create')}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -564,11 +563,11 @@ export function OrgDepartmentsTab({
       <Dialog open={!!editDept} onOpenChange={(open) => !open && setEditDept(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Edit Department</DialogTitle>
+            <DialogTitle>{t('orgDepartmentsTab.editDialogTitle')}</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label htmlFor="edit-dept-name">Department Name</Label>
+              <Label htmlFor="edit-dept-name">{t('orgDepartmentsTab.deptNameLabel')}</Label>
               <Input
                 id="edit-dept-name"
                 value={deptName}
@@ -576,7 +575,7 @@ export function OrgDepartmentsTab({
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="edit-dept-desc">Description</Label>
+              <Label htmlFor="edit-dept-desc">{t('orgDepartmentsTab.editDeptDescLabel')}</Label>
               <Textarea
                 id="edit-dept-desc"
                 value={deptDescription}
@@ -587,10 +586,10 @@ export function OrgDepartmentsTab({
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setEditDept(null)}>
-              Cancel
+              {t('orgDepartmentsTab.cancel')}
             </Button>
             <Button onClick={handleUpdateDepartment} disabled={saving || !deptName.trim()}>
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Save Changes'}
+              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : t('orgDepartmentsTab.saveChanges')}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -600,19 +599,18 @@ export function OrgDepartmentsTab({
       <AlertDialog open={!!deleteDept} onOpenChange={(open) => !open && setDeleteDept(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Delete Department?</AlertDialogTitle>
+            <AlertDialogTitle>{t('orgDepartmentsTab.deleteDialogTitle')}</AlertDialogTitle>
             <AlertDialogDescription>
-              This will delete "{deleteDept?.name}" and unassign all {deleteDept?.memberCount || 0} members. 
-              This action cannot be undone.
+              {t('orgDepartmentsTab.deleteDialogDescription', { name: deleteDept?.name, count: deleteDept?.memberCount || 0 })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>{t('orgDepartmentsTab.cancel')}</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDeleteDepartment}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Delete'}
+              {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : t('orgDepartmentsTab.delete')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -622,9 +620,9 @@ export function OrgDepartmentsTab({
       <Dialog open={assignOpen} onOpenChange={setAssignOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Assign to Department</DialogTitle>
+            <DialogTitle>{t('orgDepartmentsTab.assignDialogTitle')}</DialogTitle>
             <DialogDescription>
-              Select a department for {selectedMember?.profile?.nickname || selectedMember?.profile?.email}
+              {t('orgDepartmentsTab.assignDialogDescription', { name: selectedMember?.profile?.nickname || selectedMember?.profile?.email })}
             </DialogDescription>
           </DialogHeader>
           <div className="py-4">
@@ -634,12 +632,12 @@ export function OrgDepartmentsTab({
               }
             }}>
               <SelectTrigger>
-                <SelectValue placeholder="Select a department" />
+                <SelectValue placeholder={t('orgDepartmentsTab.selectDeptPlaceholder')} />
               </SelectTrigger>
               <SelectContent>
                 {departments.map(dept => (
                   <SelectItem key={dept.id} value={dept.id}>
-                    {dept.name} ({dept.memberCount} members)
+                    {t('orgDepartmentsTab.deptMembersCount', { name: dept.name, count: dept.memberCount })}
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -647,7 +645,7 @@ export function OrgDepartmentsTab({
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setAssignOpen(false)}>
-              Cancel
+              {t('orgDepartmentsTab.cancel')}
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -138,7 +138,45 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "Apa yang ada di pikiranmu?",
+    "identifySubheading": "Tuliskan kekhawatiran yang memenuhi pikiranmu",
+    "continueBtn": "Lanjutkan",
+    "actionableHeading": "Bisakah kamu melakukan sesuatu tentang itu?",
+    "actionableSubheading": "Adakah tindakan yang ada dalam kendalimu?",
+    "yesICanAct": "Ya, aku bisa bertindak",
+    "planConcreteSteps": "Rencanakan langkah konkret",
+    "noICant": "Tidak, aku tidak bisa",
+    "practiceLettingGo": "Berlatih melepaskan",
+    "back": "Kembali",
+    "actionPlanHeading": "Apa yang bisa kamu lakukan?",
+    "actionPlanSubheading": "Tuliskan tindakan spesifik yang bisa kamu ambil, dan kapan",
+    "actionPlanPlaceholder": "1. Aku akan...\n2. Batas waktu:\n3. Langkah kecil pertama:",
+    "complete": "Selesai",
+    "letGoHeading": "Pilih strategi melepaskan",
+    "letGoSubheading": "Karena kamu tidak bisa mengendalikan ini, bagaimana kamu akan melepaskannya?",
+    "wellDone": "Bagus sekali!",
+    "workThroughAnother": "Kerjakan kekhawatiran lain",
+    "toastSavedTitle": "Sesi disimpan",
+    "toastSavedDescription": "Refleksi pohon kekhawatiranmu telah disimpan.",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Terima ketidakpastian",
+        "description": "Akui bahwa beberapa hal di luar kendalimu"
+      },
+      "distract": {
+        "label": "Pengalihan yang sehat",
+        "description": "Alihkan perhatian ke sesuatu yang menarik"
+      },
+      "ground": {
+        "label": "Kembali ke saat ini",
+        "description": "Gunakan grounding untuk kembali ke saat ini"
+      },
+      "schedule": {
+        "label": "Jadwalkan waktu khawatir",
+        "description": "Tetapkan waktu tertentu untuk meninjau kembali kekhawatiran ini"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "Kritikus batin berkata:",
+    "compassionateTranslationLabel": "Terjemahan penuh kasih:",
+    "tryThis": "Coba ini:",
+    "nextTip": "Tips berikutnya",
+    "saveToLibrary": "Simpan ke pustaka",
+    "needInspiration": "Butuh inspirasi? Coba contoh:",
+    "yourKinderVocabulary": "Kosakata lembutmu",
+    "noTranslationsSaved": "Belum ada terjemahan yang disimpan",
+    "startTranslating": "Mulai menerjemahkan",
+    "toastSavedTitle": "Terjemahan disimpan",
+    "toastSavedDescription": "Ditambahkan ke pustaka kosakata lembutmu.",
+    "toastDeletedTitle": "Dihapus",
+    "toastDeletedDescription": "Terjemahan dihapus."
   },
   "sessionPrep": {
     "title": "Session Prep",

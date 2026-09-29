@@ -481,5 +481,36 @@
       "disableFailedTitle": "Konnte nicht deaktiviert werden",
       "disabledTitle": "Zwei-Schritt-Verifizierung ausgeschaltet"
     }
+  },
+  "securitySettings": {
+    "title": "Sicherheit",
+    "description": "Verwalte die Sicherheitseinstellungen deines Kontos.",
+    "otherDevices": "Andere Geräte",
+    "otherDevicesDescription": "Melde dich überall außer hier ab",
+    "signingOut": "Wird abgemeldet…",
+    "signOutOthers": "Andere abmelden",
+    "password": "Passwort",
+    "passwordDescription": "Ändere dein Kontopasswort",
+    "change": "Ändern",
+    "changePasswordTitle": "Passwort ändern",
+    "changePasswordDescription": "Gib ein neues Passwort für dein Konto ein.",
+    "newPassword": "Neues Passwort",
+    "newPasswordPlaceholder": "Neues Passwort eingeben",
+    "confirmPassword": "Passwort bestätigen",
+    "confirmPasswordPlaceholder": "Neues Passwort bestätigen",
+    "cancel": "Abbrechen",
+    "updating": "Wird aktualisiert...",
+    "updatePassword": "Passwort aktualisieren",
+    "error": "Fehler",
+    "toastSignedOutOthersTitle": "Andere Geräte abgemeldet",
+    "toastSignedOutOthersDescription": "Alle anderen Sitzungen wurden beendet. Dieses Gerät bleibt angemeldet.",
+    "toastSignOutFailedDescription": "Andere Geräte konnten nicht abgemeldet werden. Bitte versuche es erneut.",
+    "toastPasswordTooShortTitle": "Passwort zu kurz",
+    "toastPasswordTooShortDescription": "Das Passwort muss mindestens 6 Zeichen lang sein.",
+    "toastPasswordsDontMatchTitle": "Passwörter stimmen nicht überein",
+    "toastPasswordsDontMatchDescription": "Bitte stelle sicher, dass beide Passwörter übereinstimmen.",
+    "toastPasswordUpdatedTitle": "Passwort aktualisiert",
+    "toastPasswordUpdatedDescription": "Dein Passwort wurde erfolgreich geändert.",
+    "toastUpdateFailedDescription": "Passwort konnte nicht aktualisiert werden. Bitte versuche es erneut."
   }
 }

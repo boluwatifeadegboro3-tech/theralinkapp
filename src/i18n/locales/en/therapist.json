@@ -500,7 +500,22 @@
     "generatedAgo": "Generated {{time}} ago",
     "noClientSelected": "Select a client above to generate session prep.",
     "cachedLabel": "Cached. generated {{time}} ago",
-    "loadedFromCache": "Loaded from cache"
+    "loadedFromCache": "Loaded from cache",
+    "snapshotLabel": "Session Snapshot. Last 7 Days",
+    "clientFallback": "Client",
+    "externalSuffix": " (External)",
+    "couldNotSaveTitle": "Could not save",
+    "couldNotSaveDescription": "Please try again.",
+    "sections": {
+      "quickOverview": "Quick Overview",
+      "keyPatterns": "Key Patterns",
+      "keyTriggersStressors": "Key Triggers & Stressors",
+      "suggestedSessionTopics": "Suggested Session Topics",
+      "progressStrengths": "Progress & Strengths",
+      "areasOfConcern": "Areas of Concern",
+      "notes": "Notes",
+      "generalSummary": "General Summary"
+    }
   },
   "insights": {
     "title": "Client Insights",
@@ -2525,5 +2540,28 @@
   },
   "common": {
     "error": "Error"
+  },
+  "scheduleVideoModal": {
+    "title": "Schedule Video Session",
+    "cancel": "Cancel",
+    "scheduleWithPrefix": "Schedule a video session with",
+    "secureLinkNotice": "A secure video link will be generated. Both parties join from their browser via Jitsi Meet. no app required.",
+    "dateLabel": "Date",
+    "selectDate": "Select date",
+    "hourLabel": "Hour",
+    "minLabel": "Min",
+    "durationLabel": "Duration",
+    "duration30": "30 minutes",
+    "duration45": "45 minutes",
+    "duration60": "60 minutes",
+    "duration90": "90 minutes",
+    "notesLabel": "Notes (optional)",
+    "notesPlaceholder": "Add any notes for the session...",
+    "scheduleSessionBtn": "Schedule Session",
+    "toastSelectDateTitle": "Select a date",
+    "toastSelectDateDescription": "Please select a date for the session",
+    "toastInvalidTimeTitle": "Invalid time",
+    "toastInvalidTimeDescription": "Please select a future date and time",
+    "toastScheduleFailedDescription": "Failed to schedule video session"
   }
 }

@@ -197,5 +197,18 @@
       "Mình chỉ cần trút bầu tâm sự",
       "Ở lại với mình một chút nhé"
     ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Lỗi nhập giọng nói",
+    "voiceErrors": {
+      "notAllowed": "Quyền truy cập micrô bị từ chối. Vui lòng bật trong cài đặt trình duyệt.",
+      "noSpeech": "Không phát hiện giọng nói. Vui lòng thử lại.",
+      "audioCapture": "Không tìm thấy micrô. Vui lòng kiểm tra thiết bị của bạn.",
+      "network": "Lỗi mạng. Vui lòng kiểm tra kết nối của bạn.",
+      "default": "Nhập giọng nói thất bại. Vui lòng thử lại."
+    },
+    "transcribing": "Đang phiên âm...",
+    "listeningSpeakNow": "Đang lắng nghe... hãy nói ngay bây giờ",
+    "aiDisclaimer": "Theralink có thể mắc lỗi. Không thay thế cho chăm sóc chuyên nghiệp."
   }
 }

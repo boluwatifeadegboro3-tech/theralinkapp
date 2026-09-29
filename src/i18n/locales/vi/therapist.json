@@ -322,7 +322,22 @@
     "generatedAgo": "Được tạo {{time}} trước",
     "noClientSelected": "Chọn một khách hàng ở trên để tạo bản chuẩn bị buổi trị liệu.",
     "cachedLabel": "Đã lưu bộ nhớ đệm. Được tạo {{time}} trước",
-    "loadedFromCache": "Đã tải từ bộ nhớ đệm"
+    "loadedFromCache": "Đã tải từ bộ nhớ đệm",
+    "snapshotLabel": "Tổng quan phiên. 7 ngày qua",
+    "clientFallback": "Khách hàng",
+    "externalSuffix": " (Bên ngoài)",
+    "couldNotSaveTitle": "Không thể lưu",
+    "couldNotSaveDescription": "Vui lòng thử lại.",
+    "sections": {
+      "quickOverview": "Tổng quan nhanh",
+      "keyPatterns": "Các mẫu hình chính",
+      "keyTriggersStressors": "Các yếu tố kích hoạt & căng thẳng chính",
+      "suggestedSessionTopics": "Chủ đề phiên được đề xuất",
+      "progressStrengths": "Tiến độ & điểm mạnh",
+      "areasOfConcern": "Các lĩnh vực đáng lo ngại",
+      "notes": "Ghi chú",
+      "generalSummary": "Tóm tắt chung"
+    }
   },
   "insights": {
     "title": "Thông tin chi tiết về khách hàng",
@@ -2525,5 +2540,28 @@
   },
   "common": {
     "error": "Lỗi"
+  },
+  "scheduleVideoModal": {
+    "title": "Lên lịch phiên video",
+    "cancel": "Hủy",
+    "scheduleWithPrefix": "Lên lịch phiên video với",
+    "secureLinkNotice": "Một liên kết video an toàn sẽ được tạo. Cả hai bên tham gia từ trình duyệt của họ qua Jitsi Meet, không cần ứng dụng.",
+    "dateLabel": "Ngày",
+    "selectDate": "Chọn ngày",
+    "hourLabel": "Giờ",
+    "minLabel": "Phút",
+    "durationLabel": "Thời lượng",
+    "duration30": "30 phút",
+    "duration45": "45 phút",
+    "duration60": "60 phút",
+    "duration90": "90 phút",
+    "notesLabel": "Ghi chú (tùy chọn)",
+    "notesPlaceholder": "Thêm ghi chú cho phiên này...",
+    "scheduleSessionBtn": "Lên lịch phiên",
+    "toastSelectDateTitle": "Chọn một ngày",
+    "toastSelectDateDescription": "Vui lòng chọn một ngày cho phiên này",
+    "toastInvalidTimeTitle": "Thời gian không hợp lệ",
+    "toastInvalidTimeDescription": "Vui lòng chọn ngày và giờ trong tương lai",
+    "toastScheduleFailedDescription": "Không thể lên lịch phiên video"
   }
 }

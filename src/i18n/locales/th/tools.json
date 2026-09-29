@@ -138,7 +138,45 @@
     "yes": "ใช่",
     "no": "ไม่",
     "whatCanYouDo": "คุณสามารถทำอะไรกับมันได้บ้าง?",
-    "startOver": "เริ่มต้นใหม่"
+    "startOver": "เริ่มต้นใหม่",
+    "identifyHeading": "คุณกำลังคิดอะไรอยู่?",
+    "identifySubheading": "เขียนความกังวลที่ครอบครองพื้นที่ในใจคุณ",
+    "continueBtn": "ดำเนินการต่อ",
+    "actionableHeading": "คุณทำอะไรกับเรื่องนี้ได้ไหม?",
+    "actionableSubheading": "มีการกระทำใดที่อยู่ในการควบคุมของคุณหรือไม่?",
+    "yesICanAct": "ใช่ ฉันสามารถลงมือทำได้",
+    "planConcreteSteps": "วางแผนขั้นตอนที่ชัดเจน",
+    "noICant": "ไม่ ฉันทำไม่ได้",
+    "practiceLettingGo": "ฝึกการปล่อยวาง",
+    "back": "ย้อนกลับ",
+    "actionPlanHeading": "คุณสามารถทำอะไรได้บ้าง?",
+    "actionPlanSubheading": "เขียนการกระทำที่ชัดเจนที่คุณสามารถทำได้ และเมื่อไร",
+    "actionPlanPlaceholder": "1. ฉันจะ...\n2. ภายในเมื่อไร:\n3. ก้าวเล็กๆ แรก:",
+    "complete": "เสร็จสิ้น",
+    "letGoHeading": "เลือกกลยุทธ์การปล่อยวาง",
+    "letGoSubheading": "เนื่องจากคุณควบคุมสิ่งนี้ไม่ได้ คุณจะปล่อยวางมันอย่างไร?",
+    "wellDone": "ทำได้ดีมาก!",
+    "workThroughAnother": "จัดการกับความกังวลอื่น",
+    "toastSavedTitle": "บันทึกเซสชันแล้ว",
+    "toastSavedDescription": "การไตร่ตรองต้นไม้ความกังวลของคุณถูกบันทึกแล้ว",
+    "letGoStrategies": {
+      "accept": {
+        "label": "ยอมรับความไม่แน่นอน",
+        "description": "ยอมรับว่าบางสิ่งอยู่นอกเหนือการควบคุมของคุณ"
+      },
+      "distract": {
+        "label": "การเบี่ยงเบนความสนใจที่ดีต่อสุขภาพ",
+        "description": "เปลี่ยนความสนใจไปยังสิ่งที่น่าสนใจ"
+      },
+      "ground": {
+        "label": "กลับสู่ปัจจุบัน",
+        "description": "ใช้การกราวด์ดิ้งเพื่อกลับมาสู่ปัจจุบัน"
+      },
+      "schedule": {
+        "label": "กำหนดเวลาสำหรับความกังวล",
+        "description": "กำหนดเวลาที่แน่นอนเพื่อกลับมาพิจารณาความกังวลนี้อีกครั้ง"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "วงจรความวิตกกังวล",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "บันทึกการแปลแล้ว!",
-    "journal": "บันทึก"
+    "journal": "บันทึก",
+    "innerCriticSays": "นักวิจารณ์ภายในพูดว่า:",
+    "compassionateTranslationLabel": "การแปลด้วยความเมตตา:",
+    "tryThis": "ลองสิ่งนี้:",
+    "nextTip": "เคล็ดลับถัดไป",
+    "saveToLibrary": "บันทึกลงคลัง",
+    "needInspiration": "ต้องการแรงบันดาลใจ? ลองดูตัวอย่าง:",
+    "yourKinderVocabulary": "คลังคำศัพท์ที่อ่อนโยนของคุณ",
+    "noTranslationsSaved": "ยังไม่มีการแปลที่บันทึกไว้",
+    "startTranslating": "เริ่มแปล",
+    "toastSavedTitle": "บันทึกการแปลแล้ว",
+    "toastSavedDescription": "เพิ่มลงในคลังคำศัพท์ที่อ่อนโยนของคุณแล้ว",
+    "toastDeletedTitle": "ลบแล้ว",
+    "toastDeletedDescription": "ลบการแปลแล้ว"
   },
   "sessionPrep": {
     "title": "เตรียมเซสชัน",

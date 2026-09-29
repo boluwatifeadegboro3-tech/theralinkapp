@@ -500,7 +500,22 @@
     "generatedAgo": "สร้างเมื่อ {{time}} ที่แล้ว",
     "noClientSelected": "เลือกผู้รับบริการด้านบนเพื่อสร้างการเตรียมเซสชัน",
     "cachedLabel": "แคชไว้ สร้างเมื่อ {{time}} ที่แล้ว",
-    "loadedFromCache": "โหลดจากแคช"
+    "loadedFromCache": "โหลดจากแคช",
+    "snapshotLabel": "ภาพรวมเซสชัน. 7 วันที่ผ่านมา",
+    "clientFallback": "ลูกค้า",
+    "externalSuffix": " (ภายนอก)",
+    "couldNotSaveTitle": "ไม่สามารถบันทึกได้",
+    "couldNotSaveDescription": "โปรดลองอีกครั้ง",
+    "sections": {
+      "quickOverview": "ภาพรวมด่วน",
+      "keyPatterns": "รูปแบบสำคัญ",
+      "keyTriggersStressors": "ตัวกระตุ้นและความเครียดสำคัญ",
+      "suggestedSessionTopics": "หัวข้อเซสชันที่แนะนำ",
+      "progressStrengths": "ความก้าวหน้าและจุดแข็ง",
+      "areasOfConcern": "ประเด็นที่น่ากังวล",
+      "notes": "บันทึก",
+      "generalSummary": "สรุปทั่วไป"
+    }
   },
   "insights": {
     "title": "ข้อมูลเชิงลึกของผู้รับบริการ",
@@ -2525,5 +2540,28 @@
   },
   "common": {
     "error": "ข้อผิดพลาด"
+  },
+  "scheduleVideoModal": {
+    "title": "จัดตารางเซสชันวิดีโอ",
+    "cancel": "ยกเลิก",
+    "scheduleWithPrefix": "จัดตารางเซสชันวิดีโอกับ",
+    "secureLinkNotice": "ลิงก์วิดีโอที่ปลอดภัยจะถูกสร้างขึ้น ทั้งสองฝ่ายเข้าร่วมจากเบราว์เซอร์ผ่าน Jitsi Meet โดยไม่ต้องใช้แอป",
+    "dateLabel": "วันที่",
+    "selectDate": "เลือกวันที่",
+    "hourLabel": "ชั่วโมง",
+    "minLabel": "นาที",
+    "durationLabel": "ระยะเวลา",
+    "duration30": "30 นาที",
+    "duration45": "45 นาที",
+    "duration60": "60 นาที",
+    "duration90": "90 นาที",
+    "notesLabel": "บันทึก (ไม่บังคับ)",
+    "notesPlaceholder": "เพิ่มบันทึกสำหรับเซสชันนี้...",
+    "scheduleSessionBtn": "จัดตารางเซสชัน",
+    "toastSelectDateTitle": "เลือกวันที่",
+    "toastSelectDateDescription": "โปรดเลือกวันที่สำหรับเซสชันนี้",
+    "toastInvalidTimeTitle": "เวลาไม่ถูกต้อง",
+    "toastInvalidTimeDescription": "โปรดเลือกวันที่และเวลาในอนาคต",
+    "toastScheduleFailedDescription": "ไม่สามารถจัดตารางเซสชันวิดีโอได้"
   }
 }

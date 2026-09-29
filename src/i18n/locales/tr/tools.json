@@ -138,7 +138,45 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "Aklında ne var?",
+    "identifySubheading": "Zihinsel alanını kaplayan endişeyi yaz",
+    "continueBtn": "Devam et",
+    "actionableHeading": "Bu konuda bir şey yapabilir misin?",
+    "actionableSubheading": "Kontrolünde olan bir eylem var mı?",
+    "yesICanAct": "Evet, harekete geçebilirim",
+    "planConcreteSteps": "Somut adımlar planla",
+    "noICant": "Hayır, yapamam",
+    "practiceLettingGo": "Bırakmayı pratik et",
+    "back": "Geri",
+    "actionPlanHeading": "Ne yapabilirsin?",
+    "actionPlanSubheading": "Atabileceğin somut eylemleri ve ne zaman yapacağını yaz",
+    "actionPlanPlaceholder": "1. Yapacağım...\n2. Ne zamana kadar:\n3. İlk küçük adım:",
+    "complete": "Tamamla",
+    "letGoHeading": "Bırakma stratejisi seç",
+    "letGoSubheading": "Bunu kontrol edemeyeceğine göre, nasıl bırakacaksın?",
+    "wellDone": "Aferin!",
+    "workThroughAnother": "Başka bir endişeyi ele al",
+    "toastSavedTitle": "Oturum kaydedildi",
+    "toastSavedDescription": "Endişe ağacı yansıtman kaydedildi.",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Belirsizliği kabul et",
+        "description": "Bazı şeylerin kontrolünün dışında olduğunu kabul et"
+      },
+      "distract": {
+        "label": "Sağlıklı dikkat dağıtma",
+        "description": "Dikkatini ilgi çekici bir şeye yönlendir"
+      },
+      "ground": {
+        "label": "Şimdiye dön",
+        "description": "Şimdiye dönmek için topraklamayı kullan"
+      },
+      "schedule": {
+        "label": "Endişe zamanı planla",
+        "description": "Bu endişeyi tekrar ele almak için belirli bir zaman belirle"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "İç eleştirmen diyor ki:",
+    "compassionateTranslationLabel": "Şefkatli çeviri:",
+    "tryThis": "Bunu dene:",
+    "nextTip": "Sonraki ipucu",
+    "saveToLibrary": "Kütüphaneye kaydet",
+    "needInspiration": "İlhama mı ihtiyacın var? Bir örnek dene:",
+    "yourKinderVocabulary": "Daha nazik kelime hazinen",
+    "noTranslationsSaved": "Henüz kaydedilmiş çeviri yok",
+    "startTranslating": "Çevirmeye başla",
+    "toastSavedTitle": "Çeviri kaydedildi",
+    "toastSavedDescription": "Nazik kelime kütüphanene eklendi.",
+    "toastDeletedTitle": "Silindi",
+    "toastDeletedDescription": "Çeviri kaldırıldı."
   },
   "sessionPrep": {
     "title": "Session Prep",

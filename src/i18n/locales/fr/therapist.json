@@ -291,7 +291,22 @@
     "generatedAgo": "Généré il y a {{time}}",
     "noClientSelected": "Sélectionnez un client pour générer la préparation.",
     "cachedLabel": "En cache. généré il y a {{time}}",
-    "loadedFromCache": "Chargé depuis le cache"
+    "loadedFromCache": "Chargé depuis le cache",
+    "snapshotLabel": "Aperçu de la séance. 7 derniers jours",
+    "clientFallback": "Client",
+    "externalSuffix": " (Externe)",
+    "couldNotSaveTitle": "Impossible d'enregistrer",
+    "couldNotSaveDescription": "Veuillez réessayer.",
+    "sections": {
+      "quickOverview": "Aperçu rapide",
+      "keyPatterns": "Schémas clés",
+      "keyTriggersStressors": "Déclencheurs et facteurs de stress clés",
+      "suggestedSessionTopics": "Sujets suggérés pour la séance",
+      "progressStrengths": "Progrès et forces",
+      "areasOfConcern": "Points de vigilance",
+      "notes": "Notes",
+      "generalSummary": "Résumé général"
+    }
   },
   "insights": {
     "title": "Insights Client",
@@ -2525,5 +2540,28 @@
   },
   "common": {
     "error": "Erreur"
+  },
+  "scheduleVideoModal": {
+    "title": "Planifier une séance vidéo",
+    "cancel": "Annuler",
+    "scheduleWithPrefix": "Planifier une séance vidéo avec",
+    "secureLinkNotice": "Un lien vidéo sécurisé sera généré. Les deux parties rejoignent depuis leur navigateur via Jitsi Meet, sans application requise.",
+    "dateLabel": "Date",
+    "selectDate": "Sélectionner une date",
+    "hourLabel": "Heure",
+    "minLabel": "Min",
+    "durationLabel": "Durée",
+    "duration30": "30 minutes",
+    "duration45": "45 minutes",
+    "duration60": "60 minutes",
+    "duration90": "90 minutes",
+    "notesLabel": "Notes (facultatif)",
+    "notesPlaceholder": "Ajoute des notes pour la séance...",
+    "scheduleSessionBtn": "Planifier la séance",
+    "toastSelectDateTitle": "Sélectionne une date",
+    "toastSelectDateDescription": "Veuillez sélectionner une date pour la séance",
+    "toastInvalidTimeTitle": "Heure invalide",
+    "toastInvalidTimeDescription": "Veuillez sélectionner une date et une heure futures",
+    "toastScheduleFailedDescription": "Échec de la planification de la séance vidéo"
   }
 }

@@ -197,5 +197,18 @@
       "Muszę po prostu to z siebie wyrzucić",
       "Zostań ze mną chwilę"
     ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Błąd wprowadzania głosowego",
+    "voiceErrors": {
+      "notAllowed": "Odmówiono dostępu do mikrofonu. Włącz go w ustawieniach przeglądarki.",
+      "noSpeech": "Nie wykryto mowy. Spróbuj ponownie.",
+      "audioCapture": "Nie znaleziono mikrofonu. Sprawdź swoje urządzenie.",
+      "network": "Błąd sieci. Sprawdź swoje połączenie.",
+      "default": "Wprowadzanie głosowe nie powiodło się. Spróbuj ponownie."
+    },
+    "transcribing": "Transkrybowanie...",
+    "listeningSpeakNow": "Słucham... mów teraz",
+    "aiDisclaimer": "Theralink może popełniać błędy. Nie zastępuje profesjonalnej opieki."
   }
 }

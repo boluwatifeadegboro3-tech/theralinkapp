@@ -20,6 +20,19 @@
     "title": "Chat with Thera",
     "backToDashboard": "Dashboard"
   },
+  "chatInput": {
+    "voiceErrorTitle": "Voice input error",
+    "voiceErrors": {
+      "notAllowed": "Microphone access denied. Please enable it in your browser settings.",
+      "noSpeech": "No speech detected. Please try again.",
+      "audioCapture": "No microphone found. Please check your device.",
+      "network": "Network error. Please check your connection.",
+      "default": "Voice input failed. Please try again."
+    },
+    "transcribing": "Transcribing...",
+    "listeningSpeakNow": "Listening... speak now",
+    "aiDisclaimer": "Theralink can make mistakes. Not a substitute for professional care."
+  },
   "chat": {
     "placeholder": "Message Thera...",
     "limitReachedPlaceholder": "Daily limit reached - upgrade to continue",

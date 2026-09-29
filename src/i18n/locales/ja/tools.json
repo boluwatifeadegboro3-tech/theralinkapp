@@ -138,7 +138,45 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "何を考えていますか？",
+    "identifySubheading": "心を占めている心配事を書き出してください",
+    "continueBtn": "続ける",
+    "actionableHeading": "それについて何かできますか？",
+    "actionableSubheading": "あなたのコントロール下にある行動はありますか？",
+    "yesICanAct": "はい、行動できます",
+    "planConcreteSteps": "具体的な手順を計画する",
+    "noICant": "いいえ、できません",
+    "practiceLettingGo": "手放す練習をする",
+    "back": "戻る",
+    "actionPlanHeading": "何ができますか？",
+    "actionPlanSubheading": "取れる具体的な行動と、いつまでに行うかを書いてください",
+    "actionPlanPlaceholder": "1. 私は...\n2. いつまでに：\n3. 最初の小さな一歩：",
+    "complete": "完了",
+    "letGoHeading": "手放す戦略を選ぶ",
+    "letGoSubheading": "これをコントロールできないなら、どのように手放しますか？",
+    "wellDone": "よくできました！",
+    "workThroughAnother": "他の心配事に取り組む",
+    "toastSavedTitle": "セッションを保存しました",
+    "toastSavedDescription": "あなたのワリーツリーの振り返りが保存されました。",
+    "letGoStrategies": {
+      "accept": {
+        "label": "不確実性を受け入れる",
+        "description": "自分のコントロールを超えていることがあると認める"
+      },
+      "distract": {
+        "label": "健全な気晴らし",
+        "description": "興味を引く何かに注意を向け直す"
+      },
+      "ground": {
+        "label": "今に戻る",
+        "description": "グラウンディングを使って今この瞬間に戻る"
+      },
+      "schedule": {
+        "label": "心配する時間を決める",
+        "description": "この心配事に戻る特定の時間を設定する"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "内なる批評家はこう言う：",
+    "compassionateTranslationLabel": "思いやりのある言い換え：",
+    "tryThis": "これを試してみて：",
+    "nextTip": "次のヒント",
+    "saveToLibrary": "ライブラリに保存",
+    "needInspiration": "インスピレーションが必要？例を試してみて：",
+    "yourKinderVocabulary": "あなたの優しい言葉集",
+    "noTranslationsSaved": "まだ保存された言い換えはありません",
+    "startTranslating": "言い換えを始める",
+    "toastSavedTitle": "言い換えを保存しました",
+    "toastSavedDescription": "あなたの優しい言葉集に追加されました。",
+    "toastDeletedTitle": "削除しました",
+    "toastDeletedDescription": "言い換えを削除しました。"
   },
   "sessionPrep": {
     "title": "Session Prep",

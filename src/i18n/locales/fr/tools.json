@@ -138,7 +138,45 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "Qu'est-ce qui te préoccupe ?",
+    "identifySubheading": "Note l'inquiétude qui occupe ton esprit",
+    "continueBtn": "Continuer",
+    "actionableHeading": "Peux-tu faire quelque chose ?",
+    "actionableSubheading": "Y a-t-il une action à ta portée ?",
+    "yesICanAct": "Oui, je peux agir",
+    "planConcreteSteps": "Planifier des étapes concrètes",
+    "noICant": "Non, je ne peux pas",
+    "practiceLettingGo": "Pratiquer le lâcher-prise",
+    "back": "Retour",
+    "actionPlanHeading": "Que peux-tu faire ?",
+    "actionPlanSubheading": "Note des actions précises que tu peux entreprendre, et quand",
+    "actionPlanPlaceholder": "1. Je vais...\n2. D'ici quand :\n3. Premier petit pas :",
+    "complete": "Terminer",
+    "letGoHeading": "Choisis une stratégie de lâcher-prise",
+    "letGoSubheading": "Puisque tu ne peux pas contrôler cela, comment vas-tu le relâcher ?",
+    "wellDone": "Bien joué !",
+    "workThroughAnother": "Traiter une autre inquiétude",
+    "toastSavedTitle": "Séance enregistrée",
+    "toastSavedDescription": "Ta réflexion sur l'arbre des inquiétudes a été enregistrée.",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Accepter l'incertitude",
+        "description": "Reconnais que certaines choses échappent à ton contrôle"
+      },
+      "distract": {
+        "label": "Distraction saine",
+        "description": "Redirige ton attention vers quelque chose d'engageant"
+      },
+      "ground": {
+        "label": "Revenir au présent",
+        "description": "Utilise l'ancrage pour revenir à maintenant"
+      },
+      "schedule": {
+        "label": "Programmer un moment d'inquiétude",
+        "description": "Fixe un moment précis pour revenir sur cette inquiétude"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "Le critique intérieur dit :",
+    "compassionateTranslationLabel": "Traduction bienveillante :",
+    "tryThis": "Essaie ceci :",
+    "nextTip": "Astuce suivante",
+    "saveToLibrary": "Enregistrer dans la bibliothèque",
+    "needInspiration": "Besoin d'inspiration ? Essaie un exemple :",
+    "yourKinderVocabulary": "Ton vocabulaire plus doux",
+    "noTranslationsSaved": "Aucune traduction enregistrée pour l'instant",
+    "startTranslating": "Commencer à traduire",
+    "toastSavedTitle": "Traduction enregistrée",
+    "toastSavedDescription": "Ajoutée à ta bibliothèque de vocabulaire bienveillant.",
+    "toastDeletedTitle": "Supprimé",
+    "toastDeletedDescription": "Traduction supprimée."
   },
   "sessionPrep": {
     "title": "Session Prep",

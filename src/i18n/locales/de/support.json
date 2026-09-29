@@ -197,5 +197,18 @@
       "Ich muss einfach nur Dampf ablassen",
       "Bleib kurz bei mir"
     ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Fehler bei der Spracheingabe",
+    "voiceErrors": {
+      "notAllowed": "Mikrofonzugriff verweigert. Bitte aktiviere ihn in deinen Browsereinstellungen.",
+      "noSpeech": "Keine Sprache erkannt. Bitte versuche es erneut.",
+      "audioCapture": "Kein Mikrofon gefunden. Bitte überprüfe dein Gerät.",
+      "network": "Netzwerkfehler. Bitte überprüfe deine Verbindung.",
+      "default": "Spracheingabe fehlgeschlagen. Bitte versuche es erneut."
+    },
+    "transcribing": "Wird transkribiert...",
+    "listeningSpeakNow": "Hört zu... sprich jetzt",
+    "aiDisclaimer": "Theralink kann Fehler machen. Kein Ersatz für professionelle Hilfe."
   }
 }

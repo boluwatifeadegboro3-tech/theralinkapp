@@ -481,5 +481,36 @@
       "disableFailedTitle": "تعذّر الإيقاف",
       "disabledTitle": "تم إيقاف التحقق بخطوتين"
     }
+  },
+  "securitySettings": {
+    "title": "الأمان",
+    "description": "إدارة إعدادات أمان حسابك.",
+    "otherDevices": "الأجهزة الأخرى",
+    "otherDevicesDescription": "تسجيل الخروج من كل مكان باستثناء هذا الجهاز",
+    "signingOut": "جارٍ تسجيل الخروج…",
+    "signOutOthers": "تسجيل خروج الأجهزة الأخرى",
+    "password": "كلمة المرور",
+    "passwordDescription": "غيّر كلمة مرور حسابك",
+    "change": "تغيير",
+    "changePasswordTitle": "تغيير كلمة المرور",
+    "changePasswordDescription": "أدخل كلمة مرور جديدة لحسابك.",
+    "newPassword": "كلمة المرور الجديدة",
+    "newPasswordPlaceholder": "أدخل كلمة المرور الجديدة",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "confirmPasswordPlaceholder": "أكّد كلمة المرور الجديدة",
+    "cancel": "إلغاء",
+    "updating": "جارٍ التحديث...",
+    "updatePassword": "تحديث كلمة المرور",
+    "error": "خطأ",
+    "toastSignedOutOthersTitle": "تم تسجيل خروج الأجهزة الأخرى",
+    "toastSignedOutOthersDescription": "تم إنهاء جميع الجلسات الأخرى. يبقى هذا الجهاز مسجلاً الدخول.",
+    "toastSignOutFailedDescription": "تعذر تسجيل خروج الأجهزة الأخرى. يرجى المحاولة مرة أخرى.",
+    "toastPasswordTooShortTitle": "كلمة المرور قصيرة جدًا",
+    "toastPasswordTooShortDescription": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.",
+    "toastPasswordsDontMatchTitle": "كلمتا المرور غير متطابقتين",
+    "toastPasswordsDontMatchDescription": "يرجى التأكد من تطابق كلمتي المرور.",
+    "toastPasswordUpdatedTitle": "تم تحديث كلمة المرور",
+    "toastPasswordUpdatedDescription": "تم تغيير كلمة مرورك بنجاح.",
+    "toastUpdateFailedDescription": "تعذر تحديث كلمة المرور. يرجى المحاولة مرة أخرى."
   }
 }

@@ -291,7 +291,22 @@
     "generatedAgo": "{{time}} पहले उत्पन्न किया गया",
     "noClientSelected": "सेशन की तैयारी उत्पन्न करने के लिए ऊपर एक क्लाइंट चुनें।",
     "cachedLabel": "कैश्ड. {{time}} पहले उत्पन्न किया गया",
-    "loadedFromCache": "कैश से लोड किया गया"
+    "loadedFromCache": "कैश से लोड किया गया",
+    "snapshotLabel": "सेशन स्नैपशॉट। पिछले 7 दिन",
+    "clientFallback": "क्लाइंट",
+    "externalSuffix": " (बाहरी)",
+    "couldNotSaveTitle": "सहेजा नहीं जा सका",
+    "couldNotSaveDescription": "कृपया पुनः प्रयास करें।",
+    "sections": {
+      "quickOverview": "त्वरित अवलोकन",
+      "keyPatterns": "मुख्य पैटर्न",
+      "keyTriggersStressors": "मुख्य ट्रिगर और तनाव कारक",
+      "suggestedSessionTopics": "सुझाए गए सेशन विषय",
+      "progressStrengths": "प्रगति और ताकतें",
+      "areasOfConcern": "चिंता के क्षेत्र",
+      "notes": "नोट्स",
+      "generalSummary": "सामान्य सारांश"
+    }
   },
   "insights": {
     "title": "क्लाइंट अंतर्दृष्टि",
@@ -2525,5 +2540,28 @@
   },
   "common": {
     "error": "त्रुटि"
+  },
+  "scheduleVideoModal": {
+    "title": "वीडियो सेशन शेड्यूल करें",
+    "cancel": "रद्द करें",
+    "scheduleWithPrefix": "इनके साथ वीडियो सेशन शेड्यूल करें",
+    "secureLinkNotice": "एक सुरक्षित वीडियो लिंक बनाया जाएगा। दोनों पक्ष अपने ब्राउज़र से Jitsi Meet के माध्यम से जुड़ेंगे, किसी ऐप की आवश्यकता नहीं है।",
+    "dateLabel": "तारीख",
+    "selectDate": "तारीख चुनें",
+    "hourLabel": "घंटा",
+    "minLabel": "मिनट",
+    "durationLabel": "अवधि",
+    "duration30": "30 मिनट",
+    "duration45": "45 मिनट",
+    "duration60": "60 मिनट",
+    "duration90": "90 मिनट",
+    "notesLabel": "नोट्स (वैकल्पिक)",
+    "notesPlaceholder": "सेशन के लिए कोई नोट्स जोड़ें...",
+    "scheduleSessionBtn": "सेशन शेड्यूल करें",
+    "toastSelectDateTitle": "एक तारीख चुनें",
+    "toastSelectDateDescription": "कृपया सेशन के लिए एक तारीख चुनें",
+    "toastInvalidTimeTitle": "अमान्य समय",
+    "toastInvalidTimeDescription": "कृपया भविष्य की तारीख और समय चुनें",
+    "toastScheduleFailedDescription": "वीडियो सेशन शेड्यूल करने में विफल"
   }
 }

@@ -481,5 +481,36 @@
       "disableFailedTitle": "Tidak dapat menonaktifkan",
       "disabledTitle": "Verifikasi dua langkah dimatikan"
     }
+  },
+  "securitySettings": {
+    "title": "Keamanan",
+    "description": "Kelola pengaturan keamanan akun Anda.",
+    "otherDevices": "Perangkat lain",
+    "otherDevicesDescription": "Keluar dari semua sesi kecuali ini",
+    "signingOut": "Sedang keluar…",
+    "signOutOthers": "Keluarkan perangkat lain",
+    "password": "Kata sandi",
+    "passwordDescription": "Ubah kata sandi akun Anda",
+    "change": "Ubah",
+    "changePasswordTitle": "Ubah Kata Sandi",
+    "changePasswordDescription": "Masukkan kata sandi baru untuk akun Anda.",
+    "newPassword": "Kata Sandi Baru",
+    "newPasswordPlaceholder": "Masukkan kata sandi baru",
+    "confirmPassword": "Konfirmasi Kata Sandi",
+    "confirmPasswordPlaceholder": "Konfirmasi kata sandi baru",
+    "cancel": "Batal",
+    "updating": "Memperbarui...",
+    "updatePassword": "Perbarui Kata Sandi",
+    "error": "Kesalahan",
+    "toastSignedOutOthersTitle": "Perangkat lain telah keluar",
+    "toastSignedOutOthersDescription": "Semua sesi lain telah diakhiri. Perangkat ini tetap masuk.",
+    "toastSignOutFailedDescription": "Tidak dapat mengeluarkan perangkat lain. Silakan coba lagi.",
+    "toastPasswordTooShortTitle": "Kata sandi terlalu pendek",
+    "toastPasswordTooShortDescription": "Kata sandi harus terdiri dari minimal 6 karakter.",
+    "toastPasswordsDontMatchTitle": "Kata sandi tidak cocok",
+    "toastPasswordsDontMatchDescription": "Pastikan kedua kata sandi cocok.",
+    "toastPasswordUpdatedTitle": "Kata sandi diperbarui",
+    "toastPasswordUpdatedDescription": "Kata sandi Anda telah berhasil diubah.",
+    "toastUpdateFailedDescription": "Tidak dapat memperbarui kata sandi. Silakan coba lagi."
   }
 }

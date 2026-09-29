@@ -291,7 +291,22 @@
     "generatedAgo": "Сгенерировано {{time}} назад",
     "noClientSelected": "Выберите клиента выше, чтобы сгенерировать подготовку к сессии.",
     "cachedLabel": "Кэшировано. сгенерировано {{time}} назад",
-    "loadedFromCache": "Загружено из кэша"
+    "loadedFromCache": "Загружено из кэша",
+    "snapshotLabel": "Обзор сессии. Последние 7 дней",
+    "clientFallback": "Клиент",
+    "externalSuffix": " (Внешний)",
+    "couldNotSaveTitle": "Не удалось сохранить",
+    "couldNotSaveDescription": "Попробуй ещё раз.",
+    "sections": {
+      "quickOverview": "Краткий обзор",
+      "keyPatterns": "Ключевые паттерны",
+      "keyTriggersStressors": "Ключевые триггеры и стрессоры",
+      "suggestedSessionTopics": "Предложенные темы сессии",
+      "progressStrengths": "Прогресс и сильные стороны",
+      "areasOfConcern": "Области беспокойства",
+      "notes": "Заметки",
+      "generalSummary": "Общее резюме"
+    }
   },
   "insights": {
     "title": "Аналитика клиентов",
@@ -2525,5 +2540,28 @@
   },
   "common": {
     "error": "Ошибка"
+  },
+  "scheduleVideoModal": {
+    "title": "Запланировать видеосессию",
+    "cancel": "Отмена",
+    "scheduleWithPrefix": "Запланировать видеосессию с",
+    "secureLinkNotice": "Будет создана защищённая видеоссылка. Обе стороны подключаются из браузера через Jitsi Meet, без необходимости приложения.",
+    "dateLabel": "Дата",
+    "selectDate": "Выбрать дату",
+    "hourLabel": "Час",
+    "minLabel": "Мин",
+    "durationLabel": "Продолжительность",
+    "duration30": "30 минут",
+    "duration45": "45 минут",
+    "duration60": "60 минут",
+    "duration90": "90 минут",
+    "notesLabel": "Заметки (необязательно)",
+    "notesPlaceholder": "Добавьте заметки к сессии...",
+    "scheduleSessionBtn": "Запланировать сессию",
+    "toastSelectDateTitle": "Выберите дату",
+    "toastSelectDateDescription": "Пожалуйста, выберите дату для сессии",
+    "toastInvalidTimeTitle": "Недопустимое время",
+    "toastInvalidTimeDescription": "Пожалуйста, выберите будущую дату и время",
+    "toastScheduleFailedDescription": "Не удалось запланировать видеосессию"
   }
 }

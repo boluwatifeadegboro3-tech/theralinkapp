@@ -197,5 +197,18 @@
       "Sadece içimi dökmem gerek",
       "Biraz yanımda kal"
     ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Ses girişi hatası",
+    "voiceErrors": {
+      "notAllowed": "Mikrofon erişimi reddedildi. Lütfen tarayıcı ayarlarınızdan etkinleştirin.",
+      "noSpeech": "Konuşma algılanmadı. Lütfen tekrar deneyin.",
+      "audioCapture": "Mikrofon bulunamadı. Lütfen cihazınızı kontrol edin.",
+      "network": "Ağ hatası. Lütfen bağlantınızı kontrol edin.",
+      "default": "Sesli giriş başarısız oldu. Lütfen tekrar deneyin."
+    },
+    "transcribing": "Yazıya dökülüyor...",
+    "listeningSpeakNow": "Dinleniyor... şimdi konuş",
+    "aiDisclaimer": "Theralink hata yapabilir. Profesyonel bakımın yerini tutmaz."
   }
 }

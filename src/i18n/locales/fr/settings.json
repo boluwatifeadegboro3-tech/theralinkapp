@@ -481,5 +481,36 @@
       "disableFailedTitle": "Impossible de désactiver",
       "disabledTitle": "Vérification en deux étapes désactivée"
     }
+  },
+  "securitySettings": {
+    "title": "Sécurité",
+    "description": "Gère les paramètres de sécurité de ton compte.",
+    "otherDevices": "Autres appareils",
+    "otherDevicesDescription": "Déconnecte-toi de toutes les sessions sauf celle-ci",
+    "signingOut": "Déconnexion…",
+    "signOutOthers": "Déconnecter les autres",
+    "password": "Mot de passe",
+    "passwordDescription": "Change le mot de passe de ton compte",
+    "change": "Modifier",
+    "changePasswordTitle": "Changer le mot de passe",
+    "changePasswordDescription": "Saisis un nouveau mot de passe pour ton compte.",
+    "newPassword": "Nouveau mot de passe",
+    "newPasswordPlaceholder": "Saisis le nouveau mot de passe",
+    "confirmPassword": "Confirmer le mot de passe",
+    "confirmPasswordPlaceholder": "Confirme le nouveau mot de passe",
+    "cancel": "Annuler",
+    "updating": "Mise à jour...",
+    "updatePassword": "Mettre à jour le mot de passe",
+    "error": "Erreur",
+    "toastSignedOutOthersTitle": "Autres appareils déconnectés",
+    "toastSignedOutOthersDescription": "Toutes les autres sessions ont été terminées. Cet appareil reste connecté.",
+    "toastSignOutFailedDescription": "Impossible de déconnecter les autres appareils. Réessaie.",
+    "toastPasswordTooShortTitle": "Mot de passe trop court",
+    "toastPasswordTooShortDescription": "Le mot de passe doit contenir au moins 6 caractères.",
+    "toastPasswordsDontMatchTitle": "Les mots de passe ne correspondent pas",
+    "toastPasswordsDontMatchDescription": "Assure-toi que les deux mots de passe correspondent.",
+    "toastPasswordUpdatedTitle": "Mot de passe mis à jour",
+    "toastPasswordUpdatedDescription": "Ton mot de passe a été changé avec succès.",
+    "toastUpdateFailedDescription": "Impossible de mettre à jour le mot de passe. Réessaie."
   }
 }

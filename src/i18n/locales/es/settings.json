@@ -481,5 +481,36 @@
       "disableFailedTitle": "No se pudo desactivar",
       "disabledTitle": "Verificación en dos pasos desactivada"
     }
+  },
+  "securitySettings": {
+    "title": "Seguridad",
+    "description": "Gestiona la configuración de seguridad de tu cuenta.",
+    "otherDevices": "Otros dispositivos",
+    "otherDevicesDescription": "Cierra sesión en todas partes excepto aquí",
+    "signingOut": "Cerrando sesión…",
+    "signOutOthers": "Cerrar otras sesiones",
+    "password": "Contraseña",
+    "passwordDescription": "Cambia la contraseña de tu cuenta",
+    "change": "Cambiar",
+    "changePasswordTitle": "Cambiar contraseña",
+    "changePasswordDescription": "Introduce una nueva contraseña para tu cuenta.",
+    "newPassword": "Nueva contraseña",
+    "newPasswordPlaceholder": "Introduce la nueva contraseña",
+    "confirmPassword": "Confirmar contraseña",
+    "confirmPasswordPlaceholder": "Confirma la nueva contraseña",
+    "cancel": "Cancelar",
+    "updating": "Actualizando...",
+    "updatePassword": "Actualizar contraseña",
+    "error": "Error",
+    "toastSignedOutOthersTitle": "Otros dispositivos desconectados",
+    "toastSignedOutOthersDescription": "Se han cerrado todas las demás sesiones. Este dispositivo permanece conectado.",
+    "toastSignOutFailedDescription": "No se pudo cerrar sesión en los otros dispositivos. Inténtalo de nuevo.",
+    "toastPasswordTooShortTitle": "Contraseña demasiado corta",
+    "toastPasswordTooShortDescription": "La contraseña debe tener al menos 6 caracteres.",
+    "toastPasswordsDontMatchTitle": "Las contraseñas no coinciden",
+    "toastPasswordsDontMatchDescription": "Asegúrate de que ambas contraseñas coincidan.",
+    "toastPasswordUpdatedTitle": "Contraseña actualizada",
+    "toastPasswordUpdatedDescription": "Tu contraseña se ha cambiado correctamente.",
+    "toastUpdateFailedDescription": "No se pudo actualizar la contraseña. Inténtalo de nuevo."
   }
 }

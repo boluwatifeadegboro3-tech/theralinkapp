@@ -481,5 +481,36 @@
       "disableFailedTitle": "Kon niet worden uitgeschakeld",
       "disabledTitle": "Tweestapsverificatie uitgeschakeld"
     }
+  },
+  "securitySettings": {
+    "title": "Beveiliging",
+    "description": "Beheer je accountbeveiligingsinstellingen.",
+    "otherDevices": "Andere apparaten",
+    "otherDevicesDescription": "Meld je overal af behalve hier",
+    "signingOut": "Afmelden…",
+    "signOutOthers": "Anderen afmelden",
+    "password": "Wachtwoord",
+    "passwordDescription": "Wijzig het wachtwoord van je account",
+    "change": "Wijzigen",
+    "changePasswordTitle": "Wachtwoord wijzigen",
+    "changePasswordDescription": "Voer een nieuw wachtwoord in voor je account.",
+    "newPassword": "Nieuw wachtwoord",
+    "newPasswordPlaceholder": "Voer nieuw wachtwoord in",
+    "confirmPassword": "Bevestig wachtwoord",
+    "confirmPasswordPlaceholder": "Bevestig nieuw wachtwoord",
+    "cancel": "Annuleren",
+    "updating": "Bijwerken...",
+    "updatePassword": "Wachtwoord bijwerken",
+    "error": "Fout",
+    "toastSignedOutOthersTitle": "Andere apparaten afgemeld",
+    "toastSignedOutOthersDescription": "Alle andere sessies zijn beëindigd. Dit apparaat blijft aangemeld.",
+    "toastSignOutFailedDescription": "Kan andere apparaten niet afmelden. Probeer het opnieuw.",
+    "toastPasswordTooShortTitle": "Wachtwoord te kort",
+    "toastPasswordTooShortDescription": "Het wachtwoord moet minstens 6 tekens bevatten.",
+    "toastPasswordsDontMatchTitle": "Wachtwoorden komen niet overeen",
+    "toastPasswordsDontMatchDescription": "Zorg ervoor dat beide wachtwoorden overeenkomen.",
+    "toastPasswordUpdatedTitle": "Wachtwoord bijgewerkt",
+    "toastPasswordUpdatedDescription": "Je wachtwoord is succesvol gewijzigd.",
+    "toastUpdateFailedDescription": "Kan wachtwoord niet bijwerken. Probeer het opnieuw."
   }
 }

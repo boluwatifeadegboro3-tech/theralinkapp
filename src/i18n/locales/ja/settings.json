@@ -481,5 +481,36 @@
       "disableFailedTitle": "無効にできませんでした",
       "disabledTitle": "2段階認証をオフにしました"
     }
+  },
+  "securitySettings": {
+    "title": "セキュリティ",
+    "description": "アカウントのセキュリティ設定を管理します。",
+    "otherDevices": "他のデバイス",
+    "otherDevicesDescription": "このデバイス以外のすべてのセッションからサインアウトします",
+    "signingOut": "サインアウト中…",
+    "signOutOthers": "他をサインアウト",
+    "password": "パスワード",
+    "passwordDescription": "アカウントのパスワードを変更します",
+    "change": "変更",
+    "changePasswordTitle": "パスワードを変更",
+    "changePasswordDescription": "アカウントの新しいパスワードを入力してください。",
+    "newPassword": "新しいパスワード",
+    "newPasswordPlaceholder": "新しいパスワードを入力",
+    "confirmPassword": "パスワードの確認",
+    "confirmPasswordPlaceholder": "新しいパスワードを確認",
+    "cancel": "キャンセル",
+    "updating": "更新中...",
+    "updatePassword": "パスワードを更新",
+    "error": "エラー",
+    "toastSignedOutOthersTitle": "他のデバイスをサインアウトしました",
+    "toastSignedOutOthersDescription": "他のすべてのセッションが終了しました。このデバイスはサインインしたままです。",
+    "toastSignOutFailedDescription": "他のデバイスをサインアウトできませんでした。もう一度お試しください。",
+    "toastPasswordTooShortTitle": "パスワードが短すぎます",
+    "toastPasswordTooShortDescription": "パスワードは6文字以上である必要があります。",
+    "toastPasswordsDontMatchTitle": "パスワードが一致しません",
+    "toastPasswordsDontMatchDescription": "両方のパスワードが一致していることを確認してください。",
+    "toastPasswordUpdatedTitle": "パスワードを更新しました",
+    "toastPasswordUpdatedDescription": "パスワードが正常に変更されました。",
+    "toastUpdateFailedDescription": "パスワードを更新できませんでした。もう一度お試しください。"
   }
 }

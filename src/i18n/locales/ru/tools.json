@@ -138,7 +138,45 @@
     "yes": "Да",
     "no": "Нет",
     "whatCanYouDo": "Что вы можете с этим сделать?",
-    "startOver": "Начать заново"
+    "startOver": "Начать заново",
+    "identifyHeading": "О чём ты думаешь?",
+    "identifySubheading": "Запиши тревогу, которая занимает место в твоей голове",
+    "continueBtn": "Продолжить",
+    "actionableHeading": "Можешь ли ты что-то с этим сделать?",
+    "actionableSubheading": "Есть ли действие в пределах твоего контроля?",
+    "yesICanAct": "Да, я могу действовать",
+    "planConcreteSteps": "Спланировать конкретные шаги",
+    "noICant": "Нет, не могу",
+    "practiceLettingGo": "Практиковать отпускание",
+    "back": "Назад",
+    "actionPlanHeading": "Что ты можешь сделать?",
+    "actionPlanSubheading": "Запиши конкретные действия, которые можешь предпринять, и когда",
+    "actionPlanPlaceholder": "1. Я сделаю...\n2. К какому сроку:\n3. Первый маленький шаг:",
+    "complete": "Завершить",
+    "letGoHeading": "Выбери стратегию отпускания",
+    "letGoSubheading": "Раз ты не можешь это контролировать, как ты это отпустишь?",
+    "wellDone": "Молодец!",
+    "workThroughAnother": "Разобрать другую тревогу",
+    "toastSavedTitle": "Сеанс сохранён",
+    "toastSavedDescription": "Твоя рефлексия дерева тревог сохранена.",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Принять неопределённость",
+        "description": "Признай, что некоторые вещи вне твоего контроля"
+      },
+      "distract": {
+        "label": "Здоровое отвлечение",
+        "description": "Перенаправь внимание на что-то увлекательное"
+      },
+      "ground": {
+        "label": "Вернуться в настоящее",
+        "description": "Используй заземление, чтобы вернуться в настоящий момент"
+      },
+      "schedule": {
+        "label": "Запланировать время для тревоги",
+        "description": "Назначь конкретное время, чтобы вернуться к этой тревоге"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "Цикл тревоги",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "Перевод сохранён!",
-    "journal": "Дневник"
+    "journal": "Дневник",
+    "innerCriticSays": "Внутренний критик говорит:",
+    "compassionateTranslationLabel": "Сострадательный перевод:",
+    "tryThis": "Попробуй это:",
+    "nextTip": "Следующая подсказка",
+    "saveToLibrary": "Сохранить в библиотеку",
+    "needInspiration": "Нужно вдохновение? Попробуй пример:",
+    "yourKinderVocabulary": "Твой добрый словарь",
+    "noTranslationsSaved": "Пока нет сохранённых переводов",
+    "startTranslating": "Начать переводить",
+    "toastSavedTitle": "Перевод сохранён",
+    "toastSavedDescription": "Добавлено в твою библиотеку добрых слов.",
+    "toastDeletedTitle": "Удалено",
+    "toastDeletedDescription": "Перевод удалён."
   },
   "sessionPrep": {
     "title": "Подготовка к сессии",

@@ -138,7 +138,45 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "¿Qué tienes en mente?",
+    "identifySubheading": "Escribe la preocupación que ocupa espacio mental",
+    "continueBtn": "Continuar",
+    "actionableHeading": "¿Puedes hacer algo al respecto?",
+    "actionableSubheading": "¿Hay alguna acción dentro de tu control?",
+    "yesICanAct": "Sí, puedo actuar",
+    "planConcreteSteps": "Planificar pasos concretos",
+    "noICant": "No, no puedo",
+    "practiceLettingGo": "Practicar el soltar",
+    "back": "Atrás",
+    "actionPlanHeading": "¿Qué puedes hacer?",
+    "actionPlanSubheading": "Escribe acciones específicas que puedas tomar, y cuándo",
+    "actionPlanPlaceholder": "1. Voy a...\n2. Para cuándo:\n3. Primer pequeño paso:",
+    "complete": "Completar",
+    "letGoHeading": "Elige una estrategia para soltar",
+    "letGoSubheading": "Ya que no puedes controlar esto, ¿cómo lo soltarás?",
+    "wellDone": "¡Bien hecho!",
+    "workThroughAnother": "Trabajar en otra preocupación",
+    "toastSavedTitle": "Sesión guardada",
+    "toastSavedDescription": "Tu reflexión del árbol de preocupaciones se ha guardado.",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Aceptar la incertidumbre",
+        "description": "Reconoce que algunas cosas están fuera de tu control"
+      },
+      "distract": {
+        "label": "Distracción saludable",
+        "description": "Redirige la atención hacia algo interesante"
+      },
+      "ground": {
+        "label": "Volver al presente",
+        "description": "Usa el grounding para regresar al ahora"
+      },
+      "schedule": {
+        "label": "Programar tiempo de preocupación",
+        "description": "Fija un momento específico para retomar esta preocupación"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "El crítico interior dice:",
+    "compassionateTranslationLabel": "Traducción compasiva:",
+    "tryThis": "Prueba esto:",
+    "nextTip": "Siguiente consejo",
+    "saveToLibrary": "Guardar en la biblioteca",
+    "needInspiration": "¿Necesitas inspiración? Prueba un ejemplo:",
+    "yourKinderVocabulary": "Tu vocabulario más amable",
+    "noTranslationsSaved": "Aún no hay traducciones guardadas",
+    "startTranslating": "Empezar a traducir",
+    "toastSavedTitle": "Traducción guardada",
+    "toastSavedDescription": "Añadida a tu biblioteca de vocabulario amable.",
+    "toastDeletedTitle": "Eliminado",
+    "toastDeletedDescription": "Traducción eliminada."
   },
   "sessionPrep": {
     "title": "Session Prep",

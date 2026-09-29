@@ -481,5 +481,36 @@
       "disabledTitle": "Двоетапну перевірку вимкнено"
     },
     "codePlaceholder": "123456"
+  },
+  "securitySettings": {
+    "title": "Безпека",
+    "description": "Керуй налаштуваннями безпеки свого облікового запису.",
+    "otherDevices": "Інші пристрої",
+    "otherDevicesDescription": "Вийти зі всіх сеансів, крім цього",
+    "signingOut": "Вихід…",
+    "signOutOthers": "Вийти на інших",
+    "password": "Пароль",
+    "passwordDescription": "Змінити пароль облікового запису",
+    "change": "Змінити",
+    "changePasswordTitle": "Змінити пароль",
+    "changePasswordDescription": "Введи новий пароль для свого облікового запису.",
+    "newPassword": "Новий пароль",
+    "newPasswordPlaceholder": "Введи новий пароль",
+    "confirmPassword": "Підтвердити пароль",
+    "confirmPasswordPlaceholder": "Підтвердь новий пароль",
+    "cancel": "Скасувати",
+    "updating": "Оновлення...",
+    "updatePassword": "Оновити пароль",
+    "error": "Помилка",
+    "toastSignedOutOthersTitle": "Інші пристрої вийшли з системи",
+    "toastSignedOutOthersDescription": "Усі інші сеанси завершено. Цей пристрій залишається в системі.",
+    "toastSignOutFailedDescription": "Не вдалося вийти з інших пристроїв. Спробуй ще раз.",
+    "toastPasswordTooShortTitle": "Пароль надто короткий",
+    "toastPasswordTooShortDescription": "Пароль має містити щонайменше 6 символів.",
+    "toastPasswordsDontMatchTitle": "Паролі не збігаються",
+    "toastPasswordsDontMatchDescription": "Переконайся, що обидва паролі збігаються.",
+    "toastPasswordUpdatedTitle": "Пароль оновлено",
+    "toastPasswordUpdatedDescription": "Твій пароль успішно змінено.",
+    "toastUpdateFailedDescription": "Не вдалося оновити пароль. Спробуй ще раз."
   }
 }

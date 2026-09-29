@@ -291,7 +291,22 @@
     "generatedAgo": "Generato {{time}} fa",
     "noClientSelected": "Seleziona un cliente sopra per generare la preparazione della sessione.",
     "cachedLabel": "In Cache. generato {{time}} fa",
-    "loadedFromCache": "Caricato dalla cache"
+    "loadedFromCache": "Caricato dalla cache",
+    "snapshotLabel": "Riepilogo sessione. Ultimi 7 giorni",
+    "clientFallback": "Cliente",
+    "externalSuffix": " (Esterno)",
+    "couldNotSaveTitle": "Impossibile salvare",
+    "couldNotSaveDescription": "Riprova.",
+    "sections": {
+      "quickOverview": "Panoramica rapida",
+      "keyPatterns": "Schemi chiave",
+      "keyTriggersStressors": "Trigger e fattori di stress chiave",
+      "suggestedSessionTopics": "Argomenti suggeriti per la sessione",
+      "progressStrengths": "Progressi e punti di forza",
+      "areasOfConcern": "Aree di preoccupazione",
+      "notes": "Note",
+      "generalSummary": "Riepilogo generale"
+    }
   },
   "insights": {
     "title": "Insights Cliente",
@@ -2525,5 +2540,28 @@
   },
   "common": {
     "error": "Errore"
+  },
+  "scheduleVideoModal": {
+    "title": "Pianifica sessione video",
+    "cancel": "Annulla",
+    "scheduleWithPrefix": "Pianifica una sessione video con",
+    "secureLinkNotice": "Verrà generato un link video sicuro. Entrambe le parti si uniscono dal browser tramite Jitsi Meet, senza bisogno di app.",
+    "dateLabel": "Data",
+    "selectDate": "Seleziona data",
+    "hourLabel": "Ora",
+    "minLabel": "Min",
+    "durationLabel": "Durata",
+    "duration30": "30 minuti",
+    "duration45": "45 minuti",
+    "duration60": "60 minuti",
+    "duration90": "90 minuti",
+    "notesLabel": "Note (facoltativo)",
+    "notesPlaceholder": "Aggiungi note per la sessione...",
+    "scheduleSessionBtn": "Pianifica sessione",
+    "toastSelectDateTitle": "Seleziona una data",
+    "toastSelectDateDescription": "Seleziona una data per la sessione",
+    "toastInvalidTimeTitle": "Orario non valido",
+    "toastInvalidTimeDescription": "Seleziona una data e un'ora future",
+    "toastScheduleFailedDescription": "Impossibile pianificare la sessione video"
   }
 }

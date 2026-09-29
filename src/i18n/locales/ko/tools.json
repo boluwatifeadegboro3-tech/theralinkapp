@@ -138,7 +138,45 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "무슨 생각을 하고 있나요?",
+    "identifySubheading": "마음을 차지하고 있는 걱정을 적어보세요",
+    "continueBtn": "계속",
+    "actionableHeading": "그것에 대해 뭔가 할 수 있나요?",
+    "actionableSubheading": "당신의 통제 범위 안에 있는 행동이 있나요?",
+    "yesICanAct": "네, 행동할 수 있어요",
+    "planConcreteSteps": "구체적인 단계 계획하기",
+    "noICant": "아니요, 할 수 없어요",
+    "practiceLettingGo": "놓아주기 연습하기",
+    "back": "뒤로",
+    "actionPlanHeading": "무엇을 할 수 있나요?",
+    "actionPlanSubheading": "취할 수 있는 구체적인 행동과 시기를 적어보세요",
+    "actionPlanPlaceholder": "1. 저는...\n2. 마감 시기:\n3. 첫 번째 작은 단계:",
+    "complete": "완료",
+    "letGoHeading": "놓아주기 전략 선택하기",
+    "letGoSubheading": "이것을 통제할 수 없으니 어떻게 놓아줄 건가요?",
+    "wellDone": "잘했어요!",
+    "workThroughAnother": "다른 걱정 다루기",
+    "toastSavedTitle": "세션이 저장되었습니다",
+    "toastSavedDescription": "걱정 나무 성찰이 저장되었습니다.",
+    "letGoStrategies": {
+      "accept": {
+        "label": "불확실성 받아들이기",
+        "description": "일부는 당신의 통제 밖에 있다는 것을 인정하세요"
+      },
+      "distract": {
+        "label": "건강한 주의 전환",
+        "description": "흥미로운 것으로 주의를 돌리세요"
+      },
+      "ground": {
+        "label": "현재로 돌아오기",
+        "description": "그라운딩을 사용해 지금 이 순간으로 돌아오세요"
+      },
+      "schedule": {
+        "label": "걱정 시간 예약하기",
+        "description": "이 걱정을 다시 다룰 특정 시간을 정하세요"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "내면의 비평가가 말합니다:",
+    "compassionateTranslationLabel": "다정한 번역:",
+    "tryThis": "이걸 시도해보세요:",
+    "nextTip": "다음 팁",
+    "saveToLibrary": "라이브러리에 저장",
+    "needInspiration": "영감이 필요하신가요? 예시를 시도해보세요:",
+    "yourKinderVocabulary": "당신의 다정한 어휘집",
+    "noTranslationsSaved": "아직 저장된 번역이 없습니다",
+    "startTranslating": "번역 시작하기",
+    "toastSavedTitle": "번역이 저장되었습니다",
+    "toastSavedDescription": "다정한 어휘 라이브러리에 추가되었습니다.",
+    "toastDeletedTitle": "삭제됨",
+    "toastDeletedDescription": "번역이 삭제되었습니다."
   },
   "sessionPrep": {
     "title": "Session Prep",

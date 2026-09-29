@@ -6,6 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
 
 interface ChatInputProps {
   onSend: (message: string) => void;
@@ -14,20 +15,20 @@ interface ChatInputProps {
   initialInput?: string;
 }
 
-const getErrorMessage = (error: string): string => {
+const getErrorMessage = (error: string, t: TFunction): string => {
   switch (error) {
     case 'not-allowed':
-      return 'Microphone access denied. Please enable it in your browser settings.';
+      return t('chatInput.voiceErrors.notAllowed');
     case 'no-speech':
-      return 'No speech detected. Please try again.';
+      return t('chatInput.voiceErrors.noSpeech');
     case 'audio-capture':
-      return 'No microphone found. Please check your device.';
+      return t('chatInput.voiceErrors.audioCapture');
     case 'network':
-      return 'Network error. Please check your connection.';
+      return t('chatInput.voiceErrors.network');
     case 'aborted':
       return ''; // Silent - user cancelled
     default:
-      return 'Voice input failed. Please try again.';
+      return t('chatInput.voiceErrors.default');
   }
 };
 
@@ -90,11 +91,11 @@ export function ChatInput({ onSend, isLoading, placeholder, initialInput }: Chat
       setIsListening(false);
       setIsTranscribing(false);
       
-      const errorMessage = getErrorMessage(event.error);
+      const errorMessage = getErrorMessage(event.error, t);
       if (errorMessage) {
         toast({
           variant: 'destructive',
-          title: 'Voice input error',
+          title: t('chatInput.voiceErrorTitle'),
           description: errorMessage,
         });
       }
@@ -221,13 +222,13 @@ export function ChatInput({ onSend, isLoading, placeholder, initialInput }: Chat
           <div className="flex items-center justify-center gap-2 mt-2">
             <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
             <p className="text-xs text-primary">
-              {isTranscribing ? 'Transcribing...' : 'Listening... speak now'}
+              {isTranscribing ? t('chatInput.transcribing') : t('chatInput.listeningSpeakNow')}
             </p>
           </div>
         )}
 
         <p className="text-[10px] text-muted-foreground text-center mt-1.5 leading-tight">
-          Theralink can make mistakes. Not a substitute for professional care.
+          {t('chatInput.aiDisclaimer')}
         </p>
       </div>
     </div>

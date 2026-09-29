@@ -197,5 +197,18 @@
       "Ik moet gewoon even mijn hart luchten",
       "Blijf even bij mij"
     ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Spraakinvoerfout",
+    "voiceErrors": {
+      "notAllowed": "Microfoontoegang geweigerd. Schakel dit in bij je browserinstellingen.",
+      "noSpeech": "Geen spraak gedetecteerd. Probeer het opnieuw.",
+      "audioCapture": "Geen microfoon gevonden. Controleer je apparaat.",
+      "network": "Netwerkfout. Controleer je verbinding.",
+      "default": "Spraakinvoer mislukt. Probeer het opnieuw."
+    },
+    "transcribing": "Transcriberen...",
+    "listeningSpeakNow": "Luistert... spreek nu",
+    "aiDisclaimer": "Theralink kan fouten maken. Geen vervanging voor professionele zorg."
   }
 }

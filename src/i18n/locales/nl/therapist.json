@@ -291,7 +291,22 @@
     "generatedAgo": "Gegenereerd {{time}} geleden",
     "noClientSelected": "Selecteer hierboven een cliënt om sessievoorbereiding te genereren.",
     "cachedLabel": "In cache - gegenereerd {{time}} geleden",
-    "loadedFromCache": "Geladen uit cache"
+    "loadedFromCache": "Geladen uit cache",
+    "snapshotLabel": "Sessieoverzicht. Laatste 7 dagen",
+    "clientFallback": "Cliënt",
+    "externalSuffix": " (Extern)",
+    "couldNotSaveTitle": "Kan niet opslaan",
+    "couldNotSaveDescription": "Probeer het opnieuw.",
+    "sections": {
+      "quickOverview": "Snel overzicht",
+      "keyPatterns": "Belangrijke patronen",
+      "keyTriggersStressors": "Belangrijke triggers & stressoren",
+      "suggestedSessionTopics": "Voorgestelde sessie-onderwerpen",
+      "progressStrengths": "Voortgang & sterke punten",
+      "areasOfConcern": "Aandachtspunten",
+      "notes": "Notities",
+      "generalSummary": "Algemene samenvatting"
+    }
   },
   "insights": {
     "title": "Cliënt Inzichten",
@@ -2525,5 +2540,28 @@
   },
   "common": {
     "error": "Fout"
+  },
+  "scheduleVideoModal": {
+    "title": "Videosessie plannen",
+    "cancel": "Annuleren",
+    "scheduleWithPrefix": "Videosessie plannen met",
+    "secureLinkNotice": "Er wordt een beveiligde videolink gegenereerd. Beide partijen nemen deel via hun browser met Jitsi Meet, geen app nodig.",
+    "dateLabel": "Datum",
+    "selectDate": "Selecteer datum",
+    "hourLabel": "Uur",
+    "minLabel": "Min",
+    "durationLabel": "Duur",
+    "duration30": "30 minuten",
+    "duration45": "45 minuten",
+    "duration60": "60 minuten",
+    "duration90": "90 minuten",
+    "notesLabel": "Notities (optioneel)",
+    "notesPlaceholder": "Voeg notities toe voor de sessie...",
+    "scheduleSessionBtn": "Sessie plannen",
+    "toastSelectDateTitle": "Selecteer een datum",
+    "toastSelectDateDescription": "Selecteer een datum voor de sessie",
+    "toastInvalidTimeTitle": "Ongeldige tijd",
+    "toastInvalidTimeDescription": "Selecteer een toekomstige datum en tijd",
+    "toastScheduleFailedDescription": "Videosessie plannen mislukt"
   }
 }

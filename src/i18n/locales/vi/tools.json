@@ -138,7 +138,45 @@
     "yes": "Có",
     "no": "Không",
     "whatCanYouDo": "Bạn có thể làm gì về nó?",
-    "startOver": "Bắt đầu lại"
+    "startOver": "Bắt đầu lại",
+    "identifyHeading": "Bạn đang nghĩ gì?",
+    "identifySubheading": "Viết ra nỗi lo đang chiếm không gian tâm trí bạn",
+    "continueBtn": "Tiếp tục",
+    "actionableHeading": "Bạn có thể làm gì đó về việc này không?",
+    "actionableSubheading": "Có hành động nào nằm trong tầm kiểm soát của bạn không?",
+    "yesICanAct": "Có, tôi có thể hành động",
+    "planConcreteSteps": "Lên kế hoạch các bước cụ thể",
+    "noICant": "Không, tôi không thể",
+    "practiceLettingGo": "Luyện tập buông bỏ",
+    "back": "Quay lại",
+    "actionPlanHeading": "Bạn có thể làm gì?",
+    "actionPlanSubheading": "Viết ra các hành động cụ thể bạn có thể thực hiện, và khi nào",
+    "actionPlanPlaceholder": "1. Tôi sẽ...\n2. Đến khi nào:\n3. Bước nhỏ đầu tiên:",
+    "complete": "Hoàn thành",
+    "letGoHeading": "Chọn một chiến lược buông bỏ",
+    "letGoSubheading": "Vì bạn không thể kiểm soát điều này, bạn sẽ buông bỏ nó như thế nào?",
+    "wellDone": "Làm tốt lắm!",
+    "workThroughAnother": "Xử lý một nỗi lo khác",
+    "toastSavedTitle": "Đã lưu phiên",
+    "toastSavedDescription": "Suy ngẫm về cây lo âu của bạn đã được lưu.",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Chấp nhận sự không chắc chắn",
+        "description": "Thừa nhận rằng một số điều nằm ngoài tầm kiểm soát của bạn"
+      },
+      "distract": {
+        "label": "Đánh lạc hướng lành mạnh",
+        "description": "Chuyển sự chú ý sang điều gì đó thú vị"
+      },
+      "ground": {
+        "label": "Trở về hiện tại",
+        "description": "Dùng phương pháp neo giữ để trở về hiện tại"
+      },
+      "schedule": {
+        "label": "Lên lịch thời gian lo lắng",
+        "description": "Đặt một thời điểm cụ thể để xem lại nỗi lo này"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "Vòng lặp lo âu",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "Đã lưu bản chuyển đổi!",
-    "journal": "Nhật ký"
+    "journal": "Nhật ký",
+    "innerCriticSays": "Nhà phê bình nội tâm nói:",
+    "compassionateTranslationLabel": "Bản dịch đầy trắc ẩn:",
+    "tryThis": "Hãy thử điều này:",
+    "nextTip": "Mẹo tiếp theo",
+    "saveToLibrary": "Lưu vào thư viện",
+    "needInspiration": "Cần cảm hứng? Hãy thử một ví dụ:",
+    "yourKinderVocabulary": "Vốn từ dịu dàng của bạn",
+    "noTranslationsSaved": "Chưa có bản dịch nào được lưu",
+    "startTranslating": "Bắt đầu dịch",
+    "toastSavedTitle": "Đã lưu bản dịch",
+    "toastSavedDescription": "Đã thêm vào thư viện từ vựng dịu dàng của bạn.",
+    "toastDeletedTitle": "Đã xóa",
+    "toastDeletedDescription": "Đã xóa bản dịch."
   },
   "sessionPrep": {
     "title": "Chuẩn bị buổi trị liệu",

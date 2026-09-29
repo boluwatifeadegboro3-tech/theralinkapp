@@ -138,7 +138,45 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "What's on your mind?",
+    "identifySubheading": "Write down the worry that's taking up mental space",
+    "continueBtn": "Continue",
+    "actionableHeading": "Can you do something about it?",
+    "actionableSubheading": "Is there any action within your control?",
+    "yesICanAct": "Yes, I can act",
+    "planConcreteSteps": "Plan concrete steps",
+    "noICant": "No, I can't",
+    "practiceLettingGo": "Practice letting go",
+    "back": "Back",
+    "actionPlanHeading": "What can you do?",
+    "actionPlanSubheading": "Write specific actions you can take, and when",
+    "actionPlanPlaceholder": "1. I will...\n2. By when:\n3. First small step:",
+    "complete": "Complete",
+    "letGoHeading": "Choose a letting-go strategy",
+    "letGoSubheading": "Since you can't control this, how will you release it?",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Accept uncertainty",
+        "description": "Acknowledge that some things are beyond your control"
+      },
+      "distract": {
+        "label": "Healthy distraction",
+        "description": "Redirect attention to something engaging"
+      },
+      "ground": {
+        "label": "Return to present",
+        "description": "Use grounding to come back to now"
+      },
+      "schedule": {
+        "label": "Schedule worry time",
+        "description": "Set a specific time to revisit this worry"
+      }
+    },
+    "wellDone": "Well done!",
+    "workThroughAnother": "Work through another worry",
+    "toastSavedTitle": "Session saved",
+    "toastSavedDescription": "Your worry tree reflection has been saved."
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "Inner Critic says:",
+    "compassionateTranslationLabel": "Compassionate translation:",
+    "tryThis": "Try this:",
+    "nextTip": "Next tip",
+    "saveToLibrary": "Save to Library",
+    "needInspiration": "Need inspiration? Try an example:",
+    "yourKinderVocabulary": "Your Kinder Vocabulary",
+    "noTranslationsSaved": "No translations saved yet",
+    "startTranslating": "Start translating",
+    "toastSavedTitle": "Translation saved",
+    "toastSavedDescription": "Added to your kinder vocabulary library.",
+    "toastDeletedTitle": "Deleted",
+    "toastDeletedDescription": "Translation removed."
   },
   "sessionPrep": {
     "title": "Session Prep",

@@ -322,7 +322,22 @@
     "generatedAgo": "Wygenerowano {{time}} temu",
     "noClientSelected": "Wybierz klienta powyżej, by wygenerować przygotowanie do sesji.",
     "cachedLabel": "Z pamięci podręcznej. wygenerowano {{time}} temu",
-    "loadedFromCache": "Wczytano z pamięci podręcznej"
+    "loadedFromCache": "Wczytano z pamięci podręcznej",
+    "snapshotLabel": "Migawka sesji. Ostatnie 7 dni",
+    "clientFallback": "Klient",
+    "externalSuffix": " (Zewnętrzny)",
+    "couldNotSaveTitle": "Nie udało się zapisać",
+    "couldNotSaveDescription": "Spróbuj ponownie.",
+    "sections": {
+      "quickOverview": "Szybki przegląd",
+      "keyPatterns": "Kluczowe wzorce",
+      "keyTriggersStressors": "Kluczowe wyzwalacze i stresory",
+      "suggestedSessionTopics": "Proponowane tematy sesji",
+      "progressStrengths": "Postępy i mocne strony",
+      "areasOfConcern": "Obszary niepokoju",
+      "notes": "Notatki",
+      "generalSummary": "Podsumowanie ogólne"
+    }
   },
   "insights": {
     "title": "Spostrzeżenia o klientach",
@@ -2525,5 +2540,28 @@
   },
   "common": {
     "error": "Błąd"
+  },
+  "scheduleVideoModal": {
+    "title": "Zaplanuj sesję wideo",
+    "cancel": "Anuluj",
+    "scheduleWithPrefix": "Zaplanuj sesję wideo z",
+    "secureLinkNotice": "Zostanie wygenerowany bezpieczny link wideo. Obie strony dołączają z przeglądarki przez Jitsi Meet, bez potrzeby aplikacji.",
+    "dateLabel": "Data",
+    "selectDate": "Wybierz datę",
+    "hourLabel": "Godzina",
+    "minLabel": "Min",
+    "durationLabel": "Czas trwania",
+    "duration30": "30 minut",
+    "duration45": "45 minut",
+    "duration60": "60 minut",
+    "duration90": "90 minut",
+    "notesLabel": "Notatki (opcjonalnie)",
+    "notesPlaceholder": "Dodaj notatki do sesji...",
+    "scheduleSessionBtn": "Zaplanuj sesję",
+    "toastSelectDateTitle": "Wybierz datę",
+    "toastSelectDateDescription": "Wybierz datę sesji",
+    "toastInvalidTimeTitle": "Nieprawidłowa godzina",
+    "toastInvalidTimeDescription": "Wybierz przyszłą datę i godzinę",
+    "toastScheduleFailedDescription": "Nie udało się zaplanować sesji wideo"
   }
 }

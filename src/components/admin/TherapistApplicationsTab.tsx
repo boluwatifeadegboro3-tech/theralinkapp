@@ -393,8 +393,8 @@ export function TherapistApplicationsTab() {
       }
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Failed to fetch applications.',
+        title: t('therapistApplications.error'),
+        description: error.message || t('therapistApplications.toastFetchFailedDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -458,15 +458,15 @@ export function TherapistApplicationsTab() {
       }
 
       toast({
-        title: 'Application Approved ✓',
-        description: 'Therapist access granted and congratulations email sent.',
+        title: t('therapistApplications.toastApprovedTitle'),
+        description: t('therapistApplications.toastApprovedDescription'),
       });
 
       await fetchApplications();
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Failed to approve application.',
+        title: t('therapistApplications.error'),
+        description: error.message || t('therapistApplications.toastApproveFailedDescription'),
         variant: 'destructive',
       });
     } finally {
@@ -513,16 +513,16 @@ export function TherapistApplicationsTab() {
       }
 
       toast({
-        title: 'Application Rejected',
-        description: 'The application has been rejected and the applicant notified.',
+        title: t('therapistApplications.toastRejectedTitle'),
+        description: t('therapistApplications.toastRejectedDescription'),
       });
 
       setRejectDialogOpen(false);
       await fetchApplications();
     } catch (error: any) {
       toast({
-        title: 'Error',
-        description: error.message || 'Failed to reject application.',
+        title: t('therapistApplications.error'),
+        description: error.message || t('therapistApplications.toastRejectFailedDescription'),
         variant: 'destructive',
       });
     } finally {

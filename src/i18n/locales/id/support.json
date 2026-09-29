@@ -197,5 +197,18 @@
       "Aku hanya perlu meluapkan perasaan",
       "Tetaplah bersamaku sebentar"
     ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Kesalahan input suara",
+    "voiceErrors": {
+      "notAllowed": "Akses mikrofon ditolak. Aktifkan di pengaturan browser Anda.",
+      "noSpeech": "Tidak ada suara terdeteksi. Silakan coba lagi.",
+      "audioCapture": "Mikrofon tidak ditemukan. Periksa perangkat Anda.",
+      "network": "Kesalahan jaringan. Periksa koneksi Anda.",
+      "default": "Input suara gagal. Silakan coba lagi."
+    },
+    "transcribing": "Mentranskripsi...",
+    "listeningSpeakNow": "Mendengarkan... bicara sekarang",
+    "aiDisclaimer": "Theralink bisa membuat kesalahan. Bukan pengganti perawatan profesional."
   }
 }

@@ -481,5 +481,36 @@
       "disableFailedTitle": "Não foi possível desativar",
       "disabledTitle": "Verificação em duas etapas desativada"
     }
+  },
+  "securitySettings": {
+    "title": "Segurança",
+    "description": "Gerencie as configurações de segurança da sua conta.",
+    "otherDevices": "Outros dispositivos",
+    "otherDevicesDescription": "Encerre a sessão em todos os lugares, exceto este",
+    "signingOut": "Encerrando sessão…",
+    "signOutOthers": "Encerrar outras sessões",
+    "password": "Senha",
+    "passwordDescription": "Altere a senha da sua conta",
+    "change": "Alterar",
+    "changePasswordTitle": "Alterar senha",
+    "changePasswordDescription": "Digite uma nova senha para sua conta.",
+    "newPassword": "Nova senha",
+    "newPasswordPlaceholder": "Digite a nova senha",
+    "confirmPassword": "Confirmar senha",
+    "confirmPasswordPlaceholder": "Confirme a nova senha",
+    "cancel": "Cancelar",
+    "updating": "Atualizando...",
+    "updatePassword": "Atualizar senha",
+    "error": "Erro",
+    "toastSignedOutOthersTitle": "Outros dispositivos desconectados",
+    "toastSignedOutOthersDescription": "Todas as outras sessões foram encerradas. Este dispositivo permanece conectado.",
+    "toastSignOutFailedDescription": "Não foi possível desconectar os outros dispositivos. Tente novamente.",
+    "toastPasswordTooShortTitle": "Senha muito curta",
+    "toastPasswordTooShortDescription": "A senha deve ter pelo menos 6 caracteres.",
+    "toastPasswordsDontMatchTitle": "As senhas não coincidem",
+    "toastPasswordsDontMatchDescription": "Certifique-se de que ambas as senhas coincidam.",
+    "toastPasswordUpdatedTitle": "Senha atualizada",
+    "toastPasswordUpdatedDescription": "Sua senha foi alterada com sucesso.",
+    "toastUpdateFailedDescription": "Não foi possível atualizar a senha. Tente novamente."
   }
 }

@@ -138,7 +138,45 @@
     "yes": "Sì",
     "no": "No",
     "whatCanYouDo": "Cosa puoi fare al riguardo?",
-    "startOver": "Ricomincia"
+    "startOver": "Ricomincia",
+    "identifyHeading": "Cosa hai in mente?",
+    "identifySubheading": "Scrivi la preoccupazione che sta occupando spazio mentale",
+    "continueBtn": "Continua",
+    "actionableHeading": "Puoi fare qualcosa al riguardo?",
+    "actionableSubheading": "C'è un'azione alla tua portata?",
+    "yesICanAct": "Sì, posso agire",
+    "planConcreteSteps": "Pianifica passi concreti",
+    "noICant": "No, non posso",
+    "practiceLettingGo": "Pratica il lasciar andare",
+    "back": "Indietro",
+    "actionPlanHeading": "Cosa puoi fare?",
+    "actionPlanSubheading": "Scrivi azioni specifiche che puoi intraprendere, e quando",
+    "actionPlanPlaceholder": "1. Farò...\n2. Entro quando:\n3. Primo piccolo passo:",
+    "complete": "Completa",
+    "letGoHeading": "Scegli una strategia per lasciar andare",
+    "letGoSubheading": "Dato che non puoi controllarlo, come lo lascerai andare?",
+    "wellDone": "Ben fatto!",
+    "workThroughAnother": "Affronta un'altra preoccupazione",
+    "toastSavedTitle": "Sessione salvata",
+    "toastSavedDescription": "La tua riflessione sull'albero delle preoccupazioni è stata salvata.",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Accetta l'incertezza",
+        "description": "Riconosci che alcune cose sono al di fuori del tuo controllo"
+      },
+      "distract": {
+        "label": "Distrazione salutare",
+        "description": "Reindirizza l'attenzione verso qualcosa di coinvolgente"
+      },
+      "ground": {
+        "label": "Torna al presente",
+        "description": "Usa il grounding per tornare al momento presente"
+      },
+      "schedule": {
+        "label": "Pianifica un momento per preoccuparti",
+        "description": "Fissa un momento specifico per riprendere questa preoccupazione"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "Il ciclo dell'ansia",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "Traduzione salvata!",
-    "journal": "Diario"
+    "journal": "Diario",
+    "innerCriticSays": "Il critico interiore dice:",
+    "compassionateTranslationLabel": "Traduzione compassionevole:",
+    "tryThis": "Prova questo:",
+    "nextTip": "Prossimo suggerimento",
+    "saveToLibrary": "Salva nella libreria",
+    "needInspiration": "Hai bisogno di ispirazione? Prova un esempio:",
+    "yourKinderVocabulary": "Il tuo vocabolario più gentile",
+    "noTranslationsSaved": "Nessuna traduzione salvata ancora",
+    "startTranslating": "Inizia a tradurre",
+    "toastSavedTitle": "Traduzione salvata",
+    "toastSavedDescription": "Aggiunta alla tua libreria di vocabolario gentile.",
+    "toastDeletedTitle": "Eliminato",
+    "toastDeletedDescription": "Traduzione rimossa."
   },
   "sessionPrep": {
     "title": "Preparazione alla seduta",

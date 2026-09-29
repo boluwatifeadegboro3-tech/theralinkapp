@@ -481,5 +481,36 @@
       "disableFailedTitle": "Impossibile disattivare",
       "disabledTitle": "Verifica in due passaggi disattivata"
     }
+  },
+  "securitySettings": {
+    "title": "Sicurezza",
+    "description": "Gestisci le impostazioni di sicurezza del tuo account.",
+    "otherDevices": "Altri dispositivi",
+    "otherDevicesDescription": "Esci da ogni sessione tranne questa",
+    "signingOut": "Disconnessione…",
+    "signOutOthers": "Disconnetti gli altri",
+    "password": "Password",
+    "passwordDescription": "Cambia la password del tuo account",
+    "change": "Cambia",
+    "changePasswordTitle": "Cambia password",
+    "changePasswordDescription": "Inserisci una nuova password per il tuo account.",
+    "newPassword": "Nuova password",
+    "newPasswordPlaceholder": "Inserisci la nuova password",
+    "confirmPassword": "Conferma password",
+    "confirmPasswordPlaceholder": "Conferma la nuova password",
+    "cancel": "Annulla",
+    "updating": "Aggiornamento...",
+    "updatePassword": "Aggiorna password",
+    "error": "Errore",
+    "toastSignedOutOthersTitle": "Altri dispositivi disconnessi",
+    "toastSignedOutOthersDescription": "Tutte le altre sessioni sono state terminate. Questo dispositivo rimane connesso.",
+    "toastSignOutFailedDescription": "Impossibile disconnettere gli altri dispositivi. Riprova.",
+    "toastPasswordTooShortTitle": "Password troppo corta",
+    "toastPasswordTooShortDescription": "La password deve contenere almeno 6 caratteri.",
+    "toastPasswordsDontMatchTitle": "Le password non corrispondono",
+    "toastPasswordsDontMatchDescription": "Assicurati che entrambe le password corrispondano.",
+    "toastPasswordUpdatedTitle": "Password aggiornata",
+    "toastPasswordUpdatedDescription": "La tua password è stata cambiata con successo.",
+    "toastUpdateFailedDescription": "Impossibile aggiornare la password. Riprova."
   }
 }

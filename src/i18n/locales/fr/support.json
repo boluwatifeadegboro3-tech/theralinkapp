@@ -197,5 +197,18 @@
       "J'ai juste besoin d'extérioriser",
       "Reste avec moi un moment"
     ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Erreur de saisie vocale",
+    "voiceErrors": {
+      "notAllowed": "Accès au microphone refusé. Active-le dans les paramètres de ton navigateur.",
+      "noSpeech": "Aucune parole détectée. Réessaie.",
+      "audioCapture": "Aucun microphone trouvé. Vérifie ton appareil.",
+      "network": "Erreur réseau. Vérifie ta connexion.",
+      "default": "Échec de la saisie vocale. Réessaie."
+    },
+    "transcribing": "Transcription en cours...",
+    "listeningSpeakNow": "Écoute en cours... parle maintenant",
+    "aiDisclaimer": "Theralink peut faire des erreurs. Ne remplace pas un suivi professionnel."
   }
 }

@@ -138,7 +138,45 @@
     "yes": "Так",
     "no": "Ні",
     "whatCanYouDo": "Що ти можеш з цим зробити?",
-    "startOver": "Почати спочатку"
+    "startOver": "Почати спочатку",
+    "identifyHeading": "Що у тебе на думці?",
+    "identifySubheading": "Запиши тривогу, яка займає місце в твоїй голові",
+    "continueBtn": "Продовжити",
+    "actionableHeading": "Чи можеш ти щось із цим зробити?",
+    "actionableSubheading": "Чи є якась дія, що в межах твого контролю?",
+    "yesICanAct": "Так, я можу діяти",
+    "planConcreteSteps": "Спланувати конкретні кроки",
+    "noICant": "Ні, не можу",
+    "practiceLettingGo": "Практикувати відпускання",
+    "back": "Назад",
+    "actionPlanHeading": "Що ти можеш зробити?",
+    "actionPlanSubheading": "Запиши конкретні дії, які можеш здійснити, і коли",
+    "actionPlanPlaceholder": "1. Я зроблю...\n2. До якого часу:\n3. Перший малий крок:",
+    "complete": "Завершити",
+    "letGoHeading": "Обери стратегію відпускання",
+    "letGoSubheading": "Оскільки ти не можеш це контролювати, як ти це відпустиш?",
+    "wellDone": "Молодець!",
+    "workThroughAnother": "Опрацювати іншу тривогу",
+    "toastSavedTitle": "Сеанс збережено",
+    "toastSavedDescription": "Твоя рефлексія дерева тривог збережена.",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Прийняти невизначеність",
+        "description": "Визнай, що деякі речі поза твоїм контролем"
+      },
+      "distract": {
+        "label": "Здорове відволікання",
+        "description": "Перенаправ увагу на щось цікаве"
+      },
+      "ground": {
+        "label": "Повернутися до теперішнього",
+        "description": "Використай заземлення, щоб повернутися до тепер"
+      },
+      "schedule": {
+        "label": "Запланувати час для тривоги",
+        "description": "Визнач конкретний час, щоб повернутися до цієї тривоги"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "Цикл тривожності",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "Переклад збережено!",
-    "journal": "Журнал"
+    "journal": "Журнал",
+    "innerCriticSays": "Внутрішній критик каже:",
+    "compassionateTranslationLabel": "Співчутливий переклад:",
+    "tryThis": "Спробуй це:",
+    "nextTip": "Наступна підказка",
+    "saveToLibrary": "Зберегти в бібліотеці",
+    "needInspiration": "Потрібне натхнення? Спробуй приклад:",
+    "yourKinderVocabulary": "Твій добріший словник",
+    "noTranslationsSaved": "Поки що немає збережених перекладів",
+    "startTranslating": "Почати перекладати",
+    "toastSavedTitle": "Переклад збережено",
+    "toastSavedDescription": "Додано до твоєї бібліотеки доброзичливих слів.",
+    "toastDeletedTitle": "Видалено",
+    "toastDeletedDescription": "Переклад видалено."
   },
   "sessionPrep": {
     "title": "Підготовка до сесії",

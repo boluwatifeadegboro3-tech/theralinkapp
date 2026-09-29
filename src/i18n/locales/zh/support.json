@@ -197,5 +197,18 @@
       "我只是需要倾诉一下",
       "陪我坐一会儿"
     ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "语音输入错误",
+    "voiceErrors": {
+      "notAllowed": "麦克风访问被拒绝。请在浏览器设置中启用。",
+      "noSpeech": "未检测到语音。请重试。",
+      "audioCapture": "未找到麦克风。请检查你的设备。",
+      "network": "网络错误。请检查你的连接。",
+      "default": "语音输入失败。请重试。"
+    },
+    "transcribing": "转录中...",
+    "listeningSpeakNow": "正在聆听……现在说话",
+    "aiDisclaimer": "Theralink 可能会出错，不能替代专业护理。"
   }
 }

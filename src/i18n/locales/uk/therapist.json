@@ -322,7 +322,22 @@
     "generatedAgo": "Згенеровано {{time}} тому",
     "noClientSelected": "Обери клієнта вище, щоб згенерувати підготовку до сесії.",
     "cachedLabel": "Кешовано. Згенеровано {{time}} тому",
-    "loadedFromCache": "Завантажено з кешу"
+    "loadedFromCache": "Завантажено з кешу",
+    "snapshotLabel": "Огляд сесії. Останні 7 днів",
+    "clientFallback": "Клієнт",
+    "externalSuffix": " (Зовнішній)",
+    "couldNotSaveTitle": "Не вдалося зберегти",
+    "couldNotSaveDescription": "Спробуй ще раз.",
+    "sections": {
+      "quickOverview": "Швидкий огляд",
+      "keyPatterns": "Ключові патерни",
+      "keyTriggersStressors": "Ключові тригери та стресори",
+      "suggestedSessionTopics": "Запропоновані теми сесії",
+      "progressStrengths": "Прогрес і сильні сторони",
+      "areasOfConcern": "Сфери занепокоєння",
+      "notes": "Нотатки",
+      "generalSummary": "Загальний підсумок"
+    }
   },
   "insights": {
     "title": "Інсайти про клієнта",
@@ -2525,5 +2540,28 @@
   },
   "common": {
     "error": "Помилка"
+  },
+  "scheduleVideoModal": {
+    "title": "Запланувати відеосесію",
+    "cancel": "Скасувати",
+    "scheduleWithPrefix": "Запланувати відеосесію з",
+    "secureLinkNotice": "Буде створено безпечне відеопосилання. Обидві сторони приєднуються з браузера через Jitsi Meet, без потреби у застосунку.",
+    "dateLabel": "Дата",
+    "selectDate": "Вибрати дату",
+    "hourLabel": "Година",
+    "minLabel": "Хв",
+    "durationLabel": "Тривалість",
+    "duration30": "30 хвилин",
+    "duration45": "45 хвилин",
+    "duration60": "60 хвилин",
+    "duration90": "90 хвилин",
+    "notesLabel": "Нотатки (необов'язково)",
+    "notesPlaceholder": "Додай нотатки для сесії...",
+    "scheduleSessionBtn": "Запланувати сесію",
+    "toastSelectDateTitle": "Вибери дату",
+    "toastSelectDateDescription": "Будь ласка, вибери дату для сесії",
+    "toastInvalidTimeTitle": "Недійсний час",
+    "toastInvalidTimeDescription": "Будь ласка, вибери майбутню дату й час",
+    "toastScheduleFailedDescription": "Не вдалося запланувати відеосесію"
   }
 }

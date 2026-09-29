@@ -197,5 +197,18 @@
       "Só preciso desabafar",
       "Fique comigo um pouco"
     ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Erro na entrada de voz",
+    "voiceErrors": {
+      "notAllowed": "Acesso ao microfone negado. Ative-o nas configurações do seu navegador.",
+      "noSpeech": "Nenhuma fala detectada. Tente novamente.",
+      "audioCapture": "Nenhum microfone encontrado. Verifique seu dispositivo.",
+      "network": "Erro de rede. Verifique sua conexão.",
+      "default": "Falha na entrada de voz. Tente novamente."
+    },
+    "transcribing": "Transcrevendo...",
+    "listeningSpeakNow": "Ouvindo... fale agora",
+    "aiDisclaimer": "O Theralink pode cometer erros. Não substitui cuidados profissionais."
   }
 }

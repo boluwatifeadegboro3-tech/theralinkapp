@@ -500,7 +500,22 @@
     "generatedAgo": "Dihasilkan {{time}} yang lalu",
     "noClientSelected": "Pilih klien di atas untuk menghasilkan persiapan sesi.",
     "cachedLabel": "Disimpan di cache. dihasilkan {{time}} yang lalu",
-    "loadedFromCache": "Dimuat dari cache"
+    "loadedFromCache": "Dimuat dari cache",
+    "snapshotLabel": "Ringkasan Sesi. 7 Hari Terakhir",
+    "clientFallback": "Klien",
+    "externalSuffix": " (Eksternal)",
+    "couldNotSaveTitle": "Tidak dapat menyimpan",
+    "couldNotSaveDescription": "Silakan coba lagi.",
+    "sections": {
+      "quickOverview": "Ringkasan Cepat",
+      "keyPatterns": "Pola Utama",
+      "keyTriggersStressors": "Pemicu & Stresor Utama",
+      "suggestedSessionTopics": "Topik Sesi yang Disarankan",
+      "progressStrengths": "Kemajuan & Kekuatan",
+      "areasOfConcern": "Area Perhatian",
+      "notes": "Catatan",
+      "generalSummary": "Ringkasan Umum"
+    }
   },
   "insights": {
     "title": "Wawasan Klien",
@@ -2525,5 +2540,28 @@
   },
   "common": {
     "error": "Kesalahan"
+  },
+  "scheduleVideoModal": {
+    "title": "Jadwalkan Sesi Video",
+    "cancel": "Batal",
+    "scheduleWithPrefix": "Jadwalkan sesi video dengan",
+    "secureLinkNotice": "Tautan video yang aman akan dibuat. Kedua pihak bergabung dari browser mereka melalui Jitsi Meet, tanpa perlu aplikasi.",
+    "dateLabel": "Tanggal",
+    "selectDate": "Pilih tanggal",
+    "hourLabel": "Jam",
+    "minLabel": "Menit",
+    "durationLabel": "Durasi",
+    "duration30": "30 menit",
+    "duration45": "45 menit",
+    "duration60": "60 menit",
+    "duration90": "90 menit",
+    "notesLabel": "Catatan (opsional)",
+    "notesPlaceholder": "Tambahkan catatan untuk sesi ini...",
+    "scheduleSessionBtn": "Jadwalkan Sesi",
+    "toastSelectDateTitle": "Pilih tanggal",
+    "toastSelectDateDescription": "Silakan pilih tanggal untuk sesi ini",
+    "toastInvalidTimeTitle": "Waktu tidak valid",
+    "toastInvalidTimeDescription": "Silakan pilih tanggal dan waktu di masa depan",
+    "toastScheduleFailedDescription": "Gagal menjadwalkan sesi video"
   }
 }

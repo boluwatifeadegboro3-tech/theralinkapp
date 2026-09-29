@@ -138,7 +138,45 @@
     "yes": "Tak",
     "no": "Nie",
     "whatCanYouDo": "Co możesz z tym zrobić?",
-    "startOver": "Zacznij od nowa"
+    "startOver": "Zacznij od nowa",
+    "identifyHeading": "Co masz na myśli?",
+    "identifySubheading": "Zapisz zmartwienie, które zajmuje przestrzeń w twojej głowie",
+    "continueBtn": "Dalej",
+    "actionableHeading": "Czy możesz coś z tym zrobić?",
+    "actionableSubheading": "Czy jest jakieś działanie w twojej kontroli?",
+    "yesICanAct": "Tak, mogę działać",
+    "planConcreteSteps": "Zaplanuj konkretne kroki",
+    "noICant": "Nie, nie mogę",
+    "practiceLettingGo": "Ćwicz puszczanie",
+    "back": "Wstecz",
+    "actionPlanHeading": "Co możesz zrobić?",
+    "actionPlanSubheading": "Zapisz konkretne działania, które możesz podjąć, i kiedy",
+    "actionPlanPlaceholder": "1. Zrobię...\n2. Do kiedy:\n3. Pierwszy mały krok:",
+    "complete": "Zakończ",
+    "letGoHeading": "Wybierz strategię puszczania",
+    "letGoSubheading": "Skoro nie możesz tego kontrolować, jak to puścisz?",
+    "wellDone": "Dobra robota!",
+    "workThroughAnother": "Zajmij się innym zmartwieniem",
+    "toastSavedTitle": "Sesja zapisana",
+    "toastSavedDescription": "Twoja refleksja z drzewa zmartwień została zapisana.",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Zaakceptuj niepewność",
+        "description": "Uznaj, że niektóre rzeczy są poza twoją kontrolą"
+      },
+      "distract": {
+        "label": "Zdrowe rozproszenie uwagi",
+        "description": "Skieruj uwagę na coś angażującego"
+      },
+      "ground": {
+        "label": "Wróć do teraźniejszości",
+        "description": "Użyj uziemienia, by wrócić do chwili obecnej"
+      },
+      "schedule": {
+        "label": "Zaplanuj czas na zmartwienie",
+        "description": "Ustal konkretny czas, by wrócić do tego zmartwienia"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "Cykl lęku",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "Tłumaczenie zapisane!",
-    "journal": "Dziennik"
+    "journal": "Dziennik",
+    "innerCriticSays": "Wewnętrzny krytyk mówi:",
+    "compassionateTranslationLabel": "Współczujące tłumaczenie:",
+    "tryThis": "Spróbuj tego:",
+    "nextTip": "Następna wskazówka",
+    "saveToLibrary": "Zapisz w bibliotece",
+    "needInspiration": "Potrzebujesz inspiracji? Wypróbuj przykład:",
+    "yourKinderVocabulary": "Twoje łagodniejsze słownictwo",
+    "noTranslationsSaved": "Nie zapisano jeszcze żadnych tłumaczeń",
+    "startTranslating": "Zacznij tłumaczyć",
+    "toastSavedTitle": "Tłumaczenie zapisane",
+    "toastSavedDescription": "Dodano do twojej biblioteki łagodnego słownictwa.",
+    "toastDeletedTitle": "Usunięto",
+    "toastDeletedDescription": "Tłumaczenie zostało usunięte."
   },
   "sessionPrep": {
     "title": "Przygotowanie do sesji",

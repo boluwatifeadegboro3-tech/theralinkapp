@@ -481,5 +481,36 @@
       "disableFailedTitle": "Không thể tắt",
       "disabledTitle": "Đã tắt xác minh hai bước"
     }
+  },
+  "securitySettings": {
+    "title": "Bảo mật",
+    "description": "Quản lý cài đặt bảo mật tài khoản của bạn.",
+    "otherDevices": "Thiết bị khác",
+    "otherDevicesDescription": "Đăng xuất khỏi mọi nơi trừ thiết bị này",
+    "signingOut": "Đang đăng xuất…",
+    "signOutOthers": "Đăng xuất thiết bị khác",
+    "password": "Mật khẩu",
+    "passwordDescription": "Thay đổi mật khẩu tài khoản của bạn",
+    "change": "Thay đổi",
+    "changePasswordTitle": "Thay đổi mật khẩu",
+    "changePasswordDescription": "Nhập mật khẩu mới cho tài khoản của bạn.",
+    "newPassword": "Mật khẩu mới",
+    "newPasswordPlaceholder": "Nhập mật khẩu mới",
+    "confirmPassword": "Xác nhận mật khẩu",
+    "confirmPasswordPlaceholder": "Xác nhận mật khẩu mới",
+    "cancel": "Hủy",
+    "updating": "Đang cập nhật...",
+    "updatePassword": "Cập nhật mật khẩu",
+    "error": "Lỗi",
+    "toastSignedOutOthersTitle": "Đã đăng xuất các thiết bị khác",
+    "toastSignedOutOthersDescription": "Tất cả các phiên khác đã kết thúc. Thiết bị này vẫn đăng nhập.",
+    "toastSignOutFailedDescription": "Không thể đăng xuất các thiết bị khác. Vui lòng thử lại.",
+    "toastPasswordTooShortTitle": "Mật khẩu quá ngắn",
+    "toastPasswordTooShortDescription": "Mật khẩu phải có ít nhất 6 ký tự.",
+    "toastPasswordsDontMatchTitle": "Mật khẩu không khớp",
+    "toastPasswordsDontMatchDescription": "Vui lòng đảm bảo cả hai mật khẩu khớp nhau.",
+    "toastPasswordUpdatedTitle": "Đã cập nhật mật khẩu",
+    "toastPasswordUpdatedDescription": "Mật khẩu của bạn đã được thay đổi thành công.",
+    "toastUpdateFailedDescription": "Không thể cập nhật mật khẩu. Vui lòng thử lại."
   }
 }

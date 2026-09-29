@@ -138,7 +138,45 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "你在想什么？",
+    "identifySubheading": "写下占据你心思的那个担忧",
+    "continueBtn": "继续",
+    "actionableHeading": "你能为此做些什么吗？",
+    "actionableSubheading": "有没有你能控制的行动？",
+    "yesICanAct": "是的，我能采取行动",
+    "planConcreteSteps": "制定具体步骤",
+    "noICant": "不，我不能",
+    "practiceLettingGo": "练习放手",
+    "back": "返回",
+    "actionPlanHeading": "你能做什么？",
+    "actionPlanSubheading": "写下你可以采取的具体行动，以及时间",
+    "actionPlanPlaceholder": "1. 我会...\n2. 截止时间：\n3. 第一步：",
+    "complete": "完成",
+    "letGoHeading": "选择一个放手的策略",
+    "letGoSubheading": "既然你无法控制这件事，你将如何释怀？",
+    "wellDone": "做得好！",
+    "workThroughAnother": "处理另一个担忧",
+    "toastSavedTitle": "已保存记录",
+    "toastSavedDescription": "你的担忧树反思已保存。",
+    "letGoStrategies": {
+      "accept": {
+        "label": "接受不确定性",
+        "description": "承认有些事情超出你的控制范围"
+      },
+      "distract": {
+        "label": "健康的分心",
+        "description": "把注意力转向有吸引力的事物"
+      },
+      "ground": {
+        "label": "回到当下",
+        "description": "用扎根练习回到此时此刻"
+      },
+      "schedule": {
+        "label": "安排担忧时间",
+        "description": "设定一个特定时间来重新面对这个担忧"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "内在批评者说：",
+    "compassionateTranslationLabel": "慈悲的转译：",
+    "tryThis": "试试这个：",
+    "nextTip": "下一个提示",
+    "saveToLibrary": "保存到词库",
+    "needInspiration": "需要灵感？试试一个例子：",
+    "yourKinderVocabulary": "你的温柔词汇库",
+    "noTranslationsSaved": "尚未保存任何转译",
+    "startTranslating": "开始转译",
+    "toastSavedTitle": "转译已保存",
+    "toastSavedDescription": "已添加到你的温柔词汇库。",
+    "toastDeletedTitle": "已删除",
+    "toastDeletedDescription": "转译已移除。"
   },
   "sessionPrep": {
     "title": "Session Prep",

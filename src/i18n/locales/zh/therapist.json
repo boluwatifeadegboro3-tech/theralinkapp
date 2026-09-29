@@ -291,7 +291,22 @@
     "generatedAgo": "{{time}} 前生成",
     "noClientSelected": "请在上方选择一位客户以生成会话准备。",
     "cachedLabel": "已缓存. {{time}} 前生成",
-    "loadedFromCache": "从缓存加载"
+    "loadedFromCache": "从缓存加载",
+    "snapshotLabel": "会话概览。过去7天",
+    "clientFallback": "来访者",
+    "externalSuffix": "（外部）",
+    "couldNotSaveTitle": "无法保存",
+    "couldNotSaveDescription": "请重试。",
+    "sections": {
+      "quickOverview": "快速概览",
+      "keyPatterns": "关键模式",
+      "keyTriggersStressors": "关键诱因与压力源",
+      "suggestedSessionTopics": "建议的会话主题",
+      "progressStrengths": "进展与优势",
+      "areasOfConcern": "需关注的方面",
+      "notes": "备注",
+      "generalSummary": "总体概述"
+    }
   },
   "insights": {
     "title": "客户洞察",
@@ -2525,5 +2540,28 @@
   },
   "common": {
     "error": "错误"
+  },
+  "scheduleVideoModal": {
+    "title": "安排视频会话",
+    "cancel": "取消",
+    "scheduleWithPrefix": "安排视频会话，对象：",
+    "secureLinkNotice": "将生成一个安全的视频链接。双方通过浏览器使用 Jitsi Meet 加入，无需应用程序。",
+    "dateLabel": "日期",
+    "selectDate": "选择日期",
+    "hourLabel": "小时",
+    "minLabel": "分钟",
+    "durationLabel": "时长",
+    "duration30": "30分钟",
+    "duration45": "45分钟",
+    "duration60": "60分钟",
+    "duration90": "90分钟",
+    "notesLabel": "备注（可选）",
+    "notesPlaceholder": "为此次会话添加备注...",
+    "scheduleSessionBtn": "安排会话",
+    "toastSelectDateTitle": "请选择日期",
+    "toastSelectDateDescription": "请为该会话选择一个日期",
+    "toastInvalidTimeTitle": "时间无效",
+    "toastInvalidTimeDescription": "请选择未来的日期和时间",
+    "toastScheduleFailedDescription": "安排视频会话失败"
   }
 }

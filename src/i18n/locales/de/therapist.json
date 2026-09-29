@@ -291,7 +291,22 @@
     "generatedAgo": "Vor {{time}} generiert",
     "noClientSelected": "Wählen Sie oben einen Klienten aus, um die Sitzungsvorbereitung zu generieren.",
     "cachedLabel": "Zwischengespeichert. vor {{time}} generiert",
-    "loadedFromCache": "Aus Cache geladen"
+    "loadedFromCache": "Aus Cache geladen",
+    "snapshotLabel": "Sitzungsüberblick. Letzte 7 Tage",
+    "clientFallback": "Klient",
+    "externalSuffix": " (Extern)",
+    "couldNotSaveTitle": "Konnte nicht gespeichert werden",
+    "couldNotSaveDescription": "Bitte versuche es erneut.",
+    "sections": {
+      "quickOverview": "Kurzübersicht",
+      "keyPatterns": "Wichtige Muster",
+      "keyTriggersStressors": "Wichtige Auslöser & Stressoren",
+      "suggestedSessionTopics": "Vorgeschlagene Sitzungsthemen",
+      "progressStrengths": "Fortschritt & Stärken",
+      "areasOfConcern": "Bereiche mit Bedenken",
+      "notes": "Notizen",
+      "generalSummary": "Allgemeine Zusammenfassung"
+    }
   },
   "insights": {
     "title": "Klienten-Einblicke",
@@ -2525,5 +2540,28 @@
   },
   "common": {
     "error": "Fehler"
+  },
+  "scheduleVideoModal": {
+    "title": "Videositzung planen",
+    "cancel": "Abbrechen",
+    "scheduleWithPrefix": "Videositzung planen mit",
+    "secureLinkNotice": "Ein sicherer Video-Link wird erstellt. Beide Seiten nehmen über ihren Browser via Jitsi Meet teil, keine App erforderlich.",
+    "dateLabel": "Datum",
+    "selectDate": "Datum auswählen",
+    "hourLabel": "Stunde",
+    "minLabel": "Min",
+    "durationLabel": "Dauer",
+    "duration30": "30 Minuten",
+    "duration45": "45 Minuten",
+    "duration60": "60 Minuten",
+    "duration90": "90 Minuten",
+    "notesLabel": "Notizen (optional)",
+    "notesPlaceholder": "Notizen zur Sitzung hinzufügen...",
+    "scheduleSessionBtn": "Sitzung planen",
+    "toastSelectDateTitle": "Datum auswählen",
+    "toastSelectDateDescription": "Bitte wähle ein Datum für die Sitzung",
+    "toastInvalidTimeTitle": "Ungültige Uhrzeit",
+    "toastInvalidTimeDescription": "Bitte wähle ein zukünftiges Datum und Uhrzeit",
+    "toastScheduleFailedDescription": "Videositzung konnte nicht geplant werden"
   }
 }

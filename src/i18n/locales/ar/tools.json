@@ -138,7 +138,45 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "بم تفكر؟",
+    "identifySubheading": "اكتب القلق الذي يشغل مساحة في ذهنك",
+    "continueBtn": "متابعة",
+    "actionableHeading": "هل يمكنك فعل شيء حيال ذلك؟",
+    "actionableSubheading": "هل هناك إجراء ضمن سيطرتك؟",
+    "yesICanAct": "نعم، يمكنني التصرف",
+    "planConcreteSteps": "خطط لخطوات ملموسة",
+    "noICant": "لا، لا أستطيع",
+    "practiceLettingGo": "تدرب على التخلي",
+    "back": "رجوع",
+    "actionPlanHeading": "ماذا يمكنك أن تفعل؟",
+    "actionPlanSubheading": "اكتب إجراءات محددة يمكنك اتخاذها، ومتى",
+    "actionPlanPlaceholder": "1. سأقوم بـ...\n2. بحلول:\n3. أول خطوة صغيرة:",
+    "complete": "إتمام",
+    "letGoHeading": "اختر استراتيجية للتخلي",
+    "letGoSubheading": "بما أنك لا تستطيع التحكم في هذا، كيف ستتخلى عنه؟",
+    "wellDone": "أحسنت!",
+    "workThroughAnother": "التعامل مع قلق آخر",
+    "toastSavedTitle": "تم حفظ الجلسة",
+    "toastSavedDescription": "تم حفظ تأملك في شجرة القلق.",
+    "letGoStrategies": {
+      "accept": {
+        "label": "تقبّل عدم اليقين",
+        "description": "أقرّ بأن بعض الأمور خارجة عن سيطرتك"
+      },
+      "distract": {
+        "label": "تشتيت صحي",
+        "description": "وجّه انتباهك إلى شيء ممتع"
+      },
+      "ground": {
+        "label": "العودة إلى الحاضر",
+        "description": "استخدم التأريض للعودة إلى اللحظة الحالية"
+      },
+      "schedule": {
+        "label": "جدولة وقت للقلق",
+        "description": "حدد وقتًا معينًا للعودة إلى هذا القلق"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "الناقد الداخلي يقول:",
+    "compassionateTranslationLabel": "الترجمة الرحيمة:",
+    "tryThis": "جرّب هذا:",
+    "nextTip": "نصيحة أخرى",
+    "saveToLibrary": "حفظ في المكتبة",
+    "needInspiration": "بحاجة لإلهام؟ جرّب مثالاً:",
+    "yourKinderVocabulary": "مفرداتك الألطف",
+    "noTranslationsSaved": "لا توجد ترجمات محفوظة بعد",
+    "startTranslating": "ابدأ الترجمة",
+    "toastSavedTitle": "تم حفظ الترجمة",
+    "toastSavedDescription": "أُضيفت إلى مكتبة مفرداتك اللطيفة.",
+    "toastDeletedTitle": "تم الحذف",
+    "toastDeletedDescription": "تمت إزالة الترجمة."
   },
   "sessionPrep": {
     "title": "Session Prep",

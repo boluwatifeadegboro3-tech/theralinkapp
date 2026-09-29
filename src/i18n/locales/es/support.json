@@ -197,5 +197,18 @@
       "Solo necesito desahogarme",
       "Quédate conmigo un momento"
     ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Error de entrada de voz",
+    "voiceErrors": {
+      "notAllowed": "Acceso al micrófono denegado. Actívalo en la configuración de tu navegador.",
+      "noSpeech": "No se detectó voz. Inténtalo de nuevo.",
+      "audioCapture": "No se encontró micrófono. Verifica tu dispositivo.",
+      "network": "Error de red. Verifica tu conexión.",
+      "default": "Falló la entrada de voz. Inténtalo de nuevo."
+    },
+    "transcribing": "Transcribiendo...",
+    "listeningSpeakNow": "Escuchando... habla ahora",
+    "aiDisclaimer": "Theralink puede cometer errores. No sustituye la atención profesional."
   }
 }

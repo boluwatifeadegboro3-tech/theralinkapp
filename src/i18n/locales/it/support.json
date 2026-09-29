@@ -197,5 +197,18 @@
       "Ho solo bisogno di sfogarmi",
       "Resta con me un momento"
     ]
+  },
+  "chatInput": {
+    "voiceErrorTitle": "Errore di input vocale",
+    "voiceErrors": {
+      "notAllowed": "Accesso al microfono negato. Abilitalo nelle impostazioni del browser.",
+      "noSpeech": "Nessun parlato rilevato. Riprova.",
+      "audioCapture": "Nessun microfono trovato. Controlla il tuo dispositivo.",
+      "network": "Errore di rete. Controlla la tua connessione.",
+      "default": "Input vocale non riuscito. Riprova."
+    },
+    "transcribing": "Trascrizione in corso...",
+    "listeningSpeakNow": "In ascolto... parla ora",
+    "aiDisclaimer": "Theralink può commettere errori. Non sostituisce un'assistenza professionale."
   }
 }

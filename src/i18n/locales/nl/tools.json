@@ -138,7 +138,45 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "Wat houdt je bezig?",
+    "identifySubheading": "Schrijf de zorg op die je gedachten in beslag neemt",
+    "continueBtn": "Doorgaan",
+    "actionableHeading": "Kun je er iets aan doen?",
+    "actionableSubheading": "Is er een actie binnen jouw controle?",
+    "yesICanAct": "Ja, ik kan actie ondernemen",
+    "planConcreteSteps": "Concrete stappen plannen",
+    "noICant": "Nee, dat kan ik niet",
+    "practiceLettingGo": "Loslaten oefenen",
+    "back": "Terug",
+    "actionPlanHeading": "Wat kun je doen?",
+    "actionPlanSubheading": "Schrijf specifieke acties op die je kunt ondernemen, en wanneer",
+    "actionPlanPlaceholder": "1. Ik ga...\n2. Tegen wanneer:\n3. Eerste kleine stap:",
+    "complete": "Voltooien",
+    "letGoHeading": "Kies een loslaatstrategie",
+    "letGoSubheading": "Omdat je dit niet kunt beheersen, hoe ga je het loslaten?",
+    "wellDone": "Goed gedaan!",
+    "workThroughAnother": "Werk aan een andere zorg",
+    "toastSavedTitle": "Sessie opgeslagen",
+    "toastSavedDescription": "Je zorgenboom-reflectie is opgeslagen.",
+    "letGoStrategies": {
+      "accept": {
+        "label": "Onzekerheid accepteren",
+        "description": "Erken dat sommige dingen buiten jouw controle liggen"
+      },
+      "distract": {
+        "label": "Gezonde afleiding",
+        "description": "Richt je aandacht op iets boeiends"
+      },
+      "ground": {
+        "label": "Terug naar het nu",
+        "description": "Gebruik grounding om terug te keren naar het nu"
+      },
+      "schedule": {
+        "label": "Zorgtijd inplannen",
+        "description": "Stel een specifiek moment vast om op deze zorg terug te komen"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "De innerlijke criticus zegt:",
+    "compassionateTranslationLabel": "Vriendelijke vertaling:",
+    "tryThis": "Probeer dit:",
+    "nextTip": "Volgende tip",
+    "saveToLibrary": "Opslaan in bibliotheek",
+    "needInspiration": "Inspiratie nodig? Probeer een voorbeeld:",
+    "yourKinderVocabulary": "Jouw vriendelijkere woordenschat",
+    "noTranslationsSaved": "Nog geen vertalingen opgeslagen",
+    "startTranslating": "Begin met vertalen",
+    "toastSavedTitle": "Vertaling opgeslagen",
+    "toastSavedDescription": "Toegevoegd aan je bibliotheek met vriendelijke taal.",
+    "toastDeletedTitle": "Verwijderd",
+    "toastDeletedDescription": "Vertaling verwijderd."
   },
   "sessionPrep": {
     "title": "Session Prep",

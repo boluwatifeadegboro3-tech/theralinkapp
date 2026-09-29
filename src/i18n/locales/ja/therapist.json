@@ -291,7 +291,22 @@
     "generatedAgo": "{{time}}前に生成されました",
     "noClientSelected": "セッションの準備を生成するには、上記のクライアントを選択してください。",
     "cachedLabel": "キャッシュ済み. {{time}}前に生成されました",
-    "loadedFromCache": "キャッシュから読み込まれました"
+    "loadedFromCache": "キャッシュから読み込まれました",
+    "snapshotLabel": "セッションスナップショット。過去7日間",
+    "clientFallback": "クライアント",
+    "externalSuffix": "（外部）",
+    "couldNotSaveTitle": "保存できませんでした",
+    "couldNotSaveDescription": "もう一度お試しください。",
+    "sections": {
+      "quickOverview": "クイック概要",
+      "keyPatterns": "主なパターン",
+      "keyTriggersStressors": "主なトリガーとストレス要因",
+      "suggestedSessionTopics": "推奨セッショントピック",
+      "progressStrengths": "進捗と強み",
+      "areasOfConcern": "懸念事項",
+      "notes": "メモ",
+      "generalSummary": "全体の要約"
+    }
   },
   "insights": {
     "title": "クライアントインサイト",
@@ -2525,5 +2540,28 @@
   },
   "common": {
     "error": "エラー"
+  },
+  "scheduleVideoModal": {
+    "title": "ビデオセッションを予約",
+    "cancel": "キャンセル",
+    "scheduleWithPrefix": "ビデオセッションを予約する相手：",
+    "secureLinkNotice": "安全なビデオリンクが生成されます。両者はアプリ不要でブラウザからJitsi Meet経由で参加します。",
+    "dateLabel": "日付",
+    "selectDate": "日付を選択",
+    "hourLabel": "時",
+    "minLabel": "分",
+    "durationLabel": "所要時間",
+    "duration30": "30分",
+    "duration45": "45分",
+    "duration60": "60分",
+    "duration90": "90分",
+    "notesLabel": "メモ（任意）",
+    "notesPlaceholder": "セッションのメモを追加...",
+    "scheduleSessionBtn": "セッションを予約",
+    "toastSelectDateTitle": "日付を選択してください",
+    "toastSelectDateDescription": "セッションの日付を選択してください",
+    "toastInvalidTimeTitle": "無効な時間",
+    "toastInvalidTimeDescription": "未来の日付と時間を選択してください",
+    "toastScheduleFailedDescription": "ビデオセッションの予約に失敗しました"
   }
 }

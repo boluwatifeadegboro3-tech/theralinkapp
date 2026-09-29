@@ -138,7 +138,45 @@
     "yes": "Yes",
     "no": "No",
     "whatCanYouDo": "What can you do about it?",
-    "startOver": "Start Over"
+    "startOver": "Start Over",
+    "identifyHeading": "आपके मन में क्या चल रहा है?",
+    "identifySubheading": "उस चिंता को लिखें जो आपके मन में जगह ले रही है",
+    "continueBtn": "जारी रखें",
+    "actionableHeading": "क्या आप इसके बारे में कुछ कर सकते हैं?",
+    "actionableSubheading": "क्या आपके नियंत्रण में कोई कार्रवाई है?",
+    "yesICanAct": "हाँ, मैं कार्रवाई कर सकता हूँ",
+    "planConcreteSteps": "ठोस कदमों की योजना बनाएं",
+    "noICant": "नहीं, मैं नहीं कर सकता",
+    "practiceLettingGo": "छोड़ने का अभ्यास करें",
+    "back": "वापस",
+    "actionPlanHeading": "आप क्या कर सकते हैं?",
+    "actionPlanSubheading": "विशिष्ट कार्य लिखें जो आप कर सकते हैं, और कब",
+    "actionPlanPlaceholder": "1. मैं करूँगा...\n2. कब तक:\n3. पहला छोटा कदम:",
+    "complete": "पूर्ण करें",
+    "letGoHeading": "छोड़ने की रणनीति चुनें",
+    "letGoSubheading": "चूंकि आप इसे नियंत्रित नहीं कर सकते, आप इसे कैसे छोड़ेंगे?",
+    "wellDone": "बहुत बढ़िया!",
+    "workThroughAnother": "किसी अन्य चिंता पर काम करें",
+    "toastSavedTitle": "सत्र सहेजा गया",
+    "toastSavedDescription": "आपका वरी ट्री रिफ्लेक्शन सहेज लिया गया है।",
+    "letGoStrategies": {
+      "accept": {
+        "label": "अनिश्चितता स्वीकार करें",
+        "description": "स्वीकार करें कि कुछ चीजें आपके नियंत्रण से बाहर हैं"
+      },
+      "distract": {
+        "label": "स्वस्थ ध्यान भटकाना",
+        "description": "ध्यान को किसी दिलचस्प चीज़ की ओर मोड़ें"
+      },
+      "ground": {
+        "label": "वर्तमान में लौटें",
+        "description": "अभी में लौटने के लिए ग्राउंडिंग का उपयोग करें"
+      },
+      "schedule": {
+        "label": "चिंता का समय निर्धारित करें",
+        "description": "इस चिंता पर फिर से विचार करने के लिए एक विशिष्ट समय तय करें"
+      }
+    }
   },
   "anxietyCycle": {
     "title": "The Anxiety Cycle",
@@ -319,7 +357,20 @@
       }
     ],
     "saved": "Translation saved!",
-    "journal": "Journal"
+    "journal": "Journal",
+    "innerCriticSays": "आंतरिक आलोचक कहता है:",
+    "compassionateTranslationLabel": "करुणामय अनुवाद:",
+    "tryThis": "यह आज़माएं:",
+    "nextTip": "अगला सुझाव",
+    "saveToLibrary": "लाइब्रेरी में सहेजें",
+    "needInspiration": "प्रेरणा चाहिए? एक उदाहरण आज़माएं:",
+    "yourKinderVocabulary": "आपकी दयालु शब्दावली",
+    "noTranslationsSaved": "अभी तक कोई अनुवाद सहेजा नहीं गया",
+    "startTranslating": "अनुवाद शुरू करें",
+    "toastSavedTitle": "अनुवाद सहेजा गया",
+    "toastSavedDescription": "आपकी दयालु शब्दावली लाइब्रेरी में जोड़ा गया।",
+    "toastDeletedTitle": "हटाया गया",
+    "toastDeletedDescription": "अनुवाद हटा दिया गया।"
   },
   "sessionPrep": {
     "title": "Session Prep",

@@ -481,5 +481,36 @@
       "disabledTitle": "Weryfikacja dwuetapowa wyłączona"
     },
     "codePlaceholder": "123456"
+  },
+  "securitySettings": {
+    "title": "Bezpieczeństwo",
+    "description": "Zarządzaj ustawieniami bezpieczeństwa konta.",
+    "otherDevices": "Inne urządzenia",
+    "otherDevicesDescription": "Wyloguj się wszędzie oprócz tego urządzenia",
+    "signingOut": "Wylogowywanie…",
+    "signOutOthers": "Wyloguj inne",
+    "password": "Hasło",
+    "passwordDescription": "Zmień hasło do konta",
+    "change": "Zmień",
+    "changePasswordTitle": "Zmień hasło",
+    "changePasswordDescription": "Wprowadź nowe hasło dla swojego konta.",
+    "newPassword": "Nowe hasło",
+    "newPasswordPlaceholder": "Wprowadź nowe hasło",
+    "confirmPassword": "Potwierdź hasło",
+    "confirmPasswordPlaceholder": "Potwierdź nowe hasło",
+    "cancel": "Anuluj",
+    "updating": "Aktualizowanie...",
+    "updatePassword": "Zaktualizuj hasło",
+    "error": "Błąd",
+    "toastSignedOutOthersTitle": "Wylogowano inne urządzenia",
+    "toastSignedOutOthersDescription": "Wszystkie inne sesje zostały zakończone. To urządzenie pozostaje zalogowane.",
+    "toastSignOutFailedDescription": "Nie udało się wylogować innych urządzeń. Spróbuj ponownie.",
+    "toastPasswordTooShortTitle": "Hasło za krótkie",
+    "toastPasswordTooShortDescription": "Hasło musi mieć co najmniej 6 znaków.",
+    "toastPasswordsDontMatchTitle": "Hasła się nie zgadzają",
+    "toastPasswordsDontMatchDescription": "Upewnij się, że oba hasła są identyczne.",
+    "toastPasswordUpdatedTitle": "Hasło zaktualizowane",
+    "toastPasswordUpdatedDescription": "Twoje hasło zostało pomyślnie zmienione.",
+    "toastUpdateFailedDescription": "Nie udało się zaktualizować hasła. Spróbuj ponownie."
   }
 }
