@@ -170,6 +170,17 @@ export default function CheckInFlow() {
   const [nextPlan, setNextPlan] = useState<NextStepsPlan | null>(null);
   const [planPersonalizing, setPlanPersonalizing] = useState(false);
 
+  // Once every step in the plan has been done, the "Back to your check-in
+  // plan" banner has nothing left to take you back to, so retire it.
+  useEffect(() => {
+    const steps = nextPlan?.steps ?? [];
+    if (steps.length === 0) return;
+    const done = new Set([...completedStepIds, ...doneRealLifeIds]);
+    if (steps.every((s) => done.has(s.id))) clearActiveCheckInPlan();
+  }, [nextPlan, completedStepIds, doneRealLifeIds]);
+
+
+
   // --- Derived ------------------------------------------------------------
   const band = useMemo(() => getTimeBand(), []);
   const lifeContext: string[] = useMemo(() => {
