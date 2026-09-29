@@ -585,7 +585,9 @@ export default function CheckInFlow() {
     setActionFeedback(value);
     const sameOrWorse = value === 'No different' || value === 'Difficult';
     setSameWorseCount((prev) => (sameOrWorse ? prev + 1 : 0));
-    if (sameOrWorse) void requestSteps('alternatives');
+    // Deliberately do NOT auto-fetch alternatives here: doing so replaced the
+    // plan and cleared `actionFeedback`, so tapping "No different" or
+    // "Difficult" looked like nothing happened. The person chooses.
     const foundHelpful =
       value === 'Helpful' || value === 'A little helpful' ? true
         : value === 'No different' || value === 'Difficult' ? false
