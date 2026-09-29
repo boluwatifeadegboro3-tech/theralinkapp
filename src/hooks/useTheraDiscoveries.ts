@@ -1,5 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 
@@ -23,6 +24,7 @@ export interface TheraDiscovery {
  */
 export function useTheraDiscoveries(limit = 8) {
   const { user } = useAuth();
+  const { i18n } = useTranslation();
   const qc = useQueryClient();
   const triggered = useRef(false);
 
@@ -61,10 +63,12 @@ export function useTheraDiscoveries(limit = 8) {
       localStorage.setItem(stamp, weekKey);
     } catch { /* ignore */ }
     triggered.current = true;
-    supabase.functions.invoke('generate-weekly-discoveries').then(() => {
+    supabase.functions.invoke('generate-weekly-discoveries', {
+      body: { language: i18n.language },
+    }).then(() => {
       qc.invalidateQueries({ queryKey: ['thera-discoveries', user.id] });
     }).catch(() => { /* ignore */ });
-  }, [user, qc]);
+  }, [user, qc, i18n.language]);
 
   const dismiss = useMutation({
     mutationFn: async (id: string) => {
