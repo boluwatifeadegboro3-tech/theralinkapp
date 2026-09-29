@@ -295,7 +295,8 @@
     "assignmentCompleted": "Aufgabe abgeschlossen!",
     "couldNotCompleteAssignment": "Aufgabe konnte nicht abgeschlossen werden.",
     "couldNotSubmitRequest": "Anfrage konnte nicht übermittelt werden.",
-    "genericError": "Fehler"
+    "genericError": "Fehler",
+    "messageTherapist": "Nachricht an deinen Therapeuten senden"
   },
   "footer": {
     "brandTagline": "Unterstützung zwischen den Sitzungen",

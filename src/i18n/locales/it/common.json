@@ -91,7 +91,8 @@
     "assignmentCompleted": "Compito completato!",
     "couldNotCompleteAssignment": "Impossibile completare il compito.",
     "couldNotSubmitRequest": "Impossibile inviare la richiesta.",
-    "genericError": "Errore"
+    "genericError": "Errore",
+    "messageTherapist": "Invia un messaggio al tuo terapeuta"
   },
   "actions": {
     "save": "Salva",

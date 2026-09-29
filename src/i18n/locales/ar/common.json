@@ -91,7 +91,8 @@
     "assignmentCompleted": "تم إكمال الواجب!",
     "couldNotCompleteAssignment": "تعذّر إكمال الواجب.",
     "couldNotSubmitRequest": "تعذّر إرسال الطلب.",
-    "genericError": "خطأ"
+    "genericError": "خطأ",
+    "messageTherapist": "راسل معالجك"
   },
   "actions": {
     "save": "حفظ",

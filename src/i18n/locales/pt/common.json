@@ -295,7 +295,8 @@
     "assignmentCompleted": "Tarefa concluída!",
     "couldNotCompleteAssignment": "Não foi possível concluir a tarefa.",
     "couldNotSubmitRequest": "Não foi possível enviar a solicitação.",
-    "genericError": "Erro"
+    "genericError": "Erro",
+    "messageTherapist": "Enviar mensagem ao seu terapeuta"
   },
   "footer": {
     "brandTagline": "Apoio entre as sessões",

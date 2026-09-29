@@ -595,7 +595,8 @@
       "saveFailedTitle": "保存失败",
       "saveFailedDesc": "请再试一次。",
       "continueFailedTitle": "无法继续",
-      "continueFailedDesc": "你的回答仍然保留在这里。请再试一次。"
+      "continueFailedDesc": "你的回答仍然保留在这里。请再试一次。",
+      "savedToHistory": "已保存到你的历史记录"
     },
     "step1": {
       "placeholder": "想写多少就写多少。"
@@ -650,7 +651,8 @@
         "还好",
         "好",
         "很好"
-      ]
+      ],
+      "needOverall": "选择你现在的状态以继续。"
     },
     "adaptiveFollowUp": {
       "thinking": "正在和你一起思考…",
@@ -727,7 +729,12 @@
         "today": "今天",
         "tonight": "今晚",
         "whenReady": "准备好的时候"
-      }
+      },
+      "differentThemeFallback": "一些不同的尝试",
+      "whatNext": "接下来你想做什么？",
+      "continueWithFocus": "继续我的重点",
+      "getOtherRecommendation": "获取其他建议",
+      "comeBackTomorrow": "明天再来"
     },
     "noticedLabels": {
       "overall": "总体",
@@ -874,6 +881,11 @@
           "cta": "打开日记"
         }
       }
+    },
+    "conversation": {
+      "thinking": "请稍等…",
+      "placeholder": "想说多少就说多少…",
+      "finish": "暂时就这些了"
     }
   },
   "progress": {

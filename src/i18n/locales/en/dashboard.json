@@ -841,7 +841,8 @@
       "saveFailedTitle": "Could not save",
       "saveFailedDesc": "Please try again.",
       "continueFailedTitle": "Could not continue",
-      "continueFailedDesc": "Your answers are still here. Please try again."
+      "continueFailedDesc": "Your answers are still here. Please try again.",
+      "savedToHistory": "Saved to your history"
     },
     "step1": {
       "placeholder": "Write as much or as little as you want."
@@ -896,7 +897,8 @@
         "Okay",
         "Well",
         "Very well"
-      ]
+      ],
+      "needOverall": "Pick how you are doing to carry on."
     },
     "adaptiveFollowUp": {
       "thinking": "Thinking with you…",
@@ -974,7 +976,12 @@
         "today": "Today",
         "tonight": "Tonight",
         "whenReady": "When you are ready"
-      }
+      },
+      "differentThemeFallback": "A few different things to try",
+      "whatNext": "What would you like to do next?",
+      "continueWithFocus": "Continue with my focus",
+      "getOtherRecommendation": "Get other recommendation",
+      "comeBackTomorrow": "Come back tomorrow"
     },
     "noticedLabels": {
       "overall": "Overall",
@@ -1120,6 +1127,11 @@
           "cta": "Open journal"
         }
       }
+    },
+    "conversation": {
+      "thinking": "One moment…",
+      "placeholder": "Say as much or as little as you like…",
+      "finish": "That's everything for now"
     }
   },
   "progress": {

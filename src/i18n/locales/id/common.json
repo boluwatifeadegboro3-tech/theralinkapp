@@ -91,7 +91,8 @@
     "assignmentCompleted": "Tugas selesai!",
     "couldNotCompleteAssignment": "Tidak dapat menyelesaikan tugas.",
     "couldNotSubmitRequest": "Tidak dapat mengirimkan permintaan.",
-    "genericError": "Kesalahan"
+    "genericError": "Kesalahan",
+    "messageTherapist": "Kirim pesan ke terapismu"
   },
   "actions": {
     "save": "Simpan",

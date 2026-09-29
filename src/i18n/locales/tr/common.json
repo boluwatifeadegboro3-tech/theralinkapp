@@ -91,7 +91,8 @@
     "availability": "Uygunluk",
     "request": "Talep Et",
     "requestSession": "Seans Talep Et",
-    "genericError": "Hata"
+    "genericError": "Hata",
+    "messageTherapist": "Terapistine mesaj gönder"
   },
   "actions": {
     "save": "Kaydet",

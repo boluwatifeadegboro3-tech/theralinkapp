@@ -667,7 +667,11 @@
     "low": "Rendah",
     "checkIns": "Check-in",
     "modulesCompleted": "Modul Selesai",
-    "lastLogin": "Login Terakhir"
+    "lastLogin": "Login Terakhir",
+    "scoreTitle": "Skor Keterlibatan",
+    "assignments": "Tugas",
+    "modules": "Modul",
+    "activity": "Aktivitas"
   },
   "subscription": {
     "title": "Langganan",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "Gagal membuat checkout",
     "portalErrorTitle": "Kesalahan Portal",
     "portalFailedDefault": "Gagal membuka portal"
+  },
+  "common": {
+    "error": "Kesalahan"
   }
 }

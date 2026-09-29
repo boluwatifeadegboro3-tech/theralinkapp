@@ -458,7 +458,11 @@
     "low": "Düşük",
     "checkIns": "Kontroller",
     "modulesCompleted": "Tamamlanan Modüller",
-    "lastLogin": "Son Giriş"
+    "lastLogin": "Son Giriş",
+    "scoreTitle": "Katılım Puanı",
+    "assignments": "Ödevler",
+    "modules": "Modüller",
+    "activity": "Etkinlik"
   },
   "subscription": {
     "title": "Abonelik",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "Ödeme oluşturulamadı",
     "portalErrorTitle": "Portal Hatası",
     "portalFailedDefault": "Portal açılamadı"
+  },
+  "common": {
+    "error": "Hata"
   }
 }

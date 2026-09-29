@@ -667,7 +667,11 @@
     "low": "Low",
     "checkIns": "Check-ins",
     "modulesCompleted": "Modules Completed",
-    "lastLogin": "Last Login"
+    "lastLogin": "Last Login",
+    "scoreTitle": "Engagement Score",
+    "assignments": "Assignments",
+    "modules": "Modules",
+    "activity": "Activity"
   },
   "subscription": {
     "title": "Subscription",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "Failed to create checkout",
     "portalErrorTitle": "Portal Error",
     "portalFailedDefault": "Failed to open portal"
+  },
+  "common": {
+    "error": "Error"
   }
 }

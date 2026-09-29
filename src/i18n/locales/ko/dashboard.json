@@ -594,7 +594,8 @@
       "saveFailedTitle": "저장하지 못했습니다",
       "saveFailedDesc": "다시 시도해 주세요.",
       "continueFailedTitle": "계속할 수 없습니다",
-      "continueFailedDesc": "답변은 아직 여기 있습니다. 다시 시도해 주세요."
+      "continueFailedDesc": "답변은 아직 여기 있습니다. 다시 시도해 주세요.",
+      "savedToHistory": "기록에 저장되었습니다"
     },
     "step1": {
       "placeholder": "원하는 만큼 적거나 많이 적어보세요."
@@ -649,7 +650,8 @@
         "괜찮음",
         "좋음",
         "매우 좋음"
-      ]
+      ],
+      "needOverall": "계속하려면 지금 기분을 선택해 주세요."
     },
     "adaptiveFollowUp": {
       "thinking": "함께 생각하고 있어요…",
@@ -726,7 +728,12 @@
         "today": "오늘",
         "tonight": "오늘 밤",
         "whenReady": "준비가 되었을 때"
-      }
+      },
+      "differentThemeFallback": "시도해볼 만한 몇 가지 다른 것들",
+      "whatNext": "다음에 무엇을 하고 싶나요?",
+      "continueWithFocus": "내 포커스 계속하기",
+      "getOtherRecommendation": "다른 추천 받기",
+      "comeBackTomorrow": "내일 다시 오기"
     },
     "noticedLabels": {
       "overall": "전반적으로",
@@ -873,6 +880,11 @@
           "cta": "저널 열기"
         }
       }
+    },
+    "conversation": {
+      "thinking": "잠시만요…",
+      "placeholder": "하고 싶은 만큼만 말씀해 주세요…",
+      "finish": "지금은 이걸로 충분해요"
     }
   },
   "progress": {

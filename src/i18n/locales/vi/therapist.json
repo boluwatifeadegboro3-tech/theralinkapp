@@ -489,7 +489,11 @@
     "low": "Thấp",
     "checkIns": "Lần điểm danh",
     "modulesCompleted": "Bài học đã hoàn thành",
-    "lastLogin": "Lần đăng nhập gần nhất"
+    "lastLogin": "Lần đăng nhập gần nhất",
+    "scoreTitle": "Điểm mức độ tương tác",
+    "assignments": "Bài tập",
+    "modules": "Học phần",
+    "activity": "Hoạt động"
   },
   "subscription": {
     "title": "Gói đăng ký",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "Không thể tạo thanh toán",
     "portalErrorTitle": "Lỗi cổng thông tin",
     "portalFailedDefault": "Không thể mở cổng thông tin"
+  },
+  "common": {
+    "error": "Lỗi"
   }
 }

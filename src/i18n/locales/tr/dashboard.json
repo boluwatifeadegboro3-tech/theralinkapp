@@ -594,7 +594,8 @@
       "saveFailedTitle": "Kaydedilemedi",
       "saveFailedDesc": "Lütfen tekrar deneyin.",
       "continueFailedTitle": "Devam edilemedi",
-      "continueFailedDesc": "Cevapların hâlâ burada. Lütfen tekrar deneyin."
+      "continueFailedDesc": "Cevapların hâlâ burada. Lütfen tekrar deneyin.",
+      "savedToHistory": "Geçmişine kaydedildi"
     },
     "step1": {
       "placeholder": "İstediğin kadar az ya da çok yaz."
@@ -649,7 +650,8 @@
         "İyi",
         "İyi",
         "Çok iyi"
-      ]
+      ],
+      "needOverall": "Devam etmek için nasıl olduğunu seç."
     },
     "adaptiveFollowUp": {
       "thinking": "Seninle birlikte düşünüyorum…",
@@ -726,7 +728,12 @@
         "today": "Bugün",
         "tonight": "Bu gece",
         "whenReady": "Hazır olduğunda"
-      }
+      },
+      "differentThemeFallback": "Denemek için birkaç farklı şey",
+      "whatNext": "Şimdi ne yapmak istersin?",
+      "continueWithFocus": "Odağımla devam et",
+      "getOtherRecommendation": "Başka öneri al",
+      "comeBackTomorrow": "Yarın tekrar gel"
     },
     "noticedLabels": {
       "overall": "Genel",
@@ -873,6 +880,11 @@
           "cta": "Günlüğü aç"
         }
       }
+    },
+    "conversation": {
+      "thinking": "Bir saniye…",
+      "placeholder": "İstediğin kadar konuş…",
+      "finish": "Şimdilik bu kadar"
     }
   },
   "progress": {

@@ -594,7 +594,8 @@
       "saveFailedTitle": "Không thể lưu",
       "saveFailedDesc": "Vui lòng thử lại.",
       "continueFailedTitle": "Không thể tiếp tục",
-      "continueFailedDesc": "Câu trả lời của bạn vẫn còn ở đây. Vui lòng thử lại."
+      "continueFailedDesc": "Câu trả lời của bạn vẫn còn ở đây. Vui lòng thử lại.",
+      "savedToHistory": "Đã lưu vào lịch sử của bạn"
     },
     "step1": {
       "placeholder": "Viết nhiều hoặc ít tùy ý bạn."
@@ -649,7 +650,8 @@
         "Ổn",
         "Tốt",
         "Rất tốt"
-      ]
+      ],
+      "needOverall": "Chọn tình trạng của bạn để tiếp tục."
     },
     "adaptiveFollowUp": {
       "thinking": "Đang suy nghĩ cùng bạn…",
@@ -727,7 +729,12 @@
         "today": "Hôm nay",
         "tonight": "Tối nay",
         "whenReady": "Khi bạn sẵn sàng"
-      }
+      },
+      "differentThemeFallback": "Một vài điều khác để thử",
+      "whatNext": "Bạn muốn làm gì tiếp theo?",
+      "continueWithFocus": "Tiếp tục với trọng tâm của tôi",
+      "getOtherRecommendation": "Nhận đề xuất khác",
+      "comeBackTomorrow": "Quay lại vào ngày mai"
     },
     "noticedLabels": {
       "overall": "Nhìn chung",
@@ -873,6 +880,11 @@
           "cta": "Mở nhật ký"
         }
       }
+    },
+    "conversation": {
+      "thinking": "Một chút…",
+      "placeholder": "Nói bao nhiêu tùy bạn…",
+      "finish": "Vậy là đủ cho bây giờ"
     }
   },
   "progress": {

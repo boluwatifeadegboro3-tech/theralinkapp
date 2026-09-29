@@ -288,7 +288,8 @@
     "sendRequest": "अनुरोध भेजें",
     "start": "शुरू करें",
     "useAvailabilityTab": "सत्र का अनुरोध करने के लिए उपलब्धता टैब का उपयोग करें।",
-    "yourPendingRequests": "आपके लंबित अनुरोध"
+    "yourPendingRequests": "आपके लंबित अनुरोध",
+    "messageTherapist": "अपने थेरेपिस्ट को संदेश भेजें"
   },
   "time": {
     "today": "Today",

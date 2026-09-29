@@ -458,7 +458,11 @@
     "low": "Низкий",
     "checkIns": "Отметки",
     "modulesCompleted": "Модули завершены",
-    "lastLogin": "Последний вход"
+    "lastLogin": "Последний вход",
+    "scoreTitle": "Показатель вовлечённости",
+    "assignments": "Задания",
+    "modules": "Модули",
+    "activity": "Активность"
   },
   "subscription": {
     "title": "Подписка",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "Не удалось создать оплату",
     "portalErrorTitle": "Ошибка портала",
     "portalFailedDefault": "Не удалось открыть портал"
+  },
+  "common": {
+    "error": "Ошибка"
   }
 }

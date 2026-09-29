@@ -595,7 +595,8 @@
       "saveFailedTitle": "保存できませんでした",
       "saveFailedDesc": "もう一度お試しください。",
       "continueFailedTitle": "続行できませんでした",
-      "continueFailedDesc": "あなたの回答はまだここにあります。もう一度お試しください。"
+      "continueFailedDesc": "あなたの回答はまだここにあります。もう一度お試しください。",
+      "savedToHistory": "履歴に保存しました"
     },
     "step1": {
       "placeholder": "好きなだけ、少なくても多くても書いてください。"
@@ -650,7 +651,8 @@
         "まあまあ",
         "良い",
         "とても良い"
-      ]
+      ],
+      "needOverall": "続けるには、今の調子を選んでください。"
     },
     "adaptiveFollowUp": {
       "thinking": "一緒に考えています…",
@@ -727,7 +729,12 @@
         "today": "今日",
         "tonight": "今夜",
         "whenReady": "準備ができたときに"
-      }
+      },
+      "differentThemeFallback": "試してみる別のこと",
+      "whatNext": "次に何をしたいですか？",
+      "continueWithFocus": "このフォーカスを続ける",
+      "getOtherRecommendation": "別のおすすめを見る",
+      "comeBackTomorrow": "明日また来る"
     },
     "noticedLabels": {
       "overall": "全体的に",
@@ -874,6 +881,11 @@
           "cta": "ジャーナルを開く"
         }
       }
+    },
+    "conversation": {
+      "thinking": "少々お待ちください…",
+      "placeholder": "話したいだけ話してください…",
+      "finish": "今はこれで十分です"
     }
   },
   "progress": {

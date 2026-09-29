@@ -595,7 +595,8 @@
       "saveFailedTitle": "Konnte nicht gespeichert werden",
       "saveFailedDesc": "Bitte versuchen Sie es erneut.",
       "continueFailedTitle": "Konnte nicht fortfahren",
-      "continueFailedDesc": "Ihre Antworten sind noch da. Bitte versuchen Sie es erneut."
+      "continueFailedDesc": "Ihre Antworten sind noch da. Bitte versuchen Sie es erneut.",
+      "savedToHistory": "In deinem Verlauf gespeichert"
     },
     "step1": {
       "placeholder": "Schreiben Sie so viel oder so wenig, wie Sie möchten."
@@ -650,7 +651,8 @@
         "Okay",
         "Gut",
         "Sehr gut"
-      ]
+      ],
+      "needOverall": "Wähle aus, wie es dir geht, um fortzufahren."
     },
     "adaptiveFollowUp": {
       "thinking": "Ich denke mit Ihnen mit…",
@@ -727,7 +729,12 @@
         "today": "Heute",
         "tonight": "Heute Abend",
         "whenReady": "Wenn du bereit bist"
-      }
+      },
+      "differentThemeFallback": "Ein paar andere Dinge zum Ausprobieren",
+      "whatNext": "Was möchtest du als Nächstes tun?",
+      "continueWithFocus": "Mit meinem Fokus fortfahren",
+      "getOtherRecommendation": "Andere Empfehlung anzeigen",
+      "comeBackTomorrow": "Morgen wiederkommen"
     },
     "noticedLabels": {
       "overall": "Insgesamt",
@@ -874,6 +881,11 @@
           "cta": "Journal öffnen"
         }
       }
+    },
+    "conversation": {
+      "thinking": "Einen Moment…",
+      "placeholder": "Sag so viel oder so wenig du möchtest…",
+      "finish": "Das war's erstmal"
     }
   },
   "progress": {

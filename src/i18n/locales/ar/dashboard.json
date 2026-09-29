@@ -594,7 +594,8 @@
       "saveFailedTitle": "تعذّر الحفظ",
       "saveFailedDesc": "يرجى المحاولة مرة أخرى.",
       "continueFailedTitle": "تعذّرت المتابعة",
-      "continueFailedDesc": "إجاباتك ما زالت هنا. يرجى المحاولة مرة أخرى."
+      "continueFailedDesc": "إجاباتك ما زالت هنا. يرجى المحاولة مرة أخرى.",
+      "savedToHistory": "تم الحفظ في سجلك"
     },
     "step1": {
       "placeholder": "اكتب بقدر ما تشاء، قليلاً أو كثيرًا."
@@ -649,7 +650,8 @@
         "جيد",
         "جيد",
         "جيد جدًا"
-      ]
+      ],
+      "needOverall": "اختر كيف حالك للمتابعة."
     },
     "adaptiveFollowUp": {
       "thinking": "أفكر معك…",
@@ -726,7 +728,12 @@
         "today": "اليوم",
         "tonight": "الليلة",
         "whenReady": "عندما تكون مستعدًا"
-      }
+      },
+      "differentThemeFallback": "بعض الأشياء المختلفة لتجربتها",
+      "whatNext": "ماذا تود أن تفعل الآن؟",
+      "continueWithFocus": "المتابعة مع تركيزي",
+      "getOtherRecommendation": "احصل على توصية أخرى",
+      "comeBackTomorrow": "العودة غدًا"
     },
     "noticedLabels": {
       "overall": "عام",
@@ -873,6 +880,11 @@
           "cta": "فتح المذكرات"
         }
       }
+    },
+    "conversation": {
+      "thinking": "لحظة واحدة…",
+      "placeholder": "قل بقدر ما تشاء…",
+      "finish": "هذا كل شيء الآن"
     }
   },
   "progress": {

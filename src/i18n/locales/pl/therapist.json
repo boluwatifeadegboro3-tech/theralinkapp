@@ -489,7 +489,11 @@
     "low": "Niski",
     "checkIns": "Check-iny",
     "modulesCompleted": "Ukończone moduły",
-    "lastLogin": "Ostatnie logowanie"
+    "lastLogin": "Ostatnie logowanie",
+    "scoreTitle": "Wynik zaangażowania",
+    "assignments": "Zadania",
+    "modules": "Moduły",
+    "activity": "Aktywność"
   },
   "subscription": {
     "title": "Subskrypcja",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "Nie udało się utworzyć płatności",
     "portalErrorTitle": "Błąd portalu",
     "portalFailedDefault": "Nie udało się otworzyć portalu"
+  },
+  "common": {
+    "error": "Błąd"
   }
 }

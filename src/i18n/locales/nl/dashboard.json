@@ -594,7 +594,8 @@
       "saveFailedTitle": "Kon niet opslaan",
       "saveFailedDesc": "Probeer het opnieuw.",
       "continueFailedTitle": "Kon niet doorgaan",
-      "continueFailedDesc": "Je antwoorden staan er nog. Probeer het opnieuw."
+      "continueFailedDesc": "Je antwoorden staan er nog. Probeer het opnieuw.",
+      "savedToHistory": "Opgeslagen in je geschiedenis"
     },
     "step1": {
       "placeholder": "Schrijf zoveel of zo weinig als je wilt."
@@ -649,7 +650,8 @@
         "Oké",
         "Goed",
         "Heel goed"
-      ]
+      ],
+      "needOverall": "Kies hoe het met je gaat om verder te gaan."
     },
     "adaptiveFollowUp": {
       "thinking": "Ik denk met je mee…",
@@ -726,7 +728,12 @@
         "today": "Vandaag",
         "tonight": "Vanavond",
         "whenReady": "Wanneer je er klaar voor bent"
-      }
+      },
+      "differentThemeFallback": "Een paar andere dingen om te proberen",
+      "whatNext": "Wat wil je nu doen?",
+      "continueWithFocus": "Doorgaan met mijn focus",
+      "getOtherRecommendation": "Andere aanbeveling krijgen",
+      "comeBackTomorrow": "Kom morgen terug"
     },
     "noticedLabels": {
       "overall": "Over het geheel",
@@ -873,6 +880,11 @@
           "cta": "Open dagboek"
         }
       }
+    },
+    "conversation": {
+      "thinking": "Een moment…",
+      "placeholder": "Zeg zo veel of zo weinig als je wilt…",
+      "finish": "Dat is voorlopig alles"
     }
   },
   "progress": {

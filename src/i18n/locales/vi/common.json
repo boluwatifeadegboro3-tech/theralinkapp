@@ -91,7 +91,8 @@
     "assignmentCompleted": "Đã hoàn thành bài tập!",
     "couldNotCompleteAssignment": "Không thể hoàn thành bài tập.",
     "couldNotSubmitRequest": "Không thể gửi yêu cầu.",
-    "genericError": "Lỗi"
+    "genericError": "Lỗi",
+    "messageTherapist": "Nhắn tin cho nhà trị liệu của bạn"
   },
   "actions": {
     "save": "Lưu",

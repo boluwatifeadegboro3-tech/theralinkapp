@@ -841,7 +841,8 @@
       "saveFailedTitle": "Tidak dapat menyimpan",
       "saveFailedDesc": "Silakan coba lagi.",
       "continueFailedTitle": "Tidak dapat melanjutkan",
-      "continueFailedDesc": "Jawabanmu masih ada di sini. Silakan coba lagi."
+      "continueFailedDesc": "Jawabanmu masih ada di sini. Silakan coba lagi.",
+      "savedToHistory": "Tersimpan di riwayatmu"
     },
     "step1": {
       "placeholder": "Tulis sebanyak atau sesedikit yang kamu mau."
@@ -896,7 +897,8 @@
         "Baik-baik saja",
         "Baik",
         "Sangat baik"
-      ]
+      ],
+      "needOverall": "Pilih bagaimana keadaanmu untuk melanjutkan."
     },
     "adaptiveFollowUp": {
       "thinking": "Sedang memikirkannya bersamamu…",
@@ -974,7 +976,12 @@
         "today": "Hari ini",
         "tonight": "Malam ini",
         "whenReady": "Saat kamu siap"
-      }
+      },
+      "differentThemeFallback": "Beberapa hal berbeda untuk dicoba",
+      "whatNext": "Apa yang ingin kamu lakukan selanjutnya?",
+      "continueWithFocus": "Lanjutkan dengan fokusku",
+      "getOtherRecommendation": "Dapatkan rekomendasi lain",
+      "comeBackTomorrow": "Kembali besok"
     },
     "noticedLabels": {
       "overall": "Secara keseluruhan",
@@ -1120,6 +1127,11 @@
           "cta": "Buka jurnal"
         }
       }
+    },
+    "conversation": {
+      "thinking": "Sebentar…",
+      "placeholder": "Katakan sebanyak atau sesedikit yang kamu mau…",
+      "finish": "Sekian dulu untuk saat ini"
     }
   },
   "progress": {

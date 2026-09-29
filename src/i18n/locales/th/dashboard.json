@@ -841,7 +841,8 @@
       "saveFailedTitle": "บันทึกไม่สำเร็จ",
       "saveFailedDesc": "กรุณาลองอีกครั้ง",
       "continueFailedTitle": "ดำเนินการต่อไม่สำเร็จ",
-      "continueFailedDesc": "คำตอบของคุณยังอยู่ที่นี่ กรุณาลองอีกครั้ง"
+      "continueFailedDesc": "คำตอบของคุณยังอยู่ที่นี่ กรุณาลองอีกครั้ง",
+      "savedToHistory": "บันทึกลงในประวัติของคุณแล้ว"
     },
     "step1": {
       "placeholder": "เขียนมากหรือน้อยเท่าที่คุณต้องการ"
@@ -896,7 +897,8 @@
         "โอเค",
         "ดี",
         "ดีมาก"
-      ]
+      ],
+      "needOverall": "เลือกว่าคุณรู้สึกอย่างไรเพื่อดำเนินการต่อ"
     },
     "adaptiveFollowUp": {
       "thinking": "กำลังคิดไปพร้อมกับคุณ…",
@@ -974,7 +976,12 @@
         "today": "วันนี้",
         "tonight": "คืนนี้",
         "whenReady": "เมื่อคุณพร้อม"
-      }
+      },
+      "differentThemeFallback": "สิ่งอื่น ๆ ให้ลองทำดูบ้าง",
+      "whatNext": "คุณอยากทำอะไรต่อไป?",
+      "continueWithFocus": "ดำเนินการต่อกับจุดโฟกัสของฉัน",
+      "getOtherRecommendation": "รับคำแนะนำอื่น",
+      "comeBackTomorrow": "กลับมาพรุ่งนี้"
     },
     "noticedLabels": {
       "overall": "โดยรวม",
@@ -1120,6 +1127,11 @@
           "cta": "เปิดบันทึกประจำวัน"
         }
       }
+    },
+    "conversation": {
+      "thinking": "สักครู่…",
+      "placeholder": "พูดได้มากหรือน้อยเท่าที่คุณต้องการ…",
+      "finish": "แค่นี้ก่อนตอนนี้"
     }
   },
   "progress": {

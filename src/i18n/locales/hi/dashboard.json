@@ -595,7 +595,8 @@
       "saveFailedTitle": "सहेजा नहीं जा सका",
       "saveFailedDesc": "कृपया फिर से प्रयास करें।",
       "continueFailedTitle": "जारी नहीं रखा जा सका",
-      "continueFailedDesc": "आपके जवाब अभी भी यहां हैं। कृपया फिर से प्रयास करें।"
+      "continueFailedDesc": "आपके जवाब अभी भी यहां हैं। कृपया फिर से प्रयास करें।",
+      "savedToHistory": "आपके इतिहास में सहेजा गया"
     },
     "step1": {
       "placeholder": "जितना चाहें उतना लिखें।"
@@ -650,7 +651,8 @@
         "ठीक",
         "अच्छा",
         "बहुत अच्छा"
-      ]
+      ],
+      "needOverall": "जारी रखने के लिए बताएं कि आप कैसा महसूस कर रहे हैं।"
     },
     "adaptiveFollowUp": {
       "thinking": "आपके साथ सोच रहा हूं…",
@@ -727,7 +729,12 @@
         "today": "आज",
         "tonight": "आज रात",
         "whenReady": "जब आप तैयार हों"
-      }
+      },
+      "differentThemeFallback": "आज़माने के लिए कुछ अलग चीज़ें",
+      "whatNext": "आप आगे क्या करना चाहेंगे?",
+      "continueWithFocus": "अपने फोकस के साथ जारी रखें",
+      "getOtherRecommendation": "अन्य सिफारिश प्राप्त करें",
+      "comeBackTomorrow": "कल वापस आएं"
     },
     "noticedLabels": {
       "overall": "कुल मिलाकर",
@@ -874,6 +881,11 @@
           "cta": "जर्नल खोलें"
         }
       }
+    },
+    "conversation": {
+      "thinking": "एक पल…",
+      "placeholder": "जितना चाहें उतना कहें…",
+      "finish": "फिलहाल बस इतना ही"
     }
   },
   "progress": {

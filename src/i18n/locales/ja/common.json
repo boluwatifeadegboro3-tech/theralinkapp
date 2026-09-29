@@ -288,7 +288,8 @@
     "assignmentCompleted": "課題を完了しました！",
     "couldNotCompleteAssignment": "課題を完了できませんでした。",
     "couldNotSubmitRequest": "リクエストを送信できませんでした。",
-    "genericError": "エラー"
+    "genericError": "エラー",
+    "messageTherapist": "セラピストにメッセージを送る"
   },
   "time": {
     "today": "Today",

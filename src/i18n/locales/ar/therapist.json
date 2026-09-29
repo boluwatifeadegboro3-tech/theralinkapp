@@ -325,7 +325,11 @@
     "low": "منخفض",
     "checkIns": "التسجيلات",
     "modulesCompleted": "الوحدات المكتملة",
-    "lastLogin": "آخر تسجيل دخول"
+    "lastLogin": "آخر تسجيل دخول",
+    "scoreTitle": "درجة المشاركة",
+    "assignments": "المهام",
+    "modules": "الوحدات",
+    "activity": "النشاط"
   },
   "subscription": {
     "title": "الاشتراك",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "فشل إنشاء عملية الدفع",
     "portalErrorTitle": "خطأ في البوابة",
     "portalFailedDefault": "فشل فتح البوابة"
+  },
+  "common": {
+    "error": "خطأ"
   }
 }

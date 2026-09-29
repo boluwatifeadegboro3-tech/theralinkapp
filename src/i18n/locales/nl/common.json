@@ -91,7 +91,8 @@
     "assignmentCompleted": "Opdracht voltooid!",
     "couldNotCompleteAssignment": "Kon de opdracht niet voltooien.",
     "couldNotSubmitRequest": "Kon het verzoek niet indienen.",
-    "genericError": "Fout"
+    "genericError": "Fout",
+    "messageTherapist": "Stuur een bericht naar je therapeut"
   },
   "actions": {
     "save": "Opslaan",

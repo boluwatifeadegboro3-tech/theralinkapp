@@ -91,7 +91,8 @@
     "assignmentCompleted": "ทำงานที่มอบหมายเสร็จสมบูรณ์แล้ว!",
     "couldNotCompleteAssignment": "ทำงานที่มอบหมายให้เสร็จสมบูรณ์ไม่สำเร็จ",
     "couldNotSubmitRequest": "ส่งคำขอไม่สำเร็จ",
-    "genericError": "เกิดข้อผิดพลาด"
+    "genericError": "เกิดข้อผิดพลาด",
+    "messageTherapist": "ส่งข้อความถึงนักบำบัดของคุณ"
   },
   "actions": {
     "save": "บันทึก",

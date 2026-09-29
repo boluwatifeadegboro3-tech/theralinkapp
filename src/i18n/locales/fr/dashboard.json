@@ -594,7 +594,8 @@
       "saveFailedTitle": "Impossible d'enregistrer",
       "saveFailedDesc": "Veuillez réessayer.",
       "continueFailedTitle": "Impossible de continuer",
-      "continueFailedDesc": "Vos réponses sont toujours là. Veuillez réessayer."
+      "continueFailedDesc": "Vos réponses sont toujours là. Veuillez réessayer.",
+      "savedToHistory": "Enregistré dans ton historique"
     },
     "step1": {
       "placeholder": "Écrivez autant ou aussi peu que vous voulez."
@@ -649,7 +650,8 @@
         "Ça va",
         "Bien",
         "Très bien"
-      ]
+      ],
+      "needOverall": "Choisis comment tu te sens pour continuer."
     },
     "adaptiveFollowUp": {
       "thinking": "Je réfléchis avec vous…",
@@ -726,7 +728,12 @@
         "today": "Aujourd'hui",
         "tonight": "Ce soir",
         "whenReady": "Quand vous serez prêt(e)"
-      }
+      },
+      "differentThemeFallback": "Quelques idées différentes à essayer",
+      "whatNext": "Que veux-tu faire ensuite ?",
+      "continueWithFocus": "Continuer avec mon focus",
+      "getOtherRecommendation": "Obtenir une autre recommandation",
+      "comeBackTomorrow": "Revenir demain"
     },
     "noticedLabels": {
       "overall": "Globalement",
@@ -873,6 +880,11 @@
           "cta": "Ouvrir le journal"
         }
       }
+    },
+    "conversation": {
+      "thinking": "Un instant…",
+      "placeholder": "Dis autant ou aussi peu que tu veux…",
+      "finish": "C'est tout pour l'instant"
     }
   },
   "progress": {

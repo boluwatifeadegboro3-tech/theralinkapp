@@ -458,7 +458,11 @@
     "low": "Laag",
     "checkIns": "Check-ins",
     "modulesCompleted": "Modules Voltooid",
-    "lastLogin": "Laatste Login"
+    "lastLogin": "Laatste Login",
+    "scoreTitle": "Betrokkenheidsscore",
+    "assignments": "Opdrachten",
+    "modules": "Modules",
+    "activity": "Activiteit"
   },
   "subscription": {
     "title": "Abonnement",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "Afrekenen kon niet worden aangemaakt",
     "portalErrorTitle": "Portaalfout",
     "portalFailedDefault": "Portaal kon niet worden geopend"
+  },
+  "common": {
+    "error": "Fout"
   }
 }

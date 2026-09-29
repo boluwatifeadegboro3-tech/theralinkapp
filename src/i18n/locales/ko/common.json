@@ -91,7 +91,8 @@
     "assignmentCompleted": "과제를 완료했어요!",
     "couldNotCompleteAssignment": "과제를 완료하지 못했습니다.",
     "couldNotSubmitRequest": "요청을 제출하지 못했습니다.",
-    "genericError": "오류"
+    "genericError": "오류",
+    "messageTherapist": "치료사에게 메시지 보내기"
   },
   "actions": {
     "save": "저장",

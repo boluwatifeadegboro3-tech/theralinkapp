@@ -458,7 +458,11 @@
     "low": "低",
     "checkIns": "签到",
     "modulesCompleted": "已完成模块",
-    "lastLogin": "上次登录"
+    "lastLogin": "上次登录",
+    "scoreTitle": "参与度评分",
+    "assignments": "任务",
+    "modules": "模块",
+    "activity": "活跃度"
   },
   "subscription": {
     "title": "订阅",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "创建结账失败",
     "portalErrorTitle": "门户出错",
     "portalFailedDefault": "打开门户失败"
+  },
+  "common": {
+    "error": "错误"
   }
 }

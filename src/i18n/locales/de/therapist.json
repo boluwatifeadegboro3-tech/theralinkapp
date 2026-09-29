@@ -458,7 +458,11 @@
     "low": "Niedrig",
     "checkIns": "Check-ins",
     "modulesCompleted": "Module abgeschlossen",
-    "lastLogin": "Letzte Anmeldung"
+    "lastLogin": "Letzte Anmeldung",
+    "scoreTitle": "Engagement-Wert",
+    "assignments": "Aufgaben",
+    "modules": "Module",
+    "activity": "Aktivität"
   },
   "subscription": {
     "title": "Abonnement",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "Bezahlvorgang konnte nicht erstellt werden",
     "portalErrorTitle": "Portal-Fehler",
     "portalFailedDefault": "Portal konnte nicht geöffnet werden"
+  },
+  "common": {
+    "error": "Fehler"
   }
 }

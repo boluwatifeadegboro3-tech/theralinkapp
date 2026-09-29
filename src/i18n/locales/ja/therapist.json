@@ -458,7 +458,11 @@
     "low": "低",
     "checkIns": "チェックイン",
     "modulesCompleted": "完了したモジュール",
-    "lastLogin": "最終ログイン"
+    "lastLogin": "最終ログイン",
+    "scoreTitle": "エンゲージメントスコア",
+    "assignments": "課題",
+    "modules": "モジュール",
+    "activity": "アクティビティ"
   },
   "subscription": {
     "title": "購読",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "決済の作成に失敗しました",
     "portalErrorTitle": "ポータルエラー",
     "portalFailedDefault": "ポータルを開けませんでした"
+  },
+  "common": {
+    "error": "エラー"
   }
 }

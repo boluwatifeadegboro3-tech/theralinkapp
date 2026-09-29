@@ -458,7 +458,11 @@
     "low": "Baixo",
     "checkIns": "Check-ins",
     "modulesCompleted": "Módulos Concluídos",
-    "lastLogin": "Último Login"
+    "lastLogin": "Último Login",
+    "scoreTitle": "Pontuação de engajamento",
+    "assignments": "Tarefas",
+    "modules": "Módulos",
+    "activity": "Atividade"
   },
   "subscription": {
     "title": "Subscrição",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "Falha ao criar o checkout",
     "portalErrorTitle": "Erro no portal",
     "portalFailedDefault": "Falha ao abrir o portal"
+  },
+  "common": {
+    "error": "Erro"
   }
 }

@@ -295,7 +295,8 @@
     "assignmentCompleted": "任务已完成！",
     "couldNotCompleteAssignment": "无法完成任务。",
     "couldNotSubmitRequest": "无法提交申请。",
-    "genericError": "出错了"
+    "genericError": "出错了",
+    "messageTherapist": "给你的治疗师发消息"
   },
   "footer": {
     "brandTagline": "疗程之间的支持",

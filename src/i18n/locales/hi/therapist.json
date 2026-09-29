@@ -458,7 +458,11 @@
     "low": "कम",
     "checkIns": "चेक-इन",
     "modulesCompleted": "मॉड्यूल पूर्ण हुए",
-    "lastLogin": "अंतिम लॉगिन"
+    "lastLogin": "अंतिम लॉगिन",
+    "scoreTitle": "सहभागिता स्कोर",
+    "assignments": "असाइनमेंट",
+    "modules": "मॉड्यूल",
+    "activity": "गतिविधि"
   },
   "subscription": {
     "title": "सदस्यता",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "चेकआउट बनाने में विफल",
     "portalErrorTitle": "पोर्टल त्रुटि",
     "portalFailedDefault": "पोर्टल खोलने में विफल"
+  },
+  "common": {
+    "error": "त्रुटि"
   }
 }

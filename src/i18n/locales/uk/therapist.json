@@ -489,7 +489,11 @@
     "low": "Низька",
     "checkIns": "Чек-іни",
     "modulesCompleted": "Виконано модулів",
-    "lastLogin": "Останній вхід"
+    "lastLogin": "Останній вхід",
+    "scoreTitle": "Показник залученості",
+    "assignments": "Завдання",
+    "modules": "Модулі",
+    "activity": "Активність"
   },
   "subscription": {
     "title": "Підписка",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "Не вдалося створити оплату",
     "portalErrorTitle": "Помилка порталу",
     "portalFailedDefault": "Не вдалося відкрити портал"
+  },
+  "common": {
+    "error": "Помилка"
   }
 }

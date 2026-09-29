@@ -458,7 +458,11 @@
     "low": "낮음",
     "checkIns": "체크인",
     "modulesCompleted": "모듈 완료",
-    "lastLogin": "마지막 로그인"
+    "lastLogin": "마지막 로그인",
+    "scoreTitle": "참여도 점수",
+    "assignments": "과제",
+    "modules": "모듈",
+    "activity": "활동"
   },
   "subscription": {
     "title": "구독",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "결제를 생성하지 못했습니다",
     "portalErrorTitle": "포털 오류",
     "portalFailedDefault": "포털을 열지 못했습니다"
+  },
+  "common": {
+    "error": "오류"
   }
 }

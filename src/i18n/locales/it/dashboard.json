@@ -594,7 +594,8 @@
       "saveFailedTitle": "Impossibile salvare",
       "saveFailedDesc": "Riprova.",
       "continueFailedTitle": "Impossibile continuare",
-      "continueFailedDesc": "Le tue risposte sono ancora qui. Riprova."
+      "continueFailedDesc": "Le tue risposte sono ancora qui. Riprova.",
+      "savedToHistory": "Salvato nella tua cronologia"
     },
     "step1": {
       "placeholder": "Scrivi quanto vuoi, poco o tanto."
@@ -649,7 +650,8 @@
         "Okay",
         "Well",
         "Very well"
-      ]
+      ],
+      "needOverall": "Scegli come stai per continuare."
     },
     "adaptiveFollowUp": {
       "thinking": "Ci sto pensando con te…",
@@ -726,7 +728,12 @@
         "today": "Oggi",
         "tonight": "Stasera",
         "whenReady": "Quando sei pronto/a"
-      }
+      },
+      "differentThemeFallback": "Alcune cose diverse da provare",
+      "whatNext": "Cosa vorresti fare adesso?",
+      "continueWithFocus": "Continua con il mio focus",
+      "getOtherRecommendation": "Ottieni un altro suggerimento",
+      "comeBackTomorrow": "Torna domani"
     },
     "noticedLabels": {
       "overall": "In generale",
@@ -873,6 +880,11 @@
           "cta": "Apri il diario"
         }
       }
+    },
+    "conversation": {
+      "thinking": "Un momento…",
+      "placeholder": "Dì tanto o poco quanto vuoi…",
+      "finish": "Per ora è tutto"
     }
   },
   "progress": {

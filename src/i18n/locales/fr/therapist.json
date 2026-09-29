@@ -458,7 +458,11 @@
     "low": "Faible",
     "checkIns": "Check-ins",
     "modulesCompleted": "Modules Terminés",
-    "lastLogin": "Dernière Connexion"
+    "lastLogin": "Dernière Connexion",
+    "scoreTitle": "Score d'engagement",
+    "assignments": "Devoirs",
+    "modules": "Modules",
+    "activity": "Activité"
   },
   "subscription": {
     "title": "Abonnement",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "Impossible de créer le paiement",
     "portalErrorTitle": "Erreur du portail",
     "portalFailedDefault": "Impossible d'ouvrir le portail"
+  },
+  "common": {
+    "error": "Erreur"
   }
 }

@@ -667,7 +667,11 @@
     "low": "ต่ำ",
     "checkIns": "การเช็กอิน",
     "modulesCompleted": "โมดูลที่เสร็จสิ้น",
-    "lastLogin": "เข้าใช้งานล่าสุด"
+    "lastLogin": "เข้าใช้งานล่าสุด",
+    "scoreTitle": "คะแนนการมีส่วนร่วม",
+    "assignments": "งานที่มอบหมาย",
+    "modules": "โมดูล",
+    "activity": "กิจกรรม"
   },
   "subscription": {
     "title": "การสมัครสมาชิก",
@@ -2518,5 +2522,8 @@
     "checkoutFailedDefault": "สร้างรายการชำระเงินไม่สำเร็จ",
     "portalErrorTitle": "เกิดข้อผิดพลาดของพอร์ทัล",
     "portalFailedDefault": "เปิดพอร์ทัลไม่สำเร็จ"
+  },
+  "common": {
+    "error": "ข้อผิดพลาด"
   }
 }
