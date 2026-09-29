@@ -2023,7 +2023,49 @@
     "talkToTheraCopy": "이야기를 나눠볼까요?",
     "thanksToastTitle": "감사해요 — 기록했어요.",
     "thanksToastDescription": "이 내용은 오늘의 모습에 반영돼요.",
-    "label": "Thera Pulse"
+    "label": "Thera Pulse",
+    "templates": {
+      "mood_now": {
+        "text": "지금 기분은 어떤가요?",
+        "low": "가라앉음",
+        "high": "밝음"
+      },
+      "stress_now": {
+        "text": "지금 스트레스가 얼마나 강하게 느껴지나요?",
+        "low": "차분함",
+        "high": "압도적"
+      },
+      "energy_now": {
+        "text": "지금 이 순간 에너지는 어떤가요?",
+        "low": "고갈됨",
+        "high": "활기참"
+      },
+      "sleep_last": {
+        "text": "어젯밤 잠은 얼마나 회복이 되었나요?",
+        "low": "뒤척임",
+        "high": "깊음"
+      },
+      "connection_today": {
+        "text": "오늘 사람들과의 연결감은 어떤가요?",
+        "low": "고립됨",
+        "high": "연결됨"
+      },
+      "focus_now": {
+        "text": "지금 집중력은 어떤가요?",
+        "low": "산만함",
+        "high": "또렷함"
+      },
+      "breath_now": {
+        "text": "지금 호흡은 어떤가요?",
+        "low": "답답함",
+        "high": "편안함"
+      },
+      "self_kindness": {
+        "text": "지금 이 순간 자신에게 얼마나 다정한가요?",
+        "low": "냉정함",
+        "high": "다정함"
+      }
+    }
   },
   "theralinkNoticeCard": {
     "ariaLabel": "Theralink의 관찰",

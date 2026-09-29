@@ -2023,7 +2023,49 @@
     "talkToThera": "Praat met Thera",
     "talkToTheraCopy": "Wil je dit doorpraten?",
     "thanksToastTitle": "Bedankt — genoteerd.",
-    "thanksToastDescription": "Dit gaat mee in het beeld van vandaag."
+    "thanksToastDescription": "Dit gaat mee in het beeld van vandaag.",
+    "templates": {
+      "mood_now": {
+        "text": "Hoe is je stemming op dit moment?",
+        "low": "Laag",
+        "high": "Stralend"
+      },
+      "stress_now": {
+        "text": "Hoe intens voelt stress op dit moment?",
+        "low": "Kalm",
+        "high": "Overweldigend"
+      },
+      "energy_now": {
+        "text": "Hoe is je energie op dit moment?",
+        "low": "Uitgeput",
+        "high": "Energiek"
+      },
+      "sleep_last": {
+        "text": "Hoe herstellend was de afgelopen nacht?",
+        "low": "Onrustig",
+        "high": "Diep"
+      },
+      "connection_today": {
+        "text": "Hoe verbonden voel je je vandaag met anderen?",
+        "low": "Geïsoleerd",
+        "high": "Verbonden"
+      },
+      "focus_now": {
+        "text": "Hoe gefocust voel je je op dit moment?",
+        "low": "Verstrooid",
+        "high": "Scherp"
+      },
+      "breath_now": {
+        "text": "Hoe voelt je ademhaling op dit moment?",
+        "low": "Gespannen",
+        "high": "Open"
+      },
+      "self_kindness": {
+        "text": "Hoe vriendelijk ben je op dit moment voor jezelf?",
+        "low": "Streng",
+        "high": "Zacht"
+      }
+    }
   },
   "theralinkNoticeCard": {
     "ariaLabel": "Theralink-observatie",

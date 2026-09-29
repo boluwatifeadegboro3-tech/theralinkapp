@@ -2024,7 +2024,49 @@
     "talkToThera": "与 Thera 聊聊",
     "talkToTheraCopy": "想聊聊这件事吗？",
     "thanksToastTitle": "谢谢——已记录。",
-    "thanksToastDescription": "这将纳入今日的整体状况。"
+    "thanksToastDescription": "这将纳入今日的整体状况。",
+    "templates": {
+      "mood_now": {
+        "text": "你现在的心情如何？",
+        "low": "低落",
+        "high": "明朗"
+      },
+      "stress_now": {
+        "text": "你现在感受到的压力有多强？",
+        "low": "平静",
+        "high": "难以承受"
+      },
+      "energy_now": {
+        "text": "你此刻的精力如何？",
+        "low": "枯竭",
+        "high": "充沛"
+      },
+      "sleep_last": {
+        "text": "昨晚的睡眠有多恢复精力？",
+        "low": "不安",
+        "high": "深沉"
+      },
+      "connection_today": {
+        "text": "你今天感觉与他人的联结有多深？",
+        "low": "孤立",
+        "high": "紧密"
+      },
+      "focus_now": {
+        "text": "你现在的专注度如何？",
+        "low": "分散",
+        "high": "敏锐"
+      },
+      "breath_now": {
+        "text": "你现在的呼吸感觉如何？",
+        "low": "紧绷",
+        "high": "顺畅"
+      },
+      "self_kindness": {
+        "text": "此刻你对自己有多友善？",
+        "low": "苛刻",
+        "high": "温柔"
+      }
+    }
   },
   "theralinkNoticeCard": {
     "ariaLabel": "Theralink 观察结果",

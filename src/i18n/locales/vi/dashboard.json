@@ -2021,7 +2021,49 @@
     "talkToThera": "Trò chuyện với Thera",
     "talkToTheraCopy": "Bạn muốn trò chuyện về điều này?",
     "thanksToastTitle": "Cảm ơn — đã ghi nhận.",
-    "thanksToastDescription": "Điều này sẽ được đưa vào bức tranh hôm nay."
+    "thanksToastDescription": "Điều này sẽ được đưa vào bức tranh hôm nay.",
+    "templates": {
+      "mood_now": {
+        "text": "Tâm trạng của bạn lúc này thế nào?",
+        "low": "Thấp",
+        "high": "Tươi sáng"
+      },
+      "stress_now": {
+        "text": "Mức độ căng thẳng bạn cảm nhận lúc này ra sao?",
+        "low": "Bình tĩnh",
+        "high": "Choáng ngợp"
+      },
+      "energy_now": {
+        "text": "Năng lượng của bạn lúc này thế nào?",
+        "low": "Cạn kiệt",
+        "high": "Tràn đầy"
+      },
+      "sleep_last": {
+        "text": "Đêm qua giấc ngủ của bạn phục hồi được bao nhiêu?",
+        "low": "Chập chờn",
+        "high": "Sâu"
+      },
+      "connection_today": {
+        "text": "Hôm nay bạn cảm thấy kết nối với mọi người ra sao?",
+        "low": "Cô lập",
+        "high": "Kết nối"
+      },
+      "focus_now": {
+        "text": "Mức độ tập trung của bạn lúc này thế nào?",
+        "low": "Phân tán",
+        "high": "Sắc bén"
+      },
+      "breath_now": {
+        "text": "Hơi thở của bạn lúc này cảm giác thế nào?",
+        "low": "Gò bó",
+        "high": "Thông thoáng"
+      },
+      "self_kindness": {
+        "text": "Lúc này bạn đang tử tế với bản thân đến mức nào?",
+        "low": "Khắc nghiệt",
+        "high": "Dịu dàng"
+      }
+    }
   },
   "theralinkNoticeCard": {
     "ariaLabel": "Quan sát của Theralink",

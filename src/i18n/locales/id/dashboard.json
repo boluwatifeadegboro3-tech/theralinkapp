@@ -2021,7 +2021,49 @@
     "talkToThera": "Bicara dengan Thera",
     "talkToTheraCopy": "Ingin membicarakan ini?",
     "thanksToastTitle": "Terima kasih — sudah dicatat.",
-    "thanksToastDescription": "Ini masuk ke gambaran hari ini."
+    "thanksToastDescription": "Ini masuk ke gambaran hari ini.",
+    "templates": {
+      "mood_now": {
+        "text": "Bagaimana suasana hatimu saat ini?",
+        "low": "Rendah",
+        "high": "Cerah"
+      },
+      "stress_now": {
+        "text": "Seberapa intens stres yang kamu rasakan sekarang?",
+        "low": "Tenang",
+        "high": "Sangat berat"
+      },
+      "energy_now": {
+        "text": "Bagaimana energimu saat ini?",
+        "low": "Terkuras",
+        "high": "Berenergi"
+      },
+      "sleep_last": {
+        "text": "Seberapa memulihkan tidurmu semalam?",
+        "low": "Gelisah",
+        "high": "Nyenyak"
+      },
+      "connection_today": {
+        "text": "Seberapa terhubung kamu dengan orang lain hari ini?",
+        "low": "Terisolasi",
+        "high": "Terhubung"
+      },
+      "focus_now": {
+        "text": "Seberapa fokus dirimu saat ini?",
+        "low": "Terpecah",
+        "high": "Tajam"
+      },
+      "breath_now": {
+        "text": "Bagaimana rasanya napasmu saat ini?",
+        "low": "Sesak",
+        "high": "Lega"
+      },
+      "self_kindness": {
+        "text": "Seberapa baik kamu memperlakukan dirimu sendiri saat ini?",
+        "low": "Keras",
+        "high": "Lembut"
+      }
+    }
   },
   "theralinkNoticeCard": {
     "ariaLabel": "Pengamatan Theralink",

@@ -27,7 +27,7 @@ type Turn =
   | { role: 'answer'; text: string };
 
 export default function TheraPulseCard() {
-  const { t } = useTranslation('dashboard');
+  const { t, i18n } = useTranslation('dashboard');
   const { prompt, refresh } = useActivePulsePrompt();
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -41,18 +41,25 @@ export default function TheraPulseCard() {
   const [saving, setSaving] = useState(false);
   const [step, setStep] = useState(0);
 
-  // First render: seed from active prompt into a "scale" question.
+  // First render: seed from active prompt into a "scale" question. The
+  // prompt's text/labels are resolved from the translated template catalog
+  // by prompt_key — the scheduler stores English text in the DB only as a
+  // fallback for keys this catalog doesn't recognize.
   const seed: FollowUp | null = useMemo(() => {
     if (!prompt) return null;
+    const template = t(`theraPulseCard.templates.${prompt.prompt_key}`, { returnObjects: true }) as
+      | { text: string; low: string; high: string }
+      | string;
+    const hasTemplate = typeof template === 'object' && template !== null;
     return {
-      text: prompt.prompt_text,
+      text: hasTemplate ? template.text : prompt.prompt_text,
       question_key: prompt.prompt_key,
       kind: 'scale',
       scale: {
         min: prompt.scale_min,
         max: prompt.scale_max,
-        low: prompt.scale_low_label || t('theraPulseCard.scaleLow'),
-        high: prompt.scale_high_label || t('theraPulseCard.scaleHigh'),
+        low: hasTemplate ? template.low : (prompt.scale_low_label || t('theraPulseCard.scaleLow')),
+        high: hasTemplate ? template.high : (prompt.scale_high_label || t('theraPulseCard.scaleHigh')),
       },
     };
   }, [prompt, t]);
@@ -102,6 +109,7 @@ export default function TheraPulseCard() {
       const { data, error } = await supabase.functions.invoke('pulse-next-step', {
         body: {
           step,
+          language: i18n.language,
           lastResponse: {
             question: active.text,
             question_key: active.question_key,

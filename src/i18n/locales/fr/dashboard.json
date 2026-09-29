@@ -2023,7 +2023,49 @@
     "talkToThera": "Parler à Thera",
     "talkToTheraCopy": "Envie d'en parler ?",
     "thanksToastTitle": "Merci — c'est noté.",
-    "thanksToastDescription": "Cela s'intègre à l'aperçu d'aujourd'hui."
+    "thanksToastDescription": "Cela s'intègre à l'aperçu d'aujourd'hui.",
+    "templates": {
+      "mood_now": {
+        "text": "Comment est ton humeur en ce moment ?",
+        "low": "Basse",
+        "high": "Lumineuse"
+      },
+      "stress_now": {
+        "text": "À quel point le stress est-il intense en ce moment ?",
+        "low": "Calme",
+        "high": "Accablant"
+      },
+      "energy_now": {
+        "text": "Comment est ton énergie en ce moment ?",
+        "low": "Épuisée",
+        "high": "Pleine d'énergie"
+      },
+      "sleep_last": {
+        "text": "À quel point la nuit dernière a-t-elle été réparatrice ?",
+        "low": "Agitée",
+        "high": "Profonde"
+      },
+      "connection_today": {
+        "text": "À quel point te sens-tu connecté aux autres aujourd’hui ?",
+        "low": "Isolé",
+        "high": "Connecté"
+      },
+      "focus_now": {
+        "text": "À quel point te sens-tu concentré en ce moment ?",
+        "low": "Dispersé",
+        "high": "Aiguisé"
+      },
+      "breath_now": {
+        "text": "Comment se sent ta respiration en ce moment ?",
+        "low": "Serrée",
+        "high": "Ouverte"
+      },
+      "self_kindness": {
+        "text": "À quel point es-tu bienveillant envers toi-même en ce moment ?",
+        "low": "Dur",
+        "high": "Doux"
+      }
+    }
   },
   "theralinkNoticeCard": {
     "ariaLabel": "Observation Theralink",

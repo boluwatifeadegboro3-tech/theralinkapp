@@ -2021,7 +2021,49 @@
     "talkToThera": "Talk to Thera",
     "talkToTheraCopy": "Want to talk this through?",
     "thanksToastTitle": "Thanks — noted.",
-    "thanksToastDescription": "This goes into today's picture."
+    "thanksToastDescription": "This goes into today's picture.",
+    "templates": {
+      "mood_now": {
+        "text": "How is your mood right now?",
+        "low": "Low",
+        "high": "Bright"
+      },
+      "stress_now": {
+        "text": "How intense does stress feel right now?",
+        "low": "Calm",
+        "high": "Overwhelming"
+      },
+      "energy_now": {
+        "text": "How is your energy in this moment?",
+        "low": "Depleted",
+        "high": "Energised"
+      },
+      "sleep_last": {
+        "text": "How restorative did last night feel?",
+        "low": "Rough",
+        "high": "Deep"
+      },
+      "connection_today": {
+        "text": "How connected do you feel to people today?",
+        "low": "Isolated",
+        "high": "Connected"
+      },
+      "focus_now": {
+        "text": "How focused do you feel right now?",
+        "low": "Scattered",
+        "high": "Sharp"
+      },
+      "breath_now": {
+        "text": "How does your breath feel right now?",
+        "low": "Tight",
+        "high": "Open"
+      },
+      "self_kindness": {
+        "text": "How kind are you being to yourself in this moment?",
+        "low": "Harsh",
+        "high": "Gentle"
+      }
+    }
   },
   "theralinkNoticeCard": {
     "ariaLabel": "Theralink observation",

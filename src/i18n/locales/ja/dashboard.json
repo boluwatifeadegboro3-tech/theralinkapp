@@ -2024,7 +2024,49 @@
     "talkToThera": "Theraと話す",
     "talkToTheraCopy": "これについて話してみますか？",
     "thanksToastTitle": "ありがとうございます — 記録しました。",
-    "thanksToastDescription": "これは今日の状況に反映されます。"
+    "thanksToastDescription": "これは今日の状況に反映されます。",
+    "templates": {
+      "mood_now": {
+        "text": "今の気分はどうですか？",
+        "low": "落ち込み気味",
+        "high": "明るい"
+      },
+      "stress_now": {
+        "text": "今、ストレスはどのくらい強く感じますか？",
+        "low": "穏やか",
+        "high": "圧倒される"
+      },
+      "energy_now": {
+        "text": "今この瞬間のエネルギーはどうですか？",
+        "low": "枯渇",
+        "high": "満ちている"
+      },
+      "sleep_last": {
+        "text": "昨夜の睡眠はどれくらい回復につながりましたか？",
+        "low": "浅い",
+        "high": "深い"
+      },
+      "connection_today": {
+        "text": "今日は人とのつながりをどれくらい感じますか？",
+        "low": "孤立",
+        "high": "つながっている"
+      },
+      "focus_now": {
+        "text": "今の集中度はどうですか？",
+        "low": "散漫",
+        "high": "明晰"
+      },
+      "breath_now": {
+        "text": "今の呼吸はどう感じますか？",
+        "low": "浅い",
+        "high": "楽"
+      },
+      "self_kindness": {
+        "text": "今この瞬間、自分にどれくらい優しくできていますか？",
+        "low": "厳しい",
+        "high": "優しい"
+      }
+    }
   },
   "theralinkNoticeCard": {
     "ariaLabel": "Theralinkからの気づき",

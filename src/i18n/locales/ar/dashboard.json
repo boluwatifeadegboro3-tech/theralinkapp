@@ -2023,7 +2023,49 @@
     "talkToThera": "تحدث إلى Thera",
     "talkToTheraCopy": "تريد التحدث عن هذا؟",
     "thanksToastTitle": "شكراً — تم التدوين.",
-    "thanksToastDescription": "هذا يدخل في صورة اليوم."
+    "thanksToastDescription": "هذا يدخل في صورة اليوم.",
+    "templates": {
+      "mood_now": {
+        "text": "كيف مزاجك الآن؟",
+        "low": "منخفض",
+        "high": "مشرق"
+      },
+      "stress_now": {
+        "text": "ما مدى شدة التوتر الذي تشعر به الآن؟",
+        "low": "هادئ",
+        "high": "طاغٍ"
+      },
+      "energy_now": {
+        "text": "كيف طاقتك في هذه اللحظة؟",
+        "low": "مستنزفة",
+        "high": "نشيطة"
+      },
+      "sleep_last": {
+        "text": "ما مدى الراحة التي منحتك إياها ليلة أمس؟",
+        "low": "مضطربة",
+        "high": "عميقة"
+      },
+      "connection_today": {
+        "text": "ما مدى شعورك بالتواصل مع الآخرين اليوم؟",
+        "low": "معزول",
+        "high": "متصل"
+      },
+      "focus_now": {
+        "text": "ما مدى تركيزك الآن؟",
+        "low": "مشتت",
+        "high": "حاد"
+      },
+      "breath_now": {
+        "text": "كيف يشعر تنفسك الآن؟",
+        "low": "ضيق",
+        "high": "منفتح"
+      },
+      "self_kindness": {
+        "text": "ما مدى لطفك مع نفسك في هذه اللحظة؟",
+        "low": "قاسٍ",
+        "high": "لطيف"
+      }
+    }
   },
   "theralinkNoticeCard": {
     "ariaLabel": "ملاحظة من ثيرالينك",

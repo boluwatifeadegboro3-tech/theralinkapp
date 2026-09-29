@@ -2023,7 +2023,49 @@
     "talkToThera": "Thera ile konuş",
     "talkToTheraCopy": "Bunu konuşarak çözmek ister misin?",
     "thanksToastTitle": "Teşekkürler — not edildi.",
-    "thanksToastDescription": "Bu, bugünün resmine dahil ediliyor."
+    "thanksToastDescription": "Bu, bugünün resmine dahil ediliyor.",
+    "templates": {
+      "mood_now": {
+        "text": "Şu an ruh halin nasıl?",
+        "low": "Düşük",
+        "high": "Parlak"
+      },
+      "stress_now": {
+        "text": "Şu an stres ne kadar yoğun hissediliyor?",
+        "low": "Sakin",
+        "high": "Bunaltıcı"
+      },
+      "energy_now": {
+        "text": "Şu anda enerjin nasıl?",
+        "low": "Tükenmiş",
+        "high": "Enerjik"
+      },
+      "sleep_last": {
+        "text": "Dün gece ne kadar dinlendirici geçti?",
+        "low": "Huzursuz",
+        "high": "Derin"
+      },
+      "connection_today": {
+        "text": "Bugün insanlarla ne kadar bağlantılı hissediyorsun?",
+        "low": "İzole",
+        "high": "Bağlı"
+      },
+      "focus_now": {
+        "text": "Şu anda ne kadar odaklısın?",
+        "low": "Dağınık",
+        "high": "Keskin"
+      },
+      "breath_now": {
+        "text": "Şu anda nefesin nasıl hissettiriyor?",
+        "low": "Sıkışık",
+        "high": "Açık"
+      },
+      "self_kindness": {
+        "text": "Şu anda kendine ne kadar nazik davranıyorsun?",
+        "low": "Sert",
+        "high": "Nazik"
+      }
+    }
   },
   "theralinkNoticeCard": {
     "ariaLabel": "Theralink gözlemi",

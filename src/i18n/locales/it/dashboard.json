@@ -2023,7 +2023,49 @@
     "talkToThera": "Parla con Thera",
     "talkToTheraCopy": "Vuoi parlarne?",
     "thanksToastTitle": "Grazie — annotato.",
-    "thanksToastDescription": "Questo entra nel quadro di oggi."
+    "thanksToastDescription": "Questo entra nel quadro di oggi.",
+    "templates": {
+      "mood_now": {
+        "text": "Come sta il tuo umore in questo momento?",
+        "low": "Basso",
+        "high": "Luminoso"
+      },
+      "stress_now": {
+        "text": "Quanto è intenso lo stress in questo momento?",
+        "low": "Calmo",
+        "high": "Travolgente"
+      },
+      "energy_now": {
+        "text": "Com'è la tua energia in questo momento?",
+        "low": "Esaurita",
+        "high": "Piena"
+      },
+      "sleep_last": {
+        "text": "Quanto è stata rigenerante la notte scorsa?",
+        "low": "Agitata",
+        "high": "Profonda"
+      },
+      "connection_today": {
+        "text": "Quanto ti senti connesso alle persone oggi?",
+        "low": "Isolato",
+        "high": "Connesso"
+      },
+      "focus_now": {
+        "text": "Quanto ti senti concentrato in questo momento?",
+        "low": "Disperso",
+        "high": "Lucido"
+      },
+      "breath_now": {
+        "text": "Come si sente il tuo respiro in questo momento?",
+        "low": "Teso",
+        "high": "Libero"
+      },
+      "self_kindness": {
+        "text": "Quanto sei gentile con te stesso in questo momento?",
+        "low": "Duro",
+        "high": "Gentile"
+      }
+    }
   },
   "theralinkNoticeCard": {
     "ariaLabel": "Osservazione di Theralink",

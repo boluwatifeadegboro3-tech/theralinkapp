@@ -2024,7 +2024,49 @@
     "talkToThera": "Mit Thera sprechen",
     "talkToTheraCopy": "Möchten Sie darüber sprechen?",
     "thanksToastTitle": "Danke — notiert.",
-    "thanksToastDescription": "Das fließt in das heutige Bild ein."
+    "thanksToastDescription": "Das fließt in das heutige Bild ein.",
+    "templates": {
+      "mood_now": {
+        "text": "Wie ist deine Stimmung gerade?",
+        "low": "Niedrig",
+        "high": "Strahlend"
+      },
+      "stress_now": {
+        "text": "Wie intensiv fühlt sich Stress gerade an?",
+        "low": "Ruhig",
+        "high": "Überwältigend"
+      },
+      "energy_now": {
+        "text": "Wie ist deine Energie in diesem Moment?",
+        "low": "Erschöpft",
+        "high": "Energiegeladen"
+      },
+      "sleep_last": {
+        "text": "Wie erholsam war die letzte Nacht?",
+        "low": "Unruhig",
+        "high": "Tief"
+      },
+      "connection_today": {
+        "text": "Wie verbunden fühlst du dich heute mit anderen?",
+        "low": "Isoliert",
+        "high": "Verbunden"
+      },
+      "focus_now": {
+        "text": "Wie fokussiert fühlst du dich gerade?",
+        "low": "Zerstreut",
+        "high": "Klar"
+      },
+      "breath_now": {
+        "text": "Wie fühlt sich dein Atem gerade an?",
+        "low": "Eng",
+        "high": "Frei"
+      },
+      "self_kindness": {
+        "text": "Wie liebevoll gehst du gerade mit dir selbst um?",
+        "low": "Hart",
+        "high": "Sanft"
+      }
+    }
   },
   "theralinkNoticeCard": {
     "ariaLabel": "Theralink-Beobachtung",
