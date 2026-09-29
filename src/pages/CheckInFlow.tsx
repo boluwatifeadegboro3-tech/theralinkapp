@@ -665,6 +665,7 @@ export default function CheckInFlow() {
           one_sentence: laterAnswers,
           time_band: band,
           life_context: lifeContext.slice(0, 6),
+          language: i18n.language,
         },
         signal: controller.signal,
       });

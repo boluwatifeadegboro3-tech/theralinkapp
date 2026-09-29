@@ -498,7 +498,15 @@
     "okayStartThere": "Oké, ik begin daar",
     "somethingElseWrite": "Iets anders. schrijf erover",
     "backToList": "Terug naar de lijst",
-    "parkedBody": "Je hoeft er vanavond niets van weer op te pakken."
+    "parkedBody": "Je hoeft er vanavond niets van weer op te pakken.",
+    "pageMeta": {
+      "title": "Leg een paar dingen neer. Theralink"
+    },
+    "fallback": {
+      "stepWithPick": "Besteed vijf minuten aan het eerste kleine stukje van \"{{pick}}\". Verder niets vandaag.",
+      "stepDefault": "Drink een glas water en doe dan het ene ding dat al vóór je ligt.",
+      "why": "Klein beginnen is voor nu genoeg."
+    }
   },
   "spiralling": {
     "heading": "Laten we dit samen vertragen",

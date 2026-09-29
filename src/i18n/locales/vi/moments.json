@@ -498,7 +498,15 @@
     "okayStartThere": "Được rồi, tôi sẽ bắt đầu từ đó",
     "somethingElseWrite": "Điều gì khác thay vào đó. viết về nó",
     "backToList": "Quay lại danh sách",
-    "parkedBody": "Bạn không cần phải quay lại với bất kỳ điều nào trong số này tối nay."
+    "parkedBody": "Bạn không cần phải quay lại với bất kỳ điều nào trong số này tối nay.",
+    "pageMeta": {
+      "title": "Đặt vài thứ xuống. Theralink"
+    },
+    "fallback": {
+      "stepWithPick": "Dành năm phút cho phần nhỏ đầu tiên của \"{{pick}}\". Hôm nay không làm gì khác nữa.",
+      "stepDefault": "Uống một cốc nước, sau đó làm việc duy nhất đã có sẵn trước mắt bạn.",
+      "why": "Bắt đầu từ điều nhỏ là đủ cho lúc này."
+    }
   },
   "spiralling": {
     "heading": "Hãy cùng làm chậm điều này lại",
